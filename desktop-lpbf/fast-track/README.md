@@ -48,14 +48,17 @@ gate, with #412's kit in every bill), then function, then weeks, then price.
   is 4.2 weeks.
 - **The pick** once the requirements are applied is the used YLR-400 (L1), with Ø40 coupons and then the T3 bed for
   three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $89,000 all-in ($99,000 with facility
-  work), first coupons at about 6.2 weeks, first E8 bars at 6.7 (4.5–15.1), and a function score of 0.97.
+  work), first E8 bars at 6.7 weeks (4.5–15.1), and a function score of 0.97. Its Ø40 coupons, at about 6.2 weeks,
+  run on the drawn nozzle and are a shakedown, not the real part.
 - **Four holds tie at days 20–23:** Facilities' cooling tie-in, EKSMA's dump, the barrier's purchase order and the
   field evaluation. Pulled in together, with the used laser passing its bench test, they bring the pick to 5.7 weeks.
   OSH Cut pickup and re-cuts don't move any point.
 - **No frame reaches 60 Hz on the bench.** Fixturing's latest FEA (PR 421, not merged) puts the design as drawn at
   33.7 Hz on the anchored bench, against 46.5 Hz on a rigid base. Re-scored on the bench, every point's function falls
-  by about 0.09, and no pick changes.
-- **None of the decision video's A–F is on the front.** Each is dominated by at least eight front points.
+  by 0.05–0.09, and no pick changes.
+- **None of the decision video's configurations is on the front.** A–D and F are each dominated by at least eight
+  front points, and all six have BYU's shop make the machined parts. E (a new PRC-made 500 W laser, by quote) has no
+  price, so it isn't evaluated.
 
 ## Short answer
 

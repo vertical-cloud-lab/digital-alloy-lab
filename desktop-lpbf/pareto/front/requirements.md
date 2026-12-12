@@ -87,9 +87,9 @@ Point ids drop the levels every front point shares (Thorlabs piston, EKSMA dump,
 
 No front point meets R-WEEKS-6 or R-PRICE-35K, so those two can't choose. R-PRIORITY ranks a real part above weeks and weeks above price. These picks keep the front points that fail no other hard threshold (a task, such as the industrial hygienist's review before the T3 bed, is allowed), print a real part (R-PART-GAS, R-PART-SPREAD, R-PART-POWER) and have a return window or guarantee on the laser (R-USED-OK). 12 of 46 points are left.
 
-| Pick | Point | Function | Weeks (low / exp / high) | Price expected, all-in | Without facility work |
+| Pick | Point | Function | Weeks (low / exp / high) | All-in, expected (facility work apart) | With facility work |
 |---|---|---:|---|---:|---:|
-| knee, requirements applied | `L1-box-d40_then_t3-mix_cheap-gasr110-slit15-g4b-outside-d100-circC-c2` | 0.97 | 4.5 / 6.7 / 15.1 | $99,000 | $89,000 |
-| fastest real part | `L1-box-d40-gasr47-slit15-g3-outside-d508-circC-c2` | 0.75 | 4.2 / 6.2 / 14.4 | $90,000 | $80,000 |
-| fastest E8 bars | `L1-box-t3-mix_fast-gasr110-t3_hopper-g4b-outside-d100-circC-c2` | 0.97 | 4.5 / 6.6 / 14.8 | $102,500 | $92,500 |
-| cheapest | `L1-box-d40-gasr47-slit15-g3-outside-d508-circC-c1` | 0.75 | 4.9 / 7.4 / 15.4 | $88,000 | $78,000 |
+| knee, requirements applied | `L1-box-d40_then_t3-mix_cheap-gasr110-slit15-g4b-outside-d100-circC-c2` | 0.97 | 4.5 / 6.7 / 15.1 | $89,000 | $99,000 |
+| fastest real part | `L1-box-d40-gasr47-slit15-g3-outside-d508-circC-c2` | 0.75 | 4.2 / 6.2 / 14.4 | $80,000 | $90,000 |
+| fastest E8 bars | `L1-box-t3-mix_fast-gasr110-t3_hopper-g4b-outside-d100-circC-c2` | 0.97 | 4.5 / 6.6 / 14.8 | $92,500 | $102,500 |
+| cheapest, requirements applied | `L1-box-d40-gasr47-slit15-g3-outside-d508-circC-c1` | 0.75 | 4.9 / 7.4 / 15.4 | $78,000 | $88,000 |

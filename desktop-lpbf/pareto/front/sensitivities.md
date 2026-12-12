@@ -21,7 +21,7 @@ Plan: 4.5 / 6.7 / 15.1 weeks, $88,000 all-in expected ($98,000 with facility wor
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.5 / 6.7 / 15.1 | +0.00 | $88,000 | +$0 | $98,000 | +$0 | pass |
 | all at once: Facilities in 2 weeks, the laser passes, the dump in stock, the field evaluation the day assembly ends, the barrier only for service | 4.5 / 5.7 / 12.6 | -0.98 | $88,000 | +$0 | $98,000 | +$0 | pass |
 
-## First bars: `L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1`
+## Best-scoring E8 bars (none within 6 weeks): `L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1`
 
 Plan: 5.3 / 8.1 / 16.4 weeks, $88,500 all-in expected ($98,500 with facility work), function 0.979.
 
@@ -78,7 +78,7 @@ Plan: 4.2 / 6.2 / 14.4 weeks, $80,000 all-in expected ($90,000 with facility wor
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.2 / 6.2 / 14.4 | +0.00 | $80,000 | +$0 | $90,000 | +$0 | pass |
 | all at once: Facilities in 2 weeks, the laser passes, the dump in stock, the field evaluation the day assembly ends, the barrier only for service | 4.2 / 5.3 / 11.9 | -0.97 | $80,000 | +$0 | $90,000 | +$0 | pass |
 
-## Fastest e8 bars: `L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2`
+## Fastest E8 bars: `L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2`
 
 Plan: 4.5 / 6.6 / 14.8 weeks, $92,500 all-in expected ($102,500 with facility work), function 0.967.
 
@@ -96,6 +96,25 @@ Plan: 4.5 / 6.6 / 14.8 weeks, $92,500 all-in expected ($102,500 with facility wo
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 4.5 / 6.6 / 14.8 | +0.00 | $92,500 | +$0 | $102,500 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.5 / 6.4 / 14.8 | -0.19 | $92,500 | +$0 | $102,500 | +$0 | pass |
 | all at once: Facilities in 2 weeks, the laser passes, the dump in stock, the field evaluation the day assembly ends, the barrier only for service | 4.5 / 5.4 / 12.3 | -1.16 | $92,500 | +$0 | $102,500 | +$0 | pass |
+
+## Cheapest, requirements applied: `L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1`
+
+Plan: 4.9 / 7.4 / 15.4 weeks, $78,000 all-in expected ($88,000 with facility work), function 0.751.
+
+| Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
+|---|---|---:|---:|---:|---:|---:|---|
+| OSH Cut's parts shipped instead of picked up in Spanish Fork | 4.9 / 7.4 / 15.4 | +0.00 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| the barrier needed only for service (alignment on the guide laser; the LSO decides) | 4.9 / 7.4 / 15.4 | +0.00 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| three people on the control cabinet instead of two | 4.9 / 7.4 / 15.1 | +0.00 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| one re-cut of the flat parts after fit-up, OSH Cut Priority Rush picked up (+2 / +3 days) | 4.9 / 7.4 / 15.4 | +0.00 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| the same re-cut shipped instead of picked up (+3 / +5 days) | 4.9 / 7.4 / 15.4 | +0.00 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 4.9 / 7.4 / 15.4 | +0.00 | $76,000 | -$2,000 | $86,000 | -$2,000 | pass |
+| Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 4.9 / 7.4 / 15.4 | +0.00 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| the used laser passes its bench test (the used-laser risk allowance taken out) | 4.9 / 7.0 / 12.9 | -0.38 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| both of the last two | 4.9 / 7.0 / 12.9 | -0.38 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 4.9 / 7.4 / 15.4 | +0.00 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.9 / 7.0 / 15.4 | -0.40 | $78,000 | +$0 | $88,000 | +$0 | pass |
+| all at once: Facilities in 2 weeks, the laser passes, the dump in stock, the field evaluation the day assembly ends, the barrier only for service | 4.9 / 6.2 / 12.9 | -1.17 | $78,000 | +$0 | $88,000 | +$0 | pass |
 
 ## Cheapest: `L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1`
 

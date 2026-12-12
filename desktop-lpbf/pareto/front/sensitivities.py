@@ -87,8 +87,8 @@ def main():
     bars = [r for r in front.values() if r["bed"] in ("t3", "d40_then_t3")]
     six = [r for r in bars if float(r["weeks_expected"]) <= 6.0] or bars
     if six:
-        picks["first bars"] = max(six, key=lambda r: (float(r["function_score"]),
-                                                       -float(r["price_ex_facility_expected_usd"])))["id"]
+        picks["best-scoring E8 bars" + ("" if six is not bars else " (none within 6 weeks)")] = max(
+            six, key=lambda r: (float(r["function_score"]), -float(r["price_ex_facility_expected_usd"])))["id"]
     rq = HERE / "requirements_summary.json"
     if rq.exists():                    # requirements_check.py's picks (the requirements applied)
         for role, pid in json.loads(rq.read_text()).get("picks", {}).get("picks", {}).items():
@@ -114,7 +114,7 @@ def main():
          ""]
     for role, pid in picks.items():
         base = res["plan"][pid]
-        L += [f"## {role.capitalize()}: `{pid}`", "",
+        L += [f"## {role[0].upper() + role[1:]}: `{pid}`", "",
               f"Plan: {base['weeks'][0]:.1f} / {base['weeks'][1]:.1f} / {base['weeks'][2]:.1f} weeks, "
               f"${r5(base['price_ex_facility'][1]):,} all-in expected (${r5(base['price'][1]):,} with facility "
               f"work), function {base['function']:.3f}.", "",

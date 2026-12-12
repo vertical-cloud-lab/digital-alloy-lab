@@ -450,8 +450,17 @@ def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac, ext
     if rkey.endswith("_rush"):
         made = [m + RUSH_USD["v1" if var == 1 else "v2"] for m in made]
     made = [made[i] + made_extra[i] for i in range(3)]
-    rows.append(("Made parts (outside vendors)", *made, True, "lean/out/made-parts.csv; T3, Ø25 and cube pieces: "
-                 "fab/out/xometry-quotes.csv lowest tier"))
+    src = ["lean/out/made-parts.csv"]
+    if d["bed"] in ("t3", "d40_then_t3"):
+        src.append({"mix_cheap": "T3 pieces: the outsourced-parts run's cheapest quote for each piece "
+                                 "(desktop-lpbf/pareto/outsourced-parts/out/best.csv)",
+                    "mix_fast": "T3 pieces: the outsourced-parts run's fastest quote for each piece "
+                                "(desktop-lpbf/pareto/outsourced-parts/out/best.csv)",
+                    "xometry": "T3 pieces: fab/out/xometry-quotes.csv lowest tier"}.get(d.get("t3_route"),
+                                                                                      "T3 pieces in BYU's shop"))
+    if var == 1 and (d["bed"] == "d25" or d["chamber"] == "cube"):
+        src.append("Ø25 and cube pieces: fab/out/xometry-quotes.csv lowest tier")
+    rows.append(("Made parts (outside vendors)", *made, True, "; ".join(src)))
     pc, petg = LC.price("filament_pc"), LC.price("filament_petg")
     rows.append(("Filament: 1 kg PC, 1 kg PETG", pc[0] + petg[0], (pc[0] + pc[1]) / 2 + petg[0], pc[1] + petg[1], True,
                  "lean/prices.csv"))

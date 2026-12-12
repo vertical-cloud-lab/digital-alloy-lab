@@ -45,7 +45,7 @@
    "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
    "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
    "fastest E8 bars": "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
-   "cheapest": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
   }
  },
  "bench": {
@@ -55,13 +55,31 @@
    "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
    "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
    "fastest E8 bars": "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
-   "cheapest": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
   },
   "frames": {
    "g3": 19,
    "g4b": 18,
    "portal_steel": 14,
    "welded": 14
+  }
+ },
+ "front_drop": {
+  "min": 0.052,
+  "max": 0.088,
+  "by_frame": {
+   "g3": [
+    0.054,
+    0.081
+   ],
+   "g4b": [
+    0.062,
+    0.088
+   ],
+   "welded": [
+    0.052,
+    0.065
+   ]
   }
  },
  "left_front": [],

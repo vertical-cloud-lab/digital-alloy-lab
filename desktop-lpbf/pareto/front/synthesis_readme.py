@@ -25,7 +25,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 README = HERE.parent / "README.md"
 ANCH_FN = "function-sub-scores"
 ANCH_WK = "critical-chain-expected-durations-the-gates-approvals-at-their-expected-weeks"
-ANCH_PR = "the-all-in-lines-low--expected--high"
+ANCH_PR = "the-prices-lines-low--expected--high"
 
 
 def r500(x):
@@ -86,6 +86,16 @@ def main():
     K, Fp = byid[pk], byid[pf]
     cheapest = min(front, key=lambda r: float(r["price_ex_facility_expected_usd"]))
     fastest = min(front, key=lambda r: (float(r["weeks_expected"]), float(r["price_ex_facility_expected_usd"])))
+    # a real part (gas, spread, power) that is faster only because R-USED-OK is waived
+    real = [r for r in front if all(req[r["id"]][k].startswith("pass")
+                                    for k in ("R-PART-GAS", "R-PART-SPREAD", "R-PART-POWER"))]
+    fr = min(real, key=lambda r: (float(r["weeks_expected"]), float(r["price_ex_facility_expected_usd"])))
+    faster_note = ""
+    if float(fr["weeks_expected"]) < float(Fp["weeks_expected"]) - 0.04:
+        faster_note = (f" Without R-USED-OK, [`{short(fr['id'])}`](front/bom/{fr['id']}.md) is "
+                       f"{float(Fp['weeks_expected']) - float(fr['weeks_expected']):.1f} weeks faster, at "
+                       f"{usd(fr['price_ex_facility_expected_usd'])} all-in, but its laser ({fr['laser']}) has no "
+                       "return window or guarantee.")
     head = [
         f"Run of {summ['run_utc']}: **{summ['n']:,} designs where BYU only assembles, {summ['n_safe']:,} pass the "
         f"strict safety gate, {summ['n_front']} on the front** (all assembled; no bought machine is on it). With BYU's "
@@ -96,10 +106,10 @@ def main():
         f"({float(K['weeks_low']):.1f}-{float(K['weeks_high']):.1f}), **{usd(K['price_ex_facility_expected_usd'])} "
         f"all-in** ({usd(K['price_ex_facility_low_usd'])}-{usd(K['price_ex_facility_high_usd'])}) with CB 154's "
         f"facility work apart; {usd(K['price_expected_usd'])} with it.",
-        f"- **The fastest real part:** [`{short(pf)}`](front/bom/{pf}.md), function "
+        f"- **The fastest real part, with the requirements applied:** [`{short(pf)}`](front/bom/{pf}.md), function "
         f"{float(Fp['function_score']):.2f}, {float(Fp['weeks_expected']):.1f} weeks to first coupons on the Ø40 "
         f"plate, {usd(Fp['price_ex_facility_expected_usd'])} all-in ({usd(Fp['price_expected_usd'])} with facility "
-        "work).",
+        "work)." + faster_note,
         f"- **The knee by the optimizer's own rule** (nearest the ideal corner): [`{short(knee)}`](front/bom/{knee}.md), "
         f"{float(byid[knee]['weeks_expected']):.1f} weeks, {usd(byid[knee]['price_ex_facility_expected_usd'])} all-in, "
         f"function "
@@ -186,8 +196,15 @@ def main():
     import evaluate as E
     import space as S
     import requirements_check as RC2
+    import run_front as RF
     d = {v: K[v] for v in S.ORDER}
     full = E.evaluate(d, detail=True)
+    def src(x, n=150):                 # a line's source, cut at a word, its paths and PRs linked from this README
+        x = str(x)
+        if len(x) > n:
+            x = x[:n].rsplit(" ", 1)[0].rstrip(",;(") + " …"
+        return RF.linkify(x, up="../../")
+
     M = ["| All-in line | Low | Expected | High | Source |", "|---|---:|---:|---:|---|"]
     fac_rows = [row for row in full["rows"] if any(k in str(row[0]) for k in E.FACILITY_ROW_KEYS)]
     fac_cont = [E.CONTINGENCY * sum(row[i + 1] for row in fac_rows) for i in range(3)]
@@ -195,7 +212,7 @@ def main():
         if row in fac_rows:
             continue
         vals = list(row[1:4])
-        note = str(row[5])[:110]
+        note = src(row[5])
         if str(row[0]).startswith("Contingency"):          # its share on the facility rows goes with them, below
             vals = [vals[i] - fac_cont[i] for i in range(3)]
             note = "not on labor; on the facility rows it is listed with them"
@@ -204,7 +221,7 @@ def main():
              f"**{usd(K['price_ex_facility_expected_usd'])}** | **{usd(K['price_ex_facility_high_usd'])}** | |")
     for row in fac_rows:
         M.append(f"| Facility work: {row[0][:100]} | {usd_line(row[1])} | {usd_line(row[2])} | {usd_line(row[3])} | "
-                 f"{str(row[5])[:110]} |")
+                 f"{src(row[5])} |")
     M.append(f"| Facility work: its 10 % contingency | {usd_line(fac_cont[0])} | {usd_line(fac_cont[1])} | "
              f"{usd_line(fac_cont[2])} | |")
     M.append(f"| **With facility work** | **{usd(K['price_low_usd'])}** | **{usd(K['price_expected_usd'])}** | "

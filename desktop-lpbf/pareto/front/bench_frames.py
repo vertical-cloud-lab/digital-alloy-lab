@@ -99,6 +99,10 @@ def main():
                plan=dict(front=int(plan_front.sum()), knee=knee(plan_front, "function_score"), picks=plan_picks),
                bench=dict(front=int(new_front.sum()), knee=knee(new_front, "function_bench"), picks=new_picks,
                           frames=d[new_front]["frame"].value_counts().to_dict()))
+    drop = (d["function_score"] - d["function_bench"])[plan_front]
+    res["front_drop"] = dict(min=round(float(drop.min()), 3), max=round(float(drop.max()), 3),
+                             by_frame={k: [round(float(v.min()), 3), round(float(v.max()), 3)]
+                                       for k, v in drop.groupby(d[plan_front]["frame"])})
     left = sorted(set(d[plan_front]["id"]) - set(d[new_front]["id"]))
     joined = sorted(set(d[new_front]["id"]) - set(d[plan_front]["id"]))
     res["left_front"], res["joined_front"] = left, joined
@@ -124,6 +128,9 @@ def main():
         L.append(f"| {k} | {v['rigid_Hz']} | {v['rigid_basis']} | {v['bench_Hz']} | {v['s_frame_plan']} | "
                  f"{v['s_frame_bench']} |")
     L += ["", f"**R-FRAME-60HZ** misses on every frame (at most {max(bench.values()):.1f} Hz on the bench).", "",
+          f"**The function** of the {res['plan']['front']} points on the front as run falls by "
+          f"{res['front_drop']['min']:.3f}-{res['front_drop']['max']:.3f} ("
+          + ", ".join(f"{k} {v[0]:.3f}-{v[1]:.3f}" for k, v in res["front_drop"]["by_frame"].items()) + ").", "",
           f"**The front:** {res['plan']['front']} points as run, {res['bench']['front']} on the bench "
           f"({', '.join(f'{k} {v}' for k, v in res['bench']['frames'].items())}); {len(left)} leave, "
           f"{len(joined)} join.", "",

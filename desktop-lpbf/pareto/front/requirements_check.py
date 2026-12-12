@@ -274,14 +274,15 @@ def main(front_csv=HERE / "front.csv"):
           "(a task, such as the industrial hygienist's review before the T3 bed, is allowed), print a real part "
           "(R-PART-GAS, R-PART-SPREAD, R-PART-POWER) and have a return window or guarantee on the laser (R-USED-OK). "
           f"{len(picks['set'])} of {n} points are left.", "",
-          "| Pick | Point | Function | Weeks (low / exp / high) | Price expected, all-in | Without facility work |",
+          "| Pick | Point | Function | Weeks (low / exp / high) | All-in, expected (facility work apart) | "
+          "With facility work |",
           "|---|---|---:|---|---:|---:|"]
     byid = {r["id"]: r for r in rows}
     for role, pid in picks["picks"].items():
         r = byid[pid]
         L.append(f"| {role} | `{short(pid)}` | {float(r['function_score']):.2f} | {float(r['weeks_low']):.1f} / "
                  f"{float(r['weeks_expected']):.1f} / {float(r['weeks_high']):.1f} | "
-                 f"${r500(r['price_expected_usd']):,} | ${r500(r['price_ex_facility_expected_usd']):,} |")
+                 f"${r500(r['price_ex_facility_expected_usd']):,} | ${r500(r['price_expected_usd']):,} |")
     L.append("")
     (HERE / "requirements.md").write_text("\n".join(L))
     summ = {k: dict(v) for k, v in counts.items()}
@@ -315,7 +316,8 @@ def pick_with_requirements(rows, out):
         bars = [r for r in keep if r["bed"] in ("t3", "d40_then_t3")]
         if bars:
             picks["fastest E8 bars"] = min(bars, key=key)["id"]
-        picks["cheapest"] = min(keep, key=lambda r: float(r["price_ex_facility_expected_usd"]))["id"]
+        picks["cheapest, requirements applied"] = min(
+            keep, key=lambda r: float(r["price_ex_facility_expected_usd"]))["id"]
     return dict(set=[r["id"] for r in keep], picks=picks)
 
 

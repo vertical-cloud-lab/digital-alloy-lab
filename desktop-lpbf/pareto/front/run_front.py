@@ -268,9 +268,10 @@ _SHORT = {"configurations.csv": "desktop-lpbf/fast-track/analysis/out/configurat
 _GH = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 
 
-def linkify(text):
+def linkify(text, up="../../../../"):
     """A BOM page's sources as links: repository paths (full, or the lean run's short ones) to the files, from
-    front/bom/, and PR / issue numbers to GitHub. Only paths that exist are linked."""
+    front/bom/ (`up` climbs to the repository's root from the page), and PR / issue numbers to GitHub. Only paths
+    that exist are linked."""
     import re
 
     def path_link(m):
@@ -287,8 +288,9 @@ def linkify(text):
                 return raw
         if not (_ROOT / full).exists():
             return raw
-        return f"[{path}](../../../../{full}){tail}"
-    out = re.sub(r"(?<![\w/\[(])(?:desktop-lpbf/[\w./-]+|configurations\.csv|(?:lean|fab|flat)/[\w./-]+)", path_link, text)
+        return f"[{path}]({up}{full}){tail}"
+    out = re.sub(r"(?<![\w/\[])(?<!\]\()(?:desktop-lpbf/[\w./-]+|configurations\.csv|(?:lean|fab|flat)/[\w./-]+)",
+                 path_link, text)
     out = re.sub(r"\bPR #?(\d{3})\b", lambda m: f"[PR {m.group(1)}]({_GH}/pull/{m.group(1)})", out)
     out = re.sub(r"\bissue #?(\d{3})\b", lambda m: f"[issue {m.group(1)}]({_GH}/issues/{m.group(1)})", out)
     out = re.sub(r"(?<![\w\[/])#(\d{3})\b", lambda m: f"[#{m.group(1)}]({_GH}/issues/{m.group(1)})", out)
@@ -348,9 +350,11 @@ def bom(r, folder):
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
+    ex = _ex_fac(r)
     md = [f"# {r['id']}", "", f"- Function score {r['function']:.3f}; weeks {r['weeks'][0]:.1f} / {r['weeks'][1]:.1f} / "
-          f"{r['weeks'][2]:.1f} (first print {r['date'][0]} / {r['date'][1]} / {r['date'][2]}, {r['milestone']}); "
-          f"all-in ${r['price'][0]:,.0f} / ${r['price'][1]:,.0f} / ${r['price'][2]:,.0f}",
+          f"{r['weeks'][2]:.1f} (first print {r['date'][0]} / {r['date'][1]} / {r['date'][2]}, {r['milestone']})",
+          f"- All-in ${ex[0]:,.0f} / ${ex[1]:,.0f} / ${ex[2]:,.0f}, with CB 154's facility work apart "
+          f"(R-FACILITY-APART); with it ${r['price'][0]:,.0f} / ${r['price'][1]:,.0f} / ${r['price'][2]:,.0f}",
           f"- Safety: {'pass' if r['safety'] else 'FAIL'}" + (f"; conditions: {'; '.join(r['safety_conditions'])}"
                                                                if r["safety_conditions"] else ""), "",
           "## The levels", ""]
@@ -358,10 +362,17 @@ def bom(r, folder):
         if d.get(v) not in (None, "na"):
             L = S.LEVELS[v][d[v]]
             md.append(f"- **{v}**: {L.label} ({L.status}; {linkify(L.source)})")
-    md += ["", "## The all-in lines (low / expected / high)", "", "| Line | Low | Expected | High | Note |",
-           "|---|---:|---:|---:|---|"]
+    md += ["", "## The price's lines (low / expected / high)", "",
+           "Lines marked *facility work* are CB 154's: the circuits, the cooling work, the exhaust run and the field "
+           "evaluation. The all-in leaves them out, as R-FACILITY-APART asks; the 10 % contingency covers them too, "
+           "so its facility share is left out of the all-in as well.", "",
+           "| Line | Low | Expected | High | Note |", "|---|---:|---:|---:|---|"]
     for row in full["rows"]:
-        md.append(f"| {row[0]} | ${row[1]:,.0f} | ${row[2]:,.0f} | ${row[3]:,.0f} | {linkify(str(row[5]))} |")
+        name = f"{row[0]} (*facility work*)" if any(k in str(row[0]) for k in E.FACILITY_ROW_KEYS) else row[0]
+        md.append(f"| {name} | ${row[1]:,.0f} | ${row[2]:,.0f} | ${row[3]:,.0f} | {linkify(str(row[5]))} |")
+    md += [f"| **All-in, facility work apart** | **${ex[0]:,.0f}** | **${ex[1]:,.0f}** | **${ex[2]:,.0f}** | |",
+           f"| **With facility work** | **${r['price'][0]:,.0f}** | **${r['price'][1]:,.0f}** | "
+           f"**${r['price'][2]:,.0f}** | |"]
     md += _vendor_table(rows, full)
     lab_note = next((x[5] for x in full["rows"] if str(x[0]).startswith("Assembly and commissioning labor")), "")
     cab = next((x[0] for x in full["rows"] if str(x[0]).startswith("Control cabinet build")), "")
