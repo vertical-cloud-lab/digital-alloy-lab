@@ -21,7 +21,11 @@ gives is labeled an estimate.
    | [`EL-CIRC-D`](options.csv) | new circuit | new circuit | 2 | two new branch circuits | 14 / 28 / 56 |
 
    Every plan that uses 1PA-12 needs the Mastrex MX120 not to be coming. Lead days come from the gate's
-   CIRCUIT_CONFIRM and CIRCUIT_NEW weeks; the receptacle change is an estimate. Everything on one circuit fails
+   CIRCUIT_CONFIRM and CIRCUIT_NEW weeks; the receptacle change is an estimate. **Read the laser's label first.**
+   IPG publishes no input current for the YLR-300-AC: 8.8 A is its 1,000 W AC input (GoPhotonics) at power factor
+   0.95. If the label shows more than 12.0 A, the PC and monitor can't share its circuit. They go on the counter
+   circuit 1PA-20; a PC alone leaks less than a GFCI's 5 mA trip. A lab or retail PC in place of the Dell (3 A) must
+   show at most 6.2 A beside the laser, or 3.1 A beside the right-sized cabinet. Everything on one circuit fails
    ([`EL-CIRC-ONE`](options.csv)). Facilities decides; the asks are under
    [Day 0](#day-0-what-to-ask-and-order).
 2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 23.1 A, over the 16 A that one
@@ -152,7 +156,8 @@ gives is labeled an estimate.
 ## Day 0: what to ask and order
 
 Ask Facilities (one request, by Dec 14):
-1. Is 1PA-12 free, or is the MX120 still coming?
+1. Is 1PA-12 free, or is the MX120 still coming? (And ask the laser's seller for a photo of its label: the input
+   current decides whether the PC can share its circuit.)
 2. Is 1PA-3,5's Type F receptacle installed and unused? What is its breaker, and is panel 1PA 208Y/120 V?
 3. May the cabinet use 1PA-10 or 1PA-14 until its instrument arrives?
 4. Revise R4939 for a new 120 V 20 A circuit for the cabinet. It takes 2-8 weeks, so ask now even if a borrowed

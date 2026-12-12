@@ -937,6 +937,22 @@ def build(G, gate_src, pb, reads):
                 f"The safety run's options.csv (claude/pareto-safety-20261212) also prices "
                 f"{overlap[r['option_id']]}: count these parts once.")
 
+    # ---------------- the laser's label: IPG publishes no input current for the YLR-300-AC ----------------
+    # 8.8 A is 1,000 W of AC input (GoPhotonics) at a power factor of 0.95. If its label (the nameplate a strict reading
+    # uses) shows more than 16 - 3.0 (the Dell's 3 A) - 1.0 (monitor, estimate) = 12.0 A, the PC and monitor leave the
+    # laser's circuit.
+    label_note = ("The laser's 8.8 A is its 1,000 W AC input (GoPhotonics) at power factor 0.95: IPG's data sheet gives "
+                  "no input current. If the unit's label shows more than 12.0 A, put the PC and monitor on the counter "
+                  "circuit 1PA-20 (a PC alone leaks under GFCI's 5 mA trip) and leave the laser alone on its circuit. "
+                  "A lab or retail PC in place of the Dell (3 A) must show at most 6.2 A at 115 V here "
+                  "(16 - 8.8 - 1.0), or at most 3.1 A beside the right-sized cabinet (EL-CIRC-A).")
+    for r in rows:
+        if r["option_id"] in ("EL-CIRC-A-PC", "EL-CIRC-B", "EL-CIRC-BORROW", "EL-CIRC-D"):
+            fm = json.loads(r["function_metrics"] or "{}")
+            fm["laser_label_limit_A"] = "12.0 A with the PC and monitor on the same circuit"
+            r["function_metrics"] = metrics(**fm)
+            r["notes"] = (r["notes"] + " " if r["notes"] else "") + label_note
+
     # ---------------- the schedule check (schedule.py -> out/controls-schedule.json, from the last run) ----------
     sched_file = OUT / "controls-schedule.json"
     if sched_file.exists():
