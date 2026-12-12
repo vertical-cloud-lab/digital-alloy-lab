@@ -1,0 +1,34 @@
+Laser options and what ftctl needs for each (hours: estimate, low/expected/high)
+
+ylr-400-sm-eos   IPG YLR-400-SM-EOS, used (208/240 V) (400 W; 200-240 VAC (label: 10 A))
+                 backend: ftctl.hw.ipg.IpgYlr (exists)
+                 power: RTC ANALOG OUT -> analog input; LASERON -> modulation; interlock: 2 loops (24-pin YLR guide); the EOS unit shows INTERLOCK, MODULATION INPUT and RESET connectors
+                 work: arrival checks: port, baud, command set (its connectors differ from the guide) (2-8 h, ~4 h)
+ylr-300-ac       IPG YLR-300-AC, new or used (100-240 V) (300 W; 100-240 VAC single-phase (IPG data sheet 2/26))
+                 backend: ftctl.hw.ylr_ac.IpgYlrAc (this run): RS-232 57,600 8N1 or TCP 10001; simulated unit YlrAcSim
+                 power: analog (as drawn) or serial setpoint (SDC); LASERON -> modulation in both; interlock: hardware interlock; 2 loops assumed as the YLR guide (confirm)
+                 work: arrival checks: port or IP, key position for remote EMON, analog range, interlock pinout, the STA bit for an open interlock (2-8 h, ~4 h)
+ylr-200-ac       IPG YLR-200-AC, used (200 W; 100-240 VAC)
+                 backend: ftctl.hw.ylr_ac.IpgYlrAc (same series)
+                 power: as the YLR-300-AC; interlock: as the YLR-300-AC
+                 work: as the YLR-300-AC; 200 W limits the scan speed (process run) (2-8 h, ~4 h)
+ylr-500-ac       IPG YLR-500-AC, used (500 W; 200-240 VAC (IPG data sheet 2/26))
+                 backend: ftctl.hw.ylr_ac.IpgYlrAc (same series)
+                 power: as the YLR-300-AC; interlock: as the YLR-300-AC; HLC-8 output (no affixed collimator above 400 W)
+                 work: as the YLR-300-AC, plus a 208/240 V circuit and the HLC-8 collimator (2-8 h, ~4 h)
+ylm-ac           IPG YLM-200/300/400-AC (48 V module) (300 W; 48 VDC from a bought supply)
+                 backend: none yet: its interface manual not read; probably the YLR command set (confirm)
+                 power: analog or serial (confirm); interlock: confirm on the data sheet
+                 work: a backend (or the YLR-AC one if the command set matches) and the 48 V supply's wiring (8-20 h, ~12 h)
+spi-qube-ac      SPI redPOWER QUBE AC 300/500 (300 W; 100-240 VAC (SPI data sheet: 5-12 A / 8-20 A))
+                 backend: none yet: a new driver for SPI's serial protocol (its interface manual not read)
+                 power: analog power input + gate (confirm); interlock: confirm on the data sheet
+                 work: a new backend, its fake unit and tests; the STA-bit map for the supervisor (16-40 h, ~28 h)
+jpt-cw           JPT CW-300/500 single-mode (48 V module) (300 W; 48 VDC from a bought supply)
+                 backend: analog only: 0-10 V power, TTL enable and gate, alarm output, all on the I/O node (no serial status)
+                 power: scan card ANALOG OUT -> 0-10 V; LASERON -> gate; enable from an I/O output; interlock: 1 loop typical: the second safety output must cut its 48 V supply (K5 + feedback, interlock_bought.py)
+                 work: a small analog-laser backend on the I/O node (enable, alarm in), K5 contactor wiring (8-24 h, ~16 h)
+raycus-c         Raycus RFL-C330 (48 V module, water-cooled) (330 W; 48 VDC from a bought supply, plus a chiller)
+                 backend: analog only, as JPT
+                 power: as JPT; interlock: as JPT
+                 work: as JPT, plus the chiller's flow switch into the chain (8-24 h, ~16 h)

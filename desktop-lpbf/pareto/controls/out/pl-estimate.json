@@ -1,0 +1,62 @@
+{
+ "function": "lid opened -> emission stops (LAS-07's guard function, PLr d by the safety run's risk graph)",
+ "input": {
+  "what": "the lid's tongue switch: two positive-opening NC contacts, one actuator (IDEM INCH-3 here; the D4NS the same way from its own B10D)",
+  "category": 3,
+  "b10d": 1500000.0,
+  "nop_per_year": 5000,
+  "mttfd_per_contact_years": 3000,
+  "t10d_years": 300,
+  "mttfd_per_channel_years": 100.0,
+  "mttfd_symmetrized_years": 100.0,
+  "mttfd_class": "high",
+  "dc_avg": "medium (90-99 %), ISO/TR 24119's cap for two guards in one series chain; 99 % for the lid alone",
+  "ccf": "65 points needed: separation 15, overvoltage protection 15, environment 25 + 10 (as IFA's examples)",
+  "fault_exclusion": "breakage of the single actuator (tongue), reasoned as in IFA Example 17 (guard 2)",
+  "pl": "d",
+  "why": "Category 3, MTTFD high, DCavg medium: at least the bar chart's PL d. The IFA's Examples 17 and 18 reach PL d (1.6-2.1e-7 per hour) at Category 3 with MTTFD high and DCavg only low, so medium does at least as well"
+ },
+ "logic": {
+  "what": "safety relay or controller: G9SE-201, LG5925, PNOZ s4 or SC10-2roe",
+  "pl": "e",
+  "why": "PL e / Category 4 by its maker, so its PFHD is below 1e-7 per hour"
+ },
+ "outputs": {
+  "YLR loops only (as drawn)": {
+   "pl": null,
+   "why": "the YLR's two interlock loops end inside the laser; no IPG document found gives their category, PL or MTTFD, and two loops into one device aren't two independent channels unless its maker says so. A subsystem with no PL leaves the function's PL unknown (IFA formula 5 and Table 6.7)"
+  },
+  "YLR loops + IPG's written rating": {
+   "pl": "d (if IPG states PL d or better)",
+   "why": "if IPG states the loops' category and PFHD (or PL), the output subsystem takes that"
+  },
+  "YLR loops + two contactors with mirror contacts": {
+   "pl": "d",
+   "mttfd_per_contactor_years": 4000,
+   "t10d_years": 400,
+   "mttfd_per_channel_years": 100.0,
+   "mttfd_symmetrized_years": 100.0,
+   "dc": "99 % (mirror contacts read back by the relay's feedback loop)",
+   "why": "two contactors in series in the laser's supply (120 V, or 208 V in plan C), opened by the relay, each with a mirror contact in its feedback loop, so a welded one blocks the next reset: Category 3 with MTTFD high and DC high, independent of the laser's internals. That is the contactor stage of the IFA's Examples 17 and 18 (and the mains contactor of its Example 10), and a published two-contactor case reaches PL d (Poisson et al. 2016, through Edison). Category 3 is claimed: Category 4 would also need high DC throughout and an accumulation of undetected faults covered, and the 65 CCF points apply to Category 3 too; PL d is all the gate asks. The laser's loops still open too, as an extra measure"
+  }
+ },
+ "function_pl": {
+  "YLR loops only (as drawn)": null,
+  "YLR loops + IPG's written rating": "d",
+  "YLR loops + two contactors with mirror contacts": "d"
+ },
+ "contactor_stage": {
+  "parts": "2 x Schneider LC1D09BD (TeSys D, 9 A AC-3, 24 V DC coil, 1 NO + 1 NC; its NC auxiliary is a mirror contact, Schneider FAQ FA136111), a small box with an inlet and an outlet on the laser's cord",
+  "byu_hours": [
+   2.7,
+   4.5,
+   7.6
+  ],
+  "spare_output": "needs a third safety output for the coils: the third NO contact of the LG5925 or the PNOZ s4, or one of the SC10-2roe's six; the G9SE-201's two both drive the laser's loops"
+ },
+ "notes": [
+  "The whole chain's DCavg is capped by series masking (ISO/TR 24119); the lid alone would be 99 %.",
+  "The B10D values give MTTFD far above the 100-year cap: the switch stays at the cap up to about 600 lid openings a working day and in the high class (30 years or more) up to about 2,000, so the operations-per-year estimate doesn't change the PL. T10D binds first: the switch outlasts the 20-year mission time up to about 300 openings a working day, and the contactors do if their electrical durability (B10) is at least about 50,000 operations (MTTFD alone needs 25,000). Past either, replace the part at T10D; the PL holds.",
+  "IPG may say whether cutting the laser's mains at each lid opening is acceptable; if not, ask for the loops' rating instead."
+ ]
+}

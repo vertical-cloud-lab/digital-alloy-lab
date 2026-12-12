@@ -1,0 +1,57 @@
+{
+ "rule": "Mean Well SDR installation manual: 5 mm left and right, 40 mm above, 20 mm below",
+ "rows": [
+  {
+   "case": "as drawn: SDR-240-24 on rail A, ducts full width",
+   "bottom_y": 403.97,
+   "top_y": 529.17,
+   "above_mm": 5.3,
+   "below_mm": 2.0,
+   "ok": false
+  },
+  {
+   "case": "as drawn: HDR-150-15 / HDR-60-5 on rail A (their manual not read here)",
+   "bottom_y": 421.0,
+   "top_y": 511.0,
+   "above_mm": 23.5,
+   "below_mm": 19.0,
+   "ok": null
+  },
+  {
+   "case": "right-sized: SDR-480-24 on rail B's free end, ducts full width",
+   "bottom_y": 242.97,
+   "top_y": 368.17,
+   "above_mm": -0.2,
+   "below_mm": -0.0,
+   "ok": false
+  },
+  {
+   "case": "ducts stopped short: SDR on rail A (above: the panel's top edge; below: rail B's tallest device, the G9SE-201)",
+   "above_mm": 42.3,
+   "below_mm": 37.0,
+   "ok": true
+  },
+  {
+   "case": "ducts stopped short: SDR-480-24 on rail B under rail A's HDR-150-15 (below: rail C's tallest device, the SSR heat sink)",
+   "above_mm": 52.8,
+   "below_mm": 44.5,
+   "ok": true
+  },
+  {
+   "case": "ducts stopped short: SDR-480-24 on rail B under rail A's Q1-Q4 breakers (below: rail C's tallest device, the SSR heat sink)",
+   "above_mm": 45.6,
+   "below_mm": 44.5,
+   "ok": true
+  },
+  {
+   "case": "ducts stopped short: SDR-480-24 on rail B under rail A's SDR-240-24 or SDR-120-24 (below: rail C's tallest device, the SSR heat sink)",
+   "above_mm": 35.8,
+   "below_mm": 44.5,
+   "ok": false
+  }
+ ],
+ "rail_b_free_mm": 154.4,
+ "rail_b_needed_mm": 140.5,
+ "sdr480_front_above_panel_mm": 141.4,
+ "panel_to_door_mm": 186.6
+}
