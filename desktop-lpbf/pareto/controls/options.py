@@ -366,18 +366,55 @@ def build(G, gate_src, pb, reads):
                     "HDR-150-15, SDR-240-24, the Zaber brick and the HRP-600-24)",
         vendor="Mean Well (distributors)", part_numbers="HRP-150-15 x2, SDR-120-24, HRP-150-48, SDR-480-24", qty=5,
         cost_low_usd=round(rs_low, 2), cost_exp_usd=round(rs_exp, 2), cost_high_usd=round(rs_exp * 1.25, 2),
-        lead_days_low=3, lead_days_exp=5, lead_days_high=14, byu_hours=0, safety_pass=ok, safety_notes=note,
+        lead_days_low=3, lead_days_exp=5, lead_days_high=14, byu_hours=2.0, safety_pass=ok, safety_notes=note,
         function_metrics=metrics(circuits_needed=1, peak_current=f"{np_right['t3|SDR-480-24']} A machine nameplate "
                                                                  f"(as drawn {np_drawn['t3|HRP-600-24']} A)",
                                  nameplate_without_pc=f"{cab_right_sdr:.1f} A",
-                                 integration_hours="0 h (same rail positions and wiring as drawn, estimate)"),
+                                 integration_hours="2.0 h over hours.py's panel (estimate): the three HRP-150s are "
+                                                   "enclosed supplies, not DIN rail, so they are screwed to the back "
+                                                   "panel (drill and tap); and a cable from the 48 V supply's "
+                                                   "terminals to the stages' power plug"),
         status="quote", source_url=reads["sdr480_dk"]["url"], read_utc=reads["sdr480_dk"]["read_utc"],
         notes=(f"Prices: HRP-150-15 ${rs['h15'][0]:.2f}-{rs['h15'][1]:.2f} (search results), SDR-120-24 "
                f"${rs['s120']:.2f} (Master Electronics, 1,993 in stock, opened), HRP-150-48 ${rs['h48']:.2f} (Master "
                f"Electronics, 17 in stock, opened), SDR-480-24 ${rs['s480']:.2f} (Digi-Key, 196 in stock, opened). "
                "The SDR-120-24 page shows end-of-life labels and the HRP-150-48 is no longer manufactured: buy now "
                "or pick their successors before ordering. Currents from Mean Well's data sheets. Brings a strict "
-               "nameplate sum under 16 A so one 20 A circuit carries the machine."))
+               "nameplate sum under 16 A so one 20 A circuit carries the machine. The HRP-150s are enclosed "
+               "supplies: they go on the back panel where the HRP-600-24 was, not on rail A (check the layout in "
+               "CAD). EL-PSU-RIGHT-DIN keeps everything on DIN rail, with less margin."))
+
+    # ---------------- all-DIN-rail variant: keeps the HDR-150-15 pair; the PC must go on the laser's circuit ----------------
+    din_cab = round(np_drawn["t3|SDR-480-24"] - PC_A - (2.6 - 1.4) - (2.5 - 1.4), 1)   # SDR-240->SDR-120-24, PS14S->SDR-120-48
+    ok_din, note_din = gate_eval(G, "EL-PSU-RIGHT-DIN", {"electrical": {"circuits": [
+        circ("1PA-12", [round(laser_pc, 1)], assigned=MX120, pending=True),
+        circ("new 120 V 20 A (cabinet)", [din_cab], new=True)]}}, areas=("electrical",))
+    s48 = float(reads["sdr12048_master"]["price_usd"])
+    din_low = rs["s480"] + rs["s120"] + s48
+    din_exp = din_low + 15.0                                     # + a 48 V cable to the stages' plug (estimate)
+    add(option_id="EL-PSU-RIGHT-DIN", area="electrical",
+        description="Right-sized supplies, all on DIN rail: SDR-480-24 for the heaters, SDR-120-24 for the 24 V "
+                    "control, SDR-120-48 for the stages (in place of the HRP-600-24, SDR-240-24 and the Zaber "
+                    "brick); keeps the 2 x HDR-150-15 and the HDR-60-5. The PC goes on the laser's circuit.",
+        vendor="Mean Well (distributors)", part_numbers="SDR-480-24, SDR-120-24, SDR-120-48", qty=3,
+        cost_low_usd=round(din_low, 2), cost_exp_usd=round(din_exp, 2), cost_high_usd=round(din_exp * 1.25, 2),
+        lead_days_low=3, lead_days_exp=5, lead_days_high=14, byu_hours=0.5, safety_pass=ok_din,
+        safety_notes=note_din + f" (cabinet {din_cab} A by nameplate on its own 20 A circuit; laser, PC and monitor "
+                                f"{laser_pc:.1f} A on 1PA-12)",
+        function_metrics=metrics(circuits_needed=1, peak_current=f"{din_cab} A cabinet nameplate without the PC (of "
+                                                                 f"16 A); {din_cab + PC_A:.1f} A with it, which fails",
+                                 nameplate_without_pc=f"{din_cab} A",
+                                 integration_hours="0.5 h over hours.py's panel (estimate): DIN-rail swaps, and a "
+                                                   "cable from the 48 V supply's terminals to the stages' power plug"),
+        status="quote", source_url=reads["sdr12048_master"]["url"], read_utc=reads["sdr12048_master"]["read_utc"],
+        notes=(f"Prices: SDR-480-24 ${rs['s480']:.2f} (Digi-Key, 196 in stock), SDR-120-24 ${rs['s120']:.2f} "
+               f"(Master Electronics, 1,993 in stock), SDR-120-48 ${s48:.2f} (Master Electronics, 229 in stock), all "
+               "opened; plus a $15 cable (estimate). Both SDR-120 pages show end-of-life labels: buy now or pick "
+               "the successors. Input currents from Mean Well's data sheets (SDR-120: 1.4 A at 115 VAC). The "
+               "SDR-120-48 gives 2.5 A at 48 V; the stages draw at most 0.95 + 0.35 A (ftctl/hw/zaber.py). "
+               f"Margin is {16 - din_cab:.1f} A against EL-PSU-RIGHT's {16 - cab_right_sdr:.1f} A, so a PC or "
+               "monitor plugged into the cabinet's circuit takes it over. Rail space for the SDR-480-24 (85.5 mm) "
+               "and SDR-120-48 (40 mm) not checked in CAD."))
 
     # ---------------- cords, plugs, lockout, disconnect, inrush ----------------
     r = reads["masterlock487"]

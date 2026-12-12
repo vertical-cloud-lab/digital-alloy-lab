@@ -2,9 +2,9 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 85 rows, and each one was checked with the safety run's gate (`gate.py` 1.5). Eight fail it: four on
+There are 86 rows, and each one was checked with the safety run's gate (`gate.py` 1.5). Eight fail it: four on
 purpose, kept so the reason is on record, and four as findings. Costs and lead times are today's reads
-([`reads.csv`](reads.csv), 117 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 118 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -34,7 +34,11 @@ gives is labeled an estimate.
    cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). By load it is 14.0 A at warm-up and 11.0 A held.
    Power-factor-corrected supplies sized to the load bring the nameplate sum to **15.9 A**, or **12.9 A** without
    the PC, for $390.64 at today's prices ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
-   SDR-120-24 and HRP-150-48. The gate uses the nameplate sum: a panel's full-load current is the sum of its loads'
+   SDR-120-24 and HRP-150-48. The HRP-150s are enclosed supplies, not DIN-rail units, so they are screwed to the back
+   panel (about 2 h more, estimate). An all-DIN-rail set ([`EL-PSU-RIGHT-DIN`](options.csv), $281.70) swaps only the
+   heater, 24 V and stage supplies (SDR-480-24, SDR-120-24, SDR-120-48). It comes to 15.2 A without the PC, which
+   passes with 0.8 A to spare as long as the PC stays on the laser's circuit. Both SDR-120 pages show end-of-life
+   labels. The gate uses the nameplate sum: a panel's full-load current is the sum of its loads'
    rated input currents (NEC 409.20, NFPA 79, UL 508A practice; Edison's check agrees). Facilities may still accept the
    load figure. The **15.2 A** that [`control/power-budget.csv`](../../fast-track/control/power-budget.csv) gives for
    circuit B is used by the 120 V laser study, the gate's baseline and the optimizer. It is not a nameplate sum: only
@@ -201,7 +205,7 @@ Ask Facilities (one request, by Dec 14):
 
 Order from stock on day 0:
 - the cabinet's parts, with the enclosure from AutomationDirect;
-- the right-sized supplies;
+- the right-sized supplies (EL-PSU-RIGHT, or EL-PSU-RIGHT-DIN if the rail layout is to stay as drawn);
 - the G9SE-201 and the station;
 - the D4NS switches;
 - the MCC HATs (Digi-Key had 49 MCC 128s);
@@ -330,7 +334,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 | File | What |
 |---|---|
-| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 85 rows; `out/gate-results.json` has each gate call |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 86 rows; `out/gate-results.json` has each gate call |
 | [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |
