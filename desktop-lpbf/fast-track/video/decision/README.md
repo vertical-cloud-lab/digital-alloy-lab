@@ -4,22 +4,24 @@ A narrated video that compares the desktop LPBF fast track's options (the machin
 made, power and cooling in CB 154) on cost, dates, performance and risk. It ends with six configurations side by
 side and a recommendation.
 
-**Video:** https://youtu.be/JgtzrobaLdU (26:55, public, on the BYU Vertical Cloud Lab channel; uploaded 2026-12-12)
+**Video:** https://youtu.be/oSsRTbREyzc (28:39, public, on the BYU Vertical Cloud Lab channel; uploaded 2026-12-12)
 
-This is version 3. It supersedes [version 2](https://youtu.be/kzvd8kmrozY) (14:54), which showed its charts with no
-tool, settings or references, and which recommended B: FT-1 with the used 400 W laser on 208/240 V.
+This is version 3.1. It supersedes [version 2](https://youtu.be/kzvd8kmrozY) (14:54), which showed its charts with no
+tool, settings or references, and which recommended B: FT-1 with the used 400 W laser on 208/240 V. It also corrects
+[version 3](https://youtu.be/JgtzrobaLdU) (26:55), uploaded earlier the same day; see
+[Corrections in version 3.1](#corrections-in-version-31).
 
 **Chapters**
 
-- [0:00](https://youtu.be/JgtzrobaLdU?t=0) The decision
-- [1:24](https://youtu.be/JgtzrobaLdU?t=84) The machine, stage by stage
-- [4:05](https://youtu.be/JgtzrobaLdU?t=245) The laser
-- [8:27](https://youtu.be/JgtzrobaLdU?t=507) Power and cooling in CB 154
-- [9:33](https://youtu.be/JgtzrobaLdU?t=573) The made parts
-- [11:47](https://youtu.be/JgtzrobaLdU?t=707) The schedule from a Monday order
-- [13:22](https://youtu.be/JgtzrobaLdU?t=802) What the simulations show
-- [19:58](https://youtu.be/JgtzrobaLdU?t=1198) What is still open, and the risks
-- [20:47](https://youtu.be/JgtzrobaLdU?t=1247) Six configurations and the recommendation
+- [0:00](https://youtu.be/oSsRTbREyzc?t=0) The decision
+- [1:34](https://youtu.be/oSsRTbREyzc?t=94) The machine, stage by stage
+- [4:15](https://youtu.be/oSsRTbREyzc?t=255) The laser
+- [9:06](https://youtu.be/oSsRTbREyzc?t=546) Power and cooling in CB 154
+- [10:20](https://youtu.be/oSsRTbREyzc?t=620) The made parts
+- [12:46](https://youtu.be/oSsRTbREyzc?t=766) The schedule from a Monday order
+- [14:29](https://youtu.be/oSsRTbREyzc?t=869) What the simulations show
+- [21:20](https://youtu.be/oSsRTbREyzc?t=1280) What is still open, and the risks
+- [22:11](https://youtu.be/oSsRTbREyzc?t=1331) Six configurations and the recommendation
 
 ## Version 3
 
@@ -33,7 +35,7 @@ each configuration's machine.
   source line names the file. A yellow tag marks every value that is an estimate. `methods.py` holds the panels, each
   line commented with the file and section it comes from. Crowded panels are split into states that follow the
   narration, so no text shrinks below 34 px (24.5 pt).
-- **The simulation chapter** grows from 1:46 to 6:36: an introduction naming the five models (the repo's own
+- **The simulation chapter** grows from 1:46 to 6:51 (6:36 in version 3): an introduction naming the five models (the repo's own
   thermal FE code, CalculiX 2.21, OpenFOAM v2406 with simpleFoam and k-ω SST, the run's droplet tracker, and PR 355's
   LAMMPS DEM), then one slide a result, each with its setup, check and reading guide.
 - **The plan is D:** FT-1 on 120 V with IPG's air-cooled 300 W YLR-300-AC and flat parts at rush
@@ -194,10 +196,10 @@ is a smaller re-encode of the one the video uses.
 visibility per joint (need: the group 0.70 visible, each mate's mating feature 0.90), PR 266's `video_qa.py` camera
 gate on the final file, its loudness, and the whole track heard back.
 
-- **Text:** 684 strings drawn; the smallest body text is 34 px (24.5 pt) and the smallest title 46 px (33.1 pt), at 1920 x 1080.
-- **Narration:** 88 passages, 4,182 words, each heard back by faster-whisper (median word match 0.934, lowest 0.649; the low ones are spellings such as "FT 0" and "500" for "and a half thousand"). The whole final track heard back end to end matches the script at 0.926, and all 21 differences of four words or more are spellings.
-- **Sound:** -16.3 LUFS integrated, true peak -1.0 dBFS; no black stretches; the end card holds 3 s after the last word.
-- **Camera gate:** passes in every chapter (0.0 jumps a minute over the whole video; the fastest chapter's 95th-percentile camera speed is 0.008 frame widths a second against a limit of 0.143).
+- **Text:** 689 strings drawn; the smallest body text is 34 px (24.5 pt) and the smallest title 46 px (33.1 pt), at 1920 x 1080. A table cell or row label that overruns its column now stops the build, as a panel that overflows already did.
+- **Narration:** 88 passages, 4,473 words, each heard back by faster-whisper (median word match 0.938, lowest 0.649; the low ones are spellings such as "FT 0" and "500" for "and a half thousand"). Four new passages were reworded after whisper heard "type plate" as "tight plate" and "unit's dates" as "unit states". The whole final track heard back end to end matches the script at 0.922. Of its 22 differences of four words or more, 21 are spellings; the other is a phrase whisper inserted ("the plate is at 0.4") where one of its 30 s windows split "1.4" (heard alone, that passage matches).
+- **Sound:** -16.3 LUFS integrated, true peak -0.8 dBFS; no black stretches; the end card holds 2.6 s after the last word (its own hold now, so a longer closing line can't shorten it).
+- **Camera gate:** passes in every chapter (0.1 jumps a minute over the whole video, against a limit of 10; the fastest chapter's 95th-percentile camera speed is 0.009 frame widths a second against a limit of 0.143).
 - **Contact sheet:** 17 chart slides, 37 stills pulled from the finished video, one per panel state; each shows its tool and setup, a reading guide and its source line ([`out/contact-charts.md`](out/contact-charts.md)).
 - **Assembly clips.** The active part is at least 89.6 % visible at every one of the 16 joints (need 70 %). A mating feature was measured at 8 of them, and the 90 % need is **met at 0 of those 8** when all of a feature's points are counted, and at 2 (`ft0-1`, `ft1v-1`) when only the points facing the camera are counted. Most of the shortfall is the section cut: points on the half that is cut away count as hidden. At `t3-5` the measure finds three mates (any part within 2 mm of the hopper group): the recoater's two cables (12 % and 0 % on the facing measure) and the well block (50 %).
 
@@ -239,7 +241,8 @@ four, and whether the schedule should also skip Presidents' Day (Feb 15, 2027), 
 later dates, by a working day at most.
 
 The renderer now also stops when a table cell or row label overruns its column, as it already did for panels. That
-caught three cells and a label column in version 3's layout, all now fixed.
+caught five table cells and one row label that ran into their neighbors, some from version 3 and some in this
+version's new wording; all are fixed.
 
 Version 3 stays public until someone with the channel's login sets it to unlisted or private: the upload token
 cannot change a video's privacy.

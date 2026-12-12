@@ -1,32 +1,31 @@
 {
- "video_id": "JgtzrobaLdU",
- "url": "https://youtu.be/JgtzrobaLdU",
- "version": 3,
- "supersedes": "kzvd8kmrozY (version 2, out/upload-v2.json), left as it is: Sterling's session handles version 2 and the playlist",
+ "video_id": "oSsRTbREyzc",
+ "url": "https://youtu.be/oSsRTbREyzc",
+ "version": "3.1",
+ "supersedes": "kzvd8kmrozY (version 2, out/upload-v2.json); it also corrects JgtzrobaLdU (version 3, out/upload-v3.json). Both are left as they are: the upload token cannot change a video's privacy, and Sterling's session handles version 2 and the playlist",
  "channel": "BYU Vertical Cloud Lab",
- "uploaded_utc": "2026-12-12T10:44:29Z",
- "published_utc": "2026-12-12T10:46:22Z",
+ "uploaded_utc": "2026-12-12T12:43:59Z",
+ "published_utc": "2026-12-12T12:44:56Z",
  "privacy": "public",
  "notify_subscribers": false,
- "duration": "26:55",
+ "duration": "28:39",
  "title_file": "out/title.txt",
  "description_file": "out/description.txt (the helper appends 'Requested in' and the triggering comment's link)",
- "read_back_utc": "2026-12-12T10:46:43Z",
+ "read_back_utc": "2026-12-12T12:45:03Z",
  "read_back": {
   "privacyStatus": "public",
   "uploadStatus": "processed",
   "processingStatus": "succeeded",
-  "duration": "PT26M55S",
+  "duration": "PT28M40S",
   "definition": "hd",
-  "description_characters": 4910,
+  "description_characters": 4935,
   "chapter_lines": 9,
-  "title": "Desktop LPBF fast track: which machine, laser and parts route? (decision video v3, PR 294)"
+  "title": "Desktop LPBF fast track: which machine, laser and parts route? (decision video v3.1, PR 294)"
  },
  "commits": {
-  "video_files": "8126bf9",
-  "sources_md": "ea3c305",
-  "description": "111a7e8",
+  "video_files": "7553d96",
+  "sources_md": "b3b372e",
+  "description": "707bbee",
   "analysis_files": "256a710"
- },
- "requested_in": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/378#issuecomment-7648515558"
+ }
 }
