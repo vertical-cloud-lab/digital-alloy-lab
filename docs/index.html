@@ -464,6 +464,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9h12v11M9 9V4h6v5M12 12v4"/></svg>
         <span>Printing</span>
       </a>
+      <a class="button" href="#corrosion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+        <span>Corrosion</span>
+      </a>
       <a class="button" href="#vertical">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="1.5"/><path d="M6 7h12M6 12h12M6 17h12"/></svg>
         <span>Vertical lab</span>
@@ -1019,7 +1023,36 @@
   </div>
 </section>
 
-<section id="vertical">
+<section id="corrosion">
+  <div class="container">
+    <h2>Corrosion screening on the CubXL</h2>
+    <div class="prose lead">
+      <p>Navy ships carry seawater in copper alloys: copper-nickel pipes and nickel-aluminum bronze propellers, made today by casting or rolling. Blown-powder directed energy deposition could print those parts and repair worn ones without a foundry, which is the copper version of this lab's loop in the <a href="#proposals">ONR Young Investigator proposal</a>. But every new printed alloy needs seawater corrosion data, and the standard immersion test takes a month or more.</p>
+      <p>So the lab is setting up the CubXL, a benchtop gantry robot run by an AI agent, to run the hour-long electrochemical screen by itself: it fills a small well on the specimen with substitute seawater, caps it with the electrodes, measures, keeps the used liquid for chemical analysis and photographs the spot, then moves to the next, about eight spots a night. The question it is built to answer is whether that hour predicts the month (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">the build, #264</a>; <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/306">the poster, #306</a>).</p>
+    </div>
+    <figure class="mid">
+      <div class="embed">
+        <button class="yt" type="button" data-id="CTQMzOfOmBI" data-start="0" aria-label="Play: one copper corrosion spot on the CubXL, animated at the machine's real dimensions">
+          <img src="static/images/yt_cu_spot.jpg" alt="" loading="lazy" width="1280" height="720">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <figcaption><span class="tag render">Render</span> <b>One corrosion spot, start to finish</b> (2&nbsp;min 22&nbsp;s): the real CubXL, then the model at its real dimensions with every module and tool placed, the hand prep, one spot and what happens after the night. The cell is being printed and assembled; the parts and every measurement are logged in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">#264</a>.</figcaption>
+    </figure>
+    <div class="clips">
+      <figure>
+        <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/cubxl-poster/better-poster/poster.pdf"><img src="static/images/cubxl_corrosion_poster.jpg" alt="The CubXL corrosion poster: a navy column with the message that automated corrosion screening could help get 3D-printed copper alloys onto Navy ships sooner, and four panels on why, the slow seawater test, the CubXL running one spot, and what Jarrett did" loading="lazy" width="1600" height="1199"></a>
+        <figcaption><b>The poster</b> for BYU's HIYER poster session (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/cubxl-poster/better-poster/poster.pdf">PDF</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/cubxl-poster/better-poster">source</a>). Jarrett Shupe found the potentiostat, poured the silicone seals of the robot's magnetic vial caps and tested the E-stop.</figcaption>
+      </figure>
+      <figure>
+        <a href="static/images/cubxl_schematic.jpg"><img src="static/images/cubxl_schematic.jpg" alt="Annotated drawing of the CubXL gantry: deck camera, head camera, magnetic capper, pipette, vial holder, stirrer under the deck, E-stop and potentiostat, with the copper corrosion cell drawn dashed as planned" loading="lazy" width="1400" height="862"></a>
+        <figcaption><span class="tag render">Drawing</span> <b>What the CubXL carries,</b> solid where built and tested, dashed where planned (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/cubxl-poster/schematic">source</a>). A borrowed potentiostat has already read a 10&nbsp;k&Omega; test resistor as 10.0&nbsp;k&Omega; (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/291">byu-vcl #291</a>).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="vertical" class="light">
   <div class="container">
     <h2>The vertical alloy lab, simulated first</h2>
         <div class="prose lead">
@@ -1078,7 +1111,7 @@
   </div>
 </section>
 
-<section id="proposals" class="light">
+<section id="proposals">
   <div class="container">
     <h2>Proposals</h2>
         <div class="prose lead">
@@ -1174,7 +1207,7 @@
   </div>
 </section>
 
-<section id="related">
+<section id="related" class="light">
   <div class="container">
     <h2>Related projects</h2>
         <div class="grid">
@@ -1212,7 +1245,7 @@
   </div>
 </section>
 
-<section id="future" class="light">
+<section id="future">
   <div class="container">
     <h2>Future work</h2>
         <div class="prose lead">
@@ -1248,7 +1281,7 @@
       <div class="card"><h4>Build the desktop printer</h4><p>Start with the fast track, a used laser and scan head on an optics bench, then the full design with its in-situ monitoring. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294">#294</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/270">#270</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281">#281</a></p></div>
       <div class="card"><h4>Safer powder handling</h4><p>Put the explosion-proof vacuum for fine aluminum powder, which has arrived, into service, and build the proposed stainless-steel replacement for the glass collection cup that cracked on 13 November, since the vendor's has no date yet. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/128">#128</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/139">#139</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269">#269</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/302">#302</a></p></div>
       <div class="card"><h4>A cell that machines charge cups</h4><p>Cups turned, washed and dried without a person, since each campaign alloy is melted from a cup filled with its additions. <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/367">byu-vcl #367</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/250">#250</a></p></div>
-      <div class="card"><h4>The corrosion screen</h4><p>Finish the CubXL corrosion station, then have a robot arm hand it vials. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">#264</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/180">#180</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/266">byu-vcl #266</a></p></div>
+      <div class="card"><h4>The corrosion screen</h4><p>Finish the <a href="#corrosion">CubXL corrosion station</a>, then have a robot arm hand it vials. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">#264</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/180">#180</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/266">byu-vcl #266</a></p></div>
       <div class="card"><h4>Failed and abandoned experiments</h4><p>The benchmark, with its matched seeds and bootstrap intervals, now lives in the <i>Advanced Materials</i> article rather than a paper of its own (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121">#121</a>). Still open: how to count an experiment that fails, as opposed to one the optimizer abandons. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/274">#274</a></p></div>
       <div class="card"><h4>A twin that has to predict</h4><p>Fit the twin on the first campaign, then score it on how well it predicts the second, and price used equipment from the real market in round 6. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120#issuecomment-7226072350">#120</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/424">byu-vcl #424</a></p></div>
     </div>
@@ -1267,7 +1300,7 @@
   </div>
 </section>
 
-<section id="videos">
+<section id="videos" class="light">
   <div class="container">
     <h2>Videos</h2>
         <p class="note">Talks are on Sterling Baird's channel and the rest on the lab's. Unlisted videos are marked; renders and simulations are tagged.</p>
@@ -1307,7 +1340,7 @@
   </div>
 </section>
 
-<section id="abstracts" class="light">
+<section id="abstracts">
   <div class="container narrow">
     <h2>Abstracts and documents</h2>
     <div class="prose">
@@ -1355,7 +1388,7 @@
   </div>
 </section>
 
-<section id="refs">
+<section id="refs" class="light">
   <div class="container narrow">
     <h2>References</h2>
         <p class="note">Papers this work builds on, most from the self-driving-lab literature. Citations in the text link straight to the paper. The list grew from three <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/outputs/issue-313-dal-page">Edison Scientific literature searches</a>, two run for this page and one for <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/315">#315</a>, another draft of it, whose list this one includes; every DOI was checked against Crossref on 2 December 2026.</p>
@@ -1446,7 +1479,7 @@
   </div>
 </section>
 
-<section id="bibtex" class="light">
+<section id="bibtex">
   <div class="container narrow">
     <h2>BibTeX</h2>
 <pre tabindex="0" role="region" aria-label="BibTeX entry"><code>@misc{digitalalloylab2026,
