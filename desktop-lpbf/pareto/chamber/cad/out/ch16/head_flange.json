@@ -1,0 +1,49 @@
+{
+ "head_flange": {
+  "dxf": "ch16/head_flange.dxf",
+  "qty": 1,
+  "size_mm": [
+   120.0,
+   278.0
+  ],
+  "model_thickness_mm": 12.0,
+  "cut_from": "1/2 in. (12.7 mm) 6061-T6",
+  "mass_kg_each": 0.982,
+  "parts": [
+   "head flange (MK-09a style)"
+  ]
+ },
+ "head_gusset_outer": {
+  "dxf": "ch16/head_gusset_outer.dxf",
+  "qty": 4,
+  "size_mm": [
+   120.0,
+   100.0
+  ],
+  "model_thickness_mm": 12.0,
+  "cut_from": "1/2 in. (12.7 mm) 6061-T6",
+  "mass_kg_each": 0.206,
+  "parts": [
+   "head flange gusset y-133",
+   "head flange gusset y-94",
+   "head flange gusset y60",
+   "head flange gusset y133"
+  ]
+ },
+ "head_gusset_inner": {
+  "dxf": "ch16/head_gusset_inner.dxf",
+  "qty": 2,
+  "size_mm": [
+   100.0,
+   100.0
+  ],
+  "model_thickness_mm": 12.0,
+  "cut_from": "1/2 in. (12.7 mm) 6061-T6",
+  "mass_kg_each": 0.171,
+  "parts": [
+   "head flange gusset in y-89",
+   "head flange gusset in y86"
+  ]
+ },
+ "note": "frame_fea.MK09W2R in FT-1's frame (the head's entrance face at x -57.15); the gussets are welded to the flange, the head face skimmed flat after welding; holes not drawn (see head_flange.py)"
+}

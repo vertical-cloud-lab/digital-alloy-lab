@@ -1,0 +1,401 @@
+{
+ "calibration": {
+  "box": {
+   "case": "v2-buoyant-LH",
+   "gas_L": 23.88,
+   "q_L_min": 20.0,
+   "t1000_box_min": 3.083697512115175,
+   "t1000_ideal_min": 6.3816001447984565,
+   "k": 0.48321697413596953
+  },
+  "cube": {
+   "case": "v2-ft1v-buoyant-LH",
+   "gas_L": 22.215,
+   "q_L_min": 20.0,
+   "t1000_box_min": 2.1107929090958817,
+   "t1000_ideal_min": 5.936651893496554,
+   "k": 0.3555527504329839
+  },
+  "box, nozzle into collector": {
+   "case": "scalar-A",
+   "gas_L": 23.188,
+   "q_L_min": 20.0,
+   "t1000_box_min": 33.159683273421216,
+   "t1000_ideal_min": 6.196672703416525,
+   "k": 5.35120779497337
+  }
+ },
+ "k": {
+  "low": 0.3555527504329839,
+  "expected": 0.48321697413596953,
+  "high_mixing": 1.0,
+  "high_obstructed": 2.0
+ },
+ "options": {
+  "box16128": {
+   "label": "stock 16x12x8 in. box on its back (Saginaw SCE-16EL1208SSLP as FT-1; Wiegmann SSN4161208 the same size)",
+   "gas_L": 23.88,
+   "q_L_min": 20.0,
+   "ports": "low diffuser, high vent",
+   "t1000_min": {
+    "low": 2.2689954836466195,
+    "expected": 3.0836975121151755,
+    "high": 6.381600144798457
+   },
+   "t100_min": {
+    "low": 3.2465118963731245,
+    "expected": 4.41219946449982,
+    "high": 9.130886745833347
+   },
+   "seal_m": 1.282,
+   "seal_kind": "sponge",
+   "note": "the CFD's own geometry (cfd.json v2)",
+   "status": "simulated (the repo's CFD, this geometry)",
+   "argon_L_to_1000": {
+    "low": 45.37990967293239,
+    "expected": 61.67395024230351,
+    "high": 127.63200289596915
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    6.0
+   ]
+  },
+  "box20168": {
+   "label": "stock 20x16x8 in. box on its back (Wiegmann SSN4201608, Hammond 1418N4SSC8, Saginaw SCE-20H1608SSLP)",
+   "gas_L": 40.0,
+   "q_L_min": 20.0,
+   "ports": "low diffuser, high vent",
+   "t1000_min": {
+    "low": 3.80066245166938,
+    "expected": 5.165322465854566,
+    "high": 10.689447478724384
+   },
+   "t100_min": {
+    "low": 5.438043377509422,
+    "expected": 7.390618868508912,
+    "high": 15.294617664712476
+   },
+   "seal_m": 1.65,
+   "seal_kind": "sponge",
+   "note": "estimate: 508 x 406 x 211 mm inside (43.5 L) less 3.5 L of bed, stage and internals",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 76.01324903338761,
+    "expected": 103.30644931709132,
+    "high": 213.78894957448767
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    7.148205928237129
+   ]
+  },
+  "box16148": {
+   "label": "stock 16x14x8 in. box on its back (Saginaw SCE-16148CHNFSS)",
+   "gas_L": 26.0,
+   "q_L_min": 20.0,
+   "ports": "low diffuser, high vent",
+   "t1000_min": {
+    "low": 2.470430593585097,
+    "expected": 3.3574596028054677,
+    "high": 6.94814086117085
+   },
+   "t100_min": {
+    "low": 3.534728195381124,
+    "expected": 4.803902264530793,
+    "high": 9.94150148206311
+   },
+   "seal_m": 1.4,
+   "seal_kind": "sponge",
+   "note": "estimate: 410 x 356 x 192 mm inside (28.0 L) less 2 L",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 49.408611871701936,
+    "expected": 67.14919205610936,
+    "high": 138.962817223417
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    6.368174726989079
+   ]
+  },
+  "glovebox_acrylic": {
+   "label": "acrylic glovebox (Cleatech 2500-2-A)",
+   "gas_L": 59.0,
+   "q_L_min": 20.0,
+   "ports": "low diffuser, high vent; gloves hang in it",
+   "t1000_min": {
+    "low": 5.605977116212336,
+    "expected": 7.618850637135485,
+    "high": 31.533870062236936
+   },
+   "t100_min": {
+    "low": 8.021113981826398,
+    "expected": 10.901162831050645,
+    "high": 45.119122110901806
+   },
+   "seal_m": 2.5,
+   "seal_kind": "glovebox",
+   "note": "394 x 394 x 394 mm inside less 2 L",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 112.11954232424672,
+    "expected": 152.3770127427097,
+    "high": 630.6774012447387
+   }
+  },
+  "glovebox_steel": {
+   "label": "stainless vacuum glovebox (MTI VGB-1)",
+   "gas_L": 100.0,
+   "q_L_min": 20.0,
+   "ports": "evacuate and backfill (rated < 6 Torr/h); or flow purge",
+   "t1000_min": {
+    "low": 9.50165612917345,
+    "expected": 12.913306164636412,
+    "high": 53.44723739362192
+   },
+   "t100_min": {
+    "low": 13.595108443773555,
+    "expected": 18.476547171272276,
+    "high": 76.47308832356238
+   },
+   "seal_m": 3.0,
+   "seal_kind": "glovebox",
+   "note": "555 x 444 x 414 mm inside less 2 L",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 190.03312258346898,
+    "expected": 258.26612329272825,
+    "high": 1068.9447478724383
+   },
+   "pump_purge": {
+    "t_min": 22.502250225022504,
+    "argon_L": 202.52025202520252,
+    "ppm": 2.0
+   }
+  },
+  "cube12": {
+   "label": "Ideal Vacuum 12 in. cube (FT-1V)",
+   "gas_L": 22.22,
+   "q_L_min": 20.0,
+   "ports": "pump-purge; or flow purge low diffuser, high vent",
+   "t1000_min": {
+    "low": 2.1112679919023405,
+    "expected": 2.1112679919023405,
+    "high": 5.937988074431395
+   },
+   "t100_min": {
+    "low": 3.0208330962064838,
+    "expected": 3.0208330962064838,
+    "high": 8.49616011274778
+   },
+   "seal_m": 6.4,
+   "seal_kind": "oring",
+   "note": "the CFD's own geometry (cfd.json v2c)",
+   "status": "simulated (the repo's CFD, this geometry)",
+   "argon_L_to_1000": {
+    "low": 42.22535983804681,
+    "expected": 42.22535983804681,
+    "high": 118.7597614886279
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    2.0
+   ],
+   "pump_purge": {
+    "t_min": 5.0,
+    "argon_L": 45.0,
+    "ppm": 2.0
+   }
+  },
+  "ideal121216": {
+   "label": "Ideal Vacuum welded 304 chamber 12 x 12 x 16 in. deep, hinged door",
+   "gas_L": 35.0,
+   "q_L_min": 20.0,
+   "ports": "pump-purge; or flow purge low diffuser, high vent",
+   "t1000_min": {
+    "low": 3.3255796452107074,
+    "expected": 4.519657157622745,
+    "high": 9.353266543883835
+   },
+   "t100_min": {
+    "low": 4.758287955320744,
+    "expected": 6.466791509945297,
+    "high": 13.382790456623416
+   },
+   "seal_m": 1.3,
+   "seal_kind": "oring",
+   "note": "estimate: 305 x 305 x 406 mm inside (37.8 L) less 3 L",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 66.51159290421415,
+    "expected": 90.3931431524549,
+    "high": 187.0653308776767
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    2.0
+   ],
+   "pump_purge": {
+    "t_min": 7.875787578757876,
+    "argon_L": 70.88208820882089,
+    "ppm": 2.0
+   }
+  },
+  "lesker_bx1616": {
+   "label": "Kurt J. Lesker BX1616S 16 in. box chamber, hinged door",
+   "gas_L": 64.0,
+   "q_L_min": 20.0,
+   "ports": "pump-purge; or flow purge low diffuser, high vent",
+   "t1000_min": {
+    "low": 6.081059922671008,
+    "expected": 8.264515945367304,
+    "high": 17.103115965959017
+   },
+   "t100_min": {
+    "low": 8.700869404015075,
+    "expected": 11.824990189614258,
+    "high": 24.471388263539964
+   },
+   "seal_m": 1.6,
+   "seal_kind": "oring",
+   "note": "estimate: 406 mm cube inside (67.0 L) less 3 L",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 121.62119845342016,
+    "expected": 165.2903189073461,
+    "high": 342.06231931918035
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    2.0
+   ],
+   "pump_purge": {
+    "t_min": 14.401440144014401,
+    "argon_L": 129.6129612961296,
+    "ppm": 2.0
+   }
+  },
+  "laco1820": {
+   "label": "LACO 18 x 20 in. stainless top-loading chamber with a removable lid",
+   "gas_L": 78.0,
+   "q_L_min": 20.0,
+   "ports": "pump-purge; or flow purge low diffuser, high vent",
+   "t1000_min": {
+    "low": 7.411291780755291,
+    "expected": 10.072378808416403,
+    "high": 41.6888451670251
+   },
+   "t100_min": {
+    "low": 10.604184586143374,
+    "expected": 14.411706793592376,
+    "high": 59.64900889237865
+   },
+   "seal_m": 1.5,
+   "seal_kind": "oring",
+   "note": "estimate: \u00d8457 x 508 mm inside (83.3 L) less the bed pedestal and internals",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 148.2258356151058,
+    "expected": 201.44757616832806,
+    "high": 833.776903340502
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    2.0
+   ],
+   "pump_purge": {
+    "t_min": 17.551755175517552,
+    "argon_L": 157.96579657965796,
+    "ppm": 2.0
+   }
+  },
+  "panel8020": {
+   "label": "80/20 panel box (frame_fea panel_box: 460 x 380 frame, 400 x 320 x 300 inside)",
+   "gas_L": 36.0,
+   "q_L_min": 20.0,
+   "ports": "low diffuser, high vent; T-slot channels inside",
+   "t1000_min": {
+    "low": 3.420596206502442,
+    "expected": 4.6487902192691095,
+    "high": 19.241005461703892
+   },
+   "t100_min": {
+    "low": 4.89423903975848,
+    "expected": 6.65155698165802,
+    "high": 27.530311796482458
+   },
+   "seal_m": 4.5,
+   "seal_kind": "sponge",
+   "note": "estimate: 38.4 L inside the panels less 2.4 L of internals; 4.5 m of panel and door seal",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 68.41192413004885,
+    "expected": 92.97580438538219,
+    "high": 384.82010923407785
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    16.0405616224649
+   ]
+  },
+  "madebox": {
+   "label": "made box 360 x 300 x 230 mm inside (bent sheet tub or weldment)",
+   "gas_L": 23.0,
+   "q_L_min": 20.0,
+   "ports": "low diffuser, high vent",
+   "t1000_min": {
+    "low": 2.1853809097098935,
+    "expected": 2.9700604178663754,
+    "high": 6.14643230026652
+   },
+   "t100_min": {
+    "low": 3.126874942067918,
+    "expected": 4.2496058493926245,
+    "high": 8.794405157209672
+   },
+   "seal_m": 1.25,
+   "seal_kind": "sponge",
+   "note": "sized to FT-1T3's 306 x 245 deck: 24.8 L less 1.7 L of internals",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 43.70761819419787,
+    "expected": 59.401208357327505,
+    "high": 122.92864600533039
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    5.90015600624025
+   ]
+  },
+  "box20x16x10_upright": {
+   "label": "stock 20x16x10 in. box standing upright, door at the front (Wiegmann SSN4201610 or Hammond 1418N4SSC10)",
+   "gas_L": 48.0,
+   "q_L_min": 20.0,
+   "ports": "low diffuser, high vent",
+   "t1000_min": {
+    "low": 4.560794942003256,
+    "expected": 6.198386959025478,
+    "high": 12.82733697446926
+   },
+   "t100_min": {
+    "low": 6.5256520530113065,
+    "expected": 8.868742642210693,
+    "high": 18.35354119765497
+   },
+   "seal_m": 1.65,
+   "seal_kind": "sponge",
+   "note": "estimate: 500 x 400 x 256 mm inside (51.2 L) less the bed pedestal and internals",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 91.21589884006512,
+    "expected": 123.96773918050955,
+    "high": 256.5467394893852
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    7.148205928237129
+   ]
+  }
+ }
+}
