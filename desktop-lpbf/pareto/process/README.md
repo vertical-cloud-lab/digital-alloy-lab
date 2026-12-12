@@ -169,8 +169,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      2,200 W/cm², f = 330 3,700 (passes by 7 %), and **f = 420 (6,000) and the 2.5 mm collimator (8,800) fail**. A
      5 mm beam passes up to f ≈ 343 mm. With a thick-metal beam catch, the gate's baseline and every chamber option,
      all of them pass, since that check depends only on the power and the plate (`guard_screen`). So with the LSI
-     panels, only the 5 mm beam on a lens from f = 254.4 to about 343 mm passes both this and back reflection; the
-     7.5 mm beam fails back reflection with any enclosure. Since 1.8 a design that doesn't restate its
+     panels, only the 5 mm beam on a lens of about f = 238 to 343 mm passes both this and back reflection at the
+     Ø40 (k from `options_data.k_for`); the 7.5 mm beam fails back reflection with any enclosure. Since 1.8 a design that doesn't restate its
      focal length and beam diameter inherits FT-1's 254 mm and 5 mm, so the PR rows now carry `focal_length_mm`,
      `beam_diameter_mm`, `m2` and `wavelength_nm` with the gate's panel number (`gate18_panel_W_cm2_0p3m`).
    - **k now rests on LINOS's own figure, not an assumed principal plane.** The fast track's lens sheet gives no
