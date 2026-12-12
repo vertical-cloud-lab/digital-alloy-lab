@@ -42,7 +42,7 @@ import gpytorch  # noqa: E402
 import pyro  # noqa: E402
 from botorch.acquisition import qExpectedImprovement, qLogExpectedImprovement  # noqa: E402
 from botorch.models import ModelListGP, SingleTaskGP  # noqa: E402
-from botorch.models.fully_bayesian import MCMC_DIM, SaasFullyBayesianSingleTaskGP  # noqa: E402
+from botorch.models.fully_bayesian import MCMC_DIM  # noqa: E402
 from botorch.models.model import FantasizeMixin  # noqa: E402
 from botorch.models.transforms.input import Normalize  # noqa: E402
 from botorch.models.transforms.outcome import Standardize  # noqa: E402
