@@ -15,13 +15,13 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
   plan C at 208 V. A new unit takes about 11–15 weeks (estimate). The used one from Seoul (≈ $4,500 delivered,
   1–4 weeks, sold as is) is the only 300 W single-mode laser seen that meets the 6-week threshold.
 - **Head, lens and card:** the fast track's used hurrySCAN 25 + LINOS f = 254.4 + RTC4 (≈ $2,500, still listed)
-  stays. The optics as drawn pass 0.87, so the 300 W laser runs at 99 % load; Edmund's NIR II slide brings that
-  to 0.91.
+  stays. The optics as drawn pass 0.87, so the in-focus set needs 99 % of the 300 W laser and the recommended
+  defocused set all of it; Edmund's NIR II slide raises the transmission to 0.91.
 - **Process:** defocus about 4 mm to a 110 µm spot, with the focus above the powder: AlSi10Mg 14.0 cm³/h at
   King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
   head's speed and then the laser's power cap the rate.
-- **Build time:** the plate's dwell sets it: three sub-size E8 bars 5.6 h (11.2 h if the plate absorbs 60 % of
-  the laser energy), the Ø40's density cubes 1.4 h. A used 200 W laser is about as fast to the first coupons, with
+- **Build time:** the plate's dwell sets it: three sub-size E8 bars 5.5 h at the recommended set (11.1 h if the
+  plate absorbs 60 % of the laser energy), the Ø40's density cubes 1.4 h. A used 200 W laser is about as fast to the first coupons, with
   a narrower window.
 - **Safety:** back reflection passes on every plate if the plates' offset from the lens axis stays along galvo 2
   (k = 0.60; measure it with the guide laser). The safety gate's stalled-beam check passes every optic here with the
@@ -29,7 +29,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
   collimator fail it, and four chamber options' stainless catches fail it at 300 W with any optics.
 - **One option worth weighing:** an air-cooled intelliSCAN III 20 (rated 1 kW, ≈ $1,500, listed new and open box)
   takes the water off the head and is 10–11 % faster in the model, at the cost of a 30/48 V supply, a new mount
-  (its Y mirror within 31.5 mm of the lens, for back reflection) and the right interface build.
+  (its Y mirror within 24 mm of the lens's first surface, for the back-reflection margin) and the right interface
+  build.
 
 ## The answer
 
@@ -89,7 +90,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    07:55Z, but PicClick no longer lists it. PicClick's searches for "YLR-300", "YLR-200-AC" and "IPG 300W single
    mode fiber laser" again at 10:10Z (through the rig) show no other single-mode 300 W unit: only the Seoul one,
    the two 200 W units in LO-LAS-03's notes ($4,960 without its head, $5,999), multimode water-cooled
-   YLR-300-MM-WC units ($5,519–5,572) that can't make the small spot, QCW units and spare boards.
+   YLR-300-MM-WC units ($5,519–5,572) that can't make the small spot, QCW units and spare boards, besides 400 W,
+   kW-class, pulsed and green lasers.
 
    For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**, $800 under L1's
    $2,099.99 (OCO Industrial M6861, "Used – Good Condition", 2 in stock, 30-day guarantee; read
@@ -158,7 +160,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 5. **The plate's dwell, not the laser, sets the build time to the first coupons**
    ([`build-time-by-plate-300w.png`](plots/build-time-by-plate-300w.png), [`out/thermal_300w.md`](out/thermal_300w.md)).
    The dwell is the pause each layer needs to hold the plate within 10 K, with 30–60 % of the laser energy
-   absorbed by the plate. AlSi10Mg at the 300 W set:
+   absorbed by the plate. AlSi10Mg at the in-focus 300 W set (the recommended defocused set is up to 1 % faster:
+   three bars 5.5 / 11.1 h):
 
    | Plate (first coupons) | Plate limit, +10 K | No dwell (drift at 30 / 60 %) | With dwell, 30 / 60 % | With the block 20 K cooler, 30 / 60 % |
    |---|---:|---:|---:|---:|
@@ -208,7 +211,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      holds 300 W every optic here passes: the baseline's 6.35 mm aluminum (and the chamber options that keep it),
      the cube's 12.7 mm aluminum (CH-07) and CH-09's 6 mm stainless. **The 4.8 mm stainless of CH-08 and CH-10 and
      the 3 mm stainless of CH-12 and CH-15 fail LAS-13 at 300 W with any optics** (4.8 mm holds to 249 W and 3 mm to
-     141 W; the safety run's `out/sibling-chamber-gate.json` at 1.9). CH-09's 6 mm holds to 328 W, so it fails the
+     141 W; the safety run's `out/sibling-chamber-gate.json`, now at 1.10). CH-09's 6 mm holds to 328 W, so it fails the
      400 W laser.
    - **The rows carry their optics for the gate.** A design merged onto `gate.baseline()`, as the optimizer's
      `gatelink` does, keeps FT-1's 254 mm and 5 mm unless it restates them (since 1.8 a design that states no optics
@@ -295,10 +298,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      for the card (XY2-100 Enhanced for the RTC4, SL2-100 for an RTC5), which the listing doesn't settle (its
      description reads as generic model text: it names both builds, says the head "pairs directly with SCANLAB
      RTC5 or RTC6", and gives "± 15V DC (max 6A) or a 30V/48V DC rail"); and a new head mount in the CAD,
-     which must hold the head's Y mirror no more than 31.5 mm before the lens's first surface (the hurrySCAN 25 as
-     drawn: 18.6) to keep the Ø40 under 1 µW along galvo 2. SCANLAB's drawing gives the mirror spacing (25.25 mm,
-     against 29.9) but not the mirror's height, so measure it on the head. With the Y mirror where the hurrySCAN
-     25's is, galvo 1's k rises from 0.48 to 0.50 ([`out/telecentricity.md`](out/telecentricity.md)).
+     which must hold the head's Y mirror within 23.9 mm of the lens's first surface for the rows' k 0.58 and the
+     Ø40's 0.5 mm margin (the hurrySCAN 25 as drawn: 18.6; past 31.5 mm the Ø40 fails along galvo 2). SCANLAB's
+     drawing gives the mirror spacing (25.25 mm, against 29.9) but not the mirror's height, so measure it on the
+     head. With the Y mirror where the hurrySCAN 25's is, galvo 1's k rises from 0.48 to 0.50
+     ([`out/telecentricity.md`](out/telecentricity.md)).
      The older intelliSCAN 20 is rated 2,000 W air-cooled ([LO-HEAD-04](options.csv), ≈ $2,500; that listing wasn't
      on PicClick's mirror at 08:47Z). Of 31 intelliSCAN 20 titles on PicClick's search page, 16 are the III
      generation; the cheapest, at $499, is listed "Won't Move In X", and the next is $899.
@@ -322,8 +326,8 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   - `PR-<plate>-R300d110-AL` / `-SS`, defocused, optics as drawn: the recommended set.
   - `R300d110s`, the same with the NIR II slide: AlSi10Mg 14.6 cm³/h, 316L 9.5.
   - `R300d110i`, the same on the air-cooled intelliSCAN III 20 (LO-HEAD-08): AlSi10Mg 15.4 cm³/h and three bars in
-    5.0 h (30 % absorbed); 316L 9.0, as before. Its back-reflection margins assume the hurrySCAN 25's k, which
-    holds if its mount keeps the Y mirror within 31.5 mm of the lens's first surface (§8).
+    5.0 h (30 % absorbed); 316L 9.0, as before. Its back-reflection margins assume the hurrySCAN 25's k 0.58,
+    which needs its mount to keep the Y mirror within 23.9 mm of the lens's first surface (§8).
   - `R300`, in focus: the baseline.
   - `R200`, the 200 W laser.
 - **The other routes** (`R300c`, `R300c40` with 40 µm layers, `R300f330`, `R400m`, `RQ300`) carry the alternatives.
@@ -406,9 +410,9 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 | Route (rows) | Spot | AlSi10Mg rate | AlSi10Mg window | 316L rate | Laser load (Al) |
 |---|---:|---:|---:|---:|---:|
 | YLR-300-AC, f = 254.4, in focus (`R300`) | 76 µm | 13.7 | 123 W | 8.6 | 99 % |
-| same, 2.5 mm collimator (`R300c`; fails gate 1.9's LAS-13 with LSI panels, §7) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
+| same, 2.5 mm collimator (`R300c`; fails the gate's LAS-13 with LSI panels, §7) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
 | same, f = 330 lens (`R300f330`) | 99 µm | 15.7 | 123 W | 8.9 | 100 % |
-| same, f = 420 lens (fails gate 1.9's LAS-13 with LSI panels, §7) | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
+| same, f = 420 lens (fails the gate's LAS-13 with LSI panels, §7) | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
 | same, 7.5 mm collimator or f = 160 (both fail back reflection on the Ø40, §7) | 51 / 48 µm | closed | — | 3.0 / 2.2 | — |
 | YLR-200-AC (`R200`) | 76 µm | 9.1 | 75 W | 5.6 | 100 % |
 | YLM-400-AC + 48 V (`R400m`) | 73 µm | 12.8 | 192 W | 9.0 | 69 % |
@@ -609,8 +613,8 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
     returned an HTTP error at 06:54Z).
   - **Blocked or failed, so stopped:** manualshive (a bot check), manuals.online, Equipt and Machinio (404 or
     errors); AliExpress (a sign-in dialog over the item page, 08:58Z); Langer Engineering's IPG shop page, which
-    the fast track's lead-time lookups list for new YLRs (HTTP 500 through the rig at 10:09Z, as to WebFetch on
-    2026-11-25). LabX's search doesn't take a link, so it wasn't searched.
+    the robot build's lead-time lookups list for new or refurbished YLRs (HTTP 500 through the rig at 10:09Z, as in
+    those lookups on 2026-11-25 and the fast track's reads on 2026-12-11). LabX's search doesn't take a link, so it wasn't searched.
   - **Prices not published:** the new IPG and SPI prices are estimates scaled from IPG's 500 W single-mode
     budgetary quote.
 

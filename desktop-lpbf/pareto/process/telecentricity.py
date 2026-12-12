@@ -115,10 +115,11 @@ def transfer_288(reading, m2=None, m1=None):
     # the second mirror's farthest distance before the first surface that keeps the Ø40's near edge under 1 uW
     k_need = (5.0 / 2) / (2 * D.NEAREST_MM["d40"]) * math.sqrt(math.log(D.R_AL * D.T_ROUND * 300.0 / D.P_CORE_LIMIT))
     m2_max = (1 - k_need) * b["f"] - (first_surface(b) - z_h_b)
+    m2_kmin = (1 - D.K_MIN) * b["f"] - (first_surface(b) - z_h_b)   # where k falls to the rows' k_min (0.58)
     return dict(k_526=k_a, z_ep_526=z_ep_a, z_h_526=z_h_a, h_below_first_surface_mm=below_a, m2=m2, m1=m1,
                 k_288=k_at(m2 + m1 / 2), z_ep_288=first_surface(b) + m2 + m1 / 2, z_h_288=z_h_b,
                 z_first_288=first_surface(b), z_last_288=b["BFL"], k_288_galvo2=k_at(m2), k_288_galvo1=k_at(m2 + m1),
-                k_needed_d40=k_need, m2_max_d40_mm=m2_max)
+                k_needed_d40=k_need, m2_max_d40_mm=m2_max, m2_for_k_min_mm=m2_kmin)
 
 
 def main():
@@ -227,10 +228,13 @@ def main():
            "1), and every plate passes by 2 mm or more.",
            f"- **On the intelliSCAN III 20 (LO-HEAD-08)** the X mirror is {IS3_20['m1']} mm beyond the Y mirror "
            f"({HEAD_AS_DRAWN['m1']} on the hurrySCAN 25; [SCANLAB's data sheet]({IS3_20['url']}), p. 5). Along galvo 2 k "
-           "depends only on how far the Y mirror sits before the lens's first surface, which the new mount sets: the "
-           f"Ø40's near edge stays under 1 uW up to {c['m2_max_d40_mm']:.1f} mm on the corner reading, "
-           f"{c['m2_max_d40_mm'] + c['z_first_288'] - L288['FFL']:.1f} mm above flange A (the hurrySCAN 25 as drawn: "
-           f"{HEAD_AS_DRAWN['m2']} and {HEAD_AS_DRAWN['m2'] + c['z_first_288'] - L288['FFL']:.1f}). SCANLAB's drawing "
+           "depends only on how far the Y mirror sits before the lens's first surface, which the new mount sets. On "
+           f"the corner reading the rows' k {D.K_MIN} (the Ø40's 0.5 mm margin) holds with the Y mirror within "
+           f"{c['m2_for_k_min_mm']:.1f} mm of the first surface "
+           f"({c['m2_for_k_min_mm'] + c['z_first_288'] - L288['FFL']:.1f} mm above flange A), and the Ø40's near edge "
+           f"stays under 1 uW, with no margin left, up to {c['m2_max_d40_mm']:.1f} mm "
+           f"({c['m2_max_d40_mm'] + c['z_first_288'] - L288['FFL']:.1f} mm above flange A). The hurrySCAN 25 as drawn: "
+           f"{HEAD_AS_DRAWN['m2']} and {HEAD_AS_DRAWN['m2'] + c['z_first_288'] - L288['FFL']:.1f}. SCANLAB's drawing "
            "doesn't dimension the beam-in height above the exit face, so measure it on the head. With the Y mirror "
            f"where the hurrySCAN 25's is, galvo 2 keeps k {c['k_288_galvo2']:.2f} and galvo 1 rises from "
            f"{c['k_288_galvo1']:.3f} to {t['corner, intelliSCAN III 20']['k_288_galvo1']:.3f}, and its 1 uW circle "

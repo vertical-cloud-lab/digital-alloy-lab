@@ -276,8 +276,9 @@ def br_r_limit(P=300.0, D=5.0, k=K_MIN):
 # the optics: GUARD_PMAX_W. A design merged onto gate.baseline(), as the optimizer's gatelink does, carries FT-1's
 # 254 mm and 5 mm unless it restates them; since 1.8 a design that states no optics fails LAS-00.
 GATE18_PANEL_M, GATE18_PANEL_W_CM2 = 0.3, 4000.0
-# guard_screen's highest power for each beam catch the chamber options use (gate 1.9 at e4a70a13; its
-# out/sibling-chamber-gate.json: CH-08, CH-10, CH-12 and CH-15 fail LAS-13 at 300 W; CH-01 to CH-03 keep the baseline's)
+# guard_screen's highest power for each beam catch the chamber options use (gate 1.9 at e4a70a13, unchanged in 1.10 at
+# 89f30fa4; the safety run's out/sibling-chamber-gate.json, now at 1.10: CH-08, CH-10, CH-12 and CH-15 fail LAS-13 at
+# 300 W; CH-01 to CH-03 keep the baseline's)
 GUARD_PMAX_W = (("6.35 mm aluminum (the baseline and most chamber options)", 1278.0),
                 ("12.7 mm aluminum (CH-07, the cube)", 3065.0), ("6 mm stainless (CH-09)", 328.0),
                 ("4.8 mm stainless (CH-08, CH-10)", 249.0), ("3 mm stainless (CH-12, CH-15)", 141.0))
@@ -308,7 +309,7 @@ def catch_note(P=300.0):
 def gate18_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
     e = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
     verdict = "passes" if e <= GATE18_PANEL_W_CM2 else "FAILS"
-    return (f"Gate 1.9 (LAS-13, as in 1.8): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
+    return (f"Gate 1.10 (LAS-13, as in 1.8 and 1.9): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
             f"{e:,.0f} W/cm2 at 0.3 m, so it {verdict} with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s). "
             + catch_note(P) + " Restate focal_length_mm and beam_diameter_mm in the gate design.")
 
@@ -692,10 +693,10 @@ HEADS += [
         listing(1500.0, 50.0, 400.0), LEAD_US, 10.0, "yes",
         "Rated 1,000 W at 1064 nm with air cooling at 100 % duty (SCANLAB), over three times the laser, so the head "
         "needs no water; its 1080 nm coating suits the 1070 nm lasers. Listed as new, open box, but seen only in photos: check "
-        "both axes with the guide laser before full power. Back reflection: its new mount must hold the Y mirror no more "
-        "than 31.5 mm before the lens's first surface (the hurrySCAN 25 as drawn: 18.6) for the Ø40 to stay under 1 uW "
-        "along galvo 2; SCANLAB's drawing doesn't give the mirror's height, so measure it, and k, on the head "
-        "(telecentricity.py).",
+        "both axes with the guide laser before full power. Back reflection: the rows' k 0.58 (the Ø40's 0.5 mm margin) needs "
+        "its new mount to hold the Y mirror within 23.9 mm of the lens's first surface (the hurrySCAN 25 as drawn: 18.6), "
+        "and past 31.5 mm the Ø40 fails along galvo 2. SCANLAB's drawing doesn't give the mirror's height, so measure "
+        "it, and k, on the head (telecentricity.py).",
         dict(aperture_mm=20, rated_W="1000 @ 1064 nm, air-cooled, 100 % duty (SCANLAB)",
              cooling="air standard, water optional", coating="1080 nm (listing title)",
              protocol="digital SL2-100 or XY2-100 Enhanced, by build (the listing's generic text names both and "
@@ -703,7 +704,8 @@ HEADS += [
              supply="30 or 48 V DC, 6 A max (SCANLAB; the listing's generic text: '+- 15V DC (max 6A) or a 30V/48V "
                     "DC rail depending on the specific integration revision block'; a supply is in the high cost)",
              scan_angle_rad="+-0.35 optical, typical", beam_displacement_mm=25.25,
-             y_mirror_max_mm_before_lens_d40="31.5 (corner reading, 300 W, 5 mm beam; telecentricity.py)",
+             y_mirror_max_mm_before_lens_k058="23.9 (the rows' k 0.58; corner reading, telecentricity.py)",
+             y_mirror_max_mm_before_lens_d40_pass="31.5 (k 0.55, no margin; 300 W, 5 mm beam)",
              k_galvo1_y_mirror_as_hurryscan="0.502 (0.483 on the hurrySCAN 25)",
              mark_speed_m_s_f160=1.0, mark_speed_m_s_f254="1.59 (1.55 on the model's 0.05 m/s grid)",
              position_speed_m_s_f160=11.0, typical_field_mm_f160="60 x 60 (SCANLAB)",
