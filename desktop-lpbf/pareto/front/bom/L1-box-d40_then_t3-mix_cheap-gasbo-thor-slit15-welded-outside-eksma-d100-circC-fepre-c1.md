@@ -1,6 +1,6 @@
 # L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1
 
-- Function score 0.955; weeks 5.3 / 8.1 / 16.1 (first print 2027-01-27 / 2027-02-16 / 2027-04-13, FT-1 FIRST BARS); all-in $52,636 / $69,411 / $99,569
+- Function score 0.948; weeks 5.3 / 8.1 / 16.1 (first print 2027-01-27 / 2027-02-16 / 2027-04-13, FT-1 FIRST BARS); all-in $52,636 / $69,411 / $99,569
 - Safety: pass
 
 ## The levels
@@ -10,7 +10,7 @@
 - **chamber**: stock 304 NEMA 4X box, argon flow purge (FT-1) (simulation; desktop-lpbf/fast-track/README.md; analysis/out/cfd (purge CFD: 1000 ppm in ~3.1 min, 100 ppm in ~5 min))
 - **bed**: Ø40 coupons, then the T3 bed (FT-1T3 as planned) (simulation; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv row FT-1T3)
 - **t3_route**: T3 pieces, cheapest mix of vendors (outsourced-parts run) (quote; desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, 24 days (17 wd))
-- **t3_gas**: best of the T3 gas BO's cases (bo06-1): 90.4 L/min, slot 5 mm, collector opening 7.92 mm, 4 screens (simulation; desktop-lpbf/pareto/front/bo_t3gas/runs.csv case bo06-1 (OpenFOAM, coarse mesh; shear scaled by the drawn case's medium and fine ratios))
+- **t3_gas**: best of the T3 gas BO's cases (bo06-1): 90.4 L/min, slot 5 mm, collector opening 7.92 mm, 4 screens (simulation; desktop-lpbf/pareto/front/bo_t3gas/runs.csv case bo06-1 (OpenFOAM, coarse mesh) and its medium-mesh re-run in bo_t3gas/meshcheck.jsonl; shear scaled to the fine mesh by the drawn case's fine/medium ratio)
 - **piston**: Thorlabs KMTS50E/M bundle, one O-ring (quote; desktop-lpbf/fast-track/lean/README.md 'Piston stage: Thorlabs'; desktop-lpbf/fast-track/analysis/out/fea/struct.md)
 - **powder**: Ø40 hopper redrawn with the T3 hopper's 1.5 mm slit, pulsed (estimate; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv FT-1T3 dose_factor_pulsed 1.96 (DEM of the T3 hopper's slit))
 - **frame**: welded g4b gantry (chamber run CH-03) (estimate; desktop-lpbf/pareto/chamber/options.csv CH-03 (claude/pareto-chamber-20261212 fdffba3d): 74.7 Hz (CalculiX, an upper bound), $4,556/6,629/9,922 against CH-02's $4,105/5,479/7,537, 10/18/30 days)
@@ -42,7 +42,7 @@
 | Shipping not in the listings (allowance) | $411 | $811 | $1,211 | lean_cost.SHIP_EST a vendor order |
 | Sales tax, 7.45 % (Provo) | $2,475 | $2,975 | $3,475 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
-| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at c46b26b8: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at 4d715cf8: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $539 | $555 | $588 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR, SAF-EXHAUST-RUN), with tax and shipping | $1,429 | $2,093 | $3,526 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
@@ -100,9 +100,9 @@
 
 - coupon: 1.00 (three sub-size ASTM E8 flat bars a build (11 mm tall blanks))
 - process: 1.00 (400 W: 13.65 cm3/h AlSi10Mg at the 76 um spot against the 13.65 cm3/h the head's speed allows (configurations.csv, simulated process window))
-- shear: 0.97 (peak bed shear 0.075-0.097 Pa against 0.118 Pa (OpenFOAM, configurations.csv); 1 at <= 80 %, 0 at >= 120 %)
-- sheet: 1.00 (85.7 % of the bed at >= 2.5 m/s (OpenFOAM); 1 at >= 80 %)
-- fume: 0.78 (96 % of the fume caught at the outlet (OpenFOAM); 0 at 80 %, 1 at 100 %)
+- shear: 1.00 (peak bed shear 0.070-0.092 Pa against 0.118 Pa (OpenFOAM, configurations.csv); 1 at <= 80 %, 0 at >= 120 %)
+- sheet: 0.83 (66.7 % of the bed at >= 2.5 m/s (OpenFOAM); 1 at >= 80 %)
+- fume: 0.74 (95 % of the fume caught at the outlet (OpenFOAM); 0 at 80 %, 1 at 100 %)
 - layer: 0.85 (Ø40 hopper redrawn with the T3 hopper's 1.5 mm slit, pulsed: 2.0 layers a stroke (PR 355 DEM where simulated))
 - frame: 1.00 (first mode 74.7 Hz with the full head, bolted (CalculiX); 0.5 at 40 Hz, 1 at 60 Hz)
 - o2: 0.90 (O2 100-1000 ppm (purge CFD / pump-purge))

@@ -194,7 +194,7 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
   - Gate 1.7 merged (safety `dac2b25f`, its 15 tests pass). Gate 1.6 fails closed: a change of enclosure type must
     restate every type-dependent field. The vacuum cube's encoding inherited the box's, so 3,456 cube designs per
     laser failed `LAS-00`. That was this branch's encoding, not the machine. `gatelink.gate_design` now restates the
-    cube's walls (aluminium, about 22 mm, from the chamber notes) and keeps the box's scan cone, beam tube and camera
+    cube's walls (aluminum, about 22 mm, from the chamber notes) and keeps the box's scan cone, beam tube and camera
     port. It moves the lid's Omron D4NS-2CF to the cube's door: a design assumption, as in the box.
   - The commercial and controls runs' `options.csv` changed, and the front reads them live. Not folded:
     - The outsourced-parts run's FT-1 bundle ($4,885 for 43 pieces, in hand Jan 6) covers more pieces than the
@@ -222,7 +222,7 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
     cases under 1.8 and got the same results as under 1.7. Its README asks that the cube be encoded as the chamber
     run's CH-07, because carrying FT-1's lid switch over to a front door would be a false pass. `gatelink.gate_design`
     now takes CH-07's enclosure and interlocks from `safety/out/sibling-chamber-gate.json`: the front door on knobs
-    with the safety switch, the head on a bolted closed riser, 12.7 mm aluminium. This replaces the 08:30 restatement.
+    with the safety switch, the head on a bolted closed riser, 12.7 mm aluminum. This replaces the 08:30 restatement.
   - Not folded: the chamber run's CH-16 (a stock Wiegmann box with a bolted plate portal, 74 Hz, $5,641-9,405,
     4-21 days). It replaces box and frame together, and the chamber is not on the knee's critical path.
 - **09:31-09:40 UTC: sibling check 5 (gate 1.9) and a fair score for the BO's gas cases.**
@@ -235,3 +235,36 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
     BO cases were penalized about 10 points for the mesh alone. The BO's own constraint (fume >= 80 %) stays on the
     coarse value, the stricter of the two. Coverage at 2.5 m/s is not offset, because a share can't be scaled
     (the gas runs' note), so the BO cases' coverage is the coarse mesh's, which is lower than the fine mesh's.
+- **09:45-09:50 UTC: the BO's sixth batch moves the `bo` gas level to `bo06-1`.**
+  - The setting: 90.4 L/min, the slot 5 mm tall (drawn 4), the collector opening 7.92 mm (drawn 6), and 4 screens
+    (drawn 3).
+  - What it does on the coarse mesh, with the drawn 86 L/min nozzle in brackets: 86 % of the bars at 2.5 m/s, 3 mm
+    up (90 %); peak shear 0.084 Pa coarse, 0.097 Pa scaled to the fine mesh (0.123 and 0.143); 86 % of the fume
+    caught (86 %).
+  - Effect on the front: the bar designs' gas sub-scores rise to about 1. The fastest bar design (Ø40 first, then
+    T3) scores 0.90 at 6.2 weeks, against 0.83 with the 08:45 level.
+  - No more BO batches after this one. The function score's gas terms are now near 1, so another pick can barely
+    move the front. The CPU went to a medium-mesh check of `bo06-1` instead.
+- **10:08-10:20 UTC: medium-mesh check of `bo06-1`; sibling check 6 (gate 1.10).**
+  - `bo06-1` re-run on the medium mesh (823,048 cells, started from the coarse case's fields, 500 iterations,
+    monitors flat). With the coarse values in brackets: peak shear over the bars 0.070 Pa (0.084), a medium/coarse
+    ratio of 0.84 against the drawn case's 0.89; 0.092 Pa scaled to the fine mesh by the drawn case's fine/medium
+    step (1.30), under the 0.118 Pa top of the lift range; 88.6 % of the fume caught (86.0 %). But 66.7 % of the
+    bars at 2.5 m/s (85.7 %), with the mean speed 3 mm up 2.56 m/s (2.78). The drawn case's share rose with each
+    refinement (90.5, 95.9, 100 %), so the 09:31 entry's reading, that a coarse share understates the fine one,
+    does not hold for this case.
+  - Change: the `bo` level takes the medium values where the chosen case has a medium re-run
+    (`bo_t3gas/meshcheck.jsonl`): shear 0.070-0.092 Pa, 67 % of the bars at 2.5 m/s, and 88.6 % fume plus the drawn
+    case's fine-minus-medium step (6.25 points), 94.9 %. The pick among the BO cases stays on the coarse mesh, since
+    only this one was re-run. Why: score each level on the finest mesh this branch has for it.
+  - Effect: the same 42 front points; the T3 designs' function falls by 0.006-0.007 (the best 0.956, the fastest
+    bar design 0.897). Knee unchanged.
+  - Gate 1.10 merged (safety `6a5774f5`, its 18 tests pass, 48 rules). Its new checks (whole powder names, argon
+    for titanium, magnesium, zirconium and lithium, unique panel names, `inert_gas: "none"`) don't change this
+    run's designs: 172,801 strict passes, as under 1.9.
+  - Commercial (`1331d12e`): four more used machines (a 2013 Mlab cusing and a 2014 ProX 100 in Turkey, each by
+    air and by ocean), 49 in all; none passes the strict gate.
+  - Gas-cfd (`e4ece60d`): an even-slot T3 nozzle (128 x 5 mm on the deck, 100 L/min, 0.079-0.083 Pa, 69-82 % of
+    the plate at 2.5 m/s, all the fume; about $310 and a week, laser-cut) and an even-exit check of the Ø40 (none of
+    the plate at 2.5 m/s at 27 L/min, 90-92 % at 32.4 L/min). Not folded; see the README's Limits.
+  - Started: a fine-mesh re-run of `bo06-1` (from the medium case's fields) to settle the coverage share.

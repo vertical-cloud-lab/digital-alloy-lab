@@ -309,6 +309,21 @@ def bo_best():
     return df.iloc[0].to_dict()
 
 
+BO_MC = HERE / "bo_t3gas" / "meshcheck.jsonl"
+BO_FINE_OVER_MED = 0.142 / 0.109         # the drawn case's fine/medium peak shear (86 L/min)
+BO_FUME_ADD_MED = 95.821 - 89.571        # the drawn case's fume caught, fine minus medium (86 L/min)
+
+
+def bo_medium(case):
+    """The medium-mesh re-run of a BO case (bo_t3gas.py meshcheck), or None."""
+    if not BO_MC.exists():
+        return None
+    import json
+    recs = [json.loads(x) for x in BO_MC.read_text().splitlines() if x.strip()]
+    recs = [r for r in recs if r.get("coarse_case") == case and r.get("res") == "medium" and r.get("settled")]
+    return recs[-1] if recs else None
+
+
 def t3_gas_levels():
     out = [Level("t3_gas", "na", "no T3 bed", (), (), {}, "na", ""),
            Level("t3_gas", "drawn", "the drawn MK-27 nozzle at 86 L/min", (), (),
@@ -319,14 +334,23 @@ def t3_gas_levels():
         g = dict(sheet_mean=b["sheet_mean_m_s"], sheet_share=b["coverage_pct"],
                  shear_Pa=b["shear_coarse_Pa"] * BO_MED_F, shear_hi_Pa=b["shear_coarse_Pa"] * BO_FINE_F,
                  fume_pct=min(100.0, b["fume_caught_pct"] + BO_FUME_ADD), fume_coarse_pct=b["fume_caught_pct"],
-                 flow_L_min=b["lpm"])
+                 flow_L_min=b["lpm"], mesh="coarse", sheet_share_coarse=b["coverage_pct"])
+        mc = bo_medium(b["case"])
+        if mc is not None:      # score on the finer mesh where this run has it
+            g.update(sheet_mean=mc["sheet_mean"], sheet_share=mc["coverage"], shear_Pa=mc["shear_coarse"],
+                     shear_hi_Pa=mc["shear_coarse"] * BO_FINE_OVER_MED,
+                     fume_pct=min(100.0, mc["fume"] + BO_FUME_ADD_MED), fume_medium_pct=mc["fume"],
+                     mesh="medium", medium_case=mc["case"])
         out.append(Level("t3_gas", "bo", (f"best of the T3 gas BO's cases ({b['case']}): {b['lpm']:g} L/min, slot {b['slot_h']:g} mm, collector "
                                           f"opening {b['col_h']:g} mm, {int(b['screens'])} screens"), (), (),
                          dict(lpm=float(b["lpm"]), gas=g, case=b["case"], slot_h=b["slot_h"], col_h=b["col_h"],
                               screens=int(b["screens"]),
                               redraw_h=((1.0, 3.0) if (b["slot_h"], b["col_h"], int(b["screens"])) != (4.0, 6.0, 3) else (0.0, 0.0))),
-                         "simulation", f"desktop-lpbf/pareto/front/bo_t3gas/runs.csv case {b['case']} (OpenFOAM, "
-                         "coarse mesh; shear scaled by the drawn case's medium and fine ratios)",
+                         "simulation", (f"desktop-lpbf/pareto/front/bo_t3gas/runs.csv case {b['case']} (OpenFOAM, coarse "
+                                        "mesh) and its medium-mesh re-run in bo_t3gas/meshcheck.jsonl; shear scaled to the fine "
+                                        "mesh by the drawn case's fine/medium ratio" if mc is not None else
+                                        f"desktop-lpbf/pareto/front/bo_t3gas/runs.csv case {b['case']} (OpenFOAM, "
+                                        "coarse mesh; shear scaled by the drawn case's medium and fine ratios)"),
                          ("the drawn nozzle at another flow: a setting, no new parts" if (b["slot_h"], b["col_h"], int(b["screens"])) == (4.0, 6.0, 3) else "the MK-27 nozzle and collector drawings change before they are ordered: 1-3 h"), origin="bo"))
     return out
 

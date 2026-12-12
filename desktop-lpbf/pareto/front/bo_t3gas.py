@@ -224,6 +224,25 @@ def cmd_step(a):
                                                      "settled", "failed")}, default=float), flush=True)
 
 
+MESHCHECK = OUT / "meshcheck.jsonl"
+
+
+def cmd_meshcheck(a):
+    """Record a finer-mesh re-run of a BO case (run_point.py --res medium --mapfrom <coarse case>), kept out of the GP
+    fits (another fidelity)."""
+    f = ROOT / "logs" / f"{a.name}.json"
+    pt = json.loads(f.read_text().strip().splitlines()[-1])
+    base = next(r for r in load(RUNS) if r.get("case") == a.coarse)
+    rec = record_from_point(pt, base["x"], "mesh check", f"{pt['res']} mesh, from {a.coarse}'s fields")
+    rec.update(res=pt["res"], coarse_case=a.coarse)
+    if pt["res"] == "medium":    # the drawn case's fine/medium step, not its fine/coarse one
+        rec.update(shear_fine_est=rec["shear_coarse"] * 0.142 / 0.109,
+                   shear_note="shear_coarse holds this mesh's own peak over the bars; shear_fine_est = it x 0.142/0.109")
+    append(MESHCHECK, rec)
+    print(json.dumps({k: rec[k] for k in ("case", "res", "cells", "coverage", "shear_coarse", "fume", "settled")},
+                     default=float))
+
+
 # ---- report -----------------------------------------------------------------------------------------------------------
 def pareto_mask(F):
     F = np.asarray(F, float)
@@ -308,6 +327,12 @@ def cmd_report(a):
               f"{b.shear_fine_est_Pa:.3f} Pa scaled, {b.fume_caught_pct:.0f} % of the fume (coarse). The change from the "
               "drawn nozzle is two dimensions on the MK-27 drawings (and a 1 mm taller screen pack), made before the "
               "pieces are ordered."]
+        for m in load(MESHCHECK):
+            if m.get("coarse_case") == b.case:
+                L.append(f"- On the {m['res']} mesh ({m['cells']:,} cells) `{b.case}` reads {m['shear_coarse']:.3f} Pa "
+                         f"({m['shear_fine_est']:.3f} Pa scaled to fine) and {m['fume']:.0f} % of the fume, but only "
+                         f"{m['coverage']:.0f} % of the bars at 2.5 m/s (see the mesh check below). The front scores it "
+                         "on those values.")
         try:
             import space as S
             fb = S.bo_best()
@@ -324,6 +349,43 @@ def cmd_report(a):
               "| output | " + " | ".join(NAMES) + " |", "|---|" + "---|" * len(NAMES)]
         for k, v in ls_last.items():
             L.append(f"| {k} | " + " | ".join(f"{v[n]:.2f}" for n in NAMES) + " |")
+        L.append("")
+    mc = load(MESHCHECK)
+    if mc:
+        L += ["## Mesh check", "",
+              "The BO ran on the coarse mesh and scaled the peak shear by the drawn case's own fine/coarse ratio. "
+              "Its best case was re-run on the medium mesh (the repo's `medium` level), started from the coarse "
+              "case's fields:", "",
+              "| case | mesh | cells | coverage (%) | peak shear over the bars (Pa) | p99 shear (Pa) | fume caught (%) "
+              "| settled |", "|---|---|---:|---:|---:|---:|---:|---|"]
+        for m in mc:
+            c0 = next((r for r in runs if r["case"] == m["coarse_case"]), None)
+            if c0:
+                L.append(f"| `{c0['case']}` | coarse | {c0['cells']:,} | {c0['coverage']:.1f} | {c0['shear_coarse']:.4f} | "
+                         f"{c0['shear_p99']:.4f} | {c0['fume']:.1f} | {c0['settled']} |")
+            L.append(f"| `{m['case']}` | {m['res']} | {m['cells']:,} | {m['coverage']:.1f} | {m['shear_coarse']:.4f} | "
+                     f"{m['shear_p99']:.4f} | {m['fume']:.1f} | {m['settled']} |")
+            if c0:
+                r_ = m["shear_coarse"] / c0["shear_coarse"]
+                L.append("")
+                L.append(f"Medium/coarse peak shear: {r_:.3f}; the drawn case's was 0.893 (0.109/0.122), and its "
+                         f"fine/coarse 1.16. At the drawn case's fine/medium step (0.142/0.109 = 1.30) this case would "
+                         f"read about {m['shear_coarse'] * 0.142 / 0.109:.3f} Pa on the fine mesh, against the 0.118 Pa "
+                         "top of the lift range.")
+                L.append("")
+                L.append(f"The other numbers moved more. The share of the bars at 2.5 m/s fell from {c0['coverage']:.1f} % "
+                         f"to {m['coverage']:.1f} % (mean speed 3 mm up {c0['sheet_mean']:.2f} to {m['sheet_mean']:.2f} m/s), "
+                         "where the drawn case's rose with each refinement (90.5, 95.9, 100 %), so that share is the least "
+                         f"settled output. Fume caught went from {c0['fume']:.1f} % to {m['fume']:.1f} % (the drawn case: "
+                         f"86.1, 89.6, 95.8 %). The plate's own peak shear, outside the bars, went from "
+                         f"{c0['shear_plate_max']:.3f} to {m['shear_plate_max']:.3f} Pa, close to 0.118 Pa: a fine mesh may "
+                         "put a strip of the plate's edge over it.")
+                L.append("")
+                L.append(f"The front scores `{c0['case']}` with the medium values: peak shear {m['shear_coarse']:.3f} Pa, "
+                         f"{m['shear_coarse'] * 0.142 / 0.109:.3f} Pa scaled to fine, {m['coverage']:.1f} % of the bars at "
+                         f"2.5 m/s (not scaled), and {m['fume']:.1f} % fume caught plus the drawn case's fine-minus-medium "
+                         f"step (6.25 points), {min(100.0, m['fume'] + 95.821 - 89.571):.1f} %. The pick among the cases "
+                         "stays on the coarse mesh, since only this one was re-run.")
         L.append("")
     cols = ["case", "how", *NAMES, "coverage_pct", "shear_coarse_Pa", "shear_fine_est_Pa", "share_over_0p118_pct",
             "fume_caught_pct", "nozzle_Pa", "settled", "pareto"]
@@ -391,8 +453,11 @@ def main():
     s.add_argument("--q", type=int, default=2)
     s.add_argument("--sobol", action="store_true")
     sub.add_parser("report")
+    m = sub.add_parser("meshcheck")
+    m.add_argument("--name", required=True)
+    m.add_argument("--coarse", required=True)
     a = ap.parse_args()
-    dict(seed=cmd_seed, step=cmd_step, report=cmd_report)[a.cmd](a)
+    dict(seed=cmd_seed, step=cmd_step, report=cmd_report, meshcheck=cmd_meshcheck)[a.cmd](a)
 
 
 if __name__ == "__main__":

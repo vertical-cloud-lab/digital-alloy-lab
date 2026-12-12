@@ -27,9 +27,16 @@ def gas_text(row):
     if row.get("t3_gas") == "bo":
         lv = S.LEVELS["t3_gas"]["bo"]
         g = lv.meta["gas"]
-        return (f"Its gas is the T3 BO's best case ({lv.meta['case']}: {lv.meta['lpm']:g} L/min, slot "
-                f"{lv.meta['slot_h']:g} mm, collector opening {lv.meta['col_h']:g} mm, {lv.meta['screens']} screens): "
-                f"peak shear {g['shear_Pa']:.3f}-{g['shear_hi_Pa']:.3f} Pa against the 0.118 Pa top of the lift "
+        head = (f"Its gas is the T3 BO's best case ({lv.meta['case']}: {lv.meta['lpm']:g} L/min, slot "
+                f"{lv.meta['slot_h']:g} mm, collector opening {lv.meta['col_h']:g} mm, {lv.meta['screens']} screens), ")
+        if g.get("mesh") == "medium":
+            return (head + f"scored on its medium-mesh re-run: peak shear over the bars {g['shear_Pa']:.3f} Pa, "
+                    f"{g['shear_hi_Pa']:.3f} Pa scaled to the fine mesh, against the 0.118 Pa top of the lift range; "
+                    f"{g['sheet_share']:.0f} % of the bars at 2.5 m/s 3 mm up ({g['sheet_share_coarse']:.0f} % on the "
+                    f"coarse mesh, so this share is not settled); {g['fume_medium_pct']:.0f} % of the fume caught "
+                    f"({g['fume_pct']:.0f} % with the drawn case's fine-minus-medium step) (OpenFOAM; "
+                    "[`bo_t3gas/README.md`](bo_t3gas/README.md)).")
+        return (head + f"peak shear {g['shear_Pa']:.3f}-{g['shear_hi_Pa']:.3f} Pa against the 0.118 Pa top of the lift "
                 f"range, {g['sheet_share']:.0f} % of the bars at 2.5 m/s 3 mm up (coarse, not scaled), "
                 f"{g['fume_coarse_pct']:.0f} % of the fume caught on the coarse mesh ({g['fume_pct']:.0f} % with the drawn "
                 f"case's fine-mesh offset) (OpenFOAM; [`bo_t3gas/README.md`](bo_t3gas/README.md)).")
@@ -84,6 +91,16 @@ def main():
              f"{r5(k.price_high_usd)} high), **{wk(k.weeks_expected)} weeks** ({wk(k.weeks_low)}-{wk(k.weeks_high)}), "
              f"function {k.function_score:.2f}. It was the knee in {kshare:.0%} of 1,000 random weightings of the "
              f"function score" + (f" (the rest: {', '.join(others)})" if others else "") + ". See [`knee.md`](knee.md).")
+    if len(t3):
+        b3 = t3.iloc[0]
+        L.append(f"   **If the E8 bars outrank the 6-week threshold** (the request's order: safety, then a real part, then "
+                 f"time, then price), the pick is `{b3.id}`: sub-size E8 bars at {wk(b3.weeks_expected)} weeks "
+                 f"({wk(b3.weeks_low)}-{wk(b3.weeks_high)}), {r5(b3.price_expected_usd)} expected, function "
+                 f"{b3.function_score:.2f}. That is {wk(b3.weeks_expected - k.weeks_expected)} weeks and "
+                 f"{r5(b3.price_expected_usd - k.price_expected_usd)} more than the knee, whose Ø40 plate takes "
+                 f"only bars of 36 mm or less. No bar design in the space reaches 6.0 weeks (the fastest is "
+                 f"{t3.weeks_expected.min():.2f}). The chain runs through the field evaluation, the Ø40 coupons and the "
+                 f"T3 bed swap (its BOM's critical chain).")
     L.append(f"4. **Best function on the front: {best.function_score:.2f}**, `{best.id}`, {r5(best.price_expected_usd)} "
              f"and {wk(best.weeks_expected)} weeks." + (
                  f" The fastest sub-size E8 bar design assembled at BYU is `{t3.iloc[0].id}`: function "

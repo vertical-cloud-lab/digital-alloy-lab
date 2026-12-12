@@ -178,7 +178,7 @@ def gate_design(d: dict, las_meta: dict, optimistic: bool = False) -> dict:
     if d.get("chamber") == "cube":
         # Gate 1.6+ makes a change of enclosure type restate every type-dependent field (gate.TYPE_DEPENDENT). The cube
         # is the chamber run's CH-07 as the safety run encodes it (safety/out/sibling-chamber-gate.json; safety README,
-        # "What this does to the optimizer's front"): Ideal Vacuum's 12 in. aluminium cube, the head on a bolted closed
+        # "What this does to the optimizer's front"): Ideal Vacuum's 12 in. aluminum cube, the head on a bolted closed
         # riser, the safety switch on the front door. Its own assumptions are listed in that file.
         ch["enclosure"], ch["interlocks"] = (copy.deepcopy(_CH07["enclosure"]), copy.deepcopy(_CH07["interlocks"]))
     if d.get("site") == "cb154" and not known:       # the room's own extinguisher and O2 monitor, not yet confirmed
