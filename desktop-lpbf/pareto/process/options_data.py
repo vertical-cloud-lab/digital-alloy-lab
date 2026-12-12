@@ -1040,7 +1040,8 @@ RECHECK_1034 = {
                   "fit it. Its photos (downloaded 10:43Z) also show the rating label (YLR-300-AC; supply 100-120/200-240 VAC, 1-phase, 50/60 Hz; "
                   "max rated power 1,250 VA; manufactured Mar 2020), fuses F1 and F2 T 15 A 250 V by the AC line "
                   "input, INTERFACE, REMOTE E-STOP and ETHERNET connectors, and, in one photo, the front display "
-                  "reading 'Error: Fiber Interlock'."),
+                  "reading 'Error: Fiber Interlock'. The first photo shows the delivery fiber (a yellow armored cable "
+                  "from OPTICAL OUTPUT) coiled at the rear; no photo shows its end, where the collimator is."),
     "LO-HEAD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:12Z: unchanged, "
                    "$1,286.29 Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 3 watchers, 0 sold, 282 days."),
     "LO-CARD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:17Z: unchanged, "

@@ -95,15 +95,16 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    this runner, but PicClick's mirror of the listing (read through the lab rig at 08:40Z, and unchanged at 09:44 and
    10:34Z) shows it still up: 1 left, 0 sold, 7 watchers, listed for 695 days, sold as is ("power-on tested but not
    functionally tested" in an ebay.de snippet). Ask the seller about hours, the collimator and the interlock before
-   buying. **It has no plug:** the listing's first photo (PicClick's copy, downloaded 10:41Z) shows the mains coming
-   in through a terminal cover marked L1, ⏚, L2 on a cord whose end is bare (brown, blue, green-yellow), as if it was
-   wired into the machine it came from, and no IEC inlet. So an electrician fits a plug (a NEMA 5-20P for a 120 V
-   20 A receptacle, or a 6-20P for plan C's 208 V); a bought 5-20P to C19 cord, the alternative the controls run
-   names for its cabinet (in `EL-CORD-12AWG`'s notes), wouldn't fit it. Its other photos show the rating label (made
-   in March 2020, 1,250 VA max), fuses F1 and F2 T 15 A 250 V by the AC line input, the INTERFACE, REMOTE E-STOP and
-   ETHERNET connectors, and, in one photo, **the front display reading "Error: Fiber Interlock"**. Ask the seller
-   what caused it before buying: an open fiber interlock can mean a damaged or unplugged delivery fiber, and the unit
-   is sold as is.
+   buying: the first photo shows the delivery fiber (a yellow armored cable from OPTICAL OUTPUT) coiled at the rear,
+   but not its end, where the collimator is. **It has no plug:** the listing's first photo (PicClick's copy,
+   downloaded 10:41Z) shows the mains coming in through a terminal cover marked L1, ⏚, L2 on a cord whose end is bare
+   (brown, blue, green-yellow), as if it was wired into the machine it came from, and no IEC inlet. So an electrician
+   fits a plug (a NEMA 5-20P for a 120 V 20 A receptacle, or a 6-20P for plan C's 208 V); a bought 5-20P to C19 cord,
+   the alternative the controls run names for its cabinet (in `EL-CORD-12AWG`'s notes), wouldn't fit it. Its other
+   photos show the rating label (made in March 2020, 1,250 VA max), fuses F1 and F2 T 15 A 250 V by the AC line
+   input, the INTERFACE, REMOTE E-STOP and ETHERNET connectors, and, in one photo, **the front display reading
+   "Error: Fiber Interlock"**. Ask the seller what caused it before buying: an open fiber interlock can mean a
+   damaged or unplugged delivery fiber, and the unit is sold as is.
 
    CAE lists a 2007 YLR-300-SM with the price on request and the voltage not stated. The Raycus module also
    arrives in time, but its mode isn't stated and it needs a chiller. Laser Resale listed no YLR-300 or YLR-200
