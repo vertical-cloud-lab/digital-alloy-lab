@@ -753,6 +753,9 @@ def _near(ga, gb, gap=REST_GAP):
 
 
 _FINE = set()            # actors whose mesh _lay has subdivided
+LAY_EDGE = float(os.environ.get("FT_V3_LAY_EDGE", "16"))   # #364: mm, the longest edge _lay leaves (v2.2: 4). A swept
+# tube's long sliver triangles split 4-way until every edge is this short: 4 mm made FT-1V's argon supply hose 4.9 M
+# triangles (drawing then took 97 % of each frame); 16 mm is 16 times fewer, and the growing end is within 16 mm of its cut
 
 
 def _lay_frames(V, F, K=24):
@@ -2021,7 +2024,7 @@ class Story:
                     # is drawn (and recorded for the audit) with the finer mesh, the same surface
                     import trimesh
                     V2, F2 = trimesh.remesh.subdivide_to_size(np.asarray(a_.V, np.float64), np.asarray(a_.F),
-                                                             max_edge=4.0, max_iter=14)
+                                                             max_edge=LAY_EDGE, max_iter=14)
                     a_.V, a_.F = V2.astype(np.float32), F2.astype(np.int64)
                     _FINE.add(k)
                 s, frames = _lay_frames(a_.V, a_.F, K)
