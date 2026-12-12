@@ -6,7 +6,7 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (10:00 UTC):** `gate.py` 1.10, which fails closed after four independent reviews and screens beam-catch plates
+**Status (10:33 UTC):** `gate.py` 1.11, which fails closed after five independent reviews and screens beam-catch plates
 at the laser's power, with its stable API, the rule list and tests; `options.csv`
 v2 with 77 safety options, 63 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
 gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 17 architectures
@@ -223,7 +223,7 @@ run.** The review's probes are tests now (`test_fail_closed_19`). What a caller 
   name alone, with the supplier or lot in parentheses; a name over 200 characters is taken as reactive.
 - **Titanium, magnesium, zirconium and lithium powders need argon** (GAS-06). They react with nitrogen, and 1.9
   passed Ti-6Al-4V and AZ91D under nitrogen. Nitrogen still counts for an aluminum alloy or a known non-reactive
-  powder. This is a conservative program rule: NFPA 484, where such a rule would sit, wasn't read.
+  powder (1.11: only for a known non-reactive powder). This is a conservative program rule: NFPA 484, where such a rule would sit, wasn't read.
 - **A circuit marked new that E1.0 assigns to an instrument** still needs Facilities' confirmation (ELE-02); 1.9 let
   `new: true` override it. A circuit can't be both hardwired and on a receptacle (ELE-01).
 - **Two panels can't share a name** (LAS-05). With names stripped of spaces in 1.9, panels "lid" and "lid " shared
@@ -239,6 +239,40 @@ run.** The review's probes are tests now (`test_fail_closed_19`). What a caller 
   - the optimizer's 132 gate cases at `6069ad85`: identical to 1.8 (72 strict passes, all 132 if confirmed);
   - the controls run's 90 options at `c46b26b8`: identical, apart from one note's wording;
   - the commercial run's 45 machines at `7f936efb`, as they are: identical to 1.8;
+  - this folder's 77 options, 17 chambers, routes and bundles: identical.
+
+**1.11 closes 9 more gaps that a fifth independent review found in 1.10, and one more found while checking them.**
+The probes are tests now (`test_fail_closed_111`; 19 tests pass). What a caller may notice:
+- **Every reactive powder needs argon** (GAS-06). Nitrogen counts only for a powder marked non-reactive that the
+  gate knows to be non-reactive. 1.10 let an aluminum alloy use nitrogen, and its aluminum test read titanium alloys
+  named by their aluminum ("6Al-4V ELI", "3Al-2.5V", "48Al-2Cr-2Nb") as aluminum. AlSi10Mg under nitrogen now fails
+  too. It is still a conservative program rule (NFPA 484 wasn't read), and no run in the study uses nitrogen.
+- **Words in parentheses must be plain or known too.** 1.10 dropped what was in parentheses and left it to the
+  reactive-name screen, which doesn't know every reactive alloy, so "IN 625 (Silumin)", "316L (BT6)" and
+  "316L (C103)" passed as non-reactive. Inside parentheses a word now has to be a plain one, a known designation
+  ("316L (1.4404)") or one of a few powder suppliers (Carpenter, Sandvik Osprey, EOS, Höganäs, Oerlikon and the
+  like); an unclosed parenthesis is unknown. Of the review's 127,699 names built from 91 reactive and 35
+  non-reactive ones, none that contains a reactive name is known now, and every plain non-reactive name still is.
+- **Look-alike letters.** A name with letters outside plain ASCII after normalization (a Cyrillic "Т" in "Тi-6Al-4V",
+  a dotless ı) is taken as reactive, and invisible characters (a zero-width space or soft hyphen inside "Ti") are
+  dropped before the screens read the name. ™ and ® are dropped before normalization, so "Stellite™ 6" is known
+  again and "17-4PH (Ti™)" names titanium.
+- **More aluminum names:** "Duralumin", "7075Al", and 4047, 4043, 4032, 2195, 2099, 2050, 2139, 6013 and 7020. The
+  allow-list no longer takes a reactive symbol or a run of digits stuck onto a known designation ("Haynes 282Ti",
+  "18Ni3002195", "CuZr702", "Hastelloy X2195").
+- **Sizes:** digits count as a powder size only as one or two numbers of up to three digits before um, micron or
+  mesh ("15-45 µm", "45um"), so "316L/4047 15-45 um" is no longer known. "Maraging 300", "Nickel 200", "17-4PH SS"
+  and "316L 15-45µm", which 1.10 failed, are known.
+- **LAS-05's duplicate-name check is linear** (16,000 panels took 2 s, now 0.04 s). `laser_numbers` raises
+  `ValueError` instead of returning infinity for a wavelength of 1e-150 nm, and `od_needed` doesn't go below 0 (as
+  `od_diffuse`).
+- **Effect on the other runs, re-run in `/tmp` at their newest heads with 1.10 and with 1.11:**
+  - the optimizer's 132 gate cases at `51bb9a7b`, which now runs 1.10 itself: identical (72 strict passes, all 132
+    if confirmed);
+  - the controls run's 92 options at `4d3939d2`: identical;
+  - the commercial run's 49 rows at `3a0c5653`: identical;
+  - the chamber run's own check of its 18 options at `667c7a5e` (CH-16 now has 3/8 in. 6061 walls, and CH-18 is a
+    steel-walled portal): identical, with 17 passing and CH-11 failing LAS-01;
   - this folder's 77 options, 17 chambers, routes and bundles: identical.
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
@@ -284,6 +318,8 @@ run.** The review's probes are tests now (`test_fail_closed_19`). What a caller 
     more contradictions, and the helpers' overflow and recursion crashes.
   - 1.10: the fourth review's 11 findings (above): the whole powder name must be known, argon for titanium and
     magnesium, unique panel names, a new circuit's stated assignment, the "none" gas path, and validated helpers.
+  - 1.11: the fifth review's 9 findings and one more (above): argon for every reactive powder, words in parentheses
+    checked, look-alike letters, more aluminum names, sizes, and a linear duplicate-name check.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -325,7 +361,7 @@ the "How it was read" column says.
 | GAS-03 | gas | Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it >= 19.5 % through a whole build. | [IFC 2024 §319.3.9 (ventilation); FT-1 day-0 plan (exhaust to the building exhaust)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.9) |
 | GAS-04 | gas | Cylinders are secured against falling, with a regulator rated for the cylinder and the gas (CGA 580 for argon); use the smallest cylinder that does the job. | IFC 2024 §5303.5.3 (not read); BYU chemical hygiene plan (smallest cylinder, strap or chain; read by PR 266) | secondary |
 | GAS-05 | gas | The chamber can't be pressurized past its rating: a rated relief, a vent that can't be closed, or a pressure switch in the supply chain. | Design rule (FT-1 README: blocked exhaust takes the box from +10 to +22 mbar in 0.23 s; structural FEA, door opens at +22 mbar) | repo |
-| GAS-06 | gas | With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point. Titanium, magnesium, zirconium and lithium powders, and any reactive powder the gate can't name as an aluminum alloy, need argon: they react with nitrogen (1.10, a conservative program rule). | [IFC 2024 §319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2); nitrogen: AIST Safety First, Nov. 2020 (some metals react with nitrogen, so argon; via a search summary), NFPA 484 (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
+| GAS-06 | gas | With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point. Reactive powders need argon: titanium, magnesium, zirconium and lithium react with nitrogen, and the gate doesn't try to tell which aluminum alloys nitrogen could inert. Nitrogen counts only for a powder marked non-reactive that the gate knows to be non-reactive (1.10, 1.11; a conservative program rule). | [IFC 2024 §319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2); nitrogen: AIST Safety First, Nov. 2020 (some metals react with nitrogen, so argon; via a search summary), NFPA 484 (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
 | GAS-07 | gas | The exhaust passes a HEPA filter before it leaves the machine (condensate stays in a filter that can be changed under argon). | [IFC 2024 §319.3.7 (ancillary equipment approved for combustible powders); NFPA 484 (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.7) |
 | POW-00 | powder | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
 | POW-01 | powder | A dust hazard analysis (DHA) covers the powder, the machine and its filter before first powder. | NFPA 660 (2025) Ch. 7 (DHA) and Ch. 22 (metals, 22.15 AM), which absorbed NFPA 652 and 484 (paywalled; free read needs an NFPA account) | not read (account) |
@@ -754,7 +790,7 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-### B2. Beam-catch screening at the laser's power (gate 1.10, guard_screen; Edison task d071c346 in sources.md)
+### B2. Beam-catch screening at the laser's power (gate 1.11, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -852,13 +888,15 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
   default; 1.6 fails them, and the review's probes are tests. It also found the √2 error in the NHZ, which 1.6
   corrects. A second independent review, of 1.7, found 15 more (see "1.8 closes 15 more gaps"); 1.8 fails or
   handles them, and their probes are tests too. A third, of 1.8, found 10 more (see "1.9 closes 10 more gaps"),
-  which 1.9 fails or handles, and a fourth, of 1.9, found 11 more, which 1.10 fails or handles. What remains:
+  which 1.9 fails or handles, a fourth, of 1.9, found 11 more, which 1.10 fails or handles, and a fifth, of 1.10,
+  found 9 more, which 1.11 fails or handles. What remains:
   - a design merged onto the baseline inherits FT-1's optics unless it restates them (f = 420 mm would change the
     LSI panel check); since 1.8 an optic left as `None` fails instead;
   - the powder screens read the name, not a materials database. Since 1.9 a non-reactive flag counts only on a name
     from a short list of steel, nickel, cobalt, copper, tungsten and molybdenum families (`known_non_reactive()`), so
     an unusual name is taken as reactive. A name that is simply false ("316L" for an aluminum powder) is still
-    believed. A non-reactive powder still gets every powder rule (POW-01 to POW-12 apply to any metal powder);
+    believed, and so is a family name with any number up to three digits ("Inconel 356", though 356 is a cast
+    aluminum alloy). A non-reactive powder still gets every powder rule (POW-01 to POW-12 apply to any metal powder);
     the flag only lifts GAS-06's inert chamber and its O₂ interlock;
   - the gate takes `tool_free` and the panel names as given, and can't tell which panel is opened every build. A
     design that marks the lid as needing tools, leaves it without an interlock and interlocks only the beam tube

@@ -48,7 +48,7 @@ STABLE API (gate version 1.x; other runs may rely on these names and return shap
 How an area run uses it: describe only what your option changes, merged onto the passing baseline, e.g.
 
     r = gate.check(gate.with_changes({"enclosure": {"type": "clear_polymer", "wall_material": "acrylic"}}))
-    r["pass"], r["failed_rules"]          # False, ['LAS-01', ...]
+    r["pass"], r["failed_rules"]          # False, ['LAS-00', 'LAS-01'] (LAS-00: the new type's fields not restated)
 
 Missing keys are not filled in by ``check``: a design that does not say something fails the rule that needs it
 ("not specified"), so build designs with ``with_changes`` unless you mean to describe everything.
@@ -100,6 +100,15 @@ nitrogen (GAS-06). A circuit marked new that E1.0 assigns to an instrument still
 two panels can't share a name; "inert_gas: none" must state the connected count and the flow as 0. The public
 numeric helpers validate every argument (ValueError), and ``bought_machine`` gives a hardwired circuit a lockable
 disconnect.
+
+FIFTH PASS (1.11), after a fifth independent review found 9 more. Every reactive powder needs argon; nitrogen counts
+only for a powder marked non-reactive that the gate knows to be non-reactive (1.10's aluminum exception passed
+"6Al-4V ELI" under nitrogen). Words in parentheses must be plain words, known designations or a few powder suppliers
+("IN 625 (Silumin)" passed, because only the reactive-name screen read them). A powder name with letters outside
+plain ASCII after normalization (a Cyrillic "Т" in "Ti") is unknown, so taken as reactive, and invisible format
+characters (a zero-width space) are dropped; ™ is stripped before normalization; "Duralumin", "7075Al" and Al-Si
+filler alloys (4047) are caught; digits before a size count only as a size (at most two numbers of up to three
+digits). LAS-05's duplicate check is linear, and od_needed doesn't go below 0.
 
 DESIGN SCHEMA (all lengths in mm unless named otherwise; booleans mean "in the design", not "bought yet")
 ------------------------------------------------------------------------------------------------------
@@ -203,9 +212,10 @@ import numbers
 import re
 import sys
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 
-GATE_VERSION = "1.10"
+GATE_VERSION = "1.11"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -241,7 +251,8 @@ def nohd_m(power_w: float, phi_full_rad: float, exit_diameter_cm: float = 0.0) -
 def od_needed(power_w: float) -> float:
     """Optical density so that power_w through a 7 mm pupil falls to the MPE: log10(H0 / MPE)."""
     power_w = _positive("power_w", power_w, allow_zero=True)   # 1.10: nan gave 0.0
-    return _finite_result("od_needed", math.log10(power_w / PUPIL_CM2 / MPE_EYE_W_CM2)) if power_w > 0 else 0.0
+    h = power_w / PUPIL_CM2 / MPE_EYE_W_CM2
+    return 0.0 if h <= 1 else _finite_result("od_needed", math.log10(h))   # 1.11: never below 0, as od_diffuse
 
 
 def laser_numbers(power_w: float = 300.0, wavelength_nm: float = 1070.0, m2: float = 1.1,
@@ -256,10 +267,14 @@ def laser_numbers(power_w: float = 300.0, wavelength_nm: float = 1070.0, m2: flo
     if alignment_power_w is not None:
         alignment_power_w = _positive("alignment_power_w", alignment_power_w, allow_zero=True)
     try:
-        return _laser_numbers(power_w, wavelength_nm, m2, beam_diameter_mm, focal_length_mm, specular_r,
-                              bare_fiber_divergence_rad, alignment_power_w)
+        out = _laser_numbers(power_w, wavelength_nm, m2, beam_diameter_mm, focal_length_mm, specular_r,
+                             bare_fiber_divergence_rad, alignment_power_w)
     except (ZeroDivisionError, OverflowError):
         raise ValueError("laser_numbers: the inputs are out of range (overflow)") from None
+    for k, v in out.items():                         # 1.11: inf for a wavelength of 1e-150
+        if isinstance(v, float):
+            _finite_result(f"laser_numbers ({k})", v)
+    return out
 
 
 def _laser_numbers(power_w, wavelength_nm, m2, beam_diameter_mm, focal_length_mm, specular_r,
@@ -291,7 +306,7 @@ def _laser_numbers(power_w, wavelength_nm, m2, beam_diameter_mm, focal_length_mm
         "od_eyewear_direct": od_needed(power_w),
         "od_eyewear_alignment": od_needed(align),
         "alignment_power_w": align,
-        "od_window_class1_full_beam": math.log10(power_w / AEL_CLASS1_W),
+        "od_window_class1_full_beam": max(0.0, math.log10(power_w / AEL_CLASS1_W)),
     }
     # A window that can only see light scattered off the bed (Lambertian, reflectance 1, normal, 0.1 m): conservative
     out["od_window_diffuse_0p1m"] = od_diffuse(power_w, 0.1)
@@ -588,8 +603,9 @@ RULES: tuple[Rule, ...] = (
          "Design rule (FT-1 README: blocked exhaust takes the box from +10 to +22 mbar in 0.23 s; structural FEA, door opens at +22 mbar)",
          "", "repo"),
     Rule("GAS-06", "gas", "With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point. "
-         "Titanium, magnesium, zirconium and lithium powders, and any reactive powder the gate can't name as an aluminum "
-         "alloy, need argon: they react with nitrogen (1.10, a conservative program rule).",
+         "Reactive powders need argon: titanium, magnesium, zirconium and lithium react with nitrogen, and the gate doesn't "
+         "try to tell which aluminum alloys nitrogen could inert. Nitrogen counts only for a powder marked non-reactive "
+         "that the gate knows to be non-reactive (1.10, 1.11; a conservative program rule).",
          "IFC 2024 §319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2); "
          "nitrogen: AIST Safety First, Nov. 2020 (some metals react with nitrogen, so argon; via a search summary), NFPA 484 "
          "(not read)",
@@ -1155,7 +1171,8 @@ def _check_laser(d: dict, nums: dict) -> _Area:
                              "part, and 21 CFR 1040.10(f)(2) covers a panel removed in operation or maintenance whether "
                              "or not it needs tools")
         labels = [_label(pn.get("name")) for pn in panels if isinstance(pn, dict)]
-        dups = sorted({x for x in labels if x is not None and labels.count(x) > 1})
+        counts = Counter(x for x in labels if x is not None)          # 1.11: linear, not quadratic
+        dups = sorted(x for x, k in counts.items() if k > 1)
         if dups:                                     # 1.10: two panels named "lid" shared one device
             a.fail("LAS-05", f"panels share a name ({', '.join(dups)}): name each panel once, so each one's interlock "
                              "device can be matched to it")
@@ -1283,7 +1300,7 @@ def _check_laser(d: dict, nums: dict) -> _Area:
 # known: a steel, nickel, cobalt, copper, tungsten or molybdenum designation plus plain words (powder, a lot, a size),
 # and no reactive metal anywhere in it. Anything else is taken as reactive.
 _POWDER_NAME_MAX = 200
-_AL_WORD_RE = re.compile(r"(?<![a-z])alu|alsi|scalmalloy|addalloy|aheadd|(?<![a-z])a[cw][\s-]?\d{4,5}")   # EN AC-, AW-
+_AL_WORD_RE = re.compile(r"(?<![a-z])alu|alumin(?!a)|alsi|scalmalloy|addalloy|aheadd|(?<![a-z])a[cw][\s-]?\d{4,5}")   # EN AC-, AW-
 _OTHER_WORD_RE = re.compile(r"magnes|elektron|titan|zirc|lithium|nitinol|hafn|niob|tantal|beryll")
 _AL_TOKEN_RES = tuple(re.compile(p) for p in (
     r"al", r"al\d.*", r"\d{1,2}al(\d.*)?",                       # the element; Al7075; the 6Al in Ti-6Al-4V
@@ -1306,9 +1323,9 @@ _TI_GRADE_RE = re.compile(r"(?<![a-z0-9])gr(?:ade)?[\s.-]*(?:1|2|3|4|5|7|9|11|12
 _WNR_LIGHT_RE = re.compile(r"(?<![0-9.])3\.(\d)\d{3}(?![0-9])")     # W.Nr. 3.0-3.4 aluminum, 3.5 magnesium, 3.7 titanium
 # Wrought aluminum numbers count anywhere, except a number that is also a recent year right after a date or lot word
 # ("received 2024", "lot 2024-118"), unless it has "AA", "Al" or a temper (2024-T3).
-_AL_WROUGHT = ("1050", "1060", "1100", "2011", "2014", "2017", "2024", "2219", "2618", "3003", "3004", "5005", "5052",
-               "5083", "5086", "5454", "5754", "6005", "6060", "6061", "6063", "6082", "6101", "7050", "7068", "7075",
-               "7175")
+_AL_WROUGHT = ("1050", "1060", "1100", "2011", "2014", "2017", "2024", "2050", "2099", "2139", "2195", "2219", "2618",
+               "3003", "3004", "4032", "4043", "4047", "5005", "5052", "5083", "5086", "5454", "5754", "6005", "6013",
+               "6060", "6061", "6063", "6082", "6101", "7020", "7050", "7068", "7075", "7175")
 _AL_YEARS = ("2011", "2014", "2017", "2024")
 _DATE_WORDS = {"lot", "batch", "received", "bought", "purchased", "dated", "date", "year", "since", "in", "from",
                "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "january",
@@ -1317,39 +1334,46 @@ _UNIT_WORDS = {"um", "micron", "microns", "mesh"}
 _FILLER_WORDS = {"powder", "powders", "atomized", "atomised", "gas", "spherical", "virgin", "recycled", "reused",
                  "fresh", "new", "used", "lpbf", "pbf", "slm", "dmls", "am", "grade", "type", "aisi", "sae", "uns",
                  "astm", "en", "din", "nr", "wnr", "werkstoff", "alloy", "superalloy", "tool", "hss", "stainless",
-                 "steel", "ph", "pure", "cp", "tin", "silicon", "phosphor", "psd", "size", "d10", "d50", "d90"} | _UNIT_WORDS
+                 "steel", "ph", "pure", "cp", "tin", "silicon", "phosphor", "psd", "size", "d10", "d50", "d90", "ss"} | _UNIT_WORDS
+_SUPPLIER_WORDS = {"carpenter", "additive", "sandvik", "osprey", "eos", "hoganas", "oerlikon", "metco", "praxair",
+                   "linde", "lpw", "tekna", "kymera", "renishaw", "trumpf", "gkn", "nanoval", "erasteel", "aubert",
+                   "duval", "supplier", "vendor", "by"}      # 1.11: allowed inside parentheses, and nothing else new
 _NONREACTIVE_RE = re.compile(r"(?<![a-z0-9])(?:" + "|".join((
     # family names, with an optional designation (Haynes 282, Hastelloy C-276, Stellite 6, Monel K-500, Invar 36)
     r"(?:inconel|hastelloy|haynes|nimonic|waspaloy|udimet|rene|stellite|monel|invar|kovar)"
-    r"(?:[\s-]+(?:[a-z]{0,2}-?\d{1,4}[a-z]{0,2}|[a-z]{1,2}))?",
-    r"nickel|cobalt|maraging|copper|bronze|tungsten|molybdenum|stainless|steels?|iron",
+    r"(?:[\s-]+(?:(?:[a-z]?\d{1,3}|[a-z]{0,2}-\d{1,4})(?:[a-z]|lc)?|[a-z]{1,2}))?",   # 1.11: not "282Ti", "X2195"
+    r"(?:nickel|maraging)(?:[\s-]+\d{3})?|cobalt|copper|bronze|tungsten|molybdenum|stainless|steels?|iron",
     r"(?:ss|sus|aisi)?[\s-]?(?:301|302|303|304|305|308|309|310|314|316|317|321|347|410|416|420|430|440)"
     r"(?:\s?(?:l|ln|lvm|h|ti|n|se|f|a|b|c))?",                  # AISI stainless grades: 304L, 316 L, 316Ti, 440C
     r"(?:aisi|sae)?[\s-]?(?:4[13]\d0|86[2-4]0|52100|10[1-4]\d)",   # low-alloy and carbon steels: 4140, 8620, 1045
-    r"x\d{1,3}(?:cr|ni|mo|mn|si|cu|nb|n|w|v|co|s)+\d+(?:-\d+)*|\d{2}(?:cr|ni|mo|mn|si|v)+\d+",   # EN: X2CrNiMo17-12-2
+    r"x\d{1,3}(?:cr|ni|mo|mn|si|cu|nb|n|w|v|co|s)+\d{1,3}(?:-\d{1,3})*|\d{2}(?:cr|ni|mo|mn|si|v)+\d{1,3}",   # X2CrNiMo17-12-2
     r"(?:17-?4|15-?5)(?:[\s-]*ph)?|630",                        # 17-4PH, 15-5PH
-    r"(?:in|ni|alloy)[\s-]?(?:6\d\d|7\d\d|9\d\d)[a-z]{0,2}",    # IN625, IN 718, IN-939, alloy 718
+    r"(?:in|ni|alloy)[\s-]?(?:6\d\d|7\d\d|9\d\d)(?:[a-z]|lc)?",   # IN625, IN 718, IN-939, alloy 718, IN738LC
     r"1\.4\d{3}|1\.2\d{3}|2\.4\d{3}",                           # W.Nr. stainless, tool and nickel grades
     r"s[1-4]\d{4}|n0[6-8]\d{3}|r3\d{4}|k9\d{4}|t\d{5}",         # UNS stainless, nickel, cobalt, maraging, tool
     r"co-?cr(?:-?(?:mo|w))?|f75|mp1",                           # cobalt-chrome
     r"ms1|18ni(?:-?(?:250|300|350))?|m300|c300|h1[13]|m2|d2|a2|o1|s7|p20",   # maraging and tool steels
-    r"cucrzr|cu(?:-?(?:cr|ni|sn|si|zr|fe|p|co|mn)\d*)+|grcop(?:-?\d+)?|c1[0-689]\d{3}",   # copper alloys, not Be
+    r"cucrzr|cu(?:-?(?:cr|ni|sn|si|fe|p|co|mn)\d{0,2})+|grcop(?:-?\d{2})?|c1[0-689]\d{3}",   # copper alloys, not Be or Zr
     r"fe|ni|co|cu|w|mo",                                        # the pure metals, last so Co-Cr-Mo matches whole
 )) + r")(?![a-z0-9])")
 
 
 def _powder_name(material) -> str | None:
-    """The name normalized: accents and ™ dropped, lower case, dashes as "-", 17/4 as 17-4, µm as um, and Cu-Cr-Zr as
-    cucrzr (1.10: "et al" is no longer removed, since "Fe et Al" hid the Al). None if it isn't a non-empty string of at most 200 characters (1.10: longer is unknown)."""
+    """The name normalized: ™ and ® dropped, accents and invisible format characters dropped, lower case, dashes as
+    "-", 17/4 as 17-4, µm as um, and Cu-Cr-Zr as cucrzr. None if it isn't a non-empty string of at most 200 characters
+    (1.10), or if a letter or digit outside plain ASCII is left (1.11: a Cyrillic "Т" or a zero-width space split
+    "Ti" so that no screen saw it). 1.10: "et al" is no longer removed, since "Fe et Al" hid the Al."""
     if not isinstance(material, str) or not material.strip() or len(material) > _POWDER_NAME_MAX:
         return None
-    m = unicodedata.normalize("NFKD", material)
-    m = "".join(ch for ch in m if not unicodedata.combining(ch)).lower()
-    m = re.sub(r"[®™©]", "", m)
+    m = re.sub(r"[®™©℠]", "", material)                          # 1.11: before NFKD, which turns ™ into "TM"
+    m = unicodedata.normalize("NFKD", m)
+    m = "".join(ch for ch in m if not unicodedata.combining(ch) and unicodedata.category(ch) != "Cf").lower()
     m = re.sub(r"[‐-―−]", "-", m)
     m = re.sub(r"[µμ]m", "um", m)
     m = re.sub(r"(?<=\d)\s*/\s*(?=\d)", "-", m)                 # 17/4 PH
     m = re.sub(r"cu[\s-]*cr[\s-]*(?:\d+[\s-]*)?zr", "cucrzr", m)
+    if any(ord(ch) > 127 and (ch.isalnum() or unicodedata.category(ch).startswith(("L", "N"))) for ch in m):
+        return None                                  # 1.11: look-alike letters (Cyrillic, dotless i) are unknown
     return m
 
 
@@ -1367,7 +1391,7 @@ def _names_al(m: str) -> bool:
     if any(rx.fullmatch(t) for t in toks for rx in _AL_TOKEN_RES):
         return True
     for i, t in enumerate(toks):
-        mm = re.fullmatch(r"(aa|al)?(\d{4})([a-z]\d*)?", t)
+        mm = re.fullmatch(r"(aa|al)?(\d{4})(al|[a-z]\d*)?", t)     # 1.11: 7075Al
         if not mm or mm.group(2) not in _AL_WROUGHT:
             continue
         nxt = toks[i + 1] if i + 1 < len(toks) else ""
@@ -1401,43 +1425,56 @@ def names_reactive_metal(material) -> bool:
 def known_non_reactive(material) -> bool:
     """True only if the powder's whole name is known (1.10): outside parentheses, it names a steel, stainless steel,
     nickel, cobalt, copper, tungsten or molybdenum alloy the gate knows (316L, 17-4PH, IN718, CoCrMo, MS1, CuCrZr,
-    GRCop-42, UNS S31603 ...) and every other word is a plain one (powder, atomized, a lot or a date, a size in um),
-    and the name names no reactive metal anywhere (names_reactive_metal). The gate credits ``powder.reactive_metal:
-    false`` only then (1.9); a blend ("316L/TC4"), a supplier's name outside parentheses or an unknown alloy is taken
+    GRCop-42, UNS S31603 ...) and every other word is a plain one (powder, atomized, a lot or a date, a size in um);
+    inside parentheses, every word is a plain one, a known designation or one of a few powder suppliers (1.11:
+    "IN 625 (Silumin)" was known because only the reactive-name screen read the parentheses); and the name names no
+    reactive metal anywhere (names_reactive_metal). The gate credits ``powder.reactive_metal: false`` only then (1.9);
+    a blend ("316L/TC4"), a supplier's name outside parentheses, an unclosed parenthesis or an unknown alloy is taken
     as reactive."""
     m = _powder_name(material)
     if m is None or _names_al(m) or _names_other(m):
         return False
-    core = re.sub(r"\([^()]*\)", " ", m)
+    depth, parts = 0, ([], [])                       # 1.11: words in parentheses must be plain or known too
+    for ch in m:
+        if ch in "()":
+            depth += 1 if ch == "(" else -1
+            if depth < 0:
+                return False
+            ch = " "
+        parts[min(depth, 1)].append(ch)
+    if depth:
+        return False                                 # an unclosed parenthesis
+    core, inner = "".join(parts[0]), "".join(parts[1])
     if not _NONREACTIVE_RE.search(core):
         return False
-    rest = _tokens(_NONREACTIVE_RE.sub(" ", core))
-    chain = False                                    # digits are allowed after a date or lot word, or before a unit
+    return (_plain_words(_tokens(_NONREACTIVE_RE.sub(" ", core)))
+            and _plain_words(_tokens(_NONREACTIVE_RE.sub(" ", inner)), _SUPPLIER_WORDS))
+
+
+def _plain_words(rest: list[str], extra: set[str] = frozenset()) -> bool:
+    """True if every token is a plain word: filler, a date or lot word and its numbers, a size, or one of extra."""
+    chain = False                                    # digits are allowed after a date or lot word, or as a size
     for i, t in enumerate(rest):
+        if re.fullmatch(r"\d{1,3}(um|microns?)", t):  # 1.11: "45um"
+            chain = False
+            continue
         if t.isdigit():
             if chain:
                 continue
-            j = i
-            while j < len(rest) and rest[j].isdigit():
+            j = i                                    # 1.11: a size is at most two numbers of up to three digits
+            while j < len(rest) and rest[j].isdigit() and len(rest[j]) <= 3 and j - i < 2:
                 j += 1
-            if j < len(rest) and rest[j] in _UNIT_WORDS:
+            if j > i and j < len(rest) and (rest[j] in _UNIT_WORDS or re.fullmatch(r"\d{1,3}(um|microns?)", rest[j])):
                 chain = True
                 continue
             return False
         if t in _DATE_WORDS:
             chain = True
-        elif t in _FILLER_WORDS:
+        elif t in _FILLER_WORDS or t in extra:
             chain = False
         else:
             return False
     return True
-
-
-def _nitrogen_ok(material) -> bool:
-    """Nitrogen can stand in for argon: a powder known to be non-reactive, or one named as an aluminum alloy that names
-    no titanium, magnesium, zirconium, lithium or other nitride former (1.10)."""
-    m = _powder_name(material)
-    return m is not None and (known_non_reactive(material) or (_names_al(m) and not _names_other(m)))
 
 
 def _reactive(d: dict) -> tuple[bool, str | None]:
@@ -1447,8 +1484,8 @@ def _reactive(d: dict) -> tuple[bool, str | None]:
     if flag is not False:
         return True, None
     if _powder_name(mat) is None:
-        return True, ("powder.reactive_metal is false but powder.material is not given (or is over 200 characters): "
-                      "taken as reactive")
+        return True, ("powder.reactive_metal is false but powder.material is not given, is over 200 characters, or "
+                      "has letters outside plain ASCII: taken as reactive")
     if names_reactive_metal(mat):
         return True, (f"powder.reactive_metal is false but powder.material {_r(mat)} names a reactive metal: "
                       "taken as reactive")
@@ -1481,10 +1518,10 @@ def _check_gas(d: dict, nums: dict) -> _Area:
         elif not reactive:
             a.notes.append("no inert gas")
         return a
-    if reactive and gas == "nitrogen" and not _nitrogen_ok(_get(d, "powder.material")):     # 1.10
-        a.fail("GAS-06", f"nitrogen with {_r(_get(d, 'powder.material'))}: titanium, magnesium, zirconium and lithium "
-                         "powders react with nitrogen, and the gate can't name this one as an aluminum alloy or a "
-                         "non-reactive powder: use argon")
+    if reactive and gas == "nitrogen":                                   # 1.10; 1.11: every reactive powder
+        a.fail("GAS-06", f"nitrogen with a reactive powder ({_r(_get(d, 'powder.material'))}): titanium, magnesium, "
+                         "zirconium and lithium react with nitrogen, and the gate doesn't tell which aluminum alloys "
+                         "nitrogen could inert: use argon")
     v_machine = _req(a, d, "room.machine_space_m3", "GAS-02")
     ach = _get(d, "room.fresh_air_ach")
     ach_eff = 0.0 if ach is None else float(ach)
