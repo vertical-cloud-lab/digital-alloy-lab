@@ -1,0 +1,385 @@
+"""Bought-part options for the laser and optics of a 120 V, 300 W desktop LPBF (issue 390, 2026-12-12).
+
+One dict per option, in the shared Pareto format's terms. build_options.py turns these, plus the process rows
+computed by process_pareto.py, into options.csv. Prices are as listed or as data sheets give them; "estimate" says
+so in `status`. Exact figures stay here and in the CSV; comments and the README round to the nearest $500.
+
+Cost columns: low = listed price + shipping (no tax, best case); expected = low x (1 + Utah tax) where a seller
+collects it; high = expected + the risk noted in each row (customs, return shipping, a range of listings).
+Lead days: calendar days from the order to the part in hand at BYU.
+"""
+from __future__ import annotations
+
+TAX = 0.0745            # Provo, Utah combined sales tax, as lean/README.md uses (purchases may be tax-exempt: low end)
+PO_DAYS = (7, 14, 21)   # BYU purchase order for one item over $3,500 (lean/README.md, cost-scenarios.md); estimate
+
+# Sources read in this run (UTC times are when the page was read)
+SRC = {
+    "ipg_ylr_ds": ("https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf",
+                   "2026-12-12T06:53Z"),
+    "gop_ylr300": ("https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-300-ac", "2026-12-12T06:52Z"),
+    "ylr_guide": ("https://manualedistruzioni.it/ipg/measuring-instrument/ylr-series/user-manual/20cai",
+                  "2026-12-12T06:57Z"),
+    "g_ylr300": ("https://www.google.com/search?q=%22YLR-300-AC%22+IPG+used&hl=en", "2026-12-12T06:54Z"),
+    "g_ylr200ac": ("https://www.google.com/search?q=%22YLR-200-AC%22+ebay&hl=en", "2026-12-12T06:56Z"),
+    "spi_qube_ac": ("https://lasphotonics.com/wp-content/uploads/2019/06/redPOWER_QUBE-AC-Datasheet.pdf",
+                    "2026-12-12T06:57Z"),
+    "trufiber_pc": ("https://www.lasphotonics.com/wp-content/uploads/2022/09/TRUMPF-technical-data-sheet-TruFiber-P-compact.pdf",
+                    "2026-12-12T06:57Z"),
+    "ipg_ylm_sm": ("http://download.rockweld.cz/IPG-Laser/PROSPEKT/YLM_Series_SM_IPG.pdf", "2026-12-12T06:57Z"),
+    "lr_7955": ("https://www.laserresale.com/?fa=app.view&it=7955", "2026-12-12T06:55Z"),
+    "lr_fiber": ("https://www.laserresale.com/?fa=app.browse&type=12", "2026-12-12T06:55Z"),
+}
+
+# 120 V current at full output: input watts / (120 V x 0.95 power factor); 48 V modules through a 92 % supply
+# (the same rule as fast-track/sourcing/power_120v_check.py)
+def amps_120(p_in_w, dc48=False):
+    return round(p_in_w / (0.92 if dc48 else 1.0) / (120.0 * 0.95), 1)
+
+
+def spot_um(beam_mm, m2=1.1, lam_um=1.070, f_mm=254.4):
+    """1/e2 focal diameter, 4 M2 lambda f / (pi D) (optics.py spot_d)."""
+    import math
+    return round(4 * m2 * lam_um * 1e-3 * f_mm / (math.pi * beam_mm) * 1e3, 1)
+
+
+def listing(price, ship, extra_high=0.0, tax=True):
+    low = price + ship
+    exp = low * (1 + TAX) if tax else low
+    return round(low, 2), round(exp, 2), round(exp + extra_high, 2)
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Lasers (area laser_optics, part "laser")
+# --------------------------------------------------------------------------------------------------------------
+LASERS = [
+    dict(
+        option_id="LO-LAS-01", part="laser",
+        description="IPG YLR-300-AC, new: 300 W CW single-mode, 1070 nm, air-cooled, 100-240 V, 5 mm affixed collimator",
+        vendor="IPG Photonics (Oxford MA)", part_numbers="YLR-300-AC (single-mode, 5 mm affixed collimator)", qty=1,
+        cost=(12000.0, 16000.0, 23000.0), lead=(70 + PO_DAYS[0], 77 + PO_DAYS[1], 84 + PO_DAYS[2]), byu_hours=6.0,
+        safety_pass="yes",
+        safety_notes="Class 4 (IEC 60825-1). Two-loop hardware interlock, emission and error outputs per IPG's YLR user "
+                     "guide; a cord-and-plug 120 V unit (plug lockout as its disconnect: Facilities to confirm). "
+                     "Back-reflection protection not stated on the sheet: ask IPG.",
+        metrics=dict(power_W=300, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0),
+                     input_W=1000, current_A_120V=amps_120(1000), circuit="its own 120 V 20 A (NEMA 5-20)",
+                     cooling="air", interfaces="rear analog, RS-232 or Ethernet; modulation 0-50 kHz",
+                     collimator_options_mm="5 (standard), 2.5 or 7.5 (affixed options)",
+                     chassis="448 x 500 x 177 mm, <30 kg"),
+        status="estimate", src="ipg_ylr_ds",
+        notes="Specs from IPG's YLR data sheet rev. 2/26 (200 and 300 W air-cooled: single-phase 100-240 VAC; single-mode "
+              "M2 < 1.1; 5 mm affixed collimator up to 400 W, 2.5 or 7.5 mm options; analog, RS-232 or Ethernet) and "
+              "GoPhotonics (1,000 W consumption); the YLR guide gives >30 % wall-plug efficiency, consistent. Price and lead "
+              "time are not published: cost is an ESTIMATE scaled from IPG's 500 W single-mode budgetary quote in "
+              "desktop-lpbf/quotes/ipg-ylr-500-u3-sm-ac.md, and lead is that quote's 10-12 weeks ARO plus a BYU PO. "
+              "Ask IPG (README questions).",
+    ),
+    dict(
+        option_id="LO-LAS-02", part="laser",
+        description="IPG YLR-300-AC, used, as-is, from Seoul (eBay IndustrialPartsShop, SEM-I-1675)",
+        vendor="eBay: IndustrialPartsShop (Seoul, South Korea)", part_numbers="IPG YLR-300-AC (title SEM-I-1675=P28)",
+        qty=1, cost=listing(2999.90, 1265.80, extra_high=300.0), lead=(7, 12, 28), byu_hours=8.0,
+        safety_pass="yes",
+        safety_notes="As rank 1 if its interlock loops and emission indicators work; 'power on tested, not functional "
+                     "tested', no returns: check the interlock (control/README.md section 5) before first emission.",
+        metrics=dict(power_W=300, wavelength_nm=1070, M2="<1.1 (if the unit meets its sheet)", beam_mm=5.0,
+                     spot_um_f254=spot_um(5.0), input_W=1000, current_A_120V=amps_120(1000), cooling="air",
+                     collimator="not shown in the search result: ask"),
+        status="estimate", src="g_ylr300",
+        notes="Price from Google's result for the eBay listing (US $2,999.90 + $1,265.80 shipping, 'IndustrialPartsShop "
+              "(10737), 100% positive'), read 2026-12-12T06:54Z through the lab Pi; eBay itself returns its error page to "
+              "the runner, WebFetch and the Pi rig, so the listing was not opened (one screenshot). High adds $300 for "
+              "customs brokerage. Unverified: collimator, hours, label, returns.",
+    ),
+    dict(
+        option_id="LO-LAS-03", part="laser",
+        description="IPG YLR-200-AC-Y11, used: 200 W CW single-mode, air-cooled, 100-240 V (eBay, US seller)",
+        vendor="eBay: YellowChoo (US)", part_numbers="IPG YLR-200-AC-Y11", qty=1,
+        cost=listing(2499.99, 99.99, extra_high=3400.0), lead=(5, 8, 14), byu_hours=6.0, safety_pass="yes",
+        safety_notes="As rank 1 (same YLR family, two-loop interlock).",
+        metrics=dict(power_W=200, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0), input_W=700,
+                     current_A_120V=amps_120(700), cooling="air"),
+        status="estimate", src="g_ylr200ac",
+        notes="Google's summary of the eBay listing, read 2026-12-12T06:56Z: $2,499.99 or Best Offer + $99.99 shipping, "
+              "seller 99.4 % positive; listing not opened (eBay blocked). The high end is the $5,999.00 Buy It Now another "
+              "result showed for the same model. 700 W input (GoPhotonics, PR 376).",
+    ),
+    dict(
+        option_id="LO-LAS-04", part="laser",
+        description="IPG YLR-200-SM-EOS, used, refurbished by IPG (parts.csv L1b): 200 W single-mode, 110-230 V, "
+                    "probably water-cooled",
+        vendor="eBay (Houston TX)", part_numbers="IPG YLR-200-SM-EOS (eBay 257041174571)", qty=1,
+        cost=(2450.00 + 150.0, (2450.00 + 150.0) * (1 + TAX), (2600.00 + 150.0) * (1 + TAX) + 2500.0),
+        lead=(5, 8, 14), byu_hours=10.0, safety_pass="yes",
+        safety_notes="Same family; if water-cooled it adds a chiller on its own circuit (circuit C) and a flow interlock.",
+        metrics=dict(power_W=200, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0), input_W=800,
+                     current_A_120V=amps_120(800), cooling="probably water (Artisan's page for the model)"),
+        status="estimate", src=None,
+        source_url="https://www.ebay.com/itm/257041174571", read_utc="2026-12-11T15:41Z",
+        notes="Read 2026-12-11 by PR 375/376 (parts.csv L1b: $2,450, 'Refurbished by the original Manufacturer', 30-day "
+              "returns). Not re-read: eBay blocked. Supply 110-230 VAC from IPG's older YLR-SM sheet; the label decides. "
+              "High adds a 120 V chiller ($1,000-2,500, parts.csv L10).",
+    ),
+    dict(
+        option_id="LO-LAS-05", part="laser",
+        description="SPI redPOWER QUBE AC 300 W (TRUMPF TruFiber 300 P compact), new: 1080 nm, M2 1.1 (20 um fiber), "
+                    "air-cooled, 100-240 V, back-reflection protection",
+        vendor="SPI Lasers UK (TRUMPF group)", part_numbers="redPOWER QUBE AC 300 W, 20 um fiber / TruFiber 300 P compact (FD44-A)",
+        qty=1, cost=(14000.0, 19000.0, 26000.0), lead=(56 + PO_DAYS[0], 84 + PO_DAYS[1], 112 + PO_DAYS[2]),
+        byu_hours=16.0, safety_pass="yes",
+        safety_notes="Class 4; interlock and back-reflection protection per SPI's sheet; a new ftctl backend has to "
+                     "re-run the interlock check (controls run).",
+        metrics=dict(power_W=300, wavelength_nm=1080, M2="1.1 +- 0.1", beam_mm="set by the collimator bought",
+                     spot_um_f254=spot_um(5.0, lam_um=1.080), current_range_A="5-12 (100-240 V)",
+                     current_A_120V=10.0, cooling="air", modulation_kHz=50,
+                     back_reflection="patented protection (sheet)", chassis="5U 19 in., 621 mm deep"),
+        status="estimate", src="spi_qube_ac",
+        notes="SPI's QUBE AC sheet: 300 W and 500 W, 100-240 V, 5-12 A and 8-20 A, M2 1.1 +- 0.1 with the 20 um fiber, "
+              "1080 nm, 'Patented back reflection protection'. TRUMPF's TruFiber P compact sheet: 300 P, 20 um cable, "
+              "BPP 0.38 mm mrad, 1078-1082 nm, air. Price and lead by quote: ESTIMATE. Needs a collimator (LO-COL-04) "
+              "and a coating check of the head, lens and window at 1080 nm.",
+    ),
+    dict(
+        option_id="LO-LAS-06", part="laser",
+        description="IPG YLM-300-AC module + Mean Well RSP-1600-48 supply: 300 W single-mode, 48 V DC, air-cooled",
+        vendor="IPG Photonics + Mean Well distributor", part_numbers="YLM-300-AC; RSP-1600-48", qty=1,
+        cost=(10000.0, 14000.0, 20000.0), lead=(70 + PO_DAYS[0], 91 + PO_DAYS[1], 120 + PO_DAYS[2]), byu_hours=14.0,
+        safety_pass="yes",
+        safety_notes="Class 4; the 48 V supply adds DC wiring, fusing and an enable to the safety chain (controls run).",
+        metrics=dict(power_W=300, wavelength_nm=1070, M2="<1.05", BPP_mm_mrad=0.37, input_W_48V=900,
+                     current_A_120V=amps_120(900, dc48=True), cooling="air",
+                     interfaces="Ethernet, RS-232 or analog", fiber_end="not stated on the 2012 sheet"),
+        status="estimate", src="ipg_ylm_sm",
+        notes="IPG YLM-SM sheet (2012): 200/300/400 W, 48 V DC, 600/900/1,200 W, BPP 0.37, M2 < 1.05. Whether IPG still "
+              "sells the series is unknown. Price and lead: ESTIMATE.",
+    ),
+    dict(
+        option_id="LO-LAS-07", part="laser",
+        description="IPG YLM-400-AC module + Mean Well RSP-1600-48 supply: 400 W single-mode on 120 V",
+        vendor="IPG Photonics + Mean Well distributor", part_numbers="YLM-400-AC; RSP-1600-48", qty=1,
+        cost=(12000.0, 16500.0, 23000.0), lead=(70 + PO_DAYS[0], 91 + PO_DAYS[1], 120 + PO_DAYS[2]), byu_hours=14.0,
+        safety_pass="yes", safety_notes="As LO-LAS-06.",
+        metrics=dict(power_W=400, wavelength_nm=1070, M2="<1.05", input_W_48V=1200,
+                     current_A_120V=amps_120(1200, dc48=True), cooling="air"),
+        status="estimate", src="ipg_ylm_sm",
+        notes="The only 400 W single-mode found that runs on 120 V. RSP-1600-48 gives 1,286 W on 115 V (Mean Well), "
+              "enough for 1,200 W. Price and lead: ESTIMATE; may be discontinued.",
+    ),
+    dict(
+        option_id="LO-LAS-08", part="laser",
+        description="JPT CW-300 single-mode + 48 V supply (PRC): 300 W, 1080 nm, air-cooled",
+        vendor="JPT Opto-electronics (Shenzhen) via a distributor", part_numbers="JPT CW-300W SM; RSP-2000-48", qty=1,
+        cost=(5000.0, 8000.0, 12000.0), lead=(21, 42, 70), byu_hours=20.0, safety_pass="yes",
+        safety_notes="Class 4; interface manual not read: confirm a hardware interlock input before buying.",
+        metrics=dict(power_W=300, wavelength_nm=1080, BPP_mm_mrad="<=0.4", input_W_48V=1200,
+                     current_A_120V=amps_120(1200, dc48=True), cooling="air"),
+        status="estimate", src=None,
+        source_url="https://jpt.astron-japan.co.jp/products/cw/2410-CW05_CW-200W_300W_500W.html",
+        read_utc="2026-12-11T16:42Z",
+        notes="Data from JPT's Japanese distributor (PR 376). Price not found: ESTIMATE. Needs a QBH collimator, a "
+              "1080 nm coating check and a new backend. PRC-made: check whether the funds allow it.",
+    ),
+    dict(
+        option_id="LO-LAS-09", part="laser",
+        description="Raycus RFL-C330-LM, new old stock (PRC): 350 W CW, 1080 nm, water-cooled, 48 V DC",
+        vendor="Laser Resale (listing 7955, eastern Massachusetts)", part_numbers="Raycus RFL-C330-LM", qty=1,
+        cost=(3100.0 + 300.0 + 450.0, (3100.0 + 300.0 + 450.0) * (1 + TAX), (3100.0 + 600.0 + 450.0) * (1 + TAX) + 2500.0),
+        lead=(7, 12, 21), byu_hours=24.0, safety_pass="yes",
+        safety_notes="Class 4; mode (single or multi) not stated; water-cooled: chiller, its circuit and a flow interlock.",
+        metrics=dict(power_W=350, wavelength_nm=1080, input_A_48V=30, current_A_120V=amps_120(1440, dc48=True),
+                     cooling="water", mode="not stated (125 um fiber OD)"),
+        status="quote", src="lr_7955",
+        notes="Listing read live 2026-12-12T06:55Z: asking $3,100, 2021, 'New or Like New'. Low/exp add freight "
+              "$300 and a 48 V supply ($450, estimate); high adds $600 freight and a chiller ($2,500). Single-mode not "
+              "confirmed, so the spot is unknown.",
+    ),
+    dict(
+        option_id="LO-LAS-10", part="laser",
+        description="Reference, not 120 V: IPG YLR-400-SM-EOS, used (parts.csv L1, OCO Industrial): 400 W, 200-240 V",
+        vendor="OCO Industrial (El Paso TX)", part_numbers="IPG YLR-400-SM-EOS (M6860)", qty=1,
+        cost=(2099.99 + 250.0, (2099.99 + 250.0) * (1 + TAX), 2699.99 * (1 + TAX) + 2500.0), lead=(5, 9, 14),
+        byu_hours=10.0, safety_pass="yes",
+        safety_notes="Needs a 208/240 V two-pole circuit with a lockable disconnect that CB 154's plan does not have "
+                     "(day0/cb154-facility.md); off the 120 V premise.",
+        metrics=dict(power_W=400, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0),
+                     supply="200-240 V, 10 A (label)", current_A_120V="n/a", cooling="probably water"),
+        status="estimate", src=None,
+        source_url="https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-",
+        read_utc="2026-12-11T15:37Z",
+        notes="Kept as the reference the 120 V lasers are compared against (parts.csv L1, read 2026-12-11). High adds a "
+              "chiller. Process rate at the 76 um spot equals the 300 W's (configurations README section 1).",
+    ),
+]
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Back reflection: a specular plate at focus, at field radius r from the lens axis, returns to the scanner pupil
+# displaced by 2 k r, and couples exp(-(2 k r / (D/2))^2) into the fiber mode (process/optics.py cats_eye;
+# process/out/ft1t3-optics.md section 4.2). R 0.90 (machined Al, bound) and 0.95 round-trip transmission.
+# --------------------------------------------------------------------------------------------------------------
+K_MIN = 0.58            # the LINOS f = 254.4 lens's smallest k (ft1t3-optics.md); the worst case for coupling
+R_AL, T_ROUND = 0.90, 0.95
+P_CORE_LIMIT = 1e-6     # W: the repo's "nothing reaches the core" line (ft1t3-optics.md section 4.3)
+
+
+def br_core_w(r_mm, P=300.0, D=5.0, k=K_MIN):
+    import math
+    return R_AL * T_ROUND * P * math.exp(-(2 * k * r_mm / (D / 2)) ** 2)
+
+
+def br_r_limit(P=300.0, D=5.0, k=K_MIN):
+    """Field radius from the lens axis inside which a specular return puts more than 1 uW into the core."""
+    import math
+    return (D / 2) / (2 * k) * math.sqrt(math.log(R_AL * T_ROUND * P / P_CORE_LIMIT))
+
+
+# The nearest scanned point to the lens axis on each plate, with the lens axis 30 mm in front of the plate's
+# centre as drawn (process/README.md; ft1t3-optics.md: the T3 blanks start 16 mm from the axis).
+NEAREST_MM = {"d25": 30.0 - 12.5, "d40": 30.0 - 20.0, "t3": 16.0, "bar1": 16.0}
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Collimators (part "collimator")
+# --------------------------------------------------------------------------------------------------------------
+COLLIMATORS = [
+    dict(option_id="LO-COL-01", part="collimator",
+         description="IPG 5 mm affixed collimator (standard on single-mode YLR up to 400 W): 76 um spot at f = 254.4",
+         vendor="IPG Photonics (with the laser)", part_numbers="YLR-SM affixed collimator, 5 mm", qty=1,
+         cost=(0.0, 0.0, 0.0), lead=(0, 0, 0), byu_hours=0.0, safety_pass="yes", safety_notes="",
+         metrics=dict(beam_mm=5.0, spot_um_f254=spot_um(5.0), rayleigh_mm=3.9,
+                      br_r_1uW_mm=round(br_r_limit(300, 5.0), 1),
+                      br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 5.0),
+                      br_core_W_t3_nearest=br_core_w(NEAREST_MM["t3"], 300, 5.0)),
+         status="datasheet", src="ipg_ylr_ds",
+         notes="Included with the laser (IPG YLR sheet rev. 2/26). The design's spot."),
+    dict(option_id="LO-COL-02", part="collimator",
+         description="IPG 2.5 mm affixed collimator option: 152 um spot at f = 254.4 (the larger spot, ordered with "
+                     "the laser)",
+         vendor="IPG Photonics (factory option)", part_numbers="YLR-SM affixed collimator, 2.5 mm", qty=1,
+         cost=(0.0, 300.0, 1000.0), lead=(0, 0, 0), byu_hours=0.0, safety_pass="yes", safety_notes="",
+         metrics=dict(beam_mm=2.5, spot_um_f254=spot_um(2.5), br_r_1uW_mm=round(br_r_limit(300, 2.5), 1),
+                      br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 2.5)),
+         status="estimate", src="ipg_ylr_ds",
+         notes="Listed as an option on IPG's sheet; price difference unknown (ESTIMATE). Fixed at order: a used laser "
+               "keeps the collimator it has. A 5 mm beam defocused gives the same spot without this option (process rows).",
+    ),
+    dict(option_id="LO-COL-03", part="collimator",
+         description="IPG 7.5 mm affixed collimator option: 51 um spot at f = 254.4",
+         vendor="IPG Photonics (factory option)", part_numbers="YLR-SM affixed collimator, 7.5 mm", qty=1,
+         cost=(0.0, 300.0, 1000.0), lead=(0, 0, 0), byu_hours=0.0, safety_pass="yes",
+         safety_notes="Back reflection: the Ø40 plate's nearest point (10 mm from the lens axis) couples 18 mW into the "
+                      "core at 300 W, over the 1 uW line; needs a larger axis offset.",
+         metrics=dict(beam_mm=7.5, spot_um_f254=spot_um(7.5), br_r_1uW_mm=round(br_r_limit(300, 7.5), 1),
+                      br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 7.5)),
+         status="estimate", src="ipg_ylr_ds",
+         notes="Smaller spot, narrower window at 300 W (process rows); a 7.5 mm beam also fills more of a 10 mm head's "
+               "aperture.",
+    ),
+    dict(option_id="LO-COL-04", part="collimator",
+         description="QBH collimator for a 1080 nm laser with a QBH or LLK plug (SPI, TRUMPF, JPT): f about 50-60 mm "
+                     "for a ~5 mm beam",
+         vendor="laser-optics distributors (e.g. Optoskand/Coherent QBH collimators; PRC QBH collimators)",
+         part_numbers="QBH collimator, f 50-60 mm, 1080 nm AR", qty=1, cost=(250.0, 900.0, 2500.0), lead=(7, 21, 42),
+         byu_hours=2.0, safety_pass="yes", safety_notes="Rated for 300 W CW; water-cooled versions need a flow check.",
+         metrics=dict(beam_mm="~5 (f 50-60 mm on a ~14-20 um mode)", spot_um_f254="~77 if 5 mm"),
+         status="estimate", src=None, source_url="", read_utc="",
+         notes="Only for LO-LAS-05/08/09. ESTIMATE; not read live in this run."),
+]
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Scan heads, f-theta lenses and scan cards (parts "head", "lens", "card")
+# --------------------------------------------------------------------------------------------------------------
+# A BYU purchasing card covers one item under $3,500 (estimate: 1 to 7 days to place); eBay ground shipping 3 to 7.
+PCARD_DAYS = (1, 3, 7)
+
+# Back reflection against the lens: the cat's-eye return from a specular plate at field radius r is displaced
+# 2 k r at the scanner pupil, k = 1 - d / f with the scan mirrors d in front of the lens's principal plane
+# (process/optics.py section C). For the LINOS f = 254.4, k = 0.60 to 0.86 (K_RANGE), so d = 36 to 102 mm; for
+# another lens on the same head, k is scaled with the same d (an ESTIMATE until that lens's pupil data is read).
+D_STOP_MM = (1 - K_MIN) * 254.4         # the d that gives k_min on the LINOS lens
+
+
+def k_for(f_mm):
+    return max(1 - D_STOP_MM / f_mm, 0.05)
+
+
+def lens_metrics(f_mm, field_mm, T=None, beam=5.0, P=300.0):
+    k = k_for(f_mm)
+    return dict(f_mm=f_mm, field_mm=field_mm, spot_um_5mm_beam=spot_um(beam, f_mm=f_mm),
+                spot_um_2p5mm_beam=spot_um(2.5, f_mm=f_mm), head_speed_cap_m_s=round(0.8 * f_mm / 160.0, 2),
+                telecentricity_k_min=round(k, 2), br_r_1uW_mm=round(br_r_limit(P, beam, k), 1),
+                br_core_W_d40_nearest=float(f"{br_core_w(NEAREST_MM['d40'], P, beam, k):.2e}"),
+                br_core_W_t3_nearest=float(f"{br_core_w(NEAREST_MM['t3'], P, beam, k):.2e}"),
+                **({"transmission": T} if T else {}))
+
+
+HEADS = [
+    dict(option_id="LO-HEAD-01", part="head",
+         description="SCANLAB hurrySCAN 25, used (2003, 1064 nm, 25 mm aperture, rated 1,500 W), with an objective of "
+                     "unknown focal length, a focusing input lens and a water-cooled entrance aperture",
+         vendor="eBay (Leander TX)", part_numbers="SCANLAB hurrySCAN 25 (eBay 358291508540); fast-track parts.csv L3",
+         qty=1, cost=listing(1286.29, 53.73, 300.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
+         byu_hours=6.0, safety_pass="yes",
+         safety_notes="Rated 1,500 W at 25 mm aperture; water-cooled aperture rated for the laser's stray light. Not "
+                      "tested alone by the seller: check both axes with the guide laser before full power.",
+         metrics=dict(aperture_mm=25, protocol="XY2-100 (2003 build)", supply="+-15 V (parts.csv L6)",
+                      mark_speed_m_s_f160=0.8, mark_speed_m_s_f254=1.27, position_speed_m_s_f254=7.95,
+                      field_mm_f254="157 x 157 (LINOS)", spot_um_f254=spot_um(5.0),
+                      br_r_1uW_mm=round(br_r_limit(300, 5.0), 1)),
+         status="quote", source_url="https://www.ebay.com/itm/358291508540", read_utc="2026-12-11T15:36Z",
+         notes="Listing as read on 2026-12-11 (US $1,286.29 or Best Offer + $53.73 UPS Ground, 30-day returns): not "
+               "re-read on 2026-12-12 because eBay refuses this runner and the lab Pi's exit (one screenshot kept). "
+               "High cost adds $300 for a return or repair risk. The design head (FT-1)."),
+]
+
+LENSES = [
+    dict(option_id="LO-LENS-01", part="lens",
+         description="LINOS F-Theta-Ronar 4401-288-000-20, used: f = 254.4 mm, 157 x 157 mm field, 1064 nm, M85x1",
+         vendor="eBay", part_numbers="LINOS 4401-288-000-20 (eBay 298724791756); parts.csv L4", qty=1,
+         cost=listing(539.99, 0.0, 150.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
+         byu_hours=1.0, safety_pass="yes",
+         safety_notes="Back reflection with the lens axis 30 mm off the plate's centre: under 1 uW on every plate; "
+                      "the Ø40's nearest point (10 mm) clears the 9.5 mm line by only 0.5 mm (process rows).",
+         metrics=lens_metrics(254.4, "157 x 157", T=0.96),
+         status="quote", source_url="https://www.ebay.com/itm/298724791756", read_utc="2026-12-11T15:41Z",
+         notes="Listing as read on 2026-12-11 ($539.99 or Best Offer, free delivery, 30-day returns): not re-read "
+               "2026-12-12 (eBay blocked). Data sheet: Excelitas O-LM_DS-4401-288-000-20. Only needed if the head's own "
+               "objective is the wrong focal length."),
+]
+
+CARDS = [
+    dict(option_id="LO-CARD-01", part="card",
+         description="SCANLAB RTC4 PCIe, used: drives XY2-100 heads natively; 16-bit field, 10-bit analog out",
+         vendor="eBay (Sacramento CA)", part_numbers="SCANLAB RTC4 PCIe (eBay 366737163447); parts.csv L5b", qty=1,
+         cost=listing(400.0, 8.80, 150.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
+         byu_hours=4.0, safety_pass="yes",
+         safety_notes="Laser gate and analog power come from the card; the hardware interlock loop stays independent "
+                      "of it (control/README.md section 5).",
+         metrics=dict(protocol="XY2-100", bus="PCIe", field_bits=16, analog_out_bits=10, list_commands=4000,
+                      software="SCANLAB RTC4 DLL x64 (2023 package); ftctl rtc4 backend"),
+         status="quote", source_url="https://www.ebay.com/itm/366737163447", read_utc="2026-12-11T15:41Z",
+         notes="Listing as read on 2026-12-11 ($400 + $8.80, 30-day returns, buyer pays return): not re-read "
+               "2026-12-12 (eBay blocked). The design card."),
+    dict(option_id="LO-CARD-02", part="card",
+         description="SCANLAB RTC4, used, from Shenzhen (title doesn't say PCIe: ask for a label photo)",
+         vendor="eBay (Shenzhen, China)", part_numbers="SCANLAB RTC4 (eBay 262895422259); parts.csv L5c", qty=1,
+         cost=listing(709.97, 30.0, 150.0), lead=(10 + PCARD_DAYS[0], 14 + PCARD_DAYS[1], 21 + PCARD_DAYS[2]),
+         byu_hours=4.0, safety_pass="yes", safety_notes="As LO-CARD-01.",
+         metrics=dict(protocol="XY2-100", bus="PCI or PCIe (ask)", field_bits=16),
+         status="quote", source_url="https://www.ebay.com/itm/262895422259", read_utc="2026-12-11T16:00Z",
+         notes="Listing as read on 2026-12-11 (US $709.97 or Best Offer + $30; delivery Dec 21-29 to 84602): not "
+               "re-read 2026-12-12 (eBay blocked). Backup for LO-CARD-01."),
+    dict(option_id="LO-CARD-03", part="card",
+         description="SCANLAB RTC5 PCIe, used (tested on an IPG YLR): needs SCANLAB's XY2-100 converter for a 2003 "
+                     "hurrySCAN 25",
+         vendor="eBay (Leander TX)", part_numbers="SCANLAB RTC5 PCIe 117540.04 (eBay 358030746607); parts.csv L5",
+         qty=1, cost=listing(1499.99, 20.56, 500.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
+         byu_hours=6.0, safety_pass="yes", safety_notes="As LO-CARD-01.",
+         metrics=dict(protocol="SL2-100 (XY2-100 only with SCANLAB's converter, sold by quote)", bus="PCIe",
+                      analog_out_bits=12),
+         status="quote", source_url="https://www.ebay.com/itm/358030746607", read_utc="2026-12-11T15:41Z",
+         notes="Listing as read on 2026-12-11 ($1,499.99 + $20.56, last item): not re-read 2026-12-12 (eBay blocked). "
+               "High cost adds $500 for the converter (ESTIMATE). Only with a newer SL2-100 head."),
+]
