@@ -35,6 +35,7 @@ class Code(str, Enum):
     INTERNAL_ERROR = "INTERNAL_ERROR"
     ENVELOPE = "ENVELOPE"
     FIELD_LIMIT = "FIELD_LIMIT"
+    GAS_FLOW_LOST = "GAS_FLOW_LOST"     # #426: the loop's flow over the bed, or the box pressure, lost
 
 
 # code -> (how it is detected, what the supervisor does, what acts without the supervisor)
@@ -73,7 +74,8 @@ TABLE = {
                       "does not reach it within purge_timeout_s", "SAFE_STOP with argon flowing", "-"),
     Code.ROOM_O2_LOW: ("Macurco OX-6 relay (Pi input ROOM_O2_OK) or its 4-20 mA below 19.5 %",
                        "SAFE_STOP, argon valve request off, alarm; people leave the room",
-                       "the OX-6 relay is in series with the argon valve coil and closes it"),
+                       "the OX-6 relay is in series with the argon valve coil and closes it (and, with the loop "
+                       "fitted, K4 also feeds the blower relay's coil: the blower stops)"),
     Code.STAGE_FAULT: ("Zaber warning flags starting with F (FS stalled, FD driver disabled, FE limit error, FT twist, "
                        "FQ encoder, FM motor temperature, FV voltage, FF critical ...), a move that overruns its "
                        "planned time, or a position error > 0.05 mm after a move",
@@ -112,6 +114,14 @@ TABLE = {
                        "nothing is loaded: before the purge the build doesn't start; at a layer, SAFE_STOP before the list",
                        "a beam on an aperture's edge heats it: the window-ring and beam-tube thermocouples (WINDOW_HOT, "
                        "STRAY_BEAM) and the bimetal switches that open the chain at stray_switch_C"),
+    Code.GAS_FLOW_LOST: ("recirculating loop only (Gas.loop, #426), from blower_spinup_s after the blower starts: the "
+                         "nozzle's differential-pressure switch (Pi LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, "
+                         "+2 mbar) open for flow_lost_s while the laser is armed; a warning when not armed",
+                         "stop_execution, EMOFF, stop stages, blower off, make-up control off, bleed on, heaters off, "
+                         "SAFE_STOP: the box rests under argon at the vent's check valve (+5 mbar)",
+                         "BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar (a hose off, "
+                         "the lid open) or a room O2 alarm stops the blower, so it can't pull air in through the box; "
+                         "the passive relief caps the box pressure"),
 }
 
 

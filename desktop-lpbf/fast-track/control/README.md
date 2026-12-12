@@ -7,7 +7,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 
 | File | What it is |
 |---|---|
-| [`io-list.csv`](io-list.csv) | 70 signals: device, signal, type, level, connector and pin, from, to, owner, status, source |
+| [`io-list.csv`](io-list.csv) | 75 signals: device, signal, type, level, connector and pin, from, to, owner, status, source |
 | [`power-budget.csv`](power-budget.csv) | every load with its supply, typical and maximum power, and the circuit totals |
 | [`make_tables.py`](make_tables.py) | writes both CSVs from one source and checks the totals |
 | [`diagrams/`](diagrams/) | `interlock-ladder`, `power-single-line`, `signal-flow` (PNG and SVG), drawn by [`draw.py`](diagrams/draw.py) with schemdraw |
@@ -45,7 +45,7 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   the two buttons, EMON and LASERON from every reachable state), never emits with a contact open, and none of 16
   single faults (a stuck contact, a welded output) leaves the beam on.
 - **The supervisor runs the whole build** (purge → heat → home → arm → layer loop → cool → vent → safe to open), with
-  21 fault codes, each tested to end in a safe stop, and one log on one time base (HDF5). Every device has a simulated
+  22 fault codes, each tested to end in a safe stop, and one log on one time base (HDF5). Every device has a simulated
   backend, so the build runs on a laptop: a 2 mm build (67 layers) simulates in about 3 s, a 15 mm build (500 layers)
   in 13 s.
 - **Simulated 2 mm build** ([figure](img/sim-build-2mm.png)): purge to 1000 ppm in 14.6 min, ready at 23.4 min (the
@@ -134,7 +134,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
   be at the lid), vibrator off, heaters off (K1 dropped), argon kept flowing unless the room's O₂ is low. The layer in
   progress is logged incomplete.
 
-### 1.2 Faults (each has a test in `tests/test_faults.py`)
+### 1.2 Faults (each has a test in `tests/test_faults.py`, the loop's in `tests/test_loop.py`)
 
 | Code | Detected by | The hardware acts on its own |
 |---|---|---|
@@ -147,7 +147,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | RTC_ERROR | `get_last_error` ≠ 0, or a list running > 1 s past its plan | - |
 | O2_HIGH | O₂ > 1500 ppm during a scan, or a box O₂ signal lost (4-20 mA < 3.6 mA) | - |
 | O2_TIMEOUT | the purge, or a hold, does not get under 1000 ppm in time | - |
-| ROOM_O2_LOW | the room monitor's relay, its 4-20 mA below 19.5 %, or that signal lost | the OX-6 relay drops K4, which closes both argon valves |
+| ROOM_O2_LOW | the room monitor's relay, its 4-20 mA below 19.5 %, or that signal lost | the OX-6 relay drops K4, which closes both argon valves (and stops the loop's blower, if fitted) |
 | STAGE_FAULT | Zaber flags F* (FS stalled, FD, FE, FT, FQ, FM, FV, FF ...), a move overrunning its plan, or a position error > 0.05 mm | - |
 | TC_OPEN | any thermocouple open (SOLO 0x8002-0x8007, MCC 134 -9999) | the SOLO's sensor-break action turns its SSR off |
 | PLATE_OVERTEMP | plate or block > 225 °C | the CN708 opens K2 at 240 °C (latching) |
@@ -159,6 +159,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | IO_LINK_LOST | the Pi doesn't answer for 2 s | the Pi's watchdog drops HEAT_EN, the vibrator and the LEDs after 5 s |
 | OPERATOR_STOP, INTERNAL_ERROR | stop request; an exception in a driver | - |
 | ENVELOPE | the recipe, or a layer's list with the accepted closed-loop changes, outside the signed envelope (§12; tested in `tests/test_envelope.py`) | the enable relay's NC contacts give the laser the recipe; the power ceiling clamp |
+| GAS_FLOW_LOST | the loop only (§1.6): the nozzle's flow switch (LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, +2 mbar) open for 1 s while armed, from 5 s after the blower starts; a warning when not armed | BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar, or a room O₂ alarm, stops the blower |
 | FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`) | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
@@ -258,6 +259,46 @@ normally-open contact and 0 V on the normally-closed one. Energized, the motor r
 and its own back-EMF stops it in 0.09 s instead of the 0.46 s it takes to coast. That needs a changeover (SPDT) relay
 on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
 
+### 1.6 The recirculating loop, and low flow between scans (#426)
+
+Both are off by default. FT-1 is drawn once-through and the first print runs that way. The sizing, the CFD, the
+prices and the option table are in [`../analysis/argon/`](../analysis/argon/README.md).
+
+**Low flow between scans, once-through** (`Config.argon_low_between_scans`). Today the main flow runs through every
+recoat, and the supervisor drops to ARGON_LOW only in a thermal dwell. `fast_track.py`'s argon count assumes the flow
+is low whenever the laser is off. With the switch on, the main flow stays on `scan_hold_s` (0.3 s) after each scan for
+the plume. It drops to ARGON_LOW through the recoat and is back `layer_settle_s` (0.5 s) before the next scan. At
+110 L/min on the T3 that is about 3 std m³ a build less (20.2-20.7 against 23.3-23.8, row H of the option table). The
+0.3 and 0.5 s are estimates, so turn it on only after a bench test (an anemometer at the bed while the supervisor
+switches) shows the sheet is back within `layer_settle_s`.
+
+**The loop** (`Config().with_loop()`, which sets `Gas.loop` and adds the loop's 3.6 L to the purged volume). A blower
+moves the gas round: box, collector, settling trap, HEPA, vent tee, cooler, blower, check valve, nozzle. The vent's
+check valve after the HEPA (+5 mbar to the hood) sets the loop's pressure. The blower's inlet sits at about +4.6 mbar
+and the box at +13 mbar, so every joint leaks argon out, not air in. The two argon valves change jobs:
+
+- **ARGON**, with its flowmeter at the purge flow, does the purge (the blower runs from the start, to stir the loop's
+  gas in), then works as the boost. After the purge the supervisor opens it when O₂ passes `boost_on_ppm` (100) and
+  shuts it below `boost_off_ppm` (70). It only does this while the trace cell samples.
+- **ARGON_LOW**'s needle valve is the bleed. Set at `bleed_Lpm` (2 L/min), it runs all the time after the purge. It
+  holds 9-48 ppm O₂ (a tight box to the worst gap in `loop.py`'s leak budget). It also carries off the water from the
+  powder, which a closed loop would otherwise collect: 32-117 ppm, a −42 to −53 °C frost point. The O₂ start (1000 ppm) and trip (1500 ppm) thresholds
+  don't change.
+- **BLOWER** is a ninth relay output on GPIO 6, the last free pin (`io-list.csv` G-10). Its coil is fed through K4's
+  NO1, like the argon valves, and through the box pressure switch (G-12). So the room O₂ alarm stops it, and so does a
+  box that can't hold +2 mbar (a hose off, the lid open), without the Pi. With no GPIO left, the two switches reach
+  spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK (G-11, the nozzle's differential pressure) on
+  channel 3, and BOX_P_OK on channel 4, tapped after K4 and the switch.
+
+**What fails safe.** GAS_FLOW_LOST (§1.2) stops the laser if the flow or the box pressure is lost while armed. The
+safe stop then turns the blower and the make-up control off and leaves the bleed on. The box rests under argon at the
+vent's +5 mbar: no flow over the bed, but nothing hot is in air. The Pi's watchdog leaves the blower as it is, like
+the argon. A room O₂ alarm stops the blower and both argon valves in hardware, as before. The passive relief, the O₂
+interlocks and the room monitor are unchanged. The sim checks each case in `tests/test_loop.py`: a dead blower, a
+blocked loop, a hose off (which stops the blower before the supervisor acts), the room alarm, a blower dead before
+arming, and the bleed-only and boost behavior. The once-through rows of the option table remain the fallback, and
+the purge never depends on the blower.
+
 ## 2. Interlocks
 
 ![24 V control ladder](diagrams/interlock-ladder.png)
@@ -331,6 +372,7 @@ What that means:
 | B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (peak load, with the heater supply at its rated 7.6 A; 16 A continuous allowed). The rated inputs sum to 24.6 A with the PC and monitor (the cabinet alone 20.1 A), over 16 A; right-sized supplies bring the cabinet alone to 12.9 A (§13) |
 | C: 120 V 15-20 A (only if water-cooled) | chiller ~1.4 kW cooling (TEYU CW-5200 class) | ~0.6 kW | 6.7 A |
 | D: any 120 V receptacle by the strip doors (#412; only with the optional lit sign) | the lit door sign, through K5 | 12 W | 0.13 A |
+| Loop option (§1.6), not fitted | the Becker VASF 2.50/2-1.AC115 on its own 120 V 15 A receptacle (at its 600 W inverter rating it would take circuit B to 20 A); or the canned 24 V blower on circuit B through its own 150 W supply | ~150 W; ~40 W | 10 A (Becker's input rating); 1.4 A |
 
 **What the room must provide:**
 - circuit A, dedicated, with a lockable disconnect within reach of the laser: IPG's guide asks for a breaker of no
@@ -346,8 +388,8 @@ available fault current.
 
 | Owner | Rows | What |
 |---|---:|---|
-| SAFETY | 22 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off, the door sign's relay K5 |
-| PI | 21 | 8 relays, 10 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128), camera, LEDs, the lit door sign |
+| SAFETY | 23 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off, the door sign's relay K5, the loop's box pressure switch (option) |
+| PI | 23 | 8 relays (9 with the loop), 10 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128), camera, LEDs, the lit door sign, the loop's blower and flow switch (option, §1.6) |
 | RTC | 8 | scan head link, LASERON, ANALOG OUT1, layer marker, /STOP, head status |
 | STANDALONE | 8 | two SOLO PIDs, two SSRs, the CN708, K2, heaters |
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
@@ -358,10 +400,11 @@ available fault current.
 **Pi 5 pin map** (BCM; MCC HATs use GPIO 8-11, 12, 13 and 26):
 - outputs, through a ULN2803A into 24 V DIN relays: ARGON 17, ARGON_LOW 27, VENT 22, TRACE_SAMPLE 23, VIBRATOR 24
   (a changeover relay: its NC contact brakes the motor, §1.5),
-  HEAT_EN 25, LEDS 4, BEACON 18;
+  HEAT_EN 25, LEDS 4, BEACON 18, and with the loop (§1.6) BLOWER 6, the last free pin;
 - opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
   ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the optional lit
-  door sign's interlock relay, read only with `Config.door_sign = True`; one 16-channel opto board now).
+  door sign's interlock relay, read only with `Config.door_sign = True`; one 16-channel opto board now);
+- with the loop, two contacts on spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK ch 3, BOX_P_OK ch 4.
 
 The camera is the Pi HQ camera, which has no external trigger input (the Global Shutter camera has one). Layer images
 are taken in software after each spread and scan, when the bed is still.

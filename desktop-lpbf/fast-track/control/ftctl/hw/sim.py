@@ -42,6 +42,13 @@ class SimWorld:
         self.room_o2_pct = 20.9
         self.argon_used_L = 0.0
         self.trace_cell_air_s = 0.0
+        # #426, the recirculating loop (Gas.loop): the blower runs only while its relay is on AND K4 and the box
+        # pressure switch (BOX_P_OK, closed above +2 mbar) are closed: both sit in the relay's coil (io-list G-10, G-12)
+        self.blower_running = False
+        self.blower_failed = False         # fault injection: the blower stops (its supply, its own thermal cut-out)
+        self.loop_blocked = False          # fault injection: no flow across the nozzle with the blower on (a shut
+        #                                    valve, a blinded HEPA)
+        self.hose_off = False              # fault injection: a loop hose off: the box open to the room through it
         # heat
         self.room_C = room_C
         self.box_C = room_C
@@ -162,7 +169,13 @@ class SimWorld:
         g = self.cfg.gas
         io = self.io.out if self.io else {}
         room_ok = self.room_o2_pct >= g.room_alarm_pct        # the OX-6 relay is in series with both argon coils
-        q_ar = (g.build_flow_Lpm if io.get("ARGON") else 0.0) + (g.idle_flow_Lpm if io.get("ARGON_LOW") else 0.0)
+        box_p_ok = g.loop and not self.hose_off           # a box open to the room can't hold +2 mbar
+        self.blower_running = (g.loop and bool(io.get("BLOWER")) and room_ok and box_p_ok   # K4 and BOX_P_OK in its
+                               and not self.blower_failed)                                  # relay's coil
+        if g.loop:     # loop: ARGON is the purge and the boost (the flowmeter at the purge flow), ARGON_LOW the bleed
+            q_ar = (g.purge_flow_Lpm if io.get("ARGON") else 0.0) + (g.bleed_Lpm if io.get("ARGON_LOW") else 0.0)
+        else:
+            q_ar = (g.build_flow_Lpm if io.get("ARGON") else 0.0) + (g.idle_flow_Lpm if io.get("ARGON_LOW") else 0.0)
         q_ar = q_ar if room_ok else 0.0
         q_air = self.leak_Lpm + self.extra_leak_Lpm + (g.vent_flow_Lpm if io.get("VENT") else 0.0)
         q = q_ar + q_air
@@ -478,6 +491,11 @@ class SimIo(IoNode):
             "ROOM_O2_OK": w.room_o2_pct >= w.cfg.gas.room_alarm_pct,
             "K1_ON": self.out["HEAT_EN"] and w.estop_ok,
             "SIGN_LIT": w.g9se and w.sign_ok,   # K5 follows the G9SE's X1 (io-list S-16, S-17)
+            # #426: the nozzle's differential-pressure switch, and the box pressure switch (open under +2 mbar);
+            # with no loop fitted neither is wired and both read False
+            "LOOP_FLOW_OK": w.blower_running and not w.loop_blocked and not w.hose_off,
+            "BOX_P_OK": (w.cfg.gas.loop and not w.hose_off       # read after K4 and the switch (io-list G-12)
+                         and w.room_o2_pct >= w.cfg.gas.room_alarm_pct),
         }[name]
 
     def temps(self):

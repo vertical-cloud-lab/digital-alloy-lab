@@ -97,6 +97,9 @@ class Supervisor:
         self._t_flags = -1e9
         self._t_pv = -1e9
         self._pv = {}
+        self._makeup = False            # #426: the loop's make-up control is running (after the purge)
+        self._blower_t = None           # when BLOWER was last switched on
+        self._flow_bad_since = None
         self._ready_since = None
         log.attrs["config"] = cfg.to_json()
         log.attrs["program"] = program.source
@@ -151,7 +154,48 @@ class Supervisor:
         if t - self._t_sample >= self.cfg.sample_s:
             self._sample(t, s)
         self._check(t, s)
+        self._loop(t, s)
         return s
+
+    def _loop(self, t, s):
+        """#426, the recirculating loop (Gas.loop). While the laser is armed and the blower is on, the flow across the
+        nozzle (LOOP_FLOW_OK) and the box's pressure (BOX_P_OK) must hold, or GAS_FLOW_LOST stops the build (the
+        box pressure switch also stops the blower itself, in its relay's coil). After the purge, the bleed
+        (ARGON_LOW) runs all the time and the boost (ARGON) holds O2 between boost_off_ppm and boost_on_ppm."""
+        g = self.cfg.gas
+        if not g.loop:
+            return
+        if self._makeup and self.outputs.get("TRACE_SAMPLE"):
+            o2 = s["o2_ppm"]
+            if o2 > g.boost_on_ppm and not self.outputs.get("ARGON"):
+                self.set_out("ARGON", True)
+                self.log.event("info", "BOOST", f"O2 {o2:.0f} ppm: make-up boost on")
+            elif o2 < g.boost_off_ppm and self.outputs.get("ARGON"):
+                self.set_out("ARGON", False)
+                self.log.event("info", "BOOST_OFF", f"O2 {o2:.0f} ppm: make-up boost off, the bleed alone")
+        if not self.outputs.get("BLOWER") or self._blower_t is None or t - self._blower_t < g.blower_spinup_s:
+            self._flow_bad_since = None
+            return
+        bad = []
+        if not s["BOX_P_OK"]:
+            bad.append("box under +2 mbar (BOX_P_OK open, which also stops the blower): a loop hose off or the box open")
+        if not s["LOOP_FLOW_OK"]:
+            bad.append("no flow across the nozzle (LOOP_FLOW_OK open): the blower stopped or the loop is blocked")
+        if not bad:
+            self._flow_bad_since = None
+            return
+        if not self.armed:
+            self._warn("LOOP_FLOW", "; ".join(bad) + " (not armed)")
+            return
+        if self._flow_bad_since is None:
+            self._flow_bad_since = t
+        if t - self._flow_bad_since >= g.flow_lost_s:
+            raise Fault(Code.GAS_FLOW_LOST, "; ".join(bad), t)
+
+    def blower(self, on: bool) -> None:
+        if on and not self.outputs.get("BLOWER"):
+            self._blower_t = self.clock.now()
+        self.set_out("BLOWER", on)
 
     def _sample(self, t, s):
         self._t_sample = t
@@ -344,7 +388,7 @@ class Supervisor:
     def connect(self) -> None:
         self.m.scan.open()
         self.m.laser.open()
-        for name in ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON"):
+        for name in ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER"):
             self.set_out(name, False)
         self.log.event("info", "CONNECTED", "scan card, laser, I/O node")
 
@@ -353,6 +397,8 @@ class Supervisor:
         t0 = self.clock.now()
         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
         self.set_out("ARGON", True)
+        if g.loop:                      # #426: the blower stirs the loop's 3.6 L into the purge (the vent lets it out)
+            self.blower(True)
 
         def purged():
             pct = self.snap["o2_pct"]
@@ -367,6 +413,9 @@ class Supervisor:
             raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.o2_start_ppm:.0f} ppm in {g.purge_timeout_s:.0f} s "
                                          f"(at {self.snap['o2_ppm']:.0f} ppm)", self.clock.now())
         self.times["purge_s"] = self.clock.now() - t0
+        if g.loop:                      # #426: from here the bleed runs and the boost follows O2
+            self.set_out("ARGON_LOW", True)
+            self._makeup = True
         t1 = self.clock.now()
         self.sm.go(S.HEAT, f"plate and block to {th.setpoint_C:.0f} C")
         if not self.heating:
@@ -630,6 +679,10 @@ class Supervisor:
             if bad:
                 self.log.control_record(k, "field check", text="NOT loaded: " + bad[0])
                 raise Fault(Code.FIELD_LIMIT, bad[0], self.clock.now())
+            if self._low_between() and not self.outputs.get("ARGON"):   # #426: the sheet back before the scan
+                self.set_out("ARGON", True)
+                self.set_out("ARGON_LOW", False)
+                self.wait_until(lambda: False, self.cfg.layer_settle_s, poll=0.1)
             self.sm.go(S.SCAN)
             planned = self.m.scan.load_layer(layer, self.cfg.laser)
             row["planned_scan_s"] = planned["t_list"]
@@ -649,6 +702,10 @@ class Supervisor:
             row["t_scan_end"] = self.clock.now()
             row["scan_s"] = row["t_scan_end"] - row["t_scan_start"]
             self.log.event("list", "END", f"layer {k}", card_s=self.m.scan.list_time())
+            if self._low_between():                       # #426: low flow through the recoat
+                self.wait_until(lambda: False, self.cfg.scan_hold_s, poll=0.1)
+                self.set_out("ARGON_LOW", True)
+                self.set_out("ARGON", False)
             row["plate_C_scan_end"] = self.snap["plate_C"]
             self._photo("scanned", k)
             self.sm.go(S.LOG)
@@ -660,6 +717,10 @@ class Supervisor:
             first = False
         self.sm.go(S.DONE, "all layers scanned")
 
+    def _low_between(self) -> bool:
+        """#426: once-through, low flow whenever the laser is off (Config.argon_low_between_scans)."""
+        return self.cfg.argon_low_between_scans and not self.cfg.gas.loop
+
     def dwell(self, why: str) -> float:
         """Wait until the plate is back under setpoint + dwell_band_K. Checked after each scan and again just before
         the next one (the thermocouple lags, so the reading can still be rising after the scan)."""
@@ -670,7 +731,7 @@ class Supervisor:
         if self.snap["plate_C"] <= band:
             return 0.0
         self.sm.go(S.DWELL, f"plate {self.snap['plate_C']:.1f} C, {why}")
-        save = self.cfg.argon_low_in_dwell and self.outputs.get("ARGON")
+        save = self.cfg.argon_low_in_dwell and self.outputs.get("ARGON") and not self.cfg.gas.loop
         if save:
             self.set_out("ARGON_LOW", True)
             self.set_out("ARGON", False)
@@ -705,6 +766,8 @@ class Supervisor:
         t0 = self.clock.now()
         self.sm.go(S.COOLDOWN, f"heaters off, argon at the idle flow until the plate < {th.open_plate_C:.0f} C")
         self.heaters(False)
+        self._makeup = False
+        self.blower(False)
         self.set_out("ARGON_LOW", True)
         self.set_out("ARGON", False)
         if not self.wait_until(lambda: max(self.snap["plate_C"], self.snap["block_C"]) < th.open_plate_C, 4 * 3600.0,
@@ -731,6 +794,10 @@ class Supervisor:
         steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", lambda: self.m.laser.emission(False)),
                  ("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
                  ("vibrator off", lambda: self.set_out("VIBRATOR", False))]
+        if self.cfg.gas.loop:          # #426: the blower off, the bleed on: laser off, the box static under argon
+            steps += [("blower off", lambda: self.blower(False)), ("make-up off", lambda: setattr(self, "_makeup", False))]
+            if fault.code != Code.ROOM_O2_LOW:
+                steps.append(("bleed on", lambda: self.set_out("ARGON_LOW", True)))
         if fault.code != Code.IO_LINK_LOST:
             steps.append(("heaters off", lambda: self.heaters(False)))
         if fault.code == Code.ROOM_O2_LOW:

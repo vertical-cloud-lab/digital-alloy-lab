@@ -22,6 +22,8 @@ Sources (short tags in the 'source' column):
   PICO   Pico Technology PicoScope 4824A specifications
   DIGIKEY Digi-Key product page, read 2026-11-28 (../live-reads-2026-11-28.csv)
   LSS10  Thorlabs LSS10 lightbox user guide ETN037435-D02 (media.thorlabs.com, read 2026-12-12; #412)
+  BECKER Becker VARIAIR VASF 2.50 data sheet and gas-tight page (../analysis/argon/blowers.csv SC-C1, SC-C2; read 2026-12-12)
+  MICRONEL Micronel U65HN data (../analysis/argon/blowers.csv SM-S13; read 2026-12-12)
   EST    estimate
 """
 from __future__ import annotations
@@ -104,10 +106,14 @@ IO = [
     ("G-07", "Macurco OX-6 (room O2)", "Room O2", "4-20 mA + relays", "4-20 mA = 0-25 %; alarm relay 0.5 A (19.5 % default)", "MCC 128 ch 2; alarm relay NC in K4's coil circuit", "monitor", "Pi + K4", "SAFETY", "datasheet", "OX6", "alarm opens K4, which closes both argon valves; a broken 4-20 mA loop reads NaN -> fault"),
     ("G-08", "K4 (24 VDC relay, 2 NO)", "Argon permitted", "relay", "coil 24 V via the OX-6 alarm relay", "NO1 feeds the argon valves' common; NO2 -> Pi", "OX-6", "G-01, G-02; Pi GPIO 21 ROOM_O2_OK", "SAFETY", "addition", "OX6", "the OX-6 relay (0.5 A) cannot carry both coils itself"),
     ("G-09", "Hopper vibration motor (12 V eccentric, QFF-130 class)", "Vibrator", "DC motor", "12 V <= 0.45 A (24 -> 12 V converter); +0.3 A with the M3s shutter's solenoid", "-", "Pi relay VIBRATOR (GPIO 24)", "hopper", "PI", "estimate", "EST", "pulsed (#363): on at the left park, braked dose_s later (0.15 s on the T3; config.py DOSE_S). The Ø40 and Ø25 dose parked (#413, CHOKE_S): pulsed at the left park (0.11 s, 0.06 s; set per lot by commission.dose_calibration), braked, and the stroke starts 0.24 s later with it off. The backup shutter's 12 V pull solenoid (parts.csv M3s, if fitted: Adafruit 412, ~0.3 A, a 1N4007 across it) is wired across the motor's terminals, so this relay opens the gate with the pulse and its NC contact drops it with the brake. Brake wiring: the motor between the relay's COM and 0 V, +12 V on NO, 0 V on NC, so the released relay shorts it: it stops in 0.09 s instead of coasting 0.46 s (powder-deposit.md section 8); needs a changeover (SPDT) relay"),
+    # #426: the recirculating loop, an option (not fitted for the first print): the blower's relay, its two switches
+    ("G-10", "Loop blower (option, #426): Becker VASF 2.50/2-1.AC115 gas-tight (115 V, own inverter) or a canned 24 V Micronel U65HN and its driver", "Blower run", "relay", "24 V coil; its contact switches the Becker's 115 V or the Micronel driver's enable", "-", "Pi relay BLOWER (GPIO 6, a ninth MOS module) via K4 NO1 and the BOX_P_OK switch in series in its coil circuit", "blower", "PI", "addition, option (parts.csv G11 or G11a, G11h; qty 0)", "EST", "de-energised = stopped, the safe state: the box rests under argon at the vent's check valve (+5 mbar). A room O2 alarm (K4) or a box under +2 mbar (BOX_P_OK) stops it without the Pi. The Pi's watchdog leaves it as it is, like the argon"),
+    ("G-11", "Loop flow switch (option, #426): Dwyer 1910-5 class differential-pressure switch across the nozzle", "Loop flow OK", "switch", "24 V through a 33k/10k divider = 5.6 V (open = 0 V); read high above 2.5 V", "MCC 128 ch 3 (no GPIO left: the HATs use 8-13 and 26, BLOWER takes 6)", "switch", "Pi LOOP_FLOW_OK", "PI", "addition, option (parts.csv G11h; qty 0)", "EST", "closes above about half the nozzle's 17 mbar at 110 L/min; open for 1 s while armed, 5 s or more after the blower starts = GAS_FLOW_LOST (ftctl)"),
+    ("G-12", "Box pressure switch (option, #426): Dwyer 1910-1 class, box to room", "Box above +2 mbar", "switch", "24 V coil-side; the Pi's divider taps it after K4 and the switch, so it reads 5.6 V only with both closed", "contact in the BLOWER relay's coil circuit (G-10); divider -> MCC 128 ch 4", "switch", "G-10 coil; Pi BOX_P_OK", "SAFETY", "addition, option (parts.csv G11h; qty 0)", "EST", "opens below +2 mbar: a loop hose off or the box open, so the blower can't pull air in through the box; the Pi reads it too (GAS_FLOW_LOST while armed). Set it between the vent's +5 mbar (blower off) and the room"),
     # ---------------------------------------------------------------- monitoring and I/O node
     ("P-01", "Raspberry Pi 5 + MCC 134 + MCC 128", "I/O node", "computer", "5 V 5 A (27 W USB-C supply)", "Ethernet to the PC (direct link); RS-485 USB adapter", "-", "-", "PI", "datasheet", "PI, MCC", "MCC HATs use GPIO 8-11, 12, 13, 26: the pin map avoids them"),
     ("P-02", "MCC 134", "Thermocouples: window ring (ch 0), beam tube (1), box air (2), stage body (3)", "type K", "isolated inputs; open TC = -9999.0", "screw terminals", "TCs", "Pi", "PI", "datasheet", "MCC", "window ring catches cover-slide fouling (Edison round 2)"),
-    ("P-03", "Relay interface (ULN2803A + 8 x 24 V DIN relays)", "Outputs", "relay", "3.3 V GPIO in, 24 V coils", "GPIO 17, 27, 22, 23, 24, 25, 4, 18", "Pi", "ARGON, ARGON_LOW, VENT, TRACE_SAMPLE, VIBRATOR, HEAT_EN, LEDS, BEACON", "PI", "part to choose", "EST", "all de-energised = safe (valves NC, heaters off); VIBRATOR's relay is a changeover type: its NC contact brakes the motor"),
+    ("P-03", "Relay interface (ULN2803A + 8 x 24 V DIN relays)", "Outputs", "relay", "3.3 V GPIO in, 24 V coils", "GPIO 17, 27, 22, 23, 24, 25, 4, 18 (+ 6 with the loop, #426)", "Pi", "ARGON, ARGON_LOW, VENT, TRACE_SAMPLE, VIBRATOR, HEAT_EN, LEDS, BEACON (+ BLOWER)", "PI", "part to choose", "EST", "all de-energised = safe (valves NC, heaters off); VIBRATOR's relay is a changeover type: its NC contact brakes the motor; the loop option adds a ninth output, BLOWER on GPIO 6, the last free pin (G-10)"),
     ("P-04", "Opto input board (16-ch, 24 V -> 3.3 V, PC817 class)", "Inputs", "opto", "24 V in; pulls the GPIO low when on", "GPIO 14, 15, 16, 19, 20, 21, 2, 3, 7, 5 (7 needs dtoverlay=spi0-1cs)", "SAFETY_OK, LASER_PS_ACTIVE, LASER_EMISSION, LASER_READY, LIMIT_OK, ROOM_O2_OK, WATER_OK, LID_CLOSED, K1_ON, SIGN_LIT", "Pi", "PI", "part to choose", "EST", "needs 10 channels (SIGN_LIT added, #412): one 16-ch board"),
     ("P-05", "Raspberry Pi HQ camera (IMX477)", "Layer images", "CSI", "-", "Pi 5 CAM0", "camera", "Pi", "PI", "datasheet", "PI", "no external trigger (the Global Shutter camera has one); images are software-timed after each spread and scan"),
     ("P-06", "Raking LED bars (Basler 17x300 class)", "LEDs", "DC", "24 V, 18.4 W each (estimate: one bar)", "M8", "Pi relay LEDS (GPIO 4)", "LEDs", "PI", "datasheet", "EST", "on only while the camera captures"),
@@ -134,6 +140,12 @@ PW = [
     ("D: 120 V receptacle by the strip doors (any room circuit)", "Lit door sign (Thorlabs LSS10) through K5 and F2 1 A", "direct", 120, 12, 15, 0.13, "LSS10 guide: 8 W at minimum brightness to 15 W at maximum", "LSS10", "on only while the G9SE's outputs are closed"),
 ]
 
+# #426: loads of an option that isn't fitted (the recirculating loop): listed after the totals, not counted in them
+PW_OPTIONS = [
+    ("E: 120 V, 15 A receptacle (loop option K, not fitted; #426)", "Becker VASF 2.50/2-1.AC115 gas-tight side-channel blower", "its own VARIAIR inverter", 115, 150, 600, 10.0, "600 W inverter, 10 A max input (Becker data sheet); typical: 30-200 W at the shaft at the design point (Becker's chart), about 150 W in (estimate)", "EST, BECKER", "not counted in the totals. Not on B: at its 600 W, B's maximum would pass 20 A. Switched by the BLOWER relay (io-list G-10), whose coil runs through K4 and the box pressure switch"),
+    ("B: 120 V, 20 A (loop option L, not fitted; #426)", "Canned 24 V blower (Micronel U65HN) and its driver", "its own 24 V 150 W supply (Mean Well class)", 120, 40, 170, 1.4, "90 W max at free air (Micronel); about 8 W into the gas at 110 L/min and 4.6 kPa (analysis/argon/loop.py), about 40 W in (estimate); max: the supply's 150 W / 0.88", "EST, MICRONEL", "not counted in the totals: with it, B's maximum is 16.6 A, just over a 20 A circuit's 16 A continuous, so it is on B only if the heater supply never runs at its rated 7.6 A with everything else at its maximum"),
+]
+
 
 def write():
     with (HERE / "io-list.csv").open("w", newline="") as f:
@@ -158,6 +170,9 @@ def write():
         for c, t in totals.items():
             w.writerow([f"{c}: TOTAL", "", "", t["V"], round(t["typical_W"]), round(t["max_W"]), round(t["max_A"], 1),
                         "sum of the rows above", "", ""])
+        for r in PW_OPTIONS:
+            assert len(r) == len(PW_COLS), r[1]
+            w.writerow(r)
     return totals
 
 

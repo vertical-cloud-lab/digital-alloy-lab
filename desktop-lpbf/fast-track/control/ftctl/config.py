@@ -33,6 +33,16 @@ class Gas:
     vent_flow_Lpm: float = 10.0         # slow air vent through the inlet filter after a build (estimate)
     open_o2_ppm: float = 195_000.0      # lid may open at >= 19.5 % O2 (NIST AMMT practice, study 3.7)
     room_alarm_pct: float = 19.5        # Macurco OX-6 low alarm (OSHA oxygen-deficient atmosphere)
+    # #426, the recirculating loop (analysis/argon/loop.py; off = once-through as drawn). The blower moves the gas over
+    # the bed; ARGON_LOW's needle valve is the bleed that always runs; ARGON, with the flowmeter set to the purge
+    # flow, is the purge and the boost when O2 runs high. The vent's check valve after the HEPA lets the same out.
+    loop: bool = False
+    loop_flow_Lpm: float = 110.0        # the blower's flow through the nozzle: PR 397's T3 run flow
+    bleed_Lpm: float = 2.0              # make-up that always runs: holds the powder's water near -45 C frost (loop.py)
+    boost_on_ppm: float = 100.0         # the boost (ARGON) opens above this O2 ...
+    boost_off_ppm: float = 70.0         # ... and closes below this
+    blower_spinup_s: float = 5.0        # LOOP_FLOW_OK is checked this long after the blower starts (estimate)
+    flow_lost_s: float = 1.0            # LOOP_FLOW_OK may drop this long before GAS_FLOW_LOST (debounce; estimate)
 
     def for_bed(self, bed: str) -> "Gas":
         """The defaults are the Ø40 bed's (and the Ø25's, which shares its nozzle). FT-1T3's bed (2026-12-09) runs its
@@ -41,6 +51,11 @@ class Gas:
         if bed == "t3":
             return replace(self, box_volume_L=23.6, build_flow_Lpm=86.0)
         return replace(self)
+
+    def with_loop(self, loop_L: float = 3.6) -> "Gas":
+        """#426: the recirculating loop fitted: its tubes, trap, HEPA housings, cooler and blower add ~3.6 L of gas
+        (analysis/argon/loop.py LOOP_EXTRA_L) that the purge has to clear with the box."""
+        return replace(self, loop=True, box_volume_L=self.box_volume_L + loop_L)
 
 
 @dataclass
@@ -303,6 +318,12 @@ class Config:
     overlap_heat_with_purge: bool = True
     argon_low_in_dwell: bool = True     # cross-flow only while recoating and scanning; the low flow holds the box in dwells
     flow_settle_s: float = 2.0          # main flow back on this long before a scan that follows a dwell (estimate)
+    # #426: once-through, low flow whenever the laser is off, every layer: the main flow stays on scan_hold_s after
+    # each scan (the plume), drops to ARGON_LOW through the recoat, and is back layer_settle_s before the next scan.
+    # fast_track.py's argon count assumes this; off by default until a build shows the sheet is back in time.
+    argon_low_between_scans: bool = False
+    scan_hold_s: float = 0.3            # estimate
+    layer_settle_s: float = 0.5         # the nozzle's plenum refills in well under 0.1 s at 110 L/min (estimate)
     camera: bool = True
     vent_after_build: bool = True
     # The lit door sign (parts.csv S7, S8; io-list S-16, S-17) is optional since 2026-12-13: the machine is Class 1
@@ -319,6 +340,10 @@ class Config:
         scan field."""
         return replace(self, gas=self.gas.for_bed(bed), thermal=self.thermal.for_bed(bed),
                        motion=self.motion.for_bed(bed), scan_field=scan_field("FT-1", bed))
+
+    def with_loop(self) -> "Config":
+        """#426: the same machine with the recirculating loop fitted (Gas.with_loop)."""
+        return replace(self, gas=self.gas.with_loop())
 
     def for_state(self, state: str, bed: Optional[str] = None) -> "Config":
         """A state other than FT-1's default: 'FT-1' with a bed is for_bed(bed); 'FT-1V' is the X-LSM100B with the

@@ -6,9 +6,10 @@ from dataclasses import dataclass
 from typing import Dict, Optional, Set
 
 # Names of the Pi I/O node's channels (see io-list.csv for the wiring)
-OUTPUTS = ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON")
+OUTPUTS = ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER")
 INPUTS = ("SAFETY_OK", "WATER_OK", "LID_CLOSED", "LASER_PS_ACTIVE", "LASER_EMISSION", "LASER_READY", "LIMIT_OK",
-          "ROOM_O2_OK", "K1_ON", "SIGN_LIT")
+          "ROOM_O2_OK", "K1_ON", "SIGN_LIT", "LOOP_FLOW_OK", "BOX_P_OK")   # #426: BLOWER and the last two: the
+          # recirculating loop (io-list.csv G-10 to G-12); with no loop fitted they read False and nothing reads them
 TEMPS = ("window", "beam_tube", "box_air", "stage")
 ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct")
 
