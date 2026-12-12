@@ -1,0 +1,506 @@
+[
+ {
+  "kind": "saginaw",
+  "name": "saginaw_ft1_latches120",
+  "label": "FT-1 as drawn now: Saginaw 16x12x8 door with two SCE-DLSBB latches at x +-120 mm (parts.csv E1), \u00d8120 stack",
+  "latches": [
+   [
+    -120.0,
+    -114.6,
+    12.5
+   ],
+   [
+    120.0,
+    -114.6,
+    12.5
+   ]
+  ]
+ },
+ {
+  "kind": "saginaw",
+  "name": "saginaw20x16_1latch",
+  "label": "Saginaw SCE-20EL1610SSLP door as sold: one latch mid-front, two hinges (door taken as 19.5 x 15.63 in., return 5.5 mm as the 16x12)",
+  "door": [
+   495.3,
+   397.0
+  ],
+  "latches": [
+   [
+    0.0,
+    -165.0,
+    12.5
+   ]
+  ],
+  "hinge_x": [
+   -160.0,
+   160.0
+  ]
+ },
+ {
+  "kind": "saginaw",
+  "name": "saginaw20x16_2latch",
+  "label": "Saginaw SCE-20EL1610SSLP door with two latches at x +-160 mm (one bought extra)",
+  "door": [
+   495.3,
+   397.0
+  ],
+  "latches": [
+   [
+    -160.0,
+    -165.0,
+    12.5
+   ],
+   [
+    160.0,
+    -165.0,
+    12.5
+   ]
+  ],
+  "hinge_x": [
+   -160.0,
+   160.0
+  ]
+ },
+ {
+  "kind": "flat",
+  "name": "flat_made_box_6061_9p5_6clamp",
+  "label": "made box (sheet tub or weldment): 400 x 340 mm lid of 3/8 in. 6061, hinged at the back, 4 toggle clamps (2 front, 1 per side)",
+  "a": 400.0,
+  "b": 340.0,
+  "t": 9.525,
+  "mat": "al6061",
+  "n_long": 2,
+  "n_short": 1,
+  "hinged": true
+ },
+ {
+  "kind": "flat",
+  "name": "flat_made_box_6061_6p35_6clamp",
+  "label": "the same lid in 1/4 in. 6061",
+  "a": 400.0,
+  "b": 340.0,
+  "t": 6.35,
+  "mat": "al6061",
+  "n_long": 2,
+  "n_short": 1,
+  "hinged": true
+ },
+ {
+  "kind": "flat",
+  "name": "flat_8020_lid_6061_6p35_4latch",
+  "label": "80/20 panel box: 460 x 380 mm lid of 1/4 in. 6061 on the frame's top face, hinged at the back, 4 compression latches",
+  "a": 460.0,
+  "b": 380.0,
+  "t": 6.35,
+  "mat": "al6061",
+  "n_long": 2,
+  "n_short": 1,
+  "hinged": true,
+  "gasket_off": 6.0
+ },
+ {
+  "kind": "flat",
+  "name": "flat_8020_lid_6061_6p35_8latch",
+  "label": "the same lid with 8 latches (3 front, 1 per side at mid, plus 3 along the back instead of hinges: lift-off)",
+  "a": 460.0,
+  "b": 380.0,
+  "t": 6.35,
+  "mat": "al6061",
+  "n_long": 3,
+  "n_short": 1,
+  "hinged": false,
+  "gasket_off": 6.0
+ },
+ {
+  "kind": "raw",
+  "name": "cube12_door",
+  "label": "Ideal Vacuum 12 in. cube door: 301.75 mm square plate, 15.24 mm 6061 (flange + boss as one), O-ring, 2 hinges + 4 quick knobs",
+  "a": 301.75,
+  "b": 301.75,
+  "t": 15.24,
+  "mat": "al6061",
+  "ret": 0.0,
+  "gasket": "oring_cube",
+  "gasket_off": 18.0,
+  "clamps": [
+   [
+    -110.0,
+    -128.0,
+    8.0
+   ],
+   [
+    110.0,
+    -128.0,
+    8.0
+   ],
+   [
+    -128.0,
+    0.0,
+    8.0
+   ],
+   [
+    128.0,
+    0.0,
+    8.0
+   ]
+  ],
+  "hinges": [
+   [
+    -120.0,
+    -80.0,
+    120.0,
+    135.0
+   ],
+   [
+    80.0,
+    120.0,
+    120.0,
+    135.0
+   ]
+  ]
+ },
+ {
+  "kind": "raw",
+  "name": "wiegmann_SSN4201608",
+  "label": "Hubbell-Wiegmann SSN4201608 (20x16x8): continuous hinge, 4 clamps (2 on the latch side, 1 at each end; drawing); door 19.5 x 15.5 in., 14 ga, 15 mm return (estimates)",
+  "a": 495.3,
+  "b": 393.7,
+  "t": 1.905,
+  "mat": "ss304",
+  "ret": 15.0,
+  "gasket": "poured_2a2",
+  "gasket_off": 4.0,
+  "clamps": [
+   [
+    -123.825,
+    -188.85,
+    12.5
+   ],
+   [
+    123.825,
+    -188.85,
+    12.5
+   ],
+   [
+    -239.65,
+    0.0,
+    12.5
+   ],
+   [
+    239.65,
+    0.0,
+    12.5
+   ]
+  ],
+  "hinges": [
+   [
+    -237.65,
+    237.65,
+    182.85,
+    194.85
+   ]
+  ],
+  "rings": [
+   [
+    28.0,
+    -40.0,
+    60.0,
+    47.0,
+    12.0,
+    "al6061"
+   ]
+  ]
+ },
+ {
+  "kind": "raw",
+  "name": "wiegmann_SSN4201608_ret8",
+  "label": "the same with an 8 mm return (sensitivity)",
+  "a": 495.3,
+  "b": 393.7,
+  "t": 1.905,
+  "mat": "ss304",
+  "ret": 8.0,
+  "gasket": "poured_2a2",
+  "gasket_off": 4.0,
+  "clamps": [
+   [
+    -123.825,
+    -188.85,
+    12.5
+   ],
+   [
+    123.825,
+    -188.85,
+    12.5
+   ],
+   [
+    -239.65,
+    0.0,
+    12.5
+   ],
+   [
+    239.65,
+    0.0,
+    12.5
+   ]
+  ],
+  "hinges": [
+   [
+    -237.65,
+    237.65,
+    182.85,
+    194.85
+   ]
+  ],
+  "rings": [
+   [
+    28.0,
+    -40.0,
+    60.0,
+    47.0,
+    12.0,
+    "al6061"
+   ]
+  ]
+ },
+ {
+  "kind": "raw",
+  "name": "hammond_1418N4SSC8",
+  "label": "Hammond 1418N4SSC8 (20x16x8, 14 ga, poured gasket): continuous hinge, 4 clamps (positions as the Wiegmann; estimate)",
+  "a": 495.3,
+  "b": 393.7,
+  "t": 1.905,
+  "mat": "ss304",
+  "ret": 15.0,
+  "gasket": "poured_2a2",
+  "gasket_off": 4.0,
+  "clamps": [
+   [
+    -123.825,
+    -188.85,
+    12.5
+   ],
+   [
+    123.825,
+    -188.85,
+    12.5
+   ],
+   [
+    -239.65,
+    0.0,
+    12.5
+   ],
+   [
+    239.65,
+    0.0,
+    12.5
+   ]
+  ],
+  "hinges": [
+   [
+    -237.65,
+    237.65,
+    182.85,
+    194.85
+   ]
+  ],
+  "rings": [
+   [
+    28.0,
+    -40.0,
+    60.0,
+    47.0,
+    12.0,
+    "al6061"
+   ]
+  ]
+ },
+ {
+  "kind": "raw",
+  "name": "saginaw_SCE20H1608",
+  "label": "Saginaw SCE-20H1608SSLP (20x16x8, 14 ga): continuous hinge, 2 clamps on the latch side only",
+  "a": 495.3,
+  "b": 393.7,
+  "t": 1.905,
+  "mat": "ss304",
+  "ret": 15.0,
+  "gasket": "poured_2a2",
+  "gasket_off": 4.0,
+  "clamps": [
+   [
+    -123.825,
+    -188.85,
+    12.5
+   ],
+   [
+    123.825,
+    -188.85,
+    12.5
+   ]
+  ],
+  "hinges": [
+   [
+    -237.65,
+    237.65,
+    182.85,
+    194.85
+   ]
+  ],
+  "rings": [
+   [
+    28.0,
+    -40.0,
+    60.0,
+    47.0,
+    12.0,
+    "al6061"
+   ]
+  ]
+ },
+ {
+  "kind": "raw",
+  "name": "saginaw_16148CHNFSS",
+  "label": "Saginaw SCE-16148CHNFSS (16x14x8, 16 ga): continuous hinge, 2 clamps on the latch side",
+  "a": 403.0,
+  "b": 349.3,
+  "t": 1.519,
+  "mat": "ss304",
+  "ret": 15.0,
+  "gasket": "poured_2a2",
+  "gasket_off": 4.0,
+  "clamps": [
+   [
+    -100.0,
+    -166.65,
+    12.5
+   ],
+   [
+    100.0,
+    -166.65,
+    12.5
+   ]
+  ],
+  "hinges": [
+   [
+    -191.5,
+    191.5,
+    160.65,
+    172.65
+   ]
+  ],
+  "rings": [
+   [
+    28.0,
+    -40.0,
+    60.0,
+    47.0,
+    12.0,
+    "al6061"
+   ]
+  ]
+ },
+ {
+  "kind": "raw",
+  "name": "wiegmann_SSN4201608_door",
+  "label": "Hubbell-Wiegmann SSN4201608 (20x16x8) with the door size from the AutomationDirect drawing (18.19 x 14.38 in.): continuous hinge, 4 clamps (2 latch side, 1 at each end); 14 ga and a 15 mm return assumed",
+  "a": 462.026,
+  "b": 365.252,
+  "t": 1.905,
+  "mat": "ss304",
+  "ret": 15.0,
+  "gasket": "poured_2a2",
+  "gasket_off": 4.0,
+  "clamps": [
+   [
+    -115.5065,
+    -174.626,
+    12.5
+   ],
+   [
+    115.5065,
+    -174.626,
+    12.5
+   ],
+   [
+    -223.013,
+    0.0,
+    12.5
+   ],
+   [
+    223.013,
+    0.0,
+    12.5
+   ]
+  ],
+  "hinges": [
+   [
+    -221.013,
+    221.013,
+    168.626,
+    180.626
+   ]
+  ],
+  "rings": [
+   [
+    28.0,
+    -40.0,
+    60.0,
+    47.0,
+    12.0,
+    "al6061"
+   ]
+  ]
+ },
+ {
+  "kind": "raw",
+  "name": "wiegmann_SSN4161208",
+  "label": "Hubbell-Wiegmann SSN4161208 (16x12x8), door 14.19 x 10.38 in. (AutomationDirect drawing): continuous hinge, 4 clamps (2 latch side, 1 at each end); 14 ga and a 15 mm return assumed",
+  "a": 360.426,
+  "b": 263.652,
+  "t": 1.905,
+  "mat": "ss304",
+  "ret": 15.0,
+  "gasket": "poured_2a2",
+  "gasket_off": 4.0,
+  "clamps": [
+   [
+    -90.1065,
+    -123.826,
+    12.5
+   ],
+   [
+    90.1065,
+    -123.826,
+    12.5
+   ],
+   [
+    -172.213,
+    0.0,
+    12.5
+   ],
+   [
+    172.213,
+    0.0,
+    12.5
+   ]
+  ],
+  "hinges": [
+   [
+    -170.213,
+    170.213,
+    117.826,
+    129.826
+   ]
+  ],
+  "rings": [
+   [
+    28.0,
+    -40.0,
+    60.0,
+    47.0,
+    12.0,
+    "al6061"
+   ]
+  ]
+ }
+]

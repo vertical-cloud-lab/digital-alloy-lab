@@ -1,0 +1,39 @@
+1. (macillo2013specialjointsystems pages 110-116): Special joint systems for aluminium structures: experimental tests and numerical models This article has 6 citations.
+
+2. (macillo2013specialjointsystems pages 116-123): Special joint systems for aluminium structures: experimental tests and numerical models This article has 6 citations.
+
+3. (tol2012dynamicmodelingof pages 116-123): Ş Tol. Dynamic modeling of structural joints. Unknown journal, 2012.
+
+4. (tol2012dynamicmodelingof pages 165-171): Ş Tol. Dynamic modeling of structural joints. Unknown journal, 2012.
+
+5. (tol2012dynamicmodelingof pages 132-145): Ş Tol. Dynamic modeling of structural joints. Unknown journal, 2012.
+
+6. (tol2012dynamicmodelingof pages 155-165): Ş Tol. Dynamic modeling of structural joints. Unknown journal, 2012.
+
+7. (tol2012dynamicmodelingof pages 145-155): Ş Tol. Dynamic modeling of structural joints. Unknown journal, 2012.
+
+8. (macillo2013specialjointsystems pages 123-130): Special joint systems for aluminium structures: experimental tests and numerical models This article has 6 citations.
+
+9. (wrzesien2016effectofstressed pages 47-51): Effect of stressed skin action on the behaviour of cold-formed steel portal frames with non-linear flexible joints and top-hat purlins This article has 8 citations.
+
+10. (wrzesien2016effectofstressed pages 188-193): Effect of stressed skin action on the behaviour of cold-formed steel portal frames with non-linear flexible joints and top-hat purlins This article has 8 citations.
+
+11. (nakalswamy2010experimentalandnumerical pages 56-63): Kumarswamy K. Nakalswamy. Experimental and numerical analysis of structures with bolted joints subjected to impact load. Text, 2010. URL: https://doi.org/10.34917/1445308, doi:10.34917/1445308. This article has 36 citations and is from a peer-reviewed journal.
+
+12. (ding2024vibrationresponseof pages 14-16): Zhexuan Ding, Zhong Tang, Ben Zhang, and Zhao Ding. Vibration response of metal plate and shell structure under multi-source excitation with welding and bolt connection. Agriculture, 14:816, May 2024. URL: https://doi.org/10.3390/agriculture14060816, doi:10.3390/agriculture14060816. This article has 50 citations.
+
+13. (ding2024vibrationresponseof pages 11-14): Zhexuan Ding, Zhong Tang, Ben Zhang, and Zhao Ding. Vibration response of metal plate and shell structure under multi-source excitation with welding and bolt connection. Agriculture, 14:816, May 2024. URL: https://doi.org/10.3390/agriculture14060816, doi:10.3390/agriculture14060816. This article has 50 citations.
+
+14. (wald2001experimentswithend pages 5-10): F Wald and M Švarc. Experiments with end plate joints subject to moment and normal force. Unknown journal, 2001.
+
+15. (nawar2021assessmentofrotational pages 7-9): Mahmoud T. Nawar, Ehab B. Matar, Hassan M. Maaly, Ahmed G. Alaaser, and Ayman El-Zohairy. Assessment of rotational stiffness for metallic hinged base plates under axial loads and moments. Buildings, 11:368, Aug 2021. URL: https://doi.org/10.3390/buildings11080368, doi:10.3390/buildings11080368. This article has 14 citations.
+
+16. (nawar2021assessmentofrotational pages 1-2): Mahmoud T. Nawar, Ehab B. Matar, Hassan M. Maaly, Ahmed G. Alaaser, and Ayman El-Zohairy. Assessment of rotational stiffness for metallic hinged base plates under axial loads and moments. Buildings, 11:368, Aug 2021. URL: https://doi.org/10.3390/buildings11080368, doi:10.3390/buildings11080368. This article has 14 citations.
+
+17. (jurevicius2015effectofexternal pages 3-5): Mindaugas JUREVICIUS, Vytautas TURLA, Gintautas BUREIKA, and Arturas KILIKEVICIUS. Effect of external excitation on dynamic characteristics of vibration isolating table. Eksploatacja i Niezawodnosc - Maintenance and Reliability, 17:260-265, Mar 2015. URL: https://doi.org/10.17531/ein.2015.2.13, doi:10.17531/ein.2015.2.13. This article has 11 citations.
+
+18. (amick2002vibrationsensitivityof pages 4-5): Hal Amick and Matthew Stead. Vibration sensitivity of laboratory bench microscopes. Sound and Vibration, 41:10-17, Oct 2002. URL: https://doi.org/10.1121/1.4779119, doi:10.1121/1.4779119. This article has 12 citations and is from a peer-reviewed journal.
+
+19. (volkovas2008evaluationofquality pages 1-2): V Volkovas, R Gulbinas, and ES Slavickas. Evaluation of quality of heterogeneous mechanical systems using impedance method. Unknown journal, 2008.
+
+20. (jurevicius2015effectofexternal pages 5-6): Mindaugas JUREVICIUS, Vytautas TURLA, Gintautas BUREIKA, and Arturas KILIKEVICIUS. Effect of external excitation on dynamic characteristics of vibration isolating table. Eksploatacja i Niezawodnosc - Maintenance and Reliability, 17:260-265, Mar 2015. URL: https://doi.org/10.17531/ein.2015.2.13, doi:10.17531/ein.2015.2.13. This article has 11 citations.
