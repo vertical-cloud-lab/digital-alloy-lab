@@ -14,6 +14,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      single-phase 100–240 VAC. At about 1,000 W input
      ([GoPhotonics](https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-300-ac)) it draws
      **8.8 A at 120 V** (PF 0.95). That fits one NEMA 5-20 circuit at 16 A continuous.
+   - **The unit (same data sheet):** 300 W CW at 1070 nm, single-mode M² < 1.1, a 5 mm affixed collimator (2.5 and
+     7.5 mm options), air-cooled, 448 × 500 × 177 mm and under 30 kg. It takes analog, RS-232 or Ethernet control
+     and modulates to 50 kHz. IPG publishes no lead time or price (answer 2; [LO-LAS-01](options.csv)).
    - **Where it would go (refuted):** the assumption that it can use an existing circuit is wrong. All six 120 V
      circuits in R4939's sheet are assigned ([`cb154-facility.md`](../../fast-track/day0/cb154-facility.md)).
      1PA-12 is the MX120's, and the rest serve the particle sizer, tensile tester, glovebox, explosion-proof
