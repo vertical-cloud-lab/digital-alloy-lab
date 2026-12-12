@@ -133,3 +133,17 @@ checks gate 1.7's beam-catch screening (`guard_screen`, LAS-13; 1.8 changed the 
   box, deck, window and scan-field geometry.
 - [`fast-track/parts.csv`](../../fast-track/parts.csv) and [`control/README.md`](../../fast-track/control/README.md):
   FT-1's safety parts and interlock chain.
+- PR 419's [`fast-track/day0/safety_kit.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/ft-safety-kit-20261212/desktop-lpbf/fast-track/day0/safety_kit.py)
+  and [`safety-kit-numbers.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/ft-safety-kit-20261212/desktop-lpbf/fast-track/day0/safety-kit-numbers.md)
+  (issue 412, branch `claude/ft-safety-kit-20261212` at `4637f2bb`, read 2026-12-12): the EN 12254 beam-size factor
+  that gate 1.13 uses for panels and windows (§D), and the EN 207 damage ratings of FT-1's LG1 eyewear (§B), which the
+  gate doesn't check (README, Limits). Gate 1.13's `rating_irradiance_w_cm2` reproduces §D's 1 mm equivalents.
+
+## The beam-size factor (gate 1.13)
+
+- Gappenach et al. 2015, [doi:10.1515/aot-2015-0043](https://doi.org/10.1515/aot-2015-0043) (Advanced Optical
+  Technologies): F(d) = d^1.2233 for the beam-diameter dependence of laser-protection filters, d the 1/e diameter in
+  mm, 1–15 mm. Read through PR 419, which cites it; the paper itself wasn't read. It was fitted on eyewear plastics,
+  so applying it to panels and windows is an estimate (PR 419's and this gate's).
+- EN 12254 and EN 207: paywalled. That EN 12254 tests a screen with a 1 mm beam, and that its power density is the
+  power over the 1/e area, come from PR 419 and the makers' pages (LSI states its 4,000 W/cm² for a 1 mm beam).
