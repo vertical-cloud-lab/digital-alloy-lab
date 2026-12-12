@@ -14,7 +14,11 @@ What it answers:
      over the 1/e beam area; Thorlabs' "Specs Tutorial", Table 3.2), against LG1's D LB6, for the collimated beam
      (scan head off) and for the beam diverging past the f-theta's focus;
   C. the irradiance a barrier would see at a distance, for the three barrier options (strip-door curtain, portable
-     barrier at the bench, film on the strips): direct beam past the focus, the collimated beam, and diffuse light.
+     barrier at the bench, film on the strips): direct beam past the focus, the collimated beam, and diffuse light;
+  D. those beams against the barriers' ratings. EN 12254 tests a screen for 100 s with a 1 mm (1/e) beam; for wider
+     beams the irradiance is multiplied by F(d) = d^1.2233 (d the 1/e diameter in mm, 1-15 mm), the beam-size factor
+     used to choose EN 207/12254 filters (Gappenach et al. 2015, doi:10.1515/aot-2015-0043). That factor was fitted on
+     eyewear plastics, so applying it to fabrics and panels is our estimate.
 """
 from __future__ import annotations
 
@@ -130,6 +134,53 @@ def rows_c():
     return out
 
 
+# D. the barriers' ratings, as the 1 mm (1/e) EN 12254 irradiance they hold for 100 s (W/cm²): barriers.csv reads,
+# 2026-12-12. Phillips tested at 3 mm (1/e), so its 1 mm equivalent is 30 kW/cm² x F(3 mm).
+RATINGS = (("D AB6 panels, curtain", "Laservision BFS and Newport PLSP panels, Thorlabs LPCP curtain (EN 12254 D AB6)",
+            2500.0),
+           ("LSI curtain", "Laser Safety Industries 2,250 W/cm² curtain", 2250.0),
+           ("Phillips Rigid", "Phillips LaserEdge Rigid (30 kW/cm² at 3 mm for 100 s)", 30000.0 * 3.0 ** 1.2233))
+# distances from the focus (the plate's centre, x = y = 0) to the barriers drawn in cad/ft_safety.py: the service
+# ring's back, right, front and left panels, and the strip doors (option a)
+RING_M = (("service ring, back panel", 0.86), ("service ring, right and front panels", 1.63),
+          ("service ring, left panel", 2.14), ("strip doors (option a)", 2.63))
+
+
+def f_beam(d63_mm: float) -> float:
+    """EN 207/12254 beam-size factor for plastics, F(d) = d^1.2233, d the 1/e diameter in mm, held to 1-15 mm."""
+    return min(max(d63_mm, 1.0), 15.0) ** 1.2233
+
+
+def e_equiv(p_w: float, d13_m: float):
+    """(1/e diameter in mm, irradiance over the 1/e area in W/cm², times F(d): the 1 mm-equivalent in W/cm²)."""
+    d63 = d13_m / math.sqrt(2) * 1e3
+    e = e63(p_w, d13_m) / 1e4
+    return d63, e, e * f_beam(d63)
+
+
+def z_where_holds(p_w: float, rating: float) -> float:
+    """Distance past the focus (m) from which the f-theta beam's 1 mm equivalent is within rating (bisection)."""
+    lo, hi = 0.05, 20.0
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if e_equiv(p_w, d13_past_focus(mid))[2] > rating:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def rows_d():
+    out = []
+    for p in (P_NEW, 0.1 * P_NEW):
+        for name, z in RING_M:
+            d63, e, eq = e_equiv(p, d13_past_focus(z))
+            out.append((f"{p:.0f} W, f-theta beam at the {name} ({z:.2f} m)", d63, e, eq))
+        d63, e, eq = e_equiv(p, D_COL)
+        out.append((f"{p:.0f} W, collimated beam (scan head off), any distance", d63, e, eq))
+    return out
+
+
 def diffuse(rho: float, p_w: float, d_m: float) -> float:
     """Lambertian irradiance (W/cm²) at d metres, normal viewing: rho P / (pi d²)."""
     return rho * p_w / (PI * (d_m * 100) ** 2)
@@ -186,7 +237,27 @@ def main():
           "this at our beam size, not only at a 1 mm test spot.",
           "- **(c) Film on the clear strips:** sees only diffuse light in normal work (below the MPE beyond about 1 m). "
           "Clear PVC passes 1070 nm light, so a film that blocks it absorbs the whole beam, at the irradiances in (a), "
-          "and none of the films read has a damage rating. So (c) is not a Class 4 barrier.", ""]
+          "and none of the films read has a damage rating. So (c) is not a Class 4 barrier.", "",
+          "## D. Those beams against the barriers' ratings", "",
+          "EN 12254 holds a screen to its rating for 100 s with a 1 mm (1/e) beam. A wider beam is harder on a screen than "
+          "its irradiance says, so the irradiance over the 1/e area is multiplied by F(d) = d^1.2233 (d in mm, 1–15 mm; "
+          "Gappenach et al. 2015, [doi:10.1515/aot-2015-0043](https://doi.org/10.1515/aot-2015-0043)), then compared "
+          "with the rating. F(d) was fitted on eyewear plastics; using it for fabrics and panels is our estimate, and "
+          "the makers' test reports at our beam sizes decide.", "",
+          "| Beam at the barrier | 1/e diameter | W/cm² over the 1/e area | × F(d): 1 mm equivalent | "
+          + " | ".join(n for n, _, _ in RATINGS) + " |",
+          "|---|---:|---:|---:|" + "---|" * len(RATINGS)]
+    for name, d63, e, eq in rows_d():
+        L.append(f"| {name} | {d63:.1f} mm | {e:,.0f} | {eq:,.0f} | "
+                 + " | ".join("holds" if eq <= r else "**exceeds**" for _, _, r in RATINGS) + " |")
+    z_ab6 = z_where_holds(P_NEW, RATINGS[0][2])
+    L += ["", "Ratings as 1 mm equivalents: " + "; ".join(f"{n}: {r:,.0f} W/cm²" for _, n, r in RATINGS) + ".", "",
+          "- **At 30 W (the laser's 10 % minimum, the alignment power) every barrier read holds every case.** At 300 W "
+          "only the rigid Phillips panels hold the collimated beam, and the D AB6 panels and curtains hold the f-theta "
+          f"beam only from {z_ab6:.1f} m past the focus.",
+          "- So the panels or curtain go with the same rule as the eyewear: **with the box open or the beam tube off, "
+          "guide laser or 30 W at most; full power only with the machine closed and interlocked** (Class 1), as for "
+          "the calorimetric power check (parts.csv L9) inside the closed box.", ""]
     (HERE / "safety-kit-numbers.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

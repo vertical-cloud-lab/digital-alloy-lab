@@ -55,3 +55,25 @@ Inputs: IPG YLR-300-AC (parts.csv L1v1), 300 W CW at 1070 nm, M² 1.1, 5 mm coll
 - **(b) Portable barrier at the bench, 0.5–1.5 m away:** 44–394 W/cm² average (88–789 peak). The barrier must be rated for this at our beam size, not only at a 1 mm test spot.
 - **(c) Film on the clear strips:** sees only diffuse light in normal work (below the MPE beyond about 1 m). Clear PVC passes 1070 nm light, so a film that blocks it absorbs the whole beam, at the irradiances in (a), and none of the films read has a damage rating. So (c) is not a Class 4 barrier.
 
+## D. Those beams against the barriers' ratings
+
+EN 12254 holds a screen to its rating for 100 s with a 1 mm (1/e) beam. A wider beam is harder on a screen than its irradiance says, so the irradiance over the 1/e area is multiplied by F(d) = d^1.2233 (d in mm, 1–15 mm; Gappenach et al. 2015, [doi:10.1515/aot-2015-0043](https://doi.org/10.1515/aot-2015-0043)), then compared with the rating. F(d) was fitted on eyewear plastics; using it for fabrics and panels is our estimate, and the makers' test reports at our beam sizes decide.
+
+| Beam at the barrier | 1/e diameter | W/cm² over the 1/e area | × F(d): 1 mm equivalent | D AB6 panels, curtain | LSI curtain | Phillips Rigid |
+|---|---:|---:|---:|---|---|---|
+| 300 W, f-theta beam at the service ring, back panel (0.86 m) | 12.0 mm | 267 | 5,555 | **exceeds** | **exceeds** | holds |
+| 300 W, f-theta beam at the service ring, right and front panels (1.63 m) | 22.7 mm | 74 | 2,038 | holds | holds | holds |
+| 300 W, f-theta beam at the service ring, left panel (2.14 m) | 29.8 mm | 43 | 1,182 | holds | holds | holds |
+| 300 W, f-theta beam at the strip doors (option a) (2.63 m) | 36.6 mm | 29 | 783 | holds | holds | holds |
+| 300 W, collimated beam (scan head off), any distance | 3.5 mm | 3,056 | 14,323 | **exceeds** | **exceeds** | holds |
+| 30 W, f-theta beam at the service ring, back panel (0.86 m) | 12.0 mm | 27 | 555 | holds | holds | holds |
+| 30 W, f-theta beam at the service ring, right and front panels (1.63 m) | 22.7 mm | 7 | 204 | holds | holds | holds |
+| 30 W, f-theta beam at the service ring, left panel (2.14 m) | 29.8 mm | 4 | 118 | holds | holds | holds |
+| 30 W, f-theta beam at the strip doors (option a) (2.63 m) | 36.6 mm | 3 | 78 | holds | holds | holds |
+| 30 W, collimated beam (scan head off), any distance | 3.5 mm | 306 | 1,432 | holds | holds | holds |
+
+Ratings as 1 mm equivalents: Laservision BFS and Newport PLSP panels, Thorlabs LPCP curtain (EN 12254 D AB6): 2,500 W/cm²; Laser Safety Industries 2,250 W/cm² curtain: 2,250 W/cm²; Phillips LaserEdge Rigid (30 kW/cm² at 3 mm for 100 s): 115,023 W/cm².
+
+- **At 30 W (the laser's 10 % minimum, the alignment power) every barrier read holds every case.** At 300 W only the rigid Phillips panels hold the collimated beam, and the D AB6 panels and curtains hold the f-theta beam only from 1.5 m past the focus.
+- So the panels or curtain go with the same rule as the eyewear: **with the box open or the beam tube off, guide laser or 30 W at most; full power only with the machine closed and interlocked** (Class 1), as for the calorimetric power check (parts.csv L9) inside the closed box.
+

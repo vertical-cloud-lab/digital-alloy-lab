@@ -37,7 +37,17 @@ network (PR 266's `drafts/pr294-changes.md` §1). Nobody has been contacted.
 - the alignment rules;
 - the eyewear;
 - the training;
-- whether the room needs to be a controlled area.
+- whether the room needs to be a controlled area;
+- **the safety equipment (#412, [`safety-equipment.md`](safety-equipment.md) §5):**
+  - **The barrier for service.** Which one they will accept:
+    - (b), a ring of rated panels around the bench, our proposal;
+    - (a), a rated curtain at the strip doors, with the whole powder enclosure as the controlled area;
+    - (c), film on the strips, which stops diffuse light only.
+
+    Do they accept the rule of 30 W at most with the box open, or want rigid panels that hold full power?
+  - **The eyewear.** LG1, OD 7+ and EN 207 D LB6 at 1070 nm, under the same 30 W rule.
+  - **The lit door sign.** It is wired to the safety relay and checked by the supervisor. Is it enough at doors that
+    can't be locked? What wording do they want on the DANGER and NOTICE signs?
 
 ### 1.1 The laser and the beam path
 
@@ -60,9 +70,20 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 - **Software:** it can only request emission.
 - **Checked:** a contact-level model of the chain never emits with a contact open, over 1,048,576 transitions.
 - **Emission lamp:** on the frame.
-- **Service and alignment are Class 4:** guard open, guide laser first, then the lowest stable power with a beam block, in a controlled area with eyewear. The eyewear OD at 1070 nm is ≥ 5.3 for the direct beam and ≥ 4.3 for 40 W alignment (`lso-numbers.md`). The LSO sets the actual rating and the eyewear.
+- **Service and alignment are Class 4.**
+  - **Procedure:** guard open, guide laser first, then the lowest stable power with a beam block.
+  - **Controlled area:** with eyewear, inside a ring of barrier panels set up round the bench (#412).
+  - **Eyewear OD at 1070 nm:**
+    - with the 300 W YLR-300-AC: ≥ 5.2 for the direct beam and ≥ 4.2 at 30 W ([`safety-kit-numbers.md`](safety-kit-numbers.md));
+    - with the 400 W L1: 5.3 and 4.3 at 40 W (`lso-numbers.md`).
+  - **Eyewear damage rating:** LG1's D LB6 holds the collimated beam only up to 98 W. So the beam path is opened only
+    at the laser's 10 % minimum or below.
+  - **Who decides:** the LSO sets the actual rating and the eyewear.
+- **Lit door sign (#412):** a Thorlabs LSS10 lightbox outside the strip doors, switched by relay K5 on the safety
+  relay's X1 output. It is lit exactly while emission is possible. Its contact is a Pi input, and the supervisor won't
+  arm, or stops a build, with the sign dark (`../control/README.md` §2.1).
 
-## 2. EHS and the Fire Marshal's office: aluminium powder and argon
+## 2. EHS and the Fire Marshal's office: aluminum powder and argon
 
 EHS has already approved the lab's aluminum work (Sterling, 2026-12-09). So this request asks EHS to confirm that the
 approval covers FT-1's powder steps and the dust hazard analysis below, rather than for a first review.
@@ -95,7 +116,19 @@ approval covers FT-1's powder steps and the dust hazard analysis below, rather t
 - for the powder storage limits;
 - for the respirator program and fit testing;
 - where the O₂ monitor and the cylinders go, and whether a 180 L liquid argon cylinder may stand in the lab (it boils
-  off about 1.8 std m³ a day).
+  off about 1.8 std m³ a day);
+- **the safety equipment (#412, [`safety-equipment.md`](safety-equipment.md) §4 and §5):**
+  - **PPE:** required or voluntary respirator use for the powder; whether a flame-resistant coat and personnel
+    grounding are required.
+  - **Storage:** which cabinet they want for aluminum powder. The one found is rated for flammable liquids.
+  - **The room's air-powered vacuum:** is it listed for Group E dust?
+  - **The O₂ sensor's height for argon:** Macurco says about 5 ft, while a vendor chart says 12–18 in. Also who
+    bump-tests it.
+  - **Cylinders:** whether "double fastened" means two straps per cylinder.
+  - **Eyewash:** whether one is required, and whether a plumbed one is within 10 s.
+  - **First aid kit:** whether one is wanted. BYU's lab safety program and its workers' comp manual disagree.
+  - **Lockout:** whether unplugging and locking the plug is enough.
+  - **Hot work:** whether laser melting in a closed machine needs a hot-work permit.
 
 ## 3. Physical Facilities: the laser's circuit
 
