@@ -20,7 +20,7 @@ What it adds to ``mcmc_batch.py``:
   one-draw SAAS model so the rest of the code is unchanged), and, for EIFN only,
   ``per_sample`` and ``moment`` (options (b) and (c) in the acquisition, on the same
   NUTS fits as ``saas``);
-- controls for EIFN MC pending points: ``--tau-max`` (the qLogEI temperature) and
+- controls for EIFN: ``--tau-max`` (the qLogEI temperature of MC pending points) and
   ``--local-starts`` (starting points near the best observed and pending points).
 
 Run from the repo root::
@@ -181,13 +181,21 @@ def install_tau_max(tau_max: float) -> None:
     mb.NetworkQLogEI = functools.partial(mb.NetworkQLogEI, tau_max=tau_max)
 
 
-def install_local_starts() -> None:
-    """EIFN MC pending points with local starts, ``grad_check.py``'s ``pending_local`` in the
-    BO loop. The first point of each batch is found as before. Each later greedy step adds to
-    its 128 Sobol raw samples 16 Gaussian perturbations (sd 0.05) of each of the 4 best
-    observed points and of each point picked so far, and starts L-BFGS-B from the best
-    ``--restarts`` raw samples. The acquisition, its MC samples and the restarts are unchanged.
+def install_local_starts(first: bool = False) -> None:
+    """EIFN batches with local starts: ``grad_check.py``'s ``pending_local`` in the BO loop.
+
+    The first point of each batch is found as before, by BoTorch's ``optimize_acqf``. Each
+    later greedy step adds to its 128 Sobol raw samples 16 Gaussian perturbations (sd 0.05)
+    of each of the 4 best observed points and of each point picked so far, and starts
+    L-BFGS-B from the best ``--restarts`` raw samples. MC pending points and fantasy models
+    get the same raw samples at a step that has the same points picked so far. The
+    acquisitions, their MC samples and the restarts are unchanged. With ``first``
+    (``--local-first``; used for the q = 1 reference, which has no later step), the first
+    point is searched the same way, around the 4 best observed points.
     """
+    from botorch.generation.gen import gen_candidates_scipy
+    from botorch.utils.sampling import draw_sobol_samples
+
     from benchmarks.partial_kgfn.orc.grad_check import pending_local
 
     seen: dict = {}
@@ -197,13 +205,46 @@ def install_local_starts() -> None:
         seen["X"], seen["Y"] = X, Y
         return orig_data(prob, X, Y)
 
+    def local_opt(acq, prob, centers, args, s, i, g):
+        """One greedy step of ``pending_local``: the same raw samples for the same centers."""
+        d = prob.bounds.shape[-1]
+        sob = draw_sobol_samples(bounds=prob.bounds, n=args.raw, q=1, seed=s + 100 + i).squeeze(-2)
+        loc = centers.repeat_interleave(16, 0) + 0.05 * torch.randn(centers.shape[0] * 16, d, generator=g,
+                                                                     dtype=centers.dtype)
+        raw = torch.cat([sob, loc.clamp(prob.bounds[0], prob.bounds[1])]).unsqueeze(-2)
+        with torch.no_grad():
+            v = acq(raw)
+        starts = raw[v.topk(args.restarts).indices]
+        Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+                                       options={"maxiter": args.maxiter})
+        return Xc[val.argmax()].reshape(1, -1).detach()
+
     def eifn_batch(models, prob, best_f, method, args, seed, diag):
-        if method != "pending" or args.q == 1:
+        if args.q == 1 and not first:
             return orig_batch(models, prob, best_f, method, args, seed, diag)
-        net = mb.FullyBayesianNetwork(models, prob.dag, prob.active_input_indices, mode="aligned")
-        x1 = mb._opt(mb.NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=seed), prob, 1, args, seed)
         X, Y = seen["X"], seen["Y"]
-        return pending_local(net, prob, best_f, x1, X[Y[:, -1].topk(4).indices], args.q, args, seed)
+        X_best = X[Y[:, -1].topk(4).indices]
+        dag, aii = prob.dag, prob.active_input_indices
+        net = mb.FullyBayesianNetwork(models, dag, aii, mode="aligned")
+        acq1 = mb.NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=seed)
+        g = torch.Generator().manual_seed(seed + 5)
+        x1 = local_opt(acq1, prob, X_best, args, seed, 0, g) if first else mb._opt(acq1, prob, 1, args, seed)
+        if args.q == 1:
+            return x1
+        if method == "pending" and not first:
+            return pending_local(net, prob, best_f, x1, X_best, args.q, args, seed)
+        picked = [x1]
+        for i in range(1, args.q):
+            Xp = torch.cat(picked)
+            if method == "pending":
+                acq = mb.NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=seed)
+                acq.set_X_pending(Xp)
+            else:  # eifn_batch's fantasy step
+                fm, smp = mb.fantasize_network(models, dag, aii, Xp, num_fantasies=args.fantasies, seed=seed + 7 * i)
+                inc = torch.maximum(torch.tensor(best_f), smp[..., -1].max(dim=-1).values)
+                acq = mb.FantasyNetworkLogEI(fm, dag, aii, best_f=inc, n_mc=args.n_mc, seed=seed)
+            picked.append(local_opt(acq, prob, torch.cat([X_best, Xp]), args, seed, i, g))
+        return torch.cat(picked)
 
     mb.NodeData, mb.eifn_batch = node_data, eifn_batch
 
@@ -230,8 +271,8 @@ def stage_run(args: argparse.Namespace) -> None:
         install_tau_max(args.tau_max)
     if args.local_starts:
         if args.family != "eifn":
-            raise SystemExit("--local-starts is for EIFN MC pending points")
-        install_local_starts()
+            raise SystemExit("--local-starts is for EIFN")
+        install_local_starts(first=args.local_first)
     cap = install_time_cap(args.max_seconds)
     prob = mb.problem()
     opt = mb.optimum(prob)
@@ -307,7 +348,9 @@ def main() -> None:
     r.add_argument("--tau-max", type=float, default=None,
                    help="temperature of the smoothed max over q in NetworkQLogEI (default: its 1e-2)")
     r.add_argument("--local-starts", action="store_true",
-                   help="EIFN MC pending points: raw samples near the best observed and pending points")
+                   help="EIFN: raw samples near the best observed and pending points for each later greedy step")
+    r.add_argument("--local-first", action="store_true",
+                   help="with --local-starts: the first point of each batch too (the q = 1 reference)")
     r.add_argument("--tag", default="", help="suffix for the result file name, for control runs")
     r.add_argument("--force", action="store_true")
     i = sub.add_parser("init", parents=[common])

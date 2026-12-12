@@ -28,7 +28,7 @@ for part in step3_hd8 scaling wilson wilson_logmax batch_check grad_check grad_c
     [ -d "$TMP/x/out/$part" ] && rsync -a "$TMP/x/out/$part/" "$DEST/$part/"
 done
 mkdir -p "$DEST/smoke" "$DEST/slurm" "$DEST/env"
-for part in smoke smoke2 wilson_smoke; do
+for part in smoke smoke2 wilson_smoke smoke_local; do
     [ -d "$TMP/x/out/$part" ] && rsync -a --exclude='init/seed0.json' "$TMP/x/out/$part/" "$DEST/smoke/$part/"
 done
 rsync -a "$TMP/x/out/slurm/" "$DEST/slurm/"
@@ -55,13 +55,13 @@ hosted_init = Path("benchmarks/partial_kgfn/results/mcmc_batch/init")
 
 def repo_path(p: str) -> Path:
     """Where fetch.sh put the ORC file ``p`` (relative to the run folder) in the repo."""
-    m = re.fullmatch(r"out/(step3|smoke|smoke2)/init/seed(\d+)\.json", p)
+    m = re.fullmatch(r"out/(step3|smoke|smoke2|smoke_local)/init/seed(\d+)\.json", p)
     if m and (m.group(1) == "step3" and int(m.group(2)) < 12 or m.group(1) != "step3"):
         return hosted_init / f"seed{m.group(2)}.json"  # the hosted run's fits, copied to ORC
     for part in ("step3_hd8", "step3", "scaling", "wilson_logmax", "wilson", "batch_check", "grad_check2", "grad_check"):
         if p.startswith(f"out/{part}/"):
             return dest / part / p[len(f"out/{part}/"):]
-    for part in ("smoke2", "smoke", "wilson_smoke"):
+    for part in ("smoke2", "smoke", "wilson_smoke", "smoke_local"):
         if p.startswith(f"out/{part}/"):
             return dest / "smoke" / part / p[len(f"out/{part}/"):]
     if p.startswith("out/slurm/"):
