@@ -300,5 +300,76 @@
     "pitch": 6.5026
    }
   }
+ },
+ "top": {
+  "xref": 1675,
+  "mask": "gray < 235, holes filled; Dell's callout line left out of both",
+  "outline_px": {
+   "left": 517,
+   "right": 1283,
+   "rear": 66,
+   "front": 1527
+  },
+  "scale_px_per_mm": 4.974,
+  "depth_mm": 293.73,
+  "depth_table_mm": 293.0,
+  "silhouette_iou": 0.9943,
+  "proud_behind_rear": {
+   "dell": [
+    {
+     "x_mm": [
+      4.2,
+      14.3
+     ],
+     "proud_max_mm": 7.24
+    },
+    {
+     "x_mm": [
+      26.7,
+      35.0
+     ],
+     "proud_max_mm": 5.43
+    }
+   ],
+   "model": [
+    {
+     "x_mm": [
+      3.4,
+      14.1
+     ],
+     "proud_max_mm": 7.04
+    },
+    {
+     "x_mm": [
+      26.9,
+      34.8
+     ],
+     "proud_max_mm": 5.23
+    }
+   ],
+   "residual_mm": {
+    "n": 95,
+    "median": 0.402,
+    "rms": 2.29,
+    "p95": 4.383,
+    "max": 6.836
+   }
+  },
+  "bezel_seam": {
+   "columns": 341,
+   "depth_mm": 14.37,
+   "spread_px": 0.5,
+   "model_bezel_t": 14.0
+  },
+  "seams_front_to_back": {
+   "lines": [
+    {
+     "x_mm": 34.28,
+     "width_px": 11,
+     "share_of_rows": 1.0
+    }
+   ],
+   "note": "dark lines from the bezel to the rear, x from the left side; not drawn in the model"
+  }
  }
 }

@@ -1,7 +1,7 @@
-"""Dell Pro Tower QCT1250: the model rendered against Dell's front and back views (#363, PR 364, child 6).
+"""Dell Pro Tower QCT1250: the model rendered against Dell's front, back and top views (#363, PR 364, child 6).
 
     xvfb-run -a python -m vendor.electronics.fit.dell_views     # from desktop-lpbf/cad -> fit/out/dell_views.json
-                                                                # overlays in /tmp/dell_views_<view>.png
+                                                                # overlays in /tmp/dell_views_<view>.png (and _top)
 
 Dell's Figures 1 and 2 (sources.py "dell_manual", xrefs 1254 and 1380) are orthographic renders in which the case
 fills 712 x 1498 px (front) and 711 x 1497 px (back): 4.617 px/mm across and 4.616 up. The tower is built as Dell
@@ -16,6 +16,17 @@ model color, the inside black. Inside the case's outline, per view:
     the pad (z 60), against the render's.
 The view's scale was set from the case's outline, so the outline's IoU is near 1 by construction; the masks' IoU and
 the matched features are the test. Dell's renders are not committed: sources.py fetches the manual and checks it.
+
+The top view (Figure 4, xref 1675; added in #364's second resume, `top_view`) has its own scale, set from the case's
+width (766 px: 4.974 px/mm), which puts the depth at 293.73 (Table 2: 293.0). The model is rendered from above with its
+left side and rear face on Dell's, and compared:
+  - the silhouette (gray < 235, holes filled; Dell's callout line left out of both): IoU 0.994;
+  - what stands proud behind the rear, column by column: Dell's thumbscrews 7.24 at x 4.2-14.3 and the cover latch's
+    tab 5.43 at x 26.7-35.0; the model's 7.04 at 3.4-14.1 (a cylinder seen from above; Dell's heads are rounded) and
+    5.23 at 26.9-34.8;
+  - the bezel's seam, a dark line across the top: 14.37 behind the front (341 columns, 0.5 px spread), against the
+    model's BEZEL_T of 14.0 (est.; left as it is, since the model was frozen for the checks and the video);
+  - a dark line from the bezel to the rear 34.3 from the left side (the cover's edge), not drawn in the model.
 """
 from __future__ import annotations
 
@@ -37,6 +48,9 @@ VIEWS = {
 }
 MIN_PX, MATCH_MM, AREA = 8, 3.0, (0.5, 2.0)
 GROOVE_Z = 60.0
+# Figure 4, the top view (xref 1675, #364 second resume): the case dark on white, the rear up, the left side (seen from
+# the front) on the left; its own scale, set from the case's width
+TOP_XREF, TOP_THR, SEAM_THR = 1675, 235, 45
 
 
 def dell_image(xref):
@@ -209,6 +223,104 @@ def bbox_mm(mask):
     return (xs.min() / S, (xs.max() + 1) / S, ys.min() / S, (ys.max() + 1) / S) if len(xs) else None
 
 
+def render_top(it, size, s, left_px, rear_px):
+    """Silhouette (rows down from the image's top) of the Item seen from above at s px/mm: the left side (x = 0) on
+    column boundary left_px, the rear face (y = D) on row boundary rear_px."""
+    import pyvista as pv                                                 # noqa: PLC0415
+    from .. import dell_tower as DT                                      # noqa: PLC0415
+    w, h = size
+    pl = pv.Plotter(off_screen=True, window_size=(w, h))
+    pl.set_background((1.0, 1.0, 1.0))
+    pl.disable_anti_aliasing()
+    for name, sh, col in it.bodies:
+        vs, ts = sh.tessellate(0.02, 0.1)
+        pts = np.array([(v.x, v.y, v.z) for v in vs], float)
+        mesh = pv.PolyData(pts, np.hstack([np.full((len(ts), 1), 3), np.array(ts)]).ravel())
+        pl.add_mesh(mesh, color=(0.2, 0.2, 0.2), lighting=False)
+    xc, yc = (w / 2 - left_px) / s, DT.D - (h / 2 - rear_px) / s
+    pl.camera_position = [(xc, yc, DT.H + 2000.0), (xc, yc, DT.H / 2), (0, 1, 0)]
+    pl.enable_parallel_projection()
+    pl.camera.parallel_scale = h / (2 * s)
+    pl.renderer.ResetCameraClippingRange()
+    img = pl.screenshot(return_img=True)
+    pl.close()
+    return img[..., :3].astype(float).mean(axis=2) < 128
+
+
+def top_view(it):
+    """Figure 4: the case's outline and depth at the width's scale, the silhouette's IoU, what stands proud behind the
+    rear (the thumbscrews, the padlock ring, the cover latch's tab) column by column, and the bezel's seam."""
+    from scipy import ndimage                                            # noqa: PLC0415
+    from .. import dell_tower as DT                                      # noqa: PLC0415
+    img = dell_image(TOP_XREF)
+    ph = img.astype(float) @ np.array([0.299, 0.587, 0.114])
+    ign = annotations(img)
+    sil = (ph < TOP_THR) & ~ign
+    runs = [longest_run(sil[r]) for r in range(sil.shape[0])]
+    wide = max((b - a) for (a, b) in (x for x in runs if x))
+    body = [r for r, x in enumerate(runs) if x and x[1] - x[0] >= 0.95 * wide]
+    rear, front = body[0], body[-1] + 1                                  # row boundaries
+    L = int(np.median([runs[r][0] for r in body]))
+    R = int(np.median([runs[r][1] for r in body]))                       # column boundary (exclusive)
+    s = (R - L) / DT.W
+    res = dict(xref=TOP_XREF, mask=f"gray < {TOP_THR}, holes filled; Dell's callout line left out of both",
+               outline_px=dict(left=L, right=R, rear=rear, front=front), scale_px_per_mm=round(s, 4),
+               depth_mm=round((front - rear) / s, 2), depth_table_mm=DT.D)
+    c0, c1, r1 = L - 12, R + 12, front + 12
+    ph_c = ndimage.binary_fill_holes(sil[:r1, c0:c1])
+    md = ndimage.binary_fill_holes(render_top(it, (c1 - c0, r1), s, L - c0, rear)) & ~ign[:r1, c0:c1]
+    res["silhouette_iou"] = iou(ph_c, md)
+    prof = []                                                            # proud behind the rear, per column
+    for c in range(0, int(60 * s)):
+        cc = L - c0 + c
+        a, b = np.nonzero(ph_c[:rear, cc])[0], np.nonzero(md[:rear, cc])[0]
+        prof.append((c / s, (rear - a.min()) / s if len(a) else 0.0, (rear - b.min()) / s if len(b) else 0.0))
+    prof = np.array(prof)
+
+    def spans(k):
+        on, out, x0 = prof[:, k] > 1.0, [], None
+        for i, v in enumerate(on):
+            if v and x0 is None:
+                x0 = i
+            if (not v or i == len(on) - 1) and x0 is not None:
+                i1 = i if not v else i + 1
+                out.append(dict(x_mm=[round(prof[x0, 0], 1), round(prof[i1 - 1, 0] + 1 / s, 1)],
+                                proud_max_mm=round(float(prof[x0:i1, k].max()), 2)))
+                x0 = None
+        return out
+    res["proud_behind_rear"] = dict(dell=spans(1), model=spans(2),
+                                    residual_mm=stats(np.abs(prof[:, 2] - prof[:, 1])[(prof[:, 1] > 1) | (prof[:, 2] > 1)]))
+    band = ph[int(front - 25 * s):int(front - 6 * s), int(L + 20 * s):int(R - 10 * s)]     # clear of the side strip
+    seam = [np.nonzero(band[:, k] < SEAM_THR)[0] for k in range(band.shape[1])]
+    seam = [v.mean() for v in seam if 0 < len(v) <= 8]
+    if seam:
+        row = int(front - 25 * s) + float(np.median(seam)) + 0.5
+        res["bezel_seam"] = dict(columns=len(seam), depth_mm=round((front - row) / s, 2),
+                                 spread_px=round(float(np.percentile(seam, 90) - np.percentile(seam, 10)), 1),
+                                 model_bezel_t=DT.BEZEL_T)
+    x4 = int(4 * s)                                                      # clear of the side's dark rounded edge
+    mid = ph[int(rear + 60 * s):int(front - 60 * s), L + x4:int(L + 60 * s)]   # a seam running front to back
+    cols = (mid < SEAM_THR).mean(axis=0)
+    lines, k = [], 0
+    while k < len(cols):
+        if cols[k] > 0.5:
+            j = k
+            while j < len(cols) and cols[j] > 0.5:
+                j += 1
+            lines.append(dict(x_mm=round((x4 + (k + j - 1) / 2 + 0.5) / s, 2), width_px=j - k,
+                              share_of_rows=round(float(cols[k:j].max()), 2)))
+            k = j
+        else:
+            k += 1
+    res["seams_front_to_back"] = dict(lines=lines, note="dark lines from the bezel to the rear, x from the left side; "
+                                      "not drawn in the model")
+    ov = np.zeros(ph_c.shape + (3,), np.uint8)
+    ov[..., 0] = np.where(ph_c, 255, 0)
+    ov[..., 1] = np.where(md, 255, 0)
+    ov[..., 2] = (ph[:r1, c0:c1] / 2).astype(np.uint8)
+    return res, ov
+
+
 def main():
     from PIL import Image                                                # noqa: PLC0415
     from .. import dell_tower as DT                                      # noqa: PLC0415
@@ -284,6 +396,8 @@ def main():
         ov[..., 1] = np.where(ov_m, 255, 0)
         ov[..., 2] = (ph / 2).astype(np.uint8)
         Image.fromarray(ov).save(f"/tmp/dell_views_{view}.png")
+    res["top"], ov = top_view(it)
+    Image.fromarray(ov).save("/tmp/dell_views_top.png")
     OUT.write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1)[:6000])
 
