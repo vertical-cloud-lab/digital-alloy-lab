@@ -98,7 +98,8 @@ def main():
             md.append(f"| {s['id']} | {s['kind']} | {esc(s['title'])[:110]} | {', '.join(s.get('prereq', [])[:4])} | "
                       f"{esc(sup)} | {esc(s.get('tool', ''))} | {esc(fs)} | {esc(s.get('what', ''))}: {esc(s.get('why', ''))}. {src} |")
         md.append("")
-    (HERE / "PROCEDURE.md").write_text("\n".join(md) + "\n")
+    from anim4_text import us_spelling                 # the model's labels in US spelling, as on screen
+    (HERE / "PROCEDURE.md").write_text(us_spelling("\n".join(md) + "\n"))
     print("PROCEDURE.md:", len(md), "lines")
 
 

@@ -1,0 +1,123 @@
+{
+ "chapters": {
+  "1": {
+   "title": "S1: the boxes arrive and are unpacked",
+   "stages": [
+    "S1"
+   ],
+   "steps_on_screen": 14,
+   "before_prerequisite": [],
+   "order_differs": []
+  },
+  "2": {
+   "title": "S1: the frame, from bare extrusion",
+   "stages": [
+    "S1"
+   ],
+   "steps_on_screen": 168,
+   "before_prerequisite": [],
+   "order_differs": []
+  },
+  "3": {
+   "title": "S1: the laser, the cabinet and the optics",
+   "stages": [
+    "S1"
+   ],
+   "steps_on_screen": 153,
+   "before_prerequisite": [],
+   "order_differs": []
+  },
+  "4": {
+   "title": "S2: the box closed around the beam",
+   "stages": [
+    "S2"
+   ],
+   "steps_on_screen": 102,
+   "before_prerequisite": [],
+   "order_differs": [
+    {
+     "after": "S2-007",
+     "before": "S2-001"
+    }
+   ]
+  },
+  "5": {
+   "title": "FT-0: the cassette, the gas and the first tracks",
+   "stages": [
+    "FT-0"
+   ],
+   "steps_on_screen": 285,
+   "before_prerequisite": [],
+   "order_differs": [
+    {
+     "after": "FT-0-020",
+     "before": "FT-0-001"
+    }
+   ]
+  },
+  "6": {
+   "title": "FT-1: the piston, the recoater and the first coupons",
+   "stages": [
+    "FT-1"
+   ],
+   "steps_on_screen": 136,
+   "before_prerequisite": [],
+   "order_differs": [
+    {
+     "after": "FT-1-027",
+     "before": "FT-1-001"
+    }
+   ]
+  },
+  "7": {
+   "title": "FT-1T3: the three-bar plate",
+   "stages": [
+    "FT-1T3"
+   ],
+   "steps_on_screen": 101,
+   "before_prerequisite": [],
+   "order_differs": []
+  },
+  "8": {
+   "title": "FT-1V: the same cassette in a vacuum cube",
+   "stages": [
+    "FT-1V"
+   ],
+   "steps_on_screen": 424,
+   "before_prerequisite": [],
+   "order_differs": [
+    {
+     "after": "FT-1V-115",
+     "before": "FT-1V-001"
+    }
+   ]
+  }
+ },
+ "missing": [],
+ "per_stage": {
+  "S1": [
+   335,
+   335
+  ],
+  "S2": [
+   102,
+   102
+  ],
+  "FT-0": [
+   285,
+   285
+  ],
+  "FT-1": [
+   136,
+   136
+  ],
+  "FT-1T3": [
+   101,
+   101
+  ],
+  "FT-1V": [
+   424,
+   424
+  ]
+ }
+}

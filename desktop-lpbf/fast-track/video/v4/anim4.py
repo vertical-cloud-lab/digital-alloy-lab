@@ -90,13 +90,7 @@ SHOT_MIN = 6.0
 SHOT_MAX = 26.0
 
 
-def us_spelling(s):
-    for a, b in (("Anodised", "Anodized"), ("anodised", "anodized"), ("Fibreglass", "Fiberglass"),
-                 ("fibreglass", "fiberglass"), ("colour", "color"), ("aluminium", "aluminum"), ("centre", "center"),
-                 ("Centre", "Center"), ("litre", "liter"), ("metre", "meter"), ("grey", "gray"), ("Grey", "Gray"),
-                 ("catalogue", "catalog")):
-        s = s.replace(a, b)
-    return re.sub(r"\bround the\b", "around the", s)
+from anim4_text import us_spelling  # noqa: E402  (shared with procedure_md.py and qa_order.py)
 
 
 # ------------------------------------------------------------------------------------------------ poses and tracks
@@ -1764,6 +1758,14 @@ def date_at(B, ev, t):
     a = stage_start(st)
     b = _date(MILESTONE.get(st, STAGE_ROWS[st]["start"]))
     if B.ch.get("part") == "arrive":
+        # an unpack with no box drawn still has its own arrival day; anything else carries the last box's day
+        m = re.search(r"arrived (\d{4}-\d{2}-\d{2})", str(((ev or {}).get("step") or {}).get("why") or ""))
+        if m:
+            return _date(m.group(1))
+        dated = [e for e in B.events if e.get("date")]
+        if dated:
+            prev = [e for e in dated if e["t0"] <= t]
+            return _date((prev[-1] if prev else dated[0])["date"])
         return a
     f = min(max(t / max(B.T, 1.0), 0.0), 1.0)
     if B.ch.get("part") == "frame":
@@ -1805,7 +1807,7 @@ def panel(B, ev, t, k_ev):
     wk = (day - DAY0).days // 7 + 1
     d.text((x, y), f"{day_txt(day)}  ·  week {wk}", font=font(19, True), fill=(241, 196, 15))
     y += 28
-    d.text((x, y), f"Arrived so far: {nb} boxes, about {money(tot)}", font=font(17), fill=(200, 208, 216))
+    d.text((x, y), f"Arrived so far: {nb} box{'' if nb == 1 else 'es'}, about {money(tot)}", font=font(17), fill=(200, 208, 216))
     y += 24
     d.text((x, y), "(mid of each quote, rounded to $500)", font=font(14), fill=(140, 150, 160))
     y += 30
