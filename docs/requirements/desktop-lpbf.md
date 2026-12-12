@@ -200,6 +200,8 @@ in each section. [splits.md](splits.md) says where each machine's files are.
 - **Honest status:** label each metric simulated, hand calculation or estimate; show unsettled findings honestly; drop "estimate" where a simulation now covers it. ([PR 294, 2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7628427167); [PR 294, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7641711717))
 - **DEM fidelity:** calibrate the powder against published data first; real particle sizes where possible, coarse-graining checked by refinement; a physics engine for vibration; real-size GPU cases on ORC. ([issue 346, 2026-12-10](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/346); [PR 355, 2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/355#issuecomment-7610710491))
 - **Allowed helpers:** rubber-duck with Edison, go back to vendors, install tools, and follow CNT's vendor-CAD rules and skills (carry on if the logins are missing). ([PR 294, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7644314465))
+- **Cantilevered parts:** check every component mount in the electrical enclosures with FEA in CalculiX, and fix the ones that are badly cantilevered ("Are some of those electrical box components going to be badly cantilevered? Use FEA, CalculiX"). ([issue 408, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/408))
+- **Fixed to the table and room:** design how the machine is fixed to its table and the room, and show it is stable with CalculiX and hand checks ("How is it fixtured to the table? Is that stable?"). ([issue 409, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/409))
 
 ### Full machine: design work and checks
 
@@ -230,6 +232,7 @@ in each section. [splits.md](splits.md) says where each machine's files are.
 - **Every state:** swap parts into S1, S2, FT-0, FT-1 with its bed variants, and FT-1V; re-run interference, beam, gas, cable and assembly checks. ([issue 348, 2026-12-10](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/348); [PR 364, 2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/364#issuecomment-7610842953))
 - **Fit metrics:** every reconstructed dimension with its uncertainty, plus IoU and reprojection error per view. ([PR 364, 2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/364#issuecomment-7610842953))
 - **Measure on arrival:** what only a delivered part can settle goes in one "measure on arrival" list in the fast-track README, not in the fidelity levels. ([PR 364, 2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/364#issuecomment-7623186635))
+- **Nothing unexplained on screen:** every part a video shows is a high-fidelity model and is explained ("what's the big black box on top? Is that a high fidelity reconstruction / design?"; "What is that hanging cylinder? It's not explained"). ([issue 407, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/407); [issue 363, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/363#issuecomment-7648325602))
 
 ### Both machines: videos and visuals
 
@@ -246,6 +249,7 @@ in each section. [splits.md](splits.md) says where each machine's files are.
 - **Plots:** 1920 × 1080, titles 32 pt or more, labels 24 pt or more. ([PR 294, 2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7628427167))
 - **Logo:** "Just the Y for now", traced from BYU's brand-guide page. ([PR 266, 2026-11-25](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7148602067))
 - ~~**Logos:** "the BYU VCL logo (deboss probably) and the Y logo somewhere tasteful".~~ ([PR 266, 2026-11-20](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7051167176)) Superseded by "Just the Y for now" ([PR 266, 2026-11-25](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7148602067)).
+- **Assembly as if he were there:** the fast-track progression video shows "the full as if it were me there content": frames built piece by piece with their fasteners, shipping boxes transparent near the start, unpacking and putting things where they go, modules such as the cassettes built in order and in detail, and a close-up of the track lasing. A longer video is fine ("e.g., 10 minutes"). ([issue 363, 2026-12-12](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/363#issuecomment-7648325602))
 
 ### Samples and the M2 pilot
 

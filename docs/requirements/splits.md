@@ -85,11 +85,8 @@ which is stacked on it.
 **What it would take to bring both machines into the main line:**
 
 1. **Let the runs still pushing to PR 294 land first:**
-   - PR 378, the decision video, whose files exist only on its branch;
-   - PRs 395, 396, 397, 399 and 400, the Pareto runs;
-   - PR 398, the integration pass;
-   - the Pareto branches that have no PR yet (`claude/pareto-chamber-`, `-commercial-`, `-controls-`,
-     `-outsourced-parts-20261212`);
+   - the nine Pareto runs, PRs 395, 396, 397, 399, 400, 403, 404, 405 and 410 (the decision video, PR 378, and the
+     integration pass, PR 398, merged into PR 294 on Dec 12);
    - the ORC run on `claude/pr-355-20261212-0307`. It holds 11 commits of GPU DEM results for `powder-deposit.md` and
      `doser-line.md` (issues 346 and 347) that PR 355 merged without.
 2. **Relabel the tall cabinet on PR 266** (above).
@@ -108,8 +105,8 @@ which is stacked on it.
      takes PR 266's newer versions without a conflict.
    - **Files only on PR 266:** `decisions.md` and `execution-plan.md`.
    - **Stale on PR 294:** the PRC rule (see the table below).
-6. **Size:** PR 294 adds 1,898 paths (297 MB, mostly PNG, MP4, GIF and STEP). With both PRs in, main grows from about
-   650 files (0.1 GB) to about 4,700 files (0.9 GB). The largest file is 46 MB, under GitHub's 50 MB warning.
+6. **Size:** PR 294 adds 1,995 paths (335 MB, mostly PNG, MP4, GIF and STEP). With both PRs in, main grows from about
+   650 files (0.1 GB) to about 4,800 files (0.95 GB). The largest file is 46 MB, under GitHub's 50 MB warning.
 
 ## Desktop LPBF
 
@@ -154,6 +151,7 @@ which is stacked on it.
 | **Copper benchmark** | no-PR `claude/issue-205-20261024-1942` (Oct 24) vs PR 206 (Oct 25 – Nov 25) | PR 206 | 4 `benchmarks/bofn-cu-ded/` files conflict | **Supersede** the Oct 24 branch |
 | **ONR YIP stack (submitted Oct 30)** | PR 117 `claude/onr-yip-fy27` ← PR 206 ← PR 208 `onr-yip-figs-oct27` ← PRs 214–217 and PR 218 `onr-yip-figs-oct27-integrate` (holds 208, 214–217 and no-PR `claude/issue-209-*`); PR 224 → 206; PR 297 → 117 | PR 218 has the build that went in. PR 206 has 14 commits that never reached 208 or 218 (Oct 28 rerun, Nov 25 ratio check). PR 117 has 4 that aren't in 218 | 218 into 208 and 208 into 206: clean; 218 vs 206: `bofn-cu-ded/plot.py`; 206 into 117: 8 files (the copper PDF and its preview PNGs); 224 into 206, 297 into 117: clean | **Collapse into 117** as the record: 218 → 208 → 206, 224 → 206, 206 → 117 (rebuild the PDF instead of picking a side), 297 → 117 |
 | **`gp_network.py` fixes on separate branches** | main's `benchmarks/partial_kgfn/`; PR 381 (input-transform fix, also `partial_kgfn.py`); no-PR `claude/issue-275-20261205-1704` and the `claude/issue-265-*` branches (`rsample` fix); older copies on PRs 58, 59, 66, 80 | PR 381 and the Dec 5 branch carry different fixes | 381 + Dec 5 branch: clean. 381 vs PR 58: `gp_network.py`, `partial_kgfn.py` | **After PR 381's ORC run, merge 381, then the Dec 5 branch** |
+| **The issue 343 ORC run, re-posted** | PR 381 `claude/issue-343-20261212-0034` and no-PR `claude/issue-343-20261212-0748` (the ORC run re-posted on issue 343 after a push ended the first, as PR 406 now advises) | Each has commits the other lacks (4 on the re-post, 1 on PR 381) | Clean | **When the ORC run ends, merge the re-post into PR 381's branch** |
 | **BOFN failures** | no-PR `claude/issue-274-20261120-1823`, `-20261205-1704` (holds `-20261126-0639`), and `-20261126-0642` (`benchmarks/twin-failures/`) | Dec 5: it re-applies the Nov 20 commits. The five Nov 20 benchmark files are identical, and its note is 49 lines longer | Nov 20 vs Dec 5: `README.md`, `bofn-failed-vs-abandoned.md`. 0642 + Dec 5: clean | **Open one PR** from the Dec 5 branch with 0642 merged in; drop the Nov 20 branch |
 | **Keyhole models** | PR 249 → PR 238. 238 gained 6 commits (the same-time CFD comparison) after 249 forked | Both | 249 into 238: clean; 238 into main: `.gitignore` | **Merge 249 into 238, then 238 into main** |
 | **HPC connection** | PR 4 (Thermo-Calc docs with HPC examples) vs PR 66 (ORC with 2FA, SLURM port of BOFN) | Both predate the ORC job on main (PR 333) | 4 vs 66: `hpc/README.md`, `hpc/__init__.py`, `.github/copilot-instructions.md`. 66 vs PR 58: three `benchmarks/` files | **Supersede both** with the ORC job; keep PR 4's Thermo-Calc notes if wanted |
@@ -177,7 +175,7 @@ which is stacked on it.
 
 | What | Branches and PRs | Newer or better | Trial merge | Recommendation |
 |---|---|---|---|---|
-| **CLAUDE.md edits that never landed** | PR 303 (move procedures into `.claude/skills/`; approved Nov 28, "Yes, but do byu-finances too"); PRs 204, 229, 258; CLAUDE.md text on no-PR `claude/issue-163-20261028-2048` and both `claude/issue-305-*` branches | main: 13 commits to CLAUDE.md since PR 303 forked | 303, 204, 229, 258 vs main: `CLAUDE.md` (204 also `claude.yml`) | **Decide on 303 first**, refreshed against main; then rebase or drop the others' CLAUDE.md hunks |
+| **CLAUDE.md edits that never landed** | PR 303 (move procedures into `.claude/skills/`; approved Nov 28, "Yes, but do byu-finances too"); PRs 204, 229, 258; PR 406 (Dec 12, ORC pings on the issue, approved in its footnote); CLAUDE.md text on no-PR `claude/issue-163-20261028-2048` and both `claude/issue-305-*` branches | main: 13 commits to CLAUDE.md since PR 303 forked | 303, 204, 229, 258 vs main: `CLAUDE.md` (204 also `claude.yml`) | **Decide on 303 first**, refreshed against main; then rebase or drop the others' CLAUDE.md hunks |
 | **Tailscale tag set** | `claude.yml`, `claude-super.yml`, `claude-youtube.yml` (four tags since PR 242) vs CLAUDE.md and `tailscale-check.yml` (three) | The four-tag set | Same branch (main) | **Update CLAUDE.md and `tailscale-check.yml`** to four tags: the trust credential issues keys only for its exact set |
 | **Push rule** | CLAUDE.md: "Use the wrapper for pushes to this run's own branch" vs his Dec 11 and Dec 12 pings: never the push helper, only `git push origin HEAD:<branch>` | His pings | — | **Update CLAUDE.md** if the new rule is meant for every run |
 | **Skills in two folders** | main's `.github/skills/` (four proposal skills) and PR 294's `.github/skills/assembly-animation` vs `.claude/skills/` (PR 312's four skills, PR 303's five) | `.claude/skills/`, the folder Claude Code loads | Clean | **Pick `.claude/skills/`** and move the others when 303 lands |
@@ -208,7 +206,7 @@ Every branch below merges into main cleanly.
 | `claude/issue-277-20261128-1913` | Nov 28 | Outlook quote-request drafts | Leave (drafts for Sterling) |
 | `claude/issue-123-20261017-0509`, `-1830` | Oct 17 | `outbox/byu-vcl/` answers for byu-vcl | Leave |
 | `claude/issue-121-20261128-2037`, `claude/issue-277-20261127-2117`, `claude/issue-274-*`, `claude/issue-269-20261120-1407`, `claude/issue-219-*` (4), `claude/issue-151-20261128-0910`, `claude/issue-163-20261028-2048`, `claude/issue-205-20261024-1942`, `claude/issue-236-*` (2) | | In the tables above | |
-| `claude/pr-355-20261212-0307`; `claude/pareto-chamber-`, `-commercial-`, `-controls-`, `-outsourced-parts-20261212` | Dec 12 | Runs in progress (ORC; Pareto) | Leave |
+| `claude/pr-355-20261212-0307`, `claude/issue-343-20261212-0748` | Dec 12 | ORC runs in progress (see the tables above) | Leave until they finish |
 
 ## Checked: no split
 
@@ -221,7 +219,7 @@ Every branch below merges into main cleanly.
   - PR 110, the partner-blinded narrative, was dropped with issue 107, and its branch has no public files.
 - **Merged PRs whose branches show extra commits:** PRs 301, 316, 322, 331, 373, 380 and 384. Their content is on the
   base. The branches only differ because the base moved on or the PR was squash-merged.
-- **PRs 364 and 383:** they merged into PR 294. Their branch continues as PR 398, which is still running.
+- **PRs 364, 383 and 398:** one branch, merged into PR 294 three times; PR 398 merged on Dec 12, with PR 378.
 - **PRs 10 and 12:** both edit `grant-targeting-analysis.md`, but they merge cleanly together (`.gitignore` only).
 - **PRC parts on PR 266:** D9 is in `decisions.md` and the README's status block (PR 373). The fast-track branch
   still has two stale lines (table above).
