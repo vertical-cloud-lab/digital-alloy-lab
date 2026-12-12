@@ -1,0 +1,45 @@
+Which machine, which laser, and which way to make the parts? A decision video for the desktop laser powder bed fusion (LPBF) fast track in vertical-cloud-lab/digital-alloy-lab, pull request 294: cost, schedule, performance and risk, six configurations side by side, and a recommendation. Every number on screen is read from the repository's files (2026-12-12).
+
+Version 2 (2026-12-12) corrects the first upload's dates for configuration F and what a 120 V laser needs from the room: a 20 A circuit of its own.
+
+Chapters
+0:00 The decision
+0:50 The machine, stage by stage
+3:03 The laser
+5:35 Power and cooling in CB 154
+6:32 The made parts
+8:23 The schedule from a Monday order
+9:23 What the simulations show
+11:09 What is still open, and the risks
+11:49 Six configurations and the recommendation
+
+The six configurations (cost to the nearest $500; first coupons for an order on Mon Dec 14, 2026, early to late end; B changes A's parts route, C to E change B's laser, F changes A's machine):
+A  As written: FT-1, used 400 W, machined at BYU. $42,500–67,500; first coupons Jan 12 to Feb 5.
+B  Flat and rush: FT-1, used 400 W, flat parts cut at rush. $44,000–62,500; first coupons Jan 6 to Feb 3.
+C  200 W first: FT-1, used 200 W, flat parts cut at rush. $44,000–62,500; first coupons Jan 6 to Feb 3.
+D  300 W on 120 V: FT-1, used 300 W, flat parts cut at rush. $44,500–62,000; first coupons Jan 19 to Feb 8 (estimate).
+E  New 500 W: FT-1, new 500 W, flat parts cut at rush. $41,500–59,500 + the laser; no first-coupon date until the laser is quoted.
+F  Vacuum cube: FT-1V (vacuum cube), used 400 W, machined at BYU. $49,000–71,500; first coupons Jan 20 to Feb 26 (estimate).
+
+Recommendation: B. Build FT-0 and grow it into FT-1, with flat parts cut at rush and two people in the shop for two weeks. Buy the planned used 400 W laser if its seller confirms it and the room's two-pole circuit is free; if not, switch to C (the 200 W laser on 120 V). Ask IPG to quote the air-cooled 300 W laser as the one to keep. D wins if first coupons can wait 10 to 12 weeks for that laser, E for a new laser with a warranty, F if oxygen must stay under 100 ppm, A with two people and no outside budget.
+
+The final simulations (models and hand calculations; nothing has been built or measured):
+1. The plate's cooling, not the laser, sets the build time: holding the plate within 10 K, three tensile bars take about 5.6 h with any laser, the 200 W included.
+2. The frame is under its 60 Hz minimum: 48.7 Hz as drawn (48.6 Hz with the flat-stacked head mount), 43.1 Hz with the full head, 55.4 Hz with two more diagonals on thick foot plates, 61.5 Hz only with the feet held rigid.
+3. The three-bar bed's peak gas shear is not settled: 0.106 to 0.142 Pa over the meshes run, against 0.053 to 0.118 Pa where loose powder can start to lift.
+4. The Ø40 hopper drops 90 layers' worth of powder a stroke as drawn; it needs a narrower slot or a shutter.
+Xometry priced 74 of 76 machined pieces: $17,000 when each is bought only where it arrives by its need date.
+
+Still estimates: every 316L number; the share of the beam the plate absorbs (30 to 60 %); a new 300 W laser's lead time (10 to 12 weeks); the chiller's price ($1,000 to $2,500); the vacuum cube's oxygen level (under 100 ppm); the PRC lasers' price, duty and lead time (sold by quote); the approvals' turnaround; D's and F's dates.
+
+Sources:
+Scripts, data, narration text and QA: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/046af90363e1/desktop-lpbf/fast-track/video/decision
+The fast-track design study: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/046af90363e1/desktop-lpbf/fast-track/README.md
+Simulations of every configuration: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/046af90363e1/desktop-lpbf/fast-track/analysis/out/configurations
+Parts, prices and the three sourcing runs: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/046af90363e1/desktop-lpbf/fast-track/parts.csv and https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/046af90363e1/desktop-lpbf/fast-track/sourcing
+Instant quotes (OSH Cut, SendCutSend, JLCCNC): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/046af90363e1/desktop-lpbf/fast-track/quotes/README.md
+Xometry quotes: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/046af90363e1/desktop-lpbf/fast-track/fab/out/xometry/tables.md
+Flat-part redesign and its schedule: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/046af90363e1/desktop-lpbf/fast-track/flat/README.md
+Room and power (CB 154): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/046af90363e1/desktop-lpbf/fast-track/day0/cb154-facility.md
+
+Narration: Kokoro-82M (voice af_heart), an open text-to-speech model, not a recording of a person.

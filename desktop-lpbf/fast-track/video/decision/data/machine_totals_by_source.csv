@@ -1,0 +1,46 @@
+machine,what,low,low_r500,high,high_r500,note,source,status
+FT-0,"total, recomputed today",29054.0,29000,46592.0,46500,used in machines.csv,desktop-lpbf/fast-track/fast_track.py: costs() on parts.csv as merged,computed
+FT-0,"total without monitoring, recomputed today",22876.0,23000,39042.0,39000,,desktop-lpbf/fast-track/fast_track.py: costs() on parts.csv as merged,computed
+FT-0,"total, as committed",28500.0,28500,46000.0,46000,"written 2026-12-10, before today's parts.csv merges",desktop-lpbf/fast-track/out/summary.md: Parts and cost,computed
+FT-0,"total without monitoring, as committed",22500.0,22500,38500.0,38500,,desktop-lpbf/fast-track/out/summary.md: Parts and cost,computed
+FT-1T3,"total, recomputed today",42544.0,42500,67405.0,67500,used in machines.csv,desktop-lpbf/fast-track/fast_track.py: costs() on parts.csv as merged,computed
+FT-1T3,"total without monitoring, recomputed today",35691.0,35500,58416.0,58500,,desktop-lpbf/fast-track/fast_track.py: costs() on parts.csv as merged,computed
+FT-1T3,"total, as committed",42000.0,42000,66500.0,66500,"written 2026-12-10, before today's parts.csv merges",desktop-lpbf/fast-track/out/summary.md: Parts and cost,computed
+FT-1T3,"total without monitoring, as committed",35000.0,35000,57500.0,57500,,desktop-lpbf/fast-track/out/summary.md: Parts and cost,computed
+FT-1V,"total, recomputed today",48870.0,49000,71622.0,71500,used in machines.csv,desktop-lpbf/fast-track/fast_track.py: costs() on parts.csv as merged,computed
+FT-1V,"total without monitoring, recomputed today",42187.0,42000,62889.0,63000,,desktop-lpbf/fast-track/fast_track.py: costs() on parts.csv as merged,computed
+FT-1V,"total, as committed",48000.0,48000,70500.0,70500,"written 2026-12-10, before today's parts.csv merges",desktop-lpbf/fast-track/out/summary.md: Parts and cost,computed
+FT-1V,"total without monitoring, as committed",41500.0,41500,62000.0,62000,,desktop-lpbf/fast-track/out/summary.md: Parts and cost,computed
+FT-0,"total, as the document prints it",24500.0,24500,41000.0,41000,rounded in the document,desktop-lpbf/fast-track/README.md: Short answer and §3.8 table,computed
+FT-0,"total without monitoring, as the document prints it",19500.0,19500,34500.0,34500,,desktop-lpbf/fast-track/README.md: Short answer and §3.8 table,computed
+FT-1T3,"total, as the document prints it",37500.0,37500,61500.0,61500,rounded in the document,desktop-lpbf/fast-track/README.md: Short answer and §3.8 table (FT-1 with the T3 bed),computed
+FT-1T3,"total without monitoring, as the document prints it",32000.0,32000,53500.0,53500,,desktop-lpbf/fast-track/README.md: Short answer and §3.8 table (FT-1 with the T3 bed),computed
+FT-1V,"total, as the document prints it",44000.0,44000,66000.0,66000,rounded in the document,desktop-lpbf/fast-track/README.md: Short answer and §3.8 table,computed
+FT-1V,"total without monitoring, as the document prints it",38500.0,38500,58000.0,58000,,desktop-lpbf/fast-track/README.md: Short answer and §3.8 table,computed
+FT-0,"total, as the document prints it",23500.0,23500,40500.0,40500,rounded in the document,PR 294's description (older),computed
+FT-1T3,"total, as the document prints it",36500.0,36500,61000.0,61000,rounded in the document,PR 294's description (older),computed
+FT-1T3,"total without monitoring, as the document prints it",31500.0,31500,53000.0,53000,,PR 294's description (older),computed
+FT-1V,"total, as the document prints it",43000.0,43000,65500.0,65500,rounded in the document,PR 294's description (older),computed
+S1,bought through this stage on the build path (purchases only),10000.0,10000,15000.0,15000,"the S1-S2-FT-0-FT-1-FT-1T3-FT-1V path, quantities the most any state uses; printed rounded",desktop-lpbf/fast-track/orders/out/stages.csv: S1,computed
+S1,"bought through this stage on the build path, recomputed today",10023.9,10000,15017.6,15000,,desktop-lpbf/fast-track/orders/mock_orders.py: lines() on parts.csv as merged,computed
+S2,bought through this stage on the build path (purchases only),15000.0,15000,20500.0,20500,"the S1-S2-FT-0-FT-1-FT-1T3-FT-1V path, quantities the most any state uses; printed rounded",desktop-lpbf/fast-track/orders/out/stages.csv: S2,computed
+S2,"bought through this stage on the build path, recomputed today",14987.44,15000,20735.92,20500,,desktop-lpbf/fast-track/orders/mock_orders.py: lines() on parts.csv as merged,computed
+FT-0,bought through this stage on the build path (purchases only),25000.0,25000,38500.0,38500,"the S1-S2-FT-0-FT-1-FT-1T3-FT-1V path, quantities the most any state uses; printed rounded",desktop-lpbf/fast-track/orders/out/stages.csv: FT-0,computed
+FT-0,bought through this stage plus shop time through it,29500.0,29500,47000.0,47000,"sum of two printed, rounded figures",desktop-lpbf/fast-track/orders/out/stages.csv: FT-0,computed
+FT-0,"bought through this stage on the build path, recomputed today",25026.46,25000,38372.09,38500,,desktop-lpbf/fast-track/orders/mock_orders.py: lines() on parts.csv as merged,computed
+FT-1-d40,bought through this stage on the build path (purchases only),32500.0,32500,46500.0,46500,"the S1-S2-FT-0-FT-1-FT-1T3-FT-1V path, quantities the most any state uses; printed rounded",desktop-lpbf/fast-track/orders/out/stages.csv: FT-1,computed
+FT-1-d40,bought through this stage plus shop time through it,38000.0,38000,57000.0,57000,"sum of two printed, rounded figures",desktop-lpbf/fast-track/orders/out/stages.csv: FT-1,computed
+FT-1-d40,"bought through this stage on the build path, recomputed today",32308.2,32500,46645.13,46500,,desktop-lpbf/fast-track/orders/mock_orders.py: lines() on parts.csv as merged,computed
+FT-1T3,bought through this stage on the build path (purchases only),35000.0,35000,51000.0,51000,"the S1-S2-FT-0-FT-1-FT-1T3-FT-1V path, quantities the most any state uses; printed rounded",desktop-lpbf/fast-track/orders/out/stages.csv: FT-1T3,computed
+FT-1T3,bought through this stage plus shop time through it,43000.0,43000,67500.0,67500,"sum of two printed, rounded figures",desktop-lpbf/fast-track/orders/out/stages.csv: FT-1T3,computed
+FT-1T3,"bought through this stage on the build path, recomputed today",34755.53,35000,51230.91,51000,,desktop-lpbf/fast-track/orders/mock_orders.py: lines() on parts.csv as merged,computed
+FT-1V,bought through this stage on the build path (purchases only),49500.0,49500,68000.0,68000,"the S1-S2-FT-0-FT-1-FT-1T3-FT-1V path, quantities the most any state uses; printed rounded",desktop-lpbf/fast-track/orders/out/stages.csv: FT-1V,computed
+FT-1V,bought through this stage plus shop time through it,60000.0,60000,88500.0,88500,"sum of two printed, rounded figures",desktop-lpbf/fast-track/orders/out/stages.csv: FT-1V,computed
+FT-1V,"bought through this stage on the build path, recomputed today",48954.74,49000,67246.91,67000,,desktop-lpbf/fast-track/orders/mock_orders.py: lines() on parts.csv as merged,computed
+PR266,"BOM total on PR 266's branch, all new (71 lines, 2026-12-09)",123499.0,123500,196221.0,196000,used in machines.csv,"PR 266's branch (origin/claude/issue-260-20261113-2332, not in this checkout): desktop-lpbf/README.md status block, §4 and §6 'Total'; cost-scenarios.md Short answer; execution-plan.md §4.2",computed
+PR266,BOM range with used parts on PR 266's branch,90000.0,90000,152000.0,152000,,"PR 266's branch (origin/claude/issue-260-20261113-2332, not in this checkout): desktop-lpbf/README.md status block, §4 and §6 'Total'; cost-scenarios.md Short answer; execution-plan.md §4.2",computed
+PR266,"BOM total, all new, this checkout's older bom.csv summed",76338.69,76500,161154.6,161000,this checkout's copy of PR 266 is older than its branch,desktop-lpbf/bom.csv,computed
+PR266,BOM total as the README prints it,70478.0,70500,154119.0,154000,the fast-track README quotes this as $70.5k-154.1k,desktop-lpbf/README.md: BOM 'Total' line (2026-11-22),computed
+PR266,BOM range with used majors,68202.0,68000,117459.0,117500,,desktop-lpbf/robot-build/lead-times.md: §3,computed
+PR266,"at spec, all new",115594.0,115500,115594.0,115500,,desktop-lpbf/robot-build/lead-times.md: §3,computed
+PR266,"at spec, used majors",70334.0,70500,75560.0,75500,,desktop-lpbf/robot-build/lead-times.md: §3,computed
