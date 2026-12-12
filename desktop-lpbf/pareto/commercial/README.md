@@ -359,11 +359,13 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 
 ## Machines checked but not costed
 
-The research passes and the marketplace reads found 51 machines and listings that this folder doesn't cost. They are in
+The research passes and the marketplace reads found 55 machines and listings that this folder doesn't cost. They are in
 [`out/checked.md`](out/checked.md) (and [`out/checked.csv`](out/checked.csv)), written from [`checked.py`](checked.py) with `bars.py`'s E8 fit for each one.
 
 - **No published price:**
-  - Europe: Aconity's MINI and MICRO, AltForm's (ex-Prima Additive) Print Sharp 100, and DMG MORI's LASERTEC 12 SLM.
+  - Europe: Aconity's MINI and MICRO, AltForm's (ex-Prima Additive) Print Sharp 100, DMG MORI's LASERTEC 12 SLM, and
+    ANiMA's A1 (500 W, 160 × 160 × 210 mm, aluminum alloys listed, "single-phase" per 3Dnatives; shown at Formnext
+    2026).
   - UK: Lasefinity's X-Series 100X and 150X (500 W on the maker's page, 300 W in Metal AM's launch article; 100 or
     150 mm cube; sold as a pre-order, "quoted per enquiry"). Metal AM reports the 100X takes single-phase 110/220 V
     and has its own N₂ generator and an argon inlet, so it would suit CB 154 if a price appears. Its sibling, the
@@ -372,14 +374,16 @@ The research passes and the marketplace reads found 51 machines and listings tha
     in 5 minutes, and AlSi10Mg is listed), sold in the US by Proto3000. Aniwaa's "from $120,000" for the 2CREATE
     would put it above $150,000 all-in.
   - Taiwan: Phrozen's FORGE (300 W IPG, Ø100 × 80 mm), announced in 2025 and not found on sale.
-  - US: 3D Systems' DMP Flex 200.
+  - US: 3D Systems' DMP Flex 200, and AM3D's MD 140 at Top 3D Shop, a US reseller (500 W, 140 × 140 × 100 mm,
+    about 450 kg; the maker's country isn't stated).
   - China: Farsoon's FS191M, Eplus3D's EP-M150, BLT's S210 and A160, ZRapid's iSLM80P, HBD's 150, Han's Laser's
     HANS M100, Laseradd's DiMetal-100, Thunder Laser's SLM-175, Beijing Longyuan's AFS-M120 and Wuhan Huake's
-    HK M125 (whose site looks abandoned).
+    HK M125 (whose site looks abandoned). ZRapid's iSLM100, launched in 2026 (100 × 100 × 110 mm; 200–240 V
+    single-phase, 15 A, per a Japanese distributor), is "available upon quote".
   - India: INTECH's iFusion150 and amace's STLR-120.
 
   Apart from the 100X (110/220 V, per Metal AM), none of these is published for 120 V. Every other one that gives
-  a supply needs 200–240 V single-phase or three-phase.
+  a voltage needs 200–240 V single-phase or three-phase; for the A1, ANiMA gives only "single-phase".
 - **Not current:** Xact Metal's XM200C and XM200S, Prima's Print Sharp 150, Farsoon's FS121M and 3D Systems' DMP Flex
   100. The XM200C ran on 120 V and started at $65,000 in 2021, so a demo or used one is worth asking Xact about.
 - **Dominated:** AO Metal's A100 (from $99,000, Ø100 × 100 mm, an E8 bar only tilted, on a new 120 V 30 A circuit)
@@ -401,7 +405,8 @@ The research passes and the marketplace reads found 51 machines and listings tha
   - a FastForm FF-M140 from a trader, $40,200;
   - an Avimetal MT100 whose $2,900 is a deposit;
   - a Chamlion NCL-M1100 at "$10,000–100,000".
-- **Sold:** a 2015 Mlab cusing R in Sweden (Exapro, price on request, with a glove-box trolley) is marked sold.
+- **Sold:** a 2015 Mlab cusing R in Sweden (Exapro, price on request, with a glove-box trolley) and a 2022 Kurtz Ersa
+  Alpha 140 at The Equipment Hub, a US dealer ($89,990), are marked sold.
 - **Used, no price:** a 2016 EOS M 100 in Finland (resale.info; "missing a filter, which is required for operation")
   and a ProX 100 DMP Dental somewhere in Europe (Multistation).
 - **Not LPBF:** Studio 3e8's Mesa 1 ($3,500 on Kickstarter to Jan 15, 2027; first shipments expected in Q4 2027)
@@ -763,7 +768,9 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
   seat took over. The retry's six web searches (around 10:56) found what the research passes had missed:
   Lasefinity's FusionX (now costed), its X-Series and LaseX1, Studio 3e8's Mesa 1 and a sold Swedish Mlab cusing R.
   Seven more searches (around 11:10) found AO Metal's A30 (now costed) and A100, 2oneLab's 2CREATE, Phrozen's FORGE,
-  NPPower's Malachite, Mastrex's MX300 and Xact Metal's XM300G.
+  NPPower's Malachite, Mastrex's MX300 and Xact Metal's XM300G. Three more (around 11:31), on Formnext 2026's
+  launches, found ZRapid's iSLM100, ANiMA's A1 and AM3D's MD 140 (none with a price) and a sold Alpha 140. All3DP's
+  Formnext round-up needs an All3DP Pro account, so it wasn't read.
   Each page was then read through the rig. So the new-machine list may still miss a recent launch, and a check of
   each maker's Class 1 statement wasn't done.
 - **Seller reputations** are the marketplaces' own records (years listed, listing counts, two star ratings, badges).
@@ -811,7 +818,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
-| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 51 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
+| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 55 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
 | [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller and its marketplace record, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |
