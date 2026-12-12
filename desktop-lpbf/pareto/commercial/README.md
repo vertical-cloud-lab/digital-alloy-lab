@@ -771,8 +771,9 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
   NPPower's Malachite, Mastrex's MX300 and Xact Metal's XM300G. Three more (around 11:31), on Formnext 2026's
   launches, found ZRapid's iSLM100, ANiMA's A1 and AM3D's MD 140 (none with a price) and a sold Alpha 140. All3DP's
   Formnext round-up needs an All3DP Pro account, so it wasn't read.
-  Each page was then read through the rig. So the new-machine list may still miss a recent launch, and a check of
-  each maker's Class 1 statement wasn't done.
+  Each page was then read through the rig, except AO Metal's two data sheets, which were fetched from the runner.
+  So the new-machine list may still miss a recent launch, and a check of each maker's Class 1 statement wasn't
+  done.
 - **Seller reputations** are the marketplaces' own records (years listed, listing counts, two star ratings, badges).
   No reviews outside the marketplaces were read: no business registries, court records or forums.
 - **Blocked:**
@@ -822,7 +823,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
 | [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 55 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
 | [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller and its marketplace record, condition, maker service, software, aluminum |
-| [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
+| [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed. Three PDFs (Mastrex's catalog and AO Metal's two data sheets) were fetched from the runner instead; their rows say so |
 | [`img/`](img) | The two block screenshots |
 | [`reads/`](reads) | The ECB reference rates used |
 | [`edison/`](edison) | The Edison literature check: query, answer, references, artifact and full trajectory |
