@@ -1,0 +1,465 @@
+{
+ "model": "per tier (economy, domestic economy, standard, expedite), ordinary least squares on log price (\"design\", the\none predict() uses; \"full\" adds ln(1 + features), \"small\" keeps removed volume, setups, CAM minutes and tightness):\n    ln(price) = b0 + b1 ln(1 + stock_cm3) + b2 ln(1 + removed_cm3) + b3 setups + b4 ln(1 + cam_min)\n                + b5 threads/10 + b6 tight + b7 sheet + b8 non_aluminum\nwhere tight = 1 for a callout of \u00b10.001 in or tighter (Xometry's \"tighter than \u00b1.005\" bands; \u00b10.002 counts 0.5), and\ncam_min is one piece's FreeCAD CAM cycle time for its posted mill setups plus the lathe and hand estimates\n(inventory.csv, from fab/out/hours.csv, divided by the piece's quantity).\nProduction days are fitted the same way, linear. Leave-one-out errors are given for both, and a smaller model with\nremoved volume, setups, CAM minutes and tightness alone is fitted next to the full one to show how much each adds.\n\n    python desktop-lpbf/pareto/outsourced-parts/fit.py   -> out/fit.json, out/fit.md, out/fit_data.csv",
+ "fits": {
+  "economy": {
+   "n": 74,
+   "design": {
+    "cols": [
+     "ln_stock",
+     "ln_removed",
+     "setups",
+     "ln_cam",
+     "threads10",
+     "tight",
+     "sheet",
+     "non_al"
+    ],
+    "beta": [
+     4.64003,
+     0.16233,
+     -0.09337,
+     0.03747,
+     0.03102,
+     0.13537,
+     0.12657,
+     0.05319,
+     0.18051
+    ],
+    "r2": 0.795,
+    "loo_rmse_log": 0.1298,
+    "loo_median_abs_pct": 7.4,
+    "days_beta": [
+     4.5233,
+     0.4054,
+     -0.2501,
+     0.3653,
+     0.4926,
+     0.2664,
+     0.5066,
+     4.3212,
+     1.0119
+    ],
+    "days_r2": 0.647,
+    "days_loo_rmse": 1.21
+   },
+   "full": {
+    "cols": [
+     "ln_removed",
+     "ln_stock",
+     "setups",
+     "ln_cam",
+     "ln_features",
+     "threads10",
+     "tight",
+     "sheet",
+     "non_al"
+    ],
+    "beta": [
+     4.6609,
+     -0.08673,
+     0.17069,
+     0.04843,
+     0.02286,
+     -0.05013,
+     0.17057,
+     0.13974,
+     0.01431,
+     0.20095
+    ],
+    "r2": 0.812,
+    "loo_rmse_log": 0.1275,
+    "loo_median_abs_pct": 7.7,
+    "days_beta": [
+     4.9368,
+     -0.1185,
+     0.5711,
+     0.5826,
+     0.331,
+     -0.9935,
+     0.9639,
+     0.7676,
+     3.5509,
+     1.4168
+    ],
+    "days_r2": 0.774,
+    "days_loo_rmse": 1.0
+   },
+   "small": {
+    "cols": [
+     "ln_removed",
+     "setups",
+     "ln_cam",
+     "tight"
+    ],
+    "beta": [
+     5.01122,
+     0.01385,
+     -0.0207,
+     0.08809,
+     0.1711
+    ],
+    "r2": 0.401,
+    "loo_rmse_log": 0.2059,
+    "loo_median_abs_pct": 10.4,
+    "days_beta": [
+     8.3576,
+     -0.299,
+     -0.3816,
+     0.6095,
+     0.8259
+    ],
+    "days_r2": 0.276,
+    "days_loo_rmse": 1.6
+   },
+   "price_min": 149.04,
+   "price_median": 184.05,
+   "price_max": 444.37,
+   "days_median": 8.0
+  },
+  "domestic_economy": {
+   "n": 70,
+   "design": {
+    "cols": [
+     "ln_stock",
+     "ln_removed",
+     "setups",
+     "ln_cam",
+     "threads10",
+     "tight",
+     "sheet",
+     "non_al"
+    ],
+    "beta": [
+     4.19174,
+     0.18651,
+     -0.09939,
+     0.14651,
+     0.10319,
+     0.1271,
+     0.28087,
+     0.42866,
+     0.43373
+    ],
+    "r2": 0.811,
+    "loo_rmse_log": 0.2217,
+    "loo_median_abs_pct": 11.2,
+    "days_beta": [
+     3.3267,
+     0.8524,
+     -0.3898,
+     0.4764,
+     0.1908,
+     1.1601,
+     0.5488,
+     4.2714,
+     2.1526
+    ],
+    "days_r2": 0.71,
+    "days_loo_rmse": 1.3
+   },
+   "full": {
+    "cols": [
+     "ln_removed",
+     "ln_stock",
+     "setups",
+     "ln_cam",
+     "ln_features",
+     "threads10",
+     "tight",
+     "sheet",
+     "non_al"
+    ],
+    "beta": [
+     4.25163,
+     -0.07156,
+     0.19,
+     0.1699,
+     0.10616,
+     -0.12866,
+     0.2044,
+     0.32611,
+     0.36313,
+     0.4273
+    ],
+    "r2": 0.83,
+    "loo_rmse_log": 0.2206,
+    "loo_median_abs_pct": 10.5,
+    "days_beta": [
+     3.536,
+     -0.2925,
+     0.8646,
+     0.5581,
+     0.2012,
+     -0.4496,
+     1.4303,
+     0.707,
+     4.0424,
+     2.1301
+    ],
+    "days_r2": 0.721,
+    "days_loo_rmse": 1.27
+   },
+   "small": {
+    "cols": [
+     "ln_removed",
+     "setups",
+     "ln_cam",
+     "tight"
+    ],
+    "beta": [
+     4.90862,
+     -0.02428,
+     0.01658,
+     0.19703,
+     0.35802
+    ],
+    "r2": 0.57,
+    "loo_rmse_log": 0.3077,
+    "loo_median_abs_pct": 18.5,
+    "days_beta": [
+     8.0783,
+     -0.1592,
+     -0.4211,
+     0.6026,
+     1.0183
+    ],
+    "days_r2": 0.197,
+    "days_loo_rmse": 1.91
+   },
+   "price_min": 118.88,
+   "price_median": 228.19,
+   "price_max": 748.21,
+   "days_median": 8.0
+  },
+  "standard": {
+   "n": 74,
+   "design": {
+    "cols": [
+     "ln_stock",
+     "ln_removed",
+     "setups",
+     "ln_cam",
+     "threads10",
+     "tight",
+     "sheet",
+     "non_al"
+    ],
+    "beta": [
+     4.26624,
+     0.18048,
+     -0.09331,
+     0.15099,
+     0.13741,
+     0.08512,
+     0.32595,
+     0.51986,
+     0.40517
+    ],
+    "r2": 0.793,
+    "loo_rmse_log": 0.2452,
+    "loo_median_abs_pct": 11.5,
+    "days_beta": [
+     1.4781,
+     0.3609,
+     -0.2233,
+     0.3249,
+     0.5925,
+     0.2525,
+     0.3207,
+     4.1813,
+     0.2037
+    ],
+    "days_r2": 0.549,
+    "days_loo_rmse": 1.32
+   },
+   "full": {
+    "cols": [
+     "ln_removed",
+     "ln_stock",
+     "setups",
+     "ln_cam",
+     "ln_features",
+     "threads10",
+     "tight",
+     "sheet",
+     "non_al"
+    ],
+    "beta": [
+     4.31856,
+     -0.07666,
+     0.20144,
+     0.17848,
+     0.11696,
+     -0.1257,
+     0.17337,
+     0.35897,
+     0.42239,
+     0.4564
+    ],
+    "r2": 0.822,
+    "loo_rmse_log": 0.2381,
+    "loo_median_abs_pct": 12.1,
+    "days_beta": [
+     1.9081,
+     -0.0864,
+     0.5332,
+     0.5509,
+     0.4244,
+     -1.033,
+     0.9778,
+     0.5921,
+     3.3803,
+     0.6247
+    ],
+    "days_r2": 0.697,
+    "days_loo_rmse": 1.12
+   },
+   "small": {
+    "cols": [
+     "ln_removed",
+     "setups",
+     "ln_cam",
+     "tight"
+    ],
+    "beta": [
+     5.05252,
+     -0.02898,
+     0.00883,
+     0.2129,
+     0.40688
+    ],
+    "r2": 0.585,
+    "loo_rmse_log": 0.3256,
+    "loo_median_abs_pct": 19.0,
+    "days_beta": [
+     4.8501,
+     -0.2063,
+     -0.331,
+     0.6136,
+     0.5678
+    ],
+    "days_r2": 0.226,
+    "days_loo_rmse": 1.6
+   },
+   "price_min": 137.33,
+   "price_median": 275.53,
+   "price_max": 1018.49,
+   "days_median": 5.0
+  },
+  "expedite": {
+   "n": 67,
+   "design": {
+    "cols": [
+     "ln_stock",
+     "ln_removed",
+     "setups",
+     "ln_cam",
+     "threads10",
+     "tight",
+     "sheet",
+     "non_al"
+    ],
+    "beta": [
+     4.39554,
+     0.16439,
+     -0.07929,
+     0.15269,
+     0.14356,
+     0.04544,
+     0.37511,
+     0.59509,
+     0.55249
+    ],
+    "r2": 0.7,
+    "loo_rmse_log": 0.3326,
+    "loo_median_abs_pct": 19.0,
+    "days_beta": [
+     1.6395,
+     0.3804,
+     -0.2276,
+     0.3496,
+     0.3346,
+     0.6554,
+     0.2228,
+     2.3246,
+     -0.0902
+    ],
+    "days_r2": 0.374,
+    "days_loo_rmse": 1.24
+   },
+   "full": {
+    "cols": [
+     "ln_removed",
+     "ln_stock",
+     "setups",
+     "ln_cam",
+     "ln_features",
+     "threads10",
+     "tight",
+     "sheet",
+     "non_al"
+    ],
+    "beta": [
+     4.51415,
+     -0.0942,
+     0.24576,
+     0.18605,
+     0.11601,
+     -0.23172,
+     0.16703,
+     0.42476,
+     0.32243,
+     0.6085
+    ],
+    "r2": 0.779,
+    "loo_rmse_log": 0.294,
+    "loo_median_abs_pct": 14.1,
+    "days_beta": [
+     1.7216,
+     -0.2379,
+     0.4366,
+     0.3727,
+     0.3155,
+     -0.1602,
+     0.7394,
+     0.2572,
+     2.1361,
+     -0.0515
+    ],
+    "days_r2": 0.38,
+    "days_loo_rmse": 1.25
+   },
+   "small": {
+    "cols": [
+     "ln_removed",
+     "setups",
+     "ln_cam",
+     "tight"
+    ],
+    "beta": [
+     5.34423,
+     -0.05891,
+     -0.01016,
+     0.21072,
+     0.50656
+    ],
+    "r2": 0.512,
+    "loo_rmse_log": 0.3909,
+    "loo_median_abs_pct": 25.4,
+    "days_beta": [
+     3.9537,
+     -0.0307,
+     -0.027,
+     0.2856,
+     0.4849
+    ],
+    "days_r2": 0.115,
+    "days_loo_rmse": 1.32
+   },
+   "price_min": 166.43,
+   "price_median": 348.05,
+   "price_max": 1257.58,
+   "days_median": 5.0
+  }
+ }
+}
