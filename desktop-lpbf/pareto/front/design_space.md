@@ -294,3 +294,8 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
   Seoul laser has no plug and showed a "Fiber Interlock" error; the used head's input turret holds a focusing lens
   of unknown power) go in the README's Limits, not into a level: L1v2 is dominated either way, and the head is in
   every assembled design.
+- **11:29-11:35 UTC: sibling check 9, the last.** Gate 1.13 merged (safety `9e82589b`, its 21 tests pass, 48 rules):
+  1.12 credits a non-reactive powder only from a closed list of names, and 1.13 rates panels and windows with the
+  EN 12254 beam-size factor. Commercial (`8765f8e0`): two more machines (Fusion X and a used AO A30), 51 in all,
+  neither passing the strict gate. The others changed wording, checks and figures. The final run at 11:32: 316,851
+  designs, 172,801 strict passes (unchanged), the same 42 front points and the same knee.
