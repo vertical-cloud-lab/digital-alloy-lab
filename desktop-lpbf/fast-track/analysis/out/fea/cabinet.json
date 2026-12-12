@@ -1,0 +1,4185 @@
+{
+ "inventory": {
+  "utc": "2026-12-12 08:54",
+  "layouts": {
+   "FT-0": {
+    "states": [
+     "FT-0"
+    ],
+    "contents": {
+     "safety": true,
+     "heat": true,
+     "pi": true,
+     "zones": 1,
+     "heater_psu": "lrs350",
+     "bed": "d40",
+     "zaber": false,
+     "fan": false
+    },
+    "devices": [
+     {
+      "name": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+      "mass_kg": 0.181,
+      "sources": [
+       {
+        "key": "solo",
+        "count": 1,
+        "kg_each": 0.181,
+        "basis": "ship",
+        "url": "https://www.automationdirect.com/pn/SL4848-VR-D",
+        "quote": "\"Item Shipping Weight: 0.4 lb\" (no net weight published)"
+       }
+      ],
+      "com": [
+       610.0,
+       120.0,
+       544.0
+      ],
+      "bbox": [
+       564.4,
+       654.8,
+       95.6,
+       144.4,
+       519.6,
+       568.4
+      ],
+      "depth_mm": 90.4,
+      "mount": "door cutout",
+      "mount_note": "in a 45 x 45 door cutout, its mounting bracket on the door's back",
+      "mount_plane_x": 640.2,
+      "arm_mm": 30.2,
+      "moment_1g_Nm": 0.054
+     },
+     {
+      "name": "CN708 limit controller (K2, latching) (door)",
+      "mass_kg": 0.065,
+      "sources": [
+       {
+        "key": "cn708",
+        "count": 1,
+        "kg_each": 0.065,
+        "basis": "net",
+        "url": "https://assets.omega.com/manuals/M4628.pdf",
+        "quote": "Omega CN708: \"Weight: 2.3 oz (65 g)\""
+       }
+      ],
+      "com": [
+       612.8,
+       260.0,
+       544.0
+      ],
+      "bbox": [
+       573.1,
+       651.1,
+       222.5,
+       297.5,
+       527.0,
+       561.0
+      ],
+      "depth_mm": 78.0,
+      "mount": "door cutout",
+      "mount_note": "in a 71 x 29 door cutout, its mounting bracket on the door's back",
+      "mount_plane_x": 640.2,
+      "arm_mm": 27.4,
+      "moment_1g_Nm": 0.017
+     },
+     {
+      "name": "Wiring duct, top",
+      "mass_kg": 0.2043,
+      "sources": [
+       {
+        "key": "duct_per_m",
+        "count": 0.493,
+        "kg_each": 0.414,
+        "basis": "distributor + est.",
+        "url": "https://www.elliottelectric.com/P/Item/PAN/G1X2LG6/",
+        "quote": "Panduit G1X2LG6 base \"1.275 (lbs/each)\" a 6 ft length (0.316 kg/m) + its C1LG6 cover, est. 0.18 kg a length (0.098 kg/m)"
+       }
+      ],
+      "com": [
+       477.9,
+       105.5,
+       691.5
+      ],
+      "bbox": [
+       451.7,
+       505.5,
+       -141.9,
+       351.5,
+       674.5,
+       708.5
+      ],
+      "depth_mm": 53.8,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel (its base on the panel)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 26.2,
+      "moment_1g_Nm": 0.052
+     },
+     {
+      "name": "Wiring duct, between rails A and B",
+      "mass_kg": 0.2043,
+      "sources": [
+       {
+        "key": "duct_per_m",
+        "count": 0.493,
+        "kg_each": 0.414,
+        "basis": "distributor + est.",
+        "url": "https://www.elliottelectric.com/P/Item/PAN/G1X2LG6/",
+        "quote": "Panduit G1X2LG6 base \"1.275 (lbs/each)\" a 6 ft length (0.316 kg/m) + its C1LG6 cover, est. 0.18 kg a length (0.098 kg/m)"
+       }
+      ],
+      "com": [
+       477.9,
+       105.5,
+       525.0
+      ],
+      "bbox": [
+       451.7,
+       505.5,
+       -141.9,
+       351.5,
+       508.0,
+       542.0
+      ],
+      "depth_mm": 53.8,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel (its base on the panel)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 26.2,
+      "moment_1g_Nm": 0.052
+     },
+     {
+      "name": "Wiring duct, between rails B and C",
+      "mass_kg": 0.2043,
+      "sources": [
+       {
+        "key": "duct_per_m",
+        "count": 0.493,
+        "kg_each": 0.414,
+        "basis": "distributor + est.",
+        "url": "https://www.elliottelectric.com/P/Item/PAN/G1X2LG6/",
+        "quote": "Panduit G1X2LG6 base \"1.275 (lbs/each)\" a 6 ft length (0.316 kg/m) + its C1LG6 cover, est. 0.18 kg a length (0.098 kg/m)"
+       }
+      ],
+      "com": [
+       477.9,
+       105.5,
+       366.0
+      ],
+      "bbox": [
+       451.7,
+       505.5,
+       -141.9,
+       351.5,
+       349.0,
+       383.0
+      ],
+      "depth_mm": 53.8,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel (its base on the panel)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 26.2,
+      "moment_1g_Nm": 0.052
+     },
+     {
+      "name": "Wiring duct, vertical (field cables)",
+      "mass_kg": 0.2208,
+      "sources": [
+       {
+        "key": "duct_per_m",
+        "count": 0.533,
+        "kg_each": 0.414,
+        "basis": "distributor + est.",
+        "url": "https://www.elliottelectric.com/P/Item/PAN/G1X2LG6/",
+        "quote": "Panduit G1X2LG6 base \"1.275 (lbs/each)\" a 6 ft length (0.316 kg/m) + its C1LG6 cover, est. 0.18 kg a length (0.098 kg/m)"
+       }
+      ],
+      "com": [
+       477.8,
+       371.5,
+       445.4
+      ],
+      "bbox": [
+       451.7,
+       505.5,
+       354.5,
+       388.5,
+       178.1,
+       711.5
+      ],
+      "depth_mm": 53.8,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel (its base on the panel)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 26.1,
+      "moment_1g_Nm": 0.057
+     },
+     {
+      "name": "DIN rail A",
+      "mass_kg": 0.1516,
+      "sources": [
+       {
+        "key": "rail_per_m",
+        "count": 0.481,
+        "kg_each": 0.315,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-R35S1",
+        "quote": "\"Item Shipping Weight: 6.94 lb\"; \"1m ... Package of 10\""
+       }
+      ],
+      "com": [
+       454.5,
+       105.1,
+       606.0
+      ],
+      "bbox": [
+       451.7,
+       459.2,
+       -135.9,
+       345.5,
+       588.5,
+       623.5
+      ],
+      "depth_mm": 7.5,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel",
+      "mount_plane_x": 451.7,
+      "arm_mm": 2.8,
+      "moment_1g_Nm": 0.004
+     },
+     {
+      "name": "DIN rail B",
+      "mass_kg": 0.1516,
+      "sources": [
+       {
+        "key": "rail_per_m",
+        "count": 0.481,
+        "kg_each": 0.315,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-R35S1",
+        "quote": "\"Item Shipping Weight: 6.94 lb\"; \"1m ... Package of 10\""
+       }
+      ],
+      "com": [
+       454.5,
+       105.1,
+       445.0
+      ],
+      "bbox": [
+       451.7,
+       459.2,
+       -135.9,
+       345.5,
+       427.5,
+       462.5
+      ],
+      "depth_mm": 7.5,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel",
+      "mount_plane_x": 451.7,
+      "arm_mm": 2.8,
+      "moment_1g_Nm": 0.004
+     },
+     {
+      "name": "DIN rail C",
+      "mass_kg": 0.1516,
+      "sources": [
+       {
+        "key": "rail_per_m",
+        "count": 0.481,
+        "kg_each": 0.315,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-R35S1",
+        "quote": "\"Item Shipping Weight: 6.94 lb\"; \"1m ... Package of 10\""
+       }
+      ],
+      "com": [
+       454.5,
+       105.1,
+       298.0
+      ],
+      "bbox": [
+       451.7,
+       459.2,
+       -135.9,
+       345.5,
+       280.5,
+       315.5
+      ],
+      "depth_mm": 7.5,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel",
+      "mount_plane_x": 451.7,
+      "arm_mm": 2.8,
+      "moment_1g_Nm": 0.004
+     },
+     {
+      "name": "DIN rail D",
+      "mass_kg": 0.0672,
+      "sources": [
+       {
+        "key": "rail_per_m",
+        "count": 0.213,
+        "kg_each": 0.315,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-R35S1",
+        "quote": "\"Item Shipping Weight: 6.94 lb\"; \"1m ... Package of 10\""
+       }
+      ],
+      "com": [
+       454.5,
+       247.4,
+       212.0
+      ],
+      "bbox": [
+       451.7,
+       459.2,
+       140.1,
+       353.5,
+       194.5,
+       229.5
+      ],
+      "depth_mm": 7.5,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel",
+      "mount_plane_x": 451.7,
+      "arm_mm": 2.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail A left",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       -129.4,
+       606.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       -133.9,
+       -124.9,
+       577.0,
+       635.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "Q1 main breaker, 2-pole 20 A",
+      "mass_kg": 0.272,
+      "sources": [
+       {
+        "key": "breaker_2p",
+        "count": 1,
+        "kg_each": 0.272,
+        "basis": "net",
+        "url": "https://cdn.automationdirect.com/static/specs/eatonfazna.pdf",
+        "quote": "Eaton FAZ-NA: \"Weight 1 pole 0.3 lb (136g) 2 pole 0.6 lb (272g)\""
+       }
+      ],
+      "com": [
+       483.6,
+       -106.2,
+       606.3
+      ],
+      "bbox": [
+       453.7,
+       526.7,
+       -123.9,
+       -88.5,
+       553.8,
+       658.8
+      ],
+      "depth_mm": 75.0,
+      "mount": "din",
+      "mount_note": "one DIN clip (35.4 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 24.4,
+      "moment_1g_Nm": 0.065
+     },
+     {
+      "name": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA)",
+      "mass_kg": 0.136,
+      "sources": [
+       {
+        "key": "breaker_1p",
+        "count": 1,
+        "kg_each": 0.136,
+        "basis": "net",
+        "url": "https://cdn.automationdirect.com/static/specs/eatonfazna.pdf",
+        "quote": "Eaton FAZ-NA: \"Weight 1 pole 0.3 lb (136g)\""
+       }
+      ],
+      "com": [
+       483.6,
+       -78.7,
+       606.3
+      ],
+      "bbox": [
+       453.7,
+       526.7,
+       -87.5,
+       -69.8,
+       553.8,
+       658.8
+      ],
+      "depth_mm": 75.0,
+      "mount": "din",
+      "mount_note": "one DIN clip (17.7 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 24.4,
+      "moment_1g_Nm": 0.033
+     },
+     {
+      "name": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA)",
+      "mass_kg": 0.136,
+      "sources": [
+       {
+        "key": "breaker_1p",
+        "count": 1,
+        "kg_each": 0.136,
+        "basis": "net",
+        "url": "https://cdn.automationdirect.com/static/specs/eatonfazna.pdf",
+        "quote": "Eaton FAZ-NA: \"Weight 1 pole 0.3 lb (136g)\""
+       }
+      ],
+      "com": [
+       483.6,
+       -60.0,
+       606.3
+      ],
+      "bbox": [
+       453.7,
+       526.7,
+       -68.8,
+       -51.1,
+       553.8,
+       658.8
+      ],
+      "depth_mm": 75.0,
+      "mount": "din",
+      "mount_note": "one DIN clip (17.7 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 24.4,
+      "moment_1g_Nm": 0.033
+     },
+     {
+      "name": "Q4 breaker, heater supply (FAZ-C10-1-NA)",
+      "mass_kg": 0.136,
+      "sources": [
+       {
+        "key": "breaker_1p",
+        "count": 1,
+        "kg_each": 0.136,
+        "basis": "net",
+        "url": "https://cdn.automationdirect.com/static/specs/eatonfazna.pdf",
+        "quote": "Eaton FAZ-NA: \"Weight 1 pole 0.3 lb (136g)\""
+       }
+      ],
+      "com": [
+       483.6,
+       -41.3,
+       606.3
+      ],
+      "bbox": [
+       453.7,
+       526.7,
+       -50.1,
+       -32.4,
+       553.8,
+       658.8
+      ],
+      "depth_mm": 75.0,
+      "mount": "din",
+      "mount_note": "one DIN clip (17.7 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 24.4,
+      "moment_1g_Nm": 0.033
+     },
+     {
+      "name": "SDR-240-24, 24 V control supply",
+      "mass_kg": 1.03,
+      "sources": [
+       {
+        "key": "sdr240",
+        "count": 1,
+        "kg_each": 1.03,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-SPEC.PDF",
+        "quote": "PACKING 1.03Kg; 12pcs/13.4Kg/1.22CUFT"
+       }
+      ],
+      "com": [
+       516.9,
+       0.1,
+       605.7
+      ],
+      "bbox": [
+       454.7,
+       578.5,
+       -31.4,
+       31.6,
+       544.0,
+       669.2
+      ],
+      "depth_mm": 126.8,
+      "mount": "din",
+      "mount_note": "one DIN clip on its rear bracket (63 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 57.7,
+      "moment_1g_Nm": 0.583
+     },
+     {
+      "name": "HDR-150-15, the head's +15 V rail",
+      "mass_kg": 0.31,
+      "sources": [
+       {
+        "key": "hdr150",
+        "count": 1,
+        "kg_each": 0.31,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF",
+        "quote": "PACKING 0.31Kg; 32pcs/11Kg/1.0CUFT"
+       }
+      ],
+      "com": [
+       482.6,
+       85.1,
+       606.0
+      ],
+      "bbox": [
+       459.2,
+       513.2,
+       32.6,
+       137.6,
+       561.0,
+       651.0
+      ],
+      "depth_mm": 61.5,
+      "mount": "din",
+      "mount_note": "one DIN clip (105 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 23.4,
+      "moment_1g_Nm": 0.071
+     },
+     {
+      "name": "HDR-150-15, the head's -15 V rail",
+      "mass_kg": 0.31,
+      "sources": [
+       {
+        "key": "hdr150",
+        "count": 1,
+        "kg_each": 0.31,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF",
+        "quote": "PACKING 0.31Kg; 32pcs/11Kg/1.0CUFT"
+       }
+      ],
+      "com": [
+       482.6,
+       191.1,
+       606.0
+      ],
+      "bbox": [
+       459.2,
+       513.2,
+       138.6,
+       243.6,
+       561.0,
+       651.0
+      ],
+      "depth_mm": 61.5,
+      "mount": "din",
+      "mount_note": "one DIN clip (105 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 23.4,
+      "moment_1g_Nm": 0.071
+     },
+     {
+      "name": "HDR-60-5, 5 V for the Pi node",
+      "mass_kg": 0.19,
+      "sources": [
+       {
+        "key": "hdr60",
+        "count": 1,
+        "kg_each": 0.19,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
+        "quote": "PACKING 190g;60pcs/13Kg/0.91CUFT"
+       }
+      ],
+      "com": [
+       482.9,
+       270.9,
+       605.9
+      ],
+      "bbox": [
+       459.2,
+       513.9,
+       244.6,
+       297.1,
+       560.8,
+       650.9
+      ],
+      "depth_mm": 62.2,
+      "mount": "din",
+      "mount_note": "one DIN clip (52.5 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 23.7,
+      "moment_1g_Nm": 0.044
+     },
+     {
+      "name": "End clamp, rail A right",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       302.6,
+       606.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       298.1,
+       307.1,
+       577.0,
+       635.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail B left",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       -129.4,
+       445.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       -133.9,
+       -124.9,
+       416.0,
+       474.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "Safety relay box: Omron G9SE-201",
+      "mass_kg": 0.15,
+      "sources": [
+       {
+        "key": "g9se",
+        "count": 1,
+        "kg_each": 0.15,
+        "basis": "net",
+        "url": "https://files.omron.eu/downloads/latest/datasheet/en/j198_g9se_safety_relay_unit_datasheet_en.pdf",
+        "quote": "Omron G9SE-201: \"Weight approx. 150 g\""
+       }
+      ],
+      "com": [
+       511.8,
+       -115.2,
+       445.4
+      ],
+      "bbox": [
+       459.2,
+       568.2,
+       -123.9,
+       -106.4,
+       383.0,
+       507.0
+      ],
+      "depth_mm": 116.5,
+      "mount": "din",
+      "mount_note": "one DIN clip (17.5 wide), rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 52.6,
+      "moment_1g_Nm": 0.077
+     },
+     {
+      "name": "K3, K4: PLC-RSC-24DC/21 relays",
+      "mass_kg": 0.0743,
+      "sources": [
+       {
+        "key": "plc_rsc",
+        "count": 2,
+        "kg_each": 0.0311,
+        "basis": "net [idx]",
+        "url": "https://www.phoenixcontact.com/en-us/products/relay-module-plc-rsc-24dc-21-2966171",
+        "quote": "Phoenix 2966171: 31.06 g without packing"
+       },
+       {
+        "key": "plc_atp",
+        "count": 1,
+        "kg_each": 0.01215,
+        "basis": "net [idx]",
+        "url": "https://www.phoenixcontact.com/en-ie/products/separating-plate-plc-atp-bk-2966841",
+        "quote": "Phoenix 2966841 (a 2 mm separating plate): 12.151 g without packing"
+       }
+      ],
+      "com": [
+       494.5,
+       -97.2,
+       441.9
+      ],
+      "bbox": [
+       452.9,
+       546.2,
+       -105.4,
+       -89.0,
+       391.3,
+       488.7
+      ],
+      "depth_mm": 94.5,
+      "mount": "din",
+      "mount_note": "two 6.2 mm clips, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 35.3,
+      "moment_1g_Nm": 0.026
+     },
+     {
+      "name": "Pi output relays (8 x PLC-RSC-24DC/21)",
+      "mass_kg": 0.261,
+      "sources": [
+       {
+        "key": "plc_rsc",
+        "count": 8,
+        "kg_each": 0.0311,
+        "basis": "net [idx]",
+        "url": "https://www.phoenixcontact.com/en-us/products/relay-module-plc-rsc-24dc-21-2966171",
+        "quote": "Phoenix 2966171: 31.06 g without packing"
+       },
+       {
+        "key": "plc_atp",
+        "count": 1,
+        "kg_each": 0.01215,
+        "basis": "net [idx]",
+        "url": "https://www.phoenixcontact.com/en-ie/products/separating-plate-plc-atp-bk-2966841",
+        "quote": "Phoenix 2966841 (a 2 mm separating plate): 12.151 g without packing"
+       }
+      ],
+      "com": [
+       493.8,
+       -61.2,
+       442.0
+      ],
+      "bbox": [
+       452.9,
+       546.2,
+       -88.0,
+       -34.4,
+       391.3,
+       488.7
+      ],
+      "depth_mm": 94.5,
+      "mount": "din",
+      "mount_note": "eight 6.2 mm clips, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 34.6,
+      "moment_1g_Nm": 0.089
+     },
+     {
+      "name": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000)",
+      "mass_kg": 0.2784,
+      "sources": [
+       {
+        "key": "mos",
+        "count": 8,
+        "kg_each": 0.0348,
+        "basis": "net",
+        "url": "https://uk.misumi-ec.com/pdf/ds/WML1/8937920000_MOS_5VTTL_24VDC_0_1A_en.pdf",
+        "quote": "Weidm\u00fcller 8937920000: \"Net weight 34.8 g\""
+       }
+      ],
+      "com": [
+       500.9,
+       -9.0,
+       445.9
+      ],
+      "bbox": [
+       452.2,
+       549.5,
+       -33.4,
+       15.3,
+       402.7,
+       490.5
+      ],
+      "depth_mm": 97.8,
+      "mount": "din",
+      "mount_note": "eight 6.1 mm clips, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 41.7,
+      "moment_1g_Nm": 0.114
+     },
+     {
+      "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier",
+      "mass_kg": 0.09,
+      "sources": [
+       {
+        "key": "opto16",
+        "count": 1,
+        "kg_each": 0.09,
+        "basis": "est.",
+        "url": "https://www.phoenixcontact.com/us/products/2906225/pdf",
+        "quote": "est.: the bare 16-channel board 0.05 + its UM 72 carrier 0.042 (64.5 mm of UM 72 profile, 890.63 g a 2 m piece [idx], and two side elements, 6.7 g each [idx])"
+       }
+      ],
+      "com": [
+       479.8,
+       52.3,
+       443.5
+      ],
+      "bbox": [
+       453.7,
+       506.8,
+       16.4,
+       86.9,
+       400.2,
+       489.8
+      ],
+      "depth_mm": 55.1,
+      "mount": "din",
+      "mount_note": "the UM 72 profile's clip, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 20.6,
+      "moment_1g_Nm": 0.018
+     },
+     {
+      "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128",
+      "mass_kg": 0.163,
+      "sources": [
+       {
+        "key": "pi_node",
+        "count": 1,
+        "kg_each": 0.163,
+        "basis": "est.",
+        "url": "https://www.winford.com/products/dinp07-pi01.php",
+        "quote": "est.: Pi 5 0.048 (no maker figure; a listing's 1.76 oz) + MCC 134 and MCC 128 0.025 each (65 x 56.5 mm boards) + the Winford DINP07-PI01M plate 0.065 (0.125 in FR4, 2.75 x 3.4 in, a 25 mm steel DIN bracket)"
+       }
+      ],
+      "com": [
+       508.8,
+       115.5,
+       443.8
+      ],
+      "bbox": [
+       459.2,
+       557.4,
+       87.9,
+       146.9,
+       410.2,
+       479.8
+      ],
+      "depth_mm": 105.7,
+      "mount": "din",
+      "mount_note": "the DIN plate's clip, the plate square to the panel, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 49.6,
+      "moment_1g_Nm": 0.079
+     },
+     {
+      "name": "USB-RS485 adapter",
+      "mass_kg": 0.03,
+      "sources": [
+       {
+        "key": "rs485",
+        "count": 1,
+        "kg_each": 0.03,
+        "basis": "est.",
+        "url": "",
+        "quote": "est.: a USB dongle on a printed carrier"
+       }
+      ],
+      "com": [
+       466.9,
+       166.5,
+       444.4
+      ],
+      "bbox": [
+       459.2,
+       476.8,
+       151.5,
+       181.5,
+       400.0,
+       490.0
+      ],
+      "depth_mm": 25.1,
+      "mount": "din",
+      "mount_note": "a printed carrier's clip, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 7.7,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail B right",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       187.0,
+       445.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       182.5,
+       191.5,
+       416.0,
+       474.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail C left",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       -129.4,
+       298.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       -133.9,
+       -124.9,
+       269.0,
+       327.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "K1 heater contactor (E-stop, HEAT_EN)",
+      "mass_kg": 0.545,
+      "sources": [
+       {
+        "key": "contactor",
+        "count": 1,
+        "kg_each": 0.545,
+        "basis": "net",
+        "url": "https://static.weg.net/medias/downloadcenter/h43/h0c/WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf",
+        "quote": "WEG CWBS12-33-30: 0.435 kg, \"For control circuit in direct current, add 0.110 kg\" (AutomationDirect ships it at 1.24 lb, 0.562 kg)"
+       }
+      ],
+      "com": [
+       515.1,
+       -101.5,
+       298.9
+      ],
+      "bbox": [
+       454.2,
+       593.4,
+       -123.9,
+       -79.1,
+       259.9,
+       338.4
+      ],
+      "depth_mm": 141.7,
+      "mount": "din",
+      "mount_note": "one DIN clip (44.8 wide), rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 55.9,
+      "moment_1g_Nm": 0.299
+     },
+     {
+      "name": "K2 heater contactor (CN708 limit)",
+      "mass_kg": 0.545,
+      "sources": [
+       {
+        "key": "contactor",
+        "count": 1,
+        "kg_each": 0.545,
+        "basis": "net",
+        "url": "https://static.weg.net/medias/downloadcenter/h43/h0c/WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf",
+        "quote": "WEG CWBS12-33-30: 0.435 kg, \"For control circuit in direct current, add 0.110 kg\" (AutomationDirect ships it at 1.24 lb, 0.562 kg)"
+       }
+      ],
+      "com": [
+       515.1,
+       -55.7,
+       298.9
+      ],
+      "bbox": [
+       454.2,
+       593.4,
+       -78.1,
+       -33.3,
+       259.9,
+       338.4
+      ],
+      "depth_mm": 141.7,
+      "mount": "din",
+      "mount_note": "one DIN clip (44.8 wide), rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 55.9,
+      "moment_1g_Nm": 0.299
+     },
+     {
+      "name": "SSR zone 1: Crydom D1D20 on heat sink",
+      "mass_kg": 0.4285,
+      "sources": [
+       {
+        "key": "d1d20",
+        "count": 1,
+        "kg_each": 0.0755,
+        "basis": "net",
+        "url": "https://www.farnell.com/datasheets/4427472.pdf",
+        "quote": "Crydom D1D20: \"Weight (typical) 2.66 oz (75.5 g)\""
+       },
+       {
+        "key": "hs201dr",
+        "count": 1,
+        "kg_each": 0.353,
+        "basis": "net",
+        "url": "https://www.farnell.com/datasheets/2612615.pdf",
+        "quote": "Crydom HS201DR: \"Weight w/o DIN bracket [lb / gr] 0.71 / 322\"; with its DRK1 DIN kit 353 g (RS [idx])"
+       }
+      ],
+      "com": [
+       514.3,
+       -9.8,
+       298.0
+      ],
+      "bbox": [
+       459.2,
+       568.3,
+       -32.3,
+       12.7,
+       253.9,
+       342.1
+      ],
+      "depth_mm": 116.6,
+      "mount": "din",
+      "mount_note": "the heat sink's DIN clip (45 wide), rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 55.1,
+      "moment_1g_Nm": 0.232
+     },
+     {
+      "name": "Field terminals, DN-T12-A",
+      "mass_kg": 0.3504,
+      "sources": [
+       {
+        "key": "dn_t12",
+        "count": 48,
+        "kg_each": 0.0073,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-T12-A",
+        "quote": "\"Item Shipping Weight: 1.6 lb\"; \"Package of 100\""
+       }
+      ],
+      "com": [
+       475.3,
+       134.5,
+       296.8
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       13.7,
+       255.2,
+       273.2,
+       320.2
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "one clip a terminal, rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 16.1,
+      "moment_1g_Nm": 0.055
+     },
+     {
+      "name": "End clamp, rail C right",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       260.7,
+       298.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       256.2,
+       265.2,
+       269.0,
+       327.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail D left",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       146.6,
+       212.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       142.1,
+       151.1,
+       183.0,
+       241.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "Mains terminals, UT 4",
+      "mass_kg": 0.1624,
+      "sources": [
+       {
+        "key": "dn_t12",
+        "count": 8,
+        "kg_each": 0.0073,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-T12-A",
+        "quote": "\"Item Shipping Weight: 1.6 lb\"; \"Package of 100\""
+       },
+       {
+        "key": "dn_g10",
+        "count": 4,
+        "kg_each": 0.026,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-G10",
+        "quote": "\"Item Shipping Weight: 2.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.8,
+       187.1,
+       211.3
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       152.1,
+       221.6,
+       183.0,
+       241.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "one clip a terminal, rail D",
+      "mount_plane_x": 459.2,
+      "arm_mm": 15.6,
+      "moment_1g_Nm": 0.025
+     },
+     {
+      "name": "DC distribution",
+      "mass_kg": 0.1168,
+      "sources": [
+       {
+        "key": "dn_t12",
+        "count": 16,
+        "kg_each": 0.0073,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-T12-A",
+        "quote": "\"Item Shipping Weight: 1.6 lb\"; \"Package of 100\""
+       }
+      ],
+      "com": [
+       475.3,
+       263.4,
+       210.8
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       222.6,
+       304.1,
+       187.2,
+       234.2
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "one clip a terminal, rail D",
+      "mount_plane_x": 459.2,
+      "arm_mm": 16.1,
+      "moment_1g_Nm": 0.018
+     },
+     {
+      "name": "End clamp, rail D right",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       309.6,
+       212.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       305.1,
+       314.1,
+       183.0,
+       241.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "LRS-350-24 heater supply (24 V 14.6 A)",
+      "mass_kg": 0.76,
+      "sources": [
+       {
+        "key": "lrs350",
+        "count": 1,
+        "kg_each": 0.76,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF",
+        "quote": "PACKING 0.76Kg; 15pcs/12.4Kg/0.67CUFT"
+       }
+      ],
+      "com": [
+       509.0,
+       8.2,
+       199.0
+      ],
+      "bbox": [
+       451.7,
+       566.7,
+       -100.7,
+       114.3,
+       184.1,
+       214.3
+      ],
+      "depth_mm": 115.0,
+      "mount": "side screws",
+      "mount_note": "2 x M4 into its side (Mean Well: 4-M4 L=5, both sides; one row of 2, 150 apart), through the back panel (drawn 2.7 mm; Saginaw's is 11 ga, 3.0 mm)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 57.3,
+      "moment_1g_Nm": 0.427
+     }
+    ],
+    "cabinet": [
+     {
+      "name": "Back panel SCE-24P24 (drawn as a flat 2.7 mm plate on 4 studs; Saginaw's is an 11 ga bent panel, 0.88 in deep)",
+      "mass_kg": 7.7,
+      "drawn_kg": 6.03,
+      "sources": [
+       {
+        "key": "panel",
+        "kg_each": 7.7,
+        "basis": "ship",
+        "url": "https://www.cochranesupply.com/media/assets/product/documents/Saginaw/SCE-24P24.pdf",
+        "quote": "Saginaw SCE-24P24: \"Subpanel, Bent ... 21.00 x 21.00 ... Depth: 0.88\" ... Est. Ship Weight: 17.00 lbs\"; AutomationDirect's cut sheet: \"Thickness 11 gauge\" (https://cdn.automationdirect.com/static/specs/cutsheet/SCE-24P24_cutsheet.pdf) (the drawn solids x 7850 kg/m3: 6.0 kg)"
+       }
+      ],
+      "com": [
+       450.4,
+       124.8,
+       444.8
+      ],
+      "bbox": [
+       449.0,
+       451.7,
+       -141.9,
+       391.5,
+       178.1,
+       711.5
+      ],
+      "mount": "studs",
+      "mount_note": "4 x 1/4 in collar studs welded to the back wall, 60.3 mm from the corners",
+      "arm_mm": 13.4
+     },
+     {
+      "name": "Cabinet body, door, feet, hinges, latches, studs (1.9 mm steel)",
+      "mass_kg": 22.7,
+      "drawn_kg": 18.46,
+      "sources": [
+       {
+        "key": "body",
+        "kg_each": 22.7,
+        "basis": "ship",
+        "url": "https://www.saginawcontrol.com/partnumber_info/?n=SCE-24H2408LP",
+        "quote": "Saginaw SCE-24H2408LP: \"ShipWeight\":50 (lb), \"0.075 In. carbon steel\" (the drawn solids x 7850 kg/m3: 18.5 kg)"
+       }
+      ],
+      "com": [
+       539.4,
+       124.6,
+       445.3
+      ],
+      "bbox": [
+       437.0,
+       651.1,
+       -186.0,
+       429.6,
+       118.0,
+       771.6
+      ],
+      "mount": "stand",
+      "mount_note": "4 welded feet, each bolted to a 30 mm T-slot upright's front face",
+      "arm_mm": 102.4
+     }
+    ],
+    "total": {
+     "mass_kg": 38.61,
+     "wiring_allowance_kg": 1.5,
+     "com": [
+      512.9,
+      107.4,
+      443.4
+     ],
+     "arm_from_posts_mm": 75.9,
+     "moment_1g_Nm": 29.9
+    }
+   },
+   "FT-1": {
+    "states": [
+     "FT-1",
+     "FT-1T3",
+     "FT-1 (bed d40)",
+     "FT-1V"
+    ],
+    "contents": {
+     "safety": true,
+     "heat": true,
+     "pi": true,
+     "zones": 2,
+     "heater_psu": "hrp600",
+     "bed": "t3",
+     "zaber": true,
+     "fan": true
+    },
+    "devices": [
+     {
+      "name": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+      "mass_kg": 0.181,
+      "sources": [
+       {
+        "key": "solo",
+        "count": 1,
+        "kg_each": 0.181,
+        "basis": "ship",
+        "url": "https://www.automationdirect.com/pn/SL4848-VR-D",
+        "quote": "\"Item Shipping Weight: 0.4 lb\" (no net weight published)"
+       }
+      ],
+      "com": [
+       610.0,
+       120.0,
+       544.0
+      ],
+      "bbox": [
+       564.4,
+       654.8,
+       95.6,
+       144.4,
+       519.6,
+       568.4
+      ],
+      "depth_mm": 90.4,
+      "mount": "door cutout",
+      "mount_note": "in a 45 x 45 door cutout, its mounting bracket on the door's back",
+      "mount_plane_x": 640.2,
+      "arm_mm": 30.2,
+      "moment_1g_Nm": 0.054
+     },
+     {
+      "name": "SOLO SL4848-VR-D, zone 2 (block) (door)",
+      "mass_kg": 0.181,
+      "sources": [
+       {
+        "key": "solo",
+        "count": 1,
+        "kg_each": 0.181,
+        "basis": "ship",
+        "url": "https://www.automationdirect.com/pn/SL4848-VR-D",
+        "quote": "\"Item Shipping Weight: 0.4 lb\" (no net weight published)"
+       }
+      ],
+      "com": [
+       610.0,
+       185.0,
+       544.0
+      ],
+      "bbox": [
+       564.4,
+       654.8,
+       160.6,
+       209.4,
+       519.6,
+       568.4
+      ],
+      "depth_mm": 90.4,
+      "mount": "door cutout",
+      "mount_note": "in a 45 x 45 door cutout, its mounting bracket on the door's back",
+      "mount_plane_x": 640.2,
+      "arm_mm": 30.2,
+      "moment_1g_Nm": 0.054
+     },
+     {
+      "name": "CN708 limit controller (K2, latching) (door)",
+      "mass_kg": 0.065,
+      "sources": [
+       {
+        "key": "cn708",
+        "count": 1,
+        "kg_each": 0.065,
+        "basis": "net",
+        "url": "https://assets.omega.com/manuals/M4628.pdf",
+        "quote": "Omega CN708: \"Weight: 2.3 oz (65 g)\""
+       }
+      ],
+      "com": [
+       612.8,
+       260.0,
+       544.0
+      ],
+      "bbox": [
+       573.1,
+       651.1,
+       222.5,
+       297.5,
+       527.0,
+       561.0
+      ],
+      "depth_mm": 78.0,
+      "mount": "door cutout",
+      "mount_note": "in a 71 x 29 door cutout, its mounting bracket on the door's back",
+      "mount_plane_x": 640.2,
+      "arm_mm": 27.4,
+      "moment_1g_Nm": 0.017
+     },
+     {
+      "name": "Wiring duct, top",
+      "mass_kg": 0.2043,
+      "sources": [
+       {
+        "key": "duct_per_m",
+        "count": 0.493,
+        "kg_each": 0.414,
+        "basis": "distributor + est.",
+        "url": "https://www.elliottelectric.com/P/Item/PAN/G1X2LG6/",
+        "quote": "Panduit G1X2LG6 base \"1.275 (lbs/each)\" a 6 ft length (0.316 kg/m) + its C1LG6 cover, est. 0.18 kg a length (0.098 kg/m)"
+       }
+      ],
+      "com": [
+       477.9,
+       105.5,
+       691.5
+      ],
+      "bbox": [
+       451.7,
+       505.5,
+       -141.9,
+       351.5,
+       674.5,
+       708.5
+      ],
+      "depth_mm": 53.8,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel (its base on the panel)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 26.2,
+      "moment_1g_Nm": 0.052
+     },
+     {
+      "name": "Wiring duct, between rails A and B",
+      "mass_kg": 0.2043,
+      "sources": [
+       {
+        "key": "duct_per_m",
+        "count": 0.493,
+        "kg_each": 0.414,
+        "basis": "distributor + est.",
+        "url": "https://www.elliottelectric.com/P/Item/PAN/G1X2LG6/",
+        "quote": "Panduit G1X2LG6 base \"1.275 (lbs/each)\" a 6 ft length (0.316 kg/m) + its C1LG6 cover, est. 0.18 kg a length (0.098 kg/m)"
+       }
+      ],
+      "com": [
+       477.9,
+       105.5,
+       525.0
+      ],
+      "bbox": [
+       451.7,
+       505.5,
+       -141.9,
+       351.5,
+       508.0,
+       542.0
+      ],
+      "depth_mm": 53.8,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel (its base on the panel)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 26.2,
+      "moment_1g_Nm": 0.052
+     },
+     {
+      "name": "Wiring duct, between rails B and C",
+      "mass_kg": 0.2043,
+      "sources": [
+       {
+        "key": "duct_per_m",
+        "count": 0.493,
+        "kg_each": 0.414,
+        "basis": "distributor + est.",
+        "url": "https://www.elliottelectric.com/P/Item/PAN/G1X2LG6/",
+        "quote": "Panduit G1X2LG6 base \"1.275 (lbs/each)\" a 6 ft length (0.316 kg/m) + its C1LG6 cover, est. 0.18 kg a length (0.098 kg/m)"
+       }
+      ],
+      "com": [
+       477.9,
+       105.5,
+       366.0
+      ],
+      "bbox": [
+       451.7,
+       505.5,
+       -141.9,
+       351.5,
+       349.0,
+       383.0
+      ],
+      "depth_mm": 53.8,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel (its base on the panel)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 26.2,
+      "moment_1g_Nm": 0.052
+     },
+     {
+      "name": "Wiring duct, vertical (field cables)",
+      "mass_kg": 0.2208,
+      "sources": [
+       {
+        "key": "duct_per_m",
+        "count": 0.533,
+        "kg_each": 0.414,
+        "basis": "distributor + est.",
+        "url": "https://www.elliottelectric.com/P/Item/PAN/G1X2LG6/",
+        "quote": "Panduit G1X2LG6 base \"1.275 (lbs/each)\" a 6 ft length (0.316 kg/m) + its C1LG6 cover, est. 0.18 kg a length (0.098 kg/m)"
+       }
+      ],
+      "com": [
+       477.8,
+       371.5,
+       445.4
+      ],
+      "bbox": [
+       451.7,
+       505.5,
+       354.5,
+       388.5,
+       178.1,
+       711.5
+      ],
+      "depth_mm": 53.8,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel (its base on the panel)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 26.1,
+      "moment_1g_Nm": 0.057
+     },
+     {
+      "name": "DIN rail A",
+      "mass_kg": 0.1516,
+      "sources": [
+       {
+        "key": "rail_per_m",
+        "count": 0.481,
+        "kg_each": 0.315,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-R35S1",
+        "quote": "\"Item Shipping Weight: 6.94 lb\"; \"1m ... Package of 10\""
+       }
+      ],
+      "com": [
+       454.5,
+       105.1,
+       606.0
+      ],
+      "bbox": [
+       451.7,
+       459.2,
+       -135.9,
+       345.5,
+       588.5,
+       623.5
+      ],
+      "depth_mm": 7.5,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel",
+      "mount_plane_x": 451.7,
+      "arm_mm": 2.8,
+      "moment_1g_Nm": 0.004
+     },
+     {
+      "name": "DIN rail B",
+      "mass_kg": 0.1516,
+      "sources": [
+       {
+        "key": "rail_per_m",
+        "count": 0.481,
+        "kg_each": 0.315,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-R35S1",
+        "quote": "\"Item Shipping Weight: 6.94 lb\"; \"1m ... Package of 10\""
+       }
+      ],
+      "com": [
+       454.5,
+       105.1,
+       445.0
+      ],
+      "bbox": [
+       451.7,
+       459.2,
+       -135.9,
+       345.5,
+       427.5,
+       462.5
+      ],
+      "depth_mm": 7.5,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel",
+      "mount_plane_x": 451.7,
+      "arm_mm": 2.8,
+      "moment_1g_Nm": 0.004
+     },
+     {
+      "name": "DIN rail C",
+      "mass_kg": 0.1516,
+      "sources": [
+       {
+        "key": "rail_per_m",
+        "count": 0.481,
+        "kg_each": 0.315,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-R35S1",
+        "quote": "\"Item Shipping Weight: 6.94 lb\"; \"1m ... Package of 10\""
+       }
+      ],
+      "com": [
+       454.5,
+       105.1,
+       298.0
+      ],
+      "bbox": [
+       451.7,
+       459.2,
+       -135.9,
+       345.5,
+       280.5,
+       315.5
+      ],
+      "depth_mm": 7.5,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel",
+      "mount_plane_x": 451.7,
+      "arm_mm": 2.8,
+      "moment_1g_Nm": 0.004
+     },
+     {
+      "name": "DIN rail D",
+      "mass_kg": 0.0672,
+      "sources": [
+       {
+        "key": "rail_per_m",
+        "count": 0.213,
+        "kg_each": 0.315,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-R35S1",
+        "quote": "\"Item Shipping Weight: 6.94 lb\"; \"1m ... Package of 10\""
+       }
+      ],
+      "com": [
+       454.5,
+       247.4,
+       212.0
+      ],
+      "bbox": [
+       451.7,
+       459.2,
+       140.1,
+       353.5,
+       194.5,
+       229.5
+      ],
+      "depth_mm": 7.5,
+      "mount": "panel screws",
+      "mount_note": "screwed flat to the panel",
+      "mount_plane_x": 451.7,
+      "arm_mm": 2.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail A left",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       -129.4,
+       606.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       -133.9,
+       -124.9,
+       577.0,
+       635.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "Q1 main breaker, 2-pole 20 A",
+      "mass_kg": 0.272,
+      "sources": [
+       {
+        "key": "breaker_2p",
+        "count": 1,
+        "kg_each": 0.272,
+        "basis": "net",
+        "url": "https://cdn.automationdirect.com/static/specs/eatonfazna.pdf",
+        "quote": "Eaton FAZ-NA: \"Weight 1 pole 0.3 lb (136g) 2 pole 0.6 lb (272g)\""
+       }
+      ],
+      "com": [
+       483.6,
+       -106.2,
+       606.3
+      ],
+      "bbox": [
+       453.7,
+       526.7,
+       -123.9,
+       -88.5,
+       553.8,
+       658.8
+      ],
+      "depth_mm": 75.0,
+      "mount": "din",
+      "mount_note": "one DIN clip (35.4 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 24.4,
+      "moment_1g_Nm": 0.065
+     },
+     {
+      "name": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA)",
+      "mass_kg": 0.136,
+      "sources": [
+       {
+        "key": "breaker_1p",
+        "count": 1,
+        "kg_each": 0.136,
+        "basis": "net",
+        "url": "https://cdn.automationdirect.com/static/specs/eatonfazna.pdf",
+        "quote": "Eaton FAZ-NA: \"Weight 1 pole 0.3 lb (136g)\""
+       }
+      ],
+      "com": [
+       483.6,
+       -78.7,
+       606.3
+      ],
+      "bbox": [
+       453.7,
+       526.7,
+       -87.5,
+       -69.8,
+       553.8,
+       658.8
+      ],
+      "depth_mm": 75.0,
+      "mount": "din",
+      "mount_note": "one DIN clip (17.7 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 24.4,
+      "moment_1g_Nm": 0.033
+     },
+     {
+      "name": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA)",
+      "mass_kg": 0.136,
+      "sources": [
+       {
+        "key": "breaker_1p",
+        "count": 1,
+        "kg_each": 0.136,
+        "basis": "net",
+        "url": "https://cdn.automationdirect.com/static/specs/eatonfazna.pdf",
+        "quote": "Eaton FAZ-NA: \"Weight 1 pole 0.3 lb (136g)\""
+       }
+      ],
+      "com": [
+       483.6,
+       -60.0,
+       606.3
+      ],
+      "bbox": [
+       453.7,
+       526.7,
+       -68.8,
+       -51.1,
+       553.8,
+       658.8
+      ],
+      "depth_mm": 75.0,
+      "mount": "din",
+      "mount_note": "one DIN clip (17.7 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 24.4,
+      "moment_1g_Nm": 0.033
+     },
+     {
+      "name": "Q4 breaker, heater supply (FAZ-C10-1-NA)",
+      "mass_kg": 0.136,
+      "sources": [
+       {
+        "key": "breaker_1p",
+        "count": 1,
+        "kg_each": 0.136,
+        "basis": "net",
+        "url": "https://cdn.automationdirect.com/static/specs/eatonfazna.pdf",
+        "quote": "Eaton FAZ-NA: \"Weight 1 pole 0.3 lb (136g)\""
+       }
+      ],
+      "com": [
+       483.6,
+       -41.3,
+       606.3
+      ],
+      "bbox": [
+       453.7,
+       526.7,
+       -50.1,
+       -32.4,
+       553.8,
+       658.8
+      ],
+      "depth_mm": 75.0,
+      "mount": "din",
+      "mount_note": "one DIN clip (17.7 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 24.4,
+      "moment_1g_Nm": 0.033
+     },
+     {
+      "name": "SDR-240-24, 24 V control supply",
+      "mass_kg": 1.03,
+      "sources": [
+       {
+        "key": "sdr240",
+        "count": 1,
+        "kg_each": 1.03,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-SPEC.PDF",
+        "quote": "PACKING 1.03Kg; 12pcs/13.4Kg/1.22CUFT"
+       }
+      ],
+      "com": [
+       516.9,
+       0.1,
+       605.7
+      ],
+      "bbox": [
+       454.7,
+       578.5,
+       -31.4,
+       31.6,
+       544.0,
+       669.2
+      ],
+      "depth_mm": 126.8,
+      "mount": "din",
+      "mount_note": "one DIN clip on its rear bracket (63 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 57.7,
+      "moment_1g_Nm": 0.583
+     },
+     {
+      "name": "HDR-150-15, the head's +15 V rail",
+      "mass_kg": 0.31,
+      "sources": [
+       {
+        "key": "hdr150",
+        "count": 1,
+        "kg_each": 0.31,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF",
+        "quote": "PACKING 0.31Kg; 32pcs/11Kg/1.0CUFT"
+       }
+      ],
+      "com": [
+       482.6,
+       85.1,
+       606.0
+      ],
+      "bbox": [
+       459.2,
+       513.2,
+       32.6,
+       137.6,
+       561.0,
+       651.0
+      ],
+      "depth_mm": 61.5,
+      "mount": "din",
+      "mount_note": "one DIN clip (105 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 23.4,
+      "moment_1g_Nm": 0.071
+     },
+     {
+      "name": "HDR-150-15, the head's -15 V rail",
+      "mass_kg": 0.31,
+      "sources": [
+       {
+        "key": "hdr150",
+        "count": 1,
+        "kg_each": 0.31,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF",
+        "quote": "PACKING 0.31Kg; 32pcs/11Kg/1.0CUFT"
+       }
+      ],
+      "com": [
+       482.6,
+       191.1,
+       606.0
+      ],
+      "bbox": [
+       459.2,
+       513.2,
+       138.6,
+       243.6,
+       561.0,
+       651.0
+      ],
+      "depth_mm": 61.5,
+      "mount": "din",
+      "mount_note": "one DIN clip (105 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 23.4,
+      "moment_1g_Nm": 0.071
+     },
+     {
+      "name": "HDR-60-5, 5 V for the Pi node",
+      "mass_kg": 0.19,
+      "sources": [
+       {
+        "key": "hdr60",
+        "count": 1,
+        "kg_each": 0.19,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF",
+        "quote": "PACKING 190g;60pcs/13Kg/0.91CUFT"
+       }
+      ],
+      "com": [
+       482.9,
+       270.9,
+       605.9
+      ],
+      "bbox": [
+       459.2,
+       513.9,
+       244.6,
+       297.1,
+       560.8,
+       650.9
+      ],
+      "depth_mm": 62.2,
+      "mount": "din",
+      "mount_note": "one DIN clip (52.5 wide), rail A",
+      "mount_plane_x": 459.2,
+      "arm_mm": 23.7,
+      "moment_1g_Nm": 0.044
+     },
+     {
+      "name": "End clamp, rail A right",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       302.6,
+       606.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       298.1,
+       307.1,
+       577.0,
+       635.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail B left",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       -129.4,
+       445.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       -133.9,
+       -124.9,
+       416.0,
+       474.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "Safety relay box: Omron G9SE-201",
+      "mass_kg": 0.15,
+      "sources": [
+       {
+        "key": "g9se",
+        "count": 1,
+        "kg_each": 0.15,
+        "basis": "net",
+        "url": "https://files.omron.eu/downloads/latest/datasheet/en/j198_g9se_safety_relay_unit_datasheet_en.pdf",
+        "quote": "Omron G9SE-201: \"Weight approx. 150 g\""
+       }
+      ],
+      "com": [
+       511.8,
+       -115.2,
+       445.4
+      ],
+      "bbox": [
+       459.2,
+       568.2,
+       -123.9,
+       -106.4,
+       383.0,
+       507.0
+      ],
+      "depth_mm": 116.5,
+      "mount": "din",
+      "mount_note": "one DIN clip (17.5 wide), rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 52.6,
+      "moment_1g_Nm": 0.077
+     },
+     {
+      "name": "K3, K4: PLC-RSC-24DC/21 relays",
+      "mass_kg": 0.0743,
+      "sources": [
+       {
+        "key": "plc_rsc",
+        "count": 2,
+        "kg_each": 0.0311,
+        "basis": "net [idx]",
+        "url": "https://www.phoenixcontact.com/en-us/products/relay-module-plc-rsc-24dc-21-2966171",
+        "quote": "Phoenix 2966171: 31.06 g without packing"
+       },
+       {
+        "key": "plc_atp",
+        "count": 1,
+        "kg_each": 0.01215,
+        "basis": "net [idx]",
+        "url": "https://www.phoenixcontact.com/en-ie/products/separating-plate-plc-atp-bk-2966841",
+        "quote": "Phoenix 2966841 (a 2 mm separating plate): 12.151 g without packing"
+       }
+      ],
+      "com": [
+       494.5,
+       -97.2,
+       441.9
+      ],
+      "bbox": [
+       452.9,
+       546.2,
+       -105.4,
+       -89.0,
+       391.3,
+       488.7
+      ],
+      "depth_mm": 94.5,
+      "mount": "din",
+      "mount_note": "two 6.2 mm clips, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 35.3,
+      "moment_1g_Nm": 0.026
+     },
+     {
+      "name": "Pi output relays (8 x PLC-RSC-24DC/21)",
+      "mass_kg": 0.261,
+      "sources": [
+       {
+        "key": "plc_rsc",
+        "count": 8,
+        "kg_each": 0.0311,
+        "basis": "net [idx]",
+        "url": "https://www.phoenixcontact.com/en-us/products/relay-module-plc-rsc-24dc-21-2966171",
+        "quote": "Phoenix 2966171: 31.06 g without packing"
+       },
+       {
+        "key": "plc_atp",
+        "count": 1,
+        "kg_each": 0.01215,
+        "basis": "net [idx]",
+        "url": "https://www.phoenixcontact.com/en-ie/products/separating-plate-plc-atp-bk-2966841",
+        "quote": "Phoenix 2966841 (a 2 mm separating plate): 12.151 g without packing"
+       }
+      ],
+      "com": [
+       493.8,
+       -61.2,
+       442.0
+      ],
+      "bbox": [
+       452.9,
+       546.2,
+       -88.0,
+       -34.4,
+       391.3,
+       488.7
+      ],
+      "depth_mm": 94.5,
+      "mount": "din",
+      "mount_note": "eight 6.2 mm clips, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 34.6,
+      "moment_1g_Nm": 0.089
+     },
+     {
+      "name": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000)",
+      "mass_kg": 0.2784,
+      "sources": [
+       {
+        "key": "mos",
+        "count": 8,
+        "kg_each": 0.0348,
+        "basis": "net",
+        "url": "https://uk.misumi-ec.com/pdf/ds/WML1/8937920000_MOS_5VTTL_24VDC_0_1A_en.pdf",
+        "quote": "Weidm\u00fcller 8937920000: \"Net weight 34.8 g\""
+       }
+      ],
+      "com": [
+       500.9,
+       -9.0,
+       445.9
+      ],
+      "bbox": [
+       452.2,
+       549.5,
+       -33.4,
+       15.3,
+       402.7,
+       490.5
+      ],
+      "depth_mm": 97.8,
+      "mount": "din",
+      "mount_note": "eight 6.1 mm clips, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 41.7,
+      "moment_1g_Nm": 0.114
+     },
+     {
+      "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier",
+      "mass_kg": 0.09,
+      "sources": [
+       {
+        "key": "opto16",
+        "count": 1,
+        "kg_each": 0.09,
+        "basis": "est.",
+        "url": "https://www.phoenixcontact.com/us/products/2906225/pdf",
+        "quote": "est.: the bare 16-channel board 0.05 + its UM 72 carrier 0.042 (64.5 mm of UM 72 profile, 890.63 g a 2 m piece [idx], and two side elements, 6.7 g each [idx])"
+       }
+      ],
+      "com": [
+       479.8,
+       52.3,
+       443.5
+      ],
+      "bbox": [
+       453.7,
+       506.8,
+       16.4,
+       86.9,
+       400.2,
+       489.8
+      ],
+      "depth_mm": 55.1,
+      "mount": "din",
+      "mount_note": "the UM 72 profile's clip, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 20.6,
+      "moment_1g_Nm": 0.018
+     },
+     {
+      "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128",
+      "mass_kg": 0.163,
+      "sources": [
+       {
+        "key": "pi_node",
+        "count": 1,
+        "kg_each": 0.163,
+        "basis": "est.",
+        "url": "https://www.winford.com/products/dinp07-pi01.php",
+        "quote": "est.: Pi 5 0.048 (no maker figure; a listing's 1.76 oz) + MCC 134 and MCC 128 0.025 each (65 x 56.5 mm boards) + the Winford DINP07-PI01M plate 0.065 (0.125 in FR4, 2.75 x 3.4 in, a 25 mm steel DIN bracket)"
+       }
+      ],
+      "com": [
+       508.8,
+       115.5,
+       443.8
+      ],
+      "bbox": [
+       459.2,
+       557.4,
+       87.9,
+       146.9,
+       410.2,
+       479.8
+      ],
+      "depth_mm": 105.7,
+      "mount": "din",
+      "mount_note": "the DIN plate's clip, the plate square to the panel, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 49.6,
+      "moment_1g_Nm": 0.079
+     },
+     {
+      "name": "USB-RS485 adapter",
+      "mass_kg": 0.03,
+      "sources": [
+       {
+        "key": "rs485",
+        "count": 1,
+        "kg_each": 0.03,
+        "basis": "est.",
+        "url": "",
+        "quote": "est.: a USB dongle on a printed carrier"
+       }
+      ],
+      "com": [
+       466.9,
+       166.5,
+       444.4
+      ],
+      "bbox": [
+       459.2,
+       476.8,
+       151.5,
+       181.5,
+       400.0,
+       490.0
+      ],
+      "depth_mm": 25.1,
+      "mount": "din",
+      "mount_note": "a printed carrier's clip, rail B",
+      "mount_plane_x": 459.2,
+      "arm_mm": 7.7,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail B right",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       187.0,
+       445.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       182.5,
+       191.5,
+       416.0,
+       474.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail C left",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       -129.4,
+       298.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       -133.9,
+       -124.9,
+       269.0,
+       327.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "K1 heater contactor (E-stop, HEAT_EN)",
+      "mass_kg": 0.545,
+      "sources": [
+       {
+        "key": "contactor",
+        "count": 1,
+        "kg_each": 0.545,
+        "basis": "net",
+        "url": "https://static.weg.net/medias/downloadcenter/h43/h0c/WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf",
+        "quote": "WEG CWBS12-33-30: 0.435 kg, \"For control circuit in direct current, add 0.110 kg\" (AutomationDirect ships it at 1.24 lb, 0.562 kg)"
+       }
+      ],
+      "com": [
+       515.1,
+       -101.5,
+       298.9
+      ],
+      "bbox": [
+       454.2,
+       593.4,
+       -123.9,
+       -79.1,
+       259.9,
+       338.4
+      ],
+      "depth_mm": 141.7,
+      "mount": "din",
+      "mount_note": "one DIN clip (44.8 wide), rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 55.9,
+      "moment_1g_Nm": 0.299
+     },
+     {
+      "name": "K2 heater contactor (CN708 limit)",
+      "mass_kg": 0.545,
+      "sources": [
+       {
+        "key": "contactor",
+        "count": 1,
+        "kg_each": 0.545,
+        "basis": "net",
+        "url": "https://static.weg.net/medias/downloadcenter/h43/h0c/WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf",
+        "quote": "WEG CWBS12-33-30: 0.435 kg, \"For control circuit in direct current, add 0.110 kg\" (AutomationDirect ships it at 1.24 lb, 0.562 kg)"
+       }
+      ],
+      "com": [
+       515.1,
+       -55.7,
+       298.9
+      ],
+      "bbox": [
+       454.2,
+       593.4,
+       -78.1,
+       -33.3,
+       259.9,
+       338.4
+      ],
+      "depth_mm": 141.7,
+      "mount": "din",
+      "mount_note": "one DIN clip (44.8 wide), rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 55.9,
+      "moment_1g_Nm": 0.299
+     },
+     {
+      "name": "SSR zone 1: Crydom D1D20 on heat sink",
+      "mass_kg": 0.4285,
+      "sources": [
+       {
+        "key": "d1d20",
+        "count": 1,
+        "kg_each": 0.0755,
+        "basis": "net",
+        "url": "https://www.farnell.com/datasheets/4427472.pdf",
+        "quote": "Crydom D1D20: \"Weight (typical) 2.66 oz (75.5 g)\""
+       },
+       {
+        "key": "hs201dr",
+        "count": 1,
+        "kg_each": 0.353,
+        "basis": "net",
+        "url": "https://www.farnell.com/datasheets/2612615.pdf",
+        "quote": "Crydom HS201DR: \"Weight w/o DIN bracket [lb / gr] 0.71 / 322\"; with its DRK1 DIN kit 353 g (RS [idx])"
+       }
+      ],
+      "com": [
+       514.3,
+       -9.8,
+       298.0
+      ],
+      "bbox": [
+       459.2,
+       568.3,
+       -32.3,
+       12.7,
+       253.9,
+       342.1
+      ],
+      "depth_mm": 116.6,
+      "mount": "din",
+      "mount_note": "the heat sink's DIN clip (45 wide), rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 55.1,
+      "moment_1g_Nm": 0.232
+     },
+     {
+      "name": "SSR zone 2: Crydom D1D20 on heat sink",
+      "mass_kg": 0.4285,
+      "sources": [
+       {
+        "key": "d1d20",
+        "count": 1,
+        "kg_each": 0.0755,
+        "basis": "net",
+        "url": "https://www.farnell.com/datasheets/4427472.pdf",
+        "quote": "Crydom D1D20: \"Weight (typical) 2.66 oz (75.5 g)\""
+       },
+       {
+        "key": "hs201dr",
+        "count": 1,
+        "kg_each": 0.353,
+        "basis": "net",
+        "url": "https://www.farnell.com/datasheets/2612615.pdf",
+        "quote": "Crydom HS201DR: \"Weight w/o DIN bracket [lb / gr] 0.71 / 322\"; with its DRK1 DIN kit 353 g (RS [idx])"
+       }
+      ],
+      "com": [
+       514.3,
+       36.2,
+       298.0
+      ],
+      "bbox": [
+       459.2,
+       568.3,
+       13.7,
+       58.7,
+       253.9,
+       342.1
+      ],
+      "depth_mm": 116.6,
+      "mount": "din",
+      "mount_note": "the heat sink's DIN clip (45 wide), rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 55.1,
+      "moment_1g_Nm": 0.232
+     },
+     {
+      "name": "Field terminals, DN-T12-A",
+      "mass_kg": 0.3504,
+      "sources": [
+       {
+        "key": "dn_t12",
+        "count": 48,
+        "kg_each": 0.0073,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-T12-A",
+        "quote": "\"Item Shipping Weight: 1.6 lb\"; \"Package of 100\""
+       }
+      ],
+      "com": [
+       475.3,
+       180.5,
+       296.8
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       59.7,
+       301.2,
+       273.2,
+       320.2
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "one clip a terminal, rail C",
+      "mount_plane_x": 459.2,
+      "arm_mm": 16.1,
+      "moment_1g_Nm": 0.055
+     },
+     {
+      "name": "End clamp, rail C right",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       306.7,
+       298.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       302.2,
+       311.2,
+       269.0,
+       327.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "End clamp, rail D left",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       146.6,
+       212.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       142.1,
+       151.1,
+       183.0,
+       241.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "Mains terminals, UT 4",
+      "mass_kg": 0.1624,
+      "sources": [
+       {
+        "key": "dn_t12",
+        "count": 8,
+        "kg_each": 0.0073,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-T12-A",
+        "quote": "\"Item Shipping Weight: 1.6 lb\"; \"Package of 100\""
+       },
+       {
+        "key": "dn_g10",
+        "count": 4,
+        "kg_each": 0.026,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-G10",
+        "quote": "\"Item Shipping Weight: 2.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.8,
+       187.1,
+       211.3
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       152.1,
+       221.6,
+       183.0,
+       241.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "one clip a terminal, rail D",
+      "mount_plane_x": 459.2,
+      "arm_mm": 15.6,
+      "moment_1g_Nm": 0.025
+     },
+     {
+      "name": "DC distribution",
+      "mass_kg": 0.1168,
+      "sources": [
+       {
+        "key": "dn_t12",
+        "count": 16,
+        "kg_each": 0.0073,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-T12-A",
+        "quote": "\"Item Shipping Weight: 1.6 lb\"; \"Package of 100\""
+       }
+      ],
+      "com": [
+       475.3,
+       263.4,
+       210.8
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       222.6,
+       304.1,
+       187.2,
+       234.2
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "one clip a terminal, rail D",
+      "mount_plane_x": 459.2,
+      "arm_mm": 16.1,
+      "moment_1g_Nm": 0.018
+     },
+     {
+      "name": "DDR-30G-12, 12 V for the hopper's vibration motor (M3)",
+      "mass_kg": 0.12,
+      "sources": [
+       {
+        "key": "ddr30",
+        "count": 1,
+        "kg_each": 0.12,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF",
+        "quote": "PACKING 0.12Kg;96pcs/12.5Kg/1.1CUFT"
+       }
+      ],
+      "com": [
+       482.9,
+       322.6,
+       212.0
+      ],
+      "bbox": [
+       459.2,
+       513.9,
+       305.1,
+       340.1,
+       166.8,
+       256.9
+      ],
+      "depth_mm": 62.2,
+      "mount": "din",
+      "mount_note": "one DIN clip (35 wide), rail D",
+      "mount_plane_x": 459.2,
+      "arm_mm": 23.7,
+      "moment_1g_Nm": 0.028
+     },
+     {
+      "name": "End clamp, rail D right",
+      "mass_kg": 0.017,
+      "sources": [
+       {
+        "key": "dn_eb35",
+        "count": 1,
+        "kg_each": 0.017,
+        "basis": "ship/pack",
+        "url": "https://www.automationdirect.com/pn/DN-EB35",
+        "quote": "\"Item Shipping Weight: 1.87 lb\"; \"Package of 50\""
+       }
+      ],
+      "com": [
+       474.0,
+       345.6,
+       212.0
+      ],
+      "bbox": [
+       459.2,
+       495.2,
+       341.1,
+       350.1,
+       183.0,
+       241.0
+      ],
+      "depth_mm": 43.5,
+      "mount": "din",
+      "mount_note": "clamped to its rail by a screw",
+      "mount_plane_x": 459.2,
+      "arm_mm": 14.8,
+      "moment_1g_Nm": 0.002
+     },
+     {
+      "name": "HRP-600-24 heater supply (24 V 27 A)",
+      "mass_kg": 1.5,
+      "sources": [
+       {
+        "key": "hrp600",
+        "count": 1,
+        "kg_each": 1.5,
+        "basis": "net",
+        "url": "https://www.meanwell.com/Upload/PDF/HRP-600/HRP-600-SPEC.PDF",
+        "quote": "PACKING 1.5Kg;8pcs/13Kg/1.34CUFT"
+       }
+      ],
+      "com": [
+       504.2,
+       8.9,
+       215.6
+      ],
+      "bbox": [
+       451.7,
+       556.7,
+       -111.7,
+       132.8,
+       184.1,
+       247.8
+      ],
+      "depth_mm": 105.0,
+      "mount": "side screws",
+      "mount_note": "4 x M4 into its side (Mean Well: 8-M4 L=4, both sides; 2 rows 38.3 apart), through the back panel (drawn 2.7 mm; Saginaw's is 11 ga, 3.0 mm)",
+      "mount_plane_x": 451.7,
+      "arm_mm": 52.5,
+      "moment_1g_Nm": 0.773
+     }
+    ],
+    "cabinet": [
+     {
+      "name": "Back panel SCE-24P24 (drawn as a flat 2.7 mm plate on 4 studs; Saginaw's is an 11 ga bent panel, 0.88 in deep)",
+      "mass_kg": 7.7,
+      "drawn_kg": 6.03,
+      "sources": [
+       {
+        "key": "panel",
+        "kg_each": 7.7,
+        "basis": "ship",
+        "url": "https://www.cochranesupply.com/media/assets/product/documents/Saginaw/SCE-24P24.pdf",
+        "quote": "Saginaw SCE-24P24: \"Subpanel, Bent ... 21.00 x 21.00 ... Depth: 0.88\" ... Est. Ship Weight: 17.00 lbs\"; AutomationDirect's cut sheet: \"Thickness 11 gauge\" (https://cdn.automationdirect.com/static/specs/cutsheet/SCE-24P24_cutsheet.pdf) (the drawn solids x 7850 kg/m3: 6.0 kg)"
+       }
+      ],
+      "com": [
+       450.4,
+       124.8,
+       444.8
+      ],
+      "bbox": [
+       449.0,
+       451.7,
+       -141.9,
+       391.5,
+       178.1,
+       711.5
+      ],
+      "mount": "studs",
+      "mount_note": "4 x 1/4 in collar studs welded to the back wall, 60.3 mm from the corners",
+      "arm_mm": 13.4
+     },
+     {
+      "name": "Cabinet body, door, feet, hinges, latches, studs (1.9 mm steel)",
+      "mass_kg": 22.7,
+      "drawn_kg": 18.43,
+      "sources": [
+       {
+        "key": "body",
+        "kg_each": 22.7,
+        "basis": "ship",
+        "url": "https://www.saginawcontrol.com/partnumber_info/?n=SCE-24H2408LP",
+        "quote": "Saginaw SCE-24H2408LP: \"ShipWeight\":50 (lb), \"0.075 In. carbon steel\" (the drawn solids x 7850 kg/m3: 18.4 kg)"
+       }
+      ],
+      "com": [
+       539.2,
+       124.5,
+       445.1
+      ],
+      "bbox": [
+       437.0,
+       651.1,
+       -186.0,
+       429.6,
+       118.0,
+       771.6
+      ],
+      "mount": "stand",
+      "mount_note": "4 welded feet, each bolted to a 30 mm T-slot upright's front face",
+      "arm_mm": 102.2
+     }
+    ],
+    "total": {
+     "mass_kg": 40.08,
+     "wiring_allowance_kg": 1.5,
+     "com": [
+      512.9,
+      106.2,
+      437.6
+     ],
+     "arm_from_posts_mm": 75.9,
+     "moment_1g_Nm": 31.0
+    }
+   }
+  },
+  "machine": {
+   "fan": {
+    "name": "120 mm fan, ebm-papst 4414 F with its LZ30-4 guard, on the bent bracket (E7)",
+    "mass_kg": 0.225,
+    "bracket_kg": 0.098,
+    "sources": [
+     {
+      "key": "fan4414",
+      "kg_each": 0.175,
+      "basis": "net",
+      "url": "https://www.farnell.com/datasheets/1763679.pdf",
+      "quote": "ebm-papst 4414 F: \"Mass 0.175 kg\"; \"Speed [min-1] 2900\""
+     },
+     {
+      "key": "lz30",
+      "kg_each": 0.05,
+      "basis": "distributor [idx]",
+      "url": "https://ie.farnell.com/ebm-papst/lz30-4/fan-guard-119mm-steel/dp/2748460",
+      "quote": "Farnell: \"Weight (kg):.05\""
+     }
+    ],
+    "mount": "two 18 mm feet of a bent 2 mm 5052 bracket on the box's back wall (FT-1) or the cube's back plate (FT-1V); the fan's 4 corner screws through the bracket's plate",
+    "arm_mm": 39.8,
+    "moment_1g_Nm": 0.088,
+    "states": "FT-1, FT-1T3 (box wall), FT-1V (cube back plate)"
+   },
+   "stack": {
+    "name": "Stack light, PATLITE LR4-302WJNW-RYG, on its 3 mm 6061 plate on the back-right post's top (S1)",
+    "mass_kg": 0.17,
+    "sources": [
+     {
+      "key": "lr4",
+      "kg_each": 0.17,
+      "basis": "net",
+      "url": "https://cdn.automationdirect.com/static/specs/patlite40mmlr4.pdf",
+      "quote": "PATLITE LR4-302WJNW-RYG: \"170 [6.0]\" under \"Weight g [oz]\""
+     }
+    ],
+    "mount": "3 studs through the plate; the plate (50 wide) on the post's top by one M6 into its core",
+    "arm_mm": 45.0,
+    "height_mm": 219.0,
+    "moment_1g_Nm": 0.075,
+    "states": "S2 onward"
+   }
+  }
+ },
+ "screen": {
+  "utc": "2026-12-12 08:55",
+  "shock": {
+   "pulses": [
+    [
+     10.0,
+     11.0
+    ],
+    [
+     30.0,
+     6.0
+    ]
+   ],
+   "shape": "half-sine",
+   "zeta": 0.05,
+   "label": "IEC 60721-3-2:2018 class 2M4",
+   "src": "IEC 60721-3-2:2018 (Corrigendum 2, 2022), Table 5, class 2M4, its mildest transportation-and-handling class: \"half sine pulse of 100 m/s2 and 11 ms\" and \"300 m/s2 and 6 ms\", \"Both shocks would normally be used to encompass different aspects of the shock environment\"; each applied as an IEC 60068-2-27 test Ea pulse along both directions of each axis. IEC 60068-2-27's own severity tables are not free to read; this class is.",
+   "url": "https://cdn.standards.iteh.ai/samples/105231/b6c2cadf0a64420cb91ecace2021f80a/IEC-60721-3-2-2018-COR2-2022.pdf"
+  },
+  "srs_max_g": 49.54,
+  "srs_max_at_hz": 135.3,
+  "rows": [
+   {
+    "layout": "FT-0",
+    "name": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+    "mass_kg": 0.181,
+    "arm_mm": 30.2,
+    "mount": "door cutout",
+    "M1g_Nm": 0.054,
+    "Msh_Nm": 2.71,
+    "flags": [],
+    "clamp_shock_N": 89.7
+   },
+   {
+    "layout": "FT-0",
+    "name": "CN708 limit controller (K2, latching) (door)",
+    "mass_kg": 0.065,
+    "arm_mm": 27.4,
+    "mount": "door cutout",
+    "M1g_Nm": 0.017,
+    "Msh_Nm": 0.883,
+    "flags": [],
+    "clamp_shock_N": 32.2
+   },
+   {
+    "layout": "FT-0",
+    "name": "Wiring duct, top",
+    "mass_kg": 0.2043,
+    "arm_mm": 26.2,
+    "mount": "panel screws",
+    "M1g_Nm": 0.053,
+    "Msh_Nm": 2.654,
+    "flags": []
+   },
+   {
+    "layout": "FT-0",
+    "name": "Wiring duct, between rails A and B",
+    "mass_kg": 0.2043,
+    "arm_mm": 26.2,
+    "mount": "panel screws",
+    "M1g_Nm": 0.053,
+    "Msh_Nm": 2.654,
+    "flags": []
+   },
+   {
+    "layout": "FT-0",
+    "name": "Wiring duct, between rails B and C",
+    "mass_kg": 0.2043,
+    "arm_mm": 26.2,
+    "mount": "panel screws",
+    "M1g_Nm": 0.053,
+    "Msh_Nm": 2.654,
+    "flags": []
+   },
+   {
+    "layout": "FT-0",
+    "name": "Wiring duct, vertical (field cables)",
+    "mass_kg": 0.2208,
+    "arm_mm": 26.1,
+    "mount": "panel screws",
+    "M1g_Nm": 0.057,
+    "Msh_Nm": 2.857,
+    "flags": []
+   },
+   {
+    "layout": "FT-0",
+    "name": "DIN rail A",
+    "mass_kg": 0.1516,
+    "arm_mm": 2.8,
+    "mount": "panel screws",
+    "M1g_Nm": 0.004,
+    "Msh_Nm": 0.21,
+    "flags": []
+   },
+   {
+    "layout": "FT-0",
+    "name": "DIN rail B",
+    "mass_kg": 0.1516,
+    "arm_mm": 2.8,
+    "mount": "panel screws",
+    "M1g_Nm": 0.004,
+    "Msh_Nm": 0.21,
+    "flags": []
+   },
+   {
+    "layout": "FT-0",
+    "name": "DIN rail C",
+    "mass_kg": 0.1516,
+    "arm_mm": 2.8,
+    "mount": "panel screws",
+    "M1g_Nm": 0.004,
+    "Msh_Nm": 0.21,
+    "flags": []
+   },
+   {
+    "layout": "FT-0",
+    "name": "DIN rail D",
+    "mass_kg": 0.0672,
+    "arm_mm": 2.8,
+    "mount": "panel screws",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.093,
+    "flags": []
+   },
+   {
+    "layout": "FT-0",
+    "name": "End clamp, rail A left",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "Q1 main breaker, 2-pole 20 A",
+    "mass_kg": 0.272,
+    "arm_mm": 24.4,
+    "mount": "din",
+    "M1g_Nm": 0.065,
+    "Msh_Nm": 3.291,
+    "flags": [],
+    "hook_1g_N": 2.2,
+    "hook_shock_N": 109.7,
+    "pull_shock_N": 132.2
+   },
+   {
+    "layout": "FT-0",
+    "name": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA)",
+    "mass_kg": 0.136,
+    "arm_mm": 24.4,
+    "mount": "din",
+    "M1g_Nm": 0.033,
+    "Msh_Nm": 1.645,
+    "flags": [],
+    "hook_1g_N": 1.1,
+    "hook_shock_N": 54.8,
+    "pull_shock_N": 66.1
+   },
+   {
+    "layout": "FT-0",
+    "name": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA)",
+    "mass_kg": 0.136,
+    "arm_mm": 24.4,
+    "mount": "din",
+    "M1g_Nm": 0.033,
+    "Msh_Nm": 1.645,
+    "flags": [],
+    "hook_1g_N": 1.1,
+    "hook_shock_N": 54.8,
+    "pull_shock_N": 66.1
+   },
+   {
+    "layout": "FT-0",
+    "name": "Q4 breaker, heater supply (FAZ-C10-1-NA)",
+    "mass_kg": 0.136,
+    "arm_mm": 24.4,
+    "mount": "din",
+    "M1g_Nm": 0.033,
+    "Msh_Nm": 1.645,
+    "flags": [],
+    "hook_1g_N": 1.1,
+    "hook_shock_N": 54.8,
+    "pull_shock_N": 66.1
+   },
+   {
+    "layout": "FT-0",
+    "name": "SDR-240-24, 24 V control supply",
+    "mass_kg": 1.03,
+    "arm_mm": 57.7,
+    "mount": "din",
+    "M1g_Nm": 0.583,
+    "Msh_Nm": 29.468,
+    "flags": [
+     "single DIN clip under a heavy part (>= 0.5 kg)",
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 19.4,
+    "hook_shock_N": 982.3,
+    "pull_shock_N": 500.6
+   },
+   {
+    "layout": "FT-0",
+    "name": "HDR-150-15, the head's +15 V rail",
+    "mass_kg": 0.31,
+    "arm_mm": 23.4,
+    "mount": "din",
+    "M1g_Nm": 0.071,
+    "Msh_Nm": 3.597,
+    "flags": [],
+    "hook_1g_N": 2.4,
+    "hook_shock_N": 119.9,
+    "pull_shock_N": 150.7
+   },
+   {
+    "layout": "FT-0",
+    "name": "HDR-150-15, the head's -15 V rail",
+    "mass_kg": 0.31,
+    "arm_mm": 23.4,
+    "mount": "din",
+    "M1g_Nm": 0.071,
+    "Msh_Nm": 3.597,
+    "flags": [],
+    "hook_1g_N": 2.4,
+    "hook_shock_N": 119.9,
+    "pull_shock_N": 150.7
+   },
+   {
+    "layout": "FT-0",
+    "name": "HDR-60-5, 5 V for the Pi node",
+    "mass_kg": 0.19,
+    "arm_mm": 23.7,
+    "mount": "din",
+    "M1g_Nm": 0.044,
+    "Msh_Nm": 2.233,
+    "flags": [],
+    "hook_1g_N": 1.5,
+    "hook_shock_N": 74.4,
+    "pull_shock_N": 92.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "End clamp, rail A right",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "End clamp, rail B left",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "Safety relay box: Omron G9SE-201",
+    "mass_kg": 0.15,
+    "arm_mm": 52.6,
+    "mount": "din",
+    "M1g_Nm": 0.077,
+    "Msh_Nm": 3.912,
+    "flags": [],
+    "hook_1g_N": 2.6,
+    "hook_shock_N": 130.4,
+    "pull_shock_N": 72.9
+   },
+   {
+    "layout": "FT-0",
+    "name": "K3, K4: PLC-RSC-24DC/21 relays",
+    "mass_kg": 0.0743,
+    "arm_mm": 35.3,
+    "mount": "din",
+    "M1g_Nm": 0.026,
+    "Msh_Nm": 1.3,
+    "flags": [],
+    "hook_1g_N": 0.9,
+    "hook_shock_N": 43.3,
+    "pull_shock_N": 36.1
+   },
+   {
+    "layout": "FT-0",
+    "name": "Pi output relays (8 x PLC-RSC-24DC/21)",
+    "mass_kg": 0.261,
+    "arm_mm": 34.6,
+    "mount": "din",
+    "M1g_Nm": 0.089,
+    "Msh_Nm": 4.478,
+    "flags": [],
+    "hook_1g_N": 3.0,
+    "hook_shock_N": 149.3,
+    "pull_shock_N": 126.9
+   },
+   {
+    "layout": "FT-0",
+    "name": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000)",
+    "mass_kg": 0.2784,
+    "arm_mm": 41.7,
+    "mount": "din",
+    "M1g_Nm": 0.114,
+    "Msh_Nm": 5.756,
+    "flags": [],
+    "hook_1g_N": 3.8,
+    "hook_shock_N": 191.9,
+    "pull_shock_N": 135.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier",
+    "mass_kg": 0.09,
+    "arm_mm": 20.6,
+    "mount": "din",
+    "M1g_Nm": 0.018,
+    "Msh_Nm": 0.919,
+    "flags": [],
+    "hook_1g_N": 0.6,
+    "hook_shock_N": 30.6,
+    "pull_shock_N": 43.7
+   },
+   {
+    "layout": "FT-0",
+    "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128",
+    "mass_kg": 0.163,
+    "arm_mm": 49.6,
+    "mount": "din",
+    "M1g_Nm": 0.079,
+    "Msh_Nm": 4.009,
+    "flags": [],
+    "hook_1g_N": 2.6,
+    "hook_shock_N": 133.6,
+    "pull_shock_N": 79.2
+   },
+   {
+    "layout": "FT-0",
+    "name": "USB-RS485 adapter",
+    "mass_kg": 0.03,
+    "arm_mm": 7.7,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.115,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 3.8,
+    "pull_shock_N": 14.6
+   },
+   {
+    "layout": "FT-0",
+    "name": "End clamp, rail B right",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "End clamp, rail C left",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "K1 heater contactor (E-stop, HEAT_EN)",
+    "mass_kg": 0.545,
+    "arm_mm": 55.9,
+    "mount": "din",
+    "M1g_Nm": 0.299,
+    "Msh_Nm": 15.106,
+    "flags": [
+     "single DIN clip under a heavy part (>= 0.5 kg)",
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 10.0,
+    "hook_shock_N": 503.5,
+    "pull_shock_N": 264.9
+   },
+   {
+    "layout": "FT-0",
+    "name": "K2 heater contactor (CN708 limit)",
+    "mass_kg": 0.545,
+    "arm_mm": 55.9,
+    "mount": "din",
+    "M1g_Nm": 0.299,
+    "Msh_Nm": 15.106,
+    "flags": [
+     "single DIN clip under a heavy part (>= 0.5 kg)",
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 10.0,
+    "hook_shock_N": 503.5,
+    "pull_shock_N": 264.9
+   },
+   {
+    "layout": "FT-0",
+    "name": "SSR zone 1: Crydom D1D20 on heat sink",
+    "mass_kg": 0.4285,
+    "arm_mm": 55.1,
+    "mount": "din",
+    "M1g_Nm": 0.232,
+    "Msh_Nm": 11.707,
+    "flags": [
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 7.7,
+    "hook_shock_N": 390.2,
+    "pull_shock_N": 208.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "Field terminals, DN-T12-A",
+    "mass_kg": 0.3504,
+    "arm_mm": 16.1,
+    "mount": "din",
+    "M1g_Nm": 0.055,
+    "Msh_Nm": 2.797,
+    "flags": [],
+    "hook_1g_N": 1.8,
+    "hook_shock_N": 93.2,
+    "pull_shock_N": 170.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "End clamp, rail C right",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "End clamp, rail D left",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "Mains terminals, UT 4",
+    "mass_kg": 0.1624,
+    "arm_mm": 15.6,
+    "mount": "din",
+    "M1g_Nm": 0.025,
+    "Msh_Nm": 1.256,
+    "flags": [],
+    "hook_1g_N": 0.8,
+    "hook_shock_N": 41.9,
+    "pull_shock_N": 78.9
+   },
+   {
+    "layout": "FT-0",
+    "name": "DC distribution",
+    "mass_kg": 0.1168,
+    "arm_mm": 16.1,
+    "mount": "din",
+    "M1g_Nm": 0.018,
+    "Msh_Nm": 0.932,
+    "flags": [],
+    "hook_1g_N": 0.6,
+    "hook_shock_N": 31.1,
+    "pull_shock_N": 56.8
+   },
+   {
+    "layout": "FT-0",
+    "name": "End clamp, rail D right",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-0",
+    "name": "LRS-350-24 heater supply (24 V 14.6 A)",
+    "mass_kg": 0.76,
+    "arm_mm": 57.3,
+    "mount": "side screws",
+    "M1g_Nm": 0.427,
+    "Msh_Nm": 21.592,
+    "flags": [
+     "sheet panel carrying a point load (side-mounted supply)",
+     "one row of screws: the moment is carried by the case's edge bearing on the panel",
+     "large moment arm (>= 50 mm)"
+    ],
+    "screw_1g_N": 17.1,
+    "screw_shock_N": 863.7,
+    "pull_shock_N": 184.7,
+    "screw_capacity_N": 1290.0,
+    "sf_strip": 1.49
+   },
+   {
+    "layout": "FT-0",
+    "name": "The cabinet on its stand (two 30-3030 uprights, 60 x 60 x 6 foot plates)",
+    "mass_kg": 40.11,
+    "arm_mm": 75.9,
+    "mount": "stand",
+    "M1g_Nm": 29.87,
+    "com_above_bench_mm": 716.0,
+    "post_stress_1g_MPa": 9.8,
+    "post_stress_shock_x_MPa": 3810.0,
+    "tips_unbolted": true,
+    "flags": [
+     "large moment arm on two slender posts",
+     "center of mass (x 513) in front of both foot plates (x <= 467): the stand tips forward unless its feet are bolted to the bench",
+     "horizontal shock at 716 mm above the bench"
+    ]
+   },
+   {
+    "layout": "FT-1",
+    "name": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+    "mass_kg": 0.181,
+    "arm_mm": 30.2,
+    "mount": "door cutout",
+    "M1g_Nm": 0.054,
+    "Msh_Nm": 2.71,
+    "flags": [],
+    "clamp_shock_N": 89.7
+   },
+   {
+    "layout": "FT-1",
+    "name": "SOLO SL4848-VR-D, zone 2 (block) (door)",
+    "mass_kg": 0.181,
+    "arm_mm": 30.2,
+    "mount": "door cutout",
+    "M1g_Nm": 0.054,
+    "Msh_Nm": 2.71,
+    "flags": [],
+    "clamp_shock_N": 89.7
+   },
+   {
+    "layout": "FT-1",
+    "name": "CN708 limit controller (K2, latching) (door)",
+    "mass_kg": 0.065,
+    "arm_mm": 27.4,
+    "mount": "door cutout",
+    "M1g_Nm": 0.017,
+    "Msh_Nm": 0.883,
+    "flags": [],
+    "clamp_shock_N": 32.2
+   },
+   {
+    "layout": "FT-1",
+    "name": "Wiring duct, top",
+    "mass_kg": 0.2043,
+    "arm_mm": 26.2,
+    "mount": "panel screws",
+    "M1g_Nm": 0.053,
+    "Msh_Nm": 2.654,
+    "flags": []
+   },
+   {
+    "layout": "FT-1",
+    "name": "Wiring duct, between rails A and B",
+    "mass_kg": 0.2043,
+    "arm_mm": 26.2,
+    "mount": "panel screws",
+    "M1g_Nm": 0.053,
+    "Msh_Nm": 2.654,
+    "flags": []
+   },
+   {
+    "layout": "FT-1",
+    "name": "Wiring duct, between rails B and C",
+    "mass_kg": 0.2043,
+    "arm_mm": 26.2,
+    "mount": "panel screws",
+    "M1g_Nm": 0.053,
+    "Msh_Nm": 2.654,
+    "flags": []
+   },
+   {
+    "layout": "FT-1",
+    "name": "Wiring duct, vertical (field cables)",
+    "mass_kg": 0.2208,
+    "arm_mm": 26.1,
+    "mount": "panel screws",
+    "M1g_Nm": 0.057,
+    "Msh_Nm": 2.857,
+    "flags": []
+   },
+   {
+    "layout": "FT-1",
+    "name": "DIN rail A",
+    "mass_kg": 0.1516,
+    "arm_mm": 2.8,
+    "mount": "panel screws",
+    "M1g_Nm": 0.004,
+    "Msh_Nm": 0.21,
+    "flags": []
+   },
+   {
+    "layout": "FT-1",
+    "name": "DIN rail B",
+    "mass_kg": 0.1516,
+    "arm_mm": 2.8,
+    "mount": "panel screws",
+    "M1g_Nm": 0.004,
+    "Msh_Nm": 0.21,
+    "flags": []
+   },
+   {
+    "layout": "FT-1",
+    "name": "DIN rail C",
+    "mass_kg": 0.1516,
+    "arm_mm": 2.8,
+    "mount": "panel screws",
+    "M1g_Nm": 0.004,
+    "Msh_Nm": 0.21,
+    "flags": []
+   },
+   {
+    "layout": "FT-1",
+    "name": "DIN rail D",
+    "mass_kg": 0.0672,
+    "arm_mm": 2.8,
+    "mount": "panel screws",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.093,
+    "flags": []
+   },
+   {
+    "layout": "FT-1",
+    "name": "End clamp, rail A left",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "Q1 main breaker, 2-pole 20 A",
+    "mass_kg": 0.272,
+    "arm_mm": 24.4,
+    "mount": "din",
+    "M1g_Nm": 0.065,
+    "Msh_Nm": 3.291,
+    "flags": [],
+    "hook_1g_N": 2.2,
+    "hook_shock_N": 109.7,
+    "pull_shock_N": 132.2
+   },
+   {
+    "layout": "FT-1",
+    "name": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA)",
+    "mass_kg": 0.136,
+    "arm_mm": 24.4,
+    "mount": "din",
+    "M1g_Nm": 0.033,
+    "Msh_Nm": 1.645,
+    "flags": [],
+    "hook_1g_N": 1.1,
+    "hook_shock_N": 54.8,
+    "pull_shock_N": 66.1
+   },
+   {
+    "layout": "FT-1",
+    "name": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA)",
+    "mass_kg": 0.136,
+    "arm_mm": 24.4,
+    "mount": "din",
+    "M1g_Nm": 0.033,
+    "Msh_Nm": 1.645,
+    "flags": [],
+    "hook_1g_N": 1.1,
+    "hook_shock_N": 54.8,
+    "pull_shock_N": 66.1
+   },
+   {
+    "layout": "FT-1",
+    "name": "Q4 breaker, heater supply (FAZ-C10-1-NA)",
+    "mass_kg": 0.136,
+    "arm_mm": 24.4,
+    "mount": "din",
+    "M1g_Nm": 0.033,
+    "Msh_Nm": 1.645,
+    "flags": [],
+    "hook_1g_N": 1.1,
+    "hook_shock_N": 54.8,
+    "pull_shock_N": 66.1
+   },
+   {
+    "layout": "FT-1",
+    "name": "SDR-240-24, 24 V control supply",
+    "mass_kg": 1.03,
+    "arm_mm": 57.7,
+    "mount": "din",
+    "M1g_Nm": 0.583,
+    "Msh_Nm": 29.468,
+    "flags": [
+     "single DIN clip under a heavy part (>= 0.5 kg)",
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 19.4,
+    "hook_shock_N": 982.3,
+    "pull_shock_N": 500.6
+   },
+   {
+    "layout": "FT-1",
+    "name": "HDR-150-15, the head's +15 V rail",
+    "mass_kg": 0.31,
+    "arm_mm": 23.4,
+    "mount": "din",
+    "M1g_Nm": 0.071,
+    "Msh_Nm": 3.597,
+    "flags": [],
+    "hook_1g_N": 2.4,
+    "hook_shock_N": 119.9,
+    "pull_shock_N": 150.7
+   },
+   {
+    "layout": "FT-1",
+    "name": "HDR-150-15, the head's -15 V rail",
+    "mass_kg": 0.31,
+    "arm_mm": 23.4,
+    "mount": "din",
+    "M1g_Nm": 0.071,
+    "Msh_Nm": 3.597,
+    "flags": [],
+    "hook_1g_N": 2.4,
+    "hook_shock_N": 119.9,
+    "pull_shock_N": 150.7
+   },
+   {
+    "layout": "FT-1",
+    "name": "HDR-60-5, 5 V for the Pi node",
+    "mass_kg": 0.19,
+    "arm_mm": 23.7,
+    "mount": "din",
+    "M1g_Nm": 0.044,
+    "Msh_Nm": 2.233,
+    "flags": [],
+    "hook_1g_N": 1.5,
+    "hook_shock_N": 74.4,
+    "pull_shock_N": 92.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "End clamp, rail A right",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "End clamp, rail B left",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "Safety relay box: Omron G9SE-201",
+    "mass_kg": 0.15,
+    "arm_mm": 52.6,
+    "mount": "din",
+    "M1g_Nm": 0.077,
+    "Msh_Nm": 3.912,
+    "flags": [],
+    "hook_1g_N": 2.6,
+    "hook_shock_N": 130.4,
+    "pull_shock_N": 72.9
+   },
+   {
+    "layout": "FT-1",
+    "name": "K3, K4: PLC-RSC-24DC/21 relays",
+    "mass_kg": 0.0743,
+    "arm_mm": 35.3,
+    "mount": "din",
+    "M1g_Nm": 0.026,
+    "Msh_Nm": 1.3,
+    "flags": [],
+    "hook_1g_N": 0.9,
+    "hook_shock_N": 43.3,
+    "pull_shock_N": 36.1
+   },
+   {
+    "layout": "FT-1",
+    "name": "Pi output relays (8 x PLC-RSC-24DC/21)",
+    "mass_kg": 0.261,
+    "arm_mm": 34.6,
+    "mount": "din",
+    "M1g_Nm": 0.089,
+    "Msh_Nm": 4.478,
+    "flags": [],
+    "hook_1g_N": 3.0,
+    "hook_shock_N": 149.3,
+    "pull_shock_N": 126.9
+   },
+   {
+    "layout": "FT-1",
+    "name": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000)",
+    "mass_kg": 0.2784,
+    "arm_mm": 41.7,
+    "mount": "din",
+    "M1g_Nm": 0.114,
+    "Msh_Nm": 5.756,
+    "flags": [],
+    "hook_1g_N": 3.8,
+    "hook_shock_N": 191.9,
+    "pull_shock_N": 135.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier",
+    "mass_kg": 0.09,
+    "arm_mm": 20.6,
+    "mount": "din",
+    "M1g_Nm": 0.018,
+    "Msh_Nm": 0.919,
+    "flags": [],
+    "hook_1g_N": 0.6,
+    "hook_shock_N": 30.6,
+    "pull_shock_N": 43.7
+   },
+   {
+    "layout": "FT-1",
+    "name": "Pi node: Raspberry Pi 5, MCC 134, MCC 128",
+    "mass_kg": 0.163,
+    "arm_mm": 49.6,
+    "mount": "din",
+    "M1g_Nm": 0.079,
+    "Msh_Nm": 4.009,
+    "flags": [],
+    "hook_1g_N": 2.6,
+    "hook_shock_N": 133.6,
+    "pull_shock_N": 79.2
+   },
+   {
+    "layout": "FT-1",
+    "name": "USB-RS485 adapter",
+    "mass_kg": 0.03,
+    "arm_mm": 7.7,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.115,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 3.8,
+    "pull_shock_N": 14.6
+   },
+   {
+    "layout": "FT-1",
+    "name": "End clamp, rail B right",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "End clamp, rail C left",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "K1 heater contactor (E-stop, HEAT_EN)",
+    "mass_kg": 0.545,
+    "arm_mm": 55.9,
+    "mount": "din",
+    "M1g_Nm": 0.299,
+    "Msh_Nm": 15.106,
+    "flags": [
+     "single DIN clip under a heavy part (>= 0.5 kg)",
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 10.0,
+    "hook_shock_N": 503.5,
+    "pull_shock_N": 264.9
+   },
+   {
+    "layout": "FT-1",
+    "name": "K2 heater contactor (CN708 limit)",
+    "mass_kg": 0.545,
+    "arm_mm": 55.9,
+    "mount": "din",
+    "M1g_Nm": 0.299,
+    "Msh_Nm": 15.106,
+    "flags": [
+     "single DIN clip under a heavy part (>= 0.5 kg)",
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 10.0,
+    "hook_shock_N": 503.5,
+    "pull_shock_N": 264.9
+   },
+   {
+    "layout": "FT-1",
+    "name": "SSR zone 1: Crydom D1D20 on heat sink",
+    "mass_kg": 0.4285,
+    "arm_mm": 55.1,
+    "mount": "din",
+    "M1g_Nm": 0.232,
+    "Msh_Nm": 11.707,
+    "flags": [
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 7.7,
+    "hook_shock_N": 390.2,
+    "pull_shock_N": 208.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "SSR zone 2: Crydom D1D20 on heat sink",
+    "mass_kg": 0.4285,
+    "arm_mm": 55.1,
+    "mount": "din",
+    "M1g_Nm": 0.232,
+    "Msh_Nm": 11.707,
+    "flags": [
+     "large moment arm (>= 50 mm, >= 0.3 kg)"
+    ],
+    "hook_1g_N": 7.7,
+    "hook_shock_N": 390.2,
+    "pull_shock_N": 208.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "Field terminals, DN-T12-A",
+    "mass_kg": 0.3504,
+    "arm_mm": 16.1,
+    "mount": "din",
+    "M1g_Nm": 0.055,
+    "Msh_Nm": 2.797,
+    "flags": [],
+    "hook_1g_N": 1.8,
+    "hook_shock_N": 93.2,
+    "pull_shock_N": 170.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "End clamp, rail C right",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "End clamp, rail D left",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "Mains terminals, UT 4",
+    "mass_kg": 0.1624,
+    "arm_mm": 15.6,
+    "mount": "din",
+    "M1g_Nm": 0.025,
+    "Msh_Nm": 1.256,
+    "flags": [],
+    "hook_1g_N": 0.8,
+    "hook_shock_N": 41.9,
+    "pull_shock_N": 78.9
+   },
+   {
+    "layout": "FT-1",
+    "name": "DC distribution",
+    "mass_kg": 0.1168,
+    "arm_mm": 16.1,
+    "mount": "din",
+    "M1g_Nm": 0.018,
+    "Msh_Nm": 0.932,
+    "flags": [],
+    "hook_1g_N": 0.6,
+    "hook_shock_N": 31.1,
+    "pull_shock_N": 56.8
+   },
+   {
+    "layout": "FT-1",
+    "name": "DDR-30G-12, 12 V for the hopper's vibration motor (M3)",
+    "mass_kg": 0.12,
+    "arm_mm": 23.7,
+    "mount": "din",
+    "M1g_Nm": 0.028,
+    "Msh_Nm": 1.41,
+    "flags": [],
+    "hook_1g_N": 0.9,
+    "hook_shock_N": 47.0,
+    "pull_shock_N": 58.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "End clamp, rail D right",
+    "mass_kg": 0.017,
+    "arm_mm": 14.8,
+    "mount": "din",
+    "M1g_Nm": 0.002,
+    "Msh_Nm": 0.125,
+    "flags": [],
+    "hook_1g_N": 0.1,
+    "hook_shock_N": 4.2,
+    "pull_shock_N": 8.3
+   },
+   {
+    "layout": "FT-1",
+    "name": "HRP-600-24 heater supply (24 V 27 A)",
+    "mass_kg": 1.5,
+    "arm_mm": 52.5,
+    "mount": "side screws",
+    "M1g_Nm": 0.773,
+    "Msh_Nm": 39.046,
+    "flags": [
+     "sheet panel carrying a point load (side-mounted supply)",
+     "large moment arm (>= 50 mm)"
+    ],
+    "screw_1g_N": 7.2,
+    "screw_shock_N": 362.4,
+    "pull_shock_N": 182.3,
+    "screw_capacity_N": 1290.0,
+    "sf_strip": 3.56
+   },
+   {
+    "layout": "FT-1",
+    "name": "The cabinet on its stand (two 30-3030 uprights, 60 x 60 x 6 foot plates)",
+    "mass_kg": 41.58,
+    "arm_mm": 75.9,
+    "mount": "stand",
+    "M1g_Nm": 30.96,
+    "com_above_bench_mm": 710.0,
+    "post_stress_1g_MPa": 10.1,
+    "post_stress_shock_x_MPa": 3918.0,
+    "tips_unbolted": true,
+    "flags": [
+     "large moment arm on two slender posts",
+     "center of mass (x 513) in front of both foot plates (x <= 467): the stand tips forward unless its feet are bolted to the bench",
+     "horizontal shock at 710 mm above the bench"
+    ]
+   },
+   {
+    "layout": "FT-1, FT-1V",
+    "name": "120 mm fan, ebm-papst 4414 F with its LZ30-4 guard, on the bent bracket (E7)",
+    "mass_kg": 0.225,
+    "arm_mm": 39.8,
+    "mount": "bracket",
+    "M1g_Nm": 0.088,
+    "flags": [
+     "light bracket (2 mm 5052 legs) with a rotating mass: its first mode against the fan's speed"
+    ]
+   },
+   {
+    "layout": "S2 onward",
+    "name": "Stack light, PATLITE LR4-302WJNW-RYG, on its 3 mm 6061 plate on the back-right post's top (S1)",
+    "mass_kg": 0.17,
+    "arm_mm": 45.0,
+    "mount": "bracket",
+    "M1g_Nm": 0.075,
+    "plate_stress_shock_MPa": 33.7,
+    "sf_plate": 8.2,
+    "m6_tension_shock_N": 620.0,
+    "torque_about_m6_shock_Nm": 3.72,
+    "flags": [],
+    "note": "hand calculation: passes; one M6 holds it against turning by friction only"
+   }
+  ]
+ }
+}
