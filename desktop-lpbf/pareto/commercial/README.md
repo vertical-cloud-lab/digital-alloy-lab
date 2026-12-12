@@ -200,9 +200,9 @@ constants are given as published.
      together; the lens only if the head's own objective has the wrong focal length).
    - Its laser, L1 (a used 400 W YLR-400-SM, $2,099.99 at its seller's own store on Dec 11), needs a two-pole
      208/240 V circuit and a chiller. The 120 V YLR-300-AC the issue asks this study to assume is the alternative:
-     a used one (probably from Seoul, about $4,300–4,800 delivered, sold as-is) puts FT-1's first print at 8.5 weeks
-     (knee) or 8.9 (FT-1T3), and a new one at 18.5 or 19.0, with the field evaluation after assembly (`65c242a`;
-     point 2).
+     a used one (from an eBay seller in Seoul, about $4,300–4,900 delivered, sold as-is) puts FT-1's first print at
+     8.5 weeks (knee) or 8.9 (FT-1T3), and a new one at 18.5 or 19.0, with the field evaluation after assembly
+     (`65c242a`; point 2).
    - A donor machine (the untested Mlab 200R) costs about $60,000 stripped. That is more than lean FT-1's whole
      bought-part list ($28,500 expected), and it arrives after FT-1's first made parts.
    - A new 500 W source turned up: Lasefinity's LaseX1, £3,999 early-bird and shown in stock (220 V AC, 1.5 kW;
@@ -471,9 +471,10 @@ on any site.
   - Issue #393 asks this study to assume IPG's 120 V YLR-300-AC on an existing CB 154 circuit. FT-1's 120 V
     sourcing note recommends that switch unless Facilities confirms soon that 1PA-3,5 is free and can feed the
     400 W ([`sourcing/2026-12-11-120v-lasers.md`](../../fast-track/sourcing/2026-12-11-120v-lasers.md) §8):
-    - used (L1v2, probably from Seoul, about $4,300–4,800 delivered, sold as-is; the listing couldn't be opened):
-      first print at 8.5 weeks for the knee and 8.9 for FT-1T3 in the optimizer's `65c242a` run (field evaluation
-      after assembly);
+    - used (L1v2, from an eBay seller in Seoul, $2,999.90 plus $1,265.80 shipping, about $4,300–4,900 delivered,
+      sold as-is): first print at 8.5 weeks for the knee and 8.9 for FT-1T3 in the optimizer's `65c242a` run (field
+      evaluation after assembly). eBay's own page couldn't be opened, but PicClick's copy of the listing, read
+      through the lab rig at 11:54Z by the process run (`LO-LAS-02`), showed it still for sale;
     - new (L1v1, by quote): 18.5 and 19.0 weeks. IPG publishes no price or lead time for it; the process run estimates
       $16,000 and 77–105 days (`LO-LAS-01` in the process run's
     [`options.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-process-20261212/desktop-lpbf/pareto/process/options.csv)).
