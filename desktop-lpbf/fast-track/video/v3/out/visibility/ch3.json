@@ -1,0 +1,3889 @@
+{
+ "summary": {
+  "steps": 139,
+  "ok": 63,
+  "active_min": 0.0,
+  "active_median": 0.972,
+  "feature_min": 0.0,
+  "camera_moves": 8,
+  "searches": 8,
+  "groups": 9,
+  "sections": 101,
+  "mate_sections": 33,
+  "ghosted_steps": 123,
+  "seconds": 366.1
+ },
+ "steps": [
+  {
+   "t0": 0.45,
+   "t1": 1.15,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Box 30: Digi-Key Marketplace",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.908,
+   "active_median": 0.908,
+   "feature_min": null,
+   "alone_px": 620,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Box 11: Local gas supplier",
+    "Box 11: Local gas supplier tape"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 9.92,
+   "t1": 10.72,
+   "what": "take up",
+   "how": "along its route",
+   "active": "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: the 3/8 in. lines through them",
+   "n_parts": 1,
+   "mates": [
+    "Dump water lines",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.0,
+   "alone_px": 94,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [],
+   "through": [
+    "Dump water lines",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": {
+    "to": "az45 el25",
+    "score": 0.853,
+    "shot_score": 0.0,
+    "at": 9.92,
+    "seconds": 14.87
+   },
+   "ok": true
+  },
+  {
+   "t0": 10.02,
+   "t1": 11.05,
+   "what": "taking out",
+   "how": "given",
+   "active": "Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line",
+   "n_parts": 1,
+   "mates": [
+    "Dump water lines"
+   ],
+   "active_min": 0.743,
+   "active_median": 0.872,
+   "feature_min": 0.5,
+   "alone_px": 74,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Gantry uprights",
+    "Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 11.1,
+   "t1": 12.11,
+   "what": "take up",
+   "how": "along its route",
+   "active": "Dump water lines",
+   "n_parts": 1,
+   "mates": [
+    "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
+    "Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out"
+   ],
+   "active_min": 0.943,
+   "active_median": 0.953,
+   "feature_min": 0.169,
+   "alone_px": 528,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "Gantry uprights",
+    "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)",
+    "T-slot base and support rails",
+    "Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 11.2,
+   "t1": 12.08,
+   "what": "taking out",
+   "how": "given",
+   "active": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.488,
+   "active_median": 0.497,
+   "feature_min": null,
+   "alone_px": 5608,
+   "in_frame_min": 0.563,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail B",
+    "DIN rail C",
+    "Field terminals, DN-T12-A",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry cross-beam, front (under the head plate's front end)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 12.13,
+   "t1": 12.7,
+   "what": "taking out",
+   "how": "given",
+   "active": "End clamp, rail A right",
+   "n_parts": 1,
+   "mates": [
+    "HDR-150-15, the head's -15 V rail [maker CAD]"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 12.43,
+   "t1": 13.13,
+   "what": "taking out",
+   "how": "given",
+   "active": "HDR-150-15, the head's +15 V rail [maker CAD]",
+   "n_parts": 2,
+   "mates": [
+    "HDR-150-15, the head's -15 V rail [maker CAD]"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 13.18,
+   "t1": 13.74,
+   "what": "taking out",
+   "how": "given",
+   "active": "HDR-150-15, the head's -15 V rail [maker CAD]",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 13.48,
+   "t1": 14.33,
+   "what": "taking out",
+   "how": "given",
+   "active": "SDR-240-24, 24 V control supply [maker CAD]",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.17,
+   "active_median": 0.182,
+   "feature_min": null,
+   "alone_px": 261,
+   "in_frame_min": 0.262,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "End clamp, rail A left",
+    "Q1 main breaker, 2-pole 20 A",
+    "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+    "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 14.38,
+   "t1": 15.26,
+   "what": "taking out",
+   "how": "given",
+   "active": "End clamp, rail B right",
+   "n_parts": 1,
+   "mates": [
+    "K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.333,
+   "alone_px": 73,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail B",
+    "K3, K4: PLC-RSC-24DC/21 relays [bases]",
+    "K3, K4: PLC-RSC-24DC/21 relays [terminal screws]",
+    "Safety relay box: Omron G9SE-201 [body]",
+    "Wiring duct, between rails A and B"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]"
+   ],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 14.68,
+   "t1": 15.63,
+   "what": "taking out",
+   "how": "given",
+   "active": "End clamp, rail C right",
+   "n_parts": 1,
+   "mates": [
+    "Field terminals, DN-T12-A"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.556,
+   "alone_px": 60,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Head cooling water in hose, \u00d86 PU (L7)",
+    "Head cooling water out hose, \u00d86 PU (L7)",
+    "Head purge air hose, \u00d86 PU (L7)",
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "Field terminals, DN-T12-A"
+   ],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 14.98,
+   "t1": 16.22,
+   "what": "taking out",
+   "how": "given",
+   "active": "Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 137,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Gantry uprights",
+    "T-slot base and support rails"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 15.28,
+   "t1": 15.98,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "n_parts": 1,
+   "mates": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts",
+    "Poured-in-place door gasket"
+   ],
+   "active_min": 0.755,
+   "active_median": 0.755,
+   "feature_min": 0.0,
+   "alone_px": 6672,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Box door label, 2 x 3 in. (inside)",
+    "Collimator adapter on the input plate's port (MK-22b)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Gantry cross-beam, front (under the head plate's front end)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Poured-in-place door gasket"
+   ],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 16.03,
+   "t1": 16.73,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Dump stand (MK-31)",
+   "n_parts": 1,
+   "mates": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)"
+   ],
+   "active_min": 0.973,
+   "active_median": 0.978,
+   "feature_min": 0.0,
+   "alone_px": 293,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
+    "Gantry cross-beam, front (under the head plate's front end)",
+    "Head-plate top flange on both cross-beams (MK-09)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [
+    "Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)"
+   ],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 16.78,
+   "t1": 17.48,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Step-response detector's post: TR75/M on the deck, SWC/M swivel clamp, TR20/M arm (L9b)",
+   "n_parts": 1,
+   "mates": [
+    "Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)"
+   ],
+   "active_min": 0.982,
+   "active_median": 0.982,
+   "feature_min": null,
+   "alone_px": 55,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Flange-to-beam angle brackets (MK-09)",
+    "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+    "Head-plate top flange on both cross-beams (MK-09)",
+    "Poured-in-place door gasket",
+    "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "Scan-head flange plate (MK-09)",
+    "hurrySCAN input plate (\u00d848.7 port, facing up)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [
+    "Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)"
+   ],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 17.53,
+   "t1": 18.23,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)",
+   "n_parts": 1,
+   "mates": [
+    "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports"
+   ],
+   "active_min": 0.965,
+   "active_median": 0.972,
+   "feature_min": 0.362,
+   "alone_px": 286,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Head cooling water in hose, \u00d86 PU (L7)",
+    "Head cooling water out hose, \u00d86 PU (L7)",
+    "Head purge air hose, \u00d86 PU (L7)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 17.63,
+   "t1": 18.33,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Field terminals, DN-T12-A",
+   "n_parts": 1,
+   "mates": [
+    "End clamp, rail C left"
+   ],
+   "active_min": 0.985,
+   "active_median": 0.99,
+   "feature_min": 0.263,
+   "alone_px": 342,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "DIN rail B",
+    "K3, K4: PLC-RSC-24DC/21 relays [bases]",
+    "K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]",
+    "Q1 main breaker, 2-pole 20 A",
+    "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+    "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 18.28,
+   "t1": 18.98,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.99,
+   "active_median": 0.991,
+   "feature_min": null,
+   "alone_px": 104,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "Head cooling water in hose, \u00d86 PU (L7)",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 19.03,
+   "t1": 19.73,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Box door (the lid): window bore, camera port",
+   "n_parts": 1,
+   "mates": [
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring"
+   ],
+   "active_min": 0.882,
+   "active_median": 0.885,
+   "feature_min": 0.275,
+   "alone_px": 4188,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [base]",
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [ring1, ring3, ring5, cap]",
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [tier0]",
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [tier2]"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": {
+    "to": "az45 el25",
+    "score": 0.658,
+    "shot_score": 0.118,
+    "at": 24.79,
+    "seconds": 2.7
+   },
+   "ok": true
+  },
+  {
+   "t0": 19.13,
+   "t1": 19.83,
+   "what": "fade out",
+   "how": "fade",
+   "active": "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.969,
+   "active_median": 0.984,
+   "feature_min": null,
+   "alone_px": 30,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [base]",
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [ring1, ring3, ring5, cap]",
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [tier0]",
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [tier2]",
+    "Emission lamp: PATLITE LR4-302WJNW-RYG (red EMISSION, amber ARMED, green READY) [tier4]",
+    "Emission lamp: stack-light plate, 3 mm 6061 (this model)",
+    "Gantry uprights",
+    "Poured-in-place door gasket"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 20.03,
+   "t1": 20.73,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+   "n_parts": 3,
+   "mates": [],
+   "active_min": 0.889,
+   "active_median": 0.892,
+   "feature_min": null,
+   "alone_px": 288,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 20.13,
+   "t1": 20.83,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.946,
+   "active_median": 0.947,
+   "feature_min": null,
+   "alone_px": 56,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 20.88,
+   "t1": 21.58,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): body",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 57,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 21.63,
+   "t1": 22.33,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Trace sample: 1/4 in. 316 tube, G-04 to the analyzer's inlet",
+   "n_parts": 4,
+   "mates": [],
+   "active_min": 0.636,
+   "active_median": 0.682,
+   "feature_min": null,
+   "alone_px": 11,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 22.38,
+   "t1": 23.08,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing"
+   ],
+   "active_min": 0.852,
+   "active_median": 0.869,
+   "feature_min": 0.569,
+   "alone_px": 53,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 23.13,
+   "t1": 23.83,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)",
+   "n_parts": 1,
+   "mates": [
+    "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+    "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.455,
+   "alone_px": 215,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 23.23,
+   "t1": 23.93,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "n_parts": 1,
+   "mates": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts",
+    "Poured-in-place door gasket"
+   ],
+   "active_min": 0.83,
+   "active_median": 0.831,
+   "feature_min": 0.0,
+   "alone_px": 5431,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Concealed hinges SCE-3918SS (2)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Cover slide, \u00d8101.6 x 1 mm (\u00d84 in.)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 23.98,
+   "t1": 24.68,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Well block, \u00d840.00 bore (MK-03)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 251,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry uprights",
+    "Wiring duct, vertical (field cables)",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 24.73,
+   "t1": 25.43,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Macor standoffs under the well block (4)",
+   "n_parts": 1,
+   "mates": [
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.0,
+   "alone_px": 13,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry uprights",
+    "Wiring duct, vertical (field cables)",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 25.48,
+   "t1": 26.18,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Overflow cup (MK-16)",
+   "n_parts": 1,
+   "mates": [
+    "Well block, \u00d840.00 bore (MK-03)",
+    "Deck plate, 306 x 245 (MK-01)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.0,
+   "alone_px": 40,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Gantry uprights",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "Macor standoffs under the well block (4)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 26.23,
+   "t1": 26.93,
+   "what": "fade in",
+   "how": "fade",
+   "active": "FT-0 rod collar (MK-17)",
+   "n_parts": 1,
+   "mates": [
+    "Deck plate, 306 x 245 (MK-01)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.5,
+   "alone_px": 21,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Overflow cup (MK-16)",
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 26.33,
+   "t1": 27.03,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+   "n_parts": 1,
+   "mates": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.57,
+   "alone_px": 65,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [],
+   "through": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 26.43,
+   "t1": 27.13,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+   "n_parts": 1,
+   "mates": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.612,
+   "alone_px": 74,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges]",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry uprights",
+    "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 26.98,
+   "t1": 27.68,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Piston rod (MK-06)",
+   "n_parts": 9,
+   "mates": [],
+   "active_min": 0.727,
+   "active_median": 0.741,
+   "feature_min": null,
+   "alone_px": 44,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "FT-0 rod collar (MK-17)",
+    "Macor standoffs under the well block (4)",
+    "Overflow cup (MK-16)",
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 27.73,
+   "t1": 28.43,
+   "what": "fade in",
+   "how": "fade",
+   "active": "FT-0 spreader bar, 48 mm, ground edge, parked (M4)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 57,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Gantry uprights",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": {
+    "to": "az0 el25",
+    "score": 0.37,
+    "shot_score": 0.193,
+    "at": 27.49,
+    "seconds": 5.97
+   },
+   "ok": true
+  },
+  {
+   "t0": 27.83,
+   "t1": 28.53,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)"
+   ],
+   "active_min": 0.714,
+   "active_median": 0.717,
+   "feature_min": 0.11,
+   "alone_px": 32,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 28.48,
+   "t1": 29.18,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Slot nozzle 45 x 4 mm (MK-11)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.312,
+   "active_median": 0.359,
+   "feature_min": null,
+   "alone_px": 32,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry uprights",
+    "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 29.23,
+   "t1": 29.93,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Exhaust collector (MK-11)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 30,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry uprights",
+    "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 29.33,
+   "t1": 30.03,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)",
+   "n_parts": 1,
+   "mates": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 0.545,
+   "active_median": 0.773,
+   "feature_min": 0.475,
+   "alone_px": 11,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 29.43,
+   "t1": 30.13,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Light port ring and window (MK-21, MON3)",
+   "n_parts": 1,
+   "mates": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 0.96,
+   "active_median": 0.98,
+   "feature_min": 0.0,
+   "alone_px": 75,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Poured-in-place door gasket",
+    "Quarter-turn latch cams (2, under the flange)",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+    "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+    "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 29.53,
+   "t1": 30.23,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Light port ring and window (MK-21, MON2)",
+   "n_parts": 1,
+   "mates": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 77,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry uprights",
+    "Wiring duct, between rails B and C",
+    "Wiring duct, vertical (field cables)",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 30.18,
+   "t1": 30.88,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR",
+   "n_parts": 1,
+   "mates": [
+    "Light port ring and window (MK-21, MON3)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.0,
+   "alone_px": 8,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Poured-in-place door gasket",
+    "Quarter-turn latch cams (2, under the flange)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Light port ring and window (MK-21, MON3)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 30.93,
+   "t1": 31.63,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica",
+   "n_parts": 1,
+   "mates": [
+    "Light port ring and window (MK-21, MON3)",
+    "Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.5,
+   "feature_min": 0.0,
+   "alone_px": 4,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Light port ring and window (MK-21, MON3)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 31.03,
+   "t1": 31.73,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR",
+   "n_parts": 1,
+   "mates": [
+    "Light port ring and window (MK-21, MON2)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 15,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Window retaining flange (MK-02)",
+    "Window ring, \u00d8100 seat (MK-02)",
+    "Window-stack screws, M3 x 12 flat head, flush (8)",
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 31.78,
+   "t1": 32.48,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Light port ring and window (MK-21, MON2): the window, \u00d825.4 x 3 fused silica",
+   "n_parts": 1,
+   "mates": [
+    "Light port ring and window (MK-21, MON2)",
+    "Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 14,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "Window retaining flange (MK-02)",
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 31.88,
+   "t1": 32.58,
+   "what": "fade in",
+   "how": "fade",
+   "active": "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.95,
+   "active_median": 0.951,
+   "feature_min": null,
+   "alone_px": 1120,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 31.98,
+   "t1": 32.68,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.988,
+   "active_median": 0.994,
+   "feature_min": null,
+   "alone_px": 82,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail B",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 32.73,
+   "t1": 33.43,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 69,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail B",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 33.48,
+   "t1": 34.18,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.918,
+   "active_median": 0.937,
+   "feature_min": null,
+   "alone_px": 45,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Surface thermocouples: beam tube, window ring (MON6)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 34.23,
+   "t1": 34.93,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)",
+   "n_parts": 1,
+   "mates": [
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 7,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail B",
+    "Gantry braces: a diagonal per side, two knee braces at the back"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 34.33,
+   "t1": 35.03,
+   "what": "fade in",
+   "how": "fade",
+   "active": "K2 heater contactor (CN708 limit) [maker CAD]",
+   "n_parts": 4,
+   "mates": [],
+   "active_min": 0.674,
+   "active_median": 0.697,
+   "feature_min": null,
+   "alone_px": 359,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 35.08,
+   "t1": 35.78,
+   "what": "fade in",
+   "how": "fade",
+   "active": "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]",
+   "n_parts": 4,
+   "mates": [
+    "K2 heater contactor (CN708 limit) [maker CAD]",
+    "End clamp, rail C left"
+   ],
+   "active_min": 0.773,
+   "active_median": 0.776,
+   "feature_min": 0.059,
+   "alone_px": 393,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Wiring duct, between rails B and C",
+    "K2 heater contactor (CN708 limit) [aux block screws]",
+    "K2 heater contactor (CN708 limit) [aux block]"
+   ],
+   "cut": [],
+   "through": [
+    "K2 heater contactor (CN708 limit) [maker CAD]"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 35.18,
+   "t1": 35.88,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+   "n_parts": 1,
+   "mates": [
+    "Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 27,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Head far-side support plate, between both cross-beams (MK-09)",
+    "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "Wiring duct, between rails A and B"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 35.93,
+   "t1": 36.63,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Layer camera wedge, 2.9 deg (MK-20c)",
+   "n_parts": 1,
+   "mates": [
+    "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 11,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "Head far-side support plate, between both cross-beams (MK-09)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 36.03,
+   "t1": 36.73,
+   "what": "fade in",
+   "how": "fade",
+   "active": "End clamp, rail C right",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 45,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 36.78,
+   "t1": 37.48,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Field terminals, DN-T12-A",
+   "n_parts": 1,
+   "mates": [
+    "End clamp, rail C right"
+   ],
+   "active_min": 0.961,
+   "active_median": 0.965,
+   "feature_min": 0.222,
+   "alone_px": 779,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": {
+    "to": "az135 el25",
+    "score": 0.9,
+    "shot_score": 0.0,
+    "at": 33.46,
+    "seconds": 11.6
+   },
+   "ok": false
+  },
+  {
+   "t0": 36.88,
+   "t1": 37.58,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Pi output relays (8 x PLC-RSC-24DC/21) [end plates (PLC-ATP BK)]",
+   "n_parts": 6,
+   "mates": [
+    "K3, K4: PLC-RSC-24DC/21 relays [end plates (PLC-ATP BK)]"
+   ],
+   "active_min": 0.587,
+   "active_median": 0.592,
+   "feature_min": 0.615,
+   "alone_px": 438,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Wiring duct, between rails A and B"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 37.63,
+   "t1": 38.33,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+   "n_parts": 3,
+   "mates": [],
+   "active_min": 0.993,
+   "active_median": 0.993,
+   "feature_min": null,
+   "alone_px": 532,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Wiring duct, between rails A and B"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 37.73,
+   "t1": 38.43,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors]",
+   "n_parts": 7,
+   "mates": [],
+   "active_min": 0.676,
+   "active_median": 0.683,
+   "feature_min": null,
+   "alone_px": 187,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Wiring duct, between rails A and B"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 38.48,
+   "t1": 39.18,
+   "what": "fade in",
+   "how": "fade",
+   "active": "16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier]",
+   "n_parts": 6,
+   "mates": [
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors]",
+    "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [feet]"
+   ],
+   "active_min": 0.751,
+   "active_median": 0.775,
+   "feature_min": 0.667,
+   "alone_px": 233,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Wiring duct, between rails A and B",
+    "Wiring duct, top",
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks]",
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [carrier]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors]"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 38.58,
+   "t1": 39.28,
+   "what": "fade in",
+   "how": "fade",
+   "active": "USB-RS485 adapter [carrier, dongle]",
+   "n_parts": 3,
+   "mates": [],
+   "active_min": 0.927,
+   "active_median": 0.93,
+   "feature_min": null,
+   "alone_px": 82,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Wiring duct, between rails A and B",
+    "Wiring duct, top",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 39.33,
+   "t1": 40.03,
+   "what": "fade in",
+   "how": "fade",
+   "active": "End clamp, rail B right",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 87,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "DIN rail B",
+    "Wiring duct, between rails A and B",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 39.43,
+   "t1": 40.13,
+   "what": "fade in",
+   "how": "fade",
+   "active": "SDR-240-24, 24 V control supply [maker CAD]",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.963,
+   "active_median": 0.965,
+   "feature_min": null,
+   "alone_px": 1009,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "Wiring duct, top",
+    "HDR-150-15, the head's -15 V rail [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 39.53,
+   "t1": 40.23,
+   "what": "fade in",
+   "how": "fade",
+   "active": "HDR-150-15, the head's -15 V rail [maker CAD]",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.993,
+   "active_median": 0.997,
+   "feature_min": null,
+   "alone_px": 581,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "Wiring duct, top",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 40.28,
+   "t1": 40.98,
+   "what": "fade in",
+   "how": "fade",
+   "active": "HDR-150-15, the head's +15 V rail [maker CAD]",
+   "n_parts": 2,
+   "mates": [
+    "HDR-150-15, the head's -15 V rail [maker CAD]"
+   ],
+   "active_min": 0.98,
+   "active_median": 0.984,
+   "feature_min": null,
+   "alone_px": 546,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "Wiring duct, top"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "HDR-150-15, the head's -15 V rail [maker CAD]"
+   ],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 40.38,
+   "t1": 41.08,
+   "what": "fade in",
+   "how": "fade",
+   "active": "HDR-60-5, 5 V for the Pi node [maker CAD]",
+   "n_parts": 2,
+   "mates": [
+    "HDR-150-15, the head's -15 V rail [maker CAD]"
+   ],
+   "active_min": 0.981,
+   "active_median": 0.984,
+   "feature_min": 0.688,
+   "alone_px": 424,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "Wiring duct, top",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 40.48,
+   "t1": 41.18,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+   "n_parts": 2,
+   "mates": [
+    "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.681,
+   "alone_px": 299,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "Wiring duct, top",
+    "HDR-150-15, the head's +15 V rail [maker CAD]",
+    "SDR-240-24, 24 V control supply [bracket]",
+    "SDR-240-24, 24 V control supply [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 41.13,
+   "t1": 41.83,
+   "what": "fade in",
+   "how": "fade",
+   "active": "End clamp, rail A right",
+   "n_parts": 1,
+   "mates": [
+    "HDR-60-5, 5 V for the Pi node [maker CAD]"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.633,
+   "alone_px": 98,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 41.23,
+   "t1": 41.93,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.673,
+   "active_median": 0.692,
+   "feature_min": null,
+   "alone_px": 1293,
+   "in_frame_min": 0.679,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 41.33,
+   "t1": 42.03,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
+   "n_parts": 2,
+   "mates": [
+    "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips"
+   ],
+   "active_min": 0.543,
+   "active_median": 0.554,
+   "feature_min": 0.75,
+   "alone_px": 152,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
+    "Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)",
+    "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)"
+   ],
+   "cut": [],
+   "through": [
+    "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 41.43,
+   "t1": 42.13,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Box door (the lid): window bore, camera port",
+   "n_parts": 1,
+   "mates": [
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring"
+   ],
+   "active_min": 0.879,
+   "active_median": 0.88,
+   "feature_min": 0.087,
+   "alone_px": 3814,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry uprights",
+    "Window retaining flange (MK-02)"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 41.53,
+   "t1": 42.23,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.899,
+   "active_median": 0.904,
+   "feature_min": null,
+   "alone_px": 9896,
+   "in_frame_min": 0.981,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "DIN rail B",
+    "Wiring duct, between rails A and B",
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 42.18,
+   "t1": 42.88,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+   "n_parts": 1,
+   "mates": [
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.0,
+   "alone_px": 15,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)"
+   ],
+   "cut": [],
+   "through": [
+    "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+    "Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 42.28,
+   "t1": 42.98,
+   "what": "fade in",
+   "how": "fade",
+   "active": "SSR zone 1: Crydom D1D20 on heat sink [sink]",
+   "n_parts": 4,
+   "mates": [],
+   "active_min": 0.974,
+   "active_median": 0.98,
+   "feature_min": null,
+   "alone_px": 342,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Gantry uprights",
+    "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+    "Wiring duct, between rails B and C",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+    "Field terminals, DN-T12-A"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 42.38,
+   "t1": 43.08,
+   "what": "fade in",
+   "how": "fade",
+   "active": "CN708 limit controller (K2, latching) (door) [case]",
+   "n_parts": 4,
+   "mates": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "active_min": 0.991,
+   "active_median": 0.991,
+   "feature_min": 0.333,
+   "alone_px": 227,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail A",
+    "Wiring duct, vertical (field cables)",
+    "End clamp, rail A right",
+    "HDR-60-5, 5 V for the Pi node [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 42.48,
+   "t1": 43.18,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Rod gland plate, 2 O-rings (MK-07)",
+   "n_parts": 1,
+   "mates": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+    "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug"
+   ],
+   "active_min": 0.969,
+   "active_median": 0.985,
+   "feature_min": 0.0,
+   "alone_px": 131,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Concealed hinges SCE-3918SS (2)",
+    "Deck plate, 306 x 245 (MK-01)",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "FT-0 rod collar (MK-17)",
+    "Heater plate \u00d839.8 x 24 (MK-04)",
+    "Macor standoffs under the well block (4)",
+    "Overflow cup (MK-16)",
+    "Piston rod (MK-06)"
+   ],
+   "cut": [
+    "Saginaw ground stud on the hinge wall, 1/4 in."
+   ],
+   "through": [
+    "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 43.23,
+   "t1": 43.93,
+   "what": "fade in",
+   "how": "fade",
+   "active": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+   "n_parts": 1,
+   "mates": [
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 0.947,
+   "active_median": 0.974,
+   "feature_min": 0.0,
+   "alone_px": 19,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+    "Process fiber",
+    "FT-0 rod collar (MK-17)",
+    "Macor standoffs under the well block (4)",
+    "Overflow cup (MK-16)",
+    "Piston rod (MK-06)"
+   ],
+   "cut": [
+    "Saginaw ground stud on the hinge wall, 1/4 in."
+   ],
+   "through": [
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 44.28,
+   "t1": 45.33,
+   "what": "adding",
+   "how": "given",
+   "active": "LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.916,
+   "active_median": 0.923,
+   "feature_min": null,
+   "alone_px": 403,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts",
+    "Concealed hinges SCE-3918SS (2)",
+    "Concealed hinges' L-pins (2)",
+    "Concealed hinges' screws (4)",
+    "Deck clamp cups on the front panel studs (2, our turned 6061)",
+    "Deck plate, 306 x 245 (MK-01)",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)",
+    "Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 43.98,
+   "t1": 45.38,
+   "what": "adding",
+   "how": "given",
+   "active": "Well-block thermocouple, 1/16 in. type K (MON6)",
+   "n_parts": 1,
+   "mates": [
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.5,
+   "feature_min": 0.0,
+   "alone_px": 1,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Concealed hinges SCE-3918SS (2)",
+    "Fiber supports: 80/20 30-3030 mast, boom and drop (L12)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 45.38,
+   "t1": 46.62,
+   "what": "adding",
+   "how": "given",
+   "active": "Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): uprights",
+   "n_parts": 17,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": {
+    "to": "az0 el25",
+    "score": 0.946,
+    "shot_score": 0.75,
+    "at": 45.06,
+    "seconds": 16.43
+   },
+   "ok": false
+  },
+  {
+   "t0": 45.68,
+   "t1": 47.03,
+   "what": "adding",
+   "how": "given",
+   "active": "OX-6 stand (made: 6061 angle on the bench)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.928,
+   "active_median": 0.945,
+   "feature_min": null,
+   "alone_px": 552,
+   "in_frame_min": 0.928,
+   "ghost": [
+    "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 45.98,
+   "t1": 47.06,
+   "what": "adding",
+   "how": "given",
+   "active": "Digitizer: PicoScope 4824A (MON8)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.946,
+   "active_median": 0.95,
+   "feature_min": null,
+   "alone_px": 645,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry uprights",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 46.28,
+   "t1": 47.56,
+   "what": "adding",
+   "how": "given",
+   "active": "Trace-cell valve stand (made: 3 mm 6061 angle)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 47.07,
+   "t1": 48.4,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.972,
+   "active_median": 0.986,
+   "feature_min": null,
+   "alone_px": 549,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "OX-6 stand (made: 6061 angle on the bench)"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 48.75,
+   "t1": 49.78,
+   "what": "adding",
+   "how": "given",
+   "active": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 640,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 48.45,
+   "t1": 49.79,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 491,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "OX-6 stand (made: 6061 angle on the bench)",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 49.84,
+   "t1": 50.85,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 39,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 50.9,
+   "t1": 51.92,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 1,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 51.2,
+   "t1": 52.22,
+   "what": "adding",
+   "how": "given",
+   "active": "Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): bonnet nut",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 22,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 52.27,
+   "t1": 53.49,
+   "what": "adding",
+   "how": "given",
+   "active": "Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): coil housing",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 163,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 53.54,
+   "t1": 54.76,
+   "what": "adding",
+   "how": "given",
+   "active": "Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): conduit hub",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 38,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 53.84,
+   "t1": 54.85,
+   "what": "adding",
+   "how": "given",
+   "active": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 66,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 54.14,
+   "t1": 55.14,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 12,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window",
+    "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 54.44,
+   "t1": 55.53,
+   "what": "adding",
+   "how": "given",
+   "active": "Gas panel: 1/4 in. 6061 plate on two angles (made): plate",
+   "n_parts": 41,
+   "mates": [],
+   "active_min": 0.509,
+   "active_median": 0.513,
+   "feature_min": null,
+   "alone_px": 2822,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "+-15 V plug at the head (DB-9) [plug]",
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 54.74,
+   "t1": 55.71,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)"
+   ],
+   "active_min": 0.718,
+   "active_median": 0.786,
+   "feature_min": 0.435,
+   "alone_px": 103,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail D",
+    "Wiring duct, vertical (field cables)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": {
+    "to": "az90 el50",
+    "score": 0.626,
+    "shot_score": 0.298,
+    "at": 61.49,
+    "seconds": 11.2
+   },
+   "ok": false
+  },
+  {
+   "t0": 55.76,
+   "t1": 56.72,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)"
+   ],
+   "active_min": 0.797,
+   "active_median": 0.899,
+   "feature_min": 0.013,
+   "alone_px": 79,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DC distribution",
+    "DIN rail D",
+    "End clamp, rail D right"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [
+    "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 56.76,
+   "t1": 57.71,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector"
+   ],
+   "active_min": 0.981,
+   "active_median": 0.99,
+   "feature_min": 0.706,
+   "alone_px": 311,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet gland M20, pm15",
+    "Cabinet stand: tie bars",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DC distribution",
+    "DIN rail D"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 57.06,
+   "t1": 58.28,
+   "what": "adding",
+   "how": "given",
+   "active": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): handle",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 133,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "Wiring duct, between rails B and C",
+    "End clamp, rail C right",
+    "Field terminals, DN-T12-A"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 57.36,
+   "t1": 58.6,
+   "what": "adding",
+   "how": "given",
+   "active": "Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.333,
+   "active_median": 0.488,
+   "feature_min": null,
+   "alone_px": 12,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail D",
+    "Gantry uprights",
+    "Mains terminals, UT 4 [blocks]",
+    "Mains terminals, UT 4 [pe]",
+    "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 57.66,
+   "t1": 58.64,
+   "what": "adding",
+   "how": "given",
+   "active": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.998,
+   "active_median": 0.999,
+   "feature_min": null,
+   "alone_px": 422,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Safety relay box: Omron G9SE-201 [body]",
+    "Safety relay box: Omron G9SE-201 [led_block]",
+    "Wiring duct, between rails A and B"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 58.69,
+   "t1": 59.67,
+   "what": "adding",
+   "how": "given",
+   "active": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 365,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Gas panel: 1/4 in. 6061 plate on two angles (made): plate"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 58.99,
+   "t1": 59.97,
+   "what": "adding",
+   "how": "given",
+   "active": "Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.993,
+   "active_median": 0.996,
+   "feature_min": null,
+   "alone_px": 139,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "End clamp, rail C left",
+    "Gantry uprights",
+    "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+    "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 59.29,
+   "t1": 60.23,
+   "what": "adding",
+   "how": "given",
+   "active": "Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)",
+   "n_parts": 2,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 75,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "K2 heater contactor (CN708 limit) [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 59.59,
+   "t1": 60.55,
+   "what": "adding",
+   "how": "given",
+   "active": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): window",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 21,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 60.61,
+   "t1": 61.58,
+   "what": "adding",
+   "how": "given",
+   "active": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): grille",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 61.63,
+   "t1": 62.58,
+   "what": "adding",
+   "how": "given",
+   "active": "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): display",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 2,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing",
+    "Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): window"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 61.93,
+   "t1": 62.75,
+   "what": "adding",
+   "how": "given",
+   "active": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+   "n_parts": 1,
+   "mates": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 62.23,
+   "t1": 63.3,
+   "what": "adding",
+   "how": "given",
+   "active": "Ethernet plug at the PC",
+   "n_parts": 1,
+   "mates": [
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rj45 lights]"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.0,
+   "alone_px": 83,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]"
+   ],
+   "cut": [],
+   "through": [
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rear panel, slot covers, hardware, rear receptacles]"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 62.93,
+   "t1": 63.73,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+   "n_parts": 1,
+   "mates": [
+    "Gas panel: union tee 3, 3/8 in. (Swagelok SS-600-3)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.387,
+   "feature_min": 0.0,
+   "alone_px": 93,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail C",
+    "Gantry uprights",
+    "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+    "Safety relay box: Omron G9SE-201 [body]",
+    "Wiring duct, between rails B and C",
+    "K1 heater contactor (E-stop, HEAT_EN) [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Box door (the lid): window bore, camera port",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 62.53,
+   "t1": 63.78,
+   "what": "adding",
+   "how": "given",
+   "active": "Gland screws M5 x 25 with bonded seals (4)",
+   "n_parts": 1,
+   "mates": [
+    "Rod gland plate, 2 O-rings (MK-07)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 16,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 62.83,
+   "t1": 64.15,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+   "n_parts": 1,
+   "mates": [
+    "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+    "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in"
+   ],
+   "active_min": 0.92,
+   "active_median": 0.938,
+   "feature_min": 0.0,
+   "alone_px": 230,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: tie bars",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DC distribution",
+    "DIN rail C",
+    "DIN rail D",
+    "End clamp, rail D right",
+    "Wiring duct, between rails B and C"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 64.2,
+   "t1": 65.44,
+   "what": "adding",
+   "how": "given",
+   "active": "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "active_min": 0.918,
+   "active_median": 0.934,
+   "feature_min": 0.0,
+   "alone_px": 446,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DIN rail B",
+    "DIN rail D",
+    "Wiring duct, vertical (field cables)",
+    "CN708 limit controller (K2, latching) (door) [bezel]",
+    "CN708 limit controller (K2, latching) (door) [case]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": {
+    "to": "az45 el50",
+    "score": 0.485,
+    "shot_score": 0.152,
+    "at": 72.69,
+    "seconds": 7.43
+   },
+   "ok": false
+  },
+  {
+   "t0": 65.5,
+   "t1": 66.3,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)"
+   ],
+   "active_min": 0.902,
+   "active_median": 0.912,
+   "feature_min": 0.0,
+   "alone_px": 173,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet stand: tie bars",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DC distribution",
+    "DIN rail C",
+    "Mains terminals, UT 4 [pe]",
+    "Wiring duct, between rails B and C",
+    "CN708 limit controller (K2, latching) (door) [bezel]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 65.6,
+   "t1": 66.4,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
+   "n_parts": 1,
+   "mates": [
+    "Slot nozzle 45 x 4 mm (MK-11)"
+   ],
+   "active_min": 0.283,
+   "active_median": 0.424,
+   "feature_min": 0.0,
+   "alone_px": 46,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches]",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Cover-slide holder, \u00d892 opening (MK-02)",
+    "DIN rail A",
+    "Inner clamp ring, \u00d8120 (MK-02)",
+    "Poured-in-place door gasket",
+    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Box door (the lid): window bore, camera port",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 66.35,
+   "t1": 67.15,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.846,
+   "active_median": 0.923,
+   "feature_min": null,
+   "alone_px": 63,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "Gantry uprights",
+    "Stack-light cable, 5 x 0.5 mm2 (red, amber, green, buzzer, 0 V)",
+    "Wiring duct, between rails A and B",
+    "Wiring duct, vertical (field cables)",
+    "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+    "HDR-60-5, 5 V for the Pi node [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 66.45,
+   "t1": 67.25,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+   "n_parts": 1,
+   "mates": [
+    "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 0.943,
+   "active_median": 0.962,
+   "feature_min": 0.0,
+   "alone_px": 51,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Beam tube centre section, split, long (MK-10) (half 1)",
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Emission lamp: stack-light plate, 3 mm 6061 (this model)",
+    "Far-side support angle brackets (MK-09)",
+    "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "Gantry cross-beam (clamped at the head height)"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 67.3,
+   "t1": 68.1,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
+   "n_parts": 1,
+   "mates": [
+    "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
+    "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.438,
+   "alone_px": 22,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Gantry cross-beam (clamped at the head height)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [
+    "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+    "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 67.4,
+   "t1": 68.2,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
+    "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.287,
+   "alone_px": 32,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Gantry uprights",
+    "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+    "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 67.5,
+   "t1": 68.74,
+   "what": "adding",
+   "how": "given",
+   "active": "Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.444,
+   "active_median": 0.568,
+   "feature_min": null,
+   "alone_px": 347,
+   "in_frame_min": 0.476,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Bench top",
+    "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)",
+    "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "Gantry braces: a diagonal per side, two knee braces at the back"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 68.25,
+   "t1": 69.49,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.725,
+   "active_median": 0.761,
+   "feature_min": null,
+   "alone_px": 237,
+   "in_frame_min": 0.757,
+   "ghost": [
+    "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+    "Cabinet gland M25, heater",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Deck plate, 306 x 245 (MK-01)",
+    "Gantry braces: a diagonal per side, two knee braces at the back",
+    "Gantry uprights",
+    "Poured-in-place door gasket",
+    "T-slot base and support rails"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 69.54,
+   "t1": 70.55,
+   "what": "adding",
+   "how": "given",
+   "active": "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.976,
+   "active_median": 0.982,
+   "feature_min": null,
+   "alone_px": 83,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "DC distribution",
+    "DIN rail A",
+    "DIN rail B",
+    "DIN rail C",
+    "DIN rail D",
+    "End clamp, rail D left"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 70.59,
+   "t1": 71.39,
+   "what": "lay",
+   "how": "along its route",
+   "active": "PicoScope USB 3.0 cable's plugs: L-com CA3A-90UB-1M, up-angle B in the scope, straight A in the tower's front 5 Gbps port (MON8b)",
+   "n_parts": 1,
+   "mates": [
+    "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)",
+    "Digitizer: PicoScope 4824A (MON8)",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.0,
+   "alone_px": 31,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet stand: tie bars",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+    "Wiring duct, between rails B and C",
+    "Wiring duct, vertical (field cables)",
+    "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [front panel]",
+    "PC with the RTC4: tower (Dell Pro Tower QCT1250) [rims, rear tongues, bezel, front receptacles, feet]",
+    "PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 70.69,
+   "t1": 71.91,
+   "what": "adding",
+   "how": "given",
+   "active": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): cord grips",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 48,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Laser control cable, RTC4 LASER (DE-9) to the laser's control socket (DB-25), shielded",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings"
+   ],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 71.29,
+   "t1": 72.09,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)",
+   "n_parts": 1,
+   "mates": [
+    "Ethernet plug at the PC"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.729,
+   "alone_px": 36,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet gland M20, eth",
+    "Cabinet gland M20, mains"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 70.99,
+   "t1": 72.14,
+   "what": "adding",
+   "how": "given",
+   "active": "FT-0 lead terminal bracket (MK-17)",
+   "n_parts": 1,
+   "mates": [
+    "Rod gland plate, 2 O-rings (MK-07)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.17,
+   "feature_min": 0.0,
+   "alone_px": 52,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Poured-in-place door gasket",
+    "Exhaust collector (MK-11)",
+    "FT-0 rod collar (MK-17)",
+    "Fibreglass rope wiper",
+    "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+    "Heater plate \u00d839.8 x 24 (MK-04)",
+    "Overflow cup (MK-16)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [
+    "Rod gland plate, 2 O-rings (MK-07)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 72.2,
+   "t1": 73.0,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Lead terminal block, 6-way pluggable",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": null,
+   "alone_px": 27,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Poured-in-place door gasket",
+    "Exhaust collector (MK-11)",
+    "FT-0 rod collar (MK-17)",
+    "Heater plate \u00d839.8 x 24 (MK-04)",
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 73.05,
+   "t1": 73.85,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Lead pigtail, 4 heater + 2 TC wires",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.0,
+   "active_median": 0.083,
+   "feature_min": null,
+   "alone_px": 6,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Deck plate, 306 x 245 (MK-01)",
+    "Poured-in-place door gasket",
+    "FT-0 rod collar (MK-17)",
+    "Rod gland plate, 2 O-rings (MK-07)",
+    "Well block, \u00d840.00 bore (MK-03)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 73.15,
+   "t1": 73.95,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)",
+   "n_parts": 1,
+   "mates": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "active_min": 0.987,
+   "active_median": 0.994,
+   "feature_min": 0.0,
+   "alone_px": 79,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port"
+   ],
+   "through": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 73.55,
+   "t1": 74.35,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 16,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Poured-in-place door gasket"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 73.25,
+   "t1": 74.66,
+   "what": "adding",
+   "how": "given",
+   "active": "IP68 cable glands M16, back wall (spare)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 31,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": {
+    "to": "az180 el25",
+    "score": 0.554,
+    "shot_score": 0.252,
+    "at": 80.12,
+    "seconds": 28.07
+   },
+   "ok": true
+  },
+  {
+   "t0": 74.71,
+   "t1": 76.19,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 0.985,
+   "active_median": 0.988,
+   "feature_min": null,
+   "alone_px": 334,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Cabinet gland M20, block",
+    "Cabinet gland M25, heater",
+    "Cabinet stand: two 30 mm T-slot uprights",
+    "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+    "Wiring duct, vertical (field cables)",
+    "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): handle"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 76.24,
+   "t1": 77.04,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+   "n_parts": 1,
+   "mates": [
+    "Well-block thermocouple, 1/16 in. type K (MON6)"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.235,
+   "alone_px": 19,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Poured-in-place door gasket",
+    "Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 77.09,
+   "t1": 77.89,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in."
+   ],
+   "active_min": 0.81,
+   "active_median": 0.816,
+   "feature_min": 0.013,
+   "alone_px": 63,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Concealed hinges SCE-3918SS (2)",
+    "Poured-in-place door gasket"
+   ],
+   "cut": [
+    "Box door (the lid): window bore, camera port",
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 77.49,
+   "t1": 78.29,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+    "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee"
+   ],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": 0.0,
+   "alone_px": 110,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Well-block heater and TC cable, back-wall gland to the cabinet (H2)"
+   ],
+   "cut": [],
+   "through": [
+    "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 77.19,
+   "t1": 78.55,
+   "what": "adding",
+   "how": "given",
+   "active": "IP68 cable glands M20, back wall (well-block leads)",
+   "n_parts": 1,
+   "mates": [],
+   "active_min": 1.0,
+   "active_median": 1.0,
+   "feature_min": null,
+   "alone_px": 73,
+   "in_frame_min": 1.0,
+   "ghost": [
+    "Well-block heater and TC cable, back-wall gland to the cabinet (H2)"
+   ],
+   "cut": [
+    "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
+   ],
+   "through": [],
+   "camera_moved": null,
+   "ok": true
+  },
+  {
+   "t0": 78.34,
+   "t1": 79.14,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+   "n_parts": 1,
+   "mates": [
+    "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
+    "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)"
+   ],
+   "active_min": 0.982,
+   "active_median": 0.982,
+   "feature_min": 0.0,
+   "alone_px": 111,
+   "in_frame_min": 1.0,
+   "ghost": [],
+   "cut": [],
+   "through": [
+    "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)"
+   ],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 78.74,
+   "t1": 79.3,
+   "what": "adding",
+   "how": "given",
+   "active": "Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): a",
+   "n_parts": 1,
+   "mates": [
+    "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
+    "Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 78.44,
+   "t1": 79.4,
+   "what": "adding",
+   "how": "given",
+   "active": "Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): b",
+   "n_parts": 1,
+   "mates": [
+    "Gas panel: inlet adapter, 5/8-18 female x 1/4 FNPT, CGA 032, on the valve bracket (McMaster 7919A26)",
+    "Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
+   ],
+   "active_min": 0.0,
+   "active_median": 0.0,
+   "feature_min": 0.0,
+   "alone_px": 0,
+   "in_frame_min": 0.0,
+   "ghost": [],
+   "cut": [],
+   "through": [],
+   "camera_moved": null,
+   "ok": false
+  },
+  {
+   "t0": 79.04,
+   "t1": 79.84,
+   "what": "lay",
+   "how": "along its route",
+   "active": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, SSQ-120-03-T-D under the MCC 134 tails]",
+   "n_parts": 1,
+   "mates": [
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body]"
+   ],
+   "active_min": 0.833,
+   "active_median": 0.853,
+   "feature_min": 0.13,
+   "alone_px": 86,
+   "in_frame_min": 0.833,
+   "ghost": [
+    "Wiring duct, between rails A and B"
+   ],
+   "cut": [
+    "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]"
+   ],
+   "through": [
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
+    "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body]"
+   ],
+   "camera_moved": null,
+   "ok": false
+  }
+ ]
+}

@@ -110,7 +110,8 @@ def bench_z():
     return float(model().P["bench_z"])
 
 
-BENCH_H = 900.0                            # bench top above the floor (a lab bench, estimate)
+BENCH_H = 914.4                            # bench top above the floor: 36 in., gv_model.FLOOR_DROP, where the argon
+                                           # stand and cylinders stand (#364; was 900, which sank them 14.4 mm)
 
 
 def floor_z():

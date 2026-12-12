@@ -1,8 +1,8 @@
 {
  "chapter": 3,
  "title": "FT-0: single tracks",
- "seconds": 97.56,
- "frames": 2927,
+ "seconds": 94.54,
+ "frames": 2836,
  "plan": [
   {
    "t": 0.0,
@@ -454,12 +454,11 @@
    "seconds": 0.57
   },
   {
-   "t": 12.75,
+   "t": 12.43,
    "what": "taking out",
    "names": [
-    "A|HDR-150-15, the head's -15 V rail [body]",
-    "A|HDR-150-15, the head's -15 V rail [screws]",
-    "A|HDR-150-15, the head's -15 V rail [led]"
+    "A|HDR-150-15, the head's +15 V rail [maker CAD]",
+    "A|HDR-150-15, the head's +15 V rail [hardware]"
    ],
    "how": "given",
    "path": [
@@ -469,25 +468,19 @@
      0.0
     ],
     [
-     0.0,
-     0.0,
-     10.0
-    ],
-    [
      1500.0,
      0.0,
-     10.0
+     0.0
     ]
    ],
-   "seconds": 0.57
+   "seconds": 0.7
   },
   {
-   "t": 13.36,
+   "t": 13.18,
    "what": "taking out",
    "names": [
-    "A|HDR-150-15, the head's +15 V rail [body]",
-    "A|HDR-150-15, the head's +15 V rail [screws]",
-    "A|HDR-150-15, the head's +15 V rail [led]"
+    "A|HDR-150-15, the head's -15 V rail [maker CAD]",
+    "A|HDR-150-15, the head's -15 V rail [hardware]"
    ],
    "how": "given",
    "path": [
@@ -497,27 +490,19 @@
      0.0
     ],
     [
-     0.0,
-     0.0,
-     10.0
-    ],
-    [
      1500.0,
      0.0,
-     10.0
+     0.0
     ]
    ],
-   "seconds": 0.57
+   "seconds": 0.56
   },
   {
-   "t": 13.98,
+   "t": 13.48,
    "what": "taking out",
    "names": [
-    "A|SDR-240-24, 24 V control supply [case]",
     "A|SDR-240-24, 24 V control supply [bracket]",
-    "A|SDR-240-24, 24 V control supply [screws]",
-    "A|SDR-240-24, 24 V control supply [label]",
-    "A|SDR-240-24, 24 V control supply [led]"
+    "A|SDR-240-24, 24 V control supply [maker CAD]"
    ],
    "how": "given",
    "path": [
@@ -535,7 +520,7 @@
    "seconds": 0.85
   },
   {
-   "t": 14.88,
+   "t": 14.38,
    "what": "taking out",
    "names": [
     "A|End clamp, rail B right"
@@ -561,34 +546,7 @@
    "seconds": 0.88
   },
   {
-   "t": 15.18,
-   "what": "taking out",
-   "names": [
-    "A|Field terminals, DN-T12-A [blocks]",
-    "A|Field terminals, DN-T12-A [screws]"
-   ],
-   "how": "given",
-   "path": [
-    [
-     0.0,
-     0.0,
-     0.0
-    ],
-    [
-     0.0,
-     0.0,
-     10.0
-    ],
-    [
-     1500.0,
-     0.0,
-     10.0
-    ]
-   ],
-   "seconds": 0.94
-  },
-  {
-   "t": 16.17,
+   "t": 14.68,
    "what": "taking out",
    "names": [
     "A|End clamp, rail C right"
@@ -614,7 +572,7 @@
    "seconds": 0.95
   },
   {
-   "t": 16.47,
+   "t": 14.98,
    "what": "taking out",
    "names": [
     "A|Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out"
@@ -635,7 +593,7 @@
    "seconds": 1.24
   },
   {
-   "t": 16.77,
+   "t": 15.28,
    "what": "fade out",
    "names": [
     "A|Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
@@ -645,7 +603,7 @@
    "seconds": 0.7
   },
   {
-   "t": 17.52,
+   "t": 16.03,
    "what": "fade out",
    "names": [
     "A|Dump stand (MK-31)"
@@ -655,7 +613,7 @@
    "seconds": 0.7
   },
   {
-   "t": 18.27,
+   "t": 16.78,
    "what": "fade out",
    "names": [
     "A|Step-response detector's post: TR75/M on the deck, SWC/M swivel clamp, TR20/M arm (L9b)"
@@ -665,7 +623,7 @@
    "seconds": 0.7
   },
   {
-   "t": 19.02,
+   "t": 17.53,
    "what": "fade out",
    "names": [
     "A|Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)"
@@ -675,7 +633,17 @@
    "seconds": 0.7
   },
   {
-   "t": 19.77,
+   "t": 17.63,
+   "what": "fade out",
+   "names": [
+    "A|Field terminals, DN-T12-A"
+   ],
+   "how": "fade",
+   "why": "held in by Wiring duct, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 18.28,
    "what": "fade out",
    "names": [
     "A|Step-response detector: Thorlabs DET10A2 with an SM1L20 hood (L9b)"
@@ -685,7 +653,7 @@
    "seconds": 0.7
   },
   {
-   "t": 20.52,
+   "t": 19.03,
    "what": "fade out",
    "names": [
     "A|Box door (the lid): window bore, camera port"
@@ -695,7 +663,7 @@
    "seconds": 0.7
   },
   {
-   "t": 20.62,
+   "t": 19.13,
    "what": "fade out",
    "names": [
     "A|Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports"
@@ -705,7 +673,7 @@
    "seconds": 0.7
   },
   {
-   "t": 21.52,
+   "t": 20.03,
    "what": "fade in",
    "names": [
     "B|Exhaust HEPA cradle (made: 6061, a V on the bench)",
@@ -717,7 +685,7 @@
    "seconds": 0.7
   },
   {
-   "t": 21.62,
+   "t": 20.13,
    "what": "fade in",
    "names": [
     "B|Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings",
@@ -728,7 +696,7 @@
    "seconds": 0.7
   },
   {
-   "t": 22.37,
+   "t": 20.88,
    "what": "fade in",
    "names": [
     "B|Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): body"
@@ -738,7 +706,7 @@
    "seconds": 0.7
   },
   {
-   "t": 23.12,
+   "t": 21.63,
    "what": "fade in",
    "names": [
     "B|Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
@@ -751,7 +719,7 @@
    "seconds": 0.7
   },
   {
-   "t": 23.87,
+   "t": 22.38,
    "what": "fade in",
    "names": [
     "B|Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)"
@@ -761,7 +729,7 @@
    "seconds": 0.7
   },
   {
-   "t": 24.62,
+   "t": 23.13,
    "what": "fade in",
    "names": [
     "B|Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)"
@@ -771,7 +739,7 @@
    "seconds": 0.7
   },
   {
-   "t": 24.72,
+   "t": 23.23,
    "what": "fade in",
    "names": [
     "B|Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)"
@@ -781,7 +749,7 @@
    "seconds": 0.7
   },
   {
-   "t": 25.47,
+   "t": 23.98,
    "what": "fade in",
    "names": [
     "B|Well block, \u00d840.00 bore (MK-03)"
@@ -791,7 +759,7 @@
    "seconds": 0.7
   },
   {
-   "t": 26.22,
+   "t": 24.73,
    "what": "fade in",
    "names": [
     "B|Macor standoffs under the well block (4)"
@@ -801,7 +769,7 @@
    "seconds": 0.7
   },
   {
-   "t": 26.97,
+   "t": 25.48,
    "what": "fade in",
    "names": [
     "B|Overflow cup (MK-16)"
@@ -811,7 +779,7 @@
    "seconds": 0.7
   },
   {
-   "t": 27.72,
+   "t": 26.23,
    "what": "fade in",
    "names": [
     "B|FT-0 rod collar (MK-17)"
@@ -821,7 +789,7 @@
    "seconds": 0.7
   },
   {
-   "t": 27.82,
+   "t": 26.33,
    "what": "fade in",
    "names": [
     "B|Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)"
@@ -831,7 +799,7 @@
    "seconds": 0.7
   },
   {
-   "t": 27.92,
+   "t": 26.43,
    "what": "fade in",
    "names": [
     "B|Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)"
@@ -841,7 +809,7 @@
    "seconds": 0.7
   },
   {
-   "t": 28.47,
+   "t": 26.98,
    "what": "fade in",
    "names": [
     "B|Plate heaters, 2 x \u00d86 x 20, 50 W",
@@ -859,7 +827,7 @@
    "seconds": 0.7
   },
   {
-   "t": 29.22,
+   "t": 27.73,
    "what": "fade in",
    "names": [
     "B|FT-0 spreader bar, 48 mm, ground edge, parked (M4)"
@@ -869,7 +837,7 @@
    "seconds": 0.7
   },
   {
-   "t": 29.32,
+   "t": 27.83,
    "what": "fade in",
    "names": [
     "B|Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)"
@@ -879,7 +847,7 @@
    "seconds": 0.7
   },
   {
-   "t": 29.97,
+   "t": 28.48,
    "what": "fade in",
    "names": [
     "B|Slot nozzle 45 x 4 mm (MK-11)"
@@ -889,7 +857,7 @@
    "seconds": 0.7
   },
   {
-   "t": 30.72,
+   "t": 29.23,
    "what": "fade in",
    "names": [
     "B|Exhaust collector (MK-11)"
@@ -899,7 +867,7 @@
    "seconds": 0.7
   },
   {
-   "t": 30.82,
+   "t": 29.33,
    "what": "fade in",
    "names": [
     "B|Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)"
@@ -909,7 +877,7 @@
    "seconds": 0.7
   },
   {
-   "t": 30.92,
+   "t": 29.43,
    "what": "fade in",
    "names": [
     "B|Light port ring and window (MK-21, MON3)"
@@ -919,7 +887,7 @@
    "seconds": 0.7
   },
   {
-   "t": 31.02,
+   "t": 29.53,
    "what": "fade in",
    "names": [
     "B|Light port ring and window (MK-21, MON2)"
@@ -929,7 +897,7 @@
    "seconds": 0.7
   },
   {
-   "t": 31.67,
+   "t": 30.18,
    "what": "fade in",
    "names": [
     "B|Light port ring and window (MK-21, MON3): Thorlabs FESH1000 short-pass with an SM1RR"
@@ -939,7 +907,7 @@
    "seconds": 0.7
   },
   {
-   "t": 32.42,
+   "t": 30.93,
    "what": "fade in",
    "names": [
     "B|Light port ring and window (MK-21, MON3): the window, \u00d825.4 x 3 fused silica"
@@ -949,7 +917,7 @@
    "seconds": 0.7
   },
   {
-   "t": 32.52,
+   "t": 31.03,
    "what": "fade in",
    "names": [
     "B|Light port ring and window (MK-21, MON2): Thorlabs FESH1000 short-pass with an SM1RR"
@@ -959,7 +927,7 @@
    "seconds": 0.7
   },
   {
-   "t": 33.27,
+   "t": 31.78,
    "what": "fade in",
    "names": [
     "B|Light port ring and window (MK-21, MON2): the window, \u00d825.4 x 3 fused silica"
@@ -969,20 +937,18 @@
    "seconds": 0.7
   },
   {
-   "t": 33.37,
+   "t": 31.88,
    "what": "fade in",
    "names": [
-    "B|LRS-350-24 heater supply (24 V 14.6 A) [terminals, fan]",
-    "B|LRS-350-24 heater supply (24 V 14.6 A) [case]",
-    "B|LRS-350-24 heater supply (24 V 14.6 A) [label]",
-    "B|LRS-350-24 heater supply (24 V 14.6 A) [screws]"
+    "B|LRS-350-24 heater supply (24 V 14.6 A) [terminal blocks]",
+    "B|LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]"
    ],
    "how": "fade",
-   "why": "held in by Cabinet gland M16, which stays",
+   "why": "held in by K1 heater contactor, itself held",
    "seconds": 0.7
   },
   {
-   "t": 33.47,
+   "t": 31.98,
    "what": "fade in",
    "names": [
     "B|Layer camera lens: Raspberry Pi 16 mm (SC0123) (MON1)"
@@ -992,7 +958,7 @@
    "seconds": 0.7
   },
   {
-   "t": 34.22,
+   "t": 32.73,
    "what": "fade in",
    "names": [
     "B|Camera post, foot and swivel clamp: MK-20a, TR50/M, SWC/M, TR30/M arm, AP25E6M (MK-20)"
@@ -1002,7 +968,7 @@
    "seconds": 0.7
   },
   {
-   "t": 34.97,
+   "t": 33.48,
    "what": "fade in",
    "names": [
     "B|Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)"
@@ -1012,7 +978,7 @@
    "seconds": 0.7
   },
   {
-   "t": 35.72,
+   "t": 34.23,
    "what": "fade in",
    "names": [
     "B|Camera port window's filter: Thorlabs FESH1000 short-pass with an SM1RR (MON1)"
@@ -1022,33 +988,33 @@
    "seconds": 0.7
   },
   {
-   "t": 35.82,
+   "t": 34.33,
    "what": "fade in",
    "names": [
-    "B|K1 heater contactor (E-stop, HEAT_EN) [body]",
+    "B|K2 heater contactor (CN708 limit) [maker CAD]",
+    "B|K2 heater contactor (CN708 limit) [aux block]",
+    "B|K2 heater contactor (CN708 limit) [marker tag]",
+    "B|K2 heater contactor (CN708 limit) [aux block screws]"
+   ],
+   "how": "fade",
+   "why": "held in by Wiring duct, which stays",
+   "seconds": 0.7
+  },
+  {
+   "t": 35.08,
+   "what": "fade in",
+   "names": [
+    "B|K1 heater contactor (E-stop, HEAT_EN) [aux block screws]",
     "B|K1 heater contactor (E-stop, HEAT_EN) [marker tag]",
     "B|K1 heater contactor (E-stop, HEAT_EN) [aux block]",
-    "B|K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws]"
+    "B|K1 heater contactor (E-stop, HEAT_EN) [maker CAD]"
    ],
    "how": "fade",
-   "why": "held in by DIN rail C, which stays",
+   "why": "held in by Wiring duct, which stays",
    "seconds": 0.7
   },
   {
-   "t": 36.57,
-   "what": "fade in",
-   "names": [
-    "B|K2 heater contactor (CN708 limit) [aux block]",
-    "B|K2 heater contactor (CN708 limit) [body]",
-    "B|K2 heater contactor (CN708 limit) [marker tag]",
-    "B|K2 heater contactor (CN708 limit) [screws, aux block screws]"
-   ],
-   "how": "fade",
-   "why": "held in by DIN rail C, which stays",
-   "seconds": 0.7
-  },
-  {
-   "t": 36.67,
+   "t": 35.18,
    "what": "fade in",
    "names": [
     "B|Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)"
@@ -1058,7 +1024,7 @@
    "seconds": 0.7
   },
   {
-   "t": 37.42,
+   "t": 35.93,
    "what": "fade in",
    "names": [
     "B|Layer camera wedge, 2.9 deg (MK-20c)"
@@ -1068,7 +1034,7 @@
    "seconds": 0.7
   },
   {
-   "t": 37.52,
+   "t": 36.03,
    "what": "fade in",
    "names": [
     "B|End clamp, rail C right"
@@ -1078,18 +1044,17 @@
    "seconds": 0.7
   },
   {
-   "t": 38.27,
+   "t": 36.78,
    "what": "fade in",
    "names": [
-    "B|Field terminals, DN-T12-A [blocks]",
-    "B|Field terminals, DN-T12-A [screws]"
+    "B|Field terminals, DN-T12-A"
    ],
    "how": "fade",
    "why": "held in by Wiring duct, which stays",
    "seconds": 0.7
   },
   {
-   "t": 38.37,
+   "t": 36.88,
    "what": "fade in",
    "names": [
     "B|Pi output relays (8 x PLC-RSC-24DC/21) [relays]",
@@ -1104,7 +1069,7 @@
    "seconds": 0.7
   },
   {
-   "t": 39.12,
+   "t": 37.63,
    "what": "fade in",
    "names": [
     "B|Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
@@ -1116,15 +1081,15 @@
    "seconds": 0.7
   },
   {
-   "t": 39.22,
+   "t": 37.73,
    "what": "fade in",
    "names": [
-    "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [carrier]",
     "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts]",
+    "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [carrier]",
+    "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors]",
     "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks]",
-    "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body]",
+    "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body]",
     "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board]",
-    "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors]",
     "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]"
    ],
    "how": "fade",
@@ -1132,7 +1097,7 @@
    "seconds": 0.7
   },
   {
-   "t": 39.97,
+   "t": 38.48,
    "what": "fade in",
    "names": [
     "B|16-channel opto input board: eletechsup 24DIA16_R on a Phoenix UM 72 carrier [carrier screws]",
@@ -1147,7 +1112,7 @@
    "seconds": 0.7
   },
   {
-   "t": 40.07,
+   "t": 38.58,
    "what": "fade in",
    "names": [
     "B|USB-RS485 adapter [terminals]",
@@ -1159,7 +1124,7 @@
    "seconds": 0.7
   },
   {
-   "t": 40.82,
+   "t": 39.33,
    "what": "fade in",
    "names": [
     "B|End clamp, rail B right"
@@ -1169,69 +1134,62 @@
    "seconds": 0.7
   },
   {
-   "t": 40.92,
+   "t": 39.43,
    "what": "fade in",
    "names": [
-    "B|SDR-240-24, 24 V control supply [screws]",
-    "B|SDR-240-24, 24 V control supply [case]",
-    "B|SDR-240-24, 24 V control supply [label]",
-    "B|SDR-240-24, 24 V control supply [bracket]",
-    "B|SDR-240-24, 24 V control supply [led]"
+    "B|SDR-240-24, 24 V control supply [maker CAD]",
+    "B|SDR-240-24, 24 V control supply [bracket]"
    ],
    "how": "fade",
    "why": "held in by Wiring duct, which stays",
    "seconds": 0.7
   },
   {
-   "t": 41.67,
+   "t": 39.53,
    "what": "fade in",
    "names": [
-    "B|HDR-150-15, the head's +15 V rail [led]",
-    "B|HDR-150-15, the head's +15 V rail [body]",
-    "B|HDR-150-15, the head's +15 V rail [screws]"
+    "B|HDR-150-15, the head's -15 V rail [maker CAD]",
+    "B|HDR-150-15, the head's -15 V rail [hardware]"
    ],
    "how": "fade",
    "why": "held in by Wiring duct, which stays",
    "seconds": 0.7
   },
   {
-   "t": 42.42,
+   "t": 40.28,
    "what": "fade in",
    "names": [
-    "B|HDR-150-15, the head's -15 V rail [body]",
-    "B|HDR-150-15, the head's -15 V rail [screws]",
-    "B|HDR-150-15, the head's -15 V rail [led]"
+    "B|HDR-150-15, the head's +15 V rail [maker CAD]",
+    "B|HDR-150-15, the head's +15 V rail [hardware]"
    ],
    "how": "fade",
    "why": "held in by Wiring duct, which stays",
    "seconds": 0.7
   },
   {
-   "t": 43.17,
+   "t": 40.38,
    "what": "fade in",
    "names": [
-    "B|HDR-60-5, 5 V for the Pi node [screws]",
-    "B|HDR-60-5, 5 V for the Pi node [led]",
-    "B|HDR-60-5, 5 V for the Pi node [body]"
+    "B|HDR-60-5, 5 V for the Pi node [hardware]",
+    "B|HDR-60-5, 5 V for the Pi node [maker CAD]"
    ],
    "how": "fade",
    "why": "held in by Wiring duct, which stays",
    "seconds": 0.7
   },
   {
-   "t": 43.27,
+   "t": 40.48,
    "what": "fade in",
    "names": [
-    "B|Q4 breaker, heater supply (FAZ-C10-1-NA) [body]",
-    "B|Q4 breaker, heater supply (FAZ-C10-1-NA) [toggle]",
-    "B|Q4 breaker, heater supply (FAZ-C10-1-NA) [screws]"
+    "B|Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+    "B|Q4 breaker, heater supply (FAZ-C10-1-NA) [hardware]"
    ],
    "how": "fade",
-   "why": "held in by DIN rail A, which stays",
+   "why": "held in by Wiring duct, which stays",
    "seconds": 0.7
   },
   {
-   "t": 43.92,
+   "t": 41.13,
    "what": "fade in",
    "names": [
     "B|End clamp, rail A right"
@@ -1241,7 +1199,7 @@
    "seconds": 0.7
   },
   {
-   "t": 44.02,
+   "t": 41.23,
    "what": "fade in",
    "names": [
     "B|Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): lid hinges",
@@ -1252,7 +1210,7 @@
    "seconds": 0.7
   },
   {
-   "t": 44.12,
+   "t": 41.33,
    "what": "fade in",
    "names": [
     "B|Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid",
@@ -1263,7 +1221,7 @@
    "seconds": 0.7
   },
   {
-   "t": 44.22,
+   "t": 41.43,
    "what": "fade in",
    "names": [
     "B|Box door (the lid): window bore, camera port"
@@ -1273,17 +1231,17 @@
    "seconds": 0.7
   },
   {
-   "t": 44.32,
+   "t": 41.53,
    "what": "fade in",
    "names": [
     "B|Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] (door)"
    ],
    "how": "fade",
-   "why": "held in by SOLO SL4848-VR-D, itself held",
+   "why": "held in by CN708 limit controller, itself held",
    "seconds": 0.7
   },
   {
-   "t": 44.97,
+   "t": 42.18,
    "what": "fade in",
    "names": [
     "B|Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide"
@@ -1293,7 +1251,7 @@
    "seconds": 0.7
   },
   {
-   "t": 45.07,
+   "t": 42.28,
    "what": "fade in",
    "names": [
     "B|SSR zone 1: Crydom D1D20 on heat sink [cover]",
@@ -1306,20 +1264,7 @@
    "seconds": 0.7
   },
   {
-   "t": 45.17,
-   "what": "fade in",
-   "names": [
-    "B|SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",
-    "B|SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel]",
-    "B|SOLO SL4848-VR-D, zone 1 (plate) (door) [display]",
-    "B|SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals]"
-   ],
-   "how": "fade",
-   "why": "held in by Control cabinet, itself held",
-   "seconds": 0.7
-  },
-  {
-   "t": 45.27,
+   "t": 42.38,
    "what": "fade in",
    "names": [
     "B|CN708 limit controller (K2, latching) (door) [bezel]",
@@ -1332,7 +1277,7 @@
    "seconds": 0.7
   },
   {
-   "t": 45.37,
+   "t": 42.48,
    "what": "fade in",
    "names": [
     "B|Rod gland plate, 2 O-rings (MK-07)"
@@ -1342,7 +1287,7 @@
    "seconds": 0.7
   },
   {
-   "t": 46.12,
+   "t": 43.23,
    "what": "fade in",
    "names": [
     "B|Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)"
@@ -1352,7 +1297,7 @@
    "seconds": 0.7
   },
   {
-   "t": 46.87,
+   "t": 43.98,
    "what": "adding",
    "names": [
     "B|Well-block thermocouple, 1/16 in. type K (MON6)"
@@ -1378,7 +1323,7 @@
    "seconds": 1.4
   },
   {
-   "t": 47.17,
+   "t": 44.28,
    "what": "adding",
    "names": [
     "B|LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3"
@@ -1404,7 +1349,7 @@
    "seconds": 1.05
   },
   {
-   "t": 48.27,
+   "t": 45.38,
    "names": [
     "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
     "B|Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): gauge",
@@ -1439,7 +1384,7 @@
    "collision": "((np.float64(0.0), np.float64(0.0), np.float64(0.0)), 'B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): base', 'Room: floor', 20.125)"
   },
   {
-   "t": 48.27,
+   "t": 45.38,
    "what": "adding",
    "names": [
     "B|Argon supply: cylinder stand, 2 cylinders, panel on top, 11 ga. steel (Justrite 35306): panel",
@@ -1476,7 +1421,7 @@
    "seconds": 1.24
   },
   {
-   "t": 48.57,
+   "t": 45.68,
    "what": "adding",
    "names": [
     "B|OX-6 stand (made: 6061 angle on the bench)"
@@ -1502,7 +1447,7 @@
    "seconds": 1.35
   },
   {
-   "t": 48.87,
+   "t": 45.98,
    "what": "adding",
    "names": [
     "B|Digitizer: PicoScope 4824A (MON8)"
@@ -1528,7 +1473,7 @@
    "seconds": 1.08
   },
   {
-   "t": 49.17,
+   "t": 46.28,
    "what": "adding",
    "names": [
     "B|Trace-cell valve stand (made: 3 mm 6061 angle)"
@@ -1554,7 +1499,7 @@
    "seconds": 1.28
   },
   {
-   "t": 49.96,
+   "t": 47.07,
    "what": "adding",
    "names": [
     "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
@@ -1580,7 +1525,7 @@
    "seconds": 1.33
   },
   {
-   "t": 51.34,
+   "t": 48.45,
    "what": "adding",
    "names": [
     "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4"
@@ -1606,7 +1551,7 @@
    "seconds": 1.34
   },
   {
-   "t": 51.64,
+   "t": 48.75,
    "what": "adding",
    "names": [
     "B|Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay"
@@ -1627,7 +1572,7 @@
    "seconds": 1.03
   },
   {
-   "t": 52.73,
+   "t": 49.84,
    "what": "adding",
    "names": [
     "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window"
@@ -1648,7 +1593,7 @@
    "seconds": 1.01
   },
   {
-   "t": 53.8,
+   "t": 50.9,
    "what": "adding",
    "names": [
     "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille"
@@ -1669,7 +1614,7 @@
    "seconds": 1.02
   },
   {
-   "t": 54.1,
+   "t": 51.2,
    "what": "adding",
    "names": [
     "B|Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): bonnet nut"
@@ -1690,7 +1635,7 @@
    "seconds": 1.02
   },
   {
-   "t": 55.16,
+   "t": 52.27,
    "what": "adding",
    "names": [
     "B|Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): coil housing"
@@ -1716,7 +1661,7 @@
    "seconds": 1.22
   },
   {
-   "t": 56.43,
+   "t": 53.54,
    "what": "adding",
    "names": [
     "B|Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): conduit hub"
@@ -1742,7 +1687,7 @@
    "seconds": 1.22
   },
   {
-   "t": 56.73,
+   "t": 53.84,
    "what": "adding",
    "names": [
     "B|Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display"
@@ -1763,7 +1708,7 @@
    "seconds": 1.01
   },
   {
-   "t": 57.03,
+   "t": 54.14,
    "what": "adding",
    "names": [
     "B|Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display"
@@ -1784,7 +1729,7 @@
    "seconds": 1.0
   },
   {
-   "t": 57.33,
+   "t": 54.44,
    "what": "adding",
    "names": [
     "B|Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out",
@@ -1845,7 +1790,7 @@
    "seconds": 1.09
   },
   {
-   "t": 57.63,
+   "t": 54.74,
    "what": "adding",
    "names": [
     "B|Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)"
@@ -1866,7 +1811,7 @@
    "seconds": 0.97
   },
   {
-   "t": 58.65,
+   "t": 55.76,
    "what": "adding",
    "names": [
     "B|Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector"
@@ -1887,7 +1832,7 @@
    "seconds": 0.96
   },
   {
-   "t": 59.66,
+   "t": 56.76,
    "what": "adding",
    "names": [
     "B|Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)"
@@ -1908,7 +1853,7 @@
    "seconds": 0.95
   },
   {
-   "t": 59.96,
+   "t": 57.06,
    "what": "adding",
    "names": [
     "B|Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): handle"
@@ -1934,7 +1879,7 @@
    "seconds": 1.22
   },
   {
-   "t": 60.26,
+   "t": 57.36,
    "what": "adding",
    "names": [
     "B|Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)"
@@ -1955,7 +1900,7 @@
    "seconds": 1.24
   },
   {
-   "t": 60.56,
+   "t": 57.66,
    "what": "adding",
    "names": [
     "B|Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing"
@@ -1976,7 +1921,7 @@
    "seconds": 0.98
   },
   {
-   "t": 61.59,
+   "t": 58.69,
    "what": "adding",
    "names": [
     "B|Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): box 4x4"
@@ -1997,7 +1942,7 @@
    "seconds": 0.98
   },
   {
-   "t": 61.89,
+   "t": 58.99,
    "what": "adding",
    "names": [
     "B|Raking light from -y, 30 deg: SM1T2 coupler (MON3)",
@@ -2019,7 +1964,7 @@
    "seconds": 0.98
   },
   {
-   "t": 62.19,
+   "t": 59.29,
    "what": "adding",
    "names": [
     "B|Raking light from -x, 15 deg: SM1T2 coupler (MON2)",
@@ -2041,7 +1986,7 @@
    "seconds": 0.94
   },
   {
-   "t": 62.49,
+   "t": 59.59,
    "what": "adding",
    "names": [
     "B|Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): window"
@@ -2062,7 +2007,7 @@
    "seconds": 0.96
   },
   {
-   "t": 63.5,
+   "t": 60.61,
    "what": "adding",
    "names": [
     "B|Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): grille"
@@ -2083,7 +2028,7 @@
    "seconds": 0.97
   },
   {
-   "t": 64.52,
+   "t": 61.63,
    "what": "adding",
    "names": [
     "B|Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): display"
@@ -2104,7 +2049,28 @@
    "seconds": 0.95
   },
   {
-   "t": 64.82,
+   "t": 61.93,
+   "what": "adding",
+   "names": [
+    "B|SOLO SL4848-VR-D, zone 1 (plate) (door)"
+   ],
+   "how": "given",
+   "path": [
+    [
+     1500.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seconds": 0.82
+  },
+  {
+   "t": 62.23,
    "what": "adding",
    "names": [
     "B|Ethernet plug at the PC"
@@ -2130,7 +2096,7 @@
    "seconds": 1.07
   },
   {
-   "t": 65.12,
+   "t": 62.53,
    "what": "adding",
    "names": [
     "B|Gland screws M5 x 25 with bonded seals (4)"
@@ -2156,7 +2122,7 @@
    "seconds": 1.25
   },
   {
-   "t": 65.42,
+   "t": 62.83,
    "what": "lay",
    "names": [
     "B|Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04"
@@ -2165,7 +2131,7 @@
    "seconds": 1.32
   },
   {
-   "t": 65.52,
+   "t": 62.93,
    "what": "lay",
    "names": [
     "B|Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall"
@@ -2174,7 +2140,7 @@
    "seconds": 0.8
   },
   {
-   "t": 66.8,
+   "t": 64.2,
    "what": "adding",
    "names": [
     "B|Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee"
@@ -2195,7 +2161,7 @@
    "seconds": 1.24
   },
   {
-   "t": 68.09,
+   "t": 65.5,
    "what": "lay",
    "names": [
     "B|Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee"
@@ -2204,7 +2170,7 @@
    "seconds": 0.8
   },
   {
-   "t": 68.19,
+   "t": 65.6,
    "what": "lay",
    "names": [
     "B|Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)"
@@ -2213,7 +2179,7 @@
    "seconds": 0.8
   },
   {
-   "t": 68.94,
+   "t": 66.35,
    "what": "lay",
    "names": [
     "B|Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in."
@@ -2222,7 +2188,7 @@
    "seconds": 0.8
   },
   {
-   "t": 69.04,
+   "t": 66.45,
    "what": "lay",
    "names": [
     "B|Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)"
@@ -2231,7 +2197,7 @@
    "seconds": 0.8
   },
   {
-   "t": 69.89,
+   "t": 67.3,
    "what": "lay",
    "names": [
     "B|Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead"
@@ -2240,7 +2206,7 @@
    "seconds": 0.8
   },
   {
-   "t": 69.99,
+   "t": 67.4,
    "what": "lay",
    "names": [
     "B|Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1"
@@ -2249,7 +2215,7 @@
    "seconds": 0.8
   },
   {
-   "t": 70.09,
+   "t": 67.5,
    "what": "adding",
    "names": [
     "B|Argon supply: hose to the gas panel, 3/16 in. ID, 5/8-18 male ends, 10 ft (McMaster, with the flowmeter)"
@@ -2270,7 +2236,7 @@
    "seconds": 1.24
   },
   {
-   "t": 70.84,
+   "t": 68.25,
    "what": "lay",
    "names": [
     "B|Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve"
@@ -2279,7 +2245,7 @@
    "seconds": 1.24
   },
   {
-   "t": 72.13,
+   "t": 69.54,
    "what": "adding",
    "names": [
     "B|PicoScope USB 3.0 cable, \u00d85.5 at R 55 (L-com CA3A-90UB-1M; MON8b)"
@@ -2305,7 +2271,7 @@
    "seconds": 1.01
   },
   {
-   "t": 73.19,
+   "t": 70.59,
    "what": "lay",
    "names": [
     "B|PicoScope USB 3.0 cable's plugs: L-com CA3A-90UB-1M, up-angle B in the scope, straight A in the tower's front 5 Gbps port (MON8b)"
@@ -2314,7 +2280,7 @@
    "seconds": 0.8
   },
   {
-   "t": 73.29,
+   "t": 70.69,
    "what": "adding",
    "names": [
     "B|Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): cord grips"
@@ -2340,7 +2306,7 @@
    "seconds": 1.22
   },
   {
-   "t": 73.59,
+   "t": 70.99,
    "what": "adding",
    "names": [
     "B|FT-0 lead terminal bracket (MK-17)"
@@ -2366,7 +2332,7 @@
    "seconds": 1.15
   },
   {
-   "t": 73.89,
+   "t": 71.29,
    "what": "lay",
    "names": [
     "B|Ethernet, the PC to the Pi node (Cat 6 S/FTP patch cable)"
@@ -2375,7 +2341,7 @@
    "seconds": 0.8
   },
   {
-   "t": 74.79,
+   "t": 72.2,
    "what": "lay",
    "names": [
     "B|Lead terminal block, 6-way pluggable"
@@ -2384,7 +2350,7 @@
    "seconds": 0.8
   },
   {
-   "t": 75.64,
+   "t": 73.05,
    "what": "lay",
    "names": [
     "B|Lead pigtail, 4 heater + 2 TC wires"
@@ -2393,7 +2359,7 @@
    "seconds": 0.8
   },
   {
-   "t": 75.74,
+   "t": 73.15,
    "what": "lay",
    "names": [
     "B|Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)"
@@ -2402,7 +2368,7 @@
    "seconds": 0.8
   },
   {
-   "t": 75.84,
+   "t": 73.25,
    "what": "adding",
    "names": [
     "B|IP68 cable glands M16, back wall (spare)"
@@ -2428,7 +2394,7 @@
    "seconds": 1.41
   },
   {
-   "t": 76.14,
+   "t": 73.55,
    "what": "lay",
    "names": [
     "B|Well-block heater and TC leads: AS21919WCH05 loop clamp on an M4 x 35 standoff from the deck"
@@ -2437,7 +2403,7 @@
    "seconds": 0.8
   },
   {
-   "t": 77.3,
+   "t": 74.71,
    "what": "lay",
    "names": [
     "B|Well-block heater and TC cable, back-wall gland to the cabinet (H2)"
@@ -2446,7 +2412,7 @@
    "seconds": 1.48
   },
   {
-   "t": 78.83,
+   "t": 76.24,
    "what": "lay",
    "names": [
     "B|Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland"
@@ -2455,7 +2421,7 @@
    "seconds": 0.8
   },
   {
-   "t": 79.68,
+   "t": 77.09,
    "what": "lay",
    "names": [
     "B|Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union"
@@ -2464,7 +2430,7 @@
    "seconds": 0.8
   },
   {
-   "t": 79.78,
+   "t": 77.19,
    "what": "adding",
    "names": [
     "B|IP68 cable glands M20, back wall (well-block leads)"
@@ -2490,7 +2456,7 @@
    "seconds": 1.36
   },
   {
-   "t": 80.08,
+   "t": 77.49,
    "what": "lay",
    "names": [
     "B|Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)"
@@ -2499,7 +2465,7 @@
    "seconds": 0.8
   },
   {
-   "t": 80.93,
+   "t": 78.34,
    "what": "lay",
    "names": [
     "B|Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)"
@@ -2508,7 +2474,7 @@
    "seconds": 0.8
   },
   {
-   "t": 81.03,
+   "t": 78.44,
    "what": "adding",
    "names": [
     "B|Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): b"
@@ -2529,7 +2495,7 @@
    "seconds": 0.96
   },
   {
-   "t": 81.33,
+   "t": 78.74,
    "what": "adding",
    "names": [
     "B|Argon supply: hose ends, 5/8-18 male nuts (McMaster, with the flowmeter regulator): a"
@@ -2550,30 +2516,13 @@
    "seconds": 0.56
   },
   {
-   "t": 81.63,
-   "what": "adding",
+   "t": 79.04,
+   "what": "lay",
    "names": [
-    "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails]"
+    "B|Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, SSQ-120-03-T-D under the MCC 134 tails]"
    ],
-   "how": "given",
-   "path": [
-    [
-     1500.0,
-     0.0,
-     -30.0
-    ],
-    [
-     0.0,
-     0.0,
-     -30.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0
-    ]
-   ],
-   "seconds": 1.23
+   "how": "along its route",
+   "seconds": 0.8
   }
  ],
  "end_state_problems": [],
@@ -2586,14 +2535,14 @@
   ],
   [
    9.92,
-   83.06,
+   80.04,
    "core"
   ],
   [
-   83.06,
-   97.56,
+   80.04,
+   94.54,
    "well"
   ]
  ],
- "planning_s": 781.1
+ "planning_s": 616.2
 }
