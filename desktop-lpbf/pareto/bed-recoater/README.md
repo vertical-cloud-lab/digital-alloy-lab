@@ -13,7 +13,8 @@ combination, with its gate notes, is in [`out/combos.csv.gz`](out/combos.csv.gz)
 [`out/front.md`](out/front.md) and [`out/front.csv`](out/front.csv); the picks are in [`out/picks.md`](out/picks.md).
 The custom pieces each bed still needs, with every outside-shop route the repo has quoted, are in
 [`out/made_pieces.md`](out/made_pieces.md).
-`bed_recoater.py` writes all of them from [`reads.csv`](reads.csv), the repo's made-piece quotes and `sim/`.
+`bed_recoater.py` writes all of them from [`reads.csv`](reads.csv), the repo's made-piece quotes, issue 391's
+quotes of the simplified pieces and `sim/`.
 Prices in this README are rounded; the CSVs keep them exact.
 
 ![The combinations that pass the gates, by plate: days to a ready bed against cost, the front in blue](out/front.png)
@@ -71,8 +72,8 @@ Prices in this README are rounded; the CSVs keep them exact.
    T3's slit. That is 2.45 mg/mm: 0.11 g a stroke, 2.2 layers' worth at 30 µm on the Ø40, and 3.8 on the Ø25's
    30 mm slit ([`hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.4_t_off0.1_t_stage0.12_z_top0.007.json`](sim/dem/out/hopper_d40_12V_slit0.0015_z_lip0.001_l6_t_end0.4_t_off0.1_t_stage0.12_z_top0.007.json)).
    The heap rides with the bed to the cord, which sits 12 mm behind the slit and spreads it. The re-cut is the same
-   flat pattern with a narrower slit, and SendCutSend quotes per part, so the price stays (estimate). A spring-closed shutter
-   under the slit (`BR-D-SHUTTER`) is the backup for a free-flowing lot.
+   flat pattern with a narrower slit, and SendCutSend quotes per part, so the price stays (estimate). A
+   spring-closed shutter under the slit (`BR-D-SHUTTER`) is the backup for a free-flowing lot.
 
 4. **The silicone cord spreads the best layer of the four tools simulated.** At both gaps it lays the most powder,
    covers the most of the strip and leaves the fewest holes, and its CV over 0.1 mm cells is the lowest. At 60 µm the
@@ -91,7 +92,7 @@ Prices in this README are rounded; the CSVs keep them exact.
    | counter-rotating Ø10 roller | 60 | 4.7 | 20% | 36% | 0.33 | 0.70 | 0.02 | 98% |
 
    Each case's JSON and picture are in [`sim/dem/out/`](sim/dem/out/) (`spread_<tool>_g<gap>.json`). The front ranks
-   tools by the cell CV at 40 µm, which does not depend on the strip's width (the CV along the stroke does; see the
+   tools by the cell CV at 40 µm, which barely depends on the strip's width (the CV along the stroke does; see the
    checks below). Ranking them by coverage or holes, at either gap, gives the same tool at the top.
 
    **The checks Edison's review asked for**, both at a 40 µm gap: a strip twice as wide (0.8 mm, 25,800 grains) and
@@ -109,8 +110,8 @@ Prices in this README are rounded; the CSVs keep them exact.
    The cord stays ahead of the HSS blade on every area measure in both checks. The cord's laid amount, coverage and
    cell CV move 3-11 %, the blade's 13-33 %. The CV along the stroke averages each 0.1 mm bin across the strip's
    width, so it falls as the strip widens (0.35 to 0.22 for the cord, 0.71 to 0.29 for the blade); that is why the
-   front ranks by the cell CV. The push on the tool rises about fivefold with the contact stiffness, so the DEM's forces are not converged
-   (item 5 uses both).
+   front ranks by the cell CV. The push on the tool rises about fivefold with the contact stiffness, so the DEM's
+   forces are not converged (item 5 uses both).
 
    One stroke at real particle size (PR 355's LAMMPS model, 20-75 µm AlSi10Mg) in a periodic 0.4 mm strip over a rough
    last layer, from a 1 mm² pile at 40 mm/s ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)). This study puts
@@ -145,14 +146,15 @@ Prices in this README are rounded; the CSVs keep them exact.
    [`blade_t3.json`](sim/fea/out/blade_t3.json)). Drag along the stroke pushes the blade line back 6.4 µm/N on the
    Ø40 and 19 µm/N on the T3, and moves it up or down only 0.3 and 1.6 µm/N on average (at most 0.6 and 2.0), so
    the drag itself barely changes the gap: the powder's upward push is what lifts the blade. The 3 mm silicone
-   cord adds 45 µm/N over 46 mm and 36 µm/N over 57 mm (plane strain, CalculiX, [`cord.json`](sim/fea/out/cord.json)). The powder's push on the cord is not
-   converged in the DEM: it is 2.8 N/m with the 1 MPa contact and 13.6 N/m with a 5 MPa contact (item 4's check),
-   nearly in step with the stiffness. Allowing for the push easing as the cord rises (as it does from the 40 to the
+   cord adds 45 µm/N over 46 mm and 36 µm/N over 57 mm (plane strain, CalculiX,
+   [`cord.json`](sim/fea/out/cord.json)). The powder's push on the cord is not converged in the DEM: it is 2.8 N/m
+   with the 1 MPa contact and 13.6 N/m with a 5 MPa contact (item 4's check), nearly in step with the stiffness. Allowing for the push easing as the cord rises (as it does from the 40 to the
    60 µm gap), the cord and carrier ride up about 6 µm a stroke at 1 MPa and about 18-20 µm at 5 MPa, on both beds
    (an estimate). The real contact, AlSi10Mg grains on 60A silicone, is set by the silicone and is nearer the
    second, so expect the cord to lay up to two-thirds of a 30 µm layer more than its set gap, and set the gap on
-   the bench with the real cord. About 0.5 N spread along the blade lifts the cord a full layer. On the 13 mm edge of one bar standing proud it takes about 0.2 N (the cord gives 159 µm/N over
-   13 mm), so the cord rides over it rather than knocking the part. An HSS blade on this carrier is little stiffer:
+   the bench with the real cord. About 0.5 N spread along the blade lifts the cord a full layer. On the 13 mm edge
+   of one bar standing proud it takes about 0.2 N (the cord gives 159 µm/N over 13 mm), so the cord rides over it
+   rather than knocking the part. An HSS blade on this carrier is little stiffer:
    1.15 N lifts it a layer at the T3's worst point.
 
 6. **One O-ring at 10 % squeeze, not two at 15 %, keeps the Thorlabs stage inside its rating.** CalculiX on the
@@ -175,15 +177,17 @@ Prices in this README are rounded; the CSVs keep them exact.
    crash at the X-LSM's full 25 N continuous thrust would put 3.1 N·m on the carriage, just past the X-VSR's 3 N·m.
    Lowering the recoater stage's run current (the `driver.current.run` setting in Zaber's ASCII protocol,
    [manual](https://www.zaber.com/protocol-manual?protocol=ASCII)) until its thrust is about 20 N keeps a crash
-   inside it; the thrust a given current gives is to be checked on the bench. The powder's own
-   drag, under 0.1 N on the blade, puts a negligible moment on the carriage.
+   inside it; the thrust a given current gives is to be checked on the bench. The powder's own drag on the cord,
+   under 0.1 N with the DEM's 1 MPa contact and about 0.4 N with the 5 MPa one, puts a negligible moment on the
+   carriage.
 
 7. **Plate heat, not the laser, sets the build time, and two levers halve it at no part cost.** Scaled from the repo's
    mesh-checked FE on its two beds ([`sim/thermal/thermal_scaling.py`](sim/thermal/thermal_scaling.py),
    [`thermal_scaling.md`](sim/thermal/out/thermal_scaling.md)), the laser heat a plate can absorb and stay within
    +10 K runs from 8.1 W (Ø25) to 45.5 W (T3) with the block at set point. With the block 20 K low it runs from
    15.1 W to 81.7 W, and with the block unheated (it settles near 155 °C) from 31.5 W to 121.5 W. At 300 W and 45 %
-   absorbed, the first three E8 bars take 8.4 h, 4.7 h and 4.1 h with no dwell. The unheated block makes the plate
+   absorbed, the first three E8 bars take 8.4 h with the block at set point, 4.7 h with it 20 K low and 4.1 h with
+   it unheated, where the scan itself sets the pace and no dwell is needed. The unheated block makes the plate
    outgrow its bore by 118 µm end to end on the T3, against 100 µm drawn a side, so the bore must be drawn longer
    before it is ordered.
 
@@ -260,9 +264,11 @@ Combinations that fail, and why, are counted at the end of [`out/front.md`](out/
   - Zoro's ground-blank pages came back empty, so their prices are search snippets (estimates).
 - **Spreading DEM** ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)): PR 355's `dem.py` and `spread_dem.py`
   (LAMMPS, JKR cohesion 1 mJ/m², E 1 MPa for spreading), plus a counter-rotating Ø10 roller (surface at the
-  traverse speed), a 2 mm silicone strip, the force on the tool, and a CV over 0.1 x 0.1 mm cells.
+  traverse speed), a 2 mm silicone strip, the force on the tool, a CV over 0.1 x 0.1 mm cells, and overrides for
+  the strip's width and the contact's stiffness (the checks in item 4).
 - **Hopper DEM** ([`sim/dem/hopper_fix.py`](sim/dem/hopper_fix.py)): PR 355's `hopper_dem.py` (coarse-grained,
-  l = 6, vibration from MuJoCo) on the Ø40 hopper with its outlet as drawn and re-cut, the stage parked.
+  l = 6, vibration from MuJoCo) on the Ø40 hopper with its outlet as drawn and re-cut, the stage parked, and on the
+  re-cut one through the whole sequence (a 0.1 s pulse parked, the brake, then 10 mm of stroke).
 - **FEA** (CalculiX 2.21, gmsh 4.15's Python API for the meshes):
   - The blade carrier: quadratic tetrahedra, 48,000 elements on the Ø40 and 142,000 on the T3, with 1 N spread
     along the blade line, up and along the stroke in turn. The cross terms of the two load cases agree (the lift
@@ -319,4 +325,7 @@ Each spreading case took about an hour on one core, and each hopper case 40-70 m
   Expedite cards change by the hour, so re-read them before ordering.
 - The one- and two-bar beds' prices are the T3's scaled by 0.85 and 0.92.
 - The MISUMI LX, the bought clamp, the fixed plate, the cord, strip, brush and shutter prices, and shipping are
-  estimates.
+  estimates. McMaster needs a login to show prices, so it was not read. Zoro's pages came back empty to the
+  runner and were not retried through the lab Pi rig, so the ground blanks' prices are search snippets.
+- No vendor CAD was used. The lab's cache has no models of the MTS50, X-VSR or X-LSM, so the FE takes its geometry
+  from the repo's drawings.
