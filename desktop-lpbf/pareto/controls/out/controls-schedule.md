@@ -97,7 +97,7 @@ Orders out 2026-12-14; working days skip weekends and 2026-12-24, 2026-12-25, 20
 | as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | EL-CIRC-C | high | 1p | laser Jan 11, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-02-03 / 2027-02-03 | -21 | -43 | -37 | 2027-01-06 -> 2027-02-12 -> 2027-02-12 |
 | as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | EL-CIRC-C | high | 2p | laser Jan 11, cabinet Dec 28 | 2026-12-17 | 2026-12-28 / 2026-12-28 | 138.6 | 2027-01-15 / 2027-01-15 | -21 | -24 | -18 | 2027-01-06 -> 2027-01-27 -> 2027-01-27 |
 
-Each bundle as one design through the safety gate (1.9, origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at e4a70a13): its rows' changes merged onto gate.baseline(), checked over every area.
+Each bundle as one design through the safety gate (1.10, origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at 6a5774f5): its rows' changes merged onto gate.baseline(), checked over every area.
 
 | Bundle | Gate | Failed rules | Rows merged |
 |---|---|---|---|
