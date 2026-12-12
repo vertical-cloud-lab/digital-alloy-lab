@@ -8,6 +8,29 @@ quotes some list prices exactly. Numbers come from
 a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked beside them. Anything else is marked
 **estimate**.
 
+## In short
+
+- **Laser:** the YLR-300-AC runs on 120 V (8.8 A), but CB 154 has no free 120 V circuit: the machine needs two
+  120 V 20 A circuits (1PA-12 if the MX120 isn't coming, plus a new one, or two new ones), or the controls run's
+  plan C at 208 V. A new unit takes about 11–15 weeks (estimate). The
+  used one from Seoul (≈ $4,500 delivered, 1–4 weeks, sold as is) is the only 300 W single-mode laser seen that
+  meets the 6-week threshold.
+- **Head, lens and card:** the fast track's used hurrySCAN 25 + LINOS f = 254.4 + RTC4 (≈ $2,500, still listed)
+  stays. The optics as drawn pass 0.87, so the 300 W laser runs at 99 % load; Edmund's NIR II slide brings 0.91.
+- **Process:** defocus about 4 mm to a 110 µm spot, with the focus above the powder: AlSi10Mg 14.0 cm³/h at
+  King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
+  head's speed and then the laser's power cap the rate.
+- **Build time:** the plate's dwell sets it: three sub-size E8 bars 5.6 h (11.2 h if the plate absorbs 60 % of
+  the laser energy), the Ø40's density cubes 1.4 h. A used 200 W laser is about as fast to the first coupons, with
+  a narrower window.
+- **Safety:** back reflection passes on every plate if the plates' offset from the lens axis stays along galvo 2
+  (k = 0.60; measure it with the guide laser). The safety gate's stalled-beam check passes every optic here with the
+  baseline's or the cube's aluminum beam catch. With the LSI hardwall's rated panels, f = 420 and the 2.5 mm
+  collimator fail it, and four chamber options' stainless catches fail it at 300 W with any optics.
+- **One option worth weighing:** an air-cooled intelliSCAN III 20 (rated 1 kW, ≈ $1,500, listed new and open box)
+  takes the water off the head and is 10–11 % faster in the model, at the cost of a 30/48 V supply, a new mount
+  and the right interface build.
+
 ## The answer
 
 1. **The YLR-300-AC runs on 120 V, but CB 154 has no free 120 V circuit for it.**
