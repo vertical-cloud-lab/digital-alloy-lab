@@ -22,5 +22,5 @@ From the README's questions and conditions (nothing here has been asked or sent)
 - **LO-HEAD-01:** ask the focal length of the lens in its input turret, and whether both axes were seen moving. The spots and back-reflection margins assume IPG's collimated 5 mm beam into the head, so measure the beam after the turret, or take the lens out.
 - **LO-LENS-01:** ask for photos of both faces (scratches or burn marks) and its reflectance at 1070-1080 nm (it is coated for 1064 nm).
 - **LO-CARD-01:** check the PC can run SCANLAB's RTC4 driver, and install it before the card arrives: its current package lists Windows 10, 8 and 7, not 11.
-- **Facilities:** two 120 V 20 A circuits (or the controls run's plan C at 208 V), and a receptacle with 6 A to spare for the recirculator, which neither of FT-1's two circuits has in the controls run's plan.
+- **Facilities:** two 120 V 20 A circuits (or the controls run's plan C at 208 V); and for the recirculator, whether it may share 1PA-12 with the laser, with the PC and monitor on the counter circuit 1PA-20 (the controls run's `EL-CIRC-BORROW-RECIRC`; on plan C it goes on 1PA-20).
 - **On arrival:** measure the laser's output at 100 % (the controls run's `ftctl` checks each program against it). The recommended defocused set needs the full 300 W at the laser, 261 W at the powder with the optics as drawn.

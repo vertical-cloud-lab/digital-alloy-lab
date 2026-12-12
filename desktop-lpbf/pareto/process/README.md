@@ -23,8 +23,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 - **What to buy:** the Seoul laser with the used head, lens and card comes to ≈ $7,000 expected ($6,500–8,000 from
   low to high, the high with risk allowances), the laser the longest at 1–4 weeks; the NIR II slides add ≈ $1,500
   and, at the high end, two more weeks ([`out/purchase.md`](out/purchase.md), with what to ask and check before
-  ordering). The cooling run's recirculator (≈ $500) and the circuits are extra, and the recirculator needs 6 A to
-  spare, which neither of FT-1's two circuits has in the controls run's plan (§8).
+  ordering). The cooling run's recirculator (≈ $500) and the circuits are extra; the recirculator fits beside the
+  laser on 1PA-12 only with the PC and monitor moved to the counter circuit 1PA-20, as the controls run now plans
+  (§8).
 - **Process:** defocus about 4 mm to a 110 µm spot, with the focus above the powder: AlSi10Mg 14.0 cm³/h at
   King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
   head's speed and then the laser's power cap the rate.
@@ -333,12 +334,15 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      run ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411), PR #417,
      `fast-track/cooling/README.md` §4) recommends a CW-5000DI recirculator (about $500, 3–5 days) for the head and
      the dump with the air-cooled YLR-300-AC. The cooling run counts no new circuit for it, only a receptacle with
-     6 A to spare (it draws up to 5.6 A at 110 V; inrush 10–15 A). In the controls run's plan neither of FT-1's two
-     circuits has that: the laser's circuit, which also carries the PC and monitor, has 2.7 A to spare (1.1 A by the
-     laser's nameplate), and the cabinet's 3.1 A (right-sized, by nameplate). On plan C the counter circuit 1PA-20,
-     if nothing else is on it, has 11.5 A to spare beside the PC and monitor, but 4.5 A once FT-1V's 7 A pump joins
-     them, and it is a GFCI circuit, where a trip stops the water. CB 154's 120 V circuits are all assigned (§1), so
-     its receptacle is a question for Facilities. The mirror air needs a clean, filtered supply either way. Whether
+     6 A to spare (it draws up to 5.6 A at 110 V; inrush 10–15 A). With the PC and monitor on the laser's circuit,
+     neither of FT-1's two circuits has that: the laser's has 2.7 A to spare (1.1 A by the laser's nameplate), and
+     the cabinet's 3.1 A (right-sized, by nameplate). So the controls run's `EL-CIRC-BORROW-RECIRC` (11:35Z) moves
+     the PC and monitor to the counter circuit 1PA-20 (4.5 A, or 11.5 A with FT-1V's 7 A pump) and puts the
+     recirculator beside the laser on 1PA-12: 14.4 A, or 16.0 A by the laser's 10.4 A label, the most that plan
+     allows. On plan C it joins the PC and monitor on 1PA-20 (10.1 A), and FT-1V's pump then needs a circuit of its
+     own. 1PA-20 is a GFCI circuit: a trip there stops the water, and the cooling string then stops the laser
+     mid-build (safe, but the build is lost). Facilities decides (below). The mirror air needs a clean, filtered
+     supply either way. Whether
      the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
    - **An air-cooled head is listed for about the same money: the intelliSCAN III 20** ([LO-HEAD-08](options.csv),
      ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US seller, 1080 nm coating;
@@ -421,8 +425,8 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   they gain the most: 17.5 cm³/h at 400 W (King 17.5) and 20.5 at 500 W (King 21.9), against 14.0 at 300 W.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head, and the calorimetric beam dump (L9) needs water during power checks too. The head can
-  run dry (§8), but the dump can't: add the cooling run's CW-5000DI (#411, about $500, 3–5 days) for both, and a
-  receptacle with 6 A to spare, which neither of FT-1's two circuits has in the controls run's plan (§8).
+  run dry (§8), but the dump can't: add the cooling run's CW-5000DI (#411, about $500, 3–5 days) for both, on
+  1PA-12 beside the laser with the PC and monitor on 1PA-20 (the controls run's `EL-CIRC-BORROW-RECIRC`, §8).
 - **Pass each route's optics to the gate.** `gatelink.gate_design` merges onto `gate.baseline()`, so every design
   gets FT-1's 254 mm lens and 5 mm beam. For `R300c` and `R300c40` (2.5 mm beam) and `R300f330`, restate
   `laser.focal_length_mm` and `laser.beam_diameter_mm` from the row's metrics. The front's box and cube both use an
@@ -756,8 +760,9 @@ after IPG's 5 mm affixed collimator.
 1. Is the MX120 coming, and if not, can 1PA-12 serve the laser?
 2. Spare spaces in 1PA for one or two new 120 V 20 A circuits.
 3. Can the laser's cord-and-plug count as its disconnect under a lockout procedure?
-4. Where the cooling run's CW-5000DI recirculator plugs in: it needs 6 A to spare (inrush 10–15 A), which neither
-   of FT-1's two circuits has in the controls run's plan, and the counter circuit 1PA-20 is a GFCI.
+4. If the cooling run's CW-5000DI recirculator is bought (up to 5.6 A, inrush 10–15 A): may it share 1PA-12 with the
+   laser (14.4 A, or 16.0 A by the laser's label), with the PC and monitor on the counter circuit 1PA-20, a GFCI?
+   (The controls run's question 7; on plan C it would go on 1PA-20 itself.)
 5. If the used Seoul laser is bought: fitting a NEMA 5-20P (a 6-20P on plan C) to its bare-ended mains cord.
 
 ## Files
