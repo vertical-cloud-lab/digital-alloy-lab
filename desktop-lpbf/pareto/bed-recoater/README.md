@@ -67,8 +67,25 @@ Prices in this README are rounded; the CSVs keep them exact.
    One stroke at real particle size (PR 355's LAMMPS model, 20-75 µm AlSi10Mg) in a periodic 0.4 mm strip over a rough
    last layer, from a 1 mm² pile at 40 mm/s ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)). This study puts
    the pile outside every tool body; PR 355's setup started it inside the HSS blade, which is why its HSS row
-   (packing 0.16, coverage 38 %, CV 0.48) is better than this one. The counter-rotating roller pushes 98 % of the
-   pile ahead at a 40 µm gap. The brush is not simulated: PR 355's rigid-tuft brush combed through the pile without
+   (packing 0.16, coverage 38 %, CV 0.48) is better than this one. All four tools carry 95-98 % of the pile on past
+   the 3.6 mm strip; the roller lays the least of what it passes. The literature agrees on both counts (Edison's
+   review for this study, [`edison/pareto-bed-recoater`](../../edison/pareto-bed-recoater/answer.md)):
+   - A counter-rotating roller jams below a gap of about 1.25 x D90, a blade below about 1 x D (Nan et al. 2020,
+     [doi:10.1016/j.powtec.2019.12.023](https://doi.org/10.1016/j.powtec.2019.12.023)). Zhang et al. 2020 found
+     rollers reach a packing of only 0.15 at gap/D90 0.69-1.04, pushing most of the powder off the platform, and
+     0.52 at 2.1-2.4 ([doi:10.3390/ma13102285](https://doi.org/10.3390/ma13102285)). With this powder's D90 of
+     60 µm, a 40 µm gap is 0.67 x D90, and even the steady effective layer of 30 and 40 µm layers (about 50 and
+     67 µm, [`edison/followup-powder-spreading`](../../edison/followup-powder-spreading/answer.md)) is under the
+     roller's 75 µm. The roller is out for this machine.
+   - Compliant lips and brushes give the same density and roughness as an HSS blade (Sa 5.9, 6.2 and 6.0 µm; Horn
+     et al. 2024, [doi:10.1016/j.powtec.2023.119356](https://doi.org/10.1016/j.powtec.2023.119356)), and they
+     finish builds that an HSS blade has to stop when a thin wall or overhang stands proud (Reijonen et al. 2024,
+     [doi:10.1007/s00170-023-12853-5](https://doi.org/10.1007/s00170-023-12853-5)). A crash notches a silicone lip
+     up to 1.5 mm deep (Brenner et al. 2023,
+     [doi:10.1007/s40964-023-00471-2](https://doi.org/10.1007/s40964-023-00471-2)), so the cord is a wear part:
+     keep spare lengths.
+
+   The brush is not simulated: PR 355's rigid-tuft brush combed through the pile without
    spreading it, so the brush rows fail the "spreading result" gate. Single strokes lay well under half a
    gap's worth; a steady layer packs to about 0.5 only after several layers, which these runs do not model.
 
@@ -205,7 +222,14 @@ Combinations that fail, and why, are counted at the end of [`out/front.md`](out/
 ## Limits
 
 - The spreading metrics are single strokes on a 0.4 mm strip: they rank the tools and do not predict the steady
-  layer.
+  layer. Edison's review puts the strip (about 11 x D50) at the narrow end of published practice, and the
+  1 MPa modulus at the low end; with JKR cohesion a soft contact may understate jamming forces and overstate how
+  well a tool conforms. Strip-width and modulus checks were not run here, so the ranking is the result, not the
+  absolute packing ([`edison/pareto-bed-recoater`](../../edison/pareto-bed-recoater/answer.md), item 3).
+- The hopper DEM is coarse-grained (grains 6 x real size) on a 1 mm slice, as in PR 355. Both slits are far below
+  the static arching width for this powder (5-20 mm by Jenike's method, Edison's estimate), so they rely on the
+  vibrator to flow and on its stopping to arch. No published slot doser at this scale was found, so the pulse
+  length that gives 1.5 layers has to be set on the bench with the real powder lot.
 - Blade deflection comes from bonded joints on a rigid carriage, so it is a lower bound on the compliance.
 - The cord's hardness (60A) is assumed.
 - Thermal for the Ø25, one-bar and two-bar plates is scaled, not run; the Ø40 and T3 numbers are the repo's FE.

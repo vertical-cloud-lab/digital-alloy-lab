@@ -358,9 +358,11 @@ def spread_metrics(tool, dem_spread, pr355_spread):
     for src, f in (("this study", dem_spread), ("PR 355", pr355_spread)):
         d = f(f"{tool}_g40")
         if d:
+            d60 = dem_spread(f"{tool}_g60") or {}
             return dict(cv=d.get("profile_cv"), cv2d=d.get("cell_cv_2d"), coverage=d.get("coverage"),
                         packing=d.get("packing_in_gap"), holes=d.get("empty_D50"), Sa=d.get("Sa_um"),
-                        drag=d.get("drag_x_N_per_m_p95"), src=src, file=f"spread_{tool}_g40.json")
+                        drag=d.get("drag_x_N_per_m_p95"), src=src, file=f"spread_{tool}_g40.json",
+                        cv60=d60.get("profile_cv"), coverage60=d60.get("coverage"))
     return None
 
 
@@ -441,6 +443,21 @@ def enrich(C, PLATES, SIM, layer_g):
             pj = fe("piston.json", SIM)
             if pj:
                 m["carriage_moment_Nm_per_N_side_push"] = round(pj["carriage_moment_Nmm_per_N"] / 1000, 4)
+        if c["kind"] == "spreader" and c["attr"].get("dem"):
+            per = {}
+            for g in (40, 60):
+                f = SIM / "dem" / "out" / f"spread_{c['attr']['dem']}_g{g}.json"
+                if f.exists():
+                    d = json.loads(f.read_text())
+                    per[f"gap_{g}um"] = dict(solid_laid_um=round(d["solid_equiv_um"], 1), coverage_pct=round(100 * d["coverage"], 1),
+                                             holes_over_D50_pct=round(100 * d["empty_D50"], 1),
+                                             cv_along_stroke_0p1mm=round(d["profile_cv"], 3),
+                                             cv_0p1mm_cells=round(d["cell_cv_2d"], 3),
+                                             push_up_N_per_m=round(d["lift_z_N_per_m_mean"], 2),
+                                             pile_left_ahead_pct=round(100 * d["leftover_frac"], 1),
+                                             file=f"sim/dem/out/{f.name}")
+            if per:
+                m["dem_single_stroke"] = per
         if c["kind"] == "delivery" and c["attr"].get("dose") in ("d40_asdrawn", "d40_fix", "t3"):
             beds = ("D25", "D40") if c["attr"]["dose"] != "t3" else ("B1", "B2", "T3")
             per = {}
@@ -578,6 +595,8 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
         "layer_cv_single_stroke_40um": None if not sm else round(sm["cv"], 3),
         "layer_cv_2d_0.1mm_cells": None if not sm or sm["cv2d"] is None else round(sm["cv2d"], 3),
         "coverage_single_stroke_pct": None if not sm else round(100 * sm["coverage"], 1),
+        "layer_cv_single_stroke_60um": None if not sm or sm["cv60"] is None else round(sm["cv60"], 3),
+        "coverage_single_stroke_60um_pct": None if not sm or sm["coverage60"] is None else round(100 * sm["coverage60"], 1),
         "dose_per_stroke_g": None if not dose else round(dose["g"], 3),
         "dose_per_stroke_layers_30um": None if not dose else round(dose["layers"], 2),
         "piston_load_worst_N": round(load, 1), "piston_rated_N": rating, "stage_load_margin": round(margin, 2),
