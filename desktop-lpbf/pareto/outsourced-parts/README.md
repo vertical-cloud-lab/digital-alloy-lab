@@ -346,10 +346,12 @@ Run them in that order. The quotes themselves were run with
 ## Limits
 
 - **Xometry quotes are instant quotes.** A person may still review an order, and an instant price can change. The
-  as-drawn control held steady day to day at economy and standard. On one line Xometry's own drawing check
-  disagreed: MK-21a-S's thread count (1, its SM1 thread, entered by hand) was marked as not matching the drawing
-  ([`out/xometry/results/391-f-ports.json`](out/xometry/results/391-f-ports.json)). That line is the most likely
-  to be re-priced at order.
+  as-drawn control held steady day to day at economy and standard. On one line Xometry's own drawing check disagreed:
+  MK-21a-S's thread count (1, its SM1 thread, entered by hand) was marked as not matching the drawing, which it read as
+  showing 6 ([`out/xometry/results/391-f-ports.json`](out/xometry/results/391-f-ports.json)). The drawing
+  ([`out/drawings/MK-21a-S.pdf`](out/drawings/MK-21a-S.pdf)) names the one SM1 thread twice, in the 15° and 30° blocks'
+  lathe steps, and calls for 4 × M3 holes with counterbores for the heads, which are clearance holes. So 1 is right, but
+  that line is the most likely to be questioned or re-priced at order.
 - **Economy at zero slack.** Through FT-1 at the planned dates, several picks arrive on the need date itself. With
   two business days of slack the total is $4,528.89 (the table above).
 - **JLCCNC's 13 prices are references until a person reviews them,** which its page says takes 2–4 hours. If its
