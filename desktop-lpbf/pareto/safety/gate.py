@@ -215,7 +215,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 
-GATE_VERSION = "1.11"
+GATE_VERSION = "1.12"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -1296,9 +1296,12 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     return a
 
 
-# Powder names (1.8-1.10). A design that marks its powder non-reactive is taken at its word only if the whole name is
-# known: a steel, nickel, cobalt, copper, tungsten or molybdenum designation plus plain words (powder, a lot, a size),
-# and no reactive metal anywhere in it. Anything else is taken as reactive.
+# Powder names. A design that marks its powder non-reactive is taken at its word only if the name is on a closed list
+# (1.12, NON_REACTIVE_POWDERS) and names no reactive metal (names_reactive_metal, the deny screen of 1.8-1.11). 1.8-1.11
+# parsed designations, sizes, lots and suppliers instead, and each of five independent reviews found names that the
+# parser read as non-reactive although they name an aluminum bronze, a beryllium copper, a zirconium or titanium alloy,
+# or hide 6061 behind an invisible character; the sixth found 27 more in 1.11. Anything not on the list is reactive,
+# which only means GAS-06 asks for an argon-inerted chamber with its O2 interlock.
 _POWDER_NAME_MAX = 200
 _AL_WORD_RE = re.compile(r"(?<![a-z])alu|alumin(?!a)|alsi|scalmalloy|addalloy|aheadd|(?<![a-z])a[cw][\s-]?\d{4,5}")   # EN AC-, AW-
 _OTHER_WORD_RE = re.compile(r"magnes|elektron|titan|zirc|lithium|nitinol|hafn|niob|tantal|beryll")
@@ -1330,32 +1333,60 @@ _AL_YEARS = ("2011", "2014", "2017", "2024")
 _DATE_WORDS = {"lot", "batch", "received", "bought", "purchased", "dated", "date", "year", "since", "in", "from",
                "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec", "january",
                "february", "march", "april", "june", "july", "august", "september", "october", "november", "december"}
-_UNIT_WORDS = {"um", "micron", "microns", "mesh"}
-_FILLER_WORDS = {"powder", "powders", "atomized", "atomised", "gas", "spherical", "virgin", "recycled", "reused",
-                 "fresh", "new", "used", "lpbf", "pbf", "slm", "dmls", "am", "grade", "type", "aisi", "sae", "uns",
-                 "astm", "en", "din", "nr", "wnr", "werkstoff", "alloy", "superalloy", "tool", "hss", "stainless",
-                 "steel", "ph", "pure", "cp", "tin", "silicon", "phosphor", "psd", "size", "d10", "d50", "d90", "ss"} | _UNIT_WORDS
-_SUPPLIER_WORDS = {"carpenter", "additive", "sandvik", "osprey", "eos", "hoganas", "oerlikon", "metco", "praxair",
-                   "linde", "lpw", "tekna", "kymera", "renishaw", "trumpf", "gkn", "nanoval", "erasteel", "aubert",
-                   "duval", "supplier", "vendor", "by"}      # 1.11: allowed inside parentheses, and nothing else new
-_NONREACTIVE_RE = re.compile(r"(?<![a-z0-9])(?:" + "|".join((
-    # family names, with an optional designation (Haynes 282, Hastelloy C-276, Stellite 6, Monel K-500, Invar 36)
-    r"(?:inconel|hastelloy|haynes|nimonic|waspaloy|udimet|rene|stellite|monel|invar|kovar)"
-    r"(?:[\s-]+(?:(?:[a-z]?\d{1,3}|[a-z]{0,2}-\d{1,4})(?:[a-z]|lc)?|[a-z]{1,2}))?",   # 1.11: not "282Ti", "X2195"
-    r"(?:nickel|maraging)(?:[\s-]+\d{3})?|cobalt|copper|bronze|tungsten|molybdenum|stainless|steels?|iron",
-    r"(?:ss|sus|aisi)?[\s-]?(?:301|302|303|304|305|308|309|310|314|316|317|321|347|410|416|420|430|440)"
-    r"(?:\s?(?:l|ln|lvm|h|ti|n|se|f|a|b|c))?",                  # AISI stainless grades: 304L, 316 L, 316Ti, 440C
-    r"(?:aisi|sae)?[\s-]?(?:4[13]\d0|86[2-4]0|52100|10[1-4]\d)",   # low-alloy and carbon steels: 4140, 8620, 1045
-    r"x\d{1,3}(?:cr|ni|mo|mn|si|cu|nb|n|w|v|co|s)+\d{1,3}(?:-\d{1,3})*|\d{2}(?:cr|ni|mo|mn|si|v)+\d{1,3}",   # X2CrNiMo17-12-2
-    r"(?:17-?4|15-?5)(?:[\s-]*ph)?|630",                        # 17-4PH, 15-5PH
-    r"(?:in|ni|alloy)[\s-]?(?:6\d\d|7\d\d|9\d\d)(?:[a-z]|lc)?",   # IN625, IN 718, IN-939, alloy 718, IN738LC
-    r"1\.4\d{3}|1\.2\d{3}|2\.4\d{3}",                           # W.Nr. stainless, tool and nickel grades
-    r"s[1-4]\d{4}|n0[6-8]\d{3}|r3\d{4}|k9\d{4}|t\d{5}",         # UNS stainless, nickel, cobalt, maraging, tool
-    r"co-?cr(?:-?(?:mo|w))?|f75|mp1",                           # cobalt-chrome
-    r"ms1|18ni(?:-?(?:250|300|350))?|m300|c300|h1[13]|m2|d2|a2|o1|s7|p20",   # maraging and tool steels
-    r"cucrzr|cu(?:-?(?:cr|ni|sn|si|fe|p|co|mn)\d{0,2})+|grcop(?:-?\d{2})?|c1[0-689]\d{3}",   # copper alloys, not Be or Zr
-    r"fe|ni|co|cu|w|mo",                                        # the pure metals, last so Co-Cr-Mo matches whole
-)) + r")(?![a-z0-9])")
+
+# 1.12: the closed list. Iron, steel, nickel, cobalt, copper, tungsten and molybdenum alloys that LPBF machines print,
+# with no more than about 1 % aluminum or titanium (IN718: Ti up to 1.15 %) and no beryllium, magnesium or lithium;
+# CuCrZr's zirconium is a trace (0.05-0.25 %). Left out on purpose, so taken as reactive: gamma-prime nickel alloys
+# with a few percent of aluminum and titanium (Haynes 282, IN738LC, IN939, Monel K-500), aluminum bronzes, beryllium,
+# zirconium and titanium coppers (C17200, C15000, C19900), brasses, and names too vague to rule those out ("bronze",
+# "copper alloy", "nickel alloy", "maraging steel"). Add a name only after checking its composition.
+NON_REACTIVE_POWDERS = {
+    "steels": ("316L", "316", "316LN", "316Ti", "304L", "304", "17-4PH", "15-5PH", "420", "410", "430", "440C", "PH1",
+               "GP1", "1.4404", "1.4401", "1.4542", "1.4545", "UNS S31603", "UNS S17400", "X2CrNiMo17-12-2", "4140",
+               "4340", "8620", "H13", "1.2344", "MS1", "18Ni300", "Maraging 300", "1.2709", "Stainless", "Steel",
+               "Tool steel"),
+    "nickel": ("IN718", "Inconel 718", "Alloy 718", "UNS N07718", "2.4668", "IN625", "Inconel 625", "Alloy 625",
+               "UNS N06625", "2.4856", "Hastelloy X", "Hastelloy C-276", "Nickel 200", "Monel 400", "Invar 36",
+               "Nickel", "Ni"),
+    "cobalt": ("CoCrMo", "CoCr", "CoCrW", "MP1", "F75", "Stellite 6", "Stellite 21", "Cobalt", "Co"),
+    "copper": ("Copper", "Cu", "CuCrZr", "CuCr1Zr", "C18150", "GRCop-42", "GRCop-84", "CuNi2SiCr", "CuSn10"),
+    "refractory": ("Tungsten", "W", "Molybdenum", "Mo"),
+    "iron": ("Iron", "Fe"),
+}
+# What may surround a listed name: a steel's prefix and suffix words, and a trailing "powder" on any name.
+_NR_PREFIXES = ("", "aisi ", "sae ", "ss ", "sus ", "uns ", "w.nr. ", "stainless ", "stainless steel ", "steel ")
+_NR_SUFFIXES = ("", " ss", " stainless", " stainless steel", " steel")
+_TM_RE = re.compile(r"[®™©℠]")
+_DASH_RE = re.compile(r"[‐-―−]")                  # Unicode hyphens and dashes, and the minus sign
+_SEP_RE = re.compile(r"[ ./-]+")
+
+
+def _name_key(material) -> str | None:
+    """The name as compared with the list (1.12): ™, ®, © and ℠ dropped, Unicode dashes read as "-", leading and trailing
+    whitespace ignored, then lower case with spaces, periods, slashes and hyphens removed ("17/4 PH" and "17-4PH" are
+    both "174ph"). None unless it is a string of at most 200 characters, non-empty, and every character left is
+    printable ASCII: an invisible character, a look-alike or symbol letter, a tab inside or a "µ" makes it unknown."""
+    if not isinstance(material, str) or len(material) > _POWDER_NAME_MAX:
+        return None
+    m = _DASH_RE.sub("-", _TM_RE.sub("", material)).strip()
+    if not m or not all(" " <= ch <= "~" for ch in m):
+        return None
+    return _SEP_RE.sub("", m.lower())
+
+
+def _non_reactive_keys() -> frozenset:
+    keys = set()
+    for family, names in NON_REACTIVE_POWDERS.items():
+        for n in names:
+            for pre in (_NR_PREFIXES if family == "steels" else ("",)):
+                for suf in (_NR_SUFFIXES if family == "steels" else ("",)):
+                    for tail in ("", " powder"):
+                        keys.add(_name_key(pre + n + suf + tail))
+    keys.discard(None)
+    return frozenset(keys)
+
+
+_NON_REACTIVE_KEYS = _non_reactive_keys()
 
 
 def _powder_name(material) -> str | None:
@@ -1423,76 +1454,32 @@ def names_reactive_metal(material) -> bool:
 
 
 def known_non_reactive(material) -> bool:
-    """True only if the powder's whole name is known (1.10): outside parentheses, it names a steel, stainless steel,
-    nickel, cobalt, copper, tungsten or molybdenum alloy the gate knows (316L, 17-4PH, IN718, CoCrMo, MS1, CuCrZr,
-    GRCop-42, UNS S31603 ...) and every other word is a plain one (powder, atomized, a lot or a date, a size in um);
-    inside parentheses, every word is a plain one, a known designation or one of a few powder suppliers (1.11:
-    "IN 625 (Silumin)" was known because only the reactive-name screen read the parentheses); and the name names no
-    reactive metal anywhere (names_reactive_metal). The gate credits ``powder.reactive_metal: false`` only then (1.9);
-    a blend ("316L/TC4"), a supplier's name outside parentheses, an unclosed parenthesis or an unknown alloy is taken
-    as reactive."""
-    m = _powder_name(material)
-    if m is None or _names_al(m) or _names_other(m):
-        return False
-    depth, parts = 0, ([], [])                       # 1.11: words in parentheses must be plain or known too
-    for ch in m:
-        if ch in "()":
-            depth += 1 if ch == "(" else -1
-            if depth < 0:
-                return False
-            ch = " "
-        parts[min(depth, 1)].append(ch)
-    if depth:
-        return False                                 # an unclosed parenthesis
-    core, inner = "".join(parts[0]), "".join(parts[1])
-    if not _NONREACTIVE_RE.search(core):
-        return False
-    return (_plain_words(_tokens(_NONREACTIVE_RE.sub(" ", core)))
-            and _plain_words(_tokens(_NONREACTIVE_RE.sub(" ", inner)), _SUPPLIER_WORDS))
-
-
-def _plain_words(rest: list[str], extra: set[str] = frozenset()) -> bool:
-    """True if every token is a plain word: filler, a date or lot word and its numbers, a size, or one of extra."""
-    chain = False                                    # digits are allowed after a date or lot word, or as a size
-    for i, t in enumerate(rest):
-        if re.fullmatch(r"\d{1,3}(um|microns?)", t):  # 1.11: "45um"
-            chain = False
-            continue
-        if t.isdigit():
-            if chain:
-                continue
-            j = i                                    # 1.11: a size is at most two numbers of up to three digits
-            while j < len(rest) and rest[j].isdigit() and len(rest[j]) <= 3 and j - i < 2:
-                j += 1
-            if j > i and j < len(rest) and (rest[j] in _UNIT_WORDS or re.fullmatch(r"\d{1,3}(um|microns?)", rest[j])):
-                chain = True
-                continue
-            return False
-        if t in _DATE_WORDS:
-            chain = True
-        elif t in _FILLER_WORDS or t in extra:
-            chain = False
-        else:
-            return False
-    return True
+    """True only if the powder's name is on the closed list NON_REACTIVE_POWDERS (1.12), give or take case, spaces,
+    hyphens, periods, slashes, a trademark sign, a steel's prefix or suffix ("AISI 316L", "17-4PH SS", "316L stainless
+    steel") and a trailing "powder", and names no reactive metal (names_reactive_metal). Anything else is unknown,
+    including a listed name with a size, lot, supplier or note added ("316L 15-45 um", "316L (Carpenter)"): give the
+    name alone, and keep the rest in a key of your own that starts with "_" (e.g. powder._lot). The gate credits
+    ``powder.reactive_metal: false`` only on a known name (1.9)."""
+    k = _name_key(material)
+    return k is not None and k in _NON_REACTIVE_KEYS and not names_reactive_metal(material)
 
 
 def _reactive(d: dict) -> tuple[bool, str | None]:
     """(reactive, note): unknown counts as reactive (1.6), and so does a powder marked non-reactive whose name says it
-    is reactive (1.8) or whose name the gate doesn't know to be non-reactive, or isn't given (1.9)."""
+    is reactive (1.8) or isn't on the gate's closed list of non-reactive powders (1.12; 1.9-1.11 parsed the name), or
+    isn't given (1.9)."""
     flag, mat = _get(d, "powder.reactive_metal"), _get(d, "powder.material")
     if flag is not False:
         return True, None
-    if _powder_name(mat) is None:
-        return True, ("powder.reactive_metal is false but powder.material is not given, is over 200 characters, or "
-                      "has letters outside plain ASCII: taken as reactive")
+    if not isinstance(mat, str) or not mat.strip():
+        return True, "powder.reactive_metal is false but powder.material is not given: taken as reactive"
     if names_reactive_metal(mat):
         return True, (f"powder.reactive_metal is false but powder.material {_r(mat)} names a reactive metal: "
                       "taken as reactive")
     if not known_non_reactive(mat):
-        return True, (f"powder.reactive_metal is false but {_r(mat)} is not a powder the gate knows to be non-reactive "
-                      "(a steel, nickel, cobalt, copper, tungsten or molybdenum alloy by name, with only plain words "
-                      "such as powder or a lot outside parentheses): taken as reactive")
+        return True, (f"powder.reactive_metal is false but {_r(mat)} is not on the gate's list of non-reactive powders "
+                      "(gate.NON_REACTIVE_POWDERS; give the name alone, with no size, lot, supplier or note, in "
+                      "plain ASCII): taken as reactive")
     return False, None
 
 

@@ -487,10 +487,12 @@ def test_fail_closed_19():
               "AlCu4Mg", "AlCrFeNi", "2219", "AA2219", "1100", "5754", "A380", "Elektron 43", "CP titanium", "Ti64",
               "Al7075", "Scalmalloy", "Mg", "tantalum", "6061-T6", "2024", "steel and 2024 blend"):
         assert gate.names_reactive_metal(m) and not gate.known_non_reactive(m), m
-    for m in ("316L", "316L (Carpenter lot 2024-118)", "17-4PH, received 2024", "SS316L", "1.4404", "IN718",
-              "Inconel 718", "alloy 625", "Haynes 282", "CoCrMo", "MS1", "18Ni300", "H13", "CuCrZr", "GRCop-42",
-              "C18150", "tungsten", "steel"):
+    for m in ("316L", "SS316L", "1.4404", "IN718", "Inconel 718", "alloy 625", "CoCrMo", "MS1", "18Ni300", "H13",
+              "CuCrZr", "GRCop-42", "C18150", "tungsten", "steel"):
         assert gate.known_non_reactive(m) and not gate.names_reactive_metal(m), m
+    # 1.12: a lot or a date in the name, or an alloy left off the closed list, makes it unknown (taken as reactive)
+    for m in ("316L (Carpenter lot 2024-118)", "17-4PH, received 2024", "Haynes 282"):
+        assert not gate.known_non_reactive(m) and not gate.names_reactive_metal(m), m
     for m in (None, "", "brass", "CuAl10", "FeTi", "IN718 (Ni-Cr-Fe-Nb-Mo-Ti-Al)", b"316L", 316):
         assert not gate.known_non_reactive(m), m
     # crash cases: check() never raises; the helpers raise ValueError or TypeError
@@ -559,9 +561,11 @@ def test_fail_closed_110():
               "Haynes 282 et al", "316L Carpenter", "316L 5", "CuZn37", "x" * 201, "17-4" + " " * 64000 + "x"):
         assert not gate.known_non_reactive(m), m
     for m in ("IN 718", "IN-718", "IN 625", "17/4 PH", "17–4PH", "316Ti", "316 L", "UNS S31603", "Cu-Cr-Zr",
-              "Co-Cr-Mo", "Inconel® 718", "Hastelloy C-276", "Stellite 6", "316L powder, 15-45 µm",
-              "Maraging steel 1.2709", "X2CrNiMo17-12-2", "AISI 4140", "CuNi2SiCr"):
+              "Co-Cr-Mo", "Inconel® 718", "Hastelloy C-276", "Stellite 6", "X2CrNiMo17-12-2", "AISI 4140",
+              "CuNi2SiCr"):
         assert gate.known_non_reactive(m), m
+    for m in ("316L powder, 15-45 µm", "Maraging steel 1.2709"):    # 1.12: a size or a second name: unknown
+        assert not gate.known_non_reactive(m), m
     # the public numeric helpers raise ValueError on bad arguments
     for f in (lambda: gate.laser_numbers(beam_diameter_mm=0), lambda: gate.laser_numbers(power_w=10 ** 400),
               lambda: gate.o2_after_release(1, 0), lambda: gate.o2_after_release(-50, 100),
@@ -644,10 +648,12 @@ def test_fail_closed_111():
             assert r["pass"], (changes, r["failed_rules"])
         else:
             assert not r["pass"] and rule in r["failed_rules"], (changes, rule, r["failed_rules"])
-    for m in ("Maraging 300", "17-4PH SS", "SS 17-4PH", "Nickel 200", "316L 15-45µm", "Stellite™ 6",
-              "Inconel™ 718", "Hastelloy C-276", "Monel K500", "IN738LC", "316L (Sandvik Osprey) 15-45 um",
-              "316L (1.4404)", "IN718 (UNS N07718)", "CuCr1Zr"):
+    for m in ("Maraging 300", "17-4PH SS", "SS 17-4PH", "Nickel 200", "Stellite™ 6", "Inconel™ 718",
+              "Hastelloy C-276", "CuCr1Zr"):
         assert gate.known_non_reactive(m), m
+    for m in ("316L 15-45µm", "Monel K500", "IN738LC", "316L (Sandvik Osprey) 15-45 um", "316L (1.4404)",
+              "IN718 (UNS N07718)"):                       # 1.12: sizes, notes and gamma-prime alloys: unknown
+        assert not gate.known_non_reactive(m), m
     for m in ("316L/4047 15-45 um", "Duralumin", "7075Al", "Тi", "IN 625 (Silumin)", "316L (VT6)", "316L (C103)",
               "Hastelloy X2195", "18Ni3002195", "CuZr702", "316L (lot 5", "316L 1234 um", "316L 15-45-63 um"):
         assert not gate.known_non_reactive(m), m
@@ -662,6 +668,48 @@ def test_fail_closed_111():
     t0 = __import__("time").perf_counter()
     r = gate.check(gate.with_changes({"enclosure": {"access_panels": panels}}), areas=["laser"])
     assert "LAS-05" in r["failed_rules"] and __import__("time").perf_counter() - t0 < 5
+
+
+# The sixth independent review (of 1.11) found 27 names that 1.11's parser read as non-reactive; 1.12 replaces the
+# parser with a closed list (NON_REACTIVE_POWDERS). Each must now be unknown, and fail GAS-06 with no inert gas.
+_NEG = lambda t: "".join(chr(0x1F170 + ord(c) - 65) for c in t)      # negative squared Latin letters
+SIXTH_REVIEW_NAMES = (
+    "Alloy 954", "Copper Alloy 954", "Alloy 955 -325 mesh", "Alloy 958", "Alloy 642", "Alloy 712", "Alloy 702",
+    "Copper Alloy 25 -325 mesh", "Copper (Alloy 25, -325 mesh)", "Copper Alloy 25 45um", "Copper Alloy 3 -325 mesh",
+    "Nickel Alloy 360 -325 mesh", "316L/Grade 19 45 um", "IN718 + AM 60 -325 mesh",
+    "IN718/60\u034f61 45um", "Copper + 70\ufe0f75 45um", "IN718/60\u206561 45um", "IN718 + Grade\u034f5 45 um",
+    "316L lot 60\u034f61",
+    f"316L ({_NEG('TI')})", f"{_NEG('TITANIUM')} 316L", "316L \U0001F1F9\U0001F1EE", "316L + \U0001F163\U0001F158",
+    "Nickel 360", "C15000", "C19900", "316L + TiN",
+)
+
+
+def test_fail_closed_112():
+    assert gate.GATE_VERSION == "1.12" and len(SIXTH_REVIEW_NAMES) == 27
+    for m in SIXTH_REVIEW_NAMES:
+        assert not gate.known_non_reactive(m), m
+        d = gate.with_changes({"powder": {"material": m, "reactive_metal": False},
+                               "gas": {"inert_gas": "none", "process_flow_lpm": 0, "supply": {"connected": 0}}})
+        r = gate.check(d)
+        assert not r["pass"] and "GAS-06" in r["failed_rules"], (m, r["failed_rules"])
+    # every listed name is known, alone, with a trademark sign or a trailing "powder", in any case
+    for names in gate.NON_REACTIVE_POWDERS.values():
+        for n in names:
+            for v in (n, n.upper(), n.lower(), n + " powder", n.replace(" ", "-")):
+                assert gate.known_non_reactive(v), v
+    # a listed name with anything else added is unknown: a size, a lot, a supplier, a second metal, parentheses
+    for m in ("316L 15-45 um", "316L lot 7", "316L (Carpenter)", "Copper (99.9%)", "Tungsten 0.6-1 um", "316L/Al",
+              "IN718 + Ti", "Copper alloy", "Nickel alloy", "Bronze", "Brass", "Maraging steel", "Haynes 282",
+              "Monel K-500", "IN939", "316L\u200b", "\u0422i", "316L\t316L", "C17200", "CuBe2", "Cu-Al10"):
+        assert not gate.known_non_reactive(m), m
+    # 1.12 adds no rule: a known non-reactive powder with no inert gas still passes, as in 1.9-1.11
+    ok = gate.with_changes({"powder": {"material": "316L", "reactive_metal": False, "_lot": "Carpenter 2024-118"},
+                            "gas": {"inert_gas": "none", "process_flow_lpm": 0, "supply": {"connected": 0}}})
+    assert "GAS-06" not in gate.check(ok)["failed_rules"]
+    # and the note says why an unknown name is taken as reactive
+    bad = gate.with_changes({"powder": {"material": "316L (Carpenter)", "reactive_metal": False}})
+    notes = " ".join(n for a in gate.check(bad)["areas"].values() for n in a["notes"])
+    assert "NON_REACTIVE_POWDERS" in notes, notes
 
 
 def test_missing_keys_fail_closed():
