@@ -58,11 +58,11 @@ def rate_vs_spot(res):
     axs[0].set_ylabel("Build rate (cm³/h), 30 µm layers")
     h = [plt.Line2D([], [], color=LASER_C[k], lw=st.LW, marker="o", ms=8, label=LASER_L[k]) for k in LASER_C]
     axs[1].legend(handles=h, loc="upper right")
-    f.suptitle("At 300 W a larger spot buys little: the laser runs out first", fontsize=st.TITLE - 4,
+    f.suptitle("At 300 W a larger spot buys little: head speed or laser power caps it", fontsize=st.TITLE - 4,
                fontweight="bold")
     save(f, "rate-vs-spot-300w.png",
-         "process_pareto.py: defocused f = 254.4 beam; optics as drawn (0.87); Eagar-Tsai, King <= 22.5 / 30, "
-         "Tang <= 0.45 / 0.75, hatch >= 50 µm, plate 200 °C")
+         "process_pareto.py: defocused f = 254.4 beam; optics as drawn (0.87); the hurrySCAN 25 caps speed at 1.25 m/s\n"
+         "Eagar-Tsai, King <= 22.5 / 30, Tang <= 0.45 / 0.75, hatch >= 50 µm, plate 200 °C", rect=(0.0, 0.06, 1.0, 1.0))
 
 
 def window_map(res):
