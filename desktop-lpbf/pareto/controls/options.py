@@ -870,6 +870,16 @@ def build(G, gate_src, pb, reads):
          "Analog-only lasers need no serial driver, but the supervisor loses the laser's status bits; the I/O node "
          "reads its alarm pin instead."),
         ("CTL-SW-RAYCUS-C", "raycus-c", "laser_analog_only", "estimate", f"{blob}/lasers.py", "As JPT."))
+    pb_laser = {x["id"]: x for x in pb["lasers"]}
+    pb_id = {"ylr-300-ac": "L1v1", "ylr-200-ac": "L1v3", "ylr-500-ac": "L1e", "ylr-400-sm-eos": "L1",
+             "ylm-ac": "L1v6", "spi-qube-ac": "L1v4", "jpt-cw": "L1v8", "raycus-c": "L1v9"}
+
+    def laser_current(lid):
+        x = pb_laser[pb_id[lid]]
+        if x["A_120"] is not None:
+            return f"{x['A_120']} A at 120 V ({x['laser']}; EL-LASER-{x['id']}, power-budget.md)"
+        return f"{x['A_208']} A at 208 V ({x['laser']}; EL-LASER-{x['id']}, power-budget.md)"
+
     for oid, lid, hk, status, url, extra in sw_lasers:
         o = FL.OPTIONS[lid]
         oh = hours.option_hours(hk)
@@ -886,7 +896,8 @@ def build(G, gate_src, pb, reads):
                                            "goes undetected without a proof test)." if one_loop else
                                            "Two interlock loops, as the bought chain check assumes (confirm on the "
                                            "unit).")),
-            function_metrics=metrics(integration_hours=hrs(own), software_hours=hrs(sh), backend=o["backend"],
+            function_metrics=metrics(circuits_needed=0, peak_current=laser_current(lid),
+                                     integration_hours=hrs(own), software_hours=hrs(sh), backend=o["backend"],
                                      power_path=o["power_path"],
                                      interlock=o["interlock"], supply=o["supply"],
                                      p_max_W=FL.preset(lid).p_max_W),
@@ -912,7 +923,9 @@ def build(G, gate_src, pb, reads):
             vendor="BYU (ftctl, this repo)", part_numbers="-", qty=1, cost_low_usd=0, cost_exp_usd=0,
             cost_high_usd=0, lead_days_low=0, lead_days_exp=0, lead_days_high=0, byu_hours=0, safety_pass="na",
             safety_notes="The scan card never closes the laser's interlock; the hardware chain does (CTL-SAFE-*).",
-            function_metrics=metrics(software_hours=hrs(sh), counted_in="the matching CTL-SCAN-* row's byu_hours",
+            function_metrics=metrics(circuits_needed=0, peak_current="0 A (software; the card is in the PC)",
+                                     integration_hours="0 h here: counted in the matching CTL-SCAN-* row",
+                                     software_hours=hrs(sh), counted_in="the matching CTL-SCAN-* row's byu_hours",
                                      backend=need.split(";")[0]),
             status=status, source_url=url, read_utc="2026-12-12T07:34Z",
             notes=f"{need}. byu_hours is 0 here because the matching CTL-SCAN-* row's hours already include this "
@@ -952,6 +965,12 @@ def build(G, gate_src, pb, reads):
             fm["laser_label_limit_A"] = "12.0 A with the PC and monitor on the same circuit"
             r["function_metrics"] = metrics(**fm)
             r["notes"] = (r["notes"] + " " if r["notes"] else "") + label_note
+
+    cord_note = ("At 208 V the laser also needs a cord set from its inlet to a NEMA 6-20P (the US 120 V cord won't "
+                 "fit a 6-20R; estimate $20-40), and the receptacle marked as the laser's disconnect.")
+    for r in rows:
+        if r["option_id"] in ("EL-CIRC-C", "EL-CIRC-C2"):
+            r["notes"] = (r["notes"] + " " if r["notes"] else "") + cord_note
 
     # ---------------- the schedule check (schedule.py -> out/controls-schedule.json, from the last run) ----------
     sched_file = OUT / "controls-schedule.json"
