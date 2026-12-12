@@ -362,7 +362,7 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 
 | Fit | Machines |
 |---|---|
-| Fits a 36 in. door, under 80 in. tall, no heavier than the atomizer | MX100, MX100 PRO, MX120, Riton MLAB, FastForm X1, Scrap 1, SnowPod |
+| Fits a 36 in. door, under 80 in. tall, no heavier than the atomizer | MX100, MX100 PRO, MX120, Riton MLAB, FastForm X1, FusionX (120 kg), AO Metal A30 (100 kg), Scrap 1, SnowPod |
 | Fits the door, heavier than the atomizer (ask for the floor rating) | XM200G 380 kg, MPRINT 440 kg, MYSINT100 650 kg, Mlab cusing, 100R and 200R 700 kg, TruPrint 1000 705 kg, ORLAS 350 kg, metalONE 315 kg |
 | Fits the door but taller than 80 in. (tilt in or remove parts) | EOS M 100 (2,250 mm, about 575 kg), xBUILD 1000 (2,050 mm, 900 kg) |
 | Wider than a 36 in. door | EOS M 270 (1,050 mm) and M 280 (about 1,070 mm, estimated), DMP Dental 100 (1,210 mm), SLM 125 HL (1,100 mm), ZRapid iSLM160 (1,100 mm) |
