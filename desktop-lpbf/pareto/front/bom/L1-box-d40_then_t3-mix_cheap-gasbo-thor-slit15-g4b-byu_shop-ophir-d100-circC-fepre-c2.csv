@@ -1,0 +1,115 @@
+id,item,vendor,qty,low_usd,high_usd,stage,status,group,source
+L3,"2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optics",eBay: scan head,1,1286.29,1360.0,S1,quote,lean FT-1,parts.csv L3: listing price + delivery
+L4,"f-theta lens, f = 254 mm, 1064 nm",eBay: f-theta lens,1,0.0,539.99,S1,quote,lean FT-1,parts.csv L4: listing price
+L5b,"Scan controller card, RTC4 PCIe (drives XY2-100 heads natively)",eBay: RTC4 card,1,400.0,400.0,S1,quote,lean FT-1,parts.csv L5b: listing price
+L6,+-15 V supply for the scan head,TRC Electronics,1,60.0,150.0,S1,quote,lean FT-1,parts.csv L6: estimate
+L7,"XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser",Digi-Key,1,50.0,150.0,S1,quote,lean FT-1,parts.csv L7: estimate
+L11,Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input),Digi-Key,1,40.0,80.0,S1,quote,lean FT-1,parts.csv L11: estimate
+L12,"Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right of the laser, cushioned loop clamps on the ",80/20 Inc.,1,150.0,250.0,S1,quote,lean FT-1,"parts.csv L12: estimate: E4's 80/20 list (read 2026-12-10: 30-3030 $0.0181/mm, $3.00 a cut, 30-4302 $5.25, 13117 $1.30, 30-7059 $3.00) "
+C6,"Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, fe",Solutions Direct,1,1000.0,1500.0,S1,quote,lean FT-1,"parts.csv C6: estimate, rounded to the nearest $500 from the fetched prices, the 24 x 24 enclosure and panel estimated from the 24 x 2"
+E4,"Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails, cross members, support posts, cross-beams, diagonals, back k",80/20 Inc.,1,1000.0,1500.0,S1,quote,lean FT-1,"parts.csv E4: 80/20 list (read 2026-12-10): 30-3030 $0.0181/mm, 45-4545 $0.0402/mm, $3.00 a cut, $3.71 a 45 end tap, 30-4302 $5.25, 13"
+S2,Laser safety glasses,Thorlabs,2,434.94,434.94,S1,quote,lean FT-1,parts.csv S2: fetched (Thorlabs)
+F1,"6061 deck plate, well block, plates, rod tube, seals, fasteners",McMaster,1,350.0,600.0,S1,quote,lean FT-1,parts.csv F1: estimate
+L8b,"Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), NIR II coat, λ/10, plus two Ø4 in. x 1 mm fused-sil",Edmund Optics,1,1040.96,1149.98,S2,quote,lean FT-1,parts.csv L8b: fetched (Edmund US list via the lead and UK site; Esco and University Wafer)
+E1,"304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one more bought: two, moved to the door's front",Solutions Direct,1,694.24,1000.0,S2,quote,lean FT-1,"parts.csv E1: fetched (Solutions Direct) + estimate (freight, the second latch), rounded to $500"
+S1,"Safety relay (Omron G9SE-201), interlock station (IDEC box, E-stop, key switch, RESET, EMISSION lamp), stack light, wiri",Digi-Key,1,1000.0,1000.0,S2,quote,lean FT-1,"parts.csv S1: estimate, rounded to the nearest $500 from $900-1,050: the fetched prices above, plus the FB3W-413Z ($30-60), the 3-tier"
+S5,"Direct-opening tongue switches, 2NC/1NO, with operation keys: one on the lid, one on the beam tube",Digi-Key,2,221.68,221.68,S2,quote,lean FT-1,"parts.csv S5: fetched (Digi-Key, through the lab Pi)"
+S6,"Bimetal NC temperature switches, ~75 C (4): stray-beam backstop on the beam tube and window ring",Digi-Key,1,32.44,32.44,S2,quote,lean FT-1,parts.csv S6: fetched (4 x $8.11)
+C2,"Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O node's computer)",Adafruit,1,100.0,140.0,S2,quote,lean FT-1,parts.csv C2: estimate
+C3,"Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS 5VTTL/24VDC output modules, 8 DIN relays, 16",Digilent,1,815.0,965.0,S2,quote,lean FT-1,"parts.csv C3: fetched (MCC 134, MCC 128 range; 8 x Weidmüller 8937920000 at $26.83, 2026-12-10) + estimate (relay and input boards)"
+C4,"K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor)",Digi-Key,2,33.22,33.22,S2,quote,lean FT-1,parts.csv C4: fetched (Digi-Key)
+H1,"Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed: 2 in the plate, 2-4 in the well block; FT-1's T3 bed: 4 in the platen",LulzBot,6,120.0,180.0,FT-0,quote,lean FT-1,parts.csv H1: fetched (LulzBot)
+H3,"Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire",McMaster,1,90.0,160.0,FT-0,quote,lean FT-1,parts.csv H3: estimate
+H4,"Thermal break and wiper: Macor standoffs, radiation shield, fibreglass rope for the plate edge",McMaster,1,60.0,140.0,S2,quote,lean FT-1,parts.csv H4: fetched (8489K75) + estimate
+G1,Argon regulator / flowmeter (0-70 scfh),McMaster,1,334.0,334.0,FT-0,quote,lean FT-1,parts.csv G1: fetched (McMaster)
+G2,"Argon cylinder rental and first fill (UHP, size 300)",Local gas supplier,1,100.0,300.0,FT-0,quote,lean FT-1,parts.csv G2: estimate (route-catalogue-chambers.csv)
+G3,"Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot nozzle, exhaust check valve",McMaster,1,330.0,480.0,FT-0,quote,lean FT-1,parts.csv G3: fetched (8077K237 $173.09) + estimate
+G4,Exhaust HEPA housing and element,McMaster,1,156.57,205.3,FT-0,quote,lean FT-1,parts.csv G4: fetched (McMaster)
+G5,Trace O2 analyzer,eBay: O2 analyzer,1,650.0,780.0,FT-0,quote,lean FT-1,parts.csv G5: listing price (+ sensor cell estimate on the high end)
+G6,"Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analyzer stops at 10,000 ppm",Kele,1,553.5,663.0,FT-0,quote,lean FT-1,"parts.csv G6: fetched (control research, 2026-11-27)"
+G7,"3 x 24 VDC NC solenoid valves (argon low flow in dwells, slow vent, trace-cell isolation) + a needle valve",McMaster,1,527.0,577.0,FT-0,quote,lean FT-1,"parts.csv G7: fetched ($159 a valve, control research) + estimate (needle valve)"
+G8,"Sample pump for the trace analyzer, if the box's +5-10 mbar can't push 0.1-1.5 psig through it",Alpha Omega,1,0.0,791.0,FT-0,quote,lean FT-1,parts.csv G8: fetched (control research); low = not needed
+G9,Purge diffuser low on one wall and a vent with a ball valve through the top of the door (2 bulkheads),McMaster,1,80.0,190.0,FT-0,quote,lean FT-1,parts.csv G9: estimate (McMaster needs a login)
+G10,"Gas panel hardware: 1/4 in. 6061 plate on two angles and valve brackets (made), three SS-600-3 tees, male connectors and",McMaster,1,350.0,850.0,S2,quote,lean FT-1,parts.csv G10: estimate (rounded to $500; less $150 since 2026-12-11)
+G10d,"FT-0's and FT-1V's panel inlet adapter: CGA 032 (5/8-18 female) x 1/4 FNPT, for the 10 ft hose that ships with the 78595",McMaster,1,7.0,11.0,FT-0,quote,lean FT-1,"parts.csv G10d: fetched (McMaster, #363 child 3: $7-11)"
+E6,Door hold-down and relief: two toggle clamps on the box's front wall near the door's front corners (if the delivered doo,McMaster,1,60.0,200.0,FT-0,quote,lean FT-1,parts.csv E6: estimate (McMaster needs a login)
+E8,"Dump water-line glands: 2 x M25 x 1.5 IP68 nylon cable glands (13-18 mm clamping) in the box's right wall, and 2 M25 bla",McMaster,1,15.0,40.0,FT-0,quote,lean FT-1,parts.csv E8: estimate
+M4,"FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1/2 x 1-1/4 in. ground flat stock, with shims",McMaster,1,30.0,80.0,FT-0,quote,lean FT-1,parts.csv M4: estimate (McMaster needs a login)
+S3,Class D extinguisher,McMaster,1,920.22,920.22,S2,quote,lean FT-1,parts.csv S3: fetched (McMaster)
+S4,Room O2-deficiency monitor,Kele,1,663.0,1275.0,FT-0,quote,lean FT-1,parts.csv S4: search extract (bom.csv S7)
+M1d,"Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N",Zaber,1,3004.0,3004.0,FT-1,quote,lean FT-1,parts.csv M1d: fetched (Zaber)
+M1e,"Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut to about 0.8 m) with a field-wireable M8 m",Tameson,1,19.82,61.1,FT-1,quote,lean FT-1,"parts.csv M1e: fetched (Tameson, DigiKey, Zaber)"
+M3,"Moving hopper's bought parts: QFF-130DHVZ-12290 vibration motor, 4 x 3/32 in. blind rivets, silicone cord for the blade,",Hopper bits seller,1,30.0,80.0,FT-1,quote,lean FT-1,parts.csv M3: estimate; $80-200 less the made pieces: $30-80 (estimate)
+H5,"Second heater zone (plate and well block controlled apart): SOLO SL4848-VR-D, Crydom D1D20 SSR, heat sink",AutomationDirect,1,256.36,276.36,FT-1,quote,lean FT-1,"parts.csv H5: fetched ($143.00 + $93.36, control research) + estimate (heat sink)"
+E7,"120 mm box fan: ebm-papst 4414 F (24 VDC, 7.4 W, 170 m3/h) with an LZ30-4 finger guard and a bent 2 mm 5052 bracket (thi",Digi-Key,1,53.7,75.0,FT-1,quote,lean FT-1,parts.csv E7: fetched (Digi-Key) + estimate (bracket)
+H2b,"Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Mean Well HRP-600-24, 27 A, PFC) for the T3 bed's 8 ",TRC Electronics,1,538.38,768.38,FT-0,quote,lean FT-1,"parts.csv H2b: H2's range with the supply swapped: fetched (TRC Electronics, HRP-600-24 $153.19 and LRS-350-24 $34.81, 2026-12-09)"
+L10p1,"Chiller for a 500 W fiber laser: two loops (laser and optics), 1,800 W cooling, 1-phase 110 V 60 Hz (PRC option to L10)",Sign-In Global (chiller),1,1269.0,1380.0,S1,quote,lean FT-1,parts.csv L10p1: listing price (freight not included)
+TH1,"Thorlabs KMTS50E/M: MTS50/M-Z8 stage, KDC101 controller and KPS101 supply in one bundle",Thorlabs,1,1986.2,1986.2,FT-1,quote,lean FT-1,prices.csv kmts50e
+TH2,"Thorlabs PAA701, 1 m extension for the stage's 0.5 m cable, if it doesn't reach",Thorlabs,1,0.0,75.0,FT-1,quote,lean FT-1,prices.csv paa701
+C5a,Zaber PS14S-48V37 (48 V 3.75 A) for the X-LSM150B,Zaber,1,112.0,112.0,FT-1,quote,lean FT-1,parts.csv C5 basis (Zaber $112)
+ZU1,"Zaber X-USBDC (M8 female to USB-A, 2 m): the PC to the X-LSM150B",Zaber,1,46.0,46.0,FT-1,quote,lean FT-1,"zaber.com/products/accessories/X-USBDC: $46, lead time 1-5 days (read 2026-12-12 05:14 UTC)"
+C5b,Mean Well SDR-240-24 (24 V 10 A DIN) and a DDR-30G-12 converter,Mouser,1,114.2,129.2,FT-1,quote,lean FT-1,"prices.csv c5_mouser + parts.csv C5 (DDR-30G-12 $20-35, estimate)"
+JB1,"Junction box outside the enclosure for the recoater's M8 cordset: an M8 male socket for the X-USBDC, 48 V onto the cords",Digi-Key,1,20.0,50.0,FT-1,quote,lean FT-1,prices.csv recoater_jbox (estimate)
+FIT1,"Monitoring, fit now: three spare M16/M20 IP68 cable glands with blanking plugs in the box wall (AE, photodiode, MON6 the",McMaster,1,15.0,40.0,S2,quote,lean FT-1,prices.csv spare_glands (estimate)
+C1,"Refurbished tower PC with a free full-height PCIe slot (Dell OptiPlex 7060 Tower, two x16 slots); high end with Windows ",Refurbished PC seller,1,414.99,600.0,S1,quote,lean FT-1,prices.csv refurb_pc
+GB1,"Glove bag, 2 hands: Sigma-Aldrich AtmosBag Z530212 (39 x 48 x 15 in, 280 L, zipper lock); high: Z106089 (520 L, tape sea",Glove bag seller,1,117.0,130.0,FT-0,quote,lean FT-1,prices.csv glove_bag
+L1,"400 W single-mode CW fiber laser, 1070 nm","OCO Industrial (laser, LTL)",1,2399.99,2699.99,S1,quote,laser,desktop-lpbf/fast-track/parts.csv L1: listing price + LTL freight $300-600 (estimate); desktop-lpbf/fast-track/sourcing/2026-12-11-120v-lasers.md
+G1b,"Argon regulator and flowmeter for 86 L/min: inert-gas cylinder regulator (0-145 psig, CGA-580) + Dwyer RMC-104 rotameter",Global Test Supply,1,389.85,467.25,FT-1T3,datasheet,bed,"desktop-lpbf/fast-track/parts.csv G1b: fetched (Baker's Gas, Global Test Supply; low: sale prices, high: regular) + estimate (needle valve "
+G2b,Second size-300 argon cylinder (rental and fill) and a two-cylinder manifold with pigtails: FT-1T3 uses about 1.6 cylind,Local gas supplier,1,260.0,700.0,FT-1T3,datasheet,bed,"desktop-lpbf/fast-track/parts.csv G2b: fetched (Stoody Industrial & Welding Supply catalog page, 'Refill Only AR-330CF $109.99', undated) +"
+G3b,"FT-1T3's gas plumbing: main solenoid (as G3), 3/8 in. 304 feed tube and bulkhead, 3/8 in. stubs and SS-810-6-6 reducing ",McMaster,1,670.0,1125.8,FT-1T3,datasheet,bed,"desktop-lpbf/fast-track/parts.csv G3b: high: fetched (Raptor Supplies' Brennan 316 list prices, Speedy Metals' cut-tube prices, GoVets' CB7"
+G10c,"FT-1's supply hose and the RMC-104's inlet adapters: welding-gas hose, EPDM, 1/4 in. ID, 9/16-18 female nuts both ends, ",McMaster,1,38.58,46.58,FT-1T3,datasheet,bed,"desktop-lpbf/fast-track/parts.csv G10c: fetched (McMaster, #363 child 3: 7915A3 $24.58; the bushing and the adapter $7-11 each)"
+H4b,Four more ceramic standoffs under the T3 block: a second 5/16 in. x 6 in. glass-mica ceramic rod,McMaster,1,68.59,68.59,FT-1T3,datasheet,bed,"desktop-lpbf/fast-track/parts.csv H4b: fetched (McMaster 8489K75 $68.59, cost/cheaper-equivalents.csv)"
+F1e,Wire EDM of the T3 block's 112.2 x 51.2 mm R5 bore and its 5 mm overflow slot through 40 mm (outside service),Wire-EDM shop,1,350.0,1250.0,FT-1T3,estimate,bed,"desktop-lpbf/fast-track/parts.csv F1e: estimate (fab/README.md, FT-1T3: about 4.7-7.8 h of wire time, $350-1,250, 6-16 working days; no sho"
+H1t3,Cartridge heaters for the T3 bed (8),LulzBot,8,160.0,240.0,FT-1T3,quote,bed,desktop-lpbf/fast-track/parts.csv H1 x 8
+FR4,"Gantry braces (CAD g4b): a low diagonal in the front portal, one over the box at the back, a second bracket at each brac",80/20 Inc.,1,150.0,400.0,S1,estimate,frame,"desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv struct_f1_g4b_Hz, struct_f1_full_head_g4b_Hz; price estimate"
+L9o,Ophir/MKS BD5000W-BB-50 5 kW water-cooled beam dump (in stock in a search snapshot) with a flowmeter and thermocouples,Ophir/MKS (dump),1,3312.0,3462.0,S2,estimate,dump,desktop-lpbf/fast-track/parts.csv L9 availability note
+CYLW,Cylinder wall bracket and chain (one cylinder),McMaster,1,40.0,90.0,FT-0,estimate,cylinder,lean README cut path (G10b); price estimate
+MK-01,"Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",OSH Cut,1,164.29,164.29,S1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-02b,Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the beam tube),OSH Cut,1,61.61,61.61,S2,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-02c,Inner clamp ring Ø120 (box),OSH Cut,1,42.04,42.04,S2,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-02d,"Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2)",OSH Cut,1,39.69,39.69,S2,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-02e,"Cover-slide holder cover Ø120 (box, 10.8 tall)",OSH Cut,1,46.84,46.84,S2,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-08a,Hopper wall A (with both end walls),SendCutSend,1,17.51,17.51,FT-1,quote,made part: flat: SendCutSend,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-08b,Hopper wall B (with rivet flanges),SendCutSend,1,16.32,16.32,FT-1,quote,made part: flat: SendCutSend,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-08c,Cord clamp,SendCutSend,1,4.73,4.73,FT-1,quote,made part: flat: SendCutSend,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-08d,"Hopper arm, Ø40 (X-LSM150B, 69 long)",OSH Cut,1,15.49,15.49,FT-1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-08e,"Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",OSH Cut,1,32.08,32.08,FT-1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-09a,"Scan-head flange plate (on the head's entrance face, between the cross-beams)",OSH Cut,1,108.55,108.55,S1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-09d,Head-plate top flange on both cross-beams,OSH Cut,1,91.78,91.78,S1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-09e,Head-plate gussets (3),OSH Cut,3,52.66,52.66,S1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-09f,"Head far-side support plate, between both cross-beams (g3)",OSH Cut,1,87.6,87.6,S1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-11a,Slot nozzle 45 x 4,JLCCNC,1,24.58,24.58,FT-0,quote,made part: JLCCNC Standard,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-11b,Exhaust collector,JLC3DP,1,33.99,33.99,FT-0,quote,"made part: Al 6061, SLM (JLC3DP) (fastest of 5 offers)",desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-12,"Stage shield, X-LSM150B (box) (217 long)",OSH Cut,1,34.0,34.0,FT-1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-15a,Piston-stage bracket plate,OSH Cut,1,95.02,95.02,FT-1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-15b,Piston-stage riser,OSH Cut,1,103.4,103.4,FT-1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-16,Overflow cup,OSH Cut,1,24.27,24.27,FT-0,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-17b,FT-0 lead terminal bracket under the gland (bent sheet),lab H2D,1,0.0,0.0,FT-0,estimate,made part: printed on the H2D (PC),desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-18a,Guide-laser target stand,lab H2D,1,0.0,0.0,S1,estimate,made part: printed on the H2D (PC),desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-18b,"Target plate 80 x 80 x 1/8 in., black anodised",OSH Cut,2,29.51,29.51,S1,quote,made part: flat: OSH Cut,desktop-lpbf/fast-track/lean/out/made-parts.csv
+MK-02a,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-03,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-03s,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-04,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-05,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-06a,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-07,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-09c,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-10a,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-10c,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-15c,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-22b,BYU shop,BYU shop,1,0,0,,estimate,made part: BYU shop,flat/out/hours_flat.json
+MK-06c,"Piston rod, box, T3 bed (84.6 long)",BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 6.58 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-24,T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM),BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 7.27 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-25,T3 heater plate 112 x 51 x 24,BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 5.47 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-26,T3 substrates 112 x 51 x 6 (4),BYU shop,4,0,0,FT-1T3,estimate,made part: T3 (BYU shop 3.86 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-27a,"T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor)",BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 7.04 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-27b,"Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28)",BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 2.49 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-27c,"T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports)",BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 8.09 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-27d,"Base plate for the T3 collector, 2.0 mm PEEK (135 x 20)",BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 2.35 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-28a,T3 hopper wall A (with both end walls),BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 1.33 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-28b,T3 hopper wall B (with rivet flanges),BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 0.83 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-28c,"T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V)",BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 4.91 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-28d,T3 hopper arm (54 long),BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 4.88 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-28e,"T3 carriage bracket (L: 6 mm foot on the X-LSM150B carriage, 8 mm upright 127 tall)",BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 5.15 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
+MK-30,T3 overflow cup (inside 7.4 x 58 x 20.7),BYU shop,1,0,0,FT-1T3,estimate,made part: T3 (BYU shop 3.48 h),desktop-lpbf/fast-track/fab/out/xometry-quotes.csv
