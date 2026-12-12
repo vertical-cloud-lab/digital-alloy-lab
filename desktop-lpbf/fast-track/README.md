@@ -1120,6 +1120,10 @@ drawings, and took the other workers' findings:
   and FT-1V (548). The gas and vacuum lines (17-22 routes a build) have no failing bend, and no nut, backup or
   hand-turned fitting is blocked: 2-4 nuts a build need a stubby wrench, and FT-1's back-wall union 2 a 7/8 in.
   crowfoot.
+  The door swing, the T3 bed swap, FT-1V's recoater sweep and the apertures were re-run after the integration. The
+  door still swings free to 25°, and the T3 block still comes out only with the cover-slide holder off. FT-1V's hopper
+  travel has 0 clashes, and the scan-field limits are unchanged. The other sweeps are still the previous full run's
+  ([`cad/README.md`](cad/README.md)).
 
 **The progression's schedule** (`cad/out/progression.md`, on `fast_track.py`'s tasks and, since round 3, v2's shop
 hours; regenerated 2026-12-12 on the shop hours after #364's integration): FT-0's first tracks at 2.6–7.1 weeks,

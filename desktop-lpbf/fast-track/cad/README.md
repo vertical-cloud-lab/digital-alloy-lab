@@ -144,6 +144,16 @@ PyVista, python-fcl and trimesh.
   nuts a build stubby only; union 2's inside nut (FT-1, every bed) takes the 7/8 in. crowfoot. The fiber runs
   1,869 mm (1,884 in FT-1V) with 3 bends at R 145: past the 100 mm unstressed minimum, under the 200 mm stressed one,
   as before (it is laid slack).
+  The tail re-ran in parts afterwards (07:11 UTC, listed in `checks.json`'s `tail_parts`). The door still swings free
+  to 25° (the lens collar at 26°). The T3 block still comes out only with the cover-slide holder off: its collector
+  meets the holder 172 mm up. FT-1V's recoater sweep has 0 clashes over 13 positions; its 0.0 mm gap is the vibration
+  motor's cable at feedthrough 1's plug, which it is wired to. The apertures' need radii moved by at most 0.27 mm, and
+  each build's limiting scan field is unchanged (Ø120.3 on T3, Ø106 on the Ø40, Ø49.0 in the cube, Ø62.1 into S2's
+  dump, over the pivot range). Two check artifacts were fixed first. The patches' thermocouple sockets and extension
+  cables, counted as fixed parts, had stopped the door at 0°. The T3 cartridges' leads, moved as rigid parts, had met
+  the argon feed tube. The other recoater and piston sweeps, the Ø40 and Ø25 bed swaps, tube removal, camera, travel,
+  fit, gas, purge and heat are still the previous full run's. The Ø40 and Ø25 swaps did re-run, with the same results,
+  but only the log has them.
 
 ## The enclosure, frame and gantry from their makers' files (#350, 2026-12-10)
 
