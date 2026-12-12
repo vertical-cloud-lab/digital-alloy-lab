@@ -222,8 +222,12 @@ def test_pending_points_and_fantasy_models_differ_by_a_constant():
         joint = network_qei_value(net, torch.cat([X, Xp.expand(32, 1, 2)], -2), best_f,
                                   draw_base_samples(4096, 2, 2, seed=2))
         z = draw_base_samples(256, 1, 2, seed=3).reshape(256, 1, 1, 1, 1, 2)
-        sf = propagate(fm, dag, aii, X, z, model_batch_ndim=2)[..., 0, -1]
-        fant = (sf - inc).clamp_min(0).mean(dim=(0, 2, 3))
+        # equal chunks of MC samples, so the mean is the same but memory stays < 1 GB
+        fant = torch.stack([
+            (propagate(fm, dag, aii, X, zc, model_batch_ndim=2)[..., 0, -1] - inc)
+            .clamp_min(0).mean(dim=(0, 2, 3))
+            for zc in z.split(32)
+        ]).mean(0)
         ei_p = network_qei_value(net, Xp.unsqueeze(0), best_f, draw_base_samples(4096, 1, 2, seed=4))
     diff = joint - fant
     assert diff.std() < 0.2 * joint.std()

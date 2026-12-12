@@ -86,7 +86,20 @@ EI at 256 candidates with 128 base samples (a typical acquisition budget).
 
 ![W1 distance of each option's final-output distribution to the outer product](figures/mcmc_distribution_error.png)
 
-STEP2_TABLE
+| option | configurations | W1 / sd (n_init 8, 16) | sd ratio (n_init 8) | 95% quantile error / sd (n_init 8) | EI relative error at 128 base samples (n_init 8, 16) | EI argmax same as (e) (n_init 8) |
+|---|---|---|---|---|---|---|
+| noise floor: 8192 i.i.d. draws from (e) | | 0.014, 0.014 | | | | |
+| (a) aligned draws | 8 | 0.023, 0.015 | 1.001 | 0.045 | 0.071, 0.023 | 3 of 3 fits |
+| (b) one draw per MC sample | 128 | 0.010, 0.010 | 1.001 | 0.016 | 0.179, 0.072 | 3 of 3 |
+| (b) at the cost of (a): 1024 base samples | 1024 | same as (b) | | | 0.064, 0.023 | 3 of 3 |
+| (c) moment-matched mixture | 1 | 0.058, 0.060 | 1.005 | 0.065 | 0.132, 0.056 | 3 of 3 |
+| (d) median point estimate | 1 | 0.172, 0.220 | 0.869 | 0.317 | 0.325, 0.288 | 2 of 3 |
+
+W1 / sd is the Wasserstein-1 distance between an option's final-output samples and the outer
+product's, divided by the outer product's standard deviation, averaged over 64 test points, four
+repeats and three designs. "sd ratio" is the option's standard deviation over the outer product's.
+The EI error is the mean relative error at candidates whose EI is above 1% of the largest. All
+columns, including KS distances and the other quantiles, are in [`results/tables.md`](results/tables.md).
 
 ![Quantile errors of the final output at the three test points where the point estimate is worst](figures/mcmc_quantile_errors.png)
 
@@ -127,6 +140,27 @@ X_next, _ = optimize_acqf(acq, bounds, q=3, num_restarts=4, raw_samples=128, seq
 knowledge-gradient method), `fantasize_network` conditions every node of every configuration on
 joint fantasies, `mixture_fantasy_condition` conditions all configurations of a node on one
 fantasized value, and `grid_value` returns the maximum of the mixture posterior mean.
+
+## What changes in the fully Bayesian BOFN scripts
+
+`composite_forward_fully_bayesian` in
+[`bofn_fully_bayesian_test.py:37-67`](../bofn_fully_bayesian_test.py#L37-L67) and `predict_bayesian`
+in [`bofn_expanded_bayesian_test.py:32-37`](../bofn_expanded_bayesian_test.py#L32-L37) average each
+node's posterior *mean* over the draws (`.mean.mean(dim=0)`) and pass that number to the children.
+That is none of (a) to (e): nothing is sampled, so it drops both the GP's predictive spread and the
+spread between draws below the root, and a mean pushed through a nonlinear child is biased
+(`E[g(Y)]` is not `g(E[Y])`). It is fine for a quick point prediction, not for an acquisition
+function.
+
+- For acquisition, build `FullyBayesianNetwork(models, dag, active_input_indices, mode="aligned")`
+  and use `NetworkQLogEI`, as above.
+- For a cheap deterministic prediction that keeps the draws apart, use
+  `propagate_mean(models, dag, active_input_indices, X, batch_ndim=1)`: configuration `c` of each
+  child gets configuration `c`'s parent means, and the final node is averaged over configurations
+  only at the end (`.mean(dim=-2)` of the `C x G x K` result).
+- A node with several outputs, built as a list of single-output SAAS GPs (as in the expanded DAG),
+  needs nothing special: each output has its own chain, so configuration `c` uses draw `c` of every
+  output.
 
 ## Caveats
 

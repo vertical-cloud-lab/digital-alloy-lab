@@ -279,32 +279,40 @@ def batch_tables_and_figs(runs: list[dict]) -> str:
     fig, axes = plt.subplots(2, len(fams), figsize=(4.4 * len(fams), 6.0), squeeze=False)
     lines = ["### Batches (q = 3), MC pending points vs. fantasy models", "",
              "| family | method | seeds | final cost | final regret (mean +- SE) | regret at the "
-             "common final cost | acquisition s per batch | NUTS fit s per batch | total wall-clock s |",
+             "common final cost | acquisition s per batch | NUTS fit s per batch | wall-clock s after the initial fit |",
              "|---|---|---|---|---|---|---|---|---|"]
     for col, fam in enumerate(fams):
         rs = [r for r in runs if r["family"] == fam]
         ykey = metric[fam]
         cmax = min(max(h["cost"] for h in r["history"]) for r in rs)
-        wmax = min(max(h["wall"] for h in r["history"]) for r in rs)
         cmin = min(r["history"][0]["cost"] for r in rs)
-        cgrid = np.linspace(cmin, cmax, 200)
-        wgrid = np.linspace(min(r["history"][0]["wall"] for r in rs), wmax, 200)
         for method in ["pending", "fantasy"]:
             mr = [r for r in rs if r["method"] == method]
             if not mr:
                 continue
-            for row, (xkey, grid) in enumerate([("cost", cgrid), ("wall", wgrid)]):
+            # wall-clock after the initial NUTS fit, which every method of a seed shares;
+            # each method's curves run to the end of its shortest run
+            for r in mr:
+                for h in r["history"]:
+                    h["wall_after_init"] = h["wall"] - r["history"][0]["wall"]
+            grids = [("cost", np.linspace(cmin, min(r["history"][-1]["cost"] for r in mr), 200)),
+                     ("wall_after_init", np.linspace(0, min(r["history"][-1]["wall_after_init"] for r in mr), 200))]
+            for row, (xkey, grid) in enumerate(grids):
                 curves = np.array([_step_curve(r["history"], xkey, ykey, grid) for r in mr])
                 m = np.nanmean(curves, 0)
                 se = np.nanstd(curves, 0) / math.sqrt(len(mr))
                 ax = axes[row, col]
-                ax.plot(grid, m, color=COLORS[method], lw=2, label=f"{LABELS[method]} ({len(mr)} seeds)")
-                ax.fill_between(grid, m - se, m + se, color=COLORS[method], alpha=0.18, linewidth=0)
+                ax.plot(grid, m, color=COLORS[method], lw=2,
+                        label=f"{LABELS[method]} ({len(mr)} seed{'s' if len(mr) > 1 else ''})")
+                lo = np.maximum(m - se, 0.5 * m) if fam == "eifn" else m - se  # log axis for EIFN
+                ax.fill_between(grid, lo, m + se, color=COLORS[method], alpha=0.18, linewidth=0)
+                if fam == "eifn":
+                    ax.set_yscale("log")
             final = [r["history"][-1][ykey] for r in mr]
             at_c = [_step_curve(r["history"], "cost", ykey, np.array([cmax]))[0] for r in mr]
             acq = _mean([h["acq_seconds"] for r in mr for h in r["history"][1:]])
             fit = _mean([h["fit_seconds"] for r in mr for h in r["history"][1:]])
-            wall = _mean([r["history"][-1]["wall"] for r in mr])
+            wall = _mean([r["history"][-1]["wall_after_init"] for r in mr])
             lines.append(f"| {fam.upper() if fam == 'eifn' else 'pKGFN'} | {LABELS[method]} | {len(mr)} | "
                          f"{_mean([r['history'][-1]['cost'] for r in mr]):.0f} | {np.mean(final):.4f} +- "
                          f"{np.std(final) / math.sqrt(len(final)):.4f} | {np.mean(at_c):.4f} | {acq:.1f} | "
@@ -312,7 +320,7 @@ def batch_tables_and_figs(runs: list[dict]) -> str:
         name = "EIFN (best observed)" if fam == "eifn" else "pKGFN (recommended point)"
         axes[0, col].set_title(name)
         axes[0, col].set_xlabel("cumulative cost (full evaluation = 70)")
-        axes[1, col].set_xlabel("cumulative wall-clock seconds (NUTS + acquisition)")
+        axes[1, col].set_xlabel("wall-clock seconds after the initial fit (NUTS + acquisition)")
         for row in range(2):
             axes[row, col].set_ylabel("simple regret")
         axes[0, col].legend(fontsize=8)
@@ -364,6 +372,43 @@ def batch_tables_and_figs(runs: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def kg_check_table_and_fig(recs: list[dict]) -> str:
+    """pKGFN: knowledge gradient with joint fantasies (MC pending) vs. nested fantasy models."""
+    keys = [k for k in recs[0] if k.startswith("F")]
+    fig, axes = plt.subplots(1, len(keys), figsize=(4.2 * len(keys), 3.6), squeeze=False)
+    lines = ["### pKGFN: joint fantasies (MC pending) vs. nested fantasy models", "",
+             f"Knowledge gradient of every node-0 and node-2 candidate on each seed's initial fit, "
+             f"with the best node-0 evaluation pending ({len(recs)} seeds).", "",
+             "| fantasies (candidate, pending) | corr (median) | mean \\|diff\\| / mean \\|KG\\| (median) | "
+             "same argmax | seconds per seed, MC pending | seconds per seed, fantasy models |",
+             "|---|---|---|---|---|---|"]
+    node_colors = {0: "#00b894", 2: "#f2a600"}
+    for col, key in enumerate(keys):
+        F, Fp = key[1:].split("_Fp")
+        ax = axes[0, col]
+        lo, hi = np.inf, -np.inf
+        for node, marker in [(0, "o"), (2, "^")]:
+            a = np.concatenate([r[key][f"pending_node{node}"]["kg"] for r in recs])
+            b = np.concatenate([r[key][f"fantasy_node{node}"]["kg"] for r in recs])
+            lo, hi = min(lo, a.min(), b.min()), max(hi, a.max(), b.max())
+            ax.scatter(a, b, s=24, marker=marker, color=node_colors[node], edgecolor="white", linewidth=0.5,
+                       label=f"node {node} candidates", zorder=3)
+        ax.plot([lo, hi], [lo, hi], color=INK2, ls="--", lw=1, zorder=2)
+        ax.set_xlabel("KG, MC pending (joint fantasies)")
+        ax.set_ylabel("KG, fantasy models (nested)")
+        ax.set_title(f"{F} fantasies per candidate, {Fp} per pending point", fontsize=9)
+        ax.legend(fontsize=8, loc="upper left")
+        sec = lambda m: _mean([r[key][f"{m}_node0"]["seconds"] + r[key][f"{m}_node2"]["seconds"] for r in recs])
+        lines.append(f"| {F}, {Fp} | {np.median([r[key]['corr'] for r in recs]):.3f} | "
+                     f"{np.median([r[key]['mean_abs_diff_over_mean_abs'] for r in recs]):.3f} | "
+                     f"{sum(r[key]['same_argmax'] for r in recs)} of {len(recs)} | {sec('pending'):.1f} | "
+                     f"{sec('fantasy'):.1f} |")
+    fig.tight_layout()
+    fig.savefig(FIG / "mcmc_kg_check.png")
+    plt.close(fig)
+    return "\n".join(lines) + "\n"
+
+
 def main() -> None:
     FIG.mkdir(exist_ok=True)
     out = []
@@ -380,6 +425,9 @@ def main() -> None:
     runs = _load("mcmc_batch/*/*_seed*.json")
     if runs:
         out.append(batch_tables_and_figs(runs))
+    kc = RES / "mcmc_batch" / "kg_check.jsonl"
+    if kc.exists():
+        out.append(kg_check_table_and_fig([json.loads(line) for line in kc.read_text().splitlines()]))
     (RES / "tables.md").write_text("\n".join(out))
     print("\n".join(out))
 
