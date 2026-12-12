@@ -38,7 +38,8 @@ def check(relay: str) -> dict:
                                               and not x["detected_by_lid_cycle"]]
     r["passes"] = (r["emission_with_a_contact_open"] == 0 and r["outputs_closed_without_reset"] == 0 and
                    r["single_fault_unsafe"] == 0 and not r["single_fault_undetected_alone"])
-    r["relay"], r["seconds"] = relay, round(time.time() - t0, 1)
+    r["relay"] = relay
+    print(f"{relay}: {time.time() - t0:.1f} s", file=sys.stderr)      # not written, so the outputs are reproducible
     return r
 
 

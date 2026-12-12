@@ -28,8 +28,7 @@
     "stuck_closed:cooling_k5:ch1",
     "stuck_closed:cooling_k5:ch2"
    ],
-   "passes": true,
-   "seconds": 7.3
+   "passes": true
   },
   {
    "relay": "G9SE-201",
@@ -47,8 +46,7 @@
     "stuck_closed:cooling_k5:ch1",
     "stuck_closed:cooling_k5:ch2"
    ],
-   "passes": true,
-   "seconds": 7.3
+   "passes": true
   }
  ]
 }
