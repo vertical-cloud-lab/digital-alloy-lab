@@ -79,7 +79,7 @@ READS = {
         price_each=3.45, subtotal=3.45,
         breaks={"2": 2.76, "10": 2.37, "50": 1.66, "100": 1.46, "1000": 1.36}, arrives="2026-12-15",
         read_utc="2026-12-12T11:12:38Z", shot="MK-08f-F_q1.png", shot2="MK-08f-F_services_min_size.png",
-        note="every service greyed out: SendCutSend's minimum for countersinking (and the others) is 1 in. wide "
+        note="every service grayed out: SendCutSend's minimum for countersinking (and the others) is 1 in. wide "
              "and 4 in. long, and the arm is 16 x 44 mm. So BYU countersinks its one M3 hole (an estimated 3 min)"),
     "MK-12b": dict(
         file="MK-12b.step", osh_row="MP-MK-12b-oshcut-flat-standard", oid="MP-MK-12b-sendcutsend-flat",
