@@ -996,3 +996,23 @@ LASERS += [
               "under LO-LAS-10. High adds a chiller. Same process rate as LO-LAS-10.",
     ),
 ]
+
+# The final re-check through the lab rig, 2026-12-12T10:34Z, on PicClick's eBay mirror (eBay itself refuses the rig):
+# each listing was still up and unchanged. This moves the row's read time and adds the read to its notes.
+RECHECK_1034 = {
+    "LO-LAS-02": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T09:44:11Z and 10:34:06Z: "
+                  "unchanged, $2,999.90 Buy It Now + $1,265.80 shipping, 'Only 1 left', 7 watchers, 0 sold, '695 days "
+                  "for sale on eBay'."),
+    "LO-HEAD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:12Z: unchanged, "
+                   "$1,286.29 Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 3 watchers, 0 sold, 282 days."),
+    "LO-CARD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:17Z: unchanged, "
+                   "$340.00 Buy It Now, 30-day returns, 'Only 1 left', 0 sold, 58 days."),
+    "LO-HEAD-08": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:22Z: unchanged, "
+                   "$1,500.00 Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 2 watchers, 0 sold, 271 days."),
+    "LO-LENS-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:27Z: unchanged, "
+                   "$539.99 (was $599.99) Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 0 sold, 72 days."),
+}
+for _r in LASERS + HEADS + LENSES + CARDS:
+    if _r["option_id"] in RECHECK_1034:
+        _r["read_utc"], _note = RECHECK_1034[_r["option_id"]]
+        _r["notes"] = _r["notes"].rstrip() + " " + _note
