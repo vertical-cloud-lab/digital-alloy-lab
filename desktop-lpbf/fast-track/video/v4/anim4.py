@@ -466,6 +466,7 @@ class Item:
         return self.lo + off, self.hi + off
 
 
+CACHE_STATIC = os.environ.get("FT_CACHE_STATIC", "1") == "1"   # draw each shot's static scene once (layered)
 SIMPLIFY_ABOVE = 4000          # triangles: bigger meshes are simplified for the software renderer (1.8M -> ~0.6M in
                                # FT-1V, mostly the heater leads' tubes), which is triangle-bound
 
@@ -1947,14 +1948,27 @@ class Renderer:
         import pyvista as pv
         self.pv = pv
         self.B = B
-        pl = pv.Plotter(off_screen=True, window_size=(W3, H3))
-        pl.ren_win.SetMultiSamples(0)
+        for attempt in range(8):     # the X connection sometimes fails under load ("bad X server connection"): retry
+            pl = pv.Plotter(off_screen=True, window_size=(W3, H3))
+            pl.ren_win.SetMultiSamples(0)
+            pl.set_background("#f3f5f8", top="#cbd3dc")
+            try:
+                pl.render()          # the GL context first, on an empty scene (a first render of a full scene crashed)
+                img = pl.screenshot(return_img=True)
+                if img is None or img.shape[0] != H3:
+                    raise RuntimeError("no image")
+                break
+            except Exception as e:
+                print(f"render window attempt {attempt + 1} failed: {type(e).__name__}; retrying", flush=True)
+                try:
+                    pl.close()
+                except Exception:
+                    pass
+                time.sleep(2 + 2 * attempt)
         try:
             pl.enable_anti_aliasing("fxaa")
         except Exception:
             pass
-        pl.set_background("#f3f5f8", top="#cbd3dc")
-        pl.render()                  # the GL context first, on an empty scene (a first render of a full scene crashed)
         self.pl = pl
         self.actors = []
         self.dyn = []
@@ -2061,6 +2075,8 @@ class Renderer:
             by_op[round(op, 2)].append((V, F, rgb))
         for op, ps in by_op.items():
             self.merged(ps, op)
+        self.static_actors = list(self.actors)
+        self.static_img, self.static_z = None, None
         for it in dyn:
             p = self.item_poly(it)
             a = self.pl.add_mesh(p, color=it.rgb, opacity=it.opacity, smooth_shading=False, render=False)
@@ -2140,10 +2156,51 @@ class Renderer:
         key = tuple(key)
         if key == self.last_key and self.last_img is not None:
             return self.last_img
-        self.pl.render()
-        img = self.pl.screenshot(return_img=True)
+        img = self.layered() if CACHE_STATIC else None
+        if img is None:
+            for a in self.static_actors:
+                a.SetVisibility(True)
+            self.pl.render()
+            img = self.pl.screenshot(return_img=True)
         self.last_key, self.last_img = key, img
         return img
+
+    def depth(self):
+        return self.pl.get_image_depth(fill_value=-1e12, reset_camera_clipping_range=False)
+
+    def layered(self):
+        """The shot's camera is fixed: the static scene is drawn once per shot (with its depth), and each frame draws
+        only what moves (parts and tools), composited over it by depth. A frame with a fading (translucent) moving part
+        is drawn whole instead (returns None)."""
+        movers = [a for it, a in self.dyn] + [a for a, segs in self.tool_actors.values()]
+        if any(a.GetVisibility() and a.prop.opacity < 0.99 for it, a in self.dyn):
+            return None
+        ren = self.pl.renderer
+        if self.static_img is None:
+            vis = [(a, a.GetVisibility()) for a in movers]
+            for a in movers:
+                a.SetVisibility(False)
+            for a in self.static_actors:
+                a.SetVisibility(True)
+            self.pl.render()
+            self.static_img = np.array(self.pl.screenshot(return_img=True))
+            self.static_z = self.depth()
+            for a, v in vis:
+                a.SetVisibility(v)
+        if not any(a.GetVisibility() for a in movers):
+            return self.static_img
+        for a in self.static_actors:
+            a.SetVisibility(False)
+        fx = ren.GetUseFXAA()
+        ren.SetUseFXAA(False)
+        self.pl.render()
+        dimg = self.pl.screenshot(return_img=True)
+        dz = self.depth()
+        ren.SetUseFXAA(fx)
+        m = dz > self.static_z + 1e-6                 # depth is -distance: nearer is larger
+        out = self.static_img.copy()
+        out[m] = dimg[m]
+        return out
 
     def event_at(self, t):
         k = bisect.bisect_right(self.ev_t0, t) - 1
