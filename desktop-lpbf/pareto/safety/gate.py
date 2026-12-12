@@ -1,0 +1,976 @@
+"""Safety gate for the desktop LPBF Pareto study (issue #386, PR #294).
+
+A design is on the Pareto front only if it passes all four areas: laser, gas (argon and O2), powder (aluminum) and
+electrical. ``check(design)`` says which rules each area fails and what approvals and paperwork the design still needs.
+Every rule cites where it comes from; ``RULES`` lists them, and the README has the same table.
+
+STABLE API (gate version 1.x; other runs may rely on these names and return shapes)
+-----------------------------------------------------------------------------------
+    import sys; sys.path.insert(0, "desktop-lpbf/pareto/safety"); import gate
+
+    gate.check(design, areas=gate.AREAS) -> dict
+        {"gate_version": "1.x", "design": str, "pass": bool,
+         "areas": {area: {"pass": bool,
+                          "failed": [{"rule", "text", "why", "source"}],
+                          "needs":  [{"rule", "what", "who", "weeks": [low, exp, high], "estimate": bool}],
+                          "notes":  [str]}},
+         "failed_rules": ["LAS-05", ...],          # every failed rule id, in RULES order
+         "needs": [...],                            # all areas' needs, de-duplicated
+         "approval_weeks": {"before_order": [l, e, h], "after_assembly": [l, e, h]},
+         "numbers": {...}}                          # the laser and argon numbers the rules used
+    gate.passes(design) -> bool                     # check(design)["pass"]
+    gate.failed_rules(design) -> list[str]
+    gate.baseline() -> dict                         # FT-1 at 300 W with the gate's fixes: a design that passes
+    gate.ft1_as_drawn() -> dict                     # FT-1 as on claude/desktop-lpbf-fast-track (0ec1fe8d+), at 300 W
+    gate.with_changes(changes, base=None) -> dict   # deep-merge your option onto baseline() (or onto `base`)
+    gate.laser_numbers(power_w=300, ...) -> dict    # MPE, Class 1 limit, NHZ, eyewear and window OD
+    gate.o2_after_release(gas_m3, space_m3) -> float, gate.o2_steady(...) -> float
+    gate.RULES                                      # tuple of Rule(id, area, text, source, url, read)
+    python desktop-lpbf/pareto/safety/gate.py [design.json | --rules | --baseline | --as-drawn]
+
+How an area run uses it: describe only what your option changes, merged onto the passing baseline, e.g.
+
+    r = gate.check(gate.with_changes({"enclosure": {"type": "clear_polymer", "wall_material": "acrylic"}}))
+    r["pass"], r["failed_rules"]          # False, ['LAS-01', ...]
+
+Missing keys are not filled in by ``check``: a design that does not say something fails the rule that needs it
+("not specified"), so build designs with ``with_changes`` unless you mean to describe everything.
+
+DESIGN SCHEMA (all lengths in mm unless named otherwise; booleans mean "in the design", not "bought yet")
+------------------------------------------------------------------------------------------------------
+name: str
+laser:      power_w, wavelength_nm, m2, beam_diameter_mm, focal_length_mm,
+            hardware_interlock: bool          (the laser's own hardwired interlock input; IPG YLR: yes)
+            interlock_channels: int           (IPG YLR: 2 loops)
+            fiber_termination: "affixed_collimator" | "qbh_interlocked" | "bare_connector"
+            min_stable_power_w: float         (lowest stable output, used for alignment eyewear)
+enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_panel_kit" | "metal_glovebox"
+                  | "vacuum_chamber" | "polymer_glovebox" | "clear_polymer" | "open"
+            wall_material: "stainless" | "steel" | "aluminum" | "laser_panel" | "polycarbonate" | "acrylic" | ...
+            wall_thickness_mm: float
+            class1_claim: "maker_certified" | "design" | "none"
+                          (maker_certified: the seller certifies the enclosure Class 1 with the laser power inside;
+                           design: we claim Class 1 by construction and must measure it)
+            rated_power_w: float | None       (for maker_certified enclosures: the laser power they are rated for)
+            beam_path_enclosed: bool          (fiber to plate, no open beam outside the enclosure)
+            scan_cone_surfaces: "thick_metal" | "watched" | "thin_unwatched" | "unknown"
+                          (every surface a stalled or misdirected beam can reach through the process window:
+                           thick_metal = >= 6 mm Al or >= 3 mm steel/Cu, watched = a stray-beam sensor in the chain)
+            access_panels: [{"name", "tool_free": bool, "interlocked": bool}]
+            windows: [{"name", "od_1070": float | None, "eye_accessible": bool, "sees": "direct" | "specular" |
+                       "diffuse" | "none", "distance_m": float, "rated_for": "direct" | "diffuse"}]
+interlocks: devices: [{"part", "kind": "tongue_direct_opening" | "coded" | "guard_lock" | "hinge_safety" |
+                       "plain_reed" | "microswitch" | "software_only", "channels": int, "on": panel name}]
+            logic: {"part", "kind": "safety_relay" | "safety_controller" | "safety_plc" | "plc" | "software" | "none",
+                    "pl": "a".."e", "manual_reset": bool, "response_ms": float}
+            outputs_to_laser_hardware_interlock: bool
+            achieved_pl: "a".."e" | None      (your ISO 13849-1 estimate for the guard function)
+            key_switch, emission_indicator, estop: bool
+            daily_proof_test: bool
+service:    eyewear_od_1070: float | None, alignment_power_w: float, controlled_area_plan: bool,
+            sop: "written" | "planned" | "none", lso_registration: "done" | "planned" | "none", signs_labels: bool
+gas:        inert_gas: "argon" | "nitrogen" | "none", process_flow_lpm, build_hours, chamber_volume_l,
+            supply: {"kind": "cylinder" | "liquid_dewar" | "house_line", "gas_m3_each": float, "connected": int,
+                     "secured": bool, "regulator_rated": bool, "max_release_lpm": float | None,
+                     "space": "machine" | "other"}
+            supply_shutoff_on_alarm: bool     (the room monitor's relay closes a normally closed supply valve)
+            exhaust_to: "building_exhaust" | "outdoors" | "room"
+            hepa_on_exhaust: bool
+            overpressure: "rated_relief" | "open_vent" | "pressure_switch" | "none"
+            chamber_o2_trace: bool            (ppm-range analyzer on the chamber or its exhaust)
+            laser_o2_permissive: "hardware" | "software" | "none"
+room:       name, machine_space_m3, supply_space_m3, fresh_air_ach: float | None (None = not confirmed, taken as 0)
+            o2_monitor: {"fixed": bool, "alarm_pct": float, "sensors": int, "entry_alarm": bool,
+                         "relay_to_supply": bool, "part": str}
+powder:     material, reactive_metal: bool, inventory_kg: float,
+            handling: "glovebox" | "glove_bag" | "enclosed_transfer" | "open_with_lev" | "open"
+            bonded_grounded: bool, vacuum: "class_ii_group_e" | "wet_separator" | "shop_vac" | "none",
+            class_d: {"present": bool, "travel_ft": float}, filter_changeout: "inert_bag_out" |
+            "controlled_passivation" | "none", dha: "done" | "planned" | "none",
+            powder_tested: "done" | "planned" | "none", respirator_program: bool, storage: "closed_grounded" | "open",
+            listing: "UL2011_listed" | "field_evaluation" | "none", permit: "done" | "planned" | "none"
+electrical: circuits: [{"id", "volts", "breaker_a", "receptacle_a", "loads_a": [continuous A, ...],
+                        "assigned_to": str | None, "confirmed_free": True | False | "pending", "new": bool}]
+                       ("pending": we will ask Facilities; passes with a need)
+            control_panel: "UL508A_listed" | "UL508A_practice" | "ad_hoc", equipment_grounded: bool,
+            isolation: "cord_and_plug" | "lockable_disconnect" | "none", heater_independent_limit: bool,
+            safety_supply: "class2_24v" | "other", acceptance: "listed" | "field_evaluation" | "custom_test_data" | "none"
+
+The numbers are screening estimates for the design study (method: PR 266's safety_calcs.py and FT-1's day-0
+lso_numbers.py). BYU's Laser Safety Officer, EHS and the Fire Marshal decide; nothing here is an approval.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import math
+import sys
+from dataclasses import dataclass
+
+GATE_VERSION = "1.0"
+AREAS = ("laser", "gas", "powder", "electrical")
+
+# ---------------------------------------------------------------------------------------------------------------
+# Laser physics (ANSI Z136.1 MPE as tabulated in the NIU manual, PR 266 safety_calcs.py section 1)
+# ---------------------------------------------------------------------------------------------------------------
+PI = math.pi
+MPE_EYE_W_CM2 = 5.0e-3      # 1050-1400 nm, t >= 10 s: 5.0 CC mW/cm^2 with CC = 1 below 1150 nm (Z136.1 via NIU)
+MPE_SKIN_W_CM2 = 1.0        # 0.2 CA W/cm^2, CA = 5 at 1050-1400 nm, t >= 10 s
+PUPIL_CM2 = PI * 0.35 ** 2  # 7 mm limiting aperture
+AEL_CLASS1_W = MPE_EYE_W_CM2 * PUPIL_CM2   # ~1.9 mW; IEC 60825-1:2014 gives 3.9e-4 C4 C7 W = 1.95 mW at 1070 nm
+PL_ORDER = "abcde"
+PL_REQUIRED_GUARD = "d"     # ISO 13849-1 risk graph: S2 (irreversible eye injury), F1 (lid opened about once a build),
+                            # P2 (invisible beam, scarcely avoidable) -> PLr d. An estimate; the LSO's review decides.
+
+
+def nohd_m(power_w: float, phi_full_rad: float, exit_diameter_cm: float = 0.0) -> float:
+    """Z136.1 nominal ocular hazard distance in m: (sqrt(4 P / (pi MPE)) - a) / phi."""
+    return max(0.0, (math.sqrt(4 * power_w / (PI * MPE_EYE_W_CM2)) - exit_diameter_cm) / phi_full_rad / 100.0)
+
+
+def od_needed(power_w: float) -> float:
+    """Optical density so that power_w through a 7 mm pupil falls to the MPE: log10(H0 / MPE)."""
+    return math.log10(power_w / PUPIL_CM2 / MPE_EYE_W_CM2) if power_w > 0 else 0.0
+
+
+def laser_numbers(power_w: float = 300.0, wavelength_nm: float = 1070.0, m2: float = 1.1,
+                  beam_diameter_mm: float = 5.0, focal_length_mm: float = 254.0, specular_r: float = 0.9,
+                  bare_fiber_divergence_rad: float = 0.140, alignment_power_w: float | None = None) -> dict:
+    """The hazard numbers the laser rules use. Distances in m, OD dimensionless, irradiance in W/cm^2."""
+    lam = wavelength_nm * 1e-9
+    f = focal_length_mm * 1e-3
+    w_in = beam_diameter_mm * 1e-3 / 2
+    w0 = m2 * lam * f / (PI * w_in)
+    zr = PI * w0 ** 2 / (m2 * lam)
+    half = w_in / f
+    phi_col = 4 * m2 * lam / (PI * beam_diameter_mm * 1e-3)
+    align = alignment_power_w if alignment_power_w is not None else 0.1 * power_w
+    out = {
+        "power_w": power_w,
+        "mpe_eye_w_cm2": MPE_EYE_W_CM2,
+        "mpe_skin_w_cm2": MPE_SKIN_W_CM2,
+        "ael_class1_w": AEL_CLASS1_W,
+        "spot_diameter_um": 2 * w0 * 1e6,
+        "rayleigh_mm": zr * 1e3,
+        "peak_irradiance_w_cm2": 2 * power_w / (PI * (w0 * 100) ** 2),
+        "full_angle_after_lens_mrad": 2 * half * 1e3,
+        "nhz_collimated_m": nohd_m(power_w, phi_col, exit_diameter_cm=beam_diameter_mm / 10),
+        "nhz_direct_from_focus_m": nohd_m(power_w, 2 * half),
+        "nhz_specular_m": nohd_m(specular_r * power_w, 2 * half),
+        "nhz_bare_fiber_m": nohd_m(power_w, bare_fiber_divergence_rad),
+        "nhz_diffuse_rho_0p5_m": math.sqrt(0.5 * power_w / (PI * MPE_EYE_W_CM2)) / 100,
+        "nhz_diffuse_rho_1_m": math.sqrt(power_w / (PI * MPE_EYE_W_CM2)) / 100,
+        "od_eyewear_direct": od_needed(power_w),
+        "od_eyewear_alignment": od_needed(align),
+        "alignment_power_w": align,
+        "od_window_class1_full_beam": math.log10(power_w / AEL_CLASS1_W),
+    }
+    # A window that can only see light scattered off the bed (Lambertian, reflectance 1, normal, 0.1 m): conservative
+    out["od_window_diffuse_0p1m"] = od_diffuse(power_w, 0.1)
+    return out
+
+
+def od_diffuse(power_w: float, distance_m: float, rho: float = 1.0) -> float:
+    """OD for a window that sees only diffuse light from the bed at distance_m (Lambertian, normal, point-source MPE)."""
+    e = rho * power_w / (PI * (distance_m * 100) ** 2)   # W/cm^2
+    return max(0.0, math.log10(e / MPE_EYE_W_CM2))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Argon arithmetic (well-mixed space, PR 266 safety_calcs.py section 3)
+# ---------------------------------------------------------------------------------------------------------------
+O2_AIR = 20.9
+O2_DEFICIENT = 19.5        # OSHA 29 CFR 1910.134(b): oxygen-deficient atmosphere is below 19.5 % by volume
+O2_DANGER = 16.0           # below ~16 %: dizziness, impaired judgement follows (LBNL table, PR 266 safety.md 5.2)
+CB154_FLOOR_M2 = 25.8 * 31.4 * 0.3048 ** 2          # byu-vcl cb154.pdf, 25.8 x 31.4 ft
+CB154_CEILING_M = 2.74                               # 9 ft: an assumption (not on the public plan); lower = worse
+CB154_ROOM_M3 = CB154_FLOOR_M2 * CB154_CEILING_M     # ~206 m^3
+CB154_CONTAINMENT_M3 = 1300 * 0.3048 ** 3            # ~36.8 m^3, implied by the dehumidifier's CFM and ACH (cb154-facility.md)
+
+
+def o2_after_release(gas_m3: float, space_m3: float, o2_0: float = O2_AIR) -> float:
+    """O2 % after gas_m3 of inert gas mixes into space_m3 and pushes the same volume out (no fresh air)."""
+    return o2_0 * math.exp(-gas_m3 / space_m3)
+
+
+def o2_steady(leak_lpm: float, space_m3: float, fresh_ach: float, o2_0: float = O2_AIR) -> float:
+    """Steady O2 % for a continuous leak into a space with fresh_ach once-through air changes per hour."""
+    q_vent = fresh_ach * space_m3          # m^3/h
+    q_leak = leak_lpm * 60 / 1000          # m^3/h
+    return o2_0 if q_leak <= 0 else o2_0 * q_vent / (q_vent + q_leak)
+
+
+def o2_after_hours(leak_lpm: float, hours: float, space_m3: float, fresh_ach: float, o2_0: float = O2_AIR) -> float:
+    """O2 % after a continuous leak for `hours` (well mixed, fresh_ach of once-through air)."""
+    q_vent = fresh_ach * space_m3
+    q_leak = leak_lpm * 60 / 1000
+    if q_vent + q_leak <= 0:
+        return o2_0
+    x_ss = o2_0 * q_vent / (q_vent + q_leak)
+    return x_ss + (o2_0 - x_ss) * math.exp(-(q_vent + q_leak) * hours / space_m3)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Rules
+# ---------------------------------------------------------------------------------------------------------------
+@dataclass(frozen=True)
+class Rule:
+    id: str
+    area: str
+    text: str
+    source: str
+    url: str = ""
+    read: str = ""          # how the source was read: "read", "secondary", "not read (paywalled)", ...
+
+
+_Z1361 = "ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford)"
+_Z1369 = "ANSI Z136.9-2013 (manufacturing environments; paywalled, not read)"
+_CFR = "21 CFR 1040.10"
+_CFR_URL = "https://www.law.cornell.edu/cfr/text/21/1040.10"
+_IFC319 = "IFC 2024 §319 (Utah State Fire Code since 2026-07-01, HB 45 (2026)); text read from the 2025 California Fire Code §319, which reproduces it"
+_IFC319_URL = "https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing"
+
+RULES: tuple[Rule, ...] = (
+    # ---- laser ----
+    Rule("LAS-01", "laser", "The beam is inside an opaque enclosure in operation (program rule: Class 1 in operation, Class 4 only for service). "
+         "A clear polymer box or polymer glovebox is not a laser enclosure.",
+         f"{_Z1361} §4.3 engineering controls (enclosed beam path); {_Z1369}; IEC 60825-4 guards (paywalled); "
+         "Edison review of Heriot-Watt's polymer box (fast-track README §3.7)", "", "secondary"),
+    Rule("LAS-02", "laser", "The design claims Class 1 in operation, either certified by the enclosure's maker for this laser power or "
+         "by our own construction (then measured at every seam and window before first powder).",
+         f"{_CFR}(f)(1) protective housing; IEC 60825-1:2014 Class 1 (AEL 1.95 mW at 1070 nm, t > 100 s)", _CFR_URL, "read (CFR); IEC paywalled"),
+    Rule("LAS-03", "laser", "Every window an eye can reach has OD at 1070 nm >= what it can see: the full beam's Class 1 OD if it can see the "
+         "direct or specular beam (and a rating for the direct beam), else the diffuse OD at its distance.",
+         f"{_Z1361} §4.6 / Appendix optical density; IEC 60825-4 (window rating); OD = log10(H0/MPE)", "", "secondary"),
+    Rule("LAS-04", "laser", "The beam path is enclosed from the fiber to the plate, and the fiber ends in an affixed collimator or an "
+         "interlocked connector (a bare fiber end is a ~20 m hazard).",
+         f"{_CFR}(f)(1); {_Z1361} enclosed beam path; IPG YLR data sheet (affixed 5 mm collimator up to 400 W)", _CFR_URL, "read (CFR)"),
+    Rule("LAS-05", "laser", "Every enclosure panel that opens without tools is interlocked so that opening it stops emission.",
+         f"{_CFR}(f)(2) safety interlocks", _CFR_URL, "read"),
+    Rule("LAS-06", "laser", "Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. "
+         "Plain reed switches, microswitches and software do not count.",
+         "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md §2",
+         "https://www.fa.omron.co.jp/data_pdf/cat/d4ns_d4ns-sk_ds_e_9_9_csm1235.pdf", "secondary"),
+    Rule("LAS-07", "laser", "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware "
+         "interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
+         "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); "
+         "IPG YLR guide (two interlock loops)", "", "secondary"),
+    Rule("LAS-08", "laser", "Emission resumes only after a manual reset following an interlock trip or a power loss.",
+         f"{_CFR}(f)(10) manual reset; Omron G9SE-201 manual-reset input", _CFR_URL, "read"),
+    Rule("LAS-09", "laser", "A removable key is needed to enable the laser.", f"{_CFR}(f)(4) key control; {_Z1361} Class 4 controls",
+         _CFR_URL, "read"),
+    Rule("LAS-10", "laser", "A visible emission indicator lights before and during emission.",
+         f"{_CFR}(f)(5) emission indicator; {_Z1361} warning systems", _CFR_URL, "read"),
+    Rule("LAS-11", "laser", "The laser has a remote interlock connector, and the chain is wired into it.",
+         f"{_CFR}(f)(3) remote interlock connector", _CFR_URL, "read"),
+    Rule("LAS-12", "laser", "An emergency stop removes laser enable, motion and heat.",
+         "NFPA 79 §10.7 / ISO 13850 (paywalled, not read); PR 266 safety.md §4.4", "", "not read (paywalled)"),
+    Rule("LAS-13", "laser", "A stalled or misdirected beam can't burn out: every surface reachable through the process window is "
+         "thick metal (>= 6 mm Al, >= 3 mm steel or Cu) or watched by a stray-beam sensor in the safety chain.",
+         "IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; "
+         "MIT stray-beam thermistors (Griggs et al. 2022, via Edison)", "", "secondary"),
+    Rule("LAS-14", "laser", "Service with the guard open is Class 4: eyewear OD at 1070 nm >= the alignment power's OD, a temporary "
+         "controlled area and a written SOP (alignment with the guide laser or the lowest stable power).",
+         f"{_Z1361} §4.4 (controlled area), §4.6 (PPE), alignment procedures; {_Z1369}", "", "secondary"),
+    Rule("LAS-15", "laser", "The laser is registered with BYU's laser safety program before first light.",
+         "BYU Risk Management and Safety, Laser Safety program (page needs a BYU login; not read)",
+         "https://risk.byu.edu/ehs/shp/laser-safety", "not read (login)"),
+    Rule("LAS-16", "laser", "Warning signs and labels are on the machine and at the room or area entry.",
+         f"{_CFR}(g) labels; {_Z1361} §4.7 signs", _CFR_URL, "read (CFR)"),
+    # ---- gas ----
+    Rule("GAS-01", "gas", "Where a release can make the space O2-deficient, a fixed O2 monitor alarms at 19.5 % or higher, audibly "
+         "and visibly inside and at the entry, and its relay closes the argon supply.",
+         "IFC 2024 §319.3.9 -> §5307 (ventilation or gas detection for asphyxiant gases; §5307 text not read, ICC page 403); "
+         "OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)", _IFC319_URL, "read (§319.3.9); §5307 not read"),
+    Rule("GAS-02", "gas", "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's "
+         "detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation.",
+         "OSHA 29 CFR 1910.134(b); IFC 2024 §5307 (not read); program rule from PR 266 safety.md §5 (LBNL effects table)",
+         "", "secondary"),
+    Rule("GAS-03", "gas", "Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it "
+         ">= 19.5 % through a whole build.",
+         "IFC 2024 §319.3.9 (ventilation); FT-1 day-0 plan (exhaust to the building exhaust)", _IFC319_URL, "read (§319.3.9)"),
+    Rule("GAS-04", "gas", "Cylinders are secured against falling, with a regulator rated for the cylinder and the gas (CGA 580 for argon); "
+         "use the smallest cylinder that does the job.",
+         "IFC 2024 §5303.5.3 (not read); BYU chemical hygiene plan (smallest cylinder, strap or chain; read by PR 266)", "", "secondary"),
+    Rule("GAS-05", "gas", "The chamber can't be pressurized past its rating: a rated relief, a vent that can't be closed, or a pressure "
+         "switch in the supply chain.",
+         "Design rule (FT-1 README: blocked exhaust takes the box from +10 to +22 mbar in 0.23 s; structural FEA, door opens at +22 mbar)",
+         "", "repo"),
+    Rule("GAS-06", "gas", "With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point.",
+         "IFC 2024 §319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2)",
+         _IFC319_URL, "secondary"),
+    Rule("GAS-07", "gas", "The exhaust passes a HEPA filter before it leaves the machine (condensate stays in a filter that can be "
+         "changed under argon).",
+         "IFC 2024 §319.3.7 (ancillary equipment approved for combustible powders); NFPA 484 (not read)", _IFC319_URL, "read (§319.3.7)"),
+    # ---- powder ----
+    Rule("POW-01", "powder", "A dust hazard analysis (DHA) covers the powder, the machine and its filter before first powder.",
+         "NFPA 660 (2025) Ch. 7 (DHA) and Ch. 22 (metals, 22.15 AM), which absorbed NFPA 652 and 484 (paywalled; free read needs an NFPA account)",
+         "", "not read (account)"),
+    Rule("POW-02", "powder", "The powder's combustibility is tested (or test data accepted by the fire code official).",
+         "IFC 2024 §319.3.4 powder evaluation (NFPA 484 or 652 tests)", _IFC319_URL, "read"),
+    Rule("POW-03", "powder", "Powder is loaded and unloaded in a glovebox, glove bag or enclosed transfer; never poured open.",
+         "NFPA 660 Ch. 22 (not read); FT-1 plan (glovebox); PR 266 safety.md §7", "", "secondary"),
+    Rule("POW-04", "powder", "Every conductive part in the powder path is bonded and grounded.",
+         "NFPA 77 and NFPA 660 Ch. 22 (paywalled; values as usually quoted, PR 266 safety.md §7.3)", "", "not read (paywalled)"),
+    Rule("POW-05", "powder", "Cleanup uses a vacuum listed for combustible metal dust (Class II Div 1 Group E) or a wet separator; never "
+         "a shop vacuum.",
+         "IFC 2024 §319.3.7 (vacuuming equipment designed and approved); NFPA 660 Ch. 22 (not read)", _IFC319_URL, "read (§319.3.7)"),
+    Rule("POW-06", "powder", "A Class D extinguisher is within 75 ft of travel; no water on a metal fire.",
+         "NFPA 10 Class D travel distance (paywalled; BYU Fire Marshal: 'an extinguisher within 75 feet', read by PR 266)", "", "secondary"),
+    Rule("POW-07", "powder", "Inventory: at 5 lb (2.27 kg) or more, notify the local emergency response agency and keep a written "
+         "emergency plan; stay within the IFC Chapter 50 maximum allowable quantities.",
+         "NFPA 660 22.10.1.1 (as quoted in FT-1 day0/README.md); IFC 2024 §319.3.8", _IFC319_URL, "secondary"),
+    Rule("POW-08", "powder", "The filter and condensate are changed under argon and bagged out, or passivated by a written controlled "
+         "procedure.", "EOS condensate notice and Sintavia practice (via PR 266 safety.md §7.2); NFPA 660 (not read)", "", "secondary"),
+    Rule("POW-09", "powder", "Anyone opening the chamber or handling powder outside the glovebox is in BYU's respiratory protection program.",
+         "OSHA 29 CFR 1910.134", "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134", "read"),
+    Rule("POW-10", "powder", "Powder is stored in closed, labeled, grounded containers, away from water.",
+         "NFPA 660 Ch. 22 (not read); PR 266 safety.md §7.3", "", "secondary"),
+    Rule("POW-11", "powder", "The printer is listed to UL 2011, or approved after a field evaluation by an approved agency.",
+         "IFC 2024 §319.3.2 (an LPBF on argon is 'industrial': §319.2.1 item 4 excludes inert gas)", _IFC319_URL, "read"),
+    Rule("POW-12", "powder", "An operational permit from the fire code official before industrial AM begins.",
+         "IFC 2024 §319.3.1", _IFC319_URL, "read"),
+    Rule("POW-13", "powder", "Industrial AM only in an occupancy associated with manufacturing and within Chapter 50 quantities: the "
+         "Fire Marshal's reading for a university lab (Group B) is needed for any LPBF, bought or assembled.",
+         "IFC 2024 §319.3.12", _IFC319_URL, "read"),
+    # ---- electrical ----
+    Rule("ELE-01", "electrical", "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its "
+         "receptacle (16 A on a 20 A circuit).",
+         "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)", "", "secondary"),
+    Rule("ELE-02", "electrical", "Every circuit the design uses is free: not assigned to another instrument on R4939's sheet E1.0 "
+         "unless Facilities confirms it, or new.",
+         "CB 154 sheet E1.0 (fast-track day0/cb154-facility.md)", "", "repo"),
+    Rule("ELE-03", "electrical", "The control panel is UL 508A listed, or built to UL 508A practice (listed parts, branch protection, "
+         "SCCR marked) and accepted by field evaluation or OSHA's custom-equipment route.",
+         "NEC 409 (industrial control panels; not read); UL 508A (paywalled)", "", "not read (paywalled)"),
+    Rule("ELE-04", "electrical", "All exposed metal is bonded to the equipment grounding conductor.",
+         "NEC 250.4, 250.110 (not read); NFPA 79 Ch. 8 (not read)", "", "not read (paywalled)"),
+    Rule("ELE-05", "electrical", "Energy isolation can be locked out: a lockable disconnect, or a cord and plug under the servicer's "
+         "exclusive control.", "OSHA 29 CFR 1910.147(a)(2)(iii)(A)",
+         "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147", "read"),
+    Rule("ELE-06", "electrical", "Heaters have an independent, latching over-temperature limit.",
+         "PR 266 safety.md §8 design rule (CN708 latching limit and 240 °C cutoff); NFPA 79 (not read)", "", "repo"),
+    Rule("ELE-07", "electrical", "The safety circuit runs on a limited-energy 24 VDC supply with the relay maker's fusing.",
+         "Omron G9SE data sheet (24 VDC supply, fuse); NEC 725 Class 2 (not read)", "", "secondary"),
+    Rule("ELE-08", "electrical", "The assembled machine is 'acceptable' to OSHA: listed, field-evaluated, or custom-made equipment "
+         "with test data the employer keeps.", "OSHA 29 CFR 1910.303(a) and 1910.399 'Acceptable' (c)",
+         "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399", "read"),
+)
+RULE_BY_ID = {r.id: r for r in RULES}
+
+# Approval and paperwork tracks, in weeks (low, expected, high). No BYU office publishes a timeline: all are estimates.
+NEED_WEEKS = {
+    "LSO": ("BYU laser safety program: register the laser, approve the SOP and service rules, walk through before first light",
+            "BYU RMS (laser safety)", (1, 2, 4), "before_order"),
+    "SOP": ("Write the Class 4 service/alignment SOP and the operating SOP (template from BYU's metal-AM lab)",
+            "lab", (0.5, 1, 2), "before_order"),
+    "EHS": ("EHS confirms its aluminum approval covers this machine's powder steps, PPE and storage",
+            "BYU RMS (EHS)", (1, 2, 4), "before_order"),
+    "DHA": ("Dust hazard analysis for the powder, the machine and its filter (NFPA 660 Ch. 7)", "lab + EHS", (1, 3, 6), "before_order"),
+    "POWDER_TEST": ("Powder combustibility data for the fire code official (IFC §319.3.4): published AlSi10Mg data if accepted, "
+                    "else a lab test (Kst, MIE)", "lab / test lab", (0, 2, 8), "before_order"),
+    "PERMIT": ("IFC §319.3.1 operational permit and the §319.3.12 occupancy reading from the fire code official",
+               "BYU Fire Marshal Office", (1, 3, 8), "before_order"),
+    "FIELD_EVAL": ("Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), after assembly and before powder",
+                   "an NRTL's field-evaluation service, booked by BYU", (2, 4, 8), "after_assembly"),
+    "LISTED_INSPECTION": ("Fire Marshal and LSO inspection of a listed machine as installed", "BYU RMS + Fire Marshal", (0.5, 1, 2),
+                          "after_assembly"),
+    "CLASS1_MEASURE": ("Measure accessible emission at every seam and window at full power (power meter), with the LSO",
+                       "lab + LSO", (0.2, 0.5, 1), "after_assembly"),
+    "TEST_DATA": ("OSHA 1910.399 custom-equipment test record: grounding continuity, insulation, interlock proof tests",
+                  "lab", (0.2, 0.5, 1), "after_assembly"),
+    "CIRCUIT_CONFIRM": ("Facilities confirms an assigned CB 154 circuit is free", "BYU Physical Facilities", (0.5, 1, 2), "before_order"),
+    "CIRCUIT_NEW": ("New branch circuit in CB 154 (revision to work order R4939)", "BYU Physical Facilities", (2, 4, 8), "before_order"),
+    "EXHAUST": ("Connect the machine's exhaust to the building exhaust (duct and a flow check)", "BYU Physical Facilities", (1, 3, 6),
+                "before_order"),
+    "ERP": ("Notify the local emergency response agency and write the emergency plan (5 lb or more of powder)", "lab + EHS",
+            (0.5, 1, 2), "before_order"),
+    "RESPIRATOR": ("Respirator medical clearance and fit test in BYU's respiratory protection program", "BYU RMS", (1, 2, 4),
+                   "before_order"),
+}
+
+
+def _need(key: str, rule: str) -> dict:
+    what, who, weeks, when = NEED_WEEKS[key]
+    return {"key": key, "rule": rule, "what": what, "who": who, "weeks": list(weeks), "when": when, "estimate": True}
+
+
+def _get(d: dict, path: str, default=None):
+    cur = d
+    for part in path.split("."):
+        if not isinstance(cur, dict) or part not in cur:
+            return default
+        cur = cur[part]
+    return cur
+
+
+_MISSING = object()
+
+
+class _Area:
+    def __init__(self, name: str):
+        self.name = name
+        self.failed: list[dict] = []
+        self.needs: list[dict] = []
+        self.notes: list[str] = []
+
+    def fail(self, rule_id: str, why: str):
+        r = RULE_BY_ID[rule_id]
+        self.failed.append({"rule": rule_id, "text": r.text, "why": why, "source": r.source})
+
+    def need(self, key: str, rule_id: str):
+        self.needs.append(_need(key, rule_id))
+
+    def result(self) -> dict:
+        return {"pass": not self.failed, "failed": self.failed, "needs": self.needs, "notes": self.notes}
+
+
+def _req(area: _Area, d: dict, path: str, rule_id: str):
+    """Value at path, or record 'not specified' against rule_id and return _MISSING."""
+    v = _get(d, path, _MISSING)
+    if v is _MISSING or v is None:
+        area.fail(rule_id, f"not specified: {path}")
+        return _MISSING
+    return v
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Area checks
+# ---------------------------------------------------------------------------------------------------------------
+OPAQUE_ENCLOSURES = {"metal_box", "metal_cabinet", "commercial_class1", "laser_panel_kit", "metal_glovebox", "vacuum_chamber"}
+POLYMER_WALLS = {"polycarbonate", "acrylic", "pmma", "pvc", "petg", "polymer"}
+SAFE_DEVICES = {"tongue_direct_opening", "coded", "guard_lock", "hinge_safety"}
+SAFE_LOGIC = {"safety_relay", "safety_controller", "safety_plc"}
+
+
+def _check_laser(d: dict, nums: dict) -> _Area:
+    a = _Area("laser")
+    p = _get(d, "laser.power_w")
+    if p is None:
+        a.fail("LAS-02", "not specified: laser.power_w")
+        return a
+    # LAS-01 enclosure
+    etype = _req(a, d, "enclosure.type", "LAS-01")
+    wall = _get(d, "enclosure.wall_material", "")
+    if etype is not _MISSING:
+        if etype not in OPAQUE_ENCLOSURES:
+            a.fail("LAS-01", f"enclosure type '{etype}' is not an opaque laser enclosure")
+        elif str(wall).lower() in POLYMER_WALLS and etype not in ("laser_panel_kit", "commercial_class1"):
+            a.fail("LAS-01", f"walls of {wall}: a polymer wall is a window, not an enclosure (rate it as a window instead)")
+    # LAS-02 Class 1 claim
+    claim = _req(a, d, "enclosure.class1_claim", "LAS-02")
+    if claim is not _MISSING:
+        if claim == "none":
+            a.fail("LAS-02", "no Class 1 claim: an open Class 4 machine would need CB 154 run as a laser controlled area")
+        elif claim == "maker_certified":
+            rated = _get(d, "enclosure.rated_power_w")
+            if rated is None or rated < p:
+                a.fail("LAS-02", f"maker's Class 1 rating ({rated} W) does not cover {p:.0f} W")
+            else:
+                a.need("LISTED_INSPECTION", "LAS-02")
+        elif claim == "design":
+            a.need("CLASS1_MEASURE", "LAS-02")
+    # LAS-03 windows
+    windows = _get(d, "enclosure.windows", [])
+    if windows is None:
+        windows = []
+    for w in windows:
+        if not w.get("eye_accessible", True):
+            continue
+        od = w.get("od_1070")
+        sees = w.get("sees", "direct")
+        name = w.get("name", "window")
+        if od is None:
+            a.fail("LAS-03", f"{name}: OD at 1070 nm not specified")
+            continue
+        if sees in ("direct", "specular"):
+            need = nums["od_window_class1_full_beam"]
+            if od < need:
+                a.fail("LAS-03", f"{name} can see the {sees} beam: OD {od} < {need:.1f}")
+            if w.get("rated_for", "diffuse") != "direct":
+                a.fail("LAS-03", f"{name} can see the {sees} beam but is rated only for diffuse light (it would burn through)")
+        elif sees == "diffuse":
+            need = od_diffuse(p, max(0.05, float(w.get("distance_m", 0.1))))
+            if od < need:
+                a.fail("LAS-03", f"{name}: OD {od} < {need:.1f} for diffuse light at {w.get('distance_m', 0.1)} m")
+    # LAS-04 beam path and fiber
+    if _req(a, d, "enclosure.beam_path_enclosed", "LAS-04") is False:
+        a.fail("LAS-04", "beam path open between the fiber and the plate")
+    term = _req(a, d, "laser.fiber_termination", "LAS-04")
+    if term == "bare_connector":
+        a.fail("LAS-04", f"bare fiber connector: NHZ {nums['nhz_bare_fiber_m']:.0f} m if it is unplugged while enabled")
+    # LAS-05 panels
+    panels = _req(a, d, "enclosure.access_panels", "LAS-05")
+    devices = _get(d, "interlocks.devices", []) or []
+    guarded = {dev.get("on") for dev in devices if dev.get("kind") in SAFE_DEVICES}
+    if panels is not _MISSING:
+        for pn in panels:
+            if pn.get("tool_free", True) and not pn.get("interlocked", False):
+                a.fail("LAS-05", f"{pn.get('name', 'panel')} opens without tools and is not interlocked")
+            if pn.get("interlocked") and pn.get("name") not in guarded:
+                a.fail("LAS-06", f"{pn.get('name')} is marked interlocked but no safety-rated device is on it")
+    # LAS-06 devices
+    for dev in devices:
+        if dev.get("kind") not in SAFE_DEVICES:
+            a.fail("LAS-06", f"{dev.get('part', '?')} ({dev.get('kind')}) is not a safety-rated interlock device")
+    # LAS-07 logic and PL
+    kind = _req(a, d, "interlocks.logic.kind", "LAS-07")
+    if kind is not _MISSING:
+        if kind not in SAFE_LOGIC:
+            a.fail("LAS-07", f"interlock logic '{kind}' is not a safety relay or safety controller")
+        lpl = _get(d, "interlocks.logic.pl")
+        if lpl is None or PL_ORDER.index(lpl) < PL_ORDER.index(PL_REQUIRED_GUARD):
+            a.fail("LAS-07", f"logic PL {lpl} < PLr {PL_REQUIRED_GUARD}")
+    if _req(a, d, "interlocks.outputs_to_laser_hardware_interlock", "LAS-07") is False:
+        a.fail("LAS-07", "the safety outputs do not open the laser's hardware interlock")
+    if (_get(d, "laser.interlock_channels") or 0) < 2:
+        a.notes.append("laser has a single interlock loop: the second channel must remove power or close a shutter")
+    apl = _get(d, "interlocks.achieved_pl")
+    if apl is None:
+        a.fail("LAS-07", "achieved PL for the guard function not estimated")
+    elif PL_ORDER.index(apl) < PL_ORDER.index(PL_REQUIRED_GUARD):
+        a.fail("LAS-07", f"achieved PL {apl} < PLr {PL_REQUIRED_GUARD}")
+    # LAS-08..12
+    if _req(a, d, "interlocks.logic.manual_reset", "LAS-08") is False:
+        a.fail("LAS-08", "automatic reset")
+    for path, rid in (("interlocks.key_switch", "LAS-09"), ("interlocks.emission_indicator", "LAS-10"),
+                      ("laser.hardware_interlock", "LAS-11"), ("interlocks.estop", "LAS-12")):
+        if _req(a, d, path, rid) is False:
+            a.fail(rid, f"{path} is false")
+    # LAS-13 stationary beam
+    cone = _req(a, d, "enclosure.scan_cone_surfaces", "LAS-13")
+    if cone is not _MISSING and cone not in ("thick_metal", "watched"):
+        a.fail("LAS-13", f"surfaces reachable through the window are '{cone}': add a thick beam-catch plate or a stray-beam "
+                         "sensor in the chain")
+    # LAS-14 service
+    od = _get(d, "service.eyewear_od_1070")
+    align_w = _get(d, "service.alignment_power_w")
+    if od is None or align_w is None:
+        a.fail("LAS-14", "eyewear OD at 1070 nm or the alignment power not specified")
+    else:
+        need = od_needed(align_w)
+        if od < need:
+            a.fail("LAS-14", f"eyewear OD {od} < {need:.1f} needed at {align_w} W")
+    if _req(a, d, "service.controlled_area_plan", "LAS-14") is False:
+        a.fail("LAS-14", "no temporary controlled area for service")
+    sop = _req(a, d, "service.sop", "LAS-14")
+    if sop == "none":
+        a.fail("LAS-14", "no SOP")
+    elif sop == "planned":
+        a.need("SOP", "LAS-14")
+    reg = _req(a, d, "service.lso_registration", "LAS-15")
+    if reg == "none":
+        a.fail("LAS-15", "not registered and not planned")
+    elif reg == "planned":
+        a.need("LSO", "LAS-15")
+    if _req(a, d, "service.signs_labels", "LAS-16") is False:
+        a.fail("LAS-16", "no signs or labels")
+    if not _get(d, "interlocks.daily_proof_test", False):
+        a.notes.append("no daily proof test: a stuck contact in a series chain only shows when each device is operated alone")
+    return a
+
+
+def _check_gas(d: dict, nums: dict) -> _Area:
+    a = _Area("gas")
+    gas = _get(d, "gas.inert_gas", "argon")
+    if gas == "none":
+        a.notes.append("no inert gas")
+        return a
+    v_machine = _req(a, d, "room.machine_space_m3", "GAS-02")
+    v_supply = _get(d, "room.supply_space_m3") or v_machine
+    ach = _get(d, "room.fresh_air_ach")
+    ach_eff = 0.0 if ach is None else float(ach)
+    if ach is None:
+        a.notes.append("room fresh-air rate not confirmed: taken as 0 air changes per hour")
+    if v_machine is _MISSING:
+        return a
+    each = _req(a, d, "gas.supply.gas_m3_each", "GAS-02")
+    n = _get(d, "gas.supply.connected", 1) or 1
+    space = _get(d, "gas.supply.space", "machine")
+    v_rel_space = v_machine if space == "machine" else v_supply
+    mon = _get(d, "room.o2_monitor", {}) or {}
+    shutoff_ok = bool(mon.get("fixed") and (mon.get("alarm_pct") or 0) >= O2_DEFICIENT and (mon.get("sensors") or 0) >= 1
+                      and mon.get("relay_to_supply") and _get(d, "gas.supply_shutoff_on_alarm"))
+    mon_ok = bool(shutoff_ok and mon.get("entry_alarm"))
+    min_o2 = None
+    if each is not _MISSING:
+        total = float(each) * n
+        min_o2 = o2_after_release(total, v_rel_space)
+        nums["o2_after_full_release_pct"] = round(min_o2, 2)
+        nums["release_m3"] = total
+        nums["release_space_m3"] = round(v_rel_space, 1)
+        if min_o2 < O2_DEFICIENT and not mon_ok:
+            a.fail("GAS-01", f"a full release ({total:.1f} m3) takes the space to {min_o2:.1f} % O2 and the fixed monitor is "
+                             "missing or incomplete (alarm >= 19.5 %, entry alarm, relay closing the supply)")
+        if min_o2 < O2_DANGER:
+            a.fail("GAS-02", f"a full release ({total:.1f} m3 into {v_rel_space:.0f} m3) takes the space to {min_o2:.1f} % O2: "
+                             "fewer or smaller cylinders, or the cylinders in a larger or ventilated space")
+    if not mon_ok and (min_o2 is None or min_o2 >= O2_DEFICIENT):
+        a.notes.append("no complete fixed O2 monitor; not required by GAS-01 for this release, but the process flow needs GAS-03")
+    # supply leak at max flow
+    leak = _get(d, "gas.supply.max_release_lpm")
+    if leak:
+        o2_leak = o2_steady(leak, v_machine, ach_eff)
+        nums["o2_steady_at_max_leak_pct"] = round(o2_leak, 2)
+        if o2_leak < O2_DEFICIENT and not shutoff_ok:
+            a.fail("GAS-02", f"a supply leak at {leak} L/min holds the space at {o2_leak:.1f} % and nothing closes the supply")
+    elif not shutoff_ok:
+        a.fail("GAS-02", "no flow limit, and no fixed monitor whose relay closes a normally closed supply valve")
+    # GAS-03 process exhaust
+    flow = _req(a, d, "gas.process_flow_lpm", "GAS-03")
+    hours = _get(d, "gas.build_hours", 4.0) or 4.0
+    to = _req(a, d, "gas.exhaust_to", "GAS-03")
+    if flow is not _MISSING:
+        o2_build = o2_after_hours(flow, hours, v_machine, ach_eff)
+        nums["o2_after_build_if_vented_to_room_pct"] = round(o2_build, 2)
+        nums["argon_per_build_m3"] = round(flow * 60 * hours / 1000, 1)
+        if to == "room" and o2_build < O2_DEFICIENT:
+            a.fail("GAS-03", f"{flow} L/min for {hours} h into the room leaves {o2_build:.1f} % O2 (ventilation {ach_eff} ACH)")
+        if to in ("building_exhaust", "outdoors"):
+            a.need("EXHAUST", "GAS-03")
+    # GAS-04
+    if _req(a, d, "gas.supply.secured", "GAS-04") is False:
+        a.fail("GAS-04", "cylinders not secured")
+    if _req(a, d, "gas.supply.regulator_rated", "GAS-04") is False:
+        a.fail("GAS-04", "regulator not rated for the cylinder and gas")
+    # GAS-05
+    op = _req(a, d, "gas.overpressure", "GAS-05")
+    if op is not _MISSING and op not in ("rated_relief", "open_vent", "pressure_switch"):
+        a.fail("GAS-05", f"overpressure protection '{op}'")
+    # GAS-06
+    if _get(d, "powder.reactive_metal", True):
+        if _req(a, d, "gas.chamber_o2_trace", "GAS-06") is False:
+            a.fail("GAS-06", "no ppm-range chamber O2 measurement")
+        if _req(a, d, "gas.laser_o2_permissive", "GAS-06") == "none":
+            a.fail("GAS-06", "lasing is not conditioned on chamber O2")
+    # GAS-07
+    if _req(a, d, "gas.hepa_on_exhaust", "GAS-07") is False:
+        a.fail("GAS-07", "no HEPA on the exhaust")
+    return a
+
+
+def _check_powder(d: dict, nums: dict) -> _Area:
+    a = _Area("powder")
+    if not _get(d, "powder.reactive_metal", True):
+        a.notes.append("no reactive metal powder")
+    dha = _req(a, d, "powder.dha", "POW-01")
+    if dha == "none":
+        a.fail("POW-01", "no DHA planned")
+    elif dha == "planned":
+        a.need("DHA", "POW-01")
+        a.need("EHS", "POW-01")
+    pt = _req(a, d, "powder.powder_tested", "POW-02")
+    if pt == "none":
+        a.fail("POW-02", "no combustibility data planned")
+    elif pt == "planned":
+        a.need("POWDER_TEST", "POW-02")
+    h = _req(a, d, "powder.handling", "POW-03")
+    if h == "open":
+        a.fail("POW-03", "powder handled open")
+    elif h == "open_with_lev":
+        a.notes.append("open handling under local exhaust: keep fines and condensate in the glovebox")
+    if _req(a, d, "powder.bonded_grounded", "POW-04") is False:
+        a.fail("POW-04", "not bonded and grounded")
+    vac = _req(a, d, "powder.vacuum", "POW-05")
+    if vac is not _MISSING and vac not in ("class_ii_group_e", "wet_separator"):
+        a.fail("POW-05", f"vacuum '{vac}'")
+    cd = _get(d, "powder.class_d", {}) or {}
+    if not cd.get("present"):
+        a.fail("POW-06", "no Class D extinguisher")
+    elif (cd.get("travel_ft") or 0) > 75:
+        a.fail("POW-06", f"Class D {cd.get('travel_ft')} ft away (> 75 ft)")
+    inv = _req(a, d, "powder.inventory_kg", "POW-07")
+    if inv is not _MISSING and inv >= 2.27:
+        a.need("ERP", "POW-07")
+    fc = _req(a, d, "powder.filter_changeout", "POW-08")
+    if fc == "none":
+        a.fail("POW-08", "no filter change-out procedure")
+    if _req(a, d, "powder.respirator_program", "POW-09") is False:
+        a.fail("POW-09", "no respirator program")
+    else:
+        a.need("RESPIRATOR", "POW-09")
+    if _req(a, d, "powder.storage", "POW-10") == "open":
+        a.fail("POW-10", "open storage")
+    lst = _req(a, d, "powder.listing", "POW-11")
+    if lst == "none":
+        a.fail("POW-11", "not listed and no field evaluation planned")
+    elif lst == "field_evaluation":
+        a.need("FIELD_EVAL", "POW-11")
+    elif lst == "UL2011_listed":
+        a.need("LISTED_INSPECTION", "POW-11")
+    pm = _req(a, d, "powder.permit", "POW-12")
+    if pm == "none":
+        a.fail("POW-12", "no operational permit planned")
+    elif pm == "planned":
+        a.need("PERMIT", "POW-12")
+    a.notes.append("POW-13: the Fire Marshal's reading of §319.3.12 for a Group B lab applies to every LPBF, bought or assembled")
+    return a
+
+
+def _check_electrical(d: dict, nums: dict) -> _Area:
+    a = _Area("electrical")
+    circuits = _req(a, d, "electrical.circuits", "ELE-01")
+    if circuits is not _MISSING:
+        for c in circuits:
+            cid = c.get("id", "?")
+            brk = float(c.get("breaker_a") or 0)
+            loads = [float(x) for x in (c.get("loads_a") or [])]
+            total = sum(loads)
+            if brk <= 0 or total > 0.8 * brk + 1e-9:
+                a.fail("ELE-01", f"{cid}: {total:.1f} A continuous on a {brk:.0f} A breaker (limit {0.8 * brk:.1f} A)")
+            rec = c.get("receptacle_a")
+            if rec:
+                for x in loads:
+                    if x > 0.8 * float(rec) + 1e-9:
+                        a.fail("ELE-01", f"{cid}: a {x:.1f} A cord-and-plug load on a {rec} A receptacle (limit {0.8 * rec:.1f} A)")
+            if c.get("assigned_to") and not c.get("confirmed_free"):
+                a.fail("ELE-02", f"{cid} is assigned to {c['assigned_to']} on E1.0; Facilities hasn't confirmed it is free")
+            elif c.get("assigned_to") and c.get("confirmed_free") == "pending":
+                a.need("CIRCUIT_CONFIRM", "ELE-02")
+            if c.get("new"):
+                a.need("CIRCUIT_NEW", "ELE-02")
+    cp = _req(a, d, "electrical.control_panel", "ELE-03")
+    if cp == "ad_hoc":
+        a.fail("ELE-03", "control panel not built to UL 508A practice")
+    if _req(a, d, "electrical.equipment_grounded", "ELE-04") is False:
+        a.fail("ELE-04", "exposed metal not bonded to ground")
+    iso = _req(a, d, "electrical.isolation", "ELE-05")
+    if iso == "none":
+        a.fail("ELE-05", "no lockable isolation")
+    if _req(a, d, "electrical.heater_independent_limit", "ELE-06") is False:
+        a.fail("ELE-06", "no independent heater limit")
+    if _req(a, d, "electrical.safety_supply", "ELE-07") not in ("class2_24v", _MISSING):
+        a.notes.append("safety circuit supply is not a Class 2 24 V supply: check the relay maker's requirements")
+    acc = _req(a, d, "electrical.acceptance", "ELE-08")
+    if acc == "none":
+        a.fail("ELE-08", "no route to OSHA acceptance")
+    elif acc == "custom_test_data":
+        a.need("TEST_DATA", "ELE-08")
+    elif acc == "field_evaluation":
+        a.need("FIELD_EVAL", "ELE-08")
+    return a
+
+
+_CHECKS = {"laser": _check_laser, "gas": _check_gas, "powder": _check_powder, "electrical": _check_electrical}
+
+
+def _approval_weeks(needs: list[dict]) -> dict:
+    """Parallel tracks: the longest need before ordering, and the sum of the after-assembly steps (they are sequential)."""
+    out = {}
+    for when in ("before_order", "after_assembly"):
+        ws = [n["weeks"] for n in needs if n["when"] == when]
+        if not ws:
+            out[when] = [0, 0, 0]
+        elif when == "before_order":
+            out[when] = [max(w[i] for w in ws) for i in range(3)]
+        else:
+            out[when] = [round(sum(w[i] for w in ws), 1) for i in range(3)]
+    return out
+
+
+def check(design: dict, areas=AREAS) -> dict:
+    """Run the gate. See the module docstring for the design schema and the result shape."""
+    d = design or {}
+    lp = _get(d, "laser", {}) or {}
+    nums = laser_numbers(
+        power_w=float(lp.get("power_w") or 300.0), wavelength_nm=float(lp.get("wavelength_nm") or 1070.0),
+        m2=float(lp.get("m2") or 1.1), beam_diameter_mm=float(lp.get("beam_diameter_mm") or 5.0),
+        focal_length_mm=float(lp.get("focal_length_mm") or 254.0),
+        alignment_power_w=_get(d, "service.alignment_power_w"))
+    res_areas, failed, needs, seen = {}, [], [], set()
+    for area in areas:
+        r = _CHECKS[area](d, nums).result()
+        res_areas[area] = r
+        failed += [f["rule"] for f in r["failed"]]
+        for n in r["needs"]:
+            if n["key"] not in seen:
+                seen.add(n["key"])
+                needs.append(n)
+    order = {r.id: i for i, r in enumerate(RULES)}
+    failed_ids = sorted(set(failed), key=lambda x: order.get(x, 999))
+    return {
+        "gate_version": GATE_VERSION,
+        "design": d.get("name", "(unnamed)"),
+        "pass": all(r["pass"] for r in res_areas.values()),
+        "areas": res_areas,
+        "failed_rules": failed_ids,
+        "needs": needs,
+        "approval_weeks": _approval_weeks(needs),
+        "numbers": {k: (round(v, 4) if isinstance(v, float) else v) for k, v in nums.items()},
+    }
+
+
+def passes(design: dict, areas=AREAS) -> bool:
+    return check(design, areas)["pass"]
+
+
+def failed_rules(design: dict, areas=AREAS) -> list[str]:
+    return check(design, areas)["failed_rules"]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Reference designs
+# ---------------------------------------------------------------------------------------------------------------
+def ft1_as_drawn() -> dict:
+    """FT-1 as drawn on claude/desktop-lpbf-fast-track (README §3.7, control/README §2, day0/), with the 300 W YLR-300-AC.
+
+    Where the drawings are silent, the value is the one the gate can't credit ("unknown", None), so the gate shows
+    the gaps. ``baseline()`` is this design with the fixes."""
+    return {
+        "name": "FT-1 as drawn (Saginaw SCE-16EL1208SSLP box, YLR-300-AC)",
+        "laser": {"power_w": 300.0, "wavelength_nm": 1070.0, "m2": 1.1, "beam_diameter_mm": 5.0, "focal_length_mm": 254.0,
+                  "hardware_interlock": True, "interlock_channels": 2, "fiber_termination": "affixed_collimator",
+                  "min_stable_power_w": 30.0},
+        "enclosure": {
+            "type": "metal_box", "wall_material": "stainless", "wall_thickness_mm": 1.9, "class1_claim": "design",
+            "rated_power_w": None, "beam_path_enclosed": True,
+            # The Ø100 window lets the beam reach the box floor beside the 136 x 91 mm well block (1.9 mm 304), which
+            # nothing watches: the bimetal switches are on the beam tube and window ring only (control/README §2).
+            "scan_cone_surfaces": "thin_unwatched",
+            "access_panels": [{"name": "lid", "tool_free": True, "interlocked": True},
+                              {"name": "beam tube", "tool_free": True, "interlocked": True},
+                              {"name": "box side panels", "tool_free": False, "interlocked": False}],
+            # The camera looks through its own window in the lid; its OD isn't specified (README §3.7, day0 §1.1).
+            "windows": [{"name": "camera port", "od_1070": None, "eye_accessible": True, "sees": "specular",
+                         "distance_m": 0.2, "rated_for": "diffuse"}],
+        },
+        "interlocks": {
+            "devices": [{"part": "Omron D4NS-2CF", "kind": "tongue_direct_opening", "channels": 2, "on": "lid"},
+                        {"part": "Omron D4NS-2CF", "kind": "tongue_direct_opening", "channels": 2, "on": "beam tube"}],
+            "logic": {"part": "Omron G9SE-201", "kind": "safety_relay", "pl": "e", "manual_reset": True, "response_ms": 15},
+            "outputs_to_laser_hardware_interlock": True, "achieved_pl": None,
+            "key_switch": True, "emission_indicator": True, "estop": True, "daily_proof_test": True,
+        },
+        "service": {"eyewear_od_1070": None, "alignment_power_w": 30.0, "controlled_area_plan": True, "sop": "planned",
+                    "lso_registration": "planned", "signs_labels": False},
+        "gas": {
+            "inert_gas": "argon", "process_flow_lpm": 86.0, "build_hours": 4.1, "chamber_volume_l": 24.0,
+            "supply": {"kind": "cylinder", "gas_m3_each": 9.5, "connected": 2, "secured": True, "regulator_rated": True,
+                       "max_release_lpm": None, "space": "machine"},
+            "supply_shutoff_on_alarm": True, "exhaust_to": "building_exhaust", "hepa_on_exhaust": True,
+            "overpressure": "rated_relief", "chamber_o2_trace": True, "laser_o2_permissive": "software",
+        },
+        "room": {"name": "CB 154 (whole room, 9 ft ceiling assumed)", "machine_space_m3": round(CB154_ROOM_M3, 1),
+                 "supply_space_m3": round(CB154_ROOM_M3, 1), "fresh_air_ach": None,
+                 "o2_monitor": {"fixed": True, "alarm_pct": 19.5, "sensors": 1, "entry_alarm": False,
+                                "relay_to_supply": True, "part": "Macurco OX-6"}},
+        "powder": {"material": "AlSi10Mg", "reactive_metal": True, "inventory_kg": 2.0, "handling": "glovebox",
+                   "bonded_grounded": True, "vacuum": "class_ii_group_e", "class_d": {"present": True, "travel_ft": 30},
+                   "filter_changeout": "inert_bag_out", "dha": "planned", "powder_tested": "none",
+                   "respirator_program": True, "storage": "closed_grounded", "listing": "none", "permit": "none"},
+        "electrical": {
+            "circuits": [
+                {"id": "1PA-12", "volts": 120, "breaker_a": 20, "receptacle_a": 20, "loads_a": [8.8],
+                 "assigned_to": "Mastrex MX120 (planned)", "confirmed_free": False},
+                {"id": "circuit B (unassigned)", "volts": 120, "breaker_a": 20, "receptacle_a": 20, "loads_a": [15.2],
+                 "assigned_to": None, "new": True},
+            ],
+            "control_panel": "UL508A_practice", "equipment_grounded": True, "isolation": "cord_and_plug",
+            "heater_independent_limit": True, "safety_supply": "class2_24v", "acceptance": "none",
+        },
+    }
+
+
+# The fixes the gate asks of FT-1 as drawn; each is a row in options.csv (option ids in brackets)
+BASELINE_FIXES = {
+    "LAS-13": "6 mm 6061 beam-catch plate over the box floor in the window's scan cone, plus a 67L075 bimetal switch on it [SAF-BEAMCATCH]",
+    "LAS-03": "camera port window with OD >= 6 at 1070 nm behind a baffle so it sees no specular beam, or a camera housing "
+              "that covers the port with tools [SAF-WIN-CAM]",
+    "LAS-07": "estimate the achieved PL for the lid function (one D4NS with fault exclusion + G9SE-201 -> PL d) and record it",
+    "LAS-14": "eyewear with OD >= 5 at 1070 nm (the LG1's OD checked, or OD 7+ eyewear) [SAF-EYEWEAR]",
+    "LAS-16": "Class 4 signs and labels [SAF-SIGNS]",
+    "GAS-01": "horn/strobe at the entry on the OX-6's relay [SAF-O2-STROBE]",
+    "GAS-02": "one size-300 cylinder connected at a time, or a flow-limiting orifice [SAF-AR-ORIFICE]",
+    "POW-02": "send published AlSi10Mg combustibility data to the Fire Marshal (test only if asked)",
+    "POW-11": "plan a field evaluation of the assembled machine [SAF-FIELD-EVAL]",
+    "POW-12": "apply for the IFC §319.3.1 operational permit",
+    "ELE-02": "Facilities confirms 1PA-12 is free (the MX120 wasn't bought) and runs a new 20 A circuit for circuit B, or "
+              "frees a second assigned circuit",
+    "ELE-08": "keep a custom-equipment test record (OSHA 1910.399) or use the field evaluation",
+}
+
+
+def baseline() -> dict:
+    """FT-1 at 300 W with BASELINE_FIXES applied: the reference design that passes. Area runs merge onto this."""
+    d = ft1_as_drawn()
+    d["name"] = "FT-1 baseline (300 W, Saginaw box, with the gate's fixes)"
+    d["enclosure"]["scan_cone_surfaces"] = "thick_metal"
+    d["enclosure"]["windows"] = [{"name": "camera port", "od_1070": 6.0, "eye_accessible": True, "sees": "diffuse",
+                                  "distance_m": 0.2, "rated_for": "diffuse"}]
+    d["interlocks"]["achieved_pl"] = "d"
+    d["service"]["eyewear_od_1070"] = 7.0
+    d["service"]["signs_labels"] = True
+    d["room"]["o2_monitor"]["entry_alarm"] = True
+    d["gas"]["supply"]["connected"] = 1
+    d["powder"]["powder_tested"] = "planned"
+    d["powder"]["listing"] = "field_evaluation"
+    d["powder"]["permit"] = "planned"
+    d["electrical"]["circuits"] = [
+        {"id": "1PA-12", "volts": 120, "breaker_a": 20, "receptacle_a": 20, "loads_a": [8.8],
+         "assigned_to": "Mastrex MX120 (planned)", "confirmed_free": "pending"},
+        {"id": "new 120 V 20 A circuit (circuit B)", "volts": 120, "breaker_a": 20, "receptacle_a": 20, "loads_a": [15.2],
+         "assigned_to": None, "new": True},
+    ]
+    d["electrical"]["acceptance"] = "custom_test_data"
+    return d
+
+
+def _deep_merge(base: dict, changes: dict) -> dict:
+    out = copy.deepcopy(base)
+    for k, v in (changes or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge(out[k], v)
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def with_changes(changes: dict, base: dict | None = None) -> dict:
+    """baseline() (or `base`) with `changes` deep-merged in. Lists replace lists; dicts merge key by key."""
+    return _deep_merge(base if base is not None else baseline(), changes)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Tables and CLI
+# ---------------------------------------------------------------------------------------------------------------
+def rules_markdown() -> str:
+    lines = ["| Rule | Area | Requirement | Source | How it was read |", "|---|---|---|---|---|"]
+    for r in RULES:
+        src = f"[{r.source}]({r.url})" if r.url else r.source
+        lines.append(f"| {r.id} | {r.area} | {r.text} | {src} | {r.read} |")
+    return "\n".join(lines)
+
+
+def summary(result: dict) -> str:
+    lines = [f"{result['design']}: {'PASS' if result['pass'] else 'FAIL'} (gate {result['gate_version']})"]
+    for area, r in result["areas"].items():
+        lines.append(f"  {area:<10s} {'pass' if r['pass'] else 'FAIL'}")
+        for f in r["failed"]:
+            lines.append(f"     {f['rule']}: {f['why']}")
+    aw = result["approval_weeks"]
+    lines.append(f"  approvals before ordering {aw['before_order']} weeks (parallel, longest); after assembly "
+                 f"{aw['after_assembly']} weeks (in series); all estimates")
+    return "\n".join(lines)
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) > 1 and argv[1] == "--rules":
+        print(rules_markdown())
+        return 0
+    if len(argv) > 1 and argv[1] not in ("--baseline", "--as-drawn"):
+        with open(argv[1]) as fh:
+            design = json.load(fh)
+        if design.get("_merge_onto_baseline"):
+            design = with_changes(design)
+        print(json.dumps(check(design), indent=1))
+        return 0
+    which = argv[1] if len(argv) > 1 else None
+    if which in (None, "--as-drawn"):
+        print(summary(check(ft1_as_drawn())))
+    if which in (None, "--baseline"):
+        print(summary(check(baseline())))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

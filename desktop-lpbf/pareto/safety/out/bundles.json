@@ -1,0 +1,24 @@
+{
+ "as_drawn": [
+  6810.86,
+  7651.26,
+  9394.44
+ ],
+ "as_drawn_lead_days_max": [
+  5,
+  12,
+  17
+ ],
+ "as_drawn_byu_hours": 29.0,
+ "baseline_with_fixes": [
+  9859.05,
+  13581.63,
+  21271.48
+ ],
+ "baseline_with_fixes_lead_days_max": [
+  14,
+  28,
+  56
+ ],
+ "baseline_with_fixes_byu_hours": 44.5
+}
