@@ -1,0 +1,90 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16317432",
+  "SLURM_ARRAY_JOB_ID": "16316889",
+  "SLURM_ARRAY_TASK_ID": "13",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "8",
+  "SLURM_MEM_PER_NODE": "24576",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-pkgfn-rec"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-12T10:28:30Z",
+ "utc_end": "2026-12-12T10:34:52Z",
+ "commit": "2af6e878fbde82bd958b7f05b248793a4f52fe4e",
+ "code_snapshot": "code/2af6e878fbde",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.pkgfn_rec --root out/step3_hd8 --seed 13 --workers 8"
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/step3_hd8/init/seed13.json",
+   "bytes": 5807,
+   "sha256": "f05725dabc88ca57805a4a6f9271a9a9251e0702f6d04543f7543454a926f9a1"
+  },
+  {
+   "path": "out/step3_hd8/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  },
+  {
+   "path": "out/step3_hd8/pkgfn/q1/pending_map_seed13.json",
+   "bytes": 68253,
+   "sha256": "553db85e17ff478de09bf7e88a04aeb691dd04462612a9f4fa70b7ea2712edc7"
+  },
+  {
+   "path": "out/step3_hd8/pkgfn/q1/pending_point_seed13.json",
+   "bytes": 70210,
+   "sha256": "5a9d2631f5e5f09c4ae861d368b548b57717441cf560fd1f92e64a3c487452d6"
+  },
+  {
+   "path": "out/step3_hd8/pkgfn/q1/pending_seed13.json",
+   "bytes": 79773,
+   "sha256": "6c2f1ee2f4b1540a663b4611cb508c495f673c5613c1a142b2d25c2a22c780a8"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/step3_hd8/pkgfn_rec/q1/pending_map_seed13.json",
+   "bytes": 5661,
+   "sha256": "59282502fa3272bbdeffaf31bf568a187cda8b55de899bf8aecf365ac7cb631f"
+  },
+  {
+   "path": "out/step3_hd8/pkgfn_rec/q1/pending_point_seed13.json",
+   "bytes": 4248,
+   "sha256": "360c7a2c07dfbb0702a47a54d2ab6c392253842b8f8fcee3bf99f3a92830444b"
+  },
+  {
+   "path": "out/step3_hd8/pkgfn_rec/q1/pending_seed13.json",
+   "bytes": 4485,
+   "sha256": "9017f99149338ebe3b25fb6ffc5925e4bb474fbf801179c8faea46c7397f53ab"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/step3_hd8/pkgfn_rec/logs/pkgfn_rec_seed13_b.log",
+   "bytes": 1109,
+   "sha256": "74fef4cb0ddede6ed542a80815c51dceff422a697b257d24f78b9c4479e92707"
+  }
+ ]
+}

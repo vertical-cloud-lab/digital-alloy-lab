@@ -24,37 +24,37 @@ Paired, MC pending points minus fantasy models (log10 regret; negative: pending 
 
 | q | at cost 1260 | at cost 1750 | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |
 |---|---|---|---|---|---|
-| 2 | +0.10 [-0.10, +0.30] | +0.44 [+0.21, +0.68] | +0.08 [-0.19, +0.38] | 24 of 48 (0) | 0.87 |
-| 4 | +0.04 [-0.11, +0.19] | +0.34 [+0.06, +0.61] | +0.80 [+0.49, +1.11] | 11 of 48 (0) | 0.76 |
-| 8 | +0.02 [-0.10, +0.14] | +0.30 [+0.10, +0.51] | +0.58 [+0.33, +0.82] | 12 of 48 (0) | 0.88 |
+| 2 | +0.10 [-0.11, +0.30] | +0.44 [+0.22, +0.67] | +0.08 [-0.20, +0.38] | 24 of 48 (0) | 0.87 |
+| 4 | +0.04 [-0.11, +0.19] | +0.34 [+0.07, +0.60] | +0.80 [+0.50, +1.09] | 11 of 48 (0) | 0.76 |
+| 8 | +0.02 [-0.09, +0.14] | +0.30 [+0.10, +0.52] | +0.58 [+0.34, +0.82] | 12 of 48 (0) | 0.88 |
 
 The first runs (max over q smoothed in output units), 48 seeds: MC pending points minus fantasy models:
 
 | q | at cost 1260 | at cost 1750 | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |
 |---|---|---|---|---|---|
-| 2 | +0.04 [-0.18, +0.27] | +0.40 [+0.17, +0.62] | +0.17 [-0.10, +0.44] | 17 of 48 (0) | 0.86 |
-| 4 | -0.09 [-0.22, +0.04] | +0.24 [+0.03, +0.43] | +0.57 [+0.21, +0.89] | 18 of 48 (0) | 0.74 |
-| 8 | +0.06 [-0.08, +0.22] | +0.14 [-0.05, +0.32] | +0.40 [+0.12, +0.68] | 16 of 48 (0) | 0.83 |
+| 2 | +0.04 [-0.19, +0.27] | +0.40 [+0.18, +0.63] | +0.17 [-0.10, +0.44] | 17 of 48 (0) | 0.86 |
+| 4 | -0.09 [-0.22, +0.04] | +0.24 [+0.03, +0.43] | +0.57 [+0.21, +0.91] | 18 of 48 (0) | 0.74 |
+| 8 | +0.06 [-0.08, +0.22] | +0.14 [-0.06, +0.32] | +0.40 [+0.10, +0.68] | 16 of 48 (0) | 0.83 |
 
-**pKGFN**, 25 seeds (seeds 0-47, every run finished):
+**pKGFN**, 48 seeds (seeds 0-47, every run finished):
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | sequential | 3.75e-04 [2.84e-04, 4.63e-04] | 5.14e-04 | 0.0004 | 2319 | 2.4 | 12.3 | 157.8 | 0 |
-| 2 | MC pending points | 2.22e-04 [1.33e-04, 3.38e-04] | 5.14e-04 | 0.0003 | 1792 | 5.3 | 18.0 | 76.8 | 0 |
-| 2 | fantasy models | 3.17e-04 [2.20e-04, 4.29e-04] | 5.14e-04 | 0.0004 | 2306 | 12.0 | 17.7 | 77.4 | 0 |
-| 4 | MC pending points | 2.80e-04 [1.81e-04, 3.98e-04] | 5.14e-04 | 0.0004 | 1338 | 10.5 | 25.1 | 37.6 | 0 |
-| 4 | fantasy models | 3.45e-04 [2.55e-04, 4.45e-04] | 5.14e-04 | 0.0004 | 2144 | 33.4 | 24.8 | 36.8 | 0 |
-| 8 | MC pending points | 4.10e-04 [3.14e-04, 5.03e-04] | 5.16e-04 | 0.0005 | 930 | 19.6 | 31.7 | 18.1 | 0 |
-| 8 | fantasy models | 4.36e-04 [3.62e-04, 5.04e-04] | 5.16e-04 | 0.0005 | 1869 | 73.9 | 32.8 | 17.5 | 0 |
+| 1 | sequential | 3.57e-04 [2.96e-04, 4.17e-04] | 5.14e-04 | 0.0004 | 2318 | 2.4 | 12.2 | 158.8 | 0 |
+| 2 | MC pending points | 2.58e-04 [1.92e-04, 3.37e-04] | 5.14e-04 | 0.0004 | 1845 | 5.3 | 18.5 | 77.5 | 0 |
+| 2 | fantasy models | 3.00e-04 [2.25e-04, 3.87e-04] | 5.14e-04 | 0.0004 | 2362 | 12.4 | 18.2 | 77.3 | 0 |
+| 4 | MC pending points | 2.59e-04 [1.91e-04, 3.39e-04] | 5.14e-04 | 0.0004 | 1369 | 10.4 | 25.7 | 37.9 | 0 |
+| 4 | fantasy models | 3.41e-04 [2.80e-04, 4.04e-04] | 5.14e-04 | 0.0004 | 2166 | 33.3 | 24.9 | 37.1 | 0 |
+| 8 | MC pending points | 4.14e-04 [3.41e-04, 4.85e-04] | 5.15e-04 | 0.0005 | 979 | 20.0 | 33.7 | 18.2 | 0 |
+| 8 | fantasy models | 4.43e-04 [3.82e-04, 4.97e-04] | 5.16e-04 | 0.0005 | 1956 | 77.7 | 34.5 | 17.4 | 0 |
 
 Paired, MC pending points minus fantasy models (log10 regret; negative: pending is better), pKGFN:
 
 | q | at cost 1120 | at cost 1680 | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |
 |---|---|---|---|---|---|
-| 2 | +0.01 [-0.04, +0.06] | -0.11 [-0.26, +0.01] | -0.15 [-0.35, +0.04] | 16 of 25 (0) | 0.78 |
-| 4 | -0.17 [-0.32, -0.02] | +0.07 [-0.13, +0.32] | -0.09 [-0.23, +0.05] | 16 of 25 (0) | 0.62 |
-| 8 | -0.25 [-0.51, -0.01] | -0.02 [-0.10, +0.05] | -0.03 [-0.11, +0.04] | 13 of 25 (0) | 0.50 |
+| 2 | +0.03 [-0.01, +0.07] | -0.06 [-0.15, +0.02] | -0.07 [-0.20, +0.06] | 28 of 48 (0) | 0.78 |
+| 4 | -0.13 [-0.22, -0.05] | +0.03 [-0.13, +0.22] | -0.12 [-0.24, -0.02] | 30 of 48 (0) | 0.63 |
+| 8 | -0.14 [-0.32, +0.03] | -0.03 [-0.10, +0.04] | -0.03 [-0.08, +0.02] | 32 of 48 (0) | 0.50 |
 
 ### Effect of q (same total cost)
 
@@ -62,33 +62,33 @@ Paired, MC pending points minus fantasy models (log10 regret; negative: pending 
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. sequential at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | sequential | 2.11e-05 [1.30e-05, 3.61e-05] | 1.89e-05 | 0.0001 | | | 1288 | 2.1 | 51.6 | 24.0 | 0 |
-| 2 | MC pending points | 6.61e-05 [2.68e-05, 1.64e-04] | 5.12e-05 | 0.0005 | +0.50 [+0.12, +0.87] | 9 of 24 (0) | 637 | 7.8 | 45.2 | 12.0 | 0 |
-| 2 | fantasy models | 5.59e-05 [2.26e-05, 1.42e-04] | 3.65e-05 | 0.0014 | +0.42 [-0.02, +0.87] | 9 of 24 (0) | 966 | 22.4 | 58.1 | 12.0 | 0 |
-| 4 | MC pending points | 5.92e-04 [2.26e-04, 1.43e-03] | 1.03e-03 | 0.0037 | +1.45 [+1.06, +1.84] | 1 of 24 (0) | 452 | 28.6 | 46.7 | 6.0 | 0 |
-| 4 | fantasy models | 1.48e-04 [7.11e-05, 2.96e-04] | 1.60e-04 | 0.0005 | +0.85 [+0.51, +1.18] | 5 of 24 (0) | 822 | 71.1 | 66.0 | 6.0 | 0 |
-| 8 | MC pending points | 2.29e-03 [1.18e-03, 4.59e-03] | 1.76e-03 | 0.0076 | +2.04 [+1.70, +2.40] | 0 of 24 (0) | 418 | 95.3 | 43.9 | 3.0 | 0 |
-| 8 | fantasy models | 6.13e-04 [2.94e-04, 1.26e-03] | 6.36e-04 | 0.0029 | +1.46 [+1.13, +1.78] | 0 of 24 (0) | 623 | 146.5 | 61.3 | 3.0 | 0 |
-| 12 | MC pending points | 3.17e-03 [1.51e-03, 6.23e-03] | 4.36e-03 | 0.0095 | +2.18 [+1.85, +2.51] | 0 of 24 (0) | 788 | 339.1 | 54.8 | 2.0 | 0 |
-| 12 | fantasy models | 1.91e-03 [8.89e-04, 4.16e-03] | 1.31e-03 | 0.0071 | +1.96 [+1.54, +2.32] | 1 of 24 (0) | 514 | 209.1 | 48.2 | 2.0 | 0 |
-| 24 | MC pending points | 6.30e-02 [3.46e-02, 1.10e-01] | 1.09e-01 | 0.1139 | +3.48 [+3.22, +3.74] | 0 of 24 (0) | 1192 | 1149.2 | 42.8 | 1.0 | 0 |
-| 24 | fantasy models | 5.47e-02 [3.12e-02, 9.15e-02] | 7.34e-02 | 0.1018 | +3.41 [+3.12, +3.68] | 0 of 24 (0) | 402 | 355.8 | 46.4 | 1.0 | 0 |
+| 1 | sequential | 2.11e-05 [1.29e-05, 3.64e-05] | 1.89e-05 | 0.0001 | | | 1288 | 2.1 | 51.6 | 24.0 | 0 |
+| 2 | MC pending points | 6.61e-05 [2.81e-05, 1.60e-04] | 5.12e-05 | 0.0005 | +0.50 [+0.14, +0.87] | 9 of 24 (0) | 637 | 7.8 | 45.2 | 12.0 | 0 |
+| 2 | fantasy models | 5.59e-05 [2.30e-05, 1.41e-04] | 3.65e-05 | 0.0014 | +0.42 [-0.01, +0.85] | 9 of 24 (0) | 966 | 22.4 | 58.1 | 12.0 | 0 |
+| 4 | MC pending points | 5.92e-04 [2.20e-04, 1.45e-03] | 1.03e-03 | 0.0037 | +1.45 [+1.05, +1.83] | 1 of 24 (0) | 452 | 28.6 | 46.7 | 6.0 | 0 |
+| 4 | fantasy models | 1.48e-04 [6.95e-05, 2.95e-04] | 1.60e-04 | 0.0005 | +0.85 [+0.51, +1.17] | 5 of 24 (0) | 822 | 71.1 | 66.0 | 6.0 | 0 |
+| 8 | MC pending points | 2.29e-03 [1.17e-03, 4.63e-03] | 1.76e-03 | 0.0076 | +2.04 [+1.67, +2.38] | 0 of 24 (0) | 418 | 95.3 | 43.9 | 3.0 | 0 |
+| 8 | fantasy models | 6.13e-04 [2.98e-04, 1.25e-03] | 6.36e-04 | 0.0029 | +1.46 [+1.14, +1.80] | 0 of 24 (0) | 623 | 146.5 | 61.3 | 3.0 | 0 |
+| 12 | MC pending points | 3.17e-03 [1.48e-03, 6.06e-03] | 4.36e-03 | 0.0095 | +2.18 [+1.82, +2.50] | 0 of 24 (0) | 788 | 339.1 | 54.8 | 2.0 | 0 |
+| 12 | fantasy models | 1.91e-03 [8.72e-04, 4.00e-03] | 1.31e-03 | 0.0071 | +1.96 [+1.57, +2.32] | 1 of 24 (0) | 514 | 209.1 | 48.2 | 2.0 | 0 |
+| 24 | MC pending points | 6.30e-02 [3.48e-02, 1.06e-01] | 1.09e-01 | 0.1139 | +3.48 [+3.20, +3.75] | 0 of 24 (0) | 1192 | 1149.2 | 42.8 | 1.0 | 0 |
+| 24 | fantasy models | 5.47e-02 [3.16e-02, 8.96e-02] | 7.34e-02 | 0.1018 | +3.41 [+3.13, +3.67] | 0 of 24 (0) | 402 | 355.8 | 46.4 | 1.0 | 0 |
 
 **pKGFN**, every q, 24 seeds; reference: q = 1
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. sequential at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | sequential | 3.78e-04 [2.81e-04, 4.69e-04] | 5.14e-04 | 0.0004 | | | 2328 | 2.4 | 12.3 | 158.0 | 0 |
-| 2 | MC pending points | 2.40e-04 [1.45e-04, 3.66e-04] | 5.14e-04 | 0.0003 | -0.20 [-0.41, +0.00] | 13 of 24 (0) | 1806 | 5.4 | 18.1 | 77.0 | 0 |
-| 2 | fantasy models | 3.11e-04 [2.12e-04, 4.30e-04] | 5.14e-04 | 0.0004 | -0.08 [-0.27, +0.10] | 12 of 24 (0) | 2323 | 12.1 | 17.8 | 77.6 | 0 |
-| 4 | MC pending points | 2.73e-04 [1.78e-04, 3.91e-04] | 5.14e-04 | 0.0004 | -0.14 [-0.33, +0.04] | 12 of 24 (0) | 1344 | 10.6 | 25.1 | 37.6 | 0 |
-| 4 | fantasy models | 3.39e-04 [2.51e-04, 4.47e-04] | 5.14e-04 | 0.0004 | -0.05 [-0.18, +0.11] | 9 of 24 (0) | 2163 | 33.7 | 24.8 | 37.0 | 0 |
-| 8 | MC pending points | 4.06e-04 [3.07e-04, 5.02e-04] | 5.15e-04 | 0.0005 | +0.03 [-0.12, +0.19] | 6 of 24 (0) | 938 | 19.8 | 31.7 | 18.2 | 0 |
-| 8 | fantasy models | 4.33e-04 [3.63e-04, 5.02e-04] | 5.16e-04 | 0.0005 | +0.06 [-0.07, +0.21] | 5 of 24 (0) | 1877 | 74.2 | 32.8 | 17.5 | 0 |
-| 12 | MC pending points | 3.95e-04 [3.01e-04, 5.04e-04] | 5.15e-04 | 0.0005 | +0.02 [-0.15, +0.20] | 6 of 24 (0) | 740 | 27.4 | 36.2 | 11.6 | 0 |
-| 12 | fantasy models | 4.09e-04 [2.37e-04, 6.08e-04] | 5.26e-04 | 0.0006 | +0.03 [-0.20, +0.24] | 6 of 24 (0) | 1573 | 107.5 | 37.1 | 10.8 | 0 |
-| 24 | MC pending points | 7.73e-04 [4.87e-04, 1.20e-03] | 6.98e-04 | 0.0016 | +0.31 [+0.11, +0.52] | 2 of 24 (0) | 445 | 47.9 | 40.8 | 5.0 | 0 |
-| 24 | fantasy models | 1.64e-03 [8.69e-04, 3.32e-03] | 8.74e-04 | 0.0086 | +0.64 [+0.35, +0.93] | 1 of 24 (0) | 1009 | 182.8 | 39.6 | 4.5 | 0 |
+| 1 | sequential | 3.78e-04 [2.80e-04, 4.71e-04] | 5.14e-04 | 0.0004 | | | 2328 | 2.4 | 12.3 | 158.0 | 0 |
+| 2 | MC pending points | 2.40e-04 [1.47e-04, 3.58e-04] | 5.14e-04 | 0.0003 | -0.20 [-0.41, +0.01] | 13 of 24 (0) | 1806 | 5.4 | 18.1 | 77.0 | 0 |
+| 2 | fantasy models | 3.11e-04 [2.12e-04, 4.25e-04] | 5.14e-04 | 0.0004 | -0.08 [-0.28, +0.11] | 12 of 24 (0) | 2323 | 12.1 | 17.8 | 77.6 | 0 |
+| 4 | MC pending points | 2.73e-04 [1.82e-04, 4.01e-04] | 5.14e-04 | 0.0004 | -0.14 [-0.32, +0.06] | 12 of 24 (0) | 1344 | 10.6 | 25.1 | 37.6 | 0 |
+| 4 | fantasy models | 3.39e-04 [2.46e-04, 4.43e-04] | 5.14e-04 | 0.0004 | -0.05 [-0.19, +0.12] | 9 of 24 (0) | 2163 | 33.7 | 24.8 | 37.0 | 0 |
+| 8 | MC pending points | 4.06e-04 [3.05e-04, 5.02e-04] | 5.15e-04 | 0.0005 | +0.03 [-0.13, +0.19] | 6 of 24 (0) | 938 | 19.8 | 31.7 | 18.2 | 0 |
+| 8 | fantasy models | 4.33e-04 [3.57e-04, 5.04e-04] | 5.16e-04 | 0.0005 | +0.06 [-0.07, +0.21] | 5 of 24 (0) | 1877 | 74.2 | 32.8 | 17.5 | 0 |
+| 12 | MC pending points | 3.95e-04 [2.95e-04, 4.99e-04] | 5.15e-04 | 0.0005 | +0.02 [-0.15, +0.19] | 6 of 24 (0) | 740 | 27.4 | 36.2 | 11.6 | 0 |
+| 12 | fantasy models | 4.09e-04 [2.33e-04, 6.18e-04] | 5.26e-04 | 0.0006 | +0.03 [-0.22, +0.24] | 6 of 24 (0) | 1573 | 107.5 | 37.1 | 10.8 | 0 |
+| 24 | MC pending points | 7.73e-04 [4.71e-04, 1.19e-03] | 6.98e-04 | 0.0016 | +0.31 [+0.09, +0.53] | 2 of 24 (0) | 445 | 47.9 | 40.8 | 5.0 | 0 |
+| 24 | fantasy models | 1.64e-03 [8.19e-04, 3.16e-03] | 8.74e-04 | 0.0086 | +0.64 [+0.33, +0.92] | 1 of 24 (0) | 1009 | 182.8 | 39.6 | 4.5 | 0 |
 
 ### Why fantasy models pulled ahead in the first runs: controls for MC pending points (EIFN)
 
@@ -98,43 +98,108 @@ q = 2, 24 seeds; reference: fantasy models
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. fantasy models at cost 1260 | log10 difference vs. fantasy models at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2 | MC pending points (first runs: max over q in output units) | 9.80e-05 [3.80e-05, 2.60e-04] | 9.70e-05 | 0.0007 | -0.01 [-0.38, +0.34] | +0.24 [-0.14, +0.64] | 8 of 24 (0) | 880 | 9.8 | 63.5 | 12.0 | 0 |
-| 2 | MC pending points (first runs: max over q in output units, tau_max 1e-4) | 5.45e-05 [2.50e-05, 1.23e-04] | 2.72e-05 | 0.0003 | +0.14 [-0.10, +0.41] | -0.01 [-0.55, +0.47] | 9 of 24 (0) | 513 | 6.0 | 36.7 | 12.0 | 0 |
-| 2 | MC pending points (first runs: max over q in output units, 512 MC samples) | 1.19e-04 [5.03e-05, 2.79e-04] | 8.39e-05 | 0.0013 | +0.01 [-0.26, +0.30] | +0.33 [-0.06, +0.74] | 7 of 24 (0) | 1262 | 62.7 | 42.5 | 12.0 | 0 |
-| 2 | MC pending points | 6.61e-05 [2.85e-05, 1.75e-04] | 5.12e-05 | 0.0005 | +0.15 [-0.12, +0.44] | +0.07 [-0.26, +0.43] | 12 of 24 (0) | 637 | 7.8 | 45.2 | 12.0 | 0 |
-| 2 | fantasy models | 5.59e-05 [2.39e-05, 1.43e-04] | 3.65e-05 | 0.0014 | | | | 966 | 22.4 | 58.1 | 12.0 | 0 |
+| 2 | MC pending points (first runs: max over q in output units) | 9.80e-05 [3.92e-05, 2.43e-04] | 9.70e-05 | 0.0007 | -0.01 [-0.34, +0.33] | +0.24 [-0.13, +0.65] | 8 of 24 (0) | 880 | 9.8 | 63.5 | 12.0 | 0 |
+| 2 | MC pending points (first runs: max over q in output units, tau_max 1e-4) | 5.45e-05 [2.65e-05, 1.20e-04] | 2.72e-05 | 0.0003 | +0.14 [-0.10, +0.42] | -0.01 [-0.53, +0.48] | 9 of 24 (0) | 513 | 6.0 | 36.7 | 12.0 | 0 |
+| 2 | MC pending points (first runs: max over q in output units, 512 MC samples) | 1.19e-04 [5.10e-05, 2.80e-04] | 8.39e-05 | 0.0013 | +0.01 [-0.25, +0.30] | +0.33 [-0.08, +0.74] | 7 of 24 (0) | 1262 | 62.7 | 42.5 | 12.0 | 0 |
+| 2 | MC pending points | 6.61e-05 [2.81e-05, 1.60e-04] | 5.12e-05 | 0.0005 | +0.15 [-0.13, +0.43] | +0.07 [-0.25, +0.41] | 12 of 24 (0) | 637 | 7.8 | 45.2 | 12.0 | 0 |
+| 2 | fantasy models | 5.59e-05 [2.30e-05, 1.41e-04] | 3.65e-05 | 0.0014 | | | | 966 | 22.4 | 58.1 | 12.0 | 0 |
 
 q = 4, 24 seeds; reference: fantasy models
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. fantasy models at cost 1260 | log10 difference vs. fantasy models at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 4 | MC pending points (first runs: max over q in output units) | 4.15e-04 [1.61e-04, 1.12e-03] | 4.80e-04 | 0.0033 | -0.12 [-0.32, +0.07] | +0.45 [-0.04, +0.95] | 11 of 24 (0) | 586 | 36.0 | 61.8 | 6.0 | 0 |
-| 4 | MC pending points (first runs: max over q in output units, tau_max 1e-4) | 7.63e-04 [3.66e-04, 1.67e-03] | 6.32e-04 | 0.0040 | +0.05 [-0.17, +0.29] | +0.71 [+0.37, +1.08] | 3 of 24 (0) | 356 | 20.7 | 38.6 | 6.0 | 0 |
-| 4 | MC pending points (first runs: max over q in output units, 512 MC samples) | 4.43e-04 [1.59e-04, 1.17e-03] | 5.83e-04 | 0.0028 | -0.27 [-0.49, -0.07] | +0.48 [-0.01, +0.92] | 5 of 24 (0) | 1439 | 199.1 | 40.8 | 6.0 | 0 |
-| 4 | MC pending points | 5.92e-04 [2.35e-04, 1.54e-03] | 1.03e-03 | 0.0037 | +0.03 [-0.15, +0.21] | +0.60 [+0.14, +1.05] | 7 of 24 (0) | 452 | 28.6 | 46.7 | 6.0 | 0 |
-| 4 | fantasy models | 1.48e-04 [7.19e-05, 3.06e-04] | 1.60e-04 | 0.0005 | | | | 822 | 71.1 | 66.0 | 6.0 | 0 |
+| 4 | MC pending points (first runs: max over q in output units) | 4.15e-04 [1.57e-04, 1.04e-03] | 4.80e-04 | 0.0033 | -0.12 [-0.33, +0.08] | +0.45 [-0.03, +0.94] | 11 of 24 (0) | 586 | 36.0 | 61.8 | 6.0 | 0 |
+| 4 | MC pending points (first runs: max over q in output units, tau_max 1e-4) | 7.63e-04 [3.47e-04, 1.65e-03] | 6.32e-04 | 0.0040 | +0.05 [-0.19, +0.30] | +0.71 [+0.34, +1.05] | 3 of 24 (0) | 356 | 20.7 | 38.6 | 6.0 | 0 |
+| 4 | MC pending points (first runs: max over q in output units, 512 MC samples) | 4.43e-04 [1.58e-04, 1.13e-03] | 5.83e-04 | 0.0028 | -0.27 [-0.49, -0.08] | +0.48 [-0.03, +0.92] | 5 of 24 (0) | 1439 | 199.1 | 40.8 | 6.0 | 0 |
+| 4 | MC pending points | 5.92e-04 [2.20e-04, 1.45e-03] | 1.03e-03 | 0.0037 | +0.03 [-0.15, +0.23] | +0.60 [+0.14, +1.04] | 7 of 24 (0) | 452 | 28.6 | 46.7 | 6.0 | 0 |
+| 4 | fantasy models | 1.48e-04 [6.95e-05, 2.95e-04] | 1.60e-04 | 0.0005 | | | | 822 | 71.1 | 66.0 | 6.0 | 0 |
 
 q = 8, 24 seeds; reference: fantasy models
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. fantasy models at cost 1260 | log10 difference vs. fantasy models at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 8 | MC pending points (first runs: max over q in output units) | 2.15e-03 [1.10e-03, 4.29e-03] | 1.88e-03 | 0.0068 | -0.02 [-0.21, +0.19] | +0.54 [+0.09, +1.06] | 9 of 24 (0) | 499 | 104.8 | 61.5 | 3.0 | 0 |
-| 8 | MC pending points (first runs: max over q in output units, tau_max 1e-4) | 4.15e-03 [2.35e-03, 7.55e-03] | 4.68e-03 | 0.0094 | -0.07 [-0.28, +0.16] | +0.83 [+0.43, +1.26] | 4 of 24 (0) | 328 | 70.2 | 39.1 | 3.0 | 0 |
-| 8 | MC pending points (first runs: max over q in output units, 512 MC samples) | 1.91e-03 [9.73e-04, 3.74e-03] | 2.06e-03 | 0.0050 | -0.06 [-0.26, +0.16] | +0.49 [+0.06, +0.93] | 7 of 24 (0) | 2011 | 630.2 | 40.0 | 3.0 | 0 |
-| 8 | MC pending points | 2.29e-03 [1.18e-03, 4.67e-03] | 1.76e-03 | 0.0076 | -0.04 [-0.19, +0.08] | +0.57 [+0.19, +0.96] | 7 of 24 (0) | 418 | 95.3 | 43.9 | 3.0 | 0 |
-| 8 | fantasy models | 6.13e-04 [2.80e-04, 1.23e-03] | 6.36e-04 | 0.0029 | | | | 623 | 146.5 | 61.3 | 3.0 | 0 |
+| 8 | MC pending points (first runs: max over q in output units) | 2.15e-03 [1.06e-03, 4.17e-03] | 1.88e-03 | 0.0068 | -0.02 [-0.21, +0.18] | +0.54 [+0.06, +1.01] | 9 of 24 (0) | 499 | 104.8 | 61.5 | 3.0 | 0 |
+| 8 | MC pending points (first runs: max over q in output units, tau_max 1e-4) | 4.15e-03 [2.36e-03, 7.00e-03] | 4.68e-03 | 0.0094 | -0.07 [-0.27, +0.16] | +0.83 [+0.43, +1.25] | 4 of 24 (0) | 328 | 70.2 | 39.1 | 3.0 | 0 |
+| 8 | MC pending points (first runs: max over q in output units, 512 MC samples) | 1.91e-03 [9.39e-04, 3.57e-03] | 2.06e-03 | 0.0050 | -0.06 [-0.25, +0.17] | +0.49 [+0.07, +0.90] | 7 of 24 (0) | 2011 | 630.2 | 40.0 | 3.0 | 0 |
+| 8 | MC pending points | 2.29e-03 [1.17e-03, 4.63e-03] | 1.76e-03 | 0.0076 | -0.04 [-0.18, +0.08] | +0.57 [+0.16, +0.96] | 7 of 24 (0) | 418 | 95.3 | 43.9 | 3.0 | 0 |
+| 8 | fantasy models | 6.13e-04 [2.98e-04, 1.25e-03] | 6.36e-04 | 0.0029 | | | | 623 | 146.5 | 61.3 | 3.0 | 0 |
+
+### Local starts (EIFN)
+
+Each greedy step after the first adds, to the 128 Sobol raw samples, 16 Gaussian perturbations (sd 0.05) of each of the 4 best observed points and of each point picked so far, and starts L-BFGS-B from the best 4 raw samples (`step3.py --local-starts`). MC pending points and fantasy models get the same raw samples at a step with the same points picked so far; acquisitions, MC samples and restarts are unchanged. The first point of a batch is found as before, except in the q = 1 reference with local starts, whose one point per batch is searched around the 4 best observed points (`--local-first`).
+
+q = 2, 48 seeds; reference: fantasy models, default starts
+
+| q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. fantasy models at cost 1750 | log10 difference vs. fantasy models at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | sequential | 2.85e-05 [1.69e-05, 5.09e-05] | 1.65e-05 | 0.0007 | -0.46 [-0.72, -0.20] | -0.41 [-0.70, -0.11] | 29 of 48 (0) | 1106 | 1.9 | 44.2 | 24.0 | 0 |
+| 1 | sequential, local starts | 2.97e-05 [1.41e-05, 6.59e-05] | 1.45e-05 | 0.0100 | -0.99 [-1.33, -0.63] | -0.39 [-0.70, -0.08] | 35 of 48 (0) | 989 | 1.5 | 39.7 | 24.0 | 0 |
+| 2 | MC pending points | 8.84e-05 [4.60e-05, 1.75e-04] | 8.39e-05 | 0.0009 | +0.44 [+0.22, +0.67] | +0.08 [-0.20, +0.38] | 24 of 48 (0) | 630 | 7.6 | 44.8 | 12.0 | 0 |
+| 2 | fantasy models | 7.28e-05 [4.10e-05, 1.32e-04] | 5.95e-05 | 0.0010 | | | | 809 | 19.1 | 48.3 | 12.0 | 0 |
+| 2 | MC pending points, local starts | 1.82e-05 [1.09e-05, 3.44e-05] | 1.35e-05 | 0.0037 | -0.43 [-0.71, -0.16] | -0.60 [-0.90, -0.30] | 39 of 48 (0) | 515 | 4.4 | 38.5 | 12.0 | 0 |
+| 2 | fantasy models, local starts | 2.43e-05 [1.32e-05, 4.78e-05] | 1.78e-05 | 0.0029 | -0.41 [-0.67, -0.13] | -0.48 [-0.74, -0.21] | 35 of 48 (0) | 660 | 17.1 | 37.9 | 12.0 | 0 |
+
+q = 4, 48 seeds; reference: fantasy models, default starts
+
+| q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. fantasy models at cost 1750 | log10 difference vs. fantasy models at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | sequential | 2.85e-05 [1.69e-05, 5.09e-05] | 1.65e-05 | 0.0007 | -0.89 [-1.14, -0.64] | -0.61 [-0.89, -0.30] | 35 of 48 (0) | 1106 | 1.9 | 44.2 | 24.0 | 0 |
+| 1 | sequential, local starts | 2.97e-05 [1.41e-05, 6.59e-05] | 1.45e-05 | 0.0100 | -1.41 [-1.74, -1.08] | -0.59 [-0.88, -0.28] | 40 of 48 (0) | 989 | 1.5 | 39.7 | 24.0 | 0 |
+| 4 | MC pending points | 7.28e-04 [3.83e-04, 1.34e-03] | 1.22e-03 | 0.0038 | +0.34 [+0.07, +0.60] | +0.80 [+0.50, +1.09] | 11 of 48 (0) | 446 | 27.8 | 46.6 | 6.0 | 0 |
+| 4 | fantasy models | 1.15e-04 [6.45e-05, 2.05e-04] | 1.15e-04 | 0.0008 | | | | 669 | 59.2 | 52.4 | 6.0 | 0 |
+| 4 | MC pending points, local starts | 4.82e-05 [2.78e-05, 8.84e-05] | 2.30e-05 | 0.0007 | -0.29 [-0.51, -0.07] | -0.38 [-0.66, -0.09] | 36 of 48 (0) | 344 | 17.3 | 40.0 | 6.0 | 0 |
+| 4 | fantasy models, local starts | 5.58e-05 [2.67e-05, 1.28e-04] | 2.72e-05 | 0.0101 | -0.51 [-0.72, -0.29] | -0.32 [-0.62, +0.01] | 36 of 48 (0) | 550 | 53.2 | 38.5 | 6.0 | 0 |
+
+q = 8, 48 seeds; reference: fantasy models, default starts
+
+| q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. fantasy models at cost 1750 | log10 difference vs. fantasy models at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | sequential | 2.85e-05 [1.69e-05, 5.09e-05] | 1.65e-05 | 0.0007 | -1.45 [-1.69, -1.20] | -1.50 [-1.75, -1.25] | 48 of 48 (0) | 1106 | 1.9 | 44.2 | 24.0 | 0 |
+| 1 | sequential, local starts | 2.97e-05 [1.41e-05, 6.59e-05] | 1.45e-05 | 0.0100 | -1.97 [-2.28, -1.68] | -1.48 [-1.81, -1.15] | 44 of 48 (0) | 989 | 1.5 | 39.7 | 24.0 | 0 |
+| 8 | MC pending points | 3.45e-03 [2.23e-03, 5.34e-03] | 2.95e-03 | 0.0104 | +0.30 [+0.10, +0.52] | +0.58 [+0.34, +0.82] | 12 of 48 (0) | 418 | 94.7 | 44.5 | 3.0 | 0 |
+| 8 | fantasy models | 9.05e-04 [5.35e-04, 1.59e-03] | 6.83e-04 | 0.0073 | | | | 526 | 124.3 | 50.9 | 3.0 | 0 |
+| 8 | MC pending points, local starts | 4.90e-04 [2.74e-04, 9.18e-04] | 4.69e-04 | 0.0089 | -0.23 [-0.43, -0.04] | -0.27 [-0.54, +0.01] | 33 of 48 (0) | 300 | 59.9 | 40.3 | 3.0 | 0 |
+| 8 | fantasy models, local starts | 5.04e-04 [2.74e-04, 1.00e-03] | 5.26e-04 | 0.0095 | -0.08 [-0.30, +0.15] | -0.25 [-0.51, +0.02] | 31 of 48 (0) | 524 | 135.5 | 39.1 | 3.0 | 0 |
+
+Paired, MC pending points with local starts minus fantasy models with default starts (log10 regret; negative: pending is better), 48 seeds:
+
+| q | at cost 1260 | at cost 1750 | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |
+|---|---|---|---|---|---|
+| 2 | -0.15 [-0.32, +0.03] | -0.43 [-0.71, -0.16] | -0.60 [-0.90, -0.30] | 39 of 48 (0) | 0.72 |
+| 4 | -0.20 [-0.39, -0.01] | -0.29 [-0.51, -0.07] | -0.38 [-0.66, -0.09] | 36 of 48 (0) | 0.59 |
+| 8 | +0.04 [-0.08, +0.18] | -0.23 [-0.43, -0.04] | -0.27 [-0.54, +0.01] | 33 of 48 (0) | 0.64 |
+
+Paired, both with local starts: MC pending points minus fantasy models (log10 regret; negative: pending is better), 48 seeds:
+
+| q | at cost 1260 | at cost 1750 | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |
+|---|---|---|---|---|---|
+| 2 | +0.06 [-0.17, +0.31] | -0.03 [-0.35, +0.27] | -0.12 [-0.44, +0.20] | 23 of 48 (0) | 0.78 |
+| 4 | -0.09 [-0.26, +0.09] | +0.22 [-0.04, +0.46] | -0.06 [-0.41, +0.29] | 26 of 48 (0) | 0.62 |
+| 8 | +0.11 [-0.02, +0.24] | -0.15 [-0.37, +0.07] | -0.01 [-0.29, +0.26] | 25 of 48 (0) | 0.57 |
+
+Every q with local starts, 48 seeds; reference: q = 1 with local starts
+
+| q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. sequential, local starts at cost 1750 | log10 difference vs. sequential, local starts at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | sequential, local starts | 2.97e-05 [1.41e-05, 6.59e-05] | 1.45e-05 | 0.0100 | | | | 989 | 1.5 | 39.7 | 24.0 | 0 |
+| 2 | MC pending points, local starts | 1.82e-05 [1.09e-05, 3.44e-05] | 1.35e-05 | 0.0037 | +0.55 [+0.25, +0.86] | -0.21 [-0.56, +0.16] | 26 of 48 (0) | 515 | 4.4 | 38.5 | 12.0 | 0 |
+| 2 | fantasy models, local starts | 2.43e-05 [1.32e-05, 4.78e-05] | 1.78e-05 | 0.0029 | +0.58 [+0.32, +0.81] | -0.09 [-0.37, +0.17] | 23 of 48 (0) | 660 | 17.1 | 37.9 | 12.0 | 0 |
+| 4 | MC pending points, local starts | 4.82e-05 [2.78e-05, 8.84e-05] | 2.30e-05 | 0.0007 | +1.12 [+0.78, +1.47] | +0.21 [-0.09, +0.53] | 17 of 48 (1) | 344 | 17.3 | 40.0 | 6.0 | 0 |
+| 4 | fantasy models, local starts | 5.58e-05 [2.67e-05, 1.28e-04] | 2.72e-05 | 0.0101 | +0.91 [+0.63, +1.19] | +0.27 [+0.01, +0.57] | 16 of 48 (0) | 550 | 53.2 | 38.5 | 6.0 | 0 |
+| 8 | MC pending points, local starts | 4.90e-04 [2.74e-04, 9.18e-04] | 4.69e-04 | 0.0089 | +1.74 [+1.45, +2.03] | +1.22 [+0.86, +1.57] | 6 of 48 (0) | 300 | 59.9 | 40.3 | 3.0 | 0 |
+| 8 | fantasy models, local starts | 5.04e-04 [2.74e-04, 1.00e-03] | 5.26e-04 | 0.0095 | +1.89 [+1.61, +2.17] | +1.23 [+0.89, +1.56] | 5 of 48 (0) | 524 | 135.5 | 39.1 | 3.0 | 0 |
 
 ### pKGFN: how soon each method gets within 0.001 of the optimum
 
 | q | method | seeds | share of seeds at regret <= 0.001 at cost 560, 840, 1120, 1400, 1680, 1960, 2240 | median cost to get there | median compute time to get there, s |
 |---|---|---|---|---|---|
-| 1 | sequential | 26 | 0.00 / 0.54 / 0.92 / 1.00 / 1.00 / 1.00 / 1.00 | 840 | 440 |
-| 2 | MC pending points | 26 | 0.00 / 0.42 / 0.96 / 1.00 / 1.00 / 1.00 / 1.00 | 1065 | 430 |
-| 2 | fantasy models | 26 | 0.00 / 0.42 / 0.96 / 1.00 / 1.00 / 1.00 / 1.00 | 1088 | 567 |
-| 4 | MC pending points | 26 | 0.00 / 0.46 / 0.88 / 1.00 / 1.00 / 1.00 / 1.00 | 1010 | 317 |
-| 4 | fantasy models | 27 | 0.00 / 0.19 / 0.67 / 0.96 / 1.00 / 1.00 / 1.00 | 1110 | 591 |
-| 8 | MC pending points | 26 | 0.00 / 0.23 / 0.69 / 0.96 / 1.00 / 1.00 / 1.00 | 1075 | 259 |
-| 8 | fantasy models | 31 | 0.00 / 0.23 / 0.55 / 0.84 / 0.97 / 1.00 / 1.00 | 1120 | 585 |
+| 1 | sequential | 48 | 0.00 / 0.54 / 0.94 / 1.00 / 1.00 / 1.00 / 1.00 | 840 | 430 |
+| 2 | MC pending points | 48 | 0.00 / 0.44 / 0.92 / 1.00 / 1.00 / 1.00 / 1.00 | 1075 | 430 |
+| 2 | fantasy models | 48 | 0.00 / 0.46 / 0.98 / 1.00 / 1.00 / 1.00 / 1.00 | 1078 | 560 |
+| 4 | MC pending points | 48 | 0.00 / 0.42 / 0.88 / 1.00 / 1.00 / 1.00 / 1.00 | 1068 | 323 |
+| 4 | fantasy models | 48 | 0.00 / 0.23 / 0.69 / 0.98 / 1.00 / 1.00 / 1.00 | 1108 | 650 |
+| 8 | MC pending points | 48 | 0.00 / 0.19 / 0.67 / 0.96 / 0.98 / 0.98 / 1.00 | 1080 | 262 |
+| 8 | fantasy models | 48 | 0.00 / 0.27 / 0.56 / 0.85 / 0.98 / 1.00 / 1.00 | 1108 | 573 |
 | 12 | MC pending points | 24 | 0.00 / 0.08 / 0.54 / 0.75 / 0.96 / 1.00 / 1.00 | 1102 | 237 |
 | 12 | fantasy models | 24 | 0.00 / 0.08 / 0.29 / 0.58 / 0.75 / 0.88 / 0.92 | 1350 | 620 |
 | 24 | MC pending points | 24 | 0.00 / 0.00 / 0.08 / 0.21 / 0.46 / 0.54 / 0.71 | 1932 | 262 |
@@ -162,27 +227,35 @@ q = 8, 24 seeds; reference: fantasy models
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. (a) SAAS draws, aligned at cost 1260 | log10 difference vs. (a) SAAS draws, aligned at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | (a) SAAS draws, aligned | 2.11e-05 [1.29e-05, 3.54e-05] | 1.89e-05 | 0.0001 | | | | 1288 | 2.1 | 51.6 | 24.0 | 0 |
-| 1 | (b) one draw per MC sample | 6.14e-05 [2.56e-05, 1.49e-04] | 2.43e-05 | 0.0012 | +0.10 [-0.17, +0.36] | +0.46 [+0.17, +0.79] | 10 of 24 (0) | 884 | 0.8 | 36.0 | 24.0 | 0 |
-| 1 | (c) moment-matched | 4.20e-05 [2.00e-05, 9.35e-05] | 2.39e-05 | 0.0004 | +0.02 [-0.22, +0.26] | +0.30 [+0.05, +0.56] | 10 of 24 (0) | 900 | 1.7 | 35.8 | 24.0 | 0 |
-| 1 | median point estimate (d) | 2.08e-05 [9.79e-06, 4.57e-05] | 1.18e-05 | 0.0001 | -0.27 [-0.56, -0.01] | -0.00 [-0.31, +0.30] | 13 of 24 (0) | 1150 | 0.7 | 47.2 | 24.0 | 0 |
-| 1 | MAP GP | 2.30e-05 [1.16e-05, 4.73e-05] | 2.03e-05 | 0.0001 | -0.50 [-0.96, -0.00] | +0.04 [-0.36, +0.47] | 11 of 24 (0) | 59 | 1.5 | 0.9 | 24.0 | 0 |
+| 1 | (a) SAAS draws, aligned | 2.11e-05 [1.29e-05, 3.64e-05] | 1.89e-05 | 0.0001 | | | | 1288 | 2.1 | 51.6 | 24.0 | 0 |
+| 1 | (b) one draw per MC sample | 6.14e-05 [2.50e-05, 1.60e-04] | 2.43e-05 | 0.0012 | +0.10 [-0.19, +0.36] | +0.46 [+0.15, +0.81] | 10 of 24 (0) | 884 | 0.8 | 36.0 | 24.0 | 0 |
+| 1 | (c) moment-matched | 4.20e-05 [1.99e-05, 9.46e-05] | 2.39e-05 | 0.0004 | +0.02 [-0.22, +0.26] | +0.30 [+0.05, +0.55] | 10 of 24 (0) | 900 | 1.7 | 35.8 | 24.0 | 0 |
+| 1 | median point estimate (d) | 2.08e-05 [9.62e-06, 4.70e-05] | 1.18e-05 | 0.0001 | -0.27 [-0.57, -0.01] | -0.00 [-0.31, +0.30] | 13 of 24 (0) | 1150 | 0.7 | 47.2 | 24.0 | 0 |
+| 1 | MAP GP | 2.30e-05 [1.12e-05, 4.76e-05] | 2.03e-05 | 0.0001 | -0.50 [-0.95, +0.02] | +0.04 [-0.37, +0.47] | 11 of 24 (0) | 59 | 1.5 | 0.9 | 24.0 | 0 |
 
-**pKGFN, Manu (4 inputs)**, 26 seeds; reference: SAAS draws with (a)
+**pKGFN, Manu (4 inputs)**, 48 seeds; reference: SAAS draws with (a)
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. (a) SAAS draws, aligned at cost 1120 | log10 difference vs. (a) SAAS draws, aligned at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | (a) SAAS draws, aligned | 3.70e-04 [2.80e-04, 4.53e-04] | 5.14e-04 | 0.0004 | | | | 2326 | 2.4 | 12.3 | 158.3 | 0 |
-| 1 | median point estimate (d) | 3.88e-04 [3.19e-04, 4.62e-04] | 5.14e-04 | 0.0004 | +0.08 [-0.04, +0.20] | +0.02 [-0.09, +0.15] | 12 of 26 (0) | 2014 | 0.3 | 12.6 | 156.0 | 0 |
-| 1 | MAP GP | 5.23e-04 [3.25e-04, 9.21e-04] | 5.14e-04 | 0.0026 | +1.25 [+0.87, +1.65] | +0.15 [-0.09, +0.43] | 7 of 26 (0) | 58 | 0.3 | 0.1 | 127.5 | 0 |
+| 1 | (a) SAAS draws, aligned | 3.57e-04 [2.96e-04, 4.17e-04] | 5.14e-04 | 0.0004 | | | | 2318 | 2.4 | 12.2 | 158.8 | 0 |
+| 1 | median point estimate (d) | 3.84e-04 [3.35e-04, 4.35e-04] | 5.14e-04 | 0.0004 | +0.12 [+0.03, +0.23] | +0.03 [-0.04, +0.12] | 22 of 48 (0) | 2032 | 0.3 | 12.6 | 156.9 | 0 |
+| 1 | MAP GP | 6.26e-04 [4.38e-04, 9.46e-04] | 5.14e-04 | 0.0048 | +1.42 [+1.13, +1.69] | +0.24 [+0.07, +0.44] | 10 of 48 (0) | 56 | 0.3 | 0.1 | 126.7 | 0 |
 
 **EIFN, Manu with 8 irrelevant inputs per root node (20 inputs)**, 24 seeds; reference: SAAS draws with (a)
 
 | q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. (a) SAAS draws, aligned at cost 1260 | log10 difference vs. (a) SAAS draws, aligned at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | (a) SAAS draws, aligned | 6.89e-04 [2.49e-04, 1.98e-03] | 5.73e-04 | 0.0182 | | | | 1067 | 3.2 | 41.3 | 24.0 | 0 |
-| 1 | median point estimate (d) | 6.67e-04 [2.36e-04, 2.04e-03] | 5.21e-04 | 0.0192 | -0.10 [-0.37, +0.17] | -0.01 [-0.48, +0.45] | 14 of 24 (0) | 1034 | 1.3 | 41.8 | 24.0 | 0 |
-| 1 | MAP GP | 5.51e-03 [1.76e-03, 1.71e-02] | 7.50e-03 | 0.0523 | +0.22 [-0.21, +0.67] | +0.90 [+0.25, +1.56] | 8 of 24 (0) | 50 | 1.7 | 0.4 | 24.0 | 0 |
+| 1 | (a) SAAS draws, aligned | 6.89e-04 [2.38e-04, 1.93e-03] | 5.73e-04 | 0.0182 | | | | 1067 | 3.2 | 41.3 | 24.0 | 0 |
+| 1 | median point estimate (d) | 6.67e-04 [2.47e-04, 2.14e-03] | 5.21e-04 | 0.0192 | -0.10 [-0.38, +0.18] | -0.01 [-0.47, +0.46] | 14 of 24 (0) | 1034 | 1.3 | 41.8 | 24.0 | 0 |
+| 1 | MAP GP | 5.51e-03 [1.69e-03, 1.77e-02] | 7.50e-03 | 0.0523 | +0.22 [-0.20, +0.68] | +0.90 [+0.28, +1.54] | 8 of 24 (0) | 50 | 1.7 | 0.4 | 24.0 | 0 |
+
+**pKGFN, Manu with 8 irrelevant inputs per root node (20 inputs)**, 24 seeds; reference: SAAS draws with (a)
+
+| q | method | final regret, geometric mean [95% CI] | median | arithmetic mean | log10 difference vs. (a) SAAS draws, aligned at cost 1120 | log10 difference vs. (a) SAAS draws, aligned at 2240 | seeds better (ties) | compute to spend the budget, s | acquisition s / batch | NUTS s / batch | batches | truncated |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | (a) SAAS draws, aligned | 3.54e-04 [2.77e-04, 4.33e-04] | 5.14e-04 | 0.0004 | | | | 3175 | 2.3 | 15.9 | 174.6 | 0 |
+| 1 | median point estimate (d) | 4.10e-04 [2.93e-04, 5.07e-04] | 5.14e-04 | 0.0005 | +0.11 [-0.01, +0.24] | +0.06 [-0.07, +0.19] | 7 of 24 (0) | 2644 | 0.3 | 15.5 | 166.8 | 0 |
+| 1 | MAP GP | 5.58e-03 [2.40e-03, 1.32e-02] | 2.31e-03 | 0.0378 | +2.35 [+2.18, +2.51] | +1.20 [+0.82, +1.59] | 1 of 24 (0) | 61 | 0.3 | 0.1 | 155.7 | 0 |
 
 ### Do MC pending points and fantasy models optimize the same function? (EIFN, first batch)
 
@@ -202,12 +275,33 @@ At two states of each seed's first MC-pending run (before batch 1, and after 16 
 
 | q | state | seeds | qEI of the fantasy batch, median | first runs' pending / fantasy | corrected pending / fantasy | corrected pending, 16 restarts / fantasy | corrected pending at least as good as fantasy | seconds per batch: corrected pending, fantasy, corrected pending with 16 restarts |
 |---|---|---|---|---|---|---|---|---|
-| 2 | before batch 1 | 48 | 1.03e-01 | 1.024 [1.001, 1.052] | 1.021 [0.997, 1.049] | 1.063 [1.021, 1.118] | 24 of 48 | 3, 5, 18 |
-| 2 | after 16 evaluations | 48 | 1.33e-03 | 0.597 [0.360, 0.904] | 0.769 [0.602, 0.987] | 1.157 [0.922, 1.536] | 10 of 48 | 15, 42, 73 |
-| 4 | before batch 1 | 48 | 1.21e-01 | 1.036 [1.004, 1.078] | 1.030 [0.997, 1.071] | 1.047 [1.014, 1.093] | 25 of 48 | 19, 17, 97 |
-| 4 | after 16 evaluations | 48 | 3.53e-03 | 0.347 [0.241, 0.490] | 0.351 [0.241, 0.499] | 0.625 [0.448, 0.817] | 3 of 48 | 45, 110, 181 |
-| 8 | before batch 1 | 48 | 1.31e-01 | 0.985 [0.970, 1.001] | 0.972 [0.957, 0.989] | 0.987 [0.972, 1.006] | 10 of 48 | 89, 54, 413 |
-| 8 | after 16 evaluations | 48 | 1.06e-02 | 0.479 [0.359, 0.617] | 0.435 [0.334, 0.564] | 0.795 [0.717, 0.878] | 2 of 48 | 87, 153, 456 |
+| 2 | before batch 1 | 48 | 1.03e-01 | 1.02 [1.00, 1.05] | 1.02 [1.00, 1.05] | 1.06 [1.02, 1.12] | 24 of 48 | 3, 5, 18 |
+| 2 | after 16 evaluations | 48 | 1.33e-03 | 0.60 [0.36, 0.91] | 0.77 [0.60, 0.99] | 1.16 [0.93, 1.51] | 10 of 48 | 15, 42, 73 |
+| 4 | before batch 1 | 48 | 1.21e-01 | 1.04 [1.00, 1.08] | 1.03 [1.00, 1.07] | 1.05 [1.01, 1.09] | 25 of 48 | 19, 17, 97 |
+| 4 | after 16 evaluations | 48 | 3.53e-03 | 0.35 [0.24, 0.48] | 0.35 [0.24, 0.50] | 0.63 [0.45, 0.82] | 3 of 48 | 45, 110, 181 |
+| 8 | before batch 1 | 48 | 1.31e-01 | 0.98 [0.97, 1.00] | 0.97 [0.96, 0.99] | 0.99 [0.97, 1.01] | 10 of 48 | 89, 54, 413 |
+| 8 | after 16 evaluations | 48 | 1.06e-02 | 0.48 [0.36, 0.61] | 0.44 [0.33, 0.56] | 0.79 [0.72, 0.88] | 2 of 48 | 87, 153, 456 |
+
+How close the points of each batch are: batches with two points within 0.05 of each other (inputs in [-1, 1]^4), and the median over seeds of the closest pair's distance.
+
+| q | state | first runs' pending | corrected pending | fantasy | corrected pending, 16 restarts |
+|---|---|---|---|---|---|
+| 2 | before batch 1 | 0 of 48, 2.00 | 0 of 48, 2.00 | 1 of 48, 2.00 | 0 of 48, 2.00 |
+| 2 | after 16 evaluations | 11 of 48, 1.10 | 0 of 48, 1.63 | 5 of 48, 1.24 | 0 of 48, 1.25 |
+| 4 | before batch 1 | 0 of 48, 0.87 | 0 of 48, 0.94 | 8 of 48, 0.64 | 0 of 48, 0.75 |
+| 4 | after 16 evaluations | 15 of 48, 0.46 | 1 of 48, 0.55 | 15 of 48, 0.13 | 0 of 48, 0.43 |
+| 8 | before batch 1 | 1 of 48, 0.39 | 0 of 48, 0.48 | 20 of 48, 0.11 | 0 of 48, 0.39 |
+| 8 | after 16 evaluations | 13 of 48, 0.17 | 2 of 48, 0.34 | 30 of 48, 0.03 | 1 of 48, 0.21 |
+
+### Why corrected MC pending points fall behind late: gradients, MC samples and starting points (`grad_check.py`)
+
+Same late state as above. Second point, with x1 the shared first point: the largest gradient component of each acquisition at 128 Sobol points, and L-BFGS-B from the best 4 of them (how far it moves). Then two more corrected MC-pending batches, scored against the fantasy batch with the same 4096 samples: 512 MC samples instead of 64, and raw samples that add points near the 4 best observations and the pending points.
+
+| q | seeds | raw points with gradient < 1e-3: pending, fantasy | median L-BFGS-B move: pending, fantasy | second point, qEI([x1, x2]) pending / fantasy: median ratio; seeds where pending >= fantasy | batch qEI / fantasy batch: corrected pending | 512 MC samples | local starts | seconds per batch: 512 MC samples, local starts |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 48 | 0.02, 0.00 | 0.40, 0.69 | 0.88; 8 of 48 | 0.77 [0.60, 0.99] | 0.68 [0.49, 0.90] | 1.63 [1.28, 2.14] | 83, 4 |
+| 4 | 48 | 0.02, 0.00 | 0.43, 1.00 | 0.84; 8 of 48 | 0.35 [0.24, 0.50] | 0.30 [0.19, 0.47] | 1.12 [1.03, 1.25] | 277, 19 |
+| 8 | 48 | 0.03, 0.00 | 0.40, 1.02 | 0.74; 7 of 48 | 0.44 [0.33, 0.56] | 0.44 [0.33, 0.55] | 0.98 [0.90, 1.10] | 800, 58 |
 
 ## Scaling: one network qLogEI forward + backward (32 candidates, 128 base samples, one thread)
 

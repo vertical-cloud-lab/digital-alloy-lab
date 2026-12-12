@@ -31,12 +31,19 @@ FIG = HERE / "figures"
 FLOOR = 1e-6
 B = 2000
 RNG = np.random.default_rng(343)
+
+
+def boot_idx(n: int) -> np.ndarray:
+    """Bootstrap resamples of ``n`` seeds. The same ``n`` always gives the same resamples, so a
+    quantity reported in two tables (on the same seeds) has the same interval in both."""
+    return np.random.default_rng(343).integers(0, n, size=(B, n))
 QS = [1, 2, 4, 8]
 FULL = 70.0  # cost of one full evaluation (5 + 10 + 10 + 45)
 INIT_COST = 8 * FULL
 
 # palette: the validated reference categorical slots (dataviz skill), fixed order
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"
+DARK_BLUE, DARK_ORANGE = "#0e3d7e", "#b3470e"
 GRAY = "#8c8c8c"
 Q_RAMP = {1: "#84b9f3", 2: "#338ced", 4: "#1b64be", 8: "#0e3d7e"}  # ordinal blue, light to dark
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -161,9 +168,13 @@ def label_of(k) -> str:
     for tag, text in (("_tau1e-4", ", tau_max 1e-4"), ("_mc512", ", 512 MC samples")):
         if tag in v:
             v, extra = v.replace(tag, ""), extra + text
-    fixed = "_logmax" in v
+    local = "_local" in v  # step3.py --local-starts, run on the fixed qLogEI
+    v = v.replace("_local", "")
+    fixed = "_logmax" in v or local
     v = v.replace("_logmax", "")
     name = base.get(v, v) or ("sequential" if q == 1 else "MC pending points" if method == "pending" else "fantasy models")
+    if local:
+        name += ", local starts"
     if fam == "eifn" and method == "pending" and q > 1 and v == "saas" and not fixed:
         name += " (first runs: max over q in output units" + extra + ")"
     elif extra:
@@ -183,7 +194,7 @@ def pend(runs: dict, fam: str, q: int) -> tuple:
 def comparison_table(runs, fam, keys, ref, seeds, lines, mid_cost=None, title="", labels=None):
     """One row per key: final regret (geometric mean, CI), paired log10 difference against
     ``ref`` at ``mid_cost`` and at the full budget, seeds better than ``ref``, timing."""
-    idx = RNG.integers(0, len(seeds), size=(B, len(seeds)))
+    idx = boot_idx(len(seeds))
     lab = (lambda k: labels.get(k, label_of(k))) if labels else label_of
     head = "| q | method | final regret, geometric mean [95% CI] | median | arithmetic mean |"
     sep = "|---|---|---|---|---|"
@@ -229,7 +240,7 @@ def comparison_table(runs, fam, keys, ref, seeds, lines, mid_cost=None, title=""
 
 
 def draw_curves(ax, runs, fam, keys, styles, seeds, axis, grid, labels=None):
-    idx = RNG.integers(0, len(seeds), size=(B, len(seeds)))
+    idx = boot_idx(len(seeds))
     labels = labels or {}
     for k in keys:
         col, ls, lw, band = styles[k]
@@ -281,18 +292,93 @@ def step3(runs: dict, lines: list[str]) -> None:
     _step3_figures(runs, main_keys)
     _effect_of_q(runs, lines)
     _controls(runs, lines)
+    _local_starts(runs, lines)
 
 
-def paired_pending_fantasy(runs, fam, seeds, lines, pkeys, title):
+def _local_starts(runs, lines):
+    """EIFN batches with local starts (``step3.py --local-starts``): MC pending points and
+    fantasy models, each with BoTorch's default starts and with local starts, and the q = 1
+    reference with and without them (``--local-first``)."""
+    import matplotlib.pyplot as plt
+
+    def loc(q, m):
+        return ("eifn", q, m, "saas_local")
+
+    if not all(runs.get(loc(q, "pending")) for q in (2, 4, 8)):
+        return
+    keys = {q: [k for k in (pend(runs, "eifn", q), ("eifn", q, "fantasy", "saas"), loc(q, "pending"), loc(q, "fantasy"))
+                if runs.get(k)] for q in (2, 4, 8)}
+    seq = [k for k in (("eifn", 1, "pending", "saas"), loc(1, "pending")) if runs.get(k)]
+    seeds = seeds_common(runs, seq + [k for q in (2, 4, 8) for k in keys[q]])
+    if not seeds:
+        return
+    lines.append("### Local starts (EIFN)\n")
+    lines.append("Each greedy step after the first adds, to the 128 Sobol raw samples, 16 Gaussian perturbations (sd 0.05) "
+                 "of each of the 4 best observed points and of each point picked so far, and starts L-BFGS-B from the best "
+                 "4 raw samples (`step3.py --local-starts`). MC pending points and fantasy models get the same raw samples "
+                 "at a step with the same points picked so far; acquisitions, MC samples and restarts are unchanged. The "
+                 "first point of a batch is found as before, except in the q = 1 reference with local starts, whose one "
+                 "point per batch is searched around the 4 best observed points (`--local-first`).\n")
+    for q in (2, 4, 8):
+        comparison_table(runs, "eifn", seq + keys[q], ("eifn", q, "fantasy", "saas"), seeds, lines, mid_cost=1750.0,
+                         title=f"q = {q}, {len(seeds)} seeds; reference: fantasy models, default starts")
+    paired_pending_fantasy(runs, "eifn", seeds, lines, {q: loc(q, "pending") for q in (2, 4, 8)},
+                           f"Paired, MC pending points with local starts minus fantasy models with default starts "
+                           f"(log10 regret; negative: pending is better), {len(seeds)} seeds:\n")
+    if all(runs.get(loc(q, "fantasy")) for q in (2, 4, 8)):
+        paired_pending_fantasy(runs, "eifn", seeds, lines, {q: loc(q, "pending") for q in (2, 4, 8)},
+                               f"Paired, both with local starts: MC pending points minus fantasy models (log10 regret; "
+                               f"negative: pending is better), {len(seeds)} seeds:\n",
+                               fkeys={q: loc(q, "fantasy") for q in (2, 4, 8)})
+    if loc(1, "pending") in seq:
+        kk = [loc(1, "pending")] + [k for q in (2, 4, 8) for k in (loc(q, "pending"), loc(q, "fantasy")) if runs.get(k)]
+        comparison_table(runs, "eifn", kk, loc(1, "pending"), seeds, lines, mid_cost=1750.0,
+                         title=f"Every q with local starts, {len(seeds)} seeds; reference: q = 1 with local starts")
+
+    # hue is the method, as in the main figure (MC pending points blue, fantasy models orange);
+    # local starts are the darker, thicker step of the same hue; sequential gray. Validated with
+    # the dataviz validator, all pairs: CVD and normal-vision separation pass.
+    st = {("eifn", 1, "pending", "saas"): (GRAY, "-", 1.2, False), loc(1, "pending"): (GRAY, "--", 1.4, False)}
+    for q in (2, 4, 8):
+        st[pend(runs, "eifn", q)] = (BLUE, "-", 1.4, False)
+        st[("eifn", q, "fantasy", "saas")] = (ORANGE, "--", 1.4, False)
+        st[loc(q, "pending")] = (DARK_BLUE, "-", 2.2, True)
+        st[loc(q, "fantasy")] = (DARK_ORANGE, "--", 2.2, True)
+    labels = {loc(1, "pending"): "q = 1, sequential, local starts", ("eifn", 1, "pending", "saas"): "q = 1, sequential"}
+    fig, axes = plt.subplots(2, 3, figsize=(11, 6.6), sharey=True, squeeze=False)
+    for i, axis in enumerate(("cost", "wall")):
+        for j, q in enumerate((2, 4, 8)):
+            ax = axes[i, j]
+            style(ax)
+            ks = seq + keys[q]
+            grid = COST_GRID if axis == "cost" else wall_grid(runs, ks, seeds)
+            draw_curves(ax, runs, "eifn", ks, st, seeds, axis, grid, labels=labels)
+            if axis == "wall":
+                ax.set_xscale("log")
+            ax.set_title(f"EIFN, q = {q} ({len(seeds)} seeds)", fontsize=9, color=TEXT, loc="left")
+            ax.set_xlabel("cumulative cost" if axis == "cost" else "compute time after the initial fit (s, one core per run)",
+                          fontsize=8)
+            if j == 0:
+                ax.set_ylabel("log10 simple regret\n(mean over seeds, 95% CI)", fontsize=8)
+    h, lab = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lab, fontsize=8, frameon=False, loc="lower center", ncol=3)
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    fig.savefig(FIG / "orc_step3_local.png", dpi=150)
+    plt.close(fig)
+
+
+def paired_pending_fantasy(runs, fam, seeds, lines, pkeys, title, fkeys=None):
+    """Paired log10 regret of ``pkeys[q]`` minus ``fkeys[q]`` (default: fantasy models)."""
     c1, c2 = MID_COSTS[fam]
+    fkeys = fkeys or {q: (fam, q, "fantasy", "saas") for q in (2, 4, 8)}
     lines.append(title)
     lines.append(f"| q | at cost {c1:.0f} | at cost {c2:.0f} | at 2240 (full budget) | seeds where pending is better at 2240 (ties) | compute time, pending / fantasy |")
     lines.append("|---|---|---|---|---|---|")
-    idx = RNG.integers(0, len(seeds), size=(B, len(seeds)))
+    idx = boot_idx(len(seeds))
     if True:
         for q in (2, 4, 8):
             a = [runs[pkeys[q]][s] for s in seeds]
-            f = [runs[(fam, q, "fantasy", "saas")][s] for s in seeds]
+            f = [runs[fkeys[q]][s] for s in seeds]
             cells = []
             for c in (c1, c2, 2240.0):
                 d = np.array([curve(x, fam, np.array([c]), "cost")[0] - curve(y, fam, np.array([c]), "cost")[0] for x, y in zip(a, f)])
@@ -368,7 +454,7 @@ def _effect_of_q(runs, lines):
             ax = axes[i, j]
             style(ax)
             grid = COST_GRID if axis == "cost" else wall_grid(runs, pkeys, seeds)
-            idx = RNG.integers(0, len(seeds), size=(B, len(seeds)))
+            idx = boot_idx(len(seeds))
             for k in pkeys:
                 M = np.array([curve(runs[k][s], fam, grid, axis) for s in seeds])
                 m, lo, hi = boot_mean(M, idx)
@@ -466,7 +552,8 @@ def options_and_saasbo(runs: dict, runs_hd: dict, lines: list[str]) -> None:
                      fontsize=9, color=TEXT, loc="left")
         ax.set_xlabel("cumulative cost", fontsize=8)
         ax.set_ylabel("log10 simple regret\n(mean over seeds, 95% CI)", fontsize=8)
-        ax.legend(fontsize=7, frameon=False, loc="lower left")
+        # pKGFN's curves end at the bottom left of the panel, so its legend goes top right
+        ax.legend(fontsize=7, frameon=False, loc="lower left" if fam == "eifn" else "upper right")
     for j in range(n, rows * cols):
         axes[j // cols, j % cols].axis("off")
     fig.tight_layout()
@@ -767,18 +854,85 @@ def batch_check(lines: list[str]) -> None:
             rows = [r["states"][si] for r in recs if r["q"] == q and len(r["states"]) > si]
             if not rows:
                 continue
-            idx = RNG.integers(0, len(rows), size=(B, len(rows)))
+            idx = boot_idx(len(rows))
             f = np.array([x["fantasy"]["qei"] for x in rows])
             cells = []
             for name in ("old_pending", "pending", "pending_r16"):
                 v = np.array([x[name]["qei"] for x in rows])
                 d = np.log10(np.maximum(v, 1e-300)) - np.log10(np.maximum(f, 1e-300))
                 m, lo, hi = boot_ci(d, idx)
-                cells.append(f"{10 ** m:.3f} [{10 ** lo:.3f}, {10 ** hi:.3f}]")
+                cells.append(f"{10 ** m:.2f} [{10 ** lo:.2f}, {10 ** hi:.2f}]")
             pv = np.array([x["pending"]["qei"] for x in rows])
             secs = [np.mean([x[n]["seconds"] for x in rows]) for n in ("pending", "fantasy", "pending_r16")]
             lines.append(f"| {q} | {state} | {len(rows)} | {np.median(f):.2e} | {cells[0]} | {cells[1]} | {cells[2]} | "
                          f"{int((pv >= f * (1 - 1e-9)).sum())} of {len(rows)} | {secs[0]:.0f}, {secs[1]:.0f}, {secs[2]:.0f} |")
+    lines.append("")
+    lines.append("How close the points of each batch are: batches with two points within 0.05 of each other (inputs in "
+                 "[-1, 1]^4), and the median over seeds of the closest pair's distance.\n")
+    lines.append("| q | state | first runs' pending | corrected pending | fantasy | corrected pending, 16 restarts |")
+    lines.append("|---|---|---|---|---|---|")
+    for q in sorted({r["q"] for r in recs}):
+        for si, state in enumerate(("before batch 1", "after 16 evaluations")):
+            rows = [r["states"][si] for r in recs if r["q"] == q and len(r["states"]) > si]
+            cells = []
+            for name in ("old_pending", "pending", "fantasy", "pending_r16"):
+                mins = []
+                for x in rows:
+                    Xb = np.array(x[name]["X"])
+                    D = np.linalg.norm(Xb[:, None] - Xb[None], axis=-1)[np.triu_indices(len(Xb), 1)]
+                    mins.append(D.min())
+                mins = np.array(mins)
+                cells.append(f"{int((mins < 0.05).sum())} of {len(mins)}, {np.median(mins):.2f}")
+            lines.append(f"| {q} | {state} | " + " | ".join(cells) + " |")
+    lines.append("")
+
+
+def grad_check(lines: list[str]) -> None:
+    """``grad_check.py``: gradients and L-BFGS-B moves for the second point at the late state,
+    and two more corrected MC-pending batches (512 MC samples; local starts), compared with
+    ``batch_check.py``'s fantasy batch at the same state and with the same 4096 samples."""
+    recs = [json.loads(p.read_text()) for p in sorted((RES / "grad_check2").glob("q*_seed*.json"))]
+    bc = {(r["q"], r["seed"]): r for r in (json.loads(p.read_text()) for p in sorted((RES / "batch_check").glob("q*_seed*.json")))}
+    if not recs:
+        return
+    lines.append("### Why corrected MC pending points fall behind late: gradients, MC samples and starting points (`grad_check.py`)\n")
+    lines.append("Same late state as above. Second point, with x1 the shared first point: the largest gradient component of "
+                 "each acquisition at 128 Sobol points, and L-BFGS-B from the best 4 of them (how far it moves). Then two more "
+                 "corrected MC-pending batches, scored against the fantasy batch with the same 4096 samples: 512 MC samples "
+                 "instead of 64, and raw samples that add points near the 4 best observations and the pending points.\n")
+    lines.append("| q | seeds | raw points with gradient < 1e-3: pending, fantasy | median L-BFGS-B move: pending, fantasy | "
+                 "second point, qEI([x1, x2]) pending / fantasy: median ratio; seeds where pending >= fantasy | "
+                 "batch qEI / fantasy batch: corrected pending | "
+                 "512 MC samples | local starts | seconds per batch: 512 MC samples, local starts |")
+    lines.append("|---|---|---|---|---|---|---|---|---|")
+    for q in sorted({r["q"] for r in recs}):
+        rs = [r for r in recs if r["q"] == q and (q, r["seed"]) in bc]
+        if not rs:
+            continue
+        idx = boot_idx(len(rs))
+        gp = np.mean([r["pending"]["frac_grad_below_1e-3"] for r in rs])
+        gf = np.mean([r["fantasy"]["frac_grad_below_1e-3"] for r in rs])
+        mp = np.median([np.median(r["pending"]["climb"]["moved"]) for r in rs])
+        mf = np.median([np.median(r["fantasy"]["climb"]["moved"]) for r in rs])
+
+        def ratio(a, b):
+            d = np.log10(np.maximum(np.array(a), 1e-300)) - np.log10(np.maximum(np.array(b), 1e-300))
+            m, lo, hi = boot_ci(d, idx)
+            return f"{10 ** m:.2f} [{10 ** lo:.2f}, {10 ** hi:.2f}]"
+
+        late = [bc[(q, r["seed"])]["states"][1] for r in rs]
+        f = [x["fantasy"]["qei"] for x in late]
+        pp = np.array([r["pending"]["qei_pair"] for r in rs])
+        pf = np.array([r["fantasy"]["qei_pair"] for r in rs])
+        # a pair's qEI can be exactly 0 with 4096 samples late in a run, so no geometric mean here
+        rp = np.where(pf > 0, pp / np.where(pf > 0, pf, 1.0), np.where(pp > 0, np.inf, 1.0))
+        cells = [f"{np.median(rp):.2f}; {int((pp >= pf).sum())} of {len(rs)}",
+                 ratio([x["pending"]["qei"] for x in late], f),
+                 ratio([r["pending_mc512"]["qei"] for r in rs], f),
+                 ratio([r["pending_local"]["qei"] for r in rs], f)]
+        lines.append(f"| {q} | {len(rs)} | {gp:.2f}, {gf:.2f} | {mp:.2f}, {mf:.2f} | " + " | ".join(cells)
+                     + f" | {np.mean([r['pending_mc512']['seconds'] for r in rs]):.0f}, "
+                       f"{np.mean([r['pending_local']['seconds'] for r in rs]):.0f} |")
     lines.append("")
 
 
@@ -825,6 +979,7 @@ def main() -> None:
         options_and_saasbo(runs, runs_hd, lines)
         equivalence(runs, lines)
         batch_check(lines)
+        grad_check(lines)
     if args.part in ("all", "scaling"):
         scaling(lines)
     if args.part in ("all", "wilson"):
