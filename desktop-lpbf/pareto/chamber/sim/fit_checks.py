@@ -5,8 +5,11 @@ Saginaw's STEP. This script swaps parts of it for the alternatives and runs the 
 OCC boolean interference (a clash is a common volume over ft_checks.VOL_TOL), the beam cone (ft_model.beam_cone) and
 the lid's swing as an FCL sweep (ft_checks.fcl_sweep, as ft_checks.door_swing does it).
 
-  portal16  CH-16 as costed: 3/8 in. walls and the 39 angles of frame_fea.angle_layout() as L-sections, against FT-1's
+  portal16  CH-16 as costed: 3/8 in. walls and the 43 angles of frame_fea.angle_layout() as L-sections, against FT-1's
             parts, the beam cone, the lid's swing and each other.
+  flange    the head flanges of frame_fea's mk09 runs (the head hung by its entrance face from a flange on the head
+            plate: FT-1's two bolted gussets, four welded, six welded) against FT-1's parts with its gantry and MK-09
+            removed, the portal's plates and angles, and the beam cone.
   portal    CH-16: the bolted plate portal of frame_fea.py (FT1_PORTAL, with its front frame) in place of FT-1's gantry (parts.csv E4) and
             head mount (MK-09): the portal's plates against every other part, the beam cone against the plates, and
             the lid's swing with the plates in the way.
@@ -248,7 +251,7 @@ def run_portal(R):
 
 
 def run_portal16(R, tw=9.53):
-    """CH-16 as costed: the portal with 3/8 in. walls and its 39 angles, against FT-1's parts, the beam cone and the
+    """CH-16 as costed: the portal with 3/8 in. walls and its 43 angles, against FT-1's parts, the beam cone and the
     lid's swing; and the portal's own parts against each other (the angles must touch the plates, not cut into them)."""
     t0 = time.time()
     parts = built()
@@ -268,6 +271,40 @@ def run_portal16(R, tw=9.53):
                          angle_clashes=cl, angle_own_overlaps=own, angle_head_contacts=contacts, angle_flexible_routing=flex,
                          angle_bench_items=moved, angle_rigid_lines=through, beam=beam_hits(ang), lid_swing_with_angles=swing,
                          seconds=round(time.time() - t0), utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()))
+
+
+HEAD_ENTRANCE_X = -57.15             # the hurrySCAN's entrance face in ft_model (lens axis - P['head_obj_x'])
+
+
+def flange_parts(mk):
+    """A head flange of frame_fea's mk09 runs (the flange plate and its gussets) in FT-1's frame, moved to the head's real
+    entrance face: frame_fea centers the head on the lens axis (its entrance face at x -103.45), while ft_model's head
+    sits 46.3 mm toward +x (P['head_obj_x'] 57.15 from the lens axis)."""
+    import frame_fea as F
+    g = F.geo_plate_portal(slots=True, brackets=True, front=F.FT1_FRONT_OPENING, nbrk=5, tw=9.53, edges=3, layout=True,
+                           foot_l=80.0, mk09=mk, **F.FT1_PORTAL)
+    dv = cq.Vector(HEAD_ENTRANCE_X + F.S.HEAD["size"][0] / 2.0, AXIS_Y, HEAD_BOTTOM - F.Z_HB)
+    return [P_(m["name"], m["bodies"][0][1].translate(dv)) for m in g["G"] if m["name"].startswith("head flange")]
+
+
+def run_flange(R, tw=9.53):
+    """The head flanges (mk09: FT-1's way, 2 bolted gussets; mk09w: 4 welded; mk09w2: 6 welded, 2 of them beside the
+    head) against FT-1's parts (its gantry and MK-09 removed, as for the portal), the portal's plates and angles (they
+    should only touch), and the beam cone."""
+    import frame_fea as F
+    t0 = time.time()
+    kept = [p for p in built() if getattr(p, "pid", "") not in REPLACED_BY_PORTAL]
+    own = portal_parts(tw) + angle_parts(tw)[0]
+    V = {}
+    for key, mk in (("mk09", True), ("mk09w", F.MK09W), ("mk09w2", F.MK09W2)):
+        fl = flange_parts(mk)
+        cl = clashes_of(fl, kept)
+        head = [c for c in cl if c["b"].startswith(("SCANLAB hurrySCAN", "LINOS"))]
+        flex = [c for c in cl if any(f in c["b"] for f in FLEX) and c not in head]
+        V[key] = dict(parts=[p.name for p in fl], clashes=[c for c in cl if c not in head and c not in flex], head=head,
+                      flexible_routing=flex, own_overlaps=clashes_of(fl, own), beam=beam_hits(fl))
+        print(key, len(V[key]["clashes"]), len(head), len(flex), len(V[key]["own_overlaps"]), flush=True)
+    R["flange"] = dict(state=STATE, variants=V, seconds=round(time.time() - t0), utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()))
 
 
 def wiegmann_parts(step_path, label):
@@ -385,6 +422,28 @@ def write_md(R):
                                                        else "; ".join(f"{b['part']}: {b['hit_mm3']} mm³" for b in q['beam'] if b['hit_mm3'])),
               f"- **Lid swing with the plates and the angles:** free to {q['lid_swing_with_angles']['last_free_deg']:.0f}°"
               + (f"; first contact {q['lid_swing_with_angles']['first_contact']['contacts'][:3]}" if q['lid_swing_with_angles']['first_contact'] else ""), ""]
+    fq = R.get("flange")
+    if fq:
+        names = {"mk09": "FT-1's way: 2 gussets 80 mm deep, bolted", "mk09w": "4 gussets 120 mm deep outside, welded",
+                 "mk09w2": "the same and 2 gussets 100 mm deep beside the head, welded"}
+        L += ["## The head flange: the scan head hung by its entrance face on the portal's head plate", "",
+              "The hurrySCAN mounts by its entrance face (M6 screws and 6 h6 pins, FT-1's MK-09a), so on the portal it hangs from "
+              "a 12 mm 6061 flange (278 x 120, FT-1's turret opening through its bottom edge) standing on the head plate, as "
+              "frame_fea's `_mk09` runs model it. Here the flange stands on the head's real entrance face (x -57.15 in FT-1's "
+              "model; frame_fea centers the head on the lens axis, 46.3 mm further toward -x). Checked against FT-1's parts with "
+              "its gantry and MK-09 removed, the portal's plates and angles, and the beam cone.", "",
+              "| Flange | Clashes with rigid FT-1 parts | With the head or its lens | Cables and hoses | Cutting the portal's plates or angles | Beam cone |",
+              "|---|---|---|---|---|---|"]
+        for k, v in fq["variants"].items():
+            bm = min(v["beam"], key=lambda b: b["clearance_mm"]) if v["beam"] else None
+            L.append(f"| {names.get(k, k)} (`{k}`) | {len(v['clashes'])}"
+                     + (": " + "; ".join(f"{c['a']} / {c['b'][:50]} ({c['volume_mm3']} mm³)" for c in v["clashes"][:6]) if v["clashes"] else "")
+                     + f" | {len(v['head'])}" + (": " + "; ".join(f"{c['a']} / {c['b'][:40]} ({c['volume_mm3']} mm³)" for c in v["head"][:4]) if v["head"] else "")
+                     + f" | {len(v['flexible_routing'])}" + (" (" + "; ".join(sorted({c['a'] + ' / ' + c['b'][:30] for c in v['flexible_routing']}))[:300] + ")" if v["flexible_routing"] else "")
+                     + f" | {len(v['own_overlaps'])}" + (": " + "; ".join(f"{c['a']} / {c['b']} ({c['volume_mm3']} mm³)" for c in v["own_overlaps"][:4]) if v["own_overlaps"] else "")
+                     + " | " + (f"clear; nearest {bm['part']}, {bm['clearance_mm']} mm" if bm and all(b['hit_mm3'] == 0 for b in v['beam'])
+                                else "; ".join(f"{b['part']}: {b['hit_mm3']} mm³" for b in v['beam'] if b['hit_mm3'])) + " |")
+        L.append("")
     for k, w in R.items():
         if not k.startswith("wiegmann_"):
             continue
@@ -418,6 +477,11 @@ def main():
         JSON.write_text(json.dumps(R, indent=1, default=str))
         write_md(R)
         print("portal16 done", flush=True)
+    if "flange" in args:
+        run_flange(R)
+        JSON.write_text(json.dumps(R, indent=1, default=str))
+        write_md(R)
+        print("flange done", flush=True)
     if "wiegmann" in args:
         for path in args[args.index("wiegmann") + 1:]:
             run_wiegmann(R, [path])

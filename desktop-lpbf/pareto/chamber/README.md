@@ -296,8 +296,8 @@ kind of source its metrics rest on.
   - the outlines alone: $1,687 and $1,016, and $2,248 for the first, all-1/2 in. set.
 
   The angles, screws and anchors are estimates. OSH Cut prices only through a cart, and this run's rules exclude
-  adding to carts. Xometry's instant
-  quote needs a CAD upload in a browser session, which this run did not do. The other laser-cut parts (the tub,
+  adding to carts. Xometry's instant quote, after a DXF upload, asks for a business e-mail before it shows any price
+  (checked 2026-12-12 about 10:42 UTC), so this run stopped there. The other laser-cut parts (the tub,
   the riser, the flat lids) are scaled from the repo's OSH Cut quotes of 2026-12-11. The weldment prices and the
   weld shop's lead are estimates.
 - **Vacuum chambers:**

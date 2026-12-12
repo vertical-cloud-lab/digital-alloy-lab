@@ -1233,5 +1233,243 @@
   },
   "seconds": 294,
   "utc": "2026-12-12 10:34"
+ },
+ "flange": {
+  "state": "FT-1",
+  "variants": {
+   "mk09": {
+    "parts": [
+     "head flange (MK-09a style)",
+     "head flange gusset y-133",
+     "head flange gusset y133"
+    ],
+    "clashes": [
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)",
+      "volume_mm3": 1422.4
+     },
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "hurrySCAN labels: type plate, SCAN check, socket names",
+      "volume_mm3": 40.7
+     },
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "+-15 V plug at the head (DB-9) [plug]",
+      "volume_mm3": 482.6
+     }
+    ],
+    "head": [],
+    "flexible_routing": [
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "volume_mm3": 2550.7
+     }
+    ],
+    "own_overlaps": [],
+    "beam": [
+     {
+      "part": "head flange (MK-09a style)",
+      "hit_mm3": 0.0,
+      "clearance_mm": 61.9
+     },
+     {
+      "part": "head flange gusset y-133",
+      "hit_mm3": 0.0,
+      "clearance_mm": 143.3
+     },
+     {
+      "part": "head flange gusset y133",
+      "hit_mm3": 0.0,
+      "clearance_mm": 126.9
+     }
+    ]
+   },
+   "mk09w": {
+    "parts": [
+     "head flange (MK-09a style)",
+     "head flange gusset y-133",
+     "head flange gusset y-94",
+     "head flange gusset y34",
+     "head flange gusset y133"
+    ],
+    "clashes": [
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)",
+      "volume_mm3": 1422.4
+     },
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "hurrySCAN labels: type plate, SCAN check, socket names",
+      "volume_mm3": 40.7
+     },
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "+-15 V plug at the head (DB-9) [plug]",
+      "volume_mm3": 482.6
+     },
+     {
+      "a": "head flange gusset y34",
+      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+      "volume_mm3": 2166.1
+     },
+     {
+      "a": "head flange gusset y34",
+      "b": "+-15 V plug at the head (DB-9) [plug]",
+      "volume_mm3": 468.7
+     },
+     {
+      "a": "head flange gusset y34",
+      "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+      "volume_mm3": 104.1
+     }
+    ],
+    "head": [],
+    "flexible_routing": [
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "volume_mm3": 2550.7
+     },
+     {
+      "a": "head flange gusset y34",
+      "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "volume_mm3": 578.1
+     }
+    ],
+    "own_overlaps": [],
+    "beam": [
+     {
+      "part": "head flange (MK-09a style)",
+      "hit_mm3": 0.0,
+      "clearance_mm": 61.9
+     },
+     {
+      "part": "head flange gusset y-133",
+      "hit_mm3": 0.0,
+      "clearance_mm": 143.3
+     },
+     {
+      "part": "head flange gusset y-94",
+      "hit_mm3": 0.0,
+      "clearance_mm": 110.9
+     },
+     {
+      "part": "head flange gusset y34",
+      "hit_mm3": 0.0,
+      "clearance_mm": 70.3
+     },
+     {
+      "part": "head flange gusset y133",
+      "hit_mm3": 0.0,
+      "clearance_mm": 126.9
+     }
+    ]
+   },
+   "mk09w2": {
+    "parts": [
+     "head flange (MK-09a style)",
+     "head flange gusset y-133",
+     "head flange gusset y-94",
+     "head flange gusset y34",
+     "head flange gusset y133",
+     "head flange gusset in y-86",
+     "head flange gusset in y86"
+    ],
+    "clashes": [
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)",
+      "volume_mm3": 1422.4
+     },
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "hurrySCAN labels: type plate, SCAN check, socket names",
+      "volume_mm3": 40.7
+     },
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "+-15 V plug at the head (DB-9) [plug]",
+      "volume_mm3": 482.6
+     },
+     {
+      "a": "head flange gusset y34",
+      "b": "hurrySCAN input plate's rail (on the head's 2 x M6)",
+      "volume_mm3": 2166.1
+     },
+     {
+      "a": "head flange gusset y34",
+      "b": "+-15 V plug at the head (DB-9) [plug]",
+      "volume_mm3": 468.7
+     },
+     {
+      "a": "head flange gusset y34",
+      "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+      "volume_mm3": 104.1
+     },
+     {
+      "a": "head flange gusset in y-86",
+      "b": "hurrySCAN labels: type plate, SCAN check, socket names",
+      "volume_mm3": 55.2
+     }
+    ],
+    "head": [],
+    "flexible_routing": [
+     {
+      "a": "head flange (MK-09a style)",
+      "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "volume_mm3": 2550.7
+     },
+     {
+      "a": "head flange gusset y34",
+      "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+      "volume_mm3": 578.1
+     }
+    ],
+    "own_overlaps": [],
+    "beam": [
+     {
+      "part": "head flange (MK-09a style)",
+      "hit_mm3": 0.0,
+      "clearance_mm": 61.9
+     },
+     {
+      "part": "head flange gusset y-133",
+      "hit_mm3": 0.0,
+      "clearance_mm": 143.3
+     },
+     {
+      "part": "head flange gusset y-94",
+      "hit_mm3": 0.0,
+      "clearance_mm": 110.9
+     },
+     {
+      "part": "head flange gusset y34",
+      "hit_mm3": 0.0,
+      "clearance_mm": 70.3
+     },
+     {
+      "part": "head flange gusset y133",
+      "hit_mm3": 0.0,
+      "clearance_mm": 126.9
+     },
+     {
+      "part": "head flange gusset in y-86",
+      "hit_mm3": 0.0,
+      "clearance_mm": 92.0
+     },
+     {
+      "part": "head flange gusset in y86",
+      "hit_mm3": 0.0,
+      "clearance_mm": 76.4
+     }
+    ]
+   }
+  },
+  "seconds": 300,
+  "utc": "2026-12-12 11:08"
  }
 }

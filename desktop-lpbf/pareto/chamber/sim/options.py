@@ -204,6 +204,11 @@ PORTAL_HW = it("43 aluminum angles, 2 x 2 x 1/4 in. 6061: 23 of 100 mm (12 at th
                "the plates' taps (M8 x 16 into 3/8 in. aluminum, M8 x 14 into 1/4 in. steel, M8 x 20 into the head plate); 40 bench anchors",
                180.0, 300.0, 500.0,
                "estimate (McMaster-class hardware)", "estimate")
+HEAD_FLANGE = it("the scan head's flange (the head hangs by its entrance face, as on FT-1's MK-09a): 1/2 in. 6061, a 278 x 120 flange with FT-1's "
+                 "turret opening and 6 gussets (4 outside, 120 mm deep; 2 beside the head, 100 mm deep), laser-cut with the plates, TIG-welded "
+                 "at BYU or a local shop, the head face skimmed flat after welding; M6 and 6 mm pin holes to SCANLAB's drawing; screws into "
+                 "the head plate (not drawn)", 250.0, 450.0, 900.0,
+                 "estimate (laser-cut parts and a weld job; neither quoted)", "estimate")
 
 
 def options():
@@ -480,7 +485,7 @@ def options():
         q = PORTAL_QUOTES[v]
         steel = v.startswith("st")
         fl = f"portal_ft1_front5_{v}"                 # one spring set a plate edge, at its centroid (feet: both legs sprung)
-        # the expected model: the design's layout (frame_fea.angle_layout, the 39 angles the plates are drilled for), every
+        # the expected model: the design's layout (frame_fea.angle_layout, the 43 angles the plates are drilled for), every
         # angle its own member with one spring set; else the earlier, smaller angles (3 or 2 an edge, 5 foot brackets a wall)
         f80 = bool(frame(f"portal_ft1_front5_{v}_L3j_f80", "middle", True))
         lay = f80 or bool(frame(f"portal_ft1_front4_{v}_L3j", "middle", True))
@@ -503,7 +508,18 @@ def options():
         pj_o = {c: frame(f"portal_ft1_front5_{v}_e{no}j", c, True) for c in CASES[:3]}
         p2_o = {c: frame(f"portal_ft1_front5_{v}_e{no}", c, True) for c in CASES[:3]}
         tq = PORTAL_TAPPED.get(v)
-        items = [items4[0]] + COMMON_LID + [portal_item(v), PORTAL_HOLES, PORTAL_HW, RAILS16] + ([PAINT_ST] if steel else [])
+        # how the head attaches: it hangs by its entrance face (M6 screws and pins, FT-1's MK-09a) from a flange on the head
+        # plate (frame_fea's _mk09 runs): FT-1's way (2 bolted gussets), 4 welded gussets, or 6 welded (2 beside the head)
+        FL = (("mk09", "FT-1's way, 2 gussets 80 mm deep, bolted"), ("mk09w", "4 gussets 120 mm deep, welded"),
+              ("mk09w2", "6 gussets, 2 of them beside the head, welded"))
+        hf = {k: {c: frame(f"{fr}_{k}", c, True) for c in CASES[:3]} for k, _ in FL}
+        hfh = {k: frame(f"{fr}_{k}", "middle", False) for k, _ in FL}
+        p2k = f"portal_ft1_front5_{v}_L3_f80" if f80 else f"portal_ft1_front4_{v}_L3"
+        hf2 = {k: {c: frame(f"{p2k}_{k}", c, True) for c in CASES[:3]} for k, _ in FL}
+        hfl = bool(hf["mk09w2"].get("middle"))           # the design's flange was simulated on this portal
+        fd = hf["mk09w2"] if hfl else pf
+        items = ([items4[0]] + COMMON_LID + [portal_item(v), PORTAL_HOLES, PORTAL_HW, RAILS16] + ([HEAD_FLANGE] if hfl else [])
+                 + ([PAINT_ST] if steel else []))
         walls = "1/4 in. mild steel" if steel else "3/8 in. 6061"
         others = (f"One spring set a plate edge instead (lumped): {slash(pl, CASES[:4])} with these walls; with 1/2 in. 6061 walls: {slash(p13, CASES[:3])} (the plates ${2 * PORTAL_QUOTES['al13']['side'] + PORTAL_QUOTES['al13']['back'] + PORTAL_QUOTES['al13']['front'] + PORTAL_QUOTES['al13']['head']:,.0f}); "
                   f"with 1/2 in. walls and 3 foot angles a wall: {slash(p3, CASES[:3])}. "
@@ -515,22 +531,27 @@ def options():
                  "and hands; a 1/2 in. 6061 head plate) joined by 23 aluminum angles inside (3 at each vertical corner, 11 under the head plate) and bolted to the "
                  + ("bench through five 80 mm foot angles a wall" if f80 else "bench through 4 foot angles a wall")
                  + ", every screw into a hole SendCutSend taps (no nuts), in place of the 80/20 gantry"
+                 + ("; the scan head hung by its entrance face from a 12 mm flange with six welded gussets on the head plate" if hfl else "")
                  + ("; the steel walls primed and painted" if steel else ""),
             "AutomationDirect (Hubbell-Wiegmann); SendCutSend (portal plates, laser-cut); Edmund Optics; McMaster (angles, screws); Digi-Key",
             f"SSN4161208; portal plates PP-1..5 ({q['walls']} walls; cad/portal_plates.py, "
-            + (f"cad/out/{tq['set']}/portal_*.dxf, drilled and tapped" if tq else "cad/out/portal_*.dxf") + "); Edmund 29-606; MK-02; MK-10; D4NS-2CF",
-            items, (70, 160, 270), (4, 9, 21),
-            "box '11 Available' at AutomationDirect; plates "
+            + (f"cad/out/{tq['set']}/portal_*.dxf, drilled and tapped" if tq else "cad/out/portal_*.dxf") + "); "
+            + ("head flange (frame_fea MK09W2; not drawn); " if hfl else "") + "Edmund 29-606; MK-02; MK-10; D4NS-2CF",
+            items, (70, 160, 270), (6, 11, 25) if hfl else (4, 9, 21),
+            ("the head flange: cut with the plates, then welded (2-7 days at a local shop, or sooner at BYU) and skimmed flat (1 day) (estimate); " if hfl else "")
+            + "box '11 Available' at AutomationDirect; plates "
             + (f"'Arrives as soon as: {tq['arrives']}' at SendCutSend, drilled and tapped (4 days, read {tq['read']}); " if tq else
                f"'Arrives as soon as: Tue, Dec 15' at SendCutSend (3 days, read {q['read']}); ")
             + "the Edmund window's stock is the risk, as CH-01",
-            (17.5 if steel else 17.0) if tq else (15.5 if steel else 15.0),
+            ((17.5 if steel else 17.0) if tq else (15.5 if steel else 15.0)) + (2.0 if hfl else 0.0),
             ("box holes as CH-01 and 2 floor studs cut (6.5 h); order the plates (0.5 h: the DXFs are drawn, holes and taps included); portal: cut 43 "
              "angles from stock and drill them from a jig for each length (2.5 h), 132 screws into the plates' taps, 40 bench anchors, square and "
              "shim the head plate (4 h); tap the head plate for the scan head (0.5 h); " if tq else
              "box holes as CH-01 and 2 floor studs cut (6.5 h); draw the screw holes into the DXFs and order (1 h); portal: 24 edge angles, "
              "20 foot angles, bench anchors, square and shim the head plate (5 h); ")
             + ("prime and paint the steel walls (0.5 h); " if steel else "")
+            + ("the head flange: skim its head face flat after welding, drill the head's M6 and pin holes to SCANLAB's drawing, and screw it "
+               "to the head plate (2 h); " if hfl else "")
             + ("move the bench items behind the box, shorten the exhaust HEPA's cradle and raise the HEPA 6 mm, and drill the back wall for "
                "exhaust line 2 (2 h); tube and switch (1 h) (estimate)" if tq else
                "move the bench items behind the box and drill the back wall for exhaust line 2 (1.5 h); tube and switch (1 h) (estimate)"),
@@ -544,8 +565,16 @@ def options():
                               "the back wall's foot angles stand where the bench items that move anyway stood; 5 cables re-route over foot angles; the +x "
                               "wall's back foot angle lands 17 mm on the exhaust HEPA's cradle and 3 mm under the HEPA, so the cradle is cut 20 mm shorter "
                               "at its -x end and the HEPA raised 6 mm (the tee's 3/4 in. stub cut 6 mm shorter, a 6 mm shim under the cradle)",
-             "frame_first_mode_hz": pf.get("middle"), "frame_first_mode_head_only_hz": ph.get("middle"),
-             "frame_first_mode_range_hz": ((f"full head, the design's {43 if f80 else 39} angles (frame_fea.angle_layout: 3 at each vertical corner, 11 under "
+             "frame_first_mode_hz": fd.get("middle"), "frame_first_mode_head_only_hz": hfh["mk09w2"] if hfl else ph.get("middle"),
+             "head_attachment": (("the hurrySCAN hangs by its entrance face (M6 screws and 6 h6 pins, FT-1's MK-09a), from a 12 mm 6061 flange "
+                                  "278 x 120 standing on the head plate, tied to the flange only (frame_fea _mk09 runs). Full head, soft/middle/stiff, "
+                                  "one spring set an angle: " + "; ".join(f"{d}: {slash(hf[k], CASES[:3])}" for k, d in FL if hf[k].get("middle"))
+                                  + ". Both legs of every angle sprung: " + "; ".join(f"{d}: {slash(hf2[k], CASES[:3])}" for k, d in FL if hf2[k].get("middle"))
+                                  + f". With the head's base tied to the head plate instead (the portal alone): {slash(pf, CASES[:3])}") if hfl else
+                                 "not simulated with the head hung by its entrance face; the values tie the head's base to the head plate"),
+             "frame_first_mode_range_hz": (((f"full head, the head hung by its entrance face from a flange with six welded gussets: {slash(fd, CASES[:3])}"
+                                             + (f" ({slash(hf2['mk09w2'], CASES[:3])} with both legs of every angle sprung)" if hf2["mk09w2"].get("middle") else "")
+                                             + ". With the head's base tied to the head plate instead, the portal alone: ") if hfl else "") + (f"full head, the design's {43 if f80 else 39} angles (frame_fea.angle_layout: 3 at each vertical corner, 11 under "
                                             f"the head plate, {'five 80 mm' if f80 else 'four 100 mm'} foot angles a wall; the angles the plates are drilled "
                                             f"for), each its own member with one spring set: {slash(pf, CASES[:3])}"
                                             + (f". With both legs of every angle sprung (two joints in series): {slash(p2, CASES[:3])}" if p2.get("middle") else "")
@@ -563,7 +592,9 @@ def options():
                                            + ". ") if angles else
                                           (f"full head: {slash(pf, CASES[:4])} at every plate edge and at 5 foot angles a wall"
                                            + (f"; {pf['rigid']} rigid" if pf.get("rigid") else "") + ". ")) + others,
-             "frame_basis": (f"out/frame_fea.json {fr} (CalculiX, the repo's ft_joints springs; FT-1's real positions, 608 mm walls from the bench taken as rigid). "
+             "frame_basis": ((f"out/frame_fea.json {fr}_mk09w2 (the head hung by its entrance face from a flange with six welded gussets; the welds held "
+                              "stiff, the flange's and the gussets' feet each one spring set on the head plate) and " if hfl else "out/frame_fea.json ")
+                             + f"{fr} (CalculiX, the repo's ft_joints springs; FT-1's real positions, 608 mm walls from the bench taken as rigid). "
                              + ("The plates stand 1 mm apart and meet only through their angles, each its own member with one spring set where it meets the plate it "
                                 "is not on, as the repo's gantry model gives each bracket one joint"
                                 + (" (the angles drawn as solid 50.8 mm square blocks 100 mm long, their density scaled to the angle's mass)" if lay else "")
@@ -572,13 +603,19 @@ def options():
                              + "Expected = the middle case, as for every bolted mount in this table. The joint springs don't depend on the plates' thickness, so the "
                                "thinner walls' joints are taken as stiff as the 1/2 in. walls'; a thinner plate's real joint is somewhat softer"
                              + ("; the steel walls' angle runs use 14 mm elements, because ccx rejected the 12 and 13 mm meshes of the 6.35 mm walls" if steel and angles else "")),
-             "frame_ok": bool((pf.get("middle") or 0) >= 60), "lid_opening": "as FT-1 (the lid's swing is limited by the head and camera, about 24-26 degrees); see out/fit_checks.md",
+             "frame_ok": bool((fd.get("middle") or 0) >= 60), "lid_opening": "as FT-1 (the lid's swing is limited by the head and camera, about 24-26 degrees); see out/fit_checks.md",
              "portal_walls": q["walls"], "portal_mass_kg": (tq or q)["kg"],
              "portal_angles": (("43 of 2 x 2 x 1/4 in. 6061: 23 of 100 mm (12 at the inside corners, 11 under the head plate) and 20 foot angles of "
                                 "80 mm, 5 a wall" if f80 else "39 of 2 x 2 x 1/4 in. 6061, 100 mm long: 12 at the inside corners, 11 under the head "
                                 "plate, 16 at the feet") + " (cad/out/" + tq["set"] + "/holes.json)") if tq else "24 edge angles and 20 foot angles (estimate)"},
             "simulation", "https://www.automationdirect.com/pn/SSN4161208", "2026-12-12T07:06Z",
-            "The plates act as shear walls; the open front lets the head plate swing sideways about the back wall (the open portal's first mode), which the front frame closes. "
+            ((f"The head hangs by its entrance face, as on FT-1, so its flange on the head plate sets the first mode: {hf['mk09w2'].get('middle')} Hz at "
+              f"middle joints with six welded gussets (two beside the head), {hf['mk09w'].get('middle')} with four, and {hf['mk09'].get('middle')} "
+              f"FT-1's way, with two bolted gussets; the portal alone, with the head's base tied to its plate, gives {pf.get('middle')}. ")
+             if hfl and hf["mk09w"].get("middle") and hf["mk09"].get("middle") else
+             (f"The head hangs by its entrance face, as on FT-1: with a flange with six welded gussets on the head plate it gives {hf['mk09w2'].get('middle')} Hz "
+              f"at middle joints; the portal alone, with the head's base tied to its plate, gives {pf.get('middle')}. ") if hfl else "")
+            + "The plates act as shear walls; the open front lets the head plate swing sideways about the back wall (the open portal's first mode), which the front frame closes. "
             + (f"With every angle its own joint it gives {pf.get('middle')} Hz at middle joints; if both legs of each angle count as joints in series, "
                f"{p2.get('middle')} Hz. " if angles and p2.get("middle") else "")
             + (f"Three angles an edge instead of two raise these from {pj_o.get('middle')} and {p2_o.get('middle')} Hz, for about $50 of angles. "
