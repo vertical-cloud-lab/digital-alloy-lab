@@ -68,6 +68,11 @@ Run of 2026-12-12 20:25 UTC: **380,211 designs where BYU only assembles, 207,361
   and is the cheapest point. A new one (L1v1) is about 19 weeks out. The other 120 V unit, a used 200 W YLR-200-AC
   (L1v3, an unverified eBay listing), reaches 6.7 weeks but scores only 0.61 and is a card order of up to $6,500
   ([§ The 120 V laser](#the-120-v-ylr-300-ac)).
+- **Letting BYU's shop make parts gains almost nothing.** With the shop allowed
+  ([`front/with_shop/`](front/with_shop/front.csv), 887,091 designs), all 46 points here stay on the front. The shop
+  adds 9 more, all one-person builds with 42 shop hours: each reaches first print 0.1 weeks before its
+  assemble-only twin (7.3 against 7.4 weeks to coupons, 8.0 against 8.1 to bars), at about the same all-in (under
+  $500 more). It makes neither the fastest points faster nor the cheapest cheaper.
 - **Four things each hold the pick's first print at days 20–23, so pulling in any one alone doesn't move it:** Facilities'
   cooling tie-in, EKSMA's out-of-stock dump, the service barrier's purchase order and the field evaluation. With all
   four pulled in and the used laser passing its bench test, the fastest real part reaches **5.3 weeks** and the pick
