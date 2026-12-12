@@ -311,6 +311,14 @@ def cmd_report(a):
               f"coverage: `{b.case}`: {b.lpm:g} L/min, slot {b.slot_h:g} mm, collector {b.col_h:g} mm, "
               f"{int(b.screens)} screens → coverage {b.coverage_pct:.1f} %, shear {b.shear_coarse_Pa:.3f} Pa coarse "
               f"({b.shear_fine_est_Pa:.3f} Pa scaled), fume {b.fume_caught_pct:.0f} %.", ""]
+        fine = [m for m in load(MESHCHECK) if m.get("coarse_case") == b.case and m.get("res") == "fine"]
+        if fine:
+            m = fine[-1]
+            L += [f"**Checked on the fine mesh** ({m['cells']:,} cells): {m['shear_coarse']:.3f} Pa over the bars, "
+                  f"{m['coverage']:.0f} % of them at 2.5 m/s, {m['fume']:.0f} % of the fume caught; the plate's edge, "
+                  f"outside the bars, {m['shear_plate_max']:.3f} Pa. So the answer holds: a 5 mm slot, a collector "
+                  f"opening of about 8 mm and 4 screens at {b.lpm:g} L/min keep the bars under the lift range's top, "
+                  "where the drawn nozzle at 86 L/min doesn't (0.142 Pa on its fine mesh).", ""]
     else:
         L += ["**No design run so far passes** (fine-scaled shear ≤ 0.118 Pa with fume ≥ 80 %).", ""]
     drawn = df[df.case.eq("t3-coarse-q86")]

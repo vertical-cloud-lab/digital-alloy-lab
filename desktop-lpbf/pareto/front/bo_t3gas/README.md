@@ -10,6 +10,8 @@ Made by [`../bo_t3gas.py`](../bo_t3gas.py) from [`runs.jsonl`](runs.jsonl) and [
 
 **Best design that passes** (fine-scaled shear ≤ 0.118 Pa, fume ≥ 80 %), most coverage: `bo06-1`: 90.4 L/min, slot 5 mm, collector 7.92 mm, 4 screens → coverage 85.7 %, shear 0.084 Pa coarse (0.097 Pa scaled), fume 86 %.
 
+**Checked on the fine mesh** (1,571,295 cells): 0.093 Pa over the bars, 91 % of them at 2.5 m/s, 94 % of the fume caught; the plate's edge, outside the bars, 0.129 Pa. So the answer holds: a 5 mm slot, a collector opening of about 8 mm and 4 screens at 90.4 L/min keep the bars under the lift range's top, where the drawn nozzle at 86 L/min doesn't (0.142 Pa on its fine mesh).
+
 **What the cases show:**
 
 - The drawn nozzle at its 86 L/min puts 0.143 Pa on the bars once scaled to the fine mesh (0.123 Pa coarse; the repo's own fine mesh read 0.142 Pa), over the lift range's top. Turning the flow down to 70 L/min brings it under (0.097 Pa) but leaves only 33 % of the bars in the 2.5 m/s sheet.
