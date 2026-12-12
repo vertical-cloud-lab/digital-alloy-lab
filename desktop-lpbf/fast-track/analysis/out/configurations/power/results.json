@@ -1,0 +1,4688 @@
+{
+ "records": [
+  {
+   "config": "FT-0",
+   "metric": "machine_branch_peak",
+   "value": 12.3,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "cad/ft_electrical.py power_budget()",
+   "note": "warm-up, every heater on, the PC at nameplate maximum; SDR-240-24 0.34 A, HDR-150-15 3.2 A, HDR-60-5 0.42 A, LRS-350-24 5.39 A, PC (180 W supply, max input) 3.0 A. ft_electrical counts six cartridges for FT-0; parts.csv H1 gives FT-0 the plate's two, which would make the peak about 8.7 A (12.3 - 5.39 + 2 x 50 W / 0.88 / (115 V x 0.55))"
+  },
+  {
+   "config": "FT-0",
+   "metric": "machine_branch_held",
+   "value": 8.0,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "cad/ft_electrical.py power_budget()",
+   "note": "the same with the heaters at their held load; the limit for a continuous load on a 15 A branch is 12 A"
+  },
+  {
+   "config": "FT-0",
+   "metric": "machine_branch_fits_15A_outlet",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "peak at or under 15 A and held at or under 12 A at 115 V. control/power-budget.csv's older sum of rated inputs for the T3 bed is 15.2 A (it adds the monitoring adapters and a larger PC), which would ask for a 20 A branch"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heater_supply",
+   "value": "LRS-350-24",
+   "unit": "",
+   "status": "from repo",
+   "source": "cad/ft_electrical.py contents()",
+   "note": "6 x 50 W cartridges at 24 V"
+  },
+  {
+   "config": "FT-0",
+   "metric": "machine_branch_typical",
+   "value": 415,
+   "unit": "W",
+   "status": "estimate",
+   "source": "control/power-budget.csv (circuit B) + analysis/out/fea",
+   "note": "typical watts while building: PC 200, scan head 60, 24 V control 70, Pi 10, instruments 10, heaters 57 W held / supply efficiency"
+  },
+  {
+   "config": "FT-0",
+   "metric": "laser_circuit_planned",
+   "value": "208/240 V two-pole 15 A: 10 A on the planned laser's label (L1)",
+   "unit": "",
+   "status": "from repo",
+   "source": "control/README.md section 3",
+   "note": "IPG asks for a breaker of no more than 20 A and a disconnect within reach"
+  },
+  {
+   "config": "FT-0",
+   "metric": "chiller_planned",
+   "value": "probably: the planned laser looks water-cooled (parts.csv L10)",
+   "unit": "",
+   "status": "from repo",
+   "source": "parts.csv L10",
+   "note": "a 1.4 kW class recirculating chiller on a 120 V circuit of its own, 6.7 A at most"
+  },
+  {
+   "config": "FT-0",
+   "metric": "circuits_with_planned_laser",
+   "value": "3: 208/240 V two-pole for the laser, 120 V for the machine, 120 V for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": ""
+  },
+  {
+   "config": "FT-0",
+   "metric": "total_typical_planned_laser",
+   "value": 2070.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "while building AlSi10Mg at the planned laser's best point (258 W of beam): machine 415 W + laser 1085 W + chiller 570 W. FT-0 spreads by hand, so its beam-on share is lower"
+  },
+  {
+   "config": "FT-0",
+   "metric": "total_max_planned_laser",
+   "value": 3890.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once: the size of the electrical service, not a running state"
+  },
+  {
+   "config": "FT-0",
+   "metric": "heat_to_room_typical_planned_laser",
+   "value": 2070.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "nearly all of the electrical input ends as heat in the room: the chiller moves the laser's losses into the room air, and the beam's power ends in the bed, the box walls and the argon"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "machine_branch_peak",
+   "value": 13.0,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "cad/ft_electrical.py power_budget()",
+   "note": "warm-up, every heater on, the PC and the Zaber supply at nameplate maximum; SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42 A, HRP-600-24 3.1 A, PC (180 W supply, max input) 3.0 A, Zaber PS14S-48V37 2.5 A"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "machine_branch_held",
+   "value": 10.5,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "cad/ft_electrical.py power_budget()",
+   "note": "the same with the heaters at their held load; the limit for a continuous load on a 15 A branch is 12 A"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "machine_branch_fits_15A_outlet",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "peak at or under 15 A and held at or under 12 A at 115 V. control/power-budget.csv's older sum of rated inputs for the T3 bed is 15.2 A (it adds the monitoring adapters and a larger PC), which would ask for a 20 A branch"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "heater_supply",
+   "value": "HRP-600-24",
+   "unit": "",
+   "status": "from repo",
+   "source": "cad/ft_electrical.py contents()",
+   "note": "6 x 50 W cartridges at 24 V"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "machine_branch_typical",
+   "value": 437,
+   "unit": "W",
+   "status": "estimate",
+   "source": "control/power-budget.csv (circuit B) + analysis/out/fea",
+   "note": "typical watts while building: PC 200, scan head 60, 24 V control 70, Pi 10, instruments 10, stages 20, heaters 57 W held / supply efficiency"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "laser_circuit_planned",
+   "value": "208/240 V two-pole 15 A: 10 A on the planned laser's label (L1)",
+   "unit": "",
+   "status": "from repo",
+   "source": "control/README.md section 3",
+   "note": "IPG asks for a breaker of no more than 20 A and a disconnect within reach"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "chiller_planned",
+   "value": "probably: the planned laser looks water-cooled (parts.csv L10)",
+   "unit": "",
+   "status": "from repo",
+   "source": "parts.csv L10",
+   "note": "a 1.4 kW class recirculating chiller on a 120 V circuit of its own, 6.7 A at most"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "circuits_with_planned_laser",
+   "value": "3: 208/240 V two-pole for the laser, 120 V for the machine, 120 V for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": ""
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "total_typical_planned_laser",
+   "value": 2090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "while building AlSi10Mg at the planned laser's best point (258 W of beam): machine 437 W + laser 1085 W + chiller 570 W. FT-0 spreads by hand, so its beam-on share is lower"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "total_max_planned_laser",
+   "value": 3970.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once: the size of the electrical service, not a running state"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "heat_to_room_typical_planned_laser",
+   "value": 2090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "nearly all of the electrical input ends as heat in the room: the chiller moves the laser's losses into the room air, and the beam's power ends in the bed, the box walls and the argon"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "machine_branch_peak",
+   "value": 14.0,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "cad/ft_electrical.py power_budget()",
+   "note": "warm-up, every heater on, the PC and the Zaber supply at nameplate maximum; SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42 A, HRP-600-24 4.13 A, PC (180 W supply, max input) 3.0 A, Zaber PS14S-48V37 2.5 A"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "machine_branch_held",
+   "value": 10.8,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "cad/ft_electrical.py power_budget()",
+   "note": "the same with the heaters at their held load; the limit for a continuous load on a 15 A branch is 12 A"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "machine_branch_fits_15A_outlet",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "peak at or under 15 A and held at or under 12 A at 115 V. control/power-budget.csv's older sum of rated inputs for the T3 bed is 15.2 A (it adds the monitoring adapters and a larger PC), which would ask for a 20 A branch"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "heater_supply",
+   "value": "HRP-600-24",
+   "unit": "",
+   "status": "from repo",
+   "source": "cad/ft_electrical.py contents()",
+   "note": "8 x 50 W cartridges at 24 V"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "machine_branch_typical",
+   "value": 498,
+   "unit": "W",
+   "status": "estimate",
+   "source": "control/power-budget.csv (circuit B) + analysis/out/fea",
+   "note": "typical watts while building: PC 200, scan head 60, 24 V control 70, Pi 10, instruments 10, stages 20, heaters 108 W held / supply efficiency"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "laser_circuit_planned",
+   "value": "208/240 V two-pole 15 A: 10 A on the planned laser's label (L1)",
+   "unit": "",
+   "status": "from repo",
+   "source": "control/README.md section 3",
+   "note": "IPG asks for a breaker of no more than 20 A and a disconnect within reach"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "chiller_planned",
+   "value": "probably: the planned laser looks water-cooled (parts.csv L10)",
+   "unit": "",
+   "status": "from repo",
+   "source": "parts.csv L10",
+   "note": "a 1.4 kW class recirculating chiller on a 120 V circuit of its own, 6.7 A at most"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "circuits_with_planned_laser",
+   "value": "3: 208/240 V two-pole for the laser, 120 V for the machine, 120 V for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": ""
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "total_typical_planned_laser",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "while building AlSi10Mg at the planned laser's best point (258 W of beam): machine 498 W + laser 1085 W + chiller 570 W. FT-0 spreads by hand, so its beam-on share is lower"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "total_max_planned_laser",
+   "value": 4080.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once: the size of the electrical service, not a running state"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "heat_to_room_typical_planned_laser",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "nearly all of the electrical input ends as heat in the room: the chiller moves the laser's losses into the room air, and the beam's power ends in the bed, the box walls and the argon"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "machine_branch_peak",
+   "value": 13.0,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "cad/ft_electrical.py power_budget()",
+   "note": "warm-up, every heater on, the PC and the Zaber supply at nameplate maximum; SDR-240-24 0.76 A, HDR-150-15 3.2 A, HDR-60-5 0.42 A, HRP-600-24 3.1 A, PC (180 W supply, max input) 3.0 A, Zaber PS14S-48V37 2.5 A"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "machine_branch_held",
+   "value": 10.5,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "cad/ft_electrical.py power_budget()",
+   "note": "the same with the heaters at their held load; the limit for a continuous load on a 15 A branch is 12 A"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "machine_branch_fits_15A_outlet",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "peak at or under 15 A and held at or under 12 A at 115 V. control/power-budget.csv's older sum of rated inputs for the T3 bed is 15.2 A (it adds the monitoring adapters and a larger PC), which would ask for a 20 A branch"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heater_supply",
+   "value": "HRP-600-24",
+   "unit": "",
+   "status": "from repo",
+   "source": "cad/ft_electrical.py contents()",
+   "note": "6 x 50 W cartridges at 24 V"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "machine_branch_typical",
+   "value": 437,
+   "unit": "W",
+   "status": "estimate",
+   "source": "control/power-budget.csv (circuit B) + analysis/out/fea",
+   "note": "typical watts while building: PC 200, scan head 60, 24 V control 70, Pi 10, instruments 10, stages 20, heaters 57 W held / supply efficiency"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "laser_circuit_planned",
+   "value": "208/240 V two-pole 15 A: 10 A on the planned laser's label (L1)",
+   "unit": "",
+   "status": "from repo",
+   "source": "control/README.md section 3",
+   "note": "IPG asks for a breaker of no more than 20 A and a disconnect within reach"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "chiller_planned",
+   "value": "probably: the planned laser looks water-cooled (parts.csv L10)",
+   "unit": "",
+   "status": "from repo",
+   "source": "parts.csv L10",
+   "note": "a 1.4 kW class recirculating chiller on a 120 V circuit of its own, 6.7 A at most"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "vacuum_pump_current",
+   "value": 9.8,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "NEC Table 430.248 (1/2 hp, 115 V single-phase)",
+   "note": "the 1/2 hp rotary-vane pump's full-load current is about 9.8 A (NEC Table 430.248; its nameplate isn't in the repo): with the machine's 13.0 A in warm-up that is 22.8 A, over any 15 or 20 A branch, and 20.3 A with the heaters held. The pump runs only during the pump-purge cycles"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "circuits_with_planned_laser",
+   "value": "4: as FT-1, plus an outlet on another 120 V circuit for the vacuum pump",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the 1/2 hp rotary-vane pump's full-load current is about 9.8 A (NEC Table 430.248; its nameplate isn't in the repo): with the machine's 13.0 A in warm-up that is 22.8 A, over any 15 or 20 A branch, and 20.3 A with the heaters held. The pump runs only during the pump-purge cycles"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "total_typical_planned_laser",
+   "value": 2090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "while building AlSi10Mg at the planned laser's best point (258 W of beam): machine 437 W + laser 1085 W + chiller 570 W. FT-0 spreads by hand, so its beam-on share is lower"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "total_max_planned_laser",
+   "value": 5100.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once: the size of the electrical service, not a running state"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "heat_to_room_typical_planned_laser",
+   "value": 2090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "nearly all of the electrical input ends as heat in the room: the chiller moves the laser's losses into the room air, and the beam's power ends in the bed, the box walls and the argon"
+  },
+  {
+   "config": "PR266",
+   "metric": "circuits_with_planned_laser",
+   "value": "1: a 208Y/120 V 30 A feed to the dock (24 A continuous); air-cooled laser, no chiller",
+   "unit": "",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/electrical/power.md (this branch's copy of PR 266's file)",
+   "note": "laser and pump across the two legs, UPS, heater supply and blower leg to neutral"
+  },
+  {
+   "config": "PR266",
+   "metric": "total_typical_planned_laser",
+   "value": 1519,
+   "unit": "W",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/electrical/power.md (this branch's copy of PR 266's file)",
+   "note": "'building, typical'"
+  },
+  {
+   "config": "PR266",
+   "metric": "total_max_planned_laser",
+   "value": 3186,
+   "unit": "W",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/electrical/power.md (this branch's copy of PR 266's file)",
+   "note": "'building, worst (500 W CW, blower at its AC upper bound, UPS recharging)': 17.7 A on the fuller leg"
+  },
+  {
+   "config": "PR266",
+   "metric": "heat_to_room_typical_planned_laser",
+   "value": 1519,
+   "unit": "W",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/electrical/power.md (this branch's copy of PR 266's file)",
+   "note": "the typical input; all of it ends as heat"
+  },
+  {
+   "config": "PR266",
+   "metric": "chiller_planned",
+   "value": "no: the planned laser is air-cooled",
+   "unit": "",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/electrical/power.md (this branch's copy of PR 266's file)",
+   "note": ""
+  },
+  {
+   "config": "PR266",
+   "metric": "laser_circuit_planned",
+   "value": "208 V across the dock's two legs (IPG YLR-500-U3-SM-AC)",
+   "unit": "",
+   "status": "from repo",
+   "source": "desktop-lpbf/analysis/out/electrical/power.md (this branch's copy of PR 266's file)",
+   "note": ""
+  },
+  {
+   "config": "L1",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "200-240 V 1-phase, 10 A (label)"
+  },
+  {
+   "config": "L1",
+   "metric": "laser_current",
+   "value": 8.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1600 W at 208 V, power factor 0.95; 7.0 A at 240 V"
+  },
+  {
+   "config": "L1",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 68,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1",
+   "metric": "chiller_needed",
+   "value": "probably",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "probably water"
+  },
+  {
+   "config": "L1",
+   "metric": "chiller_duty_full_output",
+   "value": 1200,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller (if it is water-cooled)",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1",
+   "metric": "laser_typical_input",
+   "value": 1090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1",
+   "metric": "total_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1085 W + chiller 570 W"
+  },
+  {
+   "config": "L1",
+   "metric": "total_max",
+   "value": 4080.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1",
+   "metric": "heat_to_room_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1b",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "110-230 V 1-phase, 800 W typical (older IPG sheet)"
+  },
+  {
+   "config": "L1b",
+   "metric": "laser_current",
+   "value": 7.0,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 800 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1b",
+   "metric": "laser_breaker",
+   "value": "20 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1b",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 44,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (16 A)"
+  },
+  {
+   "config": "L1b",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1b",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1b",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1b",
+   "metric": "chiller_needed",
+   "value": "probably",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "probably water"
+  },
+  {
+   "config": "L1b",
+   "metric": "chiller_duty_full_output",
+   "value": 600,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1b",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1b",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1b",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1b",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1b",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 20 A circuit for the laser alone (NEMA 5-20); a 120 V circuit for the machine; a 120 V circuit for the chiller (if it is water-cooled)",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1b",
+   "metric": "laser_typical_input",
+   "value": 800.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (200 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1b",
+   "metric": "total_typical",
+   "value": 1870.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 800 W + chiller 570 W"
+  },
+  {
+   "config": "L1b",
+   "metric": "total_max",
+   "value": 3240.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1b",
+   "metric": "heat_to_room_typical",
+   "value": 1870.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1c",
+   "metric": "laser_supply",
+   "value": "208/240 V (120 V if its label reads 100-240 V)",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "100-240 V per GoPhotonics; IPG's own sheet says 200-240 V from 400 W up"
+  },
+  {
+   "config": "L1c",
+   "metric": "laser_current",
+   "value": 8.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1600 W at 208 V, power factor 0.95; 7.0 A at 240 V"
+  },
+  {
+   "config": "L1c",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1c",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 68,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1c",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1c",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes, unless its label reads 100-240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1c",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1c",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1c",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1c",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1c",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1c",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1c",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1c",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); or a 120 V 20 A circuit if the label reads 100-240 V (14.0 A); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1c",
+   "metric": "laser_typical_input",
+   "value": 900.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1c",
+   "metric": "total_typical",
+   "value": 1400.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 898 W + chiller 0 W"
+  },
+  {
+   "config": "L1c",
+   "metric": "total_max",
+   "value": 3290.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1c",
+   "metric": "heat_to_room_typical",
+   "value": 1400.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1d",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "200-240 V 1-phase, 10 A (label)"
+  },
+  {
+   "config": "L1d",
+   "metric": "laser_current",
+   "value": 8.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1600 W at 208 V, power factor 0.95; 7.0 A at 240 V"
+  },
+  {
+   "config": "L1d",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1d",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 68,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1d",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1d",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1d",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1d",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1d",
+   "metric": "chiller_duty_full_output",
+   "value": 1200,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1d",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1d",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1d",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1d",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1d",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1d",
+   "metric": "laser_typical_input",
+   "value": 1090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1d",
+   "metric": "total_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1085 W + chiller 570 W"
+  },
+  {
+   "config": "L1d",
+   "metric": "total_max",
+   "value": 4080.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1d",
+   "metric": "heat_to_room_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1j",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "240 VAC, phase and current not stated"
+  },
+  {
+   "config": "L1j",
+   "metric": "laser_current",
+   "value": 8.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1600 W at 208 V, power factor 0.95; 7.0 A at 240 V"
+  },
+  {
+   "config": "L1j",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1j",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 68,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1j",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1j",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1j",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1j",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1j",
+   "metric": "chiller_duty_full_output",
+   "value": 1200,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1j",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1j",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1j",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1j",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1j",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1j",
+   "metric": "laser_typical_input",
+   "value": 1090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1j",
+   "metric": "total_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1085 W + chiller 570 W"
+  },
+  {
+   "config": "L1j",
+   "metric": "total_max",
+   "value": 4080.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1j",
+   "metric": "heat_to_room_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1e",
+   "metric": "laser_supply",
+   "value": "208/240 V (120 V if its label reads 100-240 V)",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "100-240 V per GoPhotonics; IPG's own sheet says 200-240 V from 400 W up"
+  },
+  {
+   "config": "L1e",
+   "metric": "laser_current",
+   "value": 8.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1600 W at 208 V, power factor 0.95; 7.0 A at 240 V"
+  },
+  {
+   "config": "L1e",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1e",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 68,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1e",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1e",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes, unless its label reads 100-240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1e",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1e",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1e",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1e",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1e",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1e",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1e",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1e",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); or a 120 V 20 A circuit if the label reads 100-240 V (14.0 A); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1e",
+   "metric": "laser_typical_input",
+   "value": 900.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1e",
+   "metric": "total_typical",
+   "value": 1400.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 898 W + chiller 0 W"
+  },
+  {
+   "config": "L1e",
+   "metric": "total_max",
+   "value": 3290.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1e",
+   "metric": "heat_to_room_typical",
+   "value": 1400.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1g",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "not read (IPG sheet: 200-240 V)"
+  },
+  {
+   "config": "L1g",
+   "metric": "laser_current",
+   "value": 10.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 2000 W at 208 V, power factor 0.95; 8.8 A at 240 V"
+  },
+  {
+   "config": "L1g",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1g",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 84,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1g",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1g",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1g",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1g",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1g",
+   "metric": "chiller_duty_full_output",
+   "value": 1500,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1g",
+   "metric": "chiller_class",
+   "value": "1.8 kW class (TEYU CWFL-500; its current draw wasn't read)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1g",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1g",
+   "metric": "chiller_price",
+   "value": "1,500 (parts.csv L10p1)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1g",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1g",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1g",
+   "metric": "laser_typical_input",
+   "value": 1100.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1g",
+   "metric": "total_typical",
+   "value": 2170.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1105 W + chiller 570 W"
+  },
+  {
+   "config": "L1g",
+   "metric": "total_max",
+   "value": 4500.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1g",
+   "metric": "heat_to_room_typical",
+   "value": 2170.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1f",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "not read"
+  },
+  {
+   "config": "L1f",
+   "metric": "laser_current",
+   "value": 8.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1600 W at 208 V, power factor 0.95; 7.0 A at 240 V"
+  },
+  {
+   "config": "L1f",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1f",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 68,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1f",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1f",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1f",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1f",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1f",
+   "metric": "chiller_duty_full_output",
+   "value": 1200,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1f",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1f",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1f",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1f",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1f",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1f",
+   "metric": "laser_typical_input",
+   "value": 1090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1f",
+   "metric": "total_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1085 W + chiller 570 W"
+  },
+  {
+   "config": "L1f",
+   "metric": "total_max",
+   "value": 4080.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1f",
+   "metric": "heat_to_room_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1h",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "200-240 V 1-phase, 1,600 VA (label)"
+  },
+  {
+   "config": "L1h",
+   "metric": "laser_current",
+   "value": 8.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1600 W at 208 V, power factor 0.95; 7.0 A at 240 V"
+  },
+  {
+   "config": "L1h",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1h",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 68,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1h",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1h",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1h",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1h",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1h",
+   "metric": "chiller_duty_full_output",
+   "value": 1200,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1h",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1h",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1h",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1h",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1h",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1h",
+   "metric": "laser_typical_input",
+   "value": 1090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1h",
+   "metric": "total_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1085 W + chiller 570 W"
+  },
+  {
+   "config": "L1h",
+   "metric": "total_max",
+   "value": 4080.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1h",
+   "metric": "heat_to_room_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1i",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "200-240 V 1-phase, 1,600 VA"
+  },
+  {
+   "config": "L1i",
+   "metric": "laser_current",
+   "value": 8.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1600 W at 208 V, power factor 0.95; 7.0 A at 240 V"
+  },
+  {
+   "config": "L1i",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1i",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 68,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1i",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1i",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1i",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1i",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1i",
+   "metric": "chiller_duty_full_output",
+   "value": 1200,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1i",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1i",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1i",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1i",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1i",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1i",
+   "metric": "laser_typical_input",
+   "value": 1090.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1i",
+   "metric": "total_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1085 W + chiller 570 W"
+  },
+  {
+   "config": "L1i",
+   "metric": "total_max",
+   "value": 4080.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1i",
+   "metric": "heat_to_room_typical",
+   "value": 2150.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1p1",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "220 V 1-phase, 1.5 kW typical (208 V not confirmed)"
+  },
+  {
+   "config": "L1p1",
+   "metric": "laser_current",
+   "value": 7.6,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1500 W at 208 V, power factor 0.95; 6.6 A at 240 V"
+  },
+  {
+   "config": "L1p1",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1p1",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 63,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1p1",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1p1",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1p1",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1p1",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1p1",
+   "metric": "chiller_duty_full_output",
+   "value": 1000,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1p1",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1p1",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1p1",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1p1",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1p1",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1p1",
+   "metric": "laser_typical_input",
+   "value": 660.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (190 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1p1",
+   "metric": "total_typical",
+   "value": 1730.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 662 W + chiller 570 W"
+  },
+  {
+   "config": "L1p1",
+   "metric": "total_max",
+   "value": 3980.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1p1",
+   "metric": "heat_to_room_typical",
+   "value": 1730.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1p8",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "230 V +-10 % 1-phase (208 V is at the bottom edge)"
+  },
+  {
+   "config": "L1p8",
+   "metric": "laser_current",
+   "value": 8.6,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1700 W at 208 V, power factor 0.95; 7.5 A at 240 V"
+  },
+  {
+   "config": "L1p8",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1p8",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 72,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1p8",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1p8",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1p8",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1p8",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1p8",
+   "metric": "chiller_duty_full_output",
+   "value": 1200,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1p8",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1p8",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1p8",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1p8",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1p8",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1p8",
+   "metric": "laser_typical_input",
+   "value": 850.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (227 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1p8",
+   "metric": "total_typical",
+   "value": 1920.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 854 W + chiller 570 W"
+  },
+  {
+   "config": "L1p8",
+   "metric": "total_max",
+   "value": 4190.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1p8",
+   "metric": "heat_to_room_typical",
+   "value": 1920.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1p7",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "not stated"
+  },
+  {
+   "config": "L1p7",
+   "metric": "laser_current",
+   "value": 8.6,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1700 W at 208 V, power factor 0.95; 7.5 A at 240 V"
+  },
+  {
+   "config": "L1p7",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1p7",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 72,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1p7",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1p7",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1p7",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1p7",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1p7",
+   "metric": "chiller_duty_full_output",
+   "value": 1200,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1p7",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1p7",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1p7",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1p7",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1p7",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1p7",
+   "metric": "laser_typical_input",
+   "value": 850.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (227 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1p7",
+   "metric": "total_typical",
+   "value": 1920.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 854 W + chiller 570 W"
+  },
+  {
+   "config": "L1p7",
+   "metric": "total_max",
+   "value": 4190.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1p7",
+   "metric": "heat_to_room_typical",
+   "value": 1920.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1p2",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "220 +-20 V 1-phase, 1.8 kW"
+  },
+  {
+   "config": "L1p2",
+   "metric": "laser_current",
+   "value": 9.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1800 W at 208 V, power factor 0.95; 7.9 A at 240 V"
+  },
+  {
+   "config": "L1p2",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1p2",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 76,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1p2",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1p2",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1p2",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1p2",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1p2",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1p2",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1p2",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1p2",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1p2",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1p2",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1p2",
+   "metric": "laser_typical_input",
+   "value": 1000.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1p2",
+   "metric": "total_typical",
+   "value": 1500.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1003 W + chiller 0 W"
+  },
+  {
+   "config": "L1p2",
+   "metric": "total_max",
+   "value": 3500.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1p2",
+   "metric": "heat_to_room_typical",
+   "value": 1500.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1p3",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "220-240 V (listing); 208 V not confirmed"
+  },
+  {
+   "config": "L1p3",
+   "metric": "laser_current",
+   "value": 10.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 2000 W at 208 V, power factor 0.95; 8.8 A at 240 V"
+  },
+  {
+   "config": "L1p3",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1p3",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 84,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1p3",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1p3",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1p3",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1p3",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1p3",
+   "metric": "chiller_duty_full_output",
+   "value": 1500,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1p3",
+   "metric": "chiller_class",
+   "value": "1.8 kW class (TEYU CWFL-500; its current draw wasn't read)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1p3",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1p3",
+   "metric": "chiller_price",
+   "value": "1,500 (parts.csv L10p1)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1p3",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1p3",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1p3",
+   "metric": "laser_typical_input",
+   "value": 1660.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (408 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1p3",
+   "metric": "total_typical",
+   "value": 2730.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1659 W + chiller 570 W"
+  },
+  {
+   "config": "L1p3",
+   "metric": "total_max",
+   "value": 4500.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1p3",
+   "metric": "heat_to_room_typical",
+   "value": 2730.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1p4",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "220 V 50/60 Hz (range not stated)"
+  },
+  {
+   "config": "L1p4",
+   "metric": "laser_current",
+   "value": 9.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1800 W at 208 V, power factor 0.95; 7.9 A at 240 V"
+  },
+  {
+   "config": "L1p4",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1p4",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 76,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1p4",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1p4",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1p4",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1p4",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1p4",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1p4",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1p4",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1p4",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1p4",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1p4",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1p4",
+   "metric": "laser_typical_input",
+   "value": 1230.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (327 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1p4",
+   "metric": "total_typical",
+   "value": 1730.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1228 W + chiller 0 W"
+  },
+  {
+   "config": "L1p4",
+   "metric": "total_max",
+   "value": 3500.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1p4",
+   "metric": "heat_to_room_typical",
+   "value": 1730.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1p5",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "220 V 50 Hz, under 1.4 kW (60 Hz not stated)"
+  },
+  {
+   "config": "L1p5",
+   "metric": "laser_current",
+   "value": 7.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1400 W at 208 V, power factor 0.95; 6.1 A at 240 V"
+  },
+  {
+   "config": "L1p5",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1p5",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 59,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1p5",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1p5",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1p5",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1p5",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1p5",
+   "metric": "chiller_duty_full_output",
+   "value": 900,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1p5",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1p5",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1p5",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1p5",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1p5",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1p5",
+   "metric": "laser_typical_input",
+   "value": 960.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (326 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1p5",
+   "metric": "total_typical",
+   "value": 2030.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 964 W + chiller 570 W"
+  },
+  {
+   "config": "L1p5",
+   "metric": "total_max",
+   "value": 3880.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1p5",
+   "metric": "heat_to_room_typical",
+   "value": 2030.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1p6",
+   "metric": "laser_supply",
+   "value": "208/240 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "not stated"
+  },
+  {
+   "config": "L1p6",
+   "metric": "laser_current",
+   "value": 9.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1800 W at 208 V, power factor 0.95; 7.9 A at 240 V"
+  },
+  {
+   "config": "L1p6",
+   "metric": "laser_breaker",
+   "value": "two-pole 15 A at 208/240 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1p6",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 76,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (12 A)"
+  },
+  {
+   "config": "L1p6",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "n/a",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1p6",
+   "metric": "two_pole_circuit_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1p6",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1p6",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1p6",
+   "metric": "chiller_duty_full_output",
+   "value": 1300,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1p6",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1p6",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1p6",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1p6",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1p6",
+   "metric": "what_the_room_provides",
+   "value": "a two-pole 208/240 V 15 A circuit for the laser (new, or 1PA-3,5 if it is unused); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1p6",
+   "metric": "laser_typical_input",
+   "value": 1530.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (417 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1p6",
+   "metric": "total_typical",
+   "value": 2590.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1525 W + chiller 570 W"
+  },
+  {
+   "config": "L1p6",
+   "metric": "total_max",
+   "value": 4290.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1p6",
+   "metric": "heat_to_room_typical",
+   "value": 2590.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1v1",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "100-240 V 1-phase, 1,000 W"
+  },
+  {
+   "config": "L1v1",
+   "metric": "laser_current",
+   "value": 8.8,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1000 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1v1",
+   "metric": "laser_breaker",
+   "value": "20 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1v1",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 55,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (16 A)"
+  },
+  {
+   "config": "L1v1",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1v1",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1v1",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1v1",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1v1",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1v1",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1v1",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1v1",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1v1",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1v1",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 20 A circuit for the laser alone (NEMA 5-20); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1v1",
+   "metric": "laser_typical_input",
+   "value": 880.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1v1",
+   "metric": "total_typical",
+   "value": 1380.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 881 W + chiller 0 W"
+  },
+  {
+   "config": "L1v1",
+   "metric": "total_max",
+   "value": 2670.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1v1",
+   "metric": "heat_to_room_typical",
+   "value": 1380.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1v2",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "100-240 V 1-phase, 1,000 W"
+  },
+  {
+   "config": "L1v2",
+   "metric": "laser_current",
+   "value": 8.8,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1000 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1v2",
+   "metric": "laser_breaker",
+   "value": "20 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1v2",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 55,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (16 A)"
+  },
+  {
+   "config": "L1v2",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1v2",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1v2",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1v2",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1v2",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1v2",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1v2",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1v2",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1v2",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1v2",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 20 A circuit for the laser alone (NEMA 5-20); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1v2",
+   "metric": "laser_typical_input",
+   "value": 880.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1v2",
+   "metric": "total_typical",
+   "value": 1380.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 881 W + chiller 0 W"
+  },
+  {
+   "config": "L1v2",
+   "metric": "total_max",
+   "value": 2670.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1v2",
+   "metric": "heat_to_room_typical",
+   "value": 1380.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1v3",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "100-240 V 1-phase, 700 W"
+  },
+  {
+   "config": "L1v3",
+   "metric": "laser_current",
+   "value": 6.1,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 700 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1v3",
+   "metric": "laser_breaker",
+   "value": "20 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1v3",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 38,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (16 A)"
+  },
+  {
+   "config": "L1v3",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1v3",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1v3",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1v3",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1v3",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1v3",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1v3",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1v3",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1v3",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1v3",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 20 A circuit for the laser alone (NEMA 5-20); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1v3",
+   "metric": "laser_typical_input",
+   "value": 700.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (200 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1v3",
+   "metric": "total_typical",
+   "value": 1200.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 700 W + chiller 0 W"
+  },
+  {
+   "config": "L1v3",
+   "metric": "total_max",
+   "value": 2340.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1v3",
+   "metric": "heat_to_room_typical",
+   "value": 1200.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1v4",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "100-240 V 1-phase, 5-12 A"
+  },
+  {
+   "config": "L1v4",
+   "metric": "laser_current",
+   "value": 10.0,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1140 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1v4",
+   "metric": "laser_breaker",
+   "value": "20 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1v4",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 62,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (16 A)"
+  },
+  {
+   "config": "L1v4",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1v4",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1v4",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1v4",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1v4",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1v4",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1v4",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1v4",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1v4",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1v4",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 20 A circuit for the laser alone (NEMA 5-20); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1v4",
+   "metric": "laser_typical_input",
+   "value": 1010.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (262 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1v4",
+   "metric": "total_typical",
+   "value": 1510.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1015 W + chiller 0 W"
+  },
+  {
+   "config": "L1v4",
+   "metric": "total_max",
+   "value": 2810.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1v4",
+   "metric": "heat_to_room_typical",
+   "value": 1510.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1v6",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "48 V DC, 1,200 W; 120 V through a Mean Well RSP-1600-48"
+  },
+  {
+   "config": "L1v6",
+   "metric": "laser_current",
+   "value": 11.4,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1300 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1v6",
+   "metric": "laser_breaker",
+   "value": "20 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1v6",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 71,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (16 A)"
+  },
+  {
+   "config": "L1v6",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1v6",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1v6",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1v6",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1v6",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1v6",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1v6",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1v6",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1v6",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1v6",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 20 A circuit for the laser alone (NEMA 5-20); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1v6",
+   "metric": "laser_typical_input",
+   "value": 840.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (241 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1v6",
+   "metric": "total_typical",
+   "value": 1340.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 843 W + chiller 0 W"
+  },
+  {
+   "config": "L1v6",
+   "metric": "total_max",
+   "value": 2980.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1v6",
+   "metric": "heat_to_room_typical",
+   "value": 1340.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1v8",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "48 V DC, 1,200 W max; 120 V through a 48 V supply"
+  },
+  {
+   "config": "L1v8",
+   "metric": "laser_current",
+   "value": 11.4,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1300 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1v8",
+   "metric": "laser_breaker",
+   "value": "20 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1v8",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 71,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (16 A)"
+  },
+  {
+   "config": "L1v8",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "yes",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1v8",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1v8",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1v8",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1v8",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1v8",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1v8",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1v8",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1v8",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1v8",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 20 A circuit for the laser alone (NEMA 5-20); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1v8",
+   "metric": "laser_typical_input",
+   "value": 1140.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (258 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1v8",
+   "metric": "total_typical",
+   "value": 1640.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1141 W + chiller 0 W"
+  },
+  {
+   "config": "L1v8",
+   "metric": "total_max",
+   "value": 2980.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1v8",
+   "metric": "heat_to_room_typical",
+   "value": 1640.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1v9",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "48 V DC, 30 A max; 120 V through a 48 V supply"
+  },
+  {
+   "config": "L1v9",
+   "metric": "laser_current",
+   "value": 13.7,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1560 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1v9",
+   "metric": "laser_breaker",
+   "value": "20 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1v9",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 86,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (16 A)"
+  },
+  {
+   "config": "L1v9",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1v9",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1v9",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1v9",
+   "metric": "chiller_needed",
+   "value": "yes",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "water"
+  },
+  {
+   "config": "L1v9",
+   "metric": "chiller_duty_full_output",
+   "value": 1210,
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1v9",
+   "metric": "chiller_class",
+   "value": "1.4 kW class (TEYU CW-5200 or a used ThermoFlex 1400)",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1v9",
+   "metric": "chiller_current_max",
+   "value": 6.7,
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1v9",
+   "metric": "chiller_price",
+   "value": "1,000-2,500 (parts.csv L10)",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1v9",
+   "metric": "circuits_total",
+   "value": 3,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1v9",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 20 A circuit for the laser alone (NEMA 5-20); a 120 V circuit for the machine; a 120 V circuit for the chiller",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1v9",
+   "metric": "laser_typical_input",
+   "value": 1510.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (337 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1v9",
+   "metric": "total_typical",
+   "value": 2570.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1506 W + chiller 570 W"
+  },
+  {
+   "config": "L1v9",
+   "metric": "total_max",
+   "value": 4040.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1v9",
+   "metric": "heat_to_room_typical",
+   "value": 2570.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  },
+  {
+   "config": "L1v5",
+   "metric": "laser_supply",
+   "value": "120 V",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "100-240 V 1-phase, 8-20 A"
+  },
+  {
+   "config": "L1v5",
+   "metric": "laser_current",
+   "value": 16.7,
+   "unit": "A",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input 1900 W at 120 V, power factor 0.95"
+  },
+  {
+   "config": "L1v5",
+   "metric": "laser_breaker",
+   "value": "30 A at 120 V",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the smallest standard breaker whose 80 % continuous limit covers the laser alone"
+  },
+  {
+   "config": "L1v5",
+   "metric": "laser_share_of_continuous_limit",
+   "value": 70,
+   "unit": "%",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "laser current over the breaker's continuous limit (24 A)"
+  },
+  {
+   "config": "L1v5",
+   "metric": "laser_fits_120V_15A_circuit",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "would the laser alone also fit an ordinary 15 A, 120 V circuit (12 A continuous)? n/a = it cannot run on 120 V"
+  },
+  {
+   "config": "L1v5",
+   "metric": "two_pole_circuit_needed",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "a two-pole 208/240 V circuit is the one CB 154's sheet did not plan"
+  },
+  {
+   "config": "L1v5",
+   "metric": "can_share_machine_branch",
+   "value": "no",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the machine alone peaks at 14.0 A on a 20 A branch (2.0 A left of the 16 A continuous limit)"
+  },
+  {
+   "config": "L1v5",
+   "metric": "chiller_needed",
+   "value": "no",
+   "unit": "",
+   "status": "from repo",
+   "source": "analysis/configurations/lasers.py",
+   "note": "air"
+  },
+  {
+   "config": "L1v5",
+   "metric": "chiller_duty_full_output",
+   "value": "",
+   "unit": "W",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "rated input minus rated output: the heat a water-cooled laser gives its water at full output"
+  },
+  {
+   "config": "L1v5",
+   "metric": "chiller_class",
+   "value": "none",
+   "unit": "",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  },
+  {
+   "config": "L1v5",
+   "metric": "chiller_current_max",
+   "value": "",
+   "unit": "A",
+   "status": "from repo",
+   "source": "control/power-budget.csv",
+   "note": "the 1.4 kW class's maximum at 110 V; the 1.8 kW class's draw wasn't read"
+  },
+  {
+   "config": "L1v5",
+   "metric": "chiller_price",
+   "value": "",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv L10, L10p1",
+   "note": "list price read earlier; nearest $500"
+  },
+  {
+   "config": "L1v5",
+   "metric": "circuits_total",
+   "value": 2,
+   "unit": "circuits",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the laser's, the machine's own 120 V branch, and the chiller's if it has one"
+  },
+  {
+   "config": "L1v5",
+   "metric": "what_the_room_provides",
+   "value": "a 120 V 30 A circuit for the laser alone (NEMA 5-30); a 120 V circuit for the machine",
+   "unit": "",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "CB 154's sheet gives the room six 120 V 20 A circuits, all assigned to other instruments, and one two-pole circuit (1PA-3,5) that may be unused (day0/cb154-facility.md)"
+  },
+  {
+   "config": "L1v5",
+   "metric": "laser_typical_input",
+   "value": 1070.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "beam on at this laser's best AlSi10Mg point (262 W): 150 W idle + the rest in proportion to the beam's power"
+  },
+  {
+   "config": "L1v5",
+   "metric": "total_typical",
+   "value": 1560.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "FT-1 with the T3 bed: machine 498 W + laser 1067 W + chiller 0 W"
+  },
+  {
+   "config": "L1v5",
+   "metric": "total_max",
+   "value": 3610.0,
+   "unit": "VA",
+   "status": "hand calculation",
+   "source": "analysis/configurations/power_table.py",
+   "note": "every circuit at its rated input at once"
+  },
+  {
+   "config": "L1v5",
+   "metric": "heat_to_room_typical",
+   "value": 1560.0,
+   "unit": "W",
+   "status": "estimate",
+   "source": "analysis/configurations/power_table.py",
+   "note": "the typical input; nearly all of it ends as heat in the room"
+  }
+ ],
+ "meta": {
+  "rules": "80 % continuous rule; laser amps = rated input / (V x 0.95); see power_table.py's docstring",
+  "machine_branch_voltage": 115.0,
+  "idle_W": 150.0,
+  "pump_A": 9.8,
+  "chiller": {
+   "typ_W": 570.0,
+   "max_W": 790.0,
+   "max_A": 6.7,
+   "cooling_W": 1400.0,
+   "src": "control/power-budget.csv circuit C (TEYU CW-5200 class: 0.57-0.79 kW, 6.7 A max at 110 V)"
+  }
+ }
+}

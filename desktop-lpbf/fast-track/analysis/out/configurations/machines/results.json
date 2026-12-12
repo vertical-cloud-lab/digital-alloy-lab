@@ -1,0 +1,2343 @@
+{
+ "records": [
+  {
+   "config": "FT-0",
+   "metric": "cost_low",
+   "value": 28500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT0,TOTAL,low_usd",
+   "note": "parts.csv column FT0 (exact sums in out/costs.csv), used laser chain with its chiller, shop time at $65/h (the low hours at the low end, the expected hours at the high end), a glovebox at the high end only",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_high",
+   "value": 46000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT0,TOTAL,high_usd",
+   "note": "parts.csv column FT0 (exact sums in out/costs.csv), used laser chain with its chiller, shop time at $65/h (the low hours at the low end, the expected hours at the high end), a glovebox at the high end only",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_no_monitoring_low",
+   "value": 22500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT0,TOTAL minus Monitoring",
+   "note": "monitoring group $6,000-7,500 (camera, raking lights, coaxial photodiode, acoustic emission, digitizer); the same figure is in out/summary.md",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_no_monitoring_high",
+   "value": 38500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT0,TOTAL minus Monitoring",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_rerun_low",
+   "value": 29000,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "parts.csv is newer than out/costs.csv (see meta.file_dates). Since out/ was generated it gained the fiber supports (L12), thermocouple extensions (C7), the cylinder stand (G10b), hose adapters (G10c, G10d) and a scope cable (MON8b); the gas panel hardware (G10) fell; FT-1V's heater control became H2b",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_rerun_high",
+   "value": 46500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_rerun_no_monitoring",
+   "value": "23000-39000",
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_low",
+   "value": 42000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1,TOTAL,low_usd",
+   "note": "parts.csv column FT1 (exact sums in out/costs.csv), used laser chain with its chiller, shop time at $65/h (the low hours at the low end, the expected hours at the high end), a glovebox at the high end only; FT-1's column carries both beds (the three-bar bed, with the Ø40 and Ø25 as hand swaps)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_high",
+   "value": 66500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1,TOTAL,high_usd",
+   "note": "parts.csv column FT1 (exact sums in out/costs.csv), used laser chain with its chiller, shop time at $65/h (the low hours at the low end, the expected hours at the high end), a glovebox at the high end only; FT-1's column carries both beds (the three-bar bed, with the Ø40 and Ø25 as hand swaps)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_no_monitoring_low",
+   "value": 35000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1,TOTAL minus Monitoring",
+   "note": "monitoring group $7,000-9,000 (camera, raking lights, coaxial photodiode, acoustic emission, digitizer); the same figure is in out/summary.md",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_no_monitoring_high",
+   "value": 57500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1,TOTAL minus Monitoring",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_rerun_low",
+   "value": 42500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "parts.csv is newer than out/costs.csv (see meta.file_dates). Since out/ was generated it gained the fiber supports (L12), thermocouple extensions (C7), the cylinder stand (G10b), hose adapters (G10c, G10d) and a scope cable (MON8b); the gas panel hardware (G10) fell; FT-1V's heater control became H2b",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_rerun_high",
+   "value": 67500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_rerun_no_monitoring",
+   "value": "35500-58500",
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_low",
+   "value": 48000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1V,TOTAL,low_usd",
+   "note": "parts.csv column FT1V (exact sums in out/costs.csv), used laser chain with its chiller, shop time at $65/h (the low hours at the low end, the expected hours at the high end), a glovebox at the high end only",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_high",
+   "value": 70500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1V,TOTAL,high_usd",
+   "note": "parts.csv column FT1V (exact sums in out/costs.csv), used laser chain with its chiller, shop time at $65/h (the low hours at the low end, the expected hours at the high end), a glovebox at the high end only",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_no_monitoring_low",
+   "value": 41500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1V,TOTAL minus Monitoring",
+   "note": "monitoring group $6,500-8,500 (camera, raking lights, coaxial photodiode, acoustic emission, digitizer); the same figure is in out/summary.md",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_no_monitoring_high",
+   "value": 62000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1V,TOTAL minus Monitoring",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_rerun_low",
+   "value": 49000,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "parts.csv is newer than out/costs.csv (see meta.file_dates). Since out/ was generated it gained the fiber supports (L12), thermocouple extensions (C7), the cylinder stand (G10b), hose adapters (G10c, G10d) and a scope cable (MON8b); the gas panel hardware (G10) fell; FT-1V's heater control became H2b",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_rerun_high",
+   "value": 71500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_rerun_no_monitoring",
+   "value": "42000-63000",
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() run in memory on parts.csv as checked out",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_group_laser_and_optics",
+   "value": "6500-9000",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT0,Laser and optics (used)",
+   "note": "the group holds the laser (L1), scan head, lens, window, beam dump, chiller (L10) and fiber supports",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_group_laser_and_optics",
+   "value": "6500-9000",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1,Laser and optics (used)",
+   "note": "the group holds the laser (L1), scan head, lens, window, beam dump, chiller (L10) and fiber supports",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_group_laser_and_optics",
+   "value": "5500-8500",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/costs.csv:FT1V,Laser and optics (used)",
+   "note": "the group holds the laser (L1), scan head, lens, window, beam dump, chiller (L10) and fiber supports",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_line_laser_L1",
+   "value": "2500-2500",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv:L1",
+   "note": "the planned used 400 W single-mode laser's own line, to swap for another laser's price; its chiller is line L10, $1,000-2,500",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "cost_line_laser_L1",
+   "value": "2500-2500",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv:L1",
+   "note": "the planned used 400 W single-mode laser's own line, to swap for another laser's price; its chiller is line L10, $1,000-2,500",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_line_laser_L1",
+   "value": "2500-2500",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv:L1",
+   "note": "the planned used 400 W single-mode laser's own line, to swap for another laser's price; its chiller is line L10, $1,000-2,500",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_line_laser_L1",
+   "value": "2500-2500",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "parts.csv:L1",
+   "note": "the planned used 400 W single-mode laser's own line, to swap for another laser's price; its chiller is line L10, $1,000-2,500",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "cost_low",
+   "value": 36500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "analysis/configurations/machines_ref.py t3_delta() on out/costs.csv and parts.csv",
+   "note": "FT-1's total ($42,000-66,500) less the lines it carries only for the three-bar bed ($5,000-10,500, summed before rounding): -1 x M1d (X-LSM150B recoater stage); +1 x M1c (X-LSM100B in its place (FT-1V's)); -9 x H1 (9 of the 15 cartridges (T3's 8 and the Ø25's 1; the Ø40 uses 6)); -1 x H4b (T3 block's ceramic standoffs); -1 x G1b (regulator and RMC-104 for 86 L/min); +1 x G1 (the 0-70 SCFH flowmeter-regulator in its place); -1 x G2b (second argon cylinder and manifold); -1 x G3b (T3 gas plumbing); +1 x G3 (the Ø40's 1/4 in. plumbing in its place); -1 x F1t (T3 stock); -1 x F1e (wire EDM of the T3 bore); -1 x F2d (shop time for FT-1T3's 22 pieces); -1 x MON1b (8 mm camera lens). Not a total in any repo file: parts.csv has one FT-1 column, with both beds. The Ø100 window and the 600 W heater supply stay, as the BOM gives them to FT-0 and FT-1V too. The README (§FT-1T3) puts FT-1T3's lines at $10.4k-16.2k 'some of them in place of the Ø40's'",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "cost_high",
+   "value": 56000,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "analysis/configurations/machines_ref.py t3_delta() on out/costs.csv and parts.csv",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "cost_no_monitoring_low",
+   "value": 30000,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "analysis/configurations/machines_ref.py t3_delta()",
+   "note": "the monitoring group less the 8 mm lens (MON1b)",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "cost_no_monitoring_high",
+   "value": 47500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "analysis/configurations/machines_ref.py t3_delta()",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "cost_t3_bed_adds",
+   "value": "5000-10500",
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "analysis/configurations/machines_ref.py t3_delta() on parts.csv",
+   "note": "what the three-bar bed adds to an Ø40-only FT-1",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "cost_rerun_low",
+   "value": 37500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() in memory, less t3_delta(T3_ONLY_TODAY)",
+   "note": "as cost_low, on parts.csv as checked out; the hose and adapter lines G10c / G10d swap too",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "cost_rerun_high",
+   "value": 57000,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "fast_track.py costs() in memory, less t3_delta(T3_ONLY_TODAY)",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-0",
+   "metric": "cost_readme_table",
+   "value": "24,500-41,000",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "README.md §3.8 and Short answer",
+   "note": "without monitoring $19,500-34,500. Older than out/costs.csv: the README's table was written on 2026-12-09 and not updated when out/ was re-run on 2026-12-10",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "cost_readme_table",
+   "value": "37,500-61,500",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "README.md §3.8 and Short answer",
+   "note": "without monitoring $32,000-53,500. Older than out/costs.csv: the README's table was written on 2026-12-09 and not updated when out/ was re-run on 2026-12-10",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "cost_readme_table",
+   "value": "44,000-66,000",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "README.md §3.8 and Short answer",
+   "note": "without monitoring $38,500-58,000. Older than out/costs.csv: the README's table was written on 2026-12-09 and not updated when out/ was re-run on 2026-12-10",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "first_tracks_low",
+   "value": 2.5,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-0 single-track bench,FIRST TRACKS,finish_low_d",
+   "note": "working days / 5; the early end has the low shop hours at 8 h a working day, the late end the full hours at 5 h; orders and approvals at the short and long ends of their ranges",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "first_tracks_high",
+   "value": 6.8,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-0 single-track bench,FIRST TRACKS,finish_high_d",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "first_coupons_low",
+   "value": null,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md §2 (table, row FT-0)",
+   "note": "FT-0 has no piston or recoater: 'single layers and pads only'; its coupons are FT-1's",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_tracks_low",
+   "value": 3.2,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST TRACKS,finish_low_d",
+   "note": "working days / 5; the early end has the low shop hours at 8 h a working day, the late end the full hours at 5 h; orders and approvals at the short and long ends of their ranges",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_tracks_high",
+   "value": 8.9,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST TRACKS,finish_high_d",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_coupons_low",
+   "value": 4.2,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST COUPONS,finish_low_d",
+   "note": "working days / 5; the early end has the low shop hours at 8 h a working day, the late end the full hours at 5 h; orders and approvals at the short and long ends of their ranges",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_coupons_high",
+   "value": 10.9,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST COUPONS,finish_high_d",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_tracks_low",
+   "value": 3.2,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST TRACKS,finish_low_d",
+   "note": "working days / 5; the early end has the low shop hours at 8 h a working day, the late end the full hours at 5 h; orders and approvals at the short and long ends of their ranges",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_tracks_high",
+   "value": 8.9,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST TRACKS,finish_high_d",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_coupons_low",
+   "value": 4.2,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST COUPONS,finish_low_d",
+   "note": "working days / 5; the early end has the low shop hours at 8 h a working day, the late end the full hours at 5 h; orders and approvals at the short and long ends of their ranges; the first coupons come off the Ø40 bed whichever bed follows",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_coupons_high",
+   "value": 10.9,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST COUPONS,finish_high_d",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_bars_low",
+   "value": 4.6,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST BARS,finish_low_d",
+   "note": "working days / 5; the early end has the low shop hours at 8 h a working day, the late end the full hours at 5 h; orders and approvals at the short and long ends of their ranges; after the first coupons: T3 pieces, wire EDM of the bore (6-16 working days, not quoted) and the 86 L/min line",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_bars_high",
+   "value": 11.9,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1 purge-box LPBF (stages on PCards),FIRST BARS,finish_high_d",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "first_tracks_low",
+   "value": 4.2,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1V same, in a stock vacuum chamber,FIRST TRACKS,finish_low_d",
+   "note": "working days / 5; the early end has the low shop hours at 8 h a working day, the late end the full hours at 5 h; orders and approvals at the short and long ends of their ranges",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "first_tracks_high",
+   "value": 11.8,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1V same, in a stock vacuum chamber,FIRST TRACKS,finish_high_d",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "first_coupons_low",
+   "value": 5.2,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1V same, in a stock vacuum chamber,FIRST COUPONS,finish_low_d",
+   "note": "working days / 5; the early end has the low shop hours at 8 h a working day, the late end the full hours at 5 h; orders and approvals at the short and long ends of their ranges; two POs (stages, chamber)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "first_coupons_high",
+   "value": 13.8,
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/schedule.csv:FT-1V same, in a stock vacuum chamber,FIRST COUPONS,finish_high_d",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "first_tracks_rerun",
+   "value": "2.6-7.1",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_tracks_rerun",
+   "value": "3.4-9.3",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_coupons_rerun",
+   "value": "4.4-11.3",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_tracks_rerun",
+   "value": "3.4-9.3",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_coupons_rerun",
+   "value": "4.4-11.3",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_bars_rerun",
+   "value": "4.8-12.3",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "first_tracks_rerun",
+   "value": "4.4-12.2",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "first_coupons_rerun",
+   "value": "5.4-14.2",
+   "unit": "weeks",
+   "status": "hand calculation",
+   "source": "fast_track.py schedule() run in memory on fab/out/hours.json as checked out",
+   "note": "fab/out/hours.json was re-run on 2026-12-11, after out/schedule.csv (2026-12-10), which still has 80.8-163.8 h to FT-1 against today's 87.7-171.8",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-0",
+   "metric": "first_tracks_readme",
+   "value": "2.4-6.9",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md Short answer",
+   "note": "written 2026-12-09; out/summary.md (2026-12-10) is newer and differs by 0.1 week",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_tracks_readme",
+   "value": "3.2-9.0",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md Short answer",
+   "note": "written 2026-12-09; out/summary.md (2026-12-10) is newer and differs by 0.1 week",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_coupons_readme",
+   "value": "4.2-11.0",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md Short answer",
+   "note": "written 2026-12-09; out/summary.md (2026-12-10) is newer and differs by 0.1 week",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_coupons_readme",
+   "value": "4.2-11.0",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md Short answer",
+   "note": "written 2026-12-09; out/summary.md (2026-12-10) is newer and differs by 0.1 week",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_bars_readme",
+   "value": "4.6-12.0",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md Short answer",
+   "note": "written 2026-12-09; out/summary.md (2026-12-10) is newer and differs by 0.1 week",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "first_coupons_readme",
+   "value": "5.2-13.9",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md Short answer",
+   "note": "written 2026-12-09; out/summary.md (2026-12-10) is newer and differs by 0.1 week",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "first_coupons_readme_table2",
+   "value": "4.9-12.8",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md §2 (table, row FT-1V)",
+   "note": "round 3's figure (2026-11-28), with first tracks 3.9-10.8; superseded by the Short answer's 5.2-13.9 and out/summary.md's 5.2-13.8",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_coupons_12_shop_h_a_day",
+   "value": "3.5-7.1",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/summary.md (Shop throughput, 12 shop h a working day)",
+   "note": "at 8 h: 4.2-8.5; at 5 h: 5.4-10.9",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_bars_12_shop_h_a_day",
+   "value": "3.9-8.1",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "out/summary.md (Shop throughput, 12 shop h a working day)",
+   "note": "at 8 h: 4.6-9.5; at 5 h: 5.8-11.9",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_coupons_execution_plan",
+   "value": "week 5",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "execution-plan.md §4.2 (case A)",
+   "note": "the week of 2027-01-18 for orders on 2026-12-14; it counts steps the schedules leave out (the laser's emission check inside its 30-day return window, the fire code's additive-manufacturing permit, a dust hazard analysis and perhaps a UL 2011 field evaluation); +1 week if the laser fails with a backup bought, +2-3 without",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "first_bars_execution_plan",
+   "value": "weeks 6-7",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "execution-plan.md §4.2 (case A)",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "first_coupons_progression_path",
+   "value": "3.7-9.8",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 (Schedule), from cad/out/progression.md",
+   "note": "on the progression's path, FT-0 first; bars 4.1-11.6",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "bed",
+   "value": "Ø40 mm heated plate at 200 °C in the purge box; no piston or recoater, layers spread by hand with a 48 mm bar",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md Short answer (FT-0) and §2",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "build_envelope",
+   "value": "single tracks and single-layer pads on the Ø40 plate",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md Short answer (FT-0)",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "max_build_height",
+   "value": 0,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "README.md §2 (table, row FT-0)",
+   "note": "single layers only",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "smallest_powder_load",
+   "value": null,
+   "unit": "g",
+   "status": "from repo",
+   "source": "README.md §3.11 and §3.3",
+   "note": "no figure in the files read: one hand-spread layer on a Ø40 disc (rung 2 of the commissioning ladder)",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "bed",
+   "value": "Ø39.8 x 6 mm 6061 substrate disc on a heated plate in a Ø40.00 heated well (80 x 80 x 40 mm block), X-VSR20A piston, hopper and blade on the recoater stage",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md §3.3 and §FT-1T3 (table, 'Was')",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "build_envelope",
+   "value": "Ø30 mm build area inside the disc's screws x 15 mm",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md §3.3",
+   "note": "the scan field the openings pass is far larger (Ø106 on the Ø40 bed)",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "max_build_height",
+   "value": 15,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "README.md §3.3 (20 mm of travel gives 15 mm builds)",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "smallest_powder_load",
+   "value": 30,
+   "unit": "g",
+   "status": "from repo",
+   "source": "out/build.csv:build_mm 10,powder_g",
+   "note": "a 10 mm build at a 1.8x dose; 45 g for 15 mm. The Ø25 sleeve that takes 15 g loads belongs to FT-1T3's piece set (MK-29a-d)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "bed",
+   "value": "112 x 51 x 6 mm 6061 substrate on a heated plate in a 136 x 91 x 40 mm heated well block (bore by wire EDM), X-LSM150B recoater; the Ø40 and a Ø25 sleeve swap in by hand",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 (table)",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "build_envelope",
+   "value": "112 x 51 mm plate: three 104 x 13 mm sub-size E8 blanks, 11 mm tall",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 (table, 'Plate')",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "max_build_height",
+   "value": 11,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 ('11 mm builds')",
+   "note": "the bars' height (366 layers); the piston's travel is 20 mm",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "smallest_powder_load",
+   "value": 164,
+   "unit": "g",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 (table, 'Hopper') and §3.3",
+   "note": "the three-bar bed's smallest build load, from PR 339 §10.2; the hopper holds about 125 cm3. Its hand swaps take less: 30 g for a 10 mm build on the Ø40, and 15 g in the Ø25 sleeve",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "smallest_powder_load_d25_sleeve",
+   "value": 15,
+   "unit": "g",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 (table, 'Small loads')",
+   "note": "a Ø25 sleeve in the Ø40 well, a Ø24.8 plate with one cartridge and a 30 mm insert in the Ø40 hopper's outlet",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "bed",
+   "value": "the Ø40 bed (as FT-1-d40) on a 245 mm deck in a 12 in. stock vacuum cube (289.6 mm inside), X-LSM100B recoater, Ø50.8 window",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 (first paragraph) and §3.3",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "build_envelope",
+   "value": "Ø30 mm build area x 15 mm, as FT-1-d40; the cube can't take the three-bar bed",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 (decision 1) and §3.3",
+   "note": "the X-LSM150B is 290 mm long",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "max_build_height",
+   "value": 15,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "README.md §3.3",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "smallest_powder_load",
+   "value": 30,
+   "unit": "g",
+   "status": "from repo",
+   "source": "out/build.csv:build_mm 10,powder_g",
+   "note": "the Ø40 bed's figure",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "o2_expected",
+   "value": "100-1000",
+   "unit": "ppm",
+   "status": "estimate",
+   "source": "README.md Short answer ('What FT-1 gives up') and §2",
+   "note": "flow purge, no vacuum; with the lid seated and the box at +5-10 mbar the leak budget holds the exhaust at 2-6 ppm at 27 L/min (a 0-D estimate, §3.4); nothing measured yet: FT-0's O2 log answers it",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "o2_expected",
+   "value": "100-1000",
+   "unit": "ppm",
+   "status": "estimate",
+   "source": "README.md Short answer ('What FT-1 gives up') and §2",
+   "note": "flow purge, no vacuum; with the lid seated and the box at +5-10 mbar the leak budget holds the exhaust at 2-6 ppm at 27 L/min (a 0-D estimate, §3.4); nothing measured yet: FT-0's O2 log answers it",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "o2_expected",
+   "value": "100-1000",
+   "unit": "ppm",
+   "status": "estimate",
+   "source": "README.md Short answer ('What FT-1 gives up') and §2",
+   "note": "flow purge, no vacuum; with the lid seated and the box at +5-10 mbar the leak budget holds the exhaust at 2-6 ppm at 27 L/min (a 0-D estimate, §3.4); nothing measured yet: FT-0's O2 log answers it",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "o2_expected",
+   "value": "under 100",
+   "unit": "ppm",
+   "status": "estimate",
+   "source": "README.md §2 (table, row FT-1V)",
+   "note": "pump-purge, 2-3 cycles; two pump cycles to 1 mbar give about 2 ppm in 5.0 min (README.md §3.4, round 3 CFD); cad/out/checks.md: 2 cycles, 7 min, about 45 L of argon",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "argon_flow_lasing",
+   "value": 27,
+   "unit": "L/min",
+   "status": "from repo",
+   "source": "out/build.csv:nozzle_L_min",
+   "note": "45 x 4 mm slot at 2.5 m/s; 20 L/min during the purge",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "argon_flow_lasing",
+   "value": 27,
+   "unit": "L/min",
+   "status": "from repo",
+   "source": "out/build.csv:nozzle_L_min",
+   "note": "45 x 4 mm slot at 2.5 m/s; 20 L/min during the purge",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "argon_flow_lasing",
+   "value": 27,
+   "unit": "L/min",
+   "status": "from repo",
+   "source": "out/build.csv:nozzle_L_min",
+   "note": "45 x 4 mm slot at 2.5 m/s; 20 L/min during the purge",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "argon_flow_lasing",
+   "value": 86,
+   "unit": "L/min",
+   "status": "from repo",
+   "source": "out/summary.md (FT-1T3's argon line)",
+   "note": "120 x 4 mm slot; 72.5 std L/min at Provo's pressure; 2 L/min between scans",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "argon_per_build",
+   "value": "2.83-3.88",
+   "unit": "m3",
+   "status": "from repo",
+   "source": "out/build.csv:build_mm 10,argon_m3_low/high",
+   "note": "a 10 mm build; 3.8-5.37 m3 for 15 mm; 2.4-3.4 builds a size-300 cylinder. README.md §3.4 gives 1.6-3.0 m3 while building a 15 mm build with a 5 L/min hold in dwells, plus 0.3-0.9 m3 for the purge (round 2's simulated builds)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "argon_cost_per_build",
+   "value": "33-124",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/build.csv:build_mm 10,argon_usd",
+   "note": "45-172 for 15 mm; before rental and delivery. An operating-cost estimate from a $/m3 figure, not a vendor's price: to the nearest $500 it is 'under $250'",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "build_time",
+   "value": "0.8-1.6",
+   "unit": "h",
+   "status": "from repo",
+   "source": "process/README.md §R3.3 (table, 10 mm, block 20 K below)",
+   "note": "a 10 mm build (333 layers) on CAD v2 with the dwell the thermal FE asks for, absorptivity 0.3-0.6, the block 20 K under the plate; 1.5-3.0 h with the block at the set point; 0.60 h with no dwell; 15 mm: 1.2-2.3 h. The README's Short answer quotes the same figures",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "build_time_out_build_csv",
+   "value": "1.19-1.84",
+   "unit": "h",
+   "status": "estimate",
+   "source": "out/build.csv:build_mm 10,hours_low/high",
+   "note": "fast_track.py's round-1 estimate, scanning and spreading only, with 8-15 s a layer to dose, spread and return; process/README.md §R3.3 computes the recoat at 3.1-8.4 s and adds the dwell",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "argon_per_build",
+   "value": "2.83-3.88",
+   "unit": "m3",
+   "status": "from repo",
+   "source": "out/build.csv:build_mm 10,argon_m3_low/high",
+   "note": "a 10 mm build; 3.8-5.37 m3 for 15 mm; 2.4-3.4 builds a size-300 cylinder. README.md §3.4 gives 1.6-3.0 m3 while building a 15 mm build with a 5 L/min hold in dwells, plus 0.3-0.9 m3 for the purge (round 2's simulated builds); the cube's pump-purge takes about 45 L instead of the flow purge",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "argon_cost_per_build",
+   "value": "33-124",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "out/build.csv:build_mm 10,argon_usd",
+   "note": "45-172 for 15 mm; before rental and delivery. An operating-cost estimate from a $/m3 figure, not a vendor's price: to the nearest $500 it is 'under $250'",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "build_time",
+   "value": "0.8-1.6",
+   "unit": "h",
+   "status": "from repo",
+   "source": "process/README.md §R3.3 (table, 10 mm, block 20 K below)",
+   "note": "a 10 mm build (333 layers) on CAD v2 with the dwell the thermal FE asks for, absorptivity 0.3-0.6, the block 20 K under the plate; 1.5-3.0 h with the block at the set point; 0.60 h with no dwell; 15 mm: 1.2-2.3 h. The README's Short answer quotes the same figures",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "build_time_out_build_csv",
+   "value": "1.19-1.84",
+   "unit": "h",
+   "status": "estimate",
+   "source": "out/build.csv:build_mm 10,hours_low/high",
+   "note": "fast_track.py's round-1 estimate, scanning and spreading only, with 8-15 s a layer to dose, spread and return; process/README.md §R3.3 computes the recoat at 3.1-8.4 s and adds the dwell",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "argon_per_build",
+   "value": null,
+   "unit": "m3",
+   "status": "from repo",
+   "source": "out/build.csv",
+   "note": "no build: tracks and pads; the purge alone takes 0.36-0.90 m3 to 100 ppm (out/purge.csv)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "argon_per_build",
+   "value": "14.9-15.3",
+   "unit": "std m3",
+   "status": "from repo",
+   "source": "out/summary.md (FT-1T3's argon a build, last row)",
+   "note": "start to safe-to-open: 14.86-15.32 std m3 at Provo (17.62-18.16 m3 at the box's pressure); about 1.6 size-300 cylinders, so two on a manifold",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "argon_cost_per_build",
+   "value": "175-490",
+   "unit": "USD",
+   "status": "estimate",
+   "source": "out/summary.md (FT-1T3's argon a build)",
+   "note": "11.8-32 $/std m3: the low end a public refill price, the high end an estimate; before rental and delivery. An operating-cost estimate: to the nearest $500 it is 'under $250' to $500",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "build_time",
+   "value": "4.1-6.2",
+   "unit": "h",
+   "status": "from repo",
+   "source": "README.md §FT-1T3 (Heat)",
+   "note": "three bars, 11 mm, with the block 20 K under the plate; 5.5-11.0 h with both at 200 °C; 4.06 h with no dwell",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "purge_time",
+   "value": "12-31 to 1000 ppm, 18-45 to 100 ppm",
+   "unit": "min",
+   "status": "estimate",
+   "source": "out/purge.csv:real_min_low/high",
+   "note": "at 20 L/min, perfect mixing x 2-5; the round 3 CFD with a low diffuser and a vent at the top of the door gives 3.1 min to 1000 ppm and about 4.9 min to 100 ppm (README.md §3.4)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "purge_time_cfd",
+   "value": "3.1 to 1000 ppm, about 4.9 to 100 ppm",
+   "unit": "min",
+   "status": "from repo",
+   "source": "README.md §3.4 (round 3's CFD)",
+   "note": "OpenFOAM, isothermal, leak-free, box average",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "purge_time",
+   "value": "12-31 to 1000 ppm, 18-45 to 100 ppm",
+   "unit": "min",
+   "status": "estimate",
+   "source": "out/purge.csv:real_min_low/high",
+   "note": "at 20 L/min, perfect mixing x 2-5; the round 3 CFD with a low diffuser and a vent at the top of the door gives 3.1 min to 1000 ppm and about 4.9 min to 100 ppm (README.md §3.4)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "purge_time_cfd",
+   "value": "3.1 to 1000 ppm, about 4.9 to 100 ppm",
+   "unit": "min",
+   "status": "from repo",
+   "source": "README.md §3.4 (round 3's CFD)",
+   "note": "OpenFOAM, isothermal, leak-free, box average",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "purge_time",
+   "value": "4-10 to 100 ppm at 86 L/min",
+   "unit": "min",
+   "status": "estimate",
+   "source": "README.md §FT-1T3 (decision 2)",
+   "note": "by §3.4's mixing model; 18-45 min at 20 L/min; the box's 23.6 L turns over every 16 s while lasing",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "purge_time",
+   "value": "about 7 (two pump cycles to 1 mbar)",
+   "unit": "min",
+   "status": "from repo",
+   "source": "README.md §3.4 (Box gas volume) and cad/out/checks.md",
+   "note": "about 44-45 L of argon; a flow purge of the cube reaches 1000 / 100 ppm in 2.1 / 3.5 min (round 3 CFD)",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "laser_planned",
+   "value": "used 400 W single-mode CW fiber laser (IPG YLR-400-SM-EOS), 1070 nm, water-cooled; used hurrySCAN 25, f = 254 mm lens, RTC4; 76 µm spot",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md Short answer and parts.csv:L1",
+   "note": "its eBay listing ended 2026-12-06; the same unit was on the seller's own store on 2026-12-11 (execution-plan.md, short version 1)",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "laser_planned",
+   "value": "used 400 W single-mode CW fiber laser (IPG YLR-400-SM-EOS), 1070 nm, water-cooled; used hurrySCAN 25, f = 254 mm lens, RTC4; 76 µm spot",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md Short answer and parts.csv:L1",
+   "note": "its eBay listing ended 2026-12-06; the same unit was on the seller's own store on 2026-12-11 (execution-plan.md, short version 1)",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "laser_planned",
+   "value": "used 400 W single-mode CW fiber laser (IPG YLR-400-SM-EOS), 1070 nm, water-cooled; used hurrySCAN 25, f = 254 mm lens, RTC4; 76 µm spot",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md Short answer and parts.csv:L1",
+   "note": "its eBay listing ended 2026-12-06; the same unit was on the seller's own store on 2026-12-11 (execution-plan.md, short version 1)",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "laser_planned",
+   "value": "used 400 W single-mode CW fiber laser (IPG YLR-400-SM-EOS), 1070 nm, water-cooled; used hurrySCAN 25, f = 254 mm lens, RTC4; 76 µm spot",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md Short answer and parts.csv:L1",
+   "note": "its eBay listing ended 2026-12-06; the same unit was on the seller's own store on 2026-12-11 (execution-plan.md, short version 1)",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-0",
+   "metric": "shop_hours_low",
+   "value": 71.6,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-0.low",
+   "note": "cumulative from S1, 33 kinds of piece, low / expected / high allowances; this state's own pieces: 35.8 / 61.1 / 98.6 h",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "shop_hours_expected",
+   "value": 138.1,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-0.h",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "shop_hours_high",
+   "value": 209.5,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-0.high",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "shop_hours_low",
+   "value": 87.7,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1.low",
+   "note": "cumulative from S1, 43 kinds of piece, low / expected / high allowances; this state's own pieces: 16.1 / 33.7 / 47.2 h",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "shop_hours_expected",
+   "value": 171.8,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1.h",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "shop_hours_high",
+   "value": 256.8,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1.high",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "shop_hours_low",
+   "value": 132.1,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1T3.low",
+   "note": "cumulative from S1, 65 kinds of piece, low / expected / high allowances; this state's own pieces: 44.4 / 90.2 / 139.4 h; plus wire EDM of the block's bore outside: $500-1,500 (nearest $500; the estimate is in fab/out/hours.md), 6-16 working days, not quoted",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "shop_hours_expected",
+   "value": 261.9,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1T3.h",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "shop_hours_high",
+   "value": 396.2,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1T3.high",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "shop_hours_low",
+   "value": 120.2,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1V.low",
+   "note": "cumulative from S1, 57 kinds of piece, low / expected / high allowances; this state's own pieces: 32.4 / 62.8 / 91.4 h; FT-1V builds on FT-1 and does not include FT-1T3's pieces",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "shop_hours_expected",
+   "value": 234.6,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1V.h",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "shop_hours_high",
+   "value": 348.1,
+   "unit": "h",
+   "status": "from repo",
+   "source": "fab/out/hours.json:cumulative.FT-1V.high",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "shop_hours_reviewed_machinist",
+   "value": "94.6-127.3",
+   "unit": "h",
+   "status": "estimate",
+   "source": "fab/out/hours.json:reviewed.cumulative.FT-0",
+   "note": "round 3's reviewed case, programs fixed and proven out; with a student doing half: 116.3-169.6 h",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "shop_hours_reviewed_machinist",
+   "value": "116.0-154.8",
+   "unit": "h",
+   "status": "estimate",
+   "source": "fab/out/hours.json:reviewed.cumulative.FT-1",
+   "note": "round 3's reviewed case, programs fixed and proven out; with a student doing half: 141.0-203.3 h",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "shop_hours_reviewed_machinist",
+   "value": "174.8-233.8",
+   "unit": "h",
+   "status": "estimate",
+   "source": "fab/out/hours.json:reviewed.cumulative.FT-1T3",
+   "note": "round 3's reviewed case, programs fixed and proven out; with a student doing half: 212.9-307.3 h",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "shop_hours_reviewed_machinist",
+   "value": "159.4-213.2",
+   "unit": "h",
+   "status": "estimate",
+   "source": "fab/out/hours.json:reviewed.cumulative.FT-1V",
+   "note": "round 3's reviewed case, programs fixed and proven out; with a student doing half: 195.1-282.3 h",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-0",
+   "metric": "shop_hours_readme",
+   "value": "66-132",
+   "unit": "h",
+   "status": "from repo",
+   "source": "README.md §3.9 and parts.csv F2a-F2d",
+   "note": "low-expected, written 2026-12-09 on a set of 76 kinds of piece; fab/out/hours.json is newer (re-run 2026-12-11, 79 kinds). The README also prints 81-164 (Short answer) and 81-166 (§7 item 4) for FT-1",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-d40",
+   "metric": "shop_hours_readme",
+   "value": "81-165",
+   "unit": "h",
+   "status": "from repo",
+   "source": "README.md §3.9 and parts.csv F2a-F2d",
+   "note": "low-expected, written 2026-12-09 on a set of 76 kinds of piece; fab/out/hours.json is newer (re-run 2026-12-11, 79 kinds). The README also prints 81-164 (Short answer) and 81-166 (§7 item 4) for FT-1",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1V",
+   "metric": "shop_hours_readme",
+   "value": "114-228",
+   "unit": "h",
+   "status": "from repo",
+   "source": "README.md §3.9 and parts.csv F2a-F2d",
+   "note": "low-expected, written 2026-12-09 on a set of 76 kinds of piece; fab/out/hours.json is newer (re-run 2026-12-11, 79 kinds). The README also prints 81-164 (Short answer) and 81-166 (§7 item 4) for FT-1",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1T3",
+   "metric": "shop_hours_readme",
+   "value": "81-165 plus 44-90 (139 high)",
+   "unit": "h",
+   "status": "from repo",
+   "source": "README.md §3.9 and parts.csv F2a-F2d",
+   "note": "low-expected, written 2026-12-09 on a set of 76 kinds of piece; fab/out/hours.json is newer (re-run 2026-12-11, 79 kinds). The README also prints 81-164 (Short answer) and 81-166 (§7 item 4) for FT-1",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "shop_hours_low",
+   "value": 81.3,
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1.machined",
+   "note": "S1 to FT-1, 40 kinds of piece (20 cut flat), to the first coupons; with the three-bar bed (62 pieces, 25 flat): 125.5 / 255.4 / 387.6 h. The flat study's baseline is the fab set as it stood when the study ran; fab/out/hours.json as checked out has 43 kinds of piece to FT-1 and 87.7 / 171.8 / 256.8 h",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "shop_hours_expected",
+   "value": 165.4,
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1.machined",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "shop_hours_high",
+   "value": 248.2,
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1.machined",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "shop_hours_with_t3_bed",
+   "value": "125.5 / 255.4 / 387.6",
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1T3.machined",
+   "note": "low / expected / high",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "shop_hours_low",
+   "value": 60.6,
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1.flat",
+   "note": "S1 to FT-1, 40 kinds of piece (20 cut flat), to the first coupons; with the three-bar bed (62 pieces, 25 flat): 100.4 / 133.9 / 200.4 h; in-house hours only (flat patterns, receiving, hand work and the pieces that stay machined); a simplified piece's machine time is scaled by its setups, an estimate",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "shop_hours_expected",
+   "value": 75.8,
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1.flat",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "shop_hours_high",
+   "value": 110.9,
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1.flat",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "shop_hours_with_t3_bed",
+   "value": "100.4 / 133.9 / 200.4",
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1T3.flat",
+   "note": "low / expected / high",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "shop_hours_saved",
+   "value": "20.7 / 89.6 / 137.3",
+   "unit": "h",
+   "status": "from repo",
+   "source": "flat/out/hours_flat.json:cumulative.FT-1.saved",
+   "note": "low / expected / high, to the first coupons",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_date_one_person_early",
+   "value": "2027-01-27",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (exp, 1).machined[0]",
+   "note": "Wed Jan 27 2027; orders out Mon 2026-12-14, expected hours, one person who both programs and cuts 8 h a working day, every order and approval at the short end of its range; BYU holidays skipped",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_date_one_person_late",
+   "value": "2027-02-05",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (exp, 1).machined[1]",
+   "note": "Fri Feb 5 2027; every order, approval and assembly step at the long end: the approvals set it, not the shop",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_weeks_one_person",
+   "value": "5.5 / 6.9",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "flat/out/plan_flat.json:machined.runs (exp, 1).milestones",
+   "note": "early / late end, working days / 5 on the progression network (FT-0 first)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "ft1_pieces_done_day_one_person",
+   "value": 20.7,
+   "unit": "working day",
+   "status": "from repo",
+   "source": "flat/out/plan_flat.json:machined.runs (exp, 1).done_day.FT-1",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_date_two_people_early",
+   "value": "2027-01-12",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (exp, 2).machined[0]",
+   "note": "Tue Jan 12 2027; orders out Mon 2026-12-14, expected hours, two people who both program and cut 8 h a working day, every order and approval at the short end of its range; BYU holidays skipped",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_date_two_people_late",
+   "value": "2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (exp, 2).machined[1]",
+   "note": "Wed Feb 3 2027; every order, approval and assembly step at the long end: the approvals set it, not the shop",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_weeks_two_people",
+   "value": "3.5 / 6.6",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "flat/out/plan_flat.json:machined.runs (exp, 2).milestones",
+   "note": "early / late end, working days / 5 on the progression network (FT-0 first)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "ft1_pieces_done_day_two_people",
+   "value": 10.6,
+   "unit": "working day",
+   "status": "from repo",
+   "source": "flat/out/plan_flat.json:machined.runs (exp, 2).done_day.FT-1",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_date_low_hours_one_person",
+   "value": "2027-01-12 / 2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (low, 1).machined",
+   "note": "early / late end",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_date_low_hours_two_people",
+   "value": "2027-01-07 / 2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (low, 2).machined",
+   "note": "early / late end",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_date_high_hours_one_person",
+   "value": "2027-02-10 / 2027-02-19",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (high, 1).machined",
+   "note": "early / late end",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_date_high_hours_two_people",
+   "value": "2027-01-20 / 2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (high, 2).machined",
+   "note": "early / late end",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_date_one_person_early",
+   "value": "2027-01-11",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (exp, 1).flat[0]",
+   "note": "Mon Jan 11 2027; orders out Mon 2026-12-14, expected hours, one person who both programs and cuts 8 h a working day, every order and approval at the short end of its range; BYU holidays skipped",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_date_one_person_late",
+   "value": "2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (exp, 1).flat[1]",
+   "note": "Wed Feb 3 2027; every order, approval and assembly step at the long end: the approvals set it, not the shop",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_weeks_one_person",
+   "value": "3.4 / 6.6",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "flat/out/plan_flat.json:flat.runs (exp, 1).milestones",
+   "note": "early / late end, working days / 5 on the progression network (FT-0 first)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "ft1_pieces_done_day_one_person",
+   "value": 9.5,
+   "unit": "working day",
+   "status": "from repo",
+   "source": "flat/out/plan_flat.json:flat.runs (exp, 1).done_day.FT-1",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_date_two_people_early",
+   "value": "2027-01-06",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (exp, 2).flat[0]",
+   "note": "Wed Jan 6 2027; orders out Mon 2026-12-14, expected hours, two people who both program and cut 8 h a working day, every order and approval at the short end of its range; BYU holidays skipped",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_date_two_people_late",
+   "value": "2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (exp, 2).flat[1]",
+   "note": "Wed Feb 3 2027; every order, approval and assembly step at the long end: the approvals set it, not the shop",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_weeks_two_people",
+   "value": "2.8 / 6.6",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "flat/out/plan_flat.json:flat.runs (exp, 2).milestones",
+   "note": "early / late end, working days / 5 on the progression network (FT-0 first)",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "ft1_pieces_done_day_two_people",
+   "value": 4.9,
+   "unit": "working day",
+   "status": "from repo",
+   "source": "flat/out/plan_flat.json:flat.runs (exp, 2).done_day.FT-1",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_date_low_hours_one_person",
+   "value": "2027-01-08 / 2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (low, 1).flat",
+   "note": "early / late end",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_date_low_hours_two_people",
+   "value": "2027-01-06 / 2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (low, 2).flat",
+   "note": "early / late end",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_date_high_hours_one_person",
+   "value": "2027-01-15 / 2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (high, 1).flat",
+   "note": "early / late end",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "first_coupons_date_high_hours_two_people",
+   "value": "2027-01-08 / 2027-02-03",
+   "unit": "date",
+   "status": "from repo",
+   "source": "flat/out/schedule_flat.json:first_coupons_dates_by_run (high, 2).flat",
+   "note": "early / late end",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "first_coupons_fab_plan",
+   "value": "5.7 (1 person), 3.6 (2 people), 4.7 (2 people, high hours)",
+   "unit": "weeks",
+   "status": "from repo",
+   "source": "fab/out/plan.md (rows expected 1, expected 2, high 2; FT-1 coupons)",
+   "note": "the fab's own calendar on the set as checked out (79 kinds of piece, 2026-12-11), newer than the 5.5 / 3.5 / 4.6 in README.md §3.9, flat/README.md and execution-plan.md §4.1",
+   "read_from": "generated"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "critical_path",
+   "value": "LSO registration and SOP -> S1 -> S2 -> FT-0 first tracks -> FT-1 powder layers -> first coupons: 14 working days at the shortest, 33 at the longest",
+   "unit": "",
+   "status": "from repo",
+   "source": "flat/README.md 'The 3-week schedule'",
+   "note": "with two people the made parts are off the critical path (0.8 and 2.1 working days of slack); three calendar weeks from 2026-12-14 hold 11 BYU working days",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "flat_order_oshcut_priority_rush",
+   "value": 2500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "quotes/README.md 'Totals' (FT-1 flat set, OSH Cut)",
+   "note": "one cart, 41 parts (S1 to FT-1), taps, countersinks and bends in, before shipping and tax; ships in 2 business days; the three-bar bed's 12 flat parts add 500 (rounded). An instant quote, no account, valid until 2026-12-11 17:30 UTC; exact figures are in quotes/README.md",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "flat_order_oshcut_priority_rush_ship",
+   "value": 2,
+   "unit": "business days",
+   "status": "from repo",
+   "source": "quotes/README.md 'Totals' (FT-1 flat set, OSH Cut)",
+   "note": "plus about a day in transit: in hand on working day 3",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "flat_order_oshcut_expedited",
+   "value": 2000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "quotes/README.md 'Totals' (FT-1 flat set, OSH Cut)",
+   "note": "one cart, 41 parts (S1 to FT-1), taps, countersinks and bends in, before shipping and tax; ships in 3 business days; the three-bar bed's 12 flat parts add 500 (rounded). An instant quote, no account, valid until 2026-12-11 17:30 UTC; exact figures are in quotes/README.md",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "flat_order_oshcut_expedited_ship",
+   "value": 3,
+   "unit": "business days",
+   "status": "from repo",
+   "source": "quotes/README.md 'Totals' (FT-1 flat set, OSH Cut)",
+   "note": "plus about a day in transit: in hand on working day 4",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "flat_order_oshcut_standard",
+   "value": 1500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "quotes/README.md 'Totals' (FT-1 flat set, OSH Cut)",
+   "note": "one cart, 41 parts (S1 to FT-1), taps, countersinks and bends in, before shipping and tax; ships in 4 business days; the three-bar bed's 12 flat parts add 500 (rounded). An instant quote, no account, valid until 2026-12-11 17:30 UTC; exact figures are in quotes/README.md",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "flat_order_oshcut_standard_ship",
+   "value": 4,
+   "unit": "business days",
+   "status": "from repo",
+   "source": "quotes/README.md 'Totals' (FT-1 flat set, OSH Cut)",
+   "note": "plus about a day in transit: in hand on working day 5",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "flat_order_sendcutsend",
+   "value": 1500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "quotes/README.md 'Totals' (SendCutSend: per-set sums) and Summary",
+   "note": "41 of FT-1's 42 flat layers at their quantities, shipping free on the guest cart; the three-bar bed's 11 of 13 layers: under $250; no rush tiers before checkout",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "flat_order_sendcutsend_ship",
+   "value": "arrives as soon as Dec 16 for a quote read the evening of Dec 10",
+   "unit": "",
+   "status": "from repo",
+   "source": "quotes/README.md 'Totals' (SendCutSend: per-set sums)",
+   "note": "about 4 business days; add 2 business days for an order on Dec 14",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "cheapest_complete_set",
+   "value": 2000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "quotes/README.md 'Cheapest complete set'",
+   "note": "SendCutSend flat layers, three parts at OSH Cut Standard, 15 machined 6061 pieces at an overseas CNC service's economy build with shipping; too slow for 3 weeks (the machined pieces land about Dec 31 to Jan 5)",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "fastest_complete_set",
+   "value": 8000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "quotes/README.md 'Fastest complete set'",
+   "note": "OSH Cut Priority Rush for both flat sets, SendCutSend for the hopper walls and clamp plates, SendCutSend CNC for 15 machined 6061 shapes without their fits; or 3,000 plus shop time if the shop machines them",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "pieces",
+   "value": "25 flat, 7 with some shop work left, 7 already sheet, 3 bought, 20 stay machined (of 62)",
+   "unit": "",
+   "status": "from repo",
+   "source": "flat/README.md Short answer and flat/out/hours_flat.json:dispositions",
+   "note": "{'flat': 25, 'machined, simplified': 7, 'stays machined': 20, 'already sheet': 7, 'bought': 3}",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "stays_machined",
+   "value": "20 pieces: the bores and sliding fits, the turned parts, the gland, the optical seats and the three-bar bed's CFD-checked gas parts (13 of them in a simpler version). To the first coupons, 9: the well block and its Macor standoffs, the heater plate, the rod, the gland, the beam tube, the lens collar, the C-mount wedges and the collimator clamp (34 of the 76 h)",
+   "unit": "",
+   "status": "from repo",
+   "source": "flat/README.md Short answer and 'Hours and calendar days saved'",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "pieces",
+   "value": "62 kinds of piece in the flat study (40 to the first coupons, 22 for the three-bar bed); 79 in fab/out/hours.json today with FT-1V's",
+   "unit": "",
+   "status": "from repo",
+   "source": "flat/README.md Short answer and fab/out/hours.md",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "stays_machined",
+   "value": "all of them: 2.5-D milling and turning from McMaster stock, no 4th axis, honing or welding; the three-bar block's bore goes out for wire EDM",
+   "unit": "",
+   "status": "from repo",
+   "source": "README.md §3.9",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "printed_instead",
+   "value": "4 pieces (target stand, camera post foot, C-mount wedges, a terminal bracket) could be printed in PC: 9.4 shop hours off (7.6-13.9)",
+   "unit": "h",
+   "status": "from repo",
+   "source": "printed/README.md Short answer",
+   "note": "everything inside the box stays metal",
+   "read_from": "prose"
+  },
+  {
+   "config": "FT-1-machined",
+   "metric": "made_parts_cost_expected",
+   "value": 11000,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "analysis/configurations/machines_ref.py",
+   "note": "165.4 h x $65/h (parts.csv F2b's rate), stock not counted; low / high hours: 5,500 / 16,000",
+   "read_from": "computed"
+  },
+  {
+   "config": "FT-1-flat",
+   "metric": "made_parts_cost_expected",
+   "value": 7500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "analysis/configurations/machines_ref.py",
+   "note": "75.8 h x $65/h plus the flat order at OSH Cut Priority Rush and the hopper walls and clamp plates at SendCutSend (quotes/README.md 'Fastest complete set'), stock not counted; low / high hours: 6,500 / 9,500",
+   "read_from": "computed"
+  },
+  {
+   "config": "PR266",
+   "metric": "cost_low",
+   "value": 123500,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/bom.csv (sum of qty x unit_low_usd / unit_high_usd)",
+   "note": "the BOM, 71 lines, all new (2026-12-09, after D8), the same total as its README's status block and cost-scenarios.md give; monitoring hardware is in it. With used parts $90,000-152,000; at the design's spec $134.9k all new, $91.4k-97.1k with used majors. Three options are outside the total (a robotic powder station, lot checks, closed-loop hardware)",
+   "read_from": "generated"
+  },
+  {
+   "config": "PR266",
+   "metric": "cost_high",
+   "value": 196000,
+   "unit": "USD",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/bom.csv (sum of qty x unit_low_usd / unit_high_usd)",
+   "note": "",
+   "read_from": "generated"
+  },
+  {
+   "config": "PR266",
+   "metric": "cost_no_monitoring_low",
+   "value": 112000,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/bom.csv less lines T2 and T4",
+   "note": "the total less the melt-pool photodiode (T2, $1,500-2,000) and in-situ monitoring steps 0-6 (T4, $9,500-13,500); the power sensor and calibration tools (T1, T3) stay, as commissioning tools. The choice of lines is this script's: no file gives this figure",
+   "read_from": "computed"
+  },
+  {
+   "config": "PR266",
+   "metric": "cost_no_monitoring_high",
+   "value": 180500,
+   "unit": "USD",
+   "status": "hand calculation",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/bom.csv less lines T2 and T4",
+   "note": "",
+   "read_from": "computed"
+  },
+  {
+   "config": "PR266",
+   "metric": "cost_group_laser_and_optics",
+   "value": "33500-44500",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/bom.csv subsystem 'Laser & optics' (L1-L7)",
+   "note": "all new",
+   "read_from": "generated"
+  },
+  {
+   "config": "PR266",
+   "metric": "cost_first_version",
+   "value": "about 17,000-33,000 less than the BOM",
+   "unit": "USD",
+   "status": "estimate",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/execution-plan.md 'The short answer'",
+   "note": "the first version (the three-bar module only, by hand) leaves out 21 parts and 100.3 h of machining: the round modules, robot tooling, later monitoring steps, closed-loop hardware",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "cost_used_parts",
+   "value": "90000-152000",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/cost-scenarios.md Short answer",
+   "note": "the BOM's range with the used listings taken where there is one (the laser chain above all); with cheaper same-spec catalog parts as well $86,500-146,500",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "cost_fast_track_readme",
+   "value": "70,500-154,100",
+   "unit": "USD",
+   "status": "from repo",
+   "source": "README.md Short answer ('Cost')",
+   "note": "the fast-track README's figure for PR 266's BOM, from an earlier BOM (2026-11-26 to 12-05); PR 266's branch is newer",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "first_coupons_low",
+   "value": 8,
+   "unit": "weeks",
+   "status": "estimate",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/execution-plan.md §4.2 (first prints)",
+   "note": "first prints (tracks, then cubes, then three bars) of the first version, counted from the design freeze, not from today: week 8-9 with a used or borrowed single-mode laser at the shops' standard lead times. Paying for speed: week 6-8, or 4-5 if the blower comes off the path. Shop times are estimates until shops quote",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "first_coupons_high",
+   "value": 14,
+   "unit": "weeks",
+   "status": "estimate",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/execution-plan.md §4.2 (first prints)",
+   "note": "week 13-14 waiting for a new IPG laser (10-12 weeks after the order); 15-16 at BYU with its purchase-order time",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "first_coupons_fast_track_readme",
+   "value": "12-15",
+   "unit": "weeks",
+   "status": "estimate",
+   "source": "README.md §2 (table, row A)",
+   "note": "PR 266's design with used majors, swapped switches and an outsourcing split: first tracks about 11.3-13.5 weeks; from robot-build/lead-times.md (2026-11-25), older than PR 266's execution plan (2026-12-11)",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "o2_expected",
+   "value": "under 100, ideally about 10",
+   "unit": "ppm",
+   "status": "estimate",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md §4 (requirements table)",
+   "note": "pump and purge: three cycles of about 4 min reach the argon's own impurity, 1-2 ppm in theory (§3.4); the fast-track README quotes it as 1-10 ppm",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "purge_time",
+   "value": "about 12 (three pump cycles of about 4 min)",
+   "unit": "min",
+   "status": "estimate",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md §3.4",
+   "note": "dry scroll pump to 1 mbar in about 1.5 min with a throttled start",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "laser_planned",
+   "value": "new IPG YLR-500-U3-SM-AC: 500 W single-mode CW, 1070 nm, air-cooled; 10-12 weeks after the order",
+   "unit": "",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md §3.2 and §6 (line L1)",
+   "note": "its price is BOM line L1 in PR 266's README §6, not repeated here; f = 160 mm f-theta. A used single-mode laser is the execution plan's faster option",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "bed",
+   "value": "five build modules on zero-point clamps: Ø25, Ø50 and Ø75 (40 mm stroke), Ø50 with a 110 mm stroke, and a 112 x 51 mm three-bar module; heated plate; pump-and-purge chamber; robot-served",
+   "unit": "",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md §6 (line B1) and status block",
+   "note": "the first version in its execution plan is the 112 x 51 mm module only, worked by hand",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "build_envelope",
+   "value": "Ø25 / Ø50 / Ø75 x 40 mm; Ø50 x 110 mm; 112 x 51 mm for three flat E8 bars",
+   "unit": "",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md §6 (line B1)",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "max_build_height",
+   "value": 110,
+   "unit": "mm",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md §6 (line B1)",
+   "note": "the Ø50 module with the 110 mm stroke; 40 mm on the other round modules",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "smallest_powder_load",
+   "value": 187,
+   "unit": "g",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/execution-plan.md §1.1",
+   "note": "the three-bar module's smallest load, which is the whole first version (152 g dosed for three bars, about 2.9 h a build). The round modules take less: see smallest_powder_load_round_modules",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "smallest_powder_load_round_modules",
+   "value": "about 20-80",
+   "unit": "g",
+   "status": "estimate",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md §6 (list under the total)",
+   "note": "'Ø25-53 mm builds from ~20-80 g of powder': the first concept's figure, still printed under the BOM; not re-derived for today's Ø25 / Ø50 / Ø75 modules",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "argon_flow_lasing",
+   "value": 240,
+   "unit": "L/min",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/execution-plan.md §1.1 (Gas) and §5.1",
+   "note": "recirculated in a sealed loop (200 + 40 L/min), not consumed; the gas-tight blower is not chosen yet",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "argon_per_build",
+   "value": "recirculated; about 42 m3 only if run once-through",
+   "unit": "m3",
+   "status": "estimate",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/execution-plan.md §5.1 ('Volume')",
+   "note": "240 L/min for a 2.9 h build",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "build_time",
+   "value": "about 2.9 (three bars)",
+   "unit": "h",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/execution-plan.md §1.1",
+   "note": "",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "shop_hours_expected",
+   "value": 359.1,
+   "unit": "h",
+   "status": "from repo",
+   "source": "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md (status block, 'Checked on 2026-12-09')",
+   "note": "74 machined parts with the 4th axis; the execution plan's first version is 70 parts and about 350 h. Older figures: 287.3 h for 57 parts (fast-track README §1, from 2026-11-25) and 287-302 h (flat/README.md)",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "shop_hours_fast_track_readme",
+   "value": 287.3,
+   "unit": "h",
+   "status": "from repo",
+   "source": "README.md §1 (table, '57 machined parts')",
+   "note": "older than PR 266's branch (359.1 h, 74 parts, 2026-12-09)",
+   "read_from": "prose"
+  },
+  {
+   "config": "PR266",
+   "metric": "shop_hours_flat_parts_could_save",
+   "value": "45-85",
+   "unit": "h",
+   "status": "estimate",
+   "source": "flat/README.md Short answer ('For PR 266')",
+   "note": "about 20 of its 57 machined parts could be cut flat (counted on the older 287-302 h set)",
+   "read_from": "prose"
+  }
+ ],
+ "meta": {
+  "written_utc": "2026-12-11T21:08Z",
+  "script": "analysis/configurations/machines_ref.py",
+  "configs": [
+   "FT-0",
+   "FT-1-d40",
+   "FT-1T3",
+   "FT-1V",
+   "PR266",
+   "FT-1-machined",
+   "FT-1-flat"
+  ],
+  "rounding": "prices to the nearest $500, halves up; a price that rounds to 0 is 'under $250'",
+  "status_values": {
+   "from repo": "read from a repo file (read_from says whether by the script or typed from prose)",
+   "hand calculation": "arithmetic in this script on repo values",
+   "estimate": "the source itself calls it an estimate, or it is a model's prediction not yet measured"
+  },
+  "read_from_values": {
+   "generated": "read by this script at run time from a generated file",
+   "prose": "typed into this script from a README or plan",
+   "computed": "computed in this script"
+  },
+  "file_dates": {
+   "README.md": "2026-12-11T16:25:05Z",
+   "out/summary.md": "2026-12-10T22:25:27Z",
+   "out/costs.csv": "2026-12-10T22:25:27Z",
+   "out/schedule.csv": "2026-12-10T22:25:27Z",
+   "out/build.csv": "2026-12-09T16:24:03Z",
+   "out/purge.csv": "2026-11-26T05:50:34Z",
+   "parts.csv": "2026-12-11T17:18:41Z",
+   "fast_track.py": "2026-12-09T17:11:48Z",
+   "fab/out/hours.json": "2026-12-11T15:47:53Z",
+   "fab/out/hours.md": "2026-12-11T15:47:53Z",
+   "fab/out/plan.md": "2026-12-11T15:26:58Z",
+   "execution-plan.md": "2026-12-11T16:15:38Z",
+   "flat/README.md": "2026-12-11T04:27:35Z",
+   "flat/out/hours_flat.json": "2026-12-11T03:49:42Z",
+   "flat/out/plan_flat.json": "2026-12-11T04:27:35Z",
+   "flat/out/schedule_flat.json": "2026-12-11T03:49:42Z",
+   "quotes/README.md": "2026-12-11T04:53:02Z",
+   "printed/README.md": "2026-12-11T03:37:27Z",
+   "cad/out/progression.md": "2026-12-10T22:25:27Z",
+   "process/README.md": "2026-12-11T00:40:22Z",
+   "cad/out/checks.md": "2026-12-11T13:38:35Z",
+   "origin/claude/issue-260-20261113-2332:desktop-lpbf/README.md": "2026-12-11T03:11:41Z",
+   "origin/claude/issue-260-20261113-2332:desktop-lpbf/cost-scenarios.md": "2026-12-09T23:42:02Z",
+   "origin/claude/issue-260-20261113-2332:desktop-lpbf/execution-plan.md": "2026-12-11T03:13:50Z",
+   "origin/claude/issue-260-20261113-2332:desktop-lpbf/decisions.md": "2026-12-10T02:48:15Z"
+  },
+  "paths_relative_to": "desktop-lpbf/fast-track/ unless the source starts with origin/",
+  "disagreements": [
+   {
+    "what": "cost totals of FT-0 / FT-1 / FT-1V",
+    "a": "README.md §3.8 and Short answer: $24,500-41,000 / $37,500-61,500 / $44,000-66,000 (text of 2026-12-09)",
+    "b": "out/costs.csv and out/summary.md: $28,500-46,000 / $42,000-66,500 / $48,000-70,500 (re-run 2026-12-10)",
+    "newer": "out/costs.csv; and parts.csv is newer still (2026-12-11): fast_track.py run in memory on it gives $29,000-46,500 / $42,500-67,500 / $49,000-71,500",
+    "used": "out/costs.csv, with the in-memory re-run in the cost_rerun columns"
+   },
+   {
+    "what": "cost without monitoring",
+    "a": "README.md §3.8: $19,500-34,500 / $32,000-53,500 / $38,500-58,000",
+    "b": "out/summary.md: $22,500-38,500 / $35,000-57,500 / $41,500-62,000",
+    "newer": "out/summary.md",
+    "used": "out/costs.csv (same as out/summary.md)"
+   },
+   {
+    "what": "weeks to the milestones",
+    "a": "README.md Short answer: FT-0 tracks 2.4-6.9; FT-1 tracks 3.2-9.0, coupons 4.2-11.0, bars 4.6-12.0; FT-1V coupons 5.2-13.9 (its §2 table still has round 3's 4.9-12.8 for FT-1V)",
+    "b": "out/summary.md and out/schedule.csv: 2.5-6.8; 3.2-8.9, 4.2-10.9, 4.6-11.9; FT-1V 5.2-13.8",
+    "newer": "out/schedule.csv; fab/out/hours.json is newer still: fast_track.py run in memory on it gives 2.6-7.1; 3.4-9.3, 4.4-11.3, 4.8-12.3; FT-1V 5.4-14.2",
+    "used": "out/schedule.csv"
+   },
+   {
+    "what": "first coupons, by which analysis",
+    "a": "fast_track.py's forward pass (out/summary.md): 4.2-10.9 weeks at 5-8 shop hours a working day",
+    "b": "flat/out/plan_flat.md on the progression network with one to three people in the shop: machined 5.5 (1 person) or 3.5 (2 people) at the early end and 6.6-6.9 at the late end; flat 3.4 or 2.8, and 6.6. execution-plan.md §4.2: week 5, counting the laser's return-window check and the fire code's permit steps",
+    "newer": "all three are current; they model different things (shop throughput ranges; staffing; approvals)",
+    "used": "out/schedule.csv for the machine rows, flat/out for the made-parts rows, the execution plan as a record"
+   },
+   {
+    "what": "build time of a 10 mm build on the Ø40 bed",
+    "a": "out/build.csv: 1.19-1.84 h, scanning and spreading only, with 8-15 s a layer for the recoat (fast_track.py's round-1 estimate, regenerated 2026-12-09)",
+    "b": "process/README.md §R3.3 and README.md Short answer: 0.60 h with no dwell, 0.8-1.6 h with the dwell and the block 20 K under the plate, 1.5-3.0 h with the block at the set point (round 3, CAD v2)",
+    "newer": "process/README.md is the later analysis; out/build.csv is the later file",
+    "used": "process/README.md §R3.3, as the README's Short answer does"
+   },
+   {
+    "what": "argon a build on the Ø40 bed",
+    "a": "out/build.csv: 2.8-3.9 m3 for 10 mm and 3.8-5.4 m3 for 15 mm (27 L/min for the whole build, plus the purge)",
+    "b": "README.md §3.4: 1.6-3.0 m3 while building 15 mm with a 5 L/min hold in dwells, plus 0.3-0.9 m3 for the purge (round 2's simulated builds); about three times that without the low flow in dwells",
+    "newer": "out/build.csv is the later file; they assume different flows in the dwells",
+    "used": "out/build.csv, with the README's figure in the note"
+   },
+   {
+    "what": "shop hours to FT-1, all machined (low / expected / high)",
+    "a": "README.md §3.9, flat/README.md and flat/out/hours_flat.json: 81.3 / 165.4 / 248.2 h (40 kinds of piece); the README also prints 81-164 and 81-166",
+    "b": "fab/out/hours.md and hours.json: 87.7 / 171.8 / 256.8 h (43 kinds of piece)",
+    "newer": "fab/out/hours.json (re-run 2026-12-11 15:47 UTC; the flat study is of 04:27 UTC the same day)",
+    "used": "fab/out/hours.json for the machine rows; the flat study's own pair for machined against flat"
+   },
+   {
+    "what": "FT-1 first coupons on the fab's calendar, all machined (1 person / 2 people / 2 people at the high hours)",
+    "a": "README.md §3.9 and §7, flat/README.md, execution-plan.md §4.1: 5.5 / 3.5 / 4.6 weeks",
+    "b": "fab/out/plan.md: 5.7 / 3.6 / 4.7 weeks",
+    "newer": "fab/out/plan.md (2026-12-11)",
+    "used": "flat/out (5.5 / 3.5), so that machined and flat are like for like; fab/out/plan.md recorded"
+   },
+   {
+    "what": "PR 266's cost",
+    "a": "fast-track README.md Short answer: $70.5k-154.1k",
+    "b": "PR 266's branch README.md, bom.csv and cost-scenarios.md: $123,500-196,000 (71 lines, 2026-12-09); $90,000-152,000 with used parts",
+    "newer": "PR 266's branch",
+    "used": "PR 266's branch"
+   },
+   {
+    "what": "PR 266's shop hours",
+    "a": "fast-track README.md §1: 287.3 h, 57 machined parts; flat/README.md: 287-302 h",
+    "b": "PR 266's branch README.md: 359.1 h, 74 machined parts (2026-12-09); its execution plan's first version: 70 parts, about 350 h",
+    "newer": "PR 266's branch",
+    "used": "PR 266's branch"
+   },
+   {
+    "what": "PR 266's weeks to first prints",
+    "a": "fast-track README.md §2 row A: first tracks 11.3-13.5, first coupons 12-15 weeks (used majors; robot-build/lead-times.md, 2026-11-25)",
+    "b": "PR 266's execution-plan.md §4 (2026-12-11): week 8-9 from the design freeze with a used laser, 13-14 with a new one (15-16 at BYU); 6-8 paying for speed",
+    "newer": "PR 266's execution-plan.md",
+    "used": "PR 266's execution plan: 8-14 weeks from the design freeze"
+   },
+   {
+    "what": "PR 266's O2 target",
+    "a": "fast-track README.md: 1-10 ppm by pump-purge",
+    "b": "PR 266's README.md §4: under 100 ppm, ideally about 10; three pump cycles reach 1-2 ppm in theory",
+    "newer": "PR 266's branch",
+    "used": "PR 266's README"
+   },
+   {
+    "what": "this checkout's copy of PR 266's documents",
+    "a": "desktop-lpbf/README.md and cost-scenarios.md in this checkout (2026-12-10 and 2026-11-20)",
+    "b": "the same files on origin/claude/issue-260-20261113-2332 (2026-12-11 and 2026-12-09); decisions.md and execution-plan.md exist only there",
+    "newer": "the branch",
+    "used": "the branch"
+   }
+  ],
+  "not_found": [
+   "FT-0 smallest powder load in grams (one hand-spread layer; no figure in the files read)",
+   "PR266 powder load on today's Ø25 module (only the first concept's 'about 20-80 g' was found)"
+  ]
+ }
+}

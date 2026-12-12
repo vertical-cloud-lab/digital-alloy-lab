@@ -1,0 +1,138 @@
+{
+ "xcheck_d40": {
+  "bed": "d40",
+  "state": "FT-1",
+  "mesh_scale": 1.0,
+  "runs": {
+   "gason_fan": {
+    "label": "FT-1_d40_gason_fan",
+    "nodes": 57776,
+    "T_in": 39.0,
+    "gas_on": true,
+    "Q_plate": 11.009,
+    "Q_block": 45.769,
+    "Q_total": 56.778,
+    "sensors": {
+     "sub_top": 200.0,
+     "tc_block": 200.0,
+     "tc_plate": 201.72
+    },
+    "block": {
+     "min": 194.75,
+     "mean": 197.51,
+     "max": 201.12
+    },
+    "deck": {
+     "min": 36.32,
+     "mean": 36.51,
+     "max": 36.81
+    },
+    "recoater": {
+     "min": 36.52,
+     "mean": 36.75,
+     "max": 39.0
+    },
+    "platform": {
+     "min": 26.6,
+     "mean": 26.69,
+     "max": 26.72
+    },
+    "stage_body": {
+     "min": 26.0,
+     "mean": 26.01,
+     "max": 26.02
+    },
+    "nozzle": {
+     "min": 185.88,
+     "mean": 190.38,
+     "max": 194.28
+    },
+    "collector": {
+     "min": 188.42,
+     "mean": 192.1,
+     "max": 195.22
+    },
+    "floor": {
+     "min": 34.63,
+     "mean": 35.93,
+     "max": 37.62
+    },
+    "substrate": {
+     "min": 199.8,
+     "mean": 200.03,
+     "max": 200.19
+    },
+    "heater_plate": {
+     "min": 201.5,
+     "mean": 202.01,
+     "max": 202.58
+    },
+    "sleeve": null,
+    "deck_under_recoater": {
+     "mean": 36.45,
+     "max": 36.55
+    },
+    "substrate_top_r15": {
+     "min": 199.85,
+     "max": 200.08,
+     "range_K": 0.22,
+     "n": 210
+    },
+    "oring_upper": 50.97,
+    "flows": {
+     "plate_stack_to_block": 3.193,
+     "plate_stack_to_rod": 2.551,
+     "plate_stack_to_powder": 0.0,
+     "plate_stack_exposed": 5.264,
+     "rod_to_clamp": 0.547,
+     "rod_to_gland": 0.991,
+     "block_to_standoffs": 2.594,
+     "block_to_nozzle_collector": 11.109,
+     "deck_to_floor": 2.835,
+     "jet_faces": 8.164,
+     "exposed_total": 56.778,
+     "to_box_inside_W": 51.805,
+     "to_room_outside_W": 4.973,
+     "to_argon_W": 0.0,
+     "box_air_load_W": 51.805
+    },
+    "heat_cap_JK": {
+     "substrate": 18.0,
+     "heater plate": 67.2,
+     "rope": 0.4,
+     "block": 468.2,
+     "standoffs": 3.1,
+     "deck": 1733.8,
+     "floor": 941.6,
+     "rod": 11.1,
+     "gland": 166.7,
+     "clamp": 210.0,
+     "platform": 57.5,
+     "stage body": 260.8,
+     "riser": 1490.1,
+     "recoater stage": 143.2,
+     "nozzle": 34.6,
+     "collector": 30.0
+    },
+    "plate_mean": 201.61,
+    "block_mean": 197.73,
+    "T_plate": 201.61,
+    "T_bore_wall": 197.84,
+    "T_clamp": 26.83,
+    "G_gap_WK": 0.846,
+    "G_rod_WK": 0.0146,
+    "seconds": 36.6
+   }
+  },
+  "nodes": 57776,
+  "seconds": 62.6,
+  "peak_rss_MB": 1551.0,
+  "utc": "2026-12-11 17:37",
+  "model": "959dc7f6"
+ },
+ "_meta": {
+  "model": "959dc7f6",
+  "ft_model": "/tmp/cfg-thermal/old959/desktop-lpbf/fast-track/cad/ft_model.py",
+  "updated_utc": "2026-12-11 17:37:09"
+ }
+}
