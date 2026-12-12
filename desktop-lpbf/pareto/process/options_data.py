@@ -269,12 +269,19 @@ def br_r_limit(P=300.0, D=5.0, k=K_MIN):
     return (D / 2) / (2 * k) * math.sqrt(math.log(R_AL * T_ROUND * P / P_CORE_LIMIT))
 
 
-# Safety gate 1.8's stalled-beam check on rated panels (LAS-13; gate.py beam_irradiance_w_cm2 on
-# claude/pareto-safety-20261212 at fc69da62, unchanged in 1.9 at e4a70a13: the same six figures): the peak irradiance of the focused beam 0.3 m past its focus, against the
-# 100 s rating of the LSI hardwall's panels (SAF-ENC-LSI-HARDWALL: 0.3 m, 4,000 W/cm2). A thick-metal beam catch (the
-# gate's baseline and every chamber option) is screened on power alone, so the optics don't matter there. Since 1.8 a
-# design must restate its focal length and beam diameter, or it inherits FT-1's (254 mm, 5 mm).
+# The safety gate's stalled-beam check on rated panels (LAS-13; gate.py beam_irradiance_w_cm2 on
+# claude/pareto-safety-20261212, 1.8 at fc69da62 and 1.9 at e4a70a13, the same figures): the peak irradiance of the
+# focused beam 0.3 m past its focus, against the 100 s rating of the LSI hardwall's panels (SAF-ENC-LSI-HARDWALL:
+# 0.3 m, 4,000 W/cm2). A thick-metal beam catch is screened on the power and the plate alone (guard_screen), whatever
+# the optics: GUARD_PMAX_W. A design merged onto gate.baseline(), as the optimizer's gatelink does, carries FT-1's
+# 254 mm and 5 mm unless it restates them; since 1.8 a design that states no optics fails LAS-00.
 GATE18_PANEL_M, GATE18_PANEL_W_CM2 = 0.3, 4000.0
+# guard_screen's highest power for each beam catch the chamber options use (gate 1.9 at e4a70a13; its
+# out/sibling-chamber-gate.json: CH-08, CH-10, CH-12 and CH-15 fail LAS-13 at 300 W; CH-01 to CH-03 keep the baseline's)
+GUARD_PMAX_W = (("6.35 mm aluminum (the baseline and most chamber options)", 1278.0),
+                ("12.7 mm aluminum (CH-07, the cube)", 3065.0), ("6 mm stainless (CH-09)", 328.0),
+                ("4.8 mm stainless (CH-08, CH-10)", 249.0), ("3 mm stainless (CH-12, CH-15)", 141.0))
+CATCH_OK = "passes with the baseline's or the cube's aluminum beam catch"
 
 
 def panel_w_cm2(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, dist_m=GATE18_PANEL_M):
@@ -286,13 +293,24 @@ def panel_w_cm2(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, dist_m=GATE18
     return 2 * P / (math.pi * w ** 2)
 
 
+def _and(xs):
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def catch_note(P=300.0):
+    ok = [n for n, pm in GUARD_PMAX_W if P <= pm]
+    bad = [n for n, pm in GUARD_PMAX_W if P > pm]
+    parts = ([_and(ok) + " pass"] if ok else []) + ([_and(bad) + " fail"] if bad else [])
+    return ("A thick-metal beam catch is screened on the power and the plate alone (guard_screen), whatever the "
+            f"optics: at {P:.0f} W, " + "; ".join(parts) + ".")
+
+
 def gate18_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
     e = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
     verdict = "passes" if e <= GATE18_PANEL_W_CM2 else "FAILS"
     return (f"Gate 1.9 (LAS-13, as in 1.8): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
-            f"{e:,.0f} W/cm2 at 0.3 m, so it {verdict} with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s); "
-            f"a thick-metal beam catch (the baseline and every chamber option) passes regardless. Restate "
-            f"focal_length_mm and beam_diameter_mm in the gate design.")
+            f"{e:,.0f} W/cm2 at 0.3 m, so it {verdict} with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s). "
+            + catch_note(P) + " Restate focal_length_mm and beam_diameter_mm in the gate design.")
 
 
 # The nearest scanned point to the lens axis on each plate, with the lens axis 30 mm in front of the plate's
@@ -311,7 +329,8 @@ COLLIMATORS = [
          metrics=dict(beam_mm=5.0, spot_um_f254=spot_um(5.0), rayleigh_mm=3.9,
                       br_r_1uW_mm=round(br_r_limit(300, 5.0), 1),
                       br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 5.0),
-                      br_core_W_t3_nearest=br_core_w(NEAREST_MM["t3"], 300, 5.0)),
+                      br_core_W_t3_nearest=br_core_w(NEAREST_MM["t3"], 300, 5.0),
+                      gate18_panel_W_cm2_0p3m_f254=round(panel_w_cm2(254.4, 5.0)), gate18_lsi_panels="pass"),
          status="datasheet", src="ipg_ylr_ds",
          notes="Included with the laser (IPG YLR sheet rev. 2/26). The design's spot."),
     dict(option_id="LO-COL-02", part="collimator",
@@ -323,7 +342,7 @@ COLLIMATORS = [
          metrics=dict(beam_mm=2.5, spot_um_f254=spot_um(2.5), br_r_1uW_mm=round(br_r_limit(300, 2.5), 1),
                       br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 2.5),
                       gate18_panel_W_cm2_0p3m_f254=round(panel_w_cm2(254.4, 2.5)),
-                      gate18_lsi_panels="fail (passes with a thick-metal beam catch)"),
+                      gate18_lsi_panels=f"fail ({CATCH_OK})"),
          status="estimate", src="ipg_ylr_ds",
          notes="Listed as an option on IPG's sheet; price difference unknown (ESTIMATE). Fixed at order: a used laser "
                "keeps the collimator it has. A 5 mm beam defocused gives the same spot without this option (process rows).",
@@ -331,11 +350,14 @@ COLLIMATORS = [
     dict(option_id="LO-COL-03", part="collimator",
          description="IPG 7.5 mm affixed collimator option: 51 um spot at f = 254.4",
          vendor="IPG Photonics (factory option)", part_numbers="YLR-SM affixed collimator, 7.5 mm", qty=1,
-         cost=(0.0, 300.0, 1000.0), lead=(0, 0, 0), byu_hours=0.0, safety_pass="yes",
-         safety_notes="Back reflection: the Ø40 plate's nearest point (10 mm from the lens axis) couples 18 mW into the "
-                      "core at 300 W, over the 1 uW line; needs a larger axis offset.",
+         cost=(0.0, 300.0, 1000.0), lead=(0, 0, 0), byu_hours=0.0, safety_pass="no",
+         safety_notes="Fails back reflection on the Ø40 as drawn: its nearest point (10 mm from the lens axis) couples "
+                      "18 mW into the core at 300 W, over the 1 uW line, which sits at 14.2 mm for this beam (as "
+                      "LO-KIT-02's 7.5-12 mm beam). The bars (16 mm) and the Ø25 (17.5 mm) clear it; the Ø40 would "
+                      "need its offset from the lens axis raised by about 4.2 mm. " + gate18_note(254.4, 7.5),
          metrics=dict(beam_mm=7.5, spot_um_f254=spot_um(7.5), br_r_1uW_mm=round(br_r_limit(300, 7.5), 1),
-                      br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 7.5)),
+                      br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 7.5),
+                      gate18_panel_W_cm2_0p3m_f254=round(panel_w_cm2(254.4, 7.5)), gate18_lsi_panels="pass"),
          status="estimate", src="ipg_ylr_ds",
          notes="Smaller spot, narrower window at 300 W (process rows); a 7.5 mm beam also fills more of a 10 mm head's "
                "aperture.",
@@ -375,15 +397,17 @@ K288_NOTE = ("0.60 along galvo 2 (where the plates' nearest points lie) with the
              "rows keep the fast track's 0.58 (telecentricity.py)")
 
 
-def lens_metrics(f_mm, field_mm, T=None, beam=5.0, P=300.0, k=None, k_note=None):
+def lens_metrics(f_mm, field_mm, T=None, beam=5.0, P=300.0, k=None, k_note=None, efl_mm=None):
     k = k_for(f_mm) if k is None else k
+    fe = efl_mm or f_mm   # the gate's focal_length_mm: the sheet's EFL where it gives one
     return dict(f_mm=f_mm, field_mm=field_mm, spot_um_5mm_beam=spot_um(beam, f_mm=f_mm),
                 spot_um_2p5mm_beam=spot_um(2.5, f_mm=f_mm), head_speed_cap_m_s=round(0.8 * f_mm / 160.0, 2),
                 telecentricity_k_min=round(k, 2), br_r_1uW_mm=round(br_r_limit(P, beam, k), 1),
                 br_core_W_d40_nearest=float(f"{br_core_w(NEAREST_MM['d40'], P, beam, k):.2e}"),
                 br_core_W_t3_nearest=float(f"{br_core_w(NEAREST_MM['t3'], P, beam, k):.2e}"),
-                gate18_panel_W_cm2_0p3m=round(panel_w_cm2(f_mm, beam, P)),
-                gate18_lsi_panels="pass" if panel_w_cm2(f_mm, beam, P) <= GATE18_PANEL_W_CM2 else "fail",
+                gate18_panel_W_cm2_0p3m=round(panel_w_cm2(fe, beam, P)),
+                gate18_lsi_panels="pass" if panel_w_cm2(fe, beam, P) <= GATE18_PANEL_W_CM2 else f"fail ({CATCH_OK})",
+                **({"gate_focal_length_mm_efl": efl_mm} if efl_mm else {}),
                 **({"transmission": T} if T else {}), **({"telecentricity_basis": k_note} if k_note else {}))
 
 
@@ -620,8 +644,8 @@ HEADS += [
         "read live (scanlab.de print-product 618, 07:09Z). Air-cooled at 2 kW, so it avoids the hurrySCAN 25's water. "
         "PicClick's eBay mirror (through the lab rig, 08:47Z) doesn't show this listing, so it may have ended; it shows "
         "many other intelliSCAN 20s, e.g. nine 'intelliSCAN III 20 / 1080 nm' heads from one Michigan seller at "
-        "$499-1,900 ($1,500 with a 30-day warranty, item 336484951966). The III generation's rating at 300 W isn't "
-        "read (SCANLAB's site now shows only the IV series): check its sheet before counting it here."),
+        "$499-1,900 ($1,500 with a 30-day warranty, item 336484951966). SCANLAB's comparison page (print-product 622, "
+        "read 09:21Z) rates the III 20 at 1,000 W at 1064 nm air-cooled: that head is LO-HEAD-08."),
     row("LO-HEAD-05", "head", "Greenstone LC2830-GST, new: 30 mm, water-cooled, 1064-1080 nm, for 3,000 W fiber lasers",
         "Greenstone (China)", "LC2830-GST + a +-24 V DC 4 A supply", (1500.0, 2500.0, 4500.0), (21, 35, 56), 8.0, "yes",
         "Rated for 3 kW at 1064-1080 nm: the only new head seen with an explicit high-power, 1080 nm rating.",
@@ -662,21 +686,23 @@ HEADS += [
         "$2,940, 3 in stock), but silver absorbs a few percent at 1064 nm, several watts on each uncooled mirror at "
         "300 W. Edmund's RAYLASE SUPERSCAN IV (LO-KIT-03) is no longer available. Listed so the optimizer sees why new "
         "marking galvos are out."),
-    row("LO-HEAD-08", "head", "SCANLAB intelliSCAN III 20, used, 1080 nm coating, 30-day warranty (eBay, seller in "
-        "Michigan): 20 mm, rated 1,000 W at 1064 nm with air cooling",
+    row("LO-HEAD-08", "head", "SCANLAB intelliSCAN III 20, listed 'New - Open box', 1080 nm coating, 30-day warranty "
+        "(eBay, seller in Michigan): 20 mm, rated 1,000 W at 1064 nm with air cooling",
         "eBay seller in Michigan (5,639 ratings, 99.8 %)", "SCANLAB intelliSCAN III 20 (eBay 336484951966)",
         listing(1500.0, 50.0, 400.0), LEAD_US, 10.0, "yes",
         "Rated 1,000 W at 1064 nm with air cooling at 100 % duty (SCANLAB), over three times the laser, so the head "
-        "needs no water; its 1080 nm coating suits the 1070 nm lasers. Used and seen only in photos: check both axes "
-        "with the guide laser before full power, and measure k, since its mirror spacing differs from the "
+        "needs no water; its 1080 nm coating suits the 1070 nm lasers. Listed as new, open box, but seen only in photos: check "
+        "both axes with the guide laser before full power, and measure k, since its mirror spacing differs from the "
         "hurrySCAN 25's.",
         dict(aperture_mm=20, rated_W="1000 @ 1064 nm, air-cooled, 100 % duty (SCANLAB)",
              cooling="air standard, water optional", coating="1080 nm (listing title)",
-             protocol="digital SL2-100 or XY2-100 Enhanced, by build (not in the listing: ask)",
-             supply="30 or 48 V DC, 6 A max (not in the listing; in the high cost)",
+             protocol="digital SL2-100 or XY2-100 Enhanced, by build (the listing's generic text names both and "
+                      "'pairs directly with SCANLAB RTC5 or RTC6', not this unit's build: ask)",
+             supply="30 or 48 V DC, 6 A max (SCANLAB; the listing's generic text: '+- 15V DC (max 6A) or a 30V/48V "
+                    "DC rail depending on the specific integration revision'; a supply is in the high cost)",
              scan_angle_rad="+-0.35 optical, typical", beam_displacement_mm=25.25,
              mark_speed_m_s_f160=1.0, mark_speed_m_s_f254="1.59 (1.55 on the model's 0.05 m/s grid)",
-             position_speed_m_s_f160=11.0, typical_field_mm_f160="60 x 60 (for a full 20 mm beam)",
+             position_speed_m_s_f160=11.0, typical_field_mm_f160="60 x 60 (SCANLAB)",
              drift="offset < 20 urad/K, gain < 15 ppm/K", repeatability_urad_rms=2, weight_kg=5.8,
              rate_AlSi10Mg_cm3_h_f254="15.21 in focus, 15.43 at 110 um, optics as drawn (head_speed.py; 13.66 and "
                                       "13.99 with the hurrySCAN 25); 316L unchanged (laser-limited)",
@@ -684,17 +710,20 @@ HEADS += [
              spot_um_f254=spot_um(5.0)),
         "quote", "https://picclick.com/ScanLab-Scanner-IntelliscanIII-20-1080nM-336484951966.html", "2026-12-12T08:48Z",
         "PicClick's mirror of eBay item 336484951966, read through the lab rig at 2026-12-12T08:48:11Z: 'ScanLab "
-        "Scanner IntelliscanIII 20 / 1080nM See Pics 30 Day Warranty', $1,500.00 Buy It Now or Best Offer, shipping "
+        "Scanner IntelliscanIII 20 / 1080nM See Pics 30 Day Warranty', condition 'New - Open box', $1,500.00 Buy It Now "
+        "or Best Offer, shipping "
         "not shown ($50, ESTIMATE), 30-day returns, 'Only 1 left', 2 watchers, 0 sold, 271 days listed, a top-rated "
         "seller with 5,639 ratings (99.8 %) in Michigan that ships to the US. The same seller lists more intelliSCAN "
         "III 20s at $499-1,900 (one 'Won't Move In X'). SCANLAB's comparison page "
         "(https://www.scanlab.de/en/print-product/622, read 09:21Z): 1,000 W at 1064 nm with air cooling, water "
         "optional, digital SL2-100 or XY2-100 Enhanced, 30 or 48 V DC at 6 A max, beam displacement 25.25 mm, "
-        "+-0.35 rad typical, 1.0 m/s marking and 11 m/s positioning at f = 160, typical field 60 x 60 mm at f = 160 "
-        "for a full 20 mm beam. Its build sets the card: XY2-100 Enhanced for the RTC4 (LO-CARD-01), SL2-100 for an "
+        "+-0.35 rad typical, 1.0 m/s marking and 11 m/s positioning at f = 160, typical field 60 x 60 mm at f = 160. "
+        "The listing's description reads as generic model text (it names SL2-100 or XY2-100 Enhanced, says it 'pairs "
+        "directly with SCANLAB RTC5 or RTC6', and gives '+- 15V DC (max 6A) or a 30V/48V DC rail'), so it doesn't "
+        "settle this unit's build. Its build sets the card: XY2-100 Enhanced for the RTC4 (LO-CARD-01), SL2-100 for an "
         "RTC5 (LO-CARD-03/04). High adds a 48 V 6 A supply, cables and a return risk ($400, ESTIMATE). The "
-        "air-cooled alternative to LO-HEAD-01, and faster: the model's AlSi10Mg rate rises about 11 %, and the "
-        "three-bar build drops about 9 % (head_speed.py)."),
+        "air-cooled alternative to LO-HEAD-01, and faster: the model's AlSi10Mg rate rises about 11 % in focus "
+        "and 10 % at 110 um, and the three-bar build drops about 9 % (head_speed.py)."),
 ]
 
 LENSES += [
@@ -708,7 +737,7 @@ LENSES += [
         "DigiKey (US)", "Excelitas 4401-360-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
         "Longer lens: back-reflection line at 8.1 mm (k about 0.68, ESTIMATE: its sheet gives no telecentric error). "
         + gate18_note(331.4) + " The margin there is 7 %.",
-        lens_metrics(330.0, "217 x 217 (sheet: EFL 331.4, +-18.7 deg)"),
+        lens_metrics(330.0, "217 x 217 (sheet: EFL 331.4, +-18.7 deg)", efl_mm=331.4),
         "quote", "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
         "Read live on DigiKey's category page: $1,378.95, 4 in stock, Last Time Buy. The f = 330 route (process rows "
         "R300f330): 99 um spot, the head 1.3 x faster at the plate. Its sheet (4401-360-000-21_2020.11-V3, read "
@@ -718,7 +747,7 @@ LENSES += [
     row("LO-LENS-04", "lens", "LINOS F-Theta-Ronar 4401-350-000-21, new (DigiKey): f = 420, Last Time Buy",
         "DigiKey (US)", "Excelitas 4401-350-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
         "Back-reflection line at 7.4 mm (ESTIMATE: its sheet gives no telecentric error). " + gate18_note(420.5),
-        lens_metrics(420.0, "291 x 291 (sheet: EFL 420.5, +-19.8 deg)"), "quote",
+        lens_metrics(420.0, "291 x 291 (sheet: EFL 420.5, +-19.8 deg)", efl_mm=420.5), "quote",
         "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
         "Read live: $1,378.95, 11 in stock, Last Time Buy. 126 um spot: 17.1 cm3/h AlSi10Mg at 300 W. Its sheet "
         "(4401-350-000-21_2020.11-V3, read 08:13Z): EFL 420.5, BFL 497.1, WD 494.2, FFL 548.8, 15 mm beam, m1 30.0 / "

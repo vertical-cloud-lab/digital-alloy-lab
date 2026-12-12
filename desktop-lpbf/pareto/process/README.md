@@ -108,6 +108,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      100–120 µm**. In the model that costs no rate: at 110 µm (4.0 mm of defocus) the set is 261 W, 1.25 m/s,
      104 µm hatch, 14.0 cm³/h, and **King's number falls from 22.5 to 13.1**, far from keyhole at 30. So the first
      build should run with the focus 3.5–4.5 mm off the plate. That needs no part, only a different focus setting.
+     That set needs the laser's full 300 W (the in-focus one 297 W, 99 %). The controls run's `ftctl` (its README at
+     `3cf27e23`) checks a program against the lower of the rating and the output measured at 100 %, so if the used
+     unit measures under 300 W it refuses the set: run cube C's 90 % set instead (270 W at the laser, the same spot,
+     King 11.8, 12.7 cm³/h).
      **Put the focus above the powder** (the plate farther from the lens), not below it. The spot is the same
      either way, but a stalled beam then reaches the deck and the box floor, 52.7 mm down, wider: at 0.86 times
      the irradiance the safety run's burn-through screening assumed (`nhz-300w.md`, focus on the powder), where
@@ -162,17 +166,25 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    by 0.5 mm.
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
-   - **The stalled beam under the safety gate (1.8, LAS-13, unchanged in 1.9) depends on the optics too.** A longer lens or a smaller
-     beam makes a narrower cone, which spreads more slowly past its focus, so a beam stalled by a fault is more
-     intense 0.3 m on. Against the
-     safety run's LSI hardwall panels (rated 4,000 W/cm² for 100 s at 0.3 m), at 300 W: f = 254.4 gives
-     2,200 W/cm², f = 330 3,700 (passes by 7 %), and **f = 420 (6,000) and the 2.5 mm collimator (8,800) fail**. A
-     5 mm beam passes up to f ≈ 343 mm. With a thick-metal beam catch, the gate's baseline and every chamber option,
-     all of them pass, since that check depends only on the power and the plate (`guard_screen`). So with the LSI
-     panels, only the 5 mm beam on a lens of about f = 238 to 343 mm passes both this and back reflection at the
-     Ø40 (k from `options_data.k_for`); the 7.5 mm beam fails back reflection with any enclosure. Since 1.8 a design that doesn't restate its
-     focal length and beam diameter inherits FT-1's 254 mm and 5 mm, so the PR rows now carry `focal_length_mm`,
-     `beam_diameter_mm`, `m2` and `wavelength_nm` with the gate's panel number (`gate18_panel_W_cm2_0p3m`).
+   - **The stalled beam under the safety gate (LAS-13, the same in gates 1.8 and 1.9) depends on the optics too.**
+     A longer lens or a smaller beam makes a narrower cone, which spreads more slowly past its focus, so a beam
+     stalled by a fault is more intense 0.3 m on. Against the safety run's LSI hardwall panels (rated 4,000 W/cm² for
+     100 s at 0.3 m), at 300 W: f = 254.4 gives 2,200 W/cm², f = 330 3,700 (passes by 7 %), and **f = 420 (6,000)
+     and the 2.5 mm collimator (8,800) fail**. A 5 mm beam passes up to f ≈ 343 mm. So with the LSI panels the beam
+     and the lens must pair up: a 5 mm beam passes both this and back reflection at the Ø40 on a lens of about
+     f = 238–343 mm, and a 2.5 mm beam on about f = 147–172 mm (no row pairs those two); the 7.5 mm beam fails one
+     or the other on any lens (k from `options_data.k_for`).
+   - **A thick-metal beam catch is screened on the power and the plate alone** (`guard_screen`), so with one that
+     holds 300 W every optic here passes: the baseline's 6.35 mm aluminum (and the chamber options that keep it),
+     the cube's 12.7 mm aluminum (CH-07) and CH-09's 6 mm stainless. **The 4.8 mm stainless of CH-08 and CH-10 and
+     the 3 mm stainless of CH-12 and CH-15 fail LAS-13 at 300 W with any optics** (4.8 mm holds to 249 W and 3 mm to
+     141 W; the safety run's `out/sibling-chamber-gate.json` at 1.9). CH-09's 6 mm holds to 328 W, so it fails the
+     400 W laser.
+   - **The rows carry their optics for the gate.** A design merged onto `gate.baseline()`, as the optimizer's
+     `gatelink` does, keeps FT-1's 254 mm and 5 mm unless it restates them (since 1.8 a design that states no optics
+     fails LAS-00). So the PR rows carry `focal_length_mm` (the sheets' EFL: 331.4 and 420.5 mm for the f = 330 and
+     420 lenses), `beam_diameter_mm`, `m2` and `wavelength_nm`, with the gate's panel number
+     (`gate18_panel_W_cm2_0p3m`).
    - **k now rests on LINOS's own figure, not an assumed principal plane.** The fast track's lens sheet gives no
      telecentricity, but its 980 nm twin does: the 4401-526 has the same housing, the first six of its seven
      focused back-reflex positions within 0.7 mm of the 288's (the seventh, far behind the lens, 6.8 mm off), and a
@@ -212,7 +224,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 8. **Scan head, lens and card:** the used set the fast track chose, a hurrySCAN 25 + LINOS f = 254.4 + RTC4 PCIe
    ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. The
    market survey (27 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money, and
-   one head as good: the air-cooled intelliSCAN III 20 (LO-HEAD-08, under Cooling).
+   one head as good: the air-cooled intelliSCAN III 20 (LO-HEAD-08, below).
    - **The head, lens and card are still listed.** eBay refuses this runner, and a Google search for the head's
      and card's item numbers found no match at 07:32Z, but PicClick's mirror of the three listings, read through the
      rig at 08:43Z, shows each still up with 1 left: the head at $1,286.29 (0 sold, 30-day returns), the lens at
@@ -242,19 +254,21 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      is small next to a 100 µm hatch. So the chiller can go. Tap water through L11 is the cheap insurance, and the
      mirror air needs a clean, filtered supply either way. Whether the hurrySCAN 25 needs water at 300 W CW is a
      question for SCANLAB (below).
-   - **An air-cooled head is listed used for about the same money: the intelliSCAN III 20**
-     ([LO-HEAD-08](options.csv), ≈ $1,500, a top-rated US seller, 30-day warranty, 1080 nm coating; PicClick's
-     eBay mirror at 08:48Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100 % duty, water optional
+   - **An air-cooled head is listed for about the same money: the intelliSCAN III 20**
+     ([LO-HEAD-08](options.csv), ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US
+     seller, 1080 nm coating; PicClick's eBay mirror at 08:48Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100 % duty, water optional
      ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:21Z), so with an air-cooled laser
      nothing in the machine needs water. Its 1.0 m/s marking speed at f = 160 (0.8 for the hurrySCAN 25) raises the
-     model's AlSi10Mg rate about 11 %, to 15.4 cm³/h at 110 µm, and cuts the three bars from 5.5 to 5.0 h (30 %
+     model's AlSi10Mg rate about 10 %, to 15.4 cm³/h at 110 µm (11 % in focus, to 15.2), and cuts the three bars from 5.5 to 5.0 h (30 %
      absorbed), because each layer then puts less heat into the plate ([`out/head_speed.md`](out/head_speed.md)).
-     What it costs: a 30 or 48 V, 6 A supply instead of the fast track's ±15 V; the right build for the card (XY2-100
-     Enhanced for the RTC4, SL2-100 for an RTC5), which the listing doesn't state; a new head mount in the CAD; and
+     What it costs: a 30 or 48 V, 6 A supply instead of the fast track's ±15 V (SCANLAB's figure); the right build
+     for the card (XY2-100 Enhanced for the RTC4, SL2-100 for an RTC5), which the listing doesn't settle (its
+     description reads as generic model text: it names both builds, says the head "pairs directly with SCANLAB
+     RTC5 or RTC6", and gives "± 15V DC (max 6A) or a 30V/48V DC rail"); a new head mount in the CAD; and
      a k check, since its mirror spacing differs (beam displacement 25.25 mm against the hurrySCAN 25's 29.9).
      The older intelliSCAN 20 is rated 2,000 W air-cooled ([LO-HEAD-04](options.csv), ≈ $2,500; that listing wasn't
-     on PicClick's mirror at 08:47Z). Of 32 intelliSCAN 20 titles on PicClick's search page, 17 are the III
-     generation, from about $500.
+     on PicClick's mirror at 08:47Z). Of 31 intelliSCAN 20 titles on PicClick's search page, 16 are the III
+     generation; the cheapest, at $499, is listed "Won't Move In X", and the next is $899.
    - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head
      (Raytools BG03S, [LO-KIT-02](options.csv): $4,736 and in stock, read through the rig at 08:56Z; its 100 mm
      collimator makes a 7.5–12 mm beam, which pushes the 1 µW back-reflection line from 9.5 mm out to
@@ -310,10 +324,12 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   for an even match.
 - **Pass each route's optics to the gate.** `gatelink.gate_design` merges onto `gate.baseline()`, so every design
   gets FT-1's 254 mm lens and 5 mm beam. For `R300c` and `R300c40` (2.5 mm beam) and `R300f330`, restate
-  `laser.focal_length_mm` and `laser.beam_diameter_mm` from the row's metrics. The front's box and cube both use a
-  thick-metal beam catch, so the verdicts don't change today, but `R300c` and `R300c40` would fail with the LSI
-  hardwall's rated panels.
-- **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500 used, air-cooled, rated 1 kW): with
+  `laser.focal_length_mm` and `laser.beam_diameter_mm` from the row's metrics. The front's box and cube both use an
+  aluminum beam catch that holds 300 W (6.35 and 12.7 mm), so the verdicts don't change today, but `R300c` and
+  `R300c40` would fail with the LSI hardwall's rated panels. With a stainless catch the laser's power decides,
+  whatever the optics: CH-12's and CH-15's 3 mm fails every route, CH-08's and CH-10's 4.8 mm every route over
+  249 W, and CH-09's 6 mm the 400 W one (§7).
+- **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500, listed new and open box, air-cooled, rated 1 kW): with
   it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the hurrySCAN 25),
   316L is unchanged, and no part of the machine needs water with an air-cooled laser
   ([`out/head_speed.json`](out/head_speed.json)). Its defocused set has its own rows, `PR-<plate>-R300d110i-*`;
@@ -400,7 +416,7 @@ interface build.
 | [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |
 | [LO-HEAD-06](options.csv) | 10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray) | 100 W or unstated | XY2-100; ±15 V | ≈ $500 | 11–37 | **no** | AliExpress search page |
 | [LO-HEAD-07](options.csv) | ScannerMAX Saturn 9B dual-axis, new (Edmund #21-969): 10 mm, dielectric mirrors, "tuned for small-signal applications, such as laser marking" | unstated, no cooling | XY2-100; ±24 V | ≈ $4,500 | 7–56 | **no** | [live (rig), 08:29Z](https://www.edmundoptics.com/p/10mm-aperture-ndyag-5321064nm-dielectric-saturn-9b-dual-axis-galvanometer-scanner/47757/), clearance, no stock shown |
-| [LO-HEAD-08](options.csv) | SCANLAB intelliSCAN III 20, used, 1080 nm coating, 30-day warranty (eBay, seller in Michigan) | 1,000 W, air-cooled (water optional) | SL2-100 or XY2-100 Enhanced, by build; 30 or 48 V | ≈ $1,500 | 4–14 | yes | PicClick's eBay mirror, 08:48Z: 1 left; [SCANLAB's ratings](https://www.scanlab.de/en/print-product/622), 09:21Z |
+| [LO-HEAD-08](options.csv) | SCANLAB intelliSCAN III 20, listed "New – Open box", 1080 nm coating, 30-day warranty (eBay, seller in Michigan) | 1,000 W, air-cooled (water optional) | SL2-100 or XY2-100 Enhanced, by build; 30 or 48 V | ≈ $1,500 | 4–14 | yes | PicClick's eBay mirror, 08:48Z: 1 left; [SCANLAB's ratings](https://www.scanlab.de/en/print-product/622), 09:21Z |
 
 Also seen and left out (not rows, so not in the CSV). From search results: an intelliSCAN III 20 on eBay.de (about
 $1,500), SCANcube 10 and basiCube 10 (150–200 W), an intelliSCAN SE 20 (SL2-100 only, about $6,000), a Ray-Motion
@@ -604,6 +620,10 @@ RTC5 options it carries.
 **LINOS (Excelitas):** where in the scan field the data sheets' "telecentric error (maximum deviation)" is taken (the
 corner or the edge of the square field), and the 4401-288's own value with the hurrySCAN 25's mirror distances.
 
+**CASTECH (polarization-independent isolator, [LO-ISO-02](options.csv)):** price and lead time; the isolation and
+transmission at 1070 nm (the catalog gives 1064); whether the housing needs water at 300 W CW; and whether it mounts
+after IPG's 5 mm affixed collimator.
+
 **Facilities (R4939):**
 1. Is the MX120 coming, and if not, can 1PA-12 serve the laser?
 2. Spare spaces in 1PA for one or two new 120 V 20 A circuits.
@@ -621,7 +641,7 @@ corner or the edge of the square field), and the 4401-288's own value with the h
 | [`thermal_300w.py`](thermal_300w.py) | window, slide, plate drift and dwell, box heat at 300 W; writes `out/thermal_300w.json`, `out/thermal_300w.md` |
 | [`first_build.py`](first_build.py) | the five-cube first-build ladder; writes `out/first_build.md`, `.json` |
 | [`optimizer_levels.py`](optimizer_levels.py) | the optimizer's 26 laser levels at the optics' real transmission; writes `out/optimizer_laser_levels.csv`, `.md` |
-| [`head_speed.py`](head_speed.py) | the 300 W sets with the hurrySCAN 25's and the intelliSCAN III 20's speed limits; writes `out/head_speed.json`, `.md` |
+| [`head_speed.py`](head_speed.py) | the 300 and 200 W sets with the hurrySCAN 25's and the intelliSCAN III 20's speed limits; writes `out/head_speed.json`, `.md` |
 | [`telecentricity.py`](telecentricity.py) | k from LINOS's published telecentric errors and the back-reflection line it gives each plate; writes `out/telecentricity.md`, `.json` |
 | [`plots.py`](plots.py) | the four plots in `plots/` |
 | [`edison/`](edison/) | the Edison query, answer, references, artifacts and trajectory |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""What the scan head's speed limit costs at 300 W (issue 390, 2026-12-12).
+"""What the scan head's speed limit costs at 300 and 200 W (issue 390, 2026-12-12).
 
 The process model caps the scan speed at the head's marking speed, scaled from f = 160 to the lens (process_pareto.py
 vcap_for). The fast track's head, SCANLAB's hurrySCAN 25, gives 0.8 m/s at f = 160 (1.25 m/s at f = 254.4 on the
@@ -54,7 +54,7 @@ def main():
             rows.append(row)
     OUT.mkdir(exist_ok=True)
     (OUT / "head_speed.json").write_text(json.dumps(dict(read=READ, heads=HEADS, rows=rows), indent=1))
-    md = ["# The scan head's speed limit at 300 W", "",
+    md = ["# The scan head's speed limit at 300 and 200 W", "",
           f"Made by [`head_speed.py`](../head_speed.py). The process model caps the scan speed at the head's marking "
           f"speed scaled from f = 160 to the LINOS f = 254.4 (0.05 m/s grid). The hurrySCAN 25 gives 0.8 m/s at f = 160; "
           f"SCANLAB's comparison page gives the intelliSCAN III 20 1.0 m/s (read {READ}). Optics as drawn, 30 um "
