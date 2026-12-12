@@ -22,8 +22,8 @@ was checked by hand, are the exceptions).
 | [atomizer.md](atomizer.md) | rePowder ultrasonic atomizer, feedstock, powder handling and lab safety |
 | [corrosion-cubxl.md](corrosion-cubxl.md) | Corrosion and electrochemistry on the CubXL |
 | [bofn-twin.md](bofn-twin.md) | BOFN, benchmarks, the digital twin, simulation and HPC |
-| [alloy-campaign.md](alloy-campaign.md) | New alloy discovery campaign, composition space, characterization |
 | [proposals.md](proposals.md) | Proposals, abstracts, papers and their figures |
+| [alloy-campaign.md](alloy-campaign.md) | New alloy discovery campaign, composition space, characterization |
 | [agent-runs.md](agent-runs.md) | How `@claude` runs work in this repo (CI, pushing, uploads, logins) |
 | [other.md](other.md) | Everything else |
 | [splits.md](splits.md) | Split versions of the same work that never merged back |
