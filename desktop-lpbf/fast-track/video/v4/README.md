@@ -5,7 +5,28 @@ the boxes arriving (drawn see-through), each part unpacked and set on the stagin
 extrusion, every fastener driven with its tool, each module built on the assembly table from an exploded view, and
 close-ups of the lasing to scale. It supersedes [version 3](https://youtu.be/FVzxie8CCY8).
 
-**Video:** VIDEO_LINK (CHAPTER_TABLE below).
+## The video
+
+**[https://youtu.be/bifBarWd_Pw](https://youtu.be/bifBarWd_Pw)**: public, 1 h 13 min, 1080p, published without notifying subscribers. A 720p copy of each chapter is in
+[`out/chapters/`](out/chapters/). The chapters (from [`out/chapters.txt`](out/chapters.txt); [`out/compose.json`](out/compose.json)
+has each chapter's parts and frame counts):
+
+| Starts at | Chapter |
+|---|---|
+| [0:00](https://youtu.be/bifBarWd_Pw?t=0) | 0. Day 0: the orders go out |
+| [1:03](https://youtu.be/bifBarWd_Pw?t=63) | 1. S1: the boxes arrive and are unpacked |
+| [3:49](https://youtu.be/bifBarWd_Pw?t=229) | 2. S1: the frame, from bare extrusion |
+| [11:09](https://youtu.be/bifBarWd_Pw?t=669) | 3. S1: the laser, the cabinet and the optics |
+| [18:55](https://youtu.be/bifBarWd_Pw?t=1135) | 4. S2: the box closed around the beam |
+| [24:41](https://youtu.be/bifBarWd_Pw?t=1481) | 5. FT-0: the cassette, the gas and the first tracks |
+| [37:24](https://youtu.be/bifBarWd_Pw?t=2244) | FT-0 close-up: the first single tracks |
+| [38:02](https://youtu.be/bifBarWd_Pw?t=2282) | 6. FT-1: the piston, the recoater and the first coupons |
+| [45:15](https://youtu.be/bifBarWd_Pw?t=2715) | FT-1 close-up: the dose, the spread and the coupons |
+| [46:19](https://youtu.be/bifBarWd_Pw?t=2779) | 7. FT-1T3: the three-bar plate |
+| [50:36](https://youtu.be/bifBarWd_Pw?t=3036) | FT-1T3 close-up: the T3 dose and three bars |
+| [51:37](https://youtu.be/bifBarWd_Pw?t=3097) | 8. FT-1V: the same cassette in a vacuum cube |
+| [1:10:56](https://youtu.be/bifBarWd_Pw?t=4256) | FT-1V close-up: the coupons in the cube |
+| [1:11:59](https://youtu.be/bifBarWd_Pw?t=4319) | 9. Milestones, and what the fast track cost |
 
 ## How it is made
 
@@ -21,7 +42,8 @@ Everything on screen comes from files in this repository; nothing is placed by h
 | 6. Cards | [`cards4.py`](cards4.py) | Day 0 (the mock orders and the Gantt chart, `../../orders/out/`) and the milestones at the end |
 | 7. Narration | [`narration4.py`](narration4.py) → [`out/narration_cues.json`](out/narration_cues.json), `out/narration.json`, `out/narration_check.json` | Short passages cued to the picture's own events (`out/timeline.json`). Kokoro-82M (voice af_heart, as in v3), each chapter at -16 LUFS, heard back with faster-whisper |
 | 8. Assembly | [`assemble4.py`](assemble4.py) → `out/chapters.txt`, `out/compose.json` | Joins each chapter's parts and its close-up, mixes the narration to each chapter's own length, and writes the chapter list |
-| 9. QA | `out/qa/` | `video_qa.py` (PR 266's camera gate on the finished file); a still every 2 s from 0:00 to 3:00 and from each chapter's first 30 s, checked against `PROCEDURE.md`, in contact sheets |
+| 9. QA | [`qa_order.py`](qa_order.py), [`qa_staging.py`](qa_staging.py), [`qa4.py`](qa4.py) → `out/qa/` | The order on screen against `procedure.yaml`; staging (every part on a table top, a lower shelf or the floor, held up, and at its place by the chapter's end); `video_qa.py` (PR 266's camera gate on the finished file); a still every 2 s from 0:00 to 3:00 and from each chapter's first 30 s in contact sheets, reviewed against `PROCEDURE.md` in [`out/qa/review.md`](out/qa/review.md) |
+| 10. Upload | [`describe4.py`](describe4.py) → `out/youtube.json`; [`upload4.py`](upload4.py) → [`out/youtube_upload.json`](out/youtube_upload.json) | The title and description (chapters, sources, "Supersedes version 3"); the upload, public without notifying subscribers, refusing to run twice |
 
 ```bash
 # from this folder, with the venv used for the fast-track CAD (cadquery, pyvista, python-fcl, kokoro-onnx, ...)
@@ -32,7 +54,37 @@ python closeup4.py render ft0 ft1 t3 ft1v
 python cards4.py render 0 9
 python narration4.py cues && python narration4.py tts
 python assemble4.py build                         # $FT_VIDEO/v4.mp4
+python qa_order.py && python qa_staging.py && python qa4.py $FT_VIDEO/v4.mp4
+python video_qa.py $FT_VIDEO/v4.mp4 --compose-json out/compose.json --out out/qa/video_qa.json   # PR 266's
+python describe4.py && python upload4.py $FT_VIDEO/v4.mp4
 ```
+
+## QA
+
+| Check | Result | Report |
+|---|---|---|
+| Render gate: order, parts placed twice or never, lines before their ends, tool access | **PASS** (0 hard findings). Open items that don't stop the render: 3 refits, 24 parts with nothing within 1 mm in the model, 19 accepted access items | [`out/check.md`](out/check.md), [`out/gate.json`](out/gate.json) |
+| The order on screen against `procedure.yaml` | **PASS**: 0 steps before a prerequisite; all 1,383 steps on screen | [`out/qa/order.md`](out/qa/order.md) |
+| Staging: every staged part on a table top, a lower shelf or the floor, held up by its group, and every part put in at its place by the chapter's end | **PASS** in all 8 chapters | [`out/qa/staging.md`](out/qa/staging.md) |
+| Camera (PR 266's `video_qa.py` on the finished file) | **PASS** on every chapter (1–8, each joined chapter before the upload): 3.6–5.3 cuts a minute (limit 10), 0.2–0.3% jump frames (limit 3%), median shot 6.0–8.0 s (at least 4 s), no shots under 2 s, p95 camera speed 0.007–0.066 frame widths a second (limit 0.143) | [`out/qa/video_qa.json`](out/qa/video_qa.json) |
+| Stills: one every 2 s from 0:00 to 3:00 and from each chapter's first 30 s, checked against `PROCEDURE.md` | See the review | [`out/qa/review.md`](out/qa/review.md), [`sheet-00.jpg`](out/qa/sheet-00.jpg) (0:00–3:00) to `sheet-10.jpg` |
+| Narration heard back (faster-whisper base.en) | 51 passages; word match median 0.91, lowest 0.57 (numbers and part names, read back as digits or split words) | [`out/narration_check.json`](out/narration_check.json) |
+
+### Fixed after reviewing the first full render
+
+- **Staged parts floated.** When the staging tables' tops were full, parts sat 160 mm above them with nothing under
+  them (S1 and FT-1V). They now go on each table's lower shelf. They slide out sideways and then lift clear of the
+  table, both when they're unpacked onto the shelf and when they're taken off it.
+- **Loose pieces were staged at their assembled height:** the cabinet stand's tie bars, and the argon stand's
+  bracket and panel while its uprights were staged on their own. They're now set down on what is under them.
+- **Pieces carried together from different places ended in the wrong place.** A part of the argon header and the
+  regulator stayed up to 0.85 m from where it belongs until the end of chapters 5 and 6. Each piece now ends at its
+  own place.
+- **FT-1V's bellows hose** was laid at its staging place on the floor. It's now laid where it goes.
+- **The calendar went backwards** at the start of chapters 4, 5, 6 and 8. Boxes that came during an earlier stage
+  showed their delivery day. The day now never comes before the stage starts and never goes back within a chapter.
+  The panel's "why" still gives the day each box came. In chapter 1, the panel counts the boxes as they come, from
+  Mon Dec 14 (1 box) on.
 
 ## What changed from version 3, and why
 
@@ -60,3 +112,10 @@ YouTube comments on v3 (`FVzxie8CCY8`) and v2.1 (`id9v5olBjk0`): there were none
   hopper, and the close-ups show the dose as the fix runs it.
 - **Estimates:** the spot (optics model), the melt pools (calibrated model), the dose (DEM), the build times, and
   the mock schedule's dates and costs (rounded to $500).
+- **12 unpacks have no box drawn** (chapter 1: McMaster F1, the chiller; 4: Adafruit C2, Digilent C3; 5: Alpha
+  Omega G8, Cleatech P1; 6: McMaster H4b G3b G10c; 7: five, from MON1b to M5). None of the model's parts come in
+  them, so the camera holds on the work while the panel names what they hold.
+- **Tall parts that aren't extrusions are staged standing up**, such as the argon stand's 1.8 m uprights on the
+  floor behind the tables. Only extrusions are laid down for staging and stood up as they go in.
+- **The calendar compresses some builds.** Each stage's boxes are opened at its start, and the day never goes back.
+  So when a stage's last box comes late (S2's on Wed Jan 6), the build that follows is shown on the days after it.
