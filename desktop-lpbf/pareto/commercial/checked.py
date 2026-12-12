@@ -63,7 +63,7 @@ CHECKED = [
          src=["https://cdn.goengineer.com/xact_metal_3d_printer_xm200s_technical_data_sheet.pdf"]),
     dict(make="One Click Metal (INDEX; DE)", model="MPRINTpro", status="in production",
          laser="500 W, 80 um", shape="rect", bx=150, by=150, bz=150, gas="N2 or Ar", supply="220-240 V, 13.5 A",
-         size="1100 x 800 x 1900 mm, 500 kg", price="EUR 120,000 / $149,000 US (press, Nov 2025)", lead="nf",
+         size="1100 x 800 x 1900 mm, 500 kg", price="€120,000 / $149,000 US (press, Nov 2025)", lead="nf",
          why="the 200 W MPRINT is costed and already comes to about $222,500 all-in; the pro costs more",
          src=["https://3dprint.com/321763/oneclickmetal-turns-up-the-heat-with-500w-lpbf-machine-for-e120000/"]),
     dict(make="Kurtz Ersa (DE)", model="ALPHA 140", status="on the maker's site",
@@ -185,7 +185,7 @@ CHECKED = [
     dict(make="Phenix Systems (now 3D Systems; FR), Machineseeker", model="ProX 300 (2015, 33,105 h, 6,024 laser h)",
          status="used, fully functional (listing); run on Inconel", laser="np (the listing's '15,000 W' is the "
          "machine's power)", shape=None, bx=None, by=None, bz=None, gas="np", supply="400 / 480 V, 15 kW",
-         size="np", price="EUR 55,000 FCA, or near offer, + VAT (Montauban, France)", lead="np",
+         size="np", price="€55,000 FCA, or near offer, + VAT (Montauban, France)", lead="np",
          why="a 400/480 V, 15 kW production machine: CB 154 has no feed for it (a new 400 V feed), and the build "
              "isn't in the listing",
          src=["https://www.machineseeker.com/phenix+systems-prox300/i-23286828"], read="2026-12-12T08:53:12Z (rig)"),

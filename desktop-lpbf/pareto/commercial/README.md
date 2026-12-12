@@ -18,28 +18,39 @@ constants are given as published.
 1. **Nothing you can buy meets both thresholds.**
    - **Under $35,000 all-in** there are only the Scrap 1 kit ($26,000 expected), the SnowPod ($17,500) and the
      Metal 1.0 ($21,500). None has a firm ship date: the Scrap 1's roadmap says a June 2027 launch, the SnowPod
-     says 2027 and the Metal 1.0 gives none. With this run's 26–52 week estimate, first print is 40 to 47 weeks
-     out at expected values.
+     says 2027, and no ship date was found for the Metal 1.0. With this run's estimates (26–34 weeks to ship for
+     the Scrap 1, 26–52 for the other two), first print is 40 to 47 weeks out at expected values.
      None of the three documents a laser class or a chamber O₂ sensor.
    - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 12 weeks. Low ends
-     get under 6 weeks only for the new machines whose makers publish no lead time (4.6 weeks, from an assumed
-     1-week lead) and for three used US units (5.5–5.8 weeks: the Mlab 200R, the DMP Dental 100 and the ProX DMP
-     200).
-2. **Assembling FT-1 is sooner than every machine you can buy, and cheaper than nearly all of them.** These
-   figures come from the optimizer's front, with the safety gate's steps after assembly added so they match this
-   folder's time basis:
+     get under 6 weeks only for the new machines sold in the US whose makers publish no lead time (4.6 weeks, from
+     an assumed 1-week lead; the imported FastForm X1 and metalONE and the EOS-refurbished M 100 start at 6.1) and
+     for three used US units (5.5–5.8 weeks: the Mlab 200R, the DMP Dental 100 and the ProX DMP 200).
+2. **Assembling FT-1 is sooner than every machine you can buy if FT-1 gets a used laser, and cheaper than nearly
+   all of them.** The FT-1 figures here use L1, the used 400 W YLR-400-SM in FT-1's parts list, which its seller's
+   own store still showed in stock on Dec 11. L1 needs a two-pole 208/240 V circuit and a chiller. This study
+   assumes instead, as the issue asks, IPG's 120 V YLR-300-AC (point 6). In the optimizer's latest run, FT-1 with a
+   used YLR-300-AC first prints at 8.4 weeks, still ahead of every bought machine. With a new one it takes about
+   18.5 weeks, and a Mastrex whose maker sends the Class 1 documents would print sooner (9.5 weeks for the MX100
+   PRO in the same run, 12 weeks on this folder's basis).
+
+   The figures below come from the optimizer's front, with the safety gate's steps after assembly added so they
+   match this folder's time basis:
    - The optimizer's knee (the Ø40 bed, smaller bars): about **$56,000 and 9.9 weeks**. Only the Scrap 1, the
      SnowPod and the Metal 1.0 cost less, and they are 40–47 weeks out.
-   - The T3 bed, which makes three E8 bars a build: about **$67,000 and 10.5 weeks**. Of the bought machines that
-     make E8 bars flat, only the Matrix SLM 120D costs less ($64,000, an Alibaba listing), and it takes 15.9
-     weeks. The X1 and the MX100 also cost less, but fit a bar only tilted.
+   - The T3 bed, which makes three E8 bars a build: about **$67,000 and 10.5 weeks**. The Scrap 1 and the Metal 1.0
+     also make E8 bars flat and cost far less, but they are 40–47 weeks out. Of the machines that ship sooner, only
+     the Matrix SLM 120D makes E8 bars flat for less ($64,000, an Alibaba listing), and it takes 15.9 weeks. The X1,
+     the MX100 and the SnowPod also cost less, but fit a bar only tilted.
    - The optimizer's own latest run puts the gate inside its schedule and books the field evaluation ahead
-     (`00bcc3e`, run at 08:13 UTC with gate 1.5, reading this folder at `16038c8`). It gives the same order:
-     - its knee is $66,000 and 5.7 weeks (3.6–13.8);
-     - its fastest design that makes E8 bars (T3) is $73,000 and 6.2 weeks;
-     - its only bought machine that passes the strict gate is the XM200G, at $143,500 and 16.9 weeks;
+     (`6069ad8`, run at 09:19 UTC with gate 1.8, reading this folder at `e8f6c1b`). It gives the same order:
+     - its knee is $64,500 and 5.7 weeks (3.6–13.8);
+     - its fastest design assembled at BYU that makes E8 bars (T3) is $73,000 and 6.2 weeks;
+     - 42 of its 43 front designs use L1, and all 43 use circuit plan C, which needs Facilities to confirm that
+       1PA-3,5 and 1PA-12 are free;
+     - no bought machine is on its strict front: the XM200G passes the gate but, at $143,500 and 16.9 weeks, is
+       dominated by assembled designs;
      - if the makers' Class 1 reports are read, its front adds the MX100 PRO ($82,500, 9.5 weeks), the Matrix SLM
-       120D, the ProX DMP 320, the ZRapid iSLM160, the Scrap 1 and the SnowPod.
+       120D, the ProX DMP 320, the ZRapid iSLM160, the Scrap 1, the SnowPod and the Metal 1.0.
 3. **The closest bought machine is the Mastrex MX120:** about **$73,000 all-in** ($63,000–93,000) and
    **12 weeks** (4.6–30.6).
    - It prints 3 of FT-1T3's 104 × 13 × 11 mm blanks flat, or 4 near-net bars a build.
@@ -58,7 +69,7 @@ constants are given as published.
      paper. Seller question 9 asks for them.
 4. **The safety gate passes only the Xact Metal XM200G on what its maker publishes.** It is
    [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py)
-   1.7 (commit `97445c1`), run through its `bought_machine()` template.
+   1.9 (commit `a9b124f`), run through its `bought_machine()` template.
    - **XM200G:** its sheet says "Class 1 laser product". It costs about $134,500 ($114,500–170,000) and takes
      19.4 weeks, because it ships in 11–12 weeks.
    - **Every other machine fails three rules until its seller documents three things** (kits and crowdfunded
@@ -75,20 +86,21 @@ constants are given as published.
    - The literature check (Edison) found no NRTL listing and no CDRH accession number for any of these machines. It
      reports Class 1 statements in the big makers' literature, but only from reviews, so they aren't credited here.
    - **Field evaluation:** no UL 2011 listing was found for any compact machine, so every one is costed with the
-     IFC 2024 §319.3.2 field evaluation after installation, just as FT-1 is. Edison reports UL claims by Xact Metal
-     and 3D Systems for some US configurations, but it found no directory record. Two NRTLs' public directories,
-     searched here, have none either: TÜV Rheinland's Certipedia has no certificate for Xact Metal or Mastrex, and
-     CSA Group's product listing has no record for Xact Metal, Mastrex, 3D Systems, FastForm or Sisma. UL's
-     Product iQ needs an account, so it wasn't searched. Xact question 3 asks for the listing mark. The gate adds 5 weeks (2.5–14) after installation for the
-     field evaluation and the inspection.
-5. **Used machines cost about twice their asking price by the time they print.** The priced compact units come to
-   **$101,000–147,000 all-in** and first print at **13.4–17.6 weeks**:
+     IFC 2024 §319.3.2 field evaluation after installation, just as FT-1 is. Edison expected UL listings for some
+     US configurations of Xact Metal's and 3D Systems' machines, but it cited reviews, not maker documents, and
+     confirmed no listing file. Two NRTLs' public directories, searched here, have none either: TÜV Rheinland's
+     Certipedia has no certificate for Xact Metal or Mastrex, and CSA Group's product listing has no record for
+     Xact Metal, Mastrex, 3D Systems, FastForm or Sisma. UL's Product iQ and Intertek's directory weren't searched.
+     Xact question 3 asks for the listing mark. The gate adds 5 weeks (2.5–14) after installation for the field
+     evaluation and the inspection.
+5. **Used machines cost about twice their asking price by the time they print.** The four cheapest priced compact
+   units come to **$101,000–147,000 all-in** and first print at **13.4–17.6 weeks**:
    - Mlab 100R, Czech Republic: €40,000 fixed.
    - EOS M 100 Dental, Bosnia: €45,000 or near offer.
    - TruPrint 1000, Romania: €75,000 or near offer.
    - Mlab 200R, Maryland: $44,000, sold untested.
 
-   The ProX DMP 100 in Wales (£75,000 fixed) comes to $182,000–190,500 and 14.3–18.6 weeks. The rest of the cost
+   The ProX DMP 100 in Wales (listed at £75,000) comes to $182,000–190,500 and 14.3–18.6 weeks. The rest of the cost
    is import duty, freight, rigging, a recommissioning visit, a software license transfer and contingency, all
    estimates. US units are in hand soonest (29–33 days), but most US listings give no price.
 
@@ -120,20 +132,25 @@ constants are given as published.
        refurbisher's in April 2026. The first question for used sellers asks whether the machine is still for sale.
      - The Dutch M 100 refurbisher includes transport and installation.
 6. **The partial buy that matters is a used laser.**
-   - FT-1's bill of materials already takes its scan head, lens and scan card from resale listings of pulled parts
-     (`fast-track/parts.csv`: a hurrySCAN 25, a LINOS f-theta lens and an RTC4, about $2,300 together).
-   - The plan now assumes IPG's 120 V YLR-300-AC. A used one (from Seoul, about $4,300–4,800 delivered, sold as-is)
-     puts the optimizer's first print at 8.4 weeks, and a new one at 18.5 weeks (`00bcc3e`).
+   - FT-1's bill of materials already takes its scan head, lens and scan card from used resale listings
+     (`fast-track/parts.csv` L3, L4 and L5b: a hurrySCAN 25, a LINOS f-theta lens and an RTC4, about $2,300
+     together).
+   - Its laser, L1 (a used 400 W YLR-400-SM, $2,099.99 at its seller's own store on Dec 11), needs a two-pole
+     208/240 V circuit and a chiller. The 120 V YLR-300-AC this study assumes is the alternative: a used one
+     (probably from Seoul, about $4,300–4,800 delivered, sold as-is) puts the optimizer's first print at 8.4 weeks,
+     and a new one at 18.5 weeks (`6069ad8`).
    - A donor machine (the untested Mlab 200R) costs about $60,000 stripped. That is more than lean FT-1's whole
      bought-part list ($28,500 expected), and it arrives after FT-1's first made parts.
    - No used research LPBF frame was found.
 7. **CB 154 limits the choice:**
    - **Mastrex:** it asks for a dedicated 120 V 35 A circuit, which the room doesn't have. Facilities would add a
-     hardwired one (estimate: about $3,000 and 4 weeks).
+     hardwired one with a lockable disconnect, which gate 1.9 asks of a hardwired machine (estimate: about $3,000
+     and 4 weeks).
    - **The XM200G and the ORLAS:** they can use 1PA-12 (120 V 20 A) if the MX120 isn't coming.
    - **The 230 V European machines:** they need 1PA-3,5, if it is free and they run at 208 V.
    - **The 400 V three-phase machines** (M 270, M 280, SLM 125/280, ProX DMP 320, LASERTEC 30 SLM) need a new
-     feed and transformer, about $20,000 expected. Those with known sizes are wider than a 36 in. door.
+     feed and transformer, about $20,000 expected. Those with published or estimated sizes are wider than a 36 in.
+     door.
    - **Weight:** every machine over 300 kg is heavier than the atomizer and needs the floor's rating. That includes
      the XM200G (380 kg), the EOS M 100 (about 575 kg), the TruPrint 1000 (705 kg) and the Mlab (700 kg).
 
@@ -142,7 +159,9 @@ same price and weeks; the table uses the MX120). The Matrix SLM 120D already cos
 takes 5.4 weeks longer, so it stays on a front that includes FT-1 only for someone who puts cost first. The
 table below changes one assumption at a time ([`out/whatif.md`](out/whatif.md)); every case assumes Mastrex sends
 the Class 1 documents.
-FT-1T3 is about $67,000 and 10.5 weeks on the same basis (8.0 weeks if its field evaluation is also booked ahead).
+FT-1T3 is about $67,000 and 10.5 weeks on the same basis (8.0 weeks if its field evaluation is also booked ahead),
+with FT-1's used 400 W laser (L1). With a new 120 V YLR-300-AC instead, the optimizer puts FT-1's first print at
+about 18.5 weeks (with its field evaluation booked ahead), later than every MX120 case below (point 2).
 
 | MX120 case | All-in, expected | First print, weeks (low / exp / high) | Against FT-1T3 |
 |---|---|---|---|
@@ -167,15 +186,16 @@ whether the machine makes E8 bars. In `options.csv` it is `on_front` / `on_front
 The optimizer's run at `c204d4e` read this folder's first `options.csv` (`f57fc92`). That file marked 21 used and
 refurbished rows (15 listings) Class 1 without a source, and four of them reached the optimizer's front: the ProX DMP 200,
 the Mlab 200R, the SLM 125 HL and the ProX DMP 320. As documented, each fails the gate (LAS-03, LAS-07, LAS-13)
-until its seller sends the Class 1 report. The optimizer's run at `00bcc3e` read this folder at `16038c8`, after
-the fix, and all four left its strict front: the XM200G is the only bought machine there.
+until its seller sends the Class 1 report. The optimizer's runs at `00bcc3e`, `2b03991` and `6069ad8` read this
+folder after the fix (at `16038c8`, `a6ae5ae` and `e8f6c1b`), and all four left its strict front. In the last two,
+no bought machine is on it: the XM200G passes the gate but is dominated.
 
 Two more things about how the optimizer reads this folder:
 - Its `siblings.py` reads `e8_subsize = "upright"` (the ORLAS and the Fusion S, which fit near-net bars only
   upright) as cubes.
-- It doesn't skip the partial-buy row `P-DONOR-MLAB200R-US`, which is parts for FT-1, not a machine. `16038c8`
-  didn't have that row yet. Read as a machine, it is dominated by the FastForm X1, which costs less, prints
-  sooner and makes tilted bars.
+- It doesn't skip the partial-buy row `P-DONOR-MLAB200R-US`, which is parts for FT-1, not a machine. At
+  `2b03991` it read that row as a bought machine ($69,000 and 22.5 weeks, passing the gate only if documented);
+  it isn't on the optimizer's front.
 
 | Option | All-in, expected (low–high) | First print, weeks (low–high) | E8 bars a build (blanks / near-net / upright) | Safety gate | On the front |
 |---|---|---|---|---|---|
@@ -188,7 +208,7 @@ Two more things about how the optimizer reads this folder:
 | `K-METAL1` Metal 1.0 (Kickstarter), 60 W 445 nm diode, 128 × 100 × 150 mm | $21,500 ($17,000–35,000) | 47.1 (29.5–76.0) | 6 / 7 / 99 | passes once documented, with an O₂ sensor | if documented |
 | `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 39.7 (30.2–60.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
 | `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 46.3 (28.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
-| *Reference: FT-1 assembled, the optimizer's knee* | *$56,000 ($44,500–68,000)* | *9.9 (6.0–22.3)* | *Ø40 bed: smaller bars* | *passes (baseline)* | *(other areas)* |
+| *Reference: FT-1 assembled with the used 400 W laser (L1), the optimizer's knee* | *$56,000 ($44,500–68,000)* | *9.9 (6.0–22.3)* | *Ø40 bed: smaller bars* | *passes (baseline)* | *(other areas)* |
 
 The cheapest machines off the front, under $120,000 expected (all 44 options are in [`out/summary.md`](out/summary.md)):
 
@@ -209,9 +229,11 @@ EOS M 100 ($147,500) cost more.
 ## How the safety gate is applied
 
 `commercial.py` loads the safety run's `gate.py`. It takes `../safety/gate.py` once the branches merge, and until
-then the safety branch's file at commit `97445c1` (gate 1.7), read with `git show`. Gate 1.7 gives the same verdicts and
-weeks here as 1.6 did. For each machine it runs
-`gate.bought_machine()` twice:
+then the safety branch's file at commit `a9b124f` (gate 1.9), read with `git show`. Gates 1.8 and 1.9 each added a
+rule that the Mastrex's hardwired 35 A circuit has to declare: 1.8 asks each circuit for its receptacle rating or
+`hardwired`, and 1.9 asks a hardwired machine for a lockable disconnect (ELE-05; a breaker that takes a lock
+counts, OSHA 1910.147(b)). With both declared, every verdict, cost and week is the same as under 1.7 and 1.6. For
+each machine it runs `gate.bought_machine()` twice:
 
 - **As documented.** `class1_certified` is true only where the maker's own sheet says Class 1. That was read for the
   XM200G only. A first pass here had also marked the used EOS, Concept Laser, 3D Systems, TRUMPF, SLM, Renishaw and DMG
@@ -285,7 +307,7 @@ The research passes and the marketplace reads found 36 machines and listings tha
 - **Three-phase or about $150,000 and up:** Kurtz Ersa's ALPHA 140 (400 V), Open Additive's PANDA ($199,000 in
   2020), One Click Metal's MPRINTpro ($149,000, 220–240 V; the costed 200 W MPRINT already comes to $222,500
   all-in), and Sodick's and Matsuura's smallest machines. A used Phenix ProX 300 in France
-  (2015, 33,105 hours, EUR 55,000) runs on 400/480 V and draws 15 kW.
+  (2015, 33,105 hours, €55,000) runs on 400/480 V and draws 15 kW.
 - **Unverified marketplace listings:**
   - Matrix's SLM-HM150, $37,500–41,500;
   - an unnamed "M120", $30,000–42,000;
@@ -304,40 +326,46 @@ Every page was opened through the lab Pi rig on 2026-12-12. Each read is a row i
 its time, URL and what it showed.
 
 The listings below are the ones this folder costs or lists as checked. Every Realizer SLM 50 and Renishaw AM250
-found had sold, and no used MYSINT100 or XM200G was listed. No used research LPBF frame turned up on any site.
+found had sold or ended, and no used MYSINT100 or XM200G was still for sale. No used research LPBF frame turned up
+on any site.
 
 | Site | What it showed |
 |---|---|
 | Machineseeker | Its metal 3D printer category had 10 listings. Costed here: the Mlab 100R, two M 100s, a TruPrint 1000 (Romania), the ORLAS CREATOR, the SLM 125 HL, an M 270 and the LASERTEC 30 SLM listed beside it. A ProX 300 (400/480 V) is in the checked list. Another TruPrint 1000, an ORLAS, an M 080, two M 270s, an M 280 and a Realizer SLM 50 had ended or sold. |
-| MachineTools.com | US listings: an M 270, five M 280s, a DMP Dental 100, a ProX DMP 200 and two ProX DMP 320s. Only the 320s show a price ($67,500). Also two X Line 2000Rs, far too large. |
+| MachineTools.com | All 107 3D printer listings (three pages). US metal LPBF: an M 270, five M 280s, a DMP Dental 100, a ProX DMP 200 and two ProX DMP 320s. Only the 320s show a price ($67,500). Also two X Line 2000Rs (far too large), an SLM 280 in Italy and three Sodick OPM250L hybrids (three-phase). |
 | Machinio | The Mlab 200R (Baltimore, $44,000, untested), TruPrint 1000s in France and Serbia, an SLM 280HL (Louisiana) and three US M 280s, all but the Mlab with price on request. The two XM200G listings (South Elgin IL), a Realizer SLM 50, a Renishaw AM 250 and an AM400 lot had ended. The Renishaw and SLM brand pages show only larger machines, plus one more SLM 125 in Switzerland (price on request). |
-| Exapro | 249 3D printers, mostly polymer. The SLM 125 HL (as-is), an M 270 in Turkey (probably the Borken unit) and a 2022 TruPrint 1000 in Luxembourg (EUR 153,000). The category also showed an M 280 (Germany, 2012) with a developer license; one M 280 listing page had gone. |
-| LabX | "3d printer": 86 polymer printers. "laser sintering": one ProX DMP 100 (Wales, GBP 75,000). |
-| CAE | Its 3D printer category redirects to its general listings page. Its laser category has used IPG fiber lasers (a YLR-300-SM and others, price on request) but nothing LPBF. |
+| Exapro | 249 3D printers, mostly polymer (first page read). Its DMLS / SLM filter (32 listings, both pages read) shows the SLM 125 HL costed here (as-is) and no other compact machine: an M 280 (Germany, 2011), a Concept Laser M2, an Eplus3D EP-M260, an SLM 280 and a Matsuura LUMEX Avance-25, all price on request, plus polymer machines tagged the same way. Opened from their own pages: an M 270 in Turkey (probably the Borken unit) and a 2022 TruPrint 1000 in Luxembourg (€153,000). The first page also showed an M 280 (Germany, 2012) with a developer license; one M 280 listing page had gone. |
+| LabX | "3d printer": 86 listings over four pages, all read: polymer printers, a Markforged Metal X (bound metal, not LPBF) and the ProX DMP 100. "laser sintering": the same ProX DMP 100 (Wales, listed at £75,000). |
+| CAE | Its 3D printer category redirects to its general listings page. Its laser category has used IPG fiber lasers (a YLR-300-SM and others, no prices shown) but nothing LPBF. |
 | GovDeals | Two Concept Laser X Line 2000Rs (Hawthorne CA), far too large. |
 | Surplus Record | No LPBF: binder-jet systems, an Arcam EBM machine and polymer printers. |
 | Bid on Equipment, AllSurplus, HiBid, Public Surplus | No LPBF. HiBid showed only printer stands. |
 | Aucto, Surplex, Troostwijk, Kitmondo, GSA Auctions | No usable search: a redirect, an empty page or a 404. |
-| amikon (Germany) | SLM 280 and 500, X Line 2000R and LASERTEC 30 SLM, nothing compact in stock. Its AM250 had sold. |
+| amikon (Borken, Germany) | Its laser-sinter category (8 pages, all read) has 35 items in stock. The metal ones are an SLM 280, two SLM 500s, an X Line 2000R, a Concept Laser M2, a LASERTEC 30 SLM and an M 270; the last two are probably the Borken dealer's units costed here. Nothing compact is in stock. The other 121 items are marked sold, among them the Realizer SLM 50, two AM250s, three TruPrint 1000s, an SLM 125, an M 270 Dental, a Phenix PM100 and an ORLAS Creator RA. |
 | EquipNet | A ProX DMP 200 listing had ended. |
 | eBay | An error page to the BYU network, so eBay wasn't used. |
 | BidSpotter | A "confirm you are human" check. The run stopped there. |
 
 ## Partial buys
 
-- **The laser chain is already bought used, part by part.** FT-1's bill of materials
-  ([`fast-track/parts.csv`](../../fast-track/parts.csv), read Dec 11) takes its scan head, lens and scan card from
-  resale listings of pulled parts:
+- **FT-1's scan parts are already used parts from resale listings.** FT-1's bill of materials
+  ([`fast-track/parts.csv`](../../fast-track/parts.csv), read Dec 11) takes them one listing at a time:
   - L3: a SCANLAB hurrySCAN 25, "removed from a working system", about $1,300;
-  - L4: a LINOS f-theta lens, f = 254 mm, $540;
-  - L5b: an RTC4, $400.
-
-  Its first laser, L1 (an ex-EOS YLR-400-SM, $2,400), was ended by its seller on Dec 6.
-- **The laser is the partial buy that sets FT-1's date.** The plan now assumes IPG's 120 V YLR-300-AC:
-  - used (L1v2, from Seoul, about $4,300–4,800 delivered, sold as-is; the listing couldn't be opened): first print
-    at 8.4 weeks in the optimizer's `00bcc3e` run;
-  - new: 18.5 weeks. IPG publishes no price or lead time for it; the process run estimates $16,000 and 77–105 days
-    (`LO-LAS-01` in the process run's
+  - L4: a used LINOS f-theta lens, f = 254 mm, up to $540 (only if the head's own objective has the wrong focal
+    length);
+  - L5b: a used RTC4, $400.
+- **The laser is the partial buy that sets FT-1's date.**
+  - FT-1's parts list uses L1, an ex-EOS YLR-400-SM (400 W). Its eBay listing ended on Dec 6, but its seller's own
+    store still showed it on Dec 11 at $2,099.99, "1 in stock · ready to ship". It needs a two-pole 208/240 V
+    circuit and a chiller (L10). Every FT-1 reference point in this folder uses it, and so do 42 of the 43 designs
+    on the optimizer's front (`6069ad8`).
+  - This study assumes, as the issue asks, IPG's 120 V YLR-300-AC on an existing CB 154 circuit. FT-1's 120 V
+    sourcing note recommends that switch unless Facilities confirms soon that 1PA-3,5 is free and can feed the
+    400 W ([`sourcing/2026-12-11-120v-lasers.md`](../../fast-track/sourcing/2026-12-11-120v-lasers.md) §8):
+    - used (L1v2, probably from Seoul, about $4,300–4,800 delivered, sold as-is; the listing couldn't be opened):
+      first print at 8.4 weeks in the optimizer's `6069ad8` run;
+    - new (L1v1, by quote): 18.5 weeks. IPG publishes no price or lead time for it; the process run estimates
+      $16,000 and 77–105 days (`LO-LAS-01` in the process run's
     [`options.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-process-20261212/desktop-lpbf/pareto/process/options.csv)).
 
   CAE's used IPG category also had one offer each for a YLR-200-LP-AC-Y14 (an air-cooled 200 W model; IPG's 200 and
@@ -403,8 +431,8 @@ so it fills gaps but settles none of the seller questions.
 3. What is the viewing window's optical density at 1064–1070 nm?
 4. Which laser is inside (make, model, power)? Is the machine built by another maker (for example Tianhong's
    LM-M100D)? Where is it made?
-5. Power: is it 120 V on a dedicated 35 A circuit, hardwired? What are the continuous and peak current? Is there a
-   120 V 20 A plug-in option?
+5. Power: is it 120 V on a dedicated 35 A circuit, hardwired? Does it have its own lockable disconnect? What are
+   the continuous and peak current? Is there a 120 V 20 A plug-in option?
 6. Is it listed by an NRTL (UL 2011, UL 61010-1, ETL)? If not, will Mastrex supply schematics and attend an on-site
    field evaluation?
 7. What is the lead time from a purchase order to installation at BYU today? Is a unit in stock in the US? What do
@@ -450,8 +478,8 @@ so it fills gaps but settles none of the seller questions.
 
 1. Is 1PA-12 free now that the MX120 wasn't bought?
 2. Is the Type F receptacle on 1PA-3,5 installed and unused? What are panel 1PA's voltage and the breaker on 3,5?
-3. What would a new 120 V 35 A hardwired circuit cost, and how long would it take? And a new two-pole 208/240 V
-   circuit?
+3. What would a new 120 V 35 A hardwired circuit with a lockable disconnect cost, and how long would it take? And
+   a new two-pole 208/240 V circuit?
 4. What are CB 154's door width and height, and the floor's load rating?
 5. Is there spare capacity on the atomizer's argon line for a second machine?
 
@@ -462,8 +490,8 @@ The laser safety, EHS and Fire Marshal questions are the safety run's day-0 requ
 **All-in cost** uses the same basis as `fast-track/lean/` (`lean_cost.py`), so commercial rows compare with FT-1.
 All figures are low / expected / high:
 
-- **The machine.** Its price comes from the listing or data sheet, converted at the ECB rates for 2026-12-11 (EUR
-  1.0820 USD, GBP 1.2957 USD, [`reads/`](reads)). A multiplier is applied for the kind of price:
+- **The machine.** Its price comes from the listing or data sheet, converted at the ECB rates for 2026-12-11 (€1 =
+  $1.0820, £1 = $1.2957, [`reads/`](reads)). A multiplier is applied for the kind of price:
 
   | Kind of price | Low | Expected | High |
   |---|---|---|---|
@@ -471,6 +499,7 @@ All figures are low / expected / high:
   | "From" | 1.00 | 1.10 | 1.25 |
   | Aggregator band | 0.90 | 1.00 | 1.25 |
   | Or near offer | 0.85 | 0.95 | 1.00 |
+  | A used listing's stated price (fixed, or no offer invited) | 1.00 | 1.00 | 1.00 |
 
   A price-on-request listing uses a band set by this run from comparable priced listings (`price_band` in
   `listings.py`; estimate).
@@ -500,7 +529,7 @@ All figures are low / expected / high:
   |---|---|---|
   | 120 V 15 A | $0 / 0 / 2,000 | 0 / 0 / 42 |
   | 120 V 20 A | $0 / 1,500 / 3,500 | 0 / 21 / 56 |
-  | 120 V 35 A, hardwired | $1,500 / 3,000 / 5,000 | 14 / 28 / 56 |
+  | 120 V 35 A, hardwired, with a lockable disconnect | $1,500 / 3,000 / 5,000 | 14 / 28 / 56 |
   | Two-pole 208/240 V | $500 / 2,500 / 5,500 | 7 / 28 / 56 |
   | 400 V three-phase, with a transformer | $12,000 / 20,000 / 35,000 | 42 / 70 / 120 |
 
@@ -532,7 +561,7 @@ All figures are low / expected / high:
   stated, and 20 % if sold untested.
 - **Labor:** BYU hours at $30/h.
 - **Outside the total**, as in `lean/`, because FT-1 needs them too:
-  - the field evaluation: $2,500 / 6,000 / 20,000 (the safety run's SAF-FIELD-EVAL, unchanged at `97445c1`);
+  - the field evaluation: $2,500 / 6,000 / 20,000 (the safety run's SAF-FIELD-EVAL, unchanged at `a9b124f`);
   - the exhaust run: $300 / 800 / 2,000.
 
 **Time to first print** counts weeks from a Monday Dec 14 order, with BYU's holidays not counted. The holidays are
@@ -585,8 +614,8 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 
 ## Limits
 
-- **This run's web-search allowance ran out at 07:09 UTC**, used up by its two research passes on new machines
-  and three narrower follow-ups. Later reads went only to known pages, marketplaces' own catalogs and
+- **This run's web-search allowance ran out at 07:09 UTC**, used up by its research passes on new machines and
+  follow-up searches. Later reads went only to known pages, marketplaces' own catalogs and
   two NRTLs' public directories, through the lab Pi rig (exit AS6510, BYU), except the FastForm X1's maker page and
   press article, read with WebFetch at 08:32.
   So a web search for used research frames and a check of each maker's Class 1 statement weren't done; the
@@ -603,14 +632,17 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
     ([`reads.csv`](reads.csv)).
 - **Prices on request:** 12 listings (16 rows, counting the air and ocean variants) use this run's bands. The new
   machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller), the ZRapid
-  iSLM160's (about a month, listing) and the Matrix SLM 120D's (31 days, listing). The crowdfunding lead times
-  (26–52 weeks) are this run's estimates.
+  iSLM160's (about a month, listing) and the Matrix SLM 120D's (31 days, listing). For the unverified Matrix
+  listing this run allows 5–7 weeks to ship (35 / 42 / 63 days with the 2 weeks added at the high end; estimate).
+  The kit and crowdfunding lead times (26–34 weeks for the Scrap 1, 26–52 for the SnowPod and the Metal 1.0) are
+  this run's estimates.
 - **Not modeled:** what a used machine is really in, its parts and its interlocks. The untested and "not stated"
   allowances are guesses. Every machine's O₂ figure and argon use are what was published; most publish neither.
 - **Assumptions to measure:** the door (36 × 80 in.), the floor rating, and 1PA-3,5's voltage and breaker.
 - **Mastrex's 120 V, 35 A figure** comes from the maker via `day0/cb154-facility.md`; its catalog says only "120 V".
 - **The FT-1 reference points** are the optimizer's first front (branch `claude/pareto-optimizer-20261212` at
-  `fe50820`) plus the gate's steps after assembly. They are not re-derived here.
+  `fe50820`) plus the gate's steps after assembly. They use FT-1's used 400 W laser (L1) and are not re-derived
+  here; the 120 V YLR-300-AC cases are the optimizer's own figures.
 
 ## Files
 

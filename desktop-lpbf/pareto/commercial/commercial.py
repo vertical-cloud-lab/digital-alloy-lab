@@ -345,7 +345,7 @@ def evaluate(r, mode="air", prebooked=False):
     else:
         machine = tuple(r["price"] * fx * k for k in NEGOTIATE[basis])
     acc = (0, 0, 0)
-    if r["id"] == "U-MLAB100R-CZ":        # the listing's sieve and isolation transformer (EUR 1,000 each)
+    if r["id"] == "U-MLAB100R-CZ":        # the listing's sieve and isolation transformer (€1,000 each)
         acc = (2000 * fx,) * 3
     if r["id"] == "N-MPRINT":             # MPURE powder station: MPUREpro $39,000 (Nov 2025 press); a smaller one may do
         acc = (0, 20000, 39000)

@@ -110,7 +110,7 @@ LISTINGS = [
          src=["https://daemon3dprint.com/main/sharebot-metalone.html",
               "https://www.multistation.com/voy_content/uploads/sites/4/2023/08/flyer_metalone.pdf"],
          read="2026-12-12 (research pass)", status="datasheet",
-         notes="GBP 67,875 sale (list GBP 81,450) at a UK reseller, made to order; no US seller found; supply not published."),
+         notes="£67,875 sale (list £81,450) at a UK reseller, made to order; no US seller found; supply not published."),
     dict(id="N-XBUILD1000", kind="new", make="ATLIX (ex-TRUMPF)", model="xBUILD 1000 (TruPrint 1000)", seller="ATLIX Inc. (Southlake TX)",
          location="US", origin="DE", year=2026, hours=None, tested="new",
          price=170000, cur="USD", price_basis="band", includes=None,
@@ -129,7 +129,7 @@ LISTINGS = [
          src=["https://store.eos.info/products/refurbished-eos-m-100-2017", "https://www.eos.info/metal-solutions/metal-printers/data-sheets/sds-eos-m-100"],
          read="2026-12-12T07:13:53Z (rig)", status="estimate",
          notes="'Contact sales', no price. Converted from Dental to Standard. EOS lists 'Support phase out: September 2027'. "
-               "Price band is this run's estimate, between the EUR 45,000 used M 100 Dental and EOS's 2015 launch price."),
+               "Price band is this run's estimate, between the €45,000 used M 100 Dental and EOS's 2015 launch price."),
     dict(id="N-RITON-MLAB", kind="new", make="Riton (China)", model="MLAB desktop metal printer", seller="Starcona (NY), a dental dealer",
          location="US", origin="CN", year=2026, hours=None, tested="new",
          price=65000, cur="USD", price_basis="list", includes="N2 generator",
@@ -235,7 +235,7 @@ LISTINGS = [
          dims_mm=(2000, 1050, 1940), ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
          src=["https://www.machinetools.com/en/for-sale/689958-eos-m270-3d-printers"],
          read="2026-12-12T07:06Z (rig)", status="estimate",
-         notes="Price on request; band from the EUR 45,000 M 270 in Germany. Replaced 'to maintain compatibility with "
+         notes="Price on request; band from the €45,000 M 270 in Germany. Replaced 'to maintain compatibility with "
                "EOS service program requirements', so EOS may not service it. Supply is this run's estimate."),
     dict(id="U-EOSM280-US", kind="used", make="EOS", model="EOSINT M 280, 400 W (2011-2015; five US listings)", seller="dealers on MachineTools.com / Machinio",
          location="US", origin="DE", year=2014, hours=None, tested="'used condition'",
@@ -282,13 +282,13 @@ LISTINGS = [
     # ------------------------------------------------------------------ used, Europe
     dict(id="U-MLAB100R-CZ", kind="used", make="Concept Laser (Colibrium)", model="Mlab 100R (2021, 800 h, showroom unit)", seller="Czech authorized metal-AM reseller, on Machineseeker",
          location="CZ", origin="DE", year=2021, hours=800, tested="'like new ... fully functional'",
-         price=40000, cur="EUR", price_basis="fixed", includes="build plates, blade holders; sieve EUR 1,000, N2 generator EUR 3,000 and isolation transformer EUR 1,000 extra",
+         price=40000, cur="EUR", price_basis="fixed", includes="build plates, blade holders; sieve €1,000, N2 generator €3,000 and isolation transformer €1,000 extra",
          laser_w=100, laser_n=1, spot_um="50", shape="rect", bx=90, by=90, bz=80, o2_ppm=None, gas="Ar or N2",
          supply="1/N/PE AC 230 V, 16 A connector, 7 A, 1.5 kW", supply_class="240V-1ph", weight_kg=700,
          dims_mm=(705, 1220, 1848), ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
          src=["https://www.machineseeker.com/concept+laser-mlab+100r/i-23020031"],
          read="2026-12-12T06:51:59Z (rig)", status="datasheet",
-         notes="EXW, plus VAT for EU buyers. Used with remanium star (CoCr) only. Original price EUR 100,000 (listing)."),
+         notes="EXW, plus VAT for EU buyers. Used with remanium star (CoCr) only. Original price €100,000 (listing)."),
     dict(id="U-EOSM100D-BA", kind="used", make="EOS", model="M 100 Dental (2016, SI 2764)", seller="dealer on Machineseeker (Banja Luka, Bosnia and Herzegovina)",
          location="BA", origin="DE", year=2016, hours=None, tested="'fully functional'",
          price=45000, cur="EUR", price_basis="ono", includes=None,
@@ -316,7 +316,7 @@ LISTINGS = [
          ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
          src=["https://www.machineseeker.com/trumpf-truprint+1000/i-23277184"],
          read="2026-12-12T07:13:11Z (rig)", status="datasheet",
-         notes="Reduced from EUR 90,000. A 2022 unit in Luxembourg asks EUR 153,000 (Exapro P251119144)."),
+         notes="Reduced from €90,000. A 2022 unit in Luxembourg asks €153,000 (Exapro P251119144)."),
     dict(id="U-ORLAS-DE", kind="used", make="OR Laser (Coherent)", model="ORLAS CREATOR (2018)", seller="dealer on Machineseeker (Emmelshausen, Germany)",
          location="DE", origin="DE", year=2018, hours=None, tested="not stated",
          price=None, cur="EUR", price_basis="request", price_band=(25000, 40000, 60000), includes=None,
@@ -326,7 +326,7 @@ LISTINGS = [
          src=["https://www.machineseeker.com/or+laser-orlas+creator+3d-metall+drucker/i-18321901",
               "https://news.cision.com/or-laser/r/or-laser-launches-orlas-creator-metal-am-platform-at-formnext,c2123388"],
          read="2026-12-12T07:13:20Z (rig)", status="estimate",
-         notes="Price on request; band is this run's estimate (launch price EUR 77,000 in 2016). Discontinued: no maker "
+         notes="Price on request; band is this run's estimate (launch price €77,000 in 2016). Discontinued: no maker "
                "service. The only priced-or-listed machine here that takes 120 V at <= 10 A."),
     dict(id="U-SLM125HL-DE", kind="used", make="SLM Solutions (Nikon SLM)", model="SLM 125 HL (2016, 6,250 h)", seller="dealer on Machineseeker (Gueglingen, Germany)",
          location="DE", origin="DE", year=2016, hours=6250, tested="'ready for operation ... fully functional'",
@@ -364,7 +364,7 @@ LISTINGS = [
          ul2011="none found (Edison reports a UL claim for some US configurations without a directory record; CSA's product listing has no record, searched 2026-12-12)", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
          src=["https://www.labx.com/item/3d-systems-prox-dmp-100-metal-laser-sintering-system/DIS-225824-ITEM-55628"],
          read="2026-12-12T07:04:41Z (rig)", status="estimate",
-         notes="GBP 75,000 for the oldest, lowest-power unit here; laser power (50 W) and weight are this run's estimates for the ProX 100 range, not from the listing."),
+         notes="£75,000 for the oldest, lowest-power unit here; laser power (50 W) and weight are this run's estimates for the ProX 100 range, not from the listing."),
     dict(id="U-TP1000-FR", kind="used", make="TRUMPF", model="TruPrint 1000 Multilaser (2022, dental use)",
          seller="used-AM dealer in St-Malo, France (inspection, training, refurbishing offered), on Machinio",
          location="FR", origin="DE", year=2022, hours=None, tested="not stated",
@@ -374,8 +374,8 @@ LISTINGS = [
          ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
          src=["https://www.machinio.com/listings/102846443-2022-trumpf-truprint-1000-in-saint-malo-france"],
          read="2026-12-12T07:54:11Z (rig)", status="estimate",
-         notes="Price on request; the band runs from the Romanian 2022 unit (EUR 75,000 or near offer) to the "
-               "Luxembourg one (EUR 153,000). Two 200 W lasers ('Multilaser'); dental work, so likely CoCr powder in it."),
+         notes="Price on request; the band runs from the Romanian 2022 unit (€75,000 or near offer) to the "
+               "Luxembourg one (€153,000). Two 200 W lasers ('Multilaser'); dental work, so likely CoCr powder in it."),
     dict(id="U-TP1000-RS", kind="used", make="TRUMPF", model="TruPrint 1000 (2016, 8,000 h)",
          seller="appraisal and valuation dealer, Serbia, on Machinio", location="RS", origin="DE", year=2016,
          hours=8000, tested="not stated", price=None, cur="EUR", price_basis="request",
@@ -415,7 +415,7 @@ LISTINGS = [
          ul2011="none found", class1="not read: ask the seller for the 21 CFR 1040.10 report", lead_weeks=None,
          src=["https://www.amikon-shop.de/en/renishaw-am250-metal-3d-printer-and-the-associated-smc-thermo-chiller-hrs024-a-20-t-ms400/3d-lasersinter/a-24823"],
          read="2026-12-12T06:55:30Z (rig)", status="estimate",
-         notes="'Only 0 in stock' when read; the EUR 36,500 price is from a search extract."),
+         notes="'Only 0 in stock' when read; the €36,500 price is from a search extract."),
 ]
 
 # ---------------------------------------------------------------- aluminum, and the used market
