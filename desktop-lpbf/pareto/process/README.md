@@ -23,6 +23,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      ([`2026-12-11-120v-lasers.md`](../../fast-track/sourcing/2026-12-11-120v-lasers.md)). So the machine needs
      **two 120 V 20 A circuits**: 1PA-12 if the MX120 isn't coming, plus one new circuit, or two new ones. That is
      a question for Facilities, citing R4939 (questions below).
+   - **The MX120 option:** its maker asks for 35 A, but the sheet shows a NEMA 5-20. If 1PA-12 were built to
+     35 A, it could carry the laser and circuit B together (24 A). That would need a different receptacle and
+     branch protection for each cord, which is Facilities' call.
 2. **A new IPG misses the time goal; a used one meets it.** IPG doesn't publish a lead time. Its 500 W
    single-mode budgetary quote was 10–12 weeks ARO, so a new YLR-300-AC is about **11–15 weeks** from order to BYU.
    That is past the 6-week threshold. Its price, about **$16,000** (an estimate scaled from that quote), is nearly
