@@ -710,6 +710,8 @@ def cabinet_model(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", inv=
 # cables' drop (right), a cross-bar on them under the cabinet's front edge that the cabinet bolts to, a side rail from
 # each upright (the right one from a stub beside it, out to the right leg's line), no diagonals (the bench under the
 # cabinet is full of cables). Legs and bar both at x 617.5 here (the drawing: legs 600-630, bar 605-635).
+# #421: the left rail starts on a 1/4 in. spacer under the cabinet's foot (ft_electrical.TABLE['rail_spacer']); the
+# members here are center lines, so the spacer is part of the rail's joint at the upright.
 TABLE = dict(x_leg=617.5, y=(-243.0, 415.0), z_bar=125.0, z_rail=95.0, bolts_y=(-60.0, 330.0), rail_y=(-103.8, 415.0))
 BOX30 = ("BOX", (30, 30, 1.63, 1.63, 1.63, 1.63))
 
@@ -2163,6 +2165,26 @@ def _joints_range(fea):
             + f" and sags {min(d):.2f}-{max(d):.2f} mm")
 
 
+def _joints_f1(fea):
+    """The joint classes' first modes (Hz, sorted), or [] if not run."""
+    tj = _joint_rows(fea)
+    return sorted(tj[v]["freqs"][0] for v in (f"table2_jk{ku:g}_jf{kb:g}" for ku, kb in JOINT_CLASSES) if v in tj)
+
+
+def _joints_f1_text(fea):
+    """How the joint classes' first modes sit against the stand's F_STAND_MIN, as a clause."""
+    f = _joints_f1(fea)
+    if not f:
+        return ""
+    if f[0] >= F_STAND_MIN:
+        return f"the first mode passes {F_STAND_MIN:g} Hz in every class"
+    if f[-1] < F_STAND_MIN:
+        return f"the first mode falls under the stand's {F_STAND_MIN:g} Hz"
+    n = sum(x >= F_STAND_MIN for x in f)
+    return (f"the first mode reaches {F_STAND_MIN:g} Hz in {'the stiffest class' if n == 1 else f'{n} of the classes'} "
+            f"and falls under it in the softer {'one' if len(f) - n == 1 else len(f) - n}")
+
+
 def _k_at(tj, f_target):
     """The joints' stiffness (kN m/rad, every joint alike) at which the table's first mode reaches f_target: log-linear
     between the two runs of JOINT_KS that bracket it (None if none do)."""
@@ -2230,10 +2252,10 @@ def md_table_joints(fea):
     L += ["",
           f"In every case the first mode is the cabinet swaying fore and aft on the table (about 38 kg of effective "
           f"mass along x), and the second is side to side. With the repo's joint classes the first mode is "
-          f"{_joints_range(fea)}: the sag passes ({D_STAND_MAX:g} mm), the first mode does not reach "
-          f"{F_STAND_MIN:g} Hz. " + (f"It only would with every joint stiffer than about {_k_at(tj, F_STAND_MIN):.0f} "
-          f"kN m/rad, {_k_at(tj, F_STAND_MIN) / 10.0:.0f} times the stiff end of one bracket. "
-          if _k_at(tj, F_STAND_MIN) else "")
+          f"{_joints_range(fea)}: the sag passes ({D_STAND_MAX:g} mm), {_joints_f1_text(fea)}. "
+          + (f"With every joint alike, it takes about {_k_at(tj, F_STAND_MIN):.0f} kN m/rad to reach "
+             f"{F_STAND_MIN:g} Hz, {_k_at(tj, F_STAND_MIN) / 10.0:.1f} times the stiff end of one bracket. "
+             if _k_at(tj, F_STAND_MIN) else "")
           + (f"Both kinds of joint matter about equally: at 10 kN m/rad the feet alone take it from "
              f"{rig['freqs'][0]:.2f} to {b10['freqs'][0]:.2f} Hz, the brackets alone to {u10['freqs'][0]:.2f} Hz and "
              f"both to {a10['freqs'][0]:.2f} Hz, so thicker foot plates alone don't recover it. "
@@ -2245,9 +2267,10 @@ def md_table_joints(fea):
              f"{s_rig['freqs'][0]:.2f} Hz with rigid joints and {s_mid['freqs'][0]:.2f} Hz in the middle class: the "
              "uprights and their joints still sway, and drawn in the CAD the right strut crossed the right rail, the "
              "XY2-100 cable and the mains cord into the cabinet. It is not drawn. " if s_mid and s_rig else "")
-          + "What is left is a near-miss on a comfort criterion, not a strength or tipping one: the table holds the "
-          "cabinet's center of mass between its legs, sags well under 1 mm, and nothing on the cabinet is sensitive to "
-          f"a sway at {mid['freqs'][0]:.0f}-9 Hz (the fan and the pump run at 48 and 29 Hz). " if mid else ""]
+          + (("What is left is a near-miss on a comfort criterion, not a strength or tipping one: the table holds the "
+              "cabinet's center of mass between its legs, sags well under 1 mm, and nothing on the cabinet is "
+              f"sensitive to a sway at {_joints_f1(fea)[0]:.1f}-{_joints_f1(fea)[-1]:.1f} Hz (the fan and the pump "
+              "run at 48 and 29 Hz). ") if _joints_f1(fea) and _joints_f1(fea)[0] < F_STAND_MIN else "")]
     L[-1] += ("A tap test on the built table measures the real figure. If it is low and the cabinet visibly shakes "
               "when people walk past, the next steps are stiffer joints (80/20 gusset or joining plates at the legs' "
               "tops and the rails' ends; the thick foot plates are in, B9), then a brace to the uprights' tops.")
@@ -2423,9 +2446,17 @@ def build_verdict():
         "face holes, passed the FEA (95.8 Hz, SF 3.2), but the CAD's clash check put it on the supply's fan: Mean "
         "Well's holes are in the bottom face. The shelf uses the same holes from below and leaves the fan and the "
         "label clear.",
+        "**The stand's uprights moved for Saginaw's offset feet (#407), and the model's tabs carry that offset.** "
+        f"Since the merge with #409 the model's uprights stand where the CAD has them, {CAB['x'] - STAND['x'] - 15.0:.2f} "
+        "mm behind the cabinet's back (#408 ran them against it). The model's feet are still #408's 2.7 mm tabs in the "
+        "back wall's plane, each joined to its upright by a rigid link, so each tab now also takes its load times "
+        "that offset as plate bending. The tabs' peak at 1 g rose from 25 to "
+        f"{g0['stress']['TAB']['vm_MPa']:.0f} MPa on the uprights alone (SF {g0['stress']['TAB']['sf']:.1f}) and from "
+        f"15 to {g1['stress']['TAB']['vm_MPa']:.0f} MPa on the table (SF {g1['stress']['TAB']['sf']:.1f}). Saginaw's "
+        "feet are 5.08 mm plates on carriage bolts, so these figures are conservative.",
         "**The table's first mode depends on its joints (4.1b).** With 80/20's bolted brackets and B9's base plates "
         "as springs of the repo's joint classes it sways fore and aft at "
-        + _joints_range(fea) + ": the sag passes, the first mode falls under the stand's 10 Hz. A strut in each front "
+        + _joints_range(fea) + f": the sag passes, {_joints_f1_text(fea)}. A strut in each front "
         "leg's plane was checked and not drawn: it gains little and crosses the right rail and two cables. A tap test "
         "on the built table (a phone accelerometer app on the cabinet's top) gives the real figure.",
         "**The cabinet bolts into the cross-bar should have 30 mm fender washers inside the cabinet.** The model "

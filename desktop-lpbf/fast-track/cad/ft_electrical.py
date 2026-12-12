@@ -95,7 +95,12 @@ STAND = dict(post=30.0, y=(-103.8, 353.4), x=(CAB_X - FOOT_BACK - 30.0, CAB_X - 
 # cables' and the monitoring stack's. Section centers as fast-track/analysis/fea/ft_cabinet.py TABLE (legs and bar there
 # at x 617.5); its first mode is in out/fea/cabinet.md.
 TABLE = dict(x_leg=615.0, x_bar=620.0, y=(-243.0, 415.0), z_bar=125.0, z_rail=95.0, bolts_y=(-60.0, 330.0),
-             rail_y=(-103.8, 415.0))
+             rail_y=(-103.8, 415.0), rail_spacer=6.35)
+# #421: since #407 the uprights stand FOOT_BACK behind the cabinet's back, and Saginaw's lower feet hang 31.75 mm below
+# its bottom (to z 108.25) on the uprights' front faces. The left rail, at z 80-110 from the left upright's front face,
+# ran 1.75 mm into the left foot (ft_checks: 142.5 mm3). It starts on a 1/4 in. 6061 spacer instead (rail_spacer):
+# the spacer, under the foot (its top 1.25 mm below the foot's edge), between the upright and the rail's end; the rail
+# 1.27 mm in front of the foot. The right rail starts from a stub beside its upright, clear of its foot.
 PC_X0, PC_Y0 = 470.0, -30.0      # the PC's left side (seen from its front) and its front face; it stands on the bench
 STATION = dict(x_right=560.0, y_front=-352.0)       # the interlock station's right end and front face on the bench
 
@@ -597,7 +602,9 @@ def stand(out, M, zb):
     # side rails under it: the left from the left upright's front face to under the bar; the right from a stub beside
     # the right upright (out to the right leg's line) to the right leg's back face
     ry_l, ry_r = T["rail_y"]
-    rails.append(bar((x1, ry_l, T["z_rail"]), "x", (xb + p / 2) - x1))
+    xs = x1 + T["rail_spacer"]                            # the left rail's back end, on its spacer under the foot
+    rails.append(bar((xs, ry_l, T["z_rail"]), "x", (xb + p / 2) - xs))
+    spacer = G.box(x1, xs, ry_l - p / 2, ry_l + p / 2, T["z_rail"] - p / 2, CAB_Z - CABS["foot"][2] - 1.25)
     yr0 = STAND["y"][1]
     rails.append(bar(((x0 + x1) / 2, yr0 + p / 2, T["z_rail"]), "y", (ry_r + p / 2) - (yr0 + p / 2)))
     rails.append(bar((x1, ry_r, T["z_rail"]), "x", (xl - p / 2) - x1))
@@ -606,6 +613,8 @@ def stand(out, M, zb):
     out.shape(G.comp(legs), "Cabinet table (#408): two 30 mm T-slot front legs", "#c3c9cf", "C6b", "bench")
     out.shape(xbar, "Cabinet table (#408): cross-bar under the cabinet's front edge", "#c3c9cf", "C6b", "bench")
     out.shape(G.comp(rails), "Cabinet table (#408): side rails and the right rail's stub", "#c3c9cf", "C6b", "bench")
+    out.shape(spacer, "Cabinet table (#408): 1/4 in. spacer between the left upright and the left rail, under the "
+              "cabinet's foot (#421)", "#8e979f", "C6b", "bench")
     out.shape(G.comp(cbolts), "Cabinet table (#408): the cabinet's 2 x M6 into the cross-bar", "#3b3f44", "C6b", "bench")
     feet, bolts, under, brk, scr, nut = lists
     out.shape(G.comp(feet), "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the "

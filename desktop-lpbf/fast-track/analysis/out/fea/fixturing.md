@@ -115,6 +115,42 @@ way:
   there, a floor-anchored post takes the Unistrut instead.
 - The Zaber 48 V cord is drawn lying flat over a chock, the right foot plate and its bolt heads. It is not rerouted.
 
+## 2a. The cabinet stand: #409's plates, #408's table, and the merged stand
+
+#408 (PR 420) and this PR both redesigned the control cabinet's stand, from the same two 30 mm uprights that let the
+cabinet tip forward (its center of mass 76 mm in front of the uprights, past their 6 mm plates). The merge on
+2026-12-12 keeps one stand that does both jobs ([`cad/ft_electrical.py`](../../../cad/ft_electrical.py) `stand()`,
+`STAND_PLATE`, `LEG_PLATE`, `TABLE`):
+
+| | #409 before the merge | #408 (PR 420) | Merged |
+|---|---|---|---|
+| Bench | 606987BL, 72 × 36 in. | the old bench (x ≤ 630, y ≤ 430) | 606987BL |
+| Uprights | two 30-3030 under the cabinet's feet, ties behind it | the same, moved 5.46 mm back for Saginaw's offset feet (#407) | as #408 (#407's position) |
+| Under the uprights | B9: 1/2 in. 6061 plate 129 × 90, 3 × M8 × 80 through the top, a gusseted 30-4336 behind, a 30-4302 on each side, an M8 flat head up into the end bore | 60 × 60 × 6 plates, 2 × M6 | B9, as #409 |
+| In front | nothing: the cabinet hangs off the uprights and the plates' bolts hold it | a table: two legs (x 600–630, y −243 and 415), a cross-bar under the cabinet's front edge, the cabinet's bottom bolted to it (2 × M6), side rails at z 80–110 | #408's table, unchanged in plan |
+| Under the legs | | 60 × 60 × 6 plates, 2 × M6 | B9's plate turned end for end, heel toward +x (the old bench ended at x 630), 3 × M8 × 80 through the top. The left one is notched 39.5 × 14 mm, with no bracket on its inner face, to clear the PicoScope by 1.7 mm |
+| Left rail | | from the upright's front face | on a 1/4 in. spacer under the cabinet's foot: at #407's position the foot hung 1.75 mm into the rail (`ft_checks`, 142.5 mm³) |
+| Cables | | the mains cord along +y at the gland's x | the mains cord along +y at the gland's x, past the bench's back edge (y 579), then down; the interlock-station cable at x 735, not along the old bench's edge (x 635.5) |
+| B9 parts | 2 plates, 6 × M8 × 80, 4 × 30-4302, 2 × 30-4336, $100–170 | | 4 plates, 12 × M8 × 80, 7 × 30-4302, 4 × 30-4336, $200–340 |
+
+**Stability** (§5, hand calculations; the plates' hull and bolt groups read from the CAD):
+
+| Check | As drawn before both | #409 before the merge | Merged |
+|---|---|---|---|
+| standing on its own, before bolting | 0.66, tips forward | 0.64 (bolt the plates before hanging the cabinet) | **1.29** with the door open (the legs' plates carry it) |
+| 86 N push at its top, not bolted | | | 0.77: the bolts are needed |
+| 86 N push, bolted: the far bolt | | 365 N (20.3) | **10 N** (748) |
+| earthquake at grade: the far bolt | | 495 N (14.9) | **48 N** (153) |
+| earthquake at grade: a post's foot joint | | 96 N·m against 345 (3.60) | **33 N·m** against 308 (9.45) |
+| earthquake, upper bound: the far bolt | | 1,003 N (7.38) | **144 N** (51.4) |
+| earthquake, upper bound: a post's foot joint | | 194 N·m against 345 (1.78) | **82 N·m** against 308 (3.76) |
+
+The left leg's joint, with one side bracket, sets the merged stand's joint capacity: 308 N·m against 345. Each post's
+share is the overturning moment over four cantilevers. That is an upper bound, because the table's frame carries
+most of the moment as axial load.
+
+<!-- stand-fe -->
+
 ## 3. Stiffness: the gantry on its bench (CalculiX)
 
 **Model** (`ft_fixture.py`, C3D10 tets, modal). The parts:
@@ -125,7 +161,7 @@ way:
 - **The base frame** under the box and the back posts. Round 3 left it out and fixed the back posts at the support
   rail.
 - **Fasteners:** B2's foot plates, B3's hold-downs and the box (15 kg) on its four M6.
-- **The bench**, with the laser (50 kg), the cabinet on its stand (43.6 kg), the PC (10 kg), the gas panel (6 kg) and
+- **The bench**, with the laser (50 kg), the cabinet on its stand and #408's table (47.6 kg, on the four B9 plates), the PC (10 kg), the gas panel (6 kg) and
   the O2 analyzer (6 kg) as rigid masses on their footprints.
 - **The floor:** glides, anchors, or anchors plus two ties from the top's back edge to the wall.
 - **The head and lens:** one rigid body with their inertia, 7.14 kg as in round 3. MK-09's real 10.37 kg is run
@@ -437,6 +473,8 @@ stand. More brackets, welding the aluminum or a plate in the bench top don't do 
 - The mast's FE: 11 configurations and a mesh check.
 - Stability by IEC 61010-1 7.4, ASCE 7-22 chapter 13 with USGS's values, and BYU's and the fire code's cylinder rules.
   Everything that failed as drawn is fixed and passes.
+- The merge with #408 (2026-12-12): one cabinet stand, #408's table on B9 plates (§2a); its clash checks, stability,
+  the cabinet's FE and the gantry's bench runs re-run on it.
 
 **Not done:**
 
@@ -450,6 +488,6 @@ stand. More brackets, welding the aluminum or a plate in the bench top don't do 
   - damping and forced response, which need the forcing's amplitudes;
   - the welded steel stand, which is only bounded here by a rigid base.
 - **The mast's first mode is in the fans' band.** Damping the reel or moving it to the wall is not done.
-- **Rerun outputs:** `fast_track.py`'s tables and the shop-hour estimate for B2's, B5's and B9's plates are not
-  regenerated, and `ft_checks.py`'s full run (every part against every part, the sweeps) isn't rerun.
+- **Rerun outputs:** `fast_track.py`'s tables and the shop-hour estimate for B2's, B5's and B9's plates (four of B9's
+  now) are not regenerated.
 - **Check the 30-4336's gusseted joint (B9):** its 345 N·m slip capacity is an estimate. Check it against 80/20's data.

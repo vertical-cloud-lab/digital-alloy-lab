@@ -703,8 +703,8 @@ grades each part A to D with its source; none is D). [`ft_electrical.py`](ft_ele
 through one call at the end of `ft_model.build()`. It takes out the envelopes (the PC box, the head's supply box, the
 safety box, the lamp, the fan, the head cables) and adds what the model didn't draw:
 
-- **The control cabinet**, a Saginaw SCE-24H2408LP (24 x 24 x 8 in.), on its own T-slot stand at the bench's right
-  end with its door to +x. Its four DIN rails carry:
+- **The control cabinet**, a Saginaw SCE-24H2408LP (24 x 24 x 8 in.), on its own T-slot stand toward the bench's
+  right end with its door to +x. The stand is #408's table on #409's B9 plates (merged 2026-12-12). Its four DIN rails carry:
   - the breakers and terminals;
   - the Pi I/O node (a Pi 5 with the MCC 134 and MCC 128, on a DIN plate) and its eight Weidmüller MOS output modules;
   - the G9SE safety relay, the K1 and K2 contactors, the relays, and the SSRs on their heat sinks;
