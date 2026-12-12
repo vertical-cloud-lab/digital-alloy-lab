@@ -1,0 +1,365 @@
+{
+ "join": {
+  "case": "Xometry's made parts and T3 pieces as one card order on day 0 (about $5,400 of goods)",
+  "evaluated": 25920,
+  "front": 46,
+  "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "picks": {
+   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-t3-xometry-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  },
+  "joined": {
+   "L1-box-t3-xometry-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.967,
+    "weeks": [
+     4.46,
+     6.55,
+     14.82
+    ],
+    "price_ex_facility_expected": 91569
+   },
+   "L1-box-t3-xometry-gasr110-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.979,
+    "weeks": [
+     4.46,
+     6.55,
+     14.82
+    ],
+    "price_ex_facility_expected": 93004
+   },
+   "L1-box-t3-xometry-gasbo-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.912,
+    "weeks": [
+     4.46,
+     6.55,
+     14.82
+    ],
+    "price_ex_facility_expected": 89905
+   },
+   "L1-box-t3-xometry-gasbo-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.952,
+    "weeks": [
+     4.46,
+     6.55,
+     14.82
+    ],
+    "price_ex_facility_expected": 90365
+   },
+   "L1c-box-t3-xometry-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.967,
+    "weeks": [
+     4.46,
+     6.42,
+     14.82
+    ],
+    "price_ex_facility_expected": 103242
+   },
+   "L1c-box-t3-xometry-gasr110-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.979,
+    "weeks": [
+     4.46,
+     6.42,
+     14.82
+    ],
+    "price_ex_facility_expected": 104677
+   },
+   "L1c-box-t3-xometry-gasbo-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.912,
+    "weeks": [
+     4.46,
+     6.42,
+     14.82
+    ],
+    "price_ex_facility_expected": 101578
+   },
+   "L1c-box-t3-xometry-gasbo-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.952,
+    "weeks": [
+     4.46,
+     6.42,
+     14.82
+    ],
+    "price_ex_facility_expected": 102038
+   }
+  },
+  "left": [
+   "L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2",
+   "L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "L1c-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "L1c-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2"
+  ],
+  "t3_first_best": {
+   "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     4.46,
+     6.42,
+     14.82
+    ],
+    "price_ex_facility_expected": 101364
+   },
+   "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     4.46,
+     6.42,
+     14.82
+    ],
+    "price_ex_facility_expected": 104613
+   },
+   "L1c-box-t3-xometry-thor-t3_hopper-g3-outside_rush-eksma-d100-circC-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     4.46,
+     6.42,
+     14.82
+    ],
+    "price_ex_facility_expected": 101912
+   },
+   "L1c-box-t3-xometry-thor-t3_hopper-g3-outside_rush-ophir-d100-circC-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     4.46,
+     6.42,
+     14.82
+    ],
+    "price_ex_facility_expected": 105161
+   }
+  },
+  "pick_detail": {
+   "knee, requirements applied": {
+    "function": 0.967,
+    "weeks": [
+     4.66,
+     6.7,
+     15.08
+    ],
+    "price_ex_facility_expected": 89433
+   },
+   "fastest real part": {
+    "function": 0.751,
+    "weeks": [
+     4.2,
+     6.24,
+     14.43
+    ],
+    "price_ex_facility_expected": 80449
+   },
+   "fastest E8 bars": {
+    "function": 0.967,
+    "weeks": [
+     4.46,
+     6.55,
+     14.82
+    ],
+    "price_ex_facility_expected": 91569
+   },
+   "cheapest, requirements applied": {
+    "function": 0.751,
+    "weeks": [
+     4.9,
+     7.38,
+     15.41
+    ],
+    "price_ex_facility_expected": 78541
+   }
+  }
+ },
+ "swap": {
+  "case": "the T3 pieces first on day 0, Xometry's made parts a week later",
+  "evaluated": 25920,
+  "front": 42,
+  "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "picks": {
+   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  },
+  "joined": {},
+  "left": [],
+  "t3_first_best": {
+   "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     5.46,
+     7.42,
+     14.95
+    ],
+    "price_ex_facility_expected": 101364
+   },
+   "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circA-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     5.46,
+     7.42,
+     14.95
+    ],
+    "price_ex_facility_expected": 101364
+   },
+   "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circD-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     5.46,
+     7.42,
+     14.95
+    ],
+    "price_ex_facility_expected": 101364
+   },
+   "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     5.46,
+     7.42,
+     14.95
+    ],
+    "price_ex_facility_expected": 104613
+   }
+  },
+  "pick_detail": {
+   "knee, requirements applied": {
+    "function": 0.967,
+    "weeks": [
+     4.66,
+     6.7,
+     15.08
+    ],
+    "price_ex_facility_expected": 89433
+   },
+   "fastest real part": {
+    "function": 0.751,
+    "weeks": [
+     4.2,
+     6.24,
+     14.43
+    ],
+    "price_ex_facility_expected": 80449
+   },
+   "fastest E8 bars": {
+    "function": 0.967,
+    "weeks": [
+     4.66,
+     6.7,
+     15.08
+    ],
+    "price_ex_facility_expected": 89433
+   },
+   "cheapest, requirements applied": {
+    "function": 0.751,
+    "weeks": [
+     4.9,
+     7.38,
+     15.41
+    ],
+    "price_ex_facility_expected": 78541
+   }
+  }
+ },
+ "cardmix": {
+  "case": "the fastest mix kept on a card (MK-24 at Xometry's 21-day tier, $432 less): a week later, not a PO",
+  "evaluated": 8640,
+  "front": 42,
+  "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "picks": {
+   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  },
+  "joined": {},
+  "left": [],
+  "t3_first_best": {
+   "L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     4.8,
+     6.84,
+     14.82
+    ],
+    "price_ex_facility_expected": 102408
+   },
+   "L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circA-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     4.8,
+     6.84,
+     14.82
+    ],
+    "price_ex_facility_expected": 102408
+   },
+   "L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circD-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     4.8,
+     6.84,
+     14.82
+    ],
+    "price_ex_facility_expected": 102408
+   },
+   "L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2": {
+    "function": 0.669,
+    "weeks": [
+     4.8,
+     6.84,
+     14.82
+    ],
+    "price_ex_facility_expected": 105657
+   }
+  },
+  "pick_detail": {
+   "knee, requirements applied": {
+    "function": 0.967,
+    "weeks": [
+     4.66,
+     6.7,
+     15.08
+    ],
+    "price_ex_facility_expected": 89433
+   },
+   "fastest real part": {
+    "function": 0.751,
+    "weeks": [
+     4.2,
+     6.24,
+     14.43
+    ],
+    "price_ex_facility_expected": 80449
+   },
+   "fastest E8 bars": {
+    "function": 0.967,
+    "weeks": [
+     4.66,
+     6.7,
+     15.08
+    ],
+    "price_ex_facility_expected": 89433
+   },
+   "cheapest, requirements applied": {
+    "function": 0.751,
+    "weeks": [
+     4.9,
+     7.38,
+     15.41
+    ],
+    "price_ex_facility_expected": 78541
+   }
+  }
+ },
+ "candidates": {
+  "join": 25920,
+  "swap": 25920,
+  "cardmix": 8640
+ },
+ "d40_then_t3_sample": {
+  "join": {
+   "n": 300,
+   "max_weeks_change": 0.0
+  },
+  "cardmix": {
+   "n": 99,
+   "max_weeks_change": 0.0
+  }
+ }
+}

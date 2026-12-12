@@ -91,10 +91,8 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
   or on a PO if they alone are over ([`card_rule`](front/evaluate.py)). On the fastest mix, Xometry's share is
   $3,239, $38 over, so it goes on a PO. Its 8 T3-first points go from 6.4–6.6 weeks to 8.2–8.4 and leave the front,
   and four L1c Ø40-then-T3 points join it. The fastest T3-first designs in the run are now 7.3 weeks (L1c, every
-  T3 piece at Xometry, from $101,500 all-in, function up to 0.98) and 7.5 (L1). Ordering the T3 pieces first and
-  Xometry's made parts a week later is slower (7.4–7.6 weeks), since FT-0 waits on the made parts; with BYU's shop
-  making them, the T3 pieces go alone on day 0 (below). The pick's expected weeks don't move, because its T3 pieces aren't needed until
-  after the Ø40 coupons, but its low end goes from 4.5 to 4.7 weeks. "A week later" is the week `mock_orders.py`
+  T3 piece at Xometry, from $101,500 all-in, function up to 0.98) and 7.5 (L1). The pick's expected weeks don't
+  move, because its T3 pieces aren't needed until after the Ø40 coupons, but its low end goes from 4.5 to 4.7 weeks. "A week later" is the week `mock_orders.py`
   puts between a vendor's stage orders; its `STAGGER` table puts FT-1T3's own order on day 10, two weeks after the
   made parts. Read that way, the pick's low end is 5.7 weeks and its expected weeks are still 6.7
   ([`front/sensitivities.md`](front/sensitivities.md)).
@@ -102,10 +100,19 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
     heaters were gated on the pieces, and the cube's pieces on top of the cube frame's. Both now run alongside. That
     takes 0.4 weeks off the Ø40-then-T3 points' low ends and 0.6 weeks off the T3-first designs, and moves no
     front point's expected weeks.
-  - The fastest mix could be kept on a card at the same arrival: MK-06c's 21 days set its arrival, and MK-24 at
-    Xometry's 21-day tier is $432 less than expedited. It would still go a week behind the made-part order, so its
-    T3-first points would come to 6.8–7.0 weeks. Two of them (the 110 L/min recipe on the welded frame) would rejoin
-    the front; the knee and the picks stay. That mix isn't a level of the run.
+  - **What the rule costs** ([`front/whatif_card.md`](front/whatif_card.md): three what-ifs over all 25,920 T3-first
+    designs, none of them a level of the run):
+    - If purchasing let Xometry's two orders go as one card order on day 0 (about $5,400 of goods), the T3-first
+      designs would come to 6.4 weeks (L1c) and 6.6 (L1). Eight would join the front and the four L1c Ø40-then-T3
+      points would leave. The knee, and the knee with the requirements applied, stay. The fastest E8 bars with the
+      requirements applied would be a T3-first L1 on the 110 L/min recipe (6.6 weeks, $91,500 all-in, function
+      0.97), 0.1 weeks before the pick for about $2,000 more. BYU's shop route frees the order the same way (below).
+    - Ordering the T3 pieces first and Xometry's made parts a week later is slower (7.4 weeks at best), since FT-0
+      waits on the made parts. No point joins.
+    - The fastest mix could be kept on a card at the same arrival: MK-06c's 21 days set its arrival, and MK-24 at
+      Xometry's 21-day tier is $432 less than expedited. It would still go a week behind the made-part order, so its
+      T3-first points would come to 6.8–7.0 weeks. None would rejoin the front: each scores the same as its
+      Ø40-then-T3 twin, which is sooner and costs less.
 - **The cabinet's right-sized supplies are machine parts.** They (EL-PSU-RIGHT, $420 with tax) had been counted with
   CB 154's facility work. Moving them into the all-in adds about $500 to every assembled design, so it changes no
   ranking among them.
@@ -555,6 +562,7 @@ python knee.py                    # knee.md, knee_neighbors.csv
 python requirements_check.py      # requirements.md/.csv, requirements_summary.json (the picks)
 python sensitivities.py           # sensitivities.md/.json (one process a scenario)
 python bench_frames.py            # bench_frames.md/.json (fixturing's bench under every frame, from pareto.csv.gz)
+python whatif_card.py             # whatif_card.md/.json (Xometry's two orders: three what-ifs over every T3-first design, 83 s)
 python video_configs.py           # video_configs.md/.csv (A–F)
 python synthesis_plot.py          # synthesis_front.png
 python synthesis_readme.py        # this README's generated blocks
