@@ -1448,7 +1448,7 @@
      "head flange (MK-09a style)",
      "head flange gusset y-133",
      "head flange gusset y-94",
-     "head flange gusset y54",
+     "head flange gusset y60",
      "head flange gusset y133",
      "head flange gusset in y-89",
      "head flange gusset in y86"
@@ -1474,9 +1474,9 @@
       "clearance_mm": 110.9
      },
      {
-      "part": "head flange gusset y54",
+      "part": "head flange gusset y60",
       "hit_mm3": 0.0,
-      "clearance_mm": 74.9
+      "clearance_mm": 77.3
      },
      {
       "part": "head flange gusset y133",
@@ -1496,7 +1496,7 @@
     ]
    }
   },
-  "seconds": 130,
-  "utc": "2026-12-12 11:41"
+  "seconds": 177,
+  "utc": "2026-12-12 11:51"
  }
 }

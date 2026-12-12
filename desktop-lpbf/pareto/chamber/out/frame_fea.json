@@ -114561,46 +114561,46 @@
  },
  "portal_ft1_front5_al10_L3j_f80_mk09w2r_soft_head_h12": {
   "freqs_hz": [
-   0.0,
-   101.11,
-   133.76,
-   192.62,
-   196.39,
-   214.5
+   79.78,
+   87.85,
+   125.71,
+   191.94,
+   211.66,
+   235.38
   ],
   "modes": [
    {
-    "f_hz": 0.0,
+    "f_hz": 79.78217,
     "head_translation_dir": [
-     0.16,
-     -0.12,
-     0.98
+     -0.97,
+     -0.07,
+     0.24
     ],
     "head_rotation_dir": [
-     0.64,
-     0.77,
-     0.02
+     0.04,
+     -0.95,
+     -0.32
     ],
     "max_at": [
-     -189.0,
-     60.0,
-     348.0
+     -57.0,
+     -139.0,
+     468.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.5139966602553238,
-    "max_in": "head flange gusset y54"
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8689174703014897,
+    "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 101.1083,
+    "f_hz": 87.85273,
     "head_translation_dir": [
-     -0.08,
-     -1.0,
-     -0.05
+     0.04,
+     -0.99,
+     -0.1
     ],
     "head_rotation_dir": [
-     0.85,
-     0.03,
-     -0.53
+     0.94,
+     0.19,
+     -0.29
     ],
     "max_at": [
      -57.0,
@@ -114608,97 +114608,97 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9830760385323938,
+    "head_share": 0.951470594017218,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 133.7633,
+    "f_hz": 125.7093,
     "head_translation_dir": [
-     0.99,
-     0.07,
-     -0.1
+     0.1,
+     0.04,
+     -0.99
     ],
     "head_rotation_dir": [
-     0.01,
-     0.26,
-     0.96
+     -0.0,
+     1.0,
+     -0.03
     ],
     "max_at": [
-     -69.0,
-     -139.0,
-     468.0
-    ],
-    "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.7425341439195648,
-    "max_in": "head flange (MK-09a style)"
-   },
-   {
-    "f_hz": 192.6182,
-    "head_translation_dir": [
-     0.63,
-     0.13,
-     -0.77
-    ],
-    "head_rotation_dir": [
-     0.11,
-     0.94,
-     0.33
-    ],
-    "max_at": [
-     -189.0,
-     60.0,
+     43.0,
+     -95.0,
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.5987078939054737,
-    "max_in": "head flange gusset y54"
+    "head_share": 0.9741381731721516,
+    "max_in": "head flange gusset in y-89"
    },
    {
-    "f_hz": 196.3934,
+    "f_hz": 191.9384,
     "head_translation_dir": [
-     -0.23,
-     0.48,
-     0.84
+     0.52,
+     0.82,
+     0.22
     ],
     "head_rotation_dir": [
-     -0.44,
-     -0.81,
-     0.38
+     -0.38,
+     0.02,
+     0.93
     ],
     "max_at": [
      -248.0,
      100.0,
-     94.0
+     88.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.4796108044001457,
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.295571694790991,
     "max_in": "side wall -x"
    },
    {
-    "f_hz": 214.5011,
+    "f_hz": 211.6587,
     "head_translation_dir": [
-     -0.28,
-     -0.67,
-     0.69
+     -0.23,
+     0.97,
+     -0.08
     ],
     "head_rotation_dir": [
-     0.23,
-     -0.95,
-     0.23
+     -0.97,
+     0.03,
+     -0.24
     ],
     "max_at": [
      205.0,
      100.0,
-     59.0
+     65.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.148980797410763,
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.12582532400515098,
     "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 235.3825,
+    "head_translation_dir": [
+     -0.86,
+     0.09,
+     -0.5
+    ],
+    "head_rotation_dir": [
+     0.46,
+     -0.82,
+     0.34
+    ],
+    "max_at": [
+     -258.0,
+     100.0,
+     54.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.15192659857159743,
+    "max_in": "side wall -x"
    }
   ],
-  "ccx_s": 61,
-  "nodes": 253342,
-  "elements": 127585,
+  "ccx_s": 76,
+  "nodes": 253592,
+  "elements": 127774,
   "geometry": "portal_ft1_front5_al10_L3j_f80_mk09w2r",
   "joints_case": "soft",
   "kr_N_mm_per_rad": 1000000.0,
@@ -114928,7 +114928,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -115088,7 +115088,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -115105,24 +115105,24 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:30",
+  "utc": "2026-12-12 11:50",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3_f80_mk09w2r_soft_head_h12": {
   "freqs_hz": [
    43.81,
-   44.45,
-   85.68,
-   101.03,
-   139.15,
-   144.96
+   44.44,
+   85.65,
+   101.01,
+   139.11,
+   144.92
   ],
   "modes": [
    {
-    "f_hz": 43.80982,
+    "f_hz": 43.80633,
     "head_translation_dir": [
      -1.0,
-     -0.04,
+     -0.03,
      0.07
     ],
     "head_rotation_dir": [
@@ -115136,20 +115136,20 @@
      468.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.9066558706853892,
+    "head_share": 0.9064927014725342,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 44.44733,
+    "f_hz": 44.4367,
     "head_translation_dir": [
-     -0.02,
+     -0.01,
      1.0,
      0.05
     ],
     "head_rotation_dir": [
      -0.97,
-     -0.13,
-     0.22
+     -0.12,
+     0.23
     ],
     "max_at": [
      -57.0,
@@ -115157,13 +115157,13 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9745609226216956,
+    "head_share": 0.9746928506634677,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 85.68157,
+    "f_hz": 85.65397,
     "head_translation_dir": [
-     -0.81,
+     -0.82,
      -0.56,
      0.15
     ],
@@ -115178,11 +115178,11 @@
      185.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.2081479861722585,
+    "head_share": 0.20852973609236877,
     "max_in": "edge angle -x/back z235"
    },
    {
-    "f_hz": 101.0338,
+    "f_hz": 101.0055,
     "head_translation_dir": [
      0.13,
      -0.03,
@@ -115199,20 +115199,20 @@
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.9353163797306365,
+    "head_share": 0.9361078182603382,
     "max_in": "head flange gusset in y-89"
    },
    {
-    "f_hz": 139.1546,
+    "f_hz": 139.1114,
     "head_translation_dir": [
-     0.12,
+     0.13,
      0.99,
-     -0.05
+     -0.04
     ],
     "head_rotation_dir": [
-     -0.92,
-     0.4,
-     0.04
+     -0.91,
+     0.42,
+     0.03
     ],
     "max_at": [
      -197.0,
@@ -115220,18 +115220,18 @@
      -19.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.18735211379857675,
+    "head_share": 0.18683574973286823,
     "max_in": "edge angle -x/back z31"
    },
    {
-    "f_hz": 144.9626,
+    "f_hz": 144.9186,
     "head_translation_dir": [
      -0.97,
-     0.07,
+     0.08,
      -0.22
     ],
     "head_rotation_dir": [
-     0.22,
+     0.21,
      -0.97,
      0.14
     ],
@@ -115241,13 +115241,13 @@
      285.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.23415342099554864,
+    "head_share": 0.23469149379158094,
     "max_in": "head angle front x-142"
    }
   ],
-  "ccx_s": 65,
-  "nodes": 253475,
-  "elements": 127686,
+  "ccx_s": 77,
+  "nodes": 253296,
+  "elements": 127540,
   "geometry": "portal_ft1_front5_al10_L3_f80_mk09w2r",
   "joints_case": "soft",
   "kr_N_mm_per_rad": 1000000.0,
@@ -115477,7 +115477,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -115637,7 +115637,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -115654,51 +115654,51 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; both legs of every angle are joints; the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:30",
+  "utc": "2026-12-12 11:50",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3j_f80_mk09w2r_middle_head_h12": {
   "freqs_hz": [
-   76.86,
-   124.88,
-   147.87,
-   235.22,
-   248.49,
-   257.83
+   98.59,
+   115.08,
+   156.4,
+   235.94,
+   247.11,
+   283.16
   ],
   "modes": [
    {
-    "f_hz": 76.86198,
+    "f_hz": 98.58786,
     "head_translation_dir": [
-     0.03,
-     -0.1,
-     0.99
+     -0.97,
+     -0.08,
+     0.21
     ],
     "head_rotation_dir": [
-     1.0,
-     -0.01,
-     -0.0
+     0.04,
+     -0.88,
+     -0.48
     ],
     "max_at": [
      -57.0,
-     139.0,
+     -139.0,
      468.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.7673642812783192,
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8580412249200969,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 124.8754,
+    "f_hz": 115.0785,
     "head_translation_dir": [
-     0.11,
-     0.99,
-     0.05
+     0.05,
+     -0.99,
+     -0.1
     ],
     "head_rotation_dir": [
-     -0.89,
-     0.01,
-     0.46
+     0.96,
+     0.15,
+     -0.25
     ],
     "max_at": [
      -57.0,
@@ -115706,41 +115706,41 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9667715437222932,
+    "head_share": 0.9413985825004851,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 147.8731,
+    "f_hz": 156.4011,
     "head_translation_dir": [
-     0.99,
-     -0.02,
-     -0.12
+     0.11,
+     0.04,
+     -0.99
     ],
     "head_rotation_dir": [
-     0.1,
-     0.4,
-     0.91
+     -0.07,
+     1.0,
+     -0.05
     ],
     "max_at": [
-     -69.0,
-     -139.0,
-     468.0
+     43.0,
+     92.0,
+     348.0
     ],
-    "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.7675737999503186,
-    "max_in": "head flange (MK-09a style)"
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9960281436728441,
+    "max_in": "head flange gusset in y86"
    },
    {
-    "f_hz": 235.2236,
+    "f_hz": 235.9438,
     "head_translation_dir": [
-     -0.16,
-     0.79,
-     0.59
+     0.23,
+     0.97,
+     0.06
     ],
     "head_rotation_dir": [
-     -0.55,
-     -0.72,
-     0.42
+     -0.64,
+     -0.11,
+     0.76
     ],
     "max_at": [
      -248.0,
@@ -115748,20 +115748,20 @@
      71.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.16363773584490074,
+    "head_share": 0.13139576358894559,
     "max_in": "side wall -x"
    },
    {
-    "f_hz": 248.4869,
+    "f_hz": 247.1128,
     "head_translation_dir": [
-     -0.94,
-     -0.34,
-     -0.04
+     0.89,
+     0.38,
+     0.27
     ],
     "head_rotation_dir": [
-     0.12,
-     -0.25,
-     -0.96
+     -0.1,
+     -0.1,
+     0.99
     ],
     "max_at": [
      205.0,
@@ -115769,34 +115769,34 @@
      65.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.08566410135966142,
+    "head_share": 0.06984126718116872,
     "max_in": "side wall +x"
    },
    {
-    "f_hz": 257.8264,
+    "f_hz": 283.1619,
     "head_translation_dir": [
-     -0.68,
-     0.02,
-     0.73
+     0.72,
+     -0.59,
+     0.36
     ],
     "head_rotation_dir": [
-     -0.18,
-     -0.98,
-     0.03
+     -0.05,
+     0.42,
+     -0.91
     ],
     "max_at": [
-     -189.0,
-     60.0,
-     348.0
+     -258.0,
+     100.0,
+     54.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.3556625773529578,
-    "max_in": "head flange gusset y54"
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.08011978755788164,
+    "max_in": "side wall -x"
    }
   ],
-  "ccx_s": 60,
-  "nodes": 253342,
-  "elements": 127585,
+  "ccx_s": 77,
+  "nodes": 253592,
+  "elements": 127774,
   "geometry": "portal_ft1_front5_al10_L3j_f80_mk09w2r",
   "joints_case": "middle",
   "kr_N_mm_per_rad": 3000000.0,
@@ -116026,7 +116026,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -116186,7 +116186,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -116203,21 +116203,21 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:31",
+  "utc": "2026-12-12 11:51",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3_f80_mk09w2r_middle_head_h12": {
   "freqs_hz": [
-   63.22,
-   66.73,
-   130.08,
-   134.73,
-   183.82,
-   206.55
+   63.21,
+   66.72,
+   130.03,
+   134.7,
+   183.72,
+   206.48
   ],
   "modes": [
    {
-    "f_hz": 63.21629,
+    "f_hz": 63.21421,
     "head_translation_dir": [
      -0.99,
      -0.07,
@@ -116234,19 +116234,19 @@
      468.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.8901605441620924,
+    "head_share": 0.8900749595296923,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 66.73204,
+    "f_hz": 66.72106,
     "head_translation_dir": [
-     -0.05,
+     -0.04,
      1.0,
      0.06
     ],
     "head_rotation_dir": [
      -0.97,
-     -0.15,
+     -0.14,
      0.18
     ],
     "max_at": [
@@ -116255,19 +116255,19 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9656319496085134,
+    "head_share": 0.9656800821118372,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 130.0819,
+    "f_hz": 130.0317,
     "head_translation_dir": [
-     0.51,
+     0.5,
      0.34,
-     -0.79
+     -0.8
     ],
     "head_rotation_dir": [
      -0.08,
-     0.48,
+     0.49,
      0.87
     ],
     "max_at": [
@@ -116276,11 +116276,11 @@
      185.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.3709656636828558,
+    "head_share": 0.37402580474432284,
     "max_in": "edge angle -x/back z235"
    },
    {
-    "f_hz": 134.7342,
+    "f_hz": 134.6984,
     "head_translation_dir": [
      0.08,
      -0.04,
@@ -116297,41 +116297,41 @@
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.9564592623914576,
+    "head_share": 0.9566976785237318,
     "max_in": "head flange gusset in y-89"
    },
    {
-    "f_hz": 183.8173,
+    "f_hz": 183.7226,
     "head_translation_dir": [
-     -0.01,
-     -1.0,
-     0.04
+     0.02,
+     1.0,
+     -0.03
     ],
     "head_rotation_dir": [
-     0.97,
-     -0.23,
-     -0.02
+     -0.97,
+     0.24,
+     0.02
     ],
     "max_at": [
-     -17.0,
+     -22.0,
      298.0,
-     34.0
+     31.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.13715518357414566,
+    "head_share": 0.13681232780535246,
     "max_in": "back wall"
    },
    {
-    "f_hz": 206.547,
+    "f_hz": 206.4752,
     "head_translation_dir": [
-     0.95,
-     0.02,
-     0.32
+     -0.95,
+     -0.02,
+     -0.32
     ],
     "head_rotation_dir": [
-     -0.32,
-     0.93,
-     -0.18
+     0.32,
+     -0.93,
+     0.18
     ],
     "max_at": [
      215.0,
@@ -116339,13 +116339,13 @@
      48.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.1731737669064213,
+    "head_share": 0.1729079325821162,
     "max_in": "side wall +x"
    }
   ],
-  "ccx_s": 65,
-  "nodes": 253475,
-  "elements": 127686,
+  "ccx_s": 77,
+  "nodes": 253296,
+  "elements": 127540,
   "geometry": "portal_ft1_front5_al10_L3_f80_mk09w2r",
   "joints_case": "middle",
   "kr_N_mm_per_rad": 3000000.0,
@@ -116575,7 +116575,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -116735,7 +116735,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -116752,51 +116752,30 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; both legs of every angle are joints; the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:31",
+  "utc": "2026-12-12 11:51",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3j_f80_mk09w2r_stiff_head_h12": {
   "freqs_hz": [
-   161.85,
-   167.86,
-   169.31,
-   272.68,
-   310.65,
-   345.62
+   123.49,
+   156.36,
+   196.61,
+   272.79,
+   310.81,
+   354.89
   ],
   "modes": [
    {
-    "f_hz": 161.8518,
+    "f_hz": 123.4923,
     "head_translation_dir": [
-     -0.56,
-     -0.81,
-     0.18
+     -0.98,
+     -0.1,
+     0.17
     ],
     "head_rotation_dir": [
-     0.66,
-     -0.37,
-     -0.65
-    ],
-    "max_at": [
-     -57.0,
-     -139.0,
-     468.0
-    ],
-    "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9429461928886258,
-    "max_in": "head flange (MK-09a style)"
-   },
-   {
-    "f_hz": 167.8635,
-    "head_translation_dir": [
-     -0.66,
-     0.49,
-     0.57
-    ],
-    "head_rotation_dir": [
-     -0.03,
-     -0.86,
-     -0.5
+     0.03,
+     -0.71,
+     -0.71
     ],
     "max_at": [
      -57.0,
@@ -116804,20 +116783,41 @@
      468.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.8933764042537279,
+    "head_share": 0.8462972433623799,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 169.31,
+    "f_hz": 156.3561,
     "head_translation_dir": [
-     -0.21,
-     0.17,
-     -0.96
+     -0.04,
+     1.0,
+     0.07
     ],
     "head_rotation_dir": [
-     -0.63,
-     0.76,
-     -0.18
+     -0.98,
+     -0.05,
+     0.18
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9297668742243684,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 196.6078,
+    "head_translation_dir": [
+     0.12,
+     0.04,
+     -0.99
+    ],
+    "head_rotation_dir": [
+     -0.17,
+     0.98,
+     -0.07
     ],
     "max_at": [
      43.0,
@@ -116825,20 +116825,20 @@
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.8653508877493343,
+    "head_share": 0.9915568077316098,
     "max_in": "head flange gusset in y86"
    },
    {
-    "f_hz": 272.6804,
+    "f_hz": 272.7886,
     "head_translation_dir": [
-     -0.12,
-     0.95,
-     0.3
+     -0.01,
+     -1.0,
+     0.01
     ],
     "head_rotation_dir": [
-     -0.73,
-     -0.6,
-     0.34
+     0.88,
+     0.19,
+     -0.44
     ],
     "max_at": [
      -27.0,
@@ -116846,55 +116846,55 @@
      46.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.10130609493601428,
+    "head_share": 0.09175398984406173,
     "max_in": "back wall"
    },
    {
-    "f_hz": 310.6461,
+    "f_hz": 310.809,
     "head_translation_dir": [
-     0.41,
-     0.63,
-     0.66
+     0.72,
+     0.67,
+     0.18
     ],
     "head_rotation_dir": [
-     -0.38,
-     -0.58,
-     0.72
+     -0.35,
+     -0.29,
+     0.89
     ],
     "max_at": [
      205.0,
      100.0,
      54.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.06094475733847083,
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.05710497332932213,
     "max_in": "side wall +x"
    },
    {
-    "f_hz": 345.6212,
+    "f_hz": 354.8944,
     "head_translation_dir": [
-     0.83,
-     -0.31,
-     -0.47
+     0.59,
+     -0.78,
+     0.23
     ],
     "head_rotation_dir": [
-     0.4,
-     0.89,
-     -0.21
+     0.32,
+     0.44,
+     -0.84
     ],
     "max_at": [
-     215.0,
+     -258.0,
      100.0,
-     59.0
+     30.0
     ],
-    "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.16168301839278826,
-    "max_in": "side wall +x"
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.10911286674474859,
+    "max_in": "side wall -x"
    }
   ],
-  "ccx_s": 60,
-  "nodes": 253342,
-  "elements": 127585,
+  "ccx_s": 67,
+  "nodes": 253592,
+  "elements": 127774,
   "geometry": "portal_ft1_front5_al10_L3j_f80_mk09w2r",
   "joints_case": "stiff",
   "kr_N_mm_per_rad": 10000000.0,
@@ -117124,7 +117124,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -117284,7 +117284,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -117301,28 +117301,28 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:32",
+  "utc": "2026-12-12 11:52",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3_f80_mk09w2r_stiff_head_h12": {
   "freqs_hz": [
    91.41,
-   104.74,
-   175.49,
-   204.24,
-   231.42,
-   282.94
+   104.73,
+   175.38,
+   204.19,
+   231.3,
+   282.95
   ],
   "modes": [
    {
-    "f_hz": 91.40929,
+    "f_hz": 91.41404,
     "head_translation_dir": [
      -0.99,
      -0.09,
      0.11
     ],
     "head_rotation_dir": [
-     0.08,
+     0.09,
      -0.73,
      -0.68
     ],
@@ -117332,11 +117332,11 @@
      468.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.8682296741369382,
+    "head_share": 0.868202544373896,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 104.7436,
+    "f_hz": 104.7325,
     "head_translation_dir": [
      -0.05,
      1.0,
@@ -117344,7 +117344,7 @@
     ],
     "head_rotation_dir": [
      -0.99,
-     -0.08,
+     -0.07,
      0.15
     ],
     "max_at": [
@@ -117353,11 +117353,11 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9534212602886712,
+    "head_share": 0.9534653636985496,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 175.4916,
+    "f_hz": 175.3752,
     "head_translation_dir": [
      0.14,
      0.04,
@@ -117374,20 +117374,20 @@
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.9950995972352759,
+    "head_share": 0.9921540212772147,
     "max_in": "head flange gusset in y86"
    },
    {
-    "f_hz": 204.2397,
+    "f_hz": 204.1916,
     "head_translation_dir": [
-     -0.56,
-     -0.79,
-     -0.25
+     0.56,
+     0.79,
+     0.25
     ],
     "head_rotation_dir": [
-     0.1,
-     0.1,
-     -0.99
+     -0.1,
+     -0.1,
+     0.99
     ],
     "max_at": [
      -197.0,
@@ -117395,41 +117395,41 @@
      185.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.1716594631819396,
+    "head_share": 0.17211783546940632,
     "max_in": "edge angle -x/back z235"
    },
    {
-    "f_hz": 231.4181,
+    "f_hz": 231.3007,
     "head_translation_dir": [
-     0.07,
-     -1.0,
-     0.02
+     -0.06,
+     1.0,
+     -0.02
     ],
     "head_rotation_dir": [
-     0.95,
-     -0.04,
-     0.31
+     -0.95,
+     0.05,
+     -0.3
     ],
     "max_at": [
-     -17.0,
+     -16.0,
      298.0,
      40.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.0881019002038171,
+    "head_share": 0.08806087820330705,
     "max_in": "back wall"
    },
    {
-    "f_hz": 282.9394,
+    "f_hz": 282.9541,
     "head_translation_dir": [
-     -0.92,
-     0.19,
-     -0.35
+     0.92,
+     -0.18,
+     0.35
     ],
     "head_rotation_dir": [
-     0.13,
-     -0.73,
-     0.68
+     -0.15,
+     0.73,
+     -0.67
     ],
     "max_at": [
      -258.0,
@@ -117437,13 +117437,13 @@
      48.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.08011522132693467,
+    "head_share": 0.08039196089594626,
     "max_in": "side wall -x"
    }
   ],
-  "ccx_s": 66,
-  "nodes": 253475,
-  "elements": 127686,
+  "ccx_s": 68,
+  "nodes": 253296,
+  "elements": 127540,
   "geometry": "portal_ft1_front5_al10_L3_f80_mk09w2r",
   "joints_case": "stiff",
   "kr_N_mm_per_rad": 10000000.0,
@@ -117673,7 +117673,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -117833,7 +117833,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -117850,51 +117850,51 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; both legs of every angle are joints; the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:33",
+  "utc": "2026-12-12 11:52",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3j_f80_mk09w2r_soft_fullhead_h12": {
   "freqs_hz": [
-   0.0,
-   90.23,
-   123.89,
-   181.58,
-   191.74,
-   210.42
+   72.37,
+   80.54,
+   107.37,
+   185.21,
+   208.81,
+   224.9
   ],
   "modes": [
    {
-    "f_hz": 0.0,
+    "f_hz": 72.3745,
     "head_translation_dir": [
-     0.12,
-     -0.12,
-     0.99
+     -0.94,
+     -0.07,
+     0.32
     ],
     "head_rotation_dir": [
-     0.83,
-     0.56,
-     0.02
+     0.04,
+     -0.97,
+     -0.25
     ],
     "max_at": [
-     -69.0,
-     139.0,
+     -57.0,
+     -139.0,
      468.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.5832405815830989,
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8873329849301612,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 90.23342,
+    "f_hz": 80.54225,
     "head_translation_dir": [
-     -0.17,
-     -0.98,
-     -0.02
+     0.04,
+     -0.99,
+     -0.12
     ],
     "head_rotation_dir": [
-     0.53,
-     -0.25,
-     -0.81
+     0.91,
+     0.24,
+     -0.34
     ],
     "max_at": [
      -57.0,
@@ -117902,83 +117902,62 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 1.024198459402657,
+    "head_share": 0.9613577628564305,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 123.8915,
+    "f_hz": 107.3661,
     "head_translation_dir": [
-     0.98,
-     -0.04,
-     -0.18
+     -0.02,
+     0.06,
+     -1.0
     ],
     "head_rotation_dir": [
-     -0.14,
-     0.72,
-     0.68
+     -0.01,
+     1.0,
+     -0.05
     ],
     "max_at": [
-     -69.0,
-     -139.0,
-     468.0
-    ],
-    "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.7331024248592006,
-    "max_in": "head flange (MK-09a style)"
-   },
-   {
-    "f_hz": 181.5802,
-    "head_translation_dir": [
-     -0.63,
-     -0.46,
-     0.62
-    ],
-    "head_rotation_dir": [
-     0.36,
-     -0.89,
-     -0.29
-    ],
-    "max_at": [
-     -189.0,
-     -139.0,
-     348.0
-    ],
-    "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.27798412842054715,
-    "max_in": "head flange gusset y-133"
-   },
-   {
-    "f_hz": 191.7381,
-    "head_translation_dir": [
-     0.31,
-     -0.5,
-     -0.81
-    ],
-    "head_rotation_dir": [
-     0.18,
-     0.86,
-     -0.47
-    ],
-    "max_at": [
-     -189.0,
-     -139.0,
+     43.0,
+     -95.0,
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.41018137973143476,
-    "max_in": "head flange gusset y-133"
+    "head_share": 0.9359773210729119,
+    "max_in": "head flange gusset in y-89"
    },
    {
-    "f_hz": 210.4176,
+    "f_hz": 185.2099,
     "head_translation_dir": [
-     -0.23,
-     0.96,
-     0.14
+     0.43,
+     0.88,
+     0.22
     ],
     "head_rotation_dir": [
-     -0.87,
-     0.36,
-     -0.33
+     -0.52,
+     0.09,
+     0.85
+    ],
+    "max_at": [
+     -248.0,
+     100.0,
+     88.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.3044808396293392,
+    "max_in": "side wall -x"
+   },
+   {
+    "f_hz": 208.8121,
+    "head_translation_dir": [
+     -0.31,
+     0.95,
+     -0.1
+    ],
+    "head_rotation_dir": [
+     -0.96,
+     0.07,
+     -0.28
     ],
     "max_at": [
      205.0,
@@ -117986,13 +117965,34 @@
      65.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.1380698377834681,
+    "head_share": 0.13340164954378908,
     "max_in": "side wall +x"
+   },
+   {
+    "f_hz": 224.895,
+    "head_translation_dir": [
+     -0.7,
+     -0.27,
+     -0.66
+    ],
+    "head_rotation_dir": [
+     0.59,
+     -0.79,
+     0.17
+    ],
+    "max_at": [
+     -189.0,
+     -139.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.17819291823871358,
+    "max_in": "head flange gusset y-133"
    }
   ],
-  "ccx_s": 61,
-  "nodes": 253342,
-  "elements": 127585,
+  "ccx_s": 64,
+  "nodes": 253592,
+  "elements": 127774,
   "geometry": "portal_ft1_front5_al10_L3j_f80_mk09w2r",
   "joints_case": "soft",
   "kr_N_mm_per_rad": 1000000.0,
@@ -118222,7 +118222,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -118382,7 +118382,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -118399,21 +118399,21 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:33",
+  "utc": "2026-12-12 11:53",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3_f80_mk09w2r_soft_fullhead_h12": {
   "freqs_hz": [
    40.61,
-   41.41,
-   83.94,
-   87.09,
-   135.37,
-   140.59
+   41.4,
+   83.9,
+   87.07,
+   135.29,
+   140.58
   ],
   "modes": [
    {
-    "f_hz": 40.61444,
+    "f_hz": 40.61111,
     "head_translation_dir": [
      -0.99,
      -0.13,
@@ -118430,19 +118430,19 @@
      468.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.9060178268371691,
+    "head_share": 0.9058749127313134,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 41.40611,
+    "f_hz": 41.39659,
     "head_translation_dir": [
-     -0.11,
+     -0.1,
      0.99,
      0.06
     ],
     "head_rotation_dir": [
      -0.94,
-     -0.26,
+     -0.25,
      0.24
     ],
     "max_at": [
@@ -118451,11 +118451,11 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9801442612630702,
+    "head_share": 0.9802382602222242,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 83.93528,
+    "f_hz": 83.90181,
     "head_translation_dir": [
      0.54,
      0.34,
@@ -118472,11 +118472,11 @@
      185.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.29153929839534437,
+    "head_share": 0.2924889939006313,
     "max_in": "edge angle -x/back z235"
    },
    {
-    "f_hz": 87.08603,
+    "f_hz": 87.06699,
     "head_translation_dir": [
      0.05,
      -0.06,
@@ -118493,20 +118493,20 @@
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.8921003933380087,
+    "head_share": 0.8925520357969425,
     "max_in": "head flange gusset in y-89"
    },
    {
-    "f_hz": 135.3654,
+    "f_hz": 135.295,
     "head_translation_dir": [
-     0.24,
+     0.25,
      0.97,
-     0.02
+     0.03
     ],
     "head_rotation_dir": [
-     -0.84,
-     0.54,
-     0.01
+     -0.83,
+     0.55,
+     0.0
     ],
     "max_at": [
      -197.0,
@@ -118514,18 +118514,18 @@
      -19.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.20107921812604984,
+    "head_share": 0.2012494209810963,
     "max_in": "edge angle -x/back z31"
    },
    {
-    "f_hz": 140.5895,
+    "f_hz": 140.5812,
     "head_translation_dir": [
      -0.9,
-     0.27,
+     0.29,
      -0.33
     ],
     "head_rotation_dir": [
-     0.14,
+     0.13,
      -0.98,
      0.16
     ],
@@ -118535,13 +118535,13 @@
      285.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.21113622149287556,
+    "head_share": 0.21296346533626678,
     "max_in": "head angle front x-142"
    }
   ],
-  "ccx_s": 65,
-  "nodes": 253475,
-  "elements": 127686,
+  "ccx_s": 61,
+  "nodes": 253296,
+  "elements": 127540,
   "geometry": "portal_ft1_front5_al10_L3_f80_mk09w2r",
   "joints_case": "soft",
   "kr_N_mm_per_rad": 1000000.0,
@@ -118771,7 +118771,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -118931,7 +118931,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -118948,51 +118948,51 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; both legs of every angle are joints; the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:34",
+  "utc": "2026-12-12 11:53",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3j_f80_mk09w2r_middle_fullhead_h12": {
   "freqs_hz": [
-   39.56,
-   113.72,
-   137.62,
-   230.56,
-   242.33,
-   248.03
+   89.88,
+   105.45,
+   133.35,
+   230.62,
+   245.19,
+   278.83
   ],
   "modes": [
    {
-    "f_hz": 39.56175,
+    "f_hz": 89.87844,
     "head_translation_dir": [
-     -0.02,
-     -0.15,
-     0.99
+     -0.95,
+     -0.1,
+     0.29
     ],
     "head_rotation_dir": [
-     0.98,
-     -0.22,
-     -0.02
+     0.06,
+     -0.93,
+     -0.37
     ],
     "max_at": [
      -57.0,
-     139.0,
+     -139.0,
      468.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.7318920856365914,
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.8759457747538507,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 113.7157,
+    "f_hz": 105.4468,
     "head_translation_dir": [
-     0.21,
-     0.97,
-     0.09
+     -0.05,
+     0.99,
+     0.13
     ],
     "head_rotation_dir": [
-     -0.64,
-     0.2,
-     0.74
+     -0.93,
+     -0.23,
+     0.29
     ],
     "max_at": [
      -57.0,
@@ -119000,97 +119000,97 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9959713192930935,
+    "head_share": 0.9504176037214309,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 137.6205,
+    "f_hz": 133.3516,
     "head_translation_dir": [
-     0.98,
-     -0.15,
+     0.01,
+     0.06,
+     -1.0
+    ],
+    "head_rotation_dir": [
+     -0.08,
+     0.99,
+     -0.08
+    ],
+    "max_at": [
+     43.0,
+     92.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9721282160248473,
+    "max_in": "head flange gusset in y86"
+   },
+   {
+    "f_hz": 230.6191,
+    "head_translation_dir": [
+     -0.22,
+     -0.97,
      -0.09
     ],
     "head_rotation_dir": [
-     0.12,
-     0.69,
-     0.72
-    ],
-    "max_at": [
-     -69.0,
-     -139.0,
-     468.0
-    ],
-    "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.7719712697413136,
-    "max_in": "head flange (MK-09a style)"
-   },
-   {
-    "f_hz": 230.5582,
-    "head_translation_dir": [
-     -0.1,
-     0.84,
-     0.53
-    ],
-    "head_rotation_dir": [
-     -0.56,
-     -0.56,
-     0.61
+     0.68,
+     0.05,
+     -0.73
     ],
     "max_at": [
      -248.0,
      100.0,
-     77.0
+     71.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.16674350634190763,
+    "head_share": 0.14708539342645188,
     "max_in": "side wall -x"
    },
    {
-    "f_hz": 242.3326,
+    "f_hz": 245.1859,
     "head_translation_dir": [
-     -0.89,
-     -0.13,
-     0.43
+     0.93,
+     0.17,
+     0.33
     ],
     "head_rotation_dir": [
-     0.12,
-     -0.98,
-     -0.18
+     -0.05,
+     -0.02,
+     1.0
     ],
     "max_at": [
      205.0,
      100.0,
-     83.0
+     65.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.19670956272178577,
+    "head_share": 0.05049370946444361,
     "max_in": "side wall +x"
    },
    {
-    "f_hz": 248.0288,
+    "f_hz": 278.826,
     "head_translation_dir": [
-     -0.55,
-     -0.02,
-     0.84
+     -0.76,
+     0.47,
+     -0.45
     ],
     "head_rotation_dir": [
-     0.02,
-     -0.89,
-     0.45
+     0.01,
+     -0.74,
+     0.67
     ],
     "max_at": [
-     205.0,
+     -258.0,
      100.0,
      54.0
     ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.10264588920777075,
-    "max_in": "side wall +x"
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.09780309522670616,
+    "max_in": "side wall -x"
    }
   ],
-  "ccx_s": 59,
-  "nodes": 253342,
-  "elements": 127585,
+  "ccx_s": 63,
+  "nodes": 253592,
+  "elements": 127774,
   "geometry": "portal_ft1_front5_al10_L3j_f80_mk09w2r",
   "joints_case": "middle",
   "kr_N_mm_per_rad": 3000000.0,
@@ -119320,7 +119320,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -119480,7 +119480,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -119497,21 +119497,21 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:34",
+  "utc": "2026-12-12 11:55",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3_f80_mk09w2r_middle_fullhead_h12": {
   "freqs_hz": [
    58.44,
    62.02,
-   114.35,
-   128.72,
-   181.38,
-   200.74
+   114.3,
+   128.69,
+   181.29,
+   200.63
   ],
   "modes": [
    {
-    "f_hz": 58.44174,
+    "f_hz": 58.43789,
     "head_translation_dir": [
      -0.99,
      -0.11,
@@ -119528,18 +119528,18 @@
      468.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.89182393029815,
+    "head_share": 0.8917654855001569,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 62.02423,
+    "f_hz": 62.01634,
     "head_translation_dir": [
      -0.08,
      0.99,
      0.07
     ],
     "head_rotation_dir": [
-     -0.95,
+     -0.96,
      -0.19,
      0.22
     ],
@@ -119549,11 +119549,11 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9717958359202717,
+    "head_share": 0.9717867356949879,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 114.3464,
+    "f_hz": 114.3042,
     "head_translation_dir": [
      0.12,
      0.03,
@@ -119570,15 +119570,15 @@
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 1.0155554382568446,
+    "head_share": 1.0168971189848124,
     "max_in": "head flange gusset in y-89"
    },
    {
-    "f_hz": 128.721,
+    "f_hz": 128.685,
     "head_translation_dir": [
      -0.58,
-     -0.6,
-     -0.55
+     -0.59,
+     -0.56
     ],
     "head_rotation_dir": [
      0.12,
@@ -119591,35 +119591,35 @@
      185.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.19009219853545095,
+    "head_share": 0.19092327193638114,
     "max_in": "edge angle -x/back z235"
    },
    {
-    "f_hz": 181.3794,
+    "f_hz": 181.2939,
     "head_translation_dir": [
-     0.02,
+     0.03,
      1.0,
      0.01
     ],
     "head_rotation_dir": [
      -0.96,
-     0.27,
-     0.01
+     0.28,
+     0.0
     ],
     "max_at": [
-     -17.0,
+     -16.0,
      298.0,
      34.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.13987417308435776,
+    "head_share": 0.13949932858879008,
     "max_in": "back wall"
    },
    {
-    "f_hz": 200.7352,
+    "f_hz": 200.6269,
     "head_translation_dir": [
      -0.9,
-     -0.09,
+     -0.1,
      -0.42
     ],
     "head_rotation_dir": [
@@ -119633,13 +119633,13 @@
      54.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.17831448140933293,
+    "head_share": 0.17786266878620918,
     "max_in": "side wall +x"
    }
   ],
-  "ccx_s": 66,
-  "nodes": 253475,
-  "elements": 127686,
+  "ccx_s": 62,
+  "nodes": 253296,
+  "elements": 127540,
   "geometry": "portal_ft1_front5_al10_L3_f80_mk09w2r",
   "joints_case": "middle",
   "kr_N_mm_per_rad": 3000000.0,
@@ -119869,7 +119869,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -120029,7 +120029,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -120046,93 +120046,93 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; both legs of every angle are joints; the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:35",
+  "utc": "2026-12-12 11:55",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3j_f80_mk09w2r_stiff_fullhead_h12": {
   "freqs_hz": [
-   133.06,
-   149.72,
-   158.42,
-   270.53,
-   307.74,
-   332.23
+   113.32,
+   143.4,
+   167.48,
+   270.68,
+   308.1,
+   346.69
   ],
   "modes": [
    {
-    "f_hz": 133.057,
+    "f_hz": 113.3213,
     "head_translation_dir": [
-     -0.31,
-     -0.31,
-     0.9
+     -0.96,
+     -0.11,
+     0.25
     ],
     "head_rotation_dir": [
-     0.66,
-     -0.74,
-     -0.12
+     0.07,
+     -0.82,
+     -0.57
     ],
     "max_at": [
      -57.0,
-     139.0,
-     468.0
-    ],
-    "dominant_head_axis": "z (vertical)",
-    "head_share": 0.8701255382061326,
-    "max_in": "head flange (MK-09a style)"
-   },
-   {
-    "f_hz": 149.7242,
-    "head_translation_dir": [
-     -0.35,
-     -0.8,
-     -0.48
-    ],
-    "head_rotation_dir": [
-     0.05,
-     0.59,
-     -0.81
-    ],
-    "max_at": [
-     28.0,
-     -90.0,
-     285.0
-    ],
-    "dominant_head_axis": "y (fore-aft)",
-    "head_share": 1.0191221876228882,
-    "max_in": "head angle front x-22"
-   },
-   {
-    "f_hz": 158.4171,
-    "head_translation_dir": [
-     -0.85,
-     0.51,
-     -0.11
-    ],
-    "head_rotation_dir": [
-     -0.73,
-     -0.14,
-     -0.67
-    ],
-    "max_at": [
-     -69.0,
      -139.0,
      468.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.8076479800375255,
+    "head_share": 0.8633570235906916,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 270.5325,
+    "f_hz": 143.4031,
     "head_translation_dir": [
-     -0.14,
-     0.94,
-     0.32
+     -0.06,
+     0.99,
+     0.1
     ],
     "head_rotation_dir": [
-     -0.73,
-     -0.54,
-     0.42
+     -0.96,
+     -0.15,
+     0.22
+    ],
+    "max_at": [
+     -57.0,
+     -139.0,
+     468.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9356245845279045,
+    "max_in": "head flange (MK-09a style)"
+   },
+   {
+    "f_hz": 167.4829,
+    "head_translation_dir": [
+     0.04,
+     0.05,
+     -1.0
+    ],
+    "head_rotation_dir": [
+     -0.16,
+     0.98,
+     -0.1
+    ],
+    "max_at": [
+     43.0,
+     92.0,
+     348.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9814092679819675,
+    "max_in": "head flange gusset in y86"
+   },
+   {
+    "f_hz": 270.6815,
+    "head_translation_dir": [
+     -0.0,
+     -1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.87,
+     0.2,
+     -0.45
     ],
     "max_at": [
      -27.0,
@@ -120140,20 +120140,20 @@
      46.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.09357045876852525,
+    "head_share": 0.08452324288651704,
     "max_in": "back wall"
    },
    {
-    "f_hz": 307.7427,
+    "f_hz": 308.1034,
     "head_translation_dir": [
-     0.25,
-     0.74,
-     0.62
+     0.61,
+     0.77,
+     0.17
     ],
     "head_rotation_dir": [
-     -0.43,
-     -0.55,
-     0.72
+     -0.46,
+     -0.25,
+     0.85
     ],
     "max_at": [
      205.0,
@@ -120161,34 +120161,34 @@
      54.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.055450375051304505,
+    "head_share": 0.05295700690665508,
     "max_in": "side wall +x"
    },
    {
-    "f_hz": 332.2267,
+    "f_hz": 346.6885,
     "head_translation_dir": [
-     -0.91,
-     0.34,
-     0.25
+     0.54,
+     -0.82,
+     0.21
     ],
     "head_rotation_dir": [
-     -0.33,
-     -0.92,
-     0.2
+     0.62,
+     0.45,
+     -0.64
     ],
     "max_at": [
-     215.0,
+     -258.0,
      100.0,
-     65.0
+     36.0
     ],
-    "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.16286711640304755,
-    "max_in": "side wall +x"
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.10917868214135848,
+    "max_in": "side wall -x"
    }
   ],
-  "ccx_s": 62,
-  "nodes": 253342,
-  "elements": 127585,
+  "ccx_s": 64,
+  "nodes": 253592,
+  "elements": 127774,
   "geometry": "portal_ft1_front5_al10_L3j_f80_mk09w2r",
   "joints_case": "stiff",
   "kr_N_mm_per_rad": 10000000.0,
@@ -120418,7 +120418,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -120578,7 +120578,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -120595,21 +120595,21 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; one spring set an angle (its home leg held stiff); the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:36",
+  "utc": "2026-12-12 11:56",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  },
  "portal_ft1_front5_al10_L3_f80_mk09w2r_stiff_fullhead_h12": {
   "freqs_hz": [
    84.39,
-   97.13,
-   149.69,
-   201.35,
-   230.08,
-   280.05
+   97.12,
+   149.6,
+   201.3,
+   229.97,
+   280.04
   ],
   "modes": [
    {
-    "f_hz": 84.3868,
+    "f_hz": 84.38531,
     "head_translation_dir": [
      -0.98,
      -0.11,
@@ -120626,11 +120626,11 @@
      468.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.8738858891529977,
+    "head_share": 0.8739271407678363,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 97.12721,
+    "f_hz": 97.12322,
     "head_translation_dir": [
      -0.07,
      0.99,
@@ -120639,7 +120639,7 @@
     "head_rotation_dir": [
      -0.98,
      -0.12,
-     0.19
+     0.18
     ],
     "max_at": [
      -57.0,
@@ -120647,20 +120647,20 @@
      468.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.9584655460587473,
+    "head_share": 0.9584409312256744,
     "max_in": "head flange (MK-09a style)"
    },
    {
-    "f_hz": 149.6851,
+    "f_hz": 149.5959,
     "head_translation_dir": [
      0.1,
      0.04,
      -0.99
     ],
     "head_rotation_dir": [
-     -0.14,
+     -0.15,
      0.99,
-     -0.05
+     -0.04
     ],
     "max_at": [
      43.0,
@@ -120668,20 +120668,20 @@
      348.0
     ],
     "dominant_head_axis": "z (vertical)",
-    "head_share": 0.9982335371264734,
+    "head_share": 0.9951736526939307,
     "max_in": "head flange gusset in y86"
    },
    {
-    "f_hz": 201.3512,
+    "f_hz": 201.2996,
     "head_translation_dir": [
-     -0.52,
-     -0.83,
-     -0.2
+     0.52,
+     0.83,
+     0.2
     ],
     "head_rotation_dir": [
-     0.14,
-     0.07,
-     -0.99
+     -0.14,
+     -0.07,
+     0.99
     ],
     "max_at": [
      -197.0,
@@ -120689,41 +120689,41 @@
      185.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.15103351768029655,
+    "head_share": 0.15134705790583433,
     "max_in": "edge angle -x/back z235"
    },
    {
-    "f_hz": 230.084,
+    "f_hz": 229.969,
     "head_translation_dir": [
-     0.1,
-     -1.0,
-     -0.01
+     -0.09,
+     1.0,
+     0.01
     ],
     "head_rotation_dir": [
-     0.95,
-     -0.03,
-     0.32
+     -0.95,
+     0.04,
+     -0.31
     ],
     "max_at": [
-     -17.0,
+     -16.0,
      298.0,
      40.0
     ],
     "dominant_head_axis": "y (fore-aft)",
-    "head_share": 0.08040094270436603,
+    "head_share": 0.08026710611683933,
     "max_in": "back wall"
    },
    {
-    "f_hz": 280.0486,
+    "f_hz": 280.0409,
     "head_translation_dir": [
-     -0.91,
-     0.12,
-     -0.4
+     0.91,
+     -0.11,
+     0.4
     ],
     "head_rotation_dir": [
-     0.17,
-     -0.88,
-     0.45
+     -0.2,
+     0.88,
+     -0.44
     ],
     "max_at": [
      215.0,
@@ -120731,13 +120731,13 @@
      54.0
     ],
     "dominant_head_axis": "x (along the cross-beams)",
-    "head_share": 0.0877689788562193,
+    "head_share": 0.08778198098353998,
     "max_in": "side wall +x"
    }
   ],
-  "ccx_s": 64,
-  "nodes": 253475,
-  "elements": 127686,
+  "ccx_s": 63,
+  "nodes": 253296,
+  "elements": 127540,
   "geometry": "portal_ft1_front5_al10_L3_f80_mk09w2r",
   "joints_case": "stiff",
   "kr_N_mm_per_rad": 10000000.0,
@@ -120967,7 +120967,7 @@
     "cls": "mount"
    },
    {
-    "name": "head plate / head flange gusset y54",
+    "name": "head plate / head flange gusset y60",
     "cls": "mount"
    },
    {
@@ -121127,7 +121127,7 @@
     "cls": "angle-home"
    },
    {
-    "name": "head flange (MK-09a style) / head flange gusset y54",
+    "name": "head flange (MK-09a style) / head flange gusset y60",
     "cls": "angle-home"
    },
    {
@@ -121144,7 +121144,7 @@
    }
   ],
   "note": "bolted plate portal at FT-1's real positions; walls 9.53 mm 6061-T6 aluminium, head plate 12.7 mm 6061: side walls at x -248/+205, back wall at y 303, 608 mm tall, head plate on top; front frame with a 313 x 434 opening; 200 x 220 openings in the side walls; head-plate notch; feet: 5 bolted brackets a wall on the bench (joints), 80 mm long; plates 1 mm apart, joined only by 3 angles an edge (each a member); angles where angle_layout() puts them (2 under the head plate on the -x wall, clear of the notch), 50.8 x 50.8 x 100 mm blocks with the angles' mass; both legs of every angle are joints; the head at ft_model's position (46.3 mm toward +x of the centered head) with the flange's window for its plugs; the head hangs by its entrance face from an MK-09a-style 12 mm flange (278 x 120) on the head plate, 4 gussets 120 mm deep outside and 2 100 mm deep beside the head, welded to it, tied to the flange only",
-  "utc": "2026-12-12 11:36",
+  "utc": "2026-12-12 11:56",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  }
 }

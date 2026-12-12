@@ -382,7 +382,11 @@ MK09W = ((-139.0, -100.0, 28.0, 127.0), 120.0, True)   # a stiffer head flange: 
 # the same and 2 more beside the head, 100 mm deep; the outer one at y 28 moved to y 48 (FT-1's own full gusset is at
 # script y 52): in FT-1's model the input stack's rail and the head's DB-9 plug reach y 37 (fit_checks.py flange)
 MK09W2 = ((-139.0, -100.0, 48.0, 127.0), 120.0, True, (-95.0, 80.0), 100.0)
-MK09W2R = MK09W2 + (True,)                              # the same at the head's real position, with the plugs' window
+# the same at the head's real position, with the plugs' window (y -8.4..47.3 at the top). Its outer gusset at y 48 stood
+# 0.7 mm from the window's edge, too close to weld, and the first _mk09w2r runs with it there returned an erratic
+# one-leg mode; here it stands at y 54 (54..66), 6.7 mm from the window, still clear of FT-1's parts (fit_checks.py
+# flange). This is the drawn flange (cad/head_flange.py): 72.4 / 89.9 / 113.3 Hz one leg, 40.6 / 58.4 / 84.4 both legs
+MK09W2R = ((-139.0, -100.0, 54.0, 127.0), 120.0, True, (-95.0, 80.0), 100.0, True)
 FOOT_N, FOOT_L = 5, 80.0        # the design's feet: five 80 mm foot angles a wall (four 100 mm ones gave 58.8 Hz with both legs sprung)
 
 

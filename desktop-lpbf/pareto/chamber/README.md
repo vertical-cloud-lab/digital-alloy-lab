@@ -32,7 +32,7 @@ estimates. Its key numbers:
 |---|---|---|
 | Door seal limit | about 345 mbar (30 mbar needed) | simulation, [`out/lid_fea.md`](out/lid_fea.md), capped at an assumed clamp rating |
 | Purge to 1000 ppm at 20 L/min | 3.1 min | the repo's CFD for this box size, [`out/purge0d.md`](out/purge0d.md) |
-| Head mount, first mode, full 10.37 kg head | **89.2 Hz** at middle joints (72–112 Hz soft to stiff), the head hung from the six-gusset flange; 58.4 Hz, just under the line, if both legs of every angle count as joints | simulation, [`out/frame_fea.md`](out/frame_fea.md) (`portal_ft1_front5_al10_L3j_f80_mk09w2` and `_L3_f80_mk09w2`) |
+| Head mount, first mode, full 10.37 kg head | **89.2 Hz** at middle joints (72–112 Hz soft to stiff), the head hung from the six-gusset flange; 58.4 Hz, just under the line, if both legs of every angle count as joints. The drawn flange, with the head where FT-1 has it, gives 89.9 and 58.4 | simulation, [`out/frame_fea.md`](out/frame_fea.md) (`portal_ft1_front5_al10_L3j_f80_mk09w2` and `_L3_f80_mk09w2`; `_mk09w2r` for the drawn flange) |
 | Fit in FT-1's CAD model, plates, angles and the head's flange | no clash with rigid parts but the exhaust HEPA's cradle (cut 20 mm shorter); the head's flange, drawn with a window for the head's plugs, clears every FT-1 part; beam clear of every plate, angle and gusset; lid opens to 24° | simulation, [`out/fit_checks.md`](out/fit_checks.md) |
 
 Its weak points:
@@ -100,6 +100,7 @@ The details:
   | The same flange with 4 welded gussets; both legs | 43.0 / 58.0 / 80.6; 37.1 / 51.6 / 73.2 | this study |
   | **The same flange with 6 welded gussets, 2 of them beside the head (CH-16)** | **71.9 / 89.2 / 112.2** | this study |
   | The same, both legs of every angle a joint | 40.6 / 58.4 / 84.2 | this study |
+  | The drawn flange (`cad/head_flange.py`) with the head where FT-1 has it and the window for its plugs; both legs | 72.4 / 89.9 / 113.3; 40.6 / 58.4 / 84.4 | this study (`_mk09w2r`) |
   | 1/4 in. steel walls, the same angles, the portal alone; both legs | 76.5 / 97.2 / 126.0; 38.9 / 57.9 / 87.6 | this study |
   | **1/4 in. steel walls with the six-gusset flange (CH-18)**; both legs | **70.5 / 89.7 / 116.8**; 37.5 / 55.4 / 83.4 | this study |
   | Stock 20x16x10 box standing upright, head on a riser on its top (CH-17) | 46–55 / 53–67 / 58–80 | this study; the two numbers bracket its 1.9 mm walls |
@@ -114,7 +115,8 @@ The details:
     spring set of their own, like the angles, and a weld is held stiff. The head then nods on its flange:
     - with two bolted gussets 80 mm deep, FT-1's way: 37.6 Hz at middle joints;
     - with four gussets 120 mm deep, welded to the flange: 58.0 Hz (in FT-1's model one of them sits on the input
-      stack's rail; the six-gusset flange moves it 20 mm, clear of the rail);
+      stack's rail; the six-gusset flange moves it 20 mm, clear of the rail, and the drawn flange 6 mm more, clear
+      of the window for the head's plugs);
     - with two more welded beside the head, 100 mm deep: 89.2 Hz, against 98.2 Hz with the head's base tied to
       the plate. The gussets beside the head put the flange's joints on both sides of it, which is what stops the nod.
   - **The front frame.** In the open portal's first mode, the head plate's front edge swings sideways and pivots
@@ -304,16 +306,16 @@ kind of source its metrics rest on.
   the portal it overstated it by 9 Hz against the six-gusset flange, and by 61 Hz against FT-1's
   two bolted gussets. FT-1's gantry numbers come from the repo's model, which includes FT-1's own MK-09 mount.
   - The flange's welds are held stiff in the model. Bolted gussets, FT-1's way, gave 37.6 Hz.
-  - `frame_fea` centers the head on the lens axis in every run, while FT-1's head sits 46 mm toward +x (its
+  - `frame_fea` centers the head on the lens axis in every run but `_mk09w2r`, while FT-1's head sits 46 mm toward +x (its
     entrance face 57 mm from the lens axis). So the modeled flange stands 46 mm nearer the −x wall than the real
     one, partly over the head plate's notch for the input stack, which leaves it less support than it would have.
     The lever arm from the flange to the head's center of mass is the same.
-  - A check puts the head and its flange where FT-1 has them and cuts the plug window (`_mk09w2r`). With both legs
-    sprung it gives 58.4 Hz, the same as the centered model. With one spring set an angle it returned an erratic
-    first mode: the flange's free top corner moving at 0, 39.6 and 133 Hz at soft, middle and stiff joints, which
-    doesn't follow the joint stiffness. At 11 and 13 mm the model would not mesh (ccx rejected elements). So that
-    case is taken as a solver artifact. Its true value at the real position is not known, though the both-legs
-    agreement suggests it is close to the centered 89.2 Hz.
+  - A check runs the drawn flange (`_mk09w2r`, [`cad/head_flange.py`](cad/head_flange.py)) with the head where
+    FT-1 has it and the plug window cut. It gives 72.4 / 89.9 / 113.3 Hz with one spring set an angle and
+    40.6 / 58.4 / 84.4 with both legs sprung, within 1 Hz of the centered model. The first version of this check
+    had one outer gusset 0.7 mm from the window's edge, too close to weld, and its one-leg run returned an erratic
+    mode (0, 39.6 and 133 Hz at soft, middle and stiff joints) that does not follow the joint stiffness. The drawn
+    flange moves that gusset 6 mm, to 6.7 mm from the window, and the erratic mode went with it.
   - The flange's fit is checked in FT-1's CAD model ([`out/fit_checks.md`](out/fit_checks.md)). Placed where
     FT-1 has the head, with a window about 56 mm wide and 32 mm deep cut in its top edge for the head's DB-25 and
     DB-9 plugs and their cables, the six-gusset flange touches no FT-1 part, the head and the input stack
