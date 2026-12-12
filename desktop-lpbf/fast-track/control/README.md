@@ -632,7 +632,7 @@ MON10 is ordered. Nobody has been contacted.
 ## 13. Other lasers, the YLR-300-AC driver and the bought chain (Pareto controls run, 2026-12-12)
 
 Issue #392 (the Pareto study's controls run, `desktop-lpbf/pareto/controls/`) added three modules. Nothing
-existing changed apart from two new subcommands and a `--laser` option. There are now 114 tests, 16 of them new.
+existing changed apart from two new subcommands and a `--laser` option. There are now 115 tests, 17 of them new.
 
 | Module | What it does | Command |
 |---|---|---|
@@ -646,6 +646,11 @@ existing changed apart from two new subcommands and a `--laser` option. There ar
 - A one-loop laser needs K5 with feedback and a proof test (a welded first output goes undetected); without K5 it
   fails.
 - The as-drawn program's highest power, 255 W, is 85 % of a YLR-300-AC.
+- The process run's fastest AlSi10Mg set (issue #390) needs 297 W at the laser, 99 % of a YLR-300-AC, with the
+  optics as drawn. The power check passes it with a warning. It checks against the lower of the rating and the
+  top of the calibration table: once the arrival measurement goes into `config.Laser.calibration`, a unit that
+  gives 285 W at 100 % refuses a 297 W program instead of running it at 285 W, which `setpoint_pct` would do
+  without saying so (`tests/test_ylr_ac.py`).
 
 **Arrival checks for a YLR-300-AC**, in addition to §5's (IPG's data sheet, rev 2/26, gives no pinout or protocol):
 - the serial port or IP address;

@@ -149,6 +149,25 @@ def test_power_check_against_the_scan_program():
     small = lasers.power_check(meta, lasers.preset("ylr-200-ac"))
     assert not small["ok"] and small["over"] == ["nominal.P_hatch"]
     assert lasers.power_check({}, lasers.preset("ylr-200-ac"))["known"] is False
+    assert ok["warn"] is None
+
+
+def test_power_check_warns_on_thin_headroom_and_uses_the_measured_maximum():
+    # The process run's AlSi10Mg set: 297 W at the laser, 99 % of a YLR-300-AC with the optics as drawn.
+    meta = {"psets": {"fast": {"P_hatch": 297.0, "P_contour": 150.0}}}
+    nominal = lasers.preset("ylr-300-ac")
+    pc = lasers.power_check(meta, nominal)
+    assert pc["ok"] and pc["use_pct"] == 99.0 and pc["warn"] and "headroom" in pc["warn"]
+    # A used unit measured on arrival at 285 W at 100 %: the same program is refused, not clamped to 285 W.
+    used = lasers.preset("ylr-300-ac")
+    used.calibration = ((10.0, 27.0), (50.0, 140.0), (100.0, 285.0))
+    pc = lasers.power_check(meta, used)
+    assert not pc["ok"] and pc["over"] == ["fast.P_hatch"] and pc["limit_W"] == 285.0
+    assert used.setpoint_pct(297.0) == 100.0     # what would have happened without the check
+    # A measured table above the rating doesn't raise the limit: the rating still caps it.
+    hot = lasers.preset("ylr-300-ac")
+    hot.calibration = ((10.0, 31.0), (100.0, 310.0))
+    assert lasers.power_check(meta, hot)["limit_W"] == 300.0
 
 
 def test_simulate_refuses_a_laser_too_small_for_the_program(tmp_path):

@@ -6,6 +6,8 @@ Currents at 115 VAC for the machine (Mean Well's data-sheet line) and 120 V for 
 
 From `electrical.json` (FT-1, T3 bed, HRP-600-24): 14.0 A at the warm-up peak, 10.8 A held. Without the heater supply: 9.87 A peak, 9.87 A held. Nameplate inputs other than the heater supply: 15.5 A as drawn, 10.9 A with PFC supplies sized to the load (2 x HRP-150-15, SDR-120-24, HRP-150-48 for the stages).
 
+`fast-track/control/power-budget.csv` gives circuit B as 15.2 A, and the 120 V laser study, the safety gate's baseline and the optimizer use that figure. It is not a nameplate sum: only its heater row (the HRP-600-24's rated 7.6 A) is a rated input. The other rows are peak loads at the supply (the PC and monitor 400 W, the scan head 200 W, 24 V control 140 W, the stages 70 W, the Pi 27 W, the adapters 15 W). It passes the 16 A limit like the right-sized cabinet does, but the cabinet as drawn does not.
+
 | Bed | Heater supply | Peak (warm-up) | Held (building) | Nameplate sum | Nameplate, right-sized | 20 A, by load | 20 A, by nameplate | 20 A, right-sized | 15 A, by load |
 |---|---|---:|---:|---:|---:|---|---|---|---|
 | d25 | LRS-350-24 | 14.4 A | 10.9 A | 22.3 A | 17.7 A | yes | no | no | yes |

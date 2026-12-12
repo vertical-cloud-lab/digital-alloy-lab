@@ -518,7 +518,10 @@ def build(G, gate_src, pb, reads):
         status="estimate", source_url="https://www.bestbuy.com/product/dell-pro-desktop-intel-core-i5-8gb-memory-256gb-ssd-black/J3K4L633LL",
         read_utc="2026-12-12T07:40Z",
         notes="$979.99 from a search result (not opened; Best Buy wasn't tried through the rig); local stock and the "
-              "free PCIe slot not checked. Range: $600 (a Core i5 tower on sale) to $1,320 (search results).")
+              "free PCIe slot not checked. Range: $600 (a Core i5 tower on sale) to $1,320 (search results). Best "
+              "Buy's search page, read at 08:04Z (reads.csv bestbuy_tower_search), lists Windows 11 Pro towers with "
+              "same-day pickup and shipping filters, at $1,199-1,899, but the prices couldn't be tied to items and no "
+              "store's stock was read. A Windows 11 PC also needs the RTC4 driver check (rtc4_windows).")
     add(option_id="CTL-PC-LAB", area="controls", description="A lab spare PC with a free PCIe slot and Windows 10/11",
         vendor="BYU (on hand)", part_numbers="-", qty=1, cost_low_usd=0, cost_exp_usd=0, cost_high_usd=200,
         lead_days_low=0, lead_days_exp=1, lead_days_high=3, byu_hours=h[1] + 2, safety_pass="na",

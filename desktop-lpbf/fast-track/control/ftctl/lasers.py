@@ -97,14 +97,29 @@ def report() -> str:
     return "\n".join(lines)
 
 
+HEADROOM_WARN_PCT = 95.0   # above this share of what the laser gives, warn: little room for aging or a meter's error
+
+
 def power_check(meta: dict, laser: Laser) -> dict:
-    """The scan program's highest power against the laser's maximum: every parameter set's hatch and contour power
-    must fit (config.Laser.setpoint_pct would clamp an over-range request to 100 % without saying so)."""
+    """The scan program's highest power against what the laser gives: every parameter set's hatch and contour power
+    must fit (config.Laser.setpoint_pct would clamp an over-range request to 100 % without saying so).
+
+    What the laser gives is the lower of its rating and the top of its calibration table. Until the calorimetric
+    check on arrival, the table is linear to the rating, so the two agree. A used laser measured at, say, 285 W at
+    100 % then refuses a 297 W program instead of running it at 285 W. Above HEADROOM_WARN_PCT it passes with a
+    warning (the process run's AlSi10Mg set needs 297 W, 99 % of a YLR-300-AC, with the optics as drawn)."""
     psets = (meta or {}).get("psets") or {}
     powers = {f"{k}.{f}": float(v[f]) for k, v in psets.items() for f in ("P_hatch", "P_contour") if f in v}
+    cal_max = max(p for _, p in laser.calibration)
+    limit = min(laser.p_max_W, cal_max)
+    base = dict(p_max_W=laser.p_max_W, cal_max_W=cal_max, limit_W=limit)
     if not powers:
-        return dict(known=False, ok=True, max_W=None, p_max_W=laser.p_max_W, over=[])
-    over = sorted(k for k, P in powers.items() if P > laser.p_max_W)
+        return dict(known=False, ok=True, max_W=None, over=[], warn=None, **base)
+    over = sorted(k for k, P in powers.items() if P > limit)
     mx = max(powers.values())
-    return dict(known=True, ok=not over, max_W=mx, p_max_W=laser.p_max_W, use_pct=round(100 * mx / laser.p_max_W, 1),
-                over=over)
+    use = round(100 * mx / limit, 1)
+    warn = None
+    if not over and use > HEADROOM_WARN_PCT:
+        warn = (f"{mx:.0f} W is {use} % of the {limit:.0f} W the laser gives: under "
+                f"{100 - HEADROOM_WARN_PCT:.0f} % headroom; measure the output at 100 % before the first build")
+    return dict(known=True, ok=not over, max_W=mx, use_pct=use, over=over, warn=warn, **base)

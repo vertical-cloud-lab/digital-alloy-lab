@@ -68,10 +68,12 @@ def cmd_simulate(a):
         pc = power_check(getattr(prog, "meta", None), cfg.laser)
         if not pc["ok"]:
             print(f"refused: the program asks for {pc['max_W']:.0f} W ({', '.join(pc['over'])}) and "
-                  f"{cfg.laser.model} gives {pc['p_max_W']:.0f} W", file=sys.stderr)
+                  f"{cfg.laser.model} gives {pc['limit_W']:.0f} W", file=sys.stderr)
             return 2
         if pc["known"]:
             print(f"highest power in the program {pc['max_W']:.0f} W = {pc['use_pct']} % of the laser's maximum")
+        if pc["warn"]:
+            print(f"warning: {pc['warn']}", file=sys.stderr)
     n = prog.n_layers
     if a.height:
         a.layers = int(round(a.height / prog.layer_mm))

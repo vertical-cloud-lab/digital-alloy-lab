@@ -4,7 +4,7 @@ Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392)
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
 There are 82 rows, and each one was checked with the safety run's gate (`gate.py` 1.5). Eight fail it: four on
 purpose, kept so the reason is on record, and four as findings. Costs and lead times are today's reads
-([`reads.csv`](reads.csv), 116 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 117 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -20,7 +20,9 @@ gives is labeled an estimate.
    | [`EL-CIRC-A-PC`](options.csv) | 1PA-12 | new 1-pole 20 A circuit | 1 | new branch circuit (an R4939 revision) | 14 / 28 / 56 |
    | [`EL-CIRC-D`](options.csv) | new circuit | new circuit | 2 | two new branch circuits | 14 / 28 / 56 |
 
-   Every plan that uses 1PA-12 needs the Mastrex MX120 not to be coming. Lead days come from the gate's
+   Every plan that uses 1PA-12 needs the Mastrex MX120 not to be coming. Its maker asks for a 35 A circuit, which
+   a NEMA 5-20 can't supply ([120 V study §4](../../fast-track/sourcing/2026-12-11-120v-lasers.md)). So if it is
+   coming, 1PA-12 probably gets rebuilt for it anyway. Lead days come from the gate's
    CIRCUIT_CONFIRM and CIRCUIT_NEW weeks; the receptacle change is an estimate. **Read the laser's label first.**
    IPG publishes no input current for the YLR-300-AC: 8.8 A is its 1,000 W AC input (GoPhotonics) at power factor
    0.95. If the label shows more than 12.0 A, the PC and monitor can't share its circuit. They go on the counter
@@ -34,7 +36,11 @@ gives is labeled an estimate.
    the PC, for $390.64 at today's prices ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
    SDR-120-24 and HRP-150-48. The gate uses the nameplate sum: a panel's full-load current is the sum of its loads'
    rated input currents (NEC 409.20, NFPA 79, UL 508A practice; Edison's check agrees). Facilities may still accept the
-   load figure. The
+   load figure. The **15.2 A** that [`control/power-budget.csv`](../../fast-track/control/power-budget.csv) gives for
+   circuit B is used by the 120 V laser study, the gate's baseline and the optimizer. It is not a nameplate sum: only
+   its heater row (the HRP-600-24's 7.6 A) is a rated input. The other rows are peak loads: 400 W for the PC and
+   monitor, 200 W for the scan head, 140 W for 24 V control, 70 W for the stages. It passes only if the supplies are
+   right-sized: 15.9 A with the PC, 12.9 A without. The
    cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
    Switching every supply on at once draws about 198 A of cold-start inrush. Switch Q1-Q4 on in turn, which also
    protects the panel's 20 A breaker. A D-curve Q1 ([`EL-Q1-DCURVE`](options.csv), $145.17) protects only the
@@ -117,7 +123,12 @@ gives is labeled an estimate.
    - `python -m ftctl simulate --laser ylr-300-ac` runs the as-drawn program. Its highest power, 255 W, is 85 % of
      300 W.
    - `--laser ylr-200-ac` is refused, because the program needs 255 W.
-   - **114 ftctl tests pass**, 16 of them new.
+   - The process run's fastest AlSi10Mg set ([issue #390](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/390))
+     needs **297 W, 99 % of the laser**, with the optics as drawn. The check passes it with a warning (over 95 %).
+     It now checks against the lower of the rating and the top of the measured calibration. So once a used unit
+     is measured at, say, 285 W at 100 %, a 297 W program is refused instead of quietly running at 285 W.
+     **Measure the output at 100 % on arrival** and put it in `config.Laser.calibration`.
+   - **115 ftctl tests pass**, 17 of them new.
 
    What each other option needs ([`CTL-SW-*`](options.csv),
    [`ftctl/lasers.py`](../../fast-track/control/ftctl/lasers.py); all hours are estimates):
@@ -170,7 +181,8 @@ gives is labeled an estimate.
 ## Day 0: what to ask and order
 
 Ask Facilities (one request, by Dec 14):
-1. Is 1PA-12 free, or is the MX120 still coming? (And ask the laser's seller for a photo of its label: the input
+1. Is 1PA-12 free, or is the MX120 still coming? If it is coming, will 1PA-12 be rebuilt to the 35 A its maker
+   asks for? (And ask the laser's seller for a photo of its label: the input
    current decides whether the PC can share its circuit.)
 2. Is 1PA-3,5's Type F receptacle installed and unused? What is its breaker, and is panel 1PA 208Y/120 V?
 3. May the cabinet use 1PA-10 or 1PA-14 until its instrument arrives?
@@ -226,6 +238,20 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   - The field evaluation can only start once the cabinet is done.
   - Machine-readable figures: [`out/controls-schedule.json`](out/controls-schedule.json).
 - **Laser integration hours** are in the `CTL-SW-*` rows (14.8 h for the YLR-AC series).
+- **Circuit B's current.** Use 12.9 A (right-sized supplies, PC on the laser's circuit) or 15.9 A (with the PC), from
+  [`EL-PSU-RIGHT`](options.csv). The 15.2 A in the gate's baseline and the optimizer's `gatelink.py` is mostly peak
+  load, not rated input (item 2). It passes ELE-01 like 15.9 A does, so no front point changes, but the cabinet as
+  drawn (23.1 A) fails it. The 120 V study's "30 A shared with B: just fits (24.0 of 24 A)" is 8.8 + 15.9 =
+  24.7 A by nameplate, which is over. On a 35 A circuit it still fits (24.7 of 28 A).
+- **The commercial run's comparison.** It costs each bought machine's electrical work "beyond the existing 120 V
+  circuit FT-1 assumes". FT-1 needs two 20 A circuits (item 1), so its own electrical row belongs in the comparison
+  too: $0 with borrowed circuits or plan C's receptacle change, or a new circuit ([`EL-CIRC-*`](options.csv)).
+- **The laser runs near its limit.** The process run's fastest AlSi10Mg set needs 297 W, 99 % of the
+  YLR-300-AC (item 7). The laser's own circuit (12.8 A with the PC and monitor) doesn't change with the set.
+- **The chamber run's glovebox** (CH-12) adds three D4NS door switches to the G9SE chain. Switches wired in series
+  into one relay input can hide each other's faults. [ISO/TR 24119](https://www.iso.org/standard/63160.html) limits
+  the diagnostic coverage such a chain may claim, and its table wasn't read here. The SC10-2roe gives each door its
+  own input ([`CTL-SAFE-SC10`](options.csv)), so the safety run should decide which to use if the glovebox is chosen.
 - **Same parts as the safety run's rows:** count them once. The `same_parts_as_safety_run` field in
   `function_metrics` names the matching row.
 
