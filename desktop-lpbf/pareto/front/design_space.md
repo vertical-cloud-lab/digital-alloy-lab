@@ -308,7 +308,7 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
     FT-0 or FT-1 lines it doesn't place, and #408, #409 and #412 added 24. `ftlib.py` now places them in every
     assembled design, each on the build task that first needs it: the safety kit (S7-S28, S2 six pairs), the
     cabinet table (C6b; H2c is FT-0's shelf and goes with H2) and #409's bench and fixturing (B1-B10, read from its
-    branch at `7dd2f8c8`). The dust vacuum (S20) is its own order, so McMaster's day-0 order stays on a card; the
+    branch at `79ef30dc`, where B9 became four base plates). The dust vacuum (S20) is its own order, so McMaster's day-0 order stays on a card; the
     barrier (S9) is a Workday requisition.
   - The gate reads the kit from the bill (`gatelink.KIT_FIELDS`). SAF-SIGNS, SAF-RESP, SAF-FR, SAF-BOND and SAF-SAND
     are no longer added (the kit has them); SAF-BAGOUT is counted without its scoop. A bought machine gets the kit

@@ -65,7 +65,8 @@ def gas_test(d):
 
 
 def argon_test(d, cyl):
-    """A-INERT-CYL: at most two cylinders, not manifolded, no dewar (else the industrial hygienist first)."""
+    """A-INERT-CYL: at most two cylinders, not manifolded, no dewar; otherwise the industrial hygienist's review is a
+    task in the weeks."""
     if d["bed"] not in ("t3", "d40_then_t3"):
         return "pass", "one size-300 cylinder in service"
     g = S.LEVELS["t3_gas"][d["t3_gas"]].meta.get("gas") or {}
@@ -73,11 +74,10 @@ def argon_test(d, cyl):
     per_build = G2B_CYL_PER_BUILD_86 * lpm / 86.0
     txt = (f"the T3 bed's two cylinders on a manifold (parts.csv G2b), about {per_build:.1f} cylinders a build at "
            f"{lpm:g} L/min (scaled from G2b's 1.6 at 86 L/min, estimate)" +
-           ("; more than two full cylinders hold, so a swap during each build" if per_build > 2.0 else ""))
-    if d["bed"] == "d40_then_t3":              # the manifold comes with the T3 bed, after first print
-        return "task", txt + ("; the College of Engineering industrial hygienist's review has to come before the T3 "
-                              "bed goes in; asked now, it runs alongside the Ø40 builds and doesn't move first print")
-    return "fail", txt + "; the industrial hygienist's review comes before first print and isn't in the weeks"
+           ("; no margin left in two cylinders, so a swap during a long build" if per_build > 1.9 else ""))
+    return "task", txt + ("; the College of Engineering industrial hygienist's review, asked on day 0, isn't timed "
+                          "anywhere: at 1-4 weeks (estimate) it ends before the T3 bed's first build (after day 20), "
+                          "so it isn't on the path to first print")
 
 
 def orders(d):

@@ -9,8 +9,7 @@
   },
   "A-INERT-CYL": {
    "pass": 28,
-   "fail": 10,
-   "task": 18
+   "task": 28
   },
   "R-WEEKS-6": {
    "fail": 56
@@ -81,6 +80,8 @@
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
    "L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
    "L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2",
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2",
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
@@ -92,7 +93,7 @@
   "picks": {
    "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
    "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
-   "fastest E8 bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
    "cheapest": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
   }
  }

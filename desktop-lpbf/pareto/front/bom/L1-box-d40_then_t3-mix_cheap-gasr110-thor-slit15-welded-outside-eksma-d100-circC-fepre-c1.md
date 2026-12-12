@@ -1,6 +1,6 @@
 # L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1
 
-- Function score 0.979; weeks 5.3 / 8.1 / 16.4 (first print 2027-01-27 / 2027-02-16 / 2027-04-15, FT-1 FIRST BARS); all-in $73,522 / $98,311 / $136,849
+- Function score 0.979; weeks 5.3 / 8.1 / 16.4 (first print 2027-01-27 / 2027-02-16 / 2027-04-15, FT-1 FIRST BARS); all-in $73,640 / $98,470 / $137,050
 - Safety: pass
 
 ## The levels
@@ -32,7 +32,7 @@
 
 | Line | Low | Expected | High | Note |
 |---|---:|---:|---:|---|
-| Bought parts (listing prices) | $43,538 | $54,780 | $66,021 | lines below |
+| Bought parts (listing prices) | $43,638 | $54,915 | $66,191 | lines below |
 | Freight inside listing prices (not taxed) | $354 | $504 | $654 | lasers' and scan head's freight |
 | Made parts (outside vendors) | $5,327 | $5,398 | $5,469 | lean/out/made-parts.csv; T3, Ø25 and cube pieces: fab/out/xometry-quotes.csv lowest tier |
 | Filament: 1 kg PC, 1 kg PETG | $41 | $49 | $57 | lean/prices.csv |
@@ -41,14 +41,14 @@
 | Powder's hazmat freight (not taxed) | $50 | $100 | $150 | estimate |
 | Consumables | $100 | $200 | $300 | estimate |
 | Shipping not in the listings (allowance) | $716 | $1,456 | $2,196 | lean_cost.SHIP_EST a vendor order |
-| Sales tax, 7.45 % (Provo) | $3,761 | $4,707 | $5,653 | on goods |
+| Sales tax, 7.45 % (Provo) | $3,768 | $4,717 | $5,666 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
 | CB 154 circuits and cabinet supplies, estimate | $670 | $991 | $1,688 | plan C: EL-CIRC-C, EL-PSU-RIGHT (desktop-lpbf/pareto/controls/options.csv (merged)) |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping | $448 | $462 | $490 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-EXHAUST-RUN), with tax and shipping | $300 | $800 | $2,000 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate | $84 | $116 | $149 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $5,937 | $7,832 | $10,886 | not on labor |
+| Contingency, 10 % | $5,947 | $7,846 | $10,904 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $6,726 | $9,636 | $12,546 | 20.0-40.0 days x 8 h x 1, 20 h hand work, 14-36 h changes, 48 orders, 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | desktop-lpbf/pareto/controls/hours.py and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |

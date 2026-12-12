@@ -4,12 +4,26 @@
   "first bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
-  "fastest E8 bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "fastest E8 bars": "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
   "cheapest": "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
   "fastest": "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2"
  },
  "results": {
   "plan": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.819999999999999
+    ],
+    "price": [
+     77777.30299899998,
+     102708.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -17,39 +31,11 @@
      15.080000000000002
     ],
     "price": [
-     73937.49992499998,
-     98074.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98233.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.925,
-     15.41
-    ],
-    "price": [
-     63653.68425329999,
-     85353.00851689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     8.075,
-     16.41
-    ],
-    "price": [
-     73521.97360749998,
-     98310.70873649999,
-     136849.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -59,25 +45,11 @@
      14.430000000000001
     ],
     "price": [
-     67311.00108560924,
-     89760.6946815083,
-     125960.29027740739
+     67429.19608560923,
+     89920.2579315083,
+     126161.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76517.89744829999,
-     99145.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -87,15 +59,71 @@
      15.080000000000002
     ],
     "price": [
-     74557.70665749998,
-     98858.69738649999,
-     136909.59011549997
+     74675.90165749998,
+     99018.26063649998,
+     137110.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     14.430000000000001
+    ],
+    "price": [
+     76636.09244829998,
+     99305.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     8.075,
+     16.41
+    ],
+    "price": [
+     73640.16860749997,
+     98470.27198649998,
+     137050.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.925,
+     15.41
+    ],
+    "price": [
+     63771.87925329999,
+     85512.57176689999,
+     122981.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "osh_shipped": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.819999999999999
+    ],
+    "price": [
+     77799.30299899998,
+     102752.32560724998,
+     141455.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -103,39 +131,11 @@
      15.080000000000002
     ],
     "price": [
-     73959.49992499998,
-     98118.16414549999,
-     136026.73036599997
+     74077.69492499997,
+     98277.72739549998,
+     136227.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.925,
-     15.41
-    ],
-    "price": [
-     63675.68425329999,
-     85397.00851689998,
-     122846.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     8.075,
-     16.41
-    ],
-    "price": [
-     73543.97360749998,
-     98354.70873649999,
-     136915.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -145,25 +145,11 @@
      14.430000000000001
     ],
     "price": [
-     67333.00108560924,
-     89804.6946815083,
-     126026.29027740739
+     67451.19608560923,
+     89964.2579315083,
+     126227.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76539.89744829999,
-     99189.78421189997,
-     146709.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -173,15 +159,71 @@
      15.080000000000002
     ],
     "price": [
-     74579.70665749998,
-     98902.69738649999,
-     136975.59011549997
+     74697.90165749998,
+     99062.26063649998,
+     137176.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     14.430000000000001
+    ],
+    "price": [
+     76658.09244829998,
+     99349.34746189998,
+     146910.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     8.075,
+     16.41
+    ],
+    "price": [
+     73662.16860749997,
+     98514.27198649998,
+     137116.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.925,
+     15.41
+    ],
+    "price": [
+     63793.87925329999,
+     85556.57176689999,
+     123047.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "barrier_later": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.819999999999999
+    ],
+    "price": [
+     77777.30299899998,
+     102708.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -189,39 +231,11 @@
      15.080000000000002
     ],
     "price": [
-     73937.49992499998,
-     98074.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98233.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.925,
-     15.41
-    ],
-    "price": [
-     63653.68425329999,
-     85353.00851689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     8.075,
-     16.41
-    ],
-    "price": [
-     73521.97360749998,
-     98310.70873649999,
-     136849.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -231,25 +245,11 @@
      14.430000000000001
     ],
     "price": [
-     67311.00108560924,
-     89760.6946815083,
-     125960.29027740739
+     67429.19608560923,
+     89920.2579315083,
+     126161.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76517.89744829999,
-     99145.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -259,15 +259,71 @@
      15.080000000000002
     ],
     "price": [
-     74557.70665749998,
-     98858.69738649999,
-     136909.59011549997
+     74675.90165749998,
+     99018.26063649998,
+     137110.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     14.430000000000001
+    ],
+    "price": [
+     76636.09244829998,
+     99305.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     8.075,
+     16.41
+    ],
+    "price": [
+     73640.16860749997,
+     98470.27198649998,
+     137050.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.925,
+     15.41
+    ],
+    "price": [
+     63771.87925329999,
+     85512.57176689999,
+     122981.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "cab3": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.169999999999998
+    ],
+    "price": [
+     77777.30299899998,
+     102708.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -275,25 +331,53 @@
      14.489999999999998
     ],
     "price": [
-     73937.49992499998,
-     98074.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98233.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
     "safety": true
    },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+   "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
     "weeks": [
-     5.2,
-     8.925,
-     15.1
+     4.2,
+     6.24,
+     13.839999999999998
     ],
     "price": [
-     63653.68425329999,
-     85353.00851689998,
-     122780.08478049998
+     67429.19608560923,
+     89920.2579315083,
+     126161.2217774074
     ],
-    "function": 0.6563328120684253,
+    "function": 0.7512057960996419,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.695000000000002,
+     14.489999999999998
+    ],
+    "price": [
+     74675.90165749998,
+     99018.26063649998,
+     137110.52161549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     13.839999999999998
+    ],
+    "price": [
+     76636.09244829998,
+     99305.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
@@ -303,57 +387,43 @@
      16.1
     ],
     "price": [
-     73521.97360749998,
-     98310.70873649999,
-     136849.34586549998
+     73640.16860749997,
+     98470.27198649998,
+     137050.2773655
     ],
     "function": 0.9791483623609768,
     "safety": true
    },
-   "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
     "weeks": [
-     4.2,
-     6.24,
-     13.839999999999998
+     5.2,
+     8.925,
+     15.1
     ],
     "price": [
-     67311.00108560924,
-     89760.6946815083,
-     125960.29027740739
+     63771.87925329999,
+     85512.57176689999,
+     122981.01628049999
     ],
-    "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     13.839999999999998
-    ],
-    "price": [
-     76517.89744829999,
-     99145.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
-    "weeks": [
-     4.459999999999999,
-     6.695000000000002,
-     14.489999999999998
-    ],
-    "price": [
-     74557.70665749998,
-     98858.69738649999,
-     136909.59011549997
-    ],
-    "function": 0.9673410503150115,
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "recut_pickup": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.819999999999999
+    ],
+    "price": [
+     77777.30299899998,
+     102708.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -361,39 +431,11 @@
      15.080000000000002
     ],
     "price": [
-     73937.49992499998,
-     98074.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98233.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.925,
-     15.41
-    ],
-    "price": [
-     63653.68425329999,
-     85353.00851689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     8.075,
-     16.41
-    ],
-    "price": [
-     73521.97360749998,
-     98310.70873649999,
-     136849.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -403,25 +445,11 @@
      14.430000000000001
     ],
     "price": [
-     67311.00108560924,
-     89760.6946815083,
-     125960.29027740739
+     67429.19608560923,
+     89920.2579315083,
+     126161.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76517.89744829999,
-     99145.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -431,15 +459,71 @@
      15.080000000000002
     ],
     "price": [
-     74557.70665749998,
-     98858.69738649999,
-     136909.59011549997
+     74675.90165749998,
+     99018.26063649998,
+     137110.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     14.430000000000001
+    ],
+    "price": [
+     76636.09244829998,
+     99305.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     8.075,
+     16.41
+    ],
+    "price": [
+     73640.16860749997,
+     98470.27198649998,
+     137050.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.925,
+     15.41
+    ],
+    "price": [
+     63771.87925329999,
+     85512.57176689999,
+     122981.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "recut_shipped": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.819999999999999
+    ],
+    "price": [
+     77799.30299899998,
+     102752.32560724998,
+     141455.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -447,39 +531,11 @@
      15.080000000000002
     ],
     "price": [
-     73959.49992499998,
-     98118.16414549999,
-     136026.73036599997
+     74077.69492499997,
+     98277.72739549998,
+     136227.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.925,
-     15.41
-    ],
-    "price": [
-     63675.68425329999,
-     85397.00851689998,
-     122846.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     8.075,
-     16.41
-    ],
-    "price": [
-     73543.97360749998,
-     98354.70873649999,
-     136915.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -489,25 +545,11 @@
      14.430000000000001
     ],
     "price": [
-     67333.00108560924,
-     89804.6946815083,
-     126026.29027740739
+     67451.19608560923,
+     89964.2579315083,
+     126227.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76539.89744829999,
-     99189.78421189997,
-     146709.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -517,15 +559,71 @@
      15.080000000000002
     ],
     "price": [
-     74579.70665749998,
-     98902.69738649999,
-     136975.59011549997
+     74697.90165749998,
+     99062.26063649998,
+     137176.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     14.430000000000001
+    ],
+    "price": [
+     76658.09244829998,
+     99349.34746189998,
+     146910.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     8.075,
+     16.41
+    ],
+    "price": [
+     73662.16860749997,
+     98514.27198649998,
+     137116.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.925,
+     15.41
+    ],
+    "price": [
+     63793.87925329999,
+     85556.57176689999,
+     123047.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "chiller": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.819999999999999
+    ],
+    "price": [
+     75413.40299899998,
+     100935.40060724999,
+     140207.3002155
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -533,39 +631,11 @@
      15.080000000000002
     ],
     "price": [
-     71573.59992499997,
-     96301.23914549999,
-     134778.78036599996
+     71691.79492499998,
+     96460.80239549998,
+     134979.71186599997
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.925,
-     15.41
-    ],
-    "price": [
-     63653.68425329999,
-     85353.00851689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     8.075,
-     16.41
-    ],
-    "price": [
-     71158.07360749997,
-     96537.78373649999,
-     135667.3958655
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -575,25 +645,11 @@
      14.430000000000001
     ],
     "price": [
-     64947.10108560924,
-     87987.7696815083,
-     124778.34027740739
+     65065.29608560924,
+     88147.3329315083,
+     124979.2717774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76517.89744829999,
-     99145.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -603,15 +659,71 @@
      15.080000000000002
     ],
     "price": [
-     72193.80665749998,
-     97085.77238649999,
-     135727.6401155
+     72312.00165749998,
+     97245.33563649998,
+     135928.5716155
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     14.430000000000001
+    ],
+    "price": [
+     76636.09244829998,
+     99305.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     8.075,
+     16.41
+    ],
+    "price": [
+     71276.26860749998,
+     96697.34698649998,
+     135868.32736549998
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.925,
+     15.41
+    ],
+    "price": [
+     63771.87925329999,
+     85512.57176689999,
+     122981.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "cool_fast": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.819999999999999
+    ],
+    "price": [
+     77777.30299899998,
+     102708.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -619,39 +731,11 @@
      15.080000000000002
     ],
     "price": [
-     73937.49992499998,
-     98074.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98233.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.925,
-     15.41
-    ],
-    "price": [
-     63653.68425329999,
-     85353.00851689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     8.075,
-     16.41
-    ],
-    "price": [
-     73521.97360749998,
-     98310.70873649999,
-     136849.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -661,25 +745,11 @@
      14.430000000000001
     ],
     "price": [
-     67311.00108560924,
-     89760.6946815083,
-     125960.29027740739
+     67429.19608560923,
+     89920.2579315083,
+     126161.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76517.89744829999,
-     99145.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -689,15 +759,71 @@
      15.080000000000002
     ],
     "price": [
-     74557.70665749998,
-     98858.69738649999,
-     136909.59011549997
+     74675.90165749998,
+     99018.26063649998,
+     137110.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     14.430000000000001
+    ],
+    "price": [
+     76636.09244829998,
+     99305.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     8.075,
+     16.41
+    ],
+    "price": [
+     73640.16860749997,
+     98470.27198649998,
+     137050.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.925,
+     15.41
+    ],
+    "price": [
+     63771.87925329999,
+     85512.57176689999,
+     122981.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "laser_ok": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.1850000000000005,
+     12.32
+    ],
+    "price": [
+     77777.30299899998,
+     102648.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -705,39 +831,11 @@
      12.58
     ],
     "price": [
-     73937.49992499998,
-     98014.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98173.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.3,
-     12.91
-    ],
-    "price": [
-     63653.68425329999,
-     84224.08351689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     7.7,
-     13.91
-    ],
-    "price": [
-     73521.97360749998,
-     98250.70873649999,
-     136849.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -747,25 +845,11 @@
      11.93
     ],
     "price": [
-     67311.00108560924,
-     89700.6946815083,
-     125960.29027740739
+     67429.19608560923,
+     89860.2579315083,
+     126161.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     5.885,
-     11.93
-    ],
-    "price": [
-     76517.89744829999,
-     97720.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -775,15 +859,71 @@
      12.58
     ],
     "price": [
-     74557.70665749998,
-     98798.69738649999,
-     136909.59011549997
+     74675.90165749998,
+     98958.26063649998,
+     137110.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     5.885,
+     11.93
+    ],
+    "price": [
+     76636.09244829998,
+     97880.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     7.7,
+     13.91
+    ],
+    "price": [
+     73640.16860749997,
+     98410.27198649998,
+     137050.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.3,
+     12.91
+    ],
+    "price": [
+     63771.87925329999,
+     84383.64676689998,
+     122981.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "both": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.1850000000000005,
+     12.32
+    ],
+    "price": [
+     77777.30299899998,
+     102648.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -791,39 +931,11 @@
      12.58
     ],
     "price": [
-     73937.49992499998,
-     98014.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98173.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.3,
-     12.91
-    ],
-    "price": [
-     63653.68425329999,
-     84224.08351689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     7.7,
-     13.91
-    ],
-    "price": [
-     73521.97360749998,
-     98250.70873649999,
-     136849.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -833,25 +945,11 @@
      11.93
     ],
     "price": [
-     67311.00108560924,
-     89700.6946815083,
-     125960.29027740739
+     67429.19608560923,
+     89860.2579315083,
+     126161.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     5.885,
-     11.93
-    ],
-    "price": [
-     76517.89744829999,
-     97720.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -861,15 +959,71 @@
      12.58
     ],
     "price": [
-     74557.70665749998,
-     98798.69738649999,
-     136909.59011549997
+     74675.90165749998,
+     98958.26063649998,
+     137110.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     5.885,
+     11.93
+    ],
+    "price": [
+     76636.09244829998,
+     97880.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     7.7,
+     13.91
+    ],
+    "price": [
+     73640.16860749997,
+     98410.27198649998,
+     137050.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.3,
+     12.91
+    ],
+    "price": [
+     63771.87925329999,
+     84383.64676689998,
+     122981.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "dump_fast": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.5600000000000005,
+     14.819999999999999
+    ],
+    "price": [
+     77777.30299899998,
+     102708.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -877,39 +1031,11 @@
      15.080000000000002
     ],
     "price": [
-     73937.49992499998,
-     98074.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98233.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.925,
-     15.41
-    ],
-    "price": [
-     63653.68425329999,
-     85353.00851689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     8.075,
-     16.41
-    ],
-    "price": [
-     73521.97360749998,
-     98310.70873649999,
-     136849.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -919,25 +1045,11 @@
      14.430000000000001
     ],
     "price": [
-     67311.00108560924,
-     89760.6946815083,
-     125960.29027740739
+     67429.19608560923,
+     89920.2579315083,
+     126161.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76517.89744829999,
-     99145.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -947,27 +1059,39 @@
      15.080000000000002
     ],
     "price": [
-     74557.70665749998,
-     98858.69738649999,
-     136909.59011549997
+     74675.90165749998,
+     99018.26063649998,
+     137110.52161549998
     ],
     "function": 0.9673410503150115,
     "safety": true
-   }
-  },
-  "field_fast": {
-   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
     "weeks": [
-     4.459999999999999,
-     6.695000000000002,
-     15.080000000000002
+     4.2,
+     6.135,
+     14.430000000000001
     ],
     "price": [
-     73937.49992499998,
-     98074.16414549999,
-     135960.73036599997
+     76636.09244829998,
+     99305.34746189998,
+     146844.5044755
     ],
-    "function": 0.9516763676411589,
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     8.075,
+     16.41
+    ],
+    "price": [
+     73640.16860749997,
+     98470.27198649998,
+     137050.2773655
+    ],
+    "function": 0.9791483623609768,
     "safety": true
    },
    "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
@@ -977,11 +1101,83 @@
      15.41
     ],
     "price": [
-     63653.68425329999,
-     85353.00851689998,
-     122780.08478049998
+     63771.87925329999,
+     85512.57176689999,
+     122981.01628049999
     ],
     "function": 0.6563328120684253,
+    "safety": true
+   }
+  },
+  "field_fast": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.370000000000001,
+     14.819999999999999
+    ],
+    "price": [
+     77777.30299899998,
+     102708.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.695000000000002,
+     15.080000000000002
+    ],
+    "price": [
+     74055.69492499997,
+     98233.72739549998,
+     136161.66186599998
+    ],
+    "function": 0.9516763676411589,
+    "safety": true
+   },
+   "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.24,
+     14.430000000000001
+    ],
+    "price": [
+     67429.19608560923,
+     89920.2579315083,
+     126161.2217774074
+    ],
+    "function": 0.7512057960996419,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     6.695000000000002,
+     15.080000000000002
+    ],
+    "price": [
+     74675.90165749998,
+     99018.26063649998,
+     137110.52161549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     6.135,
+     14.430000000000001
+    ],
+    "price": [
+     76636.09244829998,
+     99305.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
@@ -991,57 +1187,43 @@
      16.41
     ],
     "price": [
-     73521.97360749998,
-     98310.70873649999,
-     136849.34586549998
+     73640.16860749997,
+     98470.27198649998,
+     137050.2773655
     ],
     "function": 0.9791483623609768,
     "safety": true
    },
-   "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
     "weeks": [
-     4.2,
-     6.24,
-     14.430000000000001
+     5.2,
+     8.925,
+     15.41
     ],
     "price": [
-     67311.00108560924,
-     89760.6946815083,
-     125960.29027740739
+     63771.87925329999,
+     85512.57176689999,
+     122981.01628049999
     ],
-    "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     6.135,
-     14.430000000000001
-    ],
-    "price": [
-     76517.89744829999,
-     99145.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
-    "weeks": [
-     4.459999999999999,
-     6.695000000000002,
-     15.080000000000002
-    ],
-    "price": [
-     74557.70665749998,
-     98858.69738649999,
-     136909.59011549997
-    ],
-    "function": 0.9673410503150115,
+    "function": 0.6563328120684253,
     "safety": true
    }
   },
   "all_five": {
+   "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
+    "weeks": [
+     4.459999999999999,
+     5.395000000000001,
+     12.32
+    ],
+    "price": [
+     77777.30299899998,
+     102648.32560724998,
+     141389.25021549998
+    ],
+    "function": 0.9673410503150115,
+    "safety": true
+   },
    "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
     "weeks": [
      4.459999999999999,
@@ -1049,39 +1231,11 @@
      12.58
     ],
     "price": [
-     73937.49992499998,
-     98014.16414549999,
-     135960.73036599997
+     74055.69492499997,
+     98173.72739549998,
+     136161.66186599998
     ],
     "function": 0.9516763676411589,
-    "safety": true
-   },
-   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
-    "weeks": [
-     5.2,
-     8.3,
-     12.91
-    ],
-    "price": [
-     63653.68425329999,
-     84224.08351689998,
-     122780.08478049998
-    ],
-    "function": 0.6563328120684253,
-    "safety": true
-   },
-   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
-    "weeks": [
-     5.3,
-     7.0,
-     13.91
-    ],
-    "price": [
-     73521.97360749998,
-     98250.70873649999,
-     136849.34586549998
-    ],
-    "function": 0.9791483623609768,
     "safety": true
    },
    "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
@@ -1091,25 +1245,11 @@
      11.93
     ],
     "price": [
-     67311.00108560924,
-     89700.6946815083,
-     125960.29027740739
+     67429.19608560923,
+     89860.2579315083,
+     126161.2217774074
     ],
     "function": 0.7512057960996419,
-    "safety": true
-   },
-   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
-    "weeks": [
-     4.2,
-     5.885,
-     11.93
-    ],
-    "price": [
-     76517.89744829999,
-     97720.78421189997,
-     146643.5729755
-    ],
-    "function": 0.6598377681894086,
     "safety": true
    },
    "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": {
@@ -1119,11 +1259,53 @@
      12.58
     ],
     "price": [
-     74557.70665749998,
-     98798.69738649999,
-     136909.59011549997
+     74675.90165749998,
+     98958.26063649998,
+     137110.52161549998
     ],
     "function": 0.9673410503150115,
+    "safety": true
+   },
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": {
+    "weeks": [
+     4.2,
+     5.885,
+     11.93
+    ],
+    "price": [
+     76636.09244829998,
+     97880.34746189998,
+     146844.5044755
+    ],
+    "function": 0.6598377681894086,
+    "safety": true
+   },
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": {
+    "weeks": [
+     5.3,
+     7.0,
+     13.91
+    ],
+    "price": [
+     73640.16860749997,
+     98410.27198649998,
+     137050.2773655
+    ],
+    "function": 0.9791483623609768,
+    "safety": true
+   },
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": {
+    "weeks": [
+     5.2,
+     8.3,
+     12.91
+    ],
+    "price": [
+     63771.87925329999,
+     84383.64676689998,
+     122981.01628049999
+    ],
+    "function": 0.6563328120684253,
     "safety": true
    }
   }

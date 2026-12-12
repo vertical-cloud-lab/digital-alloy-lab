@@ -54,6 +54,9 @@ CONFIGS = {
 }
 
 
+PARTS_ROWS = ("Bought parts", "Freight inside listing prices", "Made parts", "BYU shop time")
+
+
 def dominated_by(r, front):
     """Front points at least as good on function, expected weeks and expected price, and better on one."""
     out = []
@@ -65,6 +68,12 @@ def dominated_by(r, front):
         if ge and gt:
             out.append(f)
     return out
+
+
+def _d(iso):
+    import datetime as dt
+    x = dt.date.fromisoformat(iso)
+    return f"{x:%b} {x.day}"
 
 
 def r500(x):
@@ -92,15 +101,20 @@ def main():
         if not ok:
             rows.append(dict(config=name, machine=c["machine"], text=c["text"], feasible=f"no: {why}"))
             continue
-        r = E.evaluate(d)
+        r = E.evaluate(d, detail=True)
         r["id"] = RF.design_id(d)
+        # the video's basis: bought parts + made parts + shop time (no tax, labor, contingency, kit-era safety
+        # items, cooling or field evaluation), for a like-for-like look at its cost column
+        basis = [sum(row[i] for row in r["rows"] if row[0].startswith(PARTS_ROWS)) for i in (1, 2, 3)]
         dom = dominated_by(r, front)
         best = min(dom, key=lambda f: f["price"][1]) if dom else None
         rows.append(dict(config=name, machine=c["machine"], text=c["text"], feasible="yes", id=r["id"],
                          safety="pass" if r["safety"] else ("if confirmed" if r["safety_if_confirmed"] else "fail"),
                          function=round(r["function"], 3), weeks_low=round(r["weeks"][0], 1),
                          weeks_exp=round(r["weeks"][1], 1), weeks_high=round(r["weeks"][2], 1),
-                         date_exp=r["date"][1], price_low=r500(r["price"][0]), price_exp=r500(r["price"][1]),
+                         date_exp=r["date"][1], date_low=r["date"][0], date_high=r["date"][2],
+                         parts_low=r500(basis[0]), parts_high=r500(basis[2]),
+                         price_low=r500(r["price"][0]), price_exp=r500(r["price"][1]),
                          price_high=r500(r["price"][2]), video_cost=c["video"][0], video_first_coupons=c["video"][1],
                          on_front="yes" if not dom else "no", n_dominating=len(dom),
                          cheapest_dominating=best["id"] if best else "",
@@ -117,18 +131,20 @@ def main():
           f"(../../fast-track/video/decision/README.md)); prices to the nearest $500, weeks are working weeks from a "
           "Monday Dec 14 order. The video's own numbers predate the safety kit, the cabinet build, cooling and the "
           "field evaluation, which this evaluator includes.", "",
-          "| Config | Machine | What | Safety | Function | Weeks (low / exp / high) | Price (low / exp / high) | "
-          "Video's cost and first coupons | On the front? |", "|---|---|---|---|---|---|---|---|---|"]
+          "| Config | Machine | What | Safety | Function | Weeks (low / exp / high) | Price, all-in (low / exp / high) | "
+          "Parts, made parts and shop (the video's basis) | Video's cost and first coupons | First coupons here (low to "
+          "high) | On the front? |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         if r["feasible"] != "yes":
-            md.append(f"| {r['config']} | {r['machine']} | {r['text']} | {r['feasible']} | | | | | |")
+            md.append(f"| {r['config']} | {r['machine']} | {r['text']} | {r['feasible']} | | | | | | | |")
             continue
         dom = ("yes" if r["on_front"] == "yes" else
                f"no: {r['n_dominating']} front points beat it; the cheapest is ${r['cheapest_dominating_price']:,} at "
                f"{r['cheapest_dominating_weeks']} weeks, function {r['cheapest_dominating_function']}")
         md.append(f"| **{r['config']}** | {r['machine']} | {r['text']} | {r['safety']} | {r['function']} | "
                   f"{r['weeks_low']} / {r['weeks_exp']} / {r['weeks_high']} | ${r['price_low']:,} / "
-                  f"${r['price_exp']:,} / ${r['price_high']:,} | {r['video_cost']}; {r['video_first_coupons']} | "
+                  f"${r['price_exp']:,} / ${r['price_high']:,} | ${r['parts_low']:,}-{r['parts_high']:,} | "
+                  f"{r['video_cost']}; {r['video_first_coupons']} | {_d(r['date_low'])} to {_d(r['date_high'])} | "
                   f"{dom} |")
     md += ["", "E (a new PRC 500 W, by quote) has no price, so it isn't evaluated."]
     (HERE / "video_configs.md").write_text("\n".join(md) + "\n")

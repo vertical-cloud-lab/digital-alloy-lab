@@ -49,7 +49,7 @@ XOM = {r["piece"]: r for r in read_csv(FT / "fab" / "out" / "xometry-quotes.csv"
 # Each kit line holds the first task that needs it (the order network's own task names).
 import os  # noqa: E402
 OSH_PICKUP = os.environ.get("FRONT_OSH_PICKUP", "1") == "1"   # OSH Cut is in Spanish Fork: picked up on the ship day
-FIX_REF = "7dd2f8c8"        # origin/claude/ft-fixturing-20261212, read 2026-12-12 ~19:10 UTC
+FIX_REF = "79ef30dc"        # origin/claude/ft-fixturing-20261212 ("stand merge re-runs, part 1": B9 is four plates), read 19:40 UTC
 T_BENCH, T_ARM, T_DUMP = "S1 optics bench assembled", "S2 interlocks wired and proven", "S2 FULL POWER INTO THE DUMP"
 T_PURGE, T_POWDER, T_BOX = "FT-0 purge and heat (O2 log)", "FT-0 FIRST TRACKS", "FT-0 assembled in the box"
 KIT = {   # id: (task its arrival holds, vendor key, why)
