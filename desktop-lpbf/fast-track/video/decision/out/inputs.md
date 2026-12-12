@@ -91,5 +91,5 @@
 | `xom.in_time` | {'usd': 17225.08, 'xometry': 31, 'sendcutsend': 9, 'made': 34} | computed | desktop-lpbf/fast-track/fab/out/xometry/totals.json: in_time: the cheapest option that arrives by each piece's need date |
 | `xom.least` | 15935.58 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.all_xometry_usd (cheapest lead time) |
 | `xom.not_priced` | 2 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: not_priced.pieces (the two Macor standoffs) |
-| `xom.pieces` | 74 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.pieces (of 73; the two Macor pieces not offered) |
+| `xom.pieces` | 74 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: least.pieces (of 76; the two Macor pieces not offered) |
 | `xom.standard` | 24200.84 | quoted | desktop-lpbf/fast-track/fab/out/xometry/totals.json: standard.all_xometry_usd |

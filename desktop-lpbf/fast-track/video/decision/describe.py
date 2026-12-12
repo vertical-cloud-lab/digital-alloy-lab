@@ -23,12 +23,15 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 
-TITLE = "Desktop LPBF fast track: which machine, laser and parts route? (decision video, PR 294)"
+TITLE = "Desktop LPBF fast track: which machine, laser and parts route? (decision video v2, PR 294)"
+# What version 2 corrects in the first upload (KZq7omeYP78, 2026-12-12 03:05 UTC).
+VERSION_NOTE = ("Version 2 (2026-12-12) corrects the first upload's dates for configuration F and what a 120 V laser "
+                "needs from the room: a 20 A circuit of its own.")
 
 ESTIMATE_WORDS = {
     "L1v1.lead_weeks": "a new 300 W laser's lead time (10 to 12 weeks)",
     "chiller.price": "the chiller's price ($1,000 to $2,500)",
-    "o2.cube": "the vacuum cube's oxygen level (under 100 ppm, on paper)",
+    "o2.cube": "the vacuum cube's oxygen level (under 100 ppm)",
     "prc.price": "the PRC lasers' price, duty and lead time (sold by quote)",
 }
 
@@ -81,13 +84,15 @@ def main():
         "Which machine, which laser, and which way to make the parts? A decision video for the desktop laser powder "
         "bed fusion (LPBF) fast track in vertical-cloud-lab/digital-alloy-lab, pull request 294: cost, schedule, "
         "performance and risk, six configurations side by side, and a recommendation. Every number on screen is "
-        "read from the repository's files as of 2026-12-12.",
+        "read from the repository's files (2026-12-12).",
+        "",
+        VERSION_NOTE,
         "",
         "Chapters",
         *chapters,
         "",
         "The six configurations (cost to the nearest $500; first coupons for an order on Mon Dec 14, 2026, early to "
-        "late end; B is the base, and each other one changes one thing):",
+        "late end; B changes A's parts route, C to E change B's laser, F changes A's machine):",
         *config_lines(),
         "",
         "Recommendation: B. Build FT-0 and grow it into FT-1, with flat parts cut at rush and two people in the shop "
@@ -99,10 +104,10 @@ def main():
         *sim_lines(),
         "",
         "Still estimates: every 316L number; the share of the beam the plate absorbs (30 to 60 %); "
-        + "; ".join(est) + "; the approvals' turnaround; D's shipping time.",
+        + "; ".join(est) + "; the approvals' turnaround; D's and F's dates.",
         "",
-        "Sources (public, in the repository):",
-        f"Video scripts, data tables, narration text and QA: {tree}/video/decision",
+        "Sources:",
+        f"Scripts, data, narration text and QA: {tree}/video/decision",
         f"The fast-track design study: {blob}/README.md",
         f"Simulations of every configuration: {tree}/analysis/out/configurations",
         f"Parts, prices and the three sourcing runs: {blob}/parts.csv and {tree}/sourcing",
@@ -111,9 +116,7 @@ def main():
         f"Flat-part redesign and its schedule: {blob}/flat/README.md",
         f"Room and power (CB 154): {blob}/day0/cb154-facility.md",
         "",
-        "Narration: Kokoro-82M (voice af_heart), an open text-to-speech model, not a recording of a person. "
-        "Assembly animations: from the CadQuery model, with collision-checked paths and each joint's visibility "
-        "measured (out/qa.md).",
+        "Narration: Kokoro-82M (voice af_heart), an open text-to-speech model, not a recording of a person.",
     ]
     text = "\n".join(lines)
     for ch in "<>":

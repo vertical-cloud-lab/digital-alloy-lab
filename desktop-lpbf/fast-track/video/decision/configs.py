@@ -1,18 +1,24 @@
 """The six configurations the video compares, each computed from data/*.csv (PR 294).
 
-B is the base. Every other configuration changes one thing, so a difference in the table has one cause:
+A is the plan as written. B changes its parts route, C, D and E change B's laser, and F changes A's machine, so a
+difference in the table has one cause:
 
     A  as written      FT-1 (Ø40 bed, then the three-bar bed), the planned used 400 W laser, every piece machined at BYU
     B  flat and rush   A with the flat redesign cut at OSH Cut's Priority Rush (the shop machines what stays machined)
     C  200 W first     B with the refurbished 200 W backup on 120 V; a 500 W laser later
     D  300 W on 120 V  B with an air-cooled IPG YLR-300-AC (used, from abroad; new is by quote)
     E  new 500 W       B with a new PRC-made 500 W single-mode laser (by quote)
-    F  vacuum cube     FT-1V: the Ø40 bed in the vacuum cube, with the planned laser
+    F  vacuum cube     FT-1V: the Ø40 bed in the vacuum cube, with the planned laser (built instead of FT-1)
 
 Cost = bought parts (with the monitoring set) + made parts (stock and outside orders) + shop time at $65/h, each
 low to high as fast_track.py gives them (shop time: the low hours to the expected hours). A laser swap takes out
 parts.csv's L1 line (and the chiller L10 when the new laser is air-cooled) and puts in the other laser's price with
 freight. Dates: first coupons for an order on Mon 2026-12-14, early and late end.
+
+F's cost is fast_track.costs()'s FT-1V "built on its own", so its dates are on the same basis: A's dates plus the
+working days by which FT-1V's first coupons follow FT-1's in fast_track.schedule() (cube_extra_wd(): 5 to 15). The
+mock order schedule's FT-1V dates (2027-02-05 to 2027-04-05) are a different plan: there the cube is ordered only
+after FT-0's oxygen log, and the path also buys the three-bar bed. They are kept as F's `fc_staged`.
 
 `python configs.py` writes out/configurations.csv and out/configurations.md (every column), and
 out/configurations-shown.md (the table as the video shows it, for the README and the report).
@@ -21,6 +27,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import math
 import re
 from pathlib import Path
 
@@ -51,6 +58,13 @@ def add_wd(d: dt.date, n: float) -> dt.date:
         if d.weekday() < 5 and d not in hol:
             k -= 1
     return d
+
+
+def cube_extra_wd():
+    """Working days by which FT-1V's first coupons follow FT-1's, early and late end, in fast_track.schedule()
+    (data/machines.csv: first_coupons_weeks_*, five working days a week; the late end rounded up)."""
+    v, t = pair(M["FT-1V"], "first_coupons_weeks"), pair(M["FT-1T3"], "first_coupons_weeks")
+    return tuple(int(math.ceil((a - b) * 5 - 1e-6)) for a, b in zip(v, t))
 
 
 def flat_hours_t3():
@@ -122,7 +136,8 @@ def build():
         risk="one used unit")
     cfg(id="C", name="200 W first", change="the 200 W backup now, 500 W later",
         machine="FT-1, Ø40 then three-bar bed", laser="L1b", laser_s="used 200 W", power=200, route="b",
-        bought=swap("L1b"), fc=fc_flat, fc_note="two people; no new circuit to wait for", sets="approvals",
+        bought=swap("L1b"), fc=fc_flat, fc_note="two people; a 120 V 20 A circuit free for the laser",
+        sets="approvals",
         circuit="120 V, 20 A", cooling="chiller", o2="100–1,000 ppm", pay="cards; PO for the stages",
         risk="label unread")
     po = (add_wd(order, PO_WAIT_WD[0]), add_wd(order, PO_WAIT_WD[1]))
@@ -140,11 +155,15 @@ def build():
         sets="the laser's quote", circuit="new 208/240 V", cooling="chiller", o2="100–1,000 ppm",
         pay="PO for the laser", risk="no price yet")
     vb = tuple(a + b for a, b in zip(pair(v, "cost_bought_parts"), pair(v, "cost_monitoring")))
-    fcv = F("ft1v.orders")
+    extra = cube_extra_wd()
+    fcv = (add_wd(fc_mach[0], extra[0]), add_wd(fc_mach[1], extra[1]))
     cfg(id="F", name="Vacuum cube", change="FT-1V instead of FT-1",
         machine="FT-1V, Ø40 bed in the cube", laser="L1", laser_s="used 400 W", power=400, route="a",
-        bought=vb, made=pair(v, "cost_made_parts_stock"), shop=pair(v, "cost_shop_time"), fc=fcv,
-        fc_note="as scheduled with machined parts", sets="the cube's parts and pump-down",
+        bought=vb, made=pair(v, "cost_made_parts_stock"), shop=pair(v, "cost_shop_time"), fc=fcv, fc_est=True,
+        fc_extra_wd=extra, fc_staged=F("ft1v.orders"),
+        fc_note=f"A's dates plus the {extra[0]} to {extra[1]} working days the cube adds in fast_track.py's "
+                "schedule; the cube ordered on the order day",
+        sets="the cube's parts and pump-down",
         circuit="new 208/240 V", cooling="chiller", o2="under 100 ppm", pay="POs: stages and cube",
         risk="cost and weeks")
     for c in out:

@@ -258,16 +258,16 @@
   "slide": "laser-prc",
   "passage": 1,
   "ratio": 1.0,
-  "said": "All are water-cooled, run on 220 volts, and are sold by quote: no price or lead time yet.",
-  "heard": "All are water cooled, run on 220 volts, and are sold by quote, no price or lead time yet.",
+  "said": "All are water-cooled and sold by quote: no price or lead time yet.",
+  "heard": "All are water-cooled and sold by quote, no price or lead time yet.",
   "differences": []
  },
  {
   "slide": "laser-120",
   "passage": 0,
-  "ratio": 0.952,
-  "said": "The last group runs on an ordinary 120 volt circuit. I P G's air-cooled 300 watt laser draws about 9 amps: no chiller, no new circuit. The sourcing run recommends it, unless the two-pole circuit is confirmed soon. But new, it is by quote, probably 10 to 12 weeks out, and the one used unit is abroad, sold as is.",
-  "heard": "The last group runs on an ordinary 120 volt circuit. IPG's air cooled 300 watt laser draws about nine amps. No chiller, no new circuit. The sourcing run recommends it unless the two pole circuit is confirmed soon. But new, it is by quote, probably 10 to 12 weeks out and the one used unit is abroad sold as is.",
+  "ratio": 0.953,
+  "said": "The last group runs on an ordinary 120 volt circuit. I P G's air-cooled 300 watt laser draws about 9 amps: no chiller, and no two-pole circuit. The sourcing run recommends it, unless the two-pole circuit is confirmed soon. But new, it is by quote, probably 10 to 12 weeks out, and the one used unit is abroad, sold as is.",
+  "heard": "The last group runs on an ordinary 120 volt circuit. IPG's air cooled 300 watt laser draws about nine amps, no chiller, and no two pole circuit. The sourcing run recommends it unless the two pole circuit is confirmed soon. But new, it is by quote, probably 10 to 12 weeks out and the one used unit is abroad sold as is.",
   "differences": [
    "i p g -> ipg",
    "9 -> nine"
@@ -308,20 +308,23 @@
  {
   "slide": "cb154",
   "passage": 0,
-  "ratio": 0.938,
-  "said": "The room matters as much as the laser. C B one fifty-four has 120 volt circuits, but no 208 or 240 volt circuit planned for a laser. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free. If not, Facilities must install one.",
-  "heard": "The room matters as much as the laser. CB-154 has 120 volt circuits, but no 208 or 240 volt circuit planned for a laser. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs into the atomizer instead so it may be free. If not, facilities must install one.",
+  "ratio": 0.93,
+  "said": "The room matters as much as the laser. C B one fifty-four has six 120 volt, 20 amp circuits, each assigned to an instrument, and no 208 or 240 volt circuit planned for a laser. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free. If not, Facilities must install one.",
+  "heard": "The room matters as much as the laser. CB-154 has 6 120 volt, 20 amp circuits, each assigned to an instrument, and no 208 or 240 volt circuit planned for a laser. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free. If not, facilities must install one.",
   "differences": [
-   "c b one fifty four -> cb 154"
+   "c b one fifty four -> cb 154",
+   "six -> 6"
   ]
  },
  {
   "slide": "chiller",
   "passage": 0,
-  "ratio": 1.0,
-  "said": "So the circuit and the cooling come with the laser. The planned 400 watt laser needs three circuits: the two-pole one, the machine's outlet, and one for the chiller it most likely needs. The 200 watt backup runs on 120 volts, but probably needs a chiller too. The air-cooled 300 watt laser needs two ordinary circuits and no chiller.",
-  "heard": "So the circuit and the cooling come with the laser. The planned 400 watt laser needs three circuits. The two pole one, the machine's outlet, and one for the chiller it most likely needs. The 200 watt backup runs on 120 volts, but probably needs a chiller too. The air cooled 300 watt laser needs two ordinary circuits and no chiller.",
-  "differences": []
+  "ratio": 0.989,
+  "said": "So the circuit and the cooling come with the laser. The planned 400 watt laser needs three circuits: the two-pole one, the machine's outlet, and one for the chiller it most likely needs. The 200 watt backup runs on 120 volts, but probably needs a chiller too. The air-cooled 300 watt laser needs two ordinary circuits and no chiller. But on 120 volts the laser still needs a 20 amp circuit of its own: one of the room's six, if Facilities frees it, or a new single-pole circuit.",
+  "heard": "so the circuit and the cooling come with the laser. The planned 400-watt laser needs three circuits. The two pole one, the machine's outlet, and one for the chiller it most likely needs. The 200-watt backup runs on 120 volts, but probably needs a chiller too. The air-cooled 300-watt laser needs two ordinary circuits and no chiller. But on 120 volts, the laser still needs a 20-amp circuit of its own. One of the room's six, if facilities freeze it, or a new single pole circuit.",
+  "differences": [
+   "frees -> freeze"
+  ]
  },
  {
   "slide": "flat",
@@ -557,21 +560,22 @@
  {
   "slide": "config-cost",
   "passage": 0,
-  "ratio": 0.951,
-  "said": "Cost first. The colors split the low estimate into bought parts, made parts and shop time, and the gray runs to the high estimate. Configurations eh to D all come to about 44 to 62 and a half thousand dollars: the laser swaps nearly cancel. E adds its laser's unknown price, and the vacuum cube adds 5,000 dollars or more.",
-  "heard": "Cost first. The colors split the low estimate into bought parts, made parts and shop time, and the gray runs to the high estimate. Configurations A to D all come to about 44 to 62 and a half thousand dollars. The laser swaps nearly cancel. E adds its lasers unknown price, and the vacuum cube adds $5,000 or more.",
+  "ratio": 0.952,
+  "said": "Cost first. The colors split the low estimate by kind, and the gray runs to the high estimate. B, C and D all come to about 44 to 62 and a half thousand dollars: the laser swaps nearly cancel. Configuration eh has a wider range, because more of its cost is shop time. E adds its laser's unknown price, and the vacuum cube costs 5,000 dollars to 9,000 dollars more than B.",
+  "heard": "Cost first. The colors split the low estimate by kind, and the gray runs to the high estimate. B, C, and D all come to about 44 to 62 and a half thousand dollars. The laser swaps nearly cancel. Configuration A has a wider range because more of its cost is shop time. E adds its lasers unknown price, and the vacuum cube costs $5,000 to $9,000 more than B.",
   "differences": [
    "eh -> a",
    "laser s -> lasers",
+   "dollars -> ",
    "dollars -> "
   ]
  },
  {
   "slide": "config-dates",
   "passage": 0,
-  "ratio": 0.98,
-  "said": "For first coupons, B and C come first, on January 6 at the earliest. Configuration eh waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube comes about a month later.",
-  "heard": "For first coupons, B and C come first on January 6 at the earliest. Configuration A waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube comes about a month later.",
+  "ratio": 0.981,
+  "said": "For first coupons, B and C come first, on January 6 at the earliest. Configuration eh waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube, ordered on Monday, comes one to three weeks after A.",
+  "heard": "For first coupons, B and C come first on January 6 at the earliest. Configuration A waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube ordered on Monday comes one to three weeks after A.",
   "differences": [
    "eh -> a"
   ]
@@ -609,8 +613,8 @@
   "slide": "otherwise",
   "passage": 0,
   "ratio": 0.954,
-  "said": "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. First coupons can wait ten to twelve weeks for a new laser, with no chiller and no electrical work: choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. And with two people free and no outside orders, configuration eh works, about a week slower.",
-  "heard": "A different choice wins in five cases. The circuit is not free or the 400 watt unit is gone. Choose C. First coupons can wait 10 to 12 weeks for new laser with no chiller and no electrical work. Choose D. A new laser with a warranty, E. Oxygen under 100 parts per million from the first build. F and with two people free and no outside orders, configuration A works about a week slower.",
+  "said": "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. First coupons can wait ten to twelve weeks for a new laser, with no chiller and no two-pole circuit: choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. And with two people free and no outside orders, configuration eh works, about a week slower.",
+  "heard": "A different choice wins in five cases. The circuit is not free or the 400 watt unit is gone. Choose C. First coupons can wait 10 to 12 weeks for new laser with no chiller and no two pole circuit. Choose D. A new laser with a warranty, E. Oxygen under 100 parts per million from the first build. F and with two people free and no outside orders, configuration A works about a week slower.",
   "differences": [
    "ten -> 10",
    "twelve -> 12",
@@ -621,9 +625,9 @@
  {
   "slide": "monday",
   "passage": 0,
-  "ratio": 0.928,
-  "said": "So on Monday: phone the laser's seller, and ask Facilities whether the heat exchanger's circuit is free. Those two answers choose between B and C. File the laser registration and the powder review. Order the flat sets at rush speed. Ask I P G to quote the 300 watt laser. And add the two diagonals and the hopper's shutter to the drawings.",
-  "heard": "So on Monday, phone the laser seller and ask facilities whether the heat exchanger circuit is free. Those two answers choose between B and C. File the laser registration and the powder review. Order the flat sets at rush speed. Ask IPG to quote the 300 watt laser and add the two diagonals and the hoppers shutter to the drawings.",
+  "ratio": 0.936,
+  "said": "So on Monday: phone the laser's seller, and ask Facilities whether the heat exchanger's circuit is free, and which 120 volt circuit a laser could use. Those answers choose between B and C. File the laser registration and the powder review. Order the flat sets at rush speed. Ask I P G to quote the 300 watt laser. And add the two diagonals and the hopper's shutter to the drawings.",
+  "heard": "So on Monday, phone the laser seller and ask facilities whether the heat exchanger circuit is free and which 120 volt circuit a laser could use. Those answers choose between B and C. File the laser registration and the powder review. Order the flat sets at rush speed. Ask IPG to quote the 300 watt laser and add the two diagonals and the hoppers shutter to the drawings.",
   "differences": [
    "s -> ",
    "s -> ",

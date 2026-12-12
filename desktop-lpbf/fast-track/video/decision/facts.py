@@ -266,7 +266,8 @@ def _from_data():
         import json
         t = json.loads(xt.read_text())
         X = "desktop-lpbf/fast-track/fab/out/xometry/totals.json: "
-        p("xom.pieces", t["least"]["pieces"], "quoted", X + "least.pieces (of 73; the two Macor pieces not offered)")
+        p("xom.pieces", t["least"]["pieces"], "quoted",
+          X + f"least.pieces (of {t['least']['pieces'] + t['not_priced']['pieces']}; the two Macor pieces not offered)")
         p("xom.least", t["least"]["all_xometry_usd"], "quoted", X + "least.all_xometry_usd (cheapest lead time)")
         p("xom.standard", t["standard"]["all_xometry_usd"], "quoted", X + "standard.all_xometry_usd")
         p("xom.fastest", t["fastest"]["all_xometry_usd"], "quoted", X + "fastest.all_xometry_usd")

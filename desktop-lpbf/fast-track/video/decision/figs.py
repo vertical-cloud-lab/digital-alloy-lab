@@ -180,8 +180,10 @@ def cooling_table():
         row("300 W, air-cooled", "L1v1", "100–240 V", ("120 V, 20 A", "good"), ("air", "good")),
         row("Used 500 W, air-cooled", "L1c", "sources differ", ("new 208/240 V", "warn"), ("air", "good")),
         row("New PRC 500 W", "L1p1", "220 V", ("new 208/240 V", "warn"), ("water", "warn")),
-    ], foot="* by the model's data sheet: this unit's label has not been read. Circuits in all: the laser's, the "
-            f"machine's 120 V outlet, and one for a chiller ({usd_range(*F('chiller.price'))}, an estimate).")
+    ], foot="* by the model's data sheet: this unit's label has not been read. Circuits in all: the laser's own, "
+            f"the machine's 120 V outlet, and one for a chiller ({usd_range(*F('chiller.price'))}, an estimate). "
+            "On 120 V the laser's circuit is one of the room's six if Facilities frees it, or a new single-pole "
+            "circuit.")
 
 
 def cooling_narration():
@@ -189,7 +191,8 @@ def cooling_narration():
     return ("So the circuit and the cooling come with the laser. The planned 400 watt laser needs three circuits: "
             "the two-pole one, the machine's outlet, and one for the chiller it most likely needs. The 200 watt "
             "backup runs on 120 volts, but probably needs a chiller too. The air-cooled 300 watt laser needs two "
-            "ordinary circuits and no chiller.")
+            "ordinary circuits and no chiller. But on 120 volts the laser still needs a 20 amp circuit of its "
+            "own: one of the room's six, if Facilities frees it, or a new single-pole circuit.")
 
 
 # ------------------------------------------------------------------------------------------------ made parts
@@ -443,15 +446,16 @@ def decide_slides():
         S.append(dict(id=id, chapter="decide", title=title, kind=kind, spec=spec, narration=narration,
                       **({"beats": beats} if beats else {})))
 
-    add("configs", "Six configurations: B is the base, and each other one changes one thing", "table",
+    add("configs", "Six configurations: B changes A's parts, C to E change B's laser, F changes A's machine",
+        "table",
         dict(cols=["Machine", "Laser", "Made parts"], label_w=430, row_h=112, highlight_row=1, rows=[
             dict(label=f"{c['id']}   {c['name']}",
                  cells=[{"A": "FT-1", "F": "FT-1V, vacuum cube"}.get(c["id"], "FT-1"), c["laser_s"],
                         {"a": "machined at BYU", "b": "flat, cut at rush"}[c["route"]]]) for c in cs]),
         "Six configurations cover the real choices. Configuration A is the plan as written: FT-1, the used 400 watt laser, "
         "every piece machined at BYU. B is the same with flat parts cut at rush speed. C, D and E change B's "
-        "laser: the 200 watt backup, a 300 watt laser on 120 volts, or a new 500 watt laser. F moves the bed "
-        "into the vacuum cube.")
+        "laser: the 200 watt backup, a 300 watt laser on 120 volts, or a new 500 watt laser. F is configuration "
+        "A with the bed moved into the vacuum cube.")
 
     # cost, split
     rows = []
@@ -464,18 +468,20 @@ def decide_slides():
             rows.append(dict(label=f"{c['id']}  {c['name']}", parts=[c["bought"][0], c["made"][0], c["shop"][0]],
                              high=c["total"][1], text=usd_range(*c["total"]), emph=c["id"] == RECO))
     b = by["B"]
-    add("config-cost", f"Five of the six cost about the same; only the vacuum cube adds "
-                       f"{usd(by['F']['total'][0] - b['total'][0])} or more", "chart",
+    # the cube against B, on the rounded totals the chart prints
+    f_more = tuple(r500(by["F"]["total"][i]) - r500(b["total"][i]) for i in (0, 1))
+    add("config-cost", f"Five of the six cost about the same; the vacuum cube costs {usd(f_more[0])} to "
+                       f"{usd(f_more[1])} more than B", "chart",
         dict(fn="stacked_bars", args=dict(rows=rows, series=["bought parts", "made parts", "shop time"],
                                           xlim=(0, 100000), ticks=[0, 20000, 40000, 60000],
                                           tick_labels=["$0", "$20,000", "$40,000", "$60,000"],
                                           note="Colored bar: the low estimate, by kind. Gray: up to the high "
                                                "estimate. E's laser is sold by quote.")),
-        "Cost first. The colors split the low estimate into bought parts, made parts and shop time, and the "
-        f"gray runs to the high estimate. Configurations A to D all come to about {say_k(*b['total'])}: the laser "
-        "swaps nearly "
-        "cancel. E adds its laser's unknown price, and the vacuum cube adds "
-        f"{say_usd(by['F']['total'][0] - b['total'][0])} or more.")
+        "Cost first. The colors split the low estimate by kind, and the "
+        f"gray runs to the high estimate. B, C and D all come to about {say_k(*b['total'])}: the laser swaps "
+        "nearly cancel. Configuration A has a wider range, because more of its cost is shop time. "
+        "E adds its laser's unknown price, and the vacuum cube costs "
+        f"{say_usd(f_more[0])} to {say_usd(f_more[1])} more than B.")
 
     # first coupons
     rows = []
@@ -485,15 +491,20 @@ def decide_slides():
         a, z = c["fc"]
         rows.append(dict(label=f"{c['id']}  {c['name']}", low=days(a), high=days(z), emph=c["id"] == RECO,
                          text=f"{date_s(a)} to {date_s(z)}" + (" (estimate)" if c.get("fc_est") else "")))
+    fa, ff = by["A"]["fc"], by["F"]["fc"]
+    staged = by["F"]["fc_staged"]
+    wk = [round((ff[i] - fa[i]).days / 7) for i in (0, 1)]          # the cube after A, in weeks, early and late
+    words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
     add("config-dates", f"B and C reach first coupons first, on {date_s(b['fc'][0])} at the earliest", "chart",
-        dict(fn="range_bars", args=dict(rows=rows, xlim=(0, 150), ticks=[0, 21, 42, 63, 84, 105],
-                                        tick_labels=["Dec 14", "Jan 4", "Jan 25", "Feb 15", "Mar 8", "Mar 29"],
-                                        marks=[(21, "3 weeks")], left=0.27,
-                                        note="Early end to late end. E is not drawn: its laser has no lead time "
-                                             "until it is quoted.")),
+        dict(fn="range_bars", args=dict(rows=rows, xlim=(0, 126), ticks=[0, 21, 42, 63, 84],
+                                        tick_labels=["Dec 14", "Jan 4", "Jan 25", "Feb 15", "Mar 8"],
+                                        marks=[(21, "3 weeks")], left=0.27, bottom=0.23,
+                                        note="Early end to late end. E has no date until its laser is quoted.\n"
+                                             "F: the cube ordered on Dec 14. Ordered after FT-0's oxygen log: "
+                                             f"{date_s(staged[0])} to {date_s(staged[1])}.")),
         f"For first coupons, B and C come first, on {say_date(b['fc'][0])} at the earliest. Configuration A waits for the "
         "shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is "
-        "quoted. The vacuum cube comes about a month later.")
+        f"quoted. The vacuum cube, ordered on Monday, comes {words[wk[0]]} to {words[wk[1]]} weeks after A.")
 
     S.extend(performance_slides(cs))
 
@@ -526,21 +537,22 @@ def decide_slides():
             dict(label="The shop has two people and no outside budget", cells=["A: machine it all"]),
         ]),
         "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. "
-        "First coupons can wait ten to twelve weeks for a new laser, with no chiller and no electrical work: "
+        "First coupons can wait ten to twelve weeks for a new laser, with no chiller and no two-pole circuit: "
         "choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. "
         "And with two people free and no outside orders, configuration A works, about a week slower.")
 
     add("monday", "What to do on Monday, December 14", "table",
         dict(cols=["Why"], label_w=1000, row_h=112, px=35, rows=[
             dict(label="1  Phone the 400 W laser's seller", cells=["one unit, 30-day guarantee"]),
-            dict(label="2  Ask Facilities about circuit 1PA-3,5", cells=["decides B or C"]),
+            dict(label="2  Ask Facilities about 1PA-3,5 and a 120 V circuit", cells=["decides B or C"]),
             dict(label="3  File the LSO and EHS requests", cells=["they are the critical path"]),
             dict(label="4  Order the flat sets at Priority Rush", cells=["in hand in 3 days"]),
             dict(label="5  Ask IPG to quote the YLR-300-AC", cells=["the laser to keep"]),
             dict(label="6  Draw two more diagonals and the hopper's shutter", cells=["the simulations' fixes"]),
         ]),
-        "So on Monday: phone the laser's seller, and ask Facilities whether the heat exchanger's circuit is free. "
-        "Those two answers choose between B and C. File the laser registration and the powder review. Order the "
+        "So on Monday: phone the laser's seller, and ask Facilities whether the heat exchanger's circuit is free, "
+        "and which 120 volt circuit a laser could use. "
+        "Those answers choose between B and C. File the laser registration and the powder review. Order the "
         "flat sets at rush speed. Ask IPG to quote the 300 watt laser. And add the two diagonals and the "
         "hopper's shutter to the drawings.")
 

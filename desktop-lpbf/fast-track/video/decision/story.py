@@ -211,17 +211,18 @@ def slides():
         dict(path=ev("laser-prc-max-elite-500.png"), border=True,
              chips=["Maxphotonics Elite MFSC 500", "M² ≤ 1.1, 10 µm core", "water-cooled, 220 V"]),
         ["PRC-made parts are now allowed. Three makers sell a new 500 watt single-mode laser for metal printing.",
-         "All are water-cooled, run on 220 volts, and are sold by quote: no price or lead time yet."],
+         "All are water-cooled and sold by quote: no price or lead time yet."],
         beats=[dict(path=ev("laser-prc-raycus-rfl-c500am.png"),
                     chips=["Raycus RFL-C500AM", "M² < 1.1, 14 µm core", "also: Huaray YFCW500"])])
 
     a = F("L1v1.amps")
-    add("laser-120", "laser", "On 120 V the choice is an air-cooled 300 W laser: no chiller, no new circuit", "image",
+    add("laser-120", "laser", "On 120 V the choice is an air-cooled 300 W laser: no chiller, no two-pole circuit",
+        "image",
         dict(path=ev("laser-120v-ipg-ylr-supply-table.png"), border=True,
              chips=["300 W, air-cooled", f"100–240 V, about {a:.0f} A at 120 V", "new: by quote",
                     f"used, from abroad: about {usd(F('L1v2.price'))}, as is"]),
         "The last group runs on an ordinary 120 volt circuit. IPG's air-cooled 300 watt laser draws about "
-        f"{a:.0f} amps: no chiller, no new circuit. The sourcing run recommends it, unless the two-pole circuit "
+        f"{a:.0f} amps: no chiller, and no two-pole circuit. The sourcing run recommends it, unless the two-pole circuit "
         f"is confirmed soon. But new, it is by quote, probably {F('L1v1.lead_weeks')[0]} to "
         f"{F('L1v1.lead_weeks')[1]} weeks out, and the one used unit is abroad, sold as is.")
 
@@ -231,13 +232,15 @@ def slides():
     # ------------------------------------------------------------------------------------------ 3 power
     add("cb154", "power", "CB 154 has 120 V outlets but no 208/240 V circuit planned for a laser", "tiles",
         dict(tiles=[
-            dict(label="120 V, 20 A circuits", value="there today", note="one planned for the Mastrex MX120"),
+            dict(label="120 V, 20 A circuits", value="six, all assigned",
+                 note="to the Mastrex MX120 and five instruments; a laser needs one of its own"),
             dict(label="208/240 V for a laser", value="none planned",
                  note="a Facilities request; no published turnaround", highlight=True),
             dict(label="Two-pole circuit 1PA-3,5", value="may be free",
                  note="put in for the atomizer's heat exchanger, which plugs into the atomizer"),
         ], foot="Source: day0/cb154-facility.md"),
-        "The room matters as much as the laser. CB 154 has 120 volt circuits, but no 208 or 240 volt circuit "
+        "The room matters as much as the laser. CB 154 has six 120 volt, 20 amp circuits, each assigned to an "
+        "instrument, and no 208 or 240 volt circuit "
         "planned for a laser. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs "
         "into the atomizer instead, so it may be free. If not, Facilities must install one.")
 
