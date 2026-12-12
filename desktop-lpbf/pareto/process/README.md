@@ -659,9 +659,11 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
   whose turret holds "an adjustable focusing input lens" (parts.csv L3, with no focal length given), so measure the
   beam after it, or take the lens out, and check the focus and spot with the guide laser before the first build.
 - **Listings:** eBay refuses this runner and the lab Pi's exit (one screenshot kept, no retry), so eBay prices are
-  as read on 2026-12-11 (parts.csv), as Google showed them today, or as PicClick's mirror of the listing showed
-  them through the rig (08:39–08:55Z; the Seoul laser and the head, lens, card and intelliSCAN listings again
-  at 10:34Z), and they are labeled. A mirror is not the listing: check it on eBay when ordering.
+  as read on 2026-12-11 (parts.csv), as Google showed them today, or as PicClick's mirror of the listing showed them
+  through the rig (08:39–08:55Z; the Seoul laser and the head, lens, card and intelliSCAN listings again at 10:34Z),
+  and they are labeled. A mirror is not the listing: check it on eBay when ordering. The listings' photos were
+  downloaded from PicClick's image server (the Seoul laser's at 10:41–10:43Z, the intelliSCAN's at 10:46Z, and the
+  recommended head's, lens's and card's at 10:53Z) and are cited, not committed.
   - **Seen through the rig:** Laser Resale, Aucto, Maverick, ReScience, Edmund, Thorlabs, Next Day Automation,
     OCO Industrial, the Raytools store, JPT's distributor and PicClick (its search pages; one "Popular" page
     returned an HTTP error at 06:54Z).
