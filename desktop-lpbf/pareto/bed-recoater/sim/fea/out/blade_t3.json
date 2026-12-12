@@ -1,0 +1,39 @@
+{
+ "bed": "t3",
+ "geometry": {
+  "hl": 30.0,
+  "hw": 57.0,
+  "hh": 95.0,
+  "vz": 30.0,
+  "slit": 1.5,
+  "arm": 54.0,
+  "z_car": -25.7,
+  "clamp_top": 42.0
+ },
+ "sheet_mm": 0.91,
+ "elements": 142287,
+ "load_x": {
+  "blade_nodes": 361,
+  "fixed_nodes": 981,
+  "elements": 142287,
+  "nodes": 271938,
+  "ux_um_per_N_mean": 18.99412091412742,
+  "uz_um_per_N_mean": -1.5965978504155125,
+  "ux_um_per_N_max": 23.7954,
+  "uz_um_per_N_max": 2.033782,
+  "ccx_ok": true
+ },
+ "load_z": {
+  "blade_nodes": 361,
+  "fixed_nodes": 981,
+  "elements": 142287,
+  "nodes": 271938,
+  "ux_um_per_N_mean": -1.5965978559556784,
+  "uz_um_per_N_mean": 16.76518230193906,
+  "ux_um_per_N_max": 1.9072390000000001,
+  "uz_um_per_N_max": 26.124930000000003,
+  "ccx_ok": true
+ },
+ "lift_N_for_30um": 1.148328435712555,
+ "x_drag_lifts_blade_um_per_N": -1.5965978504155125
+}
