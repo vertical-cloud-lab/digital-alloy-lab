@@ -86,7 +86,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    none either: no YLM-300/400, QUBE AC 300, TruFiber 300 or JPT CW-300, only small YLM modules, QCW units, a used
    YLM-200-AC at $4,200 and a 1 kW SPI (the searches are in LO-LAS-05 to -08's notes). A 2009 TruFiber 300 showed
    at GBP 4,950 on eBay UK in a snippet, input voltage unknown. A second used YLR-300-AC, "tested", showed at $7,500 in a snippet at
-   07:55Z, but PicClick no longer lists it. For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**,
+   07:55Z, but PicClick no longer lists it. PicClick's searches for "YLR-300", "YLR-200-AC" and "IPG 300W single
+   mode fiber laser" again at 10:10Z (through the rig) show no other single-mode 300 W unit: only the Seoul one,
+   the two 200 W units in LO-LAS-03's notes ($4,960 without its head, $5,999), multimode water-cooled
+   YLR-300-MM-WC units ($5,519–5,572) that can't make the small spot, QCW units and spare boards. For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**,
    $800 under L1's $2,099.99 (OCO Industrial M6861, "Used – Good Condition", 2 in stock, 30-day guarantee; read
    live through the lab rig at 08:33Z, [LO-LAS-11](options.csv)). Aucto and Surplus Record show the same price,
    probably for the same units. L1 itself (M6860, [LO-LAS-10](options.csv)) is still listed, 1 in stock, at a new
