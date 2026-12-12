@@ -56,7 +56,8 @@ SOURCES = {
     "justrite": "https://www.cplabsafety.com/gas-cylinder-process-stand-2-cylinder-capacity-steel-justrite/jp-35306",
 }
 
-SDS = 1.05                    # USGS ASCE 7-22, Risk Category II or III, site class Default: SDS 1.05, SD1 0.77, SDC D
+SDS = 1.05                    # USGS ASCE 7-22, Risk Category III, site class Default: Ss 1.50, S1 0.56, SMS 1.58, SM1 1.16,
+#                               SDS 1.05, SD1 0.77, SDC D (read 2026-12-12)
 IP = 1.0                      # argon is inert; nothing here is needed for life safety after an earthquake
 OMEGA = 2.0
 MU = 0.30                     # friction, steel or rubber glides on sealed concrete, and feet on maple (est.)

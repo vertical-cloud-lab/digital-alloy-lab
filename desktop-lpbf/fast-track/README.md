@@ -33,11 +33,30 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build), [`analysis/out/cfd/ft1t3.md`](analysis/out/cfd/ft1t3.md), [`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), [`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md) | FT-1T3 (2026-12-09): three tensile bars a build on FT-1, with its gas CFD, thermal FE and optics checks |
 | [`flat/`](flat/README.md), [`quotes/`](quotes/README.md) | 2026-12-11: FT-1's made parts redesigned as laser-cut, bent and stacked flat parts (DXF, STEP, checks, hours), instant quotes from OSH Cut and SendCutSend, and a 3-week schedule on the fastest options |
 | [`lean/`](lean/README.md) | 2026-12-12: the lean FT-1 (Ø40 bed only, monitoring deferred, Thorlabs piston stage) costed all-in with tax, labor, gas, powder and contingency, two made-parts variants, the cuts a $35,000 total would need, and the parts list by vendor |
+| [`analysis/out/fea/fixturing.md`](analysis/out/fea/fixturing.md) | 2026-12-12 (#409): how the machine is held to its bench and the room (the bench and B1–B10, in the CAD and `parts.csv`), the gantry and the fiber mast on their real fixturing (CalculiX), and the tip, push, earthquake and cylinder checks |
 
 ## Short answer
 
-Updated in round 3 (2026-11-28) and for FT-1T3 (2026-12-09). §0 lists what round 3 found, working through round 2's
-not-done list; §0a lists what round 2's detailed design changed.
+Updated in round 3 (2026-11-28), for FT-1T3 (2026-12-09) and for the fixturing (#409, 2026-12-12). §0 lists what
+round 3 found, working through round 2's not-done list; §0a lists what round 2's detailed design changed.
+
+- **Fixturing and stability (#409, 2026-12-12)** ([`fixturing.md`](analysis/out/fea/fixturing.md)).
+  - **The bench.** The machine now stands on a real bench, Global Industrial's 606987BL: 72 × 36 in., a 1-3/4 in.
+    maple top, anchored to the slab.
+  - **What holds it**, B1–B10 (about $1,500–2,000 a machine):
+    - foot plates under the front posts;
+    - hold-downs on the base frame;
+    - chocks for the laser;
+    - the fiber mast's base plate and a wall tie;
+    - the argon stand's anchors and a second restraint for each cylinder;
+    - the bench's floor anchors;
+    - base plates for the cabinet stand;
+    - knee braces in the base frame.
+  - **Stable: yes.** Every tip, push, earthquake (ASCE 7-22, seismic design category D at Provo) and BYU cylinder
+    check passes with these parts.
+  - **Stiff: no.** On the bench, the first mode that moves the spot on the bed by half the motion or more is at
+    36.4 Hz, against the 60 Hz minimum, and several modes sit in the fans' and pump's band.<!-- mk09-readme --> Only a
+    welded steel frame on a rigid stand clears 60 Hz: see decision 9.
 
 - **FT-1T3 (2026-12-09): three sub-size E8 tensile bars a build on FT-1**
   ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). FT-1's default bed is now a 112 × 51 mm plate in a
@@ -1008,7 +1027,7 @@ spot works.
 | The RTC4 won't run with this head (the 64-bit DLL exists: round 3) | ask the seller for the card's driver package; guide-laser test in week 1; correXion grid | the RTC5 with SCANLAB's XY2-100 converter (quote), or a Teensy XY2-100 controller (OPAL / DTU) |
 | Back reflection damages the used laser | the 30 mm lens offset; 50 W test on a bead-blasted plate watching the status bit; ask IPG about protection | tilt the head 3° (defocuses the edges ±1 mm) |
 | The shop can't give 8–12 hours a working day | book it on day 0 | send the plates and sheet parts out (fab/'s outsourced split) |
-| The scan-head frame rings (50 Hz braced as drawn; 60 Hz is the minimum) | build the g3 frame (the head's far side supported: 62 Hz in the FEA, bonded joints); tap-test the built frame before first light | a stiffer frame or the head on the deck's own posts |
+| The scan-head frame rings: on the anchored bench, the first mode that moves the spot on the bed by half the motion or more is at 36.4 Hz as drawn, against the 60 Hz minimum, with modes in the fans' and pump's band ([`fixturing.md`](analysis/out/fea/fixturing.md), #409) | tap-test the built frame on the anchored bench with the head on; an accelerometer on the head with the fans and the pump running | set the fans' speed away from the measured modes and keep the pump and chiller off the bench; for 60 Hz, a welded steel frame on a rigid stand (70 Hz in the FE) |
 | LSO or EHS approval takes longer than 3 weeks | ask on day 0 with the Class 1 layout | FT-0's bench work waits; mechanics go on |
 | The flow purge stalls above ~500 ppm | O₂ log on the first purge | better gasket; FT-1V's vacuum cube |
 | Fine Al powder won't feed from the moving hopper | test the hopper on the bench with the real powder in week 1–2 | a second vertical stage as a supply piston (one more Zaber X-VSR20A) |
@@ -1175,5 +1194,15 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
 9. **The gantry with real bolted joints** (round 3, [`struct.md`](analysis/out/fea/struct.md) 4c): the T-slot frame needs
    a low front diagonal, a back diagonal, a second bracket at each brace end and thick foot plates to reach 62 Hz, with
    little margin over the 60 Hz minimum. Build that and tap-test it, or go to a welded or doweled frame?
+   **#409 ([`fixturing.md`](analysis/out/fea/fixturing.md) §6):**
+   - **The 62 Hz doesn't hold.** It fixed the back posts at the support rail and took the feet as springs. With the
+     base frame and the real bench, the frame as drawn (with B10's knee braces) reaches 46.5 Hz on a rigid base and
+     36.4 Hz on the anchored bench.
+   - **The bench is the limit.** Neither more brackets, welding or doweling the aluminum frame, nor a steel plate in
+     the bench top reaches 60 Hz on it (35–54 Hz). A welded steel frame on a rigid stand does (70.1 Hz); that stand
+     isn't priced.
+   - **Recommended:** build the T-slot frame as drawn on the anchored bench for the first coupons, tap-test it on
+     arrival, and set the fans' speed away from its modes. Go to welded steel on a rigid stand only if the test or the
+     first tracks show the spot ringing.
 10. **Who sends the day-0 requests** in [`day0/`](day0/README.md) (LSO, EHS and the Fire Marshal, Physical Facilities,
     the sellers, Purchasing)? They need a BYU account and a person.

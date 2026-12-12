@@ -3,6 +3,12 @@
 The thermal cases (1-3: the heated cassette at 200 °C, warm-up, the laser's heat during a build) are in
 [`thermal.md`](thermal.md).
 
+**#409 (2026-12-12): the gantry on its real fixturing and bench.** Round 3's 4c below takes the feet as springs and
+fixes the back posts at the support rail. [`fixturing.md`](fixturing.md) adds the base frame under them, the foot
+plates, the hold-downs and the bench (Global Industrial 606987BL, anchored). The first mode that moves the spot on
+the bed by half the motion or more is then 36.4 Hz for the design as drawn (46.5 Hz on a rigid base), and only a
+welded steel frame on a rigid stand clears 60 Hz (70.1 Hz).
+
 ### Round 3 (2026-11-28): 4a, 4b and 4d on CAD v2, and the gantry's bolted joints
 
 Rounds 1-2 ran 4a, 4b and 4d on the round-1 model (v1, model `d117ba8`); only 4c used CAD v2. This round runs all

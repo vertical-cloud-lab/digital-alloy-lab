@@ -33,6 +33,8 @@ It extends the study in [`../README.md`](../README.md).
 | [`ft_render.py`](ft_render.py) → [`../img/cad-*.png`](../img/), [`../img/cad-progression.gif`](../img/cad-progression.gif) | renders |
 | [`vendor/laser-optics/`](vendor/laser-optics/) | #348: the laser source and beam path redrawn from drawings, listing photos and, for the beam dump, its maker's CAD (`lo_parts.py`, used by `ft_model.py` in every state; `lo_parts.py step` → `out/lo-*.step`), each part's grade and source ([`FIDELITY.md`](vendor/laser-optics/FIDELITY.md)), `fetch_sources.py` (URL + sha256 of every drawing, datasheet and photo, fetched to `/tmp`), `lo_render.py` → [`../img/lo-*.png`](../img/) (each part before and after), `lo_mass.py` → [`vendor/laser-optics/out/mass.md`](vendor/laser-optics/out/mass.md) (what MK-09 carries: 9.67 kg, not the FEA's 7.14), and `lo_keepouts.py` → [`vendor/laser-optics/out/keepouts.md`](vendor/laser-optics/out/keepouts.md) (where the head's and the laser's plugs and hoses go, for #352, and the room the laser's back and the fiber take behind the bench: 179 mm), and `lo_vendor_cad.py` → [`vendor/laser-optics/out/vendor_cad.md`](vendor/laser-optics/out/vendor_cad.md) (the dump against Standa's STEP, fetched to `/tmp`: its M8 × 1.25 ports, IoU 0.995) |
 | [`ft_doser.py`](ft_doser.py) | #363: FT-1's planned upgrade, #354's doser line on its fixed bridge, drawn with `build("FT-1", bed="t3", doser=True)` ([below](#the-merged-model-363-2026-12-10-the-doser-bridge-the-dumps-glands-and-what-is-still-open)) |
+| [`vendor/enclosure-frame/ef_fixture.py`](vendor/enclosure-frame/ef_fixture.py) | #409: the bench (Global Industrial 606987BL) and what holds the machine to it and to the room (B1–B8, B10; B9 is in `ft_electrical.stand`), shared with the FE ([below](#fixturing-to-the-bench-and-the-room-409-2026-12-12)) |
+| [`ft_fixture_check.py`](ft_fixture_check.py) → [`out/fixture-clashes.json`](out/fixture-clashes.json) | #409: the fixturing's clash check in every state (quick; `ft_checks.py`'s full run covers every part) |
 | [`out/grades.md`](out/grades.md) | #363: every part the six reconstructions' `FIDELITY.md` files still grade C or D, with why and what would raise it |
 | `out/ft-0.step`, `out/ft-1.step`, `out/ft-1v.step`, `out/ft-1-thorlabs.step` | the machines as STEP assemblies |
 
@@ -65,6 +67,40 @@ PyVista, python-fcl and trimesh.
 ![The five states](../img/cad-progression.png)
 
 ![Each state built up from the one before](../img/cad-progression.gif)
+
+## Fixturing to the bench and the room (#409, 2026-12-12)
+
+[`../analysis/out/fea/fixturing.md`](../analysis/out/fea/fixturing.md) has the parts, the FE and the stability checks.
+
+**The bench.** Every state now stands on a real one, Global Industrial's 606987BL (B1): 72 × 36 in., a 1-3/4 in.
+maple top, 2 in. square legs on glides, 36 in. high. It keeps the drawn bench's front and left edges and grows
+124 mm to the back and 323 mm to the right.
+
+**What holds things to it** (`ef_fixture.py`, one function a part, shared with `analysis/fea/ft_fixture.py`):
+
+| ID | Part | What it holds | Drawn by |
+|---|---|---|---|
+| B2 | foot plates | the front posts, in place of round 3's L feet | `front_foot_plates` |
+| B3 | M6 hold-downs | the base rails | `base_rail_bolts` |
+| B4 | six chocks into B8's inserts | the laser | `laser_chocks` |
+| B5 | a 1/2 in. base plate, and a tie from the wall onto the boom's back end (two M6) | the fiber mast | `mast_base`, `boom_wall_tie` |
+| B6 | anchors and a chain for each cylinder | the argon stand | `gv_parts` |
+| B7 | clips under the bench with Titen HD anchors | the bench, to the floor | `bench_floor_anchors` |
+| B9 | base plates | the cabinet stand | `ft_electrical.stand` |
+| B10 | eight knee braces | the base frame's support posts | `base_knee_supports` |
+
+`lo_parts.fiber_supports` adds a tie from the drop to the mast and makes the reel's disc 1/4 in. on four M6.
+
+**Clashes.** `ef_fixture.JOINTS` lists the designed contacts: bolts through plates, anchors through clips, brackets
+on posts. `ft_checks.py` reads them. [`ft_fixture_check.py`](ft_fixture_check.py) intersects every fixturing part
+with every part it touches ([`out/fixture-clashes.json`](out/fixture-clashes.json)). The parts are clash-free in
+S1, S2, FT-0, FT-1 and FT-1V. Two things moved to get there:
+- the LED drivers on the bench went in front of the right foot plate (`mon_parts.BENCH`);
+- B9's back plate got a 25 mm corner chamfer, for FT-1V's HEPA cradle.
+
+**Assumed, not measured:**
+- The wall is 146 mm behind the bench (`WALL_Y` 700).
+- The Zaber 48 V cord is drawn lying over a chock, the right foot plate and its bolt heads; it is not rerouted.
 
 ## The merged model (#363, 2026-12-10): the doser bridge, the dump's glands, and what is still open
 

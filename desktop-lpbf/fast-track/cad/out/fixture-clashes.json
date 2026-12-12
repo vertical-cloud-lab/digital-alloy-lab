@@ -1,0 +1,1079 @@
+{
+ "S1": {
+  "parts": 182,
+  "fixturing": [
+   "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+   "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+   "Bench leveling feet, 1/2-13 (B1)",
+   "Bench anchor clips: 3 x 3 x 3/8 in. steel angle, 2-1/2 in. wide (4) (B7)",
+   "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+   "Bench floor anchors: 3/8 in. Simpson Titen HD THD37300H through the clips (4) (B7)",
+   "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+   "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+   "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+   "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+   "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+   "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+   "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+   "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+   "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+   "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+   "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+   "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4)",
+   "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+   "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+   "Fiber supports: 80/20 30-4302 brackets (7) (L12)",
+   "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+   "Fiber supports: 13117 T-nuts (10) (L12)",
+   "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+   "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+   "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+   "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+   "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+   "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+   "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+   "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+   "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+   "Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+   "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+   "Keep-out: the process fiber's spare coil (a 5 m fiber: 3.1 m, R 172.4), wound on its reel on the support mast",
+   "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+   "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+   "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+   "Cabinet stand brackets on the base plates: 80/20 30-4302 (4), 30-4336 (2) (B9)",
+   "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+   "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)"
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "volume_mm3": 17874.4,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "volume_mm3": 7540.8,
+    "why": "M6 up through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+    "volume_mm3": 4401.0,
+    "why": "into E-Z Lok inserts in the top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "volume_mm3": 8937.2,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "volume_mm3": 13405.8,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+    "b": "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+    "volume_mm3": 1084.8,
+    "why": "3/8-16 through both walls of each leg"
+   },
+   {
+    "a": "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+    "b": "Bench leveling feet, 1/2-13 (B1)",
+    "volume_mm3": 3217.6,
+    "why": "each glide's 1/2-13 stud in its foot plate's nut"
+   },
+   {
+    "a": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "b": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "volume_mm3": 276.5,
+    "why": "flat heads countersunk in the plate; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "b": "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+    "volume_mm3": 4021.2,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Gantry uprights",
+    "volume_mm3": 1031.6,
+    "why": "M12 into the post's end tap"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "volume_mm3": 678.6,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 393.0,
+    "why": "M6 into the base rail's bottom slot"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+    "volume_mm3": 1017.9,
+    "why": "M6 into the T-nuts"
+   },
+   {
+    "a": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "b": "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+    "volume_mm3": 4818.6,
+    "why": "M8 into the T-nuts"
+   },
+   {
+    "a": "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 102.6,
+    "why": "flat head in the mast's end bore; bracket screws in its slots"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: 13117 T-nuts (10) (L12)",
+    "volume_mm3": 1906.8,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+    "volume_mm3": 718.2,
+    "why": "the disc's screws through it"
+   },
+   {
+    "a": "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 452.4,
+    "why": "its flat head countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "b": "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+    "volume_mm3": 2010.6,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "b": "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+    "volume_mm3": 317.8,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+    "b": "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+    "volume_mm3": 378.7,
+    "why": "anchors through the channel"
+   },
+   {
+    "a": "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+    "b": "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+    "volume_mm3": 1608.8,
+    "why": "bolts through the angle"
+   },
+   {
+    "a": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+    "b": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "volume_mm3": 1809.6,
+    "why": "flat heads countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "b": "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+    "volume_mm3": 3015.9,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand: two 30 mm T-slot uprights",
+    "volume_mm3": 294.5,
+    "why": "M8 flat heads in the uprights' end bores; bracket screws in their slots"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)",
+    "volume_mm3": 1271.2,
+    "why": "bracket screws into the T-nuts"
+   }
+  ],
+  "utc": "2026-12-12 10:32"
+ },
+ "S2": {
+  "parts": 272,
+  "fixturing": [
+   "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+   "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+   "Bench leveling feet, 1/2-13 (B1)",
+   "Bench anchor clips: 3 x 3 x 3/8 in. steel angle, 2-1/2 in. wide (4) (B7)",
+   "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+   "Bench floor anchors: 3/8 in. Simpson Titen HD THD37300H through the clips (4) (B7)",
+   "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+   "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+   "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+   "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+   "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+   "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+   "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+   "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+   "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+   "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+   "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+   "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4)",
+   "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+   "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+   "Fiber supports: 80/20 30-4302 brackets (7) (L12)",
+   "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+   "Fiber supports: 13117 T-nuts (10) (L12)",
+   "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+   "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+   "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+   "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+   "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+   "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+   "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+   "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+   "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+   "Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+   "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+   "Keep-out: the process fiber's spare coil (a 5 m fiber: 3.1 m, R 172.4), wound on its reel on the support mast",
+   "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+   "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+   "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+   "Cabinet stand brackets on the base plates: 80/20 30-4302 (4), 30-4336 (2) (B9)",
+   "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+   "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)"
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "volume_mm3": 17874.4,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "volume_mm3": 7540.8,
+    "why": "M6 up through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+    "volume_mm3": 4401.0,
+    "why": "into E-Z Lok inserts in the top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "volume_mm3": 8937.2,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "volume_mm3": 13405.8,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+    "b": "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+    "volume_mm3": 1084.8,
+    "why": "3/8-16 through both walls of each leg"
+   },
+   {
+    "a": "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+    "b": "Bench leveling feet, 1/2-13 (B1)",
+    "volume_mm3": 3217.6,
+    "why": "each glide's 1/2-13 stud in its foot plate's nut"
+   },
+   {
+    "a": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "b": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "volume_mm3": 276.5,
+    "why": "flat heads countersunk in the plate; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "b": "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+    "volume_mm3": 4021.2,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Gantry uprights",
+    "volume_mm3": 1031.6,
+    "why": "M12 into the post's end tap"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "volume_mm3": 678.6,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 393.0,
+    "why": "M6 into the base rail's bottom slot"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+    "volume_mm3": 1017.9,
+    "why": "M6 into the T-nuts"
+   },
+   {
+    "a": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "b": "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+    "volume_mm3": 4818.6,
+    "why": "M8 into the T-nuts"
+   },
+   {
+    "a": "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 102.6,
+    "why": "flat head in the mast's end bore; bracket screws in its slots"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: 13117 T-nuts (10) (L12)",
+    "volume_mm3": 1906.8,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+    "volume_mm3": 718.2,
+    "why": "the disc's screws through it"
+   },
+   {
+    "a": "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 452.4,
+    "why": "its flat head countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "b": "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+    "volume_mm3": 2010.6,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "b": "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+    "volume_mm3": 317.8,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+    "b": "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+    "volume_mm3": 378.7,
+    "why": "anchors through the channel"
+   },
+   {
+    "a": "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+    "b": "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+    "volume_mm3": 1608.8,
+    "why": "bolts through the angle"
+   },
+   {
+    "a": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+    "b": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "volume_mm3": 1809.6,
+    "why": "flat heads countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "b": "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+    "volume_mm3": 3015.9,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand: two 30 mm T-slot uprights",
+    "volume_mm3": 294.5,
+    "why": "M8 flat heads in the uprights' end bores; bracket screws in their slots"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)",
+    "volume_mm3": 1271.2,
+    "why": "bracket screws into the T-nuts"
+   }
+  ],
+  "utc": "2026-12-12 10:33"
+ },
+ "FT-0": {
+  "parts": 490,
+  "fixturing": [
+   "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+   "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+   "Bench leveling feet, 1/2-13 (B1)",
+   "Bench anchor clips: 3 x 3 x 3/8 in. steel angle, 2-1/2 in. wide (4) (B7)",
+   "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+   "Bench floor anchors: 3/8 in. Simpson Titen HD THD37300H through the clips (4) (B7)",
+   "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+   "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+   "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+   "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+   "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+   "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+   "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+   "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+   "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+   "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+   "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+   "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4)",
+   "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+   "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+   "Fiber supports: 80/20 30-4302 brackets (7) (L12)",
+   "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+   "Fiber supports: 13117 T-nuts (10) (L12)",
+   "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+   "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+   "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+   "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+   "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+   "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+   "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+   "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+   "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+   "Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+   "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+   "Keep-out: the process fiber's spare coil (a 5 m fiber: 3.1 m, R 172.4), wound on its reel on the support mast",
+   "Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): anchors",
+   "Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): chains",
+   "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+   "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+   "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+   "Cabinet stand brackets on the base plates: 80/20 30-4302 (4), 30-4336 (2) (B9)",
+   "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+   "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)"
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "volume_mm3": 17874.4,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "volume_mm3": 7540.8,
+    "why": "M6 up through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+    "volume_mm3": 4401.0,
+    "why": "into E-Z Lok inserts in the top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "volume_mm3": 8937.2,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "volume_mm3": 13405.8,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+    "b": "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+    "volume_mm3": 1084.8,
+    "why": "3/8-16 through both walls of each leg"
+   },
+   {
+    "a": "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+    "b": "Bench leveling feet, 1/2-13 (B1)",
+    "volume_mm3": 3217.6,
+    "why": "each glide's 1/2-13 stud in its foot plate's nut"
+   },
+   {
+    "a": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "b": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "volume_mm3": 276.5,
+    "why": "flat heads countersunk in the plate; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "b": "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+    "volume_mm3": 4021.2,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Gantry uprights",
+    "volume_mm3": 1031.6,
+    "why": "M12 into the post's end tap"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "volume_mm3": 678.6,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 393.0,
+    "why": "M6 into the base rail's bottom slot"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+    "volume_mm3": 1017.9,
+    "why": "M6 into the T-nuts"
+   },
+   {
+    "a": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "b": "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+    "volume_mm3": 4818.6,
+    "why": "M8 into the T-nuts"
+   },
+   {
+    "a": "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 102.6,
+    "why": "flat head in the mast's end bore; bracket screws in its slots"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: 13117 T-nuts (10) (L12)",
+    "volume_mm3": 1906.8,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+    "volume_mm3": 718.2,
+    "why": "the disc's screws through it"
+   },
+   {
+    "a": "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 452.4,
+    "why": "its flat head countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "b": "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+    "volume_mm3": 2010.6,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "b": "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+    "volume_mm3": 317.8,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+    "b": "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+    "volume_mm3": 378.7,
+    "why": "anchors through the channel"
+   },
+   {
+    "a": "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+    "b": "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+    "volume_mm3": 1608.8,
+    "why": "bolts through the angle"
+   },
+   {
+    "a": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+    "b": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "volume_mm3": 1809.6,
+    "why": "flat heads countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "b": "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+    "volume_mm3": 3015.9,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand: two 30 mm T-slot uprights",
+    "volume_mm3": 294.5,
+    "why": "M8 flat heads in the uprights' end bores; bracket screws in their slots"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)",
+    "volume_mm3": 1271.2,
+    "why": "bracket screws into the T-nuts"
+   }
+  ],
+  "utc": "2026-12-12 10:34"
+ },
+ "FT-1": {
+  "parts": 584,
+  "fixturing": [
+   "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+   "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+   "Bench leveling feet, 1/2-13 (B1)",
+   "Bench anchor clips: 3 x 3 x 3/8 in. steel angle, 2-1/2 in. wide (4) (B7)",
+   "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+   "Bench floor anchors: 3/8 in. Simpson Titen HD THD37300H through the clips (4) (B7)",
+   "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+   "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+   "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+   "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+   "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+   "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+   "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+   "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+   "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+   "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+   "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+   "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4)",
+   "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+   "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+   "Fiber supports: 80/20 30-4302 brackets (7) (L12)",
+   "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+   "Fiber supports: 13117 T-nuts (10) (L12)",
+   "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+   "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+   "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+   "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+   "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+   "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+   "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+   "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+   "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+   "Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+   "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+   "Keep-out: the process fiber's spare coil (a 5 m fiber: 3.1 m, R 172.4), wound on its reel on the support mast",
+   "Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): anchors",
+   "Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): chains",
+   "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+   "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+   "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+   "Cabinet stand brackets on the base plates: 80/20 30-4302 (4), 30-4336 (2) (B9)",
+   "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+   "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)"
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "volume_mm3": 17874.4,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "volume_mm3": 7540.8,
+    "why": "M6 up through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+    "volume_mm3": 4401.0,
+    "why": "into E-Z Lok inserts in the top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "volume_mm3": 8937.2,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "volume_mm3": 13405.8,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+    "b": "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+    "volume_mm3": 1084.8,
+    "why": "3/8-16 through both walls of each leg"
+   },
+   {
+    "a": "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+    "b": "Bench leveling feet, 1/2-13 (B1)",
+    "volume_mm3": 3217.6,
+    "why": "each glide's 1/2-13 stud in its foot plate's nut"
+   },
+   {
+    "a": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "b": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "volume_mm3": 276.5,
+    "why": "flat heads countersunk in the plate; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 4538.5,
+    "why": "the cord laid over the foot plate (drawn flat)"
+   },
+   {
+    "a": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "b": "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+    "volume_mm3": 4021.2,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 252.0,
+    "why": "the cord laid over the plate's bolt heads (drawn flat)"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Gantry uprights",
+    "volume_mm3": 1031.6,
+    "why": "M12 into the post's end tap"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "volume_mm3": 678.6,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 393.0,
+    "why": "M6 into the base rail's bottom slot"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+    "volume_mm3": 1017.9,
+    "why": "M6 into the T-nuts"
+   },
+   {
+    "a": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "b": "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+    "volume_mm3": 4818.6,
+    "why": "M8 into the T-nuts"
+   },
+   {
+    "a": "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4)",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 1570.8,
+    "why": "the cord laid over the chock's 1/4 in. leg (drawn flat)"
+   },
+   {
+    "a": "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 102.6,
+    "why": "flat head in the mast's end bore; bracket screws in its slots"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: 13117 T-nuts (10) (L12)",
+    "volume_mm3": 1906.8,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+    "volume_mm3": 718.2,
+    "why": "the disc's screws through it"
+   },
+   {
+    "a": "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 452.4,
+    "why": "its flat head countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "b": "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+    "volume_mm3": 2010.6,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "b": "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+    "volume_mm3": 317.8,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+    "b": "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+    "volume_mm3": 378.7,
+    "why": "anchors through the channel"
+   },
+   {
+    "a": "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+    "b": "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+    "volume_mm3": 1608.8,
+    "why": "bolts through the angle"
+   },
+   {
+    "a": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+    "b": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "volume_mm3": 1809.6,
+    "why": "flat heads countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "b": "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+    "volume_mm3": 3015.9,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand: two 30 mm T-slot uprights",
+    "volume_mm3": 294.5,
+    "why": "M8 flat heads in the uprights' end bores; bracket screws in their slots"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)",
+    "volume_mm3": 1271.2,
+    "why": "bracket screws into the T-nuts"
+   }
+  ],
+  "utc": "2026-12-12 10:36"
+ },
+ "FT-1V": {
+  "parts": 606,
+  "fixturing": [
+   "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+   "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+   "Bench leveling feet, 1/2-13 (B1)",
+   "Bench anchor clips: 3 x 3 x 3/8 in. steel angle, 2-1/2 in. wide (4) (B7)",
+   "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+   "Bench floor anchors: 3/8 in. Simpson Titen HD THD37300H through the clips (4) (B7)",
+   "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+   "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+   "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+   "Front-post brackets on the foot plates: 80/20 30-4302 (4) (B2)",
+   "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+   "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+   "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+   "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+   "Base-frame knee braces: 80/20 30-2565 45 degree supports (8), two at each support post (B10)",
+   "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+   "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+   "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4)",
+   "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+   "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+   "Fiber supports: 80/20 30-4302 brackets (7) (L12)",
+   "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+   "Fiber supports: 13117 T-nuts (10) (L12)",
+   "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+   "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+   "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+   "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+   "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+   "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+   "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+   "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+   "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+   "Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)",
+   "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+   "Keep-out: the process fiber's spare coil (a 5 m fiber: 3.1 m, R 172.4), wound on its reel on the support mast",
+   "Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): anchors",
+   "Argon stand: 3/8 in. Simpson Titen HD THD37400H anchors (4), 3/16 in. chains, one a cylinder (B6): chains",
+   "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+   "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+   "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+   "Cabinet stand brackets on the base plates: 80/20 30-4302 (4), 30-4336 (2) (B9)",
+   "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+   "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)"
+  ],
+  "clashes": [],
+  "contacts": [
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "volume_mm3": 17874.4,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "volume_mm3": 7540.8,
+    "why": "M6 up through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8)",
+    "volume_mm3": 4401.0,
+    "why": "into E-Z Lok inserts in the top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "volume_mm3": 8937.2,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+    "b": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "volume_mm3": 13405.8,
+    "why": "M8 through the bench top"
+   },
+   {
+    "a": "Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+    "b": "Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7)",
+    "volume_mm3": 1084.8,
+    "why": "3/8-16 through both walls of each leg"
+   },
+   {
+    "a": "Bench foot plates, 2-1/2 in. square, with anchor holes (B1)",
+    "b": "Bench leveling feet, 1/2-13 (B1)",
+    "volume_mm3": 3217.6,
+    "why": "each glide's 1/2-13 stud in its foot plate's nut"
+   },
+   {
+    "a": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "b": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "volume_mm3": 276.5,
+    "why": "flat heads countersunk in the plate; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2)",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 4538.5,
+    "why": "the cord laid over the foot plate (drawn flat)"
+   },
+   {
+    "a": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "b": "Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2)",
+    "volume_mm3": 4021.2,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 252.0,
+    "why": "the cord laid over the plate's bolt heads (drawn flat)"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Gantry uprights",
+    "volume_mm3": 1031.6,
+    "why": "M12 into the post's end tap"
+   },
+   {
+    "a": "Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2)",
+    "b": "Front-post bracket T-nuts: 80/20 13129 (4) (B2)",
+    "volume_mm3": 678.6,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 393.0,
+    "why": "M6 into the base rail's bottom slot"
+   },
+   {
+    "a": "Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3)",
+    "b": "Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3)",
+    "volume_mm3": 1017.9,
+    "why": "M6 into the T-nuts"
+   },
+   {
+    "a": "Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10)",
+    "b": "Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",
+    "volume_mm3": 4818.6,
+    "why": "M8 into the T-nuts"
+   },
+   {
+    "a": "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4)",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 1570.8,
+    "why": "the cord laid over the chock's 1/4 in. leg (drawn flat)"
+   },
+   {
+    "a": "Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 102.6,
+    "why": "flat head in the mast's end bore; bracket screws in its slots"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: 13117 T-nuts (10) (L12)",
+    "volume_mm3": 1906.8,
+    "why": "screws threaded into the T-nuts"
+   },
+   {
+    "a": "Fiber supports: M6 button heads (14), the disc's four among them (L12)",
+    "b": "Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)",
+    "volume_mm3": 718.2,
+    "why": "the disc's screws through it"
+   },
+   {
+    "a": "Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+    "b": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "volume_mm3": 452.4,
+    "why": "its flat head countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5)",
+    "b": "Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5)",
+    "volume_mm3": 2010.6,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5)",
+    "b": "Fiber mast bracket T-nuts: 80/20 13117 (2) (B5)",
+    "volume_mm3": 317.8,
+    "why": "bracket screws into the T-nuts"
+   },
+   {
+    "a": "Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700)",
+    "b": "Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5)",
+    "volume_mm3": 378.7,
+    "why": "anchors through the channel"
+   },
+   {
+    "a": "Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5)",
+    "b": "Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5)",
+    "volume_mm3": 1608.8,
+    "why": "bolts through the angle"
+   },
+   {
+    "a": "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)",
+    "b": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "volume_mm3": 1809.6,
+    "why": "flat heads countersunk; bracket screws in its M6 taps"
+   },
+   {
+    "a": "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)",
+    "b": "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+    "volume_mm3": 3015.9,
+    "why": "washers and nuts on the bolts"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand: two 30 mm T-slot uprights",
+    "volume_mm3": 294.5,
+    "why": "M8 flat heads in the uprights' end bores; bracket screws in their slots"
+   },
+   {
+    "a": "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)",
+    "b": "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)",
+    "volume_mm3": 1271.2,
+    "why": "bracket screws into the T-nuts"
+   }
+  ],
+  "utc": "2026-12-12 10:38"
+ }
+}
