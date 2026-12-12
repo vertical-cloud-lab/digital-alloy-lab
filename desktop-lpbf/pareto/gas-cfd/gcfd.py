@@ -172,20 +172,23 @@ def build_mesh(s: dict, f: float):
         xsegs = [(0.0, 1.0, 1, 1.0)]
     elif mode == "cell":
         half = n["pitch"] / 2
-        a = n["h"] / 2
+        a = (n.get("jet_w") or n["h"]) / 2
         xb = [0.0, a, half]
         xsegs = axis_nodes(xb, sx)
     else:
         xb = [0.0, lay["pw"] / 2, n["w"] / 2, c["w"] / 2, lay["xn"], lay["xc"], ch["xh"]]
         if n.get("profile"):
             xb += [px for px in n["profile"]["edges"] if 0 < px < n["w"] / 2]
-        if n["kind"] == "jets":   # a row of square holes across the half domain
+        if n["kind"] == "jets":   # a row of orifices (jet_w wide, h tall) across the half domain
+            jw = n.get("jet_w") or n["h"]
             k = 0
             while True:
                 xc0 = (k + 0.5) * n["pitch"] if n.get("stagger") else k * n["pitch"]
-                if xc0 - n["h"] / 2 >= n["w"] / 2:
+                if xc0 - jw / 2 >= n["w"] / 2:
                     break
-                xb += [max(0.0, xc0 - n["h"] / 2), xc0 + n["h"] / 2]
+                xb += [max(0.0, xc0 - jw / 2), xc0 + jw / 2]
+                if n.get("fan_deg"):          # columns across a fanned orifice
+                    xb += [xc0 + jw / 2 * t for t in (-0.5, 0.0, 0.5) if xc0 + jw / 2 * t > 0]
                 k += 1
         xb = [x for x in xb if 0 <= x <= ch["xh"]]
         xsegs = axis_nodes(xb, sx, [x for x in xex if 0 < x < ch["xh"]])
@@ -219,13 +222,14 @@ def build_mesh(s: dict, f: float):
         if mode == "2d":
             return 0
         if n["kind"] == "jets":
+            jw = n.get("jet_w") or n["h"]
             if mode == "cell":
-                return 0 if xm < n["h"] / 2 else None
+                return 0 if xm < jw / 2 else None
             p = n["pitch"]
             off = 0.5 * p if n.get("stagger") else 0.0
             kk = round((xm - off) / p)
             xc0 = off + kk * p
-            if abs(xm - xc0) < n["h"] / 2 and xc0 - n["h"] / 2 < n["w"] / 2:
+            if abs(xm - xc0) < jw / 2 and xc0 - jw / 2 < n["w"] / 2:
                 return i
             return None
         if xm < n["w"] / 2:
@@ -346,7 +350,7 @@ def inlet_values(s: dict, m: dict):
     if n["kind"] == "jets":
         if mode == "cell":
             q_model = q_total / n["n"] / 2.0          # half a jet
-            area = (n["h"] / 2) * hz * 1e-6
+            area = ((n.get("jet_w") or n["h"]) / 2) * hz * 1e-6
         else:
             q_model = q_total / 2.0
             area = sum((x1 - x0) for x0, x1 in cols.values()) * hz * 1e-6
@@ -378,7 +382,7 @@ def inlet_values(s: dict, m: dict):
                 off = 0.5 * p if n.get("stagger") else 0.0
                 xm = 0.5 * (x0 + x1)
                 xc0 = off + round((xm - off) / p) * p
-                ux = math.sin(fan * (xm - xc0) / (n["h"] / 2))
+                ux = math.sin(fan * (xm - xc0) / ((n.get("jet_w") or n["h"]) / 2))
             uy = math.sqrt(max(0.0, 1 - ux ** 2))
             vals[f"in{c:03d}"] = (u0 * ux, u0 * uy * math.cos(th), -u0 * uy * math.sin(th))
         if mode == "2d":

@@ -64,6 +64,7 @@ def ref_profile(bin_mm=4.0, half_w=60.0):
 
 def spec(family: str, plate: str = "T3", *, h=4.0, z0=2.0, theta=0.0, gap=7.0, lpm=86.0, tu=0.05, lm=None,
          col_z1=8.0, col_gap=7.0, col_z0=2.0, w=None, mode="3d", pitch=4.0, d_hole=1.5, fan_deg=0.0, knife_gap=0.0508,
+         jet_w=6.0, jet_h=1.5,
          iters=500, avg=200, chamber=None):
     w = slot_width(plate) if w is None else w
     r2 = lambda v: round(float(v), 2)                      # geometry on a 0.01 mm grid (exact block faces)
@@ -88,6 +89,11 @@ def spec(family: str, plate: str = "T3", *, h=4.0, z0=2.0, theta=0.0, gap=7.0, l
         n = int(round(w / pitch))
         noz.update(kind="jets", h=a, n=n, pitch=pitch, fan_deg=fan_deg, d_hole=d_hole, lm=0.07 * d_hole,
                    body_h=max(14.0, z0 + a + 4.0))
+    elif family == "FLAT":
+        # flat-jet nozzles: rectangular orifices jet_w x jet_h at a pitch, the exit fanned +-fan_deg/2 along x
+        n = int(round(w / pitch))
+        noz.update(kind="jets", h=jet_h, jet_w=jet_w, n=n, pitch=pitch, fan_deg=fan_deg, stagger=True,
+                   lm=0.07 * jet_h, body_h=max(14.0, z0 + jet_h + 6.0), body_d=20.0)
     elif family != "SLOT":
         raise ValueError(family)
     s["noz"] = noz
