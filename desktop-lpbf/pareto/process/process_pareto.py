@@ -79,8 +79,10 @@ T_STACK = {"as drawn (uncoated slide)": 0.99 * 0.96 * 0.98 * (1 - 0.0337) ** 2,
            "V-coated slide": 0.99 * 0.96 * 0.98 * (1 - 0.0025) ** 2,
            # Edmund 29-608 YAG-BBAR window (Rabs < 0.25 % at 1064 nm) in place of 29-606, with the NIR II slide
            "YAG-BBAR window + NIR II slide": 0.99 * 0.96 * (1 - 0.0025) ** 2 * (1 - 0.010) ** 2,
-           # a free-space isolator after the collimator (Newport's 5 mm units pass > 95 %; none rated 300 W was found)
-           "as drawn + isolator (0.95)": 0.99 * 0.96 * 0.98 * (1 - 0.0337) ** 2 * 0.95,
+           # a free-space isolator after the collimator: the one rated for 300 W that takes a randomly polarized beam is
+           # CASTECH's polarization-independent type (> 93 %, options_data.py LO-ISO-02; read 2026-12-12)
+           "as drawn + PI isolator (0.93)": 0.99 * 0.96 * 0.98 * (1 - 0.0337) ** 2 * 0.93,
+           "NIR II slide + PI isolator (0.93)": 0.99 * 0.96 * 0.98 * (1 - 0.010) ** 2 * 0.93,
            "no loss (configurations run)": 1.0}
 T_DESIGN = T_STACK["as drawn (uncoated slide)"]
 
@@ -287,7 +289,8 @@ def main():
     grid = [(lz, o, t, None) for (lz, o, t) in grid]
     grid += [("YLR-300-AC", o, 30.0, T_STACK[k]) for o in ("f254", "f254_c2p5", "f330")
              for k in ("NIR II slide (Edmund 29-621)", "V-coated slide", "YAG-BBAR window + NIR II slide",
-                       "as drawn + isolator (0.95)", "no loss (configurations run)")]
+                       "as drawn + PI isolator (0.93)", "NIR II slide + PI isolator (0.93)",
+                       "no loss (configurations run)")]
     grid += [("YLM-400-AC", "f254", 30.0, T_STACK["no loss (configurations run)"])]
     for alloy in ALLOYS:
         for (lz, o, t, T_opt) in grid:

@@ -3,7 +3,8 @@
 One area of the desktop LPBF Pareto study (PR 294's objectives: safe operation first, then a real part, then time to
 first print, then price). Every option is a row in [`options.csv`](options.csv), in the shared format. `area =
 laser_optics` holds the lasers, collimators, heads, lenses and cards. `area = process` holds each plate × laser
-route × alloy. Prices here are rounded to the nearest $500, and the exact figures are in the CSV. Numbers come from
+route × alloy. Costs in the tables are rounded to the nearest $500, with the exact figures in the CSV; the text
+quotes some list prices exactly. Numbers come from
 a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked beside them. Anything else is marked
 **estimate**.
 
@@ -54,6 +55,14 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    live first. CAE lists a 2007 YLR-300-SM with the price on request and the voltage not stated. The Raycus
    module also arrives in time, but its mode isn't stated and it needs a chiller. Laser Resale listed no
    YLR-300 or YLR-200 today (06:55Z), and no used QUBE AC 300 was found.
+
+   A second search (07:47–07:58Z: Laser Resale's 26 fiber lasers, Surplus Record's 17 IPG listings, CAE, eBay
+   snippets, GoPhotonics) found **no price for a YLM or a QUBE AC 300, new or used**. GoPhotonics sends both YLMs
+   to IPG for a quote, TRUMPF lists the TruFiber 30x P compact with no price, and one optics marketplace shows the
+   300 P compact as "no longer available". A second used YLR-300-AC, "tested", showed at $7,500 in a snippet
+   (item not found). For the 208 V route, a used **YLR-400-SM-EOS is listed at $1,299.99** on Aucto (Texas,
+   "Good", read live at 08:03Z; [LO-LAS-11](options.csv)), $800 under the fast track's L1
+   ([LO-LAS-10](options.csv)). It is water-cooled, so it brings back the chiller and the chiller's circuit.
 3. **At 300 W the laser has almost no headroom, because the optics as drawn lose 13 %.**
    - **The loss:** mirrors × LINOS lens × NIR II window × **uncoated** cover slide = **0.87**
      ([`process_pareto.py`](process_pareto.py) `T_STACK`; [ft1t3-optics.md §4.1](../../fast-track/process/out/ft1t3-optics.md)).
@@ -146,10 +155,19 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
    - **Literature:** Edison found a direct precedent, a 300 W single-mode, 5 mm beam laser welding aluminum with an
      isolator fitted to its collimator (Tu and Paleocrassas, [doi:10.5772/9857](https://doi.org/10.5772/9857)).
-   - **No catalog isolator is rated for 300 W at 5 mm.** Newport's ISO-FRDY-05-1064-N is the nearest
-     ([LO-ISO-01](options.csv), read live: $1,580, in stock, 50 W forward, > 95 % transmission), so it doesn't
-     qualify. A rated isolator would also cost about 5 % of the power: with the optics as drawn, AlSi10Mg drops
-     from 13.7 to 13.2 cm³/h and becomes limited by laser power. Ask IPG for a collimator-mounted isolator.
+   - **One catalog isolator is rated for 300 W and takes these lasers' random polarization, and it has no
+     price.** The YLR, the YLM and the QUBE are randomly polarized (IPG's and SPI's sheets), so a
+     polarization-dependent isolator would send about half the beam, 150 W, out of its side port. CASTECH's
+     polarization-independent type ([LO-ISO-02](options.csv), catalog read live at 07:51Z) has an 8 mm
+     aperture, is rated 1,000 W, passes > 93 % and has a water-cooled housing. Its price and lead are estimates
+     (≈ $6,000, 4–12 weeks), and it is specified at 1064 nm, so ask for its isolation at 1070.
+   - **The others fail.** Coherent's PAVOS Ultra (400 W, [LO-ISO-03](options.csv)) needs linearly polarized
+     input. Thorlabs' IO-10-1064-VHP (≈ $6,500 from a snippet, [LO-ISO-04](options.csv)) is rated 200 W, and
+     Newport's 5 mm ISO-FRDY-05-1064-N ([LO-ISO-01](options.csv), read live: $1,580, in stock) 50 W. 500 W
+     fiber-input isolators exist, but they would be spliced into the laser's fiber.
+   - **An isolator costs power.** With CASTECH's the optics pass 0.81 as drawn: AlSi10Mg drops from 13.7 to
+     12.9 cm³/h (13.1 defocused), now limited by laser power, and the NIR II slide brings it back to 13.5 (13.7).
+     316L drops to 8.0 (8.3). Ask IPG for a collimator-mounted isolator first (Edison's precedent).
 8. **Scan head, lens and card:** the used set the fast track chose, a hurrySCAN 25 + LINOS f = 254.4 + RTC4 PCIe
    ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. The
    market survey (25 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money.
@@ -226,8 +244,11 @@ facility condition is two 120 V 20 A circuits, or the controls run's plan C (208
   so they don't change. Defocused to 110 µm, they gain the most: 17.5 cm³/h at 400 W (King 17.5) and 20.5 at
   500 W (King 21.9), against 14.0 at 300 W.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
-  optics loop fed the head; the head can run dry (§8), but add tap water through L11 (≈ $100, estimate) for an
-  even match.
+  optics loop fed the head; the head can run dry (§8), but add tap water through L11 (well under $500, estimate)
+  for an even match.
+- **Two more rows to price in.** [LO-LAS-11](options.csv) is a second used YLR-400-SM-EOS at $1,299.99 (live), for
+  the L1-type levels. [LO-ISO-02](options.csv) is the one isolator that fits, if the front wants one: multiply the
+  optics' transmission by 0.93, which takes the 300 W levels to 12.9 cm³/h (13.1 defocused).
 
 **For the control software (the controls run's `ftctl`):** the sets here and the fast track's scan programs
 (`process/scan_program.py` `PSETS`, 255 W nominal) are powers **at the powder**, the melt-pool model's incident power.
@@ -267,7 +288,8 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 | QUBE AC 300 (`RQ300`) | 77 µm | 13.8 | 122 W | 8.7 | 100 % |
 | YLR-300-AC with the NIR II slide (29-621) | 76 µm | 13.7 | 136 W | 9.1 | 94 % |
 | YLR-300-AC with a V-coated slide (or 29-608 + 29-621) | 76 µm | 13.7 | 141 W | 9.2 | 93 % |
-| YLR-300-AC with a 95 % isolator, optics as drawn | 76 µm | 13.2 | 115 W | 8.2 | 100 % |
+| YLR-300-AC with CASTECH's 93 % isolator ([LO-ISO-02](options.csv)), optics as drawn | 76 µm | 12.9 | 113 W | 8.0 | 100 % |
+| same isolator, with the NIR II slide | 76 µm | 13.5 | 119 W | 8.4 | 100 % |
 
 Sensitivity (`sensitivity` in the JSON): with AlSi10Mg's absorptivity 20 % lower than fitted, the 300 W set becomes
 laser-limited at 11.2 cm³/h (12.8 with no optics loss). With it 20 % higher, the set drops to 215 W at the same

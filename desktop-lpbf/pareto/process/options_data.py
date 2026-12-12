@@ -12,6 +12,8 @@ from __future__ import annotations
 
 TAX = 0.0745            # Provo, Utah combined sales tax, as lean/README.md uses (purchases may be tax-exempt: low end)
 PO_DAYS = (7, 14, 21)   # BYU purchase order for one item over $3,500 (lean/README.md, cost-scenarios.md); estimate
+NOPRICE = ("No priced listing was found on 2026-12-12 (07:47-07:58Z): GoPhotonics asks for a quote, and eBay, Laser "
+           "Resale (all 26 fiber lasers), Surplus Record (all 17 IPG listings) and CAE show none.")
 
 # Sources read in this run (UTC times are when the page was read)
 SRC = {
@@ -92,7 +94,9 @@ LASERS = [
               "the runner, WebFetch and the Pi rig, so the listing was not opened (one screenshot). High adds $300 for "
               "customs brokerage. Unverified: collimator, hours, label, returns. A web-search snippet for what looks like the "
               "same listing on ebay.de (item 205227463478, US $2,999.90, 'power-on tested but not functionally tested') "
-              "says the seller was away until late October 2025, so the listing may be old: confirm it is live first.",
+              "says the seller was away until late October 2025, so the listing may be old: confirm it is live first. "
+              "Another used YLR-300-AC, 'tested', showed at $7,500 in a PicClick snippet (07:55Z; item number not "
+              "found).",
     ),
     dict(
         option_id="LO-LAS-03", part="laser",
@@ -140,7 +144,11 @@ LASERS = [
         notes="SPI's QUBE AC sheet: 300 W and 500 W, 100-240 V, 5-12 A and 8-20 A, M2 1.1 +- 0.1 with the 20 um fiber, "
               "1080 nm, 'Patented back reflection protection'. TRUMPF's TruFiber P compact sheet: 300 P, 20 um cable, "
               "BPP 0.38 mm mrad, 1078-1082 nm, air. Price and lead by quote: ESTIMATE. Needs a collimator (LO-COL-04) "
-              "and a coating check of the head, lens and window at 1080 nm.",
+              "and a coating check of the head, lens and window at 1080 nm. Un-polarised (SPI's sheet). TRUMPF still "
+              "lists the TruFiber 30x P compact (FD 44), with no price (read 07:58Z); MeetOptics shows the 300 P "
+              "compact (FD44-A) as 'no longer available' (07:52Z snippet). No used QUBE AC 300 or TruFiber 300 P "
+              "compact with a price was found (eBay, Laser Resale, Surplus Record, Machineseeker, 07:47-07:58Z); an "
+              "older TruFiber 300 (2009) showed at GBP 4,950 on eBay UK (snippet), input voltage unknown.",
     ),
     dict(
         option_id="LO-LAS-06", part="laser",
@@ -154,7 +162,7 @@ LASERS = [
                      interfaces="Ethernet, RS-232 or analog", fiber_end="not stated on the 2012 sheet"),
         status="estimate", src="ipg_ylm_sm",
         notes="IPG YLM-SM sheet (2012): 200/300/400 W, 48 V DC, 600/900/1,200 W, BPP 0.37, M2 < 1.05. Whether IPG still "
-              "sells the series is unknown. Price and lead: ESTIMATE.",
+              "sells the series is unknown. Price and lead: ESTIMATE. Polarization: random (the sheet). " + NOPRICE,
     ),
     dict(
         option_id="LO-LAS-07", part="laser",
@@ -166,7 +174,8 @@ LASERS = [
                      current_A_120V=amps_120(1200, dc48=True), cooling="air"),
         status="estimate", src="ipg_ylm_sm",
         notes="The only 400 W single-mode found that runs on 120 V. RSP-1600-48 gives 1,286 W on 115 V (Mean Well), "
-              "enough for 1,200 W. Price and lead: ESTIMATE; may be discontinued.",
+              "enough for 1,200 W. Price and lead: ESTIMATE; may be discontinued. " + NOPRICE + " GoPhotonics lists "
+              "its draw as 120 W, against 900 W for the YLM-300-AC (a data error on that page).",
     ),
     dict(
         option_id="LO-LAS-08", part="laser",
@@ -202,8 +211,9 @@ LASERS = [
         vendor="OCO Industrial (El Paso TX)", part_numbers="IPG YLR-400-SM-EOS (M6860)", qty=1,
         cost=(2099.99 + 250.0, (2099.99 + 250.0) * (1 + TAX), 2699.99 * (1 + TAX) + 2500.0), lead=(5, 9, 14),
         byu_hours=10.0, safety_pass="yes",
-        safety_notes="Needs a 208/240 V two-pole circuit with a lockable disconnect that CB 154's plan does not have "
-                     "(day0/cb154-facility.md); off the 120 V premise.",
+        safety_notes="Needs a 208/240 V two-pole circuit with a lockable disconnect, which CB 154's plan didn't give a "
+                     "laser (day0/cb154-facility.md); the atomizer heat exchanger's 1PA-3,5 may be free (the controls "
+                     "run's plan C). Off the 120 V premise.",
         metrics=dict(power_W=400, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0),
                      supply="200-240 V, 10 A (label)", current_A_120V="n/a", cooling="probably water"),
         status="estimate", src=None,
@@ -687,4 +697,84 @@ CONTROLLERS = [
         "Its README: 'PRE ALPHA' and 'DO NOT USE THIS WITH OTHER LASERS THAN LASERPOINTERS'. Laser output PWM or SSR, "
         "no analog.", dict(protocol="XY2-100", laser_out="PWM / SSR"), "datasheet", "https://github.com/opengalvo/OPAL",
         "2026-12-12T06:57Z", "Read live: 57 commits, no releases. Not usable at 300 W as it stands; parts cost ESTIMATE."),
+]
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Isolators rated for 300 W, and one more 208 V reference laser (search 2026-12-12 07:47-07:58Z; Aucto re-read 08:03Z)
+# --------------------------------------------------------------------------------------------------------------
+# The candidate lasers are randomly polarized: IPG's YLM sheet and DirectIndustry's copy of IPG's YLR sheet say
+# 'Random' (the YLR as a search snippet), SPI's QUBE AC sheet 'Un-polarised'. A polarization-dependent isolator's
+# input polarizer would send about half the beam out of its side port, so only a polarization-independent one fits.
+T_ISO_PI = 0.93                      # CASTECH's '> 93 %'
+ISO_RATES = dict(alsi_76um=12.93, alsi_110um=13.13, alsi_76um_nir2=13.50, alsi_110um_nir2=13.71,
+                 s316l_76um=8.00, s316l_110um=8.34)   # optimizer_levels.one() at T = 0.870 x 0.93 and 0.913 x 0.93
+
+WINDOWS += [
+    row("LO-ISO-02", "isolator", "Polarization-independent free-space isolator, 8 mm, rated 1,000 W, water-cooled "
+        "housing: the only isolator found that takes the lasers' random polarization at 300 W",
+        "CASTECH (China), through distributors", "CASTECH HPISO type PI, 1000 W, 8 mm, 1064 nm, housing A41 (catalog "
+        "code; confirm the exact form)", (2500.0, 6000.0, 12000.0), (28, 49, 84), 6.0, "yes",
+        "Rated 1,000 W and takes random polarization, so no side-port beam. Its loss (up to 7 %, about 21 W at 300 W) "
+        "heats the housing, which is water-cooled (A41): put it on the head's water line, with flow before emission. "
+        "Rated at 1064 nm; the YLR is 1070 +- 5 nm, so confirm the isolation there.",
+        dict(clear_aperture_mm=8, rated_W=1000, polarization="independent", transmission=">0.93",
+             isolation_dB=">33 at the design wavelength", wavelengths_nm="980, 1030 or 1064 (1070 to confirm)",
+             cooling="water (housing A41, apertures up to 8 mm)", clip_5mm_beam_pct=0.6,
+             stack_T_as_drawn_with_it=round(0.8697 * T_ISO_PI, 3), stack_T_nir2_with_it=round(0.9129 * T_ISO_PI, 3),
+             alsi10mg_rate_cm3_h=f"{ISO_RATES['alsi_76um']} at the 76 um spot, {ISO_RATES['alsi_110um']} defocused to "
+                                 f"110 um ({ISO_RATES['alsi_76um_nir2']} / {ISO_RATES['alsi_110um_nir2']} with the "
+                                 "NIR II slide), against 13.65 / 13.99 without it",
+             s316l_rate_cm3_h=f"{ISO_RATES['s316l_76um']} / {ISO_RATES['s316l_110um']} (estimate)"),
+        "estimate", "https://www.opt-ron.com/wp-content/uploads/2023/03/CASTECH_-Isolator.pdf", "2026-12-12T07:51Z",
+        "CASTECH's isolator catalog (a 2023 PDF on a distributor's site), read live: polarization-independent type, "
+        "8 mm aperture, 1,000 W withstand, > 93 %, > 33 dB, 980/1030/1064 nm; housing A41 is water-cooled. No price or "
+        "lead is shown, so both are ESTIMATES scaled from Thorlabs' 200 W unit ($6,090, LO-ISO-04) and Agiltron's "
+        "'~5 weeks' for its 1 kW type; not requested. A 5 mm (1/e2) beam in the 8 mm aperture clips 0.6 % (about 2 W); "
+        "ask for the largest beam it takes. With it the optics pass 0.809 as drawn (0.849 with the NIR II slide), so "
+        "the 300 W becomes power-limited: rates in the metrics (simulation, optimizer_levels.one)."),
+    row("LO-ISO-03", "isolator", "Coherent PAVOS Ultra Faraday isolator, 8 or 12 mm, rated 400 W: needs linearly "
+        "polarized input", "Coherent (ex-EOT)", "PAVOS Ultra isolator, 1064 nm (other wavelengths on request)",
+        (6000.0, 10000.0, 16000.0), (28, 56, 98), 6.0, "no",
+        "Polarization-dependent: with a randomly polarized laser its input polarizer would reject about half the beam "
+        "(about 150 W) out of its side port, a stray beam to dump, and halve the power at the powder.",
+        dict(clear_aperture_mm="8 or 12", rated_W=400, polarization="linear input at any angle",
+             transmission=0.95, isolation_dB="30 typ.", wavelengths_nm="1030 or 1064"),
+        "estimate", "https://www.coherent.com/content/dam/coherent/site/en/resources/datasheet/components-and-accessories/pavos-ultra-ds.pdf",
+        "2026-12-12T07:48Z",
+        "Data sheet read live: PAVOS Ultra isolator 8/12 mm, 95 %, 30 dB typ., 400 W; PAVOS KW Ultra 12 mm, 1,000 W, "
+        "23 dB. No price ('a Coherent specialist will reach out'): ESTIMATE. Would fit IPG's linearly polarized YLR-LP "
+        "series, which isn't in this survey."),
+    row("LO-ISO-04", "isolator", "Thorlabs IO-10-1064-VHP free-space isolator, 10 mm, rated 200 W", "Thorlabs",
+        "IO-10-1064-VHP", (6089.71, 6089.71 * (1 + TAX), 6600.0), LEAD_US, 4.0, "no",
+        "Rated 200 W (forward plus reverse): not for 300 W. 1059-1069 nm, short of the YLR's 1070.",
+        dict(clear_aperture_mm=10, max_beam_mm=9, rated_W=200, isolation_dB="33-40", wavelengths_nm="1059-1069"),
+        "estimate", "https://www.thorlabs.com/thorproduct.cfm?partnumber=IO-10-1064-VHP", "2026-12-12T07:49Z",
+        "$6,089.71 from a search snippet (Thorlabs' page loads by script, so it wasn't read); specs from GoPhotonics, "
+        "read live 07:57Z. The highest-rated isolator found with any price. Fiber-input 500 W isolators (GKER, "
+        "Advanced Fiber Resources, Hitronics) would mean splicing into the laser's fiber, so they aren't listed."),
+]
+
+LASERS += [
+    dict(
+        option_id="LO-LAS-11", part="laser",
+        description="Reference, not 120 V: IPG YLR-400-SM-EOS, used, 'Good' (Aucto #98678, Texas): 400 W, 220 VAC "
+                    "single-phase, water-cooled",
+        vendor="Aucto marketplace (seller in Texas, name not shown)", part_numbers="IPG YLR-400-SM-EOS (Aucto 98678)",
+        qty=1, cost=(1299.99 + 300.0, (1299.99 + 300.0) * (1 + TAX), (1299.99 + 600.0) * (1 + TAX) + 2500.0),
+        lead=(5, 9, 14), byu_hours=10.0, safety_pass="yes",
+        safety_notes="As LO-LAS-10: a 208/240 V two-pole circuit with a lockable disconnect (1PA-3,5 if free), and a "
+                     "chiller with a flow interlock. Check the interlock loops before first emission.",
+        metrics=dict(power_W=400, wavelength_nm=1070, M2="<1.05 (listing)", beam_mm="collimator not shown: ask",
+                     spot_um_f254=spot_um(5.0), supply="220 VAC single-phase (listing)", current_A_120V="n/a",
+                     cooling="water (listing)", modulation_kHz=50, weight_lb=100),
+        status="quote", src=None,
+        source_url="https://www.aucto.com/marketplace/bid/ipg-laser-ylr-400-sm-eos-400w-power-1070-nm-wavelength-m-105-beam-quality/a50e3e4a-def0-46c7-9c0a-b5dbb76922a2",
+        read_utc="2026-12-12T08:03Z",
+        notes="Read live 2026-12-12T08:03Z (first at 07:54Z): $1,299.99 Buy Now, 'Good - Item functions as originally "
+              "intended', Texas, 'Verified Seller', shipping by 3PL or Aucto Delivery (estimate $300-600 here), 30-day "
+              "removal; no return policy, collimator or fiber shown. $800 under LO-LAS-10 (Aucto #98518 shows "
+              "$2,099.99 for the same model, and Surplus Record lists two at $1,299 or offer, Texas). High adds a "
+              "chiller. Same process rate as LO-LAS-10.",
+    ),
 ]
