@@ -36,8 +36,8 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 
 ## Short answer
 
-Updated in round 3 (2026-11-28) and for FT-1T3 (2026-12-09). §0 lists what round 3 found, working through round 2's
-not-done list; §0a lists what round 2's detailed design changed.
+Updated in round 3 (2026-11-28), for FT-1T3 (2026-12-09) and for the Ø40 hopper's dose (#413, 2026-12-12). §0 lists what
+round 3 found, working through round 2's not-done list; §0a lists what round 2's detailed design changed.
 
 - **FT-1T3 (2026-12-09): three sub-size E8 tensile bars a build on FT-1**
   ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). FT-1's default bed is now a 112 × 51 mm plate in a
@@ -46,6 +46,12 @@ not-done list; §0a lists what round 2's detailed design changed.
   hand swap, and a Ø25 sleeve takes 15 g loads. **FT-1 now costs $37,500–61,500** (nearest $500), and its **first
   bars come at 4.6–12.0 weeks**, after its first coupons on the Ø40 at 4.2–11.0. FT-1V keeps the Ø40 bed: the
   X-LSM150B doesn't fit the cube.
+- **The Ø40 hopper doses AlSi10Mg (#413, 2026-12-12)** ([§3.3](#33-the-powder-bed)). Its 3.0 mm slot kept pouring
+  after the vibrator stopped, about 6 g a stroke, so a full hopper lasted 7 strokes (PR 355's DEM). MK-08 is re-cut to
+  the T3's 1.5 mm slit with its lips 1.0 mm up, and the Ø40 and Ø25 beds dose with the hopper parked. In the DEM,
+  three AlSi10Mg lots dose «AL_LAYERS» layers' worth a stroke at 30 µm, and a full hopper lasts «AL_STROKES» strokes.
+  **316L runs free through the slit,** about «NP_LAYERS» layers' worth a stroke with no pulse at all, so a 316L build
+  on the Ø40 needs the drawn backup shutter (parts.csv M3s, well under $500) or a narrower slit.
 
 - **PR 266's design can't reach 6 weeks.** Bought new, the IPG laser alone takes 12–15 weeks to arrive. With the laser,
   scan head and card bought used, fabrication sets the date: about 10–11.5 weeks to an assembled machine
@@ -637,7 +643,8 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   - rigid tungsten-carbide knife and cylindrical spreaders jammed, so it settled on a 3 mm silicone cord;
   - it made > 99 % dense 5 mm cubes (~125 layers) in ~1.5 h each, set by its 10 mm/s recoater.
 
-  The Ø40's hopper holds ~30 cm³ and feeds through a slot with a small vibration motor; FT-1T3's is 30 × 57 × 95 mm
+  The Ø40's hopper holds ~30 cm³ and feeds through a 1.5 mm slit, pulsed by a small vibration motor with the hopper
+  parked (#413, below); FT-1T3's is 30 × 57 × 95 mm
   (~125 cm³, a 57 mm blade), enough for its smallest build load of 164 g without a refill (PR 339 §10.2). Start with the silicone cord; keep an
   HSS blade as the alternative. PETRA III's synchrotron rig used the same idea, a gravity funnel with an elastomer lip
   (Uhlmann and Krohmer 2020, via Edison).
@@ -651,6 +658,23 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
 - **The substrate disc** (Ø39.8 × 6 mm 6061, three countersunk M2 screws at r = 17.1 mm, outside a Ø30 mm build area;
   an M3 head there would overhang the disc) lifts out with the
   coupons after a build. Make several.
+
+**The Ø40's hopper, re-cut (#413, 2026-12-12).** Until #413 MK-08 fed through a 3.0 mm slot that kept pouring after
+the vibrator stopped: in PR 355's DEM, about 6 g a stroke, 120 layers' worth at 30 µm, so a full hopper lasted 7 strokes
+and the overflow slot filled in 3 layers. Issue 388's DEM found the fix, which is now in the design. MK-08 folds to the
+T3's 1.5 mm slit with its lips 1.0 mm above the powder plane ([`cad/`](cad/README.md#the-ø40-hoppers-slit-and-shutter-413-2026-12-12)).
+The Ø40 and Ø25 beds dose parked ([`control/`](control/README.md) §1.5): the vibrator pulses at the left park, is braked,
+and the stroke starts 0.24 s later, once the heap under the slit has choked it, with the vibrator off. The same LAMMPS
+slice, run through that sequence ([`analysis/configurations/`](analysis/out/configurations/README.md) §5):
+
+«DOSE_TABLE»
+
+The AlSi10Mg lots stop after the brake; the stroke drags a little more out of the slit before it chokes again. 316L
+doesn't stop. With the vibrator off it pours until its own heap chokes the slit, and the stroke drags out more, so the
+pulse can't set its dose. A 316L build on the Ø40 needs the backup shutter ([`cad/ft_shutter.py`](cad/ft_shutter.py),
+parts.csv M3s, not in the first order) or a narrower slit. Neither is simulated, and whether the shutter doses 316L
+well is open: closing, it leaves the slit's throat to empty, about 0.27 g of 316L (1.8 layers' worth). Each lot's pulse
+is set on the bench before its first build (`commission.dose_calibration`, §3.11 rung 4).
 
 **Powder:** a 10 mm build on Ø40 mm takes about 30 g of AlSi10Mg at a 1.8× dose, and a 15 mm build about 45 g
 (`fast_track.py`, using `budgets.py`'s factors). A 10 mm build is 333 layers. Scanning and spreading take 0.6 h
@@ -929,8 +953,8 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
     inside with the bed out; make up the exhaust tee before the electrical cables are routed past it; FT-1's union 2
     nut takes a 7/8 in. crowfoot on a 3/8 in. drive; make up the RMC-104's inlet bushing and adapter on the bench
     before the meter goes on the panel.
-- **Weeks 3–6:** dose and spread; single-layer pads; then cubes 5–10 mm tall in AlSi10Mg first, then the alloys to
-  screen.
+- **Weeks 3–6:** the dose calibration with each lot (#413), dose and spread; single-layer pads; then cubes 5–10 mm
+  tall in AlSi10Mg first, then the alloys to screen.
 - **After the first coupons (FT-1T3):** the T3 bed in by hand, the 86 L/min line commissioned (the HEPA element's
   drop measured, the passive relief set), then three E8 bars a build: 4.1–6.2 h for their 11 mm with the block
   20 K under the plate, 5.5–11.0 h with both at 200 °C (the thermal FE's dwell).
@@ -977,6 +1001,10 @@ specimens or robot-ready operation. Each rung below can start as soon as the one
    save days, so the heater does not gate rungs 1–2. It stays in FT-1 because the screening needs it.
 4. **Multi-layer coupons:** 10 × 10 × 5 mm cubes in AlSi10Mg first (Bosio's validation size gave < 1.5 % porosity in an
    AlSi10Mg-4Cu alloy), then the crack-prone alloys.
+   - **Set the dose on the bench first** (#413, [`control/`](control/README.md) §8): with the lot to be used,
+     `commission.dose_calibration` weighs parked doses at pulses of 0 to 0.25 s in the overflow cup, sets the pulse
+     for 2 layers' worth, and checks that the strokes with no pulse let out under half a layer's worth. A lot that
+     runs free needs the backup shutter (parts.csv M3s). Then the 20-stroke dose-and-spread test.
    - **Make them at least 2–5 mm tall (50–125 layers).** Single tracks miss interlayer remelting, heat build-up,
      residual stress and hot cracking. Reviews warn this matters most for crack-prone aluminium (Martucci et al. 2023,
      via Edison). Edison found no agreed minimum height for hot cracking. Heriot-Watt's bed reached a steady melted
@@ -1146,7 +1174,10 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
   (re-plumb G-01 between the regulator and the meter) and the bulkheads' nuts (since #363 the right-wall union's
   inside nut is made up on the bench and the back-wall union 2's takes a 7/8 in. crowfoot on a 3/8 in. drive ratchet
   in the model; measure the real one).
-- **The Ø40 hopper's shutter** (#355, ~$20–40): needed before the Ø40 hopper builds with a pulsed dose. Not designed.
+- **The Ø40 hopper's shutter** (#355): drawn in #413 as a backup ([`cad/ft_shutter.py`](cad/ft_shutter.py), parts.csv
+  M3s, well under $500, not in the first order), since the re-cut 1.5 mm slit doses AlSi10Mg parked without it. 316L
+  runs free through the slit in the DEM, so a 316L build on the Ø40 needs it, and how well it doses 316L is not
+  simulated.
 - **The doser line** (#354, ~$1,000): drawn as FT-1's planned upgrade (`build("FT-1", bed="t3", doser=True)`); buy it
   once a bench day proves the line tube.
 

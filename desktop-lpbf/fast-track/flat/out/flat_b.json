@@ -239,10 +239,10 @@
      "spare": false,
      "bends": [
       {
-       "angle": 64.8,
+       "angle": 66.0,
        "inside_radius_mm": 0.79,
        "k_factor": 0.44,
-       "bend_allowance_mm": 1.287,
+       "bend_allowance_mm": 1.311,
        "what": "lip"
       },
       {
@@ -266,8 +266,8 @@
      "csk_face": [],
      "hardware": {},
      "flat_size_mm": [
-      86.41,
-      38.89,
+      84.83,
+      39.06,
       0.79
      ],
      "dxf": "flat/out/dxf/MK-08a.dxf",
@@ -282,7 +282,7 @@
    ],
    "hand_ops": [
     {
-     "what": "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV",
+     "what": "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV; set the slit to 1.5 with a shim (#413)",
      "minutes": 20.0
     }
    ],
@@ -323,10 +323,10 @@
      "spare": false,
      "bends": [
       {
-       "angle": 64.8,
+       "angle": 66.0,
        "inside_radius_mm": 0.79,
        "k_factor": 0.44,
-       "bend_allowance_mm": 1.287,
+       "bend_allowance_mm": 1.311,
        "what": "lip"
       },
       {
@@ -350,8 +350,8 @@
      "csk_face": [],
      "hardware": {},
      "flat_size_mm": [
-      57.97,
-      38.89,
+      54.81,
+      39.06,
       0.79
      ],
      "dxf": "flat/out/dxf/MK-08b.dxf",
@@ -359,14 +359,14 @@
      "upload": "STEP",
      "dfm_notes": [
       "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
-      "as folded, this wall's end flanges land at the same y as wall a's end walls (both +-(hw/2 + r .. hw/2 + r + t)): parts.py's flat patterns give both panels the hopper's inside length hw, so b's flanges cannot nest inside a's end walls. Shorten b's panel by 2t (1.6 mm) and move its rivet holes with it, or open a's end walls by 2t, before ordering",
+      "as folded, this wall's end flanges sit at +-(22.21 .. 23.00), inside wall a's end walls (+-(23.00 .. 23.79)): its panel is 2t shorter than a's (parts.py, #349; folded from the flat's own panel width since #413)",
       "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"
      ]
     }
    ],
    "hand_ops": [
     {
-     "what": "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV",
+     "what": "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV; set the slit to 1.5 with a shim (#413)",
      "minutes": 20.0
     }
    ],
@@ -1446,10 +1446,10 @@
      "spare": false,
      "bends": [
       {
-       "angle": 26.2,
+       "angle": 25.3,
        "inside_radius_mm": 0.79,
        "k_factor": 0.44,
-       "bend_allowance_mm": 0.52,
+       "bend_allowance_mm": 0.502,
        "what": "V lip"
       },
       {
@@ -1473,8 +1473,8 @@
      "csk_face": [],
      "hardware": {},
      "flat_size_mm": [
-      117.41,
-      97.04,
+      115.83,
+      96.83,
       0.79
      ],
      "dxf": "flat/out/dxf/MK-28a.dxf",
@@ -1529,10 +1529,10 @@
      "spare": false,
      "bends": [
       {
-       "angle": 26.2,
+       "angle": 25.3,
        "inside_radius_mm": 0.79,
        "k_factor": 0.44,
-       "bend_allowance_mm": 0.52,
+       "bend_allowance_mm": 0.502,
        "what": "V lip"
       },
       {
@@ -1556,8 +1556,8 @@
      "csk_face": [],
      "hardware": {},
      "flat_size_mm": [
-      68.97,
-      97.04,
+      65.81,
+      96.83,
       0.79
      ],
      "dxf": "flat/out/dxf/MK-28b.dxf",
@@ -1565,7 +1565,7 @@
      "upload": "STEP",
      "dfm_notes": [
       "the STEP is this DXF folded (one solid of even thickness, inside radius = t, k 0.44, from the bend table); the fit and containment checks use parts.py's shell, which has square corners",
-      "as folded, this wall's end flanges land at the same y as wall a's end walls (both +-(hw/2 + r .. hw/2 + r + t)): parts.py's flat patterns give both panels the hopper's inside length hw, so b's flanges cannot nest inside a's end walls. Shorten b's panel by 2t (1.6 mm) and move its rivet holes with it, or open a's end walls by 2t, before ordering",
+      "as folded, this wall's end flanges sit at +-(27.71 .. 28.50), inside wall a's end walls (+-(28.50 .. 29.29)): its panel is 2t shorter than a's (parts.py, #349; folded from the flat's own panel width since #413)",
       "OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"
      ]
     }

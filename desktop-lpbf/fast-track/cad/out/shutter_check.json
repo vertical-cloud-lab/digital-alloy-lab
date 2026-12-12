@@ -1,0 +1,222 @@
+{
+ "FT-1 d40": {
+  "clashes": [],
+  "closest": [
+   [
+    "Shutter bridge and solenoid tab (M3s-c)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    0.0,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate pad, silicone 1/32 in. (M3s-a)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    0.02,
+    "right park",
+    "closed"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+    0.64,
+    "left park",
+    "lifted"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Shutter bridge and solenoid tab (M3s-c)",
+    0.7,
+    "left park",
+    "lifted"
+   ],
+   [
+    "Shutter bridge and solenoid tab (M3s-c)",
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    0.7,
+    "left park",
+    "lifted"
+   ],
+   [
+    "Shutter gate, 0.030 in. 304 (M3s-a)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    0.72,
+    "right park",
+    "lifted"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    0.97,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate pad, silicone 1/32 in. (M3s-a)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    1.41,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate pad, silicone 1/32 in. (M3s-a)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    1.41,
+    "middle",
+    "closed"
+   ],
+   [
+    "Shutter pull solenoid, 12 V (M3s-d, Adafruit 412)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    1.54,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate, 0.030 in. 304 (M3s-a)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    2.27,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate, 0.030 in. 304 (M3s-a)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    2.27,
+    "middle",
+    "closed"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Carriage bracket and arm (MK-08)",
+    2.49,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    2.8,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    2.8,
+    "middle",
+    "closed"
+   ]
+  ]
+ },
+ "FT-1V d40": {
+  "clashes": [],
+  "closest": [
+   [
+    "Shutter bridge and solenoid tab (M3s-c)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    0.0,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate pad, silicone 1/32 in. (M3s-a)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    0.02,
+    "right park",
+    "closed"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+    0.64,
+    "left park",
+    "lifted"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Shutter bridge and solenoid tab (M3s-c)",
+    0.7,
+    "left park",
+    "lifted"
+   ],
+   [
+    "Shutter bridge and solenoid tab (M3s-c)",
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    0.7,
+    "left park",
+    "lifted"
+   ],
+   [
+    "Shutter gate, 0.030 in. 304 (M3s-a)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    0.72,
+    "right park",
+    "lifted"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    0.97,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate pad, silicone 1/32 in. (M3s-a)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    1.41,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate pad, silicone 1/32 in. (M3s-a)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    1.41,
+    "middle",
+    "closed"
+   ],
+   [
+    "Shutter pull solenoid, 12 V (M3s-d, Adafruit 412)",
+    "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    1.54,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate, 0.030 in. 304 (M3s-a)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    2.27,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter gate, 0.030 in. 304 (M3s-a)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    2.27,
+    "middle",
+    "closed"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Carriage bracket and arm (MK-08)",
+    2.49,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Well block, \u00d840.00 bore (MK-03)",
+    2.8,
+    "left park",
+    "closed"
+   ],
+   [
+    "Shutter lift frame, 1/16 in. 304 wire (M3s-b)",
+    "Substrate disc \u00d839.8 x 6 (MK-05)",
+    2.8,
+    "middle",
+    "closed"
+   ]
+  ]
+ }
+}

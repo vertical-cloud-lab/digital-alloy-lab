@@ -21,9 +21,10 @@
    to 54.7 Hz. Two more diagonals and stiff feet reach 62.0 Hz with the scan head and lens alone, and 55.4 Hz with
    everything the mount really carries (10.37 kg). With the full head, the one bolted frame over 60 Hz (61.5 Hz)
    is that stiffer frame with its feet held as if fixed to a rigid bench (section 4).
-4. **Each bed has one open risk, and the cube adds one.** The Ø40 bed's hopper cannot run a build as drawn: in PR
-   355's DEM its 3.0 mm slot keeps flowing after the vibrator stops and drops 90 layers' worth a stroke, where the
-   three-bar hopper's 1.5 mm slit drops 2.0 (section 5). The three-bar bed's gas flow is the one that may lift
+4. **Each bed has one open risk, and the cube adds one.** The Ø40 bed's hopper now doses AlSi10Mg: re-cut in issue
+   413 to the three-bar hopper's 1.5 mm slit and dosed parked, it gives «AL_LAYERS» layers' worth a stroke in the DEM
+   where its old 3.0 mm slot gave 120 (90 of a 40 µm layer). But 316L runs free through it, «NP_LAYERS» layers' worth
+   a stroke with no pulse at all, so a 316L build there needs the backup shutter (section 5). The three-bar bed's gas flow is the one that may lift
    powder: its peak shear is 0.106 to 0.142 Pa, depending on the mesh, against 0.118 Pa at the top of the range
    where loose powder can start to lift, and it has not settled with the mesh (section 3).
    The vacuum cube's gas sheet is within 3 % of the box's, but its window sits about 100 mm higher, so window
