@@ -106,9 +106,9 @@ def test_options_csv_shape():
 
 
 def test_optimizer_interface():
-    """The fields the optimizer's front/siblings.py (claude/pareto-optimizer-20261212 at c204d4e) reads from this
-    folder's options.csv: the first pass's weeks under their first key, and 'Class 1 per the maker' in safety_notes
-    only where the maker's own sheet says Class 1."""
+    """The fields the optimizer's front/siblings.py reads from this folder's options.csv (claude/pareto-optimizer-20261212:
+    c204d4e reads the first key and the notes phrase; 00bcc3e also reads the lean-basis key and function_metrics' class1):
+    the first pass's weeks under their first key, and 'Class 1 per the maker' only where the maker's sheet says so."""
     rows = list(csv.DictReader(open(os.path.join(HERE, "options.csv"), newline="")))
     sourced = {r["id"] for r in LISTINGS if str(r.get("class1", "")).startswith("yes")}
     assert sourced == {"N-XM200G"}

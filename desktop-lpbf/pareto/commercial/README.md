@@ -45,7 +45,7 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
      paper. Seller question 9 asks for them.
 4. **The safety gate passes only the Xact Metal XM200G on what its maker publishes.** It is
    [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py)
-   1.6 (commit `e595a77`), run through its `bought_machine()` template.
+   1.7 (commit `97445c1`), run through its `bought_machine()` template.
    - **XM200G:** its sheet says "Class 1 laser product". It costs about $134,500 ($114,500–170,000) and takes
      19.4 weeks, because it ships in 11–12 weeks.
    - **Every other machine fails three rules until its seller documents three things:**
@@ -162,7 +162,8 @@ Cheapest per kind, off the front:
 ## How the safety gate is applied
 
 `commercial.py` loads the safety run's `gate.py`. It takes `../safety/gate.py` once the branches merge, and until
-then the safety branch's file at commit `e595a77` (gate 1.6), read with `git show`. For each machine it runs
+then the safety branch's file at commit `97445c1` (gate 1.7), read with `git show`. Gate 1.7 gives the same verdicts and
+weeks here as 1.6 did. For each machine it runs
 `gate.bought_machine()` twice:
 
 - **As documented.** `class1_certified` is true only where the maker's own sheet says Class 1. That was read for the
@@ -430,7 +431,7 @@ All figures are low / expected / high:
   stated, and 20 % if sold untested.
 - **Labor:** BYU hours at $30/h.
 - **Outside the total**, as in `lean/`, because FT-1 needs them too:
-  - the field evaluation: $2,500 / 6,000 / 20,000 (the safety run's SAF-FIELD-EVAL at `e595a77`);
+  - the field evaluation: $2,500 / 6,000 / 20,000 (the safety run's SAF-FIELD-EVAL, unchanged at `97445c1`);
   - the exhaust run: $300 / 800 / 2,000.
 
 **Time to first print** counts weeks from a Monday Dec 14 order, with BYU's holidays not counted. The holidays are

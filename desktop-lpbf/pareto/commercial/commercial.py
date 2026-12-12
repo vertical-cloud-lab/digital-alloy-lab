@@ -115,7 +115,7 @@ ELECTRICAL = {   # cost (low, exp, high), days from the order (low, exp, high), 
 # IFC 2024 §319.3.2 field evaluation (no compact machine has a UL 2011 listing) and the building-exhaust run:
 # safety/options.csv SAF-FIELD-EVAL and SAF-EXHAUST-RUN (estimates). Both apply to FT-1 too and stay outside the
 # total, as fast-track/lean/ leaves them out; their weeks come from the gate (approval_weeks).
-FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 56))   # SAF-FIELD-EVAL at e595a77 (widened by the safety run's Edison query)
+FIELD_EVAL = ((2500, 6000, 20000), (14, 28, 56))   # SAF-FIELD-EVAL at e595a77 and 97445c1 (widened by the safety run's Edison query)
 EXHAUST_RUN = (300, 800, 2000)
 APPROVALS_DAYS = (7, 21, 42)    # lean basis only: LSO, permit and SOPs in parallel, no field evaluation (estimate)
 PO_DAYS = {"US-new": (3, 7, 14), "US-used": (5, 10, 21), "foreign": (10, 15, 30)}   # BYU Purchasing (estimate)
@@ -245,7 +245,7 @@ def own_screen(r):
 
 
 SAFETY_BRANCH = "claude/pareto-safety-20261212"
-SAFETY_PIN = "e595a777fbf5b7990276d336b470c7b2dff60a62"   # gate 1.6, the safety branch's head when this was run
+SAFETY_PIN = "97445c195246b58767a2b073338f97868ec0bca4"   # gate 1.7, the safety branch's head when this was run
 
 
 def load_gate():
