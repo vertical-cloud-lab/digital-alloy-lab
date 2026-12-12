@@ -16,9 +16,9 @@
  "variant1": {
   "rule": "on time",
   "total": [
-   40424.10343647212,
-   48557.93037159572,
-   56691.75730671934
+   40306.5624335,
+   48358.97473025,
+   56411.387027000004
   ],
   "fc": [
    "2027-01-19",
@@ -27,15 +27,21 @@
   "lines": [
    [
     "Bought parts (listing prices)",
-    24949.700000000004,
-    28497.35,
-    32045.000000000004
+    24595.970000000005,
+    27993.62,
+    31391.270000000004
+   ],
+   [
+    "Freight inside the laser's and scan head's prices (not taxed)",
+    353.73,
+    503.73,
+    653.73
    ],
    [
     "Made parts (outside vendors)",
-    3767.0642319659187,
-    3822.0789435642146,
-    3877.093655162511
+    3695.61,
+    3695.61,
+    3695.61
    ],
    [
     "Filament: 1 kg PC, 1 kg PETG (the H2D's pieces and fixtures)",
@@ -51,9 +57,15 @@
    ],
    [
     "AlSi10Mg powder",
-    120.0,
-    232.0,
-    344.0
+    70.0,
+    132.0,
+    194.0
+   ],
+   [
+    "Powder's hazmat freight (not taxed)",
+    50.0,
+    100.0,
+    150.0
    ],
    [
     "Consumables",
@@ -69,15 +81,15 @@
    ],
    [
     "Sales tax, 7.45 % (Provo)",
-    2184.020710281461,
-    2518.5018487955335,
-    2852.9829873096073
+    2148.619485,
+    2464.1020275,
+    2779.58457
    ],
    [
     "Contingency, 10 %",
-    3193.1184942247382,
-    3714.034579235975,
-    4234.950664247212
+    3182.4329485000007,
+    3695.9477027499997,
+    4209.4624570000005
    ],
    [
     "Assembly and commissioning labor at $30/h",
@@ -111,8 +123,8 @@
   ],
   "orders": {
    "OSH Cut": {
-    "lo": 1100.2942319659185,
-    "hi": 1210.3236551625105,
+    "lo": 1028.84,
+    "hi": 1028.84,
     "channel": "card"
    },
    "SendCutSend": {
@@ -187,9 +199,9 @@
  "variant1_other": {
   "rule": "cheapest",
   "total": [
-   40424.10343647212,
-   48557.93037159572,
-   56691.75730671934
+   40306.5624335,
+   48358.97473025,
+   56411.387027000004
   ],
   "fc": [
    "2027-01-19",
@@ -215,8 +227,8 @@
   },
   "orders": {
    "OSH Cut": {
-    "lo": 1100.2942319659185,
-    "hi": 1210.3236551625105,
+    "lo": 1028.84,
+    "hi": 1028.84,
     "channel": "card"
    },
    "SendCutSend": {
@@ -238,9 +250,9 @@
  },
  "variant2": {
   "total": [
-   39729.51107963406,
-   48883.745821815755,
-   59181.26556399746
+   39598.937098,
+   49236.43939475,
+   58873.941691500004
   ],
   "fc": [
    "2027-01-15",
@@ -249,15 +261,21 @@
   "lines": [
    [
     "Bought parts (listing prices)",
-    25199.700000000004,
-    28797.35,
-    32395.0
+    24845.970000000005,
+    28293.62,
+    31741.27
+   ],
+   [
+    "Freight inside the laser's and scan head's prices (not taxed)",
+    353.73,
+    503.73,
+    653.73
    ],
    [
     "Made parts (outside vendors)",
-    1315.200907089177,
-    1376.1044524436359,
-    1437.0079977980947
+    1232.7199999999998,
+    1232.7199999999998,
+    1232.7199999999998
    ],
    [
     "Filament: 1 kg PC, 1 kg PETG (the H2D's pieces and fixtures)",
@@ -273,9 +291,15 @@
    ],
    [
     "AlSi10Mg powder",
-    120.0,
-    232.0,
-    344.0
+    70.0,
+    132.0,
+    194.0
+   ],
+   [
+    "Powder's hazmat freight (not taxed)",
+    50.0,
+    100.0,
+    150.0
    ],
    [
     "Consumables",
@@ -291,21 +315,21 @@
    ],
    [
     "Sales tax, 7.45 % (Provo)",
-    2019.981892578144,
-    2358.6267492070506,
-    2697.271605835958
+    1983.7591800000002,
+    2302.9667225,
+    2622.174265
    ],
    [
     "BYU shop time at $65/h",
     1866.8,
-    2737.7999999999997,
+    3257.4750000000004,
     4648.150000000001
    ],
    [
     "Contingency, 10 %",
-    3146.8282799667327,
-    3760.8496201650687,
-    4478.805960363406
+    3134.9579180000005,
+    3792.91267225,
+    4450.8674265
    ],
    [
     "Assembly and commissioning labor at $30/h",
@@ -316,20 +340,20 @@
   ],
   "done": {
    "S1": [
-    5,
-    6
+    4,
+    5
    ],
    "S2": [
-    5.24,
-    6
+    4.24,
+    5
    ],
    "FT-0": [
     9,
     10
    ],
    "FT-1": [
-    5,
-    6
+    4,
+    5
    ]
   },
   "shop_hours": [
@@ -340,20 +364,20 @@
   "sim": {
    "low": {
     "S1": 1.15,
-    "S2": 5.18,
-    "FT-0": 5.26,
+    "S2": 4.18,
+    "FT-0": 4.26,
     "FT-1": 2.03
    },
    "exp": {
     "S1": 1.21,
-    "S2": 5.24,
-    "FT-0": 5.28,
+    "S2": 4.24,
+    "FT-0": 4.28,
     "FT-1": 2.41
    },
    "high": {
     "S1": 1.34,
-    "S2": 5.65,
-    "FT-0": 5.41,
+    "S2": 4.65,
+    "FT-0": 4.7,
     "FT-1": 3.72
    }
   },
@@ -454,6 +478,22 @@
    3.0
   ]
  },
+ "monitoring_deferred": {
+  "ids": [
+   "MON1",
+   "MON2",
+   "MON4",
+   "MON5",
+   "MON6",
+   "MON8",
+   "MON8b",
+   "C7"
+  ],
+  "usd": [
+   6728.41,
+   8823.33
+  ]
+ },
  "printing": [
   {
    "piece": "MK-18a",
@@ -543,112 +583,112 @@
     "step": "The lean FT-1 as costed",
     "gives": "",
     "total": [
-     40424.10343647213,
-     48557.93037159572,
-     56691.757306719344
+     40306.56243350001,
+     48358.97473025,
+     56411.387027000004
     ],
     "without_contingency": [
-     37230.984942247385,
-     44843.89579235974,
-     52456.806642472126
+     37124.129485000005,
+     44663.0270275,
+     52201.92457
     ]
    },
    {
     "step": "CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4)",
     "gives": "nothing, if EHS agrees they reach the bench",
     "total": [
-     38552.81655747213,
-     46324.966792595726,
-     54097.11702771934
+     38435.27555450001,
+     46126.01115125001,
+     53816.746748000005
     ],
     "without_contingency": [
-     35529.81505224738,
-     42813.928902359745,
-     50098.04275247212
+     35422.95959500001,
+     42633.060137500004,
+     49843.16068
     ]
    },
    {
     "step": "A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg",
     "gives": "nothing, if both exist",
     "total": [
-     37920.485126972126,
-     45450.92067734572,
-     52981.356227719334
+     37807.04162400001,
+     45260.160036,
+     52713.278448000005
     ],
     "without_contingency": [
-     34954.96829724739,
-     42019.341524859745,
-     49083.71475247212
+     34851.83784000001,
+     41845.92276,
+     48840.00768
     ]
    },
    {
     "step": "Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till)",
     "gives": "nothing, if the exemption applies; the request assumes it doesn't",
     "total": [
-     35691.64965516252,
-     42895.991837920636,
-     50100.33402067877
+     35613.05000000001,
+     42756.876000000004,
+     49900.702000000005
     ],
     "without_contingency": [
-     32928.754231965926,
-     39696.67894356421,
-     46464.603655162515
+     32857.30000000001,
+     39570.21,
+     46283.12
     ]
    },
    {
     "step": "Assembly and commissioning by people not charged to the build",
-    "gives": "the funder doesn't pay the ~250 h; someone else does",
+    "gives": "the funder doesn't pay the ~255 h; someone else does",
     "total": [
-     30391.849655162518,
-     35192.44183792063,
-     39993.034020678766
+     30313.25000000001,
+     35053.326,
+     39793.402
     ],
     "without_contingency": [
-     27628.954231965923,
-     31993.12894356421,
-     36357.30365516251
+     27557.500000000007,
+     31866.66,
+     36175.82
     ]
    },
    {
     "step": "No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b)",
     "gives": "the trace analyzer relies on the box's 5-10 mbar to push its sample",
     "total": [
-     29883.649655162517,
-     34282.19183792063,
-     38680.73402067876
+     29805.05000000001,
+     34143.076,
+     38481.102000000006
     ],
     "without_contingency": [
-     27166.954231965923,
-     31165.62894356421,
-     35164.30365516251
+     27095.500000000007,
+     31039.16,
+     34982.82
     ]
    },
    {
     "step": "The \u00d850.8 window (L8) in place of the \u00d8100 (L8b)",
     "gives": "the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the \u00d8100 anyway",
     "total": [
-     29118.093655162516,
-     33511.67483792063,
-     37905.25602067877
+     29039.49400000001,
+     33372.559,
+     37705.623999999996
     ],
     "without_contingency": [
-     26470.99423196592,
-     30465.15894356421,
-     34459.323655162516
+     26399.540000000008,
+     30338.69,
+     34277.84
     ]
    },
    {
     "step": "The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1",
     "gives": "returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown",
     "total": [
-     27908.10465516252,
-     32411.685837920635,
-     36915.267020678766
+     27829.50500000001,
+     32272.570000000003,
+     36715.635
     ],
     "without_contingency": [
-     25371.004231965922,
-     29465.16894356421,
-     33559.33365516251
+     25299.550000000007,
+     29338.7,
+     33377.85
     ]
    }
   ],
@@ -657,115 +697,127 @@
     "step": "The lean FT-1 as costed",
     "gives": "",
     "total": [
-     39729.51107963406,
-     48883.745821815755,
-     59181.26556399747
+     39598.93709800001,
+     49236.43939475001,
+     58873.941691500004
     ],
     "without_contingency": [
-     36582.682799667324,
-     45122.896201650685,
-     54702.45960363406
+     36463.97918,
+     45443.526722500006,
+     54423.074265
     ]
    },
    {
     "step": "CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4)",
     "gives": "nothing, if EHS agrees they reach the bench",
     "total": [
-     37858.22420063406,
-     46650.78224281576,
-     56586.62528499747
+     37727.650219,
+     47003.475815750004,
+     56279.301412500005
     ],
     "without_contingency": [
-     34881.512909667326,
-     43092.92931165069,
-     52343.69571363406
+     34762.809290000005,
+     43413.5598325,
+     52064.310375
     ]
    },
    {
     "step": "A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg",
     "gives": "nothing, if both exist",
     "total": [
-     37225.89277013406,
-     45776.73612756576,
-     55470.864484997466
+     37099.416288500004,
+     46137.624700500004,
+     55175.833112500004
     ],
     "without_contingency": [
-     34306.66615466733,
-     42298.34193415069,
-     51329.367713634056
+     34191.687535000005,
+     42626.422455,
+     51061.157375
     ]
    },
    {
     "step": "Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till)",
     "gives": "nothing, if the exemption applies; the request assumes it doesn't",
     "total": [
-     35177.499997798106,
-     43397.66989768801,
-     52761.12479757791
+     35086.77100000001,
+     43811.5895,
+     52536.408
     ],
     "without_contingency": [
-     32444.49090708918,
-     40135.55445244363,
-     48865.9679977981
+     32362.010000000002,
+     40511.845,
+     48661.68
     ]
    },
    {
     "step": "Assembly and commissioning by people not charged to the build",
-    "gives": "the funder doesn't pay the ~250 h; someone else does",
+    "gives": "the funder doesn't pay the ~255 h; someone else does",
     "total": [
-     30063.099997798105,
-     35883.269897688006,
-     42846.72479757791
+     29972.371000000006,
+     36297.1895,
+     42622.008
     ],
     "without_contingency": [
-     27330.090907089183,
-     32621.154452443636,
-     38951.5679977981
+     27247.610000000004,
+     32997.445,
+     38747.28
     ]
    },
    {
     "step": "No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b)",
     "gives": "the trace analyzer relies on the box's 5-10 mbar to push its sample",
     "total": [
-     29554.899997798104,
-     34973.019897688006,
-     41534.424797577914
+     29464.171000000006,
+     35386.9395,
+     41309.708
     ],
     "without_contingency": [
-     26868.090907089183,
-     31793.654452443636,
-     37758.5679977981
+     26785.610000000004,
+     32169.945,
+     37554.28
     ]
    },
    {
     "step": "The \u00d850.8 window (L8) in place of the \u00d8100 (L8b)",
     "gives": "the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the \u00d8100 anyway",
     "total": [
-     28789.343997798103,
-     34202.502897688,
-     40758.946797577904
+     28698.615000000005,
+     34616.4225,
+     40534.23
     ],
     "without_contingency": [
-     26172.130907089184,
-     31093.184452443635,
-     37053.587997798095
+     26089.65,
+     31469.475,
+     36849.3
     ]
    },
    {
     "step": "The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1",
     "gives": "returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown",
     "total": [
-     27579.354997798102,
-     33102.513897688004,
-     39768.95779757791
+     27488.626000000007,
+     33516.43350000001,
+     39544.241
     ],
     "without_contingency": [
-     25072.140907089182,
-     30093.194452443637,
-     36153.5979977981
+     24989.660000000003,
+     30469.485,
+     35949.31
     ]
    }
-  ]
+  ],
+  "zaber_po": {
+   "1": [
+    "2027-01-19",
+    "2027-02-15"
+   ],
+   "2": [
+    "2027-01-15",
+    "2027-02-15"
+   ]
+  },
+  "zaber_goods": 3162.0,
+  "zaber_ship_room": 102.43100000000004
  },
  "mcmaster_one_po": {
   "1": [
@@ -805,8 +857,8 @@
   },
   {
    "kind": "alt",
-   "change": "Piston stage: the Zaber X-VSR20A (M2) in place of the Thorlabs bundle; both Zaber stages then pass $3,500 together (a purchase order, 10-14 working days)",
-   "delta": 1183.486535
+   "change": "Piston stage: the Zaber X-VSR20A (M2) in place of the Thorlabs bundle and the recoater's junction box; both Zaber stages then pass $3,500 together (a purchase order, 10-14 working days)",
+   "delta": 1142.118285
   },
   {
    "kind": "cut",
@@ -851,12 +903,12 @@
  },
  "video_basis": {
   "v1": [
-   28716.764231965924,
-   35922.09365516251
+   28645.310000000005,
+   35740.61
   ],
   "v2": [
-   28381.70090708918,
-   38480.157997798095
+   28299.220000000005,
+   38275.87
   ]
  }
 }

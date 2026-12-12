@@ -1,10 +1,10 @@
 piece,state,qty,name,v1_route,v1_vendor,v1_usd,v1_arrives,v1_lab_h,v2_route,v2_shop_h_low,v2_shop_h_expected,v2_shop_h_high,v1_options
-MK-01,S1,1,"Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",flat: OSH Cut,OSH Cut,175.70,2026-12-21,0.83,flat: OSH Cut,,,,
+MK-01,S1,1,"Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",flat: OSH Cut,OSH Cut,164.29,2026-12-18,0.83,flat: OSH Cut,,,,
 MK-02a,S2,1,"Window ring Ø120, Ø100.5 seat (box)",Xometry least,Xometry,185.51,2026-12-29,0.25,CNC mill (simplified); blank or layers from OSH Cut,2.18,3.12,6.44,Xometry least $185.51 wd9; Xometry standard $241.01 wd9; Xometry fastest $295.98 wd5; JLCCNC Expedited $46.78 wd5 (no fits); JLCCNC Standard $30.69 wd8 (no fits); JLCCNC Economic $27.86 wd13 (no fits); SendCutSend CNC $400.51 wd3 (no fits)
-MK-02b,S2,1,Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the beam tube),flat: OSH Cut,OSH Cut,65.89,2026-12-21,0.60,flat: OSH Cut,,,,
-MK-02c,S2,1,Inner clamp ring Ø120 (box),flat: OSH Cut,OSH Cut,44.96,2026-12-21,0.25,flat: OSH Cut,,,,
-MK-02d,S2,1,"Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2)",flat: OSH Cut,OSH Cut,42.44,2026-12-21,0.30,flat: OSH Cut,,,,
-MK-02e,S2,1,"Cover-slide holder cover Ø120 (box, 10.8 tall)",flat: OSH Cut,OSH Cut,50.10,2026-12-21,0.25,flat: OSH Cut,,,,
+MK-02b,S2,1,Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the beam tube),flat: OSH Cut,OSH Cut,61.61,2026-12-18,0.60,flat: OSH Cut,,,,
+MK-02c,S2,1,Inner clamp ring Ø120 (box),flat: OSH Cut,OSH Cut,42.04,2026-12-18,0.25,flat: OSH Cut,,,,
+MK-02d,S2,1,"Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2)",flat: OSH Cut,OSH Cut,39.69,2026-12-18,0.30,flat: OSH Cut,,,,
+MK-02e,S2,1,"Cover-slide holder cover Ø120 (box, 10.8 tall)",flat: OSH Cut,OSH Cut,46.84,2026-12-18,0.25,flat: OSH Cut,,,,
 MK-03,FT-0,1,"Well block, 40.00 H7 bore",Xometry least,Xometry,237.38,2026-12-30,0.25,CNC mill (simplest version),2.30,4.37,10.05,Xometry least $237.38 wd10; Xometry standard $344.88 wd10; Xometry fastest $405.37 wd7; JLCCNC Expedited $80.34 wd5 (no fits); JLCCNC Standard $52.70 wd8 (no fits); JLCCNC Economic $47.83 wd13 (no fits); SendCutSend CNC $410.52 wd3 (no fits)
 MK-03s,FT-0,4,Macor standoffs (4),"hand: diamond saw, drill, lap (H4's Macor rod)",lab,0.00,2026-12-16,2.18,"lathe (carbide, slow) or diamond saw + drill",2.30,2.18,3.45,
 MK-04,FT-0,1,Heater plate,Xometry least,Xometry,210.54,2026-12-30,0.25,lathe + CNC mill (simplest version),2.57,5.84,8.47,Xometry least $210.54 wd10; Xometry standard $383.20 wd7; Xometry fastest $688.70 wd4; JLCCNC Expedited $43.98 wd5 (no fits); JLCCNC Standard $28.85 wd8 (no fits); JLCCNC Economic $26.19 wd13 (no fits)
@@ -14,23 +14,23 @@ MK-07,FT-0,1,"Rod gland plate, 2 x AS568-112 rod seals",Xometry least,Xometry,19
 MK-08a,FT-1,1,Hopper wall A (with both end walls),flat: SendCutSend,SendCutSend,17.51,2026-12-17,0.58,flat: SendCutSend,,,,
 MK-08b,FT-1,1,Hopper wall B (with rivet flanges),flat: SendCutSend,SendCutSend,16.32,2026-12-17,0.58,flat: SendCutSend,,,,
 MK-08c,FT-1,1,Cord clamp,flat: SendCutSend,SendCutSend,4.73,2026-12-17,0.68,flat: SendCutSend,,,,
-MK-08d,FT-1,1,"Hopper arm, Ø40 (X-LSM150B, 69 long)",flat: OSH Cut,OSH Cut,16.57,2026-12-21,0.58,flat: OSH Cut,,,,
-MK-08e,FT-1,1,"Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",flat: OSH Cut,OSH Cut,34.31,2026-12-21,0.58,flat: OSH Cut,,,,
-MK-09a,S1,1,"Scan-head flange plate (on the head's entrance face, between the cross-beams)",flat: OSH Cut,OSH Cut,116.09,2026-12-21,0.28,flat: OSH Cut,,,,
+MK-08d,FT-1,1,"Hopper arm, Ø40 (X-LSM150B, 69 long)",flat: OSH Cut,OSH Cut,15.49,2026-12-18,0.58,flat: OSH Cut,,,,
+MK-08e,FT-1,1,"Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",flat: OSH Cut,OSH Cut,32.08,2026-12-18,0.58,flat: OSH Cut,,,,
+MK-09a,S1,1,"Scan-head flange plate (on the head's entrance face, between the cross-beams)",flat: OSH Cut,OSH Cut,108.55,2026-12-18,0.28,flat: OSH Cut,,,,
 MK-09c,S1,4,"Angle brackets, plates to the cross-beams (4: 2 flange plate, 2 far-side plate)",Xometry least,Xometry,182.86,2026-12-28,0.25,saw + CNC mill (simplified),1.40,1.40,1.65,Xometry least $182.86 wd8; Xometry standard $262.62 wd7; Xometry fastest $313.60 wd5; SendCutSend CNC $609.04 wd3
-MK-09d,S1,1,Head-plate top flange on both cross-beams,flat: OSH Cut,OSH Cut,98.16,2026-12-21,0.25,flat: OSH Cut,,,,
-MK-09e,S1,3,Head-plate gussets (3),flat: OSH Cut,OSH Cut,56.32,2026-12-21,0.40,flat: OSH Cut,,,,
-MK-09f,S1,1,"Head far-side support plate, between both cross-beams (g3)",flat: OSH Cut,OSH Cut,93.68,2026-12-21,0.25,flat: OSH Cut,,,,
+MK-09d,S1,1,Head-plate top flange on both cross-beams,flat: OSH Cut,OSH Cut,91.78,2026-12-18,0.25,flat: OSH Cut,,,,
+MK-09e,S1,3,Head-plate gussets (3),flat: OSH Cut,OSH Cut,52.66,2026-12-18,0.40,flat: OSH Cut,,,,
+MK-09f,S1,1,"Head far-side support plate, between both cross-beams (g3)",flat: OSH Cut,OSH Cut,87.60,2026-12-18,0.25,flat: OSH Cut,,,,
 MK-10a,S2,1,"Beam tube center section, long (box), Ø95 (124.6 long), split in two half-shells",Xometry least,Xometry,343.79,2027-01-04,0.25,saw + lathe + CNC mill + slitting saw (simplest version),3.02,2.90,4.60,"Xometry least $343.79 wd11; Xometry standard $748.21 wd11; Xometry fastest $1,018.49 wd7"
 MK-10c,S2,1,Lens collar with the tube's upper spigot Ø87 (box),Xometry least,Xometry,278.09,2027-01-04,0.25,CNC mill (simplest version),2.21,4.10,5.82,Xometry least $278.09 wd11; Xometry standard $567.25 wd12; Xometry fastest $707.62 wd8; JLCCNC Expedited $125.86 wd5 (no fits); JLCCNC Standard $82.56 wd8 (no fits); JLCCNC Economic $74.94 wd13 (no fits); SendCutSend CNC $715.28 wd5 (no fits)
-MK-11a,FT-0,1,Slot nozzle 45 x 4,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",JLC3DP,13.56,2027-01-05,1.25,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",,,,"Xometry least $171.71 wd10; Xometry standard $205.12 wd10; Xometry fastest $248.33 wd7; JLCCNC Expedited $37.47 wd5; JLCCNC Standard $24.58 wd8; JLCCNC Economic $22.31 wd13; Al 6061, SLM (JLC3DP) (cheapest of 5 offers) $13.56 wd12; Al 6061, SLM (JLC3DP) (fastest of 5 offers) $35.52 wd9; AlSi10Mg, DMLS (cheapest of 76 offers) $59.41 wd14; AlSi10Mg, DMLS (fastest of 76 offers) $81.75 wd8; flat stack (OSH Cut cart) $50.98 wd5"
-MK-11b,FT-0,1,Exhaust collector,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",JLC3DP,12.03,2027-01-05,1.25,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",,,,"Xometry least $175.01 wd10; Xometry standard $209.79 wd10; Xometry fastest $254.06 wd7; Al 6061, SLM (JLC3DP) (cheapest of 5 offers) $12.03 wd12; Al 6061, SLM (JLC3DP) (fastest of 5 offers) $33.99 wd9; AlSi10Mg, DMLS (cheapest of 76 offers) $59.41 wd14; AlSi10Mg, DMLS (fastest of 76 offers) $81.75 wd8; flat stack (OSH Cut cart) $47.89 wd5"
-MK-12,FT-1,1,"Stage shield, X-LSM150B (box) (217 long)",flat: OSH Cut,OSH Cut,36.36,2026-12-21,0.25,flat: OSH Cut,,,,
-MK-15a,FT-1,1,Piston-stage bracket plate,flat: OSH Cut,OSH Cut,101.62,2026-12-21,0.25,flat: OSH Cut,,,,
-MK-15b,FT-1,1,Piston-stage riser,flat: OSH Cut,OSH Cut,110.58,2026-12-21,0.35,flat: OSH Cut,,,,
+MK-11a,FT-0,1,Slot nozzle 45 x 4,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",JLC3DP,13.56,2027-01-05,1.25,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",,,,"Xometry least $171.71 wd10; Xometry standard $205.12 wd10; Xometry fastest $248.33 wd7; JLCCNC Expedited $37.47 wd5; JLCCNC Standard $24.58 wd8; JLCCNC Economic $22.31 wd13; Al 6061, SLM (JLC3DP) (cheapest of 5 offers) $13.56 wd12; Al 6061, SLM (JLC3DP) (fastest of 5 offers) $35.52 wd9; AlSi10Mg, DMLS (cheapest of 76 offers) $59.41 wd14; AlSi10Mg, DMLS (fastest of 76 offers) $81.75 wd8; flat stack (OSH Cut cart) $47.67 wd5"
+MK-11b,FT-0,1,Exhaust collector,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",JLC3DP,12.03,2027-01-05,1.25,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",,,,"Xometry least $175.01 wd10; Xometry standard $209.79 wd10; Xometry fastest $254.06 wd7; Al 6061, SLM (JLC3DP) (cheapest of 5 offers) $12.03 wd12; Al 6061, SLM (JLC3DP) (fastest of 5 offers) $33.99 wd9; AlSi10Mg, DMLS (cheapest of 76 offers) $59.41 wd14; AlSi10Mg, DMLS (fastest of 76 offers) $81.75 wd8; flat stack (OSH Cut cart) $44.78 wd5"
+MK-12,FT-1,1,"Stage shield, X-LSM150B (box) (217 long)",flat: OSH Cut,OSH Cut,34.00,2026-12-18,0.25,flat: OSH Cut,,,,
+MK-15a,FT-1,1,Piston-stage bracket plate,flat: OSH Cut,OSH Cut,95.02,2026-12-18,0.25,flat: OSH Cut,,,,
+MK-15b,FT-1,1,Piston-stage riser,flat: OSH Cut,OSH Cut,103.40,2026-12-18,0.35,flat: OSH Cut,,,,
 MK-15c,FT-1,1,"Rod-end block: rod clamp, lead pocket, AE face",Xometry least,Xometry,244.28,2026-12-30,0.25,CNC mill + saw slit (simplified),2.20,4.11,5.87,Xometry least $244.28 wd10; Xometry standard $452.12 wd10; Xometry fastest $498.35 wd7; JLCCNC Expedited $69.68 wd5 (no fits); JLCCNC Standard $45.71 wd8 (no fits); JLCCNC Economic $41.49 wd13 (no fits)
-MK-16,FT-0,1,Overflow cup,flat: OSH Cut,OSH Cut,25.96,2026-12-21,0.87,flat: OSH Cut,,,,
+MK-16,FT-0,1,Overflow cup,flat: OSH Cut,OSH Cut,24.27,2026-12-18,0.87,flat: OSH Cut,,,,
 MK-17b,FT-0,1,FT-0 lead terminal bracket under the gland (bent sheet),printed on the H2D (PC),lab H2D,0.00,2026-12-15,0.20,printed on the H2D (PC),,,,
 MK-18a,S1,1,Guide-laser target stand,printed on the H2D (PC),lab H2D,0.00,2026-12-15,0.30,printed on the H2D (PC),,,,
-MK-18b,S1,2,"Target plate 80 x 80 x 1/8 in., black anodised",flat: OSH Cut,OSH Cut,31.56,2026-12-21,0.35,flat: OSH Cut,,,,
+MK-18b,S1,2,"Target plate 80 x 80 x 1/8 in., black anodised",flat: OSH Cut,OSH Cut,29.51,2026-12-18,0.35,flat: OSH Cut,,,,
 MK-22b,S1,1,"Collimator clamp block, hung under the front cross-beam",Xometry least,Xometry,219.05,2026-12-30,0.25,CNC mill + saw slit (simplest version),1.93,2.79,3.85,Xometry least $219.05 wd10; Xometry standard $466.88 wd7; Xometry fastest $821.65 wd4; JLCCNC Expedited $71.98 wd5 (no fits); JLCCNC Standard $47.22 wd8 (no fits); JLCCNC Economic $42.86 wd13 (no fits)

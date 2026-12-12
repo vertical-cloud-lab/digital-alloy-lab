@@ -2,10 +2,11 @@
 
 Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with tax and shipping, so each order's goods stay under $3,201 at the high price. Prices are listing prices before tax; the high end with 7.45 % tax is in parentheses.
 
-**1. Zaber**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 28; $3,116 ($3,348 with tax)
+**1. Zaber**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 28; $3,162 ($3,398 with tax)
 
 - M1d ×1, $3,004.00: Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N
 - C5a ×1, $112.00: Zaber PS14S-48V37 (48 V 3.75 A) for the X-LSM150B
+- ZU1 ×1, $46.00: Zaber X-USBDC (M8 female to USB-A, 2 m): the PC to the X-LSM150B
 
 **2. OCO Industrial (laser, LTL)**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 28; $2,400-2,700 ($2,901 with tax)
 
@@ -73,29 +74,29 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 
 - L3 ×1, $1,286-1,360: 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optics
 
-**12. OSH Cut (made parts)**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Tue Dec 22; $1,100-1,210 ($1,300 with tax)
-
-- MK-01 ×1, $175.70: Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs) (flat: OSH Cut)
-- MK-02b ×1, $65.89: Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the … (flat: OSH Cut)
-- MK-02c ×1, $44.96: Inner clamp ring Ø120 (box) (flat: OSH Cut)
-- MK-02d ×1, $42.44: Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) (flat: OSH Cut)
-- MK-02e ×1, $50.10: Cover-slide holder cover Ø120 (box, 10.8 tall) (flat: OSH Cut)
-- MK-08d ×1, $16.57: Hopper arm, Ø40 (X-LSM150B, 69 long) (flat: OSH Cut)
-- MK-08e ×1, $34.31: Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm … (flat: OSH Cut)
-- MK-09a ×1, $116.09: Scan-head flange plate (on the head's entrance face, between the … (flat: OSH Cut)
-- MK-09d ×1, $98.16: Head-plate top flange on both cross-beams (flat: OSH Cut)
-- MK-09e ×3, $56.32: Head-plate gussets (3) (flat: OSH Cut)
-- MK-09f ×1, $93.68: Head far-side support plate, between both cross-beams (g3) (flat: OSH Cut)
-- MK-12 ×1, $36.36: Stage shield, X-LSM150B (box) (217 long) (flat: OSH Cut)
-- MK-15a ×1, $101.62: Piston-stage bracket plate (flat: OSH Cut)
-- MK-15b ×1, $110.58: Piston-stage riser (flat: OSH Cut)
-- MK-16 ×1, $25.96: Overflow cup (flat: OSH Cut)
-- MK-18b ×2, $31.56: Target plate 80 x 80 x 1/8 in., black anodised (flat: OSH Cut)
-- one cart at Standard; the prices are the 2026-12-11 set cart's, the high end +10 % until re-quoted
-
-**13. Edmund Optics**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $1,041-1,150 ($1,236 with tax)
+**12. Edmund Optics**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $1,041-1,150 ($1,236 with tax)
 
 - L8b ×1, $1,041-1,150: Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), NIR II …
+
+**13. OSH Cut (made parts)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Mon Dec 21; $1,029 ($1,105 with tax)
+
+- MK-01 ×1, $164.29: Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs) (flat: OSH Cut)
+- MK-02b ×1, $61.61: Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the … (flat: OSH Cut)
+- MK-02c ×1, $42.04: Inner clamp ring Ø120 (box) (flat: OSH Cut)
+- MK-02d ×1, $39.69: Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) (flat: OSH Cut)
+- MK-02e ×1, $46.84: Cover-slide holder cover Ø120 (box, 10.8 tall) (flat: OSH Cut)
+- MK-08d ×1, $15.49: Hopper arm, Ø40 (X-LSM150B, 69 long) (flat: OSH Cut)
+- MK-08e ×1, $32.08: Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm … (flat: OSH Cut)
+- MK-09a ×1, $108.55: Scan-head flange plate (on the head's entrance face, between the … (flat: OSH Cut)
+- MK-09d ×1, $91.78: Head-plate top flange on both cross-beams (flat: OSH Cut)
+- MK-09e ×3, $52.66: Head-plate gussets (3) (flat: OSH Cut)
+- MK-09f ×1, $87.60: Head far-side support plate, between both cross-beams (g3) (flat: OSH Cut)
+- MK-12 ×1, $34.00: Stage shield, X-LSM150B (box) (217 long) (flat: OSH Cut)
+- MK-15a ×1, $95.02: Piston-stage bracket plate (flat: OSH Cut)
+- MK-15b ×1, $103.40: Piston-stage riser (flat: OSH Cut)
+- MK-16 ×1, $24.27: Overflow cup (flat: OSH Cut)
+- MK-18b ×2, $29.51: Target plate 80 x 80 x 1/8 in., black anodised (flat: OSH Cut)
+- one cart at Standard; the prices are the 2026-12-11 set cart's, the high end +10 % until re-quoted
 
 **14. Digilent**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Fri Dec 18; $815-965 ($1,037 with tax)
 
@@ -158,13 +159,13 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 
 - C5b ×1, $114-129: Mean Well SDR-240-24 (24 V 10 A DIN) and a DDR-30G-12 converter
 
-**29. Tameson**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Dec 28; $66-107 ($115 with tax)
-
-- M1e ×1, $66-107: Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut …
-
-**30. Hopper bits seller**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $30-80 ($86 with tax)
+**29. Hopper bits seller**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $30-80 ($86 with tax)
 
 - M3 ×1, $30-80: Moving hopper's bought parts: QFF-130DHVZ-12290 vibration motor, 4 x 3/32 in. …
+
+**30. Tameson**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Dec 28; $20-61 ($66 with tax)
+
+- M1e ×1, $20-61: Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut …
 
 **31. SendCutSend (made parts)**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Fri Dec 18; $39 ($41 with tax)
 
@@ -203,5 +204,5 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - Powder seller: 1 kg AlSi10Mg (hazmat freight), card
 - Consumables (wipes, gloves, IPA, filters, spare seals), card, as needed
 
-Cards: the orders above that go on a card come to $28,346-35,289 with tax, all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; ../README.md's purchasing row), so December's orders need two department cards or four individual ones. The eBay purchases are on top.
+Cards: the orders above that go on a card come to $28,269-35,094 with tax, all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; ../README.md's purchasing row), so December's orders need two department cards or four individual ones. The eBay purchases are on top.
 

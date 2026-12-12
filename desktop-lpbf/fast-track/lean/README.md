@@ -2,8 +2,10 @@
 
 Asked for in PR 294 on 2026-12-12: an FT-1 under $35,000, all-in, for whoever pays for the build. The numbers come
 from [`lean_cost.py`](lean_cost.py), which reads [`../parts.csv`](../parts.csv), the quote files and
-[`prices.csv`](prices.csv) (this run's public price reads, each with its URL and read time). Totals are rounded to the
-nearest $500 and lines to the nearest $100, except where a single price is quoted.
+[`prices.csv`](prices.csv) (this run's public price reads, each with its URL and read time; the few estimates say so).
+OSH Cut's cart was re-quoted for this build on Dec 12 ([`oshcut_lean_cart.py`](oshcut_lean_cart.py)). Totals are
+rounded to the nearest $500 and lines to the nearest $100, except where a single price is quoted. The two tables
+below are written by the script.
 
 ## The answer
 
@@ -11,42 +13,47 @@ nearest $500 and lines to the nearest $100, except where a single price is quote
    ($56,500) is further off.** That's with every made part from outside vendors (variant 1, recommended). With BYU's
    shop machining the pieces that aren't cut flat (variant 2), it's about $49,000 ($39,500–59,000).
 2. **Where the money goes.** On the decision video's basis (bought parts, made parts and shop time only), this build
-   is $28,500–36,000, about $32,500 at expected prices. All-in adds about $16,000:
+   is $28,500–35,500, about $32,000 at expected prices. All-in adds about $16,000:
    - assembly and commissioning labor, $7,700 (about 255 h at the $30/h placeholder);
    - contingency at 10 %, $3,700;
    - Provo sales tax at 7.45 %, $2,500;
    - argon, powder, filament and consumables, $1,500;
    - shipping that the listings don't include, $800.
-3. **What would have to give for $35,000 at expected prices.** Five changes, in this order (variant 1, to the
-   nearest $100, because the line crossed matters):
+3. **What would have to give for $35,000 at expected prices.** Five changes, in this order, reach $34,100 (variant 1,
+   to the nearest $100, because the line crossed matters):
+
+   <!-- BEGIN cut-path (lean_cost.py writes this) -->
 
    | Change (each keeps the ones above it) | What it gives up | All-in, expected | All-in, high |
    |---|---|---:|---:|
-   | The lean FT-1 as costed | | $48,600 | $56,700 |
-   | CB 154's own Class D extinguisher and room O₂ monitor cover the bench (S3, S4) | nothing, if EHS agrees | $46,300 | $54,100 |
-   | A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $45,500 | $53,000 |
-   | BYU buys tax-exempt (TC-721RC at the till for $1,000 and up) | nothing, if the exemption applies (BYU's tax page, read through a search index only); the request assumes it doesn't | $42,900 | $50,100 |
-   | The ~255 h of assembly and commissioning aren't charged to the build | someone else pays for them | $35,200 | $40,000 |
-   | No sample pump (G8); a wall bracket and chain for the cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5–10 mbar to push its sample | **$34,300** | $38,700 |
-   | The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to pre-T3 drawings and is re-quoted | $33,500 | $37,900 |
-   | The rank-6 laser (L1g) in place of L1 | no returns, no label, fiber end not shown | $32,400 | $36,900 |
+   | The lean FT-1 as costed |  | $48,400 | $56,400 |
+   | CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $46,100 | $53,800 |
+   | A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $45,300 | $52,700 |
+   | Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till) | nothing, if the exemption applies; the request assumes it doesn't | $42,800 | $49,900 |
+   | Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~255 h; someone else does | $35,100 | $39,800 |
+   | No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $34,100 | $38,500 |
+   | The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $33,400 | $37,700 |
+   | The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $32,300 | $36,700 |
 
-   Labor is the step that matters: with the other four changes made and labor still charged, the total is $42,000.
-4. **The high end doesn't fit, even with all seven changes ($36,900).** It gets under $35,000 only if the 10 %
-   contingency goes too ($33,600), and then the funder carries any overrun. Variant 2's high end stays over even then
-   ($36,100), because its shop hours run to 71 h.
-5. **Xometry: yes, in variant 1.** Xometry's lowest-price tier makes the 11 machined pieces that carry tolerance
-   callouts: $2,603, on one card. JLCCNC quoted eight of them at $320 against Xometry's $1,820, but those quotes have no
-   tolerance callouts (±0.0005–0.002 in. on the drawings), so they can't stand in. A JLCCNC quote with drawings is the
-   biggest untested saving here. Variant 2 uses no Xometry: BYU's shop makes those pieces.
+   <!-- END cut-path -->
+
+   Labor is the step that matters: with the other four changes made and labor still charged, the total is $41,800.
+4. **The high end doesn't fit, even with all seven changes ($36,700).** It gets under $35,000 only if the 10 %
+   contingency goes too ($33,400), and then the funder carries any overrun. Variant 2's high end stays over even then
+   ($35,900), because its shop time runs to 71.5 h.
+5. **Xometry: yes, in variant 1.** Xometry's lowest-price tier makes the 11 pieces that aren't cut flat, printed or
+   made by hand: $2,603, on one card. Ten of them carry tolerance callouts of ±0.0005–0.002 in.; the eleventh
+   (MK-09c, standard ±0.005 in.) goes there because SendCutSend's CNC quote is dearer. JLCCNC quoted eight of the ten
+   at $320 against Xometry's $1,820, but without those callouts, so the quotes can't stand in. A JLCCNC quote with
+   drawings is the biggest untested saving here. Variant 2 uses no Xometry: BYU's shop makes those pieces.
 6. **Engineering filament: two pieces, on the lab's H2D, in PC.** These are the guide-laser target stand (MK-18a) and
    FT-0's lead terminal bracket (MK-17b): 6.1 printer hours and 93 g. Two more PC pieces (MK-20a, MK-20c) wait for
    monitoring. Five PETG fixtures take 12.3 h and 467 g. The funder buys 1 kg of Bambu PC ($24–40) and 1 kg of PETG
    Basic ($17). No piece prints in carbon-fiber nylon: the FEA rejected that for the hopper arm, carriage bracket and
    piston riser ([`../printed/README.md`](../printed/README.md)).
 7. **Variant 1 is the recommendation.** It's cheaper at expected prices ($48,500 against $49,000) and at the high end
-   ($56,500 against $59,000). Its made parts are fixed quotes, where variant 2's shop time runs from 29 to 71 h. It costs
-   one working day at the early end: Jan 19 against Jan 15, because Jan 18 is a holiday.
+   ($56,500 against $59,000). Its made parts are fixed quotes, where variant 2's shop time runs from 28.7 to 71.5 h.
+   It costs one working day at the early end: Jan 19 against Jan 15, because Jan 18 is a holiday.
 8. **First coupons from a Dec 14 order: Jan 19 to Feb 15** (variant 1), **Jan 15 to Feb 15** (variant 2).
    - **The late end is the EKSMA beam dump (L9).** It's out of stock, arriving Jan 6 to Jan 26. If it ships from
      stock, the late end moves to Feb 4. Ask EKSMA for a ship date on Dec 14.
@@ -57,31 +64,40 @@ nearest $500 and lines to the nearest $100, except where a single price is quote
 
 ## The two variants
 
-Low / expected / high. Expected is the middle of each range.
+Low / expected / high. Expected is the middle of each range, BYU's shop hours included (the flat study's own
+estimate, 42.1 h, is lower than the middle, 50.1 h).
+
+<!-- BEGIN variants-table (lean_cost.py writes this) -->
 
 | | Variant 1: no BYU shop time (recommended) | Variant 2: BYU shop at $65/h |
 |---|---|---|
-| Bought parts at listing prices | $25,000 / $28,500 / $32,000 | $25,200 / $28,800 / $32,400 |
-| Made parts from outside vendors | $3,800 / $3,800 / $3,900 | $1,300 / $1,400 / $1,400 |
-| BYU shop time | – | $1,900 / $2,700 / $4,600 (28.7 / 42.1 / 71.5 h) |
+| Bought parts at listing prices (with the laser's and scan head's freight) | $24,900 / $28,500 / $32,000 | $25,200 / $28,800 / $32,400 |
+| Made parts from outside vendors | $3,700 / $3,700 / $3,700 | $1,200 / $1,200 / $1,200 |
+| BYU shop time at $65/h | – | $1,900 / $3,300 / $4,600 (28.7 / 50.1 / 71.5 h) |
 | Filament: 1 kg PC, 1 kg PETG | $41 / $49 / $57 | $41 / $49 / $57 |
-| Argon refills and cylinder rental | $300 / $1,000 / $1,700 | $300 / $1,000 / $1,700 |
-| AlSi10Mg powder, 1 kg with hazmat freight | $100 / $200 / $300 | $100 / $200 / $300 |
+| Argon refills and cylinder rental | $340 / $1,000 / $1,700 | $340 / $1,000 / $1,700 |
+| AlSi10Mg powder, 1 kg, with hazmat freight | $120 / $230 / $340 | $120 / $230 / $340 |
 | Consumables | $100 / $200 / $300 | $100 / $200 / $300 |
-| Shipping not in the listings | $400 / $800 / $1,200 | $500 / $900 / $1,200 |
-| Sales tax, 7.45 % (Provo) | $2,200 / $2,500 / $2,900 | $2,000 / $2,400 / $2,700 |
+| Shipping not in the listings | $430 / $820 / $1,200 | $470 / $850 / $1,200 |
+| Sales tax, 7.45 % (Provo) | $2,100 / $2,500 / $2,800 | $2,000 / $2,300 / $2,600 |
 | Contingency, 10 % | $3,200 / $3,700 / $4,200 | $3,100 / $3,800 / $4,500 |
 | Assembly and commissioning labor at $30/h | $5,300 / $7,700 / $10,100 (177 / 257 / 337 h) | $5,100 / $7,500 / $9,900 (170 / 250 / 330 h) |
-| **All-in** | **$40,500 / $48,500 / $56,500** | **$39,500 / $49,000 / $59,000** |
-| All-in without labor | $35,000 / $41,000 / $46,500 | $34,500 / $41,500 / $49,500 |
-| On the video's basis (parts and shop time only) | $28,500–36,000 | $28,500–38,500 |
+| **All-in, low / expected / high** | **$40,500 / $48,500 / $56,500** | **$39,500 / $49,000 / $59,000** |
+| All-in without labor | $35,000 / $40,500 / $46,500 | $34,500 / $41,500 / $49,000 |
+| On the video's basis (parts and shop time only) | $28,500–35,500 | $28,500–38,500 |
 | First coupons, Dec 14 order | Tue Jan 19 to Mon Feb 15 | Fri Jan 15 to Mon Feb 15 |
-| What sets the early end | Xometry's lowest tier: the beam tube and lens collar (MK-10a, MK-10c) land Jan 4, a working day after S2 needs them, and the piston rod (MK-06a) lands Jan 5 | the bought parts (the beam dump) |
-| Payment | every order on a card (29 on cards, 4 on eBay); none needs a purchase order | the same, with no Xometry order |
+
+<!-- END variants-table -->
+
+| | Variant 1: no BYU shop time (recommended) | Variant 2: BYU shop at $65/h |
+|---|---|---|
+| What sets the early end | Xometry's lowest tier and the printed nozzle: the beam tube and lens collar (MK-10a, MK-10c) land Jan 4, a working day after S2 needs them, and the piston rod (MK-06a), nozzle and collector land Jan 5, a working day after FT-0 needs them | the bought parts (the beam dump) |
+| Payment | every order on a card (29 card orders, 4 eBay); none needs a purchase order, though Zaber's leaves only $102 for shipping ([below](#purchasing)) | the same, with no Xometry order |
 | What it gives up compared with B | everything in the list below, plus BYU's shop: 11 pieces depend on one outside vendor arriving as quoted, with no slack | everything in the list below; BYU's shop does what B's shop did, without B's Rush cutting |
 
-Variant 1's faster Xometry tiers would close its one-day gap. But they push Xometry's order past the card limit onto
-a purchase order, which lands later still, so the script keeps the lowest tier.
+Closing variant 1's one-day gap takes the tube, collar and rod on Xometry's faster tiers, and the nozzle and collector
+on a faster print. That brings Xometry's order to about $4,100, past the card limit and onto a purchase order, which
+lands later still, so the script keeps the lowest tier.
 
 **What both give up compared with configuration B** ("Flat and rush" in PR 378: FT-1 with the Ø40 bed and then the
 three-bar bed, used 400 W laser, flat parts at OSH Cut's Priority Rush, the shop for the rest; $44,000–62,500 on the
@@ -90,11 +106,11 @@ video's basis, first coupons Jan 6 to Feb 3):
 - **The three-bar bed (FT-1T3).** That drops the well block (MK-24) and its wire EDM, the T3 heater plate and stock,
   the 86 L/min gas line (G1b, G2b, G3b, G10c), the 8 mm camera lens and the T3 shop hours. The Ø40 bed makes five
   cubes a build, as in B, but not B's three tensile bars after.
-- **All in-situ monitoring**: the layer camera, raking lights, coaxial photodiode, acoustic emission, extra
-  thermocouples and digitizer. That's $6,500–8,000 of bought parts, plus their made pieces (MK-19, MK-19b, MK-21a,
+- **All in-situ monitoring**: the layer camera, two raking lights, coaxial photodiode, acoustic emission, extra
+  thermocouples and digitizer. That's $6,700–8,800 of bought parts, plus their made pieces (MK-19, MK-19b, MK-21a,
   MK-22a, MK-15d, MK-20a, MK-20c). What to fit now is [below](#monitoring-deferred-what-to-fit-now).
 - **The X-VSR20A's margin.** The Thorlabs stage carries the rod at 36–47 % of its 44 N with one O-ring.
-- **Rush cutting.** OSH Cut's Standard ships in four business days, so the flat parts arrive Dec 21–22.
+- **Rush cutting.** OSH Cut's Standard ships Thu Dec 17 for a Monday order, so the flat parts arrive Dec 18–21.
 - **A glovebox.** The powder is loaded in a glove bag.
 
 The 600 W heater supply, the X-LSM150B and the Ø100 window stay as in B ([below](#bought-parts-what-changed-and-why)).
@@ -121,6 +137,9 @@ The 600 W heater supply, the X-LSM150B and the Ø100 window stay as in B ([below
 - **C1, the RTC4's PC:** a refurbished OptiPlex 7060 tower, $415–600. No PC is assumed free.
 - **C5 split:** Zaber's own 48 V supply goes on the Zaber order ($112). The 24 V supply and its 12 V converter come
   from Mouser ($114–129).
+- **M1e split:** the X-USBDC (about $46 of M1e's $107.10; the split is an estimate) goes on the Zaber order. The
+  cordset ($19.82) comes from Tameson, and the field-wireable M8 male ($41.28) is in M1e's high end only, since the
+  junction box may take its place.
 - **M3 is priced without the hopper's made pieces:** $30–80 for the vibration motor, rivets, blade cord, ties and
   cable. The sheet pieces, arm and bracket are priced under made parts.
 - **F1 in variant 1 is seals and fasteners only** ($100–250), because the outside vendors supply their own stock.
@@ -133,11 +152,13 @@ The 600 W heater supply, the X-LSM150B and the Ø100 window stay as in B ([below
   $3,025.00 for the X-VSR20A: $1,038.80 less** before tax.
   - Add a PAA701 extension ($0–75) if the 0.5 m cable is short, and a junction box outside the enclosure for the
     recoater's cordset ($20–50). The net saving is $914–1,019 before tax, or about $1,100 all-in.
-  - The Zaber order drops to $3,116, so it fits on a card, where B's two stages needed a purchase order.
+  - The Zaber order drops to $3,162 (the X-LSM150B, its supply and the X-USBDC), so it fits on a card, where B's two
+    stages needed a purchase order ([Purchasing](#purchasing) has the one catch).
 - **Load ([`../analysis/out/fea/struct.md`](../analysis/out/fea/struct.md)):** the stage is rated 44 N.
-  - With the drawn two O-rings at 15 % squeeze, the rod's seal drag runs at 78 % of that and breakout takes 116 %:
-    it fails.
-  - With one O-ring at about 10 % squeeze, the drag is 36 % running and 47 % at breakout: it passes.
+  - With the drawn two O-rings at 15 % squeeze, the stage's worst-case load (the seal's and wiper's drag plus the
+    4.2 N it lifts) runs at 78 % of that, and breakout takes 116 %: it fails.
+  - With one O-ring at about 10 % squeeze, the load is 36 % running and 47 % at breakout: it passes.
+  - The drag figures are estimates, and `struct.md` says to measure them on the bench before choosing the seal.
   - So MK-07's groove is redrawn for one O-ring before it's ordered. Check the box's leak-down with it during
     commissioning.
 - **Made pieces:**
@@ -151,8 +172,8 @@ The 600 W heater supply, the X-LSM150B and the Ø100 window stay as in B ([below
   - Thorlabs doesn't rate the moment on the stage (0.7–1.0 N·m);
   - a wrong limit could crash the rod;
   - reversal repeatability is 15 µm.
-- **The X-VSR20A is a line:** about $1,200 more all-in, and the two Zaber stages then need a purchase order (10–14
-  working days).
+- **The X-VSR20A is a line:** about $1,100 more all-in (it makes the junction box unnecessary), and the two Zaber
+  stages then need a purchase order (10–14 working days).
 
 ### Laser: L1, with the others as lines
 
@@ -181,14 +202,14 @@ The change to the expected all-in total, with tax and contingency:
 | Laser: L1d, the 400 W alternative | +$2,000 |
 | Window: Ø50.8 (L8), with the window stack redrawn | –$800 |
 | Glovebox: Cleatech 2200-2-A acrylic ($1,210 + $120 gas port and relief valve) in place of the glove bag | +$1,400 |
-| Piston: the X-VSR20A in place of the Thorlabs bundle | +$1,200 |
+| Piston: the X-VSR20A in place of the Thorlabs bundle and the junction box | +$1,100 |
 | CB 154 already has a Class D extinguisher by the bench (S3) | –$1,100 |
 | CB 154's room O₂ monitor covers the bench (S4) | –$1,100 |
 | A lab PC (C1) | –$600 |
 | No sample pump (G8) | –$500 |
 | A wall bracket for the cylinder (G10b) | –$500 |
 | The lab's own 1 kg of powder | –$300 |
-| BYU's tax exemption, if it applies | –$2,800 |
+| BYU's tax exemption, if it applies | –$2,700 |
 | Two people on each assembly and commissioning day (`CREW = 2`) | about +$6,400 |
 
 ## Monitoring deferred: what to fit now
@@ -215,7 +236,7 @@ Fit these now, so monitoring goes in later without drilling a box that has seen 
 
 | Route | Pieces | Price | Arrives |
 |---|---|---:|---|
-| OSH Cut, Standard (one cart) | MK-01, MK-02b–e, MK-08d, MK-08e, MK-09a, MK-09d, MK-09e (3), MK-09f, MK-12, MK-15a, MK-15b, MK-16, MK-18b (2) | $1,100 (+10 % until re-quoted) | Dec 21–22 |
+| OSH Cut, Standard (one cart) | MK-01, MK-02b–e, MK-08d, MK-08e, MK-09a, MK-09d, MK-09e (3), MK-09f, MK-12, MK-15a, MK-15b, MK-16, MK-18b (2) | $1,028.84, re-quoted Dec 12 | Dec 18–21 |
 | SendCutSend | hopper walls MK-08a and MK-08b (bent 0.031 in. 304, which OSH Cut doesn't stock), cord clamp MK-08c | $39 | Dec 17–18 |
 | Xometry, lowest tier | MK-02a, MK-03, MK-04, MK-05 (10), MK-06a, MK-07, MK-09c (4), MK-10a, MK-10c, MK-15c, MK-22b | $2,603 | Dec 28 to Jan 5 |
 | JLC3DP, Al 6061 SLM | slot nozzle MK-11a, exhaust collector MK-11b | $26 with shipping | Jan 5 |
@@ -223,14 +244,23 @@ Fit these now, so monitoring goes in later without drilling a box that has seen 
 
 - **The metal-printed nozzle and collector are cheaper than machining them outside.** They're $13.56 and $12.03,
   against $172–175 each at Xometry. JLCCNC has a $25 quote for MK-11a only.
-- **The OSH Cut prices are the Dec 11 set cart's** (Standard, $1,576.44 for the full FT-1 set). This build keeps 16
-  of its pieces, priced at the cart's ratio to their single-part prices.
+- **OSH Cut was re-quoted for exactly these pieces on Dec 12** ([`oshcut_lean_cart.py`](oshcut_lean_cart.py),
+  [`oshcut/lean_carts.csv`](oshcut/lean_carts.csv)).
+  - The cart has the same files, materials, quantities, taps and countersinks as the Dec 11 FT-1 set cart, with no
+    DFM errors.
+  - Standard is $1,028.84 and ships Thu Dec 17 for a Monday order. Expedited is $1,388.97 and Priority Rush
+    $1,491.84.
+  - The prices hold until Mon Dec 14, 10:30 MST.
+  - The Dec 11 cart's prices had put these pieces at $1,100.
 
 **Variant 2, BYU shop at $65/h:**
 
 - **The shop machines 12 pieces:** the 11 above and the Macor standoffs.
-  - Hours: 28.7, 42.1 or 71.5 h with two people ([`../flat/out/hours_flat.json`](../flat/out/hours_flat.json)).
-  - The OSH Cut cart adds the blanks for MK-02a and MK-05.
+  - Hours: 28.7 to 71.5 h, 50.1 h expected (the middle; the flat study's own estimate is 42.1 h), with two people
+    ([`../flat/out/hours_flat.json`](../flat/out/hours_flat.json)).
+  - The OSH Cut cart adds the blanks for MK-02a and MK-05: $1,135.59 at Standard, re-quoted Dec 12.
+  - Its stock is F1 ($350–600), as in `parts.csv`. OSH Cut now cuts the deck that F1 allowed for (about $100), and
+    the Ø100 stack's tube and ring stock (in F1t, dropped with the T3 bed) is about the same again, so F1 stands.
   - The simulated shop finishes everything by Dec 21–22.
 - **The nozzle and collector take faster routes**, because the shop is quicker than Xometry and they would otherwise
   set FT-0's date. MK-11a comes from JLCCNC Standard ($24.58 + $36.20 UPS) and MK-11b from JLC3DP's fastest
@@ -280,26 +310,29 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
   builds' doses, 150–400 g of commissioning layers, and a 100–200 g heel left in the hopper.
 - **Contingency: 10 % on everything but labor** ($3,200–4,200). The prices are this week's listings and quotes, so
   the estimate itself is firm. 10 % covers what isn't:
-  - five lines are used units ($4,700–5,800: the laser, scan head, f-theta lens, RTC4 and O₂ analyzer), four of
-    them from eBay with short or no returns;
+  - five lines are used units ($4,700–5,800: the laser, scan head, f-theta lens, RTC4 and O₂ analyzer). Each has a
+    30-day return window, so a fault found after the first month is the buyer's;
   - freight and shipping are allowances;
-  - the OSH Cut cart is priced from Dec 11;
-  - the Thorlabs layout isn't drawn yet.
+  - the Thorlabs layout and its gland aren't drawn yet.
 
   10 % ($3,700 at expected) is about what replacing both the laser and the scan head would cost.
 
 ## Purchasing
 
-- **Every order fits a card.** The largest is Zaber at $3,348 with tax. A card takes $3,500 a purchase with tax and
-  shipping, so the script keeps each order's goods under $3,201.
+- **Every order fits a card, with one catch.** A card takes $3,500 a purchase with tax and shipping, so the script
+  keeps each order's goods under $3,201.
+  - The largest order is Zaber's: $3,162, or $3,398 with tax. It stays on a card only if Zaber's shipping is under
+    $102, so ask Zaber for the freight before ordering.
+  - If it has to go on a purchase order instead, first coupons don't move (the stage isn't on the critical path).
 - **McMaster is two orders a week apart.** The first goes on Dec 14 for S1, S2 and the early lines, the second on
   Dec 21 for FT-0, as `orders/mock_orders.py` staggers a vendor over the limit. If purchasing calls that a split, one
   purchase order on Dec 14 leaves variant 1's dates unchanged and moves variant 2's early end to Jan 19.
-- **The card orders come to $28,300–35,300 with tax, all in December.** BYU's cards take $10,000 a month each
+- **The card orders come to $28,300–35,100 with tax, all in December.** BYU's cards take $10,000 a month each
   ($20,000 on a department card), so December's orders need two department cards or four individual ones.
-- **The four eBay purchases come to $2,300–3,100.** Whether a BYU card may pay eBay is `day0/README.md` §4's open
+- **The four eBay purchases come to $2,500–3,300 with tax.** Whether a BYU card may pay eBay is `day0/README.md` §4's open
   question.
-- **Sales tax is in, as asked.** If BYU buys and its exemption applies, the total drops by about $2,800.
+- **Sales tax is in, as asked.** If BYU buys and its exemption applies, the total drops by about $2,700. That
+  exemption comes from BYU's tax page as seen through a search index, so it's unconfirmed.
 
 ## Outside the total
 
@@ -324,7 +357,7 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
 
 - BYU's indirect cost rate, if the money comes as a sponsored agreement rather than a gift or a direct purchase. It
   would add to most lines here.
-- Monitoring, $6,500–8,000 of bought parts when it comes back.
+- Monitoring, $6,700–8,800 of bought parts when it comes back.
 - The three-bar bed.
 - Spares.
 
@@ -344,7 +377,9 @@ It needs numpy. It reads:
 - `../printed/out/slice.csv` and `../printed/quotes/summary.csv`
 - `prices.csv`
 
-It also uses `orders/mock_orders.py`, `cad/ft_progression.py` and `flat/plan_flat.py`. The placeholders are at the top
+It imports `../fast_track.py`, `../orders/mock_orders.py`, `../cad/ft_progression.py` and `../fab/plan.py`, and it
+uses `oshcut/lean_carts.csv` when [`oshcut_lean_cart.py`](oshcut_lean_cart.py) has run (`python3 oshcut_lean_cart.py`
+needs `requests` and re-quotes both carts through OSH Cut's public API, without an account). The placeholders are at the top
 of the script: `LABOR_RATE`, `CREW`, `CONTINGENCY`, `BUILDS`, `SHOP_RATE`. It rewrites `out/` and the vendor list
 below.
 
@@ -364,10 +399,11 @@ below.
 
 Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with tax and shipping, so each order's goods stay under $3,201 at the high price. Prices are listing prices before tax; the high end with 7.45 % tax is in parentheses.
 
-**1. Zaber**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 28; $3,116 ($3,348 with tax)
+**1. Zaber**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 28; $3,162 ($3,398 with tax)
 
 - M1d ×1, $3,004.00: Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N
 - C5a ×1, $112.00: Zaber PS14S-48V37 (48 V 3.75 A) for the X-LSM150B
+- ZU1 ×1, $46.00: Zaber X-USBDC (M8 female to USB-A, 2 m): the PC to the X-LSM150B
 
 **2. OCO Industrial (laser, LTL)**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 28; $2,400-2,700 ($2,901 with tax)
 
@@ -435,29 +471,29 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 
 - L3 ×1, $1,286-1,360: 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optics
 
-**12. OSH Cut (made parts)**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Tue Dec 22; $1,100-1,210 ($1,300 with tax)
-
-- MK-01 ×1, $175.70: Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs) (flat: OSH Cut)
-- MK-02b ×1, $65.89: Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the … (flat: OSH Cut)
-- MK-02c ×1, $44.96: Inner clamp ring Ø120 (box) (flat: OSH Cut)
-- MK-02d ×1, $42.44: Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) (flat: OSH Cut)
-- MK-02e ×1, $50.10: Cover-slide holder cover Ø120 (box, 10.8 tall) (flat: OSH Cut)
-- MK-08d ×1, $16.57: Hopper arm, Ø40 (X-LSM150B, 69 long) (flat: OSH Cut)
-- MK-08e ×1, $34.31: Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm … (flat: OSH Cut)
-- MK-09a ×1, $116.09: Scan-head flange plate (on the head's entrance face, between the … (flat: OSH Cut)
-- MK-09d ×1, $98.16: Head-plate top flange on both cross-beams (flat: OSH Cut)
-- MK-09e ×3, $56.32: Head-plate gussets (3) (flat: OSH Cut)
-- MK-09f ×1, $93.68: Head far-side support plate, between both cross-beams (g3) (flat: OSH Cut)
-- MK-12 ×1, $36.36: Stage shield, X-LSM150B (box) (217 long) (flat: OSH Cut)
-- MK-15a ×1, $101.62: Piston-stage bracket plate (flat: OSH Cut)
-- MK-15b ×1, $110.58: Piston-stage riser (flat: OSH Cut)
-- MK-16 ×1, $25.96: Overflow cup (flat: OSH Cut)
-- MK-18b ×2, $31.56: Target plate 80 x 80 x 1/8 in., black anodised (flat: OSH Cut)
-- one cart at Standard; the prices are the 2026-12-11 set cart's, the high end +10 % until re-quoted
-
-**13. Edmund Optics**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $1,041-1,150 ($1,236 with tax)
+**12. Edmund Optics**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $1,041-1,150 ($1,236 with tax)
 
 - L8b ×1, $1,041-1,150: Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), NIR II …
+
+**13. OSH Cut (made parts)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Mon Dec 21; $1,029 ($1,105 with tax)
+
+- MK-01 ×1, $164.29: Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs) (flat: OSH Cut)
+- MK-02b ×1, $61.61: Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the … (flat: OSH Cut)
+- MK-02c ×1, $42.04: Inner clamp ring Ø120 (box) (flat: OSH Cut)
+- MK-02d ×1, $39.69: Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) (flat: OSH Cut)
+- MK-02e ×1, $46.84: Cover-slide holder cover Ø120 (box, 10.8 tall) (flat: OSH Cut)
+- MK-08d ×1, $15.49: Hopper arm, Ø40 (X-LSM150B, 69 long) (flat: OSH Cut)
+- MK-08e ×1, $32.08: Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm … (flat: OSH Cut)
+- MK-09a ×1, $108.55: Scan-head flange plate (on the head's entrance face, between the … (flat: OSH Cut)
+- MK-09d ×1, $91.78: Head-plate top flange on both cross-beams (flat: OSH Cut)
+- MK-09e ×3, $52.66: Head-plate gussets (3) (flat: OSH Cut)
+- MK-09f ×1, $87.60: Head far-side support plate, between both cross-beams (g3) (flat: OSH Cut)
+- MK-12 ×1, $34.00: Stage shield, X-LSM150B (box) (217 long) (flat: OSH Cut)
+- MK-15a ×1, $95.02: Piston-stage bracket plate (flat: OSH Cut)
+- MK-15b ×1, $103.40: Piston-stage riser (flat: OSH Cut)
+- MK-16 ×1, $24.27: Overflow cup (flat: OSH Cut)
+- MK-18b ×2, $29.51: Target plate 80 x 80 x 1/8 in., black anodised (flat: OSH Cut)
+- one cart at Standard; the prices are the 2026-12-11 set cart's, the high end +10 % until re-quoted
 
 **14. Digilent**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Fri Dec 18; $815-965 ($1,037 with tax)
 
@@ -520,13 +556,13 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 
 - C5b ×1, $114-129: Mean Well SDR-240-24 (24 V 10 A DIN) and a DDR-30G-12 converter
 
-**29. Tameson**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Dec 28; $66-107 ($115 with tax)
-
-- M1e ×1, $66-107: Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut …
-
-**30. Hopper bits seller**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $30-80 ($86 with tax)
+**29. Hopper bits seller**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $30-80 ($86 with tax)
 
 - M3 ×1, $30-80: Moving hopper's bought parts: QFF-130DHVZ-12290 vibration motor, 4 x 3/32 in. …
+
+**30. Tameson**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Dec 28; $20-61 ($66 with tax)
+
+- M1e ×1, $20-61: Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut …
 
 **31. SendCutSend (made parts)**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Fri Dec 18; $39 ($41 with tax)
 
@@ -565,6 +601,6 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - Powder seller: 1 kg AlSi10Mg (hazmat freight), card
 - Consumables (wipes, gloves, IPA, filters, spare seals), card, as needed
 
-Cards: the orders above that go on a card come to $28,346-35,289 with tax, all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; ../README.md's purchasing row), so December's orders need two department cards or four individual ones. The eBay purchases are on top.
+Cards: the orders above that go on a card come to $28,269-35,094 with tax, all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; ../README.md's purchasing row), so December's orders need two department cards or four individual ones. The eBay purchases are on top.
 
 <!-- END parts-by-vendor -->

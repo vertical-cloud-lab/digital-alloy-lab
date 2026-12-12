@@ -310,8 +310,8 @@ def bought_lines():
         r = PARTS[i]
         st = MO.stage_of(i, r)
         lo, hi = q * float(r["unit_low"]), q * float(r["unit_high"])
-        if i == "M1e":                                    # less the field-wireable M8 male ($41.28, Digi-Key)
-            lo -= 41.28
+        if i == "M1e":     # the cordset ($19.82) and, at the high end, the field-wireable M8 male ($41.28, Digi-Key);
+            lo, hi = 19.82, 19.82 + 41.28       # the X-USBDC (about $46 of $107.10) goes on Zaber's order: ZU1
         item = r["item"]
         if i == "M3":           # less the hopper's made pieces (MK-08a-e), which the made-parts lines price
             lo, hi = 30.0, 80.0
@@ -343,6 +343,9 @@ def bought_lines():
                     "prices.csv paa701", gate="stages arrive"))
     out.append(line("C5a", 1, "FT-1", "Zaber PS14S-48V37 (48 V 3.75 A) for the X-LSM150B", "Zaber", 112.0, 112.0,
                     "C5's 48 V supply, on the Zaber order", "parts.csv C5 basis (Zaber $112)"))
+    out.append(line("ZU1", 1, "FT-1", "Zaber X-USBDC (M8 female to USB-A, 2 m): the PC to the X-LSM150B", "Zaber",
+                    46.0, 46.0, "M1e's Zaber part, bought from Zaber", "parts.csv M1e ($107.10 with the cordset and "
+                    "the M8 male; the split is an estimate)", gate="stages arrive"))
     lo, hi = price("c5_mouser")
     out.append(line("C5b", 1, "FT-1", "Mean Well SDR-240-24 (24 V 10 A DIN) and a DDR-30G-12 converter", "Mouser",
                     lo + 20.0, hi + 35.0, "C5's 24 V control supply at Mouser's price, and its 12 V converter",
@@ -528,6 +531,11 @@ def made_parts(need_wd):
                 continue
             keep[p] = q
         return keep
+    ratio_dec11 = ratio
+    fresh = fresh_osh()
+    if fresh:               # scale the single-part prices to the fresh cart's total, so the pieces add up to it
+        v1_cart = {p: q for p, q in lean_cart(False).items() if p not in ("MK-02a-blank", "MK-05")}
+        ratio = fresh[1][0] / sum(each[p] for p in v1_cart)
     nozzle_flat = {pid: ratio * sum(v for p, v in each.items() if p.startswith(pid + "-")) for pid in NOZZLE}
     rows = []
     for pid in pieces:
@@ -548,7 +556,7 @@ def made_parts(need_wd):
         r["opts"] = outside_options(pid, jl, jf, nozzle_flat.get(pid)) if r["kind"] in ("machined", "nozzle") else []
         rows.append(r)
     return dict(rows=rows, cart=cart, set_parts=set_parts, each=each, ratio=ratio, lean_cart=lean_cart, scs=scs,
-                jl_ship=jl_ship, nozzle_flat=nozzle_flat)
+                jl_ship=jl_ship, nozzle_flat=nozzle_flat, ratio_dec11=ratio_dec11, fresh=fresh)
 
 
 def choose(opts, need, rule):
@@ -697,6 +705,24 @@ def printing():
 FP_TASKS = FP.tasks_for(MO.SCENARIO)
 JLCCNC_SHIP = 36.20            # UPS on the smaller JLCCNC batch (quotes.csv): charged once an order
 FLAT_ARRIVE = (5, 6)           # OSH Cut Standard: 'Ships in 4 business days', + 1 day in transit (plan_flat.py)
+FRESH = HERE / "oshcut" / "lean_carts.csv"      # oshcut_lean_cart.py's re-quote of the lean carts, if it has run
+
+
+def fresh_osh():
+    """The lean carts' Standard totals from oshcut_lean_cart.py: {1: (total, ship date), 2: ..., 'valid': ...}."""
+    if not FRESH.exists():
+        return None
+    out = {}
+    for r in _csv(FRESH):
+        if r["lead"] == "Standard":
+            out[1 if r["cart"] == "variant 1" else 2] = (float(r["total_usd"]), r["ship_date"])
+            out["valid"], out["read"] = r["prices_valid_until"], r["read_utc"]
+    return out if 1 in out and 2 in out else None
+
+
+FRESH_OSH = fresh_osh()
+if FRESH_OSH:                  # ships Thu Dec 17 for a Monday order (read 2026-12-12), in 1-2 days
+    FLAT_ARRIVE = (wd(dt.date.fromisoformat(FRESH_OSH[1][1])) + 1, wd(dt.date.fromisoformat(FRESH_OSH[1][1])) + 2)
 SCS_ARRIVE = (3, 4)            # SendCutSend: 'as soon as Dec 15-16' read Dec 10-11, + 2 working days
 PRINT_DONE = (1, 2)            # the H2D, same or next day
 HAND_DONE = (2, 3)             # the Macor standoffs: H4's rod in on day 1-2, then a morning's hand work
@@ -805,8 +831,13 @@ def variant1(M, ch):
         o["hi"] += amount[1]
         o["ship"] = (max(o["ship"][0], ship[0]), max(o["ship"][1], ship[1]))
     osh = cart_price(M, cart)
-    add("OSH Cut", (osh, osh * 1.10), (20.0, 60.0), "one cart at Standard, priced from the 2026-12-11 set cart "
-        "(the parts this build keeps, at the cart's ratio to their single-part prices); high end +10 % until re-quoted")
+    if M["fresh"] and not nozzle_flat:
+        add("OSH Cut", (M["fresh"][1][0],) * 2, (20.0, 60.0), f"one cart at Standard, re-quoted {M['fresh']['read']} "
+            f"(oshcut_lean_cart.py), prices valid until {M['fresh']['valid']}")
+    else:
+        add("OSH Cut", (osh, osh * 1.10), (20.0, 60.0), "one cart at Standard, priced from the 2026-12-11 set cart "
+            "(the parts this build keeps, at the cart's ratio to their single-part prices); high end +10 % until "
+            "re-quoted")
     add("SendCutSend", (sum(M["scs"].values()),) * 2, (0.0, 0.0),
         "hopper walls (bent) and the cord clamp's three plates; shipping free at set size")
     for r in M["rows"]:
@@ -876,6 +907,7 @@ def variant2_mix(M, bought, ch):
         v1x = variant1(M, new)
         v2 = variant2(M, v1x)
         v2["v1rows"] = v1x["rows"]
+        v2["v1nozzle_flat"] = v1x["nozzle_flat"]
         fc = first_coupons(bought, v2)
         cost = sum(opt_cost(new[p]) for p in NOZZLE)
         log.append((T, " + ".join(new[p]["route"] for p in NOZZLE), cost, fc))
@@ -935,6 +967,9 @@ def tri(lo, hi):
     return (lo, (lo + hi) / 2.0, hi)
 
 
+FREIGHT = {"L1": (300.0, 600.0), "L3": (53.73, 53.73)}    # freight inside a line's price: stated apart, not taxed
+
+
 def costs(bought, v, M, made_lo_exp_hi, made_lab_h, n_orders, ap, variant_key):
     """All-in lines for one variant: (name, low, expected, high, taxable, note)."""
     L = []
@@ -947,7 +982,10 @@ def costs(bought, v, M, made_lo_exp_hi, made_lab_h, n_orders, ap, variant_key):
         t = tri(lo, hi)
         for i in range(3):
             goods[i] += t[i]
-    L.append(("Bought parts (listing prices)", *goods, True, f"{len(bought)} lines: out/lean-bom.csv"))
+    fr = [sum(tri(*FREIGHT[x["id"]])[i] for x in bought if x["id"] in FREIGHT) for i in range(3)]
+    L.append(("Bought parts (listing prices)", *[goods[i] - fr[i] for i in range(3)], True,
+              f"{len(bought)} lines: out/lean-bom.csv"))
+    L.append(("Freight inside the laser's and scan head's prices (not taxed)", *fr, False, "L1's LTL, L3's UPS"))
     L.append(("Made parts (outside vendors)", *made_lo_exp_hi, True, "out/made-parts.csv"))
     pc, petg = price("filament_pc"), price("filament_petg")
     fil = (pc[0] + petg[0], (pc[0] + pc[1]) / 2 + petg[0], pc[1] + petg[1])
@@ -955,8 +993,9 @@ def costs(bought, v, M, made_lo_exp_hi, made_lab_h, n_orders, ap, variant_key):
     L.append(("Argon refills and cylinder rental", *tri(*ap["argon_usd"]), True,
               f"{ap['total_m3'][0]:.0f}-{ap['total_m3'][1]:.0f} std m3: commissioning and {BUILDS} builds"))
     pk = price("powder_freight")
-    L.append(("AlSi10Mg powder", *tri(ap["powder_usd"][0] + pk[0], ap["powder_usd"][1] + pk[1]), True,
-              f"{ap['powder_kg'][0]:g} kg ({ap['powder_g'][0]:.0f}-{ap['powder_g'][1]:.0f} g used), with hazmat freight"))
+    L.append(("AlSi10Mg powder", *tri(*ap["powder_usd"]), True,
+              f"{ap['powder_kg'][0]:g} kg ({ap['powder_g'][0]:.0f}-{ap['powder_g'][1]:.0f} g used)"))
+    L.append(("Powder's hazmat freight (not taxed)", *tri(*pk), False, "prices.csv powder_freight (estimate)"))
     L.append(("Consumables", *tri(*price("consumables")), True, "prices.csv (estimate)"))
     ship = [0.0, 0.0, 0.0]
     for vk, (a, b) in v["ship"].items():
@@ -1015,9 +1054,12 @@ def run_variant(bought, M, v, key):
         osh = v["osh"]
         scs = sum(M["scs"].values())
         noz = sum(r["price"] for r in v["v1rows"] if r["kind"] == "nozzle" and not r["route"].startswith("flat"))
-        made = [osh + scs + noz, osh * 1.05 + scs + noz, osh * 1.10 + scs + noz]
-        v["shop"] = tri(v["hours"][0] * SHOP_RATE, v["hours"][2] * SHOP_RATE)
-        v["shop"] = (v["hours"][0] * SHOP_RATE, v["hours"][1] * SHOP_RATE, v["hours"][2] * SHOP_RATE)
+        if M["fresh"] and not v["v1nozzle_flat"]:
+            osh = M["fresh"][2][0]
+            made = [osh + scs + noz] * 3
+        else:
+            made = [osh + scs + noz, osh * 1.05 + scs + noz, osh * 1.10 + scs + noz]
+        v["shop"] = tri(v["hours"][0] * SHOP_RATE, v["hours"][2] * SHOP_RATE)   # expected: the middle, as elsewhere
     ap = argon_powder()
     lines_, total = costs(bought, v, M, made, v["lab_h"], n_orders, ap, key)
     return dict(lines=lines_, total=total, fc=fc, f=f, tasks=tasks, boxes=boxes, bought_plan=Lb, ap=ap,
@@ -1062,6 +1104,16 @@ def main():
     finally:
         MO.STAGGER.update(real_st)
     paths = {"1": path(bought, r1), "2": path(bought, r2)}
+    # Zaber's order is the largest card order: with tax it leaves ~$100 for shipping. If it goes on a PO instead:
+    zab = sum(x["hi"] for x in bought if VENDOR.get(x["id"], x["vendor"]) == "Zaber" or x["vendor"] == "Zaber")
+    real_lim = F.PO_LIMIT
+    F.PO_LIMIT = zab - 1.0
+    try:
+        zab_po = {k: tuple(str(wd_date(x)) for x in first_coupons(bought, v)) for k, v in (("1", v1), ("2", v2))}
+    finally:
+        F.PO_LIMIT = real_lim
+    zab_ship = CARD_LIMIT - zab * (1 + TAX)
+    paths["zaber_po"], paths["zaber_goods"], paths["zaber_ship_room"] = zab_po, zab, zab_ship
     write(bought, need, f0, M, v1, r1, v2, r2, mixes, key1, other, levers(bought), dump, paths, one_po)
 
 
@@ -1100,11 +1152,12 @@ def path(bought, r):
         ("CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4)",
          "nothing, if EHS agrees they reach the bench", [("drop", "S3"), ("drop", "S4")], (), None, True),
         ("A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg",
-         "nothing, if both exist", [("drop", "C1")], ("AlSi10Mg powder",), None, True),
+         "nothing, if both exist", [("drop", "C1")], ("AlSi10Mg powder", "Powder's hazmat freight (not taxed)"), None,
+         True),
         ("Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till)",
          "nothing, if the exemption applies; the request assumes it doesn't", [], (), 0.0, True),
         ("Assembly and commissioning by people not charged to the build",
-         "the funder doesn't pay the ~250 h; someone else does", [], (), 0.0, False),
+         "the funder doesn't pay the ~255 h; someone else does", [], (), 0.0, False),
         ("No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b)",
          "the trace analyzer relies on the box's 5-10 mbar to push its sample", [("drop", "G8"),
                                                                                   ("swap", "G10b", (60.0, 120.0))],
@@ -1145,9 +1198,9 @@ def levers(bought):
                 "are redrawn for it", (mid("L8") - by["L8b"]["exp"]) * k),
         ("alt", "Glovebox: Cleatech 2200-2-A acrylic ($1,210 + $120 gas port and relief valve) in place of the glove "
                 "bag", (price("glovebox")[0] - (gb[0] + gb[1]) / 2) * k),
-        ("alt", "Piston stage: the Zaber X-VSR20A (M2) in place of the Thorlabs bundle; both Zaber stages then pass "
-                "$3,500 together (a purchase order, 10-14 working days)",
-         (3025.0 - by["TH1"]["exp"] - by["TH2"]["exp"]) * k),
+        ("alt", "Piston stage: the Zaber X-VSR20A (M2) in place of the Thorlabs bundle and the recoater's junction box; "
+                "both Zaber stages then pass $3,500 together (a purchase order, 10-14 working days)",
+         (3025.0 - by["TH1"]["exp"] - by["TH2"]["exp"] - by["JB1"]["exp"]) * k),
         ("cut", "CB 154 already has a Class D extinguisher within reach of the bench (S3)", -by["S3"]["exp"] * k),
         ("cut", "CB 154's room O2-deficiency monitor covers the bench (S4)", -by["S4"]["exp"] * k),
         ("cut", "A lab PC with a free PCIe slot (C1)", -by["C1"]["exp"] * k),
@@ -1181,6 +1234,76 @@ def usd(lo, hi, cents=False):
 def short(t, n=78):
     t = " ".join(t.split())
     return t if len(t) <= n else t[:t.rfind(" ", 0, n)].rstrip(",;:") + " …"
+
+
+def r100(x):
+    """A line's dollars: to the nearest $100, or $10 under $1,000, or $1 under $100."""
+    step = 1.0 if abs(x) < 100 else (10.0 if abs(x) < 1000 else 100.0)
+    return f"${round(x / step) * step:,.0f}"
+
+
+def readme_block(name, body, indent=""):
+    """Replace the README's text between <!-- BEGIN name ... --> and <!-- END name --> with body (indented to sit
+    inside a list item when the markers are)."""
+    readme = HERE / "README.md"
+    if not readme.exists():
+        return
+    t = readme.read_text()
+    a = re.search(r"<!-- BEGIN " + re.escape(name) + r"[^>]*-->", t)
+    b = t.find("<!-- END " + name + " -->")
+    if a and b > a.end():
+        body = "\n".join((indent + x) if x else x for x in body.strip().split("\n"))
+        readme.write_text(t[:a.end()] + "\n\n" + body + "\n\n" + indent + t[b:])
+
+
+def write_readme_tables(r1, r2, v2, paths, S):
+    """The README's two-variant table and its cut-path table (lines to the nearest $100, totals to $500)."""
+    def get(r, *names):
+        xs = [l for l in r["lines"] if l[0].startswith(names)]
+        return [sum(l[i] for l in xs) for i in (1, 2, 3)] if xs else None
+
+    def cell(v, tot=False):
+        if v is None:
+            return "–"
+        f = money if not tot else (lambda x: money(r500(x)))
+        return " / ".join((r100(x) if not tot else f(x)) for x in v)
+    rows = [("Bought parts at listing prices (with the laser's and scan head's freight)",
+             ("Bought parts", "Freight inside")),
+            ("Made parts from outside vendors", ("Made parts",)),
+            ("BYU shop time at $65/h", ("BYU shop",)),
+            ("Filament: 1 kg PC, 1 kg PETG", ("Filament",)),
+            ("Argon refills and cylinder rental", ("Argon",)),
+            ("AlSi10Mg powder, 1 kg, with hazmat freight", ("AlSi10Mg powder", "Powder's hazmat")),
+            ("Consumables", ("Consumables",)),
+            ("Shipping not in the listings", ("Shipping",)),
+            (f"Sales tax, {TAX * 100:.2f} % (Provo)", ("Sales tax",)),
+            (f"Contingency, {CONTINGENCY * 100:.0f} %", ("Contingency",)),
+            (f"Assembly and commissioning labor at ${LABOR_RATE:.0f}/h", ("Assembly",))]
+    md = ["| | Variant 1: no BYU shop time (recommended) | Variant 2: BYU shop at $65/h |", "|---|---|---|"]
+    for lab, names in rows:
+        a, b = get(r1, *names), get(r2, *names)
+        extra1 = extra2 = ""
+        if names[0] == "Assembly":
+            extra1 = " (" + " / ".join(f"{h:.0f}" for h in S["variant1"]["labor_hours"]) + " h)"
+            extra2 = " (" + " / ".join(f"{h:.0f}" for h in S["variant2"]["labor_hours"]) + " h)"
+        if names[0] == "BYU shop":
+            hs = v2["hours"]
+            extra2 = f" ({hs[0]:.1f} / {(hs[0] + hs[2]) / 2:.1f} / {hs[2]:.1f} h)"
+        md.append(f"| {lab} | {cell(a)}{extra1} | {cell(b)}{extra2} |")
+    nl = lambda r: [r["total"][i] - [l for l in r["lines"] if l[0].startswith("Assembly")][0][i + 1] for i in range(3)]  # noqa: E731
+    md.append(f"| **All-in, low / expected / high** | **{cell(r1['total'], True)}** | **{cell(r2['total'], True)}** |")
+    md.append(f"| All-in without labor | {cell(nl(r1), True)} | {cell(nl(r2), True)} |")
+    vb = S["video_basis"]
+    md.append(f"| On the video's basis (parts and shop time only) | {money(r500(vb['v1'][0]))}–{money(r500(vb['v1'][1]))[1:]}"
+              f" | {money(r500(vb['v2'][0]))}–{money(r500(vb['v2'][1]))[1:]} |")
+    md.append(f"| First coupons, Dec 14 order | {nice(r1['fc'][0])} to {nice(r1['fc'][1])} | {nice(r2['fc'][0])} to "
+              f"{nice(r2['fc'][1])} |")
+    readme_block("variants-table", "\n".join(md))
+    pm = ["| Change (each keeps the ones above it) | What it gives up | All-in, expected | All-in, high |",
+          "|---|---|---:|---:|"]
+    for x in paths["1"]:
+        pm.append(f"| {x['step']} | {x['gives']} | {r100(x['total'][1])} | {r100(x['total'][2])} |")
+    readme_block("cut-path", "\n".join(pm), indent="   ")
 
 
 def write_vendor_list(bought, v1, r1, orders):
@@ -1238,15 +1361,7 @@ def write_vendor_list(bought, v1, r1, orders):
            "../README.md's purchasing row), so December's orders need two department cards or four individual "
            "ones. The eBay purchases are on top.", ""]
     (OUT / "parts-by-vendor.md").write_text("\n".join(md) + "\n")
-    # the README carries the same list between two markers; keep it in step
-    readme = HERE / "README.md"
-    a, b = "<!-- BEGIN parts-by-vendor (lean_cost.py writes this) -->", "<!-- END parts-by-vendor -->"
-    if readme.exists():
-        t = readme.read_text()
-        if a in t and b in t:
-            body = "\n".join(md[2:]).strip()
-            t = t[:t.index(a) + len(a)] + "\n\n" + body + "\n\n" + t[t.index(b):]
-            readme.write_text(t)
+    readme_block("parts-by-vendor", "\n".join(md[2:]))      # the README carries the same list
 
 
 def fmt_range(lo, hi):
@@ -1376,13 +1491,14 @@ def write(bought, need, f0, M, v1, r1, v2, r2, mixes, key1, other, lev, dump, pa
            "| Kind | Change | Expected total changes by |", "|---|---|---:|"]
     for kind, txt, d in lev:
         if d is None and "powder" in txt:
-            d = -[l for l in r1["lines"] if l[0] == "AlSi10Mg powder"][0][2] * (1 + TAX) * (1 + CONTINGENCY)
+            pw = [l for l in r1["lines"] if l[0] in ("AlSi10Mg powder", "Powder's hazmat freight (not taxed)")]
+            d = -sum(l[2] * ((1 + TAX) if l[4] else 1.0) for l in pw) * (1 + CONTINGENCY)
         md.append(f"| {kind} | {txt} | {'+' if d >= 0 else '-'}{money(abs(d))} |")
     md += ["", f"With the beam dump (L9) shipped from stock: first coupons {dump['1'][0]} to {dump['1'][1]} (variant 1), "
            f"{dump['2'][0]} to {dump['2'][1]} (variant 2).", ""]
-    bas = [(r1["lines"][0][i] + r1["lines"][1][i]) for i in (1, 3)]
-    bas2 = [(r2["lines"][0][i] + r2["lines"][1][i] + [l for l in r2["lines"] if l[0].startswith("BYU")][0][i])
-            for i in (1, 3)]
+    vid = ("Bought parts", "Freight inside", "Made parts", "BYU shop")
+    bas = [sum(l[i] for l in r1["lines"] if l[0].startswith(vid)) for i in (1, 3)]
+    bas2 = [sum(l[i] for l in r2["lines"] if l[0].startswith(vid)) for i in (1, 3)]
     md += [f"On the decision video's basis (bought parts, made parts and shop time; no tax, shipping, labor, "
            f"consumables or contingency): variant 1 {money(bas[0])}-{money(bas[1])}, variant 2 {money(bas2[0])}-"
            f"{money(bas2[1])}.", ""]
@@ -1393,6 +1509,15 @@ def write(bought, need, f0, M, v1, r1, v2, r2, mixes, key1, other, lev, dump, pa
             md.append(f"| {x['step']} | {x['gives']} | {' / '.join(money(t) for t in x['total'])} | "
                       f"{' / '.join(money(t) for t in x['without_contingency'])} |")
         md.append("")
+    mon_ids = ("MON1", "MON2", "MON4", "MON5", "MON6", "MON8", "MON8b", "C7")
+    mon = [sum(num(PARTS[i]["FT1"], 1) * float(PARTS[i][c]) for i in mon_ids) for c in ("unit_low", "unit_high")]
+    S["monitoring_deferred"] = dict(ids=mon_ids, usd=mon)
+    md += [f"Monitoring deferred ({', '.join(mon_ids)}, at FT-1's quantities): ${mon[0]:,.0f}-{mon[1]:,.0f} of bought "
+           "parts, before tax.", "",
+           f"Zaber's order: ${paths['zaber_goods']:,.2f} before tax, ${paths['zaber_goods'] * (1 + TAX):,.2f} with "
+           f"it, so it stays on a card if shipping is under ${paths['zaber_ship_room']:,.2f}. On a purchase order "
+           f"instead, first coupons {paths['zaber_po']['1'][0]} to {paths['zaber_po']['1'][1]} (variant 1), "
+           f"{paths['zaber_po']['2'][0]} to {paths['zaber_po']['2'][1]} (variant 2).", ""]
     md += [f"If McMaster's two orders count as a split and go on one purchase order: first coupons {one_po['1'][0]} to "
            f"{one_po['1'][1]} (variant 1), {one_po['2'][0]} to {one_po['2'][1]} (variant 2).", ""]
     best = min(v2["log"], key=lambda x: (x[3][0], x[2]))
@@ -1417,6 +1542,7 @@ def write(bought, need, f0, M, v1, r1, v2, r2, mixes, key1, other, lev, dump, pa
     S["levers"] = [dict(kind=a, change=b, delta=c) for a, b, c in lev]
     S["dump_in_stock"] = dump
     S["video_basis"] = dict(v1=bas, v2=bas2)
+    write_readme_tables(r1, r2, v2, paths, S)
     (OUT / "summary.json").write_text(json.dumps(S, indent=1, default=str))
     (OUT / "summary.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))

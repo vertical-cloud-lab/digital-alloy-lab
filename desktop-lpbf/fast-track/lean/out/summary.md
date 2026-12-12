@@ -4,22 +4,24 @@ Order day Mon Dec 14; tax 7.45 %; labor $30/h, 1 person; contingency 10 %; 5 bui
 
 | Line | Variant 1: no BYU shop time | Variant 2: BYU shop at $65/h |
 |---|---|---|
-| Bought parts (listing prices) | $24,950 / $28,497 / $32,045 | $25,200 / $28,797 / $32,395 |
-| Made parts (outside vendors) | $3,767 / $3,822 / $3,877 | $1,315 / $1,376 / $1,437 |
+| Bought parts (listing prices) | $24,596 / $27,994 / $31,391 | $24,846 / $28,294 / $31,741 |
+| Freight inside the laser's and scan head's prices (not taxed) | $354 / $504 / $654 | $354 / $504 / $654 |
+| Made parts (outside vendors) | $3,696 / $3,696 / $3,696 | $1,233 / $1,233 / $1,233 |
 | Filament: 1 kg PC, 1 kg PETG (the H2D's pieces and fixtures) | $41 / $49 / $57 | $41 / $49 / $57 |
 | Argon refills and cylinder rental | $338 / $1,005 / $1,672 | $338 / $1,005 / $1,672 |
-| AlSi10Mg powder | $120 / $232 / $344 | $120 / $232 / $344 |
+| AlSi10Mg powder | $70 / $132 / $194 | $70 / $132 / $194 |
+| Powder's hazmat freight (not taxed) | $50 / $100 / $150 | $50 / $100 / $150 |
 | Consumables | $100 / $200 / $300 | $100 / $200 / $300 |
 | Shipping not in the listings (allowance) | $431 / $816 / $1,201 | $468 / $853 / $1,238 |
-| Sales tax, 7.45 % (Provo) | $2,184 / $2,519 / $2,853 | $2,020 / $2,359 / $2,697 |
-| Contingency, 10 % | $3,193 / $3,714 / $4,235 | $3,147 / $3,761 / $4,479 |
+| Sales tax, 7.45 % (Provo) | $2,149 / $2,464 / $2,780 | $1,984 / $2,303 / $2,622 |
+| Contingency, 10 % | $3,182 / $3,696 / $4,209 | $3,135 / $3,793 / $4,451 |
 | Assembly and commissioning labor at $30/h | $5,300 / $7,704 / $10,107 | $5,114 / $7,514 / $9,914 |
-| BYU shop time at $65/h | - | $1,867 / $2,738 / $4,648 |
-| **Total, low / expected / high** | **$40,424 / $48,558 / $56,692** | **$39,730 / $48,884 / $59,181** |
-| Total without labor | $35,124 / $40,854 / $46,584 | $34,615 / $41,369 / $49,267 |
+| BYU shop time at $65/h | - | $1,867 / $3,257 / $4,648 |
+| **Total, low / expected / high** | **$40,307 / $48,359 / $56,411** | **$39,599 / $49,236 / $58,874** |
+| Total without labor | $35,007 / $40,655 / $46,304 | $34,485 / $41,722 / $48,960 |
 | First coupons, early to late | Tue Jan 19 to Mon Feb 15 | Fri Jan 15 to Mon Feb 15 |
 
-Variant 1's mix: 'on time' rule. The 'cheapest' rule: total $48,558 expected, first coupons Tue Jan 19 to Mon Feb 15.
+Variant 1's mix: 'on time' rule. The 'cheapest' rule: total $48,359 expected, first coupons Tue Jan 19 to Mon Feb 15.
 
 Need days (working days after the order by which each state's made parts must be in hand, early end): S1 10 (Wed Dec 30), S2 10 (Wed Dec 30), FT-0 10.94 (Mon Jan 4), FT-1 12.97 (Wed Jan 6)
 
@@ -40,43 +42,47 @@ Critical chain, variant 2, late: S2 FULL POWER INTO THE DUMP: parts in (Tue Jan 
 | alt | Laser: rank 3, a second YLR-400-SM-EOS in Houston, $3,995 OBO (14-day returns; no fiber in its photos) | +$2,003 |
 | alt | Window: Ø50.8 (L8) in place of the Ø100 (L8b); the box's window stack and the flat parts MK-02a-e are redrawn for it | -$828 |
 | alt | Glovebox: Cleatech 2200-2-A acrylic ($1,210 + $120 gas port and relief valve) in place of the glove bag | +$1,426 |
-| alt | Piston stage: the Zaber X-VSR20A (M2) in place of the Thorlabs bundle; both Zaber stages then pass $3,500 together (a purchase order, 10-14 working days) | +$1,183 |
+| alt | Piston stage: the Zaber X-VSR20A (M2) in place of the Thorlabs bundle and the recoater's junction box; both Zaber stages then pass $3,500 together (a purchase order, 10-14 working days) | +$1,142 |
 | cut | CB 154 already has a Class D extinguisher within reach of the bench (S3) | -$1,088 |
 | cut | CB 154's room O2-deficiency monitor covers the bench (S4) | -$1,145 |
 | cut | A lab PC with a free PCIe slot (C1) | -$600 |
 | cut | No sample pump (G8): the box's 5-10 mbar pushes the trace analyzer's sample (control/README.md section 10 says 'maybe') | -$467 |
 | cut | A wall bracket and chain for the one cylinder in place of the Justrite stand (G10b), estimate $60-120 | -$511 |
-| cut | The lab's own AlSi10Mg powder, if it has 1 kg | -$274 |
+| cut | The lab's own AlSi10Mg powder, if it has 1 kg | -$266 |
 
 With the beam dump (L9) shipped from stock: first coupons 2027-01-19 to 2027-02-04 (variant 1), 2027-01-13 to 2027-02-04 (variant 2).
 
-On the decision video's basis (bought parts, made parts and shop time; no tax, shipping, labor, consumables or contingency): variant 1 $28,717-$35,922, variant 2 $28,382-$38,480.
+On the decision video's basis (bought parts, made parts and shop time; no tax, shipping, labor, consumables or contingency): variant 1 $28,645-$35,741, variant 2 $28,299-$38,276.
 
 ## What would have to give, variant 1 (each step keeps the ones above it)
 
 | Step | What it gives up | All-in, low / expected / high | Without contingency |
 |---|---|---|---|
-| The lean FT-1 as costed |  | $40,424 / $48,558 / $56,692 | $37,231 / $44,844 / $52,457 |
-| CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $38,553 / $46,325 / $54,097 | $35,530 / $42,814 / $50,098 |
-| A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $37,920 / $45,451 / $52,981 | $34,955 / $42,019 / $49,084 |
-| Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till) | nothing, if the exemption applies; the request assumes it doesn't | $35,692 / $42,896 / $50,100 | $32,929 / $39,697 / $46,465 |
-| Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~250 h; someone else does | $30,392 / $35,192 / $39,993 | $27,629 / $31,993 / $36,357 |
-| No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $29,884 / $34,282 / $38,681 | $27,167 / $31,166 / $35,164 |
-| The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $29,118 / $33,512 / $37,905 | $26,471 / $30,465 / $34,459 |
-| The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $27,908 / $32,412 / $36,915 | $25,371 / $29,465 / $33,559 |
+| The lean FT-1 as costed |  | $40,307 / $48,359 / $56,411 | $37,124 / $44,663 / $52,202 |
+| CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $38,435 / $46,126 / $53,817 | $35,423 / $42,633 / $49,843 |
+| A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $37,807 / $45,260 / $52,713 | $34,852 / $41,846 / $48,840 |
+| Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till) | nothing, if the exemption applies; the request assumes it doesn't | $35,613 / $42,757 / $49,901 | $32,857 / $39,570 / $46,283 |
+| Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~255 h; someone else does | $30,313 / $35,053 / $39,793 | $27,558 / $31,867 / $36,176 |
+| No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $29,805 / $34,143 / $38,481 | $27,096 / $31,039 / $34,983 |
+| The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $29,039 / $33,373 / $37,706 | $26,400 / $30,339 / $34,278 |
+| The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $27,830 / $32,273 / $36,716 | $25,300 / $29,339 / $33,378 |
 
 ## What would have to give, variant 2 (each step keeps the ones above it)
 
 | Step | What it gives up | All-in, low / expected / high | Without contingency |
 |---|---|---|---|
-| The lean FT-1 as costed |  | $39,730 / $48,884 / $59,181 | $36,583 / $45,123 / $54,702 |
-| CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $37,858 / $46,651 / $56,587 | $34,882 / $43,093 / $52,344 |
-| A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $37,226 / $45,777 / $55,471 | $34,307 / $42,298 / $51,329 |
-| Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till) | nothing, if the exemption applies; the request assumes it doesn't | $35,177 / $43,398 / $52,761 | $32,444 / $40,136 / $48,866 |
-| Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~250 h; someone else does | $30,063 / $35,883 / $42,847 | $27,330 / $32,621 / $38,952 |
-| No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $29,555 / $34,973 / $41,534 | $26,868 / $31,794 / $37,759 |
-| The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $28,789 / $34,203 / $40,759 | $26,172 / $31,093 / $37,054 |
-| The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $27,579 / $33,103 / $39,769 | $25,072 / $30,093 / $36,154 |
+| The lean FT-1 as costed |  | $39,599 / $49,236 / $58,874 | $36,464 / $45,444 / $54,423 |
+| CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $37,728 / $47,003 / $56,279 | $34,763 / $43,414 / $52,064 |
+| A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $37,099 / $46,138 / $55,176 | $34,192 / $42,626 / $51,061 |
+| Purchases through BYU, tax-exempt (TC-721RC, $1,000 and up at the till) | nothing, if the exemption applies; the request assumes it doesn't | $35,087 / $43,812 / $52,536 | $32,362 / $40,512 / $48,662 |
+| Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~255 h; someone else does | $29,972 / $36,297 / $42,622 | $27,248 / $32,997 / $38,747 |
+| No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $29,464 / $35,387 / $41,310 | $26,786 / $32,170 / $37,554 |
+| The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $28,699 / $34,616 / $40,534 | $26,090 / $31,469 / $36,849 |
+| The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $27,489 / $33,516 / $39,544 | $24,990 / $30,469 / $35,949 |
+
+Monitoring deferred (MON1, MON2, MON4, MON5, MON6, MON8, MON8b, C7, at FT-1's quantities): $6,728-8,823 of bought parts, before tax.
+
+Zaber's order: $3,162.00 before tax, $3,397.57 with it, so it stays on a card if shipping is under $102.43. On a purchase order instead, first coupons 2027-01-19 to 2027-02-15 (variant 1), 2027-01-15 to 2027-02-15 (variant 2).
 
 If McMaster's two orders count as a split and go on one purchase order: first coupons 2027-01-19 to 2027-02-15 (variant 1), 2027-01-19 to 2027-02-15 (variant 2).
 

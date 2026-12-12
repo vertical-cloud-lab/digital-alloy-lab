@@ -1,0 +1,1303 @@
+{
+ "read_utc": "2026-12-12T04:54:50Z",
+ "parts": {
+  "MK-01": {
+   "file": "MK-01.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 7.0 90 deg bottom": 8,
+     "tap M5 x 0.8": 4
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 8,
+      "HOLE_TYPE_TAP": 4
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 8,
+      "HOLE_TYPE_TAP": 4
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-09a": {
+   "file": "MK-09a.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "burnoutRisk",
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 13.701 90 deg top": 4,
+     "csk 11.501 90 deg bottom": 6,
+     "tap M5 x 0.8": 4
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 10,
+      "HOLE_TYPE_TAP": 4
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 10,
+      "HOLE_TYPE_TAP": 4
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 78,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.5,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-09d": {
+   "file": "MK-09d.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 13.701 90 deg top": 4,
+     "csk 11.501 90 deg top": 10
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 14
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 14
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 78,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.5,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-09e": {
+   "file": "MK-09e.dxf",
+   "qty": 3,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallPositiveFeatures",
+    "burnoutRisk"
+   ],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-09f": {
+   "file": "MK-09f.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 11.501 90 deg top": 4,
+     "tap M5 x 0.8": 4
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 4,
+      "HOLE_TYPE_TAP": 4
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 4,
+      "HOLE_TYPE_TAP": 4
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-18b": {
+   "file": "MK-18b.dxf",
+   "qty": 2,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 7.0 90 deg top": 4
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 4
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 4
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 72,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.125,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-02b-1": {
+   "file": "MK-02b-1.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 12,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.032,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-02b-2": {
+   "file": "MK-02b-2.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 7.0 90 deg top": 8
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 8
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 8
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 116,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.188,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-02b-3": {
+   "file": "MK-02b-3.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 72,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.125,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-02c": {
+   "file": "MK-02c.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallPositiveFeatures",
+    "burnoutRisk",
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "tap M3 x 0.5": 8,
+     "tap M4 x 0.7": 4
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_TAP": 12
+     },
+     "got": {
+      "HOLE_TYPE_TAP": 12
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 76,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-02d-1": {
+   "file": "MK-02d-1.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 116,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.188,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-02d-2": {
+   "file": "MK-02d-2.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 290,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.063,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-02e": {
+   "file": "MK-02e.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallPositiveFeatures",
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-16-1": {
+   "file": "MK-16-1.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 14,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.063,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-16-2": {
+   "file": "MK-16-2.dxf",
+   "qty": 4,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "burnoutRisk"
+   ],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 48,
+    "name": "Aluminum 5052 H32",
+    "supertype": "Aluminum",
+    "thickness_in": 0.188,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-08d": {
+   "file": "MK-08d.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 7.0 90 deg top": 1
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 1
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 1
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 76,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-08e": {
+   "file": "MK-08e.step",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "bendRadiiAdjusted",
+    "unsupportedBendsWarning"
+   ],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 7.0 90 deg top": 4
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 4
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 4
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 74,
+    "name": "Stainless Steel 304, #1 finish",
+    "supertype": "Stainless Steel",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-12": {
+   "file": "MK-12.step",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "bendRadiiAdjusted",
+    "unsupportedBendsWarning"
+   ],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 59,
+    "name": "Stainless Steel 304, #2B finish",
+    "supertype": "Stainless Steel",
+    "thickness_in": 0.036,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-15a": {
+   "file": "MK-15a.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "csk 11.501 90 deg bottom": 4
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_COUNTERSINK": 4
+     },
+     "got": {
+      "HOLE_TYPE_COUNTERSINK": 4
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-15b-1": {
+   "file": "MK-15b-1.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 333,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.05,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-15b-2": {
+   "file": "MK-15b-2.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "features": {
+    "applied": {
+     "tap M6 x 1.0": 4,
+     "tap M5 x 0.8": 4
+    },
+    "check": {
+     "want": {
+      "HOLE_TYPE_TAP": 8
+     },
+     "got": {
+      "HOLE_TYPE_TAP": 8
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-15b-3": {
+   "file": "MK-15b-3.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-02a-blank": {
+   "file": "MK-02a-blank.dxf",
+   "qty": 1,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "bend_count": null
+  },
+  "MK-05": {
+   "file": "MK-05.dxf",
+   "qty": 11,
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallPositiveFeatures",
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 76,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "bend_count": null
+  }
+ },
+ "quotes": {
+  "variant 1": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-15",
+     "business_days": 1,
+     "total_usd": 1491.84
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-16",
+     "business_days": 2,
+     "total_usd": 1388.97
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-17",
+     "business_days": 3,
+     "total_usd": 1028.84
+    }
+   ],
+   "prices_valid_until": "2026-12-14T17:30:00.000Z"
+  },
+  "variant 2": {
+   "complete": true,
+   "lead_options": [
+    {
+     "name": "Priority Rush",
+     "ship_date": "2026-12-15",
+     "business_days": 1,
+     "total_usd": 1646.6
+    },
+    {
+     "name": "Expedited",
+     "ship_date": "2026-12-16",
+     "business_days": 2,
+     "total_usd": 1533.06
+    },
+    {
+     "name": "Standard",
+     "ship_date": "2026-12-17",
+     "business_days": 3,
+     "total_usd": 1135.59
+    }
+   ],
+   "prices_valid_until": "2026-12-14T17:30:00.000Z"
+  }
+ },
+ "notes": [],
+ "log": [
+  {
+   "method": "POST",
+   "path": "/api/partner/cart/create",
+   "http": 200,
+   "utc": "2026-12-12T04:54:56Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:54:58Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:02Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:06Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:10Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:14Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:18Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:21Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:55:24Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:55:26Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:55:29Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:32Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:35Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:38Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:41Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:45Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:48Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:51Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:54Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:55:57Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:01Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:56:03Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:56:06Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:56:08Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:11Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:14Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:17Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:21Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:24Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:27Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:30Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:33Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:56:35Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:56:38Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:56:40Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:56:43Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:46Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:49Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:52Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:55Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:56:58Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:02Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:04Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:06Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:09Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:12Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:15Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:18Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:22Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:24Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:27Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:29Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:31Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:34Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:37Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:40Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:57:43Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:46Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:48Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/partner/cart/create",
+   "http": 200,
+   "utc": "2026-12-12T04:57:55Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:57:57Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:00Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:58:03Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:58:07Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:58:11Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:58:15Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:17Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:20Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:22Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:24Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:27Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:29Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:31Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:34Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:58:37Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:58:40Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:58:43Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:58:45Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:48Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:58:50Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/partner/cart/create",
+   "http": 200,
+   "utc": "2026-12-12T04:58:59Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:02Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:05Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:08Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:11Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:14Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:17Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:19Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:22Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:24Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:28Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:31Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:35Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:39Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:41Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:43Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:46Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T04:59:48Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:51Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:55Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T04:59:58Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T05:00:02Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T05:00:04Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T05:00:07Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T05:00:09Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/order/quote",
+   "http": 200,
+   "utc": "2026-12-12T05:00:12Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/partner/cart/create",
+   "http": 200,
+   "utc": "2026-12-12T05:00:16Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T05:00:19Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T05:00:21Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/order/quote",
+   "http": 200,
+   "utc": "2026-12-12T05:00:24Z"
+  }
+ ]
+}

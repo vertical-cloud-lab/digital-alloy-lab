@@ -42,7 +42,7 @@ bought,both,M4,"FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1/2 x 
 bought,both,S3,Class D extinguisher,McMaster,PCard,S2,1,920.22,920.22,920.22,yes,2026-12-15,2026-12-16,parts.csv S3: fetched (McMaster),Class D extinguisher
 bought,both,S4,Room O2-deficiency monitor,Kele,PCard,FT-0,1,663.00,969.00,1275.00,yes,2026-12-17,2026-12-29,parts.csv S4: search extract (bom.csv S7),room O2-deficiency monitor
 bought,both,M1d,"Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N",Zaber,PCard,FT-1,1,3004.00,3004.00,3004.00,yes,2026-12-16,2026-12-28,parts.csv M1d: fetched (Zaber),"recoater stage X-LSM150B (the deck, shield and arm are drawn for it; the X-LSM100B saves $133 now and costs $3,004 at the T3 upgrade)"
-bought,both,M1e,"Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut to about 0.8 m) with a field-wireable M8 male on its far end, and the X-USBDC (M8 ",Tameson,PCard,FT-1,1,65.82,86.46,107.10,yes,2026-12-21,2026-12-28,"parts.csv M1e: fetched (Tameson, DigiKey, Zaber)","recoater cabling, less the field-wireable M8 male the X-VSR20A needed (8-week lead): low end without it, high end as listed"
+bought,both,M1e,"Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut to about 0.8 m) with a field-wireable M8 male on its far end, and the X-USBDC (M8 ",Tameson,PCard,FT-1,1,19.82,40.46,61.10,yes,2026-12-21,2026-12-28,"parts.csv M1e: fetched (Tameson, DigiKey, Zaber)","recoater cabling, less the field-wireable M8 male the X-VSR20A needed (8-week lead): low end without it, high end as listed"
 bought,both,M3,"Moving hopper's bought parts: QFF-130DHVZ-12290 vibration motor, 4 x 3/32 in. blind rivets, silicone cord for the blade, two 304 ties, the high-flex cable (the ",Hopper bits seller,PCard,FT-1,1,30.00,55.00,80.00,yes,2026-12-17,2026-12-30,parts.csv M3: estimate; $80-200 less the made pieces: $30-80 (estimate),hopper and blade
 bought,both,H5,"Second heater zone (plate and well block controlled apart): SOLO SL4848-VR-D, Crydom D1D20 SSR, heat sink",AutomationDirect,PCard,FT-1,1,256.36,266.36,276.36,yes,2026-12-16,2026-12-21,"parts.csv H5: fetched ($143.00 + $93.36, control research) + estimate (heat sink)",second heater zone (plate and well block apart)
 bought,both,E7,"120 mm box fan: ebm-papst 4414 F (24 VDC, 7.4 W, 170 m3/h) with an LZ30-4 finger guard and a bent 2 mm 5052 bracket (this model)",Digi-Key,PCard,FT-1,1,53.70,64.35,75.00,yes,2026-12-16,2026-12-21,parts.csv E7: fetched (Digi-Key) + estimate (bracket),box fan
@@ -51,17 +51,18 @@ bought,both,L10p1,"Chiller for a 500 W fiber laser: two loops (laser and optics)
 bought,both,TH1,"Thorlabs KMTS50E/M: MTS50/M-Z8 stage, KDC101 controller and KPS101 supply in one bundle",Thorlabs,PCard,FT-1,1,1986.20,1986.20,1986.20,yes,2026-12-16,2026-12-21,prices.csv kmts50e,"piston stage: 44 N vertical carries the rod with ONE O-ring at 10 % squeeze in the gland MK-07 (36-47 % of the rating, analysis/out/fea/struct.md); two O-rings break out at 116 %"
 bought,both,TH2,"Thorlabs PAA701, 1 m extension for the stage's 0.5 m cable, if it doesn't reach",Thorlabs,PCard,FT-1,1,0.00,37.50,75.00,yes,2026-12-16,2026-12-21,prices.csv paa701,if the 0.5 m cable is short
 bought,both,C5a,Zaber PS14S-48V37 (48 V 3.75 A) for the X-LSM150B,Zaber,PCard,FT-1,1,112.00,112.00,112.00,yes,2026-12-16,2026-12-28,parts.csv C5 basis (Zaber $112),"C5's 48 V supply, on the Zaber order"
+bought,both,ZU1,"Zaber X-USBDC (M8 female to USB-A, 2 m): the PC to the X-LSM150B",Zaber,PCard,FT-1,1,46.00,46.00,46.00,yes,2026-12-16,2026-12-28,parts.csv M1e ($107.10 with the cordset and the M8 male; the split is an estimate),"M1e's Zaber part, bought from Zaber"
 bought,both,C5b,Mean Well SDR-240-24 (24 V 10 A DIN) and a DDR-30G-12 converter,Mouser,PCard,FT-1,1,114.20,121.70,129.20,yes,2026-12-16,2026-12-21,"prices.csv c5_mouser + parts.csv C5 (DDR-30G-12 $20-35, estimate)","C5's 24 V control supply at Mouser's price, and its 12 V converter"
 bought,both,JB1,"Junction box outside the enclosure for the recoater's M8 cordset: an M8 male socket for the X-USBDC, 48 V onto the cordset's pins (in place of M1e's field-wirea",Digi-Key,PCard,FT-1,1,20.00,35.00,50.00,yes,2026-12-16,2026-12-21,prices.csv recoater_jbox (estimate),"the X-VSR20A carried the recoater's power and USB; without it, a box outside the enclosure does"
 bought,both,FIT1,"Monitoring, fit now: three spare M16/M20 IP68 cable glands with blanking plugs in the box wall (AE, photodiode, MON6 thermocouples)",McMaster,PCard,S2,1,15.00,27.50,40.00,yes,2026-12-15,2026-12-16,prices.csv spare_glands (estimate),"monitoring, fit now: the cables come in without drilling a box that has seen powder"
 bought,both,C1,"Refurbished tower PC with a free full-height PCIe slot (Dell OptiPlex 7060 Tower, two x16 slots); high end with Windows 11 Pro",Refurbished PC seller,PCard,S1,1,414.99,507.50,600.00,yes,2026-12-16,2026-12-23,prices.csv refurb_pc,"the RTC4's PC: none assumed free (C1 is $0-1,000 in parts.csv)"
 bought,both,GB1,"Glove bag, 2 hands: Sigma-Aldrich AtmosBag Z530212 (39 x 48 x 15 in, 280 L, zipper lock); high: Z106089 (520 L, tape seal)",Glove bag seller,PCard,FT-0,1,117.00,123.50,130.00,yes,2026-12-16,2026-12-23,prices.csv glove_bag,the cheapest workable powder handling: load the hopper and the dose cup under argon; none assumed free
-made,1,MK-01,"Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",OSH Cut,,S1,1,175.70,175.70,175.70,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.83 h of lab hand work
+made,1,MK-01,"Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",OSH Cut,,S1,1,164.29,164.29,164.29,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.83 h of lab hand work
 made,1,MK-02a,"Window ring Ø120, Ø100.5 seat (box)",Xometry,,S2,1,185.51,185.51,185.51,yes,2026-12-29,2026-12-29,Xometry least,0.25 h of lab hand work
-made,1,MK-02b,Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the beam tube),OSH Cut,,S2,1,65.89,65.89,65.89,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.60 h of lab hand work
-made,1,MK-02c,Inner clamp ring Ø120 (box),OSH Cut,,S2,1,44.96,44.96,44.96,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.25 h of lab hand work
-made,1,MK-02d,"Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2)",OSH Cut,,S2,1,42.44,42.44,42.44,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.30 h of lab hand work
-made,1,MK-02e,"Cover-slide holder cover Ø120 (box, 10.8 tall)",OSH Cut,,S2,1,50.10,50.10,50.10,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.25 h of lab hand work
+made,1,MK-02b,Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the beam tube),OSH Cut,,S2,1,61.61,61.61,61.61,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.60 h of lab hand work
+made,1,MK-02c,Inner clamp ring Ø120 (box),OSH Cut,,S2,1,42.04,42.04,42.04,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.25 h of lab hand work
+made,1,MK-02d,"Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2)",OSH Cut,,S2,1,39.69,39.69,39.69,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.30 h of lab hand work
+made,1,MK-02e,"Cover-slide holder cover Ø120 (box, 10.8 tall)",OSH Cut,,S2,1,46.84,46.84,46.84,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.25 h of lab hand work
 made,1,MK-03,"Well block, 40.00 H7 bore",Xometry,,FT-0,1,237.38,237.38,237.38,yes,2026-12-30,2026-12-30,Xometry least,0.25 h of lab hand work
 made,1,MK-03s,Macor standoffs (4),lab,,FT-0,4,0.00,0.00,0.00,no,2026-12-16,2026-12-17,"hand: diamond saw, drill, lap (H4's Macor rod)",2.18 h of lab hand work
 made,1,MK-04,Heater plate,Xometry,,FT-0,1,210.54,210.54,210.54,yes,2026-12-30,2026-12-30,Xometry least,0.25 h of lab hand work
@@ -71,25 +72,25 @@ made,1,MK-07,"Rod gland plate, 2 x AS568-112 rod seals",Xometry,,FT-0,1,192.75,1
 made,1,MK-08a,Hopper wall A (with both end walls),SendCutSend,,FT-1,1,17.51,17.51,17.51,yes,2026-12-17,2026-12-18,flat: SendCutSend,0.58 h of lab hand work
 made,1,MK-08b,Hopper wall B (with rivet flanges),SendCutSend,,FT-1,1,16.32,16.32,16.32,yes,2026-12-17,2026-12-18,flat: SendCutSend,0.58 h of lab hand work
 made,1,MK-08c,Cord clamp,SendCutSend,,FT-1,1,4.73,4.73,4.73,yes,2026-12-17,2026-12-18,flat: SendCutSend,0.68 h of lab hand work
-made,1,MK-08d,"Hopper arm, Ø40 (X-LSM150B, 69 long)",OSH Cut,,FT-1,1,16.57,16.57,16.57,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.58 h of lab hand work
-made,1,MK-08e,"Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",OSH Cut,,FT-1,1,34.31,34.31,34.31,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.58 h of lab hand work
-made,1,MK-09a,"Scan-head flange plate (on the head's entrance face, between the cross-beams)",OSH Cut,,S1,1,116.09,116.09,116.09,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.28 h of lab hand work
+made,1,MK-08d,"Hopper arm, Ø40 (X-LSM150B, 69 long)",OSH Cut,,FT-1,1,15.49,15.49,15.49,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.58 h of lab hand work
+made,1,MK-08e,"Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",OSH Cut,,FT-1,1,32.08,32.08,32.08,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.58 h of lab hand work
+made,1,MK-09a,"Scan-head flange plate (on the head's entrance face, between the cross-beams)",OSH Cut,,S1,1,108.55,108.55,108.55,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.28 h of lab hand work
 made,1,MK-09c,"Angle brackets, plates to the cross-beams (4: 2 flange plate, 2 far-side plate)",Xometry,,S1,4,182.86,182.86,182.86,yes,2026-12-28,2026-12-28,Xometry least,0.25 h of lab hand work
-made,1,MK-09d,Head-plate top flange on both cross-beams,OSH Cut,,S1,1,98.16,98.16,98.16,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.25 h of lab hand work
-made,1,MK-09e,Head-plate gussets (3),OSH Cut,,S1,3,56.32,56.32,56.32,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.40 h of lab hand work
-made,1,MK-09f,"Head far-side support plate, between both cross-beams (g3)",OSH Cut,,S1,1,93.68,93.68,93.68,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.25 h of lab hand work
+made,1,MK-09d,Head-plate top flange on both cross-beams,OSH Cut,,S1,1,91.78,91.78,91.78,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.25 h of lab hand work
+made,1,MK-09e,Head-plate gussets (3),OSH Cut,,S1,3,52.66,52.66,52.66,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.40 h of lab hand work
+made,1,MK-09f,"Head far-side support plate, between both cross-beams (g3)",OSH Cut,,S1,1,87.60,87.60,87.60,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.25 h of lab hand work
 made,1,MK-10a,"Beam tube center section, long (box), Ø95 (124.6 long), split in two half-shells",Xometry,,S2,1,343.79,343.79,343.79,yes,2027-01-04,2027-01-04,Xometry least,0.25 h of lab hand work
 made,1,MK-10c,Lens collar with the tube's upper spigot Ø87 (box),Xometry,,S2,1,278.09,278.09,278.09,yes,2027-01-04,2027-01-04,Xometry least,0.25 h of lab hand work
 made,1,MK-11a,Slot nozzle 45 x 4,JLC3DP,,FT-0,1,13.56,13.56,13.56,yes,2027-01-05,2027-01-05,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",1.25 h of lab hand work
 made,1,MK-11b,Exhaust collector,JLC3DP,,FT-0,1,12.03,12.03,12.03,yes,2027-01-05,2027-01-05,"Al 6061, SLM (JLC3DP) (cheapest of 5 offers)",1.25 h of lab hand work
-made,1,MK-12,"Stage shield, X-LSM150B (box) (217 long)",OSH Cut,,FT-1,1,36.36,36.36,36.36,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.25 h of lab hand work
-made,1,MK-15a,Piston-stage bracket plate,OSH Cut,,FT-1,1,101.62,101.62,101.62,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.25 h of lab hand work
-made,1,MK-15b,Piston-stage riser,OSH Cut,,FT-1,1,110.58,110.58,110.58,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.35 h of lab hand work
+made,1,MK-12,"Stage shield, X-LSM150B (box) (217 long)",OSH Cut,,FT-1,1,34.00,34.00,34.00,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.25 h of lab hand work
+made,1,MK-15a,Piston-stage bracket plate,OSH Cut,,FT-1,1,95.02,95.02,95.02,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.25 h of lab hand work
+made,1,MK-15b,Piston-stage riser,OSH Cut,,FT-1,1,103.40,103.40,103.40,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.35 h of lab hand work
 made,1,MK-15c,"Rod-end block: rod clamp, lead pocket, AE face",Xometry,,FT-1,1,244.28,244.28,244.28,yes,2026-12-30,2026-12-30,Xometry least,0.25 h of lab hand work
-made,1,MK-16,Overflow cup,OSH Cut,,FT-0,1,25.96,25.96,25.96,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.87 h of lab hand work
+made,1,MK-16,Overflow cup,OSH Cut,,FT-0,1,24.27,24.27,24.27,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.87 h of lab hand work
 made,1,MK-17b,FT-0 lead terminal bracket under the gland (bent sheet),lab H2D,,FT-0,1,0.00,0.00,0.00,no,2026-12-15,2026-12-16,printed on the H2D (PC),0.20 h of lab hand work
 made,1,MK-18a,Guide-laser target stand,lab H2D,,S1,1,0.00,0.00,0.00,no,2026-12-15,2026-12-16,printed on the H2D (PC),0.30 h of lab hand work
-made,1,MK-18b,"Target plate 80 x 80 x 1/8 in., black anodised",OSH Cut,,S1,2,31.56,31.56,31.56,yes,2026-12-21,2026-12-22,flat: OSH Cut,0.35 h of lab hand work
+made,1,MK-18b,"Target plate 80 x 80 x 1/8 in., black anodised",OSH Cut,,S1,2,29.51,29.51,29.51,yes,2026-12-18,2026-12-21,flat: OSH Cut,0.35 h of lab hand work
 made,1,MK-22b,"Collimator clamp block, hung under the front cross-beam",Xometry,,S1,1,219.05,219.05,219.05,yes,2026-12-30,2026-12-30,Xometry least,0.25 h of lab hand work
 made,2,MK-02a,"Window ring Ø120, Ø100.5 seat (box)",BYU shop,internal,S2,1,141.70,202.80,418.60,no,,,flat/out/hours_flat.json: CNC mill (simplified); blank or layers from OSH Cut,2.18/3.12/6.44 h at $65/h
 made,2,MK-03,"Well block, 40.00 H7 bore",BYU shop,internal,FT-0,1,149.50,284.05,653.25,no,,,flat/out/hours_flat.json: CNC mill (simplest version),2.30/4.37/10.05 h at $65/h
@@ -103,20 +104,24 @@ made,2,MK-10a,"Beam tube center section, long (box), Ø95 (124.6 long), split in
 made,2,MK-10c,Lens collar with the tube's upper spigot Ø87 (box),BYU shop,internal,S2,1,143.65,266.50,378.30,no,,,flat/out/hours_flat.json: CNC mill (simplest version),2.21/4.10/5.82 h at $65/h
 made,2,MK-15c,"Rod-end block: rod clamp, lead pocket, AE face",BYU shop,internal,FT-1,1,143.00,267.15,381.55,no,,,flat/out/hours_flat.json: CNC mill + saw slit (simplified),2.20/4.11/5.87 h at $65/h
 made,2,MK-22b,"Collimator clamp block, hung under the front cross-beam",BYU shop,internal,S1,1,125.45,181.35,250.25,no,,,flat/out/hours_flat.json: CNC mill + saw slit (simplest version),1.93/2.79/3.85 h at $65/h
+all-in,1,,Freight inside the laser's and scan head's prices (not taxed),,,,,353.73,503.73,653.73,no,,,"L1's LTL, L3's UPS",
 all-in,1,,"Filament: 1 kg PC, 1 kg PETG (the H2D's pieces and fixtures)",,,,,40.98,48.98,56.98,yes,,,prices.csv,
 all-in,1,,Argon refills and cylinder rental,,,,,337.97,1004.99,1672.00,yes,,,36-113 std m3: commissioning and 5 builds,
-all-in,1,,AlSi10Mg powder,,,,,120.00,232.00,344.00,yes,,,"1 kg (400-825 g used), with hazmat freight",
+all-in,1,,AlSi10Mg powder,,,,,70.00,132.00,194.00,yes,,,1 kg (400-825 g used),
+all-in,1,,Powder's hazmat freight (not taxed),,,,,50.00,100.00,150.00,no,,,prices.csv powder_freight (estimate),
 all-in,1,,Consumables,,,,,100.00,200.00,300.00,yes,,,prices.csv (estimate),
 all-in,1,,Shipping not in the listings (allowance),,,,,431.45,816.45,1201.45,no,,,an allowance a vendor order where the listing shows none (estimate). Shown: L1's LTL freight and L3's delivery are in their prices; L5b's $8.80 and G5's $27.65 are as listed; E1's and E4's freight are in their high ends,
-all-in,1,,"Sales tax, 7.45 % (Provo)",,,,,2184.02,2518.50,2852.98,no,,,on goods; shipping stated apart is not taxed,
-all-in,1,,"Contingency, 10 %",,,,,3193.12,3714.03,4234.95,no,,,on everything above (not on labor),
+all-in,1,,"Sales tax, 7.45 % (Provo)",,,,,2148.62,2464.10,2779.58,no,,,on goods; shipping stated apart is not taxed,
+all-in,1,,"Contingency, 10 %",,,,,3182.43,3695.95,4209.46,no,,,on everything above (not on labor),
 all-in,1,,Assembly and commissioning labor at $30/h,,,,,5299.80,7703.55,10107.30,no,,,"18-35 assembly and commissioning days x 8 h x 1 person, 16 h of hand work on made parts, 8-24 h for the stage swap's drawings and code, 33 orders at 0.25-0.5 h",
+all-in,2,,Freight inside the laser's and scan head's prices (not taxed),,,,,353.73,503.73,653.73,no,,,"L1's LTL, L3's UPS",
 all-in,2,,"Filament: 1 kg PC, 1 kg PETG (the H2D's pieces and fixtures)",,,,,40.98,48.98,56.98,yes,,,prices.csv,
 all-in,2,,Argon refills and cylinder rental,,,,,337.97,1004.99,1672.00,yes,,,36-113 std m3: commissioning and 5 builds,
-all-in,2,,AlSi10Mg powder,,,,,120.00,232.00,344.00,yes,,,"1 kg (400-825 g used), with hazmat freight",
+all-in,2,,AlSi10Mg powder,,,,,70.00,132.00,194.00,yes,,,1 kg (400-825 g used),
+all-in,2,,Powder's hazmat freight (not taxed),,,,,50.00,100.00,150.00,no,,,prices.csv powder_freight (estimate),
 all-in,2,,Consumables,,,,,100.00,200.00,300.00,yes,,,prices.csv (estimate),
 all-in,2,,Shipping not in the listings (allowance),,,,,467.65,852.65,1237.65,no,,,an allowance a vendor order where the listing shows none (estimate). Shown: L1's LTL freight and L3's delivery are in their prices; L5b's $8.80 and G5's $27.65 are as listed; E1's and E4's freight are in their high ends,
-all-in,2,,"Sales tax, 7.45 % (Provo)",,,,,2019.98,2358.63,2697.27,no,,,on goods; shipping stated apart is not taxed,
-all-in,2,,BYU shop time at $65/h,,,,,1866.80,2737.80,4648.15,no,,,variant 2: the pieces that aren't cut flat,
-all-in,2,,"Contingency, 10 %",,,,,3146.83,3760.85,4478.81,no,,,on everything above (not on labor),
+all-in,2,,"Sales tax, 7.45 % (Provo)",,,,,1983.76,2302.97,2622.17,no,,,on goods; shipping stated apart is not taxed,
+all-in,2,,BYU shop time at $65/h,,,,,1866.80,3257.48,4648.15,no,,,variant 2: the pieces that aren't cut flat,
+all-in,2,,"Contingency, 10 %",,,,,3134.96,3792.91,4450.87,no,,,on everything above (not on labor),
 all-in,2,,Assembly and commissioning labor at $30/h,,,,,5114.40,7514.40,9914.40,no,,,"18-35 assembly and commissioning days x 8 h x 1 person, 10 h of hand work on made parts, 8-24 h for the stage swap's drawings and code, 32 orders at 0.25-0.5 h",
