@@ -174,20 +174,29 @@ def build(G, gate_src, pb, reads):
          {"laser_circuit_A": f"{laser_pc:.1f} A (8.8 laser + 3.0 PC + 1.0 monitor, estimate for the monitor)",
           "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A", "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PC_A:.1f} A",
           "cabinet_held_by_load_A": f"{m_t3['held_A'] - PC_A:.1f} A"}),
-        ("EL-CIRC-A", "YLR-300-AC on 1PA-12 (existing 5-20R); cabinet and PC on one new 120 V 20 A circuit, with "
-         "right-sized PFC supplies",
+        ("EL-CIRC-A", "YLR-300-AC alone on 1PA-12 (existing 5-20R); PC and monitor on the counter circuit 1PA-20 "
+         "(the fallback if the laser's label shows over 12.0 A); the cabinet on one new 120 V 20 A circuit, with "
+         "right-sized PFC supplies. The PC and monitor can't join the cabinet: 16.9 A (EL-CIRC-C-PCWITHCABINET)",
          [circ("1PA-12", [8.8], assigned=MX120, pending=True),
-          circ("new 120 V 20 A (machine)", [np_right["t3|SDR-480-24"]], new=True)],
-         2, 1, "the MX120 not coming",
-         {"laser_circuit_A": "8.8 A", "machine_nameplate_A": f"{np_right['t3|SDR-480-24']} A (of 16 A)",
-          "machine_peak_by_load_A": f"{m_t3['peak_A']} A", "machine_held_by_load_A": f"{m_t3['held_A']} A"}),
+          circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True),
+          circ("1PA-20 (GFCI counter, general use)", [PC_A + MONITOR_A], assigned="counter receptacles",
+               pending=True)],
+         3, 1, "the MX120 not coming; 4 A free on the counter circuit",
+         {"laser_circuit_A": "8.8 A", "cabinet_nameplate_A": f"{cab_right_sdr:.1f} A (of 16 A)",
+          "pc_circuit_A": f"{PC_A + MONITOR_A:.1f} A on 1PA-20",
+          "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PC_A:.1f} A",
+          "cabinet_held_by_load_A": f"{m_t3['held_A'] - PC_A:.1f} A"}),
         ("EL-CIRC-A-ASDRAWN", "As A, with the supplies as drawn (HRP-600-24, 2 x HDR-150-15, SDR-240-24, Zaber brick): "
-         "the machine's nameplate sum is over 16 A",
+         "the cabinet's nameplate sum is over 16 A even without the PC",
          [circ("1PA-12", [8.8], assigned=MX120, pending=True),
-          circ("new 120 V 20 A (machine)", [np_drawn["t3|HRP-600-24"]], new=True)],
-         2, 1, "the MX120 not coming",
-         {"laser_circuit_A": "8.8 A", "machine_nameplate_A": f"{np_drawn['t3|HRP-600-24']} A (of 16 A)",
-          "machine_peak_by_load_A": f"{m_t3['peak_A']} A", "machine_held_by_load_A": f"{m_t3['held_A']} A"}),
+          circ("new 120 V 20 A (cabinet)", [round(cab_drawn, 1)], new=True),
+          circ("1PA-20 (GFCI counter, general use)", [PC_A + MONITOR_A], assigned="counter receptacles",
+               pending=True)],
+         3, 1, "the MX120 not coming",
+         {"laser_circuit_A": "8.8 A", "cabinet_nameplate_A": f"{cab_drawn:.1f} A (of 16 A)",
+          "with_pc_and_monitor_A": f"{cab_drawn + PC_A + MONITOR_A:.1f} A",
+          "cabinet_peak_by_load_A": f"{m_t3['peak_A'] - PC_A:.1f} A",
+          "cabinet_held_by_load_A": f"{m_t3['held_A'] - PC_A:.1f} A"}),
         ("EL-CIRC-B", "YLR-300-AC, PC and monitor on one new 120 V 20 A circuit; the cabinet on 1PA-12, right-sized "
          "supplies",
          [circ("new 120 V 20 A (laser)", [8.8, PC_A, MONITOR_A], new=True),
@@ -267,18 +276,31 @@ def build(G, gate_src, pb, reads):
         if L["id"] in ("L1v1",):
             continue
         a120, a208 = L["A_120"], L["A_208"]
+        cab_c = round(cab_right_sdr, 1)
         if a120 is not None and L["own_120V_circuit_A"] == 20:
             lc = circ("1PA-12 (laser)", [a120], assigned=MX120, pending=True)
-            n_circ, n_new, plan = 2, 1, "laser on 1PA-12, cabinet on a new 20 A circuit (as EL-CIRC-A)"
-            loads = [lc, circ("new 120 V 20 A (machine)", [np_right["t3|SDR-480-24"]], new=True)]
+            n_circ, n_new, plan = 2, 1, "laser on 1PA-12, cabinet on a new 20 A circuit"
+            loads = [lc, circ("new 120 V 20 A (cabinet)", [cab_c], new=True)]
         elif a120 is not None:
             lc = circ("new 120 V 30 A (laser)", [a120], breaker=30, receptacle=30, new=True)
-            n_circ, n_new, plan = 2, 1, "laser on a new 30 A 5-30R circuit (10 AWG), machine on 1PA-12"
-            loads = [lc, circ("1PA-12", [np_right["t3|SDR-480-24"]], assigned=MX120, pending=True)]
+            n_circ, n_new, plan = 2, 1, "laser on a new 30 A 5-30R circuit (10 AWG), cabinet on 1PA-12"
+            loads = [lc, circ("1PA-12", [cab_c], assigned=MX120, pending=True)]
         else:
             lc = circ("new 208 V 2-pole 20 A (laser)", [a208], volts=208, new=True)
-            n_circ, n_new, plan = 2, 1, "laser on a new two-pole 208 V circuit, machine on 1PA-12"
-            loads = [lc, circ("1PA-12", [np_right["t3|SDR-480-24"]], assigned=MX120, pending=True)]
+            n_circ, n_new, plan = 2, 1, "laser on a new two-pole 208 V circuit, cabinet on 1PA-12"
+            loads = [lc, circ("1PA-12", [cab_c], assigned=MX120, pending=True)]
+        # the PC and monitor: beside a 120 V laser on a 20 A circuit if they fit under its 16 A, else on the counter
+        # circuit 1PA-20 (a 30 A circuit takes only 30 A receptacles, NEC Table 210.21(B)(3), so no 5-15P plugs)
+        if a120 is not None and lc["breaker_a"] == 20 and a120 + PC_A + MONITOR_A <= 16.0 + 1e-9:
+            lc["loads_a"] = lc["loads_a"] + [PC_A, MONITOR_A]
+            plan += "; PC and monitor on the laser's circuit" + (" (as EL-CIRC-A-PC)" if lc["id"].startswith("1PA-12")
+                                                                 else "")
+        else:
+            loads.append(circ("1PA-20 (GFCI counter, general use)", [PC_A + MONITOR_A], assigned="counter receptacles",
+                              pending=True))
+            n_circ += 1
+            plan += "; PC and monitor on the counter circuit 1PA-20" + (" (as EL-CIRC-A)" if lc["id"].startswith("1PA-12")
+                                                                        else "")
         if L["chiller"]:
             if a120 is not None and a120 + power_budget.CHILLER["A"] <= 16 and L["own_120V_circuit_A"] == 20:
                 loads[0]["loads_a"] = loads[0]["loads_a"] + [power_budget.CHILLER["A"]]
@@ -353,8 +375,8 @@ def build(G, gate_src, pb, reads):
 
     # ---------------- right-sized supply set ----------------
     ok, note = gate_eval(G, "EL-PSU-RIGHT", {"electrical": {"circuits": [
-        circ("1PA-12", [8.8], assigned=MX120, pending=True),
-        circ("new 120 V 20 A (machine)", [np_right["t3|SDR-480-24"]], new=True)]}}, areas=("electrical",))
+        circ("1PA-12", [8.8, PC_A, MONITOR_A], assigned=MX120, pending=True),
+        circ("new 120 V 20 A (cabinet)", [round(cab_right_sdr, 1)], new=True)]}}, areas=("electrical",))
     rs = dict(h15=(float(reads["hrp15015_jameco"]["price_usd"]), float(reads["hrp15015_mouser"]["price_usd"])),
               s120=float(reads["sdr120_master"]["price_usd"]), h48=float(reads["hrp15048_master"]["price_usd"]),
               s480=float(reads["sdr480_dk"]["price_usd"]))
@@ -367,9 +389,13 @@ def build(G, gate_src, pb, reads):
         vendor="Mean Well (distributors)", part_numbers="HRP-150-15 x2, SDR-120-24, HRP-150-48, SDR-480-24", qty=5,
         cost_low_usd=round(rs_low, 2), cost_exp_usd=round(rs_exp, 2), cost_high_usd=round(rs_exp * 1.25, 2),
         lead_days_low=3, lead_days_exp=5, lead_days_high=14, byu_hours=2.0, safety_pass=ok, safety_notes=note,
-        function_metrics=metrics(circuits_needed=1, peak_current=f"{np_right['t3|SDR-480-24']} A machine nameplate "
-                                                                 f"(as drawn {np_drawn['t3|HRP-600-24']} A)",
+        function_metrics=metrics(circuits_needed=1, peak_current=f"{cab_right_sdr:.1f} A cabinet nameplate (as drawn "
+                                                                 f"{cab_drawn:.1f} A); with the PC and monitor beside "
+                                                                 f"it {cab_right_sdr + PC_A + MONITOR_A:.1f} A, over 16 A, "
+                                                                 "so they go on the laser's circuit",
                                  nameplate_without_pc=f"{cab_right_sdr:.1f} A",
+                                 with_pc_and_monitor=f"{cab_right_sdr + PC_A + MONITOR_A:.1f} A (as drawn "
+                                                     f"{cab_drawn + PC_A + MONITOR_A:.1f} A)",
                                  integration_hours="2.0 h over hours.py's panel (estimate): the three HRP-150s are "
                                                    "enclosed supplies, not DIN rail, so they are screwed to the back "
                                                    "panel (drill and tap); and a cable from the 48 V supply's "
@@ -379,8 +405,9 @@ def build(G, gate_src, pb, reads):
                f"${rs['s120']:.2f} (Master Electronics, 1,993 in stock, opened), HRP-150-48 ${rs['h48']:.2f} (Master "
                f"Electronics, 17 in stock, opened), SDR-480-24 ${rs['s480']:.2f} (Digi-Key, 196 in stock, opened). "
                "The SDR-120-24 page shows end-of-life labels and the HRP-150-48 is no longer manufactured: buy now "
-               "or pick their successors before ordering. Currents from Mean Well's data sheets. Brings a strict "
-               "nameplate sum under 16 A so one 20 A circuit carries the machine. The HRP-150s are enclosed "
+               "or pick their successors before ordering. Currents from Mean Well's data sheets. Brings the "
+               "cabinet's strict nameplate sum under 16 A, so one 20 A circuit carries it, with the PC and monitor on "
+               "the laser's circuit. The HRP-150s are enclosed "
                "supplies: they go on the back panel where the HRP-600-24 was, not on rail A (check the layout in "
                "CAD). EL-PSU-RIGHT-DIN keeps everything on DIN rail, with less margin."))
 
@@ -441,8 +468,9 @@ def build(G, gate_src, pb, reads):
         lead_days_low=3, lead_days_exp=5, lead_days_high=14, byu_hours=0.5, safety_pass=ok_din,
         safety_notes=note_din + f" (cabinet {din_cab} A by nameplate on its own 20 A circuit; laser, PC and monitor "
                                 f"{laser_pc:.1f} A on 1PA-12)",
-        function_metrics=metrics(circuits_needed=1, peak_current=f"{din_cab} A cabinet nameplate without the PC (of "
-                                                                 f"16 A); {din_cab + PC_A:.1f} A with it, which fails",
+        function_metrics=metrics(circuits_needed=1, peak_current=f"{din_cab} A cabinet nameplate without the PC and "
+                                                                 f"monitor (of 16 A); {din_cab + PC_A + MONITOR_A:.1f} "
+                                                                 "A with them, which fails",
                                  nameplate_without_pc=f"{din_cab} A",
                                  integration_hours="0.5 h over hours.py's panel (estimate): DIN-rail swaps, and a "
                                                    "cable from the 48 V supply's terminals to the stages' power plug"),
@@ -498,13 +526,17 @@ def build(G, gate_src, pb, reads):
         notes=f"{r1['how']}; {r2['how']}. Only for the 500 W 120 V lasers.")
     add(option_id="EL-Q1-DCURVE", area="electrical",
         description="Inrush: a D-curve cabinet breaker (FAZ-D20-2) or Q1-Q4 switched on in turn; every supply "
-                    "starting at once draws about 198 A cold-start peak (data sheets)",
+                    "starting at once draws about 170 A cold-start peak as drawn, 210 A with the right-sized set "
+                    "(data sheets; about 30 A more if the PC is on the same circuit, estimate)",
         vendor="Digi-Key", part_numbers="Eaton FAZ-D20/2-NA", qty=1,
         cost_low_usd=float(reads["faz_dk"]["price_usd"]), cost_exp_usd=float(reads["faz_dk"]["price_usd"]),
         cost_high_usd=float(reads["faz_dk"]["price_usd"]) + 20, lead_days_low=3, lead_days_exp=5, lead_days_high=10,
         byu_hours=0.3, safety_pass="na",
         safety_notes="nuisance trips, not a safety rule (the gate doesn't model inrush)",
-        function_metrics=metrics(circuits_needed=0, peak_current=f"{pb['inrush_peak_A']} A inrush, cold start",
+        function_metrics=metrics(circuits_needed=0,
+                                 peak_current=f"{pb['inrush_supplies_as_drawn_A']} A inrush as drawn, "
+                                              f"{pb['inrush_right_sized_cabinet_A']} A right-sized, cold start "
+                                              f"(+{pb['inrush_pc_A']:.0f} A with the PC, estimate)",
                                  integration_hours="0.3 h (estimate)"),
         status="quote", source_url=reads["faz_dk"]["url"], read_utc=reads["faz_dk"]["read_utc"],
         notes=f"Digi-Key, {reads['faz_dk']['stock_or_lead']} (price agent, opened). Prefer the free procedure, "
@@ -1090,7 +1122,8 @@ def build(G, gate_src, pb, reads):
                   "no input current. If the unit's label shows more than 12.0 A, put the PC and monitor on the counter "
                   "circuit 1PA-20 (a PC alone leaks under GFCI's 5 mA trip) and leave the laser alone on its circuit. "
                   "A lab or retail PC in place of the Dell (3 A) must show at most 6.2 A at 115 V here "
-                  "(16 - 8.8 - 1.0), or at most 3.1 A beside the right-sized cabinet (EL-CIRC-A).")
+                  "(16 - 8.8 - 1.0). Beside the right-sized cabinet it would have to show at most 2.1 A (16 - 12.9 - 1.0), which "
+                  "no tower does: EL-CIRC-C-PCWITHCABINET.")
     for r in rows:
         if r["option_id"] in ("EL-CIRC-A-PC", "EL-CIRC-B", "EL-CIRC-BORROW", "EL-CIRC-D"):
             fm = json.loads(r["function_metrics"] or "{}")

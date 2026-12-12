@@ -298,9 +298,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    66.3,
-    109.1,
-    184.2
+    66.5,
+    109.3,
+    184.4
    ]
   },
   "as drawn, the Dell that ships this week": {
@@ -337,9 +337,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    66.3,
-    109.1,
-    184.2
+    66.5,
+    109.3,
+    184.4
    ]
   },
   "as drawn, lab spare PC, borrowed circuits": {
@@ -375,9 +375,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    66.3,
-    109.1,
-    184.2
+    68.5,
+    111.3,
+    186.4
    ]
   },
   "premade cables, lab PC, borrowed circuits": {
@@ -413,9 +413,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    61.9,
-    101.8,
-    172.7
+    64.1,
+    104.0,
+    174.9
    ]
   },
   "as drawn, staged build, lab PC, borrowed circuits": {
@@ -451,9 +451,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    66.3,
-    109.1,
-    184.2
+    68.5,
+    111.3,
+    186.4
    ]
   },
   "as drawn, staged build, fast Dell, new cabinet circuit": {
@@ -490,9 +490,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    66.3,
-    109.1,
-    184.2
+    66.5,
+    109.3,
+    184.4
    ]
   },
   "CLICK I/O, lab PC, borrowed circuits": {
@@ -528,9 +528,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    75.8,
-    122.9,
-    205.9
+    78.0,
+    125.1,
+    208.1
    ]
   },
   "UL 508A panel shop, lab PC, borrowed circuits": {
@@ -560,9 +560,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    45.8,
-    81.9,
-    140.5
+    48.0,
+    84.1,
+    142.7
    ]
   },
   "as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit)": {
@@ -598,9 +598,9 @@
     "CTL-O2-ROOM-OX6"
    ],
    "byu_hours": [
-    66.3,
-    109.1,
-    184.2
+    68.5,
+    111.3,
+    186.4
    ]
   }
  },

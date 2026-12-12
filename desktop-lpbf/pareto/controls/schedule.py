@@ -230,8 +230,10 @@ def bundle_cost(bundle: dict, opts: dict) -> dict:
     """(low, exp, high) USD of the bundle's rows: circuits, PC, panel parts and COST_ALWAYS. Also the same without the
     rows whose parts the safety run's options.csv prices too (function_metrics same_parts_as_safety_run), so the
     synthesis can add this to the safety run's total without counting them twice. BYU hours: hours.py's total for
-    the bundle (all subsystems, including the safety chain and the PC) plus the circuit row's and EL-PSU-RIGHT's own
-    hours, which hours.py doesn't carry."""
+    the bundle (all subsystems, including the safety chain and the PC) plus what hours.py doesn't carry: the circuit
+    row's, EL-PSU-RIGHT's and EL-LOCKOUT's own hours, and the PC row's hours over hours.py's PC bring-up (a lab spare
+    takes 2 h more to clear and set up). The 12 AWG cord is already in hours.py's panel ("cord"), and the O2 and
+    pressure rows' wiring in its I/O and safety counts, so those rows' hours are not added again."""
     ids = [bundle["circuits"], bundle["pc"]] + list(bundle["parts"])
     ids += [i for i in COST_ALWAYS if i not in ids]
     tot, own, shared = [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], []
@@ -243,7 +245,9 @@ def bundle_cost(bundle: dict, opts: dict) -> dict:
             shared.append(i)
         else:
             own = [a + b for a, b in zip(own, c)]
-    extra_h = sum(float(opts[i]["byu_hours"] or 0.0) for i in (bundle["circuits"], "EL-PSU-RIGHT") if i in ids)
+    extra_h = sum(float(opts[i]["byu_hours"] or 0.0) for i in (bundle["circuits"], "EL-PSU-RIGHT", "EL-LOCKOUT")
+                  if i in ids)
+    extra_h += max(0.0, float(opts[bundle["pc"]]["byu_hours"] or 0.0) - hours.fixed_rows()["pc"][1])
     dh = hours.design_hours(**bundle["h"])["total"]
     return dict(rows=ids, usd=[round(x, 2) for x in tot], usd_without_safety_overlap=[round(x, 2) for x in own],
                 overlap_rows=shared, byu_hours=[round(h + extra_h, 1) for h in dh])

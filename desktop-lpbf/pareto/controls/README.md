@@ -2,8 +2,9 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 87 rows, and each one was checked with the safety run's gate (`gate.py` 1.7). Eight fail it: four on
-purpose, kept so the reason is on record, and four as findings. Costs and lead times are today's reads
+There are 87 rows. The 56 that change something the safety run's gate (`gate.py` 1.7) models were checked with it
+(52 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
+and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
 ([`reads.csv`](reads.csv), 118 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
@@ -27,28 +28,32 @@ gives is labeled an estimate.
    IPG publishes no input current for the YLR-300-AC: 8.8 A is its 1,000 W AC input (GoPhotonics) at power factor
    0.95. If the label shows more than 12.0 A, the PC and monitor can't share its circuit. They go on the counter
    circuit 1PA-20; a PC alone leaks less than a GFCI's 5 mA trip. A lab or retail PC in place of the Dell (3 A) must
-   show at most 6.2 A beside the laser, or 3.1 A beside the right-sized cabinet. Everything on one circuit fails
+   show at most 6.2 A beside the laser and monitor. Beside the right-sized cabinet the limit would be 2.1 A, which no
+   tower meets, so the PC and monitor never join the cabinet ([`EL-CIRC-C-PCWITHCABINET`](options.csv): 16.9 A). Everything on one circuit fails
    ([`EL-CIRC-ONE`](options.csv)). If the chamber is the FT-1V vacuum cube, its pump-purge pump (McMaster
    4396K21, 7 A) fits neither circuit, so it goes on the counter circuit 1PA-20
    ([`EL-PUMP-FT1V`](options.csv): 11 A there with the PC and monitor of plan C). Facilities decides; the asks are under
    [Day 0](#day-0-what-to-ask-and-order).
-2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 23.1 A, over the 16 A that one
-   cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). By load it is 14.0 A at warm-up and 11.0 A held.
-   Power-factor-corrected supplies sized to the load bring the nameplate sum to **15.9 A**, or **12.9 A** without
-   the PC, for $390.64 at today's prices ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
+2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 20.1 A, over the 16 A that one
+   cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). The PC and monitor add 4.0 A wherever they plug
+   in. By load the cabinet is 11.0 A at warm-up and 8.0 A held (14.0 and 11.0 A with the PC).
+   Power-factor-corrected supplies sized to the load bring the cabinet's nameplate sum to **12.9 A** (16.9 A with
+   the PC and monitor beside it, which fails, so they stay on the laser's circuit), for $390.64 at today's prices
+   ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
    SDR-120-24 and HRP-150-48. The HRP-150s are enclosed supplies, not DIN-rail units, so they are screwed to the back
    panel (about 2 h more, estimate). An all-DIN-rail set ([`EL-PSU-RIGHT-DIN`](options.csv), $281.70) swaps only the
-   heater, 24 V and stage supplies (SDR-480-24, SDR-120-24, SDR-120-48). It comes to 15.2 A without the PC, which
-   passes with 0.8 A to spare as long as the PC stays on the laser's circuit. Both SDR-120 pages show end-of-life
+   heater, 24 V and stage supplies (SDR-480-24, SDR-120-24, SDR-120-48). It comes to 15.2 A without the PC and monitor,
+   which passes with 0.8 A to spare as long as they stay on the laser's circuit. Both SDR-120 pages show end-of-life
    labels. The gate uses the nameplate sum: a panel's full-load current is the sum of its loads'
    rated input currents (NEC 409.20, NFPA 79, UL 508A practice; Edison's check agrees). Facilities may still accept the
    load figure. The **15.2 A** that [`control/power-budget.csv`](../../fast-track/control/power-budget.csv) gives for
    circuit B is used by the 120 V laser study, the gate's baseline and the optimizer. It is not a nameplate sum: only
    its heater row (the HRP-600-24's 7.6 A) is a rated input. The other rows are peak loads: 400 W for the PC and
-   monitor, 200 W for the scan head, 140 W for 24 V control, 70 W for the stages. It passes only if the supplies are
-   right-sized: 15.9 A with the PC, 12.9 A without. The
-   cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
-   Switching every supply on at once draws about 198 A of cold-start inrush. Switch Q1-Q4 on in turn, which also
+   monitor, 200 W for the scan head, 140 W for 24 V control, 70 W for the stages. Counted by nameplate, the same loads
+   are 24.1 A as drawn and 16.9 A right-sized: both fail. So circuit B passes only as the right-sized cabinet alone
+   (12.9 A), with the PC and monitor on the laser's circuit. The cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
+   Switching every supply on at once draws about 170 A of cold-start inrush as drawn, or 210 A with the right-sized
+   set, which has one supply more (data sheets). Switch Q1-Q4 on in turn, which also
    protects the panel's 20 A breaker. A D-curve Q1 ([`EL-Q1-DCURVE`](options.csv), $145.17) protects only the
    cabinet's own breaker.
 3. **Heater supply by plate** ([`power-budget.md`](out/power-budget.md), Mean Well data sheets):
@@ -56,7 +61,7 @@ gives is labeled an estimate.
    | Plate | Heaters | LRS-350-24 ($34.81) | HRP-600-24 ($153.19) | SDR-480-24 ($151.10) | RSP-1000-24 ($298.21) |
    |---|---:|---|---|---|---|
    | Ø25 sleeve | 250 W | 71 % | 39 % | **52 %** | 26 % |
-   | Ø40 | 300 W | 86 %, 15.3 A cabinet at warm-up | 46 % | **62 %** | 31 % |
+   | Ø40 | 300 W | 86 % | 46 % | **62 %** | 31 % |
    | T3: three sub-size E8 bars | 400 W | over (114 %) | 62 % | **83 %** | 42 % |
    | 100 × 100 mm (estimate) | 750 W | over | over | over | 78 %; the cabinet goes to 19.9 A by nameplate and fails one 20 A circuit |
    | 120 × 120 mm (estimate) | 1,050 W | over | over | over | over: no single 24 V supply |
@@ -76,7 +81,7 @@ gives is labeled an estimate.
    |---|---|---|
    | Staged build (panel, heaters and the gas I/O first), lab spare PC, borrowed circuits | Dec 29 / Jan 5 | **Jan 12-15** |
    | As drawn, lab spare PC, borrowed circuits (or plan C) | Jan 5 | Jan 14-15 |
-   | Premade cables (−5 h) | Jan 5 | Jan 14-15 |
+   | Premade cables (−5 h of cabinet work) | Jan 5 | Jan 14-15 |
    | CLICK PLC as the I/O node (+14 h) | Jan 7 | Jan 19 |
    | The Dell config that ships Dec 17 ($2,482), new cabinet circuit | Jan 5 | Jan 21 |
    | The Dell base config ($1,010), which ships **Jan 12** | Jan 5 | Jan 27 |
@@ -90,8 +95,8 @@ gives is labeled an estimate.
    2-day. A fourth person adds a day at most ([`controls-schedule.md`](out/controls-schedule.md), crew table;
    crowding in one cabinet is not modeled). These are rough knock-ons, not a leveled schedule. The safety
    run's field evaluation (IFC §319.3.2) needs the assembled machine, so it can't start until the cabinet is done.
-5. **Ready-made control hardware: stock is fine, and the PC is the risk.** Prices and leads are today's reads
-   (expected lead in calendar days to BYU; [`options.csv`](options.csv) has the low and high values):
+5. **Ready-made control hardware: stock is fine, and the PC is the risk.** Prices and leads are reads from Dec 9-12,
+   most of them today (expected lead in calendar days to BYU; [`options.csv`](options.csv) has the low and high values):
 
    | Function | Pick | Expected cost | Lead | Alternatives that pass the gate |
    |---|---|---:|---:|---|
@@ -103,10 +108,12 @@ gives is labeled an estimate.
    | Chamber O₂ (ppm) | used Alpha Omega Series 3000 (eBay) | $807.65 | 8 | used Delta F ($596); new AO 3000 ($6,219); PureAire ($5,260). A 0-25 % sensor alone fails GAS-06 |
    | Room O₂ | Macurco OX-6, its relay closing the argon supply | $521.90 | 7 | a transmitter with no relay (KGD-6) fails GAS-02 |
    | Box pressure | Dwyer 616KD (4-20 mA) | $233.92 | 6 | Setra 264; Sensirion SDP810 on the Pi ($47) |
-   | Cabinet | built at BYU to UL 508A practice: Saginaw 24 × 24 × 8 in. (AutomationDirect, available in about 1 business day) | $1,250 | 6 | with premade cables ($1,685, −5 h); a UL 508A panel shop ($6,500, estimate; no quote requested) |
+   | Cabinet | built at BYU to UL 508A practice: Saginaw 24 × 24 × 8 in. (AutomationDirect, available in about 1 business day) | $1,250 | 6 | with premade cables ($1,685, −7 h); a UL 508A panel shop ($6,500, estimate; no quote requested) |
 
-   **The picks above, with borrowed circuits, total $6,000** expected ($5,371-7,318), or $3,406 without the parts
-   the safety run also prices, and 109 h of BYU work (66-184 h, estimates). Every bundle's totals are in
+   **The picks above total $6,000** expected ($5,371-7,318) with borrowed circuits, the right-sized supplies, the
+   12 AWG cord and the plug lockouts. That is $3,406 without the parts the safety run also prices. BYU work comes to
+   111 h (69-186 h, estimates): `hours.py`'s 106 h for the whole design, plus the supplies' 2 h, the lab PC's 2 h
+   of clearing and set-up, and the lockouts. Every bundle's totals are in
    [`controls-schedule.md`](out/controls-schedule.md); a new cabinet circuit and the Dell that ships this week bring
    it to $10,482.
 
@@ -119,8 +126,8 @@ gives is labeled an estimate.
    Nobody sells a catalog UL 508A panel for a machine like this; panel shops quote per job. A standard PLC can't be
    the interlock logic ([`CTL-SAFE-PLC`](options.csv) fails LAS-07). eBay blocked every read today, even through the
    lab Pi, so the used RTC4's and O₂ analyzer's listings are from Dec 10-11 and unverified today. The safety run's
-   `options.csv` prices some of the same parts (the G9SE, the station, the D4NS, the OX-6 and the trace analyzer); 14
-   rows here say which, so they are counted once.
+   `options.csv` prices some of the same parts (the G9SE and the SC10, the station, the Dold relay, the D4NS, the
+   OX-6, the trace analyzers and a new circuit); 14 rows here say which, so they are counted once.
 6. **The bought interlock chain passes** ([`interlock-bought.txt`](out/interlock-bought.txt), from
    [`ftctl/interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py)). For each of the G9SE-201,
    PNOZ s4, LG5924 and SC10-2roe, with the YLR's two interlock loops, all **1,048,576** transitions keep emission off
@@ -191,14 +198,15 @@ gives is labeled an estimate.
    | Scan | 7.3 |
    | PC | 8.4 |
 
-   Changes from as drawn (expected): premade cables −5 h, a UL 508A panel shop −25 h (but 3-6 weeks), a CLICK PLC
-   +14 h, an open XY2-100 board +139 h. Neither `fab/` nor `flat/` gives wiring hours, so every figure here is an
+   Changes from as drawn (expected, whole design): premade cables −7 h, a UL 508A panel shop −25 h (but 3-6 weeks),
+   a CLICK PLC +14 h, an open XY2-100 board +139 h. Of the cabinet task's 82 h, premade cables save 5 h and the panel
+   shop 21 h. Neither `fab/` nor `flat/` gives wiring hours, so every figure here is an
    estimate.
 
    An Edison literature check ([`edison/`](edison/)) found one published per-wire figure: 4.4 min to install a
    two-ended wire by hand in a production cabinet shop ([Brisse et al. 2025](https://doi.org/10.1007/978-3-031-93891-7_37);
    [Fröhlig et al. 2025](https://doi.org/10.1016/j.procir.2025.02.193)). This model's 4.2 min per conductor end is
-   1.9× that. Edison judged the expected case defensible for a first-of-a-kind university build, but the old low case
+   8.4 min per two-ended wire, 1.9× that. Edison judged the expected case defensible for a first-of-a-kind university build, but the old low case
    (1.1×) too optimistic, so the low rate is now 1.5× (3.3 min per end). No published figure exists for devices, I/O
    checkout or commissioning.
 
@@ -238,7 +246,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 | Topic | NEC | Point |
 |---|---|---|
-| Continuous load | 210.19, 210.20(A) | A build runs 3 h or more, so held load must stay at or under 80 % of the breaker |
+| Continuous load | 210.19, 210.20(A) | A build runs 2-11 h, so held load (3 h or more) must stay at or under 80 % of the breaker |
 | One cord-and-plug load | 210.23(B)(1), Table 210.21(B)(2), 409.20 | 16 A on a 20 A circuit, counted from rated input currents, not a measured load |
 | Fastened in place | 210.23(B)(2) | A laser or cabinet bolted in place, on a circuit that also feeds plug-in equipment, may take only 10 A |
 | Receptacle | 210.21(B)(1) | A single receptacle on an individual circuit is rated for the circuit: 5-20R |
@@ -250,7 +258,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | Grounding | 250.114, 250.138 | Through each cord; cabinet, box, frame and stages bonded |
 | GFCI | 210.8(B) | Keep the cabinet and laser off GFCI circuits. In plan C the PC alone is on 1PA-20, where a nuisance trip stops the supervisor but not the hardware chain |
 | Hazardous location | 500, 502 | Aluminum powder is Class II Group E dust; the laser, cabinet and PC stay outside any classified area |
-| Inrush | 240 (coordination) | About 198 A cold start: switch Q1-Q4 on in turn (this also protects the panel's breaker) |
+| Inrush | 240 (coordination) | About 170 A cold start as drawn, 210 A right-sized: switch Q1-Q4 on in turn (this also protects the panel's breaker) |
 
 ## For the optimizer and the synthesis
 
@@ -268,12 +276,14 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **Laser integration hours** are in the `CTL-SW-*` rows (14.8 h for the YLR-AC series).
 - **Totals per bundle** (cost low / expected / high, the same without the safety run's overlapping parts, BYU hours)
   are in [`controls-schedule.md`](out/controls-schedule.md) and `controls-schedule.json` (`bundle_cost`).
-- **Circuit B's current.** Use 12.9 A (right-sized supplies, PC on the laser's circuit) or 15.9 A (with the PC), from
-  [`EL-PSU-RIGHT`](options.csv), or 15.2 A for the all-DIN-rail set ([`EL-PSU-RIGHT-DIN`](options.csv), PC on the
-  laser's circuit). The optimizer adds EL-PSU-RIGHT's cost and now 2 h of BYU work to each design. The 15.2 A in
-  the gate's baseline and the optimizer's `gatelink.py` is mostly peak load, not rated input (item 2). It passes
-  ELE-01 like 15.9 A does, so no front point changes, but the cabinet as drawn (23.1 A) fails it. The 120 V study's "30 A shared with B: just fits (24.0 of 24 A)" is 8.8 + 15.9 =
-  24.7 A by nameplate, which is over. On a 35 A circuit it still fits (24.7 of 28 A).
+- **Circuit B's current.** Use 12.9 A: the right-sized cabinet alone, with the PC and monitor (4.0 A) on the
+  laser's circuit ([`EL-PSU-RIGHT`](options.csv)), or 15.2 A for the all-DIN-rail set
+  ([`EL-PSU-RIGHT-DIN`](options.csv)). With the PC and monitor beside it, the right-sized cabinet is 16.9 A, which
+  fails. The optimizer adds EL-PSU-RIGHT's cost and now 2 h of BYU work to each design. The 15.2 A in the gate's
+  baseline and the optimizer's `gatelink.py` is mostly peak load, not rated input (item 2). It passes ELE-01, and
+  so does 12.9 A, so no front point changes as long as the PC and monitor sit with the laser. The same loads by
+  nameplate (24.1 A as drawn, 16.9 A right-sized) fail it. The 120 V study's "30 A shared with B: just fits (24.0 of
+  24 A)" is 8.8 + 16.9 = 25.7 A by nameplate, which is over. On a 35 A circuit it still fits (25.7 of 28 A).
 - **The commercial run's comparison.** It costs each bought machine's electrical work "beyond the existing 120 V
   circuit FT-1 assumes". FT-1 needs two 20 A circuits (item 1), so its own electrical row belongs in the comparison
   too: $0 with borrowed circuits or plan C's receptacle change, or a new circuit ([`EL-CIRC-*`](options.csv)).
@@ -338,7 +348,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   guide and a thesis), not the standards themselves, which are paywalled. Facilities decides. If they accept a
   measured load, the as-drawn supplies fit and `EL-PSU-RIGHT` becomes optional; it is cheap, so the recommendation
   stands.
-- **Inrush.** The 198 A figure is a sum of data-sheet peaks, and no breaker trip curve was modeled. US plug-in
+- **Inrush.** The 170 A (as drawn) and 210 A (right-sized) figures are sums of data-sheet peaks; the PC would add
+  about 30 A on the same circuit (estimate). No breaker trip curve was modeled. US plug-in
   breakers (QO, BR) are UL 489 breakers with maker-specific trip curves, so about 200 A for under 1 ms is a credible
   nuisance trip but not a certain one ([Collin and Djokic 2024](https://doi.org/10.24084/repqj08.503), via Edison).
   Staged switch-on also protects the panel's breaker; a D-curve Q1 protects only the cabinet's own.

@@ -8,20 +8,22 @@ From `electrical.json` (FT-1, T3 bed, HRP-600-24): 14.0 A at the warm-up peak, 1
 
 `fast-track/control/power-budget.csv` gives circuit B as 15.2 A, and the 120 V laser study, the safety gate's baseline and the optimizer use that figure. It is not a nameplate sum: only its heater row (the HRP-600-24's rated 7.6 A) is a rated input. The other rows are peak loads at the supply (the PC and monitor 400 W, the scan head 200 W, 24 V control 140 W, the stages 70 W, the Pi 27 W, the adapters 15 W). It passes the 16 A limit like the right-sized cabinet does, but the cabinet as drawn does not.
 
-| Bed | Heater supply | Peak (warm-up) | Held (building) | Nameplate sum | Nameplate, right-sized | 20 A, by load | 20 A, by nameplate | 20 A, right-sized | 15 A, by load |
-|---|---|---:|---:|---:|---:|---|---|---|---|
-| d25 | LRS-350-24 | 14.4 A | 10.9 A | 22.3 A | 17.7 A | yes | no | no | yes |
-| d25 | HRP-600-24 | 12.5 A | 10.5 A | 23.1 A | 18.5 A | yes | no | no | yes |
-| d25 | SDR-480-24 | 12.3 A | 10.4 A | 20.5 A | 15.9 A | yes | no | yes | yes |
-| d25 | RSP-1000-24 | 12.3 A | 10.4 A | 27.5 A | 22.9 A | yes | no | no | yes |
-| d40 | LRS-350-24 | 15.3 A | 10.9 A | 22.3 A | 17.7 A | yes | no | no | no |
-| d40 | HRP-600-24 | 13.0 A | 10.5 A | 23.1 A | 18.5 A | yes | no | no | yes |
-| d40 | SDR-480-24 | 12.7 A | 10.4 A | 20.5 A | 15.9 A | yes | no | yes | yes |
-| d40 | RSP-1000-24 | 12.8 A | 10.4 A | 27.5 A | 22.9 A | yes | no | no | yes |
-| t3 | HRP-600-24 | 14.0 A | 11.0 A | 23.1 A | 18.5 A | yes | no | no | yes |
-| t3 | SDR-480-24 | 13.7 A | 10.9 A | 20.5 A | 15.9 A | yes | no | yes | yes |
-| t3 | RSP-1000-24 | 13.8 A | 10.9 A | 27.5 A | 22.9 A | yes | no | no | yes |
-| p100 | RSP-1000-24 | 17.3 A | 11.7 A | 27.5 A | 22.9 A | yes | no | no | no |
+The table gives the cabinet alone. The PC (3.0 A label) and its monitor (about 1.0 A, estimate) add 4.0 A wherever they plug in, which no cabinet here can take beside it on 16 A, so they go on the laser's circuit or the counter circuit 1PA-20. The load columns are `electrical.json`'s model less the PC's 3.0 A. The 20 A columns test the 16 A continuous limit; the by-load one also keeps the warm-up peak under 20 A.
+
+| Bed | Heater supply | Cabinet peak (warm-up) | Cabinet held | Cabinet nameplate, as drawn | Cabinet nameplate, right-sized | With the PC and monitor, right-sized | 20 A, by load | 20 A, as drawn | 20 A, right-sized | 20 A, right-sized with the PC and monitor |
+|---|---|---:|---:|---:|---:|---:|---|---|---|---|
+| d25 | LRS-350-24 | 11.4 A | 7.9 A | 19.3 A | 14.7 A | 18.7 A | yes | no | yes | no |
+| d25 | HRP-600-24 | 9.5 A | 7.5 A | 20.1 A | 15.5 A | 19.5 A | yes | no | yes | no |
+| d25 | SDR-480-24 | 9.3 A | 7.4 A | 17.5 A | 12.9 A | 16.9 A | yes | no | yes | no |
+| d25 | RSP-1000-24 | 9.3 A | 7.4 A | 24.5 A | 19.9 A | 23.9 A | yes | no | no | no |
+| d40 | LRS-350-24 | 12.3 A | 7.9 A | 19.3 A | 14.7 A | 18.7 A | yes | no | yes | no |
+| d40 | HRP-600-24 | 10.0 A | 7.5 A | 20.1 A | 15.5 A | 19.5 A | yes | no | yes | no |
+| d40 | SDR-480-24 | 9.7 A | 7.4 A | 17.5 A | 12.9 A | 16.9 A | yes | no | yes | no |
+| d40 | RSP-1000-24 | 9.8 A | 7.4 A | 24.5 A | 19.9 A | 23.9 A | yes | no | no | no |
+| t3 | HRP-600-24 | 11.0 A | 8.0 A | 20.1 A | 15.5 A | 19.5 A | yes | no | yes | no |
+| t3 | SDR-480-24 | 10.7 A | 7.9 A | 17.5 A | 12.9 A | 16.9 A | yes | no | yes | no |
+| t3 | RSP-1000-24 | 10.8 A | 7.9 A | 24.5 A | 19.9 A | 23.9 A | yes | no | no | no |
+| p100 | RSP-1000-24 | 14.3 A | 8.7 A | 24.5 A | 19.9 A | 23.9 A | yes | no | no | no |
 
 ## Heater supply by plate
 
@@ -95,14 +97,14 @@ Chosen (smallest nameplate input with 10 % headroom): d25: SDR-480-24, d40: SDR-
 | C | 1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R) | 1PA-12 (existing 5-20R) | 0 | 1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming |
 | C2 | 1PA-3,5 at 208 V (receptacle changed) | new 1-pole 20 A, 5-20R | 1 | 1PA-3,5 unused |
 
-Inrush if every supply in the cabinet starts at once: about 198 A peak (data sheets, plus ~30 A for the PC, estimate). Leakage of the cabinet's supplies at 120 V: about 1.1 mA (half their 240 V figures, estimate), before the PC and the laser.
+Inrush if every supply in the cabinet starts at once: about 168 A peak with the supplies as drawn (data sheets), 198 A with the PC on the same circuit (~30 A for the PC, estimate); about 210 A with the right-sized set, which has one supply more. Leakage of the cabinet's supplies at 120 V: about 1.1 mA (half their 240 V figures, estimate), before the PC and the laser.
 
 ## NFPA 70 (2023 NEC) points
 
 | Point | Where | What Facilities would check |
 |---|---|---|
-| Continuous load | NEC 210.19, 210.20(A) | A build runs 2-11 h, so it is a continuous load (3 h or more): each circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; machine 10.8 A held (T3), 14.0 A for the 10-15 min warm-up. |
-| One cord-and-plug load | NEC 210.23(B)(1); Table 210.21(B)(2); 409.20; NFPA 79 | No single cord-and-plug load over 80 % of the branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A. The load is the rated input current, not a measured one: 409.20 sizes a control panel's supply from the sum of its loads' full-load ratings, and NFPA 79 marks a power supply by its input-current rating (Edison check, edison/wiring-hours-and-fla/). So the cabinet counts 23.1 A as drawn, 15.9 A right-sized. |
+| Continuous load | NEC 210.19, 210.20(A) | A build runs 2-11 h, so it is a continuous load (3 h or more): each circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; machine with the PC about 11 A held (T3: 10.8 A in electrical.json, 11.0 A in the table above), 14.0 A for the 10-15 min warm-up. |
+| One cord-and-plug load | NEC 210.23(B)(1); Table 210.21(B)(2); 409.20; NFPA 79 | No single cord-and-plug load over 80 % of the branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A. The load is the rated input current, not a measured one: 409.20 sizes a control panel's supply from the sum of its loads' full-load ratings, and NFPA 79 marks a power supply by its input-current rating (Edison check, edison/wiring-hours-and-fla/). So the cabinet counts 20.1 A as drawn and 12.9 A right-sized, and the PC and monitor add about 4.0 A wherever they plug in. |
 | Equipment fastened in place | NEC 210.23(B)(2) | If the laser or the cabinet is fastened in place (bolted to a bench or rack) on a circuit that also feeds cord-and-plug equipment, it may take only 50 % of the circuit (10 A on 20 A). The laser's 8.8 A passes; its label current isn't published. Keep both cord-and-plug and not fastened, or give a fastened one its own circuit. |
 | Receptacle rating | NEC 210.21(B)(1) | A single receptacle on an individual branch circuit is rated at least the circuit: a 20 A circuit gets a NEMA 5-20R (a 5-15P still fits its T-slot). |
 | Cord size and use | NEC 400.5, 400.10, 400.12, 240.5 | The cabinet's cord is protected only by the 20 A branch breaker, so use 12 AWG (SJOOW 12/3) with the 5-20P, not the 14 AWG drawn (C6). Cords only to connect equipment that is moved or serviced; never through walls, doors or ceilings, never as fixed wiring; no extension cords; a relocatable power tap (UL 1363) only as its listing allows, never daisy-chained (OSHA 1910.303(b)(2)). |
@@ -113,4 +115,4 @@ Inrush if every supply in the cabinet starts at once: about 198 A peak (data she
 | Grounding and bonding | NEC 250.114, 250.138 | Every cord-and-plug part grounded through its cord's EGC; the cabinet, box, frame and stages bonded (the powder's static bonding is NFPA 77's and the lab's 0.1 ohm SOP). |
 | GFCI | NEC 210.8(B) | A receptacle within 1.8 m (6 ft) of a sink or in a damp location needs GFCI (5 mA trip). The cabinet's supplies leak about 1 mA at 120 V (data sheets, scaled); the PC (up to 3.5 mA allowed by IEC 62368-1) and the laser (not published) add to it, and the switching supplies' filters can trip a GFCI on start-up: keep the machine off GFCI circuits (1PA-20). |
 | Hazardous location | NEC 500, 502; NFPA 484, 499, 652 | Aluminum powder is a Class II, Group E dust. If EHS's dust hazard analysis classifies any part of CB 154, the laser, cabinet and PC must stay outside it (none is rated for Class II). The renovation's NEMA 12 receptacle housings keep dust out; they are not Class II rated. |
-| Inrush | NEC 240 (coordination; not a code limit) | Every supply switched on at once draws ~200 A cold-start peak (data sheets, plus ~30 A for the PC), under 1 ms (about 40 A2s): near the magnetic trip of a C-curve 20 A breaker (100-200 A). US plug-in breakers (QO, BR) are UL 489 with maker-specific curves, so it is a credible but not certain nuisance trip (Edison check; Collin and Djokic 2024, doi:10.24084/repqj08.503). Switch Q1-Q4 on in turn, which lowers the peak at the panel's 20 A breaker too; a D-curve Q1 (FAZ-D20-2) keeps only the cabinet's own breaker from tripping. |
+| Inrush | NEC 240 (coordination; not a code limit) | Every supply switched on at once draws ~170-210 A cold-start peak (data sheets; ~30 A more if the PC shares the cord, estimate), under 1 ms (about 40 A2s): near the magnetic trip of a C-curve 20 A breaker (100-200 A). US plug-in breakers (QO, BR) are UL 489 with maker-specific curves, so it is a credible but not certain nuisance trip (Edison check; Collin and Djokic 2024, doi:10.24084/repqj08.503). Switch Q1-Q4 on in turn, which lowers the peak at the panel's 20 A breaker too; a D-curve Q1 (FAZ-D20-2) keeps only the cabinet's own breaker from tripping. |

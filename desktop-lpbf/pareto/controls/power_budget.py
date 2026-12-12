@@ -76,6 +76,8 @@ NAMEPLATE_B = [
     ("Zaber PS14S-48V37 (both stages)", 2.5, "EA1170 series max input (ft_electrical.ZABER_A)"),
     ("Photodiode, AE decoupler and other adapters", 0.2, "power-budget.csv: LDS12B ~6 W, DCPL2 70 mA at 28 V"),
 ]
+PC_A = 3.0          # the PC's label (NAMEPLATE_B's first row); the load model in electrical.json counts it too
+MONITOR_A = 1.0     # estimate: a 24 in. monitor's label current at 120 V; in neither list nor electrical.json
 # The same machine with every supply right-sized and power-factor corrected: what a strict nameplate sum can reach
 NAMEPLATE_B_RIGHT = [
     ("PC (Dell Pro Tower QCT1250, 180 W supply)", 3.0, "as above"),
@@ -228,6 +230,14 @@ def machine_currents(el, heater_rows):
         right = np_right + r["ac_nameplate_A_115"]
         out.append(dict(bed=r["bed"], supply=r["supply"], peak_A=round(peak, 1), held_A=round(held, 1),
                         nameplate_A=round(nameplate, 1), nameplate_right_sized_A=round(right, 1),
+                        cabinet_peak_A=round(peak - PC_A, 1), cabinet_held_A=round(held - PC_A, 1),
+                        cabinet_nameplate_A=round(nameplate - PC_A, 1),
+                        cabinet_nameplate_right_sized_A=round(right - PC_A, 1),
+                        with_pc_and_monitor_right_sized_A=round(right + MONITOR_A, 1),
+                        fits_20A_cabinet_right_sized=right - PC_A <= CONT * 20 + 1e-9,
+                        fits_20A_cabinet_load=held - PC_A <= CONT * 20 + 1e-9 and peak - PC_A <= 20.0,
+                        fits_20A_cabinet_as_drawn=nameplate - PC_A <= CONT * 20 + 1e-9,
+                        fits_20A_with_pc_and_monitor=right + MONITOR_A <= CONT * 20 + 1e-9,
                         fits_20A_right_sized=right <= CONT * 20 + 1e-9,
                         fits_20A_load=held <= CONT * 20 + 1e-9 and peak <= 20.0,
                         fits_20A_nameplate=nameplate <= CONT * 20 + 1e-9,
@@ -237,10 +247,13 @@ def machine_currents(el, heater_rows):
                      nameplate_other_right_sized=round(np_right, 1), check_t3_peak=base["peak_A"], check_t3_held=base["held_A"])
 
 
-def inrush_sum(supplies):
+PC_INRUSH_A = 30.0   # estimate: no figure published for the Dell's supply
+
+
+def inrush_sum(supplies, pc=True):
     """Peak cold-start inrush if every supply is switched on at once (Mean Well's typical values; the PC ~30 A,
     estimate). A C-curve breaker trips magnetically at 5-10 x its rating, a D curve at 10-20 x."""
-    return sum(SUPPLIES[s]["inrush_115"] * n for s, n in supplies) + 30.0
+    return sum(SUPPLIES[s]["inrush_115"] * n for s, n in supplies) + (PC_INRUSH_A if pc else 0.0)
 
 
 def leakage_sum(supplies, extra_mA=0.0):
@@ -334,13 +347,14 @@ def shared_check(lasers, machine):
 
 NEC = [
     ("Continuous load", "NEC 210.19, 210.20(A)", "A build runs 2-11 h, so it is a continuous load (3 h or more): each "
-     "circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; machine 10.8 A held "
-     "(T3), 14.0 A for the 10-15 min warm-up."),
+     "circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; machine with the PC "
+     "about 11 A held (T3: 10.8 A in electrical.json, 11.0 A in the table above), 14.0 A for the 10-15 min warm-up."),
     ("One cord-and-plug load", "NEC 210.23(B)(1); Table 210.21(B)(2); 409.20; NFPA 79", "No single cord-and-plug load "
      "over 80 % of the branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A. The load is the "
      "rated input current, not a measured one: 409.20 sizes a control panel's supply from the sum of its loads' "
      "full-load ratings, and NFPA 79 marks a power supply by its input-current rating (Edison check, "
-     "edison/wiring-hours-and-fla/). So the cabinet counts 23.1 A as drawn, 15.9 A right-sized."),
+     "edison/wiring-hours-and-fla/). So the cabinet counts 20.1 A as drawn and 12.9 A right-sized, and the PC and "
+     "monitor add about 4.0 A wherever they plug in."),
     ("Equipment fastened in place", "NEC 210.23(B)(2)", "If the laser or the cabinet is fastened in place (bolted to a "
      "bench or rack) on a circuit that also feeds cord-and-plug equipment, it may take only 50 % of the circuit (10 A on "
      "20 A). The laser's 8.8 A passes; its label current isn't published. Keep both cord-and-plug and not fastened, or "
@@ -371,8 +385,8 @@ NEC = [
     ("Hazardous location", "NEC 500, 502; NFPA 484, 499, 652", "Aluminum powder is a Class II, Group E dust. If EHS's "
      "dust hazard analysis classifies any part of CB 154, the laser, cabinet and PC must stay outside it (none is "
      "rated for Class II). The renovation's NEMA 12 receptacle housings keep dust out; they are not Class II rated."),
-    ("Inrush", "NEC 240 (coordination; not a code limit)", "Every supply switched on at once draws ~200 A cold-start "
-     "peak (data sheets, plus ~30 A for the PC), under 1 ms (about 40 A2s): near the magnetic trip of a C-curve 20 A "
+    ("Inrush", "NEC 240 (coordination; not a code limit)", "Every supply switched on at once draws ~170-210 A cold-start "
+     "peak (data sheets; ~30 A more if the PC shares the cord, estimate), under 1 ms (about 40 A2s): near the magnetic trip of a C-curve 20 A "
      "breaker (100-200 A). US plug-in breakers (QO, BR) are UL 489 with maker-specific curves, so it is a credible but "
      "not certain nuisance trip (Edison check; Collin and Djokic 2024, doi:10.24084/repqj08.503). Switch Q1-Q4 on in "
      "turn, which lowers the peak at the panel's 20 A breaker too; a D-curve Q1 (FAZ-D20-2) keeps only the cabinet's own "
@@ -390,13 +404,17 @@ def main():
     sh = shared_check(lasers, mach)
     sup_all = [("HDR-150-15", 2), ("HDR-60-5", 1), ("SDR-240-24", 1), ("HRP-600-24", 1)]
     inrush = inrush_sum(sup_all)
+    sup_right = [("HRP-150-15", 2), ("HDR-60-5", 1), ("SDR-120-24", 1), ("HRP-150-48", 1), ("SDR-480-24", 1)]
+    inrush_right = inrush_sum(sup_right, pc=False)
     leak = leakage_sum(sup_all)
     res = dict(sources=dict(electrical_json="desktop-lpbf/fast-track/cad/out/electrical.json",
                             mean_well="https://www.meanwell.com/Upload/PDF/<series>/<series>-SPEC.PDF (2026-12-12)",
                             lasers="desktop-lpbf/fast-track/sourcing/power_120v_check.py",
                             cb154="desktop-lpbf/fast-track/day0/cb154-facility.md"),
                machine_base=mbase, machine=mach, heaters=ht, lasers=lasers, plans=pl, shared=sh,
-               inrush_peak_A=round(inrush), leakage_mA_120=round(leak, 2),
+               inrush_peak_A=round(inrush), inrush_supplies_as_drawn_A=round(inrush - PC_INRUSH_A),
+               inrush_right_sized_cabinet_A=round(inrush_right), inrush_pc_A=PC_INRUSH_A,
+               leakage_mA_120=round(leak, 2),
                choice={b: (choose_heater(ht, b) or {}).get("supply") for b in list(BEDS) + list(LARGER)},
                cb154=CB154, nec=[dict(point=a, section=b, what=c) for a, b, c in NEC])
     (OUT / "power-budget.json").write_text(json.dumps(res, indent=1))
@@ -421,13 +439,21 @@ def report(r):
           "HRP-600-24's rated 7.6 A) is a rated input. The other rows are peak loads at the supply (the PC and monitor "
           "400 W, the scan head 200 W, 24 V control 140 W, the stages 70 W, the Pi 27 W, the adapters 15 W). It "
           "passes the 16 A limit like the right-sized cabinet does, but the cabinet as drawn does not.", "",
-          "| Bed | Heater supply | Peak (warm-up) | Held (building) | Nameplate sum | Nameplate, right-sized | 20 A, by load |"
-          " 20 A, by nameplate | 20 A, right-sized | 15 A, by load |", "|---|---|---:|---:|---:|---:|---|---|---|---|"]
+          f"The table gives the cabinet alone. The PC ({PC_A} A label) and its monitor (about {MONITOR_A} A, estimate) "
+          f"add {PC_A + MONITOR_A} A wherever they plug in, which no cabinet here can take beside it on 16 A, so they go "
+          "on the laser's circuit or the counter circuit 1PA-20. The load columns are `electrical.json`'s model less "
+          "the PC's 3.0 A. The 20 A columns test the 16 A continuous limit; the by-load one also keeps the warm-up "
+          "peak under 20 A.", "",
+          "| Bed | Heater supply | Cabinet peak (warm-up) | Cabinet held | Cabinet nameplate, as drawn | Cabinet "
+          "nameplate, right-sized | With the PC and monitor, right-sized | 20 A, by load | 20 A, as drawn | 20 A, "
+          "right-sized | 20 A, right-sized with the PC and monitor |", "|---|---|---:|---:|---:|---:|---:|---|---|---|---|"]
+    yn = lambda b: "yes" if b else "no"
     for m in r["machine"]:
-        L.append(f"| {m['bed']} | {m['supply']} | {m['peak_A']} A | {m['held_A']} A | {m['nameplate_A']} A | "
-                 f"{m['nameplate_right_sized_A']} A | {'yes' if m['fits_20A_load'] else 'no'} | "
-                 f"{'yes' if m['fits_20A_nameplate'] else 'no'} | {'yes' if m['fits_20A_right_sized'] else 'no'} | "
-                 f"{'yes' if m['fits_15A_load'] else 'no'} |")
+        L.append(f"| {m['bed']} | {m['supply']} | {m['cabinet_peak_A']} A | {m['cabinet_held_A']} A | "
+                 f"{m['cabinet_nameplate_A']} A | {m['cabinet_nameplate_right_sized_A']} A | "
+                 f"{m['with_pc_and_monitor_right_sized_A']} A | {yn(m['fits_20A_cabinet_load'])} | "
+                 f"{yn(m['fits_20A_cabinet_as_drawn'])} | {yn(m['fits_20A_cabinet_right_sized'])} | "
+                 f"{yn(m['fits_20A_with_pc_and_monitor'])} |")
     L += ["", "## Heater supply by plate", "",
           "| Bed | Cartridges | Heaters | At 24 V | Supply | Use | AC, warm-up | AC, held | Nameplate input | Inrush |",
           "|---|---:|---:|---:|---|---:|---:|---:|---:|---:|"]
@@ -455,8 +481,10 @@ def report(r):
             continue
         for o in p["options"]:
             L.append(f"| {o['plan']} | {o['laser_on']} | {o['machine_on']} | {o['new_circuits']} | {o['needs']} |")
-    L += ["", f"Inrush if every supply in the cabinet starts at once: about {r['inrush_peak_A']} A peak (data sheets, "
-          f"plus ~30 A for the PC, estimate). Leakage of the cabinet's supplies at 120 V: about {r['leakage_mA_120']} mA "
+    L += ["", f"Inrush if every supply in the cabinet starts at once: about {r['inrush_supplies_as_drawn_A']} A peak "
+          f"with the supplies as drawn (data sheets), {r['inrush_peak_A']} A with the PC on the same circuit "
+          f"(~{r['inrush_pc_A']:.0f} A for the PC, estimate); about {r['inrush_right_sized_cabinet_A']} A with the "
+          f"right-sized set, which has one supply more. Leakage of the cabinet's supplies at 120 V: about {r['leakage_mA_120']} mA "
           "(half their 240 V figures, estimate), before the PC and the laser.", "", "## NFPA 70 (2023 NEC) points", "",
           "| Point | Where | What Facilities would check |", "|---|---|---|"]
     for n in r["nec"]:

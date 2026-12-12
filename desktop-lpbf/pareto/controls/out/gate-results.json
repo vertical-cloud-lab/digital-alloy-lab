@@ -66,15 +66,26 @@
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
+       "confirmed_free": "pending"
       }
      ]
     }
@@ -111,15 +122,26 @@
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        23.1
+        20.1
        ],
        "assigned_to": null,
        "new": true
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
+       "confirmed_free": "pending"
       }
      ]
     }
@@ -142,13 +164,13 @@
      {
       "rule": "ELE-01",
       "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
-      "why": "new 120 V 20 A (machine): 23.1 A continuous on a 20 A breaker (limit 16.0 A)",
+      "why": "new 120 V 20 A (cabinet): 20.1 A continuous on a 20 A breaker (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      },
      {
       "rule": "ELE-01",
       "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
-      "why": "new 120 V 20 A (machine): a 23.1 A cord-and-plug load on a 20 A receptacle (limit 16.0 A)",
+      "why": "new 120 V 20 A (cabinet): a 20.1 A cord-and-plug load on a 20 A receptacle (limit 16.0 A)",
       "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
      }
     ]
@@ -517,18 +539,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        8.8
+        8.8,
+        3.0,
+        1.0
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
@@ -562,18 +586,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        6.1
+        6.1,
+        3.0,
+        1.0
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
@@ -607,18 +633,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        10.0
+        10.0,
+        3.0,
+        1.0
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
@@ -663,9 +691,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
        "confirmed_free": "pending"
       }
      ]
@@ -697,18 +736,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        5.7
+        5.7,
+        3.0,
+        1.0
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
@@ -742,18 +783,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        8.6
+        8.6,
+        3.0,
+        1.0
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
@@ -787,18 +830,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        11.4
+        11.4,
+        3.0,
+        1.0
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
@@ -832,18 +877,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        11.4
+        11.4,
+        3.0,
+        1.0
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
@@ -888,9 +935,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
        "confirmed_free": "pending"
       }
      ]
@@ -928,15 +986,26 @@
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
+       "confirmed_free": "pending"
       },
       {
        "id": "new 120 V 20 A (chiller)",
@@ -989,9 +1058,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
        "confirmed_free": "pending"
       },
       {
@@ -1045,9 +1125,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
        "confirmed_free": "pending"
       },
       {
@@ -1101,9 +1192,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
        "confirmed_free": "pending"
       }
      ]
@@ -1338,18 +1440,20 @@
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        8.8
+        8.8,
+        3.0,
+        1.0
        ],
        "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
        "confirmed_free": "pending"
       },
       {
-       "id": "new 120 V 20 A (machine)",
+       "id": "new 120 V 20 A (cabinet)",
        "volts": 120,
        "breaker_a": 20,
        "receptacle_a": 20,
        "loads_a": [
-        15.9
+        12.9
        ],
        "assigned_to": null,
        "new": true
