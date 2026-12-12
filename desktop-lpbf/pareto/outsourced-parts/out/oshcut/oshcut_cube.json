@@ -1,0 +1,476 @@
+{
+ "read_utc": "2026-12-12T09:16:39Z",
+ "parts": {
+  "MK-01c-F": {
+   "file": "MK-01c-F.dxf",
+   "qty": 1,
+   "material_sheet_id": 79,
+   "geometry": {
+    "thickness_mm": 9.525,
+    "drawn_mm": 10.0,
+    "flat_size_mm": [
+     245.0,
+     245.0
+    ],
+    "taps": {
+     "M5": 4
+    },
+    "csk": {
+     "M3 (bot)": 4
+    },
+    "hand_tapped_m3": 11,
+    "dfm_errors": [],
+    "dfm_notes": [
+     "19 holes (2.5/3.4/4.2 mm) under OSH Cut's recommended 4.76 but over its 2.38 minimum",
+     "least wall at a hole 3.55 mm (OSH Cut recommends >= 3.17; countersinks counted at their face diameter)"
+    ],
+    "volume_machined_cm3": 572.2,
+    "volume_flat_cm3": 545.2
+   },
+   "read_utc": "2026-12-12T09:16:39Z",
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "smallContourWarn"
+   ],
+   "warnings": [],
+   "upload_shift_mm": [
+    -91.5,
+    77.5
+   ],
+   "features": {
+    "applied": {
+     "csk 7.0 90 bottom": 4,
+     "tap M5 x 0.8": 4
+    },
+    "check": {
+     "want": {
+      "('HOLE_TYPE_COUNTERSINK', 'bottom')": 4,
+      "('HOLE_TYPE_TAP', 'M5 x 0.8')": 4
+     },
+     "got": {
+      "('HOLE_TYPE_COUNTERSINK', 'bottom')": 4,
+      "('HOLE_TYPE_TAP', 'M5 x 0.8')": 4
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 79,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.375,
+    "on_consignment": false
+   },
+   "size": "9.646 in x 9.646 in",
+   "part_type": "sheetMetal",
+   "n_bends": 0,
+   "n_holes": 24,
+   "quote": {
+    "complete": true,
+    "lead_options": [
+     {
+      "name": "Priority Rush",
+      "ship_date": "2026-12-14",
+      "business_days": 0,
+      "total_usd": 374.76
+     },
+     {
+      "name": "Expedited",
+      "ship_date": "2026-12-15",
+      "business_days": 1,
+      "total_usd": 329.76
+     },
+     {
+      "name": "Standard",
+      "ship_date": "2026-12-16",
+      "business_days": 2,
+      "total_usd": 164.76
+     },
+     {
+      "name": "Standby",
+      "ship_date": "2026-12-30",
+      "business_days": 10,
+      "total_usd": 79.38
+     }
+    ],
+    "prices_valid_until": "2026-12-14T17:30:00.000Z"
+   },
+   "dfm_check": {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "245.00 mm x 245.00 mm",
+    "bend_count": 0,
+    "manufacturable": true,
+    "findings": [
+     {
+      "severity": "warning",
+      "key": "smallContourWarn",
+      "title": "Small holes",
+      "detail": "Your drawing has 19 holes that are smaller than recommended. We can still cut these features, but very small holes may have reduced edge quality. The recommended minimum hole size for the selected material is 4.737 mm."
+     }
+    ]
+   }
+  },
+  "MK-08f-F": {
+   "file": "MK-08f-F.dxf",
+   "qty": 1,
+   "material_sheet_id": 76,
+   "geometry": {
+    "thickness_mm": 6.35,
+    "drawn_mm": 8.0,
+    "length_mm": 44.21,
+    "machined_length_mm": 44.21,
+    "csk_y_mm": 63.175,
+    "machined_cbore_y_mm": 64.0,
+    "dfm_notes": []
+   },
+   "read_utc": "2026-12-12T09:17:11Z",
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [],
+   "warnings": [],
+   "upload_shift_mm": [
+    -8.0,
+    -23.79
+   ],
+   "features": {
+    "applied": {
+     "csk 7.0 90 top": 1
+    },
+    "check": {
+     "want": {
+      "('HOLE_TYPE_COUNTERSINK', 'top')": 1
+     },
+     "got": {
+      "('HOLE_TYPE_COUNTERSINK', 'top')": 1
+     },
+     "ok": true
+    }
+   },
+   "material": {
+    "material_sheet_id": 76,
+    "name": "Aluminum 6061 T6",
+    "supertype": "Aluminum",
+    "thickness_in": 0.25,
+    "on_consignment": false
+   },
+   "size": "0.630 in x 1.741 in",
+   "part_type": "sheetMetal",
+   "n_bends": 0,
+   "n_holes": 1,
+   "quote": {
+    "complete": true,
+    "lead_options": [
+     {
+      "name": "Priority Rush",
+      "ship_date": "2026-12-14",
+      "business_days": 0,
+      "total_usd": 223.23
+     },
+     {
+      "name": "Expedited",
+      "ship_date": "2026-12-15",
+      "business_days": 1,
+      "total_usd": 178.23
+     },
+     {
+      "name": "Standard",
+      "ship_date": "2026-12-16",
+      "business_days": 2,
+      "total_usd": 13.23
+     },
+     {
+      "name": "Standby",
+      "ship_date": "2026-12-30",
+      "business_days": 10,
+      "total_usd": 5.42
+     }
+    ],
+    "prices_valid_until": "2026-12-14T17:30:00.000Z"
+   },
+   "dfm_check": {
+    "part_type": "sheetMetal",
+    "material": "Aluminum 6061 T6",
+    "size": "16.00 mm x 44.21 mm",
+    "bend_count": 0,
+    "manufacturable": true,
+    "findings": []
+   }
+  },
+  "MK-12b": {
+   "file": "MK-12b.step",
+   "qty": 1,
+   "material_sheet_id": 59,
+   "geometry": {
+    "thickness_mm": 0.914,
+    "drawn_mm": 0.91,
+    "flat_size_mm": [
+     166.0,
+     88.7
+    ],
+    "slot_mm": {
+     "x": [
+      -67.8,
+      77.8
+     ],
+     "y": [
+      58.0,
+      75.0
+     ],
+     "machined_y": [
+      58.0,
+      72.0
+     ]
+    },
+    "bends": [
+     {
+      "line": "top/skirt",
+      "v": 50.213,
+      "r": 0.91
+     },
+     {
+      "line": "skirt/foot",
+      "v": 78.552,
+      "r": 0.91
+     }
+    ],
+    "dfm_errors": [],
+    "dfm_notes": [
+     "least wall at a hole 3.30 mm (OSH Cut recommends >= 0.51; countersinks counted at their face diameter)"
+    ],
+    "volume_machined_cm3": 11.7,
+    "volume_flat_cm3": 10.75
+   },
+   "read_utc": "2026-12-12T09:17:39Z",
+   "type": "sheetMetal",
+   "dfm_errors": [],
+   "dfm_warnings": [
+    "bendRadiiAdjusted",
+    "unsupportedBendsWarning"
+   ],
+   "warnings": [],
+   "material": {
+    "material_sheet_id": 59,
+    "name": "Stainless Steel 304, #2B finish",
+    "supertype": "Stainless Steel",
+    "thickness_in": 0.036,
+    "on_consignment": false
+   },
+   "size": "6.535 in x 2.402 in x 1.178 in",
+   "part_type": "sheetMetal",
+   "n_bends": 2,
+   "n_holes": 3,
+   "quote": {
+    "complete": true,
+    "lead_options": [
+     {
+      "name": "Priority Rush",
+      "ship_date": "2026-12-15",
+      "business_days": 1,
+      "total_usd": 252.6
+     },
+     {
+      "name": "Expedited",
+      "ship_date": "2026-12-16",
+      "business_days": 2,
+      "total_usd": 207.6
+     },
+     {
+      "name": "Standard",
+      "ship_date": "2026-12-17",
+      "business_days": 3,
+      "total_usd": 42.6
+     },
+     {
+      "name": "Standby",
+      "ship_date": "2026-12-31",
+      "business_days": 11,
+      "total_usd": 28.74
+     }
+    ],
+    "prices_valid_until": "2026-12-14T17:30:00.000Z"
+   },
+   "dfm_check": {
+    "part_type": "sheetMetal",
+    "material": "Stainless Steel 304, #2B finish",
+    "size": "166.00 mm x 61.00 mm x 29.91 mm",
+    "bend_count": 2,
+    "manufacturable": true,
+    "findings": [
+     {
+      "severity": "warning",
+      "key": "bendRadiiAdjusted",
+      "title": "Bend radii adjusted",
+      "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 166.0 mm x 61.00 mm x 29.91 mm | 166.0 mm x 61.00 mm x 29.91 mm\nThickness | 0.914 mm | 0.914 mm\nInner bend radius* | 1.803 mm | 0.914 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
+     },
+     {
+      "severity": "warning",
+      "key": "unsupportedBendsWarning",
+      "title": "Reduced flange support",
+      "detail": "1 bend has reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
+     }
+    ]
+   }
+  }
+ },
+ "notes": [],
+ "log": [
+  {
+   "method": "POST",
+   "path": "/api/partner/cart/create",
+   "http": 200,
+   "utc": "2026-12-12T09:16:40Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T09:16:42Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:16:45Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:16:48Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:16:51Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:16:55Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:16:58Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:17:01Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T09:17:03Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T09:17:06Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/order/quote",
+   "http": 200,
+   "utc": "2026-12-12T09:17:08Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/dfm_check",
+   "http": 200,
+   "utc": "2026-12-12T09:17:11Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/partner/cart/create",
+   "http": 200,
+   "utc": "2026-12-12T09:17:15Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T09:17:17Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:17:20Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:17:23Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:17:26Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/arcify/process",
+   "http": 200,
+   "utc": "2026-12-12T09:17:29Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T09:17:31Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T09:17:34Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/order/quote",
+   "http": 200,
+   "utc": "2026-12-12T09:17:36Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/dfm_check",
+   "http": 200,
+   "utc": "2026-12-12T09:17:39Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/partner/cart/create",
+   "http": 200,
+   "utc": "2026-12-12T09:17:48Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T09:17:50Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/order/quote",
+   "http": 200,
+   "utc": "2026-12-12T09:17:53Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/dfm_check",
+   "http": 200,
+   "utc": "2026-12-12T09:18:01Z"
+  }
+ ]
+}

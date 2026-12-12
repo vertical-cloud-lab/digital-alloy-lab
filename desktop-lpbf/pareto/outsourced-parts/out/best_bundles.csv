@@ -258,7 +258,7 @@ MP-bundle-ft1-need-minus3,MK-20c,MP-MK-20c-S-xometry-standard-q3,Xometry,291.01,
 MP-bundle-ft1-need-minus3,MK-22a,MP-MK-22a-sendcutsend-flat,SendCutSend,10.89,3,7,0.25,quote
 MP-bundle-ft1-need-minus3,MK-22b,MP-MK-22b-S-xometry-standard-q1,Xometry,371.99,9,15,0.5,quote
 MP-bundle-all-as-planned,MK-01,MP-MK-01-oshcut-flat-standard,OSH Cut,160.11,4,8,0.83,quote
-MP-bundle-all-as-planned,MK-01c,MP-MK-01c-xometry-economy,Xometry,283.22,23,25,0.25,quote
+MP-bundle-all-as-planned,MK-01c,MP-MK-01c-F-oshcut-standby,OSH Cut,79.38,21,22,0.5,quote
 MP-bundle-all-as-planned,MK-02a,MP-MK-02a-sendcutsend-flat,SendCutSend,47.84,3,7,1.9,quote
 MP-bundle-all-as-planned,MK-02b,MP-MK-02b-sendcutsend-flat,SendCutSend,46.32,3,7,0.6,quote
 MP-bundle-all-as-planned,MK-02c,MP-MK-02c-oshcut-flat-standard,OSH Cut,32.88,4,8,0.25,quote
@@ -282,7 +282,7 @@ MP-bundle-all-as-planned,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,
 MP-bundle-all-as-planned,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-all-as-planned,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
 MP-bundle-all-as-planned,MK-08d,MP-MK-08d-sendcutsend-flat,SendCutSend,4.83,3,7,0.58,quote
-MP-bundle-all-as-planned,MK-08f,MP-MK-08f-xometry-economy,Xometry,156.55,23,25,0.25,quote
+MP-bundle-all-as-planned,MK-08f,MP-MK-08f-F-oshcut-standby,OSH Cut,5.42,21,22,0.58,quote
 MP-bundle-all-as-planned,MK-08e,MP-MK-08e-oshcut-flat-standard,OSH Cut,14.45,4,8,0.58,quote
 MP-bundle-all-as-planned,MK-09a,MP-MK-09a-oshcut-flat-standard,OSH Cut,110.16,4,8,0.28,quote
 MP-bundle-all-as-planned,MK-09c,MP-MK-09c-sendcutsend-flat,SendCutSend,27.28,3,7,0.9,quote
@@ -297,7 +297,7 @@ MP-bundle-all-as-planned,MK-10d,MP-MK-10d-xometry-economy,Xometry,277.64,23,25,0
 MP-bundle-all-as-planned,MK-11a,MP-MK-11a-sendcutsend-flat,SendCutSend,9.31,4,8,1.03,quote
 MP-bundle-all-as-planned,MK-11b,MP-MK-11b-sendcutsend-flat,SendCutSend,7.43,4,8,0.95,quote
 MP-bundle-all-as-planned,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.68,4,8,0.25,quote
-MP-bundle-all-as-planned,MK-12b,MP-MK-12b-xometry-standard,Xometry,279.54,21,23,0.25,quote
+MP-bundle-all-as-planned,MK-12b,MP-MK-12b-oshcut-standby,OSH Cut,28.74,21,23,0.25,quote
 MP-bundle-all-as-planned,MK-13,MP-MK-13-xometry-economy,Xometry,444.37,23,25,0.5,quote
 MP-bundle-all-as-planned,MK-14,MP-MK-14-xometry-economy,Xometry,429.43,23,25,0.5,quote
 MP-bundle-all-as-planned,MK-15a,MP-MK-15a-oshcut-flat-standard,OSH Cut,93.80,4,8,0.25,quote

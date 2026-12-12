@@ -4,7 +4,7 @@ BYU only assembles: every custom piece of the fast-track machine (MK-01 to MK-30
 [`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json)) is bought from an outside shop or a catalog, and
 BYU does at most drill-press and hand work. This folder finds the cheapest route for each piece that arrives in
 time, prices what simplifying a piece saves, and fits price and lead time to the piece's machining so an unquoted
-variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 672 rows, the shared
+variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 684 rows, the shared
 Pareto format, plus 7 bundle rows).
 
 ## Answer
@@ -18,8 +18,8 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 | through FT-0 | 33 | $4,033.53 | 23.2 | Jan 4 (day 21) | same |
 | **through FT-1, the first print** | **43** | **$4,502.04** | **27.9** | **Jan 4 (day 21)** | same |
 | FT-1T3 add-on (T3 bed) | 22 | $2,385.69 | 15.1 | Jan 6 (day 23) | same |
-| FT-1V add-on | 14 | $3,885.59 | 4.5 | Jan 6 (day 23) | same |
-| all 79 pieces | 79 | $10,770.77 | 47.4 | Jan 6 (day 23) | same |
+| FT-1V add-on | 14 | $3,279.82 | 5.1 | Jan 6 (day 23) | same |
+| all 79 pieces | 79 | $10,165.00 | 48.0 | Jan 6 (day 23) | same |
 
 1. **Through FT-1, every made piece bought outside comes to $4,502 with 28 BYU hours**, each piece in hand by its
    need date ([`lean/README.md`](../../fast-track/lean/README.md)'s early-end dates). Each pick is the cheapest
@@ -82,6 +82,23 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    taps the six edge holes (0.9 h with receiving). MK-15d, the AE sensor hold-down, is a 2 mm strip bent twice:
    $23.69 at OSH Cut's Standby, in hand Jan 4, against $168.17 at Xometry economy, in hand Jan 6. Through FT-1 the
    two take $383 off the total and bring the last piece in from Jan 6 to Jan 4.
+
+   The cube's own pieces (FT-1V) never went through the flat study. Three of them are box pieces at the cube's
+   sizes, so the flat study's builders make them as they made the box's ([`oshcut_cube.py`](oshcut_cube.py),
+   [`out/oshcut/oshcut_cube.json`](out/oshcut/oshcut_cube.json)). OSH Cut quoted them at 09:16 UTC:
+
+   | piece | drawn as | OSH Cut Standby, in hand Jan 4 | OSH Cut Standard, in hand Dec 17–18 | the pick it replaces |
+   |---|---|---:|---:|---:|
+   | MK-01c-F, the cube's deck | 3/8″ 6061-T6; OSH Cut taps the 4 M5 and countersinks the 4 standoff M3, BYU taps 11 M3 | $79.38 | $162.21 | $283.22, Xometry economy |
+   | MK-08f-F, the cube's hopper arm | 1/4″ 6061-T6, one M3 countersink | $5.42 | $10.68 | $156.55, Xometry economy |
+   | MK-12b, the cube's stage shield | 0.036″ 304, bent twice | $28.74 | $40.05 | $279.54, Xometry standard |
+
+   That takes $606 off the FT-1V add-on, now $3,280, for 0.6 more BYU hours (the deck's 11 M3 and the arm's 2). The
+   other 11 cube pieces stay machined. For three, the box siblings stayed machined in the flat study too (MK-06b,
+   MK-10b, MK-10d). Three are bores in Ideal Vacuum's bought plates (MK-13, MK-14, MK-21c). The other five are the
+   cube's window stack and cover-slide holder (MK-02f to MK-02j). Its window ring keeps milled vacuum O-ring grooves
+   and a seat flat to 0.01. The flat study's laser-cut stacks for the box's flange and holder were not redrawn at the
+   cube's sizes here, and MK-02j's height is still open in fab (issue 363).
 6. **Nothing collides.** With the simplified pieces swapped in, `ft_checks.py`'s state runs find 0 clashes and 0
    beam hits in FT-0, FT-1 and FT-1 on the Ø40 bed ([`out/checks/checks_swap.md`](out/checks/checks_swap.md)).
    The only simplified piece whose finished shape changes is the substrate disc, Ø39.60 instead of Ø39.80. The
@@ -125,12 +142,18 @@ $100.10 ([screenshot](out/catalog/twp_012X012S0230_36in.jpg)). Nothing was added
 Cloudflare check ([screenshot](out/catalog/onlinemetals_cloudflare_check.jpg)), so both stopped there.
 
 OSH Cut (`oshcut_more.py`) was read 2026-12-12 at 08:19 UTC (MK-15d again at 08:47, from a STEP redrawn on the
-model's mold lines) through its public REST API, which needs no account,
+model's mold lines, and the cube's three pieces from `oshcut_cube.py` at 09:16) through its public REST API, which
+needs no account,
 with the lean run's client ([`lean/oshcut_lean_cart.py`](../../fast-track/lean/oshcut_lean_cart.py): its
 `X-Requested-By` header and 2.2 s between requests). Each part got a draft cart of its own: MK-09g's outline as a
 DXF ([`out/flat/MK-09g-F.dxf`](out/flat/MK-09g-F.dxf)) and MK-15d bent, as a STEP
-([`out/flat/MK-15d.step`](out/flat/MK-15d.step)). Then came `order/quote` for every lead option and
-`dfm_check` on each file. Both were found manufacturable, MK-15d with one warning (under Limits). Nothing was
+([`out/flat/MK-15d.step`](out/flat/MK-15d.step)); the cube's deck and arm as DXFs
+([`MK-01c-F.dxf`](out/flat/MK-01c-F.dxf), [`MK-08f-F.dxf`](out/flat/MK-08f-F.dxf)) with their taps and
+countersinks set through `arcify/process` the way the lean cart sets them, and its shield bent, as a STEP
+([`MK-12b.step`](out/flat/MK-12b.step)). Then came `order/quote` for every lead option and `dfm_check` on each
+file. All five were found manufacturable. MK-15d carries one warning, "reduced flange support" (under Limits).
+MK-12b carries that one and "bend radii adjusted", the same two the box's MK-12 drew in the flat study's cart. The
+deck's one warning is "small holes": its 2.5 mm tap drills in 3/8″ plate, as on the box's deck. Nothing was
 ordered. The record leaves out the cart links and part ids, because either opens the cart for anyone. A row's
 price is the one-part cart less OSH Cut's order charge (the `MP-order-oshcut-*` rows, added once per order),
 except at Standby, which has no order row and keeps the charge in. The prices hold until Dec 14, 17:30 UTC.
@@ -160,9 +183,10 @@ a diamond saw and a drill, as the fab plan already had them.
 | fresh quotes into rows; prediction check; refit | [`fresh.py`](fresh.py) | `out/fresh_options.csv`, `out/fresh_vs_predicted.md`, `out/simplified.md` |
 | catalog parts | [`catalog.py`](catalog.py) | `out/catalog_options.csv` |
 | OSH Cut for MK-09g (3/8″ plate) and MK-15d (bent sheet), public API: quote and DFM check; `rows` rewrites the rows from the saved record | [`oshcut_more.py`](oshcut_more.py) | `out/oshcut_options.csv`, [`out/oshcut/oshcut_more.json`](out/oshcut/oshcut_more.json), `out/flat/` |
+| OSH Cut for the cube's MK-01c, MK-08f and MK-12b, drawn with the flat study's own builders (`flat_a.f_mk01`, `flat_b.arm_flat`, `flat_a.mk12_bent`) at the cube's sizes: quote with taps and countersinks, DFM check | [`oshcut_cube.py`](oshcut_cube.py) | `out/oshcut_cube_options.csv`, [`out/oshcut/oshcut_cube.json`](out/oshcut/oshcut_cube.json), `out/flat/` |
 | every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
 | best route per piece, the schedule sweep, the bundle rows (run after `options.py`) | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv`, `out/best_bundles.csv`, the `MP-bundle-*` rows of `options.csv` |
-| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
+| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`); the cube's flat pieces with the bent MK-08e, and a sweep of the bracket over the stage's travel (`c-ft1v`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
 
 Run them in that order. The quotes themselves were run with
 `desktop-lpbf/analysis/outsourcing/xometry/xometry_quote.py batch <manifest> <batch>` and `leads`.
@@ -197,8 +221,14 @@ Run them in that order. The quotes themselves were run with
 - **Economy at zero slack.** Through FT-1 at the planned dates, several picks arrive on the need date itself. With
   two business days of slack the total is $6,209.92 (the table above).
 - **The flat parts' prices are from Dec 11** (the flat study's OSH Cut set cart and SendCutSend's configurator) and
-  were not re-read here. OSH Cut's line prices leave out its order charge, which is added once. MK-09g and MK-15d,
-  which the flat study didn't have, were read on Dec 12.
+  were not re-read here. OSH Cut's line prices leave out its order charge, which is added once. MK-09g, MK-15d and
+  the cube's three pieces, which the flat study didn't have, were read on Dec 12, each in a one-part cart. A part in
+  a one-part cart can price above the same part in a set cart: the box's shield was $22.68 in the Dec 11 set cart,
+  and the cube's shorter one is $40.05 alone.
+- **The cube's flat deck is 9.525 thick, not 10.0** (rolled 3/8″ plate, ±0.43, not faced), as the box's flat deck
+  is. Everything on it sits 0.475 mm lower, so the powder plane is 0.475 mm under the scan head's focal plane until
+  commissioning sets the focus (or a 0.020″ shim sheet goes under the deck). Its flatness is checked on arrival
+  against the 0.1 mm the stage and well block want.
 - **Order MK-15d from this study's STEP, not from fab's flat pattern.** fab's pattern
   ([`fab/out/dxf/MK-15d.dxf`](../../fast-track/fab/out/dxf/MK-15d.dxf), 76.61 long) takes t off each leg at a
   bend where r + t is needed. Bent at r = t it comes out 2 mm longer at each bend end (tab 12.28, leg out 38.26,

@@ -56,18 +56,18 @@
  },
  "FT-1V add-on": {
   "n": 14,
-  "usd": 3885.59,
+  "usd": 3279.82,
   "order_fees": 0,
-  "byu_h": 4.5,
+  "byu_h": 5.08,
   "lead_days": 23,
   "missing": [],
   "orders": []
  },
  "all 79 pieces": {
   "n": 79,
-  "usd": 10768.22,
+  "usd": 10162.45,
   "order_fees": 2.55,
-  "byu_h": 47.44,
+  "byu_h": 48.02,
   "lead_days": 23,
   "missing": [],
   "orders": [
@@ -88,9 +88,9 @@
  },
  "floor: all 79 pieces": {
   "n": 79,
-  "usd": 7810.2,
+  "usd": 7204.43,
   "order_fees": 38.75,
-  "byu_h": 48.64,
+  "byu_h": 49.22,
   "lead_days": 23,
   "missing": [],
   "orders": [

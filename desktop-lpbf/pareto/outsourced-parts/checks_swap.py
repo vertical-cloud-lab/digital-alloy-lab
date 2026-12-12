@@ -36,6 +36,9 @@ G_LANES = {"g-s1": ("S1", "S1"), "g-s2": ("S2", "S2"), "g-ft0": ("FT-0", "FT-0")
 G_Y = (-100.6, -15.0)      # ft_model P["head_gussets_y_g2"]: the two trapezoids (MK-09g); the one at y 22 is MK-09e
 G_T_DRAWN, G_T_NEW = 8.0, 25.4 * 3 / 8
 H_LANES = {"h-ft1": ("FT-1", "FT-1"), "h-ft1v": ("FT-1V", "FT-1V")}   # MK-15d as quoted at OSH Cut (oshcut_more.py)
+C_LANES = {"c-ft1v": ("FT-1V", "FT-1V")}   # the cube's flat pieces (oshcut_cube.py) with the bent MK-08e
+CUBE_ARM = "Carriage bracket and arm (MK-08)"
+CUBE_SHIELD = "Stage shield (MK-12)"
 
 
 def install(M, log):
@@ -116,14 +119,96 @@ def install_holddown(M, log):
     MOP.ae_hold_down = ae_hold_down
 
 
+def cube_shapes():
+    """oshcut_cube.py's pieces in their part frames: the bent MK-08e at the cube's X-LSM100B (flat_b.bracket_flat:
+    x about the hopper, y world, z from the powder plane), the flat MK-08f arm (z 0 = its underside) and the bent
+    MK-12b (z 0 = the deck's top)"""
+    sys.path.insert(0, str(HERE))
+    import oshcut_cube as OC
+    return OC.mk08e_cube().solid(), OC.mk08f_flat()[0].solid(), OC.mk12b_layer().bent, OC.P["hopper"][2]
+
+
+def _outside(new, model):
+    """volume of `new` outside `model`, each compound fused first (a cut by a compound of two solids came back
+    almost whole)"""
+    from functools import reduce
+    fuse = lambda sh: reduce(lambda a, b: a.fuse(b), sh.Solids()).clean()        # noqa: E731
+    return sum(so.cut(fuse(model)).Volume() for so in new.Solids())
+
+
+def install_cube(M, log):
+    """FT-1V with oshcut_cube.py's pieces in place of ft_model's 'Carriage bracket and arm (MK-08)' (the bent MK-08e,
+    picked for FT-1 and shared with the cube, and the flat MK-08f) and 'Stage shield (MK-12)' (the bent MK-12b). The flat
+    deck MK-01c-F is the machined deck less 0.475 off its top, inside the machined one, so it is not swapped"""
+    import cadquery as cq
+    br, arm, sh, hh = cube_shapes()
+    orig = M.build_as_drawn = M.build
+
+    def build(*a, **k):
+        parts = orig(*a, **k)
+        st = a[0] if a else k.get("state")
+        if st != "FT-1V":
+            return parts
+        hop = next((p for p in parts if getattr(p, "pid", None) == "MK-08" and p.name.startswith("Hopper")), None)
+        for p in parts:
+            if p.name == CUBE_ARM and hop is not None:
+                hb, bb = hop.shape.BoundingBox(), p.shape.BoundingBox()
+                xc, zpp = (hb.xmin + hb.xmax) / 2, bb.zmax - hh       # the machined arm's top is hh over the powder plane
+                new = cq.Compound.makeCompound([br.translate(cq.Vector(xc, 0, zpp)),
+                                                arm.translate(cq.Vector(xc, 0, zpp + hh - 8.0))])
+                log.append(dict(state=st, name=p.name, y=None, xc=round(xc, 2), z_powder_plane=round(zpp, 2),
+                                vol_model=round(p.shape.Volume(), 1), vol_flat=round(new.Volume(), 1),
+                                outside_model_mm3=round(_outside(new, p.shape), 1)))
+                p.shape = new
+            elif p.name == CUBE_SHIELD:
+                z0 = p.shape.BoundingBox().zmin
+                new = sh.translate(cq.Vector(0, 0, z0))
+                log.append(dict(state=st, name=p.name, y=None, z_deck_top=round(z0, 2),
+                                vol_model=round(p.shape.Volume(), 1), vol_flat=round(new.Volume(), 1),
+                                outside_model_mm3=round(_outside(new, p.shape), 1)))
+                p.shape = new
+        return parts
+    M.build = build
+
+
+def cube_sweep(M, C, n=13, pad=15.0):
+    """the recoater sweep for the swapped bracket and arm only: the stage carries them over its full travel (the
+    mover translated along x from the nominal build), exact common volume and distance to every static part near them"""
+    st = "FT-1V"
+    rc = M.rc_of(st)
+    half = rc["travel"] / 2
+    parts = M.build(st, hx=rc["x0"])
+    mover = next(p for p in parts if p.name == CUBE_ARM)
+    statics = [p for p in parts if p.group != "recoater"]
+    clashes, gaps = [], {}
+    for k in range(n):
+        hx = rc["x0"] - half + 2 * half * k / (n - 1)
+        m = mover.shape.translate(__import__("cadquery").Vector(hx - rc["x0"], 0, 0))
+        mbb = m.BoundingBox()
+        for s in statics:
+            if not C.bb_overlap(mbb, s.shape.BoundingBox(), pad=pad) or C.joint(mover.name, s.name):
+                continue
+            v = C.common_volume(m, s.shape)
+            if v > C.VOL_TOL:
+                clashes.append(dict(hx=round(hx, 1), part=s.name, volume_mm3=round(v, 2)))
+                continue
+            dd = m.distance(s.shape)
+            if s.name not in gaps or dd < gaps[s.name][0]:
+                gaps[s.name] = (dd, hx)
+    rows = sorted((dict(part=a, min_gap_mm=round(g, 2), at_hx=round(x, 1)) for a, (g, x) in gaps.items()),
+                  key=lambda r: r["min_gap_mm"])
+    return dict(n=n, travel=(round(rc["x0"] - half, 1), round(rc["x0"] + half, 1)), clashes=clashes, gaps=rows[:10])
+
+
 def lane(name):
-    st, key = (LANES.get(name) or G_LANES.get(name) or H_LANES[name])
+    st, key = (LANES.get(name) or G_LANES.get(name) or H_LANES.get(name) or C_LANES[name])
     sys.path.insert(0, str(CAD))
     os.chdir(CAD)
     import ft_model as M
     import ft_checks as C
     log = []
-    (install_gussets if name in G_LANES else install_holddown if name in H_LANES else install)(M, log)
+    (install_gussets if name in G_LANES else install_holddown if name in H_LANES else
+     install_cube if name in C_LANES else install)(M, log)
     OUTC.mkdir(parents=True, exist_ok=True)
     C.OUT = OUTC
     C.PARTIAL = f"checks-{name}.json"
@@ -137,6 +222,11 @@ def lane(name):
     for e in log:
         seen.setdefault((e["state"], e.get("bed"), e["name"], e.get("y")), e)
     res["swap_log"] = list(seen.values())
+    if name in C_LANES:                       # the swapped bracket and arm over the stage's travel, then as drawn
+        res["cube_sweep"] = cube_sweep(M, C)
+        swapped, M.build = M.build, M.build_as_drawn
+        res["cube_sweep_as_drawn"] = cube_sweep(M, C)
+        M.build = swapped
     res["lane"], res["key"], res["wall_s"] = name, key, round(time.time() - t0)
     p.write_text(json.dumps(res, indent=1, default=str))
     print(f"{name}: {key} done in {time.time() - t0:.0f} s; pieces swapped: {len(seen)}")
@@ -274,7 +364,7 @@ def merge():
 
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
-    if arg in LANES or arg in G_LANES or arg in H_LANES:
+    if arg in LANES or arg in G_LANES or arg in H_LANES or arg in C_LANES:
         lane(arg)
     elif arg == "g-near":
         gusset_near()
