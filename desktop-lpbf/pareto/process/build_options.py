@@ -161,7 +161,8 @@ def process_rows(res, therm):
 
 def main():
     rows = [hw_row(o) for o in D.LASERS + D.COLLIMATORS + getattr(D, "HEADS", []) + getattr(D, "LENSES", [])
-            + getattr(D, "CARDS", []) + getattr(D, "KITS", []) + getattr(D, "WINDOWS", [])]
+            + getattr(D, "CARDS", []) + getattr(D, "KITS", []) + getattr(D, "CONTROLLERS", [])
+            + getattr(D, "WINDOWS", [])]
     pr = HERE / "out" / "process_results.json"
     th = HERE / "out" / "thermal_results.json"
     if pr.exists():

@@ -136,8 +136,27 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      qualify. A rated isolator would also cost about 5 % of the power: with the optics as drawn, AlSi10Mg drops
      from 13.7 to 13.2 cm³/h and becomes limited by laser power. Ask IPG for a collimator-mounted isolator.
 8. **Scan head, lens and card:** the used set the fast track chose, a hurrySCAN 25 + LINOS f = 254.4 + RTC4 PCIe
-   ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. Its
-   157 × 157 mm field covers every plate. The market survey's ready-made alternatives are in the section below.
+   ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. The
+   market survey (25 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money.
+   - **Field:** about 132 × 157 mm with this lens, not the 157 × 157 the lens alone allows. Galvo 1's ±0.26 rad
+     reaches ±66 mm at f = 254.4, and the lens stops galvo 2 at ±78.5 mm. The plates need at most 0.204 rad on
+     galvo 1 (the T3 blanks, 14 mm to spare) and 0.197 rad on galvo 2 (the Ø40), per
+     [`ft1t3-optics.md`](../../fast-track/process/out/ft1t3-optics.md) and the
+     [fast-track process README](../../fast-track/process/README.md).
+   - **Cooling:** an air-cooled laser removes the laser's chiller but not the head's water. SCANLAB lists water
+     (5 L/min, for the aperture, electronics and galvos) and mirror air (20 L/min) as standard on the
+     hurrySCAN 25, and `parts.csv` plumbs the head's water push-ins from the chiller (L10) through a flow switch
+     (L11). The sourcing memo's "circuit C and the chiller go too" therefore holds only with one of three choices:
+     tap water through the flow switch, a small chiller (a third 120 V circuit, 6.7 A), or an air-cooled head.
+     SCANLAB's page gives the intelliSCAN 20 2,000 W with air cooling ([LO-HEAD-04](options.csv), ≈ $2,500, but
+     it needs a 30/48 V supply and an XY2-100 Enhanced build for an RTC4). Whether a hurrySCAN 25 can run dry at
+     300 W is a question for SCANLAB (below).
+   - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head
+     (its 100 mm collimator triples the back reflection's reach), an unrated Rofin head and a costly RAYLASE
+     10 mm bundle; all three fail the safety column as listed.
+   - **The new LINOS 4401-288 is in Last Time Buy** (DigiKey's last order date 23 Dec 2026, $1,822 before tax).
+     Used ones are listed (LO-LENS-01, -09), and the f = 330 and f = 420 LINOS lenses are in stock, also in Last
+     Time Buy. The fused-silica LINOS f = 255 is current but costs ≈ $5,000.
 
 **For the optimizer:** the cheapest route that meets the time goal is a used laser on the used head, lens and card
 (≈ $2,500): the 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks, if the listing is live) or the 200 W (LO-LAS-03, ≈ $3,000,
@@ -183,15 +202,78 @@ rate. The 200 W laser loses a third of its rate at 0.8 × A.
 
 ## Scan heads, lenses and cards
 
-*(The market survey's rows are being added; this section is updated when it lands.)*
+Every row is in [`options.csv`](options.csv) with its source, read time, field, spot and back-reflection numbers.
+The spot and the 1 µW back-reflection line come from `lens_metrics()` in [`options_data.py`](options_data.py): a 5 mm
+beam at 300 W, with k = 1 − d/f at the LINOS's mirror distance (an estimate for lenses other than the LINOS).
+Prices here are expected costs rounded to $500; the exact figures, shipping and Utah tax are in the CSV.
+"Snippet" means the price came from a search result because the site refuses this runner (eBay, Edmund, AliExpress
+item pages, two Shopify stores); those rows are estimates until someone opens the listing. Reads are from
+2026-12-11 (LO-*-01) and 2026-12-12, 06:52–07:21 UTC.
 
-| Row | Part | Field | Spot (5 mm beam) | 1 µW back-reflection radius | Cost, expected | Lead days |
-|---|---|---|---:|---:|---:|---|
-| [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 157 × 157 with LINOS | 76 µm | 9.5 mm | ≈ $1,500 | 4–14 |
-| [LO-LENS-01](options.csv) | LINOS F-Theta-Ronar 4401-288-000-20, f = 254.4, used | 157 × 157 | 76 µm | 9.5 mm (k 0.58) | ≈ $500 | 4–14 |
-| [LO-CARD-01](options.csv) | SCANLAB RTC4 PCIe, used (Sacramento) | — | — | — | ≈ $500 | 4–14 |
-| [LO-CARD-02](options.csv) | SCANLAB RTC4, used (Shenzhen) | — | — | — | ≈ $1,000 | 11–28 |
-| [LO-CARD-03](options.csv) | SCANLAB RTC5 PCIe, used, needs an XY2-100 converter for the 2003 head | — | — | — | ≈ $1,500 | 4–14 |
+**Heads.** The hurrySCAN 25 stays first: it is the only 25 mm head seen near $1,500, and its rating, XY2-100 and
+±15 V supply match the fast track. The intelliSCAN 20 is the one to buy if the head's water has to go.
+
+| Row | Head | Rating at 1064 nm | Interface, supply | Cost | Lead days | Safety | Source |
+|---|---|---|---|---:|---|---|---|
+| [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 1,500 W; water and air standard | XY2-100; ±15 V | ≈ $1,500 | 4–14 | yes | listing, 12-11 |
+| [LO-HEAD-02](options.csv) | SCANLAB hurrySCAN 25, used (Next Day Automation, US) | as above | as above | ≈ $1,500 | 4–14 | yes | snippet (page returned 429) |
+| [LO-HEAD-03](options.csv) | SCANLAB intelliSCAN 14, used, "tested OK" (eBay.de) | 440 W | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $1,000 | 9–28 | yes | snippet |
+| [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (IndustryMall, eBay) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet; maker page read live |
+| [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |
+| [LO-HEAD-06](options.csv) | 10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray) | 100 W or unstated | XY2-100; ±15 V | ≈ $500 | 11–37 | **no** | AliExpress search page |
+
+Also seen and left out: an intelliSCAN III 20 on eBay.de (≈ $1,500, snippet), SCANcube 10 and basiCube 10 (150–200 W),
+an intelliSCAN SE 20 (SL2-100 only, ≈ $6,000), a Ray-Motion Quantum-20 (≈ $500, rating unknown), Cambridge
+Technology ProSeries II 10 mm (EUR 1,999) and unlabeled Cambridge and RAYLASE surplus heads.
+
+**Lenses.** The LINOS lenses (Excelitas gives M85 × 1 for the family except the 4401-261), Eksma's, OptoSigma's
+fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes (`lens_ring` in
+[`cad/lpbf_low.py`](../../cad/lpbf_low.py)). The JENar's thread was not read.
+
+| Row | Lens | f, field | Spot / 1 µW line | Cost | Lead days | Status | Source |
+|---|---|---|---|---:|---|---|---|
+| [LO-LENS-01](options.csv) | LINOS 4401-288-000-20, used (eBay) | 254.4, 157 × 157 | 76 µm / 9.5 mm | ≈ $500 | 4–14 | listing, 12-11 | eBay 298724791756 |
+| [LO-LENS-02](options.csv) | LINOS 4401-288-000-20, new, **Last Time Buy** | 254.4, 157 × 157 | 76 µm / 9.5 mm | ≈ $2,000 | 36–49 | live | [DigiKey](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-288-000-20/11698282) |
+| [LO-LENS-03](options.csv) | LINOS 4401-360-000-21, new, Last Time Buy, 4 in stock | 330 | 99 µm / 8.1 mm | ≈ $1,500 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041) |
+| [LO-LENS-04](options.csv) | LINOS 4401-350-000-21, new, Last Time Buy, 11 in stock | 420 | 126 µm / 7.4 mm | ≈ $1,500 | 2–11 | live | DigiKey, as above |
+| [LO-LENS-05](options.csv) | Eksma 151-2541, new, 1 in stock | 254 | 76 µm / 9.5 mm | ≈ $500 | 9–28 | live | [Eksma](https://eksmaoptics.com/optical-systems/f-theta-lenses/f-theta-lens-for-1064-nm/) |
+| [LO-LENS-06](options.csv) | OptoSigma fθ-270-1064, new, 6–12 weeks | 273, Ø230 | 82 µm / 9.0 mm | ≈ $1,000 | 43–91 | live | [OptoSigma](https://www.optosigma.com/us_en/fi-lenses-f-theta) |
+| [LO-LENS-07](options.csv) | LINOS 4401-499-000-26 fused silica, new, current, 10 in stock | 255, 1030–1080 nm | 76 µm / 9.5 mm | ≈ $5,000 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-499-000-26/11698280) |
+| [LO-LENS-08](options.csv) | Unbranded fused silica F254, "300W" (AliExpress) | 254 | 76 µm / 9.5 mm | ≈ $500 | 11–37 | search page | AliExpress |
+| [LO-LENS-09](options.csv) | LINOS f = 254, used, "tested" (eBay.de, US seller) | 254 | 76 µm / 9.5 mm | ≈ $1,000 | 4–14 | snippet | eBay.de 127300510405 |
+| [LO-LENS-10](options.csv) | Jenoptik JENar 255, new (Edmund) | 255, 169 × 169, 1030–1080 nm | 76 µm / 9.5 mm | ≈ $1,500 | 4–14 | snippet | Edmund (403) |
+
+- **Back reflection** passes on every plate with every lens listed (each line is inside the plates' nearest
+  points: Ø40 10 mm, bars 16 mm, Ø25 17.5 mm). The Ø40 is the tight one at f ≈ 254: 0.5 mm to spare.
+- **Longer lenses** buy rate, not safety margin lost: f = 330 gives 15.7 cm³/h AlSi10Mg (R300f330 rows) and
+  f = 420 gives 17.1, because the head's speed limit grows with f. Both move the focus down by 75–166 mm,
+  which the box and the beam tube would have to follow; their fields were not read.
+- **Power ratings:** none of the optical-glass lenses states a CW rating. The fused-silica LINOS and JENar state
+  1030–1080 nm; the unbranded AliExpress lens is the only one that claims 300 W.
+- Seen and left out: Cloudray and DMK K9 lenses (BK7 glass, marking class), Rodenstock and EO Technics f = 254 used
+  (snippets, unknown coatings), Edmund's TECHSPEC 254 mm, Silverline 255 (≈ $6,000) and a Coherent 120 × 120 mm
+  lens with no price.
+
+**Cards and controllers.** The 300 W laser needs a gate (TTL) and a 0–10 V power setpoint. RTC4/5/6, JCZ's DLC-3DP
+and the Mesa card have both; BJJCZ's marking boards and OPAL do not.
+
+| Row | Card or controller | Laser outputs | Cost | Lead days | Safety | Source |
+|---|---|---|---:|---|---|---|
+| [LO-CARD-01](options.csv) | SCANLAB RTC4 PCIe, used (Sacramento) | gate + 0–10 V (solder bridges X6 2-3 and X3; check them) | ≈ $500 | 4–14 | yes | listing, 12-11 |
+| [LO-CARD-02](options.csv) | SCANLAB RTC4, used (Shenzhen) | as above | ≈ $1,000 | 11–28 | yes | listing, 12-11 |
+| [LO-CARD-03](options.csv) | SCANLAB RTC5 PCIe, used, + SCANLAB's XY2-100 converter | gate + 2 × 0–10 V | ≈ $1,500 | 4–14 | yes | listing, 12-11 |
+| [LO-CARD-04](options.csv) | SCANLAB RTC5 PCI, used, "tested" | as above; pairs with an intelliSCAN in SL2-100 | ≈ $500 | 4–14 | yes | snippet |
+| [LO-CARD-05](options.csv) | JCZ DLC-3DP, the one card built for powder-bed printing | XY2-100 and SL2-100, 4 analog out, 4 axes | ≈ $1,500 (estimate) | 21–56 | yes | [maker page](https://www.lasercontrolcard.com/3d-laser-printing-controller-product/), price on request |
+| [LO-CARD-06](options.csv) | BJJCZ LMCV4-FIBER-M (EZCAD2 board) | TTL only, no analog | under $500 | 11–37 | n/a | AliExpress search page |
+| [LO-CTRL-01](options.csv) | Mesa 7I96S + LinuxCNC xy2mod firmware (open) | XY2-100, isolated 0–10 V; ≈ 40 h of software work (estimate) | under $500 | 4–14 | yes | [Mesa](https://store.mesanet.com/index.php?route=product/product&product_id=374), 12 in stock |
+| [LO-CTRL-02](options.csv) | galvoplotter / balor / MeerK40t on the LMCV4 (open) | inherits the LMCV4's TTL-only port | free | — | n/a | [GitHub](https://github.com/meerk40t/galvoplotter) |
+| [LO-CTRL-03](options.csv) | OPAL (opengalvo), Teensy to XY2-100 (open) | PWM or SSR; "pre alpha", "laser pointers" only | under $500 | 3–14 | **no** | [GitHub](https://github.com/opengalvo/OPAL) |
+
+- **RTC4 solder bridges:** the RTC4 manual puts LASERON and ANALOG OUT1 (0–10 V) behind solder bridges X6 2-3
+  and X3 ([manual](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html), the PCI version; the PCIe pinout
+  may differ). Check them on the used card before wiring the laser. Used RTC4 PCIe cards sold for $499 on eBay.de
+  in July; one at EUR 1,000 and a few unclear "RTC4" listings at $250–800 may be clones.
+- **LightBurn** ($199, galvo key $150) drives only BJJCZ-class boards, so it inherits the TTL-only port.
 
 ## Edison's review
 
@@ -285,6 +367,14 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 3. Whether the fiber and collimator are undamaged, with a photo of the collimator window.
 4. The label (model, voltage).
 5. Shipping to Provo, and returns.
+
+**SCANLAB (hurrySCAN 25, a used 2003 unit):**
+1. Can it run at 300 W CW without its cooling water, and with or without the mirror air?
+2. Whether a used head needs re-tuning for an RTC4 PCIe, and which XY2-100 build it is.
+
+**Head and lens sellers:** the head's build (XY2-100 or SL2-100) and supply voltage; whether both axes were seen
+moving; the lens's part number and coating (1064 nm, which also passes 1070–1080); scratches or burn marks on the
+lens and mirrors, with photos.
 
 **Facilities (R4939):**
 1. Is the MX120 coming, and if not, can 1PA-12 serve the laser?

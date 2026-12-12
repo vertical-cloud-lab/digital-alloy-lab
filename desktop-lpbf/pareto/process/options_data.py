@@ -333,7 +333,8 @@ HEADS = [
          status="quote", source_url="https://www.ebay.com/itm/358291508540", read_utc="2026-12-11T15:36Z",
          notes="Listing as read on 2026-12-11 (US $1,286.29 or Best Offer + $53.73 UPS Ground, 30-day returns): not "
                "re-read on 2026-12-12 because eBay refuses this runner and the lab Pi's exit (one screenshot kept). "
-               "High cost adds $300 for a return or repair risk. The design head (FT-1)."),
+               "A Google search for the item number through the rig (2026-12-12T07:32:45Z) found no match, so whether "
+               "it is still listed is unknown. High cost adds $300 for a return or repair risk. The design head (FT-1)."),
 ]
 
 LENSES = [
@@ -347,8 +348,9 @@ LENSES = [
          metrics=lens_metrics(254.4, "157 x 157", T=0.96),
          status="quote", source_url="https://www.ebay.com/itm/298724791756", read_utc="2026-12-11T15:41Z",
          notes="Listing as read on 2026-12-11 ($539.99 or Best Offer, free delivery, 30-day returns): not re-read "
-               "2026-12-12 (eBay blocked). Data sheet: Excelitas O-LM_DS-4401-288-000-20. Only needed if the head's own "
-               "objective is the wrong focal length."),
+               "2026-12-12 (eBay blocked); Google still indexes it under its item number (through the rig, "
+               "2026-12-12T07:32:50Z, no price shown). Data sheet: Excelitas O-LM_DS-4401-288-000-20. Only needed if "
+               "the head's own objective is the wrong focal length."),
 ]
 
 CARDS = [
@@ -363,7 +365,8 @@ CARDS = [
                       software="SCANLAB RTC4 DLL x64 (2023 package); ftctl rtc4 backend"),
          status="quote", source_url="https://www.ebay.com/itm/366737163447", read_utc="2026-12-11T15:41Z",
          notes="Listing as read on 2026-12-11 ($400 + $8.80, 30-day returns, buyer pays return): not re-read "
-               "2026-12-12 (eBay blocked). The design card."),
+               "2026-12-12 (eBay blocked); a Google search for the item number through the rig (07:32:54Z) found no "
+               "match, so whether it is still listed is unknown. The design card."),
     dict(option_id="LO-CARD-02", part="card",
          description="SCANLAB RTC4, used, from Shenzhen (title doesn't say PCIe: ask for a label photo)",
          vendor="eBay (Shenzhen, China)", part_numbers="SCANLAB RTC4 (eBay 262895422259); parts.csv L5c", qty=1,
@@ -457,4 +460,220 @@ WINDOWS = [
                "the optimizer sees why no isolator is in the bill: ask IPG for a collimator-mounted isolator rated "
                "for the YLR-300-AC (Edison's precedent, Tu and Paleocrassas 2010, fitted one to a 300 W single-mode "
                "laser's collimator)."),
+]
+
+
+# --------------------------------------------------------------------------------------------------------------
+# Market survey of heads, lenses, cards, kits and open controllers (2026-12-12, 06:52-07:21Z; a subagent of this run
+# read maker pages, DigiKey, Eksma, OptoSigma, Mesa, GitHub and search results; eBay, Edmund, AliExpress item pages
+# and several Shopify stores refused reads, so those rows are from search-result snippets and say so).
+# Field, spot and back reflection: lens_metrics() (5 mm beam, 300 W, k scaled from the LINOS's mirror distance).
+# --------------------------------------------------------------------------------------------------------------
+EUR = 1.165                      # USD per EUR, as the survey converted (EUR 2,999 = US $3,493)
+GBP = 1.27                       # USD per GBP (estimate)
+LEAD_US = (3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2])
+LEAD_EU = (8 + PCARD_DAYS[0], 14 + PCARD_DAYS[1], 21 + PCARD_DAYS[2])
+LEAD_CN = (10 + PCARD_DAYS[0], 17 + PCARD_DAYS[1], 30 + PCARD_DAYS[2])
+LEAD_DK = (1 + PCARD_DAYS[0], 2 + PCARD_DAYS[1], 4 + PCARD_DAYS[2])
+SEARCH_NOTE = ("seen only in a search-result snippet between 06:52 and 07:21Z on 2026-12-12; the listing itself was not "
+               "opened (the site refuses this runner), so price and availability are unverified")
+
+
+def row(oid, part, desc, vendor, pn, cost, lead, hours, safety, snotes, metrics, status, url, read, notes, qty=1):
+    return dict(option_id=oid, part=part, description=desc, vendor=vendor, part_numbers=pn, qty=qty, cost=cost,
+                lead=lead, byu_hours=hours, safety_pass=safety, safety_notes=snotes, metrics=metrics, status=status,
+                src=None, source_url=url, read_utc=read, notes=notes)
+
+
+HURRY25 = dict(aperture_mm=25, protocol="XY2-100 (or SL2-100 / analog by build)", supply="+-(15+1.5) V, 6 A",
+               scan_angle_rad="+-0.26 (galvo 1), +-0.40 (galvo 2) optical",
+               field_mm_f254="about 132 x 157 (galvo 1 +-66 mm; the LINOS cuts galvo 2 to +-78.5)",
+               mark_speed_m_s_f160=0.8, position_speed_m_s_f160=5.0, tracking_error_ms=0.50, rated_W_1064=1500,
+               cooling="water 5 L/min (aperture, electronics, galvos) and mirror air 20 L/min, standard",
+               spot_um_f254=spot_um(5.0), br_r_1uW_mm_f254=round(br_r_limit(300, 5.0), 1))
+
+HEADS += [
+    row("LO-HEAD-02", "head", "SCANLAB hurrySCAN 25, used (Next Day Automation, US): 25 mm, 1064 nm, 1,500 W",
+        "Next Day Automation (US)", "SCANLAB hurrySCAN 25", listing(1200.0, 60.0, 300.0), LEAD_US, 6.0, "yes",
+        "As LO-HEAD-01.", HURRY25, "estimate",
+        "https://www.nextdayautomation.com/products/used-scanlab-hurryscan-25-yag-laser-scan-write-head-1500w-1064nm-25mm-aperture",
+        "2026-12-12T07:11Z",
+        "Page returned HTTP 429 after its title loaded ('Scanlab hurryScan 25 YAG LASER Scan/Write Head, 1500W @ 1064nm, "
+        "25mm A'); US $1,200 and '1 in stock' are from a search snippet. Shipping $60 is an ESTIMATE. The backup to "
+        "LO-HEAD-01. Data sheet: scanlab.de print-product 609 and the 12/2014 hurrySCAN sheet."),
+    row("LO-HEAD-03", "head", "SCANLAB intelliSCAN 14, used, 'tested OK' (eBay.de): 14 mm, 1064 nm, 440 W",
+        "eBay.de seller (Germany)", "SCANLAB intelliSCAN 14 (eBay.de 405140000667) + a 30/48 V DC supply",
+        listing(699.0 + 150.0, 60.0, 400.0), LEAD_EU, 8.0, "yes",
+        "Rated 440 W at 1064 nm (SCANLAB): above 300 W. Only the 'XY2-100 Enhanced' build works with an RTC4.",
+        dict(aperture_mm=14, rated_W_1064=440, tracking_error_ms=0.15, protocol="SL2-100 or XY2-100 Enhanced (check)",
+             supply="30 or 48 V DC (not +-15 V)", field_mm_f254="157 x 157 with the LINOS if its angles allow (unverified)",
+             spot_um_f254=spot_um(5.0), br_r_1uW_mm_f254=round(br_r_limit(300, 5.0), 1)),
+        "estimate", "https://www.ebay.de/itm/405140000667", "2026-12-12T07:21Z",
+        "US $699 from a search snippet; " + SEARCH_NOTE + ". Cost adds a 48 V supply ($150, ESTIMATE) and $60 shipping "
+        "(ESTIMATE); high adds $400 for an interface surprise. Cheapest head seen with a known rating over 300 W."),
+    row("LO-HEAD-04", "head", "SCANLAB intelliSCAN 20, used (eBay, IndustryMall GmbH): 20 mm, 1064 nm, 2,000 W air-cooled",
+        "IndustryMall GmbH (Germany), eBay", "SCANLAB intelliSCAN 20 (eBay 235914895415) + a 30/48 V DC supply",
+        listing(2145.17 + 150.0, 80.0, 400.0), LEAD_EU, 8.0, "yes",
+        "Rated 2,000 W air-cooled (SCANLAB): no water needed at 300 W. XY2-100 Enhanced build needed for an RTC4.",
+        dict(aperture_mm=20, rated_W_1064=2000, tracking_error_ms=0.32, mark_speed_m_s=1.0, position_speed_m_s=11.0,
+             protocol="SL2-100 or XY2-100 Enhanced (check)", supply="30 or 48 V DC, 6 A",
+             spot_um_f254=spot_um(5.0), br_r_1uW_mm_f254=round(br_r_limit(300, 5.0), 1)),
+        "estimate", "https://www.ebay.com/itm/235914895415", "2026-12-12T07:09Z",
+        "US $2,145.17 or Best Offer, 'more than 10 available' from a search snippet; " + SEARCH_NOTE + ". Maker data "
+        "read live (scanlab.de print-product 618, 07:09Z). Air-cooled at 2 kW, so it avoids the hurrySCAN 25's water."),
+    row("LO-HEAD-05", "head", "Greenstone LC2830-GST, new: 30 mm, water-cooled, 1064-1080 nm, for 3,000 W fiber lasers",
+        "Greenstone (China)", "LC2830-GST + a +-24 V DC 4 A supply", (1500.0, 2500.0, 4500.0), (21, 35, 56), 8.0, "yes",
+        "Rated for 3 kW at 1064-1080 nm: the only new head seen with an explicit high-power, 1080 nm rating.",
+        dict(aperture_mm=30, rated_W=3000, wavelength_nm="1064-1080", tracking_error_us=514, mark_speed_m_s=0.8,
+             protocol="XY2-100", supply="+-24 V DC 4 A", mass_kg=8.9, spot_um_f254=spot_um(5.0),
+             br_r_1uW_mm_f254=round(br_r_limit(300, 5.0), 1)),
+        "estimate", "https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/",
+        "2026-12-12T06:58Z",
+        "Maker page read live: specs only, price by inquiry, so cost and lead are ESTIMATES. Its 0.8 m/s marking speed "
+        "(lens not stated) may cap the scan speed below the hurrySCAN's; not modeled."),
+    row("LO-HEAD-06", "head", "10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray): rated 100 W or unrated",
+        "AliExpress sellers (China); Cloudray; OMTech", "e.g. Sino-Galvo SG7110 10 mm 1064 set",
+        listing(416.50, 0.0, 100.0), LEAD_CN, 4.0, "no",
+        "Ruled out: no rating, or 100 W at most (OMTech 'for 80/100 W'; SG7210 '0-100W'); mirror coatings for 300 W CW "
+        "unknown. A 10 mm aperture is not the problem (a 5 mm beam loses about 0.03 %).",
+        dict(aperture_mm=10, rated_W="<= 100 or unstated", protocol="XY2-100", supply="+-15 V, 3 A"),
+        "estimate", "https://www.aliexpress.com/item/3256812763332560.html", "2026-12-12T07:08Z",
+        "Price from AliExpress's search-results page (item page redirects to login). Listed so the optimizer sees why "
+        "cheap marking heads are out."),
+]
+
+LENSES += [
+    row("LO-LENS-02", "lens", "LINOS F-Theta-Ronar 4401-288-000-20, new (DigiKey): f = 254.4, 157 x 157 mm, Last Time Buy",
+        "DigiKey (US)", "Excelitas 4401-288-000-20", listing(1821.92, 0.0, 0.0), (36, 40, 49), 1.0, "yes", "As LO-LENS-01.",
+        lens_metrics(254.4, "157 x 157", T=0.96), "quote",
+        "https://www.digikey.com/en/products/detail/excelitas-technologies/4401-288-000-20/11698282", "2026-12-12T06:59Z",
+        "Read live: $1,821.92, '1 expected in stock on 13-Jan-2027', Last Time Buy with an LTB date of 12/23/2026 (the "
+        "optical-glass version is ending). Lead counts to that date. Order by 23 Dec or buy used (LO-LENS-01, -09)."),
+    row("LO-LENS-03", "lens", "LINOS F-Theta-Ronar 4401-360-000-21, new (DigiKey): f = 330, max beam 16 mm, Last Time Buy",
+        "DigiKey (US)", "Excelitas 4401-360-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
+        "Longer lens: back-reflection line at 8.1 mm (k about 0.68, ESTIMATE).", lens_metrics(330.0, "about 220 x 220 (not read)"),
+        "quote", "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
+        "Read live on DigiKey's category page: $1,378.95, 4 in stock, Last Time Buy. The f = 330 route (process rows "
+        "R300f330): 99 um spot, the head 1.3 x faster at the plate. Field not read (ESTIMATE); check the head's angles "
+        "and the box height (the focus moves 75 mm)."),
+    row("LO-LENS-04", "lens", "LINOS F-Theta-Ronar 4401-350-000-21, new (DigiKey): f = 420, Last Time Buy",
+        "DigiKey (US)", "Excelitas 4401-350-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
+        "Back-reflection line at 7.4 mm (ESTIMATE).", lens_metrics(420.0, "about 300 x 300 (not read)"), "quote",
+        "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
+        "Read live: $1,378.95, 11 in stock, Last Time Buy. 126 um spot: 17.1 cm3/h AlSi10Mg at 300 W, but the focus "
+        "moves 166 mm down, so the box and the beam tube change."),
+    row("LO-LENS-05", "lens", "Eksma Optics 151-2541 f-theta, new: f = 254, 1064 nm, M85 x 1", "Eksma Optics (Lithuania)",
+        "Eksma 151-2541", listing(624.0, 60.0, 150.0), LEAD_EU, 1.0, "yes",
+        "Power rating and LIDT not stated: confirm for 300 W CW before use.", lens_metrics(254.0, "not stated"), "quote",
+        "https://eksmaoptics.com/optical-systems/f-theta-lenses/f-theta-lens-for-1064-nm/", "2026-12-12T06:56Z",
+        "Read live: $624, '1 in stock' (150-2541 $504 out of stock). The cheapest new name-brand 254 mm lens. Field and "
+        "telecentricity not on the page (k is an ESTIMATE). Shipping $60 ESTIMATE."),
+    row("LO-LENS-06", "lens", "OptoSigma f-theta-270-1064, new: f = 273, field Ø230 mm, entrance Ø15 mm, M85P1",
+        "OptoSigma (US)", "fθ-270-1064", listing(955.0, 30.0, 100.0), (42 + PCARD_DAYS[0], 63 + PCARD_DAYS[1], 84 + PCARD_DAYS[2]),
+        1.0, "yes", "Power rating not stated.", lens_metrics(273.0, "Ø230"), "quote",
+        "https://www.optosigma.com/us_en/fi-lenses-f-theta", "2026-12-12T07:06Z",
+        "Read live: $955, '6-12 weeks', which may run past the 6-week threshold."),
+    row("LO-LENS-07", "lens", "LINOS fused-silica F-Theta-Ronar 4401-499-000-26, new (DigiKey): f = 255, 1030-1080 nm, Active",
+        "DigiKey (US)", "Excelitas 4401-499-000-26", listing(4472.88, 0.0, 0.0), LEAD_DK, 1.0, "yes",
+        "Fused silica, rated for 1030-1080 nm (CW rating not read).", lens_metrics(255.0, "not read", T=None), "quote",
+        "https://www.digikey.com/en/products/detail/excelitas-technologies/4401-499-000-26/11698280", "2026-12-12T07:00Z",
+        "Read live: $4,472.88, 'In-Stock: 10' (12 weeks for more), Active (not Last Time Buy). The 10 mm max beam suits "
+        "a 5 mm collimator. 2.5 times the optical-glass lens; the one to buy if the 1080 nm lasers or a long life matter."),
+    row("LO-LENS-08", "lens", "Unbranded fused-silica f-theta F254, 1030-1090 nm, 10 mm beam, '300W', M85 x 1 (AliExpress)",
+        "AliExpress seller (China)", "F160/F210/F254 fused silica, 300 W", listing(663.59, 0.0, 150.0), LEAD_CN, 1.0, "yes",
+        "The only lens seen that claims 300 W; maker unknown.", lens_metrics(254.0, "about 175 x 175 (typical; not read)"),
+        "estimate", "https://www.aliexpress.com/item/3256812505765924.html", "2026-12-12T07:09Z",
+        "Price from AliExpress's search-results page ('Free shipping'); the item page redirects to login. Field, "
+        "telecentricity and the rating's basis unknown."),
+    row("LO-LENS-09", "lens", "LINOS F-Theta-Ronar f = 254, used, 'tested' (eBay.de, ECM Equipment Sales)",
+        "ECM Equipment Sales Inc (eBay.de)", "LINOS f = 254 1064 nm (part number not in snippet)",
+        listing(899.0, 40.0, 150.0), LEAD_US, 1.0, "yes", "As LO-LENS-01 if it is the 4401-288.",
+        lens_metrics(254.4, "157 x 157 if 4401-288"), "estimate", "https://www.ebay.de/itm/127300510405", "2026-12-12T07:21Z",
+        "US $899 from a search snippet; " + SEARCH_NOTE + ". The seller is US-based (ECM). Confirm the part number."),
+    row("LO-LENS-10", "lens", "Jenoptik JENar f-theta 255 mm (non-Silverline), new (Edmund): 169 x 169 mm, 1030-1080 nm",
+        "Edmund Optics (US)", "JENar 255 mm 1030-1080 nm", listing(1585.0, 30.0, 100.0), LEAD_US, 1.0, "yes",
+        "Rated for 1030-1080 nm (CW power not in the snippet).", lens_metrics(255.0, "169 x 169"), "estimate",
+        "https://www.edmundoptics.com/", "2026-12-12T07:21Z",
+        "US $1,585 from a search snippet; Edmund's product page returned 403 to the survey (not opened). Working distance "
+        "291 mm. A current alternative to the LINOS that covers 1080 nm."),
+]
+
+CARDS += [
+    row("LO-CARD-04", "card", "SCANLAB RTC5 PCI, used, 'tested' (eBay store labstdbasic): needs SCANLAB's XY2-100 converter "
+        "for the 2003 hurrySCAN 25", "eBay store labstdbasic (US)", "SCANLAB RTC5 PCI", listing(599.0, 20.0, 500.0), LEAD_US,
+        6.0, "yes", "As LO-CARD-01.", dict(protocol="SL2-100 (XY2-100 via converter)", analog_out="2 x 12-bit 0-10 V",
+                                            os="Windows 10/8/7"), "estimate", "https://www.ebay.com/", "2026-12-12T07:21Z",
+        "$599 (sale $479.20) from a search snippet; " + SEARCH_NOTE + ". High adds the converter ($500, ESTIMATE). Pairs "
+        "directly with an intelliSCAN (LO-HEAD-03/04) in SL2-100."),
+    row("LO-CARD-05", "card", "Beijing JCZ DLC-3DP controller for SLM/SLS: XY2-100 16/18-bit and SL2-100 20-bit, 4 analog "
+        "out, 4 pulse/direction axes", "Beijing JCZ (China)", "DLC-3DP", (800.0, 1500.0, 3000.0), (21, 35, 56), 16.0, "yes",
+        "Analog outputs for the laser's 0-10 V power; interlocks stay in hardware.",
+        dict(protocol="XY2-100 16/18-bit, SL2-100 20-bit", analog_out=4, axes=4, io="10 in, 8 out", bus="USB 2.0",
+             os="64-bit"), "estimate", "https://www.lasercontrolcard.com/3d-laser-printing-controller-product/",
+        "2026-12-12T07:04Z",
+        "Maker page read live: price 'Negotiable', so cost and lead are ESTIMATES (quote needed; not requested). The "
+        "only card seen built for powder-bed printing; its 4 axes could run the recoater and platform."),
+    row("LO-CARD-06", "card", "Beijing JCZ LMCV4-FIBER-M (EZCAD2 board), new: XY2-100, TTL laser port only",
+        "AliExpress seller (China)", "LMCV4-FIBER-M (FBLI-B-LV4)", listing(181.30, 0.0, 120.0), LEAD_CN, 10.0, "na",
+        "No analog output: a CW laser's 0-10 V power would need a DAC or a fixed setpoint at the laser; MO or AP could "
+        "gate it.", dict(protocol="XY2-100 (DB15)", laser_port="P0-P7 TTL, PLATCH, MO, AP, PRR", bus="USB 2.0",
+                         software="EZCAD2 (Windows); galvoplotter / balor / MeerK40t (open)"), "estimate",
+        "https://www.aliexpress.com/item/3256804515696679.html", "2026-12-12T07:07Z",
+        "Price from AliExpress's search-results page. Built for pulsed marking lasers. Open Python drivers exist "
+        "(meerk40t/galvoplotter, MIT), which LO-CTRL-02 covers."),
+]
+
+KITS = [
+    row("LO-KIT-01", "kit", "Rofin scan head with LINOS F-Theta-Ronar f = 352, 1064 nm, new-open box (eBay)",
+        "eBay seller", "Rofin head + LINOS f = 352", listing(2999.0 * EUR, 80.0, 400.0), LEAD_EU, 8.0, "no",
+        "Not shown safe at 300 W: the head's power rating, interface and supply are not in the listing. Passes if "
+        "the seller confirms a rating of 300 W CW or more near 1070 nm; the lens's back reflection passes (7.9 mm line).", lens_metrics(352.0, "not stated"), "estimate",
+        "https://www.ebay.com/itm/255881872912", "2026-12-12T07:21Z",
+        "EUR 2,999 (about US $3,493) from a search snippet, 'last updated Sep 21, 2023': probably stale. " + SEARCH_NOTE
+        + ". Spot 105 um (calc.), the head's interface unknown."),
+    row("LO-KIT-02", "kit", "Raytools BG03S galvo welding head with a QBH collimator (100 mm) and a 254 mm field-lens "
+        "option: 1070 +- 10 nm, 3,000 W", "alleriastore.com", "Raytools BG03S", listing(4365.0, 100.0, 500.0), LEAD_CN, 8.0,
+        "no", "Rated 3 kW at 1070 nm, but its 100 mm collimator makes a 7.5-12 mm beam from the 11-20 um single-mode "
+        "fibers of the QBH lasers (LO-LAS-05, -08, -09), which moves the 1 uW back-reflection line out to 14-23.5 mm "
+        "(calc.): inside the Ø40's nearest point (10 mm) for all of them, and inside every plate for 11-14 um fibers. "
+        "Passes only with the plates moved off-axis, a tilted plate or an isolator.",
+        dict(input="QBH", collimation_mm=100, field_lens="254 mm option", rated_W=3000, protocol="XY2-100",
+             beam_mm_from_SM_fiber="7.5-12.4 (11-20 um mode field, calc.)", spot_um_f254="31-51 (calc.)",
+             br_r_1uW_mm="14.2-23.5 (calc.)"),
+        "estimate", "https://alleriastore.com/products/raytools-high-performance-laser-welding-head-bg03s-bg04k-bg06k",
+        "2026-12-12T07:21Z",
+        "US $4,365 from a search snippet; the store returned 429. Its spot at f = 254 would be 31-51 um, under the "
+        "76 um plan, so it would run defocused; the fiber's real mode field sets this (check). Still needs a card. "
+        "No complete head + lens + card kit rated 200-500 W was found."),
+    row("LO-KIT-03", "kit", "RAYLASE SUPERSCAN IV 10 mm 1064 nm bundle (head, control board set, SP-ICE-3 adapter, cable), "
+        "sold by Edmund Optics", "Edmund Optics (EU)", "#21-954, #21-962, #21-964, #21-965", listing(8675.0 * EUR, 0.0, 1000.0),
+        (21, 42, 70), 8.0, "no", "Not shown safe at 300 W: rating not in the snippet; the adapter set is for a TRUMPF "
+        "TruPulse nano, not an IPG.",
+        dict(aperture_mm=10, card="RAYLASE SP-ICE-3", protocol="XY2-100 / SL2-100"), "estimate", "https://www.edmundoptics.eu/",
+        "2026-12-12T07:21Z",
+        "EUR 8,675 from a search snippet; Edmund's pages returned 403. Lens ring, power supply and software are extra; "
+        "partly discontinued. Costly: listed for completeness."),
+]
+
+CONTROLLERS = [
+    row("LO-CTRL-01", "controller", "Mesa 7I96S Ethernet card + LinuxCNC with the hostmot2 xy2mod firmware: an open "
+        "XY2-100 controller with an isolated 0-10 V output", "Mesa Electronics (US)", "7I96S + xy2mod bitfile (LinuxCNC forum)",
+        listing(149.0, 15.0, 300.0), LEAD_US, 40.0, "yes",
+        "Laser on/off timed at the servo thread (an inference, unconfirmed); interlocks stay in hardware. Unproven for "
+        "LPBF.", dict(protocol="XY2-100 via custom xy2mod bitfile", analog_out="isolated 0-10 V (10-12 V supply)",
+                      bus="Ethernet", software="LinuxCNC 2.8.4+"), "quote",
+        "https://store.mesanet.com/index.php?route=product/product&product_id=374", "2026-12-12T06:57Z",
+        "Read live: US $149.00 ($119 at 10+), 'Availability: 12'. Bitfiles on the LinuxCNC forum (7I96S package 27 May 2024; "
+        "7I95T config 28 Jan 2026). byu_hours is an ESTIMATE of the software work to get a scan list running."),
+    row("LO-CTRL-02", "controller", "Open software for a BJJCZ LMCV4 board: meerk40t galvoplotter (MIT) / balor / MeerK40t",
+        "GitHub / GitLab (open source)", "galvoplotter, balor, MeerK40t 0.9.9000 + LO-CARD-06", listing(0.0, 0.0, 0.0),
+        (0, 0, 0), 24.0, "na", "Inherits the LMCV4's TTL-only laser port (no analog power).",
+        dict(runs_on="Windows, macOS, Linux, Raspberry Pi", api="set(power, frequency)"), "datasheet",
+        "https://github.com/meerk40t/galvoplotter", "2026-12-12T07:05Z",
+        "Read live. Experimental; drives the board over USB from Python instead of EZCAD2."),
+    row("LO-CTRL-03", "controller", "OPAL (opengalvo): Teensy 4.0 + SN75174N, G-code to XY2-100, open source",
+        "GitHub (open source, GPL-2.0)", "opengalvo/OPAL", listing(60.0, 0.0, 40.0), (3, 7, 14), 30.0, "no",
+        "Its README: 'PRE ALPHA' and 'DO NOT USE THIS WITH OTHER LASERS THAN LASERPOINTERS'. Laser output PWM or SSR, "
+        "no analog.", dict(protocol="XY2-100", laser_out="PWM / SSR"), "datasheet", "https://github.com/opengalvo/OPAL",
+        "2026-12-12T06:57Z", "Read live: 57 commits, no releases. Not usable at 300 W as it stands; parts cost ESTIMATE."),
 ]
