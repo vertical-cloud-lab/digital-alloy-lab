@@ -91,7 +91,7 @@ def layer_mass_g(plate_d_mm: float = 39.8, layer_mm: float = 0.030, rho_kg_m3: f
 
 
 def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
-                     pulses: Iterable[float] = (0.0, 0.06, 0.11, 0.16, 0.25), repeats: int = 3,
+                     pulses: Iterable[float] = (0.0, 0.03, 0.06, 0.11, 0.16, 0.25), repeats: int = 3,
                      target_layers: float = 2.0, free_flow_layers: float = 0.5) -> dict:
     """#413's bench calibration of the dose against the pulse length, with the lot to be used (README, commissioning).
 
@@ -101,9 +101,11 @@ def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
     the left park, the brake, choke_s, then the stroke with the vibrator off), at each pulse length in turn, repeats
     times. A pulse of 0 is the stroke alone: what comes out then is the lot running free through the slit.
 
-    Returns the doses, a least-squares line dose = a + b * pulse over the pulses > 0, the pulse that gives
-    target_layers x layer_g by it (None if the line doesn't reach it inside the pulses tried), and runs_free: the
-    strokes with no pulse let out more than free_flow_layers x layer_g on average. A lot that runs free can't be dosed
+    Returns the doses, a least-squares line dose = a + b * pulse over the pulses > 0 (a summary: the DEM's doses
+    flatten as the pulse grows), the pulse that gives target_layers x layer_g, interpolated between the two pulses
+    tried whose mean doses bracket it (None if none do), and runs_free: the strokes with no pulse let out more than
+    free_flow_layers x layer_g on average. The pulses start at 0.03 s for a lot like 316L, which by #413's DEM lets
+    out 2 layers' worth in ~0.045 s (AlSi10Mg: ~0.11 s). A lot that runs free can't be dosed
     by the pulse: fit the shutter (parts.csv M3s), which closes the slit when the vibrator stops. Sets nothing: put the
     pulse in DOSE_S (config.py) for the bed and the lot, then run dose_spread_test with it."""
     m, mo0 = sup.m, sup.cfg.motion
@@ -132,10 +134,11 @@ def dose_calibration(sup, weigh: Callable[[float, int], float], layer_g: float,
         ss_tot = sum((y - statistics.mean(ys)) ** 2 for y in ys)
         fit = dict(a_g=round(float(a), 4), b_g_per_s=round(float(b), 4),
                    r2=round(1 - ss_res / ss_tot, 3) if ss_tot > 0 else None)
-        if b > 0:
-            pt = (target_g - a) / b
-            if min(xs) <= pt <= max(xs):
-                pulse_for_target = round(float(pt), 3)
+    means = sorted((p, statistics.mean(v)) for p, v in by.items() if p > 0)
+    for (p0, m0), (p1, m1) in zip(means, means[1:]):
+        if m0 <= target_g <= m1 and m1 > m0:
+            pulse_for_target = round(p0 + (target_g - m0) * (p1 - p0) / (m1 - m0), 3)
+            break
     free = by.get(0.0)
     free_g = statistics.mean(free) if free else None
     res = dict(layer_g=round(layer_g, 4), target_g=round(target_g, 4), table=table, fit=fit,

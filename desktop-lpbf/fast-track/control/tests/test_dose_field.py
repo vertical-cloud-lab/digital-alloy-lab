@@ -158,6 +158,19 @@ def test_dose_calibration_finds_the_pulse(rig):
     assert r.sup.cfg.motion.dose_s == DOSE_S["d40"]            # put back
 
 
+def test_dose_calibration_finds_a_short_pulse_on_a_curve_that_flattens(rig):
+    """a 316L-like lot (#413's DEM): most of the dose in the first few hundredths of a second, then it flattens"""
+    from ftctl import commission
+    r = rig(Config().for_bed("d40"))
+    r.sup.connect()
+    r.sup.startup()
+    layer = commission.layer_mass_g(rho_kg_m3=7900)
+    res = commission.dose_calibration(r.sup, lambda p, k: 0.43 * (1 - math.exp(-p / 0.04)), layer, repeats=1)
+    true = -0.04 * math.log(1 - 2 * layer / 0.43)
+    assert 0.03 < res["pulse_for_target_s"] < 0.06 and abs(res["pulse_for_target_s"] - true) < 0.005
+    assert res["runs_free"] is False
+
+
 def test_dose_calibration_flags_a_lot_that_runs_free(rig):
     from ftctl import commission
     r = rig(Config().for_bed("d40"))

@@ -239,10 +239,11 @@ keeps the moving pulse (`choke_s` None). The DEM of the whole parked sequence, f
 [`../analysis/out/configurations/README.md`](../analysis/out/configurations/README.md) (§5, powder).
 
 **Set the pulse per lot on the bench** (§8): `commission.dose_calibration` weighs the dose at several pulse lengths
-(0, 0.06, 0.11, 0.16 and 0.25 s, three strokes each) with the plate level with the well top, so the whole dose
-reaches the overflow cup. A line through the weighed doses gives the pulse for the target, 2 layers' worth by
-default (`commission.layer_mass_g`: 0.050 g a 30 µm layer on the Ø40 in AlSi10Mg, 0.147 g in 316L). The strokes
-with no pulse measure what the lot lets out on its own: more than half a layer's worth means the lot runs free
+(0, 0.03, 0.06, 0.11, 0.16 and 0.25 s, three strokes each) with the plate level with the well top, so the whole dose
+reaches the overflow cup. The pulse for the target, 2 layers' worth by default (`commission.layer_mass_g`: 0.050 g a
+30 µm layer on the Ø40 in AlSi10Mg, 0.147 g in 316L), is interpolated between the two pulses whose doses bracket it,
+because the dose flattens as the pulse grows. By the DEM, 316L needs about 0.045 s where AlSi10Mg needs 0.11. The
+strokes with no pulse measure what the lot lets out on its own: more than half a layer's worth means the lot runs free
 through the slit, and the pulse can't set its dose. Then fit the shutter (`parts.csv` M3s). Put the pulse in
 `DOSE_S`, then confirm it with bench check 3 (`commission.dose_spread_test`, 20 strokes, CV < 15 %).
 
@@ -460,7 +461,7 @@ run simulates 67 layers and takes the second half as steady.
 |---|---|---|
 | First light | focus ladder: 50 W, 500 mm/s, 5 mm lines at x = 8 mm, plate at -1 … +1 mm | lines on anodised Al; no back-reflection bit; the narrowest line gives the focus |
 | Hot piston | 10 full strokes at 200 °C, then the stroke repeated at falling motor current until it stalls (Zaber FS); both directions, because the stage must pull the rod down against the O-rings each layer | in simulation, a 23 N drag (estimate) moves at 25 % current: a 4× margin on the X-VSR20A's 100 N. The FEA worker estimates 8-25 N running and up to 42 N at breakout for the two greased O-rings |
-| Dose calibration (#413) | `dose_calibration`: with the lot to be used, 3 parked doses at each of 0, 0.06, 0.11, 0.16 and 0.25 s of pulse, the plate level with the well top, each dose weighed in the overflow cup; repeat for each lot and each bed | the line's pulse for 2 layers' worth goes in `config.DOSE_S`; the strokes with no pulse let out under half a layer's worth (else fit the shutter, `parts.csv` M3s) |
+| Dose calibration (#413) | `dose_calibration`: with the lot to be used, 3 parked doses at each of 0, 0.03, 0.06, 0.11, 0.16 and 0.25 s of pulse, the plate level with the well top, each dose weighed in the overflow cup; repeat for each lot and each bed | the pulse for 2 layers' worth goes in `config.DOSE_S`; the strokes with no pulse let out under half a layer's worth (else fit the shutter, `parts.csv` M3s) |
 | Dose and spread | 20 cycles with the real powder, each dose weighed, at the calibrated pulse | coefficient of variation < 15 % (Edison) |
 | Window ring | thermocouple on the ring, logged with every build | warning 55 °C, stop 65 °C |
 | Trace O₂ | sample from the exhaust, isolation valve, percent sensor beside it | the purge reaches < 1000 ppm; the cell never sees air (the simulated build logs 0 s in air) |
