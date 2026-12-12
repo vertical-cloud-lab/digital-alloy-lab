@@ -1,6 +1,6 @@
 # L1-box-d40-thor-slit15-welded-byu_shop-eksma-d508-circC-fepre-c1
 
-- Function score 0.789; weeks 4.3 / 6.9 / 15.1 (first print 2027-01-20 / 2027-02-08 / 2027-04-06, FT-1 FIRST COUPONS); all-in $45,249 / $60,881 / $91,064
+- Function score 0.789; weeks 4.3 / 6.9 / 15.1 (first print 2027-01-20 / 2027-02-08 / 2027-04-06, FT-1 FIRST COUPONS); all-in $45,257 / $60,860 / $90,990
 - Safety: pass
 
 ## The levels
@@ -40,11 +40,11 @@
 | Shipping not in the listings (allowance) | $361 | $696 | $1,031 | lean_cost.SHIP_EST a vendor order |
 | Sales tax, 7.45 % (Provo) | $1,930 | $2,322 | $2,715 | on goods |
 | BYU shop time at $65/h | $1,867 | $2,738 | $4,648 | 28.7 / 42.1 / 71.5 h |
-| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at 5cefb415: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
-| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $532 | $574 | $655 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at 820e36a4: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
+| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $539 | $555 | $588 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR, SAF-EXHAUST-RUN), with tax and shipping | $1,429 | $2,093 | $3,526 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $3,559 | $4,744 | $7,226 | not on labor |
+| Contingency, 10 % | $3,560 | $4,742 | $7,220 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $6,097 | $8,636 | $11,174 | 18.0-35.0 days x 8 h x 1, 10 h hand work, 18-44 h changes, 29 orders, 24 h for the safety and circuit rows |
 

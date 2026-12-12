@@ -249,8 +249,9 @@ def argon_powder(d, sched, lines):
     kg = [max(1, math.ceil(x / 1000)) for x in g]
     pkg = LC.price("powder_kg")
     return dict(argon=tri(*argon), powder=tri(kg[0] * pkg[0], kg[1] * pkg[1]), m3=tot, g=g,
-                note=f"T3 at {lpm:g} L/min: {BUILDS} builds at {bed['argon_m3_build'][0]}-{bed['argon_m3_build'][1]} m3 "
-                     f"(configurations.csv argon_per_build_m3) + commissioning; {tot[0]:.0f}-{tot[1]:.0f} std m3 (estimate)")
+                note=f"T3 at {lpm:g} L/min: {BUILDS} builds at {bed['argon_m3_build'][0] * lpm / 86:.1f}-"
+                     f"{bed['argon_m3_build'][1] * lpm / 86:.1f} m3 (configurations.csv argon_per_build_m3 at 86 L/min, "
+                     f"scaled by the flow) + commissioning; {tot[0]:.0f}-{tot[1]:.0f} std m3 (estimate)")
 
 
 # ---- function score ---------------------------------------------------------------------------------------------

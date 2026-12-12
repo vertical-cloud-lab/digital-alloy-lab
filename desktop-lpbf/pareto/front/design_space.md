@@ -203,3 +203,25 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
   - The T3 gas BO dropped `gap` (the nozzle's distance to the plate). Moving the nozzle's face loses the inlet,
     because the feed socket stays put in `gas_cases.build_t3`. Its two Sobol picks failed at the geometry step,
     after about 2 minutes each and before any mesh or solve.
+- **08:45-08:55 UTC: the T3 gas setting becomes a variable (`t3_gas`).**
+  - Levels:
+    - `drawn`: the MK-27 nozzle at 86 L/min, scored as before, with peak shear 0.106-0.142 Pa by mesh.
+    - `bo`: the best case so far of this run's SAASBO + qNEHVI (`bo_t3gas.py`), picked by the function score's own gas
+      terms (shear 0.15, sheet 0.05, fume 0.05) among the cases whose peak shear, scaled to the fine mesh, stays under
+      0.118 Pa with at least 80 % of the fume caught. Its peak shear is the coarse value times the drawn case's
+      medium/coarse ratio (0.89) and fine/coarse ratio (1.16).
+    - `na`: the Ø40 and Ø25 beds.
+  - Argon (refills and commissioning) scales with the setting's flow. A setting that changes the slot, the collector
+    opening or the screen count adds 1-3 h to update the MK-27 drawings before they are ordered.
+  - Why: the BO's first four cases showed that the drawn nozzle at 70 L/min keeps the shear under the lift range's
+    top (0.097 Pa scaled), where 86 L/min does not (0.143 Pa). It covers only 33 % of the bars at 2.5 m/s, against
+    90 % at 86 L/min. On the function score's weights that trade wins, and it moved the T3 designs onto the front's
+    high-function end.
+- **09:03-09:10 UTC: sibling check 4 (gate 1.8).**
+  - Gate 1.8 merged (safety `fc69da62`, its 16 tests pass). The safety run re-ran this branch's 132 distinct gate
+    cases under 1.8 and got the same results as under 1.7. Its README asks that the cube be encoded as the chamber
+    run's CH-07, because carrying FT-1's lid switch over to a front door would be a false pass. `gatelink.gate_design`
+    now takes CH-07's enclosure and interlocks from `safety/out/sibling-chamber-gate.json`: the front door on knobs
+    with the safety switch, the head on a bolted closed riser, 12.7 mm aluminium. This replaces the 08:30 restatement.
+  - Not folded: the chamber run's CH-16 (a stock Wiegmann box with a bolted plate portal, 74 Hz, $5,641-9,405,
+    4-21 days). It replaces box and frame together, and the chamber is not on the knee's critical path.

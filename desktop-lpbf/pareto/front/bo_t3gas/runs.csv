@@ -3,3 +3,7 @@ t3-coarse-q70,seed,70.0,4.0,6.0,3.0,32.8,2.395,0.0831,0.0967,0.0778,0.0,85.7,146
 t3-coarse-q86,seed,86.0,4.0,6.0,3.0,90.5,2.907,0.1233,0.1435,0.111,0.52,86.2,2181,True,227542,"simulation (OpenFOAM, coarse)",False,False
 bo02-0,sobol,90.9,3.02,7.99,3.0,100.0,3.248,0.2087,0.2429,0.1989,47.8,96.2,2496,True,223151,"simulation (OpenFOAM, coarse)",False,False
 bo02-1,sobol,69.0,3.78,5.37,2.0,29.9,2.371,0.0886,0.1031,0.0828,0.0,83.1,1399,True,225646,"simulation (OpenFOAM, coarse)",True,False
+bo03-0,qNEHVI,82.2,5.0,4.11,4.0,58.5,2.545,0.0712,0.0829,0.069,0.0,63.2,1938,True,228772,"simulation (OpenFOAM, coarse)",False,False
+bo03-1,qNEHVI,60.0,5.0,8.0,4.0,0.0,1.871,0.0442,0.0515,0.0399,0.0,84.8,1073,True,231520,"simulation (OpenFOAM, coarse)",True,False
+bo04-0,qNEHVI,80.6,5.0,8.0,2.0,42.0,2.453,0.0686,0.0798,0.0656,0.0,85.6,1842,True,231520,"simulation (OpenFOAM, coarse)",True,False
+bo04-1,qNEHVI,60.0,2.5,4.0,4.0,7.0,2.216,0.1604,0.1867,0.1524,19.48,86.0,1142,True,218442,"simulation (OpenFOAM, coarse)",False,False

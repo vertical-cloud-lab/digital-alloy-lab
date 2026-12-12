@@ -1,6 +1,6 @@
 # L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2
 
-- Function score 0.822; weeks 4.5 / 6.7 / 14.5 (first print 2027-01-21 / 2027-02-05 / 2027-04-01, FT-1 FIRST BARS); all-in $53,136 / $69,212 / $98,696
+- Function score 0.835; weeks 4.5 / 6.7 / 14.5 (first print 2027-01-21 / 2027-02-05 / 2027-04-01, FT-1 FIRST BARS); all-in $53,274 / $69,345 / $98,799
 - Safety: pass
 
 ## The levels
@@ -10,7 +10,7 @@
 - **chamber**: stock 304 NEMA 4X box, argon flow purge (FT-1) (simulation; desktop-lpbf/fast-track/README.md; analysis/out/cfd (purge CFD: 1000 ppm in ~3.1 min, 100 ppm in ~5 min))
 - **bed**: Ø40 coupons, then the T3 bed (FT-1T3 as planned) (simulation; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv row FT-1T3)
 - **t3_route**: T3 pieces, cheapest mix of vendors (outsourced-parts run) (quote; desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, 24 days (17 wd))
-- **t3_gas**: best of the T3 gas BO's cases (t3-coarse-q70): 70 L/min, slot 4 mm, collector opening 6 mm, 3 screens (simulation; desktop-lpbf/pareto/front/bo_t3gas/runs.csv case t3-coarse-q70 (OpenFOAM, coarse mesh; shear scaled by the drawn case's medium and fine ratios))
+- **t3_gas**: best of the T3 gas BO's cases (bo04-0): 80.6 L/min, slot 5 mm, collector opening 8 mm, 2 screens (simulation; desktop-lpbf/pareto/front/bo_t3gas/runs.csv case bo04-0 (OpenFOAM, coarse mesh; shear scaled by the drawn case's medium and fine ratios))
 - **piston**: Thorlabs KMTS50E/M bundle, one O-ring (quote; desktop-lpbf/fast-track/lean/README.md 'Piston stage: Thorlabs'; desktop-lpbf/fast-track/analysis/out/fea/struct.md)
 - **powder**: Ø40 hopper redrawn with the T3 hopper's 1.5 mm slit, pulsed (estimate; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv FT-1T3 dose_factor_pulsed 1.96 (DEM of the T3 hopper's slit))
 - **frame**: gantry as drawn (g3) (simulation; desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv struct_f1_full_head_Hz (CalculiX, bolted joints))
@@ -35,18 +35,18 @@
 | Freight inside listing prices (not taxed) | $354 | $504 | $654 | lasers' and scan head's freight |
 | Made parts (outside vendors) | $5,327 | $5,398 | $5,469 | lean/out/made-parts.csv; T3, Ø25 and cube pieces: fab/out/xometry-quotes.csv lowest tier |
 | Filament: 1 kg PC, 1 kg PETG | $41 | $49 | $57 | lean/prices.csv |
-| Argon refills and cylinder rental | $896 | $1,745 | $2,594 | T3 at 70 L/min: 5 builds at 14.9-15.3 m3 (configurations.csv argon_per_build_m3) + commissioning; 87-175 std m3 (estimate) |
+| Argon refills and cylinder rental | $1,006 | $1,875 | $2,744 | T3 at 80.6 L/min: 5 builds at 14.0-14.3 m3 (configurations.csv argon_per_build_m3 at 86 L/min, scaled by the flow) + commissioning; 97-188 std m3 (estimate) |
 | AlSi10Mg powder | $140 | $264 | $388 | 1055-1681 g for commissioning and 5 builds |
 | Powder's hazmat freight (not taxed) | $50 | $100 | $150 | estimate |
 | Consumables | $100 | $200 | $300 | estimate |
 | Shipping not in the listings (allowance) | $401 | $786 | $1,171 | lean_cost.SHIP_EST a vendor order |
-| Sales tax, 7.45 % (Provo) | $2,425 | $2,839 | $3,253 | on goods |
+| Sales tax, 7.45 % (Provo) | $2,434 | $2,849 | $3,264 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
-| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at 5cefb415: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
-| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $532 | $574 | $655 | desktop-lpbf/pareto/safety/options.csv (merged) |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at 820e36a4: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
+| Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $539 | $555 | $588 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR, SAF-EXHAUST-RUN), with tax and shipping | $1,429 | $2,093 | $3,526 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $4,092 | $5,225 | $7,551 | not on labor |
+| Contingency, 10 % | $4,104 | $5,237 | $7,561 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $8,129 | $11,680 | $15,231 | 13.0-26.0 days x 8 h x 2, 20 h hand work, 11-31 h changes, 35 orders, 24 h for the safety and circuit rows |
 
@@ -99,9 +99,9 @@
 
 - coupon: 1.00 (three sub-size ASTM E8 flat bars a build (11 mm tall blanks))
 - process: 1.00 (400 W: 13.65 cm3/h AlSi10Mg at the 76 um spot against the 13.65 cm3/h the head's speed allows (configurations.csv, simulated process window))
-- shear: 0.98 (peak bed shear 0.074-0.097 Pa against 0.118 Pa (OpenFOAM, configurations.csv); 1 at <= 80 %, 0 at >= 120 %)
-- sheet: 0.41 (32.8 % of the bed at >= 2.5 m/s (OpenFOAM); 1 at >= 80 %)
-- fume: 0.29 (86 % of the fume caught at the outlet (OpenFOAM); 0 at 80 %, 1 at 100 %)
+- shear: 1.00 (peak bed shear 0.061-0.080 Pa against 0.118 Pa (OpenFOAM, configurations.csv); 1 at <= 80 %, 0 at >= 120 %)
+- sheet: 0.53 (42.0 % of the bed at >= 2.5 m/s (OpenFOAM); 1 at >= 80 %)
+- fume: 0.28 (86 % of the fume caught at the outlet (OpenFOAM); 0 at 80 %, 1 at 100 %)
 - layer: 0.85 (Ø40 hopper redrawn with the T3 hopper's 1.5 mm slit, pulsed: 2.0 layers a stroke (PR 355 DEM where simulated))
 - frame: 0.58 (first mode 43.1 Hz with the full head, bolted (CalculiX); 0.5 at 40 Hz, 1 at 60 Hz)
 - o2: 0.90 (O2 100-1000 ppm (purge CFD / pump-purge))

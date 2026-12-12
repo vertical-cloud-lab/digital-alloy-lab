@@ -13,9 +13,11 @@ Sibling CSVs are read from the checkout when the branch is merged in, else from 
 """
 from __future__ import annotations
 
+import copy
 import csv
 import functools
 import io
+import json
 import pathlib
 import subprocess
 import sys
@@ -158,6 +160,10 @@ def circuits_for(laser: str, las_circuit: str, cooling: str, plan: str, optimist
     return c
 
 
+_CH07 = next(r for r in json.loads((SAFETY_DIR / "out" / "sibling-chamber-gate.json").read_text())["results"]
+             if r["option_id"] == "CH-07")["changes"]
+
+
 def gate_design(d: dict, las_meta: dict, optimistic: bool = False) -> dict:
     """A front design in the gate's schema (merged onto gate.baseline())."""
     g = LASER_GATE[d["laser"]]
@@ -170,24 +176,11 @@ def gate_design(d: dict, las_meta: dict, optimistic: bool = False) -> dict:
           "electrical": {"circuits": circuits_for(d["laser"], las_meta["circuit"], las_meta["cooling"],
                                                   d.get("circuits", "A"), optimistic)}}
     if d.get("chamber") == "cube":
-        # Gate 1.6+ makes a change of enclosure type restate every type-dependent field (gate.TYPE_DEPENDENT). The
-        # cube (parts.csv E2: Ideal Vacuum's 12 in. aluminium cube, its plates about 21 mm thicker than the box's
-        # 1.9 mm sheet, per the chamber notes) keeps the box's head, scan cone, beam tube and camera port; its door
-        # (two hinges, four quick knobs: tool-free) takes the lid's interlock switch. Design assumptions, as the box's.
-        base = G.baseline()["enclosure"]
-        ch["enclosure"] = {"type": "vacuum_chamber", "wall_material": "aluminum", "wall_thickness_mm": 22.0,
-                           "beam_path_enclosed": True, "scan_cone_surfaces": base["scan_cone_surfaces"],
-                           "scan_cone_material": base["scan_cone_material"],
-                           "scan_cone_thickness_mm": base["scan_cone_thickness_mm"],
-                           "access_panels": [{"name": "cube door", "tool_free": True, "interlocked": True},
-                                             {"name": "beam tube", "tool_free": True, "interlocked": True},
-                                             {"name": "cube plates", "tool_free": False, "interlocked": False}],
-                           "windows": [dict(w) for w in base["windows"]]}
-        devs = [dict(x) for x in G.baseline()["interlocks"]["devices"]]     # the lid's switch goes on the door
-        for x in devs:
-            if x.get("on") == "lid":
-                x["on"] = "cube door"
-        ch["interlocks"] = {"devices": devs}
+        # Gate 1.6+ makes a change of enclosure type restate every type-dependent field (gate.TYPE_DEPENDENT). The cube
+        # is the chamber run's CH-07 as the safety run encodes it (safety/out/sibling-chamber-gate.json; safety README,
+        # "What this does to the optimizer's front"): Ideal Vacuum's 12 in. aluminium cube, the head on a bolted closed
+        # riser, the safety switch on the front door. Its own assumptions are listed in that file.
+        ch["enclosure"], ch["interlocks"] = (copy.deepcopy(_CH07["enclosure"]), copy.deepcopy(_CH07["interlocks"]))
     if d.get("site") == "cb154" and not known:       # the room's own extinguisher and O2 monitor, not yet confirmed
         ch["room"] = {"o2_monitor": None}
         ch["powder"]["class_d"] = None
