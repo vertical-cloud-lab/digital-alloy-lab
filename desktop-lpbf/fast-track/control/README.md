@@ -118,7 +118,9 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
   - preflight: O₂ < 1000 ppm and box air < 45 °C, else HOLD;
   - return the hopper-blade over the scanned layer (vibrator off), step the plate down 30 µm, spread forward with the
     vibrator pulsed: on at the left park, braked `dose_s` later (0.15 s on the T3), so the cord crosses the plate
-    with the hopper quiet (§1.5);
+    with the hopper quiet (§1.5). On the Ø40 and Ø25 beds the hopper doses parked (#413): the pulse (0.11 s on the
+    Ø40) with the stage at the left park, the brake, `choke_s` (0.24 s) more while the heap under the slit chokes
+    it, then the stroke with the vibrator off;
   - camera ('powder');
   - dwell if the plate is above 205 °C;
   - the list as released, checked against the scan field again just before it is loaded;
@@ -221,10 +223,33 @@ there is meant to be marked. `python -m ftctl simulate --state FT-1 --bed t3` ru
 starts the stage `dose_lead_s` (0.05 s) later, and switches it off `dose_s` after it went on, as a one-shot inside the
 move's wait (`Supervisor.spread`, `after`); the wait wakes for it, so the brake isn't rounded up to the 50 ms poll.
 `dose_s` is per bed (`config.DOSE_S`): 0.15 s on the T3 (0.60 g a stroke, 2.0× a layer; ~0.25 s for a plate well
-filled with parts). The Ø40's and the Ø25's 0.15 s are placeholders: braked at 0.15 s, the Ø40's 3.0 mm slot keeps
-leaking at 78 mg/mm/s, so its dose waits on the shutter (§11). Set all three per lot from bench check 3
-(`commission.dose_spread_test`, which now strokes with the same pulse). `dose_s = None` keeps the vibrator on for
-the stroke (bench check 2). Each layer's on-time is logged (`vibrator_s`).
+filled with parts). `dose_s = None` keeps the vibrator on for the stroke (bench check 2). Each layer's on-time is
+logged (`vibrator_s`).
+
+**Parked dosing on the Ø40 and Ø25 (#413).** Until #413 the Ø40's hopper (MK-08) had a 3.0 mm slot, which kept
+leaking at 78 mg/mm/s after the brake: ~6 g a stroke, ~120 layers' worth at 30 µm. MK-08 is now re-cut to the T3's
+outlet, a 1.5 mm slit with its lips 1.0 mm up. With the hopper parked, the slit lets out 1.4 mg per mm of slit in a
+0.06 s pulse, 2.0 in 0.11 s and 3.0 in 0.3 s, and then the heap under it chokes it (issue 388's DEM). Moving off with
+the vibrator on would drag a sheet out of the slit instead. So `config.CHOKE_S` sets, per bed, how long the stage waits
+at the park after the brake: with it set, `Supervisor.spread` switches the vibrator on at the left park, brakes it
+`dose_s` later, waits `choke_s` more, and only then starts the stroke, with the vibrator off. The supervisor checks the
+vibrator is off before the hopper leaves the park and faults if it isn't. In the DEM of the whole parked sequence
+(#413), the Ø40's 0.11 s gives the base AlSi10Mg lot «AL_BASE_G» g a stroke, «AL_BASE_LAYERS» layers' worth at 30 µm,
+and three AlSi10Mg lots «AL_LAYERS» between them; the Ø25's outlet is 30 mm behind its inserts, so 0.06 s gives it
+«AL_D25_LAYERS» layers' worth (an estimate from the same run). 316L runs free through the slit (below). The T3 keeps
+the moving pulse (`choke_s` None). The runs are in
+[`../analysis/out/configurations/README.md`](../analysis/out/configurations/README.md) (§5, powder).
+
+**Set the pulse per lot on the bench** (§8): `commission.dose_calibration` weighs the dose at several pulse lengths
+(0, 0.03, 0.06, 0.11, 0.16 and 0.25 s, three strokes each) with the plate level with the well top, so the whole dose
+reaches the overflow cup. The pulse for the target, 2 layers' worth by default (`commission.layer_mass_g`: 0.050 g a
+30 µm layer on the Ø40 in AlSi10Mg, 0.147 g in 316L), is interpolated between the two pulses whose doses bracket it,
+because the dose flattens as the pulse grows. By the DEM, the base AlSi10Mg lot needs about 0.11 s. The strokes
+with no pulse measure what the lot lets out on its own: more than half a layer's worth means the lot runs free through
+the slit, and the pulse can't set its dose. By the DEM 316L does: with the vibrator off it pours through the 1.5 mm
+slit until its own heap chokes it, and the stroke drags out more, about 4.5 layers' worth a stroke whatever the pulse.
+Then fit the shutter (`parts.csv` M3s). Put the pulse in `DOSE_S`, then confirm it with bench check 3
+(`commission.dose_spread_test`, 20 strokes, CV < 15 %).
 
 **The brake is wiring.** Put the motor between the VIBRATOR relay's common contact and 0 V, with +12 V on the
 normally-open contact and 0 V on the normally-closed one. Energized, the motor runs; released, the NC contact shorts it,
@@ -440,7 +465,8 @@ run simulates 67 layers and takes the second half as steady.
 |---|---|---|
 | First light | focus ladder: 50 W, 500 mm/s, 5 mm lines at x = 8 mm, plate at -1 … +1 mm | lines on anodised Al; no back-reflection bit; the narrowest line gives the focus |
 | Hot piston | 10 full strokes at 200 °C, then the stroke repeated at falling motor current until it stalls (Zaber FS); both directions, because the stage must pull the rod down against the O-rings each layer | in simulation, a 23 N drag (estimate) moves at 25 % current: a 4× margin on the X-VSR20A's 100 N. The FEA worker estimates 8-25 N running and up to 42 N at breakout for the two greased O-rings |
-| Dose and spread | 20 cycles with the real powder, each dose weighed | coefficient of variation < 15 % (Edison) |
+| Dose calibration (#413) | `dose_calibration`: with the lot to be used, 3 parked doses at each of 0, 0.03, 0.06, 0.11, 0.16 and 0.25 s of pulse, the plate level with the well top, each dose weighed in the overflow cup; repeat for each lot and each bed | the pulse for 2 layers' worth goes in `config.DOSE_S`; the strokes with no pulse let out under half a layer's worth (else fit the shutter, `parts.csv` M3s) |
+| Dose and spread | 20 cycles with the real powder, each dose weighed, at the calibrated pulse | coefficient of variation < 15 % (Edison) |
 | Window ring | thermocouple on the ring, logged with every build | warning 55 °C, stop 65 °C |
 | Trace O₂ | sample from the exhaust, isolation valve, percent sensor beside it | the purge reaches < 1000 ppm; the cell never sees air (the simulated build logs 0 s in air) |
 | Interlock proof test | each device alone opens the chain | daily |
@@ -500,12 +526,12 @@ Prices as read on 2026-11-27 (by the lead or by the research for this folder); "
   dwell numbers scale with them.
 - Part numbers marked "part to choose" in `io-list.csv` (E-stop, key switch, temperature switches, relay and input
   boards) were not priced.
-- The hopper's pulse (§1.5): `dose_s` is the DEM's, not measured. Set it per bed and per lot from bench check 3
-  (`desktop-lpbf/powder-deposit.md` section 10). **The Ø40's shutter is open:** a spring-closed slide under the
-  hopper's slot, opened by a small solenoid (~$20-40, like PR 266's reservoir shutter), closed when the pulse ends;
-  without it, or a slot near the T3's 1.5 mm, the Ø40 lays ~90× a layer even pulsed. It would take a ninth Pi output
-  (none is free: the eight relays are used) or a second contact on the VIBRATOR relay. Neither is drawn or in
-  `parts.csv`.
+- The hopper's pulse (§1.5): `dose_s` and `choke_s` are the DEM's, not measured. Set the pulse per bed and per lot
+  with `dose_calibration` and confirm it with bench check 3 (`desktop-lpbf/powder-deposit.md` section 10). The
+  Ø40's hopper is re-cut to a 1.5 mm slit and doses parked (#413). The shutter (`parts.csv` M3s) is drawn as the
+  backup for a lot that runs free through the slit: spring-closed, opened by a 12 V pull solenoid wired across the
+  vibrator motor, so it opens and closes with the motor and needs no ninth Pi output (`cad/README.md`). It is not
+  in the first order; fit it if the calibration's strokes with no pulse let out more than half a layer's worth.
 - The scan fields (§1.5) are the CAD's. Recompute them with `cad/ft_checks.py` (`field_limits`) whenever an aperture,
   the lens or the pivot moves, and after the first burned grid sets the lens axis's real offset.
 - Closed loop (§12): the envelope check, the release gate and the `/control` record are written and tested in

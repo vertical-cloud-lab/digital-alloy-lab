@@ -32,6 +32,8 @@ It extends the study in [`../README.md`](../README.md).
 | [`vendor/enclosure-frame/`](vendor/enclosure-frame/README.md) → [`out/ef-checks.md`](out/ef-checks.md), [`out/ef-checks.json`](out/ef-checks.json) | #350: the box, the cube, the T-slot frame, the interlocks and the fan from their makers' STEP files and drawings ([`FIDELITY.md`](vendor/enclosure-frame/FIDELITY.md) grades each part); `ef_checks.py` checks the doors' swings and the tool access to the latches, plate screws and KF clamps |
 | [`ft_render.py`](ft_render.py) → [`../img/cad-*.png`](../img/), [`../img/cad-progression.gif`](../img/cad-progression.gif) | renders |
 | [`vendor/laser-optics/`](vendor/laser-optics/) | #348: the laser source and beam path redrawn from drawings, listing photos and, for the beam dump, its maker's CAD (`lo_parts.py`, used by `ft_model.py` in every state; `lo_parts.py step` → `out/lo-*.step`), each part's grade and source ([`FIDELITY.md`](vendor/laser-optics/FIDELITY.md)), `fetch_sources.py` (URL + sha256 of every drawing, datasheet and photo, fetched to `/tmp`), `lo_render.py` → [`../img/lo-*.png`](../img/) (each part before and after), `lo_mass.py` → [`vendor/laser-optics/out/mass.md`](vendor/laser-optics/out/mass.md) (what MK-09 carries: 9.67 kg, not the FEA's 7.14), and `lo_keepouts.py` → [`vendor/laser-optics/out/keepouts.md`](vendor/laser-optics/out/keepouts.md) (where the head's and the laser's plugs and hoses go, for #352, and the room the laser's back and the fiber take behind the bench: 179 mm), and `lo_vendor_cad.py` → [`vendor/laser-optics/out/vendor_cad.md`](vendor/laser-optics/out/vendor_cad.md) (the dump against Standa's STEP, fetched to `/tmp`: its M8 × 1.25 ports, IoU 0.995) |
+| [`ft_shutter.py`](ft_shutter.py) → [`out/shutter_check.json`](out/shutter_check.json) | #413: the Ø40 hopper's backup outlet shutter (parts.csv M3s), drawn with `build("FT-1", bed="d40", shutter=True)`; `check` runs it closed and lifted against the model ([above](#the-ø40-hoppers-slit-and-shutter-413-2026-12-12)) |
+| [`ft_hopper_render.py`](ft_hopper_render.py) → [`../img/hopper_413_*.png`](../img/) | #413: the hopper's outlet before and after the re-cut (sections and views) |
 | [`ft_doser.py`](ft_doser.py) | #363: FT-1's planned upgrade, #354's doser line on its fixed bridge, drawn with `build("FT-1", bed="t3", doser=True)` ([below](#the-merged-model-363-2026-12-10-the-doser-bridge-the-dumps-glands-and-what-is-still-open)) |
 | [`out/grades.md`](out/grades.md) | #363: every part the six reconstructions' `FIDELITY.md` files still grade C or D, with why and what would raise it |
 | `out/ft-0.step`, `out/ft-1.step`, `out/ft-1v.step`, `out/ft-1-thorlabs.step` | the machines as STEP assemblies |
@@ -40,6 +42,8 @@ It extends the study in [`../README.md`](../README.md).
 python desktop-lpbf/fast-track/cad/ft_model.py                      # STEP files
 python desktop-lpbf/fast-track/cad/ft_vendor.py verify              # needs the vendor files in /tmp/ft-vcad/
 python desktop-lpbf/fast-track/cad/ft_checks.py                     # out/checks.*  (about 90 min with #352's parts)
+python desktop-lpbf/fast-track/cad/ft_checks.py hopper              # #413: the hopper's dose alone (~1 min), into out/checks.*
+python desktop-lpbf/fast-track/cad/ft_shutter.py check              # #413: out/shutter_check.json (~20 min)
 python desktop-lpbf/fast-track/cad/vendor/laser-optics/fetch_sources.py --no-photos   # re-fetch #348's sources, check sha256
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py   # img/lo-*.png
 python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_keepouts.py   # out/keepouts.*: plugs, hoses, the room behind the bench
@@ -66,6 +70,72 @@ PyVista, python-fcl and trimesh.
 
 ![Each state built up from the one before](../img/cad-progression.gif)
 
+## The Ø40 hopper's slit and shutter (#413, 2026-12-12)
+
+PR 355's DEM found that MK-08's 3.0 mm slot kept flowing after the vibrator stopped: about 6 g a stroke, 90–120
+layers' worth, so a full hopper lasted 7 strokes. Issue 388's DEM found the fix: a 1.5 mm slit with its lips 1.0 mm
+above the powder plane, pulsed with the hopper parked. #413 puts it into the design.
+
+![The hopper's outlet before and after #413, and the backup shutter](../img/hopper_413_section.png)
+
+| Before | After | After, with the backup shutter |
+|---|---|---|
+| ![MK-08 before #413](../img/hopper_413_iso_before.png) | ![MK-08 re-cut](../img/hopper_413_iso_after.png) | ![MK-08 with the shutter](../img/hopper_413_iso_after_shutter.png) |
+
+- **MK-08a/b re-cut** (`fab/parts.py` `mk08_hopper()`; `P["hopper_slit"]`, `P["hopper_lip_z"]`): each lip bends
+  66.0° at z 6, so that the lips' tips are 1.5 mm apart and their lowest corners 1.0 mm above the powder plane, as on
+  the T3 hopper. The walls, holes, rivets, arm, clamp and cord are unchanged. Tolerance: slit 1.5 ± 0.2 after
+  riveting, set with a shim.
+- **The flat now folds to the drawing.** fab's new `lip_fold()` solves each lip's bend for the brake's inside radius
+  (r = t) and gives the lip's flat length with its bend allowance. Until #413 the lip's flat left out the arc, so the
+  drawn 3.0 mm slot at z 2 would have folded to 1.9 mm at z 0.9, and the T3's 1.5 mm slit to 0.4 mm. MK-28 is
+  otherwise unchanged; its lips now bend 25.3° (they were 26.2°). MK-08a's end walls now carry the V's trapezoids, as
+  MK-28a's do. Before, the flat left the V's ends open, though the model drew them closed.
+- **The bent STEPs** (`flat/flat_b.py`): `fold_wall()` folded every wall from its full width instead of #349's
+  shortened panels, so the STEPs of MK-08a/b and MK-28a/b didn't match their DXFs, and OSH Cut couldn't convert
+  MK-08a's. It now takes the panel's width from the outline. The four are re-made, and B's flanges nest inside A's end
+  walls. Folded, the flats give a 1.50 mm slit at z 1.00 (MK-08) and 1.49 at z 1.00 (MK-28).
+- **OSH Cut's design check** ([`../quotes/oshcut/hopper_413.md`](../quotes/oshcut/hopper_413.md), from
+  `../quotes/oshcut_hopper_413.py`): the same findings before and after. MK-08a and MK-28a pass with warnings, and
+  MK-08b and MK-28b flag "insufficient flange support" on their rivet flanges, as on 2026-12-11. The prices moved by
+  cents.
+- **Fit** (FT-1 on the Ø40, the hopper at both parks and over the plate): no clashes. The lips pass 1.0 mm over the
+  block and the plate, and 3.2 mm from the slot nozzle.
+- **The check** (`python ft_checks.py hopper`, section 10 of [`out/checks.md`](out/checks.md); part of the full run
+  too) fails if a hopper's slit leaves 1.5 ± 0.2 mm or its lips leave 1.0 ± 0.15 mm, in the design or in the flat as
+  folded. It also fails if the Ø40 or Ø25 bed stops dosing parked or pulses longer than the DEM ran, or if an AlSi10Mg
+  lot's DEM dose (the pulse, the choke and what the stroke drags out) goes over 3 layers' worth a stroke, or its slit
+  is still running at the end of the DEM's stroke.
+
+**Dosing parked** ([`../control/README.md`](../control/README.md) §1.5): the vibrator pulses with the hopper at the
+left park and is braked. The stage waits 0.24 s while the heap under the slit chokes it, then strokes with the vibrator
+off. The pulse is set per powder lot on the bench (`commission.dose_calibration`). In the DEM the three AlSi10Mg lots
+dose «AL_LAYERS» layers' worth a stroke at 30 µm and 316L runs free; the table is in
+[`../README.md`](../README.md#33-the-powder-bed) §3.3 and
+[`../analysis/out/configurations/README.md`](../analysis/out/configurations/README.md) (the powder section).
+
+**The shutter, drawn as a backup** ([`ft_shutter.py`](ft_shutter.py), `build("FT-1", bed="d40", shutter=True)`;
+parts.csv M3s, quantity 0) is for a powder lot that runs free through the 1.5 mm slit. It's a spring-closed gate in the
+V, not a slide under the slit: under the slit there is only 1.0 mm to the powder, and a slide there would push the
+parked dose's heap ahead of the cord.
+
+- The gate is a V-bent 0.030 in. 304 strip, faced with 1/32 in. silicone, that seats on the lips' inner faces.
+- A 1/16 in. wire frame hangs it from a 12 V pull solenoid (Adafruit 412). The solenoid sits on a strip bridge clipped
+  over the hopper's top, so MK-08a/b need no new holes, and lifts the gate 3 mm.
+- The solenoid's leads run to the vibration motor's terminals, in parallel with the motor. The VIBRATOR relay then
+  opens the gate with the pulse, and its brake contact drops it. That needs no ninth Pi output and no new cable.
+- Closing at the brake, while the hopper is still parked, the gate pushes powder out through the slit: at least the
+  slit's own 0.09 g, and up to the ~1 g under the lifted gate if little of it escapes past the wings (estimates). It
+  adds to the parked dose, about the same each stroke, so the bench calibration weighs it with the dose.
+- Checked closed and lifted in FT-1 and FT-1V on the Ø40, at both parks and over the plate: no clashes. The
+  tightest gap is 0.64 mm, from the lifted frame to the arm's screws.
+- The parts come to well under $500 (parts.csv M3s).
+- Fit it if the bench calibration's strokes with no pulse let out more than half a layer's worth. By the DEM, **316L
+  does**: with the vibrator off it pours until its own heap chokes the slit, and a stroke with no pulse lets out about
+  «NP_LAYERS» layers' worth. The three AlSi10Mg lots run don't. So fit it before a 316L build on the Ø40. How well it
+  doses 316L is not simulated: closed, the slit's throat below the gate still empties (~0.27 g of 316L, ~1.8 layers'
+  worth). It isn't drawn for the Ø25 bed, whose outlet inserts block the V's ends where the frame's legs run.
+
 ## The merged model (#363, 2026-12-10): the doser bridge, the dump's glands, and what is still open
 
 #363 merged the six subsystem reconstructions (#357, #359, #362, #361, #356, #360) and the two DEM studies (#355,
@@ -86,9 +156,9 @@ PyVista, python-fcl and trimesh.
   relays (Phoenix PLC-RSC-24DC/21, one changeover contact, C3; VIBRATOR on GPIO 24). Wired as a brake, the motor sits
   between the relay's COM and 0 V, with +12 V on NO and 0 V on NC. The released relay then shorts the motor, which
   stops in 0.09 s instead of coasting for 0.46 s. ftctl's side (the timed pulse, `dose_s` per bed) is in
-  [`../control/`](../control/README.md). **The Ø40's shutter is open** (parts.csv M3s, quantity 0). Braked at 0.15 s,
-  the Ø40's 3.0 mm slot keeps leaking at 78 mg/mm/s, so the Ø40 hopper needs a spring-closed slide under its slot,
-  opened by a small solenoid (~$20–40, not designed), or a narrower slot.
+  [`../control/`](../control/README.md). **The Ø40's slot is re-cut, and its shutter drawn as a backup**
+  ([#413, above](#the-ø40-hoppers-slit-and-shutter-413-2026-12-12)): braked at 0.15 s, the 3.0 mm slot kept leaking at
+  78 mg/mm/s. MK-08 now has the T3's 1.5 mm slit with its lips 1.0 mm up, and the Ø40 doses parked.
 - **The dump's water lines** (#357's note for the enclosure): two Ø25.5 holes in the box's right wall at y 0 and 115,
   19 mm above the deck, with M25 IP68 glands (13–18 mm clamping) for S2's 3/8 in. lines (Ø15.9). From FT-0 on, the
   dump is gone and blanking plugs close them (parts.csv E8). Exhaust bulkhead 1 (y 42–66) is 23 mm from the nearer

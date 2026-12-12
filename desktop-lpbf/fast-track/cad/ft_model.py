@@ -104,6 +104,11 @@ P = dict(
     # --- recoater: Zaber X-LSM100B-E03 (STEP of the X-LSM100A-E03: 239.2 x 45 x 21.0; 101.6 mm travel, datasheet) ---
     rc_stage="X-LSM100B-E03", rc_travel=101.6, rc_x0=5.0, rc_y=82.0, rc_w=45.0, rc_h=21.0,
     hopper=(20.0, 46.0, 35.0),   # 20 x 46 mm hopper, ~30 cm3 (this model; the study's was ~30 cm3 too)
+    hopper_v=6.0, hopper_slit=1.5, hopper_lip_z=1.0,   # #413: the Ø40's V re-cut to the T3's outlet: a 1.5 mm slit
+                                 # (between the lips' inner corners) with the lips' lowest corners 1.0 above the powder
+                                 # plane; the wall's flat still ends at the lip's bend, z 6 (fab/parts.py lip_fold()).
+                                 # As drawn until #413: a 3.0 mm slot at z 2, which kept flowing after the vibrator
+                                 # stopped (#355's DEM: ~6 g a stroke); issue 388's DEM re-cut it
     cord_d=3.0,                  # silicone cord blade (study, after Heriot-Watt)
     hx_default=37.5,             # hopper parked at the right while lasing (the right park is +35.5, ft_checks)
     # --- gas on the well block top (study: 45 x 4 mm slot at 2.5 m/s) ---
@@ -429,8 +434,8 @@ MADE = {
     "MK-05": "Ø40 substrate discs, Ø39.8 x 6 mm 6061, three M2 countersunk screws at r = 17.1 mm",
     "MK-06": "piston rods, 1/2 in. thin-wall 304 tube with a potted lead plug: one for the box, one 21 mm longer for the cube",
     "MK-07": "rod gland plate, two O-rings (rated for rough vacuum so it moves to the cube unchanged), 4 x M5",
-    "MK-08": "Ø40 hopper (bent 304, 46 mm blade), cord clamp, arm and carriage bracket (FT-1V; swapped in with MK-03 on "
-             "FT-1)",
+    "MK-08": "Ø40 hopper (bent 304, 46 mm blade, 1.5 mm outlet slit with its lips 1.0 mm up: #413), cord clamp, arm and "
+             "carriage bracket (FT-1V; swapped in with MK-03 on FT-1)",
     "MK-09": "scan-head flange plate, 12 mm 6061: bolts to the head's entrance face, hangs between both cross-beams on "
              "angle brackets, with a top flange on the beams and three gussets; on g3 (the default) also a 10 mm support "
              "plate on the head's far face between both cross-beams, with its own angle brackets",
@@ -897,12 +902,14 @@ def _cube_kf_x(xc):
     return xc + P["cube_frame"] / 2 + (P["cube_plate_t"] - P["cube_boss"]) + EFP.KF_STUB   # #363: on #350's port stubs
 
 
-def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None, doser=False):
+def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None, doser=False,
+          shutter=False):
     """Parts for a state. pz: substrate top (0 = start of a build); hx: hopper centre x (None = parked at the right:
     T3['park'][1] for the T3 plate, P['hx_default'] for the Ø40). piston: 'zaber' (X-VSR20A) or 'thorlabs' (MTS50/M-Z8
     on end). monitoring: draw the MON parts. bed (FT-1 only): 't3' (default), 'd40' or 'd25' (bed_of). doser (FT-1
     with the T3 plate only): FT-1's planned upgrade, #354's doser line on its bridge in place of MK-28's hopper
-    (ft_doser.py; #363)."""
+    (ft_doser.py; #363). shutter (the Ø40 hopper, FT-1 and FT-1V): its backup outlet shutter, parts.csv M3s, closed
+    (True) or lifted as while the vibrator runs ('open') (ft_shutter.py; #413)."""
     assert state in STATES, state
     assert piston in ("zaber", "thorlabs"), piston
     bed = bed_of(state, bed)
@@ -1674,7 +1681,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         if bed == "t3":                       # FT-1T3's hopper: 57 mm blade (the plate's 51 + 3 a side), ~120 cm3
             (hl, hw_, hh_), hy, vz, mk = T3["hopper"], T3["c"][1], T3["hopper_v"], "MK-28"
         else:                                 # the Ø40's hopper, swapped in with its block (46 mm blade)
-            (hl, hw_, hh_), hy, vz, mk = P["hopper"], 0.0, 6.0, "MK-08"
+            (hl, hw_, hh_), hy, vz, mk = P["hopper"], 0.0, P["hopper_v"], "MK-08"
         arm_z0 = zbed + hh_ - 8
         foot = box(hx - 20, hx + 20, yr - 22, yr + 18, car_top, car_top + 6)
         upr = box(hx - 20, hx + 20, yr - 22, yr - 14, car_top + 6, arm_z0 + 8)
@@ -1689,14 +1696,14 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Stage shield (MK-12)", sh, C["ss"], "MK-12", "recoater", opacity=0.55)
         hop = (cq.Workplane("XZ").polyline([(-hl / 2, vz), (hl / 2, vz), (hl / 2, hh_), (-hl / 2, hh_)]).close()
                .extrude(hw_).val())
-        hop = hop.fuse(cq.Workplane("XZ").polyline([(-hl / 2, vz), (hl / 2, vz), (1.5, 2.0), (-1.5, 2.0)]).close()
+        xl, zl = (1.5, 2.0) if bed == "t3" else (P["hopper_slit"] / 2 + 0.8, P["hopper_lip_z"])   # #413: the Ø40's
+        hop = hop.fuse(cq.Workplane("XZ").polyline([(-hl / 2, vz), (hl / 2, vz), (xl, zl), (-xl, zl)]).close()
                        .extrude(hw_).val())
-        if bed == "t3":                                                     # a hollow V; its outlet a 1.5 mm slit
-            vin = [(-hl / 2 + 0.9, vz - 0.5), (hl / 2 - 0.9, vz - 0.5), (0.75, 1.0), (-0.75, 1.0)]
-            hop = hop.cut(cq.Workplane("XZ").polyline(vin).close().extrude(hw_ - 1.6).val().translate(V(0, -0.8, 0)))
-            hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, vz - 1.0, hh_ + 1))
-        else:
-            hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, 7, hh_ + 1))
+        # a hollow V; its outlet a 1.5 mm slit (T3, and the Ø40's since #413: it was a 3.0 mm slot at z 2)
+        xs_, zs_ = (0.75, 1.0) if bed == "t3" else (P["hopper_slit"] / 2, P["hopper_lip_z"])
+        vin = [(-hl / 2 + 0.9, vz - 0.5), (hl / 2 - 0.9, vz - 0.5), (xs_, zs_), (-xs_, zs_)]
+        hop = hop.cut(cq.Workplane("XZ").polyline(vin).close().extrude(hw_ - 1.6).val().translate(V(0, -0.8, 0)))
+        hop = hop.cut(box(-hl / 2 + 0.8, hl / 2 - 0.8, -hw_ + 0.8, -0.8, vz - 1.0, hh_ + 1))
         hop = hop.translate(V(hx, hy + hw_ / 2, zbed))
         add(f"Hopper, {hl:g} x {hw_:g}, ~{'125' if bed == 't3' else '30'} cm3 ({mk})", hop, C["ss"], mk, "recoater",
             "recoater")
@@ -1842,6 +1849,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     if doser and state == "FT-1" and bed == "t3":   # #363: FT-1's planned upgrade, the doser line (#354)
         import ft_doser as FD                          # noqa: PLC0415
         parts = FD.apply(parts, hx=hx, zbed=zbed, deck_top=L["deck_top"], yc3=T3["c"][1])
+    if shutter and has_stages:                      # #413: the Ø40 hopper's backup outlet shutter (parts.csv M3s)
+        import ft_shutter as FS                        # noqa: PLC0415
+        parts = FS.apply(parts, hx=hx, zbed=zbed, bed=bed, open_=shutter == "open")
     if lid_open and has_box:
         parts = open_door(parts, state)
     return parts

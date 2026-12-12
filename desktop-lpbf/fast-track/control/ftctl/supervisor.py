@@ -2,8 +2,8 @@
 
 Layer loop (study 3.3: scan, return the hopper over the scanned layer, lower the plate, spread forward):
   preflight (interlocks, laser status, O2 < o2_start_ppm, box air)  -> HOLD if needed
-  RECOAT_RETURN (not on the first layer) -> PLATE_STEP -> SPREAD (vibrator pulsed: on, braked dose_s later) ->
-  camera 'powder'
+  RECOAT_RETURN (not on the first layer) -> PLATE_STEP -> SPREAD (vibrator pulsed: on, braked dose_s later; on the
+  Ø40 and Ø25 beds with the hopper parked, the stroke starting choke_s after the brake: #413) -> camera 'powder'
   release: the planner's proposals checked against the signed envelope, applied by mode (README §12) -> the list
   checked against the envelope's bands (a second spread or an extra dwell if accepted)
   the list checked against the state's scan field (config.ScanField; the whole recipe was checked before the purge)
@@ -289,11 +289,20 @@ class Supervisor:
         """One forward stroke that lays a layer, the vibrator pulsed and braked (#355; desktop-lpbf/powder-deposit.md
         section 8): on at the left park, the stage starts dose_lead_s later, and the vibrator goes off dose_s after it
         went on, as a one-shot inside the move's wait; the relay's NC contact then shorts the motor (README §4). With
-        dose_s None it stays on for the whole stroke. The finally switches it off whatever happens. Returns the time
-        it was on (s). state=False leaves the state machine alone (commissioning runs it from READY)."""
+        dose_s None it stays on for the whole stroke.
+
+        Parked dosing (#413, Motion.choke_s set: the Ø40 and Ø25 beds): the stage waits at the park for the pulse and
+        then choke_s more, while the heap under the slit chokes it, and the stroke runs with the vibrator off. The
+        shutter (parts.csv M3s), if fitted, is wired across the motor, so it opens and closes with it. dose_s 0 doses
+        nothing: the stroke alone (dose_calibration's free-flow check).
+
+        The finally switches the vibrator off whatever happens. Returns the time it was on (s). state=False leaves the
+        state machine alone (commissioning runs it from READY)."""
         mo = self.cfg.motion
         if state:
             self.sm.go(S.SPREAD, why)
+        parked = mo.choke_s is not None and mo.dose_s is not None
+        lead = mo.dose_s + mo.choke_s if parked else mo.dose_lead_s
         t_on = self.clock.now()
         off = {}
 
@@ -301,12 +310,19 @@ class Supervisor:
             self.set_out("VIBRATOR", False)
             off["t"] = self.clock.now()
 
-        self.set_out("VIBRATOR", True)
+        pulse = mo.dose_s is None or mo.dose_s > 0
+        if pulse:
+            self.set_out("VIBRATOR", True)
+        else:
+            off["t"] = t_on
         try:
-            if mo.dose_s is not None:
+            if pulse and mo.dose_s is not None:
                 self.after(mo.dose_s, brake)
-            if mo.dose_lead_s > 0:
-                self.wait_until(lambda: False, mo.dose_lead_s)
+            if lead > 0:
+                self.wait_until(lambda: False, lead)
+            if parked and self.outputs.get("VIBRATOR", False):     # never stroke a parked dose with the motor running
+                raise Fault(Code.INTERNAL_ERROR, f"parked dose: the vibrator still on {lead:.2f} s after it went on",
+                            self.clock.now())
             self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed)
         finally:
             self._oneshots = [o for o in self._oneshots if o[1] is not brake]

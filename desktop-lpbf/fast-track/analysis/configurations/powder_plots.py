@@ -5,6 +5,7 @@
 1. powder-load-and-dose-by-bed.png     what a stroke lays against what a layer needs, per bed, before and after the pulse
 2. powder-deposit-evenness.png         powder out of the slit against time: an even line, and whether it stops
 3. powder-layer-quality-by-spreader.png   share of the plate one pass covers, by spreader and powder
+4. powder-parked-dose.png              issue 413: the Ø40 hopper re-cut to a 1.5 mm slit, dosed parked, for each lot run
 """
 from __future__ import annotations
 
@@ -13,6 +14,8 @@ import json
 import os
 import pathlib
 
+import matplotlib
+import matplotlib.ticker  # noqa: F401  (NullFormatter for plot 4's minor ticks)
 import numpy as np
 
 import cfgstyle as st
@@ -142,6 +145,83 @@ def plot_outflow():
     return fig, ax, curves
 
 
+# --------------------------------------------------------------------------------------------- 4. parked dose (#413)
+LOTS_413 = [("AlSi10Mg", "AlSi10Mg, base lot", "blue"), ("AlSi10Mg_fine", "AlSi10Mg, finer lot (D50 30 µm)", "sky"),
+            ("AlSi10Mg_coarse", "AlSi10Mg, coarser lot (D50 46 µm)", "green"), ("316L", "316L", "purple")]
+SHORT_413 = {"AlSi10Mg, base lot": "base lot", "AlSi10Mg, finer lot (D50 30 µm)": "finer lot",
+             "AlSi10Mg, coarser lot (D50 46 µm)": "coarser lot", "316L": "316L",
+             "316L with no pulse (vibrator off)": "316L, no pulse"}
+
+
+def pp_short(lab):
+    return SHORT_413.get(lab, lab)
+
+
+def _dodge(ys, gap):
+    """label heights (log10) pushed apart to at least gap, keeping their order"""
+    order = np.argsort(ys)
+    out = np.array(ys, dtype=float)
+    for i in range(1, len(order)):
+        a, b = order[i - 1], order[i]
+        out[b] = max(out[b], out[a] + gap)
+    return out
+
+
+def plot_parked():
+    """Issue 413's runs (powder_slit_dem.py): the re-cut slit through the parked sequence, one curve per lot, in
+    multiples of one 40 um layer over the Ø39.8 plate (as plot 2), with PR 355's old 3.0 mm slot for reference."""
+    runs = []
+    for key, lab, col in LOTS_413:
+        h = rerun(f"hopper_{key}__d40_12V_slit0.0015_z_lip0.001_*t_off*.json")
+        if h:
+            t, y = layers_worth(h, "d40", h["rho_kg_m3"])
+            t = np.array(h["series"]["tf"]) - h["phases"].get("t_settle_s", 0.04)
+            runs.append((t, y, st.C[col], "-", lab, h))
+    if not runs:
+        return None
+    h = rerun("hopper_316L__d40_off_slit0.0015_z_lip0.001_*.json")     # the vibrator off throughout: no pulse
+    if h and "phases" in h:
+        t, y = layers_worth(h, "d40", h["rho_kg_m3"])
+        t = np.array(h["series"]["tf"]) - h["phases"].get("t_settle_s", 0.04)
+        runs.append((t, y, st.C["purple"], (0, (1.2, 2.2)), "316L with no pulse (vibrator off)", h))
+    fig, ax = st.fig()
+    ax.axhspan(1.3, 2.0, color=st.C["gray"], alpha=0.16, lw=0)
+    ax.text(0.23, 1.27, "what a layer needs (1.3–2×)", ha="center", va="top", fontsize=T, color=INK)
+    old = jload(DEP_OUT / "hopper_d40_12V_l6_t_end0.4_z_top0.007_t_off0.15.json")
+    to, yo = layers_worth(old, "d40", 2680.0)
+    ax.plot(to, np.maximum(yo, 1e-3), color=st.C["orange"], ls=(0, (6, 3)), lw=st.LW,
+            label="Before: 3.0 mm slot, PR 355")
+    ax.annotate(f"{yo[-1]:.0f}× and still pouring", (to[-1], yo[-1]), xytext=(12, 0), textcoords="offset points",
+                ha="left", va="center", fontsize=T, color=INK)
+    h0 = next(r[-1]["phases"] for r in runs if r[-1]["phases"].get("t_pulse_s"))
+    for x_, txt in ((h0["t_pulse_s"], "brake"), (h0["t_stage_s"], "stroke starts,\nvibrator off")):
+        ax.axvline(x_, color=INK2, lw=2)
+        ax.text(x_ + 0.006, 0.34, txt, ha="left", va="bottom", fontsize=T, color=INK)
+    ax.text(h0["t_pulse_s"] * 0.75, 0.34, "pulse,\nparked", ha="center", va="bottom", fontsize=T, color=INK)
+    ends = []
+    for t, y, col, ls, lab, h in runs:
+        ax.plot(t, np.maximum(y, 1e-3), color=col, ls=ls, lw=st.LW + 1,
+                label="After: " + lab.replace("AlSi10Mg, finer lot", "AlSi10Mg finer").replace(
+                    "AlSi10Mg, coarser lot", "AlSi10Mg coarser").replace(" with no pulse (vibrator off)", ", no pulse"))
+        ends.append((t[-1], y[-1], SHORT_413.get(lab, lab)))
+    ly = 10 ** _dodge([np.log10(max(e[1], 1e-3)) for e in ends], 0.11)
+    for (te, ye, short), yl in zip(ends, ly):
+        ax.annotate(f"{short}: {ye:.1f}×", (te, ye),
+                    xytext=(te + 0.012, yl), textcoords="data", ha="left", va="center", fontsize=T, color=INK,
+                    arrowprops=dict(arrowstyle="-", color=INK2, lw=1.2, shrinkA=0, shrinkB=2))
+    ax.set_yscale("log")
+    ax.set_ylim(0.3, 300)                                  # room above the old slot's curve for the legend
+    ax.set_xlim(0, max(r[0][-1] for r in runs) + 0.17)
+    ax.set_yticks([0.5, 1, 2, 5, 10, 20, 50])
+    ax.set_yticklabels(["0.5×", "1×", "2×", "5×", "10×", "20×", "50×"])
+    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlabel("Time since the vibrator switched on (s)")
+    ax.set_ylabel("Powder out of the slit so far\n(× one 40 µm layer on the Ø39.8 plate)")
+    ax.legend(loc="upper left", ncol=2, fontsize=T - 2, title_fontsize=T - 2,
+              title="Ø40 hopper DEM, 12 V, 1 mJ/m²; after: the 1.5 mm slit, dosed parked")
+    return fig, ax, runs, (to, yo)
+
+
 # --------------------------------------------------------------------------------------------- 3. layer quality
 def plot_layer():
     fig, ax = st.fig()
@@ -198,6 +278,26 @@ def main():
     else:
         ax.set_title("One pass at a 40 µm gap covers under half the plate,\nwhatever the spreader", x=0.34)
     p.append(st.save(fig, "powder-layer-quality-by-spreader.png"))
+    got = plot_parked()
+    if got:
+        fig, ax, runs, _ = got
+        # running on: still pouring over the DEM's last 0.1 s at more than half a 30 um layer's worth a second
+        # (1.13 mg/mm/s of AlSi10Mg on the Ø40); a surge that chokes again is not running on
+        on = [pp_short(r[4]) for r in runs if r[5]["phases"].get("t_pulse_s")
+              and r[5]["phases"].get("stroke_rate_last_0.1s_mg_mm_s", 0.0) > 0.5 * 1.13 * r[5]["rho_kg_m3"] / 2680]
+        nop = [r[5] for r in runs if not r[5]["phases"].get("t_pulse_s")]
+        free = nop and (nop[0]["phases"]["out_by_stage_start_mg_per_mm"]
+                        - nop[0]["phases"].get("out_by_pulse_start_mg_per_mm", 0.0)) > 0.5 * 1.13 * 7900 / 2680
+        if on:
+            title = "Re-cut to 1.5 mm and dosed parked, the Ø40 hopper's slit\nstill runs in the stroke for: " + ", ".join(on)
+        elif free:
+            title = ("Re-cut to 1.5 mm and dosed parked, the Ø40 hopper's slit\nstops after the brake for AlSi10Mg; "
+                     "316L pours with no pulse")
+        else:
+            title = "Re-cut to 1.5 mm and dosed parked, the Ø40 hopper's slit\nstops after the brake for every lot run"
+        ax.set_title(title)
+        p.append(st.save(fig, "powder-parked-dose.png", sub="issue 413: analysis/configurations/powder_slit_dem.py "
+                         "(PR 355's hopper slice); the old slot: PR 355's hopper_d40_12V_l6_t_end0.4_z_top0.007_t_off0.15"))
     for q in p:
         print(q)
 

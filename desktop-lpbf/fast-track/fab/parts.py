@@ -1220,8 +1220,52 @@ def bend_allowance(angle_deg, t=SHEET_T, r=None, k=K_FACTOR):
     return math.radians(angle_deg) * (r + k * t)
 
 
+def lip_fold(hl, vz, xs, zsl, t=SHEET_T, r=SHEET_T):
+    """#413: a hopper's V lip as the brake bends it (inside radius r, as flat/flat_b.py's fold_wall folds the flat), so
+    that the flat pattern folds to the hopper as drawn. The wall's flat ends at z = vz (the bend's start); the lip's tip
+    lands with its inner corner at x = xs (half the slit: the slit is the gap between the lips' inner corners) and its
+    lowest corner at z = zsl. Solved for the bend angle and the lip's straight length L past the bend.
+
+    Returns dict(angle (deg, from the wall's plane), L, flat (L + the bend allowance: how far the lip's flat runs below
+    the bend line), and the +x wall's section points (x, z): outer and inner faces at the bend's start (o0, i0) and end
+    (o1, i1), and the tip's outer and inner corners (ot, it)).
+
+    Until #413 the flats took L = hypot(hl/2 - xs, vz - zsl) - t, which leaves out the arc: folded, the lips came ~1 mm
+    further in and lower than drawn (MK-28's 1.5 mm slit folded to 0.4 at z 1.0; MK-08's 3.0 mm slot at z 2 to 1.9 at
+    z 0.9)."""
+    xc = hl / 2 - t - r                                   # the bend's center for the +x wall (z = vz)
+
+    def f(th):
+        L_ = (xc + r * math.cos(th) - xs) / math.sin(th)  # inner corner at x = xs
+        return vz - (r + t) * math.sin(th) - L_ * math.cos(th) - zsl, L_   # lowest corner at z = zsl
+
+    lo, hi = math.radians(5.0), math.radians(89.5)
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        if f(lo)[0] * f(mid)[0] <= 0:
+            hi = mid
+        else:
+            lo = mid
+    th = 0.5 * (lo + hi)
+    L = f(th)[1]
+    c, s_ = math.cos(th), math.sin(th)
+    d = (-s_, -c)
+    o1 = (xc + (r + t) * c, vz - (r + t) * s_)
+    i1 = (xc + r * c, vz - r * s_)
+    return dict(angle=math.degrees(th), L=L, flat=L + bend_allowance(math.degrees(th), t, r),
+                o0=(hl / 2, vz), i0=(hl / 2 - t, vz), o1=o1, i1=i1,
+                ot=(o1[0] + L * d[0], o1[1] + L * d[1]), it=(i1[0] + L * d[0], i1[1] + L * d[1]))
+
+
 def mk08_hopper():
     hl, hw, hh = P["hopper"]
+    # #413: the V re-cut to the T3's outlet (MK-28's slit): the lips' lowest corners 1.0 above the powder plane, their
+    # inner corners 1.5 apart, from the lip's bend at z 6 as before. Until #413 the slot was drawn 3.0 at z 2 and kept
+    # flowing after the vibrator stopped (#355's DEM: ~6 g a stroke, 90-120 layers' worth). Only the lip's flat, its
+    # bend angle and the end walls' V trapezoids change; the walls, rivets, arm screws and the clamp's M2 do not.
+    vz, xs_, zsl = P["hopper_v"], P["hopper_slit"] / 2, P["hopper_lip_z"]
+    z_riv, z_m2 = 14.0, 9.0
+    lf = lip_fold(hl, vz, xs_, zsl)
     pcs = []
     for half, ends in (("A", True), ("B", False)):
         pc = Piece("MK-08" + ("a" if half == "A" else "b"), "MK-08",
@@ -1237,23 +1281,23 @@ def mk08_hopper():
         def xz_prism(pts, yc, half_len):
             return cq.Workplane("XZ", origin=(0, yc, 0)).polyline(pts).close().extrude(half_len, both=True).val()
 
-        wall_pts = [(s * hl / 2, 6.0), (s * hl / 2, hh), (s * (hl / 2 - t_), hh), (s * (hl / 2 - t_), 6.0)]
-        lip_pts = [(s * hl / 2, 6.0), (s * (hl / 2 - t_), 6.0 + 0.6), (s * 1.5, 2.0 + 1.0), (s * 1.5, 2.0)]
+        wall_pts = [(s * hl / 2, vz), (s * hl / 2, hh), (s * (hl / 2 - t_), hh), (s * (hl / 2 - t_), vz)]
+        lip_pts = [(s * x, z) for x, z in (lf["o0"], lf["i0"], lf["i1"], lf["it"], lf["ot"], lf["o1"])]   # as folded
         sh = xz_prism(wall_pts, 0.0, hw / 2).fuse(xz_prism(lip_pts, 0.0, hw / 2))
         if ends:
-            prof = [(-hl / 2, hh), (hl / 2, hh), (hl / 2, 6.0), (1.5, 2.0), (-1.5, 2.0), (-hl / 2, 6.0)]
+            prof = [(-hl / 2, hh), (hl / 2, hh), (hl / 2, vz), (xs_, zsl), (-xs_, zsl), (-hl / 2, vz)]
             for sy in (-1, 1):
                 sh = sh.fuse(xz_prism(prof, sy * (hw / 2 + t_ / 2), t_ / 2))
         else:
             for sy in (-1, 1):
                 sh = sh.fuse(box(hl / 2 - 5.0, hl / 2, sy * (hw / 2 - t_ / 2) - t_ / 2, sy * (hw / 2 - t_ / 2) + t_ / 2,
-                                 8.0, hh))
+                                 vz + 2.0, hh))
         sh = sh.clean()
         pc.solid = sh
-        # flat pattern: wall height 29 (6..35), lip 9.39 at 65 deg, ends 20 x 29 (A) or flanges 5 (B)
-        lip_len = math.hypot(hl / 2 - 1.5, 4.0)
-        lip_ang = math.degrees(math.atan2(hl / 2 - 1.5, 4.0))
-        h_wall = hh - 6.0
+        # flat pattern: wall height 29 (6..35), ends 20 x 29 (A) or flanges 5 (B), the lip from lip_fold() (#413: 10.06
+        # below the bend line at 66.0 deg; it was 9.89 at 64.8, which folds to a 1.9 mm slot at z 0.9)
+        lip_ang = lf["angle"]
+        h_wall = hh - vz
         bends = [dict(line="lip", angle=round(lip_ang, 1), inside_r=SHEET_T, allowance=round(bend_allowance(lip_ang), 3))]
         if ends:
             bends += [dict(line="end -y", angle=90.0, inside_r=SHEET_T, allowance=round(bend_allowance(90), 3)),
@@ -1269,11 +1313,19 @@ def mk08_hopper():
         r_in = SHEET_T
         hwf = hw - 2 * r_in if ends else hw - 2 * r_in - 2 * SHEET_T
         pts = []
-        v_lip = -(bend_allowance(lip_ang) + lip_len - SHEET_T)
+        v_lip = -lf["flat"]
         if ends:
             e = hl - 2 * SHEET_T          # end wall width
             u0, u1 = -hwf / 2 - ba90 - e, hwf / 2 + ba90 + e
-            pts = [(-hwf / 2, v_lip), (hwf / 2, v_lip), (hwf / 2, 0.0), (u1, 0.0), (u1, h_wall), (u0, h_wall), (u0, 0.0),
+            # #413: each end wall carries the V's trapezoid below the bend line, as MK-28a's do: until #413 the end walls
+            # stopped at the lip's bend (to be "trimmed to the funnel at assembly", with nothing below the bend to
+            # trim), which left the V's two ends open, a 4 mm tall triangle each, beside the slot
+            ub = hwf / 2 + ba90
+            dz = vz - zsl                            # the V's height
+            wa = hl / 2 - xs_ - SHEET_T - r_in       # where A's lip meets the slit, from the end bend's end (#349: - r)
+            wb = e - (hl / 2 - xs_ - SHEET_T) - r_in
+            pts = [(-hwf / 2, v_lip), (hwf / 2, v_lip), (hwf / 2, 0.0), (ub, 0.0), (ub + wa, -dz), (ub + wb, -dz),
+                   (u1, 0.0), (u1, h_wall), (u0, h_wall), (u0, 0.0), (-ub - wb, -dz), (-ub - wa, -dz), (-ub, 0.0),
                    (-hwf / 2, 0.0)]
         else:
             u0, u1 = -hwf / 2 - ba90 - 4.2, hwf / 2 + ba90 + 4.2
@@ -1287,22 +1339,23 @@ def mk08_hopper():
             ue = hwf / 2 + ba90 + e / 2 - r_in
             holes += [(ue - 4.0, h_wall - 4.0, 3.4), (ue + 4.0, h_wall - 4.0, 3.4)]
             for uu in (-(hwf / 2 + ba90 + e - 4.08), hwf / 2 + ba90 + e - 4.08):
-                holes += [(uu, 8.0, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: upper pair 2 lower, under the arm
+                holes += [(uu, z_riv - vz, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: upper pair 2 lower, under the arm
             # cord-clamp screws (M2) near the wall's bottom; #349: at +-12 (were +-15), where their heads clear the
-            # Ø25 outlet insert (MK-29), whose blocks start at |y| 15
-            holes += [(-12.0, 3.0, 2.4), (12.0, 3.0, 2.4)]
+            # Ø25 outlet insert (MK-29), whose blocks start at |y| 15. #413: still at z 9, now 4.0 above the bend line
+            holes += [(-12.0, z_m2 - vz, 2.4), (12.0, z_m2 - vz, 2.4)]
         else:
             for uu in (-(hwf / 2 + ba90 + 2.5), hwf / 2 + ba90 + 2.5):
-                holes += [(uu, 8.0, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: with A's
+                holes += [(uu, z_riv - vz, 2.5), (uu, h_wall - 12.0, 2.5)]   # #349: with A's
         pc.sheet = dict(thickness=SHEET_T, k_factor=K_FACTOR, outline=[[round(a, 3), round(b, 3)] for a, b in pts],
                         holes=[[round(a, 3), round(b, 3), d] for a, b, d in holes], bends=bends,
-                        note="end walls (A) trimmed to the funnel at "
-                        "assembly: see drawing" if ends else "flanges riveted to A's end walls")
-        pc.manual.append(("rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV", 20.0))
-        pc.tol += ["bend angles +-1 deg; slot 3.0 +-0.3 after riveting (shim to set)"]
+                        note="end walls with the V's trapezoid in the flat pattern (its slanted edges meet the lips "
+                        "inside: seal with RTV); #413" if ends else "flanges riveted to A's end walls")
+        pc.manual.append(("rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV; set the "
+                          "slit to 1.5 with a shim (#413)", 20.0))
+        pc.tol += ["bend angles +-1 deg; slit 1.5 +-0.2 after riveting (shim to set; #413, was slot 3.0 +-0.3)"]
         pc.changes += ["the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B "
-                       "with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the "
-                       "funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)",
+                       "with rivet flanges; 4 blind rivets (no welding). #413: A's end walls carry the V's trapezoids "
+                       "in the flat pattern, as MK-28a's (they stopped at the lip's bend, leaving the V's ends open)",
                        "#349: flat pattern corrected after folding it at r = t: the wall's flat %.2f between the end "
                        "bends (was %.0f, which folds to %.2f inside)%s" % (
                            hwf, hw, hw + 2 * r_in, "; arm-screw holes 0.79 toward A, rivet holes 4.08 from the free "
@@ -1310,7 +1363,13 @@ def mk08_hopper():
                            "0.4 into the arm; the clamp's M2 holes at +-12 (were +-15: the heads under the Ø25 insert)"
                            if ends else "; B's flanges now nest inside A's end walls (they landed on "
                            "them); the upper rivet holes 2 lower with A's")]
-        pc.finish = "as supplied (2B); deburr the slot edges"
+        pc.changes += ["#413: the V re-cut to MK-28's outlet: a 1.5 mm slit (between the lips' inner corners) with the "
+                       "lips' lowest corners at z %.1f (drawn until #413: a 3.0 mm slot at z 2.0). The lip's flat runs "
+                       "%.2f below the bend line (was 9.89) and is bent %.1f deg (was 64.8), from lip_fold(): the old "
+                       "flat ignored the bend's arc and folds to a 1.9 mm slot at z 0.9. The DEM: as drawn the slot "
+                       "kept flowing after the vibrator stopped (~6 g a stroke); re-cut, a parked pulse doses 0.06-0.14 "
+                       "g and the heap under the slit chokes it (issue 388, hopper_fix.py)" % (zsl, lf["flat"], lip_ang)]
+        pc.finish = "as supplied (2B); deburr the slit edges"
         pcs.append(pc)
     return pcs
 
@@ -2972,7 +3031,8 @@ def mk28():
             return cq.Workplane("XZ", origin=(0, yc, 0)).polyline(pts).close().extrude(half_len, both=True).val()
 
         wall_pts = [(s * hl / 2, vz), (s * hl / 2, hh), (s * (hl / 2 - t_), hh), (s * (hl / 2 - t_), vz)]
-        lip_pts = [(s * hl / 2, vz), (s * (hl / 2 - t_), vz + 0.6), (s * (xs_ + t_), zsl + 0.6), (s * xs_, zsl)]
+        lf = lip_fold(hl, vz, xs_, zsl)                  # #413: the lip as the flat folds (it folded to a 0.4 mm slit)
+        lip_pts = [(s * x, z) for x, z in (lf["o0"], lf["i0"], lf["i1"], lf["it"], lf["ot"], lf["o1"])]
         sh = [xz_prism(wall_pts, 0.0, hw / 2), xz_prism(lip_pts, 0.0, hw / 2)]
         if ends:
             prof = [(-hl / 2, hh), (hl / 2, hh), (hl / 2, vz), (xs_, zsl), (-xs_, zsl), (-hl / 2, vz)]
@@ -2983,8 +3043,7 @@ def mk28():
                 sh.append(box(hl / 2 - 5.0, hl / 2 - t_, sy * (hw / 2 - t_ / 2) - t_ / 2,
                               sy * (hw / 2 - t_ / 2) + t_ / 2, vz + 2.0, hh))
         pc.solid = cq.Compound.makeCompound(sh)        # the bent sheet's faces as touching plates (a fuse drops some)
-        lip_len = math.hypot(hl / 2 - xs_, vz - zsl)
-        lip_ang = math.degrees(math.atan2(hl / 2 - xs_, vz - zsl))
+        lip_ang = lf["angle"]                        # #413: lip_fold() (was atan2(hl/2 - xs, vz - zsl): 26.2 deg)
         h_wall = hh - vz
         ba90 = bend_allowance(90)
         r_in = SHEET_T                               # #349: as MK-08: the walls' flats less the end bends' radii
@@ -2993,7 +3052,7 @@ def mk28():
         bends = [dict(line="V lip", angle=round(lip_ang, 1), inside_r=SHEET_T, allowance=round(bend_allowance(lip_ang), 3))]
         bends += [dict(line=("end" if ends else "flange") + " %sy" % sg, angle=90.0, inside_r=SHEET_T,
                        allowance=round(ba90, 3)) for sg in ("-", "+")]
-        v_lip = -(bend_allowance(lip_ang) + lip_len - SHEET_T)
+        v_lip = -lf["flat"]                          # #413: was -(BA + hypot(...) - t), 0.2 mm longer
         holes = []
         if ends:
             # each end wall unfolds sideways (u beyond +-hw/2) and carries the V's trapezoid below the bend line's end
@@ -3029,13 +3088,20 @@ def mk28():
                        "like MK-08's: vertical down to z %.0f, then the V's lip (%.1f deg) to the 1.5 mm slit at z 1"
                        % (vz, lip_ang)]
         if ends:
-            pc.changes += ["the end walls' V parts are in the flat pattern (MK-08a trims its 4 mm funnel at assembly; "
-                           "this V is 29 mm tall)", "2 x M2 holes for the cord clamp at z %.0f" % zcs]
+            pc.changes += ["the end walls' V parts are in the flat pattern (this V is 29 mm tall; MK-08a's 4 mm V has "
+                           "them too since #413)", "2 x M2 holes for the cord clamp at z %.0f" % zcs]
         pc.changes += ["#349: flat pattern corrected after folding it at r = t: the wall's flat %.2f between the end bends "
                        "(was %.0f, which folds to %.2f inside)%s" % (
                            hw, hw_full, hw_full + 2 * r_in, "; the V trapezoids and arm-screw holes 0.79 toward A, rivet "
                            "holes 4.08 from the free edge (were 2.5: 1.58 off B's)" if ends else "; B's flanges now "
                            "nest inside A's end walls (they landed on them)")]
+        pc.changes += ["#413: the lip's flat %.2f below the bend line, bent %.1f deg (was %.2f at 26.2), from lip_fold(): "
+                       "the old flat left out the bend's arc and folds to a 0.4 mm slit (inner corners at x +-0.21, "
+                       "flat/out/step/MK-28b.step before #413), not 1.5" % (lf["flat"], lip_ang,
+                                                                              bend_allowance(math.degrees(math.atan2(
+                                                                                  hl / 2 - xs_, vz - zsl)))
+                                                                              + math.hypot(hl / 2 - xs_, vz - zsl)
+                                                                              - SHEET_T)]
         hw = hw_full
         pc.finish = "as supplied (2B); deburr the slit edges"
         out.append(pc)

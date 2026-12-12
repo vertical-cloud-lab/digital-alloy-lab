@@ -16232,44 +16232,57 @@
     10.0,
     -23.79,
     23.79,
-    2.0,
+    1.0,
     35.0
    ],
-   "volume_cm3": 2.4,
+   "volume_cm3": 2.41,
    "features": [],
    "holes": [],
    "setups": [],
    "lathe": [],
    "manual": [
     [
-     "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV",
+     "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV; set the slit to 1.5 with a shim (#413)",
      20.0
     ]
    ],
    "tol": [
-    "bend angles +-1 deg; slot 3.0 +-0.3 after riveting (shim to set)"
+    "bend angles +-1 deg; slit 1.5 +-0.2 after riveting (shim to set; #413, was slot 3.0 +-0.3)"
    ],
    "notes": [],
    "changes": [
-    "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)",
-    "#349: flat pattern corrected after folding it at r = t: the wall's flat 44.42 between the end bends (was 46, which folds to 47.58 inside); arm-screw holes 0.79 toward A, rivet holes 4.08 from the free edge (were 2.5: 1.58 off B's); the upper rivet pair 2 lower (h_wall - 12): its heads stood 0.4 into the arm; the clamp's M2 holes at +-12 (were +-15: the heads under the \u00d825 insert)"
+    "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). #413: A's end walls carry the V's trapezoids in the flat pattern, as MK-28a's (they stopped at the lip's bend, leaving the V's ends open)",
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 44.42 between the end bends (was 46, which folds to 47.58 inside); arm-screw holes 0.79 toward A, rivet holes 4.08 from the free edge (were 2.5: 1.58 off B's); the upper rivet pair 2 lower (h_wall - 12): its heads stood 0.4 into the arm; the clamp's M2 holes at +-12 (were +-15: the heads under the \u00d825 insert)",
+    "#413: the V re-cut to MK-28's outlet: a 1.5 mm slit (between the lips' inner corners) with the lips' lowest corners at z 1.0 (drawn until #413: a 3.0 mm slot at z 2.0). The lip's flat runs 10.06 below the bend line (was 9.89) and is bent 66.0 deg (was 64.8), from lip_fold(): the old flat ignored the bend's arc and folds to a 1.9 mm slot at z 0.9. The DEM: as drawn the slot kept flowing after the vibrator stopped (~6 g a stroke); re-cut, a parked pulse doses 0.06-0.14 g and the heap under the slit chokes it (issue 388, hopper_fix.py)"
    ],
-   "finish": "as supplied (2B); deburr the slot edges",
+   "finish": "as supplied (2B); deburr the slit edges",
    "sheet": {
     "thickness": 0.79,
     "k_factor": 0.44,
     "outline": [
      [
       -22.21,
-      -9.891
+      -10.057
      ],
      [
       22.21,
-      -9.891
+      -10.057
      ],
      [
       22.21,
       0.0
+     ],
+     [
+      23.997,
+      0.0
+     ],
+     [
+      31.667,
+      -5.0
+     ],
+     [
+      33.167,
+      -5.0
      ],
      [
       42.417,
@@ -16285,6 +16298,18 @@
      ],
      [
       -42.417,
+      0.0
+     ],
+     [
+      -33.167,
+      -5.0
+     ],
+     [
+      -31.667,
+      -5.0
+     ],
+     [
+      -23.997,
       0.0
      ],
      [
@@ -16337,9 +16362,9 @@
     "bends": [
      {
       "line": "lip",
-      "angle": 64.8,
+      "angle": 66.0,
       "inside_r": 0.79,
-      "allowance": 1.287
+      "allowance": 1.311
      },
      {
       "line": "end -y",
@@ -16354,7 +16379,7 @@
       "allowance": 1.787
      }
     ],
-    "note": "end walls (A) trimmed to the funnel at assembly: see drawing"
+    "note": "end walls with the V's trapezoid in the flat pattern (its slanted edges meet the lips inside: seal with RTV); #413"
    },
    "buy": null,
    "outside": null,
@@ -16374,11 +16399,11 @@
    "seal": false,
    "pos": "hopper frame: x across the hopper, y along the slot, z up from the slot",
    "bbox": [
-    1.5,
+    0.75,
     10.0,
     -23.0,
     23.0,
-    2.0,
+    1.0,
     35.0
    ],
    "volume_cm3": 1.59,
@@ -16388,30 +16413,31 @@
    "lathe": [],
    "manual": [
     [
-     "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV",
+     "rivet the two walls: 4 x 3/32 in. 304 blind rivets, seal the end seams with RTV; set the slit to 1.5 with a shim (#413)",
      20.0
     ]
    ],
    "tol": [
-    "bend angles +-1 deg; slot 3.0 +-0.3 after riveting (shim to set)"
+    "bend angles +-1 deg; slit 1.5 +-0.2 after riveting (shim to set; #413, was slot 3.0 +-0.3)"
    ],
    "notes": [],
    "changes": [
-    "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)",
-    "#349: flat pattern corrected after folding it at r = t: the wall's flat 42.84 between the end bends (was 46, which folds to 47.58 inside); B's flanges now nest inside A's end walls (they landed on them); the upper rivet holes 2 lower with A's"
+    "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). #413: A's end walls carry the V's trapezoids in the flat pattern, as MK-28a's (they stopped at the lip's bend, leaving the V's ends open)",
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 42.84 between the end bends (was 46, which folds to 47.58 inside); B's flanges now nest inside A's end walls (they landed on them); the upper rivet holes 2 lower with A's",
+    "#413: the V re-cut to MK-28's outlet: a 1.5 mm slit (between the lips' inner corners) with the lips' lowest corners at z 1.0 (drawn until #413: a 3.0 mm slot at z 2.0). The lip's flat runs 10.06 below the bend line (was 9.89) and is bent 66.0 deg (was 64.8), from lip_fold(): the old flat ignored the bend's arc and folds to a 1.9 mm slot at z 0.9. The DEM: as drawn the slot kept flowing after the vibrator stopped (~6 g a stroke); re-cut, a parked pulse doses 0.06-0.14 g and the heap under the slit chokes it (issue 388, hopper_fix.py)"
    ],
-   "finish": "as supplied (2B); deburr the slot edges",
+   "finish": "as supplied (2B); deburr the slit edges",
    "sheet": {
     "thickness": 0.79,
     "k_factor": 0.44,
     "outline": [
      [
       -21.42,
-      -9.891
+      -10.057
      ],
      [
       21.42,
-      -9.891
+      -10.057
      ],
      [
       21.42,
@@ -16463,9 +16489,9 @@
     "bends": [
      {
       "line": "lip",
-      "angle": 64.8,
+      "angle": 66.0,
       "inside_r": 0.79,
-      "allowance": 1.287
+      "allowance": 1.311
      },
      {
       "line": "flange -y",
@@ -26265,7 +26291,7 @@
     1.0,
     95.0
    ],
-   "volume_cm3": 7.19,
+   "volume_cm3": 8.16,
    "features": [],
    "holes": [],
    "setups": [],
@@ -26281,10 +26307,11 @@
    ],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-28): the 30 x 57 x 95 hopper (~125 cm3) as two bent 0.79 mm 304 walls like MK-08's: vertical down to z 30, then the V's lip (26.2 deg) to the 1.5 mm slit at z 1",
-    "the end walls' V parts are in the flat pattern (MK-08a trims its 4 mm funnel at assembly; this V is 29 mm tall)",
+    "new (FT-1T3, ft_model MK-28): the 30 x 57 x 95 hopper (~125 cm3) as two bent 0.79 mm 304 walls like MK-08's: vertical down to z 30, then the V's lip (25.3 deg) to the 1.5 mm slit at z 1",
+    "the end walls' V parts are in the flat pattern (this V is 29 mm tall; MK-08a's 4 mm V has them too since #413)",
     "2 x M2 holes for the cord clamp at z 36",
-    "#349: flat pattern corrected after folding it at r = t: the wall's flat 55.42 between the end bends (was 57, which folds to 58.58 inside); the V trapezoids and arm-screw holes 0.79 toward A, rivet holes 4.08 from the free edge (were 2.5: 1.58 off B's)"
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 55.42 between the end bends (was 57, which folds to 58.58 inside); the V trapezoids and arm-screw holes 0.79 toward A, rivet holes 4.08 from the free edge (were 2.5: 1.58 off B's)",
+    "#413: the lip's flat 31.83 below the bend line, bent 25.3 deg (was 32.04 at 26.2), from lip_fold(): the old flat left out the bend's arc and folds to a 0.4 mm slit (inner corners at x +-0.21, flat/out/step/MK-28b.step before #413), not 1.5"
    ],
    "finish": "as supplied (2B); deburr the slit edges",
    "sheet": {
@@ -26293,11 +26320,11 @@
     "outline": [
      [
       -27.71,
-      -32.042
+      -31.83
      ],
      [
       27.71,
-      -32.042
+      -31.83
      ],
      [
       27.71,
@@ -26393,9 +26420,9 @@
     "bends": [
      {
       "line": "V lip",
-      "angle": 26.2,
+      "angle": 25.3,
       "inside_r": 0.79,
-      "allowance": 0.52
+      "allowance": 0.502
      },
      {
       "line": "end -y",
@@ -26437,7 +26464,7 @@
     1.0,
     95.0
    ],
-   "volume_cm3": 3.81,
+   "volume_cm3": 4.78,
    "features": [],
    "holes": [],
    "setups": [],
@@ -26453,8 +26480,9 @@
    ],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-28): the 30 x 57 x 95 hopper (~125 cm3) as two bent 0.79 mm 304 walls like MK-08's: vertical down to z 30, then the V's lip (26.2 deg) to the 1.5 mm slit at z 1",
-    "#349: flat pattern corrected after folding it at r = t: the wall's flat 53.84 between the end bends (was 57, which folds to 58.58 inside); B's flanges now nest inside A's end walls (they landed on them)"
+    "new (FT-1T3, ft_model MK-28): the 30 x 57 x 95 hopper (~125 cm3) as two bent 0.79 mm 304 walls like MK-08's: vertical down to z 30, then the V's lip (25.3 deg) to the 1.5 mm slit at z 1",
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 53.84 between the end bends (was 57, which folds to 58.58 inside); B's flanges now nest inside A's end walls (they landed on them)",
+    "#413: the lip's flat 31.83 below the bend line, bent 25.3 deg (was 32.04 at 26.2), from lip_fold(): the old flat left out the bend's arc and folds to a 0.4 mm slit (inner corners at x +-0.21, flat/out/step/MK-28b.step before #413), not 1.5"
    ],
    "finish": "as supplied (2B); deburr the slit edges",
    "sheet": {
@@ -26463,11 +26491,11 @@
     "outline": [
      [
       -26.92,
-      -32.042
+      -31.83
      ],
      [
       26.92,
-      -32.042
+      -31.83
      ],
      [
       26.92,
@@ -26519,9 +26547,9 @@
     "bends": [
      {
       "line": "V lip",
-      "angle": 26.2,
+      "angle": 25.3,
       "inside_r": 0.79,
-      "allowance": 0.52
+      "allowance": 0.502
      },
      {
       "line": "flange -y",

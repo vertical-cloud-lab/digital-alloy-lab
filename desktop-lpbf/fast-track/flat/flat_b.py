@@ -589,16 +589,20 @@ def fold_wall(pc):
     us = [p[0] for p in s["outline"]]
     vs = [p[1] for p in s["outline"]]
     v_lip, h_wall, u1 = min(vs), max(vs), max(us)
+    # #413: the panel's half-width between its end bends from the outline (the lip's corners), not hw / 2. Since #349
+    # parts.py's flats are hw - 2r (A) and hw - 2r - 2t (B) there, so A folds to hw inside and B's flanges nest in A's
+    # end walls; folding them from hw / 2 made the panel 2r too long and cut r off each end wall (STEPs re-made in #413)
+    hp = max(abs(u) for u, v in s["outline"] if abs(v - v_lip) < 1e-6)
     bl = [b for b in s["bends"] if "lip" in b["line"]][0]
     be = [b for b in s["bends"] if "lip" not in b["line"]][0]
     r = bl["inside_r"]
     a, ro = t + r, r + t
     th = math.radians(bl["angle"])
     L_l = -v_lip - bl["allowance"]
-    L_f = u1 - hw / 2 - be["allowance"]
+    L_f = u1 - hp - be["allowance"]
     e_ = 1e-3
-    strip = Polygon(s["outline"]).intersection(Polygon([(hw / 2 + e_, -1e3), (hw / 2 + be["allowance"] - e_, -1e3),
-                                                               (hw / 2 + be["allowance"] - e_, 1e3), (hw / 2 + e_, 1e3)]))
+    strip = Polygon(s["outline"]).intersection(Polygon([(hp + e_, -1e3), (hp + be["allowance"] - e_, -1e3),
+                                                               (hp + be["allowance"] - e_, 1e3), (hp + e_, 1e3)]))
     vb0, vb1 = strip.bounds[1], strip.bounds[3]
     d = (-math.cos(th), math.sin(th))
 
@@ -607,9 +611,9 @@ def fold_wall(pc):
     po, pi_ = arcpt(ro, th), arcpt(r, th)
     side = (cq.Workplane("YZ").moveTo(h_wall, 0).lineTo(0, 0).threePointArc(arcpt(ro, th / 2), po)
             .lineTo(po[0] + L_l * d[0], po[1] + L_l * d[1]).lineTo(pi_[0] + L_l * d[0], pi_[1] + L_l * d[1])
-            .lineTo(*pi_).threePointArc(arcpt(r, th / 2), (0, t)).lineTo(h_wall, t).close().extrude(hw / 2, both=True))
+            .lineTo(*pi_).threePointArc(arcpt(r, th / 2), (0, t)).lineTo(h_wall, t).close().extrude(hp, both=True))
     c45 = math.sqrt(0.5)
-    h2 = hw / 2
+    h2 = hp
     top = (cq.Workplane("XZ", origin=(0, (vb0 + vb1) / 2, 0))
            .moveTo(h2 + ro, a).threePointArc((h2 + ro * c45, a - ro * c45), (h2, 0))
            .lineTo(-h2, 0).threePointArc((-h2 - ro * c45, a - ro * c45), (-h2 - ro, a))
@@ -658,15 +662,16 @@ def sheet_piece(pc):
     xs = [p[0] for p in s["outline"]]
     vs = [p[1] for p in s["outline"]]
     hw = (P["hopper"] if pc.pid.startswith("MK-08") else T3["hopper"])[1]
+    hp = max(abs(u) for u, v in s["outline"] if abs(v - min(vs)) < 1e-6)   # #413: the panel's half-width (see fold_wall)
     bl = []
     for b in s["bends"]:
         if b["line"].startswith(("lip", "V lip")):
             v = -b["allowance"] / 2
             bl.append(dict(angle=b["angle"], inside_radius_mm=b["inside_r"], k_factor=s["k_factor"],
-                           bend_allowance_mm=b["allowance"], what=b["line"], line=((-hw / 2, v), (hw / 2, v))))
+                           bend_allowance_mm=b["allowance"], what=b["line"], line=((-hp, v), (hp, v))))
         else:
             sg = -1 if "-y" in b["line"] else 1
-            u = sg * (hw / 2 + b["allowance"] / 2)
+            u = sg * (hp + b["allowance"] / 2)
             v0 = 0.0 if "end" in b["line"] else 2.0
             bl.append(dict(angle=b["angle"], inside_radius_mm=b["inside_r"], k_factor=s["k_factor"],
                            bend_allowance_mm=b["allowance"], what=b["line"], line=((u, v0), (u, max(vs)))))
@@ -675,10 +680,10 @@ def sheet_piece(pc):
     f.notes += ["the STEP is this DXF folded (one solid of even thickness, inside radius = t, k %.2f, from the bend "
                 "table); the fit and containment checks use parts.py's shell, which has square corners" % s["k_factor"]]
     if pc.pid.endswith("b"):
-        f.notes += ["as folded, this wall's end flanges land at the same y as wall a's end walls (both "
-                    "+-(hw/2 + r .. hw/2 + r + t)): parts.py's flat patterns give both panels the hopper's inside length "
-                    "hw, so b's flanges cannot nest inside a's end walls. Shorten b's panel by 2t (1.6 mm) and move its "
-                    "rivet holes with it, or open a's end walls by 2t, before ordering"]
+        r_, t_ = s["bends"][0]["inside_r"], s["thickness"]
+        f.notes += ["as folded, this wall's end flanges sit at +-(%.2f .. %.2f), inside wall a's end walls (+-(%.2f .. "
+                    "%.2f)): its panel is 2t shorter than a's (parts.py, #349; folded from the flat's own panel width "
+                    "since #413)" % (hp + r_, hp + r_ + t_, hw / 2, hw / 2 + t_)]
     f.notes += ["OSH Cut stocks 304 #2B at 0.036 in. (0.91) but not 0.030-0.031 in. (its 0.024 in. row is disabled): "
                 "kept at SendCutSend as designed; at OSH Cut the pattern would need re-unfolding for 0.91 mm (k 0.45)"]
     if pc.pid == "MK-08a":

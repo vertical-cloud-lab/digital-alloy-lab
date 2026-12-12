@@ -77,7 +77,21 @@ def dims(kind):
         hl, hw, hh = M.T3["hopper"]
         return dict(hl=hl, hw=hw, hh=hh, vz=float(M.T3["hopper_v"]), xs=0.75, zsl=1.0, pid="MK-28")
     hl, hw, hh = M.P["hopper"]
-    return dict(hl=hl, hw=hw, hh=hh, vz=6.0, xs=1.5, zsl=2.0, pid="MK-08")
+    # #413: the 1.5 mm slit with its lips' lowest corners at z 1 (until #413: a 3.0 mm slot at z 2)
+    return dict(hl=hl, hw=hw, hh=hh, vz=float(M.P["hopper_v"]), xs=M.P["hopper_slit"] / 2, zsl=M.P["hopper_lip_z"],
+                pid="MK-08")
+
+
+def lip(d):
+    """#413: the V lip as the brake folds fab's flat (fab/parts.py lip_fold(): inside radius r = t; the lip's inner
+    corners xs from the center, its lowest corners at zsl, the wall's flat ending at vz)."""
+    import pathlib
+    import sys
+    fab = str(pathlib.Path(__file__).resolve().parents[3] / "fab")
+    if fab not in sys.path:
+        sys.path.insert(0, fab)
+    import parts as F
+    return F.lip_fold(d["hl"], d["vz"], d["xs"], d["zsl"], T, R_IN)
 
 
 def fold(kind="t3", fix=True):
@@ -94,8 +108,15 @@ def fold(kind="t3", fix=True):
         s = -1 if half == "A" else 1
         hw_ = hwA if half == "A" else hwB
         xm = s * (hl / 2 - t / 2)              # the wall's mid-surface
-        # wall + lip: mid-line from the top, down to the lip's bend line, then to the slit's lip
-        mid = [(xm, hh), (xm, vz), (s * (xs + t / 2), zsl + t / 2)]
+        # wall + lip: mid-line from the top, down to the lip's bend line, then to the slit's lip. #413: the lip as fab's
+        # flat folds (lip_fold): its mid-line's corner is where the wall's and the lip's mid-surfaces meet, so the arc
+        # (r + t/2) starts at vz and the tip's corners land at (xs, ...) and (..., zsl); until #413 the mid-line ran to
+        # (xs + t/2, zsl + t/2), 0.24 mm off the slit and 0.4 mm above the lips' lowest corners on the T3
+        lf = lip(d)
+        th = math.radians(lf["angle"])
+        mt = ((lf["it"][0] + lf["ot"][0]) / 2, (lf["it"][1] + lf["ot"][1]) / 2)
+        z_sharp = mt[1] + (hl / 2 - t / 2 - mt[0]) / math.tan(th)
+        mid = [(xm, hh), (xm, z_sharp), (s * mt[0], mt[1])]
         sec = _xz_section(mid)
         wall = _prism_xz(sec, -hw_ / 2, hw_ / 2)
         parts = [wall]

@@ -122,16 +122,22 @@ class Motion:
     dose_s: Optional[float] = 0.15      # T3, 12 V: 0.60 g a stroke, 2.0x a layer in the DEM; set per bed and per lot
                                         # from bench check 3 (DOSE_S below for the other beds)
     dose_lead_s: float = 0.05           # the stage starts this long after the vibrator, as in the DEM
+    # #413, parked dosing (issue 388's DEM, analysis/out/configurations/README.md): with choke_s set, the hopper doses
+    # standing at the left park. The vibrator pulses for dose_s and is braked, the stage waits choke_s more while the
+    # heap under the slit chokes it, and the stroke runs with the vibrator off (dose_lead_s is then not used). The Ø40's
+    # re-cut 1.5 mm slit lets out a dose set by the pulse length and then chokes; moving off with the vibrator still on
+    # drags a sheet out of the slit. None: #355's moving pulse above (the T3).
+    choke_s: Optional[float] = None
     move_timeout_margin_s: float = 5.0  # a move that takes this much longer than planned is a fault
 
     def stage_x(self, x_machine: float) -> float:
         return x_machine + self.recoater_offset_mm
 
     def for_bed(self, bed: str) -> "Motion":
-        """The same stage with the hopper parks and the dose pulse of a bed FT-1 carries (PARKS, DOSE_S: 't3', 'd40',
-        'd25')."""
+        """The same stage with the hopper parks and the dose of a bed FT-1 carries (PARKS, DOSE_S, CHOKE_S: 't3',
+        'd40', 'd25')."""
         left, right = PARKS[bed]
-        return replace(self, park_left_x=left, park_right_x=right, dose_s=DOSE_S[bed])
+        return replace(self, park_left_x=left, park_right_x=right, dose_s=DOSE_S[bed], choke_s=CHOKE_S[bed])
 
     def x_lsm100b(self) -> "Motion":
         """FT-1V: the X-LSM100B-E03 (101.6 mm) in the 245 mm cassette, with the Ø40 bed. The CAD puts its mid-travel
@@ -151,11 +157,21 @@ PARKS = {"t3": (-64.0, 76.5), "d40": (-31.1, 35.5), "d25": (-31.1, 35.5)}
 # section 8 (#355's DEM, 12 V):
 # - t3: braked at 0.15 s the slit lays 10.8 mg/mm over the first 12 mm and then arches: 0.60 g, 2.0x a layer. A plate
 #   well filled with parts needs up to ~0.6 g a layer (section 6): brake at ~0.25 s (~0.85 g by the fit) for a full plate.
-# - d40, d25 (the Ø25 sleeve uses the Ø40's hopper): placeholders. Braked at 0.15 s, the Ø40's 3.0 mm slot keeps
-#   leaking at 78 mg/mm/s (6.0 g a stroke, ~90x its layer), so the pulse alone doesn't set its dose: it needs the
-#   shutter under the slot (open, README §11) or a slot near the T3's 1.5 mm. The pulse still stops the arm shaking
-#   before the cord reaches the plate. Set all three per lot from bench check 3 (powder-deposit.md section 10).
-DOSE_S = {"t3": 0.15, "d40": 0.15, "d25": 0.15}
+# - d40, d25 (the Ø25 sleeve uses the Ø40's hopper with its outlet inserts): parked dosing (choke_s, #413). Drawn
+#   until #413 with a 3.0 mm slot, which kept leaking at 78 mg/mm/s after the brake (6.0 g a stroke, ~120 layers' worth
+#   at 30 um), MK-08 is re-cut to the T3's 1.5 mm slit with its lips 1.0 mm up. Parked, the slit lets out 1.4 mg/mm in
+#   a 0.06 s pulse, 2.0 in 0.11 s and 3.0 in 0.3 s, then the heap under it chokes it (issue 388's DEM). The DEM of the
+#   whole sequence (#413: the 0.11 s pulse, the stroke at 0.35 s with the vibrator off; analysis/out/configurations/
+#   powder/dem/) gives the base AlSi10Mg lot «AL_BASE_G» g a stroke on the Ø40, «AL_BASE_LAYERS» layers' worth at 30 um
+#   (lots with every diameter x 0.8 and x 1.25: «AL_LAYERS» between the three). 316L runs free through the slit, so the
+#   pulse can't set its dose (the shutter, parts.csv M3s). The Ø25's outlet is 30 mm (the MK-29d inserts) over a Ø24.8
+#   plate (0.019 g a 30 um layer): 0.06 s gives the base lot «AL_D25_LAYERS» layers' worth (the same run, an estimate).
+# Set each bed's pulse per lot from the bench calibration (commission.dose_calibration: the doses weighed at several
+# pulse lengths with the lot to be used), then confirm it with bench check 3 (dose_spread_test).
+DOSE_S = {"t3": 0.15, "d40": 0.11, "d25": 0.06}
+# The heap's choke time after the brake, parked (#413): the DEM's stage started 0.24 s after the brake (0.35 s after
+# the vibrator went on), by when the arm's shaking is under 1 g and the slit has stopped. None: the moving pulse.
+CHOKE_S = {"t3": None, "d40": 0.24, "d25": 0.24}
 
 
 @dataclass
