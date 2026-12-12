@@ -1,0 +1,162 @@
+# Carrying SAASBO's MCMC dimension through a BOFN network (issue 343)
+
+Xavier's question: sampling a `SaasFullyBayesianSingleTaskGP` posterior gives
+`n x b x M x q x 1` samples, with one GP per MCMC draw of the hyperparameters. In BOFN, how should
+the `M` dimension be carried down the DAG, keeping gradients and fixed base samples, without a new
+`M` dimension at every node? And is SAASBO's built-in mixture mean and variance the right tool?
+
+The BoTorch internals behind this note, with line citations at `v0.17.2`, are in
+[`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md). The code is
+[`mcmc_network.py`](mcmc_network.py) (the options, fantasy networks, acquisition functions),
+[`mcmc_compare.py`](mcmc_compare.py) (step 2), [`mcmc_batch.py`](mcmc_batch.py) (step 3) and
+[`mcmc_plots.py`](mcmc_plots.py) (figures and [`results/tables.md`](results/tables.md)).
+
+## Recommendation
+
+1. **Carry one configuration dimension, not one MCMC dimension per node.** A configuration is one
+   hyperparameter draw per node. Use **(a) aligned draws**: configuration `i` uses draw `i` at every
+   node (zip, not outer product), so there are `C = M` configurations however deep the DAG is.
+   Evaluate each child with the plain batched GP posterior, so that configuration `i` of the child
+   sees the samples produced by configuration `i` of its parents (`FullyBayesianNetwork(...,
+   mode="aligned")`). Average the *utility* over MC samples and configurations at the very end,
+   exactly as BoTorch does for a single SAAS model. This is unbiased (each node's chain is fitted
+   independently, so draw `i` of every node is a draw from the joint posterior), costs `M` times a
+   single-GP network, and keeps fixed base samples, determinism and exact gradients.
+2. **(b) One draw per MC sample is equally unbiased and its cost does not grow with `M`.** For
+   EI-type acquisitions it is a fine choice when `M` is large; at equal cost it matches (a). Keep
+   (a)'s explicit configuration dimension for knowledge-gradient methods such as pKGFN, whose inner
+   value is the maximum of the *mixture* posterior mean: the average over configurations has to
+   happen inside that maximum.
+3. **Do not use SAASBO's mixture mean and variance at each node (c), or a point estimate (d), to
+   pass information down the DAG.** (c) matches each node's mean and variance but hands the child a
+   Gaussian instead of the mixture, so skewed outputs come out with the wrong tails; it also costs as
+   much as (a), because the moments need all `M` GPs. (d) understates the final output's spread by
+   11-13% and ranks candidates differently.
+4. **(e) The full outer product is exact for the given draws but costs `M^K`.** Use it only to check
+   the others on small DAGs, as here.
+5. **Batches: use Monte Carlo pending points (`X_pending`, sequential greedy), not fantasy models.**
+   For EI they pick the same point in expectation (the tower property, checked numerically below), MC
+   pending points need no `fantasize()` (which SAAS models lack), and they are cheaper.
+   STEP3_SUMMARY
+
+## Why the dimension multiplies, and how one configuration dimension avoids it
+
+`SaasFullyBayesianSingleTaskGP.posterior` calls `X.unsqueeze(MCMC_DIM)` with `MCMC_DIM = -3`
+([`fully_bayesian.py:1009`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/models/fully_bayesian.py#L1009)).
+A child node's input already carries its parent's draw dimension, so the unsqueeze adds another one
+in front of `q`, and it broadcasts against the child's own draws:
+
+```
+plain BoTorch, one SAAS GP per node (GaussianProcessNetwork)       aligned configurations (option a)
+---------------------------------------------------------------    ---------------------------------
+node 0 (root)  X: b x q x d0          -> n x b x M x q             n x b x C x q
+node 1         [x1, y0]: n x b x M x q x d1
+               unsqueeze(-3)          -> n x b x M x 1 x q x d1    child model re-indexed: batch C
+               vs. node 1's M draws   -> n x b x M x M x q         -> n x b x C x q   (config c sees c)
+node 3         [y1, y2]               -> n x b x M x M x M x M x q -> n x b x C x q
+acquisition    mean over n and every M dimension (M^4 terms)       mean over n and C (C = M terms)
+```
+
+Any set of configurations whose per-node draws are that node's draws, paired without looking at the
+draws' values, estimates the same fully Bayesian expectation as the outer product, because the
+hyperparameter posterior factorizes over nodes (each node's likelihood involves only its own
+hyperparameters, for full and partial evaluations alike). Aligned pairing uses `C = M`
+configurations; averaging it over all re-pairings gives the outer product exactly
+(`test_aligned_averaged_over_cyclic_pairings_equals_outer`).
+
+How BoTorch reduces the draw dimension for one SAAS model: `SampleReducingMCAcquisitionFunction`
+adds dimension `-1` to the sample reduction when `is_ensemble(model)`
+([`monte_carlo.py:257-262`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/acquisition/monte_carlo.py#L257-L262)),
+after the `q` reduction, so it averages **utilities** over MC samples and draws. Averaging samples
+over draws first gives different values (probe section B). `NetworkQLogEI` does the same over MC
+samples and configurations.
+
+## Step 2: the five options against the outer product
+
+Setup: the four-node Manu network of Buathong et al. (2024) (`ManufacturingGPNetwork`: nodes
+`0 -> 1 -> 3 <- 2`, inputs `x1, x2 -> node 0`, `x3, x4 -> node 2`), the synthetic BOFN benchmark
+already in this repo. Each node is a `SaasFullyBayesianSingleTaskGP` fitted with NUTS (256 warmup,
+128 samples, thinning 16: `M = 8` draws per node, ~12 s per node), from `n_init = 8` or `16` Sobol
+points, three designs each. The lengthscale draws are spread out (90th / 10th percentile ratio median
+2.2, up to 19), so the hyperparameter uncertainty is real. Option (e) enumerates all
+`8^4 = 4096` configurations; its reference sample uses independent normals per configuration, 131k
+draws per test point. Each option is scored at 64 test points with ~8192 samples per point (the bias
+check, four repeats with new base samples and, for (a), random re-pairings of the draws), and by its
+EI at 256 candidates with 128 base samples (a typical acquisition budget).
+
+![W1 distance of each option's final-output distribution to the outer product](figures/mcmc_distribution_error.png)
+
+STEP2_TABLE
+
+![Quantile errors of the final output at the three test points where the point estimate is worst](figures/mcmc_quantile_errors.png)
+
+The quantile errors show how (c) and (d) fail. (c) is right in the middle of the distribution but
+wrong in the tails, most where the output is skewed. (d) is shifted and too narrow everywhere.
+
+![EI of each option against the outer product at 256 candidates](figures/mcmc_ei_agreement.png)
+
+All options keep gradients: the autograd gradient of LogEI matches central finite differences to
+`4e-7` relative, and with fixed base samples the acquisition value at `X` is bit-for-bit the same
+after evaluating other points (an L-BFGS-B run in between). `optimize_acqf` finds the same optimum
+with (a) and (c) as the best any option found; (b) at 128 base samples and the point estimate land
+a few percent lower; (e) needed 6-12 s per optimization against 0.2-1.8 s for the others, and had to
+drop to 4 base samples per configuration to fit, which cost it accuracy.
+
+STEP2_SCALING
+
+## Step 3: batches (q > 1), MC pending points vs. fantasy models
+
+STEP3_BODY
+
+## Using it
+
+```python
+from botorch.optim import optimize_acqf
+from benchmarks.partial_kgfn.mcmc_network import FullyBayesianNetwork, NetworkQLogEI, fit_saas_node
+
+# one SAAS GP per node, all with the same number of draws (num_samples // thinning)
+models = [fit_saas_node(train_X[k], train_Y[k], warmup_steps=256, num_samples=128, thinning=16)
+          for k in range(n_nodes)]
+net = FullyBayesianNetwork(models, dag, active_input_indices, mode="aligned")   # C = M configurations
+acq = NetworkQLogEI(net, best_f=Y[:, -1].max(), n_mc=64)                       # fixed base samples
+X_next, _ = optimize_acqf(acq, bounds, q=3, num_restarts=4, raw_samples=128, sequential=True)
+```
+
+`sequential=True` is BoTorch's sequential greedy batch: after each pick it sets `X_pending`, which
+`NetworkQLogEI` samples jointly with the next candidate. For a fantasy network (e.g. a
+knowledge-gradient method), `fantasize_network` conditions every node of every configuration on
+joint fantasies, `mixture_fantasy_condition` conditions all configurations of a node on one
+fantasized value, and `grid_value` returns the maximum of the mixture posterior mean.
+
+## Caveats
+
+- **One benchmark, small nodes.** Manu has four nodes with one or two inputs each, and `M = 8`
+  draws. The bias of (c) and (d) depends on how non-Gaussian the outputs are and how spread the
+  hyperparameter draws are; both grow with fewer data (compare `n_init = 8` and `16`).
+- **Aligned pairing needs equal `M` at every node** (`configuration_indices` raises otherwise). Fit
+  every node with the same `num_samples` and `thinning`, or subsample the larger chains.
+- **With few draws the pairing itself adds variance.** At `n_init = 8`, (a) sits slightly above the
+  noise floor (W1/sd 0.023 vs. 0.014): eight configurations are a small sample of 4096. More draws,
+  or (b), reduce it.
+- **Draws are weighted equally** and fantasies do not reweight them (BoTorch does the same). An
+  observation that should shift the hyperparameter posterior only does so at the next NUTS fit.
+- **NUTS was kept small** (128 to 256 warmup steps) to keep the runner alive; the conclusions are
+  about how the draws are combined, not about the quality of the chains.
+- **pKGFN here is a simplified port**: discrete candidates (16 per node), a 64-point grid for the
+  inner maximum, plug-in means through the network for the inner value, and mixture fantasies for
+  the knowledge gradient of a fully Bayesian model (BoTorch has no reference implementation, because
+  SAAS models cannot fantasize).
+- **Bugs found along the way and fixed in this PR**: the issue 104 extra dimension (`rsample()`'s
+  default sample shape in `partial_kgfn.py`), the double input transform in
+  `GaussianProcessNetwork.condition_on_observations`, and the base-sample path of
+  `MultivariateNormalNetwork` (raises at the root, ignores base samples below it; not fixed, since
+  `mcmc_network.propagate` replaces it).
+
+## References
+
+- Balandat et al. (2020), BoTorch, NeurIPS, [arXiv:1910.06403](https://arxiv.org/abs/1910.06403), Appendix F.2.
+- Max Balandat on sequential greedy and MC pending points, [meta/Ax issue 778](https://github.com/meta/Ax/issues/778#issuecomment-1013954552).
+- Wilson, Hutter and Deisenroth (2018), Maximizing acquisition functions for Bayesian optimization, NeurIPS, [arXiv:1805.10196](https://arxiv.org/abs/1805.10196).
+- Eriksson and Jankowiak (2021), High-dimensional Bayesian optimization with sparse axis-aligned subspaces (SAASBO), UAI, [arXiv:2103.00349](https://arxiv.org/abs/2103.00349).
+- Astudillo and Frazier (2021), Bayesian optimization of function networks, NeurIPS, [arXiv:2112.15311](https://arxiv.org/abs/2112.15311).
+- Buathong, Astudillo, Frazier et al. (2024), Bayesian optimization of function networks with partial evaluations, ICML, [arXiv:2311.02146](https://arxiv.org/abs/2311.02146).

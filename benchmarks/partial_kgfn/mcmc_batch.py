@@ -205,8 +205,10 @@ def eifn_batch(models, prob, best_f: float, method: str, args, seed: int, diag: 
                                       seed=seed + 7 * i)
             inc = torch.maximum(torch.tensor(best_f), s[..., -1].max(dim=-1).values)
             acq = FantasyNetworkLogEI(fm, dag, aii, best_f=inc, n_mc=args.n_mc, seed=seed)
-            if diag is not None and i == 1:
+            if diag is not None and i == 1:  # a diagnostic, timed apart from the method
+                t0 = time.perf_counter()
                 diag.update(eifn_equivalence(net, fm, inc, Xp, prob, best_f, args, seed))
+                diag["diag_seconds"] = time.perf_counter() - t0
         picked.append(_opt(acq, prob, 1, args, seed + i))
     return torch.cat(picked)
 
@@ -274,7 +276,7 @@ def run_eifn(seed: int, method: str, args, opt: dict) -> dict:
         diag = {} if (method == "fantasy" and b == 1) else None
         t0 = time.perf_counter()
         Xb = eifn_batch(models, prob, best_f, method, args, seed=1000 * seed + b, diag=diag)
-        acq_s = time.perf_counter() - t0
+        acq_s = time.perf_counter() - t0 - (diag or {}).get("diag_seconds", 0.0)
         if diag:
             diags.append(diag)
         if method == "pending" and args.wilson:
@@ -431,6 +433,54 @@ def run_pkgfn(seed: int, method: str, args, opt: dict) -> dict:
     return {"history": hist}
 
 
+def stage_kg_check(args: argparse.Namespace) -> None:
+    """Joint fantasies (MC pending) vs. nested fantasy models for the knowledge gradient.
+
+    On each seed's initial fit, pick the best node-0 evaluation, make it pending, and
+    compute the KG of every node-0 and node-2 candidate both ways, with the run's
+    fantasy counts and with 8x (4x for the pending evaluation) as many.
+    By the tower property the two agree in expectation; this measures how closely, and
+    what each costs.
+    """
+    prob = problem()
+    out = Path(os.environ.get("KG_CHECK_OUT", OUT / "kg_check.jsonl"))
+    for seed in args.seeds:
+        X, Y, models, _ = initial_fit(prob, seed, args)
+        data = NodeData(prob, X, Y)
+        cands = node_candidates(prob, data, args.n_cand, seed=7 + seed)
+        X_grid = draw_sobol_samples(bounds=prob.bounds, n=args.grid, q=1, seed=seed + 17).squeeze(-2)
+        C = int(models[0].batch_shape[0])
+        rec = {"seed": seed}
+        for F, Fp, chunk in [(args.fantasies, args.pending_fantasies, args.chunk),
+                             (8 * args.fantasies, 4 * args.pending_fantasies, max(1, args.chunk // 8))]:
+            z = {k: draw_sobol_normal_samples(d=2, n=F, seed=seed + 31 * k) for k in range(4)}
+            zp = {k: draw_sobol_normal_samples(d=2, n=Fp, seed=seed + 37 * k + 5) for k in range(4)}
+            cf, cfp = torch.arange(F) % C, torch.arange(Fp) % C
+            kg0 = kg_values(models, prob, [], 0, cands[0], X_grid, z, zp, cf, cfp, "pending", chunk)
+            pending = [(0, cands[0][int(kg0.argmax())])]
+            res = {}
+            for k in (0, 2):
+                ck = cands[k] if k else cands[0][torch.arange(cands[0].shape[0]) != int(kg0.argmax())]
+                for method in ("pending", "fantasy"):
+                    t0 = time.perf_counter()
+                    v = kg_values(models, prob, pending, k, ck, X_grid, z, zp, cf, cfp, method, chunk)
+                    res[f"{method}_node{k}"] = {"kg": v.tolist(), "seconds": time.perf_counter() - t0}
+            a = torch.tensor(res["pending_node0"]["kg"] + res["pending_node2"]["kg"])
+            b = torch.tensor(res["fantasy_node0"]["kg"] + res["fantasy_node2"]["kg"])
+            rec[f"F{F}_Fp{Fp}"] = res | {
+                "corr": float(torch.corrcoef(torch.stack([a, b]))[0, 1]),
+                "mean_abs_diff_over_mean_abs": float((a - b).abs().mean() / a.abs().mean().clamp_min(1e-12)),
+                "same_argmax": bool(a.argmax() == b.argmax()),
+            }
+            print(f"seed {seed} F={F} Fp={Fp}: corr {rec[f'F{F}_Fp{Fp}']['corr']:.3f}, "
+                  f"|diff|/|kg| {rec[f'F{F}_Fp{Fp}']['mean_abs_diff_over_mean_abs']:.3f}, "
+                  f"same argmax {rec[f'F{F}_Fp{Fp}']['same_argmax']}, seconds pending "
+                  f"{res['pending_node0']['seconds'] + res['pending_node2']['seconds']:.1f} vs fantasy "
+                  f"{res['fantasy_node0']['seconds'] + res['fantasy_node2']['seconds']:.1f}", flush=True)
+        with out.open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+
+
 # ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
@@ -460,32 +510,34 @@ def stage_run(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--seeds", type=int, nargs="+", default=list(range(12)))
+    common.add_argument("--families", nargs="+", default=["eifn", "pkgfn"])
+    common.add_argument("--methods", nargs="+", default=["pending", "fantasy"])
+    common.add_argument("--n-init", type=int, default=8)
+    common.add_argument("--q", type=int, default=3)
+    common.add_argument("--batches", type=int, default=4)
+    common.add_argument("--budget", type=float, default=1400.0, help="pKGFN stops at this cost")
+    common.add_argument("--warmup", type=int, default=128)
+    common.add_argument("--samples", type=int, default=64)
+    common.add_argument("--thinning", type=int, default=8)
+    common.add_argument("--n-mc", type=int, default=64)
+    common.add_argument("--fantasies", type=int, default=8)
+    common.add_argument("--pending-fantasies", type=int, default=4)
+    common.add_argument("--restarts", type=int, default=4)
+    common.add_argument("--raw", type=int, default=128)
+    common.add_argument("--maxiter", type=int, default=100)
+    common.add_argument("--n-cand", type=int, default=16)
+    common.add_argument("--grid", type=int, default=64)
+    common.add_argument("--chunk", type=int, default=8)
+    common.add_argument("--wilson", action=argparse.BooleanOptionalAction, default=True)
+    common.add_argument("--force", action="store_true")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="stage", required=True)
-    r = sub.add_parser("run")
-    r.add_argument("--seeds", type=int, nargs="+", default=list(range(12)))
-    r.add_argument("--families", nargs="+", default=["eifn", "pkgfn"])
-    r.add_argument("--methods", nargs="+", default=["pending", "fantasy"])
-    r.add_argument("--n-init", type=int, default=8)
-    r.add_argument("--q", type=int, default=3)
-    r.add_argument("--batches", type=int, default=4)
-    r.add_argument("--budget", type=float, default=1400.0, help="pKGFN stops at this cost")
-    r.add_argument("--warmup", type=int, default=128)
-    r.add_argument("--samples", type=int, default=64)
-    r.add_argument("--thinning", type=int, default=8)
-    r.add_argument("--n-mc", type=int, default=64)
-    r.add_argument("--fantasies", type=int, default=8)
-    r.add_argument("--pending-fantasies", type=int, default=4)
-    r.add_argument("--restarts", type=int, default=4)
-    r.add_argument("--raw", type=int, default=128)
-    r.add_argument("--maxiter", type=int, default=100)
-    r.add_argument("--n-cand", type=int, default=16)
-    r.add_argument("--grid", type=int, default=64)
-    r.add_argument("--chunk", type=int, default=8)
-    r.add_argument("--wilson", action=argparse.BooleanOptionalAction, default=True)
-    r.add_argument("--force", action="store_true")
+    sub.add_parser("run", parents=[common], help="the batch benchmark")
+    sub.add_parser("kg-check", parents=[common], help="pKGFN: joint vs. nested fantasies")
     args = p.parse_args()
-    {"run": stage_run}[args.stage](args)
+    {"run": stage_run, "kg-check": stage_kg_check}[args.stage](args)
 
 
 if __name__ == "__main__":
