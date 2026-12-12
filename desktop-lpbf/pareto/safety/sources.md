@@ -39,6 +39,13 @@ At 2026-12-12T07:39Z, three rows from `reads/` were re-read directly from the ru
 - **UL 508A and UL 2011:** paywalled.
 - **IFC 2024 §5004.3 (ventilation of hazardous-material storage and use areas):** ICC's page returned HTTP 403.
   §5307.2 points to it.
+- **Which metals nitrogen can't inert (gate 1.10, GAS-06):** no public standard was found that says it outright.
+  NFPA 484 and 69, where it would sit, are paywalled. A search summary of
+  [AIST's *Safety First*, November 2020](https://www.aist.org/AIST/aist/AIST/Publications/safety%20first/Safety-First-November-2020.pdf)
+  says the cover gas must not react with the material and that some metals react with nitrogen, so argon is the
+  better choice (not read in full). The National Oceanic and Atmospheric Administration's CAMEO datasheet for
+  magnesium powder doesn't mention nitrogen. So GAS-06's "argon for titanium, magnesium, zirconium and lithium" is a
+  conservative program rule, not a cited requirement.
 
 ## Institutional practice for unlisted lab equipment
 

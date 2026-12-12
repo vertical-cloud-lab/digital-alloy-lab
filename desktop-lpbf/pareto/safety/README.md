@@ -6,7 +6,7 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (09:30 UTC):** `gate.py` 1.9, which fails closed after three independent reviews and screens beam-catch plates
+**Status (10:20 UTC):** `gate.py` 1.10, which fails closed after four independent reviews and screens beam-catch plates
 at the laser's power, with its stable API, the rule list and tests; `options.csv`
 v2 with 77 safety options, 63 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
 gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 17 architectures
@@ -206,7 +206,40 @@ run.** The review's probes are tests now (`test_fail_closed_19`). What a caller 
   designs keep the baseline's cord-and-plug isolation, so under 1.9 the MX100, MX100 PRO and MX120 fail ELE-05 even
   once documented. One more line fixes it. Set `electrical.isolation` to `"lockable_disconnect"` on both of
   `bought_machine()`'s designs for the 120V-35A class (in `/tmp`, all 45 machines then come out as under 1.8). Whether
-  the circuit's $1,500–5,000 estimate covers a breaker lockout or a disconnect is for that run to say.
+  the circuit's $1,500–5,000 estimate covers a breaker lockout or a disconnect is for that run to say. (Since 1.10,
+  `bought_machine()` sets the lockable disconnect itself for a hardwired circuit, so that run needs no change.)
+
+**1.10 closes 11 more gaps that a fourth independent review found in 1.9.** The review's probes are tests now
+(`test_fail_closed_110`; 18 tests pass). What a caller may notice:
+- **A powder name counts as non-reactive only if all of it is known.** Outside parentheses, every word must be a
+  known steel, nickel, cobalt, copper, tungsten or molybdenum designation, or a plain word: powder, atomized, a lot
+  or a date, a size in µm. 1.9 credited a name with one known word in it, so "W.Nr. 3.7165" (Ti-6Al-4V: the bare
+  "W" matched), "316L/TC4", "IN718/Grade 5" and "Grade 5 Co." passed. Its stainless grades also matched "319-T6", a
+  cast aluminum alloy. The deny screen now catches W.Nr. 3.xxxx light-metal numbers, titanium grades, TC4 and TA15,
+  ADC12 and A6061, EN AC-/AW- aluminum, beryllium copper ("Cu-Be", C17200) and "Alu-Bronze". Aluminum numbers in
+  parentheses count too ("316L (AA2024)"). "Et al" is no longer stripped, because "Fe et Al" hid the Al.
+- **Common names that 1.9 failed now pass:** "IN 718", "IN-718", "17/4 PH", "17–4PH", "316Ti", "316 L",
+  "UNS S31603", "Cu-Cr-Zr", "Co-Cr-Mo", "Inconel® 718", "X2CrNiMo17-12-2", "AISI 4140" and the like. Give the alloy's
+  name alone, with the supplier or lot in parentheses; a name over 200 characters is taken as reactive.
+- **Titanium, magnesium, zirconium and lithium powders need argon** (GAS-06). They react with nitrogen, and 1.9
+  passed Ti-6Al-4V and AZ91D under nitrogen. Nitrogen still counts for an aluminum alloy or a known non-reactive
+  powder. This is a conservative program rule: NFPA 484, where such a rule would sit, wasn't read.
+- **A circuit marked new that E1.0 assigns to an instrument** still needs Facilities' confirmation (ELE-02); 1.9 let
+  `new: true` override it. A circuit can't be both hardwired and on a receptacle (ELE-01).
+- **Two panels can't share a name** (LAS-05). With names stripped of spaces in 1.9, panels "lid" and "lid " shared
+  one device.
+- **`inert_gas: "none"` must state `gas.supply.connected` and `gas.process_flow_lpm`** (as 0; GAS-00).
+- **Helpers:** `laser_numbers`, `nohd_m`, `od_needed`, `od_diffuse` (including `rho`), `o2_after_release`,
+  `o2_steady` and `o2_after_hours` raise `ValueError` on a non-finite, negative or zero argument where it matters (1.9
+  returned 34.5 % O₂ for a negative release). `first_print_weeks` raises `ValueError` for a list that contains
+  itself, and `check(areas=...)` raises `ValueError` for any malformed `areas`.
+- `bought_machine(circuits=[...])` gives a hardwired circuit `isolation: "lockable_disconnect"`. The lab installs it;
+  a breaker lockout can serve.
+- **Effect on the other runs, re-run in `/tmp` with 1.10:**
+  - the optimizer's 132 gate cases at `6069ad85`: identical to 1.8 (72 strict passes, all 132 if confirmed);
+  - the controls run's 90 options at `c46b26b8`: identical, apart from one note's wording;
+  - the commercial run's 45 machines at `7f936efb`, as they are: identical to 1.8;
+  - this folder's 77 options, 17 chambers, routes and bundles: identical.
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
   design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
@@ -249,6 +282,8 @@ run.** The review's probes are tests now (`test_fail_closed_19`). What a caller 
   - 1.9: the third review's 10 findings (above): a lockable disconnect for a hardwired circuit, an allow-list for
     non-reactive powders (`known_non_reactive()`), a listing only on a bought machine, named panels and devices,
     more contradictions, and the helpers' overflow and recursion crashes.
+  - 1.10: the fourth review's 11 findings (above): the whole powder name must be known, argon for titanium and
+    magnesium, unique panel names, a new circuit's stated assignment, the "none" gas path, and validated helpers.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -272,7 +307,7 @@ the "How it was read" column says.
 | LAS-02 | laser | The design claims Class 1 in operation, either certified by the enclosure's maker for this laser power or by our own construction (then measured at every seam and window before first powder). | [21 CFR 1040.10(f)(1) protective housing; IEC 60825-1:2014 Class 1 (AEL 1.95 mW at 1070 nm, t > 100 s)](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR); IEC paywalled |
 | LAS-03 | laser | Every window an eye can reach has OD at 1070 nm >= what it can see: the full beam's Class 1 OD if it can see the direct or specular beam (and a rating for the direct beam), else the diffuse OD at its distance. A window no eye can reach still needs the direct-beam rating if the beam can reach it, since a window that burns through opens the enclosure; one rated only for diffuse light can't see the direct beam. A window that doesn't say what it sees is taken to see the direct beam (1.8), and one an eye can reach that "sees none" is checked for diffuse light (1.9). | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.6 / Appendix optical density; IEC 60825-4 (window rating); OD = log10(H0/MPE) | secondary |
 | LAS-04 | laser | The beam path is enclosed from the fiber to the plate, and the fiber ends in an affixed collimator or an interlocked connector (a bare fiber end is a ~28 m hazard). | [21 CFR 1040.10(f)(1); ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) enclosed beam path; IPG YLR data sheet (affixed 5 mm collimator up to 400 W)](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR) |
-| LAS-05 | laser | Every enclosure panel that opens without tools is interlocked so that opening it stops emission, and so is at least one panel: the chamber is opened every build to load powder and take out the part, and (f)(2) covers a panel removed during operation or maintenance whether or not it needs tools (1.8). Every panel has a name and every interlock device names the panel it is on (1.9). | [21 CFR 1040.10(f)(2) safety interlocks](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
+| LAS-05 | laser | Every enclosure panel that opens without tools is interlocked so that opening it stops emission, and so is at least one panel: the chamber is opened every build to load powder and take out the part, and (f)(2) covers a panel removed during operation or maintenance whether or not it needs tools (1.8). Every panel has a name, no two panels share one, and every interlock device names the panel it is on (1.9, 1.10). | [21 CFR 1040.10(f)(2) safety interlocks](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-06 | laser | Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count. | [ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md §2](https://www.fa.omron.co.jp/data_pdf/cat/d4ns_d4ns-sk_ds_e_9_9_csm1235.pdf) | secondary |
 | LAS-07 | laser | Each interlock device has two channels (Category 3), a safety relay or safety controller (PL >= d) takes them, and its outputs open the laser's hardware interlock loops (with a single-loop laser the second output must remove power or close a shutter, which the gate notes but can't see); the guard function reaches PLr d (ISO 13849-1), by the designer's estimate. Software may only request emission. | ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops) | secondary |
 | LAS-08 | laser | Emission resumes only after a manual reset following an interlock trip or a power loss. | [21 CFR 1040.10(f)(10) manual reset; Omron G9SE-201 manual-reset input](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
@@ -290,7 +325,7 @@ the "How it was read" column says.
 | GAS-03 | gas | Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it >= 19.5 % through a whole build. | [IFC 2024 §319.3.9 (ventilation); FT-1 day-0 plan (exhaust to the building exhaust)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.9) |
 | GAS-04 | gas | Cylinders are secured against falling, with a regulator rated for the cylinder and the gas (CGA 580 for argon); use the smallest cylinder that does the job. | IFC 2024 §5303.5.3 (not read); BYU chemical hygiene plan (smallest cylinder, strap or chain; read by PR 266) | secondary |
 | GAS-05 | gas | The chamber can't be pressurized past its rating: a rated relief, a vent that can't be closed, or a pressure switch in the supply chain. | Design rule (FT-1 README: blocked exhaust takes the box from +10 to +22 mbar in 0.23 s; structural FEA, door opens at +22 mbar) | repo |
-| GAS-06 | gas | With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point. | [IFC 2024 §319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
+| GAS-06 | gas | With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point. Titanium, magnesium, zirconium and lithium powders, and any reactive powder the gate can't name as an aluminum alloy, need argon: they react with nitrogen (1.10, a conservative program rule). | [IFC 2024 §319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2); nitrogen: AIST Safety First, Nov. 2020 (some metals react with nitrogen, so argon; via a search summary), NFPA 484 (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | secondary |
 | GAS-07 | gas | The exhaust passes a HEPA filter before it leaves the machine (condensate stays in a filter that can be changed under argon). | [IFC 2024 §319.3.7 (ancillary equipment approved for combustible powders); NFPA 484 (not read)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.7) |
 | POW-00 | powder | The design states this area's inputs in the gate's schema: booleans are true or false, every choice is one of the listed values, numbers are finite and in range, no key is unknown (a misspelling is not ignored), and nothing is inherited across a change of type. Anything else fails, and so does an input the gate can't evaluate. | gate.py design schema (1.6: fail closed, after an independent review found inputs that passed by default) | repo |
 | POW-01 | powder | A dust hazard analysis (DHA) covers the powder, the machine and its filter before first powder. | NFPA 660 (2025) Ch. 7 (DHA) and Ch. 22 (metals, 22.15 AM), which absorbed NFPA 652 and 484 (paywalled; free read needs an NFPA account) | not read (account) |
@@ -719,7 +754,7 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-### B2. Beam-catch screening at the laser's power (gate 1.9, guard_screen; Edison task d071c346 in sources.md)
+### B2. Beam-catch screening at the laser's power (gate 1.10, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -817,7 +852,7 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
   default; 1.6 fails them, and the review's probes are tests. It also found the √2 error in the NHZ, which 1.6
   corrects. A second independent review, of 1.7, found 15 more (see "1.8 closes 15 more gaps"); 1.8 fails or
   handles them, and their probes are tests too. A third, of 1.8, found 10 more (see "1.9 closes 10 more gaps"),
-  which 1.9 fails or handles. What remains:
+  which 1.9 fails or handles, and a fourth, of 1.9, found 11 more, which 1.10 fails or handles. What remains:
   - a design merged onto the baseline inherits FT-1's optics unless it restates them (f = 420 mm would change the
     LSI panel check); since 1.8 an optic left as `None` fails instead;
   - the powder screens read the name, not a materials database. Since 1.9 a non-reactive flag counts only on a name
@@ -830,6 +865,8 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
     passes LAS-05. The LSO's review of the drawings has to catch that;
   - `laser.min_stable_power_w` and the alignment power are taken as stated: a hardware cap at 1 mW with a stated
     lowest stable power of 1 mW asks only for OD 0 eyewear;
+  - other stated facts are believed too. A cylinder said to hold 1e-9 m³ passes GAS-02's full-release check, and
+    an enclosure described as a bought `commercial_class1` machine with a UL 2011 listing is treated as one;
   - with a single-loop laser, the second safety output must remove power or close a shutter; the gate notes this
     but has no field to check it, and `achieved_pl` is the designer's estimate;
   - the plate envelopes are conservative for a known alloy (FT-1's 6061 bar holds to ~2.2 kW, the envelope says
