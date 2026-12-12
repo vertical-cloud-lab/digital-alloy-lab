@@ -409,7 +409,9 @@ def build(G, gate_src, pb, reads):
                "cabinet's strict nameplate sum under 16 A, so one 20 A circuit carries it, with the PC and monitor on "
                "the laser's circuit. The HRP-150s are enclosed "
                "supplies: they go on the back panel where the HRP-600-24 was, not on rail A (check the layout in "
-               "CAD). EL-PSU-RIGHT-DIN keeps everything on DIN rail, with less margin."))
+               "CAD). EL-PSU-RIGHT-DIN keeps everything on DIN rail, with less margin. The SDR-480-24 goes on rail "
+               "B's free end, under rail A's HDR supplies, with the ducts above and below it stopped 5 mm short: "
+               "it is 125.2 mm tall and rail B's duct covers are 125.0 mm apart (out/cabinet-fit.md)."))
 
     # ---------------- FT-1V's pump-purge pump: a 120 V motor load the other rows don't carry ----------------
     PUMP_A, PUMP_TABLE_A = 7.0, 9.8          # McMaster 4396K21 listing (1/2 hp, 7 A at 115 V); NEC Table 430.248, 1/2 hp
@@ -483,10 +485,13 @@ def build(G, gate_src, pb, reads):
                f"Margin is {16 - din_cab:.1f} A against EL-PSU-RIGHT's {16 - cab_right_sdr:.1f} A, so a PC or "
                "monitor plugged into the cabinet's circuit takes it over. Rail space (fast-track/cad/out/electrical.json, "
                "FT-1: rails A and B are 481 mm long, with 443 and 327 mm used): the SDR-480-24 (85.5 x 125.2 x 128.5 "
-               "mm, Jameco's listing; 5 mm clearance each side in Mean Well's SDR manual, per a search summary) fits "
-               "rail B's 154 mm, and the SDR-120-24 (40 mm) frees 23 mm of rail A for the SDR-120-48 (40 mm) with "
-               "the 38 mm already free. Its 128.5 mm depth against the door-mounted controllers, and the 40 mm "
-               "clearance above it, are not checked in CAD."))
+               "mm, Mean Well's data sheet) fits rail B's 154 mm with Mean Well's 5 mm side gaps, and the SDR-120-24 "
+               "(40 mm) frees 23 mm of rail A for the SDR-120-48 (40 mm) with the 38 mm already free. But the "
+               "SDR-480-24 is 125.2 mm tall and rail B's duct covers are 125.0 mm apart, so it fits only with the ducts "
+               "above and below it stopped 5 mm short. Then it has 53 mm above (under rail A's HDR supplies, not under "
+               "an SDR) and 44 mm below, against the 40 and 20 mm that Mean Well's SDR manual asks for; the SDR-120s "
+               "on rail A need the same cuts (out/cabinet-fit.md). Its front stands 141 mm off the panel, inside the "
+               "187 mm to the door."))
 
     # ---------------- cords, plugs, lockout, disconnect, inrush ----------------
     r = reads["masterlock487"]

@@ -44,7 +44,11 @@ gives is labeled an estimate.
    panel (about 2 h more, estimate). An all-DIN-rail set ([`EL-PSU-RIGHT-DIN`](options.csv), $281.70) swaps only the
    heater, 24 V and stage supplies (SDR-480-24, SDR-120-24, SDR-120-48). It comes to 15.2 A without the PC and monitor,
    which passes with 0.8 A to spare as long as they stay on the laser's circuit. Both SDR-120 pages show end-of-life
-   labels. The gate uses the nameplate sum: a panel's full-load current is the sum of its loads'
+   labels. **Stop the wiring ducts short of each SDR supply.** Mean Well's SDR manual asks for 40 mm above and 20 mm
+   below. As drawn, the SDR-240-24 has 5 mm and 2 mm, and the SDR-480-24 (125.2 mm tall) won't fit between rail B's
+   duct covers, which are 125.0 mm apart. With the ducts ended 5 mm either side of each SDR, rail A's SDR gets 42 mm
+   above and 37 mm below. An SDR-480-24 on rail B's free end, under rail A's HDR supplies, gets 53 mm and 44 mm
+   ([`cabinet-fit.md`](out/cabinet-fit.md), a 2-D check from the CAD's numbers). The gate uses the nameplate sum: a panel's full-load current is the sum of its loads'
    rated input currents (NEC 409.20, NFPA 79, UL 508A practice; Edison's check agrees). Facilities may still accept the
    load figure. The **15.2 A** that [`control/power-budget.csv`](../../fast-track/control/power-budget.csv) gives for
    circuit B is used by the 120 V laser study, the gate's baseline and the optimizer. It is not a nameplate sum: only
@@ -366,6 +370,10 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   breakers (QO, BR) are UL 489 breakers with maker-specific trip curves, so about 200 A for under 1 ms is a credible
   nuisance trip but not a certain one ([Collin and Djokic 2024](https://doi.org/10.24084/repqj08.503), via Edison).
   Staged switch-on also protects the panel's breaker; a D-curve Q1 protects only the cabinet's own.
+- **The cabinet fit is a 2-D check** ([`cabinet_fit.py`](cabinet_fit.py)). It uses the CAD's rail and duct
+  positions and the catalog's device profiles, not a CAD run (cadquery isn't installed here). The SDR-480 and
+  SDR-120 take the SDR-240's clip position, since they share its 125.2 mm housing height. `EL-PSU-RIGHT`'s enclosed
+  HRP-150s aren't laid out, and the HDR supplies' own clearance rule wasn't read.
 - **Neither borrowed circuit is confirmed.** Sheet E1.0 assigns 1PA-10 and 1PA-14 to the tensile tester and the
   particle sizer. Borrowing one works only if its instrument isn't installed yet, and only until it is.
 - **The used parts' listings were not re-read today**, because eBay blocks this runner and the rig. That covers the
@@ -389,11 +397,12 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |
 | [`schedule.py`](schedule.py) → [`out/controls-schedule.md`](out/controls-schedule.md), `.json` | controls and circuits against `flat/`'s dates |
 | [`interlock_run.py`](interlock_run.py) → [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (also `python -m ftctl interlock --bought`) |
+| [`cabinet_fit.py`](cabinet_fit.py) → [`out/cabinet-fit.md`](out/cabinet-fit.md), `.json` | the DIN-rail supplies' ventilation clearance on the back panel (2-D, from the CAD's numbers) |
 | [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
 | [`edison/`](edison/) | the Edison rubber-duck query and its answer |
 | `../../fast-track/control/ftctl/hw/ylr_ac.py`, `ftctl/lasers.py`, `ftctl/interlock_bought.py`, `tests/test_ylr_ac.py`, `tests/test_interlock_bought.py` | the software, additive to `ftctl` |
 
-Rebuild: `python3 interlock_run.py && python3 power_budget.py && python3 options.py && python3 schedule.py &&
+Rebuild: `python3 interlock_run.py && python3 cabinet_fit.py && python3 power_budget.py && python3 options.py && python3 schedule.py &&
 python3 options.py`. The second
 `options.py` copies the schedule check into the rows. `options.py` reads the gate from `../safety/gate.py`, or else from the safety run's
 branch.
