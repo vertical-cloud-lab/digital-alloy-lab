@@ -1,0 +1,214 @@
+--- a/desktop-lpbf/analysis/doser-line/orc/deme_doser.py
++++ b/desktop-lpbf/analysis/doser-line/orc/deme_doser.py
+@@ -33,7 +33,7 @@
+ 
+ RHO = 2680.0
+ NU = 0.3
+-E_GPU = 1.0e7
++E_GPU = 1.0e7          # default; --E overrides (the ORC runs of 2026-12-12 used 1 MPa, see README)
+ D50, SIG = 36.0e-6, 0.36
+ EDGES = (20e-6, 30e-6, 43e-6, 63e-6)
+ 
+@@ -74,6 +74,10 @@
+ def solver_common(DEME, out, dt):
+     S = DEME.DEMSolver()
+     S.SetVerbosity("INFO")
++    # DEME 3.2: with mass properties and clump templates compiled into the kernels, real-size spheres (1e-11 kg) get
++    # non-finite velocities as soon as contacts form (found on ORC, 2026-12-12, digital-alloy-lab PR 355's branch)
++    S.DisableJitifyMassProperties()
++    S.DisableJitifyClumpTemplates()
+     S.SetOutputFormat("CSV")
+     S.SetOutputContent(["ABSV"])
+     S.SetMeshOutputFormat("VTK")
+@@ -103,7 +107,7 @@
+     """Real size, 4 mm wide (frictionless side walls), 112 mm stroke of the cord at v over a rough substrate."""
+     fr, d = psd_bins()
+     r = d / 2
+-    W = 4.0e-3
++    W = a.width_mm * 1e-3
+     stroke = (0.004 if a.smoke else 0.112)
+     gap = a.gap_um * 1e-6
+     mg_per_mm = a.mg_per_mm
+@@ -116,9 +120,15 @@
+     mc = S.LoadMaterial({"E": E_GPU, "nu": 0.49, "CoR": 0.3, "mu": 0.8, "Crr": 0.1})     # silicone cord
+     L = stroke + 0.02
+     S.InstructBoxDomainDimension((-0.006, L), (0.0, W), (-0.0002, 0.006))
+-    S.AddBCPlane([0, 0, 0], [0, 0, 1], mp)                     # the last layer (smooth; bumps below)
+-    S.AddBCPlane([0, 0, 0], [0, 1, 0], S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0}))
+-    S.AddBCPlane([0, W, 0], [0, -1, 0], S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0}))
++    # the floor and the side walls in a family of their own (5): the fixed bumps sit 10 um into the floor, and DEME 3.2
++    # aborts on contacts that overlap at the start, so bumps and planes must not meet
++    ms = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.0, "Crr": 0.0})
++    planes = S.AddExternalObject()
++    planes.AddPlane([0, 0, 0], [0, 0, 1], mp)                  # the last layer (smooth; bumps below)
++    planes.AddPlane([0, 0, 0], [0, 1, 0], ms)
++    planes.AddPlane([0, W, 0], [0, -1, 0], ms)
++    planes.SetFamily(5)
++    S.SetFamilyFixed(5)
+     # fixed 30 um bumps at 35 % cover, as dem_spread.py's substrate
+     rng = np.random.default_rng(1)
+     nb = int(0.35 * L * W / (math.pi * (13.2e-6) ** 2))
+@@ -128,6 +138,7 @@
+     bumps.SetFamily(1)
+     S.SetFamilyFixed(1)
+     S.DisableContactBetweenFamilies(1, 1)
++    S.DisableContactBetweenFamilies(1, 5)
+     # the heap in front of the cord: loose HCP fill of the three sizes, as many layers as the mass needs
+     types = [S.LoadSphereType(RHO * 4 / 3 * math.pi * ri ** 3, ri, mp) for ri in r]
+     spacing = 2.05 * r.max()
+@@ -135,24 +146,30 @@
+     n_total = int(heap_mass / RHO / np.sum(fr * 1.0) / np.average(vol_each, weights=fr / vol_each))
+     hx = 1.5e-3
+     hz = max(0.6e-3, n_total * spacing ** 3 / 0.74 / (2 * hx * W) / 2)
+-    xyz = np.array(sample_box(DEME, (0.0035, W / 2, gap + hz + 0.1e-3), (hx, W / 2 - spacing, hz), spacing))
++    # heap center 0.15 mm further from the cord than first written: nothing may touch the cord at the start
++    xyz = np.array(sample_box(DEME, (0.0037, W / 2, gap + hz + 0.1e-3), (hx, W / 2 - spacing, hz), spacing))
+     xyz = xyz[:n_total]
+     pn = fr / vol_each
+     pn /= pn.sum()
+     pick = rng.choice(3, size=len(xyz), p=pn)
+     for k in range(3):
+-        S.AddClumps(types[k], xyz[pick == k].tolist())
++        if (pick == k).any():
++            S.AddClumps(types[k], xyz[pick == k].tolist())
+     write_obj_cylinder_y(os.path.join(a.out, "cord.obj"), 0.0005, gap + 1.5e-3, 1.5e-3, -0.0005, W + 0.0005)
+     cord = S.AddWavefrontMeshObject(os.path.join(a.out, "cord.obj"), mc)
+     cord.SetFamily(10)
+     S.SetFamilyFixed(10)
++    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")   # before Initialize: DEME compiles prescriptions in
++    S.SetFamilyPrescribedAngVel(11, "0", "0", "0")
++    for f in (1, 5):
++        S.DisableContactBetweenFamilies(f, 10)
++        S.DisableContactBetweenFamilies(f, 11)
+     S.Initialize()
+     S.DoDynamics(0.01)                                          # settle
+     S.ChangeFamily(10, 11)
+-    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")
+     wall = run_frames(S, a.out, stroke / (a.v * 1e-3), 40, "strip")
+     json.dump(dict(case="strip", gap_um=a.gap_um, v_mm_s=a.v, mg_per_mm=mg_per_mm, n_particles=int(len(xyz)),
+-                   dt=dt, wall_s=wall, smoke=a.smoke), open(os.path.join(a.out, "meta.json"), "w"), indent=1)
++                   n_bumps=int(nb), width_mm=a.width_mm, E=E_GPU, dt=dt, wall_s=wall, smoke=a.smoke), open(os.path.join(a.out, "meta.json"), "w"), indent=1)
+ 
+ 
+ def push4(a, DEME):
+@@ -166,7 +183,16 @@
+     else:                                                        # a raw line_profile.npz from a doser_dem.py work dir
+         e, mg = z["edges"], z["mg"]
+         yc = 0.5 * (e[:-1] + e[1:])
+-    yc = yc - 0.5 * (yc[mg > 0.3 * mg.max()].min() + yc[mg > 0.3 * mg.max()].max())
++    if "y_start" in z:
++        # one FT-1T3 line (52 mm), cut as heap_push.line_from_case does: from the start of a primed run, else the
++        # last 52 mm with the run-out. (As first written the whole 80 mm the twin laid was pushed, past both ends of
++        # the 57 mm cord and out of the box.)
++        ys, ye = float(z["y_start"]), float(z["y_stop"])
++        lo, hi = (ys - 52.0, ys + 3.0) if "primed" in os.path.basename(a.profile) else (ye - 3.0, ye + 52.0)
++        keep = (yc >= lo) & (yc <= hi)
++        yc, mg = yc[keep] - 0.5 * (lo + hi), mg[keep]
++    else:
++        yc = yc - 0.5 * (yc[mg > 0.3 * mg.max()].min() + yc[mg > 0.3 * mg.max()].max())
+     stroke = 0.006 if a.smoke else 0.120     # the line at x -62 to the overflow slot at +58, as heap_push.py
+     dt = 0.15 * rayleigh(r.min(), E_GPU)
+     S = solver_common(DEME, a.out, dt)
+@@ -180,27 +206,35 @@
+     pn /= pn.sum()
+     m_avg = RHO * float(np.sum(pn * vol_each))
+     rng = np.random.default_rng(2)
++    # Each 1 mm bin's parcels on an HCP lattice (spacing 2.05 r_max) over the line's 8 mm footprint, lowest first: a
++    # loose column that the 0.05 s settle slumps into a heap. (As first written, parcels were dropped at random into a
++    # triangular heap and overlapped; DEME 3.2 aborts on parcels that overlap at the start.)
++    sp = 2.05 * r.max()
++    lat = np.array(DEME.HCPSampler(sp).SampleBox([0.0, 0.0, 0.0125], [4.0e-3 - sp, 0.5e-3 - sp / 2, 0.0125 - sp]))
++    lat = lat[np.lexsort((lat[:, 0], lat[:, 2]))]
+     pts, kinds = [], []
+     for y, m in zip(yc, mg):                                     # 1 mm bins of the measured line
+-        n = int(round(m * 1e-6 / m_avg))
+-        for _ in range(n):
+-            h = rng.triangular(0, 0, 1) * 2.5e-3
+-            x = rng.uniform(-1, 1) * (2.5e-3 - h) * 1.6
+-            pts.append((x, y * 1e-3 + rng.uniform(-0.5e-3, 0.5e-3), h + r.max()))
+-            kinds.append(rng.choice(3, p=pn))
+-    pts, kinds = np.array(pts), np.array(kinds)
++        n = min(int(round(m * 1e-6 / m_avg)), len(lat))
++        if n:
++            q = lat[:n].copy()
++            q[:, 1] += y * 1e-3
++            pts.append(q)
++            kinds.append(rng.choice(3, size=n, p=pn))
++    pts, kinds = np.vstack(pts), np.concatenate(kinds)
+     for k in range(3):
+-        S.AddClumps(types[k], pts[kinds == k].tolist())
++        if (kinds == k).any():
++            S.AddClumps(types[k], pts[kinds == k].tolist())
+     write_obj_cylinder_y(os.path.join(a.out, "cord.obj"), -0.0065, 1.5e-3, 1.5e-3, -0.0285, 0.0285)
+     cord = S.AddWavefrontMeshObject(os.path.join(a.out, "cord.obj"), mc)
+     cord.SetFamily(10)
+     S.SetFamilyFixed(10)
++    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")   # before Initialize: DEME compiles prescriptions in
++    S.SetFamilyPrescribedAngVel(11, "0", "0", "0")
+     S.Initialize()
+     S.DoDynamics(0.05)
+     S.ChangeFamily(10, 11)
+-    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")
+     wall = run_frames(S, a.out, stroke / (a.v * 1e-3), 24, "push")
+-    json.dump(dict(case="push4", n_particles=len(pts), cg=cg, dt=dt, wall_s=wall, smoke=a.smoke),
++    json.dump(dict(case="push4", n_particles=len(pts), cg=cg, E=E_GPU, dt=dt, wall_s=wall, smoke=a.smoke),
+               open(os.path.join(a.out, "meta.json"), "w"), indent=1)
+ 
+ 
+@@ -215,7 +249,8 @@
+     mw = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.4, "Crr": 0.1})
+     v = a.v * 1e-3
+     T = (0.5 if a.smoke else 62e-3 / v)
+-    S.InstructBoxDomainDimension((-0.03, 0.03), (-0.015, 0.015 + v * T + 0.01), (-0.01, 0.06))
++    # x to 0.05 m: the 6-turn tube, tilted 22.5 deg, reaches x = 0.040 (first written as +-0.03, which cut it off)
++    S.InstructBoxDomainDimension((-0.03, 0.05), (-0.015, 0.015 + v * T + 0.01), (-0.01, 0.06))
+     tilt = math.radians(22.5)
+     S.AddBCPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)    # the deck, world frame (tube tilted, gravity -z)
+     auger = S.AddWavefrontMeshObject(a.tube_obj, mw)           # tube in world coordinates, exit center at the origin
+@@ -232,10 +267,11 @@
+     pn /= pn.sum()
+     pick = rng.choice(3, size=len(fill), p=pn)
+     for k in range(3):
+-        S.AddClumps(types[k], fill[pick == k].tolist())
++        if (pick == k).any():
++            S.AddClumps(types[k], fill[pick == k].tolist())
+     S.Initialize()
+     wall = run_frames(S, a.out, T, 60, "doser")
+-    json.dump(dict(case="doser4", cg=cg, dt=dt, wall_s=wall, smoke=a.smoke, rpm=a.rpm, v_mm_s=a.v),
++    json.dump(dict(case="doser4", cg=cg, E=E_GPU, n_particles=int(len(fill)), dt=dt, wall_s=wall, smoke=a.smoke, rpm=a.rpm, v_mm_s=a.v),
+               open(os.path.join(a.out, "meta.json"), "w"), indent=1)
+ 
+ 
+@@ -253,7 +289,11 @@
+     ap.add_argument("--fill", help="npy of pre-fill points, meters (doser4)")
+     ap.add_argument("--rpm", type=float, default=120.0)
+     ap.add_argument("--deck-mm", type=float, default=5.0)
++    ap.add_argument("--E", type=float, default=None, help="Young's modulus, Pa (default 1e7)")
++    ap.add_argument("--width-mm", type=float, default=4.0, help="strip width (strip)")
+     a = ap.parse_args()
++    if a.E:
++        E_GPU = a.E
+     if a.v is None:
+         a.v = 20.0 if a.case == "doser4" else 40.0
+     import DEME  # noqa: E402  (pip install "DEME[cuda12]"; fails on a machine with no NVIDIA driver)
+--- a/desktop-lpbf/analysis/doser-line/orc/orc_doser.sh
++++ b/desktop-lpbf/analysis/doser-line/orc/orc_doser.sh
+@@ -2,7 +2,8 @@
+ # The doser line's GPU DEM on BYU's ORC (issue #347), following byu-vcl's hpc/byu_rc/orc.sh. Run on the login node over
+ # the claude-orc session's connection:  ssh orc 'bash -lc "bash ~/digital-alloy-lab/desktop-lpbf/analysis/doser-line/orc/orc_doser.sh <cmd>"'
+ #   setup              conda env dal-deme: python 3.11, numpy, DEME[cuda12] (DEM-Engine's wheels); makes doser4's inputs
+-#   smoke              the three cases at --smoke size, one GPU job each
++#   smoke              the three cases at --smoke size, one GPU job each (EXTRA_ARGS: more deme_doser.py options)
++# Slurm's SBATCH_* variables override the job file, e.g. SBATCH_PARTITION=m9g SBATCH_GPUS=1 for a P100
+ #   submit CASE [ARGS] one case at full size (strip | push4 | doser4)
+ #   status             the queue and the newest results
+ #   pack               tarball of ~/dal_hpc/doser-line for scp back to the runner
+@@ -26,7 +27,7 @@
+       extra=""
+       [ "$c" = push4 ] && extra="--profile $HERE/../out/dem/L3_micro_primed_profile.npz"
+       [ "$c" = doser4 ] && extra="--tube-obj $HERE/../out/dem/micro_tube_world.obj --fill $HERE/../out/dem/micro_fill_cg4.npy"
+-      (cd ~/dal_hpc && CASE=$c OUT="$ROOT/smoke_$c" HERE="$HERE" ARGS="--smoke $extra" \
++      (cd ~/dal_hpc && CASE=$c OUT="$ROOT/smoke_$c" HERE="$HERE" ARGS="--smoke $extra ${EXTRA_ARGS:-}" \
+          sbatch --export=ALL "$HERE/deme_doser.sbatch")
+     done
+     ;;

@@ -9,6 +9,8 @@ FT-1T3 plate (--width 0.112: 112 mm x 6 mm, about 4e6 spheres).
     python spread_deme.py prep --case cord_g40 [--width 0.112]   # pile and bumps (CPU)
     python spread_deme.py run  --case cord_g40 [--width 0.112]   # the GPU part; runs post at the end
     python spread_deme.py post --case cord_g40 [--width 0.112]   # spread_dem.post on the result (needs scipy)
+    python spread_deme.py run  --case cord_g40 --width 0.112 --parts 8 --part 3   # the plate as 8 strips, one per GPU
+    python spread_deme.py merge --case cord_g40 --width 0.112 --parts 8           # the 8 strips' numbers and map as one
 
 Outputs in $DEME_WORK/spread/deme_<case>[_w<mm>]/: init.npz, meta.json, final.txt (a LAMMPS dump, powder type 1,
 bumps type 2, as spread_dem.py writes), dump/d.<step>.npz frames during the stroke, progress.tsv, wall.json; post
@@ -31,20 +33,21 @@ import dem  # noqa: E402
 import spread_dem as sd  # noqa: E402
 
 F_POWDER, F_TOOL, F_TOOLMESH, F_STATIC, F_BUMP = range(5)
+W_LAMMPS = sd.W               # the LAMMPS strip's width (post() changes sd.W)
 
 
-def dirname(name, width):
-    w = "" if abs(width - sd.W) < 1e-9 else f"_w{width * 1e3:g}"
-    return "deme_" + sd.tag(name) + w
+def dirname(name, width, part=0, parts=1):
+    w = "" if abs(width - W_LAMMPS) < 1e-9 else f"_w{width * 1e3:g}"
+    return "deme_" + sd.tag(name) + w + (f"_p{part}of{parts}" if parts > 1 else "")
 
 
-def case_dir(name, width):
-    return os.path.join(dc.WORK, "spread", dirname(name, width))
+def case_dir(name, width, part=0, parts=1):
+    return os.path.join(dc.WORK, "spread", dirname(name, width, part, parts))
 
 
 def bumps(W, seed=1):
     """spread_dem.bumps() for the 0.4 mm strip; for other widths the same cover by vectorised RSA (not periodic)."""
-    if abs(W - sd.W) < 1e-9:
+    if abs(W - W_LAMMPS) < 1e-9 and seed == 1:
         return sd.bumps(seed)
     rb = sd.D_BUMP / 2
     rc = math.sqrt(rb ** 2 - sd.Z_BUMP ** 2)
@@ -55,11 +58,13 @@ def bumps(W, seed=1):
     return P[:, :2]
 
 
-def prep(name, width):
+def prep(name, width, part=0, parts=1):
+    """parts > 1: strip `part` of `parts` equal strips across `width`, each with its own pile and bumps (seeds offset
+    by 1000 x part), closed by mirror planes like the whole; merge() puts them back together."""
     c = sd.case_config(name)
-    cdir = case_dir(name, width)
+    cdir = case_dir(name, width, part, parts)
     os.makedirs(os.path.join(cdir, "dump"), exist_ok=True)
-    W, gap = width, c["gap"]
+    W, gap = width / parts, c["gap"]
     a_pile = c["pile"] * 1e-6
     h_pile = math.sqrt(a_pile / 1.2)
     l_pile = 1.2 * h_pile * 1.4
@@ -81,8 +86,8 @@ def prep(name, width):
 
     t0 = time.time()
     pos, dia = dc.rsa_pack(inside, (sd.X_START + 0.02e-3, x0p + 1.6 * l_pile, 0.0, W, 15e-6,
-                                    15e-6 + 2.2 * h_pile + 0.2e-3), d, seed=8, tries=60)
-    b = bumps(W)
+                                    15e-6 + 2.2 * h_pile + 0.2e-3), d, seed=8 + 1000 * part, tries=60)
+    b = bumps(W, seed=1 + 1000 * part)
     centers, edges = dc.size_classes(1.0)
     np.savez_compressed(os.path.join(cdir, "init.npz"), pos=pos, d=dia, cls=dc.classify(dia, edges), centers=centers,
                         edges=edges, bumps=b)
@@ -96,7 +101,8 @@ def prep(name, width):
     dt = dem.timestep(c["E"], 1.0, 0.20)
     t_settle = 0.015
     n_sp = int(sd.TRAVEL / sd.V / dt)
-    meta = dict(c, name=name, W=W, dt=dt, n_powder=len(pos), n_asked=len(d), n_bumps=len(b), pile_mm2=c["pile"],
+    meta = dict(c, name=name, W=W, width=width, part=part, parts=parts, y0=part * W, dt=dt, n_powder=len(pos),
+                n_asked=len(d), n_bumps=len(b), pile_mm2=c["pile"],
                 h_pile=h_pile, t_settle=t_settle, n_spread=n_sp, g_min=0.3 * dem.D50_V, engine="Chrono DEM-Engine",
                 z_box=max(2.6e-3, 3 * h_pile + 1e-3), pack_s=time.time() - t0,
                 side_walls="frictionless, non-cohesive planes at y = 0 and y = W")
@@ -106,10 +112,10 @@ def prep(name, width):
     return cdir, meta
 
 
-def run(name, width, device=0, sub=1.0e-4, frames=None):
-    cdir = case_dir(name, width)
+def run(name, width, device=0, sub=1.0e-4, frames=None, part=0, parts=1):
+    cdir = case_dir(name, width, part, parts)
     if not os.path.exists(os.path.join(cdir, "init.npz")):
-        prep(name, width)
+        prep(name, width, part, parts)
     meta = json.load(open(os.path.join(cdir, "meta.json")))
     ini = np.load(os.path.join(cdir, "init.npz"))
     W, gap, E, dt, t_settle = meta["W"], meta["gap"], meta["E"], meta["dt"], meta["t_settle"]
@@ -248,26 +254,66 @@ def run(name, width, device=0, sub=1.0e-4, frames=None):
     return cdir
 
 
-def post(name, width):
+def post(name, width, part=0, parts=1):
     """spread_dem.post() on this run: same measured zone, height map and numbers, with this strip's width."""
-    sd.W = width
+    sd.W = width / parts
     dem.WORK = dc.WORK
-    return sd.post(dirname(name, width))
+    return sd.post(dirname(name, width, part, parts))
+
+
+def merge(name, width, parts):
+    """The plate from its strips: area-weighted coverage, holes, solid laid and Sa, packing weighted by the gap's free
+    volume (equal strips: a plain mean), the thickness profile along x summed over strips, and one height map."""
+    rs, maps = [], []
+    for k in range(parts):
+        tagk = sd.tag(dirname(name, width, k, parts))
+        rs.append(json.load(open(os.path.join(dem.OUT, f"spread_{tagk}.json"))))
+        cdir = case_dir(name, width, k, parts)
+        maps.append((np.load(os.path.join(cdir, "heightmap.npy")), np.load(os.path.join(cdir, "covered.npy"))))
+    mean = lambda key: float(np.mean([r[key] for r in rs]))           # noqa: E731  equal-width strips
+    prof = np.mean([r["profile_um"] for r in rs], axis=0)
+    surf = np.vstack([m[0] for m in maps])
+    cov = np.vstack([m[1] for m in maps])
+    res = dict(case=dirname(name, width), tool=rs[0]["tool"], gap_um=rs[0]["gap_um"], volts=rs[0]["volts"],
+               gamma_w=rs[0]["gamma_w"], E=rs[0]["E"], pile_mm2=rs[0]["pile_mm2"], width_mm=width * 1e3, parts=parts,
+               packing_in_gap=mean("packing_in_gap"), solid_equiv_um=mean("solid_equiv_um"), coverage=float(cov.mean()),
+               empty_D50=mean("empty_D50"), Sa_um=mean("Sa_um"), profile_um=prof.tolist(),
+               profile_cv=float(np.std(prof) / max(np.mean(prof), 1e-12)),
+               strip_solid_um=[r["solid_equiv_um"] for r in rs], strip_coverage=[r["coverage"] for r in rs],
+               strip_cv_across=float(np.std([r["solid_equiv_um"] for r in rs]) / mean("solid_equiv_um")),
+               leftover_frac=mean("leftover_frac"), dose_factor_laid=mean("dose_factor_laid"),
+               n_powder=int(sum(r["n_powder"] for r in rs)), wall_s=[r["wall_s"] for r in rs],
+               heightmap_shape=list(surf.shape))
+    # streaks across the plate: solid-equivalent thickness of the top surface per 1 mm of y, from the map
+    px = 2.5e-6
+    rows = int(round(1e-3 / px))
+    top = np.where(cov, surf, 0.0)
+    nb = top.shape[0] // rows
+    res["cover_per_mm_y"] = [float(cov[i * rows:(i + 1) * rows].mean()) for i in range(nb)]
+    np.save(os.path.join(dem.OUT, f"spread_{sd.tag(dirname(name, width))}_cover_mm.npy"), np.array(res["cover_per_mm_y"]))
+    dem.save_json(f"spread_{sd.tag(dirname(name, width))}.json", res)
+    print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in res.items()
+                      if k not in ("profile_um", "cover_per_mm_y", "strip_solid_um", "strip_coverage", "wall_s")}))
+    return res, surf, cov
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["prep", "run", "post"])
+    ap.add_argument("cmd", choices=["prep", "run", "post", "merge"])
     ap.add_argument("--case", required=True)
-    ap.add_argument("--width", type=float, default=sd.W, help="strip width in m (0.112: the FT-1T3 plate)")
+    ap.add_argument("--width", type=float, default=W_LAMMPS, help="strip width in m (0.112: the FT-1T3 plate)")
     ap.add_argument("--device", type=int, default=0)
     ap.add_argument("--sub", type=float, default=1.0e-4, help="s between tool-velocity updates")
     ap.add_argument("--frames", type=int, default=None, help="frames during the stroke (default 30, 6 if W > 5 mm)")
+    ap.add_argument("--parts", type=int, default=1, help="split the width into this many strips (one job each)")
+    ap.add_argument("--part", type=int, default=0, help="which strip this job runs (0 .. parts-1)")
     a = ap.parse_args()
     if a.cmd == "prep":
-        prep(a.case, a.width)
+        prep(a.case, a.width, a.part, a.parts)
     elif a.cmd == "run":
-        run(a.case, a.width, a.device, a.sub, a.frames)
-        post(a.case, a.width)
+        run(a.case, a.width, a.device, a.sub, a.frames, a.part, a.parts)
+        post(a.case, a.width, a.part, a.parts)
+    elif a.cmd == "merge":
+        merge(a.case, a.width, a.parts)
     else:
-        post(a.case, a.width)
+        post(a.case, a.width, a.part, a.parts)

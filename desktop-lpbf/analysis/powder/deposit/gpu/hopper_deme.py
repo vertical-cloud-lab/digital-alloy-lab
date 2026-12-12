@@ -131,7 +131,7 @@ def prep(name, smoke=False):
     return cdir, meta
 
 
-def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=False):
+def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=False, refill_on=True):
     cdir = case_dir(name, smoke)
     if not os.path.exists(os.path.join(cdir, "init.npz")):
         prep(name, smoke)
@@ -257,15 +257,15 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
         near = st["z"] > z_top - 2.5e-3
         hw = 0.8 * float(halfwidth(hop, slit, z_top - 1.2e-3))
         dsep = dem.D_HI * l * 1.02
-        ins = lambda P, r: (P[:, 1] >= 0) & (P[:, 1] <= W)           # noqa: E731
+        # centers at least dsep/2 from the mirror planes, so no sphere starts inside one (as first written, y was
+        # clipped after the packing, which pushed new spheres into their neighbors: a 113 m/s divergence at real size)
+        ins = lambda P, r: (P[:, 1] >= 0.51 * dsep) & (P[:, 1] <= W - 0.51 * dsep)           # noqa: E731
         P, _ = dc.rsa_pack(ins, (-hw, hw, 0.0, W, z_top - 1.6e-3, z_top + 0.4e-3), np.full(meta["n_add"], dsep),
                            seed=1000 + k, tries=40, fixed=(np.c_[st["x"], st["y"], st["z"]][near],
                                                          np.full(int(near.sum()), dsep)))
         if len(P) == 0:
             return 0
         cnew = dc.classify(dc.refill_diameters(len(P), l, rng), edges)
-        dnew = centers[cnew]
-        P[:, 1] = np.clip(P[:, 1], 0.5005 * dnew, W - 0.5005 * dnew)       # clear of the mirror planes
         nb = solver.AddClumps([templates[i] for i in cnew], P.tolist())
         nb.SetFamily(F_POWDER)
         solver.Update()
@@ -326,7 +326,7 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
         prev_b, prev_f, n_gone_prev = mb, mf, n_gone
         if (k + 1) % n_dump == 0:
             dump(int(round(tt / dt)))
-        if q["top"].GetValue() / m_mean < 0.6 * meta["ntop_full"]:
+        if refill_on and q["top"].GetValue() / m_mean < 0.6 * meta["ntop_full"]:
             added += refill(k)
         pg.write(f"{k}\t{tt:.4f}\t{time.time() - t2:.1f}\t{solver.GetNumOwners()}\t{solver.GetNumContacts()}\n")
         pg.flush()
@@ -378,10 +378,11 @@ if __name__ == "__main__":
     ap.add_argument("--sub", type=float, default=1.0e-4, help="s between wall-velocity updates (default 0.1 ms)")
     ap.add_argument("--dump-every", type=float, default=0.005)
     ap.add_argument("--text-dumps", action="store_true", help="LAMMPS text dumps instead of npz (large)")
+    ap.add_argument("--no-refill", action="store_true", help="never top the hopper up")
     a = ap.parse_args()
     if a.cmd == "prep":
         prep(a.case, a.smoke)
     elif a.cmd == "run":
-        run(a.case, a.smoke, a.device, a.sub, a.dump_every, a.text_dumps)
+        run(a.case, a.smoke, a.device, a.sub, a.dump_every, a.text_dumps, not a.no_refill)
     else:
         post(a.case, a.smoke)
