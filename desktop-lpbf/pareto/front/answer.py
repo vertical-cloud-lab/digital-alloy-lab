@@ -129,8 +129,12 @@ def main():
     L.append(f"6. **Circuits:** every assembled front point uses plan "
              f"{'/'.join(sorted(diy.circuits.unique()))}; plan C needs Facilities to confirm 1PA-3,5 (planned for "
              f"the atomizer's heat exchanger) and 1PA-12 (planned for the MX120) are free.")
-    L.append(f"7. **A new 120 V YLR-300-AC puts first print at about {wk(l1v1)} weeks**; the used one (L1v2) at "
-             f"{wk(l1v2)} weeks.")
+    L.append(f"7. **A new 120 V YLR-300-AC puts first print at about {wk(l1v1)} weeks**: IPG quoted 10-12 weeks after order for its 500 W unit, and the process run puts the "
+             f"new 300 W at 77-105 days (`LO-LAS-01`). The used one from Seoul (L1v2, the process run's pick, `LO-LAS-02`) takes {wk(l1v2)} "
+             f"weeks at best, against {wk(k.weeks_expected)} for the knee with L1. It costs more than BYU's "
+             "card allows, so it waits for a purchase order (10-14 working days before it goes out). It also ships "
+             "from abroad (7-28 days) and is sold as is. L1, the used 400 W unit on CB 154's existing 208 V circuit, "
+             "goes on the card. So the work says the 120 V assumption costs at least two weeks.")
     if not len(bought):
         sb = safe[~safe.family.eq("diy")].sort_values("weeks_expected")
         L.append("8. **No bought machine is on the strict front.**" + ((" Those that pass the strict gate are dominated "
