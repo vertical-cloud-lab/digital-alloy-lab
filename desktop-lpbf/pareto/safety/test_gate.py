@@ -153,6 +153,22 @@ def test_window_and_panel_ratings():
     assert _fails(ch, "LAS-13")
 
 
+def test_guard_screen():
+    # 1.7: PR 266's steady-state screening at the design's power replaces 1.6's flat 300 W limit on "thick_metal"
+    g = gate.guard_screen(300, "aluminum", 6.35)
+    assert g["pass"] and 2200 < g["p_max_w"] < 2400 and g["melt_pool_mm"] < 0.5
+    assert not gate.guard_screen(300, "stainless", 3.0)["pass"]          # holds only to ~140 W
+    assert 130 < gate.guard_screen(300, "stainless", 3.0)["p_max_w"] < 150
+    assert gate.guard_screen(300, "steel", 3.0)["pass"] and not gate.guard_screen(500, "steel", 3.0)["pass"]
+    assert gate.guard_screen(500, "stainless", 6.0)["pass"] is False      # 6 mm 304 holds to ~330 W
+    # the baseline's 1/4 in. 6061 beam catch passes at 400 and 500 W, and fails at 2.5 kW
+    for p_w, ok in ((300, True), (400, True), (500, True), (2500, False)):
+        assert _fails({"laser": {"power_w": p_w}}, "LAS-13") is (not ok), p_w
+    # a maker-certified Class 1 enclosure: the maker's certification covers a stalled beam
+    b = gate.bought_machine("certified", class1_certified=True, power_w=500)
+    assert "LAS-13" not in {f["rule"] for f in gate.check(b)["areas"]["laser"]["failed"]}
+
+
 def test_field_eval_prebooked_and_bought():
     a = gate.check(gate.with_changes({"powder": {"field_eval_prebooked": True}}))["approval_weeks"]["after_assembly"]
     b = gate.check(gate.baseline())["approval_weeks"]["after_assembly"]
@@ -240,8 +256,12 @@ FAIL_CLOSED_CASES = [
                                                               {"name": "beam tube", "tool_free": True, "interlocked": True}],
                     "windows": [], "beam_path_enclosed": True}}, "LAS-01"),
     ({"enclosure": {"wall_material": "polycarbonate"}}, "LAS-01"),
-    ({"laser": {"power_w": 500}}, "LAS-13"),
     ({"laser": {"power_w": 3000}}, "LAS-13"),
+    ({"enclosure": {"scan_cone_material": "stainless", "scan_cone_thickness_mm": 3.0}}, "LAS-13"),
+    ({"enclosure": {"scan_cone_material": None}}, "LAS-13"),
+    ({"enclosure": {"scan_cone_thickness_mm": None}}, "LAS-13"),
+    ({"enclosure": {"scan_cone_material": "lead"}}, "LAS-00"),
+    ({"enclosure": {"scan_cone_thickness_mm": -1}}, "LAS-00"),
     ({"laser": {"wavelength_nm": 532}}, "LAS-00"),
     ({"laser": {"power_w": NAN}}, "LAS-00"),
     ({"enclosure": {"class1_claim": "maker_certified", "rated_power_w": NAN}}, "LAS-00"),
@@ -304,7 +324,8 @@ def test_fail_closed():
     assert gate.first_print_weeks(gate.baseline(), 4) == gate.first_print_weeks(gate.baseline(), [4, 4, 4])
     # restating every type-dependent field clears the inheritance failure
     ok = {"enclosure": {"type": "vacuum_chamber", "wall_material": "aluminum", "wall_thickness_mm": 12.7,
-                        "scan_cone_surfaces": "thick_metal", "beam_path_enclosed": True, "windows": [],
+                        "scan_cone_surfaces": "thick_metal", "scan_cone_material": "aluminum",
+                        "scan_cone_thickness_mm": 12.7, "beam_path_enclosed": True, "windows": [],
                         "access_panels": [{"name": "front door", "tool_free": True, "interlocked": True}]},
           "interlocks": {"devices": [{"part": "D4NS", "kind": "tongue_direct_opening", "channels": 2, "on": "front door"}]}}
     r = gate.check(gate.with_changes(ok))

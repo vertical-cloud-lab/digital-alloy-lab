@@ -113,6 +113,7 @@ def outer(kind: str, **kw) -> dict:
     # gate 1.6: a new enclosure type restates every field that depends on it; None means "not stated" and fails
     e = {"type": kind, "beam_path_enclosed": True, "class1_claim": "design", "rated_power_w": None,
          "wall_material": None, "wall_thickness_mm": None, "scan_cone_surfaces": None,
+         "scan_cone_material": None, "scan_cone_thickness_mm": None,                # gate 1.7
          "access_panels": [{"name": "lid", "tool_free": True, "interlocked": True},
                            {"name": "beam tube", "tool_free": True, "interlocked": True}],
          "windows": [{"name": "viewing window", "od_1070": 7.0, "eye_accessible": True, "sees": "diffuse",
@@ -205,9 +206,11 @@ opt(id="SAF-BEAMCATCH", group="beam_catch", role="fix",
     desc="Beam-catch strip: 1/4 in. 6061 over the box floor and the argon feed tube in front of the deck (y -77.5 to the wall), "
          "plus one more 67L075 on it, if the CAD's full-field beam-hit check finds them reachable",
     vendor="McMaster / Speedy Metals", parts="6061 plate 1/4 x 3 x 12 in. + 67L075", price=(25, 45, 90), ship=(0, 10, 20),
-    lead=(2, 4, 7), byu_hours=2, gate={"enclosure": {"scan_cone_surfaces": "thick_metal"}},
+    lead=(2, 4, 7), byu_hours=2, gate={"enclosure": {"scan_cone_surfaces": "thick_metal", "scan_cone_material": "aluminum",
+                                                      "scan_cone_thickness_mm": 6.35}},
     safety_notes="LAS-13: nhz.py §B puts the stalled-beam reach 96-105 mm in front of the lens axis at deck level, past the "
-                 "deck's edge (y -77.5) onto the feed tube (0.9 mm wall) and the 1.9 mm floor, which melt at cold absorptance",
+                 "deck's edge (y -77.5) onto the feed tube (0.9 mm wall) and the 1.9 mm floor, which melt at cold absorptance. "
+                 "Gate 1.7's screening (guard_screen) has 1/4 in. 6061 holding to ~2.3 kW, so it also covers a 400 or 500 W laser",
     metrics={"thickness_mm": 6.35}, status="estimate", notes="estimate (McMaster hides prices); minor machining: cut, 2 holes")
 opt(id="SAF-WIN-CAM", group="camera_window", role="fix",
     desc="Camera-port window, OD 7+ at 850-1100 nm, rated 300 W/cm² for 100 s at 1070 nm, 12 x 12 in. acrylic cut to the "

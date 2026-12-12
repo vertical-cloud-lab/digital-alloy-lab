@@ -1,5 +1,5 @@
 {
- "gate_version": "1.6",
+ "gate_version": "1.7",
  "source": {
   "run": "chamber (issue #387)",
   "branch": "claude/pareto-chamber-20261212",
@@ -16,7 +16,7 @@
    "why": [],
    "conditions": [
     "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
     "safety switches on: lid, beam tube"
    ],
    "assumptions": [
@@ -49,7 +49,7 @@
    "why": [],
    "conditions": [
     "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
     "safety switches on: lid, beam tube"
    ],
    "assumptions": [
@@ -82,7 +82,7 @@
    "why": [],
    "conditions": [
     "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
     "safety switches on: lid, beam tube"
    ],
    "assumptions": [
@@ -115,7 +115,7 @@
    "why": [],
    "conditions": [
     "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
     "safety switches on: lid, beam tube"
    ],
    "assumptions": [
@@ -171,7 +171,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
     },
     "gas": {
      "chamber_volume_l": 24.0
@@ -186,7 +188,7 @@
    "why": [],
    "conditions": [
     "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
     "safety switches on: lid, beam tube"
    ],
    "assumptions": [
@@ -242,7 +244,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
     },
     "gas": {
      "chamber_volume_l": 40.0
@@ -257,7 +261,7 @@
    "why": [],
    "conditions": [
     "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
     "safety switches on: lid, beam tube"
    ],
    "assumptions": [
@@ -313,7 +317,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
     },
     "gas": {
      "chamber_volume_l": 26.0
@@ -381,7 +387,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 12.7
     },
     "interlocks": {
      "devices": [
@@ -401,13 +409,14 @@
   {
    "option_id": "CH-08",
    "chamber": "Ideal Vacuum welded 304 chamber 12x12x16 in.",
-   "safety_pass": "yes",
-   "failed_rules": [],
-   "why": [],
-   "conditions": [
-    "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "safety switches on: front door"
+   "safety_pass": "no",
+   "failed_rules": [
+    "LAS-13"
    ],
+   "why": [
+    "LAS-13: 4.8 mm stainless under a stalled 300 W beam: the plate would reach 1681 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 249 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)"
+   ],
+   "conditions": [],
    "assumptions": [
     "as CH-07; walls >= 3 mm 304 (thickness not read)"
    ],
@@ -456,7 +465,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "stainless",
+     "scan_cone_thickness_mm": 4.8
     },
     "interlocks": {
      "devices": [
@@ -470,6 +481,56 @@
     },
     "gas": {
      "chamber_volume_l": 35.0
+    }
+   },
+   "with_beamcatch": {
+    "safety_pass": "yes",
+    "failed_rules": [],
+    "changes": {
+     "enclosure": {
+      "type": "vacuum_chamber",
+      "wall_material": "stainless",
+      "wall_thickness_mm": 4.8,
+      "scan_cone_surfaces": "thick_metal",
+      "beam_path_enclosed": true,
+      "access_panels": [
+       {
+        "name": "front door",
+        "tool_free": true,
+        "interlocked": true
+       },
+       {
+        "name": "head riser (bolted)",
+        "tool_free": false,
+        "interlocked": false
+       }
+      ],
+      "windows": [
+       {
+        "name": "camera port",
+        "od_1070": 6.0,
+        "eye_accessible": true,
+        "sees": "diffuse",
+        "distance_m": 0.2,
+        "rated_for": "diffuse"
+       }
+      ],
+      "scan_cone_material": "aluminum",
+      "scan_cone_thickness_mm": 6.35
+     },
+     "interlocks": {
+      "devices": [
+       {
+        "part": "Omron D4NS-2CF",
+        "kind": "tongue_direct_opening",
+        "channels": 2,
+        "on": "front door"
+       }
+      ]
+     },
+     "gas": {
+      "chamber_volume_l": 35.0
+     }
     }
    }
   },
@@ -531,7 +592,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "stainless",
+     "scan_cone_thickness_mm": 6.0
     },
     "interlocks": {
      "devices": [
@@ -551,13 +614,14 @@
   {
    "option_id": "CH-10",
    "chamber": "LACO 18x20 in. top-loading pot, clamped lid",
-   "safety_pass": "yes",
-   "failed_rules": [],
-   "why": [],
-   "conditions": [
-    "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "safety switches on: lid, beam tube"
+   "safety_pass": "no",
+   "failed_rules": [
+    "LAS-13"
    ],
+   "why": [
+    "LAS-13: 4.8 mm stainless under a stalled 300 W beam: the plate would reach 1681 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 249 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)"
+   ],
+   "conditions": [],
    "assumptions": [
     "the removable lid (clamped to hold pressure) and the split tube both carry switches, as FT-1",
     "walls >= 3 mm 304 (not read)"
@@ -607,7 +671,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "stainless",
+     "scan_cone_thickness_mm": 4.8
     },
     "interlocks": {
      "devices": [
@@ -628,6 +694,62 @@
     "gas": {
      "chamber_volume_l": 78.0
     }
+   },
+   "with_beamcatch": {
+    "safety_pass": "yes",
+    "failed_rules": [],
+    "changes": {
+     "enclosure": {
+      "type": "vacuum_chamber",
+      "wall_material": "stainless",
+      "wall_thickness_mm": 4.8,
+      "scan_cone_surfaces": "thick_metal",
+      "beam_path_enclosed": true,
+      "access_panels": [
+       {
+        "name": "lid",
+        "tool_free": true,
+        "interlocked": true
+       },
+       {
+        "name": "beam tube",
+        "tool_free": true,
+        "interlocked": true
+       }
+      ],
+      "windows": [
+       {
+        "name": "camera port",
+        "od_1070": 6.0,
+        "eye_accessible": true,
+        "sees": "diffuse",
+        "distance_m": 0.2,
+        "rated_for": "diffuse"
+       }
+      ],
+      "scan_cone_material": "aluminum",
+      "scan_cone_thickness_mm": 6.35
+     },
+     "interlocks": {
+      "devices": [
+       {
+        "part": "Omron D4NS-2CF",
+        "kind": "tongue_direct_opening",
+        "channels": 2,
+        "on": "lid"
+       },
+       {
+        "part": "Omron D4NS-2CF",
+        "kind": "tongue_direct_opening",
+        "channels": 2,
+        "on": "beam tube"
+       }
+      ]
+     },
+     "gas": {
+      "chamber_volume_l": 78.0
+     }
+    }
    }
   },
   {
@@ -640,8 +762,8 @@
    ],
    "why": [
     "LAS-01: enclosure type 'clear_polymer' is not an opaque laser enclosure",
-    "LAS-05: glove ports opens without tools and is not interlocked",
-    "LAS-05: antechamber door opens without tools and is not interlocked"
+    "LAS-05: panel 'glove ports' opens without tools and is not interlocked",
+    "LAS-05: panel 'antechamber door' opens without tools and is not interlocked"
    ],
    "conditions": [],
    "assumptions": [
@@ -703,7 +825,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
     },
     "gas": {
      "chamber_volume_l": 59.0
@@ -713,16 +837,17 @@
   {
    "option_id": "CH-12",
    "chamber": "MTI VGB-1 stainless vacuum glovebox, covered window, capped glove ports",
-   "safety_pass": "yes",
-   "failed_rules": [],
-   "why": [],
-   "conditions": [
-    "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "safety switches on: beam tube, viewing window cover, antechamber inner door, glove port caps"
+   "safety_pass": "no",
+   "failed_rules": [
+    "LAS-13"
    ],
+   "why": [
+    "LAS-13: 3 mm stainless under a stalled 300 W beam: the plate would reach 2958 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 141 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)"
+   ],
+   "conditions": [],
    "assumptions": [
     "as the chamber run says: an interlocked steel cover on the viewing window and switched caps on the glove ports while lasing; this also assumes a switch on the antechamber's inner door",
-    "the 3 mm 304 top and walls count as thick metal for a stalled beam (3 mm is the gate's floor)"
+    "the stalled beam can reach the 3 mm 304 floor and walls (the chamber run counted them as thick metal; gate 1.7's screening says 3 mm 304 holds only to ~140 W)"
    ],
    "approval_weeks": {
     "parallel": [
@@ -779,7 +904,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "stainless",
+     "scan_cone_thickness_mm": 3.0
     },
     "interlocks": {
      "devices": [
@@ -811,6 +938,84 @@
     },
     "gas": {
      "chamber_volume_l": 100.0
+    }
+   },
+   "with_beamcatch": {
+    "safety_pass": "yes",
+    "failed_rules": [],
+    "changes": {
+     "enclosure": {
+      "type": "metal_glovebox",
+      "wall_material": "stainless",
+      "wall_thickness_mm": 3.0,
+      "scan_cone_surfaces": "thick_metal",
+      "beam_path_enclosed": true,
+      "access_panels": [
+       {
+        "name": "beam tube",
+        "tool_free": true,
+        "interlocked": true
+       },
+       {
+        "name": "viewing window cover",
+        "tool_free": true,
+        "interlocked": true
+       },
+       {
+        "name": "glove port caps",
+        "tool_free": true,
+        "interlocked": true
+       },
+       {
+        "name": "antechamber inner door",
+        "tool_free": true,
+        "interlocked": true
+       }
+      ],
+      "windows": [
+       {
+        "name": "camera port",
+        "od_1070": 6.0,
+        "eye_accessible": true,
+        "sees": "diffuse",
+        "distance_m": 0.2,
+        "rated_for": "diffuse"
+       }
+      ],
+      "scan_cone_material": "aluminum",
+      "scan_cone_thickness_mm": 6.35
+     },
+     "interlocks": {
+      "devices": [
+       {
+        "part": "Omron D4NS-2CF",
+        "kind": "tongue_direct_opening",
+        "channels": 2,
+        "on": "beam tube"
+       },
+       {
+        "part": "Omron D4NS-2CF",
+        "kind": "tongue_direct_opening",
+        "channels": 2,
+        "on": "viewing window cover"
+       },
+       {
+        "part": "Omron D4NS-2CF",
+        "kind": "tongue_direct_opening",
+        "channels": 2,
+        "on": "antechamber inner door"
+       },
+       {
+        "part": "Banner SI-RFD (coded)",
+        "kind": "coded",
+        "channels": 2,
+        "on": "glove port caps"
+       }
+      ]
+     },
+     "gas": {
+      "chamber_volume_l": 100.0
+     }
     }
    }
   },
@@ -873,7 +1078,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
     },
     "interlocks": {
      "devices": [
@@ -904,7 +1111,7 @@
    "why": [],
    "conditions": [
     "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel)",
+    "SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)",
     "safety switches on: lid, beam tube"
    ],
    "assumptions": [
@@ -960,7 +1167,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
     },
     "gas": {
      "chamber_volume_l": 23.0
@@ -970,13 +1179,14 @@
   {
    "option_id": "CH-15",
    "chamber": "Outsourced welded 304 box, 6 mm top, front door, closed riser",
-   "safety_pass": "yes",
-   "failed_rules": [],
-   "why": [],
-   "conditions": [
-    "FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)",
-    "safety switches on: front door"
+   "safety_pass": "no",
+   "failed_rules": [
+    "LAS-13"
    ],
+   "why": [
+    "LAS-13: 3 mm stainless under a stalled 300 W beam: the plate would reach 2958 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 141 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)"
+   ],
+   "conditions": [],
    "assumptions": [
     "as CH-07; side walls >= 3 mm 304 (only the 6 mm top is stated), else keep SAF-BEAMCATCH"
    ],
@@ -1025,7 +1235,9 @@
        "distance_m": 0.2,
        "rated_for": "diffuse"
       }
-     ]
+     ],
+     "scan_cone_material": "stainless",
+     "scan_cone_thickness_mm": 3.0
     },
     "interlocks": {
      "devices": [
@@ -1039,6 +1251,56 @@
     },
     "gas": {
      "chamber_volume_l": 23.0
+    }
+   },
+   "with_beamcatch": {
+    "safety_pass": "yes",
+    "failed_rules": [],
+    "changes": {
+     "enclosure": {
+      "type": "metal_box",
+      "wall_material": "stainless",
+      "wall_thickness_mm": 3.0,
+      "scan_cone_surfaces": "thick_metal",
+      "beam_path_enclosed": true,
+      "access_panels": [
+       {
+        "name": "front door",
+        "tool_free": true,
+        "interlocked": true
+       },
+       {
+        "name": "head riser (bolted)",
+        "tool_free": false,
+        "interlocked": false
+       }
+      ],
+      "windows": [
+       {
+        "name": "camera port",
+        "od_1070": 6.0,
+        "eye_accessible": true,
+        "sees": "diffuse",
+        "distance_m": 0.2,
+        "rated_for": "diffuse"
+       }
+      ],
+      "scan_cone_material": "aluminum",
+      "scan_cone_thickness_mm": 6.35
+     },
+     "interlocks": {
+      "devices": [
+       {
+        "part": "Omron D4NS-2CF",
+        "kind": "tongue_direct_opening",
+        "channels": 2,
+        "on": "front door"
+       }
+      ]
+     },
+     "gas": {
+      "chamber_volume_l": 23.0
+     }
     }
    }
   }

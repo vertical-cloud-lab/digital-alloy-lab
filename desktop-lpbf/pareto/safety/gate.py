@@ -37,6 +37,7 @@ STABLE API (gate version 1.x; other runs may rely on these names and return shap
     gate.SCHEMA, gate.NEED_KEYS, gate.TYPE_DEPENDENT
     gate.laser_numbers(power_w=300, ...) -> dict    # MPE, Class 1 limit, NHZ, eyewear and window OD
     gate.beam_irradiance_w_cm2(power_w, distance_m) -> float   # the beam's peak irradiance past the focus
+    gate.guard_screen(power_w, material, thickness_mm) -> dict  # does a metal plate hold a stalled beam? (1.7)
     gate.bought_machine(...) -> dict                # a template for a commercial machine (the maker's enclosure,
                                                     # interlocks and chamber O2; the lab's room, gas and powder)
     gate.o2_after_release(gas_m3, space_m3) -> float, gate.o2_steady(...) -> float
@@ -58,6 +59,12 @@ no longer ignored) and a type-dependent field inherited across a type change (TY
 -00 rule (LAS-00, GAS-00, POW-00, ELE-00). An area whose check raises fails its -00 rule instead of crashing the
 caller. Keys starting with "_" are the caller's own and are ignored.
 
+LAS-13 SCREENS THE PLATE (1.7). 1.0-1.5 credited "thick_metal" (>= 6 mm Al or >= 3 mm steel or Cu) at any power, and
+1.6 only up to 300 W. 1.7 runs PR 266's steady-state screening at the design's power on the stated
+``scan_cone_material`` and ``scan_cone_thickness_mm`` (guard_screen): 1/4 in. 6061 holds to ~2.3 kW, so 400 and 500 W
+lasers pass on the baseline's beam-catch plate, while 3 mm 304 stainless (allowed by the old wording) holds only to
+~140 W. "thick_metal" without the material and thickness fails LAS-13, and both are type-dependent.
+
 DESIGN SCHEMA (all lengths in mm unless named otherwise; booleans mean "in the design", not "bought yet")
 ------------------------------------------------------------------------------------------------------
 name: str
@@ -77,8 +84,11 @@ enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_p
             beam_path_enclosed: bool          (fiber to plate, no open beam outside the enclosure)
             scan_cone_surfaces: "thick_metal" | "watched" | "rated_panel" | "thin_unwatched" | "unknown"
                           (rated_panel: give scan_cone_min_distance_m and panel_rated_w_cm2, the panel's 100 s rating)
+                          (thick_metal: give scan_cone_material, "aluminum" | "steel" | "stainless" | "copper", and
+                           scan_cone_thickness_mm; the gate screens that plate at the laser's power (guard_screen))
                           (every surface a stalled or misdirected beam can reach through the process window:
-                           thick_metal = >= 6 mm Al or >= 3 mm steel/Cu, watched = a stray-beam sensor in the chain)
+                           thick_metal = a metal plate that guard_screen() passes, watched = a stray-beam sensor in the
+                           chain)
             access_panels: [{"name", "tool_free": bool, "interlocked": bool}]
             windows: [{"name", "od_1070": float | None, "eye_accessible": bool, "sees": "direct" | "specular" |
                        "diffuse" | "none", "distance_m": float, "rated_for": "direct" | "diffuse",
@@ -140,7 +150,7 @@ import math
 import sys
 from dataclasses import dataclass
 
-GATE_VERSION = "1.6"
+GATE_VERSION = "1.7"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -218,6 +228,49 @@ def beam_irradiance_w_cm2(power_w: float, distance_m: float, m2: float = 1.1, wa
     zr = PI * w0 ** 2 / (m2 * lam)
     w = w0 * math.sqrt(1 + (distance_m / zr) ** 2) * 100
     return 2 * power_w / (PI * w ** 2)
+
+
+# Beam-catch screening (1.7): PR 266 safety_calcs.py §2's steady-state model, at the design's power.
+# rho kg/m3, c J/kgK, Tmelt C, L J/kg, k W/mK, absorptance cold, absorptance hot (molten, oxidized or sooted)
+GUARD_METALS = {
+    "aluminum": (2700, 900, 600, 397e3, 167, 0.08, 0.40),   # 6061, nhz.py (PR 266's 5052 has the same absorptances)
+    "steel": (7850, 490, 1500, 270e3, 50, 0.35, 0.60),      # PR 266 "Steel mild"
+    "stainless": (8000, 500, 1400, 270e3, 16, 0.35, 0.60),  # PR 266 "Steel 304"
+    "copper": (8960, 385, 1085, 205e3, 390, 0.05, 0.40),    # C110 handbook values; absorptances assumed as aluminum's
+}
+GUARD_R_SINK_M = 0.25      # PR 266: heat sunk 0.25 m away (a panel edge), no convection or radiation credit
+GUARD_T0_C = 20.0
+
+
+def guard_screen(power_w: float, material: str, thickness_mm: float) -> dict:
+    """Does a bare metal plate hold a stalled beam of power_w? PR 266 safety_calcs.py §2's steady-state screening,
+    run with the hot absorptance (steady state is the worst case in time, with no convection credit):
+
+    - sheet: the plate's centre rise with the heat sunk 0.25 m away, dT = a P (ln(R / t) + 0.5) / (2 pi k t), taking
+      the plate's thickness t as the heated radius (conservative for a spot smaller than t), stays below melting;
+    - pool: the melt pool under the spot, bounded by a point source on a half-space, r = a P / (2 pi k dT_melt),
+      stays within half the plate's thickness.
+
+    The surface under the spot can still melt a little; the screening is about burning through. Black-anodized,
+    painted or coated plates absorb more than these values: use "watched" or a rated panel for those. A test
+    (IEC 60825-4) decides. Returns the numbers, "pass" and "p_max_w", the highest power the plate passes at."""
+    rho, c, tm, lat, k, a_c, a_h = GUARD_METALS[material]
+    t = float(thickness_mm) / 1e3
+    dtm = tm - GUARD_T0_C
+    f = max(math.log(GUARD_R_SINK_M / t), 0.0) + 0.5
+    f /= 2 * PI * k * t
+    sheet_hot, sheet_cold = a_h * power_w * f, a_c * power_w * f
+    pool_mm = a_h * power_w / (2 * PI * k * dtm) * 1e3
+    p_sheet = dtm / (a_h * f)
+    p_pool = (t / 2) * 2 * PI * k * dtm / a_h
+    why = []
+    if sheet_hot >= dtm:
+        why.append(f"the plate would reach {GUARD_T0_C + sheet_hot:.0f} °C at hot absorptance (melts at {tm} °C)")
+    if pool_mm > thickness_mm / 2:
+        why.append(f"the melt pool reaches {pool_mm:.1f} mm, over half the {thickness_mm} mm plate")
+    return {"material": material, "thickness_mm": float(thickness_mm), "power_w": float(power_w),
+            "sheet_rise_hot_k": sheet_hot, "sheet_rise_cold_k": sheet_cold, "melt_pool_mm": pool_mm,
+            "p_max_w": min(p_sheet, p_pool), "pass": not why, "why": "; ".join(why)}
 
 
 def od_diffuse(power_w: float, distance_m: float, rho: float = 1.0) -> float:
@@ -324,7 +377,11 @@ RULES: tuple[Rule, ...] = (
     Rule("LAS-12", "laser", "An emergency stop removes laser enable, motion and heat.",
          "NFPA 79 §10.7 / ISO 13850 (paywalled, not read); PR 266 safety.md §4.4", "", "not read (paywalled)"),
     Rule("LAS-13", "laser", "A stalled or misdirected beam can't burn out: every surface reachable through the process window is "
-         "thick metal (>= 6 mm Al, >= 3 mm steel or Cu) or watched by a stray-beam sensor in the safety chain.",
+         "a metal plate that holds at the laser's power, a rated laser panel far enough from the focus, or watched by a "
+         "stray-beam sensor in the safety chain. For a plate the gate runs PR 266's steady-state screening at the "
+         "design's power with the hot absorptance: the plate, heat sunk 0.25 m away, stays below its melting point, and "
+         "the melt pool under the spot stays within half its thickness (guard_screen; 6.35 mm 6061 holds to ~2.3 kW, "
+         "3 mm 304 stainless only to ~140 W).",
          "IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; "
          "MIT stray-beam thermistors (Griggs et al. 2022, via Edison)", "", "secondary"),
     Rule("LAS-14", "laser", "Service with the guard open is Class 4: eyewear OD at 1070 nm >= the full beam's OD (the alignment "
@@ -570,6 +627,7 @@ SCHEMA = {
                   "beam_path_enclosed": B,
                   "scan_cone_surfaces": _E("thick_metal", "watched", "rated_panel", "thin_unwatched", "unknown"),
                   "scan_cone_min_distance_m": _N(0, 100, open_lo=True), "panel_rated_w_cm2": _N(0, 1e9, open_lo=True),
+                  "scan_cone_material": _E(*GUARD_METALS), "scan_cone_thickness_mm": _N(0, 1000, open_lo=True),
                   "access_panels": _L({"name": S, "tool_free": B, "interlocked": B}),
                   "windows": _L({"name": S, "od_1070": _N(0, 30), "eye_accessible": B,
                                  "sees": _E("direct", "specular", "diffuse", "none"), "distance_m": _N(0, 100, open_lo=True),
@@ -620,8 +678,8 @@ AREA_PREFIX = {"laser": "LAS", "gas": "GAS", "powder": "POW", "electrical": "ELE
 
 # Fields that depend on a type: when with_changes() changes the type, these must be restated, not inherited (1.6)
 TYPE_DEPENDENT = {
-    "enclosure.type": ("enclosure", ["wall_material", "wall_thickness_mm", "scan_cone_surfaces", "access_panels",
-                                     "windows", "beam_path_enclosed"]),
+    "enclosure.type": ("enclosure", ["wall_material", "wall_thickness_mm", "scan_cone_surfaces", "scan_cone_material",
+                                     "scan_cone_thickness_mm", "access_panels", "windows", "beam_path_enclosed"]),
     "gas.supply.kind": ("gas.supply", ["gas_m3_each", "max_release_lpm", "connected"]),
     "interlocks.logic.part": ("interlocks.logic", ["kind", "pl", "manual_reset"]),
     "interlocks.logic.kind": ("interlocks.logic", ["pl"]),
@@ -807,7 +865,7 @@ def _check_laser(d: dict, nums: dict) -> _Area:
                              "interlocked)")
         for pn in panels:
             if pn.get("tool_free", True) is not False and pn.get("interlocked") is not True:
-                a.fail("LAS-05", f"{pn.get('name', 'panel')} opens without tools and is not interlocked")
+                a.fail("LAS-05", f"panel '{pn.get('name', '?')}' opens without tools and is not interlocked")
             if pn.get("interlocked") is True and pn.get("name") not in guarded:
                 a.fail("LAS-06", f"{pn.get('name')} is marked interlocked but no safety-rated device is on it")
     # LAS-06 devices
@@ -858,9 +916,17 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     elif cone is not _MISSING and cone not in ("thick_metal", "watched"):
         a.fail("LAS-13", f"surfaces reachable through the window are '{cone}': add a thick beam-catch plate or a stray-beam "
                          "sensor in the chain")
-    elif cone == "thick_metal" and p > 300 and claim0 != "maker_certified":
-        a.fail("LAS-13", f"'thick_metal' is a 300 W screening result (PR 266 burn-through); at {p:.0f} W use rated "
-                         "panels (rated_panel) or a stray-beam sensor in the chain (watched)")
+    elif cone == "thick_metal" and claim0 != "maker_certified":
+        mat, thk = _get(d, "enclosure.scan_cone_material"), _get(d, "enclosure.scan_cone_thickness_mm")
+        if mat is None or thk is None:
+            a.fail("LAS-13", "'thick_metal' needs scan_cone_material and scan_cone_thickness_mm, so the gate can screen "
+                             f"the plate at {p:.0f} W (1.7)")
+        else:
+            g = guard_screen(p, mat, float(thk))
+            if not g["pass"]:
+                a.fail("LAS-13", f"{float(thk):g} mm {mat} under a stalled {p:.0f} W beam: {g['why']} (PR 266 "
+                                 f"steady-state screening; this plate holds to {g['p_max_w']:.0f} W): add a thicker "
+                                 "aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)")
     # LAS-14 service
     od = _get(d, "service.eyewear_od_1070")
     align_w = _get(d, "service.alignment_power_w")
@@ -1298,6 +1364,8 @@ def baseline() -> dict:
     d = ft1_as_drawn()
     d["name"] = "FT-1 baseline (300 W, Saginaw box, with the gate's fixes)"
     d["enclosure"]["scan_cone_surfaces"] = "thick_metal"
+    d["enclosure"]["scan_cone_material"] = "aluminum"           # SAF-BEAMCATCH: 1/4 in. 6061
+    d["enclosure"]["scan_cone_thickness_mm"] = 6.35
     d["enclosure"]["windows"] = [{"name": "camera port", "od_1070": 6.0, "eye_accessible": True, "sees": "diffuse",
                                   "distance_m": 0.2, "rated_for": "diffuse"}]
     d["interlocks"]["achieved_pl"] = "d"

@@ -6,7 +6,8 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (08:10 UTC):** `gate.py` 1.6, which fails closed, with its stable API, the rule list and tests; `options.csv`
+**Status (08:35 UTC):** `gate.py` 1.7, which fails closed and screens beam-catch plates at the laser's power, with
+its stable API, the rule list and tests; `options.csv`
 v2 with 77 safety options, 62 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
 gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 15 architectures
 through the gate; what assembling changes, the approval path in weeks, and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
@@ -55,8 +56,10 @@ Marshal; it is a design gate, not an approval.
   takes 1/e beam angles; FT-1's `day0/lso_numbers.py` (and this gate before 1.6) gave it 1/e² angles, which puts
   every NHZ √2 short. Either way the whole room is inside it, so the controlled area, eyewear and interlocks don't
   change, but the numbers sent to the LSO should be the corrected ones.
-- **Every architecture the chamber run considers passes the gate except the acrylic glovebox (CH-11)**, which fails
-  the opaque-wall and interlocked-panel rules (LAS-01, LAS-05); see "The chamber run's architectures through the gate".
+- **Of the chamber run's 15 architectures, 10 pass the gate as described and 4 more pass with FT-1's $58 beam-catch
+  plate.** Those four (CH-08, CH-10, CH-12, CH-15) count on 3–4.8 mm 304 stainless walls to stop a stalled beam,
+  which by PR 266's own screening hold only to 140–250 W. The acrylic glovebox (CH-11) fails the opaque-wall and
+  interlocked-panel rules (LAS-01, LAS-05). See "The chamber run's architectures through the gate".
 - **FT-1's calorimetric beam dump (L9, EKSMA 990-0820) is out of stock.** Thorlabs' LB2L ($507.50, 500 W with water)
   ships today.
 
@@ -70,6 +73,7 @@ r = gate.check(gate.with_changes({
     "enclosure": {"type": "commercial_class1", "class1_claim": "maker_certified", "rated_power_w": 500,
                   # 1.6: a new enclosure type restates what depends on it, or LAS-00 fails
                   "wall_material": "steel", "wall_thickness_mm": None, "scan_cone_surfaces": "thick_metal",
+                  "scan_cone_material": None, "scan_cone_thickness_mm": None,   # 1.7 (the maker's certification covers it)
                   "beam_path_enclosed": True, "windows": [],
                   "access_panels": [{"name": "door", "tool_free": True, "interlocked": True}]},
     "interlocks": {"devices": [{"part": "maker's door switch", "kind": "coded", "channels": 2, "on": "door"}]}}))
@@ -78,15 +82,31 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
 
 **1.6 fails closed, and that can turn a caller's pass into a fail.** An independent review of 1.5 found about 40
 inputs that passed and a dozen that crashed: `key_switch: 0`, `secured: "no"`, `listing: "CE_marked"`, a misspelled
-key, `inert_gas: "none"`, NaN, a window "rated for direct" with no rating numbers, 500 W against the 300 W
-`thick_metal` result, and more. Now `check()` validates the design first (`gate.SCHEMA`, `gate.validate()`), and each
+key, `inert_gas: "none"`, NaN, a window "rated for direct" with no rating numbers, `thick_metal` at any power, and
+more. Now `check()` validates the design first (`gate.SCHEMA`, `gate.validate()`), and each
 problem fails the area's new -00 rule (LAS-00, GAS-00, POW-00, ELE-00); an area that raises fails its -00 rule
 instead of crashing. All of the review's probes are tests now (`test_fail_closed`). What a caller may notice:
 - **Changing `enclosure.type` alone now fails LAS-00.** Restate `wall_material`, `wall_thickness_mm`,
-  `scan_cone_surfaces`, `access_panels`, `windows` and `beam_path_enclosed` (`gate.TYPE_DEPENDENT`; `None` counts
-  as stated). Ready-made `changes` for 15 chamber architectures, including the 12 in. cube (CH-07), are in
+  `scan_cone_surfaces`, `scan_cone_material`, `scan_cone_thickness_mm` (1.7), `access_panels`, `windows` and
+  `beam_path_enclosed` (`gate.TYPE_DEPENDENT`; `None` counts as stated). Ready-made `changes` for 15 chamber
+  architectures, including the 12 in. cube (CH-07), are in
   [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json). The same holds for `gas.supply.kind` and
   `interlocks.logic.part`/`kind`.
+- **What this does to the optimizer's front** (branch `claude/pareto-optimizer-20261212` at `c204d4ef`, which
+  carries gate 1.2): its 132 distinct gate cases (front, archive, knee neighbors and sensitivity rows) were re-run in
+  `/tmp` with this branch's gate. Under 1.6, 108 of the 132 "pass if confirmed" results turned to fail: every design
+  with a laser above 300 W on LAS-13, and every cube on LAS-00. Under 1.7 the 66 box designs come out as they did
+  under 1.2, and the 66 cubes fail only LAS-00. Restating the cube as CH-07 does (two lines in its
+  `gatelink.gate_design`) brings all 132 back to their 1.2 results, rule for rule:
+
+  ```python
+  cube = next(r for r in json.load(open("desktop-lpbf/pareto/safety/out/sibling-chamber-gate.json"))["results"]
+              if r["option_id"] == "CH-07")["changes"]
+  ch["enclosure"], ch["interlocks"] = cube["enclosure"], cube["interlocks"]   # in place of {"type": "vacuum_chamber"}
+  ```
+
+  The controls run (82 options, gate read live from this branch) and the commercial run (44 machines, pinned to 1.3)
+  give the same results under 1.7 as before.
 - `first_print_weeks()` returns `None` for a design that fails (a failing design drops the needs of the rules it
   fails, so its weeks looked shorter), and it accepts one number for `build_weeks`.
 - `check(d, areas=())` raises `ValueError`.
@@ -130,6 +150,10 @@ instead of crashing. All of the review's probes are tests now (`test_fail_closed
     key (the optimizer's `gatelink.needs_weeks`) still count it. Need keys are always from `gate.NEED_KEYS`.
   - 1.6: fails closed (schema validation and the -00 rules, above), the NHZ corrected by √2, and the rule fixes the
     independent review asked for.
+  - 1.7: LAS-13 screens the beam-catch plate at the design's power (`guard_screen`, PR 266's steady-state model with
+    the hot absorptance) instead of 1.6's flat 300 W limit, which no calculation supported. `thick_metal` needs
+    `scan_cone_material` and `scan_cone_thickness_mm`; the baseline states FT-1's 1/4 in. 6061 plate, which holds to
+    ~2.3 kW. 3 mm 304 stainless, which 1.0–1.6 counted as thick, holds only to ~140 W.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -161,7 +185,7 @@ the "How it was read" column says.
 | LAS-10 | laser | A visible emission indicator lights before and during emission. | [21 CFR 1040.10(f)(5) emission indicator; ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) warning systems](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-11 | laser | The laser has a remote interlock connector, and the chain is wired into it. | [21 CFR 1040.10(f)(3) remote interlock connector](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-12 | laser | An emergency stop removes laser enable, motion and heat. | NFPA 79 §10.7 / ISO 13850 (paywalled, not read); PR 266 safety.md §4.4 | not read (paywalled) |
-| LAS-13 | laser | A stalled or misdirected beam can't burn out: every surface reachable through the process window is thick metal (>= 6 mm Al, >= 3 mm steel or Cu) or watched by a stray-beam sensor in the safety chain. | IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; MIT stray-beam thermistors (Griggs et al. 2022, via Edison) | secondary |
+| LAS-13 | laser | A stalled or misdirected beam can't burn out: every surface reachable through the process window is a metal plate that holds at the laser's power, a rated laser panel far enough from the focus, or watched by a stray-beam sensor in the safety chain. For a plate the gate runs PR 266's steady-state screening at the design's power with the hot absorptance: the plate, heat sunk 0.25 m away, stays below its melting point, and the melt pool under the spot stays within half its thickness (guard_screen; 6.35 mm 6061 holds to ~2.3 kW, 3 mm 304 stainless only to ~140 W). | IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; MIT stray-beam thermistors (Griggs et al. 2022, via Edison) | secondary |
 | LAS-14 | laser | Service with the guard open is Class 4: eyewear OD at 1070 nm >= the full beam's OD (the alignment power's OD only if a hardware cap holds the laser there), a temporary controlled area and a written SOP (alignment with the guide laser or the lowest stable power). | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.4 (controlled area), §4.6 (PPE), alignment procedures; ANSI Z136.9-2013 (manufacturing environments; paywalled, not read) | secondary |
 | LAS-15 | laser | The laser is registered with BYU's laser safety program before first light. | [BYU Risk Management and Safety, Laser Safety program (page needs a BYU login; not read)](https://risk.byu.edu/ehs/shp/laser-safety) | not read (login) |
 | LAS-16 | laser | Warning signs and labels are on the machine and at the room or area entry. | [21 CFR 1040.10(g) labels; ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.7 signs](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR) |
@@ -247,7 +271,10 @@ runs the gate on FT-1's baseline with that chamber in place
 acrylic glovebox pass, on conditions:**
 - FT-1's fixes carry over;
 - every door or lid that opens without tools carries a safety switch;
-- a box with walls under 3 mm of steel keeps a beam catch;
+- a chamber whose walls don't hold a stalled 300 W beam keeps a beam catch. Gate 1.7 screens the walls
+  (`guard_screen`): 12.7 mm aluminum and 6 mm 304 hold, while 3 mm and 4.8 mm 304 don't, so CH-08, CH-10, CH-12 and
+  CH-15 pass only with SAF-BEAMCATCH. CH-09's 6 mm 304 holds to ~330 W, so it would need the catch for a 330 W or
+  larger laser;
 - any stock glass viewport on a vacuum chamber is blanked or covered.
 
 The chamber run's own notes already say CH-11 fails and CH-12 needs its covers. This is the safety run's reading,
@@ -256,21 +283,21 @@ not the chamber run's verdict, and wall thicknesses marked "not read" are assump
 <!-- BEGIN chambers -->
 | Chamber row | Architecture | Gate | Failed rules, or what it needs to pass |
 |---|---|---|---|
-| CH-01 | FT-1's Saginaw 16x12x8 box (as drawn) | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
-| CH-02 | CH-01 with the braced g4b gantry | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
-| CH-03 | CH-01 with a welded g4b gantry | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
-| CH-04 | Wiegmann SSN4161208 16x12x8, 4 clamps | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
-| CH-05 | Wiegmann SSN4201608 20x16x8, 4 clamps | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
-| CH-06 | Saginaw SCE-16148CHNFSS 16x14x8, 2 clamps, 16 ga | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
+| CH-01 | FT-1's Saginaw 16x12x8 box (as drawn) | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
+| CH-02 | CH-01 with the braced g4b gantry | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
+| CH-03 | CH-01 with a welded g4b gantry | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
+| CH-04 | Wiegmann SSN4161208 16x12x8, 4 clamps | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
+| CH-05 | Wiegmann SSN4201608 20x16x8, 4 clamps | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
+| CH-06 | Saginaw SCE-16148CHNFSS 16x14x8, 2 clamps, 16 ga | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
 | CH-07 | Ideal Vacuum 12 in. aluminum cube, head on a closed riser | pass | safety switches on: front door |
-| CH-08 | Ideal Vacuum welded 304 chamber 12x12x16 in. | pass | safety switches on: front door |
+| CH-08 | Ideal Vacuum welded 304 chamber 12x12x16 in. | pass with SAF-BEAMCATCH | its own walls: LAS-13: 4.8 mm stainless under a stalled 300 W beam: the plate would reach 1681 °C at hot absorptance (melts at 1400 °C) (PR 266 steady-state screening; this plate holds to 249 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched). Passes with 1/4 in. 6061 in the stalled beam's reach |
 | CH-09 | Lesker BX1616S 16 in. box chamber | pass | safety switches on: front door |
-| CH-10 | LACO 18x20 in. top-loading pot, clamped lid | pass | safety switches on: lid, beam tube |
-| CH-11 | Cleatech 2500-2-A acrylic glovebox | fail | LAS-01: enclosure type 'clear_polymer' is not an opaque laser enclosure; LAS-05: glove ports opens without tools and is not interlocked; LAS-05: antechamber door opens without tools and is not interlocked |
-| CH-12 | MTI VGB-1 stainless vacuum glovebox, covered window, capped glove ports | pass | safety switches on: beam tube, viewing window cover, antechamber inner door, glove port caps |
+| CH-10 | LACO 18x20 in. top-loading pot, clamped lid | pass with SAF-BEAMCATCH | its own walls: LAS-13: 4.8 mm stainless under a stalled 300 W beam: the plate would reach 1681 °C at hot absorptance (melts at 1400 °C) (PR 266 steady-state screening; this plate holds to 249 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched). Passes with 1/4 in. 6061 in the stalled beam's reach |
+| CH-11 | Cleatech 2500-2-A acrylic glovebox | fail | LAS-01: enclosure type 'clear_polymer' is not an opaque laser enclosure; LAS-05: panel 'glove ports' opens without tools and is not interlocked; LAS-05: panel 'antechamber door' opens without tools and is not interlocked |
+| CH-12 | MTI VGB-1 stainless vacuum glovebox, covered window, capped glove ports | pass with SAF-BEAMCATCH | its own walls: LAS-13: 3 mm stainless under a stalled 300 W beam: the plate would reach 2958 °C at hot absorptance (melts at 1400 °C) (PR 266 steady-state screening; this plate holds to 141 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched). Passes with 1/4 in. 6061 in the stalled beam's reach |
 | CH-13 | 80/20 frame with 6.35 mm 6061 panels, front door | pass | safety switches on: front door, beam tube |
-| CH-14 | Outsourced 1.9 mm 304 sheet tub, 9.5 mm 6061 lid | pass | SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel); safety switches on: lid, beam tube |
-| CH-15 | Outsourced welded 304 box, 6 mm top, front door, closed riser | pass | safety switches on: front door |
+| CH-14 | Outsourced 1.9 mm 304 sheet tub, 9.5 mm 6061 lid | pass | SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves); safety switches on: lid, beam tube |
+| CH-15 | Outsourced welded 304 box, 6 mm top, front door, closed riser | pass with SAF-BEAMCATCH | its own walls: LAS-13: 3 mm stainless under a stalled 300 W beam: the plate would reach 2958 °C at hot absorptance (melts at 1400 °C) (PR 266 steady-state screening; this plate holds to 141 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched). Passes with 1/4 in. 6061 in the stalled beam's reach |
 <!-- END chambers -->
 
 ## What assembling, rather than buying, changes

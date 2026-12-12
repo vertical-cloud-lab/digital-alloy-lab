@@ -1,5 +1,5 @@
 {
- "gate_version": "1.6",
+ "gate_version": "1.7",
  "options": {
   "SAF-SW-D4NS": {
    "changes": {},
@@ -191,7 +191,9 @@
   "SAF-BEAMCATCH": {
    "changes": {
     "enclosure": {
-     "scan_cone_surfaces": "thick_metal"
+     "scan_cone_surfaces": "thick_metal",
+     "scan_cone_material": "aluminum",
+     "scan_cone_thickness_mm": 6.35
     }
    },
    "areas": [
@@ -342,6 +344,8 @@
      "wall_material": "laser_panel",
      "wall_thickness_mm": 3.2,
      "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
      "access_panels": [
       {
        "name": "lid",
@@ -384,6 +388,8 @@
      "wall_material": "laser_panel",
      "wall_thickness_mm": null,
      "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
      "access_panels": [
       {
        "name": "lid",
@@ -426,6 +432,8 @@
      "wall_material": "steel",
      "wall_thickness_mm": 1.0,
      "scan_cone_surfaces": "thin_unwatched",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
      "access_panels": [
       {
        "name": "lid",
@@ -470,6 +478,8 @@
      "wall_material": "laser_panel",
      "wall_thickness_mm": null,
      "scan_cone_surfaces": "rated_panel",
+     "scan_cone_material": null,
+     "scan_cone_thickness_mm": null,
      "access_panels": [
       {
        "name": "lid",

@@ -9,8 +9,10 @@ it, states what it assumes, and runs gate.check() on FT-1's baseline with that c
     python desktop-lpbf/pareto/safety/siblings.py     -> out/sibling-chamber-gate.json, and a table on stdout
 
 Carried over from the baseline in every case: FT-1's fixes (camera port window behind a baffle, signs, the O2 strobe,
-one cylinder connected), the G9SE relay and the laser's two hardware interlock loops. A chamber with walls under
-3 mm of steel or 6 mm of aluminum keeps SAF-BEAMCATCH, re-sized for that box by nhz.py's stalled-beam reach.
+one cylinder connected), the G9SE relay and the laser's two hardware interlock loops. A chamber marked catch=True
+keeps SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for that box); one marked catch=False relies on
+its own walls, which gate 1.7 screens at the laser's power (guard_screen). Where those walls don't hold, the table also
+shows the result with SAF-BEAMCATCH added.
 """
 from __future__ import annotations
 
@@ -42,7 +44,8 @@ def _devices(*names, part=D4NS, kind="tongue_direct_opening"):
 
 
 def _enc(etype="metal_box", wall="stainless", t=1.9, cone="thick_metal", panels=None, windows=None, enclosed=True):
-    """A chamber's enclosure fields. Gate 1.6 asks a new enclosure type to restate every field that depends on it."""
+    """A chamber's enclosure fields. Gate 1.6 asks a new enclosure type to restate every field that depends on it; the
+    scan-cone plate (gate 1.7) is filled in below from each row's catch flag."""
     base = gate.baseline()["enclosure"]
     e = {"type": etype, "wall_material": wall, "wall_thickness_mm": t, "scan_cone_surfaces": cone,
          "beam_path_enclosed": enclosed,
@@ -110,7 +113,8 @@ CHAMBERS = [
                   "gas": {"chamber_volume_l": 100.0}},
          assume=["as the chamber run says: an interlocked steel cover on the viewing window and switched caps on the "
                  "glove ports while lasing; this also assumes a switch on the antechamber's inner door",
-                 "the 3 mm 304 top and walls count as thick metal for a stalled beam (3 mm is the gate's floor)"]),
+                 "the stalled beam can reach the 3 mm 304 floor and walls (the chamber run counted them as thick "
+                 "metal; gate 1.7's screening says 3 mm 304 holds only to ~140 W)"]),
     dict(id="CH-13", short="80/20 frame with 6.35 mm 6061 panels, front door", catch=False,
          changes={"enclosure": _enc("metal_box", "aluminum", 6.35,
                                     panels=_panels(("front door", True, True), ("beam tube", True, True))),
@@ -128,22 +132,40 @@ CHAMBERS = [
 ]
 
 
+CATCH_PLATE = ("aluminum", 6.35)        # SAF-BEAMCATCH: 1/4 in. 6061
+for _c in CHAMBERS:                      # gate 1.7: the plate a stalled beam reaches, from the catch flag
+    _e = _c["changes"].get("enclosure")
+    if _e is not None:
+        _e["scan_cone_material"], _e["scan_cone_thickness_mm"] = (
+            CATCH_PLATE if _c["catch"] else (_e["wall_material"], _e["wall_thickness_mm"]))
+
+
+def _check(c: dict, changes: dict) -> tuple[dict, dict]:
+    d = gate.with_changes(changes)
+    d["name"] = f"{c['id']}: {c['short']}"
+    return d, gate.check(d)
+
+
 def run() -> list[dict]:
     out = []
     for c in CHAMBERS:
-        d = gate.with_changes(c["changes"])
-        d["name"] = f"{c['id']}: {c['short']}"
-        r = gate.check(d)
+        d, r = _check(c, c["changes"])
         why = [f"{f['rule']}: {f['why']}" for a in r["areas"].values() for f in a["failed"]]
         conditions = ["FT-1's fixes carried over (camera window behind a baffle, signs, O2 strobe, one cylinder)"]
         if c["catch"]:
-            conditions.append("SAF-BEAMCATCH re-sized for this box (walls under 3 mm steel)")
+            conditions.append("SAF-BEAMCATCH re-sized for this box (its walls don't hold a stalled beam by themselves)")
         dev = d["interlocks"]["devices"]
         conditions.append("safety switches on: " + ", ".join(x["on"] for x in dev))
-        out.append({"option_id": c["id"], "chamber": c["short"], "safety_pass": "yes" if r["pass"] else "no",
-                    "failed_rules": r["failed_rules"], "why": why, "conditions": conditions if r["pass"] else [],
-                    "assumptions": c["assume"],
-                    "approval_weeks": r["approval_weeks"], "changes": c["changes"]})
+        row = {"option_id": c["id"], "chamber": c["short"], "safety_pass": "yes" if r["pass"] else "no",
+               "failed_rules": r["failed_rules"], "why": why, "conditions": conditions if r["pass"] else [],
+               "assumptions": c["assume"], "approval_weeks": r["approval_weeks"], "changes": c["changes"]}
+        if not r["pass"] and not c["catch"] and "LAS-13" in r["failed_rules"]:
+            ch2 = copy.deepcopy(c["changes"])
+            ch2["enclosure"]["scan_cone_material"], ch2["enclosure"]["scan_cone_thickness_mm"] = CATCH_PLATE
+            _, r2 = _check(c, ch2)
+            row["with_beamcatch"] = {"safety_pass": "yes" if r2["pass"] else "no", "failed_rules": r2["failed_rules"],
+                                     "changes": ch2}
+        out.append(row)
     return out
 
 
@@ -157,7 +179,9 @@ def main():
     with open(HERE / "out" / "sibling-chamber-gate.json", "w") as fh:
         json.dump(doc, fh, indent=1)
     for r in res:
-        print(f"{r['option_id']}  {r['safety_pass']:3s}  {r['chamber'][:60]:60s}  {', '.join(r['failed_rules'])}")
+        wc = r.get("with_beamcatch")
+        extra = f"  (with SAF-BEAMCATCH: {wc['safety_pass']})" if wc else ""
+        print(f"{r['option_id']}  {r['safety_pass']:3s}  {r['chamber'][:60]:60s}  {', '.join(r['failed_rules'])}{extra}")
     return res
 
 
@@ -165,12 +189,15 @@ def table() -> str:
     """Markdown table for the README."""
     lines = ["| Chamber row | Architecture | Gate | Failed rules, or what it needs to pass |", "|---|---|---|---|"]
     for r in run():
+        wc = r.get("with_beamcatch")
         if r["safety_pass"] == "yes":
             what = "; ".join(r["conditions"][1:])
         else:
             what = "; ".join(r["why"])
-        lines.append(f"| {r['option_id']} | {r['chamber']} | {'pass' if r['safety_pass'] == 'yes' else 'fail'} | "
-                     f"{what.replace('|', '/')} |")
+        verdict = "pass" if r["safety_pass"] == "yes" else "fail"
+        if wc and wc["safety_pass"] == "yes":
+            verdict, what = "pass with SAF-BEAMCATCH", f"its own walls: {what}. Passes with 1/4 in. 6061 in the stalled beam's reach"
+        lines.append(f"| {r['option_id']} | {r['chamber']} | {verdict} | {what.replace('|', '/')} |")
     return "\n".join(lines)
 
 
