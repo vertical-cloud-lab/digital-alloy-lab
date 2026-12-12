@@ -51,7 +51,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **AlSi10Mg:** the fastest set with margins is **258 W, 1.25 m/s, 101 µm hatch, 30 µm layers**: 68 J/mm³,
      **13.7 cm³/h**. It needs **297 W at the laser (99 % of rating)**.
    - **316L (estimate):** the set is limited by laser power: 261 W, 1.20 m/s, 67 µm hatch, 8.7 cm³/h. It would be
-     9.7 cm³/h with no loss.
+     9.7 cm³/h with no loss. Its 109 J/mm³ is above the 60–100 J/mm³ the literature uses (Edison's review).
+     A 152 µm spot (0.95 m/s, 91 µm hatch) brings it to 101 J/mm³ at 9.3 cm³/h.
    - **The fix: a coated cover slide.** No catalog part fits the drawn Ø101.6 × 1.0 mm holder with a 1064 nm
      V-coat, so there are two routes (Edmund read live through the lab rig at 07:25Z):
      - **Edmund 29-621** ([LO-WIN-01](options.csv)): a Ø100 × 2 mm NIR II slide, ≤ 1 % a face, $755 each. It needs
