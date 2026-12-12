@@ -2,7 +2,8 @@
 # Gradients of MC-pending vs. fantasy acquisitions late in a run (issue 343; see grad_check.py).
 #   ARRAY=0-47 orc.sh submit job SHA grad_check.sbatch
 # The array index is the seed; q = 2, 4 and 8 run side by side, one core each.
-# Environment: RUN, CODE (set by orc.sh), QS (default "2 4 8").
+# Environment: RUN, CODE (set by orc.sh), QS (default "2 4 8"), TAG (suffix for the provenance
+# file when only some q of a seed are rerun, e.g. after the first array ran out of memory).
 #SBATCH --job-name=dal343-grad-check
 #SBATCH --constraint=zen3
 #SBATCH --nodes=1
@@ -37,7 +38,7 @@ for l in "${logs[@]}"; do
     sed -i -e "s#$HOME#~#g" -e "s#\b$USER\b#<user>#g" -e "s#\b$(id -u)\b#<uid>#g" "$OUT/logs/$l"
 done
 python "$CODE/benchmarks/partial_kgfn/orc/provenance.py" --run "$RUN" --code "$CODE" \
-    --out "$OUT/provenance/grad_check_seed$SEED.json" --start "$START" --end "$END" --codes "${codes[*]}" \
+    --out "$OUT/provenance/grad_check_seed$SEED${TAG:-}.json" --start "$START" --end "$END" --codes "${codes[*]}" \
     --inputs "${inputs[@]}" "out/step3/init/seed$SEED.json" "out/step3/optimum.json" \
     --outputs "$OUT" --glob "${globs[@]}" --logs "$OUT/logs" --log-glob "${logs[@]}" \
     --commands "${cmds[@]}"
