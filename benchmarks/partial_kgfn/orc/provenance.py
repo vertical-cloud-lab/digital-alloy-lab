@@ -52,19 +52,21 @@ def main() -> None:
     a.add_argument("--codes", default="")
     a.add_argument("--inputs", nargs="*", default=[])
     a.add_argument("--outputs", nargs="*", default=[], help="folders searched with --glob")
-    a.add_argument("--glob", default="*")
+    a.add_argument("--glob", nargs="+", default=["*"], help="patterns relative to each --outputs folder")
     a.add_argument("--logs", nargs="*", default=[])
-    a.add_argument("--log-glob", default="*")
+    a.add_argument("--log-glob", nargs="+", default=["*"])
     a.add_argument("--commands", nargs="*", default=[])
     args = a.parse_args()
     run = Path(args.run).resolve()
 
     outputs: list[Path] = []
     for d in args.outputs:
-        outputs += list(Path(d).resolve().rglob(args.glob))
+        for g in args.glob:
+            outputs += list(Path(d).resolve().glob(g))
     logs: list[Path] = []
     for d in args.logs:
-        logs += list(Path(d).resolve().rglob(args.log_glob))
+        for g in args.log_glob:
+            logs += list(Path(d).resolve().glob(g))
     commit = (Path(args.code) / "COMMIT").read_text().strip()
     env_dir = run / "env"
     env = {p.name: {"sha256": sha256(p), "bytes": p.stat().st_size}

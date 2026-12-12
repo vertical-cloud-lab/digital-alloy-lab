@@ -5,7 +5,8 @@
 # The array index is the seed. Environment: RUN (this session's folder on ORC), CODE (the
 # code snapshot: benchmarks/ at one commit, with that commit in CODE/COMMIT), FAMILY,
 # EXTRA (extra arguments for every run, e.g. for a smoke test), RUNS (override the run list),
-# OUTNAME (output folder under RUN/out, default step3).
+# OUTNAME (output folder under RUN/out, default step3), TAG (suffix for the provenance file
+# when RUNS is a different group of runs for the same seed).
 #SBATCH --job-name=dal343-step3
 #SBATCH --constraint=zen3
 #SBATCH --nodes=1
@@ -34,8 +35,13 @@ RUNS="${RUNS:-$DEFAULT_RUNS}"
 
 pids=()
 cmds=()
+globs=()
+logglobs=()
 for r in $RUNS; do
     IFS=: read -r method q nodes <<< "$r"
+    tag=""; [ "$nodes" != saas ] && tag="_$nodes"
+    globs+=("q${q}/${method}${tag}_seed${SEED}.json")
+    logglobs+=("${method}_q${q}_${nodes}_seed${SEED}.log")
     log="$LOGS/${method}_q${q}_${nodes}_seed${SEED}.log"
     cmd="python -m benchmarks.partial_kgfn.orc.step3 run --out $OUT_REL --family $FAMILY --method $method --q $q --nodes $nodes --seed $SEED ${EXTRA:-}"
     cmds+=("$cmd")
@@ -48,14 +54,15 @@ for p in "${pids[@]}"; do
 done
 END="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 # scrub home paths, the username and the user id from the logs before they are hashed
-for f in "$LOGS"/*_seed"${SEED}".log; do
+for g in "${logglobs[@]}"; do
+    f="$LOGS/$g"; [ -f "$f" ] || continue
     sed -i -e "s#$HOME#~#g" -e "s#\b$USER\b#<user>#g" -e "s#\b$(id -u)\b#<uid>#g" "$f"
 done
 
 python "$CODE/benchmarks/partial_kgfn/orc/provenance.py" \
-    --run "$RUN" --code "$CODE" --out "$OUT/provenance/step3_${FAMILY}_seed${SEED}.json" \
+    --run "$RUN" --code "$CODE" --out "$OUT/provenance/step3_${FAMILY}${TAG:-}_seed${SEED}.json" \
     --start "$START" --end "$END" --codes "${codes[*]}" \
-    --outputs "$OUT/$FAMILY" --glob "*_seed${SEED}.json" --logs "$LOGS" --log-glob "*_seed${SEED}.log" \
+    --outputs "$OUT/$FAMILY" --glob "${globs[@]}" --logs "$LOGS" --log-glob "${logglobs[@]}" \
     --inputs "$OUT/init/seed${SEED}.json" "$OUT/optimum.json" \
     --commands "${cmds[@]}"
 echo "seed $SEED $FAMILY: exit codes ${codes[*]}"

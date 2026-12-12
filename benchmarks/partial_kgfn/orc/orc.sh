@@ -78,6 +78,8 @@ sed -i -e \"s#\$HOME#~#g\" -e \"s#\\b\$USER\\b#<user>#g\" out/step3/init/fit_see
         extra=()
         [ -n "$dep" ] && extra+=(--dependency="$dep")
         [ -n "${TIME:-}" ] && extra+=(--time="$TIME")
+        [ -n "${CPUS:-}" ] && extra+=(--cpus-per-task="$CPUS")
+        [ -n "${MEM:-}" ] && extra+=(--mem="$MEM")
         sbatch "${common[@]}" "${extra[@]}" --job-name="dal343-$fam" --array="$array" \
             --export=ALL,RUN="$RUN",CODE="$d",FAMILY="$fam" "$here/step3.sbatch"
         ;;
@@ -88,6 +90,7 @@ sed -i -e \"s#\$HOME#~#g\" -e \"s#\\b\$USER\\b#<user>#g\" out/step3/init/fit_see
         [ -n "${MEM:-}" ] && extra+=(--mem="$MEM")
         [ -n "${CPUS:-}" ] && extra+=(--cpus-per-task="$CPUS")
         [ -n "${ARRAY:-}" ] && extra+=(--array="$ARRAY")
+        [ -n "${DEPENDENCY:-}" ] && extra+=(--dependency="$DEPENDENCY")
         sbatch "${common[@]}" "${extra[@]}" "$here/$script" "$@"
         ;;
     *) die "submit init|step3|job" ;;
