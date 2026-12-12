@@ -5,7 +5,7 @@ are in [`options.csv`](options.csv): `area = electrical` for circuits and suppli
 There are 90 rows. The 59 that change something the safety run's gate (`gate.py` 1.8) models were checked with it
 (55 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
 and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 124 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 125 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first

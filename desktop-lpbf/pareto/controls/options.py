@@ -519,8 +519,11 @@ def build(G, gate_src, pb, reads):
         function_metrics=metrics(circuits_needed=0, peak_current="20 A cord rating",
                                  integration_hours="0.5 h (estimate)"),
         status="estimate", source_url=PB_URL, read_utc="2026-12-12T07:00Z",
-        notes="Price not read (estimate). The laser's own cord: an IEC C19 to 5-20P 12 AWG cord, $35.59 (Tripp "
-              "Lite P049-010, search result) if the YLR-300-AC has a C20 inlet (not confirmed).")
+        notes="Field-wired cord and plug not priced (estimate). A bought alternative: a panel-mount IEC C20 inlet on "
+              "the cabinet (not priced) and L-com's OWN520C19-20-6F, a 6 ft 5-20P to C19 cord, 12 AWG SJTOW, 20 A "
+              f"125 V, ${float(reads['lcom_520c19']['price_usd']):.2f}, 79 available (opened 09:26Z; the page shows "
+              "no UL or CSA mark, so check the cord's own marking). The same cord fits the laser if the YLR-300-AC "
+              "has a C20 inlet (not confirmed); Tripp Lite's P049-010 is $35.59 (search result).")
     # The gate's ELE-08 route for an assembled machine (baseline: custom_test_data -> the TEST_DATA need): the
     # test record itself, and a tester if BYU has none.
     rt, rf = reads["fluke1507_teq"], reads["fluke1507_fluke"]
