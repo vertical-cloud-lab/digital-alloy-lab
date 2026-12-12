@@ -12,11 +12,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 
 - **Laser:** the YLR-300-AC runs on 120 V (8.8 A), but CB 154 has no free 120 V circuit: the machine needs two
   120 V 20 A circuits (1PA-12 if the MX120 isn't coming, plus a new one, or two new ones), or the controls run's
-  plan C at 208 V. A new unit takes about 11–15 weeks (estimate). The
-  used one from Seoul (≈ $4,500 delivered, 1–4 weeks, sold as is) is the only 300 W single-mode laser seen that
-  meets the 6-week threshold.
+  plan C at 208 V. A new unit takes about 11–15 weeks (estimate). The used one from Seoul (≈ $4,500 delivered,
+  1–4 weeks, sold as is) is the only 300 W single-mode laser seen that meets the 6-week threshold.
 - **Head, lens and card:** the fast track's used hurrySCAN 25 + LINOS f = 254.4 + RTC4 (≈ $2,500, still listed)
-  stays. The optics as drawn pass 0.87, so the 300 W laser runs at 99 % load; Edmund's NIR II slide brings 0.91.
+  stays. The optics as drawn pass 0.87, so the 300 W laser runs at 99 % load; Edmund's NIR II slide brings that
+  to 0.91.
 - **Process:** defocus about 4 mm to a 110 µm spot, with the focus above the powder: AlSi10Mg 14.0 cm³/h at
   King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
   head's speed and then the laser's power cap the rate.
@@ -89,8 +89,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    07:55Z, but PicClick no longer lists it. PicClick's searches for "YLR-300", "YLR-200-AC" and "IPG 300W single
    mode fiber laser" again at 10:10Z (through the rig) show no other single-mode 300 W unit: only the Seoul one,
    the two 200 W units in LO-LAS-03's notes ($4,960 without its head, $5,999), multimode water-cooled
-   YLR-300-MM-WC units ($5,519–5,572) that can't make the small spot, QCW units and spare boards. For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**,
-   $800 under L1's $2,099.99 (OCO Industrial M6861, "Used – Good Condition", 2 in stock, 30-day guarantee; read
+   YLR-300-MM-WC units ($5,519–5,572) that can't make the small spot, QCW units and spare boards.
+
+   For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**, $800 under L1's
+   $2,099.99 (OCO Industrial M6861, "Used – Good Condition", 2 in stock, 30-day guarantee; read
    live through the lab rig at 08:33Z, [LO-LAS-11](options.csv)). Aucto and Surplus Record show the same price,
    probably for the same units. L1 itself (M6860, [LO-LAS-10](options.csv)) is still listed, 1 in stock, at a new
    address; parts.csv's link now returns 404. M6861's listing says water-cooled, and L1 is the same model, so both
@@ -192,8 +194,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    `cats_eye`). The nearest scanned points are 10 mm (Ø40), 16 mm (bars) and 17.5 mm (Ø25), so the Ø40 clears it
    by 0.5 mm.
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
-     point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
-   - **The stalled beam under the safety gate (LAS-13, the same in gates 1.8 and 1.9) depends on the optics too.**
+     point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass back reflection with
+     room to spare (the gate's panel check is next).
+   - **The stalled beam under the safety gate (LAS-13, the same in gates 1.8 to 1.10) depends on the optics too.**
      A longer lens or a smaller beam makes a narrower cone, which spreads more slowly past its focus, so a beam
      stalled by a fault is more intense 0.3 m on. Against the safety run's LSI hardwall panels (rated 4,000 W/cm² for
      100 s at 0.3 m), at 300 W: f = 254.4 gives 2,200 W/cm², f = 330 3,700 (passes by 7 %), and **f = 420 (6,000)
