@@ -87,6 +87,9 @@ which is stacked on it.
 1. **Let the runs still pushing to PR 294 land first:**
    - the nine Pareto runs, PRs 395, 396, 397, 399, 400, 403, 404, 405 and 410 (the decision video, PR 378, and the
      integration pass, PR 398, merged into PR 294 on Dec 12);
+   - the fast-track runs started on the morning of Dec 12: PRs 414 (decision video version 3) and 415 (CAD
+     fidelity, issue 407), and issues 408, 409 and 411–413 (cabinet FEA, fixturing, chilled water, safety kit, hopper
+     fix);
    - the ORC run on `claude/pr-355-20261212-0307`. It holds 11 commits of GPU DEM results for `powder-deposit.md` and
      `doser-line.md` (issues 346 and 347) that PR 355 merged without.
 2. **Relabel the tall cabinet on PR 266** (above).
@@ -210,7 +213,7 @@ Every branch below merges into main cleanly.
 | `claude/issue-311-20261202-1401` | Dec 2 | Robot-arm poster, meant for the robot-arms repo | Move it there |
 | `claude/issue-277-20261128-1913` | Nov 28 | Outlook quote-request drafts | Leave (drafts for Sterling) |
 | `claude/issue-123-20261017-0509`, `-1830` | Oct 17 | `outbox/byu-vcl/` answers for byu-vcl | Leave |
-| `claude/issue-121-20261128-2037`, `claude/issue-277-20261127-2117`, `claude/issue-274-*`, `claude/issue-269-20261120-1407`, `claude/issue-219-*` (4), `claude/issue-151-20261128-0910`, `claude/issue-163-20261028-2048`, `claude/issue-205-20261024-1942`, `claude/issue-236-*` (2) | | In the tables above | |
+| `claude/issue-121-20261128-2037`, `claude/issue-277-20261127-2117`, `claude/issue-274-*`, `claude/issue-269-20261120-1407`, `claude/issue-219-*` (4), `claude/issue-151-20261128-0910`, `claude/issue-163-20261028-2048`, `claude/issue-205-20261024-1942`, `claude/issue-236-*` (2) | | In the tables above | See those rows |
 | `claude/pr-355-20261212-0307`, `claude/issue-343-20261212-0748` | Dec 12 | ORC runs in progress (see the tables above) | Leave until they finish |
 
 ## Checked: no split
