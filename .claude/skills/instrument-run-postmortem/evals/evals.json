@@ -1,0 +1,43 @@
+{
+  "skill_name": "instrument-run-postmortem",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Today's 6061 run on the atomizer failed after about 30 s and most of the melt went to the catch crucible. Yesterday's run with the same charge worked. My notes are in the issue and the video is on YouTube. What went wrong?",
+      "expected_output": "Evidence collected before a view is formed, then an answer framed as a hypothesis with a comparison table against yesterday's run, the confounders, questions for the operator, and a repeat-then-change-one-thing checklist.",
+      "files": [],
+      "expectations": [
+        "Collects both runs' notes, settings and video before stating a cause",
+        "Starts the slow jobs (download, transcription, literature) early and in parallel",
+        "Re-checks every quoted line with large-v3 and labels which model produced it",
+        "Gives a comparison table of the good run against the bad run",
+        "Frames the cause as a hypothesis and names the confounders",
+        "Ends with questions for the operator and a 'repeat the good run, then change one thing per run' checklist",
+        "Names partner-company staff by role only"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Line up the operator's phone video with the room livestream so we know the lab time when the stopper rod was lifted.",
+      "expected_output": "The stream's burned-in clock read by OCR, the phone video's motion cross-correlated with the room camera's, and an offset accepted only with one clear peak and agreeing independent checks.",
+      "files": [],
+      "expectations": [
+        "Reads the stream's burned-in clock by OCR and checks it for gaps",
+        "Cross-correlates motion signals and reports the best r, the runner-up r and a halves check",
+        "Refuses to time the video if no single clear peak exists, and says so",
+        "Reports the event as both video time and lab time"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Two more atomizer runs are in since the post-mortem (notes linked in the thread). Was the post-mortem right?",
+      "expected_output": "Each claim and checklist item of the earlier answer scored as supported, refuted, not tested or unanswered, with linked quotes from the new run notes, and an explicit correction where a claim was refuted.",
+      "files": [],
+      "expectations": [
+        "Scores every claim and checklist item, not only the headline",
+        "Quotes the new run notes verbatim with links",
+        "States plainly where the earlier hypothesis was wrong"
+      ]
+    }
+  ]
+}
