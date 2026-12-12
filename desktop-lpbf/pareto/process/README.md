@@ -10,12 +10,13 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 
 ## In short
 
-- **Laser:** the YLR-300-AC runs on 120 V (8.8 A at full output, 10.4 A on its nameplate), but CB 154 has no
-  free 120 V circuit: the machine needs two 120 V 20 A circuits (1PA-12 if the MX120 isn't coming, plus a new
-  one, or two new ones), or the controls run's plan C at 208 V. A new unit takes about 11–15 weeks (estimate). The
-  used one from Seoul (≈ $4,500 delivered, 1–4 weeks, sold as is) is the only 300 W single-mode laser seen that
-  meets the 6-week threshold, but one of its photos shows a "Fiber Interlock" error on its display: ask the seller
-  what caused it before buying.
+- **Laser:** the YLR-300-AC runs on 120 V (8.8 A at full output, 10.4 A on its nameplate), but CB 154 has no free
+  120 V circuit: the machine needs two 120 V 20 A circuits (1PA-12 if the MX120 isn't coming, plus a new one, or two
+  new ones), or the controls run's plan C at 208 V. A new unit takes about 11–15 weeks (estimate). The used one from
+  Seoul (≈ $4,500 delivered, 1–4 weeks, sold as is) is the only 300 W single-mode laser seen that meets the 6-week
+  threshold, but one of its photos shows a "Fiber Interlock" error on its display: ask the seller what caused it
+  before buying. If it can't be cleared, nothing else seen at 300 W meets the threshold: the fallbacks are a used
+  200 W unit, about as fast to the first coupons, or a new YLR-300-AC at 11–15 weeks, past the threshold.
 - **Head, lens and card:** the fast track's used hurrySCAN 25 + LINOS f = 254.4 + RTC4 (≈ $2,500, still listed)
   stays. The optics as drawn pass 0.87, so the in-focus set needs 99 % of the 300 W laser and the recommended
   defocused set all of it; Edmund's NIR II slide raises the transmission to 0.91.
