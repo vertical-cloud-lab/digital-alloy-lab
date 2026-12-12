@@ -10,6 +10,8 @@ A Ø40-then-T3 design needs its T3 pieces only after the Ø40 coupons. On a samp
 
 Fastest T3-first designs: `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2` 6.42 weeks, function 0.669, $101,500; `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2` 6.42 weeks, function 0.669, $104,500.
 
+The fastest T3-first design for each laser: L1c 6.42 weeks (`L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.669, $101,500); L1 6.55 weeks (`L1-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.669, $89,500); L1b 6.55 weeks (`L1b-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.620, $89,500); L1v3 7.05 weeks (`L1v3-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.620, $89,500); L1v2 8.04 weeks (`L1v2-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.666, $88,000); L1v1 18.66 weeks (`L1v1-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.666, $102,500).
+
 | Pick (requirements applied) | As run | This case |
 |---|---|---|
 | knee, requirements applied | `L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2` | `L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2`: 6.70 weeks, function 0.967, $89,500 all-in |
@@ -27,6 +29,8 @@ Left: `L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-cir
 
 Fastest T3-first designs: `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2` 7.42 weeks, function 0.669, $101,500; `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circA-fepre-c2` 7.42 weeks, function 0.669, $101,500.
 
+The fastest T3-first design for each laser: L1c 7.42 weeks (`L1c-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.669, $100,000); L1 7.55 weeks (`L1-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.669, $88,500); L1b 7.55 weeks (`L1b-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.620, $88,500); L1v2 8.04 weeks (`L1v2-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.666, $88,000); L1v3 8.05 weeks (`L1v3-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.620, $88,500); L1v1 18.66 weeks (`L1v1-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.666, $102,500).
+
 | Pick (requirements applied) | As run | This case |
 |---|---|---|
 | knee, requirements applied | `L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2` | `L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2`: 6.70 weeks, function 0.967, $89,500 all-in |
@@ -39,6 +43,8 @@ Fastest T3-first designs: `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d1
 8640 T3-first designs re-evaluated; the front has 42 points (0 join, 0 leave). Knee: `L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2` (as run).
 
 Fastest T3-first designs: `L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2` 6.84 weeks, function 0.669, $102,500; `L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circA-fepre-c2` 6.84 weeks, function 0.669, $102,500.
+
+The fastest T3-first design for each laser: L1c 6.84 weeks (`L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.669, $102,500); L1 6.96 weeks (`L1-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.669, $90,500); L1b 6.96 weeks (`L1b-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.620, $90,500); L1v3 7.46 weeks (`L1v3-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.620, $90,500); L1v2 8.04 weeks (`L1v2-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.666, $90,500); L1v1 18.66 weeks (`L1v1-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.666, $105,000).
 
 | Pick (requirements applied) | As run | This case |
 |---|---|---|

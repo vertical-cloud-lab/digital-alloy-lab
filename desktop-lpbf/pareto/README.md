@@ -56,7 +56,8 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
   the used YLR-400-SM-EOS from OCO with a 30-day guarantee, water-cooled from the building's chilled water, on
   208 V under plan C (no new circuit). It goes in the stock NEMA 4X box with argon flow purge, on the Thorlabs piston
   stage, with #413's re-cut hopper and the braced gantry (g4b). It uses the gas run's 110 L/min T3 recipe and the
-  EKSMA dump, buys every made part outside, pre-books the field evaluation, and has two people on each assembly day.
+  EKSMA dump, buys every machined and cut part outside (BYU's hands make only the Macor standoffs and two H2D
+  prints), pre-books the field evaluation, and has two people on each assembly day.
   Its first E8 bars come at 6.7 weeks. Its Ø40 coupons come first, at about 6.2 weeks, but on the drawn MK-11
   nozzle, whose 32 L/min case misses R-PART-GAS at the bed's rim; the run scores only the T3 stage of a Ø40-then-T3
   point. So those coupons are a shakedown, and the bars are the real part. The gas run's Ø40 recipe nozzle (GZD40,
@@ -72,7 +73,7 @@ Run of 2026-12-12 22:14 UTC: **380,211 designs where BYU only assembles, 207,361
   most 0.70 there (0.61 on the drawn Ø40 gas case, 0.70 on the gas run's recipe; a welded-frame L1v3 design scores
   0.73 at those weeks but an L1 point beats it), and at up to $6,500 with tax it is
   over a card's $3,500 (R-CARDS-POS) ([§ The 120 V laser](#the-120-v-ylr-300-ac)).
-- **BYU's shop would help only by freeing Xometry's card order.** With the shop allowed
+- **BYU's shop would help mainly by freeing Xometry's card order.** With the shop allowed
   ([`front/with_shop/`](front/with_shop/front.csv), 887,091 designs), the front has 55 points: 38 of the 42 here and
   17 with 42 shop hours. Eight of the 17 are T3-first designs with every T3 piece at Xometry. With the shop making the
   other parts, Xometry's only order is the T3 pieces ($2,783), on a card on day 0, so their first E8 bars come at
@@ -446,7 +447,7 @@ None of A–F is on the front. The last column counts the front points that domi
 function, weeks and price, and better on one) and names the cheapest of them. The count compares the unrounded
 values, so it includes front points that tie a configuration's weeks to the hundredth (A–C's 6.695 weeks print as
 6.7). Each configuration is the optimizer's
-knee with the video's choices put in. So all six have BYU's shop make the machined parts, as the video's lean variant
+knee with the video's choices put in. So all six evaluated rows (A, B, C, D used, D new and F) have BYU's shop make the machined parts, as the video's lean variant
 2 does (B, C and D with OSH Cut's Priority Rush for the flat parts), and A–D have it make the T3 pieces too. "BYU only
 assembles" rules that out. E (a new PRC-made 500 W laser, by quote) has no price, so it isn't evaluated. The video's
 own prices are lower than the all-in because the video leaves out labor, tax, contingency, the safety kit and cooling.

@@ -135,7 +135,12 @@ def run_case(case, front, cands):
     brief = lambda k: dict(function=round(float(rows[k]["function_score"]), 3),  # noqa: E731
                            weeks=[round(float(rows[k][c]), 2) for c in ("weeks_low", "weeks_expected", "weeks_high")],
                            price_ex_facility_expected=round(float(rows[k]["price_ex_facility_expected_usd"])))
+    by_laser = {}                                 # each laser's fastest T3-first design (the README quotes L1c and L1)
+    for k in sorted(new, key=lambda k: (float(rows[k]["weeks_expected"]), float(rows[k]["price_ex_facility_expected_usd"]))):
+        if rows[k]["bed"] == "t3":
+            by_laser.setdefault(rows[k]["laser"], k)
     return dict(case=CASES[case], evaluated=len(new), front=len(fr), knee=knee, picks=picks,
+                t3_first_by_laser={lv: dict(id=k, **brief(k)) for lv, k in by_laser.items()},
                 joined={k: brief(k) for k in fr if k not in old}, left=sorted(old - set(fr)),
                 t3_first_best={k: brief(k) for k in sorted(new, key=lambda k: float(rows[k]["weeks_expected"]))[:4]
                                if rows[k]["bed"] == "t3"},
@@ -197,6 +202,11 @@ def main():
             L.append("Fastest T3-first designs: " + "; ".join(
                 f"`{k}` {v['weeks'][1]:.2f} weeks, function {v['function']:.3f}, ${r5(v['price_ex_facility_expected']):,}"
                 for k, v in list(r["t3_first_best"].items())[:2]) + ".")
+            L.append("")
+            bl = sorted(r["t3_first_by_laser"].items(), key=lambda kv: kv[1]["weeks"][1])
+            L.append("The fastest T3-first design for each laser: " + "; ".join(
+                f"{lv} {v['weeks'][1]:.2f} weeks (`{v['id']}`, function {v['function']:.3f}, "
+                f"${r5(v['price_ex_facility_expected']):,})" for lv, v in bl) + ".")
             L.append("")
         L += ["| Pick (requirements applied) | As run | This case |", "|---|---|---|"]
         for role, pid in r["picks"].items():

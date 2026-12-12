@@ -67,7 +67,7 @@ gate, with #412's kit in every bill), then function, then weeks, then price.
   by 0.03–0.06, and the knee rule with the requirements applied would take a Ø40-only point with the steel portal
   over the pick.
 - **None of the decision video's configurations is on the front.** A–D and F are each dominated by at least seven
-  front points, and all six have BYU's shop make the machined parts. E (a new PRC-made 500 W laser, by quote) has no
+  front points, and all six evaluated rows (D, used and new, among them) have BYU's shop make the machined parts. E (a new PRC-made 500 W laser, by quote) has no
   price, so it isn't evaluated.
 
 ## Short answer
