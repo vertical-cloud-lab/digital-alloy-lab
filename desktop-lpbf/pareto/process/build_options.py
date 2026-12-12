@@ -254,8 +254,8 @@ def write_purchase(by_id):
            "measure the beam after the turret, or take the lens out.",
            "- **LO-LENS-01:** ask for photos of both faces (scratches or burn marks) and its reflectance at "
            "1070-1080 nm (it is coated for 1064 nm).",
-           "- **LO-CARD-01:** install SCANLAB's RTC4 driver on the PC first: its current package lists Windows 10, 8 "
-           "and 7, not 11.",
+           "- **LO-CARD-01:** check the PC can run SCANLAB's RTC4 driver, and install it before the card arrives: "
+           "its current package lists Windows 10, 8 and 7, not 11.",
            "- **Facilities:** two 120 V 20 A circuits (or the controls run's plan C at 208 V), and a receptacle with "
            "6 A to spare for the recirculator, which neither of FT-1's two circuits has in the controls run's plan.",
            "- **On arrival:** measure the laser's output at 100 % (the controls run's `ftctl` checks each program "
