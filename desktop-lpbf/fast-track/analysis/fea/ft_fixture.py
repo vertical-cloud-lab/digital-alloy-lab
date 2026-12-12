@@ -786,7 +786,7 @@ FORCING = [("pump 28.75 Hz and fans 33.3 Hz, +-20 %", 28.75 * 0.8, 33.3 * 1.2),
 SB_HALF, PART_MIN = 0.5, 0.2  # a mode counts as head against bed when the spot moves on the bed by half or more of the
 #                                larger of the two motions, and the machine (base or gantry) takes part (20 % of the max).
 # The line is a judgment, and the bench cases have modes at 18-31 Hz that move the spot by 0.2-0.3 of the motion: those
-# sit right on any lower line (the bench top's 18 Hz mode on the design as drawn reads 0.27 on the 12/25 mesh and 0.31 on
+# sit right on any lower line (the bench top's 18 Hz mode on the design as drawn reads 0.27 on the 12/25 mesh and 0.30 on
 # 9/18). So the summary plots every mode with its share, and the tables list the modes in each forcing band.
 
 
@@ -818,13 +818,16 @@ SUMMARY_ROWS = [   # (label, run), top to bottom
     ("Rigid bench: the frame alone", None),
     ("T-slot as drawn (g4b), base joints one bracket", "g4b_rigid_bench_h12_25"),
     ("+ eight base knee braces (B10), as the CAD draws", "g4b_rigid_bench_braces_h12_25"),
+    ("    the same, MK-09 at its real 10.37 kg (7.14 above)", "g4b_rigid_bench_braces_mk09_h12_25"),
     ("+ every base and back-post joint doubled, brace ends too", "g4b_rigid_bench_fix_h12_25"),
     ("welded or doweled aluminum (every joint rigid)", "g4b_rigid_bench_rigidjoints_h12_25"),
     ("welded steel (every joint rigid)", "g4b_rigid_bench_steel_h12_25"),
+    ("    the same, MK-09 at 10.37 kg", "g4b_rigid_bench_steel_mk09_h12_25"),
     ("On the Global 606987BL bench", None),
     ("on its glides, unanchored", "g4b_level_h12_25"),
     ("anchored (B7)", "g4b_anchor_h12_25"),
     ("anchored, + B10: the design as drawn", "g4b_anchor_braces_h12_25"),
+    ("    the same, MK-09 at 10.37 kg", "g4b_anchor_braces_mk09_h12_25"),
     ("anchored, + B10, every base and back-post joint doubled", "g4b_anchor_fix_h12_25"),
     ("anchored, the bench top's back edge tied to the wall", "g4b_wall_h12_25"),
     ("anchored, welded aluminum, 3/4 in. aluminum plate in the top", "g4b_anchor_rigidjoints_plate_h12_25"),
@@ -846,14 +849,14 @@ def plot_summary(path=None):
     cmap = ListedColormap(plt.get_cmap("Blues")(np.linspace(0.22, 1.0, 256)))   # one hue, light to dark
     norm = Normalize(0.0, 1.0)
     fig, ax = plt.subplots(figsize=(12.0, 0.42 * len(rows) + 2.9), dpi=130)
-    for (lab, lo, hi), txt in zip(FORCING, ("pump 28.75 Hz, fans 33.3 Hz\n+-20 %%: %.0f-%.0f Hz",
-                                           "chiller, pump 57.5 Hz\nmains 60 Hz, +-20 %%")):
+    for (lab, lo, hi), txt in zip(FORCING, ("pump 28.75 Hz\nfans 33.3 Hz\n+-20 %%: %.0f-%.0f Hz",
+                                           "chiller, pump\n57.5 Hz, mains\n60 Hz, +-20 %%")):
         ax.axvspan(lo, hi, color=BAND, zorder=0, lw=0)
-        ax.text(lo + 0.8, -0.75, txt % (lo, hi) if "%." in txt else txt % (), ha="left", va="center", fontsize=8,
+        ax.text(lo + 0.8, -0.95, txt % (lo, hi) if "%." in txt else txt % (), ha="left", va="center", fontsize=8,
                 color=INK2)
     ax.plot([60.0, 60.0], [len(rows) + 0.3, -0.3], color=INK, lw=1.2, zorder=1)   # stops under the band labels
     ax.text(60.8, len(rows) - 0.05, "60 Hz minimum (round 3, PR 266)", fontsize=8, color=INK, va="center")
-    ax.text(81.5, -0.75, "first mode with the\nspot moving >= half", fontsize=8, color=INK2, va="center")
+    ax.text(81.5, -0.95, "first mode with the\nspot moving >= half", fontsize=8, color=INK2, va="center")
     ylab = []
     for i, (lab, r, k) in enumerate(rows):
         if r is None:
@@ -876,7 +879,7 @@ def plot_summary(path=None):
         if r is None:
             t.set_fontweight("bold")
             t.set_color(INK2)
-    ax.set_ylim(len(rows) + 0.3, -1.3)
+    ax.set_ylim(len(rows) + 0.3, -1.7)
     ax.set_xlim(0, 80)
     ax.set_xlabel("frequency (Hz)", color=INK)
     ax.grid(axis="x", color=GRID, lw=0.8, zorder=0)
@@ -910,12 +913,15 @@ TABLE_ROWS = [   # (support, frame and fixturing, run) for fixturing.md
     ("rigid bench top", "T-slot g4b, every base joint one bracket", "g4b_rigid_bench"),
     ("rigid bench top", "T-slot g4b, base and back-post joints doubled", "g4b_rigid_bench_base_stiff"),
     ("rigid bench top", "**+ B10 knee braces (as the CAD draws)**", "g4b_rigid_bench_braces"),
+    ("rigid bench top", "the same, MK-09 at its real 10.37 kg", "g4b_rigid_bench_braces_mk09"),
     ("rigid bench top", "+ B10, every base and back-post joint doubled, brace ends too", "g4b_rigid_bench_fix"),
     ("rigid bench top", "welded or doweled aluminum (every joint 1e9 N mm/rad, 1e6 N/mm)", "g4b_rigid_bench_rigidjoints"),
     ("rigid bench top", "welded steel (the same joints, steel members)", "g4b_rigid_bench_steel"),
+    ("rigid bench top", "the same, MK-09 at 10.37 kg", "g4b_rigid_bench_steel_mk09"),
     ("Global bench", "on its glides, unanchored", "g4b_level"),
     ("Global bench", "anchored (B7)", "g4b_anchor"),
     ("Global bench", "**anchored, + B10 (the design as drawn)**", "g4b_anchor_braces"),
+    ("Global bench", "**the same, MK-09 at 10.37 kg**", "g4b_anchor_braces_mk09"),
     ("Global bench", "anchored, + B10, every base and back-post joint doubled", "g4b_anchor_fix"),
     ("Global bench", "anchored, the top's back edge tied to the wall (2 ties)", "g4b_wall"),
     ("Global bench", "the same, base and back-post joints doubled", "g4b_wall_base_stiff"),

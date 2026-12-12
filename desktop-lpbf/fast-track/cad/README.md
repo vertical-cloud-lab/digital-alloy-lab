@@ -136,7 +136,10 @@ S1, S2, FT-0, FT-1 and FT-1V. Two things moved to get there:
   and the back knee braces). A re-run needs those modeled in `ft_struct.py` and `ft_joints.py` first. Scaling alone,
   if the head's mass dominated the first mode, would give 62.0 Hz × √(7.14/9.67) ≈ 53 Hz, under the 60 Hz minimum.
   That is an upper bound on the drop (the frame's own mass moves too), but it is enough that the FEA should be re-run
-  before the frame is ordered. The head plate's window, the top flange's slot and notch, and the g2 gusset moved from
+  before the frame is ordered. #409's `ft_fixture.py` runs the frame on its base frame and bench with the current
+  10.37 kg: 42.9 Hz on a rigid base and 35.7 Hz on the anchored bench, for the first mode that moves the spot on the
+  bed by half the motion or more ([`fixturing.md`](../analysis/out/fea/fixturing.md) §3).
+  The head plate's window, the top flange's slot and notch, and the g2 gusset moved from
   y 15 to 22 are not in fab's MK-09a/d/e yet: their setups need re-posting in FreeCAD CAM.
 - **#361's gas findings**, still open ([`vendor/gas-vacuum/FLOW.md`](vendor/gas-vacuum/FLOW.md)):
   - *The box sits at +21.3 mbar while lasing* with a clean HEPA, and +22.8 with a loaded one, so no relief fits

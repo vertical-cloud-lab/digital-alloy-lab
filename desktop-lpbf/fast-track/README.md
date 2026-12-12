@@ -55,8 +55,8 @@ round 3 found, working through round 2's not-done list; §0a lists what round 2'
   - **Stable: yes.** Every tip, push, earthquake (ASCE 7-22, seismic design category D at Provo) and BYU cylinder
     check passes with these parts.
   - **Stiff: no.** On the bench, the first mode that moves the spot on the bed by half the motion or more is at
-    36.4 Hz, against the 60 Hz minimum, and several modes sit in the fans' and pump's band.<!-- mk09-readme --> Only a
-    welded steel frame on a rigid stand clears 60 Hz: see decision 9.
+    36.4 Hz, against the 60 Hz minimum, and several modes sit in the fans' and pump's band. With MK-09's real
+    10.37 kg it is 35.7 Hz. Only a welded steel frame on a rigid stand clears 60 Hz: see decision 9.
 
 - **FT-1T3 (2026-12-09): three sub-size E8 tensile bars a build on FT-1**
   ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). FT-1's default bed is now a 112 × 51 mm plate in a
@@ -1161,6 +1161,10 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
 
 - **The frame under MK-09's real 9.67 kg** (not the FEA's 7.14): re-run the structural FEA once #362's pivoted
   braces are modeled. Scaling alone gives about 53 Hz against the 60 Hz minimum, an upper bound on the drop.
+  **#409 ran it** with FIDELITY.md's current 10.37 kg, on the real base frame and bench
+  ([`fixturing.md`](analysis/out/fea/fixturing.md) §3). The first mode that moves the spot on the bed by half the
+  motion or more is 42.9 Hz on a rigid base (46.5 at 7.14 kg) and 35.7 Hz on the anchored bench (36.4). The pivoted
+  braces are still not modeled.
 - **#361's gas findings:** the box at +21.3 mbar while lasing (measure the HEPA's drop first), the gas panel's order
   (re-plumb G-01 between the regulator and the meter) and the bulkheads' nuts (since #363 the right-wall union's
   inside nut is made up on the bench and the back-wall union 2's takes a 7/8 in. crowfoot on a 3/8 in. drive ratchet

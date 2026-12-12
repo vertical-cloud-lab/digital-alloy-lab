@@ -351,7 +351,7 @@ def mast_base(mx, my, zb, u=(0.0, -1.0)):
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# The boom's tie to the wall (B5): the mast alone sways at 6.7 Hz on its plate (ft_mast), so the boom's back end, over
+# The boom's tie to the wall (B5): the mast alone sways at 5.9 Hz on its plate (ft_mast), so the boom's back end, over
 # the riser, is held to the room's wall: a Unistrut P1000 channel on two 3/8 in. anchors, and a 2 x 2 x 1/4 in. steel
 # angle from the channel onto the boom's top, over its last 60 mm, with two M6 into T-nuts in its slot 36 mm apart (they
 # hold the boom's yaw: ft_mast's boom_end tie), and two 1/2-13 bolts into P1010 spring nuts. WALL_Y is an assumption: the bench's back edge 146 mm off the wall, room for the riser (y 607-622) and its

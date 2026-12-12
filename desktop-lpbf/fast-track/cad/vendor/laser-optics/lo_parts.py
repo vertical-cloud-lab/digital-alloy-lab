@@ -1057,9 +1057,9 @@ FSUP = dict(n_face=5.0, e=12.0, clamp=dict(bore=6.35, ro=5.0, w=9.5, t=1.6, head
             run_clamps=(165.0, 425.0), reel=dict(od=323.85, wall=10.31, L=50.0, disc=(380.0, 6.35), gap=0.5,
                                                   below_boom=5.0, screws=(-120.0, -50.0, 50.0, 120.0)), bundle_r=10.0,
             drop_tie=True)
-# #409 (ft_mast.py): the drop hung free from one bracket (12-15 Hz) and the 3 mm disc flapped on its mount (26 Hz with
-# the boom tied); a 30-3030 tie from the drop's foot to the mast closes the frame, and the disc is 1/4 in. on four M6
-# button heads into T-nuts in the mast's slot (z +-50 and +-120 from its centre, inside the ring)
+# #409 (ft_mast.py): with the mast's top held, the drop hung free from one bracket (12-14 Hz) and then the 3 mm disc
+# flapped on its mount (21.5 Hz); a 30-3030 tie from the drop's foot to the mast closes the frame, and the disc is
+# 1/4 in. on four M6 button heads into T-nuts in the mast's slot (z +-50 and +-120 from its center, inside the ring)
 
 
 def loop_clamp():
