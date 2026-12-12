@@ -1,8 +1,9 @@
 | Option | Machine | Laser | Build | E8 bars a build (blank / near-net / upright) | Power in CB 154 | All-in, low / exp / high | Machine in hand | First print (weeks, no holidays) | Aluminum | Safety gate | Front |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `K-SNOWPOD` | SnowX (Suzhou, China) SnowPod (Kickstarter) (US) | 1 x 200 W | 80 x 80 x 100 mm | 0 / 0 / 0 (tilted 17°) | 120V-15A | $12,000 / $17,500 / $30,000 | 285 d | 28.9 / 46.3 / 74.6 | not checked | passes once documented | if documented |
+| `K-METAL1` | Metal-Base (Netherlands) Metal 1.0 (Kickstarter), 60 W 445 nm diode (NL) | 1 x 60 W | 128 x 100 x 150 mm | 6 / 7 / 99 | 120V-15A | $17,000 / $21,500 / $35,000 | 291 d | 29.5 / 47.1 / 76.0 | not found | passes once documented | if documented |
 | `K-SCRAP1` | Scrap Labs (Colorado) Scrap 1 kit (US) | 1 x 200 W | 100 x 100 x 100 mm | 2 / 4 / 0 | 120V-15A | $22,500 / $26,000 / $37,500 | 226 d | 30.2 / 39.7 / 60.3 | not found | passes once documented | if documented |
-| `K-METAL1` | Metal-Base (Netherlands) Metal 1.0 (Kickstarter), 60 W 445 nm diode (NL) | 1 x 60 W | 128 x 100 x 150 mm | 6 / 7 / 99 | 120V-15A | $23,000 / $30,500 / $48,500 | 291 d | 29.5 / 47.1 / 76.0 | not found | passes once documented |  |
+| `N-FASTFORM-X1` | FastForm (Suzhou, China) DeskFab X1 (CN) | 1 x 300 W | Ø100 x 80 mm | 0 / 0 / 0 (tilted 22°) | 240V-1ph | $31,000 / $58,500 / $105,000 | 58 d | 6.1 / 13.9 / 34.3 | not listed | passes once documented | if documented |
 | `N-MX100` | Mastrex MX100 (US) | 1 x 300 W | Ø100 x 80 mm | 0 / 0 / 0 (tilted 22°) | 120V-35A | $51,500 / $61,500 / $80,500 | 44 d | 4.6 / 12.0 / 30.6 | not found | passes once documented | if documented |
 | `N-MATRIX-SLM120D` | Matrix Technology Global (Hong Kong) 'New SLM 120D', 500 W (CN) | 1 x 500 W | Ø120 x 80 mm | 3 / 4 / 0 | 240V-1ph | $50,500 / $64,000 / $90,500 | 72 d | 9.9 / 15.9 / 33.3 | not checked | passes once documented | if documented |
 | `N-MX100PRO` | Mastrex MX100 PRO (500 W) (US) | 1 x 500 W | 100 x 100 x 80 mm | 2 / 4 / 0 | 120V-35A | $63,000 / $73,000 / $93,000 | 44 d | 4.6 / 12.0 / 30.6 | not found | passes once documented | if documented |

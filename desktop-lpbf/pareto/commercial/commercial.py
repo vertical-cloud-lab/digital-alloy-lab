@@ -22,6 +22,7 @@ import types
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from bars import bars  # noqa: E402
+from checked import CHECKED  # noqa: E402
 from listings import ALUMINUM, LISTINGS, SERVICE  # noqa: E402
 
 OUT = HERE / "out"
@@ -79,8 +80,14 @@ def freight(loc, kg, mode):
         if kg <= 1000:
             return (1500, 2500, 4000)
         return (2500, 4000, 6500)
+    if kg <= 60:                # a desktop kit: courier or air parcel, either mode
+        return (400, 800, 1500)
     if mode == "air":           # crating, air to SLC, customs, inland
+        if kg <= 250:
+            return (2000, 3500, 6000)
         return (6000, 9000, 14000) if kg <= 800 else (9000, 13000, 20000)
+    if kg <= 250:
+        return (1500, 2500, 4000)                                       # ocean, LCL
     return (3500, 5500, 8500) if kg <= 1000 else (5000, 7500, 11000)   # ocean, LCL or a 20 ft container
 
 
@@ -829,10 +836,10 @@ LABEL = {"N-MX100": "Mastrex MX100", "N-MX120": "Mastrex MX120 and MX100 PRO",
          "N-XM200G": "Xact Metal XM200G: passes the gate as documented",
          "U-MLAB100R-CZ-air": "Cheapest used: Mlab 100R (CZ), EOS M 100 Dental (BA),\nMlab 200R (US, untested), DMP Dental 100 (US)",
          "K-SCRAP1": "Scrap 1 kit", "K-SNOWPOD": "SnowPod", "K-METAL1": "Metal 1.0",
-         "N-MATRIX-SLM120D": "Matrix SLM 120D (China)"}
-OFFSET = {"N-MX120": (10, 5), "N-MX100": (10, -5), "U-MLAB100R-CZ-air": (230, -40), "K-SCRAP1": (10, -4),
+         "N-MATRIX-SLM120D": "Matrix SLM 120D (China)", "N-FASTFORM-X1": "FastForm DeskFab X1 (China)"}
+OFFSET = {"N-MX120": (10, 5), "N-MX100": (-97, 63), "N-FASTFORM-X1": (246, -12), "U-MLAB100R-CZ-air": (230, -40), "K-SCRAP1": (10, -4),
           "K-SNOWPOD": (10, -4), "K-METAL1": (10, 4), "N-MATRIX-SLM120D": (10, 7), "N-XM200G": (10, 4)}
-LEADER = {"U-MLAB100R-CZ-air"}     # labels placed away from a crowded cluster, with a leader line
+LEADER = {"U-MLAB100R-CZ-air", "N-FASTFORM-X1", "N-MX100"}     # labels placed away from a crowded cluster, with a leader line
 
 
 def plot(rows, details):
@@ -917,9 +924,34 @@ def plot(rows, details):
     plt.close(fig)
 
 
+def write_checked():
+    """out/checked.md: the machines checked but not costed (checked.py), with bars.py's E8 fit for each build."""
+    md = ["| Machine | Status | Laser | Build | E8 bars a build (blank / near-net / upright) | O2 and gas | Supply | "
+          "Size, weight | Price | Lead time | Why not costed | Sources |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for c in CHECKED:
+        if c["shape"] and c["bx"] and c["bz"]:
+            b = bars(c["shape"], c["bx"], c["by"], c["bz"])
+            e8 = f"{b['flat_blank']} / {b['flat_net']} / {b['upright_net']}"
+            if not (b["flat_blank"] or b["flat_net"] or b["upright_net"]):
+                e8 += f" (tilted {b['tilt_deg']}°)" if b["tilt_deg"] is not None else " (none fits)"
+            build = (f"Ø{c['bx']} x {c['bz']} mm" if c["shape"] == "round" else f"{c['bx']} x {c['by']} x {c['bz']} mm")
+        else:
+            e8 = "build not published" if not c["bx"] else "build height not published"
+            build = "np" if not c["bx"] else f"{c['bx']} x {c['by']} mm (height np)"
+        src = " ".join(f"[{i + 1}]({u})" for i, u in enumerate(c["src"])) or "none found"
+        md.append(f"| {c['make']} {c['model']} | {c['status']} | {c['laser']} | {build} | {e8} | {c['gas']} | "
+                  f"{c['supply']} | {c['size']} | {c['price']} | {c['lead']} | {c['why']} | {src} |")
+    (OUT / "checked.md").write_text(
+        "Machines checked but not costed: no usable price, three-phase only, not current, far above $150,000, or an "
+        "unverified listing. Read by this run's research passes on 2026-12-12 from makers' pages, data sheets, "
+        "resellers and press; (s) = seen only in a search extract; np = not published; nf = not found. E8 fit from "
+        "bars.py, as in summary.md.\n\n" + "\n".join(md) + "\n")
+
+
 if __name__ == "__main__":
     rows, details = option_rows()
     rows = write(rows, details)
+    write_checked()
     plot(rows, details)
     whatif()
     print((OUT / "summary.md").read_text())

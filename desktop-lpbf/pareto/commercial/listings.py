@@ -139,6 +139,26 @@ LISTINGS = [
          src=["https://starcona.com/products/riton-mlab-desktop-dental-metal-3d-printer", "https://3dprint.com/333880/push-button-metal-market-overview-2026/"],
          read="2026-12-12 (research pass; the dealer page was rate-limited on a re-check)", status="datasheet",
          notes="Dental machine; 'Ø100 x 80' read as the build. Laser 250 W (dealer) or 200 W (press)."),
+    dict(id="N-FASTFORM-X1", kind="new", make="FastForm (Suzhou, China)", model="DeskFab X1",
+         seller="FastForm, direct import (no US office or distributor found)",
+         location="CN", origin="CN", year=2026, hours=None, tested="new",
+         price=None, cur="USD", price_basis="request", price_band=(14000, 25000, 40000), includes=None,
+         laser_w=300, laser_n=1, spot_um=None, shape="round", bx=100, by=None, bz=80, o2_ppm=100, gas="N2 or Ar",
+         supply="220 V, 1 kW rated (maker); 220 V +/-10 %, >= 16 A, 2.5 kW peak (dealer brochure)",
+         supply_class="240V-1ph", weight_kg=100, dims_mm=(600, 650, 800),
+         ul2011="none found", class1="not read: ask for the 21 CFR 1040.10 report (a dealer brochure shows an "
+         "'FDA laser registration' badge)", lead_weeks=None,
+         src=["https://www.fastform3d.com/product/deskfab-x1/",
+              "https://3dprint.com/320049/push-button-metal-fastform-sells-1000-lpbf-machines/",
+              "https://3dmart.com.tw/en/products/ff-deskfab-x1"],
+         read="2026-12-12T08:32Z (maker page and 3DPrint.com, WebFetch; the dealer page by the research pass)",
+         status="estimate",
+         notes="No price on the maker's page. 3DPrint.com (2025-08-20) reports that the maker's site said the X1 'starts "
+               "at $14,000' and that FastForm 'has stated that the printer starts at $25,000'; the article's author "
+               "doubts both. Band 14,000 / 25,000 / 40,000 is this run's (the high end is FastForm's next units, at "
+               "$40,000-50,000 in the same article). The maker lists Ti, CoCr and TC4, not aluminum. Dental machine. "
+               "The dealer gives the build as Ø100 x 57 mm without the plate. FastForm says it shipped nearly 1,000 "
+               "machines in the first half of 2025."),
     dict(id="N-ZRAPID-ISLM160", kind="new", make="ZRapid (China)", model="iSLM160 (500 W)", seller="ZRapid, on Made-in-China (direct import)",
          location="CN", origin="CN", year=2026, hours=None, tested="new",
          price=None, cur="USD", price_basis="request", price_band=(65000, 70000, 75000), includes=None,
@@ -430,6 +450,8 @@ ALUMINUM = {
     "N-MPRINT": ("not found", "nitrogen by default, and aluminum needs argon; no AlSi10Mg parameter set found (Edison)", ""),
     "N-MYSINT100": ("other Al", "Scalmalloy (Al-Mg-Sc) printed at INFN-LNGS (Edison); the listing says the RM pack (glovebox, "
                     "< 100 ppm O2) is needed for Al", DOI["khorasani2020"]),
+    "N-FASTFORM-X1": ("not listed", "the maker lists Ti, CoCr and TC4 only; a 2025 press article says FastForm's "
+                      "machines can print aluminum", "https://www.fastform3d.com/product/deskfab-x1/"),
     "N-FUSIONS": _NC, "N-METALONE": _NC, "N-XBUILD1000": _TP1000, "N-EOSM100R": _M100, "N-RITON-MLAB": _NC,
     "N-ZRAPID-ISLM160": _NC, "N-MATRIX-SLM120D": _NC, "K-SNOWPOD": _NC,
     "K-METAL1": ("not found", "a 60 W 445 nm diode: far below the 200-300 W the process run uses for AlSi10Mg", ""),

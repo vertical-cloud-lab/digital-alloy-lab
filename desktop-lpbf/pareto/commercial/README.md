@@ -6,7 +6,7 @@ Sterling's objectives, in order: safe operation (never traded), a real part (sub
 first print within 3 weeks (6 at most, holidays not counted), and under $35,000 all-in. This folder asks whether
 buying a machine (new, used, a kit or a crowdfunded one) beats assembling FT-1 on those terms.
 
-Every row is in [`options.csv`](options.csv) (`area = commercial`, the shared Pareto format). The table of all 43
+Every row is in [`options.csv`](options.csv) (`area = commercial`, the shared Pareto format). The table of all 44
 machine options is [`out/summary.md`](out/summary.md), and every cost line and time step is in
 [`out/breakdown.csv`](out/breakdown.csv). Prices in prose are rounded to $500; exact figures are in the CSVs.
 
@@ -16,7 +16,7 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
 
 1. **Nothing you can buy meets both thresholds.**
    - **Under $35,000 all-in** there are only the Scrap 1 kit ($26,000 expected), the SnowPod ($17,500) and the
-     Metal 1.0 ($30,500). None ships before mid-2027, so first print is 40 to 47 weeks out at expected values.
+     Metal 1.0 ($21,500). None ships before mid-2027, so first print is 40 to 47 weeks out at expected values.
      None of the three documents a laser class or a chamber O₂ sensor.
    - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 12 weeks. Only the
      low ends of the new 120 V machines reach 4.6 weeks, and those depend on lead times their makers don't publish.
@@ -31,8 +31,13 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
    **12 weeks** (4.6–30.6).
    - It prints 3 of FT-1T3's 104 × 13 × 11 mm blanks flat, or 4 near-net bars a build.
    - The MX100 PRO (500 W, 100 × 100 mm) costs and performs about the same.
-   - The MX100 is the cheapest machine that arrives working, at about **$61,500** ($51,500–80,500). Its Ø100 × 80 mm
-     build fits an E8 bar only tilted 22°.
+   - The MX100 is the cheapest machine sold in the US that arrives working, at about **$61,500** ($51,500–80,500).
+     Its Ø100 × 80 mm build fits an E8 bar only tilted 22°.
+   - FastForm's DeskFab X1 (China, the same Ø100 × 80 mm, 300 W class, imported direct) comes to about **$58,500**
+     ($31,000–105,000). That holds only if the maker's price claims, as
+     [3DPrint.com](https://3dprint.com/320049/push-button-metal-fastform-sells-1000-lpbf-machines/) reported them,
+     are right: "starts at $14,000" for the X1, and "the printer starts at $25,000". The article's author doubts both.
+     The maker lists no aluminum, and there is no US distributor.
    - All three Mastrex figures depend on two things Mastrex hasn't published:
      - a lead time: 1 to 10 weeks is assumed;
      - Class 1 documents: see the next point.
@@ -136,6 +141,8 @@ only upright) as cubes, and it reads the partial-buy row `P-DONOR-MLAB200R-US` a
 | `N-MX100PRO` Mastrex MX100 PRO, 500 W, 100 × 100 × 80 mm | $73,000 ($63,000–93,000) | 12.0 (4.6–30.6) | 2 / 4 / 0 | passes once documented | if documented |
 | `N-MX100` Mastrex MX100, 300 W, Ø100 × 80 mm | $61,500 ($51,500–80,500) | 12.0 (4.6–30.6) | tilted 22° only | passes once documented | if documented |
 | `N-MATRIX-SLM120D` Matrix 'SLM 120D', 500 W, Ø120 × 80 mm (China, Alibaba) | $64,000 ($50,500–90,500) | 15.9 (9.9–33.3) | 3 / 4 / 0 | passes once documented | if documented |
+| `N-FASTFORM-X1` FastForm DeskFab X1, 300 W, Ø100 × 80 mm (China, direct import; price claimed in press) | $58,500 ($31,000–105,000) | 13.9 (6.1–34.3) | tilted 22° only | passes once documented | if documented |
+| `K-METAL1` Metal 1.0 (Kickstarter), 60 W 445 nm diode, 128 × 100 × 150 mm | $21,500 ($17,000–35,000) | 47.1 (29.5–76.0) | 6 / 7 / 99 | passes once documented, with an O₂ sensor | if documented |
 | `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 39.7 (30.2–60.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
 | `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 46.3 (28.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
 | *Reference: FT-1 assembled, the optimizer's knee* | *$56,000 ($44,500–68,000)* | *9.9 (6.0–22.3)* | *Ø40 bed: smaller bars* | *passes (baseline)* | *(other areas)* |
@@ -186,7 +193,7 @@ Import adds two items for a foreign machine: FDA Form 2877 and the maker's laser
 
 For DoD-funded work, FY2026 NDAA §849 bars DoD from buying or operating additive-manufacturing machines made in
 China ([TCT Magazine](https://www.tctmagazine.com/ndaa-dod-prohibited-from-using-or-procuring-additive-manufacturing-systems-made-or-networked-through-china-russia-iran-north-korea/),
-search extract). That would rule out the Matrix, ZRapid, Riton and SnowPod machines. It may also rule out the
+search extract). That would rule out the Matrix, ZRapid, Riton, FastForm and SnowPod machines. It may also rule out the
 Mastrex, if it is the Tianhong LM-M100D it appears to be.
 
 ## CB 154 fit
@@ -204,11 +211,40 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 
 | Fit | Machines |
 |---|---|
-| Fits a 36 in. door, under 80 in. tall, no heavier than the atomizer | MX100, MX100 PRO, MX120, Riton MLAB, Scrap 1, SnowPod |
+| Fits a 36 in. door, under 80 in. tall, no heavier than the atomizer | MX100, MX100 PRO, MX120, Riton MLAB, FastForm X1, Scrap 1, SnowPod |
 | Fits the door, heavier than the atomizer (ask for the floor rating) | XM200G 380 kg, MPRINT 440 kg, MYSINT100 650 kg, Mlab 100R/200R 700 kg, TruPrint 1000 705 kg, ORLAS 350 kg, metalONE 315 kg |
 | Fits the door but taller than 80 in. (tilt in or remove parts) | EOS M 100 (2,250 mm, about 575 kg), xBUILD 1000 (2,050 mm, 900 kg) |
 | Wider than a 36 in. door | EOS M 270 and M 280 (1,050–1,070 mm), DMP Dental 100 (1,210 mm), SLM 125 HL (1,100 mm), ZRapid iSLM160 (1,100 mm) |
 | Size not published | Matrix SLM 120D, Metal 1.0, ProX DMP 100/200/320, LASERTEC 30 SLM, SLM 280HL |
+
+## Machines checked but not costed
+
+The research passes also read 35 machines and listings that this folder doesn't cost. They are in
+[`out/checked.md`](out/checked.md), written from [`checked.py`](checked.py) with `bars.py`'s E8 fit for each one.
+
+- **No published price:**
+  - Europe: Aconity's MINI and MICRO, AltForm's (ex-Prima Additive) Print Sharp 100, and DMG MORI's LASERTEC 12 SLM.
+  - US: 3D Systems' DMP Flex 200.
+  - China: Farsoon's FS191M, Eplus3D's EP-M150, BLT's S210 and A160, ZRapid's iSLM80P, HBD's 150, Han's Laser's
+    HANS M100, Laseradd's DiMetal-100 and Thunder Laser's SLM-175.
+  - India: INTECH's iFusion150 and amace's STLR-120.
+
+  None of these is published for 120 V. Every one that gives a supply needs 220–240 V single-phase or three-phase.
+- **Not current:** Xact Metal's XM200C and XM200S, Prima's Print Sharp 150, Farsoon's FS121M and 3D Systems' DMP Flex
+  100. The XM200C ran on 120 V and started at $65,000 in 2021, so a demo or used one is worth asking Xact about.
+- **Three-phase or over $150,000:** Kurtz Ersa's ALPHA 140 (400 V), Open Additive's PANDA ($199,000 in 2020), One
+  Click Metal's MPRINTpro ($149,000), and Sodick's and Matsuura's smallest machines.
+- **Unverified marketplace listings:**
+  - Matrix's SLM-HM150, $37,500–41,500;
+  - an unnamed "M120", $30,000–42,000;
+  - a FastForm FF-M140 from a trader, $40,200;
+  - an Avimetal MT100 whose $2,900 is a deposit;
+  - a Chamlion NCL-M1100 at "$10,000–100,000".
+- **Open designs, not sold:** DTU's OpenAM-PBF and TUM's reAM250.
+
+Eplus3D, BLT and (on a dealer's brochure) FastForm show an FDA laser registration. That suggests a laser product
+report exists, whose accession number and stated class are what the gate's LAS-02/03 asks for. BLT has a US
+reseller in Midvale, Utah (GoEngineer).
 
 ## Partial buys
 
@@ -294,7 +330,8 @@ seller questions.
 2. Please send the Class 1 documents behind the data sheet's statement, plus the interlock PL and the window OD.
 3. Does the machine have an NRTL listing? Will Xact support a field evaluation?
 4. Are there demo or refurbished units with a warranty? A 2024 single-laser XM200G and a 2025 XM200G2 in South Elgin,
-   IL, were listed and have ended.
+   IL, were listed and have ended. Is a demo or used XM200C available? It ran on 120 V, had a 127 mm cube build (7
+   blanks a build) and started at $65,000 in 2021.
 5. Are there AlSi10Mg parameters? What filter is used for aluminum?
 
 **Used-machine sellers (each listing):**
@@ -358,8 +395,9 @@ All figures are low / expected / high:
     the EU rate.
 - **Freight and rigging**, door to CB 154's dock, by weight band:
   - US: $150–6,500.
-  - Air from Europe: $6,000–20,000.
-  - Ocean: $3,500–11,000.
+  - From abroad, a desktop kit under 60 kg: $400–1,500 by courier.
+  - From abroad, under 250 kg: $2,000–6,000 by air, or $1,500–4,000 by ocean.
+  - From abroad, heavier: $6,000–20,000 by air, or $3,500–11,000 by ocean.
   - Rigging into the room: $0–6,500.
   - These are estimates; no freight quote was requested.
 - **Facilities electrical** beyond the 120 V circuit FT-1 assumes:
@@ -455,7 +493,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
     moved on.
   - Many US used listings give no price. Several listings had ended or returned 404 when opened
     ([`reads.csv`](reads.csv)).
-- **Prices on request:** 11 listings (15 rows, counting the air and ocean variants) use this run's bands. The new
+- **Prices on request:** 12 listings (16 rows, counting the air and ocean variants) use this run's bands. The new
   machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller) and the crowdfunding
   dates.
 - **Not modeled:** what a used machine is really in, its parts and its interlocks. The untested and "not stated"
@@ -473,11 +511,12 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time; aluminum evidence and the used sellers' service |
 | [`bars.py`](bars.py) | E8 bar packing (`python3 bars.py` prints the checked cases) |
 | [`test_commercial.py`](test_commercial.py) | Tests: bar packing, the gate verdicts, the cost and time arithmetic, `options.csv`'s shape (`python3 test_commercial.py`) |
-| [`options.csv`](options.csv) | 44 rows in the shared Pareto format (43 machine options, one partial buy) |
+| [`options.csv`](options.csv) | 45 rows in the shared Pareto format (44 machine options, one partial buy) |
 | [`out/summary.md`](out/summary.md) | The table of all machine options, with the gate verdict and the front |
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
+| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md) | The 35 machines and listings checked but not costed, with each one's specs, E8 fit and reason |
 | [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |
