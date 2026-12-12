@@ -1,0 +1,205 @@
+#!/usr/bin/env python
+"""Bed, piston and recoater Pareto study for the desktop LPBF (issue 388): options, combinations and the front.
+
+Reads the price and lead-time reads in `reads.csv` (each with its URL and UTC read time), the made-part quotes already in
+the repo (`fast-track/fab/out/xometry-quotes.csv`, `fast-track/quotes/quotes.csv`), and the simulation outputs under
+`sim/` (DEM, FEA, thermal), and writes:
+
+  options.csv        one row per option (components and whole bed-and-recoater combinations), in the shared format
+  out/combos.csv     the combinations with every metric in its own column (the source of the front)
+  out/front.md       the Pareto front over safety (a gate), function, time to the first coupons and cost
+
+Run from anywhere:  python desktop-lpbf/pareto/bed-recoater/bed_recoater.py
+Every number carries a status: quote (a vendor's instant quote or listing read live), datasheet, simulation, or
+estimate. Nothing has been bought or built.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+DL = HERE.parents[1]                                   # desktop-lpbf/
+FT = DL / "fast-track"
+SIM = HERE / "sim"
+OUT = HERE / "out"
+TAX = 0.0745                                           # Provo, UT (fast-track/lean/prices.csv tax_rate, read 2026-12-12)
+RATE_PER_H = 30.0                                      # lab labor placeholder, as fast-track/lean (not used in cost)
+AREA = "bed_recoater"
+COLS = ["option_id", "area", "description", "vendor", "part_numbers", "qty", "cost_low_usd", "cost_exp_usd",
+        "cost_high_usd", "lead_days_low", "lead_days_exp", "lead_days_high", "byu_hours", "safety_pass", "safety_notes",
+        "function_metrics", "status", "source_url", "read_utc", "notes"]
+
+
+# ----------------------------------------------------------------------------------------------- price reads ------
+def reads():
+    """reads.csv: key -> row (price, lead text, url, read time, status)."""
+    out = {}
+    with open(HERE / "reads.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            out[r["key"]] = r
+    return out
+
+
+def xq():
+    """Made-piece quotes already in the repo (Xometry least/standard/fastest, SendCutSend), by piece id."""
+    rows = {}
+    with open(FT / "fab" / "out" / "xometry-quotes.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            rows[r["piece"]] = r
+    return rows
+
+
+def oshcut():
+    """OSH Cut instant quotes for the flat versions (fast-track/quotes/quotes.csv), by part: list of rows."""
+    rows = {}
+    with open(FT / "quotes" / "quotes.csv", newline="") as f:
+        for r in csv.DictReader(f):
+            rows.setdefault(r["part"], []).append(r)
+    return rows
+
+
+def days(date_s, ordered="2026-12-11"):
+    """Calendar days from the quote date to a 'YYYY-MM-DD' arrival."""
+    import datetime as dt
+    if not date_s:
+        return None
+    d = date_s[:10]
+    try:
+        return (dt.date.fromisoformat(d) - dt.date.fromisoformat(ordered)).days
+    except ValueError:
+        return None
+
+
+# ----------------------------------------------------------------------------------------------- sim results ------
+def load_json(p):
+    p = pathlib.Path(p)
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def dem_spread(case):
+    """This study's spreading runs (sim/dem/out/spread_<case>.json)."""
+    return load_json(SIM / "dem" / "out" / f"spread_{case}.json")
+
+
+def pr355_spread(case):
+    return load_json(DL / "analysis" / "out" / "powder" / "deposit" / f"spread_{case}.json")
+
+
+# ----------------------------------------------------------------------------------------------- geometry ---------
+RHO_ALSI = 2.68          # g/cm3
+RHO_APP = 1.40           # g/cm3 apparent (Kraner et al. 2020, as fast-track's budget.py)
+LAYER_UM = 30.0
+PACK_LAYER = 0.50        # powder-bed packing a steady layer reaches (estimate; DEM single strokes give 0.16-0.28)
+
+PLATES = {
+    # id: shape, dims (mm), stack (substrate, heater plate) heights, well, build (what the first build makes)
+    "D25": dict(shape="round", d=24.8, use_d=20.0, h_sub=6.0, h_hp=24.0, build="1 density cube 10 x 10 x 10 mm",
+                cubes=1, bars=0, scan_mm2=100.0, height_mm=10.0, slit_mm=30.0, stroke_mm=66.6,
+                pieces=["MK-29a", "MK-29b", "MK-29c", "MK-06d"], note="the Ø25 sleeve in the Ø40 well (FT-1T3's swap-in)"),
+    "D40": dict(shape="round", d=39.8, use_d=30.0, h_sub=6.0, h_hp=28.0, build="4 density cubes 10 x 10 x 10 mm",
+                cubes=4, bars=0, scan_mm2=367.0, height_mm=10.0, slit_mm=44.4, stroke_mm=66.6,
+                pieces=["MK-03", "MK-04", "MK-05", "MK-06a", "MK-16"], note="FT-1's Ø40 bed (well block MK-03)"),
+    "B1": dict(shape="rect", a=112.0, b=22.0, h_sub=6.0, h_hp=24.0, build="1 sub-size E8 bar blank 104 x 13 x 11 mm",
+               cubes=0, bars=1, scan_mm2=1352.0, height_mm=11.0, slit_mm=26.4, stroke_mm=140.5,
+               pieces=["MK-24", "MK-25", "MK-26", "MK-06c", "MK-30"],
+               note="a one-bar version of the T3 bed: the T3 pieces narrowed to 22 mm (quotes scaled from the T3's)"),
+    "B2": dict(shape="rect", a=112.0, b=36.0, h_sub=6.0, h_hp=24.0, build="2 sub-size E8 bar blanks 104 x 13 x 11 mm",
+               cubes=0, bars=2, scan_mm2=2704.0, height_mm=11.0, slit_mm=40.4, stroke_mm=140.5,
+               pieces=["MK-24", "MK-25", "MK-26", "MK-06c", "MK-30"],
+               note="a two-bar version of the T3 bed (quotes scaled from the T3's)"),
+    "T3": dict(shape="rect", a=112.0, b=51.0, h_sub=6.0, h_hp=24.0, build="3 sub-size E8 bar blanks 104 x 13 x 11 mm",
+               cubes=0, bars=3, scan_mm2=4056.0, height_mm=11.0, slit_mm=55.4, stroke_mm=140.5,
+               pieces=["MK-24", "MK-25", "MK-26", "MK-06c", "MK-30"], note="FT-1T3's three-bar bed"),
+}
+
+
+def plate_area(p):
+    return math.pi / 4 * p["d"] ** 2 if p["shape"] == "round" else p["a"] * p["b"]
+
+
+def plate_perim(p):
+    return math.pi * p["d"] if p["shape"] == "round" else 2 * (p["a"] + p["b"])
+
+
+def layer_mass_g(p, um=LAYER_UM, pack=PACK_LAYER):
+    """Powder a layer takes on the plate: area x thickness x packing x density (g)."""
+    return plate_area(p) * um * 1e-3 * pack * RHO_ALSI * 1e-3
+
+
+# ----------------------------------------------------------------------------------------------- thermal ---------
+# The plate's allowed absorbed laser heat that keeps the build within +10 K of 200 °C, fitted to ft_thermal.py's two
+# beds (analysis/out/fea/thermal.json derived.pz0 for the Ø40, thermal_t3.json derived for the T3; the -20 K block
+# cases from their 'sens' runs) as P10 = a x top area + b x perimeter, one fit per block setting. sim/thermal/ refines
+# this (thermal_scaling.py) and checks it on new geometry where ft_thermal.py could run.
+P10_FIT = {"setpoint": (3.58e-3, 0.0784), "minus20K": (5.45e-3, 0.1585)}
+E_PER_MM2 = 258.0 / 126.9      # J/mm2 at 300 W: 258 W used at 13.7 cm3/h, 30 um (configurations section 1)
+AREA_RATE = 126.9              # mm2/s
+
+
+def thermal_for(pid, heat="setpoint", A=0.3):
+    p = PLATES[pid]
+    sim = load_json(SIM / "thermal" / "out" / "thermal_scaling.json")
+    if sim and pid in sim.get("P10_W", {}) and heat in sim["P10_W"][pid]:
+        P10 = sim["P10_W"][pid][heat]
+        status = sim.get("status", "simulation")
+    else:
+        a, b = P10_FIT["minus20K" if heat == "minus20K" else "setpoint"]
+        P10 = a * plate_area(p) + b * plate_perim(p)
+        status = "estimate"
+    E = p["scan_mm2"] * E_PER_MM2
+    t_on = p["scan_mm2"] / AREA_RATE
+    t_recoat = 2 * p["stroke_mm"] / 40.0 + 1.5             # out and back at 40 mm/s, plus the piston and the pulse
+    t_nodwell = t_on + t_recoat
+    t_layer = max(t_nodwell, A * E / P10)
+    n = p["height_mm"] / (LAYER_UM * 1e-3)
+    return dict(P10_W=P10, E_layer_J=E, t_nodwell_s=t_nodwell, t_layer_s=t_layer, dwell_s=t_layer - t_nodwell,
+                layers=n, build_h=n * t_layer / 3600, nodwell_h=n * t_nodwell / 3600, status=status)
+
+
+# ----------------------------------------------------------------------------------------------- write ------------
+def fm(d):
+    return json.dumps(d, ensure_ascii=False, separators=(", ", ": "))
+
+
+REFS = {  # the repo's own designs, kept in options.csv whether or not they are on the front
+    "BR-C-D40-LEAST-VSR20E-LSM150-CORD-HOP40-setpoint": "FT-1 as drawn (Ø40 bed, X-VSR20A-E01, hopper and cord)",
+    "BR-C-T3-LEAST-VSR20E-LSM150-CORD-HOPT3-setpoint": "FT-1T3 as drawn (three-bar bed)",
+    "BR-C-D40-LEAST-MTS50-LSM150-CORD-HOP40-FIX-setpoint": "the lean costing's stage on the Ø40, hopper fixed",
+    "BR-C-T3-LEAST-MTS50-LSM150-CORD-HOPT3-setpoint": "the lean costing's stage on the T3",
+}
+
+
+def main():
+    from options_data import components, combinations   # the data and the combination rules
+    from front import write_front
+    R = reads()
+    comps = components(R, xq(), oshcut(), PLATES)
+    combos = combinations(comps, PLATES, thermal_for, dem_spread, pr355_spread, layer_mass_g, SIM)
+    OUT.mkdir(exist_ok=True)
+    front = write_front(combos, OUT / "front.md")
+    keep = [c for c in combos if c["flat"]["on_front"] or c["flat"]["option_id"] in REFS]
+    for c in keep:
+        if c["flat"]["option_id"] in REFS:
+            c["row"]["notes"] = f"Reference: {REFS[c['flat']['option_id']]}. " + c["row"]["notes"]
+    rows = [c["row"] for c in comps.values()] + [c["row"] for c in keep]
+    with open(HERE / "options.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLS)
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in COLS})
+    keys = list(combos[0]["flat"].keys())
+    with open(OUT / "combos.csv", "w", newline="") as f:       # the combinations that pass every gate, + references
+        w = csv.DictWriter(f, fieldnames=keys)
+        w.writeheader()
+        for c in combos:
+            if c["ok"] or c["flat"]["option_id"] in REFS:
+                w.writerow(c["flat"])
+    print(f"options.csv: {len(rows)} rows ({len(comps)} components, {len(keep)} combinations: {len(front)} on the "
+          f"front + references); out/combos.csv: {len(combos)} combinations, {sum(c['ok'] for c in combos)} pass the gates")
+
+
+if __name__ == "__main__":
+    main()

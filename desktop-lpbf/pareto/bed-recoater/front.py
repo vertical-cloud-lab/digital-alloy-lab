@@ -1,0 +1,65 @@
+"""The Pareto front over the bed-and-recoater combinations (issue 388).
+
+Safety is a gate, not an objective: a combination with any component that fails safety is off the front. Function
+gates (dose per stroke at most 6 layers' worth, a spreading result for the tool, a piston load margin of at least
+1.25, parts in hand within the 6-week threshold) also take a combination off. Among the rest the objectives are:
+
+  more E8 bars per build (then more density cubes), lower single-stroke layer CV, fewer days to a ready bed,
+  lower expected cost, shorter build of the first coupons at 300 W.
+"""
+from __future__ import annotations
+
+import numpy as np
+
+
+def objectives(f):
+    cv = f["layer_cv_single_stroke_40um"]
+    return [-(f["e8_bars_per_build"] + 0.1 * f["density_cubes_per_build"]), cv if cv is not None else 9.9,
+            f["ready_days_exp"], f["cost_exp_usd"], f["build_h_first_coupons_300W_A0.45"]]
+
+
+def pareto(combos):
+    ok = [c for c in combos if c["ok"]]
+    if not ok:
+        return []
+    M = np.array([objectives(c["flat"]) for c in ok])
+    keep = np.ones(len(ok), bool)
+    for i in range(len(ok)):
+        if not keep[i]:
+            continue
+        dom = np.all(M <= M[i], axis=1) & np.any(M < M[i], axis=1)
+        if dom.any():
+            keep[i] = False
+    return [c for c, k in zip(ok, keep) if k]
+
+
+def write_front(combos, path):
+    front = pareto(combos)
+    for c in combos:
+        c["flat"]["on_front"] = c in front
+    n_ok = sum(c["ok"] for c in combos)
+    L = [f"# Bed-and-recoater front ({len(front)} of {n_ok} passing combinations, {len(combos)} enumerated)", "",
+         "Objectives: E8 bars a build (then cubes), single-stroke layer CV, days to a ready bed (parts + BYU hours), "
+         "expected cost, build hours of the first coupons at 300 W (A = 0.45). Gates: safety, dose <= 6 layers a "
+         "stroke, a spreading result, piston margin >= 1.25, parts within 42 days. Written by `bed_recoater.py`.", "",
+         "| option_id | bars | cubes | layer CV | dose (layers) | margin | build h | days | BYU h | cost $ |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for c in sorted(front, key=lambda c: (-c["flat"]["e8_bars_per_build"], -c["flat"]["density_cubes_per_build"],
+                                          c["flat"]["cost_exp_usd"])):
+        f = c["flat"]
+        L.append(f"| {f['option_id']} | {f['e8_bars_per_build']} | {f['density_cubes_per_build']} | "
+                 f"{f['layer_cv_single_stroke_40um']} | {f['dose_per_stroke_layers_30um']} | {f['stage_load_margin']} | "
+                 f"{f['build_h_first_coupons_300W_A0.45']} | {f['ready_days_exp']} | {f['byu_hours']} | "
+                 f"{f['cost_exp_usd']:.0f} |")
+    from collections import Counter
+    why = Counter()
+    for c in combos:
+        if not c["ok"]:
+            for n in (c["flat"]["gate_notes"] or "safety").split("; "):
+                if n and not n.startswith("fixed plate"):
+                    why[n.split(" (")[0].split(" margin")[0] if "margin" in n else n.split(" (")[0]] += 1
+    L += ["", "## Why the rest are off", "", "| reason | combinations |", "|---|---|"]
+    for k, v in why.most_common():
+        L.append(f"| {k} | {v} |")
+    path.write_text("\n".join(L) + "\n")
+    return front
