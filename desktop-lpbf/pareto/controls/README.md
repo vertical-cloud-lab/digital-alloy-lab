@@ -253,8 +253,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **Circuit B's current.** Use 12.9 A (right-sized supplies, PC on the laser's circuit) or 15.9 A (with the PC), from
   [`EL-PSU-RIGHT`](options.csv), or 15.2 A for the all-DIN-rail set ([`EL-PSU-RIGHT-DIN`](options.csv), PC on the
   laser's circuit). The optimizer adds EL-PSU-RIGHT's cost and now 2 h of BYU work to each design. The 15.2 A in
-  the gate's baseline and the optimizer's `gatelink.py` is mostly peak load, not rated input (item 2). It passes ELE-01 like 15.9 A does, so no front point changes, but the cabinet as
-  drawn (23.1 A) fails it. The 120 V study's "30 A shared with B: just fits (24.0 of 24 A)" is 8.8 + 15.9 =
+  the gate's baseline and the optimizer's `gatelink.py` is mostly peak load, not rated input (item 2). It passes
+  ELE-01 like 15.9 A does, so no front point changes, but the cabinet as drawn (23.1 A) fails it. The 120 V study's "30 A shared with B: just fits (24.0 of 24 A)" is 8.8 + 15.9 =
   24.7 A by nameplate, which is over. On a 35 A circuit it still fits (24.7 of 28 A).
 - **The commercial run's comparison.** It costs each bought machine's electrical work "beyond the existing 120 V
   circuit FT-1 assumes". FT-1 needs two 20 A circuits (item 1), so its own electrical row belongs in the comparison
@@ -348,6 +348,6 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | [`edison/`](edison/) | the Edison rubber-duck query and its answer |
 | `../../fast-track/control/ftctl/hw/ylr_ac.py`, `ftctl/lasers.py`, `ftctl/interlock_bought.py`, `tests/test_ylr_ac.py`, `tests/test_interlock_bought.py` | the software, additive to `ftctl` |
 
-Rebuild: `python3 options.py && python3 schedule.py && python3 options.py`. The second `options.py` copies the
-schedule check into the rows. `options.py` reads the gate from `../safety/gate.py`, or else from the safety run's
+Rebuild: `python3 power_budget.py && python3 options.py && python3 schedule.py && python3 options.py`. The second
+`options.py` copies the schedule check into the rows. `options.py` reads the gate from `../safety/gate.py`, or else from the safety run's
 branch.
