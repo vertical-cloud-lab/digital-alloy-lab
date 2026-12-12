@@ -41,7 +41,7 @@ Inputs: IPG YLR-300-AC, 300 W CW at 1070 nm, M² 1.1, 5 mm affixed collimator, L
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-## B2. Beam-catch screening at the laser's power (gate 1.8, guard_screen; Edison task d071c346 in sources.md)
+## B2. Beam-catch screening at the laser's power (gate 1.9, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
