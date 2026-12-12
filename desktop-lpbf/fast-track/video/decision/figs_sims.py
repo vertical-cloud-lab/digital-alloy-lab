@@ -142,12 +142,12 @@ def slides():
         spec=dict(cols=["Tool", "What it rests on"], label_w=330, row_h=112, px=36, head_h=100, rows=[
             dict(label="Build time", cells=["the repo's own heat-flow code", ("the share of the beam absorbed", "warn")]),
             dict(label="Frame", cells=["CalculiX 2.21", ("joint and foot stiffness", "warn")]),
-            dict(label="Gas flow", cells=["OpenFOAM v2406", ("peak shear unsettled on two beds", "warn")]),
+            dict(label="Gas flow", cells=["OpenFOAM v2406", ("peak shear unsettled: three bars, cube", "warn")]),
             dict(label="Spatter", cells=["droplets tracked in that flow", ("droplet sizes and speeds", "warn")]),
             dict(label="Powder", cells=["LAMMPS particles (PR 355)", ("softened grains; no new run", "warn")])],
             foot="On each chart: the tool and setup on the right, then how to read it; the source file on the bottom "
                  "line; a yellow tag on every value that is an estimate.",
-            ref="analysis/out/configurations/README.md (the final simulation run, PR 377)"),
+            ref="analysis/out/configurations/README.md §1–8 (the final simulation run, PR 377)"),
         narration=[
             "This chapter shows what the simulations say, and now also how each one was made. Five models stand "
             "behind it. The build time comes from the repo's own heat-flow code, the frame from CalculiX, the gas "
@@ -168,7 +168,7 @@ def slides():
     S.append(dict(
         id="sims-build", chapter="sims",
         title=f"FT-1T3: holding the plate within 10 K, three tensile bars take about {max(wd):.1f} hours with "
-              "each laser, 200 W to 500 W",
+              "each of these four IPG lasers, 200 W to 500 W",
         kind="chart",
         spec=_chart("grouped_bars", "thermal",
                     groups=["200 W", "300 W\nthe plan", "400 W", "500 W"],
@@ -183,11 +183,13 @@ def slides():
             "percent. The laser's heat is spread evenly over the scanned area, so the melt pool itself isn't "
             "resolved.",
             "Heaters hold the plate at 200 degrees Celsius, and the argon flow and radiation carry heat away. "
-            "Two inputs are assumed: the plate absorbs 30 percent of the beam's energy, and the contact between the "
-            "plate and its heater passes a set amount of heat. Both are estimates.",
+            "Three inputs are assumed: the plate absorbs 30 percent of the beam's energy, the contact between the "
+            "plate and its heater passes a set amount of heat, and a tenth of a millimeter gap surrounds the plate. "
+            "All three are estimates.",
             "Blue is scanning and recoating alone. Orange adds the pause each layer needs to hold the plate's "
             "average within 10 kelvin of its set point, a band chosen for this study. With that pause, three "
-            f"tensile bars take about {max(wd):.1f} hours with every laser: the plate's cooling sets the pace, not "
+            f"tensile bars take about {max(wd):.1f} hours with each of these lasers, and 5.5 to 6.2 across every "
+            "candidate the run modeled: the plate's cooling sets the pace, not "
             f"the laser. The 300, 400 and 500 watt lasers even run at the same {best[1]:.0f} watts, the top of the "
             "process window, so the plan's 300 watt laser loses nothing here."]))
 
@@ -198,11 +200,11 @@ def slides():
         kind="chart",
         spec=dict(fn="bars_above", args=dict(
             rows=[dict(label="FT-1T3, three tensile bars", sub="30 % absorbed", value=t_lo, text=f"{t_lo:.1f} h",
-                       emph=True),
+                       emph=True, est=True),
                   dict(label="FT-1T3, three tensile bars", sub="60 % absorbed", value=t_hi,
                        text=f"{t_hi:.1f} h", est=True),
                   dict(label="FT-1, Ø40 bed, first coupons", sub="30 % absorbed", value=c_lo, text=f"{c_lo:.1f} h",
-                       emph=True),
+                       emph=True, est=True),
                   dict(label="FT-1, Ø40 bed, first coupons", sub="60 % absorbed", value=c_hi,
                        text=f"{c_hi:.1f} h", est=True)],
             xlim=(0, 14), ticks=[0, 4, 8, 12], xlabel="Hours for one build, holding the plate within 10 K",
@@ -210,7 +212,7 @@ def slides():
             panel=dict(head="How to read it", items=[
                 MT.item("Bars", "hours for one build, with the pause each layer needs to hold the plate within "
                                 "10 K"),
-                MT.item("Blue", "the base case: the plate absorbs 30 % of the beam"),
+                MT.item("Blue", "the base case: the plate absorbs 30 % of the beam", est=True),
                 MT.item("Gray", "the high end: 60 % absorbed", est=True),
                 MT.item("Tool", "the same thermal model as the last slide: one steady sweep of laser heat, read "
                                 "at each share")]),
@@ -235,7 +237,7 @@ def slides():
         dict(label="Machined head mount", sub="as drawn, feet clamped", value=F("f1.machined")),
         dict(label="Flat-stacked head mount", sub="as drawn, feet clamped", value=F("f1.flat")),
         dict(label="With the full head, 10.4 kg", sub="as drawn, feet clamped", value=F("f1.full")),
-        dict(label="Two more diagonals, full head", sub="feet on thick plates", value=F("f1.stiffer_full")),
+        dict(label="Braced: two diagonals, stiff brace ends", sub="feet on thick plates", value=F("f1.stiffer_full")),
         dict(label="The same, feet clamped", sub="an upper bound", value=F("f1.stiffer_full_rigid_feet"),
              emph=True),
     ]
@@ -243,7 +245,7 @@ def slides():
         r["text"] = f"{r['value']:.1f} Hz"
     S.append(dict(
         id="sims-frame", chapter="sims",
-        title=f"The FT-1 frame is under its {F1_MIN:.0f} Hz minimum: with the full head, two more diagonals clear it "
+        title=f"The FT-1 frame is under its {F1_MIN:.0f} Hz minimum: with the full head, the braced frame clears it "
               "only on clamped feet",
         kind="chart",
         spec=_chart("bars_above", "frame", rows=rows, xlim=(0, 80), ticks=[0, 20, 40, 60, 80],
@@ -255,14 +257,15 @@ def slides():
             "from the CAD, meshed in 12 millimeter tetrahedra; meshes from 16 down to 7 millimeters agree within "
             "two tenths of a hertz. Each T-slot bar is a tube with the catalog's stiffness, and the scan head and "
             "lens are one rigid, 7 kilogram body.",
-            "The bolted joints are springs, with stiffness from Huth's formula: an estimate. Most cases clamp the "
-            "feet in place, with the bench left out, which gives an upper bound. On thick foot plates, which are "
-            "springs too, the frame as drawn falls to 41.5 hertz. The aluminum is 6061, with no damping.",
+            "The bolted joints are springs, with stiffness from Huth's formula: an estimate. The braced cases add "
+            "two diagonals and stiffen all 16 brace ends, with second brackets. Most cases clamp the feet in place, "
+            "with the bench left out, which gives an upper bound. On thick foot plates, which are springs too, the "
+            "frame as drawn falls to 41.5 hertz. The aluminum is 6061, with no damping.",
             f"Read the bars against the {F1_MIN:.0f} hertz line, a minimum carried over from pull request 266 to "
             "keep building vibration away from the scan head's mirrors. The flat-stacked head mount is as stiff as "
             f"the machined one, {F('f1.flat'):.1f} against {F('f1.machined'):.1f} hertz, so the flat parts cost no "
-            f"stiffness. With everything the head really carries, the frame drops to {F('f1.full'):.0f}. Two more "
-            f"diagonals bring it to {F('f1.stiffer_full'):.0f} on thick foot plates, and only clamped feet take it "
+            f"stiffness. With everything the head really carries, the frame drops to {F('f1.full'):.0f}. Bracing "
+            f"it brings it to {F('f1.stiffer_full'):.0f} on thick foot plates, and only clamped feet take it "
             f"over {F1_MIN:.0f}."]))
 
     # ---- 3 gas: the shear at the powder
@@ -274,8 +277,8 @@ def slides():
     lo3, hi3 = shear_range(t3)
     S.append(dict(
         id="sims-gas", chapter="sims",
-        title=f"The gas: FT-1T3's peak shear at the powder is not settled, and its range reaches past where powder "
-              "can lift",
+        title=f"The gas: FT-1T3's peak shear at the powder is not settled, and its range runs past the top of the "
+              "lift range",
         kind="chart",
         spec=_chart("ranges_above", "gas", rows=rows, xlim=(0, 0.20), ticks=[0, 0.05, 0.10, 0.15],
                     tick_labels=["0", "0.05", "0.10", "0.15"], pitch=150, top=0.84,
@@ -288,14 +291,15 @@ def slides():
             "the bed is a smooth, cold wall with no powder on it. The argon flows at 27 liters a minute over the "
             "40 millimeter bed, and 86 over the three-bar bed.",
             "Each case ran on three or four meshes, from 70,000 to one and a half million cells, for a set 600 or "
-            "800 iterations, and its readings had stopped drifting by the end. On the 40 millimeter bed in the "
+            "800 iterations, 650 on the three-bar bed's finest, and its readings had stopped drifting by the end. "
+            "On the 40 millimeter bed in the "
             "purge box, the peak shear is good to about 5 percent either way. In the vacuum cube and on the "
             "three-bar bed, it doesn't settle.",
             "The peak is the highest shear in any one cell over the build area. It's judged against the range "
             f"where loose 63 micron powder can start to lift, {LIFT[0]} to {LIFT[1]} pascals, from Shao and Lu's "
             "dust model, which is itself uncertain by about a factor of two.",
             "Each bar spans the meshes run: the two finest on the 40 millimeter bed, and on the three-bar bed every "
-            "mesh, with an earlier study's. On the 40 millimeter bed, in either enclosure, the "
+            "mesh, with an earlier study's finest. On the 40 millimeter bed, in either enclosure, the "
             "peak sits low in the lift range. On the three-bar bed it runs from near the top to past it, so that "
             "bed needs a finer run, or a test with powder, before it's built."]))
 
@@ -317,8 +321,8 @@ def slides():
             "buoyancy. The droplets' sizes and speeds are assumed, not measured.",
             "In still argon, over half of them fall back on the part. With the argon sheet, "
             f"{on[0]:.0f} percent do on the 40 millimeter bed, and {on[1]:.0f} percent on the three-bar bed. "
-            "A tracking step half as long changes them by under a tenth of a point, and the meshes agree within "
-            "about half a point."]))
+            "A tracking step half as long changes them by under a tenth of a point, and the finer meshes agree "
+            "within about half a point."]))
 
     # ---- 5 powder dose
     S.append(dict(
@@ -360,9 +364,9 @@ def open_table():
     lo3, hi3 = shear_range("FT-1T3")
     return dict(cols=["What the simulations show", "Before it builds"], label_w=440, row_h=140, px=35, rows=[
         dict(label="Every FT-1: the frame",
-             cells=[(f"under 60 Hz with the full head: {F('f1.full'):.0f} to {F('f1.stiffer_full'):.0f}", "warn"),
-                    "two diagonals; feet on a rigid bench"]),
-        dict(label="FT-1, Ø40 bed: the hopper",
+             cells=[(f"full head: {F('f1.full'):.0f} to {F('f1.stiffer_full'):.0f} Hz, under 60", "warn"),
+                    "two diagonals, stiff ends; a rigid bench"]),
+        dict(label="FT-1, Ø40: the hopper",
              cells=[(f"{g('FT-1-d40', 'dose_factor_pulsed'):.0f} layers' worth a stroke", "bad"),
                     "a 1.5 mm slot or a shutter"]),
         dict(label="FT-1T3: the gas",
@@ -371,11 +375,12 @@ def open_table():
              cells=[("focus shifts 3.3 × as far", "warn"), "a clean window; a 4th circuit"]),
     ], foot="Model results and hand calculations: nothing has been built or measured. 316L is an estimate "
             "throughout.",
-        ref="Sources: analysis/out/configurations/README.md and its thermal/, struct/, gas/ and power/")
+        ref="Sources: analysis/out/configurations/README.md §2–4 and §6 · desktop-lpbf/powder-deposit.md §6")
 
 
 def open_narration():
-    return ("So four things are open. Every FT-1 frame needs two more diagonals, and feet bolted to a rigid bench. "
+    return ("So four things are open. FT-1's frame needs two more diagonals with stiffer brace ends, and feet bolted "
+            "to a rigid bench; FT-1V's needs its own brace. "
             "The 40 millimeter bed's hopper needs its fix. FT-1T3's gas flow needs checking. And in FT-1V, the vacuum "
             "cube, the window sits higher, so heating moves the focus three times as far, and the pump needs a "
             "fourth circuit.")

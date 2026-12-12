@@ -242,6 +242,9 @@ def _from_data():
         if num(l.get("price_listed_usd")) is not None:
             p(f"{lid}.price", num(l["price_listed_usd"]), l["status"], "video/decision/data/lasers.csv row " + lid)
     if "L1v2" in L:
+        # v3.1: the high end too, with up to $500 of import fees (parts.csv L1v2's basis: an estimate)
+        p("L1v2.price_high", num(L["L1v2"]["price_with_freight_high"]), "estimate",
+          "video/decision/data/lasers.csv row L1v2 (price_with_freight_high: import fees up to $500, an estimate)")
         p("L1v2.price", num(L["L1v2"]["price_with_freight_low"]), "listed",
           "video/decision/data/lasers.csv row L1v2: listing price plus the listed shipping")
     if "L1v1" in L:
@@ -281,7 +284,8 @@ def _from_data():
           X + "in_time: all_in_house_h_expected, in_house_h_expected")
         p("xom.not_priced", t["not_priced"]["pieces"], "quoted", X + "not_priced.pieces (the two Macor standoffs)")
         p("xom.in_time", dict(usd=it["cheapest_mix_usd"], xometry=it["bought_xometry"],
-                              sendcutsend=it["bought_sendcutsend"], made=it["made"]), "computed",
+                              sendcutsend=it["bought_sendcutsend"], made=it["made"],
+                              shop_usd=it["in_house_usd"]), "computed",
           X + "in_time: the cheapest option that arrives by each piece's need date")
     e = R.get("e")
     if e:

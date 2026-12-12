@@ -39,7 +39,7 @@ M: dict[str, dict] = {}
 # TR = analysis/out/configurations/thermal/README.md, RR = analysis/out/configurations/README.md,
 # FTT = analysis/fea/ft_thermal.py, TT = analysis/configurations/thermal_table.py
 M["thermal"] = dict(
-    ref="ft_thermal.py, the repo's own FE code · analysis/out/configurations/thermal/README.md",
+    ref="ft_thermal.py · analysis/out/configurations/README.md §2 and §8 · thermal/README.md",
     beats=[
         dict(head="Tool and model", items=[
             # TR "Model": gmsh linear tetrahedra, own sparse solver, "CalculiX is not used"; RR:769 Python 3.12
@@ -60,7 +60,8 @@ M["thermal"] = dict(
             # TR "Laser heat"; TR:299 "a range (0.3 to 0.6), not a measurement"
             item("Absorbed", "30 % of the beam's energy (60 % as the high end)", est=True),
             # TR "Boundary conditions": 2,000 W/m2K, an estimate
-            item("Contact", "plate to heater 2,000 W/m²K", est=True),
+            # TR:303-304 the contact and the 0.1 mm plate-bore gap: "Both are estimates"
+            item("Contact", "plate to heater 2,000 W/m²K; a 0.1 mm gap round the plate", est=True),
             # FTT:89-98, 167
             item("Materials", "6061, 304, Macor and PEEK from ASM, Incropera and data sheets; argon from NIST"),
         ]),
@@ -69,7 +70,8 @@ M["thermal"] = dict(
             item("Blue", "scanning and recoating only, no pause"),
             item("Orange", "with the dwell that holds the plate's layer mean within 10 K of 200 °C"),
             # RR:338 "10 K is the band chosen here"; TR:94-97 the in-layer swing
-            item("10 K", "a band chosen here, not a process limit; the swing within a layer (4 to 21 K) is not "
+            # TR:96-97 three-bar swing 4.1 K (30 %) and 8.6 K (60 %)
+            item("10 K", "a band chosen here, not a process limit; the swing within a layer (4 to 9 K here) is not "
                          "counted"),
         ]),
     ],
@@ -81,7 +83,7 @@ M["thermal"] = dict(
 # SR = analysis/out/configurations/struct/README.md, SM = analysis/out/fea/struct.md, FS = analysis/fea/ft_struct.py,
 # SC = analysis/configurations/struct_cfg.py, FJ = analysis/fea/ft_joints.py
 M["frame"] = dict(
-    ref="CalculiX 2.21 · analysis/out/configurations/struct/README.md",
+    ref="CalculiX 2.21 · analysis/out/configurations/README.md §4 and §8 · struct/README.md",
     beats=[
         dict(head="Tool and model", items=[
             # SR:228 "Solver: CalculiX 2.21, SPOOLES, one core"; SC:518 *FREQUENCY, 6 modes; RJ: ARPACK
@@ -97,10 +99,13 @@ M["frame"] = dict(
         ]),
         dict(head="Joints, feet and material", items=[
             # SR "Joint stiffness classes": mid 3 kN m/rad, 20 kN/mm, from Huth's formula; SM:182 estimates
-            item("Joints", "each bolted joint 3 kN·m/rad and 20 kN/mm (Huth's formula); new brace ends 100",
+            # SC:145 "br" = J.SWEEP["kr3e6_braces1e8"]; FJ:80 kr_by brace 1e8, kt_by brace 1e5; FJ:300-308 every joint
+            # touching a brace is a brace joint: all 16 brace ends (README.md:348)
+            item("Joints", "each bolted joint 3 kN·m/rad and 20 kN/mm (Huth's formula); with two more diagonals, "
+                           "all 16 brace ends 100 kN·m/rad and 100 kN/mm",
                  est=True),
             # SC:463 every translation fixed; SR:335 "the bench under them is rigid"; SR:22-27 g3 cases "feet fixed"
-            item("Feet", "clamped in place, the bench not modeled, in every case but one: an upper bound"),
+            item("Feet", "clamped in place, the bench not modeled (an upper bound), except on foot plates"),
             # SR:257, FJ:688 "both estimates"; SR:39 g3 middle on thick plates 41.5 Hz
             item("Foot plates", "springs of 100 kN·m/rad and 100 kN/mm; on them the frame as drawn gives 41.5 Hz",
                  est=True),
@@ -126,7 +131,7 @@ M["frame"] = dict(
 # PW = analysis/configurations/process_window.py, PM = analysis/configurations/process_model.py,
 # MP = process/meltpool.py, PRM = process/README.md, RR = analysis/out/configurations/README.md
 M["window"] = dict(
-    ref="Eagar–Tsai model (process/meltpool.py) · analysis/out/configurations/process/",
+    ref="Eagar–Tsai model (process/meltpool.py) · analysis/out/configurations/README.md §1",
     beats=[
         dict(head="Tool and model", items=[
             # PW:243; MP:8-9, MP:87; RR:257-258 no mesh, no seed
@@ -161,7 +166,7 @@ M["window"] = dict(
 )
 
 M["buildrate"] = dict(
-    ref="Eagar–Tsai model (process/meltpool.py) · analysis/out/configurations/process/process_by_laser.csv",
+    ref="Eagar–Tsai model · analysis/out/configurations/README.md §1 · process/process_by_laser.csv",
     beats=[
         dict(head="How it is computed", items=[
             # metrics.csv:97: speed x hatch x layer while the beam is on
@@ -182,7 +187,7 @@ M["buildrate"] = dict(
 # ------------------------------------------------------------------------------------------------ gas flow (CFD)
 # GR = analysis/out/configurations/gas/README.md, MC = analysis/cfd/make_case.py, GP = analysis/configurations/gas_post.py
 M["gas"] = dict(
-    ref="OpenFOAM v2406 (simpleFoam, k-ω SST) · analysis/out/configurations/gas/README.md",
+    ref="OpenFOAM v2406 (simpleFoam, k-ω SST) · analysis/out/configurations/README.md §3 and §8",
     beats=[
         dict(head="Tool and model", items=[
             # GR "Solver": OpenFOAM v2406 (opencfd/openfoam-run:2406), simpleFoam, steady, k-omega SST, isothermal
@@ -228,7 +233,7 @@ M["gas"] = dict(
 )
 
 M["spatter"] = dict(
-    ref="own tracker (gas_spatter.py) on OpenFOAM's flow · analysis/out/configurations/gas/README.md",
+    ref="gas_spatter.py on OpenFOAM's flow · analysis/out/configurations/README.md §3 and §8",
     beats=[
         dict(head="Tool and model", items=[
             # GS track(); GR:127-136
@@ -238,15 +243,16 @@ M["spatter"] = dict(
             # GR:128-133; GR:223 equal weights
             item("Droplets", "AlSi10Mg, 10 to 150 µm, 1 to 10 m/s, 30 to 90°: 9,000 (18,000 with 316L), equally "
                              "weighted", est=True),
-            # GR:207; convergence: box 3.29/3.26/3.03, T3 6.19/5.94/5.67
-            item("Check", "half the path step changes a share by under 0.1 point; the meshes agree within 0.6 "
-                          "points"),
         ]),
         dict(head="How to read it", items=[
             item("Bars", "the share of droplets that land back on the part's area, %"),
             item("Blue", "still argon"),
             item("Orange", "with the argon sheet"),
             item("Mesh", "fine on the Ø40 bed, medium on the three-bar bed"),
+            # GR:207; convergence: box 1.81/3.29/3.26/3.03, T3 6.19/5.94/5.67 (v3.1: moved here, the first beat
+            # overflowed once the coarsest mesh was named)
+            item("Check", "half the path step changes a share by under 0.1 point; the finer meshes agree within "
+                          "0.6 points (the coarsest Ø40 mesh: 1.8 %)"),
         ]),
     ],
     sources=[],
@@ -255,7 +261,7 @@ M["spatter"] = dict(
 # ------------------------------------------------------------------------------------------------ powder (DEM)
 # PD = desktop-lpbf/powder-deposit.md, DD = desktop-lpbf/analysis/powder/deposit/, budget.py, hopper_dem.py
 M["powder"] = dict(
-    ref="LAMMPS DEM (PR 355, no new run) · desktop-lpbf/powder-deposit.md",
+    ref="LAMMPS DEM (PR 355, no new run) · desktop-lpbf/powder-deposit.md §1, §6 and §7",
     beats=[
         dict(head="Tool and model", items=[
             # PD:526-527; DD/dem.py:7; DD/motor_mujoco.py
@@ -278,7 +284,8 @@ M["powder"] = dict(
         ]),
         dict(head="How to read it", items=[
             # hopper_dem.py:4-5, :28
-            item("Rows", "each bed's hopper: slot 3.0 against 1.5 mm, lips 2.0 against 1.0 mm"),
+            # powder-deposit.md:18 (the Ø40's lips 2 mm up), :201 (the 1.5 mm slit, lips 1.0 mm up)
+            item("Rows", "FT-1T3's hopper: a 1.5 mm slot, lips 1.0 mm up; the Ø40's: 3.0 mm and 2.0 mm"),
             # budget.py:33 layer_um = 40; budget.py:71-78: the leak held for the rest of the stroke
             item("A stroke", "powder out, in 40 µm layers; Ø40: 22 × simulated, then extrapolated", est=True),
             item("A fill", "strokes from a full hopper, against the layers a build needs at 30 µm"),
@@ -293,27 +300,32 @@ M["machine-cost"] = dict(
     beats=[
         dict(head="How it is computed", items=[
             item("Tool", "fast_track.py's costs() sums parts.csv, each line low to high"),
-            item("Bought", "listings and quotes read Dec 9 to 11; the chiller and a few others are guesses",
-                 est=True),
+            # parts.csv read_utc: 2026-11-17 (G3, G4, H4) to 2026-12-11; 20 lines with basis "estimate", L10 among them
+            item("Bought", "listings and quotes read Nov 17 to Dec 11, with the monitoring set; the chiller and about 20 "
+                           "other lines are estimates", est=True),
             item("Laser", "the used 400 W and its chiller, in every stage"),
-            item("Made", "stock, plus shop time at $65 an hour: PR 266's allowances, low to expected hours",
-                 est=True),
-            item("Left out", "assembly labor, contingency, sales tax, shipping: see the configurations chapter"),
+            # machines.csv cost_basis: parts.csv's F2 rows, written for an earlier hours.json
+            item("Made", "stock, plus shop time at $65 an hour: parts.csv's F2 rows (PR 266's allowances), low to "
+                         "expected hours", est=True),
         ]),
         dict(head="How to read it", items=[
             item("Bars", "low to high cost, dollars, rounded to $500"),
             item("Blue", "FT-1 with the three-bar bed: the build path"),
             item("PR 266", "the full machine's parts list, all new, for scale"),
+            # v3.1: moved here from the first beat, which overflowed once "Bought" named its read dates
+            item("Left out", "assembly labor, contingency, sales tax, shipping: see the configurations chapter"),
         ]),
     ],
     sources=[("Costs and schedule script", "fast_track.py"), ("Parts list with prices and read times", "parts.csv")],
 )
 
 M["hours"] = dict(
-    ref="flat/out/hours_flat.json (shop hours, machined and flat) · flat/README.md",
+    ref="fab/hours.py via flat/hours_flat.py · flat/README.md §Hours and calendar days saved",
     beats=[
         dict(head="How it is computed", items=[
-            item("Hours", "each made piece's shop hours on PR 266's allowances, low, expected and high", est=True),
+            # flat/README.md:55-56 "PR 266's allowances as ../fab/hours.py applies them"
+            item("Tool", "fab/hours.py: FreeCAD CAM cycle times plus PR 266's allowances, via flat/hours_flat.py"),
+            item("Hours", "each made piece's shop hours, low, expected and high", est=True),
             item("Flat", "the flat study moves 25 pieces to laser-cut plate; the shop keeps the bores and turned "
                          "parts"),
         ]),
@@ -326,12 +338,13 @@ M["hours"] = dict(
 )
 
 M["gantt"] = dict(
-    ref="flat/schedule_flat.py on cad/ft_progression.py's task network · flat/out/schedule_flat.json",
+    ref="flat/schedule_flat.py on cad/ft_progression.py's tasks · flat/README.md §The 3-week schedule",
     beats=[
         dict(head="How it is computed", items=[
             # flat/schedule_flat.py:1-9, HOLIDAYS at :32-33 (acadcalendar.com, not confirmed with BYU HR)
+            # flat/README.md:302-303 "... and Martin Luther King Jr. Day on Jan 18, which is assumed"
             item("Tool", "flat/schedule_flat.py: the critical path through the task network, over BYU working "
-                         "days; Dec 24–25 and Dec 31–Jan 1 off"),
+                         "days; Dec 24–25, Dec 31–Jan 1 and Jan 18 (assumed) off"),
             item("Case", "B: FT-1, used 400 W, flat parts at rush; order Mon Dec 14; two people"),
             # fast_track.py:661-664 (estimates)
             item("Approvals", "laser registration and powder review 5 to 15 working days; the new circuit 3 to 15",
@@ -352,7 +365,7 @@ M["gantt"] = dict(
 )
 
 M["first-coupons"] = dict(
-    ref="flat/schedule_flat.py · flat/out/schedule_flat.json (first coupons by run)",
+    ref="flat/schedule_flat.py · flat/README.md §The 3-week schedule (first coupons by run)",
     beats=[
         dict(head="How it is computed", items=[
             item("Tool", "the same schedule, run for each parts route and crew"),
@@ -395,7 +408,7 @@ M["config-dates"] = dict(
             item("A to C", "the schedule above, for each route and laser"),
             item("D, used", "a purchase order (10 to 14 working days), shipping from abroad (5 to 15)", est=True),
             item("D, new", "the same order, then 10 to 12 weeks from IPG", est=True),
-            item("D, then", "10 to 19 working days from the laser's arrival: S1, S2, FT-0, FT-1"),
+            item("D, then", "10 to 19 working days from the laser's arrival: S1, S2, FT-0, FT-1", est=True),
             item("F", "A's dates plus the 5 to 15 working days the cube adds", est=True),
         ]),
         dict(head="How to read it", items=[

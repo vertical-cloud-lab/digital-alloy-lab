@@ -372,12 +372,17 @@ def k_table(img, spec):
             put(d, (x0, ry + rh // 2 - px - 4), row["label"], px, lw_, fill=lf)
             put(d, (x0, ry + rh // 2 + 6), row["sub"], 34, "regular", fill=T.INK2)
         else:
+            if width(row["label"], px, lw_) > lab_w - 20:
+                raise ValueError(f"{_CUR['slide']}: row label too wide for its column: {row['label']!r}")
             put(d, (x0, ry + (rh - px) // 2 - 4), row["label"], px, lw_, fill=lf)
         for j, cell in enumerate(row["cells"]):
             txt, mark = (cell if isinstance(cell, (tuple, list)) else (cell, None))
             cx = x0 + lab_w + j * cw + cw // 2
-            cpx = fit_px(txt, "regular", cw - (64 if mark else 28), (px, 35, 34))
+            room = cw - (64 if mark else 28)
+            cpx = fit_px(txt, "regular", room, (px, 35, 34))
             tw_ = width(txt, cpx, "regular")
+            if tw_ > room:                       # never let a cell run into its neighbor: shorten it or split the slide
+                raise ValueError(f"{_CUR['slide']}: cell too wide for its column by {tw_ - room} px: {txt!r}")
             tx = cx - tw_ // 2 + (14 if mark else 0)
             if mark:
                 r = 9

@@ -91,13 +91,15 @@ def slides():
 
     # ------------------------------------------------------------------------------------------ 0 the decision
     add("title", "intro", "", "hero",
-        dict(kicker="Desktop LPBF fast track · PR 294 · version 3, 2026-12-12",
+        dict(kicker="Desktop LPBF fast track · PR 294 · version 3.1, 2026-12-12",
              big="Which machine, which laser, and which way to make the parts?",
-             small="Cost, schedule, performance and risk for six configurations, and the plan. Version 3: every "
-                   "chart shows its tool, setup and source, and the plan is now the 300 W laser on 120 V."),
+             small="Cost, schedule, performance and risk for six configurations, and the plan. Version 3.1: every "
+                   "chart shows its tool, setup and source, with version 3's errors corrected; the plan is the "
+                   "300 W laser on 120 V."),
         "This video compares the options for a desktop laser powder bed fusion machine that can work within "
-        "weeks: which machine, which laser, and how to make the parts. It ends with the plan. This is version three: "
-        "every chart now shows how it was made, and where its numbers come from.")
+        "weeks: which machine, which laser, and how to make the parts. It ends with the plan. This is version "
+        "three point one: every chart shows how it was made and where its numbers come from, and the errors "
+        "found in version three are corrected.")
 
     lo, hi = F("pr266.cost")
     ulo, uhi = F("pr266.cost_used")
@@ -110,11 +112,12 @@ def slides():
              facts=[dict(label="PR 266's full machine (the reference)", value=usd_range(lo, hi),
                          note=f"parts list, all new; {usd_range(ulo, uhi)} with used parts"),
                     dict(value=f"{wlo:g}–{whi:g} weeks",
-                         note="from the design freeze to first prints, used laser to new: an estimate"),
-                    dict(value=f"{F('pr266.shop_h')} shop hours", note="74 machined parts")]),
+                         note="from the design freeze to first prints at the shops' standard lead times, used laser to new: an estimate"),
+                    dict(value=f"{F('pr266.shop_h')} shop hours", note="74 machined parts")],
+             ref="PR 266: desktop-lpbf/cost-scenarios.md §Short answer, execution-plan.md §4.2"),
         f"The reference is the full machine from pull request 266: {say_k(lo, hi)}, with first prints an "
-        f"estimated {wlo:g} to {whi:g} weeks after its design freeze. The fast track is a smaller machine, built from parts that ship "
-        "in days.")
+        f"estimated {wlo:g} to {whi:g} weeks after its design freeze. The fast track is a smaller machine, built mostly "
+        "from parts that ship in days. Its laser is the exception.")
 
     add("answer", "intro", "The short answer, before the evidence", "tiles", figs.answer_tiles(),
         figs.answer_narration())
@@ -133,8 +136,9 @@ def slides():
                  "FT-1T3 (three-bar bed) and FT-1V (vacuum cube)."),
         "Every chart in this video now shows how it was made. Beside it, a panel gives the tool and its setup, then "
         "how to read the chart. Under it is the file its numbers come from, and the description links each one. A "
-        "yellow tag marks every value that is an estimate. And each machine is named by its stage: S1 and S2 on "
-        "the optics bench, then FT-0, FT-1, FT-1T3 with the three-bar bed, and FT-1V in the vacuum cube.")
+        "yellow tag marks every value that is an estimate. And each machine is named by its stage: S1, the optics "
+        "bench; S2, full power into a dump; then FT-0, FT-1, FT-1T3 with the three-bar bed, and FT-1V in the vacuum "
+        "cube.")
 
     # ------------------------------------------------------------------------------------------ 1 the machine
     add("ft0", "machine", "FT-0: the laser, scan head and lens over a heated plate lay single tracks", "clip",
@@ -191,26 +195,29 @@ def slides():
                          note="5 mm beam, M² 1.1, used f = 254 mm lens"),
                     dict(label="Starting set, AlSi10Mg", value=f"{F('start.P')} W at {F('start.v')} m/s",
                          note="0.10 mm hatch, 30 µm layers"),
-                    dict(label="So the laser needs", value="single mode; 300 W is enough")]),
+                    dict(label="So the laser needs", value="single mode; 300 W is enough")],
+             ref="process/README.md (starting set) · process/meltpool.py spot_w0() · data/lasers.csv"),
         "The optics set what the laser needs. On S1, the optics bench, the used scan head and its 254 millimeter "
         f"lens focus a single-mode beam to a {F('spot_um')} micron spot, and the starting set for aluminum uses "
         f"{F('start.P')} watts. So the laser must be single-mode, and 300 watts is enough.")
 
     a = F("L1v1.amps")
+    L1V2_PRICE = (F("L1v2.price"), F("L1v2.price_high"))
     add("laser-plan", "laser", "The plan since Dec 12: IPG's air-cooled 300 W on 120 V, with no chiller and no "
         "two-pole circuit", "image",
         dict(path=ev("laser-120v-ipg-ylr-supply-table.png"), border=True,
-             chips=[f"about {a:.0f} A at 120 V",
+             chips=[f"about {a:.0f} A (estimate)",
                     f"new: by quote, likely {F('L1v1.lead_weeks')[0]}–{F('L1v1.lead_weeks')[1]} weeks (estimate)",
-                    f"used, abroad: {usd(F('L1v2.price'))}, as is"],
+                    f"used, abroad: {usd_range(*L1V2_PRICE)}, as is"],
              ref="IPG's YLR data sheet · sourcing/2026-12-11-120v-lasers.md sections 3 and 8"),
         ["Since December 12, the plan is IPG's air-cooled 300 watt laser, the YLR-300-AC. It runs on a 120 volt, "
-         f"20 amp circuit of its own, drawing about {a:.0f} amps: no chiller, and no two-pole circuit. It keeps the same "
-         "five millimeter collimator and the same kind of interface as the 400 watt laser it replaces.",
+         f"20 amp circuit of its own, drawing about {a:.0f} amps by a calculation from its rated input: no chiller, "
+         "and no two-pole circuit. It keeps the same five millimeter collimator and the same kind of interface as "
+         "the 400 watt laser it replaces.",
          "The 120 volt sourcing run recommends it, unless Facilities confirms soon that the two-pole circuit "
          f"1PA-3,5 is free. New, it's sold by quote, probably {F('L1v1.lead_weeks')[0]} to "
          f"{F('L1v1.lead_weeks')[1]} weeks out. The one used unit found is abroad, sold as is, for about "
-         f"{say_usd(F('L1v2.price'))} with shipping."])
+         f"{say_range(*L1V2_PRICE)} with shipping and import fees, a price read from a search result."])
 
     add("laser-l1", "laser",
         f"The plan before Dec 12: a used 400 W IPG, still in stock at about {usd(F('L1.price'))}, on 208/240 V",
@@ -238,17 +245,19 @@ def slides():
         f"{say_usd(F('L1d.price'))}, but its photos show no delivery fiber.")
 
     add("laser-200", "laser",
-        f"The fastest 120 V start: a used 200 W of the same family, about {usd(F('L1b.price'))}, if its label "
-        "reads 110–230 V", "split",
+        f"The 200 W backup, about {usd(F('L1b.price'))}: its type plate reads 230 V, so it isn't a 120 V start "
+        "unless IPG says so", "split",
         dict(path=ev("laser-L1b-ipg-ylr200-cad.png"), ratio=0.50,
              facts=[dict(label="Used IPG, 200 W, refurbished", value=usd(F("L1b.price")), note="30-day returns"),
-                    dict(label="Supply", value="110–230 V", note="by the older data sheet: confirm on the label"),
-                    dict(label="Later", value="swap in a stronger laser",
-                         note="same head, lens, card and wiring")],
-             ref="listing read Dec 11 · video/decision/data/lasers.csv row L1b"),
-        f"The fastest start on 120 volts is a refurbished 200 watt laser of the same family: about "
-        f"{say_usd(F('L1b.price'))}, with 30-day returns. Its data sheet gives 110 to 230 volts, so its label will "
-        "tell. It probably needs a chiller, and a stronger laser can replace it later.")
+                    dict(label="Type plate, in the listing's photos", value="230 V, 10 A",
+                         note="IPG's older sheet gives the model 110–230 V"),
+                    dict(label="Cooling", value="water", note="so a chiller, as the 400 W")],
+             ref="listing photos read Dec 10 · parts.csv row L1b · cad/vendor/laser-optics/FIDELITY.md row L1b"),
+        f"The backup is a refurbished 200 watt laser of the same family: about {say_usd(F('L1b.price'))}, with "
+        "30-day returns. IPG's older data sheet gives the model 110 to 230 volts, but this unit's type plate, in "
+        "the listing's photos, reads 230 volts, and its chassis is water-cooled. So it needs the two-pole circuit "
+        "and a chiller, like the 400 watt, unless IPG confirms it runs on 120 volts. A stronger laser can replace "
+        "it later.")
 
     add("laser-prc", "laser", "PRC makers sell new 500 W single-mode lasers; these three are by quote only",
         "image",
@@ -259,7 +268,8 @@ def slides():
          "printing. Here are three of them.",
          "These three are water-cooled and sold by quote: no price or lead time yet."],
         beats=[dict(path=ev("laser-prc-raycus-rfl-c500am.png"),
-                    chips=["Raycus RFL-C500AM", "M² < 1.1, 14 µm core", "also: Huaray YFCW500"])])
+                    chips=["Raycus RFL-C500AM", "M² < 1.1, 14 µm core (a reseller: 25)",
+                           "also: Huaray YFCW500"])])
 
     for s in figs.process_slides():
         add(**s)
@@ -271,14 +281,15 @@ def slides():
             dict(label="120 V, 20 A instrument circuits", value="six, all assigned",
                  note="to the Mastrex MX120 and five instruments; the plan's laser needs one of its own"),
             dict(label="208/240 V for a laser", value="none planned",
-                 note="a Facilities request; no published turnaround"),
+                 note="a Facilities work order: 3 to 15 working days assumed (estimate)"),
             dict(label="Two-pole circuit 1PA-3,5", value="may be free",
-                 note="put in for the atomizer's heat exchanger, which plugs into the atomizer"),
-        ], ref="day0/cb154-facility.md · analysis/out/configurations/power/README.md"),
+                 note="on the electrical sheet for the atomizer's heat exchanger, which plugs into the atomizer"),
+        ], ref="day0/cb154-facility.md (sheet E1.0) · fast_track.py COMMON (the circuit: 3–15 days)"),
         "The room matters as much as the laser. CB 154 has six 120 volt, 20 amp circuits for instruments, each "
         "already assigned, and no 208 or 240 volt circuit planned for a laser. So the plan's laser needs a 120 volt "
-        "circuit of its own from Facilities, a smaller job than a two-pole one. One two-pole circuit was put in "
-        "for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free.")
+        "circuit of its own from Facilities, a smaller job than a two-pole one. The renovation's electrical sheet "
+        "gives one two-pole circuit to the atomizer's heat exchanger, which plugs into the atomizer instead, so it "
+        "may be free.")
 
     add("chiller", "power", figs.cooling_title(), "table", figs.cooling_table(), figs.cooling_narration())
 
@@ -304,7 +315,8 @@ def slides():
 
     add("quotes", "parts", "The pieces were priced online, from the models, at four vendors", "image",
         dict(path=ev("quote-oshcut-flat-set.png"), border=True,
-             chips=["OSH Cut cart: FT-1's flat set, cutting only", "with taps and bends: about $2,500 at rush"]),
+             chips=["OSH Cut cart: FT-1's flat set, cutting only", "with taps and bends: about $2,500 at rush"],
+             ref="quotes/README.md (carts read Dec 11) · fab/out/xometry/tables.md"),
         figs.quotes_narration(),
         beats=[dict(path=ev("quote-sendcutsend-cnc-MK-03.png"),
                     chips=["SendCutSend CNC: one machined shape", "no fits or threads in the price"]),
@@ -334,7 +346,7 @@ def slides():
             dict(label="Shortest path to first coupons", value=f"{F('days.path')} working days",
                  note=f"{FA.date_s(F('fc.flat2'), dow=True)} at the earliest, with B's used 400 W", highlight=True),
         ], foot="FT-0's first tracks can fall inside the three weeks; FT-1's first coupons cannot.",
-            ref="flat/schedule_flat.py (the shortest path) · flat/README.md (BYU working days, Dec 14 to Jan 4)"),
+            ref="flat/schedule_flat.py (the shortest path) · flat/README.md §The 3-week schedule"),
         f"The three-week mark is January 4. With the holiday closure, those weeks hold only "
         f"{F('days.in3wk')} working days, and the shortest path to first coupons needs {F('days.path')}. "
         "So first coupons are out of reach by then, but FT-0's first tracks are not.")

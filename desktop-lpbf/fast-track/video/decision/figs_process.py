@@ -100,22 +100,27 @@ def slides():
             "margin kept below the threshold.",
             f"Blue is the usable window, light blue the margin kept below keyholing, and gray the two ways to fail. "
             f"The aluminum alloy fuses with margin from about {lo:.0f} watts, and above {hi:.0f} the keyhole margin "
-            f"is used up; keyholing itself starts near {kh:.0f}. So the plan's 300 watt laser runs at the same point as the 400 and the 500. The 200 watt "
-            "laser fits the aluminum window, but at this speed it falls below the one for 316 L."]))
+            f"is used up; keyholing itself starts near {kh:.0f}. So, with no optics loss, the plan's 300 watt laser "
+            f"runs at the same point as the 400 and the 500, at {100 * hi / 300:.0f} percent of its rating. If the "
+            "powder absorbs a fifth less than fitted, it loses 6 to 7 percent of the rate, while a 400 watt laser "
+            "loses nothing. The 200 watt laser fits the aluminum window, but at this speed it falls below the one "
+            "for 316 L."]))
     rate_panel = [
         dict(head="How it is computed", items=[
             MT.item("Rate", "scan speed × hatch × 30 µm layer, while the beam is on: no recoating, jumps or "
                             "pauses"),
             MT.item("Setting", "each laser's best point in the window on the last slide"),
-            MT.item("200 W", f"fuses fully at 1.25 m/s only with a narrower hatch: {100 * a200 / a300:.0f} % of "
-                             "the rate"),
-            MT.item("Larger spot", f"Raycus's RFL-C500 focuses to {big_spot:.0f} µm, so it can use more power"),
+            MT.item("200 W", f"AlSi10Mg: a narrower hatch at 1.25 m/s, {100 * a200 / a300:.0f} % of the rate; "
+                             f"316L: slower, {100 * s200 / s300:.0f} %"),
+            MT.item("Larger spot", f"a used Raycus RFL-C500 (M² 1.3) with an assumed collimator: {big_spot:.0f} µm, "
+                                   "so it can use more power", est=True),
         ]),
         dict(head="How to read it", items=[
             MT.item("Bars", "cm³ an hour while scanning"),
             MT.item("Blue", "AlSi10Mg, from the calibrated model"),
             MT.item("Orange", "316L", est=True),
-            MT.item("Middle pair", "the plan's 300 W, and the 400 and 500 W: one best point, one rate"),
+            MT.item("Middle pair", "the plan's 300 W, and the 400 and 500 W: one best point, one rate, with no "
+                                   f"optics loss (300 W at {100 * hi / 300:.0f} % of its rating)"),
         ])]
     S.append(dict(
         id="buildrate", chapter="laser",
@@ -127,7 +132,7 @@ def slides():
             series=["AlSi10Mg", "316L"],
             values=[[a200, a300, big_al], [s200, s300, big_ss]],
             ylabel="Build rate while scanning (cm³/h)", fmt="{:.1f}", ylim=(0, 24), bottom=0.19),
-            panel=rate_panel[0], ref="Eagar–Tsai model · " + SRC),
+            panel=rate_panel[0], ref=MT.ref("buildrate")),
         beats=[dict(panel=rate_panel[1])],
         narration=[
             "The build rate follows from each laser's best point: scan speed, times hatch spacing, times layer "
@@ -136,7 +141,7 @@ def slides():
             f"So it builds about {a200:.0f} cubic centimeters an hour in the aluminum alloy, against {a300:.0f} for "
             f"the plan's 300 watt laser and the stronger ones: {drop_al:.0f} percent less, and {drop_ss:.0f} "
             "percent less in 316 L, an estimate. More power pays off only with a larger spot, like the "
-            f"{big_spot:.0f} micron spot of one PRC-made laser."]))
+            f"{big_spot:.0f} micron spot a used Raycus laser would give with an assumed collimator: an estimate."]))
     return S
 
 
@@ -181,12 +186,12 @@ def config_slides(cs):
         title=f"Every FT-1 configuration builds three bars in about {max(h_all):.1f} h; they differ in circuits, cooling "
               "and oxygen",
         kind="table",
-        spec=dict(cols=["cm³/h,\nAl / 316L", "Three bars", "Circuits,\ncooling", "Oxygen"], label_w=700,
+        spec=dict(cols=["cm³/h,\nAl / 316L", "Three bars", "Circuits,\ncooling", "Oxygen"], label_w=520,
                   row_h=100, highlight_row=[c["id"] for c in cs].index("D"), px=35, rows=rows, head_h=110,
-                  foot="Rates: AlSi10Mg simulated, 316L an estimate. Three bars: AlSi10Mg, pausing to hold 10 K. "
-                       "Oxygen: an estimate.",
-                  ref="Eagar–Tsai, thermal and power results by laser · analysis/out/configurations/configurations.csv"),
+                  foot="Rates: AlSi10Mg simulated, 316L an estimate. Three bars: AlSi10Mg, pausing to hold 10 K, "
+                       "at 30 % absorbed (an estimate). Oxygen: an estimate.",
+                  ref="analysis/out/configurations/configurations.csv (README.md §1, §2 and §6, by laser)"),
         narration="Performance barely separates them. With the pause, every laser builds three bars in about "
-                  "five and a half hours. D, the plan, needs only two ordinary circuits and no chiller. Only F, "
+                  "5.6 hours. D, the plan, needs only two ordinary circuits and no chiller. Only F, "
                   "FT-1V in its vacuum cube, should bring oxygen under 100 parts per million, on four circuits and "
                   "with the small bed only.")]
