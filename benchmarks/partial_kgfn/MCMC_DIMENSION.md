@@ -135,11 +135,12 @@ table in [`results/tables.md`](results/tables.md)):
 | 16, 4 | 0.54 s, 1.3 GB | 0.05 s, 0.14 GB | 0.46 s, 1.2 GB | 0.03 s, 0.05 GB | not run |
 | 64, 4 | 4.3 s, 4.3 GB | 0.05 s, 0.14 GB | 3.4 s, 3.9 GB | 0.03 s, 0.05 GB | not run |
 
-(a) and (c) grow linearly in both `M` and `K`, since every node evaluates all `M` GPs. (b) and (d)
-do not grow with `M`. (e) grows as `M^K`: 64 configurations took 1.4 to 2.9 s and 1.5 to 2.9 GB,
-every cell with 256 or more ran out of memory, and cells past 4096 were not run. In practice (a) is
-cheap up to about 16 draws for a handful of nodes; with more draws, thin the chains (`subset_draws`)
-or switch to (b).
+(a) and (c) grow linearly in both `M` and `K`, since every node evaluates all `M` GPs, and reached
+the 6 GB cap at the largest sizes: (a) at `M = 32, K = 8` and `M = 64, K >= 6`, (c) at
+`M = 64, K >= 6`. (b) and (d) do not grow with `M`. (e) grows as `M^K`: 64 configurations took 1.4
+to 2.9 s and 1.5 to 2.9 GB, every cell with 256 or more ran out of memory, and cells past 4096 were
+not run. In practice (a) is cheap up to about 16 draws for a handful of nodes; with more draws, thin
+the chains (`subset_draws`) or switch to (b).
 
 ## Step 3: batches (q > 1), MC pending points vs. fantasy models
 

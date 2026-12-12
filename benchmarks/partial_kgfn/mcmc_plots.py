@@ -260,11 +260,18 @@ def fig_scaling(cells: list[dict]) -> str:
                     row.append("")
                 elif "seconds" in c[0]:
                     row.append(f"{c[0]['seconds']:.3f} s, {c[0]['peak_rss_increase_mb']:.0f} MB")
+                elif "failed" in c[0]:
+                    why = "out of memory" if "memory" in c[0]["failed"] else c[0]["failed"]
+                    n = c[0].get("configs")
+                    row.append(f"{why} ({n} configs)" if n else why)
                 else:
                     row.append(f"not run ({c[0].get('configs')} configs)")
             lines.append(f"| {M} | {K} | " + " | ".join(row) + " |")
     if skipped:
-        lines.append("")
+        caps = sorted({c["failed"].split("memory cap ")[1].split(")")[0]
+                       for c in cells if "memory cap" in c.get("failed", "")})
+        lines += ["", f"Out of memory: the cell's own process was killed at its memory cap ({', '.join(caps)}). "
+                  "Not run: (e) cells with more than 4096 configurations."]
     return "\n".join(lines) + "\n"
 
 
