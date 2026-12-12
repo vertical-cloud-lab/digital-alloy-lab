@@ -19,9 +19,9 @@
 | GAS-D25-MK11-OSHCUT | 110 | 5 | yes | 27.0 | 2.297 | 0.0 | 0.0672 | 100.0 | 1.5 |
 | GAS-D40-MK11-OSHCUT-32 | 110 | 5 | yes | 32.4 | 2.713 | 93.0 | 0.1187 | 98.1 | 2.01 |
 | GAS-D25-MK11-OSHCUT-32 | 110 | 5 | yes | 32.4 | 2.755 | 100.0 | 0.0875 | 100.0 | 2.01 |
-| GAS-D40-OPT-OSHCUT | 164 | 7 | yes | 43.0 | 2.62 | 97.4 | 0.0809 | 100.0 | 1.68 |
-| GAS-D25-OPT-OSHCUT | 164 | 7 | yes | 43.0 | 2.63 | 100.0 | 0.066 | 100.0 | 1.68 |
-| GAS-T3-PERF128-LASER | 295 | 7 | yes | 91.7 | 2.63 | 75.1 | 0.1058 | 99.5 | 1.73 |
+| GAS-D40-OPT-OSHCUT | 164 | 7 | yes | 43.0 | 2.632 | 98.8 | 0.0825 | 100.0 | 1.68 |
+| GAS-D25-OPT-OSHCUT | 164 | 7 | yes | 43.0 | 2.643 | 100.0 | 0.0671 | 100.0 | 1.68 |
+| GAS-T3-PERF128-LASER | 295 | 7 | yes | 91.7 | 2.653 | 79.4 | 0.1053 | 99.8 | 1.73 |
 | GAS-T3-OPT-DMLS | 207 | 16 | yes | 100.0 | 2.591 | 82.1 | 0.0826 | 100.0 | 2.01 |
 | GAS-T3-OPT-PERF-LASER | 307 | 7 | yes | 100.0 | 2.591 | 82.1 | 0.0826 | 100.0 | 1.68 |
 | GAS-BAR1-OPT-DMLS | 207 | 16 | yes | 100.0 | 2.652 | 100.0 | 0.0806 | 100.0 | 2.01 |
@@ -103,41 +103,41 @@ xcoarse: p residual 0.0008740652, y+ max 1.641378, checkMesh OK; coarse: p resid
 
 ## Study OPT_D25
 
-| metric | xcoarse (83,542 cells) | coarse (168,960 cells) | medium (387,712 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
-|---|---|---|---|---|---|---|
-| sheet 3 mm, mean (m/s) | 2.60 | 2.61 | 2.63 | monotone, not converging | – | – |
-| slowest (m/s) | 2.50 | 2.52 | 2.55 | monotone, not converging | – | – |
-| plate ≥ 2.5 m/s (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
-| peak shear, plate (Pa) | 0.063 | 0.064 | 0.066 | monotone, not converging | – | – |
-| 99th pct shear (Pa) | 0.063 | 0.064 | 0.066 | monotone, not converging | – | – |
-| peak shear, build area (Pa) | 0.060 | 0.062 | 0.063 | monotone (p 3.37) | 1.4 %; 6.8 % | 0.064 |
-| plate over 0.118 Pa (%) | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
-| peak shear before the plate, from 2 mm past the exit (Pa) | 0.206 | 0.257 | 0.203 | oscillatory | – | – |
-| fume caught (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
-| AlSi10Mg spatter back on the part (%) | 0.16 | 0.57 | 0.42 | oscillatory | – | – |
-| 316L spatter back (%) | 0.20 | 0.36 | 0.39 | monotone, no order found | – | – |
-| exit total pressure (Pa) | 6.2 | 6.3 | 6.4 | monotone (p 1.41) | 2.8 %; 6.6 % | 6.5 |
+| metric | xcoarse (83,542 cells) | coarse (168,960 cells) | medium (387,712 cells) | fine (949,806 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
+|---|---|---|---|---|---|---|---|
+| sheet 3 mm, mean (m/s) | 2.60 | 2.61 | 2.63 | 2.64 | monotone (p 1.97) | 0.8 %; 0.8 % | 2.66 |
+| slowest (m/s) | 2.50 | 2.52 | 2.55 | 2.57 | monotone (p 1.87) | 1.1 %; 1.1 % | 2.59 |
+| plate ≥ 2.5 m/s (%) | 100.0 | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| peak shear, plate (Pa) | 0.063 | 0.064 | 0.066 | 0.067 | monotone (p 2.25) | 2.1 %; 5.8 % | 0.068 |
+| 99th pct shear (Pa) | 0.063 | 0.064 | 0.066 | 0.067 | monotone (p 2.23) | 2.1 %; 5.8 % | 0.068 |
+| peak shear, build area (Pa) | 0.060 | 0.062 | 0.063 | 0.064 | monotone (p 1.33) | 3.1 %; 7.4 % | 0.066 |
+| plate over 0.118 Pa (%) | 0.00 | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
+| peak shear before the plate, from 2 mm past the exit (Pa) | 0.206 | 0.257 | 0.203 | 0.211 | oscillatory | – | – |
+| fume caught (%) | 100.0 | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| AlSi10Mg spatter back on the part (%) | 0.16 | 0.57 | 0.42 | 0.39 | monotone (p 5.41) | 2.7 %; 31.5 % | 0.38 |
+| 316L spatter back (%) | 0.20 | 0.36 | 0.39 | 0.36 | oscillatory | – | – |
+| exit total pressure (Pa) | 6.2 | 6.3 | 6.4 | 6.4 | monotone, no order found | – | – |
 
-xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residual 0.0005647559, y+ max 1.341674, checkMesh OK; medium: p residual 0.0007129658, y+ max 0.9709263, checkMesh OK
+xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residual 0.0005647559, y+ max 1.341674, checkMesh OK; medium: p residual 0.0007129658, y+ max 0.9709263, checkMesh OK; fine: p residual 0.001724937, y+ max 0.8149868, checkMesh OK
 
 ## Study OPT_D40
 
-| metric | xcoarse (83,542 cells) | coarse (168,960 cells) | medium (387,712 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
-|---|---|---|---|---|---|---|
-| sheet 3 mm, mean (m/s) | 2.59 | 2.60 | 2.62 | monotone, not converging | – | – |
-| slowest (m/s) | 2.42 | 2.44 | 2.47 | monotone, not converging | – | – |
-| plate ≥ 2.5 m/s (%) | 87.1 | 91.7 | 97.4 | monotone, not converging | – | – |
-| peak shear, plate (Pa) | 0.076 | 0.079 | 0.081 | monotone (p 1.62) | 5.8 %; 14.0 % | 0.085 |
-| 99th pct shear (Pa) | 0.076 | 0.079 | 0.078 | oscillatory | – | – |
-| peak shear, build area (Pa) | 0.065 | 0.068 | 0.071 | monotone (p 1.04) | 13.1 %; 31.4 % | 0.078 |
-| plate over 0.118 Pa (%) | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
-| peak shear before the plate, from 2 mm past the exit (Pa) | 0.206 | 0.257 | 0.203 | oscillatory | – | – |
-| fume caught (%) | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
-| AlSi10Mg spatter back on the part (%) | 0.81 | 1.79 | 1.72 | oscillatory | – | – |
-| 316L spatter back (%) | 1.20 | 2.01 | 2.09 | monotone, no order found | – | – |
-| exit total pressure (Pa) | 6.2 | 6.3 | 6.4 | monotone (p 1.41) | 2.8 %; 6.6 % | 6.5 |
+| metric | xcoarse (83,542 cells) | coarse (168,960 cells) | medium (387,712 cells) | fine (949,806 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
+|---|---|---|---|---|---|---|---|
+| sheet 3 mm, mean (m/s) | 2.59 | 2.60 | 2.62 | 2.63 | monotone (p 2.22) | 0.6 %; 1.6 % | 2.64 |
+| slowest (m/s) | 2.42 | 2.44 | 2.47 | 2.47 | oscillatory | – | – |
+| plate ≥ 2.5 m/s (%) | 87.1 | 91.7 | 97.4 | 98.8 | monotone (p 5.33) | 0.4 %; 5.0 % | 99.1 |
+| peak shear, plate (Pa) | 0.076 | 0.079 | 0.081 | 0.083 | monotone (p 1.16) | 6.0 %; 14.5 % | 0.087 |
+| 99th pct shear (Pa) | 0.076 | 0.079 | 0.078 | 0.081 | oscillatory | – | – |
+| peak shear, build area (Pa) | 0.065 | 0.068 | 0.071 | 0.072 | monotone (p 3.17) | 1.2 %; 5.5 % | 0.072 |
+| plate over 0.118 Pa (%) | 0.00 | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
+| peak shear before the plate, from 2 mm past the exit (Pa) | 0.206 | 0.257 | 0.203 | 0.211 | oscillatory | – | – |
+| fume caught (%) | 100.0 | 100.0 | 100.0 | 100.0 | flat | 0.0 % | 100.0 |
+| AlSi10Mg spatter back on the part (%) | 0.81 | 1.79 | 1.72 | 1.66 | monotone, no order found | – | – |
+| 316L spatter back (%) | 1.20 | 2.01 | 2.09 | 2.00 | oscillatory | – | – |
+| exit total pressure (Pa) | 6.2 | 6.3 | 6.4 | 6.4 | monotone, no order found | – | – |
 
-xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residual 0.0005647559, y+ max 1.341674, checkMesh OK; medium: p residual 0.0007129658, y+ max 0.9709263, checkMesh OK
+xcoarse: p residual 0.001595478, y+ max 1.642215, checkMesh OK; coarse: p residual 0.0005647559, y+ max 1.341674, checkMesh OK; medium: p residual 0.0007129658, y+ max 0.9709263, checkMesh OK; fine: p residual 0.001724937, y+ max 0.8149868, checkMesh OK
 
 ## Study OPT_T3
 
@@ -217,22 +217,22 @@ coarse: p residual 0.009994176, y+ max 0.6083882, checkMesh OK; medium: p residu
 
 ## Study U128_T3
 
-| metric | xcoarse (104,054 cells) | coarse (205,708 cells) | medium (465,772 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
-|---|---|---|---|---|---|---|
-| sheet 3 mm, mean (m/s) | 2.26 | 2.62 | 2.63 | monotone, no order found | – | – |
-| slowest (m/s) | 0.02 | 2.24 | 2.24 | oscillatory | – | – |
-| plate ≥ 2.5 m/s (%) | 58.2 | 71.9 | 75.1 | monotone, no order found | – | – |
-| peak shear, plate (Pa) | 0.236 | 0.104 | 0.106 | oscillatory | – | – |
-| 99th pct shear (Pa) | 0.167 | 0.104 | 0.105 | oscillatory | – | – |
-| peak shear, build area (Pa) | 0.116 | 0.104 | 0.106 | oscillatory | – | – |
-| plate over 0.118 Pa (%) | 1.42 | 0.00 | 0.00 | monotone, no order found | – | – |
-| peak shear before the plate, from 2 mm past the exit (Pa) | 0.124 | 0.146 | 0.151 | monotone, no order found | – | – |
-| fume caught (%) | 95.6 | 99.0 | 99.5 | monotone, no order found | – | – |
-| AlSi10Mg spatter back on the part (%) | 4.74 | 4.79 | 5.59 | monotone, not converging | – | – |
-| 316L spatter back (%) | 5.21 | 5.66 | 5.99 | monotone (p 1.89) | 10.3 %; 10.3 % | 6.48 |
-| exit total pressure (Pa) | 6.7 | 6.8 | 6.8 | oscillatory | – | – |
+| metric | xcoarse (104,054 cells) | coarse (205,708 cells) | medium (465,772 cells) | fine (1,166,724 cells) | convergence | GCI fine (Celik; Roy) | extrapolated |
+|---|---|---|---|---|---|---|---|
+| sheet 3 mm, mean (m/s) | 2.26 | 2.62 | 2.63 | 2.65 | monotone, not converging | – | – |
+| slowest (m/s) | 0.02 | 2.24 | 2.24 | 2.25 | oscillatory | – | – |
+| plate ≥ 2.5 m/s (%) | 58.2 | 71.9 | 75.1 | 79.4 | monotone, not converging | – | – |
+| peak shear, plate (Pa) | 0.236 | 0.104 | 0.106 | 0.105 | oscillatory | – | – |
+| 99th pct shear (Pa) | 0.167 | 0.104 | 0.105 | 0.104 | oscillatory | – | – |
+| peak shear, build area (Pa) | 0.116 | 0.104 | 0.106 | 0.105 | oscillatory | – | – |
+| plate over 0.118 Pa (%) | 1.42 | 0.00 | 0.00 | 0.00 | flat | 0.0 % | 0.00 |
+| peak shear before the plate, from 2 mm past the exit (Pa) | 0.124 | 0.146 | 0.151 | 0.168 | monotone, not converging | – | – |
+| fume caught (%) | 95.6 | 99.0 | 99.5 | 99.8 | monotone (p 2.18) | 0.4 %; 0.4 % | 100.2 |
+| AlSi10Mg spatter back on the part (%) | 4.74 | 4.79 | 5.59 | 5.87 | monotone (p 4.11) | 2.4 %; 16.8 % | 5.98 |
+| 316L spatter back (%) | 5.21 | 5.66 | 5.99 | 6.43 | monotone, not converging | – | – |
+| exit total pressure (Pa) | 6.7 | 6.8 | 6.8 | 6.7 | monotone, not converging | – | – |
 
-xcoarse: p residual 0.02785647, y+ max 2.084902, checkMesh OK; coarse: p residual 0.00804883, y+ max 0.6078011, checkMesh OK; medium: p residual 0.005333218, y+ max 0.4426253, checkMesh OK
+xcoarse: p residual 0.02785647, y+ max 2.084902, checkMesh OK; coarse: p residual 0.00804883, y+ max 0.6078011, checkMesh OK; medium: p residual 0.005333218, y+ max 0.4426253, checkMesh OK; fine: p residual 0.003527648, y+ max 0.3345772, checkMesh OK
 
 ## Study U45_D25
 

@@ -22,9 +22,9 @@ Pareto runs. **Work in progress: the answer section is filled in as the studies 
 - **The Ø40: the same recipe, 55 mm wide** ([`GAS-D40-OPT-OSHCUT`](options.csv): a 55 × 5 mm slot with the deck as
   its floor, 15 mm before the plate, 43 L/min, as a laser-cut stack like FT-1's MK-11; about $160 and a week, an
   estimate):
-  - the whole plate peaks at 0.076 / 0.079 / 0.081 Pa on the three lower meshes, and the Ø30 build area at
-    0.065–0.071 Pa;
-  - 87 / 92 / 97 % of the plate, and 96–100 % of the build area, is at 2.5 m/s, and all the fume is caught.
+  - the whole plate peaks at 0.079 / 0.081 / 0.083 Pa on the coarse, medium and fine meshes (GCI 6 %; 0.087 Pa
+    extrapolated), and the Ø30 build area at 0.068–0.072 Pa;
+  - 92 / 97 / 99 % of the plate, and all of the build area, is at 2.5 m/s, and all the fume is caught.
 - **FT-1's own flat parts are the stopgap for the Ø40** ([`GAS-D40-MK11-OSHCUT-32`](options.csv): no new drawing;
   OSH Cut's instant quote is about $110 and 5 days). Turned up from 27 to 32.4 L/min:
   - they put 91–93 % of the plate, and all of the build area, at 2.5 m/s, with 0.086–0.088 Pa over the build area;
@@ -60,9 +60,12 @@ Every number below is from a three-mesh study in [`out/studies/`](out/studies/);
 
    **Widened to 128 mm** at the same exit speed (91.7 L/min; [`U128_T3`](out/studies/U128_T3.json)), the slot's ends
    clear the plate by 8 mm, and the peak at the margin goes:
-   - the plate peaks at 0.104 / 0.106 Pa on the coarse and medium meshes, over the bars, against 0.111 / 0.119 Pa
-     at the margin for the 120 mm slot (fine mesh running);
-   - the sheet is the same (2.62–2.63 m/s, 72 / 75 % of the plate at 2.5 m/s), and 99.0–99.5 % of the fume is caught.
+   - the plate peaks at 0.104 / 0.106 / 0.105 Pa on the coarse, medium and fine meshes, over the bars, against
+     0.111 / 0.119 / 0.122 Pa at the margin for the 120 mm slot;
+   - the sheet is the same (2.62–2.65 m/s, 72 / 75 / 79 % of the plate at 2.5 m/s), and 99.0–99.8 % of the fume is
+     caught;
+   - as a laser-cut stack ([`GAS-T3-PERF128-LASER`](options.csv)) it costs about $300 and takes about a week (an
+     estimate: a new drawing).
 
    Its extra-coarse mesh did not converge (pressure residual 0.028), so its study uses the coarse, medium and fine
    meshes, as the 120 mm slot's does.
@@ -122,13 +125,16 @@ Every number below is from a three-mesh study in [`out/studies/`](out/studies/);
      - at 32.4 L/min ([`U45_D25_32`](out/studies/U45_D25_32.json)), all of the plate at 2.5 m/s (2.72–2.75 m/s),
        0.085–0.088 Pa, all the fume, and 0.3–0.6 % of the spatter back.
    - **The sweep's recipe on the Ø40** ([`GAS-D40-OPT-OSHCUT`](options.csv): a 55 × 5 slot with the deck as its
-     floor, 15 mm before the plate, 43 L/min, as a new laser-cut stack; [`OPT_D40`](out/studies/OPT_D40.json), the
-     three lower meshes):
-     - the whole plate peaks at 0.076 / 0.079 / 0.081 Pa (GCI 5.8 %), and the build area at 0.065–0.071 Pa;
-     - 87 / 92 / 97 % of the plate (96–100 % of the build area) is at 2.5 m/s, with a 2.59–2.62 m/s mean;
+     floor, 15 mm before the plate, 43 L/min, as a new laser-cut stack; [`OPT_D40`](out/studies/OPT_D40.json): the
+     three lower meshes, then the fine one, since this is the recipe for the optimizer's Ø40 machine; the GCI uses
+     coarse / medium / fine):
+     - the whole plate peaks at 0.076 / 0.079 / 0.081 / 0.083 Pa at its front edge (GCI 6.0 %, or 15 % on Roy's
+       basis; 0.087 Pa extrapolated), and the build area at 0.065–0.072 Pa (GCI 1.2 %);
+     - 87 / 92 / 97 / 99 % of the plate (96–100 % of the build area) is at 2.5 m/s, with a 2.59–2.63 m/s mean. Here
+       the share converges (GCI 0.4 %), as it nears 100 %;
      - all the fume is caught, and 0.8–1.8 % of the spatter falls back on the build area.
 
-     Over the Ø25 the same flow gives 0.063–0.066 Pa and puts the whole plate at 2.6 m/s
+     Over the Ø25 the same flow gives 0.063–0.067 Pa and puts the whole plate at 2.6 m/s
      ([`OPT_D25`](out/studies/OPT_D25.json)).
 
      For the Ø40, then, the recipe's new stack (about $160 and a week) keeps the whole plate at 0.08 Pa, at
@@ -174,7 +180,7 @@ prices are expected costs with Provo tax, and the rows marked `estimate` in the 
 |---|---|---|---|---|---|---|---|---|---|---|
 | `GAS-T3-OPT-DMLS` | T3 | 207 | 16 | 100.0 | 0.083 / 0.076 | 82 | 100.0 | 4.5 | 2.0 | yes |
 | `GAS-T3-OPT-PERF-LASER` | T3 | 307 | 7 | 100.0 | 0.083 / 0.076 | 82 | 100.0 | 4.5 | 1.7 | yes |
-| `GAS-T3-PERF128-LASER` | T3 | 295 | 7 | 91.7 | 0.106 / 0.106 | 75 | 99.5 | 5.6 | 1.7 | yes |
+| `GAS-T3-PERF128-LASER` | T3 | 295 | 7 | 91.7 | 0.105 / 0.105 | 79 | 99.8 | 5.9 | 1.7 | yes |
 | `GAS-T3-EVEN-DMLS` | T3 | 207 | 16 | 86.0 | 0.122 / 0.105 | 79 | 99.6 | 5.9 | 1.5 | yes |
 | `GAS-T3-PERF-LASER` | T3 | 284 | 7 | 86.0 | 0.122 / 0.105 | 79 | 99.6 | 5.9 | 1.7 | yes |
 | `GAS-T3-SINTER-FACE` | T3 | 766 | 17 | 86.0 | 0.122 / 0.105 | 79 | 99.6 | 5.9 | 9.1 | yes |
@@ -186,11 +192,11 @@ prices are expected costs with Provo tax, and the rows marked `estimate` in the 
 | `GAS-T3-HOLES-LASER` | T3 | 263 | 6 | 33.0 | 0.263 / 0.217 | 0 | 68.0 | 6.6 | 0.5 | yes |
 | `GAS-T3-FLAT-LOCLINE` | T3 | 224 | 16 | 40.0 | 0.547 / 0.431 | 38 | 65.3 | 5.8 | 0.8 | no |
 | `GAS-BAR1-OPT-DMLS` | BAR1 | 207 | 16 | 100.0 | 0.081 / 0.071 | 100 | 100.0 | 1.1 | 2.0 | yes |
-| `GAS-D40-OPT-OSHCUT` | D40 | 164 | 7 | 43.0 | 0.081 / 0.070 | 97 | 100.0 | 1.7 | 1.7 | yes |
+| `GAS-D40-OPT-OSHCUT` | D40 | 164 | 7 | 43.0 | 0.083 / 0.072 | 99 | 100.0 | 1.7 | 1.7 | yes |
 | `GAS-D40-MK11-OSHCUT` | D40 | 110 | 5 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
 | `GAS-D40-MK11-XOMETRY` | D40 | 540 | 10 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
 | `GAS-D40-MK11-OSHCUT-32` | D40 | 110 | 5 | 32.4 | 0.119 / 0.087 | 93 | 98.1 | 1.8 | 2.0 | yes |
-| `GAS-D25-OPT-OSHCUT` | D25 | 164 | 7 | 43.0 | 0.066 / 0.063 | 100 | 100.0 | 0.4 | 1.7 | yes |
+| `GAS-D25-OPT-OSHCUT` | D25 | 164 | 7 | 43.0 | 0.067 / 0.064 | 100 | 100.0 | 0.4 | 1.7 | yes |
 | `GAS-D25-MK11-OSHCUT` | D25 | 110 | 5 | 27.0 | 0.067 / 0.066 | 0 | 100.0 | 0.9 | 1.5 | yes |
 | `GAS-D25-MK11-OSHCUT-32` | D25 | 110 | 5 | 32.4 | 0.087 / 0.086 | 100 | 100.0 | 0.7 | 2.0 | yes |
 <!-- /options-table -->
@@ -323,13 +329,13 @@ residuals and y+):
 | [`HOLES_T3`](out/studies/HOLES_T3.json) | coarse / medium / fine | 21 / 50 / 140 | 0.247 / 0.253 / 0.263 | not converging | 0 / 0 / 0 | flat | 71.0 / 71.0 / 68.0 | monotone, no order |
 | [`KNIFE_T3`](out/studies/KNIFE_T3.json) | coarse / medium / fine | 7 / 13 / 24 | 0.139 / 0.141 / 0.154 | not converging | 64 / 65 / 68 | not converging | 64.0 / 44.0 / 46.0 | oscillates |
 | [`OPT_BAR1`](out/studies/OPT_BAR1.json) | xcoarse / coarse / medium | 95 / 190 / 444 | 0.076 / 0.078 / 0.081 | GCI 11.9 %; 29 % Roy | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
-| [`OPT_D25`](out/studies/OPT_D25.json) | xcoarse / coarse / medium | 84 / 169 / 388 | 0.063 / 0.064 / 0.066 | not converging | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
-| [`OPT_D40`](out/studies/OPT_D40.json) | xcoarse / coarse / medium | 84 / 169 / 388 | 0.076 / 0.079 / 0.081 | GCI 5.8 %; 14 % Roy | 87 / 92 / 97 | not converging | 100.0 / 100.0 / 100.0 | flat |
+| [`OPT_D25`](out/studies/OPT_D25.json) | xcoarse / coarse / medium / fine | 84 / 169 / 388 / 950 | 0.063 / 0.064 / 0.066 / 0.067 | GCI 2.1 %; 6 % Roy | 100 / 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 / 100.0 | flat |
+| [`OPT_D40`](out/studies/OPT_D40.json) | xcoarse / coarse / medium / fine | 84 / 169 / 388 / 950 | 0.076 / 0.079 / 0.081 / 0.083 | GCI 6.0 %; 14 % Roy | 87 / 92 / 97 / 99 | GCI 0.4 %; 5 % Roy | 100.0 / 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_T3`](out/studies/OPT_T3.json) | coarse / medium / fine | 249 / 600 / 1445 | 0.079 / 0.082 / 0.083 | GCI 0.9 %; 4 % Roy | 69 / 76 / 82 | not converging | 100.0 / 100.0 / 100.0 | flat |
 | [`OPT_T3_CH05`](out/studies/OPT_T3_CH05.json) | xcoarse / coarse / medium | 140 / 286 / 699 | 0.076 / 0.079 / 0.081 | GCI 6.8 %; 16 % Roy | 64 / 68 / 76 | not converging | 100.0 / 100.0 / 100.0 | flat |
 | [`REF_T3`](out/studies/REF_T3.json) | coarse / medium / fine | 202 / 485 / 1179 | 0.140 / 0.128 / 0.132 | oscillates | 67 / 71 / 75 | not converging | 98.1 / 98.4 / 99.0 | not converging |
 | [`U120_T3`](out/studies/U120_T3.json) | coarse / medium / fine | 198 / 453 / 1131 | 0.110 / 0.118 / 0.122 | GCI 2.9 %; 11 % Roy | 73 / 75 / 79 | not converging | 98.2 / 99.3 / 99.6 | GCI 0.2 %; 1 % Roy |
-| [`U128_T3`](out/studies/U128_T3.json) | xcoarse / coarse / medium | 104 / 206 / 466 | 0.236 / 0.104 / 0.106 | oscillates | 58 / 72 / 75 | monotone, no order | 95.6 / 99.0 / 99.5 | monotone, no order |
+| [`U128_T3`](out/studies/U128_T3.json) | xcoarse / coarse / medium / fine | 104 / 206 / 466 / 1167 | 0.236 / 0.104 / 0.106 / 0.105 | oscillates | 58 / 72 / 75 / 79 | not converging | 95.6 / 99.0 / 99.5 / 99.8 | GCI 0.4 %; 0 % Roy |
 | [`U45_D25`](out/studies/U45_D25.json) | coarse / medium / fine | 128 / 299 / 716 | 0.066 / 0.068 / 0.067 | oscillates | 0 / 0 / 0 | flat | 97.9 / 100.0 / 100.0 | monotone, no order |
 | [`U45_D25_32`](out/studies/U45_D25_32.json) | xcoarse / coarse / medium / fine | 70 / 128 / 299 / 716 | 0.085 / 0.086 / 0.088 / 0.088 | oscillates | 100 / 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 / 100.0 | flat |
 | [`U45_D40`](out/studies/U45_D40.json) | coarse / medium / fine | 128 / 299 / 716 | 0.079 / 0.082 / 0.088 | not converging | 0 / 0 / 0 | flat | 95.9 / 97.6 / 97.9 | monotone, no order |
@@ -342,8 +348,8 @@ residuals and y+):
 *Peak wall shear on the plate on each mesh of the main 3D studies: the T3 on the left, the Ø40 on the right.*
 - *On the T3, the even 120 mm slot's peak converges (GCI 2.9 %), and so does the sweep's best's (0.9 %).*
 - *The current slot's peak oscillates between 0.128 and 0.140 Pa, on a few cells at the plate's side margins.*
-- *Widening the even slot to 128 mm takes its peak off the margin. Its extra-coarse mesh, which did not converge, is
-  left out.*
+- *Widening the even slot to 128 mm takes its peak off the margin, to the bars' 0.104–0.106 Pa. Its extra-coarse
+  mesh, which did not converge, is left out.*
 - *On the Ø40, FT-1's flat parts reach 0.088 Pa at the rim at 27 L/min, and 0.119 Pa at 32.4 L/min: the lift
   threshold. The sweep's recipe stays at about 0.08 Pa.*
 
@@ -376,10 +382,11 @@ residuals and y+):
 
   The 2D model also cannot see the slot's end vortex, which sets the 3D peak on the plate's side margin. Use the
   sweep to rank designs, then run the pick in 3D.
-- **The share at 2.5 m/s doesn't converge.** In every 3D study it rises 3–7 points with each finer mesh (the
+- **The share at 2.5 m/s doesn't converge on the T3.** There it rises 3–7 points with each finer mesh (the
   current slot 67 / 71 / 75 %, the even slot 73 / 75 / 79 %, the sweep's best 69 / 76 / 82 %), while the mean speed
   moves by about 1 % a level. With the mean near 2.5 m/s, a small change in speed moves a large share of the plate
-  across the line. Read the share with the mean and slowest speeds, and compare designs on the same mesh.
+  across the line. It settles only as it nears 100 % (the Ø40 recipe's 92 / 97 / 99 %; the single bar and the Ø25 at
+  100 %). Read the share with the mean and slowest speeds, and compare designs on the same mesh.
 - **An even exit caps the sheet at the exit's speed.** FT-1's Ø40 slot (45 × 4.06 mm) at 27 L/min runs at 2.46 m/s,
   so in this model none of its sheet reaches 2.5 m/s (2.18–2.25 m/s mean at 3 mm). The repo's full-CAD run of that
   nozzle, whose exit is faster in the middle, gives 2.63 m/s over the Ø30 build area

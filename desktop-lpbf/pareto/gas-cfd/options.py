@@ -479,7 +479,8 @@ def fmt_metrics(hw: dict, st: dict | None, extra: dict | None = None) -> dict:
             if k in m:
                 out[nm] = round(m[k] * sc, nd)
         cells = ", ".join(f"{l} {L[l]['cells']:,}" for l in have)
-        out["cfd_mesh"] = f"{lev}, the finest of {len(have)} ({cells} cells)"
+        out["cfd_mesh"] = (f"{lev}, the finest of {len(have)} ({cells} cells)"
+                           + ("; the GCI and the _3_meshes lists use the finest three" if len(have) > 3 else ""))
         g = st.get("gci", {})
         for k, (nm, sc, nd) in keys.items():
             if k in g and k in ("tau_max_plate_Pa", "share_plate_ge_2p5_3mm", "sheet_mean_3mm_m_s", "fume_caught",
