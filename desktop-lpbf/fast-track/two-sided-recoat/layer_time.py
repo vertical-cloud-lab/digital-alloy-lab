@@ -24,7 +24,8 @@ Two independent estimates:
    the supervisor's lumped one with its +5 K band, not the FE's +10 K, so it shows the same mechanism by another
    route rather than the same numbers.
 
-    python layer_time.py            # out/layer_time.csv, out/layer_time.md, out/ftctl_sim.csv, out/ftctl_sim.md
+    python layer_time.py            # out/layer_time.csv, out/layer_time_doser.csv, out/ftctl_sim.csv, out/layer_time.md
+    python layer_time.py --no-sim   # the same, reusing out/ftctl_sim.csv instead of re-running ftctl (~2 min)
 """
 import csv
 import json
@@ -47,6 +48,11 @@ THERMAL = json.loads((FT.parent / "pareto" / "bed-recoater" / "sim" / "thermal" 
 PROCESS = FT / "analysis" / "out" / "configurations" / "process" / "process_by_laser.csv"
 LASER = "L1v1"                                                      # IPG YLR-300-AC, the 300 W laser
 HOST_S = 0.50                                                       # process/README.md 3.3 (estimate)
+# FT-1's planned doser-line upgrade (#354, desktop-lpbf/doser-line.md: "adds ~5-7 s a layer": weigh, run the bridge,
+# lay the 52 mm line in 2.6 s, run back, weigh). One-sided, the line can only be laid after the return (the return
+# would push a line laid earlier off the block), so its time adds to the recoat. Two-sided, with a doser line each
+# side, the cord already sits outboard of the next line when the scan starts, so the line is laid during the scan.
+DOSER_S = (5.0, 7.0)
 P_REF, RATE_REF = 255.0, 125.0                                      # process_model.py: the repo's lists at 255 W
 # The repo's builds (process_model.BUILDS; the Ø25 from issue 388's scaling): RTC list and laser energy a layer at
 # the 255 W reference set, layers of 30 um, and the bed and stage each runs on.
@@ -116,6 +122,45 @@ def by_hand(reposition_s=0.0):
                         build_one_h=round(n * l1 / 3600, 2), build_two_h=round(n * l2 / 3600, 2),
                         saved_min=round(n * (l1 - l2) / 60, 1), paced_by="scan + recoat" if lst + one >= lim else "heat",
                         reposition_s=reposition_s))
+    return rows
+
+
+def rng(a, b, fmt):
+    """'a-b', or one value when both ends print the same."""
+    x, y = format(a, fmt), format(b, fmt)
+    return x if x == y else f"{x}-{y}"
+
+
+def doser_rows():
+    """The three-bar build with #354's doser line instead of the pulsed hopper: one-sided (return, step, the doser's
+    5-7 s, spread) against two-sided with a doser line each side (step and spread; the line laid during the scan)."""
+    rows = []
+    b = BUILDS["t3"]
+    rp = recoat_parts("t3")
+    th = THERMAL["P10_W"][b["thermal"]]
+    on_ref = b["E_J"] / P_REF
+    overhead = b["list_s"] - on_ref
+    n = b["layers"]
+    for alloy in ("AlSi10Mg", "316L"):
+        ls = laser_set(alloy)
+        t_on = on_ref * RATE_REF / ls["area_rate"]
+        lst = t_on + overhead
+        E = ls["P_W"] * t_on
+        two = rp["step"] + rp["spread"] + rp["host"]
+        for heat, P10 in (("block at set point", th["setpoint"]), ("block 20 K low", th["minus20K"]),
+                          ("block unheated", th["cold"])):
+            for A in (0.30, 0.45, 0.60):
+                lim = A * E / P10
+                l2 = max(lst + two, lim)
+                one = [rp["ret"] + rp["step"] + d + rp["spread"] + rp["host"] for d in DOSER_S]
+                l1 = [max(lst + o, lim) for o in one]
+                rows.append(dict(build="t3", alloy=alloy, heat=heat, A=A, scan_s=round(lst, 2),
+                                 recoat_one_s=rng(*one, ".1f"), recoat_two_s=round(two, 2),
+                                 heat_limit_s=round(lim, 2), layer_one_s=rng(*l1, ".1f"),
+                                 layer_two_s=round(l2, 2), build_one_h=rng(n * l1[0] / 3600, n * l1[1] / 3600, ".2f"),
+                                 build_two_h=round(n * l2 / 3600, 2),
+                                 saved_min=rng(n * (l1[0] - l2) / 60, n * (l1[1] - l2) / 60, ".0f"),
+                                 paced_by_one="heat" if lst + one[0] < lim else "scan + recoat"))
     return rows
 
 
@@ -190,7 +235,7 @@ def write(rows, name, cols=None):
         w.writerows(rows)
 
 
-def md_tables(rows, sims):
+def md_tables(rows, sims, doser=None):
     L = ["# Layer time, one-sided against two-sided recoat (issue 422)", "",
          "Written by `layer_time.py`. Times in seconds a layer unless marked. The scan is the RTC list at the 300 W "
          "laser's set (YLR-300-AC). The heat limit is A × E / P10 (the repo's thermal FE, +10 K band). "
@@ -214,6 +259,24 @@ def md_tables(rows, sims):
                  f"{r['recoat_one_s']:.2f} / {r['recoat_two_s']:.2f} | {r['heat_limit_s']:.1f} | {r['layer_one_s']:.1f} | "
                  f"{r['layer_two_s']:.1f} | {r['recoat_share_one']:.0%} | {r['return_share_one']:.1%} | {r['paced_by']} | "
                  f"{r['build_one_h']:.2f} | {r['build_two_h']:.2f} | {r['saved_min']:.1f} |")
+    L += ["", "## Best case a build (the most a one-pass layer saves across the cases above)", "",
+          "| Build | Most saved (min) | Most saved (h) | Cases paced by the scan and recoat (of 18) |", "|---|---:|---:|---:|"]
+    for key in BUILDS:
+        rs = [r for r in rows if r["build"] == key]
+        best = max(r["saved_min"] for r in rs)
+        k = sum(r["paced_by"] != "heat" for r in rs)
+        L.append(f"| {key} | {best:.1f} | {best / 60:.2f} | {k} |")
+    if doser:
+        L += ["", "## With FT-1's planned doser line (#354), three-bar build", "",
+              "One-sided: return, step, the doser's 5-7 s (weigh, bridge, 52 mm line, weigh), spread. Two-sided: a "
+              "doser line each side, laid during the scan, so the recoat is the step and the spread.", "",
+              "| Alloy | Plate heat | A | Scan | Recoat (one / two) | Heat limit | Layer, one-sided | Layer, two-sided | "
+              "Build, one-sided (h) | Two-sided (h) | Saved (min) |",
+              "|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|"]
+        for r in doser:
+            L.append(f"| {r['alloy']} | {r['heat']} | {r['A']:.2f} | {r['scan_s']:.1f} | {r['recoat_one_s']} / "
+                     f"{r['recoat_two_s']:.2f} | {r['heat_limit_s']:.1f} | {r['layer_one_s']} | {r['layer_two_s']:.1f} | "
+                     f"{r['build_one_h']} | {r['build_two_h']:.2f} | {r['saved_min']} |")
     if sims:
         L += ["", "## ftctl's simulated build, as written and with the return skipped", "",
               "The supervisor and simulated machine as they are (lumped thermal model, +5 K dwell band), AlSi10Mg scan "
@@ -228,11 +291,26 @@ def md_tables(rows, sims):
     (OUT / "layer_time.md").write_text("\n".join(L) + "\n")
 
 
+def read_sims():
+    """The last ftctl runs (out/ftctl_sim.csv), for --no-sim."""
+    f = OUT / "ftctl_sim.csv"
+    if not f.exists():
+        return []
+    out = []
+    for r in csv.DictReader(open(f)):
+        out.append({k: (v if k in ("state", "bed") else float(v)) for k, v in r.items()})
+    return out
+
+
 if __name__ == "__main__":
     rows = by_hand()
     write(rows, "layer_time")
-    sims = ftctl_runs() if "--no-sim" not in sys.argv else []
-    if sims:
+    doser = doser_rows()
+    write(doser, "layer_time_doser")
+    if "--no-sim" in sys.argv:
+        sims = read_sims()
+    else:
+        sims = ftctl_runs()
         write(sims, "ftctl_sim")
-    md_tables(rows, sims)
+    md_tables(rows, sims, doser)
     print((OUT / "layer_time.md").read_text()[:6000])

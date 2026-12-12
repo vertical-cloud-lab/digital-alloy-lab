@@ -238,14 +238,44 @@ def after_overflow(cdir_a):
     return d, over
 
 
-def stage_b(pile, rep="a"):
+def stage_b(pile, rep="a", step_first=False):
+    """The return. As FT-1 runs it, before the plate steps (the cord at layer 1's 40 um gap); with step_first, after
+    it (the cord 80 um over the floor): a reorder of ftctl's build() that costs nothing (directory Bs)."""
     cdir_a = WORK / name(pile, rep) / "A"
     d, over = after_overflow(cdir_a)
     meta_a = json.loads((cdir_a / "meta.json").read_text())
-    meta = dict(stage="B", pile_mm2=pile, rep=rep, overflow_grains=int(over.sum()),
+    meta = dict(stage="Bs" if step_first else "B", pile_mm2=pile, rep=rep, overflow_grains=int(over.sum()),
                 overflow_solid_mm2=float(np.sum(4 / 3 * np.pi * d["radius"][over] ** 3) / W * 1e6))
-    return run_stage(WORK / name(pile, rep) / "B", dump_rows(d, over), box_for(meta_a["h_pile"]), XB, GAP,
-                     [(-VR, (XB - XA) / VR)], T_HOLD, meta)
+    return run_stage(WORK / name(pile, rep) / ("Bs" if step_first else "B"), dump_rows(d, over),
+                     box_for(meta_a["h_pile"]), XB, 2 * GAP if step_first else GAP, [(-VR, (XB - XA) / VR)], T_HOLD,
+                     meta)
+
+
+def stage_b0(pile, rep="a"):
+    """The control for B: the same restart from A's state, the cord held still at XB for as long as B takes. What
+    moves here moves because the run restarted (contact histories reset), not because of the return."""
+    cdir_a = WORK / name(pile, rep) / "A"
+    d, over = after_overflow(cdir_a)
+    meta_a = json.loads((cdir_a / "meta.json").read_text())
+    meta = dict(stage="B0", pile_mm2=pile, rep=rep)
+    return run_stage(WORK / name(pile, rep) / "B0", dump_rows(d, over), box_for(meta_a["h_pile"]), XB, GAP,
+                     [(0.0, (XB - XA) / VR)], T_HOLD, meta)
+
+
+def moved_fraction(d_before, d_after):
+    """Share of layer-1 grains (type 1) that moved more than D50/2 and more than 5 um between two states."""
+    ia = {int(i): k for k, i in enumerate(d_before["id"])}
+    out = []
+    for k, i in enumerate(d_after["id"]):
+        j = ia.get(int(i))
+        if j is None or int(d_after["type"][k]) != T_POW:
+            continue
+        dy = (d_after["y"][k] - d_before["y"][j] + W / 2) % W - W / 2
+        out.append(math.sqrt((d_after["x"][k] - d_before["x"][j]) ** 2 + dy ** 2 +
+                             (d_after["z"][k] - d_before["z"][j]) ** 2))
+    out = np.array(out)
+    return dict(moved_over_half_D50=float((out > 0.5 * dem.D50_V).mean()), moved_over_5um=float((out > 5e-6).mean()),
+                moved_median_um=float(np.median(out) * 1e6))
 
 
 def stage_c(pile, rep, arm, rep2=None):
@@ -253,8 +283,8 @@ def stage_c(pile, rep, arm, rep2=None):
     XB, -X). rep2 picks layer 2's pile draw (default: the same draw as layer 1's)."""
     rep2 = rep2 or rep
     sdia, spack = SEEDS[rep2]
-    if arm == "one":
-        d = dem.read_dump(str(WORK / name(pile, rep) / "B" / "final.txt"))
+    if arm in ("one", "ones"):
+        d = dem.read_dump(str(WORK / name(pile, rep) / ("B" if arm == "one" else "Bs") / "final.txt"))
         pw = d["type"].astype(int) == T_POW
         drop = pw & (d["x"] < XA - 0.05e-3)                     # what the return pushed off the plate: left at the park
         x_cord, direction = XA, +1
@@ -361,34 +391,39 @@ def post_case(pile, rep):
         pw = d_b["type"].astype(int) == T_POW
         offp = pw & (d_b["x"] < XA - 0.05e-3)
         db = {k: v[~offp] for k, v in d_b.items()}
-        # grains the return moved: match ids with layer 1 before the return
-        ia = {int(i): k for k, i in enumerate(da["id"])}
-        moved = []
-        for k, i in enumerate(d_b["id"]):
-            j = ia.get(int(i))
-            if j is None or d_b["type"][k] != T_POW:
-                continue
-            dy = (d_b["y"][k] - da["y"][j] + W / 2) % W - W / 2
-            moved.append(math.sqrt((d_b["x"][k] - da["x"][j]) ** 2 + dy ** 2 + (d_b["z"][k] - da["z"][j]) ** 2))
-        moved = np.array(moved)
+        mv = moved_fraction(da, d_b)
         m_b = json.loads((base / "B" / "meta.json").read_text())
         f = np.loadtxt(base / "B" / "force.txt", comments="#", ndmin=2)
         res["L1_after_return"] = dict(
             metrics(db, za, 0.0, GAP, [T_POW]), common=metrics(db, COMMON, 0.0, GAP, [T_POW]),
-            wall_min=m_b["wall_s"] / 60,
-            moved_over_half_D50=float((moved > 0.5 * dem.D50_V).mean()), moved_over_5um=float((moved > 5e-6).mean()),
+            wall_min=m_b["wall_s"] / 60, **mv,
             pushed_off_solid_mm2=float(np.sum(4 / 3 * np.pi * d_b["radius"][offp] ** 3) / W * 1e6),
             drag_N_per_m_mean=float(-f[:, 2].mean() / W) if len(f) else None,
             lift_N_per_m_mean=float(-f[:, 3].mean() / W) if len(f) else None)
         xc, pr = profile(db, [T_POW])
         res["L1_after_return"].update(profile_um=pr)
+    if (base / "Bs" / "final.txt").exists():
+        d_bs = dem.read_dump(str(base / "Bs" / "final.txt"))
+        pw = d_bs["type"].astype(int) == T_POW
+        offp = pw & (d_bs["x"] < XA - 0.05e-3)
+        dbs = {k: v[~offp] for k, v in d_bs.items()}
+        res["L1_after_return_stepped"] = dict(
+            metrics(dbs, za, 0.0, GAP, [T_POW]), **moved_fraction(da, d_bs),
+            pushed_off_solid_mm2=float(np.sum(4 / 3 * np.pi * d_bs["radius"][offp] ** 3) / W * 1e6),
+            wall_min=json.loads((base / "Bs" / "meta.json").read_text())["wall_s"] / 60)
+        res["L1_after_return_stepped"]["profile_um"] = profile(dbs, [T_POW])[1]
+    if (base / "B0" / "final.txt").exists():
+        d_b0 = dem.read_dump(str(base / "B0" / "final.txt"))
+        res["L1_after_hold"] = dict(metrics(d_b0, za, 0.0, GAP, [T_POW]), **moved_fraction(da, d_b0),
+                                    wall_min=json.loads((base / "B0" / "meta.json").read_text())["wall_s"] / 60)
+        res["L1_after_hold"]["profile_um"] = profile(d_b0, [T_POW])[1]
     res["L2"] = {}
     for cdir in sorted(WORK.glob(f"{name(pile, rep)}_*/C")):
         if not (cdir / "final.txt").exists():
             continue
         tag = cdir.parent.name[len(name(pile, rep)) + 1:]
         arm = tag.split("_")[0]
-        direction = +1 if arm == "one" else -1
+        direction = -1 if arm == "two" else +1
         d_c = dem.read_dump(str(cdir / "final.txt"))
         typ = d_c["type"].astype(int)
         x = d_c["x"]
@@ -464,10 +499,17 @@ def table():
         z1 = "%.1f-%.1f" % (XA * 1e3 + 1.2, XB * 1e3 - 0.6)
         zc = "%.1f-%.1f" % tuple(r["common_zone_mm"])
         row(p, "layer 1 (+X)", "1", z1, r["L1"], r["L1"]["far_edge_ratio"], r["L1"]["wall_min"])
+        if "L1_after_hold" in r:
+            row(p, "control: restarted, cord held still", "1", z1, r["L1_after_hold"], None, r["L1_after_hold"]["wall_min"])
         if "L1_after_return" in r:
-            row(p, "after the return (one-sided)", "1", z1, r["L1_after_return"], None, r["L1_after_return"]["wall_min"])
+            row(p, "after the return (one-sided, as FT-1 runs it)", "1", z1, r["L1_after_return"], None,
+                r["L1_after_return"]["wall_min"])
+        if "L1_after_return_stepped" in r:
+            row(p, "after the return, plate stepped first", "1", z1, r["L1_after_return_stepped"], None,
+                r["L1_after_return_stepped"]["wall_min"])
         for tag, r2 in sorted(r["L2"].items()):
-            lab = ("one-sided: +X again" if r2["arm"] == "one" else "two-sided: -X") + \
+            lab = {"one": "one-sided: return, step, +X", "ones": "one-sided, stepped first: step, return, +X",
+                   "two": "two-sided: step, -X"}[r2["arm"]] + \
                   ("" if r2["rep2"] == r["rep"] else f", pile draw {r2['rep2']}")
             zz = "%.1f-%.1f" % tuple(r2["zone_mm"])
             row(p, lab, "2", zz, r2["layer2"], r2["far_edge_ratio"], r2["wall_min"])
@@ -492,15 +534,20 @@ def figures(rows):
         ax[0].step(x, r["L1"]["profile_um"], where="mid", color=c_l1, lw=1.4, label="layer 1, spread +X")
         if "L1_after_return" in r:
             ax[0].step(x, r["L1_after_return"]["profile_um"], where="mid", color=c_one, lw=1.0, ls="--",
-                       label="layer 1 after the return stroke (one-sided)")
+                       label="layer 1 after the return stroke, as FT-1 runs it (cord at layer 1's height)")
+        if "L1_after_return_stepped" in r:
+            ax[0].step(x, r["L1_after_return_stepped"]["profile_um"], where="mid", color="#2b9e78", lw=1.0, ls=":",
+                       label="layer 1 after the return with the plate stepped first")
         ax[0].set_ylabel("solid laid (µm)")
         for tag, r2 in sorted(r["L2"].items()):
             if r2["rep2"] != r["rep"]:
                 continue
-            col = c_one if r2["arm"] == "one" else c_two
-            lab = "one-sided: layer 2 spread +X" if r2["arm"] == "one" else "two-sided: layer 2 spread −X"
+            col = {"one": c_one, "ones": "#2b9e78", "two": c_two}[r2["arm"]]
+            lab = {"one": "one-sided as FT-1 runs it: return, step, layer 2 spread +X",
+                   "ones": "one-sided, plate stepped before the return: layer 2 spread +X",
+                   "two": "two-sided: step, layer 2 spread −X"}[r2["arm"]]
             ax[1].step(x, r2["profile_um"], where="mid", color=col, lw=1.4, label=lab)
-            ax[2].step(x, r2["stack_profile_um"], where="mid", color=col, lw=1.4, label=lab.split(":")[0] + ": both layers")
+            ax[2].step(x, r2["stack_profile_um"], where="mid", color=col, lw=1.4, label=lab.split(":")[0] + ", both layers")
         ax[1].set_ylabel("solid laid (µm)")
         ax[2].set_ylabel("solid, both layers (µm)")
         ax[2].set_xlabel("x along the strip (mm); strokes run between %.1f and %.1f mm" % (XA * 1e3, XB * 1e3))
@@ -521,11 +568,12 @@ def figures(rows):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["drive", "stage-a", "stage-b", "stage-c", "post", "table"])
+    ap.add_argument("cmd", choices=["drive", "stage-a", "stage-b", "stage-b0", "stage-c", "post", "table"])
     ap.add_argument("--pile", type=float, default=1.0)
     ap.add_argument("--rep", default="a")
     ap.add_argument("--reps", nargs="+", default=["a"])
-    ap.add_argument("--arm", choices=["one", "two"])
+    ap.add_argument("--arm", choices=["one", "ones", "two"])
+    ap.add_argument("--step-first", action="store_true")
     ap.add_argument("--rep2")
     a = ap.parse_args()
     if a.cmd == "drive":
@@ -533,7 +581,9 @@ if __name__ == "__main__":
     elif a.cmd == "stage-a":
         stage_a(a.pile, a.rep)
     elif a.cmd == "stage-b":
-        stage_b(a.pile, a.rep)
+        stage_b(a.pile, a.rep, a.step_first)
+    elif a.cmd == "stage-b0":
+        stage_b0(a.pile, a.rep)
     elif a.cmd == "stage-c":
         stage_c(a.pile, a.rep, a.arm, a.rep2)
     elif a.cmd == "post":

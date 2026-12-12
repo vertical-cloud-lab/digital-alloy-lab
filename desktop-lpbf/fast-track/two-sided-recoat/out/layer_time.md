@@ -69,6 +69,39 @@ Written by `layer_time.py`. Times in seconds a layer unless marked. The scan is 
 | d25 | 316L | block unheated | 0.45 | 1.3 | 3.37 / 2.63 | 4.7 | 4.7 | 4.7 | 72% | 16.0% | heat | 0.43 | 0.43 | 0.0 |
 | d25 | 316L | block unheated | 0.60 | 1.3 | 3.37 / 2.63 | 6.2 | 6.2 | 6.2 | 54% | 12.0% | heat | 0.58 | 0.58 | 0.0 |
 
+## Best case a build (the most a one-pass layer saves across the cases above)
+
+| Build | Most saved (min) | Most saved (h) | Cases paced by the scan and recoat (of 18) |
+|---|---:|---:|---:|
+| t3 | 8.9 | 0.15 | 6 |
+| d40 | 4.1 | 0.07 | 1 |
+| d25 | 4.1 | 0.07 | 5 |
+
+## With FT-1's planned doser line (#354), three-bar build
+
+One-sided: return, step, the doser's 5-7 s (weigh, bridge, 52 mm line, weigh), spread. Two-sided: a doser line each side, laid during the scan, so the recoat is the step and the spread.
+
+| Alloy | Plate heat | A | Scan | Recoat (one / two) | Heat limit | Layer, one-sided | Layer, two-sided | Build, one-sided (h) | Two-sided (h) | Saved (min) |
+|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| AlSi10Mg | block at set point | 0.30 | 33.9 | 10.6-12.6 / 4.18 | 54.9 | 54.9 | 54.9 | 5.58 | 5.58 | 0 |
+| AlSi10Mg | block at set point | 0.45 | 33.9 | 10.6-12.6 / 4.18 | 82.3 | 82.3 | 82.3 | 8.37 | 8.37 | 0 |
+| AlSi10Mg | block at set point | 0.60 | 33.9 | 10.6-12.6 / 4.18 | 109.8 | 109.8 | 109.8 | 11.16 | 11.16 | 0 |
+| AlSi10Mg | block 20 K low | 0.30 | 33.9 | 10.6-12.6 / 4.18 | 30.6 | 44.6-46.6 | 38.1 | 4.53-4.73 | 3.88 | 39-52 |
+| AlSi10Mg | block 20 K low | 0.45 | 33.9 | 10.6-12.6 / 4.18 | 45.9 | 45.9-46.6 | 45.9 | 4.66-4.73 | 4.66 | 0-4 |
+| AlSi10Mg | block 20 K low | 0.60 | 33.9 | 10.6-12.6 / 4.18 | 61.1 | 61.1 | 61.1 | 6.22 | 6.22 | 0 |
+| AlSi10Mg | block unheated | 0.30 | 33.9 | 10.6-12.6 / 4.18 | 20.6 | 44.6-46.6 | 38.1 | 4.53-4.73 | 3.88 | 39-52 |
+| AlSi10Mg | block unheated | 0.45 | 33.9 | 10.6-12.6 / 4.18 | 30.8 | 44.6-46.6 | 38.1 | 4.53-4.73 | 3.88 | 39-52 |
+| AlSi10Mg | block unheated | 0.60 | 33.9 | 10.6-12.6 / 4.18 | 41.1 | 44.6-46.6 | 41.1 | 4.53-4.73 | 4.18 | 21-33 |
+| 316L | block at set point | 0.30 | 47.2 | 10.6-12.6 / 4.18 | 87.4 | 87.4 | 87.4 | 8.89 | 8.89 | 0 |
+| 316L | block at set point | 0.45 | 47.2 | 10.6-12.6 / 4.18 | 131.1 | 131.1 | 131.1 | 13.33 | 13.33 | 0 |
+| 316L | block at set point | 0.60 | 47.2 | 10.6-12.6 / 4.18 | 174.8 | 174.8 | 174.8 | 17.77 | 17.77 | 0 |
+| 316L | block 20 K low | 0.30 | 47.2 | 10.6-12.6 / 4.18 | 48.7 | 57.8-59.8 | 51.4 | 5.88-6.08 | 5.22 | 39-52 |
+| 316L | block 20 K low | 0.45 | 47.2 | 10.6-12.6 / 4.18 | 73.0 | 73.0 | 73.0 | 7.42 | 7.42 | 0 |
+| 316L | block 20 K low | 0.60 | 47.2 | 10.6-12.6 / 4.18 | 97.3 | 97.4 | 97.3 | 9.90 | 9.90 | 0 |
+| 316L | block unheated | 0.30 | 47.2 | 10.6-12.6 / 4.18 | 32.7 | 57.8-59.8 | 51.4 | 5.88-6.08 | 5.22 | 39-52 |
+| 316L | block unheated | 0.45 | 47.2 | 10.6-12.6 / 4.18 | 49.1 | 57.8-59.8 | 51.4 | 5.88-6.08 | 5.22 | 39-52 |
+| 316L | block unheated | 0.60 | 47.2 | 10.6-12.6 / 4.18 | 65.4 | 65.4 | 65.4 | 6.65 | 6.65 | 0 |
+
 ## ftctl's simulated build, as written and with the return skipped
 
 The supervisor and simulated machine as they are (lumped thermal model, +5 K dwell band), AlSi10Mg scan programs, YLR-300-AC preset. Means a layer.
