@@ -89,20 +89,25 @@ LEVELER_KT = 1.9e4                    # a 1/2-13 leveling foot's stud, 25 mm out
 ANCHOR_KT, ANCHOR_KR = 1.0e5, 3.0e6   # a leg's foot plate on two 3/8 in. concrete anchors (est.)
 WALL_KT = 5.0e3                       # each wall tie (a steel angle and a 3/8 in. anchor), along y (est.)
 
-# Rigid masses on the bench top: name -> (kg, footprint (x0, x1, y0, y1), center of mass z above the top)
+# Rigid masses on the bench top: name -> (kg, footprint (x0, x1, y0, y1) or a list of them, center of mass z above the
+# top, or its (x, y, z above the top))
 EQUIP = {
     "laser (IPG YLR-400-SM, 6U)": (50.0, (-837.7, -389.7, -127.0, 367.0), 133.0),
     # #408's inventory (cabinet.md, FT-1 layout): 40.1 kg + 1.5 kg of wiring, its center of mass at x 513, y 106,
     # 710 mm over the top; the two-upright stand about 2 kg more (est.). Since the merge with #408 (#408 x #409) it
     # stands on #408's table too, every post on a B9 plate: 1.7 kg of table (ft_cabinet's beams) and 2.3 kg of plates,
-    # brackets and bolts (est.), low down; the footprint is the four plates (ft_electrical STAND_PLATE, LEG_PLATE)
-    "control cabinet on its stand": (47.6, [(310.0, 439.0, -148.8, -58.8), (310.0, 439.0, 308.4, 398.4),
-                                            (592.5, 721.5, -288.0, -198.0), (592.5, 721.5, 370.0, 460.0)],
+    # brackets and bolts (est.), low down. Its footprint is the uprights' two plates, as before the merge: a rigid mass
+    # locks the bench top under its whole footprint, and the table's bolted T-slot frame doesn't lock its four plates
+    # together. Cases with cab4=True tie all four plates (EQUIP_CAB4) instead, as an upper bound.
+    "control cabinet on its stand": (47.6, [(310.0, 439.0, -148.8, -58.8), (310.0, 439.0, 308.4, 398.4)],
                                      (514.8, 105.5, 643.2)),
     "PC with the RTC4": (10.0, (470.0, 624.0, -30.0, 262.0), 160.0),
     "gas panel": (6.0, (-740.0, -400.0, -300.0, -243.6), 230.0),
     "trace O2 analyzer (Alpha Omega 3000)": (6.0, (-139.8, 19.8, 265.0, 356.4), 120.0),
 }
+# the cabinet's four B9 plates (ft_electrical STAND_PLATE, LEG_PLATE): the uprights' two and the table's legs' two
+EQUIP_CAB4 = [(310.0, 439.0, -148.8, -58.8), (310.0, 439.0, 308.4, 398.4), (592.5, 721.5, -288.0, -198.0),
+              (592.5, 721.5, 370.0, 460.0)]
 
 CASES = {
     # name: gantry variant (None = g3 as drawn), foot tie ('plate' or 'bolts'), floor ('level', 'anchor', 'wall'),
@@ -157,6 +162,9 @@ CASES = {
     # the design as drawn with MK-09's real 10.37 kg (README's still-open item; #362's pivoted braces still not modeled)
     "g4b_anchor_braces_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff", base="mid",
                                    backpost="mid", basebrace="mid", mk09=True),
+    # the design as drawn with the cabinet's mass locking all four of its stand's B9 plates together (an upper bound)
+    "g4b_anchor_braces_cab4": dict(variant="front_lower_back_g4b", tie="plate", floor="anchor", braces="stiff",
+                                   base="mid", backpost="mid", basebrace="mid", cab4=True),
     "g4b_rigid_bench_braces_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
                                         base="mid", backpost="mid", basebrace="mid", mk09=True),
     "g4b_rigid_bench_steel_mk09": dict(variant="front_lower_back_g4b", tie="plate", floor="rigid_top", braces="stiff",
@@ -625,6 +633,8 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
     if case["floor"] != "rigid_top":
         for k, (nm, (kg, fps, zc)) in enumerate(EQUIP.items()):
             fps = fps if isinstance(fps, list) else [fps]           # one footprint, or several (the cabinet's plates)
+            if nm.startswith("control cabinet") and case.get("cab4"):
+                fps = EQUIP_CAB4
 
             def under(x, y, fps=fps):
                 sel = np.zeros(np.shape(x), dtype=bool)

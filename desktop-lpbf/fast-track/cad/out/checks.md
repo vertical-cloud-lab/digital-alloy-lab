@@ -12,24 +12,38 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
-| S1 | 142 | 0 | 38 | 0 | - |
-| S2 | 229 | 0 | 66 | 0 | Beam-tube lens collar, clamped on the lens 16.64, Beam tube centre section, split, long 20.91, Cover-slide holder, Ø92 opening 21.77, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
-| FT-0 | 438 | 0 | 121 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 526 | 0 | 148 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.58 |
-| FT-1V | 548 | 0 | 176 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 520 | 0 | 146 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.58 |
-| FT-1 (bed d40) | 519 | 0 | 145 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 521 | 0 | 144 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.44 |
+| S1 | 197 | 0 | 49 | 0 | - |
+| S2 | 287 | 0 | 77 | 0 | Beam-tube lens collar, clamped on the lens 16.64, Beam tube centre section, split, long 20.91, Cover-slide holder, Ø92 opening 21.77, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
+| FT-0 | 507 | 0 | 134 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 599 | 0 | 167 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.58 |
+| FT-1V | 621 | 0 | 195 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 593 | 0 | 162 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.58 |
+| FT-1 (bed d40) | 592 | 0 | 164 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.44, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 594 | 0 | 163 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.44 |
 
 Designed contacts (FT-1):
 
 | a | b | volume_mm3 | why |
 |---|---|---|---|
-| Bench top | Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws | 1120.1 | #10 wood screws into the bench |
-| Gantry uprights | Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws | 1185.4 | M12 into the post's end tap |
+| Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1) | Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2) | 17874.4 | M8 through the bench top |
+| Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1) | Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3) | 7540.8 | M6 up through the bench top |
+| Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1) | Laser chock screws: 8 x 1/4-20 x 3/4 and 4 x #10-24 x 5/8 button heads into E-Z Lok inserts (B4, B8) | 4401.0 | into E-Z Lok inserts in the top |
+| Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1) | Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5) | 8937.2 | M8 through the bench top |
+| Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1) | Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9) | 26811.6 | M8 through the bench top |
+| Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1) | Bench anchor clip bolts: 3/8-16 x 4 in. through the legs, spacers, nylon-insert nuts (4) (B7) | 1084.8 | 3/8-16 through both walls of each leg |
+| Bench foot plates, 2-1/2 in. square, with anchor holes (B1) | Bench leveling feet, 1/2-13 (B1) | 3217.6 | each glide's 1/2-13 stud in its foot plate's nut |
+| T-slot base and support rails | Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3) | 393.0 | M6 into the base rail's bottom slot |
+| Gantry uprights | Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2) | 1031.6 | M12 into the post's end tap |
 | Gantry braces: a diagonal per side, two knee braces at the back | Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8) | 1104.1 | M8 into the braces' end taps (80/20 30-7059) |
 | Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8) | Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2) | 1187.5 | screws threaded into the T-nuts |
 | Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4) | Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2) | 1321.1 | screws threaded into the T-nuts |
+| Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2) | Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2) | 276.5 | flat heads countersunk in the plate; bracket screws in its M6 taps |
+| Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2) | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5) | 4538.5 | the cord laid over the foot plate (drawn flat) |
+| Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2) | Foot-plate bolts under the bench top: fender washers and nylon-insert nuts (B2) | 4021.2 | washers and nuts on the bolts |
+| Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2) | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5) | 252.0 | the cord laid over the plate's bolt heads (drawn flat) |
+| Front-post foot screws: M12 x 35 flat heads (2), bracket M6 button heads (8) (B2) | Front-post bracket T-nuts: 80/20 13129 (4) (B2) | 678.6 | bracket screws into the T-nuts |
+| Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench top, fender washers (B3) | Base-frame hold-down T-nuts: 80/20 13117 in the base rails' bottom slots (6) (B3) | 1017.9 | M6 into the T-nuts |
+| Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washers (16) (B10) | Base-frame knee brace T-nuts: 80/20 13025 (16) (B10) | 4818.6 | M8 into the T-nuts |
 | Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10) | Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10) | 8370.3 | screws threaded into the T-nuts |
 | SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos) | LINOS F-Theta-Ronar f = 254 mm (datasheet drawing) | 5913.7 | lens nose screwed into the head (M85 x 1) |
 | Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | XY2-100 plug at the head (DB-25) [plug] | 34703.1 | the plug on DIGITAL_IN, in the head's keep-out for it |
@@ -42,7 +56,15 @@ Designed contacts (FT-1):
 | Scan-head flange plate (MK-09) | Head-plate top flange on both cross-beams (MK-09) | 38908.8 | top flange welded to the flange plate |
 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip) | 1608.5 | restrictor on the laser's rear connector strip |
 | IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Keep-out: the laser's mating plugs and water hose ends | 7087.0 | plugs on the strip's sockets, hoses on the water fittings |
-| Fiber supports: M6 button heads (8) (L12) | Fiber supports: 13117 T-nuts (8) (L12) | 1271.2 | screws threaded into the T-nuts |
+| Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in., 2 x 1 x 1 x 1/8 in. (B4) | Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5) | 1570.8 | the cord laid over the chock's 1/4 in. leg (drawn flat) |
+| Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12) | Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5) | 102.6 | flat head in the mast's end bore; bracket screws in its slots |
+| Fiber supports: M6 button heads (14), the disc's four among them (L12) | Fiber supports: 13117 T-nuts (10) (L12) | 1906.8 | screws threaded into the T-nuts |
+| Fiber supports: M6 button heads (14), the disc's four among them (L12) | Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12) | 718.2 | the disc's screws through it |
+| Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5) | Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5) | 452.4 | its flat head countersunk; bracket screws in its M6 taps |
+| Mast base plate through-bolts: 4 x M8 x 80 hex, class 8.8 (B5) | Mast base plate bolts under the bench top: fender washers and nylon-insert nuts (B5) | 2010.6 | washers and nuts on the bolts |
+| Fiber mast: two more 80/20 30-4302 brackets on the plate, its M8 x 25 flat head (B5) | Fiber mast bracket T-nuts: 80/20 13117 (2) (B5) | 317.8 | bracket screws into the T-nuts |
+| Boom wall tie: Unistrut P1000 channel, 300 long, on the wall (B5; the wall assumed at y 700) | Boom wall tie: channel to the wall, 3/8 in. anchors (2) (B5) | 378.7 | anchors through the channel |
+| Boom wall tie: 2 x 2 x 1/4 in. steel angle, 60 wide, onto the boom's top (B5) | Boom wall tie: 1/2-13 bolts into P1010 spring nuts (2), M6 into the boom's slot (2) (B5) | 1608.8 | bolts through the angle |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Poured-in-place door gasket | 4704.6 | the bead pressed on the collar's rolled edge, as Saginaw's STEP has it |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring | 15.4 | latch cam behind the rim's lip |
 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body) | Concealed hinges SCE-3918SS (2) | 553.9 | hinge on the body |
@@ -117,48 +139,43 @@ Designed contacts (FT-1):
 | Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland | IP68 cable glands M20, back wall (well-block leads) | 8.7 | leads through the gland |
 | Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101) | 267.2 | plug on the stage's connector |
 | Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset | 324.0 | plug on the stage's 'next' receptacle |
-| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] | SOLO SL4848-VR-D, zone 1 (plate) (door) | 1.4 | in its door cutout, its brackets on the door's inner face |
-| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] | SOLO SL4848-VR-D, zone 2 (block) (door) | 1.4 | in its door cutout, its brackets on the door's inner face |
-| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel] | HRP-600-24 heater supply (24 V 27 A) [maker CAD] | 30.3 | screwed to the back panel by its side M4 holes |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] | Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps] | 2079.8 | one bought part's own bodies (#352) |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] | Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches] | 10368.8 | one bought part's own bodies (#352) |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [studs, hinges, clamps] | Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [gasket, latches] | 1877.1 | one bought part's own bodies (#352) |
+| SOLO SL4848-VR-D, zone 1 (plate) (door) [bezel] | SOLO SL4848-VR-D, zone 1 (plate) (door) [display] | 320.0 | one bought part's own bodies (#352) |
+| SOLO SL4848-VR-D, zone 1 (plate) (door) [case] | SOLO SL4848-VR-D, zone 1 (plate) (door) [terminals] | 494.7 | one bought part's own bodies (#352) |
+| SOLO SL4848-VR-D, zone 2 (block) (door) [bezel] | SOLO SL4848-VR-D, zone 2 (block) (door) [display] | 320.0 | one bought part's own bodies (#352) |
+| SOLO SL4848-VR-D, zone 2 (block) (door) [case] | SOLO SL4848-VR-D, zone 2 (block) (door) [terminals] | 494.7 | one bought part's own bodies (#352) |
 | CN708 limit controller (K2, latching) (door) [bezel] | CN708 limit controller (K2, latching) (door) [display] | 428.8 | one bought part's own bodies (#352) |
 | CN708 limit controller (K2, latching) (door) [case] | CN708 limit controller (K2, latching) (door) [terminals] | 197.9 | one bought part's own bodies (#352) |
-| DIN rail A | End clamp, rail A left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail A | Q1 main breaker, 2-pole 20 A | 4.6 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail A | Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail A | Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail A | Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail A | HDR-150-15, the head's +15 V rail [maker CAD] | 73.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail A | HDR-150-15, the head's -15 V rail [maker CAD] | 73.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail A | HDR-60-5, 5 V for the Pi node [maker CAD] | 74.6 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail A | End clamp, rail A right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail B | End clamp, rail B left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail B | End clamp, rail B right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail C | End clamp, rail C left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail C | K1 heater contactor (E-stop, HEAT_EN) [maker CAD] | 4.4 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail C | K2 heater contactor (CN708 limit) [maker CAD] | 4.4 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail C | Field terminals, DN-T12-A | 48.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail C | End clamp, rail C right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail D | End clamp, rail D left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail D | Mains terminals, UT 4 [blocks] | 8.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail D | DC distribution | 16.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail D | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD] | 77.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| DIN rail D | End clamp, rail D right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
-| SDR-240-24, 24 V control supply [bracket] | SDR-240-24, 24 V control supply [maker CAD] | 0.6 | one bought part's own bodies (#352) |
-| HDR-150-15, the head's +15 V rail [maker CAD] | HDR-150-15, the head's +15 V rail [hardware] | 26.9 | one bought part's own bodies (#352) |
-| HDR-150-15, the head's -15 V rail [maker CAD] | HDR-150-15, the head's -15 V rail [hardware] | 26.9 | one bought part's own bodies (#352) |
+| SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [screws] | 30.2 | one bought part's own bodies (#352) |
+| SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [label] | 636.9 | one bought part's own bodies (#352) |
+| SDR-240-24, 24 V control supply [case] | SDR-240-24, 24 V control supply [led] | 33.7 | one bought part's own bodies (#352) |
 | Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings] | Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [screws] | 821.3 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, SSQ-120-03-T-D under the MCC 134 tails] | 209.9 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 headers, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 2.2 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, SSQ-120-03-T-D under the MCC 134 tails] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 5.1 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors] | 94.8 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors] | 36.4 | one bought part's own bodies (#352) |
-| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, standoffs under the MCC 134, clip, connectors] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards] | 25.5 | one bought part's own bodies (#352) |
-| K1 heater contactor (E-stop, HEAT_EN) [aux block] | K1 heater contactor (E-stop, HEAT_EN) [aux block screws] | 143.0 | one bought part's own bodies (#352) |
-| K2 heater contactor (CN708 limit) [aux block] | K2 heater contactor (CN708 limit) [aux block screws] | 143.0 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails] | 259.5 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header base, MCC 128 40-way header, MCC 128 address header, SSQ-120-03-T-D under the MCC 128 body, MCC 134 40-way header, MCC 134 address header, MCC 134 address shunts, SSQ-120-03-T-D under the MCC 134 body] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 2.2 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [Pi 5 GPIO header pins, MCC 128 40-way leads, MCC 128 address pins, SSQ-120-03-T-D under the MCC 128 tails, MCC 134 40-way leads, MCC 134 address pins, SSQ-120-03-T-D under the MCC 134 tails] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | 9.0 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | 106.7 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 board, MCC 134 board] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 134 posts] | 21.7 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal blocks, MCC 134 terminal blocks] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | 55.8 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [MCC 128 terminal screws, standoffs under the MCC 128, MCC 134 terminal screws, standoffs under the MCC 134, clip, connectors] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards] | 25.5 | one bought part's own bodies (#352) |
+| K1 heater contactor (E-stop, HEAT_EN) [body] | K1 heater contactor (E-stop, HEAT_EN) [aux block] | 13.3 | one bought part's own bodies (#352) |
+| K1 heater contactor (E-stop, HEAT_EN) [body] | K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws] | 221.9 | one bought part's own bodies (#352) |
+| K1 heater contactor (E-stop, HEAT_EN) [aux block] | K1 heater contactor (E-stop, HEAT_EN) [screws, aux block screws] | 148.0 | one bought part's own bodies (#352) |
+| K2 heater contactor (CN708 limit) [body] | K2 heater contactor (CN708 limit) [aux block] | 13.3 | one bought part's own bodies (#352) |
+| K2 heater contactor (CN708 limit) [body] | K2 heater contactor (CN708 limit) [screws, aux block screws] | 221.9 | one bought part's own bodies (#352) |
+| K2 heater contactor (CN708 limit) [aux block] | K2 heater contactor (CN708 limit) [screws, aux block screws] | 148.0 | one bought part's own bodies (#352) |
 | SSR zone 1: Crydom D1D20 on heat sink [cover] | SSR zone 1: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
 | SSR zone 2: Crydom D1D20 on heat sink [cover] | SSR zone 2: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
-| DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware] | 8.0 | one bought part's own bodies (#352) |
-| HRP-600-24 heater supply (24 V 27 A) [terminal blocks] | HRP-600-24 heater supply (24 V 27 A) [maker CAD] | 6.6 | one bought part's own bodies (#352) |
+| DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [screws] | 40.4 | one bought part's own bodies (#352) |
+| DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [led] | 3.5 | one bought part's own bodies (#352) |
+| HRP-600-24 heater supply (24 V 27 A) [case] | HRP-600-24 heater supply (24 V 27 A) [terminals, fan] | 1178.1 | one bought part's own bodies (#352) |
+| HRP-600-24 heater supply (24 V 27 A) [terminals, fan] | HRP-600-24 heater supply (24 V 27 A) [screws] | 570.2 | one bought part's own bodies (#352) |
+| Cabinet stand: two 30 mm T-slot uprights | Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9) | 191.7 | M8 flat heads in the uprights' end bores; bracket screws in their slots |
+| Cabinet table (#408): two 30 mm T-slot front legs | Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9) | 191.7 | M8 flat heads in the legs' end bores; bracket screws in their slots |
+| Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (4: under the uprights and the table's legs) (B9) | Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9) | 3392.9 | flat heads countersunk; bracket screws in its M6 taps |
+| Cabinet stand base plate through-bolts: 12 x M8 x 80 hex, class 8.8 (B9) | Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9) | 6031.9 | washers and nuts on the bolts |
+| Cabinet stand screws: M8 x 25 flat heads (4), bracket M6 button heads (30) (B9) | Cabinet stand bracket T-nuts: 80/20 13117 (15) (B9) | 2383.5 | bracket screws into the T-nuts |
 | Safety relay box: interlock station, IDEC FB3W-413Z [cover] | Safety relay box: interlock station, IDEC FB3W-413Z [screws] | 51.0 | one bought part's own bodies (#352) |
 | RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks] | RESET push button (blue), IDEC HW1B-M1F10-S [adapter] | 6254.9 | one bought part's own bodies (#352) |
 | RESET push button (blue), IDEC HW1B-M1F10-S [button, blocks] | RESET push button (blue), IDEC HW1B-M1F10-S [screws] | 79.3 | one bought part's own bodies (#352) |
@@ -167,6 +184,8 @@ Designed contacts (FT-1):
 | Key switch, 2 position, IDEC HW1K-2PB11 [cylinder, screws] | Key switch, 2 position, IDEC HW1K-2PB11 [blocks] | 158.5 | one bought part's own bodies (#352) |
 | Key switch, 2 position, IDEC HW1K-2PB11 [adapter] | Key switch, 2 position, IDEC HW1K-2PB11 [blocks] | 12509.7 | one bought part's own bodies (#352) |
 | E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [housing] | E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [screws] | 95.0 | one bought part's own bodies (#352) |
+| 120 mm fan blowing on the enclosure (E7) [frame] | 120 mm fan blowing on the enclosure (E7) [rotor] | 1.3 | one bought part's own bodies (#352) |
+| 120 mm fan blowing on the enclosure (E7) [frame] | 120 mm fan blowing on the enclosure (E7) [leads] | 28.8 | one bought part's own bodies (#352) |
 | XY2-100 plug at the RTC4 (DB-25) [plug] | XY2-100 plug at the RTC4 (DB-25) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
 | XY2-100 plug at the head (DB-25) [plug] | XY2-100 plug at the head (DB-25) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
 | +-15 V plug at the head (DB-9) [plug] | +-15 V plug at the head (DB-9) [jackscrews] | 1094.5 | one bought part's own bodies (#352) |
@@ -603,7 +622,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 115.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 80.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
 **FT-1: nuts, backups and hand parts a combination wrench or hand can't swing on:**
@@ -620,8 +639,8 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | part | hex | role | status | combination_free_deg |
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 65.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 80.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
 **FT-1V: nuts, backups and hand parts a combination wrench or hand can't swing on:**
@@ -640,7 +659,7 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 45.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 75.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 55.0 |
 
 **FT-1 (bed d40): nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
@@ -656,8 +675,8 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | part | hex | role | status | combination_free_deg |
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 65.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 80.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
 **FT-1 (bed d25): nuts, backups and hand parts a combination wrench or hand can't swing on:**
@@ -674,8 +693,8 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | part | hex | role | status | combination_free_deg |
 |---|---|---|---|---|
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | body flats (backup) | backup | combination wrench | 5.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 65.0 |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 85.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | a: 0.75 in. nut | nut | combination wrench | 60.0 |
+| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | b: 0.75 in. nut | nut | combination wrench | 80.0 |
 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | branch: 0.75 in. nut | nut | combination wrench | 65.0 |
 
 Every route in FT-1 (radius in mm; straight at each end against the fitting's L):

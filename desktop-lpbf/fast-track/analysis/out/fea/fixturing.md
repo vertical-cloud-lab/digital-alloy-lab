@@ -108,7 +108,27 @@ way:
   y −210 to −40) and its bolts through the interlock-station cable, which ran along the old bench's edge at x 635.5.
   The plate is notched 39.5 × 14 mm, has no bracket on its inner face, and clears the PicoScope by 1.7 mm; the cable
   now runs at x 735, past the plates (about 200 mm longer, still inside its 2 m stock).
-<!-- ft-checks -->
+**`ft_checks.py`, every part against every part** ([`cad/out/checks.md`](../../../cad/out/checks.md)), re-run on
+the merged model (2026-12-12) in S1, S2, FT-0, FT-1, FT-1V and FT-1's three variants (the Ø40 and Ø25 beds, the
+Thorlabs piston). The first pass found one clash in every state: the cabinet's lower-left foot 1.75 mm into the left
+side rail of #408's table (142.5 mm³). It came in with the base branch's merge of #407 and #408: #407 moved the
+uprights 5.46 mm back for Saginaw's offset feet, so the rail, which starts at the upright's front face, now ran under
+the foot. `checks.json` had last been run in #364. The left rail now starts on a 1/4 in. spacer (§2a). After that:
+**0 clashes and 0 beam hits in all eight**, with 49–195 designed contacts a state:
+
+| State | Parts | Clashes | Designed contacts | Beam hits |
+|---|---|---|---|---|
+| S1 | 197 | 0 | 49 | 0 |
+| S2 | 287 | 0 | 77 | 0 |
+| FT-0 | 507 | 0 | 134 | 0 |
+| FT-1 | 599 | 0 | 167 | 0 |
+| FT-1V | 621 | 0 | 195 | 0 |
+| FT-1, Ø40 bed | 592 | 0 | 164 | 0 |
+| FT-1, Ø25 bed | 594 | 0 | 163 | 0 |
+| FT-1, Thorlabs piston | 593 | 0 | 162 | 0 |
+
+The sweeps (`ft_checks.py tail`: the box door's swing, the recoater, the apertures, the sight lines) were not re-run.
+They move parts inside the machine, and the merge changed nothing there.
 
 **What the CAD assumes:**
 - The wall sits 146 mm behind the bench's back edge (`ef_fixture.WALL_Y`, y 700). Measure it on site. With no wall
