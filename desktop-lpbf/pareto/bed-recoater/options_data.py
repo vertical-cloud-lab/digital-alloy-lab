@@ -322,15 +322,26 @@ def components(R, xq, osh, PLATES):
 # others scale it by the plate's volume (estimate). O-ring: one AS568-112 at 10 % squeeze, Lindley 23 N contact,
 # breakout friction 0.5 (struct.md): 11.5 N. Rope seal round the plate: 1-5 N on the Ø40, scaled by perimeter.
 STACK_N = {"D25": 3.2, "D40": 4.2, "B1": 5.5, "B2": 7.2, "T3": 9.0}
-ORING_BREAKOUT_N = 0.5 * 23.0
+ORING_BREAKOUT_N = 0.5 * 23.0          # replaced by sim/fea/out/oring.json (CalculiX) when it exists
+# The tool's own give under a force spread along the blade (µm/N), on top of the carrier's (sim/fea/out/blade_*.json):
+# cord, Ø3 silicone (60A, E about 3.6 MPa, Gent), about 3 mm of it compressed over a 1.5 mm contact; rubber strip
+# 2 mm thick, 3 mm proud; the HSS blade and the roller on its bearings add nothing measurable (estimates).
+TOOL_UM_PER_N = {"cord": 12.0, "rubber": 9.0, "hss": 0.0, "roller": 0.5, "brush": None}
+
+
+def fe(name, SIM):
+    p = SIM / "fea" / "out" / name
+    return json.loads(p.read_text()) if p.exists() else None
 HEATER_PLATE = {"D25": "MK-29c", "D40": "MK-04", "B1": "MK-25", "B2": "MK-25", "T3": "MK-25"}
 ROD_PIECES = {"D25": ["MK-06d", "MK-07", "MK-15c"], "D40": ["MK-06a", "MK-07", "MK-15c"],
               "B1": ["MK-06c", "MK-07", "MK-15c"], "B2": ["MK-06c", "MK-07", "MK-15c"], "T3": ["MK-06c", "MK-07", "MK-15c"]}
 GOAL_DAYS, THRESHOLD_DAYS = 21, 42
 
 
-def seal_load(pid, perim):
-    return STACK_N[pid] + ORING_BREAKOUT_N + 5.0 * perim / (math.pi * 39.8)
+def seal_load(pid, perim, SIM=None):
+    o = fe("oring.json", SIM) if SIM else None
+    brk = o["sq10"]["drag_breakout_N"] if o and "sq10" in o else ORING_BREAKOUT_N
+    return STACK_N[pid] + brk + 5.0 * perim / (math.pi * 39.8)
 
 
 def spread_metrics(tool, dem_spread, pr355_spread):
@@ -446,16 +457,25 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
         ok = False
         notes.append(f"doses {dose['layers']:.2f} layers' worth a stroke (short layers)")
     rating = Z["attr"]["rating"]
-    load = seal_load(pid, perim) if not fixed else 10.0
+    load = seal_load(pid, perim, SIM) if not fixed else 10.0
+    bl = fe("blade_d40.json" if p["shape"] == "round" else "blade_t3.json", SIM)
+    tool = TOOL_UM_PER_N.get(SP["attr"]["dem"] or "brush")
+    if bl and tool is not None:
+        lift = bl["load_z"]["uz_um_per_N_mean"] + tool
+        lift_max = bl["load_z"]["uz_um_per_N_max"] + tool
+    else:
+        lift = lift_max = None
     margin = rating / load
     if margin < 1.25:
         ok = False
         notes.append(f"piston load margin {margin:.2f}")
     if fixed:
         notes.append("fixed plate: a concept (blade inside a walled well, scan head on a lift), not drawn or proven")
-    th = thermal_for(pid, "setpoint" if heat == "cold" else heat, 0.45)
-    if heat == "cold":
-        th = dict(th, t_layer_s=th["t_nodwell_s"], dwell_s=0.0, build_h=th["nodwell_h"])
+    th = thermal_for(pid, heat, 0.45)
+    th_lo, th_hi = thermal_for(pid, heat, 0.30), thermal_for(pid, heat, 0.60)
+    if heat == "cold" and "cold_gap_close_um" in th:
+        notes.append(f"unheated block settles near {th['cold_block_C']:.0f} °C: the plate-to-well clearance closes "
+                     f"{th['cold_gap_close_um']:.0f} µm hot, so the pocket is drawn for that")
     time_ok = lead[1] <= THRESHOLD_DAYS
     if not time_ok:
         notes.append(f"parts arrive in {lead[1]} days, past the 6-week threshold")
@@ -469,9 +489,13 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
         "dose_per_stroke_g": None if not dose else round(dose["g"], 3),
         "dose_per_stroke_layers_30um": None if not dose else round(dose["layers"], 2),
         "piston_load_worst_N": round(load, 1), "piston_rated_N": rating, "stage_load_margin": round(margin, 2),
-        "blade_deflection_um_per_N": None,
+        "blade_lift_um_per_N_mean": None if lift is None else round(lift, 1),
+        "blade_lift_um_per_N_max": None if lift_max is None else round(lift_max, 1),
+        "blade_N_to_lift_30um": None if lift_max is None else round(30.0 / lift_max, 2),
+        "blade_x_um_per_N_drag": None if not bl else round(bl["load_x"]["ux_um_per_N_mean"], 1),
         "plate_P10_W": round(th["P10_W"], 1), "layer_s": round(th["t_layer_s"], 1), "dwell_s": round(th["dwell_s"], 1),
         "build_h_first_coupons_300W_A0.45": round(th["build_h"], 2),
+        "build_h_A0.30_to_0.60": [round(th_lo["build_h"], 2), round(th_hi["build_h"], 2)],
     }
     oid = "BR-C-" + "-".join([pid, route.upper(), pz.split("-")[-1], st.split("-")[-1], sp.split("-")[-1],
                               dv.replace("BR-D-", "") + ("+SH" if shutter else ""), heat])

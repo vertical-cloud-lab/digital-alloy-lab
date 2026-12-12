@@ -139,24 +139,27 @@ E_PER_MM2 = 258.0 / 126.9      # J/mm2 at 300 W: 258 W used at 13.7 cm3/h, 30 um
 AREA_RATE = 126.9              # mm2/s
 
 
-def thermal_for(pid, heat="setpoint", A=0.3):
+def thermal_for(pid, heat="setpoint", A=0.45):
+    """P10, layer time, dwell and build hours of the first coupons at 300 W: from sim/thermal/out/thermal_scaling.json
+    (the FE-calibrated scaling) when it exists, else the fit above."""
     p = PLATES[pid]
     sim = load_json(SIM / "thermal" / "out" / "thermal_scaling.json")
     if sim and pid in sim.get("P10_W", {}) and heat in sim["P10_W"][pid]:
-        P10 = sim["P10_W"][pid][heat]
-        status = sim.get("status", "simulation")
-    else:
-        a, b = P10_FIT["minus20K" if heat == "minus20K" else "setpoint"]
-        P10 = a * plate_area(p) + b * plate_perim(p)
-        status = "estimate"
+        pl = sim["plates"][pid]
+        r = pl["by_heat"][heat][f"A{A:.2f}"]
+        return dict(P10_W=sim["P10_W"][pid][heat], E_layer_J=pl["E_layer_J"], t_nodwell_s=pl["nodwell_layer_s"],
+                    t_layer_s=r["layer_s"], dwell_s=r["dwell_s"], layers=pl["layers"], build_h=r["build_h"],
+                    nodwell_h=pl["nodwell_build_h"], status=sim["status"], cold_block_C=pl["cold_block_C"],
+                    cold_gap_close_um=pl["cold_gap_close_um"], cold_plate_heater_idle_W=pl["cold_plate_heater_idle_W"])
+    a, b = P10_FIT["minus20K" if heat == "minus20K" else "setpoint"]
+    P10 = a * plate_area(p) + b * plate_perim(p)
     E = p["scan_mm2"] * E_PER_MM2
     t_on = p["scan_mm2"] / AREA_RATE
-    t_recoat = 2 * p["stroke_mm"] / 40.0 + 1.5             # out and back at 40 mm/s, plus the piston and the pulse
-    t_nodwell = t_on + t_recoat
+    t_nodwell = t_on + 2 * p["stroke_mm"] / 40.0 + 1.5
     t_layer = max(t_nodwell, A * E / P10)
     n = p["height_mm"] / (LAYER_UM * 1e-3)
     return dict(P10_W=P10, E_layer_J=E, t_nodwell_s=t_nodwell, t_layer_s=t_layer, dwell_s=t_layer - t_nodwell,
-                layers=n, build_h=n * t_layer / 3600, nodwell_h=n * t_nodwell / 3600, status=status)
+                layers=n, build_h=n * t_layer / 3600, nodwell_h=n * t_nodwell / 3600, status="estimate")
 
 
 # ----------------------------------------------------------------------------------------------- write ------------
