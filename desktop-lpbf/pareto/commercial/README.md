@@ -1,48 +1,403 @@
-# Commercial, used and kit LPBF machines on the desktop-LPBF Pareto front
+# Buy instead of build: commercial, used and kit LPBF machines on the desktop-LPBF Pareto front
 
-Issue [#393](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/393), 2026-12-12. **First push, partial
-(07:40 UTC).** The answer, tables and seller questions are filled in as the run goes on. The numbers come from
-[`commercial.py`](commercial.py), which reads [`listings.py`](listings.py) and writes [`options.csv`](options.csv),
-[`out/summary.md`](out/summary.md), [`out/breakdown.csv`](out/breakdown.csv) and [`out/front.png`](out/front.png).
-[`reads.csv`](reads.csv) logs every page this run opened through the lab Pi rig (exit AS6510, BYU).
+For [issue #393](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/393), from the planning run on
+[PR #294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7644324606), 2026-12-12.
+Sterling's objectives, in order: safe operation (never traded), a real part (sub-size ASTM E8 bars if possible),
+first print within 3 weeks (6 at most, holidays not counted), and under $35,000 all-in. This folder asks whether
+buying a machine (new, used, a kit or a crowdfunded one) beats assembling FT-1 on those terms.
 
-## Answer so far
+Every row is in [`options.csv`](options.csv) (`area = commercial`, the shared Pareto format). The table of all 43
+machine options is [`out/summary.md`](out/summary.md), and every cost line and time step is in
+[`out/breakdown.csv`](out/breakdown.csv). Prices in prose are rounded to $500; exact figures are in the CSVs.
 
-- **No machine that arrives working comes in under $35,000 all-in.** The cheapest is the Mastrex MX100. Its list
-  price is $39,000, and all-in it comes to about $60,000 at the expected values ($50,000–79,500). It can't make a
-  flat sub-size E8 bar: Ø100 × 80 mm fits one only tilted about 22°.
-- **Two Mastrex units make E8 bars flat: the MX120 (Ø120) and the MX100 PRO (100 × 100 mm, 500 W).** Each lists at
-  $49,000 and comes to about $71,500 all-in. They take 3 of FT-1T3's blanks a build, or 4 near-net bars.
-- **Used machines cost more all-in than their asking prices suggest.** The cheapest priced compact units are in
-  Europe: an Mlab 100R at €40,000, an EOS M 100 Dental at €45,000 or near offer, and a TruPrint 1000 at €75,000 or
-  near offer. Import duty, freight, a recommissioning visit and software take each of them to $100,000–145,000.
-  The one priced US unit is an untested Mlab cusing 200R in Maryland at $44,000, about $104,000 all-in.
-- **Under $35,000 there are only a kit and crowdfunding pledges:** the Scrap 1 kit (US, $14,200), the SnowPod
-  (Kickstarter, $5,299) and the Metal 1.0 (Kickstarter, about €8,500). None ships before mid-2027, and none
-  publishes a laser class, interlocks or an O₂ level, so all three fail the safety gate as published.
+![All-in cost against weeks to first print](out/front.png)
 
-All of this is preliminary: see `options.csv` for the rows. Cost is on `fast-track/lean/`'s basis, explained in
-Methods below.
+## Answer first
 
-## Methods (short)
+1. **Nothing you can buy meets both thresholds.**
+   - **Under $35,000 all-in** there are only the Scrap 1 kit ($26,000 expected), the SnowPod ($17,500) and the
+     Metal 1.0 ($30,500). None ships before mid-2027, so first print is 39 to 46 weeks out at expected values.
+     None of the three documents a laser class or a chamber O₂ sensor.
+   - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 11 weeks. Only the
+     low ends of the new 120 V machines reach 4.1 weeks, and those depend on lead times their makers don't publish.
+2. **Assembling FT-1 beats every machine that arrives working, on both cost and time.** These figures come from the
+   optimizer's front, with the safety gate's steps after assembly added so they match this folder's time basis:
+   - The optimizer's knee (the Ø40 bed): about **$56,000 and 8.9 weeks**.
+   - The T3 bed, which makes three E8 bars a build: about **$67,000 and 9.5 weeks**.
+3. **The closest bought machine is the Mastrex MX120:** about **$73,000 all-in** ($63,000–93,000) and
+   **11 weeks** (4.1–26.6).
+   - It prints 3 of FT-1T3's 104 × 13 × 11 mm blanks flat, or 4 near-net bars a build.
+   - The MX100 PRO (500 W, 100 × 100 mm) costs and performs about the same.
+   - The MX100 is the cheapest machine that arrives working, at about **$61,500** ($51,500–80,500). Its Ø100 × 80 mm
+     build fits an E8 bar only tilted 22°.
+   - All three Mastrex figures depend on two things Mastrex hasn't published:
+     - a lead time: 1 to 10 weeks is assumed;
+     - Class 1 documents: see the next point.
+4. **The safety gate passes only the Xact Metal XM200G on what its maker publishes.** It is
+   [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py)
+   1.3, run through its `bought_machine()` template.
+   - **XM200G:** its sheet says "Class 1 laser product". It costs about $134,500 ($114,500–170,000) and takes
+     18.4 weeks, because it ships in 11–12 weeks.
+   - **Every other machine fails three rules until its seller documents three things:**
 
-- **All-in cost** uses `fast-track/lean/`'s basis: the machine, freight, import duty and fees, rigging, install and
-  commissioning, software, the room safety items S3 and S4, consumables for the first builds, 7.45 % Provo tax on
-  goods, contingency (10 %; 20 % for an untested machine) and BYU hours at $30/h.
-  - It adds the electrical work a machine needs beyond the existing 120 V circuit FT-1 assumes.
-  - It leaves out a field evaluation (IFC 2024 §319.3.2), which FT-1 needs too. `function_metrics` reports that
-    separately.
-- **Time to first print** is counted from a Dec 14 order:
-  - BYU Purchasing, the seller's lead time, transit and delivery;
-  - Facilities' circuit, run in parallel;
-  - installation or a recommissioning visit;
-  - approvals in parallel (1–3 weeks, as `fast-track/` assumes);
-  - the first build.
+     | Rule | What the seller must document |
+     |---|---|
+     | LAS-02/03 | Class 1 at its own laser power (the 21 CFR 1040.10 report or CDRH accession number) |
+     | LAS-07 | The interlock's Performance Level, d or better |
+     | LAS-03, LAS-13 | The viewing window's OD at 1064–1070 nm |
 
-  The weeks don't count BYU's holidays.
-- **E8 bars a build** come from [`bars.py`](bars.py), which packs bars in each build area:
-  - FT-1T3's 104 × 13 × 11 mm blanks flat, which is the `bars_per_build` metric;
-  - 100 × 10 × 6 mm near-net bars flat;
-  - bars upright;
-  - failing those, the smallest tilt at which one bar fits.
-- Estimates are labeled in `commercial.py` and `listings.py`; read values carry their URL and read time.
+     With those documents each machine passes. Kits and crowdfunded machines also need a ppm-range chamber O₂
+     sensor that stops the laser.
+   - **Field evaluation:** no compact machine has a UL 2011 listing, so every one needs the IFC 2024 §319.3.2 field
+     evaluation after installation, just as FT-1 does. The gate adds 4 weeks (expected) after installation for the
+     field evaluation and the inspection.
+5. **Used machines cost about twice their asking price by the time they print.** The priced compact units come to
+   **$101,000–147,000 all-in** and first print at **12.4–16.6 weeks**:
+   - Mlab 100R, Czech Republic: €40,000 fixed.
+   - EOS M 100 Dental, Bosnia: €45,000 or near offer.
+   - TruPrint 1000, Romania: €75,000 or near offer.
+   - Mlab 200R, Maryland: $44,000, sold untested.
+
+   The rest of the cost is import duty, air freight, rigging, a recommissioning visit, a software license transfer
+   and contingency, all estimates. US units are in hand soonest (29–33 days), but most US listings give no price.
+6. **Partial buys don't shorten FT-1.**
+   - FT-1's laser chain is already pulled-machine parts that are in stock, for about $5,000: an ex-EOS YLR-400-SM, a
+     hurrySCAN 25, a LINOS f-theta lens and an RTC4.
+   - A donor machine (the untested Mlab 200R) costs about $60,000 stripped. That is more than lean FT-1's whole
+     bought-part list ($28,500 expected), and it arrives after FT-1's first made parts.
+   - No used research LPBF frame was found.
+7. **CB 154 limits the choice:**
+   - **Mastrex:** it asks for a dedicated 120 V 35 A circuit, which the room doesn't have. Facilities would add a
+     hardwired one (estimate: about $3,000 and 4 weeks).
+   - **The XM200G and the ORLAS:** they can use 1PA-12 (120 V 20 A) if the MX120 isn't coming.
+   - **The 230 V European machines:** they need 1PA-3,5, if it is free and they run at 208 V.
+   - **The 400 V three-phase machines** (M 270, M 280, SLM 125/280, ProX DMP 320) need a new feed and transformer,
+     about $20,000 expected. Those with published sizes are wider than a 36 in. door.
+   - **Weight:** every machine over 300 kg is heavier than the atomizer and needs the floor's rating. That includes
+     the XM200G (380 kg), the EOS M 100 (about 575 kg), the TruPrint 1000 (705 kg) and the Mlab (700 kg).
+
+**What would put a bought machine on the front:** Mastrex documenting Class 1, the interlock PL and the window OD,
+and shipping within about 4 weeks. With the field evaluation booked during procurement (the gate's
+`field_eval_prebooked`), the MX120 would print in about 9.5 weeks at about $73,000. That is about $6,000 more than
+FT-1T3, and 1.5 weeks later than FT-1T3 when both book the field evaluation ahead (8.0 weeks), but with far less
+BYU assembly. Nothing bought gets under 6 weeks unless the machine is in stock in the US, its documents are ready,
+and the field evaluation is booked ahead.
+
+## The front within this area
+
+The front is the set of options that are non-dominated on expected all-in cost, expected weeks to first print and
+whether the machine makes E8 bars. In `options.csv` it is `on_front` / `on_front_if_documented` in
+`function_metrics`. The optimizer combines it with the other areas.
+
+| Option | All-in, expected (low–high) | First print, weeks (low–high) | E8 bars a build (blanks / near-net / upright) | Safety gate | On the front |
+|---|---|---|---|---|---|
+| `N-XM200G` Xact Metal XM200G, 1 × 200 W, 150³ mm | $134,500 ($114,500–170,000) | 18.4 (13.7–30.6) | 9 / 11 / 176 | passes | yes (the only pass) |
+| `N-MX120` Mastrex MX120, 300 W, Ø120 × 100 mm | $73,000 ($63,000–93,000) | 11.0 (4.1–26.6) | 3 / 4 / 0 | passes once documented | if documented |
+| `N-MX100PRO` Mastrex MX100 PRO, 500 W, 100 × 100 × 80 mm | $73,000 ($63,000–93,000) | 11.0 (4.1–26.6) | 2 / 4 / 0 | passes once documented | if documented |
+| `N-MX100` Mastrex MX100, 300 W, Ø100 × 80 mm | $61,500 ($51,500–80,500) | 11.0 (4.1–26.6) | tilted 22° only | passes once documented | if documented |
+| `N-MATRIX-SLM120D` Matrix 'SLM 120D', 500 W, Ø120 × 80 mm (China, Alibaba) | $64,000 ($50,500–90,500) | 14.9 (9.4–29.3) | 3 / 4 / 0 | passes once documented | if documented |
+| `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 38.7 (29.7–56.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
+| `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 45.3 (28.4–70.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
+| *Reference: FT-1 assembled, the optimizer's knee* | *$56,000 ($44,500–68,000)* | *8.9 (5.5–18.3)* | *Ø40 bed: smaller bars* | *passes (baseline)* | *(other areas)* |
+
+Cheapest per kind, off the front:
+
+| Option | All-in, expected (low–high) | First print, weeks | E8 bars | Machine in hand |
+|---|---|---|---|---|
+| `U-MLAB100R-CZ` Mlab 100R 2021, 800 h, €40,000 fixed (ocean / air) | $101,000 / $105,000 | 16.6 / 12.4 | 1 / 2 / 0 | 70 / 40 days |
+| `U-EOSM100D-BA` EOS M 100 Dental 2016, €45,000 or near offer (ocean / air) | $102,500 / $106,500 | 16.6 / 12.4 | tilted 22° | 70 / 40 days |
+| `U-DMPD100-US` 3D Systems DMP Dental 100 2018, US, price on request | $102,000 ($49,500–184,500) | 12.4 | 2 / 4 / 0 | 33 days |
+| `U-MLAB200R-US` Mlab cusing 200R, Baltimore, $44,000, sold untested | $106,000 ($74,000–166,000) | 12.7 | 2 / 4 / 0 | 29 days |
+| `U-TP1000-RO` TruPrint 1000 2022, 5,000 h, €75,000 or near offer (ocean / air) | $143,500 / $147,000 | 16.6 / 12.4 | tilted 25° | 70 / 40 days |
+| `N-EOSM100R` EOS M 100 refurbished by EOS (2017 demo), price on request | $147,500 ($98,500–210,000) | 12.9 | tilted 22° | 58 days |
+| `N-MYSINT100` Sisma MYSINT100 with the RM pack (US) | $146,000 ($124,500–197,000) | 11.0 | tilted 22° | 44 days |
+
+## How the safety gate is applied
+
+`commercial.py` loads the safety run's `gate.py`. It takes `../safety/gate.py` once the branches merge, and until
+then the safety branch's file at commit `f46957f`, read with `git show`. For each machine it runs
+`gate.bought_machine()` twice:
+
+- **As documented.** `class1_certified` is true only where the maker's own sheet says Class 1. That was read for the
+  XM200G only. A first pass here had also marked the used EOS, Concept Laser, 3D Systems, TRUMPF, SLM and Renishaw
+  machines Class 1 without a source; those entries are now "not read: ask the seller".
+  - A commercial machine gets the template's default credit for its own chamber O₂ sensor.
+  - A kit or crowdfunded machine gets that credit only if an O₂ figure is published.
+- **If documented.** `class1_certified` and the O₂ sensor are true. This is the verdict once the seller answers the
+  first three questions below.
+
+Both runs use the CB 154 circuit each machine would land on (`gate_circuits()`), no UL 2011 listing, and the lab-side
+items the template assumes. Those items are a room O₂ monitor with an entry horn/strobe and a relay that closes the
+supply, one cylinder on a strapped stand, a Class D extinguisher, OD 7 eyewear for service, and signs. They are
+priced from the safety run's `options.csv` and included in every total.
+
+What the gate still asks of every machine, bought or assembled, sits in `safety_notes`:
+- the laser safety registration and SOPs;
+- the DHA and EHS review;
+- powder combustibility data;
+- the IFC §319.3.1 operational permit;
+- the exhaust connection;
+- the respirator program;
+- the field evaluation.
+
+The Fire Marshal's reading of §319.3.12 (industrial AM in a Group B lab) applies to every option alike.
+
+Import adds two items for a foreign machine: FDA Form 2877 and the maker's laser-product report at entry.
+
+For DoD-funded work, FY2026 NDAA §849 bars DoD from buying or operating additive-manufacturing machines made in
+China ([TCT Magazine](https://www.tctmagazine.com/ndaa-dod-prohibited-from-using-or-procuring-additive-manufacturing-systems-made-or-networked-through-china-russia-iran-north-korea/),
+search extract). That would rule out the Matrix, ZRapid, Riton and SnowPod machines. It may also rule out the
+Mastrex, if it is the Tianhong LM-M100D it appears to be.
+
+## CB 154 fit
+
+`cb154_fit` in `function_metrics` gives each machine's power circuit, door, height, floor, argon and exhaust. It
+works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
+
+- **Power:** only 120 V NEMA 5-20 circuits on panel 1PA. 1PA-12 is assigned to the MX120 on sheet E1.0. 1PA-3,5 is a
+  two-pole circuit with a Type F receptacle that may be unused; its voltage is probably 208 V, and its breaker isn't
+  on the sheet.
+- **Argon:** the atomizer's 8 bar supply.
+- **Exhaust:** the building exhaust, close by.
+- **Floor:** the atomizer (300 kg on four feet) is the heaviest known load in the room.
+- **Door:** its width and the floor rating aren't on record. This run assumes a 36 × 80 in. door.
+
+| Fit | Machines |
+|---|---|
+| Fits a 36 in. door, under 80 in. tall, no heavier than the atomizer | MX100, MX100 PRO, MX120, Riton MLAB, Scrap 1, SnowPod |
+| Fits the door, heavier than the atomizer (ask for the floor rating) | XM200G 380 kg, MPRINT 440 kg, MYSINT100 650 kg, Mlab 100R/200R 700 kg, TruPrint 1000 705 kg, ORLAS 350 kg, metalONE 315 kg |
+| Fits the door but taller than 80 in. (tilt in or remove parts) | EOS M 100 (2,250 mm, about 575 kg), xBUILD 1000 (2,050 mm, 900 kg) |
+| Wider than a 36 in. door | EOS M 270 and M 280 (1,050–1,070 mm), DMP Dental 100 (1,210 mm), SLM 125 HL (1,100 mm), ZRapid iSLM160 (1,100 mm) |
+| Size not published | Matrix SLM 120D, Metal 1.0, ProX DMP 100/200/320, LASERTEC 30 SLM, SLM 280HL |
+
+## Partial buys
+
+- **The laser chain is already a partial buy.** FT-1's laser, scan head, lens and scan card are pulled from machines
+  and are in stock (`fast-track/parts.csv`):
+  - L1: an ex-EOS IPG YLR-400-SM, $2,400 at OCO Industrial;
+  - L3: a SCANLAB hurrySCAN 25, "removed from a working system";
+  - L4: a LINOS f-theta lens, f = 254 mm, $540;
+  - L5b: an RTC4, $400.
+- **A donor machine doesn't help** (`P-DONOR-MLAB200R-US`, dominated). The untested Mlab 200R, with freight, tax and
+  80 h of stripping, costs about $60,000 ($56,500–64,500). That is more than lean FT-1's bought parts at listing
+  prices ($24,900 / $28,500 / $32,000, `lean/README.md`). It is in hand in about 29 days, after FT-1's earliest made
+  parts land (Jan 4–5). FT-1's schedule is set by made parts and approvals, not by the parts a donor would replace.
+  The ORLAS CREATOR (Germany, price on request) and the sold Realizer SLM 50 (€27,500) would be the same trade.
+- **No used research LPBF frame was found.** This run's web-search allowance ran out before that search, so this is
+  not a finding that none exists.
+
+## Questions for sellers (not sent: this run contacted no one)
+
+**Mastrex (MX100, MX100 PRO, MX120):**
+
+1. Is the machine a Class 1 laser product at its full laser power? Please send the 21 CFR 1040.10 report or CDRH
+   accession number, or an IEC 60825-1 report.
+2. What is the door interlock's ISO 13849-1 category and Performance Level? Does it open the laser's own hardware
+   interlock?
+3. What is the viewing window's optical density at 1064–1070 nm?
+4. Which laser is inside (make, model, power)? Is the machine built by another maker (for example Tianhong's
+   LM-M100D)? Where is it made?
+5. Power: is it 120 V on a dedicated 35 A circuit, hardwired? What are the continuous and peak current? Is there a
+   120 V 20 A plug-in option?
+6. Is it listed by an NRTL (UL 2011, UL 61010-1, ETL)? If not, will Mastrex supply schematics and attend an on-site
+   field evaluation?
+7. What is the lead time from a purchase order to installation at BYU today? Is a unit in stock in the US? What do
+   installation and training include, and is there a first build?
+8. Chamber O₂: what are the sensor's type and range? At what O₂ level may the laser fire? What is the argon use per
+   build and per purge?
+9. Are there AlSi10Mg parameters for this machine? What filter is used for aluminum (wet, or dry with passivation),
+   and how is it changed?
+10. Does the machine vent its gas to the room, or does it need a duct?
+11. What are the crated size and weight, and the minimum door width?
+12. What are the warranty terms (a 2-year warranty is listed), and where is the nearest service technician?
+
+**Xact Metal (XM200G):**
+
+1. What are today's lead time and price for a 1 × 200 W (or 400 W) configuration that runs on 120 V?
+2. Please send the Class 1 documents behind the data sheet's statement, plus the interlock PL and the window OD.
+3. Does the machine have an NRTL listing? Will Xact support a field evaluation?
+4. Are there demo or refurbished units with a warranty? A 2024 single-laser XM200G and a 2025 XM200G2 in South Elgin,
+   IL, were listed and have ended.
+5. Are there AlSi10Mg parameters? What filter is used for aluminum?
+
+**Used-machine sellers (each listing):**
+
+1. Please send the nameplate (voltage, phase, current), the laser's label, the serial number, the year, and the
+   machine and laser hours.
+2. When did it last run? Can we see a power-on and a test build (video)? Is it sold tested, as is, or untested?
+3. Which powders has it run (aluminum, titanium, CoCr)? Has the filter been passivated or removed, and is the
+   machine clean of powder?
+4. Do the software and machine licenses transfer, and what does the maker charge to transfer them? Are the PC and
+   dongle included?
+5. When did the maker last service it? Will the maker service it after the sale, and what does recommissioning cost?
+6. Are the door interlocks, the O₂ sensor and the laser safety circuit original and unmodified? Do you have the
+   manual, the CE declaration and the laser-product report?
+7. What's included: sieve, filter, build plates, recoater blades, chiller, gas regulators, transformer?
+8. Crating and export: commercial invoice, country of origin, earliest pickup, crated size and weight, lifting
+   points.
+9. Terms: EXW or delivered? Is an inspection period possible? Will you accept a US university purchase order and
+   payment after inspection?
+
+**BYU Physical Facilities (CB 154, work order R4939):**
+
+1. Is 1PA-12 free now that the MX120 wasn't bought?
+2. Is the Type F receptacle on 1PA-3,5 installed and unused? What are panel 1PA's voltage and the breaker on 3,5?
+3. What would a new 120 V 35 A hardwired circuit cost, and how long would it take? And a new two-pole 208/240 V
+   circuit?
+4. What are CB 154's door width and height, and the floor's load rating?
+5. Is there spare capacity on the atomizer's argon line for a second machine?
+
+The laser safety, EHS and Fire Marshal questions are the safety run's day-0 requests (`../safety/README.md`).
+
+## Methods
+
+**All-in cost** uses the same basis as `fast-track/lean/` (`lean_cost.py`), so commercial rows compare with FT-1.
+All figures are low / expected / high:
+
+- **The machine.** Its price comes from the listing or data sheet, converted at the ECB rates for 2026-12-11 (EUR
+  1.0820 USD, GBP 1.2957 USD, [`reads/`](reads)). A multiplier is applied for the kind of price:
+
+  | Kind of price | Low | Expected | High |
+  |---|---|---|---|
+  | List | 0.95 | 1.00 | 1.05 |
+  | "From" | 1.00 | 1.10 | 1.25 |
+  | Aggregator band | 0.90 | 1.00 | 1.25 |
+  | Or near offer | 0.85 | 0.95 | 1.00 |
+
+  A price-on-request listing uses a band set by this run from comparable priced listings (`price_band` in
+  `listings.py`; estimate).
+- **Import, for a machine abroad** (HTS 8485.10.01.00, 2.5 % MFN;
+  [USITC](https://hts.usitc.gov/reststop/search?keyword=8485.10),
+  [Wove](https://tariffs.wove.com/us/tariff/8485.10.01.00)):
+  - EU or UK origin: 10 / 12.5 / 15 %. The July 2026 EU-US deal puts it at about 10 %
+    ([search extract](https://airliftusa.com/tariff-updates/european-union)), and USTR proposed 15 % on Dec 3, 2026
+    ([FR 2026-24543](https://www.govinfo.gov/content/pkg/FR-2026-12-03/pdf/2026-24543.pdf)).
+  - China: 37.5 / 40 / 45 %. That is 2.5 % plus Section 301 25 % plus the 12.5 % added on 2026-07-24 (CBP CSMS
+    69326983, per the
+    [Wove calculator](https://tariffs.wove.com/us/tariff/8485.10.01.00/slm-280-selective-laser-melting-system/from/CN);
+    not a broker's figure).
+  - Also: the merchandise processing fee, the harbor fee (ocean only) and a broker at $400 / 700 / 1,200.
+  - Duty follows the country where the machine was made, not where it ships from. A TruPrint 1000 in Serbia pays
+    the EU rate.
+- **Freight and rigging**, door to CB 154's dock, by weight band:
+  - US: $150–6,500.
+  - Air from Europe: $6,000–20,000.
+  - Ocean: $3,500–11,000.
+  - Rigging into the room: $0–6,500.
+  - These are estimates; no freight quote was requested.
+- **Facilities electrical** beyond the 120 V circuit FT-1 assumes:
+
+  | Supply | Cost (low / exp / high) | Days (low / exp / high) |
+  |---|---|---|
+  | 120 V 15 A | $0 / 0 / 2,000 | 0 / 0 / 42 |
+  | 120 V 20 A | $0 / 1,500 / 3,500 | 0 / 21 / 56 |
+  | 120 V 35 A, hardwired | $1,500 / 3,000 / 5,000 | 14 / 28 / 56 |
+  | Two-pole 208/240 V | $500 / 2,500 / 5,500 | 7 / 28 / 56 |
+  | 400 V three-phase, with a transformer | $12,000 / 20,000 / 35,000 | 42 / 70 / 120 |
+
+  All estimates.
+- **Installation:**
+  - New machine: $0 / 2,500 / 8,000, plus 30–80 BYU hours.
+  - Used machine, recommissioning visit by the maker or an independent technician: $5,000 / 10,000 / 18,000, and
+    60–160 h.
+  - Extra for a used machine that is untested or whose condition isn't stated: +$6,000 / +25,000 at the expected
+    / high ends if sold untested, and half that if the condition isn't stated.
+  - Kit: 60–200 h.
+  - All estimates.
+- **Software:** $0 / 8,000 / 20,000 to transfer the license of a used machine; $0 / 0 / 3,000 for a new one
+  (estimates).
+- **Lab-side safety items:** the six safety-run rows listed in the safety section, $3,034 expected, tax and shipping
+  in.
+- **Other items:**
+  - the argon regulator: G1, $334;
+  - argon, powder, filters and plates for the first builds: $650–3,100, larger for a 250 mm bed (estimate).
+- **Tax and contingency:** Provo sales tax at 7.45 % on goods. Contingency is 10 %, 15 % if the condition isn't
+  stated, and 20 % if sold untested.
+- **Labor:** BYU hours at $30/h.
+- **Outside the total**, as in `lean/`, because FT-1 needs them too:
+  - the field evaluation: $2,000 / 4,000 / 8,000 (SAF-FIELD-EVAL);
+  - the exhaust run: $300 / 800 / 2,000.
+
+**Time to first print** counts weeks from a Monday Dec 14 order, with BYU's holidays not counted. The holidays are
+Dec 24, 25 and 31, Jan 1 and Jan 18 (as in `fast-track/flat/schedule_flat.py`), plus Feb 15. The steps:
+
+- **Machine in hand** (the `lead_days` columns):
+  - Purchasing: 3–14 days in the US, 10–30 days for a foreign seller.
+  - The seller's lead time. Where it is published, that figure is used. A new machine without one takes
+    1 / 4 / 10 weeks. A used one takes 5–20 days to crate, or 7–30 days if the listing has no price.
+  - Transit: 3–10 days in the US; air 7–20 days; ocean 30–60 days.
+  - Delivery to the room: 1–7 days.
+- **Installed:** machine in hand or the circuit, whichever is later, plus installation (3–14 days new, 10–42 days
+  used).
+- **First print**, from the gate: max(installed, the gate's parallel approvals) + the gate's steps after installation
+  + the first build (1–7 days).
+  - After installation, for a maker-certified machine: the inspection of a listed machine (LISTED_INSPECTION) plus
+    the field evaluation, 2 / 4 / 10 weeks.
+  - If the claim is still to be measured: CLASS1_MEASURE plus the field evaluation, 1.7 / 3.5 / 9 weeks.
+  - `time_to_first_print_weeks_lean_basis` keeps the older basis, matching the optimizer's first pass: approvals of
+    1 / 3 / 6 weeks in parallel and no field evaluation.
+
+**E8 bars a build** come from [`bars.py`](bars.py). It packs the bars into each build area with 3 mm gaps and a 2 mm
+margin:
+
+- FT-1T3's 104 × 13 × 11 mm blanks flat, which is `bars_per_build`;
+- 100 × 10 × 6 mm near-net bars flat;
+- near-net bars upright, if the height takes 102 mm;
+- failing those, the smallest tilt at which one bar fits.
+
+The flat count is exact for a convex plate: the row offsets at which a bar fits form one interval, and its ends are
+found by bisection. Checked cases:
+
+| Build area | Result |
+|---|---|
+| FT-1T3's 112 × 51 mm plate | 3 blanks |
+| Ø120 | 3 / 4 |
+| Ø100 × 80 | tilted 22° |
+| 100 × 100 × 100 | 2 / 4, diagonal |
+| 125³ | 7 / 9 / 117 |
+
+**The front** is computed within this area on expected cost, expected weeks and E8 (yes or no), first among machines
+that pass the gate as documented, then among those that pass if documented. `front_level` in `function_metrics`
+gives each machine in the optimizer's `space.COMMERCIAL` schema: price, freight, lead and install in working days, a
+circuit key and a coupon type. The optimizer can then add it as a `family` level unchanged.
+
+## Limits
+
+- **This run's web-search allowance ran out at 07:09 UTC**, used up by its two research passes on new machines.
+  Later reads went only to known pages and to marketplaces' own catalogs, through the lab Pi rig (exit AS6510, BYU).
+  So the used-frame search and a check of each maker's Class 1 statement weren't done. An Edison literature query
+  on certification, site needs and used-market service policy is in [`edison/`](edison).
+- **Blocked:**
+  - eBay showed an error page to the BYU network ([screenshot](img/block-ebay-2026-12-12.png)).
+  - BidSpotter showed a human check ([screenshot](img/block-bidspotter-2026-12-12.png)). It was not solved; the run
+    moved on.
+  - Many US used listings give no price. Several listings had ended or returned 404 when opened
+    ([`reads.csv`](reads.csv)).
+- **Prices on request:** 11 listings (15 rows, counting the air and ocean variants) use this run's bands. The new
+  machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller) and the crowdfunding
+  dates.
+- **Not modeled:** what a used machine is really in, its parts and its interlocks. The untested and "not stated"
+  allowances are guesses. Every machine's O₂ figure and argon use are what was published; most publish neither.
+- **Assumptions to measure:** the door (36 × 80 in.), the floor rating, and 1PA-3,5's voltage and breaker.
+- **Mastrex's 120 V, 35 A figure** comes from the maker via `day0/cb154-facility.md`; its catalog says only "120 V".
+- **The FT-1 reference points** are the optimizer's first front (branch `claude/pareto-optimizer-20261212` at
+  `fe50820`) plus the gate's steps after assembly. They are not re-derived here.
+
+## Files
+
+| File | What it is |
+|---|---|
+| [`commercial.py`](commercial.py) | The model: cost, time, the gate run, CB 154 fit, the front; writes everything below (about 10 s) |
+| [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time |
+| [`bars.py`](bars.py) | E8 bar packing (`python3 bars.py` prints the checked cases) |
+| [`options.csv`](options.csv) | 44 rows in the shared Pareto format (43 machine options, one partial buy) |
+| [`out/summary.md`](out/summary.md) | The table of all machine options, with the gate verdict and the front |
+| [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
+| [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
+| [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
+| [`img/`](img) | The two block screenshots |
+| [`reads/`](reads) | The ECB reference rates used |
+| [`edison/`](edison) | The Edison query and, when fetched, its answer and references |
+
+Run: `git fetch origin claude/pareto-safety-20261212` (for the gate until the branches merge), then
+`python3 commercial.py`.

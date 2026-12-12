@@ -27,7 +27,7 @@ def _chord(shape, a, b, theta, y):
             return None
         h = math.sqrt(r * r - y * y)
         return (-h, h)
-    # rectangle a x b centred at 0, rotated by -theta: intersect the line with 4 half-planes
+    # rectangle a x b centered at 0, rotated by -theta: intersect the line with 4 half-planes
     lo, hi = -1e9, 1e9
     # points p = (x, y) in the rotated frame map back to (x c - y s, x s + y c) ... we need |X|<=a/2, |Y|<=b/2
     for (ux, uy, lim) in ((c, -s, a / 2.0), (s, c, b / 2.0)):

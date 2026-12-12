@@ -637,8 +637,47 @@ def r500(x):
     return f"${int(round(x / 500.0) * 500):,}"
 
 
+def mark_front(rows, details):
+    """Non-dominated machines on (expected all-in cost, expected weeks to first print, makes E8 bars), among those
+    that pass the safety gate as documented, and among those that pass once the seller's documents are in. Writes
+    on_front / on_front_if_documented into each row's function_metrics."""
+    by = {oid: (r, e) for oid, r, e in details}
+    pts = {}
+    for row in rows:
+        if row["option_id"] not in by:
+            continue
+        r, e = by[row["option_id"]]
+        b = e["bars"]
+        e8 = 1 if (b["flat_blank"] or b["flat_net"] or b["upright_net"]) else 0
+        m = json.loads(row["function_metrics"])
+        g = m.get("safety_gate", {})
+        pts[row["option_id"]] = (e["total"][1], e["first_wk"][1], e8, g.get("pass"), g.get("pass_if_documented"))
+
+    def front(keys):
+        out = set()
+        for k in keys:
+            c, w, b = pts[k][:3]
+            dominated = any(pts[j][0] <= c and pts[j][1] <= w and pts[j][2] >= b and
+                            (pts[j][0] < c or pts[j][1] < w or pts[j][2] > b) for j in keys if j != k)
+            if not dominated:
+                out.add(k)
+        return out
+    strict = front([k for k, v in pts.items() if v[3]])
+    doc = front([k for k, v in pts.items() if v[4]])
+    for row in rows:
+        if row["option_id"] not in pts:
+            continue
+        m = json.loads(row["function_metrics"])
+        m["on_front"] = row["option_id"] in strict
+        m["on_front_if_documented"] = row["option_id"] in doc
+        m["front_objectives"] = "expected all-in cost, expected weeks to first print, makes sub-size E8 bars (within this area)"
+        row["function_metrics"] = json.dumps(m, ensure_ascii=False)
+    return strict, doc
+
+
 def write(rows, details):
     rows.sort(key=lambda x: x["cost_exp_usd"])
+    strict, doc = mark_front(rows, details)
     with open(HERE / "options.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
@@ -655,9 +694,11 @@ def write(rows, details):
 
     # summary table, sorted by expected all-in
     by = {oid: (r, e) for oid, r, e in details}
+    docpass = {row["option_id"] for row in rows
+               if json.loads(row["function_metrics"]).get("safety_gate", {}).get("pass_if_documented")}
     md = ["| Option | Machine | Laser | Build | E8 bars a build (blank / near-net / upright) | Power in CB 154 | "
-          "All-in, low / exp / high | Machine in hand | First print (weeks, no holidays) | Safety |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+          "All-in, low / exp / high | Machine in hand | First print (weeks, no holidays) | Safety gate | Front |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for row in rows:
         if row["option_id"] not in by:          # the partial-buy row has no machine model
             continue
@@ -670,7 +711,8 @@ def write(rows, details):
         md.append(f"| `{row['option_id']}` | {r['make']} {r['model']} ({r['location']}) | {r['laser_n']} x {r['laser_w']} W | "
                   f"{fmt_dims(r)} | {e8} | {r['supply_class']} | {r500(e['total'][0])} / {r500(e['total'][1])} / "
                   f"{r500(e['total'][2])} | {e['in_hand'][1]:.0f} d | {wk[0]:.1f} / {wk[1]:.1f} / {wk[2]:.1f} | "
-                  f"{row['safety_pass']} |")
+                  f"{'passes' if row['safety_pass'] == 'yes' else 'passes once documented' if row['option_id'] in docpass else 'fails'} | "
+                  f"{'yes' if row['option_id'] in strict else 'if documented' if row['option_id'] in doc else ''} |")
     (OUT / "summary.md").write_text("\n".join(md) + "\n")
     return rows
 
