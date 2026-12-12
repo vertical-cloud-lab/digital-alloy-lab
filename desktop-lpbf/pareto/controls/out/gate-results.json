@@ -1647,6 +1647,28 @@
    }
   },
   {
+   "option_id": "EL-TEST-RECORD",
+   "changes": {
+    "electrical": {
+     "acceptance": "custom_test_data"
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
    "option_id": "EL-DISC30",
    "changes": {
     "electrical": {

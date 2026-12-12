@@ -2,10 +2,10 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 89 rows. The 58 that change something the safety run's gate (`gate.py` 1.8) models were checked with it
-(54 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
+There are 90 rows. The 59 that change something the safety run's gate (`gate.py` 1.8) models were checked with it
+(55 calls); the other 31 change nothing it models. Eight fail it: four on purpose, kept so the reason is on record,
 and four as findings. Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 122 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+([`reads.csv`](reads.csv), 124 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -237,6 +237,10 @@ Ask Facilities (one request, by Dec 14):
    run's gate has the field evaluation as a need before powder.
 6. Only if the FT-1V vacuum cube is chosen: may its 7 A pump use the counter circuit 1PA-20, with up to 11.5 A there in
    all?
+7. Can Facilities (or a department) lend a 500 V insulation tester with a 200 mA bond test for the machine's test
+   record? The gate's baseline accepts the assembled machine as custom equipment with test data BYU keeps (OSHA
+   1910.399; its TEST_DATA need), which takes about 3 h (estimate). If no one can lend one, a Fluke 1507 is $809.25
+   at TEquipment, in stock ([`EL-TEST-RECORD`](options.csv)); it isn't in the bundles' totals.
 
 Order from stock on day 0:
 - the cabinet's parts, with the enclosure from AutomationDirect;
@@ -264,7 +268,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | Fastened in place | 210.23(B)(2) | A laser or cabinet bolted in place, on a circuit that also feeds plug-in equipment, may take only 10 A |
 | Receptacle | 210.21(B)(1) | A single receptacle on an individual circuit is rated for the circuit: 5-20R |
 | Cords | 400.5, 400.10, 400.12, 240.5 | 12 AWG; never fixed wiring; no extension cords |
-| Approval | 110.2, 110.3(B) | Nothing assembled is listed. Facilities may ask for UL 508A or a field evaluation |
+| Approval | 110.2, 110.3(B); OSHA 1910.303(a), 1910.399 | Nothing assembled is listed. Facilities may ask for UL 508A or a field evaluation; OSHA also accepts custom equipment with test data BYU keeps (bond continuity, insulation at 500 VDC, functional tests: [`EL-TEST-RECORD`](options.csv)) |
 | Markings | 409.110, 670.3 | Voltage, full-load current, short-circuit rating (10 kA from the FAZ breakers), enclosure type |
 | Disconnect | 110.22; OSHA 1910.147(a)(2)(iii) | The plug, under a plug lockout; the laser's receptacle marked as its disconnect |
 | Working space | 110.26(A) | 3 ft in front of the cabinet if it is serviced live |
@@ -425,7 +429,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 | File | What |
 |---|---|
-| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 89 rows; `out/gate-results.json` has each gate call |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 90 rows; `out/gate-results.json` has each gate call |
 | [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |

@@ -375,9 +375,11 @@ NEC = [
      "breaker, so use 12 AWG (SJOOW 12/3) with the 5-20P, not the 14 AWG drawn (C6). Cords only to connect equipment "
      "that is moved or serviced; never through walls, doors or ceilings, never as fixed wiring; no extension cords; "
      "a relocatable power tap (UL 1363) only as its listing allows, never daisy-chained (OSHA 1910.303(b)(2))."),
-    ("Listing and approval", "NEC 110.2, 110.3(B)", "The laser, PC and supplies carry listings or recognitions; the "
-     "assembled machine and its cabinet don't. Facilities may ask for a field evaluation (NFPA 791) or a panel built "
-     "and labeled to UL 508A. Ask before ordering the cabinet."),
+    ("Listing and approval", "NEC 110.2, 110.3(B); OSHA 1910.303(a), 1910.399", "The laser, PC and supplies carry "
+     "listings or recognitions; the assembled machine and its cabinet don't. Facilities may ask for a field evaluation "
+     "(NFPA 791) or a panel built and labeled to UL 508A. OSHA also accepts custom-made equipment with test data the "
+     "employer keeps: bond continuity, insulation resistance at 500 VDC and functional tests (EL-TEST-RECORD, about "
+     "3 h, estimate). Ask before ordering the cabinet."),
     ("Panel and machine markings", "NEC 409.110, 670.3", "If Facilities treats the cabinet as an industrial control "
      "panel or the machine as industrial machinery: mark supply voltage, phase, full-load current (load-based 14.0 A "
      "peak), short-circuit current rating (the FAZ breakers' 10 kA) and enclosure type on the cabinet."),

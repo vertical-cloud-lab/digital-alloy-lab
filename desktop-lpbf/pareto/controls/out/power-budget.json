@@ -1881,8 +1881,8 @@
   },
   {
    "point": "Listing and approval",
-   "section": "NEC 110.2, 110.3(B)",
-   "what": "The laser, PC and supplies carry listings or recognitions; the assembled machine and its cabinet don't. Facilities may ask for a field evaluation (NFPA 791) or a panel built and labeled to UL 508A. Ask before ordering the cabinet."
+   "section": "NEC 110.2, 110.3(B); OSHA 1910.303(a), 1910.399",
+   "what": "The laser, PC and supplies carry listings or recognitions; the assembled machine and its cabinet don't. Facilities may ask for a field evaluation (NFPA 791) or a panel built and labeled to UL 508A. OSHA also accepts custom-made equipment with test data the employer keeps: bond continuity, insulation resistance at 500 VDC and functional tests (EL-TEST-RECORD, about 3 h, estimate). Ask before ordering the cabinet."
   },
   {
    "point": "Panel and machine markings",

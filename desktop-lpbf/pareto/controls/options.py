@@ -521,6 +521,32 @@ def build(G, gate_src, pb, reads):
         status="estimate", source_url=PB_URL, read_utc="2026-12-12T07:00Z",
         notes="Price not read (estimate). The laser's own cord: an IEC C19 to 5-20P 12 AWG cord, $35.59 (Tripp "
               "Lite P049-010, search result) if the YLR-300-AC has a C20 inlet (not confirmed).")
+    # The gate's ELE-08 route for an assembled machine (baseline: custom_test_data -> the TEST_DATA need): the
+    # test record itself, and a tester if BYU has none.
+    rt, rf = reads["fluke1507_teq"], reads["fluke1507_fluke"]
+    ok, note = gate_eval(G, "EL-TEST-RECORD", {"electrical": {"acceptance": "custom_test_data"}}, areas=("electrical",))
+    add(option_id="EL-TEST-RECORD", area="electrical",
+        description="OSHA 1910.399 custom-equipment test record for the assembled machine (the gate's ELE-08 "
+                    "TEST_DATA route): protective-bond continuity from each exposed metal part to the cord's ground "
+                    "pin, insulation resistance of the 120 V wiring at 500 VDC, and functional tests including the "
+                    "interlock chain's proof test; with a Fluke 1507 tester if BYU has none to lend",
+        vendor="TEquipment (Fluke 1507), or a tester BYU already has", part_numbers="Fluke 1507", qty=1,
+        cost_low_usd=0, cost_exp_usd=float(rt["price_usd"]), cost_high_usd=float(rf["price_usd"]),
+        lead_days_low=0, lead_days_exp=7, lead_days_high=10, byu_hours=3, safety_pass=ok,
+        safety_notes=note + " (the baseline's acceptance route; this row is the record and the means to make it)",
+        function_metrics=metrics(circuits_needed=0, peak_current="0 A (a test, no load)",
+                                 integration_hours="3 h (estimate: about 15 bond points, insulation of the mains "
+                                                   "wiring, the functional and proof tests, and writing the record)",
+                                 tester="Fluke 1507: insulation at 50-1000 V, 0.01 MOhm-10 GOhm; earth-bond "
+                                        "continuity at > 200 mA, 0.01 Ohm resolution (Fluke's page)",
+                                 gate_need="TEST_DATA, 0.2-1 week after assembly (gate.py NEEDS)"),
+        status="quote", source_url=rt["url"], read_utc=rt["read_utc"],
+        notes=f"TEquipment ${float(rt['price_usd']):.2f}, '{rt['stock_or_lead']}', free shipping (opened); Fluke "
+              f"direct ${float(rf['price_usd']):.2f}, in stock (opened). Lead: ships Dec 14, ground to Utah (estimate); "
+              "0 days and $0 if Facilities or a department lends one. NFPA 79 and IEC 60204-1 Clause 18 list these "
+              "tests for machine wiring: protective bonding continuity, insulation resistance at 500 VDC of at least "
+              "1 MOhm, and functional tests (both standards paywalled; as usually quoted). The safety run's SAF-BOND "
+              "is the powder-handling bonding kit, not this test. Not in the bundles' totals: ask BYU first (Day 0).")
     r1, r2 = reads["disc30"], reads["rec_530r"]
     ok, note = gate_eval(G, "EL-DISC30", {"electrical": {"isolation": "lockable_disconnect"}}, areas=("electrical",))
     add(option_id="EL-DISC30", area="electrical",
