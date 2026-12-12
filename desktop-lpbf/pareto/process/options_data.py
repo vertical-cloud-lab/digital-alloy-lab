@@ -431,7 +431,10 @@ HEADS = [
          qty=1, cost=listing(1286.29, 53.73, 300.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
          byu_hours=6.0, safety_pass="yes",
          safety_notes="Rated 1,500 W at 25 mm aperture; water-cooled aperture rated for the laser's stray light. Not "
-                      "tested alone by the seller: check both axes with the guide laser before full power.",
+                      "tested alone by the seller: check both axes with the guide laser before full power. The spots, "
+                     "focus and back-reflection margins assume IPG's collimated 5 mm beam into the head; its input "
+                     "turret holds an adjustable focusing lens of unknown power (parts.csv L3), so measure the beam "
+                     "after it, or take the lens out, and check the focus and spot with the guide laser.",
          metrics=dict(aperture_mm=25, protocol="XY2-100 (2003 build)", supply="+-15 V (parts.csv L6)",
                       mark_speed_m_s_f160=0.8, mark_speed_m_s_f254=1.27, position_speed_m_s_f254=7.95,
                       field_mm_f254="about 132 x 157 (galvo 1 +-0.26 rad = +-66 mm; the LINOS limits galvo 2 to "

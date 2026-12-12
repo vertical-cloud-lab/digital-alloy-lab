@@ -639,7 +639,10 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
 - **Back reflection:** `process/optics.py`'s cat's-eye model for a specular plate, with η = exp(−(2kr/(D/2))²),
   R = 0.90 and T = 0.95 for the round trip. The 1 µW limit is the repo's line. k for lenses other than the LINOS is
   scaled with the same mirror-to-lens distance, an estimate until their pupil data is read. Diffuse powder returns
-  and the melt pool's curvature are not in the number.
+  and the melt pool's curvature are not in the number. Like the spots and focus, it assumes IPG's collimated 5 mm
+  beam reaches the head unchanged (as `ft1t3-optics.md` does). The fast track keeps the hurrySCAN's input stack,
+  whose turret holds an adjustable focusing lens of unknown power (parts.csv L3), so measure the beam after it, or
+  take the lens out, and check the focus and spot with the guide laser before the first build.
 - **Listings:** eBay refuses this runner and the lab Pi's exit (one screenshot kept, no retry), so eBay prices are
   as read on 2026-12-11 (parts.csv), as Google showed them today, or as PicClick's mirror of the listing showed
   them through the rig (08:39–08:55Z; the Seoul laser and the head, lens, card and intelliSCAN listings again
@@ -701,11 +704,11 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 4. What the 30-day guarantee covers if a unit doesn't lase on arrival.
 
 **Head, lens and card sellers:** the head's build (XY2-100 or SL2-100) and supply voltage; whether both axes were
-seen moving; for the intelliSCAN III 20, whether it was ever installed and for how long (its photos show an EOS
-beam expander on its input and a 2016 test sticker), and whether the expander comes off to leave SCANLAB's input
-flange; the lens's part number and coating (1064 nm; ask for its reflectance at 1070–1080 nm); scratches or burn
-marks on the lens and mirrors, with photos. For the RTC5 PCI from Singapore: whether it ships to the US, and which
-RTC5 options it carries.
+seen moving; for the hurrySCAN 25, the focal length of the lens in its input turret; for the intelliSCAN III 20,
+whether it was ever installed and for how long (its photos show an EOS beam expander on its input and a 2016 test
+sticker), and whether the expander comes off to leave SCANLAB's input flange; the lens's part number and coating
+(1064 nm; ask for its reflectance at 1070–1080 nm); scratches or burn marks on the lens and mirrors, with photos.
+For the RTC5 PCI from Singapore: whether it ships to the US, and which RTC5 options it carries.
 
 **LINOS (Excelitas):** where in the scan field the data sheets' "telecentric error (maximum deviation)" is taken (the
 corner or the edge of the square field), and the 4401-288's own value with the hurrySCAN 25's mirror distances.
