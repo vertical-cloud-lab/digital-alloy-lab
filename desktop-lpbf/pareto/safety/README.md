@@ -823,7 +823,8 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
   - the powder screens read the name, not a materials database. Since 1.9 a non-reactive flag counts only on a name
     from a short list of steel, nickel, cobalt, copper, tungsten and molybdenum families (`known_non_reactive()`), so
     an unusual name is taken as reactive. A name that is simply false ("316L" for an aluminum powder) is still
-    believed;
+    believed. A non-reactive powder still gets every powder rule (POW-01 to POW-12 apply to any metal powder);
+    the flag only lifts GAS-06's inert chamber and its O₂ interlock;
   - the gate takes `tool_free` and the panel names as given, and can't tell which panel is opened every build. A
     design that marks the lid as needing tools, leaves it without an interlock and interlocks only the beam tube
     passes LAS-05. The LSO's review of the drawings has to catch that;

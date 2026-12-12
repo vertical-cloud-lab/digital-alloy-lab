@@ -24,7 +24,7 @@ At 2026-12-12T07:39Z, three rows from `reads/` were re-read directly from the ru
 | [FDA, notices to the laser industry](https://www.fda.gov/radiation-emitting-products/laser-products-and-instruments/notices-laser-industry) | Laser Notice 50 (IEC conformance) withdrawn 2024-12-31 and replaced by Laser Notice 56 | search result summary of FDA's pages |
 | [OSHA 1910.399](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.399) | "Acceptable": listed, or custom-made equipment shown safe by its maker's test data, which the employer keeps | read |
 | [OSHA 1910.134](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.134) | oxygen-deficient atmosphere: below 19.5 % O₂; respirator program | read |
-| [OSHA 1910.147](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147) | lockout for service on the machine | read |
+| [OSHA 1910.147](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147) | lockout for service on the machine. (a)(2)(iii)(A): cord-and-plug equipment is excluded when it is unplugged and the plug stays under the servicer's exclusive control. (c)(2)(iii): new machines' energy isolating devices "shall be designed to accept a lockout device". (b): a manually operated circuit breaker and a disconnect switch are energy isolating devices; push buttons and selector switches are not. Gate 1.9's ELE-05 rests on these: a hardwired circuit has no plug, so it needs a lockable disconnect or breaker | read (re-read 2026-12-12 for 1.9, through an AI page summary that quoted (c)(2)(iii) in full) |
 
 ## Not read (paywalled, behind a login, or blocked)
 
