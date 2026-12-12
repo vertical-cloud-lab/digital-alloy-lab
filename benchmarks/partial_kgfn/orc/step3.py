@@ -19,7 +19,9 @@ What it adds to ``mcmc_batch.py``:
   node), ``map`` (no NUTS: a MAP fit of the same Matern-5/2 ARD kernel, packed as a
   one-draw SAAS model so the rest of the code is unchanged), and, for EIFN only,
   ``per_sample`` and ``moment`` (options (b) and (c) in the acquisition, on the same
-  NUTS fits as ``saas``).
+  NUTS fits as ``saas``);
+- controls for EIFN MC pending points: ``--tau-max`` (the qLogEI temperature) and
+  ``--local-starts`` (starting points near the best observed and pending points).
 
 Run from the repo root::
 
@@ -179,6 +181,33 @@ def install_tau_max(tau_max: float) -> None:
     mb.NetworkQLogEI = functools.partial(mb.NetworkQLogEI, tau_max=tau_max)
 
 
+def install_local_starts() -> None:
+    """EIFN MC pending points with local starts, ``grad_check.py``'s ``pending_local`` in the
+    BO loop. The first point of each batch is found as before. Each later greedy step adds to
+    its 128 Sobol raw samples 16 Gaussian perturbations (sd 0.05) of each of the 4 best
+    observed points and of each point picked so far, and starts L-BFGS-B from the best
+    ``--restarts`` raw samples. The acquisition, its MC samples and the restarts are unchanged.
+    """
+    from benchmarks.partial_kgfn.orc.grad_check import pending_local
+
+    seen: dict = {}
+    orig_data, orig_batch = mb.NodeData, mb.eifn_batch
+
+    def node_data(prob, X, Y):  # run_eifn rebuilds NodeData from the current X, Y before each batch
+        seen["X"], seen["Y"] = X, Y
+        return orig_data(prob, X, Y)
+
+    def eifn_batch(models, prob, best_f, method, args, seed, diag):
+        if method != "pending" or args.q == 1:
+            return orig_batch(models, prob, best_f, method, args, seed, diag)
+        net = mb.FullyBayesianNetwork(models, prob.dag, prob.active_input_indices, mode="aligned")
+        x1 = mb._opt(mb.NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=seed), prob, 1, args, seed)
+        X, Y = seen["X"], seen["Y"]
+        return pending_local(net, prob, best_f, x1, X[Y[:, -1].topk(4).indices], args.q, args, seed)
+
+    mb.NodeData, mb.eifn_batch = node_data, eifn_batch
+
+
 def install_problem(args: argparse.Namespace) -> None:
     if args.dummies:
         from benchmarks.partial_kgfn.orc.highdim import install_highdim
@@ -199,6 +228,10 @@ def stage_run(args: argparse.Namespace) -> None:
     install_node_variant(args.nodes, args.n_mc)
     if args.tau_max is not None:
         install_tau_max(args.tau_max)
+    if args.local_starts:
+        if args.family != "eifn":
+            raise SystemExit("--local-starts is for EIFN MC pending points")
+        install_local_starts()
     cap = install_time_cap(args.max_seconds)
     prob = mb.problem()
     opt = mb.optimum(prob)
@@ -273,6 +306,8 @@ def main() -> None:
     r.add_argument("--wilson", action=argparse.BooleanOptionalAction, default=True)
     r.add_argument("--tau-max", type=float, default=None,
                    help="temperature of the smoothed max over q in NetworkQLogEI (default: its 1e-2)")
+    r.add_argument("--local-starts", action="store_true",
+                   help="EIFN MC pending points: raw samples near the best observed and pending points")
     r.add_argument("--tag", default="", help="suffix for the result file name, for control runs")
     r.add_argument("--force", action="store_true")
     i = sub.add_parser("init", parents=[common])
