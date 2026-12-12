@@ -1,7 +1,7 @@
 {
- "gate_version": "1.7",
+ "gate_version": "1.14",
  "gate_branch": "claude/pareto-safety-20261212",
- "gate_commit": "bd385b1570ff3b9f29d89b92b0a5147204c667ee",
+ "gate_commit": "646344bde3082ec70240a737c6c27e1404fffd4a",
  "baseline_pass": true,
  "options": {
   "CH-01": {
@@ -27,7 +27,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (FT-1 as drawn: Saginaw 16x12x8, lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (FT-1 as drawn: Saginaw 16x12x8, lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-02": {
    "label": "as CH-01, braced gantry",
@@ -52,7 +52,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (as CH-01, braced gantry), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (as CH-01, braced gantry), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-03": {
    "label": "as CH-01, welded gantry",
@@ -77,7 +77,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (as CH-01, welded gantry), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (as CH-01, welded gantry), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-04": {
    "label": "Wiegmann 16x12x8, lid + split tube switched",
@@ -102,7 +102,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (Wiegmann 16x12x8, lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (Wiegmann 16x12x8, lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-05": {
    "label": "Wiegmann 20x16x8, lid + split tube switched",
@@ -127,7 +127,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (Wiegmann 20x16x8, lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (Wiegmann 20x16x8, lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-06": {
    "label": "Saginaw 16x14x8 (16 ga), lid + split tube switched",
@@ -152,7 +152,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (Saginaw 16x14x8 (16 ga), lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.5 mm stainless under a stalled 300 W beam: the plate would reach 6724 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.5 mm plate (PR 266 steady-state screening; this plate holds to 62 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (Saginaw 16x14x8 (16 ga), lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.5 mm stainless under a stalled 300 W beam: the plate would reach 6724 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.5 mm plate (PR 266 steady-state screening; this plate holds to 62 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-07": {
    "label": "12 in. aluminum cube, front door switched, riser bolted",
@@ -177,7 +177,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (12 in. aluminum cube, front door switched, riser bolted), on the gate's baseline otherwise."
+   "notes": "gate 1.14 (646344bd): passes as described (12 in. aluminum cube, front door switched, riser bolted), on the gate's baseline otherwise."
   },
   "CH-08": {
    "label": "Ideal welded 304 chamber, front door switched, riser bolted",
@@ -202,7 +202,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (Ideal welded 304 chamber, front door switched, riser bolted), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (4.8 mm stainless under a stalled 300 W beam: the plate would reach 1681 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 249 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (Ideal welded 304 chamber, front door switched, riser bolted), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (4.8 mm stainless under a stalled 300 W beam: the plate would reach 1681 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 249 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-09": {
    "label": "Lesker BX1616S, front door switched, riser bolted",
@@ -227,7 +227,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (Lesker BX1616S, front door switched, riser bolted), on the gate's baseline otherwise."
+   "notes": "gate 1.14 (646344bd): passes as described (Lesker BX1616S, front door switched, riser bolted), on the gate's baseline otherwise."
   },
   "CH-10": {
    "label": "LACO pot, clamped lid + split tube switched",
@@ -252,7 +252,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (LACO pot, clamped lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (4.8 mm stainless under a stalled 300 W beam: the plate would reach 1681 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 249 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (LACO pot, clamped lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (4.8 mm stainless under a stalled 300 W beam: the plate would reach 1681 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 249 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-11": {
    "label": "acrylic glovebox",
@@ -281,7 +281,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): fails as described (acrylic glovebox): LAS-01: enclosure type 'polymer_glovebox' is not an opaque laser enclosure Its own walls fail LAS-13 or can't be screened (enclosure.scan_cone_material: 'acrylic' is not one of 'aluminum', 'steel', 'stainless', 'copper'; could not check this area: KeyError: 'acrylic'), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): fails as described (acrylic glovebox): LAS-01: enclosure type 'polymer_glovebox' is not an opaque laser enclosure Its own walls fail LAS-13 or can't be screened (enclosure.scan_cone_material: 'acrylic' is not one of 'aluminum', 'steel', 'stainless', 'copper'; 6.35 mm acrylic under a stalled 300 W beam: material must be one of aluminum, steel, stainless, copper, got 'acrylic' (PR 266 steady-state screening; this plate holds to 0 W): add a thicker aluminum bea), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-12": {
    "label": "MTI VGB-1 stainless glovebox: viewing window under a switched steel cover, glove ports capped and switched, antechamber door switched, fixed beam tube",
@@ -306,7 +306,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (MTI VGB-1 stainless glovebox: viewing window under a switched steel cover, glove ports capped and switched, antechamber door switched, fixed beam tube), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (3 mm stainless under a stalled 300 W beam: the plate would reach 2958 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 141 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (MTI VGB-1 stainless glovebox: viewing window under a switched steel cover, glove ports capped and switched, antechamber door switched, fixed beam tube), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (3 mm stainless under a stalled 300 W beam: the plate would reach 2958 \u00b0C at hot absorptance (melts at 1400 \u00b0C) (PR 266 steady-state screening; this plate holds to 141 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam sensor (watched)), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-13": {
    "label": "80/20 panel box: front door switched, panels and fixed tube bolted",
@@ -331,7 +331,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (80/20 panel box: front door switched, panels and fixed tube bolted), on the gate's baseline otherwise."
+   "notes": "gate 1.14 (646344bd): passes as described (80/20 panel box: front door switched, panels and fixed tube bolted), on the gate's baseline otherwise."
   },
   "CH-14": {
    "label": "bent 304 tub, flat 6061 lid on clamps + split tube switched",
@@ -356,7 +356,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (bent 304 tub, flat 6061 lid on clamps + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (bent 304 tub, flat 6061 lid on clamps + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-15": {
    "label": "welded 304 box, front door switched, riser bolted",
@@ -381,7 +381,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (welded 304 box, front door switched, riser bolted), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (welded 304 box, front door switched, riser bolted), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-16": {
    "label": "Wiegmann 16x12x8 under a bolted portal with 3/8 in. aluminum walls: lid + split tube switched",
@@ -406,7 +406,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (Wiegmann 16x12x8 under a bolted portal with 3/8 in. aluminum walls: lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (Wiegmann 16x12x8 under a bolted portal with 3/8 in. aluminum walls: lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-17": {
    "label": "stock 20x16x10 box standing upright: front door switched, riser bolted",
@@ -431,7 +431,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (stock 20x16x10 box standing upright: front door switched, riser bolted), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (stock 20x16x10 box standing upright: front door switched, riser bolted), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   },
   "CH-18": {
    "label": "Wiegmann 16x12x8 under a bolted portal with steel walls: lid + split tube switched",
@@ -456,7 +456,7 @@
      8
     ]
    },
-   "notes": "gate 1.7 (bd385b15): passes as described (Wiegmann 16x12x8 under a bolted portal with steel walls: lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
+   "notes": "gate 1.14 (646344bd): passes as described (Wiegmann 16x12x8 under a bolted portal with steel walls: lid + split tube switched), on the gate's baseline otherwise. Its own walls fail LAS-13 or can't be screened (1.9 mm stainless under a stalled 300 W beam: the plate would reach 5090 \u00b0C at hot absorptance (melts at 1400 \u00b0C); the melt pool reaches 1.3 mm, over half the 1.9 mm plate (PR 266 steady-state screening; this plate holds to 82 W): add a thicker aluminum beam-catch plate, rated panels or a stray-beam ), so the pass is with SAF-BEAMCATCH (1/4 in. 6061 in the stalled beam's reach, re-sized for this box)."
   }
  }
 }
