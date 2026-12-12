@@ -2264,9 +2264,11 @@ def md_table_joints(fea):
              f"{mid6['freqs'][0]:.2f} Hz, and {mid['max_disp_1g_mm']:.2f} mm of sag against "
              f"{mid6['max_disp_1g_mm']:.2f}. " if mid and mid6 else "")
           + (f"A strut in each front leg's plane, from the bench to the leg at the side rails' height, gives "
-             f"{s_rig['freqs'][0]:.2f} Hz with rigid joints and {s_mid['freqs'][0]:.2f} Hz in the middle class: the "
-             "uprights and their joints still sway, and drawn in the CAD the right strut crossed the right rail, the "
-             "XY2-100 cable and the mains cord into the cabinet. It is not drawn. " if s_mid and s_rig else "")
+             f"{s_rig['freqs'][0]:.2f} Hz with rigid joints and {s_mid['freqs'][0]:.2f} Hz in the middle class"
+             + (f", just past {F_STAND_MIN:g} Hz" if s_mid['freqs'][0] >= F_STAND_MIN else
+                ": the uprights and their joints still sway")
+             + ". Drawn in the CAD, the right strut crossed the right rail, the XY2-100 cable and the mains cord into "
+             "the cabinet, so it is not drawn. " if s_mid and s_rig else "")
           + (("What is left is a near-miss on a comfort criterion, not a strength or tipping one: the table holds the "
               "cabinet's center of mass between its legs, sags well under 1 mm, and nothing on the cabinet is "
               f"sensitive to a sway at {_joints_f1(fea)[0]:.1f}-{_joints_f1(fea)[-1]:.1f} Hz (the fan and the pump "
@@ -2457,7 +2459,10 @@ def build_verdict():
         "**The table's first mode depends on its joints (4.1b).** With 80/20's bolted brackets and B9's base plates "
         "as springs of the repo's joint classes it sways fore and aft at "
         + _joints_range(fea) + f": the sag passes, {_joints_f1_text(fea)}. A strut in each front "
-        "leg's plane was checked and not drawn: it gains little and crosses the right rail and two cables. A tap test "
+        "leg's plane was checked and not drawn"
+        + (f" (it would bring the middle class to {_joint_rows(fea)['table3_jk3_jf100']['freqs'][0]:.1f} Hz)"
+           if "table3_jk3_jf100" in _joint_rows(fea) else "")
+        + ": it crosses the right rail and two cables. A tap test "
         "on the built table (a phone accelerometer app on the cabinet's top) gives the real figure.",
         "**The cabinet bolts into the cross-bar should have 30 mm fender washers inside the cabinet.** The model "
         "joins each bolt to the cabinet's 1.9 mm bottom over a 12 mm radius on a 20 mm mesh, so its peak there "

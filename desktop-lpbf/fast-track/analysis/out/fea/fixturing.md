@@ -169,7 +169,26 @@ The left leg's joint, with one side bracket, sets the merged stand's joint capac
 share is the overturning moment over four cantilevers. That is an upper bound, because the table's frame carries
 most of the moment as axial load.
 
-<!-- stand-fe -->
+**The cabinet's FE** ([`cabinet.md`](cabinet.md) 4.1 and 4.1b; FT-1 in CalculiX), re-run on the merged stand. The
+joint classes are the repo's: 80/20's brackets at 1, 3 or 10 kN·m/rad; a foot on a thick plate (B9) at 100, on a
+bolted thin plate (#408's 6 mm) at 30.
+
+| Stand | First mode, rigid joints | With 80/20's joints (the middle class) | Sag at 1 g |
+|---|---|---|---|
+| the uprights alone, on B9's plates (this PR before the merge) | 3.6 Hz | | 4.8 mm |
+| #408's table on its 6 mm plates, on the old bench (#408's run) | 10.6 Hz | 7.9–9.4 Hz (8.4) | 0.45 mm rigid, 0.57–0.80 mm |
+| merged: #408's table on B9's plates | **10.9 Hz** | **8.3–9.7 Hz (8.9)** | **0.48 mm** rigid, **0.59–0.81 mm** |
+| the merged table with #408's 6 mm plate class | | 8.1–9.4 Hz (8.6) | 0.60–0.82 mm |
+| the merged table with a strut in each leg's plane (not drawn) | 12.6 Hz | 9.5–11.4 Hz (10.4) | 0.42 mm rigid, 0.52–0.72 mm |
+
+B9's plates give the table about 0.3 Hz over 6 mm plates. The merged geometry gives about 0.2 Hz more: its posts
+are 6.7 mm shorter on the thicker plates, and the uprights stand 5.46 mm further back. The sag passes (1 mm), but
+the first mode is still under the stand's 10 Hz criterion in every joint class. That is a near-miss on a comfort
+criterion, not on strength or tipping. A strut in each leg's plane would bring the middle class to 10.4 Hz, but it
+crosses the right rail and two cables, so it is not drawn. A tap test on the built table decides. One model figure
+moved for another reason: since #407 the uprights stand 5.46 mm behind the cabinet's back, and the model's 2.7 mm
+foot tabs (#408's) take that offset as bending. Their peak at 1 g on the table rose from 15 to 29 MPa (SF 6.1).
+Saginaw's real feet are 5.08 mm plates, so this is conservative (`cabinet.md`'s notes).
 
 ## 3. Stiffness: the gantry on its bench (CalculiX)
 
