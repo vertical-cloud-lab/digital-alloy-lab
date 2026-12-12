@@ -130,6 +130,46 @@ def _atomic(path, data):
     os.replace(tmp, path)
 
 
+TRI_CAP = int(os.environ.get("FT_V3_TRI_CAP", "120000") or 0)   # #364: a part's mesh over this many triangles, decimated
+# to about this many before the planner, the director or the renderer sees it. FT-1V's argon supply hose alone was 4.9 M of
+# chapter 7's 14.7 M triangles, and drawing took 97 % of each frame. Seams merged first; 0.001 mm from the original. 0: off
+
+
+def _cap(key, out):
+    """#364: meshes over TRI_CAP triangles, decimated (quadric) to about TRI_CAP, cached per variant. The vibration
+    motor's cable keeps its own mesh: motor_cable.py's frames must have its vertices."""
+    big = [k for k, d in out.items() if TRI_CAP and len(d["F"]) > TRI_CAP and not k.startswith("Vibration motor cable")]
+    if not big:
+        return out
+    path = S.CACHE / f"v3-cap{TRI_CAP}-{key}-{model_sig()}{'-seq' if SEQ else ''}.pkl"
+    dec = pickle.loads(path.read_bytes()) if path.exists() else {}
+    if not all(k in dec for k in big):
+        import pyvista as pv
+        for k in big:
+            if k in dec:
+                continue
+            V, F = out[k]["V"], out[k]["F"]
+            try:
+                pd = pv.PolyData(np.asarray(V, float), np.c_[np.full(len(F), 3), F].ravel().astype(np.int64)).clean()
+                pd = pv.PolyData(pd.points, pd.faces)        # degenerate triangles come out of clean() as lines: drop them
+                m = pd.decimate(1.0 - TRI_CAP / pd.n_cells, volume_preservation=True) if pd.n_cells > TRI_CAP else pd
+                f4 = np.asarray(m.faces).reshape(-1, 4)
+            except Exception as e:                          # keep the tessellation as it is
+                print(f"  {key}: {k[:70]}: not decimated ({type(e).__name__})", flush=True)
+                dec[k] = None
+                continue
+            if m.n_cells < 4 or not (f4[:, 0] == 3).all():
+                dec[k] = None
+                continue
+            dec[k] = (np.asarray(m.points, np.float32), f4[:, 1:].astype(np.int32))
+            print(f"  {key}: {k[:70]}: {len(F)} -> {len(dec[k][1])} triangles", flush=True)
+        _atomic(path, pickle.dumps(dec, protocol=4))
+    for k in big:
+        if dec.get(k) is not None:
+            out[k] = dict(out[k], V=dec[k][0], F=dec[k][1])
+    return out
+
+
 def meshes(key):
     """{name: dict(V, F, color, opacity, pid, sub, group)} of ft_model.build for a variant (cached)."""
     if key in _MS:
@@ -162,6 +202,7 @@ def meshes(key):
     out = _split_doors(out)
     if SEQ:
         out = _split_halves(out)
+    out = _cap(key, out)
     _MS[key] = out
     return out
 

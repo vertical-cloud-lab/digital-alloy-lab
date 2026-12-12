@@ -1,0 +1,17 @@
+{
+ "chapter": 9,
+ "title": "Milestones and spend",
+ "seconds": 24.4,
+ "frames": 732,
+ "plan": [],
+ "end_state_problems": [],
+ "never_placed": [],
+ "shots": [
+  [
+   0.0,
+   24.4,
+   "room"
+  ]
+ ],
+ "planning_s": 3.9
+}
