@@ -87,7 +87,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 
    | Row | Laser | Power, beam | 120 V draw | Cost, expected | Lead days | Read |
    |---|---|---|---:|---:|---|---|
-   | [LO-LAS-02](options.csv) | IPG YLR-300-AC, used, from Seoul (eBay listing seen in Google results) | 300 W, M² < 1.1, 5 mm | 8.8 A (label: 10.4 A) | ≈ $4,500 | 7–28 | 06:54Z, Google result; eBay blocks reads. [PicClick's eBay mirror](https://picclick.com/IPG-used-YLR-300-AC-Ytterbium-Single-mode-CW-Lasers-300W-205227463478.html) at 08:40Z (rig), again at 09:44 and 10:34Z: still up, 1 left, 0 sold, listed 695 days, as-is |
+   | [LO-LAS-02](options.csv) | IPG YLR-300-AC, used, from Seoul (eBay listing seen in Google results) | 300 W, M² < 1.1, 5 mm | 8.8 A (label: 10.4 A) | ≈ $4,500 | 7–28 | 06:54Z, Google result; eBay blocks reads. [PicClick's eBay mirror](https://picclick.com/IPG-used-YLR-300-AC-Ytterbium-Single-mode-CW-Lasers-300W-205227463478.html) at 08:40Z (rig), again at 09:44, 10:34 and 11:55Z: still up, 1 left, 0 sold, listed 696 days, as-is |
    | [LO-LAS-03](options.csv) | IPG YLR-200-AC-Y11, used, US seller (Google results) | 200 W, M² < 1.1, 5 mm | 6.1 A | ≈ $3,000 | 5–14 | 06:56Z, Google result. **Not on PicClick's eBay mirror at 08:40Z: may have ended.** The next complete YLR-200-AC seen is $5,999, "new – open box" (PA); a Rofin-branded one without its head is $4,960, and a "YLR-200 Laser System" of unstated variant $3,200 |
    | [LO-LAS-09](options.csv) | Raycus RFL-C330-LM, new old stock (Laser Resale 7955) | 350 W, 1080 nm, water-cooled, 48 V DC; mode not stated | 13.7 A | ≈ $4,000 with freight and a supply | 7–21 | [06:55Z, live](https://www.laserresale.com/?fa=app.view&it=7955) |
    | [LO-LAS-01](options.csv) | IPG YLR-300-AC, new | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $16,000 (estimate) | 77–105 | [data sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf) |
@@ -96,11 +96,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    | [LO-LAS-08](options.csv) | JPT CW-300 single-mode + 48 V supply | 300 W, 1080 nm | 11.4 A | ≈ $8,000 (estimate) | 21–70 | [distributor's page](https://jpt.astron-japan.co.jp/products/cw/2410-CW05_CW-200W_300W_500W.html), re-read through the rig 08:59Z; no price |
 
    The used Seoul unit is the only 300 W single-mode option seen today that meets the 6-week threshold. eBay refuses
-   this runner, but PicClick's mirror of the listing (read through the lab rig at 08:40Z, and unchanged at 09:44 and
-   10:34Z) shows it still up: 1 left, 0 sold, 7 watchers, listed for 695 days, sold as is ("power-on tested but not
-   functionally tested" in an ebay.de snippet). Ask the seller about hours, the collimator and the interlock before
-   buying: the first photo shows the delivery fiber (a yellow armored cable from OPTICAL OUTPUT) coiled at the rear,
-   but not its end, where the collimator is. **It has no plug:** the listing's first photo (PicClick's copy,
+   this runner, but PicClick's mirror of the listing (read through the lab rig at 08:40Z, and unchanged at 09:44,
+   10:34 and 11:55Z) shows it still up: 1 left, 0 sold, 7 watchers, listed for 696 days, sold as is ("power-on tested
+   but not functionally tested" in an ebay.de snippet). Ask the seller about hours, the collimator and the interlock
+   before buying: the first photo shows the delivery fiber (a yellow armored cable from OPTICAL OUTPUT) coiled at the
+   rear, but not its end, where the collimator is. **It has no plug:** the listing's first photo (PicClick's copy,
    downloaded 10:41Z) shows the mains coming in through a terminal cover marked L1, ⏚, L2 on a cord whose end is bare
    (brown, blue, green-yellow), as if it was wired into the machine it came from, and no IEC inlet. So an electrician
    fits a plug (a NEMA 5-20P for a 120 V 20 A receptacle, or a 6-20P for plan C's 208 V); a bought 5-20P to C19 cord,
@@ -305,11 +305,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    one head as good: the air-cooled intelliSCAN III 20 (LO-HEAD-08, below).
    - **The head, lens and card are still listed.** eBay refuses this runner, and a Google search for the head's and
      card's item numbers found no match at 07:32Z, but PicClick's mirror of the three listings, read through the rig
-     at 08:43Z and again at 10:34Z, shows each still up with 1 left: the head at $1,286.29 (0 sold, 30-day returns),
-     the lens at $539.99, and the card now at **$340** (was $400). Check each on eBay when ordering. The backup head
-     is solid too: a second used hurrySCAN 25 in the US (LO-HEAD-02, $1,200, 1 in stock, free shipping and 30-day
-     returns, read live at 08:23Z), and PicClick shows 15 hurrySCAN 25 listings at $1,075–1,910 and RTC4 PCIe cards
-     from $340, so neither part is scarce. The backup cards are the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02,
+     at 08:43Z and again at 10:34 and 11:55Z, shows each still up with 1 left: the head at $1,286.29 (0 sold, 30-day
+     returns), the lens at $539.99, and the card now at **$340** (was $400). Check each on eBay when ordering. The
+     backup head is solid too: a second used hurrySCAN 25 in the US (LO-HEAD-02, $1,200, 1 in stock, free shipping and
+     30-day returns, read live at 08:23Z), and PicClick shows 15 hurrySCAN 25 listings at $1,075–1,910 and RTC4 PCIe
+     cards from $340, so neither part is scarce. The backup cards are the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02,
      -04); the controls run also lists a used RTC4 on eBay.de (its `CTL-SCAN-RTC4-DE`, ≈ $500).
    - **Install the RTC4 driver on the PC before the card arrives.** The controls run read SCANLAB's current RTC4
      package (2023-11-02): drivers for Windows 10, 8 and 7, not 11, which every new PC runs. Its README has the
@@ -346,8 +346,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
    - **An air-cooled head is listed for about the same money: the intelliSCAN III 20** ([LO-HEAD-08](options.csv),
      ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US seller, 1080 nm coating;
-     PicClick's eBay mirror at 08:48 and 10:34Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100 %
-     duty, water optional ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:21Z), so with an
+     PicClick's eBay mirror at 08:48, 10:34 and 11:55Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100
+     % duty, water optional ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:21Z), so with an
      air-cooled laser only the beam dump needs water, and only during power checks. Its 1.0 m/s marking speed at f =
      160 (0.8 for the hurrySCAN 25) raises the model's AlSi10Mg rate about 10 %, to 15.4 cm³/h at 110 µm (11 % in
      focus, to 15.2), and cuts the three bars from 5.5 to 5.0 h (30 % absorbed), because each layer then puts less
@@ -382,7 +382,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      Time Buy. The fused-silica LINOS f = 255 is current but costs ≈ $5,000.
 
 **For the optimizer:** the cheapest route that meets the time goal is a used laser on the used head, lens and card
-(≈ $2,500): the 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks; still listed at 10:34Z by PicClick's eBay mirror) or the
+(≈ $2,500): the 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks; still listed at 11:55Z by PicClick's eBay mirror) or the
 200 W (LO-LAS-03, ≈ $3,000, 1–2 weeks, but its listing wasn't on PicClick at 08:40Z, so it may have ended). Add a
 coated slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 4 mm above the powder for a 110 µm spot. The facility
 condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA-3,5, no new circuit).
@@ -512,7 +512,7 @@ Raytools store refused the runner too, but opened through the lab rig (`CLAUDE.m
 LO-KIT-03's price, a snippet (the rig showed only that Edmund no longer sells it). AliExpress puts a sign-in dialog
 over its item pages even through the rig (08:58Z), so its three rows stay snippets. Reads are from 2026-12-11
 (LO-*-01) and 2026-12-12, 06:52–08:59 UTC (through the lab rig from 07:32), with LO-HEAD-01 and -08, LO-LENS-01
-and LO-CARD-01 re-checked on PicClick at 10:34Z.
+and LO-CARD-01 re-checked on PicClick at 10:34 and 11:55Z.
 
 **Heads.** The hurrySCAN 25 stays first: it is the only 25 mm head seen near $1,500, and its rating, XY2-100 and
 ±15 V supply match the fast track. The intelliSCAN III 20 is the one to buy if the head's water has to go: rated 1 kW
@@ -521,7 +521,7 @@ and the right interface build.
 
 | Row | Head | Rating at 1064 nm | Interface, supply | Cost | Lead days | Safety | Source |
 |---|---|---|---|---:|---|---|---|
-| [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 1,500 W; water and air standard | XY2-100; ±15 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:43 and 10:34Z (PicClick) |
+| [LO-HEAD-01](options.csv) | SCANLAB hurrySCAN 25, used (Leander TX) | 1,500 W; water and air standard | XY2-100; ±15 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:43, 10:34 and 11:55Z (PicClick) |
 | [LO-HEAD-02](options.csv) | SCANLAB hurrySCAN 25, used (Next Day Automation, US), 1 in stock, 30-day returns | as above | as above | ≈ $1,500 | 4–14 | yes | [live (rig), 08:23Z](https://www.nextdayautomation.com/products/used-scanlab-hurryscan-25-yag-laser-scan-write-head-1500w-1064nm-25mm-aperture) |
 | [LO-HEAD-03](options.csv) | SCANLAB intelliSCAN 14, used, "tested OK" (eBay, seller in China) | 440 W | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $1,000 | 11–37 | yes | PicClick's eBay mirror, 08:46Z: 2 left, 5 sold |
 | [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (IndustryMall, eBay) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet, not on PicClick at 08:47Z; maker page read live |
@@ -546,7 +546,7 @@ description), which the CAD's adapter ring takes (`lens_ring` in
 
 | Row | Lens | f, field | Spot / 1 µW line | Cost | Lead days | Status | Source |
 |---|---|---|---|---:|---|---|---|
-| [LO-LENS-01](options.csv) | LINOS 4401-288-000-20, used (eBay) | 254.4, 157 × 157 | 76 µm / 9.5 mm | ≈ $500 | 4–14 | listing 12-11; still up 08:43 and 10:34Z (PicClick) | eBay 298724791756 |
+| [LO-LENS-01](options.csv) | LINOS 4401-288-000-20, used (eBay) | 254.4, 157 × 157 | 76 µm / 9.5 mm | ≈ $500 | 4–14 | listing 12-11; still up 08:43, 10:34 and 11:55Z (PicClick) | eBay 298724791756 |
 | [LO-LENS-02](options.csv) | LINOS 4401-288-000-20, new, **Last Time Buy** | 254.4, 157 × 157 | 76 µm / 9.5 mm | ≈ $2,000 | 36–49 | live | [DigiKey](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-288-000-20/11698282) |
 | [LO-LENS-03](options.csv) | LINOS 4401-360-000-21, new, Last Time Buy, 4 in stock | 331.4, 217 × 217 | 99 µm / 8.1 mm | ≈ $1,500 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041) |
 | [LO-LENS-04](options.csv) | LINOS 4401-350-000-21, new, Last Time Buy, 11 in stock | 420.5, 291 × 291 | 126 µm / 7.4 mm | ≈ $1,500 | 2–11 | live | DigiKey, as above |
@@ -582,7 +582,7 @@ DLC-3DP and the Mesa card have both; BJJCZ's marking boards and OPAL do not.
 
 | Row | Card or controller | Laser outputs | Cost | Lead days | Safety | Source |
 |---|---|---|---:|---|---|---|
-| [LO-CARD-01](options.csv) | SCANLAB RTC4 PCIe, used (Sacramento) | gate + 0–10 V (ANALOG OUT1 needs jumper X3 at 2–3; check it) | ≈ $500 | 4–14 | yes | listing 12-11; $340 at 08:43 and 10:34Z (PicClick) |
+| [LO-CARD-01](options.csv) | SCANLAB RTC4 PCIe, used (Sacramento) | gate + 0–10 V (ANALOG OUT1 needs jumper X3 at 2–3; check it) | ≈ $500 | 4–14 | yes | listing 12-11; $340 at 08:43, 10:34 and 11:55Z (PicClick) |
 | [LO-CARD-02](options.csv) | SCANLAB RTC4, used (Shenzhen) | as above | ≈ $1,000 | 11–28 | yes | listing 12-11; still up 08:46Z (PicClick) |
 | [LO-CARD-03](options.csv) | SCANLAB RTC5 PCIe, used (SCANLAB's XY2-100 converter, an estimated $500, is in the high cost) | gate + 2 × 0–10 V | ≈ $1,500 | 4–14 | yes | listing 12-11; still up 08:46Z (PicClick) |
 | [LO-CARD-04](options.csv) | SCANLAB RTC5 PCI, used, "tested" (seller in Singapore; needs a PCI slot; no driver included) | as above; pairs with an intelliSCAN in SL2-100 | ≈ $500 | 11–37 | yes | PicClick's eBay mirror, 08:55Z: 1 left, 30-day returns; the US isn't named among the countries it ships to |
@@ -680,8 +680,8 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
   beam after it, or take the lens out, and check the focus and spot with the guide laser before the first build.
 - **Listings:** eBay refuses this runner and the lab Pi's exit (one screenshot kept, no retry), so eBay prices are
   as read on 2026-12-11 (parts.csv), as Google showed them today, or as PicClick's mirror of the listing showed them
-  through the rig (08:39–08:55Z; the Seoul laser and the head, lens, card and intelliSCAN listings again at 10:34Z),
-  and they are labeled. A mirror is not the listing: check it on eBay when ordering. The listings' photos were
+  through the rig (08:39–08:55Z; the Seoul laser and the head, lens, card and intelliSCAN listings again at 10:34Z and
+  11:55Z), and they are labeled. A mirror is not the listing: check it on eBay when ordering. The listings' photos were
   downloaded from PicClick's image server (the Seoul laser's at 10:41–10:43Z, the intelliSCAN's at 10:46Z, and the
   recommended head's, lens's and card's at 10:53Z) and are cited, not committed.
   - **Seen through the rig:** Laser Resale, Aucto, Maverick, ReScience, Edmund, Thorlabs, Next Day Automation,

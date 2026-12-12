@@ -1101,12 +1101,12 @@ LASERS += [
     ),
 ]
 
-# The final re-check through the lab rig, 2026-12-12T10:34Z, on PicClick's eBay mirror (eBay itself refuses the rig):
-# each listing was still up and unchanged. This moves the row's read time and adds the read to its notes.
+# The final re-checks through the lab rig, 2026-12-12T10:34Z and 11:55Z, on PicClick's eBay mirror (eBay itself
+# refuses the rig): each listing was still up and unchanged. This moves the row's read time and adds the read to its notes.
 RECHECK_1034 = {
-    "LO-LAS-02": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T09:44:11Z and 10:34:06Z: "
-                  "unchanged, $2,999.90 Buy It Now + $1,265.80 shipping, 'Only 1 left', 7 watchers, 0 sold, '695 days "
-                  "for sale on eBay'. Its first photo (PicClick's 640 px copy, downloaded 10:41Z) shows the mains entering "
+    "LO-LAS-02": ("2026-12-12T11:55Z", "Re-read on PicClick through the rig at 2026-12-12T09:44:11Z, 10:34:06Z and "
+                  "11:54:50Z: unchanged, $2,999.90 Buy It Now + $1,265.80 shipping, 'Only 1 left', 7 watchers, 0 sold, "
+                  "'695 days for sale on eBay' (696 at 11:54Z). Its first photo (PicClick's 640 px copy, downloaded 10:41Z) shows the mains entering "
                   "through a terminal cover marked L1, PE, L2 on a cord with bare brown, blue and green-yellow ends, "
                   "and no IEC inlet: an electrician fits a plug (NEMA 5-20P at 120 V, 6-20P on plan C); a bought 5-20P "
                   "to C19 cord (the controls run's alternative for its cabinet, in EL-CORD-12AWG's notes) wouldn't "
@@ -1115,13 +1115,13 @@ RECHECK_1034 = {
                   "input, INTERFACE, REMOTE E-STOP and ETHERNET connectors, and, in one photo, the front display "
                   "reading 'Error: Fiber Interlock'. The first photo shows the delivery fiber (a yellow armored cable "
                   "from OPTICAL OUTPUT) coiled at the rear; no photo shows its end, where the collimator is."),
-    "LO-HEAD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:12Z: unchanged, "
+    "LO-HEAD-01": ("2026-12-12T11:55Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:12Z and 11:54:56Z: unchanged, "
                    "$1,286.29 Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 3 watchers, 0 sold, 282 days."),
-    "LO-CARD-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:17Z: unchanged, "
+    "LO-CARD-01": ("2026-12-12T11:55Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:17Z and 11:55:11Z: unchanged, "
                    "$340.00 Buy It Now, 30-day returns, 'Only 1 left', 0 sold, 58 days."),
-    "LO-HEAD-08": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:22Z: unchanged, "
+    "LO-HEAD-08": ("2026-12-12T11:55Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:22Z and 11:55:01Z: unchanged, "
                    "$1,500.00 Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 2 watchers, 0 sold, 271 days."),
-    "LO-LENS-01": ("2026-12-12T10:34Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:27Z: unchanged, "
+    "LO-LENS-01": ("2026-12-12T11:55Z", "Re-read on PicClick through the rig at 2026-12-12T10:34:27Z and 11:55:06Z: unchanged, "
                    "$539.99 (was $599.99) Buy It Now or Best Offer, 30-day returns, 'Only 1 left', 0 sold, 72 days."),
 }
 for _r in LASERS + HEADS + LENSES + CARDS:
