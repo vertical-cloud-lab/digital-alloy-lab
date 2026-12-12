@@ -376,8 +376,12 @@ The laser's setpoint is its output. With the optics as drawn the powder gets 0.8
 - **Calibrate the setpoint at the build plane:** the calorimetric dump of the S2 power ladder sits under the window
   and the slide, and the scan programs' powers map to setpoints through that curve. Re-measure after each slide
   change, since a sooted slide loses more.
-- **Compare against what reaches the powder:** `lasers.power_check` should compare a program's highest power with
-  the maximum delivered at the powder, 261 W as drawn (274 W with the NIR II slide), not the 300 W rating.
+- **Check a program against the same reference as its powers.** The controls run's `lasers.power_check` (at
+  `de334435`) compares a program's highest power with the lower of the rating and the calibration table's top, and
+  its docstring takes this study's AlSi10Mg set at the laser, 297 W. That holds if the program's powers are
+  setpoints at the laser (the powers here ÷ 0.87). If a program keeps the powder powers, as `PSETS` does, the
+  table calibrated at the build plane tops out at what reaches the powder: 261 W as drawn (274 W with the NIR II
+  slide), not the 300 W rating.
 - **If the curve were taken at the laser instead,** the 255 W set would reach the powder as 222 W. That is still
   inside the AlSi10Mg window (lack of fusion at 136 W for that speed and hatch), but it is a different set, at
   King about 19.
@@ -479,10 +483,10 @@ description), which the CAD's adapter ring takes (`lens_ring` in
   axis) falls short of the plates' nearest scanned points (Ø40 10 mm, bars 16 mm, Ø25 17.5 mm). The Ø40 is the
   tight one at f ≈ 254, with 0.5 mm to spare at the fast track's k = 0.58, which these rows keep (0.8 mm at the
   0.60 its twin's sheet gives, §7), and 0.2 mm with the fused-silica LINOS, whose own telecentric error gives k 0.56.
-  The JENar's k comes from Edmund's page (§7). The f = 330
-  and 420 sheets list no telecentric error, and the other makers' lenses use the LINOS's mirror distance scaled to
-  their f, so theirs are estimates. Designs vary: Jenoptik's Silverline 255 is twice as telecentric as the plain
-  JENar, so a lens without a published figure needs the guide-laser check before a Ø40 build.
+  The JENar's k comes from Edmund's page (§7). The f = 330 and 420 sheets list no telecentric error, and the other
+  makers' lenses use the LINOS's mirror distance scaled to their f, so theirs are estimates. Designs vary:
+  Jenoptik's Silverline 255 is twice as telecentric as the plain JENar, so a lens without a published figure needs
+  the guide-laser check before a Ø40 build.
 - **Longer lenses** buy rate and keep the back-reflection margin: f = 330 gives 15.7 cm³/h AlSi10Mg (`R300f330`
   rows) and f = 420 gives 17.1, because the head's speed limit grows with f. Seated on the same flange, they move
   the focus 97.8 and 204.0 mm farther down (flange focal lengths 442.6 and 548.8 mm against the 4401-288's 344.8,
