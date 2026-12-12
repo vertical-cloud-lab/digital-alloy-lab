@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """Piston-rod O-ring: contact force and drag against squeeze, CalculiX (issue 388).
+(cord_fe.py reuses this model in plane strain for the Ø3 silicone cord blade.)
 
 AS568-112 (2.62 mm section) FKM 70A rod seal on the Ø12.7 rod (fast-track/cad/ft_model.py rod_od; the gland MK-07),
 axisymmetric, half section (symmetry at mid-section), hyperelastic Mooney-Rivlin (C10 0.74, C01 0.18 MPa: initial

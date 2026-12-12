@@ -50,7 +50,12 @@ ROUTES = {
     "MK-06a": [(254.65, "2027-01-05", "Xometry least", 0.25), (1248.40, "2026-12-21", "Xometry fastest", 0.25)],
     "MK-06c": [(265.31, "2027-01-05", "Xometry least", 0.25), (752.44, "2026-12-30", "Xometry fastest", 0.25)],
     "MK-06d": [(216.78, "2027-01-04", "Xometry least", 0.25), (516.27, "2026-12-28", "Xometry fastest", 0.25)],
-    "MK-07": [(192.75, "2026-12-30", "Xometry least", 0.25), (301.40, "2026-12-22", "Xometry fastest", 0.25)],
+    "MK-07": [(192.75, "2026-12-30", "Xometry least", 0.25), (301.40, "2026-12-22", "Xometry fastest", 0.25),
+              (514.01, "2026-12-18", "Xometry expedite (quote Q49-7105-8688)", 0.25)],
+    # MK-15c's job (clamp the rod to the stage) done by a bought 1/2 in. flange-mount shaft clamp on a laser-cut adapter
+    # plate: an estimate, not read (McMaster's prices are not shown to the runner); the AE sensor face and lead pocket
+    # move to the adapter plate.
+    "CLAMP": [(95.0, "2026-12-16", "bought flange-mount shaft clamp + OSH Cut adapter plate (estimate)", 1.5)],
     "MK-15c": [(244.28, "2026-12-30", "Xometry least", 0.25), (498.35, "2026-12-30", "Xometry fastest", 0.25)],
     "MK-16": [(24.27, "2026-12-18", "OSH Cut flat", 0.87)],
     "MK-03s": [(0.0, "2026-12-16", "lab: diamond saw, drill and lap (H4's Macor rod)", 2.18)],
@@ -124,17 +129,19 @@ def components(R, xq, osh, PLATES):
     seal_rope = taxed(1.0, 1, (60.0, 140.0))       # O-rings, fibreglass rope, Macor rod: parts.csv H4/H4b (estimate)
     for pid, p in PLATES.items():
         scale = _scale(pid)
-        for route in ("least", "fast"):
-            cost, lead, lab_h, nt = made(_pieces(pid), route, scale)
+        for route in ("least", "fast", "clamp"):
+            pcs = _pieces(pid) if route != "clamp" else [x for x in _pieces(pid) if x != "MK-15c"] + ["CLAMP"]
+            cost, lead, lab_h, nt = made(pcs, "fast" if route == "clamp" else route, scale)
             cost = add(cost, seal_rope)
-            st = "quote" if scale == 1.0 else "estimate"
-            oid = f"BR-P-{pid}" + ("-FAST" if route == "fast" else "")
+            st = "quote" if scale == 1.0 and route != "clamp" else "estimate"
+            oid = f"BR-P-{pid}" + {"least": "", "fast": "-FAST", "clamp": "-CLAMP"}[route]
             area = (math.pi / 4 * p["d"] ** 2) if p["shape"] == "round" else p["a"] * p["b"]
             dims = f"Ø{p['d']:g} mm" if p["shape"] == "round" else f"{p['a']:g} x {p['b']:g} mm"
             put(oid, "plate",
                 f"Bed {dims}: {p['note']}; substrates, heater plate, well block, rod, gland, rod-end block and overflow cup, "
-                f"made pieces on the {'fastest' if route == 'fast' else 'lowest-price'} quoted route",
-                "Xometry / SendCutSend / OSH Cut (quoted) + McMaster (seals, rope, Macor)", ", ".join(_pieces(pid)), 1,
+                f"made pieces on the {'lowest-price' if route == 'least' else 'fastest'} quoted route"
+                + (", with a bought flange-mount shaft clamp in place of the rod-end block MK-15c" if route == "clamp" else ""),
+                "Xometry / SendCutSend / OSH Cut (quoted) + McMaster (seals, rope, Macor)", ", ".join(pcs), 1,
                 cost, lead, round(lab_h + 3.0, 2),
                 {"plate_size_mm": dims, "build_area_mm2": round(area), "coupons_first_build": p["build"],
                  "e8_bars_per_build": p["bars"], "density_cubes_per_build": p["cubes"]},
@@ -301,7 +308,7 @@ def components(R, xq, osh, PLATES):
             "(H2b) are not counted here.", plate=pid, heat="setpoint")
         put(f"BR-H-COOL-{pid}", "heat", f"Heated well run 20 K below the plate during the build (a set-point change in "
             f"ftctl, no new parts): as BR-H-WELL-{pid}", "LulzBot + AutomationDirect + Digi-Key",
-            f"KT-CP0013 x{ncart} + SL4848-VR-D + D1D20", 1, add(cart, h5), (3, 5, 9), 2.5,
+            f"KT-CP0013 x{ncart} + SL4848-VR-D + D1D20", 1, add(cart, h5), (3, 5, 9), 2.0,
             {"block": "20 K below the plate"}, "quote", r("lulzbot_heater")["url"], r("lulzbot_heater")["read_utc"],
             "The repo's lever (configurations thermal README): about twice the heat the plate can shed.", plate=pid,
             heat="minus20K")
@@ -324,8 +331,9 @@ def components(R, xq, osh, PLATES):
 STACK_N = {"D25": 3.2, "D40": 4.2, "B1": 5.5, "B2": 7.2, "T3": 9.0}
 ORING_BREAKOUT_N = 0.5 * 23.0          # replaced by sim/fea/out/oring.json (CalculiX) when it exists
 # The tool's own give under a force spread along the blade (µm/N), on top of the carrier's (sim/fea/out/blade_*.json):
-# cord, Ø3 silicone (60A, E about 3.6 MPa, Gent), about 3 mm of it compressed over a 1.5 mm contact; rubber strip
-# 2 mm thick, 3 mm proud; the HSS blade and the roller on its bearings add nothing measurable (estimates).
+# cord: sim/fea/out/cord.json (CalculiX, plane strain, at 30 µm of give) when it exists, else 12 µm/N; rubber strip
+# 2 mm thick, 3 mm proud, compressed (estimate, on a 46 mm blade); the HSS blade and the roller on its bearings add
+# nothing measurable (estimates).
 TOOL_UM_PER_N = {"cord": 12.0, "rubber": 9.0, "hss": 0.0, "roller": 0.5, "brush": None}
 
 
@@ -366,10 +374,11 @@ def dose_for(kind, pid, PLATES, layer_g, SIM):
                                                "10.8 mg per mm of slit (powder_by_config.csv FT-1T3), by slit length")
     elif kind == "d40_fix":
         fix = None
-        for f in sorted((SIM / "dem" / "out").glob("hopper_*t_stage*.json")):
+        for f in sorted((SIM / "dem" / "out").glob("hopper_d40*slit0.0015*t_stage5*.json")):
             fix = json.loads(f.read_text())
-        if fix and fix.get("mg_per_mm_stroke"):
-            g, src = fix["mg_per_mm_stroke"] * p["slit_mm"] / 1000, f"this study's hopper DEM ({fix.get('case')})"
+        if fix and fix.get("discharged_mg_per_mm") is not None:
+            g = fix["discharged_mg_per_mm"] * p["slit_mm"] / 1000
+            src = f"this study's hopper DEM, stage parked ({fix.get('name')}): {fix['discharged_mg_per_mm']:.2f} mg/mm"
         else:
             g, src = 0.18 * p["slit_mm"] / 55.4, ("PR 355 remedy 2 (pulse with the stage parked: 0.18 g on the T3's "
                                                  "55.4 mm slit, set by the heap), scaled by slit length: estimate")
@@ -394,8 +403,8 @@ def combinations(C, PLATES, thermal_for, dem_spread, pr355_spread, layer_g, SIM)
         hoppers = ["BR-D-HOP40", "BR-D-HOP40-FIX"] if round_ else ["BR-D-HOPT3"]
         deliveries = [(h, False) for h in hoppers] + [(h, True) for h in hoppers if h != "BR-D-HOP40"] + \
                      [("BR-D-AUGER", False)] + ([("BR-D-DOSEPISTON", False)] if round_ else [])
-        for route in ("least", "fast"):
-            plate = C[f"BR-P-{pid}" + ("-FAST" if route == "fast" else "")]
+        for route in ("least", "fast", "clamp"):
+            plate = C[f"BR-P-{pid}" + {"least": "", "fast": "-FAST", "clamp": "-CLAMP"}[route]]
             for pz in pistons:
                 Z = C[pz]
                 fixed = Z["attr"].get("fixed", False)
@@ -430,8 +439,12 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
     if fixed:
         drop += ROD_PIECES[pid]
     if drop:                                                     # credit the pieces this choice leaves out
-        full = made(_pieces(pid), plate["attr"]["route"], _scale(pid))
-        less = made(_pieces(pid), plate["attr"]["route"], _scale(pid), drop=tuple(drop))
+        pcs = _pieces(pid) if route != "clamp" else [x for x in _pieces(pid) if x != "MK-15c"] + ["CLAMP"]
+        rt = "fast" if route == "clamp" else route
+        if fixed and route == "clamp":
+            drop = [d for d in drop if d != "MK-15c"] + ["CLAMP"]
+        full = made(pcs, rt, _scale(pid))
+        less = made(pcs, rt, _scale(pid), drop=tuple(drop))
         cost = add(cost, tuple(-(full[0][i] - less[0][i]) for i in range(3)))
         plead = less[1]
     else:
@@ -443,23 +456,29 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
     hours = round(sum(x["hours"] for x in parts) + (16.0 if fixed else 0.0), 2)
     ready = round(lead[1] + hours / 6.0 * 1.4, 1)
 
-    # function
-    notes, ok = [], True
+    # function: 'fails' are gate failures, 'notes' are information
+    notes, fails, ok = [], [], True
     sm = spread_metrics(SP["attr"]["dem"], dem_spread, pr355_spread) if SP["attr"]["dem"] else None
     if sm is None:
         ok = False
-        notes.append("no spreading result for this tool" if SP["attr"]["dem"] is None else "spreading DEM pending")
+        fails.append("no spreading result for this tool" if SP["attr"]["dem"] is None else "spreading DEM pending")
     dose = dose_for(D["attr"]["dose"], pid, PLATES, layer_g, SIM)
     if dose and dose["layers"] > 6:
         ok = False
-        notes.append(f"doses {dose['layers']:.0f} layers' worth a stroke (fills the overflow)")
+        fails.append(f"doses {dose['layers']:.0f} layers' worth a stroke (fills the overflow)")
     if dose and dose["layers"] < 1.2:
         ok = False
-        notes.append(f"doses {dose['layers']:.2f} layers' worth a stroke (short layers)")
+        fails.append(f"doses {dose['layers']:.2f} layers' worth a stroke (short layers)")
     rating = Z["attr"]["rating"]
     load = seal_load(pid, perim, SIM) if not fixed else 10.0
     bl = fe("blade_d40.json" if p["shape"] == "round" else "blade_t3.json", SIM)
     tool = TOOL_UM_PER_N.get(SP["attr"]["dem"] or "brush")
+    cfe = fe("cord.json", SIM)
+    blade_len = 46.0 if p["shape"] == "round" else 57.0
+    if SP["attr"]["dem"] == "cord" and cfe and "at_30um" in cfe:
+        tool = cfe["at_30um"]["um_per_N_46mm" if blade_len == 46.0 else "um_per_N_57mm"]
+    elif SP["attr"]["dem"] == "rubber":
+        tool = TOOL_UM_PER_N["rubber"] * 46.0 / blade_len
     if bl and tool is not None:
         lift = bl["load_z"]["uz_um_per_N_mean"] + tool
         lift_max = bl["load_z"]["uz_um_per_N_max"] + tool
@@ -468,17 +487,18 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
     margin = rating / load
     if margin < 1.25:
         ok = False
-        notes.append(f"piston load margin {margin:.2f}")
+        fails.append(f"piston load margin {margin:.2f}")
     if fixed:
         notes.append("fixed plate: a concept (blade inside a walled well, scan head on a lift), not drawn or proven")
     th = thermal_for(pid, heat, 0.45)
     th_lo, th_hi = thermal_for(pid, heat, 0.30), thermal_for(pid, heat, 0.60)
     if heat == "cold" and "cold_gap_close_um" in th:
-        notes.append(f"unheated block settles near {th['cold_block_C']:.0f} °C: the plate-to-well clearance closes "
-                     f"{th['cold_gap_close_um']:.0f} µm hot, so the pocket is drawn for that")
+        notes.append(f"unheated block settles near {th['cold_block_C']:.0f} °C, so the plate outgrows its bore by "
+                     f"{th['cold_gap_close_um']:.0f} µm end to end (drawn 100 µm a side): draw the bore that much "
+                     f"longer before ordering")
     time_ok = lead[1] <= THRESHOLD_DAYS
     if not time_ok:
-        notes.append(f"parts arrive in {lead[1]} days, past the 6-week threshold")
+        fails.append(f"parts arrive in {lead[1]} days, past the 6-week threshold")
     safety = "yes" if all(x["safety"] == "yes" for x in parts) else "no"
     metrics = {
         "plate_size_mm": plate["metrics"]["plate_size_mm"], "build_area_mm2": round(area),
@@ -505,7 +525,8 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
     flat = dict(option_id=oid, plate=pid, route=route, piston=pz, stage=st, spreader=sp, delivery=dv,
                 shutter=shutter, heat=heat, cost_low_usd=cost[0], cost_exp_usd=cost[1], cost_high_usd=cost[2],
                 lead_days_low=lead[0], lead_days_exp=lead[1], lead_days_high=lead[2], byu_hours=hours,
-                ready_days_exp=ready, safety_pass=safety, function_ok=ok and time_ok, gate_notes="; ".join(notes),
+                ready_days_exp=ready, safety_pass=safety, function_ok=ok and time_ok, gate_notes="; ".join(fails),
+                info_notes="; ".join(notes),
                 spread_source=None if not sm else sm["src"], dose_source=None if not dose else dose["src"], **metrics)
     row = dict(option_id=oid, area="bed_recoater", description=desc, vendor="see the component rows",
                part_numbers=" + ".join(ids), qty=1, cost_low_usd=f"{cost[0]:.2f}", cost_exp_usd=f"{cost[1]:.2f}",
@@ -514,7 +535,7 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
                safety_notes="; ".join(x["row"]["safety_notes"] for x in parts if x["row"]["safety_notes"]),
                function_metrics=json.dumps(metrics, ensure_ascii=False),
                status="simulation" if sm and dose else "estimate", source_url="", read_utc="",
-               notes=("FAILS: " + "; ".join(notes)) if not (ok and time_ok) else "; ".join(notes))
+               notes="; ".join((["FAILS: " + "; ".join(fails)] if fails else []) + notes))
     return dict(row=row, flat=flat, ok=ok and time_ok and safety == "yes")
 
 

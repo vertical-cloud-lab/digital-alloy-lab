@@ -56,8 +56,8 @@ def write_front(combos, path):
     for c in combos:
         if not c["ok"]:
             for n in (c["flat"]["gate_notes"] or "safety").split("; "):
-                if n and not n.startswith("fixed plate"):
-                    why[n.split(" (")[0].split(" margin")[0] if "margin" in n else n.split(" (")[0]] += 1
+                if n:
+                    why[n.split(" (")[0]] += 1
     L += ["", "## Why the rest are off", "", "| reason | combinations |", "|---|---|"]
     for k, v in why.most_common():
         L.append(f"| {k} | {v} |")

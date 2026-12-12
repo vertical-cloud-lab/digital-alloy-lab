@@ -6,7 +6,8 @@ the repo (`fast-track/fab/out/xometry-quotes.csv`, `fast-track/quotes/quotes.csv
 `sim/` (DEM, FEA, thermal), and writes:
 
   options.csv        one row per option (components and whole bed-and-recoater combinations), in the shared format
-  out/combos.csv     the combinations with every metric in its own column (the source of the front)
+  out/combos.csv.gz  every combination with every metric in its own column and its gate notes
+  out/front.csv      the front and the reference designs, plain text
   out/front.md       the Pareto front over safety (a gate), function, time to the first coupons and cost
 
 Run from anywhere:  python desktop-lpbf/pareto/bed-recoater/bed_recoater.py
@@ -194,14 +195,22 @@ def main():
         for r in rows:
             w.writerow({k: r.get(k, "") for k in COLS})
     keys = list(combos[0]["flat"].keys())
-    with open(OUT / "combos.csv", "w", newline="") as f:       # the combinations that pass every gate, + references
+    import gzip
+    with gzip.open(OUT / "combos.csv.gz", "wt", newline="") as f:   # every combination, with its gate notes
         w = csv.DictWriter(f, fieldnames=keys)
         w.writeheader()
         for c in combos:
-            if c["ok"] or c["flat"]["option_id"] in REFS:
-                w.writerow(c["flat"])
+            w.writerow(c["flat"])
+    with open(OUT / "front.csv", "w", newline="") as f:              # the front and the references, plain text
+        w = csv.DictWriter(f, fieldnames=keys)
+        w.writeheader()
+        for c in keep:
+            w.writerow(c["flat"])
+    old = OUT / "combos.csv"
+    if old.exists():
+        old.unlink()
     print(f"options.csv: {len(rows)} rows ({len(comps)} components, {len(keep)} combinations: {len(front)} on the "
-          f"front + references); out/combos.csv: {len(combos)} combinations, {sum(c['ok'] for c in combos)} pass the gates")
+          f"front + references); out/combos.csv.gz: {len(combos)} combinations, {sum(c['ok'] for c in combos)} pass the gates")
 
 
 if __name__ == "__main__":
