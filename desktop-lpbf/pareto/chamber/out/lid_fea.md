@@ -1,0 +1,17 @@
+# Lids and doors under purge pressure (CalculiX)
+
+Written by [`../sim/lid_fea.py`](../sim/lid_fea.py). Linear shell models; the seal limit is the pressure at which the gasket line first loses contact (superposition of closing and pressure, exact up to that point). Status: simulated.
+
+| Case | Lid | Gasket | Closure points | Least compression closed / +10 / +20 / +50 mbar (mm) | Seal limit (mbar) | Opens first at (x, y mm) | Clamp loads closed (N) | Load inside the gasket at +50 mbar (N) |
+|---|---|---|---:|---|---:|---|---|---:|
+| `saginaw_drawn`: Saginaw SCE-16EL1208SSLP door, FT-1T3's Ø120 window stack: 5.5 mm return, one latch, two hinges | 393.7 x 295.4 x 1.905 mm 304 stainless, return 5.5 mm | 8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze | 3 | 0.072 / -0.012 / -0.096 / -0.348 | 9 | [-188.8, -139.7] | 128, 108, 110 | 528 |
+| `saginaw_ret20`: the same door with a 20 mm return | 393.7 x 295.4 x 1.905 mm 304 stainless, return 20 mm | 8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze | 3 | 0.742 / 0.712 / 0.682 / 0.591 | 244 | [-188.8, -109.0] | 212, 122, 122 | 528 |
+| `saginaw_clamps`: drawn door + a toggle clamp over the gasket 47 mm in from each front corner (FT-1's fix) | 393.7 x 295.4 x 1.905 mm 304 stainless, return 5.5 mm | 8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze | 5 | 0.669 / 0.627 / 0.586 / 0.461 | 161 | [-188.8, -4.5] | 51, 78, 75, 113, 113 | 528 |
+| `saginaw_2a4`: the same, poured gasket as the stiffer 2A4 sponge | 393.7 x 295.4 x 1.905 mm 304 stainless, return 5.5 mm | 8 x 4 mm closed-cell sponge, 15 psi at 25 % (ASTM D1056), 25% squeeze | 3 | -0.088 / -0.129 / -0.170 / -0.293 | open when latched | [-188.8, -139.7] | 213, 207, 210 | 528 |
+| `v2_drawn`: check: Saginaw door as in struct.md 4a v2 (Ø50.8 stack): 5.5 mm return, one latch, two hinges | 393.7 x 295.4 x 1.905 mm 304 stainless, return 5.5 mm | 8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze | 3 | 0.073 / -0.010 / -0.094 / -0.346 | 9 | [-188.8, -139.7] | 118, 109, 111 | 528 |
+| `v2_2a4`: check: the same, gasket as the stiffer 2A4 sponge | 393.7 x 295.4 x 1.905 mm 304 stainless, return 5.5 mm | 8 x 4 mm closed-cell sponge, 15 psi at 25 % (ASTM D1056), 25% squeeze | 3 | -0.087 / -0.127 / -0.167 / -0.287 | open when latched | [-188.8, -139.7] | 198, 208, 212 | 528 |
+| `v2_ret20`: check: the same door with a 20 mm return | 393.7 x 295.4 x 1.905 mm 304 stainless, return 20 mm | 8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze | 3 | 0.759 / 0.732 / 0.705 / 0.624 | 266 | [-188.8, -82.5] | 210, 122, 123 | 528 |
+| `v2_clamps`: check: v2 door + a clamp over the gasket 47 mm in from each front corner | 393.7 x 295.4 x 1.905 mm 304 stainless, return 5.5 mm | 8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze | 5 | 0.667 / 0.624 / 0.581 / 0.452 | 152 | [188.8, -5.0] | 111, 77, 163, 114, 113 | 528 |
+| `saginaw_2latch`: drawn door with its latch moved: two quarter-turn latches at the front corners (parts.csv E1 note) | 393.7 x 295.4 x 1.905 mm 304 stainless, return 5.5 mm | 8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze | 4 | 0.720 / 0.688 / 0.656 / 0.561 | 226 | [-188.8, 5.2] | 114, 118, 111, 108 | 528 |
+
+Mesh check: clamped 400 x 300 x 1.905 mm 304 plate at 1 kPa, S4 at 5 mm: 131.2 µm against Timoshenko's 131.0 µm (ratio 1.002); ft_struct.py's solid model gave 130.2 um against 131.0 um (ratio 0.994).

@@ -1,0 +1,424 @@
+{
+ "check_plate": {
+  "case": "clamped 400 x 300 x 1.905 mm 304 plate at 1 kPa, S4 at 5 mm",
+  "w_fe_mm": 0.1312218,
+  "w_timoshenko_mm": 0.13099843731407915,
+  "ratio": 1.0017050790108688,
+  "note": "ft_struct.py's solid model gave 130.2 um against 131.0 um (ratio 0.994)"
+ },
+ "saginaw_drawn": {
+  "name": "saginaw_drawn",
+  "label": "Saginaw SCE-16EL1208SSLP door, FT-1T3's \u00d8120 window stack: 5.5 mm return, one latch, two hinges",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 5.5,
+  "gasket": "8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.38610639199999996,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2040000000009,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 3,
+  "clamps": 1,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 5630,
+  "elements": 5434,
+  "least_compression_mm": {
+   "closed": 0.07220419,
+   "p10": -0.011918860000000003,
+   "p20": -0.09604191000000001,
+   "p50": -0.34841106
+  },
+  "line_open_when_latched_mm": 0.0,
+  "seal_limit_mbar": 8.583163591904952,
+  "opens_first_at_xy": [
+   -188.8,
+   -139.7
+  ],
+  "clamp_load_closed_N": [
+   127.5,
+   108.5,
+   109.6
+  ],
+  "clamp_load_p50_N": [
+   303.3,
+   217.0,
+   221.9
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 81.40497873732647,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 32.75778180244047,
+  "solve_s": 3.0062203407287598,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ },
+ "saginaw_ret20": {
+  "name": "saginaw_ret20",
+  "label": "the same door with a 20 mm return",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 20.0,
+  "gasket": "8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.38610639199999996,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2040000000009,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 3,
+  "clamps": 1,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 6210,
+  "elements": 6014,
+  "least_compression_mm": {
+   "closed": 0.7420565,
+   "p10": 0.71180783,
+   "p20": 0.68155916,
+   "p50": 0.59081315
+  },
+  "line_open_when_latched_mm": 0.0,
+  "seal_limit_mbar": 243.9075099601141,
+  "opens_first_at_xy": [
+   -188.8,
+   -109.0
+  ],
+  "clamp_load_closed_N": [
+   212.1,
+   121.5,
+   122.5
+  ],
+  "clamp_load_p50_N": [
+   428.2,
+   236.6,
+   242.1
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 61.17609622802886,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 29.542085511308912,
+  "solve_s": 4.44258189201355,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ },
+ "saginaw_clamps": {
+  "name": "saginaw_clamps",
+  "label": "drawn door + a toggle clamp over the gasket 47 mm in from each front corner (FT-1's fix)",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 5.5,
+  "gasket": "8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.38610639199999996,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2040000000015,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 5,
+  "clamps": 3,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 5768,
+  "elements": 5570,
+  "least_compression_mm": {
+   "closed": 0.6688921,
+   "p10": 0.62742958,
+   "p20": 0.58596706,
+   "p50": 0.46149844999999995
+  },
+  "line_open_when_latched_mm": 0.0,
+  "seal_limit_mbar": 161.04403397982912,
+  "opens_first_at_xy": [
+   -188.8,
+   -4.5
+  ],
+  "clamp_load_closed_N": [
+   50.9,
+   77.7,
+   75.4,
+   113.3,
+   113.0
+  ],
+  "clamp_load_p50_N": [
+   176.9,
+   133.2,
+   120.3,
+   221.4,
+   223.9
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 58.825918041200175,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 29.06666761817025,
+  "solve_s": 3.0318775177001953,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ },
+ "saginaw_2a4": {
+  "name": "saginaw_2a4",
+  "label": "the same, poured gasket as the stiffer 2A4 sponge",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 5.5,
+  "gasket": "8 x 4 mm closed-cell sponge, 15 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.8273708399999999,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2040000000009,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 3,
+  "clamps": 1,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 5630,
+  "elements": 5434,
+  "least_compression_mm": {
+   "closed": -0.08758957,
+   "p10": -0.12862525,
+   "p20": -0.16966093,
+   "p50": -0.29276797
+  },
+  "line_open_when_latched_mm": 48.163499999999985,
+  "seal_limit_mbar": 0.0,
+  "opens_first_at_xy": [
+   -188.8,
+   -139.7
+  ],
+  "clamp_load_closed_N": [
+   213.1,
+   207.4,
+   209.9
+  ],
+  "clamp_load_p50_N": [
+   376.7,
+   309.5,
+   316.0
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 110.80972689491536,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 31.818749300838334,
+  "solve_s": 3.8138208389282227,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ },
+ "v2_drawn": {
+  "name": "v2_drawn",
+  "label": "check: Saginaw door as in struct.md 4a v2 (\u00d850.8 stack): 5.5 mm return, one latch, two hinges",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 5.5,
+  "gasket": "8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.38610639199999996,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2039999999995,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 3,
+  "clamps": 1,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 5863,
+  "elements": 5684,
+  "least_compression_mm": {
+   "closed": 0.07331539,
+   "p10": -0.010457020000000011,
+   "p20": -0.09422943000000002,
+   "p50": -0.34554666000000006
+  },
+  "line_open_when_latched_mm": 0.0,
+  "seal_limit_mbar": 8.751734610476168,
+  "opens_first_at_xy": [
+   -188.8,
+   -139.7
+  ],
+  "clamp_load_closed_N": [
+   118.1,
+   109.0,
+   111.3
+  ],
+  "clamp_load_p50_N": [
+   291.9,
+   224.5,
+   234.8
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 84.54913213253906,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 15.882085931848186,
+  "solve_s": 3.1617624759674072,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ },
+ "v2_2a4": {
+  "name": "v2_2a4",
+  "label": "check: the same, gasket as the stiffer 2A4 sponge",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 5.5,
+  "gasket": "8 x 4 mm closed-cell sponge, 15 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.8273708399999999,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2039999999995,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 3,
+  "clamps": 1,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 5863,
+  "elements": 5684,
+  "least_compression_mm": {
+   "closed": -0.08656413,
+   "p10": -0.12666599,
+   "p20": -0.16676785,
+   "p50": -0.28707343
+  },
+  "line_open_when_latched_mm": 73.71289999999996,
+  "seal_limit_mbar": 0.0,
+  "opens_first_at_xy": [
+   -188.8,
+   -139.7
+  ],
+  "clamp_load_closed_N": [
+   198.0,
+   208.3,
+   211.9
+  ],
+  "clamp_load_p50_N": [
+   360.1,
+   317.1,
+   328.3
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 115.25405423165788,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 14.944731901494867,
+  "solve_s": 3.196779489517212,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ },
+ "v2_ret20": {
+  "name": "v2_ret20",
+  "label": "check: the same door with a 20 mm return",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 20.0,
+  "gasket": "8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.38610639199999996,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2039999999995,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 3,
+  "clamps": 1,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 6447,
+  "elements": 6268,
+  "least_compression_mm": {
+   "closed": 0.758707,
+   "p10": 0.73171798,
+   "p20": 0.7047289600000001,
+   "p50": 0.6236825
+  },
+  "line_open_when_latched_mm": 0.0,
+  "seal_limit_mbar": 266.4101506072074,
+  "opens_first_at_xy": [
+   -188.8,
+   -82.5
+  ],
+  "clamp_load_closed_N": [
+   210.0,
+   122.2,
+   123.3
+  ],
+  "clamp_load_p50_N": [
+   429.7,
+   244.4,
+   253.5
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 60.2905421327307,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 13.717161089241548,
+  "solve_s": 3.4025967121124268,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ },
+ "v2_clamps": {
+  "name": "v2_clamps",
+  "label": "check: v2 door + a clamp over the gasket 47 mm in from each front corner",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 5.5,
+  "gasket": "8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.38610639199999996,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2040000000004,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 5,
+  "clamps": 3,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 5999,
+  "elements": 5818,
+  "least_compression_mm": {
+   "closed": 0.6666777,
+   "p10": 0.62408757,
+   "p20": 0.58149744,
+   "p50": 0.4516182
+  },
+  "line_open_when_latched_mm": 0.0,
+  "seal_limit_mbar": 152.39572766736242,
+  "opens_first_at_xy": [
+   188.8,
+   -5.0
+  ],
+  "clamp_load_closed_N": [
+   110.6,
+   77.4,
+   162.7,
+   113.7,
+   113.4
+  ],
+  "clamp_load_p50_N": [
+   233.4,
+   135.7,
+   214.5,
+   228.1,
+   233.3
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 20994.357647870624,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 13.137736380487889,
+  "solve_s": 3.1486096382141113,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ },
+ "saginaw_2latch": {
+  "name": "saginaw_2latch",
+  "label": "drawn door with its latch moved: two quarter-turn latches at the front corners (parts.csv E1 note)",
+  "lid": "393.7 x 295.4 x 1.905 mm 304 stainless",
+  "ret_mm": 5.5,
+  "gasket": "8 x 4 mm closed-cell sponge, 7 psi at 25 % (ASTM D1056), 25% squeeze",
+  "gasket_k_N_per_mm_per_mm": 0.38610639199999996,
+  "squeeze_mm": 1.0,
+  "gasket_line_mm": 1314.2040000000025,
+  "area_inside_gasket_cm2": 1055.301354,
+  "closure_points": 4,
+  "clamps": 2,
+  "hinges": 2,
+  "mesh_h_mm": 5.0,
+  "nodes": 5766,
+  "elements": 5568,
+  "least_compression_mm": {
+   "closed": 0.7195883,
+   "p10": 0.68783209,
+   "p20": 0.65607588,
+   "p50": 0.56080725
+  },
+  "line_open_when_latched_mm": 0.0,
+  "seal_limit_mbar": 226.09714959940672,
+  "opens_first_at_xy": [
+   -188.8,
+   5.2
+  ],
+  "clamp_load_closed_N": [
+   113.6,
+   117.7,
+   111.4,
+   108.3
+  ],
+  "clamp_load_p50_N": [
+   221.2,
+   218.6,
+   230.3,
+   226.3
+  ],
+  "load_p50_N": 527.650677,
+  "vm_max_closed_MPa": 54.68745903218167,
+  "vm_max_p50_MPa_linear": null,
+  "vm_max_p10_only_MPa": 14.587538446110091,
+  "solve_s": 3.1285204887390137,
+  "status": "simulated (CalculiX 2.21, S4 shells, linear superposition)"
+ }
+}

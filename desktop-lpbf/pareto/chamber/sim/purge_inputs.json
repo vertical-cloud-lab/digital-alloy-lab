@@ -1,0 +1,58 @@
+[
+ {
+  "id": "CH-01..03 Saginaw 16x12x8 (FT-1)",
+  "gas_L": 23.88,
+  "seal_m": 1.282,
+  "note": "the CFD's own geometry (cfd.json v2)",
+  "k_from_cfd": "box"
+ },
+ {
+  "id": "CH-04 Saginaw 20x16x10",
+  "gas_L": 50.0,
+  "seal_m": 1.7,
+  "note": "estimate: 20 x 16 x 10 in. inside less 2 L of internals"
+ },
+ {
+  "id": "CH-07 acrylic glovebox, Cleatech 2500-2-A",
+  "gas_L": 59.0,
+  "seal_m": 2.5,
+  "obstructed": true,
+  "ports": "low diffuser, high vent; gloves hang in it",
+  "note": "394 x 394 x 394 mm inside less 2 L",
+  "seal_kind": "glovebox"
+ },
+ {
+  "id": "CH-08 stainless glovebox, MTI VGB-1",
+  "gas_L": 100.0,
+  "seal_m": 3.0,
+  "obstructed": true,
+  "pump_purge": true,
+  "ports": "evacuate and backfill (rated < 6 Torr/h); or flow purge",
+  "note": "555 x 444 x 414 mm inside less 2 L",
+  "seal_kind": "glovebox"
+ },
+ {
+  "id": "CH-09 Ideal Vacuum 12 in. cube (FT-1V)",
+  "gas_L": 22.22,
+  "seal_m": 6.4,
+  "pump_purge": true,
+  "ports": "pump-purge; or flow purge low diffuser, high vent",
+  "note": "the CFD's own geometry (cfd.json v2c)",
+  "k_from_cfd": "cube",
+  "seal_kind": "oring"
+ },
+ {
+  "id": "CH-12 80/20 panel box 420 x 360 x 300",
+  "gas_L": 42.0,
+  "seal_m": 4.5,
+  "obstructed": true,
+  "ports": "low diffuser, high vent; T-slot channels inside",
+  "note": "estimate: inside the panels less frame and internals"
+ },
+ {
+  "id": "CH-13/14 made box 360 x 300 x 230 (sheet tub or weldment)",
+  "gas_L": 23.0,
+  "seal_m": 1.25,
+  "note": "sized to FT-1T3's 306 x 245 deck: 24.8 L less 1.7 L of internals"
+ }
+]
