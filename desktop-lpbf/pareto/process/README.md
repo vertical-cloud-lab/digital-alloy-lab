@@ -43,14 +43,15 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 ## The answer
 
 1. **The YLR-300-AC runs on 120 V, but CB 154 has no free 120 V circuit for it.**
-   - **What it needs (confirmed):** IPG's [YLR data sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf) (rev. 2/26) gives the 200 and 300 W air-cooled units
-     single-phase 100–240 VAC. At about 1,000 W input
-     ([GoPhotonics](https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-300-ac)) it draws
-     **8.8 A at 120 V** (PF 0.95). Its nameplate (a used unit's label, made in March 2020, in the Seoul listing's
-     photos) reads 100–120/200–240 VAC, 1-phase, 1,250 VA max (it gives no amps): **10.4 A at 120 V**, which is
-     what an electrician sizes the circuit for. Either way it fits one NEMA 5-20 circuit at 16 A continuous. That
-     answers the controls run's "read the laser's label first": 10.4 A is under the 11.5 A above which it moves the
-     PC and monitor off the laser's circuit, so they can share it (14.9 A with its 3.0 A PC and 1.5 A monitor).
+   - **What it needs (confirmed):** IPG's [YLR data
+     sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf) (rev.
+     2/26) gives the 200 and 300 W air-cooled units single-phase 100–240 VAC. At about 1,000 W input
+     ([GoPhotonics](https://www.gophotonics.com/products/lasers/ipg-photonics/29-152-ylr-300-ac)) it draws **8.8 A at
+     120 V** (PF 0.95). Its nameplate (a used unit's label, made in March 2020, in the Seoul listing's photos) reads
+     100–120/200–240 VAC, 1-phase, 1,250 VA max (it gives no amps): **10.4 A at 120 V**, which is what an electrician
+     sizes the circuit for. Either way it fits one NEMA 5-20 circuit at 16 A continuous. That answers the controls
+     run's "read the laser's label first": 10.4 A is under the 11.5 A above which it moves the PC and monitor off the
+     laser's circuit, so they can share it (14.9 A with its 3.0 A PC and 1.5 A monitor).
    - **The unit (same data sheet):** 300 W CW at 1070 nm, single-mode M² < 1.1, a 5 mm affixed collimator (2.5 and
      7.5 mm options), air-cooled, 448 × 500 × 177 mm and under 30 kg. It takes analog, RS-232 or Ethernet control
      and modulates to 50 kHz. IPG publishes no lead time or price (answer 2; [LO-LAS-01](options.csv)).
@@ -109,17 +110,17 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    today (06:55Z), and no used QUBE AC 300 was found.
 
    A second search (07:47–07:58Z: Laser Resale's 26 fiber lasers, Surplus Record's 17 IPG listings, CAE, eBay
-   snippets, GoPhotonics) found **no price for a YLM or a QUBE AC 300, new or used**. GoPhotonics sends both YLMs
-   to IPG for a quote, TRUMPF lists the TruFiber 30x P compact with no price, and one optics marketplace shows the
-   300 P compact as "no longer available". PicClick's mirror of eBay (through the lab rig, 08:52–08:53Z) shows
-   none either: no YLM-300/400, QUBE AC 300, TruFiber 300 or JPT CW-300, only small YLM modules, QCW units, a used
-   YLM-200-AC at $4,200 and a 1 kW SPI (the searches are in LO-LAS-05 to -08's notes). A 2009 TruFiber 300 showed
-   at GBP 4,950 on eBay UK in a snippet, input voltage unknown. A second used YLR-300-AC, "tested", showed at $7,500 in a snippet at
-   07:55Z, but PicClick no longer lists it. PicClick's searches for "YLR-300", "YLR-200-AC" and "IPG 300W single
-   mode fiber laser" again at 10:10Z (through the rig) show no other single-mode 300 W unit: only the Seoul one,
-   the two 200 W units in LO-LAS-03's notes ($4,960 without its head, $5,999), multimode water-cooled
-   YLR-300-MM-WC units ($5,519–5,572) that can't make the small spot, QCW units and spare boards, besides 400 W,
-   kW-class, pulsed and green lasers.
+   snippets, GoPhotonics) found **no price for a YLM or a QUBE AC 300, new or used**. GoPhotonics sends both YLMs to
+   IPG for a quote, TRUMPF lists the TruFiber 30x P compact with no price, and one optics marketplace shows the 300 P
+   compact as "no longer available". PicClick's mirror of eBay (through the lab rig, 08:52–08:53Z) shows none either:
+   no YLM-300/400, QUBE AC 300, TruFiber 300 or JPT CW-300, only small YLM modules, QCW units, a used YLM-200-AC at
+   $4,200 and a 1 kW SPI (the searches are in LO-LAS-05 to -08's notes). A 2009 TruFiber 300 showed at GBP 4,950 on
+   eBay UK in a snippet, input voltage unknown. A second used YLR-300-AC, "tested", showed at $7,500 in a snippet at
+   07:55Z, but PicClick no longer lists it. PicClick's searches for "YLR-300", "YLR-200-AC" and "IPG 300W single mode
+   fiber laser" again at 10:10Z (through the rig) show no other single-mode 300 W unit: only the Seoul one, the two
+   200 W units in LO-LAS-03's notes ($4,960 without its head, $5,999), multimode water-cooled YLR-300-MM-WC units
+   ($5,519–5,572) that can't make the small spot, QCW units and spare boards, besides 400 W, kW-class, pulsed and
+   green lasers.
 
    For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**, $800 under L1's
    $2,099.99 (OCO Industrial M6861, "Used – Good Condition", 2 in stock, 30-day guarantee; read
@@ -129,8 +130,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    bring back the chiller and its circuit.
 3. **At 300 W the laser has almost no headroom, because the optics as drawn lose 13 %.**
    - **The loss:** mirrors × LINOS lens × NIR II window × **uncoated** cover slide = **0.87**
-     ([`process_pareto.py`](process_pareto.py) `T_STACK`; [ft1t3-optics.md §4.1](../../fast-track/process/out/ft1t3-optics.md)).
-     So 300 W at the laser is **261 W at the powder**.
+     ([`process_pareto.py`](process_pareto.py) `T_STACK`; [ft1t3-optics.md
+     §4.1](../../fast-track/process/out/ft1t3-optics.md)). So 300 W at the laser is **261 W at the powder**.
    - **AlSi10Mg:** the fastest set with margins is **258 W, 1.25 m/s, 101 µm hatch, 30 µm layers**: 68 J/mm³,
      **13.7 cm³/h**. It needs **297 W at the laser (99 % of rating)**.
    - **316L (estimate):** the set is limited by laser power: 261 W, 1.20 m/s, 67 µm hatch, 8.6 cm³/h. It would be
@@ -155,11 +156,12 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      316L keeps a thin window with the smaller spots, at 2–3 cm³/h.
    - **Beyond a 240 µm spot** the laser runs out of power, the speed has to drop, and the rate falls below the
      in-focus rate.
-   - **Defocusing to 100–190 µm** raises AlSi10Mg only from 13.7 to **13.9–14.5 cm³/h** (+2 to +6 %), and 316L
-     from 8.6 to 9.0–9.3. From 85 to 240 µm the head's 1.25 m/s binds along with the laser's power, so a faster
-     head or a longer lens helps more: **f = 330 gives 15.7 cm³/h** (99 µm, 1.65 m/s), and an intelliSCAN III 20
-     (1.0 m/s at f = 160, against the hurrySCAN 25's 0.8) gives **15.2 in focus and 15.4 at 110 µm** on the same
-     lens ([`out/head_speed.md`](out/head_speed.md)). 316L is held by the laser's power, so the faster head doesn't help it.
+   - **Defocusing to 100–190 µm** raises AlSi10Mg only from 13.7 to **13.9–14.5 cm³/h** (+2 to +6 %), and 316L from
+     8.6 to 9.0–9.3. From 85 to 240 µm the head's 1.25 m/s binds along with the laser's power, so a faster head or a
+     longer lens helps more: **f = 330 gives 15.7 cm³/h** (99 µm, 1.65 m/s), and an intelliSCAN III 20 (1.0 m/s at f
+     = 160, against the hurrySCAN 25's 0.8) gives **15.2 in focus and 15.4 at 110 µm** on the same lens
+     ([`out/head_speed.md`](out/head_speed.md)). 316L is held by the laser's power, so the faster head doesn't help
+     it.
    - **The larger spot still matters for density.** At the 76 µm set the model's pool is 178 µm wide and 84 µm
      deep (depth/width 0.47, King 22.5 of 30). That is the edge of transition mode. Edison's review independently
      says the margin against keyhole porosity is narrow there. Its one recommended change is to **defocus to
@@ -183,8 +185,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      [doi:10.1016/j.matdes.2019.108018](https://doi.org/10.1016/j.matdes.2019.108018)) sit at **King 6–15**. The
      in-focus set's 22.5 is above them, and the 110 µm set's 13.1 is inside them.
    - **A 400 W laser** (YLM-400 + 48 V, 11.4 A) helps only with a larger spot: 18–20 cm³/h at 30 µm layers with the
-     2.5 mm collimator or f = 330 (23 with f = 330 at 40 µm layers). At the 76 µm spot it is no faster than 300 W, because King's margin and the head's
-     speed set the limit.
+     2.5 mm collimator or f = 330 (23 with f = 330 at 40 µm layers). At the 76 µm spot it is no faster than 300 W,
+     because King's margin and the head's speed set the limit.
 5. **The plate's dwell, not the laser, sets the build time to the first coupons**
    ([`build-time-by-plate-300w.png`](plots/build-time-by-plate-300w.png), [`out/thermal_300w.md`](out/thermal_300w.md)).
    The dwell is the pause each layer needs to hold the plate within 10 K, with 30–60 % of the laser energy
@@ -243,9 +245,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      400 W laser. The chamber run's new portal options, CH-16 and CH-18, keep the re-sized beam catch and pass.
    - **The rows carry their optics for the gate.** A design merged onto `gate.baseline()`, as the optimizer's
      `gatelink` does, keeps FT-1's 254 mm and 5 mm unless it restates them (since 1.8 a design that states no optics
-     fails LAS-00). So the PR rows carry `focal_length_mm` (the sheet's EFL, 331.4 mm, for the f = 330 lens; the
-     f = 420 lens row, LO-LENS-04, uses its 420.5), `beam_diameter_mm`, `m2` and `wavelength_nm`, with the gate's panel number
-     (`gate18_panel_W_cm2_0p3m`).
+     fails LAS-00). So the PR rows carry `focal_length_mm` (the sheet's EFL, 331.4 mm, for the f = 330 lens; the f =
+     420 lens row, LO-LENS-04, uses its 420.5), `beam_diameter_mm`, `m2` and `wavelength_nm`, with the gate's panel
+     number (`gate18_panel_W_cm2_0p3m`).
    - **k now rests on LINOS's own figure, not an assumed principal plane.** The fast track's lens sheet gives no
      telecentricity, but its 980 nm twin does: the 4401-526 has the same housing, the first six of its seven
      focused back-reflex positions within 0.7 mm of the 288's (the seventh, far behind the lens, 6.8 mm off), and a
@@ -286,13 +288,13 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. The
    market survey (27 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money, and
    one head as good: the air-cooled intelliSCAN III 20 (LO-HEAD-08, below).
-   - **The head, lens and card are still listed.** eBay refuses this runner, and a Google search for the head's
-     and card's item numbers found no match at 07:32Z, but PicClick's mirror of the three listings, read through the
-     rig at 08:43Z and again at 10:34Z, shows each still up with 1 left: the head at $1,286.29 (0 sold, 30-day
-     returns), the lens at $539.99, and the card now at **$340** (was $400). Check each on eBay when ordering. The backup head is solid
-     too: a second used hurrySCAN 25 in the US (LO-HEAD-02, $1,200, 1 in stock, free shipping and 30-day returns,
-     read live at 08:23Z), and PicClick shows 15 hurrySCAN 25 listings at $1,075–1,910 and RTC4 PCIe cards from
-     $340, so neither part is scarce. The backup cards are the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02,
+   - **The head, lens and card are still listed.** eBay refuses this runner, and a Google search for the head's and
+     card's item numbers found no match at 07:32Z, but PicClick's mirror of the three listings, read through the rig
+     at 08:43Z and again at 10:34Z, shows each still up with 1 left: the head at $1,286.29 (0 sold, 30-day returns),
+     the lens at $539.99, and the card now at **$340** (was $400). Check each on eBay when ordering. The backup head
+     is solid too: a second used hurrySCAN 25 in the US (LO-HEAD-02, $1,200, 1 in stock, free shipping and 30-day
+     returns, read live at 08:23Z), and PicClick shows 15 hurrySCAN 25 listings at $1,075–1,910 and RTC4 PCIe cards
+     from $340, so neither part is scarce. The backup cards are the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02,
      -04); the controls run also lists a used RTC4 on eBay.de (its `CTL-SCAN-RTC4-DE`, ≈ $500).
    - **Install the RTC4 driver on the PC before the card arrives.** The controls run read SCANLAB's current RTC4
      package (2023-11-02): drivers for Windows 10, 8 and 7, not 11, which every new PC runs. Its README has the
@@ -324,34 +326,32 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      them, and it is a GFCI circuit, where a trip stops the water. CB 154's 120 V circuits are all assigned (§1), so
      its receptacle is a question for Facilities. The mirror air needs a clean, filtered supply either way. Whether
      the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
-   - **An air-cooled head is listed for about the same money: the intelliSCAN III 20**
-     ([LO-HEAD-08](options.csv), ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US
-     seller, 1080 nm coating; PicClick's eBay mirror at 08:48 and 10:34Z). SCANLAB rates it **1,000 W at 1064 nm
-     with air cooling** at 100 % duty, water optional
-     ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:21Z), so with an air-cooled laser
-     only the beam dump needs water, and only during power checks. Its 1.0 m/s marking speed at f = 160 (0.8 for the hurrySCAN 25) raises the
-     model's AlSi10Mg rate about 10 %, to 15.4 cm³/h at 110 µm (11 % in focus, to 15.2), and cuts the three bars
-     from 5.5 to 5.0 h (30 % absorbed), because each layer then puts less heat into the plate
-     ([`out/head_speed.md`](out/head_speed.md)).
-     What it costs: a 30 or 48 V, 6 A supply instead of the fast track's ±15 V (SCANLAB's figure); the right build
-     for the card (XY2-100 Enhanced for the RTC4, SL2-100 for an RTC5), which the listing doesn't settle (its
-     description reads as generic model text: it names both builds, says the head "pairs directly with SCANLAB
-     RTC5 or RTC6", and gives "± 15V DC (max 6A) or a 30V/48V DC rail"); and a new head mount in the CAD,
-     which must hold the head's Y mirror within 23.9 mm of the lens's first surface for the rows' k 0.58 and the
-     Ø40's 0.5 mm margin (the hurrySCAN 25 as drawn: 18.6; past 31.5 mm the Ø40 fails along galvo 2). SCANLAB's
-     drawing gives the mirror spacing (25.25 mm, against 29.9) but not the mirror's height, so measure it on the
-     head. With the Y mirror where the hurrySCAN 25's is, galvo 1's k rises from 0.48 to 0.50
-     ([`out/telecentricity.md`](out/telecentricity.md)).
-     The listing's photos (read 10:46Z) show more than its text: the label reads "intelliSCAN III 20" and
-     "λ 1080 nm" but not the build, a "test passed" sticker is dated 13.02.16 (13 February 2016), and **an EOS
-     beam expander ("Strahlaufweitung 1:1.6") is bolted to its input**, so it most likely came from an EOS
-     machine or its spares, and "open box" may not mean unused. **Take the expander off and mount IPG's collimator
-     on the head.** With the expander fitted, the 5 mm beam becomes 8 mm, the spot in focus shrinks from 76 to
-     48 µm, and the 1 µW back-reflection line moves from 9.5 to 15.2 mm, past the Ø40's nearest point (57 mW into
-     the fiber's core there). The bars, T3 and Ø25 still pass, and so does the gate's panel check (858 W/cm²).
-     The older intelliSCAN 20 is rated 2,000 W air-cooled ([LO-HEAD-04](options.csv), ≈ $2,500; that listing wasn't
-     on PicClick's mirror at 08:47Z). Of 31 intelliSCAN 20 titles on PicClick's search page, 16 are the III
-     generation; the cheapest, at $499, is listed "Won't Move In X", and the next is $899.
+   - **An air-cooled head is listed for about the same money: the intelliSCAN III 20** ([LO-HEAD-08](options.csv),
+     ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US seller, 1080 nm coating;
+     PicClick's eBay mirror at 08:48 and 10:34Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100 %
+     duty, water optional ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:21Z), so with an
+     air-cooled laser only the beam dump needs water, and only during power checks. Its 1.0 m/s marking speed at f =
+     160 (0.8 for the hurrySCAN 25) raises the model's AlSi10Mg rate about 10 %, to 15.4 cm³/h at 110 µm (11 % in
+     focus, to 15.2), and cuts the three bars from 5.5 to 5.0 h (30 % absorbed), because each layer then puts less
+     heat into the plate ([`out/head_speed.md`](out/head_speed.md)). What it costs: a 30 or 48 V, 6 A supply instead
+     of the fast track's ±15 V (SCANLAB's figure); the right build for the card (XY2-100 Enhanced for the RTC4,
+     SL2-100 for an RTC5), which the listing doesn't settle (its description reads as generic model text: it names
+     both builds, says the head "pairs directly with SCANLAB RTC5 or RTC6", and gives "± 15V DC (max 6A) or a 30V/48V
+     DC rail"); and a new head mount in the CAD, which must hold the head's Y mirror within 23.9 mm of the lens's
+     first surface for the rows' k 0.58 and the Ø40's 0.5 mm margin (the hurrySCAN 25 as drawn: 18.6; past 31.5 mm
+     the Ø40 fails along galvo 2). SCANLAB's drawing gives the mirror spacing (25.25 mm, against 29.9) but not the
+     mirror's height, so measure it on the head. With the Y mirror where the hurrySCAN 25's is, galvo 1's k rises
+     from 0.48 to 0.50 ([`out/telecentricity.md`](out/telecentricity.md)). The listing's photos (read 10:46Z) show
+     more than its text: the label reads "intelliSCAN III 20" and "λ 1080 nm" but not the build, a "test passed"
+     sticker is dated 13.02.16 (13 February 2016), and **an EOS beam expander ("Strahlaufweitung 1:1.6") is bolted to
+     its input**, so it most likely came from an EOS machine or its spares, and "open box" may not mean unused.
+     **Take the expander off and mount IPG's collimator on the head.** With the expander fitted, the 5 mm beam
+     becomes 8 mm, the spot in focus shrinks from 76 to 48 µm, and the 1 µW back-reflection line moves from 9.5 to
+     15.2 mm, past the Ø40's nearest point (57 mW into the fiber's core there). The bars, T3 and Ø25 still pass, and
+     so does the gate's panel check (858 W/cm²). The older intelliSCAN 20 is rated 2,000 W air-cooled
+     ([LO-HEAD-04](options.csv), ≈ $2,500; that listing wasn't on PicClick's mirror at 08:47Z). Of 31 intelliSCAN 20
+     titles on PicClick's search page, 16 are the III generation; the cheapest, at $499, is listed "Won't Move In X",
+     and the next is $899.
    - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head
      (Raytools BG03S, [LO-KIT-02](options.csv): $4,736 and in stock, read through the rig at 08:56Z; its 100 mm
      collimator makes a 7.5–12 mm beam, which pushes the 1 µW back-reflection line from 9.5 mm out to
@@ -389,21 +389,21 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   | 400 W (L1, L1d) | 13.65 cm³/h, load 0.645 | 13.65 cm³/h, load 0.74; 348 W | 13.65, load 0.71 |
   | 300 W defocused to 110 µm | — | **14.0 cm³/h**, King 13 (not 22.5) | 14.6 |
 
-  In `_process_score` (`evaluate.py`), `head = power / 258` should use the power at the powder: 1.01 for 300 W,
-  a margin factor of 0.90 rather than 0.97. The factor stands for keyhole room, which the defocus gives better
-  than spare power: at 110 µm the set sits at King 13, inside published dense sets (King 6–15). Rates are
-  AlSi10Mg at 30 µm layers from the `PR-*-R300-AL`, `-R200-AL` and `-R300d110-AL` rows, and the slide column
-  from `sensitivity` in `out/process_results.json` (all simulation; its "no loss" rows give 13.66 and 10.7, against
-  `configurations.csv`'s 13.65 and 10.7: the spot here is 76.25 µm, there 76.2). The 400 W YLR runs the 300 W set, which the keyhole margin and the head's
-  speed hold, not the power.
+  In `_process_score` (`evaluate.py`), `head = power / 258` should use the power at the powder: 1.01 for 300 W, a
+  margin factor of 0.90 rather than 0.97. The factor stands for keyhole room, which the defocus gives better than
+  spare power: at 110 µm the set sits at King 13, inside published dense sets (King 6–15). Rates are AlSi10Mg at
+  30 µm layers from the `PR-*-R300-AL`, `-R200-AL` and `-R300d110-AL` rows, and the slide column from `sensitivity`
+  in `out/process_results.json` (all simulation; its "no loss" rows give 13.66 and 10.7, against
+  `configurations.csv`'s 13.65 and 10.7: the spot here is 76.25 µm, there 76.2). The 400 W YLR runs the 300 W set,
+  which the keyhole margin and the head's speed hold, not the power.
 - **Every laser level the optimizer has**, recomputed the same way:
   [`out/optimizer_laser_levels.csv`](out/optimizer_laser_levels.csv) (and [`.md`](out/optimizer_laser_levels.md),
   from [`optimizer_levels.py`](optimizer_levels.py)), keyed by the optimizer's level IDs. With all power on the
   powder it reproduces `configurations.csv`'s rate for all 26 levels. At 0.87 only the power-limited levels change:
-  the 200 W lasers (L1b, L1v3) drop from 10.7 to 9.05 cm³/h, the 350 W Raycus (L1v9) from 17.0 to 15.7, and the
-  QUBE AC 300 (L1v4, 77 µm spot) from 13.84 to 13.78. The other 300 W lasers keep their 13.65–13.67 at 99 % load. The 400–500 W lasers are held by the keyhole margin and the head's speed,
-  so they don't change. Defocused to 110 µm, they gain the most: 17.5 cm³/h at 400 W (King 17.5) and 20.5 at
-  500 W (King 21.9), against 14.0 at 300 W.
+  the 200 W lasers (L1b, L1v3) drop from 10.7 to 9.05 cm³/h, the 350 W Raycus (L1v9) from 17.0 to 15.7, and the QUBE
+  AC 300 (L1v4, 77 µm spot) from 13.84 to 13.78. The other 300 W lasers keep their 13.65–13.67 at 99 % load. The
+  400–500 W lasers are held by the keyhole margin and the head's speed, so they don't change. Defocused to 110 µm,
+  they gain the most: 17.5 cm³/h at 400 W (King 17.5) and 20.5 at 500 W (King 21.9), against 14.0 at 300 W.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head, and the calorimetric beam dump (L9) needs water during power checks too. The head can
   run dry (§8), but the dump can't: add the cooling run's CW-5000DI (#411, about $500, 3–5 days) for both, and a
@@ -415,11 +415,11 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   `R300c40` would fail with the LSI hardwall's rated panels. With a stainless catch the laser's power decides,
   whatever the optics: CH-12's and CH-15's 3 mm fails every route, CH-08's and CH-10's 4.8 mm every route over
   249 W, and CH-09's 6 mm the 400 W one (§7).
-- **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500, listed new and open box, air-cooled, rated 1 kW): with
-  it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the hurrySCAN 25),
-  316L is unchanged, and with an air-cooled laser only the beam dump needs water, during power checks
-  ([`out/head_speed.json`](out/head_speed.json)). Its defocused set has its own rows, `PR-<plate>-R300d110i-*`;
-  the other routes keep the hurrySCAN 25.
+- **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500, listed new and open box, air-cooled,
+  rated 1 kW): with it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the
+  hurrySCAN 25), 316L is unchanged, and with an air-cooled laser only the beam dump needs water, during power checks
+  ([`out/head_speed.json`](out/head_speed.json)). Its defocused set has its own rows, `PR-<plate>-R300d110i-*`; the
+  other routes keep the hurrySCAN 25.
 - **Two more rows to price in.** [LO-LAS-11](options.csv) is L1's seller's second YLR-400-SM-EOS at $1,299.99
   (live, 2 in stock), for the L1-type levels; L1's own price is unchanged ($2,099.99, 1 in stock, new URL).
   [LO-ISO-02](options.csv) is the one isolator that fits, if the front wants one: multiply the optics'
@@ -494,9 +494,9 @@ over its item pages even through the rig (08:58Z), so its three rows stay snippe
 and LO-CARD-01 re-checked on PicClick at 10:34Z.
 
 **Heads.** The hurrySCAN 25 stays first: it is the only 25 mm head seen near $1,500, and its rating, XY2-100 and
-±15 V supply match the fast track. The intelliSCAN III 20 is the one to buy if the head's water has to go: rated
-1 kW air-cooled, listed new and open box for about the same price, and faster, but it needs a 30/48 V supply, a new mount and the right
-interface build.
+±15 V supply match the fast track. The intelliSCAN III 20 is the one to buy if the head's water has to go: rated 1 kW
+air-cooled, listed new and open box for about the same price, and faster, but it needs a 30/48 V supply, a new mount
+and the right interface build.
 
 | Row | Head | Rating at 1064 nm | Interface, supply | Cost | Lead days | Safety | Source |
 |---|---|---|---|---:|---|---|---|
@@ -629,7 +629,8 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
   - **Mirrors 0.99:** an estimate.
   - **LINOS 0.96:** its data sheet.
   - **NIR II window 0.98:** ≤ 1 % a face, per the brief.
-  - **Cover slide 0.934 uncoated, 0.995 V-coated:** [ft1t3-optics.md §4.1](../../fast-track/process/out/ft1t3-optics.md).
+  - **Cover slide 0.934 uncoated, 0.995 V-coated:** [ft1t3-optics.md
+    §4.1](../../fast-track/process/out/ft1t3-optics.md).
 - **Build time:** layer energy, laser-on time and overheads are scaled from the repo's reference scans of each plate.
   - **Ø40 and three bars:** `process_model.BUILDS`.
   - **Ø25 (estimate):** two 8 mm cubes, scaled from the Ø40's contour share.
@@ -664,9 +665,10 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
     OCO Industrial, the Raytools store, JPT's distributor and PicClick (its search pages; one "Popular" page
     returned an HTTP error at 06:54Z).
   - **Blocked or failed, so stopped:** manualshive (a bot check), manuals.online, Equipt and Machinio (404 or
-    errors); AliExpress (a sign-in dialog over the item page, 08:58Z); Langer Engineering's IPG shop page, which
-    the robot build's lead-time lookups list for new or refurbished YLRs (HTTP 500 through the rig at 10:09Z, as in
-    those lookups on 2026-11-25 and the fast track's reads on 2026-12-11). LabX's search doesn't take a link, so it wasn't searched.
+    errors); AliExpress (a sign-in dialog over the item page, 08:58Z); Langer Engineering's IPG shop page, which the
+    robot build's lead-time lookups list for new or refurbished YLRs (HTTP 500 through the rig at 10:09Z, as in those
+    lookups on 2026-11-25 and the fast track's reads on 2026-12-11). LabX's search doesn't take a link, so it wasn't
+    searched.
   - **Prices not published:** the new IPG and SPI prices are estimates scaled from IPG's 500 W single-mode
     budgetary quote.
 
