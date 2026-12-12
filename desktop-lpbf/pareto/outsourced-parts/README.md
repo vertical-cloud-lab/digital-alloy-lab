@@ -4,7 +4,7 @@ BYU only assembles: every custom piece of the fast-track machine (MK-01 to MK-30
 [`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json)) is bought from an outside shop or a catalog, and
 BYU does at most drill-press and hand work. This folder finds the cheapest route for each piece that arrives in
 time, prices what simplifying a piece saves, and fits price and lead time to the piece's machining so an unquoted
-variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 671 rows, the shared
+variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 672 rows, the shared
 Pareto format, plus 7 bundle rows).
 
 ## Answer
@@ -140,10 +140,9 @@ and tapping a radial set screw, side heater holes, the clamp-screw hole across a
 assembly hours for a laser-cut stack ([`flat/out/hours_flat.csv`](../../fast-track/flat/out/hours_flat.csv), less
 its CAM), and about an hour of finishing a printed metal part. Through FT-1 the picks add up to 27.9 hours.
 Most of it is drill press, taps, a cut-off disc and file for MK-06a-S2's notches, the six M5 holes in the laser-cut
-gussets' edges, and potting. Two pieces go
-further. MK-10a's two seams need a 0.8 mm slitting saw with the tube in a fixture, as drawn too: PR 379's quote of
-it was for the unslit tube. MK-03s and MK-24s, the Macor standoffs, need a diamond saw and a drill, as the fab plan
-already had them.
+gussets' edges, and potting. Two pieces go further. MK-10a's two seams need a 0.8 mm slitting saw with the tube in
+a fixture, as drawn too: PR 379's quote of it was for the unslit tube. MK-03s and MK-24s, the Macor standoffs, need
+a diamond saw and a drill, as the fab plan already had them.
 
 ## Method
 
@@ -169,11 +168,13 @@ Run them in that order. The quotes themselves were run with
   closed Dec 24, 25 and 31 and Jan 1; vendors close Dec 24, 25 and Jan 1. For the fresh quotes, where Xometry showed
   an "arrives by" date for the same price, that date is used (read on a Saturday, so it holds for a Monday order
   before the cut-off). Otherwise it's PR 379's rule: production days from Xometry's own record plus 1 to 4
-  shipping days by tier. The high end adds two business days.
+  shipping days by tier. OSH Cut ships from Vineyard, Utah: its ship date plus one business day. Catalog leads are
+  estimates (ground from the vendor's state). The high end adds two business days.
 - **Costs** are the vendor's price at the quantity FT-1 needs, with shipping where the vendor shows it. Xometry's
   include shipping; OSH Cut's order charge and JLCCNC's UPS are rows of their own (`part_numbers = order`). Low is
-  the price; high is ×1.09 for Xometry (PR 379 saw that spread between quotes) and ×1.5 for a quote made without
-  the drawing's tolerances. Predictions and the raised expedite rows carry the fit's leave-one-out band.
+  the price; high is ×1.09 for Xometry (PR 379 saw that spread between quotes), ×1.05 for the laser-cut parts,
+  ×1.1 to ×1.5 for a catalog part whose shipping wasn't shown, and ×1.5 for a quote made without the drawing's
+  tolerances. Predictions and the raised expedite rows carry the fit's leave-one-out band.
 - **Need dates** come from [`lean/README.md`](../../fast-track/lean/README.md)'s early-end plan: S1 and S2 Dec 30,
   FT-0 Jan 4, FT-1 Jan 6 (FT-1T3 and FT-1V given FT-1's).
 - **Safety** (`safety_pass`): a piece in the beam enclosure, on the argon boundary or touching aluminum powder must
@@ -186,9 +187,12 @@ Run them in that order. The quotes themselves were run with
 ## Limits
 
 - **Xometry quotes are instant quotes.** A person may still review an order, and an instant price can change. The
-  as-drawn control held steady day to day at economy and standard.
+  as-drawn control held steady day to day at economy and standard. On one line Xometry's own drawing check
+  disagreed: MK-21a-S's thread count (1, its SM1 thread, entered by hand) was marked as not matching the drawing
+  ([`out/xometry/results/391-f-ports.json`](out/xometry/results/391-f-ports.json)). That line is the most likely
+  to be re-priced at order.
 - **Economy at zero slack.** Through FT-1 at the planned dates, several picks arrive on the need date itself. With
-  two business days of slack the total is $6,675.39 (the table above).
+  two business days of slack the total is $6,209.94 (the table above).
 - **The flat parts' prices are from Dec 11** (the flat study's OSH Cut set cart and SendCutSend's configurator) and
   were not re-read here. OSH Cut's line prices leave out its order charge, which is added once. MK-09g and MK-15d,
   which the flat study didn't have, were read on Dec 12.
@@ -202,9 +206,10 @@ Run them in that order. The quotes themselves were run with
 - **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's
   instant price is reviewed by a person within 2–4 hours and had no tolerances, so it counts only as a floor. Wire
   EDM wasn't quoted separately: MK-24's EDM bore and slot are inside Xometry's CNC price. Nor was extrusion cut to
-  length: no piece is a plain extrusion, and the nearest, MK-10a's tube, would put lathe facing at BYU. Some catalog
-  replacements weren't priced: an 80/20 bracket for MK-09c (the flat SendCutSend part is $27.28) and a bulkhead
-  fitting for MK-07.
+  length: no piece is a plain extrusion, and the nearest, MK-10a's tube, would put lathe facing at BYU. Two catalog
+  replacements weren't priced: an 80/20 bracket for MK-09c (the flat SendCutSend part is $27.28 for all four, so
+  there is little to gain) and a stock fitting for MK-07, which is a rod gland carrying two AS568-112 rod seals and
+  a face seal rather than a plain bulkhead.
 - **Two variants carry a judgment that FT-0 should confirm.** MK-19b-S and MK-21a-S seal their O-ring faces at 0.05
   flatness instead of 0.02. The O₂ monitor and a leak-down test at FT-0 would show a leak. MK-05-S's Ø39.60 substrate leaves
   0.2 mm a side in the Ø40.00 bore instead of 0.1 mm. The heater plate guides it and the rope seals below it, but

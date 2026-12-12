@@ -1,6 +1,6 @@
 # The best outside route for each piece (issue 391)
 
-From `options.csv`: per piece, the cheapest vendor quote made with the drawing's fits in front of the vendor (Xometry as drawn or simplified; OSH Cut and SendCutSend for the flat redesign) that passes safety, covers the quantity and arrives by the piece's need date (lean/README.md's early-end dates, from a Monday Dec 14 order). Simplified variants compete for their base piece. Lab-made rows are left out. Utah sales tax is not added (Xometry's quotes do not show it; OSH Cut's line prices exclude it).
+From `options.csv`: per piece, the cheapest vendor quote made with the drawing's fits in front of the vendor (Xometry as drawn or simplified; OSH Cut and SendCutSend for the flat redesign; OSH Cut for MK-09g and MK-15d; catalog parts) that passes safety, covers the quantity and arrives by the piece's need date (lean/README.md's early-end dates, from a Monday Dec 14 order). Simplified variants compete for their base piece. Lab-made rows are left out. Utah sales tax is not added (Xometry's quotes do not show it; OSH Cut's line prices exclude it).
 
 | scope | pieces with an in-time quote | parts $ | order charges $ | total $ | BYU hours | latest in hand (days after Dec 14) | no in-time quote |
 |---|---|---|---|---|---|---|---|
