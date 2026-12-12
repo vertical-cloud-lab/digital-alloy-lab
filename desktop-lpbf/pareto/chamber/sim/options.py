@@ -233,7 +233,7 @@ def options():
         11.5, "as CH-02 without the extra latch hole, plus cutting 2 floor studs (estimate)",
         {**m1, "interior_mm": "about 400 x 300 x 200 (16x12x8 in. box; door 360 x 264 per the AutomationDirect drawing)", **w16, "beds_fit": BED_W16, "fit": FIT_W16,
          "frame_first_mode_hz": 55.4, "frame_first_mode_head_only_hz": 62.0, "frame_first_mode_range_hz": "as CH-02", "frame_basis": "repo: configurations README section 4 (stiffer frame)", "frame_ok": False},
-        "simulation", "https://www.automationdirect.com/adc/shopping/catalog/enclosures/", "2026-12-12T06:58Z",
+        "simulation", "https://www.automationdirect.com/pn/SSN4161208", "2026-12-12T07:06Z",
         "Same size as the Saginaw; the 4-clamp door removes the one-latch weakness (14 ga and the return depth assumed; the door's real section is in the STEP). Frame as CH-02.")
 
     # ---- CH-05: 20x16x8 box with 4 clamps, welded wider gantry
@@ -248,7 +248,7 @@ def options():
          **purge("box20168"), **w20,
          "frame_first_mode_hz": 65.0, "frame_first_mode_head_only_hz": None, "frame_first_mode_range_hz": "estimate 58-75: the welded g4b's 74.7 Hz less about 10-20 % for the longer spans (not simulated)",
          "frame_basis": "estimate scaled from the repo's rigid-joint g4b result", "frame_ok": True},
-        "estimate", "https://www.automationdirect.com/adc/shopping/catalog/enclosures/", "2026-12-12T06:58Z",
+        "estimate", "https://www.automationdirect.com/pn/SSN4201608", "2026-12-12T07:05Z",
         "Room for an overflow bin and a wider recoater; 16 L more argon per purge than the 16x12 box. The widened weldment is not simulated.")
 
     # ---- CH-06: Saginaw 16x14x8 CHNF (2 clamps, continuous hinge), g4b
@@ -262,7 +262,7 @@ def options():
         {**m1, "interior_mm": "about 410 x 356 x 192 (only 192 mm usable depth, 19 mm less than FT-1's box: the window-to-bed stack must be checked)", "beds_fit": BED_WIDE,
          **purge("box16148"), **s16, "frame_first_mode_hz": 55.4, "frame_first_mode_head_only_hz": 62.0, "frame_first_mode_range_hz": "as CH-02",
          "frame_basis": "repo: configurations README section 4 (stiffer frame)", "frame_ok": False},
-        "simulation", "https://www.automationdirect.com/adc/shopping/catalog/enclosures/", "2026-12-12T06:58Z",
+        "simulation", "https://www.automationdirect.com/pn/SCE-16148CHNFSS", "2026-12-12T06:58Z",
         "16 ga door; 2 clamps on the latch side. Depth is tight: check the bed stack against the 192 mm.")
 
     # ---- CH-07: Ideal Vacuum 12 in. cube (FT-1V) with the head on a closed riser on its top plate
@@ -444,7 +444,7 @@ def options():
                         "one spring set, so the middle case is probably low for these edges; measured bolt-in-channel stiffness (20-32 kN/mm per M10, Macillo 2013 "
                         "via Edison) is between middle and stiff for a single bolt",
          "frame_ok": bool((pf.get("middle") or 0) >= 60), "lid_opening": "as FT-1 (the lid's swing is limited by the head and camera, about 24-26 degrees); see out/fit_checks.md"},
-        "simulation", "https://www.automationdirect.com/adc/shopping/catalog/enclosures/", "2026-12-12T06:58Z",
+        "simulation", "https://www.automationdirect.com/pn/SSN4161208", "2026-12-12T07:06Z",
         "The plates act as shear walls; the open front lets the head plate swing sideways about the back wall (the open portal's first mode), which the front frame closes.")
 
     # ---- CH-17: stock 20x16x10 box standing upright (door at the front), head on a closed riser on a stiffened top
@@ -470,7 +470,7 @@ def options():
              frame_ok=bool((ub.get("middle") or 0) >= 60), lid_opening="front door, full swing",
              feedthroughs="IP68 glands and bulkheads in the side walls", vacuum_capable="no",
              laser_enclosure="304 1.9 mm; Class 1 with the door switched; riser panels bolted"),
-        "simulation", "https://www.automationdirect.com/adc/shopping/catalog/enclosures/", "2026-12-12T07:45Z",
+        "simulation", "https://www.automationdirect.com/pn/SSN4201610", "2026-12-12T07:06Z",
         "The cheapest stock box that takes the T3 deck standing up. Its head mount is marginal: 53-67 Hz at middle joints, depending on how the box's thin walls are modeled. Those walls' own panel modes, near 72 Hz, set a ceiling unless the box is stiffened.")
 
     return O
