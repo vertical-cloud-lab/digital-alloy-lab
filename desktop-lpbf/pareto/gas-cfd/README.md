@@ -6,15 +6,26 @@ Pareto runs. **Work in progress: the answer section is filled in as the studies 
 
 ## Answer
 
-**Don't buy a jet nozzle: have an even slot laser-cut or printed.** No stock air knife, flat-fan row or drilled-hole
-row gave a good sheet over the T3 bed, and each was worse than the current nozzle. The family that works is a slot
-with an even exit, which a perforated-sheet or porous face in a laser-cut stack, or a DMLS nozzle with a printed
-straightener, can make. The best slot found here is a 128 × 5 mm slot with the deck as its floor, its exit 15 mm
-before the plate, at 100 L/min of argon. On three meshes it peaks at 0.079–0.083 Pa on the plate, against the 0.118 Pa
-at which 63 µm powder lifts. It puts 69–82 % of the plate at 2.5 m/s or more 3 mm up and catches all the fume.
-Built as a laser-cut stack with a perforated face ([`GAS-T3-OPT-PERF-LASER`](options.csv)), it costs about $310 and
-takes about a week; in DMLS ([`GAS-T3-OPT-DMLS`](options.csv)) it costs about $210 and takes 16 days. Both prices
-are estimates from the nearest quoted parts, since the parts need a new drawing.
+**Don't buy a jet nozzle. For the T3, have an even slot laser-cut or printed to the sweep's best shape. For the Ø40,
+keep FT-1's flat parts and run them at 32.4 L/min.**
+
+- **The bought jets fail.** No stock air knife, flat-fan row or drilled-hole row gave a good sheet over the T3 bed.
+  Each was worse than the current nozzle on fume, on shear, or on both.
+- **The T3: the sweep's best slot.** The family that works is a slot with an even exit, which a perforated-sheet or
+  porous face in a laser-cut stack, or a DMLS nozzle with a printed straightener, can make. The best found here is a
+  128 × 5 mm slot with the deck as its floor, its exit 15 mm before the plate, at 100 L/min of argon:
+  - it peaks at 0.079–0.083 Pa on the plate on three meshes, against the 0.118 Pa at which 63 µm powder lifts;
+  - 69–82 % of the plate is at 2.5 m/s or more 3 mm up, and all the fume is caught;
+  - as a laser-cut stack with a perforated face ([`GAS-T3-OPT-PERF-LASER`](options.csv)) it costs about $310 and
+    takes about a week; in DMLS ([`GAS-T3-OPT-DMLS`](options.csv)) about $210 and 16 days. Both are estimates from
+    the nearest quoted parts, since the parts need a new drawing.
+- **The Ø40: the same flat parts, more argon.** FT-1's flat MK-11 parts ([`GAS-D40-MK11-OSHCUT-32`](options.csv):
+  OSH Cut, about $110 and 5 days, as now) at 32.4 L/min instead of 27:
+  - put 90–92 % of the plate, and all of the Ø30 build area, at 2.5 m/s;
+  - give 0.085–0.088 Pa over the build area, though the plate's rim reaches 0.10–0.11 Pa.
+
+  The sweep's recipe drawn for the Ø40 ([`GAS-D40-OPT-OSHCUT`](options.csv): about $160 and a week) keeps the whole
+  plate at 0.08 Pa.
 
 Every number below is from a three-mesh study in [`out/studies/`](out/studies/); the tables are in
 [`out/report.md`](out/report.md).
