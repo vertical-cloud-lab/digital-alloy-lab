@@ -401,6 +401,7 @@ C = dict(
     water="#3d8fd1", gas="#6cb6e0", thor="#1d1f22", epoxy="#2b2420", mon="#8a4fbf", cable="#202326", peek="#cdb88f",
     satin="#b4ada2", brass="#b8963c",   # #407: the hurrySCAN's satin stainless cover and brass push-in bodies (photos)
     anodized="#232528",                 # #407: black anodized aluminum (the LINOS lens's barrel)
+    silver="#d3d8dc",                   # #407: a protected silver mirror (the CCM1-P01's MRA25-P01)
 )
 
 
@@ -1235,7 +1236,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # brace, so (#363's merge) MK-22a stands 17 mm off the block's back face on two standoffs in its upper M4
         # holes, a 30 mm cage cube on its -x face turns the light up with a 45 deg mirror, and the branch (tube,
         # filters, lens, cage, ST1XY-S, PDA36A2) stands on the cube's top
-        g4, c4 = 17.0, 41.0
+        g4, c4 = 17.0, MOP.CCM1["a"]               # #407: the CCM1-P01 is a 38.1 cube (Thorlabs' STEP); was 41 est.
         xp4 = xb0 - g4
         r4 = MOP.photodiode_parts((xp4, y_in, z_in))[0]
         nm, sh, ck, pid, op = r4[0]
@@ -1244,13 +1245,21 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             comp([cyl(3.0, (xb0 - g4, y_in + s4 * 22.0, z_in + 22.0), "x", g4) for s4 in (-1.0, 1.0)]), C["ss"],
             "MK-22", "monitoring")
         xc4 = xp4 - 8.0 - c4 / 2
-        cb4 = box(xc4 - c4 / 2, xc4 + c4 / 2, y_in - c4 / 2, y_in + c4 / 2, z_in - c4 / 2, z_in + c4 / 2)
-        cb4 = cb4.cut(cyl(12.8, (xc4 + c4 / 2 + 1, y_in, z_in), (-1.0, 0.0, 0.0), c4 / 2 + 1)).cut(
-            cyl(12.8, (xc4, y_in, z_in), "z", c4 / 2 + 1))
-        add("Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, "
-            "est.; MON4)", cb4, C["thor"], "MON4", "monitoring")
-        for nm, sh, ck, pid, op in MOP.photodiode_parts((xc4, y_in, z_in + c4 / 2), axis=(0.0, 0.0, 1.0),
+        cb4, mr4 = MOP.ccm1_p01()                         # its ports face +x (in) and +z (out), as the branch runs
+        add("Photodiode branch fold: Thorlabs CCM1-P01 30 mm cage cube, its SM1 ports to MK-22a and up (MON4)",
+            cb4.translate(V(xc4, y_in, z_in)), C["thor"], "MON4", "monitoring")
+        add("Photodiode branch fold mirror: Thorlabs MRA25-P01, protected silver, in the CCM1-P01 (MON4)",
+            mr4.translate(V(xc4, y_in, z_in)), C["silver"], "MON4", "monitoring")
+        # #407: the branch is built to stand on MK-22a: the SM1L15's body on the plate's 8 mm face with its male end in
+        # the plate's bore, the ER2s 4 mm into the plate's holes. On the cube the tube's male end goes into the top port
+        # and its body sits on the cube's face, so the branch stands 8 lower than it was (it floated 8 above the cube),
+        # and the rods end on the cube's face (their 4-40 studs in its cage holes): 4 shorter than on MK-22a, 41
+        zc4 = z_in + c4 / 2                                       # the cube's top face
+        for nm, sh, ck, pid, op in MOP.photodiode_parts((xc4, y_in, zc4 - MOP.MK22["t"]), axis=(0.0, 0.0, 1.0),
                                                         up=(-1.0, 0.0, 0.0))[0][1:]:
+            if nm.startswith("Photodiode branch cage"):
+                sh = sh.cut(box(xc4 - c4, xc4 + c4, y_in - c4, y_in + c4, zc4 - 20.0, zc4))
+                nm = nm.replace("cut to 45 (4)", "cut to 41 (4), on the cube")
             add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
     # ---------------- S1: target on the deck plate, the deck on the support rails ----------------
