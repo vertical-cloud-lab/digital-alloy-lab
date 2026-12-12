@@ -1,44 +1,40 @@
 {
  "file": "decision.mp4",
- "seconds": 1614.97,
- "bytes": 107758773,
+ "seconds": 1719.57,
+ "bytes": 112888548,
  "video": "h264 High, 1920 x 1080, 30/1 fps, yuv420p",
  "audio": "aac LC, 48000 Hz, 1 channel",
  "loudness": {
   "integrated_lufs": -16.3,
   "range_lu": 3.2,
-  "true_peak_dbfs": -1.0
+  "true_peak_dbfs": -0.8
  },
  "black_stretches": [],
  "heard_back": {
-  "words_meant": 4556,
-  "words_heard": 4333,
-  "match": 0.9259,
-  "differences": 206,
+  "words_meant": 4884,
+  "words_heard": 4605,
+  "match": 0.9219,
+  "differences": 240,
   "differences_of_4_words_or_more": [
    {
     "meant": "f t zero f t one f t one t three",
-    "heard": "ft 0 ft 1 ft 1 t3"
-   },
-   {
-    "meant": "f t one v",
-    "heard": "ft 1v"
+    "heard": "ft0 ft1 ft1 t3"
    },
    {
     "meant": "and a half thousand dollars f t one t three",
-    "heard": "500 ft 1t3"
+    "heard": "500 ft1 t3"
    },
    {
-    "meant": "a half thousand dollars and f t one v",
-    "heard": "ft 1v"
+    "meant": "a half thousand dollars and f t one",
+    "heard": "ft1"
    },
    {
     "meant": "and a half thousand dollars",
     "heard": "500"
    },
    {
-    "meant": "y l r three hundred",
-    "heard": "ylr 300"
+    "meant": "y l r three hundred a c",
+    "heard": "ylr 300 s1"
    },
    {
     "meant": "c b one fifty four",
@@ -54,15 +50,19 @@
    },
    {
     "meant": "f t one t three",
-    "heard": "ft 1 t3"
+    "heard": "ft1 t3"
    },
    {
     "meant": "eh f t one",
-    "heard": "a ft 1"
+    "heard": "a ft1"
    },
    {
     "meant": "f t one t three",
-    "heard": "ft 1 t3"
+    "heard": "ft1t3"
+   },
+   {
+    "meant": "",
+    "heard": "5 the plate is at 0"
    },
    {
     "meant": "twenty four oh six",
@@ -71,6 +71,10 @@
    {
     "meant": "one and a half",
     "heard": "1 5"
+   },
+   {
+    "meant": "f t one v",
+    "heard": "ft1v"
    },
    {
     "meant": "f t one t three",
@@ -101,7 +105,7 @@
     "heard": "a ft1"
    }
   ],
-  "last_speech_ends_s": 1612.0,
-  "track_s": 1615.0
+  "last_speech_ends_s": 1716.5,
+  "track_s": 1719.6
  }
 }

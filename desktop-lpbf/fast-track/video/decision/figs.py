@@ -741,7 +741,7 @@ def decide_slides():
              small=estimates_line()),
         "The sources, the data, and what is still an estimate are in the description, with what this version "
         "corrects. It replaces versions 2 and 3. Thank you for watching.")
-    S[-1]["min_s"] = 11.0               # about 2.5 s of the end card after the last word (v3 ended 0.4 s after it)
+    S[-1]["tail"] = 2.6                 # the end card holds 2.6 s after the last word, however long the line is
     return S
 
 

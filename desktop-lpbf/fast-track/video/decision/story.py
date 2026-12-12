@@ -85,9 +85,10 @@ def slides():
     import figs
     S = []
 
-    def add(id, chapter, title, kind, spec, narration, beats=None, min_s=None):
+    def add(id, chapter, title, kind, spec, narration, beats=None, min_s=None, tail=None):
         S.append(dict(id=id, chapter=chapter, title=title, kind=kind, spec=spec, narration=narration,
-                      **({"beats": beats} if beats else {}), **({"min_s": min_s} if min_s else {})))
+                      **({"beats": beats} if beats else {}), **({"min_s": min_s} if min_s else {}),
+                      **({"tail": tail} if tail else {})))
 
     # ------------------------------------------------------------------------------------------ 0 the decision
     add("title", "intro", "", "hero",
