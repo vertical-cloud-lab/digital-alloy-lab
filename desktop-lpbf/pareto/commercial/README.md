@@ -60,8 +60,9 @@ constants are given as published.
    - Only the Scrap 1, the SnowPod, the Metal 1.0, the FastForm X1 ($58,500), the MX100 ($61,500) and the Matrix SLM
      120D ($64,000) cost less than the knee; Lasefinity's FusionX costs about the same ($65,000, $250 more). Of the
      machines that cost less than FT-1T3, those that make E8 bars flat are the Metal 1.0 and the Scrap 1 (29.2 and
-     39.7 weeks out; the Metal 1.0 with a 60 W diode), the FusionX (13.9 weeks; the maker's list price), the Matrix SLM 120D (15.9 weeks; an Alibaba
-     listing) and the Turkish Mlab by ocean ($69,000, 18.6 weeks; it may be gone). The X1, the MX100 and the SnowPod
+     39.7 weeks out; the Metal 1.0 with a 60 W diode), the FusionX (13.9 weeks; the maker's list price), the
+     Matrix SLM 120D (15.9 weeks; an Alibaba listing) and the Turkish Mlab by ocean ($69,000, 18.6 weeks; it may be
+     gone). The X1, the MX100 and the SnowPod
      fit a bar only tilted. The MX120 and the MX100 PRO cost about the same as FT-1T3 ($73,000) and take 12 weeks.
      The optimizer's runs so far predate the FusionX and A30 rows (found by this run's retry at 10:59 and 11:15
      UTC) and the retry's updates to the SnowPod and Metal 1.0 rows (11:45 and 11:52).
