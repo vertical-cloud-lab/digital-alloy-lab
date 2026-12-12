@@ -621,7 +621,7 @@ on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `st
 | `push4` | the heap push at CG 4 on L3's line: is D_y independent of parcel size? | ~0.25 M |
 | `doser4` | the line tube at CG 4 over a deck at 20 mm/s: the line's CV with parcels 2.75× finer | ~0.2–0.4 M |
 
-**The first ORC runs (12 December 2026): the cases now start, but no result is in yet.**
+**The first ORC runs (12 December 2026): all three cases now run, but no result is in yet.**
 
 - **At first every case heated up and aborted,** with particles at 7–24 m/s, then a non-finite force or the 50 m/s
   limit. Ten variants (twelve runs) didn't cure it, #346's contact model among them.
@@ -631,10 +631,13 @@ on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `st
 - **With the faces wound outward:**
   - the real-size `strip` smoke run completes, with DEME's Hertz model and with #346's JKR model;
   - `push4` completes with #346's JKR model (zero adhesion, the rolling spring capped at 0.15 of its explicit limit).
-- **Running on ORC past this session:** the full `strip` (real size, 4 mm wide, the whole 112 mm stroke, ~17 h) and
-  `push4` (~1 h).
-- **`doser4` waits on its tube mesh.** It has the same kind of fault: the bore wall's normals point away from the
-  powder inside it. LIGGGHTS treats mesh walls as two-sided, which is why the runner never noticed.
+- **`doser4`'s tube mesh had the same kind of fault.** The bore, the funnel and the flights' inner edges had their
+  normals out of the powder, and both faces of each flight pointed up. LIGGGHTS treats mesh walls as two-sided, which
+  is why the runner never noticed. `orc/make_inputs.py` now winds every face toward the powder (in the patch below),
+  and the smoke run completes: 0.5 s at 120 rpm, with 8,500 of 148,000 parcels out of the exit. A few parcels (up to
+  9) still reach 1–4 m/s near the first flight's lower end, where it sits on the funnel's shelf.
+- **Running on ORC past this session:** the full `strip` (real size, 4 mm wide, the whole 112 mm stroke, ~17 h),
+  `push4` (~1.3 h) and `doser4` (62 mm of gantry travel, ~1.3 h).
 
 [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) has the runs, the fixes (as a patch to `orc/`), the job
 IDs and how to fetch them. Until those runs are back, the coarse-grained results above are unchecked at real size and
@@ -903,10 +906,10 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
   Then #346's bench check 3 for the pulsed hopper.
 - **The GPU runs' results.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole stroke,
   the heap push at CG 4 and the line tube at CG 4.
-  - The strip (job 16313676) and the push (job 16313638) were running on ORC at the end of 12 December 2026. Fetch
-    them and compare them with §2.3 and §2.4, as [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md)
-    describes.
-  - The line tube needs its mesh's faces wound toward the powder first.
+  - The strip (job 16313676), the push (job 16313638) and the line tube (job 16314104) were running on ORC at the end
+    of 12 December 2026. Fetch them and compare them with §2.2–2.4 (the line tube against L4), as
+    [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) describes.
+  - Check the line tube's frames for the few fast parcels its smoke run had near the first flight's lower end.
   - The fixes are in [`out/doser-line/orc/orc_fixes.patch`](analysis/out/doser-line/orc/orc_fixes.patch). To smoke-test,
     run `SBATCH_PARTITION=m9g SBATCH_GPUS=1 EXTRA_ARGS="--E 1e6 --jkr" DEME_ROLL_CAP=0.15 bash orc/orc_doser.sh smoke`
     on an ORC login node.

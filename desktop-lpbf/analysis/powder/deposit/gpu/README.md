@@ -186,7 +186,7 @@ exactly.
   spreading tail and the motor-on spreading stroke.
 - **Mesh normals must face the powder.** DEME takes a triangle's normal for the outside, where LAMMPS and LIGGGHTS
   treat mesh walls as two-sided. #354's doser cord was wound inside out, and every doser case heated up until it was
-  fixed (`out/doser-line/orc/README.md`). The wall meshes here (`deme_common.write_obj`) face outward: 12 of 12 faces
+  fixed; its auger tube had most faces the wrong way too (`out/doser-line/orc/README.md`). The wall meshes here (`deme_common.write_obj`) face outward: 12 of 12 faces
   for a box.
 - Mirror planes instead of periodic boundaries: W = 0.25 and 0.5 mm are compared for the motor-on hopper.
 - Wall motion is set from the host every 0.1 ms (piecewise-constant velocity, exact position at each update).

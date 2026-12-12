@@ -536,3 +536,79 @@
           sbatch --export=ALL "$HERE/deme_doser.sbatch")
      done
      ;;
+--- a/desktop-lpbf/analysis/doser-line/orc/make_inputs.py
++++ b/desktop-lpbf/analysis/doser-line/orc/make_inputs.py
+@@ -14,18 +14,71 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "dem")))
+ import doser_dem as dd  # noqa: E402
+-from auger_geometry import AugerParams, auger_triangles  # noqa: E402
++from auger_geometry import AugerParams, _r_in, _r_out, auger_triangles  # noqa: E402
+ 
+ OUT = os.path.normpath(os.path.join(HERE, "..", "out", "dem"))
+ MICRO = dict(bore_r=5.0, core_r=2.0, pitch=5.0, flight_t=1.2, n_turns=6, feed_h=4, funnel_h=6.0, funnel_top_r=4.3,
+              exit_r=1.25, n_theta=40, dr=1.0, starts=2)
+ 
+ 
++def _in_flight(P, pts):
++    """True where a point (twin frame, mm) lies inside a flight, as _helical_flight builds it."""
++    x, y, z = pts.T
++    r, ang = np.hypot(x, y), np.arctan2(y, x)
++    lead = P.pitch * P.starts
++    z_start = max(P.flight_z0, P.tip_z0) if P.flight_into_funnel else P.funnel_h
++    phi0, phi1 = -2 * np.pi * (P.funnel_h - z_start) / lead, 2 * np.pi * P.n_turns / P.starts
++    inside = np.zeros(len(pts), bool)
++    for k in range(P.starts):
++        phi = ang - 2 * np.pi * k / P.starts
++        m = np.floor((2 * np.pi * (z - P.funnel_h) / lead - phi) / (2 * np.pi))
++        phi = phi + 2 * np.pi * m                            # the turn whose bottom face lies just below the point
++        dz = z - (P.funnel_h + lead * phi / (2 * np.pi))
++        inside |= (dz >= 0) & (dz <= P.flight_t) & (phi >= phi0) & (phi <= phi1)
++    rin, rout = _r_in(P, z), _r_out(P, z)
++    return inside & (r >= rin) & (r <= rout)
++
++
++def _solid(P, pts):
++    """True where a point (twin frame, mm) is in the tube wall or a flight, not in the space the powder fills."""
++    r, z = np.hypot(pts[:, 0], pts[:, 1]), pts[:, 2]
++    return (r > _r_out(P, z)) | _in_flight(P, pts)
++
++
++def face_the_powder(P, tris, eps=0.1):
++    """Wind every triangle so its normal points into the powder. DEME takes a triangle's normal for the outside of
++    the wall and treats a sphere on the other side as deep inside it (LIGGGHTS takes walls as two-sided, so the
++    generator never cared): auger_triangles winds the bore, shelf, cone, throat and inner flight edge with their
++    normals out of the powder, and both flight faces upward (ORC, 2026-12-12, digital-alloy-lab PR 355's branch)."""
++    tris = np.array(tris, float)
++    c = tris.mean(axis=1)
++    n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
++    n /= np.linalg.norm(n, axis=1, keepdims=True)
++    flip, unsure = np.zeros(len(tris), bool), np.ones(len(tris), bool)
++    # probe each side at eps, then closer for the faces still unsure: where the first flight leaves the shelf, the
++    # wedge between them is thinner than eps, and a shelf or flight face left wound the wrong way there threw spheres
++    # out of the funnel (ORC smoke, 2026-12-12)
++    for e in (eps, eps / 3, eps / 10, eps / 30, eps / 100):
++        front, back = _solid(P, c + e * n), _solid(P, c - e * n)
++        flip |= unsure & front & ~back
++        unsure &= front == back
++    # both sides solid or both open (bore faces where a flight meets the wall, the open ends): point the outer
++    # wall inward and leave the rest
++    r = np.hypot(c[:, 0], c[:, 1])
++    wall = unsure & (r >= _r_out(P, c[:, 2]) - 2 * eps)
++    radial = (n[:, 0] * c[:, 0] + n[:, 1] * c[:, 1]) / np.maximum(r, 1e-12)
++    flip |= wall & (radial > 0)
++    tris[flip] = tris[flip][:, [0, 2, 1]]
++    print(json.dumps(dict(faces=len(tris), flipped=int(flip.sum()), unsure=int(unsure.sum()),
++                          unsure_wall=int(wall.sum()))))
++    return tris
++
++
+ def main():
+     os.makedirs(OUT, exist_ok=True)
+     P = AugerParams(**MICRO)
+     a = math.radians(22.5)
+-    tris = auger_triangles(P)                            # twin frame, mm
++    tris = face_the_powder(P, auger_triangles(P))        # twin frame, mm, normals into the powder
+     W = dd.to_world(tris.reshape(-1, 3), a).reshape(tris.shape) * 1e-3
+     with open(os.path.join(OUT, "micro_tube_world.obj"), "w") as f:
+         for t in W:

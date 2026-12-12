@@ -10,10 +10,12 @@
   found it: only the run without the cord stayed calm.
 - **With the mesh fixed,** the `strip` smoke run completes, with DEME's Hertz model and with #346's JKR model. So does
   `push4` with #346's JKR model and its rolling cap.
+- **`doser4`'s tube mesh had the same kind of fault** in most of its faces (item 4 below). With every face wound toward
+  the powder, its smoke run completes too.
 - **Running past this session:**
   - the full real-size `strip`, job 16313676, ~17 h;
-  - the full `push4`, job 16313638, ~1 h.
-- **Not run yet: `doser4`.** Its tube mesh has the same kind of fault (see "Next steps").
+  - the full `push4`, job 16313638, ~1.3 h (24 frames over its 3 s stroke);
+  - the full `doser4`, job 16314104, ~1.3 h (3.1 s at 120 rpm, 62 mm of gantry travel).
 - No doser result is in yet, so the runner's coarse-grained results in `doser-line.md` are still unchecked at real
   size and at CG 4.
 
@@ -27,8 +29,8 @@
 
 ## What had to change before the cases would start
 
-All of this is in [`orc_fixes.patch`](orc_fixes.patch), against `deme_doser.py` and `orc_doser.sh` as they are on
-#354's branch (identical on PR 355's branch). Apply it with `git apply desktop-lpbf/analysis/out/doser-line/orc/orc_fixes.patch`.
+All of this is in [`orc_fixes.patch`](orc_fixes.patch), against `deme_doser.py`, `orc_doser.sh` and `make_inputs.py`
+as they are on #354's branch (identical on PR 355's branch). Apply it with `git apply desktop-lpbf/analysis/out/doser-line/orc/orc_fixes.patch`.
 
 1. **The cord mesh, wound inside out.** `write_obj_cylinder_y` wound every face of the cord (the 48 sides and both
    end caps) so that its normal pointed into the cord. DEME takes a triangle's normal for the outside, so spheres
@@ -45,7 +47,16 @@ All of this is in [`orc_fixes.patch`](orc_fixes.patch), against `deme_doser.py` 
      settle slumps them into a heap.
 4. `doser4`:
    - the box was ±30 mm in x, which cut off the tilted 6-turn tube (it reaches x = 40 mm); it is now −30..+50 mm;
-   - the tube as one mesh patch gave a non-finite force at the first step; `SplitIntoConvexPatches()` fixes that.
+   - the tube as one mesh patch gave a non-finite force at the first step; `SplitIntoConvexPatches()` fixes that;
+   - **the tube's faces pointed the wrong way in most places.** `make_inputs.py` wrote `auger_triangles()` as they
+     come, and LIGGGHTS takes mesh walls as two-sided, so it never mattered on the runner. The bore, the shelf at the
+     top of the funnel, the cone, the exit throat and the flights' inner edges had their normals out of the powder, and
+     both faces of each flight pointed up. `make_inputs.face_the_powder` now probes a point on each side of every face
+     and winds the face toward the side the powder can fill. The 294 bore faces a flight covers are solid on both
+     sides; they are wound inward. Checked: the bore 1,440 of 1,440 inward, the shelf 160 of 160 up, the flights'
+     undersides 1,440 of 1,440 down, the 24 end caps out of the flights. A first version probed only 0.1 mm off each
+     face, which left 6 faces wrong in the thin wedge where the first flight leaves the shelf; spheres that got into
+     the wedge were thrown out of the funnel (job 16313765). It now probes closer, down to 1 µm, before it gives up.
 5. New options:
    - `--E` and `--width-mm`;
    - `--crr`: DEME's rolling-resistance coefficient, default 0.1;
@@ -97,8 +108,10 @@ All of this is in [`orc_fixes.patch`](orc_fixes.patch), against `deme_doser.py` 
 | 16313244 | `push4` | base (DEME's Hertz), cord wound outward | 14 min | type 20 after heating to 10 m/s during the push |
 | 16313246 | `push4` | `--jkr`, cord wound outward | 3 min | one parcel at 315 m/s and 7.7e7 rad/s: the rolling spring |
 | 16313507 | `push4` | `--jkr` and `DEME_ROLL_CAP=0.15`, cord wound outward | 6 min | **completes**, fastest 0.79 m/s |
-| 16313508 | `push4` | `--crr 0` (DEME's Hertz, no rolling resistance), cord wound outward | — | running at the time of writing (1.7 m/s in frame 2) |
+| 16313508 | `push4` | `--crr 0` (DEME's Hertz, no rolling resistance), cord wound outward | 14 min | GPU launch failure, after heating (1.7 m/s in frame 2) |
 | 16313637 | `strip`, full (not smoke) | DEME's Hertz, cord wound outward | 1.5 min | cancelled: at the smoke's speed it needs ~77 h, so it was resubmitted with `--jkr` (job 16313676), ~17 h |
+| 16313765 | `doser4` | `--jkr`, `DEME_ROLL_CAP=0.15`, tube wound toward the powder (first version, 0.1 mm probe) | 3.4 min | hot from 17 ms where the first flight leaves the shelf (7 m/s), then DEME's velocity limit |
+| 16313887 | `doser4` | the same, every face wound toward the powder | 12 min | **completes**: 0.5 s at 120 rpm, 8,500 of 147,925 parcels out of the exit. The fastest is mostly under 0.7 m/s, with up to 9 parcels at 1–3.8 m/s near the first flight's lower end |
 
 Before the cord was fixed, the frames show the heating before the abort:
 
@@ -123,27 +136,24 @@ heating had started as the cord reached the heap.
 - with DEME's Hertz model it still heats once the push starts (10 m/s, then type 20);
 - with #346's JKR model one parcel spun up to 7.7e7 rad/s. That is the SDS rolling spring, which at this time step
   is past its explicit limit for the smallest parcels, as #346's `deme_common.ROLL_CAP` comment works out;
-- capped at 0.15 of that limit (`DEME_ROLL_CAP=0.15`), the smoke run completes.
+- capped at 0.15 of that limit (`DEME_ROLL_CAP=0.15`), the smoke run completes;
+- with DEME's Hertz model and no rolling resistance (job 16313508) it fails as well, so `push4` runs with #346's model.
 
 ## Next steps
 
-1. **Fetch the two running jobs and compare them with the runner** (`doser-line.md` §2.3–2.4):
+1. **Fetch the three running jobs and compare them with the runner** (`doser-line.md` §2.2–2.4):
    - `strip_g80_jkr`: whether the heap lasts to x = 112 mm, and the thickness along x;
-   - `push4_jkr`: the profile's CV against travel, against `../dem/` at CG 11.
+   - `push4_jkr`: the profile's CV against travel, against `../dem/` at CG 11;
+   - `doser4_jkr`: the line's mass per mm and its CV along the gantry's path, against L4 at CG 11 (14.2 mg/mm, CV
+     within the counting noise).
 
    Both use #346's JKR model at zero adhesion, with SDS rolling (μ_r 0.1, capped). The runner used LIGGGHTS's Hertz
    model with `epsd2` rolling, so the contact laws are close but not the same.
-2. **Fix `doser4`'s tube mesh.** `make_inputs.py` writes `auger_triangles()` as they are. LIGGGHTS treats mesh walls as
-   two-sided, so it never mattered on the runner; DEME uses the normal:
-   - the bore wall's normals point out of the bore, away from the powder inside (1,440 of 1,440 triangles at r = 5 mm);
-   - the core's point out, which is right (480 of 480);
-   - of the flight and funnel faces, 2,880 face up and 160 down, so the flights' undersides face the wrong way too,
-     or the flights are single surfaces.
-
-   Wind each face toward the powder, and give a single-surface flight a second face of the opposite winding, a flight
-   thickness away. Then run `doser4 --smoke --E 1e6 --jkr` with `DEME_ROLL_CAP=0.15`.
-3. **`push4` with DEME's Hertz model** heats during the push even with the cord fixed. Job 16313508 tests it without
-   rolling resistance.
+2. **The few fast parcels in `doser4`.** Its smoke run has up to 9 parcels at 1–3.8 m/s near the first flight's lower
+   end, which sits on the shelf above the funnel, against a tip speed of 0.06 m/s. Check the full run's frames for
+   them; if they grow, look at how that end meets the shelf.
+3. **`push4` with DEME's Hertz model** fails during the push even with the cord fixed (jobs 16313244 and 16313508).
+   The runs use #346's JKR model with the rolling cap.
 
 GPU time: the 31 smoke and test jobs above took 3.1 GPU-hours on P100s. Some of the variants were first tried in an
 interactive P100 allocation shared with #346's tests; that allocation's 2.8 GPU-hours are counted with #346's runs.
@@ -156,6 +166,7 @@ From an ORC session (the repo's CLAUDE.md, "BYU supercomputer"), with #354's bra
 ```bash
 cd ~/digital-alloy-lab/pr354 && git apply ~/path/to/orc_fixes.patch       # or check out a branch with it applied
 O=~/digital-alloy-lab/pr354/desktop-lpbf/analysis/doser-line/orc/orc_doser.sh
+python ${O%/*}/make_inputs.py                     # doser4's tube, wound toward the powder, and its fill (in the dal-deme env)
 SBATCH_PARTITION=m9g SBATCH_GPUS=1 EXTRA_ARGS="--E 1e6 --jkr" DEME_ROLL_CAP=0.15 bash $O smoke
 tail -f ~/dal_hpc/logs/dal-doserline_<job>.out
 ```
@@ -163,10 +174,10 @@ tail -f ~/dal_hpc/logs/dal-doserline_<job>.out
 The two full runs (submitted with `sbatch` from `~/dal_hpc`, `DAL_DEPOSIT` set to PR 355's `powder/deposit`):
 
 ```bash
-squeue -j 16313676,16313638                     # strip (40 h limit) and push4 (8 h limit)
-ls ~/dal_hpc/doser-line/strip_g80_jkr ~/dal_hpc/doser-line/push4_jkr   # CSV frames and meta.json at the end
+squeue -j 16313676,16313638,16314104            # strip (40 h limit), push4 and doser4 (8 h limits)
+ls ~/dal_hpc/doser-line/{strip_g80_jkr,push4_jkr,doser4_jkr}   # CSV frames, and meta.json once a run ends
 # from a runner with the ORC connection: the frames are small enough to fetch whole
-scp -r orc:dal_hpc/doser-line/push4_jkr orc:dal_hpc/doser-line/strip_g80_jkr /tmp/doser-runs/
+scp -r orc:dal_hpc/doser-line/push4_jkr orc:dal_hpc/doser-line/doser4_jkr orc:dal_hpc/doser-line/strip_g80_jkr /tmp/doser-runs/
 ```
 
 Outputs go to `~/dal_hpc/doser-line/<name>/`, with CSV frames and `meta.json`. Logs are in `~/dal_hpc/logs/`. The
