@@ -1,0 +1,16 @@
+{
+ "about": "The parts each kind of atomizer run uses up, so that a run's Used: line can name a kit instead of every part. `inventory.py use --kit <name>` takes `items` from the spares; the charge, from `per_run`, is given on the same command in grams, because it changes every run. Change a kit here when the SOP changes.",
+ "kits": {
+  "copper": {
+   "for": "630 bronze (C63000) and other copper alloys: a new hBN 0.5 mm nozzle and a new W-coated carbon-fibre plate every run ([SOP, Copper Alloys, step 2](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/863a73d/SOP/atomizer-sop.md#copper-alloys-nab-630-bronze), #253). The crucible and sealing rod belong to the copper set and are reused, so they aren't in the kit.",
+   "items": {
+    "plate-cf-w": 1,
+    "nozzle-hbn": 1
+   },
+   "per_run": {
+    "stock-630-bronze": 905
+   },
+   "per_run_basis": "905 g is the mean of the five copper charges from Oct 27 to Nov 13 (816 to 1,080 g) in the run table (#286). Once charges are logged, `kits` uses the mean of the last five instead."
+  }
+ }
+}
