@@ -176,3 +176,15 @@ def test_simulate_refuses_a_laser_too_small_for_the_program(tmp_path):
     if find_program() is None:
         pytest.skip("the process worker's scan program is not on this machine")
     assert main(["simulate", "--layers", "1", "--laser", "ylr-200-ac", "--out", str(tmp_path)]) == 2
+
+
+def test_simulate_warns_when_the_program_leaves_little_headroom(tmp_path, monkeypatch, capsys):
+    from ftctl.__main__ import main
+    from ftctl.scanprog import find_program
+    if find_program() is None:
+        pytest.skip("the process worker's scan program is not on this machine")
+    # The as-drawn program's 255 W is 85 % of a YLR-300-AC: below the 95 % line, so lower the line to see the warning.
+    monkeypatch.setattr(lasers, "HEADROOM_WARN_PCT", 80.0)
+    assert main(["simulate", "--layers", "1", "--laser", "ylr-300-ac", "--out", str(tmp_path)]) == 0
+    err = capsys.readouterr().err
+    assert "warning:" in err and "headroom" in err
