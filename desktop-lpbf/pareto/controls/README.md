@@ -1,48 +1,281 @@
 # Pareto study: controls and electrical from bought parts, on CB 154's 120 V circuits
 
-Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294. Rows: [`options.csv`](options.csv)
-(`area = electrical` for circuits and supplies, `area = controls` for the rest). **First push (07:20Z); the hardware
-reads, software and hours are still being worked on. This file will be rewritten as each stage lands.**
+Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
+are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
+There are 82 rows, and each one was checked with the safety run's gate (`gate.py` 1.4). Eight fail it: four on
+purpose, kept so the reason is on record, and four as findings. Costs and lead times are today's reads
+([`reads.csv`](reads.csv), 115 reads with their URL and UTC time). Anything that no data sheet, quote or simulation
+gives is labeled an estimate.
 
-## Answer so far
+## Answer first
 
-1. **The YLR-300-AC fits an existing 20 A circuit by itself** (8.8 A at 120 V against 16 A continuous), but the rest
-   of the machine can't share that circuit (19.8 A held, 22.8 A at warm-up). So the machine needs **two 20 A
-   circuits**. The plan that passes the safety gate with the least new work
-   ([`EL-CIRC-A-PC`](options.csv)): the laser, PC and monitor on **1PA-12** (12.8 A), if Facilities confirms the
-   Mastrex MX120 isn't coming, and the cabinet on **one new single-pole 20 A circuit** (12.9 A by nameplate). **No
-   new circuit** is possible only if 1PA-3,5 (208 V, planned for the atomizer's heat exchanger) is unused: the
-   YLR-300-AC runs on 100-240 V, so it can go there at 208 V (5.1 A) after a receptacle change, with the cabinet on 1PA-12
-   and the PC on the counter circuit ([`EL-CIRC-C`](options.csv)).
-2. **As drawn, the cabinet's supplies are too big for one 20 A circuit by a strict nameplate sum**: 23.1 A
-   (HRP-600-24, 2 x HDR-150-15, SDR-240-24, the Zaber brick, the PC), against 14.0 A at warm-up and 11.0 A held by
-   load. The safety gate uses the nameplate sum: under UL 508A practice (my reading) the panel's full-load current is
-   the sum of its loads' input ratings, and NEC 210.23(B)(1) limits one cord-and-plug load to 16 A. Right-sized PFC
-   supplies (SDR-480-24 for the heaters, 2 x HRP-150-15, SDR-120-24, HRP-150-48) bring it to **15.9 A**, or 12.9 A
-   with the PC moved to the laser's circuit ([`EL-PSU-RIGHT`](options.csv), about $500, estimate).
-3. **Heater supply by plate** ([power-budget.md](out/power-budget.md)): the LRS-350-24 carries the Ø25 and Ø40 beds
-   only (86 % at Ø40, and 15.3 A at warm-up by load); the HRP-600-24 and SDR-480-24 carry the T3 plate for three
-   sub-size E8 bars (62 % and 83 %). The SDR-480-24 has the lowest input rating (5.0 A). A 100 x 100 mm plate (about
-   750 W, scaled by area, estimate) needs an RSP-1000-24 and puts the cabinet at 19.9 A: a third circuit or a 30 A one.
-   No single 24 V supply carries a 120 x 120 mm plate.
-4. **Lead times decide more than prices.** The G9SE-201 now shows a 17-week manufacturer lead time at Digi-Key, though
-   220 were in stock on Dec 10. The PNOZ s4 and Dold LG5924 pass the gate as drop-in safety relays. The MCC 128
-   (4-20 mA HAT) shows 52 weeks at Mouser. A CLICK PLC with ZIPLink cables (about $1,500, in stock) replaces the
-   Pi node's I/O. It can't replace the safety relay: a standard PLC as the interlock logic fails LAS-07.
-5. **BYU hours, as drawn: about 106 h** (56-181 h, estimate) for panel, wiring and commissioning
-   ([`hours.py`](hours.py)). A UL 508A panel shop cuts that to about 80 h, but costs about $6,500 and 3-6 weeks
-   (estimate, no quote requested).
+1. **The machine needs two 20 A circuits, and neither has to be new.** The YLR-300-AC draws 8.8 A at 120 V, so it
+   fits a 20 A circuit (16 A continuous) by itself. It doesn't fit with the rest of the machine: 19.8 A held, 22.8 A
+   at warm-up ([`power-budget.md`](out/power-budget.md)). The plans that pass the gate, fastest first:
+
+   | Plan | Laser (+ PC and monitor) | Cabinet | New circuits | Facilities work | Lead (days) |
+   |---|---|---|---:|---|---|
+   | [`EL-CIRC-BORROW`](options.csv) | 1PA-12, 12.8 A | 1PA-10 or 1PA-14, 12.9 A, until its instrument arrives | 0 | confirm both circuits are free | 4 / 7 / 14 |
+   | [`EL-CIRC-C`](options.csv) | laser on 1PA-3,5 at 208 V (5.1 A), with its Type F receptacle changed to a 6-20R; PC on 1PA-20 | 1PA-12 | 0 | receptacle change; breaker and voltage confirmed | 7 / 14 / 28 |
+   | [`EL-CIRC-A-PC`](options.csv) | 1PA-12 | new 1-pole 20 A circuit | 1 | new branch circuit (an R4939 revision) | 14 / 28 / 56 |
+   | [`EL-CIRC-D`](options.csv) | new circuit | new circuit | 2 | two new branch circuits | 14 / 28 / 56 |
+
+   Every plan that uses 1PA-12 needs the Mastrex MX120 not to be coming. Lead days come from the gate's
+   CIRCUIT_CONFIRM and CIRCUIT_NEW weeks; the receptacle change is an estimate. Everything on one circuit fails
+   ([`EL-CIRC-ONE`](options.csv)). Facilities decides; the asks are under
+   [Day 0](#day-0-what-to-ask-and-order).
+2. **Buy right-sized supplies.** By strict nameplate sum, the cabinet as drawn is 23.1 A, over the 16 A that one
+   cord-and-plug load may take on a 20 A circuit (NEC 210.23(B)(1)). By load it is 14.0 A at warm-up and 11.0 A held.
+   Power-factor-corrected supplies sized to the load bring the nameplate sum to **15.9 A**, or **12.9 A** without
+   the PC, for $390.64 at today's prices ([`EL-PSU-RIGHT`](options.csv)): SDR-480-24 for the heaters, 2 × HRP-150-15,
+   SDR-120-24 and HRP-150-48. The gate uses the nameplate sum, which is my reading of UL 508A practice (the panel's
+   full-load current is the sum of its loads' input ratings); Facilities may accept the load figure instead. The
+   cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
+   Switching every supply on at once draws about 198 A of cold-start inrush, so switch Q1-Q4 on in turn, or use a
+   D-curve Q1 ([`EL-Q1-DCURVE`](options.csv), $145.17).
+3. **Heater supply by plate** ([`power-budget.md`](out/power-budget.md), Mean Well data sheets):
+
+   | Plate | Heaters | LRS-350-24 ($34.81) | HRP-600-24 ($153.19) | SDR-480-24 ($151.10) | RSP-1000-24 ($298.21) |
+   |---|---:|---|---|---|---|
+   | Ø25 sleeve | 250 W | 71 % | 39 % | **52 %** | 26 % |
+   | Ø40 | 300 W | 86 %, 15.3 A cabinet at warm-up | 46 % | **62 %** | 31 % |
+   | T3: three sub-size E8 bars | 400 W | over (114 %) | 62 % | **83 %** | 42 % |
+   | 100 × 100 mm (estimate) | 750 W | over | over | over | 78 %; the cabinet goes to 19.9 A by nameplate and fails one 20 A circuit |
+   | 120 × 120 mm (estimate) | 1,050 W | over | over | over | over: no single 24 V supply |
+
+   The SDR-480-24 has the lowest input rating of those that carry the T3 plate (5.0 A), and it is in stock (Digi-Key,
+   196). A plate bigger than T3 needs its own circuit for the heaters, or a 30 A circuit. The RSP-1000-24 is also thin
+   in stock today ([`EL-HTR-RSP-1000-24`](options.csv): lead 7 / 21 / 60 days).
+4. **Building the control cabinet is on the critical path.** `flat/`'s schedule
+   ([`schedule_flat.md`](../../fast-track/flat/out/schedule_flat.md)) has no task for building and wiring the
+   cabinet. It needs about **82 h of BYU work** (expected; 44-139 h, all estimates), apart from the interlock wiring
+   and the PC, which the schedule already carries ([`hours.py`](hours.py)). With today's part leads, two people
+   finish it about **Jan 5**, but FT-0's purge and heat needs it on Dec 22. The check is
+   [`schedule.py`](schedule.py) → [`controls-schedule.md`](out/controls-schedule.md) (expected case, 2 people, orders
+   out Dec 14):
+
+   | Bundle | Cabinet ready (FT-0 part / all) | First coupons (flat schedule: **Jan 6**) |
+   |---|---|---|
+   | Staged build (panel, heaters and the gas I/O first), lab spare PC, borrowed circuits | Dec 29 / Jan 5 | **Jan 12-15** |
+   | As drawn, lab spare PC, borrowed circuits (or plan C) | Jan 5 | Jan 14-15 |
+   | Premade cables (−5 h) | Jan 5 | Jan 14-15 |
+   | CLICK PLC as the I/O node (+14 h) | Jan 7 | Jan 19 |
+   | The Dell config that ships Dec 17 ($2,482), new cabinet circuit | Jan 5 | Jan 21 |
+   | The Dell base config ($1,010), which ships **Jan 12** | Jan 5 | Jan 27 |
+   | UL 508A panel shop (3-6 weeks, estimate) | Jan 26 | Feb 4 |
+
+   The first date in each pair assumes another pair of hands builds the cabinet; the second assumes the schedule's own
+   two people build it while their other work waits. With holidays not counted, 3 weeks is Jan 8 and 6 weeks is Feb 1
+   (15 and 30 working days from Dec 14). So the best bundles take about 3.5-4 weeks, and only the panel shop misses 6.
+   With one person, the staged build gives Jan 22-27. These are rough knock-ons, not a leveled schedule. The safety
+   run's field evaluation (IFC §319.3.2) needs the assembled machine, so it can't start until the cabinet is done.
+5. **Ready-made control hardware: stock is fine, and the PC is the risk.** Prices and leads are today's reads
+   (expected lead in calendar days to BYU; [`options.csv`](options.csv) has the low and high values):
+
+   | Function | Pick | Expected cost | Lead | Alternatives that pass the gate |
+   |---|---|---:|---:|---|
+   | Scan card | used RTC4 PCIe (eBay, parts.csv L5b) | $433.80 | 7 | other used RTC4s ($615-765); RTC5 + converter ($2,521, estimate); open XY2-100 board ($152, +139 h); JCZ board ($200, +37 h) |
+   | PC | a lab spare with a free PCIe slot | $0 (estimate) | 1 | retail tower ($980, estimate); Dell QCT1250 ($2,482, ships Dec 17); the base config ($1,010) ships Jan 12 |
+   | I/O | Pi 5 node with MCC HATs, as drawn | $1,000 | 7 | CLICK PLC ($1,256); LabJack T7 ($743); USB-2408 ($829); Opta ($551, estimate); Revolution Pi ($1,750, estimate); groov RIO ($2,490) |
+   | Safety relay and station | Omron G9SE-201 (Digi-Key 218 in stock at $275.29) + the IDEC station | $1,000 | 5 | PNOZ s4, LG5924, SC10-2roe, XS26 |
+   | Interlock switches | 2 × D4NS-2CF + keys, 4 × 67L075 | $264.12 | 5 | plain reed switches fail LAS-06 |
+   | Chamber O₂ (ppm) | used Alpha Omega Series 3000 (eBay) | $807.65 | 8 | used Delta F ($596); new AO 3000 ($6,219); PureAire ($5,260). A 0-25 % sensor alone fails GAS-06 |
+   | Room O₂ | Macurco OX-6, its relay closing the argon supply | $521.90 | 7 | a transmitter with no relay (KGD-6) fails GAS-02 |
+   | Box pressure | Dwyer 616KD (4-20 mA) | $233.92 | 6 | Setra 264; Sensirion SDP810 on the Pi ($47) |
+   | Cabinet | built at BYU to UL 508A practice: Saginaw 24 × 24 × 8 in. (AutomationDirect, available in about 1 business day) | $1,250 | 6 | with premade cables ($1,685, −5 h); a UL 508A panel shop ($6,500, estimate; no quote requested) |
+
+   Nobody sells a catalog UL 508A panel for a machine like this; panel shops quote per job. A standard PLC can't be
+   the interlock logic ([`CTL-SAFE-PLC`](options.csv) fails LAS-07). eBay blocked every read today, even through the
+   lab Pi, so the used RTC4's and O₂ analyzer's listings are from Dec 10-11 and unverified today. The safety run's
+   `options.csv` prices some of the same parts (the G9SE, the station, the D4NS, the OX-6 and the trace analyzer); 14
+   rows here say which, so they are counted once.
+6. **The bought interlock chain passes** ([`interlock-bought.txt`](out/interlock-bought.txt), from
+   [`ftctl/interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py)). For each of the G9SE-201,
+   PNOZ s4, LG5924 and SC10-2roe, with the YLR's two interlock loops, all **1,048,576** transitions keep emission off
+   whenever a contact is open, and all 16 single faults are safe and detected. The G9SE's mismatch latch is from its
+   instruction sheet. The other three are assumed to latch the same way, so check that in the manual of whichever
+   one is bought. A laser with one interlock loop (JPT,
+   Raycus) needs a contactor K5 with feedback on the relay's second output. With K5, every single fault is still
+   safe, but a welded first output goes undetected, so it needs a proof test. Without K5 it fails. A relay without
+   cross-monitoring fails: stuck contacts go undetected.
+7. **Software: the YLR-300-AC driver is written and tested against a simulated unit.**
+   [`ftctl/hw/ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py) talks to the laser over RS-232
+   (57,600 8N1) or Ethernet (TCP 10001), with power set by the scan card's analog output (as drawn) or by serial
+   setpoint. It refuses setpoints below the unit's floor (RNC) and checks that emission really came on. Its
+   simulated unit includes the key switch, the interlock and the 3 s start-up.
+   - `python -m ftctl simulate --laser ylr-300-ac` runs the as-drawn program. Its highest power, 255 W, is 85 % of
+     300 W.
+   - `--laser ylr-200-ac` is refused, because the program needs 255 W.
+   - **114 ftctl tests pass**, 16 of them new.
+
+   What each other option needs ([`CTL-SW-*`](options.csv),
+   [`ftctl/lasers.py`](../../fast-track/control/ftctl/lasers.py); all hours are estimates):
+
+   | Laser | ftctl backend | Laser interface hours (software part) |
+   |---|---|---:|
+   | YLR-300-AC, YLR-200-AC, YLR-500-AC | `ylr_ac.IpgYlrAc` (this run) | 14.8 (4) |
+   | YLR-400-SM-EOS (the plan before Dec 11) | `ipg.IpgYlr` (exists) | 16.4 (4) |
+   | YLM-AC + 48 V supply | none yet; probably the YLR command set (confirm) | 25.2 (12) |
+   | SPI redPOWER QUBE AC | a new driver; SPI's interface manual was not read | 40.3 (28) |
+   | JPT CW, Raycus RFL-C (48 V modules) | analog only, on the I/O node, plus K5 | 28.9 (16) |
+
+   | Scan card | ftctl | Software hours (in the card's row) |
+   |---|---|---:|
+   | RTC4 | `hw/rtc4.py` exists | 4 |
+   | RTC5 + XY2-100 converter | `hw/rtc5.py` exists | 4 |
+   | Open XY2-100 board (Teensy) | firmware, a host protocol and a backend | 140 |
+   | JCZ marking board | a new backend from the open galvo-plotter work | 40 |
+
+   **Check these when the YLR-300-AC arrives**, before the driver drives it:
+   - its serial port or IP address;
+   - which key-switch position allows EMON over RS-232 or Ethernet (the 24-pin guide and a public mock disagree);
+   - its analog input's range (config.Laser assumes 1-10 V = 10-100 %);
+   - its interlock pinout and loop count;
+   - which STA bit shows an open interlock (the simulated unit uses bit 11, power supply off).
+8. **BYU hours: about 106 h as drawn** (56-181 h, estimates from [`hours.py`](hours.py): 429 conductor ends, 78 I/O
+   points, devices, cables and software).
+
+   | Subsystem | Expected (h) |
+   |---|---:|
+   | Panel | 19.6 |
+   | I/O node | 31.5 |
+   | Safety chain | 15.0 |
+   | Heaters | 9.0 |
+   | Laser | 14.8 |
+   | Scan | 7.3 |
+   | PC | 8.4 |
+
+   Changes from as drawn (expected): premade cables −5 h, a UL 508A panel shop −25 h (but 3-6 weeks), a CLICK PLC
+   +14 h, an open XY2-100 board +139 h. Neither `fab/` nor `flat/` gives wiring hours, so every figure here is an
+   estimate. An Edison literature check on the per-wire rate is in [`edison/`](edison/).
+
+## Day 0: what to ask and order
+
+Ask Facilities (one request, by Dec 14):
+1. Is 1PA-12 free, or is the MX120 still coming?
+2. Is 1PA-3,5's Type F receptacle installed and unused? What is its breaker, and is panel 1PA 208Y/120 V?
+3. May the cabinet use 1PA-10 or 1PA-14 until its instrument arrives?
+4. Revise R4939 for a new 120 V 20 A circuit for the cabinet. It takes 2-8 weeks, so ask now even if a borrowed
+   circuit comes first.
+5. Do they want the cabinet built and labeled to UL 508A, or a field evaluation (NFPA 791) of the machine? The safety
+   run's gate has the field evaluation as a need before powder.
+
+Order from stock on day 0:
+- the cabinet's parts, with the enclosure from AutomationDirect;
+- the right-sized supplies;
+- the G9SE-201 and the station;
+- the D4NS switches;
+- the MCC HATs (Digi-Key had 49 MCC 128s);
+- a 12 AWG cord with a 5-20P;
+- two plug lockouts.
+
+Use a lab spare PC, or buy one at a store. Don't order the base Dell, which ships Jan 12.
+
+Add "control cabinet built and checked" to `flat/`'s schedule. Start it when the panel parts arrive (about day 5),
+and do the FT-0 part first: the panel, the heaters and the I/O for O₂, pressure and the argon valves (about 38 h).
+The back panel can be wired on the bench before the box arrives.
+
+## NFPA 70 (2023 NEC) points Facilities would check
+
+The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-points).
+
+| Topic | NEC | Point |
+|---|---|---|
+| Continuous load | 210.19, 210.20(A) | A build runs 3 h or more, so held load must stay at or under 80 % of the breaker |
+| One cord-and-plug load | 210.23(B)(1), Table 210.21(B)(2) | 16 A on a 20 A circuit |
+| Receptacle | 210.21(B)(1) | A single receptacle on an individual circuit is rated for the circuit: 5-20R |
+| Cords | 400.5, 400.10, 400.12, 240.5 | 12 AWG; never fixed wiring; no extension cords |
+| Approval | 110.2, 110.3(B) | Nothing assembled is listed. Facilities may ask for UL 508A or a field evaluation |
+| Markings | 409.110, 670.3 | Voltage, full-load current, short-circuit rating (10 kA from the FAZ breakers), enclosure type |
+| Disconnect | 110.22; OSHA 1910.147(a)(2)(iii) | The plug, under a plug lockout; the laser's receptacle marked as its disconnect |
+| Working space | 110.26(A) | 3 ft in front of the cabinet if it is serviced live |
+| Grounding | 250.114, 250.138 | Through each cord; cabinet, box, frame and stages bonded |
+| GFCI | 210.8(B) | Keep the cabinet and laser off GFCI circuits. In plan C the PC alone is on 1PA-20, where a nuisance trip stops the supervisor but not the hardware chain |
+| Hazardous location | 500, 502 | Aluminum powder is Class II Group E dust; the laser, cabinet and PC stay outside any classified area |
+| Inrush | 240 (coordination) | About 198 A cold start: staged switch-on or a D-curve Q1 |
+
+## For the optimizer and the synthesis
+
+- **Circuit plans.** The front uses plan C. [`EL-CIRC-BORROW`](options.csv) also needs no new circuit, costs
+  nothing and needs only CIRCUIT_CONFIRM (4 / 7 / 14 days, against C's 7 / 14 / 28 for the receptacle change). It
+  is temporary: a new circuit ([`EL-CIRC-A-PC`](options.csv)) has to follow.
+- **The cabinet build** should be a task in the weeks model.
+  - Duration: 82 h of BYU work (44-139 h) divided by the crew's hours. About 38 h of it (21-64 h) comes before
+    FT-0's purge and heat, and the rest before FT-1 re-commission.
+  - Start: when the panel parts arrive, about 7 calendar days after ordering (working day 5).
+  - The field evaluation can only start once the cabinet is done.
+  - Machine-readable figures: [`out/controls-schedule.json`](out/controls-schedule.json).
+- **Laser integration hours** are in the `CTL-SW-*` rows (14.8 h for the YLR-AC series).
+- **Same parts as the safety run's rows:** count them once. The `same_parts_as_safety_run` field in
+  `function_metrics` names the matching row.
+
+## Methods
+
+- **Power budget** ([`power_budget.py`](power_budget.py)): FT-1's `electrical.json` loads; Mean Well's data sheets
+  for every supply's efficiency, power factor, input current and inrush; IPG's and other makers' data sheets for the
+  lasers (via `sourcing/2026-12-11-120v-lasers.md`); CB 154's circuits from R4939 sheet E1.0
+  ([`cb154-facility.md`](../../fast-track/day0/cb154-facility.md)). Two figures are estimates: the PC (3.0 A) and the
+  monitor (1.0 A).
+- **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
+  `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's
+  (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.4 at `a1e4554e`), and
+  [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0 and 1.4 give the same passes and
+  failures for these rows.
+- **Reads** ([`reads.csv`](reads.csv)): opened pages (WebFetch), the lab Pi rig (headed Chrome through a lab Pi) for
+  sites that block the runner, and a price agent. The `how` column says which. Sites that blocked or needed an
+  account were stopped at once, without retrying: eBay (403, even through the rig), Digi-Key (a bot check through
+  the rig), Jameco, Zoro, CDW and TrustedParts. No quotes were requested and nothing was added to a cart.
+- **Hours** ([`hours.py`](hours.py)): per-subsystem counts of conductor ends, devices, cables and I/O points from
+  FT-1's drawings, times rates (2.4 / 4.2 / 7.2 min per end; 6 / 12 / 18 min per device; 30 / 60 / 90 min per
+  hand-made cable; 5 / 9 / 15 min per I/O point checked), plus fixed tasks and software. Each option changes some
+  counts.
+- **Schedule check** ([`schedule.py`](schedule.py)): `flat/`'s expected schedule (2 people) and its holidays.
+  - Circuits are ready at the order day plus the plan's lead.
+  - Parts are ready at the longest lead among the parts the panel is built from. The O₂ analyzer, scan card and
+    switches plug in at the end.
+  - The cabinet is ready when the parts are in plus the hours divided by (people × 6 productive h a day), in working
+    days (estimates).
+- **Interlock check** ([`interlock_bought.py`](../../fast-track/control/ftctl/interlock_bought.py)): a contact-level
+  model of the bought chain. It covers 7 devices × 2 channels, the relay's monitoring and latch, and the laser's
+  loops. From every reachable state (4), it tries every combination of the 14 contacts (2^14) with every combination
+  of RESET, START, EMON and LASERON (16). It also injects every single fault: each contact stuck closed and each
+  relay output welded.
+- **Driver** ([`ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py),
+  [`test_ylr_ac.py`](../../fast-track/control/tests/test_ylr_ac.py)). The interfaces come from IPG's YLR data sheet
+  (rev 2/26) and the YLR-series command set already in `ftctl/hw/ipg.py`. The TCP port is the one two MIT-licensed
+  public drivers use. Behavior details come from a public mock that has no license: facts only, and no code taken.
+
+## Limits
+
+- **The nameplate reading is mine.** If Facilities sizes the cabinet's circuit by load, the as-drawn supplies fit,
+  and `EL-PSU-RIGHT` becomes optional. It is cheap, so the recommendation stands. The Edison check in
+  [`edison/`](edison/) asks the same question.
+- **Neither borrowed circuit is confirmed.** Sheet E1.0 assigns 1PA-10 and 1PA-14 to the tensile tester and the
+  particle sizer. Borrowing one works only if its instrument isn't installed yet, and only until it is.
+- **The used parts' listings were not re-read today**, because eBay blocks this runner and the rig. That covers the
+  RTC4 and the AO 3000.
+- **The panel shop's cost and lead are estimates.** The rules forbid asking for a quote.
+- **Every hours figure is an estimate.** So are the 6 productive hours a day and the knock-on to first coupons.
+  `schedule.py` doesn't level the crew; it gives a parts-limited date and a same-crew date.
+- **The YLR-300-AC's manual is not public.** The driver follows the YLR-series command set, and the arrival checks
+  above list what to confirm on the unit.
+- **The 100 × 100 and 120 × 120 mm plates are scaled by area** from the T3 plate's heaters (estimates).
+- **The inrush figure is a sum of data-sheet peaks.** No breaker trip curve was modeled.
 
 ## Files
 
 | File | What |
 |---|---|
-| [`power_budget.py`](power_budget.py) -> [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
-| [`reads.csv`](reads.csv) | every price and lead time read for this run, with URL, UTC time and how it was read |
-| [`hours.py`](hours.py) | BYU hours per subsystem and option (all estimates; rates in its docstring) |
-| [`options.py`](options.py) -> [`options.csv`](options.csv), [`out/gate-results.json`](out/gate-results.json) | the rows, each checked with the safety run's `gate.py` v1.0 |
+| [`options.csv`](options.csv) ← [`options.py`](options.py) | the 82 rows; `out/gate-results.json` has each gate call |
+| [`power_budget.py`](power_budget.py) → [`out/power-budget.md`](out/power-budget.md), `.json` | currents per circuit, heater supplies per plate, plans per laser, NFPA 70 points |
+| [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
+| [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |
+| [`schedule.py`](schedule.py) → [`out/controls-schedule.md`](out/controls-schedule.md), `.json` | controls and circuits against `flat/`'s dates |
+| [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (`python -m ftctl interlock --bought`) |
+| [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
+| [`edison/`](edison/) | the Edison rubber-duck query and its answer |
+| `../../fast-track/control/ftctl/hw/ylr_ac.py`, `ftctl/lasers.py`, `ftctl/interlock_bought.py`, `tests/test_ylr_ac.py`, `tests/test_interlock_bought.py` | the software, additive to `ftctl` |
 
-Safety: every row that changes something the gate models is merged onto `gate.baseline()` with
-`gate.with_changes()` and checked; `safety_notes` gives the failed rules or the needs it adds. The gate is the safety
-run's (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py`, v1.0 at f1198753). Rows marked
-"not allowed (shown so the reason is on record)" fail it on purpose.
+Rebuild: `python3 options.py && python3 schedule.py && python3 options.py`. The second `options.py` copies the
+schedule check into the rows. `options.py` reads the gate from `../safety/gate.py`, or else from the safety run's
+branch.
