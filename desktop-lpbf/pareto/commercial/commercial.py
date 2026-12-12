@@ -675,45 +675,115 @@ def write(rows, details):
     return rows
 
 
+# Optimizer's knee (claude/pareto-optimizer-20261212 at fe50820, front/README.md): the assemble-only FT-1 that the
+# front picks, $44,500 / $56,000 / $68,000 and 3.6 / 4.9 / 8.3 weeks before the gate's after-assembly steps.
+FT1_KNEE = {"usd": (44500, 56000, 68000), "weeks": (3.6, 4.9, 8.3), "src": "pareto-optimizer fe50820, front/README.md"}
+
+
+def ft1_reference():
+    """The optimizer's knee on this file's time basis: max(its build, the gate's parallel approvals) + the gate's
+    after-assembly steps for baseline() (FT-1 with the gate's fixes). None without the gate."""
+    if GATE is None:
+        return None
+    aw = GATE.check(GATE.baseline())["approval_weeks"]
+    wk = [max(FT1_KNEE["weeks"][i], aw["parallel"][i]) + aw["after_assembly"][i] for i in range(3)]
+    return {"usd": FT1_KNEE["usd"], "weeks": wk, "after_assembly": aw["after_assembly"], "parallel": aw["parallel"]}
+
+
+# Chart tokens (dataviz reference palette, light): slots 1-3 checked all-pairs with validate_palette.js
+INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+KIND_COLOR = {"new": "#257de0", "used": "#f47230", "kit": "#00b894", "crowd": "#00b894"}
+KIND_NAME = {"new": "new", "used": "used", "kit": "kit or crowdfunded", "crowd": "kit or crowdfunded"}
+LABEL = {"N-MX100": "Mastrex MX100", "N-MX120": "Mastrex MX120 and MX100 PRO",
+         "N-XM200G": "Xact Metal XM200G: passes the gate as documented",
+         "U-MLAB100R-CZ-air": "Cheapest used: Mlab 100R (CZ), EOS M 100 Dental (BA),\nMlab 200R (US, untested), DMP Dental 100 (US)",
+         "K-SCRAP1": "Scrap 1 kit", "K-SNOWPOD": "SnowPod", "K-METAL1": "Metal 1.0",
+         "N-MATRIX-SLM120D": "Matrix SLM 120D (China)"}
+OFFSET = {"N-MX120": (10, 5), "N-MX100": (10, -5), "U-MLAB100R-CZ-air": (230, -40), "K-SCRAP1": (10, -4),
+          "K-SNOWPOD": (10, -4), "K-METAL1": (10, 4), "N-MATRIX-SLM120D": (10, 7), "N-XM200G": (10, 4)}
+LEADER = {"U-MLAB100R-CZ-air"}     # labels placed away from a crowded cluster, with a leader line
+
+
 def plot(rows, details):
     try:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
+        import matplotlib.ticker
+        from matplotlib.lines import Line2D
+        from matplotlib.patches import Patch
     except ImportError:
         print("matplotlib missing: no plot")
         return
     by = {oid: (r, e) for oid, r, e in details}
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13, "axes.edgecolor": AXIS,
+                         "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
     fig, ax = plt.subplots(figsize=(19.2, 10.8), dpi=100)
-    colors = {"new": "#2b6cb0", "used": "#c05621", "kit": "#6b46c1", "crowd": "#2f855a"}
-    for row in rows:
-        if row["option_id"] not in by:          # the partial-buy row has no machine model
+    ax.set_facecolor("#ffffff")
+    # Sterling's thresholds: first print within 6 weeks and $35,000 all-in; the 3-week goal as a line
+    ax.add_patch(plt.Rectangle((0, 0), 6, 35, facecolor="#efefef", edgecolor="none", zorder=0))
+    ax.text(0.4, 31.5, "Thresholds:\n6 weeks, $35,000", fontsize=12, color=INK2, va="top", zorder=1)
+    ax.axvline(3, color=AXIS, lw=1, zorder=0)
+    ax.text(3.2, 205, "3-week goal", fontsize=12, color=INK2, rotation=90, va="top")
+    for row in sorted(rows, key=lambda x: x["safety_pass"] == "yes"):
+        if row["option_id"] not in by:
             continue
         r, e = by[row["option_id"]]
         x = list(e["first_wk"])
         y = [v / 1000 for v in e["total"]]
-        c = colors.get(r["kind"], "#555")
-        ax.plot([x[0], x[2]], [y[1], y[1]], color=c, alpha=0.35, lw=2)
-        ax.plot([x[1], x[1]], [y[0], y[2]], color=c, alpha=0.35, lw=2)
-        mk = "o" if e["bars"]["flat_blank"] or e["bars"]["upright_net"] else "X"
-        ax.scatter([x[1]], [y[1]], s=120, color=c, marker=mk, zorder=3,
-                   edgecolor="k" if row["safety_pass"] == "yes" else "none")
-        ax.annotate(row["option_id"], (x[1], y[1]), textcoords="offset points", xytext=(6, 6), fontsize=10)
-    ax.axhline(35, color="k", ls="--", lw=1)
-    ax.text(0.5, 36, "$35,000 threshold", fontsize=11)
-    for wk, lab in ((3, "3-week goal"), (6, "6-week threshold")):
-        ax.axvline(wk, color="k", ls=":", lw=1)
-        ax.text(wk + 0.2, ax.get_ylim()[1] * 0.95 if False else 5, lab, fontsize=11, rotation=90)
-    ax.set_xlabel("Time to first print from a Dec 14 order (weeks, holidays not counted); bars span low-high", fontsize=13)
-    ax.set_ylabel("All-in cost (thousand USD); bars span low-high", fontsize=13)
-    ax.set_title("Commercial, used and kit LPBF machines: expected point with low-high ranges. "
-                 "Blue new, orange used, purple kit, green crowdfunded; o = makes E8 sub-size bars flat or upright, X = only tilted or not at all",
-                 fontsize=13)
-    ax.set_ylim(0, None)
-    ax.set_xlim(0, None)
-    ax.grid(alpha=0.25)
+        c = KIND_COLOR.get(r["kind"], INK2)
+        wa = 0.40 if row["option_id"] in LABEL or row["safety_pass"] == "yes" else 0.13
+        ax.plot([x[0], x[2]], [y[1], y[1]], color=c, alpha=wa, lw=1.5, zorder=1, solid_capstyle="round")
+        ax.plot([x[1], x[1]], [y[0], y[2]], color=c, alpha=wa, lw=1.5, zorder=1, solid_capstyle="round")
+        b = e["bars"]
+        bars_ok = bool(b["flat_blank"] or b["flat_net"] or b["upright_net"])
+        strict = row["safety_pass"] == "yes"
+        ax.scatter([x[1]], [y[1]], s=110 if strict else 95, marker="o" if bars_ok else "^", zorder=3,
+                   facecolor=c if strict else "#ffffff", edgecolor="#ffffff" if strict else c,
+                   linewidth=2.0)
+        lab = LABEL.get(row["option_id"])
+        if lab:
+            dx, dy = OFFSET.get(row["option_id"], (10, 4))
+            arrow = dict(arrowstyle="-", color=INK2, lw=0.8) if row["option_id"] in LEADER else None
+            ax.annotate(lab, (x[1], y[1]), textcoords="offset points", xytext=(dx, dy), fontsize=12, color=INK,
+                        ha="left" if dx >= 0 else "right", va="center" if arrow else "baseline", zorder=4,
+                        arrowprops=arrow)
+    ref = ft1_reference()
+    if ref:
+        x, y = ref["weeks"], [v / 1000 for v in ref["usd"]]
+        ax.plot([x[0], x[2]], [y[1], y[1]], color=INK, alpha=0.35, lw=1.5, zorder=1)
+        ax.plot([x[1], x[1]], [y[0], y[2]], color=INK, alpha=0.35, lw=1.5, zorder=1)
+        ax.scatter([x[1]], [y[1]], s=170, marker="D", facecolor=INK, edgecolor="#ffffff", linewidth=2, zorder=3)
+        ax.annotate("FT-1 assembled (the optimizer's knee, for reference)", (x[1], y[1]), textcoords="offset points",
+                    xytext=(10, -18), fontsize=12, color=INK, zorder=4)
+    ax.set_xlabel("Weeks from a Dec 14 order to first print, holidays not counted (safety gate's approvals and field "
+                  "evaluation included); lines span low to high", fontsize=13)
+    ax.set_ylabel("All-in cost, thousand USD (lean FT-1 basis); lines span low to high", fontsize=13)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:,.0f}k"))
+    ax.set_title("Buy instead of build: no commercial, used or kit machine reaches the 6-week, $35,000 corner",
+                 fontsize=17, color=INK, loc="left", pad=14)
+    ax.grid(color=GRID, lw=0.8, zorder=0)
+    ax.set_axisbelow(True)
+    for sp in ("top", "right"):
+        ax.spines[sp].set_visible(False)
+    ax.set_xlim(0, 50)
+    ax.set_ylim(0, 240)
+    handles = [Patch(facecolor=KIND_COLOR["new"], label="new"), Patch(facecolor=KIND_COLOR["used"], label="used"),
+               Patch(facecolor=KIND_COLOR["kit"], label="kit or crowdfunded"),
+               Line2D([], [], ls="", marker="s", ms=10, mfc=INK2, mec="#ffffff", mew=2,
+                      label="filled: passes the safety gate as documented"),
+               Line2D([], [], ls="", marker="s", ms=10, mfc="#ffffff", mec=INK2, mew=2,
+                      label="hollow: passes once the seller documents Class 1, interlock PL and window OD"),
+               Line2D([], [], ls="", marker="o", ms=10, mfc=INK2, mec=INK2, mew=0, label="circle: makes sub-size E8 bars"),
+               Line2D([], [], ls="", marker="^", ms=10, mfc=INK2, mec=INK2, mew=0,
+                      label="triangle: an E8 bar fits only tilted, or not at all"),
+               Line2D([], [], ls="", marker="D", ms=10, mfc=INK, mec="#ffffff", mew=2, label="FT-1 assembled (reference)")]
+    ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=12, labelcolor=INK)
+    ax.text(0.0, -0.085, "Points past 50 weeks are clipped (crowdfunded high ends). Every value is in out/summary.md "
+            "and options.csv.", transform=ax.transAxes, fontsize=11, color=INK2)
     fig.tight_layout()
-    fig.savefig(OUT / "front.png")
+    fig.savefig(OUT / "front.png", facecolor="#ffffff")
+    plt.close(fig)
 
 
 if __name__ == "__main__":
