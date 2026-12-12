@@ -250,7 +250,7 @@ HW.append(dict(
     parts=[vpart("4_porous_sheet", "52971", 1, (10, 16, 30), price=251.0 * 1.10, high_factor=1.15, ship=45.0,
                  desc="RCT sinter plate 125 x 125 x 3 mm, 32 um (EUR 251 net at 1.10 USD/EUR; shipping from Germany "
                       "and the rate are estimates)"),
-           part("a wire-EDM shop (estimate)", "cut 120 x 4 strips from the porous plate", 1, 80.0, 150.0, 300.0,
+           part("a wire-EDM shop (estimate)", "cut a 120 x 15 strip from the porous plate", 1, 80.0, 150.0, 300.0,
                 (5, 7, 14), "estimate", "estimate: a small wire-EDM job", ""),
            P_stack("T3 nozzle stack holding the porous strip (new drawing)", 2.4, "a new part needs its own quote"),
            P_stack("T3 collector stack (MK-11b scaled to 125 mm, new drawing)", 2.2, "a new part needs its own quote")],

@@ -6,8 +6,9 @@
 
 Every case is run on three meshes (study.py: coarse from rest, the next level mapped from it, and so on), with the
 spatter tracking on each, and its GCI written to out/studies/<name>.json. The cases use coarse / medium / fine
-(mesh factor 1.4 / 1.0 / 0.71); the two chamber checks, read against their base case mesh by mesh, use xcoarse /
-coarse / medium (1.96 / 1.4 / 1.0) to fit the run's six hours.
+(mesh factor 1.4 / 1.0 / 0.71). The cases added later in the run (the chamber checks, the single bar, the widened even
+slot and the two Ø40 variants), read against their base case mesh by mesh, use xcoarse / coarse / medium (1.96 / 1.4 /
+1.0) to fit the run's six hours.
 """
 from __future__ import annotations
 
@@ -88,13 +89,23 @@ CASES = {
     "U45_D40_CH07": (lambda: dict(CASES["U45_D40"][0](), chamber=dict(xh=144.8, y0=-144.8, y1=144.8, zt=220.0)), LOWER, IT3D,
                      "U45_D40 in the smallest box, CH-07 (FT-1V's 12 in. cube, 289.6 inside), 220 mm over the powder"),
     "OPT_BAR1": (lambda: F.spec("SLOT", "BAR1", w=128.0, h=5.0, z0=0.0, theta=0.0, gap=15.0, lpm=100.0, tu=0.05,
-                                col_z1=10.6, col_gap=11.0, col_z0=0.6), MAIN, IT3D,
+                                col_z1=10.6, col_gap=11.0, col_z0=0.6), LOWER, IT3D,
                  "OPT_T3's nozzle and collector over a single-bar plate (112 x 21, one 104 x 13 blank): the collector moves "
                  "30 mm closer"),
     "U128_T3": (lambda: F.spec("SLOT", "T3", w=128.0, h=4.0, z0=2.0, theta=0.0, gap=7.0, lpm=86.0 * 128 / 120, tu=0.05,
-                               col_z1=8.0, col_gap=7.0), MAIN, IT3D,
+                               col_z1=8.0, col_gap=7.0), LOWER, IT3D,
                 "the even slot made 128 mm wide (4 mm more each side) at the same exit speed, 91.7 L/min: moves the slot's "
                 "end vortex off the plate's side margin"),
+    # the Ø40: FT-1's flat MK-11 parts with an even exit at 27 L/min run at 2.46 m/s, so no part of the sheet reaches
+    # 2.5 m/s in this model (the repo's full-CAD run of the nozzle, whose exit is faster in the middle, gives 2.63 m/s);
+    # two ways to a faster sheet
+    "U45_D40_32": (lambda: _even("D40", h=4.06, z0=2.03, lpm=32.4, col_z0=2.03, col_z1=8.38), LOWER, IT3D,
+                   "U45_D40 at the repo's higher flow, 32.4 L/min (the cube's higher-flow case; 2.96 m/s at the exit): the "
+                   "same MK-11a/b flat parts"),
+    "OPT_D40": (lambda: F.spec("SLOT", "D40", w=55.0, h=5.0, z0=0.0, theta=0.0, gap=15.0, lpm=43.0, tu=0.05,
+                               col_z1=10.6, col_gap=11.0, col_z0=0.6), LOWER, IT3D,
+                "the sweep's recipe on the Ø40: a 55 x 5 slot with the deck as its floor, 15 mm before the plate, 43 L/min "
+                "(2.6 m/s at the exit, as OPT_T3); collector 60 x 10 at z 0.6-10.6, 11 mm behind the plate"),
 }
 
 def get(name):

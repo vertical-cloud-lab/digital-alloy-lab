@@ -89,18 +89,24 @@ one with [`surrogate.py`](surrogate.py):
   repo's measured exit profile; a row of round or flat-fan jets; an air knife as a 0.6 mm slot with the knife's
   momentum). The collector's opening draws the same flow evenly. The solver set-up is the repo's
   ([`make_case.py`](../../fast-track/analysis/cfd/make_case.py)): steady `simpleFoam`, k-ω SST, argon at 1.65 kg/m³ and 22.6 µPa s, the first cell
-  at y+ < 1 on the bed. Chamber: FT-1's Saginaw box (398 × 296 mm inside, 148 mm over the powder plane).
+  at y+ < 1 on the bed, except under the air knife's 50 m/s jet (y+ 1.7–2.7) and at the sweep's best's flush exit on its
+  coarse mesh (1.3). Chamber: FT-1's Saginaw box (398 × 296 mm inside, 148 mm over the powder plane).
 - **The same metrics as the repo's gas runs** ([`gpost.py`](gpost.py)): the horizontal speed 1, 3 and 5 mm over
   the plate on a 0.5 mm grid and its share at 2.5 m/s or more; the wall shear on the bed against the 0.053–0.118 Pa
-  pick-up band of 63 µm AlSi10Mg (the thresholds in [`ft1t3.json`](../../fast-track/analysis/out/cfd/ft1t3.json)); massless fume tracers from 0.5–3 mm over the
+  pick-up band of 63 µm AlSi10Mg (the thresholds in [`ft1t3.json`](../../fast-track/analysis/out/cfd/ft1t3.json)), on the plate, on the
+  bars and on the deck between the exit and the plate (from 2 mm past the exit: an exit flush with the deck starts
+  the deck's boundary layer at the exit line in the model, where its shear grows without bound as the mesh is
+  refined, whereas a real nozzle's floor has grown one already); massless fume tracers from 0.5–3 mm over the
   build area, caught by the collector or not; spatter (the launch set and drag physics of
   [`gas_spatter.py`](../../fast-track/analysis/configurations/gas_spatter.py): 10–150 µm AlSi10Mg and 316L droplets at 1–10 m/s, seed 20261211, 18,000
   launches), counted when it lands back on the build area.
 - **Three meshes for every reported case** ([`study.py`](study.py), [`cases.py`](cases.py)): mesh factors 1.4,
   1.0 and 0.71 (coarse, medium, fine; the fine has about 2.6 times the medium's cells), each finer mesh started
-  from the coarser one's solution, every field averaged over its last 150–250 iterations. The grid convergence index
-  (Celik et al. 2008, [`gci.py`](gci.py)) is given where the three values converge monotonically; otherwise the
-  three values are shown as a band.
+  from the coarser one's solution, every field averaged over its last 150–500 iterations. The grid convergence index
+  (Celik et al. 2008, [`gci.py`](gci.py)) is given where the three values converge monotonically, with the last
+  change smaller than the one before and an observed order of 0.5–6. Oberkampf & Roy's more conservative GCI
+  (safety factor 3) is given next to it. Otherwise the three values are shown as a band. The 2D knife uses
+  h = N^(-1/2).
 - **A design sweep of the even slot** ([`sweep.py`](sweep.py)): 48 scrambled-Sobol points, then SAASBO rounds
   (BoTorch's `SaasFullyBayesianSingleTaskGP`, NUTS, `qLogNoisyExpectedImprovement`), over the exit's height, its
   height over the bed, its angle, its gap to the plate, the argon flow, the exit's turbulence and the collector's
@@ -115,9 +121,15 @@ one with [`surrogate.py`](surrogate.py):
 
 - **A reduced geometry.** The bed is a flat wall at the powder plane; the nozzle and collector are boxes with the
   exit and the opening cut in; the chamber is an empty box (FT-1's Saginaw box unless a case says otherwise). The
-  scan head's tube, the window, the recoater and the hopper are left out. On the even 120 × 4 slot this reads the
-  sheet about 8 % slower than the repo's full-CAD run of the same slot (2.65 against 2.88 m/s 3 mm up) and the
-  spatter and fume within a point or two (`analysis/out/configurations/README.md` §3).
+  scan head's tube, the window, the recoater and the hopper are left out. Against the repo's full-CAD run of the
+  current nozzle with fix 2 ([`ft1t3.md`](../../fast-track/analysis/out/cfd/ft1t3.md)), the reduced model with that
+  nozzle's measured exit profile (`REF_T3`) reads:
+  - the sheet 8–9 % slower: 2.60–2.65 against 2.85–2.88 m/s 3 mm up, so 67–75 % of the plate is at 2.5 m/s against 80–90 %;
+  - the fume caught 6–14 points higher: 98–99 % against 84–93 %, since the empty box has nothing to break up the return flow;
+  - the spatter back on the bars within a point: 4.9–5.6 % against 5.7–5.9 % for AlSi10Mg;
+  - the plate's peak shear a little lower: 0.128–0.140 against 0.145–0.155 Pa.
+
+  Compare the designs with each other in this model, not with the repo's full-CAD numbers.
 - **The nozzle's inside is not modelled.** Each family's exit is a boundary condition: an even slot (what a
   perforated, mesh or porous face, or a printed straightener, is there to make), the repo's measured fix-2 profile
   for the current nozzle, square holes of the drilled holes' area, flat-fan orifices of an assumed 6 × 1.5 mm, or a
@@ -126,8 +138,14 @@ one with [`surrogate.py`](surrogate.py):
 - **Hole rows and flat fans are one pitch of an endless row** (symmetry planes each side of a jet), so their
   numbers leave out the row's ends; the knife is the 2D centre plane. Both are cheaper models than the 3D slot
   cases; the slot cases show what the ends add (the peak shear at the plate's side margin).
-- **The sweep is 2D.** On the even 120 × 4 slot the 2D model reads the mean sheet within 3 % of 3D, and the peak shear on
-  the bars within 3 %, but it cannot see the slot's end vortex, which sets the 3D peak on the plate's margin.
+- **The sweep is 2D.** On the even 120 × 4 slot, the 2D twin ([`out/cases/U120_T3_2d.json`](out/cases/U120_T3_2d.json))
+  reads:
+  - the mean sheet 2–3 % under 3D (2.58 against 2.62–2.65 m/s);
+  - the peak shear within 3 % of the 3D peak over the bars (0.108 against 0.104–0.106 Pa);
+  - a share at 2.5 m/s of 63 % against 73–79 %.
+
+  The 2D model also cannot see the slot's end vortex, which sets the 3D peak on the plate's side margin. Use the
+  sweep to rank designs, then run the pick in 3D.
 - **Steady RANS (k-ω SST)** with fields averaged over the last iterations: unsteady shedding at the slot's ends or
   behind the collector's lip is averaged out, so a peak shear may flicker above its mean.
 - **Prices:** live list prices and instant quotes, not checkout totals, with Provo's 7.45 % tax added. Parts that

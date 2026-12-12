@@ -132,9 +132,9 @@ def floor_shear(case):
     return meta, Xf, Y, Tf
 
 
-def shear_maps(root="/tmp/gcfd", cases=(("REF_T3_fine", "FT-1T3's slot as built (fix-2 exit)"),
-                                        ("U120_T3_fine", "even 120 x 4 slot, 2 mm up, 7 mm before"),
-                                        ("OPT_T3_fine", "sweep's best: 128 x 5 slot on the bed, 15 mm before")),
+def shear_maps(root="/tmp/gcfd", cases=(("REF_T3_fine", "current slot (fix-2 exit)"),
+                                        ("U120_T3_fine", "even 120 x 4 slot"),
+                                        ("OPT_T3_fine", "sweep's best (128 x 5 on the deck)")),
                vmax=0.2):
     import numpy as np
     from matplotlib.colors import LinearSegmentedColormap
@@ -171,7 +171,7 @@ def shear_maps(root="/tmp/gcfd", cases=(("REF_T3_fine", "FT-1T3's slot as built 
         ax.set_xlabel("x across the flow (mm)", color=INK, fontsize=9)
     np.atleast_1d(axs)[0].set_ylabel("y along the flow (mm)", color=INK, fontsize=9)
     if pcm is not None:
-        cb = fig.colorbar(pcm, ax=axs, shrink=0.95, extend="max", pad=0.012, fraction=0.025)
+        cb = fig.colorbar(pcm, ax=axs, shrink=0.95, extend="max", pad=0.02, fraction=0.025)
         cb.set_ticks([0, 0.05, TARGET, LIFT, 0.15, 0.2])
         cb.ax.tick_params(labelsize=8, colors=INK2)
         cb.set_label("bed shear (Pa); black line 0.118 Pa", color=INK, fontsize=9)
