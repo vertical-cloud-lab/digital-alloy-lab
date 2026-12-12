@@ -1,0 +1,552 @@
+"""Carrying SAASBO's MCMC dimension through a Gaussian process function network.
+
+Issue 343 (vertical-cloud-lab/digital-alloy-lab). A fully Bayesian node GP such as
+``SaasFullyBayesianSingleTaskGP`` is a batch of ``M`` GPs, one per MCMC draw of the
+hyperparameters. Its ``posterior`` inserts the draws as a batch dimension at
+``MCMC_DIM = -3`` (``botorch/models/fully_bayesian.py``, ``X.unsqueeze(MCMC_DIM)``).
+Pushing MC samples through a DAG of such nodes therefore adds one new ``M`` dimension
+per node, so the final output carries ``M ** depth`` hyperparameter combinations.
+
+This module keeps a single *configuration* dimension ``C`` instead. A configuration is
+one hyperparameter draw per node. Every node model is re-indexed so that its batch
+dimension holds the draw that configuration ``c`` uses at that node, and child nodes
+are evaluated with BoTorch's plain batched posterior (no extra ``unsqueeze``), so draw
+``c`` of a child sees exactly the samples produced by draw ``c`` of its parents. The
+five options compared in ``MCMC_DIMENSION.md`` differ only in how the configurations
+are chosen and how they are reduced:
+
+``aligned`` (option a)
+    ``C = M``; configuration ``i`` uses draw ``i`` at every node (zip, not product).
+``per_sample`` (option b)
+    ``C = n_mc``; MC sample ``s`` gets its own configuration of draws, chosen at random
+    (balanced), so the MCMC dimension is folded into the MC sample dimension.
+``moment`` (option c)
+    No configuration dimension. Each node's ``M``-component Gaussian mixture is
+    collapsed to one Gaussian with the mixture mean and covariance.
+``point`` (option d)
+    ``C = 1``; the element-wise median of each hyperparameter over the draws.
+``outer`` (option e)
+    ``C = M ** K``: every combination of draws. Exact for the given draws, but only
+    feasible for small DAGs.
+
+All options use fixed standard normal base samples, so the samples are a deterministic,
+differentiable function of ``X`` (the reparameterization trick), and an acquisition
+function built on them can be optimized with L-BFGS-B like any BoTorch MC acquisition.
+"""
+
+from __future__ import annotations
+
+import copy
+import math
+from typing import Sequence
+
+import torch
+from botorch.acquisition import AcquisitionFunction
+from botorch.models.fully_bayesian import SaasFullyBayesianSingleTaskGP
+from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
+from botorch.models.model import Model
+from botorch.models.transforms.input import Normalize
+from botorch.models.transforms.outcome import Standardize
+from botorch.utils.safe_math import fatmax, log_fatplus, logmeanexp
+from botorch.utils.transforms import concatenate_pending_points, t_batch_mode_transform
+from linear_operator.utils.cholesky import psd_safe_cholesky
+from torch import Tensor
+
+from benchmarks.partial_kgfn.dag import DAG
+
+MODES = ("aligned", "per_sample", "moment", "point", "outer")
+CONFIG_MODES = ("aligned", "per_sample", "point", "outer")
+
+# ---------------------------------------------------------------------------
+# Fitting and re-indexing fully Bayesian node models
+# ---------------------------------------------------------------------------
+
+
+def fit_saas_node(
+    train_X: Tensor,
+    train_Y: Tensor,
+    warmup_steps: int = 64,
+    num_samples: int = 64,
+    thinning: int = 4,
+    seed: int | None = None,
+) -> SaasFullyBayesianSingleTaskGP:
+    """Fit a ``SaasFullyBayesianSingleTaskGP`` with NUTS (``num_samples // thinning`` draws).
+
+    Inputs are normalized and outputs standardized inside the model, as BoTorch's
+    fully Bayesian GPs expect unit-cube inputs and standardized outputs.
+    """
+    from botorch.fit import fit_fully_bayesian_model_nuts
+
+    if seed is not None:
+        torch.manual_seed(seed)
+    model = SaasFullyBayesianSingleTaskGP(
+        train_X=train_X,
+        train_Y=train_Y,
+        input_transform=Normalize(d=train_X.shape[-1]),
+        outcome_transform=Standardize(m=1),
+    )
+    fit_fully_bayesian_model_nuts(
+        model,
+        warmup_steps=warmup_steps,
+        num_samples=num_samples,
+        thinning=thinning,
+        disable_progbar=True,
+    )
+    model.eval()
+    return model
+
+
+def get_mcmc_samples(model: SaasFullyBayesianSingleTaskGP) -> dict[str, Tensor]:
+    """Read the per-draw hyperparameters back out of a fitted fully Bayesian GP.
+
+    Returns the dict layout that ``PyroModel.load_mcmc_samples`` takes: ``mean``,
+    ``outputscale`` and ``noise`` of shape ``M`` and ``lengthscale`` of shape ``M x d``.
+    """
+    covar = model.covar_module
+    samples = {
+        "mean": model.mean_module.constant.detach().clone().reshape(-1),
+        "lengthscale": covar.base_kernel.lengthscale.detach().clone().squeeze(-2),
+        "noise": model.likelihood.noise.detach().clone().reshape(len(covar.outputscale), -1)[:, 0],
+        "outputscale": covar.outputscale.detach().clone().reshape(-1),
+    }
+    return samples
+
+
+def model_from_mcmc_samples(
+    model: SaasFullyBayesianSingleTaskGP, mcmc_samples: dict[str, Tensor]
+) -> SaasFullyBayesianSingleTaskGP:
+    """Copy ``model`` (training data and transforms) and load other hyperparameter draws."""
+    new = copy.deepcopy(model)
+    new.train()  # clears the modules; ``reset=True``
+    new.load_mcmc_samples(mcmc_samples)
+    new.eval()
+    new.prediction_strategy = None  # drop caches computed for the old draws
+    return new
+
+
+def subset_draws(model: SaasFullyBayesianSingleTaskGP, idx: Tensor) -> SaasFullyBayesianSingleTaskGP:
+    """Return a copy of ``model`` whose batch dimension ``c`` holds draw ``idx[c]``.
+
+    ``idx`` may repeat draws, so this builds the configuration models for every option:
+    ``arange(M)`` (aligned), a cartesian-product column (outer), or random draws
+    (per_sample).
+    """
+    samples = get_mcmc_samples(model)
+    idx = idx.to(torch.long)
+    return model_from_mcmc_samples(model, {k: v[idx] for k, v in samples.items()})
+
+
+def point_estimate_model(
+    model: SaasFullyBayesianSingleTaskGP, how: str = "median"
+) -> SaasFullyBayesianSingleTaskGP:
+    """Option (d): one GP with the element-wise median (or mean) of the draws.
+
+    The returned model keeps a batch dimension of size 1, so it plugs into the same
+    configuration code path as the other options.
+    """
+    samples = get_mcmc_samples(model)
+    if how == "median":
+        reduced = {k: v.median(dim=0, keepdim=True).values for k, v in samples.items()}
+    elif how == "mean":
+        reduced = {k: v.mean(dim=0, keepdim=True) for k, v in samples.items()}
+    else:
+        raise ValueError(f"Unknown point estimate {how!r}")
+    return model_from_mcmc_samples(model, reduced)
+
+
+def synthetic_saas_model(
+    train_X: Tensor,
+    train_Y: Tensor,
+    num_draws: int,
+    seed: int = 0,
+    spread: float = 0.5,
+) -> SaasFullyBayesianSingleTaskGP:
+    """A ``SaasFullyBayesianSingleTaskGP`` loaded with synthetic hyperparameter draws.
+
+    Skips NUTS: draws log-normal lengthscales and outputscales around plausible values.
+    Used for fast unit tests and for the runtime/memory scaling study, where the
+    values of the hyperparameters do not matter, only how many there are.
+    """
+    g = torch.Generator().manual_seed(seed)
+    d = train_X.shape[-1]
+    tk = {"dtype": train_X.dtype}
+    model = SaasFullyBayesianSingleTaskGP(
+        train_X=train_X,
+        train_Y=train_Y,
+        input_transform=Normalize(d=d),
+        outcome_transform=Standardize(m=1),
+    )
+    samples = {
+        "mean": 0.1 * torch.randn(num_draws, generator=g, **tk),
+        "lengthscale": (0.5 * torch.exp(spread * torch.randn(num_draws, d, generator=g, **tk))),
+        "noise": 1e-3 * torch.exp(spread * torch.randn(num_draws, generator=g, **tk)),
+        "outputscale": torch.exp(spread * torch.randn(num_draws, generator=g, **tk)),
+    }
+    model.load_mcmc_samples(samples)
+    model.eval()
+    return model
+
+
+def num_draws(model: Model) -> int:
+    """Number of MCMC draws (batch size) of a fully Bayesian node model."""
+    return int(model.batch_shape[0]) if len(model.batch_shape) else 1
+
+
+def balanced_draw_indices(n: int, M: int, generator: torch.Generator) -> Tensor:
+    """``n`` draw indices in ``[0, M)`` that use every draw equally often (+-1), shuffled."""
+    reps = math.ceil(n / M)
+    idx = torch.arange(M).repeat(reps)[:n]
+    return idx[torch.randperm(n, generator=generator)]
+
+
+def configuration_indices(
+    mode: str,
+    draws_per_node: Sequence[int],
+    n_mc: int | None = None,
+    seed: int = 0,
+) -> Tensor | None:
+    """``C x K`` long tensor: the draw that configuration ``c`` uses at node ``k``.
+
+    ``None`` for the ``moment`` mode, which has no configuration dimension.
+    """
+    K = len(draws_per_node)
+    if mode == "aligned":
+        M = draws_per_node[0]
+        if any(m != M for m in draws_per_node):
+            raise ValueError("aligned mode needs the same number of draws at every node")
+        return torch.arange(M).unsqueeze(-1).expand(M, K).clone()
+    if mode == "outer":
+        grids = [torch.arange(m) for m in draws_per_node]
+        return torch.cartesian_prod(*grids).reshape(-1, K)
+    if mode == "per_sample":
+        if n_mc is None:
+            raise ValueError("per_sample mode needs n_mc")
+        g = torch.Generator().manual_seed(seed)
+        cols = [balanced_draw_indices(n_mc, m, g) for m in draws_per_node]
+        return torch.stack(cols, dim=-1)
+    if mode == "point":
+        return torch.zeros(1, K, dtype=torch.long)
+    if mode == "moment":
+        return None
+    raise ValueError(f"Unknown mode {mode!r}; expected one of {MODES}")
+
+
+# ---------------------------------------------------------------------------
+# Propagating samples through the DAG
+# ---------------------------------------------------------------------------
+
+
+def topological_order(dag: DAG) -> list[int]:
+    order: list[int] = []
+    done = [False] * dag.get_n_nodes()
+    while not all(done):
+        progressed = False
+        for k in range(dag.get_n_nodes()):
+            if not done[k] and all(done[j] for j in dag.get_parent_nodes(k)):
+                order.append(k)
+                done[k] = True
+                progressed = True
+        if not progressed:
+            raise ValueError("DAG has a cycle")
+    return order
+
+
+def batched_mean_chol(model: Model, X: Tensor) -> tuple[Tensor, Tensor]:
+    """Mean ``(...) x q`` and Cholesky factor ``(...) x q x q`` of a batched GP at ``X``.
+
+    Calls ``BatchedMultiOutputGPyTorchModel.posterior`` directly, which skips the
+    ``X.unsqueeze(MCMC_DIM)`` that the fully Bayesian ``posterior`` adds. The model's
+    batch dimension(s) then broadcast against the trailing batch dimensions of ``X``,
+    so batch element ``c`` of the model is evaluated on batch element ``c`` of ``X``.
+    """
+    post = BatchedMultiOutputGPyTorchModel.posterior(model, X)
+    mvn = post.distribution
+    mean = mvn.mean
+    cov = mvn.lazy_covariance_matrix.to_dense()
+    return mean, psd_safe_cholesky(cov)
+
+
+def mixture_mean_chol(model: SaasFullyBayesianSingleTaskGP, X: Tensor) -> tuple[Tensor, Tensor]:
+    """Option (c): moment-matched Gaussian of the ``M``-component mixture at ``X``.
+
+    Uses ``GaussianMixturePosterior.mixture_mean`` and ``mixture_covariance_matrix``
+    (``botorch/posteriors/fully_bayesian.py``), which average over ``MCMC_DIM``.
+    """
+    post = model.posterior(X)
+    mean = post.mixture_mean[..., 0]
+    cov = post.mixture_covariance_matrix
+    if hasattr(cov, "to_dense"):
+        cov = cov.to_dense()
+    return mean, psd_safe_cholesky(cov)
+
+
+def propagate(
+    node_models: Sequence[Model],
+    dag: DAG,
+    active_input_indices: Sequence[Sequence[int]],
+    X: Tensor,
+    base_samples: Tensor,
+    model_batch_ndim: int,
+    moment: bool = False,
+) -> Tensor:
+    """Push reparameterized samples through the DAG.
+
+    Args:
+        node_models: one model per node. For configuration modes each has batch shape
+            ``B`` (``model_batch_ndim = len(B)``); for ``moment`` they are the fully
+            Bayesian models themselves and ``model_batch_ndim`` must be 0.
+        X: ``batch x q x d`` network inputs.
+        base_samples: ``n_mc x batch x B' x q x K`` standard normals, where ``B'``
+            broadcasts to ``B`` (ones to share base samples across configurations).
+        moment: use the moment-matched mixture at each node (option c).
+
+    Returns:
+        ``n_mc x batch x B x q x K`` samples of every node's output.
+    """
+    K = dag.get_n_nodes()
+    pad = (1,) * model_batch_ndim
+    outs: list[Tensor | None] = [None] * K
+    for k in topological_order(dag):
+        x_act = X[..., list(active_input_indices[k])]
+        x_act = x_act.reshape(x_act.shape[:-2] + pad + x_act.shape[-2:])
+        parents = dag.get_parent_nodes(k)
+        if parents:
+            par = torch.stack([outs[j] for j in parents], dim=-1)
+            if x_act.shape[-1] > 0:
+                x_act = x_act.expand(par.shape[:-1] + x_act.shape[-1:])
+                x_in = torch.cat([x_act, par], dim=-1)
+            else:
+                x_in = par
+        else:
+            x_in = x_act
+        if moment:
+            mean, L = mixture_mean_chol(node_models[k], x_in)
+        else:
+            mean, L = batched_mean_chol(node_models[k], x_in)
+        z = base_samples[..., k]
+        outs[k] = mean + (L @ z.unsqueeze(-1)).squeeze(-1)
+    return torch.stack(outs, dim=-1)
+
+
+def mean_propagate(
+    node_models: Sequence[Model],
+    dag: DAG,
+    active_input_indices: Sequence[Sequence[int]],
+    X: Tensor,
+    model_batch_ndim: int,
+) -> Tensor:
+    """Plug-in posterior means through the DAG, per configuration.
+
+    ``X`` is ``batch x q x d``; returns ``batch x B x q x K``. This is the cheap inner
+    value used by the repo's p-KGFN port (``_network_posterior_mean``), extended to keep
+    the configuration dimension.
+    """
+    K = dag.get_n_nodes()
+    pad = (1,) * model_batch_ndim
+    outs: list[Tensor | None] = [None] * K
+    for k in topological_order(dag):
+        x_act = X[..., list(active_input_indices[k])]
+        x_act = x_act.reshape(x_act.shape[:-2] + pad + x_act.shape[-2:])
+        parents = dag.get_parent_nodes(k)
+        if parents:
+            par = torch.stack([outs[j] for j in parents], dim=-1)
+            if x_act.shape[-1] > 0:
+                x_act = x_act.expand(par.shape[:-1] + x_act.shape[-1:])
+                x_in = torch.cat([x_act, par], dim=-1)
+            else:
+                x_in = par
+        else:
+            x_in = x_act
+        post = BatchedMultiOutputGPyTorchModel.posterior(node_models[k], x_in)
+        outs[k] = post.mean[..., 0]
+    return torch.stack(outs, dim=-1)
+
+
+class FullyBayesianNetwork(torch.nn.Module):
+    """A function network of fully Bayesian node GPs with a chosen MCMC handling.
+
+    ``samples(X, base_samples)`` returns ``n_mc x batch x C x q x K`` (``C = 1`` for
+    ``moment`` and ``point``). For ``per_sample`` the MC samples are folded into ``C``:
+    the result is ``1 x batch x n_mc x q x K``, and ``base_samples`` must have
+    ``n_mc`` equal to the number of configurations.
+    """
+
+    def __init__(
+        self,
+        node_models: Sequence[SaasFullyBayesianSingleTaskGP],
+        dag: DAG,
+        active_input_indices: Sequence[Sequence[int]],
+        mode: str = "aligned",
+        n_mc: int | None = None,
+        seed: int = 0,
+        config_index: Tensor | None = None,
+        max_configs: int = 2**17,
+    ) -> None:
+        super().__init__()
+        if mode not in MODES:
+            raise ValueError(f"Unknown mode {mode!r}; expected one of {MODES}")
+        self.fb_models = list(node_models)
+        self.dag = dag
+        self.active_input_indices = [list(a) for a in active_input_indices]
+        self.mode = mode
+        self.n_nodes = dag.get_n_nodes()
+        self.draws_per_node = [num_draws(m) for m in self.fb_models]
+        if config_index is None:
+            config_index = configuration_indices(mode, self.draws_per_node, n_mc=n_mc, seed=seed)
+        self.config_index = config_index
+        if mode == "moment":
+            self.node_models = self.fb_models
+            self.num_configs = 1
+        elif mode == "point":
+            self.node_models = [point_estimate_model(m) for m in self.fb_models]
+            self.num_configs = 1
+        elif mode == "aligned" and config_index is not None and torch.equal(
+            config_index[:, 0], torch.arange(self.draws_per_node[0])
+        ) and all(torch.equal(config_index[:, k], config_index[:, 0]) for k in range(self.n_nodes)):
+            self.node_models = self.fb_models  # identity re-indexing: reuse the fitted models
+            self.num_configs = config_index.shape[0]
+        else:
+            if config_index.shape[0] > max_configs:
+                raise MemoryError(
+                    f"{config_index.shape[0]} configurations exceed max_configs={max_configs}"
+                )
+            self.node_models = [
+                subset_draws(m, config_index[:, k]) for k, m in enumerate(self.fb_models)
+            ]
+            self.num_configs = config_index.shape[0]
+
+    @property
+    def folded(self) -> bool:
+        return self.mode == "per_sample"
+
+    def samples(self, X: Tensor, base_samples: Tensor) -> Tensor:
+        """Network samples. ``base_samples``: ``n_mc x batch(or 1) x q x K``."""
+        if self.mode == "moment":
+            s = propagate(self.node_models, self.dag, self.active_input_indices, X,
+                          base_samples, model_batch_ndim=0, moment=True)
+            return s.unsqueeze(-3)
+        if self.folded:
+            if base_samples.shape[0] != self.num_configs:
+                raise ValueError(
+                    f"per_sample needs n_mc == num_configs ({self.num_configs}), "
+                    f"got {base_samples.shape[0]}"
+                )
+            z = base_samples.movedim(0, -3).unsqueeze(0)  # 1 x batch x C x q x K
+        else:
+            z = base_samples.unsqueeze(-3)  # n_mc x batch x 1 x q x K (shared over C)
+        return propagate(self.node_models, self.dag, self.active_input_indices, X,
+                         z, model_batch_ndim=1)
+
+    def final_samples(self, X: Tensor, base_samples: Tensor) -> Tensor:
+        """Final-node samples flattened to ``N x batch x q`` with equal weights."""
+        s = self.samples(X, base_samples)[..., -1]  # n x batch x C x q
+        s = s.movedim(-2, 1)  # n x C x batch x q
+        return s.reshape(-1, *s.shape[2:])
+
+    def posterior_mean(self, X: Tensor, base_samples: Tensor) -> Tensor:
+        """MC estimate of the mixture posterior mean of the final node, ``batch x q``."""
+        return self.final_samples(X, base_samples).mean(dim=0)
+
+
+def draw_base_samples(n_mc: int, q: int, n_nodes: int, seed: int = 0, sobol: bool = True,
+                      dtype: torch.dtype = torch.double) -> Tensor:
+    """Fixed ``n_mc x 1 x q x K`` N(0, 1) base samples (scrambled Sobol by default)."""
+    if sobol:
+        from botorch.utils.sampling import draw_sobol_normal_samples
+
+        z = draw_sobol_normal_samples(d=q * n_nodes, n=n_mc, dtype=dtype, seed=seed)
+    else:
+        g = torch.Generator().manual_seed(seed)
+        z = torch.randn(n_mc, q * n_nodes, generator=g, dtype=dtype)
+    return z.reshape(n_mc, 1, q, n_nodes)
+
+
+# ---------------------------------------------------------------------------
+# Acquisition functions on top of the network samples
+# ---------------------------------------------------------------------------
+
+
+class NetworkQLogEI(AcquisitionFunction):
+    """qLogEI for a fully Bayesian function network, with MC pending points.
+
+    The utility is computed per (MC sample, configuration) and then averaged over
+    both, the same way ``SampleReducingMCAcquisitionFunction`` averages over the
+    ensemble dimension of a SAAS model (``sample_dim + (-1,)`` in
+    ``botorch/acquisition/monte_carlo.py``). Base samples are fixed at construction
+    for each total number of points, so the value is deterministic in ``X``.
+    ``X_pending`` is appended to every candidate batch (``concatenate_pending_points``),
+    so pending points are sampled jointly with the candidates: BoTorch's sequential
+    greedy batch construction, with no fantasy models.
+    """
+
+    def __init__(
+        self,
+        network: FullyBayesianNetwork,
+        best_f: float | Tensor,
+        n_mc: int = 128,
+        seed: int = 0,
+        X_pending: Tensor | None = None,
+        tau_max: float = 1e-2,
+        tau_relu: float = 1e-6,
+        log: bool = True,
+    ) -> None:
+        super().__init__(model=network)  # type: ignore[arg-type]
+        self.network = network
+        self.register_buffer("best_f", torch.as_tensor(best_f, dtype=torch.double))
+        self.n_mc = network.num_configs if network.folded else n_mc
+        self.seed = seed
+        self.tau_max = tau_max
+        self.tau_relu = tau_relu
+        self.log = log
+        self._base: dict[int, Tensor] = {}
+        self.set_X_pending(X_pending)
+
+    def base_samples(self, q: int) -> Tensor:
+        if q not in self._base:
+            self._base[q] = draw_base_samples(self.n_mc, q, self.network.n_nodes, seed=self.seed)
+        return self._base[q]
+
+    @concatenate_pending_points
+    @t_batch_mode_transform()
+    def forward(self, X: Tensor) -> Tensor:
+        z = self.base_samples(X.shape[-2])
+        f = self.network.samples(X, z)[..., -1]  # n x batch x C x q
+        if self.log:
+            # log improvement per sample, smoothed as in qLogExpectedImprovement
+            obj = fatmax(f, dim=-1, tau=self.tau_max)  # n x batch x C
+            log_imp = log_fatplus(obj - self.best_f, tau=self.tau_relu)
+            log_imp = log_imp.movedim(-1, 1)  # n x C x batch
+            return logmeanexp(log_imp.reshape(-1, *log_imp.shape[2:]), dim=0)
+        imp = (f.max(dim=-1).values - self.best_f).clamp_min(0)
+        return imp.movedim(-1, 1).reshape(-1, imp.shape[1]).mean(dim=0)
+
+
+def network_qei_value(
+    network: FullyBayesianNetwork, X: Tensor, best_f: float, base_samples: Tensor
+) -> Tensor:
+    """Plain (non-log) qEI per t-batch of ``X`` (``batch x q x d``)."""
+    f = network.samples(X, base_samples)[..., -1]
+    imp = (f.max(dim=-1).values - best_f).clamp_min(0)  # n x batch x C
+    return imp.mean(dim=(0, 2))
+
+
+__all__ = [
+    "MODES",
+    "FullyBayesianNetwork",
+    "NetworkQLogEI",
+    "balanced_draw_indices",
+    "batched_mean_chol",
+    "configuration_indices",
+    "draw_base_samples",
+    "fit_saas_node",
+    "get_mcmc_samples",
+    "mean_propagate",
+    "mixture_mean_chol",
+    "model_from_mcmc_samples",
+    "network_qei_value",
+    "point_estimate_model",
+    "propagate",
+    "subset_draws",
+    "synthetic_saas_model",
+    "topological_order",
+]
