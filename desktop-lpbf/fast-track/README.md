@@ -56,14 +56,15 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
 - **Fixturing and stability (#409, 2026-12-12)** ([`fixturing.md`](analysis/out/fea/fixturing.md)).
   - **The bench.** The machine now stands on a real bench, Global Industrial's 606987BL: 72 × 36 in., a 1-3/4 in.
     maple top, anchored to the slab.
-  - **What holds it**, B1–B10 (about $1,500–2,000 a machine):
+  - **What holds it**, B1–B10 (about $1,700–2,200 a machine):
     - foot plates under the front posts;
     - hold-downs on the base frame;
     - chocks for the laser;
     - the fiber mast's base plate and a wall tie;
     - the argon stand's anchors and a second restraint for each cylinder;
     - the bench's floor anchors;
-    - base plates for the cabinet stand;
+    - base plates under the cabinet stand: one under each upright and each leg of #408's table, through-bolted to
+      the bench (merged with #408 on 2026-12-12);
     - knee braces in the base frame.
   - **Stable: yes.** Every tip, push, earthquake (ASCE 7-22, seismic design category D at Provo) and BYU cylinder
     check passes with these parts.

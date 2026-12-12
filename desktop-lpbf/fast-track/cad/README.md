@@ -93,7 +93,7 @@ maple top, 2 in. square legs on glides, 36 in. high. It keeps the drawn bench's 
 | B5 | a 1/2 in. base plate, and a tie from the wall onto the boom's back end (two M6) | the fiber mast | `mast_base`, `boom_wall_tie` |
 | B6 | anchors and a chain for each cylinder | the argon stand | `gv_parts` |
 | B7 | clips under the bench with Titen HD anchors | the bench, to the floor | `bench_floor_anchors` |
-| B9 | base plates | the cabinet stand | `ft_electrical.stand` |
+| B9 | base plates, one under every post | the cabinet stand's uprights and #408's table's legs | `ft_electrical.stand` (`STAND_PLATE`, `LEG_PLATE`) |
 | B10 | eight knee braces | the base frame's support posts | `base_knee_supports` |
 
 `lo_parts.fiber_supports` adds a tie from the drop to the mast and makes the reel's disc 1/4 in. on four M6.
@@ -101,9 +101,14 @@ maple top, 2 in. square legs on glides, 36 in. high. It keeps the drawn bench's 
 **Clashes.** `ef_fixture.JOINTS` lists the designed contacts: bolts through plates, anchors through clips, brackets
 on posts. `ft_checks.py` reads them. [`ft_fixture_check.py`](ft_fixture_check.py) intersects every fixturing part
 with every part it touches ([`out/fixture-clashes.json`](out/fixture-clashes.json)). The parts are clash-free in
-S1, S2, FT-0, FT-1 and FT-1V. Two things moved to get there:
+S1, S2, FT-0, FT-1 and FT-1V. These things moved to get there:
 - the LED drivers on the bench went in front of the right foot plate (`mon_parts.BENCH`);
-- B9's back plate got a 25 mm corner chamfer, for FT-1V's HEPA cradle.
+- B9's back plate got a 25 mm corner chamfer, for FT-1V's HEPA cradle;
+- in the merge with #408 (2026-12-12), the table's two legs went onto B9 plates too: the uprights' plate turned end
+  for end, its heel toward the bench's right end, which the old bench didn't reach (#408 drew its legs' 6 mm plates
+  inside x 630, y 430). The left leg's plate is notched 39.5 × 14 mm and has no bracket on its inner face, so it
+  stays 1.7 mm clear of the PicoScope. The interlock-station cable ran along the old bench's edge at x 635.5, where
+  the left leg's foot now is; it runs at x 735 instead (`STATION_X`), past the plates.
 
 **Assumed, not measured:**
 - The wall is 146 mm behind the bench (`WALL_Y` 700).

@@ -6,7 +6,7 @@ the table? Is that stable?" This note answers both for FT-1 (FT-0 and FT-1V stan
 
 | Script | What it does | Output |
 |---|---|---|
-| [`cad/vendor/enclosure-frame/ef_fixture.py`](../../../cad/vendor/enclosure-frame/ef_fixture.py) | the bench and the fixturing (B1–B8, B10) for the CAD and the FE; `cad/ft_electrical.py`'s `stand()` draws B9 | `ft_model.build()` |
+| [`cad/vendor/enclosure-frame/ef_fixture.py`](../../../cad/vendor/enclosure-frame/ef_fixture.py) | the bench and the fixturing (B1–B8, B10) for the CAD and the FE; `cad/ft_electrical.py`'s `stand()` draws B9 under the cabinet stand and #408's table | `ft_model.build()` |
 | [`analysis/fea/ft_fixture.py`](../../fea/ft_fixture.py) | the gantry on its real fixturing and the bench, CalculiX modal | [`struct-fixture.json`](struct-fixture.json), the plots below |
 | [`analysis/fea/ft_mast.py`](../../fea/ft_mast.py) | the process fiber's mast, boom, drop and reel, CalculiX modal | [`struct-mast.json`](struct-mast.json), the plot below |
 | [`analysis/fea/ft_stability.py`](../../fea/ft_stability.py) | tip, push, sliding, earthquake anchoring and the cylinder rules, by hand calculation | [`stability.json`](stability.json), the table in §5 |
@@ -25,13 +25,14 @@ the table? Is that stable?" This note answers both for FT-1 (FT-0 and FT-1V stan
   - The control cabinet's stand tipped forward under the cabinet's own weight.
 
   Ten parts lines, B1–B10, now hold all of this (§2). They are drawn in the CAD, clash-checked and listed in
-  [`parts.csv`](../../../parts.csv), and add about **$1,500–2,000** to each option.
+  [`parts.csv`](../../../parts.csv), and add about **$1,700–2,200** to each option.
 - **Stable: yes, with the fixes.** Every tip, push, sliding, earthquake and BYU check that failed as drawn passes once
   fixed (§5). The checks are IEC 61010-1 7.4's 10° tilt and 250 N push (doors and lid open too), ASCE 7-22 chapter 13
   at Provo (USGS: SDS 1.05, seismic design category D) and BYU's rules for cylinders. The thinnest margins:
-  - 1.05: the bench's floor anchors, but only if CB 154 were at roof level. At grade the margin is 3.19.
+  - 1.04: the bench's floor anchors, but only if CB 154 were at roof level. At grade the margin is 3.15.
   - 1.70: the argon stand's anchors at that bound. This needs the 3-1/4 in. embedment.
-  - 1.78: the cabinet stand's upright joints at that bound.
+  - The cabinet stand's foot joints, 1.78 at that bound on the uprights alone, are 3.76 since the merge with #408 put
+    the cabinet on #408's table, every post on a B9 plate (§2a).
 - **Stiff: not to the 60 Hz minimum, on this bench.** Round 3 set the 60 Hz minimum for modes that move the head
   against the bed. On the anchored bench, the design as drawn has its first mode in which the focused spot moves on
   the bed by half the motion or more at **36.4 Hz**. Modes at 18, 23 and 31 Hz move the spot by a fifth to a third of
@@ -80,27 +81,34 @@ fixturing". Costs are parts.csv's ranges. Made plates go to OSH Cut, like the fl
 | B6 | the argon stand's 4 × Simpson Titen HD THD37400H (3-1/4 in. embedment), a chain with snap hooks as each cylinder's second restraint | BYU: each cylinder secured independently, double fastened; the stand tips under the push | $100–140 |
 | B7 | the bench's floor anchors: four 3 × 3 × 3/8 in. angle clips under the bench on the legs' inner faces, a 3/8 in. bolt through each leg, 4 × Titen HD THD37300H | the loaded bench is 614 lb, over ASCE 7's 400 lb exemption, and overturns unanchored in the design earthquake | $90–140 |
 | B8 | E-Z Lok threaded inserts for the maple top | the chocks' screws | $15–35 |
-| B9 | the cabinet stand's base plates: 2 × 1/2 in. 6061-T651, 129 × 90, 6 × M8 × 80 through the top, 4 × 30-4302 and a gusseted 30-4336 at each upright's back | the cabinet's center of mass (#408: 41.6 kg with its wiring, at x 513) sits 76 mm in front of the uprights, past the stand's 6 mm plates: it tipped forward on its own | $100–170 |
+| B9 | base plates under the cabinet stand's two uprights and #408's table's two legs: 4 × 1/2 in. 6061-T651, 129 × 90, 12 × M8 × 80 through the top, 7 × 30-4302 and a gusseted 30-4336 at each post (§2a) | the cabinet's center of mass (#408: 41.6 kg with its wiring, at x 513) sits 76 mm in front of the uprights, past the stand's 6 mm plates: it tipped forward on its own. #408's table now carries it on its legs, and every post stands on a B9 plate | $200–340 |
 | B10 | eight 80/20 30-2565 knee braces, two at each of the base frame's support posts | the support posts (148 mm, one bracket each) are the frame's softest part | $218 |
 
-Together, about $1,500–2,000 a machine (parts.csv: $1,607–1,992). With them parts.csv's totals are, to the nearest
-$500:
+Together, about $1,700–2,200 a machine (parts.csv: $1,707–2,162; B9 doubled when the merge with #408 put the
+table's legs on B9 plates too). With them parts.csv's totals, summed exactly and rounded to the nearest $500 (with
+#412's safety kit, merged on 2026-12-12), are:
 
 | Option | Before | After |
 |---|---|---|
-| FT-0 | $29,000–46,500 | $30,500–48,500 |
-| FT-1 | $42,500–67,500 | $44,000–69,500 |
-| FT-1V | $49,000–71,500 | $50,500–73,500 |
+| FT-0 | $41,500–69,500 | $43,000–71,500 |
+| FT-1 | $55,000–89,500 | $56,500–92,000 |
+| FT-1V | $61,500–94,000 | $63,000–96,000 |
 
-`fast_track.py`'s tables in `out/` were not regenerated.
+`fast_track.py`'s tables in `out/` were not regenerated (the README's §3.7 totals round each line first, so they read
+$500 lower at the top).
 
 **Clash check** ([`cad/ft_fixture_check.py`](../../../cad/ft_fixture_check.py) →
 [`cad/out/fixture-clashes.json`](../../../cad/out/fixture-clashes.json)). Every fixturing part, plus the mast's ties
-and the reel, was intersected with every part it touches in S1, S2, FT-0, FT-1 and FT-1V: **no clashes**, and 26–29
-designed contacts a state (bolts through plates, anchors through clips, brackets on posts; `ef_fixture.JOINTS`). The
-check found one clash on the way: B9's back plate overlapped FT-1V's exhaust HEPA cradle by 357 mm³. A 25 mm corner
-chamfer on the plate clears it. `ft_checks.py`'s full run, every part against every part plus the sweeps, wasn't
-rerun.
+and the reel, was intersected with every part it touches in S1, S2, FT-0, FT-1 and FT-1V: **no clashes**, and 27–30
+designed contacts a state (bolts through plates, anchors through clips, brackets on posts; `ef_fixture.JOINTS`). Rerun
+after the merge with #408 (2026-12-12), with #408's table on B9 plates: still no clashes. The check found these on the
+way:
+- B9's back plate overlapped FT-1V's exhaust HEPA cradle by 357 mm³. A 25 mm corner chamfer on the plate clears it.
+- The table's left leg, on a B9 plate turned end for end, put the plate's heel under the PicoScope (x 440–630,
+  y −210 to −40) and its bolts through the interlock-station cable, which ran along the old bench's edge at x 635.5.
+  The plate is notched 39.5 × 14 mm, has no bracket on its inner face, and clears the PicoScope by 1.7 mm; the cable
+  now runs at x 735, past the plates (about 200 mm longer, still inside its 2 m stock).
+<!-- ft-checks -->
 
 **What the CAD assumes:**
 - The wall sits 146 mm behind the bench's back edge (`ef_fixture.WALL_Y`, y 700). Measure it on site. With no wall
@@ -340,14 +348,14 @@ damping the reel (a sorbothane pad under the disc) or moving the reel to the wal
 |---|---|---|---|---:|---|
 | machine on its bench | 10 deg tilt, doors closed | CoM 1005 mm high, 392 mm in from the nearest leg line | stays inside | 2.21 | **pass** |
 | machine on its bench | 10 deg tilt, doors and lid open | 382 mm in | stays inside | 2.16 | **pass** |
-| machine on its bench | push 250 N at 2.0 m (7.4 b), doors open, unanchored | 500 N m against 1044 N m | does not overbalance | 2.09 | **pass** |
-| machine on its bench | sliding under the 250 N push, unanchored | 250 N against mu W = 819 N | does not slide (mu 0.3 (est.)) | 3.28 | **pass** |
-| machine on its bench | ASCE 7 13.1.4 exemption | 614 lb, CoM 3.3 ft | <= 400 lb and <= 4 ft (so it must be anchored) | 0.65 | **not exempt** |
-| machine on its bench | earthquake, unanchored: overturning | Fp 860 N (0.315 W) at 1005 mm | (1 - 0.2 SDS) W d = 845 N m (and friction may not count (13.4)) | 0.98 | **fail** |
-| machine on its bench | earthquake, 4 x 3/8 in. Titen HD (2-1/2 in.) through clips on the legs | T 460 N, V 301 N an anchor | T 1868 N, V 1868 N (ESR-2713, seismic) (B7) | 3.19 | **pass** |
-| machine on its bench | the same anchors if CB 154 were at roof level (Hf 3.5, Rmu 1.3) | T 1530 N, V 720 N | T 1868 N, V 1868 N (Fp 0.754 W) | 1.05 | **pass** |
-| machine on its bench | the clips (B7) at the upper bound: the floor leg's bending | 61 MPa | 0.6 Fy = 149 MPa (A36, ASD) | 2.46 | **pass** |
-| machine on its bench | the clip's bolt bearing on the leg's walls, upper bound | 1691 N | 13465 N (2 x 2.4 d t Fu / 2.0) | 7.96 | **pass** |
+| machine on its bench | push 250 N at 2.0 m (7.4 b), doors open, unanchored | 500 N m against 1059 N m | does not overbalance | 2.12 | **pass** |
+| machine on its bench | sliding under the 250 N push, unanchored | 250 N against mu W = 831 N | does not slide (mu 0.3 (est.)) | 3.32 | **pass** |
+| machine on its bench | ASCE 7 13.1.4 exemption | 622 lb, CoM 3.3 ft | <= 400 lb and <= 4 ft (so it must be anchored) | 0.64 | **not exempt** |
+| machine on its bench | earthquake, unanchored: overturning | Fp 872 N (0.315 W) at 1005 mm | (1 - 0.2 SDS) W d = 858 N m (and friction may not count (13.4)) | 0.98 | **fail** |
+| machine on its bench | earthquake, 4 x 3/8 in. Titen HD (2-1/2 in.) through clips on the legs | T 467 N, V 305 N an anchor | T 1868 N, V 1868 N (ESR-2713, seismic) (B7) | 3.15 | **pass** |
+| machine on its bench | the same anchors if CB 154 were at roof level (Hf 3.5, Rmu 1.3) | T 1553 N, V 731 N | T 1868 N, V 1868 N (Fp 0.754 W) | 1.04 | **pass** |
+| machine on its bench | the clips (B7) at the upper bound: the floor leg's bending | 61 MPa | 0.6 Fy = 149 MPa (A36, ASD) | 2.43 | **pass** |
+| machine on its bench | the clip's bolt bearing on the leg's walls, upper bound | 1716 N | 13465 N (2 x 2.4 d t Fu / 2.0) | 7.84 | **pass** |
 | IPG laser on the bench | 10 deg tilt | CoM 133 mm, 224 mm in | stays inside | 9.55 | **pass** |
 | IPG laser on the bench | push 98 N at its top (7.4 b does not require it: < 1 m tall) | 26.1 N m against 110 N m | does not overbalance | 4.21 | **pass** |
 | IPG laser on the bench | sliding under 98 N, no chocks | 98 N against 147 N | does not slide | 1.50 | **pass** |
@@ -366,22 +374,24 @@ damping the reel (a sorbothane pad under the disc) or moving the reel to the wal
 | argon cylinders | BYU: each secured independently, double fastened | as drawn: one strap each, stand loose | two restraints each, stand bolted (BYU program p. 62; BYU storage sheet) | 0.50 | **fail** |
 | argon cylinders | BYU, fixed (B6) | strap + a chain each, stand anchored | two restraints each | 1.00 | **pass** |
 | argon cylinders, fixed (B6) | a cylinder's strap at the upper bound | 404 N | 5062 N (Justrite's strap rating) | 12.54 | **pass** |
-| control cabinet stand, as drawn (6 mm plates, no fasteners) | standing on its own | CoM x 513, plates end at x 467 | CoM over the plates (it tips forward under its own weight) | 0.66 | **fail** |
-| control cabinet stand on its base plates (B9) | standing on its own, before bolting | CoM x 513, the plates' toe at x 439 | CoM over the plates (so the plates are bolted down before the cabinet is hung) | 0.64 | **order: bolt first** |
-| control cabinet stand on its base plates (B9) | push 86 N at its top, door open, bolted | 365 N the far bolt | M8 8.8 through the top: 22 kN proof; washer 7.4 kN | 20.30 | **pass** |
-| control cabinet stand on its base plates (B9) | earthquake, at grade (Hf 1), door open: the far bolt | 495 N | 7.4 kN (washer on maple) | 14.95 | **pass** |
-| control cabinet stand on its base plates (B9) | earthquake, at grade (Hf 1): each upright's foot joint | 96 N m | 345 N m (slip of the brackets' T-nuts, est.) | 3.60 | **pass** |
-| control cabinet stand on its base plates (B9) | earthquake, upper bound (Hf 3.5, Rmu 1.3), door open: the far bolt | 1003 N | 7.4 kN (washer on maple) | 7.38 | **pass** |
-| control cabinet stand on its base plates (B9) | earthquake, upper bound (Hf 3.5, Rmu 1.3): each upright's foot joint | 194 N m | 345 N m (slip of the brackets' T-nuts, est.) | 1.78 | **pass** |
+| control cabinet stand, as drawn before #408 and #409 (6 mm plates, no fasteners) | standing on its own | CoM x 513, plates end at x 467 | CoM over the plates (it tips forward under its own weight) | 0.66 | **fail** |
+| control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs) | standing on its own, before bolting: 10 deg tilt, door open | CoM (565, 54), 157 mm in from the plates' hull (203 with the door shut) | stays inside (the legs' plates carry its weight forward of the uprights) | 1.29 | **pass** |
+| control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs) | push 86 N at its top, door open, not bolted | 88 N m against 67 N m | does not overbalance (so the plates are bolted down (B9)) | 0.77 | **bolts needed** |
+| control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs) | push 86 N at its top, door open, bolted (12 x M8) | 10 N the far bolt | M8 8.8 through the top: 22 kN proof; washer 7.4 kN | 748.26 | **pass** |
+| control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs) | earthquake, at grade (Hf 1), door open: the far bolt | 48 N | 7.4 kN (washer on maple) | 152.94 | **pass** |
+| control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs) | earthquake, at grade (Hf 1): each post's foot joint, the four sharing the overturning moment as cantilevers (the table's frame carries most of it as axial load, so this is an upper bound) | 33 N m | 308 N m (the left leg's joint, one side bracket; slip of the brackets' T-nuts, est.) | 9.45 | **pass** |
+| control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs) | earthquake, upper bound (Hf 3.5, Rmu 1.3), door open: the far bolt | 144 N | 7.4 kN (washer on maple) | 51.43 | **pass** |
+| control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs) | earthquake, upper bound (Hf 3.5, Rmu 1.3): each post's foot joint, the four sharing the overturning moment as cantilevers (the table's frame carries most of it as axial load, so this is an upper bound) | 82 N m | 308 N m (the left leg's joint, one side bracket; slip of the brackets' T-nuts, est.) | 3.76 | **pass** |
 
 (`ft_stability.py`. The margin is capacity over demand; for a tilt, the tangent of the tipping angle over tan 10°.)
 <!-- /stability-table -->
 
-**The assembly** is 278 kg: the bench, the machine and everything on the top. Its center of mass is at (−14, 95) mm,
-1,005 mm above the floor. Fp is 860 N at grade and 2,058 N at the upper bound.
+**The assembly** is 282 kg: the bench, the machine and everything on the top. Its center of mass is at (−7, 95) mm,
+1,005 mm above the floor. Fp is 872 N at grade and 2,088 N at the upper bound.
 
-**Order of work.** Bolt the cabinet stand's plates down before the cabinet is hung: on its plates alone, before
-bolting, its center of mass is still past their toe.
+**Order of work.** Bolt the four B9 plates down and build the table before the cabinet is hung. Standing on the
+table unbolted, the cabinet passes the 10° tilt with its door open (1.29), but IEC 61010-1's push at its top with the
+door open would tip it (0.77); bolted, the far bolt carries 10 N.
 
 ## 6. Decision 9: the braced T-slot frame, or a welded or doweled one?
 

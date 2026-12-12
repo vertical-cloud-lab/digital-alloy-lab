@@ -1,7 +1,8 @@
 """Stability of the fast-track machine and what stands around it (#409): tip-over and sliding under IEC 61010-1's
 tilt and push, earthquake anchoring by ASCE 7-22 chapter 13 at the Clyde Building, and BYU's cylinder rules.
 Each check is a hand calculation with its inputs written out; run `python ft_stability.py` to rewrite
-`analysis/out/fea/stability.json` and print the verdict table (markdown).
+`analysis/out/fea/stability.json` and print the verdict table (markdown). The cabinet stand's plates and bolts are read
+from cad/ft_electrical.py (STAND_PLATE, LEG_PLATE), so it needs CadQuery on the path, as the CAD does.
 
 Rules used (read 2026-12-12; links in SOURCES):
 - IEC 61010-1:2010+A1:2016 clause 7.4 (it was 7.3 in the 2001 edition): (a) a 10 deg tilt in any direction, all but
@@ -93,6 +94,32 @@ def anchors_uplift(W, h_cm, d_rest, lever, n_t, F):
     return max(t, 0.0) / n_t
 
 
+def _hull(pts):
+    """Convex hull of 2D points, counter-clockwise (Andrew's monotone chain)."""
+    pts = sorted(set(pts))
+    if len(pts) <= 2:
+        return pts
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for p in pts:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p) <= 0:
+            lo.pop()
+        lo.append(p)
+    for p in reversed(pts):
+        while len(up) >= 2 and cross(up[-2], up[-1], p) <= 0:
+            up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+
+
+def _dist(p, a, b):
+    """Distance from p to the line through a and b, positive on the left of a -> b (inside a counter-clockwise hull)."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    return (dx * (p[1] - a[1]) - dy * (p[0] - a[0])) / math.hypot(dx, dy)
+
+
 def interaction(t, ta, v, va):
     return (t / ta) ** (5 / 3) + (v / va) ** (5 / 3)
 
@@ -110,7 +137,9 @@ def rows():
         "bench (Global 606987BL, maple top, frame, B3781742 shelf; est.)": (110.6, (48.4, 97.2, 600.0 - FLOOR_TOP)),
         "machine: gantry, base frame, box, head, stages (est. from the CAD's members)": (48.0, (-28.0, 45.0, 322.0)),
         "IPG laser, 6U chassis (lo_parts)": (50.0, (-613.7, 120.0, 133.0)),
-        "control cabinet on its stand (#408's inventory, FT-1)": (43.6, (513.0, 106.0, 700.0)),
+        # #408's inventory (FT-1) and the uprights, 43.6 kg at z 700; with #408's table and B9's four plates (1.7 + 2.3 kg,
+        # est., low down) since the merge, 47.6 kg (as ft_fixture.EQUIP)
+        "control cabinet on its stand and table (#408's inventory, FT-1)": (47.6, (514.8, 105.5, 652.4)),
         "PC (est.)": (10.0, (547.0, 116.0, 190.0)),
         "gas panel (est.)": (6.0, (-570.0, -272.0, 230.0)),
         "trace O2 analyzer (est.)": (6.0, (-60.0, 311.0, 120.0)),
@@ -241,37 +270,78 @@ def rows():
     add("argon cylinders, fixed (B6)", "a cylinder's strap at the upper bound",
         f"{0.7 * fp(78 * G, **UPPER):.0f} N", f"{st:.0f} N (Justrite's strap rating)", st / (0.7 * fp(78 * G, **UPPER)))
 
-    # ---------------------------------------------------------------- the cabinet on its stand (C6)
-    Wk = 43.6 * G
-    hk = 690.0                                     # CoM over the bench top
+    # ---------------------------------------------------------------- the cabinet on its stand (C6, C6b, B9)
+    Wk = 43.6 * G                                  # the cabinet and its uprights (#408's inventory, FT-1); the table and
+    hk = 690.0                                     # the plates (about 4 kg, all low) are left out: they only steady it
     xk, xk_open = 513.0, 513.0 + 7.5 * 300.0 / 43.6
-    add("control cabinet stand, as drawn (6 mm plates, no fasteners)", "standing on its own",
+    yk, yk_open = 106.0, 106.0 - 7.5 * 300.0 / 43.6        # the door swings about its hinge on the -y side
+    add("control cabinet stand, as drawn before #408 and #409 (6 mm plates, no fasteners)", "standing on its own",
         f"CoM x {xk:.0f}, plates end at x 467", "CoM over the plates", (467.0 - 377.0) / (xk - 377.0),
         "it tips forward under its own weight")
-    x_toe, bolts = 439.0, (322.0, 372.0, 372.0)    # B9: the plates' front edge, and their three bolts each, behind
-    add("control cabinet stand on its base plates (B9)", "standing on its own, before bolting",
-        f"CoM x {xk:.0f}, the plates' toe at x {x_toe:.0f}", "CoM over the plates", (x_toe - 310.0) / (xk - 310.0),
-        "so the plates are bolted down before the cabinet is hung", verdict="order: bolt first")
-    sum_l2 = 2 * sum((x_toe - b) ** 2 for b in bolts)        # two plates, three bolts each, about the toe
-    l_max = x_toe - min(bolts)
-    F, h, mo, ms = push(Wk, hk + 333.0, 0.0)
-    m_push = F * h + Wk * (xk_open - x_toe)                  # the cabinet's weight adds: its CoM is past the toe
-    t_k = m_push * l_max / sum_l2
-    add("control cabinet stand on its base plates (B9)", f"push {F:.0f} N at its top, door open, bolted",
-        f"{t_k:.0f} N the far bolt", "M8 8.8 through the top: 22 kN proof; washer 7.4 kN", 7400.0 / max(t_k, 1.0))
-    # the upright's foot joint, per upright: the gusseted 30-4336 on its back face (two M6 in the upright's slot,
-    # slip 2.5 kN each: an M6 8.8 at about 10 N m clamps about 8 kN, mu 0.3; est.) over the upright's 30 mm, the M8
-    # flat head in its end bore (8 kN, est.) over 15 mm, and the two side 30-4302s (one M6 each) over 15 mm
+    # #408 x #409 (the merge): the uprights on B9 plates (heels back to x 310, bolts at x 322 and 372) and #408's table,
+    # its two legs on the same plates turned end for end (heels forward to x 721.5, bolts at x 659.5 and 709.5). The
+    # cabinet's center of mass now stands between the plates, so the stand no longer tips forward on its own: its weight
+    # bears on the legs. The checks below take the twelve bolts as one group about each edge of the four plates' hull.
+    import sys as _sys
+    _sys.path.insert(0, str(HERE.parents[1] / "cad"))
+    import ft_electrical as E  # noqa: PLC0415
+    plates, bolts = [], []
+    for yc in E.STAND["y"]:
+        x0p, x1p = E.STAND_PLATE["x"]
+        plates.append((x0p, x1p, yc - E.STAND_PLATE["w"] / 2, yc + E.STAND_PLATE["w"] / 2))
+        bolts += [(bx, yc + dy) for bx, dy in E.STAND_PLATE["bolts"]]
+    for lp in E.LEG_PLATE["legs"]:
+        plates.append(lp["plate"])
+        bolts += list(lp["bolts"])
+    hull = _hull([(x, y) for x0p, x1p, y0p, y1p in plates for x in (x0p, x1p) for y in (y0p, y1p)])
+
+    def worst(m_over, d_key):
+        """The far bolt's tension (N) when a horizontal moment m_over(edge) tips the stand about each hull edge, against
+        the weight's arm to that edge; returns (tension, edge, arm) of the worst edge."""
+        out = (0.0, None, None)
+        for e0, e1 in zip(hull, hull[1:] + hull[:1]):
+            d_cm = _dist(d_key, e0, e1)
+            m = m_over(d_cm)
+            ls = [_dist(b_, e0, e1) for b_ in bolts]
+            t = max(m, 0.0) * max(ls) / sum(v * v for v in ls)
+            if out[1] is None or t > out[0]:
+                out = (t, (e0, e1), d_cm)
+        return out
+
+    d_cl = min(_dist((xk, yk), e0, e1) for e0, e1 in zip(hull, hull[1:] + hull[:1]))
+    d_op = min(_dist((xk_open, yk_open), e0, e1) for e0, e1 in zip(hull, hull[1:] + hull[:1]))
+    add("control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs)",
+        "standing on its own, before bolting: 10 deg tilt, door open",
+        f"CoM ({xk_open:.0f}, {yk_open:.0f}), {d_op:.0f} mm in from the plates' hull ({d_cl:.0f} with the door shut)",
+        "stays inside", tip_tilt(hk, d_op), "the legs' plates carry its weight forward of the uprights")
+    F, h, mo, ms = push(Wk, hk + 333.0, d_op)
+    add("control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs)",
+        f"push {F:.0f} N at its top, door open, not bolted", f"{F * h / 1000:.0f} N m against "
+        f"{Wk * d_op / 1000:.0f} N m", "does not overbalance", mo, "so the plates are bolted down (B9)",
+        verdict=None if mo >= 1.0 else "bolts needed")
+    t_p, edge, _ = worst(lambda d: F * h - Wk * d, (xk_open, yk_open))
+    add("control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs)",
+        f"push {F:.0f} N at its top, door open, bolted (12 x M8)", f"{t_p:.0f} N the far bolt",
+        "M8 8.8 through the top: 22 kN proof; washer 7.4 kN", 7400.0 / max(t_p, 1.0))
+    # each post's foot joint (B9's gusseted 30-4336 with two M6 in the post's slot, slip 2.5 kN each: an M6 8.8 at
+    # about 10 N m clamps about 8 kN, mu 0.3; est.; over the post's 30 mm, the M8 flat head in its end bore (8 kN, est.)
+    # over 15 mm, and a 30-4302 on each side face (one M6 each) over 15 mm; the left leg has one side bracket)
     m_joint = 2 * 2500.0 * 30.0 + 8000.0 * 15.0 + 2 * 2500.0 * 15.0
+    m_joint_ll = 2 * 2500.0 * 30.0 + 8000.0 * 15.0 + 1 * 2500.0 * 15.0
     for tag, kw in (("at grade (Hf 1)", {}), ("upper bound (Hf 3.5, Rmu 1.3)", UPPER)):
         fk = fp(Wk, car=1.4, rpo=2.0, **kw)
-        m_e = 0.7 * OMEGA * fk * hk + (1.0 + 0.14 * SDS) * Wk * (xk_open - x_toe)
-        add("control cabinet stand on its base plates (B9)", f"earthquake, {tag}, door open: the far bolt",
-            f"{m_e * l_max / sum_l2:.0f} N", "7.4 kN (washer on maple)", 7400.0 / (m_e * l_max / sum_l2))
-        add("control cabinet stand on its base plates (B9)", f"earthquake, {tag}: each upright's foot joint",
-            f"{m_e / 2 / 1000:.0f} N m", f"{m_joint / 1000:.0f} N m (slip of the brackets' T-nuts, est.)",
-            m_joint / (m_e / 2))
-    stand = dict(cabinet_x=xk, cabinet_x_open=xk_open)
+        t_e, edge, d_e = worst(lambda d: 0.7 * OMEGA * fk * hk - (0.6 - 0.14 * SDS) * Wk * d, (xk_open, yk_open))
+        add("control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs)",
+            f"earthquake, {tag}, door open: the far bolt", f"{t_e:.0f} N", "7.4 kN (washer on maple)",
+            7400.0 / max(t_e, 1.0))
+        m_e = 0.7 * OMEGA * fk * hk                # the whole overturning moment, no credit for the weight
+        add("control cabinet on its stand and table (#408 x #409: B9 plates under the uprights and the legs)",
+            f"earthquake, {tag}: each post's foot joint, the four sharing the overturning moment as cantilevers (the "
+            "table's frame carries most of it as axial load, so this is an upper bound)",
+            f"{m_e / 4 / 1000:.0f} N m", f"{m_joint_ll / 1000:.0f} N m (the left leg's joint, one side bracket; "
+            "slip of the brackets' T-nuts, est.)", m_joint_ll / (m_e / 4))
+    stand = dict(cabinet_x=xk, cabinet_x_open=xk_open, cabinet_y_open=yk_open, plates=plates, bolts=bolts,
+                 hull=hull)
     return R, dict(assembly=assembly, items={k: dict(kg=v[0], com=v[1]) for k, v in items.items()}, stand=stand)
 
 

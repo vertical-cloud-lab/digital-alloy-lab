@@ -93,8 +93,12 @@ WALL_KT = 5.0e3                       # each wall tie (a steel angle and a 3/8 i
 EQUIP = {
     "laser (IPG YLR-400-SM, 6U)": (50.0, (-837.7, -389.7, -127.0, 367.0), 133.0),
     # #408's inventory (cabinet.md, FT-1 layout): 40.1 kg + 1.5 kg of wiring, its center of mass at x 513, y 106,
-    # 710 mm over the top; the two-upright stand about 2 kg more (est.)
-    "control cabinet on its stand": (43.6, (377.0, 467.0, -134.0, 383.0), (513.0, 106.0, 690.0)),
+    # 710 mm over the top; the two-upright stand about 2 kg more (est.). Since the merge with #408 (#408 x #409) it
+    # stands on #408's table too, every post on a B9 plate: 1.7 kg of table (ft_cabinet's beams) and 2.3 kg of plates,
+    # brackets and bolts (est.), low down; the footprint is the four plates (ft_electrical STAND_PLATE, LEG_PLATE)
+    "control cabinet on its stand": (47.6, [(310.0, 439.0, -148.8, -58.8), (310.0, 439.0, 308.4, 398.4),
+                                            (592.5, 721.5, -288.0, -198.0), (592.5, 721.5, 370.0, 460.0)],
+                                     (514.8, 105.5, 643.2)),
     "PC with the RTC4": (10.0, (470.0, 624.0, -30.0, 262.0), 160.0),
     "gas panel": (6.0, (-740.0, -400.0, -300.0, -243.6), 230.0),
     "trace O2 analyzer (Alpha Omega 3000)": (6.0, (-139.8, 19.8, 265.0, 356.4), 120.0),
@@ -619,11 +623,19 @@ def write_inp(job, m, mats, geo, joints, case, zb, foot):
     gb = [gi for gi, g in enumerate(G) if g["kind"] == "bench"][0]
     eq_used = {}
     if case["floor"] != "rigid_top":
-        for k, (nm, (kg, (x0, x1, y0, y1), zc)) in enumerate(EQUIP.items()):
-            ids = top_surface_nodes(m, gb, zb, lambda x, y: (x >= x0) & (x <= x1) & (y >= y0) & (y <= y1))
+        for k, (nm, (kg, fps, zc)) in enumerate(EQUIP.items()):
+            fps = fps if isinstance(fps, list) else [fps]           # one footprint, or several (the cabinet's plates)
+
+            def under(x, y, fps=fps):
+                sel = np.zeros(np.shape(x), dtype=bool)
+                for x0, x1, y0, y1 in fps:
+                    sel |= (x >= x0) & (x <= x1) & (y >= y0) & (y <= y1)
+                return sel
+            ids = top_surface_nodes(m, gb, zb, under)
             if len(ids) < 3:
                 print(f"  {nm}: only {len(ids)} top nodes under it, skipped")
                 continue
+            x0, x1, y0, y1 = fps[0]
             c = (zc[0], zc[1], zb + zc[2]) if isinstance(zc, tuple) else ((x0 + x1) / 2, (y0 + y1) / 2, zb + zc)
             r1, _ = rigid(f"EQ{k}", ids, c)
             mass_el(r1, kg)
