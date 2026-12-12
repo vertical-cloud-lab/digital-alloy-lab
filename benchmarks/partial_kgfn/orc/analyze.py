@@ -474,6 +474,39 @@ def options_and_saasbo(runs: dict, runs_hd: dict, lines: list[str]) -> None:
     plt.close(fig)
 
 
+def targets(runs: dict, lines: list[str], fam: str = "pkgfn", target: float = 1e-3) -> None:
+    """Share of seeds whose regret is at most ``target`` at each checkpoint, and the cost and
+    compute time at which each run first gets there. On Manu, pKGFN's recommendation often
+    stops at regret 5.1e-4: its posterior mean puts x4 on the bound (-1) where the optimum
+    has x4 = -0.955, so below about 5e-4 the regret mostly records whether a run found the
+    optimum's basin."""
+    keys = [(fam, 1, "pending", "saas")] + [k for q in (2, 4, 8, 12, 24) for k in (pend(runs, fam, q), (fam, q, "fantasy", "saas"))]
+    keys = [k for k in keys if runs.get(k)]
+    if not keys:
+        return
+    costs = [560.0, 840.0, 1120.0, 1400.0, 1680.0, 1960.0, 2240.0]
+    lines.append(f"### {NAMES[fam]}: how soon each method gets within {target:g} of the optimum\n")
+    lines.append("| q | method | seeds | share of seeds at regret <= " + f"{target:g}" + " at cost " + ", ".join(f"{c:.0f}" for c in costs)
+                 + " | median cost to get there | median compute time to get there, s |")
+    lines.append("|---|---|---|---|---|---|")
+    for k in keys:
+        rs = list(runs[k].values())
+        share = []
+        for c in costs:
+            v = np.array([curve(r, fam, np.array([c]), "cost")[0] for r in rs])
+            share.append(np.mean(v <= math.log10(target) + 1e-12))
+        first_c, first_t = [], []
+        for r in rs:
+            h = r["history"]
+            hit = [e for e in h if e["regret_recommended" if fam == "pkgfn" else "regret_best_observed"] <= target]
+            first_c.append(hit[0]["cost"] if hit else np.inf)
+            first_t.append(hit[0]["wall"] - h[0]["wall"] if hit else np.inf)
+        mc, mt = np.median(first_c), np.median(first_t)
+        lines.append(f"| {k[1]} | {label_of(k)} | {len(rs)} | " + " / ".join(f"{x:.2f}" for x in share)
+                     + f" | {'> 2240' if not np.isfinite(mc) else f'{mc:.0f}'} | {'never' if not np.isfinite(mt) else f'{mt:.0f}'} |")
+    lines.append("")
+
+
 def pkgfn_nodes(runs: dict, lines: list[str]) -> None:
     keys = [k for k in runs if k[0] == "pkgfn" and k[3] == "saas"]
     if not keys:
@@ -787,6 +820,7 @@ def main() -> None:
         runs = load_step3(RES / "step3")
         runs_hd = load_step3(RES / "step3_hd8")
         step3(runs, lines)
+        targets(runs, lines)
         pkgfn_nodes(load_step3(RES / "step3", refined_only=False), lines)
         options_and_saasbo(runs, runs_hd, lines)
         equivalence(runs, lines)
