@@ -14510,9 +14510,9 @@
      },
      {
       "mover": "Tube section +x half-shell",
-      "part": "Window ring, \u00d8100 seat (MK-02)",
-      "min_dist_mm": 6.2,
-      "at": 0.0
+      "part": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+      "min_dist_mm": 5.4,
+      "at": 52.0
      }
     ]
    },
@@ -14827,7 +14827,7 @@
      {
       "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
       "part": "Well block, \u00d840.00 bore (MK-03)",
-      "min_dist_mm": 0.05,
+      "min_dist_mm": 0.04,
       "at": 0.0
      },
      {
@@ -14863,7 +14863,8 @@
      "Plate thermocouple, 1/16 in. type K (MON6)",
      "Piston rod (MK-06)",
      "Potted lead plug, vacuum epoxy (MK-06)",
-     "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)"
     ],
     "rod_end_below_block_top_mm": 101.6
    },
@@ -14903,16 +14904,16 @@
       "at": 202.0
      },
      {
+      "mover": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "part": "Stage shield (MK-12)",
+      "min_dist_mm": 4.67,
+      "at": 0.0
+     },
+     {
       "mover": "Slot nozzle 45 x 4 mm (MK-11)",
       "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
       "min_dist_mm": 5.65,
       "at": 146.0
-     },
-     {
-      "mover": "Well block, \u00d840.00 bore (MK-03)",
-      "part": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
-      "min_dist_mm": 6.0,
-      "at": 2.0
      }
     ],
     "movers": [
@@ -14921,13 +14922,13 @@
      "Well-block thermocouple, 1/16 in. type K (MON6)",
      "Slot nozzle 45 x 4 mm (MK-11)",
      "Exhaust collector (MK-11)",
-     "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
     ],
     "block_bbox_mm": [
-     -65.5,
+     -107.4,
      40.0,
      -52.0,
-     40.0,
+     138.3,
      -40.1,
      10.0
     ],
@@ -14954,6 +14955,12 @@
       "at": 0.0
      },
      {
+      "mover": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "part": "Stage shield (MK-12)",
+      "min_dist_mm": 4.67,
+      "at": 0.0
+     },
+     {
       "mover": "Slot nozzle 45 x 4 mm (MK-11)",
       "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
       "min_dist_mm": 5.65,
@@ -14966,16 +14973,10 @@
       "at": 2.0
      },
      {
-      "mover": "Well block, \u00d840.00 bore (MK-03)",
-      "part": "Deck plate, 306 x 245 (MK-01)",
-      "min_dist_mm": 12.7,
-      "at": 0.0
-     },
-     {
-      "mover": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
-      "part": "Macor standoffs under the well block (4)",
-      "min_dist_mm": 17.0,
-      "at": 0.0
+      "mover": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "part": "Box door (the lid): window bore, camera port",
+      "min_dist_mm": 12.53,
+      "at": 202.0
      }
     ]
    }
@@ -15029,7 +15030,8 @@
      "Plate thermocouple, 1/16 in. type K (MON6)",
      "Piston rod (MK-06)",
      "Potted lead plug, vacuum epoxy (MK-06)",
-     "Plate heater: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Plate heater: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+     "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)"
     ],
     "rod_end_below_block_top_mm": 101.6
    },
@@ -15088,13 +15090,13 @@
      "Well-block thermocouple, 1/16 in. type K (MON6)",
      "Slot nozzle 45 x 4 mm (MK-11)",
      "Exhaust collector (MK-11)",
-     "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
+     "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices"
     ],
     "block_bbox_mm": [
-     -65.5,
+     -107.4,
      40.0,
      -52.0,
-     40.0,
+     138.3,
      -44.1,
      10.0
     ],
@@ -15127,6 +15129,12 @@
       "at": 0.0
      },
      {
+      "mover": "Well-block heaters: leads (KT-CP0013, 215 mm: \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), to their splices",
+      "part": "Stage shield (MK-12)",
+      "min_dist_mm": 4.67,
+      "at": 0.0
+     },
+     {
       "mover": "Slot nozzle 45 x 4 mm (MK-11)",
       "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
       "min_dist_mm": 5.65,
@@ -15137,12 +15145,6 @@
       "part": "Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)",
       "min_dist_mm": 6.0,
       "at": 2.0
-     },
-     {
-      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
-      "part": "Deck plate, 306 x 245 (MK-01)",
-      "min_dist_mm": 8.7,
-      "at": 0.0
      }
     ]
    }
@@ -15229,7 +15231,7 @@
   "FT-1 (bed d40)": {
    "stage": "X-LSM150B-E03",
    "bed": "d40",
-   "beam_r_at_hopper_top_mm": 18.6,
+   "beam_r_at_hopper_top_mm": 18.61,
    "left_park": -31.6,
    "right_park": 35.6,
    "travel_needed_mm": 67.2,
@@ -15244,7 +15246,7 @@
   "FT-1V": {
    "stage": "X-LSM100B-E03",
    "bed": "d40",
-   "beam_r_at_hopper_top_mm": 18.6,
+   "beam_r_at_hopper_top_mm": 18.61,
    "left_park": -31.6,
    "right_park": 35.6,
    "travel_needed_mm": 67.2,
@@ -15322,8 +15324,8 @@
   "cassette_height_above_floor_mm": 118.4,
   "cube_inside_height_mm": 289.6,
   "box_inside_height_mm": 226.5,
-  "head_top_above_bed_box_mm": 526.7,
-  "head_top_above_bed_cube_mm": 528.1,
+  "head_top_above_bed_box_mm": 531.3,
+  "head_top_above_bed_cube_mm": 532.7,
   "substrate_M3_head_outer_r_mm": 21.0,
   "substrate_M3_fits": false,
   "substrate_M2.5_head_outer_r_mm": 20.0,
@@ -15342,8 +15344,8 @@
   "FT-1": {
    "inside_L": 26.87,
    "vendor_L": null,
-   "parts_inside_L": 1.82,
-   "gas_L": 25.05
+   "parts_inside_L": 1.81,
+   "gas_L": 25.06
   },
   "FT-1V": {
    "inside_L": 23.55,
@@ -15519,28 +15521,23 @@
     "finished": "2026-12-12 06:42 UTC"
    },
    {
-    "part": "bedswap-t3",
-    "runtime_s": 0,
-    "finished": "2026-12-12 07:11 UTC"
-   },
-   {
-    "part": "door",
-    "runtime_s": 0,
-    "finished": "2026-12-12 07:11 UTC"
-   },
-   {
     "part": "ft1v-recoater",
     "runtime_s": 2595,
-    "finished": "2026-12-12 07:11 UTC"
+    "finished": "2026-12-12 07:20 UTC"
+   },
+   {
+    "part": "rest",
+    "runtime_s": 4643,
+    "finished": "2026-12-12 07:20 UTC"
    }
   ],
   "missing": [
    "d25",
    "d40",
    "ft1",
-   "ft1v",
-   "rest"
+   "ft1v"
   ],
   "note": "a missing part's numbers are the previous full run's"
- }
+ },
+ "door_note": "door and door_no_camera re-run with the patches' sockets and cables skipped (#364)"
 }

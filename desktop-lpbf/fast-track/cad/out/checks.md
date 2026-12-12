@@ -300,8 +300,8 @@ Hopper parks and the travel it needs (cassette frame, mm):
 | case | stage | bed | beam_r_at_hopper_top_mm | left_park | right_park | travel_needed_mm | stage_travel_mm | travel_range | spare_left_mm | spare_right_mm |
 |---|---|---|---|---|---|---|---|---|---|---|
 | FT-1 | X-LSM150B-E03 | t3 | None | -64.0 | 76.5 | 140.5 | 152.4 | [-70.0, 82.5] | 6.0 | 6.0 |
-| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 152.4 | [-70.0, 82.5] | 38.3 | 46.8 |
-| FT-1V | X-LSM100B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 101.6 | [-45.8, 55.8] | 14.2 | 20.2 |
+| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.61 | -31.6 | 35.6 | 67.2 | 152.4 | [-70.0, 82.5] | 38.3 | 46.8 |
+| FT-1V | X-LSM100B-E03 | d40 | 18.61 | -31.6 | 35.6 | 67.2 | 101.6 | [-45.8, 55.8] | 14.2 | 20.2 |
 
 **FT-1**: the X-LSM150B-E03's hopper swept over its 152.4 mm (exact booleans, 13 positions), 0 clashes. Smallest gaps:
 
@@ -462,7 +462,7 @@ First contact at 26.0 deg:
 | t3 | plate and rod | z +104 | 0 | none | Heater plate 112 x 51 x 24 (MK-25) / Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24): 0.09 mm |
 | t3 | block, holder on | z +60, y -10, z +124 | 33 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) / Cover-slide holder, Ø92 opening (MK-02) at 172 mm | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) / Cover-slide holder, Ø92 opening (MK-02): 0.0 mm |
 | t3 | block, cover-slide holder off | z +60, y -10, z +124 | 0 | none | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) / Overflow cup, T3 (MK-30): 1.0 mm |
-| d40 | plate and rod | z +104 | 0 | none | Heater plate Ø39.8 x 24 (MK-04) / Well block, Ø40.00 bore (MK-03): 0.05 mm |
+| d40 | plate and rod | z +104 | 0 | none | Heater plate Ø39.8 x 24 (MK-04) / Well block, Ø40.00 bore (MK-03): 0.04 mm |
 | d40 | block, holder on | z +60, y -18, z +124 | 2 | Exhaust collector (MK-11) / Cover slide, Ø101.6 x 1 mm (Ø4 in.) at 200 mm | Exhaust collector (MK-11) / Cover slide, Ø101.6 x 1 mm (Ø4 in.): 0.0 mm |
 | d40 | block, cover-slide holder off | z +60, y -18, z +124 | 0 | none | Well block, Ø40.00 bore (MK-03) / Overflow cup (MK-16): 1.0 mm |
 | d25 | plate and rod | z +104 | 0 | none | Heater plate Ø24.8 x 24 (MK-29) / Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29): 0.07 mm |
@@ -536,8 +536,8 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 | cassette_height_above_floor_mm | 118.4 |
 | cube_inside_height_mm | 289.6 |
 | box_inside_height_mm | 226.5 |
-| head_top_above_bed_box_mm | 526.7 |
-| head_top_above_bed_cube_mm | 528.1 |
+| head_top_above_bed_box_mm | 531.3 |
+| head_top_above_bed_cube_mm | 532.7 |
 | substrate_M3_head_outer_r_mm | 21.0 |
 | substrate_M3_fits | False |
 | substrate_M2.5_head_outer_r_mm | 20.0 |
@@ -551,7 +551,7 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 | state | inside_L | vendor_L | parts_inside_L | gas_L |
 |---|---|---|---|---|
 | FT-0 | 26.87 | None | 1.31 | 25.56 |
-| FT-1 | 26.87 | None | 1.82 | 25.05 |
+| FT-1 | 26.87 | None | 1.81 | 25.06 |
 | FT-1V | 23.55 | 22.6 | 1.2 | 22.35 |
 
 | state | method | target_ppm | minutes | argon_L |
