@@ -240,7 +240,7 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 
 ## Machines checked but not costed
 
-The research passes also read 35 machines and listings that this folder doesn't cost. They are in
+The research passes and the marketplace reads found 36 machines and listings that this folder doesn't cost. They are in
 [`out/checked.md`](out/checked.md) (and [`out/checked.csv`](out/checked.csv)), written from [`checked.py`](checked.py) with `bars.py`'s E8 fit for each one.
 
 - **No published price:**
@@ -254,7 +254,8 @@ The research passes also read 35 machines and listings that this folder doesn't 
 - **Not current:** Xact Metal's XM200C and XM200S, Prima's Print Sharp 150, Farsoon's FS121M and 3D Systems' DMP Flex
   100. The XM200C ran on 120 V and started at $65,000 in 2021, so a demo or used one is worth asking Xact about.
 - **Three-phase or over $150,000:** Kurtz Ersa's ALPHA 140 (400 V), Open Additive's PANDA ($199,000 in 2020), One
-  Click Metal's MPRINTpro ($149,000), and Sodick's and Matsuura's smallest machines.
+  Click Metal's MPRINTpro ($149,000), and Sodick's and Matsuura's smallest machines. A used Phenix ProX 300 in France
+  (2015, 33,105 hours, EUR 55,000) runs on 400/480 V and draws 15 kW.
 - **Unverified marketplace listings:**
   - Matrix's SLM-HM150, $37,500–41,500;
   - an unnamed "M120", $30,000–42,000;
@@ -266,6 +267,31 @@ The research passes also read 35 machines and listings that this folder doesn't 
 Eplus3D, BLT and (on a dealer's brochure) FastForm show an FDA laser registration. That suggests a laser product
 report exists, whose accession number and stated class are what the gate's LAS-02/03 asks for. BLT has a US
 reseller in Midvale, Utah (GoEngineer).
+
+## Where the used search looked
+
+Every page was opened through the lab Pi rig on 2026-12-12. Each read is a row in [`reads.csv`](reads.csv), with
+its time, URL and what it showed.
+
+The listings below are the ones this folder costs or lists as checked. Every Realizer SLM 50 and Renishaw AM250
+found had sold, and no used MYSINT100 or XM200G was listed. No used research LPBF frame turned up on any site.
+
+| Site | What it showed |
+|---|---|
+| Machineseeker | Its metal 3D printer category had 10 listings. Costed here: the Mlab 100R, two M 100s, a TruPrint 1000 (Romania), the ORLAS CREATOR, the SLM 125 HL, an M 270 and the LASERTEC 30 SLM listed beside it. A ProX 300 (400/480 V) is in the checked list. Another TruPrint 1000, an ORLAS, an M 080, two M 270s, an M 280 and a Realizer SLM 50 had ended or sold. |
+| MachineTools.com | US listings: an M 270, five M 280s, a DMP Dental 100, a ProX DMP 200 and two ProX DMP 320s. Only the 320s show a price ($67,500). Also two X Line 2000Rs, far too large. |
+| Machinio | The Mlab 200R (Baltimore, $44,000, untested), TruPrint 1000s in France and Serbia, an SLM 280HL (Louisiana) and three US M 280s, all but the Mlab with price on request. The two XM200G listings (South Elgin IL), a Realizer SLM 50, a Renishaw AM 250 and an AM400 lot had ended. The Renishaw and SLM brand pages show only larger machines, plus one more SLM 125 in Switzerland (price on request). |
+| Exapro | 249 3D printers, mostly polymer. The SLM 125 HL (as-is), an M 270 in Turkey (probably the Borken unit) and a 2022 TruPrint 1000 in Luxembourg (EUR 153,000). The category also showed an M 280 (Germany, 2012) with a developer license; one M 280 listing page had gone. |
+| LabX | "3d printer": 86 polymer printers. "laser sintering": one ProX DMP 100 (Wales, GBP 75,000). |
+| CAE | Its 3D printer category redirects to its general listings page. Its laser category has used IPG fiber lasers (a YLR-300-SM and others, price on request) but nothing LPBF. |
+| GovDeals | Two Concept Laser X Line 2000Rs (Hawthorne CA), far too large. |
+| Surplus Record | No LPBF: binder-jet systems, an Arcam EBM machine and polymer printers. |
+| Bid on Equipment, AllSurplus, HiBid, Public Surplus | No LPBF. HiBid showed only printer stands. |
+| Aucto, Surplex, Troostwijk, Kitmondo, GSA Auctions | No usable search: a redirect, an empty page or a 404. |
+| amikon (Germany) | SLM 280 and 500, X Line 2000R and LASERTEC 30 SLM, nothing compact in stock. Its AM250 had sold. |
+| EquipNet | A ProX DMP 200 listing had ended. |
+| eBay | An error page to the BYU network, so eBay wasn't used. |
+| BidSpotter | A "confirm you are human" check. The run stopped there. |
 
 ## Partial buys
 
@@ -545,7 +571,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
 | [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
-| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 35 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
+| [`checked.py`](checked.py), [`out/checked.md`](out/checked.md), [`out/checked.csv`](out/checked.csv) | The 36 machines and listings checked but not costed, with each one's specs, E8 fit and reason (the CSV has the same rows for other runs to read) |
 | [`out/used.md`](out/used.md) | Each used or maker-refurbished listing: seller and its marketplace record, condition, maker service, software, aluminum |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |

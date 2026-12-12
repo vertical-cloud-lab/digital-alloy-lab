@@ -181,6 +181,14 @@ CHECKED = [
          supply="AC 200-240 V, 3.25 kW; compressed air 0.4 MPa", size="500 kg", price="$10,000-100,000, MOQ 1",
          lead="np (2-year warranty)", why="a price range too wide to use",
          src=["https://nanjingchamlion.en.made-in-china.com/product/IOJafqVCsGtR/China-3D-Printer-for-Steel.html"]),
+    # ------------------------------------------------------------------ used, seen in a marketplace category
+    dict(make="Phenix Systems (now 3D Systems; FR), Machineseeker", model="ProX 300 (2015, 33,105 h, 6,024 laser h)",
+         status="used, fully functional (listing); run on Inconel", laser="np (the listing's '15,000 W' is the "
+         "machine's power)", shape=None, bx=None, by=None, bz=None, gas="np", supply="400 / 480 V, 15 kW",
+         size="np", price="EUR 55,000 FCA, or near offer, + VAT (Montauban, France)", lead="np",
+         why="a 400/480 V, 15 kW production machine: CB 154 has no feed for it (a new 400 V feed), and the build "
+             "isn't in the listing",
+         src=["https://www.machineseeker.com/phenix+systems-prox300/i-23286828"], read="2026-12-12T08:53:12Z (rig)"),
     # ------------------------------------------------------------------ open designs (not sold)
     dict(make="DTU (DK)", model="OpenAM-PBF (open design, CERN-OHL-P)", status="open design, updated Jan 2024; not sold",
          laser="300 W", shape="rect", bx=250, by=150, bz=None, gas="nf", supply="nf", size="nf",
