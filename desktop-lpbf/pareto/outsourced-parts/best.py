@@ -76,10 +76,20 @@ def main():
         out.append(rec)
     write_csv(OUT / "best.csv", out)
 
+    def order_fee(k, n):
+        """an order row's charge; JLCCNC's UPS goes by the order's size (Dec 12 reads: 1-2 parts $24.82 = cost_low,
+        4-6 parts $40.29 = cost_exp, 13 parts $52.87 = cost_high)"""
+        r = fees.get(k)
+        if not r:
+            return 0.0
+        if k == ("JLCCNC", "MP-order-jlccnc-ups"):
+            return num(r["cost_low_usd" if n <= 2 else "cost_exp_usd" if n <= 6 else "cost_high_usd"], 0)
+        return num(r["cost_exp_usd"], 0)
+
     # the price of the schedule: every need date moved by `shift` days, picked on the expected lead (exp) or on the
     # late end (high: the vendor's date plus two business days)
     def pick_set(states, shift, lead_col):
-        picks, miss, osh = [], [], set()
+        picks, miss, osh = [], [], collections.Counter()
         for pid, i in inv.items():
             if i["state"] not in states:
                 continue
@@ -95,10 +105,10 @@ def main():
             r = min(c, key=lambda r: (num(r["cost_exp_usd"]), num(r[lead_col])))
             picks.append((pid, r))
             if "-oshcut-flat-" in r["option_id"]:
-                osh.add(("OSH Cut", "MP-order-oshcut-" + r["option_id"].rsplit("-flat-", 1)[-1]))
+                osh[("OSH Cut", "MP-order-oshcut-" + r["option_id"].rsplit("-flat-", 1)[-1])] += 1
             elif "-jlccnc" in r["option_id"]:
-                osh.add(("JLCCNC", "MP-order-jlccnc-ups"))       # the order's UPS shipping, once
-        fee = sum(num(fees[k]["cost_exp_usd"], 0) for k in osh if k in fees)
+                osh[("JLCCNC", "MP-order-jlccnc-ups")] += 1       # the order's UPS shipping, once
+        fee = sum(order_fee(k, n) for k, n in osh.items())
         return picks, miss, fee, sorted(k[1] for k in osh)
 
     trade = []
@@ -178,15 +188,15 @@ def main():
                 used[("OSH Cut", "MP-order-oshcut-" + oid.rsplit("-flat-", 1)[-1])] += 1
             elif "-jlccnc" in oid:
                 used[("JLCCNC", "MP-order-jlccnc-ups")] += 1
-        fee = sum(num(fees[k]["cost_exp_usd"], 0) for k in used if k in fees)
+        fee = sum(order_fee(k, n) for k, n in used.items())
         missing = [r["pid"] for r in out if r["state"] in states and not r[f"{tag}_option"]]
         return dict(n=len(picked), usd=round(usd, 2), order_fees=round(fee, 2), byu_h=round(h, 2), lead_days=lead,
                     missing=missing, orders=sorted(k[1] for k in used))
 
     md = ["# The best outside route for each piece (issue 391)", "",
           "From `options.csv`: per piece, the cheapest vendor quote made with the drawing's fits in front of the "
-          "vendor (Xometry as drawn or simplified; JLCCNC with the drawing attached for MK-10a-S, MK-10c-S, MK-22b-S and "
-          "MK-15c-S; OSH Cut and SendCutSend for the flat redesign; OSH Cut for MK-09g and "
+          "vendor (Xometry as drawn or simplified; JLCCNC with the drawing attached for 13 pieces (jlccnc_drawings.py); "
+          "OSH Cut and SendCutSend for the flat redesign; OSH Cut for MK-09g and "
           "MK-15d, and for the cube's MK-01c, MK-08f and MK-12b drawn the flat study's way; catalog parts) that passes "
           "safety, "
           "covers the quantity and arrives by the piece's need date (lean/README.md's early-end dates, from a Monday Dec 14 order). Simplified "

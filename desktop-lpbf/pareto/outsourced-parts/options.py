@@ -497,15 +497,17 @@ def order_rows():
                                                     "$1,388.97, Priority Rush $1,491.84 (lean/oshcut/lean_carts.csv)"))
     out.append(row(option_id="MP-order-jlccnc-ups", description="JLCCNC order shipping, UPS Express Saver DDP",
                    vendor="JLCCNC", part_numbers="order", qty=1, cost_low_usd=24.82, cost_exp_usd=40.29,
-                   cost_high_usd=94.79, lead_days_low=0, lead_days_exp=0, lead_days_high=0, byu_hours=0,
-                   safety_pass="na", function_metrics=jdump({"per": "order", "weight_kg_exp": 1.7}), status="quote",
+                   cost_high_usd=52.87, lead_days_low=0, lead_days_exp=0, lead_days_high=0, byu_hours=0,
+                   safety_pass="na", function_metrics=jdump({"per": "order", "weight_kg_exp": 1.85}), status="quote",
                    source_url=(f"{REL}quotes/quotes.csv (JLCCNC batches 1 and 2); desktop-lpbf/pareto/outsourced-parts/"
                                "out/jlccnc/jlccnc_dec12.json; desktop-lpbf/pareto/outsourced-parts/out/jlccnc/"
-                               "order_all_four.png"),
-                   read_utc="2026-12-12T10:07:21Z",
-                   notes="duties paid; per order; exp = the four simplified pieces quoted with drawings (MK-10a-S, "
-                         "MK-10c-S, MK-22b-S, MK-15c-S; 1.7 kg) on Dec 12; low = one of them alone; high = Dec 11's "
-                         "19 pieces of both batches, 1 each (batch 2 alone was $36.20)"))
+                               "order_through_FT-1_five.png; desktop-lpbf/pareto/outsourced-parts/out/jlccnc/"
+                               "order_all_thirteen.png"),
+                   read_utc="2026-12-12T10:41:20Z",
+                   notes="duties paid; per order; Dec 12 reads by order weight: low = one part alone ($24.82 up to "
+                         "0.49 kg); exp = the five picks through FT-1 (MK-22b-S, MK-10c-S, MK-10a-S, MK-15c-S, "
+                         "MK-07; 1.85 kg), and the same for the cube's six (1.63 kg); high = all 13 drawing-quoted "
+                         "pieces in one order (3.52 kg); Dec 11: batch 2 alone $36.20, both batches $94.79"))
     return out
 
 

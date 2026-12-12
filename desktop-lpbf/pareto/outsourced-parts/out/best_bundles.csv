@@ -10,7 +10,7 @@ MP-bundle-ft1-as-planned,MK-03s,MP-MK-03s-mcmaster-macor-rod,McMaster,68.59,3,5,
 MP-bundle-ft1-as-planned,MK-04,MP-MK-04-S-xometry-economy-q1,Xometry,205.64,21,22,0.5,quote
 MP-bundle-ft1-as-planned,MK-05,MP-MK-05-sendcutsend-flat,SendCutSend,37.20,4,8,2.27,quote
 MP-bundle-ft1-as-planned,MK-06a,MP-MK-06a-S2-xometry-economy-q1,Xometry,197.48,21,23,1.5,quote
-MP-bundle-ft1-as-planned,MK-07,MP-MK-07-xometry-economy,Xometry,192.75,21,22,0.5,quote
+MP-bundle-ft1-as-planned,MK-07,MP-MK-07-jlccnc-standard-q1,JLCCNC,32.47,14,21,0.5,quote
 MP-bundle-ft1-as-planned,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,0.58,quote
 MP-bundle-ft1-as-planned,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-ft1-as-planned,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
@@ -53,7 +53,7 @@ MP-bundle-ft1-as-planned-slack2,MK-03s,MP-MK-03s-mcmaster-macor-rod,McMaster,68.
 MP-bundle-ft1-as-planned-slack2,MK-04,MP-MK-04-S-xometry-standard-q1,Xometry,363.13,9,15,0.5,quote
 MP-bundle-ft1-as-planned-slack2,MK-05,MP-MK-05-sendcutsend-flat,SendCutSend,37.20,4,8,2.27,quote
 MP-bundle-ft1-as-planned-slack2,MK-06a,MP-MK-06a-S2-xometry-q1-standard-card,Xometry,374.58,14,15,1.5,quote
-MP-bundle-ft1-as-planned-slack2,MK-07,MP-MK-07-xometry-standard,Xometry,301.40,9,15,0.5,quote
+MP-bundle-ft1-as-planned-slack2,MK-07,MP-MK-07-jlccnc-standard-q1,JLCCNC,32.47,14,21,0.5,quote
 MP-bundle-ft1-as-planned-slack2,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,0.58,quote
 MP-bundle-ft1-as-planned-slack2,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-ft1-as-planned-slack2,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
@@ -96,7 +96,7 @@ MP-bundle-ft1-need-plus3,MK-03s,MP-MK-03s-mcmaster-macor-rod,McMaster,68.59,3,5,
 MP-bundle-ft1-need-plus3,MK-04,MP-MK-04-S-xometry-economy-q1,Xometry,205.64,21,22,0.5,quote
 MP-bundle-ft1-need-plus3,MK-05,MP-MK-05-sendcutsend-flat,SendCutSend,37.20,4,8,2.27,quote
 MP-bundle-ft1-need-plus3,MK-06a,MP-MK-06a-S2-xometry-economy-q1,Xometry,197.48,21,23,1.5,quote
-MP-bundle-ft1-need-plus3,MK-07,MP-MK-07-xometry-economy,Xometry,192.75,21,22,0.5,quote
+MP-bundle-ft1-need-plus3,MK-07,MP-MK-07-jlccnc-economic-q1,JLCCNC,28.44,22,25,0.5,quote
 MP-bundle-ft1-need-plus3,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,0.58,quote
 MP-bundle-ft1-need-plus3,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-ft1-need-plus3,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
@@ -139,7 +139,7 @@ MP-bundle-ft1-need-plus5,MK-03s,MP-MK-03s-mcmaster-macor-rod,McMaster,68.59,3,5,
 MP-bundle-ft1-need-plus5,MK-04,MP-MK-04-S-xometry-economy-q1,Xometry,205.64,21,22,0.5,quote
 MP-bundle-ft1-need-plus5,MK-05,MP-MK-05-sendcutsend-flat,SendCutSend,37.20,4,8,2.27,quote
 MP-bundle-ft1-need-plus5,MK-06a,MP-MK-06a-S2-xometry-economy-q1,Xometry,197.48,21,23,1.5,quote
-MP-bundle-ft1-need-plus5,MK-07,MP-MK-07-xometry-economy,Xometry,192.75,21,22,0.5,quote
+MP-bundle-ft1-need-plus5,MK-07,MP-MK-07-jlccnc-economic-q1,JLCCNC,28.44,22,25,0.5,quote
 MP-bundle-ft1-need-plus5,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,0.58,quote
 MP-bundle-ft1-need-plus5,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-ft1-need-plus5,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
@@ -182,7 +182,7 @@ MP-bundle-ft1-need-plus7-slack2,MK-03s,MP-MK-03s-mcmaster-macor-rod,McMaster,68.
 MP-bundle-ft1-need-plus7-slack2,MK-04,MP-MK-04-S-xometry-economy-q1,Xometry,205.64,21,22,0.5,quote
 MP-bundle-ft1-need-plus7-slack2,MK-05,MP-MK-05-sendcutsend-flat,SendCutSend,37.20,4,8,2.27,quote
 MP-bundle-ft1-need-plus7-slack2,MK-06a,MP-MK-06a-S2-xometry-economy-q1,Xometry,197.48,21,23,1.5,quote
-MP-bundle-ft1-need-plus7-slack2,MK-07,MP-MK-07-xometry-economy,Xometry,192.75,21,22,0.5,quote
+MP-bundle-ft1-need-plus7-slack2,MK-07,MP-MK-07-jlccnc-economic-q1,JLCCNC,28.44,22,25,0.5,quote
 MP-bundle-ft1-need-plus7-slack2,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,0.58,quote
 MP-bundle-ft1-need-plus7-slack2,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-ft1-need-plus7-slack2,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
@@ -225,7 +225,7 @@ MP-bundle-ft1-need-minus3,MK-03s,MP-MK-03s-mcmaster-macor-rod,McMaster,68.59,3,5
 MP-bundle-ft1-need-minus3,MK-04,MP-MK-04-S-xometry-standard-q1,Xometry,363.13,9,15,0.5,quote
 MP-bundle-ft1-need-minus3,MK-05,MP-MK-05-sendcutsend-flat,SendCutSend,37.20,4,8,2.27,quote
 MP-bundle-ft1-need-minus3,MK-06a,MP-MK-06a-S2-xometry-q1-standard-card,Xometry,374.58,14,15,1.5,quote
-MP-bundle-ft1-need-minus3,MK-07,MP-MK-07-xometry-standard,Xometry,301.40,9,15,0.5,quote
+MP-bundle-ft1-need-minus3,MK-07,MP-MK-07-jlccnc-standard-q1,JLCCNC,32.47,14,21,0.5,quote
 MP-bundle-ft1-need-minus3,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,0.58,quote
 MP-bundle-ft1-need-minus3,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-ft1-need-minus3,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
@@ -265,10 +265,10 @@ MP-bundle-all-as-planned,MK-02c,MP-MK-02c-oshcut-flat-standard,OSH Cut,32.88,4,8
 MP-bundle-all-as-planned,MK-02d,MP-MK-02d-sendcutsend-flat,SendCutSend,33.45,3,7,0.3,quote
 MP-bundle-all-as-planned,MK-02e,MP-MK-02e-oshcut-flat-standard,OSH Cut,43.21,4,8,0.25,quote
 MP-bundle-all-as-planned,MK-02g,MP-MK-02g-xometry-economy,Xometry,196.52,23,25,0.5,quote
-MP-bundle-all-as-planned,MK-02h,MP-MK-02h-xometry-economy,Xometry,182.09,23,25,0.25,quote
-MP-bundle-all-as-planned,MK-02i,MP-MK-02i-xometry-economy,Xometry,164.28,23,25,0.25,quote
-MP-bundle-all-as-planned,MK-02j,MP-MK-02j-xometry-economy,Xometry,168.32,23,25,0.25,quote
-MP-bundle-all-as-planned,MK-02f,MP-MK-02f-xometry-economy,Xometry,225.75,22,24,0.25,quote
+MP-bundle-all-as-planned,MK-02h,MP-MK-02h-jlccnc-economic-q1,JLCCNC,55.71,22,25,0.25,quote
+MP-bundle-all-as-planned,MK-02i,MP-MK-02i-jlccnc-economic-q1,JLCCNC,20.76,22,25,0.25,quote
+MP-bundle-all-as-planned,MK-02j,MP-MK-02j-jlccnc-economic-q1,JLCCNC,38.12,22,25,0.25,quote
+MP-bundle-all-as-planned,MK-02f,MP-MK-02f-jlccnc-economic-q1,JLCCNC,69.35,22,25,0.25,quote
 MP-bundle-all-as-planned,MK-03,MP-MK-03-S-xometry-economy-q1,Xometry,222.28,21,22,0.75,quote
 MP-bundle-all-as-planned,MK-03s,MP-MK-03s-mcmaster-macor-rod,McMaster,68.59,3,5,2.18,quote
 MP-bundle-all-as-planned,MK-04,MP-MK-04-S-xometry-economy-q1,Xometry,205.64,21,22,0.5,quote
@@ -277,7 +277,7 @@ MP-bundle-all-as-planned,MK-06a,MP-MK-06a-S2-xometry-economy-q1,Xometry,197.48,2
 MP-bundle-all-as-planned,MK-06b,MP-MK-06b-xometry-economy,Xometry,263.57,23,25,0.25,quote
 MP-bundle-all-as-planned,MK-06c,MP-MK-06c-xometry-economy,Xometry,265.31,23,25,0.25,quote
 MP-bundle-all-as-planned,MK-06d,MP-MK-06d-xometry-economy,Xometry,216.78,22,24,0.25,quote
-MP-bundle-all-as-planned,MK-07,MP-MK-07-xometry-economy,Xometry,192.75,21,22,0.5,quote
+MP-bundle-all-as-planned,MK-07,MP-MK-07-jlccnc-standard-q1,JLCCNC,32.47,14,21,0.5,quote
 MP-bundle-all-as-planned,MK-08a,MP-MK-08a-sendcutsend-flat,SendCutSend,3.74,3,7,0.58,quote
 MP-bundle-all-as-planned,MK-08b,MP-MK-08b-sendcutsend-flat,SendCutSend,2.59,3,7,0.58,quote
 MP-bundle-all-as-planned,MK-08c,MP-MK-08c-sendcutsend-flat,SendCutSend,7.32,4,8,0.68,quote
@@ -291,9 +291,9 @@ MP-bundle-all-as-planned,MK-09e,MP-MK-09e-sendcutsend-flat,SendCutSend,13.87,3,7
 MP-bundle-all-as-planned,MK-09g,MP-MK-09g-F-oshcut-flat-standard,OSH Cut,25.71,3,7,0.9,quote
 MP-bundle-all-as-planned,MK-09f,MP-MK-09f-oshcut-flat-standard,OSH Cut,74.52,4,8,0.25,quote
 MP-bundle-all-as-planned,MK-10a,MP-MK-10a-S-jlccnc-standard-q1,JLCCNC,87.60,14,21,1.0,quote
-MP-bundle-all-as-planned,MK-10b,MP-MK-10b-xometry-economy,Xometry,216.34,23,25,0.25,quote
+MP-bundle-all-as-planned,MK-10b,MP-MK-10b-jlccnc-economic-q1,JLCCNC,31.32,22,25,0.25,quote
 MP-bundle-all-as-planned,MK-10c,MP-MK-10c-S-jlccnc-standard-q1,JLCCNC,93.44,14,21,0.67,quote
-MP-bundle-all-as-planned,MK-10d,MP-MK-10d-xometry-economy,Xometry,277.64,23,25,0.25,quote
+MP-bundle-all-as-planned,MK-10d,MP-MK-10d-jlccnc-economic-q1,JLCCNC,87.30,22,25,0.25,quote
 MP-bundle-all-as-planned,MK-11a,MP-MK-11a-sendcutsend-flat,SendCutSend,9.31,4,8,1.03,quote
 MP-bundle-all-as-planned,MK-11b,MP-MK-11b-sendcutsend-flat,SendCutSend,7.43,4,8,0.95,quote
 MP-bundle-all-as-planned,MK-12,MP-MK-12-oshcut-flat-standard,OSH Cut,22.68,4,8,0.25,quote
@@ -320,8 +320,8 @@ MP-bundle-all-as-planned,MK-24,MP-MK-24-S-xometry-economy-q1,Xometry,256.99,21,2
 MP-bundle-all-as-planned,MK-24s,MP-MK-24s-mcmaster-macor-rod,McMaster,68.59,3,5,2.18,quote
 MP-bundle-all-as-planned,MK-25,MP-MK-25-xometry-economy,Xometry,235.37,23,25,0.25,quote
 MP-bundle-all-as-planned,MK-26,MP-MK-26-oshcut-flat-standard,OSH Cut,54.02,4,8,2.17,quote
-MP-bundle-all-as-planned,MK-27a,MP-MK-27a-xometry-economy,Xometry,198.98,21,23,0.25,quote
-MP-bundle-all-as-planned,MK-27c,MP-MK-27c-xometry-economy,Xometry,214.77,21,23,0.25,quote
+MP-bundle-all-as-planned,MK-27a,MP-MK-27a-jlccnc-economic-q1,JLCCNC,73.02,22,25,0.25,quote
+MP-bundle-all-as-planned,MK-27c,MP-MK-27c-jlccnc-economic-q1,JLCCNC,77.99,22,25,0.25,quote
 MP-bundle-all-as-planned,MK-27b,MP-MK-27b-xometry-economy,Xometry,179.81,21,22,0.25,quote
 MP-bundle-all-as-planned,MK-27d,MP-MK-27d-xometry-economy,Xometry,161.66,21,22,0.25,quote
 MP-bundle-all-as-planned,MK-27e,MP-MK-27e-wire-cloth,Motion + Alcobra Metals,57.30,6,9,0.83,quote

@@ -4,7 +4,7 @@ BYU only assembles: every custom piece of the fast-track machine (MK-01 to MK-30
 [`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json)) is bought from an outside shop or a catalog, and
 BYU does at most drill-press and hand work. This folder finds the cheapest route for each piece that arrives in
 time, prices what simplifying a piece saves, and fits price and lead time to the piece's machining so an unquoted
-variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 695 rows, the shared
+variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 718 rows, the shared
 Pareto format, plus 7 bundle rows).
 
 ## Answer
@@ -13,38 +13,39 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 
 | scope | pieces | outside price | BYU hours | last piece in hand | source |
 |---|---:|---:|---:|---|---|
-| S1 | 11 | $666.45 | 5.3 | Dec 28 (day 14) | [`out/best.md`](out/best.md) |
+| S1 | 11 | $650.98 | 5.3 | Dec 28 (day 14) | [`out/best.md`](out/best.md) |
 | S1 + S2 | 18 | $1,051.19 | 10.3 | Dec 28 (day 14) | same |
-| through FT-0 | 33 | $2,717.77 | 23.2 | Jan 4 (day 21) | same |
-| **through FT-1, the first print** | **43** | **$3,025.16** | **27.9** | **Jan 5 (day 22)** | same |
-| FT-1T3 add-on (T3 bed) | 22 | $2,385.69 | 15.1 | Jan 6 (day 23) | same |
-| FT-1V add-on | 14 | $3,279.82 | 5.1 | Jan 6 (day 23) | same |
-| all 79 pieces | 79 | $8,688.12 | 48.0 | Jan 6 (day 23) | same |
+| through FT-0 | 33 | $2,557.49 | 23.2 | Jan 4 (day 21) | same |
+| **through FT-1, the first print** | **43** | **$2,864.88** | **27.9** | **Jan 5 (day 22)** | same |
+| FT-1T3 add-on (T3 bed) | 22 | $2,147.77 | 15.1 | Jan 6 (day 23) | same |
+| FT-1V add-on | 14 | $2,388.25 | 5.1 | Jan 6 (day 23) | same |
+| all 79 pieces | 79 | $7,345.82 | 48.0 | Jan 6 (day 23) | same |
 
-1. **Through FT-1, every made piece bought outside comes to $3,025 with 28 BYU hours**, each piece in hand by its
+1. **Through FT-1, every made piece bought outside comes to $2,865 with 28 BYU hours**, each piece in hand by its
    need date ([`lean/README.md`](../../fast-track/lean/README.md)'s early-end dates). Each pick is the cheapest
    quote that had the drawing's tolerances in front of the vendor and that passes the safety screen: Xometry as
-   drawn or simplified, JLCCNC with the drawing attached for four simplified pieces (finding 6), OSH Cut and
-   SendCutSend for the flat redesign, OSH Cut for the gussets and the AE hold-down, and catalog parts. Quotes made
-   from the model alone (JLCCNC's Dec 11 prices, SendCutSend CNC) and the prints bring it to a floor of $2,063
-   ([`out/best.md`](out/best.md), "Floors").
+   drawn or simplified, JLCCNC with the drawing attached for 13 pieces (finding 6), OSH Cut and SendCutSend for the
+   flat redesign, OSH Cut for the gussets and the AE hold-down, and catalog parts. Quotes made from the model alone
+   (JLCCNC's Dec 11 prices, SendCutSend CNC) and the prints bring it to a floor of $2,076
+   ([`out/best.md`](out/best.md), "Floors"). All 79 pieces come to $7,346, down from $10,165 before JLCCNC's
+   drawing-attached quotes.
 2. **The planned dates now cost little; earlier dates or slack still cost a lot**
    ([`out/best_tradeoff.csv`](out/best_tradeoff.csv)):
 
    | every need date moved by | through FT-1, at the vendor's date | with 2 business days of slack |
    |---|---:|---:|
-   | −3 days | $4,830.10 | $7,688.28 |
-   | as planned | **$3,025.16** | $4,823.42 |
-   | +3 days | $3,020.47 | $3,106.05 |
-   | +5 days | $3,005.90 | $3,020.47 |
-   | +7 days | $2,981.64 | $3,005.90 |
-   | +10 days or more | $2,981.64 | $2,981.64 |
+   | −3 days | $4,561.17 | $7,688.28 |
+   | as planned | **$2,864.88** | $4,554.49 |
+   | +3 days | $2,856.16 | $2,945.77 |
+   | +5 days | $2,841.59 | $2,856.16 |
+   | +7 days | $2,817.33 | $2,841.59 |
+   | +10 days or more | $2,817.33 | $2,817.33 |
 
    S1 and S2's three costliest machined pieces now go to JLCCNC's Standard build (made in China, in hand Dec 28),
    and most of FT-0's to Xometry's economy tier (made abroad, in Dec 31, in hand Jan 4 because BYU is closed Dec 31
-   and Jan 1). So the planned dates cost only $44 more than the cheapest set, a week later. Three days earlier, S1
+   and Jan 1). So the planned dates cost only $48 more than the cheapest set, a week later. Three days earlier, S1
    and S2 need day 13 and FT-0 day 18. JLCCNC's Expedited build still covers S1 and S2, but FT-0's pieces miss
-   economy and pay Xometry's standard tier: $1,805 more. Two business days of slack at the planned dates costs $1,798
+   economy and pay Xometry's standard tier: $1,696 more. Two business days of slack at the planned dates costs $1,690
    more for the same reason. Economy's late end (Jan 5) misses FT-0's Jan 4, and JLCCNC Standard's (Jan 4) misses S1
    and S2's Dec 30, so those three go to Expedited. Whether a few days of margin are worth that is the optimizer's
    call. Every row covers all 43 pieces, with each vendor's order charge counted once. Before OSH Cut priced MK-09g
@@ -111,35 +112,56 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    | MK-08f-F, the cube's hopper arm | 1/4″ 6061-T6, one M3 countersink | $5.42 | $10.68 | $156.55, Xometry economy |
    | MK-12b, the cube's stage shield | 0.036″ 304, bent twice | $28.74 | $40.05 | $279.54, Xometry standard |
 
-   That takes $606 off the FT-1V add-on, now $3,280, for 0.6 more BYU hours (the deck's 11 M3 and the arm's 2). The
-   other 11 cube pieces stay machined. For three, the box siblings stayed machined in the flat study too (MK-06b,
-   MK-10b, MK-10d). Three are bores in Ideal Vacuum's bought plates (MK-13, MK-14, MK-21c). The other five are the
-   cube's window stack and cover-slide holder (MK-02f to MK-02j). Its window ring keeps milled vacuum O-ring grooves
-   and a seat flat to 0.01. The flat study's laser-cut stacks for the box's flange and holder were not redrawn at the
-   cube's sizes here, and MK-02j's height is still open in fab (issue 363).
-6. **With the drawing attached, JLCCNC prices the fits for a quarter to a tenth of Xometry's standard tier**
+   That took $606 off the FT-1V add-on for 0.6 more BYU hours (the deck's 11 M3 and the arm's 2). The other 11 cube
+   pieces stay machined. For three, the box siblings stayed machined in the flat study too (MK-06b, MK-10b, MK-10d).
+   Three are bores in Ideal Vacuum's bought plates (MK-13, MK-14, MK-21c). The other five are the cube's window stack
+   and cover-slide holder (MK-02f to MK-02j). Its window ring keeps milled vacuum O-ring grooves and a seat flat to
+   0.01. The flat study's laser-cut stacks for the box's flange and holder were not redrawn at the cube's sizes here,
+   and MK-02j's height is still open in fab (issue 363). Six of the machined ones (MK-10b, MK-10d, MK-02f, MK-02h,
+   MK-02i, MK-02j) now go to JLCCNC with their drawings (finding 6), which brings the FT-1V add-on to $2,388.
+6. **With the drawing attached, JLCCNC prices the fits at a tenth to a third of Xometry's price**
    ([`jlccnc_drawings.py`](jlccnc_drawings.py), [`out/jlccnc/jlccnc_dec12.json`](out/jlccnc/jlccnc_dec12.json)).
    The Dec 11 JLCCNC prices were made from the model alone, so they only count as floors. JLCCNC's guidelines take
    tolerances, threads and roughness from the 2D drawing. The "tightest tolerance" picked on its page applies to the
-   drawing's annotated features, and the page wins a conflict. Four simplified pieces have every callout inside one
-   of its picks (±0.10, ±0.05 or ±0.02 mm), so with their drawings attached their quotes count the way Xometry's do.
-   They were read at 09:55–10:07 UTC with no account, through the lab Pi rig:
+   drawing's annotated features, and the page wins a conflict. Thirteen pieces have every callout inside one of its
+   picks (±0.10, ±0.05 or ±0.02 mm), so with their drawings attached their quotes count the way Xometry's do. They
+   were read at 09:55–10:41 UTC with no account, through the lab Pi rig. Four are simplified pieces; nine are as
+   drawn, with the STEP and drawing PR 379 sent to Xometry:
 
-   | piece | JLCCNC settings, drawing attached | Standard (5-day build), in hand Dec 28 | Expedited (3 days), Dec 22 | Economic (10 days), Jan 5 | the pick it replaces |
-   |---|---|---:|---:|---:|---:|
-   | MK-22b-S (S1) | ±0.05, as machined | **$72.37** | $98.06 | $64.67 | $371.99, Xometry standard |
-   | MK-10c-S (S2) | ±0.05, as machined | **$93.44** | $124.72 | $84.05 | $387.44, Xometry standard |
-   | MK-10a-S (S2) | ±0.10, 8 M3 threads, as machined | **$87.60** | $111.52 | $80.43 | $850.03, Xometry standard |
-   | MK-15c-S (FT-1) | ±0.02, as machined | $74.91 | not offered at ±0.02 | **$65.42** | $226.54, Xometry economy |
+   | piece | for | JLCCNC settings, drawing attached | JLCCNC pick | in hand | the pick it replaces |
+   |---|---|---|---:|---|---:|
+   | MK-22b-S | S1 | ±0.05 | $72.37, Standard | Dec 28 | $371.99, Xometry standard |
+   | MK-10c-S | S2 | ±0.05 | $93.44, Standard | Dec 28 | $387.44, Xometry standard |
+   | MK-10a-S | S2 | ±0.10, 8 M3 threads | $87.60, Standard | Dec 28 | $850.03, Xometry standard |
+   | MK-07 | FT-0 | ±0.02, 2 M3 threads | $32.47, Standard | Dec 28 | $192.75, Xometry economy |
+   | MK-15c-S | FT-1 | ±0.02 | $65.42, Economic | Jan 5 | $226.54, Xometry economy |
+   | MK-10d | FT-1V | ±0.05, 4 threads | $87.30, Economic | Jan 5 | $277.64, Xometry economy |
+   | MK-10b | FT-1V | ±0.10, 8 M3 threads | $31.32, Economic | Jan 5 | $216.34, Xometry economy |
+   | MK-02f | FT-1V | ±0.10, 3 M4 threads | $69.35, Economic | Jan 5 | $225.75, Xometry economy |
+   | MK-02h | FT-1V | ±0.02 | $55.71, Economic | Jan 5 | $182.09, Xometry economy |
+   | MK-02i | FT-1V | ±0.05 | $20.76, Economic | Jan 5 | $164.28, Xometry economy |
+   | MK-02j | FT-1V | ±0.05 | $38.12, Economic | Jan 5 | $168.32, Xometry economy |
+   | MK-27a | FT-1T3 | ±0.02, 2 M2 threads | $73.02, Economic | Jan 5 | $198.98, Xometry economy |
+   | MK-27c | FT-1T3 | ±0.02 | $77.99, Economic | Jan 5 | $214.77, Xometry economy |
 
-   UPS Express Saver, duties paid, is $40.29 for the four (1.7 kg), added once. Through FT-1 they take $1,477 off,
-   and the last piece in moves from Jan 4 to Jan 5 (MK-15c-S at Economic, a day before FT-1's date). The page calls
-   each price a reference until a person reviews it, and the parts cross the Pacific over Christmas (Limits).
-   On the same STEP, going from JLCCNC's defaults (bead blast and anodize, ISO 2768-m, no drawing) to the drawing's
-   settings moved the price ×1.17 (MK-22b-S), ×1.14 (MK-10c-S), ×1.01 (MK-10a-S) and ×1.97 (MK-15c-S at ±0.02).
-   The other machined pieces stay at Xometry. MK-03, MK-04, MK-24, MK-25 and MK-29c carry H7 or 0/−0.021 to
-   0/−0.03 fits, tighter than ±0.02. MK-19b, MK-21a and MK-20c have single-pointed SM1 or C-mount threads, which
-   JLCCNC asks to settle with its support.
+   JLCCNC's Standard build takes 5 days and its Economic 10, then UPS Express Saver, duties paid, 2–4 business days.
+   Expedited takes 3 days and costs 27–86 % more than Standard; it isn't offered at ±0.02. Each pick is the cheapest
+   tier in by the piece's date. UPS goes by the order's weight: $24.82 for one or two parts, $40.29 for the five
+   through FT-1 or the cube's six, and $52.87 for all 13 (3.52 kg). The 13 picks come to $804.87 against $3,676.92 at
+   Xometry. Through FT-1 the five take $1,637 off, and all 79 come down by $2,819. The page calls each price a
+   reference until a person reviews it, and the parts cross the Pacific over Christmas (Limits). MK-07's Ra 0.4 µm
+   face seal is on its drawing only, and $32.47 most likely leaves it out.
+
+   The tightest tolerance sets the price. On the same STEP, going from JLCCNC's defaults (bead blast and anodize,
+   ISO 2768-m, no drawing) to the drawing's settings changed the price by ×1.01–1.04 at ±0.10 (MK-10a-S, MK-10b,
+   MK-02f), ×1.14–1.17 at ±0.05 (MK-22b-S, MK-10c-S, MK-10d, MK-02i, MK-02j) and ×1.92–2.06 at ±0.02 (MK-15c-S ×1.97,
+   MK-02h, MK-27a, MK-27c). The other machined pieces stay at Xometry:
+   - H7 or 0/−0.021 to 0/−0.03 fits, tighter than ±0.02 (MK-03, MK-04, MK-24, MK-25, MK-29a, MK-29c);
+   - vacuum faces flat to 0.01–0.02 at Ra 0.4 µm (MK-02g, MK-13, MK-14);
+   - bores in Ideal Vacuum's bought plates (MK-13, MK-14, MK-21c);
+   - the bought, polished MK-06 rods;
+   - PEEK, which JLCCNC doesn't stock (MK-27b, MK-27d);
+   - single-pointed SM1 or C-mount threads, which JLCCNC asks to settle with its support (MK-19b, MK-21a, MK-20c).
 7. **Nothing collides.** With the simplified pieces swapped in, `ft_checks.py`'s state runs find 0 clashes and 0
    beam hits in FT-0, FT-1 and FT-1 on the Ø40 bed ([`out/checks/checks_swap.md`](out/checks/checks_swap.md)).
    The only simplified piece whose finished shape changes is the substrate disc, Ø39.60 instead of Ø39.80. The
@@ -203,16 +225,24 @@ ordered. The record leaves out the cart links and part ids, because either opens
 price is the one-part cart less OSH Cut's order charge (the `MP-order-oshcut-*` rows, added once per order),
 except at Standby, which has no order row and keeps the charge in. The prices hold until Dec 14, 17:30 UTC.
 
-JLCCNC (`jlccnc_drawings.py`) was read 2026-12-12 between 09:55 and 10:07 UTC in headed Chrome on the runner, with
-its traffic through a lab Pi (exit network BYU's), and no account. Each simplified STEP
-([`out/step/`](out/step/)) went in through the page's upload, and its drawing ([`out/drawings/`](out/drawings/)) in
-the specification dialog, at the tolerance or, for MK-10a-S, at the threads. Material 6061, no surface finish,
-appearance Standard. "Product Desc", which the dialog requires, is a customs category (flange, enclosure or base).
-The dialog's Save keeps the settings on the quote page. Nothing went to a cart, and no order button was pressed.
+JLCCNC (`jlccnc_drawings.py`) was read 2026-12-12 in two sessions, 09:52–10:08 and 10:18–10:42 UTC, each in a
+fresh headed Chrome profile on the runner with its traffic through a lab Pi (exit network BYU's), and no account.
+Each STEP went in through the page's upload: the simplified ones from [`out/step/`](out/step/), the as-drawn ones
+from fab's Xometry exports and the flat study's machined set, as PR 379 sent them. Its drawing went in through the
+specification dialog: [`out/drawings/`](out/drawings/) for the simplified pieces and
+[`fab/drawings/`](../../fast-track/fab/drawings/) for the rest (MK-02f's as PR 379 had it, 0.04 mm longer than
+fab's current sheet, to match its STEP). It was attached at the tolerance for ±0.05 and ±0.02, and at the threads
+for ±0.10, which takes no drawing of its own. MK-02j's callouts are all general, but it was set to ±0.05 so the
+drawing could go with it. Every piece was set to material 6061, no surface finish and appearance Standard.
+"Product Desc", which the dialog requires, is a customs category (flange, enclosure, sleeve, base or fitting). The
+dialog's Save keeps the settings on the quote page. Nothing went to a cart, and no order button was pressed.
+
 Screenshots of each part's settings, its build-time prices alone and its price breakdown are in
-[`out/jlccnc/`](out/jlccnc/). Machining is most of each price ($47.83 to $63.28), then material ($5.97 to $22.78) and
-an engineering fee ($5.66 to $16.99). The dialog lists quantity breaks too: MK-22b-S is $61.63 each for two and
-$47.56 each for ten. No bot check appeared. The rig was stopped afterwards and its browser profile deleted.
+[`out/jlccnc/`](out/jlccnc/). Machining is most of each price ($15.70 to $78.05), then an engineering fee ($3.03 to
+$16.99) and material ($2.53 to $22.78). The dialog lists quantity breaks too: MK-22b-S is $61.63 each for two and
+$47.56 each for ten. In the second session the four simplified pieces were set up again in a fresh profile and gave
+the same prices. MK-10c-S showed $79.00 for a moment while the dialog re-priced, then $93.44. No bot check
+appeared. The rig was stopped after each session and its browser profile deleted.
 
 ## BYU's work
 
@@ -241,7 +271,7 @@ a diamond saw and a drill, as the fab plan already had them.
 | OSH Cut for MK-09g (3/8″ plate) and MK-15d (bent sheet), public API: quote and DFM check; `rows` rewrites the rows from the saved record | [`oshcut_more.py`](oshcut_more.py) | `out/oshcut_options.csv`, [`out/oshcut/oshcut_more.json`](out/oshcut/oshcut_more.json), `out/flat/` |
 | OSH Cut for the cube's MK-01c, MK-08f and MK-12b, drawn with the flat study's own builders (`flat_a.f_mk01`, `flat_b.arm_flat`, `flat_a.mk12_bent`) at the cube's sizes: quote with taps and countersinks, DFM check | [`oshcut_cube.py`](oshcut_cube.py) | `out/oshcut_cube_options.csv`, [`out/oshcut/oshcut_cube.json`](out/oshcut/oshcut_cube.json), `out/flat/` |
 | OSH Cut price model for laser-cut parts, leave-one-out errors, checked on the Dec 12 one-part carts (`geometry` re-reads OSH Cut's own read of those five uploads, draft carts only) | [`fit_flat.py`](fit_flat.py) | [`out/fit_flat.md`](out/fit_flat.md), `out/fit_flat.json` |
-| JLCCNC for MK-10a-S, MK-10c-S, MK-22b-S and MK-15c-S with their drawings attached: rows from the recorded reads | [`jlccnc_drawings.py`](jlccnc_drawings.py) | `out/jlccnc_options.csv`, [`out/jlccnc/`](out/jlccnc/) |
+| JLCCNC with the drawings attached for 13 pieces (4 simplified, 9 as drawn): rows from the recorded reads | [`jlccnc_drawings.py`](jlccnc_drawings.py) | `out/jlccnc_options.csv`, [`out/jlccnc/`](out/jlccnc/) |
 | every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
 | best route per piece, the schedule sweep, the bundle rows (run after `options.py`) | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv`, `out/best_bundles.csv`, the `MP-bundle-*` rows of `options.csv` |
 | interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`); the cube's flat pieces with the bent MK-08e, and a sweep of the bracket over the stage's travel (`c-ft1v`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
@@ -278,13 +308,16 @@ Run them in that order. The quotes themselves were run with
   ([`out/xometry/results/391-f-ports.json`](out/xometry/results/391-f-ports.json)). That line is the most likely
   to be re-priced at order.
 - **Economy at zero slack.** Through FT-1 at the planned dates, several picks arrive on the need date itself. With
-  two business days of slack the total is $4,823.42 (the table above).
-- **JLCCNC's four prices are references until a person reviews them,** which its page says takes 2–4 hours. If
-  its engineers ask a question, the build waits for the answer. The parts are made in China and come by UPS
-  Express Saver, duties paid, across Christmas. At Standard they are in hand Dec 28, two days before S1 and S2's
-  date, but two business days late is Jan 4. Expedited for the three S1 and S2 pieces ($334.30, in hand Dec 22, or
-  Dec 29 two days late) costs $81 more. MK-15c-S at Economic lands Jan 5 against Jan 6 (Jan 8 two days late), and
-  its Standard build costs $9.49 more. Utah tax isn't included, as for the other vendors.
+  two business days of slack the total is $4,554.49 (the table above).
+- **JLCCNC's 13 prices are references until a person reviews them,** which its page says takes 2–4 hours. If its
+  engineers ask a question, the build waits for the answer. The parts are made in China and come by UPS Express
+  Saver, duties paid, across Christmas. At Standard they are in hand Dec 28, two days before S1 and S2's date, but
+  two business days late is Jan 4. Expedited for the three S1 and S2 pieces ($334.30, in hand Dec 22, or Dec 29 two
+  days late) costs $81 more. The Economic picks (MK-15c-S, the cube's six, MK-27a and MK-27c) land Jan 5 against
+  Jan 6, and Jan 8 two days late. Their Standard builds cost $66.59 more together ($9.49, $34.70 and $22.40) and land
+  Dec 28. MK-07's face-seal finish (Ra 0.4 µm, 16 RMS) is on its drawing only, which JLCCNC says it reads roughness
+  from. Its $32.47 most likely leaves that out, so its row's high end is ×1.5, and Xometry's economy price ($192.75)
+  is its fallback. Utah tax isn't included, as for the other vendors.
 - **The flat parts' prices are from Dec 11** (the flat study's OSH Cut set cart and SendCutSend's configurator) and
   were not re-read here. OSH Cut's line prices leave out its order charge, which is added once. MK-09g, MK-15d and
   the cube's three pieces, which the flat study didn't have, were read on Dec 12, each in a one-part cart. A part in
@@ -312,7 +345,8 @@ Run them in that order. The quotes themselves were run with
   gantry's modes can't drop by any amount that matters. MK-09's FEA was still not re-run with them: gmsh and
   CalculiX aren't on this runner.
 - **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's
-  Dec 11 prices for the other machined pieces had no drawing or tolerances, so they count only as floors. Wire
+  Dec 11 prices for the other machined pieces had no drawing or tolerances, so they count only as floors, and
+  JLCCNC has no PEEK for MK-27b and MK-27d. Wire
   EDM wasn't quoted separately: MK-24's EDM bore and slot are inside Xometry's CNC price. Nor was extrusion cut to
   length: no piece is a plain extrusion, and the nearest, MK-10a's tube, would put lathe facing at BYU. Two catalog
   replacements weren't priced: an 80/20 bracket for MK-09c (the flat SendCutSend part is $27.28 for all four, so
@@ -333,4 +367,5 @@ Run them in that order. The quotes themselves were run with
   the drawing's part, not a price for it. JLCCNC's Dec 12 prices with the drawings attached ran ×1.13 (MK-10c),
   ×1.53 (MK-22b) and ×1.64 (MK-15c) over its Dec 11 model-only floors. The Dec 12 STEPs are the simplified ones,
   and they carry no finish where Dec 11's had bead blast and anodize. That is close to the ×1.5 that `options.py`
-  puts on a floor's high end.
+  puts on a floor's high end. On the same STEP the step from JLCCNC's defaults to the drawing's settings is ×1.01 to
+  ×2.06, set mostly by the tolerance picked (finding 6).

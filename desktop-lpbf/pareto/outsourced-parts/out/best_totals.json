@@ -2,7 +2,7 @@
  "S1": {
   "n": 11,
   "usd": 623.61,
-  "order_fees": 42.84,
+  "order_fees": 27.37,
   "byu_h": 5.33,
   "lead_days": 14,
   "missing": [],
@@ -25,7 +25,7 @@
  },
  "through FT-0": {
   "n": 33,
-  "usd": 2674.93,
+  "usd": 2514.65,
   "order_fees": 42.84,
   "byu_h": 23.2,
   "lead_days": 21,
@@ -37,7 +37,7 @@
  },
  "through FT-1 (first print)": {
   "n": 43,
-  "usd": 2982.32,
+  "usd": 2822.04,
   "order_fees": 42.84,
   "byu_h": 27.88,
   "lead_days": 22,
@@ -49,28 +49,31 @@
  },
  "FT-1T3 add-on": {
   "n": 22,
-  "usd": 2383.14,
-  "order_fees": 2.55,
+  "usd": 2120.4,
+  "order_fees": 27.37,
   "byu_h": 15.06,
   "lead_days": 23,
   "missing": [],
   "orders": [
+   "MP-order-jlccnc-ups",
    "MP-order-oshcut-standard"
   ]
  },
  "FT-1V add-on": {
   "n": 14,
-  "usd": 3279.82,
-  "order_fees": 0,
+  "usd": 2347.96,
+  "order_fees": 40.29,
   "byu_h": 5.08,
   "lead_days": 23,
   "missing": [],
-  "orders": []
+  "orders": [
+   "MP-order-jlccnc-ups"
+  ]
  },
  "all 79 pieces": {
   "n": 79,
-  "usd": 8645.28,
-  "order_fees": 42.84,
+  "usd": 7290.4,
+  "order_fees": 55.42,
   "byu_h": 48.02,
   "lead_days": 23,
   "missing": [],
@@ -82,7 +85,7 @@
  "floor: through FT-1 (first print)": {
   "n": 43,
   "usd": 2020.57,
-  "order_fees": 42.84,
+  "order_fees": 55.42,
   "byu_h": 26.17,
   "lead_days": 21,
   "missing": [],
@@ -93,8 +96,8 @@
  },
  "floor: all 79 pieces": {
   "n": 79,
-  "usd": 6442.0,
-  "order_fees": 42.84,
+  "usd": 5510.14,
+  "order_fees": 55.42,
   "byu_h": 49.22,
   "lead_days": 23,
   "missing": [],
