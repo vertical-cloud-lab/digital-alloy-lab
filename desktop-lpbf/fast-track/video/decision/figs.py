@@ -433,8 +433,8 @@ def open_slide():
     except ImportError:
         return None
     return dict(id="risks-open", chapter="risk",
-                title="The simulations leave four things open: the frame, the Ø40 hopper, the three-bar bed's gas "
-                      "and the cube's window",
+                title="The simulations leave four things open: FT-1's frame and Ø40 hopper, FT-1T3's gas and "
+                      "FT-1V's window",
                 kind="table", spec=figs_sims.open_table(), narration=figs_sims.open_narration())
 
 

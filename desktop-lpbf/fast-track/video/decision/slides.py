@@ -6,6 +6,8 @@ floors and records what it drew in TEXT_LOG, so `qa.py` can report the smallest 
 """
 from __future__ import annotations
 
+import re
+
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -25,7 +27,17 @@ def width(s: str, px: int, weight="regular") -> int:
     return int(T.font(px, weight).getlength(s))
 
 
+_UNIT = re.compile(r"(?<=\d) (?=(%|K\b|W\b|Hz\b|mm\b|µm\b|m/s\b|L/min|kg\b|Pa\b|h\b|°C|kN|GPa|MPa|mJ|V\b|A\b|s\b|"
+                   r"cm³|nodes\b|cells\b|layers\b|weeks\b|working\b))")
+
+
+def glue(s: str) -> str:
+    """Keep a number with its unit on one line (a no-break space between them)."""
+    return _UNIT.sub("\u00a0", s)
+
+
 def wrap(s: str, px: int, weight: str, max_w: int) -> list[str]:
+    s = glue(s)
     out = []
     for para in s.split("\n"):
         line = ""
@@ -74,7 +86,7 @@ def put_rich(d: ImageDraw.ImageDraw, xy, runs, px: int, max_w: int, leading: flo
         if wash:
             toks.append((text, weight, color, wash))
         else:
-            toks.extend((w, weight, color, None) for w in text.split(" ") if w)
+            toks.extend((w, weight, color, None) for w in glue(text).split(" ") if w)
     lines, line, lw = [], [], 0.0
     for tok in toks:
         f = T.font(px, tok[1])
@@ -187,7 +199,7 @@ REF_Y = 1010                     # the reference line under everything
 
 def box(spec) -> tuple:
     """The box the slide's evidence goes in: narrower beside a side panel, shorter above a reference line."""
-    x0, y0, x1, y1 = box(spec)
+    x0, y0, x1, y1 = CONTENT
     if spec.get("panel"):
         x1 = PANEL_X - 40
     if spec.get("ref"):
@@ -208,7 +220,7 @@ def draw_panel(img, p: dict):
     for it in p["items"]:
         runs = []
         if it.get("k"):
-            runs.append((it["k"], "semibold", T.INK))
+            runs.append((it["k"] + ":", "semibold", T.INK))
         runs.append((it["v"], "regular", T.INK))
         if it.get("est"):
             runs.append(("estimate", "medium", T.INK, EST_BG))

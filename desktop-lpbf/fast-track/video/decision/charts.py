@@ -486,6 +486,7 @@ if __name__ == "__main__":                       # a look at each form with made
 # For rows with long names (a configuration's letter, machine, laser and parts route), each row's name goes on its
 # own line above its bar, and the bars use the whole width of the picture. v3 (PR 414).
 BAR_DY = 0.17                 # the bar's center, below the row's middle (data units of one row)
+EST_BG = "#fdecc4"            # the wash behind an "estimate" tag (as slides.EST_BG)
 
 
 def _above_axes(fig, n, pitch=112, top=0.90, bottom=None, right=0.96):
@@ -503,20 +504,25 @@ def _above_axes(fig, n, pitch=112, top=0.90, bottom=None, right=0.96):
     return ax
 
 
-def _names_above(ax, rows, px=36, px_sub=34):
+def _names_above(ax, rows, px=36, px_sub=34, boxed=True):
     """Each row's name (ink; semibold where emphasized) and its sub (gray), on one line at the top of its row."""
     import matplotlib.transforms as mtrans
     tr = mtrans.blended_transform_factory(ax.transAxes, ax.transData)
     aw = ax.get_position().width * _W()
     for i, r in enumerate(rows):
         w = "semibold" if r.get("emph") else "regular"
-        bb = dict(facecolor=T.SURFACE, edgecolor="none", pad=1.5)        # a reference line passes behind the name
+        bb = dict(facecolor=T.SURFACE, edgecolor="none", pad=1.5) if boxed else None  # a line passes behind it
         ax.text(0, i - 0.47, _t(r["label"]), transform=tr, ha="left", va="top", fontsize=T.pt(px), color=T.INK,
                 fontweight=w, bbox=bb, zorder=6)
+        x = (T.font(px, w).getlength(r["label"]) + 18) / aw
         if r.get("sub"):
-            x = (T.font(px, w).getlength(r["label"]) + 18) / aw
             ax.text(x, i - 0.47 + (px - px_sub) * 0.6 / 112, _t("· " + r["sub"]), transform=tr, ha="left", va="top",
                     fontsize=T.pt(px_sub), color=T.INK2, bbox=bb, zorder=6)
+            x += (T.font(px_sub, "regular").getlength("· " + r["sub"]) + 26) / aw
+        if r.get("est"):                         # the slides' yellow "estimate" tag, after the name
+            ax.text(x, i - 0.47 + (px - px_sub) * 0.6 / 112, "estimate", transform=tr, ha="left", va="top",
+                    fontsize=T.pt(px_sub), color=T.INK, fontweight="medium", zorder=6,
+                    bbox=dict(facecolor=EST_BG, edgecolor="none", boxstyle="round,pad=0.28"))
 
 
 def ranges_above(rows, xlim, ticks=None, tick_labels=None, marks=(), xlabel="", pitch=112, top=0.90, bottom=None,
@@ -538,7 +544,7 @@ def ranges_above(rows, xlim, ticks=None, tick_labels=None, marks=(), xlabel="", 
         txt = r.get("text") or f"{fmt.format(r['low'])} to {fmt.format(r['high'])}"
         ax.text(r["high"] + gap, i + BAR_DY, _t(txt), va="center", ha="left", fontsize=FS, color=T.INK,
                 fontweight="semibold" if r.get("emph") else "regular")
-    _names_above(ax, rows)
+    _names_above(ax, rows, boxed=not bands)
     if ticks is not None:
         ax.set_xticks(ticks)
         if tick_labels is not None:

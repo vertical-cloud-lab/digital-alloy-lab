@@ -39,7 +39,7 @@ M: dict[str, dict] = {}
 # TR = analysis/out/configurations/thermal/README.md, RR = analysis/out/configurations/README.md,
 # FTT = analysis/fea/ft_thermal.py, TT = analysis/configurations/thermal_table.py
 M["thermal"] = dict(
-    ref="own finite-element code (analysis/fea/ft_thermal.py) · analysis/out/configurations/thermal/README.md",
+    ref="ft_thermal.py, the repo's own FE code · analysis/out/configurations/thermal/README.md",
     beats=[
         dict(head="Tool and model", items=[
             # TR "Model": gmsh linear tetrahedra, own sparse solver, "CalculiX is not used"; RR:769 Python 3.12
