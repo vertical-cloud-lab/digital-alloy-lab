@@ -133,6 +133,24 @@ def tables(runs: dict, lines: list[str]) -> dict:
     return out
 
 
+def reproduction(lines: list[str]) -> None:
+    """ORC's MC-pending run with local starts (q = 2, seed 0), rerun on the GitHub runner
+    (``results/mcmc_batch/fixed_fantasy/repro/``): does a whole run reproduce across
+    machines, so that the rerun pairs exactly with ORC's runs?"""
+    p = FIXED / "repro" / "eifn" / "q2" / "pending_local_seed0.json"
+    if not p.exists() or p.stat().st_size == 0:
+        return
+    a = json.loads(p.read_text())["history"]
+    b = json.loads((ORC / "eifn" / "q2" / "pending_local_seed0.json").read_text())["history"]
+    dx = [float(np.abs(np.array(x["X"]) - np.array(y["X"])).max()) for x, y in zip(a[1:], b[1:])]
+    first = next((i + 1 for i, d in enumerate(dx) if d > 0), None)
+    lines.append("### Reproduction across machines\n")
+    lines.append(f"ORC's MC-pending run with local starts, q = 2, seed 0, rerun on the GitHub runner: {len(dx)} of "
+                 f"{len(b) - 1} batches compared, largest difference in a picked input {max(dx):.2e}, "
+                 + ("identical picks in every batch" if first is None else f"first different batch {first}")
+                 + f"; final regret {a[-1]['regret_best_observed']:.3e} here, {b[-1]['regret_best_observed']:.3e} on ORC.\n")
+
+
 def timing(lines: list[str]) -> None:
     if not TIMING.exists():
         return
@@ -233,6 +251,7 @@ def main() -> None:
              "core per run, the rerun 2 threads on a GitHub runner, so compare times within a machine.\n"]
     runs = load()
     seeds_by_q = tables(runs, lines)
+    reproduction(lines)
     timing(lines)
     recs = tower(lines)
     (HERE / "results" / "fixed_fantasy_tables.md").write_text("\n".join(lines) + "\n")

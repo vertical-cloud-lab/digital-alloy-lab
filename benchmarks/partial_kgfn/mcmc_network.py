@@ -582,7 +582,8 @@ def config_batch_shape(model: Model) -> torch.Size:
 
 
 # Noise variance (in the model's standardized output units) given to noise-free
-# fantasies; the floor of BoTorch's inferred noise (``MIN_INFERRED_NOISE_LEVEL``).
+# fantasies: a jitter, 100 times below the floor of BoTorch's inferred noise
+# (``MIN_INFERRED_NOISE_LEVEL`` = 1e-4), so a fantasy network passes through its fantasies.
 FANTASY_NOISE = 1e-6
 
 
