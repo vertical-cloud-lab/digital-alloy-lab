@@ -1,31 +1,107 @@
 {
  "file": "decision.mp4",
- "seconds": 893.93,
- "bytes": 67083822,
+ "seconds": 1614.97,
+ "bytes": 107758773,
  "video": "h264 High, 1920 x 1080, 30/1 fps, yuv420p",
  "audio": "aac LC, 48000 Hz, 1 channel",
  "loudness": {
   "integrated_lufs": -16.3,
-  "range_lu": 3.3,
-  "true_peak_dbfs": -0.9
+  "range_lu": 3.2,
+  "true_peak_dbfs": -1.0
  },
  "black_stretches": [],
  "heard_back": {
-  "words_meant": 2403,
-  "words_heard": 2320,
-  "match": 0.9532,
-  "differences": 83,
+  "words_meant": 4556,
+  "words_heard": 4333,
+  "match": 0.9259,
+  "differences": 206,
   "differences_of_4_words_or_more": [
    {
+    "meant": "f t zero f t one f t one t three",
+    "heard": "ft 0 ft 1 ft 1 t3"
+   },
+   {
+    "meant": "f t one v",
+    "heard": "ft 1v"
+   },
+   {
+    "meant": "and a half thousand dollars f t one t three",
+    "heard": "500 ft 1t3"
+   },
+   {
+    "meant": "a half thousand dollars and f t one v",
+    "heard": "ft 1v"
+   },
+   {
+    "meant": "and a half thousand dollars",
+    "heard": "500"
+   },
+   {
+    "meant": "y l r three hundred",
+    "heard": "ylr 300"
+   },
+   {
     "meant": "c b one fifty four",
-    "heard": "cb154"
+    "heard": "cb 154"
+   },
+   {
+    "meant": "f t one t three",
+    "heard": "ft 1 t3"
    },
    {
     "meant": "dollars j l c c n c",
     "heard": "jlccnc"
+   },
+   {
+    "meant": "f t one t three",
+    "heard": "ft 1 t3"
+   },
+   {
+    "meant": "eh f t one",
+    "heard": "a ft 1"
+   },
+   {
+    "meant": "f t one t three",
+    "heard": "ft 1 t3"
+   },
+   {
+    "meant": "twenty four oh six",
+    "heard": "2406"
+   },
+   {
+    "meant": "one and a half",
+    "heard": "1 5"
+   },
+   {
+    "meant": "f t one t three",
+    "heard": "ft1t3"
+   },
+   {
+    "meant": "f t one v",
+    "heard": "ft1v"
+   },
+   {
+    "meant": "f t one v",
+    "heard": "ft1v"
+   },
+   {
+    "meant": "s one s two",
+    "heard": "s1 s2"
+   },
+   {
+    "meant": "f t one v",
+    "heard": "ft1v"
+   },
+   {
+    "meant": "f t one v",
+    "heard": "ft1v"
+   },
+   {
+    "meant": "eh f t one",
+    "heard": "a ft1"
    }
   ],
-  "last_speech_ends_s": 893.5,
-  "track_s": 893.9
+  "last_speech_ends_s": 1612.0,
+  "track_s": 1615.0
  }
 }

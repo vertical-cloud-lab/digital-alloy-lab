@@ -2,8 +2,8 @@
  "floor_body_px": 34,
  "floor_title_px": 45,
  "smallest_body_px": 34,
- "smallest_title_px": 48,
+ "smallest_title_px": 46,
  "smallest_body_pt": 24.5,
- "smallest_title_pt": 34.6,
- "strings": 374
+ "smallest_title_pt": 33.1,
+ "strings": 684
 }

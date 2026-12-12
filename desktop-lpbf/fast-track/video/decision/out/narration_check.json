@@ -2,32 +2,50 @@
  {
   "slide": "title",
   "passage": 0,
-  "ratio": 1.0,
-  "said": "This video compares the options for a desktop laser powder bed fusion machine that can work within weeks: which machine, which laser, and how to make the parts. It ends with a recommendation.",
-  "heard": "This video compares the options for a desktop laser powder bed fusion machine that can work within weeks, which machine, which laser, and how to make the parts. It ends with a recommendation.",
-  "differences": []
+  "ratio": 0.98,
+  "said": "This video compares the options for a desktop laser powder bed fusion machine that can work within weeks: which machine, which laser, and how to make the parts. It ends with the plan. This is version three: every chart now shows how it was made, and where its numbers come from.",
+  "heard": "This video compares the options for a desktop laser powder bed fusion machine that can work within weeks, which machine, which laser, and how to make the parts. It ends with the plan. This is version 3. Every chart now shows how it was made and where its numbers come from.",
+  "differences": [
+   "three -> 3"
+  ]
  },
  {
   "slide": "why",
   "passage": 0,
-  "ratio": 0.881,
-  "said": "The reference is the full machine from pull request 266: 123 and a half to 196 thousand dollars, with first prints 8 to 14 weeks after its design freeze. The fast track is a smaller machine, built from parts that ship in days.",
-  "heard": "The reference is the full machine from pull request 266, 123 1.5 to $196,000, with first prints eight to 14 weeks after its design freeze. The fast track is a smaller machine built from parts that ship in days.",
+  "ratio": 0.864,
+  "said": "The reference is the full machine from pull request 266: 123 and a half to 196 thousand dollars, with first prints an estimated 8 to 14 weeks after its design freeze. The fast track is a smaller machine, built from parts that ship in days.",
+  "heard": "The reference is the full machine from pull request 266, 123 1.5 to $196,000, with first prints and estimated eight to 14 weeks after its design freeze. The fast track is a smaller machine built from parts that ship in days.",
   "differences": [
    "and a half -> 1 5",
    "thousand dollars -> 000",
+   "an -> and",
    "8 -> eight"
   ]
  },
  {
   "slide": "answer",
   "passage": 0,
-  "ratio": 0.912,
-  "said": "The short answer: build F T zero and grow it into F T one. Buy the planned used 400 watt laser if its seller still has it and the room's two-pole circuit is free. Otherwise, start with the 200 watt laser on 120 volts. And have the flat parts cut at rush speed. Here is why.",
-  "heard": "The short answer, build FT-0 and grow it into FT-1. Buy the planned used 400 watt laser if its seller still has it and the room's two pole circuit is free. Otherwise, start with the 200 watt laser on 120 volts and have the flat parts cut at rush speed. Here is why.",
+  "ratio": 0.867,
+  "said": "The short answer, as of December 12: build F T zero and grow it into F T one, on 120 volts, with I P G's air-cooled 300 watt laser. Have the flat parts cut at rush speed. The laser's delivery then sets the date, so the video also shows when another choice would be faster. Here is the evidence.",
+  "heard": "The short answer as of December 12th. Build FT-0 and grow it into FT-1 on 120 volts with IPG's air cooled 300 watt laser. Have the flat parts cut at rush speed. The laser's delivery then sets the date, so the video also shows when another choice would be faster. Here is the evidence.",
   "differences": [
+   "12 -> 12th",
    "f t zero -> ft 0",
-   "f t one -> ft 1"
+   "f t one -> ft 1",
+   "i p g -> ipg"
+  ]
+ },
+ {
+  "slide": "howto",
+  "passage": 0,
+  "ratio": 0.859,
+  "said": "Every chart in this video now shows how it was made. Beside it, a panel gives the tool and its setup, then how to read the chart. Under it is the file its numbers come from, and the description links each one. A yellow tag marks every value that is an estimate. And each machine is named by its stage: S one and S two on the optics bench, then F T zero, F T one, F T one T three with the three-bar bed, and F T one V in the vacuum cube.",
+  "heard": "Every chart in this video now shows how it was made. Beside it, a panel gives the tool and its setup, then how to read the chart. Under it is the file its numbers come from, and the description links each one. A yellow tag marks every value that is an estimate, and each machine is named by its stage, S1 and S2 on the optics bench, then FT0, FT1, FT1T3 with the three-bar bed, and FT1V in the vacuum cube.",
+  "differences": [
+   "s one -> s1",
+   "s two -> s2",
+   "f t zero f t one f t one t three -> ft0 ft1 ft1t3",
+   "f t one v -> ft1v"
   ]
  },
  {
@@ -41,9 +59,9 @@
  {
   "slide": "ft0",
   "passage": 1,
-  "ratio": 0.902,
-  "said": "In F T zero, the used laser, scan head and lens sit over a steel box, and the beam enters through a window in the lid.",
-  "heard": "In FT-0, the used laser, scan head and lens sit over a steel box, and the beam enters through a window in the lid.",
+  "ratio": 0.909,
+  "said": "In F T zero, the laser, the used scan head and its lens sit over a steel box, and the beam enters through a window in the lid.",
+  "heard": "In FT-0, the laser, the used scan head and its lens sit over a steel box, and the beam enters through a window in the lid.",
   "differences": [
    "f t zero -> ft 0"
   ]
@@ -69,12 +87,11 @@
  {
   "slide": "ft0",
   "passage": 4,
-  "ratio": 0.852,
-  "said": "Powder is spread by hand. F T zero lays single tracks and pads, which proves the used laser chain while the sellers' return windows are still open.",
-  "heard": "Powder is spread by hand. FT-0 lays single tracks and pads, which proves the used laser chain while the seller's return windows are still open.",
+  "ratio": 0.898,
+  "said": "Powder is spread by hand. F T zero lays single tracks and pads, which proves the laser, the used scan head and its lens early.",
+  "heard": "Powder is spread by hand. FT-0 lays single tracks and pads, which proves the laser, the used scan head, and its lens early.",
   "differences": [
-   "f t zero -> ft 0",
-   "sellers -> seller s"
+   "f t zero -> ft 0"
   ]
  },
  {
@@ -135,7 +152,7 @@
   "passage": 2,
   "ratio": 0.917,
   "said": "A longer well block goes in, with its own nozzle and collector.",
-  "heard": "A longer well blocked goes in with its own nozzle and collector.",
+  "heard": "A longer well-blocked goes in with its own nozzle and collector.",
   "differences": [
    "block -> blocked"
   ]
@@ -151,10 +168,12 @@
  {
   "slide": "t3",
   "passage": 4,
-  "ratio": 1.0,
+  "ratio": 0.917,
   "said": "With a longer hopper, one build makes three sub-size tensile bars.",
-  "heard": "With a longer hopper, one build makes three sub-size tensile bars.",
-  "differences": []
+  "heard": "With a longer hopper, one build makes three sub-sized tensile bars.",
+  "differences": [
+   "size -> sized"
+  ]
  },
  {
   "slide": "ft1v",
@@ -190,15 +209,31 @@
  {
   "slide": "machine-cost",
   "passage": 0,
-  "ratio": 0.673,
-  "said": "With parts, stock and shop time, F T zero is 29 to 46 and a half thousand dollars, F T one with the three-bar bed 42 and a half to 67 and a half thousand dollars, and the vacuum cube version 49 to 71 and a half thousand dollars. The full machine starts at 123,500 dollars.",
-  "heard": "With parts, stock, and shop time, FT0 is $29,000 to $46,500. FT1 with the three-bar bed, 42,500 to $67,500, and the vacuum cube version 49 to $71,500. The full machine starts at $123,500.",
+  "ratio": 0.929,
+  "said": "What does each stage cost? The script that sums the parts list adds each bought part, from low to high, the stock, and the shop's time at 65 dollars an hour, from the low to the expected hours on pull request 266's allowances. Every stage carries the used 400 watt laser and its chiller. A few prices, like the chiller's, are guesses, and assembly labor and tax are left out here; the configurations chapter adds them.",
+  "heard": "What does each stage cost? The script that sums the parts list adds each bought part, from low to high, the stock, and the shops time at $65 an hour, from the low to the expected hours on pull request 266 allowances. Every stage carries the used 400 watt laser and it's chiller. A few prices, like the chillers, are guesses, and assembly labor and tax are left out here. The configurations chapter adds them.",
+  "differences": [
+   "shop s -> shops",
+   "dollars -> ",
+   "s -> ",
+   "its -> it s",
+   "chiller s -> chillers"
+  ]
+ },
+ {
+  "slide": "machine-cost",
+  "passage": 1,
+  "ratio": 0.649,
+  "said": "With parts, stock and shop time, F T zero is 29 to 46 and a half thousand dollars, F T one T three, with the three-bar bed, 42 and a half to 67 and a half thousand dollars, and F T one V in the vacuum cube 49 to 71 and a half thousand dollars. The full machine from pull request 266 starts at 123,500 dollars.",
+  "heard": "With parts, stock, and shop time, FT0 is $29,000 to $46,500. FT1T3, with the three-bar bed, 42,500 to $67,500, and FT1V in the vacuum cube $49,500 to $71,500. The full machine from Pull Request 266 starts at $123,500.",
   "differences": [
    "f t zero -> ft0",
    " -> 000",
-   "and a half thousand dollars f t one -> 500 ft1",
+   "and a half thousand dollars f t one t three -> 500 ft1t3",
    "and a half -> 500",
-   "and a half thousand dollars -> 500",
+   " -> 500",
+   "a half thousand dollars and f t one v -> ft1v",
+   " -> 500",
    "and a half thousand dollars -> 500",
    "dollars -> "
   ]
@@ -206,17 +241,47 @@
  {
   "slide": "laser-need",
   "passage": 0,
-  "ratio": 1.0,
-  "said": "The optics set what the laser needs. The used scan head and its 254 millimeter lens focus a single-mode beam to a 76 micron spot, and the starting set for aluminum uses 255 watts. So the laser must be single-mode, and 300 watts is enough.",
-  "heard": "the Optics set what the laser needs. The used scan head and its 254 millimeter lens focus a single mode beam to a 76 micron spot, and the starting set for aluminum uses 255 watts. So the laser must be single mode, and 300 watts is enough.",
-  "differences": []
+  "ratio": 0.952,
+  "said": "The optics set what the laser needs. On S one, the optics bench, the used scan head and its 254 millimeter lens focus a single-mode beam to a 76 micron spot, and the starting set for aluminum uses 255 watts. So the laser must be single-mode, and 300 watts is enough.",
+  "heard": "the Optics set with the laser needs. On S1, the Optics bench, the used scan head and its 254 millimeter lens focus a single mode beam to a 76 micron spot, and the starting set for aluminum uses 255 watts. So the laser must be single mode and 300 watts is enough.",
+  "differences": [
+   "what -> with",
+   "s one -> s1"
+  ]
+ },
+ {
+  "slide": "laser-plan",
+  "passage": 0,
+  "ratio": 0.857,
+  "said": "Since December 12, the plan is I P G's air-cooled 300 watt laser, the Y L R three hundred A C. It runs on a 120 volt, 20 amp circuit of its own, drawing about 9 amps: no chiller, and no two-pole circuit. It keeps the same five millimeter collimator and the same kind of interface as the 400 watt laser it replaces.",
+  "heard": "Since December 12, the plan is IPG's air-cooled 300-watt laser, the YLR-300-S. It runs on a 120-volt, 20-amp circuit of its own, drawing about 9 amps, no chiller, and no two-pole circuit. It keeps the same 5-millimeter columnator and the same kind of interface as the 400-watt laser it replaces.",
+  "differences": [
+   "i p g -> ipg",
+   "y l r three hundred a c -> ylr 300 s",
+   "five -> 5",
+   "collimator -> columnator"
+  ]
+ },
+ {
+  "slide": "laser-plan",
+  "passage": 1,
+  "ratio": 0.904,
+  "said": "The 120 volt sourcing run recommends it, unless Facilities confirms soon that the two-pole circuit one P A three and five is free. New, it's sold by quote, probably 10 to 12 weeks out. The one used unit found is abroad, sold as is, for about 4,500 dollars with shipping.",
+  "heard": "The 120 volt sourcing run recommends it, unless facilities confirm soon that the two-pole circuit 1P, a 3 and 5, is free. New, it's sold by quote, probably 10 to 12 weeks out. The one used unit found is abroad, sold as is, for about $4,500 with shipping.",
+  "differences": [
+   "confirms -> confirm",
+   "one p -> 1p",
+   "three -> 3",
+   "five -> 5",
+   "dollars -> "
+  ]
  },
  {
   "slide": "laser-l1",
   "passage": 0,
-  "ratio": 0.922,
-  "said": "The planned laser is a used 400 watt I P G. Its e-Bay listing ended on December 6, but the seller's own store still showed it in stock on December 11: about 2,000 dollars, with a 30-day guarantee. It needs 200 to 240 volts, and most likely a chiller.",
-  "heard": "The planned laser is a used 400 watt IPG. Its eBay listing ended on December 6, but the seller's own store still showed it in stock on December 11, about $2,000, with a 30-day guarantee. It needs 200 to 240 volts and most likely a chiller.",
+  "ratio": 0.941,
+  "said": "Before that, the plan was a used 400 watt I P G. Its e-Bay listing ended on December 6, but the seller's own store still showed it in stock on December 11: about 2,000 dollars, with a 30-day guarantee. It needs 200 to 240 volts, and most likely a chiller. It stays the cheapest working plan if the two-pole circuit turns out to be free.",
+  "heard": "Before that, the plan was a used 400-watt IPG. Its eBay listing ended on December 6, but the seller's own store still showed it in stock on December 11, about $2,000, with a 30-day guarantee. It needs 200 to 240 volts and most likely a chiller. It stays the cheapest working plan if the two-pole circuit turns out to be free.",
   "differences": [
    "i p g -> ipg",
    "e bay -> ebay",
@@ -226,22 +291,22 @@
  {
   "slide": "laser-used",
   "passage": 0,
-  "ratio": 0.889,
-  "said": "If it is gone, a used air-cooled 500 watt I P G is 14,000 dollars, with no warranty. A second unit of the planned model is 4,000 dollars, but its photos show no delivery fiber.",
-  "heard": "If it is gone, a used air-cooled 500 watt IPG is $14,000, with no warranty. A second unit of the plan model is $4,000, but its photos show no delivery fiber.",
+  "ratio": 0.901,
+  "said": "If it is gone, the sourcing run's next choice is a used air-cooled 500 watt I P G at 14,000 dollars, with no warranty. Third is a second unit of the 400 watt model at 4,000 dollars, but its photos show no delivery fiber.",
+  "heard": "If it is gone, the sourcing runs next choice is a used air-cooled 500-watt IPG at $14,000 with no warranty. Third is a second unit of the 400-watt model at $4,000, but its photos show no delivery fiber.",
   "differences": [
+   "run s -> runs",
    "i p g -> ipg",
    "dollars -> ",
-   "planned -> plan",
    "dollars -> "
   ]
  },
  {
   "slide": "laser-200",
   "passage": 0,
-  "ratio": 0.989,
-  "said": "The backup is a refurbished 200 watt laser of the same family: about 2,500 dollars, with 30-day returns. Its data sheet gives 110 to 230 volts, so it should run on 120: its label will tell. A stronger laser can replace it later.",
-  "heard": "The backup is a refurbished 200-watt laser of the same family, about $2,500 with 30-day returns. Its data sheet gives 110 to 230 volts, so it should run on 120. Its label will tell. A stronger laser can replace it later.",
+  "ratio": 0.99,
+  "said": "The fastest start on 120 volts is a refurbished 200 watt laser of the same family: about 2,500 dollars, with 30-day returns. Its data sheet gives 110 to 230 volts, so its label will tell. It probably needs a chiller, and a stronger laser can replace it later.",
+  "heard": "The fastest start on 120 volts is a refurbished 200-watt laser of the same family, about $2,500 with 30-day returns. Its data sheet gives 110 to 230 volts, so its label will tell. It probably needs a chiller, and a stronger laser can replace it later.",
   "differences": [
    "dollars -> "
   ]
@@ -250,67 +315,82 @@
   "slide": "laser-prc",
   "passage": 0,
   "ratio": 1.0,
-  "said": "PRC-made parts are now allowed. Three makers sell a new 500 watt single-mode laser for metal printing.",
-  "heard": "PRC made parts are now allowed. Three makers sell a new 500 watt single mode laser for metal printing.",
+  "said": "PRC-made parts are now allowed, and several makers sell a new 500 watt single-mode laser for metal printing. Here are three of them.",
+  "heard": "PRC made parts are now allowed, and several makers sell a new 500-watt single-mode laser for metal printing. Here are three of them.",
   "differences": []
  },
  {
   "slide": "laser-prc",
   "passage": 1,
   "ratio": 1.0,
-  "said": "All are water-cooled and sold by quote: no price or lead time yet.",
-  "heard": "All are water-cooled and sold by quote, no price or lead time yet.",
+  "said": "These three are water-cooled and sold by quote: no price or lead time yet.",
+  "heard": "These three are water cooled and sold by quote, no price or lead time yet.",
   "differences": []
- },
- {
-  "slide": "laser-120",
-  "passage": 0,
-  "ratio": 0.953,
-  "said": "The last group runs on an ordinary 120 volt circuit. I P G's air-cooled 300 watt laser draws about 9 amps: no chiller, and no two-pole circuit. The sourcing run recommends it, unless the two-pole circuit is confirmed soon. But new, it is by quote, probably 10 to 12 weeks out, and the one used unit is abroad, sold as is.",
-  "heard": "The last group runs on an ordinary 120 volt circuit. IPG's air cooled 300 watt laser draws about nine amps, no chiller, and no two pole circuit. The sourcing run recommends it unless the two pole circuit is confirmed soon. But new, it is by quote, probably 10 to 12 weeks out and the one used unit is abroad sold as is.",
-  "differences": [
-   "i p g -> ipg",
-   "9 -> nine"
-  ]
  },
  {
   "slide": "window",
   "passage": 0,
-  "ratio": 0.959,
-  "said": "The simulations placed each laser on the process window. At this spot and the scan head's top speed, the aluminum alloy melts fully from about 145 watts, and above 258 the keyhole margin is used up.",
-  "heard": "the simulations placed each laser on the process window. At this spot and the scan heads top speed, the aluminum alloy melts fully from about 145 watts, and above 258, the keyhole margin is used up.",
+  "ratio": 0.94,
+  "said": "Which laser power does the process need? The simulation run answers with a melt-pool model, the Eagar to Tsai solution for a moving spot, in the repo's own Python. It has no latent heat, no flow in the pool and no powder layer, so it's a quick screen, not a full melt-pool simulation. It uses the lens's 76 micron spot, 30 micron layers, a 200 degree plate, and the scan head's top speed, 1.25 meters a second.",
+  "heard": "which laser power does the process need. The simulation run answers with a melt pool model, the eager to size solution for a moving spot in the repo's own Python. It has no latent heat, no flow in the pool, and no powder layer, so it's a quick screen, not a full melt pool simulation. It uses the lenses 76 micron spot, 30 micron layers, a 200 degree plate, and the scan heads top speed, 1.25 meters a second.",
   "differences": [
+   "eagar -> eager",
+   "tsai -> size",
+   "lens s -> lenses",
    "head s -> heads"
   ]
  },
  {
   "slide": "window",
   "passage": 1,
-  "ratio": 0.931,
-  "said": "So 300, 400 and 500 watt lasers all run at the same point. The 200 watt laser fits the aluminum window, but falls below the one for 316 L.",
-  "heard": "So 300, 400, and 500 watt lasers all run at the same point. The 200 watt laser fits the aluminum window, but falls below the one for 360-Nell.",
+  "ratio": 0.939,
+  "said": "For the aluminum alloy, the model's absorptivity is fitted to 15 published single tracks. King's keyhole criterion sets the top of the window, kept at three quarters of its threshold for the aluminum alloy, and Tang's lack-of-fusion criterion sets the bottom. The keyhole threshold was measured in 316 L, and that alloy's inputs are handbook values, so its row is an estimate, with no margin kept below the threshold.",
+  "heard": "For the aluminum alloy, the model's absorptivity is fitted to 15 published single tracks. King's keyhole criterion sets the top of the window, kept at 3.25th threshold for the aluminum alloy, and Tang's lack of fusion criterion sets the bottom. The keyhole threshold was measured in 316L, and that alloy's inputs are handbook values, so its row is an estimate, with no margin kept below the threshold.",
   "differences": [
-   "316 l -> 360 nell"
+   "three quarters of its -> 3 25th",
+   "316 l -> 316l"
+  ]
+ },
+ {
+  "slide": "window",
+  "passage": 2,
+  "ratio": 0.969,
+  "said": "Blue is the usable window, light blue the margin kept below keyholing, and gray the two ways to fail. The aluminum alloy fuses with margin from about 145 watts, and above 258 the keyhole margin is used up; keyholing itself starts near 344. So the plan's 300 watt laser runs at the same point as the 400 and the 500. The 200 watt laser fits the aluminum window, but at this speed it falls below the one for 316 L.",
+  "heard": "Blue is the usable window, light blew the margin kept below keyholing, and gray the two ways to fail. The aluminum alloy fuses with margin from about 145 watts, and above 258 the keyhole margin is used up. Keyholing itself starts near 344, so the plan's 300-watt laser runs at the same point as the 400 and the 500. The 200-watt laser fits the aluminum window, but at this speed it falls below the one for 316L.",
+  "differences": [
+   "blue -> blew",
+   "316 l -> 316l"
   ]
  },
  {
   "slide": "buildrate",
   "passage": 0,
-  "ratio": 0.94,
-  "said": "While scanning, the 200 watt laser builds about 11 cubic centimeters an hour in the aluminum alloy, against 14 for the others: 22 percent less, and 33 percent less in 316 L, an estimate. More power pays off only with a larger spot.",
-  "heard": "While scanning, the 200-watt laser builds about 11 cubic centimeters an hour in the aluminum alloy, against 14 for the others, 22% less, and 33% less in 316L, an estimate. More power pays off only with a larger spot.",
+  "ratio": 0.978,
+  "said": "The build rate follows from each laser's best point: scan speed, times hatch spacing, times layer thickness, while the beam is on, so recoating and pauses aren't in it. The 200 watt laser has to narrow its hatch to fuse fully at full speed.",
+  "heard": "The build rate follows from each laser's best point. Scan speed, times hatch spacing, times layer thickness, while the beam is on, so recoding and pauses aren't in it. The 200-watt laser has to narrow its hatch to fuse fully at full speed.",
+  "differences": [
+   "recoating -> recoding"
+  ]
+ },
+ {
+  "slide": "buildrate",
+  "passage": 1,
+  "ratio": 0.937,
+  "said": "So it builds about 11 cubic centimeters an hour in the aluminum alloy, against 14 for the plan's 300 watt laser and the stronger ones: 22 percent less, and 33 percent less in 316 L, an estimate. More power pays off only with a larger spot, like the 103 micron spot of one PRC-made laser.",
+  "heard": "So it builds about 11 cubic centimeters an hour in the aluminum alloy, against 14 for the plan's 300-watt laser and the stronger ones, 22% less, and 33% less in 316L, an estimate. More power pays off only with a larger spot, like the 103 micron spot of 1 PRC made laser.",
   "differences": [
    "percent -> ",
    "percent -> ",
-   "316 l -> 316l"
+   "316 l -> 316l",
+   "one -> 1"
   ]
  },
  {
   "slide": "cb154",
   "passage": 0,
-  "ratio": 0.93,
-  "said": "The room matters as much as the laser. C B one fifty-four has six 120 volt, 20 amp circuits, each assigned to an instrument, and no 208 or 240 volt circuit planned for a laser. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free. If not, Facilities must install one.",
-  "heard": "The room matters as much as the laser. CB-154 has 6 120 volt, 20 amp circuits, each assigned to an instrument, and no 208 or 240 volt circuit planned for a laser. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free. If not, facilities must install one.",
+  "ratio": 0.945,
+  "said": "The room matters as much as the laser. C B one fifty-four has six 120 volt, 20 amp circuits for instruments, each already assigned, and no 208 or 240 volt circuit planned for a laser. So the plan's laser needs a 120 volt circuit of its own from Facilities, a smaller job than a two-pole one. One two-pole circuit was put in for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free.",
+  "heard": "The room matters as much as the laser. CB-154 has 6 120 volt, 20 amp circuits for instruments, each already assigned, and no 208 or 240 volt circuit planned for a laser. So the plan's laser needs a 120 volt circuit of its own from facilities, a smaller job than a two pole one. One two pole circuit was put in for the atomizer's heat exchanger, which plugs into the atomizer instead, so it may be free.",
   "differences": [
    "c b one fifty four -> cb 154",
    "six -> 6"
@@ -319,20 +399,23 @@
  {
   "slide": "chiller",
   "passage": 0,
-  "ratio": 0.989,
-  "said": "So the circuit and the cooling come with the laser. The planned 400 watt laser needs three circuits: the two-pole one, the machine's outlet, and one for the chiller it most likely needs. The 200 watt backup runs on 120 volts, but probably needs a chiller too. The air-cooled 300 watt laser needs two ordinary circuits and no chiller. But on 120 volts the laser still needs a 20 amp circuit of its own: one of the room's six, if Facilities frees it, or a new single-pole circuit.",
-  "heard": "so the circuit and the cooling come with the laser. The planned 400-watt laser needs three circuits. The two pole one, the machine's outlet, and one for the chiller it most likely needs. The 200-watt backup runs on 120 volts, but probably needs a chiller too. The air-cooled 300-watt laser needs two ordinary circuits and no chiller. But on 120 volts, the laser still needs a 20-amp circuit of its own. One of the room's six, if facilities freeze it, or a new single pole circuit.",
+  "ratio": 0.981,
+  "said": "So the circuit and the cooling come with the laser. These counts are sums of rated inputs, not a simulation. The plan's air-cooled 300 watt laser draws 8.8 amps at 120 volts: it needs a 20 amp circuit of its own, one of the room's six if Facilities frees it or a new single-pole circuit, plus the machine's outlet, and no chiller. The used 400 watt laser needs three: the two-pole one, the machine's outlet, and one for the chiller it most likely needs. The 200 watt backup runs on 120 volts, but probably needs a chiller too.",
+  "heard": "so the circuit and the cooling come with a laser. These counts are sums of rated inputs, not a simulation. The plan's air-cooled 300-watt laser draws 8.8 amps at 120 volts. It needs a 20-amp circuit of its own, one of the room's six if facilities freeze it or a new single-pole circuit, plus the machine's outlet and no chiller. The used 400-watt laser needs three. The two-pole one, the machine's outlet, and one for the chiller it most likely needs. The 200-watt backup runs on 120 volts, but probably needs a chiller too.",
   "differences": [
+   "the -> a",
    "frees -> freeze"
   ]
  },
  {
   "slide": "flat",
   "passage": 0,
-  "ratio": 0.875,
-  "said": "The machine needs 62 made pieces, each machined in the B Y U shop as first designed.",
-  "heard": "The machine needs 62 made pieces, each machined in the BYU shop as first designed.",
+  "ratio": 0.766,
+  "said": "F T one and its three-bar bed need 62 made pieces, most of them machined in the B Y U shop as first designed.",
+  "heard": "FT-1 and its 3-bar bed need 62 made pieces, most of them machined in the BYU shop as first designed.",
   "differences": [
+   "f t one -> ft 1",
+   "three -> 3",
    "b y u -> byu"
   ]
  },
@@ -347,11 +430,14 @@
  {
   "slide": "hours",
   "passage": 0,
-  "ratio": 0.962,
-  "said": "At the expected estimate, the shop time to first coupons falls from 165 hours to 76, and with the three-bar bed from 255 to 134.",
-  "heard": "At the expected estimate, the shop time to first coupons falls from 165 hours to 76, and with a three-bar bed from 255 to 134.",
+  "ratio": 0.842,
+  "said": "Each made piece's shop time comes from pull request 266's machining allowances, an estimate. At the expected estimate, the shop time to F T one's first coupons falls from 165 hours to 76 with the flat parts, and for F T one T three from 255 to 134.",
+  "heard": "Each made-pieces shop time comes from pull request 266 machining allowances, an estimate. At the expected estimate, the shop time to FT1's first coupons falls from 165 hours to 76 with the flat parts, and for FT1 T3 from 255 to 134.",
   "differences": [
-   "the -> a"
+   "piece s -> pieces",
+   "s -> ",
+   "f t one -> ft1",
+   "f t one t three -> ft1 t3"
   ]
  },
  {
@@ -368,11 +454,10 @@
  {
   "slide": "quotes",
   "passage": 1,
-  "ratio": 0.889,
+  "ratio": 0.963,
   "said": "Send Cut Send machines nine of the remaining shapes for about 3,000 dollars.",
-  "heard": "Send cut send, machines 9 of the remaining shapes for about $3,000.",
+  "heard": "Send cut send, machines nine of the remaining shapes for about $3,000.",
   "differences": [
-   "nine -> 9",
    "dollars -> "
   ]
  },
@@ -407,51 +492,68 @@
  {
   "slide": "cards",
   "passage": 0,
-  "ratio": 0.923,
-  "said": "The purchasing card allows 3,500 dollars a purchase and 10,000 dollars a month. The flat sets and either used laser each fit one purchase. F T one's card orders reach 45,000 dollars: 5 cards in one month. The stages, the vacuum cube, or a laser over the limit need a purchase order: two to three weeks more.",
-  "heard": "The purchasing card allows $3,500 a purchase and $10,000 a month. The flat sets and either used laser each fit one purchase. FT1's card orders reach $45,000, five cards in one month. The stages, the vacuum cube, or a laser over the limit need a purchase order, two to three weeks more.",
+  "ratio": 0.88,
+  "said": "The purchasing card allows 3,500 dollars a purchase and 10,000 dollars a month. The flat sets, the used 400 watt laser and the 200 watt backup each fit one purchase. F T one with the three-bar bed, F T one T three, has card orders of up to 45,000 dollars: 5 cards in one month. The stages, the vacuum cube, and the plan's used 300 watt laser, at about 4,500 dollars with shipping, need a purchase order: two to three weeks more.",
+  "heard": "The purchasing card allows $3,500 a purchase and $10,000 a month. The flat sets, the used 400-watt laser, and the 200-watt backup each fit one purchase. FT1 with the three-bar bed, FT1-T3 has card orders of up to $45,000, five cards in one month. The stages, the vacuum cube, and the plans used 300-watt laser at about $4,500 with shipping, need a purchase order. Two to three weeks more.",
   "differences": [
    "dollars -> ",
    "dollars -> ",
    "f t one -> ft1",
-   "dollars 5 -> five"
+   "f t one t three -> ft1 t3",
+   "dollars 5 -> five",
+   "plan s -> plans",
+   "dollars -> "
   ]
  },
  {
   "slide": "gantt",
   "passage": 0,
-  "ratio": 1.0,
-  "said": "This is the schedule for an order on Monday, December 14, with flat parts and two people. The parts and the used optics arrive in the first week.",
-  "heard": "This is the schedule for an order on Monday, December 14, with flat parts and two people. The parts and the used optics arrive in the first week.",
-  "differences": []
+  "ratio": 0.852,
+  "said": "The schedule comes from the flat study's critical-path script, run over B Y U's working days: B Y U is closed December 24 and 25, and December 31 and January 1. It's worked out for configuration B: F T one with the used 400 watt laser and flat parts at rush, ordered on Monday, December 14, with two people. The approvals are assumed to take one to three weeks, and each commissioning step one to five days.",
+  "heard": "The schedule comes from the Flat Studies Critical Path script, run over BYU's working days. BYU is closed December 24 and 25 and December 31 and January 1. It's worked out for configuration B, FT1 with the used 400-watt laser and flat parts at Rush, ordered on Monday, December 14 with two people. The approvals are assumed to take 1 to 3 weeks, and each commissioning step 1 to 5 days.",
+  "differences": [
+   "study s -> studies",
+   "b y u -> byu",
+   "b y u -> byu",
+   "f t one -> ft1",
+   "one -> 1",
+   "three -> 3",
+   "one -> 1",
+   "five -> 5"
+  ]
  },
  {
   "slide": "gantt",
   "passage": 1,
-  "ratio": 0.861,
-  "said": "The critical path, in blue, runs from the laser registration through the scanner checks and full power, to F T zero's first tracks on December 28 and F T one's first coupons on January 6.",
-  "heard": "The critical path in blue runs from the laser registration through the scanner checks and full power to FT-0's first tracks on December 28 and FT-1's first coupons on January 6.",
+  "ratio": 0.923,
+  "said": "The parts and the used optics arrive in the first week. The critical path, in blue, runs from the laser registration through the scanner checks and full power, to F T zero's first tracks on December 28 and F T one's first coupons on January 6. The thin gray lines show the late end, with every order, approval and step at the long end of its range: first coupons on February 3. The plan's laser starts the same path later, when it arrives.",
+  "heard": "The parts and the used optics arrive in the first week. The critical path in blue runs from the laser registration through the scanner checks and full power to FT-0's first tracks on December 28 and FT-1's first coupons on January 6. The thin gray lines show the late end with every order, approval, and step at the long end of its range, first coupons on February 3. The plans laser starts the same path later when it arrives.",
   "differences": [
    "f t zero -> ft 0",
-   "f t one -> ft 1"
+   "f t one -> ft 1",
+   "plan s -> plans"
   ]
- },
- {
-  "slide": "gantt",
-  "passage": 2,
-  "ratio": 1.0,
-  "said": "The thin lines show the late end: if the registration, the powder review and the new circuit take three weeks each, first coupons move to February 3.",
-  "heard": "The thin lines show the late end. If the registration, the powder review and the new circuit take three weeks each. First coupons move to February 3.",
-  "differences": []
  },
  {
   "slide": "first-coupons",
   "passage": 0,
-  "ratio": 0.96,
-  "said": "Flat parts with two people give January 6, and with one person January 11. Machined, two people reach January 12, and one person January 27.",
-  "heard": "Flat parts with two people give January 6 and with one person January 11. Machine two people reach January 12 and one person January 27.",
+  "ratio": 0.945,
+  "said": "The same script, run for each parts route and crew size, from the expected shop hours to the high estimate, with the approvals at their early end.",
+  "heard": "The same script run for each part's route and crew size, from the expected shop hours to the high estimate, with the approvals at their early end.",
   "differences": [
-   "machined -> machine"
+   "parts -> part s"
+  ]
+ },
+ {
+  "slide": "first-coupons",
+  "passage": 1,
+  "ratio": 0.85,
+  "said": "Flat parts with two people, configuration B, give January 6, and with one person January 11. Machined, as in configuration eh, F T one with every piece made at B Y U, two people reach January 12, and one person January 27.",
+  "heard": "Flat parts with two people, configuration B, give January 6, and with one person January 11. Machine as in configuration A, FT1 with every piece made at BYU, two people reach January 12 and one person January 27.",
+  "differences": [
+   "machined -> machine",
+   "eh f t one -> a ft1",
+   "b y u -> byu"
   ]
  },
  {
@@ -465,182 +567,436 @@
   ]
  },
  {
-  "slide": "sims-build",
+  "slide": "sims-intro",
   "passage": 0,
-  "ratio": 0.985,
-  "said": "Four findings of the finished simulation run bear on the decision. First, the plate, not the laser, sets the build time. With no pause between layers, the plate ends 19 to 107 kelvin over its set point. Holding it within 10, three tensile bars take about five and a half hours with any laser, and up to 11 if the plate absorbs more of the beam.",
-  "heard": "Four findings of the finished simulation run bare on the decision. First, the plate, not the laser, sets the build time. With no pause between layers, the plate ends 19 to 107 Kelvin over its set point. Holding it within 10, three tensile bars take about five and a half hours with any laser, and up to 11 if the plate absorbs more of the beam.",
+  "ratio": 0.975,
+  "said": "This chapter shows what the simulations say, and now also how each one was made. Five models stand behind it. The build time comes from the repo's own heat-flow code, the frame from Calculix, the gas flow from Open Foam, the spatter from droplets tracked through that flow, and the powder dose from a particle simulation in lamps.",
+  "heard": "This chapter shows what the simulations say, and now also how each one was made. Five models stand behind it. The build time comes from the repo's own heat flow code, the frame from Calculix, the gas flow from OpenFoam, the spatter from droplets tracked through that flow, and the powder dose from a particle simulation in lamps.",
   "differences": [
-   "bear -> bare"
+   "open foam -> openfoam"
   ]
  },
  {
-  "slide": "sims-frame",
-  "passage": 0,
+  "slide": "sims-intro",
+  "passage": 1,
   "ratio": 1.0,
-  "said": "Second, the frame. The flat-stacked head mount is as stiff as the machined one: 48.6 against 48.7 hertz. So the flat parts cost no stiffness.",
-  "heard": "Second, the frame. The flat-stacked head mount is as stiff as the machined one, 48.6 against 48.7 hertz. So the flat parts cost no stiffness.",
+  "said": "Each one rests on assumed values, listed on the right. And none of them has been checked on hardware yet. On each chart, the tool and its setup come first on the right, then how to read the chart. The source file is on the bottom line, and a yellow tag marks every value that is an estimate.",
+  "heard": "Each one rests on assumed values listed on the right, and none of them has been checked on hardware yet. On each chart, the tool and its setup come first on the right, then how to read the chart. The source file is on the bottom line, and a yellow tag marks every value that is an estimate.",
+  "differences": []
+ },
+ {
+  "slide": "sims-build",
+  "passage": 0,
+  "ratio": 0.934,
+  "said": "First, the build time, for F T one T three, the machine with the three-bar bed. It comes from the repo's own three-dimensional heat-flow code, not Calculix. The bed's parts are meshed from the cad in tetrahedra, three and a quarter millimeters on the plate; finer meshes change the result by under one percent. The laser's heat is spread evenly over the scanned area, so the melt pool itself isn't resolved.",
+  "heard": "First, the build time for FT-1T3, the machine with the three-bar bed. It comes from the repo's own three-dimensional heat flow code, not Calculix. The bed's parts are meshed from the CAD in tetrahedra, three and a quarter millimeters on the plate. Finer meshes change the result by under 1%. The laser's heat is spread evenly over the scanned area, so the melt pool itself isn't resolved.",
+  "differences": [
+   "f t one t three -> ft 1t3",
+   "one percent -> 1"
+  ]
+ },
+ {
+  "slide": "sims-build",
+  "passage": 1,
+  "ratio": 0.99,
+  "said": "Heaters hold the plate at 200 degrees Celsius, and the argon flow and radiation carry heat away. Two inputs are assumed: the plate absorbs 30 percent of the beam's energy, and the contact between the plate and its heater passes a set amount of heat. Both are estimates.",
+  "heard": "Heaters hold the plate at 200 degrees Celsius, and the argon flow and radiation carry heat away. Two inputs are assumed. The plate absorbs 30% of the beam's energy, and the contact between the plate and its heater passes a set amount of heat. Both are estimates.",
+  "differences": [
+   "percent -> "
+  ]
+ },
+ {
+  "slide": "sims-build",
+  "passage": 2,
+  "ratio": 0.965,
+  "said": "Blue is scanning and recoating alone. Orange adds the pause each layer needs to hold the plate's average within 10 kelvin of its set point, a band chosen for this study. With that pause, three tensile bars take about 5.6 hours with every laser: the plate's cooling sets the pace, not the laser. The 300, 400 and 500 watt lasers even run at the same 258 watts, the top of the process window, so the plan's 300 watt laser loses nothing here.",
+  "heard": "Blue is scanning and recoding alone. Orange adds the paws each layer needs to hold the plate's average within 10 Kelvin of its set point, a band chosen for this study. With that paws, three tensile bars take about 5.6 hours with every laser. The plate's cooling sets the pace, not the laser. The 300, 400, and 500 watt lasers even run at the same 258 watts, the top of the process window. So the plan's 300 watt laser loses nothing here.",
+  "differences": [
+   "recoating -> recoding",
+   "pause -> paws",
+   "pause -> paws"
+  ]
+ },
+ {
+  "slide": "sims-build-est",
+  "passage": 0,
+  "ratio": 0.969,
+  "said": "That result rests on the absorbed share. If the plate takes in 60 percent of the beam instead of 30, each layer takes twice as long: about 11 hours for the three bars, and about 3 hours instead of 1.4 for the 40 millimeter bed's first coupons.",
+  "heard": "That result rests on the absorbed share. If the plate takes in 60% of the beam instead of 30, each layer takes twice as long, about 11 hours for the three bars, and about three hours instead of 1.4 for the 40 millimeter bed's first coupons.",
+  "differences": [
+   "percent -> ",
+   "3 -> three"
+  ]
+ },
+ {
+  "slide": "sims-build-est",
+  "passage": 1,
+  "ratio": 1.0,
+  "said": "With no pause at all, the plate would climb 19 to 107 kelvin over its set point once it settles, depending on the bed and the absorbed share. A thermocouple on the plate in the first builds will show which end is right.",
+  "heard": "With no pause at all, the plate would climb 19 to 107 Kelvin over its set point once it settles, depending on the bed and the absorbed share. A thermocouple on the plate in the first builds will show which end is right.",
   "differences": []
  },
  {
   "slide": "sims-frame",
-  "passage": 1,
-  "ratio": 0.944,
-  "said": "But the frame is under its 60 hertz minimum, and with everything the head really carries it drops to 43. Two more diagonals bring it to 55 on thick foot plates. It clears 60 only with its feet held rigid, as on a rigid bench.",
-  "heard": "but the frame is under its 60 Hz minimum, and with everything the head really carries it drops to 43. Two more diagonals bring it to 55 on thick footplates. It clears 60 only with its feet held rigid, as on a rigid bench.",
+  "passage": 0,
+  "ratio": 0.891,
+  "said": "Second, the stiffness of F T one's frame, from Calculix 2.21, a finite-element code. The frame comes from the cad, meshed in 12 millimeter tetrahedra; meshes from 16 down to 7 millimeters agree within two tenths of a hertz. Each T-slot bar is a tube with the catalog's stiffness, and the scan head and lens are one rigid, 7 kilogram body.",
+  "heard": "Second, the stiffness of FT1's frame from Calculix 2.21, a finite element code. The frame comes from the CAD, meshed in 12mm tetrahedra, meshes from 16 down to 7mm agree within 2 tenths of a hertz. Each T-slot bar is a tube with the catalog's stiffness, and the scan head and lens are one rigid, 7 kg body.",
   "differences": [
+   "f t one -> ft1",
+   "12 millimeter -> 12mm",
+   "7 millimeters -> 7mm",
+   "two -> 2",
+   "kilogram -> kg"
+  ]
+ },
+ {
+  "slide": "sims-frame",
+  "passage": 1,
+  "ratio": 0.889,
+  "said": "The bolted joints are springs, with stiffness from Huth's formula: an estimate. Most cases clamp the feet in place, with the bench left out, which gives an upper bound. On thick foot plates, which are springs too, the frame as drawn falls to 41.5 hertz. The aluminum is 6061, with no damping.",
+  "heard": "The bolted joints are springs with stiffness from huts formula and estimate. Most cases clamp the feet in place with the bench left out which gives an upper bound. On thick foot plates which are springs to, the frame as drawn falls to 41.5 Hz. The aluminum is 6,061 with no damping.",
+  "differences": [
+   "huth s -> huts",
+   "an -> and",
+   "too -> to",
    "hertz -> hz",
+   "6061 -> 6 061"
+  ]
+ },
+ {
+  "slide": "sims-frame",
+  "passage": 2,
+  "ratio": 0.963,
+  "said": "Read the bars against the 60 hertz line, a minimum carried over from pull request 266 to keep building vibration away from the scan head's mirrors. The flat-stacked head mount is as stiff as the machined one, 48.6 against 48.7 hertz, so the flat parts cost no stiffness. With everything the head really carries, the frame drops to 43. Two more diagonals bring it to 55 on thick foot plates, and only clamped feet take it over 60.",
+  "heard": "Read the bars against the 60 hertz line, a minimum carried over from pull request 266 to keep building vibration away from the scan heads mirrors. The flat stacked head mount is as stiff as the machined one, 48.6 against 48.7 hertz, so the flat parts cost no stiffness. With everything the head really carries, the frame drops to 43. Two more diagonals bring it to 55 on thick footplates and only clamped feet take it over 60.",
+  "differences": [
+   "head s -> heads",
    "foot plates -> footplates"
+  ]
+ },
+ {
+  "slide": "sims-gas",
+  "passage": 0,
+  "ratio": 0.895,
+  "said": "Third, the gas over the bed, from Open Foam, version twenty-four oh six: a steady simulation of argon at room temperature, with the K omega S S T turbulence model. The whole box is modeled in three-D from the cad, and the bed is a smooth, cold wall with no powder on it. The argon flows at 27 liters a minute over the 40 millimeter bed, and 86 over the three-bar bed.",
+  "heard": "Third, the gas over the bed from OpenFoam, version 2406, a steady simulation of argon at room temperature with the K-Omega SST turbulence model. The whole box is modeled in 3D from the CAD, and the bed is a smooth, cold wall with no powder on it. The argon flows at 27 liters a minute over the 40 millimeter bed and 86 over the three bar bed.",
+  "differences": [
+   "open foam -> openfoam",
+   "twenty four oh six -> 2406",
+   "s s t -> sst",
+   "three d -> 3d"
+  ]
+ },
+ {
+  "slide": "sims-gas",
+  "passage": 1,
+  "ratio": 0.947,
+  "said": "Each case ran on three or four meshes, from 70,000 to one and a half million cells, for a set 600 or 800 iterations, and its readings had stopped drifting by the end. On the 40 millimeter bed in the purge box, the peak shear is good to about 5 percent either way. In the vacuum cube and on the three-bar bed, it doesn't settle.",
+  "heard": "Each case ran on three or four meshes, from 70,000 to 1.5 million cells, for a set 600 or 800 iterations, and its readings had stopped drifting by the end. On the 40-millimeter bed in the purge box, the peak shear is good to about 5% either way. In the vacuum cube and on the three-bar bed, it doesn't settle.",
+  "differences": [
+   "one and a half -> 1 5",
+   "percent -> "
+  ]
+ },
+ {
+  "slide": "sims-gas",
+  "passage": 2,
+  "ratio": 1.0,
+  "said": "The peak is the highest shear in any one cell over the build area. It's judged against the range where loose 63 micron powder can start to lift, 0.053 to 0.118 pascals, from Shao and Lu's dust model, which is itself uncertain by about a factor of two.",
+  "heard": "The peak is the highest shear in any one cell over the build area. It's judged against the range where loose 63 micron powder can start to lift, 0.053 to 0.118 pascals from Shao and Lu's dust model, which is itself uncertain by about a factor of two.",
+  "differences": []
+ },
+ {
+  "slide": "sims-gas",
+  "passage": 3,
+  "ratio": 0.959,
+  "said": "Each bar spans the meshes run: the two finest on the 40 millimeter bed, and on the three-bar bed every mesh, with an earlier study's. On the 40 millimeter bed, in either enclosure, the peak sits low in the lift range. On the three-bar bed it runs from near the top to past it, so that bed needs a finer run, or a test with powder, before it's built.",
+  "heard": "Each bar spans the mesh's run, the two finest on the 40-millimeter bed, and on the three-bar bed every mesh with an earlier studies. On the 40-millimeter bed, in either enclosure, the peak sits low in the lift range. On the three-bar bed, it runs from near the top to past it, so that bed needs a finer run or a test with powder before it's built.",
+  "differences": [
+   "meshes -> mesh s",
+   "study s -> studies"
   ]
  },
  {
   "slide": "sims-spatter",
   "passage": 0,
-  "ratio": 0.971,
-  "said": "Third, the gas. In still argon, over half of the spatter falls back on the part. With the argon sheet, 3 percent does on the 40 millimeter bed, and 6 percent on the three-bar bed.",
-  "heard": "Third, the gas. In still argon, over half of the spatter falls back on the part. With the argon sheet, 3% does on the 40 millimeter bed and 6% on the three bar bed.",
+  "ratio": 0.928,
+  "said": "The same flow carries the spatter. The run's own tracker follows 9,000 aluminum droplets, 10 to 150 microns across and thrown at 1 to 10 meters a second, through Open Foam's flow, with drag, gravity and buoyancy. The droplets' sizes and speeds are assumed, not measured.",
+  "heard": "The same flow carries the spatter. The run's own tracker follows 9,000 aluminum droplets, 10 to 150 microns across, and thrown at one to 10 meters a second through open foams flow with drag, gravity, and buoyancy. The droplet sizes and speeds are assumed, not measured.",
+  "differences": [
+   "1 -> one",
+   "foam s -> foams",
+   "droplets -> droplet"
+  ]
+ },
+ {
+  "slide": "sims-spatter",
+  "passage": 1,
+  "ratio": 0.982,
+  "said": "In still argon, over half of them fall back on the part. With the argon sheet, 3 percent do on the 40 millimeter bed, and 6 percent on the three-bar bed. A tracking step half as long changes them by under a tenth of a point, and the meshes agree within about half a point.",
+  "heard": "In still argon, over half of them fall back on the part. With the argon sheet, 3% do on the 40 millimeter bed and 6% on the three bar bed. A tracking step half as long changes them by under a tenth of a point, and the meshes agree within about half a point.",
   "differences": [
    "percent -> ",
    "percent -> "
   ]
  },
  {
-  "slide": "sims-gas",
+  "slide": "sims-powder",
   "passage": 0,
-  "ratio": 0.974,
-  "said": "The open point is the shear at the powder. On the 40 millimeter bed, its peak is 55 to 64 percent of the top of the range where loose powder can start to lift. On the three-bar bed it is 90 to 120 percent, depending on the mesh: it has not settled, and the finest mesh puts it over the top. So that bed needs a finer run, or a test with powder, before it is built.",
-  "heard": "The open point is the shear at the powder. On the 40 millimeter bed, its peak is 55 to 64% of the top of the range where loose powder can start to lift. On the three-bar bed, it is 90 to 120%, depending on the mesh. It is not settled, and the finest mesh puts it over the top. So that bed needs a finer run or a test with powder before it is built.",
+  "ratio": 0.923,
+  "said": "Fourth, the powder, from pull request 355's particle simulation in lamps, not run again for this study. It models a one millimeter slice across the hopper's slot, with the bed sliding under it, and grains six times the powder's real size so that it runs in hours; four times gives the same dose within 8 percent.",
+  "heard": "Fourth, the powder from Pull Request 355 particle simulation in lamps not run again for this study. It models a 1 mm slice across the hopper's slot, with the bed sliding under it, and grains six times the powder's real size so that it runs in hours. Four times gives the same dose with an 8%.",
   "differences": [
-   "percent -> ",
-   "percent -> ",
-   "has -> is"
+   "s -> ",
+   "one millimeter -> 1 mm",
+   "within -> with an",
+   "percent -> "
   ]
  },
  {
   "slide": "sims-powder",
-  "passage": 0,
-  "ratio": 0.974,
-  "said": "Fourth, the powder. In the particle simulation, the three-bar hopper drops two layers' worth of powder a stroke, as it should. The 40 millimeter bed's hopper keeps flowing after the vibrator stops, and drops 90 layers' worth. It needs a narrower slot or a shutter before its first build, and that fix is not simulated yet.",
-  "heard": "Fourth, the powder. In the particle simulation, the three-bar hopper drops two layers worth of powder a stroke, as it should. The 40mm bed's hopper keeps flowing after the vibrator stops and drops 90 layers worth. It needs a narrower slot or a shutter before its first build, and that fix is not simulated yet.",
+  "passage": 1,
+  "ratio": 0.951,
+  "said": "The grains are softened, so that the time step stays near a microsecond, and their adhesion, friction and rolling resistance are assumed. The vibrator runs at about 165 hertz for 0.15 seconds, then brakes. Nothing has been tried on hardware.",
+  "heard": "The grains are softened so that the time step stays near a microsecond, and their adhesion, friction, and rolling resistance are assumed. The vibrator runs at about 165 Hz for 0.15 seconds, then breaks. Nothing has been tried on hardware.",
   "differences": [
-   "40 millimeter -> 40mm"
+   "hertz -> hz",
+   "brakes -> breaks"
+  ]
+ },
+ {
+  "slide": "sims-powder",
+  "passage": 2,
+  "ratio": 0.954,
+  "said": "The three-bar hopper drops about two 40 micron layers' worth a stroke, as intended, and a full hopper lasts about four fifths of a build. The 40 millimeter bed's hopper keeps flowing after the vibrator stops: 90 layers' worth a stroke, the first 22 simulated and the rest extrapolated. It needs a narrower slot or a shutter, and that fix isn't simulated yet.",
+  "heard": "The three-bar hopper drops about two 40 micron layers worth a stroke, as intended, and a full hopper lasts about four-fifths of a build. The 40mm beds hopper keeps flowing after the vibrator stops. 90 layers worth a stroke, the first 22 simulated, and the rest extrapolated. It needs a narrower slot or a shutter, and that fix isn't simulated yet.",
+  "differences": [
+   "40 millimeter bed s -> 40mm beds"
   ]
  },
  {
   "slide": "risks-open",
   "passage": 0,
-  "ratio": 1.0,
-  "said": "So four things are open. The frame needs two more diagonals, and feet bolted to a rigid bench. The 40 millimeter bed needs its hopper fix. The three-bar bed needs its gas flow checked. And in the vacuum cube the window sits higher, so heating moves the focus three times as far, and the pump needs a fourth circuit.",
-  "heard": "So four things are open. The frame needs two more diagonals and feet bolted to a rigid bench. The 40 millimeter bed needs its hopper fix. The three bar bed needs its gas flow checked. And in the vacuum cube, the window sits higher. So heating moves the focus three times as far and the pump needs a fourth circuit.",
-  "differences": []
+  "ratio": 0.866,
+  "said": "So four things are open. Every F T one frame needs two more diagonals, and feet bolted to a rigid bench. The 40 millimeter bed's hopper needs its fix. F T one T three's gas flow needs checking. And in F T one V, the vacuum cube, the window sits higher, so heating moves the focus three times as far, and the pump needs a fourth circuit.",
+  "heard": "So four things are open. Every FT-1 frame needs two more diagonals and feet bolted to a rigid bench. The 40 millimeter bed's hopper needs its fix. FT-1 T3's gas flow needs checking. And in FT-1 V, the vacuum cube, the window sits higher. So heating moves the focus three times as far and the pump needs a fourth circuit.",
+  "differences": [
+   "f t one -> ft 1",
+   "f t one t three -> ft 1 t3",
+   "f t one -> ft 1"
+  ]
  },
  {
   "slide": "risks",
   "passage": 0,
-  "ratio": 0.982,
-  "said": "Four more risks can move the date. The planned laser is one used unit whose two listings disagree: a phone call settles it. The registration and the powder review have no published turnaround, so both go in on day zero. The circuit may already exist. And the quoted lasers have no price or lead time yet.",
-  "heard": "Four more risks can move the date. The plan laser is one used unit whose two listings disagree. A phone call settles it. The registration and the powder review have no published turnaround, so both go in on day zero. The circuit may already exist, and the quoted lasers have no price or lead time yet.",
+  "ratio": 0.94,
+  "said": "Four more risks can move the date. The plan's laser has no quote yet, and the one used unit is sold as is: I P G's answer settles it. The laser registration and the powder review have no published turnaround, so both go in on day zero. The laser needs a 120 volt circuit of its own, so ask Facilities on day zero too. And most of the new P R C lasers are sold by quote, with no price or lead time yet.",
+  "heard": "Four more risks can move the date. The plan's laser has no quote yet, and the one used unit is sold as is. IPG's answer settles it. The laser registration and the powder review have no published turnaround, so both go in on day zero. The laser needs a 120 volt circuit of its own, so ask facilities on day zero two. And most of the new PRC lasers are sold by quote, with no price or lead time yet.",
   "differences": [
-   "planned -> plan"
+   "i p g -> ipg",
+   "too -> two",
+   "p r c -> prc"
   ]
  },
  {
   "slide": "configs",
   "passage": 0,
-  "ratio": 0.906,
-  "said": "Six configurations cover the real choices. Configuration eh is the plan as written: F T one, the used 400 watt laser, every piece machined at B Y U. B is the same with flat parts cut at rush speed. C, D and E change B's laser: the 200 watt backup, a 300 watt laser on 120 volts, or a new 500 watt laser. F moves the bed into the vacuum cube.",
-  "heard": "Six configurations cover the real choices. Configuration A is the plan as written. FT1, the used 400 watt laser, every piece machined at BYU. B is the same with flat parts cut at rush speed. C, D and E change bees laser. The 200 watt backup, a 300 watt laser on 120 volts or a new 500 watt laser. F moves the bed into the vacuum cube.",
+  "ratio": 0.889,
+  "said": "Six configurations cover the real choices, each a machine, a laser and a way to make the parts. eh is the execution plan as written: F T one with the used 400 watt laser, every piece machined at B Y U. B is F T one with the same laser and flat parts cut at rush.",
+  "heard": "Six configurations cover the real choices, each a machine, a laser, and a way to make the parts. A is the execution plan as written, F-T1 with the used 400-watt laser, every piece machined at BYU. B is F-T1 with the same laser and flat parts cut at rush.",
   "differences": [
    "eh -> a",
-   "f t one -> ft1",
+   "t one -> t1",
    "b y u -> byu",
-   "b s -> bees"
+   "t one -> t1"
+  ]
+ },
+ {
+  "slide": "configs",
+  "passage": 1,
+  "ratio": 0.824,
+  "said": "C is F T one with the used 200 watt laser on 120 volts. D, the plan, is F T one with I P G's air-cooled 300 watt laser on 120 volts; both use flat parts. E is F T one with a new 500 watt laser from a P R C maker. And F is F T one V, the vacuum cube, with the used 400 watt laser and machined parts.",
+  "heard": "C is FT1 with the used 200-watt laser on 120 volts. D the plan is FT1 with IPG's air-cooled 300-watt laser on 120 volts, both use flat parts. E is FT1 with a new 500-watt laser from a PR-C maker. And F is FT1V, the vacuum cube, with the used 400-watt laser and machined parts.",
+  "differences": [
+   "f t one -> ft1",
+   "f t one -> ft1",
+   "i p g -> ipg",
+   "f t one -> ft1",
+   "p r -> pr",
+   "f t one v -> ft1v"
   ]
  },
  {
   "slide": "config-cost",
   "passage": 0,
-  "ratio": 0.952,
-  "said": "Cost first. The colors split the low estimate by kind, and the gray runs to the high estimate. B, C and D all come to about 44 to 62 and a half thousand dollars: the laser swaps nearly cancel. Configuration eh has a wider range, because more of its cost is shop time. E adds its laser's unknown price, and the vacuum cube costs 5,000 dollars to 9,000 dollars more than B.",
-  "heard": "Cost first. The colors split the low estimate by kind, and the gray runs to the high estimate. B, C, and D all come to about 44 to 62 and a half thousand dollars. The laser swaps nearly cancel. Configuration A has a wider range because more of its cost is shop time. E adds its lasers unknown price, and the vacuum cube costs $5,000 to $9,000 more than B.",
+  "ratio": 0.945,
+  "said": "Cost first. The configurations script adds the bought parts, the made parts and the shop's time at 65 dollars an hour, from the low to the expected hours. Swapping the laser takes out the 400 watt and its chiller, and puts in the other laser with its freight. The chiller's price is an estimate.",
+  "heard": "Cost first. The configuration script adds the bought parts, the made parts, and the shops time at $65 an hour from the low to the expected hours. Swapping the laser takes out the 400 watt and its chiller and puts in the other laser with its freight. The chiller's price is an estimate.",
   "differences": [
+   "configurations -> configuration",
+   "shop s -> shops",
+   "dollars -> "
+  ]
+ },
+ {
+  "slide": "config-cost",
+  "passage": 1,
+  "ratio": 0.923,
+  "said": "The colors split the low estimate by kind, and the gray runs to the high estimate. B, C and D, the plan, all come to about 44,000 to 62,500 dollars: the laser swaps nearly cancel. eh's range is wider, because more of its cost is shop time. E adds its laser's unknown price. And F, the vacuum cube, costs 4,000 dollars to 6,500 dollars more than eh, whose machined parts it shares. D's price is the one used unit's.",
+  "heard": "The colors split the low estimate by kind, and the gray runs to the high estimate. B, C, and D, the plan all come to about $44,000 to $62,500. The laser swaps nearly cancel. A's range is wider because more of its cost is shop time. E adds its lasers unknown price. And F, the vacuum cube, costs $4,000 to $6,500 more than A whose machined parts it shares. D's price is the one used units.",
+  "differences": [
+   "dollars -> ",
    "eh -> a",
    "laser s -> lasers",
+   "dollars -> ",
+   "dollars -> ",
+   "eh -> a",
+   "unit s -> units"
+  ]
+ },
+ {
+  "slide": "allin",
+  "passage": 0,
+  "ratio": 0.889,
+  "said": "The costs so far count parts and shop time only. Costed in full after version 2 of this video, the lean F T one comes to about 48,500 dollars all-in at expected prices, from 40,500 dollars to 56,500 dollars.",
+  "heard": "The costs so far count parts and shop time only. Costed in full after version two of this video, the Lean FT1 comes to about $48,500 all in at expected prices, from $40,500 to $56,500.",
+  "differences": [
+   "2 -> two",
+   "f t one -> ft1",
+   "dollars -> ",
    "dollars -> ",
    "dollars -> "
   ]
  },
  {
+  "slide": "allin",
+  "passage": 1,
+  "ratio": 0.961,
+  "said": "On the basis of the other charts, it's about 32,000 dollars, with no three-bar bed and no monitoring. Assembly and commissioning add about 257 hours of labor, priced at a placeholder rate; then come a 10 percent contingency, Provo's sales tax, the argon, powder and consumables, and shipping the listings leave out. The plan's used 300 watt laser costs more than the 400, but needs no chiller, so the total stays about the same.",
+  "heard": "On the basis of the other charts, it's about $32,000 with no three-bar bed and no monitoring. Assembly and commissioning add about 257 hours of labor priced at a placeholder rate. Then come a 10% contingency, Provo sales tax, the Argon, Powder and consumables, and shipping the listings leave out. The plans used 300 watt laser costs more than the 400, but needs no chiller, so the total stays about the same.",
+  "differences": [
+   "dollars -> ",
+   "percent -> ",
+   "s -> ",
+   "plan s -> plans"
+  ]
+ },
+ {
   "slide": "config-dates",
   "passage": 0,
-  "ratio": 0.981,
-  "said": "For first coupons, B and C come first, on January 6 at the earliest. Configuration eh waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube, ordered on Monday, comes one to three weeks after A.",
-  "heard": "For first coupons, B and C come first on January 6 at the earliest. Configuration A waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube ordered on Monday comes one to three weeks after A.",
+  "ratio": 0.906,
+  "said": "For first coupons, B and C come first, on January 6 at the earliest. eh waits for the shop. For D, the plan, the laser's delivery sets the date. The one used unit needs a purchase order, shipping from abroad, and then two to four weeks to bring up S one, S two and F T zero with it: first coupons from about January 25.",
+  "heard": "For first coupons, B and C come first on January 6 at the earliest. A waits for the shop. For D, the plan, the laser's delivery sets the date. The one used unit needs a purchase order, shipping from abroad, and then two to four weeks to bring up S1, S2, and FT0 with it. First coupons from about January 25.",
   "differences": [
-   "eh -> a"
+   "eh -> a",
+   "s one s two -> s1 s2",
+   "f t zero -> ft0"
+  ]
+ },
+ {
+  "slide": "config-dates",
+  "passage": 1,
+  "ratio": 0.913,
+  "said": "A new one from I P G takes 10 to 12 weeks, which moves them to about March 24. Both are estimates until I P G quotes. E has no date until its laser is quoted, and F, the vacuum cube, comes a week or more after A.",
+  "heard": "A new one from IPG takes 10 to 12 weeks, which moves them to about March 24. Both are estimates until IPG quotes. E has no date until its laser is quoted, and F, the vacuum cube, comes a week or more after A.",
+  "differences": [
+   "i p g -> ipg",
+   "i p g -> ipg"
   ]
  },
  {
   "slide": "config-perf",
   "passage": 0,
-  "ratio": 1.0,
-  "said": "Performance barely separates them. With the dwell, every laser builds three bars in about five and a half hours. D needs only two ordinary circuits and no chiller. Only the vacuum cube should bring oxygen under 100 parts per million, on four circuits and with the small bed only.",
-  "heard": "Performance barely separates them. With the dwell, every laser builds three bars in about five and a half hours. D needs only two ordinary circuits and no chiller. Only the vacuum cube should bring oxygen under 100 parts per million on four circuits and with the small bed only.",
-  "differences": []
+  "ratio": 0.955,
+  "said": "Performance barely separates them. With the pause, every laser builds three bars in about five and a half hours. D, the plan, needs only two ordinary circuits and no chiller. Only F, F T one V in its vacuum cube, should bring oxygen under 100 parts per million, on four circuits and with the small bed only.",
+  "heard": "Performance barely separates them. With the pause, every laser builds three bars in about five and a half hours. D, the plan, needs only two ordinary circuits and no chiller. Only F, FT1V in its vacuum cube, should bring oxygen under 100 parts per million on four circuits and with the small bed only.",
+  "differences": [
+   "f t one v -> ft1v"
+  ]
  },
  {
   "slide": "recommend",
   "passage": 0,
-  "ratio": 0.929,
-  "said": "The recommendation is B. Build F T zero and grow it into F T one. Have the flat parts cut at rush speed, and put two people in the shop for two weeks. Buy the used 400 watt laser if its seller confirms it and the two-pole circuit is free. If not, switch to C, the 200 watt laser on 120 volts: with the dwell, it builds just as fast.",
-  "heard": "The recommendation is B. Build FT-0 and grow it into FT-1. Have the flat parts cut at rush speed and put two people in the shop for two weeks. Buy the used 400 watt laser if its seller confirms it and the two pole circuit is free. If not, switch to C, the 200 watt laser on 120 volts. With the dwell, it builds just as fast.",
+  "ratio": 0.901,
+  "said": "So the plan is D. Build F T zero and grow it into F T one, on 120 volts, with I P G's air-cooled 300 watt laser. At this spot it gives all the power the process can use, with no chiller and no two-pole circuit, just an ordinary 20 amp circuit of its own. Have the flat parts cut at rush speed, and put two people in the shop.",
+  "heard": "So the plan is D. Build FT-0 and grow it into FT-1 on 120 volts with IPG's air-cooled 300-watt laser. At this spot, it gives all the power the process can use with no chiller and no two-pole circuit, just an ordinary 20-amp circuit of its own. Have the flat parts cut at rush speed and put two people in the shop.",
   "differences": [
    "f t zero -> ft 0",
-   "f t one -> ft 1"
+   "f t one -> ft 1",
+   "i p g -> ipg"
   ]
  },
  {
   "slide": "recommend",
   "passage": 1,
-  "ratio": 0.955,
-  "said": "Either way: about 44 to 62 and a half thousand dollars, and first coupons on January 6 at the earliest. And ask I P G to quote the air-cooled 300 watt laser: it gives all the power the process can use, with no chiller.",
-  "heard": "Either way, about 44 to 62 and a half thousand dollars and first coupons on January 6 at the earliest and ask IPG to quote the air-cooled 300-watt laser. It gives all the power the process can use with no chiller.",
+  "ratio": 0.874,
+  "said": "With the used unit, parts and shop time come to about 44 and a half to 62 thousand dollars. The laser's delivery sets the date: first coupons around January 25 with the one used unit, which is sold as is from abroad, or around March 24 with a new one from I P G. Both are estimates until I P G quotes.",
+  "heard": "With the used unit, parts and shop time come to about 44.5 to $62,000. The laser's delivery sets the date. First coupons around January 25 with the one used unit, which is sold as is from abroad or around March 24 with a new one from IPG. Both are estimates until IPG quotes.",
   "differences": [
+   "and a half -> 5",
+   "thousand dollars -> 000",
+   "i p g -> ipg",
    "i p g -> ipg"
   ]
  },
  {
   "slide": "otherwise",
   "passage": 0,
-  "ratio": 0.954,
-  "said": "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. First coupons can wait ten to twelve weeks for a new laser, with no chiller and no two-pole circuit: choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. And with two people free and no outside orders, configuration eh works, about a week slower.",
-  "heard": "A different choice wins in five cases. The circuit is not free or the 400 watt unit is gone. Choose C. First coupons can wait 10 to 12 weeks for new laser with no chiller and no two pole circuit. Choose D. A new laser with a warranty, E. Oxygen under 100 parts per million from the first build. F and with two people free and no outside orders, configuration A works about a week slower.",
+  "ratio": 0.898,
+  "said": "Another configuration is the better choice in four cases. If circuit one P A three and five turns out to be free and the used 400 watt laser is still for sale, choose B, F T one with that laser: first coupons from January 6. If the 200 watt laser's label reads 110 to 230 volts, C, F T one with that laser on 120 volts, is the fastest start on 120 volts, at 78 percent of the scan rate, though it probably needs a chiller.",
+  "heard": "Another configuration is the better choice in four cases. If Circuit 1P, a three and five turns out to be free, and the used 400 watt laser is still for sale, choose B, FT1 with that laser. First coupons from January six. If the 200 watt lasers label reads 110 to 230 volts, C, FT1 with that laser on 120 volts, is the fastest start on 120 volts at 78% of the scan rate, though it probably needs a chiller.",
   "differences": [
-   "ten -> 10",
-   "twelve -> 12",
-   "a -> ",
-   "eh -> a"
+   "one p -> 1p",
+   "f t one -> ft1",
+   "6 -> six",
+   "laser s -> lasers",
+   "f t one -> ft1",
+   "percent -> "
+  ]
+ },
+ {
+  "slide": "otherwise",
+  "passage": 1,
+  "ratio": 0.831,
+  "said": "If oxygen must stay under 100 parts per million from the first build, choose F, F T one V in its vacuum cube. And with two people free and no outside orders, eh, F T one machined at B Y U, works about a week slower than B.",
+  "heard": "If oxygen must stay under 100 parts per million from the first build, choose F, Ft1v in its vacuum cube. And with two people free and no outside orders, A, Ft1 machined at BYU, works about a week slower than B.",
+  "differences": [
+   "f t one v -> ft1v",
+   "eh f t one -> a ft1",
+   "b y u -> byu"
   ]
  },
  {
   "slide": "monday",
   "passage": 0,
-  "ratio": 0.936,
-  "said": "So on Monday: phone the laser's seller, and ask Facilities whether the heat exchanger's circuit is free, and which 120 volt circuit a laser could use. Those answers choose between B and C. File the laser registration and the powder review. Order the flat sets at rush speed. Ask I P G to quote the 300 watt laser. And add the two diagonals and the hopper's shutter to the drawings.",
-  "heard": "So on Monday, phone the laser seller and ask facilities whether the heat exchanger circuit is free and which 120 volt circuit a laser could use. Those answers choose between B and C. File the laser registration and the powder review. Order the flat sets at rush speed. Ask IPG to quote the 300 watt laser and add the two diagonals and the hoppers shutter to the drawings.",
+  "ratio": 0.933,
+  "said": "So on Monday: ask I P G to quote the 300 watt laser, since its price and lead time set the date. Decide whether to start a purchase order for the used one: its first coupons around January 25 assume the order starts on Monday. Ask Facilities for a 120 volt, 20 amp circuit for it, and whether circuit one P A three and five is free. Ask the seller of the 200 watt laser what its label says. File the laser registration and the powder review. Order the flat sets at rush speed. And add the two diagonals and the hopper's shutter to the drawings.",
+  "heard": "So on Monday, ask IPG to quote the 300-watt laser, since its price and lead time set the date. Decide whether to start a purchase order for the used one. Its first coupons around January 25 assume the order starts on Monday. Ask facilities for a 120-volt, 20-amp circuit for it, and whether circuit 1P, a 3 and 5 is free. Ask the seller of the 200-watt laser what its label says. File the laser registration and the powder review. Order the flat sets at rush speed, and add the two diagonals and the hoppers shutter to the drawings.",
   "differences": [
-   "s -> ",
-   "s -> ",
    "i p g -> ipg",
+   "one p -> 1p",
+   "three -> 3",
+   "five -> 5",
    "hopper s -> hoppers"
+  ]
+ },
+ {
+  "slide": "pareto",
+  "passage": 0,
+  "ratio": 0.982,
+  "said": "One more study is coming. A Pareto study, in issues 386 to 394, trades cost against the date and the performance, part by part: the safety gate, the chamber and frame, the bed and re-coater with a powder simulation, the gas flow, the laser and optics at 120 volts and 300 watts, outsourced parts, the controls, and commercial and kit machines for comparison. It wasn't merged when this video was made, so none of its results are in it yet.",
+  "heard": "One more study is coming. A Pareto study in issues 386 to 394, trades cost against the date and the performance part by part. The safety gate, the chamber and frame, the bed and recoder with a powder simulation, the gas flow, the laser and optics at 120 volts and 300 watts, outsourced parts, the controls and commercial and kit machines for comparison. It wasn't merged when this video was made, so none of its results are in it yet.",
+  "differences": [
+   "re coater -> recoder"
   ]
  },
  {
   "slide": "end",
   "passage": 0,
   "ratio": 1.0,
-  "said": "The sources, the data, and what is still an estimate are in the description. Thank you for watching.",
-  "heard": "The sources, the data, and what is still an estimate are in the description. Thank you for watching. //",
+  "said": "The sources, the data, and what is still an estimate are in the description. This version replaces version 2. Thank you for watching.",
+  "heard": "The sources, the data, and what is still an estimate are in the description. This version replaces version 2. Thank you for watching.",
   "differences": []
  }
 ]

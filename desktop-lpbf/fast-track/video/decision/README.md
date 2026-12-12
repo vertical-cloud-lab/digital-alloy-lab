@@ -103,10 +103,10 @@ Nothing has been built or measured. Every number is a model result, a hand calcu
 
   | Result | Tool | Setup on screen | What the video says |
   |---|---|---|---|
-  | Build time, FT-1T3 | the repo's own 3D heat-conduction code, `analysis/fea/ft_thermal.py` (Python 3.12, gmsh, SciPy; not CalculiX) | bodies from the CAD joined by contact conductances; 3.25 mm tetrahedra on the plate, 2.5 and 2.0 mm within 0.8 %; heaters at 200 °C; 30 % of the beam absorbed (60 % high end, an estimate) | holding the plate within 10 K, three bars take about 5.6 h with each laser, 200 W to 500 W; 11.2 h if the plate absorbs 60 % |
-  | Frame, FT-1 | CalculiX 2.21 | the frame from the CAD in 12 mm tetrahedra (16, 9 and 7 mm give 48.6 to 48.7 Hz); T-slot bars as tubes with the catalog's stiffness; head and lens one 7 kg rigid body; joint and foot stiffness from Huth's formula and assumed foot plates (estimates) | under the 60 Hz minimum carried over from PR 266: 48.7 Hz as drawn, 43.1 Hz with the full head, 55.4 Hz with two more diagonals on thick foot plates, 61.5 Hz only with the feet clamped |
-  | Gas, FT-1 and FT-1T3 | OpenFOAM v2406, simpleFoam, k-ω SST | steady argon at room temperature over a smooth cold bed with no powder; 27 L/min on the Ø40 bed, 86 L/min on the three-bar bed; 3 or 4 snappyHexMesh meshes a case, 70,000 to 1.5 million cells | FT-1T3's peak shear, 0.106 to 0.142 Pa over the meshes, is not settled and reaches past 0.053 to 0.118 Pa, where powder can start to lift (Shao and Lu 2000) |
-  | Spatter | the run's own droplet tracker (`gas_spatter.py`) on OpenFOAM's flow | 18,000 aluminum droplets, 10 to 150 µm, 1 to 10 m/s (assumed sizes and speeds, an estimate); drag, gravity, buoyancy | the argon sheet cuts the share that falls back on the part from over half to 3 to 6 % |
+  | Build time, FT-1T3 | the repo's own 3D heat-conduction code, `analysis/fea/ft_thermal.py` (Python 3.12, gmsh, SciPy; not CalculiX) | bodies from the CAD joined by contact conductances; linear tetrahedra, 3.25 mm on the three-bar plate (51,842 nodes), and 2.5 mm (78,897 nodes) changes the rise by under 0.3 %; heaters at 200 °C; one steady sweep of laser heat; 30 % of the beam absorbed (60 % high end, an estimate) | holding the plate within 10 K, three bars take about 5.6 h with each laser, 200 W to 500 W; 11.2 h if the plate absorbs 60 % |
+  | Frame, FT-1 | CalculiX 2.21 | the frame from the CAD in 12 mm tetrahedra (16, 9 and 7 mm give 48.6 to 48.7 Hz); T-slot bars as tubes with the catalog's stiffness; head and lens one 7 kg rigid body; joint stiffness from Huth's formula (an estimate); the feet clamped and the bench left out in every case but one (an upper bound), which stands on thick foot plates modeled as springs (an estimate) | under the 60 Hz minimum carried over from PR 266: 48.7 Hz as drawn with clamped feet, 41.5 Hz on thick foot plates, 43.1 Hz with the full head, 55.4 Hz with two more diagonals on thick foot plates, 61.5 Hz only with the feet clamped |
+  | Gas, FT-1 and FT-1T3 | OpenFOAM v2406, simpleFoam, k-ω SST | steady argon at room temperature over a smooth cold bed with no powder; 27 L/min on the Ø40 bed, 86 L/min on the three-bar bed; 3 or 4 snappyHexMesh meshes a case, 70,000 to 1.5 million cells, each run a set 600 or 800 iterations (650 on the three-bar bed's finest) | FT-1T3's peak shear, 0.106 to 0.142 Pa over the meshes, is not settled and reaches past 0.053 to 0.118 Pa, where powder can start to lift (Shao and Lu 2000) |
+  | Spatter | the run's own droplet tracker (`gas_spatter.py`) on OpenFOAM's flow | 9,000 AlSi10Mg droplets (18,000 with 316L's), 10 to 150 µm, 1 to 10 m/s, launched at 30 to 90° (assumed sizes and speeds, an estimate); drag, gravity, buoyancy; half the path step changes a share by under 0.1 point | the argon sheet cuts the share that falls back on the part from over half to 3 to 6 % |
   | Powder dose, FT-1 | LAMMPS DEM from PR 355, not run again | a 1 mm slice across the hopper's slot; grains six times the real size (four times within 8 %); contacts softened to 5 MPa; adhesion and friction assumed (estimates) | the Ø40 hopper drops 90 layers' worth a stroke as drawn, so it needs a narrower slot or a shutter |
 
   The process window and build rate come from the Eagar–Tsai melt-pool model (`process/meltpool.py`), fitted to
@@ -122,7 +122,8 @@ Nothing has been built or measured. Every number is a model result, a hand calcu
 - **Still estimates** (tagged on screen): every 316L number; the share of the beam the plate absorbs (30 to 60 %);
   joint and foot stiffness in the frame model; the droplets' sizes and speeds; a new 300 W laser's lead time (10 to
   12 weeks); the chiller's price ($1,000 to $2,500); the vacuum cube's oxygen level; the PRC lasers' price, duty and
-  lead time; assembly labor (at a $30/h placeholder); the approvals' turnaround; D's shipping time; and F's dates.
+  lead time; assembly labor (at a $30/h placeholder); the approvals' turnaround (1 to 3 weeks assumed); the shop's
+  hours (PR 266's allowances); D's shipping time and commissioning days; and F's dates.
 
 ## How it is built
 
@@ -182,6 +183,22 @@ gate on the final file, its loudness, and the whole track heard back.
   | FT-1V | 2, 18.2 s | 89.6 % to 94.6 % | 0 of 2 steps with a feature meet it: `ft1v-1` 71 % (92 % facing); `ft1v-2` 57 % (86 % facing) | 0 of 98 |
 
 - **What the clips do not show:** the hopper fades in at its place in FT-1 and FT-1T3 (no clear way in was found under the lid); FT-1's clip clamps the rod-end block before the stage comes in, where the model's order of work has the stage first; tubes, leads and cables fade in at the end of each clip.
+
+## Corrections in version 3
+
+Before version 3 went up, two independent read-throughs checked every slide and narration passage against the file
+it cites. Most of what they found was in version 3's own new text and was fixed before the render. These statements
+were also in version 2:
+
+| What version 2 said | What the sources say | What changed |
+|---|---|---|
+| The frame clears 60 Hz with two more diagonals "only on rigid feet" | The frame model clamps the feet in place, with the bench left out, in every case but one, so its 48.7 Hz as drawn is an upper bound. On thick foot plates, modeled as springs, the frame as drawn gives 41.5 Hz ([`struct/README.md`](../../analysis/out/configurations/struct/README.md)) | the frame slide's method panel, reading guide and narration; the open-points table |
+| "Three PRC makers sell new 500 W single-mode lasers, by quote only" | The sourcing run lists six PRC makers. The three shown are by quote; JPT's has a marketplace price, and a used Raycus is listed | the PRC laser slide's title and narration; the risk table |
+| FT-1's 62 made pieces were "each machined in the BYU shop" | 7 were already sheet and 3 are bought ([`../../flat/README.md`](../../flat/README.md)) | "most of them" |
+| "The vacuum cube costs $5,000 to $9,000 more than B" | F is FT-1V with A's laser and A's machined parts, so it compares with A: $4,000 to $6,500 more | the configuration cost chart's title and narration |
+| Approvals can move first coupons "up to 4 weeks" | `fast_track.py` assumes 1 to 3 weeks for each approval, started on day 0 | the risk table |
+| The LSO and EHS requests "are the critical path" | Only the laser registration is on the critical path; the two requests gate full power and the powder | the Monday list |
+| FT-0 proves the used laser chain "while the sellers' return windows are still open" | The plan's used 300 W is sold as is, with no returns | FT-0's narration and title |
 
 ## Corrections in version 2
 
