@@ -82,11 +82,15 @@ def test_laser_rules():
     assert "LAS-02" in gate.check(gate.with_changes({"enclosure": {"rated_power_w": 100}}, base=cert))["failed_rules"]
     win = {"name": "panel", "od_1070": 7, "eye_accessible": True, "sees": "direct", "distance_m": 0.3, "rated_for": "diffuse"}
     assert _fails({"enclosure": {"windows": [win]}}, "LAS-03")
-    # 1.6: "rated_for: direct" without numbers no longer passes; a rating that covers 2,190 W/cm² at 0.3 m for 100 s does
+    # 1.6: "rated_for: direct" without numbers no longer passes. 1.13: a rating must cover 12,586 W/cm² at 0.3 m for
+    # 100 s (the 2,190 W/cm² peak times the EN 12254 beam-size factor for a 1 mm test beam), or state a wider test beam
     assert _fails({"enclosure": {"windows": [dict(win, rated_for="direct")]}}, "LAS-03")
-    assert not _fails({"enclosure": {"windows": [dict(win, rated_for="direct", rated_w_cm2=4000, rated_s=100)]}}, "LAS-03")
+    assert _fails({"enclosure": {"windows": [dict(win, rated_for="direct", rated_w_cm2=4000, rated_s=100)]}}, "LAS-03")
+    assert not _fails({"enclosure": {"windows": [dict(win, rated_for="direct", rated_w_cm2=13000, rated_s=100)]}}, "LAS-03")
+    assert not _fails({"enclosure": {"windows": [dict(win, rated_for="direct", rated_w_cm2=4000, rated_s=100,
+                                                      rated_beam_mm=2.6)]}}, "LAS-03")
     assert _fails({"enclosure": {"windows": [dict(win, rated_for="direct", rated_w_cm2=300, rated_s=100)]}}, "LAS-03")
-    assert _fails({"enclosure": {"windows": [dict(win, od_1070=4, rated_for="direct", rated_w_cm2=4000, rated_s=100)]}},
+    assert _fails({"enclosure": {"windows": [dict(win, od_1070=4, rated_for="direct", rated_w_cm2=13000, rated_s=100)]}},
                   "LAS-03")
     assert _fails({"laser": {"fiber_termination": "bare_connector"}}, "LAS-04")
     assert _fails({"enclosure": {"access_panels": [{"name": "lid", "tool_free": True, "interlocked": False}]}}, "LAS-05")
@@ -150,8 +154,11 @@ def test_window_and_panel_ratings():
     assert _fails({"enclosure": {"windows": [noir]}}, "LAS-03")
     assert not _fails({"enclosure": {"windows": [dict(noir, sees="diffuse")]}}, "LAS-03")
     assert 6000 < gate.beam_irradiance_w_cm2(300, 0.17) < 7500
-    # LSI hardwall panel, 4,000 W/cm² for 100 s: passes at 0.3 m (~2,200 W/cm²), fails at 0.15 m
+    # LSI hardwall panel, 4,000 W/cm² for 100 s with a 1 mm beam. 1.2-1.12 passed it at 0.3 m (~2,200 W/cm² peak);
+    # 1.13's EN 12254 beam-size factor makes that ~12,600 W/cm², so it holds only from ~1.16 m (PR 419's method)
     ch = {"enclosure": {"scan_cone_surfaces": "rated_panel", "scan_cone_min_distance_m": 0.3, "panel_rated_w_cm2": 4000}}
+    assert _fails(ch, "LAS-13")
+    ch["enclosure"]["scan_cone_min_distance_m"] = 1.2
     assert not _fails(ch, "LAS-13")
     ch["enclosure"]["scan_cone_min_distance_m"] = 0.15
     assert _fails(ch, "LAS-13")
@@ -685,7 +692,7 @@ SIXTH_REVIEW_NAMES = (
 
 
 def test_fail_closed_112():
-    assert gate.GATE_VERSION == "1.12" and len(SIXTH_REVIEW_NAMES) == 27
+    assert len(SIXTH_REVIEW_NAMES) == 27
     for m in SIXTH_REVIEW_NAMES:
         assert not gate.known_non_reactive(m), m
         d = gate.with_changes({"powder": {"material": m, "reactive_metal": False},
@@ -710,6 +717,48 @@ def test_fail_closed_112():
     bad = gate.with_changes({"powder": {"material": "316L (Carpenter)", "reactive_metal": False}})
     notes = " ".join(n for a in gate.check(bad)["areas"].values() for n in a["notes"])
     assert "NON_REACTIVE_POWDERS" in notes, notes
+
+
+def test_beam_size_factor_113():
+    """1.13: panel and window ratings against the EN 12254 beam-size factor (PR 419's day0/safety_kit.py §D)."""
+    # PR 419's table: 300 W through FT-1's optics, 1 mm equivalents at 0.86, 1.63 and 2.14 m; 30 W at 0.86 m
+    for z, want, pw in ((0.86, 5555, 300), (1.63, 2038, 300), (2.14, 1182, 300), (0.86, 555, 30)):
+        assert abs(gate.rating_irradiance_w_cm2(pw, z) - want) / want < 0.01, (z, gate.rating_irradiance_w_cm2(pw, z))
+    assert gate.rating_irradiance_w_cm2(300, 0.3) >= gate.beam_irradiance_w_cm2(300, 0.3)   # never below the peak
+    assert gate.rating_irradiance_w_cm2(0, 0.3) == 0.0 and gate.beam_size_factor(0.5) == 1.0
+    assert gate.beam_size_factor(15) == gate.beam_size_factor(40)                         # held to 1-15 mm
+    for bad in (0, -1, float("nan"), float("inf")):
+        try:
+            gate.rating_irradiance_w_cm2(300, 0.3, bad)
+            raise AssertionError(f"rated_beam_mm={bad} must raise ValueError")
+        except ValueError:
+            pass
+
+    def lsi(dist, beam=None):
+        enc = {"type": "laser_panel_kit", "beam_path_enclosed": True, "class1_claim": "design", "rated_power_w": None,
+               "wall_material": "laser_panel", "wall_thickness_mm": 3.2, "scan_cone_surfaces": "rated_panel",
+               "scan_cone_material": None, "scan_cone_thickness_mm": None, "scan_cone_min_distance_m": dist,
+               "panel_rated_w_cm2": 4000, "windows": [],
+               "access_panels": [{"name": "door", "tool_free": True, "interlocked": True}]}
+        if beam is not None:
+            enc["panel_rated_beam_mm"] = beam
+        d = gate.with_changes({"enclosure": enc,
+                               "interlocks": {"devices": [{"part": "x", "kind": "coded", "channels": 2, "on": "door"}]}})
+        return gate.check(d, areas=["laser"])["failed_rules"]
+    assert "LAS-13" in lsi(0.3)                      # 1.12 passed it: 2,190 W/cm² peak < 4,000
+    assert "LAS-13" not in lsi(1.2)                  # holds from about 1.16 m
+    assert "LAS-13" not in lsi(0.3, beam=2.6)        # or at 0.3 m if the rating holds for a 2.6 mm beam
+    assert "LAS-13" in lsi(0.3, beam=2.4)
+    assert "LAS-00" in lsi(0.3, beam=0) and "LAS-00" in lsi(0.3, beam="1 mm")
+    # a window in the direct beam: a rating that covered the peak but not the 1 mm equivalent now fails
+    win = {"name": "port", "od_1070": 7.0, "eye_accessible": True, "sees": "direct", "distance_m": 1.0,
+           "rated_for": "direct", "rated_w_cm2": 1000, "rated_s": 100}
+    r = gate.check(gate.with_changes({"enclosure": {"windows": [win]}}), areas=["laser"])
+    assert "LAS-03" in r["failed_rules"]
+    r = gate.check(gate.with_changes({"enclosure": {"windows": [dict(win, rated_w_cm2=5000)]}}), areas=["laser"])
+    assert "LAS-03" not in r["failed_rules"], r["failed_rules"]
+    # the baseline and FT-1's results don't change
+    assert gate.check(gate.baseline())["pass"] and not gate.check(gate.ft1_as_drawn())["pass"]
 
 
 def test_missing_keys_fail_closed():

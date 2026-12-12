@@ -1,5 +1,5 @@
 {
- "gate_version": "1.12",
+ "gate_version": "1.13",
  "options": {
   "SAF-SW-D4NS": {
    "changes": {},
@@ -375,8 +375,10 @@
    "areas": [
     "laser"
    ],
-   "pass": true,
-   "failed": []
+   "pass": false,
+   "failed": [
+    "LAS-13: panels at 0.3 m see 12586 W/cm\u00b2 (with the EN 12254 beam-size factor for a 1.0 mm test beam, 1.13), over their 4000 W/cm\u00b2 (100 s) rating"
+   ]
   },
   "SAF-ENC-CLASS1-BOUGHT": {
    "changes": {
@@ -511,7 +513,7 @@
    ],
    "pass": false,
    "failed": [
-    "LAS-13: panels at 0.3 m see 2190 W/cm\u00b2, over their 100 W/cm\u00b2 (100 s) rating"
+    "LAS-13: panels at 0.3 m see 12586 W/cm\u00b2 (with the EN 12254 beam-size factor for a 1.0 mm test beam, 1.13), over their 100 W/cm\u00b2 (100 s) rating"
    ]
   },
   "SAF-BARRIER-NEWPORT": {

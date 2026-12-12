@@ -6,9 +6,9 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (12:00 UTC):** `gate.py` 1.12, which fails closed after six independent reviews, screens beam-catch plates
-at the laser's power and credits a non-reactive powder only by a closed list of names, with its stable API, the rule
-list and tests; `options.csv` v2 with 77 safety options, 63 of them priced from today's vendor reads
+**Status (12:00 UTC):** `gate.py` 1.13, which fails closed after six independent reviews, screens beam-catch plates
+at the laser's power, credits a non-reactive powder only by a closed list of names (1.12) and rates panels and windows
+with the EN 12254 beam-size factor (1.13, from PR 419), with its stable API, the rule list and tests; `options.csv` v2 with 77 safety options, 63 of them priced from today's vendor reads
 ([`reads/`](reads)), each one checked by the gate; the 300 W hazard numbers for the box and for bought enclosures
 (`nhz.py`); the chamber run's 18 architectures through the gate; what assembling changes, the approval path in weeks,
 and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
@@ -47,13 +47,22 @@ Marshal; it is a design gate, not an approval. What each gate version changed fo
 - **CB 154 already has** the LC Technology glovebox, the explosion-proof vacuum on its 35 CFM air line, cylinder
   racks from the atomizer's work order (if a place is free) and the building exhaust close by. The containment
   enclosure's dehumidifier air doesn't count as argon dilution: one size-300 cylinder released into it leaves 16.1 % O₂.
-- **Seven ready-made swaps fail the gate:** a fiber-marker cover (no OD, no Class 1, thin walls), Thorlabs fabric
-  panels at 300 W, OD 5 glasses (they cover 30 W alignment, not the full beam), a key switch whose key comes out in ON,
-  a window film whose OD at 1070 nm isn't established, a flow orifice after the regulator (at cylinder pressure it
-  passes ~3,600 L/min), and a 3 psig line relief used as the box's relief.
-- **No seller publishes a price for a Class 1 enclosure rated for 300 W.** Building one from LSI's rated hardwall
-  sheets (4,000 W/cm² for 100 s) costs an expected $2,756 and arrives in about 9 days, if every wall is at least 0.3 m
-  from the focus.
+- **Eight ready-made swaps fail the gate:**
+  - a fiber-marker cover (no OD, no Class 1, thin walls);
+  - Thorlabs fabric panels at 300 W;
+  - an enclosure of LSI hardwall sheets 0.3 m from the focus (since 1.13; next bullet);
+  - OD 5 glasses (they cover 30 W alignment, not the full beam);
+  - a key switch whose key comes out in ON;
+  - a window film whose OD at 1070 nm isn't established;
+  - a flow orifice after the regulator (at cylinder pressure it passes ~3,600 L/min);
+  - a 3 psig line relief used as the box's relief.
+- **No seller publishes a price for a Class 1 enclosure rated for 300 W, and LSI's hardwall sheets don't make one at
+  desktop size.** The sheets are rated 4,000 W/cm² for 100 s with a 1 mm beam. A stalled 300 W beam 0.3 m past the
+  focus is 2,190 W/cm² at its peak but 4.2 mm wide, and with the EN 12254 beam-size factor that PR 419 uses for its
+  barriers it counts as 12,586 W/cm² (gate 1.13). The sheets hold from about 1.16 m past the focus, an enclosure about
+  2.3 m across, which wasn't priced. Gates 1.2–1.12 passed the $2,756 build at 0.3 m. At 0.3 m it would pass if LSI
+  confirms the rating for a beam of 2.6 mm or more, and `day0/requests.md` asks. A maker-certified enclosure
+  (Lasermet's panels: 17,000 W/cm² for 100 s) still passes, at an estimated $4,500–30,000.
 - **The direct beam's NHZ at 300 W is 199 m, not 140 m** ([`out/nhz-300w.md`](out/nhz-300w.md)). Z136.1's formula
   takes 1/e beam angles; FT-1's `day0/lso_numbers.py` (and this gate before 1.6) gave it 1/e² angles, which puts
   every NHZ √2 short. Either way the whole room is inside it, so the controlled area, eyewear and interlocks don't
@@ -86,8 +95,9 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
 -00 rule or the rule that needs it, instead of passing by default; a type change (`enclosure.type`,
 `gas.supply.kind`) must restate the fields that depend on it (`gate.TYPE_DEPENDENT`), and a non-reactive powder counts
 only by name (`gate.NON_REACTIVE_POWDERS`, 1.12). Six independent reviews probed it for false passes and crashes, and
-their probes are tests. [Version notes](#version-notes-what-each-gate-version-changed-for-callers) at the end say what
-each version changed and what it did to the other runs' results; 1.12 changed none of them.
+their probes are tests. Since 1.13 a panel's or window's rating is compared with the beam's power density times the
+EN 12254 beam-size factor (`gate.rating_irradiance_w_cm2`), as PR 419 rates its barriers. [Version notes](#version-notes-what-each-gate-version-changed-for-callers) at the end say what
+each version changed and what it did to the other runs' results; 1.12 and 1.13 changed none of them.
 
 - `gate.check(design)` returns `pass`, the failed rules per area with the reason and the source, the approvals the
   design still needs (with week estimates), `approval_weeks` (`parallel`: the longest approval track, which runs
@@ -136,6 +146,8 @@ each version changed and what it did to the other runs' results; 1.12 changed no
     checked, look-alike letters, more aluminum names, sizes, and a linear duplicate-name check.
   - 1.12: the sixth review's 27 names: a non-reactive flag counts only on a name from the closed list
     `gate.NON_REACTIVE_POWDERS`, matched whole; the name parser of 1.8–1.11 is gone.
+  - 1.13: panel and window ratings with the EN 12254 beam-size factor (`rating_irradiance_w_cm2`,
+    `beam_size_factor`; optional `enclosure.panel_rated_beam_mm` and `windows[].rated_beam_mm`), from PR 419.
   
   [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
@@ -391,7 +403,7 @@ lead text is in the CSV's notes.
 | SAF-WIN-LSI438 | camera_window | alt | Laser window, OD 7+ at 1060-1100 nm, 12 x 12 in. acrylic (no power rating: diffuse views only) | Laser Safety Industries: 100-438-001 | $236 ($231–$246) | 8 (5–10) | pass | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-window-acrylic-438-diode-ir-fiber) |
 | SAF-WIN-KG5 | camera_window | alt | KG-5 laser glass, OD 6+ at 1000-1086 nm, 6.5 x 6.5 in., 3.2 mm | Phillips Safety: POL-KG5-0-165X165 | $664 ($654–$679) | 14 (7–28) | pass | [quote, 2026-12-12](https://phillips-safety.com/shop/laser/laser-safety-windows/glass-laser-window/kg-5-laser-glass-window/) |
 | SAF-WIN-FILM | camera_window | alt | 1064 nm window film, 0.5 m x 1 m (water-adhered onto polycarbonate) | OptoSigma: YLC-1Plus(0.5M) | $865 ($855–$880) | 18 (14–21) | **fail** | [quote, 2026-12-12](https://www.optosigma.com/us_en/laser-shield-window-film-266-355nm-808nm-12um.html) |
-| SAF-ENC-LSI-HARDWALL | laser_enclosure | alt | Class 1 enclosure built from rated sheets: 5 LSI hardwall sheets (24 x 36 x 0.125 in., 4,000 W/cm² for 100 s at 1064 nm) on a T-slot frame, interlocked door, a NoIR window, every wall >= 0.3 m from the focus | Laser Safety Industries + NoIR + (T-slot supplier): 100-SW-001 24x36 x5 + YAGW125-1 + frame and hinges | $2,756 ($2,458–$3,182) | 9 (5–14) | pass | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-hardwall-barrier-material-sheets) |
+| SAF-ENC-LSI-HARDWALL | laser_enclosure | alt | Class 1 enclosure built from rated sheets: 5 LSI hardwall sheets (24 x 36 x 0.125 in., 4,000 W/cm² for 100 s at 1064 nm) on a T-slot frame, interlocked door, a NoIR window, every wall >= 0.3 m from the focus | Laser Safety Industries + NoIR + (T-slot supplier): 100-SW-001 24x36 x5 + YAGW125-1 + frame and hinges | $2,756 ($2,458–$3,182) | 9 (5–14) | **fail** | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-hardwall-barrier-material-sheets) |
 | SAF-ENC-CLASS1-BOUGHT | laser_enclosure | alt | A Class 1 enclosure certified by its maker for >= 300 W (e.g. Lasermet Laser Castle Lite or Active Lucas table-top) | Lasermet (quote only): (quote) | $13,694 ($5,135–$33,735) | 56 (28–84) | pass | [estimate, 2026-12-12](https://www.lasermet.com/us/?p=500) |
 | SAF-ENC-ENGRAVER-COVER | laser_enclosure | alt | Fiber-marker protective enclosure with LED light (sheet steel, no stated OD or Class 1 rating) | Cloudray: FM14LPCLFA1-USA | $381 ($381–$381) | 8 (5–10) | **fail** | [quote, 2026-12-12](https://www.cloudraylaser.com/products/cloudray-lasersafe-enclosure-with-led-light-avaliable-for-all-litemarker) |
 | SAF-FABRIC-THORLABS | laser_enclosure | alt | Laser-safety fabric panels for rail enclosures, EN 12254 D AB6 at 1050-1400 nm | Thorlabs: LPCE21B + LPCEF fastener kit | $178 ($168–$183) | 5 (3–7) | **fail** | [quote, 2026-12-12](https://www.thorlabs.com/laser-safety-fabric-panels-for-optical-enclosures) |
@@ -607,7 +619,7 @@ screening estimates; the LSO's evaluation and a burn test decide.
 | Lid underside, specular 0.9 x 300 W from a flat plate, 164 mm up (w 1.61 mm, 6609 W/cm²) | t_1D >= 0.37 s; melts at cold absorptance | the specular return goes back up through the window into the watched beam tube; the lid sees it only at the window's edge |
 | Box walls, diffuse (rho 0.5) at 150 mm | 212 mW/cm² | harmless to steel; this is what a viewing window sees |
 
-### B2. Beam-catch screening at the laser's power (gate 1.12, guard_screen; Edison task d071c346 in sources.md)
+### B2. Beam-catch screening at the laser's power (gate 1.13, guard_screen; Edison task d071c346 in sources.md)
 
 | Quantity | Value | Basis |
 |---|---|---|
@@ -726,6 +738,14 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
     an enclosure described as a bought `commercial_class1` machine with a UL 2011 listing is treated as one;
   - with a single-loop laser, the second safety output must remove power or close a shutter; the gate notes this
     but has no field to check it, and `achieved_pl` is the designer's estimate;
+  - the beam-size factor (1.13) was fitted on eyewear plastics (Gappenach et al. 2015); using it for panels and
+    windows is an estimate, PR 419's and this gate's. The makers' test reports at our beam sizes decide, and a rating
+    with no stated test beam is taken as a 1 mm one. The two runs also read EN 12254's AB6 differently (about
+    100 W/cm² here, 2,500 W/cm² in PR 419); the Thorlabs fabric fails at 300 W either way;
+  - eyewear is checked for its OD, not its damage rating. PR 419 found that FT-1's LG1 glasses (EN 207 D LB6) hold the
+    collimated 300 W beam only up to 98 W, and that no 1 µm eyewear it read is rated higher, so its rule is to keep
+    the laser at 30 W or less with the beam path open. The gate can't check a procedure; `day0/requests.md` asks the
+    LSO whether that cap must be in hardware;
   - the plate envelopes are conservative for a known alloy (FT-1's 6061 bar holds to ~2.2 kW, the envelope says
     ~1.3 kW), and the screening assumes conduction; nhz.py §B2 checks that for FT-1's geometry (a steel catch above
     ~425 W at deck level would be past the keyhole threshold), but the gate doesn't know a plate's distance from the
@@ -970,3 +990,31 @@ are tests now (`test_fail_closed_112`; 20 tests pass). What a caller may notice:
   - this folder's 77 options, 18 chambers, routes, bundles and NHZ tables: identical apart from the version string.
 
   None of these runs marks its powder non-reactive, so the list can't change their results.
+
+**1.13 rates panels and windows with the EN 12254 beam-size factor, from PR 419's safety kit (issue 412).** EN 12254
+tests a laser screen for 100 s with a 1 mm (1/e) beam, and a wider beam is harder on a screen than its irradiance
+says. PR 419 (`day0/safety_kit.py` §D) multiplies the beam's power density by F(d) = d^1.2233 (d its 1/e diameter in
+mm, held to 1–15 mm; Gappenach et al. 2015, [doi:10.1515/aot-2015-0043](https://doi.org/10.1515/aot-2015-0043)) before
+comparing it with a barrier's rating. 1.2–1.12 compared the rating with the peak irradiance alone. The probes are tests
+(`test_beam_size_factor_113`; 21 tests pass). What a caller may notice:
+- **`gate.rating_irradiance_w_cm2(power_w, distance_m, rated_beam_mm=1.0, **optics)`** is what a rating must cover:
+  the power density over the 1/e area (for a Gaussian, the peak irradiance 1.2–1.12 used) times F(d)/F(rated_beam_mm),
+  never less than 1. It gives PR 419's numbers to the watt: 5,555, 2,038 and 1,182 W/cm² at 0.86, 1.63 and 2.14 m at
+  300 W, and 555 W/cm² at 0.86 m at 30 W.
+- **LAS-13 (rated panels) and LAS-03 (windows in the beam) use it.** A rating tested with a beam wider than 1 mm can
+  say so with `enclosure.panel_rated_beam_mm` or `windows[].rated_beam_mm` (optional; not type-dependent, so no
+  caller has to restate them).
+- **One option changes: `SAF-ENC-LSI-HARDWALL` fails LAS-13.** Its sheets' 4,000 W/cm² was tested with a 1 mm beam,
+  and the 4.2 mm beam at 0.3 m needs 12,586 W/cm². They hold from 1.16 m past the focus, or at 0.3 m with a rating
+  for a 2.6 mm beam. The maker-certified enclosure (17,000 W/cm²) still passes at 0.3 m.
+- **Effect on the other runs, re-run in `/tmp` at their newest heads with 1.12 and with 1.13:**
+  - the optimizer's 132 gate cases at `a7e53721`: identical (72 strict passes, all 132 if confirmed);
+  - the controls run's 93 options at `82049627`: identical;
+  - the commercial run's 51 rows at `fef88f78`: identical;
+  - the chamber run's own check of its 18 options at `0976fe31`: identical;
+  - this folder's 18 chambers, routes, bundles and NHZ tables: identical; of its 77 options only `SAF-ENC-LSI-HARDWALL`
+    changes.
+
+  No run calls the gate with rated panels or windows in the beam. The process run's `options_data.py` copies 1.11's
+  panel check (`GATE18_PANEL_M`, `GATE18_PANEL_W_CM2`: the LSI sheets at 0.3 m) as a constraint on its optics. Under
+  1.13 that constraint holds only with a rating for a wider beam, so that run (or the synthesis) should recheck it.

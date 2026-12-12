@@ -265,9 +265,13 @@ opt(id="SAF-ENC-LSI-HARDWALL", group="laser_enclosure", role="alt",
     ship=(40, 70, 120), lead=(5, 9, 14), byu_hours=12,
     gate=outer("laser_panel_kit", wall_material="laser_panel", wall_thickness_mm=3.2, scan_cone_surfaces="rated_panel",
                scan_cone_min_distance_m=0.3, panel_rated_w_cm2=4000),
-    safety_notes="LAS-01/02/13: 2,190 W/cm² at 0.3 m is under the sheets' 4,000 W/cm² (tested with a 1 mm beam; the 6 mm "
-                 "spot at 0.3 m is harsher per W/cm², so ask LSI to confirm for 300 W); Class 1 by design, measured",
-    metrics={"panel_rated_w_cm2_100s": 4000, "min_wall_distance_m": 0.3},
+    safety_notes="fails LAS-13 since gate 1.13: the sheets' 4,000 W/cm² (100 s) is tested with a 1 mm beam, and the "
+                 "stalled 300 W beam at 0.3 m (2,190 W/cm², 4.2 mm at 1/e) needs 12,586 W/cm² as a 1 mm equivalent "
+                 "(EN 12254 beam-size factor, as PR 419 rates its barriers). The sheets hold from 1.16 m past the focus "
+                 "(an enclosure about 2.3 m across, not priced), or at 0.3 m if LSI's rating holds for a 2.6 mm beam "
+                 "(day0/requests.md asks LSI)",
+    metrics={"panel_rated_w_cm2_100s": 4000, "min_wall_distance_m": 0.3, "needed_at_0.3m_w_cm2_1mm_equiv": 12586,
+             "holds_from_m": 1.16},
     notes="sheet price $325 each from the page's 24x36 option; frame and hinges estimated $450-1,050; Kentek's "
           "ACR-A5151G 12 x 12 in. ($173, in stock) has the NoIR window's rating and could replace it")
 opt(id="SAF-ENC-CLASS1-BOUGHT", group="laser_enclosure", role="alt",
@@ -296,8 +300,9 @@ opt(id="SAF-FABRIC-THORLABS", group="laser_enclosure", role="alt",
     parts="LPCE21B + LPCEF fastener kit", read=R(L, "LPCE21B"), price=(107 + 49.33,) * 3, ship=(0, 10, 15), byu_hours=1,
     gate=outer("laser_panel_kit", wall_material="laser_panel", scan_cone_surfaces="rated_panel",
                scan_cone_min_distance_m=0.3, panel_rated_w_cm2=100),
-    safety_notes="fails LAS-13 at 300 W: AB6 is about 100 W/cm² (our reading of EN 12254's scale), under the beam's "
-                 "2,190 W/cm² at 0.3 m; fine as a cover against diffuse light only")
+    safety_notes="fails LAS-13 at 300 W: AB6 is about 100 W/cm² (our reading of EN 12254's scale; PR 419 reads 2,500), "
+                 "under the beam's 2,190 W/cm² peak at 0.3 m (12,586 W/cm² as a 1 mm equivalent, gate 1.13); fine as a "
+                 "cover against diffuse light only")
 opt(id="SAF-BARRIER-NEWPORT", group="service_area", role="alt",
     desc="Portable laser barrier, 2 folding panels 99 x 83 in., 2,500 W/cm² for 100 s, for the service controlled area",
     vendor="MKS Newport", parts="PLSP-02", read=R(L, "PLSP-02"), ship=(50, 100, 200), byu_hours=1,

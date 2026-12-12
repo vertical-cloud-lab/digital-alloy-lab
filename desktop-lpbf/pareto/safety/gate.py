@@ -37,6 +37,8 @@ STABLE API (gate version 1.x; other runs may rely on these names and return shap
     gate.SCHEMA, gate.NEED_KEYS, gate.TYPE_DEPENDENT
     gate.laser_numbers(power_w=300, ...) -> dict    # MPE, Class 1 limit, NHZ, eyewear and window OD
     gate.beam_irradiance_w_cm2(power_w, distance_m) -> float   # the beam's peak irradiance past the focus
+    gate.rating_irradiance_w_cm2(power_w, distance_m, rated_beam_mm=1.0) -> float   # what a panel's 100 s rating
+                                                    # must cover, with the EN 12254 beam-size factor (1.13)
     gate.guard_screen(power_w, material, thickness_mm) -> dict  # does a metal plate hold a stalled beam? (1.7)
     gate.names_reactive_metal(name) -> bool, gate.known_non_reactive(name) -> bool   # the powder-name screens (1.8-1.12)
     gate.NON_REACTIVE_POWDERS                       # the closed list known_non_reactive() reads (1.12)
@@ -120,6 +122,14 @@ hyphens, periods, slashes, a trademark sign, a steel's AISI/SS/stainless words a
 ASCII. A listed name with a size, lot, supplier or note added is unknown, so taken as reactive: keep those in a key of
 your own that starts with "_". No rule changed, and no other run's result did (none marks its powder non-reactive).
 
+BEAM-SIZE FACTOR (1.13), from PR 419's safety kit (issue 412). A panel's or window's 100 s rating is compared with the
+beam's power density over its 1/e area (the Gaussian's peak irradiance, which 1.2-1.12 used) times F(d) = d^1.2233
+(d its 1/e diameter in mm, held to 1-15 mm; EN 12254 tests screens with a 1 mm beam, and a wider beam is harder on
+them): rating_irradiance_w_cm2, beam_size_factor. A rating tested with a wider beam can say so
+(enclosure.panel_rated_beam_mm, windows[].rated_beam_mm). At 300 W through FT-1's optics, LSI's 4,000 W/cm² hardwall
+holds a stalled beam from about 1.16 m past the focus, not 0.3 m (at 0.3 m only if its rating was tested with a beam
+of 2.6 mm or more). No run calls the gate with rated panels or windows in the beam, so no other run's result changed.
+
 DESIGN SCHEMA (all lengths in mm unless named otherwise; booleans mean "in the design", not "bought yet")
 ------------------------------------------------------------------------------------------------------
 name: str
@@ -139,7 +149,8 @@ enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_p
             rated_power_w: float | None       (for maker_certified enclosures: the laser power they are rated for)
             beam_path_enclosed: bool          (fiber to plate, no open beam outside the enclosure)
             scan_cone_surfaces: "thick_metal" | "watched" | "rated_panel" | "thin_unwatched" | "unknown"
-                          (rated_panel: give scan_cone_min_distance_m and panel_rated_w_cm2, the panel's 100 s rating)
+                          (rated_panel: give scan_cone_min_distance_m and panel_rated_w_cm2, the panel's 100 s rating;
+                           1.13: and panel_rated_beam_mm, the 1/e diameter of its test beam, if wider than 1 mm)
                           (thick_metal: give scan_cone_material, "aluminum" | "steel" | "stainless" | "copper", and
                            scan_cone_thickness_mm; the gate screens that plate at the laser's power (guard_screen))
                           (every surface a stalled or misdirected beam can reach through the process window:
@@ -148,7 +159,8 @@ enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_p
             access_panels: [{"name", "tool_free": bool, "interlocked": bool}]
             windows: [{"name", "od_1070": float | None, "eye_accessible": bool, "sees": "direct" | "specular" |
                        "diffuse" | "none", "distance_m": float, "rated_for": "direct" | "diffuse",
-                       "rated_w_cm2": float, "rated_s": float}]   (a window rating at 1070 nm, e.g. NoIR YAGW125:
+                       "rated_w_cm2": float, "rated_s": float, "rated_beam_mm": float (1.13: the rating's test
+                       beam, 1/e diameter; 1 mm unless stated)}]   (a window rating at 1070 nm, e.g. NoIR YAGW125:
                        300 W/cm² for 100 s; it passes a direct view only if that covers the irradiance at its distance.
                        1.8: "sees" unstated = "direct"; "eye_accessible" unstated = true; a window in the direct or
                        specular beam needs the rating even if no eye reaches it. 1.9: "none" on a window an eye can
@@ -226,7 +238,7 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 
-GATE_VERSION = "1.12"
+GATE_VERSION = "1.13"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -371,6 +383,38 @@ def beam_irradiance_w_cm2(power_w: float, distance_m: float, m2: float = 1.1, wa
         raise ValueError("beam_irradiance_w_cm2: the optics are out of range (overflow)") from None
     return _finite_result("beam_irradiance_w_cm2", e)
 
+
+
+# Beam-size factor (1.13, after PR 419's day0/safety_kit.py §D). EN 12254 rates a screen for 100 s with a 1 mm (1/e)
+# beam, and a wider beam is harder on a screen than its irradiance says: the power density (the EN convention: all the
+# power over the 1/e area, which for a Gaussian equals its peak irradiance) is multiplied by F(d) = d^1.2233 (d the 1/e
+# diameter in mm, held to 1-15 mm; Gappenach et al. 2015, doi:10.1515/aot-2015-0043, fitted on eyewear plastics, so
+# for panels and windows an estimate) before it is compared with the rating. A rating tested with a wider beam gets
+# F(d)/F(d_test), never below 1.
+BEAM_SIZE_EXP = 1.2233
+BEAM_SIZE_D_MM = (1.0, 15.0)
+
+
+def beam_size_factor(d_mm: float) -> float:
+    """F(d) = d^1.2233 for a beam of 1/e diameter d_mm, with d held to 1-15 mm (1.13)."""
+    d = _positive("d_mm", d_mm)
+    return min(max(d, BEAM_SIZE_D_MM[0]), BEAM_SIZE_D_MM[1]) ** BEAM_SIZE_EXP
+
+
+def rating_irradiance_w_cm2(power_w: float, distance_m: float, rated_beam_mm: float = 1.0, m2: float = 1.1,
+                            wavelength_nm: float = 1070.0, beam_diameter_mm: float = 5.0,
+                            focal_length_mm: float = 254.0) -> float:
+    """What a panel's or window's 100 s rating (W/cm²) must cover at distance_m past the focus (1.13): the beam's
+    power density (the power over its 1/e area, equal to the Gaussian's peak irradiance, which 1.2-1.12 compared) times
+    the beam-size factor F(d)/F(rated_beam_mm), at least 1. rated_beam_mm is the 1/e diameter of the beam the rating
+    was tested with: 1 mm (EN 12254's) unless the maker states it."""
+    peak = beam_irradiance_w_cm2(power_w, distance_m, m2, wavelength_nm, beam_diameter_mm, focal_length_mm)
+    k_test = beam_size_factor(rated_beam_mm)
+    if peak == 0:
+        return 0.0
+    w_mm = math.sqrt(2 * float(power_w) / (PI * peak)) * 10          # 1/e² radius, from the peak
+    k = max(1.0, beam_size_factor(math.sqrt(2) * w_mm) / k_test)      # the 1/e diameter is sqrt(2) times it
+    return _finite_result("rating_irradiance_w_cm2", peak * k)
 
 # Beam-catch screening (1.7): PR 266 safety_calcs.py §2's steady-state model, at the design's power.
 # rho kg/m3, c J/kgK, Tmelt C (the solidus for an alloy), L J/kg, k W/mK, absorptance cold, absorptance hot (molten,
@@ -839,11 +883,13 @@ SCHEMA = {
                   "beam_path_enclosed": B,
                   "scan_cone_surfaces": _E("thick_metal", "watched", "rated_panel", "thin_unwatched", "unknown"),
                   "scan_cone_min_distance_m": _N(0, 100, open_lo=True), "panel_rated_w_cm2": _N(0, 1e9, open_lo=True),
+                  "panel_rated_beam_mm": _N(0, 1000, open_lo=True),
                   "scan_cone_material": _E(*GUARD_METALS), "scan_cone_thickness_mm": _N(0, 1000, open_lo=True),
                   "access_panels": _L({"name": S, "tool_free": B, "interlocked": B}),
                   "windows": _L({"name": S, "od_1070": _N(0, 30), "eye_accessible": B,
                                  "sees": _E("direct", "specular", "diffuse", "none"), "distance_m": _N(0, 100, open_lo=True),
-                                 "rated_for": _E("direct", "diffuse"), "rated_w_cm2": _N(0, 1e9), "rated_s": _N(0, 1e7)})},
+                                 "rated_for": _E("direct", "diffuse"), "rated_w_cm2": _N(0, 1e9), "rated_s": _N(0, 1e7),
+                                 "rated_beam_mm": _N(0, 1000, open_lo=True)})},
     "interlocks": {"devices": _L({"part": S, "kind": _E("tongue_direct_opening", "coded", "guard_lock", "hinge_safety",
                                                         "plain_reed", "microswitch", "software_only"),
                                   "channels": _N(0, 10, integer=True), "on": S}),
@@ -1147,16 +1193,17 @@ def _check_laser(d: dict, nums: dict) -> _Area:
                 a.fail("LAS-03", f"{name} is rated for diffuse light only but can see the {sees} beam"
                                  + ("" if eye else " (no eye reaches it, but if it burns through the enclosure is open)"))
             dist = float(dist)
-            e = beam_irradiance_w_cm2((0.9 if sees == "specular" else 1.0) * p, dist,
-                                      **{k: v for k, v in _optics(d).items()})
+            rb = w.get("rated_beam_mm")                # 1.13: the EN 12254 beam-size factor, a 1 mm test unless stated
+            e = rating_irradiance_w_cm2((0.9 if sees == "specular" else 1.0) * p, dist, 1.0 if rb is None else rb,
+                                        **_optics(d))
             r_w, r_s = w.get("rated_w_cm2"), w.get("rated_s")
             if r_w is None or r_s is None:
                 a.fail("LAS-03", f"{name} can see the {sees} beam ({e:.0f} W/cm² at {dist} m) and has no 1070 nm rating "
                                  "(W/cm² for 100 s): a window without one can burn through"
                                  + ("" if eye else ", and then the enclosure is open, though no eye reaches the window"))
             elif r_w < e or r_s < 100:
-                a.fail("LAS-03", f"{name} can see the {sees} beam: {e:.0f} W/cm² at {dist} m against its rating of "
-                                 f"{r_w} W/cm² for {r_s} s (needs >= the irradiance for 100 s)")
+                a.fail("LAS-03", f"{name} can see the {sees} beam: {e:.0f} W/cm² at {dist} m (with the beam-size "
+                                 f"factor, 1.13) against its rating of {r_w} W/cm² for {r_s} s (needs >= that for 100 s)")
         elif sees == "diffuse":
             need = od_diffuse(p, float(dist))
             if od < need:
@@ -1247,9 +1294,11 @@ def _check_laser(d: dict, nums: dict) -> _Area:
         if dist is None or r_w is None:
             a.fail("LAS-13", "rated panels: give scan_cone_min_distance_m and panel_rated_w_cm2 (100 s rating at 1064/1070 nm)")
         else:
-            e = beam_irradiance_w_cm2(p, float(dist), **_optics(d))
+            rb = _get(d, "enclosure.panel_rated_beam_mm")   # 1.13: a 1 mm (EN 12254) test beam unless stated
+            e = rating_irradiance_w_cm2(p, float(dist), 1.0 if rb is None else rb, **_optics(d))
             if r_w < e:
-                a.fail("LAS-13", f"panels at {dist} m see {e:.0f} W/cm², over their {r_w} W/cm² (100 s) rating")
+                a.fail("LAS-13", f"panels at {dist} m see {e:.0f} W/cm² (with the EN 12254 beam-size factor for a "
+                                 f"{1.0 if rb is None else rb} mm test beam, 1.13), over their {r_w} W/cm² (100 s) rating")
     elif cone is not _MISSING and cone not in ("thick_metal", "watched"):
         a.fail("LAS-13", f"surfaces reachable through the window are '{cone}': add a thick beam-catch plate or a stray-beam "
                          "sensor in the chain")
