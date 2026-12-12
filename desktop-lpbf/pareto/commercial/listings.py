@@ -241,16 +241,28 @@ LISTINGS = [
          notes="Crowdfunding pledge, not a purchase. CE/CB/FCC 'expected before shipping'. 'Estimated delivery is from "
                "July 2027' (All3DP), so the low lead is 28 weeks from the Dec 14 order (26 before the retry read it). "
                "Duties on a China-made unit may be extra."),
-    dict(id="K-METAL1", kind="crowd", make="Metal-Base (Netherlands)", model="Metal 1.0 (Kickstarter), 60 W 445 nm diode", seller="Kickstarter campaign",
-         location="NL", origin="NL", year=2026, hours=None, tested="backer units",
-         price=8500, cur="EUR", price_basis="list", includes="early-bird pledge",
+    dict(id="K-METAL1", kind="kit", make="Metal-Base (Netherlands)", model="Metal 1.0 kit (Q1/Q2 2027 batch), 60 W 445 nm diode",
+         seller="Metal-Base, direct: a reservation list for its Q1/Q2 2027 batch (the Kickstarter closed on 2026-04-16)",
+         location="NL", origin="NL", year=2027, hours=None, tested="new",
+         price=8500, cur="EUR", price_basis="list",
+         includes="the Q1/Q2 2027 batch's reservation price (standard EUR 9,000), a EUR 250 refundable deposit and the "
+                  "balance invoiced from mid-January; the buyer assembles it unless 'Full assembly & tested' (EUR 3,000) "
+                  "is added; a nitrogen generator (EUR 1,200) and a 150 mm Z range (EUR 1,000) are extra; prices exclude "
+                  "VAT, and shipping is quoted in Q1/Q2",
          laser_w=60, laser_n=1, spot_um=None, shape="rect", bx=128, by=100, bz=150, o2_ppm=None, gas="N2 (generator optional)",
          supply="'standard wall outlet', < 800 W", supply_class="120V-15A", weight_kg=40, dims_mm=None,
-         ul2011="none found", class1="unknown", lead_weeks=(26, 52),
-         src=["https://3dprintingindustry.com/news/metal-base-pre-launches-sub-e10000-lpbf-metal-3d-printer-on-kickstarter-248083/",
+         ul2011="none found", class1="unknown", lead_weeks=(7, 28),
+         src=["https://www.metal-base.com/priority-reservation-the-metal-1-0", "https://www.metal-base.com/",
+              "https://3dprintingindustry.com/news/metal-base-pre-launches-sub-e10000-lpbf-metal-3d-printer-on-kickstarter-248083/",
               "https://www.3dnatives.com/en/metal-1-0-kickstarter-06042026/"],
-         read="2026-12-12 (research pass)", status="datasheet",
-         notes="60 W blue diode: far below the 200-300 W the process run uses for AlSi10Mg; weight is a guess."),
+         read="2026-12-12 (research pass); the maker's reservation page read through the rig at 11:47:20Z by this run's retry",
+         status="datasheet",
+         notes="60 W blue diode: far below the 200-300 W the process run uses for AlSi10Mg; weight is a guess. The "
+               "maker says its 2026 production is sold out and machines are 'now printing at customer sites across NL "
+               "and EU'; it ships to the USA. The Q1/Q2 2027 batch gives 7 to 28 weeks from the Dec 14 order (early "
+               "February to the end of June; estimate), with BYU assembling the kit. Materials listed: 316L, Inconel 718, "
+               "bronze; copper in development. The 150 mm build height may be the EUR 1,000 option (the maker gives "
+               "128 x 100 mm, or 128 x 150 mm optional)."),
     # ------------------------------------------------------------------ kit
     dict(id="K-SCRAP1", kind="kit", make="Scrap Labs (Colorado)", model="Scrap 1 kit", seller="Scrap Labs (pre-order)",
          location="US", origin="US", year=2027, hours=None, tested="not shipping yet",

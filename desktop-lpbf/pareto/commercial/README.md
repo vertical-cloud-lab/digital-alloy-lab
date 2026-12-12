@@ -16,13 +16,21 @@ constants are given as published.
 ## Answer first
 
 1. **Nothing you can buy meets both thresholds.**
-   - **Under $35,000 all-in** there are only the Scrap 1 kit ($26,000 expected), the SnowPod ($17,500) and the
-     Metal 1.0 ($21,500). None has a firm ship date: the Scrap 1's roadmap says a June 2027 launch, the SnowPod's
-     campaign estimates delivery from July 2027 ([All3DP](https://all3dp.com/4/snowx-snowpod-desktop-metal-3d-printer-hits-kickstarter-at-5299-316l-steel-prints-for-cents-on-the-dollar/)),
-     and no ship date was found for the Metal 1.0. With this run's estimates (26–34 weeks to ship for the Scrap 1,
-     28–52 for the SnowPod and 26–52 for the Metal 1.0, with 2 weeks added at the high end as for every lead time),
-     first print is 40 to 47 weeks out at expected values.
-     None of the three documents a laser class or a chamber O₂ sensor.
+   - **Under $35,000 all-in** there are only the SnowPod ($17,500 expected), the Metal 1.0 kit ($23,000) and the
+     Scrap 1 kit ($26,000). None ships soon, and none documents a laser class or a chamber O₂ sensor:
+     - **Metal 1.0:** its Kickstarter closed in April 2026. Its maker says 2026 production is sold out and
+       [takes reservations](https://www.metal-base.com/priority-reservation-the-metal-1-0) for a Q1/Q2 2027 batch
+       at €8,500, with a €250 refundable deposit. The kit is assembled by the buyer, unless "Full assembly & tested"
+       (€3,000) is added. At this run's 7–28 weeks to ship, first print is 29.2 weeks out (12.8–58.0). But its 60 W
+       blue diode is far below the 200–300 W the process run uses for AlSi10Mg, and its maker lists 316L, Inconel
+       718 and bronze, not aluminum. Its bars are a count of what fits, not a process.
+     - **Scrap 1:** its roadmap says a June 2027 launch, so first print is 39.7 weeks out (26–34 weeks to ship
+       assumed).
+     - **SnowPod:** its campaign estimates delivery from July 2027
+       ([All3DP](https://all3dp.com/4/snowx-snowpod-desktop-metal-3d-printer-hits-kickstarter-at-5299-316l-steel-prints-for-cents-on-the-dollar/)),
+       so first print is 47.3 weeks out (28–52 weeks to ship assumed).
+
+     Each lead time gets 2 weeks added at its high end, as every lead time here does.
    - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 12 weeks. Low ends
      get under 6 weeks only for AO Metal's A30, if one ships from stock (3.9 weeks; it makes no E8 bar), for the new
      machines sold in the US whose makers publish no lead time (4.6 weeks, from
@@ -51,12 +59,12 @@ constants are given as published.
      makers' Class 1 documents are read and accepted.
    - Only the Scrap 1, the SnowPod, the Metal 1.0, the FastForm X1 ($58,500), the MX100 ($61,500) and the Matrix SLM
      120D ($64,000) cost less than the knee; Lasefinity's FusionX costs about the same ($65,000, $250 more). Of the
-     machines that cost less than FT-1T3, those that make E8 bars flat are the Scrap 1 and the Metal 1.0 (40–47
-     weeks out), the FusionX (13.9 weeks; the maker's list price), the Matrix SLM 120D (15.9 weeks; an Alibaba
+     machines that cost less than FT-1T3, those that make E8 bars flat are the Metal 1.0 and the Scrap 1 (29.2 and
+     39.7 weeks out; the Metal 1.0 with a 60 W diode), the FusionX (13.9 weeks; the maker's list price), the Matrix SLM 120D (15.9 weeks; an Alibaba
      listing) and the Turkish Mlab by ocean ($69,000, 18.6 weeks; it may be gone). The X1, the MX100 and the SnowPod
      fit a bar only tilted. The MX120 and the MX100 PRO cost about the same as FT-1T3 ($73,000) and take 12 weeks.
      The optimizer's runs so far predate the FusionX and A30 rows (found by this run's retry at 10:59 and 11:15
-     UTC).
+     UTC) and the retry's updates to the SnowPod and Metal 1.0 rows (11:45 and 11:52).
    - With the field evaluation booked ahead, the optimizer gives FT-1 with L1 5.7 weeks (knee) and 6.2 weeks
      (FT-1T3). No bought machine is on its strict front: the XM200G passes the gate but, at $143,500 and 16.9 weeks,
      is dominated. If the makers' Class 1 reports are read, its front adds only the Scrap 1, the SnowPod and the
@@ -270,8 +278,7 @@ Two more things about how the optimizer reads this folder:
 | `N-MATRIX-SLM120D` Matrix 'SLM 120D', 500 W, Ø120 × 80 mm (China, Alibaba) | $64,000 ($50,500–90,500) | 15.9 (9.9–33.3) | 3 / 4 / 0 | passes once documented | if documented |
 | `N-FUSIONX` Lasefinity FusionX FX-500, 500 W, 100 × 100 × 80 mm (UK, £24,999 list, by air) | $65,000 ($50,500–92,500) | 13.9 (6.1–34.3) | 2 / 4 / 0 | passes once documented | if documented |
 | `N-FASTFORM-X1` FastForm DeskFab X1, 300 W, Ø100 × 80 mm (China, direct import; price claimed in press) | $58,500 ($31,000–105,000) | 13.9 (6.1–34.3) | tilted 22° only | passes once documented | if documented |
-| `K-METAL1` Metal 1.0 (Kickstarter), 60 W 445 nm diode, 128 × 100 × 150 mm | $21,500 ($17,000–35,000) | 47.1 (29.5–76.0) | 6 / 7 / 99 | passes once documented, with an O₂ sensor | if documented |
-| `K-SCRAP1` Scrap 1 kit, 200 W, 100³ mm | $26,000 ($22,500–37,500) | 39.7 (30.2–60.3) | 2 / 4 / 0 | passes once documented, with an O₂ sensor | if documented |
+| `K-METAL1` Metal 1.0 kit (Q1/Q2 2027 batch, €8,500), 60 W 445 nm diode, 128 × 100 × 150 mm; no aluminum listed | $23,000 ($18,500–35,500) | 29.2 (12.8–58.0) | 6 / 7 / 99 (geometry only) | passes once documented, with an O₂ sensor | if documented |
 | `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 47.3 (30.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
 | *Reference: FT-1 assembled with the used 400 W laser (L1), the optimizer's knee (`a7e5372`)* | *$64,500 ($49,500–94,500)* | *8.2 (5.1–19.1)* | *Ø40 bed: smaller bars* | *passes* | *(other areas)* |
 | *Reference: FT-1T3 with L1, the optimizer's fastest E8 design (`d3ec915`; the same figures at `a7e5372`)* | *$73,000 ($56,000–104,500)* | *8.7 (5.4–19.8)* | *3 blanks (T3 bed)* | *passes* | *(other areas)* |
@@ -280,6 +287,7 @@ The cheapest machines off the front, under $120,000 expected (all 50 options are
 
 | Option | All-in, expected (low–high) | First print, weeks | E8 bars a build | Machine in hand |
 |---|---|---|---|---|
+| `K-SCRAP1` Scrap 1 kit (US), 200 W, 100³ mm. The Metal 1.0 now costs less, prints sooner and fits more bars, but with a 60 W diode | $26,000 ($22,500–37,500) | 39.7 | 2 / 4 / 0 | 226 days |
 | `U-MLAB-TR` Concept Laser Mlab cusing, 100 W, 90 × 90 × 80 mm (2013, Turkey, €14,500; may be gone; ocean / air). The FusionX dominates it by air | $69,000 / $73,000 | 18.6 / 14.3 | 1 / 2 / 0 | 70 / 40 days |
 | `N-AO-A30` AO Metal A30-200 (US), 200 W, Ø30 × 60 mm, $59,000 list, 120 V 20 A | $83,500 ($72,500–103,500) | 14.9 | none (small coupons only) | 65 days |
 | `N-RITON-MLAB` Riton MLAB (China), 250 W, Ø100 × 80 mm, $65,000 list from a US dental dealer | $91,500 ($79,500–113,500) | 12.0 | tilted 22° | 44 days |
@@ -588,6 +596,15 @@ so it fills gaps but settles none of the seller questions.
 7. For the LaseX1: cooling (air or water), M², the laser class of the source itself, lead time to the US, and the
    pinout of its analog and modulation inputs.
 
+**Metal-Base (Metal 1.0):**
+
+1. When would a unit reserved now ship to Utah, and what does the Q1/Q2 2027 batch's €8,500 kit include?
+2. What does it need from the wall in the US: 120 V, or 230 V only? What are the continuous and peak current?
+3. Is it a Class 1 laser product at 60 W (445 nm)? Please send the 21 CFR 1040.10 report or CDRH accession number
+   (needed for US entry), the interlock's ISO 13849-1 PL and the window's OD at 445 nm.
+4. Does the chamber have an O₂ sensor that stops the laser, and what O₂ level does it reach in nitrogen?
+5. Has anyone melted AlSi10Mg or another aluminum alloy on it, and at what density?
+
 **AO Metal (A30, A100):**
 
 1. Is an A30-200 in stock now, and what is the date to BYU if not? Is any A100-300 in stock?
@@ -790,9 +807,13 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
   its maker's page; 0–14 weeks used here), the ZRapid iSLM160's (about a month, listing) and the Matrix SLM 120D's
   (31 days, listing). For the Matrix SLM 120D's
   unverified Alibaba listing this run allows 5–7 weeks to ship (35 / 42 / 63 days with the 2 weeks added at the high
-  end; estimate). The kit and crowdfunding lead times (26–34 weeks for the Scrap 1, 28–52 for the SnowPod and 26–52
+  end; estimate). The kit and crowdfunding lead times (26–34 weeks for the Scrap 1, 28–52 for the SnowPod and 7–28
   for the Metal 1.0, before the 2 weeks added at the high end) are this run's estimates. The SnowPod's low end is
   its campaign's "estimated delivery is from July 2027" (All3DP, read by this run's retry); it was 26 weeks before.
+  The Metal 1.0 was costed as a Kickstarter pledge (26–52 weeks) until the retry found that the campaign had closed
+  in April 2026. It is now the maker's reservation price for its Q1/Q2 2027 batch, from early February to the end
+  of June, costed as a kit that BYU assembles. Whether it runs on 120 V isn't published: the maker says "standard
+  power" and ships to the USA (Metal-Base question 2).
 - **Not modeled:** what a used machine is really in, its parts and its interlocks. The untested and "not stated"
   allowances are guesses. Every machine's O₂ figure and argon use are what was published; most publish neither.
 - **Assumptions to measure:** the door (36 × 80 in.), the floor rating, and 1PA-3,5's voltage and breaker.

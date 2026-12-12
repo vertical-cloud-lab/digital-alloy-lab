@@ -859,7 +859,7 @@ LABEL = {"N-MX100": "Mastrex MX100", "N-MX120": "Mastrex MX120 and MX100 PRO",
          "N-XM200G": "Xact Metal XM200G: passes the gate as documented",
          "U-MLAB100R-CZ-air": "Next cheapest used: Mlab 100R (CZ), EOS M 100 Dental (BA),\nMlab 200R (US, untested), DMP Dental 100 (US)",
          "U-MLAB-TR-air": "Cheapest used: a 2013 Mlab cusing in Turkey, by air (by ocean: the point to its right)",
-         "K-SCRAP1": "Scrap 1 kit", "K-SNOWPOD": "SnowPod", "K-METAL1": "Metal 1.0",
+         "K-SCRAP1": "Scrap 1 kit", "K-SNOWPOD": "SnowPod", "K-METAL1": "Metal 1.0 kit (60 W diode)",
          "N-MATRIX-SLM120D": "Matrix SLM 120D (China)", "N-FASTFORM-X1": "FastForm DeskFab X1 (China)",
          "N-FUSIONX": "Lasefinity FusionX (UK)"}
 OFFSET = {"N-MX120": (10, 20), "N-MX100": (40, -35), "N-FASTFORM-X1": (246, -12), "U-MLAB100R-CZ-air": (230, -40), "K-SCRAP1": (10, -4),
