@@ -55,10 +55,22 @@ def _band_fits(shape, a, b, theta, y0, w, length):
     return hi - lo >= length - 1e-9
 
 
-def flat_count(shape, a, b, length, width, gap=GAP, margin=MARGIN, step=0.02):
+def _edge(fits, y_in, y_out, tol=1e-6):
+    """Bisect between a feasible offset y_in and an infeasible y_out to the boundary of the feasible interval."""
+    while abs(y_out - y_in) > tol:
+        mid = (y_in + y_out) / 2
+        if fits(mid):
+            y_in = mid
+        else:
+            y_out = mid
+    return y_in
+
+
+def flat_count(shape, a, b, length, width, gap=GAP, margin=MARGIN, step=0.02, coarse=1.0):
     """Most parallel bars that fit flat; a, b are the plate's x, y (b ignored for round, a = diameter).
     The positions where one bar fits form a convex set, so the feasible row offsets are one interval
-    [y_lo, y_hi]; the count is floor((y_hi - y_lo) / (width + gap)) + 1."""
+    [y_lo, y_hi]; the count is floor((y_hi - y_lo) / (width + gap)) + 1. The interval is found with a coarse
+    scan and its two ends by bisection; a fine scan (step) runs only if the coarse one finds nothing."""
     a2, b2 = a - 2 * margin, (b - 2 * margin if b else None)
     if a2 <= 0:
         return 0, 0.0
@@ -66,11 +78,21 @@ def flat_count(shape, a, b, length, width, gap=GAP, margin=MARGIN, step=0.02):
     best, best_t = 0, 0.0
     for deg in (range(0, 91, 1) if shape == "rect" else (0,)):
         t = math.radians(deg)
-        ys = [y for y in (-ext / 2 + i * step for i in range(int(ext / step) + 1))
-              if _band_fits(shape, a2, b2, t, y, width, length)]
-        if not ys:
+
+        def fits(y):
+            return _band_fits(shape, a2, b2, t, y, width, length)
+        hit = None
+        for st in (coarse, step):
+            ys = [-ext / 2 + i * st for i in range(int(ext / st) + 1)]
+            ok = [y for y in ys if fits(y)]
+            if ok:
+                hit = (ok[0], ok[-1], st)
+                break
+        if hit is None:
             continue
-        n = int((ys[-1] - ys[0] + 1e-9) // (width + gap)) + 1
+        y_lo = _edge(fits, hit[0], hit[0] - hit[2])
+        y_hi = _edge(fits, hit[1], hit[1] + hit[2])
+        n = int((y_hi - y_lo + 1e-9) // (width + gap)) + 1
         if n > best:
             best, best_t = n, deg
     return best, best_t
@@ -98,14 +120,41 @@ def upright_count(shape, a, b, height, bar, gap=GAP, margin=MARGIN):
     return n
 
 
-def max_span(shape, a, b, width, margin=MARGIN):
-    """Longest bar of this width that lies flat anywhere in the build area (mm)."""
-    lo, hi = 0.0, math.hypot(a, b or a)
-    for _ in range(30):
-        mid = (lo + hi) / 2
-        n, _ = flat_count(shape, a, b, mid, width, margin=margin, step=0.1)
-        lo, hi = (mid, hi) if n >= 1 else (lo, mid)
-    return lo
+def _free_len(shape, a2, b2, t, y0, w):
+    """Length of the strip y0..y0+w (rows along x, plate rotated by -t) that lies inside the plate."""
+    lo, hi = -1e9, 1e9
+    for y in (y0, y0 + w):
+        iv = _chord(shape, a2, b2, t, y)
+        if iv is None:
+            return 0.0
+        lo, hi = max(lo, iv[0]), min(hi, iv[1])
+    return max(0.0, hi - lo)
+
+
+def max_span(shape, a, b, width, margin=MARGIN, coarse=0.5):
+    """Longest bar of this width that lies flat anywhere in the build area (mm). The free length is concave in the
+    strip's offset, so a coarse scan and a ternary search around its best point find the maximum for each angle."""
+    a2, b2 = a - 2 * margin, (b - 2 * margin if b else None)
+    if a2 <= 0:
+        return 0.0
+    ext = math.hypot(a2, b2 or a2)
+    best = 0.0
+    for deg in (range(0, 91, 1) if shape == "rect" else (0,)):
+        t = math.radians(deg)
+        ys = [-ext / 2 + i * coarse for i in range(int(ext / coarse) + 1)]
+        vals = [_free_len(shape, a2, b2, t, y, width) for y in ys]
+        k = max(range(len(ys)), key=lambda i: vals[i])
+        if vals[k] <= 0:
+            continue
+        lo, hi = ys[k] - coarse, ys[k] + coarse
+        for _ in range(60):
+            m1, m2 = lo + (hi - lo) / 3, hi - (hi - lo) / 3
+            if _free_len(shape, a2, b2, t, m1, width) < _free_len(shape, a2, b2, t, m2, width):
+                lo = m1
+            else:
+                hi = m2
+        best = max(best, vals[k], _free_len(shape, a2, b2, t, (lo + hi) / 2, width))
+    return best
 
 
 def tilted_ok(shape, a, b, height, bar, margin=MARGIN):

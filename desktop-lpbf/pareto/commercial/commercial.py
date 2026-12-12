@@ -15,7 +15,9 @@ import datetime as dt
 import json
 import math
 import pathlib
+import subprocess
 import sys
+import types
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -34,9 +36,16 @@ ORDER_DAY = dt.date(2026, 12, 14)   # as fast-track/flat/schedule_flat.py and le
 # BYU staff holidays as fast-track/flat/schedule_flat.py lists them (acadcalendar.com, not confirmed with BYU HR) + MLK Day
 HOLIDAYS = {dt.date(2026, 12, 24), dt.date(2026, 12, 25), dt.date(2026, 12, 31), dt.date(2027, 1, 1),
             dt.date(2027, 1, 18), dt.date(2027, 2, 15)}
-# Room safety items FT-1 also buys (fast-track/parts.csv): S3 Class D extinguisher $920.22 (McMaster 6435T23, read
-# 2026-12-11); S4 room O2-deficiency monitor $663-1,275 (Macurco OX-6, bom.csv S7). Dropped if CB 154's own cover it.
-ROOM_SAFETY = (920.22 + 663.00, 920.22 + (663.00 + 1275.00) / 2, 920.22 + 1275.00)
+# Lab-side safety items that the safety gate's bought_machine() template assumes the lab supplies (its baseline():
+# a room O2 monitor with a horn/strobe at the entry and a relay that closes the supply, one cylinder on a strapped
+# stand, a Class D extinguisher, OD 7 eyewear for service, Class 4 signs). Priced as the safety run's options.csv
+# (claude/pareto-safety-20261212 at f46957f, tax and shipping in): SAF-CLASSD, SAF-O2-ROOM, SAF-O2-STROBE,
+# SAF-AR-STAND, SAF-EYEWEAR, SAF-SIGNS. Already taxed, so outside the tax line below.
+LAB_SAFETY = (988.78 + 594.74 + 215.92 + 600.89 + 467.34 + 90.79,
+              1018.78 + 594.74 + 219.92 + 640.89 + 467.34 + 92.79,
+              1048.78 + 594.74 + 227.92 + 680.89 + 482.34 + 97.79)
+# Argon regulator/flowmeter, McMaster 78595A5 $334 (fast-track/parts.csv G1, read 2026-12-11); taxed
+GAS_HOOKUP = (334.00, 334.00, 334.00)
 # US import of an additive-manufacturing machine "by metal deposit": HTS 8485.10.01.00, 2.5 % MFN (USITC via
 # tariffs.wove.com); EU-origin goods pay about 10 % in all under the July 2026 EU-US deal, and USTR proposed 15 % on
 # Dec 3, 2026 (Federal Register 2026-24543). Low / expected / high on the machine's value.
@@ -96,8 +105,12 @@ ELECTRICAL = {   # cost (low, exp, high), days from the order (low, exp, high), 
     "400V-3ph": ((12000, 20000, 35000), (42, 70, 120), "a 3-phase feed, transformer and panel; the atomizer's 30 kVA "
                                                        "transformer has ~8 kVA spare and no panel"),
 }
-FIELD_EVAL = ((3000, 6000, 12000), (14, 28, 56))   # IFC 2024 §319.3.2 field evaluation if not UL 2011 listed (estimate)
-APPROVALS_DAYS = (7, 21, 42)    # LSO registration, AM operational permit, SOPs, in parallel from the order (estimate)
+# IFC 2024 §319.3.2 field evaluation (no compact machine has a UL 2011 listing) and the building-exhaust run:
+# safety/options.csv SAF-FIELD-EVAL and SAF-EXHAUST-RUN (estimates). Both apply to FT-1 too and stay outside the
+# total, as fast-track/lean/ leaves them out; their weeks come from the gate (approval_weeks).
+FIELD_EVAL = ((2000, 4000, 8000), (14, 28, 56))
+EXHAUST_RUN = (300, 800, 2000)
+APPROVALS_DAYS = (7, 21, 42)    # lean basis only: LSO, permit and SOPs in parallel, no field evaluation (estimate)
 PO_DAYS = {"US-new": (3, 7, 14), "US-used": (5, 10, 21), "foreign": (10, 15, 30)}   # BYU Purchasing (estimate)
 SELLER_DAYS = {"used": (5, 10, 20), "request": (7, 14, 30)}       # crating and pickup for a used machine (estimate)
 TRANSIT_DAYS = {"US": (3, 6, 10), "air": (7, 12, 20), "ocean": (30, 42, 60)}   # (estimate)
@@ -162,6 +175,29 @@ def weeks_no_holidays(days):
     return (days - holidays_in(days)) / 7.0
 
 
+def days_for_weeks(wk):
+    """Calendar days from the order that hold wk weeks of working time (holidays not counted): the inverse of
+    weeks_no_holidays."""
+    days = round(wk * 7)
+    while days - holidays_in(days) < round(wk * 7):
+        days += 1
+    return days
+
+
+def date_after(days):
+    return (ORDER_DAY + dt.timedelta(days=round(days))).isoformat()
+
+
+def workdays(days):
+    """Working days (Mon-Fri, holidays not counted) in the first `days` calendar days after the order."""
+    n, d = 0, ORDER_DAY
+    for _ in range(int(round(days))):
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5 and d not in HOLIDAYS:
+            n += 1
+    return n
+
+
 # ---------------------------------------------------------------- safety
 def own_screen(r):
     """This run's screen, row by row, until the safety run's gate.py lands. Returns (pass, notes)."""
@@ -186,21 +222,88 @@ def own_screen(r):
     return ("yes" if ok else "no"), "; ".join(notes)
 
 
-def gate(r, metrics):
-    """Use the safety run's gate.py if it has landed on this branch; else this run's screen."""
+SAFETY_BRANCH = "claude/pareto-safety-20261212"
+SAFETY_PIN = "f46957f67ed128621a2b4c7a57eb19ba9df7d1b8"   # gate 1.3, the safety branch's head when this was run
+
+
+def load_gate():
+    """The safety run's gate.py: ../safety/gate.py once the branches are merged, else the safety branch's file at
+    SAFETY_PIN (read with git show, so `git fetch origin claude/pareto-safety-20261212` first). (module, where) or
+    (None, why)."""
     if GATE_PATH.exists():
+        src, where = GATE_PATH.read_text(), "desktop-lpbf/pareto/safety/gate.py"
+    else:
         try:
-            import importlib.util
-            spec = importlib.util.spec_from_file_location("gate", GATE_PATH)
-            g = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(g)
-            if hasattr(g, "check_commercial"):
-                res = g.check_commercial(r, metrics)
-                return res["pass"], res["notes"]
-        except Exception as e:  # pragma: no cover - fall back, but say so
-            p, n = own_screen(r)
-            return p, n + f" (gate.py failed: {e})"
-    return own_screen(r)
+            src = subprocess.run(["git", "show", f"{SAFETY_PIN}:desktop-lpbf/pareto/safety/gate.py"], cwd=HERE,
+                                 capture_output=True, text=True, check=True).stdout
+            where = f"{SAFETY_BRANCH} at {SAFETY_PIN[:7]}"
+        except (OSError, subprocess.CalledProcessError):
+            return None, "gate.py not found (fetch the safety branch)"
+    mod = types.ModuleType("gate")
+    mod.__file__ = "gate.py"
+    sys.modules["gate"] = mod          # dataclasses look the module up while the file runs
+    exec(compile(src, "gate.py", "exec"), mod.__dict__)
+    return mod, where
+
+
+GATE, GATE_WHERE = load_gate()
+
+# Continuous current each machine draws, where its data sheet or listing gives it; else a default per supply class
+# (estimate). Used only for the gate's circuit check (ELE-01: continuous load <= 80 % of the breaker).
+AMPS_DOC = {"N-XM200G": 12.5,          # 1.5 kW at 120 V (2.0 kW peak)
+            "N-EOSM100R": 8.0, "U-EOSM100D-BA": 8.0, "U-EOSM100-NL": 8.0, "U-MLAB100R-CZ": 7.0,
+            "U-MLAB200R-US": 6.5,      # 1.5 kW at 230 V
+            "U-TP1000-RO": 7.0, "N-XBUILD1000": 7.0, "N-MYSINT100": 7.4, "N-ZRAPID-ISLM160": 12.0,
+            "U-DMPD100-US": 13.0,      # 2.7 kVA at 208 V
+            "U-ORLAS-DE": 10.0, "N-MPRINT": 9.5, "U-SLM125HL-DE": 25.6}
+AMPS_DEFAULT = {"120V-15A": 8.0, "120V-20A": 12.0, "120V-35A": 28.0, "240V-1ph": 10.0, "400V-3ph": 25.6}
+
+
+def gate_circuits(r):
+    """The CB 154 circuit each supply class lands on (day0/cb154-facility.md), in the gate's schema."""
+    sc = r["supply_class"]
+    amps = AMPS_DOC.get(r["id"], AMPS_DEFAULT[sc])
+    if sc in ("120V-15A", "120V-20A"):
+        return [{"id": "1PA-12", "volts": 120, "breaker_a": 20, "receptacle_a": 20, "loads_a": [amps],
+                 "assigned_to": "Mastrex MX120 (planned)", "confirmed_free": "pending"}]
+    if sc == "120V-35A":     # Mastrex: 120 V on a 35 A dedicated circuit; no NEMA 35 A receptacle, so hardwired
+        return [{"id": "new 120 V 35 A circuit, hardwired", "volts": 120, "breaker_a": 35, "receptacle_a": None,
+                 "loads_a": [amps], "assigned_to": None, "new": True}]
+    if sc == "240V-1ph":     # 1PA-3,5: two-pole, 208 V and a 20 A breaker assumed (not on sheet E1.0)
+        return [{"id": "1PA-3,5 (two-pole, 208 V and 20 A assumed)", "volts": 208, "breaker_a": 20, "receptacle_a": 20,
+                 "loads_a": [amps], "assigned_to": "atomizer heat exchanger (Type F; may be unused)",
+                 "confirmed_free": "pending"}]
+    return [{"id": "new 400 V 3-phase feed, transformer and panel", "volts": 400, "breaker_a": 32, "receptacle_a": 32,
+             "loads_a": [amps], "assigned_to": None, "new": True}]
+
+
+def gate_check(r):
+    """Run the safety gate twice: as documented (what the maker or listing says), and as it would be if the seller
+    supplies the laser-safety documents we ask for. Returns (strict, documented, design) or None without gate.py."""
+    if GATE is None:
+        return None
+    kitlike = r["kind"] in ("kit", "crowd")
+    common = dict(power_w=float(r["laser_w"] * r["laser_n"]), listed_ul2011=False, circuits=gate_circuits(r),
+                  build_hours=4.0)
+    lpm = {"N-ZRAPID-ISLM160": 3.0, "K-SCRAP1": 2.4}.get(r["id"])
+    if lpm:
+        common["argon_lpm"] = lpm
+    name = f"{r['make']} {r['model']} ({r['id']})"
+    cert = str(r.get("class1", "")).startswith("yes")
+    # The template's default credits a commercial machine's own chamber O2 sensor; a kit or crowdfunded machine gets
+    # credit only if an O2 figure is published.
+    o2 = bool(r.get("o2_ppm")) or not kitlike
+    strict_d = GATE.bought_machine(name, class1_certified=True if cert else None, chamber_o2_trace=o2, **common)
+    doc_d = GATE.bought_machine(name + ", if documented", class1_certified=True, chamber_o2_trace=True, **common)
+    return GATE.check(strict_d), GATE.check(doc_d), strict_d
+
+
+def gate_summary(res):
+    why = []
+    for area in GATE.AREAS:
+        for f in res["areas"][area]["failed"]:
+            why.append(f"{f['rule']}: {f['why']}")
+    return why
 
 
 # ---------------------------------------------------------------- one option
@@ -238,12 +341,12 @@ def evaluate(r, mode="air"):
     sw = software(kind)
     fe_cost, fe_days = FIELD_EVAL
     cons = consumables(r["bx"], r["by"], r["bz"], r["shape"])
-    goods = add(machine, acc, sw, ROOM_SAFETY, cons)
+    goods = add(machine, acc, sw, GAS_HOOKUP, cons)
     tax = scale(goods, TAX)
     # The total is on fast-track/lean/'s basis: bought items, freight, tax, contingency and BYU labor, plus the
     # electrical work this machine needs beyond the existing 120 V circuit FT-1 assumes. The IFC §319.3.2 field
     # evaluation and the approvals apply to FT-1 as well and sit outside the total, as in lean/.
-    subtotal = add(machine, acc, imp, fr, rig, el_cost, inst_cost, sw, ROOM_SAFETY, cons, tax)
+    subtotal = add(machine, acc, imp, fr, rig, el_cost, inst_cost, sw, GAS_HOOKUP, LAB_SAFETY, cons, tax)
     if kind == "used" and isinstance(tested, str) and tested.startswith("no"):
         ck = CONTINGENCY["used-untested"]
     elif basis == "request":
@@ -267,20 +370,94 @@ def evaluate(r, mode="air"):
     in_hand = add(po, seller, transit, DELIVERY_DAYS)
     ready = tuple(max(a, b) + c for a, b, c in zip(in_hand, el_days, inst_days))
     gated = tuple(max(a, b) for a, b in zip(ready, APPROVALS_DAYS))
-    first = add(gated, FIRST_BUILD_DAYS)                 # approvals in parallel, as fast-track/ assumes
-    first_fe = add(gated, fe_days, FIRST_BUILD_DAYS)     # if the AHJ wants a field evaluation first (FT-1 too)
+    first_lean = add(gated, FIRST_BUILD_DAYS)            # lean basis: approvals in parallel, no field evaluation
+    # Gate basis (the headline): max(machine installed, the gate's parallel approvals) + the gate's after-installation
+    # steps (field evaluation, then the listed inspection or the Class 1 measurement) + the first build. In weeks with
+    # holidays not counted. Uses the gate run with the seller's documents: a machine that fails as documented is off
+    # the front whatever its time.
+    g = gate_check(r)
+    if g is not None:
+        aw = g[1]["approval_weeks"]
+        ready_wk = [weeks_no_holidays(x) for x in ready]
+        first_wk = [max(ready_wk[i], aw["parallel"][i]) + aw["after_assembly"][i] + FIRST_BUILD_DAYS[i] / 7.0
+                    for i in range(3)]
+    else:
+        aw = None
+        first_wk = [weeks_no_holidays(x) + fe_days[i] / 7.0 for i, x in enumerate(first_lean)]
+    first = tuple(days_for_weeks(w) for w in first_wk)
     bb = bars(r["shape"], r["bx"], r["by"], r["bz"])
     return dict(machine=machine, acc=acc, imp=imp, freight=fr, rigging=rig, electrical=el_cost, el_what=el_what,
-                install=inst_cost, software=sw, field_eval=fe_cost, room_safety=ROOM_SAFETY, consumables=cons,
+                install=inst_cost, software=sw, field_eval=fe_cost, lab_safety=LAB_SAFETY, gas_hookup=GAS_HOOKUP, consumables=cons,
                 tax=tax, contingency=cont, cont_k=ck, labor=labor, hours=hours, total=total, po=po, seller=seller,
-                transit=transit, in_hand=in_hand, el_days=el_days, ready=ready, first=first, first_fe=first_fe, bars=bb,
-                mode=mode, fe_days=fe_days)
+                transit=transit, in_hand=in_hand, el_days=el_days, ready=ready, first=first, first_wk=first_wk,
+                first_lean=first_lean, gate=g, approval_weeks=aw, bars=bb, mode=mode, fe_days=fe_days,
+                exhaust=EXHAUST_RUN)
 
 
 def fmt_dims(r):
     if r["shape"] == "round":
         return f"Ø{r['bx']:g} x {r['bz']:g} mm"
     return f"{r['bx']:g} x {r['by']:g} x {r['bz']:g} mm"
+
+
+ASK = ("the maker's Class 1 certification at this laser power (21 CFR 1040.10 report or CDRH accession number, or "
+       "an IEC 60825-1 report), the interlock circuit's PL (ISO 13849-1, d or better), the viewing window's OD at "
+       "1064-1070 nm")
+CIRCUIT_KEY = {"120V-15A": "120V20", "120V-20A": "120V20", "120V-35A": "120V35", "240V-1ph": "208", "400V-3ph": "400V3"}
+
+
+def safety_fields(r, e):
+    """safety_pass, safety_notes and the safety_gate metrics, from the gate (or this run's screen without it)."""
+    g = e["gate"]
+    if g is None:
+        sp, sn = own_screen(r)
+        return sp, sn + " (safety gate not available: this run's own screen)", {"source": GATE_WHERE}
+    strict, doc, _ = g
+    why = gate_summary(strict)
+    kitlike = r["kind"] in ("kit", "crowd")
+    parts = [f"Safety gate {GATE.GATE_VERSION} ({GATE_WHERE}), as documented: " +
+             ("passes." if strict["pass"] else "fails " + "; ".join(why) + ".")]
+    if not strict["pass"]:
+        parts.append("Passes if the seller documents " + ASK + ("" if not kitlike else
+                     ", and a ppm-range chamber O2 sensor that stops the laser") + "." if doc["pass"] else
+                     "Still fails with the documents: " + "; ".join(gate_summary(doc)) + ".")
+    needs = [n["key"] for n in doc["needs"]]
+    parts.append("Needs: " + ", ".join(needs) + f" (approvals in parallel {doc['approval_weeks']['parallel'][1]} weeks "
+                 f"expected; after installation {doc['approval_weeks']['after_assembly'][1]} weeks).")
+    parts.append("No UL 2011 listing found, so the IFC 2024 §319.3.2 field evaluation applies, at the final site.")
+    if r["location"] != "US":
+        parts.append("Import: FDA Form 2877 and the maker's laser-product report at entry.")
+    if isinstance(r.get("tested"), str) and r["tested"].startswith("no"):
+        parts.append("Sold untested: interlocks and O2 control proven at recommissioning before any lasing.")
+    gm = {"version": GATE.GATE_VERSION, "source": GATE_WHERE, "pass": strict["pass"],
+          "failed_rules": strict["failed_rules"], "pass_if_documented": doc["pass"],
+          "failed_if_documented": doc["failed_rules"], "needs": needs,
+          "approval_weeks_parallel": doc["approval_weeks"]["parallel"],
+          "after_installation_weeks": doc["approval_weeks"]["after_assembly"]}
+    return ("yes" if strict["pass"] else "no"), " ".join(parts), gm
+
+
+def front_level(r, e, gm):
+    """The fields the optimizer's space.COMMERCIAL levels use (claude/pareto-optimizer-20261212, front/space.py), so
+    this row can become a `family` level as it is. Money in USD before its own site parts, tax, contingency and labor;
+    durations in working days."""
+    b = e["bars"]
+    coupon = "e8_subsize" if (b["flat_blank"] or b["flat_net"] or b["upright_net"]) else "mini_bars"
+    untaxed = add(e["imp"], e["freight"], e["rigging"], e["install"])
+    goods = add(e["machine"], e["acc"], e["software"])
+    return {"label": f"{r['make']} {r['model']} ({fmt_dims(r)}, {r['laser_n']} x {r['laser_w']} W, {r['supply_class']})",
+            "usd": [round(goods[0]), round(goods[2])], "freight": [round(untaxed[0]), round(untaxed[2])],
+            "freight_includes": "freight, import duty and fees, rigging, the install or recommissioning visit",
+            "lead_wd": [workdays(e["in_hand"][0]), workdays(e["in_hand"][2])],
+            "install_wd": [round(e["ready"][0] - max(e["in_hand"][0], e["el_days"][0])) * 5 // 7,
+                           round(e["ready"][2] - max(e["in_hand"][2], e["el_days"][2])) * 5 // 7],
+            "circuit": CIRCUIT_KEY[r["supply_class"]], "coupon": coupon,
+            "coupon_text": (f"{b['flat_blank']} FT-1T3 blanks flat, {b['flat_net']} near-net flat, {b['upright_net']} "
+                            "upright" if coupon == "e8_subsize" else
+                            "a 100 mm sub-size E8 bar fits only tilted or not at all: smaller bars"),
+            "status": r["status"], "source": " ".join(r["src"]),
+            "safety_strict": gm.get("pass"), "safety_if_documented": gm.get("pass_if_documented"),
+            "cond": [] if gm.get("pass") else ["seller documents " + ASK]}
 
 
 def option_rows():
@@ -313,28 +490,32 @@ def option_rows():
                 "bars_flat_near_net": b["flat_net"],
                 "bars_upright": b["upright_net"],
                 "e8_subsize": e8,
-                "time_to_first_print_days": {"low": round(e["first"][0]), "exp": round(e["first"][1]),
-                                             "high": round(e["first"][2])},
-                "time_to_first_print_weeks_no_holidays": {k: round(weeks_no_holidays(v), 1) for k, v in
-                                                         zip(("low", "exp", "high"), e["first"])},
-                "time_to_first_print_with_field_eval_weeks": {k: round(weeks_no_holidays(v), 1) for k, v in
-                                                              zip(("low", "exp", "high"), e["first_fe"])},
-                "field_eval_usd_outside_total": {"low": e["field_eval"][0], "exp": e["field_eval"][1],
-                                                 "high": e["field_eval"][2]},
-                "facility_electrical_usd_in_total": {"low": e["electrical"][0], "exp": e["electrical"][1],
-                                                     "high": e["electrical"][2]},
+                "time_to_first_print_weeks": {k: round(v, 1) for k, v in zip(("low", "exp", "high"), e["first_wk"])},
+                "time_to_first_print_basis": ("safety gate: max(installed, parallel approvals) + field evaluation and "
+                                              "inspection after installation + first build; weeks, holidays not counted"),
+                "time_to_first_print_days": {k: v for k, v in zip(("low", "exp", "high"), e["first"])},
+                "first_print_date": {k: date_after(v) for k, v in zip(("low", "exp", "high"), e["first"])},
+                "time_to_first_print_weeks_lean_basis": {k: round(weeks_no_holidays(v), 1) for k, v in
+                                                         zip(("low", "exp", "high"), e["first_lean"])},
+                "field_eval_usd_outside_total": dict(zip(("low", "exp", "high"), e["field_eval"])),
+                "exhaust_run_usd_outside_total": dict(zip(("low", "exp", "high"), e["exhaust"])),
+                "facility_electrical_usd_in_total": dict(zip(("low", "exp", "high"), e["electrical"])),
                 "machine_in_hand_days_exp": round(e["in_hand"][1]),
                 "facility_power": e["el_what"],
                 "weight": f"{r['weight_kg']} kg" if r.get("weight_kg") else "not published",
                 "ul2011_listing": r.get("ul2011"),
+                "class1": r.get("class1"),
                 "freight_mode": mode if r["location"] != "US" else "domestic",
             }
-            sp, sn = gate(r, metrics)
+            sp, sn, gm = safety_fields(r, e)
+            metrics["safety_gate"] = gm
+            metrics["front_level"] = front_level(r, e, gm)
             note = r["notes"]
             note += (f" All-in (lean/ basis) includes Facilities electrical ${e['electrical'][1]:,.0f} expected, "
-                     f"contingency {e['cont_k']:.0%}, BYU labor {e['hours'][1]} h at ${LABOR_RATE:.0f}/h and Provo tax "
-                     f"{TAX:.2%} on goods; it leaves out a field evaluation (${e['field_eval'][1]:,.0f} expected, "
-                     f"IFC 2024 §319.3.2), which FT-1 needs too.")
+                     f"contingency {e['cont_k']:.0%}, BYU labor {e['hours'][1]} h at ${LABOR_RATE:.0f}/h, Provo tax "
+                     f"{TAX:.2%} on goods and the lab-side safety items the gate assumes; it leaves out the field "
+                     f"evaluation (${e['field_eval'][1]:,.0f} expected, IFC 2024 §319.3.2) and the exhaust run, which "
+                     "FT-1 needs too.")
             if r["location"] != "US":
                 note += f" Import {mode} freight, duty and fees ${e['imp'][1] + e['freight'][1]:,.0f} expected."
             status = r["status"]
@@ -370,11 +551,12 @@ def write(rows, details):
         w.writerows(rows)
     lines = ["option_id,line,low,exp,high"]
     for oid, r, e in details:
-        for k in ("machine", "acc", "imp", "freight", "rigging", "electrical", "install", "software", "field_eval",
-                  "room_safety", "consumables", "tax", "contingency", "labor", "total", "po", "seller", "transit",
-                  "in_hand", "el_days", "ready", "first", "fe_days", "first_fe"):
+        for k in ("machine", "acc", "imp", "freight", "rigging", "electrical", "install", "software", "gas_hookup",
+                  "lab_safety", "consumables", "tax", "contingency", "labor", "total", "field_eval", "exhaust", "po",
+                  "seller", "transit", "in_hand", "el_days", "ready", "first_lean", "first", "first_wk"):
             v = e[k]
-            lines.append(f"{oid},{k},{v[0]:.0f},{v[1]:.0f},{v[2]:.0f}")
+            fmt = "{:.1f}" if k == "first_wk" else "{:.0f}"
+            lines.append(f"{oid},{k}," + ",".join(fmt.format(x) for x in v))
     (OUT / "breakdown.csv").write_text("\n".join(lines) + "\n")
 
     # summary table, sorted by expected all-in
@@ -388,7 +570,7 @@ def write(rows, details):
         e8 = f"{b['flat_blank']} / {b['flat_net']} / {b['upright_net']}"
         if not (b["flat_blank"] or b["flat_net"] or b["upright_net"]):
             e8 += f" (tilted {b['tilt_deg']}°)" if b["tilt_deg"] is not None else ""
-        wk = [weeks_no_holidays(x) for x in e["first"]]
+        wk = e["first_wk"]
         md.append(f"| `{row['option_id']}` | {r['make']} {r['model']} ({r['location']}) | {r['laser_n']} x {r['laser_w']} W | "
                   f"{fmt_dims(r)} | {e8} | {r['supply_class']} | {r500(e['total'][0])} / {r500(e['total'][1])} / "
                   f"{r500(e['total'][2])} | {e['in_hand'][1]:.0f} d | {wk[0]:.1f} / {wk[1]:.1f} / {wk[2]:.1f} | "
@@ -410,7 +592,7 @@ def plot(rows, details):
     colors = {"new": "#2b6cb0", "used": "#c05621", "kit": "#6b46c1", "crowd": "#2f855a"}
     for row in rows:
         r, e = by[row["option_id"]]
-        x = [weeks_no_holidays(v) for v in e["first"]]
+        x = list(e["first_wk"])
         y = [v / 1000 for v in e["total"]]
         c = colors.get(r["kind"], "#555")
         ax.plot([x[0], x[2]], [y[1], y[1]], color=c, alpha=0.35, lw=2)
