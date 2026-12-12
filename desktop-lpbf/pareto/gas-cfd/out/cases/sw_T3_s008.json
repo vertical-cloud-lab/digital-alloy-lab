@@ -1,0 +1,9 @@
+{
+ "case": "/tmp/gcfd/sw_T3_s008",
+ "error": "ValueError: substring not found",
+ "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/batch.py\", line 47, in run_one\n    m = gpost.metrics(case, spatter=spatter)\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/gpost.py\", line 437, in metrics\n    c = Case(case)\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/gpost.py\", line 103, in __init__\n    C, Cb = read_field(self.t / \"C\", [\"floor\", \"outlet\"] + inl)\n            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/gpost.py\", line 78, in read_field\n    out[p] = _parse_list(txt, j)\n             ~~~~~~~~~~~^^^^^^^^\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/gpost.py\", line 51, in _parse_list\n    end = txt.index(\"\\n)\", start)\nValueError: substring not found\n",
+ "name": "sw_T3_s008",
+ "clock_solve_s": 50.8,
+ "clock_post_s": 0.1,
+ "cells": 8314
+}

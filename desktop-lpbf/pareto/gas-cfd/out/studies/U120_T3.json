@@ -1,0 +1,121 @@
+{
+ "name": "U120_T3",
+ "levels": {
+  "coarse": {
+   "cells": 197920,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.618017981550233,
+    "sheet_min_3mm_m_s": 0.966705877992224,
+    "share_plate_ge_2p5_3mm": 0.7280287114845938,
+    "sheet_mean_1mm_m_s": 1.8501879385746736,
+    "sheet_mean_5mm_m_s": 1.9601853646041907,
+    "tau_max_plate_Pa": 0.11047766983024018,
+    "tau_p99_plate_Pa": 0.10417215343140793,
+    "tau_mean_plate_Pa": 0.05854078560413938,
+    "frac_plate_tau_gt_0p118": 0.0,
+    "fume_caught": 0.9817857142857143,
+    "p_exit_total_Pa": 6.784314972866037,
+    "share_build_ge_2p5_3mm": 0.7138806706114399,
+    "tau_max_build_Pa": 0.10421623568490263,
+    "tau_mean_build_Pa": 0.06197611361019018,
+    "spatter_back_on_build_AlSi10Mg": 0.049777777777777775,
+    "spatter_back_on_build_316L": 0.05777777777777778
+   },
+   "p_residual_last": 0.009994176,
+   "yplus_floor_max": 0.6083882,
+   "checkMesh_ok": true,
+   "clock_s": null
+  },
+  "medium": {
+   "cells": 452772,
+   "metrics": {
+    "sheet_mean_3mm_m_s": 2.634696940428434,
+    "sheet_min_3mm_m_s": 2.226170352009531,
+    "share_plate_ge_2p5_3mm": 0.7549019607843137,
+    "sheet_mean_1mm_m_s": 1.8537197262549874,
+    "sheet_mean_5mm_m_s": 1.9605929764299759,
+    "tau_max_plate_Pa": 0.11848946480149833,
+    "tau_p99_plate_Pa": 0.10550521202951545,
+    "tau_mean_plate_Pa": 0.05914519076969653,
+    "frac_plate_tau_gt_0p118": 0.001059883412824571,
+    "fume_caught": 0.9928571428571429,
+    "p_exit_total_Pa": 6.765214195421137,
+    "share_build_ge_2p5_3mm": 0.7554240631163708,
+    "tau_max_build_Pa": 0.10566907243941495,
+    "tau_mean_build_Pa": 0.06367981020422055,
+    "spatter_back_on_build_AlSi10Mg": 0.049777777777777775,
+    "spatter_back_on_build_316L": 0.05533333333333333
+   },
+   "p_residual_last": 0.005933657,
+   "yplus_floor_max": 0.4421515,
+   "checkMesh_ok": true,
+   "clock_s": null
+  }
+ },
+ "spec": {
+  "mode": "3d",
+  "plate": {
+   "shape": "rect",
+   "w": 112.0,
+   "l": 51.0
+  },
+  "build": {
+   "kind": "rects",
+   "rects": [
+    [
+     -52,
+     52,
+     -22.5,
+     -9.5
+    ],
+    [
+     -52,
+     52,
+     -6.5,
+     6.5
+    ],
+    [
+     -52,
+     52,
+     9.5,
+     22.5
+    ]
+   ]
+  },
+  "noz": {
+   "kind": "slot",
+   "w": 120.0,
+   "h": 4.0,
+   "z0": 2.0,
+   "theta": 0.0,
+   "gap": 7.0,
+   "lpm": 86.0,
+   "tu": 0.05,
+   "lm": null,
+   "profile": null,
+   "body_h": 14.0,
+   "body_d": 28.0,
+   "body_margin": 7.5,
+   "n": 1,
+   "pitch": 4.0,
+   "fan_deg": 0.0
+  },
+  "col": {
+   "w": 125.0,
+   "z0": 2.0,
+   "z1": 8.0,
+   "gap": 7.0,
+   "body_h": 15.0,
+   "body_d": 20.0,
+   "body_margin": 5.0
+  },
+  "chamber": {
+   "xh": 200.0,
+   "y0": -150.0,
+   "y1": 150.0,
+   "zt": 148.0
+  },
+  "iters": 600,
+  "avg": 200
+ }
+}
