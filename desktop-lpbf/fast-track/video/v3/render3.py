@@ -129,6 +129,8 @@ def one(a):
     T = tl.t
     nfr = int(round(T * E.FPS))
     d = OUT / f"ch{a.chapter}"
+    if os.environ.get("FT_V3_RANGE"):                   # #364: frames a..b-1 only, into their own folder (chN-from<a>), so a
+        d = OUT / f"ch{a.chapter}-from{int(os.environ['FT_V3_RANGE'].split(':')[0])}"   # long chapter draws in two processes
     d.mkdir(parents=True, exist_ok=True)
     probs = ST.verify_end(s) if a.chapter in (1, 2, 3, 4, 5, 6, 7) else []
     unpl = []
@@ -206,6 +208,9 @@ def render(s, d, nfr, stills=0, every=1, D=None):
     prev_pose = {}
     prev_fx = {}
     which = range(0, nfr, every)
+    if os.environ.get("FT_V3_RANGE"):                   # state, camera and styling are functions of t alone, so a later
+        a0, b0 = (int(x) for x in os.environ["FT_V3_RANGE"].split(":"))   # range draws as the whole run would draw it
+        which = range(a0, min(b0, nfr), every)
     if stills:
         which = sorted(set(int(x) for x in np.linspace(0, nfr - 1, stills)))
     t0 = time.time()
