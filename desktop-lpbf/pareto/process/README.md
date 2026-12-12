@@ -34,7 +34,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 - **Safety:** back reflection passes on every plate if the plates' offset from the lens axis stays along galvo 2
   (k = 0.60; measure it with the guide laser) and IPG's 5 mm beam reaches the head collimated (check the lens in the
   hurrySCAN's input turret). The safety gate's stalled-beam check passes every optic here with the baseline's or the
-  cube's aluminum beam catch. Since gate 1.13 (11:25) it fails every optic here with the LSI hardwall's rated panels
+  cube's aluminum beam catch. Since gate 1.13 (11:25Z) it fails every optic here with the LSI hardwall's rated panels
   at 0.3 m (FT-1's optics pass there only with a rating for a 2.6 mm or wider beam), and f = 420 and the 2.5 mm
   collimator fail the bought Class 1 enclosure's panels too. Four chamber options' stainless catches fail it at
   300 W with any optics.
@@ -236,7 +236,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **The stalled beam under the safety gate (LAS-13) depends on the optics too, and gate 1.13 tightened it.**
      A longer lens or a smaller beam makes a narrower cone, which spreads more slowly past its focus, so a beam
      stalled by a fault is more intense 0.3 m on. Gates 1.8 to 1.12 compared a panel's 100 s rating with the beam's
-     peak irradiance. 1.13 (the safety run's `4aef4e99`, 11:25) multiplies it by EN 12254's beam-size factor: ratings
+     peak irradiance. 1.13 (the safety run's `4aef4e99`, 11:25Z) multiplies it by EN 12254's beam-size factor: ratings
      are tested with a 1 mm beam, and a wider beam is harder on a panel. At 300 W and 0.3 m, f = 254.4 counts as
      12,600 W/cm² (2,200 at its peak), f = 330 15,500, f = 420 18,600 and the 2.5 mm collimator 21,600
      (`options_data.panel_rating_w_cm2`, which gives the gate's `rating_irradiance_w_cm2` to the watt on every row).
