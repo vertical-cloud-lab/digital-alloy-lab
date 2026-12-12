@@ -69,6 +69,10 @@ scan head and an f = 254 mm f-theta lens into a closed stainless box flushed wit
   (PR 266's model at the hot absorptance) has that plate holding to about 2.2 kW as 6061, and about 1.3 kW if it were
   the weakest common aluminum alloy, which is what our gate assumes. The same screening says 3 mm 304 stainless holds
   only to about 140 W, so we don't count the box's own walls. This is a calculation, not a burn test.
+- Rated panels and windows: we compare a 100 s rating with the beam's power density times the EN 12254 beam-size
+  factor, F(d) = d^1.2233 for a beam d mm wide at 1/e, from a 1 mm test beam (the method of the lab's fast-track
+  safety kit, PR 419). On that basis a 4,000 W/cm² hardwall sheet holds a stalled 300 W beam only from 1.16 m past the
+  focus, so the design doesn't count on rated sheets near the beam.
 
 Questions:
 
@@ -77,7 +81,10 @@ Questions:
 2. Which measurement do you want after assembly to accept Class 1 in operation: which meter, which positions, and at
    what power?
 3. Do you accept the chain above at PL d, or do you want PL e (a second lid switch on a separate actuator)?
-4. Is OD 7 eyewear for the full beam the right call, or do you require a hardware power cap for alignment?
+4. Is OD 7 eyewear for the full beam the right call, or do you require a hardware power cap for alignment? The
+   damage rating matters too: LG1 is EN 207 D LB6, which holds the collimated 300 W beam only up to 98 W (PR 419), and
+   none of the 1 µm eyewear we read is rated higher. So with the beam path open (the beam tube off, or the lid open in
+   service), only a power limit protects the eyewear. Is a written 30 W limit enough, or must it be in hardware?
 5. **FDA.** We found no exemption for a university's own build in 21 CFR 1040.10. Does BYU treat an in-house machine as
    outside the FDA's certification and reporting requirements, or should we certify it and file a product report?
 6. BYU's laser-safety pages need a BYU login, so we couldn't read them. Please send the requirements that apply to a
@@ -85,6 +92,8 @@ Questions:
 7. How long does registration usually take for a lab-built enclosure, and for a commercial Class 1 machine?
 8. Do you accept the beam-catch plate on that screening, or do you want a burn test (IEC 60825-4 style) or a
    stray-beam sensor in the chain?
+9. Do you accept the EN 12254 beam-size factor for rating panels and windows, or do you want each maker's rating at
+   our beam size?
 
 ## C. BYU EHS: powder, respirators and oxygen
 
@@ -126,8 +135,10 @@ Ask an NRTL's field-evaluation service, or an NFPA 790 body the Fire Marshal acc
 
 ## F. Sellers: confirm before buying (through the lab's usual purchasing channel)
 
-- **Laser Safety Industries:** the hardwall sheet (100-SW-001) is rated 4,000 W/cm² for 100 s with a 1 mm beam. Does
-  that hold for a 300 W, ~6 mm spot at 1070 nm?
+- **Laser Safety Industries:** the hardwall sheet (100-SW-001) is rated 4,000 W/cm² for 100 s with a 1 mm beam. Do
+  you have test data for a wider beam? A stalled 300 W beam 0.3 m past our lens is 4.2 mm wide at 1/e (about 6 mm at
+  1/e²) and peaks at 2,190 W/cm²; with the EN 12254 beam-size factor that counts as 12,586 W/cm². The sheet would pass
+  at 0.3 m with a rating that holds for a 2.6 mm (1/e) beam; without one, it counts only from 1.16 m (gate 1.13).
 - **Lasermet:** a price and lead time for a Class 1 enclosure (Laser Castle Lite or the Active Lucas table-top) around a
   desktop machine with a 300 W fiber laser.
 - **OptoSigma:** the OD of YLC-1Plus film at 1070 nm (the page prints "< 3").
