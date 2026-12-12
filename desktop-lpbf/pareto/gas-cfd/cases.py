@@ -31,16 +31,31 @@ def _even(plate, **kw):
     return F.spec("SLOT", plate, **a)
 
 
+IT3D = dict(iters=(600, 500, 400), avgs=(250, 200, 150))     # 3D: SIMPLEC; each finer mesh starts from the coarser
+IT2D = dict(iters=(1500, 1500, 1500), avgs=(500, 500, 500))   # 2D and one-pitch cells: SIMPLE, under-relaxed
+
+
+def _knife():
+    # the 2D screen's best sheet (kn2d_T3_k3): the exit at the bed, 85 mm before the plate, 25 L/min of argon
+    return F.spec("KNIFE", "T3", w=152.4, z0=0.5, theta=0.0, gap=85.0, lpm=25.0, tu=0.2, mode="2d")
+
+
 CASES = {
-    # name: (spec builder, levels, description)
-    "U120_T3": (lambda: _even("T3"), MAIN,
+    # name: (spec builder, levels, iterations, description)
+    "U120_T3": (lambda: _even("T3"), MAIN, IT3D,
                 "even 120 x 4 mm slot 2 mm over the bed, 7 mm before the plate, 86 L/min (FT-1T3's slot with an even exit: "
                 "a perforated-face or sintered-face box, or a DMLS nozzle whose exit is even)"),
-    "REF_T3": (lambda: F.spec("REF", "T3"), MAIN,
+    "REF_T3": (lambda: F.spec("REF", "T3"), MAIN, IT3D,
                "FT-1T3's slot nozzle as built (MK-27 with three screens and the pin): the exit profile of the repo's "
                "fix-2 fine-mesh run, 120 x 4 mm, 86 L/min"),
+    "U45_D40": (lambda: _even("D40", h=4.06, z0=2.03, lpm=27.0, col_z0=2.03, col_z1=8.38), MAIN, IT3D,
+                "FT-1's Ø40 nozzle and collector as their flat redesign (MK-11a/b): an even 45 x 4.06 slot at z 2.03-6.10, "
+                "7 mm before the Ø40 plate, 27 L/min; collector window 50 x 6.35 at z 2.03-8.38"),
+    "KNIFE_T3": (_knife, MAIN, IT2D,
+                 "6 in. air knife (EXAIR 110006SS: 0.002 in. gap, modelled by a 0.6 mm slot of the same momentum) at the bed "
+                 "85 mm before the plate, 25 L/min; the collector draws 25 L/min, a roof vent takes the rest (2D centre "
+                 "plane)"),
 }
-
 
 def get(name):
     return CASES[name]
@@ -49,17 +64,18 @@ def get(name):
 def run(names, nps=(2, 2, 2)):
     import study
     for n in names:
-        build, levels, _ = CASES[n]
+        build, levels, it, _ = CASES[n]
         s = build()
         mems = ("3g", "5g", "8g")
+        npl = (1, 1, 1) if s["mode"] != "3d" else nps
         print("==", n, levels, flush=True)
-        study.run(n, s, nps=nps, levels=levels, mems=mems)
+        study.run(n, s, nps=npl, iters=it["iters"], avgs=it["avgs"], levels=levels, mems=mems)
 
 
 if __name__ == "__main__":
     what = sys.argv[1]
     if what == "list":
-        for k, (b, lv, d) in CASES.items():
+        for k, (b, lv, it, d) in CASES.items():
             print(f"{k}: {lv}: {d}")
     elif what == "spec":
         print(json.dumps(CASES[sys.argv[2]][0](), indent=1))

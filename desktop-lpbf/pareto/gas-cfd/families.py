@@ -89,7 +89,8 @@ def spec(family: str, plate: str = "T3", *, h=4.0, z0=2.0, theta=0.0, gap=7.0, l
         noz.update(h=h_e, lpm=lpm_e, tu=max(tu, 0.2), lm=0.1, body_h=max(25.0, z0 + h_e + 10.0), body_d=30.0, sz_exit=0.1,
                    knife=dict(gap_mm=knife_gap, lpm_real=lpm, momentum_N_per_m=j, u_gap_m_s=q_w / (knife_gap * 1e-3)))
     elif family == "JETS":
-        a = d_hole * math.sqrt(math.pi / 4.0)          # square of the hole's area
+        a = round(d_hole * math.sqrt(math.pi / 4.0), 2)   # square of the hole's area (0.01 mm, so the mesh's
+                                                          # breakpoints and the inlet's area agree to round-off)
         n = int(round(w / pitch))
         noz.update(kind="jets", h=a, n=n, pitch=pitch, fan_deg=fan_deg, d_hole=d_hole, lm=0.07 * d_hole,
                    body_h=max(14.0, z0 + a + 4.0))

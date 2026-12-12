@@ -267,7 +267,7 @@ def build_mesh(s: dict, f: float):
                     add("nozzle" if solid(i - 1, j, k) == "noz" else "collector", (v[0], v[4], v[7], v[3]))
                 # x-max
                 if i == nxb - 1:
-                    add("back" if mode == "2d" else ("sym" if mode == "cell" else "walls"), (v[1], v[2], v[6], v[5]))
+                    add("back" if mode == "2d" else ("sym2" if mode == "cell" else "walls"), (v[1], v[2], v[6], v[5]))
                 elif solid(i + 1, j, k):
                     add("nozzle" if solid(i + 1, j, k) == "noz" else "collector", (v[1], v[2], v[6], v[5]))
                 # y-min
@@ -327,7 +327,8 @@ def blockmesh_dict(m: dict, mode: str) -> str:
     for v, nx, ny, nz, gx, gy, gz in m["blocks"]:
         out.append(f"    hex ({' '.join(map(str, v))}) ({nx} {ny} {nz}) simpleGrading ({gx:.6g} {gy:.6g} {gz:.6g})\n")
     out.append(");\nedges ();\nboundary\n(\n")
-    types = {"sym": "symmetryPlane", "front": "empty", "back": "empty", "outlet": "patch", "vent": "patch"}
+    types = {"sym": "symmetryPlane", "sym2": "symmetryPlane", "front": "empty", "back": "empty", "outlet": "patch",
+             "vent": "patch"}
     for name, faces in m["patches"].items():
         t = types.get(name, "patch" if name.startswith("in") else "wall")
         out.append(f"    {name}\n    {{\n        type {t};\n        faces\n        (\n")
@@ -433,7 +434,7 @@ def write_case(spec: dict, out: str, res: str = "medium") -> dict:
     k0, w0 = max(k_in * 0.1, 1e-6), max(w_in * 0.1, 10.0)
     inl = [p for p in m["patches"] if p.startswith("in")]
     walls = [p for p in m["patches"] if p in ("floor", "walls", "nozzle", "collector")]
-    special = {"sym": "symmetryPlane", "front": "empty", "back": "empty"}
+    special = {"sym": "symmetryPlane", "sym2": "symmetryPlane", "front": "empty", "back": "empty"}
     sp_bc = "".join(f"    {p} {{ type {t}; }}\n" for p, t in special.items() if p in m["patches"])
     ub = "".join(f"    {p} {{ type fixedValue; value uniform ({v[0]:.12g} {v[1]:.12g} {v[2]:.12g}); }}\n" for p, v in vals.items())
     has_vent = "vent" in m["patches"]

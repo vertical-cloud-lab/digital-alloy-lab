@@ -242,9 +242,9 @@ HW.append(dict(
 # 10. an even slot from a porous sintered face
 HW.append(dict(
     key="SINTER-FACE", plate="T3", study="U120_T3",
-    desc="Porous-face slot nozzle: a strip of 316L sintered plate (RCT THOMAPOR, 32 um, 3 mm) cut by wire EDM to fill a "
-         "120 x 4 exit in a laser-cut 5052 layer-stack plenum; the porous drop makes the exit even; collector as a flat "
-         "stack like MK-11b; CFD of an even 120 x 4 slot, 86 L/min",
+    desc="Porous-distributor slot nozzle: a 120 x 15 mm strip of 316L sintered plate (RCT THOMAPOR, 32 um, 3 mm) cut by "
+         "wire EDM, across a laser-cut 5052 layer-stack plenum, then a 15:4 contraction to the 120 x 4 exit; the porous "
+         "drop makes the exit even; collector as a flat stack like MK-11b; CFD of an even 120 x 4 slot, 86 L/min",
     parts=[vpart("4_porous_sheet", "52971", 1, (10, 16, 30), price=251.0 * 1.10, high_factor=1.15, ship=45.0,
                  desc="RCT sinter plate 125 x 125 x 3 mm, 32 um (EUR 251 net at 1.10 USD/EUR; shipping from Germany "
                       "and the rate are estimates)"),
@@ -254,9 +254,9 @@ HW.append(dict(
            P_stack("T3 collector stack (MK-11b scaled to 125 mm, new drawing)", 2.2, "a new part needs its own quote")],
     lpm=86, byu_hours=2.5, byu_note="bond the porous strip into the stack with high-temperature epoxy, stack (1.5 h), fit "
     "and check (1 h); estimate",
-    supply=("sinter", 86, 4.0, 120.0),
-    notes="RCT gives no permeability: the drop is Mott's data-sheet law for its grade-10 sheet scaled to 3 mm (estimate). "
-          "The drop, tens of kPa, needs the regulator set well above the FT-1 default.",
+    supply=("sinter", 86, 15.0, 120.0),
+    notes="RCT gives no permeability: the drop is Mott's data-sheet law for its grade-40 sheet (taken as like a 32 um "
+          "plate) scaled to 3 mm (estimate).",
     family="SLOT"))
 
 # ---------------------------------------------------------------------------------------------- the round plates
@@ -342,8 +342,9 @@ def supply_pa(hw: dict, st: dict | None):
                                    f"(Armour & Cannon) at {u:.2f} m/s + 1.5 kPa feed and plenum (estimate)"
     if kind == "sinter":
         u = sp[1] / 60000.0 / (sp[2] * sp[3] * 1e-6)
-        dp = F.sintered_dp(u, 10) * (3.0 / (0.062 * 25.4))
-        return dp + 500.0, f"porous face {dp / 1000:.1f} kPa at {u:.2f} m/s (Mott grade-10 law scaled to 3 mm; estimate) + 0.5 kPa feed"
+        dp = F.sintered_dp(u, 40) * (3.0 / (0.078 * 25.4))
+        return dp + 800.0, f"porous strip {dp / 1000:.1f} kPa at {u:.2f} m/s (Mott grade-40 law scaled to 3 mm; estimate) + 0.8 kPa " \
+                           f"feed and contraction (estimate)"
     if kind == "feed":
         return sp[1], f"feed, plenum and exit {sp[1] / 1000:.1f} kPa (estimate)"
     return None, ""
