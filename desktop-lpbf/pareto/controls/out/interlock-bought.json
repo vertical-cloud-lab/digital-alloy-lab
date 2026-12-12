@@ -408,5 +408,109 @@
    ],
    "passes": true
   }
- ]
+ ],
+ "own_inputs": {
+  "glovebox": {
+   "relay": "SC10-2roe",
+   "laser": "2 loops",
+   "inputs": 4,
+   "devices": 10,
+   "states": 18,
+   "transitions": 73728,
+   "contact_level": false,
+   "emission_reachable": true,
+   "emission_with_a_contact_open": 0,
+   "outputs_closed_without_reset": 0,
+   "groups": [
+    [
+     "estop",
+     "lid_a",
+     "lid_b",
+     "beam_tube",
+     "key",
+     "ts_tube",
+     "ts_window"
+    ],
+    [
+     "window_cover"
+    ],
+    [
+     "glove_cap_1"
+    ],
+    [
+     "glove_cap_2"
+    ]
+   ],
+   "single_faults": 22,
+   "single_fault_unsafe": 0,
+   "single_fault_undetected_alone": [],
+   "masked_when_both_caps_open_together": [],
+   "masked_when_cover_and_caps_open_together": [],
+   "passes": true,
+   "cross_check_contact_level": {
+    "groups": [
+     [
+      "estop",
+      "lid_a"
+     ],
+     [
+      "glove_cap_1"
+     ],
+     [
+      "glove_cap_2"
+     ]
+    ],
+    "by_inputs": {
+     "relay": "SC10-2roe",
+     "laser": "2 loops",
+     "inputs": 3,
+     "devices": 4,
+     "states": 10,
+     "transitions": 10240,
+     "contact_level": false,
+     "emission_reachable": true,
+     "emission_with_a_contact_open": 0,
+     "outputs_closed_without_reset": 0
+    },
+    "by_contacts": {
+     "relay": "SC10-2roe",
+     "laser": "2 loops",
+     "inputs": 3,
+     "devices": 4,
+     "states": 10,
+     "transitions": 40960,
+     "contact_level": true,
+     "emission_reachable": true,
+     "emission_with_a_contact_open": 0,
+     "outputs_closed_without_reset": 0
+    },
+    "same": true
+   }
+  },
+  "beam_tube": {
+   "service_demand": [
+    "lid_a",
+    "beam_tube"
+   ],
+   "groups": [
+    [
+     "estop",
+     "lid_a",
+     "lid_b",
+     "key",
+     "ts_tube",
+     "ts_window"
+    ],
+    [
+     "beam_tube"
+    ]
+   ],
+   "own_input_unsafe": 0,
+   "own_input_masked": [],
+   "series_masked": [
+    "stuck_closed:beam_tube:ch1",
+    "stuck_closed:beam_tube:ch2"
+   ]
+  }
+ }
 }

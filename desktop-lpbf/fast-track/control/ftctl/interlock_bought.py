@@ -22,6 +22,10 @@ Lasers:
 - "1 loop": a counter-example, output 2 not used.
 
 Emission = laser supply active AND K5 closed (if any) AND EMON AND LASERON.
+
+Own inputs (step_inputs, reachability_inputs, single_faults_inputs): a configurable controller (the SC10-2roe) with
+one two-channel input per group of devices, each input with its own mismatch latch. This is the fix ISO/TR 24119
+points to for series fault masking; the glovebox's cover and caps, or FT-1's beam tube, on their own inputs.
 """
 from __future__ import annotations
 
@@ -201,6 +205,151 @@ def check_all() -> List[dict]:
                         "SAFE ON ANY SINGLE FAULT, but some faults go undetected (proof-test them)" if safe else "FAIL")
         out.append(r)
     return out
+
+
+# ---- A configurable safety controller with one two-channel input per device group (SC10-2roe) ----------------------
+# The fix that ISO/TR 24119 points to for series fault masking: each guard on its own two-channel input, so a stuck
+# contact is caught when its own guard opens, whatever else opens with it. Each input has the relay's mismatch latch
+# (assumed as the G9SE for the SC10-2roe; confirm in Banner's configuration); the outputs close on reset only when every
+# input is closed and none is latched. The laser side is step()'s.
+
+@dataclass
+class StM:
+    g: bool = False
+    locks: Tuple[bool, ...] = ()
+    ps: bool = False
+    llock: bool = False
+    k5: bool = False
+
+    def key(self):
+        return (self.g, self.locks, self.ps, self.llock, self.k5)
+
+
+def step_inputs(st: StM, inputs: Tuple[Tuple[bool, bool], ...], reset: bool, start: bool, emon: bool, laseron: bool,
+                relay: dict, laser: dict, welded=(False, False), k5_welded: bool = False) -> Tuple[StM, bool]:
+    """One step with each input's two channels given (each the AND of its devices' contacts on that channel)."""
+    locks = list(st.locks) if st.locks else [False] * len(inputs)
+    g, any_open = st.g, False
+    for i, (c1, c2) in enumerate(inputs):
+        if c1 != c2:
+            locks[i], any_open = relay["latch"], True
+        elif not c1:
+            locks[i], any_open = False, True
+    if any_open:
+        g = False
+    elif reset and not any(locks):
+        if (not st.k5) if laser["k5"] else True:
+            g = True
+    o1, o2 = g or welded[0], g or welded[1]
+    ps, llock = st.ps, st.llock
+    if laser["channels"] == 2:
+        if o1 != o2:
+            ps, llock = False, True
+        elif not o1:
+            ps, llock = False, False
+        elif start and not llock:
+            ps = True
+    else:
+        if not o1:
+            ps = False
+        elif start:
+            ps = True
+        llock = False
+    k5 = (o2 or k5_welded) if laser["k5"] else False
+    new = StM(g, tuple(locks), ps, llock, k5)
+    return new, bool(ps and (k5 if laser["k5"] else True) and emon and laseron)
+
+
+def _inputs_of(groups, contacts):
+    return tuple((all(contacts[(d, 1)] for d in grp), all(contacts[(d, 2)] for d in grp)) for grp in groups)
+
+
+def reachability_inputs(relay: str, laser: str, groups, contact_level: bool = False) -> dict:
+    """Every reachable state, every input combination, every RESET/START/EMON/LASERON. The controller sees only each
+    input's two channel ANDs, so enumerating the 4^n channel states is exact; contact_level=True enumerates every
+    contact instead (2^(2 x devices)), as a cross-check on small groups."""
+    R, L = RELAYS[relay], LASERS[laser]
+    n = len(groups)
+    if contact_level:
+        contacts_list = [(d, ch) for grp in groups for d in grp for ch in (1, 2)]
+        combos = []
+        for bits in range(1 << len(contacts_list)):
+            c = {k: bool(bits >> i & 1) for i, k in enumerate(contacts_list)}
+            combos.append(_inputs_of(groups, c))
+    else:
+        combos = list(itertools.product(itertools.product((False, True), repeat=2), repeat=n))
+    start_st = StM(locks=(False,) * n)
+    seen = {start_st.key()}
+    frontier = [start_st]
+    transitions = violations = out_without_reset = 0
+    emitted = False
+    while frontier:
+        nxt = []
+        for st in frontier:
+            for inp in combos:
+                all_closed = all(a and b for a, b in inp)
+                for reset, start, emon, laseron in itertools.product((False, True), repeat=4):
+                    new, em = step_inputs(st, inp, reset, start, emon, laseron, R, L)
+                    transitions += 1
+                    if em:
+                        emitted = True
+                        if not all_closed:
+                            violations += 1
+                    if new.g and not st.g and not reset:
+                        out_without_reset += 1
+                    if new.key() not in seen:
+                        seen.add(new.key())
+                        nxt.append(new)
+        frontier = nxt
+    return dict(relay=relay, laser=laser, inputs=n, devices=sum(len(g) for g in groups), states=len(seen),
+                transitions=transitions, contact_level=contact_level, emission_reachable=emitted,
+                emission_with_a_contact_open=violations, outputs_closed_without_reset=out_without_reset)
+
+
+def single_faults_inputs(relay: str, laser: str, groups, cycles=None) -> List[dict]:
+    """single_faults() for a controller with one input per group: each contact stuck closed and each output welded,
+    against every set of devices opened together; `cycles` as in single_faults()."""
+    R, L = RELAYS[relay], LASERS[laser]
+    devices = [d for grp in groups for d in grp]
+    contacts_list = [(d, ch) for d in devices for ch in (1, 2)]
+    faults = [("stuck_closed", c) for c in contacts_list] + [("welded", 0), ("welded", 1)]
+    if L["k5"]:
+        faults.append(("k5_welded", None))
+    subsets = [x for r in range(1, len(devices) + 1) for x in itertools.combinations(devices, r)]
+    cyc = {name: tuple(d for d in devices if d in group) for name, group in (cycles or {}).items()}
+    allc = {c: True for c in contacts_list}
+    rows = []
+    for kind, where in faults:
+        welded = (where == 0, where == 1) if kind == "welded" else (False, False)
+        k5w = kind == "k5_welded"
+        unsafe, masked = [], []
+        for opened in subsets:
+            st = StM(locks=(False,) * len(groups))
+            st, _ = step_inputs(st, _inputs_of(groups, allc), True, False, False, False, R, L, welded, k5w)
+            st, _ = step_inputs(st, _inputs_of(groups, allc), False, True, True, True, R, L, welded, k5w)
+            contacts = {c: (c[0] not in opened) for c in contacts_list}
+            if kind == "stuck_closed":
+                contacts[where] = True
+            st, em = step_inputs(st, _inputs_of(groups, contacts), False, False, True, True, R, L, welded, k5w)
+            if em:
+                unsafe.append(opened)
+            st, _ = step_inputs(st, _inputs_of(groups, allc), False, False, True, True, R, L, welded, k5w)
+            st, _ = step_inputs(st, _inputs_of(groups, allc), True, False, True, True, R, L, welded, k5w)
+            st, em2 = step_inputs(st, _inputs_of(groups, allc), False, True, True, True, R, L, welded, k5w)
+            if em2:
+                masked.append(opened)
+        if kind == "stuck_closed":
+            name, alone = f"stuck_closed:{where[0]}:ch{where[1]}", (where[0],) in masked
+        elif kind == "welded":
+            name, alone = f"welded:relay output {where + 1}", bool(masked)
+        else:
+            name, alone = "welded:K5", bool(masked)
+        row = dict(fault=name, unsafe_demands=len(unsafe), demands=len(subsets),
+                   detected_when_operated_alone=not alone, masked_by_n=len(masked))
+        for cname, group in cyc.items():
+            row[f"detected_by_{cname}"] = group not in masked
+        rows.append(row)
+    return rows
 
 
 def report(results: List[dict] = None) -> str:

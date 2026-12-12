@@ -633,13 +633,13 @@ MON10 is ordered. Nobody has been contacted.
 ## 13. Other lasers, the YLR-300-AC driver and the bought chain (Pareto controls run, 2026-12-12)
 
 Issue #392 (the Pareto study's controls run, `desktop-lpbf/pareto/controls/`) added three modules. Nothing
-existing changed apart from two new subcommands and a `--laser` option. There are now 118 tests, 20 of them new.
+existing changed apart from two new subcommands and a `--laser` option. There are now 121 tests, 23 of them new.
 
 | Module | What it does | Command |
 |---|---|---|
 | [`ftctl/hw/ylr_ac.py`](ftctl/hw/ylr_ac.py) | `IpgYlrAc`: the 120 V YLR-300-AC (and the YLR-200/500-AC) over RS-232 (57,600 8N1) or Ethernet (TCP 10001). Power comes from the scan card's analog output, as drawn, or from a serial setpoint (`SDC`, for cards without an analog output). It refuses setpoints below the unit's `RNC` floor, and checks that `EMON` really started emission. `YlrAcSim` and `SimServer` are a simulated unit with the key switch, the interlock, the 3 s start-up and the unit's error replies | `tests/test_ylr_ac.py` |
 | [`ftctl/lasers.py`](ftctl/lasers.py) | A `config.Laser` preset for each laser option (YLR-400-SM-EOS, YLR-300/200/500-AC, YLM-AC, SPI QUBE AC, JPT CW, Raycus C), with what ftctl needs to drive each, and a check of the scan program's highest power against the laser's | `python -m ftctl lasers`; `python -m ftctl simulate --laser ylr-300-ac` (exits 2 if the program needs more power than the laser has: `--laser ylr-200-ac` does) |
-| [`ftctl/interlock_bought.py`](ftctl/interlock_bought.py) | §2.2's exhaustive check for each bought safety relay (G9SE-201, PNOZ s4, LG5924, LG5925, SC10-2roe) with each kind of laser interlock (2 loops; 1 loop with K5 and feedback; 1 loop), plus single faults; `GLOVEBOX_DEVICES` adds the chamber run's glovebox switches (10 devices) | `python -m ftctl interlock --bought` |
+| [`ftctl/interlock_bought.py`](ftctl/interlock_bought.py) | §2.2's exhaustive check for each bought safety relay (G9SE-201, PNOZ s4, LG5924, LG5925, SC10-2roe) with each kind of laser interlock (2 loops; 1 loop with K5 and feedback; 1 loop), plus single faults; `GLOVEBOX_DEVICES` adds the chamber run's glovebox switches (10 devices); `reachability_inputs` and `single_faults_inputs` check a controller with one two-channel input per group of devices (the SC10-2roe), the fix ISO/TR 24119 points to for series fault masking | `python -m ftctl interlock --bought` |
 
 **Results** (`desktop-lpbf/pareto/controls/out/`):
 - With a two-loop laser, every relay passes all 1,048,576 transitions, and all 16 single faults are safe and

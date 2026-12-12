@@ -799,7 +799,15 @@ def build(G, gate_src, pb, reads):
 
     # ---------------- safety logic and devices ----------------
     # the bought chain's check (fast-track/control/ftctl/interlock_bought.py -> out/interlock-bought.json)
-    ilk = json.loads((OUT / "interlock-bought.json").read_text())["results"]
+    ilk_all = json.loads((OUT / "interlock-bought.json").read_text())
+    ilk = ilk_all["results"]
+    oi_g, oi_bt = ilk_all["own_inputs"]["glovebox"], ilk_all["own_inputs"]["beam_tube"]
+    own_inputs_text = (f"glovebox with the window cover and each cap on its own input: "
+                       f"{'PASS' if oi_g['passes'] else 'FAIL'}, {oi_g['single_fault_unsafe']}/{oi_g['single_faults']} "
+                       f"single faults unsafe, none masked when the caps (or the cover and caps) come off together; "
+                       f"FT-1's beam tube on its own input: "
+                       f"{'none' if not oi_bt['own_input_masked'] else ', '.join(oi_bt['own_input_masked'])} masked "
+                       f"when it comes off with the lid (in series: both channels masked)")
     ilk_model = {"CTL-SAFE-G9SE": "G9SE-201", "CTL-SAFE-PNOZS4": "PNOZ s4", "CTL-SAFE-LG5924": "LG5924",
                  "CTL-SAFE-LG5925": "LG5925", "CTL-SAFE-SC10": "SC10-2roe"}
 
@@ -847,7 +855,10 @@ def build(G, gate_src, pb, reads):
             ("CTL-SAFE-SC10", "banner_dk", "safety_controller", "Banner SC10-2roe", "e",
              "Banner SC10-2roe configurable safety relay (10 inputs): the lid, beam tube, key, E-stop and the two "
              "temperature-switch channels on one module (station as S1)", (594.00, 628.00, 700.00), (3, 5, 10),
-             "safety_sc10", "Digi-Key $628, 397 in stock, 4-week factory lead (price agent, opened)."),
+             "safety_sc10", "Digi-Key $628, 397 in stock, 4-week factory lead (price agent, opened). Its inputs can "
+             "take a guard each, the fix ISO/TR 24119 points to for series fault masking (interlock_run.py own_inputs: "
+             "the glovebox's cover and caps, or FT-1's beam tube, each on its own two-channel input; each input's latch "
+             "assumed as the G9SE's)."),
             ("CTL-SAFE-XS26", "xs26_2", "safety_controller", "Banner XS26-2", "e",
              "Banner XS26-2 programmable safety controller base (station as S1)", (1034.01, 1034.01, 1200.00),
              (5, 14, 42), "safety_xs26", "Base only (search result); expansion modules not priced.")):
@@ -862,7 +873,8 @@ def build(G, gate_src, pb, reads):
             safety_pass=ok, safety_notes=note + "; " + ilk_note(oid),
             function_metrics=metrics(circuits_needed=0, peak_current="<0.2 A at 24 V (Class 2 supply)",
                                      integration_hours=hrs(h["own"]), pl=f"PL {pl} (maker)", reset="manual",
-                                     interlock_check=ilk_metric(oid)),
+                                     interlock_check=ilk_metric(oid),
+                                     **({"own_inputs": own_inputs_text} if oid == "CTL-SAFE-SC10" else {})),
             status="quote", source_url=r["url"], read_utc=r["read_utc"],
             notes=f"{extra} Cost adds S1's station and stack light (${station:.2f}, parts.csv S1).")
     ok, note = gate_eval(G, "CTL-SAFE-PLC", {"interlocks": {"logic": {"part": "AutomationDirect CLICK PLUS",

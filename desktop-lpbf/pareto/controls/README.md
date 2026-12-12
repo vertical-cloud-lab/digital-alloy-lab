@@ -150,7 +150,9 @@ gives is labeled an estimate.
    through [Edison](edison/series-fault-masking/answer.md); neither the report nor the paper was opened here).
    One condition: the report gives None when guards are foreseeably opened together, in use or in service. If
    service takes the beam tube off with the lid open, test the beam tube's switch alone before the next build (lid
-   closed, tube off: both channels must drop), or give it its own input.
+   closed, tube off: both channels must drop), or give it its own input. On its own SC10-2roe input, its stuck
+   contacts are caught even when it comes off with the lid; in the series chain both are hidden
+   ([`interlock-bought.txt`](out/interlock-bought.txt), "Own inputs").
 7. **Software: the YLR-300-AC driver is written and tested against a simulated unit.**
    [`ftctl/hw/ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py) talks to the laser over RS-232
    (57,600 8N1) or Ethernet (TCP 10001), with power set by the scan card's analog output (as drawn) or by serial
@@ -164,7 +166,7 @@ gives is labeled an estimate.
      It now checks against the lower of the rating and the top of the measured calibration. So once a used unit
      is measured at, say, 285 W at 100 %, a 297 W program is refused instead of quietly running at 285 W.
      **Measure the output at 100 % on arrival** and put it in `config.Laser.calibration`.
-   - **118 ftctl tests pass**, 20 of them new.
+   - **121 ftctl tests pass**, 23 of them new.
 
    What each other option needs ([`CTL-SW-*`](options.csv),
    [`ftctl/lasers.py`](../../fast-track/control/ftctl/lasers.py); all hours are estimates):
@@ -322,7 +324,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   - one interlocked door over the window and both ports, so the three become one guard (the chamber run's call);
   - their own inputs: on the SC10-2roe ([`CTL-SAFE-SC10`](options.csv), 10 input terminals), the window cover and
     each cap on its own two-channel input, with the rest of the chain on a fourth. The controller then checks
-    each input's two channels separately, which is the measure Edison's sources describe;
+    each input's two channels separately, which is the measure Edison's sources describe. Checked
+    ([`interlock_run.py`](interlock_run.py) `own_inputs`, with each input's latch assumed as the G9SE's): all 22
+    single faults are safe, and none is hidden when the caps, or the cover and both caps, come off together;
   - weakest: take the caps off one at a time and add the cover and both caps to the daily proof test
     (`commission.chain_proof_test`'s device list). Edison notes that a written rule doesn't make opening them
     together unforeseeable.
@@ -384,7 +388,10 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   of RESET, START, EMON and LASERON (16). It also injects every single fault: each contact stuck closed and each
   relay output welded. The glovebox run repeats this with 10 devices (2^20 contact states, 67,108,864 transitions)
   and also records which faults stay hidden when devices that open together in use (the lid's two switches, the two
-  caps) are opened together.
+  caps) are opened together. The own-input runs model a controller with one two-channel input per group, each with
+  its own latch. They enumerate each input's channel states rather than every contact, which is exact because the
+  controller sees only each input's two channel ANDs; a contact-level run on a small chain gives the same states
+  and results.
 - **Driver** ([`ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py),
   [`test_ylr_ac.py`](../../fast-track/control/tests/test_ylr_ac.py)). The interfaces come from IPG's YLR data sheet
   (rev 2/26) and the YLR-series command set already in `ftctl/hw/ipg.py`. The TCP port is the one two MIT-licensed
@@ -434,7 +441,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | [`reads.csv`](reads.csv) | every price and lead time read, with URL, UTC time and how it was read |
 | [`hours.py`](hours.py) | BYU hours per subsystem and option (estimates) |
 | [`schedule.py`](schedule.py) → [`out/controls-schedule.md`](out/controls-schedule.md), `.json` | controls and circuits against `flat/`'s dates |
-| [`interlock_run.py`](interlock_run.py) → [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (also `python -m ftctl interlock --bought`) |
+| [`interlock_run.py`](interlock_run.py) → [`out/interlock-bought.txt`](out/interlock-bought.txt), `.json` | the bought chain's check (also `python -m ftctl interlock --bought`), the glovebox's, and the own-input fixes on the SC10-2roe |
 | [`cabinet_fit.py`](cabinet_fit.py) → [`out/cabinet-fit.md`](out/cabinet-fit.md), `.json` | the DIN-rail supplies' ventilation clearance on the back panel (2-D, from the CAD's numbers) |
 | [`out/lasers.txt`](out/lasers.txt) | the laser presets and what each needs (`python -m ftctl lasers`) |
 | [`edison/`](edison/) | two Edison rubber-duck queries with their answers and every artifact: wiring hours and a panel's full-load current (`wiring-hours-and-fla/`), series fault masking (`series-fault-masking/`) |

@@ -38,3 +38,43 @@ def test_glovebox_switches_keep_every_single_fault_safe_but_caps_opened_together
     assert all(x["detected_when_operated_alone"] for x in sf)
     caps = [x for x in sf if "glove_cap" in x["fault"]]
     assert len(caps) == 4 and not any(x["detected_by_cap_cycle"] for x in caps)   # caps off together: masked
+
+
+GLOVEBOX_INPUTS = [list(ib.DEVICES), ["window_cover"], ["glove_cap_1"], ["glove_cap_2"]]
+
+
+def test_own_inputs_on_a_configurable_controller_catch_caps_opened_together():
+    """ISO/TR 24119's fix for series fault masking: the window cover and each cap on its own two-channel input."""
+    r = ib.reachability_inputs("SC10-2roe", "2 loops", GLOVEBOX_INPUTS)
+    assert r["emission_reachable"] and r["emission_with_a_contact_open"] == 0
+    assert r["outputs_closed_without_reset"] == 0
+    sf = ib.single_faults_inputs("SC10-2roe", "2 loops", GLOVEBOX_INPUTS,
+                                 cycles={"caps": ("glove_cap_1", "glove_cap_2"),
+                                         "cover_and_caps": ("window_cover", "glove_cap_1", "glove_cap_2")})
+    assert len(sf) == 22 and all(x["unsafe_demands"] == 0 for x in sf)
+    assert all(x["detected_when_operated_alone"] for x in sf)
+    caps = [x for x in sf if "glove_cap" in x["fault"]]
+    assert len(caps) == 4 and all(x["detected_by_caps"] and x["detected_by_cover_and_caps"] for x in caps)
+    cover = [x for x in sf if "window_cover" in x["fault"]]
+    assert len(cover) == 2 and all(x["detected_by_cover_and_caps"] for x in cover)
+
+
+def test_input_level_enumeration_matches_the_contact_level_one():
+    """The controller sees only each input's two channel ANDs, so enumerating input channel states is exact."""
+    groups = [["estop", "lid_a"], ["glove_cap_1"], ["glove_cap_2"]]
+    a = ib.reachability_inputs("SC10-2roe", "2 loops", groups)
+    b = ib.reachability_inputs("SC10-2roe", "2 loops", groups, contact_level=True)
+    assert b["transitions"] == 4 * a["transitions"]                     # 2^8 contact states vs 4^3 input states
+    for k in ("states", "emission_reachable", "emission_with_a_contact_open", "outputs_closed_without_reset"):
+        assert a[k] == b[k]
+
+
+def test_beam_tube_opened_with_the_lid_is_masked_in_series_but_not_on_its_own_input():
+    service = {"service": ("lid_a", "beam_tube")}
+    series = ib.single_faults("G9SE-201", "2 loops", cycles=service)
+    own = ib.single_faults_inputs("SC10-2roe", "2 loops",
+                                  [[d for d in ib.DEVICES if d != "beam_tube"], ["beam_tube"]], cycles=service)
+    tube = lambda rows: [x for x in rows if ":beam_tube:" in x["fault"]]
+    assert len(tube(series)) == 2 and not any(x["detected_by_service"] for x in tube(series))
+    assert len(tube(own)) == 2 and all(x["detected_by_service"] for x in tube(own))
+    assert all(x["unsafe_demands"] == 0 for x in own)
