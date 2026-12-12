@@ -57,6 +57,7 @@ from botorch.utils.sampling import draw_sobol_samples  # noqa: E402
 from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork  # noqa: E402
 from benchmarks.partial_kgfn.mcmc_compare import saas_from_draws  # noqa: E402
 from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
+    FANTASY_NOISE,
     FantasyNetworkLogEI,
     FullyBayesianNetwork,
     NetworkQLogEI,
@@ -64,6 +65,7 @@ from benchmarks.partial_kgfn.mcmc_network import (  # noqa: E402
     fantasize_network,
     fit_saas_node,
     get_mcmc_samples,
+    greedy_batch_local_starts,
     grid_value,
     mixture_fantasy_condition,
     network_qei_value,
@@ -190,26 +192,59 @@ def _opt(acq, prob, q, args, seed, sequential=False):
     return X.detach()
 
 
-def eifn_batch(models, prob, best_f: float, method: str, args, seed: int, diag: dict | None):
+def fantasy_noise(args) -> float | None:
+    """``--fantasy-noise``: the noise given to EIFN's fantasies (``None``: the fitted noise,
+    as in the runs recorded before the fix; settings without the field get the fix)."""
+    v = getattr(args, "fantasy_noise", FANTASY_NOISE)
+    return None if v in (None, "fitted") else float(v)
+
+
+def eifn_acq_for(net, models, prob, best_f: float, method: str, args, seed: int):
+    """``acq_for(X_pending)`` for one EIFN batch: the q = 1 acquisition for the next point
+    given the points picked so far (``None`` for the first point)."""
+    dag, aii = prob.dag, prob.active_input_indices
+
+    def acq_for(Xp):
+        if Xp is None or method == "pending":
+            acq = NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=seed)
+            if Xp is not None:
+                acq.set_X_pending(Xp)
+            return acq
+        fm, s = fantasize_network(models, dag, aii, Xp, num_fantasies=args.fantasies,
+                                  seed=seed + 7 * Xp.shape[0], noise=fantasy_noise(args))
+        inc = torch.maximum(torch.tensor(best_f), s[..., -1].max(dim=-1).values)
+        return FantasyNetworkLogEI(fm, dag, aii, best_f=inc, n_mc=args.n_mc, seed=seed)
+
+    return acq_for
+
+
+def eifn_batch(models, prob, best_f: float, method: str, args, seed: int, diag: dict | None,
+               X_obs: torch.Tensor | None = None, Y_obs: torch.Tensor | None = None):
     dag, aii = prob.dag, prob.active_input_indices
     net = FullyBayesianNetwork(models, dag, aii, mode="aligned")
+    acq_for = eifn_acq_for(net, models, prob, best_f, method, args, seed)
+    if getattr(args, "local_starts", False):
+        # greedy_batch_local_starts: the first point from BoTorch's default search (unless
+        # --local-first), every later one with raw samples near the best observed and the
+        # picked points; the same raw samples for both methods at a step with the same picks
+        if X_obs is None:
+            raise ValueError("local starts need the observed data (X_obs, Y_obs)")
+        X_best = X_obs[Y_obs[:, -1].topk(min(4, X_obs.shape[0])).indices]
+        first = None if getattr(args, "local_first", False) else _opt(acq_for(None), prob, 1, args, seed)
+        return greedy_batch_local_starts(
+            acq_for, prob.bounds, args.q, X_best, first=first,
+            local_first=getattr(args, "local_first", False), num_restarts=args.restarts,
+            raw_samples=args.raw, seed=seed, maxiter=args.maxiter)
     if method == "pending":
-        acq = NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=seed)
-        return _opt(acq, prob, args.q, args, seed, sequential=True)
+        return _opt(acq_for(None), prob, args.q, args, seed, sequential=True)
     picked = []
     for i in range(args.q):
-        if i == 0:
-            acq = NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=seed)
-        else:
-            Xp = torch.cat(picked)
-            fm, s = fantasize_network(models, dag, aii, Xp, num_fantasies=args.fantasies,
-                                      seed=seed + 7 * i)
-            inc = torch.maximum(torch.tensor(best_f), s[..., -1].max(dim=-1).values)
-            acq = FantasyNetworkLogEI(fm, dag, aii, best_f=inc, n_mc=args.n_mc, seed=seed)
-            if diag is not None and i == 1:  # a diagnostic, timed apart from the method
-                t0 = time.perf_counter()
-                diag.update(eifn_equivalence(net, fm, inc, Xp, prob, best_f, args, seed))
-                diag["diag_seconds"] = time.perf_counter() - t0
+        acq = acq_for(torch.cat(picked) if picked else None)
+        if diag is not None and i == 1:  # a diagnostic, timed apart from the method
+            t0 = time.perf_counter()
+            diag.update(eifn_equivalence(net, acq.node_models, acq.best_f, torch.cat(picked), prob,
+                                         best_f, args, seed))
+            diag["diag_seconds"] = time.perf_counter() - t0
         picked.append(_opt(acq, prob, 1, args, seed + i))
     return torch.cat(picked)
 
@@ -274,9 +309,10 @@ def run_eifn(seed: int, method: str, args, opt: dict) -> dict:
     wilson, diags = [], []
     for b in range(1, args.batches + 1):
         best_f = float(Y[:, -1].max())
-        diag = {} if (method == "fantasy" and b == 1) else None
+        diag = {} if (method == "fantasy" and b == 1 and not getattr(args, "local_starts", False)) else None
         t0 = time.perf_counter()
-        Xb = eifn_batch(models, prob, best_f, method, args, seed=1000 * seed + b, diag=diag)
+        Xb = eifn_batch(models, prob, best_f, method, args, seed=1000 * seed + b, diag=diag,
+                        X_obs=X, Y_obs=Y)
         acq_s = time.perf_counter() - t0 - (diag or {}).get("diag_seconds", 0.0)
         if diag:
             diags.append(diag)
@@ -657,6 +693,14 @@ def main() -> None:
     common.add_argument("--grid", type=int, default=64)
     common.add_argument("--chunk", type=int, default=8)
     common.add_argument("--wilson", action=argparse.BooleanOptionalAction, default=True)
+    common.add_argument("--local-starts", action="store_true",
+                        help="EIFN: raw samples near the 4 best observed and the picked points for "
+                             "every greedy step after the first (greedy_batch_local_starts)")
+    common.add_argument("--local-first", action="store_true",
+                        help="with --local-starts: search each batch's first point locally too")
+    common.add_argument("--fantasy-noise", default=str(FANTASY_NOISE),
+                        help="EIFN fantasy models: noise variance of the fantasies in standardized "
+                             "units, or 'fitted' for the fitted noise (the runs before the fix)")
     common.add_argument("--force", action="store_true")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="stage", required=True)

@@ -831,6 +831,112 @@ def grid_value(
     return m.mean(dim=-2).max(dim=-1).values
 
 
+# ---------------------------------------------------------------------------
+# Starting points for the later steps of a sequential greedy batch
+# ---------------------------------------------------------------------------
+
+
+def local_raw_samples(
+    bounds: Tensor,
+    centers: Tensor,
+    n_sobol: int = 128,
+    n_local: int = 16,
+    sd: float = 0.025,
+    sobol_seed: int | None = None,
+    generator: torch.Generator | None = None,
+) -> Tensor:
+    """Raw samples for one greedy step: Sobol points plus perturbations of ``centers``.
+
+    Returns ``(n_sobol + n_local * len(centers)) x 1 x d``: ``n_sobol`` scrambled Sobol
+    points in ``bounds`` (``2 x d``), then ``n_local`` Gaussian perturbations of each
+    center (``len(centers) x d``) with standard deviation ``sd`` times the width of
+    ``bounds`` in each dimension (0.05 on ``[-1, 1]``), clamped to ``bounds``.
+    """
+    from botorch.utils.sampling import draw_sobol_samples
+
+    lo, hi = bounds[0], bounds[1]
+    sob = draw_sobol_samples(bounds=bounds, n=n_sobol, q=1, seed=sobol_seed).squeeze(-2)
+    eps = torch.randn(centers.shape[0] * n_local, centers.shape[-1], generator=generator,
+                      dtype=centers.dtype)
+    loc = centers.repeat_interleave(n_local, 0) + eps * (sd * (hi - lo))
+    return torch.cat([sob, loc.clamp(lo, hi)]).unsqueeze(-2)
+
+
+def optimize_from_raw_samples(
+    acq: AcquisitionFunction, bounds: Tensor, raw: Tensor, num_restarts: int = 4,
+    maxiter: int = 100,
+) -> Tensor:
+    """Maximize a q = 1 acquisition with L-BFGS-B from the ``num_restarts`` best of
+    ``raw`` (``N x 1 x d``); returns the best point found, ``1 x d``."""
+    from botorch.generation.gen import gen_candidates_scipy
+
+    with torch.no_grad():
+        v = acq(raw)
+    starts = raw[v.topk(min(num_restarts, raw.shape[0])).indices]
+    Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+                                   options={"maxiter": maxiter})
+    return Xc[val.argmax()].reshape(1, -1).detach()
+
+
+def greedy_batch_local_starts(
+    acq_for,
+    bounds: Tensor,
+    q: int,
+    X_best: Tensor,
+    first: Tensor | None = None,
+    local_first: bool = False,
+    num_restarts: int = 4,
+    raw_samples: int = 128,
+    n_local: int = 16,
+    sd: float = 0.025,
+    seed: int = 0,
+    maxiter: int = 100,
+) -> Tensor:
+    """A sequential greedy q-batch whose later steps start near the best and picked points.
+
+    Late in a run the best next points of a batch tend to lie near the incumbent or the
+    points already picked, where a global set of Sobol raw samples rarely lands
+    (``orc/RESULTS.md``). So each step after the first adds to its ``raw_samples``
+    Sobol points ``n_local`` perturbations (``local_raw_samples``) of each of
+    ``X_best`` (e.g. the 4 best observed points) and of each point picked so far, and
+    starts L-BFGS-B from the ``num_restarts`` best of them. The first point keeps a
+    global search: pass it as ``first`` (found with BoTorch's ``optimize_acqf``), or
+    leave ``first=None`` to find it here with ``optimize_acqf`` and the same settings.
+    ``local_first=True`` searches the first point around ``X_best`` too; that left 3 of
+    48 q = 1 runs stuck in a poor region on ORC, so it is off by default.
+
+    Args:
+        acq_for: ``acq_for(X_pending)`` returns the q = 1 acquisition for the next point
+            given the ``i x d`` points picked so far (``None`` for the first point),
+            e.g. ``NetworkQLogEI`` with ``set_X_pending`` (MC pending points) or
+            ``FantasyNetworkLogEI`` on ``fantasize_network(..., X_pending)``.
+        bounds: ``2 x d`` box.
+        X_best: ``b x d`` points to search around at every later step.
+        seed: step ``i`` uses Sobol seed ``seed + 100 + i``; the perturbations of all
+            steps come from one generator seeded ``seed + 5`` (as in the ORC runs).
+
+    Returns:
+        ``q x d`` batch.
+    """
+    from botorch.optim import optimize_acqf
+
+    g = torch.Generator().manual_seed(seed + 5)
+    if first is None and local_first:
+        raw = local_raw_samples(bounds, X_best, raw_samples, n_local, sd, seed + 100, g)
+        first = optimize_from_raw_samples(acq_for(None), bounds, raw, num_restarts, maxiter)
+    elif first is None:
+        torch.manual_seed(seed)
+        first, _ = optimize_acqf(acq_for(None), bounds=bounds, q=1, num_restarts=num_restarts,
+                                 raw_samples=raw_samples, options={"maxiter": maxiter})
+    picked = [first.reshape(1, -1).detach()]
+    for i in range(1, q):
+        Xp = torch.cat(picked)
+        raw = local_raw_samples(bounds, torch.cat([X_best, Xp]), raw_samples, n_local, sd,
+                                seed + 100 + i, g)
+        picked.append(optimize_from_raw_samples(acq_for(Xp), bounds, raw, num_restarts, maxiter))
+    return torch.cat(picked)
+
+
 __all__ = [
     "FANTASY_NOISE",
     "MODES",
@@ -845,7 +951,9 @@ __all__ = [
     "draw_base_samples",
     "fantasize_fully_bayesian",
     "fantasize_network",
+    "greedy_batch_local_starts",
     "grid_value",
+    "local_raw_samples",
     "mixture_fantasy_condition",
     "propagate_mean",
     "fit_saas_node",
@@ -854,6 +962,7 @@ __all__ = [
     "mixture_mean_chol",
     "model_from_mcmc_samples",
     "network_qei_value",
+    "optimize_from_raw_samples",
     "point_estimate_model",
     "propagate",
     "subset_draws",

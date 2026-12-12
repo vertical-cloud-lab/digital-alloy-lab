@@ -396,3 +396,80 @@ def test_fantasy_normals_are_uncorrelated_across_nodes():
     a = draw_sobol_normal_samples(d=3, n=64, seed=0)[:, 0]
     b = draw_sobol_normal_samples(d=3, n=64, seed=62)[:, 0]
     assert torch.corrcoef(torch.stack([a, b]))[0, 1].abs() > 0.5  # the pitfall itself
+
+
+# ---------------------------------------------------------------------------
+# Local starts for the later greedy steps of a batch
+# ---------------------------------------------------------------------------
+
+
+def test_local_raw_samples_layout():
+    from benchmarks.partial_kgfn.mcmc_network import local_raw_samples
+    from botorch.utils.sampling import draw_sobol_samples
+
+    bounds = torch.tensor([[-1.0, -1.0, -1.0], [1.0, 1.0, 1.0]])
+    centers = torch.tensor([[0.2, -0.3, 0.99], [0.0, 0.5, -0.5]])
+    g = torch.Generator().manual_seed(0)
+    raw = local_raw_samples(bounds, centers, n_sobol=32, n_local=500, sd=0.025, sobol_seed=7, generator=g)
+    assert raw.shape == (32 + 2 * 500, 1, 3)
+    assert torch.equal(raw[:32, 0], draw_sobol_samples(bounds=bounds, n=32, q=1, seed=7).squeeze(-2))
+    loc = raw[32:, 0].reshape(2, 500, 3)
+    assert (loc >= -1).all() and (loc <= 1).all()  # clamped to the box
+    # sd 0.025 of the width (2) is 0.05, centered on each center (unclamped coordinates)
+    assert torch.allclose(loc[1].mean(0), centers[1], atol=0.01)
+    assert torch.allclose(loc[1].std(0), torch.full((3,), 0.05), rtol=0.15)
+
+
+def test_greedy_batch_local_starts_matches_the_orc_runs():
+    """The helper draws the same raw samples, in the same order, as the ORC runs'
+    ``pending_local`` (``orc/grad_check.py``), so it picks the same batch."""
+    from types import SimpleNamespace
+
+    from benchmarks.partial_kgfn.mcmc_network import greedy_batch_local_starts
+    from benchmarks.partial_kgfn.orc.grad_check import pending_local
+
+    dag, aii, models = _chain(K=2, M=3)
+    net = FullyBayesianNetwork(models, dag, aii, mode="aligned")
+    # Manu's box, [-1, 1]^d: the ORC code's sd of 0.05 is 0.025 of the width
+    prob = SimpleNamespace(bounds=torch.tensor([[-1.0, -1.0], [1.0, 1.0]]))
+    args = SimpleNamespace(n_mc=16, raw=16, restarts=2, maxiter=20)
+    X_best, x1 = torch.rand(4, 2), torch.rand(1, 2)
+
+    def acq_for(Xp):
+        acq = NetworkQLogEI(net, best_f=0.5, n_mc=args.n_mc, seed=11)
+        if Xp is not None:
+            acq.set_X_pending(Xp)
+        return acq
+
+    ref = pending_local(net, prob, 0.5, x1, X_best, 3, args, 11)
+    new = greedy_batch_local_starts(acq_for, prob.bounds, 3, X_best, first=x1, num_restarts=2,
+                                    raw_samples=16, seed=11, maxiter=20)
+    assert torch.equal(ref, new)
+
+
+def test_local_starts_find_a_narrow_peak_next_to_a_center():
+    """A narrow bump of acquisition value next to a center, with zero gradient elsewhere:
+    128 Sobol raw samples miss it, and the local raw samples land on it."""
+    from botorch.acquisition import AcquisitionFunction
+    from botorch.optim import optimize_acqf
+    from botorch.utils.transforms import t_batch_mode_transform
+
+    from benchmarks.partial_kgfn.mcmc_network import greedy_batch_local_starts
+
+    peak = torch.tensor([0.61, 0.27, 0.43, 0.88])
+
+    class Bump(AcquisitionFunction):
+        def __init__(self):
+            super().__init__(model=None)  # type: ignore[arg-type]
+
+        @t_batch_mode_transform(expected_q=1)
+        def forward(self, X):
+            return torch.exp(-((X[..., 0, :] - peak) ** 2).sum(-1) / (2 * 0.02**2))
+
+    bounds = torch.stack([torch.zeros(4), torch.ones(4)])
+    torch.manual_seed(0)
+    x_sobol, _ = optimize_acqf(Bump(), bounds=bounds, q=1, num_restarts=4, raw_samples=128)
+    assert float(Bump()(x_sobol.unsqueeze(0))) < 0.5
+    X_best = peak.unsqueeze(0) + 0.03  # an observed point near the bump
+    batch = greedy_batch_local_starts(lambda Xp: Bump(), bounds, 2, X_best, first=x_sobol, seed=0)
+    assert float(Bump()(batch[1:].unsqueeze(0))) > 0.99
