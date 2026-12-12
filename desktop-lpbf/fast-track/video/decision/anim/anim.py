@@ -185,6 +185,7 @@ class Clip:
         self.style = {}                                  # name -> (mute, opacity) where not the default
         self.cuts = {}                                   # name -> dict(kept=PolyData, gone=PolyData, a=opacity of gone)
         self.accent = frozenset()
+        self.base = {}                                   # name -> 0..1: ghosted for the whole shot (see ghost_shot)
         self.solid = {n for n, p in parts.items() if is_solid(p)}
         self.world = make_world(self.solid)
         self.rest_pairs = []
@@ -195,8 +196,13 @@ class Clip:
 
     # ---- frames
     def emit(self, step=None):
+        style = dict(self.style)
+        for n, g in self.base.items():                   # the shot's ghosts, under whatever the step sets itself
+            if n not in style and g > 1e-4:
+                op = self.parts[n].op
+                style[n] = (self.gm, op * (1 - g) + min(op, GHOST_OP) * g)
         self.frames.append(dict(cam=self.cam, X=dict(self.X), shown=frozenset(self.shown), gm=self.gm,
-                                style=dict(self.style), cuts={n: (id(c["kept"]), c["a"]) for n, c in self.cuts.items()},
+                                style=style, cuts={n: (id(c["kept"]), c["a"]) for n, c in self.cuts.items()},
                                 accent=self.accent, step=step))
 
     def hold(self, sec, step=None):
@@ -415,14 +421,15 @@ class Clip:
             ghost_i = [i for i, n in enumerate(names2) if n != "<group>" and n not in mate_names]
             ghost_names, occ = [], []
         else:
+            base_i = [idx[n] for n, g in self.base.items() if g > 0.99 and n in idx and n not in mate_names]
             if ghost is None:
-                occ = VZ.occluders(meshes2, a, cam, size=ID_SIZE, xforms=xf2)
+                occ = VZ.occluders(meshes2, a, cam, size=ID_SIZE, xforms=xf2, see_through=base_i)
                 ghost_names = [names2[j] for j, sh in occ if sh >= GHOST_SHARE and names2[j] not in mate_names
-                               and names2[j] not in self.cuts]
+                               and names2[j] not in self.cuts and names2[j] not in self.base]
                 occ = [(names2[j], round(float(sh), 3)) for j, sh in occ]
             else:
                 ghost_names, occ = list(ghost), []
-            ghost_i = [idx[n] for n in ghost_names if n in idx]
+            ghost_i = [idx[n] for n in ghost_names if n in idx] + base_i
         v = VZ.visibility(meshes2, a, cam, size=ID_SIZE, see_through=ghost_i, xforms=xf2)
         feats = []
         for (n, pts, nrm, _) in mates:
@@ -513,14 +520,53 @@ class Clip:
         self.dynamic |= set(made)
         return made
 
-    def cut_off(self, sec=RAMP):
+    def cut_off(self, sec=RAMP, names=None):
+        """The cut-away halves come back: every cut part, or only `names` (a part that is about to move)."""
+        sel = [n for n in (list(self.cuts) if names is None else names) if n in self.cuts]
+        if not sel:
+            return
         n_fr = max(1, int(round(sec * FPS)))
         for k in range(1, n_fr + 1):
-            for c in self.cuts.values():
-                c["a"] = ease(k / n_fr)
+            for n in sel:
+                self.cuts[n]["a"] = ease(k / n_fr)
             self.emit()
-        self._cut_keep = getattr(self, "_cut_keep", []) + [dict(c) for c in self.cuts.values()]
-        self.cuts = {}
+        self._cut_keep = getattr(self, "_cut_keep", []) + [dict(self.cuts[n]) for n in sel]
+        for n in sel:
+            del self.cuts[n]
+
+    # ---- ghosts for a whole shot
+    def region_occluders(self, lo, hi, cam, share=GHOST_SHARE, skip=()):
+        """Names of the parts that stand between the camera and a box-shaped region (lo, hi): each covers more than
+        `share` of the region's pixels. For a run of steps in one place seen from one camera."""
+        import pyvista as pv
+        box = pv.Box(bounds=(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])).triangulate()
+        names, meshes, xf = self.lists()
+        keep = [i for i, n in enumerate(names) if n not in skip]
+        names2 = [names[i] for i in keep] + ["<region>"]
+        meshes2 = [meshes[i] for i in keep] + [box]
+        xf2 = [xf[i] for i in keep] + [None]
+        occ = VZ.occluders(meshes2, len(names2) - 1, cam, size=ID_SIZE, xforms=xf2)
+        return [names2[j] for j, sh in occ if sh >= share and names2[j] not in self.cuts]
+
+    def ghost_shot_fn(self, names, to=1.0):
+        """fn for run(): `names` ghosted (to=1) or brought back (to=0) for the shot, over the run."""
+        names = [n for n in names if n in self.parts]
+        self.dynamic |= set(names)
+        g0 = {n: self.base.get(n, 0.0) for n in names}
+
+        def f(k, n_):
+            for nm in names:
+                self.base[nm] = g0[nm] + (to - g0[nm]) * ease(k / n_)
+                if to == 0.0 and k == n_:
+                    self.base.pop(nm, None)
+        return f
+
+    def ghost_shot(self, names, to=1.0, sec=RAMP):
+        names = [n for n in names if n in self.parts and (to > 0 or n in self.base)]
+        if names:
+            self.run(max(1, int(round(sec * FPS))), [self.ghost_shot_fn(names, to)])
+            self.notes.append(dict(t=round(self.t() - sec, 2), what="ghosted for the shot (20 % opacity)" if to else
+                                   "back to full opacity", names=names))
 
     # ---- a path for a group
     def rest_ok(self, group):

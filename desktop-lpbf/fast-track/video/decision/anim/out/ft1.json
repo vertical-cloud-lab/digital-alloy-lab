@@ -217,10 +217,13 @@
    "t": 10.7,
    "what": "the beam tube's centre half comes off sideways",
    "names": [
-    "Beam tube centre section, split, long (MK-10) (half 1)"
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "Surface thermocouples: beam tube, window ring (MON6)",
+    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)"
    ],
    "off": [
-    -53.0,
+    53.0,
     0.0,
     0.0
    ],
@@ -230,13 +233,10 @@
    "t": 10.7,
    "what": "the beam tube's centre half comes off sideways",
    "names": [
-    "Beam tube centre section, split, long (MK-10) (half 2)",
-    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
-    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
-    "Surface thermocouples: beam tube, window ring (MON6)"
+    "Beam tube centre section, split, long (MK-10) (half 1)"
    ],
    "off": [
-    53.0,
+    -53.0,
     0.0,
     0.0
    ],
@@ -356,10 +356,13 @@
    "t": 23.8,
    "what": "the beam tube's centre half goes back on",
    "names": [
-    "Beam tube centre section, split, long (MK-10) (half 1)"
+    "Beam tube centre section, split, long (MK-10) (half 2)",
+    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+    "Surface thermocouples: beam tube, window ring (MON6)",
+    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)"
    ],
    "off": [
-    53.0,
+    -53.0,
     -0.0,
     -0.0
    ],
@@ -369,13 +372,10 @@
    "t": 23.8,
    "what": "the beam tube's centre half goes back on",
    "names": [
-    "Beam tube centre section, split, long (MK-10) (half 2)",
-    "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
-    "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
-    "Surface thermocouples: beam tube, window ring (MON6)"
+    "Beam tube centre section, split, long (MK-10) (half 1)"
    ],
    "off": [
-    -53.0,
+    53.0,
     -0.0,
     -0.0
    ],
@@ -391,15 +391,15 @@
  "rest_overlaps_allowed": [
   {
    "t": 7.3,
-   "a": "Beam tube centre section, split, long (MK-10) (half 1)",
-   "b": "Beam tube centre section, split, long (MK-10) (half 2)",
-   "depth_mm": 3.38
-  },
-  {
-   "t": 7.3,
    "a": "Beam tube centre section, split, long (MK-10) (half 2)",
    "b": "Beam tube centre section, split, long (MK-10) (half 1)",
    "depth_mm": 3.56
+  },
+  {
+   "t": 7.3,
+   "a": "Beam tube centre section, split, long (MK-10) (half 1)",
+   "b": "Beam tube centre section, split, long (MK-10) (half 2)",
+   "depth_mm": 3.38
   }
  ],
  "contact_frames": [
