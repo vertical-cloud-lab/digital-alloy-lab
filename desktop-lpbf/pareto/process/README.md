@@ -21,7 +21,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
   defocused set all of it; Edmund's NIR II slide raises the transmission to 0.91.
 - **What to buy:** the Seoul laser with the used head, lens and card come to ≈ $7,000 expected ($6,500–8,000 with
   shipping and tax), the laser the longest at 1–4 weeks; the NIR II slides add ≈ $1,500
-  ([`out/purchase.md`](out/purchase.md)). The cooling run's recirculator (≈ $500) and the circuits are extra.
+  ([`out/purchase.md`](out/purchase.md)). The cooling run's recirculator (≈ $500) and the circuits are extra, and
+  the recirculator's 6 A fits neither of FT-1's two circuits in the controls run's plan (§8).
 - **Process:** defocus about 4 mm to a 110 µm spot, with the focus above the powder: AlSi10Mg 14.0 cm³/h at
   King 13, inside the published dense sets, and 316L 9.0 (estimate). A larger spot buys little, because the
   head's speed and then the laser's power cap the rate.
@@ -29,9 +30,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
   plate absorbs 60 % of the laser energy), the Ø40's density cubes 1.4 h. A used 200 W laser is about as fast to
   the first coupons, with a narrower window.
 - **Safety:** back reflection passes on every plate if the plates' offset from the lens axis stays along galvo 2
-  (k = 0.60; measure it with the guide laser). The safety gate's stalled-beam check passes every optic here with the
-  baseline's or the cube's aluminum beam catch. With the LSI hardwall's rated panels, f = 420 and the 2.5 mm
-  collimator fail it, and four chamber options' stainless catches fail it at 300 W with any optics.
+  (k = 0.60; measure it with the guide laser) and IPG's 5 mm beam reaches the head collimated (check the lens in the
+  hurrySCAN's input turret). The safety gate's stalled-beam check passes every optic here with the baseline's or the
+  cube's aluminum beam catch. With the LSI hardwall's rated panels, f = 420 and the 2.5 mm collimator fail it, and
+  four chamber options' stainless catches fail it at 300 W with any optics.
 - **One option worth weighing:** an air-cooled intelliSCAN III 20 (rated 1 kW, ≈ $1,500, listed new and open box)
   takes the water off the head and is 10–11 % faster in the model, at the cost of a 30/48 V supply, a new mount
   (its Y mirror within 24 mm of the lens's first surface, for the back-reflection margin, and IPG's collimator in
