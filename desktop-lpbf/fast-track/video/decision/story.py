@@ -148,14 +148,15 @@ def slides():
             ("longer hopper", "With a longer hopper, one build makes three sub-size tensile bars."),
         ]))
 
-    add("ft1v", "machine", "FT-1V carries the same bed into a vacuum cube: under 100 ppm oxygen", "clip",
-        dict(clip="ft1v", placeholder_s=20),
+    add("ft1v", "machine", "FT-1V moves the bed into a vacuum cube to get under 100 ppm oxygen", "clip",
+        dict(clip="ft1v", placeholder_s=20,                 # the step's own label needs two caption lines
+             captions={"ft1v-1": "The cassette (deck, bed, recoater and hopper) is carried in through the door"}),
         synced("ft1v", [
-            ("cassette", "FT-1V carries the same deck, bed and recoater, as one cassette, into a stock vacuum "
-                         "cube."),
-            ("@last", f"Pumping down before the argon fill brings oxygen under {F('o2.cube')} parts per million, "
-                   f"against {F('o2.box')[0]} to {F('o2.box')[1]:,} in the purged box. The cube takes only the "
-                   "40 millimeter bed."),
+            ("@start", "FT-1V swaps the box for a stock vacuum cube."),
+            ("cassette", "A smaller deck carries the 40 millimeter bed and a recoater in through the door, as one "
+                         "cassette. The three-bar bed does not fit."),
+            ("@last", f"Pumping down before the argon fill should bring oxygen under {F('o2.cube')} parts per "
+                      f"million, against {F('o2.box')[0]} to {F('o2.box')[1]:,} in the purged box."),
         ]))
 
     add("machine-cost", "machine", figs.machine_cost_title(), "chart",
@@ -254,8 +255,9 @@ def slides():
         synced("flat", [
             (None, f"The machine needs {F('pieces.total')} made pieces, each machined in the BYU shop as first "
                    "designed."),
-            (None, f"The flat redesign makes {F('pieces.flat')} of them from laser-cut plate, stacked and pinned. "
-                   "A vendor cuts them in days, and the shop finishes the fits and threads."),
+            (None, f"The flat redesign makes {F('pieces.flat')} of them from laser-cut plate, bent or stacked. "
+                   "A vendor cuts and taps them in days, and the shop still machines the bores and the turned "
+                   "parts."),
         ]))
 
     add("hours", "parts", figs.hours_title(), "chart", dict(fn="bars", args=figs.hours_args()),

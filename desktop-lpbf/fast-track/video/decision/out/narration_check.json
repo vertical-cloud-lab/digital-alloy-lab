@@ -33,16 +33,24 @@
  {
   "slide": "ft0",
   "passage": 0,
-  "ratio": 0.93,
-  "said": "The fast track grows in stages, and each stage works. In F T zero, the used laser, scan head and lens sit over a steel box, and the beam enters through a window in the lid.",
-  "heard": "The fast track grows in stages and each stage works. In FT-0, the used laser, scan head and lens sit over a steel box, and the beam enters through a window in the lid.",
+  "ratio": 1.0,
+  "said": "The fast track grows in stages, and each stage works.",
+  "heard": "The fast track grows in stages and each stage works.",
+  "differences": []
+ },
+ {
+  "slide": "ft0",
+  "passage": 1,
+  "ratio": 0.902,
+  "said": "In F T zero, the used laser, scan head and lens sit over a steel box, and the beam enters through a window in the lid.",
+  "heard": "In FT-0, the used laser, scan head and lens sit over a steel box, and the beam enters through a window in the lid.",
   "differences": [
    "f t zero -> ft 0"
   ]
  },
  {
   "slide": "ft0",
-  "passage": 1,
+  "passage": 2,
   "ratio": 0.88,
   "said": "Inside, a heated 40 millimeter plate goes into its well on a rod.",
   "heard": "Inside, a heated 40mm plate goes into its well on a rod.",
@@ -52,7 +60,7 @@
  },
  {
   "slide": "ft0",
-  "passage": 2,
+  "passage": 3,
   "ratio": 1.0,
   "said": "A slot nozzle and a collector carry an argon sheet across the bed.",
   "heard": "A slot nozzle and a collector carry an argon sheet across the bed.",
@@ -60,7 +68,7 @@
  },
  {
   "slide": "ft0",
-  "passage": 3,
+  "passage": 4,
   "ratio": 0.852,
   "said": "Powder is spread by hand. F T zero lays single tracks and pads, which proves the used laser chain while the sellers' return windows are still open.",
   "heard": "Powder is spread by hand. FT-0 lays single tracks and pads, which proves the used laser chain while the seller's return windows are still open.",
@@ -151,23 +159,32 @@
  {
   "slide": "ft1v",
   "passage": 0,
-  "ratio": 0.757,
-  "said": "F T one V carries the same deck, bed and re-coater, as one cassette, into a stock vacuum cube.",
-  "heard": "FT-1V carries the same deck, bed and recoder as one cassette into a stock vacuum cube. // //",
+  "ratio": 0.727,
+  "said": "F T one V swaps the box for a stock vacuum cube.",
+  "heard": "FT-1V swaps the box for a stock vacuum cube.",
   "differences": [
-   "f t one v -> ft 1v",
-   "re coater -> recoder"
+   "f t one v -> ft 1v"
   ]
  },
  {
   "slide": "ft1v",
   "passage": 1,
-  "ratio": 0.897,
-  "said": "Pumping down before the argon fill brings oxygen under 100 parts per million, against 100 to 1,000 in the purged box. The cube takes only the 40 millimeter bed.",
-  "heard": "Pumping down before the argon fill brings oxygen under 100 parts per million, against 100 to 1000 in the purged box. The cube takes only the 40mm bed.",
+  "ratio": 0.88,
+  "said": "A smaller deck carries the 40 millimeter bed and a re-coater in through the door, as one cassette. The three-bar bed does not fit.",
+  "heard": "A smaller deck carries the 40mm bed and a recoder in through the door as one cassette. The three-bar bed does not fit.",
   "differences": [
-   "1 000 -> 1000",
-   "40 millimeter -> 40mm"
+   "40 millimeter -> 40mm",
+   "re coater -> recoder"
+  ]
+ },
+ {
+  "slide": "ft1v",
+  "passage": 2,
+  "ratio": 0.933,
+  "said": "Pumping down before the argon fill should bring oxygen under 100 parts per million, against 100 to 1,000 in the purged box.",
+  "heard": "Pumping down before the argon fill should bring oxygen under 100 parts per million, against 100 to 1000 in the purged box.",
+  "differences": [
+   "1 000 -> 1000"
   ]
  },
  {
@@ -320,8 +337,8 @@
   "slide": "flat",
   "passage": 1,
   "ratio": 1.0,
-  "said": "The flat redesign makes 25 of them from laser-cut plate, stacked and pinned. A vendor cuts them in days, and the shop finishes the fits and threads.",
-  "heard": "The flat redesign makes 25 of them from laser cut plate, stacked and pinned. A vendor cuts them in days and the shop finishes the fits and threads.",
+  "said": "The flat redesign makes 25 of them from laser-cut plate, bent or stacked. A vendor cuts and taps them in days, and the shop still machines the bores and the turned parts.",
+  "heard": "The flat redesign makes 25 of them from laser cut plate, bent or stacked. A vendor cuts and taps them in days, and the shop still machines the bores and the turned parts.",
   "differences": []
  },
  {
@@ -527,12 +544,11 @@
  {
   "slide": "configs",
   "passage": 0,
-  "ratio": 0.884,
-  "said": "Six configurations cover the real choices. Configuration A is the plan as written: F T one, the used 400 watt laser, every piece machined at B Y U. B is the same with flat parts cut at rush speed. C, D and E change B's laser: the 200 watt backup, a 300 watt laser on 120 volts, or a new 500 watt laser. F moves the bed into the vacuum cube.",
-  "heard": "Six configurations cover the real choices. Configuration as the plan is written. FT1, the used 400 watt laser, every piece machined at BYU. B is the same with flat parts cut at rush speed. C, D, and E change bees laser. The 200 watt backup, a 300 watt laser on 120 volts or a new 500 watt laser. F moves the bed into the vacuum cube.",
+  "ratio": 0.906,
+  "said": "Six configurations cover the real choices. Configuration eh is the plan as written: F T one, the used 400 watt laser, every piece machined at B Y U. B is the same with flat parts cut at rush speed. C, D and E change B's laser: the 200 watt backup, a 300 watt laser on 120 volts, or a new 500 watt laser. F moves the bed into the vacuum cube.",
+  "heard": "Six configurations cover the real choices. Configuration A is the plan as written. FT1, the used 400 watt laser, every piece machined at BYU. B is the same with flat parts cut at rush speed. C, D and E change bees laser. The 200 watt backup, a 300 watt laser on 120 volts or a new 500 watt laser. F moves the bed into the vacuum cube.",
   "differences": [
-   "a is -> as",
-   "as -> is",
+   "eh -> a",
    "f t one -> ft1",
    "b y u -> byu",
    "b s -> bees"
@@ -541,15 +557,11 @@
  {
   "slide": "config-cost",
   "passage": 0,
-  "ratio": 0.874,
-  "said": "Cost first. The colors split the low estimate into bought parts, made parts and shop time, and the gray runs to the high estimate. Configurations A to D all come to about 44 to 62 and a half thousand dollars: the laser swaps nearly cancel. E adds its laser's unknown price, and the vacuum cube adds 5,000 dollars or more.",
-  "heard": "Cost first. The colors split the low estimate into bought parts, made parts in shop time, and the gray runs to the high estimate. Configurations at a D all come to about $44,000 to $62,000, the laser swaps nearly cancel. E adds its lasers unknown price, and the vacuum cube adds $5,000 or more.",
+  "ratio": 0.951,
+  "said": "Cost first. The colors split the low estimate into bought parts, made parts and shop time, and the gray runs to the high estimate. Configurations eh to D all come to about 44 to 62 and a half thousand dollars: the laser swaps nearly cancel. E adds its laser's unknown price, and the vacuum cube adds 5,000 dollars or more.",
+  "heard": "Cost first. The colors split the low estimate into bought parts, made parts and shop time, and the gray runs to the high estimate. Configurations A to D all come to about 44 to 62 and a half thousand dollars. The laser swaps nearly cancel. E adds its lasers unknown price, and the vacuum cube adds $5,000 or more.",
   "differences": [
-   "and -> in",
-   " -> at",
-   "to -> ",
-   " -> 000",
-   "and a half thousand dollars -> 000",
+   "eh -> a",
    "laser s -> lasers",
    "dollars -> "
   ]
@@ -557,22 +569,20 @@
  {
   "slide": "config-dates",
   "passage": 0,
-  "ratio": 0.969,
-  "said": "For first coupons, B and C come first, on January 6 at the earliest. Configuration A waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube comes about a month later.",
-  "heard": "For first coupons, B and C come first on January 6 at the earliest. Configuration awaits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube comes about a month later.",
+  "ratio": 0.98,
+  "said": "For first coupons, B and C come first, on January 6 at the earliest. Configuration eh waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube comes about a month later.",
+  "heard": "For first coupons, B and C come first on January 6 at the earliest. Configuration A waits for the shop. D waits for a purchase order and a laser shipped from abroad. E has no date until its laser is quoted. The vacuum cube comes about a month later.",
   "differences": [
-   "a waits -> awaits"
+   "eh -> a"
   ]
  },
  {
   "slide": "config-perf",
   "passage": 0,
-  "ratio": 0.979,
-  "said": "Performance barely separates them. With the dwell, every laser builds three bars in about five and a half hours. D needs only two ordinary circuits and no chiller. Only the vacuum cube brings oxygen under 100 parts per million, on four circuits and with the small bed only.",
-  "heard": "Performance barely separates them. With the dwell, every laser builds three bars in about five and a half hours. D needs only two ordinary circuits and no chiller. Only the vacuum cube brings oxygen under 100 parts per million on four circuits and with a small bed only.",
-  "differences": [
-   "the -> a"
-  ]
+  "ratio": 1.0,
+  "said": "Performance barely separates them. With the dwell, every laser builds three bars in about five and a half hours. D needs only two ordinary circuits and no chiller. Only the vacuum cube should bring oxygen under 100 parts per million, on four circuits and with the small bed only.",
+  "heard": "Performance barely separates them. With the dwell, every laser builds three bars in about five and a half hours. D needs only two ordinary circuits and no chiller. Only the vacuum cube should bring oxygen under 100 parts per million on four circuits and with the small bed only.",
+  "differences": []
  },
  {
   "slide": "recommend",
@@ -588,9 +598,9 @@
  {
   "slide": "recommend",
   "passage": 1,
-  "ratio": 0.95,
-  "said": "Either way: about 44 to 62 and a half thousand dollars, and first coupons on January 6 at the earliest. And ask I P G to quote the air-cooled 300 watt laser: the simulations make it the laser to keep.",
-  "heard": "Either way, about 44 to 62 and a half thousand dollars and first coupons on January 6 at the earliest and ask IPG to quote the air-cooled 300-watt laser. The simulations make it the laser to keep.",
+  "ratio": 0.955,
+  "said": "Either way: about 44 to 62 and a half thousand dollars, and first coupons on January 6 at the earliest. And ask I P G to quote the air-cooled 300 watt laser: it gives all the power the process can use, with no chiller.",
+  "heard": "Either way, about 44 to 62 and a half thousand dollars and first coupons on January 6 at the earliest and ask IPG to quote the air-cooled 300-watt laser. It gives all the power the process can use with no chiller.",
   "differences": [
    "i p g -> ipg"
   ]
@@ -599,13 +609,13 @@
   "slide": "otherwise",
   "passage": 0,
   "ratio": 0.954,
-  "said": "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. First coupons can wait ten to twelve weeks for a new laser, with no chiller and no electrical work: choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. And with two people free and no outside orders, configuration A works, about a week slower.",
-  "heard": "A different choice wins in five cases. The circuit is not free or the 400 watt unit is gone. Choose C. First coupons can wait 10 to 12 weeks for new laser with no chiller and no electrical work. Choose D. A new laser with a warranty, E. Oxygen under 100 parts per million from the first build. F and with two people free and no outside orders, configuration of works about a week slower.",
+  "said": "A different choice wins in five cases. The circuit is not free, or the 400 watt unit is gone: choose C. First coupons can wait ten to twelve weeks for a new laser, with no chiller and no electrical work: choose D. A new laser with a warranty: E. Oxygen under 100 parts per million from the first build: F. And with two people free and no outside orders, configuration eh works, about a week slower.",
+  "heard": "A different choice wins in five cases. The circuit is not free or the 400 watt unit is gone. Choose C. First coupons can wait 10 to 12 weeks for new laser with no chiller and no electrical work. Choose D. A new laser with a warranty, E. Oxygen under 100 parts per million from the first build. F and with two people free and no outside orders, configuration A works about a week slower.",
   "differences": [
    "ten -> 10",
    "twelve -> 12",
    "a -> ",
-   "a -> of"
+   "eh -> a"
   ]
  },
  {

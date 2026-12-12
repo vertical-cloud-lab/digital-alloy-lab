@@ -78,6 +78,8 @@ def title_band(img: Image.Image, title: str, sub: str | None = None, progress: f
         px = fit_px(title, "semibold", max_w, (52, 48, 46, 44))
         d.rectangle([0, 0, T.W, T.BAND], fill=T.SURFACE)
         put(d, (T.MARGIN, 34), title, px, "semibold", role="title", max_w=max_w)
+        if width(sub, 36, "regular") > max_w:       # a second line would run under the picture: shorten the caption
+            raise ValueError(f"{_CUR['slide']}: the caption needs more than one line: {sub!r}")
         put(d, (T.MARGIN, 34 + int(px * 1.36)), sub, 36, "regular", fill=T.INK2, max_w=max_w)
     else:
         one = [px for px in (56, 52, 48) if width(title, px, "semibold") <= max_w]

@@ -1,4 +1,4 @@
-| Configuration | Machine | Laser | Made parts | Cost | First coupons | cm³/h, Al / 316L | Three bars, with the dwell | Circuits, cooling | Oxygen |
+| Configuration | Machine | Laser | Made parts | Cost | First coupons | cm³/h, Al / 316L | Three bars, with the dwell | Circuits, cooling | Oxygen, expected |
 |---|---|---|---|---|---|---|---|---|---|
 | **A** As written | FT-1 | used 400 W | machined at BYU | $42,500–67,500 | Jan 12 to Feb 5 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |
 | **B** Flat and rush | FT-1 | used 400 W | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 13.7 / 9.7 | 5.6 h | 3, chiller | 100–1,000 ppm |

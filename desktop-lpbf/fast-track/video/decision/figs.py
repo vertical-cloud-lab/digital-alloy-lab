@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 
 import configs as CF
 import facts as FA
@@ -32,7 +33,7 @@ def answer_tiles():
         dict(label="Machine", value="FT-0, then FT-1", note="the Ø40 bed first; the three-bar bed after its gas check"),
         dict(label="Laser", value="used 400 W",
              note="if its seller has it and circuit 1PA-3,5 is free; otherwise the 200 W on 120 V"),
-        dict(label="Made parts", value="flat, cut at rush", note="the BYU shop finishes the fits"),
+        dict(label="Made parts", value="flat, cut at rush", note="the BYU shop machines the rest"),
     ], foot="The rest of the video shows why, and when a different choice would win.")
 
 
@@ -197,16 +198,27 @@ def hours_title():
     return f"Flat parts cut the shop time to first coupons from {me:.0f} to {fe:.0f} hours"
 
 
+def stay_machined_share():
+    """(hours, of hours, pieces) from the flat study's README: what is left in the shop with the flat parts."""
+    t = (FA.FT / "flat" / "README.md").read_text()
+    m = re.search(r"(\d+) of the (\d+) h, is the (\d+) pieces up to FT-1 that\s+stay\s+machined", t)
+    assert m, "flat/README.md no longer states the share of hours that stays machined"
+    return int(m.group(1)), int(m.group(2)), int(m.group(3))
+
+
 def hours_args():
     (_, fe, _), (_, me, _) = CF.flat_hours_fc()
     (_, te, _), (_, tm, _) = CF.flat_hours_t3()
+    kept_h, kept_of, kept_n = stay_machined_share()
+    assert kept_of == round(fe), (kept_of, fe)
     return dict(rows=[
         dict(label="Machined, to first coupons", value=me, text=f"{me:.0f} h"),
         dict(label="Flat, to first coupons", value=fe, emph=True, text=f"{fe:.0f} h"),
         dict(label="Machined, with the three-bar bed", value=tm, text=f"{tm:.0f} h"),
         dict(label="Flat, with the three-bar bed", value=te, emph=True, text=f"{te:.0f} h"),
     ], xlabel="Shop hours at the expected estimate", left=0.40,
-        note="Programming, setup and cutting in the BYU shop; the flat hours are the fits, threads and assembly.")
+        note=f"Shop hours on PR 266's allowances. With flat parts, {kept_h} of the {fe:.0f} h are the {kept_n} "
+             "pieces that stay machined.")
 
 
 def hours_narration():

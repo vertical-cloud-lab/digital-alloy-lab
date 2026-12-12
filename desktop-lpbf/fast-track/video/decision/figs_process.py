@@ -148,8 +148,10 @@ def config_slides(cs):
         kind="table",
         spec=dict(cols=["cm³/h, Al / 316L", "Three bars", "Circuits, cooling", "Oxygen"], label_w=400,
                   row_h=106, highlight_row=1, px=35, rows=rows,
-                  foot="Scan rate: AlSi10Mg simulated, 316L an estimate. Three bars: AlSi10Mg, with the dwell that "
-                       "holds the plate within 10 K. F adds a circuit for its vacuum pump."),
+                  foot="Rates: AlSi10Mg simulated, 316L an estimate. Three bars: AlSi10Mg, with the dwell that "
+                       "holds the plate within 10 K. Oxygen: expected levels. F: one more circuit, for its "
+                       "pump."),
         narration="Performance barely separates them. With the dwell, every laser builds three bars in about "
                   "five and a half hours. D needs only two ordinary circuits and no chiller. Only the vacuum cube "
-                  "brings oxygen under 100 parts per million, on four circuits and with the small bed only.")]
+                  "should bring oxygen under 100 parts per million, on four circuits and with the small bed "
+                  "only.")]

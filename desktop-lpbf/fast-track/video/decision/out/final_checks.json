@@ -1,0 +1,31 @@
+{
+ "file": "decision.mp4",
+ "seconds": 874.87,
+ "bytes": 66221539,
+ "video": "h264 High, 1920 x 1080, 30/1 fps, yuv420p",
+ "audio": "aac LC, 48000 Hz, 1 channel",
+ "loudness": {
+  "integrated_lufs": -16.3,
+  "range_lu": 3.3,
+  "true_peak_dbfs": -0.9
+ },
+ "black_stretches": [],
+ "heard_back": {
+  "words_meant": 2336,
+  "words_heard": 2252,
+  "match": 0.9516,
+  "differences": 83,
+  "differences_of_4_words_or_more": [
+   {
+    "meant": "c b one fifty four",
+    "heard": "cb 154"
+   },
+   {
+    "meant": "dollars j l c c n c",
+    "heard": "jlccnc"
+   }
+  ],
+  "last_speech_ends_s": 874.7,
+  "track_s": 874.9
+ }
+}

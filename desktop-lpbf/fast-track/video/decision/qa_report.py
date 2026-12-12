@@ -5,7 +5,8 @@ the camera gate on the final file, and what the composed video holds.
 
 Inputs: out/text_sizes.json (compose.py slides), out/narration_check.json (narrate.py check), anim/out/<clip>.json
 (anim.py: the joint's visible fraction against 0.70 and each mate's feature against 0.90), out/video_qa.json
-(PR 266's video_qa.py on the final MP4) and out/compose.json (compose.py video).
+(PR 266's video_qa.py on the final MP4), out/final_checks.json (final_checks.py on the final MP4) and
+out/compose.json (compose.py video).
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
-CLIPS = [("ft0", "FT-0"), ("ft1", "FT-1"), ("t3", "FT-1T3 bed swap"), ("ft1v", "FT-1V"), ("flat", "flat parts")]
+CLIPS = [("ft0", "FT-0"), ("ft1", "FT-1"), ("t3", "FT-1T3 bed swap"), ("ft1v", "FT-1V")]
 
 
 def load(p):
@@ -76,11 +77,48 @@ def main():
         L.append("")
     if not any_clip:
         L += ["No clip measured yet.", ""]
+    else:
+        L += ["### What the clips do not show", "",
+              "- **The hopper fades in at its place** in FT-1 and FT-1T3: the planner found no clear way in under "
+              "the lid at its 21 degree opening (the bracket meets the stage's shield).",
+              "- **FT-1's order under the box:** the clip clamps the rod-end block first and then brings the stage "
+              "in. The model's order of work (`cad/out/progression.md`) has the stage first.",
+              "- **The well blocks' checked path ends 5 mm over the box's rim.** The hand carry beyond that is "
+              "not drawn or checked, and the blocks only pass with the cover-slide holder off the lid.",
+              "- **FT-1V's cassette** was checked on its way in without the plate and rod, the deck screws, the "
+              "feedthrough tubes, the leads and the drop tube, which fade in afterwards.",
+              "- **Tubes, leads, cables and screws** fade in at the end of each clip instead of being laid along "
+              "their runs.", ""]
 
     vq = load(OUT / "video_qa.json")
     if vq:
+        lim = vq["limits"]
         L += ["## Camera gate on the final file (PR 266's `video_qa.py`)", "",
-              "```", json.dumps(vq.get("overall", vq), indent=1)[:3000], "```", ""]
+              f"Limits: at most {lim['jumps_per_min']:.0f} jumps a minute, {lim['jump_frame_share']:.0%} of frames "
+              f"jumping, a median steady run of at least {lim['median_run_s']:.0f} s, and a 95th-percentile camera "
+              f"speed of at most {lim['p95_speed_fw_s']} frame widths a second. The gate's picture mask is PR 266's "
+              "(3 to 74 % of the width, 9 to 80 % of the height), so here it covers the left three quarters of "
+              "the picture and the lower half of the title band. A cross-fade between two slides is not a jump.", "",
+              "| Chapter | Length, s | Jumps a minute | Median steady run, s | Frames with the camera moving | "
+              "95th-percentile speed, frame widths/s | Result |", "|---|---:|---:|---:|---:|---:|---|"]
+        for c in vq["chapters"] + [dict(vq["overall"], chapter="**Whole video**")]:
+            L.append(f"| {c['chapter']} | {c['seconds']:.0f} | {c['jumps_per_min']:.1f} | {c['median_run_s']:.1f} | "
+                     f"{c['moving_share']:.1%} | {c['p95_speed_fw_s']:.3f} | {'pass' if c['pass'] else '**fail**: ' + ', '.join(c['fails'])} |")
+        L.append("")
+
+    fc = load(OUT / "final_checks.json")
+    if fc:
+        ld, hb = fc["loudness"], fc["heard_back"]
+        L += ["## The final file (`final_checks.py`)", "",
+              f"- `{fc['file']}`: {fc['seconds']} s, {fc['bytes'] / 1e6:.1f} MB; video {fc['video']}; audio {fc['audio']}.",
+              f"- **Loudness:** {ld['integrated_lufs']} LUFS integrated (the mix aims at -16), range {ld['range_lu']} LU, "
+              f"true peak {ld['true_peak_dbfs']} dBFS.",
+              f"- **Black stretches of 0.3 s or more:** {len(fc['black_stretches']) or 'none'}.",
+              f"- **The whole track heard back** (faster-whisper base.en on the file's audio, against every passage "
+              f"in order): {hb['words_heard']} words heard for {hb['words_meant']} meant, match {hb['match']:.3f}, "
+              f"{hb['differences']} differences. Differences of four words or more: "
+              + ("; ".join(f"\"{d['meant']}\" heard as \"{d['heard']}\"" for d in hb["differences_of_4_words_or_more"])
+                 or "none") + f". Speech ends at {hb['last_speech_ends_s']} s of {hb['track_s']} s.", ""]
 
     cj = load(OUT / "compose.json")
     if cj:

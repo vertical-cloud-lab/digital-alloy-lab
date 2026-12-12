@@ -3,7 +3,7 @@
 B is the base. Every other configuration changes one thing, so a difference in the table has one cause:
 
     A  as written      FT-1 (Ø40 bed, then the three-bar bed), the planned used 400 W laser, every piece machined at BYU
-    B  flat and rush   A with the flat redesign cut at OSH Cut's Priority Rush (the shop does the fits)
+    B  flat and rush   A with the flat redesign cut at OSH Cut's Priority Rush (the shop machines what stays machined)
     C  200 W first     B with the refurbished 200 W backup on 120 V; a 500 W laser later
     D  300 W on 120 V  B with an air-cooled IPG YLR-300-AC (used, from abroad; new is by quote)
     E  new 500 W       B with a new PRC-made 500 W single-mode laser (by quote)
@@ -209,7 +209,7 @@ def shown_md():
         return c[0] if isinstance(c, tuple) else c
 
     cols = ["Configuration", "Machine", "Laser", "Made parts", "Cost", "First coupons", "cm³/h, Al / 316L",
-            "Three bars, with the dwell", "Circuits, cooling", "Oxygen"]
+            "Three bars, with the dwell", "Circuits, cooling", "Oxygen, expected"]
     md = ["| " + " | ".join(cols) + " |", "|---|---|---|---|---|---|---|---|---|---|"]
     for c in cs:
         fc = fc_text(c) + (" (estimate)" if c.get("fc_est") and c["fc"] else "")

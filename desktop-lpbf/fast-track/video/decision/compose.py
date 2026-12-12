@@ -98,7 +98,8 @@ def plan() -> dict:
                     at = wall + (st.get("t_start", c0) - c0 if steps else 0.0) + STEP_LEAD
                     seg["passages"].append({"text": p["text"], "at": at, "dur": d})
                     hold = max(0.0, (at + d + STEP_TAIL) - (wall + play))
-                entry = {"wall": wall, "c0": c0, "c1": c1, "hold": hold, "label": st.get("label", ""),
+                label = s["spec"].get("captions", {}).get(st.get("id"), st.get("label", ""))
+                entry = {"wall": wall, "c0": c0, "c1": c1, "hold": hold, "label": label,
                          "section": bool(st.get("section"))}
                 t_end = st.get("t_end")
                 if entry["label"] and t_end is not None and t_end > c0 and c1 - t_end > CAPTION_GAP:
