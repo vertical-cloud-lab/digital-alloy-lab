@@ -16,10 +16,10 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 | S1 | 11 | $925.78 | 5.3 | Dec 23 (day 9) | [`out/best.md`](out/best.md) |
 | S1 + S2 | 18 | $2,366.95 | 10.3 | Dec 28 (day 14) | same |
 | through FT-0 | 33 | $4,033.53 | 23.2 | Jan 4 (day 21) | same |
-| **through FT-1, the first print** | **43** | **$4,502.06** | **27.9** | **Jan 4 (day 21)** | same |
+| **through FT-1, the first print** | **43** | **$4,502.04** | **27.9** | **Jan 4 (day 21)** | same |
 | FT-1T3 add-on (T3 bed) | 22 | $2,385.69 | 15.1 | Jan 6 (day 23) | same |
 | FT-1V add-on | 14 | $3,885.59 | 4.5 | Jan 6 (day 23) | same |
-| all 79 pieces | 79 | $10,770.79 | 47.4 | Jan 6 (day 23) | same |
+| all 79 pieces | 79 | $10,770.77 | 47.4 | Jan 6 (day 23) | same |
 
 1. **Through FT-1, every made piece bought outside comes to $4,502 with 28 BYU hours**, each piece in hand by its
    need date ([`lean/README.md`](../../fast-track/lean/README.md)'s early-end dates). Each pick is the cheapest
@@ -31,11 +31,11 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 
    | every need date moved by | through FT-1, at the vendor's date | with 2 business days of slack |
    |---|---:|---:|
-   | −3 days | $7,160.18 | $7,688.32 |
-   | as planned | **$4,502.06** | $6,209.94 |
-   | +3 days | $4,497.37 | $4,502.06 |
-   | +5 days | $3,618.53 | $4,497.37 |
-   | +7 days or more | $3,618.53 | $3,618.53 |
+   | −3 days | $7,160.14 | $7,688.28 |
+   | as planned | **$4,502.04** | $6,209.92 |
+   | +3 days | $4,497.35 | $4,502.04 |
+   | +5 days | $3,618.51 | $4,497.35 |
+   | +7 days or more | $3,618.51 | $3,618.51 |
 
    The step is Xometry's economy tier, made abroad, which lands most CNC pieces on Dec 31. BYU is closed that day
    and on Jan 1, so the parts are in hand Jan 4. S1 and S2 (need Dec 30) miss economy and pay standard. With five
@@ -80,7 +80,7 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    (it stocks no 5/16″; the flat study made the same change for the third gusset, MK-09e) for $25.71 the pair at
    Standard, in hand Dec 17. The cheapest Xometry tier that met S1's date was standard at $264.42. BYU drills and
    taps the six edge holes (0.9 h with receiving). MK-15d, the AE sensor hold-down, is a 2 mm strip bent twice:
-   $23.71 at OSH Cut's Standby, in hand Jan 4, against $168.17 at Xometry economy, in hand Jan 6. Through FT-1 the
+   $23.69 at OSH Cut's Standby, in hand Jan 4, against $168.17 at Xometry economy, in hand Jan 6. Through FT-1 the
    two take $383 off the total and bring the last piece in from Jan 6 to Jan 4.
 6. **Nothing collides.** With the simplified pieces swapped in, `ft_checks.py`'s state runs find 0 clashes and 0
    beam hits in FT-0, FT-1 and FT-1 on the Ø40 bed ([`out/checks/checks_swap.md`](out/checks/checks_swap.md)).
@@ -122,12 +122,13 @@ $100.10 ([screenshot](out/catalog/twp_012X012S0230_36in.jpg)). Nothing was added
 "Access has been restricted" ([screenshot](out/catalog/mcmaster_85385T56_restricted.jpg)) and Online Metals a
 Cloudflare check ([screenshot](out/catalog/onlinemetals_cloudflare_check.jpg)), so both stopped there.
 
-OSH Cut (`oshcut_more.py`) was read 2026-12-12 at 08:19 UTC through its public REST API, which needs no account,
+OSH Cut (`oshcut_more.py`) was read 2026-12-12 at 08:19 UTC (MK-15d again at 08:47, from a STEP redrawn on the
+model's mold lines) through its public REST API, which needs no account,
 with the lean run's client ([`lean/oshcut_lean_cart.py`](../../fast-track/lean/oshcut_lean_cart.py): its
 `X-Requested-By` header and 2.2 s between requests). Each part got a draft cart of its own: MK-09g's outline as a
 DXF ([`out/flat/MK-09g-F.dxf`](out/flat/MK-09g-F.dxf)) and MK-15d bent, as a STEP
 ([`out/flat/MK-15d.step`](out/flat/MK-15d.step)). Then came `order/quote` for every lead option and
-`dfm_check` on each file. Both were found manufacturable, MK-15d with two warnings (under Limits). Nothing was
+`dfm_check` on each file. Both were found manufacturable, MK-15d with one warning (under Limits). Nothing was
 ordered. The record leaves out the cart links and part ids, because either opens the cart for anyone. A row's
 price is the one-part cart less OSH Cut's order charge (the `MP-order-oshcut-*` rows, added once per order),
 except at Standby, which has no order row and keeps the charge in. The prices hold until Dec 14, 17:30 UTC.
@@ -192,15 +193,23 @@ Run them in that order. The quotes themselves were run with
   ([`out/xometry/results/391-f-ports.json`](out/xometry/results/391-f-ports.json)). That line is the most likely
   to be re-priced at order.
 - **Economy at zero slack.** Through FT-1 at the planned dates, several picks arrive on the need date itself. With
-  two business days of slack the total is $6,209.94 (the table above).
+  two business days of slack the total is $6,209.92 (the table above).
 - **The flat parts' prices are from Dec 11** (the flat study's OSH Cut set cart and SendCutSend's configurator) and
   were not re-read here. OSH Cut's line prices leave out its order charge, which is added once. MK-09g and MK-15d,
   which the flat study didn't have, were read on Dec 12.
-- **MK-15d's STEP was rebuilt for OSH Cut** from fab's flat pattern (2.03 thick, 90° bends at inside R 2.03),
-  because the model's solid has sharp corners that OSH Cut can't unfold. Bent from that pattern, the bridge comes
-  out about 2 mm shorter across and 2 mm taller than the model's solid. OSH Cut also bends at its tooling's inside
-  R 1.12, and its DFM check warns of reduced flange support at one bend (the 8.2 mm tab). The price stands, but the
-  flat pattern should be checked against the bridge's 0.5 mm clearance under the block's top before ordering.
+- **Order MK-15d from this study's STEP, not from fab's flat pattern.** fab's pattern
+  ([`fab/out/dxf/MK-15d.dxf`](../../fast-track/fab/out/dxf/MK-15d.dxf), 76.61 long) takes t off each leg at a
+  bend where r + t is needed. Bent at r = t it comes out 2 mm longer at each bend end (tab 12.28, leg out 38.26,
+  leg down 33.13, against the model's 10.25, 34.2 and 31.1), and the bridge's top would stand 1.5 mm above the
+  block's top instead of 0.5 mm under it. That would eat half of the 3 mm the block leaves to the rod gland plate at
+  the top of the stroke. The quoted STEP ([`out/flat/MK-15d.step`](out/flat/MK-15d.step)) keeps the model's
+  outside faces at OSH Cut's own inside radius, 1.12 mm (flat 69.27). It lies inside the model's envelope except
+  24 mm³ on the inside of the bridge (2.03 mm sheet for the model's 2.0, and the bends' inside fillets), and it
+  clears the sensor by 0.5 mm, as drawn. A first read, from fab's pattern, was 2 to 4¢ dearer and is kept in the
+  record as superseded. The same formula is in fab's MK-12 and MK-17b patterns. The flat study's bent STEPs for those two,
+  which are the ones quoted, are drawn from the mold lines and are right. OSH Cut's one warning on MK-15d is
+  reduced flange support at one bend, most likely the tab's (7.1 mm straight, with the M3 hole in it); the part is
+  still marked manufacturable.
 - **The 3/8″ gussets are 20 % thicker than drawn.** That adds in-plane stiffness and takes none away, but MK-09's
   FEA was not re-run with them.
 - **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's

@@ -96,31 +96,38 @@
    "qty": 1,
    "material_sheet_id": 49,
    "geometry": {
-    "bbox_mm": [
-     38.26,
-     33.13,
-     10.0
-    ],
     "t_mm": 2.03,
-    "inside_r_mm": 2.03,
-    "flat_lengths_mm": {
-     "tab": 8.22,
-     "out": 30.14,
-     "down": 29.07,
-     "bend": 4.592
+    "inside_r_mm": 1.12,
+    "frame": "the model's (mon_parts.ae_hold_down): z 0 on the AE face",
+    "mold_lines_mm": {
+     "tab": 10.25,
+     "out": 34.2,
+     "down": 31.1
     },
-    "volume_mm3": 1512.3,
-    "flat_volume_mm3": 1504.5,
-    "model_bbox_mm": [
+    "straight_legs_mm": {
+     "tab": 7.1,
+     "out": 27.9,
+     "down": 27.95
+    },
+    "flat_length_mm": 69.27,
+    "fab_flat_length_mm": 76.614,
+    "fab_flat_bent_at_r_t_mm": {
+     "tab": 12.28,
+     "out": 38.26,
+     "down": 33.13,
+     "top_above_block_top": 1.53
+    },
+    "bbox_mm": [
      10.0,
      31.1,
-     40.2
-    ]
+     34.2
+    ],
+    "volume_mm3": 1363.3
    },
+   "read_utc": "2026-12-12T08:47:30Z",
    "type": "sheetMetal",
    "dfm_errors": [],
    "dfm_warnings": [
-    "bendRadiiAdjusted",
     "unsupportedBendsWarning"
    ],
    "warnings": [],
@@ -132,7 +139,7 @@
     "on_consignment": false
    },
    "bend_count": null,
-   "size": "1.506 in x 0.394 in x 1.304 in",
+   "size": "1.347 in x 0.394 in x 1.224 in",
    "thickness_in": 0.0799,
    "part_type": "sheetMetal",
    "n_bends": 2,
@@ -146,25 +153,25 @@
       "name": "Priority Rush",
       "ship_date": "2026-12-15",
       "business_days": 1,
-      "total_usd": 242.96
+      "total_usd": 242.92
      },
      {
       "name": "Expedited",
       "ship_date": "2026-12-16",
       "business_days": 2,
-      "total_usd": 197.96
+      "total_usd": 197.92
      },
      {
       "name": "Standard",
       "ship_date": "2026-12-17",
       "business_days": 3,
-      "total_usd": 32.96
+      "total_usd": 32.92
      },
      {
       "name": "Standby",
       "ship_date": "2026-12-31",
       "business_days": 11,
-      "total_usd": 23.71
+      "total_usd": 23.69
      }
     ],
     "prices_valid_until": "2026-12-14T17:30:00.000Z"
@@ -172,16 +179,10 @@
    "dfm_check": {
     "part_type": "sheetMetal",
     "material": "Aluminum 5052 H32",
-    "size": "38.26 mm x 10.00 mm x 33.13 mm",
+    "size": "34.20 mm x 10.00 mm x 31.10 mm",
     "bend_count": 2,
     "manufacturable": true,
     "findings": [
-     {
-      "severity": "warning",
-      "key": "bendRadiiAdjusted",
-      "title": "Bend radii adjusted",
-      "detail": "We automatically modified your model's bend radii to match our tooling\u2014see the table below for details.\n| This part | Your uploaded model\nSize | 38.26 mm x 10.00 mm x 33.13 mm | 38.26 mm x 10.00 mm x 33.13 mm\nThickness | 2.032 mm | 2.030 mm\nInner bend radius* | 1.118 mm | 2.030 mm\n* We automatically adjusted your part's bend radius to match our press brake tooling."
-     },
      {
       "severity": "warning",
       "key": "unsupportedBendsWarning",
@@ -189,8 +190,7 @@
       "detail": "1 bend has reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
      }
     ]
-   },
-   "dfm_check_read_utc": "2026-12-12T08:20:44Z"
+   }
   }
  },
  "notes": [],
@@ -242,6 +242,85 @@
    "path": "/api/dfm_check",
    "http": 200,
    "utc": "2026-12-12T08:20:44Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/partner/cart/create",
+   "http": 200,
+   "utc": "2026-12-12T08:47:37Z"
+  },
+  {
+   "method": "QUERY",
+   "path": "/api/arcify/get_json",
+   "http": 200,
+   "utc": "2026-12-12T08:47:39Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/order/quote",
+   "http": 200,
+   "utc": "2026-12-12T08:47:41Z"
+  },
+  {
+   "method": "POST",
+   "path": "/api/dfm_check",
+   "http": 200,
+   "utc": "2026-12-12T08:47:49Z"
   }
- ]
+ ],
+ "superseded": {
+  "MK-15d": [
+   {
+    "read_utc": "2026-12-12T08:19:25Z",
+    "geometry": {
+     "bbox_mm": [
+      38.26,
+      33.13,
+      10.0
+     ],
+     "t_mm": 2.03,
+     "inside_r_mm": 2.03,
+     "flat_lengths_mm": {
+      "tab": 8.22,
+      "out": 30.14,
+      "down": 29.07,
+      "bend": 4.592
+     },
+     "volume_mm3": 1512.3,
+     "flat_volume_mm3": 1504.5,
+     "model_bbox_mm": [
+      10.0,
+      31.1,
+      40.2
+     ]
+    },
+    "lead_options": [
+     [
+      "Priority Rush",
+      242.96,
+      "2026-12-15"
+     ],
+     [
+      "Expedited",
+      197.96,
+      "2026-12-16"
+     ],
+     [
+      "Standard",
+      32.96,
+      "2026-12-17"
+     ],
+     [
+      "Standby",
+      23.71,
+      "2026-12-31"
+     ]
+    ],
+    "dfm": [
+     "Bend radii adjusted",
+     "Reduced flange support"
+    ]
+   }
+  ]
+ }
 }

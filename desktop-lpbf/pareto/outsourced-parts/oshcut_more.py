@@ -3,14 +3,19 @@
 - MK-09g-F: the trapezoid gussets laser-cut from 3/8 in. 6061 plate, as the flat study did for their sibling MK-09e
   (OSH Cut has no 5/16 in. 6061). The three M5 holes in each gusset are all in its edges, so BYU drills and taps them
   on the drill press. The gusset is 9.53 thick instead of 7.94: checks_swap.py checks the extra 0.76 a side.
-- MK-15d: the AE sensor hold-down as drawn, a bent strip of 0.080 in. 5052-H32 (fab/parts.py's sheet route).
+- MK-15d: the AE sensor hold-down, a strip of 0.080 in. 5052-H32 bent twice, drawn on the vendor model's mold lines
+  (mon_parts.ae_hold_down) at OSH Cut's inside radius; not fab's flat pattern, which is 8.1 mm too long
+  (holddown_step).
 
 OSH Cut's public REST API (https://app.oshcut.com/api/openapi.json) needs no account and no key; this uses the lean
 run's client (fast-track/lean/oshcut_lean_cart.py: X-Requested-By, 2.2 s between requests, links and ids redacted).
 One part per cart, so the cart's total less OSH Cut's order charge (options.csv's MP-order-oshcut-* rows) is the
 part's line price. Nothing is ordered: a cart stays a draft until someone signs in and checks out.
 
-    python desktop-lpbf/pareto/outsourced-parts/oshcut_more.py
+    python desktop-lpbf/pareto/outsourced-parts/oshcut_more.py              # quote both, DFM-check both, write rows
+    python desktop-lpbf/pareto/outsourced-parts/oshcut_more.py quote MK-15d # re-quote the parts named, keep the rest
+    python desktop-lpbf/pareto/outsourced-parts/oshcut_more.py dfm          # re-run the DFM check only
+    python desktop-lpbf/pareto/outsourced-parts/oshcut_more.py rows         # rewrite the rows from the saved record
         -> out/flat/MK-09g-F.dxf, out/flat/MK-15d.step, out/oshcut/oshcut_more.json, out/oshcut_options.csv
 """
 from __future__ import annotations
@@ -56,47 +61,83 @@ def gusset_dxf():
                       drawn_t_mm=round(2 * t, 2), cut_t_mm=9.525)
 
 
-def holddown_step():
-    """MK-15d as a true sheet-metal solid. The piece's own solid is the monitoring vendor model's (sharp corners), which
-    OSH Cut cannot unfold ('Volume error is too high'), so this one is built from the piece's flat pattern (pc.sheet):
-    the strip bent up (tab), over (leg out) and down (leg down), both bends 90 deg at inside R = t, holes as drawn."""
+R_OSH_5052_080 = 1.12      # OSH Cut's inside bend radius for 0.080 in. 5052 (its DFM check, 2026-12-12: "Inner bend radius
+#                            1.118 mm" for this part), so the STEP is what its press brake makes
+
+
+def _bridge(t, r, y0, y1, U, y_end, holes, w=10.0):
+    """a strip bent up (tab), over (leg out) and down (leg down) in the model's frame: u = the model's z (0 on the AE
+    face), v = the model's y (+y up), width along x centered. Mold lines: the tab's outer face at u 0 from v y0 (its free
+    end) to the top's outer face at v y1; the leg out's outer face at v y1 from u 0 to U; the leg down's outer face at u
+    U from v y1 down to y_end. Both bends 90 deg, inside radius r. holes: (leg, v, d), drilled across the leg."""
     import math
-    pc = PT.mk15_ae_hold_down()
-    sh = pc.sheet
-    t, v3 = sh["thickness"], sh["outline"][2][1]
-    ba = sh["bends"][0]["allowance"]
-    r = sh["bends"][0]["inside_r"]
-    a = sh["bends"][0]["v"] - ba / 2                    # the tab's flat length (from its free end to the first bend)
-    b = sh["bends"][1]["v"] - ba / 2 - a - ba           # the leg out's flat length
-    c = v3 - (a + ba + b + ba)                          # the leg down's flat length
-    w = sh["outline"][1][0] - sh["outline"][0][0]       # strip width
     k = 1 / math.sqrt(2)
     R = r + t
-    c1, c2 = (t + r, a), (t + r + b, a)                # bend centers; u across, v up
-    prof = (cq.Workplane("XY").moveTo(0, 0).lineTo(t, 0).lineTo(t, a)
-            .threePointArc((c1[0] - r * k, a + r * k), (t + r, a + r))
-            .lineTo(t + r + b, a + r)
-            .threePointArc((c2[0] + r * k, a + r * k), (t + 2 * r + b, a))
-            .lineTo(t + 2 * r + b, a - c).lineTo(2 * t + 2 * r + b, a - c).lineTo(2 * t + 2 * r + b, a)
-            .threePointArc((c2[0] + R * k, a + R * k), (t + r + b, a + R))
-            .lineTo(t + r, a + R)
-            .threePointArc((c1[0] - R * k, a + R * k), (0, a))
+    c1, c2 = (R, y1 - R), (U - R, y1 - R)              # the bends' centers
+    prof = (cq.Workplane("XY").moveTo(0, y0).lineTo(t, y0).lineTo(t, c1[1])
+            .threePointArc((c1[0] - r * k, c1[1] + r * k), (R, y1 - t))
+            .lineTo(c2[0], y1 - t)
+            .threePointArc((c2[0] + r * k, c2[1] + r * k), (U - t, c2[1]))
+            .lineTo(U - t, y_end).lineTo(U, y_end).lineTo(U, c2[1])
+            .threePointArc((c2[0] + R * k, c2[1] + R * k), (c2[0], y1))
+            .lineTo(c1[0], y1)
+            .threePointArc((c1[0] - R * k, c1[1] + R * k), (0, c1[1]))
             .close())
-    solid = prof.extrude(w).val()
-    (hx1, hv1, hd1), (hx2, hv2, hd2) = sh["holes"]
-    tab_hole = cq.Solid.makeCylinder(hd1 / 2, 3 * t, cq.Vector(-t, hv1, w / 2 + hx1), cq.Vector(1, 0, 0))
-    leg_hole = cq.Solid.makeCylinder(hd2 / 2, 3 * t, cq.Vector(t + 2 * r + b - t, (a - c) + (v3 - hv2), w / 2 + hx2),
-                                     cq.Vector(1, 0, 0))
-    solid = solid.cut(tab_hole).cut(leg_hole)
-    vol_flat = w * v3 * t - math.pi * (hd1 ** 2 + hd2 ** 2) / 4 * t
+    solid = prof.extrude(w).val().translate(cq.Vector(0, 0, -w / 2))      # sketch x = u, y = v, z = width
+    for leg, v, dia in holes:
+        u0 = -t if leg == "tab" else U - 2 * t
+        solid = solid.cut(cq.Solid.makeCylinder(dia / 2, 3 * t, cq.Vector(u0, v, 0), cq.Vector(1, 0, 0)))
+    # to the model's frame: sketch (u, v, width) -> model (x = -width, y = v, z = u): -90 deg about y (the strip is
+    # symmetric across its width, so the sign of x doesn't matter)
+    return solid.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 1, 0), -90)
+
+
+def holddown_dims():
+    """the hold-down's mold lines, as cad/vendor/monitoring/mon_parts.py ae_hold_down draws them (and fab's
+    mk15_ae_hold_down calls it)"""
+    ae = PT.M.MOP.AE
+    y_top = PT.P["blk_h"] - 14.4
+    hb = ae["h"] + 1.0
+    return dict(y0=ae["d"] / 2 + 0.5, y1=y_top - 0.5, U=hb + 2.0, y_end=-6.0, y_top=y_top, hb=hb)
+
+
+def holddown_step():
+    """MK-15d as a true sheet-metal solid on the model's mold lines. The piece's own solid is the vendor model's
+    (square corners), which OSH Cut cannot unfold ('Volume error is too high'); and fab's flat pattern (pc.sheet) takes
+    t off each leg at a bend where r + t is needed, so bent at r = t it comes out 2.03 longer per bend end (the top
+    1.5 above the block's top instead of 0.5 under). This one keeps the model's outside faces: tab 10.25 from its foot
+    to the top, leg out 34.2 from the AE face, leg down 31.1, 2.03 thick (0.080 in.), inside radius OSH Cut's 1.12;
+    the M3 hole 3.2 above the tab's foot and the M4 thumbscrew's hole on the sensor's axis (as the model)."""
+    pc = PT.mk15_ae_hold_down()
+    g = holddown_dims()
+    t = pc.sheet["thickness"]
+    holes = [("tab", g["y0"] + 3.2, pc.sheet["holes"][0][2]), ("down", 0.0, pc.sheet["holes"][1][2])]
+    solid = _bridge(t, R_OSH_5052_080, g["y0"], g["y1"], g["U"], g["y_end"], holes)
     path = FLAT / "MK-15d.step"
     cq.exporters.export(cq.Workplane().add(solid), str(path))
+    # against fab's flat pattern, bent at its own r = t (what fab/out/dxf/MK-15d.dxf would make)
+    sh = pc.sheet
+    ba = sh["bends"][0]["allowance"]
+    a_ = sh["bends"][0]["v"] - ba / 2
+    b_ = sh["bends"][1]["v"] - ba / 2 - a_ - ba
+    c_ = sh["outline"][2][1] - (a_ + ba + b_ + ba)
+    R_ = sh["bends"][0]["inside_r"] + t
+    fab_bent = dict(tab=round(a_ + R_, 2), out=round(b_ + 2 * R_, 2), down=round(c_ + R_, 2),
+                    top_above_block_top=round(g["y0"] + a_ + R_ - g["y_top"], 2))
+    # the straight legs and the flat length on these mold lines, with OSH Cut's radius (k 0.44 as fab)
+    import math
+    R = R_OSH_5052_080 + t
+    ba_osh = math.radians(90) * (R_OSH_5052_080 + 0.44 * t)
+    legs = dict(tab=g["y1"] - g["y0"] - R, out=g["U"] - 2 * R, down=g["y1"] - g["y_end"] - R)
     bb = solid.BoundingBox()
-    return path, dict(bbox_mm=(round(bb.xlen, 2), round(bb.ylen, 2), round(bb.zlen, 2)), t_mm=t, inside_r_mm=r,
-                      flat_lengths_mm=dict(tab=round(a, 2), out=round(b, 2), down=round(c, 2), bend=round(ba, 3)),
-                      volume_mm3=round(solid.Volume(), 1), flat_volume_mm3=round(vol_flat, 1),
-                      model_bbox_mm=[round(x, 2) for x in (pc.solid.BoundingBox().xlen, pc.solid.BoundingBox().ylen,
-                                                           pc.solid.BoundingBox().zlen)])
+    return path, dict(t_mm=t, inside_r_mm=R_OSH_5052_080, frame="the model's (mon_parts.ae_hold_down): z 0 on the AE face",
+                      mold_lines_mm=dict(tab=round(g["y1"] - g["y0"], 2), out=round(g["U"], 2),
+                                         down=round(g["y1"] - g["y_end"], 2)),
+                      straight_legs_mm={k: round(v, 2) for k, v in legs.items()},
+                      flat_length_mm=round(sum(legs.values()) + 2 * ba_osh, 2),
+                      fab_flat_length_mm=sh["outline"][2][1], fab_flat_bent_at_r_t_mm=fab_bent,
+                      bbox_mm=(round(bb.xlen, 2), round(bb.ylen, 2), round(bb.zlen, 2)),
+                      volume_mm3=round(solid.Volume(), 1))
 
 
 def dfm_check(path, mid):
@@ -125,7 +166,33 @@ def save(res):
     (OUT / "oshcut" / "oshcut_more.json").write_text(text)
 
 
-def main(mode=""):
+def quote_part(p, res):
+    out = dict(file=p["file"], qty=p["qty"], material_sheet_id=p["mid"], geometry=p["info"],
+               read_utc=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    try:
+        c = L.create([dict(pid=p["vid"], file=p["file"], path=p["path"], mid=p["mid"], qty=p["qty"])])
+        if not c.get("success", True) or not c.get("order_guid"):
+            raise RuntimeError(f"cart create failed: {json.dumps(L.redact(c))[:300]}")
+        pr = c["parts"][0]
+        out.update(type=pr.get("type"), dfm_errors=pr.get("dfm_errors"), dfm_warnings=pr.get("dfm_warnings"),
+                   warnings=pr.get("warnings"))
+        s = L.summary(pr["part_id"])
+        out.update(material=s.get("material"), bend_count=s.get("bend_count"), size=s.get("size"),
+                   thickness_in=s.get("model_thickness_in"), part_type=s.get("part_type"),
+                   n_bends=len(s.get("bends") or []), n_holes=len(s.get("holes") or []),
+                   manufacturable=s.get("manufacturable"), findings=s.get("findings"))
+        out["quote"] = L.quote(c["order_guid"])
+    except Exception as e:                           # stop this part at the first failure; keep what was read
+        out["error"] = str(e)[:400]
+        res["notes"].append(f"{p['vid']}: stopped: {str(e)[:200]}")
+    try:
+        out["dfm_check"] = dfm_check(p["path"], p["mid"])
+    except Exception as e:
+        res["notes"].append(f"{p['vid']}: dfm_check: {str(e)[:200]}")
+    res["parts"][p["vid"]] = out
+
+
+def main(mode="", only=()):
     FLAT.mkdir(parents=True, exist_ok=True)
     (OUT / "oshcut").mkdir(exist_ok=True)
     g_path, g_info = gusset_dxf()
@@ -136,6 +203,20 @@ def main(mode=""):
                   info=h_info, bends=2)]
     if mode == "rows":                               # rewrite the rows from the saved record: no requests
         res = json.loads((OUT / "oshcut" / "oshcut_more.json").read_text())
+    elif mode == "quote":                            # re-quote the parts named, keep the others' saved records
+        res = json.loads((OUT / "oshcut" / "oshcut_more.json").read_text())
+        for p in parts:
+            if p["vid"] in only:
+                old = res["parts"].get(p["vid"])
+                quote_part(p, res)
+                if old and "quote" in old:
+                    res.setdefault("superseded", {}).setdefault(p["vid"], []).append(
+                        dict(read_utc=old.get("read_utc", res["read_utc"]), geometry=old.get("geometry"),
+                             lead_options=[(o["name"], o["total_usd"], o["ship_date"])
+                                           for o in old["quote"].get("lead_options", [])],
+                             dfm=[f["title"] for f in (old.get("dfm_check") or {}).get("findings") or []]))
+        res["log"] = res.get("log", []) + L.LOG
+        save(res)
     elif mode == "dfm":
         res = json.loads((OUT / "oshcut" / "oshcut_more.json").read_text())
         for p in parts:
@@ -148,30 +229,8 @@ def main(mode=""):
     else:
         res = dict(read_utc=dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"), parts={}, notes=[])
         for p in parts:
-            out = dict(file=p["file"], qty=p["qty"], material_sheet_id=p["mid"], geometry=p["info"])
-            try:
-                c = L.create([dict(pid=p["vid"], file=p["file"], path=p["path"], mid=p["mid"], qty=p["qty"])])
-                if not c.get("success", True) or not c.get("order_guid"):
-                    raise RuntimeError(f"cart create failed: {json.dumps(L.redact(c))[:300]}")
-                pr = c["parts"][0]
-                out.update(type=pr.get("type"), dfm_errors=pr.get("dfm_errors"), dfm_warnings=pr.get("dfm_warnings"),
-                           warnings=pr.get("warnings"))
-                s = L.summary(pr["part_id"])
-                out.update(material=s.get("material"), bend_count=s.get("bend_count"), size=s.get("size"),
-                           thickness_in=s.get("model_thickness_in"), part_type=s.get("part_type"),
-                           n_bends=len(s.get("bends") or []), n_holes=len(s.get("holes") or []),
-                           manufacturable=s.get("manufacturable"), findings=s.get("findings"))
-                out["quote"] = L.quote(c["order_guid"])
-            except Exception as e:                       # stop this part at the first failure; keep what was read
-                out["error"] = str(e)[:400]
-                res["notes"].append(f"{p['vid']}: stopped: {str(e)[:200]}")
-            res["parts"][p["vid"]] = out
+            quote_part(p, res)
         res["log"] = L.LOG
-        for p in parts:                                  # the DFM check in the website's wording
-            try:
-                res["parts"][p["vid"]]["dfm_check"] = dfm_check(p["path"], p["mid"])
-            except Exception as e:
-                res["notes"].append(f"{p['vid']}: dfm_check: {str(e)[:200]}")
         save(res)
 
     # rows: the line price is the one-part cart less OSH Cut's order charge at that lead option. The order charge is
@@ -224,18 +283,20 @@ def main(mode=""):
                 source_url=("https://app.oshcut.com/api (public API, no account; the cart's link is left out because "
                             "it opens the cart for anyone); desktop-lpbf/pareto/outsourced-parts/out/oshcut/"
                             f"oshcut_more.json; desktop-lpbf/pareto/outsourced-parts/out/flat/{p['file']}"),
-                read_utc=res["read_utc"],
+                read_utc=o.get("read_utc", res["read_utc"]),
                 notes=(f"one-part cart ${lo_['total_usd']:.2f}" + (f" less OSH Cut's order charge "
                        f"${fee[key]:.2f} (add MP-order-oshcut-{key} once per order)" if has_fee else
                        " with the order charge in it (no Standby order row)") +
                        f"; ships {lo_['ship_date'][:10]} ({lo_.get('business_days')} business days), in hand the "
                        f"next business day; prices valid until {str(q.get('prices_valid_until', '?'))[:16]} UTC; "
                        "shipping and Utah tax at checkout (not shown)" + (
-                       "; the STEP was rebuilt from fab's flat pattern (pc.sheet: 2.03 thick, 90 deg bends at inside "
-                       "R 2.03), because the model's solid (mon_parts.ae_hold_down) has sharp corners that OSH Cut "
-                       "cannot unfold; OSH Cut bends at its tooling's inside R 1.12 and warns of reduced flange support "
-                       "at one bend (manufacturable; check the bridge's 0.5 clearance under the block's top on the "
-                       "first part)" if p["pid"] == "MK-15d" else ""))))
+                       "; the STEP is the model's bridge (mon_parts.ae_hold_down: tab 10.25, leg out 34.2, leg down "
+                       "31.1 outside) bent at OSH Cut's inside R 1.12 from 0.080 in. sheet, flat 69.27; not fab's flat "
+                       "pattern (fab/out/dxf/MK-15d.dxf, 76.61 long), which takes t off each leg at a bend where "
+                       "r + t is needed and bends 1.5 above the block's top; order from this STEP" + (
+                       "; OSH Cut's DFM: " + ", ".join(f["title"] for f in (o.get("dfm_check") or {}).get("findings")
+                                                      or []) if (o.get("dfm_check") or {}).get("findings") else "")
+                       if p["pid"] == "MK-15d" else ""))))
     write_csv(OUT / "oshcut_options.csv", rows, COLS)
     for p in parts:
         o = res["parts"][p["vid"]]
@@ -246,4 +307,4 @@ def main(mode=""):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "")
+    main(sys.argv[1] if len(sys.argv) > 1 else "", tuple(sys.argv[2:]))

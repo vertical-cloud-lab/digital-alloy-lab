@@ -34,7 +34,7 @@
  },
  "through FT-1 (first print)": {
   "n": 43,
-  "usd": 4499.51,
+  "usd": 4499.49,
   "order_fees": 2.55,
   "byu_h": 27.88,
   "lead_days": 21,
@@ -65,7 +65,7 @@
  },
  "all 79 pieces": {
   "n": 79,
-  "usd": 10768.24,
+  "usd": 10768.22,
   "order_fees": 2.55,
   "byu_h": 47.44,
   "lead_days": 23,
@@ -76,7 +76,7 @@
  },
  "floor: through FT-1 (first print)": {
   "n": 43,
-  "usd": 2783.02,
+  "usd": 2783.0,
   "order_fees": 38.75,
   "byu_h": 26.17,
   "lead_days": 21,
@@ -88,7 +88,7 @@
  },
  "floor: all 79 pieces": {
   "n": 79,
-  "usd": 7810.22,
+  "usd": 7810.2,
   "order_fees": 38.75,
   "byu_h": 48.64,
   "lead_days": 23,
