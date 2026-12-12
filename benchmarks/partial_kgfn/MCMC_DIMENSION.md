@@ -169,7 +169,9 @@ EIFN is scored by the simple regret of the best observed final output. pKGFN is 
 recommended point, since a partial evaluation yields no final output: the maximizer, over 1024 fixed
 Sobol points and the initial design, of the network's plug-in posterior mean averaged over
 configurations. Wall-clock time counts the NUTS refits and the acquisition, on 2 threads, after the
-shared initial fit.
+shared initial fit. Each curve stops at the end of that method's shortest run, in cost or in time,
+so every point on it averages all 12 seeds; the table gives each run's own final values, which is
+why pKGFN's final regret in the table sits below the ends of its curves.
 
 ![Simple regret against cumulative cost and wall-clock time, EIFN and pKGFN, MC pending points vs. fantasy models](figures/mcmc_batch_regret.png)
 
