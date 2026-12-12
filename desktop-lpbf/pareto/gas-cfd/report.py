@@ -23,8 +23,9 @@ def study_table(name: str) -> str:
     st = json.loads((OUT / "studies" / f"{name}.json").read_text())
     L = st["levels"]
     have = [l for l in ("xcoarse", "coarse", "medium", "fine") if l in L]
-    hdr = "| metric | " + " | ".join(f"{l} ({L[l]['cells']:,} cells)" for l in have) + " | convergence | GCI fine |\n"
-    hdr += "|---|" + "---|" * len(have) + "---|---|\n"
+    hdr = "| metric | " + " | ".join(f"{l} ({L[l]['cells']:,} cells)" for l in have) + \
+        " | convergence | GCI fine (Celik; Roy) | extrapolated |\n"
+    hdr += "|---|" + "---|" * len(have) + "---|---|---|\n"
     rows = []
     g = st.get("gci", {})
     for k, lab, sc, nd in SHOW:
@@ -33,10 +34,17 @@ def study_table(name: str) -> str:
         vals = [f"{L[l]['metrics'][k] * sc:.{nd}f}" for l in have]
         gg = g.get(k, {})
         kind = gg.get("kind", "")
-        gci = f"{100 * gg['gci_fine']:.1f} %" if gg.get("gci_fine") is not None else "–"
+        gci = "–"
+        ext = "–"
+        if gg.get("gci_fine") is not None:
+            gci = f"{100 * gg['gci_fine']:.1f} %"
+            if gg.get("gci_fine_roy") is not None:
+                gci += f"; {100 * gg['gci_fine_roy']:.1f} %"
+            if gg.get("f_ext") is not None:
+                ext = f"{gg['f_ext'] * sc:.{nd}f}"
         if gg.get("p") is not None and gg.get("gci_fine") is not None:
             kind += f" (p {gg['p']:.2f})"
-        rows.append(f"| {lab} | " + " | ".join(vals) + f" | {kind} | {gci} |")
+        rows.append(f"| {lab} | " + " | ".join(vals) + f" | {kind} | {gci} | {ext} |")
     extra = []
     for l in have:
         extra.append(f"{l}: p residual {L[l].get('p_residual_last')}, y+ max {L[l].get('yplus_floor_max')}, "

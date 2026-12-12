@@ -86,11 +86,12 @@ def summarize(name: str):
         c3, m2, f1 = have[-3:]              # the three finest meshes run
         L = out["levels"]
         out["gci_levels"] = [f1, m2, c3]
+        dim = 2 if next(iter(ms.values()))["spec"].get("mode") == "2d" else 3
         out["gci"] = {}
         for k in L[f1]["metrics"]:
             if all(k in L[l]["metrics"] for l in (f1, m2, c3)):
                 out["gci"][k] = G.gci(L[f1]["metrics"][k], L[m2]["metrics"][k], L[c3]["metrics"][k],
-                                      L[f1]["cells"], L[m2]["cells"], L[c3]["cells"])
+                                      L[f1]["cells"], L[m2]["cells"], L[c3]["cells"], dim=dim)
     spec = next(iter(ms.values()))["spec"] if ms else {}
     out["spec"] = spec
     OUT.mkdir(parents=True, exist_ok=True)

@@ -101,7 +101,7 @@ HW.append(dict(
                 SIB + " (MP-MK-27a-xometry-standard)", "2026-12-11T17:38:38Z"),
            part("Xometry", "MK-27c collector body (CNC 6061, standard tier)", 1, 421.14, 421.14, 459.04, (9, 9, 15), "quote",
                 SIB + " (MP-MK-27c-xometry-standard)", "2026-12-11T17:38:38Z")] + P_peek() + P_ref_screens(),
-    lpm=86, metrics_extra=REPO_FIX2,
+    lpm=86, metrics_extra=REPO_FIX2, supply=("repo", 3420.0),
     byu_hours=2.5, byu_note="cut and stack the three screens and two spacers (0.83 h, flat/README.md), press the pin "
     "(0.1 h), fit, seal and check (about 1.5 h, estimate)",
     family="REF"))
@@ -114,7 +114,7 @@ HW.append(dict(
                 PRINTED + "; " + SIB + " (MP-MK-27a-print-craftcloud-alsi10mg-dmls-fastest)", "2026-12-11", taxed=False),
            part("Craftcloud (GLINK TECHNOLOGY)", "MK-27c collector body, DMLS AlSi10Mg", 1, 81.75, 81.75, 89.93, (9, 11, 15),
                 "quote", PRINTED, "2026-12-11")] + P_peek() + P_ref_screens(),
-    lpm=86, metrics_extra=REPO_FIX2,
+    lpm=86, metrics_extra=REPO_FIX2, supply=("repo", 3420.0),
     byu_hours=4.5, byu_note="face the two bases, ream the holes and tap (about 1 h a part, printed/README.md), screens "
     "and pin (0.9 h), fit and check (1.5 h, estimate)",
     family="REF"))
@@ -126,7 +126,7 @@ HW.append(dict(
                 SIB + " (MP-MK-27a-jlccnc-standard)", "2026-12-11T04:12:14Z"),
            part("JLCCNC", "MK-27c collector body (CNC 6061)", 1, 43.61, 43.61, 65.41, (14, 15, 21), "quote",
                 SIB + " (MP-MK-27c-jlccnc-standard)", "2026-12-11T04:12:14Z")] + P_peek() + P_ref_screens(),
-    lpm=86, metrics_extra=REPO_FIX2,
+    lpm=86, metrics_extra=REPO_FIX2, supply=("repo", 3420.0),
     byu_hours=3.0, byu_note="screens and pin (0.9 h), check the distributor holes and slot against the drawing (the quote "
     "has no tolerance callouts), fit and check (estimate)",
     family="REF"))
@@ -145,6 +145,7 @@ HW.append(dict(
            part("Craftcloud (GLINK TECHNOLOGY)", "MK-27c collector body, DMLS AlSi10Mg", 1, 59.41, 81.75, 89.93, (9, 11, 25),
                 "quote", PRINTED, "2026-12-11")] + P_peek(),
     lpm=86, byu_hours=3.5, byu_note="face the bases, ream, tap (about 1 h a part), fit and check (1.5 h, estimate)",
+    supply=("feed", 1500.0),
     notes="Design work (not BYU shop time) and one bench check of the printed straightener's pressure drop and the exit's "
           "evenness, as ft1t3.md asks of the screen pack.",
     family="SLOT"))
@@ -205,20 +206,21 @@ HW.append(dict(
 # 7. a drilled 316 tube
 HW.append(dict(
     key="HOLES-TUBE", plate="T3", study="HOLES_T3",
-    desc="Drilled-tube manifold: 3/8 in. x 0.035 in. 316 tube, capped, with a row of small holes at 2 mm pitch over 120 mm "
-         "drilled at BYU, 2 mm over the bed, fed from both ends; the T3 collector (MK-27c) printed in DMLS",
+    desc="Drilled-tube manifold: 3/8 in. x 0.035 in. 316 tube, capped, with a row of forty Ø1.5 mm holes at 3 mm pitch "
+         "over 120 mm drilled at BYU, aimed across the bed 1.5 mm up, 15 mm before the plate, fed from both ends, "
+         "33 L/min; the T3 collector (MK-27c) printed in DMLS",
     parts=[vpart("5_tube", "33105 (ZUSA-HTM-101)", 1, (5, 8, 14), ship=0.0,
                  note="drop-shipped; no ship time shown, 5-14 days assumed"), FIT_NPT] + P_col_dmls(),
-    lpm=None, byu_hours=3.5, byu_note="cut and cap the tube (0.5 h), drill the 60 holes on the mill with an indexer "
+    lpm=None, byu_hours=3.5, byu_note="cut and cap the tube (0.5 h), drill the 40 holes on the mill with an indexer "
     "(2 h), deburr and blow out, fit and check (1 h); estimate",
     supply=("holes",),
     family="JETS"))
 # 8. a laser-cut hole row on a laser-cut plenum
 HW.append(dict(
     key="HOLES-LASER", plate="T3", study="HOLES_T3",
-    desc="Laser-cut nozzle: a 0.030 in. 304 face with a row of small holes at 2 mm pitch over 120 mm on a laser-cut 5052 "
-         "layer-stack plenum (as FT-1's flat MK-11a, scaled to 120 mm), 2 mm over the bed; collector as a flat stack "
-         "like MK-11b scaled to 125 mm",
+    desc="Laser-cut nozzle: a 0.030 in. 304 face with a row of forty Ø1.5 mm holes at 3 mm pitch over 120 mm on a "
+         "laser-cut 5052 layer-stack plenum (as FT-1's flat MK-11a, scaled to 120 mm), the holes 1.5 mm over the bed, "
+         "15 mm before the plate, 33 L/min; collector as a flat stack like MK-11b scaled to 125 mm",
     parts=[P_stack("T3 nozzle stack with a laser-cut hole-row face (new drawing)", 2.4,
                    "a new part needs its own quote; SendCutSend cuts holes down to 0.38 mm in 0.030 in. 304"),
            P_stack("T3 collector stack (MK-11b scaled to 125 mm, new drawing)", 2.2, "a new part needs its own quote")],
@@ -294,8 +296,9 @@ HW.append(dict(
 
 
 # ------------------------------------------------------------------- the sweep's best geometry, built three ways
-OPT_DESC = ("a 128 x 5 mm slot whose floor is flush with the bed and runs on as a solid lip to 15 mm before the plate, no "
-            "angle, 100 L/min (2.6 m/s at the exit); collector 133 x 10 at z 0.6-10.6, 11 mm behind the plate")
+OPT_DESC = ("a 128 x 5 mm slot with the deck as its floor (the exit's lower edge at the powder plane), no angle, its exit "
+            "15 mm before the plate, 100 L/min (2.6 m/s at the exit); collector 133 x 10 at z 0.6-10.6, 11 mm behind the "
+            "plate")
 HW.append(dict(
     key="OPT-DMLS", plate="T3", study="OPT_T3",
     desc="DMLS AlSi10Mg slot nozzle redrawn to the sweep's best: " + OPT_DESC + "; a printed flow straightener (lattice "
@@ -389,6 +392,9 @@ def supply_pa(hw: dict, st: dict | None):
                            f"feed and contraction (estimate)"
     if kind == "feed":
         return sp[1], f"feed, plenum and exit {sp[1] / 1000:.1f} kPa (estimate)"
+    if kind == "repo":
+        return sp[1], (f"the repo's fix-2 run of this nozzle (fast-track/analysis/out/cfd/ft1t3.md): {sp[1] / 1000:.2f} kPa "
+                       f"total (1.97 kPa static) at the feed fitting on its fine mesh, 3.61-3.64 kPa total on the coarser two")
     return None, ""
 
 
@@ -428,13 +434,19 @@ def fmt_metrics(hw: dict, st: dict | None, extra: dict | None = None) -> dict:
                 out[nm + "_3_meshes"] = vals
                 if gg.get("gci_fine") is not None:
                     out[nm + "_gci_pct"] = round(100 * gg["gci_fine"], 1)
+                    if gg.get("gci_fine_roy") is not None:
+                        out[nm + "_gci_roy_pct"] = round(100 * gg["gci_fine_roy"], 1)
                 else:
                     out[nm + "_convergence"] = gg.get("kind")
         out["cfd_study"] = f"out/studies/{st['name']}.json"
         dp, note = supply_pa(hw, st)
         if dp is not None:
-            out["supply_pressure_kPa"] = round((dp + m.get("p_exit_total_Pa", 0.0)) / 1000.0, 2)
-            out["supply_pressure_basis"] = note + "; + the exit's total pressure from the CFD"
+            if hw["supply"][0] == "repo":       # already measured from the feed to the box
+                out["supply_pressure_kPa"] = round(dp / 1000.0, 2)
+                out["supply_pressure_basis"] = note
+            else:
+                out["supply_pressure_kPa"] = round((dp + m.get("p_exit_total_Pa", 0.0)) / 1000.0, 2)
+                out["supply_pressure_basis"] = note + "; + the exit's total pressure from the CFD"
     if extra:
         out.update(extra)
     if "argon_L_min" not in out and hw.get("lpm"):

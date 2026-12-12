@@ -95,11 +95,15 @@
    "f_coarse": 2.618017981550233,
    "r21": 1.357,
    "r32": 1.318,
-   "kind": "monotone",
-   "p": 0.012,
-   "f_ext": 7.803655718065004,
-   "gci_fine": 2.426502671765121,
-   "converging_ratio": 1.111
+   "kind": "monotone, no order found",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    2.618017981550233,
+    2.6532197902356094
+   ],
+   "half_range_rel": 0.006633790539126479
   },
   "sheet_min_3mm_m_s": {
    "f_fine": 2.2304260607420416,
@@ -123,10 +127,15 @@
    "f_coarse": 0.7280287114845938,
    "r21": 1.357,
    "r32": 1.318,
-   "kind": "monotone",
-   "p": 0.603,
-   "f_ext": 0.9695124540190813,
-   "gci_fine": 0.28216443596640983,
+   "kind": "monotone, not converging",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    0.7280287114845938,
+    0.7909663865546218
+   ],
+   "half_range_rel": 0.039785303231518375,
    "converging_ratio": 1.342
   },
   "sheet_mean_1mm_m_s": {
@@ -151,10 +160,15 @@
    "f_coarse": 1.9601853646041907,
    "r21": 1.357,
    "r32": 1.318,
-   "kind": "monotone",
-   "p": 9.993,
-   "f_ext": 1.9729108385733285,
-   "gci_fine": 0.00036985133842111235,
+   "kind": "monotone, not converging",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    1.9601853646041907,
+    1.9723272642705327
+   ],
+   "half_range_rel": 0.0030780641443986585,
    "converging_ratio": 28.788
   },
   "tau_max_plate_Pa": {
@@ -167,6 +181,7 @@
    "p": 2.824,
    "f_ext": 0.1252827260121485,
    "gci_fine": 0.029297791553652464,
+   "gci_fine_roy": 0.11433404001407356,
    "converging_ratio": 0.49
   },
   "tau_p99_plate_Pa": {
@@ -211,6 +226,7 @@
    "p": 1.168,
    "f_ext": 0.003849027036003267,
    "gci_fine": 1.2876085387366043,
+   "gci_fine_roy": 3.0902604929678503,
    "converging_ratio": 0.789
   },
   "fume_caught": {
@@ -223,6 +239,7 @@
    "p": 4.286,
    "f_ext": 0.9977517242201832,
    "gci_fine": 0.0016598690934197914,
+   "gci_fine_roy": 0.012783814382927465,
    "converging_ratio": 0.323
   },
   "p_exit_total_Pa": {
@@ -231,10 +248,15 @@
    "f_coarse": 6.784314972866037,
    "r21": 1.357,
    "r32": 1.318,
-   "kind": "monotone",
-   "p": 0.474,
-   "f_ext": 6.582635343327153,
-   "gci_fine": 0.029296529345138277,
+   "kind": "monotone, not converging",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    6.740616682890867,
+    6.784314972866037
+   ],
+   "half_range_rel": 0.0032414163296131168,
    "converging_ratio": 1.288
   },
   "share_build_ge_2p5_3mm": {
@@ -243,10 +265,15 @@
    "f_coarse": 0.7138806706114399,
    "r21": 1.357,
    "r32": 1.318,
-   "kind": "monotone",
-   "p": 0.467,
-   "f_ext": 1.1571906615062697,
-   "gci_fine": 0.5384336698176457,
+   "kind": "monotone, not converging",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    0.7138806706114399,
+    0.808801775147929
+   ],
+   "half_range_rel": 0.05868007925621089,
    "converging_ratio": 1.285
   },
   "tau_max_build_Pa": {
@@ -287,10 +314,15 @@
    "f_coarse": 0.14479119546772273,
    "r21": 1.357,
    "r32": 1.318,
-   "kind": "monotone",
-   "p": 5.015,
-   "f_ext": 0.19136633593884697,
-   "gci_fine": 0.06056316186573743,
+   "kind": "monotone, not converging",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    0.14479119546772273,
+    0.1825229999468463
+   ],
+   "half_range_rel": 0.10336178040606302,
    "converging_ratio": 5.598
   },
   "tau_max_upstream_2mm_Pa": {
@@ -299,10 +331,15 @@
    "f_coarse": 0.14479119546772273,
    "r21": 1.357,
    "r32": 1.318,
-   "kind": "monotone",
-   "p": 5.015,
-   "f_ext": 0.19136633593884697,
-   "gci_fine": 0.06056316186573743,
+   "kind": "monotone, not converging",
+   "p": null,
+   "f_ext": null,
+   "gci_fine": null,
+   "band": [
+    0.14479119546772273,
+    0.1825229999468463
+   ],
+   "half_range_rel": 0.10336178040606302,
    "converging_ratio": 5.598
   },
   "spatter_back_on_build_AlSi10Mg": {
