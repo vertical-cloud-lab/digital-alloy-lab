@@ -23,6 +23,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      ([`2026-12-11-120v-lasers.md`](../../fast-track/sourcing/2026-12-11-120v-lasers.md)). So the machine needs
      **two 120 V 20 A circuits**: 1PA-12 if the MX120 isn't coming, plus one new circuit, or two new ones. That is
      a question for Facilities, citing R4939 (questions below).
+   - **Or 208 V, with no new circuit:** the YLR-300-AC's 100–240 V input also takes 208 V. The controls run's plan C
+     (`EL-CIRC-C` in `desktop-lpbf/pareto/controls/options.csv` on `claude/pareto-controls-20261212`) puts it on
+     1PA-3,5 at 208 V with that receptacle changed to a NEMA 6-20R, and the cabinet on 1PA-12. It needs both circuits
+     to be free (1PA-3,5 was planned for the atomizer's heat exchanger). The optimizer uses plan C on every front point.
    - **The MX120 option:** its maker asks for 35 A, but the sheet shows a NEMA 5-20. If 1PA-12 were built to
      35 A, it could carry the laser and circuit B together (24 A). That would need a different receptacle and
      branch protection for each cord, which is Facilities' call.
@@ -142,15 +146,21 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      reaches ±66 mm at f = 254.4, and the lens stops galvo 2 at ±78.5 mm. The plates need at most 0.204 rad on
      galvo 1 (the T3 blanks, 14 mm to spare) and 0.197 rad on galvo 2 (the Ø40), per
      [`ft1t3-optics.md`](../../fast-track/process/out/ft1t3-optics.md) and the
-     [fast-track process README](../../fast-track/process/README.md).
-   - **Cooling:** an air-cooled laser removes the laser's chiller but not the head's water. SCANLAB lists water
-     (5 L/min, for the aperture, electronics and galvos) and mirror air (20 L/min) as standard on the
-     hurrySCAN 25, and `parts.csv` plumbs the head's water push-ins from the chiller (L10) through a flow switch
-     (L11). The sourcing memo's "circuit C and the chiller go too" therefore holds only with one of three choices:
-     tap water through the flow switch, a small chiller (a third 120 V circuit, 6.7 A), or an air-cooled head.
-     SCANLAB's page gives the intelliSCAN 20 2,000 W with air cooling ([LO-HEAD-04](options.csv), ≈ $2,500, but
-     it needs a 30/48 V supply and an XY2-100 Enhanced build for an RTC4). Whether a hurrySCAN 25 can run dry at
-     300 W is a question for SCANLAB (below).
+     [fast-track process README](../../fast-track/process/README.md). SCANLAB's own typical field for this head
+     is an 80 × 130 mm ellipse at f = 163, limited by vignetting at that objective for a full 25 mm beam. Scaled
+     to f = 254.4, the T3 plate's far corner (0.204 and 0.240 rad together) sits 2.6 % outside that ellipse in
+     angle. A 5 mm beam vignettes far less, but trace that corner with the guide laser before the first T3 build.
+   - **Cooling:** an air-cooled laser removes the laser's chiller, and with it the chiller's second loop, which the
+     fast track ran to the head's water push-ins (`parts.csv` L10p1, "two loops (laser and optics)"; flow switch
+     L11). The hurrySCAN 25 has water for its aperture, electronics and galvos and clean air for its mirrors as
+     standard: 5 L/min and 20 L/min
+     ([SCANLAB data sheet, 12/2014](https://photonics.laser2000.co.uk/wp-content/uploads/2021/08/06_hurrySCAN_scan-head-series.pdf)).
+     But SCANLAB gives its drift figures "without water cooling" at constant load, so it can run dry; the water
+     holds it steady under varying load. Dry, its offset drift is 15 µrad/K, 3.8 µm per kelvin at f = 254.4, which
+     is small next to a 100 µm hatch. So the chiller can go. Tap water through L11 is the cheap insurance, and the
+     mirror air needs a clean, filtered supply either way. SCANLAB's page gives the intelliSCAN 20 2,000 W with air
+     cooling ([LO-HEAD-04](options.csv), ≈ $2,500, but it needs a 30/48 V supply and an XY2-100 Enhanced build for
+     an RTC4). Whether the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
    - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head
      (its 100 mm collimator triples the back reflection's reach), an unrated Rofin head and a costly RAYLASE
      10 mm bundle; all three fail the safety column as listed.
@@ -160,14 +170,34 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 
 **For the optimizer:** the cheapest route that meets the time goal is a used laser on the used head, lens and card
 (≈ $2,500): the 300 W (LO-LAS-02, ≈ $4,500, 1–4 weeks, if the listing is live) or the 200 W (LO-LAS-03, ≈ $3,000,
-1–2 weeks). Add a coated slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 4 mm off for a 110 µm spot. Two
-120 V 20 A circuits are the facility condition.
+1–2 weeks). Add a coated slide (LO-WIN-01, ≈ $1,500 for two), and set the focus 4 mm off for a 110 µm spot. The
+facility condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA-3,5, no new circuit).
 - **Process rows to use:**
   - `PR-<plate>-R300d110-AL` / `-SS`, defocused, optics as drawn: the recommended set.
   - `R300d110s`, the same with the NIR II slide: AlSi10Mg 14.6 cm³/h, 316L 9.5.
   - `R300`, in focus: the baseline.
   - `R200`, the 200 W laser.
 - **The other routes** (`R300c`, `R300f330`, `R400m`, `RQ300`) carry the alternatives.
+- **Corrections to the laser numbers the optimizer reads now.** The optimizer branch takes each laser's rate and
+  load from the fast track's `configurations.csv`, which puts every watt on the powder. The optics as drawn pass
+  0.87, so:
+
+  | Laser | `configurations.csv` (all power at the powder) | This study, optics as drawn | With the NIR II slide |
+  |---|---|---|---|
+  | 300 W (L1v1, L1v2) | 13.65 cm³/h, load 0.86 | 13.66 cm³/h, load 0.99; 261 W at the powder | 13.66, load 0.94 |
+  | 200 W (L1b, L1v3) | 10.7 cm³/h, load 1.0 | **9.05 cm³/h**, load 1.0; 174 W | 9.5 |
+  | 400 W (L1, L1d) | 13.65 cm³/h, load 0.645 | 13.65 cm³/h, load 0.74; 348 W | 13.65, load 0.71 |
+  | 300 W defocused to 110 µm | — | **14.0 cm³/h**, King 13 (not 22.5) | 14.6 |
+
+  In `_process_score` (`evaluate.py`), `head = power / 258` should use the power at the powder: 1.01 for 300 W,
+  a margin factor of 0.90 rather than 0.97. The factor stands for keyhole room, which the defocus gives better
+  than spare power: at 110 µm the set sits at King 13, inside published dense sets (King 6–15). Rates are
+  AlSi10Mg at 30 µm layers from the `PR-*-R300-AL`, `-R200-AL` and `-R300d110-AL` rows (simulation). The 400 W
+  YLR runs the 300 W set, which the keyhole margin and the head's speed hold, not the power. The 200 W with the
+  slide is scaled by its power (an estimate).
+- **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
+  optics loop fed the head; the head can run dry (§8), but add tap water through L11 (≈ $100, estimate) for an
+  even match.
 
 ## Process window per plate at 300 W
 
