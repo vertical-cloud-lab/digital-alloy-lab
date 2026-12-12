@@ -43,7 +43,8 @@ _spec.loader.exec_module(gate)
 BASE = gate.baseline()
 
 READS = {n: list(csv.DictReader(open(HERE / "reads" / f"{n}.csv", newline="")))
-         for n in ("laser", "interlock", "gas_powder", "misc", "rig") if (HERE / "reads" / f"{n}.csv").exists()}
+         for n in ("laser", "interlock", "gas_powder", "misc", "rig", "second_pass")
+         if (HERE / "reads" / f"{n}.csv").exists()}
 
 
 def R(file: str, part: str, vendor: str | None = None) -> dict:
@@ -205,13 +206,15 @@ opt(id="SAF-KEY-GCX1420", group="interlock_station", role="alt", desc="Cheap 22 
 opt(id="SAF-BEAMCATCH", group="beam_catch", role="fix",
     desc="Beam-catch strip: 1/4 in. 6061 over the box floor and the argon feed tube in front of the deck (y -77.5 to the wall), "
          "plus one more 67L075 on it, if the CAD's full-field beam-hit check finds them reachable",
-    vendor="McMaster / Speedy Metals", parts="6061 plate 1/4 x 3 x 12 in. + 67L075", price=(25, 45, 90), ship=(0, 10, 20),
-    lead=(2, 4, 7), byu_hours=2, gate={"enclosure": {"scan_cone_surfaces": "thick_metal", "scan_cone_material": "aluminum",
+    vendor="Speedy Metals + Digi-Key", parts="Speedy Metals p-2249 (1/4 x 3 in. 6061-T6511, 12 in.) + Sensata-Airpax 67L075",
+    read=R("second_pass", "p-2249"), price=(14.66 + 8.11,) * 3, ship=(10, 15, 25), lead=(5, 7, 10), byu_hours=2, gate={"enclosure": {"scan_cone_surfaces": "thick_metal", "scan_cone_material": "aluminum",
                                                       "scan_cone_thickness_mm": 6.35}},
     safety_notes="LAS-13: nhz.py §B puts the stalled-beam reach 96-105 mm in front of the lens axis at deck level, past the "
                  "deck's edge (y -77.5) onto the feed tube (0.9 mm wall) and the 1.9 mm floor, which melt at cold absorptance. "
                  "Gate 1.7's screening (guard_screen) has 1/4 in. 6061 holding to ~2.3 kW, so it also covers a 400 or 500 W laser",
-    metrics={"thickness_mm": 6.35}, status="estimate", notes="estimate (McMaster hides prices); minor machining: cut, 2 holes")
+    metrics={"thickness_mm": 6.35},
+    notes="the 67L075 at $8.11 (parts.csv S6, as SAF-BIMETAL); shipping and lead estimated (no stock text); minor "
+          "machining: cut, 2 holes")
 opt(id="SAF-WIN-CAM", group="camera_window", role="fix",
     desc="Camera-port window, OD 7+ at 850-1100 nm, rated 300 W/cm² for 100 s at 1070 nm, 12 x 12 in. acrylic cut to the "
          "port, behind a baffle so it sees no direct or specular beam",

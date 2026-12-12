@@ -81,13 +81,15 @@ def blocked_table() -> str:
     """Read rows with no usable price: the site blocked the read, hid the price, or sells by quote."""
     import csv
     out = ["| Category | Vendor | Part | Why no price |", "|---|---|---|---|"]
-    for name in ("laser", "interlock", "gas_powder", "misc", "rig"):
+    for name in ("laser", "interlock", "gas_powder", "misc", "rig", "second_pass"):
         if not (HERE / "reads" / f"{name}.csv").exists():
             continue
         for r in csv.DictReader(open(HERE / "reads" / f"{name}.csv", newline="")):
             if r["unit_price_usd"].strip():
                 continue
             why = r["read_method"].replace("|", "/")
+            if name == "second_pass":       # the reason is in the read itself (discontinued, 403, no price)
+                why = f"{r['read_method']}: {r['stock_or_lead_text'] or r['price_text']}".replace("|", "/")
             if "aggregator" in why:
                 why = "aggregator: price range only"
             elif why.strip() in ("WebFetch", "WebFetch (rendered)"):

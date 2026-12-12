@@ -6,9 +6,9 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (08:35 UTC):** `gate.py` 1.7, which fails closed and screens beam-catch plates at the laser's power, with
+**Status (08:20 UTC):** `gate.py` 1.7, which fails closed and screens beam-catch plates at the laser's power, with
 its stable API, the rule list and tests; `options.csv`
-v2 with 77 safety options, 62 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
+v2 with 77 safety options, 63 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the
 gate; the 300 W hazard numbers for the box and for bought enclosures (`nhz.py`); the chamber run's 15 architectures
 through the gate; what assembling changes, the approval path in weeks, and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
 Marshal; it is a design gate, not an approval.
@@ -33,8 +33,8 @@ Marshal; it is a design gate, not an approval.
 - **§319.3.12 limits industrial AM to occupancies "associated with manufacturing operation".** CB 154 is a
   university lab. This applies to every LPBF, bought or assembled, so it doesn't move a design off the front, but it
   is the first question for the Fire Marshal.
-- **FT-1's safety items with the fixes cost an expected $16,438 (range $11,136–33,971, tax and shipping in).** The
-  parts are $8,138 ($7,536–8,971) and all arrive within 14 days of ordering (17 at worst). The longest is the NoIR camera
+- **FT-1's safety items with the fixes cost an expected $16,419 (range $11,144–33,904, tax and shipping in).** The
+  parts are $8,119 ($7,544–8,904) and all arrive within 14 days of ordering (17 at worst). The longest is the NoIR camera
   window, which is made to order; Kentek's ACR-A5151G has the same rating at 1070 nm, is in stock, and costs $61
   against $203. The rest is the field evaluation (an estimated $2,500–20,000), a new circuit and the exhaust run, all
   estimates ([`out/bundles.json`](out/bundles.json)). As drawn, without the fixes, it is $8,364.
@@ -56,7 +56,7 @@ Marshal; it is a design gate, not an approval.
   takes 1/e beam angles; FT-1's `day0/lso_numbers.py` (and this gate before 1.6) gave it 1/e² angles, which puts
   every NHZ √2 short. Either way the whole room is inside it, so the controlled area, eyewear and interlocks don't
   change, but the numbers sent to the LSO should be the corrected ones.
-- **Of the chamber run's 15 architectures, 10 pass the gate as described and 4 more pass with FT-1's $58 beam-catch
+- **Of the chamber run's 15 architectures, 10 pass the gate as described and 4 more pass with FT-1's $39 beam-catch
   plate.** Those four (CH-08, CH-10, CH-12, CH-15) count on 3–4.8 mm 304 stainless walls to stop a stalled beam,
   which by PR 266's own screening hold only to 140–250 W. The acrylic glovebox (CH-11) fails the opaque-wall and
   interlocked-panel rules (LAS-01, LAS-05). See "The chamber run's architectures through the gate".
@@ -397,7 +397,7 @@ lead text is in the CSV's notes.
 | SAF-INTERLOCK-STATION | interlock_station | FT-1 | Interlock station: 2NC E-stop, master key switch (key out only in OFF), RESET button, amber EMISSION lamp, 3-color stack light, IDEC box and wiring | Digi-Key / AutomationDirect: IDEC XW1E-BV402M-R + Omron A22TK-2LL-02-K01 + Eaton E22HL9X4 + Banner TL50GYRQ + RESET pushbutton + IDEC FB3W box | $799 ($719–$895) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.digikey.com/en/products/detail/idec/XW1E-BV402M-R/8344267) |
 | SAF-KEY-GCX1420 | interlock_station | alt | Cheap 22 mm key selector switch | AutomationDirect: GCX1420 | $36 ($26–$41) | 5 (3–7) | **fail** | [quote, 2026-12-12](https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/selector_switches/gcx1420) |
 | SAF-BIMETAL | beam_watch | FT-1 | Stray-beam backstop: 4 bimetal NC 75 °C switches on the beam tube and window ring, in the safety chain | Digi-Key: Sensata-Airpax 67L075 x 4 | $40 ($35–$43) | 5 (3–9) | pass | [quote, 2026-12-11](https://www.digikey.com/en/products/detail/sensata-airpax/67L075/1631974) |
-| SAF-BEAMCATCH | beam_catch | fix | Beam-catch strip: 1/4 in. 6061 over the box floor and the argon feed tube in front of the deck (y -77.5 to the wall), plus one more 67L075 on it, if the CAD's full-field beam-hit check finds them reachable | McMaster / Speedy Metals: 6061 plate 1/4 x 3 x 12 in. + 67L075 | $58 ($27–$117) | 4 (2–7) | pass | estimate |
+| SAF-BEAMCATCH | beam_catch | fix | Beam-catch strip: 1/4 in. 6061 over the box floor and the argon feed tube in front of the deck (y -77.5 to the wall), plus one more 67L075 on it, if the CAD's full-field beam-hit check finds them reachable | Speedy Metals + Digi-Key: Speedy Metals p-2249 (1/4 x 3 in. 6061-T6511, 12 in.) + Sensata-Airpax 67L075 | $39 ($34–$49) | 7 (5–10) | pass | [quote, 2026-12-12](https://www.speedymetals.com/p-2249-14-x-3-6061-t6511-aluminum-extruded.aspx) |
 | SAF-WIN-CAM | camera_window | fix | Camera-port window, OD 7+ at 850-1100 nm, rated 300 W/cm² for 100 s at 1070 nm, 12 x 12 in. acrylic cut to the port, behind a baffle so it sees no direct or specular beam | NoIR LaserShields: YAGW125-1 (12 x 12 in., 0.125 in.) | $203 ($198–$213) | 14 (10–17) | pass | [quote, 2026-12-12](https://www.noirinsight.com/yagw125) |
 | SAF-WIN-KENTEK | camera_window | alt | Camera-port window, OD 7 at 1064 and 1070 nm, rated 3,000 kW/m² (300 W/cm²) for 100 s at 1070 nm (EN 60825-4 T2), 6 x 6 in. acrylic, 3.2 mm, cut to the port, behind the baffle | Kentek: ACR-A5151G (6 x 6 in.) | $61 ($56–$71) | 10 (9–11) | pass | [quote, 2026-12-12](https://www.kenteklaserstore.com/acr-a5151g-laser-safety-window) |
 | SAF-WIN-LS11 | camera_window | alt | Camera-port window, OD > 7 at 1064 and 1070 nm, EN 207 D LB6 at 790-1080 nm (a 5 s test, not 100 s), 100 x 200 mm polymer, 3 mm, behind the baffle | Edmund Optics: LS11 #29-377 | $153 ($148–$163) | 8 (7–10) | pass | [quote, 2026-12-12](https://www.edmundoptics.com/p/laser-safety-window-ls11-ml1-100-x-200mm/53138/) |
@@ -468,7 +468,7 @@ lead text is in the CSV's notes.
 **Cheapest and fastest passing sets** ([`out/bundles.json`](out/bundles.json)). These swap gate-passing alternatives
 into FT-1's safety items.
 
-- **Cheapest:** $15,151 expected, against $16,438. The swaps:
+- **Cheapest:** $15,132 expected, against $16,419. The swaps:
   - Kentek's ACR-A5151G camera window for the NoIR one (same OD and 100 s rating; in stock);
   - IDEM INCH switches for the D4NS;
   - a Dold relay for the G9SE;
@@ -476,7 +476,7 @@ into FT-1's safety items.
   - an SST O₂ board on the exhaust;
   - the atomizer's cylinder racks, if a place is free;
   - the field evaluation booked during procurement.
-- **Fastest:** $20,198 expected. It uses Edmund's LS11 window (two in stock) and PureAire's trace analyzer, which is in
+- **Fastest:** $20,179 expected. It uses Edmund's LS11 window (two in stock) and PureAire's trace analyzer, which is in
   stock. With those, no part is made to order, but the Facilities work still sets the longest lead.
 
 Changing the relay or the switches changes FT-1's wiring drawings, so the controls run should agree first.
@@ -568,6 +568,11 @@ returned 403.
 | inert gas venting | McMaster-Carr | (search) | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
 | enclosure material | McMaster-Carr | (search) | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
 | gas monitoring | eBay | 327057111430 | blocked: HTTP 403 eBay error page 'SORRY / Something went wrong on our end / Please go bac |
+| Bag-out kit | International Plastics | SPC2436 | WebFetch: This product has been discontinued. |
+| Bag-out kit | WebstaurantStore | 422CLF0508B | WebFetch: (the page served a category listing without the conductive bag) |
+| Box relief | Labconco | 5441403 | WebFetch: (no price: 'Request a Quote') |
+| Trace O2 analyzer | eBay | 327057111430 | WebFetch: HTTP 403 to the runner (and to the Pi browser in the earlier pass) |
+| Field evaluation | (search) | (search) | WebSearch: (none found) |
 <!-- END blocked -->
 
 ## Numbers at 300 W, for the box and a bought enclosure
@@ -679,7 +684,7 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
 | [`options.py`](options.py) → [`options.csv`](options.csv) | every safety option, in the shared format (`area = safety`) |
 | [`out/bundles.json`](out/bundles.json) | FT-1's safety items as drawn, with the fixes, and the parts alone |
 | [`out/option-gate.json`](out/option-gate.json) | each option's `with_changes()` dict and the gate's verdict |
-| [`reads/`](reads) | the vendor reads of 2026-12-12: three web passes (laser, interlocks, gas and powder), Uline and sand (`misc.csv`), and the lab-Pi browser's Edmund and Kentek reads (`rig.csv`); price text, stock or lead text, URL, read time, method, and every blocked or hidden read |
+| [`reads/`](reads) | the vendor reads of 2026-12-12: three web passes (laser, interlocks, gas and powder), Uline and sand (`misc.csv`), the lab-Pi browser's Edmund and Kentek reads (`rig.csv`), and a second pass on the rows still estimated (`second_pass.csv`, 08:20 UTC); price text, stock or lead text, URL, read time, method, and every blocked or hidden read |
 | [`siblings.py`](siblings.py) → [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json) | the chamber run's 15 architectures through the gate, with each one's assumptions and `changes` dict |
 | [`out/routes.json`](out/routes.json) | approval weeks and weeks to first print for the assembled and bought routes |
 | [`nhz.py`](nhz.py) → [`out/nhz-300w.md`](out/nhz-300w.md), [`.csv`](out/nhz-300w.csv) | the 300 W hazard numbers for the box and a bought enclosure |
