@@ -6,9 +6,9 @@
 
 Every case is run on three meshes (study.py: coarse from rest, the next level mapped from it, and so on), with the
 spatter tracking on each, and its GCI written to out/studies/<name>.json. The cases use coarse / medium / fine
-(mesh factor 1.4 / 1.0 / 0.71). The cases added later in the run (the chamber checks, the single bar, the widened even
-slot and the two Ø40 variants), read against their base case mesh by mesh, use xcoarse / coarse / medium (1.96 / 1.4 /
-1.0) to fit the run's six hours.
+(mesh factor 1.4 / 1.0 / 0.71). The flat fans and the cases added later in the run (the chamber checks, the single
+bar, the widened even slot and the two Ø40 variants), read against their base case mesh by mesh, use xcoarse / coarse /
+medium (1.96 / 1.4 / 1.0) to fit the run's six hours.
 """
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ CASES = {
     "HOLES_T3": (_holes, MAIN, IT2D,
                  "row of Ø1.5 mm holes at 3 mm pitch (drilled tube or laser-cut face), 1.5 mm over the bed, 15 mm before "
                  "the plate, 33 L/min over 120 mm (one pitch between symmetry planes: an endless row)"),
-    "FLAT_T3": (_flat, MAIN, ITFLAT,
+    "FLAT_T3": (_flat, LOWER, ITFLAT,
                 "row of flat-fan nozzles (6 x 1.5 mm orifice, 40 deg fan) at 15 mm pitch, 2 mm over the bed, 15 mm before "
                 "the plate, 40 L/min over 120 mm (one pitch between symmetry planes: an endless row)"),
     "OPT_T3": (lambda: F.spec("SLOT", "T3", w=128.0, h=5.0, z0=0.0, theta=0.0, gap=15.0, lpm=100.0, tu=0.05,

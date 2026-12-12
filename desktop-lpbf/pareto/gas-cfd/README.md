@@ -216,6 +216,27 @@ one with [`surrogate.py`](surrogate.py):
   (`claude/pareto-outsourced-parts-20261212`) and the repo's printed-part quotes (`printed/quotes/summary.csv`).
   No logins, carts or contact with vendors.
 
+## Mesh convergence
+
+Every reported case ran on three meshes, each finer mesh starting from the coarser one's solution. The cases added
+late in the run used the three lower meshes. Per study ([`out/report.md`](out/report.md) has every metric, the
+residuals and y+):
+
+<!-- mesh-table -->
+| study | meshes | cells (thousands) | peak shear on the plate (Pa) | | plate at ≥ 2.5 m/s (%) | | fume caught (%) | |
+|---|---|---|---|---|---|---|---|---|
+| [`KNIFE_T3`](out/studies/KNIFE_T3.json) | coarse / medium / fine | 7 / 13 / 24 | 0.139 / 0.141 / 0.154 | not converging | 64 / 65 / 68 | not converging | 64.0 / 44.0 / 46.0 | oscillates |
+| [`OPT_T3`](out/studies/OPT_T3.json) | coarse / medium / fine | 249 / 600 / 1445 | 0.079 / 0.082 / 0.083 | GCI 0.9 %; 4 % Roy | 69 / 76 / 82 | not converging | 100.0 / 100.0 / 100.0 | flat |
+| [`REF_T3`](out/studies/REF_T3.json) | coarse / medium / fine | 202 / 485 / 1179 | 0.140 / 0.128 / 0.132 | oscillates | 67 / 71 / 75 | not converging | 98.1 / 98.4 / 99.0 | not converging |
+| [`U120_T3`](out/studies/U120_T3.json) | coarse / medium / fine | 198 / 453 / 1131 | 0.110 / 0.118 / 0.122 | GCI 2.9 %; 11 % Roy | 73 / 75 / 79 | not converging | 98.2 / 99.3 / 99.6 | GCI 0.2 %; 1 % Roy |
+<!-- /mesh-table -->
+
+![Peak plate shear against the number of cells for the 3D studies](out/fig_mesh.png)
+
+*Peak wall shear on the plate on each mesh of the 3D studies. The even slot's and the sweep's best's peaks converge
+(GCI 2.9 % and 0.9 %). The current slot's oscillates between 0.128 and 0.140 Pa, on a few cells at the plate's side
+margins.*
+
 ## Limits
 
 - **A reduced geometry.** The bed is a flat wall at the powder plane; the nozzle and collector are boxes with the

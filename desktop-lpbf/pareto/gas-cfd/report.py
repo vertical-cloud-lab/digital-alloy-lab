@@ -103,14 +103,57 @@ def readme_table() -> str:
     return s
 
 
-def refresh_readme():
-    p = HERE / "README.md"
-    txt = p.read_text()
-    a, b = "<!-- options-table -->", "<!-- /options-table -->"
+def _conv(g: dict) -> str:
+    if not g:
+        return ""
+    k = g.get("kind", "")
+    if k == "flat":
+        return "flat"
+    if g.get("gci_fine") is not None:
+        r = f"; {100 * g['gci_fine_roy']:.0f} % Roy" if g.get("gci_fine_roy") is not None else ""
+        return f"GCI {100 * g['gci_fine']:.1f} %{r}"
+    return {"oscillatory": "oscillates", "monotone, not converging": "not converging",
+            "monotone, no order found": "monotone, no order", "flat": "flat"}.get(k, k)
+
+
+def mesh_table() -> str:
+    """Every study's three meshes: the cells, and the plate's peak shear, the share at 2.5 m/s and the fume caught on
+    each, with the convergence class (GCI where the series converges)."""
+    s = ("| study | meshes | cells (thousands) | peak shear on the plate (Pa) | | plate at ≥ 2.5 m/s (%) | | fume caught (%) | |\n"
+         "|---|---|---|---|---|---|---|---|---|\n")
+    for p in sorted((OUT / "studies").glob("*.json")):
+        st = json.loads(p.read_text())
+        L = st["levels"]
+        have = [l for l in ("xcoarse", "coarse", "medium", "fine") if l in L]
+        if not have:
+            continue
+        g = st.get("gci", {})
+        def vals(k, sc, nd):
+            return " / ".join(f"{L[l]['metrics'][k] * sc:.{nd}f}" if L[l]["metrics"].get(k) is not None else "–"
+                              for l in have)
+        s += (f"| [`{st['name']}`](out/studies/{p.name}) | {' / '.join(have)} | "
+              f"{' / '.join(str(round(L[l]['cells'] / 1000)) for l in have)} | "
+              f"{vals('tau_max_plate_Pa', 1, 3)} | {_conv(g.get('tau_max_plate_Pa', {}))} | "
+              f"{vals('share_plate_ge_2p5_3mm', 100, 0)} | {_conv(g.get('share_plate_ge_2p5_3mm', {}))} | "
+              f"{vals('fume_caught', 100, 1)} | {_conv(g.get('fume_caught', {}))} |\n")
+    return s
+
+
+def _splice(txt: str, tag: str, body: str) -> str:
+    a, b = f"<!-- {tag} -->", f"<!-- /{tag} -->"
     if a in txt and b in txt:
         head, rest = txt.split(a, 1)
         _, tail = rest.split(b, 1)
-        p.write_text(head + a + "\n" + readme_table() + b + tail)
+        return head + a + "\n" + body + b + tail
+    return txt
+
+
+def refresh_readme():
+    p = HERE / "README.md"
+    txt = p.read_text()
+    txt = _splice(txt, "options-table", readme_table())
+    txt = _splice(txt, "mesh-table", mesh_table())
+    p.write_text(txt)
 
 
 def main():
