@@ -1,29 +1,193 @@
 # Bed, piston and recoater from ready-made parts: Pareto study (issue 388)
 
-**Status: first pass, 2026-12-12 07:30 UTC. The simulations (spreading and hopper DEM, CalculiX FEA, thermal scaling)
-are still running, so the front below will change. Every number here is from `options.csv`, `out/combos.csv` or
-`out/front.md`, which `bed_recoater.py` writes.**
+The bed, the piston drive, the recoater and the powder delivery of a desktop LPBF that BYU only assembles, with each
+part either bought or made by an outside shop. Each option has its price, lead time, BYU hours and function metrics.
+The function metrics come from new spreading and hopper DEM, CalculiX FEA and FE-calibrated thermal scaling.
 
-## Answer so far
+**Status: HOPPER_STATUS**
 
-- **The bed's made pieces set the lead time, not the bought stages.** The Zaber and Thorlabs stages ship in 1-5 days
-  (`reads.csv`, read live today). The well block, heater plate, rod, gland and rod-end block take 19 days on Xometry's
-  fastest tier and 25 days on its cheapest (quoted 2026-12-11, `fast-track/fab/out/xometry-quotes.csv`).
-- **The Ø40 hopper as drawn is off the front.** It drops about 6 g a stroke, which is 120 layers' worth at 30 µm
-  (90 at 40 µm, PR 355). The ready-made fix is to have the same sheet shop re-cut it with the T3 hopper's 1.5 mm slit
-  and 1.0 mm lips, and to pulse the vibrator with the stage parked. That is an estimate until this study's hopper DEM
-  finishes. The T3 hopper lays 0.60 g a stroke (PR 355), 2.6 layers' worth on the 112 x 51 plate.
-- **The igus lead-screw stage fails the 6-week threshold** (40-45 working days to ship, read 07:00 UTC).
+All rows are in [`options.csv`](options.csv) (`area = bed_recoater`, the shared format), with one row per component
+option, the combinations on the front, the per-plate picks and the repo's own designs as references. Every
+combination, with its gate notes, is in [`out/combos.csv.gz`](out/combos.csv.gz); the front is in
+[`out/front.md`](out/front.md) and [`out/front.csv`](out/front.csv); the picks are in [`out/picks.md`](out/picks.md).
+`bed_recoater.py` writes all of them from [`reads.csv`](reads.csv), the repo's made-piece quotes and `sim/`.
+Prices in this README are rounded; the CSVs keep them exact.
 
-See `out/front.md` for the current front. Methods, limits and the final answer come when the simulations finish.
+![The combinations that pass the gates, by plate: days to a ready bed against cost, the front in blue](out/front.png)
 
-## Files
+## Answer
 
-| File | What |
-|---|---|
-| `options.csv` | component options and the front's combinations, `area = bed_recoater`, in the shared format |
-| `out/combos.csv` | every combination that passes the gates, one metric per column |
-| `out/front.md` | the Pareto front and the reasons the rest are off |
-| `reads.csv` | each vendor price and lead time read for this study, with its URL and UTC time |
-| `bed_recoater.py`, `options_data.py`, `front.py` | the study: components, combination rules, front |
-| `sim/dem/` | spreading DEM (roller, rubber strip, cord, HSS) and the Ø40 hopper fix, on PR 355's LAMMPS model |
+1. **Three sub-size E8 bars a build fit on the 112 x 51 bed (FT-1T3's) with parts read live today. Pick the made
+   pieces' route by time:**
+
+   | | T3 bed, fastest route | T3 bed, cheapest route |
+   |---|---|---|
+   | Made pieces (well block, heater plate, substrates, rod, gland, rod-end block, cup) | Xometry's fastest tier, about $2,400, 19 days | lowest-price routes, about $1,500, 25 days |
+   | Piston | Zaber X-VSR20A, $2,692, 1-5 days: 100 N rated, load margin 3.0 | Thorlabs KMTS50E/M, $1,986, in stock: 44 N rated, margin 1.33 |
+   | Recoater stage | Zaber X-LSM150B, $3,004, 1-5 days | the same |
+   | Spreader and powder | the T3 hopper as drawn with its 3 mm silicone cord: 0.60 g a stroke, 2.6 layers' worth at 30 µm | the same |
+   | Plate heat | well block held 20 K below the plate, a set-point change: no new parts | block left unheated, plate heated by stock bar and bought cartridges; bore drawn 0.12 mm longer |
+   | Bed, piston and recoater | **about $9,700, ready in about 23 days** | **about $7,500, ready in about 30 days** |
+   | First three E8 bars at 300 W (45 % absorbed) | 4.7 h | 4.1 h |
+
+   Rows `BR-C-T3-FAST-VSR20-LSM150-CORD-HOPT3-minus20K` and `BR-C-T3-LEAST-MTS50-LSM150-CORD-HOPT3-cold` in
+   [`options.csv`](options.csv); [`out/picks.md`](out/picks.md) gives the same two picks for each plate size.
+   Days to a ready bed are the slowest part's lead plus BYU's hours at 6 a working day (estimate).
+
+2. **The made bed pieces set the time, not the bought stages.** The Zaber and Thorlabs stages ship in 1-5 days
+   ([`reads.csv`](reads.csv), read 06:58-07:08 UTC today). Zaber's pages warn that holiday lead times may be longer
+   until Jan 4. The well block, heater plate, rod, gland and rod-end block take 19 days on Xometry's fastest tier
+   and 25 on the cheapest (quoted 2026-12-11,
+   [`fast-track/fab/out/xometry-quotes.csv`](../../fast-track/fab/out/xometry-quotes.csv)). On the T3 the rod MK-06c,
+   the heater plate MK-25 and the rod-end block MK-15c are all quoted for Dec 30. On the Ø40 only MK-15c holds the bed
+   at 19 days. Buying a flange-mount shaft clamp in its place (an estimate, `BR-P-D40-CLAMP`) brings the Ø40 bed to
+   11 days, and the whole Ø40 bed, piston and recoater to about 16 days. Xometry's expedite on the gland MK-07
+   (Dec 18, $514) is used where it helps.
+
+3. **The Ø40 hopper as drawn is off the front, and the ready-made fix is FIX_SUMMARY** It drops about 6 g a stroke,
+   120 layers' worth at 30 µm (PR 355's DEM, `powder_by_config.csv`). This study's hopper DEM is in
+   [`sim/dem/out/`](sim/dem/out/) (`hopper_d40_*.json`).
+
+4. **The silicone cord spreads the best layer of the four tools simulated**, at both gaps:
+
+   SPREAD_TABLE
+
+   One stroke at real particle size (PR 355's LAMMPS model, 20-75 µm AlSi10Mg) in a periodic 0.4 mm strip over a rough
+   last layer, from a 1 mm² pile at 40 mm/s ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)). This study puts
+   the pile outside every tool body; PR 355's setup started it inside the HSS blade, which is why its HSS row
+   (packing 0.16, coverage 38 %, CV 0.48) is better than this one. The counter-rotating roller pushes 98 % of the
+   pile ahead at a 40 µm gap. The brush is not simulated: PR 355's rigid-tuft brush combed through the pile without
+   spreading it, so the brush rows fail the "spreading result" gate. Single strokes lay well under half a
+   gap's worth; a steady layer packs to about 0.5 only after several layers, which these runs do not model.
+
+5. **The hopper blade gives way under force, and a soft cord is what that design relies on.** CalculiX on the carrier
+   as drawn (bracket, arm, 20 ga stainless hopper, clamp; joints bonded, carriage rigid,
+   [`sim/fea/blade_fe.py`](sim/fea/blade_fe.py)) puts the blade line's lift at **11.0 µm/N (worst point 14.8) on the
+   Ø40 and 16.8 µm/N (26.1) on the T3**. The T3's hopper is 95 mm tall on a 121 mm upright. So 2.0 N and 1.15 N lift
+   the blade a full 30 µm layer ([`blade_d40.json`](sim/fea/out/blade_d40.json),
+   [`blade_t3.json`](sim/fea/out/blade_t3.json)). The 3 mm silicone cord adds 45 µm/N over 46 mm and 36 µm/N over
+   57 mm (plane strain, CalculiX, [`cord.json`](sim/fea/out/cord.json)). The powder's own push on the cord, 2.8 N/m in
+   the DEM, lifts it about 7-8 µm a stroke, a quarter of a layer. About 0.5 N spread along the blade lifts the cord
+   a full layer. On the 13 mm edge of one bar standing proud it takes about 0.2 N (the cord gives 159 µm/N over
+   13 mm), so the cord rides over it rather than knocking the part. An HSS blade on this carrier is little stiffer:
+   1.15 N lifts it a layer at the T3's worst point.
+
+6. **One O-ring at 10 % squeeze, not two at 15 %, keeps the Thorlabs stage inside its rating.** CalculiX on the
+   AS568-112 FKM rod seal (axisymmetric, Mooney-Rivlin, contact; [`sim/fea/oring_fe.py`](sim/fea/oring_fe.py))
+   gives 22.2 / 39.8 / 64.5 N of contact at 10 / 15 / 20 % squeeze, within 3-6 % of the Lindley closed form
+   that struct.md used ([`oring.json`](sim/fea/out/oring.json)). At a breakout friction of 0.5, one O-ring at 10 %
+   adds 11.1 N. The worst piston load, stack plus breakout plus the rope seal, is then 17.4 N on the Ø25, 20.3 N on
+   the Ø40 and 33.1 N on the T3. The KMTS50E/M (44 N vertical) has margins of 2.5, 2.2 and 1.33; the X-VSR20A
+   (100 N) has 5.7, 4.9 and 3.0. Two O-rings at 15 % break out at 40 N on their own, so they do not fit the
+   Thorlabs stage. The X-VSR20A without its encoder is $333 cheaper than the -E01, but it cannot tell when it stalls.
+   A beam model of the column (rod-end block, the 12.7 x 0.89 mm tube rod, the O-ring as a 59 N/mm lateral spring
+   from the O-ring FE, and the plate stack; [`sim/fea/piston_fe.py`](sim/fea/piston_fe.py),
+   [`piston.json`](sim/fea/out/piston.json)) shows the stage carriage takes 97.5 % of a side push on the plate, at
+   123 N·mm per N. The plate moves 3.5 µm/N, so the well's 0.1 mm clearance only takes over at 28 N. A recoater
+   crash at the X-LSM's full 25 N continuous thrust would put 3.1 N·m on the carriage, just past the X-VSR's 3 N·m.
+   Limiting the recoater's run current in Zaber's settings to about 20 N keeps a crash inside it. The powder's own
+   drag, under 0.1 N on the blade, puts a negligible moment on the carriage.
+
+7. **Plate heat, not the laser, sets the build time, and two levers halve it at no part cost.** Scaled from the repo's
+   mesh-checked FE on its two beds ([`sim/thermal/thermal_scaling.py`](sim/thermal/thermal_scaling.py),
+   [`thermal_scaling.md`](sim/thermal/out/thermal_scaling.md)), the laser heat a plate can absorb and stay within
+   +10 K runs from 8.1 W (Ø25) to 45.5 W (T3) with the block at set point. With the block 20 K low it runs from
+   15.1 W to 81.7 W, and with the block unheated (it settles near 155 °C) from 31.5 W to 121.5 W. At 300 W and 45 %
+   absorbed, the first three E8 bars take 8.4 h, 4.7 h and 4.1 h with no dwell. The unheated block makes the plate
+   outgrow its bore by 118 µm end to end on the T3, against 100 µm drawn a side, so the bore must be drawn longer
+   before it is ordered.
+
+8. **The other options.**
+   - The igus lead-screw stage fails the 6-week threshold (40-45 working days to ship).
+   - The MISUMI LX ball-screw stages give the cheapest combinations on paper, about $4,000-$5,000. They show no price
+     until configured and need their own motor, driver and controller (estimated at 14 h each), so those rows are
+     estimates.
+   - The fixed plate with a lifted recoater is the only way to get the T3 bed's parts in 12 days. It is a concept: the
+     blade must run inside a walled well, the scan head must ride a second lift to keep focus (the Rayleigh range is
+     3.9 mm), and nothing is drawn.
+   - The doser line (PR 355's auger line) and a dose piston both lose to the hopper on cost and time. They are worth
+     having only if the hopper fix fails on the bench.
+   - A spring-closed shutter under the slot ($20-40) is the backup for a free-flowing lot.
+   - No bought blade holder for a desktop LPBF recoater was found.
+
+## What each option is
+
+| Group | Options (option_id prefix) | Source of price and lead |
+|---|---|---|
+| Bed | Ø25 sleeve in the Ø40 well, Ø40 (FT-1), 112 x 22 one-bar, 112 x 36 two-bar, 112 x 51 three-bar (FT-1T3), each on the cheapest, fastest and bought-clamp routes (`BR-P-`); substrates laser-cut by OSH Cut or cut from a ground blank | the repo's Xometry, SendCutSend and OSH Cut quotes; the one- and two-bar beds scaled from the T3's (estimate) |
+| Piston | Zaber X-VSR20A-E01, X-VSR20A, X-VSR40A; Thorlabs KMTS50E/M; Thorlabs MLJ250/M lab jack; MISUMI LX; igus drylin SHT; fixed plate with a lifted recoater (`BR-Z-`) | read live today ([`reads.csv`](reads.csv)); LX, igus and the fixed plate are estimates |
+| Recoater stage | Zaber X-LSM150B, X-LSM100B; MISUMI LX (`BR-RS-`) | read live; LX an estimate |
+| Spreader | silicone cord, HSS blade, silicone strip, brush, counter-rotating roller (`BR-SP-`) | Pololu gearmotor read live; the rest estimates |
+| Powder delivery | Ø40 hopper as drawn, Ø40 hopper fixed, T3 hopper (and narrowed copies), shutter, doser line, dose piston (`BR-D-`) | sheet quotes; doser line from `doser-line.md` |
+| Plate heat | well block at set point, block 20 K below, stock plate in an unheated block (`BR-H-`) | LulzBot cartridges read live; H5 from parts.csv |
+
+A combination (`BR-C-<plate>-<route>-<piston>-<stage>-<spreader>-<delivery>-<heat>`) takes one of each. It is
+dropped if the recoater stage is too short for the stroke (the 112 mm plates need the X-LSM150B; a dose piston needs
+60 mm more). Costs are summed with Utah sales tax (7.45 %, Provo) and estimated shipping; lead is the slowest part.
+The deck plate, gas nozzle and collector, enclosure, laser, optics and controls belong to other runs and are not
+included.
+
+## Gates and objectives
+
+Each combination passes or fails these gates:
+
+- **Safety:** every component passes, with notes. The roller's brushed gearmotor is an ignition source near
+  combustible fines, so its power is interlocked to low O₂ (or a brushless motor is used). The doser line and the
+  dose piston hold more powder in the box.
+- **Dose:** between 1.2 and 6 layers' worth a stroke at 30 µm.
+- **Spreading:** a spreading result exists for the tool.
+- **Piston:** load margin of at least 1.25.
+- **Time:** parts in hand within 42 days.
+
+The objectives among the passing combinations are:
+
+- more E8 bars a build (then more density cubes);
+- lower single-stroke layer CV;
+- fewer days to a ready bed;
+- lower expected cost;
+- a shorter first build at 300 W.
+
+Combinations that fail, and why, are counted at the end of [`out/front.md`](out/front.md).
+
+## Methods
+
+- **Prices and lead times.**
+  - Stages, heaters and the gearmotor were read live on 2026-12-12 between 06:58 and 07:13 UTC, with headless Chrome
+    on the runner ([`reads.csv`](reads.csv): each URL and its UTC time).
+  - Made pieces come from the repo's 2026-12-11 quotes. Lead days are counted from that date, so an order placed on
+    Monday 14 December lands about 3 days later than shown.
+  - No site was logged in to, no cart was used, and nothing was ordered or requested.
+  - Zoro's ground-blank pages came back empty, so their prices are search snippets (estimates).
+- **Spreading DEM** ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)): PR 355's `dem.py` and `spread_dem.py`
+  (LAMMPS, JKR cohesion 1 mJ/m², E 1 MPa for spreading), plus a counter-rotating Ø10 roller (surface at the
+  traverse speed), a 2 mm silicone strip, the force on the tool, and a CV over 0.1 x 0.1 mm cells.
+- **Hopper DEM** ([`sim/dem/hopper_fix.py`](sim/dem/hopper_fix.py)): PR 355's `hopper_dem.py` (coarse-grained,
+  l = 6, vibration from MuJoCo) on the Ø40 hopper with its outlet as drawn and re-cut, the stage parked.
+- **FEA** (CalculiX 2.21, gmsh 4.14):
+  - The blade carrier: quadratic tetrahedra, 48,000 elements on the Ø40 and 142,000 on the T3, with 1 N spread
+    along the blade line.
+  - The O-ring: axisymmetric CAX8R, Mooney-Rivlin from struct.md's E, surface-to-surface penalty contact with
+    steel strips, squeezed to 20 %.
+  - The cord: the same model in plane strain, silicone 60A.
+  - The piston column: B32R beams (pipe and rectangular sections) with the gland as a spring, and a 1 N side push
+    at the plate top.
+- **Thermal** ([`sim/thermal/thermal_scaling.py`](sim/thermal/thermal_scaling.py)):
+  - The allowed laser heat P10 is fitted as a x plate area + b x perimeter to the repo's FE on the Ø40 and the T3,
+    at set point and with the block 20 K low (`fast-track/analysis/out/configurations/thermal/README.md`).
+  - The plate-to-block conductance is 0.0066 and 0.0064 W/K per mm of perimeter on the two beds, so it is scaled
+    by perimeter.
+  - The unheated block settles where its gain from the plate equals its loss to the box (the box near the floor
+    is taken as 40 °C).
+  - Layer time is the longer of the no-dwell layer and A x E_layer / P10.
+
+## Limits
+
+- The spreading metrics are single strokes on a 0.4 mm strip: they rank the tools and do not predict the steady
+  layer.
+- Blade deflection comes from bonded joints on a rigid carriage, so it is a lower bound on the compliance.
+- The cord's hardness (60A) is assumed.
+- Thermal for the Ø25, one-bar and two-bar plates is scaled, not run; the Ø40 and T3 numbers are the repo's FE.
+- BYU hours are estimates.
+- The one- and two-bar beds' prices are the T3's scaled by 0.85 and 0.92.
+- The MISUMI LX, the bought clamp, the fixed plate, the cord, strip, brush and shutter prices, and shipping are
+  estimates.

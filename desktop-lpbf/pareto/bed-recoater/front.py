@@ -63,3 +63,37 @@ def write_front(combos, path):
         L.append(f"| {k} | {v} |")
     path.write_text("\n".join(L) + "\n")
     return front
+
+
+LIVE_PISTONS = {"BR-Z-VSR20E", "BR-Z-VSR20", "BR-Z-VSR40", "BR-Z-MTS50", "BR-Z-MLJ250"}
+LIVE_STAGES = {"BR-RS-LSM150", "BR-RS-LSM100"}
+
+
+def picks(combos, path):
+    """Per plate: the fastest and the cheapest passing combination, (a) on stages read live and quoted made pieces
+    only, (b) allowing the estimated options (MISUMI LX, the bought clamp, the fixed-plate concept)."""
+    ok = [c for c in combos if c["ok"]]
+    L = ["| plate | basis | pick | piston | recoater stage | delivery | heat | days to ready | BYU h | cost $ | "
+         "build h (A 0.45) | layer CV | margin |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    out = {}
+    for pid in ("D25", "D40", "B1", "B2", "T3"):
+        for basis, test in (("read live", lambda f: f["piston"] in LIVE_PISTONS and f["stage"] in LIVE_STAGES
+                             and f["route"] in ("least", "fast")), ("with estimates", lambda f: True)):
+            cs = [c for c in ok if c["flat"]["plate"] == pid and test(c["flat"])]
+            if not cs:
+                continue
+            bh = "build_h_first_coupons_300W_A0.45"
+            for name, key in (("fastest", lambda c: (round(c["flat"]["ready_days_exp"], 1), c["flat"]["cost_exp_usd"],
+                                                     c["flat"][bh])),
+                              ("cheapest", lambda c: (round(c["flat"]["cost_exp_usd"], -1), c["flat"]["ready_days_exp"],
+                                                      c["flat"][bh]))):
+                c = min(cs, key=key)
+                f = c["flat"]
+                out.setdefault(pid, {})[f"{basis}/{name}"] = f["option_id"]
+                L.append(f"| {pid} | {basis} | {name} ({f['route']}) | {f['piston'][5:]} | {f['stage'][6:]} | "
+                         f"{f['delivery'][5:]}{' + shutter' if f['shutter'] else ''} | {f['heat']} | "
+                         f"{f['ready_days_exp']} | {f['byu_hours']} | {f['cost_exp_usd']:.0f} | "
+                         f"{f['build_h_first_coupons_300W_A0.45']} | {f['layer_cv_single_stroke_40um']} | "
+                         f"{f['stage_load_margin']} |")
+    path.write_text("\n".join(L) + "\n")
+    return out

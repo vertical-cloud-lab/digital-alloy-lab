@@ -509,6 +509,8 @@ def _combo(pid, p, perim, area, route, plate, pz, Z, fixed, st, S, sp, SP, dv, D
         "dose_per_stroke_g": None if not dose else round(dose["g"], 3),
         "dose_per_stroke_layers_30um": None if not dose else round(dose["layers"], 2),
         "piston_load_worst_N": round(load, 1), "piston_rated_N": rating, "stage_load_margin": round(margin, 2),
+        "carriage_moment_Nm_25N_crash": None if fixed or not fe("piston.json", SIM) else
+        fe("piston.json", SIM)["moment_at_25N_Nm"], "piston_moment_limit_Nm": Z["attr"]["moment"],
         "blade_lift_um_per_N_mean": None if lift is None else round(lift, 1),
         "blade_lift_um_per_N_max": None if lift_max is None else round(lift_max, 1),
         "blade_N_to_lift_30um": None if lift_max is None else round(30.0 / lift_max, 2),

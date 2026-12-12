@@ -178,13 +178,16 @@ REFS = {  # the repo's own designs, kept in options.csv whether or not they are 
 
 def main():
     from options_data import components, combinations   # the data and the combination rules
-    from front import write_front
+    from front import write_front, picks
     R = reads()
     comps = components(R, xq(), oshcut(), PLATES)
     combos = combinations(comps, PLATES, thermal_for, dem_spread, pr355_spread, layer_mass_g, SIM)
     OUT.mkdir(exist_ok=True)
     front = write_front(combos, OUT / "front.md")
-    keep = [c for c in combos if c["flat"]["on_front"] or c["flat"]["option_id"] in REFS]
+    pk = picks(combos, OUT / "picks.md")
+    pick_ids = {v for d in pk.values() for v in d.values()}
+    keep = [c for c in combos if c["flat"]["on_front"] or c["flat"]["option_id"] in REFS
+            or c["flat"]["option_id"] in pick_ids]
     for c in keep:
         if c["flat"]["option_id"] in REFS:
             c["row"]["notes"] = f"Reference: {REFS[c['flat']['option_id']]}. " + c["row"]["notes"]
