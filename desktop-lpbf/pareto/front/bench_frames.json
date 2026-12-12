@@ -1,0 +1,89 @@
+{
+ "source": "desktop-lpbf/fast-track/analysis/out/fea/fixturing.md at c7f89ad3 (origin/claude/ft-fixturing-20261212)",
+ "f_bench_Hz": 48.9,
+ "frames": {
+  "g4b": {
+   "rigid_Hz": 46.5,
+   "rigid_basis": "fixturing's rigid-base run of the design as drawn",
+   "bench_Hz": 33.7,
+   "s_frame_plan": 0.886,
+   "s_frame_bench": 0.343
+  },
+  "welded": {
+   "rigid_Hz": 70.1,
+   "rigid_basis": "fixturing's welded steel frame on a rigid base",
+   "bench_Hz": 40.1,
+   "s_frame_plan": 1.0,
+   "s_frame_bench": 0.503
+  },
+  "g3": {
+   "rigid_Hz": 36.2,
+   "rigid_basis": "the level's 43.1 Hz times 0.839",
+   "bench_Hz": 29.1,
+   "s_frame_plan": 0.578,
+   "s_frame_bench": 0.227
+  },
+  "portal": {
+   "rigid_Hz": 74.8,
+   "rigid_basis": "the level's 89.2 Hz times 0.839",
+   "bench_Hz": 40.9,
+   "s_frame_plan": 1.0,
+   "s_frame_bench": 0.523
+  },
+  "portal_steel": {
+   "rigid_Hz": 75.2,
+   "rigid_basis": "the level's 89.7 Hz times 0.839",
+   "bench_Hz": 41.0,
+   "s_frame_plan": 1.0,
+   "s_frame_bench": 0.525
+  }
+ },
+ "plan": {
+  "front": 46,
+  "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "picks": {
+   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  }
+ },
+ "bench": {
+  "front": 65,
+  "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "picks": {
+   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  },
+  "frames": {
+   "g3": 19,
+   "g4b": 18,
+   "portal_steel": 14,
+   "welded": 14
+  }
+ },
+ "left_front": [],
+ "joined_front": [
+  "L1-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c1",
+  "L1-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c2",
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
+  "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+  "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1-box-t3-mix_fast-gasbo-thor-t3_hopper-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1-box-t3-mix_fast-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2",
+  "L1-box-t3-mix_fast-gasr110-thor-t3_hopper-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1c-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c2",
+  "L1c-box-t3-mix_fast-gasbo-thor-t3_hopper-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1c-box-t3-mix_fast-gasbo-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2",
+  "L1c-box-t3-mix_fast-gasr110-thor-t3_hopper-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1v2-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c1",
+  "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+  "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+  "L1v2-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1"
+ ]
+}

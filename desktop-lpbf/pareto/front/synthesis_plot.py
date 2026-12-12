@@ -2,8 +2,8 @@
 
     python synthesis_plot.py      # after run_front.py and requirements_check.py: writes synthesis_front.png
 
-Front points are colored and shaped by laser (three groups: L1, L1c, and the 120 V YLR-300-AC units L1v2 and L1v3),
-so the 120 V default's place on the front reads at a glance. The other designs that pass the strict gate are the
+Front points are colored and shaped by laser (three groups: L1, L1c, and the used 120 V units, L1v2's YLR-300-AC
+and L1v3's 200 W YLR-200-AC), so the 120 V default's place on the front reads at a glance. The other designs that pass the strict gate are the
 gray cloud. The picks are marked: the knee once the requirements are applied (star), the fastest real part
 (diamond) and the optimizer's own knee (ring). The full table, with every number's source, is in ../README.md.
 """
@@ -20,14 +20,14 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-PRICE = "price_ex_facility_expected_usd"   # R-ALLIN with R-FACILITY-APART: circuits, exhaust run, field evaluation apart
+PRICE = "price_ex_facility_expected_usd"   # R-ALLIN with R-FACILITY-APART: circuits, cooling work, exhaust run, field evaluation apart
 HERE = pathlib.Path(__file__).resolve().parent
 INK, INK2, GRID, CLOUD = "#191919", "#666666", "#e6e6e6", "#c9c9c9"
 BOX = dict(facecolor="white", edgecolor="none", pad=2.0, alpha=1.0)
 # the reference palette's first three categorical slots (validated all-pairs, light surface); identity also by shape
 GROUPS = [("L1", "L1: used YLR-400, water-cooled, 208 V (30-day guarantee)", "#257de0", "o"),
           ("L1c", "L1c: used, air-cooled, 208 V (video, no returns)", "#f47230", "s"),
-          ("120V", "L1v2 / L1v3: used YLR-300-AC, air-cooled, 120 V (as-is / unverified)", "#00b894", "^")]
+          ("120V", "L1v2 / L1v3: used YLR-300-AC / 200 W YLR-200-AC, 120 V (as-is / unverified)", "#00b894", "^")]
 
 
 def group(laser):
@@ -119,8 +119,8 @@ def main():
     fig.text(0.06, 0.045, f"{n} front points where BYU only assembles; all pass the strict safety gate, with the "
              "safety kit (#412) in every bill. Weeks: working weeks from a Monday Dec 14 order, holidays out.",
              fontsize=14, color=INK2)
-    fig.text(0.06, 0.015, "Price: all-in, CB 154 facility work apart (circuits, exhaust run, field evaluation). Sources: "
-             "front/front.csv, pareto.csv.gz; each point's lines in front/bom/. Made by synthesis_plot.py.",
+    fig.text(0.06, 0.015, "Price: all-in, CB 154 facility work apart (circuits, cooling work, exhaust run, field "
+             "evaluation). Sources: front/front.csv, pareto.csv.gz, front/bom/; made by synthesis_plot.py.",
              fontsize=14, color=INK2)
     fig.savefig(HERE / "synthesis_front.png", dpi=100)
     print("synthesis_front.png")

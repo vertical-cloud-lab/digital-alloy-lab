@@ -50,7 +50,7 @@ GAS = {"gas32": "Ø40 as drawn, 32 L/min", "gasr47": "Ø40 recipe, 47 L/min", "g
        "gasr110": "T3 recipe, 110 L/min"}
 BED = {"d40": "Ø40", "t3": "T3 (E8 bars)", "d40_then_t3": "Ø40, then T3 (E8 bars)"}
 LASER = {"L1": "L1: used YLR-400, water, 208 V", "L1c": "L1c: used, air, 208 V", "L1v2": "L1v2: used YLR-300-AC, 120 V",
-         "L1v3": "L1v3: used YLR-300-AC (eBay), 120 V", "L1v1": "L1v1: new YLR-300-AC, 120 V"}
+         "L1v3": "L1v3: used 200 W YLR-200-AC (eBay), 120 V", "L1v1": "L1v1: new YLR-300-AC, 120 V"}
 FRAME = {"g3": "g3, 43 Hz", "g4b": "g4b, 55 Hz", "welded": "welded, 75 Hz (est.)", "portal": "portal, 58 Hz",
          "portal_steel": "steel portal, 55 Hz"}
 

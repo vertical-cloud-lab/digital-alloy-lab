@@ -27,7 +27,7 @@ REQ = HERE.parent / "requirements" / "requirements_front.csv"
 CARD_ORDER, CARD_MONTH = 3500.0, 10000.0
 LIFT_PA, SHEET_MIN = 0.118, 80.0
 # what a level says about the tests (from space.py's levels and the children's files)
-LASER_120V_300W = {"L1v1", "L1v2", "L1v3"}        # the YLR-300-AC: new by quote, the import, the eBay unit
+LASER_120V_300W = {"L1v1", "L1v2"}   # the YLR-300-AC: new by quote, the used import (L1v3 is a 200 W YLR-200-AC)
 EXISTING_CIRCUITS = {"C", "BORROW"}               # the audit's `circuits == 'existing'`
 G2B_CYL_PER_BUILD_86 = 1.6                         # parts.csv G2b: FT-1T3 uses about 1.6 size-300 cylinders a build
 LASER_INFO = {k: dict(seller=v[0], cooling=v[3], mains=v[4], returns=v[5]) for k, v in S.LASERS.items()} \

@@ -63,8 +63,8 @@
    "pass": 22
   },
   "R-LASER-DEFAULT": {
-   "reason": 31,
-   "pass": 15
+   "reason": 37,
+   "pass": 9
   },
   "R-COOLING": {
    "pass": 24,

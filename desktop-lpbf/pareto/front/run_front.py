@@ -261,6 +261,40 @@ def _vendor_table(rows, full):
     return out
 
 
+_ROOT = HERE.parents[2]                       # the repository's root (front -> pareto -> desktop-lpbf -> root)
+_SHORT = {"configurations.csv": "desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv",
+          "lean/": "desktop-lpbf/fast-track/lean/", "fab/": "desktop-lpbf/fast-track/fab/",
+          "flat/": "desktop-lpbf/fast-track/flat/"}
+_GH = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
+
+
+def linkify(text):
+    """A BOM page's sources as links: repository paths (full, or the lean run's short ones) to the files, from
+    front/bom/, and PR / issue numbers to GitHub. Only paths that exist are linked."""
+    import re
+
+    def path_link(m):
+        raw = m.group(0)
+        path = raw.rstrip(".,;:)")
+        tail = raw[len(path):]
+        full = path
+        if not path.startswith("desktop-lpbf/"):
+            for k, v in _SHORT.items():
+                if path == k or (k.endswith("/") and path.startswith(k)):
+                    full = v + path[len(k):] if k.endswith("/") else v
+                    break
+            else:
+                return raw
+        if not (_ROOT / full).exists():
+            return raw
+        return f"[{path}](../../../../{full}){tail}"
+    out = re.sub(r"(?<![\w/\[(])(?:desktop-lpbf/[\w./-]+|configurations\.csv|(?:lean|fab|flat)/[\w./-]+)", path_link, text)
+    out = re.sub(r"\bPR #?(\d{3})\b", lambda m: f"[PR {m.group(1)}]({_GH}/pull/{m.group(1)})", out)
+    out = re.sub(r"\bissue #?(\d{3})\b", lambda m: f"[issue {m.group(1)}]({_GH}/issues/{m.group(1)})", out)
+    out = re.sub(r"(?<![\w\[/])#(\d{3})\b", lambda m: f"[#{m.group(1)}]({_GH}/issues/{m.group(1)})", out)
+    return out
+
+
 def bom(r, folder):
     """The front point's lines by vendor, with status and source, and its BYU-side work."""
     d = r["design"]
@@ -323,11 +357,11 @@ def bom(r, folder):
     for v in VARS:
         if d.get(v) not in (None, "na"):
             L = S.LEVELS[v][d[v]]
-            md.append(f"- **{v}**: {L.label} ({L.status}; {L.source})")
+            md.append(f"- **{v}**: {L.label} ({L.status}; {linkify(L.source)})")
     md += ["", "## The all-in lines (low / expected / high)", "", "| Line | Low | Expected | High | Note |",
            "|---|---:|---:|---:|---|"]
     for row in full["rows"]:
-        md.append(f"| {row[0]} | ${row[1]:,.0f} | ${row[2]:,.0f} | ${row[3]:,.0f} | {row[5]} |")
+        md.append(f"| {row[0]} | ${row[1]:,.0f} | ${row[2]:,.0f} | ${row[3]:,.0f} | {linkify(str(row[5]))} |")
     md += _vendor_table(rows, full)
     lab_note = next((x[5] for x in full["rows"] if str(x[0]).startswith("Assembly and commissioning labor")), "")
     cab = next((x[0] for x in full["rows"] if str(x[0]).startswith("Control cabinet build")), "")
@@ -355,7 +389,7 @@ def bom(r, folder):
         md += ["", "## Critical chain (late end)", ""]
         md += [f"- {n}: day {x}" for n, x in full["chain_late"]]
     md += ["", "## Function sub-scores", ""]
-    md += [f"- {k}: {r['sub'][k]:.2f} ({full['basis'].get(k, '')})" for k in E.WEIGHTS]
+    md += [f"- {k}: {r['sub'][k]:.2f} ({linkify(full['basis'].get(k, ''))})" for k in E.WEIGHTS]
     md += ["", f"Lines with vendor, status and source: [`{r['id']}.csv`]({r['id']}.csv)", ""]
     (folder / f"{r['id']}.md").write_text("\n".join(md))
     return full
