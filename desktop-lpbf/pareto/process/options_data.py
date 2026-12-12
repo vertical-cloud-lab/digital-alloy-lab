@@ -365,17 +365,23 @@ CARDS = [
          safety_notes="Laser gate and analog power come from the card; the hardware interlock loop stays independent "
                       "of it (control/README.md section 5).",
          metrics=dict(protocol="XY2-100", bus="PCIe", field_bits=16, analog_out_bits=10, list_commands=4000,
-                      software="SCANLAB RTC4 DLL x64 (2023 package); ftctl rtc4 backend"),
+                      software="SCANLAB RTC4 DLL x64 (2023 package); ftctl rtc4 backend",
+                      os="SCANLAB's current RTC4 package (2023-11-02, DLL 460) lists drivers for Windows 10/8/7, "
+                         "not 11 (the controls run's read: claude/pareto-controls-20261212, reads.csv "
+                         "scanlab_rtc4_sw)"),
          status="quote", source_url="https://www.ebay.com/itm/366737163447", read_utc="2026-12-11T15:41Z",
          notes="Listing as read on 2026-12-11 ($400 + $8.80, 30-day returns, buyer pays return): not re-read "
                "2026-12-12 (eBay blocked); a Google search for the item number through the rig (07:32:54Z) found no "
-               "match, so whether it is still listed is unknown. The design card."),
+               "match, so whether it is still listed is unknown. The design card. Install the RTC4 driver on the "
+               "chosen PC before the card arrives: a new PC runs Windows 11, which SCANLAB's RTC4 package doesn't "
+               "list (the controls run's README has the fallbacks)."),
     dict(option_id="LO-CARD-02", part="card",
          description="SCANLAB RTC4, used, from Shenzhen (title doesn't say PCIe: ask for a label photo)",
          vendor="eBay (Shenzhen, China)", part_numbers="SCANLAB RTC4 (eBay 262895422259); parts.csv L5c", qty=1,
          cost=listing(709.97, 30.0, 150.0), lead=(10 + PCARD_DAYS[0], 14 + PCARD_DAYS[1], 21 + PCARD_DAYS[2]),
          byu_hours=4.0, safety_pass="yes", safety_notes="As LO-CARD-01.",
-         metrics=dict(protocol="XY2-100", bus="PCI or PCIe (ask)", field_bits=16),
+         metrics=dict(protocol="XY2-100", bus="PCI or PCIe (ask)", field_bits=16,
+                      os="as LO-CARD-01: drivers listed for Windows 10/8/7, not 11"),
          status="quote", source_url="https://www.ebay.com/itm/262895422259", read_utc="2026-12-11T16:00Z",
          notes="Listing as read on 2026-12-11 (US $709.97 or Best Offer + $30; delivery Dec 21-29 to 84602): not "
                "re-read 2026-12-12 (eBay blocked). Backup for LO-CARD-01."),
@@ -386,7 +392,9 @@ CARDS = [
          qty=1, cost=listing(1499.99, 20.56, 500.0), lead=(3 + PCARD_DAYS[0], 5 + PCARD_DAYS[1], 7 + PCARD_DAYS[2]),
          byu_hours=6.0, safety_pass="yes", safety_notes="As LO-CARD-01.",
          metrics=dict(protocol="SL2-100 (XY2-100 only with SCANLAB's converter, sold by quote)", bus="PCIe",
-                      analog_out_bits=12),
+                      analog_out_bits=12,
+                      os="SCANLAB's current RTC5 package is dated 2024-09-27 (downloads page read 2026-12-12T08:01Z); "
+                         "its Windows list was not read"),
          status="quote", source_url="https://www.ebay.com/itm/358030746607", read_utc="2026-12-11T15:41Z",
          notes="Listing as read on 2026-12-11 ($1,499.99 + $20.56, last item): not re-read 2026-12-12 (eBay blocked). "
                "High cost adds $500 for the converter (ESTIMATE). Only with a newer SL2-100 head."),

@@ -156,7 +156,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **Confirm the head and card are still listed.** They were read on 2026-12-11. Today eBay refuses this runner,
      and a Google search for their item numbers through the rig found no match at 07:32Z, while the lens's was
      still indexed. They may have ended. The backups are a second used hurrySCAN 25 in the US (LO-HEAD-02, about
-     $1,500, from a snippet) and the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02, -04).
+     $1,500, from a snippet) and the RTC4 from Shenzhen or a used RTC5 (LO-CARD-02, -04); the controls run also
+     lists a used RTC4 on eBay.de (its `CTL-SCAN-RTC4-DE`, ≈ $500).
+   - **Install the RTC4 driver on the PC before the card arrives.** The controls run read SCANLAB's current RTC4
+     package (2023-11-02): drivers for Windows 10, 8 and 7, not 11, which every new PC runs. Its README has the
+     fallbacks.
    - **Field:** about 132 × 157 mm with this lens, not the 157 × 157 the lens alone allows. Galvo 1's ±0.26 rad
      reaches ±66 mm at f = 254.4, and the lens stops galvo 2 at ±78.5 mm. The plates need at most 0.204 rad on
      galvo 1 (the T3 blanks, 14 mm to spare) and 0.197 rad on galvo 2 (the Ø40), per
@@ -345,6 +349,9 @@ and the Mesa card have both; BJJCZ's marking boards and OPAL do not.
   and X3 ([manual](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html), the PCI version; the PCIe pinout
   may differ). Check them on the used card before wiring the laser. Used RTC4 PCIe cards sold for $499 on eBay.de
   in July; one at EUR 1,000 and a few unclear "RTC4" listings at $250–800 may be clones.
+- **Windows:** SCANLAB's current RTC4 package (2023-11-02) lists drivers for Windows 10, 8 and 7, not 11 (the
+  controls run's read). Its RTC5 package is newer (2024-09-27; [downloads page](https://www.scanlab.de/en/downloads/rtc-software)),
+  but the page gives no Windows list, so that wasn't read either.
 - **LightBurn** ($199, galvo key $150) drives only BJJCZ-class boards, so it inherits the TTL-only port.
 
 ## Edison's review
