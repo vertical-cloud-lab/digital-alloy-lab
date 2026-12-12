@@ -4,12 +4,12 @@ Written by `analysis/fea/ft_cabinet.py md` from `cabinet.json`. Sterling asked, 
 
 ## Verdict
 
-**Criteria.** In service, at 1 g: SF >= 2 on yield. In transport: the design shock ([IEC 60721-3-2:2018 class 2M4](https://cdn.standards.iteh.ai/samples/105231/b6c2cadf0a64420cb91ecace2021f80a/IEC-60721-3-2-2018-COR2-2022.pdf): half-sine 10 g / 11 ms and 30 g / 6 ms along +-x, +-y and +-z, each with 1 g of gravity) reaching the cabinet through a crate's cushion (5 Hz, 10 % damped), SF >= 1.5 on yield and SF >= 2 on a screw's stripping. Every first mode at least 20 % away from the vacuum pump's 28.75 Hz (23.0-34.5 Hz; FT-1V) and the fan's 48.3 Hz (38.7-58.0 Hz; FT-1, FT-1V). The stand: first mode above 10 Hz (over a person's walking pace and its first harmonics, about 2-9 Hz) and at most 1 mm at 1 g. The 2M4 pulse straight into the cabinet's feet (no cushion) is given for information in section 4: the bought enclosure itself fails it, so the cabinet must not ship that way. Yields: steel 180 MPa (est.), 5052-H32 193 MPa, 6105-T5 241 MPa, 6061-T6 276 MPa. Stresses in MPa. FT-1 stands for its layout's states (FT-1, FT-1T3, FT-1V); FT-0 has neither the fan nor the pump.
+**Criteria.** In service, at 1 g: SF >= 2 on yield. In transport: the design shock ([IEC 60721-3-2:2018 class 2M4](https://cdn.standards.iteh.ai/samples/105231/b6c2cadf0a64420cb91ecace2021f80a/IEC-60721-3-2-2018-COR2-2022.pdf): half-sine 10 g / 11 ms and 30 g / 6 ms along +-x, +-y and +-z, each with 1 g of gravity) reaching the cabinet through a crate's cushion (10 % damped; the parts behind a 5 Hz one, the harsher case, and the enclosure behind the crate's 4 Hz), SF >= 1.5 on yield and SF >= 2 on a screw's stripping. Every first mode at least 20 % away from the vacuum pump's 28.75 Hz (23.0-34.5 Hz; FT-1V) and the fan's 48.3 Hz (38.7-58.0 Hz; FT-1, FT-1V). The stand: first mode above 10 Hz (over a person's walking pace and its first harmonics, about 2-9 Hz) and at most 1 mm at 1 g. The 2M4 pulse straight into the cabinet's feet (no cushion) is given for information in section 4: the bought enclosure itself fails it, so the cabinet must not ship that way. Yields: steel 180 MPa (est.), 5052-H32 193 MPa, 6105-T5 241 MPa, 6061-T6 276 MPa. Stresses in MPa. FT-1 stands for its layout's states (FT-1, FT-1T3, FT-1V); FT-0 has neither the fan nor the pump.
 
 | Part | Mount | Worst load case | Peak stress (MPa) and SF | Deflection | First mode | Verdict | Fix |
 |---|---|---|---|---|---|---|---|
 | The cabinet on its stand (all states; FT-1's run, 44 kg) | its 4 foot tabs bolted to two 30-3030 uprights at its back; foot plates bolted to the bench | in service, 1 g (its center of mass 91 mm in front of the uprights) | tab 25 (SF 7.1) | 4.2 mm at the door's top | 3.7 Hz (rocks fore and aft) | **FAIL** | **Braced table (C6b)**: two front legs, a cross-bar the cabinet's bottom bolts to (2 x M6), side rails. After: body 28 MPa (SF 6.4), 0.45 mm, first mode 10.6 Hz: **PASS** |
-| The enclosure (Saginaw SCE-24P24: body, door, back panel) in transport | its 4 feet bolted to a crate's floor | 2M4 30 g 6 ms along +x, straight into its feet | body 838 at a panel stud (SF 0.21); FT-0 726 (SF 0.25) | 10.8 mm | 18.4 Hz (the door) | **FAIL** | **Ship it in a cushioned crate** (foam or isolators, 5 Hz, 10 % damped, about 36 mm of travel): body 116 MPa (SF 1.55; FT-0 107, SF 1.68), 4.2 mm: **PASS**. Every other row is checked in this crate |
+| The enclosure (Saginaw SCE-24P24: body, door, back panel) in transport | its 4 feet bolted to a crate's floor | 2M4 30 g 6 ms along +x, straight into its feet | body 904 at a panel stud (SF 0.20); FT-0 818 (SF 0.22) | 10.8 mm | 18.4 Hz (the door) | **FAIL** | **Ship it in a cushioned crate**: foam or isolators of 4 Hz or softer, about 10 % damped (the cabinet sinks 16 mm or more into it), with 45 mm of travel. The cabinet then sees at most 2.5 g: body 109 MPa (SF 1.65; FT-0 103, SF 1.74), 2.8 mm: **PASS** (the worst of three meshes, 4.6b). A 5 Hz cushion is not soft enough (127 MPa, SF 1.41). The parts inside are checked behind the stiffer 5 Hz one |
 | SDR-240-24 24 V supply, rail A (FT-0, FT-1; 1.03 kg) | one DIN clip on TS35 x 7.5 (1.0 mm), screws every 100 mm | cushioned 2M4 along -z (3.7 g at the part) + 1 g | rail base 246 (SF 0.73); 1 g 52 (SF 3.4); screws 48 N | 0.0068 mm at 1 g, 0.032 in the shock | 38.3 Hz | **FAIL** | **Rail A becomes TS35 x 15** (1.5 mm, AutomationDirect DN-R35HS1; C6b): rail base 81 MPa (SF 2.23), 70.0 Hz: **PASS** |
 | K1, K2 heater contactors (WEG), rail C (FT-0, FT-1; 0.55 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.5 g at the part) + 1 g | rail base 121 (SF 1.49); 1 g 27 (SF 6.6); screws 25 N | 0.0034 mm at 1 g, 0.015 in the shock | 54.9 Hz (in the fan's band) | **FAIL** | **Rail C screwed every 50 mm** (C6b): rail base 108 MPa (SF 1.67), 72.0 Hz: **PASS** |
 | SSRs on heat sinks (Crydom D1D20), rail C (FT-0, FT-1; 0.43 kg) | one DIN clip on TS35 x 7.5, screws every 100 mm | cushioned 2M4 along -z (3.5 g at the part) + 1 g | rail base 95 (SF 1.90); 1 g 21 (SF 8.5); screws 20 N | 0.0027 mm at 1 g, 0.012 in the shock | 65.1 Hz | **PASS** | none needed; rail C's 50 mm screws (for K1, K2) take it to SF 2.19 |
@@ -180,7 +180,7 @@ Parts under 0.1 N m at 1 g with no flag (breakers, terminals, relays, the HDR su
 
 S8R shells for the cabinet's 1.9 mm body and door (density raised so body, door and hardware weigh Saginaw's 22.7 kg), the back panel as Saginaw makes it (11 ga, 3.04 mm, with 0.88 in bent flanges; 7.7 kg) on its 4 studs, the door on 2 hinges and 2 latches. Every part is a rigid body over its footprint on the panel (a DIN part: the panel under its rail, over its width) or the door, carrying its mass and inertia as 8 point masses; ducts, rails, terminals and 1.5 kg of wiring (est.) lumped on the panel. B32R beams (CalculiX's BOX section, calibrated to 80/20's 30-3030 bending stiffness) for the stand: its two uprights and two ties (before), plus the table's two front legs, cross-bar, side rails and stub (after), every member's base fixed to the bench and its joints rigid. Each foot bolt is a pin between the tab and the upright; each of the table's two M6 joins the cabinet's bottom (12 mm radius) to the cross-bar. In the crate runs the cabinet is alone, its four feet bolted to the crate's floor.
 
-The shock: modal superposition of the first 40 modes (5 % damping) with the missing mass added as a static residual, each pulse along +-x, +-y and +-z, added to 1 g of gravity. With a cushion, the pulse first passes through a rigid mass on a spring of 5 Hz and 10 % damping (`cushioned()`): the 2M4 pulses reach the cabinet's feet as 1.93 g (10 g 11 ms), 3.17 g (30 g 6 ms), and the cushion travels about 36 mm (the 30 g / 6 ms pulse's 1.12 m/s over a 5 Hz spring). The stand and table runs take the pulse straight into the bench: the machine is not shipped standing, so these are for information.
+The shock: modal superposition of the first 40 modes (5 % damping) with the missing mass added as a static residual, each pulse along +-x, +-y and +-z, added to 1 g of gravity. With a cushion, the pulse first passes through a rigid mass on a spring of that frequency and 10 % damping (`cushioned()`). Behind 5 Hz the 2M4 pulses reach the cabinet's feet as 1.93 g (10 g 11 ms), 3.17 g (30 g 6 ms); the spring sags 9.9 mm under the cabinet's weight and travels about 36 mm (the 30 g / 6 ms pulse's 1.12 m/s over it, undamped). Behind 4 Hz the 2M4 pulses reach the cabinet's feet as 1.55 g (10 g 11 ms), 2.53 g (30 g 6 ms); the spring sags 15.5 mm under the cabinet's weight and travels about 45 mm (the 30 g / 6 ms pulse's 1.12 m/s over it, undamped). The crate runs are on the mesh refined at the studs (section 4.6), where the back wall's peak is; the coarse runs stay in the table because the parts' spectra (4.2-4.5) come from them. The stand and table runs take the pulse straight into the bench: the machine is not shipped standing, so these are for information.
 
 | Run | Mass (kg) | First modes (Hz) | 1 g: peak von Mises (MPa) | Static capacity at SF 1.5, x / y / z (g) | Shock: peak von Mises, worst case (MPa) | Largest deflection, 1 g / shock (mm) |
 |---|---|---|---|---|---|---|
@@ -188,20 +188,23 @@ The shock: modal superposition of the first 40 modes (5 % damping) with the miss
 | FT-1 on the braced table (after) | 45.9 | 10.6, 19.4, 21.8, 24.8, 30.4 | body 28, door 2, panel 6, tab 15, post 6, tie 0 | body 0.8 / 4.3 / 4.3, door 5.0 / 40.9 / 52.1, panel 6.6 / 15.1 / 19.3, tab 1.4 / 6.7 / 7.9, post 5.7 / 7.6 / 27.9 | body 1182 (30 g 6 ms, -x; SF 0.15), door 261 (30 g 6 ms, +x; SF 0.69), panel 325 (30 g 6 ms, +z; SF 0.55), tab 623 (30 g 6 ms, -x; SF 0.29), post 301 (30 g 6 ms, -y; SF 0.80), tie 88 (30 g 6 ms, +y; SF 2.75) | 0.45 / 32.8 |
 | FT-1 in a crate, its feet hard on the floor | 41.6 | 18.4, 24.9, 33.7, 42.5, 47.0 | body 7, door 1, panel 5, tab 4 | body 3.4 / 13.2 / 17.4, door 5.5 / 79.3 / 191.0, panel 6.0 / 23.2 / 22.5, tab 5.5 / 24.6 / 28.6 | body 838 (30 g 6 ms, +x; SF 0.21), door 258 (30 g 6 ms, -x; SF 0.70), panel 676 (30 g 6 ms, -x; SF 0.27), tab 467 (30 g 6 ms, +x; SF 0.39) | 0.03 / 10.8 |
 | FT-1 in a crate on a 5 Hz cushion | 41.6 | 18.4, 24.9, 33.7, 42.5, 47.0 | body 7, door 1, panel 5, tab 4 | body 3.4 / 13.2 / 17.4, door 5.5 / 79.3 / 191.0, panel 6.0 / 23.2 / 22.5, tab 5.5 / 24.6 / 28.6 | body 116 (30 g 6 ms, +x; SF 1.55), door 93 (30 g 6 ms, -x; SF 1.93), panel 76 (30 g 6 ms, -x; SF 2.37), tab 75 (30 g 6 ms, +x; SF 2.41) | 0.03 / 4.2 |
+| FT-1 in a crate on a 4 Hz cushion | 41.6 | 18.4, 24.9, 33.7, 42.5, 47.0 | body 7, door 1, panel 5, tab 4 | body 3.4 / 13.2 / 17.4, door 5.5 / 79.3 / 191.0, panel 6.0 / 23.2 / 22.5, tab 5.5 / 24.6 / 28.6 | body 99 (30 g 6 ms, +x; SF 1.83), door 67 (30 g 6 ms, -x; SF 2.68), panel 62 (30 g 6 ms, -x; SF 2.92), tab 62 (30 g 6 ms, +x; SF 2.89) | 0.03 / 2.8 |
 | FT-0 in a crate, its feet hard on the floor | 40.1 | 18.3, 24.9, 33.7, 42.5, 45.8 | body 6, door 0, panel 6, tab 4 | body 3.8 / 13.6 / 19.2, door 5.6 / 84.0 / 299.7, panel 6.5 / 22.5 / 21.2, tab 5.9 / 27.4 / 31.2 | body 726 (30 g 6 ms, -x; SF 0.25), door 252 (30 g 6 ms, -x; SF 0.72), panel 592 (30 g 6 ms, -x; SF 0.30), tab 407 (30 g 6 ms, -x; SF 0.44) | 0.03 / 10.8 |
 | FT-0 in a crate on a 5 Hz cushion | 40.1 | 18.3, 24.9, 33.7, 42.5, 45.8 | body 6, door 0, panel 6, tab 4 | body 3.8 / 13.6 / 19.2, door 5.6 / 84.0 / 299.7, panel 6.5 / 22.5 / 21.2, tab 5.9 / 27.4 / 31.2 | body 107 (30 g 6 ms, -x; SF 1.68), door 90 (30 g 6 ms, -x; SF 1.99), panel 69 (30 g 6 ms, -x; SF 2.59), tab 72 (30 g 6 ms, -x; SF 2.52) | 0.03 / 4.2 |
+| FT-1 in a crate, its feet hard on the floor; mesh refined at the studs | 41.6 | 18.4, 24.9, 33.7, 42.5, 47.0 | body 8, door 1, panel 5, tab 5 | body 3.3 / 12.0 / 15.9, door 5.5 / 79.8 / 191.2, panel 6.0 / 23.4 / 22.7, tab 5.6 / 22.4 / 22.7 | body 904 (30 g 6 ms, +x; SF 0.20), door 258 (30 g 6 ms, -x; SF 0.70), panel 675 (30 g 6 ms, -x; SF 0.27), tab 475 (30 g 6 ms, +x; SF 0.38) | 0.03 / 10.8 |
+| FT-1 in a crate on a 5 Hz cushion; mesh refined at the studs | 41.6 | 18.4, 24.9, 33.7, 42.5, 47.0 | body 8, door 1, panel 5, tab 5 | body 3.3 / 12.0 / 15.9, door 5.5 / 79.8 / 191.2, panel 6.0 / 23.4 / 22.7, tab 5.6 / 22.4 / 22.7 | body 127 (30 g 6 ms, -x; SF 1.41), door 93 (30 g 6 ms, -x; SF 1.93), panel 76 (30 g 6 ms, -x; SF 2.37), tab 73 (30 g 6 ms, +x; SF 2.46) | 0.03 / 3.9 |
+| FT-1 in a crate on a 4 Hz cushion; mesh refined at the studs | 41.6 | 18.4, 24.9, 33.7, 42.5, 47.0 | body 8, door 1, panel 5, tab 5 | body 3.3 / 12.0 / 15.9, door 5.5 / 79.8 / 191.2, panel 6.0 / 23.4 / 22.7, tab 5.6 / 22.4 / 22.7 | body 109 (30 g 6 ms, -x; SF 1.65), door 67 (30 g 6 ms, -x; SF 2.68), panel 62 (30 g 6 ms, -x; SF 2.92), tab 61 (30 g 6 ms, +x; SF 2.95) | 0.03 / 2.8 |
+| FT-1 in a crate on a 3 Hz cushion; mesh refined at the studs | 41.6 | 18.4, 24.9, 33.7, 42.5, 47.0 | body 8, door 1, panel 5, tab 5 | body 3.3 / 12.0 / 15.9, door 5.5 / 79.8 / 191.2, panel 6.0 / 23.4 / 22.7, tab 5.6 / 22.4 / 22.7 | body 82 (30 g 6 ms, -x; SF 2.19), door 47 (30 g 6 ms, -x; SF 3.84), panel 46 (30 g 6 ms, -x; SF 3.89), tab 46 (30 g 6 ms, +x; SF 3.87) | 0.03 / 1.9 |
+| FT-0 in a crate, its feet hard on the floor; mesh refined at the studs | 40.1 | 18.3, 24.9, 33.8, 42.5, 45.8 | body 7, door 0, panel 6, tab 5 | body 3.4 / 12.2 / 17.8, door 5.7 / 84.6 / 299.9, panel 6.5 / 22.7 / 21.4, tab 6.0 / 24.4 / 22.6 | body 818 (30 g 6 ms, +x; SF 0.22), door 251 (30 g 6 ms, -x; SF 0.72), panel 591 (30 g 6 ms, -x; SF 0.30), tab 411 (30 g 6 ms, -x; SF 0.44) | 0.03 / 10.9 |
+| FT-0 in a crate on a 5 Hz cushion; mesh refined at the studs | 40.1 | 18.3, 24.9, 33.8, 42.5, 45.8 | body 7, door 0, panel 6, tab 5 | body 3.4 / 12.2 / 17.8, door 5.7 / 84.6 / 299.9, panel 6.5 / 22.7 / 21.4, tab 6.0 / 24.4 / 22.6 | body 121 (30 g 6 ms, -x; SF 1.49), door 90 (30 g 6 ms, -x; SF 1.99), panel 69 (30 g 6 ms, -x; SF 2.60), tab 70 (30 g 6 ms, -x; SF 2.57) | 0.03 / 4.2 |
+| FT-0 in a crate on a 4 Hz cushion; mesh refined at the studs | 40.1 | 18.3, 24.9, 33.8, 42.5, 45.8 | body 7, door 0, panel 6, tab 5 | body 3.4 / 12.2 / 17.8, door 5.7 / 84.6 / 299.9, panel 6.5 / 22.7 / 21.4, tab 6.0 / 24.4 / 22.6 | body 103 (30 g 6 ms, -x; SF 1.74), door 65 (30 g 6 ms, -x; SF 2.76), panel 56 (30 g 6 ms, -x; SF 3.23), tab 57 (30 g 6 ms, -x; SF 3.17) | 0.03 / 3.0 |
+| FT-1 in a crate, its feet hard on the floor; mesh refined twice at the studs | 41.6 | 18.4, 24.9, 33.8, 42.5, 47.1 | body 7, door 1, panel 5, tab 6 | body 3.5 / 11.3 / 16.7, door 5.5 / 80.0 / 191.2, panel 6.0 / 23.4 / 22.8, tab 4.1 / 18.2 / 20.7 | body 828 (30 g 6 ms, +x; SF 0.22), door 257 (30 g 6 ms, -x; SF 0.70), panel 677 (30 g 6 ms, -x; SF 0.27), tab 590 (30 g 6 ms, +x; SF 0.31) | 0.03 / 10.8 |
+| FT-1 in a crate on a 5 Hz cushion; mesh refined twice at the studs | 41.6 | 18.4, 24.9, 33.8, 42.5, 47.1 | body 7, door 1, panel 5, tab 6 | body 3.5 / 11.3 / 16.7, door 5.5 / 80.0 / 191.2, panel 6.0 / 23.4 / 22.8, tab 4.1 / 18.2 / 20.7 | body 118 (30 g 6 ms, -x; SF 1.53), door 93 (30 g 6 ms, -x; SF 1.94), panel 76 (30 g 6 ms, -x; SF 2.38), tab 102 (30 g 6 ms, +x; SF 1.77) | 0.03 / 3.9 |
+| FT-1 in a crate on a 4 Hz cushion; mesh refined twice at the studs | 41.6 | 18.4, 24.9, 33.8, 42.5, 47.1 | body 7, door 1, panel 5, tab 6 | body 3.5 / 11.3 / 16.7, door 5.5 / 80.0 / 191.2, panel 6.0 / 23.4 / 22.8, tab 4.1 / 18.2 / 20.7 | body 101 (30 g 6 ms, -x; SF 1.79), door 67 (30 g 6 ms, -x; SF 2.68), panel 62 (30 g 6 ms, -x; SF 2.92), tab 84 (30 g 6 ms, +x; SF 2.13) | 0.03 / 2.8 |
 
 Modes, FT-1 on its stand as drawn (before): 1: 3.7 Hz (largest motion in the door; effective mass x 36.5, y 0.0, z 1.0 kg); 2: 14.1 Hz (largest motion in the door; effective mass x 0.0, y 35.7, z 0.0 kg); 3: 19.1 Hz (largest motion in the door; effective mass x 0.1, y 1.5, z 0.1 kg); 4: 20.0 Hz (largest motion in the door; effective mass x 0.1, y 6.7, z 0.1 kg); 5: 24.4 Hz (largest motion in the door; effective mass x 1.5, y 0.0, z 0.1 kg); 6: 33.0 Hz (largest motion in the body; effective mass x 4.0, y 0.0, z 2.3 kg)
 
 Modes, FT-1 on the braced table (after): 1: 10.6 Hz (largest motion in the door; effective mass x 37.7, y 0.0, z 0.6 kg); 2: 19.4 Hz (largest motion in the door; effective mass x 0.1, y 0.0, z 0.1 kg); 3: 21.8 Hz (largest motion in the post; effective mass x 0.0, y 45.1, z 0.0 kg); 4: 24.8 Hz (largest motion in the door; effective mass x 1.0, y 0.0, z 0.0 kg); 5: 30.4 Hz (largest motion in the door; effective mass x 0.0, y 0.1, z 0.1 kg); 6: 35.6 Hz (largest motion in the body; effective mass x 0.3, y 0.0, z 0.4 kg)
-
-Modes, FT-1 in a crate, its feet hard on the floor: 1: 18.4 Hz (largest motion in the door; effective mass x 4.8, y 0.0, z 0.0 kg); 2: 24.9 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg); 3: 33.7 Hz (largest motion in the body; effective mass x 7.3, y 0.0, z 0.0 kg); 4: 42.5 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg); 5: 47.0 Hz (largest motion in the panel; effective mass x 13.9, y 0.0, z 0.0 kg); 6: 52.8 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg)
-
-Modes, FT-1 in a crate on a 5 Hz cushion: 1: 18.4 Hz (largest motion in the door; effective mass x 4.8, y 0.0, z 0.0 kg); 2: 24.9 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg); 3: 33.7 Hz (largest motion in the body; effective mass x 7.3, y 0.0, z 0.0 kg); 4: 42.5 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg); 5: 47.0 Hz (largest motion in the panel; effective mass x 13.9, y 0.0, z 0.0 kg); 6: 52.8 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg)
-
-Modes, FT-0 in a crate, its feet hard on the floor: 1: 18.3 Hz (largest motion in the door; effective mass x 4.6, y 0.0, z 0.0 kg); 2: 24.9 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg); 3: 33.7 Hz (largest motion in the body; effective mass x 7.2, y 0.0, z 0.0 kg); 4: 42.5 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg); 5: 45.8 Hz (largest motion in the panel; effective mass x 12.5, y 0.0, z 0.0 kg); 6: 52.6 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg)
-
-Modes, FT-0 in a crate on a 5 Hz cushion: 1: 18.3 Hz (largest motion in the door; effective mass x 4.6, y 0.0, z 0.0 kg); 2: 24.9 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg); 3: 33.7 Hz (largest motion in the body; effective mass x 7.2, y 0.0, z 0.0 kg); 4: 42.5 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg); 5: 45.8 Hz (largest motion in the panel; effective mass x 12.5, y 0.0, z 0.0 kg); 6: 52.6 Hz (largest motion in the door; effective mass x 0.0, y 0.0, z 0.0 kg)
 
 FT-1 on its stand as drawn (before):
 
@@ -215,27 +218,32 @@ FT-1 on the braced table (after):
 ![ft1_table2_h8_20 mode1](cabinet/ft1_table2_h8_20_mode1.png)
 ![ft1_table2_h8_20 shock_disp](cabinet/ft1_table2_h8_20_shock_disp.png)
 
-FT-1 in a crate, its feet hard on the floor:
+FT-1 in a crate, its feet hard on the floor; mesh refined at the studs:
 
-![ft1_crate_h8_20 shock](cabinet/ft1_crate_h8_20_shock.png)
-![ft1_crate_h8_20 shock_back](cabinet/ft1_crate_h8_20_shock_back.png)
-![ft1_crate_h8_20 shock_disp](cabinet/ft1_crate_h8_20_shock_disp.png)
+![ft1_crate_studfine_h8_20 shock](cabinet/ft1_crate_studfine_h8_20_shock.png)
+![ft1_crate_studfine_h8_20 shock_back](cabinet/ft1_crate_studfine_h8_20_shock_back.png)
+![ft1_crate_studfine_h8_20 shock_disp](cabinet/ft1_crate_studfine_h8_20_shock_disp.png)
 
-FT-1 in a crate on a 5 Hz cushion:
+FT-1 in a crate on a 5 Hz cushion; mesh refined at the studs:
 
-![ft1_crate_h8_20_c5 shock](cabinet/ft1_crate_h8_20_c5_shock.png)
-![ft1_crate_h8_20_c5 shock_back](cabinet/ft1_crate_h8_20_c5_shock_back.png)
-![ft1_crate_h8_20_c5 shock_disp](cabinet/ft1_crate_h8_20_c5_shock_disp.png)
-![ft1_crate_h8_20_c5 mode1](cabinet/ft1_crate_h8_20_c5_mode1.png)
+![ft1_crate_studfine_h8_20_c5 shock](cabinet/ft1_crate_studfine_h8_20_c5_shock.png)
+![ft1_crate_studfine_h8_20_c5 shock_disp](cabinet/ft1_crate_studfine_h8_20_c5_shock_disp.png)
 
-FT-0 in a crate on a 5 Hz cushion:
+FT-1 in a crate on a 4 Hz cushion; mesh refined at the studs:
 
-![ft0_crate_h8_20_c5 shock](cabinet/ft0_crate_h8_20_c5_shock.png)
-![ft0_crate_h8_20_c5 shock_disp](cabinet/ft0_crate_h8_20_c5_shock_disp.png)
+![ft1_crate_studfine_h8_20_c4 shock](cabinet/ft1_crate_studfine_h8_20_c4_shock.png)
+![ft1_crate_studfine_h8_20_c4 shock_back](cabinet/ft1_crate_studfine_h8_20_c4_shock_back.png)
+![ft1_crate_studfine_h8_20_c4 shock_disp](cabinet/ft1_crate_studfine_h8_20_c4_shock_disp.png)
+![ft1_crate_studfine_h8_20_c4 mode1](cabinet/ft1_crate_studfine_h8_20_c4_mode1.png)
+
+FT-0 in a crate on a 4 Hz cushion; mesh refined at the studs:
+
+![ft0_crate_studfine_h8_20_c4 shock](cabinet/ft0_crate_studfine_h8_20_c4_shock.png)
+![ft0_crate_studfine_h8_20_c4 shock_disp](cabinet/ft0_crate_studfine_h8_20_c4_shock_disp.png)
 
 ### 4.2 Heavy DIN parts on their rails
 
-A length of rail as S8R shells with 1 mm elements. The rail: TS35 x 7.5 to EN 60715, 1.0 mm plated steel (DN-R35S1). Yield taken as 180 MPa (est.: cold-rolled low-carbon strip; no figure published). Its slots: DN-R35S1 drawing: slots 6.3 x 18 every 25 mm (din.din_rail). Its screws: M4 pan-head screws with DIN 125 washers (9 mm across) through the rail's slots into the panel; the washer clamps the base's two strips beside the slot (est.). The part is rigid, centered between two screws, its clip bonded to both flanges' outer edges over 40 mm (est.) of the rail. The TS35 x 15 rail (rail A's fix) is the same section 15 mm deep in 1.5 mm steel. Each direction's load is the in-cabinet shock spectrum at the part (from 4.1's crate runs: 'hard' without the cushion, 'cushioned' with it) at the frequency of the local mode that moves it most in that direction, added to 1 g. 'Base' is the rail's base at the screws' washers, 'away' the rest of the rail. FT-1's envelopes; FT-0's are within a few percent.
+A length of rail as S8R shells with 1 mm elements. The rail: TS35 x 7.5 to EN 60715, 1.0 mm plated steel (DN-R35S1). Yield taken as 180 MPa (est.: cold-rolled low-carbon strip; no figure published). Its slots: DN-R35S1 drawing: slots 6.3 x 18 every 25 mm (din.din_rail). Its screws: M4 pan-head screws with DIN 125 washers (9 mm across) through the rail's slots into the panel; the washer clamps the base's two strips beside the slot (est.). The part is rigid, centered between two screws, its clip bonded to both flanges' outer edges over 40 mm (est.) of the rail. The TS35 x 15 rail (rail A's fix) is the same section 15 mm deep in 1.5 mm steel. Each direction's load is the in-cabinet shock spectrum at the part (from 4.1's crate runs: 'hard' without the cushion, 'cushioned' behind the 5 Hz one; coarse mesh) at the frequency of the local mode that moves it most in that direction, added to 1 g. 'Base' is the rail's base at the screws' washers, 'away' the rest of the rail. FT-1's envelopes; FT-0's are within a few percent.
 
 | Part, rail, screw pitch | Mass (kg) | Local modes (Hz) | 1 g (MPa, SF) | Cushioned: shock at the part x, y, z (g) | Cushioned: rail, base / away (MPa, SF) | Cushioned: screw (N) | Hard: shock (g) | Hard: rail base (MPa, SF) | Deflection 1 g / cushioned shock (mm) |
 |---|---|---|---|---|---|---|---|---|---|
@@ -282,7 +290,9 @@ ft_electrical.stack()'s 3 mm 6061 plate (85 x 50) as S8R shells on the back-righ
 
 ![stack light, hard-mounted](local/stack_h2_hard.png)
 
-### 4.6 Mesh convergence (the worst case: the SDR-240 on TS35 x 7.5, screws every 100 mm)
+### 4.6 Mesh convergence
+
+#### 4.6a The local models (the worst case: the SDR-240 on TS35 x 7.5, screws every 100 mm)
 
 | Element size (mm) | Nodes | First mode (Hz) | 1 g (MPa) | Cushioned: rail base (MPa, SF) | Cushioned: away from the base (MPa, SF) |
 |---|---|---|---|---|---|
@@ -290,11 +300,27 @@ ft_electrical.stack()'s 3 mm 6061 plate (85 x 50) as S8R shells on the back-righ
 | 1 | 14354 | 38.3 | 52.3 | 246 (0.73) | 90 (2.00) |
 | 0.5 | 52902 | 39.3 | 53.0 | 249 (0.72) | 98 (1.84) |
 
-Halving the elements from 1 mm to 0.5 mm moves the governing peak (the rail's base at a screw's washer) by 1.3 % and the first mode by 2.6 %, so the 1 mm results stand. The peak away from the base (at the clip's edge) rises 9 %: no verdict rests on it (the lowest such SF after the fixes is 4.1). The cabinet's own mesh (8 mm panel, 20 mm body) is coarse at the studs and bolts: its peaks there are for comparing runs, and the verdicts that rest on them (the crate's cushion) carry SF 1.55 or more.
+Halving the elements from 1 mm to 0.5 mm moves the governing peak (the rail's base at a screw's washer) by 1.3 % and the first mode by 2.6 %, so the 1 mm results stand. The peak away from the base (at the clip's edge) rises 9 %: no verdict rests on it (the lowest such SF after the fixes is 4.1).
+
+#### 4.6b The panel studs (the enclosure's own verdict)
+
+The enclosure's peak is in its back wall at the edge of a panel stud (each stud ties the back wall and the panel as one rigid disc 8.5 mm in radius, est.), so its mesh there was refined twice, the rest of the cabinet left as it was. FT-1 in its crate:
+
+| Mesh | Nodes | First mode (Hz) | Hard: body peak (MPa, SF) | Behind 5 Hz: body peak (MPa, SF) | Behind 4 Hz: body peak (MPa, SF) |
+|---|---|---|---|---|---|
+| coarse: 20 mm body, lines 8 mm apart at the stud | 35674 | 18.39 | 838 (0.21) | 116 (1.55) | 99 (1.83) |
+| refined: lines 3.5-8 mm apart out to 35 mm from each stud | 43164 | 18.37 | 904 (0.20) | 127 (1.41) | 109 (1.65) |
+| refined twice: every gap halved, 1.75-4 mm | 58722 | 18.37 | 828 (0.22) | 118 (1.53) | 101 (1.79) |
+
+Behind 5 Hz the body's peak goes 116, 127, 118 MPa (SF 1.55, 1.41, 1.53) on the three meshes, and behind 4 Hz 99, 109, 101 MPa (SF 1.83, 1.65, 1.79). It sits on the edge of the stud's rigid disc, whose outline on the mesh changes with each refinement, so it jumps about (+10 %, then -8 %) instead of settling. The verdict takes the highest of the three. Behind 4 Hz every mesh passes; behind 5 Hz one fails, which is why the crate's spec is 4 Hz.
+
+The finest mesh also refines the foot tabs (their bolts sit 16 mm from the studs' columns), and their peak, at a bolt, rises: 75, 73, 102 MPa (SF 2.41, 2.46, 1.77) behind 5 Hz, 62, 61, 84 MPa (SF 2.89, 2.95, 2.13) behind 4 Hz. The model clamps a disc at each bolt, a sharper corner than a washer, so this peak keeps rising as the mesh is refined; it passes on every mesh here.
+
+The parts' spectra (4.2-4.5) come from the coarse mesh: refining at the studs moves the first five modes by 0.3 % at most, and the spectra rest on the modes.
 
 ## 5. The full machine's boxes (PR 266): what carries over
 
-PR 266's power box PB1 (a 16 x 12 x 6 in steel NEMA 12 box on the tray, beside the rack; its `electrical.md` section 1) holds several of these parts on DIN rails on a vertical back panel: the SDR-240-24 and SDR-240-48, K1 and K2 (WEG CWBS12, as here), KM0-KM2 (WEG CWB9), the LRS-350-24 and the SSR. Its inside isn't drawn yet, so this is a transfer of section 4's local models, not an FEA of PB1. The transfer holds for the same part on the same rail and screws, if the machine ships in a crate cushioned like the cabinet's (the parts here saw 3.2-3.7 g in that crate):
+PR 266's power box PB1 (a 16 x 12 x 6 in steel NEMA 12 box on the tray, beside the rack; its `electrical.md` section 1) holds several of these parts on DIN rails on a vertical back panel: the SDR-240-24 and SDR-240-48, K1 and K2 (WEG CWBS12, as here), KM0-KM2 (WEG CWB9), the LRS-350-24 and the SSR. Its inside isn't drawn yet, so this is a transfer of section 4's local models, not an FEA of PB1. The transfer holds for the same part on the same rail and screws, if the machine ships in a crate cushioned like the cabinet's (the parts here were checked behind a 5 Hz cushion, where they saw 3.2-3.7 g; the cabinet's crate is 4 Hz or softer):
 
 - **SDR-240-24 and SDR-240-48** (Mean Well's one SDR-240 sheet gives both 1.03 kg): on TS35 x 7.5 screwed every 100 mm (or 50 mm), the rail yields at its screws as rail A's did here (SF 0.73, 0.85). TS35 x 15 fixes it (SF 2.23), but in a 6 in deep box it stands the supply about 135 mm off the back panel: check the door clears it before choosing it.
 - **K1, K2**: screw their rail every 50 mm (SF 1.67, 72 Hz). **KM0-KM2** share K1's 45 mm frame; K1's result covers them if WEG gives them no more than K1's 0.545 kg.

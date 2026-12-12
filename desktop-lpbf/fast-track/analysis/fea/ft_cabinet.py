@@ -585,11 +585,19 @@ def cabinet_model(layout="FT-1", h_panel=8.0, h_body=20.0, variant="drawn", inv=
     ky += [y + d for y, _ in feet for d in (-fw, -8, 0, 8, fw)]
     kz = [lip_z[0], lip_z[1]] + hinges + latches + [z for _, z in studs] + [z + d for _, z in studs for d in (-8, 8)]
     kz += [h + d for h in hinges for d in (-30, 30)]
-    Y = CS.grid(yl, yr, ky, h_body, merge=3.0)
-    Z = CS.grid(zb, zt, kz, h_body, merge=3.0)
+    merge_b = 3.0
+    if "studfine" in variant:         # the mesh check: lines every 3.5-8 mm out to 35 mm from each stud's center
+        fine = (-35.0, -27.0, -20.0, -15.0, -11.5, -4.0, 0.0, 4.0, 11.5, 15.0, 20.0, 27.0, 35.0)
+        if "studfiner" in variant:    # and the next level: every 1.75-4 mm (each gap halved)
+            fine = tuple(sorted(set(fine) | {s * d for s in (-1, 1) for d in (2.0, 6.0, 9.75, 13.25, 17.5, 23.5, 31.0)}))
+            merge_b = 1.5
+        ky += [y + d for y, _ in studs for d in fine]
+        kz += [z + d for _, z in studs for d in fine]
+    Y = CS.grid(yl, yr, ky, h_body, merge=merge_b)
+    Z = CS.grid(zb, zt, kz, h_body, merge=merge_b)
     if "table" in variant:
         ky += list(TABLE["bolts_y"])
-        Y = CS.grid(yl, yr, ky, h_body, merge=3.0)
+        Y = CS.grid(yl, yr, ky, h_body, merge=merge_b)
     Xs = CS.grid(xb, xf, [xf - 25.0] + ([TABLE["x_leg"]] if "table" in variant else []), h_body, merge=3.0)
     md.rect("BACK", "x", xb, Y, Z, c["t"], "BODY")
     md.rect("LEFT", "y", yl, Xs, Z, c["t"], "BODY")
@@ -856,8 +864,19 @@ def _shock_grid(freqs, T, iso=None):
 
 
 # the crate's cushion, when the cabinet ships in one: the cabinet on foam or isolators of this natural frequency
-# (Hz) and damping, which the 2M4 pulse reaches only through
+# (Hz) and damping, which the 2M4 pulse reaches only through. The parts inside are judged behind a 5 Hz cushion: a
+# stiffer one passes more of the pulse, so that is the harsher case. The enclosure's own back wall needs CRATE_HZ or
+# softer on the stud-refined mesh (section 4.6), and that is the crate's spec.
 CUSHION = dict(f_hz=5.0, zeta=0.10)
+CRATE_HZ = 4.0
+
+
+def cushion_spec(f_hz):
+    """What a cushion of f_hz means in the crate: its static sag under the cabinet's weight (g / w^2, mm) and the
+    travel the 30 g / 6 ms pulse's change of velocity (2 A T / pi) needs over it, undamped (dv / w, mm)."""
+    w = 2.0 * np.pi * f_hz
+    dv = 2.0 * 30.0 * G0 * 0.006 / np.pi
+    return dict(sag_mm=G0 / w ** 2 * 1e3, travel_mm=dv / w * 1e3, dv=dv)
 
 
 def cushioned(ab, dt, f_hz, zeta):
@@ -1847,8 +1866,9 @@ def write_md():
     print(f"wrote {MD}")
 
 
-def _run_cab(layout, variant, isos, h_panel=8.0, h_body=20.0):
-    """One cabinet run: the deck, ccx, then post_cabinet once a cushion (0: hard-mounted)."""
+def _run_cab(layout, variant, isos, h_panel=8.0, h_body=20.0, render=None):
+    """One cabinet run: the deck, ccx, then post_cabinet once a cushion (0: hard-mounted), with plots for the
+    cushions in `render` (default: every one)."""
     tag = f"{layout.replace('-', '').lower()}_{variant}_h{h_panel:g}_{h_body:g}"
     job = f"cab_{tag}"
     t0 = time.time()
@@ -1860,7 +1880,8 @@ def _run_cab(layout, variant, isos, h_panel=8.0, h_body=20.0):
     for f in isos:
         t1 = time.time()
         iso = (f, CUSHION["zeta"]) if f > 0 else None
-        out = post_cabinet(md, job, layout, variant, h_panel, h_body, render=True, iso=iso, res=res)
+        out = post_cabinet(md, job, layout, variant, h_panel, h_body, render=render is None or f in render, iso=iso,
+                           res=res)
         out["run"] = dict(utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()), nodes=len(md.xyz),
                           s8r=sum(len(v) for v in md.shells.values()), b32r=sum(len(v) for v in md.beams.values()),
                           mass_kg=round(model_mass(md), 2), ccx_s=round(dt), post_s=round(time.time() - t1), threads=1)
@@ -1879,9 +1900,13 @@ def fea(steps=("cab", "din", "side", "fan", "stack", "conv")):
         return next(r["name"] for r in inv[lay]["devices"] if r["name"].startswith(start))
 
     if "cab" in steps:
-        for lay, var, isos in (("FT-1", "crate", (0.0, CUSHION["f_hz"])), ("FT-0", "crate", (0.0, CUSHION["f_hz"])),
-                               ("FT-1", "drawn", (0.0,)), ("FT-1", "table2", (0.0,))):
-            _run_cab(lay, var, isos)
+        c5, c4 = CUSHION["f_hz"], CRATE_HZ
+        for lay, var, isos, plots in (("FT-1", "crate", (0.0, c5, c4), ()), ("FT-0", "crate", (0.0, c5), ()),
+                                      ("FT-1", "crate_studfine", (0.0, c5, c4, 3.0), (0.0, c5, c4)),
+                                      ("FT-0", "crate_studfine", (0.0, c5, c4), (c4,)),
+                                      ("FT-1", "crate_studfiner", (0.0, c5, c4), ()),
+                                      ("FT-1", "drawn", (0.0,), None), ("FT-1", "table2", (0.0,), None)):
+            _run_cab(lay, var, isos, render=plots)
     if "din" in steps:
         for start, kw in (("SDR-240", dict(pitch=100.0, plot=True, scale=200)),
                           ("K1 heater", dict(pitch=100.0, plot=True, scale=200)),
@@ -1916,6 +1941,12 @@ D_STAND_MAX = 1.0         # mm: the stand's largest deflection at 1 g
 def _band(f):
     """The running speeds within +-20 % of f (Hz)."""
     return [k for k, (v, *_r) in SPEEDS.items() if 0.8 * v <= f <= 1.2 * v]
+
+
+def _worst_mesh(cab, suffix=""):
+    """Of FT-1's crate meshes (STUD_MESHES) that have a run with this suffix, the one with the lowest SF."""
+    ks = [k for _, k in STUD_MESHES if k + suffix in cab]
+    return min(ks, key=lambda k: min(v[1] for v in _cab_peak(cab[k + suffix]).values()))
 
 
 def _cab_peak(r):
@@ -1960,24 +1991,32 @@ def build_verdict():
         fix=f"**Braced table (C6b)**: two front legs, a cross-bar the cabinet's bottom bolts to (2 x M6), side rails. "
             f"After: {k1.lower()} {g1['stress'][k1]['vm_MPa']:.0f} MPa (SF {g1['stress'][k1]['sf']:.1f}), "
             f"{g1['max_disp_mm']:.2f} mm, first mode {st1['freqs'][0]:.1f} Hz: **{'PASS' if ok1 else 'FAIL'}**"))
-    # ---- the enclosure in transport ----
-    hd, cu = _cab_peak(cab["ft1_crate_h8_20"]), _cab_peak(cab["ft1_crate_h8_20_c5"])
-    hd0, cu0 = _cab_peak(cab["ft0_crate_h8_20"]), _cab_peak(cab["ft0_crate_h8_20_c5"])
+    # ---- the enclosure in transport (the back wall's peak is at a panel stud: the worst of the meshes in 4.6b) ----
+    k1, k0 = _worst_mesh(cab, f"_c{CRATE_HZ:g}"), "ft0_crate_studfine_h8_20"
+    kc, k5 = f"_c{CRATE_HZ:g}", f"_c{CUSHION['f_hz']:g}"
+    hd, cu, c5 = _cab_peak(cab[k1]), _cab_peak(cab[k1 + kc]), _cab_peak(cab[_worst_mesh(cab, k5) + k5])
+    hd0, cu0 = _cab_peak(cab[k0]), _cab_peak(cab[k0 + kc])
     wb = max(hd, key=lambda k: hd[k][0] / YIELD_OF.get(k, 180.0))
     wc = min(cu, key=lambda k: cu[k][1])
-    dmax_h = max(c["max_disp_mm"] for c in cab["ft1_crate_h8_20"]["shock"])
-    dmax_c = max(c["max_disp_mm"] for c in cab["ft1_crate_h8_20_c5"]["shock"])
+    dmax_h = max(c["max_disp_mm"] for c in cab[k1]["shock"])
+    dmax_c = max(c["max_disp_mm"] for c in cab[k1 + kc]["shock"])
+    sp, bp = cushion_spec(CRATE_HZ), cab[k1 + kc]["base_peak_g"]
+    ok_c = min(cu[wc][1], cu0[wc][1]) >= SF_YIELD
     rows.append(dict(
         part="The enclosure (Saginaw SCE-24P24: body, door, back panel) in transport",
         mount="its 4 feet bolted to a crate's floor",
         case=f"2M4 {hd[wb][2]} along {hd[wb][3]}, straight into its feet",
         stress=f"{wb.lower()} {hd[wb][0]:.0f} at a panel stud (SF {hd[wb][1]:.2f}); FT-0 {hd0[wb][0]:.0f} (SF {hd0[wb][1]:.2f})",
         defl=f"{dmax_h:.1f} mm",
-        mode=mode_txt(cab["ft1_crate_h8_20"]["freqs"][0]) + " (the door)",
+        mode=mode_txt(cab[k1]["freqs"][0]) + " (the door)",
         verdict="FAIL",
-        fix=f"**Ship it in a cushioned crate** (foam or isolators, {CUSHION['f_hz']:.0f} Hz, {CUSHION['zeta'] * 100:.0f} % "
-            f"damped, about 36 mm of travel): {wc.lower()} {cu[wc][0]:.0f} MPa (SF {cu[wc][1]:.2f}; FT-0 "
-            f"{cu0[wc][0]:.0f}, SF {cu0[wc][1]:.2f}), {dmax_c:.1f} mm: **PASS**. Every other row is checked in this crate"))
+        fix=(f"**Ship it in a cushioned crate**: foam or isolators of {CRATE_HZ:g} Hz or softer, about "
+             f"{CUSHION['zeta'] * 100:.0f} % damped (the cabinet sinks {sp['sag_mm']:.0f} mm or more into it), with "
+             f"{sp['travel_mm']:.0f} mm of travel. The cabinet then sees at most {max(bp.values()):.1f} g: "
+             f"{wc.lower()} {cu[wc][0]:.0f} MPa (SF {cu[wc][1]:.2f}; FT-0 {cu0[wc][0]:.0f}, SF {cu0[wc][1]:.2f}), "
+             f"{dmax_c:.1f} mm: **{'PASS' if ok_c else 'FAIL'}** (the worst of three meshes, 4.6b). A "
+             f"{CUSHION['f_hz']:g} Hz cushion is not soft enough ({c5[wc][0]:.0f} MPa, SF {c5[wc][1]:.2f}). The "
+             f"parts inside are checked behind the stiffer {CUSHION['f_hz']:g} Hz one")))
 
     # ---- DIN parts ----
     def din_row(key, part, rail_txt, fix_key=None, fix_txt=None, layouts="FT-0, FT-1"):
@@ -2066,8 +2105,9 @@ def build_verdict():
     intro = (
         f"**Criteria.** In service, at 1 g: SF >= {SF_1G:g} on yield. In transport: the design shock "
         f"([{SHOCK['label']}]({SHOCK['url']}): half-sine 10 g / 11 ms and 30 g / 6 ms along +-x, +-y and +-z, each "
-        f"with 1 g of gravity) reaching the cabinet through a crate's cushion ({CUSHION['f_hz']:.0f} Hz, "
-        f"{CUSHION['zeta'] * 100:.0f} % damped), SF >= {SF_YIELD:g} on yield and SF >= {SF_FASTENER:g} on a screw's "
+        f"with 1 g of gravity) reaching the cabinet through a crate's cushion ({CUSHION['zeta'] * 100:.0f} % damped; "
+        f"the parts behind a {CUSHION['f_hz']:g} Hz one, the harsher case, and the enclosure behind the crate's "
+        f"{CRATE_HZ:g} Hz), SF >= {SF_YIELD:g} on yield and SF >= {SF_FASTENER:g} on a screw's "
         f"stripping. Every first mode at least 20 % away from the vacuum pump's {pump_hz:.2f} Hz (23.0-34.5 Hz; FT-1V) "
         f"and the fan's {fan_hz:.1f} Hz (38.7-58.0 Hz; FT-1, FT-1V). The stand: first mode above {F_STAND_MIN:g} Hz "
         f"(over a person's walking pace and its first harmonics, about 2-9 Hz) and at most {D_STAND_MAX:g} mm at 1 g. "
@@ -2135,9 +2175,17 @@ RUN_LABEL = {
     "ft1_table2_h8_20": "FT-1 on the braced table (after)",
     "ft1_crate_h8_20": "FT-1 in a crate, its feet hard on the floor",
     "ft1_crate_h8_20_c5": "FT-1 in a crate on a 5 Hz cushion",
+    "ft1_crate_h8_20_c4": "FT-1 in a crate on a 4 Hz cushion",
     "ft0_crate_h8_20": "FT-0 in a crate, its feet hard on the floor",
     "ft0_crate_h8_20_c5": "FT-0 in a crate on a 5 Hz cushion",
 }
+for _lay in ("FT-1", "FT-0"):
+    for _m, _txt in (("studfine", "refined at the studs"), ("studfiner", "refined twice at the studs")):
+        _k = f"{_lay.replace('-', '').lower()}_crate_{_m}_h8_20"
+        RUN_LABEL[_k] = f"{_lay} in a crate, its feet hard on the floor; mesh {_txt}"
+        for _f in (5, 4, 3):
+            RUN_LABEL[f"{_k}_c{_f}"] = f"{_lay} in a crate on a {_f} Hz cushion; mesh {_txt}"
+
 
 
 def md_fea(data):
@@ -2158,12 +2206,18 @@ def md_fea(data):
               "to the cross-bar. In the crate runs the cabinet is alone, its four feet bolted to the crate's floor.", "",
               "The shock: modal superposition of the first 40 modes (5 % damping) with the missing mass added as a "
               "static residual, each pulse along +-x, +-y and +-z, added to 1 g of gravity. With a cushion, the pulse "
-              "first passes through a rigid mass on a spring of 5 Hz and 10 % damping (`cushioned()`): the 2M4 "
-              "pulses reach the cabinet's feet as "
-              + ", ".join(f"{v:.2f} g ({k})" for k, v in cab.get("ft1_crate_h8_20_c5", {}).get("base_peak_g", {}).items())
-              + ", and the cushion travels about 36 mm (the 30 g / 6 ms pulse's 1.12 m/s over a 5 Hz spring). The "
-              "stand and table runs take the pulse straight into the bench: the machine is not shipped standing, so "
-              "these are for information.", "",
+              f"first passes through a rigid mass on a spring of that frequency and {CUSHION['zeta'] * 100:.0f} % "
+              "damping (`cushioned()`). "
+              + " ".join(f"Behind {f:g} Hz the 2M4 pulses reach the cabinet's feet as "
+                         + ", ".join(f"{v:.2f} g ({k})" for k, v in cab.get(f"ft1_crate_studfine_h8_20_c{f:g}", {})
+                                     .get("base_peak_g", {}).items())
+                         + f"; the spring sags {cushion_spec(f)['sag_mm']:.1f} mm under the cabinet's weight and "
+                         f"travels about {cushion_spec(f)['travel_mm']:.0f} mm (the 30 g / 6 ms pulse's "
+                         f"{cushion_spec(f)['dv']:.2f} m/s over it, undamped)." for f in (CUSHION["f_hz"], CRATE_HZ))
+              + " The crate runs are on the mesh refined at the studs (section 4.6), where the back wall's peak is; "
+              "the coarse runs stay in the table because the parts' spectra (4.2-4.5) come from them. The stand and "
+              "table runs take the pulse straight into the bench: the machine is not shipped standing, so these are "
+              "for information.", "",
               "| Run | Mass (kg) | First modes (Hz) | 1 g: peak von Mises (MPa) | Static capacity at SF 1.5, x / y / z (g) | "
               "Shock: peak von Mises, worst case (MPa) | Largest deflection, 1 g / shock (mm) |",
               "|---|---|---|---|---|---|---|"]
@@ -2178,14 +2232,17 @@ def md_fea(data):
                      f"{g1} | {cap} | {sh} | {r['gravity']['max_disp_mm']:.2f} / {dmax:.1f} |")
         L.append("")
         for tag, r in cab.items():
+            if "_c" in tag or "studfine" in tag:      # the same model as its hard run; the refined mesh's in 4.6
+                continue
             L += [f"Modes, {RUN_LABEL.get(tag, tag)}: " + "; ".join(
                 f"{m['n']}: {m['f_hz']:.1f} Hz (largest motion in the {m['max_at'].lower()}; effective mass x "
                 f"{m['eff_mass_kg']['x']:.1f}, y {m['eff_mass_kg']['y']:.1f}, z {m['eff_mass_kg']['z']:.1f} kg)"
                 for m in r["modes"][:6]), ""]
         show = [("ft1_drawn_h8_20", ("1g", "mode1", "shock_disp")), ("ft1_table2_h8_20", ("1g", "mode1", "shock_disp")),
-                ("ft1_crate_h8_20", ("shock", "shock_back", "shock_disp")),
-                ("ft1_crate_h8_20_c5", ("shock", "shock_back", "shock_disp", "mode1")),
-                ("ft0_crate_h8_20_c5", ("shock", "shock_disp"))]
+                ("ft1_crate_studfine_h8_20", ("shock", "shock_back", "shock_disp")),
+                ("ft1_crate_studfine_h8_20_c5", ("shock", "shock_disp")),
+                (f"ft1_crate_studfine_h8_20_c{CRATE_HZ:g}", ("shock", "shock_back", "shock_disp", "mode1")),
+                (f"ft0_crate_studfine_h8_20_c{CRATE_HZ:g}", ("shock", "shock_disp"))]
         for tag, keys in show:
             r = cab.get(tag)
             if r and r.get("plots"):
@@ -2198,7 +2255,7 @@ def md_fea(data):
               f"{RAIL_SLOT['src']}. Its screws: {DIN_SCREW['note']}. The part is rigid, centered between two screws, "
               f"its clip bonded to both flanges' outer edges over {DIN_CLIP_W:.0f} mm (est.) of the rail. The TS35 x 15 "
               "rail (rail A's fix) is the same section 15 mm deep in 1.5 mm steel. Each direction's load is the in-cabinet shock spectrum at the part (from 4.1's crate runs: "
-              "'hard' without the cushion, 'cushioned' with it) at the frequency of the local mode that moves it most "
+              "'hard' without the cushion, 'cushioned' behind the 5 Hz one; coarse mesh) at the frequency of the local mode that moves it most "
               "in that direction, added to 1 g. 'Base' is the rail's base at the screws' washers, 'away' the rest of "
               "the rail. FT-1's envelopes; FT-0's are within a few percent.", "",
               "| Part, rail, screw pitch | Mass (kg) | Local modes (Hz) | 1 g (MPa, SF) | Cushioned: shock at the part "
@@ -2280,7 +2337,8 @@ def md_fea(data):
             L += [f"![stack light, hard-mounted]({'local/' + stk['plots']['hard']})", ""]
     cv = [din.get(f"din_sdr_240_24_24_v_control__p100_h{h_:g}") for h_ in (2.0, 1.0, 0.5)]
     if all(cv):
-        L += ["### 4.6 Mesh convergence (the worst case: the SDR-240 on TS35 x 7.5, screws every 100 mm)", "",
+        L += ["### 4.6 Mesh convergence", "",
+              "#### 4.6a The local models (the worst case: the SDR-240 on TS35 x 7.5, screws every 100 mm)", "",
               "| Element size (mm) | Nodes | First mode (Hz) | 1 g (MPa) | Cushioned: rail base (MPa, SF) | "
               "Cushioned: away from the base (MPa, SF) |", "|---|---|---|---|---|---|"]
         for r in cv:
@@ -2296,9 +2354,64 @@ def md_fea(data):
               f"washer) by {abs(b05 - b1) / b1 * 100:.1f} % and the first mode by "
               f"{abs(cv[2]['freqs'][0] - cv[1]['freqs'][0]) / cv[1]['freqs'][0] * 100:.1f} %, so the 1 mm results stand. "
               f"The peak away from the base (at the clip's edge) rises {abs(a05 - a1) / a1 * 100:.0f} %: no verdict "
-              "rests on it (the lowest such SF after the fixes is 4.1). "
-              "The cabinet's own mesh (8 mm panel, 20 mm body) is coarse at the studs and bolts: its peaks there are "
-              "for comparing runs, and the verdicts that rest on them (the crate's cushion) carry SF 1.55 or more.", ""]
+              "rests on it (the lowest such SF after the fixes is 4.1).", ""]
+    L += md_stud_convergence(cab)
+    return L
+
+
+STUD_MESHES = (("coarse: 20 mm body, lines 8 mm apart at the stud", "ft1_crate_h8_20"),
+               ("refined: lines 3.5-8 mm apart out to 35 mm from each stud", "ft1_crate_studfine_h8_20"),
+               ("refined twice: every gap halved, 1.75-4 mm", "ft1_crate_studfiner_h8_20"))
+
+
+def md_stud_convergence(cab):
+    """The enclosure's own peak (its back wall at a panel stud, behind each cushion) on three meshes."""
+    runs = [(lbl, k) for lbl, k in STUD_MESHES if k in cab]
+    if len(runs) < 2:
+        return []
+    fs = (0.0, CUSHION["f_hz"], CRATE_HZ)
+
+    def body(k, f):
+        r = cab.get(k + (f"_c{f:g}" if f else ""))
+        return _cab_peak(r).get("BODY") if r else None
+
+    L = ["#### 4.6b The panel studs (the enclosure's own verdict)", "",
+         "The enclosure's peak is in its back wall at the edge of a panel stud (each stud ties the back wall and the "
+         "panel as one rigid disc 8.5 mm in radius, est.), so its mesh there was refined twice, the rest of the "
+         "cabinet left as it was. FT-1 in its crate:", "",
+         "| Mesh | Nodes | First mode (Hz) | " + " | ".join(
+             "Hard: body peak (MPa, SF)" if not f else f"Behind {f:g} Hz: body peak (MPa, SF)" for f in fs) + " |",
+         "|---|---|---|" + "---|" * len(fs)]
+    for lbl, k in runs:
+        r = cab[k]
+        cells = []
+        for f in fs:
+            b = body(k, f)
+            cells.append(f"{b[0]:.0f} ({b[1]:.2f})" if b else "-")
+        L.append(f"| {lbl} | {r['run']['nodes']} | {r['freqs'][0]:.2f} | " + " | ".join(cells) + " |")
+    L.append("")
+    if len(runs) == 3:
+        def sweep(m, f):
+            v = [_cab_peak(cab[k + (f"_c{f:g}" if f else "")])[m] for _, k in runs]
+            return ", ".join(f"{x[0]:.0f}" for x in v) + " MPa (SF " + ", ".join(f"{x[1]:.2f}" for x in v) + ")"
+
+        b5 = [body(k, CUSHION["f_hz"])[0] for _, k in runs]
+        L += [f"Behind {CUSHION['f_hz']:g} Hz the body's peak goes {sweep('BODY', CUSHION['f_hz'])} on the three "
+              f"meshes, and behind {CRATE_HZ:g} Hz {sweep('BODY', CRATE_HZ)}. It sits on the edge of the stud's rigid "
+              f"disc, whose outline on the mesh changes with each refinement, so it jumps about "
+              f"({(b5[1] - b5[0]) / b5[0] * 100:+.0f} %, then {(b5[2] - b5[1]) / b5[1] * 100:+.0f} %) instead of "
+              "settling. The verdict takes the highest of the three. Behind "
+              f"{CRATE_HZ:g} Hz every mesh passes; behind {CUSHION['f_hz']:g} Hz one fails, which is why the crate's "
+              f"spec is {CRATE_HZ:g} Hz.", "",
+              "The finest mesh also refines the foot tabs (their bolts sit 16 mm from the studs' columns), and their "
+              f"peak, at a bolt, rises: {sweep('TAB', CUSHION['f_hz'])} behind {CUSHION['f_hz']:g} Hz, "
+              f"{sweep('TAB', CRATE_HZ)} behind {CRATE_HZ:g} Hz. The model clamps a disc at each bolt, a sharper "
+              "corner than a washer, so this peak keeps rising as the mesh is refined; it passes on every mesh here.",
+              ""]
+    f0, f1 = cab[runs[0][1]]["freqs"][:5], cab[runs[-1][1]]["freqs"][:5]
+    dfm = max(abs(b - a) / a for a, b in zip(f0, f1)) * 100
+    L += ["The parts' spectra (4.2-4.5) come from the coarse mesh: refining at the studs moves the first five "
+          f"modes by {dfm:.1f} % at most, and the spectra rest on the modes.", ""]
     return L
 
 
@@ -2309,8 +2422,8 @@ def md_pr266():
             "section 1) holds several of these parts on DIN rails on a vertical back panel: the SDR-240-24 and SDR-240-48, "
             "K1 and K2 (WEG CWBS12, as here), KM0-KM2 (WEG CWB9), the LRS-350-24 and the SSR. Its inside isn't drawn yet, "
             "so this is a transfer of section 4's local models, not an FEA of PB1. The transfer holds for the same part on "
-            "the same rail and screws, if the machine ships in a crate cushioned like the cabinet's (the parts here saw "
-            "3.2-3.7 g in that crate):", "",
+            "the same rail and screws, if the machine ships in a crate cushioned like the cabinet's (the parts here were "
+            "checked behind a 5 Hz cushion, where they saw 3.2-3.7 g; the cabinet's crate is 4 Hz or softer):", "",
             "- **SDR-240-24 and SDR-240-48** (Mean Well's one SDR-240 sheet gives both 1.03 kg): on TS35 x 7.5 screwed every "
             "100 mm (or 50 mm), the rail yields at its screws as rail A's did here (SF 0.73, 0.85). TS35 x 15 fixes it "
             "(SF 2.23), but in a 6 in deep box it stands the supply about 135 mm off the back panel: check the door "

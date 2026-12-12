@@ -601,7 +601,8 @@ safety box, the lamp, the fan, the head cables) and adds what the model didn't d
   - Rail A is TS35 x 15, 1.5 mm, for the SDR-240.
   - Rail C is screwed every 50 mm, for K1, K2 and the SSRs; the other rails every 100 mm.
   - FT-0's LRS-350-24 sits on a bent 2 mm 5052 shelf screwed into its bottom-face M4 holes.
-  - The cabinet ships in a crate on a cushion of about 5 Hz.
+  - The cabinet ships in a crate, on foam or isolators of 4 Hz or softer (it sinks 16 mm or more into them,
+    with 45 mm of travel). Bolted straight to a crate's floor, its back wall yields at the panel studs.
 - **The PC** (Dell Pro Tower QCT1250) under the cabinet, the RTC4 in its slot 3, its rear (the XY2-100 and LASER
   plugs) to the back.
 - **The interlock station** at the bench's front right: IDEC's FB3W-413Z box with the XW1E E-stop, HW1K key switch,
