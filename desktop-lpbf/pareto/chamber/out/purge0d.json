@@ -367,6 +367,35 @@
     2.0,
     5.90015600624025
    ]
+  },
+  "box20x16x10_upright": {
+   "label": "stock 20x16x10 in. box standing upright, door at the front (Wiegmann SSN4201610 or Hammond 1418N4SSC10)",
+   "gas_L": 48.0,
+   "q_L_min": 20.0,
+   "ports": "low diffuser, high vent",
+   "t1000_min": {
+    "low": 4.560794942003256,
+    "expected": 6.198386959025478,
+    "high": 12.82733697446926
+   },
+   "t100_min": {
+    "low": 6.5256520530113065,
+    "expected": 8.868742642210693,
+    "high": 18.35354119765497
+   },
+   "seal_m": 1.65,
+   "seal_kind": "sponge",
+   "note": "estimate: 500 x 400 x 256 mm inside (51.2 L) less the bed pedestal and internals",
+   "status": "estimate (0-D, CFD-calibrated)",
+   "argon_L_to_1000": {
+    "low": 91.21589884006512,
+    "expected": 123.96773918050955,
+    "high": 256.5467394893852
+   },
+   "leak_floor_ppm_27Lmin": [
+    2.0,
+    7.148205928237129
+   ]
   }
  }
 }

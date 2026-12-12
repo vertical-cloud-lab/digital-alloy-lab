@@ -1,0 +1,689 @@
+{
+ "portal": {
+  "state": "FT-1",
+  "removed": [
+   "Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts",
+   "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+   "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+   "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+   "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+   "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+   "Far-side support angle brackets (MK-09)",
+   "Flange-to-beam angle brackets (MK-09)",
+   "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+   "Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)",
+   "Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)",
+   "Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into the rail's slot (2)",
+   "Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws",
+   "Gantry braces: a diagonal per side, two knee braces at the back",
+   "Gantry cross-beam (clamped at the head height)",
+   "Gantry cross-beam, front (under the head plate's front end)",
+   "Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)",
+   "Gantry uprights",
+   "Head far-side support plate, between both cross-beams (MK-09)",
+   "Head-plate gussets, 3 (MK-09; the two over the input stack stop above it)",
+   "Head-plate top flange on both cross-beams (MK-09)",
+   "Scan-head flange plate (MK-09)",
+   "T-slot base and support rails"
+  ],
+  "plates": [
+   "Portal side wall -x (12.7 mm 6061)",
+   "Portal side wall +x (12.7 mm 6061)",
+   "Portal back wall (12.7 mm 6061)",
+   "Portal front frame (12.7 mm 6061)",
+   "Portal head plate (12.7 mm 6061)"
+  ],
+  "clashes": [],
+  "head_contacts": [
+   {
+    "a": "Portal head plate (12.7 mm 6061)",
+    "b": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "volume_mm3": 5.9
+   }
+  ],
+  "flexible_routing": [
+   {
+    "a": "Portal side wall +x (12.7 mm 6061)",
+    "b": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "volume_mm3": 144.4
+   },
+   {
+    "a": "Portal side wall +x (12.7 mm 6061)",
+    "b": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+    "volume_mm3": 1206.9
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+    "volume_mm3": 1189.4
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
+    "volume_mm3": 1578.7
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Fan cable, 2 x 0.5 mm2",
+    "volume_mm3": 306.6
+   },
+   {
+    "a": "Portal side wall -x (12.7 mm 6061)",
+    "b": "Zaber 48 V cord, on from motion-powder's part to the PS14S-48V37's DC boot (C5)",
+    "volume_mm3": 249.4
+   }
+  ],
+  "bench_items_to_move": [
+   {
+    "a": "Portal side wall +x (12.7 mm 6061)",
+    "b": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+    "volume_mm3": 566.7
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): box 4x4",
+    "volume_mm3": 69677.3
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing",
+    "volume_mm3": 78386.9
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window",
+    "volume_mm3": 460.9
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display",
+    "volume_mm3": 215.1
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille",
+    "volume_mm3": 27.3
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "OX-6 stand (made: 6061 angle on the bench)",
+    "volume_mm3": 18135.6
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure",
+    "volume_mm3": 291826.2
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): lid hinges",
+    "volume_mm3": 3015.9
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display",
+    "volume_mm3": 4038.4
+   },
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay",
+    "volume_mm3": 13373.6
+   }
+  ],
+  "geometry": {
+   "xn": 248.0,
+   "xw": 205.0,
+   "yb": 302.7,
+   "yf": -150.0,
+   "zb": -272.6,
+   "notch": [
+    -238.0,
+    -105.0,
+    -80.0,
+    20.0
+   ]
+  },
+  "beam": [
+   {
+    "part": "Portal side wall -x (12.7 mm 6061)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 199.7
+   },
+   {
+    "part": "Portal side wall +x (12.7 mm 6061)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 157.8
+   },
+   {
+    "part": "Portal back wall (12.7 mm 6061)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 228.9
+   },
+   {
+    "part": "Portal front frame (12.7 mm 6061)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 135.4
+   },
+   {
+    "part": "Portal head plate (12.7 mm 6061)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 49.6
+   }
+  ],
+  "lid_swing_with_portal": {
+   "first_contact": {
+    "angle_deg": 25.0,
+    "contacts": [
+     "Layer camera: Raspberry Pi HQ Camera, CS mount (MON1) / Portal head plate (12.7 mm 6061)"
+    ]
+   },
+   "last_free_deg": 24.0
+  },
+  "lid_swing_ft1_gantry": {
+   "first_contact": {
+    "angle_deg": 26.0,
+    "contacts": [
+     "Box door (the lid): window bore, camera port / Beam-tube lens collar, clamped on the lens (MK-10)"
+    ]
+   },
+   "last_free_deg": 25.0
+  },
+  "seconds": 192,
+  "utc": "2026-12-12 08:25",
+  "rigid_lines_through_walls": [
+   {
+    "a": "Portal back wall (12.7 mm 6061)",
+    "b": "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "volume_mm3": 419.4
+   }
+  ]
+ },
+ "wiegmann_SSN4161208": {
+  "step": "SSN4161208.STEP",
+  "solids": 37,
+  "door_solids": [
+   7,
+   9
+  ],
+  "z_shift_mm": -64.6,
+  "opening_clear_span_mm": {
+   "y@z156": 235.0,
+   "x@z156": 336.6,
+   "y@z151": 235.0,
+   "x@z151": 336.6,
+   "y@z144": 235.0,
+   "x@z144": 336.6
+  },
+  "deck_mm": [
+   306.0,
+   245.0
+  ],
+  "clashes": [
+   {
+    "a": "Wiegmann SSN4161208 solid 13 (2.6 cm3)",
+    "b": "Deck plate, 306 x 245 (MK-01)",
+    "volume_mm3": 542.6
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 13 (2.6 cm3)",
+    "b": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+    "volume_mm3": 349.2
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 14 (2.6 cm3)",
+    "b": "Deck plate, 306 x 245 (MK-01)",
+    "volume_mm3": 542.6
+   }
+  ],
+  "clashes_with_gantry": [
+   {
+    "a": "Wiegmann SSN4161208 solid 0 (9.1 cm3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 2093.7
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 1 (9.1 cm3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 2093.7
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 1 (9.1 cm3)",
+    "b": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 3.1
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 1 (9.1 cm3)",
+    "b": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 89.8
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 1 (9.1 cm3)",
+    "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "volume_mm3": 101.1
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 2 (9.1 cm3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 2093.7
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 2 (9.1 cm3)",
+    "b": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 2.7
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 2 (9.1 cm3)",
+    "b": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 89.8
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 2 (9.1 cm3)",
+    "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "volume_mm3": 101.1
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 4 (9.1 cm3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 2093.7
+   }
+  ],
+  "beam": [
+   {
+    "part": "Wiegmann SSN4161208 door (85.2 cm3)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 46.8
+   },
+   {
+    "part": "Wiegmann SSN4161208 door (228.0 cm3)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 8.9
+   }
+  ],
+  "seconds": 26,
+  "utc": "2026-12-12 08:25",
+  "note": "FT-1's internals as drawn (T3 bed), the maker's box in the Saginaw's place; parts on the Saginaw (its latches, hinges, gasket, studs, interlock key) left out, so a clash is with FT-1's own parts",
+  "through_wall_parts": [
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)",
+    "volume_mm3": 1845.3
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+    "volume_mm3": 1.8
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Piston rod (MK-06)",
+    "volume_mm3": 62.1
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)",
+    "volume_mm3": 3.7
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)",
+    "volume_mm3": 30.1
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+    "volume_mm3": 29.9
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+    "volume_mm3": 227.0
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+    "volume_mm3": 376.1
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+    "volume_mm3": 376.1
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "volume_mm3": 40.9
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+    "volume_mm3": 5.5
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+    "volume_mm3": 13.3
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "IP68 cable glands M16, back wall (spare)",
+    "volume_mm3": 368.5
+   },
+   {
+    "a": "Wiegmann SSN4161208 body (891.9 cm3)",
+    "b": "IP68 cable glands M20, back wall (well-block leads)",
+    "volume_mm3": 578.7
+   }
+  ],
+  "saginaw_studs": [
+   {
+    "a": "Wiegmann SSN4161208 solid 15 (2.6 cm3)",
+    "b": "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+    "volume_mm3": 1602.0
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 15 (2.6 cm3)",
+    "b": "Stud nuts, 3/8-16 (2)",
+    "volume_mm3": 92.0
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 16 (2.6 cm3)",
+    "b": "Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+    "volume_mm3": 1602.0
+   },
+   {
+    "a": "Wiegmann SSN4161208 solid 16 (2.6 cm3)",
+    "b": "Stud nuts, 3/8-16 (2)",
+    "volume_mm3": 92.0
+   }
+  ],
+  "window_stack": [
+   {
+    "a": "Wiegmann SSN4161208 door (228.0 cm3)",
+    "b": "Inner clamp ring, \u00d8120 (MK-02)",
+    "volume_mm3": 3696.8
+   }
+  ],
+  "door_top_z": 165.2
+ },
+ "wiegmann_SSN4201608": {
+  "step": "SSN4201608.STEP",
+  "solids": 37,
+  "door_solids": [
+   7,
+   9
+  ],
+  "z_shift_mm": -64.6,
+  "opening_clear_span_mm": {
+   "y@z156": 336.6,
+   "x@z156": 438.2,
+   "y@z151": 336.6,
+   "x@z151": 438.2,
+   "y@z144": 336.6,
+   "x@z144": 438.2
+  },
+  "deck_mm": [
+   306.0,
+   245.0
+  ],
+  "clashes": [
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Raking light from -x, 15 deg: Thorlabs MCWHL7 LED (MON2)",
+    "volume_mm3": 1102.3
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Raking light from -y, 30 deg: Thorlabs MCWHL7 LED (MON3)",
+    "volume_mm3": 1260.7
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall",
+    "volume_mm3": 45.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee",
+    "volume_mm3": 62.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee",
+    "volume_mm3": 62.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Recoater M8 cordset outside the box, to the X-VSR20A",
+    "volume_mm3": 305.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "120 mm fan blowing on the enclosure (E7) [frame]",
+    "volume_mm3": 5871.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "120 mm fan blowing on the enclosure (E7) [rotor]",
+    "volume_mm3": 3261.0
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
+    "volume_mm3": 190.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Fan cable, 2 x 0.5 mm2",
+    "volume_mm3": 40.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+    "volume_mm3": 53.7
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+    "volume_mm3": 53.7
+   },
+   {
+    "a": "Wiegmann SSN4201608 door (114.5 cm3)",
+    "b": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+    "volume_mm3": 89.0
+   },
+   {
+    "a": "Wiegmann SSN4201608 door (114.5 cm3)",
+    "b": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+    "volume_mm3": 89.0
+   },
+   {
+    "a": "Wiegmann SSN4201608 door (383.4 cm3)",
+    "b": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+    "volume_mm3": 53.6
+   },
+   {
+    "a": "Wiegmann SSN4201608 door (383.4 cm3)",
+    "b": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+    "volume_mm3": 53.6
+   }
+  ],
+  "clashes_with_gantry": [
+   {
+    "a": "Wiegmann SSN4201608 solid 0 (9.1 cm3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 2355.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 1 (9.1 cm3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 2355.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 1 (9.1 cm3)",
+    "b": "Gantry uprights",
+    "volume_mm3": 3.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 1 (9.1 cm3)",
+    "b": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 1.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 1 (9.1 cm3)",
+    "b": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 26.0
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 1 (9.1 cm3)",
+    "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "volume_mm3": 29.5
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 2 (9.1 cm3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 2355.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 2 (9.1 cm3)",
+    "b": "Gantry uprights",
+    "volume_mm3": 2.9
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 2 (9.1 cm3)",
+    "b": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 1.8
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 2 (9.1 cm3)",
+    "b": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 49.6
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 2 (9.1 cm3)",
+    "b": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+    "volume_mm3": 52.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 4 (9.1 cm3)",
+    "b": "T-slot base and support rails",
+    "volume_mm3": 2355.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Gantry uprights",
+    "volume_mm3": 46768.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 6487.8
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+    "volume_mm3": 2618.8
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+    "volume_mm3": 2908.0
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+    "volume_mm3": 106.3
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 17 (4.7 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 466.0
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 18 (1.1 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 296.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 19 (0.1 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 18.0
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 20 (0.1 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 17.7
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 21 (4.0 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 529.2
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 22 (4.7 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 757.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 23 (1.1 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 143.4
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 24 (0.1 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 10.8
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 25 (0.1 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 38.0
+   },
+   {
+    "a": "Wiegmann SSN4201608 solid 26 (4.0 cm3)",
+    "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+    "volume_mm3": 438.3
+   }
+  ],
+  "beam": [
+   {
+    "part": "Wiegmann SSN4201608 door (114.5 cm3)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 97.5
+   },
+   {
+    "part": "Wiegmann SSN4201608 door (383.4 cm3)",
+    "hit_mm3": 0.0,
+    "clearance_mm": 8.9
+   }
+  ],
+  "seconds": 36,
+  "utc": "2026-12-12 08:26",
+  "note": "FT-1's internals as drawn (T3 bed), the maker's box in the Saginaw's place; parts on the Saginaw (its latches, hinges, gasket, studs, interlock key) left out, so a clash is with FT-1's own parts",
+  "through_wall_parts": [
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Piston rod (MK-06)",
+    "volume_mm3": 62.1
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+    "volume_mm3": 40.9
+   },
+   {
+    "a": "Wiegmann SSN4201608 body (1242.8 cm3)",
+    "b": "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+    "volume_mm3": 5.5
+   }
+  ],
+  "saginaw_studs": [],
+  "window_stack": [
+   {
+    "a": "Wiegmann SSN4201608 door (383.4 cm3)",
+    "b": "Inner clamp ring, \u00d8120 (MK-02)",
+    "volume_mm3": 3696.8
+   }
+  ],
+  "door_top_z": 165.2
+ }
+}

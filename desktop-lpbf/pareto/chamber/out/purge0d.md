@@ -15,6 +15,7 @@ Written by [`../sim/purge0d.py`](../sim/purge0d.py). Status: **estimate** (a 0-D
 | `laco1820`: LACO 18 x 20 in. stainless top-loading chamber with a removable lid | 78 | 20 | pump-purge; or flow purge low diffuser, high vent | 7.4 / **10.1** / 41.7 | 14.4 | 201 | 2-2 | 17.6 min, 158 L, ~2 ppm |
 | `panel8020`: 80/20 panel box (frame_fea panel_box: 460 x 380 frame, 400 x 320 x 300 inside) | 36 | 20 | low diffuser, high vent; T-slot channels inside | 3.4 / **4.6** / 19.2 | 6.7 | 93 | 2-16 |  |
 | `madebox`: made box 360 x 300 x 230 mm inside (bent sheet tub or weldment) | 23 | 20 | low diffuser, high vent | 2.2 / **3.0** / 6.1 | 4.2 | 59 | 2-6 |  |
+| `box20x16x10_upright`: stock 20x16x10 in. box standing upright, door at the front (Wiegmann SSN4201610 or Hammond 1418N4SSC10) | 48 | 20 | low diffuser, high vent | 4.6 / **6.2** / 12.8 | 8.9 | 124 | 2-7 |  |
 
 Calibration (box average, 20 L/min, from cfd.json):
 

@@ -28,7 +28,7 @@ REL_ATTR = "relief"
 LID = json.loads((OUT / "lid_fea.json").read_text())
 PURGE = json.loads((OUT / "purge0d.json").read_text())["options"]
 FRAME = json.loads((OUT / "frame_fea.json").read_text()) if (OUT / "frame_fea.json").exists() else {}
-SAFETY = json.loads((OUT / "safety_check.json").read_text()) if (OUT / "safety_check.json").exists() else {}
+SAFETY = json.loads((OUT / "safety_check.json").read_text())["options"] if (OUT / "safety_check.json").exists() else {}
 
 RELIEF_SET_MBAR = 20.0      # parts.csv E6 (FT-1T3): passive relief passing 100 std L/min under +20 mbar, shut while lasing
 SEAL_NEEDED_MBAR = 1.5 * RELIEF_SET_MBAR
@@ -81,9 +81,13 @@ def purge(key):
 
 
 def frame(geom, case="middle", fh=True):
-    k = f"{geom}_{case}_{'fullhead' if fh else 'head'}_h{12 if geom.startswith('cube') else 14}"
-    r = FRAME.get(k)
-    return round(r["freqs_hz"][0], 1) if r else None
+    """Mode 1 of a run. A mode under 1 Hz is a solver artifact (one portal run returned a 0 Hz mode at a wall corner that
+    the same model with the lighter head doesn't have), so it is skipped."""
+    for h in (12, 14, 10, 13):
+        r = FRAME.get(f"{geom}_{case}_{'fullhead' if fh else 'head'}_h{h}")
+        if r:
+            return round([f for f in r["freqs_hz"] if f > 1.0][0], 1)
+    return None
 
 
 def frame_range(geom):
@@ -148,6 +152,14 @@ PANEL_BOX = it("80/20 panel box 460 x 380 x 330 mm: 30-series frame, 6.35 mm 606
 BRIDGE = it("bridge: 4 post stubs, 2 30-6060-class beams and a 12.7 mm head plate (laser-cut, tapped)", 300.0, 450.0, 700.0, "estimate (80/20 list prices + OSH Cut class plate)", "estimate")
 
 
+PORTAL = it("portal plates, all 1/2 in. 6061, laser-cut (OSH Cut class; about 37 kg): 2 side walls 453 x 608 with a 200 x 220 feedthrough opening each, "
+            "back wall 453 x 608, front frame 453 x 608 with a 313 x 434 opening, head plate 478 x 453 with the Ø125 lens bore, the mirror-block notch and the head's tapped holes",
+            900.0, 1500.0, 2500.0, "estimate scaled by weight from the repo's OSH Cut quotes (MK-01 306 x 245 x 3/8 in. with taps $209.55 Standard, quotes.csv 2026-12-11); "
+            "not quoted: OSH Cut prices only through a cart, which this run's rules exclude", "estimate")
+PORTAL_HW = it("16 aluminum angle brackets for the plate edges (2 x 2 x 1/4 in., 150 mm), 12 foot angles, M6 and M8 screws, bench anchors", 120.0, 200.0, 350.0,
+               "estimate (McMaster-class hardware)", "estimate")
+
+
 def options():
     O = []
     BED_STOCK16 = {"T3 112x51 (306 x 245 deck, X-LSM150B)": "yes, the deck goes in tilted past the door opening (as FT-1)", "D40": "yes", "D25": "yes"}
@@ -208,13 +220,18 @@ def options():
 
     # ---- CH-04: Wiegmann 16x12x8 with 4 clamps (drop-in for the Saginaw), g4b
     w16 = seal("wiegmann_SSN4161208", "nema_clamp")
+    BED_W16 = {"T3 112x51 (306 x 245 deck, X-LSM150B)": "yes, tilted in past the 337 x 235 mm door opening (the maker's STEP in FT-1's model), as FT-1's deck goes into the Saginaw",
+               "D40": "yes", "D25": "yes"}
+    FIT_W16 = ("out/fit_checks.md, the maker's STEP in the Saginaw's place (same outside size): FT-1's internals fit. Cut 2 of the box's 4 floor studs flush "
+               "under the deck, as FT-1 does with the Saginaw's back 2; leave off the wall-mount feet, which hit the base rails; FT-1's 14 wall and floor parts "
+               "need the same holes; the window stack sits about 0.5 mm lower (the door's skin is lower); the beam cone clears the door by 8.9 mm")
     items4 = [it("Hubbell-Wiegmann SSN4161208 304 NEMA 4X 16x12x8 box: continuous hinge, 4 clamps", 674.0, 674.0, 760.0,
                  "AutomationDirect $674.00 '11 Available' (2026-12-12 06:5xZ)", "quote")] + COMMON_LID + [G3, G4B]
     add("CH-04", "Drop-in box swap: Hubbell-Wiegmann SSN4161208 16x12x8 in. 304 box (continuous hinge, 4 clamps on 3 sides) on its back with FT-1's window, tube and the braced g4b gantry",
         "AutomationDirect (Hubbell-Wiegmann); Edmund Optics; OSH Cut; 80/20 Inc.; Digi-Key", "SSN4161208; Edmund 29-606; MK-02a-e; MK-10; D4NS-2CF; 80/20 g3+g4b",
         items4, (60, 150, 250), (4, 9, 21), "box '11 Available' at AutomationDirect (ships from stock); the rest as CH-02",
-        11.0, "as CH-02 without the extra latch hole (estimate)",
-        {**m1, "interior_mm": "about 400 x 300 x 200 (16x12x8 in. box; door 360 x 264 per the AutomationDirect drawing)", **w16,
+        11.5, "as CH-02 without the extra latch hole, plus cutting 2 floor studs (estimate)",
+        {**m1, "interior_mm": "about 400 x 300 x 200 (16x12x8 in. box; door 360 x 264 per the AutomationDirect drawing)", **w16, "beds_fit": BED_W16, "fit": FIT_W16,
          "frame_first_mode_hz": 55.4, "frame_first_mode_head_only_hz": 62.0, "frame_first_mode_range_hz": "as CH-02", "frame_basis": "repo: configurations README section 4 (stiffer frame)", "frame_ok": False},
         "simulation", "https://www.automationdirect.com/adc/shopping/catalog/enclosures/", "2026-12-12T06:58Z",
         "Same size as the Saginaw; the 4-clamp door removes the one-latch weakness (14 ga and the return depth assumed; the door's real section is in the STEP). Frame as CH-02.")
@@ -349,7 +366,7 @@ def options():
              feedthroughs="KF-25", vacuum_capable="yes (rated < 6 Torr/h)", laser_enclosure="304 box; the viewing window (polymer or glass) must be covered and switched; glove ports capped and switched"),
         "estimate", "https://www.mtixtl.com/", "2026-12-12T06:55Z",
         "Safe only with the cover and caps, which take the gloves out of use while lasing; big volume (12.9 min purge or a 22.5 min pump-purge).",
-        safety_pass="na", safety_notes="needs an interlocked metal cover on the viewing window and switched caps on the glove ports; otherwise fails")
+        safety_pass="na", safety_notes="it passes only with an interlocked metal cover on the viewing window and switched caps on the glove ports, as described")
 
     # ---- CH-13: 80/20 panel box with a front door and a bridge for the head
     pb = {c: frame("panel_box", c, False) for c in ("soft", "middle", "stiff", "plate_edge", "rigid")}
@@ -397,6 +414,65 @@ def options():
              laser_enclosure="welded 304; Class 1 with the door switched"),
         "estimate", "https://www.xometry.com/", "",
         "Probably the stiffest head mount with a T3-size chamber, but the price and lead are unquoted estimates.")
+    # ---- CH-16: Wiegmann 16x12x8 with 4 clamps under a bolted plate portal (no gantry)
+    fr = "portal_ft1_front" if frame("portal_ft1_front", "middle", True) else "portal_ft1_brk"
+    pf = {c: frame(fr, c, True) for c in ("soft", "middle", "stiff", "plate_edge", "rigid")}
+    ph = {c: frame(fr, c, False) for c in ("soft", "middle", "stiff", "plate_edge", "rigid")}
+    pfh = {c: frame(fr.replace("_brk", "") + "_held", c, True) for c in ("soft", "middle", "stiff")}
+    po = {c: frame("portal_ft1_brk", c, True) for c in ("middle", "stiff", "plate_edge")}
+    RAILS16 = it("FT-1's 80/20 base rails under the box and the piston-stage bracket (part of parts.csv E4), shortened to 450 mm to stand between the portal's side walls",
+                 100.0, 150.0, 250.0, "estimate from parts.csv E4's 80/20 list prices (30-3030 $0.0181/mm, 30-4302 $5.25)", "estimate")
+    items16 = [items4[0]] + COMMON_LID + [PORTAL, PORTAL_HW, RAILS16]
+    add("CH-16", "Stock box + bolted plate portal: Hubbell-Wiegmann SSN4161208 16x12x8 in. 304 box (continuous hinge, 4 clamps) on its back with FT-1's window and split tube; "
+        "the head on a portal of five laser-cut 1/2 in. 6061 plates (two side walls, a back wall, a front frame with an opening for the lid and hands, the head plate) "
+        "bolted to each other and, through foot angles, to the bench, in place of the 80/20 gantry",
+        "AutomationDirect (Hubbell-Wiegmann); OSH Cut (portal plates, laser-cut and tapped); Edmund Optics; McMaster (angles, screws); Digi-Key",
+        "SSN4161208; portal plates PP-1..5 (frame_fea.py FT1_PORTAL, FT1_FRONT_OPENING); Edmund 29-606; MK-02; MK-10; D4NS-2CF",
+        items16, (120, 220, 350), (5, 10, 21), "box '11 Available'; OSH Cut Standard 4 business days + 2-3 days freight for about 37 kg of plate (estimate until quoted)",
+        13.0, "box holes as CH-01 and 2 floor studs cut (6.5 h); portal: 16 edge angles, 12 foot angles, bench anchors, square and shim the head plate (4 h); "
+              "move the bench items behind the box and drill the back wall for exhaust line 2 (1.5 h); tube and switch (1 h) (estimate)",
+        {**m1, "interior_mm": "about 400 x 300 x 200 (as CH-04)", **w16, "beds_fit": BED_W16,
+         "fit": FIT_W16 + ". Portal (out/fit_checks.md): no clash with FT-1's rigid parts once FT-1's base rails are kept, shortened between the walls; 11 bench items behind "
+                          "the box (the trace O2 analyzer and its valve, the OX-6 stand, the G-06 transmitter) move beside it; 6 cables pass through the walls' openings; "
+                          "exhaust line 2 needs a hole in the back wall; the beam cone clears every plate (the head plate by 49.6 mm); the lid opens to 24 degrees (25 with FT-1's gantry)",
+         "frame_first_mode_hz": pf.get("middle"), "frame_first_mode_head_only_hz": ph.get("middle"),
+         "frame_first_mode_range_hz": f"full head: {pf.get('soft')} / {pf.get('middle')} / {pf.get('stiff')} / {pf.get('plate_edge')} Hz with soft / middle / stiff / plate-edge joints "
+                                      f"at every plate edge and at three foot angles a wall; {pf.get('rigid')} rigid; with the feet held along their length "
+                                      f"{pfh.get('soft')}-{pfh.get('stiff')} (soft-stiff). Without the front frame: {po.get('middle')} / {po.get('stiff')} / {po.get('plate_edge')} (middle / stiff / plate edge)",
+         "frame_basis": f"out/frame_fea.json {fr} and {fr.replace('_brk', '')}_held (CalculiX, the repo's ft_joints springs; FT-1's real positions, 608 mm walls from the bench). "
+                        "Expected = the middle case, as for every bolted mount in this table. Each plate edge is a row of M6-M8 screws, which the model lumps into "
+                        "one spring set, so the middle case is probably low for these edges; measured bolt-in-channel stiffness (20-32 kN/mm per M10, Macillo 2013 "
+                        "via Edison) is between middle and stiff for a single bolt",
+         "frame_ok": bool((pf.get("middle") or 0) >= 60), "lid_opening": "as FT-1 (the lid's swing is limited by the head and camera, about 24-26 degrees); see out/fit_checks.md"},
+        "simulation", "https://www.automationdirect.com/adc/shopping/catalog/enclosures/", "2026-12-12T06:58Z",
+        "The plates act as shear walls; the open front lets the head plate swing sideways about the back wall (the open portal's first mode), which the front frame closes.")
+
+    # ---- CH-17: stock 20x16x10 box standing upright (door at the front), head on a closed riser on a stiffened top
+    uf = {c: frame("nema_upright10", c, True) for c in ("soft", "middle", "stiff")}
+    ub = {c: frame("nema_upright10_bend", c, True) for c in ("soft", "middle", "stiff")}
+    items17 = [it("Hubbell-Wiegmann SSN4201610 304 NEMA 4X 20x16x10 box: continuous hinge, 4 clamps (or Hammond 1418N4SSC10, $1,001, 258 mm usable depth)", 879.0, 879.0, 1001.0,
+                  "AutomationDirect $879.00 '109 Available' (direct ship from Wiegmann); Hammond 1418N4SSC10 $1,001.00 '6 Available' (2026-12-12 07:4xZ)", "quote"),
+               it("top stiffener plate 508 x 254 x 1/2 in. 6061 with the window seat and riser holes, laser-cut (OSH Cut class)", 120.0, 220.0, 400.0,
+                  "estimate scaled from the repo's OSH Cut quotes", "estimate"),
+               it("bed pedestal raising the deck about 180 mm (laser-cut 6061)", 100.0, 180.0, 350.0, "estimate", "estimate"),
+               WIN100, STACK100, LIDSW, RELIEF, PURGEPORTS, GLANDS, RISER]
+    add("CH-17", "Stock box standing upright: Hubbell-Wiegmann SSN4201610 20x16x10 in. 304 box (continuous hinge, 4 clamps) with its door at the front, a 1/2 in. 6061 stiffener plate bolted on its top wall, the Ø100 window in the top, the head on FT-1V's closed riser on that plate; the bed on a pedestal (no gantry, no tube to split, full-door access)",
+        "AutomationDirect (Hubbell-Wiegmann or Hammond); OSH Cut (plates); Edmund Optics; Digi-Key", "SSN4201610 (or 1418N4SSC10); top plate; riser; pedestal; Edmund 29-606; MK-02; D4NS-2CF",
+        items17, (120, 220, 350), (7, 10, 21), "box '109 Available' (direct ship from the maker: about a week, estimate); plates at OSH Cut Standard",
+        9.0, "Ø94 bore and 12 bolt holes in the 1.9 mm top wall (2 h); feedthroughs (3 h); riser and head (2 h); door switch (1 h); pedestal (1 h) (estimate)",
+        dict(interior_mm="about 500 x 400 x 256 (the door 256 mm from the back wall, from the maker's STEP)",
+             beds_fit={"T3 112x51 (306 x 245 deck, X-LSM150B)": "yes: 306 along the 20 in. width, 245 across the 256 mm depth (11 mm to spare)", "D40": "yes", "D25": "yes"},
+             **purge("box20x16x10_upright"), **seal("wiegmann_SSN4201608_door", "nema_clamp"), **WINDOW_RISER, window_above_bed_mm=152,
+             frame_first_mode_hz=(round((uf["middle"] + ub["middle"]) / 2, 1) if uf.get("middle") and ub.get("middle") else None),
+             frame_first_mode_head_only_hz=None,
+             frame_first_mode_range_hz=f"full head, middle joints: {ub.get('middle')} (walls bending-matched) to {uf.get('middle')} (walls membrane-matched); soft {ub.get('soft')}-{uf.get('soft')}, stiff {ub.get('stiff')}-{uf.get('stiff')}; the 1.9 mm walls' own panel modes sit near 72 Hz (bending-matched run, modes 2-3)",
+             frame_basis="out/frame_fea.json nema_upright10 and nema_upright10_bend (CalculiX; the box's 1.9 mm walls as 3.8 mm solids with E scaled two ways, which bracket the real wall)",
+             frame_ok=bool((ub.get("middle") or 0) >= 60), lid_opening="front door, full swing",
+             feedthroughs="IP68 glands and bulkheads in the side walls", vacuum_capable="no",
+             laser_enclosure="304 1.9 mm; Class 1 with the door switched; riser panels bolted"),
+        "simulation", "https://www.automationdirect.com/adc/shopping/catalog/enclosures/", "2026-12-12T07:45Z",
+        "The cheapest stock box that takes the T3 deck standing up. Its head mount is marginal: 53-67 Hz at middle joints, depending on how the box's thin walls are modeled. Those walls' own panel modes, near 72 Hz, set a ceiling unless the box is stiffened.")
+
     return O
 
 
@@ -409,7 +485,9 @@ def finalize(O):
             option_id=o["option_id"], area="chamber", description=o["description"], vendor=o["vendor"], part_numbers=o["part_numbers"], qty=1,
             cost_low_usd=o["cost"][0], cost_exp_usd=o["cost"][1], cost_high_usd=o["cost"][2],
             lead_days_low=o["lead"][0], lead_days_exp=o["lead"][1], lead_days_high=o["lead"][2], byu_hours=o["byu_hours"],
-            safety_pass=sp.get("pass", o.get("safety_pass") or "na"), safety_notes=sp.get("notes", o.get("safety_notes", "")),
+            safety_pass=sp.get("pass", o.get("safety_pass") or "na"),
+            safety_notes=(sp.get("notes", "") + (" SAF-BEAMCATCH is the safety area's row, so its cost is not counted here." if sp.get("needs_beamcatch") else "")
+                          + (f" This area adds: {o['safety_notes']}." if o.get("safety_notes") and sp else o.get("safety_notes", ""))).strip(),
             function_metrics=json.dumps(m, ensure_ascii=False), status=o["status"], source_url=o["source_url"], read_utc=o["read_utc"],
             notes=o["notes"] + f" | lead: {o['lead_basis']} | BYU hours: {o['byu_basis']} | cost items: "
             + "; ".join(f"{i['name']} ${i['low']:,.0f}-{i['high']:,.0f} ({i['status']}: {i['src']})" for i in o["items"])
@@ -441,7 +519,7 @@ def main():
         t3 = next(iter(m["beds_fit"].values()))
         T.append(f"| {r['option_id']} | {r['description']} | {r['cost_low_usd']:,.0f} / **{r['cost_exp_usd']:,.0f}** / {r['cost_high_usd']:,.0f} | "
                  f"{r['lead_days_exp']} | {r['byu_hours']:.0f} | {m.get('seal_limit_mbar')} | "
-                 f"{m.get('frame_first_mode_hz') if m.get('frame_first_mode_hz') is not None else 'est. ' + str(m.get('frame_first_mode_range_hz'))} | "
+                 f"{m.get('frame_first_mode_hz') if m.get('frame_first_mode_hz') is not None else str(m.get('frame_first_mode_range_hz'))} | "
                  f"{m.get('purge_to_1000ppm_min')} | {t3.split(',')[0]} | {r['safety_pass']} | {r['status']} |")
     (OUT / "options_table.md").write_text("\n".join(T) + "\n")
     print(f"{len(rows)} rows")

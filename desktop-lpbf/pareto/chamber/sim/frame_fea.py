@@ -188,6 +188,127 @@ def geo_panel_box(panels=True):
                 note=f"30 mm T-slot box {X:.0f} x {Y:.0f} mm, front door; panels {'6.35 mm 5052 bonded on back, sides, floor, top' if panels else 'none'}; head on two 30 x 60 bridge beams over four post stubs")
 
 
+def geo_plate_portal(xw=240.0, yb=200.0, yf=-150.0, zb=-80.0, t=12.7, slots=False, feet_joints=False, xn=None, notch=None, label="", brackets=False,
+                     front=None):
+    """A bolted portal of laser-cut 12.7 mm 6061 plates standing on the bench around a stock box on its back (FT-1's
+    layout): two side walls (inner faces at x = -xn and x = +xw) and a back wall (inner face at y = yb), all from the
+    bench (z = zb) up to the head plate, which spans them with its top face at Z_HB. The front (-y) stays open for the
+    lid and the operator. Each plate is its own member; every wall-to-wall and wall-to-plate edge is one bolted joint
+    (angle brackets or tapped edge screws). feet_joints: the walls stand on a held 20 mm plate through bolted joints
+    (foot angles), as the repo's gantry feet do; otherwise the walls' feet are held. notch: (x0, x1, y0, y1) cut from
+    the head plate (FT-1's input-mirror block hangs 6 mm below the head's bottom face). front: (x0, x1, z0, z1), a front
+    frame plate between the side walls with that opening cut from it, which closes the walls into a ring so that the
+    head plate's front edge can't swing sideways about the back wall (the open portal's first mode)."""
+    al = S.MAT["al6061"]
+    xn = xw if xn is None else xn
+    zt0 = Z_HB - t
+    sides = []
+    for sx in (-1, 1):
+        x0 = xw if sx > 0 else -xn - t
+        w = box(x0, x0 + t, yf, yb, zb, zt0)
+        if slots:                                   # a 200 x 220 mm opening in each side wall, at the box's height, for its feedthroughs
+            w = w.cut(box(x0 - 1, x0 + t + 1, -100.0, 100.0, -40.0, 180.0))
+        sides.append((sx, w))
+    back = box(-xn, xw, yb - t, yb, zb, zt0)        # between the side walls: its end faces bear on their inner faces
+    hp = box(-xn - t, xw + t, yf, yb, zt0, Z_HB).cut(cq.Solid.makeCylinder(62.5, t + 2, cq.Vector(0, 0, zt0 - 1)))
+    if notch:
+        hp = hp.cut(box(notch[0], notch[1], notch[2], notch[3], zt0 - 1, Z_HB + 1))
+    G = [dict(name=f"side wall {'+' if sx > 0 else '-'}x", kind="mount", bodies=[("side", w)], mats=[al], env=("box", tuple(_bb(w)))) for sx, w in sides]
+    G.append(dict(name="back wall", kind="mount", bodies=[("back", back)], mats=[al], env=("box", tuple(_bb(back)))))
+    G.append(dict(name="head plate", kind="mount", bodies=[("head plate", hp)], mats=[al], env=("box", tuple(_bb(hp)))))
+    if front:                                       # after the head plate, so that head_group stays 3
+        fr = box(-xn, xw, yf, yf + t, zb, zt0).cut(box(front[0], front[1], yf - 1, yf + t + 1, front[2], front[3]))
+        G.append(dict(name="front frame", kind="mount", bodies=[("front", fr)], mats=[al], env=("box", tuple(_bb(fr)))))
+    feet_z = zb
+    fb = (-xn - t - 40, xw + t + 40, yf - 40, yb + 40)
+    if brackets:
+        # the walls stand 1 mm clear of a held 20 mm bench plate and are bolted to it through three foot brackets each
+        # (60 x 40 x 40 mm blocks standing in for angles), each bracket its own member: a wall's rocking in its own plane
+        # is then resisted by the brackets' couple, as bolts spread along a foot are, not by one bracket's rotational spring
+        fb = (-xn - t - 60, xw + t + 60, yf - 60, yb + 60)
+        for k, g in enumerate(G[:3]):
+            for b in g["bodies"]:
+                pass
+        G[0]["bodies"] = [("side", G[0]["bodies"][0][1].translate(cq.Vector(0, 0, 1.0)))]
+        G[1]["bodies"] = [("side", G[1]["bodies"][0][1].translate(cq.Vector(0, 0, 1.0)))]
+        G[2]["bodies"] = [("back", G[2]["bodies"][0][1].translate(cq.Vector(0, 0, 1.0)))]
+        walls = [0, 1, 2] + ([4] if front else [])
+        if front:
+            G[4]["bodies"] = [("front", G[4]["bodies"][0][1].translate(cq.Vector(0, 0, 1.0)))]
+        for k in walls:
+            G[k]["env"] = ("box", tuple(_bb(G[k]["bodies"][0][1])))
+        brk = []
+        for y in (yf + 30.0, (yf + yb) / 2, yb - 30.0):
+            brk.append((f"foot bracket -x y{y:.0f}", box(-xn - t - 40.0, -xn - t, y - 30.0, y + 30.0, zb, zb + 40.0)))
+            brk.append((f"foot bracket +x y{y:.0f}", box(xw + t, xw + t + 40.0, y - 30.0, y + 30.0, zb, zb + 40.0)))
+        for x in (-xn + 40.0, (xw - xn) / 2, xw - 40.0):
+            brk.append((f"foot bracket back x{x:.0f}", box(x - 30.0, x + 30.0, yb, yb + 40.0, zb, zb + 40.0)))
+            if front:
+                brk.append((f"foot bracket front x{x:.0f}", box(x - 30.0, x + 30.0, yf - 40.0, yf, zb, zb + 40.0)))
+        for n, b in brk:
+            G.append(dict(name=n, kind="post", bodies=[(n, b)], mats=[al], env=("box", tuple(_bb(b)))))
+        bench = box(fb[0], fb[1], fb[2], fb[3], zb - 20.0, zb)
+        G.append(dict(name="bench plate (held)", kind="post", bodies=[("bench", bench)], mats=[S.MAT["ss304"]], env=("box", tuple(_bb(bench)))))
+        feet_z = zb - 20.0
+    elif feet_joints:
+        bench = box(fb[0], fb[1], fb[2], fb[3], zb - 20.0, zb)
+        G.append(dict(name="bench plate (held)", kind="post", bodies=[("bench", bench)], mats=[S.MAT["ss304"]], env=("box", tuple(_bb(bench)))))
+        feet_z = zb - 20.0
+    return dict(G=G, held=[], posts=[], head=head_data(), feet_z=feet_z, feet_box=fb, head_group=3,
+                note=(label or "bolted portal of 12.7 mm 6061 plates") + f": side walls at x -{xn:.0f}/+{xw:.0f}, back wall at y {yb:.0f}, {zt0 - zb:.0f} mm tall, "
+                     "head plate on top; " + (f"front frame with a {front[1] - front[0]:.0f} x {front[3] - front[2]:.0f} opening" if front else "front open")
+                     + ("; 200 x 220 openings in the side walls" if slots else "") + ("; head-plate notch" if notch else "")
+                     + ("; feet: 3 bolted brackets a wall on the bench (joints)" if brackets else "; feet bolted to the bench (one joint a wall)" if feet_joints else "; feet held"))
+
+
+# FT-1's frame (ft_model.build('FT-1')) has the lens axis at (0, -30) and the bench top at z -272.6; the box body spans
+# x -231.2..175.2, y -107.4..197.4 (its hinge axis at y 188.0), and the head's input-mirror block and its mount reach
+# x -233.0 and hang to z 340.7 under x -233..-110, y -105..-15. In this script's frame (axis at the origin) that puts
+# the walls' inner faces at x -248 and +190 (15 mm clear of the box and the mirror mount), the back wall at y 245
+# (17 mm behind the box), the bench at z -272.6, and the notch at x -238..-105, y -80..20.
+FT1_PORTAL_V1 = dict(xn=248.0, xw=190.0, yb=257.7, yf=-150.0, zb=-272.6, notch=(-238.0, -105.0, -80.0, 20.0))
+# v2 (fit_checks.py, 2026-12-12): v1's back wall met what FT-1 hangs on the box's back wall (the enclosure fan to y 254.7,
+# the glands, the exhaust bulkhead) and the +x wall the dump water-line glands (to x 197.2), so the back wall's inner
+# face moves to FT-1 y 260 (290 here) and the +x wall's to x 205; the bench items behind the box (the trace O2
+# analyzer and its valve, the OX-6 stand, the G-06 transmitter) move beside the portal, and the exhaust line and
+# cables pass through holes in the back wall.
+FT1_PORTAL = dict(xn=248.0, xw=205.0, yb=302.7, yf=-150.0, zb=-272.6, notch=(-238.0, -105.0, -80.0, 20.0))
+# The front frame's opening (x0, x1, z0, z1): 70 mm stiles, a bottom rail to z -150 (the box's floor is at -64.6) and a
+# 50 mm top rail under the head plate (z 284..334). FT-1's raking light from -y (MON3, x -15..15, z 64..118) passes
+# through it, and the operator reaches the lid and the box's front over it, as with FT-1's gantry.
+FT1_FRONT_OPENING = (-178.0, 135.0, -150.0, 284.0)
+
+
+def geo_nema_upright(W=508.0, H=406.0, D=305.0, t_true=1.9, t_eq=3.8, e_scale=None, z_top=165.0, tp=12.7):
+    """A stock 304 NEMA 4X box standing upright (door at the front, -y, not counted: a gasketed door carries no shear),
+    a 12.7 mm 6061 stiffener plate bolted on its top wall (both drilled for the window), and FT-1V's closed riser (four
+    12.7 mm 6061 walls, 260 x 220 mm) with the head plate on top. The 1.9 mm walls are meshed t_eq thick with E and
+    density scaled by t_true / t_eq (membrane stiffness and mass kept; bending stiffness then (t_eq / t_true)^2 too high),
+    or with e_scale given explicitly for the bending-matched bound. The box and its top plate are one bonded member
+    (the plate bolted at a close pitch); the floor is held (bolted to a rigid bench)."""
+    ss = S.MAT["ss304"]
+    al = S.MAT["al6061"]
+    es = (t_true / t_eq) if e_scale is None else e_scale
+    wall = dict(ss, E=ss["E"] * es, rho=ss["rho"] * t_true / t_eq)
+    z0 = z_top - H
+    outer = box(-W / 2, W / 2, -D / 2, D / 2, z0, z_top)
+    inner = box(-W / 2 + t_eq, W / 2 - t_eq, -D / 2 - 1.0, D / 2 - t_eq, z0 + t_eq, z_top - t_eq)    # front face open
+    shell = outer.cut(inner).cut(cq.Solid.makeCylinder(47.0, t_eq + 2, cq.Vector(0, 0, z_top - t_eq - 1)))
+    top = box(-W / 2, W / 2, -D / 2, D / 2, z_top, z_top + tp).cut(cq.Solid.makeCylinder(47.0, tp + 2, cq.Vector(0, 0, z_top - 1)))
+    zr0 = z_top + tp
+    zt0 = Z_HB - 12.7
+    Wr, Dr, tr = 260.0, 220.0, 12.7
+    walls = [("wall -x", box(-Wr / 2, -Wr / 2 + tr, -Dr / 2, Dr / 2, zr0, zt0)), ("wall +x", box(Wr / 2 - tr, Wr / 2, -Dr / 2, Dr / 2, zr0, zt0)),
+             ("wall -y", box(-Wr / 2 + tr, Wr / 2 - tr, -Dr / 2, -Dr / 2 + tr, zr0, zt0)), ("wall +y", box(-Wr / 2 + tr, Wr / 2 - tr, Dr / 2 - tr, Dr / 2, zr0, zt0))]
+    hp = box(-Wr / 2, Wr / 2, -Dr / 2, Dr / 2, zt0, Z_HB).cut(cq.Solid.makeCylinder(62.5, 16.0, cq.Vector(0, 0, zt0 - 1)))
+    G = [dict(name="NEMA box (upright, door open) + 12.7 mm top plate, bonded", kind="box", bodies=[("box", shell), ("top plate", top)], mats=[wall, al],
+              env=("box", (-W / 2, W / 2, -D / 2, D / 2, z0, z_top + tp)))]
+    G += [dict(name=f"riser {n}", kind="mount", bodies=[(n, w)], mats=[al], env=("box", tuple(_bb(w)))) for n, w in walls]
+    G.append(dict(name="head plate", kind="mount", bodies=[("head plate", hp)], mats=[al], env=("box", tuple(_bb(hp)))))
+    return dict(G=G, held=[], posts=[], head=head_data(), feet_z=z0, feet_box=(-W / 2, W / 2, -D / 2, D / 2), head_group=len(G) - 1,
+                note=f"stock {W / 25.4:.0f}x{H / 25.4:.0f}x{D / 25.4:.0f} in. box upright, {t_true} mm walls as {t_eq} mm with E x {es:.3f}; 12.7 mm top plate; closed riser 260 x 220")
+
+
 def _tube_y(x0, x1, y0, y1, z0, z1, t):
     b = box(x0, x1, y0, y1, z0, z1)
     return b.cut(box(x0 + t, x1 - t, y0 - 1, y1 + 1, z0 + t, z1 - t))
@@ -219,7 +340,17 @@ def feet_nodes(m, geo):
 
 
 def run(geom, hmax=10.0, which=("soft", "middle", "stiff", "plate_edge", "rigid"), fullhead=(False, True)):
-    geo = {"cube_riser": geo_cube_riser, "cube_boxriser": geo_cube_boxriser, "panel_box": lambda: geo_panel_box(True), "panel_open": lambda: geo_panel_box(False)}[geom]()
+    geo = {"cube_riser": geo_cube_riser, "cube_boxriser": geo_cube_boxriser, "panel_box": lambda: geo_panel_box(True), "panel_open": lambda: geo_panel_box(False),
+           "plate_portal": geo_plate_portal, "plate_portal_slots": lambda: geo_plate_portal(slots=True),
+           "plate_portal_feet": lambda: geo_plate_portal(slots=True, feet_joints=True),
+           "portal_ft1": lambda: geo_plate_portal(slots=True, feet_joints=True, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_brk": lambda: geo_plate_portal(slots=True, brackets=True, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1v1_brk": lambda: geo_plate_portal(slots=True, brackets=True, label="bolted plate portal, v1 position", **FT1_PORTAL_V1),
+           "portal_ft1_held": lambda: geo_plate_portal(slots=True, feet_joints=False, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front": lambda: geo_plate_portal(slots=True, brackets=True, front=FT1_FRONT_OPENING, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "portal_ft1_front_held": lambda: geo_plate_portal(slots=True, feet_joints=False, front=FT1_FRONT_OPENING, label="bolted plate portal at FT-1's real positions", **FT1_PORTAL),
+           "nema_upright": geo_nema_upright, "nema_upright_bend": lambda: geo_nema_upright(e_scale=(1.9 / 3.8) ** 3),
+           "nema_upright10": lambda: geo_nema_upright(D=254.0), "nema_upright10_bend": lambda: geo_nema_upright(D=254.0, e_scale=(1.9 / 3.8) ** 3)}[geom]()
     J.geo_cache["geo"] = geo
     m, mats = J.mesh_model(geo, hmax, False, f"{geom}_h{hmax:g}")
     foot = head_nodes(m, geo)
@@ -243,6 +374,7 @@ def run(geom, hmax=10.0, which=("soft", "middle", "stiff", "plate_edge", "rigid"
                      head_kg=S.HEAD["mass"] + S.LENS["mass"], hmax=hmax, n_joints=len(joints),
                      joints=[dict(name=j["name"], cls=j["cls"]) for j in joints], note=geo["note"],
                      utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()), status="simulated (CalculiX 2.21, ft_joints.py joint model)")
+            R = json.loads(JSON.read_text()) if JSON.exists() else {}      # re-read: another run may have written meanwhile
             R[key] = r
             JSON.write_text(json.dumps(R, indent=1, default=float))
             print(f"  {key}: {r['freqs_hz'][:3]} ({time.time() - t0:.0f} s)", flush=True)
@@ -257,9 +389,12 @@ def write_md(R):
          "| Run | Geometry | Joints (kr N·mm/rad, kt N/mm) | Head + lens (kg) | Modes 1-3 (Hz) | Mode 1 moves the head along | Joints found |",
          "|---|---|---|---:|---|---|---:|"]
     for k, r in sorted(R.items()):
-        m1 = r["modes"][0] if r.get("modes") else {}
+        modes = [m for m in r.get("modes", []) if m["f_hz"] > 1.0]       # a mode under 1 Hz is a solver artifact; dropped
+        fs = [f for f in r["freqs_hz"] if f > 1.0]
+        m1 = modes[0] if modes else {}
+        drop = " (a 0 Hz solver mode dropped)" if len(fs) < len(r["freqs_hz"]) else ""
         L.append(f"| `{k}` | {r['note']} | {r['joints_case']} ({r['kr_N_mm_per_rad']:.0e}, {r['kt_N_per_mm']:.0e}) | {r['head_kg']:.2f} | "
-                 f"{', '.join(f'{f:.1f}' for f in r['freqs_hz'][:3])} | {m1.get('dominant_head_axis', '')} | {r['n_joints']} |")
+                 f"{', '.join(f'{f:.1f}' for f in fs[:3])}{drop} | {m1.get('dominant_head_axis', '')} | {r['n_joints']} |")
     (OUT / "frame_fea.md").write_text("\n".join(L) + "\n")
 
 

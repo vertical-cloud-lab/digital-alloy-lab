@@ -1,31 +1,110 @@
 [
- {"id": "box16128", "label": "stock 16x12x8 in. box on its back (Saginaw SCE-16EL1208SSLP as FT-1; Wiegmann SSN4161208 the same size)",
-  "gas_L": 23.88, "seal_m": 1.282, "note": "the CFD's own geometry (cfd.json v2)", "k_from_cfd": "box"},
- {"id": "box20168", "label": "stock 20x16x8 in. box on its back (Wiegmann SSN4201608, Hammond 1418N4SSC8, Saginaw SCE-20H1608SSLP)",
-  "gas_L": 40.0, "seal_m": 1.65, "note": "estimate: 508 x 406 x 211 mm inside (43.5 L) less 3.5 L of bed, stage and internals"},
- {"id": "box16148", "label": "stock 16x14x8 in. box on its back (Saginaw SCE-16148CHNFSS)",
-  "gas_L": 26.0, "seal_m": 1.4, "note": "estimate: 410 x 356 x 192 mm inside (28.0 L) less 2 L"},
- {"id": "glovebox_acrylic", "label": "acrylic glovebox (Cleatech 2500-2-A)",
-  "gas_L": 59.0, "seal_m": 2.5, "obstructed": true, "ports": "low diffuser, high vent; gloves hang in it",
-  "note": "394 x 394 x 394 mm inside less 2 L", "seal_kind": "glovebox"},
- {"id": "glovebox_steel", "label": "stainless vacuum glovebox (MTI VGB-1)",
-  "gas_L": 100.0, "seal_m": 3.0, "obstructed": true, "pump_purge": true, "ports": "evacuate and backfill (rated < 6 Torr/h); or flow purge",
-  "note": "555 x 444 x 414 mm inside less 2 L", "seal_kind": "glovebox"},
- {"id": "cube12", "label": "Ideal Vacuum 12 in. cube (FT-1V)",
-  "gas_L": 22.22, "seal_m": 6.4, "pump_purge": true, "ports": "pump-purge; or flow purge low diffuser, high vent",
-  "note": "the CFD's own geometry (cfd.json v2c)", "k_from_cfd": "cube", "seal_kind": "oring"},
- {"id": "ideal121216", "label": "Ideal Vacuum welded 304 chamber 12 x 12 x 16 in. deep, hinged door",
-  "gas_L": 35.0, "seal_m": 1.3, "pump_purge": true, "ports": "pump-purge; or flow purge low diffuser, high vent",
-  "note": "estimate: 305 x 305 x 406 mm inside (37.8 L) less 3 L", "seal_kind": "oring"},
- {"id": "lesker_bx1616", "label": "Kurt J. Lesker BX1616S 16 in. box chamber, hinged door",
-  "gas_L": 64.0, "seal_m": 1.6, "pump_purge": true, "ports": "pump-purge; or flow purge low diffuser, high vent",
-  "note": "estimate: 406 mm cube inside (67.0 L) less 3 L", "seal_kind": "oring"},
- {"id": "laco1820", "label": "LACO 18 x 20 in. stainless top-loading chamber with a removable lid",
-  "gas_L": 78.0, "seal_m": 1.5, "pump_purge": true, "obstructed": true, "ports": "pump-purge; or flow purge low diffuser, high vent",
-  "note": "estimate: Ø457 x 508 mm inside (83.3 L) less the bed pedestal and internals", "seal_kind": "oring"},
- {"id": "panel8020", "label": "80/20 panel box (frame_fea panel_box: 460 x 380 frame, 400 x 320 x 300 inside)",
-  "gas_L": 36.0, "seal_m": 4.5, "obstructed": true, "ports": "low diffuser, high vent; T-slot channels inside",
-  "note": "estimate: 38.4 L inside the panels less 2.4 L of internals; 4.5 m of panel and door seal"},
- {"id": "madebox", "label": "made box 360 x 300 x 230 mm inside (bent sheet tub or weldment)",
-  "gas_L": 23.0, "seal_m": 1.25, "note": "sized to FT-1T3's 306 x 245 deck: 24.8 L less 1.7 L of internals"}
+ {
+  "id": "box16128",
+  "label": "stock 16x12x8 in. box on its back (Saginaw SCE-16EL1208SSLP as FT-1; Wiegmann SSN4161208 the same size)",
+  "gas_L": 23.88,
+  "seal_m": 1.282,
+  "note": "the CFD's own geometry (cfd.json v2)",
+  "k_from_cfd": "box"
+ },
+ {
+  "id": "box20168",
+  "label": "stock 20x16x8 in. box on its back (Wiegmann SSN4201608, Hammond 1418N4SSC8, Saginaw SCE-20H1608SSLP)",
+  "gas_L": 40.0,
+  "seal_m": 1.65,
+  "note": "estimate: 508 x 406 x 211 mm inside (43.5 L) less 3.5 L of bed, stage and internals"
+ },
+ {
+  "id": "box16148",
+  "label": "stock 16x14x8 in. box on its back (Saginaw SCE-16148CHNFSS)",
+  "gas_L": 26.0,
+  "seal_m": 1.4,
+  "note": "estimate: 410 x 356 x 192 mm inside (28.0 L) less 2 L"
+ },
+ {
+  "id": "glovebox_acrylic",
+  "label": "acrylic glovebox (Cleatech 2500-2-A)",
+  "gas_L": 59.0,
+  "seal_m": 2.5,
+  "obstructed": true,
+  "ports": "low diffuser, high vent; gloves hang in it",
+  "note": "394 x 394 x 394 mm inside less 2 L",
+  "seal_kind": "glovebox"
+ },
+ {
+  "id": "glovebox_steel",
+  "label": "stainless vacuum glovebox (MTI VGB-1)",
+  "gas_L": 100.0,
+  "seal_m": 3.0,
+  "obstructed": true,
+  "pump_purge": true,
+  "ports": "evacuate and backfill (rated < 6 Torr/h); or flow purge",
+  "note": "555 x 444 x 414 mm inside less 2 L",
+  "seal_kind": "glovebox"
+ },
+ {
+  "id": "cube12",
+  "label": "Ideal Vacuum 12 in. cube (FT-1V)",
+  "gas_L": 22.22,
+  "seal_m": 6.4,
+  "pump_purge": true,
+  "ports": "pump-purge; or flow purge low diffuser, high vent",
+  "note": "the CFD's own geometry (cfd.json v2c)",
+  "k_from_cfd": "cube",
+  "seal_kind": "oring"
+ },
+ {
+  "id": "ideal121216",
+  "label": "Ideal Vacuum welded 304 chamber 12 x 12 x 16 in. deep, hinged door",
+  "gas_L": 35.0,
+  "seal_m": 1.3,
+  "pump_purge": true,
+  "ports": "pump-purge; or flow purge low diffuser, high vent",
+  "note": "estimate: 305 x 305 x 406 mm inside (37.8 L) less 3 L",
+  "seal_kind": "oring"
+ },
+ {
+  "id": "lesker_bx1616",
+  "label": "Kurt J. Lesker BX1616S 16 in. box chamber, hinged door",
+  "gas_L": 64.0,
+  "seal_m": 1.6,
+  "pump_purge": true,
+  "ports": "pump-purge; or flow purge low diffuser, high vent",
+  "note": "estimate: 406 mm cube inside (67.0 L) less 3 L",
+  "seal_kind": "oring"
+ },
+ {
+  "id": "laco1820",
+  "label": "LACO 18 x 20 in. stainless top-loading chamber with a removable lid",
+  "gas_L": 78.0,
+  "seal_m": 1.5,
+  "pump_purge": true,
+  "obstructed": true,
+  "ports": "pump-purge; or flow purge low diffuser, high vent",
+  "note": "estimate: \u00d8457 x 508 mm inside (83.3 L) less the bed pedestal and internals",
+  "seal_kind": "oring"
+ },
+ {
+  "id": "panel8020",
+  "label": "80/20 panel box (frame_fea panel_box: 460 x 380 frame, 400 x 320 x 300 inside)",
+  "gas_L": 36.0,
+  "seal_m": 4.5,
+  "obstructed": true,
+  "ports": "low diffuser, high vent; T-slot channels inside",
+  "note": "estimate: 38.4 L inside the panels less 2.4 L of internals; 4.5 m of panel and door seal"
+ },
+ {
+  "id": "madebox",
+  "label": "made box 360 x 300 x 230 mm inside (bent sheet tub or weldment)",
+  "gas_L": 23.0,
+  "seal_m": 1.25,
+  "note": "sized to FT-1T3's 306 x 245 deck: 24.8 L less 1.7 L of internals"
+ },
+ {
+  "id": "box20x16x10_upright",
+  "label": "stock 20x16x10 in. box standing upright, door at the front (Wiegmann SSN4201610 or Hammond 1418N4SSC10)",
+  "gas_L": 48.0,
+  "seal_m": 1.65,
+  "note": "estimate: 500 x 400 x 256 mm inside (51.2 L) less the bed pedestal and internals"
+ }
 ]
