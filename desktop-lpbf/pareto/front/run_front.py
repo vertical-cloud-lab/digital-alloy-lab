@@ -458,6 +458,12 @@ def bom(r, folder):
     return full
 
 
+def _usd500(x):
+    """A price on the plot, to the nearest $500 as the synthesis request asks; the backslash keeps matplotlib from
+    reading two dollar signs as mathtext."""
+    return f"\\${int(round(float(x) / 500.0)) * 500:,}"
+
+
 def plot(res, front, kn, path):
     import matplotlib
     matplotlib.use("Agg")
@@ -496,7 +502,7 @@ def plot(res, front, kn, path):
             groups.setdefault((round(r["weeks"][1], 1), round(r["function"], 2)), []).append(r)
         for (gx, gy), rs in groups.items():
             txt = "\n".join(f"{names.get(r['design']['family'].split('-')[1], r['design']['family'])} "
-                             f"${r['price'][1] / 1000:,.0f}k" for r in sorted(rs, key=lambda r: pobj(r)))
+                             f"{_usd500(r['price'][1])}" for r in sorted(rs, key=lambda r: pobj(r)))
             ax.annotate(txt, (gx, gy), xytext=(12, -4 - 9 * (len(rs) - 1)), textcoords="offset points", fontsize=15,
                         color=ink2, va="center")
     if under.any():
@@ -510,7 +516,7 @@ def plot(res, front, kn, path):
     ax.scatter([k["weeks"][1]], [k["function"]], s=900, facecolors="none", edgecolors=ink, linewidths=2.5, zorder=5)
     kd = k["design"]
     klab = (f"knee: {kd.get('laser', kd['family'])}, {kd.get('bed', '')}, crew {kd['crew']}\n"
-            f"\\${pobj(k) / 1000:,.1f}k all-in, {k['weeks'][1]:.1f} wk, F = {k['function']:.2f}")
+            f"{_usd500(pobj(k))} all-in, {k['weeks'][1]:.1f} wk, F = {k['function']:.2f}")
     ax.annotate(klab, (k["weeks"][1], k["function"]), xytext=(0.30, 0.24), textcoords="axes fraction", fontsize=19,
                 color=ink, arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
     t3f = [r for r in front if r["design"].get("bed") in ("t3", "d40_then_t3")]
@@ -520,10 +526,10 @@ def plot(res, front, kn, path):
         b, hi = fast[0], max(fast, key=lambda r: r["function"])
         gas = S.LEVELS["t3_gas"].get(b["design"].get("t3_gas", "drawn"))
         lpm = gas.meta.get("lpm", 86.0) if gas is not None else 86.0
-        rng = (f"F = {b['function']:.2f} at \\${pobj(b) / 1000:,.1f}k" + (    # \$: not mathtext
-            f" to {hi['function']:.2f} at \\${pobj(hi) / 1000:,.1f}k" if hi is not b else ""))
+        rng = (f"F = {b['function']:.2f} at {_usd500(pobj(b))}" + (
+            f" to {hi['function']:.2f} at {_usd500(pobj(hi))}" if hi is not b else ""))
         tlab = f"sub-size E8 bars (T3 bed), argon {lpm:g} L/min\nfastest, {w0:.1f} wk: {rng}"
-        ax.annotate(tlab, (b["weeks"][1], b["function"]), xytext=(0.52, 0.965), textcoords="axes fraction",
+        ax.annotate(tlab, (b["weeks"][1], b["function"]), xytext=(0.49, 0.965), textcoords="axes fraction",
                     fontsize=19, color=ink, va="top", arrowprops=dict(arrowstyle="-", color=ink2, lw=1.5))
     ax.set_xlabel("Weeks to first print, expected (working weeks from Mon Dec 14, holidays not counted)", color=ink)
     ax.set_ylabel("Function score (0-1)", color=ink)

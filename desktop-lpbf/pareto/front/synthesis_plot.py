@@ -30,6 +30,11 @@ GROUPS = [("L1", "L1: used YLR-400, water-cooled, 208 V (30-day guarantee)", "#2
           ("120V", "L1v2 / L1v3: used YLR-300-AC / 200 W YLR-200-AC, 120 V (as-is / unverified)", "#00b894", "^")]
 
 
+def usd500(x):
+    """A price to the nearest $500, as the request asks for every price."""
+    return f"${int(round(float(x) / 500.0)) * 500:,}"
+
+
 def group(laser):
     return "120V" if laser in ("L1v1", "L1v2", "L1v3") else laser
 
@@ -91,7 +96,7 @@ def main():
     if pk in byid:
         r = byid[pk]
         a1.annotate(f"the pick:\nL1, Ø40 then T3 (E8 bars),\n110 L/min gas recipe\n"
-                    f"{float(r['weeks_expected']):.1f} wk, ${float(r[PRICE]) / 1000:,.1f}k, "
+                    f"{float(r['weeks_expected']):.1f} wk, {usd500(r[PRICE])}, "
                     f"F = {float(r['function_score']):.2f}", (float(r["weeks_expected"]), float(r["function_score"])),
                     xytext=(1.7, 0.50), fontsize=15, color=INK, bbox=BOX, arrowprops=dict(arrowstyle="-", color=INK2, lw=1.5))
         a2.annotate("the pick", (float(r["weeks_expected"]), float(r[PRICE])), xytext=(3.2, 108000),
@@ -99,7 +104,7 @@ def main():
     if pf in byid:
         r = byid[pf]
         a1.annotate(f"fastest real part:\nL1, Ø40 bed,\n47 L/min gas recipe\n{float(r['weeks_expected']):.1f} wk, "
-                    f"${float(r[PRICE]) / 1000:,.1f}k, F = {float(r['function_score']):.2f}",
+                    f"{usd500(r[PRICE])}, F = {float(r['function_score']):.2f}",
                     (float(r["weeks_expected"]), float(r["function_score"])), xytext=(1.7, 0.18), fontsize=15,
                     color=INK, bbox=BOX, arrowprops=dict(arrowstyle="-", color=INK2, lw=1.5))
         a2.annotate("fastest real part", (float(r["weeks_expected"]), float(r[PRICE])),
