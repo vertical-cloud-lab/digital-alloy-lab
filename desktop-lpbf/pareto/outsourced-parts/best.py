@@ -13,7 +13,7 @@ from __future__ import annotations
 import collections
 import json
 
-from common import HERE, OUT, num, read_csv, write_csv
+from common import HERE, OUT, jdump, num, read_csv, write_csv
 
 STATES = ("S1", "S2", "FT-0", "FT-1", "FT-1T3", "FT-1V")
 BASE = ("S1", "S2", "FT-0", "FT-1")          # the machine that prints its first part; FT-1T3 and FT-1V are add-ons
@@ -78,34 +78,90 @@ def main():
 
     # the price of the schedule: every need date moved by `shift` days, picked on the expected lead (exp) or on the
     # late end (high: the vendor's date plus two business days)
+    def pick_set(states, shift, lead_col):
+        picks, miss, osh = [], [], set()
+        for pid, i in inv.items():
+            if i["state"] not in states:
+                continue
+            need_q = int(num(i["qty"], 1))
+            need_d = int(num(i["need_days"], 99)) + shift
+            c = [r for r in by.get(pid, []) if r["vendor"] not in LAB and r["safety_pass"] != "no"
+                 and num(r["qty"], 0) >= need_q and num(r["cost_exp_usd"]) and r["status"] == "quote"
+                 and json.loads(r["function_metrics"] or "{}").get("fits_quoted") is True
+                 and int(num(r[lead_col], 999)) <= need_d]
+            if not c:
+                miss.append(pid)
+                continue
+            r = min(c, key=lambda r: (num(r["cost_exp_usd"]), num(r[lead_col])))
+            picks.append((pid, r))
+            if "-oshcut-flat-" in r["option_id"]:
+                osh.add("MP-order-oshcut-" + r["option_id"].rsplit("-flat-", 1)[-1])
+        fee = sum(num(fees[("OSH Cut", k)]["cost_exp_usd"], 0) for k in osh if ("OSH Cut", k) in fees)
+        return picks, miss, fee, sorted(osh)
+
     trade = []
     for lead_col in ("lead_days_exp", "lead_days_high"):
         for shift in (-7, -5, -3, 0, 3, 5, 7, 10, 14):
-            usd = h = 0.0
-            miss, latest, osh = [], 0, set()
-            for pid, i in inv.items():
-                if i["state"] not in BASE:
-                    continue
-                need_q = int(num(i["qty"], 1))
-                need_d = int(num(i["need_days"], 99)) + shift
-                c = [r for r in by.get(pid, []) if r["vendor"] not in LAB and r["safety_pass"] != "no"
-                     and num(r["qty"], 0) >= need_q and num(r["cost_exp_usd"]) and r["status"] == "quote"
-                     and json.loads(r["function_metrics"] or "{}").get("fits_quoted") is True
-                     and int(num(r[lead_col], 999)) <= need_d]
-                if not c:
-                    miss.append(pid)
-                    continue
-                r = min(c, key=lambda r: (num(r["cost_exp_usd"]), num(r[lead_col])))
-                usd += num(r["cost_exp_usd"])
-                h += num(r["byu_hours"], 0)
-                latest = max(latest, int(num(r[lead_col])))
-                if "-oshcut-flat-" in r["option_id"]:
-                    osh.add("MP-order-oshcut-" + r["option_id"].rsplit("-flat-", 1)[-1])
-            fee = sum(num(fees[("OSH Cut", k)]["cost_exp_usd"], 0) for k in osh if ("OSH Cut", k) in fees)
+            picks, miss, fee, _ = pick_set(BASE, shift, lead_col)
             trade.append(dict(lead=lead_col.replace("lead_days_", ""), shift_days=shift,
-                              ft1_need="2027-01-06 %+d d" % shift, total_usd=round(usd + fee, 2), byu_h=round(h, 2),
-                              latest_in_hand_day=latest, no_in_time_quote=" ".join(miss)))
+                              ft1_need="2027-01-06 %+d d" % shift,
+                              total_usd=round(sum(num(r["cost_exp_usd"]) for _, r in picks) + fee, 2),
+                              byu_h=round(sum(num(r["byu_hours"], 0) for _, r in picks), 2),
+                              latest_in_hand_day=max((int(num(r[lead_col])) for _, r in picks), default=0),
+                              no_in_time_quote=" ".join(miss)))
     write_csv(OUT / "best_tradeoff.csv", trade)
+
+    # bundles: one options.csv row per schedule, the made pieces through FT-1 (or all 79) bought as one set, so the
+    # optimizer can take the made parts as a single choice; the picks are in out/best_bundles.csv
+    BUNDLES = (("ft1-as-planned", BASE, 0, "lead_days_exp", "through FT-1, need dates as planned"),
+               ("ft1-as-planned-slack2", BASE, 0, "lead_days_high", "through FT-1, need dates as planned, every "
+                "piece in by then even two business days late"),
+               ("ft1-need-plus3", BASE, 3, "lead_days_exp", "through FT-1, every need date 3 days later"),
+               ("ft1-need-plus5", BASE, 5, "lead_days_exp", "through FT-1, every need date 5 days later"),
+               ("ft1-need-plus7-slack2", BASE, 7, "lead_days_high", "through FT-1, every need date 7 days later, "
+                "two business days of slack"),
+               ("ft1-need-minus3", BASE, -3, "lead_days_exp", "through FT-1, every need date 3 days earlier"),
+               ("all-as-planned", STATES, 0, "lead_days_exp", "all 79 pieces (FT-1T3 and FT-1V too), need dates "
+                "as planned"))
+    brow, bpicks = [], []
+    for key, sts, shift, lead_col, label in BUNDLES:
+        picks, miss, fee, osh = pick_set(sts, shift, lead_col)
+        usd = sum(num(r["cost_exp_usd"]) for _, r in picks) + fee
+        lo = sum(num(r["cost_low_usd"], num(r["cost_exp_usd"])) for _, r in picks) + fee
+        hi = sum(num(r["cost_high_usd"], num(r["cost_exp_usd"])) for _, r in picks) + fee
+        simp = sum(1 for _, r in picks if json.loads(r["function_metrics"] or "{}").get("variant", "").endswith(
+            ("-S", "-S2")))
+        vend = collections.Counter(r["vendor"] for _, r in picks)
+        for pid, r in picks:
+            bpicks.append(dict(bundle=f"MP-bundle-{key}", pid=pid, option_id=r["option_id"], vendor=r["vendor"],
+                               cost_exp_usd=r["cost_exp_usd"], lead_days_exp=r["lead_days_exp"],
+                               lead_days_high=r["lead_days_high"], byu_hours=r["byu_hours"], status=r["status"]))
+        brow.append(dict(
+            option_id=f"MP-bundle-{key}", area="made_parts",
+            description=f"Every made piece bought outside as one set, {label}: the cheapest in-time quote per piece "
+                        f"(best.py){'; no in-time quote for ' + ', '.join(miss) if miss else ''}",
+            vendor="; ".join(f"{v} ({n})" for v, n in vend.most_common()), part_numbers=f"bundle: {len(picks)} pieces",
+            qty=1, cost_low_usd=f"{lo:.2f}", cost_exp_usd=f"{usd:.2f}", cost_high_usd=f"{hi:.2f}",
+            lead_days_low=max((int(num(r["lead_days_low"], num(r["lead_days_exp"]))) for _, r in picks), default=0),
+            lead_days_exp=max((int(num(r["lead_days_exp"])) for _, r in picks), default=0),
+            lead_days_high=max((int(num(r["lead_days_high"])) for _, r in picks), default=0),
+            byu_hours=round(sum(num(r["byu_hours"], 0) for _, r in picks), 2), safety_pass="yes",
+            safety_notes="every pick passes the made-parts safety screen (metal where the beam, argon or powder is)",
+            function_metrics=jdump({"pieces": len(picks), "no_in_time_quote": miss, "need_shift_days": shift,
+                                    "picked_on": lead_col.replace("lead_days_", ""), "simplified_variants": simp,
+                                    "order_charges_usd": round(fee, 2), "osh_cut_orders": osh,
+                                    "states": list(sts)}),
+            status="quote", source_url="desktop-lpbf/pareto/outsourced-parts/out/best_bundles.csv; out/best.md",
+            read_utc="2026-12-12",
+            notes="a sum of vendor quotes (Dec 9-12) for a Dec 14 order; lead = the last piece in hand; Utah tax not "
+                  "included; cost_low/high sum the picks' own bands"))
+    write_csv(OUT / "best_bundles.csv", bpicks)
+    allrows = [r for r in read_csv(HERE / "options.csv") if not r["option_id"].startswith("MP-bundle-")]
+    from options import COLS
+    write_csv(HERE / "options.csv", allrows + brow, COLS)
+    for b in brow:
+        print(f"{b['option_id']:32s} ${float(b['cost_exp_usd']):9,.2f}  lead {b['lead_days_exp']}-{b['lead_days_high']} d  "
+              f"BYU {b['byu_hours']} h")
 
     # totals by state, with the order-level charges for the vendor options the picks use
     def total(states, tag="best"):

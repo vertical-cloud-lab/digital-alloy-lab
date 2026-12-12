@@ -5,7 +5,7 @@ BYU only assembles: every custom piece of the fast-track machine (MK-01 to MK-30
 BYU does at most drill-press and hand work. This folder finds the cheapest route for each piece that arrives in
 time, prices what simplifying a piece saves, and fits price and lead time to the piece's machining so an unquoted
 variant can be predicted. Results are in [`options.csv`](options.csv) (`area = made_parts`, 663 rows, the shared
-Pareto format).
+Pareto format, plus 7 bundle rows).
 
 ## Answer
 
@@ -39,7 +39,13 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
 
    The step is Xometry's economy tier, made abroad, which lands most CNC pieces on Dec 31. BYU is closed that day
    and on Jan 1, so the parts are in hand Jan 4. S1 and S2 (need Dec 30) miss economy and pay standard. With five
-   more days, every piece takes its cheapest quote.
+   more days, every piece takes its cheapest quote. Even then the last piece is in hand Jan 6, FT-1's own need date:
+   what the $960 buys is S1 and S2's parts on Dec 28 instead of Jan 4. Whether that moves the first print depends
+   on how much of S1 and S2's assembly has to come before FT-0, which is the optimizer's call.
+
+   For the optimizer, `options.csv` carries each schedule as one row, `MP-bundle-*`: the whole set of picks with its
+   summed price, the last piece's lead and the BYU hours. The picks themselves are in
+   [`out/best_bundles.csv`](out/best_bundles.csv).
 3. **Simplifying a piece cuts the domestic-tier price, not the economy price**
    ([`out/simplified.md`](out/simplified.md), [`out/simplified_vs_as_drawn.csv`](out/simplified_vs_as_drawn.csv)).
    Fifteen pieces were redrawn without what only a drill press or a bought fit needs: a setup that only drilled a
@@ -121,7 +127,7 @@ already had them.
 | fresh quotes into rows; prediction check; refit | [`fresh.py`](fresh.py) | `out/fresh_options.csv`, `out/fresh_vs_predicted.md`, `out/simplified.md` |
 | catalog parts | [`catalog.py`](catalog.py) | `out/catalog_options.csv` |
 | every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
-| best route per piece, the schedule sweep | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv` |
+| best route per piece, the schedule sweep, the bundle rows (run after `options.py`) | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv`, `out/best_bundles.csv`, the `MP-bundle-*` rows of `options.csv` |
 | interference and beam with the swap | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
 
 Run them in that order. The quotes themselves were run with
