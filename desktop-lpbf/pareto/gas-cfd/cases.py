@@ -107,6 +107,11 @@ CASES = {
                                col_z1=10.6, col_gap=11.0, col_z0=0.6), LOWER, IT3D,
                 "the sweep's recipe on the Ø40: a 55 x 5 slot with the deck as its floor, 15 mm before the plate, 43 L/min "
                 "(2.6 m/s at the exit, as OPT_T3); collector 60 x 10 at z 0.6-10.6, 11 mm behind the plate"),
+    # the recipes run 10 % above their design flow, the margin the 2D tolerance check (tolerance.py) asks for
+    "OPT_T3_110": (lambda: dict(CASES["OPT_T3"][0](), noz=dict(CASES["OPT_T3"][0]()["noz"], lpm=110.0)), LOWER, IT3D,
+                   "OPT_T3 at 110 L/min (10 % over its design flow)"),
+    "OPT_D40_47": (lambda: dict(CASES["OPT_D40"][0](), noz=dict(CASES["OPT_D40"][0]()["noz"], lpm=47.3)), LOWER, IT3D,
+                   "OPT_D40 at 47.3 L/min (10 % over its design flow)"),
 }
 
 def get(name):

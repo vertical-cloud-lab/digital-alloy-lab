@@ -244,10 +244,13 @@ class Case:
         x, y = fc[:, 0], fc[:, 1]
         out = {}
         regions = {"plate": self.plate_mask(x, y)}
+        chord = None
         if self.mode == "2d":
             p = self.s["plate"]
             if p["shape"] != "rect":
-                area = area * 2 * np.sqrt(np.maximum(0.0, (p["d"] / 2) ** 2 - y ** 2))
+                # a round plate's center line: each face stands for the plate's chord at its y (the plate only; the deck
+                # strips outside the disc keep their own length, or their weights would all be zero)
+                chord = 2 * np.sqrt(np.maximum(0.0, (p["d"] / 2) ** 2 - y ** 2))
                 regions["plate"] = np.abs(y) <= p["d"] / 2
         else:
             regions["build"] = self.build_mask(x, y)
@@ -260,7 +263,7 @@ class Case:
         for name, m in regions.items():
             if not np.any(m):
                 continue
-            a, t = area[m], tau[m]
+            a, t = (area * chord)[m] if (chord is not None and name == "plate") else area[m], tau[m]
             order = np.argsort(t)
             ca = np.cumsum(a[order]) / a.sum()
             p99 = float(t[order][np.searchsorted(ca, 0.99)]) if len(t) > 1 else float(t[0])

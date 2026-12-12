@@ -90,7 +90,7 @@ def readme_table() -> str:
         return (PLATE_ORDER.get(m.get("plate"), 9), t if isinstance(t, (int, float)) else 9.0, float(r["cost_exp_usd"]))
 
     s = ("| option | plate | expected cost (USD) | expected lead (days) | argon (L/min) | peak shear, plate / bars (Pa) "
-         "| plate at ≥ 2.5 m/s, 3 mm up (%) | fume caught (%) | AlSi10Mg spatter back on the bars (%) | supply (kPa) "
+         "| plate at ≥ 2.5 m/s, 3 mm up (%) | fume caught (%) | AlSi10Mg spatter back on the build area (%) | supply (kPa) "
          "| safety |\n|---|---|---|---|---|---|---|---|---|---|---|\n")
     for r in sorted(rows, key=key):
         m = json.loads(r["function_metrics"])
@@ -110,7 +110,8 @@ def _conv(g: dict) -> str:
     if k == "flat":
         return "flat"
     if g.get("gci_fine") is not None:
-        r = f"; {100 * g['gci_fine_roy']:.0f} % Roy" if g.get("gci_fine_roy") is not None else ""
+        roy = 100 * g["gci_fine_roy"] if g.get("gci_fine_roy") is not None else None
+        r = "" if roy is None else (f"; {roy:.1f} % Roy" if roy < 10 else f"; {roy:.0f} % Roy")
         return f"GCI {100 * g['gci_fine']:.1f} %{r}"
     return {"oscillatory": "oscillates", "monotone, not converging": "not converging",
             "monotone, no order found": "monotone, no order", "flat": "flat"}.get(k, k)
