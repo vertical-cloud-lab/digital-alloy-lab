@@ -1,10 +1,10 @@
-"""Enclosures (#352): the control cabinet (a wall-mount steel enclosure with its back panel, door, hinges, latches and
-mounting feet) and the operator station (a push-button box).
+"""Enclosures (#352): the control cabinet (a wall-mount steel enclosure with its back panel, door, hinges, screw
+clamps, hasp and keyhole feet) and the operator station (a push-button box).
 
 Cabinet local frame: x across the door (width W), y up (height H), z out of the wall (depth D); the body's back face at
-z = 0, its door's outer face at z = D (+ the door's own thickness and its latches), the body's lower-left back corner
-at the origin. The back panel lies at z = panel_z on four studs. Dimensions from catalog.SPEC["cabinet"] (the maker's
-drawing) where read; the sheet gauge, lip and stud details are noted there.
+z = 0, its front flange's outer face at z = D, the door's outer face 27 mm further out (the item's meta door_z), the
+body's lower-left back corner at the origin. The back panel is a pan on four studs, its face at z = panel_z[1].
+Dimensions from catalog.SPEC["cabinet"], measured on Saginaw's own STEP for the part number (#407).
 """
 from __future__ import annotations
 
