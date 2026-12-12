@@ -79,7 +79,11 @@ Prices in this README are rounded; the CSVs keep them exact.
    adds 11.1 N. The worst piston load, stack plus breakout plus the rope seal, is then 17.4 N on the Ø25, 20.3 N on
    the Ø40 and 33.1 N on the T3. The KMTS50E/M (44 N vertical) has margins of 2.5, 2.2 and 1.33; the X-VSR20A
    (100 N) has 5.7, 4.9 and 3.0. Two O-rings at 15 % break out at 40 N on their own, so they do not fit the
-   Thorlabs stage. The X-VSR20A without its encoder is $333 cheaper than the -E01, but it cannot tell when it stalls.
+   Thorlabs stage. The literature the repo gathered recommends 15-25 % squeeze for glands that see vacuum and low
+   positive pressure ([`edison/followup-sealing-o2`](../../edison/followup-sealing-o2/answer.md)). FT-1's box is
+   flow-purged at +5-10 mbar, so 10 % on a moving rod is low but workable. At 15 % the Thorlabs stage's margin on
+   the T3 drops to 1.05, below the 1.25 gate, while the X-VSR20A keeps 2.4 at 15 %, 1.8 at 20 % and 1.6 with FT-1's
+   two O-rings at 15 % (`margin_by_seal` on the `BR-Z-` rows). Only the Zaber stage leaves room for a firmer seal. The X-VSR20A without its encoder is $333 cheaper than the -E01, but it cannot tell when it stalls.
    A beam model of the column (rod-end block, the 12.7 x 0.89 mm tube rod, the O-ring as a 59 N/mm lateral spring
    from the O-ring FE, and the plate stack; [`sim/fea/piston_fe.py`](sim/fea/piston_fe.py),
    [`piston.json`](sim/fea/out/piston.json)) shows the stage carriage takes 97.5 % of a side push on the plate, at

@@ -346,10 +346,11 @@ ROD_PIECES = {"D25": ["MK-06d", "MK-07", "MK-15c"], "D40": ["MK-06a", "MK-07", "
 GOAL_DAYS, THRESHOLD_DAYS = 21, 42
 
 
-def seal_load(pid, perim, SIM=None):
+def seal_load(pid, perim, SIM=None, squeeze=10, n_rings=1):
     o = fe("oring.json", SIM) if SIM else None
-    brk = o["sq10"]["drag_breakout_N"] if o and "sq10" in o else ORING_BREAKOUT_N
-    return STACK_N[pid] + brk + 5.0 * perim / (math.pi * 39.8)
+    k = f"sq{squeeze}"
+    brk = o[k]["drag_breakout_N"] if o and k in o else ORING_BREAKOUT_N * {10: 1.0, 15: 1.85, 20: 2.9}[squeeze]
+    return STACK_N[pid] + n_rings * brk + 5.0 * perim / (math.pi * 39.8)
 
 
 def spread_metrics(tool, dem_spread, pr355_spread):
@@ -391,8 +392,41 @@ def dose_for(kind, pid, PLATES, layer_g, SIM):
     return dict(g=g, layers=g / lay, src=src)
 
 
+def enrich(C, PLATES, SIM, layer_g):
+    """Per-plate numbers on the component rows themselves, in the terms the front's optimizer uses: the piston's worst
+    load and its share of the rating; each delivery's dose in layers a stroke at 30 and at 40 µm."""
+    from bed_recoater import plate_perim
+    for oid, c in C.items():
+        m = dict(c["metrics"])
+        if c["kind"] == "piston" and not c["attr"].get("fixed"):
+            m["worst_load_N_by_plate"] = {pid: round(seal_load(pid, plate_perim(p), SIM), 1) for pid, p in PLATES.items()}
+            m["load_pct_of_rating_by_plate"] = {pid: round(100 * v / c["attr"]["rating"])
+                                                for pid, v in m["worst_load_N_by_plate"].items()}
+            m["margin_by_seal"] = {f"1 O-ring {sq} %": {pid: round(c["attr"]["rating"] / seal_load(pid, plate_perim(p),
+                                                                                                  SIM, sq), 2)
+                                                        for pid, p in PLATES.items()} for sq in (10, 15, 20)}
+            m["margin_by_seal"]["2 O-rings 15 %"] = {pid: round(c["attr"]["rating"] / seal_load(
+                pid, plate_perim(p), SIM, 15, 2), 2) for pid, p in PLATES.items()}
+            pj = fe("piston.json", SIM)
+            if pj:
+                m["carriage_moment_Nm_per_N_side_push"] = round(pj["carriage_moment_Nmm_per_N"] / 1000, 4)
+        if c["kind"] == "delivery" and c["attr"].get("dose") in ("d40_asdrawn", "d40_fix", "t3"):
+            beds = ("D25", "D40") if c["attr"]["dose"] != "t3" else ("B1", "B2", "T3")
+            per = {}
+            for pid in beds:
+                d = dose_for(c["attr"]["dose"], pid, PLATES, layer_g, SIM)
+                per[pid] = dict(g=round(d["g"], 3), layers_30um=round(d["layers"], 2),
+                                layers_40um=round(d["g"] / layer_g(PLATES[pid], um=40.0), 2))
+                m["dose_source"] = d["src"]
+            m["dose_by_plate"] = per
+        if m != c["metrics"]:
+            c["metrics"] = m
+            c["row"]["function_metrics"] = json.dumps(m, ensure_ascii=False)
+
+
 def combinations(C, PLATES, thermal_for, dem_spread, pr355_spread, layer_g, SIM):
     from bed_recoater import plate_perim, plate_area
+    enrich(C, PLATES, SIM, layer_g)
     out = []
     pistons = [k for k, v in C.items() if v["kind"] == "piston"]
     stages = [k for k, v in C.items() if v["kind"] == "stage"]
