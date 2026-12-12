@@ -1,0 +1,27 @@
+level,name,rated_W,spot_um,cfg_rate_cm3_h,cfg_load,check_T1_rate_cm3_h,check_ok,powder_W_as_drawn,rate_as_drawn_cm3_h,load_as_drawn,king_as_drawn,limited_by_as_drawn,rate_nir2_cm3_h,load_nir2,rate_d110_as_drawn_cm3_h,king_d110,rate_316L_as_drawn_cm3_h,margin_factor_on_rating,margin_factor_on_powder
+L1,IPG YLR-400-SM-EOS (OCO M6860),400.0,76.2,13.65,0.645,13.65,True,347.9,13.65,0.742,22.5,keyhole margin and scan-head speed,13.65,0.707,17.52,17.5,9.67,1.0,1.0
+L1b,IPG YLR-200-SM-EOS (Houston),200.0,76.2,10.7,1.0,10.7,True,173.9,9.05,1.0,15.2,laser power and scan-head speed,9.63,1.0,8.88,8.7,5.55,0.9,0.9
+L1c,IPG YLR-500-AC-Y11 (Laser Resale 7622),500.0,76.2,13.65,0.516,13.65,True,434.8,13.65,0.593,22.5,keyhole margin and scan-head speed,13.65,0.565,20.45,21.9,9.67,1.0,1.0
+L1d,"IPG YLR-400-SM-EOS (eBay, Houston)",400.0,76.2,13.65,0.645,13.65,True,347.9,13.65,0.742,22.5,keyhole margin and scan-head speed,13.65,0.707,17.52,17.5,9.67,1.0,1.0
+L1j,SPI redPOWER R4 400 W (Laser Resale 6252),400.0,76.2,13.65,0.645,13.65,True,347.9,13.65,0.742,22.5,keyhole margin and scan-head speed,13.65,0.707,17.52,17.5,9.67,1.0,1.0
+L1e,"IPG YLR-500-AC (eBay, Seoul)",500.0,76.2,13.65,0.516,13.65,True,434.8,13.65,0.593,22.5,keyhole margin and scan-head speed,13.65,0.565,20.45,21.9,9.67,1.0,1.0
+L1g,"IPG YLR-500-WC (eBay, Vallejo)",500.0,76.2,13.65,0.516,13.65,True,434.8,13.65,0.593,22.5,keyhole margin and scan-head speed,13.65,0.565,20.45,21.9,9.67,1.0,1.0
+L1f,SPI SP-400C-W redPOWER HS (Laser Resale 5974),400.0,76.2,13.65,0.645,13.65,True,347.9,13.65,0.742,22.5,keyhole margin and scan-head speed,13.65,0.707,17.52,17.5,9.67,1.0,1.0
+L1h,"IPG YLR-400-WC (eBay, Tennessee; three units)",400.0,76.2,13.65,0.645,13.65,True,347.9,13.65,0.742,22.5,keyhole margin and scan-head speed,13.65,0.707,17.52,17.5,9.67,1.0,1.0
+L1i,"IPG YLR-400-WC-Y14 + IPG collimator, new (Maverick)",400.0,76.2,13.65,0.645,13.65,True,347.9,13.65,0.742,22.5,keyhole margin and scan-head speed,13.65,0.707,17.52,17.5,9.67,1.0,1.0
+L1p1,Maxphotonics Elite MFSC 500,500.0,62.1,10.09,0.38,10.09,True,434.8,10.09,0.437,22.5,keyhole margin and scan-head speed,10.09,0.416,20.45,21.9,6.63,1.0,1.0
+L1p8,Raycus RFL-C500AM,500.0,70.0,12.15,0.454,12.15,True,434.8,12.15,0.522,22.5,keyhole margin and scan-head speed,12.15,0.498,20.45,21.9,8.46,1.0,1.0
+L1p7,Huaray YFCW500,500.0,70.0,12.15,0.454,12.15,True,434.8,12.15,0.522,22.5,keyhole margin and scan-head speed,12.15,0.498,20.45,21.9,8.46,1.0,1.0
+L1p2,BWT Ventus BFL-ACW500-1,500.0,76.3,13.67,0.517,13.67,True,434.8,13.67,0.595,22.5,keyhole margin and scan-head speed,13.67,0.566,20.45,21.9,9.69,1.0,1.0
+L1p3,Raycus RFL-C500 (Laser Resale 7529),500.0,103.4,19.53,0.816,19.53,True,434.8,19.53,0.938,22.5,keyhole margin and scan-head speed,19.53,0.894,20.45,21.9,13.73,1.0,1.0
+L1p4,GW Laser YLLS-500-F,500.0,89.2,16.57,0.654,16.57,True,434.8,16.57,0.752,22.5,keyhole margin and scan-head speed,16.57,0.716,20.45,21.9,11.98,1.0,1.0
+L1p5,GW Laser YLLS-500-W,500.0,89.0,16.53,0.651,16.53,True,434.8,16.53,0.749,22.5,keyhole margin and scan-head speed,16.53,0.714,20.45,21.9,11.95,1.0,1.0
+L1p6,JPT YDFLC-500-L2-W (Alibaba),500.0,104.9,19.84,0.834,19.84,True,434.8,19.84,0.958,22.5,keyhole margin and scan-head speed,19.84,0.913,20.45,21.9,13.76,1.0,1.0
+L1v1,"IPG YLR-300-AC, new",300.0,76.2,13.65,0.86,13.65,True,260.9,13.65,0.989,22.5,keyhole margin and scan-head speed,13.65,0.942,13.99,13.1,8.64,0.965,0.904
+L1v2,"IPG YLR-300-AC, used (eBay, abroad)",300.0,76.2,13.65,0.86,13.65,True,260.9,13.65,0.989,22.5,keyhole margin and scan-head speed,13.65,0.942,13.99,13.1,8.64,0.965,0.904
+L1v3,"IPG YLR-200-AC, used (eBay)",200.0,76.2,10.7,1.0,10.7,True,173.9,9.05,1.0,15.2,laser power and scan-head speed,9.63,1.0,8.88,8.7,5.55,0.9,0.9
+L1v4,SPI redPOWER QUBE AC 300 (TruFiber 300 P compact),300.0,77.0,13.84,0.874,13.84,True,260.9,13.78,1.0,22.4,laser power and scan-head speed,13.84,0.957,13.99,13.1,8.65,0.965,0.904
+L1v6,IPG YLM-400-AC + 48 V supply,400.0,72.8,12.84,0.602,12.84,True,347.9,12.84,0.693,22.5,keyhole margin and scan-head speed,12.84,0.66,17.52,17.5,9.02,1.0,1.0
+L1v8,JPT CW-300 single-mode + 48 V supply,300.0,76.3,13.67,0.862,13.67,True,260.9,13.67,0.991,22.5,keyhole margin and scan-head speed,13.67,0.944,13.99,13.1,8.65,0.965,0.904
+L1v9,Raycus RFL-C330-LM + 48 V supply (Laser Resale 7955),350.0,91.0,16.96,0.962,16.96,True,304.4,15.71,1.0,20.3,laser power and scan-head speed,16.31,1.0,15.86,15.3,10.2,1.0,0.972
+L1v5,SPI redPOWER QUBE AC 500 (TruFiber 500 P compact),500.0,77.0,13.84,0.524,13.84,True,434.8,13.84,0.603,22.5,keyhole margin and scan-head speed,13.84,0.574,20.45,21.9,9.82,1.0,1.0

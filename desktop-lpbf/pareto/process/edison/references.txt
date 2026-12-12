@@ -1,0 +1,65 @@
+1. (zavalaarredondo2019useofpower pages 2-3): Miguel Zavala-Arredondo, Tyler London, Madie Allen, Tomaso Maccio, Sam Ward, David Griffiths, Amanda Allison, Paul Goodwin, and Carl Hauser. Use of power factor and specific point energy as design parameters in laser powder-bed-fusion (l-pbf) of alsi10mg alloy. Materials & Design, 182:108018, Nov 2019. URL: https://doi.org/10.1016/j.matdes.2019.108018, doi:10.1016/j.matdes.2019.108018. This article has 87 citations and is from a highest quality peer-reviewed journal.
+
+2. (zavalaarredondo2019useofpower pages 3-4): Miguel Zavala-Arredondo, Tyler London, Madie Allen, Tomaso Maccio, Sam Ward, David Griffiths, Amanda Allison, Paul Goodwin, and Carl Hauser. Use of power factor and specific point energy as design parameters in laser powder-bed-fusion (l-pbf) of alsi10mg alloy. Materials & Design, 182:108018, Nov 2019. URL: https://doi.org/10.1016/j.matdes.2019.108018, doi:10.1016/j.matdes.2019.108018. This article has 87 citations and is from a highest quality peer-reviewed journal.
+
+3. (patel2021meltingmodesin pages 89-92): Sagar Patel and Mihaela Vlasea. Melting modes in laser powder bed fusion. SSRN Electronic Journal, Jan 2019. URL: https://doi.org/10.2139/ssrn.3490412, doi:10.2139/ssrn.3490412. This article has 3 citations.
+
+4. (murphy2020performanceevaluationof pages 25-32): DM Murphy. Performance evaluation of alsi10mg fabricated by a selective laser melting process. Unknown journal, 2020.
+
+5. (murphy2020performanceevaluationof pages 32-37): DM Murphy. Performance evaluation of alsi10mg fabricated by a selective laser melting process. Unknown journal, 2020.
+
+6. (bosio2021laserpowderbed pages 36-40): F Bosio. Laser powder bed fusion of alsi10mg+ 4cu and alsi10mg alloys. Unknown journal, 2021.
+
+7. (murphy2020performanceevaluationof pages 18-25): DM Murphy. Performance evaluation of alsi10mg fabricated by a selective laser melting process. Unknown journal, 2020.
+
+8. (baroutaji2023theinfluenceof pages 6-8): Ahmad Baroutaji, Arun Arjunan, James Beal, John Robinson, and Julio Coroado. The influence of atmospheric oxygen content on the mechanical properties of selectively laser melted alsi10mg tpms-based lattice. Materials, 16:430, Jan 2023. URL: https://doi.org/10.3390/ma16010430, doi:10.3390/ma16010430. This article has 37 citations.
+
+9. (bradfordvialva2021developmentofa pages 53-56): RL Bradford-Vialva. Development of a metal-metal powder formulations approach for direct metal laser melting of high-strength aluminum alloys. Unknown journal, 2021.
+
+10. (amini2026manufacturingmicrostructurecharacterization pages 17-20): E Amini. Manufacturing, microstructure characterization, and tensile testing of additively manufactured ss316l: investigating strength, anisotropy, and fracture behavior. Unknown journal, 2026.
+
+11. (monier2023processmicrostructuretensilepropertiesrelationships pages 217-219): Léo Monier. Process-microstructure-tensile properties relationships in the 316l austenitic stainless steel produced by additive manufacturing. Unknown journal, 2023. URL: https://doi.org/10.70675/1df609ffz4444z4885zbb27ze5caaee4e6ab, doi:10.70675/1df609ffz4444z4885zbb27ze5caaee4e6ab.
+
+12. (yucel2026characterizationoflpbf pages 20-22): Aysu Hande Yucel, Ali Taner Kuzu, Rasid Ahmed Yildiz, Mohammad Malekan, and Mustafa Bakkal. Characterization of l-pbf printed aisi 316l parts: dimensional accuracy, surface quality, microstructural and mechanical behaviors. Materials Research Express, 13:226501, Nov 2026. URL: https://doi.org/10.1088/2053-1591/aec545, doi:10.1088/2053-1591/aec545. This article has 0 citations and is from a peer-reviewed journal.
+
+13. (bosio2021laserpowderbed pages 100-103): F Bosio. Laser powder bed fusion of alsi10mg+ 4cu and alsi10mg alloys. Unknown journal, 2021.
+
+14. (bradfordvialva2021developmentofa pages 113-115): RL Bradford-Vialva. Development of a metal-metal powder formulations approach for direct metal laser melting of high-strength aluminum alloys. Unknown journal, 2021.
+
+15. (bosio2021productionstrategyfor pages 2-4): Federico Bosio, Haopeng Shen, Yang Liu, Mariangela Lombardi, Paul Rometsch, Xinhua Wu, Yuman Zhu, and Aijun Huang. Production strategy for manufacturing large-scale alsi10mg components by laser powder bed fusion. JOM, 73:770-780, Jan 2021. URL: https://doi.org/10.1007/s11837-020-04523-8, doi:10.1007/s11837-020-04523-8. This article has 42 citations and is from a peer-reviewed journal.
+
+16. (bosio2021productionstrategyfor pages 1-2): Federico Bosio, Haopeng Shen, Yang Liu, Mariangela Lombardi, Paul Rometsch, Xinhua Wu, Yuman Zhu, and Aijun Huang. Production strategy for manufacturing large-scale alsi10mg components by laser powder bed fusion. JOM, 73:770-780, Jan 2021. URL: https://doi.org/10.1007/s11837-020-04523-8, doi:10.1007/s11837-020-04523-8. This article has 42 citations and is from a peer-reviewed journal.
+
+17. (bosio2021laserpowderbed pages 204-209): F Bosio. Laser powder bed fusion of alsi10mg+ 4cu and alsi10mg alloys. Unknown journal, 2021.
+
+18. (ozsaban2018influenceoforientation pages 31-37): A OZSABAN and E KARTAL. Influence of orientation and platform position on density and surface roughness of a357 specimens in slm process. Unknown journal, 2018.
+
+19. (baroutaji2023theinfluenceof pages 11-12): Ahmad Baroutaji, Arun Arjunan, James Beal, John Robinson, and Julio Coroado. The influence of atmospheric oxygen content on the mechanical properties of selectively laser melted alsi10mg tpms-based lattice. Materials, 16:430, Jan 2023. URL: https://doi.org/10.3390/ma16010430, doi:10.3390/ma16010430. This article has 37 citations.
+
+20. (pauzon2021tailoredprocessgases pages 50-54): CNG Pauzon. Tailored process gases for laser powder bed fusion. Unknown journal, 2021.
+
+21. (pauzon2019theprocessatmosphere pages 40-42): C Pauzon. The process atmosphere as a parameter in the laser-powder bed fusion process. Unknown journal, 2019.
+
+22. (schwerz2023surfacechemicalanalysis pages 2-2): Claudia Schwerz, Yu Cao, and Lars Nyborg. Surface chemical analysis of spatter particles generated in laser powder bed fusion of hastelloy x in process atmospheres with high and low oxygen content. Surface and Interface Analysis, 55:396-403, Feb 2023. URL: https://doi.org/10.1002/sia.7202, doi:10.1002/sia.7202. This article has 6 citations and is from a peer-reviewed journal.
+
+23. (schwerz2023surfacechemicalanalysis pages 8-8): Claudia Schwerz, Yu Cao, and Lars Nyborg. Surface chemical analysis of spatter particles generated in laser powder bed fusion of hastelloy x in process atmospheres with high and low oxygen content. Surface and Interface Analysis, 55:396-403, Feb 2023. URL: https://doi.org/10.1002/sia.7202, doi:10.1002/sia.7202. This article has 6 citations and is from a peer-reviewed journal.
+
+24. (raza2022powderdegradationduring pages 59-62): A Raza. Powder degradation during powder bed fusion processing: impact of processing conditions and alloy composition. Unknown journal, 2022.
+
+25. (tenbrock2020influenceofkeyhole pages 6-8): Christian Tenbrock, Felix Gabriel Fischer, Konrad Wissenbach, Johannes Henrich Schleifenbaum, Philipp Wagenblast, Wilhelm Meiners, and Joachim Wagner. Influence of keyhole and conduction mode melting for top-hat shaped beam profiles in laser powder bed fusion. Journal of Materials Processing Technology, 278:116514, Apr 2020. URL: https://doi.org/10.1016/j.jmatprotec.2019.116514, doi:10.1016/j.jmatprotec.2019.116514. This article has 181 citations and is from a domain leading peer-reviewed journal.
+
+26. (bosio2021laserpowderbed pages 40-43): F Bosio. Laser powder bed fusion of alsi10mg+ 4cu and alsi10mg alloys. Unknown journal, 2021.
+
+27. (revanur2024novelscanstrategies pages 33-36): Ramkumar Revanur. Novel scan strategies for selective laser melting. Text, Jan 2024. URL: https://doi.org/10.17638/03176890, doi:10.17638/03176890. This article has 2 citations and is from a peer-reviewed journal.
+
+28. (tu2010lowspeedlaser pages 5-8): Jay Tu and Alexander Paleocrassas. Low speed laser welding of aluminium alloys using single-mode fiber lasers. ArXiv, Aug 2010. URL: https://doi.org/10.5772/9857, doi:10.5772/9857. This article has 21 citations.
+
+29. (jr2012fiberlaserwelding pages 1-9): WL Stellwag Jr. Fiber laser welding of 304 stainless steel and the effects of various parameters on materials coupling and back-reflection. Unknown journal, 2012.
+
+30. (jr2012fiberlaserwelding pages 70-78): WL Stellwag Jr. Fiber laser welding of 304 stainless steel and the effects of various parameters on materials coupling and back-reflection. Unknown journal, 2012.
+
+31. (jr2012fiberlaserwelding pages 19-32): WL Stellwag Jr. Fiber laser welding of 304 stainless steel and the effects of various parameters on materials coupling and back-reflection. Unknown journal, 2012.
+
+32. (rivera2018nextgenerationfiberlasers pages 5-8): C. Rivera, K. Kennedy, S. Hampton, E. Soukup, A. Brown, D. Dawson, W. Urbanek, M. DeVito, L. DeVito, L. Bao, J. Koponen, K. Gross, Dahv A. Kliner, B. Victor, G. Fanning, D. Balsley, R. L. Farrow, R. Hawke, M. Reynolds, A. Hodges, J. Emery, K. Almonte, M. Nelson, B. Foley, and D. M. Hemenway. Next-generation fiber lasers enabled by high-performance components. Components and Packaging for Laser Systems IV, 10513:27, Feb 2018. URL: https://doi.org/10.1117/12.2292271, doi:10.1117/12.2292271. This article has 8 citations.
+
+33. (naeem2013laserprocessingof pages 3-3): Mohammed Naeem. Laser processing of reflective materials. Laser Technik Journal, 10:18-20, Jan 2013. URL: https://doi.org/10.1002/latj.201390001, doi:10.1002/latj.201390001. This article has 70 citations.
