@@ -26,7 +26,8 @@ single layers with a 48 mm bar for single tracks and pads, so the question start
   edge with a full pile. But the return, as FT-1 runs it at the spread's height, drags 99% of the fresh layer's
   grains (median 0.5 mm) and takes 21% of it out of the middle. The next layer puts most of that back: the two-layer
   stack ends 4% thinner than two-sided. **Stepping the plate before the return** keeps layer 1 within 3% and matches
-  two-sided, at no cost in time or hardware.
+  two-sided, at no cost in time or hardware. Alternating the direction does even out the two ends of a stroke (the
+  stack's CV along it is 0.25–0.29 against 0.41–0.43). On FT-1, though, those ends should mostly fall off the plate.
 - **What a two-sided FT-1 needs.** The next dose has to land between the plate and the overflow, or the cord would
   push it into the overflow slot. So each side needs its own dose point and overflow slot, outboard of where they are
   today. The cord rides 12–17 mm behind the hopper's outlet, and whatever waits at an end during the scan has to clear
@@ -41,8 +42,8 @@ single layers with a 48 mm bar for single tracks and pads, so the question start
   - **Ø40:** under $500 in parts and 16–28 shop hours, about 2 weeks.
   - **T3:** $1,000–3,000 with the doser lines, or $3,500–5,000 with the longer stage, plus 20–35 shop hours. The
     block's outside EDM sets the lead time at 6–16 working days.
-- **Commercial machines do it, for build rate.** Nikon SLM Solutions sells a patented bi-directional recoater on the
-  SLM 280, and said in 2016 that spreading both ways cuts build time by 30%. Eplus3D's EP-M400S and EP-M450H
+- **Commercial machines do it, for build rate.** SLM Solutions (now Nikon SLM Solutions) sells a patented
+  bi-directional recoater on the SLM 280, and said in 2016 that spreading both ways cuts build time by 30%. Eplus3D's EP-M400S and EP-M450H
   recoat both ways too. Renishaw hides the recoat a different way (TEMPUS fires the lasers while the recoater moves)
   and says a recoat typically takes under 10 s a layer. On those machines the recoat is a large share of every
   layer. On FT-1 it mostly is not, because the small plate's heat sets the pace.
@@ -359,7 +360,7 @@ direction.
 
 ### 4.4 What commercial machines do
 
-- **Nikon SLM Solutions, SLM 280.** A patented bi-directional recoater that "deposits powder without returning to a
+- **SLM Solutions (now Nikon SLM Solutions), SLM 280.** A patented bi-directional recoater that "deposits powder without returning to a
   home position" ([SLM 280 2.0 page](https://nikon-slm-solutions.com/slm-systems/slm280-2-0/)). At the SLM 280HL's
   launch in 2016 the company said: "By laying fresh powder on the build plate in both directions, as opposed to
   coating in one direction and then returning to a 'home' position, build times can be reduced by 30%"
