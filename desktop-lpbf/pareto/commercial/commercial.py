@@ -245,7 +245,7 @@ def own_screen(r):
 
 
 SAFETY_BRANCH = "claude/pareto-safety-20261212"
-SAFETY_PIN = "97445c195246b58767a2b073338f97868ec0bca4"   # gate 1.7, the safety branch's head when this was run
+SAFETY_PIN = "d415fcb2bdd1ad89be418d228d80210c2d82b828"   # gate 1.8 (its last gate.py change; the branch head at 09:02 has the same file)
 
 
 def load_gate():
@@ -290,7 +290,7 @@ def gate_circuits(r):
                  "assigned_to": "Mastrex MX120 (planned)", "confirmed_free": "pending"}]
     if sc == "120V-35A":     # Mastrex: 120 V on a 35 A dedicated circuit; no NEMA 35 A receptacle, so hardwired
         return [{"id": "new 120 V 35 A circuit, hardwired", "volts": 120, "breaker_a": 35, "receptacle_a": None,
-                 "loads_a": [amps], "assigned_to": None, "new": True}]
+                 "hardwired": True, "loads_a": [amps], "assigned_to": None, "new": True}]
     if sc == "240V-1ph":     # 1PA-3,5: two-pole, 208 V and a 20 A breaker assumed (not on sheet E1.0)
         return [{"id": "1PA-3,5 (two-pole, 208 V and 20 A assumed)", "volts": 208, "breaker_a": 20, "receptacle_a": 20,
                  "loads_a": [amps], "assigned_to": "atomizer heat exchanger (Type F; may be unused)",
