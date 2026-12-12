@@ -145,13 +145,13 @@ gate on the final file, its loudness, and the whole track heard back.
 - **Narration:** 63 passages, each heard back by faster-whisper (median word match 0.95; the low ones are spellings such as "FT 0"). The whole final track heard back end to end matches the script at 0.95, and every difference of four words or more is a spelling.
 - **Sound:** -16.3 LUFS integrated, true peak -0.9 dBFS.
 - **Camera gate:** passes in every chapter (0.1 jumps a minute over the whole video; the fastest chapter's 95th-percentile camera speed is 0.01 frame widths a second against a limit of 0.143).
-- **Assembly clips.** The active part is at least 89.6 % visible at every one of the 16 joints (need 70 %). A mating feature was measured at 8 of them, and the 90 % need is **met at 0 of those 8** when all of a feature's points are counted, and at 2 (`ft0-1`, `ft1v-1`) when only the points facing the camera are counted. Most of the shortfall is the section cut: points on the half that is cut away count as hidden.
+- **Assembly clips.** The active part is at least 89.6 % visible at every one of the 16 joints (need 70 %). A mating feature was measured at 8 of them, and the 90 % need is **met at 0 of those 8** when all of a feature's points are counted, and at 2 (`ft0-1`, `ft1v-1`) when only the points facing the camera are counted. Most of the shortfall is the section cut: points on the half that is cut away count as hidden. At `t3-5` the measure finds three mates (any part within 2 mm of the hopper group): the recoater's two cables (12 % and 0 % on the facing measure) and the well block (50 %).
 
   | Clip | Steps, length | Active part visible at its joint (need 70 %) | Mating features visible (need 90 %) | Moving frames with parts passing through each other |
   |---|---|---|---|---|
   | FT-0 | 4, 24.3 s | 98.6 % to 100.0 % | 0 of 2 steps with a feature meet it: `ft0-1` 71 % (100 % facing); `ft0-2` 40 % (88 % facing) | 0 of 148 |
   | FT-1 | 5, 24.6 s | 95.6 % to 100.0 % | 0 of 2 steps with a feature meet it: `ft1-2` 35 % (80 % facing); `ft1-5` 75 % (75 % facing) | 0 of 148 |
-  | FT-1T3 | 5, 25.5 s | 96.5 % to 100.0 % | 0 of 2 steps with a feature meet it: `t3-4` 41 % (88 % facing); `t3-5` 0 % (0 % facing) | 0 of 98 |
+  | FT-1T3 | 5, 25.5 s | 96.5 % to 100.0 % | 0 of 2 steps with a feature meet it: `t3-4` 41 % (89 % facing); `t3-5` 0 % (0 % facing) | 0 of 98 |
   | FT-1V | 2, 18.2 s | 89.6 % to 94.6 % | 0 of 2 steps with a feature meet it: `ft1v-1` 71 % (92 % facing); `ft1v-2` 57 % (86 % facing) | 0 of 98 |
 
 - **What the clips do not show:** the hopper fades in at its place in FT-1 and FT-1T3 (no clear way in was found under the lid); FT-1's clip clamps the rod-end block before the stage comes in, where the model's order of work has the stage first; tubes, leads and cables fade in at the end of each clip.
