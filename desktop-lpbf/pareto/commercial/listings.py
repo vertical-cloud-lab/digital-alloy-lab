@@ -159,7 +159,7 @@ LISTINGS = [
          status="datasheet",
          notes="$59,000 list for the 200 W A30 (data sheet, Nov 2026). Ø30 x 60 mm: no E8 bar fits, so small "
                "coupons only. Runs on an ordinary 120 V 20 A circuit (NEMA 5-20), about 100 kg on a bench. 'Some "
-               "configurations ship from stock; built to order in 8-14 weeks' (0-14 weeks used here). The maker "
+               "configurations ship from stock; built to order in 8 to 14 weeks' (0-14 weeks used here). The maker "
                "lists aluminum among nine alloys proven on the A30. It also requires an explosion-proof wet vacuum "
                "for reactive metals and a sieve, not included. No O2 figure, laser class or interlock published. "
                "3DPrint.com (2025-04-28) questioned where the AO line is developed; the maker says designed and "
