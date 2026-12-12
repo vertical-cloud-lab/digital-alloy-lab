@@ -125,14 +125,14 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    | MK-08f-F, the cube's hopper arm | 1/4″ 6061-T6, one M3 countersink | $5.42 | $10.68 | $156.55, Xometry economy |
    | MK-12b, the cube's stage shield | 0.036″ 304, bent twice | $28.74 | $40.05 | $279.54, Xometry standard |
 
-   That took $606 off the FT-1V add-on for 0.6 more BYU hours (the deck's 11 M3 and the arm's 2). SendCutSend then
-   came in a little lower for the arm ($3.45, in hand Dec 16) and the shield ($25.38, in hand Dec 17), and higher for
-   the deck ($194.14 with the same taps and countersinks). It offers no tapping or countersinking on a part under
-   1 × 4 in., so BYU countersinks the arm's one hole, and it has no 0.036″ 304, so the shield is quoted in 0.030″. The other 11 cube
-   pieces stay machined. For three, the box siblings stayed machined in the flat study too (MK-06b, MK-10b, MK-10d).
-   Three are bores in Ideal Vacuum's bought plates (MK-13, MK-14, MK-21c). The other five are the cube's window stack
-   and cover-slide holder (MK-02f to MK-02j). Its window ring keeps milled vacuum O-ring grooves and a seat flat to
-   0.01. The flat study's laser-cut stacks for the box's flange and holder were not redrawn at the cube's sizes here,
+   That took $606 off the FT-1V add-on for 0.6 more BYU hours (the deck's 11 M3 and the arm's 2). SendCutSend then came
+   in a little lower for the arm ($3.45, in hand Dec 16) and the shield ($25.38, in hand Dec 17), and higher for the
+   deck ($194.14 with the same taps and countersinks). It offers no tapping or countersinking on a part under 1 × 4 in.,
+   so BYU countersinks the arm's one hole, and it has no 0.036″ 304, so the shield is quoted in 0.030″. The other 11
+   cube pieces stay machined. For three, the box siblings stayed machined in the flat study too (MK-06b, MK-10b,
+   MK-10d). Three are bores in Ideal Vacuum's bought plates (MK-13, MK-14, MK-21c). The other five are the cube's window
+   stack and cover-slide holder (MK-02f to MK-02j). Its window ring keeps milled vacuum O-ring grooves and a seat flat
+   to 0.01. The flat study's laser-cut stacks for the box's flange and holder were not redrawn at the cube's sizes here,
    and MK-02j's height is still open in fab (issue 363). Six of the machined ones (MK-10b, MK-10d, MK-02f, MK-02h,
    MK-02i, MK-02j) now go to JLCCNC with their drawings (finding 6), which brings the FT-1V add-on to $2,383.
 6. **With the drawing attached, JLCCNC prices the fits at a tenth to a third of Xometry's price**
@@ -329,10 +329,11 @@ Run them in that order. The quotes themselves were run with
   counted in business days from the read and again from Dec 14. Catalog leads are estimates (ground from the
   vendor's state). The high end adds two business days.
 - **Costs** are the vendor's price at the quantity FT-1 needs, with shipping where the vendor shows it. Xometry's
-  include shipping; OSH Cut's order charge and JLCCNC's UPS are rows of their own (`part_numbers = order`). Low is
-  the price; high is ×1.09 for Xometry (PR 379 saw that spread between quotes), ×1.05 for the laser-cut parts,
-  ×1.1 to ×1.5 for a catalog part whose shipping wasn't shown, ×1.25 for JLCCNC's prices with the drawing attached
-  (an estimate for its review), and ×1.5 for a quote made without the drawing's tolerances. Predictions and the raised expedite rows carry the fit's leave-one-out band.
+  include shipping; OSH Cut's order charge and JLCCNC's UPS are rows of their own (`part_numbers = order`). Low is the
+  price; high is ×1.09 for Xometry (PR 379 saw that spread between quotes), ×1.05 for the laser-cut parts, ×1.1 to ×1.5
+  for a catalog part whose shipping wasn't shown, ×1.25 for JLCCNC's prices with the drawing attached (an estimate for
+  its review), and ×1.5 for a quote made without the drawing's tolerances. Predictions and the raised expedite rows
+  carry the fit's leave-one-out band.
 - **Need dates** come from [`lean/README.md`](../../fast-track/lean/README.md)'s early-end plan: S1 and S2 Dec 30,
   FT-0 Jan 4, FT-1 Jan 6 (FT-1T3 and FT-1V given FT-1's).
 - **Safety** (`safety_pass`): a piece in the beam enclosure, on the argon boundary or touching aluminum powder must
@@ -362,32 +363,31 @@ Run them in that order. The quotes themselves were run with
   is its fallback. Utah tax isn't included, as for the other vendors.
 - **The flat parts' prices are from Dec 11** (the flat study's OSH Cut set cart and SendCutSend's configurator) and
   were not re-read here. OSH Cut's line prices leave out its order charge, which is added once. MK-09g, MK-15d and
-  the cube's three pieces, which the flat study didn't have, were read on Dec 12, each in a one-part cart. A part in
-  a one-part cart can price above the same part in a set cart: the box's shield was $22.68 in the Dec 11 set cart,
-  and the cube's shorter one is $40.05 alone.
+  the cube's three pieces, which the flat study didn't have, were read on Dec 12, at OSH Cut each in a one-part cart
+  and in SendCutSend's configurator (finding 5). At OSH Cut a part in a one-part cart can price above the same part
+  in a set cart: the box's shield was $22.68 at Standard in the Dec 11 set cart, and the cube's shorter one is $40.05
+  at Standard alone.
 - **The cube's flat deck is 9.525 thick, not 10.0** (rolled 3/8″ plate, ±0.43, not faced), as the box's flat deck
   is. Everything on it sits 0.475 mm lower, so the powder plane is 0.475 mm under the scan head's focal plane until
   commissioning sets the focus (or a 0.020″ shim sheet goes under the deck). Its flatness is checked on arrival
   against the 0.1 mm the stage and well block want.
 - **Order MK-15d from this study's STEP, not from fab's flat pattern.** fab's pattern
-  ([`fab/out/dxf/MK-15d.dxf`](../../fast-track/fab/out/dxf/MK-15d.dxf), 76.61 long) takes t off each leg at a
-  bend where r + t is needed. Bent at r = t it comes out 2 mm longer at each bend end (tab 12.28, leg out 38.26,
-  leg down 33.13, against the model's 10.25, 34.2 and 31.1), and the bridge's top would stand 1.5 mm above the
-  block's top instead of 0.5 mm under it. That would eat half of the 3 mm the block leaves to the rod gland plate at
-  the top of the stroke. The quoted STEP ([`out/flat/MK-15d.step`](out/flat/MK-15d.step)) keeps the model's
-  outside faces at OSH Cut's own inside radius, 1.12 mm (flat 69.27). It lies inside the model's envelope except
-  24 mm³ on the inside of the bridge (2.03 mm sheet for the model's 2.0, and the bends' inside fillets), and it
-  clears the sensor by 0.5 mm, as drawn. A first read, from fab's pattern, was 2 to 4¢ dearer and is kept in the
-  record as superseded. The same formula is in fab's MK-12, MK-12b and MK-17b patterns
-  ([`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json), their `sheet` records). Bent at r = t, as fab
-  intends, a leg between two bends comes out 2t too long. MK-12's and MK-12b's skirt comes out 31.73 mm tall
-  against the model's 29.91 (t = 0.91), so the shield's top and
-  its slot would stand 1.82 mm higher. That is more than the 1.65 mm the cube's bracket and arm clear the bent
-  MK-12b by in the sweep (`c-ft1v`, finding 7). MK-17b's upright comes out 64.06 tall against 60.0 and its tab 16.03
-  against 14.0, so its shelf would hang 4.06 mm lower (t = 2.03). The flat study's bent STEPs for MK-12 and MK-17b,
-  and `oshcut_cube.py`'s MK-12b, are the ones quoted. They are drawn from the mold lines and are right. OSH Cut's one warning on MK-15d is
-  reduced flange support at one bend, most likely the tab's (7.1 mm straight, with the M3 hole in it); the part is
-  still marked manufacturable.
+  ([`fab/out/dxf/MK-15d.dxf`](../../fast-track/fab/out/dxf/MK-15d.dxf), 76.61 long) takes t off each leg at a bend where
+  r + t is needed. Bent at r = t it comes out 2 mm longer at each bend end (tab 12.28, leg out 38.26, leg down 33.13,
+  against the model's 10.25, 34.2 and 31.1), and the bridge's top would stand 1.5 mm above the block's top instead of
+  0.5 mm under it. That would eat half of the 3 mm the block leaves to the rod gland plate at the top of the stroke. The
+  quoted STEP ([`out/flat/MK-15d.step`](out/flat/MK-15d.step)) keeps the model's outside faces at OSH Cut's own inside
+  radius, 1.12 mm (flat 69.27). It lies inside the model's envelope except 24 mm³ on the inside of the bridge (2.03 mm
+  sheet for the model's 2.0, and the bends' inside fillets), and it clears the sensor by 0.5 mm, as drawn. A first read,
+  from fab's pattern, was 2 to 4¢ dearer and is kept in the record as superseded. The same formula is in fab's MK-12,
+  MK-12b and MK-17b patterns ([`fab/out/pieces.json`](../../fast-track/fab/out/pieces.json), their `sheet` records).
+  Bent at r = t, as fab intends, a leg between two bends comes out 2t too long. MK-12's and MK-12b's skirt comes out
+  31.73 mm tall against the model's 29.91 (t = 0.91), so the shield's top and its slot would stand 1.82 mm higher. That
+  is more than the 1.65 mm the cube's bracket and arm clear the bent MK-12b by in the sweep (`c-ft1v`, finding 7).
+  MK-17b's upright comes out 64.06 tall against 60.0 and its tab 16.03 against 14.0, so its shelf would hang 4.06 mm
+  lower (t = 2.03). The flat study's bent STEPs for MK-12 and MK-17b, and `oshcut_cube.py`'s MK-12b, are the ones
+  quoted. They are drawn from the mold lines and are right. OSH Cut's one warning on MK-15d is reduced flange support at
+  one bend, most likely the tab's (7.1 mm straight, with the M3 hole in it); the part is still marked manufacturable.
 - **The 3/8″ gussets, if they come from OSH Cut, are 20 % thicker than drawn** (the pick, SendCutSend's 5/16″,
   is as drawn). That adds in-plane stiffness and takes none away. The two
   weigh 9 g more together (29.0 g each against 24.4 g drawn) on a plate that carries the 7.1 kg head and lens, so the
@@ -402,8 +402,8 @@ Run them in that order. The quotes themselves were run with
   SendCutSend part is $27.28 for all four, so there is little to gain) and a stock fitting for MK-07, which is a rod
   gland carrying two AS568-112 rod seals and a face seal rather than a plain bulkhead.
 - **Two variants carry a judgment that FT-0 should confirm.** MK-19b-S and MK-21a-S seal their O-ring faces at 0.05
-  flatness instead of 0.02. The O₂ monitor and a leak-down test at FT-0 would show a leak. MK-05-S's Ø39.60 substrate leaves
-  0.2 mm a side in the Ø40.00 bore instead of 0.1 mm. The heater plate guides it and the rope seals below it, but
+  flatness instead of 0.02. The O₂ monitor and a leak-down test at FT-0 would show a leak. MK-05-S's Ø39.60 substrate
+  leaves 0.2 mm a side in the Ø40.00 bore instead of 0.1 mm. The heater plate guides it and the rope seals below it, but
   more powder will sit in the gap.
 - **`ft_checks.py` was re-run for its states and its sight lines** (interference, beam, gas lines, fiber; the
   camera's and lights' view of the plate), not the rest of its tail (the recoater and piston sweeps, door, tube
