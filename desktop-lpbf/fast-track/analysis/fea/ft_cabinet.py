@@ -13,12 +13,21 @@ Steps (each writes its own section of analysis/out/fea/cabinet.json and is rende
   screen      hand calculations: the moment at each mount at 1 g and in the design shock, the fastener forces that
               follow, and a flag for the FEA (large moment arm, single DIN clip under a heavy part, a sheet panel
               carrying a point load, a light bracket).
-  (FEA steps are added below the inventory once it is committed.)
+  fea [STEP,...]   the CalculiX runs behind section 4, single-threaded (all of them: about 1.5 h on one core):
+              cab    the whole cabinet: FT-1 on its stand as drawn ('drawn') and on the braced table ('table2'; the
+                     first table, with diagonals, did not fit the bench), FT-1 and FT-0 in a crate ('crate'), each
+                     crate run posted hard-mounted and on the 5 Hz cushion
+              din    the heavy DIN parts' local models (screws every 100 and 50 mm; rail A as TS35 x 15) and controls
+              side   the side-screwed supplies (the HRP-600; the LRS-350 before and on its shelf)
+              fan, stack   the brackets outside the cabinet
+              conv   the SDR-240's local model at 2 and 0.5 mm elements
+  verdict     the verdict table from cabinet.json, then the report (md)
+  md          the report alone
 
 World frame as ft_model (mm): +x the recoat direction (the cabinet's door faces +x), +y to the back, +z up. The back
 panel's front face is at x = 451.7; the DIN rails' tops (where a device's clip seats) at x = 459.2.
 
-Run:  /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/fea/ft_cabinet.py inventory
+Run:  /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/fea/ft_cabinet.py inventory   (then screen, fea, verdict)
 """
 from __future__ import annotations
 
@@ -32,6 +41,7 @@ import time
 os.environ.setdefault("FT_STRUCT_RUN", "/tmp/ft-cabinet-fea")
 HERE = pathlib.Path(__file__).resolve().parent              # desktop-lpbf/fast-track/analysis/fea
 FT = HERE.parents[1]                                         # desktop-lpbf/fast-track
+sys.path.insert(0, str(FT.parent / "cad"))                   # desktop-lpbf/cad: the vendor parts
 sys.path.insert(0, str(FT / "cad"))
 sys.path.insert(0, str(HERE))
 import numpy as np  # noqa: E402
@@ -1827,6 +1837,66 @@ def write_md():
     print(f"wrote {MD}")
 
 
+def _run_cab(layout, variant, isos, h_panel=8.0, h_body=20.0):
+    """One cabinet run: the deck, ccx, then post_cabinet once a cushion (0: hard-mounted)."""
+    tag = f"{layout.replace('-', '').lower()}_{variant}_h{h_panel:g}_{h_body:g}"
+    job = f"cab_{tag}"
+    t0 = time.time()
+    md = cabinet_model(layout, h_panel, h_body, variant)
+    steps = [CS.grav_step((0, 0, -1)), CS.grav_step((1, 0, 0)), CS.grav_step((0, 1, 0)), CS.freq_step(MODES)]
+    CS.write_inp(md, job, steps)
+    dt = CS.run_ccx(job)
+    res = CS.Result(job)
+    for f in isos:
+        t1 = time.time()
+        iso = (f, CUSHION["zeta"]) if f > 0 else None
+        out = post_cabinet(md, job, layout, variant, h_panel, h_body, render=True, iso=iso, res=res)
+        out["run"] = dict(utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime()), nodes=len(md.xyz),
+                          s8r=sum(len(v) for v in md.shells.values()), b32r=sum(len(v) for v in md.beams.values()),
+                          mass_kg=round(model_mass(md), 2), ccx_s=round(dt), post_s=round(time.time() - t1), threads=1)
+        key = tag + (f"_c{f:g}" if f > 0 else "")
+        data = load()
+        data.setdefault("fea", {}).setdefault("cabinet", {})[key] = out
+        save(data)
+        print(f"  {key}: ccx {dt:.0f} s, post {time.time() - t1:.0f} s, total {time.time() - t0:.0f} s", flush=True)
+
+
+def fea(steps=("cab", "din", "side", "fan", "stack", "conv")):
+    """Every CalculiX run behind section 4 (the cabinet runs first: the local models read their spectra)."""
+    inv = load()["inventory"]["layouts"]
+
+    def nm(lay, start):
+        return next(r["name"] for r in inv[lay]["devices"] if r["name"].startswith(start))
+
+    if "cab" in steps:
+        for lay, var, isos in (("FT-1", "crate", (0.0, CUSHION["f_hz"])), ("FT-0", "crate", (0.0, CUSHION["f_hz"])),
+                               ("FT-1", "drawn", (0.0,)), ("FT-1", "table2", (0.0,))):
+            _run_cab(lay, var, isos)
+    if "din" in steps:
+        for start, kw in (("SDR-240", dict(pitch=100.0, plot=True, scale=200)),
+                          ("K1 heater", dict(pitch=100.0, plot=True, scale=200)),
+                          ("SSR zone 1", dict(pitch=100.0, plot=True, scale=200)),
+                          ("HDR-150-15, the head's +", dict(pitch=100.0)),
+                          ("Safety relay box", dict(pitch=100.0)),
+                          ("Pi node", dict(pitch=100.0)),
+                          ("SDR-240", dict(pitch=50.0, plot=True, scale=200)),
+                          ("K1 heater", dict(pitch=50.0, plot=True, scale=200)),
+                          ("SSR zone 1", dict(pitch=50.0, plot=True, scale=200)),
+                          ("SDR-240", dict(pitch=100.0, rail=dict(h=15.0, t=1.5), plot=True, scale=200))):
+            din_local(nm("FT-1", start), layout="FT-1", **kw)
+    if "side" in steps:
+        side_local("hrp600", "FT-1", plot=True, scale=50)
+        side_local("lrs350", "FT-0", plot=True, scale=50)
+        side_local("lrs350", "FT-0", plot=True, scale=50, angle=SUPPLY_SHELF)
+    if "fan" in steps:
+        fan_local()
+    if "stack" in steps:
+        stack_local()
+    if "conv" in steps:
+        for h in (2.0, 0.5):
+            din_local(nm("FT-1", "SDR-240"), layout="FT-1", pitch=100.0, h=h)
+
+
 YIELD_OF = dict(BODY=180.0, DOOR=180.0, PANEL=180.0, TAB=180.0, POST=241.0, TIE=241.0)
 SF_1G = 2.0               # safety factor on yield at 1 g (in service)
 F_STAND_MIN = 10.0        # Hz: the stand's first mode above a person's walking pace and its first harmonics (2-9 Hz)
@@ -2230,6 +2300,8 @@ def main():
         screen()
     elif cmd == "md":
         write_md()
+    elif cmd == "fea":
+        fea(tuple(sys.argv[2].split(",")) if len(sys.argv) > 2 else ("cab", "din", "side", "fan", "stack", "conv"))
     elif cmd == "verdict":
         build_verdict()
         write_md()

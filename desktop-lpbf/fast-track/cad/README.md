@@ -594,6 +594,14 @@ safety box, the lamp, the fan, the head cables) and adds what the model didn't d
   - the Mean Well supplies: the HDR-150-15 pair for the head's ±15 V, and the heater supply, mounted on its side.
 
   The SOLO PIDs and the CN708 limit controller sit on the door.
+
+  *Mounts checked by FEA in #408* ([`analysis/out/fea/cabinet.md`](../analysis/out/fea/cabinet.md)):
+  - The stand's two uprights are braced into a table: front legs, a cross-bar the cabinet's bottom bolts to,
+    and side rails. On the uprights alone, the cabinet rocked at 3.7 Hz.
+  - Rail A is TS35 x 15, 1.5 mm, for the SDR-240.
+  - Rail C is screwed every 50 mm, for K1, K2 and the SSRs; the other rails every 100 mm.
+  - FT-0's LRS-350-24 sits on a bent 2 mm 5052 shelf screwed into its bottom-face M4 holes.
+  - The cabinet ships in a crate on a cushion of about 5 Hz.
 - **The PC** (Dell Pro Tower QCT1250) under the cabinet, the RTC4 in its slot 3, its rear (the XY2-100 and LASER
   plugs) to the back.
 - **The interlock station** at the bench's front right: IDEC's FB3W-413Z box with the XW1E E-stop, HW1K key switch,

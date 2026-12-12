@@ -4232,7 +4232,7 @@
    ],
    "mass_kg": 0.17,
    "height_mm": 219.0,
-   "ccx_s": 6,
+   "ccx_s": 9,
    "vm_1g_MPa": 0.91,
    "worst": {
     "vm_MPa": 143.8,
