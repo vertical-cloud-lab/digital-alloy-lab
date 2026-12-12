@@ -3,7 +3,7 @@
   interlock-ladder.{png,svg}   24 V control circuits as ladder rungs: the G9SE-201's two input channels, its reset, its
                                outputs into the laser's two interlock loops and the RTC5's /STOP; the heater contactors
                                K1 (E-stop + software) and K2 (CN708 limit) and the heater power path; the room-O2 relay
-                               K4 and the gas valves; the status lamps
+                               K4 and the gas valves; the status lamps; the lit door sign's relay K5 (#412)
   power-single-line.{png,svg}  the room's circuits to every load
   signal-flow.{png,svg}        PC, RTC5/RTC4, laser, head, Zaber chain, Pi I/O node, analyzers, cameras, recorder, and
                                how the clock and the layer marker tie them to one time base
@@ -73,7 +73,7 @@ def ladder():
     y -= dy
     rung(y, [(elm.Switch(action=None), "G9SE 23-24")], "laser loop ch2: pins 2-3", "out 2", RED)
     y -= dy
-    rung(y, [(elm.Line().length(2.0), "G9SE X1 (aux, PNP)")], "K3 coil + Pi SAFETY_OK", "status", ORANGE)
+    rung(y, [(elm.Line().length(2.0), "G9SE X1 (aux, PNP)")], "K3 + K5 coils, Pi SAFETY_OK", "status", ORANGE)
     y -= dy
     rung(y, [(elm.Switch(nc=True), "K3 NC (drops with X1)")], "RTC5 /STOP pin 11 -> GND", "hw stop", ORANGE)
     y -= dy
@@ -117,6 +117,13 @@ def ladder():
     rung(y, [(elm.Line().length(2.0), "laser pin 24 Emission ON")], "red EMISSION", "", PURPLE)
     y -= dy
     rung(y, [(elm.Switch(action=None), "Pi relay BEACON")], "green SAFE TO OPEN", "", PURPLE)
+
+    y -= 1.6 * dy
+    rail_label(y + 0.6, "DOOR SIGN (#412): lit while the G9SE's outputs are closed, which emission needs", RED)
+    rung(y, [(elm.Fuse(), "F2 1 A"), (elm.Switch(action=None), "K5 NO (coil on X1, above)")],
+         "LSS10 sign at the strip doors", "120 VAC", RED)
+    y -= dy
+    rung(y, [(elm.Switch(action=None), "LSS10 interlock relay (closed while lit)")], "Pi SIGN_LIT (GPIO 5)", "", RED)
     # rails
     top, bot = 1.2, y - 0.8
     d.add(elm.Line().at((0, top)).to((0, bot)).color(GREY).linewidth(2.5))
@@ -125,7 +132,8 @@ def ladder():
     d.add(elm.Label().at((W, top + 0.5)).label("0 V", fontsize=10))
     d.add(elm.Label().at((W / 2, bot - 1.0)).label(
         "Rungs 'ch 1' and 'ch 2' run from the G9SE's own T11/T21 test outputs, not from the rail. Laser loops: the laser's "
-        "own 24 V through the G9SE's dry contacts.\n24 V HEAT rungs: the LRS-350-24 output, not the control rail. Pin "
+        "own 24 V through the G9SE's dry contacts.\n24 V HEAT rungs: the LRS-350-24 output, not the control rail. 120 VAC "
+        "rung: the receptacle by the strip doors through the door-sign box (F2, K5), not the control rail.\nPin "
         "numbers: io-list.csv (laser pins from IPG's 24-pin YLR guide; map the 2015 EOS unit on arrival).",
         fontsize=8, halign="center", color=GREY))
     return d
@@ -181,6 +189,9 @@ def single_line():
     box(ax, 7.0, 3.1, 9.5, 1.4, "chiller ~1.4 kW cooling (TEYU CW-5200 class):\n0.57-0.79 kW, up to 6.7 A at 110 V",
         fc="#fff5eb", fs=8)
     arrow(ax, (5.5, 3.8), (7.0, 3.8), RED, "", lw=1.6)
+    box(ax, 17.5, 2.6, 12.2, 2.4, "Door sign (#412): any 120 V receptacle by the strip doors -> door-sign box\n(F2 1 A, K5 NO; "
+        "K5's coil on the G9SE's X1) -> Thorlabs LSS10 lit sign, 8-15 W\nlit only while the safety outputs are closed; "
+        "its interlock relay -> Pi SIGN_LIT", fc="#fde0dd", fs=7.5)
     ax.text(0.3, 1.2, "Room must provide: A (208/240 V 15-20 A 2-pole, dedicated, disconnect within reach), B (120 V 20 A), "
             "C if water-cooled; PE bonding of the box, stages and laser (powder: <= 0.1 ohm, PR 266).\nNot computed: "
             "inrush coordination (LRS-350-24 cold start 60 A; the laser's inrush is not published), earth leakage, "
@@ -213,7 +224,7 @@ def signal_flow():
         "X-LSM100B recoater\nflags F* = STAGE_FAULT", fc="#e5f5e0", fs=8)
     box(ax, 9.5, 2.2, 8.5, 5.4, "Raspberry Pi 5 I/O node\n(JSON lines over a direct Ethernet link;\n5 s watchdog drops "
         "HEAT_EN)\n\nrelays: ARGON, ARGON_LOW, VENT,\nTRACE_SAMPLE, VIBRATOR, HEAT_EN, LEDS, BEACON\ninputs: SAFETY_OK, "
-        "LASER_*, LIMIT_OK,\nROOM_O2_OK, WATER_OK, LID_CLOSED, K1_ON\nMCC 134: window, beam tube, box air, stage TCs\n"
+        "LASER_*, LIMIT_OK,\nROOM_O2_OK, WATER_OK, LID_CLOSED, K1_ON, SIGN_LIT\nMCC 134: window, beam tube, box air, stage TCs\n"
         "MCC 128: 4-20 mA O2 (ppm), O2 (%), room O2", fc="#e5f5e0", fs=7.5)
     box(ax, 20.0, 4.3, 5.4, 2.2, "SOLO PID x 2 (plate, block)\nRS-485 Modbus RTU\n-> SSRs; CN708 limit -> K2",
         fc="#e5f5e0", fs=8)
