@@ -211,6 +211,8 @@ Ask Facilities (one request, by Dec 14):
    circuit comes first.
 5. Do they want the cabinet built and labeled to UL 508A, or a field evaluation (NFPA 791) of the machine? The safety
    run's gate has the field evaluation as a need before powder.
+6. Only if the FT-1V vacuum cube is chosen: may its 7 A pump use the counter circuit 1PA-20, with up to 11 A there in
+   all?
 
 Order from stock on day 0:
 - the cabinet's parts, with the enclosure from AutomationDirect;
