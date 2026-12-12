@@ -60,9 +60,11 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    snippets, GoPhotonics) found **no price for a YLM or a QUBE AC 300, new or used**. GoPhotonics sends both YLMs
    to IPG for a quote, TRUMPF lists the TruFiber 30x P compact with no price, and one optics marketplace shows the
    300 P compact as "no longer available". A second used YLR-300-AC, "tested", showed at $7,500 in a snippet
-   (item not found). For the 208 V route, a used **YLR-400-SM-EOS is listed at $1,299.99** on Aucto (Texas,
-   "Good", read live at 08:03Z; [LO-LAS-11](options.csv)), $800 under the fast track's L1
-   ([LO-LAS-10](options.csv)). It is water-cooled, so it brings back the chiller and the chiller's circuit.
+   (item not found). For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**,
+   $800 under L1's $2,099.99 (OCO Industrial M6861, "Used – Good Condition", 2 in stock, 30-day guarantee; read
+   live through the lab rig at 08:33Z, [LO-LAS-11](options.csv)). Aucto and Surplus Record show the same price,
+   probably for the same units. L1 itself (M6860, [LO-LAS-10](options.csv)) is still listed, 1 in stock, at a new
+   address; parts.csv's link now returns 404. Both are water-cooled, so they bring back the chiller and its circuit.
 3. **At 300 W the laser has almost no headroom, because the optics as drawn lose 13 %.**
    - **The loss:** mirrors × LINOS lens × NIR II window × **uncoated** cover slide = **0.87**
      ([`process_pareto.py`](process_pareto.py) `T_STACK`; [ft1t3-optics.md §4.1](../../fast-track/process/out/ft1t3-optics.md)).
@@ -266,9 +268,10 @@ facility condition is two 120 V 20 A circuits, or the controls run's plan C (208
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
   optics loop fed the head; the head can run dry (§8), but add tap water through L11 (well under $500, estimate)
   for an even match.
-- **Two more rows to price in.** [LO-LAS-11](options.csv) is a second used YLR-400-SM-EOS at $1,299.99 (live), for
-  the L1-type levels. [LO-ISO-02](options.csv) is the one isolator that fits, if the front wants one: multiply the
-  optics' transmission by 0.93, which takes the 300 W levels to 12.9 cm³/h (13.1 defocused).
+- **Two more rows to price in.** [LO-LAS-11](options.csv) is L1's seller's second YLR-400-SM-EOS at $1,299.99
+  (live, 2 in stock), for the L1-type levels; L1's own price is unchanged ($2,099.99, 1 in stock, new URL).
+  [LO-ISO-02](options.csv) is the one isolator that fits, if the front wants one: multiply the optics'
+  transmission by 0.93, which takes the 300 W levels to 12.9 cm³/h (13.1 defocused).
 
 **For the control software (the controls run's `ftctl`):** the sets here and the fast track's scan programs
 (`process/scan_program.py` `PSETS`, 255 W nominal) are powers **at the powder**, the melt-pool model's incident power.
@@ -346,7 +349,9 @@ Also seen and left out: an intelliSCAN III 20 on eBay.de (≈ $1,500, snippet), 
 an intelliSCAN SE 20 (SL2-100 only, ≈ $6,000), a Ray-Motion Quantum-20 (≈ $500, rating unknown), Cambridge
 Technology ProSeries II 10 mm (EUR 1,999), unlabeled Cambridge and RAYLASE surplus heads, and ScannerMAX's
 protected-silver Saturn 9B and Compact 506 at Edmund (≈ $3,000–4,500, in stock, read through the rig at 08:29Z;
-silver absorbs a few percent at 1064 nm, several watts on each uncooled mirror at 300 W).
+silver absorbs a few percent at 1064 nm, several watts on each uncooled mirror at 300 W), and two used RAYLASE heads
+at OCO Industrial (an IPG-branded marking head, $607.75, and a TS-14, $749.25; read through the rig at 08:35Z, no
+rating or aperture listed).
 
 **Lenses.** The LINOS lenses (Excelitas gives M85 × 1 for the family except the 4401-261), Eksma's, OptoSigma's
 fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes (`lens_ring` in
@@ -407,7 +412,8 @@ and the Mesa card have both; BJJCZ's marking boards and OPAL do not.
   but the page gives no Windows list, so that wasn't read either.
 - **LightBurn** ($199, galvo key $150) drives only BJJCZ-class boards, so it inherits the TTL-only port.
 - Seen and left out: Next Day Automation's used RTC1000 (ISA) and RTC3 cards ($250–850, read live at 08:24Z), too
-  old for a current PC. It has no RTC4 or RTC5.
+  old for a current PC. It has no RTC4 or RTC5. OCO Industrial's used RAYLASE SP-ICE-1 PCI PRO ($918.75, "mint",
+  read through the rig at 08:35Z) costs about twice the RTC4, and its software wasn't checked.
 
 ## Edison's review
 

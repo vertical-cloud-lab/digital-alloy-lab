@@ -216,11 +216,15 @@ LASERS = [
                      "run's plan C). Off the 120 V premise.",
         metrics=dict(power_W=400, wavelength_nm=1070, M2="<1.1", beam_mm=5.0, spot_um_f254=spot_um(5.0),
                      supply="200-240 V, 10 A (label)", current_A_120V="n/a", cooling="probably water"),
-        status="estimate", src=None,
-        source_url="https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-",
-        read_utc="2026-12-11T15:37Z",
-        notes="Kept as the reference the 120 V lasers are compared against (parts.csv L1, read 2026-12-11). High adds a "
-              "chiller. Process rate at the 76 um spot equals the 300 W's (configurations README section 1).",
+        status="quote", src=None,
+        source_url="https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6860",
+        read_utc="2026-12-12T08:33Z",
+        notes="Kept as the reference the 120 V lasers are compared against (parts.csv L1, read 2026-12-11). Read live "
+              "through the lab rig at 08:33:31Z, at a new URL (parts.csv's now returns 404): $2,099.99, '1 in stock - "
+              "ready to ship', 'Used - Good Condition', 220 VAC single-phase, 100 lb, 26 x 30 x 16 in, ships from El "
+              "Paso the same day (LTL freight for palletized loads; $250 freight is an estimate), 30-day guarantee "
+              "with an RMA. The same seller lists a second unit, M6861, at $1,299.99 (LO-LAS-11). High adds a chiller. "
+              "Process rate at the 76 um spot equals the 300 W's (configurations README section 1).",
     ),
 ]
 
@@ -809,10 +813,10 @@ WINDOWS += [
 LASERS += [
     dict(
         option_id="LO-LAS-11", part="laser",
-        description="Reference, not 120 V: IPG YLR-400-SM-EOS, used, 'Good' (Aucto #98678, Texas): 400 W, 220 VAC "
-                    "single-phase, water-cooled",
-        vendor="Aucto marketplace (seller in Texas, name not shown)", part_numbers="IPG YLR-400-SM-EOS (Aucto 98678)",
-        qty=1, cost=(1299.99 + 300.0, (1299.99 + 300.0) * (1 + TAX), (1299.99 + 600.0) * (1 + TAX) + 2500.0),
+        description="Reference, not 120 V: IPG YLR-400-SM-EOS, used, 'Good' (OCO Industrial M6861, 2 in stock; also on "
+                    "Aucto #98678): 400 W, 220 VAC single-phase, water-cooled",
+        vendor="OCO Industrial (El Paso TX)", part_numbers="IPG YLR-400-SM-EOS (OCO M6861; Aucto 98678)",
+        qty=1, cost=(1299.99 + 250.0, (1299.99 + 250.0) * (1 + TAX), (1299.99 + 600.0) * (1 + TAX) + 2500.0),
         lead=(5, 9, 14), byu_hours=10.0, safety_pass="yes",
         safety_notes="As LO-LAS-10: a 208/240 V two-pole circuit with a lockable disconnect (1PA-3,5 if free), and a "
                      "chiller with a flow interlock. Check the interlock loops before first emission.",
@@ -820,12 +824,14 @@ LASERS += [
                      spot_um_f254=spot_um(5.0), supply="220 VAC single-phase (listing)", current_A_120V="n/a",
                      cooling="water (listing)", modulation_kHz=50, weight_lb=100),
         status="quote", src=None,
-        source_url="https://www.aucto.com/marketplace/bid/ipg-laser-ylr-400-sm-eos-400w-power-1070-nm-wavelength-m-105-beam-quality/a50e3e4a-def0-46c7-9c0a-b5dbb76922a2",
-        read_utc="2026-12-12T08:03Z",
-        notes="Read live 2026-12-12T08:03Z (first at 07:54Z): $1,299.99 Buy Now, 'Good - Item functions as originally "
-              "intended', Texas, 'Verified Seller', shipping by 3PL or Aucto Delivery (estimate $300-600 here), 30-day "
-              "removal; no return policy, collimator or fiber shown. $800 under LO-LAS-10 (Aucto #98518 shows "
-              "$2,099.99 for the same model, and Surplus Record lists two at $1,299 or offer, Texas). High adds a "
-              "chiller. Same process rate as LO-LAS-10.",
+        source_url="https://ocoindustrial.com/ipg-laser-ylr-400-sm-eos-single-mode-fiber-laser-400w-m6861",
+        read_utc="2026-12-12T08:33Z",
+        notes="Read live through the lab rig at 08:33:36Z: OCO Industrial SKU M6861, $1,299.99, '2 in stock - ready to "
+              "ship', 'Used - Good Condition', 220 VAC single-phase, 100 lb, ships from El Paso the same day, 30-day "
+              "guarantee with an RMA (freight $250-600, estimate). The same price shows on Aucto #98678 (read live "
+              "07:54 and 08:03Z: 'Good', Texas, no return policy) and Surplus Record ('two at $1,299 or offer', "
+              "Texas), and Aucto #98518 matches LO-LAS-10's $2,099.99, so these are probably the same seller's units; "
+              "buying direct keeps the 30-day guarantee. Neither listing shows the collimator or fiber: ask. $800 "
+              "under LO-LAS-10. High adds a chiller. Same process rate as LO-LAS-10.",
     ),
 ]
