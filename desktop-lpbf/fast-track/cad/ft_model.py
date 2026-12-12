@@ -67,6 +67,7 @@ sys.path.insert(0, str(HERE / "vendor" / "enclosure-frame"))   # #350: the enclo
 import ef_parts as EFP  # noqa: E402
 import ef_saginaw as EFS  # noqa: E402
 import ef_tslot as EFT  # noqa: E402
+import ef_fixture as FIX  # noqa: E402  (#409: the bench, foot plates, hold-downs, chocks and anchors)
 sys.path.insert(0, str(HERE / "vendor" / "gas-vacuum"))
 import gv_model as GV  # noqa: E402  (#351: the gas, vacuum and O2 parts, placed by their ports)
 sys.path.insert(0, str(HERE / "vendor" / "monitoring"))
@@ -399,6 +400,7 @@ C = dict(
     pcb="#2f7d4f", red="#d22b2b", yellow="#f0c419", green="#2bb24c", blue="#2b6cd2", wood="#c8b28a",
     hose="#7f8890", white="#f2f2f2", cube="#b4bcc4", powder="#8b8d8f", copper="#c87533", target="#30343a",
     water="#3d8fd1", gas="#6cb6e0", thor="#1d1f22", epoxy="#2b2420", mon="#8a4fbf", cable="#202326", peek="#cdb88f",
+    steel_gray="#6f767d",
 )
 
 
@@ -934,7 +936,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     wx, wy = window_centre(state)                     # window stack centred on the beam footprint at its height
 
     # ---------------- bench and frame (S1 on) ----------------
-    add("Bench top", box(-860, 640, -360, 430, zb - 40, zb), C["wood"], "", "bench", opacity=1.0)
+    # #409: a real bench, 72 x 36 in. with a 1-3/4 in. maple top (ef_fixture.BENCH; was a 1500 x 790 x 40 slab)
+    for n_, s_, c_, pid_, g_ in FIX.bench(zb) + FIX.bench_floor_anchors(zb):   # anchored: ASCE 7 ch. 13 (#409)
+        add(n_, s_, C[c_], pid_, g_, opacity=1.0)
     ry = (yc - P["rail_dy"], yc + P["rail_dy"])       # rails along X, under the box's mounting holes
     ux = (xc - 260.0, xc + 260.0)                     # gantry upright centres
     z_rail_top = L["under"]                           # support rails carry the enclosure (same height for both)
@@ -962,7 +966,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     y_f = ry[0] - h - P["front_post_gap"] - hp        # front posts: in front of the front rail, on foot brackets
     if four:
         ups = [tslot45((x, ry[1], z_rail_top), "z", z_up_top - z_rail_top) for x in ux]
-        ups += [tslot45((x, y_f, zb + EFP.FOOT_T), "z", z_up_top - zb - EFP.FOOT_T) for x in ux]
+        ups += [tslot45((x, y_f, zb + FIX.FOOT["t"]), "z", z_up_top - zb - FIX.FOOT["t"]) for x in ux]   # #409
     else:
         ups = [tslot30((x, ry[1], z_rail_top), "z", z_up_top - z_rail_top) for x in ux]
     add("Gantry uprights", comp(ups), C["tslot"], "E4", "frame")
@@ -1024,8 +1028,13 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             nf = sum(s == "front" for s, _, _ in P["portal_diag"][P["gantry"]])
             add(f"Gantry portal diagonals ({P['gantry'][-3:].lstrip('_')}): {nf} in the front portal, 1 in the back",
                 comp(pd), C["tslot"], "E4", "frame")
-        for n_, s_, c_, pid_, g_ in EFP.front_feet(ux, hp, y_f, ry[0], h, zb):   # L feet: under the post, up the
-            add(n_, s_, C[c_], pid_, g_)                                            # front base rail's front face
+        # #409: 5/8 in. foot plates through-bolted to the bench (were round 3's 3/8 in. L feet on #10 wood screws)
+        for n_, s_, c_, pid_, g_ in FIX.front_foot_plates(ux, hp, y_f, ry[0], h, zb):
+            add(n_, s_, C[c_], pid_, g_)
+    for n_, s_, c_, pid_, g_ in FIX.base_rail_bolts(xc, ry, h, zb):              # #409: the base rails held down
+        add(n_, s_, C[c_], pid_, g_)
+    for n_, s_, c_, pid_, g_ in FIX.base_knee_supports(xc, ry, h, zb)[0]:       # #409 FEA: the support posts braced
+        add(n_, s_, C[c_], pid_, g_)
     for n_, s_, c_, pid_, g_ in EFP.frame_brackets(xc, zb, h, ry, z_rail_top, ux, hp, y_f, z_beam, four):
         add(n_, s_, C[c_], pid_, g_)
 
@@ -1162,6 +1171,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     lzx, lzy = (0, 1, 0), (-1, 0, 0)                                         # chassis x -> +y, chassis y -> -x
     add(f"IPG {yl['spec']['model']}, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
         LO.place(yl["body"], (lx, ly, zb), lzx, lzy), C["laser"], lpid, "optics")
+    for n_, s_, c_, pid_, g_ in FIX.laser_chocks(lx, ly, zb, yl["spec"]["body_w"], yl["spec"]["depth"],
+                                                 (yl["spec"]["block_d"], yl["spec"]["block_w"]), yl["spec"]["panel_t"]):
+        add(n_, s_, C[c_], pid_, g_)                                          # #409: the laser held on the bench
     add("Fiber bend restrictor (Lapp SKINTOP BS-M 16 gland, on the chassis' rear strip)",
         LO.place(yl["restrictor"], (lx, ly, zb), lzx, lzy),
         C["black"], lpid, "optics")
@@ -1189,14 +1201,24 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     # mast's side, its inside at R 162 (IPG: >= 100 laid slack). The route is unchanged.
     c2 = V(*fpts[2])                                                         # the riser's top corner
     run_u = V(fpts[3][0] - c2.x, fpts[3][1] - c2.y, 0.0)
-    fs, FS_INFO = LO.fiber_supports((c2.x, c2.y), run_u.toTuple(), zb, c2.z, yl["spec"]["cable_d"])
-    add("Fiber supports: 80/20 30-3030 mast, boom and drop (L12)", fs["frame"], C["alu"], "L12", "optics")
-    add("Fiber supports: 80/20 30-4302 brackets (5) (L12)", fs["brackets"], C["alu_dark"], "L12", "optics")
-    add("Fiber supports: M6 button heads (8) (L12)", fs["screws"], C["ss"], "L12", "optics")
-    add("Fiber supports: 13117 T-nuts (8) (L12)", fs["nuts"], C["ss"], "L12", "optics")
+    # #409: the mast stands on a 1/2 in. base plate through-bolted to the bench (it was two brackets on #10 wood screws),
+    # the boom's back end is tied to the wall, the drop's foot is tied to the mast and the reel's disc is 1/4 in.
+    fs, FS_INFO = LO.fiber_supports((c2.x, c2.y), run_u.toTuple(), zb + FIX.MAST_PLATE["t"], c2.z, yl["spec"]["cable_d"])
+    add("Fiber supports: 80/20 30-3030 mast, boom, drop and the drop's tie (L12)", fs["frame"], C["alu"], "L12", "optics")
+    add("Fiber supports: 80/20 30-4302 brackets (7) (L12)", fs["brackets"], C["alu_dark"], "L12", "optics")
+    add("Fiber supports: M6 button heads (14), the disc's four among them (L12)", fs["screws"], C["ss"], "L12", "optics")
+    add("Fiber supports: 13117 T-nuts (10) (L12)", fs["nuts"], C["ss"], "L12", "optics")
+    mx_, my_ = FS_INFO["mast_at"][:2]
+    uu_ = run_u.normalized()
+    for n_, s_, c_, pid_, g_ in FIX.mast_base(mx_, my_, zb, (uu_.x, uu_.y)):
+        add(n_, s_, C[c_], pid_, g_)
+    zbt_ = c2.z + LO.FSUP["e"] - 15.0 + 30.0                                 # the boom's top face
+    by_ = mx_, my_ - uu_.y * (LO.FSUP["s_mast"] - (LO.FSUP["e"] - 15.0))    # the boom's back end (u is -y)
+    for n_, s_, c_, pid_, g_ in FIX.boom_wall_tie(mx_, by_[1], zbt_, zb):
+        add(n_, s_, C[c_], pid_, g_)
     add("Fiber supports: cushioned loop clamps, 1/4 in. (5), M5 button heads (L12)", fs["clamps"], C["black"], "L12",
         "optics")
-    add("Fiber supports: the spare's reel, 12 in. PVC ring on a 5052 disc (L12)", fs["reel"], C["white"], "L12",
+    add("Fiber supports: the spare's reel, 12 in. PVC ring on a 1/4 in. 5052 disc (L12)", fs["reel"], C["white"], "L12",
         "optics")
     rc = FS_INFO["coil"]["R"]
     add(f"Keep-out: the process fiber's spare coil (a 5 m fiber: {(5000.0 - FIB_INFO['length_mm']) / 1000:.1f} m, "

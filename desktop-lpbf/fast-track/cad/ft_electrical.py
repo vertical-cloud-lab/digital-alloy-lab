@@ -420,22 +420,69 @@ def cabinet(out, c, door_open_deg=0.0):
     return ports
 
 
+# #409: the cabinet's center of mass (x 513, #408's inventory) stood 46 mm in front of the drawn 6 mm foot plates (x <=
+# 467), with nothing holding them down, so the stand tipped forward under its own weight. Each upright now stands on a
+# 1/2 in. 6061 base plate (OSH Cut), on an M8 flat head into its end bore, a gusseted 30-4336 bracket on its back face
+# (-x), which takes the cabinet's forward overturning, and a 30-4302 on each side face. The plate runs back from just
+# in front of the upright (x 439, 2 mm short of the PicoScope under the cabinet) to x 310, and three M8 through-bolts
+# behind the upright (one on the plate's centre line, two beside the back bracket) hold it to the bench top (fender
+# washers and nylon-insert nuts under the top): a bolted heel, so the overturning moment is carried by the bolts'
+# tension and the toe's bearing, not by the plate's reach. B9. The back upright's plate has its corner at x 310 on its
+# -y side chamfered 25 mm, clear of FT-1V's exhaust HEPA cradle (x <= 313, y <= 326 on the bench).
+STAND_PLATE = dict(t=12.7, x=(310.0, 439.0), w=90.0, bolts=((322.0, 0.0), (372.0, -28.0), (372.0, 28.0)), chamfer=25.0)
+
+
 def stand(out, M, zb):
-    """The cabinet's stand: two 30 mm T-slot uprights under its mounting feet, tie bars behind it, foot plates."""
+    """The cabinet's stand: two 30 mm T-slot uprights under its mounting feet, tie bars behind it, base plates."""
     p = STAND["post"]
     x0, x1 = STAND["x"]
     ztop = CAB_Z + CH + 30.0
-    up, ties, feet = [], [], []
+    sp = STAND_PLATE
+    t = sp["t"]
+    zt_bot = zb - M.FIX.BENCH["top_t"]
+    xc = (x0 + x1) / 2
+    up, ties, feet, bolts, under, brk, scr, nut = [], [], [], [], [], [], [], []
     for yc in STAND["y"]:
-        up.append(M.tslot((x0 + p / 2, yc, zb + 6.0), "z", ztop - zb - 6.0) if hasattr(M, "tslot") else
-                  G.box(x0, x1, yc - p / 2, yc + p / 2, zb + 6.0, ztop))
-        feet.append(G.box(x0 - 30.0, x1, yc - 30.0, yc + 30.0, zb, zb + 6.0) if yc < 0 else
-                    G.box(x0, x1 + 30.0, yc - 30.0, yc + 30.0, zb, zb + 6.0))
+        up.append(M.tslot((x0 + p / 2, yc, zb + t), "z", ztop - zb - t) if hasattr(M, "tslot") else
+                  G.box(x0, x1, yc - p / 2, yc + p / 2, zb + t, ztop))
+        pl = G.box(sp["x"][0], sp["x"][1], yc - sp["w"] / 2, yc + sp["w"] / 2, zb, zb + t)
+        pl = pl.cut(G.cyl(4.5, (xc, yc, zb - 1.0), (0, 0, 1), t + 2.0)).cut(
+            cq.Solid.makeCone(8.5, 4.5, 4.0, cq.Vector(xc, yc, zb - 0.01), cq.Vector(0, 0, 1)))
+        if yc > 0:                                        # the back plate: the corner by FT-1V's HEPA cradle
+            xa, ya, c_ = sp["x"][0], yc - sp["w"] / 2, sp["chamfer"]
+            pl = pl.cut(cq.Workplane("XY").polyline([(xa - 1.0, ya - 1.0), (xa + c_ + 1.0, ya - 1.0),
+                                                      (xa - 1.0, ya + c_ + 1.0)]).close()
+                        .extrude(t + 2.0).translate((0, 0, zb - 1.0)).val())
+        for bx, dy in sp["bolts"]:
+            by = yc + dy
+            pl = pl.cut(G.cyl(4.5, (bx, by, zb - 1.0), (0, 0, 1), t + 2.0))
+            bolts.append(G.cyl(6.5, (bx, by, zb + t), (0, 0, 1), 5.3).fuse(
+                G.cyl(4.0, (bx, by, zt_bot - 14.0), (0, 0, 1), t + M.FIX.BENCH["top_t"] + 14.0)))
+            under.append(G.cyl(16.0, (bx, by, zt_bot - 2.0), (0, 0, 1), 2.0).fuse(
+                G.cyl(6.5, (bx, by, zt_bot - 10.0), (0, 0, 1), 8.0)))
+        feet.append(pl)
+        for at, nrm, kind in (((xc, yc - p / 2, zb + t), (0, -1, 0), "30-4302"),
+                              ((xc, yc + p / 2, zb + t), (0, 1, 0), "30-4302"),
+                              ((x0, yc, zb + t), (-1, 0, 0), "30-4336")):
+            b_, s_, n_ = M.EFT.bracket(at, (0, 0, 1), nrm, kind)
+            brk.append(b_)
+            scr += list(s_)
+            nut += list(n_[0::2])                         # the upright's leg's T-nuts (the plate's leg is tapped)
+        scr.append(cq.Solid.makeCone(8.0, 4.0, 4.0, cq.Vector(xc, yc, zb + 0.2), cq.Vector(0, 0, 1)).fuse(
+            cq.Solid.makeCylinder(4.0, 25.0, cq.Vector(xc, yc, zb + 0.2))))
     for z in (CAB_Z + 40.0, CAB_Z + CH - 40.0):          # behind the cabinet, clear of the cables under it
         ties.append(G.box(x0, x1, STAND["y"][0] + p / 2, STAND["y"][1] - p / 2, z - p / 2, z + p / 2))
     out.shape(G.comp(up), "Cabinet stand: two 30 mm T-slot uprights", "#c3c9cf", "C6", "bench")
     out.shape(G.comp(ties), "Cabinet stand: tie bars", "#c3c9cf", "C6", "bench")
-    out.shape(G.comp(feet), "Cabinet stand: foot plates", "#8e979f", "C6", "bench")
+    out.shape(G.comp(feet), "Cabinet stand base plates: 1/2 in. 6061-T651, 129 x 90 (2) (B9)", "#8e979f", "B9", "bench")
+    out.shape(G.comp(bolts), "Cabinet stand base plate through-bolts: 6 x M8 x 80 hex, class 8.8 (B9)", "#4a4f55", "B9",
+              "bench")
+    out.shape(G.comp(under), "Cabinet stand bolts under the bench top: fender washers and nylon-insert nuts (B9)",
+              "#4a4f55", "B9", "bench")
+    out.shape(G.comp(brk), "Cabinet stand brackets on the base plates: 80/20 30-4302 (4), 30-4336 (2) (B9)", "#c3c9cf", "B9", "bench")
+    out.shape(G.comp(scr), "Cabinet stand screws: M8 x 25 flat heads (2), bracket M6 button heads (16) (B9)", "#4a4f55",
+              "B9", "bench")
+    out.shape(G.comp(nut), "Cabinet stand bracket T-nuts: 80/20 13117 (8) (B9)", "#4a4f55", "B9", "bench")
 
 
 # ------------------------------- the PC with the RTC4 -------------------------------
@@ -618,14 +665,16 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
     b = plug("B", lport, (0, 1, 0), "laser", "Laser control plug at the laser (DB-25, socket position est.)", "L7")
     cable(out, "laser", a, b, [(a[0][0], 445.0, a[0][2]), (380.0, 445.0, -100.0), (-220.0, 445.0, -100.0),
                                (-220.0, 290.0, lz)], ends=("RTC4 LASER", "laser control"))
-    # -- the PC's mains cord, off the bench's back edge to the outlet
+    # -- the PC's mains cord, off the bench's back edge to the outlet (#409: the 36 in. bench's back edge is at
+    #    y 554.4, so both cords drop 25 mm behind it; they dropped at y 450-455 behind the 790 mm slab)
+    y_drop = M.FIX.BENCH["y0"] + M.FIX.BENCH["D"] + 25.0
     a = plug("c13", pcp["iec"], (1, 0, 0), "mains_pc", "PC mains plug (IEC C13)", "C1")
-    cable(out, "mains_pc", a, None, [(a[0][0], 450.0, a[0][2])], free_end=(a[0][0], 450.0, zb - 80.0),
+    cable(out, "mains_pc", a, None, [(a[0][0], y_drop, a[0][2])], free_end=(a[0][0], y_drop, zb - 80.0),
           ends=("PC inlet", "wall outlet"))
     # -- the cabinet's mains cord
     cable(out, "mains_cab", gl["mains"], None, [(gl["mains"][0][0], gl["mains"][0][1], 40.0),
-                                                (625.0, 455.0, 40.0)],
-          free_end=(625.0, 455.0, zb - 80.0), ends=("cabinet Q1", "wall outlet"))
+                                                (625.0, y_drop, 40.0)],
+          free_end=(625.0, y_drop, zb - 80.0), ends=("cabinet Q1", "wall outlet"))
     if c["pi"]:
         a = plug("rj45", pcp["eth"], (1, 0, 0), "eth", "Ethernet plug at the PC", "C2")
         g = gl["eth"][0]

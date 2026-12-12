@@ -231,6 +231,7 @@ JOINTS = [
 ] + __import__("mp_model").JOINTS          # #349: the stages', piston's and recoater's real parts (vendor/motion-powder)
 JOINTS += M.GV.JOINTS       # #351: the gas, vacuum and O2 parts' threads, stubs, KF joints and bodies (gv_model.py)
 JOINTS += __import__("ft_doser").JOINTS   # #363: the doser line's own contacts (FT-1's planned upgrade, build(doser=True))
+JOINTS += M.FIX.JOINTS       # #409: the fixturing's bolts, anchors, plates and brackets (ef_fixture.py)
 
 
 def joint(a, b):

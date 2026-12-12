@@ -1414,6 +1414,32 @@ def justrite_35306(cyl_y=(-127.0, 127.0), cyl_r=117.475):
     return GP("justrite_35306", b, colors, {}, [])
 
 
+JR_HOLES = lambda: ((19.0, -JR["W"] / 2 + 60.0), (19.0, JR["W"] / 2 - 60.0), (JR["D"] - 25.0, -JR["W"] / 2 + 25.0),  # noqa: E731
+                     (JR["D"] - 25.0, JR["W"] / 2 - 25.0))
+
+
+def justrite_fixings(cyl_y=(-127.0, 127.0), cyl_r=117.475):
+    """#409: what holds the 35306 and its cylinders to the room. Four 3/8 in. Simpson Titen HD screw anchors
+    (THD37400H, 3-1/4 in. embedment; the base's 0.406 in. holes drilled out to 1/2 in.) and, so that each cylinder is
+    held twice (BYU: secured independently, double fastened; FEMA E-74 6.4.2.3: two restraints), a 3/16 in. proof coil
+    chain round each cylinder at z 255, its ends on the stand's lower channel. Same frame as justrite_35306."""
+    t, u = JR["t"], JR["up"]
+    xf = u + JR["br_d"]
+    b = {}
+    anc = []
+    for (x, y) in JR_HOLES():
+        anc.append(fuse([cyl(9.5, (x, y, t), (0, 0, 1), 7.0), cyl(4.76, (x, y, -82.5), (0, 0, 1), 82.5 + t)]))
+    b["anchors"] = fuse(anc)
+    ch = []
+    for yc in cyl_y:
+        ring = cyl(cyl_r + 7.0, (xf + cyl_r, yc, 252.0), (0, 0, 1), 6.0).cut(cyl(cyl_r + 2.0, (xf + cyl_r, yc, 251.0), (0, 0, 1), 8.0))
+        ch.append(ring.intersect(box(xf, xf + 2 * cyl_r + 8.0, yc - cyl_r - 8.0, yc + cyl_r + 8.0, 250.0, 260.0)))
+        for sy in (-1, 1):
+            ch.append(box(u, xf, yc + sy * (cyl_r + 4.5) - 2.5, yc + sy * (cyl_r + 4.5) + 2.5, 252.0, 258.0))
+    b["chains"] = fuse(ch)
+    return GP("justrite_fixings", b, dict(anchors=GRAY, chains=GRAY), {}, [])
+
+
 def cga580_end(check=False):
     """A pigtail's (or adapter's) CGA 580 end: the male nut and nipple screwed into a CGA 580 outlet. Frame: the outlet's
     face at z 0, the nut's thread inside it (z -13..0) and the nipple beyond; the hex (1-1/8 in.) and the hose ferrule

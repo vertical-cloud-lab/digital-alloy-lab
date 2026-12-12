@@ -1848,8 +1848,9 @@ def step_fixture_parts(target, floor_z, az_deg=STEPFIX["az"], el_deg=STEPFIX["el
                 mouth=along(pd, out, -mouth), seen_r=R * math.tan(math.radians(view)), bnc_dir=yl)
     return rows, info
 
-BENCH = dict(pico=(535.0, -125.0), ledd=((290.0, -320.0), (290.0, -252.0)))   # x 290, not 540: beside #352's
-# interlock station's left end (IDEC FB3W-413Z at x 360-560), as #352 found on its test merge (#363)
+BENCH = dict(pico=(535.0, -125.0), ledd=((150.0, -320.0), (290.0, -320.0)))   # x 290, not 540: beside #352's
+# interlock station's left end (IDEC FB3W-413Z at x 360-560), as #352 found on its test merge (#363); #409: side by
+# side along the bench's front, both in front of the right front post's foot plate (from y -235.8)
 
 
 def bench_parts(zb):

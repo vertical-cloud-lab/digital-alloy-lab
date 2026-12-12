@@ -1,0 +1,445 @@
+# How the fast-track machine is held to its table and the room, and whether that is stiff and stable (#409)
+
+Sterling asked on [#409](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/409): "How is it fixtured to
+the table? Is that stable?" This note answers both for FT-1 (FT-0 and FT-1V stand on the same bench and fixturing),
+2026-12-12. Nothing here has been built, measured or reviewed by BYU's EHS. The calculations are reproducible:
+
+| Script | What it does | Output |
+|---|---|---|
+| [`cad/vendor/enclosure-frame/ef_fixture.py`](../../../cad/vendor/enclosure-frame/ef_fixture.py) | the bench and the fixturing (B1–B8, B10) for the CAD and the FE; `cad/ft_electrical.py`'s `stand()` draws B9 | `ft_model.build()` |
+| [`analysis/fea/ft_fixture.py`](../../fea/ft_fixture.py) | the gantry on its real fixturing and the bench, CalculiX modal | [`struct-fixture.json`](struct-fixture.json), the plots below |
+| [`analysis/fea/ft_mast.py`](../../fea/ft_mast.py) | the process fiber's mast, boom, drop and reel, CalculiX modal | [`struct-mast.json`](struct-mast.json), the plot below |
+| [`analysis/fea/ft_stability.py`](../../fea/ft_stability.py) | tip, push, sliding, earthquake anchoring and the cylinder rules, by hand calculation | [`stability.json`](stability.json), the table in §5 |
+
+## The answer in short
+
+- **What it stands on.** CB 154's record names no bench, so the model now stands on a real one: Global Industrial's
+  [606987BL](https://www.globalindustrial.com/p/72-l-x-36-w-production-bench-maple-square-edge-blue-2), 72 × 36 in.,
+  a 1-3/4 in. maple butcher-block top on 2 in. square 14 ga bolted legs with leveling glides, set at 36 in. (about
+  $1,000). The machine, the laser, the control cabinet, the PC and the gas panel all stand on it.
+- **How it was held, and how it is now.** As drawn before #409:
+  - The front posts stood on 3/8 in. L feet held by #10 wood screws.
+  - The base frame, the laser and the bench itself stood loose.
+  - The fiber mast stood on two brackets with one wood screw each.
+  - The argon stand stood loose, with one strap per cylinder.
+  - The control cabinet's stand tipped forward under the cabinet's own weight.
+
+  Ten parts lines, B1–B10, now hold all of this (§2). They are drawn in the CAD, clash-checked and listed in
+  [`parts.csv`](../../../parts.csv), and add about **$1,500–2,000** to each option.
+- **Stable: yes, with the fixes.** Every tip, push, sliding, earthquake and BYU check that failed as drawn passes once
+  fixed (§5). The checks are IEC 61010-1 7.4's 10° tilt and 250 N push (doors and lid open too), ASCE 7-22 chapter 13
+  at Provo (USGS: SDS 1.05, seismic design category D) and BYU's rules for cylinders. The thinnest margins:
+  - 1.05: the bench's floor anchors, but only if CB 154 were at roof level. At grade the margin is 3.19.
+  - 1.70: the argon stand's anchors at that bound. This needs the 3-1/4 in. embedment.
+  - 1.78: the cabinet stand's upright joints at that bound.
+- **Stiff: not to the 60 Hz minimum, on this bench.** Round 3 set the 60 Hz minimum for modes that move the head
+  against the bed. On the anchored bench, the design as drawn has its first mode in which the focused spot moves on
+  the bed by half the motion or more at **36.4 Hz**. Modes at 18, 23 and 31 Hz move the spot by a fifth to a third of
+  the motion. Four modes that move the spot (23.1, 31.1, 36.4 and 38.3 Hz) sit in the fans' and pump's band, 23–40 Hz.
+  Nothing tried on the bench passes. The best is 54 Hz, from a welded steel frame on a 1 in. steel plate set into the
+  top. On a rigid base a welded steel frame reaches 70 Hz, so the bench sets the ceiling (§3). With MK-09's real 10.37 kg (round 3 hung 7.14 kg) these
+  numbers fall to 35.7 Hz on the bench, 42.9 Hz on a rigid base and 66.9 Hz for welded steel, which still clears 60 Hz.
+- **The fiber mast:** 2.3–2.4 Hz as drawn. With the base plate, the boom's tie to the wall, a tie from the drop to the
+  mast and a 1/4 in. reel disc it reaches **33.6 Hz**, mesh-converged within 1.4 %. Its first mode, the reel flapping,
+  is in the fans' band. That matters little: the mast carries the fiber, not the beam (§4).
+- **Decision 9** (braced T-slot or a welded or doweled frame) is answered in §6. More brackets, welding the aluminum
+  frame or a plate in the bench top don't reach 60 Hz on this bench. A welded steel frame on a rigid stand does. For
+  the first coupons, build the T-slot frame as drawn on the anchored bench, tap-test it on arrival, and keep the fans
+  and the pump off its measured modes.
+
+## 1. The bench
+
+| | Global Industrial 606987BL, as modeled | Source |
+|---|---|---|
+| Top | 72 × 36 in. (1828.8 × 914.4 mm), 1-3/4 in. maple butcher block | Global's page (parts.csv B1) |
+| Height | legs adjustable 30–42 in. in 2 in. steps; set at 36 in., the floor the gas subsystem draws | Global's page; `gv_model.FLOOR_DROP` |
+| Frame | 2 in. square 14 ga steel legs, bolted, with 2 × 1 in. top rails (aprons) and lower rails 6 in. above the floor | Global's page; rail sections est. |
+| Feet | leveling glides, 1/2-13 stud, Ø2 in. pad | Global's page (glides); stud and pad est. |
+| Rating | 5,000 lb, evenly distributed | Global's page |
+| Wood | sugar maple at 12 % moisture: E_L 12.6 GPa, E_R 1.65, E_T 0.82; G_LR 1.40, G_LT 0.80, G_RT 0.27 GPa; 705 kg/m³ | USDA FPL Wood Handbook (FPL-GTR-282, 2021) Tables 5-1, 5-3a |
+| In the FE | the top as orthotropic solid tets; the frame as steel bars of the tubes' bending stiffness, bonded to the top (the stiff end of a bolted frame); each glide pinned, 19 kN/mm sideways (the stud's bending), or each leg anchored (B7: 100 kN/mm, 3 kN·m/rad, est.) | `ft_fixture.py` |
+
+The bench was picked over Uline's H-3079 (welded, a fixed 34 in. height) and H-11755-MAP (72 × 30 in.). Of the three,
+only the 606987BL's page lists a 72 × 36 in. top in 1-3/4 in. maple, leveling glides and anchoring. Global's
+B3781742 full lower shelf is sold as "a structural brace". It isn't drawn or counted: check the floor space under the
+bench first. The bench is 124 mm deeper toward the back and 323 mm longer to the right than the generic bench the CAD
+drew before, so the laser's rear block, the cabinet and the PC all fit on it.
+
+## 2. The fixturing (B1–B10)
+
+All of it is in the CAD (`ft_model.build()`, every state) and in [`parts.csv`](../../../parts.csv), group "Bench and
+fixturing". Costs are parts.csv's ranges. Made plates go to OSH Cut, like the flat-part route.
+
+| ID | What | Why | Cost |
+|---|---|---|---|
+| B1 | the bench (§1) | what everything stands on | $769 |
+| B2 | front-post foot plates: 5/8 in. 6061-T651, 150 × 130, an M12 flat head up into each post, 4 × M8 × 80 through the top with fender washers and nylon-insert nuts, 2 × 30-4302 on each post's sides | round 3's L feet were held by #10 wood screws; the FE needs the posts' feet held stiff | $110–180 |
+| B3 | base-frame hold-downs: 6 × M6 × 60 up through the top into T-nuts in the base rails | the base frame stood loose on the top | $15–30 |
+| B4 | laser chocks: six 6061 angles, 2 mm off the chassis, screwed into B8's inserts; the chassis lifts straight out | the 50 kg laser slides in the design earthquake | $40–80 |
+| B5 | the fiber mast's 1/2 in. base plate (through-bolted, 4 × M8), two more 30-4302; a Unistrut P1000 on the wall and a 2 × 2 × 1/4 in. angle onto the boom's back end (2 × M6 in its slot) | the mast stood on two brackets with one wood screw each: the 250 N push at 2 m pulls 5.4 kN on a screw that holds 1.5 kN; on the plate alone it sways at 5.9 Hz | $150–230 |
+| B6 | the argon stand's 4 × Simpson Titen HD THD37400H (3-1/4 in. embedment), a chain with snap hooks as each cylinder's second restraint | BYU: each cylinder secured independently, double fastened; the stand tips under the push | $100–140 |
+| B7 | the bench's floor anchors: four 3 × 3 × 3/8 in. angle clips under the bench on the legs' inner faces, a 3/8 in. bolt through each leg, 4 × Titen HD THD37300H | the loaded bench is 614 lb, over ASCE 7's 400 lb exemption, and overturns unanchored in the design earthquake | $90–140 |
+| B8 | E-Z Lok threaded inserts for the maple top | the chocks' screws | $15–35 |
+| B9 | the cabinet stand's base plates: 2 × 1/2 in. 6061-T651, 129 × 90, 6 × M8 × 80 through the top, 4 × 30-4302 and a gusseted 30-4336 at each upright's back | the cabinet's center of mass (#408: 41.6 kg with its wiring, at x 513) sits 76 mm in front of the uprights, past the stand's 6 mm plates: it tipped forward on its own | $100–170 |
+| B10 | eight 80/20 30-2565 knee braces, two at each of the base frame's support posts | the support posts (148 mm, one bracket each) are the frame's softest part | $218 |
+
+Together, about $1,500–2,000 a machine (parts.csv: $1,607–1,992). With them parts.csv's totals are, to the nearest
+$500:
+
+| Option | Before | After |
+|---|---|---|
+| FT-0 | $29,000–46,500 | $30,500–48,500 |
+| FT-1 | $42,500–67,500 | $44,000–69,500 |
+| FT-1V | $49,000–71,500 | $50,500–73,500 |
+
+`fast_track.py`'s tables in `out/` were not regenerated.
+
+**Clash check** ([`cad/ft_fixture_check.py`](../../../cad/ft_fixture_check.py) →
+[`cad/out/fixture-clashes.json`](../../../cad/out/fixture-clashes.json)). Every fixturing part, plus the mast's ties
+and the reel, was intersected with every part it touches in S1, S2, FT-0, FT-1 and FT-1V: **no clashes**, and 26–29
+designed contacts a state (bolts through plates, anchors through clips, brackets on posts; `ef_fixture.JOINTS`). The
+check found one clash on the way: B9's back plate overlapped FT-1V's exhaust HEPA cradle by 357 mm³. A 25 mm corner
+chamfer on the plate clears it. `ft_checks.py`'s full run, every part against every part plus the sweeps, wasn't
+rerun.
+
+**What the CAD assumes:**
+- The wall sits 146 mm behind the bench's back edge (`ef_fixture.WALL_Y`, y 700). Measure it on site. With no wall
+  there, a floor-anchored post takes the Unistrut instead.
+- The Zaber 48 V cord is drawn lying flat over a chock, the right foot plate and its bolt heads. It is not rerouted.
+
+## 3. Stiffness: the gantry on its bench (CalculiX)
+
+**Model** (`ft_fixture.py`, C3D10 tets, modal). The parts:
+- **The gantry:** round 3's bolted-joint model (`ft_joints.py`), variant g4b, meshed from the CAD.
+- **Joints:** each is a pair of rigid patches on three translational and three rotational springs. A single 30-4302
+  bracket is 3 kN·m/rad and 20 kN/mm. A doubled bracket or a stiffened brace end is 100 kN·m/rad and 100 kN/mm.
+  "Welded or doweled" is 1,000 kN·m/rad and 1,000 kN/mm.
+- **The base frame** under the box and the back posts. Round 3 left it out and fixed the back posts at the support
+  rail.
+- **Fasteners:** B2's foot plates, B3's hold-downs and the box (15 kg) on its four M6.
+- **The bench**, with the laser (50 kg), the cabinet on its stand (43.6 kg), the PC (10 kg), the gas panel (6 kg) and
+  the O2 analyzer (6 kg) as rigid masses on their footprints.
+- **The floor:** glides, anchors, or anchors plus two ties from the top's back edge to the wall.
+- **The head and lens:** one rigid body with their inertia, 7.14 kg as in round 3. MK-09's real 10.37 kg is run
+  separately, below.
+
+**The metric.** Each mode is classified by how far the spot moves on the bed. The head and the box are each followed,
+as rigid bodies, to the build plate's center. Their difference, divided by the larger of the two motions, is the
+spot's share of the motion:
+- 0 means the head and the bed move together. A bench sway carries them both.
+- 2 means they move equal and opposite.
+
+The 60 Hz minimum is for modes that move them apart. This note calls a mode "head against bed" when the spot moves on
+the bed by half the motion or more. The plot shows every mode's share, because on the bench several modes sit at
+0.2–0.3, where any lower line would be fragile. The bench top's 18.3 Hz twist on the design as drawn
+([plot](struct-fixture-g4b_anchor_braces-mode3.png)) reads 0.27 on the 12/25 mm mesh and 0.30 on 9/18.
+
+**The solve.** The eigensolve is shifted to a 1 Hz lower bound. Unshifted, the case with a 3/4 in. plate in the top
+returned a spurious negative eigenvalue, with the motion on a few scattered nodes of the top whose elements are sound.
+Shifting removed it and moved that case's other modes by up to 2.3 % (1.2 % below 60 Hz). Every case was rerun
+shifted. The others moved by up to 0.8 %, the anchored bench's 48.6 → 49.0 Hz; the first head-against-bed mode moved
+by 0.2 Hz at most.
+
+![Every mode to 80 Hz, each case](struct-fixture-summary.png)
+
+<!-- gantry-table -->
+| Support | Frame and fixturing | Modes 1-4 (Hz) | First mode with the spot moving >= half (share) | Machine modes in 23-40 Hz (share) | Machine modes in 46-72 Hz (share) |
+|---|---|---|---|---|---|
+| rigid bench top | T-slot g4b, every base joint one bracket | 18.4, 32.1, 48.3, 55.9 | **48.3** (1.39) | 32.1 (0.06) | 48.3 (1.39), 55.9 (1.75), 58.9 (1.28) |
+| rigid bench top | T-slot g4b, base and back-post joints doubled | 28.9, 45.1, 69.3, 72.2 | **45.1** (0.69) | 28.9 (0.16) | 69.3 (1.75) |
+| rigid bench top | **+ B10 knee braces (as the CAD draws)** | 32.2, 46.5, 59.3, 75.2 | **46.5** (0.78) | 32.2 (0.18) | 46.5 (0.78), 59.3 (1.68) |
+| rigid bench top | the same, MK-09 at its real 10.37 kg | 30.0, 42.9, 57.2, 73.4 | **42.9** (0.80) | 30.0 (0.26) | 57.2 (1.57) |
+| rigid bench top | + B10, every base and back-post joint doubled, brace ends too | 41.1, 50.1, 75.6, 89.8 | **50.1** (0.83) | none | 50.1 (0.83) |
+| rigid bench top | welded or doweled aluminum (every joint 1e9 N mm/rad, 1e6 N/mm) | 48.4, 59.8, 87.1, 103.0 | **59.8** (0.80) | none | 48.4 (0.11), 59.8 (0.80) |
+| rigid bench top | welded steel (the same joints, steel members) | 52.1, 70.1, 102.1, 109.5 | **70.1** (0.74) | none | 52.1 (0.12), 70.1 (0.74) |
+| rigid bench top | the same, MK-09 at 10.37 kg | 49.9, 66.9, 99.2, 108.3 | **66.9** (0.76) | none | 49.9 (0.16), 66.9 (0.76) |
+| Global bench | on its glides, unanchored | 9.2, 10.1, 18.1, 19.2 | **39.6** (1.07) | 23.7 (0.10), 32.9 (0.12), 36.6 (0.35), 39.6 (1.07) | 49.0 (1.46), 54.0 (1.79) |
+| Global bench | anchored (B7) | 9.4, 10.2, 18.3, 19.2 | **39.5** (1.06) | 23.7 (0.10), 32.9 (0.12), 36.6 (0.34), 39.5 (1.06) | 49.0 (1.46), 54.0 (1.79), 55.9 (1.70) |
+| Global bench | **anchored, + B10 (the design as drawn)** | 9.4, 10.5, 18.3, 23.1 | **36.4** (0.64) | 23.1 (0.25), 31.1 (0.28), 36.4 (0.64), 38.3 (0.48) | 59.1 (1.63), 70.6 (1.88) |
+| Global bench | **the same, MK-09 at 10.37 kg** | 9.4, 10.4, 18.3, 22.8 | **35.7** (0.71) | 29.4 (0.37), 35.7 (0.71), 37.6 (0.53) | 57.3 (1.57), 69.2 (1.96) |
+| Global bench | anchored, + B10, every base and back-post joint doubled | 9.4, 10.5, 18.3, 23.4 | **35.4** (0.60) | 23.4 (0.27), 35.4 (0.60), 37.6 (0.43) | 46.6 (0.81) |
+| Global bench | anchored, the top's back edge tied to the wall (2 ties) | 9.4, 16.2, 22.5, 25.7 | **37.9** (1.26) | 25.7 (0.11), 33.3 (0.14), 37.9 (1.26), 39.6 (0.50) | 47.6 (1.29), 51.8 (1.93), 54.6 (1.60) |
+| Global bench | the same, base and back-post joints doubled | 9.5, 20.6, 23.1, 30.2 | **39.9** (0.74) | 23.1 (0.25), 30.2 (0.19), 38.3 (0.31), 39.9 (0.74) | 60.5 (1.33), 67.7 (1.49) |
+| Global bench | the same, + B10, every base joint doubled | 9.5, 21.7, 23.4, 34.6 | **42.2** (0.67) | 23.4 (0.27), 34.6 (0.30), 38.7 (0.27) | 63.7 (1.04) |
+| Global bench | anchored, + B10, joints doubled, 3/4 in. aluminum plate in the top | 9.2, 10.3, 18.4, 25.4 | **37.0** (0.63) | 25.3 (0.29), 37.0 (0.63), 37.9 (0.44) | 47.9 (0.83) |
+| Global bench | anchored, welded aluminum, 3/4 in. aluminum plate in the top | 9.2, 10.4, 18.4, 25.5 | **37.9** (1.27) | 25.5 (0.22), 37.9 (1.27), 38.9 (0.43) | 46.8 (0.20), 52.8 (0.74) |
+| Global bench | anchored, welded aluminum, 1 in. steel plate in the top | 8.5, 9.6, 18.2, 25.4 | **53.1** (0.72) | 25.4 (0.24), 36.0 (0.41), 38.7 (0.38) | 48.6 (0.33), 53.1 (0.72) |
+| Global bench | anchored, welded steel, 1 in. steel plate in the top | 8.2, 9.2, 18.0, 24.4 | **54.1** (0.53) | 24.3 (0.18), 35.2 (0.14), 37.7 (0.33) | 49.9 (0.29), 54.1 (0.53) |
+| Global bench | anchored, welded steel, 2 in. steel plate in the top | 7.5, 8.5, 17.8, 25.0 | **53.3** (0.52) | 25.0 (0.19), 34.1 (0.02), 39.7 (0.21) | 53.3 (0.52), 57.9 (0.40) |
+
+(`ft_fixture.py tables`; the share in brackets. MK-09 at 7.14 kg unless a row says 10.37.)
+<!-- /gantry-table -->
+
+**What the numbers say:**
+
+1. **The bench's own sway (9–10 Hz) is harmless for the spot.** The bench sways on its legs and carries the head and
+   the bed together: share 0.02–0.03. Anchoring changes it little, because the legs bend.
+2. **On a rigid base the frame's first head-against-bed mode is 48 Hz.** That is 46.5 Hz with B10's braces, which
+   don't raise it. The braces lift the upper frame's sway on its base from 18 to 32 Hz and square the base frame
+   against a push, but the head-against-bed mode, the posts and beams racking, stays where it was (48.3 → 46.5 Hz).
+   Round 3 found 54.5–70.3 Hz because it fixed the back posts at the support rail. The real base frame, four 148 mm
+   support posts on one bracket each, is softer than that.
+3. **The bench takes about 10 Hz off.** The anchored bench gives 36.4 Hz for the design as drawn, against 46.5 Hz on a
+   rigid base. In that mode ([plot](struct-fixture-g4b_anchor_braces-mode6.png)) the gantry racks, and the bench top
+   twists with it under the foot plates.
+4. **Nothing on this bench passes.** B10 with every base and back-post joint doubled gives 35.4 Hz, a wall tie
+   37.9 Hz (42.2 Hz with B10 and the joints doubled too), and a welded
+   aluminum frame on a 3/4 in. aluminum plate in the top 37.9 Hz. A 1 in. steel plate in the top gives 53–54 Hz,
+   aluminum or steel frame alike; a 2 in. steel plate gives no more (53.3 Hz). The bench's legs and aprons set the
+   ceiling.
+5. **Only a welded steel frame on a rigid base passes: 70.1 Hz.** A welded or doweled aluminum frame on a rigid base
+   reaches 59.8 Hz, at the line.
+
+**MK-09's real mass.** Round 3 hung 7.14 kg on MK-09: the head and the lens. As reconstructed
+([laser-optics `FIDELITY.md`](../../../cad/vendor/laser-optics/FIDELITY.md#what-the-head-plate-carries-for-350)),
+MK-09 carries 10.37 kg in FT-1. Its center of gravity is 56 mm toward −x, 5 mm forward and 8 mm lower. The model puts
+the extra 3.23 kg in a 60 mm box placed to shift the center by that much (`mk09=True`). With that mass:
+- the design as drawn on the anchored bench gives **35.7 Hz** (36.4 at 7.14 kg), and its 22.8 and 29.4 Hz modes now
+  move the spot by 0.31 and 0.37 of the motion;
+- the same frame on a rigid base gives 42.9 Hz (46.5);
+- welded steel on a rigid base gives 66.9 Hz (70.1), still over 60 Hz.
+
+The bench, not the head's mass, sets the number. This answers the README's still-open item for the frame as drawn.
+#362's pivoted braces are still not modeled.
+
+**Mesh check.** The design as drawn and its frame on a rigid base were rerun on a finer mesh, 9 mm on the frame and
+18 mm on the bench against 12 and 25. Modes are compared one by one:
+
+<!-- mesh-table -->
+| Run | Mesh (frame / bench, mm) | Nodes | Modes to 50 Hz (Hz, share) |
+|---|---|---|---|
+| g4b_rigid_bench_braces | 12 / 25 | 239142 | 32.2 (0.18), 46.5 (0.78) |
+| g4b_rigid_bench_braces | 9 / 18 | 405270 | 31.4 (0.12), 47.8 (0.70) |
+| g4b_anchor_braces | 12 / 25 | 258251 | 9.4 (0.03), 10.5 (0.02), 18.3 (0.27), 23.1 (0.25), 31.1 (0.28), 36.4 (0.64), 38.3 (0.48), 45.1 (0.82) |
+| g4b_anchor_braces | 9 / 18 | 446589 | 9.4 (0.02), 10.4 (0.01), 18.2 (0.30), 23.0 (0.22), 31.2 (0.22), 36.3 (0.58), 38.3 (0.39), 45.6 (0.75) |
+
+(Machine modes only; the share in brackets.)
+<!-- /mesh-table -->
+
+The frequencies agree within 2.8 %. The spot's share agrees within 0.1, so the modes at 0.2–0.3 stay there, and the
+half-motion mode (36.4 → 36.3 Hz) is the same mode on both meshes.
+
+**Against the forcing** (the brief's sources, each ±20 %):
+
+| Source | Frequency | Band |
+|---|---|---|
+| the E3 pump's motor, 1,725 rpm | 28.75 Hz | 23–40 Hz, with the fans |
+| the Noctua NF-F12 industrialPPC-24V-2000 fans at full speed | 33.3 Hz | 23–40 Hz, with the pump |
+| the chiller's and the pump's 3,450 rpm motors | 57.5 Hz | 46–72 Hz, with the mains |
+| the mains | 60 Hz | 46–72 Hz, with the motors |
+| twice the mains (transformer and supply hum) | 120 Hz | 96–144 Hz |
+
+The cabinet's fan, an ebm-papst 4414 F, has no speed in the repo, so it isn't placed. On the bench the 12 modes
+computed reach only 70–80 Hz, so the gantry's modes near 120 Hz weren't looked for. The hum there is weak.
+
+- **The fans' and pump's band (23–40 Hz).** In the design as drawn, the 23.1, 31.1, 36.4 and 38.3 Hz modes are all in
+  it, moving the spot by 0.25, 0.28, 0.64 and 0.48 of the motion.
+- **The 46–72 Hz band.** Two base-frame modes are in it (59.1 and 70.6 Hz, spot 1.6–1.9). So are two modes of the
+  bench and its equipment alone, 52.3 and 56.0 Hz, in which the machine moves under 20 % of the peak.
+
+Every configuration on the bench has head-against-bed modes in at least one band.
+
+What this means for printing depends on the forcing's amplitude, which nothing in the repo gives:
+- The fans are PWM-controlled, so their speed can be set away from a measured mode.
+- The pump and the chiller stand on the floor, not on the bench.
+
+**Not modeled:**
+- #362's pivoted braces (80/20 14014 pivots at the side diagonals' and back knee braces' ends). They are softer than
+  the stiffened ends modeled here.
+- The fiber mast and the argon stand's coupling to the bench.
+- Damping and forced response.
+
+## 4. Stiffness: the fiber mast with its reel (CalculiX)
+
+**Model** (`ft_mast.py`). The mast, boom and drop are 30-3030 equivalent tubes meshed as C3D10, joined by spring
+joints as in `ft_joints`. The reel (a 12 in. PVC ring on a 5052 disc, the spare fiber's mass spread into the ring) is
+meshed solid and held to the mast by M6 patches. The foot sits on springs:
+- as drawn: two brackets, each with one #10 wood screw into the maple;
+- B5's plate: an M8 end screw, a bracket on each face, the plate through-bolted;
+- rigid.
+
+The wall tie holds the boom's back end at 2 kN/mm in each horizontal direction. Its yaw is held by the angle's two M6
+in the boom's slot: 2 × 20 kN/mm × (18 mm)².
+
+<!-- mast-table -->
+| Case | Mesh (members / disc, mm) | Modes 1-4 (Hz) | Mode 1: where it moves most |
+|---|---|---|---|
+| as drawn before #409: two brackets, one #10 wood screw each, the reel on a 3 mm disc | 8 / 6 | 2.3, 2.4, 12.4, 18.5 | boom |
+| on B5's 1/2 in. base plate | 8 / 6 | 5.9, 6.0, 14.6, 18.7 | boom |
+| the foot rigid (the bound) | 8 / 6 | 6.1, 6.2, 14.7, 18.8 | boom |
+| plate, a 30-3030 kicker from the bench top | 8 / 6 | 6.7, 12.9, 15.1, 19.2 | boom |
+| plate, the mast's top tied to the wall | 8 / 6 | 14.1, 18.4, 25.0, 45.1 | drop |
+| as drawn, the mast's top tied to the wall | 8 / 6 | 11.8, 17.7, 21.1, 38.4 | drop |
+| plate, top tied, the drop tied to the mast | 8 / 6 | 21.5, 46.2, 50.3, 57.3 | reel |
+| the same, the reel's disc 1/4 in. on four M6 | 8 / 6 | 22.4, 50.8, 54.6, 69.9 | boom |
+| plate, drop tie, 1/4 in. disc, no wall tie | 8 / 6 | 6.0, 6.0, 23.6, 58.3 | boom |
+| **as drawn after #409: plate, the boom's end tied to the wall (two M6: yaw held), drop tie, 1/4 in. disc** | 8 / 6 | 33.6, 42.4, 47.1, 67.2 | reel |
+| **as drawn after #409: plate, the boom's end tied to the wall (two M6: yaw held), drop tie, 1/4 in. disc** | 5 / 4 | 33.5, 42.1, 46.9, 66.3 | reel |
+| as drawn before #409: two brackets, one #10 wood screw each, the reel on a 3 mm disc | 5 / 4 | 2.3, 2.4, 12.3, 18.5 | boom |
+| the same, the tie without yaw (one M6) | 8 / 6 | 16.1, 41.8, 46.0, 60.8 | boom |
+
+(`ft_mast.py tables`.)
+<!-- /mast-table -->
+
+![The fixed mast's first four modes](struct-mast-fixed409-modes.png)
+
+**What the mast's numbers say:**
+- **The mast as drawn was a 2.3–2.4 Hz pendulum.** Its foot held by two wood screws can't hold a 1.1 m mast with a
+  boom, a drop and a reel.
+- **Each fix on its own helps a little.** The plate gives 5.9 Hz, a kicker brace 6.7 Hz and a wall tie at the mast's
+  top 14.1 Hz.
+- **It takes all four parts together:**
+  - the base plate;
+  - the boom's back end tied to the wall, with its yaw held (two M6);
+  - the drop tied to the mast, which closes the frame;
+  - the reel's disc at 1/4 in. on four M6 instead of 3 mm.
+
+  With all four, the first mode is 33.6 Hz.
+- **The yaw restraint is worth 17.5 Hz.** With one M6 at the tie the first mode drops to 16.1 Hz.
+- **Mesh check.** 5 mm members and a 4 mm disc against 8 and 6 change the first four modes by 0.3–1.4 %.
+
+**Against the forcing**, the mast fails on separation:
+- Mode 1 (33.6 Hz, the reel flapping on the mast's side) is in the fans' and pump's band.
+- Modes 3 and 4 (47.1 and 67.2 Hz) are in the 46–72 Hz band.
+
+The consequence is small. The mast carries the process fiber to the collimator, not the beam, and the fiber from the
+reel to the head is slack and compliant. A reel ringing at 34 Hz shakes the fiber's jacket, not the spot. Not done:
+damping the reel (a sorbothane pad under the disc) or moving the reel to the wall.
+
+## 5. Stability: tip, push, sliding, earthquake and the cylinder rules
+
+**Rules** (read 2026-12-12; sources in `ft_stability.py`):
+
+- **IEC 61010-1:2010+A1:2016 clause 7.4.**
+  - (a) A 10° tilt in any direction.
+  - (b) 250 N or 20 % of the weight, whichever is less, pushed at the top, or at 2 m if the equipment is taller. This
+    applies to equipment at least 1 m tall and 25 kg, or floor-standing.
+
+  Doors and lids are tested closed; Sterling asked for them open too, so both are run. There is no "50 N or 10 %" test
+  in 61010-1.
+- **ASCE 7-22 chapter 13, at the Clyde Building.**
+  - [USGS](https://earthquake.usgs.gov/ws/building-codes/asce7-22/calculate?latitude=40.2470&longitude=-111.6480&riskCategory=III&siteClass=Default&title=x),
+    risk category III, site class default (read 2026-12-12): **Ss 1.50 g and S1 0.56 g**, so SMS 1.58 and SM1 1.16,
+    and **SDS 1.05, SD1 0.77, seismic design category D**.
+  - Fp = 0.4 SDS Ip Wp (Hf/Rμ)(CAR/Rpo), at least 0.3 SDS Ip Wp. At grade that is **0.315 W**.
+  - CB 154 is taken to be on the ground floor, which the record suggests but doesn't say. The upper bound, Hf 3.5 and
+    Rμ 1.3 as at a roof, is **0.754 W**, and is run too.
+  - 13.1.4 exempts positively attached components of 400 lb or less with their center of mass 4 ft or less up. The
+    loaded bench is 614 lb with its center of mass at 3.3 ft, so it must be anchored.
+  - Friction may not resist seismic forces (13.4).
+  - Anchors take Ω0p 2.0 and ASD (2.4.5); Simpson's ESR-2713 gives the allowable values.
+- **BYU and the fire code.**
+  - BYU's Laboratory and Chemical Safety Program, p. 62: each cylinder secured independently to a solid part of the
+    lab.
+  - BYU's chemical storage sheet: cylinders double fastened, to the wall or to a cabinet bolted to the floor.
+  - IFC 2024 5303.5.3 (Utah's code from 2026-07-01): secured against falling from contact, vibration or seismic
+    activity.
+
+<!-- stability-table -->
+| Item | Check | Value | Limit | Margin | Verdict |
+|---|---|---|---|---:|---|
+| machine on its bench | 10 deg tilt, doors closed | CoM 1005 mm high, 392 mm in from the nearest leg line | stays inside | 2.21 | **pass** |
+| machine on its bench | 10 deg tilt, doors and lid open | 382 mm in | stays inside | 2.16 | **pass** |
+| machine on its bench | push 250 N at 2.0 m (7.4 b), doors open, unanchored | 500 N m against 1044 N m | does not overbalance | 2.09 | **pass** |
+| machine on its bench | sliding under the 250 N push, unanchored | 250 N against mu W = 819 N | does not slide (mu 0.3 (est.)) | 3.28 | **pass** |
+| machine on its bench | ASCE 7 13.1.4 exemption | 614 lb, CoM 3.3 ft | <= 400 lb and <= 4 ft (so it must be anchored) | 0.65 | **not exempt** |
+| machine on its bench | earthquake, unanchored: overturning | Fp 860 N (0.315 W) at 1005 mm | (1 - 0.2 SDS) W d = 845 N m (and friction may not count (13.4)) | 0.98 | **fail** |
+| machine on its bench | earthquake, 4 x 3/8 in. Titen HD (2-1/2 in.) through clips on the legs | T 460 N, V 301 N an anchor | T 1868 N, V 1868 N (ESR-2713, seismic) (B7) | 3.19 | **pass** |
+| machine on its bench | the same anchors if CB 154 were at roof level (Hf 3.5, Rmu 1.3) | T 1530 N, V 720 N | T 1868 N, V 1868 N (Fp 0.754 W) | 1.05 | **pass** |
+| machine on its bench | the clips (B7) at the upper bound: the floor leg's bending | 61 MPa | 0.6 Fy = 149 MPa (A36, ASD) | 2.46 | **pass** |
+| machine on its bench | the clip's bolt bearing on the leg's walls, upper bound | 1691 N | 13465 N (2 x 2.4 d t Fu / 2.0) | 7.96 | **pass** |
+| IPG laser on the bench | 10 deg tilt | CoM 133 mm, 224 mm in | stays inside | 9.55 | **pass** |
+| IPG laser on the bench | push 98 N at its top (7.4 b does not require it: < 1 m tall) | 26.1 N m against 110 N m | does not overbalance | 4.21 | **pass** |
+| IPG laser on the bench | sliding under 98 N, no chocks | 98 N against 147 N | does not slide | 1.50 | **pass** |
+| IPG laser on the bench | earthquake, no chocks: sliding | Fp 155 N | (1 - 0.2 SDS) mu W = 116 N (and friction may not count (13.4)) | 0.75 | **fail** |
+| IPG laser on the bench | earthquake, the six chocks (B4), at the upper bound | 129 N a screw (two chocks, four screws) | E-Z Lok 400-4 pull-out 700 lb in mahogany / 4 = 778 N (lateral taken as a quarter of the published pull-out (est.)) | 6.01 | **pass** |
+| fiber mast, as drawn (2 brackets, one #10 wood screw each) | 250 N push at 2 m (61010's cap; the mast is part of the bench's assembly) | screw 5430 N | withdrawal 1530 N (NDS, C_D 1.6) | 0.28 | **fail** |
+| fiber mast on its base plate (B5) | the same push | bolt 1234 N | washer bearing 7563 N (Fc_perp 10.1 MPa) | 6.13 | **pass** |
+| fiber mast on its base plate (B5) | the same push: the mast's bending at its foot | 148 MPa | 241 MPa (6105-T5 yield) | 1.63 | **pass** |
+| fiber mast, as drawn | earthquake at the upper bound | screw 679 N | 1530 N | 2.25 | **pass** |
+| argon cylinder stand, loose | 10 deg tilt | CoM 678 mm, 89 mm in | stays inside | 0.75 | **fail** |
+| argon cylinder stand, loose | push 250 N at its top (floor-standing: 7.4 b applies) | 457 N m against 154 N m | does not overbalance | 0.34 | **fail** |
+| argon cylinder stand, 4 x 3/8 in. Titen HD (B6) | the same push | 627 N an anchor | 2558 N (static, 2-1/2 in.) | 4.08 | **pass** |
+| argon cylinder stand, 4 x 3/8 in. Titen HD (B6) | earthquake, at grade | 923 N an anchor | 1868 N (seismic, 2-1/2 in.) | 2.02 | **pass** |
+| argon cylinder stand, 4 x 3/8 in. Titen HD (B6) | earthquake, upper bound, 2-1/2 in. embedment | 2410 N an anchor | 1868 N | 0.78 | **fail** |
+| argon cylinder stand, 4 x 3/8 in. Titen HD (B6) | earthquake, upper bound, 3-1/4 in. embedment (specified) | 2410 N an anchor | 4092 N (THD37400H; drill the stand's 0.406 in. base holes out to 1/2 in.) | 1.70 | **pass** |
+| argon cylinders | BYU: each secured independently, double fastened | as drawn: one strap each, stand loose | two restraints each, stand bolted (BYU program p. 62; BYU storage sheet) | 0.50 | **fail** |
+| argon cylinders | BYU, fixed (B6) | strap + a chain each, stand anchored | two restraints each | 1.00 | **pass** |
+| argon cylinders, fixed (B6) | a cylinder's strap at the upper bound | 404 N | 5062 N (Justrite's strap rating) | 12.54 | **pass** |
+| control cabinet stand, as drawn (6 mm plates, no fasteners) | standing on its own | CoM x 513, plates end at x 467 | CoM over the plates (it tips forward under its own weight) | 0.66 | **fail** |
+| control cabinet stand on its base plates (B9) | standing on its own, before bolting | CoM x 513, the plates' toe at x 439 | CoM over the plates (so the plates are bolted down before the cabinet is hung) | 0.64 | **order: bolt first** |
+| control cabinet stand on its base plates (B9) | push 86 N at its top, door open, bolted | 365 N the far bolt | M8 8.8 through the top: 22 kN proof; washer 7.4 kN | 20.30 | **pass** |
+| control cabinet stand on its base plates (B9) | earthquake, at grade (Hf 1), door open: the far bolt | 495 N | 7.4 kN (washer on maple) | 14.95 | **pass** |
+| control cabinet stand on its base plates (B9) | earthquake, at grade (Hf 1): each upright's foot joint | 96 N m | 345 N m (slip of the brackets' T-nuts, est.) | 3.60 | **pass** |
+| control cabinet stand on its base plates (B9) | earthquake, upper bound (Hf 3.5, Rmu 1.3), door open: the far bolt | 1003 N | 7.4 kN (washer on maple) | 7.38 | **pass** |
+| control cabinet stand on its base plates (B9) | earthquake, upper bound (Hf 3.5, Rmu 1.3): each upright's foot joint | 194 N m | 345 N m (slip of the brackets' T-nuts, est.) | 1.78 | **pass** |
+
+(`ft_stability.py`. The margin is capacity over demand; for a tilt, the tangent of the tipping angle over tan 10°.)
+<!-- /stability-table -->
+
+**The assembly** is 278 kg: the bench, the machine and everything on the top. Its center of mass is at (−14, 95) mm,
+1,005 mm above the floor. Fp is 860 N at grade and 2,058 N at the upper bound.
+
+**Order of work.** Bolt the cabinet stand's plates down before the cabinet is hung: on its plates alone, before
+bolting, its center of mass is still past their toe.
+
+## 6. Decision 9: the braced T-slot frame, or a welded or doweled one?
+
+Round 3 asked: "the T-slot frame needs a low front diagonal, a back diagonal, a second bracket at each brace end and
+thick foot plates to reach 62 Hz, with little margin over the 60 Hz minimum. Build that and tap-test it, or go to a
+welded or doweled frame?" With the base frame and the real bench in the model, that 62 Hz doesn't hold.
+
+| Frame | Rigid base | On the anchored Global bench |
+|---|---|---|
+| T-slot as drawn, B10 braces | 46.5 Hz | **36.4 Hz** |
+| T-slot, B10 and every base and back-post joint doubled | 50.1 Hz | 35.4 Hz |
+| welded or doweled aluminum | 59.8 Hz | 37.9 Hz (3/4 in. Al plate in the top), 53.1 Hz (1 in. steel plate) |
+| welded steel | **70.1 Hz** | 54.1 Hz (1 in. steel plate), 53.3 Hz (2 in.) |
+
+(The first mode in which the spot moves on the bed by half the motion or more, with MK-09 at 7.14 kg. With its real
+10.37 kg: the T-slot as drawn gives 42.9 Hz on a rigid base and 35.7 Hz on the bench, and welded steel on a rigid base
+gives 66.9 Hz.)
+
+**What the FE says.** The frame isn't the limit on this bench; the bench is. Neither welding nor doweling the aluminum
+frame reaches 60 Hz on it, and a welded steel frame gets 54 Hz on a steel plate in the top. 60 Hz needs both a welded
+steel frame and a rigid stand: a welded steel machine stand with a thick steel top, or a pedestal, in place of the
+bench. That route wasn't priced here.
+
+**Recommendation.** Build the T-slot frame as drawn, with B10's braces, on the anchored bench for the first coupons.
+That is what the schedule supports, and nothing cheaper reaches 60 Hz. On arrival:
+
+1. Tap-test it on the bench ([`struct.md`](struct.md) 4c has the procedure), with the head mounted.
+2. Run the fans and the pump with an accelerometer on the head.
+3. Set the fans' PWM speeds away from the measured modes.
+4. Keep the pump and the chiller off the bench.
+
+If the tap test or the first tracks show the spot ringing, the fix that works is a welded steel frame on a rigid
+stand. More brackets, welding the aluminum or a plate in the bench top don't do it.
+
+## 7. Done and not done
+
+**Done:**
+
+- The bench, B1–B10 and the mast's drop tie and 1/4 in. disc are drawn in every state, listed in `parts.csv` and
+  clash-checked.
+- The gantry's FE on the real bench: 18 configurations, a mesh check, the forcing bands, and three runs with MK-09's
+  real 10.37 kg.
+- The mast's FE: 11 configurations and a mesh check.
+- Stability by IEC 61010-1 7.4, ASCE 7-22 chapter 13 with USGS's values, and BYU's and the fire code's cylinder rules.
+  Everything that failed as drawn is fixed and passes.
+
+**Not done:**
+
+- **Measure on site:**
+  - the wall's position behind the bench;
+  - the slab's thickness, against ESR-2713's minimum member thickness for the Titen HD anchors;
+  - whether CB 154 is at grade, which sets Hf.
+- **Ask BYU's EHS** to confirm the anchoring and the cylinder restraint.
+- **Model what is still missing:**
+  - #362's pivoted braces;
+  - damping and forced response, which need the forcing's amplitudes;
+  - the welded steel stand, which is only bounded here by a rigid base.
+- **The mast's first mode is in the fans' band.** Damping the reel or moving it to the wall is not done.
+- **Rerun outputs:** `fast_track.py`'s tables and the shop-hour estimate for B2's, B5's and B9's plates are not
+  regenerated, and `ft_checks.py`'s full run (every part against every part, the sweeps) isn't rerun.
+- **Check the 30-4336's gusseted joint (B9):** its 345 N·m slip capacity is an estimate. Check it against 80/20's data.
