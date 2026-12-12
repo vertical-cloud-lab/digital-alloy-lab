@@ -6,20 +6,22 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (07:20 UTC):** `gate.py` 1.2 with its stable API, the rule list, tests, a first `options.csv` built from
-prices already in the repo (each row keeps its own read time), and the 300 W hazard numbers for the box and for
-bought enclosures (`nhz.py`). Live vendor reads and the approval path come in the next pushes. Nothing here has been
-seen by BYU's Laser Safety Officer, EHS or Fire Marshal; it is a design gate, not an approval.
+**Status (07:50 UTC):** `gate.py` 1.5 with its stable API, the rule list and tests; `options.csv` v2 with 77 safety
+options, 62 of them priced from today's vendor reads ([`reads/`](reads)), each one checked by the gate; and the 300 W
+hazard numbers for the box and for bought enclosures (`nhz.py`); what assembling changes, the approval path in weeks,
+and the day-0 requests (written, not sent). Nothing here has been seen by BYU's Laser Safety Officer, EHS or Fire
+Marshal; it is a design gate, not an approval.
 
 ## Answer first
 
-- **FT-1 as drawn, at 300 W, fails 11 rules, and every one has a cheap fix.** The laser gaps are a floor that a
-  stalled beam can reach through the Ø100 window but nothing watches (LAS-13), a camera port with no stated OD
-  (LAS-03), no PL estimate (LAS-07), no eyewear OD at 1070 nm (LAS-14) and no signs (LAS-16). The argon gap is two
-  size-300 cylinders on one manifold, which can take CB 154 to 19.1 % O₂, with no alarm at the entry (GAS-01). The
-  code gaps are IFC 2024 §319's: the printer must be listed to UL 2011 or field-evaluated (POW-11), it needs an
-  operational permit (POW-12), and the powder needs combustibility data (POW-02). One circuit (1PA-12) is assigned to
-  the Mastrex MX120 on sheet E1.0 (ELE-02), and nothing yet makes the assembled machine "acceptable" to OSHA (ELE-08).
+- **FT-1 as drawn, at 300 W, fails 10 rules, and every one has a cheap fix.** The laser gaps are a floor that a
+  stalled beam can reach through the window (Ø90 clear) but nothing watches (LAS-13), a camera port with no stated OD
+  (LAS-03), no PL estimate (LAS-07) and no signs (LAS-16). FT-1's LG1 glasses read OD 7+ at 950–1080 nm today, so
+  eyewear passes. The argon gap is two size-300 cylinders on one manifold, which can take CB 154 to 19.1 % O₂, with
+  no alarm at the entry (GAS-01). The code gaps are IFC 2024 §319's: the printer must be listed to UL 2011 or
+  field-evaluated (POW-11), it needs an operational permit (POW-12), and the powder needs combustibility data
+  (POW-02). One circuit (1PA-12) is assigned to the Mastrex MX120 on sheet E1.0 (ELE-02), and nothing yet makes the
+  assembled machine "acceptable" to OSHA (ELE-08).
 - **`baseline()` is FT-1 with those fixes, and it passes.** Area runs describe only what their option changes and
   merge it onto the baseline with `with_changes()`.
 - **Utah enforces the 2024 IFC since July 1, 2026** (HB 45, 2026). Its §319 makes any LPBF on argon "industrial"
@@ -30,6 +32,28 @@ seen by BYU's Laser Safety Officer, EHS or Fire Marshal; it is a design gate, no
 - **§319.3.12 limits industrial AM to occupancies "associated with manufacturing operation".** CB 154 is a
   university lab. This applies to every LPBF, bought or assembled, so it doesn't move a design off the front, but it
   is the first question for the Fire Marshal.
+- **FT-1's safety items with the fixes cost an expected $16,438 (range $11,136–33,971, tax and shipping in).** The
+  parts are $8,138 ($7,536–8,971) and all arrive within 14 days of ordering (17 at worst). The longest is the NoIR camera
+  window, which is made to order; Kentek's ACR-A5151G has the same rating at 1070 nm, is in stock, and costs $61
+  against $203. The rest is the field evaluation (an estimated $2,500–20,000), a new circuit and the exhaust run, all
+  estimates ([`out/bundles.json`](out/bundles.json)). As drawn, without the fixes, it is $8,364.
+- **Approvals, not parts, set the time to first print.** With a 4-week build, the gate's estimate is 9 weeks to first
+  print for the assembled machine (6.5 if the field evaluation is booked during procurement), against 5 for a machine
+  listed to UL 2011 and certified Class 1 by its maker. Every one of these numbers is an estimate (see "What
+  assembling, rather than buying, changes").
+- **CB 154 already has** the LC Technology glovebox, the explosion-proof vacuum on its 35 CFM air line, cylinder
+  racks from the atomizer's work order (if a place is free) and the building exhaust close by. The containment
+  enclosure's dehumidifier air doesn't count as argon dilution: one size-300 cylinder released into it leaves 16.1 % O₂.
+- **Seven ready-made swaps fail the gate:** a fiber-marker cover (no OD, no Class 1, thin walls), Thorlabs fabric
+  panels at 300 W, OD 5 glasses (they cover 30 W alignment, not the full beam), a key switch whose key comes out in ON,
+  a window film whose OD at 1070 nm isn't established, a flow orifice after the regulator (at cylinder pressure it
+  passes ~3,600 L/min), and a 3 psig line relief used as the box's relief.
+- **No seller publishes a price for a Class 1 enclosure rated for 300 W.** Building one from LSI's rated hardwall
+  sheets (4,000 W/cm² for 100 s) costs an expected $2,756 and arrives in about 9 days, if every wall is at least 0.3 m
+  from the focus.
+- **FT-1's calorimetric beam dump (L9, EKSMA 990-0820) is out of stock.** Thorlabs' LB2L ($507.50, 500 W with water)
+  ships today.
+
 
 ## How the other runs call it
 
@@ -52,11 +76,24 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
 - `gate.bought_machine(name, listed_ul2011=..., class1_certified=..., interlock_pl=..., window_od_1070=...)` (1.2)
   describes a commercial machine from what its maker documents; anything left as `None` fails closed. An unlisted
   machine with no documents fails LAS-03, LAS-07 and LAS-13 and still needs a field evaluation.
+- [`out/option-gate.json`](out/option-gate.json) lists, for each safety option, the `with_changes()` dict that puts it
+  into a design and the gate's verdict, e.g. `gate.with_changes(json["options"]["SAF-ENC-LSI-HARDWALL"]["changes"])`.
+- 1.3: eyewear must cover the full beam unless `service.alignment_power_hw_limited` is true (a software power cap
+  doesn't count), and `gas.supply.max_release_lpm` means the release with the regulator failed open.
 - `gate.laser_numbers(power_w=...)`, `gate.beam_irradiance_w_cm2(power_w, distance_m)` (1.2),
   `gate.o2_after_release(...)`, `gate.o2_steady(...)` give the arithmetic. Windows and panels may carry a rating
   (`rated_w_cm2`, `rated_s`; 1.2): one that can see the direct or specular beam passes only if its rating covers the
   beam's irradiance at its distance for 100 s.
 - The design schema is at the top of [`gate.py`](gate.py). The API is version 1.x: names and return shapes stay.
+- Versions (the API hasn't changed since 1.0; later versions add keys and change estimates):
+  - 1.1: `parallel` / `after_assembly` and `first_print_weeks()`.
+  - 1.2: `bought_machine()`, window and panel ratings, and a pre-booked field evaluation.
+  - 1.3: eyewear covers the full beam, and the meaning of `max_release_lpm` is fixed.
+  - 1.4: wider approval estimates after Edison's query, and `LSO_CUSTOM` for a lab-built enclosure.
+  - 1.5: `LSO_CUSTOM` is reported under the key `LSO`, with `"variant": "LSO_CUSTOM"`, so callers that group needs by
+    key (the optimizer's `gatelink.needs_weeks`) still count it. Need keys are always from `gate.NEED_KEYS`.
+  
+  [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
   (with `"_merge_onto_baseline": true` to merge it).
 - Tests: `python desktop-lpbf/pareto/safety/test_gate.py`.
@@ -65,7 +102,8 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
 
 Each rule's source, and how it was read. Public sources were read on 2026-12-12. **Not read:** BYU's laser-safety
 program page (BYU login), ANSI Z136.1 and Z136.9, IEC 60825-1 and -4, ISO 13849-1 and 14119, NFPA 660/484/652/77,
-NFPA 79, UL 508A and UL 2011 (all paywalled or behind an account), and IFC 2024 §5307 (ICC's page returned 403).
+NFPA 79, UL 508A and UL 2011 (all paywalled or behind an account), and IFC 2024 §5004.3 (ICC's page returned 403).
+IFC 2024 §319 and §5307 were read through the 2025 California Fire Code, which carries the model code's text.
 Their working parts come from university manuals, PR 266's source log, makers' data sheets and code summaries, as
 the "How it was read" column says.
 
@@ -85,11 +123,11 @@ the "How it was read" column says.
 | LAS-11 | laser | The laser has a remote interlock connector, and the chain is wired into it. | [21 CFR 1040.10(f)(3) remote interlock connector](https://www.law.cornell.edu/cfr/text/21/1040.10) | read |
 | LAS-12 | laser | An emergency stop removes laser enable, motion and heat. | NFPA 79 §10.7 / ISO 13850 (paywalled, not read); PR 266 safety.md §4.4 | not read (paywalled) |
 | LAS-13 | laser | A stalled or misdirected beam can't burn out: every surface reachable through the process window is thick metal (>= 6 mm Al, >= 3 mm steel or Cu) or watched by a stray-beam sensor in the safety chain. | IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; MIT stray-beam thermistors (Griggs et al. 2022, via Edison) | secondary |
-| LAS-14 | laser | Service with the guard open is Class 4: eyewear OD at 1070 nm >= the alignment power's OD, a temporary controlled area and a written SOP (alignment with the guide laser or the lowest stable power). | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.4 (controlled area), §4.6 (PPE), alignment procedures; ANSI Z136.9-2013 (manufacturing environments; paywalled, not read) | secondary |
+| LAS-14 | laser | Service with the guard open is Class 4: eyewear OD at 1070 nm >= the full beam's OD (the alignment power's OD only if a hardware cap holds the laser there), a temporary controlled area and a written SOP (alignment with the guide laser or the lowest stable power). | ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.4 (controlled area), §4.6 (PPE), alignment procedures; ANSI Z136.9-2013 (manufacturing environments; paywalled, not read) | secondary |
 | LAS-15 | laser | The laser is registered with BYU's laser safety program before first light. | [BYU Risk Management and Safety, Laser Safety program (page needs a BYU login; not read)](https://risk.byu.edu/ehs/shp/laser-safety) | not read (login) |
 | LAS-16 | laser | Warning signs and labels are on the machine and at the room or area entry. | [21 CFR 1040.10(g) labels; ANSI Z136.1-2022 (paywalled; working parts read through university manuals: NIU, Stanford) §4.7 signs](https://www.law.cornell.edu/cfr/text/21/1040.10) | read (CFR) |
-| GAS-01 | gas | Where a release can make the space O2-deficient, a fixed O2 monitor alarms at 19.5 % or higher, audibly and visibly inside and at the entry, and its relay closes the argon supply. | [IFC 2024 §319.3.9 -> §5307 (ventilation or gas detection for asphyxiant gases; §5307 text not read, ICC page 403); OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.9); §5307 not read |
-| GAS-02 | gas | A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. | OSHA 29 CFR 1910.134(b); IFC 2024 §5307 (not read); program rule from PR 266 safety.md §5 (LBNL effects table) | secondary |
+| GAS-01 | gas | Where a release can make the space O2-deficient, a fixed O2 monitor alarms at 19.5 % or higher, audibly and visibly inside and at the entry, and its relay closes the argon supply. | [IFC 2024 §319.3.9 -> §5307.2: ventilation per §5004.3 (not read), or a gas detection system or approved O2-depletion alarm, audible and visible in the room (§5307.2.1); OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-53-compressed-gases/section-5307-compressed-gases-not-otherwise-regulated) | read (§319.3.9; §5307 via the 2025 California Fire Code) |
+| GAS-02 | gas | A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation. | OSHA 29 CFR 1910.134(b); IFC 2024 §5307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md §5 (LBNL effects table) | secondary |
 | GAS-03 | gas | Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it >= 19.5 % through a whole build. | [IFC 2024 §319.3.9 (ventilation); FT-1 day-0 plan (exhaust to the building exhaust)](https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing) | read (§319.3.9) |
 | GAS-04 | gas | Cylinders are secured against falling, with a regulator rated for the cylinder and the gas (CGA 580 for argon); use the smallest cylinder that does the job. | IFC 2024 §5303.5.3 (not read); BYU chemical hygiene plan (smallest cylinder, strap or chain; read by PR 266) | secondary |
 | GAS-05 | gas | The chamber can't be pressurized past its rating: a rated relief, a vent that can't be closed, or a pressure switch in the supply chain. | Design rule (FT-1 README: blocked exhaust takes the box from +10 to +22 mbar in 0.23 s; structural FEA, door opens at +22 mbar) | repo |
@@ -125,10 +163,9 @@ the "How it was read" column says.
 <!-- BEGIN asdrawn -->
 | Rule | Why FT-1 as drawn fails | Fix in `baseline()` (option id) |
 |---|---|---|
-| LAS-03 | camera port: OD at 1070 nm not specified | camera port window with OD >= 6 at 1070 nm behind a baffle so it sees no specular beam, or a camera housing that covers the port with tools [SAF-WIN-CAM] |
+| LAS-03 | camera port: OD at 1070 nm not specified | camera-port window with OD >= 6 at 1070 nm (NoIR YAGW125: OD 7+, rated 300 W/cm² for 100 s) behind a baffle so it sees no direct or specular beam, or a camera housing that covers the port with tools [SAF-WIN-CAM] |
 | LAS-07 | achieved PL for the guard function not estimated | estimate the achieved PL for the lid function (one D4NS with fault exclusion + G9SE-201 -> PL d) and record it |
 | LAS-13 | surfaces reachable through the window are 'unknown': add a thick beam-catch plate or a stray-beam sensor in the chain | run the CAD's beam-hit check over the card's full ±88.9 mm field through the Ø90 window; if the feed tube or the floor in front of the deck is reachable, add a 1/4 in. 6061 beam-catch strip over them [SAF-BEAMCATCH] |
-| LAS-14 | eyewear OD at 1070 nm or the alignment power not specified | eyewear with OD >= 5 at 1070 nm (the LG1's OD checked, or OD 7+ eyewear) [SAF-EYEWEAR] |
 | LAS-16 | no signs or labels | Class 4 signs and labels [SAF-SIGNS] |
 | GAS-01 | a full release (19.0 m3) takes the space to 19.1 % O2 and the fixed monitor is missing or incomplete (alarm >= 19.5 %, entry alarm, relay closing the supply) | horn/strobe at the entry on the OX-6's relay [SAF-O2-STROBE] |
 | POW-02 | no combustibility data planned | send published AlSi10Mg combustibility data to the Fire Marshal (test only if asked) |
@@ -143,20 +180,290 @@ the "How it was read" column says.
 |---|---|---|---|
 | Measure accessible emission at every seam and window at full power (power meter), with the LSO | lab + LSO | 0.2 / 0.5 / 1 | after assembly (in series) |
 | Write the Class 4 service/alignment SOP and the operating SOP (template from BYU's metal-AM lab) | lab | 0.5 / 1 / 2 | in parallel with ordering and assembly |
-| BYU laser safety program: register the laser, approve the SOP and service rules, walk through before first light | BYU RMS (laser safety) | 1 / 2 / 4 | in parallel with ordering and assembly |
+| BYU laser safety program for a lab-built Class 1 enclosure: design review of the enclosure, interlocks and windows, registration, SOP and service rules (the measurement is a separate step after assembly) | BYU RMS (laser safety) | 1 / 3 / 8 | in parallel with ordering and assembly |
 | Connect the machine's exhaust to the building exhaust (duct and a flow check) | BYU Physical Facilities | 1 / 3 / 6 | in parallel with ordering and assembly |
 | Dust hazard analysis for the powder, the machine and its filter (NFPA 660 Ch. 7) | lab + EHS | 1 / 3 / 6 | in parallel with ordering and assembly |
 | EHS confirms its aluminum approval covers this machine's powder steps, PPE and storage | BYU RMS (EHS) | 1 / 2 / 4 | in parallel with ordering and assembly |
 | Powder combustibility data for the fire code official (IFC §319.3.4): published AlSi10Mg data if accepted, else a lab test (Kst, MIE) | lab / test lab | 0 / 2 / 8 | in parallel with ordering and assembly |
 | Respirator medical clearance and fit test in BYU's respiratory protection program | BYU RMS | 1 / 2 / 4 | in parallel with ordering and assembly |
-| Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), requested after assembly: scheduling, the visit, and rework if it fails | an NRTL or NFPA 790 field evaluation body, booked by BYU | 1.5 / 3 / 8 | after assembly (in series) |
+| Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), requested after assembly: scheduling, the visit, and rework if it fails | an NRTL or NFPA 790 field evaluation body, booked by BYU | 2 / 4 / 12 | after assembly (in series) |
 | IFC §319.3.1 operational permit and the §319.3.12 occupancy reading from the fire code official | BYU Fire Marshal Office | 1 / 3 / 8 | in parallel with ordering and assembly |
 | Facilities confirms an assigned CB 154 circuit is free | BYU Physical Facilities | 0.5 / 1 / 2 | in parallel with ordering and assembly |
 | New branch circuit in CB 154 (revision to work order R4939) | BYU Physical Facilities | 2 / 4 / 8 | in parallel with ordering and assembly |
 | OSHA 1910.399 custom-equipment test record: grounding continuity, insulation, interlock proof tests | lab | 0.2 / 0.5 / 1 | after assembly (in series) |
 
-The longest approval track runs 4 weeks (range 2–8) alongside ordering and assembly; after assembly the steps add 4.0 weeks (range 1.9–10).
+The longest approval track runs 4 weeks (range 2–8) alongside ordering and assembly; after assembly the steps add 5.0 weeks (range 2.4–14).
 <!-- END asdrawn -->
+
+## What assembling, rather than buying, changes
+
+**Approval time decides time to first print more than parts do.** The safety parts arrive within 14 days, while the
+approvals run 4 weeks alongside ordering and then up to 5 weeks after assembly (gate 1.5, all estimates; no BYU office
+publishes a timeline, and Edison's literature query found no published timelines either):
+
+<!-- BEGIN routes -->
+| Route | Gate | Approvals alongside ordering and assembly, weeks | After assembly, in series, weeks | First print, weeks, if the build or delivery takes 3 / 4 / 6 weeks |
+|---|---|---|---|---|
+| Assembled (FT-1 with the fixes); field evaluation requested after assembly | pass | 4 (2–8) | 5 (2.4–14) | 9 (5.4–22) |
+| Assembled; field evaluation booked during procurement | pass | 4 (2–8) | 2.5 (0.9–8) | 6.5 (3.9–16) |
+| Bought, listed to UL 2011, Class 1 certified by its maker (interlock PL d, window OD 7 documented) | pass | 4 (2–8) | 1 (0.5–2) | 5 (3.5–10) |
+| Bought, not listed, maker documents Class 1, PL d and window OD; field evaluation booked during procurement | pass | 4 (2–8) | 2.5 (1–8) | 6.5 (4–16) |
+| Bought, not listed, nothing documented | **fail** LAS-03, LAS-07, LAS-13 | 4 (2–8) | 4.5 (2.2–13) | 8.5 (5.2–21) |
+<!-- END routes -->
+
+The parallel track is set by the new CB 154 circuit (2–8 weeks), the LSO's review of a lab-built enclosure and the
+fire permit (1–8 weeks each). After assembly come the field evaluation, the Class 1 measurement and the OSHA test
+record, one after another. Holidays are not counted. To get near the 3-week goal, the assembled route needs every
+parallel request sent on day 0, before ordering ([`day0/requests.md`](day0/requests.md)), and the field evaluation booked
+during procurement. Even then the expected first print is 6.5 weeks, past the 6-week threshold, unless the Fire Marshal
+accepts something faster than a full field evaluation (for example a technical report under IFC 104.2.2) or answers
+sooner than these estimates.
+
+**A ready-made route makes these easier:**
+
+- **Listing (POW-11, ELE-08).** A machine listed to UL 2011 needs only its installation checked, an estimated 0.5–2
+  weeks, and OSHA accepts it by its listing (1910.399). An assembled machine needs a field evaluation by an approved
+  agency, an estimated $2,500–20,000 and 2–12 weeks after assembly (0.5–6 if booked ahead), and any later change may
+  need re-evaluation.
+- **Class 1 (LAS-02).** The maker certifies the machine under 21 CFR 1040.10, usually through Laser Notice 56's IEC
+  60825-1 route, and files the product report. An assembled machine is Class 1 only by design: the LSO reviews the
+  enclosure, then we measure every seam and window at full power after assembly.
+- **Interlocks (LAS-05 to LAS-08).** A maker's chain comes validated, but only if the maker states its PL and
+  category in writing; `bought_machine()` fails an undocumented chain. We validate our own D4NS + G9SE chain (PL d
+  estimate) and keep its proof tests.
+- **Windows and walls (LAS-03, LAS-13).** A maker documents the window OD and the enclosure rating. We buy rated
+  parts (NoIR window, 6061 beam catch) and show the beam can't reach anything else.
+
+**An assembled route makes these harder:**
+
+- the field evaluation comes after assembly, so it sits on the schedule's critical path;
+- the LSO reviews a lab-built enclosure in 1–8 weeks, against 1–4 weeks for a certified one (Edison: 2–8+ against
+  1–4, practice-based);
+- the OSHA 1910.399 test record and the ISO 13849-2 validation of the safety chain are our work.
+
+**These don't change with the route:**
+
+- **Occupancy (§319.3.12).** IFC 2024 allows industrial AM only in the occupancy groups associated with manufacturing.
+  CB 154 is a university lab, so the Fire Marshal's reading of §319.3.12 could block both routes.
+- **The rest of the fire code:** the §319.3.1 operational permit, the dust hazard analysis (NFPA 660), and combustibility
+  data for the powder (§319.3.4).
+- **Gas:** room O₂ monitoring with an entry alarm and supply shutoff. IFC §5307.2 asks for ventilation per §5004.3, or
+  an approved O₂-depletion alarm with audible and visible alarms in the room (§5307.2.1).
+- **Powder and people:** one argon cylinder connected at a time, Class D extinguishing agent, respirators, and LSO
+  registration.
+
+A bought machine without a US listing needs the same field evaluation as an assembled one, and it fails LAS-03, LAS-07
+and LAS-13 until its maker documents its window OD, interlock PL and Class 1 rating (last row of the table).
+
+**FDA (21 CFR 1040.10) for an in-house build: not settled.** §1040.10(a) covers laser products "manufactured or
+assembled after August 1, 1976" (read on law.cornell.edu). We found no exemption for a university's own builds. DOE's
+guidance (Woods et al. 2023, [doi:10.2351/7.0001452](https://doi.org/10.2351/7.0001452), via Edison) records an in-house
+provision for DOE facilities only. Edison also said that FDA Laser Notice 50 covers research builds. That is wrong:
+Laser Notice 50 was about conformance with IEC 60825-1 and 60601-2-22, and FDA withdrew it on 2024-12-31 in favor of
+[Laser Notice 56](https://www.fda.gov/radiation-emitting-products/laser-products-and-instruments/notices-laser-industry).
+The question goes to the LSO (day 0).
+
+The full Edison answer, its references and the whole trajectory are in
+[`desktop-lpbf/edison/pareto-safety-approval/`](../../edison/pareto-safety-approval). It is useful for the DOE laser
+guidance and the NFPA 484 committee record. Its field-evaluation price ($5,000–25,000+) and its timelines are its own
+practice-based estimates, with no source.
+
+## Ready-made safety parts (`options.csv`)
+
+Every row of [`options.csv`](options.csv), grouped. **Role**: FT-1 = in FT-1 as drawn; fix = one of the gate's fixes;
+**have** = CB 154 or the lab already has it; alt = an alternative in the same group; other area = counted in another
+area's BOM. **Gate**: the option merged onto `baseline()` and checked by `gate.py` (the changes and the verdict for each
+are in [`out/option-gate.json`](out/option-gate.json), so another run can merge the same option into its design).
+Costs include 7.45 % Provo sales tax and shipping (estimated where the seller showed none); lead days run from the order
+to the part at BYU. "quote" means the price was read on the seller's page (the date links to it); each row's stock or
+lead text is in the CSV's notes.
+
+<!-- BEGIN options -->
+| Option | Group | Role | What | Vendor, part | Cost, expected (range) | Lead days, expected (range) | Gate | Price from |
+|---|---|---|---|---|---|---|---|---|
+| SAF-SW-D4NS | interlock_switch | FT-1 | Direct-opening tongue safety switches, 2NC/1NO, with operation keys: one on the lid, one on the beam tube | Digi-Key: Omron D4NS-2CF + D4DS-K1 (x2) | $248 ($246–$253) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.digikey.com/en/products/detail/omron-automation-and-safety/D4NS-2CF/4077954) |
+| SAF-SW-INCH | interlock_switch | alt | Tongue interlock switches, 1NO+2NC, with keys (lid and beam tube) | AutomationDirect: IDEM INCH-3-223001 + 140180 key (x2) | $141 ($131–$146) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.automationdirect.com/adc/shopping/catalog/safety/interlock_safety_switches/tongue_interlock_safety_switches/inch-3-223001) |
+| SAF-SW-RFID | interlock_switch | alt | RFID-coded non-contact interlocks with actuators (lid and beam tube) | Digi-Key: Banner SI-RFDT-LP8 + SI-RF-A (x2) | $476 ($474–$481) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.digikey.com/en/products/detail/banner-engineering-corporation/SI-RFDT-LP8/10652893) |
+| SAF-SW-LOCK | interlock_switch | alt | Guard-locking switch on the lid (power to unlock) | Digi-Key: Banner SI-LS42DMI | $448 ($446–$453) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.digikey.com/en/products/detail/banner-engineering-corporation/SI-LS42DMI/10654761) |
+| SAF-RELAY-G9SE | safety_relay | FT-1 | Safety relay, 2 safety outputs, manual reset, into the YLR's two hardware interlock loops | Digi-Key: Omron G9SE-201 (24 VDC) | $306 ($241–$311) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.digikey.com/en/products/detail/omron-automation-and-safety/G9SE-201/7495167) |
+| SAF-RELAY-DOLD | safety_relay | alt | Safety relay, 3 NO safety outputs, 2-channel | AutomationDirect: Dold LG5925-48-61-24 | $164 ($154–$169) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.automationdirect.com/adc/shopping/catalog/safety/safety_relay_modules/2-channel_e-stop_-z-_safety_gate_relays/lg5925-48-61-24) |
+| SAF-RELAY-SCR21 | safety_relay | alt | Safety relay, 2 NO safety outputs, 2-channel | AutomationDirect: SCR21-280001 | $200 ($190–$205) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.automationdirect.com/adc/shopping/catalog/safety/safety_relay_modules/2-channel_e-stop_-z-_safety_gate_relays/scr21-280001) |
+| SAF-CTRL-SC10 | safety_relay | alt | Small safety controller (10 inputs): lid, beam tube, E-stop, key and the O2 monitor's relay in one unit | Digi-Key: Banner SC10-2ROE | $685 ($683–$690) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.digikey.com/en/products/result?keywords=SC10-2ROE) |
+| SAF-INTERLOCK-STATION | interlock_station | FT-1 | Interlock station: 2NC E-stop, master key switch (key out only in OFF), RESET button, amber EMISSION lamp, 3-color stack light, IDEC box and wiring | Digi-Key / AutomationDirect: IDEC XW1E-BV402M-R + Omron A22TK-2LL-02-K01 + Eaton E22HL9X4 + Banner TL50GYRQ + RESET pushbutton + IDEC FB3W box | $799 ($719–$895) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.digikey.com/en/products/detail/idec/XW1E-BV402M-R/8344267) |
+| SAF-KEY-GCX1420 | interlock_station | alt | Cheap 22 mm key selector switch | AutomationDirect: GCX1420 | $36 ($26–$41) | 5 (3–7) | **fail** | [quote, 2026-12-12](https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/selector_switches/gcx1420) |
+| SAF-BIMETAL | beam_watch | FT-1 | Stray-beam backstop: 4 bimetal NC 75 °C switches on the beam tube and window ring, in the safety chain | Digi-Key: Sensata-Airpax 67L075 x 4 | $40 ($35–$43) | 5 (3–9) | pass | [quote, 2026-12-11](https://www.digikey.com/en/products/detail/sensata-airpax/67L075/1631974) |
+| SAF-BEAMCATCH | beam_catch | fix | Beam-catch strip: 1/4 in. 6061 over the box floor and the argon feed tube in front of the deck (y -77.5 to the wall), plus one more 67L075 on it, if the CAD's full-field beam-hit check finds them reachable | McMaster / Speedy Metals: 6061 plate 1/4 x 3 x 12 in. + 67L075 | $58 ($27–$117) | 4 (2–7) | pass | estimate |
+| SAF-WIN-CAM | camera_window | fix | Camera-port window, OD 7+ at 850-1100 nm, rated 300 W/cm² for 100 s at 1070 nm, 12 x 12 in. acrylic cut to the port, behind a baffle so it sees no direct or specular beam | NoIR LaserShields: YAGW125-1 (12 x 12 in., 0.125 in.) | $203 ($198–$213) | 14 (10–17) | pass | [quote, 2026-12-12](https://www.noirinsight.com/yagw125) |
+| SAF-WIN-KENTEK | camera_window | alt | Camera-port window, OD 7 at 1064 and 1070 nm, rated 3,000 kW/m² (300 W/cm²) for 100 s at 1070 nm (EN 60825-4 T2), 6 x 6 in. acrylic, 3.2 mm, cut to the port, behind the baffle | Kentek: ACR-A5151G (6 x 6 in.) | $61 ($56–$71) | 10 (9–11) | pass | [quote, 2026-12-12](https://www.kenteklaserstore.com/acr-a5151g-laser-safety-window) |
+| SAF-WIN-LS11 | camera_window | alt | Camera-port window, OD > 7 at 1064 and 1070 nm, EN 207 D LB6 at 790-1080 nm (a 5 s test, not 100 s), 100 x 200 mm polymer, 3 mm, behind the baffle | Edmund Optics: LS11 #29-377 | $153 ($148–$163) | 8 (7–10) | pass | [quote, 2026-12-12](https://www.edmundoptics.com/p/laser-safety-window-ls11-ml1-100-x-200mm/53138/) |
+| SAF-WIN-LSI438 | camera_window | alt | Laser window, OD 7+ at 1060-1100 nm, 12 x 12 in. acrylic (no power rating: diffuse views only) | Laser Safety Industries: 100-438-001 | $236 ($231–$246) | 8 (5–10) | pass | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-window-acrylic-438-diode-ir-fiber) |
+| SAF-WIN-KG5 | camera_window | alt | KG-5 laser glass, OD 6+ at 1000-1086 nm, 6.5 x 6.5 in., 3.2 mm | Phillips Safety: POL-KG5-0-165X165 | $664 ($654–$679) | 14 (7–28) | pass | [quote, 2026-12-12](https://phillips-safety.com/shop/laser/laser-safety-windows/glass-laser-window/kg-5-laser-glass-window/) |
+| SAF-WIN-FILM | camera_window | alt | 1064 nm window film, 0.5 m x 1 m (water-adhered onto polycarbonate) | OptoSigma: YLC-1Plus(0.5M) | $865 ($855–$880) | 18 (14–21) | **fail** | [quote, 2026-12-12](https://www.optosigma.com/us_en/laser-shield-window-film-266-355nm-808nm-12um.html) |
+| SAF-ENC-LSI-HARDWALL | laser_enclosure | alt | Class 1 enclosure built from rated sheets: 5 LSI hardwall sheets (24 x 36 x 0.125 in., 4,000 W/cm² for 100 s at 1064 nm) on a T-slot frame, interlocked door, a NoIR window, every wall >= 0.3 m from the focus | Laser Safety Industries + NoIR + (T-slot supplier): 100-SW-001 24x36 x5 + YAGW125-1 + frame and hinges | $2,756 ($2,458–$3,182) | 9 (5–14) | pass | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-hardwall-barrier-material-sheets) |
+| SAF-ENC-CLASS1-BOUGHT | laser_enclosure | alt | A Class 1 enclosure certified by its maker for >= 300 W (e.g. Lasermet Laser Castle Lite or Active Lucas table-top) | Lasermet (quote only): (quote) | $13,694 ($5,135–$33,735) | 56 (28–84) | pass | [estimate, 2026-12-12](https://www.lasermet.com/us/?p=500) |
+| SAF-ENC-ENGRAVER-COVER | laser_enclosure | alt | Fiber-marker protective enclosure with LED light (sheet steel, no stated OD or Class 1 rating) | Cloudray: FM14LPCLFA1-USA | $381 ($381–$381) | 8 (5–10) | **fail** | [quote, 2026-12-12](https://www.cloudraylaser.com/products/cloudray-lasersafe-enclosure-with-led-light-avaliable-for-all-litemarker) |
+| SAF-FABRIC-THORLABS | laser_enclosure | alt | Laser-safety fabric panels for rail enclosures, EN 12254 D AB6 at 1050-1400 nm | Thorlabs: LPCE21B + LPCEF fastener kit | $178 ($168–$183) | 5 (3–7) | **fail** | [quote, 2026-12-12](https://www.thorlabs.com/laser-safety-fabric-panels-for-optical-enclosures) |
+| SAF-BARRIER-NEWPORT | service_area | alt | Portable laser barrier, 2 folding panels 99 x 83 in., 2,500 W/cm² for 100 s, for the service controlled area | MKS Newport: PLSP-02 | $4,097 ($4,047–$4,197) | 38 (35–42) | pass | [quote, 2026-12-12](https://www.newport.com/f/laser-safety-barriers) |
+| SAF-CURTAIN-LSI | service_area | alt | Laser curtain 60 x 84 in., 575 W/cm² for 100 s at 1064 nm, Class 4 sign sewn in (frame extra) | Laser Safety Industries: 100-85-PNL-5'x7'-575w-standard | $764 ($744–$784) | 6 (4–8) | pass | [quote, 2026-12-12](https://lasersafetyindustries.com/products/laser-safety-curtain-575-w-cm2) |
+| SAF-DUMP-EKSMA | beam_dump | other area | 1 kW water-cooled beam dump for the calorimetric power check (FT-1's L9) | EKSMA Optics: 990-0820 | $454 ($434–$484) | 42 (28–70) | pass | [quote, 2026-12-12](https://www.eksmaoptics.com/p/water-cooled-beam-dump-990-0820/94) |
+| SAF-DUMP-LB2L | beam_dump | other area | Water-cooled beam dump, 500 W at 1 L/min (250 W on the LK220 chiller) | Thorlabs: LB2L | $560 ($545–$570) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.thorlabs.com/beam-blocks-and-traps) |
+| SAF-DUMP-OPHIR | beam_dump | other area | Fan-cooled 500 W beam dump, 50 mm aperture (no water) | MKS Ophir: BDFL500A-BB-50 (7Z17200) | $1,045 ($1,025–$1,065) | 60 (56–63) | pass | [quote, 2026-12-12](https://www.ophiropt.com/en/f/bdfl500a-bb-50-beam-dump) |
+| SAF-EYEWEAR | eyewear | FT-1 | Laser safety glasses, OD 7+ at 950-1080 nm (2 pairs) | Thorlabs: LG1 x 2 | $467 ($467–$482) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.thorlabs.com/certified-laser-safety-glasses?pn=LG1) |
+| SAF-EYEWEAR-NYG3 | eyewear | alt | Laser safety glasses, OD 7+ at 950-1080 nm (2 pairs) | MKS Newport: N-YG3-34 x 2 | $440 ($430–$445) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.newport.com/p/N-YG3-34) |
+| SAF-EYEWEAR-MSE | eyewear | alt | Laser safety glasses, OD 8+ at 900-1100 nm (2 pairs) | MSE Supplies: LSADY-3A x 2 | $468 ($458–$473) | 6 (4–8) | pass | [quote, 2026-12-12](https://msesupplies.com/products/mse-pro-laser-safety-glasses-900-1100nm-od-8) |
+| SAF-EYEWEAR-IPG | eyewear | alt | IPG laser safety glasses, OD 7 at 1070 nm (2 pairs) | IPG Photonics online store: CMMIXXX0005982PX x 2 | $440 ($430–$445) | 10 (7–12) | pass | [quote, 2026-12-12](https://shop.ipgphotonics.com/laser-safety-glasses-lightweight-universal-fit-cmmixxx0005982px) |
+| SAF-EYEWEAR-OD5 | eyewear | alt | YAG glasses rated OD 5+ at 835-1095 nm (2 pairs) | Phillips Safety: LS-YAG-OTG x 2 | $343 ($333–$348) | 10 (5–15) | **fail** | [quote, 2026-12-12](https://phillips-safety.com/shop/laser/laser-safety-glasses/yag/yag-laser-safety-glasses-otg/) |
+| SAF-SIGNS | signs | fix | Class 4 danger sign for the area entry (ANSI Z535) and invisible-radiation labels on the machine | Thorlabs + Safetysign.com: LSS10D4 + 3 x 50101 labels | $93 ($91–$98) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.thorlabs.com/illuminated-laser-safety-signs) |
+| SAF-SIGN-LIT | signs | alt | Illuminated entry sign box (LED) with an interlock jack, lit while the guard is open for service | Thorlabs: LSS10 (+ LSS10D4 sign) | $511 ($501–$516) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.thorlabs.com/illuminated-laser-safety-signs) |
+| SAF-O2-ROOM | o2_room | FT-1 | Fixed room O2-deficiency monitor, 0-25 %, alarm at 19.5 %, two relays (one holds K4, which feeds both argon valves) | JMAC Supply: Macurco OX-6 | $595 ($595–$595) | 5 (3–7) | pass | [quote, 2026-12-12](https://jmac.com/Macurco_OX_6_p/macurco-ox-6.htm) |
+| SAF-O2-STROBE | o2_room | fix | Horn/strobe for the OX-6 at the room entry (92 dB) | JMAC Supply: Macurco HS-R | $220 ($216–$228) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.jmac.com/Macurco_HS_R_p/macurco-hs-r.htm) |
+| SAF-O2-ROOM-OX12 | o2_room | alt | Fixed room O2 monitor, 0-25 %, two relays (OX-6's in-stock sibling) | JMAC Supply: Macurco OX-12 | $650 ($640–$655) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.jmac.com/Macurco_OX_12_p/macurco-ox-12.htm) |
+| SAF-O2-ROOM-ZR | o2_room | alt | Fixed room O2 monitor with a 10-year zirconia sensor, alarms at 19.5 and 18.0 %, built-in 90 dB horn | PureAire: 99016 | $2,453 ($2,443–$2,468) | 5 (3–7) | pass | [quote, 2026-12-12](http://www.pureairemonitoring.com/99016) |
+| SAF-O2-TRACE | o2_trace | FT-1 | Trace O2 analyzer (ppm) on the chamber exhaust for the laser's O2 permissive | eBay: Alpha Omega Instruments Series 3000 (used) | $726 ($726–$878) | 8 (5–12) | pass | [quote, 2026-12-11](https://www.ebay.com/itm/327057111430) |
+| SAF-O2-TRACE-PUREAIRE | o2_trace | alt | Trace O2 analyzer 0-1000 ppm, zirconia, KF25 mount, 2 relays | PureAire: 99097 | $5,682 ($5,672–$5,697) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.pureairemonitoring.com/oxygen-analyzer-0-1000ppm/) |
+| SAF-O2-TRACE-GPR | o2_trace | alt | Trace O2 analyzer, 0-10/100/1000 ppm, galvanic cell | Instrumart: AII GPR-1500 GB | $2,716 ($2,706–$2,731) | 47 (47–47) | pass | [quote, 2026-12-12](https://www.instrumart.com/products/46334/aii-gpr-1500-gb-gpr-2500-gb-oxygen-monitors) |
+| SAF-O2-PCT-EXH | o2_pct | FT-1 | Percent-range O2 transmitter on the exhaust: the lid opens only when it reads air | JMAC Supply: Macurco OX-6 (second unit) | $595 ($595–$595) | 5 (3–7) | pass | [quote, 2026-12-12](https://jmac.com/Macurco_OX_6_p/macurco-ox-6.htm) |
+| SAF-O2-PCT-SST | o2_pct | alt | Zirconia O2 sensor board, 0.12-25 %, 4-20 mA (24 VDC) | Digi-Key: SST OXY-LC-A25-455 | $368 ($366–$373) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.digikey.com/en/products/detail/sst-sensing-ltd/OXY-LC-A25-455/16720749) |
+| SAF-AR-REG | argon_reg | FT-1 | Argon regulator (CGA 580, 0-145 psig) and an 86 L/min rotameter | Baker's Gas + Global Test Supply: Harris 25GX 3000540 + Dwyer RMC-104 | $480 ($429–$532) | 10 (5–16) | pass | [quote, 2026-12-11](https://www.globaltestsupply.com/product/dwyer-rmc-104-10-inch-scale-flow-meter-40-400-scf) |
+| SAF-AR-REG-2STAGE | argon_reg | alt | Two-stage argon regulator, CGA 580, 0-50 psi (steady delivery as the cylinder empties; rotameter as above) | DK Hardware: Miller/Smith 35-50-580 | $705 ($700–$715) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.dkhardware.com/miller-smith-35-50-580-580-cga-inlet-connection-female-fitting-50-max-psi-nitrogen-helium-inert-welding-regulator-product-8680963.html) |
+| SAF-AR-ORIFICE | argon_reg | alt | 0.070 in. flow-restrictor orifice after the regulator (about 110 L/min of argon at 50 psig) | O'Keefe Controls: B-70-BR | $34 ($32–$39) | 10 (5–20) | **fail** | [quote, 2026-12-12](https://catalog.okeefecontrols.com/item/precision-metal-orifices-npt-connections/precision-metal-orifices-npt-hex-nipple/b-70-br) |
+| SAF-AR-STAND | argon_stand | FT-1 | Gas-cylinder process stand, 2 cylinders, strapped | Justrite: 35306 | $641 ($601–$681) | 10 (5–15) | pass | [quote, 2026-12-11](https://www.justrite.com/gas-cylinder-process-stand-2-cylinder-capacity-steel-35306) |
+| SAF-CYL-RACKS | argon_stand | **have** | Cylinder racks from the atomizer's work order, if one place is free | (in CB 154): (R4939) | $0 ($0–$0) | 0 (0–0) | pass | datasheet |
+| SAF-RELIEF | argon_relief | FT-1 | Passive relief below +20 mbar on the box (relief valve or oil bubbler) and two door toggle clamps | McMaster: (not chosen) | $150 ($64–$235) | 2 (1–4) | pass | estimate |
+| SAF-RELIEF-LINE | argon_relief | alt | 3 psig relief valve on the low-pressure line after the regulator | Global Test Supply: Generant VRV-250SS-V-3 | $67 ($63–$73) | 5 (3–7) | **fail** | [quote, 2026-12-12](https://www.globaltestsupply.com/product/generant-vrv-vent-relief-valve-ss-14-port-size-3-psig) |
+| SAF-HEPA | exhaust | FT-1 | Exhaust HEPA housing and element | McMaster: 5169K72 + 9179K14 | $204 ($168–$241) | 2 (1–4) | pass | quote, 2026-11-17 |
+| SAF-EXHAUST-RUN | exhaust | FT-1 | Facilities runs the building exhaust (already close by in CB 154) to the machine's exhaust port | BYU Physical Facilities: (work order) | $800 ($300–$2,000) | 28 (14–42) | pass | estimate |
+| SAF-HEPA-CAP | exhaust | alt | HEPA capsule filter, 99.97 % at 0.3 µm, 1/2 in. barbs | Krackeler Scientific: Whatman HEPA-CAP 75 (6702-7500) | $208 ($203–$218) | 10 (5–15) | pass | [quote, 2026-12-12](https://krackeler.com/catalog/product/3701/Whatman-8482-HEPA-VENT-8482-and-HEPA-CAP-8482-Filters) |
+| SAF-GLOVEBOX-LAB | glovebox | **have** | The lab's LC Technology single-user glovebox in CB 154 (inert gas >= 99.995 % at 60 psi) | (in CB 154): LC Technology glovebox | $0 ($0–$0) | 0 (0–0) | pass | datasheet |
+| SAF-GLOVEBOX-CLEATECH | glovebox | alt | Static-dissipative PVC glovebox with airlock, argon purge, two 8 in. ports (if the lab's is not free) | Cleatech: 2100 series, static-dissipative PVC + airlock | $3,821 ($3,721–$3,971) | 17 (17–17) | pass | [quote, 2026-12-12](https://www.laboratory-supply.net/?p=39026) |
+| SAF-GLOVEBOX-CS | glovebox | alt | Compact purge glovebox, 30 L airlock | ConductScience: CS-USA-GLOVEBOX-S | $1,958 ($1,858–$2,058) | 5 (3–7) | pass | [quote, 2026-12-12](https://conductscience.com/lab/acrylic-inert-atmosphere-glove-box) |
+| SAF-GLOVEBAG | glovebox | alt | Polyethylene glove bag, 27 x 17 x 12 in., for occasional transfers | Thermo Fisher Scientific: 092717.LK | $177 ($172–$187) | 10 (5–15) | pass | [quote, 2026-12-12](https://www.thermofisher.com/order/catalog/product/092717.LK) |
+| SAF-VAC-LAB | vacuum | **have** | CB 154's explosion-proof vacuum on its own 1PA-4 circuit and a 35 CFM air line | (in CB 154): (installed under R4939) | $0 ($0–$0) | 0 (0–0) | pass | datasheet |
+| SAF-AIR-LINE | vacuum | **have** | CB 154's compressed-air line, 35 CFM at 80-100 psi, 1/2 in. | (in CB 154): (R4939) | $0 ($0–$0) | 0 (0–0) | n/a | datasheet |
+| SAF-VAC-5572N116 | vacuum | alt | Air-powered vacuum listed Class II Div 1 Groups E, F, G | McMaster: 5572N116 | $3,467 ($3,427–$3,507) | 3 (1–7) | pass | quote, 2026-11-17 |
+| SAF-VAC-DYNA-AIR | vacuum | alt | Pneumatic immersion (wet) vacuum for combustible metal dust, HEPA H14 | National Industrial: Dynabrade 61496 | $7,753 ($7,703–$7,803) | 21 (14–35) | pass | [quote, 2026-12-12](https://www.nextind.com/itemdetail/11777-61496) |
+| SAF-VAC-DYNA-120V | vacuum | alt | Electric (120 V) immersion vacuum for combustible metal dust | A&M Industrial: Dynabrade 61495 | $14,156 ($14,106–$14,206) | 12 (12–12) | pass | [quote, 2026-12-12](https://www.am-ind.com/product/6050911) |
+| SAF-ENCLOSURE-AIR | room | **have** | The ~1,300 ft³ containment enclosure's dehumidifier air, 337-391 CFM through MERV 13 (15-18.5 ACH) | (in CB 154): (R4939) | $0 ($0–$0) | 0 (0–0) | n/a | datasheet |
+| SAF-CLASSD | class_d | FT-1 | Class D extinguisher, sodium chloride, 30 lb | McMaster: 6435T23 | $1,019 ($989–$1,049) | 3 (1–5) | pass | [quote, 2026-12-11](https://www.mcmaster.com/6435T23/) |
+| SAF-SAND | class_d | FT-1 | Covered steel pail of dry sand by the machine | Uline + Lowe's: Uline S-20030GR pail x 3 (minimum order) + S-21135 lever-lock lid x 3 + 2 x 50 lb dried play sand | $117 ($107–$132) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.uline.com/Product/Detail/S-20030GR/Pails/Steel-Pail-5-Gallon-Open-Top-Unlined-Gray) |
+| SAF-CLASSD-ULINE | class_d | alt | Class D extinguisher, sodium chloride, 30 lb | Uline: S-25948 | $1,290 ($1,260–$1,330) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.uline.com/Product/Detail/S-25948/Fire-Protection/Class-D-Fire-Extinguisher-30-lb) |
+| SAF-CLASSD-B570 | class_d | alt | Amerex B570 Class D extinguisher, 30 lb (Super D, NaCl) | Safety Emporium: 09590 (Amerex B570) | $1,679 ($1,278–$1,679) | 5 (3–26) | pass | [quote, 2026-12-12](https://www.safetyemporium.com/09590) |
+| SAF-CLASSD-PAIL | class_d | alt | Ansul Super D Class D agent, 50 lb pail, applied with a scoop | Safety Emporium: 09530 | $584 ($584–$584) | 8 (5–14) | pass | [quote, 2026-12-12](https://safetyemporium.com/09530) |
+| SAF-BOND | bonding | FT-1 | Bonding and grounding: three 10 ft coiled bonding wires with clamps, a bus bar and a continuity tester | Global Industrial + (tester): Justrite 08496 x 3 + 1-ohm continuity tester | $362 ($303–$484) | 12 (12–12) | pass | [quote, 2026-12-12](https://www.globalindustrial.com/p/10-coiled-flexible-antistatic-wire-hand-clamp-with-1-4-terminal) |
+| SAF-BAGOUT | bonding | FT-1 | Filter-change bag-out kit: conductive bags, butyl gloves, a non-sparking scoop; the transfer can is a SAF-SAND pail | (several): (kit) | $242 ($161–$322) | 4 (1–7) | pass | estimate |
+| SAF-RESP | ppe | FT-1 | Full-facepiece respirator (medium) with a pair of P100 filters | Global Industrial: 3M 6800 + 3M 2091 | $315 ($305–$320) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.globalindustrial.com/p/3m-reusable-respirator-full-facepiece-medium) |
+| SAF-FR | ppe | FT-1 | Flame-resistant coveralls and heat-resistant gloves, for two operators | Uline: S-25126 FR coveralls (NFPA 2112) x 2 + Showa 8814 Charguard gloves (500 F) x 2 pairs | $258 ($253–$268) | 5 (3–7) | pass | [quote, 2026-12-12](https://www.uline.com/Product/Detail/S-25126-L/Work-Wear/Flame-Resistant-Coveralls-Large) |
+| SAF-FIELD-EVAL | approval | fix | Field evaluation of the assembled machine by an approved agency (IFC 2024 §319.3.2), requested after assembly | (an NRTL's field-evaluation service): (service) | $6,000 ($2,500–$20,000) | 28 (14–84) | pass | estimate |
+| SAF-CIRCUIT-NEW | approval | fix | A new 120 V 20 A branch circuit in CB 154 by Facilities (revision to R4939), for the non-laser loads | BYU Physical Facilities: (work order) | $1,500 ($800–$3,000) | 28 (14–56) | pass | estimate |
+| SAF-FIELD-EVAL-PREBOOKED | approval | alt | The same field evaluation, with documents sent and the visit booked during procurement for the week after assembly | (an NRTL's field-evaluation service): (service) | $6,000 ($2,500–$20,000) | 11 (4–42) | pass | estimate |
+| SAF-DHA-OUTSIDE | approval | alt | Dust hazard analysis by an outside engineering firm, if EHS can't do it in house (NFPA 660) | (process-safety consultant): (service) | $10,000 ($5,000–$30,000) | 42 (14–84) | pass | estimate |
+| SAF-POWDER-TEST | approval | alt | Combustibility tests of the AlSi10Mg powder (Kst/Pmax, MIE, LOC) if the Fire Marshal won't accept published data | (dust-testing lab): (service) | $5,000 ($2,000–$15,000) | 42 (21–70) | pass | estimate |
+<!-- END options -->
+
+**Cheapest and fastest passing sets** ([`out/bundles.json`](out/bundles.json)). These swap gate-passing alternatives
+into FT-1's safety items.
+
+- **Cheapest:** $15,151 expected, against $16,438. The swaps:
+  - Kentek's ACR-A5151G camera window for the NoIR one (same OD and 100 s rating; in stock);
+  - IDEM INCH switches for the D4NS;
+  - a Dold relay for the G9SE;
+  - Newport glasses;
+  - an SST O₂ board on the exhaust;
+  - the atomizer's cylinder racks, if a place is free;
+  - the field evaluation booked during procurement.
+- **Fastest:** $20,198 expected. It uses Edmund's LS11 window (two in stock) and PureAire's trace analyzer, which is in
+  stock. With those, no part is made to order, but the Facilities work still sets the longest lead.
+
+Changing the relay or the switches changes FT-1's wiring drawings, so the controls run should agree first.
+
+**Sites that blocked the reads or showed no price.** These were not bypassed. Several would need an account
+(McMaster's prices, Airgas, Swagelok) or a quote request, which this run doesn't make. McMaster also stopped the
+lab-Pi browser at its first page ("Access has been restricted"), so its parts keep PR 266's prices, and eBay
+returned 403.
+
+<!-- BEGIN blocked -->
+| Category | Vendor | Part | Why no price |
+|---|---|---|---|
+| 1 enclosure | Lasermet | Laser Castle | WebFetch (price hidden) |
+| 1 enclosure | Lasermet | Active Lucas Table Top | WebFetch (price hidden) |
+| 1 enclosure | eBay sellers (various, incl. Cloudray store) | (search) | blocked: HTTP 403 Forbidden |
+| 2 window | Phillips Safety | ALS-BLUEIR-0.125 | page read; no price shown |
+| 2 window | Phillips Safety | ALS-1100-0.125 / ALS-1100-0.250 | page read; no price shown |
+| 2 window | Edmund Optics | e.g. #53-136 LS14-DBY 100 x 200 mm; #56-595 LS14-DBW 304.8 x 304.8 mm | blocked: HTTP 403 Forbidden (WebFetch and plain request) |
+| 2 window | Kentek (kenteklaserstore.com) | (search) | blocked: HTTP 403 Forbidden |
+| 2 window | Phillips Safety | LPF-YAGDIO | page read; no price shown |
+| 2 window | Lasermet | Glaser Jailer | WebFetch (price hidden) |
+| 3 beam dump | Lasermet | BD-HCX-45 | WebFetch (price hidden) |
+| 3 beam dump | LASER COMPONENTS (Kentek) | LC-ABD-0.75 / -2 / -2C / -4C | WebFetch (price hidden) |
+| interlock switch (design) | Newark (via findchips listing) | D4NS-2CF | aggregator: price range only |
+| interlock switch (design) | RS (via findchips listing) | D4NS-2CF (RS D4NS2CF) | aggregator: price range only |
+| interlock switch (design) | Heilind Americas (via findchips listing) | D4NS-2CF | aggregator: price range only |
+| interlock switch (design) | Newark (via findchips listing) | D4DS-K1 | aggregator: price range only |
+| safety relay (design) | Newark (via findchips listing) | G9SE-201 | aggregator: price range only |
+| interlock switch (design) | Omron Europe (maker page) | D4NS-2CF | WebFetch (price hidden) |
+| interlock switch (design) | RS Americas (formerly Allied Electronics) | D4NS-2CF (RS 70266718) | blocked: HTTP 403 Forbidden (alliedelec.com 301-redirects to us.rs-online.com); price is s |
+| alt safety relay | Digi-Key | 440R-S12R2 | WebFetch (not listed) |
+| alt safety relay | Zoro | 750103 | blocked: HTTP 403 Forbidden; price is search snippet, unverified |
+| alt tongue switch | Newark (via findchips listing) | AZ16-02ZVRK-M20 | aggregator: price range only |
+| alt coded non-contact switch | RS (via findchips listing) | RSS16-D-ST8H (RS 103004370) | aggregator: price range only |
+| alt guard-locking switch | findchips | AZM161 | WebFetch (not listed) |
+| alt tongue switch | Pilz US eshop | 570000 (PSEN me1S / 1AS) | blocked: HTTP 403 Forbidden; price is search snippet, unverified |
+| interlock switch (design) | Mouser | D4NS-2CF | blocked: no response within 30 s (timeout) |
+| safety relay (design) | Mouser | G9SE-201 | blocked: no response within 30 s (timeout) |
+| interlock switch (design) | Newark | D4NS-2CF | blocked: no response within 30 s (timeout) |
+| interlock switch (design) | Galco | D4NS-2CF | blocked: HTTP 403 Forbidden |
+| interlock switch (design) | Octopart (aggregator) | D4NS-2CF | blocked: HTTP 403 Forbidden |
+| interlock switch (design) | MISUMI USA | D4NS-2CF | blocked: HTTP 403 Forbidden |
+| interlock switch (design) | Arrow | D4NS-2CF | blocked: no response within 30 s (timeout) |
+| safety relay (design) | Avnet | G9SE-201 | blocked: HTTP 400 Bad Request |
+| safety relay (design) | e-sonic (Online Components) | G9SE-201 | blocked: no response within 30 s (timeout) |
+| alt safety relay | Radwell | 440R-S12R2 | blocked: HTTP 403 Forbidden |
+| alt safety relay | Rexel USA | 440R-S12R2 | blocked: HTTP 403 Forbidden |
+| alt safety relay | TME (US site) | 750103 | blocked: HTTP 403 Forbidden |
+| alt safety relay | Wolf Automation | 750103 | blocked: HTTP 403 Forbidden |
+| alt safety relay | Pilz US eshop | 750103 | blocked: HTTP 403 Forbidden |
+| alt tongue switch | The Parts Direct (aggregator) | AZ16-02ZVRK | blocked: HTTP 403 Forbidden |
+| alt tongue switch | Newark | AZ16-02ZVRK-M20 (Newark 37AH8944) | blocked: no response within 30 s (timeout) |
+| alt safety relay | Steiner Electric | ES-UA-5A | WebFetch (price hidden): page returned no product content |
+| alt safety relay | Crescent Electric | SCR-21-I (Crescent 688137) | WebFetch (price hidden): only site navigation rendered across 256k characters |
+| alt safety relay | Phoenix Contact (maker eshop) | 1009832 | blocked: HTTP 403 Forbidden |
+| alt safety relay | Automation24 (ships from Germany) | 750103 | page read; no price shown |
+| alt coded non-contact switch | Automation24 (ships from Germany) | 541011 | page read; no price shown |
+| O2 deficiency monitor (room) | Zoro | 99016 | blocked: HTTP 403 |
+| O2 deficiency monitor (room) | KeepSupply | GG-O2-C15 | blocked: HTTP 403 |
+| O2 deficiency monitor (room) | CO2Meter | RAD-0002-ZR-HS2 | blocked: HTTP 429 Too Many Requests (two tries) |
+| Trace O2 analyzer (ppm) | eBay | 3000-Y-230-BTP | blocked: HTTP 403 |
+| Trace O2 analyzer (ppm) | Cambridge Sensotec | Rapidox 3100 | WebFetch (price hidden) |
+| Trace O2 analyzer (ppm) | Cambridge Sensotec | Rapidox 3100 OEM-3 | WebFetch (price hidden) |
+| Trace O2 analyzer (ppm) | York Scientific Technology | 3000TA | WebFetch (price hidden) |
+| Trace O2 analyzer (ppm) | Advanced Micro Instruments (direct) | 2001RS / Watchdog | WebFetch (price hidden) |
+| Argon regulator / relief / flow restrictor | Airgas | HCL3000540 | WebFetch (price hidden) |
+| Argon regulator / relief / flow restrictor | Airgas | MIL35-50-580 | WebFetch (price hidden) |
+| Argon regulator / relief / flow restrictor | Cyberweld | 0781-4263 (0-30 psig) | blocked: HTTP 429 Too Many Requests (three tries, 06:59-07:10Z) |
+| Argon regulator / relief / flow restrictor | McMaster-Carr | 3687N122 | WebFetch (price hidden) |
+| Argon regulator / relief / flow restrictor | Swagelok | SS-RL3S4 | WebFetch (price hidden) |
+| Argon regulator / relief / flow restrictor | McMaster-Carr | (search) | blocked: JS (category page shows filters only, no product rows or prices) |
+| Argon regulator / relief / flow restrictor | The Lee Company | (search) | WebFetch (price hidden) |
+| Glove box / glove bag | Krackeler Scientific | Z530220 (45-Z530220-1EA) | WebFetch (price hidden) |
+| Glove box / glove bag | MBraun | LABstar | WebFetch (price hidden) |
+| Glove box / glove bag | Terra Universal | (search) | blocked: HTTP 403 |
+| Glove box / glove bag | MSE Supplies | 818-GB | blocked: HTTP 429 Too Many Requests |
+| Class D extinguisher / agent | WebstaurantStore | B570 (MFR 16882; item 62B16882) | WebFetch (price hidden) |
+| Class D extinguisher / agent | McMaster-Carr | 6435T23 | WebFetch (price hidden) |
+| Combustible metal dust vacuum | Ruwac USA | NA 250 | WebFetch (price hidden) |
+| Combustible metal dust vacuum | clean.direct | EX1-5 RCT HEPA IS | blocked: HTTP 429 Too Many Requests (product and collection pages, 2 tries) |
+| Combustible metal dust vacuum | McMaster-Carr | 5572N116 | blocked: JS (empty page; category pages /products/explosion-proof-vacuums/ and /products/c |
+| Combustible metal dust vacuum | Fisher Scientific | 19-200-108 | blocked: timeout (no data in 30 s) |
+| HEPA exhaust filtration | McMaster-Carr | 5169K72 + 9179K14 | WebFetch (price hidden) |
+| Grounding/bonding | McMaster-Carr | 6955K5 (also 6955K6, 6955K541, 7610K21, 6997K55, 7223K15) | WebFetch (price hidden) |
+| fire suppression | McMaster-Carr | 6435T23 | blocked: bot check - McMaster served 'Access has been restricted. We apologize for the int |
+| dust control | McMaster-Carr | 5572N116 | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| dust control | McMaster-Carr | 5169K72 | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| dust control | McMaster-Carr | 9179K14 | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| inert gas venting | McMaster-Carr | (search) | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| enclosure material | McMaster-Carr | (search) | blocked: not opened - McMaster blocked the session on its first page (6435T23) with 'Acces |
+| gas monitoring | eBay | 327057111430 | blocked: HTTP 403 eBay error page 'SORRY / Something went wrong on our end / Please go bac |
+<!-- END blocked -->
 
 ## Numbers at 300 W, for the box and a bought enclosure
 
@@ -256,7 +563,7 @@ screening estimates; the LSO's evaluation and a burn test decide.
 Argon, CB 154 as one 206 m³ space (25.8 × 31.4 ft from the public plan, with an **assumed** 9 ft ceiling) and no
 fresh-air credit: one size-300 cylinder (9.5 m³) released takes it to 20.0 % O₂, two to 19.1 %; one build's argon
 (86 L/min for 4.1 h, 21 m³) vented into the room would leave 18.9 %. Inside the ~37 m³ containment enclosure, one
-cylinder gives 16.2 %, so **cylinders stay outside the containment enclosure**.
+cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
 
 ## Files
 
@@ -265,7 +572,14 @@ cylinder gives 16.2 %, so **cylinders stay outside the containment enclosure**.
 | [`gate.py`](gate.py) | the gate: rules, design schema, reference designs, laser and argon arithmetic |
 | [`test_gate.py`](test_gate.py) | tests of the API shape and of each area's rules |
 | [`options.py`](options.py) → [`options.csv`](options.csv) | every safety option, in the shared format (`area = safety`) |
-| [`out/bundles.json`](out/bundles.json) | the baseline's safety parts, as drawn and with the fixes |
+| [`out/bundles.json`](out/bundles.json) | FT-1's safety items as drawn, with the fixes, and the parts alone |
+| [`out/option-gate.json`](out/option-gate.json) | each option's `with_changes()` dict and the gate's verdict |
+| [`reads/`](reads) | the three vendor-read passes of 2026-12-12 (laser, interlocks, gas and powder): price text, stock or lead text, URL, read time, method, and every blocked or hidden read |
+| [`nhz.py`](nhz.py) → [`out/nhz-300w.md`](out/nhz-300w.md), [`.csv`](out/nhz-300w.csv) | the 300 W hazard numbers for the box and a bought enclosure |
+| [`tables.py`](tables.py) | refreshes this README's generated tables |
+| [`sources.md`](sources.md) | every code, regulation, institutional page and paper used, how each was read, what wasn't readable, and the spot checks of the vendor reads |
+| [`day0/requests.md`](day0/requests.md) | the requests to the Fire Marshal, LSO, EHS, Facilities, a field-evaluation body and sellers (written, not sent) |
+| [`../../edison/pareto-safety-approval/`](../../edison/pareto-safety-approval) | Edison's literature answer on the approval path, with references and the whole trajectory |
 
 ## Limits
 

@@ -43,7 +43,94 @@ def numbers() -> str:
     return "\n".join(out).strip()
 
 
-BLOCKS = {"rules": gate.rules_markdown, "asdrawn": as_drawn, "numbers": numbers}
+ROLE_ORDER = {"baseline": 0, "fix": 1, "have": 2, "alt": 3, "other_area": 4}
+ROLE_WORD = {"baseline": "FT-1", "fix": "fix", "have": "**have**", "alt": "alt", "other_area": "other area"}
+
+
+def _money(x: str) -> str:
+    v = float(x)
+    return "$0" if v == 0 else f"${v:,.0f}"
+
+
+def options_table() -> str:
+    """options.csv by group: FT-1's item, the gate's fix, what CB 154 already has, then the alternatives."""
+    import csv
+    import json
+    rows = list(csv.DictReader(open(HERE / "options.csv", newline="")))
+    for r in rows:
+        m = json.loads(r["function_metrics"])
+        r["_group"], r["_role"] = m["group"], m["role"]
+    first = {}
+    for i, r in enumerate(rows):
+        first.setdefault(r["_group"], i)
+    rows.sort(key=lambda r: (first[r["_group"]], ROLE_ORDER[r["_role"]]))
+    out = ["| Option | Group | Role | What | Vendor, part | Cost, expected (range) | Lead days, expected (range) | Gate | Price from |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        cost = f"{_money(r['cost_exp_usd'])} ({_money(r['cost_low_usd'])}–{_money(r['cost_high_usd'])})"
+        lead = f"{r['lead_days_exp']} ({r['lead_days_low']}–{r['lead_days_high']})"
+        src = f"[{r['status']}, {r['read_utc'][:10]}]({r['source_url']})" if r["source_url"] else \
+            f"{r['status']}{', ' + r['read_utc'][:10] if r['read_utc'] else ''}"
+        gate_word = {"yes": "pass", "no": "**fail**", "na": "n/a"}[r["safety_pass"]]
+        out.append(f"| {r['option_id']} | {r['_group']} | {ROLE_WORD[r['_role']]} | {r['description']} | {r['vendor']}: "
+                   f"{r['part_numbers']} | {cost} | {lead} | {gate_word} | {src} |")
+    return "\n".join(out)
+
+
+def blocked_table() -> str:
+    """Read rows with no usable price: the site blocked the read, hid the price, or sells by quote."""
+    import csv
+    out = ["| Category | Vendor | Part | Why no price |", "|---|---|---|---|"]
+    for name in ("laser", "interlock", "gas_powder", "misc", "rig"):
+        if not (HERE / "reads" / f"{name}.csv").exists():
+            continue
+        for r in csv.DictReader(open(HERE / "reads" / f"{name}.csv", newline="")):
+            if r["unit_price_usd"].strip():
+                continue
+            why = r["read_method"].replace("|", "/")
+            if "aggregator" in why:
+                why = "aggregator: price range only"
+            elif why.strip() in ("WebFetch", "WebFetch (rendered)"):
+                why = "page read; no price shown"
+            out.append(f"| {r['category']} | {r['vendor']} | {r['part_number'] or '(search)'} | {why[:90]} |")
+    return "\n".join(out)
+
+
+def routes() -> str:
+    """Approval weeks and weeks to first print for the assembled and bought routes (all estimates)."""
+    cases = [
+        ("Assembled (FT-1 with the fixes); field evaluation requested after assembly", gate.baseline()),
+        ("Assembled; field evaluation booked during procurement",
+         gate.with_changes({"powder": {"field_eval_prebooked": True}})),
+        ("Bought, listed to UL 2011, Class 1 certified by its maker (interlock PL d, window OD 7 documented)",
+         gate.bought_machine("listed", listed_ul2011=True, class1_certified=True, interlock_pl="d", window_od_1070=7.0)),
+        ("Bought, not listed, maker documents Class 1, PL d and window OD; field evaluation booked during procurement",
+         gate.bought_machine("unlisted, documented", class1_certified=True, interlock_pl="d", window_od_1070=7.0,
+                             field_eval_prebooked=True)),
+        ("Bought, not listed, nothing documented", gate.bought_machine("unlisted, undocumented")),
+    ]
+    log = []
+    out = ["| Route | Gate | Approvals alongside ordering and assembly, weeks | After assembly, in series, weeks | "
+           "First print, weeks, if the build or delivery takes 3 / 4 / 6 weeks |", "|---|---|---|---|---|"]
+    fmt = lambda w: f"{w[1]:g} ({w[0]:g}–{w[2]:g})"
+    for name, d in cases:
+        r = gate.check(d)
+        aw = r["approval_weeks"]
+        verdict = "pass" if r["pass"] else "**fail** " + ", ".join(r["failed_rules"])
+        fp = gate.first_print_weeks(d, [3, 4, 6])
+        out.append(f"| {name} | {verdict} | {fmt(aw['parallel'])} | {fmt(aw['after_assembly'])} | {fmt(fp)} |")
+        log.append({"route": name, "pass": r["pass"], "failed_rules": r["failed_rules"],
+                    "approval_weeks": {k: aw[k] for k in ("parallel", "after_assembly")},
+                    "first_print_weeks_if_build_3_4_6": fp, "needs": [n.get("variant", n["key"]) for n in r["needs"]]})
+    import json
+    with open(HERE / "out" / "routes.json", "w") as fh:
+        json.dump({"gate_version": gate.GATE_VERSION, "note": "all weeks are estimates; holidays not counted",
+                   "routes": log}, fh, indent=1)
+    return "\n".join(out)
+
+
+BLOCKS = {"rules": gate.rules_markdown, "asdrawn": as_drawn, "numbers": numbers, "options": options_table,
+          "blocked": blocked_table, "routes": routes}
 
 
 def main():

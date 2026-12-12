@@ -35,8 +35,9 @@ def test_api_shape():
 def test_as_drawn_fails_with_known_gaps():
     r = gate.check(gate.ft1_as_drawn())
     assert not r["pass"]
-    for rid in ("LAS-03", "LAS-07", "LAS-13", "LAS-14", "LAS-16", "GAS-01", "POW-11", "ELE-02"):
+    for rid in ("LAS-03", "LAS-07", "LAS-13", "LAS-16", "GAS-01", "POW-11", "ELE-02"):
         assert rid in r["failed_rules"], rid
+    assert "LAS-14" not in r["failed_rules"]      # 1.3: FT-1's LG1 glasses read OD 7+ at 950-1080 nm
     # every as-drawn failure has a listed fix
     assert set(r["failed_rules"]) <= set(gate.BASELINE_FIXES)
 
@@ -86,6 +87,9 @@ def test_laser_rules():
     assert _fails({"interlocks": {"key_switch": False}}, "LAS-09")
     assert _fails({"enclosure": {"scan_cone_surfaces": "unknown"}}, "LAS-13")
     assert _fails({"service": {"eyewear_od_1070": 3}}, "LAS-14")
+    # 1.3: OD 5 covers 30 W alignment (4.2) but not the full 300 W beam (5.2) unless the cap is hardware
+    assert _fails({"service": {"eyewear_od_1070": 5}}, "LAS-14")
+    assert not _fails({"service": {"eyewear_od_1070": 5, "alignment_power_hw_limited": True}}, "LAS-14")
     assert _fails({"service": {"lso_registration": "none"}}, "LAS-15")
 
 
@@ -153,6 +157,21 @@ def test_field_eval_prebooked_and_bought():
     r = gate.check(unknown)
     assert not r["pass"] and "LAS-07" in r["failed_rules"] and "LAS-03" in r["failed_rules"]
     assert any(n["key"].startswith("FIELD_EVAL") for n in r["needs"])
+
+
+def test_need_keys_stable():
+    """Callers group needs by key: every need, in every case the gate builds, carries a key from NEED_KEYS."""
+    cases = [gate.baseline(), gate.ft1_as_drawn(), gate.with_changes({"powder": {"field_eval_prebooked": True}}),
+             gate.bought_machine("listed", listed_ul2011=True, class1_certified=True, interlock_pl="d",
+                                 window_od_1070=7.0),
+             gate.bought_machine("unlisted"), {"name": "empty"}]
+    for d in cases:
+        r = gate.check(d)
+        for n in r["needs"] + [n for a in r["areas"].values() for n in a["needs"]]:
+            assert n["key"] in gate.NEED_KEYS, n["key"]
+            assert n.get("variant", n["key"]) in gate.NEED_WEEKS
+    lso = [n for n in gate.check(gate.baseline())["needs"] if n["key"] == "LSO"]
+    assert len(lso) == 1 and lso[0].get("variant") == "LSO_CUSTOM" and lso[0]["weeks"] == [1, 3, 8]
 
 
 def test_missing_keys_fail_closed():

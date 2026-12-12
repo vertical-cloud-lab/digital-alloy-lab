@@ -13,7 +13,9 @@ STABLE API (gate version 1.x; other runs may rely on these names and return shap
          "areas": {area: {"pass": bool,
                           "failed": [{"rule", "text", "why", "source"}],
                           "needs":  [{"key", "rule", "what", "who", "weeks": [low, exp, high],
-                                      "when": "parallel" | "after_assembly", "estimate": bool}],
+                                      "when": "parallel" | "after_assembly", "estimate": bool,
+                                      "variant": str (only on a variant, e.g. "LSO_CUSTOM" under key "LSO")}],
+                                                    # keys are always from gate.NEED_KEYS
                           "notes":  [str]}},
          "failed_rules": ["LAS-05", ...],          # every failed rule id, in RULES order
          "needs": [...],                            # all areas' needs, de-duplicated
@@ -82,10 +84,13 @@ interlocks: devices: [{"part", "kind": "tongue_direct_opening" | "coded" | "guar
             key_switch, emission_indicator, estop: bool
             daily_proof_test: bool
 service:    eyewear_od_1070: float | None, alignment_power_w: float, controlled_area_plan: bool,
+            alignment_power_hw_limited: bool (1.3; default False: a power cap set only in software doesn't count,
+                          so eyewear must cover the full beam),
             sop: "written" | "planned" | "none", lso_registration: "done" | "planned" | "none", signs_labels: bool
 gas:        inert_gas: "argon" | "nitrogen" | "none", process_flow_lpm, build_hours, chamber_volume_l,
             supply: {"kind": "cylinder" | "liquid_dewar" | "house_line", "gas_m3_each": float, "connected": int,
-                     "secured": bool, "regulator_rated": bool, "max_release_lpm": float | None,
+                     "secured": bool, "regulator_rated": bool, "max_release_lpm": float | None (the most the supply
+                     can release with its regulator failed open: an orifice counts only at cylinder pressure),
                      "space": "machine" | "other"}
             supply_shutoff_on_alarm: bool     (the room monitor's relay closes a normally closed supply valve)
             exhaust_to: "building_exhaust" | "outdoors" | "room"
@@ -122,7 +127,7 @@ import math
 import sys
 from dataclasses import dataclass
 
-GATE_VERSION = "1.2"
+GATE_VERSION = "1.5"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -254,6 +259,7 @@ _CFR = "21 CFR 1040.10"
 _CFR_URL = "https://www.law.cornell.edu/cfr/text/21/1040.10"
 _IFC319 = "IFC 2024 §319 (Utah State Fire Code since 2026-07-01, HB 45 (2026)); text read from the 2025 California Fire Code §319, which reproduces it"
 _IFC319_URL = "https://gocodebook.com/library/us/ca/ca-fire-code/chapter-3-general-requirements/section-319-additive-manufacturing-3d-printing"
+_IFC5307_URL = "https://gocodebook.com/library/us/ca/ca-fire-code/chapter-53-compressed-gases/section-5307-compressed-gases-not-otherwise-regulated"
 
 RULES: tuple[Rule, ...] = (
     # ---- laser ----
@@ -294,8 +300,9 @@ RULES: tuple[Rule, ...] = (
          "thick metal (>= 6 mm Al, >= 3 mm steel or Cu) or watched by a stray-beam sensor in the safety chain.",
          "IEC 60825-4 passive and active guards (paywalled); PR 266 safety_calcs.py §2 burn-through screening; "
          "MIT stray-beam thermistors (Griggs et al. 2022, via Edison)", "", "secondary"),
-    Rule("LAS-14", "laser", "Service with the guard open is Class 4: eyewear OD at 1070 nm >= the alignment power's OD, a temporary "
-         "controlled area and a written SOP (alignment with the guide laser or the lowest stable power).",
+    Rule("LAS-14", "laser", "Service with the guard open is Class 4: eyewear OD at 1070 nm >= the full beam's OD (the alignment "
+         "power's OD only if a hardware cap holds the laser there), a temporary controlled area and a written SOP "
+         "(alignment with the guide laser or the lowest stable power).",
          f"{_Z1361} §4.4 (controlled area), §4.6 (PPE), alignment procedures; {_Z1369}", "", "secondary"),
     Rule("LAS-15", "laser", "The laser is registered with BYU's laser safety program before first light.",
          "BYU Risk Management and Safety, Laser Safety program (page needs a BYU login; not read)",
@@ -305,11 +312,11 @@ RULES: tuple[Rule, ...] = (
     # ---- gas ----
     Rule("GAS-01", "gas", "Where a release can make the space O2-deficient, a fixed O2 monitor alarms at 19.5 % or higher, audibly "
          "and visibly inside and at the entry, and its relay closes the argon supply.",
-         "IFC 2024 §319.3.9 -> §5307 (ventilation or gas detection for asphyxiant gases; §5307 text not read, ICC page 403); "
-         "OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)", _IFC319_URL, "read (§319.3.9); §5307 not read"),
+         "IFC 2024 §319.3.9 -> §5307.2: ventilation per §5004.3 (not read), or a gas detection system or approved O2-depletion alarm, audible and visible in the room (§5307.2.1); "
+         "OSHA 29 CFR 1910.134(b) (19.5 %); CGA P-1 / SB-2 practice (paywalled)", _IFC5307_URL, "read (§319.3.9; §5307 via the 2025 California Fire Code)"),
     Rule("GAS-02", "gas", "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's "
          "detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation.",
-         "OSHA 29 CFR 1910.134(b); IFC 2024 §5307 (not read); program rule from PR 266 safety.md §5 (LBNL effects table)",
+         "OSHA 29 CFR 1910.134(b); IFC 2024 §5307.2 (via the 2025 California Fire Code); program rule from PR 266 safety.md §5 (LBNL effects table)",
          "", "secondary"),
     Rule("GAS-03", "gas", "Process exhaust goes to the building exhaust or outdoors, unless the room's confirmed fresh air keeps it "
          ">= 19.5 % through a whole build.",
@@ -384,9 +391,16 @@ RULES: tuple[Rule, ...] = (
 RULE_BY_ID = {r.id: r for r in RULES}
 
 # Approval and paperwork tracks, in weeks (low, expected, high). No BYU office publishes a timeline: all are estimates.
+# 1.4: widened after Edison's literature query (desktop-lpbf/edison/pareto-safety-approval), which found no published
+# timelines either; its practice-based estimates: field evaluation 4-12 weeks from request ($5,000-25,000+), LSO review
+# of a lab-built enclosure 2-8+ weeks against 1-4 for a commercial one, fire permit 4-12 weeks. UL's field-evaluation
+# page says the label goes on during the visit if the machine complies.
 NEED_WEEKS = {
     "LSO": ("BYU laser safety program: register the laser, approve the SOP and service rules, walk through before first light",
             "BYU RMS (laser safety)", (1, 2, 4), "parallel"),
+    "LSO_CUSTOM": ("BYU laser safety program for a lab-built Class 1 enclosure: design review of the enclosure, interlocks and "
+                   "windows, registration, SOP and service rules (the measurement is a separate step after assembly)",
+                   "BYU RMS (laser safety)", (1, 3, 8), "parallel"),
     "SOP": ("Write the Class 4 service/alignment SOP and the operating SOP (template from BYU's metal-AM lab)",
             "lab", (0.5, 1, 2), "parallel"),
     "EHS": ("EHS confirms its aluminum approval covers this machine's powder steps, PPE and storage",
@@ -398,10 +412,10 @@ NEED_WEEKS = {
                "BYU Fire Marshal Office", (1, 3, 8), "parallel"),
     "FIELD_EVAL": ("Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), requested after assembly: "
                    "scheduling, the visit, and rework if it fails", "an NRTL or NFPA 790 field evaluation body, booked by BYU",
-                   (1.5, 3, 8), "after_assembly"),
+                   (2, 4, 12), "after_assembly"),
     "FIELD_EVAL_PREBOOKED": ("Field evaluation booked during procurement for the week after assembly; label on site if it "
                              "passes, rework and a second visit if not", "an NRTL or NFPA 790 field evaluation body, booked by BYU",
-                             (0.5, 1.5, 5), "after_assembly"),
+                             (0.5, 1.5, 6), "after_assembly"),
     "LISTED_INSPECTION": ("Fire Marshal and LSO inspection of a listed machine as installed", "BYU RMS + Fire Marshal", (0.5, 1, 2),
                           "after_assembly"),
     "CLASS1_MEASURE": ("Measure accessible emission at every seam and window at full power (power meter), with the LSO",
@@ -419,9 +433,19 @@ NEED_WEEKS = {
 }
 
 
-def _need(key: str, rule: str) -> dict:
-    what, who, weeks, when = NEED_WEEKS[key]
-    return {"key": key, "rule": rule, "what": what, "who": who, "weeks": list(weeks), "when": when, "estimate": True}
+NEED_KEYS = ("LSO", "SOP", "EHS", "DHA", "POWDER_TEST", "PERMIT", "FIELD_EVAL", "FIELD_EVAL_PREBOOKED", "LISTED_INSPECTION",
+             "CLASS1_MEASURE", "TEST_DATA", "CIRCUIT_CONFIRM", "CIRCUIT_NEW", "EXHAUST", "ERP", "RESPIRATOR")
+"""The keys a need can carry. Callers group needs by key (the optimizer's gatelink.needs_weeks does), so a new approval
+track comes in as a variant of an existing key, named in the need's "variant" field, never as a new key. LSO_CUSTOM
+(the LSO's review of a lab-built enclosure, 1.4) is reported under "LSO" since 1.5."""
+
+
+def _need(key: str, rule: str, variant: str | None = None) -> dict:
+    what, who, weeks, when = NEED_WEEKS[variant or key]
+    n = {"key": key, "rule": rule, "what": what, "who": who, "weeks": list(weeks), "when": when, "estimate": True}
+    if variant:
+        n["variant"] = variant
+    return n
 
 
 def _get(d: dict, path: str, default=None):
@@ -447,8 +471,8 @@ class _Area:
         r = RULE_BY_ID[rule_id]
         self.failed.append({"rule": rule_id, "text": r.text, "why": why, "source": r.source})
 
-    def need(self, key: str, rule_id: str):
-        self.needs.append(_need(key, rule_id))
+    def need(self, key: str, rule_id: str, variant: str | None = None):
+        self.needs.append(_need(key, rule_id, variant))
 
     def result(self) -> dict:
         return {"pass": not self.failed, "failed": self.failed, "needs": self.needs, "notes": self.notes}
@@ -608,9 +632,14 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     if od is None or align_w is None:
         a.fail("LAS-14", "eyewear OD at 1070 nm or the alignment power not specified")
     else:
-        need = od_needed(align_w)
+        # A service power cap set in software can fail, so the eyewear covers the full beam unless the cap is hardware.
+        hw_cap = bool(_get(d, "service.alignment_power_hw_limited", False))
+        p_eye = align_w if hw_cap else max(align_w, float(_get(d, "laser.power_w", align_w) or align_w))
+        need = od_needed(p_eye)
+        nums["od_eyewear_needed"] = round(need, 2)
         if od < need:
-            a.fail("LAS-14", f"eyewear OD {od} < {need:.1f} needed at {align_w} W")
+            a.fail("LAS-14", f"eyewear OD {od} < {need:.1f} needed at {p_eye:g} W"
+                             + ("" if hw_cap else " (the alignment power cap is not hardware, so the full beam counts)"))
     if _req(a, d, "service.controlled_area_plan", "LAS-14") is False:
         a.fail("LAS-14", "no temporary controlled area for service")
     sop = _req(a, d, "service.sop", "LAS-14")
@@ -622,7 +651,7 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     if reg == "none":
         a.fail("LAS-15", "not registered and not planned")
     elif reg == "planned":
-        a.need("LSO", "LAS-15")
+        a.need("LSO", "LAS-15", "LSO_CUSTOM" if _get(d, "enclosure.class1_claim") == "design" else None)
     if _req(a, d, "service.signs_labels", "LAS-16") is False:
         a.fail("LAS-16", "no signs or labels")
     if not _get(d, "interlocks.daily_proof_test", False):
@@ -913,7 +942,8 @@ def ft1_as_drawn() -> dict:
             "outputs_to_laser_hardware_interlock": True, "achieved_pl": None,
             "key_switch": True, "emission_indicator": True, "estop": True, "daily_proof_test": True,
         },
-        "service": {"eyewear_od_1070": None, "alignment_power_w": 30.0, "controlled_area_plan": True, "sop": "planned",
+        # eyewear: parts.csv S2, Thorlabs LG1, OD 7+ at 950-1080 nm (Thorlabs page read 2026-12-12)
+        "service": {"eyewear_od_1070": 7.0, "alignment_power_w": 30.0, "controlled_area_plan": True, "sop": "planned",
                     "lso_registration": "planned", "signs_labels": False},
         "gas": {
             "inert_gas": "argon", "process_flow_lpm": 86.0, "build_hours": 4.1, "chamber_volume_l": 24.0,
@@ -947,13 +977,14 @@ def ft1_as_drawn() -> dict:
 BASELINE_FIXES = {
     "LAS-13": "run the CAD's beam-hit check over the card's full ±88.9 mm field through the Ø90 window; if the feed tube or "
               "the floor in front of the deck is reachable, add a 1/4 in. 6061 beam-catch strip over them [SAF-BEAMCATCH]",
-    "LAS-03": "camera port window with OD >= 6 at 1070 nm behind a baffle so it sees no specular beam, or a camera housing "
-              "that covers the port with tools [SAF-WIN-CAM]",
+    "LAS-03": "camera-port window with OD >= 6 at 1070 nm (NoIR YAGW125: OD 7+, rated 300 W/cm² for 100 s) behind a baffle "
+              "so it sees no direct or specular beam, or a camera housing that covers the port with tools [SAF-WIN-CAM]",
     "LAS-07": "estimate the achieved PL for the lid function (one D4NS with fault exclusion + G9SE-201 -> PL d) and record it",
-    "LAS-14": "eyewear with OD >= 5 at 1070 nm (the LG1's OD checked, or OD 7+ eyewear) [SAF-EYEWEAR]",
+    "LAS-14": "eyewear with OD >= 5.2 at 1070 nm for the full 300 W beam (FT-1's LG1 reads OD 7+) [SAF-EYEWEAR]",
     "LAS-16": "Class 4 signs and labels [SAF-SIGNS]",
     "GAS-01": "horn/strobe at the entry on the OX-6's relay [SAF-O2-STROBE]",
-    "GAS-02": "one size-300 cylinder connected at a time, or a flow-limiting orifice [SAF-AR-ORIFICE]",
+    "GAS-02": "one size-300 cylinder connected at a time (an orifice after the regulator doesn't cap a regulator failure: "
+              "at cylinder pressure it passes ~35x its rated flow) [SAF-AR-STAND, SAF-O2-ROOM]",
     "POW-02": "send published AlSi10Mg combustibility data to the Fire Marshal (test only if asked)",
     "POW-11": "plan a field evaluation of the assembled machine [SAF-FIELD-EVAL]",
     "POW-12": "apply for the IFC §319.3.1 operational permit",
