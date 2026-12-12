@@ -59,6 +59,7 @@ class SimWorld:
         # safety chain
         self.estop_ok = True
         self.water_ok = True               # scan head cooling water flow switch
+        self.sign_ok = True                # the lit door sign works (fault injection: a dead lamp, fuse or K5)
         self.lid_closed = True
         self.tube_closed = True
         self.key_on = True
@@ -476,6 +477,7 @@ class SimIo(IoNode):
             "LIMIT_OK": not w.cn708_tripped,
             "ROOM_O2_OK": w.room_o2_pct >= w.cfg.gas.room_alarm_pct,
             "K1_ON": self.out["HEAT_EN"] and w.estop_ok,
+            "SIGN_LIT": w.g9se and w.sign_ok,   # K5 follows the G9SE's X1 (io-list S-16, S-17)
         }[name]
 
     def temps(self):

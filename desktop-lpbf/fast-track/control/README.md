@@ -12,7 +12,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 | [`make_tables.py`](make_tables.py) | writes both CSVs from one source and checks the totals |
 | [`diagrams/`](diagrams/) | `interlock-ladder`, `power-single-line`, `signal-flow` (PNG and SVG), drawn by [`draw.py`](diagrams/draw.py) with schemdraw |
 | [`ftctl/`](ftctl/) | the supervisor package (below) |
-| [`tests/`](tests/) | 67 pytest cases, all in simulation or against stand-ins for the hardware |
+| [`tests/`](tests/) | 99 pytest cases, all in simulation or against stand-ins for the hardware |
 | [`out/dwell-study.csv`](out/dwell-study.csv) | layer period and argon use against the dwell band, plate-block conductance, absorptivity and block offset |
 | [`img/sim-build-2mm.png`](img/sim-build-2mm.png) | one simulated 2 mm build from start-up to safe-to-open |
 
@@ -28,7 +28,7 @@ python -m ftctl study-dwell                   # out/dwell-study.csv
 python -m ftctl plot --height 2               # img/sim-build-2mm.png
 python -m ftctl envelope --signer "NAME" --actions power,speed --max-mode 2 --out env.json   # closed loop, §12
 python -m ftctl simulate --layers 20 --envelope env.json   # the recipe checked against it before every layer
-python -m pytest tests                        # 67 tests, 15-75 s depending on load
+python -m pytest tests                        # 99 tests, 15-75 s depending on load
 python make_tables.py && python diagrams/draw.py
 ```
 
@@ -140,6 +140,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning | the laser, if it has the protection |
 | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`) | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
 | COOLING_FAULT | scan head water flow switch open | - |
+| DOOR_SIGN_DARK | the lit door sign's interlock relay (SIGN_LIT) open while SAFETY_OK is high: refuses to arm, or stops the build (#412) | - (the sign warns; the chain doesn't depend on it) |
 | RTC_ERROR | `get_last_error` ≠ 0, or a list running > 1 s past its plan | - |
 | O2_HIGH | O₂ > 1500 ppm during a scan, or a box O₂ signal lost (4-20 mA < 3.6 mA) | - |
 | O2_TIMEOUT | the purge, or a hold, does not get under 1000 ppm in time | - |
@@ -259,8 +260,8 @@ on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
   - The same X1 edge drops K3, so the RTC's list stops and the gate closes as the sign goes dark (the laser's diode
     supply follows within 500 ms). If X1 fails low, the sign is dark and the list is stopped together.
   - The sign's own interlock relay (closed while it is powered and switched on) goes to a spare opto input,
-    SIGN_LIT (GPIO 5). The supervisor should refuse to arm while SAFETY_OK is high and SIGN_LIT is low; that check
-    isn't in `ftctl` yet.
+    SIGN_LIT (GPIO 5). The supervisor refuses to arm, or stops the build, while SAFETY_OK is high and SIGN_LIT is
+    low (`ftctl` fault DOOR_SIGN_DARK, tested in `tests/test_faults.py`).
   - The sign is a warning, not a safeguard: nothing in the chain depends on it, so the contact-level check below is
     unchanged.
 
