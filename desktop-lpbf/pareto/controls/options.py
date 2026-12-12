@@ -934,6 +934,12 @@ def build(G, gate_src, pb, reads):
             notes=f"{need}. byu_hours is 0 here because the matching CTL-SCAN-* row's hours already include this "
                   f"software (estimates, {HOURS_URL}).")
 
+    # estimates with nothing read behind them carry the time the estimate was made
+    for r in rows:
+        if not r["read_utc"]:
+            r["read_utc"] = "2026-12-12T07:00Z"
+            r["notes"] = (r["notes"] + " " if r["notes"] else "") + "Estimate: nothing was read for this row."
+
     # ---------------- parts the safety run's options.csv also prices: count them once ----------------
     station = "SAF-INTERLOCK-STATION (the station and stack light in this row's cost)"
     overlap = {"CTL-SAFE-G9SE": f"SAF-RELAY-G9SE + {station}", "CTL-SAFE-PNOZS4": station,
