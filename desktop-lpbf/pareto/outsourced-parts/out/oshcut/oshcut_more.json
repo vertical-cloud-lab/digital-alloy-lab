@@ -89,7 +89,18 @@
     "manufacturable": true,
     "findings": []
    },
-   "dfm_check_read_utc": "2026-12-12T08:20:37Z"
+   "dfm_check_read_utc": "2026-12-12T08:20:37Z",
+   "osh_geometry": {
+    "t_in": 0.375,
+    "material": "Aluminum 6061 T6",
+    "area_in2": 1.978,
+    "cut_in": 5.78,
+    "pierces": 1,
+    "n_tap": 0,
+    "n_csk": 0,
+    "n_bend": 0,
+    "stainless": 0
+   }
   },
   "MK-15d": {
    "file": "MK-15d.step",
@@ -190,6 +201,17 @@
       "detail": "1 bend has reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
      }
     ]
+   },
+   "osh_geometry": {
+    "t_in": 0.08,
+    "material": "Aluminum 5052 H32",
+    "area_in2": 1.07,
+    "cut_in": 7.2,
+    "pierces": 3,
+    "n_tap": 0,
+    "n_csk": 0,
+    "n_bend": 2,
+    "stainless": 0
    }
   }
  },

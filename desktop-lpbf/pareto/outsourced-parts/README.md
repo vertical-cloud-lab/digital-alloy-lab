@@ -74,6 +74,19 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    runs ×0.60 of what expedite costs once it can be selected. With a flag for it, the expedite fit's leave-one-out
    error drops from 23 % to 15 % ([`out/fit_with_fresh.json`](out/fit_with_fresh.json)). `options.csv` raises
    those rows to match and leaves out super expedite (never selectable on any of 112 part records).
+
+   Laser-cut parts have a model of their own ([`fit_flat.py`](fit_flat.py), [`out/fit_flat.md`](out/fit_flat.md)).
+   It is fitted on the flat study's Dec 11 OSH Cut prices at Standard lead, with each part's geometry as OSH Cut
+   read it. Price is a sum: a fixed charge, the sheet used (outline box × thickness, priced separately for aluminum
+   and stainless), cut length (alone and × thickness), pierces, taps, countersinks and bends. For a part in a cart
+   of its own, that is $10.54 + $3.01/in³ of aluminum or $5.90/in³ of stainless + $0.90 per inch of cut per inch
+   of thickness + $0.82 a pierce + $1.82 a tap + $1.22 a countersink + $8.61 a bend. The leave-one-out error is
+   11 % (median of 55 parts). The same form fitted to the parts' lines in the 45-file set cart gives 17 % (34
+   parts). Checked against the one-part carts read today, which it never saw, it came out +2 % on MK-01c, −6 % on
+   MK-15d, −11 % on MK-12b and +16 % on MK-08f. MK-09g's cart of two came out −35 %, through the set cart's
+   quantity factor (two of a part cost ×0.79 each). A part priced alone runs ×1.28 its line in the set cart
+   (median), so ordering the cube's pieces in the same cart as the flat set would cost less than the one-part
+   quotes above.
 5. **Two pieces drawn for a mill are cheaper as laser-cut sheet** ([`oshcut_more.py`](oshcut_more.py),
    [`out/oshcut/oshcut_more.json`](out/oshcut/oshcut_more.json)). MK-09g, the pair of trapezoid gussets over the
    input stack, is a flat profile whose three tapped holes are all in its edges. OSH Cut cuts it from 3/8″ 6061-T6
@@ -184,6 +197,7 @@ a diamond saw and a drill, as the fab plan already had them.
 | catalog parts | [`catalog.py`](catalog.py) | `out/catalog_options.csv` |
 | OSH Cut for MK-09g (3/8″ plate) and MK-15d (bent sheet), public API: quote and DFM check; `rows` rewrites the rows from the saved record | [`oshcut_more.py`](oshcut_more.py) | `out/oshcut_options.csv`, [`out/oshcut/oshcut_more.json`](out/oshcut/oshcut_more.json), `out/flat/` |
 | OSH Cut for the cube's MK-01c, MK-08f and MK-12b, drawn with the flat study's own builders (`flat_a.f_mk01`, `flat_b.arm_flat`, `flat_a.mk12_bent`) at the cube's sizes: quote with taps and countersinks, DFM check | [`oshcut_cube.py`](oshcut_cube.py) | `out/oshcut_cube_options.csv`, [`out/oshcut/oshcut_cube.json`](out/oshcut/oshcut_cube.json), `out/flat/` |
+| OSH Cut price model for laser-cut parts, leave-one-out errors, checked on the Dec 12 one-part carts (`geometry` re-reads OSH Cut's own read of those five uploads, draft carts only) | [`fit_flat.py`](fit_flat.py) | [`out/fit_flat.md`](out/fit_flat.md), `out/fit_flat.json` |
 | every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
 | best route per piece, the schedule sweep, the bundle rows (run after `options.py`) | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv`, `out/best_bundles.csv`, the `MP-bundle-*` rows of `options.csv` |
 | interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`); the cube's flat pieces with the bent MK-08e, and a sweep of the bracket over the stage's travel (`c-ft1v`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |

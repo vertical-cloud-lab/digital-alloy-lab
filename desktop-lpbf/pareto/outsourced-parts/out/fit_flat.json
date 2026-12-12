@@ -1,0 +1,613 @@
+{
+ "note": "Data, all OSH Cut Standard lead, read 2026-12-11 by the flat study (fast-track/quotes/quotes.csv): \"set\", the line price of each part in the one 45-file cart of the flat set (04:23 UTC; 04:34 at 2 of each), which is how the flat set would be ordered; and \"one-part\", each part in a cart of its own through the public API (03:34-03:58 UTC), the cart's Standard total with OSH Cut's $2.55 order charge in it. Only parts at quantity 1 are fitted; quantity is a separate factor. Each part's geometry is OSH Cut's own read of the upload (fast-track/quotes/oshcut/<part>.json, get_part_after): thickness and material, the box of the flat outline, the cut length (every contour and hole), pierces, taps, countersinks and bends. Model, in dollars, non-negative least squares weighted by 1/price (so it fits relative error):     price = c0 + c_al (box area x t, in3, aluminum) + c_ss (the same, stainless) + c_cut_t (cut length x t, in2)             + c_cut (cut length, in) + c_pierce pierces + c_tap taps + c_csk countersinks + c_bend bends with its leave-one-out error. The one-part model is then checked against the five one-part carts this study read on Dec 12 (oshcut_more.py, oshcut_cube.py), which it never saw.",
+ "terms": [
+  "c0",
+  "c_al",
+  "c_ss",
+  "c_cut_t",
+  "c_cut",
+  "c_pierce",
+  "c_tap",
+  "c_csk",
+  "c_bend"
+ ],
+ "set": {
+  "coef": {
+   "c0": 5.3888,
+   "c_al": 2.7513,
+   "c_ss": 2.5644,
+   "c_cut_t": 0.1806,
+   "c_cut": 0.1334,
+   "c_pierce": 0.7272,
+   "c_tap": 0.0,
+   "c_csk": 0.0,
+   "c_bend": 0.1801
+  },
+  "n": 34,
+  "price_range_usd": [
+   7.65,
+   160.11
+  ],
+  "loo_median_abs_pct": 16.8,
+  "loo_p90_abs_pct": 41.7,
+  "loo_median_signed_pct": -0.1,
+  "loo": [
+   {
+    "pid": "MK-01",
+    "price": 160.11,
+    "loo_err_pct": 0.1
+   },
+   {
+    "pid": "MK-02a-blank",
+    "price": 50.6,
+    "loo_err_pct": -19.5
+   },
+   {
+    "pid": "MK-02b-1",
+    "price": 19.46,
+    "loo_err_pct": -4.3
+   },
+   {
+    "pid": "MK-02b-2",
+    "price": 30.02,
+    "loo_err_pct": -3.4
+   },
+   {
+    "pid": "MK-02b-3",
+    "price": 10.7,
+    "loo_err_pct": 65.9
+   },
+   {
+    "pid": "MK-02c",
+    "price": 32.88,
+    "loo_err_pct": 16.9
+   },
+   {
+    "pid": "MK-02d-1",
+    "price": 24.92,
+    "loo_err_pct": 5.0
+   },
+   {
+    "pid": "MK-02d-2",
+    "price": 19.75,
+    "loo_err_pct": -27.6
+   },
+   {
+    "pid": "MK-02e",
+    "price": 43.21,
+    "loo_err_pct": -12.5
+   },
+   {
+    "pid": "MK-08d",
+    "price": 8.17,
+    "loo_err_pct": 16.7
+   },
+   {
+    "pid": "MK-08e",
+    "price": 14.45,
+    "loo_err_pct": 9.4
+   },
+   {
+    "pid": "MK-09a",
+    "price": 110.16,
+    "loo_err_pct": -18.2
+   },
+   {
+    "pid": "MK-09d",
+    "price": 97.08,
+    "loo_err_pct": -18.3
+   },
+   {
+    "pid": "MK-09f",
+    "price": 74.52,
+    "loo_err_pct": 4.0
+   },
+   {
+    "pid": "MK-11a-1",
+    "price": 10.03,
+    "loo_err_pct": 5.7
+   },
+   {
+    "pid": "MK-11a-3",
+    "price": 9.84,
+    "loo_err_pct": 5.2
+   },
+   {
+    "pid": "MK-11a-4",
+    "price": 11.95,
+    "loo_err_pct": -36.2
+   },
+   {
+    "pid": "MK-11b-1",
+    "price": 9.89,
+    "loo_err_pct": -0.4
+   },
+   {
+    "pid": "MK-11b-3",
+    "price": 9.78,
+    "loo_err_pct": 5.0
+   },
+   {
+    "pid": "MK-11b-4",
+    "price": 13.71,
+    "loo_err_pct": -45.6
+   },
+   {
+    "pid": "MK-12",
+    "price": 22.68,
+    "loo_err_pct": -35.6
+   },
+   {
+    "pid": "MK-15a",
+    "price": 93.8,
+    "loo_err_pct": 20.0
+   },
+   {
+    "pid": "MK-15b-1",
+    "price": 21.56,
+    "loo_err_pct": -35.6
+   },
+   {
+    "pid": "MK-15b-2",
+    "price": 31.94,
+    "loo_err_pct": -35.8
+   },
+   {
+    "pid": "MK-15b-3",
+    "price": 32.47,
+    "loo_err_pct": -36.6
+   },
+   {
+    "pid": "MK-16-1",
+    "price": 7.72,
+    "loo_err_pct": -13.2
+   },
+   {
+    "pid": "MK-17b",
+    "price": 12.41,
+    "loo_err_pct": 74.5
+   },
+   {
+    "pid": "MK-18a",
+    "price": 15.15,
+    "loo_err_pct": 27.4
+   },
+   {
+    "pid": "MK-20a",
+    "price": 7.7,
+    "loo_err_pct": 9.5
+   },
+   {
+    "pid": "MK-22a",
+    "price": 20.76,
+    "loo_err_pct": -13.9
+   },
+   {
+    "pid": "MK-26-J",
+    "price": 11.54,
+    "loo_err_pct": 43.9
+   },
+   {
+    "pid": "MK-28d",
+    "price": 7.65,
+    "loo_err_pct": 19.1
+   },
+   {
+    "pid": "MK-28e",
+    "price": 18.02,
+    "loo_err_pct": 7.3
+   },
+   {
+    "pid": "MK-30-1",
+    "price": 7.88,
+    "loo_err_pct": -12.6
+   }
+  ]
+ },
+ "one_part": {
+  "coef": {
+   "c0": 10.5364,
+   "c_al": 3.0092,
+   "c_ss": 5.8974,
+   "c_cut_t": 0.9025,
+   "c_cut": 0.0,
+   "c_pierce": 0.8181,
+   "c_tap": 1.8169,
+   "c_csk": 1.2153,
+   "c_bend": 8.6085
+  },
+  "n": 55,
+  "price_range_usd": [
+   10.88,
+   209.55
+  ],
+  "loo_median_abs_pct": 11.4,
+  "loo_p90_abs_pct": 31.3,
+  "loo_median_signed_pct": -1.4,
+  "loo": [
+   {
+    "pid": "MK-01",
+    "price": 209.55,
+    "loo_err_pct": -2.5
+   },
+   {
+    "pid": "MK-02a-blank",
+    "price": 69.74,
+    "loo_err_pct": -25.1
+   },
+   {
+    "pid": "MK-02b-1",
+    "price": 19.46,
+    "loo_err_pct": 16.8
+   },
+   {
+    "pid": "MK-02b-2",
+    "price": 43.27,
+    "loo_err_pct": 8.1
+   },
+   {
+    "pid": "MK-02b-3",
+    "price": 15.86,
+    "loo_err_pct": 25.1
+   },
+   {
+    "pid": "MK-02c",
+    "price": 53.62,
+    "loo_err_pct": 67.8
+   },
+   {
+    "pid": "MK-02d-1",
+    "price": 30.87,
+    "loo_err_pct": 7.2
+   },
+   {
+    "pid": "MK-02d-2",
+    "price": 19.75,
+    "loo_err_pct": -5.2
+   },
+   {
+    "pid": "MK-02e",
+    "price": 59.75,
+    "loo_err_pct": -17.8
+   },
+   {
+    "pid": "MK-05",
+    "price": 15.22,
+    "loo_err_pct": 11.9
+   },
+   {
+    "pid": "MK-08a",
+    "price": 43.1,
+    "loo_err_pct": 6.3
+   },
+   {
+    "pid": "MK-08b",
+    "price": 40.45,
+    "loo_err_pct": 3.4
+   },
+   {
+    "pid": "MK-08c-1",
+    "price": 15.9,
+    "loo_err_pct": -18.0
+   },
+   {
+    "pid": "MK-08c-2",
+    "price": 17.42,
+    "loo_err_pct": -23.0
+   },
+   {
+    "pid": "MK-08c-3",
+    "price": 15.9,
+    "loo_err_pct": -18.0
+   },
+   {
+    "pid": "MK-08d",
+    "price": 19.76,
+    "loo_err_pct": -18.5
+   },
+   {
+    "pid": "MK-08e",
+    "price": 40.92,
+    "loo_err_pct": -4.0
+   },
+   {
+    "pid": "MK-09a",
+    "price": 138.46,
+    "loo_err_pct": -1.4
+   },
+   {
+    "pid": "MK-09d",
+    "price": 117.07,
+    "loo_err_pct": 2.9
+   },
+   {
+    "pid": "MK-09e",
+    "price": 30.02,
+    "loo_err_pct": -14.0
+   },
+   {
+    "pid": "MK-09f",
+    "price": 111.73,
+    "loo_err_pct": -6.6
+   },
+   {
+    "pid": "MK-11a-1",
+    "price": 15.11,
+    "loo_err_pct": 0.8
+   },
+   {
+    "pid": "MK-11a-2",
+    "price": 17.45,
+    "loo_err_pct": -24.1
+   },
+   {
+    "pid": "MK-11a-3",
+    "price": 12.34,
+    "loo_err_pct": 25.6
+   },
+   {
+    "pid": "MK-11a-4",
+    "price": 11.95,
+    "loo_err_pct": 7.4
+   },
+   {
+    "pid": "MK-11b-1",
+    "price": 15.0,
+    "loo_err_pct": -4.2
+   },
+   {
+    "pid": "MK-11b-2",
+    "price": 13.11,
+    "loo_err_pct": 6.1
+   },
+   {
+    "pid": "MK-11b-3",
+    "price": 12.27,
+    "loo_err_pct": 25.6
+   },
+   {
+    "pid": "MK-11b-4",
+    "price": 13.71,
+    "loo_err_pct": -9.0
+   },
+   {
+    "pid": "MK-12",
+    "price": 43.37,
+    "loo_err_pct": -10.6
+   },
+   {
+    "pid": "MK-15a",
+    "price": 121.2,
+    "loo_err_pct": 12.6
+   },
+   {
+    "pid": "MK-15b-1",
+    "price": 21.56,
+    "loo_err_pct": -11.4
+   },
+   {
+    "pid": "MK-15b-2",
+    "price": 61.26,
+    "loo_err_pct": -35.1
+   },
+   {
+    "pid": "MK-15b-3",
+    "price": 49.07,
+    "loo_err_pct": -41.7
+   },
+   {
+    "pid": "MK-16-1",
+    "price": 10.88,
+    "loo_err_pct": 9.5
+   },
+   {
+    "pid": "MK-16-2",
+    "price": 12.53,
+    "loo_err_pct": 14.1
+   },
+   {
+    "pid": "MK-17b",
+    "price": 36.28,
+    "loo_err_pct": -4.2
+   },
+   {
+    "pid": "MK-18a",
+    "price": 38.76,
+    "loo_err_pct": -5.0
+   },
+   {
+    "pid": "MK-18b",
+    "price": 23.86,
+    "loo_err_pct": 5.1
+   },
+   {
+    "pid": "MK-19-blank",
+    "price": 36.2,
+    "loo_err_pct": -37.7
+   },
+   {
+    "pid": "MK-20a",
+    "price": 24.08,
+    "loo_err_pct": -37.1
+   },
+   {
+    "pid": "MK-22a",
+    "price": 34.33,
+    "loo_err_pct": 0.1
+   },
+   {
+    "pid": "MK-26",
+    "price": 19.4,
+    "loo_err_pct": 7.4
+   },
+   {
+    "pid": "MK-26-J",
+    "price": 16.12,
+    "loo_err_pct": 37.5
+   },
+   {
+    "pid": "MK-28a",
+    "price": 47.34,
+    "loo_err_pct": 2.1
+   },
+   {
+    "pid": "MK-28b",
+    "price": 43.59,
+    "loo_err_pct": -1.4
+   },
+   {
+    "pid": "MK-28c-1",
+    "price": 16.17,
+    "loo_err_pct": -17.0
+   },
+   {
+    "pid": "MK-28c-2",
+    "price": 18.12,
+    "loo_err_pct": -20.2
+   },
+   {
+    "pid": "MK-28c-3",
+    "price": 16.17,
+    "loo_err_pct": -17.0
+   },
+   {
+    "pid": "MK-28d",
+    "price": 19.23,
+    "loo_err_pct": -18.9
+   },
+   {
+    "pid": "MK-28e",
+    "price": 43.99,
+    "loo_err_pct": 14.0
+   },
+   {
+    "pid": "MK-29b",
+    "price": 13.13,
+    "loo_err_pct": 11.1
+   },
+   {
+    "pid": "MK-29d",
+    "price": 11.2,
+    "loo_err_pct": 7.6
+   },
+   {
+    "pid": "MK-30-1",
+    "price": 10.93,
+    "loo_err_pct": 9.7
+   },
+   {
+    "pid": "MK-30-2",
+    "price": 12.77,
+    "loo_err_pct": 15.9
+   }
+  ]
+ },
+ "set_qty2_unit_ratio": {
+  "n": 34,
+  "median": 0.787,
+  "range": [
+   0.562,
+   0.965
+  ]
+ },
+ "one_part_over_set_line": {
+  "n": 34,
+  "median": 1.279,
+  "range": [
+   0.787,
+   2.796
+  ]
+ },
+ "dec12_one_part_checks": [
+  {
+   "part": "MK-09g-F",
+   "qty": 2,
+   "standard_usd": 28.26,
+   "predicted_usd": 18.42,
+   "err_pct": -34.8,
+   "geometry": {
+    "t_in": 0.375,
+    "material": "Aluminum 6061 T6",
+    "area_in2": 1.978,
+    "cut_in": 5.78,
+    "pierces": 1,
+    "n_tap": 0,
+    "n_csk": 0,
+    "n_bend": 0,
+    "stainless": 0
+   }
+  },
+  {
+   "part": "MK-15d",
+   "qty": 1,
+   "standard_usd": 32.92,
+   "predicted_usd": 30.99,
+   "err_pct": -5.9,
+   "geometry": {
+    "t_in": 0.08,
+    "material": "Aluminum 5052 H32",
+    "area_in2": 1.07,
+    "cut_in": 7.2,
+    "pierces": 3,
+    "n_tap": 0,
+    "n_csk": 0,
+    "n_bend": 2,
+    "stainless": 0
+   }
+  },
+  {
+   "part": "MK-01c-F",
+   "qty": 1,
+   "standard_usd": 164.76,
+   "predicted_usd": 168.69,
+   "err_pct": 2.4,
+   "geometry": {
+    "t_in": 0.375,
+    "material": "Aluminum 6061 T6",
+    "area_in2": 93.04,
+    "cut_in": 58.41,
+    "pierces": 26,
+    "n_tap": 4,
+    "n_csk": 4,
+    "n_bend": 0,
+    "stainless": 0
+   }
+  },
+  {
+   "part": "MK-08f-F",
+   "qty": 1,
+   "standard_usd": 13.23,
+   "predicted_usd": 15.38,
+   "err_pct": 16.2,
+   "geometry": {
+    "t_in": 0.25,
+    "material": "Aluminum 6061 T6",
+    "area_in2": 1.096,
+    "cut_in": 5.16,
+    "pierces": 2,
+    "n_tap": 0,
+    "n_csk": 1,
+    "n_bend": 0,
+    "stainless": 0
+   }
+  },
+  {
+   "part": "MK-12b",
+   "qty": 1,
+   "standard_usd": 42.6,
+   "predicted_usd": 37.76,
+   "err_pct": -11.4,
+   "geometry": {
+    "t_in": 0.036,
+    "material": "Stainless Steel 304, #2B finish",
+    "area_in2": 22.621,
+    "cut_in": 34.28,
+    "pierces": 5,
+    "n_tap": 0,
+    "n_csk": 0,
+    "n_bend": 2,
+    "stainless": 1
+   }
+  }
+ ]
+}

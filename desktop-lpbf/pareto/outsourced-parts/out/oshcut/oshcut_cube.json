@@ -110,6 +110,17 @@
       "detail": "Your drawing has 19 holes that are smaller than recommended. We can still cut these features, but very small holes may have reduced edge quality. The recommended minimum hole size for the selected material is 4.737 mm."
      }
     ]
+   },
+   "osh_geometry": {
+    "t_in": 0.375,
+    "material": "Aluminum 6061 T6",
+    "area_in2": 93.04,
+    "cut_in": 58.41,
+    "pierces": 26,
+    "n_tap": 4,
+    "n_csk": 4,
+    "n_bend": 0,
+    "stainless": 0
    }
   },
   "MK-08f-F": {
@@ -196,6 +207,17 @@
     "bend_count": 0,
     "manufacturable": true,
     "findings": []
+   },
+   "osh_geometry": {
+    "t_in": 0.25,
+    "material": "Aluminum 6061 T6",
+    "area_in2": 1.096,
+    "cut_in": 5.16,
+    "pierces": 2,
+    "n_tap": 0,
+    "n_csk": 1,
+    "n_bend": 0,
+    "stainless": 0
    }
   },
   "MK-12b": {
@@ -311,6 +333,17 @@
       "detail": "1 bend has reduced flange support on one or both sides of the bend. This can be caused if the bend line is too close to another bend or the edge of the part, or if there are too many internal cutouts inside the minimum flange region. View our design rules page for more details.\nYou can try decreasing the Inner Bend Radius of the bends in your part."
      }
     ]
+   },
+   "osh_geometry": {
+    "t_in": 0.036,
+    "material": "Stainless Steel 304, #2B finish",
+    "area_in2": 22.621,
+    "cut_in": 34.28,
+    "pierces": 5,
+    "n_tap": 0,
+    "n_csk": 0,
+    "n_bend": 2,
+    "stainless": 1
    }
   }
  },
