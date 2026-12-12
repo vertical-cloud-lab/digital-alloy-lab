@@ -488,6 +488,16 @@ Bash call of its own.
 - Never print either value. Don't change account settings, accept new terms, or opt in to
   marketing email (the account is opted out).
 
+## Vendor CAD logins (`LESKER_*`, `MKS_*`, `TRACEPARTS_*`)
+
+Sterling's Kurt J. Lesker, MKS and TraceParts accounts, for downloading makers' CAD for fit and
+fidelity checks, with the same rules as autonomous-cnt-growth's CLAUDE.md ("Vendor CAD", "Lesker sign-in",
+"TraceParts sign-in" and "MKS sign-in"). Sign in through the CubXL Pi rig, type values from the environment
+(`xdotool type --file -`), and never print or screenshot them. Stop at any captcha (TraceParts and MKS show
+them). Files go only to the gitignored `vendor-cache/`, which is cloned from the private
+`vertical-cloud-lab/dal-vendor-cad` with a read-only key. Hand new files to Sterling's local session as an
+`age`-encrypted pre-release (CNT issue 45); never commit or publish them.
+
 ## BYU supercomputer (ORC)
 
 A comment from Sterling with the ORC handle (the plain handle with `-orc` added) starts the `claude-orc` job in
