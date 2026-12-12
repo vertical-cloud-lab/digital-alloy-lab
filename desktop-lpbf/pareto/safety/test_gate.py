@@ -431,6 +431,95 @@ def test_fail_closed_18():
             pass
 
 
+
+# 1.9: the third independent review's probes (each must fail on the rule named, or pass where the rule is None)
+_B19 = gate.baseline()
+_C0, _C1 = _B19["electrical"]["circuits"]
+_HW = {"id": "1PA-30 (hardwired)", "volts": 208, "breaker_a": 30, "hardwired": True, "loads_a": [20.0],
+       "assigned_to": None, "new": True}
+_NO_GAS = {"inert_gas": "none", "process_flow_lpm": 0, "supply": {"connected": 0}}
+_HOUSE = {"kind": "house_line", "gas_m3_each": 0, "connected": 0, "max_release_lpm": 500, "secured": True,
+          "regulator_rated": True, "space": "machine"}
+FAIL_CLOSED_CASES_19 = [
+    ({"electrical": {"circuits": [_HW]}}, "ELE-05"),                     # hardwired under cord-and-plug isolation
+    ({"electrical": {"circuits": [_HW], "isolation": "lockable_disconnect"}}, None),
+    ({"powder": {"listing": "UL2011_listed"}, "electrical": {"acceptance": "listed"}}, "POW-11"),   # a box we build
+    ({"powder": {"listing": "UL2011_listed"}, "electrical": {"acceptance": "listed"}}, "ELE-08"),
+    ({"powder": {"material": "TiAl", "reactive_metal": False}, "gas": _NO_GAS}, "GAS-06"),
+    ({"powder": {"material": "AZ91D", "reactive_metal": False}, "gas": _NO_GAS}, "GAS-06"),
+    ({"powder": {"material": "Zircaloy-4", "reactive_metal": False}, "gas": _NO_GAS}, "GAS-06"),
+    ({"powder": {"material": "a powder we haven't named", "reactive_metal": False}, "gas": _NO_GAS}, "GAS-06"),
+    ({"powder": {"material": None, "reactive_metal": False}, "gas": _NO_GAS}, "GAS-06"),
+    ({"powder": {"material": "316L", "reactive_metal": False}, "gas": _NO_GAS}, None),
+    ({"powder": {"material": "316L", "reactive_metal": False}, "gas": {"inert_gas": "none"}}, "GAS-00"),  # flow left on
+    ({"powder": {"material": "316L", "reactive_metal": False}, "gas": dict(_NO_GAS, supply=_HOUSE)}, "GAS-00"),
+    ({"gas": {"supply": {"gas_m3_each": 0.0}}}, "GAS-02"),               # argon flowing from empty cylinders
+    ({"electrical": {"circuits": [dict(_C0, assigned_to="", confirmed_free=False), _C1]}}, "ELE-02"),
+    ({"electrical": {"circuits": [_C0, {"id": "new", "volts": 120, "breaker_a": 20, "receptacle_a": 20,
+                                        "loads_a": [15.2], "new": True}]}}, None),
+    ({"electrical": {"circuits": [{k: v for k, v in _C0.items() if k != "assigned_to"} | {"confirmed_free": True},
+                                  _C1]}}, None),
+    ({"enclosure": {"access_panels": [{"tool_free": True, "interlocked": True}]},
+      "interlocks": {"devices": [{"part": "x", "kind": "coded", "channels": 2}]}}, "LAS-05"),
+    ({"enclosure": {"access_panels": [{"name": None, "tool_free": True, "interlocked": True}]},
+      "interlocks": {"devices": [{"part": "x", "kind": "coded", "channels": 2, "on": None}]}}, "LAS-06"),
+    ({"enclosure": {"windows": [{"name": "w", "od_1070": 0, "eye_accessible": True, "sees": "none"}]}}, "LAS-03"),
+    ({"service": {"eyewear_od_1070": 0, "alignment_power_w": 0.001, "alignment_power_hw_limited": True},
+      "laser": {"min_stable_power_w": 0}}, "LAS-00"),
+    ({"powder": {"inventory_kg": 2.26796185}}, "POW-07"),               # exactly 5 lb
+    ({"enclosure": {"scan_cone_thickness_mm": 1e-322}}, "LAS-13"),      # a plate the screening can't compute
+]
+
+
+def test_fail_closed_19():
+    for changes, rule in FAIL_CLOSED_CASES_19:
+        r = gate.check(gate.with_changes(changes))
+        if rule is None:
+            assert r["pass"], (changes, r["failed_rules"])
+        else:
+            assert not r["pass"] and rule in r["failed_rules"], (changes, rule, r["failed_rules"])
+    # a bought machine can still arrive listed
+    listed = gate.bought_machine("listed", listed_ul2011=True, class1_certified=True, interlock_pl="d",
+                                 window_od_1070=7.0)
+    assert "POW-11" not in gate.check(listed)["failed_rules"] and "ELE-08" not in gate.check(listed)["failed_rules"]
+    # the powder-name screens
+    for m in ("TiAl", "gamma-TiAl", "NiTi", "Nitinol", "AZ91D", "WE43", "ZK60", "Zircaloy-4", "AlMgSc", "Addalloy",
+              "AlCu4Mg", "AlCrFeNi", "2219", "AA2219", "1100", "5754", "A380", "Elektron 43", "CP titanium", "Ti64",
+              "Al7075", "Scalmalloy", "Mg", "tantalum", "6061-T6", "2024", "steel and 2024 blend"):
+        assert gate.names_reactive_metal(m) and not gate.known_non_reactive(m), m
+    for m in ("316L", "316L (Carpenter lot 2024-118)", "17-4PH, received 2024", "SS316L", "1.4404", "IN718",
+              "Inconel 718", "alloy 625", "Haynes 282 et al", "CoCrMo", "MS1", "18Ni300", "H13", "CuCrZr", "GRCop-42",
+              "C18150", "tungsten", "steel"):
+        assert gate.known_non_reactive(m) and not gate.names_reactive_metal(m), m
+    for m in (None, "", "brass", "CuAl10", "FeTi", "IN718 (Ni-Cr-Fe-Nb-Mo-Ti-Al)", b"316L", 316):
+        assert not gate.known_non_reactive(m), m
+    # crash cases: check() never raises; the helpers raise ValueError or TypeError
+    r = gate.check(dict(_B19, _replaced={10 ** 5000: []}))
+    assert all(f"{p}-00" in r["failed_rules"] for p in ("LAS", "GAS", "POW", "ELE"))
+    deep = cur = {}
+    for _ in range(3000):
+        cur["x"] = {}
+        cur = cur["x"]
+    assert "LAS-00" in gate.check(dict(_B19, name=deep))["failed_rules"]
+    for f in (lambda: gate.with_changes({"name": deep}),
+              *(lambda bad=bad: gate.with_changes({}, base=dict(_B19, _inherited=bad)) for bad in (0, False, "", {}))):
+        try:
+            f()
+            raise AssertionError("must raise TypeError")
+        except TypeError:
+            pass
+    for f in (lambda: gate.first_print_weeks(_B19, 10 ** 400), lambda: gate.first_print_weeks(_B19, [1, 2, 10 ** 400]),
+              lambda: gate.guard_screen(300, "aluminum", 1e-322), lambda: gate.od_diffuse(300, 1e-200),
+              lambda: gate.beam_irradiance_w_cm2(300, 0.1, focal_length_mm=1e-300)):
+        try:
+            f()
+            raise AssertionError("must raise ValueError")
+        except ValueError:
+            pass
+    d = gate.with_changes({"enclosure": {"access_panels": [{"name": ["lid"], "tool_free": True, "interlocked": True}]}})
+    assert "LAS-00" in gate.check(d)["failed_rules"]                     # an unhashable name is merged, then failed
+
+
 def test_fail_closed():
     for changes, rule in FAIL_CLOSED_CASES:
         r = gate.check(gate.with_changes(changes))
