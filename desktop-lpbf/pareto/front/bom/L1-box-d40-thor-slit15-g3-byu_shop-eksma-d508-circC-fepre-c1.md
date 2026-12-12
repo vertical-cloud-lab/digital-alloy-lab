@@ -1,6 +1,6 @@
 # L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1
 
-- Function score 0.746; weeks 4.3 / 6.9 / 13.5 (first print 2027-01-20 / 2027-02-08 / 2027-03-25, FT-1 FIRST COUPONS); all-in $42,868 / $55,587 / $72,961
+- Function score 0.746; weeks 4.3 / 6.9 / 13.5 (first print 2027-01-20 / 2027-02-08 / 2027-03-25, FT-1 FIRST COUPONS); all-in $42,890 / $55,522 / $72,838
 - Safety: pass
 
 ## The levels
@@ -40,11 +40,11 @@
 | Shipping not in the listings (allowance) | $351 | $671 | $991 | lean_cost.SHIP_EST a vendor order |
 | Sales tax, 7.45 % (Provo) | $1,896 | $2,217 | $2,537 | on goods |
 | BYU shop time at $65/h | $1,867 | $2,738 | $4,648 | 28.7 / 42.1 / 71.5 h |
-| CB 154 circuits and cabinet supplies, estimate | $650 | $1,300 | $2,550 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at b871fc64: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at ebe82415: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $237 | $420 | $877 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR), with tax and shipping | $771 | $1,180 | $1,651 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,000 | $4,000 | $8,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $3,363 | $4,288 | $5,612 | not on labor |
+| Contingency, 10 % | $3,365 | $4,282 | $5,601 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $5,879 | $8,354 | $10,829 | 18.0-35.0 days x 8 h x 1, 10 h hand work, 14-36 h changes, 28 orders, 20 h for the safety and circuit rows |
 

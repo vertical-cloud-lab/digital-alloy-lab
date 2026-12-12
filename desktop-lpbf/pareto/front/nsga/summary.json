@@ -1,0 +1,181 @@
+{
+ "evaluations": 23323,
+ "feasible": 13672,
+ "safe": 11604,
+ "nsga_front": 18,
+ "enumerated_front": 27,
+ "enumerated_front_points_found": 17,
+ "per_seed": [
+  {
+   "seed": 0,
+   "new_designs": 10825,
+   "final_front": 18
+  },
+  {
+   "seed": 1,
+   "new_designs": 4955,
+   "final_front": 17
+  },
+  {
+   "seed": 2,
+   "new_designs": 7543,
+   "final_front": 18
+  }
+ ],
+ "not_in_enumerated_and_not_dominated": [
+  {
+   "id": "L1-box-d40-thor-slit15-g3-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7465,
+   "weeks_expected": 5.72,
+   "price_expected_usd": 59875,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 6.22,
+   "price_expected_usd": 56898,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7465,
+   "weeks_expected": 6.88,
+   "price_expected_usd": 54718,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7465,
+   "weeks_expected": 7.38,
+   "price_expected_usd": 54529,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 6.14,
+   "price_expected_usd": 57086,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 5.72,
+   "price_expected_usd": 60335,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g3-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7465,
+   "weeks_expected": 6.14,
+   "price_expected_usd": 56626,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g4b-byu_shop-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 6.88,
+   "price_expected_usd": 55178,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.5415,
+   "weeks_expected": 6.88,
+   "price_expected_usd": 54628,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.7465,
+   "weeks_expected": 6.22,
+   "price_expected_usd": 56437,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.8116,
+   "weeks_expected": 8.38,
+   "price_expected_usd": 65608,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.5415,
+   "weeks_expected": 7.38,
+   "price_expected_usd": 54439,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-outside-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.5415,
+   "weeks_expected": 6.22,
+   "price_expected_usd": 56347,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-ophir-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.5415,
+   "weeks_expected": 5.72,
+   "price_expected_usd": 59785,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.8116,
+   "weeks_expected": 7.29,
+   "price_expected_usd": 67526,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.779,
+   "weeks_expected": 7.38,
+   "price_expected_usd": 54990,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  },
+  {
+   "id": "L1-box-d40-thor-slot3_as_drawn-g3-byu_shop-eksma-d508-circC-fepre-c2-handling=cb154_glovebox-controls=rtc4_lab_pc",
+   "function": 0.5415,
+   "weeks_expected": 6.14,
+   "price_expected_usd": 56536,
+   "in_enumerated_front": false,
+   "dominated_by_enumerated_front": false,
+   "toggles_off_held": "{\"handling\": \"cb154_glovebox\", \"controls\": \"rtc4_lab_pc\"}"
+  }
+ ],
+ "seconds": 29
+}

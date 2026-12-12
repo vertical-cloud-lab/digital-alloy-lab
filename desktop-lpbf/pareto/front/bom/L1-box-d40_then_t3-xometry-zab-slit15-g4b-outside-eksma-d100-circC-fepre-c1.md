@@ -1,6 +1,6 @@
 # L1-box-d40_then_t3-xometry-zab-slit15-g4b-outside-eksma-d100-circC-fepre-c1
 
-- Function score 0.812; weeks 5.3 / 8.4 / 16.1 (first print 2027-01-27 / 2027-02-17 / 2027-04-13, FT-1 FIRST BARS); all-in $52,810 / $66,477 / $83,656
+- Function score 0.812; weeks 5.3 / 8.4 / 16.1 (first print 2027-01-27 / 2027-02-17 / 2027-04-13, FT-1 FIRST BARS); all-in $52,832 / $66,412 / $83,533
 - Safety: pass
 
 ## The levels
@@ -41,11 +41,11 @@
 | Shipping not in the listings (allowance) | $401 | $786 | $1,171 | lean_cost.SHIP_EST a vendor order |
 | Sales tax, 7.45 % (Provo) | $2,615 | $3,043 | $3,471 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
-| CB 154 circuits and cabinet supplies, estimate | $650 | $1,300 | $2,550 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at b871fc64: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at ebe82415: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $237 | $420 | $877 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR), with tax and shipping | $771 | $1,180 | $1,651 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,000 | $4,000 | $8,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $4,217 | $5,217 | $6,511 | not on labor |
+| Contingency, 10 % | $4,219 | $5,212 | $6,500 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $6,419 | $9,025 | $11,631 | 20.0-40.0 days x 8 h x 1, 20 h hand work, 5-10 h changes, 35 orders, 20 h for the safety and circuit rows |
 

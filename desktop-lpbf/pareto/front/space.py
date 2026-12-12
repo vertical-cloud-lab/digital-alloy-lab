@@ -420,6 +420,13 @@ COMMERCIAL = {
 
 def family_levels():
     out = [Level("family", "diy", "assemble-only FT-1 family", (), (), {}, "quote", LEAN_SRC)]
+    try:                                    # the commercial run's machines, when its options.csv is there
+        import siblings
+        sib, _ = siblings.commercial_levels(Level)
+    except Exception:                       # noqa: BLE001  (fall back to this branch's two Mastrex rows)
+        sib = []
+    if sib:
+        return out + sib
     for k, m in COMMERCIAL.items():
         out.append(Level("family", k, m["label"], (), (), m, m["status"], m["source"]))
     return out

@@ -261,11 +261,13 @@ def subscores(d):
     if d["family"] != "diy":
         m = lv(d, "family").meta
         pr = m["process"]
+        o2 = 1.0 if (m.get("o2_ppm") or 10 ** 6) <= 100 else 0.9
         s = dict(coupon=COUPON[m["coupon"]], process=_process_score(pr["power_W"], pr["build_rate"]),
-                 shear=0.8, sheet=0.8, fume=0.8, layer=0.8, frame=0.9, o2=0.9)
+                 shear=0.8, sheet=0.8, fume=0.8, layer=0.8, frame=0.9, o2=o2)
         basis = {k: "estimate: a commercial machine's own gas, recoater and frame (not stated)" for k in s}
         basis["coupon"] = m["coupon_text"]
-        basis["process"] = "data sheet: 300 W (the 120 V note's §2)"
+        basis["process"] = f"data sheet: {pr['power_W']:.0f} W"
+        basis["o2"] = f"maker's O2 spec: {m.get('o2_ppm') or 'not published'} ppm"
         return s, basis
     las = lv(d, "laser").meta
     bed = lv(d, "bed").meta
@@ -576,8 +578,52 @@ def evaluate(d, detail=False):
     return out
 
 
+def evaluate_sibling_machine(d, m, detail=False):
+    """A machine from the commercial run's options.csv: its all-in plus the field evaluation and the gate's room
+    items; its weeks (no field evaluation, 1-3 week approvals) re-timed with the gate's tracks."""
+    pre = d.get("field_eval") == "prebooked"
+    circuits = [dict(id="the machine's circuit (in the commercial run's all-in and weeks)", volts=120, breaker_a=20,
+                     receptacle_a=20, loads_a=[12.0], assigned_to=None, confirmed_free=True)]
+    kw = dict(power_w=m["process"]["power_W"], argon_lpm=20.0, circuits=circuits, field_eval_prebooked=pre)
+    listed = "UL 2011" in m["ul2011"] and "none" not in m["ul2011"]
+    rs = GLK.G.check(GLK.G.bought_machine(m["label"], listed_ul2011=listed, class1_certified=m["class1"], **kw))
+    ro = GLK.G.check(GLK.G.bought_machine(m["label"], listed_ul2011=listed, class1_certified=True, interlock_pl="d",
+                                          window_od_1070=7.0, **kw))
+    if m.get("crowd_or_kit") or m.get("gate_pass_sibling") == "no":
+        rs = dict(rs, **{"pass": False})
+    nw = GLK.needs_weeks(ro)
+    par = [max([nw[g][0][i] for g in ("light", "powder") if g in nw] or [0]) for i in range(3)]
+    after = [sum(nw[g][0][i] for g in ("test_data", "class1", "field_eval", "listed") if g in nw) for i in range(3)]
+    fb = (0.4, 1.0, 1.0)                                  # the first build after the approvals (estimate)
+    wk = [max(m["weeks3"][i], par[i] + fb[i]) + after[i] for i in range(3)]
+    srows, s_h = safety_rows(d, commercial=True)
+    rows = [("Machine all-in (commercial run: machine, freight, duty, install, software, S3, S4, electrical, tax, "
+             "contingency, BYU hours)", *m["usd3"], False, m["source"])] + srows
+    total = [sum(r[i + 1] for r in rows) + (CONTINGENCY * sum(x[i + 1] for x in srows)) for i in range(3)]
+    rows.append(("Contingency on the added rows, 10 %", *[CONTINGENCY * sum(x[i + 1] for x in srows) for i in range(3)],
+                 False, ""))
+    total = [sum(r[i + 1] for r in rows) for i in range(3)]
+    s, basis = subscores(d)
+    hard = [f"{x['rule']}: {x['why']}" for a in ro["areas"].values() for x in a["failed"]]
+    hard_ids = {h.split(":")[0] for h in hard}
+    conds = [f"{x['rule']}: {x['why']}" for a in rs["areas"].values() for x in a["failed"] if x["rule"] not in hard_ids]
+    if not rs["pass"] and not conds:
+        conds = ["the commercial run: no laser class, interlocks or O2 level published"]
+    wd = [x * 5 for x in wk]
+    out = dict(design=d, safety=rs["pass"], safety_if_confirmed=ro["pass"], safety_fails=hard, safety_conditions=conds,
+               function=function_score(s), sub=s, weeks=tuple(wk), price=tuple(total), shop_h=(0.0, 0.0, 0.0),
+               labor_h=(s_h, s_h, s_h), milestone="first build on the machine after the field evaluation",
+               date=tuple(str(ftlib.date_of_wd(x)) for x in wd))
+    if detail:
+        out.update(lines=[dict(id=d["family"], item=m["label"], lo=m["usd3"][0], hi=m["usd3"][2], vendor=m["vendor"],
+                               status=m["status"])], rows=rows, basis=basis, sched=None, chain_early=[], chain_late=[])
+    return out
+
+
 def evaluate_commercial(d, detail=False):
     m = lv(d, "family").meta
+    if m.get("sibling"):
+        return evaluate_sibling_machine(d, m, detail)
     crew = int(d["crew"])
     k = CREW_FACTOR[crew]
     circ = S.CIRCUITS[m["circuit"]]

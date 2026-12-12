@@ -1,6 +1,6 @@
 # L1-box-t3-xometry-zab-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2
 
-- Function score 0.784; weeks 4.8 / 7.2 / 14.4 (first print 2027-01-22 / 2027-02-09 / 2027-03-31, FT-1 FIRST COUPONS); all-in $54,052 / $68,284 / $86,026
+- Function score 0.784; weeks 4.8 / 7.2 / 14.4 (first print 2027-01-22 / 2027-02-09 / 2027-03-31, FT-1 FIRST COUPONS); all-in $54,074 / $68,218 / $85,903
 - Safety: pass
 
 ## The levels
@@ -41,11 +41,11 @@
 | Shipping not in the listings (allowance) | $401 | $786 | $1,171 | lean_cost.SHIP_EST a vendor order |
 | Sales tax, 7.45 % (Provo) | $2,612 | $3,054 | $3,497 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
-| CB 154 circuits and cabinet supplies, estimate | $650 | $1,300 | $2,550 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at b871fc64: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
+| CB 154 circuits and cabinet supplies, estimate | $670 | $1,241 | $2,438 | plan C: EL-CIRC-C, EL-PSU-RIGHT (origin/claude/pareto-controls-20261212 at ebe82415: desktop-lpbf/pareto/controls/options.csv); chiller receptacle, estimate |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-SIGNS, SAF-O2-STROBE), with tax and shipping | $237 | $420 | $877 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-SAND, SAF-BOND, SAF-BAGOUT, SAF-RESP, SAF-FR), with tax and shipping | $771 | $1,180 | $1,651 | desktop-lpbf/pareto/safety/options.csv (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,000 | $4,000 | $8,000 | desktop-lpbf/pareto/safety/options.csv (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $4,213 | $5,234 | $6,549 | not on labor |
+| Contingency, 10 % | $4,215 | $5,228 | $6,538 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $7,709 | $10,648 | $13,587 | 13.0-24.7 days x 8 h x 2, 20 h hand work, 0-0 h changes, 35 orders, 20 h for the safety and circuit rows |
 

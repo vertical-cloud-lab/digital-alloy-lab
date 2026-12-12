@@ -45,9 +45,20 @@ and its approval tracks sit in the order network (see [The objectives](#the-obje
    the unsettled T3 gas shear (0.106 to 0.142 Pa against the 0.118 Pa lift threshold).
 7. **A new 120 V YLR-300-AC puts first print at about 16.5 weeks** (10 to 12 weeks ARO). The used one (L1v2) takes
    8.4 weeks.
-8. **The commercial MX100 and MX120 fail the strict gate** (LAS-03, LAS-07, LAS-13: no documented Class 1
-   certification, interlock PL or window OD). Even if the maker confirms all three, neither is UL 2011 listed, so
-   they still need the field evaluation: 12.7 weeks and $67,500 (MX100) or $79,500 (MX120) expected.
+8. **Bought machines (the commercial run's 38 rows, plus the field evaluation and the gate's tracks):**
+   - The Mastrex MX100, MX120 and MX100 PRO fail the strict gate (LAS-03, LAS-07, LAS-13: no documented Class 1
+     certification, interlock PL or window OD). If the maker confirms them, they take 9.5 weeks and cost about
+     $66,000 (MX100) or $77,500 (MX120 and MX100 PRO).
+   - Four used machines whose makers state Class 1 join the front at the high-function end, at 0.85 to 0.91:
+     - an untested Mlab cusing 200R in Maryland: about $110,000, 11.2 weeks;
+     - a ProX DMP 200: $139,500, 9.9 weeks;
+     - an SLM 125 HL: $134,500, 15.1 weeks;
+     - a ProX DMP 320: $147,500, 15.1 weeks.
+   - The kits and crowdfunded machines are under $35,000 but fail the gate as published and don't ship before
+     mid-2027.
+9. **Sobol + NSGA-II over the whole space** (all 20 variables, including the six held toggles; [`nsga/`](nsga/))
+   finds the same front. The only change is two toggles: CB 154's own glovebox and a lab PC for the RTC4 save about
+   $800 to $1,400 at the same weeks. That holds if both are free for this machine.
 
 ## Files
 
@@ -65,6 +76,8 @@ and its approval tracks sit in the order network (see [The objectives](#the-obje
 | [`knee.md`](knee.md), [`knee_neighbors.csv`](knee_neighbors.csv) | The knee, and every one-variable change around it |
 | [`sensitivity.csv`](sensitivity.csv) | Share of 1,000 function-weight draws in which each front point stays on the front, or is the knee |
 | [`summary.json`](summary.json) | Counts, the knee, the held toggles and the weights of the last run |
+| [`gatelink.py`](gatelink.py), [`siblings.py`](siblings.py) | The safety run's gate, the controls run's circuit plans and the commercial run's machines, wired into the evaluator |
+| [`search_nsga.py`](search_nsga.py), [`nsga/`](nsga/) | Sobol + NSGA-II over the whole space, as a check on the enumeration |
 
 Run: `python run_front.py` (about 25 s; it also runs `knee.py`). It needs the fast-track branch's
 `desktop-lpbf/fast-track/` in the checkout, plus numpy, matplotlib and pandas.
@@ -72,7 +85,7 @@ Run: `python run_front.py` (about 25 s; it also runs `knee.py`). It needs the fa
 ## The objectives (details in `design_space.md`)
 
 - **Safety, pass/fail.** This is the safety run's `gate.py` 1.2 (`desktop-lpbf/pareto/safety/`, merged into this
-  branch), with 41 rules across laser, gas, powder and electrical. [`gatelink.py`](gatelink.py) describes each design
+  branch), with 44 rules across laser, gas, powder and electrical. [`gatelink.py`](gatelink.py) describes each design
   in the gate's schema and merges it onto `gate.baseline()`. What a design leaves unknown stays unknown, so the gate
   fails it closed; that gives the strict pass. Unknowns include a used laser's fiber end, an undocumented interlock
   input and a maker's Class 1 data. With those facts assumed as hoped, the result is the pass *if confirmed*. Only
@@ -113,13 +126,15 @@ Every level in `space.py` and every price line in `bom/` carries a status (`quot
 
 ## The search
 
-- **Done:** a full enumeration of the trade-off variables, 15,490 designs at about 1 ms each. The six toggles
+- **Done:** a full enumeration of the trade-off variables, 92,966 designs at about 1 ms each. The six toggles
   that only add or remove a known line (site safety items, powder handling, cylinder restraint, sample pump, control
   PC, monitoring) are held at the lean FT-1's choice. With them, the feasible space has 1.49 million designs.
-- **To come in this run:** Sobol sampling plus NSGA-II (pymoo) over the full 1.49 million as a check on the
-  enumeration. Multi-objective BO (SAASBO with qNEHVI) over the T3 gas flow and nozzle settings, with a few new
-  OpenFOAM runs at its picks, to pin down the shear that decides T3 against Ø40. Folding in the siblings'
-  `options.csv` every 30 minutes.
+- **Done:** Sobol + NSGA-II (pymoo 0.6.2; population 256, 100 generations, 3 seeds) over all 20 variables. That is
+  about 78 million combinations before the constraints. It evaluated 23,323 designs in 29 s and found the same front
+  shape ([`nsga/README.md`](nsga/README.md)).
+- **To come in this run:** multi-objective BO (SAASBO with qNEHVI) over the T3 gas settings, with a few new OpenFOAM
+  runs at its picks (the gas-cfd run sweeps nozzle shapes in 2D; this one runs the whole T3 chamber in 3D). Folding
+  in the siblings' `options.csv` every 30 minutes.
 
 ## Limits
 
