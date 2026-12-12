@@ -59,8 +59,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    A second search (07:47–07:58Z: Laser Resale's 26 fiber lasers, Surplus Record's 17 IPG listings, CAE, eBay
    snippets, GoPhotonics) found **no price for a YLM or a QUBE AC 300, new or used**. GoPhotonics sends both YLMs
    to IPG for a quote, TRUMPF lists the TruFiber 30x P compact with no price, and one optics marketplace shows the
-   300 P compact as "no longer available". A second used YLR-300-AC, "tested", showed at $7,500 in a snippet
-   (item not found). For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**,
+   300 P compact as "no longer available". PicClick's mirror of eBay (through the lab rig, 08:53Z) shows none
+   either: no YLM-300/400, QUBE AC 300, TruFiber 300 or JPT CW-300, only small YLM modules, QCW units, a used
+   YLM-200-AC at $4,200 and a 1 kW SPI. A second used YLR-300-AC, "tested", showed at $7,500 in a snippet at
+   07:55Z, but PicClick no longer lists it. For the 208 V route, **the fast track's L1 seller has two more YLR-400-SM-EOS at $1,299.99**,
    $800 under L1's $2,099.99 (OCO Industrial M6861, "Used – Good Condition", 2 in stock, 30-day guarantee; read
    live through the lab rig at 08:33Z, [LO-LAS-11](options.csv)). Aucto and Surplus Record show the same price,
    probably for the same units. L1 itself (M6860, [LO-LAS-10](options.csv)) is still listed, 1 in stock, at a new

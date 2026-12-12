@@ -13,7 +13,9 @@ from __future__ import annotations
 TAX = 0.0745            # Provo, Utah combined sales tax, as lean/README.md uses (purchases may be tax-exempt: low end)
 PO_DAYS = (7, 14, 21)   # BYU purchase order for one item over $3,500 (lean/README.md, cost-scenarios.md); estimate
 NOPRICE = ("No priced listing was found on 2026-12-12 (07:47-07:58Z): GoPhotonics asks for a quote, and eBay, Laser "
-           "Resale (all 26 fiber lasers), Surplus Record (all 17 IPG listings) and CAE show none.")
+           "Resale (all 26 fiber lasers), Surplus Record (all 17 IPG listings) and CAE show none. PicClick's eBay "
+           "mirror (through the lab rig, 08:53Z) shows none either: its YLM listings are 5-100 W modules, QCW units and "
+           "pump parts, plus one used YLM-200-AC (200 W) at $4,200, and SPI's only laser listing is a 1 kW unit.")
 
 # Sources read in this run (UTC times are when the page was read)
 SRC = {
