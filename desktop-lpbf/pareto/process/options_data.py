@@ -707,7 +707,9 @@ HEADS += [
         "both axes with the guide laser before full power. Back reflection: the rows' k 0.58 (the Ø40's 0.5 mm margin) needs "
         "its new mount to hold the Y mirror within 23.9 mm of the lens's first surface (the hurrySCAN 25 as drawn: 18.6), "
         "and past 31.5 mm the Ø40 fails along galvo 2. SCANLAB's drawing doesn't give the mirror's height, so measure "
-        "it, and k, on the head (telecentricity.py).",
+        "it, and k, on the head (telecentricity.py). Its photos show an EOS 1:1.6 beam expander on the input: with it, "
+        "IPG's 5 mm beam becomes 8 mm and the 1 uW line moves from 9.5 to 15.2 mm, past the Ø40's nearest point (57 mW "
+        "into the core), so take it off and mount IPG's collimator on the head.",
         dict(aperture_mm=20, rated_W="1000 @ 1064 nm, air-cooled, 100 % duty (SCANLAB)",
              cooling="air standard, water optional", coating="1080 nm (listing title)",
              protocol="digital SL2-100 or XY2-100 Enhanced, by build (the listing's generic text names both and "
@@ -718,6 +720,11 @@ HEADS += [
              y_mirror_max_mm_before_lens_k058="23.9 (the rows' k 0.58; corner reading, telecentricity.py)",
              y_mirror_max_mm_before_lens_d40_pass="31.5 (k 0.55, no margin; 300 W, 5 mm beam)",
              k_galvo1_y_mirror_as_hurryscan="0.502 (0.483 on the hurrySCAN 25)",
+             photos="label 'intelliSCAN III 20', 1080 nm, no build shown; 'test passed' sticker dated 13.02.16; an "
+                    "EOS 1:1.6 beam expander on the input (read 10:46Z)",
+             with_eos_expander_8mm_beam="spot 47.7 um in focus; 1 uW line 15.2 mm at k 0.58; Ø40 5.7e-02 W (fails); "
+                                        "bars and T3 1.1e-07 W, Ø25 1.7e-09 W (pass); LAS-13 panel 858 W/cm2 (passes). "
+                                        "Take it off.",
              mark_speed_m_s_f160=1.0, mark_speed_m_s_f254="1.59 (1.55 on the model's 0.05 m/s grid)",
              position_speed_m_s_f160=11.0, typical_field_mm_f160="60 x 60 (SCANLAB)",
              drift="offset < 20 urad/K, gain < 15 ppm/K", repeatability_urad_rms=2, weight_kg=5.8,
@@ -743,7 +750,15 @@ HEADS += [
         "and 10 % at 110 um, and the three-bar build drops about 9 % (head_speed.py). SCANLAB's intelliSCAN data sheet "
         "(https://www.scanlab.de/sites/default/files/2025-07/SCANLAB-intelliSCAN-EN.pdf, p. 5, read 10:16Z) draws the "
         "20/30 housing at 180 x 140 x 206.9 mm with the same 25.25 mm beam displacement, but doesn't dimension the "
-        "beam-in height above the exit face, which sets k along galvo 2 with the new mount (telecentricity.py)."),
+        "beam-in height above the exit face, which sets k along galvo 2 with the new mount (telecentricity.py). "
+        "The listing's photos (downloaded from its image server at 2026-12-12T10:46Z): SCANLAB's label reads 'Typ "
+        "intelliSCAN III 20' and '1080 nm' but not the build; a 'test passed' sticker is dated 13.02.16 (13 Feb "
+        "2016); and an EOS-labeled beam expander, 'Strahlaufweitung 1:1.6' (EOS part 300008125.x), is bolted to the "
+        "input, so the head most likely came from an EOS machine or its spares, and 'open box' may not mean unused. "
+        "With the expander, IPG's 5 mm beam becomes 8 mm (spot 47.7 um in focus at f = 254.4), and the 1 uW line "
+        "moves to 15.2 mm at k 0.58: the Ø40's nearest point (10 mm) gets 5.7e-02 W into the core, while the bars "
+        "and T3 (16 mm, 1.1e-07 W) and the Ø25 (17.5 mm, 1.7e-09 W) pass and the LAS-13 panel sees 858 W/cm2. "
+        "So the expander comes off and IPG's collimator mounts on the head (the new mount, in the high cost)."),
 ]
 
 LENSES += [

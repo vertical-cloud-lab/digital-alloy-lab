@@ -34,8 +34,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
   collimator fail it, and four chamber options' stainless catches fail it at 300 W with any optics.
 - **One option worth weighing:** an air-cooled intelliSCAN III 20 (rated 1 kW, ≈ $1,500, listed new and open box)
   takes the water off the head and is 10–11 % faster in the model, at the cost of a 30/48 V supply, a new mount
-  (its Y mirror within 24 mm of the lens's first surface, for the back-reflection margin) and the right interface
-  build.
+  (its Y mirror within 24 mm of the lens's first surface, for the back-reflection margin, and IPG's collimator in
+  place of the EOS 1:1.6 beam expander its photos show on its input) and the right interface build.
 
 ## The answer
 
@@ -330,6 +330,13 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      drawing gives the mirror spacing (25.25 mm, against 29.9) but not the mirror's height, so measure it on the
      head. With the Y mirror where the hurrySCAN 25's is, galvo 1's k rises from 0.48 to 0.50
      ([`out/telecentricity.md`](out/telecentricity.md)).
+     The listing's photos (read 10:46Z) show more than its text: the label reads "intelliSCAN III 20" and
+     "λ 1080 nm" but not the build, a "test passed" sticker is dated 13.02.16 (13 February 2016), and **an EOS
+     beam expander ("Strahlaufweitung 1:1.6") is bolted to its input**, so it most likely came from an EOS
+     machine or its spares, and "open box" may not mean unused. **Take the expander off and mount IPG's collimator
+     on the head.** With the expander fitted, the 5 mm beam becomes 8 mm, the spot in focus shrinks from 76 to
+     48 µm, and the 1 µW back-reflection line moves from 9.5 to 15.2 mm, past the Ø40's nearest point (57 mW into
+     the fiber's core there). The bars, T3 and Ø25 still pass, and so does the gate's panel check (858 W/cm²).
      The older intelliSCAN 20 is rated 2,000 W air-cooled ([LO-HEAD-04](options.csv), ≈ $2,500; that listing wasn't
      on PicClick's mirror at 08:47Z). Of 31 intelliSCAN 20 titles on PicClick's search page, 16 are the III
      generation; the cheapest, at $499, is listed "Won't Move In X", and the next is $899.
@@ -354,7 +361,8 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   - `R300d110s`, the same with the NIR II slide: AlSi10Mg 14.6 cm³/h, 316L 9.5.
   - `R300d110i`, the same on the air-cooled intelliSCAN III 20 (LO-HEAD-08): AlSi10Mg 15.4 cm³/h and three bars in
     5.0 h (30 % absorbed); 316L 9.0, as before. Its back-reflection margins assume the hurrySCAN 25's k 0.58,
-    which needs its mount to keep the Y mirror within 23.9 mm of the lens's first surface (§8).
+    which needs its mount to keep the Y mirror within 23.9 mm of the lens's first surface, and IPG's 5 mm beam
+    with the EOS expander off (§8).
   - `R300`, in focus: the baseline.
   - `R200`, the 200 W laser.
 - **The other routes** (`R300c`, `R300c40` with 40 µm layers, `R300f330`, `R400m`, `RQ300`) carry the alternatives.
@@ -693,7 +701,9 @@ beam, the input current at 120 V, and what "patented back reflection protection"
 4. What the 30-day guarantee covers if a unit doesn't lase on arrival.
 
 **Head, lens and card sellers:** the head's build (XY2-100 or SL2-100) and supply voltage; whether both axes were
-seen moving; the lens's part number and coating (1064 nm; ask for its reflectance at 1070–1080 nm); scratches or burn
+seen moving; for the intelliSCAN III 20, whether it was ever installed and for how long (its photos show an EOS
+beam expander on its input and a 2016 test sticker), and whether the expander comes off to leave SCANLAB's input
+flange; the lens's part number and coating (1064 nm; ask for its reflectance at 1070–1080 nm); scratches or burn
 marks on the lens and mirrors, with photos. For the RTC5 PCI from Singapore: whether it ships to the US, and which
 RTC5 options it carries.
 
