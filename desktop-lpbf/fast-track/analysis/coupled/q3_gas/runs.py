@@ -67,6 +67,11 @@ CASES = {
     "opt100_xc": dict(res="xcoarse", tbed=200.0, spec=lambda: opt_spec(100.0), src="opt70_xc"),
     "opt130_xc": dict(res="xcoarse", tbed=200.0, spec=lambda: opt_spec(130.0), src="opt70_xc"),
     "opt100_255_xc": dict(res="xcoarse", tbed=255.0, spec=lambda: opt_spec(100.0), src="opt70_xc"),
+    # Provo: 85.6 kPa absolute (the same 86 L/min in the box, so the same velocities and less dense argon)
+    "h200_provo_xc": dict(res="xcoarse", tbed=200.0, src="heat_xcoarse", p0=85600.0),
+    # the cross-flow off (5 L/min hold) with the walls the scattered light heats (Q4's two-way box, A 0.45, bare 304)
+    "hold5_walls_xc": dict(res="xcoarse", tbed=200.0, spec=lambda: ref_spec(5.0), src="hold5_xc", iters=1200,
+                           walls=dict(lid=61.0, x_side=50.5, y_noz=49.4, y_col=49.1)),
 }
 
 
@@ -81,8 +86,13 @@ def run(name):
             src_path = None
     spec = c["spec"]() if c.get("spec") else None
     t0 = time.time()
+    walls_T = None
+    if c.get("walls"):
+        sys.path.insert(0, str(CPL / "q4_structure"))
+        import box_cfd
+        walls_T = box_cfd.walls_fn(c["walls"])
     GC.write(c["res"], str(case), str(src_path) if src_path else None, spec=spec, tbed=c["tbed"],
-             iters=c.get("iters", 600), gravity=c.get("gravity", True))
+             iters=c.get("iters", 600), gravity=c.get("gravity", True), walls_T=walls_T, p0=c.get("p0"))
     if src_path:
         for lg in ("log.checkMesh", "log.blockMesh"):
             if (src_path / lg).exists() and not (case / lg).exists():

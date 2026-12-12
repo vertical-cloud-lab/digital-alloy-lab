@@ -73,10 +73,11 @@ mixture
 
 
 def write(res="xcoarse", out="/tmp/cpl/heat", src=None, spec=None, tbed=None, floor_T=None, lpm=None,
-          h_ext=10.0, iters=600, avg=200, gravity=True, tin=T_IN, t_deck=T_DECK, walls_T=None):
+          h_ext=10.0, iters=600, avg=200, gravity=True, tin=T_IN, t_deck=T_DECK, walls_T=None, p0=None):
     """floor_T: callable (x_mm, y_mm) -> K for the floor faces, or None for a uniform bed at tbed (C).
     walls_T: callable (x_mm, y_mm, z_mm) -> K for the chamber's walls and lid (fixed; Q4's box model), or None for
     the 1.9 mm 304 wall with h_ext to the 25 C room outside."""
+    P0 = globals()["P0"] if p0 is None else float(p0)     # absolute pressure (Pa): sea level, or Provo's 85.6 kPa
     spec = spec or (F.spec("REF", "T3", lpm=lpm) if lpm else F.spec("REF", "T3"))
     spec = dict(spec)
     spec["iters"], spec["avg"] = iters, avg
@@ -88,7 +89,7 @@ def write(res="xcoarse", out="/tmp/cpl/heat", src=None, spec=None, tbed=None, fl
         # same mesh as src: copy polyMesh to skip blockMesh, and the solved fields as the start
         shutil.copytree(pathlib.Path(src) / "constant/polyMesh", o / "constant/polyMesh")
     else:
-        subprocess.run(["bash", str(FRUN), str(o), "mesh"], check=True, env=dict(**__import__("os").environ, NP="1"))
+        subprocess.run(["bash", str(FRUN), str(o), "mesh"], check=True, env={**__import__("os").environ, "NP": "1"})
     C, S = fio.patch_geometry(o, "floor")
     xm, ym = C[:, 0] * 1e3, C[:, 1] * 1e3
     if floor_T is None:

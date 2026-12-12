@@ -57,6 +57,7 @@ class Case:
     k_powder: float = 0.25               # AlSi10Mg powder in argon at ~200 C, W/m K (estimate, 0.15-0.4)
     dt: float = 0.25
     name: str = ""
+    T_box_C: float | None = None         # the air around the block and rod; None = the FE's 35 C (losses are calibrated there)
 
 
 def rod_profile_matrix(n, L, h, kA, perim, rho_c_A, dt):
@@ -83,13 +84,14 @@ def simulate(cs: Case):
     sp = P.SETPOINT_C
     sp_b = sp + cs.block_offset_K
     sp_p = sp if cs.block_offset_K == 0 else sp - 5.0   # FE lever: lower the plate's own set point so its heater stays off
-    Tbox, Tstage = P.BOX_AIR_C, P.STAGE_C
+    Tcal, Tstage = P.BOX_AIR_C, P.STAGE_C
+    Tbox = Tcal if cs.T_box_C is None else cs.T_box_C
     # loss split: cross-flow (h over the top) vs everything else, at the set point (thermal FE, MK-27 as drawn)
     A_pt, A_bt = P.A_PLATE_TOP, P.A_BLOCK_TOP_JET
     Gp_gas_fe = P.H_BED_FE * A_pt
     Gb_gas_fe = P.H_BED_FE * A_bt
-    Gp_oth = (P.PLATE_LOSS_WK * 165.0 - Gp_gas_fe * (sp - P.T_BED_GAS_C)) / (sp - Tbox)
-    Gb_oth = (P.BLOCK_LOSS_WK * 165.0 - Gb_gas_fe * (sp - P.T_BED_GAS_C)) / (sp - Tbox)
+    Gp_oth = (P.PLATE_LOSS_WK * 165.0 - Gp_gas_fe * (sp - P.T_BED_GAS_C)) / (sp - Tcal)
+    Gb_oth = (P.BLOCK_LOSS_WK * 165.0 - Gb_gas_fe * (sp - P.T_BED_GAS_C)) / (sp - Tcal)
     # the rod's heat (~2 W at the set point) is inside the FE's plate loss: take the fin's share out of Gp_oth
     n = 31
     rod_A = math.pi / 4 * (P.ROD_OD ** 2 - (P.ROD_OD - 2 * P.ROD_WALL) ** 2)
@@ -103,11 +105,11 @@ def simulate(cs: Case):
         Ms[i, i - 1] = Ms[i, i + 1] = -a
         Ms[i, i] = 2 * a + hb
     Ms[0, 0] = Ms[-1, -1] = 1.0
-    rhs = np.full(n, hb * Tbox)
+    rhs = np.full(n, hb * Tcal)
     rhs[0], rhs[-1] = sp, Tstage
     Trod = np.linalg.solve(Ms, rhs)
-    q_rod0 = kA * (Trod[0] - Trod[1]) / dx + 0.5 * hb * dx * (Trod[0] - Tbox)
-    Gp_oth = Gp_oth - q_rod0 / (sp - Tbox)
+    q_rod0 = kA * (Trod[0] - Trod[1]) / dx + 0.5 * hb * dx * (Trod[0] - Tcal)
+    Gp_oth = Gp_oth - q_rod0 / (sp - Tcal)
     # heat capacities
     Cp0, Cb = P.PLATE_JK, P.BLOCK_JK
     blank_vol_per_m = P.A_BLANKS

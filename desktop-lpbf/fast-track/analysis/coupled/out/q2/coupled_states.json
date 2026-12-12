@@ -1,0 +1,23 @@
+{
+ "two-way, 86 L/min, bare 304 lid (box model + CFD)": {
+  "T_gas_C": 43.5,
+  "h_low": 4.0,
+  "T_lid_C": 61.0,
+  "T_walls_C": 50.0,
+  "T_bed_C": 229.2
+ },
+ "two-way, 86 L/min, lid painted outside (emissivity 0.9)": {
+  "T_gas_C": 43.5,
+  "h_low": 4.0,
+  "T_lid_C": 50.0,
+  "T_walls_C": 43.0,
+  "T_bed_C": 229.2
+ },
+ "two-way, 86 L/min, window ring on the 22 C chilled-water loop": {
+  "T_gas_C": 43.5,
+  "h_low": 4.0,
+  "T_lid_C": 25.0,
+  "T_walls_C": 50.0,
+  "T_bed_C": 229.2
+ }
+}

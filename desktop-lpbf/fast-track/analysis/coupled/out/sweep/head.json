@@ -1,0 +1,355 @@
+{
+ "rows": [
+  {
+   "flow_lpm": 0.5,
+   "inlet_wander_K": 0.1,
+   "head_swing_K": 2.0066730371078196,
+   "drift_um_lo": 10.466806561554385,
+   "drift_um_hi": 26.552297627010667,
+   "water_rise_K": 1.720019111323459
+  },
+  {
+   "flow_lpm": 0.5,
+   "inlet_wander_K": 0.3,
+   "head_swing_K": 2.20667303710782,
+   "drift_um_lo": 11.510006561554386,
+   "drift_um_hi": 29.19869762701067,
+   "water_rise_K": 1.720019111323459
+  },
+  {
+   "flow_lpm": 0.5,
+   "inlet_wander_K": 0.5,
+   "head_swing_K": 2.4066730371078195,
+   "drift_um_lo": 12.553206561554385,
+   "drift_um_hi": 31.845097627010666,
+   "water_rise_K": 1.720019111323459
+  },
+  {
+   "flow_lpm": 0.5,
+   "inlet_wander_K": 1.0,
+   "head_swing_K": 2.9066730371078195,
+   "drift_um_lo": 15.161206561554385,
+   "drift_um_hi": 38.461097627010666,
+   "water_rise_K": 1.720019111323459
+  },
+  {
+   "flow_lpm": 0.5,
+   "inlet_wander_K": 2.0,
+   "head_swing_K": 3.9066730371078195,
+   "drift_um_lo": 20.377206561554384,
+   "drift_um_hi": 51.693097627010665,
+   "water_rise_K": 1.720019111323459
+  },
+  {
+   "flow_lpm": 0.5,
+   "inlet_wander_K": 4.0,
+   "head_swing_K": 5.9066730371078195,
+   "drift_um_lo": 30.809206561554383,
+   "drift_um_hi": 78.15709762701067,
+   "water_rise_K": 1.720019111323459
+  },
+  {
+   "flow_lpm": 1.0,
+   "inlet_wander_K": 0.1,
+   "head_swing_K": 1.7200031852205766,
+   "drift_um_lo": 8.971536614110526,
+   "drift_um_hi": 22.75908214683867,
+   "water_rise_K": 0.8600095556617295
+  },
+  {
+   "flow_lpm": 1.0,
+   "inlet_wander_K": 0.3,
+   "head_swing_K": 1.9200031852205766,
+   "drift_um_lo": 10.014736614110525,
+   "drift_um_hi": 25.40548214683867,
+   "water_rise_K": 0.8600095556617295
+  },
+  {
+   "flow_lpm": 1.0,
+   "inlet_wander_K": 0.5,
+   "head_swing_K": 2.1200031852205763,
+   "drift_um_lo": 11.057936614110524,
+   "drift_um_hi": 28.051882146838665,
+   "water_rise_K": 0.8600095556617295
+  },
+  {
+   "flow_lpm": 1.0,
+   "inlet_wander_K": 1.0,
+   "head_swing_K": 2.6200031852205763,
+   "drift_um_lo": 13.665936614110525,
+   "drift_um_hi": 34.667882146838664,
+   "water_rise_K": 0.8600095556617295
+  },
+  {
+   "flow_lpm": 1.0,
+   "inlet_wander_K": 2.0,
+   "head_swing_K": 3.6200031852205763,
+   "drift_um_lo": 18.881936614110522,
+   "drift_um_hi": 47.899882146838664,
+   "water_rise_K": 0.8600095556617295
+  },
+  {
+   "flow_lpm": 1.0,
+   "inlet_wander_K": 4.0,
+   "head_swing_K": 5.620003185220576,
+   "drift_um_lo": 29.31393661411052,
+   "drift_um_hi": 74.36388214683866,
+   "water_rise_K": 0.8600095556617295
+  },
+  {
+   "flow_lpm": 2.0,
+   "inlet_wander_K": 0.1,
+   "head_swing_K": 1.5766682592769548,
+   "drift_um_lo": 8.223901640388595,
+   "drift_um_hi": 20.862474406752664,
+   "water_rise_K": 0.43000477783086477
+  },
+  {
+   "flow_lpm": 2.0,
+   "inlet_wander_K": 0.3,
+   "head_swing_K": 1.7766682592769547,
+   "drift_um_lo": 9.267101640388594,
+   "drift_um_hi": 23.508874406752664,
+   "water_rise_K": 0.43000477783086477
+  },
+  {
+   "flow_lpm": 2.0,
+   "inlet_wander_K": 0.5,
+   "head_swing_K": 1.9766682592769547,
+   "drift_um_lo": 10.310301640388595,
+   "drift_um_hi": 26.155274406752664,
+   "water_rise_K": 0.43000477783086477
+  },
+  {
+   "flow_lpm": 2.0,
+   "inlet_wander_K": 1.0,
+   "head_swing_K": 2.4766682592769547,
+   "drift_um_lo": 12.918301640388593,
+   "drift_um_hi": 32.77127440675266,
+   "water_rise_K": 0.43000477783086477
+  },
+  {
+   "flow_lpm": 2.0,
+   "inlet_wander_K": 2.0,
+   "head_swing_K": 3.4766682592769547,
+   "drift_um_lo": 18.134301640388593,
+   "drift_um_hi": 46.00327440675266,
+   "water_rise_K": 0.43000477783086477
+  },
+  {
+   "flow_lpm": 2.0,
+   "inlet_wander_K": 4.0,
+   "head_swing_K": 5.476668259276955,
+   "drift_um_lo": 28.56630164038859,
+   "drift_um_hi": 72.46727440675267,
+   "water_rise_K": 0.43000477783086477
+  },
+  {
+   "flow_lpm": 3.0,
+   "inlet_wander_K": 0.1,
+   "head_swing_K": 1.5288899506290812,
+   "drift_um_lo": 7.974689982481286,
+   "drift_um_hi": 20.230271826724,
+   "water_rise_K": 0.2866698518872432
+  },
+  {
+   "flow_lpm": 3.0,
+   "inlet_wander_K": 0.3,
+   "head_swing_K": 1.7288899506290811,
+   "drift_um_lo": 9.017889982481286,
+   "drift_um_hi": 22.876671826724,
+   "water_rise_K": 0.2866698518872432
+  },
+  {
+   "flow_lpm": 3.0,
+   "inlet_wander_K": 0.5,
+   "head_swing_K": 1.928889950629081,
+   "drift_um_lo": 10.061089982481285,
+   "drift_um_hi": 25.523071826724,
+   "water_rise_K": 0.2866698518872432
+  },
+  {
+   "flow_lpm": 3.0,
+   "inlet_wander_K": 1.0,
+   "head_swing_K": 2.428889950629081,
+   "drift_um_lo": 12.669089982481285,
+   "drift_um_hi": 32.139071826724,
+   "water_rise_K": 0.2866698518872432
+  },
+  {
+   "flow_lpm": 3.0,
+   "inlet_wander_K": 2.0,
+   "head_swing_K": 3.428889950629081,
+   "drift_um_lo": 17.885089982481283,
+   "drift_um_hi": 45.371071826724,
+   "water_rise_K": 0.2866698518872432
+  },
+  {
+   "flow_lpm": 3.0,
+   "inlet_wander_K": 4.0,
+   "head_swing_K": 5.428889950629081,
+   "drift_um_lo": 28.31708998248128,
+   "drift_um_hi": 71.835071826724,
+   "water_rise_K": 0.2866698518872432
+  },
+  {
+   "flow_lpm": 5.0,
+   "inlet_wander_K": 0.1,
+   "head_swing_K": 1.490667303710782,
+   "drift_um_lo": 7.775320656155438,
+   "drift_um_hi": 19.724509762701068,
+   "water_rise_K": 0.17200191113234592
+  },
+  {
+   "flow_lpm": 5.0,
+   "inlet_wander_K": 0.3,
+   "head_swing_K": 1.690667303710782,
+   "drift_um_lo": 8.818520656155437,
+   "drift_um_hi": 22.370909762701068,
+   "water_rise_K": 0.17200191113234592
+  },
+  {
+   "flow_lpm": 5.0,
+   "inlet_wander_K": 0.5,
+   "head_swing_K": 1.890667303710782,
+   "drift_um_lo": 9.861720656155438,
+   "drift_um_hi": 25.017309762701064,
+   "water_rise_K": 0.17200191113234592
+  },
+  {
+   "flow_lpm": 5.0,
+   "inlet_wander_K": 1.0,
+   "head_swing_K": 2.390667303710782,
+   "drift_um_lo": 12.469720656155436,
+   "drift_um_hi": 31.633309762701064,
+   "water_rise_K": 0.17200191113234592
+  },
+  {
+   "flow_lpm": 5.0,
+   "inlet_wander_K": 2.0,
+   "head_swing_K": 3.390667303710782,
+   "drift_um_lo": 17.685720656155436,
+   "drift_um_hi": 44.86530976270107,
+   "water_rise_K": 0.17200191113234592
+  },
+  {
+   "flow_lpm": 5.0,
+   "inlet_wander_K": 4.0,
+   "head_swing_K": 5.3906673037107815,
+   "drift_um_lo": 28.117720656155434,
+   "drift_um_hi": 71.32930976270106,
+   "water_rise_K": 0.17200191113234592
+  },
+  {
+   "flow_lpm": 7.0,
+   "inlet_wander_K": 0.1,
+   "head_swing_K": 1.4742861693172251,
+   "drift_um_lo": 7.689876659158645,
+   "drift_um_hi": 19.507754592405522,
+   "water_rise_K": 0.12285850795167565
+  },
+  {
+   "flow_lpm": 7.0,
+   "inlet_wander_K": 0.3,
+   "head_swing_K": 1.674286169317225,
+   "drift_um_lo": 8.733076659158645,
+   "drift_um_hi": 22.154154592405522,
+   "water_rise_K": 0.12285850795167565
+  },
+  {
+   "flow_lpm": 7.0,
+   "inlet_wander_K": 0.5,
+   "head_swing_K": 1.874286169317225,
+   "drift_um_lo": 9.776276659158645,
+   "drift_um_hi": 24.800554592405522,
+   "water_rise_K": 0.12285850795167565
+  },
+  {
+   "flow_lpm": 7.0,
+   "inlet_wander_K": 1.0,
+   "head_swing_K": 2.374286169317225,
+   "drift_um_lo": 12.384276659158642,
+   "drift_um_hi": 31.416554592405518,
+   "water_rise_K": 0.12285850795167565
+  },
+  {
+   "flow_lpm": 7.0,
+   "inlet_wander_K": 2.0,
+   "head_swing_K": 3.374286169317225,
+   "drift_um_lo": 17.60027665915864,
+   "drift_um_hi": 44.64855459240552,
+   "water_rise_K": 0.12285850795167565
+  },
+  {
+   "flow_lpm": 7.0,
+   "inlet_wander_K": 4.0,
+   "head_swing_K": 5.374286169317225,
+   "drift_um_lo": 28.03227665915864,
+   "drift_um_hi": 71.11255459240552,
+   "water_rise_K": 0.12285850795167565
+  }
+ ],
+ "fits": {
+  "drift_um_lo": {
+   "coef": [
+    10.007812164254524,
+    -1.2313218664761478,
+    5.215999999999987,
+    0.12130440405813638,
+    8.365879598590045e-16,
+    2.3165472329821385e-16
+   ],
+   "terms": [
+    "1",
+    "x",
+    "y",
+    "x^2",
+    "y^2",
+    "xy"
+   ],
+   "r2": 0.9975369494849291,
+   "max_abs_resid": 0.5227292295234385
+  },
+  "drift_um_hi": {
+   "coef": [
+    25.387916134473898,
+    -3.123629397471699,
+    13.23199999999997,
+    0.3077262029327576,
+    3.2403309487133313e-15,
+    -1.886628688866533e-15
+   ],
+   "terms": [
+    "1",
+    "x",
+    "y",
+    "x^2",
+    "y^2",
+    "xy"
+   ],
+   "r2": 0.9975369494849291,
+   "max_abs_resid": 1.3260646405395136
+  }
+ },
+ "air": {
+  "head_above_room_K": 40.0,
+  "note": "air-cooled: 60 W through ~1.5 W/K of natural convection; SCANLAB's range is 25 +- 10 C"
+ },
+ "inputs": {
+  "P_scan_W": 60.0,
+  "P_idle_W": 20.0,
+  "UA_W_K": 30.0,
+  "UA_air_W_K": 1.5,
+  "F_mm": 254.4,
+  "half_field_mm": 56.0,
+  "offset_urad_K": [
+   15.0,
+   30.0
+  ],
+  "gain_ppm_K": [
+   25.0,
+   100.0
+  ]
+ },
+ "note": "x = water flow L/min, y = inlet wander K"
+}
