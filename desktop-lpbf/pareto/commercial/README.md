@@ -76,12 +76,23 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
    - **Weight:** every machine over 300 kg is heavier than the atomizer and needs the floor's rating. That includes
      the XM200G (380 kg), the EOS M 100 (about 575 kg), the TruPrint 1000 (705 kg) and the Mlab (700 kg).
 
-**What would put a bought machine on the front:** Mastrex documenting Class 1, the interlock PL and the window OD,
-and shipping within about 4 weeks. With the field evaluation booked during procurement (the gate's
-`field_eval_prebooked`), the MX120 would print in about 9.5 weeks at about $73,000. That is about $6,000 more than
-FT-1T3, and 1.5 weeks later than FT-1T3 when both book the field evaluation ahead (8.0 weeks), but with far less
-BYU assembly. Nothing bought gets under 6 weeks unless the machine is in stock in the US, its documents are ready,
-and the field evaluation is booked ahead.
+**What would put a bought machine on the front:** the MX120 is the only candidate. The table below changes one
+assumption at a time ([`out/whatif.md`](out/whatif.md)); every case assumes Mastrex sends the Class 1 documents.
+FT-1T3 is about $67,000 and 9.5 weeks on the same basis (8.0 weeks if its field evaluation is also booked ahead).
+
+| MX120 case | All-in, expected | First print, weeks (low / exp / high) | Against FT-1T3 |
+|---|---|---|---|
+| Base: lead time 1 / 4 / 10 weeks assumed, a new 35 A circuit, field evaluation booked after installation | $73,000 | 4.1 / 11.0 / 26.6 | $6,000 more, 1.5 weeks later |
+| In stock in the US, shipping within a week | $73,000 | 4.1 / 8.7 / 20.1 | $6,000 more, 0.8 weeks sooner |
+| Lead time 8–12 weeks, like the XM200G's | $73,000 | 10.7 / 16.9 / 30.6 | $6,000 more, 7.4 weeks later |
+| Runs on 1PA-12 (120 V 20 A), if Mastrex allows it | $71,500 | 4.1 / 11.0 / 26.6 | $4,500 more, 1.5 weeks later |
+| Field evaluation booked during procurement (against FT-1T3 also booked ahead) | $73,000 | 3.1 / 9.5 / 23.6 | $6,000 more, 1.5 weeks later |
+| In stock, on 1PA-12, field evaluation booked ahead (both) | $71,500 | 2.4 / 6.4 / 17.1 | $4,500 more, 1.6 weeks sooner |
+| A 10 % education discount | $67,500 | 4.1 / 11.0 / 26.6 | $500 more, 1.5 weeks later |
+
+So a bought MX120 can beat FT-1T3 on time only if Mastrex has one in the US and its documents are ready. Even then
+it doesn't reach 6 weeks at expected values, and it costs a few thousand dollars more. It does save the BYU assembly
+and commissioning that FT-1 needs. The first questions for Mastrex below settle those cases.
 
 ## The front within this area
 
@@ -390,10 +401,12 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`commercial.py`](commercial.py) | The model: cost, time, the gate run, CB 154 fit, the front; writes everything below (about 10 s) |
 | [`listings.py`](listings.py) | Every machine and listing as read: price and basis, laser, build volume, O₂, gas, supply, weight, size, source URLs, read time |
 | [`bars.py`](bars.py) | E8 bar packing (`python3 bars.py` prints the checked cases) |
+| [`test_commercial.py`](test_commercial.py) | Tests: bar packing, the gate verdicts, the cost and time arithmetic, `options.csv`'s shape (`python3 test_commercial.py`) |
 | [`options.csv`](options.csv) | 44 rows in the shared Pareto format (43 machine options, one partial buy) |
 | [`out/summary.md`](out/summary.md) | The table of all machine options, with the gate verdict and the front |
 | [`out/breakdown.csv`](out/breakdown.csv) | Every cost line and time step, low / expected / high |
 | [`out/front.png`](out/front.png) | The chart above (1920 × 1080) |
+| [`out/whatif.md`](out/whatif.md) | The MX120 against FT-1T3, one assumption at a time |
 | [`reads.csv`](reads.csv) | Every page opened through the Pi rig: time, URL, result, what it showed |
 | [`img/`](img) | The two block screenshots |
 | [`reads/`](reads) | The ECB reference rates used |

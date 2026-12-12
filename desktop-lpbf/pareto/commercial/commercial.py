@@ -292,14 +292,14 @@ def gate_circuits(r):
              "loads_a": [amps], "assigned_to": None, "new": True}]
 
 
-def gate_check(r):
+def gate_check(r, prebooked=False):
     """Run the safety gate twice: as documented (what the maker or listing says), and as it would be if the seller
     supplies the laser-safety documents we ask for. Returns (strict, documented, design) or None without gate.py."""
     if GATE is None:
         return None
     kitlike = r["kind"] in ("kit", "crowd")
     common = dict(power_w=float(r["laser_w"] * r["laser_n"]), listed_ul2011=False, circuits=gate_circuits(r),
-                  build_hours=4.0)
+                  build_hours=4.0, field_eval_prebooked=prebooked)
     lpm = {"N-ZRAPID-ISLM160": 3.0, "K-SCRAP1": 2.4}.get(r["id"])
     if lpm:
         common["argon_lpm"] = lpm
@@ -322,7 +322,7 @@ def gate_summary(res):
 
 
 # ---------------------------------------------------------------- one option
-def evaluate(r, mode="air"):
+def evaluate(r, mode="air", prebooked=False):
     kind = r["kind"]
     loc = r["location"]
     foreign = loc != "US"
@@ -390,7 +390,7 @@ def evaluate(r, mode="air"):
     # steps (field evaluation, then the listed inspection or the Class 1 measurement) + the first build. In weeks with
     # holidays not counted. Uses the gate run with the seller's documents: a machine that fails as documented is off
     # the front whatever its time.
-    g = gate_check(r)
+    g = gate_check(r, prebooked)
     if g is not None:
         aw = g[1]["approval_weeks"]
         ready_wk = [weeks_no_holidays(x) for x in ready]
@@ -637,6 +637,55 @@ def r500(x):
     return f"${int(round(x / 500.0) * 500):,}"
 
 
+# FT-1T3 on this file's time basis, from the optimizer's first front (front/README.md item 4: the T3 three-bar bed,
+# about $66,500-67,000 expected and 5.5 weeks before the gate's after-assembly steps).
+FT1_T3 = {"usd_exp": 67000, "weeks_exp": 5.5}
+
+
+def whatif():
+    """The closest bought machine (the MX120) under the assumptions that decide it, against FT-1T3 on the same basis.
+    Writes out/whatif.md. Each line changes one thing from the base case unless it says otherwise."""
+    if GATE is None:
+        return None
+    base = next(x for x in LISTINGS if x["id"] == "N-MX120")
+    cases = [
+        ("Base case (lead time 1 / 4 / 10 weeks assumed; new 120 V 35 A circuit; field evaluation booked after "
+         "installation)", {}, False),
+        ("In stock in the US: ships within a week", {"lead_weeks": (0, 1)}, False),
+        ("Lead time 8-12 weeks (like the XM200G's 11-12)", {"lead_weeks": (8, 12)}, False),
+        ("Runs on 1PA-12 (120 V 20 A) if Mastrex allows it", {"supply_class": "120V-20A"}, False),
+        ("Field evaluation booked during procurement (the gate's field_eval_prebooked)", {}, True),
+        ("All three: in stock, on 1PA-12, field evaluation booked ahead",
+         {"lead_weeks": (0, 1), "supply_class": "120V-20A"}, True),
+        ("10 % education discount", {"price": base["price"] * 0.90}, False),
+    ]
+    ref = ft1_reference()
+    aw_b = GATE.check(GATE.baseline())["approval_weeks"]
+    pre = GATE.check(GATE.with_changes({"powder": {"field_eval_prebooked": True}}))["approval_weeks"]
+    t3 = max(FT1_T3["weeks_exp"], aw_b["parallel"][1]) + aw_b["after_assembly"][1]
+    t3_pre = max(FT1_T3["weeks_exp"], pre["parallel"][1]) + pre["after_assembly"][1]
+    lines = ["| Case | MX120 all-in, expected | MX120 first print, weeks (low / exp / high) | Against FT-1T3 "
+             f"(${FT1_T3['usd_exp']:,}, {t3:.1f} weeks; {t3_pre:.1f} if its field evaluation is booked ahead) |",
+             "|---|---|---|---|"]
+    out = []
+    for label, ch, prebooked in cases:
+        r = dict(base, **ch)
+        e = evaluate(r, prebooked=prebooked)
+        wk = e["first_wk"]
+        ref_wk = t3_pre if prebooked else t3
+        lines.append(f"| {label} | {r500(e['total'][1])} | {wk[0]:.1f} / {wk[1]:.1f} / {wk[2]:.1f} | "
+                     f"{r500(e['total'][1] - FT1_T3['usd_exp'])} more, {wk[1] - ref_wk:+.1f} weeks |")
+        out.append({"case": label, "usd_exp": round(e["total"][1]), "weeks": [round(x, 1) for x in wk]})
+    lines.append("")
+    lines.append(f"FT-1T3 is the optimizer's T3 three-bar bed ({FT1_KNEE['src']}): about ${FT1_T3['usd_exp']:,} and "
+                 f"{FT1_T3['weeks_exp']} weeks, plus the gate's steps after assembly for baseline() "
+                 f"({aw_b['after_assembly'][1]} weeks expected; {pre['after_assembly'][1]} if the field evaluation is booked "
+                 "ahead). The optimizer's knee (Ø40 bed, no E8 bars) is about "
+                 f"${FT1_KNEE['usd'][1]:,} and {ref['weeks'][1]:.1f} weeks on the same basis.")
+    (OUT / "whatif.md").write_text("\n".join(lines) + "\n")
+    return out
+
+
 def mark_front(rows, details):
     """Non-dominated machines on (expected all-in cost, expected weeks to first print, makes E8 bars), among those
     that pass the safety gate as documented, and among those that pass once the seller's documents are in. Writes
@@ -832,4 +881,5 @@ if __name__ == "__main__":
     rows, details = option_rows()
     rows = write(rows, details)
     plot(rows, details)
+    whatif()
     print((OUT / "summary.md").read_text())
