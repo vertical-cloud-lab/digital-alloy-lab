@@ -66,8 +66,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      a question for Facilities, citing R4939 (questions below).
    - **Or 208 V, with no new circuit:** the YLR-300-AC's 100–240 V input also takes 208 V. The controls run's plan C
      (`EL-CIRC-C` in `desktop-lpbf/pareto/controls/options.csv` on `claude/pareto-controls-20261212`) puts it on
-     1PA-3,5 at 208 V with that receptacle changed to a NEMA 6-20R, and the cabinet on 1PA-12. It needs both circuits
-     to be free (1PA-3,5 was planned for the atomizer's heat exchanger). The optimizer uses plan C on every front point.
+     1PA-3,5 at 208 V with that receptacle changed to a NEMA 6-20R, the cabinet on 1PA-12, and the PC and monitor on
+     the counter circuit 1PA-20. It needs 1PA-3,5 and 1PA-12 to be free (1PA-3,5 was planned for the atomizer's heat
+     exchanger) and 4.5 A free on 1PA-20. The optimizer uses plan C on every front point.
    - **The MX120 option:** its maker asks for 35 A, but the sheet shows a NEMA 5-20. If 1PA-12 were built to
      35 A, it could carry the laser and the rest of FT-1 together, but only just: counted by nameplate, as the
      controls run counts them, the laser (10.4 A) and its right-sized cabinet with the PC and monitor (17.4 A) make
@@ -81,7 +82,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 
    | Row | Laser | Power, beam | 120 V draw | Cost, expected | Lead days | Read |
    |---|---|---|---:|---:|---|---|
-   | [LO-LAS-02](options.csv) | IPG YLR-300-AC, used, from Seoul (eBay listing seen in Google results) | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $4,500 | 7–28 | 06:54Z, Google result; eBay blocks reads. [PicClick's eBay mirror](https://picclick.com/IPG-used-YLR-300-AC-Ytterbium-Single-mode-CW-Lasers-300W-205227463478.html) at 08:40Z (rig), again at 09:44 and 10:34Z: still up, 1 left, 0 sold, listed 695 days, as-is |
+   | [LO-LAS-02](options.csv) | IPG YLR-300-AC, used, from Seoul (eBay listing seen in Google results) | 300 W, M² < 1.1, 5 mm | 8.8 A (label: 10.4 A) | ≈ $4,500 | 7–28 | 06:54Z, Google result; eBay blocks reads. [PicClick's eBay mirror](https://picclick.com/IPG-used-YLR-300-AC-Ytterbium-Single-mode-CW-Lasers-300W-205227463478.html) at 08:40Z (rig), again at 09:44 and 10:34Z: still up, 1 left, 0 sold, listed 695 days, as-is |
    | [LO-LAS-03](options.csv) | IPG YLR-200-AC-Y11, used, US seller (Google results) | 200 W, M² < 1.1, 5 mm | 6.1 A | ≈ $3,000 | 5–14 | 06:56Z, Google result. **Not on PicClick's eBay mirror at 08:40Z: may have ended.** The next complete YLR-200-AC seen is $5,999, "new – open box" (PA); a Rofin-branded one without its head is $4,960, and a "YLR-200 Laser System" of unstated variant $3,200 |
    | [LO-LAS-09](options.csv) | Raycus RFL-C330-LM, new old stock (Laser Resale 7955) | 350 W, 1080 nm, water-cooled, 48 V DC; mode not stated | 13.7 A | ≈ $4,000 with freight and a supply | 7–21 | [06:55Z, live](https://www.laserresale.com/?fa=app.view&it=7955) |
    | [LO-LAS-01](options.csv) | IPG YLR-300-AC, new | 300 W, M² < 1.1, 5 mm | 8.8 A | ≈ $16,000 (estimate) | 77–105 | [data sheet](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf) |
@@ -89,20 +90,19 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    | [LO-LAS-06/07](options.csv) | IPG YLM-300 or YLM-400 module + 48 V supply | 300 / 400 W, M² < 1.05 | 8.6 / 11.4 A | ≈ $14,000 / $16,500 (estimate) | 77–141 | [2012 data sheet](http://download.rockweld.cz/IPG-Laser/PROSPEKT/YLM_Series_SM_IPG.pdf); no listing or price found |
    | [LO-LAS-08](options.csv) | JPT CW-300 single-mode + 48 V supply | 300 W, 1080 nm | 11.4 A | ≈ $8,000 (estimate) | 21–70 | [distributor's page](https://jpt.astron-japan.co.jp/products/cw/2410-CW05_CW-200W_300W_500W.html), re-read through the rig 08:59Z; no price |
 
-   The used Seoul unit is the only 300 W single-mode option seen today that meets the 6-week threshold. eBay
-   refuses this runner, but PicClick's mirror of the listing (read through the lab rig at 08:40Z, and unchanged
-   at 09:44 and 10:34Z) shows it still up: 1 left, 0 sold, 7 watchers, listed for 695 days, sold as is
-   ("power-on tested but not functionally tested" in an ebay.de snippet). Ask the seller about hours, the
-   collimator and the interlock before buying. **It has no plug:** the listing's first photo (PicClick's copy,
-   downloaded 10:41Z) shows the mains coming in through a terminal cover marked L1, ⏚, L2 on a cord whose end is
-   bare (brown, blue, green-yellow), as if it was wired into the machine it came from, and no IEC inlet. So an
-   electrician fits a plug (a NEMA 5-20P for a 120 V 20 A receptacle, or a 6-20P for plan C's 208 V); a bought
-   5-20P to C19 cord, the alternative the controls run names for its cabinet (in `EL-CORD-12AWG`'s notes),
-   wouldn't fit it. Its other
-   photos show the rating label (made in March 2020, 1,250 VA max), fuses F1 and F2 T 15 A 250 V by the AC line
-   input, the INTERFACE, REMOTE E-STOP and ETHERNET connectors, and, in one photo, **the front display reading
-   "Error: Fiber Interlock"**. Ask the seller what caused it before buying: an open fiber interlock can mean a
-   damaged or unplugged delivery fiber, and the unit is sold as is.
+   The used Seoul unit is the only 300 W single-mode option seen today that meets the 6-week threshold. eBay refuses
+   this runner, but PicClick's mirror of the listing (read through the lab rig at 08:40Z, and unchanged at 09:44 and
+   10:34Z) shows it still up: 1 left, 0 sold, 7 watchers, listed for 695 days, sold as is ("power-on tested but not
+   functionally tested" in an ebay.de snippet). Ask the seller about hours, the collimator and the interlock before
+   buying. **It has no plug:** the listing's first photo (PicClick's copy, downloaded 10:41Z) shows the mains coming
+   in through a terminal cover marked L1, ⏚, L2 on a cord whose end is bare (brown, blue, green-yellow), as if it was
+   wired into the machine it came from, and no IEC inlet. So an electrician fits a plug (a NEMA 5-20P for a 120 V
+   20 A receptacle, or a 6-20P for plan C's 208 V); a bought 5-20P to C19 cord, the alternative the controls run
+   names for its cabinet (in `EL-CORD-12AWG`'s notes), wouldn't fit it. Its other photos show the rating label (made
+   in March 2020, 1,250 VA max), fuses F1 and F2 T 15 A 250 V by the AC line input, the INTERFACE, REMOTE E-STOP and
+   ETHERNET connectors, and, in one photo, **the front display reading "Error: Fiber Interlock"**. Ask the seller
+   what caused it before buying: an open fiber interlock can mean a damaged or unplugged delivery fiber, and the unit
+   is sold as is.
 
    CAE lists a 2007 YLR-300-SM with the price on request and the voltage not stated. The Raycus module also
    arrives in time, but its mode isn't stated and it needs a chiller. Laser Resale listed no YLR-300 or YLR-200
