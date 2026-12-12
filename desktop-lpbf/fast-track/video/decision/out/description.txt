@@ -1,34 +1,35 @@
-Which machine, laser and parts route for the desktop laser powder bed fusion (LPBF) fast track (PR 294)? Cost, schedule, performance and risk for six configurations, the simulations behind them, and the plan. Every number on screen is read from the repository's files.
+Which machine, laser and parts route for the desktop laser powder bed fusion (LPBF) fast track (PR 294)? Cost, schedule, performance and risk for six configurations, the simulations behind them, and the plan. Every number is read from the repository's files.
 
-Version 3 (2026-12-12). Supersedes version 2: https://youtu.be/kzvd8kmrozY
-Every chart now shows the tool and setup behind it, how to read it, and its source, and values that rest on an assumption are tagged as estimates. The plan is now D: FT-1 with IPG's air-cooled 300 W YLR-300-AC on 120 V.
+Version 3.1 (2026-12-12). Supersedes version 2: https://youtu.be/kzvd8kmrozY
+It corrects version 3 (https://youtu.be/JgtzrobaLdU): the 200 W backup's plate reads 230 V; the braced frame stiffens all 16 brace ends.
+Every chart shows its tool and setup, how to read it and its source; values resting on an assumption are tagged as estimates. The plan is now D: FT-1 with IPG's air-cooled 300 W YLR-300-AC on 120 V.
 
 Chapters
 0:00 The decision
-1:24 The machine, stage by stage
-4:05 The laser
-8:27 Power and cooling in CB 154
-9:33 The made parts
-11:47 The schedule from a Monday order
-13:22 What the simulations show
-19:58 What is still open, and the risks
-20:47 Six configurations and the recommendation
+1:34 The machine, stage by stage
+4:15 The laser
+9:06 Power and cooling in CB 154
+10:20 The made parts
+12:46 The schedule from a Monday order
+14:29 What the simulations show
+21:20 What is still open, and the risks
+22:11 Six configurations and the recommendation
 
-The six configurations: machine, laser, parts route; parts and shop time to the nearest $500; first coupons for an order on Mon Dec 14, 2026.
-A  FT-1, used 400 W, machined at BYU: $42,500–67,500; Jan 12 to Feb 5
+The six configurations: machine, laser, parts route; parts and shop time, nearest $500; first coupons if ordered Mon Dec 14, 2026.
+A  FT-1, used 400 W, machined at BYU: $42,500–67,500; Jan 12 to Feb 3
 B  FT-1, used 400 W, flat parts at rush: $44,000–62,500; Jan 6 to Feb 3
-C  FT-1, used 200 W on 120 V, flat parts at rush: $44,000–62,500; Jan 6 to Feb 3
+C  FT-1, used 200 W backup, flat parts at rush: $44,000–62,500; Jan 6 to Feb 3
 D  FT-1, 300 W on 120 V, flat parts at rush, the plan: $44,500–62,000; Jan 25 to Feb 25 with the used unit, Mar 24 to Apr 28 with a new one (estimates)
 E  FT-1, new PRC 500 W, flat parts at rush: $41,500–59,500 plus the laser; no date until the laser is quoted
-F  FT-1V (vacuum cube), used 400 W, machined at BYU: $49,000–71,500; Jan 20 to Feb 26 (estimate)
+F  FT-1V (vacuum cube), used 400 W, machined at BYU: $49,000–71,500; Jan 20 to Feb 24 (estimate)
 
-The plan: D. Build FT-0 and grow it into FT-1 on 120 V with IPG's air-cooled 300 W laser (no chiller, a 20 A circuit of its own), flat parts cut at rush, two people in the shop. Otherwise B if circuit 1PA-3,5 is free and the used 400 W still for sale; C if the 200 W's label reads 110-230 V; F if oxygen must stay under 100 ppm; A with two people and no outside budget.
+The plan: D. Build FT-0 and grow it into FT-1 on 120 V with IPG's air-cooled 300 W laser (no chiller, a 20 A circuit of its own), flat parts cut at rush, two people in the shop. Otherwise B if circuit 1PA-3,5 is free and the used 400 W still for sale; C if the used 400 W is gone but 1PA-3,5 is free; F if oxygen must stay under 100 ppm; A with two people and no outside budget.
 
-Coming next: the Pareto study (issues 386 to 394) was not merged when this was made, so none of its results are in this video.
+Coming next: the Pareto study (issues 386 to 394), not merged when this was made, so not in this video.
 
-Sources (analysis and sourcing files at commit 256a710, the video's files at 8126bf9):
-Video scripts, data, narration and QA: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/8126bf9/desktop-lpbf/fast-track/video/decision
-Every number the video states, with its source: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8126bf9/desktop-lpbf/fast-track/video/decision/out/inputs.md
+Sources (analysis and sourcing files at 256a710, the video's at 7553d96):
+Video scripts, data and QA: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/7553d96/desktop-lpbf/fast-track/video/decision
+Every number stated, with its source: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7553d96/desktop-lpbf/fast-track/video/decision/out/inputs.md
 120 V lasers (the plan's laser): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/256a710/desktop-lpbf/fast-track/sourcing/2026-12-11-120v-lasers.md
 Simulation run, all configurations: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/256a710/desktop-lpbf/fast-track/analysis/out/configurations/README.md
 Melt-pool model and build rate: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/256a710/desktop-lpbf/fast-track/analysis/out/configurations/process/process_by_laser.csv
@@ -38,7 +39,7 @@ Gas flow and spatter (OpenFOAM): https://github.com/vertical-cloud-lab/digital-a
 Power and cooling: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/256a710/desktop-lpbf/fast-track/analysis/out/configurations/power/README.md
 Flat parts and schedule: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/256a710/desktop-lpbf/fast-track/flat/README.md
 All-in cost (lean FT-1): https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/256a710/desktop-lpbf/fast-track/lean/README.md
-Every slide's on-screen reference, with links: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ea3c305/desktop-lpbf/fast-track/video/decision/out/sources.md
+Every slide's reference, linked: https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b3b372e/desktop-lpbf/fast-track/video/decision/out/sources.md
 
 Papers and data sheets:
 Shao and Lu 2000, dust lift threshold: https://doi.org/10.1029/2000JD900304
@@ -50,4 +51,4 @@ Kamath et al. 2014, 316L tracks: https://doi.org/10.1007/s00170-014-5954-9
 Huth 1986, bolted-joint flexibility: ASTM STP 927, 221-250
 IPG YLR-300-AC data sheet, as summarized in the 120 V lasers report, section 3
 
-Narration: Kokoro-82M (voice af_heart), an open text-to-speech model, not a recording of a person.
+Narration: Kokoro-82M (voice af_heart), open text-to-speech, not a recording of a person.
