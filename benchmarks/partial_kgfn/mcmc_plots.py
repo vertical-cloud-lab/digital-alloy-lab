@@ -295,8 +295,11 @@ def batch_tables_and_figs(runs: list[dict]) -> str:
             for r in mr:
                 for h in r["history"]:
                     h["wall_after_init"] = h["wall"] - r["history"][0]["wall"]
-            grids = [("cost", np.linspace(cmin, min(r["history"][-1]["cost"] for r in mr), 200)),
-                     ("wall_after_init", np.linspace(0, min(r["history"][-1]["wall_after_init"] for r in mr), 200))]
+            c_end = min(r["history"][-1]["cost"] for r in mr)
+            w_end = min(r["history"][-1]["wall_after_init"] for r in mr)
+            # 3% past the end, so the last batch's level shows as a step, not an edge
+            grids = [("cost", np.linspace(cmin, c_end + 0.03 * (c_end - cmin), 300)),
+                     ("wall_after_init", np.linspace(0, 1.03 * w_end, 300))]
             for row, (xkey, grid) in enumerate(grids):
                 curves = np.array([_step_curve(r["history"], xkey, ykey, grid) for r in mr])
                 m = np.nanmean(curves, 0)

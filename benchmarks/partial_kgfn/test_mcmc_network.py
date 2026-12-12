@@ -276,3 +276,20 @@ def test_mixture_fantasies_condition_every_configuration_on_one_value():
     mods = [m0, nested, models[2]]
     assert grid_value(mods, dag, aii, grid, batch_ndim=4).shape == (5, 8, 3)
     assert grid_value(models, dag, aii, grid, batch_ndim=1).shape == ()
+
+
+def test_fantasy_normals_are_uncorrelated_across_nodes():
+    """Per-node fantasy normals come from one Sobol sequence. Separately seeded sequences
+    are strongly correlated in their first coordinates, which correlated the fantasies of
+    different nodes in an earlier version of the pKGFN batch code."""
+    from botorch.utils.sampling import draw_sobol_normal_samples
+
+    from benchmarks.partial_kgfn.mcmc_batch import fantasy_normals
+
+    z = fantasy_normals(64, 3, 4, seed=0)
+    first = torch.stack([z[k][:, 0] for k in range(4)])
+    corr = torch.corrcoef(first)
+    assert corr.sub(torch.eye(4)).abs().max() < 0.3
+    a = draw_sobol_normal_samples(d=3, n=64, seed=0)[:, 0]
+    b = draw_sobol_normal_samples(d=3, n=64, seed=62)[:, 0]
+    assert torch.corrcoef(torch.stack([a, b]))[0, 1].abs() > 0.5  # the pitfall itself

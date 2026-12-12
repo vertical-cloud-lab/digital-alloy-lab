@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import resource
 import sys
@@ -51,7 +52,7 @@ torch.set_default_dtype(torch.double)
 torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "2")))
 
 from botorch.optim import optimize_acqf  # noqa: E402
-from botorch.utils.sampling import draw_sobol_normal_samples, draw_sobol_samples  # noqa: E402
+from botorch.utils.sampling import draw_sobol_samples  # noqa: E402
 
 from benchmarks.partial_kgfn.manufacturing_problem import ManufacturingGPNetwork  # noqa: E402
 from benchmarks.partial_kgfn.mcmc_compare import saas_from_draws  # noqa: E402
@@ -320,6 +321,19 @@ def node_candidates(prob, data: NodeData, n_c: int, seed: int) -> dict[int, torc
     return c
 
 
+def fantasy_normals(n: int, q: int, n_nodes: int, seed: int) -> dict[int, torch.Tensor]:
+    """``n x q`` standard normals per node, all from ONE scrambled Sobol sequence.
+
+    Separately seeded Sobol sequences are strongly correlated in their first
+    coordinates (correlation -0.65 to -0.84 between two seeds, at 8 or 64 points), so
+    drawing each node's fantasies from its own sequence and pairing them by index would
+    correlate the fantasies of different nodes. ``draw_base_samples`` draws one
+    ``q * n_nodes``-dimensional sequence instead.
+    """
+    zz = draw_base_samples(n, q, n_nodes, seed=seed)[:, 0]  # n x q x K
+    return {k: zz[..., k] for k in range(n_nodes)}
+
+
 def _by_node(pending):
     out: dict[int, torch.Tensor] = {}
     for k, u in pending:
@@ -373,8 +387,8 @@ def pkgfn_batch(models, prob, data: NodeData, method: str, args, seed: int):
     cands = node_candidates(prob, data, args.n_cand, seed)
     X_grid = draw_sobol_samples(bounds=prob.bounds, n=args.grid, q=1, seed=seed + 17).squeeze(-2)
     F, Fp = args.fantasies, args.pending_fantasies
-    z = {k: draw_sobol_normal_samples(d=args.q, n=F, seed=seed + 31 * k) for k in range(K)}
-    zp = {k: draw_sobol_normal_samples(d=args.q, n=Fp, seed=seed + 37 * k + 5) for k in range(K)}
+    z = fantasy_normals(F, args.q, K, seed=seed + 31)
+    zp = fantasy_normals(Fp, args.q, K, seed=seed + 37)
     cf, cfp = torch.arange(F) % C, torch.arange(Fp) % C
     pending, chosen = [], []
     for i in range(args.q):
@@ -453,8 +467,8 @@ def stage_kg_check(args: argparse.Namespace) -> None:
         rec = {"seed": seed}
         for F, Fp, chunk in [(args.fantasies, args.pending_fantasies, args.chunk),
                              (8 * args.fantasies, 4 * args.pending_fantasies, max(1, args.chunk // 8))]:
-            z = {k: draw_sobol_normal_samples(d=2, n=F, seed=seed + 31 * k) for k in range(4)}
-            zp = {k: draw_sobol_normal_samples(d=2, n=Fp, seed=seed + 37 * k + 5) for k in range(4)}
+            z = fantasy_normals(F, 2, prob.n_nodes, seed=seed + 31)
+            zp = fantasy_normals(Fp, 2, prob.n_nodes, seed=seed + 37)
             cf, cfp = torch.arange(F) % C, torch.arange(Fp) % C
             kg0 = kg_values(models, prob, [], 0, cands[0], X_grid, z, zp, cf, cfp, "pending", chunk)
             pending = [(0, cands[0][int(kg0.argmax())])]
@@ -479,6 +493,46 @@ def stage_kg_check(args: argparse.Namespace) -> None:
                   f"{res['fantasy_node0']['seconds'] + res['fantasy_node2']['seconds']:.1f}", flush=True)
         with out.open("a") as fh:
             fh.write(json.dumps(rec) + "\n")
+
+
+def stage_sobol_check(args: argparse.Namespace) -> None:
+    """Index-paired draws from separately seeded scrambled Sobol sequences are correlated.
+
+    Measures |corr| between the first coordinates of two sequences with random seeds,
+    and between two default ``SobolQMCNormalSampler``s (what one sampler per node in
+    ``GaussianProcessNetwork.fantasize`` gives), against one sequence's coordinates.
+    """
+    import numpy as np
+    from botorch.models import SingleTaskGP
+    from botorch.sampling.normal import SobolQMCNormalSampler
+    from botorch.utils.sampling import draw_sobol_normal_samples
+
+    g = np.random.default_rng(0)
+    rec = {}
+    for n in (8, 64, 256):
+        sep, one = [], []
+        for _ in range(200):
+            s1, s2 = (int(v) for v in g.integers(0, 1_000_000, 2))
+            a = draw_sobol_normal_samples(d=1, n=n, seed=s1)[:, 0]
+            b = draw_sobol_normal_samples(d=1, n=n, seed=s2)[:, 0]
+            sep.append(abs(float(torch.corrcoef(torch.stack([a, b]))[0, 1])))
+            zz = draw_sobol_normal_samples(d=2, n=n, seed=s1)
+            one.append(abs(float(torch.corrcoef(zz.T)[0, 1])))
+        rec[f"n{n}"] = {"separate_seeds_median": float(np.median(sep)), "separate_seeds_p90": float(np.quantile(sep, 0.9)),
+                        "one_sequence_median": float(np.median(one)), "one_sequence_p90": float(np.quantile(one, 0.9)),
+                        "iid_scale": 1 / math.sqrt(n)}
+    torch.manual_seed(0)
+    X = torch.rand(6, 1)
+    post = SingleTaskGP(X, torch.sin(6 * X)).posterior(torch.rand(1, 1))
+    cs = []
+    with torch.no_grad():
+        for _ in range(100):
+            a = SobolQMCNormalSampler(torch.Size([64]))(post).flatten()
+            b = SobolQMCNormalSampler(torch.Size([64]))(post).flatten()
+            cs.append(abs(float(torch.corrcoef(torch.stack([a, b]))[0, 1])))
+    rec["two_default_samplers_n64"] = {"median": float(np.median(cs)), "p90": float(np.quantile(cs, 0.9))}
+    (OUT / "sobol_pairing.json").write_text(json.dumps(rec, indent=1))
+    print(json.dumps(rec, indent=1))
 
 
 # ---------------------------------------------------------------------------
@@ -536,8 +590,9 @@ def main() -> None:
     sub = p.add_subparsers(dest="stage", required=True)
     sub.add_parser("run", parents=[common], help="the batch benchmark")
     sub.add_parser("kg-check", parents=[common], help="pKGFN: joint vs. nested fantasies")
+    sub.add_parser("sobol-check", help="correlation of index-paired Sobol draws across seeds")
     args = p.parse_args()
-    {"run": stage_run, "kg-check": stage_kg_check}[args.stage](args)
+    {"run": stage_run, "kg-check": stage_kg_check, "sobol-check": stage_sobol_check}[args.stage](args)
 
 
 if __name__ == "__main__":

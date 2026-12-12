@@ -21,6 +21,7 @@ import json
 import math
 import os
 import resource
+import shutil
 import subprocess
 import sys
 import time
@@ -441,16 +442,22 @@ def stage_scaling(args: argparse.Namespace) -> None:
                     r = {"mode": mode, "K": K, "M": M, "b": args.b, "n_mc": args.n_mc,
                          "configs": M ** K, "skipped": f"M**K > {args.max_outer}"}
                 else:
-                    cmd = [sys.executable, "-m", "benchmarks.partial_kgfn.mcmc_compare", "scaling-cell",
-                           "--mode", mode, "--K", str(K), "--M", str(M), "--b", str(args.b),
-                           "--n-mc", str(args.n_mc)]
+                    # each cell in its own memory-capped scope, so a cell that runs out of
+                    # memory is recorded as failed instead of taking the driver down with it
+                    prefix = (["systemd-run", "--user", "--scope", "-p", f"MemoryMax={args.cell_mem}",
+                               "-p", "MemorySwapMax=0", "--quiet"]
+                              if args.cell_mem and shutil.which("systemd-run") else [])
+                    cmd = prefix + [sys.executable, "-m", "benchmarks.partial_kgfn.mcmc_compare",
+                                    "scaling-cell", "--mode", mode, "--K", str(K), "--M", str(M),
+                                    "--b", str(args.b), "--n-mc", str(args.n_mc)]
                     try:
                         p = subprocess.run(cmd, capture_output=True, text=True, timeout=args.cell_timeout,
                                            cwd=HERE.parents[1])
                         line = [ln for ln in p.stdout.splitlines() if ln.startswith("{")]
                         r = json.loads(line[-1]) if line else {
                             "mode": mode, "K": K, "M": M, "configs": M ** K if mode == "outer" else None,
-                            "failed": (p.stderr or "")[-300:]}
+                            "failed": f"exit {p.returncode} (memory cap {args.cell_mem}): "
+                                      + (p.stderr or "")[-200:]}
                     except subprocess.TimeoutExpired:
                         r = {"mode": mode, "K": K, "M": M, "failed": f"timeout {args.cell_timeout} s"}
                 with res_path.open("a") as fh:
@@ -491,6 +498,7 @@ def main() -> None:
     s.add_argument("--n-mc", type=int, default=128)
     s.add_argument("--max-outer", type=int, default=2 ** 16)
     s.add_argument("--cell-timeout", type=int, default=300)
+    s.add_argument("--cell-mem", default="6G", help="systemd-run MemoryMax per cell ('' to skip)")
     sc = sub.add_parser("scaling-cell")
     sc.add_argument("--mode", required=True)
     sc.add_argument("--K", type=int, required=True)

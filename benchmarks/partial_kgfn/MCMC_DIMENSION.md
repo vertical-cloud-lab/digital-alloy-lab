@@ -192,6 +192,17 @@ function.
 
 ## Caveats
 
+- **Draw every node's QMC normals from one Sobol sequence.** Index-paired draws from separately
+  seeded scrambled Sobol sequences are strongly correlated: the first coordinates of two sequences
+  with random seeds have |corr| of about 0.65 (median of 200 seed pairs) at 8, 64 and 256 points
+  alike, against 0.17, 0.013 and 0.004 for two coordinates of one sequence; two default
+  `SobolQMCNormalSampler`s give 0.63
+  ([`results/mcmc_batch/sobol_pairing.json`](results/mcmc_batch/sobol_pairing.json)). So fantasizing
+  several nodes jointly with one sampler per node, which `GaussianProcessNetwork.fantasize(X,
+  samplers, ...)` invites, correlates their fantasies. The first version of the pKGFN batch code here
+  did exactly that: its joint and nested knowledge gradients disagreed on some seeds even at 64
+  fantasies (correlation -0.5 on seed 0) and agreed once all nodes' normals came from one sequence
+  (0.98). `draw_base_samples` and `fantasy_normals` draw one sequence over all nodes and points.
 - **One benchmark, small nodes.** Manu has four nodes with one or two inputs each, and `M = 8`
   draws. The bias of (c) and (d) depends on how non-Gaussian the outputs are and how spread the
   hyperparameter draws are; both grow with fewer data (compare `n_init = 8` and `16`).
