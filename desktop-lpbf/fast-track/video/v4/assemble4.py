@@ -7,6 +7,7 @@ chapter to the chapter's own length, so a late part can't shift the others.
 
   python assemble4.py check            # which parts exist, their lengths against the plan
   python assemble4.py chapter 2        # one finished chapter, narrated, plus its 720p copy in out/chapters/
+  NO_720P=1 python assemble4.py chapter 2; python assemble4.py small720 2    # the same, the 720p copy later
   python assemble4.py build            # $FT_VIDEO/v4.mp4, out/chapters.txt, out/compose.json
 """
 import json
@@ -116,6 +117,16 @@ def chapter(n):
     cmd += ["-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
             "-t", f"{L:.3f}", av]
     subprocess.run(cmd, check=True)
+    if os.environ.get("NO_720P"):                      # the 720p copy later (small720 N), so the join isn't held up
+        print(f"ch{n}: {L:.1f} s -> {av}")
+        return 0
+    return small720(n)
+
+
+def small720(n):
+    """The chapter's 720p copy for the repository, from its narrated full-size file."""
+    av = os.path.join(V, "av", f"ch{n}_av.mp4")
+    L = frames_of(av) / FPS
     small = os.path.join(OUTD, "chapters", f"ch{n}-720p.mp4")
     os.makedirs(os.path.dirname(small), exist_ok=True)
     subprocess.run(["nice", "-n", "8", "ffmpeg", "-y", "-v", "error", "-i", av, "-vf", "scale=1280:720:flags=lanczos",
@@ -190,4 +201,6 @@ def build():
 if __name__ == "__main__":
     if sys.argv[1] == "chapter":                    # python assemble4.py chapter 1 [2 ...]
         sys.exit(max(chapter(int(a)) for a in sys.argv[2:]))
+    if sys.argv[1] == "small720":                   # python assemble4.py small720 1 [2 ...]: 720p copies only
+        sys.exit(max(small720(int(a)) for a in sys.argv[2:]))
     {"check": check, "build": build}[sys.argv[1]]()

@@ -1,0 +1,109 @@
+{
+ "ok": true,
+ "chapters": [
+  {
+   "chapter": 1,
+   "title": "S1: the boxes arrive and are unpacked",
+   "groups": 203,
+   "on": {
+    "floor": 11,
+    "lower shelf": 123,
+    "table top": 69
+   },
+   "off_base": [],
+   "not_held": [],
+   "misplaced_at_end": []
+  },
+  {
+   "chapter": 2,
+   "title": "S1: the frame, from bare extrusion",
+   "groups": 203,
+   "on": {
+    "floor": 11,
+    "lower shelf": 123,
+    "table top": 69
+   },
+   "off_base": [],
+   "not_held": [],
+   "misplaced_at_end": []
+  },
+  {
+   "chapter": 3,
+   "title": "S1: the laser, the cabinet and the optics",
+   "groups": 138,
+   "on": {
+    "floor": 11,
+    "lower shelf": 76,
+    "table top": 51
+   },
+   "off_base": [],
+   "not_held": [],
+   "misplaced_at_end": []
+  },
+  {
+   "chapter": 4,
+   "title": "S2: the box closed around the beam",
+   "groups": 61,
+   "on": {
+    "floor": 1,
+    "lower shelf": 0,
+    "table top": 60
+   },
+   "off_base": [],
+   "not_held": [],
+   "misplaced_at_end": []
+  },
+  {
+   "chapter": 5,
+   "title": "FT-0: the cassette, the gas and the first tracks",
+   "groups": 237,
+   "on": {
+    "floor": 6,
+    "lower shelf": 0,
+    "table top": 231
+   },
+   "off_base": [],
+   "not_held": [],
+   "misplaced_at_end": []
+  },
+  {
+   "chapter": 6,
+   "title": "FT-1: the piston, the recoater and the first coupons",
+   "groups": 87,
+   "on": {
+    "floor": 1,
+    "lower shelf": 0,
+    "table top": 86
+   },
+   "off_base": [],
+   "not_held": [],
+   "misplaced_at_end": []
+  },
+  {
+   "chapter": 7,
+   "title": "FT-1T3: the three-bar plate",
+   "groups": 39,
+   "on": {
+    "floor": 0,
+    "lower shelf": 0,
+    "table top": 39
+   },
+   "off_base": [],
+   "not_held": [],
+   "misplaced_at_end": []
+  },
+  {
+   "chapter": 8,
+   "title": "FT-1V: the same cassette in a vacuum cube",
+   "groups": 119,
+   "on": {
+    "floor": 4,
+    "lower shelf": 53,
+    "table top": 62
+   },
+   "off_base": [],
+   "not_held": [],
+   "misplaced_at_end": []
+  }
+ ]
+}

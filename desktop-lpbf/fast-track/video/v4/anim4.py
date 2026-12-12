@@ -1236,6 +1236,13 @@ class Build:
                 o = c.track.end_off()
                 c.track.move(t0, t0 + 0.5, [o, o + np.array([0, 0, 120.0])])
                 c.track.hide = t0 + 0.5
+            if it.track.segs and np.linalg.norm(it.track.end_off()) > 1.0:
+                # staged as part of a group, not as a coil: a line is laid where it goes, a fitting carried there
+                self.lay_fixed = getattr(self, "lay_fixed", []) + [n]
+                if it.kind == "line":
+                    it.track.move(t0, t0 + 1e-3, [np.zeros(3), np.zeros(3)])
+                else:
+                    self.carry([n], t0, speed=2.0)
             if it.lay_order is None:
                 it.lay_order = line_order(it.V, it.F)
             self.placed[n] = (it.lo, it.hi)
@@ -1851,6 +1858,25 @@ MILESTONE = {"S1": "2026-12-28", "S2": "2027-01-07", "FT-0": "2027-01-08", "FT-1
 
 
 def date_at(B, ev, t):
+    """The calendar panel's day at t: never before the stage starts (a box that came earlier is opened on the stage's
+    days; its own day is in the panel's "why"), and never earlier than a day already shown in the chapter."""
+    d = _date_raw(B, ev, t)
+    if B.stage is None:
+        return d
+    lo = stage_start(B.stage) if B.ch.get("part") != "arrive" else DAY0
+    rm = getattr(B, "_date_rm", None)
+    if rm is None:
+        rm, cur = [], lo
+        for e in sorted(B.events, key=lambda e: e["t0"]):
+            cur = max(cur, _date_raw(B, e, e["t0"]))
+            rm.append((e["t0"], cur))
+        B._date_rm = rm
+        B._date_rm_t = [x[0] for x in rm]
+    k = bisect.bisect_right(B._date_rm_t, t) - 1
+    return max(d, lo, rm[k][1] if k >= 0 else lo)
+
+
+def _date_raw(B, ev, t):
     if ev and ev.get("date"):
         return _date(ev["date"])
     st = B.stage
