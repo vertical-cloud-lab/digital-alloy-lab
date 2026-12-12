@@ -194,3 +194,6 @@ wheels/
 
 # Per-proposal private files (cloned from <slug>-private repos)
 private/
+
+# ORC environment locks (pip freeze, module list) are provenance, not virtualenvs (issue 343)
+!benchmarks/partial_kgfn/orc/results/env/

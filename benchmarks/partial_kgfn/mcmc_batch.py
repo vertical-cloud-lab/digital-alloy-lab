@@ -531,6 +531,61 @@ def stage_kg_check(args: argparse.Namespace) -> None:
             fh.write(json.dumps(rec) + "\n")
 
 
+def stage_tower_check(args: argparse.Namespace) -> None:
+    """The tower property next to a pending point, with and without the fixed conditioning.
+
+    On each seed's initial fit, ``x_p`` is the first point of the runs' first batch (qLogEI
+    maximized as in ``eifn_batch``). For ``x`` at distances 0 to 0.4 from ``x_p`` (5 random
+    directions each) and 40 Sobol points, it compares ``qEI([x, x_p])`` (8192 QMC samples)
+    minus the fantasy networks' EI at ``x`` (256 fantasies x 256 samples, incumbent
+    ``max(best_f, fantasized output)``) with ``EI(x_p)``. They are equal at every ``x`` if
+    the fantasy networks pass through their fantasies; conditioning with the fitted noise
+    (the runs before the fix) leaves a spurious improvement next to ``x_p``.
+    """
+    from benchmarks.partial_kgfn.mcmc_network import propagate
+
+    prob = problem()
+    K, dag, aii = prob.n_nodes, prob.dag, prob.active_input_indices
+    out = Path(os.environ.get("TOWER_CHECK_OUT", OUT / "tower_check.jsonl"))
+    for seed in args.seeds:
+        X, Y, models, _ = initial_fit(prob, seed, args)
+        best_f = float(Y[:, -1].max())
+        net = FullyBayesianNetwork(models, dag, aii, mode="aligned")
+        xp = _opt(NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=1000 * seed + 1), prob, 1, args,
+                  1000 * seed + 1)
+        g = torch.Generator().manual_seed(seed)
+        dirs = torch.randn(40, 4, generator=g)
+        dirs = dirs / dirs.norm(dim=-1, keepdim=True)
+        dist = torch.tensor([0.0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4]).repeat_interleave(5)
+        Xr = draw_sobol_samples(bounds=prob.bounds, n=40, q=1, seed=seed + 99).squeeze(-2)
+        Xall = torch.cat([(xp + dist.unsqueeze(-1) * dirs).clamp(-1, 1), Xr])
+        dall = (Xall - xp).norm(dim=-1)
+        rec = {"seed": seed, "x_pending": xp.tolist(), "best_f": best_f, "distance": dall.tolist()}
+        t0 = time.perf_counter()
+        with torch.no_grad():
+            zj = draw_base_samples(8192, 2, K, seed=5)
+            rec["joint_qei"] = torch.cat([
+                network_qei_value(net, torch.cat([c.unsqueeze(-2), xp.expand(c.shape[0], 1, 4)], -2), best_f, zj)
+                for c in Xall.split(10)]).tolist()
+            rec["ei_pending"] = float(network_qei_value(net, xp.unsqueeze(0), best_f,
+                                                        draw_base_samples(8192, 1, K, seed=1)))
+            zf = draw_base_samples(256, 1, K, seed=6).reshape(256, 1, 1, 1, 1, K)
+            for name, noise in (("fantasy_ei_fitted_noise", None), ("fantasy_ei_noiseless", FANTASY_NOISE)):
+                fm, s = fantasize_network(models, dag, aii, xp, num_fantasies=256, seed=3, noise=noise)
+                inc = torch.maximum(torch.tensor(best_f), s[..., -1].max(dim=-1).values)
+                rec[name] = torch.cat([
+                    (propagate(fm, dag, aii, c.unsqueeze(-2), zf, model_batch_ndim=2)[..., 0, -1] - inc)
+                    .clamp_min(0).mean(dim=(0, 2, 3)) for c in Xall.split(4)]).tolist()
+        rec["seconds"] = time.perf_counter() - t0
+        J, e = torch.tensor(rec["joint_qei"]), rec["ei_pending"]
+        for name in ("fitted_noise", "noiseless"):
+            gap = (J - torch.tensor(rec[f"fantasy_ei_{name}"]) - e) / e
+            print(f"seed {seed} {name}: (joint - fantasy - EI(x_p)) / EI(x_p) at x_p {gap[dall < 1e-9].mean():+.4f}, "
+                  f"within 0.02 {gap[dall <= 0.02].mean():+.4f}, Sobol x {gap[40:].mean():+.4f}", flush=True)
+        with out.open("a") as fh:
+            fh.write(json.dumps(rec) + "\n")
+
+
 def refine_recommendation(models, prob, X_rec: torch.Tensor, n_starts: int = 5) -> torch.Tensor:
     """Maximize the configuration-averaged plug-in mean of the final node with L-BFGS-B,
     from the ``n_starts`` best points of ``X_rec``."""
@@ -708,9 +763,10 @@ def main() -> None:
     sub.add_parser("kg-check", parents=[common], help="pKGFN: joint vs. nested fantasies")
     sub.add_parser("sobol-check", help="correlation of index-paired Sobol draws across seeds")
     sub.add_parser("pkgfn-final", parents=[common], help="pKGFN: refined final recommendations")
+    sub.add_parser("tower-check", parents=[common], help="EIFN: the tower property next to a pending point")
     args = p.parse_args()
     {"run": stage_run, "kg-check": stage_kg_check, "sobol-check": stage_sobol_check,
-     "pkgfn-final": stage_pkgfn_final}[args.stage](args)
+     "pkgfn-final": stage_pkgfn_final, "tower-check": stage_tower_check}[args.stage](args)
 
 
 if __name__ == "__main__":
