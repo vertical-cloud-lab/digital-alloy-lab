@@ -27,10 +27,10 @@ takes fixed values from the others. **Two-way:** they exchange temperatures and 
 |---|---|---|---|---|
 | **Q1. Plate's rise over a build** (no dwell) | +29.6 K: 229.6 °C. At A 0.6: +61.1 K. 3D steady substrate 225.7 °C | +29.2 K; +59.1 K at A 0.6. preCICE 3D substrate 224.6 °C (−1.1 K) | ftctl's 225 °C plate fault; the CN708's 240 °C | **Over the fault from A 0.45 without a dwell.** ftctl's +5 K dwell is needed (8.1–8.3 h builds at A 0.45, 10.3–10.5 h at A 0.6). Two-way moves it by 2 K at most: **one-way is enough** |
 | **Q1. Growth per layer** | Worst layer 5.0 µm (7.2 at A 0.6). Over the build: 35 µm (73), 7 µm with the dwell | 4.9 µm (7.2) | 3 µm, a tenth of the 30 µm layer; the recoater's 40–60 µm gap | **The first 5–7 layers come out 3–7 µm thin, all inside the gap.** Two-way changes it under 0.1 µm. Only the nozzle choice moves it: the OPT nozzle at 100 L/min adds 0.4 µm and about an hour of dwell |
-| **Q2. Window and slide temperature** (2 % soot on the slide) | Window center 68.4 °C, ring 41.0 °C, slide 152 °C | As designed: 50.4 / 39.2 / 102.5 °C. Bound: 77.1 / 57.9 / 158.5 °C | ftctl's ring warning 55 °C, fault 65 °C | **Under the warning as designed.** But soot moves the ring only 1.6–3.2 K: add an IR thermometer on the slide, or trip on the coaxial photodiode |
+| **Q2. Absorbed power, window and slide temperature** (2 % soot on the slide) | Absorbed: window 0.11 W, slide 5.2 W (0.10 W clean). Window center 68.4 °C, ring 41.0 °C, slide 152 °C | As designed (the dwell halves the slide's 5.2 W to 2.6 W): 50.4 / 39.2 / 102.5 °C. Bound: 77.1 / 57.9 / 158.5 °C | ftctl's ring warning 55 °C, fault 65 °C | **Under the warning as designed.** But soot moves the ring only 1.6–3.2 K: add an IR thermometer on the slide, or trip on the coaxial photodiode |
 | **Q2. Stress** | ≤ 1.23 MPa | ≤ 1.07 MPa; 1.62 MPa over a chilled ring | Fused silica 6.9 MPa | **A quarter of the limit at worst** |
 | **Q2. Focus shift** (thermal lens, layer mean) | ≤ 0.066 mm | 0.033 mm as designed; 0.074 mm worst | 3.88 mm Rayleigh range | **2 % of it.** Only a beam parked on the axis reaches 2.1 mm |
-| **Q2. With and without the slide purge** | Sooted slide 152 → 126 °C | Bound: 158.5 → 129.8 °C; ring 1–2 K | – | **Helps the sooted slide by about 30 K.** Not needed for any limit |
+| **Q2. With and without the argon purge** | Slide purge: sooted slide 152 → 126 °C | Bound: slide purge 158.5 → 129.8 °C, ring 1–2 K. Cross-flow cut to 5 L/min while scanning: slide +2–5 K, ring +0.5 K | – | **A slide purge cools the sooted slide by about 30 K; the cross-flow barely reaches the window.** Neither is needed for a limit |
 | **Q3. Buoyancy and removal** | Ri ≈ 0.03. Fume caught 96–98 %, spatter back 7.6 %. Hot bed vs isothermal: sheet speed +8 %, spatter about 1 point | Box walls coupled: plate heat 16.93 W and peak shear 0.119 Pa, both unchanged | – | **Buoyancy changes nothing. One-way is enough.** OPT at 100 L/min: fume 98.8 %, spatter 6.4 % |
 | **Q3. Gas shear on the powder** | Mean 0.056 Pa; 99th percentile 0.116 Pa; peak 0.121 Pa (three meshes, GCI 0.4 %) | 0.0564 / 0.119 Pa (x-coarse, box walls coupled) | Pick-up band for 63 µm AlSi10Mg: 0.0525–0.1179 Pa (center 0.079 Pa); Shen 2020's 3.5 m/s | **Settled on the gas side: no general lifting at 86 L/min.** About 1 % of the plate passes the band's top, by 3 %. The powder's cohesion is what's open: a 10-minute blow test settles it |
 | **Q4. Viton** (window gasket, gland O-rings) | Ring 38–41 °C | As designed: ring 38–47 °C, gland 41–50 °C. Bound: ring 55–58 °C | 200 °C | **Over 150 K of margin** |
@@ -189,6 +189,19 @@ beam on the axis is the bound.
 
 **The thermal lens** is the intensity-weighted parabola of dn/dT ∫ΔT dz plus the bulge. The focus shift is that lens
 power times F² (F = 254.4 mm). Fused silica's design tensile limit is 6.9 MPa (1,000 psi).
+
+**Absorbed power** (`out/q2/window.json`; the 300 W layer mean, with the beam on for 86 % of the planned layer, or
+43 % with ftctl's dwell at A 0.45):
+
+| Window and slide | Window | Slide |
+|---|---:|---:|
+| Clean (200 ppm a face) | 0.11 W (0.05 W as designed) | 0.10 W (0.05 W) |
+| Bound on the coatings, 0.1 % a face | 0.52 W | 0.52 W |
+| Slide sooted 1 % / 2 % | 0.11 W | 2.6 / 5.2 W (1.3 / 2.6 W as designed) |
+| Beam parked on the axis, clean (300 W continuous) | 0.12 W | 0.12 W |
+
+The bed's reflected light that crosses the window (11.7–22.4 W, Q4) is not in these loads. Through a clean slide it
+would add under 0.01 W; through a 2 %-sooted one, 0.2–0.4 W, under a tenth of the beam's 5.2 W.
 
 **The f-theta is outside the heated zone.** It sits above the window in the scan head's own housing on chilled water
 (Q4). The window takes 11.7–22.4 W of the bed's reflected light and passes most of it up the beam tube (Q4), so that
