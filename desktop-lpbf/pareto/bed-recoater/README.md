@@ -126,9 +126,13 @@ Prices in this README are rounded; the CSVs keep them exact.
    [`blade_t3.json`](sim/fea/out/blade_t3.json)). Drag along the stroke pushes the blade line back 6.4 µm/N on the
    Ø40 and 19 µm/N on the T3, and moves it up or down only 0.3 and 1.6 µm/N on average (at most 0.6 and 2.0), so
    the drag itself barely changes the gap: the powder's upward push is what lifts the blade. The 3 mm silicone
-   cord adds 45 µm/N over 46 mm and 36 µm/N over 57 mm (plane strain, CalculiX, [`cord.json`](sim/fea/out/cord.json)). The powder's own push on the cord, 2.8 N/m in
-   the DEM, lifts it about 7-8 µm a stroke, a quarter of a layer. About 0.5 N spread along the blade lifts the cord
-   a full layer. On the 13 mm edge of one bar standing proud it takes about 0.2 N (the cord gives 159 µm/N over
+   cord adds 45 µm/N over 46 mm and 36 µm/N over 57 mm (plane strain, CalculiX, [`cord.json`](sim/fea/out/cord.json)). The powder's push on the cord is not
+   converged in the DEM: it is 2.8 N/m with the 1 MPa contact and 13.6 N/m with a 5 MPa contact (item 4's check),
+   nearly in step with the stiffness. Allowing for the push easing as the cord rises (as it does from the 40 to the
+   60 µm gap), the cord and carrier ride up about 6 µm a stroke at 1 MPa and about 18-20 µm at 5 MPa, on both beds
+   (an estimate). The real contact, AlSi10Mg grains on 60A silicone, is set by the silicone and is nearer the
+   second, so expect the cord to lay up to two-thirds of a 30 µm layer more than its set gap, and set the gap on
+   the bench with the real cord. About 0.5 N spread along the blade lifts the cord a full layer. On the 13 mm edge of one bar standing proud it takes about 0.2 N (the cord gives 159 µm/N over
    13 mm), so the cord rides over it rather than knocking the part. An HSS blade on this carrier is little stiffer:
    1.15 N lifts it a layer at the T3's worst point.
 
