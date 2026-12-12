@@ -238,10 +238,29 @@ def audio_track(tl: dict) -> np.ndarray:
             y = pyln.normalize.loudness(y.astype(np.float64), loud, -16.0).astype(np.float32)
     except Exception as e:                                   # no meter: the passages are already leveled
         print("loudness normalization skipped:", e)
-    peak = float(np.abs(y).max()) or 1.0
-    if peak > 0.97:
-        y *= 0.97 / peak
     return y
+
+
+OUT_SR = 48000                            # the MP4's audio rate
+CEIL = 0.84                               # the track's sample-peak ceiling at 48 kHz, about -1.5 dBFS
+
+
+def master(y: np.ndarray) -> np.ndarray:
+    """The mixed track at 48 kHz with a look-ahead peak limiter: the gain comes down just before each peak over the
+    ceiling and recovers after it. (Scaling the whole track down to fit its tallest peak left it near -22 LUFS,
+    6 dB quieter than meant; limiting at 24 kHz left inter-sample peaks over full scale.)"""
+    from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
+    from scipy.signal import resample_poly
+    assert OUT_SR % N.SR == 0
+    y = resample_poly(y.astype(np.float64), OUT_SR // N.SR, 1)
+    n = max(3, int(0.005 * OUT_SR) | 1)                                     # 5 ms of look-ahead
+    env = maximum_filter1d(np.abs(y), size=2 * n + 1, mode="nearest")       # the tallest sample within +/- n
+    g = np.minimum(1.0, CEIL / np.maximum(env, 1e-9))
+    g = minimum_filter1d(g, size=max(3, int(0.08 * OUT_SR) | 1), mode="nearest")    # hold the reduction 80 ms
+    g = uniform_filter1d(g, size=n, mode="nearest")                         # no steps in the gain
+    out = (y * g).astype(np.float32)
+    assert float(np.abs(out).max()) <= CEIL * 1.001, float(np.abs(out).max())
+    return out
 
 
 def cmd_video(draft=False):
@@ -251,7 +270,7 @@ def cmd_video(draft=False):
     out_dir = SCR / "out"
     out_dir.mkdir(parents=True, exist_ok=True)
     wav = out_dir / "narration.wav"
-    sf.write(wav, audio_track(tl), N.SR, subtype="PCM_16")
+    sf.write(wav, master(audio_track(tl)), OUT_SR, subtype="PCM_16")
     name = "decision-draft.mp4" if draft else "decision.mp4"
     size = "960x540" if draft else f"{T.W}x{T.H}"
     enc = ["-preset", "ultrafast", "-crf", "26"] if draft else ["-preset", "medium", "-crf", "18"]

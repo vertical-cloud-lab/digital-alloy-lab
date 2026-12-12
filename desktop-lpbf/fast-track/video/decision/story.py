@@ -120,8 +120,9 @@ def slides():
     add("ft0", "machine", "FT-0: the used laser chain over a heated plate lays single tracks", "clip",
         dict(clip="ft0", placeholder_s=22),
         synced("ft0", [
-            ("well block", "The fast track grows in stages, and each stage works. In FT-0, the used laser, scan "
-                           "head and lens sit over a steel box, and the beam enters through a window in the lid."),
+            (None, "The fast track grows in stages, and each stage works."),
+            ("@start", "In FT-0, the used laser, scan head and lens sit over a steel box, and the beam enters "
+                       "through a window in the lid."),
             ("plate", "Inside, a heated 40 millimeter plate goes into its well on a rod."),
             ("nozzle", "A slot nozzle and a collector carry an argon sheet across the bed."),
             ("spreader", "Powder is spread by hand. FT-0 lays single tracks and pads, which proves the used laser "
