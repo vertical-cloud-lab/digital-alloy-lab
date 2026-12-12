@@ -4,7 +4,8 @@ The bed, the piston drive, the recoater and the powder delivery of a desktop LPB
 part either bought or made by an outside shop. Each option has its price, lead time, BYU hours and function metrics.
 The function metrics come from new spreading and hopper DEM, CalculiX FEA and FE-calibrated thermal scaling.
 
-**Status (2026-12-12, 09:55 UTC):** the options, live reads, spreading and hopper DEM, FEA and thermal are done. Spreading checks with a strip twice as wide and a stiffer contact are running and will be added to item 4.
+**Status (2026-12-12, 11:35 UTC): complete.** The options, live reads, spreading and hopper DEM (with the strip-width
+and stiffness checks), CalculiX FEA and thermal scaling are done; what is left undone is under Limits.
 
 All rows are in [`options.csv`](options.csv) (`area = bed_recoater`, the shared format), with one row per component
 option, the combinations on the front, the per-plate picks and the repo's own designs as references. Every
@@ -90,8 +91,26 @@ Prices in this README are rounded; the CSVs keep them exact.
    | counter-rotating Ø10 roller | 60 | 4.7 | 20% | 36% | 0.33 | 0.70 | 0.02 | 98% |
 
    Each case's JSON and picture are in [`sim/dem/out/`](sim/dem/out/) (`spread_<tool>_g<gap>.json`). The front ranks
-   tools by the CV along the stroke at 40 µm; ranking them by the cell CV, coverage or holes, at either gap, gives the
-   same order at the top.
+   tools by the cell CV at 40 µm, which does not depend on the strip's width (the CV along the stroke does; see the
+   checks below). Ranking them by coverage or holes, at either gap, gives the same tool at the top.
+
+   **The checks Edison's review asked for**, both at a 40 µm gap: a strip twice as wide (0.8 mm, 25,800 grains) and
+   a contact five times stiffer (E = 5 MPa). Each ran about two hours on one core:
+
+   | Tool | case | solid laid (µm) | coverage | holes > D50 | CV over 0.1 x 0.1 mm cells | CV along the stroke | push up on the tool (N/m) |
+   |---|---|---:|---:|---:|---:|---:|---:|
+   | 3 mm silicone cord | [0.4 mm strip, 1 MPa (as above)](sim/dem/out/spread_cord_g40.json) | 11.6 | 43% | 14% | 0.60 | 0.35 | 2.8 |
+   | 3 mm silicone cord | [0.8 mm strip](sim/dem/out/spread_cord_g40_W0.0008.json) | 12.6 | 46% | 12% | 0.57 | 0.22 | 3.0 |
+   | 3 mm silicone cord | [5 MPa contact](sim/dem/out/spread_cord_g40_E5e6.json) | 12.0 | 45% | 9% | 0.53 | 0.28 | 13.6 |
+   | HSS blade | [0.4 mm strip, 1 MPa (as above)](sim/dem/out/spread_hss_g40.json) | 7.8 | 28% | 33% | 1.00 | 0.71 | 0.6 |
+   | HSS blade | [0.8 mm strip](sim/dem/out/spread_hss_g40_W0.0008.json) | 9.3 | 33% | 26% | 0.87 | 0.29 | 0.7 |
+   | HSS blade | [5 MPa contact](sim/dem/out/spread_hss_g40_E5e6.json) | 9.1 | 35% | 20% | 0.67 | 0.43 | 3.0 |
+
+   The cord stays ahead of the HSS blade on every area measure in both checks. The cord's laid amount, coverage and
+   cell CV move 3-11 %, the blade's 13-33 %. The CV along the stroke averages each 0.1 mm bin across the strip's
+   width, so it falls as the strip widens (0.35 to 0.22 for the cord, 0.71 to 0.29 for the blade); that is why the
+   front ranks by the cell CV. The push on the tool rises about fivefold with the contact stiffness, so the DEM's forces are not converged
+   (item 5 uses both).
 
    One stroke at real particle size (PR 355's LAMMPS model, 20-75 µm AlSi10Mg) in a periodic 0.4 mm strip over a rough
    last layer, from a 1 mm² pile at 40 mm/s ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)). This study puts
@@ -217,7 +236,7 @@ Each combination passes or fails these gates:
 The objectives among the passing combinations are:
 
 - more E8 bars a build (then more density cubes);
-- lower single-stroke layer CV;
+- lower single-stroke layer CV over 0.1 x 0.1 mm cells, at a 40 µm gap;
 - fewer days to a ready bed;
 - lower expected cost;
 - a shorter first build at 300 W.
@@ -284,8 +303,9 @@ Each spreading case took about an hour on one core, and each hopper case 40-70 m
 - The spreading metrics are single strokes on a 0.4 mm strip: they rank the tools and do not predict the steady
   layer. Edison's review puts the strip (about 11 x D50) at the narrow end of published practice, and the
   1 MPa modulus at the low end; with JKR cohesion a soft contact may understate jamming forces and overstate how
-  well a tool conforms. Strip-width and modulus checks were not run here, so the ranking is the result, not the
-  absolute packing ([`edison/pareto-bed-recoater`](../../edison/pareto-bed-recoater/answer.md), item 3).
+  well a tool conforms ([`edison/pareto-bed-recoater`](../../edison/pareto-bed-recoater/answer.md), item 3). The
+  checks in item 4 (a strip twice as wide, a contact five times stiffer, cord and HSS) keep the ranking, but the
+  forces on the tools scale with the stiffness, and the roller and strip were not re-checked.
 - The hopper DEM is coarse-grained (grains 6 x real size) on a 1 mm slice, as in PR 355. Both slits are far below
   the static arching width for this powder (5-20 mm by Jenike's method, Edison's estimate), so they rely on the
   vibrator to flow and on its stopping to arch. No published slot doser at this scale was found, so the pulse
