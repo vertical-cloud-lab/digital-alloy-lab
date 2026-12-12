@@ -15,7 +15,9 @@
 - **Running past this session:**
   - the full real-size `strip`, job 16313676, ~20 h (a frame every 30 min, 40 frames);
   - the full `push4`, job 16313638, ~1.3 h (24 frames over its 3 s stroke);
-  - the full `doser4`, job 16314104, ~1.3 h (3.1 s at 120 rpm, 62 mm of gantry travel).
+  - the full `doser4` (3.1 s at 120 rpm, 62 mm of gantry travel): job 16314104 failed at 0.93 s, when one parcel spun
+    up to 2.6e10 rad/s as `push4`'s did before the rolling cap. It was resubmitted with the cap at 0.05 of the
+    explicit limit (`DEME_ROLL_CAP=0.05`), job 16314775, ~1.4 h.
 - No doser result is in yet, so the runner's coarse-grained results in `doser-line.md` are still unchecked at real
   size and at CG 4.
 
@@ -112,6 +114,8 @@ as they are on #354's branch (identical on PR 355's branch). Apply it with `git 
 | 16313637 | `strip`, full (not smoke) | DEME's Hertz, cord wound outward | 1.5 min | cancelled: at the smoke's speed it needs ~77 h, so it was resubmitted with `--jkr` (job 16313676), ~20 h |
 | 16313765 | `doser4` | `--jkr`, `DEME_ROLL_CAP=0.15`, tube wound toward the powder (first version, 0.1 mm probe) | 3.4 min | hot from 17 ms where the first flight leaves the shelf (7 m/s), then DEME's velocity limit |
 | 16313887 | `doser4` | the same, every face wound toward the powder | 12 min | **completes**: 0.5 s at 120 rpm, 8,500 of 147,925 parcels out of the exit. The fastest is mostly under 0.7 m/s, with up to 9 parcels at 1–3.8 m/s near the first flight's lower end |
+| 16314104 | `doser4`, full (not smoke) | the same | 26 min | one parcel at 4.4e4 m/s and 2.6e10 rad/s at 0.93 s (frame 18 of 60), then DEME's velocity limit |
+| 16314775 | `doser4`, full | the same with `DEME_ROLL_CAP=0.05` | — | running at the end of the session |
 
 Before the cord was fixed, the frames show the heating before the abort:
 
@@ -144,7 +148,7 @@ heating had started as the cord reached the heap.
 1. **Fetch the three running jobs and compare them with the runner** (`doser-line.md` §2.2–2.4):
    - `strip_g80_jkr`: whether the heap lasts to x = 112 mm, and the thickness along x;
    - `push4_jkr`: the profile's CV against travel, against `../dem/` at CG 11;
-   - `doser4_jkr`: the line's mass per mm and its CV along the gantry's path, against L4 at CG 11 (14.2 mg/mm, CV
+   - `doser4_jkr_cap05`: the line's mass per mm and its CV along the gantry's path, against L4 at CG 11 (14.2 mg/mm, CV
      within the counting noise).
 
    Both use #346's JKR model at zero adhesion, with SDS rolling (μ_r 0.1, capped). The runner used LIGGGHTS's Hertz
@@ -174,10 +178,10 @@ tail -f ~/dal_hpc/logs/dal-doserline_<job>.out
 The two full runs (submitted with `sbatch` from `~/dal_hpc`, `DAL_DEPOSIT` set to PR 355's `powder/deposit`):
 
 ```bash
-squeue -j 16313676,16313638,16314104            # strip (40 h limit), push4 and doser4 (8 h limits)
-ls ~/dal_hpc/doser-line/{strip_g80_jkr,push4_jkr,doser4_jkr}   # CSV frames, and meta.json once a run ends
+squeue -j 16313676,16313638,16314775            # strip (40 h limit), push4 and doser4 (8 h limits)
+ls ~/dal_hpc/doser-line/{strip_g80_jkr,push4_jkr,doser4_jkr_cap05}   # CSV frames, and meta.json once a run ends
 # from a runner with the ORC connection: the frames are small enough to fetch whole
-scp -r orc:dal_hpc/doser-line/push4_jkr orc:dal_hpc/doser-line/doser4_jkr orc:dal_hpc/doser-line/strip_g80_jkr /tmp/doser-runs/
+scp -r orc:dal_hpc/doser-line/push4_jkr orc:dal_hpc/doser-line/doser4_jkr_cap05 orc:dal_hpc/doser-line/strip_g80_jkr /tmp/doser-runs/
 ```
 
 Outputs go to `~/dal_hpc/doser-line/<name>/`, with CSV frames and `meta.json`. Logs are in `~/dal_hpc/logs/`. The

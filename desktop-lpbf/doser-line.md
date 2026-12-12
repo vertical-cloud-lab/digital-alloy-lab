@@ -637,7 +637,8 @@ on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `st
   and the smoke run completes: 0.5 s at 120 rpm, with 8,500 of 148,000 parcels out of the exit. A few parcels (up to
   9) still reach 1–4 m/s near the first flight's lower end, where it sits on the funnel's shelf.
 - **Running on ORC past this session:** the full `strip` (real size, 4 mm wide, the whole 112 mm stroke, ~20 h),
-  `push4` (~1.3 h) and `doser4` (62 mm of gantry travel, ~1.3 h).
+  `push4` (~1.3 h) and `doser4` (62 mm of gantry travel, ~1.4 h). The first full `doser4` failed at 0.93 s of its
+  3.1 s, when one parcel spun up, so it was resubmitted with the rolling spring capped tighter.
 
 [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) has the runs, the fixes (as a patch to `orc/`), the job
 IDs and how to fetch them. Until those runs are back, the coarse-grained results above are unchecked at real size and
@@ -906,7 +907,7 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
   Then #346's bench check 3 for the pulsed hopper.
 - **The GPU runs' results.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole stroke,
   the heap push at CG 4 and the line tube at CG 4.
-  - The strip (job 16313676), the push (job 16313638) and the line tube (job 16314104) were running on ORC at the end
+  - The strip (job 16313676), the push (job 16313638) and the line tube (job 16314775) were running on ORC at the end
     of 12 December 2026. Fetch them and compare them with §2.2–2.4 (the line tube against L4), as
     [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) describes.
   - Check the line tube's frames for the few fast parcels its smoke run had near the first flight's lower end.
