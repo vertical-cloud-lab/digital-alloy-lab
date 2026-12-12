@@ -92,12 +92,16 @@ instead of crashing. All of the review's probes are tests now (`test_fail_closed
   architectures, including the 12 in. cube (CH-07), are in
   [`out/sibling-chamber-gate.json`](out/sibling-chamber-gate.json). The same holds for `gas.supply.kind` and
   `interlocks.logic.part`/`kind`.
-- **What this does to the optimizer's front** (branch `claude/pareto-optimizer-20261212` at `c204d4ef`, which
-  carries gate 1.2): its 132 distinct gate cases (front, archive, knee neighbors and sensitivity rows) were re-run in
-  `/tmp` with this branch's gate. Under 1.6, 108 of the 132 "pass if confirmed" results turned to fail: every design
-  with a laser above 300 W on LAS-13, and every cube on LAS-00. Under 1.7 the 66 box designs come out as they did
-  under 1.2, and the 66 cubes fail only LAS-00. Restating the cube as CH-07 does (two lines in its
-  `gatelink.gate_design`) brings all 132 back to their 1.2 results, rule for rule:
+- **What this does to the optimizer's front** (branch `claude/pareto-optimizer-20261212`). Every row it evaluates
+  (215,462 in `pareto.csv.gz` at `00bcc3ec`) reduces to 132 distinct gate cases. These were re-run in `/tmp` with
+  this branch's gate, at `c204d4ef` (which carried gate 1.2) and at `00bcc3ec` (gate 1.5):
+  - Under 1.6, 108 of the 132 "pass if confirmed" results turned to fail: every design with a laser above 300 W on
+    LAS-13, and every cube on LAS-00.
+  - Under 1.7 the 66 box cases come out as before, and the 66 cubes fail only LAS-00, because `gate_design` sets just
+    `{"type": "vacuum_chamber"}`. That is the intended result: inheriting FT-1's lid and beam-tube switches for a
+    chamber with a front door would be a false pass.
+  - Restating the cube as CH-07 does (two lines in `gatelink.gate_design`) brings all 132 back to their earlier
+    results, rule for rule:
 
   ```python
   cube = next(r for r in json.load(open("desktop-lpbf/pareto/safety/out/sibling-chamber-gate.json"))["results"]
