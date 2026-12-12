@@ -627,12 +627,20 @@ LENSES += [
         listing(899.0, 40.0, 150.0), LEAD_US, 1.0, "yes", "As LO-LENS-01 if it is the 4401-288.",
         lens_metrics(254.4, "157 x 157 if 4401-288", k_note=K288_NOTE), "estimate", "https://www.ebay.de/itm/127300510405", "2026-12-12T07:21Z",
         "US $899 from a search snippet; " + SEARCH_NOTE + ". The seller is US-based (ECM). Confirm the part number."),
-    row("LO-LENS-10", "lens", "Jenoptik JENar f-theta 255 mm (non-Silverline), new (Edmund): 169 x 169 mm, 1030-1080 nm",
-        "Edmund Optics (US)", "JENar 255 mm 1030-1080 nm", listing(1585.0, 30.0, 100.0), LEAD_US, 1.0, "yes",
-        "Rated for 1030-1080 nm (CW power not in the snippet).", lens_metrics(255.0, "169 x 169"), "estimate",
-        "https://www.edmundoptics.com/", "2026-12-12T07:21Z",
-        "US $1,585 from a search snippet; Edmund's product page returned 403 to the survey (not opened). Working distance "
-        "291 mm. A current alternative to the LINOS that covers 1080 nm."),
+    row("LO-LENS-10", "lens", "Jenoptik JENar f-theta 255 mm (non-Silverline), new (Edmund #16-772): 169 x 169 mm, 1030-1080 nm",
+        "Edmund Optics (US)", "Edmund #16-772 (Jenoptik 017700-017-26)", listing(1585.0, 30.0, 100.0), LEAD_US, 1.0, "yes",
+        "Rated for 1030-1080 nm (no CW rating stated). Back reflection: k about 0.61 along galvo 2 from its published "
+        "telecentricity (estimate of where its pupil sits on the head), so the Ø40 passes as with the LINOS; confirm "
+        "with the guide-laser check.",
+        lens_metrics(255.0, "169 x 169 (Ø239)", k=0.608,
+                     k_note="0.549 at its own pupil from Edmund's 14.3 deg at the field corner (15 with a scanner); "
+                            "0.61 along galvo 2 with the head's mirror spacing if its pupil sits where the LINOS's "
+                            "does (telecentricity.py)"), "quote",
+        "https://www.edmundoptics.com/p/255mm-1030-1080nm-jenar-f-theta-scanning-lens/45249/", "2026-12-12T08:21Z",
+        "Read live through the lab rig (08:21:50Z): $1,585, 6 in stock. Flange distance 336, length 65.3, working "
+        "distance 291, 20 mm beam, 53.2 deg scan angle (full, to the corner) over 169 x 169, telecentricity 14.3 deg "
+        "(15 with a scanner). A current alternative to the LINOS that covers 1080 nm. Its Silverline sibling (#16-770, "
+        "$5,970) is far more telecentric (7.2 deg): its 1 uW circle would reach 11.9 mm, past the Ø40's near edge."),
 ]
 
 CARDS += [

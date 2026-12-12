@@ -24,6 +24,9 @@ The 288's first surface is 360.8 mm above the focus and its last 299.1 mm. On th
 | 288 as drawn, edge, galvo 1 | 0.696 | 7.9 mm | 1.3e-39 W | 8.5e-12 W | 8.0e-33 W | 8.0e-33 W |
 | 288 at LINOS's spacing, corner, galvo 2 | 0.583 | 9.4 mm | 2.7e-27 W | 8.8e-08 W | 1.5e-22 W | 1.5e-22 W |
 | 499 at its spacing, corner, galvo 2 | 0.560 | 9.8 mm | 4.9e-25 W | 4.8e-07 W | 1.2e-20 W | 1.2e-20 W |
+| JENar 255 at its pupil (corner) | 0.549 | 10.0 mm | 5.6e-24 W | 1.1e-06 W | 9.1e-20 W | 9.1e-20 W |
+| JENar 255 along galvo 2 (est.) | 0.608 | 9.1 mm | 9.6e-30 W | 1.4e-08 W | 1.4e-24 W | 1.4e-24 W |
+| JENar Silverline 255 along galvo 2 (est.) | 0.461 | 11.9 mm | 2.2e-16 W | 3.2e-04 W | 2.0e-13 W | 2.0e-13 W |
 
 ## Other LINOS sheets with a telecentric error
 
@@ -32,6 +35,15 @@ The 288's first surface is 360.8 mm above the focus and its last 299.1 mm. On th
 | 4401-526-000-21 (the 288's design at 980 nm) | 252.7 | 120 x 120 | 9.8 deg | 0.514 / 0.727 | 0.565 |
 | 4401-499-000-26 (fused silica, LO-LENS-07) | 255.0 | 187 x 187 | 15.5 deg | 0.535 / 0.756 | 0.560 |
 | 4401-508-000-26 (f = 420 fused silica, 20 mm configuration (14 mm: 15.6 at 17.7)) | 420.6 | 254 x 254 | 15.4 deg | 0.645 / 0.912 | 0.675 |
+
+Jenoptik's JENar lenses on Edmund's pages (read through the lab rig at 08:21Z), where the scan angle is the full angle to the field's corner, so the telecentricity is a corner figure:
+
+| Lens | field | telecentricity, lens / with scanner | k at its pupil | along galvo 2, head's m1 (est.) | price, stock |
+|---|---|---|---:|---:|---|
+| [JENar 255, 1030-1080 nm (Edmund #16-772, LO-LENS-10)](https://www.edmundoptics.com/p/255mm-1030-1080nm-jenar-f-theta-scanning-lens/45249/) | 169 x 169, +-26.6 deg to the corner | 14.3 / 15.0 deg | 0.549 | 0.608 | $1,585, 6 in stock |
+| [JENar Silverline 255, 1030-1080 nm (Edmund #16-770)](https://www.edmundoptics.com/p/255mm-1030-1080nm-jenar-silverline-f-theta-scanning-lens/45237/) | 114 x 114, +-18.0 deg to the corner | 7.2 / 7.4 deg | 0.402 | 0.461 | $5,970, 5 in stock |
+
+The plain JENar 255's corner figure (k 0.55) matches LINOS's 4401-499 and 4401-526 on the corner reading (0.535, 0.514), not on the edge reading (0.756, 0.727), which supports the corner reading. The Silverline is far more telecentric: at k about 0.46 along galvo 2 its 1 uW circle reaches 11.9 mm, past the Ø40's near edge, though not the bars' or the Ø25's.
 
 The f = 330 and f = 420 lenses in the survey (4401-360 and 4401-350) list no telecentric error. Their k stays the scaled estimate in `options_data.py` `k_for`.
 

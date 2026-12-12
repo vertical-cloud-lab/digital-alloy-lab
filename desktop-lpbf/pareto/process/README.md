@@ -159,7 +159,9 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      the fast track's CAD draws them from SCANLAB's drawings, that gives **k = 0.60 along galvo 2**, the axis every
      plate's nearest point lies on. The fast track's 0.58 holds, and the Ø40 clears the 1 µW line by 0.8 mm
      ([`out/telecentricity.md`](out/telecentricity.md), [`telecentricity.py`](telecentricity.py)). Read at the
-     field edge, k is 0.81 and every plate passes by 2 mm or more.
+     field edge, k would be 0.81, but the corner reading is the likelier one: Jenoptik's JENar 255, whose
+     telecentricity Edmund gives at the field corner, has the same k at its pupil (0.55) as LINOS's lenses on that
+     reading (0.51–0.54).
    - **Keep the plates' offset from the lens axis along galvo 2.** Galvo 1's mirror sits 29.9 mm farther from the
      lens (SCANLAB's beam displacement), so along it k drops to 0.48 and the 1 µW line moves out to 11.4 mm, past
      the Ø40's near edge (about 80 µW there). Turning the head or the plate layout by 90° would do that.
@@ -354,13 +356,15 @@ fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes
 | [LO-LENS-07](options.csv) | LINOS 4401-499-000-26 fused silica, new, current, 10 in stock | 255, 187 × 187, 1030–1080 nm | 76 µm / 9.8 mm (its sheet) | ≈ $5,000 | 2–11 | live | [DigiKey](https://www.digikey.com/en/products/detail/excelitas-technologies/4401-499-000-26/11698280) |
 | [LO-LENS-08](options.csv) | Unbranded fused silica F254, "300W" (AliExpress) | 254 | 76 µm / 9.5 mm | ≈ $500 | 11–37 | search page | AliExpress |
 | [LO-LENS-09](options.csv) | LINOS f = 254, used, "tested" (eBay.de, US seller) | 254 | 76 µm / 9.5 mm | ≈ $1,000 | 4–14 | snippet | eBay.de 127300510405 |
-| [LO-LENS-10](options.csv) | Jenoptik JENar 255, new (Edmund) | 255, 169 × 169, 1030–1080 nm | 76 µm / 9.5 mm | ≈ $1,500 | 4–14 | snippet | Edmund (403) |
+| [LO-LENS-10](options.csv) | Jenoptik JENar 255, new (Edmund #16-772), 6 in stock | 255, 169 × 169, 1030–1080 nm | 76 µm / 9.1 mm (its telecentricity) | ≈ $1,500 | 4–14 | live (rig) | [Edmund](https://www.edmundoptics.com/p/255mm-1030-1080nm-jenar-f-theta-scanning-lens/45249/) |
 
 - **Back reflection** passes on every plate with every lens listed: each lens's 1 µW line (7.4–9.8 mm from the
   axis) falls short of the plates' nearest scanned points (Ø40 10 mm, bars 16 mm, Ø25 17.5 mm). The Ø40 is the
   tight one at f ≈ 254, with 0.5 mm to spare, and 0.2 mm with the fused-silica LINOS, whose own telecentric error
-  gives k 0.56. The 4401-288's k comes from its twin's sheet (§7). The f = 330 and 420 sheets list no telecentric
-  error, and the other makers' lenses use the LINOS's mirror distance scaled to their f, so theirs are estimates.
+  gives k 0.56. The 4401-288's k comes from its twin's sheet and the JENar's from Edmund's page (§7). The f = 330
+  and 420 sheets list no telecentric error, and the other makers' lenses use the LINOS's mirror distance scaled to
+  their f, so theirs are estimates. Designs vary: Jenoptik's Silverline 255 is twice as telecentric as the plain
+  JENar, so a lens without a published figure needs the guide-laser check before a Ø40 build.
 - **Longer lenses** buy rate and keep the back-reflection margin: f = 330 gives 15.7 cm³/h AlSi10Mg (`R300f330`
   rows) and f = 420 gives 17.1, because the head's speed limit grows with f. Seated on the same flange, they move
   the focus 97.8 and 204.0 mm farther down (flange focal lengths 442.6 and 548.8 mm against the 4401-288's 344.8,
@@ -369,8 +373,8 @@ fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes
 - **Power ratings:** none of the optical-glass lenses states a CW rating. The fused-silica LINOS and JENar state
   1030–1080 nm; the unbranded AliExpress lens is the only one that claims 300 W.
 - Seen and left out: Cloudray and DMK K9 lenses (BK7 glass, marking class), Rodenstock and EO Technics f = 254 used
-  (snippets, unknown coatings), Edmund's TECHSPEC 254 mm, Silverline 255 (≈ $6,000) and a Coherent 120 × 120 mm
-  lens with no price.
+  (snippets, unknown coatings), Edmund's TECHSPEC 254 mm, Silverline 255 (≈ $6,000; its 7.2° telecentricity puts
+  the 1 µW circle at 11.9 mm, past the Ø40's near edge) and a Coherent 120 × 120 mm lens with no price.
 
 **Cards and controllers.** The 300 W laser needs a gate (TTL) and a 0–10 V power setpoint. RTC4/5/6, JCZ's DLC-3DP
 and the Mesa card have both; BJJCZ's marking boards and OPAL do not.

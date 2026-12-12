@@ -71,6 +71,23 @@ def first_surface(L):
     return L["FFL"] + L["face"] - (L["m2"] - L["m2m"])
 
 
+# Edmund's pages for two Jenoptik JENar f = 255 lenses, read through the lab rig at 08:21Z. Edmund gives the scan angle
+# as the full angle to the field's corner (53.2 deg over 169 x 169, a 239 mm diagonal), so its telecentricity is at the
+# corner, and "with scanner" includes the two-mirror head.
+EDMUND = {
+    "JENar 255, 1030-1080 nm (Edmund #16-772, LO-LENS-10)": dict(f=255.0, corner_deg=26.6, side=169.0, DT=14.3,
+                                                                  DT_scanner=15.0, usd=1585.0, stock=6,
+                                                                  url="https://www.edmundoptics.com/p/255mm-1030-1080nm-jenar-f-theta-scanning-lens/45249/"),
+    "JENar Silverline 255, 1030-1080 nm (Edmund #16-770)": dict(f=255.0, corner_deg=18.0, side=114.0, DT=7.2,
+                                                                 DT_scanner=7.4, usd=5970.0, stock=5,
+                                                                 url="https://www.edmundoptics.com/p/255mm-1030-1080nm-jenar-silverline-f-theta-scanning-lens/45237/"),
+}
+
+
+def k_edmund(E, dt=None):
+    return math.tan(math.radians(E["DT"] if dt is None else dt)) / math.radians(E["corner_deg"])
+
+
 # The hurrySCAN 25 as the fast track draws it (cad/ft_model.py P["pivot"], from SCANLAB's own drawings; process/
 # optics_v2.py v2_pupil): the Y mirror (galvo 2) 18.6 mm before the lens's first surface, the X mirror (galvo 1) 29.88
 # mm beyond it (SCANLAB's beam displacement b). LINOS recommends m2 23.0 and m1 25.6 for this lens.
@@ -118,6 +135,11 @@ def main():
           "288 as drawn, edge, galvo 1": tr["edge"]["k_288_galvo1"],
           "288 at LINOS's spacing, corner, galvo 2": tr["corner, LINOS spacing"]["k_288_galvo2"],
           "499 at its spacing, corner, galvo 2": res["sheets"]["4401-499-000-26"]["corner"]["galvo2"]}
+    res["edmund"] = {n: dict(k_ep=k_edmund(E), k_ep_with_scanner=k_edmund(E, E["DT_scanner"]),
+                             k_galvo2_head=k_edmund(E) + HEAD_AS_DRAWN["m1"] / 2 / E["f"]) for n, E in EDMUND.items()}
+    ks["JENar 255 at its pupil (corner)"] = res["edmund"]["JENar 255, 1030-1080 nm (Edmund #16-772, LO-LENS-10)"]["k_ep"]
+    ks["JENar 255 along galvo 2 (est.)"] = res["edmund"]["JENar 255, 1030-1080 nm (Edmund #16-772, LO-LENS-10)"]["k_galvo2_head"]
+    ks["JENar Silverline 255 along galvo 2 (est.)"] = res["edmund"]["JENar Silverline 255, 1030-1080 nm (Edmund #16-770)"]["k_galvo2_head"]
     for lab, k in ks.items():
         res["plates"][lab] = dict(k=k, r_1uW_mm=D.br_r_limit(300.0, 5.0, k),
                                   core_W={p: D.br_core_w(r, 300.0, 5.0, k) for p, r in D.NEAREST_MM.items()})
@@ -167,7 +189,21 @@ def main():
         L = LENSES[name]
         md.append(f"| {name} ({L['note']}) | {L['f']} | {L['side']:.0f} x {L['side']:.0f} | {L['DT']} deg | "
                   f"{s['corner']['k_ep']:.3f} / {s['edge']['k_ep']:.3f} | {s['corner']['galvo2']:.3f} |")
-    md += ["", "The f = 330 and f = 420 lenses in the survey (4401-360 and 4401-350) list no telecentric error. "
+    md += ["", "Jenoptik's JENar lenses on Edmund's pages (read through the lab rig at 08:21Z), where the scan angle is "
+           "the full angle to the field's corner, so the telecentricity is a corner figure:", "",
+           "| Lens | field | telecentricity, lens / with scanner | k at its pupil | along galvo 2, head's m1 (est.) | price, stock |",
+           "|---|---|---|---:|---:|---|"]
+    for n, E in EDMUND.items():
+        x = res["edmund"][n]
+        md.append(f"| [{n}]({E['url']}) | {E['side']:.0f} x {E['side']:.0f}, +-{E['corner_deg']} deg to the corner | "
+                  f"{E['DT']} / {E['DT_scanner']} deg | {x['k_ep']:.3f} | {x['k_galvo2_head']:.3f} | "
+                  f"${E['usd']:,.0f}, {E['stock']} in stock |")
+    md += ["", "The plain JENar 255's corner figure (k 0.55) matches LINOS's 4401-499 and 4401-526 on the corner reading "
+           "(0.535, 0.514), not on the edge reading (0.756, 0.727), which supports the corner reading. The Silverline is "
+           "far more telecentric: at k about 0.46 along galvo 2 its 1 uW circle reaches "
+           f"{D.br_r_limit(300.0, 5.0, res['edmund']['JENar Silverline 255, 1030-1080 nm (Edmund #16-770)']['k_galvo2_head']):.1f} mm, "
+           "past the Ø40's near edge, though not the bars' or the Ø25's.", "",
+           "The f = 330 and f = 420 lenses in the survey (4401-360 and 4401-350) list no telecentric error. "
            "Their k stays the scaled estimate in `options_data.py` `k_for`.", "",
            "## Reading it", "",
            f"- **Along galvo 2, where every plate's nearest point lies** (the lens axis at (0, -30)), the corner reading "
