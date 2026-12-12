@@ -162,7 +162,7 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    by 0.5 mm.
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass with room to spare.
-   - **The stalled beam under the safety gate (1.8, LAS-13) depends on the optics too.** A longer lens or a smaller
+   - **The stalled beam under the safety gate (1.8, LAS-13, unchanged in 1.9) depends on the optics too.** A longer lens or a smaller
      beam makes a narrower cone, which spreads more slowly past its focus, so a beam stalled by a fault is more
      intense 0.3 m on. Against the
      safety run's LSI hardwall panels (rated 4,000 W/cm² for 100 s at 0.3 m), at 300 W: f = 254.4 gives
@@ -352,9 +352,9 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 | Route (rows) | Spot | AlSi10Mg rate | AlSi10Mg window | 316L rate | Laser load (Al) |
 |---|---:|---:|---:|---:|---:|
 | YLR-300-AC, f = 254.4, in focus (`R300`) | 76 µm | 13.7 | 123 W | 8.6 | 99 % |
-| same, 2.5 mm collimator (`R300c`; fails gate 1.8 with LSI panels, §7) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
+| same, 2.5 mm collimator (`R300c`; fails gate 1.9's LAS-13 with LSI panels, §7) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
 | same, f = 330 lens (`R300f330`) | 99 µm | 15.7 | 123 W | 8.9 | 100 % |
-| same, f = 420 lens (fails gate 1.8 with LSI panels, §7) | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
+| same, f = 420 lens (fails gate 1.9's LAS-13 with LSI panels, §7) | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
 | same, 7.5 mm collimator or f = 160 | 51 / 48 µm | closed | — | 3.0 / 2.2 | — |
 | YLR-200-AC (`R200`) | 76 µm | 9.1 | 75 W | 5.6 | 100 % |
 | YLM-400-AC + 48 V (`R400m`) | 73 µm | 12.8 | 192 W | 9.0 | 69 % |

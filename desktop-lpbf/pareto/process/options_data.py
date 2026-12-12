@@ -270,7 +270,7 @@ def br_r_limit(P=300.0, D=5.0, k=K_MIN):
 
 
 # Safety gate 1.8's stalled-beam check on rated panels (LAS-13; gate.py beam_irradiance_w_cm2 on
-# claude/pareto-safety-20261212 at fc69da62): the peak irradiance of the focused beam 0.3 m past its focus, against the
+# claude/pareto-safety-20261212 at fc69da62, unchanged in 1.9 at e4a70a13: the same six figures): the peak irradiance of the focused beam 0.3 m past its focus, against the
 # 100 s rating of the LSI hardwall's panels (SAF-ENC-LSI-HARDWALL: 0.3 m, 4,000 W/cm2). A thick-metal beam catch (the
 # gate's baseline and every chamber option) is screened on power alone, so the optics don't matter there. Since 1.8 a
 # design must restate its focal length and beam diameter, or it inherits FT-1's (254 mm, 5 mm).
@@ -289,7 +289,7 @@ def panel_w_cm2(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, dist_m=GATE18
 def gate18_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
     e = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
     verdict = "passes" if e <= GATE18_PANEL_W_CM2 else "FAILS"
-    return (f"Gate 1.8 (LAS-13): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
+    return (f"Gate 1.9 (LAS-13, as in 1.8): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
             f"{e:,.0f} W/cm2 at 0.3 m, so it {verdict} with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s); "
             f"a thick-metal beam catch (the baseline and every chamber option) passes regardless. Restate "
             f"focal_length_mm and beam_diameter_mm in the gate design.")
