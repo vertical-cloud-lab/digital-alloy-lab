@@ -256,15 +256,15 @@ $47.56 each for ten. In the second session the four simplified pieces were set u
 the same prices. MK-10c-S showed $79.00 for a moment while the dialog re-priced, then $93.44. No bot check
 appeared. The rig was stopped after each session and its browser profile deleted.
 
-SendCutSend (`sendcutsend_more.py`) was read 2026-12-12 at 11:03–11:15 UTC (MK-09g in 5/16″ at 11:20) in its configurator
-(`app.sendcutsend.com`), with no login, through the lab Pi rig in a fresh browser profile. It got the same DXF and
-STEP files OSH Cut quoted ([`out/flat/`](out/flat/)), the same material and thickness (304 at 0.030″ for MK-12b),
-the services OSH Cut was given where SendCutSend offers them, finishing at its default (none, except the
-deburring it adds to the deck), and the piece's quantity. The price panel
-gives the price each, its quantity breaks and "Arrives as soon as" a date, for an order placed that Saturday; the
-rows count the same business days again from the Monday order, as `options.py` does for the flat study's
-SendCutSend rows. "Add to cart" was never pressed, so shipping (free on set-sized carts) and the expedited options,
-which sit behind checkout, were not read. Screenshots and the record are in [`out/sendcutsend/`](out/sendcutsend/).
+SendCutSend (`sendcutsend_more.py`) was read 2026-12-12 at 11:03–11:15 UTC (MK-09g in 5/16″ at 11:20) in its
+configurator (`app.sendcutsend.com`), with no login, through the lab Pi rig in a fresh browser profile. It got the
+same DXF and STEP files OSH Cut quoted ([`out/flat/`](out/flat/)), the same material and thickness (304 at 0.030″ for
+MK-12b), the services OSH Cut was given where SendCutSend offers them, finishing at its default (none, except the
+deburring it adds to the deck), and the piece's quantity. The price panel gives the price each, its quantity breaks
+and "Arrives as soon as" a date, for an order placed that Saturday; the rows count the same business days again from
+the Monday order, as `options.py` does for the flat study's SendCutSend rows. "Add to cart" was never pressed, so
+shipping (free on set-sized carts) and the expedited options, which sit behind checkout, were not read. Screenshots
+and the record are in [`out/sendcutsend/`](out/sendcutsend/).
 
 | piece | SendCutSend settings | price | arrives (for the Dec 14 order) | OSH Cut's pick for it |
 |---|---|---:|---|---:|
@@ -384,15 +384,14 @@ Run them in that order. The quotes themselves were run with
   weigh 9 g more together (29.0 g each against 24.4 g drawn) on a plate that carries the 7.1 kg head and lens, so the
   gantry's modes can't drop by any amount that matters. MK-09's FEA was still not re-run with them: gmsh and
   CalculiX aren't on this runner.
-- **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's
-  Dec 11 prices for the other machined pieces had no drawing or tolerances, so they count only as floors, and
-  JLCCNC has no PEEK for MK-27b and MK-27d. SendCutSend's expedited options sit behind its checkout form, so its
-  rows carry only the configurator's earliest arrival. Wire
-  EDM wasn't quoted separately: MK-24's EDM bore and slot are inside Xometry's CNC price. Nor was extrusion cut to
-  length: no piece is a plain extrusion, and the nearest, MK-10a's tube, would put lathe facing at BYU. Two catalog
-  replacements weren't priced: an 80/20 bracket for MK-09c (the flat SendCutSend part is $27.28 for all four, so
-  there is little to gain) and a stock fitting for MK-07, which is a rod gland carrying two AS568-112 rod seals and
-  a face seal rather than a plain bulkhead.
+- **Not quoted:** Protolabs and Fictiv need an account before they show a price (`quotes/README.md`). JLCCNC's Dec 11
+  prices for the other machined pieces had no drawing or tolerances, so they count only as floors, and JLCCNC has no
+  PEEK for MK-27b and MK-27d. SendCutSend's expedited options sit behind its checkout form, so its rows carry only
+  the configurator's earliest arrival. Wire EDM wasn't quoted separately: MK-24's EDM bore and slot are inside
+  Xometry's CNC price. Nor was extrusion cut to length: no piece is a plain extrusion, and the nearest, MK-10a's
+  tube, would put lathe facing at BYU. Two catalog replacements weren't priced: an 80/20 bracket for MK-09c (the flat
+  SendCutSend part is $27.28 for all four, so there is little to gain) and a stock fitting for MK-07, which is a rod
+  gland carrying two AS568-112 rod seals and a face seal rather than a plain bulkhead.
 - **Two variants carry a judgment that FT-0 should confirm.** MK-19b-S and MK-21a-S seal their O-ring faces at 0.05
   flatness instead of 0.02. The O₂ monitor and a leak-down test at FT-0 would show a leak. MK-05-S's Ø39.60 substrate leaves
   0.2 mm a side in the Ø40.00 bore instead of 0.1 mm. The heater plate guides it and the rope seals below it, but
