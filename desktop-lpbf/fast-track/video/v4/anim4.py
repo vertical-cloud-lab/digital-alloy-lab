@@ -1926,6 +1926,7 @@ class Renderer:
         except Exception:
             pass
         pl.set_background("#f3f5f8", top="#cbd3dc")
+        pl.render()                  # the GL context first, on an empty scene (a first render of a full scene crashed)
         self.pl = pl
         self.actors = []
         self.dyn = []
