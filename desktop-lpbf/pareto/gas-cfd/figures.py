@@ -75,35 +75,53 @@ def sweep_fig(plate="T3"):
     plt.close(fig)
 
 
-def mesh_fig(names=(("REF_T3", "T3, current slot (fix 2)"), ("U120_T3", "T3, even 120 x 4 slot"),
-                    ("OPT_T3", "T3, sweep's best (128 x 5 on the deck)"), ("U45_D40", "Ø40, flat MK-11 (even 45 x 4)"))):
-    fig, ax = plt.subplots(figsize=(7.2, 4.4), dpi=150)
-    _style(ax)
-    cols = (S1, S2, S3, S4)
-    for (n, lab), c in zip(names, cols):
-        p = OUT / "studies" / f"{n}.json"
-        if not p.exists():
-            continue
-        st = json.loads(p.read_text())
-        L = st["levels"]
-        have = [l for l in ("xcoarse", "coarse", "medium", "fine") if l in L]
-        xs = [L[l]["cells"] / 1e6 for l in have]
-        ys = [L[l]["metrics"]["tau_max_plate_Pa"] for l in have]
-        ax.plot(xs, ys, color=c, lw=2.0, marker="o", ms=6, mec="white", mew=1.0, zorder=3, label=lab)
-        ax.text(xs[-1] * 1.04, ys[-1], lab, color=INK, fontsize=8, va="center")
-    ax.axhline(LIFT, color=INK2, lw=1.0, ls=(0, (4, 3)))
-    ax.text(0.105, LIFT + 0.002, "0.118 Pa: 63 µm powder lifts", color=INK2, fontsize=8)
-    ax.axhline(TARGET, color=INK2, lw=1.0, ls=(0, (1, 2)))
-    ax.text(0.105, TARGET + 0.002, "0.094 Pa", color=INK2, fontsize=8)
-    ax.set_xscale("log")
-    ax.set_xlim(0.1, 5)
+# categorical slots 5-7 of the same palette, for the Ø40 panel (fixed order, never cycled)
+S5, S6, S7 = "#ee7fac", "#008a17", "#6a4ce2"
+MESH_PANELS = (
+    ("T3 plate (112 x 51)", (("REF_T3", "current slot (fix 2)", S1), ("U120_T3", "even 120 x 4 slot", S2),
+                              ("U128_T3", "even 128 x 4 slot", S4), ("OPT_T3", "sweep's best, 128 x 5 on the deck", S3))),
+    ("Ø40 plate", (("U45_D40", "flat MK-11, 27 L/min", S5), ("U45_D40_32", "flat MK-11, 32.4 L/min", S6),
+                   ("OPT_D40", "sweep's recipe, 55 x 5 on the deck", S7))),
+)
+
+
+def mesh_fig(panels=MESH_PANELS):
+    """Peak plate shear against the cell count, one panel per plate, every line named at its end."""
     from matplotlib.ticker import FixedLocator, FixedFormatter, NullFormatter
-    ax.xaxis.set_major_locator(FixedLocator([0.1, 0.2, 0.5, 1, 2]))
-    ax.xaxis.set_major_formatter(FixedFormatter(["0.1", "0.2", "0.5", "1", "2"]))
-    ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.set_xlabel("cells (millions, half the chamber)", color=INK, fontsize=10)
-    ax.set_ylabel("peak wall shear on the plate (Pa)", color=INK, fontsize=10)
-    ax.set_title("Peak plate shear on three meshes (3D)", color=INK, fontsize=11, loc="left")
+    fig, axs = plt.subplots(1, len(panels), figsize=(10.0, 4.6), dpi=150, sharey=True)
+    for ax, (title, names) in zip(axs, panels):
+        _style(ax)
+        ends = []
+        for n, lab, c in names:
+            p = OUT / "studies" / f"{n}.json"
+            if not p.exists():
+                continue
+            L = json.loads(p.read_text())["levels"]
+            # a mesh whose pressure residual stayed above 0.02 did not converge (U128_T3's xcoarse): left out
+            have = [l for l in ("xcoarse", "coarse", "medium", "fine") if l in L and (L[l].get("p_residual_last") or 0) <= 0.02]
+            xs = [L[l]["cells"] / 1e6 for l in have]
+            ys = [L[l]["metrics"]["tau_max_plate_Pa"] for l in have]
+            ax.plot(xs, ys, color=c, lw=2.0, marker="o", ms=6, mec="white", mew=1.0, zorder=3)
+            ends.append([ys[-1], xs[-1], lab])
+        # direct labels at the line ends, nudged apart by at least 0.0045 Pa
+        ends.sort()
+        for i in range(1, len(ends)):
+            ends[i][0] = max(ends[i][0], ends[i - 1][0] + 0.0045)
+        for y, x, lab in ends:
+            ax.text(x * 1.08, y, lab, color=INK, fontsize=8, va="center",
+                    bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"), zorder=4)
+        ax.axhline(LIFT, color=INK2, lw=1.0, ls=(0, (4, 3)))
+        ax.axhline(TARGET, color=INK2, lw=1.0, ls=(0, (1, 2)))
+        ax.set_xscale("log")
+        ax.set_xlim(0.05, 8)
+        ax.xaxis.set_major_locator(FixedLocator([0.05, 0.1, 0.2, 0.5, 1, 2]))
+        ax.xaxis.set_major_formatter(FixedFormatter(["0.05", "0.1", "0.2", "0.5", "1", "2"]))
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_xlabel("cells (millions, half the chamber)", color=INK, fontsize=10)
+        ax.set_title(title, color=INK, fontsize=11, loc="left")
+    axs[0].text(0.055, LIFT + 0.002, "0.118 Pa: 63 µm powder lifts", color=INK2, fontsize=8)
+    axs[0].text(0.055, TARGET + 0.002, "0.094 Pa: full shear score", color=INK2, fontsize=8)
+    axs[0].set_ylabel("peak wall shear on the plate (Pa)", color=INK, fontsize=10)
     fig.tight_layout()
     fig.savefig(OUT / "fig_mesh.png")
     plt.close(fig)

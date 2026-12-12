@@ -58,6 +58,15 @@ Every number below is from a three-mesh study in [`out/studies/`](out/studies/);
      margins, under the slot's end vortex (GCI 2.9 %, or 11 % on Roy's conservative basis; 0.125 Pa extrapolated);
    - puts 73 / 76 / 79 % of the plate at 2.5 m/s and catches 98–99.6 % of the fume.
 
+   **Widened to 128 mm** at the same exit speed (91.7 L/min; [`U128_T3`](out/studies/U128_T3.json)), the slot's ends
+   clear the plate by 8 mm, and the peak at the margin goes:
+   - the plate peaks at 0.104 / 0.106 Pa on the coarse and medium meshes, over the bars, against 0.111 / 0.119 Pa
+     at the margin for the 120 mm slot (fine mesh running);
+   - the sheet is the same (2.62–2.63 m/s, 72 / 75 % of the plate at 2.5 m/s), and 99.0–99.5 % of the fume is caught.
+
+   Its extra-coarse mesh did not converge (pressure residual 0.028), so its study uses the coarse, medium and fine
+   meshes, as the 120 mm slot's does.
+
    A laser-cut stack with a perforated face and one layer of 100-mesh cloth makes this exit
    ([`GAS-T3-PERF-LASER`](options.csv): about $280, 7 days, 1.7 kPa supply). So does a 3 mm sintered 316L strip
    ([`GAS-T3-SINTER-FACE`](options.csv): about $770, 17 days, about 9 kPa), or a DMLS nozzle with a printed
@@ -281,7 +290,8 @@ one with [`surrogate.py`](surrogate.py):
 - **Three meshes for every reported case** ([`study.py`](study.py), [`cases.py`](cases.py)): mesh factors 1.4,
   1.0 and 0.71 (coarse, medium, fine; the fine has about 2.4 times the medium's cells). The flat fans and the cases
   added late in the run (the single bar, the Ø40 variants, the widened slot and the chamber checks) use 1.96, 1.4
-  and 1.0 (xcoarse, coarse, medium) to fit the six hours. Each finer mesh starts from the coarser one's solution,
+  and 1.0 (xcoarse, coarse, medium) to fit the six hours; three of them then added the fine mesh (`cases.EXTRA`).
+  Each finer mesh starts from the coarser one's solution,
   and every field is averaged over its last 150–500 iterations. The Ø25 is the Ø40's flow read over the smaller plate
   ([`study.repost_plate`](study.py)). The grid convergence index
   (Celik et al. 2008, [`gci.py`](gci.py)) is given where the three values converge monotonically, with the last
@@ -301,7 +311,9 @@ one with [`surrogate.py`](surrogate.py):
 ## Mesh convergence
 
 Every reported case ran on three meshes, each finer mesh starting from the coarser one's solution. The cases added
-late in the run used the three lower meshes. Per study ([`out/report.md`](out/report.md) has every metric, the
+late in the run used the three lower meshes. Three of them then also ran the fine mesh, and their GCI uses the three
+finest: the Ø40 flat parts at 32.4 L/min (the rim's peak was still rising), the 128 mm slot (its extra-coarse mesh did
+not converge) and the sweep's recipe on the Ø40. Per study ([`out/report.md`](out/report.md) has every metric, the
 residuals and y+):
 
 <!-- mesh-table -->
@@ -325,12 +337,15 @@ residuals and y+):
 | [`U45_D40_CH07`](out/studies/U45_D40_CH07.json) | xcoarse / coarse / medium | 66 / 122 / 277 | 0.073 / 0.074 / 0.082 | not converging | 0 / 0 / 0 | flat | 96.7 / 97.6 / 97.9 | GCI 0.1 %; 1 % Roy |
 <!-- /mesh-table -->
 
-![Peak plate shear against the number of cells for the 3D studies](out/fig_mesh.png)
+![Peak plate shear against the number of cells for the main 3D studies, T3 and Ø40](out/fig_mesh.png)
 
-*Peak wall shear on the plate on each mesh of the 3D studies. The even slot's and the sweep's best's peaks converge
-(GCI 2.9 % and 0.9 %). The current slot's oscillates between 0.128 and 0.140 Pa, on a few cells at the plate's side
-margins. The Ø40's keeps rising (0.079 / 0.082 / 0.088 Pa), at the plate's rim beside the slot's ends; over the Ø30
-build area it holds at 0.066–0.068 Pa.*
+*Peak wall shear on the plate on each mesh of the main 3D studies: the T3 on the left, the Ø40 on the right.*
+- *On the T3, the even 120 mm slot's peak converges (GCI 2.9 %), and so does the sweep's best's (0.9 %).*
+- *The current slot's peak oscillates between 0.128 and 0.140 Pa, on a few cells at the plate's side margins.*
+- *Widening the even slot to 128 mm takes its peak off the margin. Its extra-coarse mesh, which did not converge, is
+  left out.*
+- *On the Ø40, FT-1's flat parts reach 0.088 Pa at the rim at 27 L/min, and 0.119 Pa at 32.4 L/min: the lift
+  threshold. The sweep's recipe stays at about 0.08 Pa.*
 
 ## Limits
 
