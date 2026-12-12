@@ -1,0 +1,4243 @@
+{
+ "inputs": {
+  "flows": {
+   "T3": [
+    100.0,
+    110.0,
+    120.0
+   ],
+   "D40": [
+    43.0,
+    47.3
+   ]
+  },
+  "run": {
+   "T3": 110.0,
+   "D40": 47.3
+  },
+  "nozzle_kPa": {
+   "T3 100": 1.68,
+   "T3 110": 1.71,
+   "D40 43": 1.68,
+   "D40 47.3": 1.71
+  },
+  "exh": {
+   "branch_id": 10.9,
+   "main_id": 16.6,
+   "out_id": 25.4,
+   "hepa_port_d": 19.0
+  },
+  "cooler": {
+   "L_m": 1.5,
+   "bends": 4,
+   "d_mm": 25.4,
+   "d_out_mm": 31.75,
+   "fan_v_m_s": 3.0
+  },
+  "supply": {
+   "L_m": 1.5,
+   "bends": 3,
+   "k_bulkhead": 0.5
+  },
+  "check_supply": [
+   10.0,
+   2.0
+  ],
+  "vent_crack_mbar": [
+   2.0,
+   5.0,
+   7.0
+  ],
+  "loop_extra_L": {
+   "tubes": 1.7734761768412424,
+   "hepa": 0.6,
+   "trap": 0.5,
+   "cooler": 0.45,
+   "blower": 0.3
+  },
+  "blower_leak": {
+   "hermetic (canned, magnetic drive, or a blower sealed in a can)": 1e-06,
+   "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)": 0.001,
+   "'sealed' (1e-1 mbar L/s)": 0.1
+  },
+  "shaft_gap": {
+   "circ_m": 0.05,
+   "h_um": [
+    20.0,
+    100.0
+   ],
+   "L_mm": 3.0
+  },
+  "powder": {
+   "g": 150.0,
+   "ppm_mass": [
+    50.0,
+    150.0,
+    300.0
+   ]
+  },
+  "h2o_other": {
+   "gasket": [
+    0.0109,
+    0.0545
+   ],
+   "walls_and_hepa": [
+    0.005,
+    0.05
+   ]
+  }
+ },
+ "budget": {
+  "T3 100 L/min, 1 HEPA": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.0,
+    "basis": "125 x 6 mm, 2.22 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 144.6,
+    "basis": "25 holes \u00d83, 0.24 open, 9.4 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 44.1,
+    "basis": "9.5 x 12 mm, 7.3 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 27.5,
+    "basis": "\u00d89.5, 11.8 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 32.9,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 51.3,
+    "basis": "0.25 m of 10.9 mm bore, 8.9 m/s, Re 7,107, f 0.034",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 52.6,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 70.2,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 13.9,
+    "basis": "0.15 m of 16.6 mm bore, 7.7 m/s, Re 9,333, f 0.031",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 44.0,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 41.9,
+    "basis": "1.50 m of 25.4 mm bore, 3.3 m/s, Re 6,100, f 0.036; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 13.4,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.3 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 62.5,
+    "basis": "\u00d819 connector bores, 5.9 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 180.2,
+    "basis": "media 300-800 cm2 at 2.1-5.6 cm/s, H13 media 250 Pa at 5.3 cm/s: 98-262 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 33.0,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.3 m/s, Re 6,100, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2984.8,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 268.3,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 84 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 222.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 7.7 m/s, Re 9,333; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1680.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "T3 100 L/min, 1 HEPA, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.0,
+    "basis": "125 x 6 mm, 2.22 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 144.6,
+    "basis": "25 holes \u00d83, 0.24 open, 9.4 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 44.1,
+    "basis": "9.5 x 12 mm, 7.3 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 27.5,
+    "basis": "\u00d89.5, 11.8 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 32.9,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 51.3,
+    "basis": "0.25 m of 10.9 mm bore, 8.9 m/s, Re 7,107, f 0.034",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 52.6,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 70.2,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 13.9,
+    "basis": "0.15 m of 16.6 mm bore, 7.7 m/s, Re 9,333, f 0.031",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 44.0,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 41.9,
+    "basis": "1.50 m of 25.4 mm bore, 3.3 m/s, Re 6,100, f 0.036; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 13.4,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.3 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 62.5,
+    "basis": "\u00d819 connector bores, 5.9 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 360.4,
+    "basis": "media 300-800 cm2 at 2.1-5.6 cm/s, H13 media 250 Pa at 5.3 cm/s: 98-262 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 33.0,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.3 m/s, Re 6,100, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3165.0,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 268.3,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 84 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 222.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 7.7 m/s, Re 9,333; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1680.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "T3 100 L/min, 2 HEPAs": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.0,
+    "basis": "125 x 6 mm, 2.22 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 144.6,
+    "basis": "25 holes \u00d83, 0.24 open, 9.4 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 44.1,
+    "basis": "9.5 x 12 mm, 7.3 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 27.5,
+    "basis": "\u00d89.5, 11.8 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 32.9,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 51.3,
+    "basis": "0.25 m of 10.9 mm bore, 8.9 m/s, Re 7,107, f 0.034",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 52.6,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 70.2,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 13.9,
+    "basis": "0.15 m of 16.6 mm bore, 7.7 m/s, Re 9,333, f 0.031",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 44.0,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 41.9,
+    "basis": "1.50 m of 25.4 mm bore, 3.3 m/s, Re 6,100, f 0.036; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 13.4,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.3 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 15.625,
+    "basis": "\u00d819 connector bores, 5.9 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 90.1,
+    "basis": "media 300-800 cm2 at 2.1-5.6 cm/s, H13 media 250 Pa at 5.3 cm/s: 98-262 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 33.0,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.3 m/s, Re 6,100, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2847.8,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 268.3,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 84 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 222.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 7.7 m/s, Re 9,333; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1680.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "T3 100 L/min, 2 HEPAs, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.0,
+    "basis": "125 x 6 mm, 2.22 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 144.6,
+    "basis": "25 holes \u00d83, 0.24 open, 9.4 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 44.1,
+    "basis": "9.5 x 12 mm, 7.3 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 27.5,
+    "basis": "\u00d89.5, 11.8 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 32.9,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 51.3,
+    "basis": "0.25 m of 10.9 mm bore, 8.9 m/s, Re 7,107, f 0.034",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 52.6,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 70.2,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 13.9,
+    "basis": "0.15 m of 16.6 mm bore, 7.7 m/s, Re 9,333, f 0.031",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 44.0,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 41.9,
+    "basis": "1.50 m of 25.4 mm bore, 3.3 m/s, Re 6,100, f 0.036; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 13.4,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.3 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 15.625,
+    "basis": "\u00d819 connector bores, 5.9 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 180.2,
+    "basis": "media 300-800 cm2 at 2.1-5.6 cm/s, H13 media 250 Pa at 5.3 cm/s: 98-262 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 33.0,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.3 m/s, Re 6,100, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2937.9,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 268.3,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 84 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 222.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 7.7 m/s, Re 9,333; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1680.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "T3 110 L/min, 1 HEPA": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.5,
+    "basis": "125 x 6 mm, 2.44 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 174.9,
+    "basis": "25 holes \u00d83, 0.24 open, 10.4 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 53.3,
+    "basis": "9.5 x 12 mm, 8.0 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 33.3,
+    "basis": "\u00d89.5, 12.9 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 39.8,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 60.4,
+    "basis": "0.25 m of 10.9 mm bore, 9.8 m/s, Re 7,818, f 0.033",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 63.7,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 85.0,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 16.4,
+    "basis": "0.15 m of 16.6 mm bore, 8.5 m/s, Re 10,266, f 0.031",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 53.3,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 50.1,
+    "basis": "1.50 m of 25.4 mm bore, 3.6 m/s, Re 6,710, f 0.035; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 16.2,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.6 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 75.7,
+    "basis": "\u00d819 connector bores, 6.5 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 198.2,
+    "basis": "media 300-800 cm2 at 2.3-6.1 cm/s, H13 media 250 Pa at 5.3 cm/s: 108-288 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 39.3,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.6 m/s, Re 6,710, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3219.5,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 282.7,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 93 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 264.7,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 8.5 m/s, Re 10,266; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1710.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "T3 110 L/min, 1 HEPA, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.5,
+    "basis": "125 x 6 mm, 2.44 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 174.9,
+    "basis": "25 holes \u00d83, 0.24 open, 10.4 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 53.3,
+    "basis": "9.5 x 12 mm, 8.0 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 33.3,
+    "basis": "\u00d89.5, 12.9 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 39.8,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 60.4,
+    "basis": "0.25 m of 10.9 mm bore, 9.8 m/s, Re 7,818, f 0.033",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 63.7,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 85.0,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 16.4,
+    "basis": "0.15 m of 16.6 mm bore, 8.5 m/s, Re 10,266, f 0.031",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 53.3,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 50.1,
+    "basis": "1.50 m of 25.4 mm bore, 3.6 m/s, Re 6,710, f 0.035; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 16.2,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.6 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 75.7,
+    "basis": "\u00d819 connector bores, 6.5 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 396.4,
+    "basis": "media 300-800 cm2 at 2.3-6.1 cm/s, H13 media 250 Pa at 5.3 cm/s: 108-288 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 39.3,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.6 m/s, Re 6,710, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3417.7,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 282.7,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 93 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 264.7,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 8.5 m/s, Re 10,266; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1710.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "T3 110 L/min, 2 HEPAs": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.5,
+    "basis": "125 x 6 mm, 2.44 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 174.9,
+    "basis": "25 holes \u00d83, 0.24 open, 10.4 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 53.3,
+    "basis": "9.5 x 12 mm, 8.0 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 33.3,
+    "basis": "\u00d89.5, 12.9 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 39.8,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 60.4,
+    "basis": "0.25 m of 10.9 mm bore, 9.8 m/s, Re 7,818, f 0.033",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 63.7,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 85.0,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 16.4,
+    "basis": "0.15 m of 16.6 mm bore, 8.5 m/s, Re 10,266, f 0.031",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 53.3,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 50.1,
+    "basis": "1.50 m of 25.4 mm bore, 3.6 m/s, Re 6,710, f 0.035; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 16.2,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.6 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 18.925,
+    "basis": "\u00d819 connector bores, 6.5 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 99.1,
+    "basis": "media 300-800 cm2 at 2.3-6.1 cm/s, H13 media 250 Pa at 5.3 cm/s: 108-288 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 39.3,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.6 m/s, Re 6,710, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3063.6,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 282.7,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 93 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 264.7,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 8.5 m/s, Re 10,266; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1710.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "T3 110 L/min, 2 HEPAs, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.5,
+    "basis": "125 x 6 mm, 2.44 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 174.9,
+    "basis": "25 holes \u00d83, 0.24 open, 10.4 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 53.3,
+    "basis": "9.5 x 12 mm, 8.0 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 33.3,
+    "basis": "\u00d89.5, 12.9 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 39.8,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 60.4,
+    "basis": "0.25 m of 10.9 mm bore, 9.8 m/s, Re 7,818, f 0.033",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 63.7,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 85.0,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 16.4,
+    "basis": "0.15 m of 16.6 mm bore, 8.5 m/s, Re 10,266, f 0.031",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 53.3,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 50.1,
+    "basis": "1.50 m of 25.4 mm bore, 3.6 m/s, Re 6,710, f 0.035; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 16.2,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.6 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 18.925,
+    "basis": "\u00d819 connector bores, 6.5 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 198.2,
+    "basis": "media 300-800 cm2 at 2.3-6.1 cm/s, H13 media 250 Pa at 5.3 cm/s: 108-288 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 39.3,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.6 m/s, Re 6,710, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3162.7,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 282.7,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 93 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 264.7,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 8.5 m/s, Re 10,266; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1710.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "T3 120 L/min, 1 HEPA": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.9,
+    "basis": "125 x 6 mm, 2.67 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 208.2,
+    "basis": "25 holes \u00d83, 0.24 open, 11.3 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 63.5,
+    "basis": "9.5 x 12 mm, 8.8 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 39.6,
+    "basis": "\u00d89.5, 14.1 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 47.4,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 70.2,
+    "basis": "0.25 m of 10.9 mm bore, 10.7 m/s, Re 8,528, f 0.032",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 75.8,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 101.1,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 19.1,
+    "basis": "0.15 m of 16.6 mm bore, 9.2 m/s, Re 11,200, f 0.030",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 63.4,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 59.0,
+    "basis": "1.50 m of 25.4 mm bore, 3.9 m/s, Re 7,320, f 0.034; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 19.3,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.9 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 90.1,
+    "basis": "\u00d819 connector bores, 7.1 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 216.2,
+    "basis": "media 300-800 cm2 at 2.5-6.7 cm/s, H13 media 250 Pa at 5.3 cm/s: 118-314 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 46.2,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.9 m/s, Re 7,320, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3765.9,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 298.4,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 101 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 310.5,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 9.2 m/s, Re 11,200; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 2035.0,
+    "side": "supply",
+    "basis": "PR 397's 1.71 kPa at 110 L/min, scaled by flow squared"
+   }
+  ],
+  "T3 120 L/min, 1 HEPA, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.9,
+    "basis": "125 x 6 mm, 2.67 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 208.2,
+    "basis": "25 holes \u00d83, 0.24 open, 11.3 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 63.5,
+    "basis": "9.5 x 12 mm, 8.8 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 39.6,
+    "basis": "\u00d89.5, 14.1 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 47.4,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 70.2,
+    "basis": "0.25 m of 10.9 mm bore, 10.7 m/s, Re 8,528, f 0.032",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 75.8,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 101.1,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 19.1,
+    "basis": "0.15 m of 16.6 mm bore, 9.2 m/s, Re 11,200, f 0.030",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 63.4,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 59.0,
+    "basis": "1.50 m of 25.4 mm bore, 3.9 m/s, Re 7,320, f 0.034; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 19.3,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.9 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 90.1,
+    "basis": "\u00d819 connector bores, 7.1 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 432.4,
+    "basis": "media 300-800 cm2 at 2.5-6.7 cm/s, H13 media 250 Pa at 5.3 cm/s: 118-314 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 46.2,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.9 m/s, Re 7,320, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3982.1,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 298.4,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 101 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 310.5,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 9.2 m/s, Re 11,200; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 2035.0,
+    "side": "supply",
+    "basis": "PR 397's 1.71 kPa at 110 L/min, scaled by flow squared"
+   }
+  ],
+  "T3 120 L/min, 2 HEPAs": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.9,
+    "basis": "125 x 6 mm, 2.67 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 208.2,
+    "basis": "25 holes \u00d83, 0.24 open, 11.3 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 63.5,
+    "basis": "9.5 x 12 mm, 8.8 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 39.6,
+    "basis": "\u00d89.5, 14.1 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 47.4,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 70.2,
+    "basis": "0.25 m of 10.9 mm bore, 10.7 m/s, Re 8,528, f 0.032",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 75.8,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 101.1,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 19.1,
+    "basis": "0.15 m of 16.6 mm bore, 9.2 m/s, Re 11,200, f 0.030",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 63.4,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 59.0,
+    "basis": "1.50 m of 25.4 mm bore, 3.9 m/s, Re 7,320, f 0.034; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 19.3,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.9 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 22.525,
+    "basis": "\u00d819 connector bores, 7.1 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 108.1,
+    "basis": "media 300-800 cm2 at 2.5-6.7 cm/s, H13 media 250 Pa at 5.3 cm/s: 118-314 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 46.2,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.9 m/s, Re 7,320, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3590.2,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 298.4,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 101 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 310.5,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 9.2 m/s, Re 11,200; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 2035.0,
+    "side": "supply",
+    "basis": "PR 397's 1.71 kPa at 110 L/min, scaled by flow squared"
+   }
+  ],
+  "T3 120 L/min, 2 HEPAs, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 2.9,
+    "basis": "125 x 6 mm, 2.67 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 208.2,
+    "basis": "25 holes \u00d83, 0.24 open, 11.3 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 63.5,
+    "basis": "9.5 x 12 mm, 8.8 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 39.6,
+    "basis": "\u00d89.5, 14.1 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 47.4,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 70.2,
+    "basis": "0.25 m of 10.9 mm bore, 10.7 m/s, Re 8,528, f 0.032",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 75.8,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 101.1,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 19.1,
+    "basis": "0.15 m of 16.6 mm bore, 9.2 m/s, Re 11,200, f 0.030",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 63.4,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 59.0,
+    "basis": "1.50 m of 25.4 mm bore, 3.9 m/s, Re 7,320, f 0.034; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 19.3,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 3.9 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 22.525,
+    "basis": "\u00d819 connector bores, 7.1 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 216.2,
+    "basis": "media 300-800 cm2 at 2.5-6.7 cm/s, H13 media 250 Pa at 5.3 cm/s: 118-314 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 46.2,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 3.9 m/s, Re 7,320, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 3698.3,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 298.4,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 101 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 310.5,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 9.2 m/s, Re 11,200; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 2035.0,
+    "side": "supply",
+    "basis": "PR 397's 1.71 kPa at 110 L/min, scaled by flow squared"
+   }
+  ],
+  "D40 43 L/min, 1 HEPA": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 0.4,
+    "basis": "125 x 6 mm, 0.96 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 26.7,
+    "basis": "25 holes \u00d83, 0.24 open, 4.1 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 8.2,
+    "basis": "9.5 x 12 mm, 3.1 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 5.1,
+    "basis": "\u00d89.5, 5.1 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 6.1,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 12.3,
+    "basis": "0.25 m of 10.9 mm bore, 3.8 m/s, Re 3,056, f 0.044",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 9.7,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 13.0,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 3.3,
+    "basis": "0.15 m of 16.6 mm bore, 3.3 m/s, Re 4,013, f 0.040",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 8.1,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 8.8,
+    "basis": "1.50 m of 25.4 mm bore, 1.4 m/s, Re 2,623, f 0.046; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 2.5,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 1.4 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 11.6,
+    "basis": "\u00d819 connector bores, 2.5 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 77.5,
+    "basis": "media 300-800 cm2 at 0.9-2.4 cm/s, H13 media 250 Pa at 5.3 cm/s: 42-113 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 7.2,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 1.4 m/s, Re 2,623, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2141.5,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 212.6,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 36 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 48.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 3.3 m/s, Re 4,013; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1680.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "D40 43 L/min, 1 HEPA, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 0.4,
+    "basis": "125 x 6 mm, 0.96 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 26.7,
+    "basis": "25 holes \u00d83, 0.24 open, 4.1 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 8.2,
+    "basis": "9.5 x 12 mm, 3.1 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 5.1,
+    "basis": "\u00d89.5, 5.1 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 6.1,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 12.3,
+    "basis": "0.25 m of 10.9 mm bore, 3.8 m/s, Re 3,056, f 0.044",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 9.7,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 13.0,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 3.3,
+    "basis": "0.15 m of 16.6 mm bore, 3.3 m/s, Re 4,013, f 0.040",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 8.1,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 8.8,
+    "basis": "1.50 m of 25.4 mm bore, 1.4 m/s, Re 2,623, f 0.046; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 2.5,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 1.4 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 11.6,
+    "basis": "\u00d819 connector bores, 2.5 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 155.0,
+    "basis": "media 300-800 cm2 at 0.9-2.4 cm/s, H13 media 250 Pa at 5.3 cm/s: 42-113 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 7.2,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 1.4 m/s, Re 2,623, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2219.0,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 212.6,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 36 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 48.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 3.3 m/s, Re 4,013; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1680.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "D40 43 L/min, 2 HEPAs": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 0.4,
+    "basis": "125 x 6 mm, 0.96 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 26.7,
+    "basis": "25 holes \u00d83, 0.24 open, 4.1 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 8.2,
+    "basis": "9.5 x 12 mm, 3.1 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 5.1,
+    "basis": "\u00d89.5, 5.1 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 6.1,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 12.3,
+    "basis": "0.25 m of 10.9 mm bore, 3.8 m/s, Re 3,056, f 0.044",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 9.7,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 13.0,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 3.3,
+    "basis": "0.15 m of 16.6 mm bore, 3.3 m/s, Re 4,013, f 0.040",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 8.1,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 8.8,
+    "basis": "1.50 m of 25.4 mm bore, 1.4 m/s, Re 2,623, f 0.046; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 2.5,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 1.4 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 2.9,
+    "basis": "\u00d819 connector bores, 2.5 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 38.75,
+    "basis": "media 300-800 cm2 at 0.9-2.4 cm/s, H13 media 250 Pa at 5.3 cm/s: 42-113 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 7.2,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 1.4 m/s, Re 2,623, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2094.1,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 212.6,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 36 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 48.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 3.3 m/s, Re 4,013; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1680.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "D40 43 L/min, 2 HEPAs, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 0.4,
+    "basis": "125 x 6 mm, 0.96 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 26.7,
+    "basis": "25 holes \u00d83, 0.24 open, 4.1 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 8.2,
+    "basis": "9.5 x 12 mm, 3.1 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 5.1,
+    "basis": "\u00d89.5, 5.1 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 6.1,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 12.3,
+    "basis": "0.25 m of 10.9 mm bore, 3.8 m/s, Re 3,056, f 0.044",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 9.7,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 13.0,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 3.3,
+    "basis": "0.15 m of 16.6 mm bore, 3.3 m/s, Re 4,013, f 0.040",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 8.1,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 8.8,
+    "basis": "1.50 m of 25.4 mm bore, 1.4 m/s, Re 2,623, f 0.046; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 2.5,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 1.4 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 2.9,
+    "basis": "\u00d819 connector bores, 2.5 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 77.5,
+    "basis": "media 300-800 cm2 at 0.9-2.4 cm/s, H13 media 250 Pa at 5.3 cm/s: 42-113 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 7.2,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 1.4 m/s, Re 2,623, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2132.8,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 212.6,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 36 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 48.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 3.3 m/s, Re 4,013; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1680.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "D40 47.3 L/min, 1 HEPA": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 0.5,
+    "basis": "125 x 6 mm, 1.05 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 32.3,
+    "basis": "25 holes \u00d83, 0.24 open, 4.5 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 9.9,
+    "basis": "9.5 x 12 mm, 3.5 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 6.2,
+    "basis": "\u00d89.5, 5.6 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 7.4,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 14.4,
+    "basis": "0.25 m of 10.9 mm bore, 4.2 m/s, Re 3,362, f 0.043",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 11.8,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 15.7,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 3.9,
+    "basis": "0.15 m of 16.6 mm bore, 3.6 m/s, Re 4,415, f 0.039",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 9.9,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 10.5,
+    "basis": "1.50 m of 25.4 mm bore, 1.6 m/s, Re 2,885, f 0.045; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 3.0,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 1.6 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 14.0,
+    "basis": "\u00d819 connector bores, 2.8 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 85.2,
+    "basis": "media 300-800 cm2 at 1.0-2.6 cm/s, H13 media 250 Pa at 5.3 cm/s: 46-124 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 8.5,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 1.6 m/s, Re 2,885, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2215.9,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 215.3,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 40 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 57.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 3.6 m/s, Re 4,415; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1710.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "D40 47.3 L/min, 1 HEPA, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 0.5,
+    "basis": "125 x 6 mm, 1.05 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 32.3,
+    "basis": "25 holes \u00d83, 0.24 open, 4.5 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 9.9,
+    "basis": "9.5 x 12 mm, 3.5 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 6.2,
+    "basis": "\u00d89.5, 5.6 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 7.4,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 14.4,
+    "basis": "0.25 m of 10.9 mm bore, 4.2 m/s, Re 3,362, f 0.043",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 11.8,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 15.7,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 3.9,
+    "basis": "0.15 m of 16.6 mm bore, 3.6 m/s, Re 4,415, f 0.039",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 9.9,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 10.5,
+    "basis": "1.50 m of 25.4 mm bore, 1.6 m/s, Re 2,885, f 0.045; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 3.0,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 1.6 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 14.0,
+    "basis": "\u00d819 connector bores, 2.8 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1)",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 170.4,
+    "basis": "media 300-800 cm2 at 1.0-2.6 cm/s, H13 media 250 Pa at 5.3 cm/s: 46-124 Pa (estimate, not published: measure it)",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 8.5,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 1.6 m/s, Re 2,885, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2301.1,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 215.3,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 40 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 57.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 3.6 m/s, Re 4,415; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1710.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "D40 47.3 L/min, 2 HEPAs": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 0.5,
+    "basis": "125 x 6 mm, 1.05 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 32.3,
+    "basis": "25 holes \u00d83, 0.24 open, 4.5 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 9.9,
+    "basis": "9.5 x 12 mm, 3.5 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 6.2,
+    "basis": "\u00d89.5, 5.6 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 7.4,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 14.4,
+    "basis": "0.25 m of 10.9 mm bore, 4.2 m/s, Re 3,362, f 0.043",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 11.8,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 15.7,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 3.9,
+    "basis": "0.15 m of 16.6 mm bore, 3.6 m/s, Re 4,415, f 0.039",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 9.9,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 10.5,
+    "basis": "1.50 m of 25.4 mm bore, 1.6 m/s, Re 2,885, f 0.045; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 3.0,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 1.6 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 3.5,
+    "basis": "\u00d819 connector bores, 2.8 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean",
+    "dp_Pa": 42.6,
+    "basis": "media 300-800 cm2 at 1.0-2.6 cm/s, H13 media 250 Pa at 5.3 cm/s: 46-124 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 8.5,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 1.6 m/s, Re 2,885, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2162.8,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 215.3,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 40 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 57.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 3.6 m/s, Re 4,415; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1710.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ],
+  "D40 47.3 L/min, 2 HEPAs, loaded": [
+   {
+    "element": "collector opening, entry",
+    "dp_Pa": 0.5,
+    "basis": "125 x 6 mm, 1.05 m/s; K 0.5, an opening flush with a wall (Idelchik 3-1)",
+    "side": "return"
+   },
+   {
+    "element": "baffle",
+    "dp_Pa": 32.3,
+    "basis": "25 holes \u00d83, 0.24 open, 4.5 m/s in the holes; thin perforated plate, zeta 35 on the approach velocity (Idelchik 8-1; the 1.5 mm web lowers it a little)",
+    "side": "return"
+   },
+   {
+    "element": "rear manifold",
+    "dp_Pa": 9.9,
+    "basis": "9.5 x 12 mm, 3.5 m/s at each port; a collecting header loses about one outlet velocity head (static drop ~2 q, half of it recovered)",
+    "side": "return"
+   },
+   {
+    "element": "end ports",
+    "dp_Pa": 6.2,
+    "basis": "\u00d89.5, 5.6 m/s; contraction K 0.24 (Idelchik 3-7)",
+    "side": "return"
+   },
+   {
+    "element": "port-to-tube fittings",
+    "dp_Pa": 7.4,
+    "basis": "K 0.5 (estimate: a straight push-in or compression fitting)",
+    "side": "return"
+   },
+   {
+    "element": "branches, friction",
+    "dp_Pa": 14.4,
+    "basis": "0.25 m of 10.9 mm bore, 4.2 m/s, Re 3,362, f 0.043",
+    "side": "return"
+   },
+   {
+    "element": "branches, two bends",
+    "dp_Pa": 11.8,
+    "basis": "K 0.4 each (Crane TP-410: 90 deg bend, r/d 2)",
+    "side": "return"
+   },
+   {
+    "element": "tee",
+    "dp_Pa": 15.7,
+    "basis": "the branches open into the tee's bore (Borda, (1 - A1/A2)^2) and meet head-on: K ~1.0 on the main (Idelchik 7-4, Crane: through-branch 60 fT ~ 1.5 on a branch's own velocity); estimate",
+    "side": "return"
+   },
+   {
+    "element": "main in the box, friction",
+    "dp_Pa": 3.9,
+    "basis": "0.15 m of 16.6 mm bore, 3.6 m/s, Re 4,415, f 0.039",
+    "side": "return"
+   },
+   {
+    "element": "bulkhead and a bend",
+    "dp_Pa": 9.9,
+    "basis": "bulkhead union K 0.5 (estimate), bend K 0.4 (Crane)",
+    "side": "return"
+   },
+   {
+    "element": "outside to the HEPA, friction and two bends",
+    "dp_Pa": 10.5,
+    "basis": "1.50 m of 25.4 mm bore, 1.6 m/s, Re 2,885, f 0.045; bends K 0.4 each; the step up from the main (Borda)",
+    "side": "return"
+   },
+   {
+    "element": "settling trap",
+    "dp_Pa": 3.0,
+    "side": "return",
+    "basis": "a pot in the 1 in. line, 1.6 m/s: K 1.5 (Idelchik 4-1, 3-7)"
+   },
+   {
+    "element": "HEPA housing ports",
+    "dp_Pa": 3.5,
+    "basis": "\u00d819 connector bores, 2.8 m/s: in, contraction 0.5 + expansion into the housing 1.0; out, 0.5 + the expansion back to the tube (Idelchik 3-7, 4-1); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "HEPA element, clean (loaded, x2)",
+    "dp_Pa": 85.2,
+    "basis": "media 300-800 cm2 at 1.0-2.6 cm/s, H13 media 250 Pa at 5.3 cm/s: 46-124 Pa (estimate, not published: measure it); split over 2 housings in parallel",
+    "side": "return"
+   },
+   {
+    "element": "tee to the vent",
+    "dp_Pa": 0.0,
+    "side": "vent point",
+    "basis": "the vent's check valve to the hood sets the pressure here"
+   },
+   {
+    "element": "cooler",
+    "dp_Pa": 8.5,
+    "side": "cooler",
+    "basis": "1.5 m of 1 in. bore tube (\u00d825.4), 1.6 m/s, Re 2,885, 4 bends K 0.4 (Crane)"
+   },
+   {
+    "element": "blower",
+    "dp_Pa": 2205.4,
+    "side": "blower",
+    "basis": "(the rise: the sum of the rest)"
+   },
+   {
+    "element": "check valve after the blower",
+    "dp_Pa": 215.3,
+    "side": "supply",
+    "basis": "2 mbar cracking + Cv 10 at 40 std L/min (Swagelok MS-06-84)"
+   },
+   {
+    "element": "supply line to the nozzle",
+    "dp_Pa": 57.4,
+    "side": "supply",
+    "basis": "1.5 m of 3/4 in. tube, 3.6 m/s, Re 4,415; 3 bends, a bulkhead union (K 0.5, estimate)"
+   },
+   {
+    "element": "nozzle (feed, plenum, face, exit)",
+    "dp_Pa": 1710.0,
+    "side": "supply",
+    "basis": "PR 397 options.csv supply_pressure_kPa (laser-cut stack, perforated face + cloth + 1.5 kPa feed and plenum)"
+   }
+  ]
+ },
+ "duty": [
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.98,
+   "fluid_W": 5.0,
+   "electrical_W": "12-33",
+   "return_mbar": 7.81,
+   "box_mbar": 9.81,
+   "blower_in_mbar": 1.67,
+   "blower_out_mbar": 31.52,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.98,
+   "fluid_W": 5.0,
+   "electrical_W": "12-33",
+   "return_mbar": 7.81,
+   "box_mbar": 12.81,
+   "blower_in_mbar": 4.67,
+   "blower_out_mbar": 34.52,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.98,
+   "fluid_W": 5.0,
+   "electrical_W": "12-33",
+   "return_mbar": 7.81,
+   "box_mbar": 14.81,
+   "blower_in_mbar": 6.67,
+   "blower_out_mbar": 36.52,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.17,
+   "fluid_W": 5.3,
+   "electrical_W": "13-35",
+   "return_mbar": 9.61,
+   "box_mbar": 11.61,
+   "blower_in_mbar": 1.67,
+   "blower_out_mbar": 33.32,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.17,
+   "fluid_W": 5.3,
+   "electrical_W": "13-35",
+   "return_mbar": 9.61,
+   "box_mbar": 14.61,
+   "blower_in_mbar": 4.67,
+   "blower_out_mbar": 36.32,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.17,
+   "fluid_W": 5.3,
+   "electrical_W": "13-35",
+   "return_mbar": 9.61,
+   "box_mbar": 16.61,
+   "blower_in_mbar": 6.67,
+   "blower_out_mbar": 38.32,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.85,
+   "fluid_W": 4.7,
+   "electrical_W": "12-32",
+   "return_mbar": 6.44,
+   "box_mbar": 8.44,
+   "blower_in_mbar": 1.67,
+   "blower_out_mbar": 30.15,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.85,
+   "fluid_W": 4.7,
+   "electrical_W": "12-32",
+   "return_mbar": 6.44,
+   "box_mbar": 11.44,
+   "blower_in_mbar": 4.67,
+   "blower_out_mbar": 33.15,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.85,
+   "fluid_W": 4.7,
+   "electrical_W": "12-32",
+   "return_mbar": 6.44,
+   "box_mbar": 13.44,
+   "blower_in_mbar": 6.67,
+   "blower_out_mbar": 35.15,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.94,
+   "fluid_W": 4.9,
+   "electrical_W": "12-33",
+   "return_mbar": 7.34,
+   "box_mbar": 9.34,
+   "blower_in_mbar": 1.67,
+   "blower_out_mbar": 31.05,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.94,
+   "fluid_W": 4.9,
+   "electrical_W": "12-33",
+   "return_mbar": 7.34,
+   "box_mbar": 12.34,
+   "blower_in_mbar": 4.67,
+   "blower_out_mbar": 34.05,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 100.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.94,
+   "fluid_W": 4.9,
+   "electrical_W": "12-33",
+   "return_mbar": 7.34,
+   "box_mbar": 14.34,
+   "blower_in_mbar": 6.67,
+   "blower_out_mbar": 36.05,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.22,
+   "fluid_W": 5.9,
+   "electrical_W": "15-39",
+   "return_mbar": 9.23,
+   "box_mbar": 11.23,
+   "blower_in_mbar": 1.61,
+   "blower_out_mbar": 33.8,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.22,
+   "fluid_W": 5.9,
+   "electrical_W": "15-39",
+   "return_mbar": 9.23,
+   "box_mbar": 14.23,
+   "blower_in_mbar": 4.61,
+   "blower_out_mbar": 36.8,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.22,
+   "fluid_W": 5.9,
+   "electrical_W": "15-39",
+   "return_mbar": 9.23,
+   "box_mbar": 16.23,
+   "blower_in_mbar": 6.61,
+   "blower_out_mbar": 38.8,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.42,
+   "fluid_W": 6.3,
+   "electrical_W": "16-42",
+   "return_mbar": 11.21,
+   "box_mbar": 13.21,
+   "blower_in_mbar": 1.61,
+   "blower_out_mbar": 35.78,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.42,
+   "fluid_W": 6.3,
+   "electrical_W": "16-42",
+   "return_mbar": 11.21,
+   "box_mbar": 16.21,
+   "blower_in_mbar": 4.61,
+   "blower_out_mbar": 38.78,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.42,
+   "fluid_W": 6.3,
+   "electrical_W": "16-42",
+   "return_mbar": 11.21,
+   "box_mbar": 18.21,
+   "blower_in_mbar": 6.61,
+   "blower_out_mbar": 40.78,
+   "box_ok": false,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.06,
+   "fluid_W": 5.6,
+   "electrical_W": "14-37",
+   "return_mbar": 7.67,
+   "box_mbar": 9.67,
+   "blower_in_mbar": 1.61,
+   "blower_out_mbar": 32.24,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.06,
+   "fluid_W": 5.6,
+   "electrical_W": "14-37",
+   "return_mbar": 7.67,
+   "box_mbar": 12.67,
+   "blower_in_mbar": 4.61,
+   "blower_out_mbar": 35.24,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.06,
+   "fluid_W": 5.6,
+   "electrical_W": "14-37",
+   "return_mbar": 7.67,
+   "box_mbar": 14.67,
+   "blower_in_mbar": 6.61,
+   "blower_out_mbar": 37.24,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.16,
+   "fluid_W": 5.8,
+   "electrical_W": "14-39",
+   "return_mbar": 8.66,
+   "box_mbar": 10.66,
+   "blower_in_mbar": 1.61,
+   "blower_out_mbar": 33.23,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.16,
+   "fluid_W": 5.8,
+   "electrical_W": "14-39",
+   "return_mbar": 8.66,
+   "box_mbar": 13.66,
+   "blower_in_mbar": 4.61,
+   "blower_out_mbar": 36.23,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.16,
+   "fluid_W": 5.8,
+   "electrical_W": "14-39",
+   "return_mbar": 8.66,
+   "box_mbar": 15.66,
+   "blower_in_mbar": 6.61,
+   "blower_out_mbar": 38.23,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.77,
+   "fluid_W": 7.5,
+   "electrical_W": "19-50",
+   "return_mbar": 10.76,
+   "box_mbar": 12.76,
+   "blower_in_mbar": 1.54,
+   "blower_out_mbar": 39.2,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.77,
+   "fluid_W": 7.5,
+   "electrical_W": "19-50",
+   "return_mbar": 10.76,
+   "box_mbar": 15.76,
+   "blower_in_mbar": 4.54,
+   "blower_out_mbar": 42.2,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.77,
+   "fluid_W": 7.5,
+   "electrical_W": "19-50",
+   "return_mbar": 10.76,
+   "box_mbar": 17.76,
+   "blower_in_mbar": 6.54,
+   "blower_out_mbar": 44.2,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.98,
+   "fluid_W": 8.0,
+   "electrical_W": "20-53",
+   "return_mbar": 12.92,
+   "box_mbar": 14.92,
+   "blower_in_mbar": 1.54,
+   "blower_out_mbar": 41.36,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.98,
+   "fluid_W": 8.0,
+   "electrical_W": "20-53",
+   "return_mbar": 12.92,
+   "box_mbar": 17.92,
+   "blower_in_mbar": 4.54,
+   "blower_out_mbar": 44.36,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.98,
+   "fluid_W": 8.0,
+   "electrical_W": "20-53",
+   "return_mbar": 12.92,
+   "box_mbar": 19.92,
+   "blower_in_mbar": 6.54,
+   "blower_out_mbar": 46.36,
+   "box_ok": false,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.59,
+   "fluid_W": 7.2,
+   "electrical_W": "18-48",
+   "return_mbar": 9.0,
+   "box_mbar": 11.0,
+   "blower_in_mbar": 1.54,
+   "blower_out_mbar": 37.44,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.59,
+   "fluid_W": 7.2,
+   "electrical_W": "18-48",
+   "return_mbar": 9.0,
+   "box_mbar": 14.0,
+   "blower_in_mbar": 4.54,
+   "blower_out_mbar": 40.44,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.59,
+   "fluid_W": 7.2,
+   "electrical_W": "18-48",
+   "return_mbar": 9.0,
+   "box_mbar": 16.0,
+   "blower_in_mbar": 6.54,
+   "blower_out_mbar": 42.44,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 3.7,
+   "fluid_W": 7.4,
+   "electrical_W": "18-49",
+   "return_mbar": 10.08,
+   "box_mbar": 12.08,
+   "blower_in_mbar": 1.54,
+   "blower_out_mbar": 38.52,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 3.7,
+   "fluid_W": 7.4,
+   "electrical_W": "18-49",
+   "return_mbar": 10.08,
+   "box_mbar": 15.08,
+   "blower_in_mbar": 4.54,
+   "blower_out_mbar": 41.52,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 120.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 3.7,
+   "fluid_W": 7.4,
+   "electrical_W": "18-49",
+   "return_mbar": 10.08,
+   "box_mbar": 17.08,
+   "blower_in_mbar": 6.54,
+   "blower_out_mbar": 43.52,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.14,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.93,
+   "box_mbar": 3.93,
+   "blower_in_mbar": 1.93,
+   "blower_out_mbar": 23.34,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.14,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.93,
+   "box_mbar": 6.93,
+   "blower_in_mbar": 4.93,
+   "blower_out_mbar": 26.34,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.14,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.93,
+   "box_mbar": 8.93,
+   "blower_in_mbar": 6.93,
+   "blower_out_mbar": 28.34,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.22,
+   "fluid_W": 1.6,
+   "electrical_W": "4-11",
+   "return_mbar": 2.71,
+   "box_mbar": 4.71,
+   "blower_in_mbar": 1.93,
+   "blower_out_mbar": 24.12,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.22,
+   "fluid_W": 1.6,
+   "electrical_W": "4-11",
+   "return_mbar": 2.71,
+   "box_mbar": 7.71,
+   "blower_in_mbar": 4.93,
+   "blower_out_mbar": 27.12,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.22,
+   "fluid_W": 1.6,
+   "electrical_W": "4-11",
+   "return_mbar": 2.71,
+   "box_mbar": 9.71,
+   "blower_in_mbar": 6.93,
+   "blower_out_mbar": 29.12,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.09,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.46,
+   "box_mbar": 3.46,
+   "blower_in_mbar": 1.93,
+   "blower_out_mbar": 22.87,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.09,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.46,
+   "box_mbar": 6.46,
+   "blower_in_mbar": 4.93,
+   "blower_out_mbar": 25.87,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.09,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.46,
+   "box_mbar": 8.46,
+   "blower_in_mbar": 6.93,
+   "blower_out_mbar": 27.87,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.13,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.85,
+   "box_mbar": 3.85,
+   "blower_in_mbar": 1.93,
+   "blower_out_mbar": 23.26,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.13,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.85,
+   "box_mbar": 6.85,
+   "blower_in_mbar": 4.93,
+   "blower_out_mbar": 26.26,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 43.0,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.13,
+   "fluid_W": 1.5,
+   "electrical_W": "4-10",
+   "return_mbar": 1.85,
+   "box_mbar": 8.85,
+   "blower_in_mbar": 6.93,
+   "blower_out_mbar": 28.26,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.22,
+   "fluid_W": 1.7,
+   "electrical_W": "4-12",
+   "return_mbar": 2.25,
+   "box_mbar": 4.25,
+   "blower_in_mbar": 1.92,
+   "blower_out_mbar": 24.07,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.22,
+   "fluid_W": 1.7,
+   "electrical_W": "4-12",
+   "return_mbar": 2.25,
+   "box_mbar": 7.25,
+   "blower_in_mbar": 4.92,
+   "blower_out_mbar": 27.07,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 1,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.22,
+   "fluid_W": 1.7,
+   "electrical_W": "4-12",
+   "return_mbar": 2.25,
+   "box_mbar": 9.25,
+   "blower_in_mbar": 6.92,
+   "blower_out_mbar": 29.07,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.3,
+   "fluid_W": 1.8,
+   "electrical_W": "5-12",
+   "return_mbar": 3.1,
+   "box_mbar": 5.1,
+   "blower_in_mbar": 1.92,
+   "blower_out_mbar": 24.93,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.3,
+   "fluid_W": 1.8,
+   "electrical_W": "5-12",
+   "return_mbar": 3.1,
+   "box_mbar": 8.1,
+   "blower_in_mbar": 4.92,
+   "blower_out_mbar": 27.93,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 1,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.3,
+   "fluid_W": 1.8,
+   "electrical_W": "5-12",
+   "return_mbar": 3.1,
+   "box_mbar": 10.1,
+   "blower_in_mbar": 6.92,
+   "blower_out_mbar": 29.93,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.16,
+   "fluid_W": 1.7,
+   "electrical_W": "4-11",
+   "return_mbar": 1.72,
+   "box_mbar": 3.72,
+   "blower_in_mbar": 1.92,
+   "blower_out_mbar": 23.54,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.16,
+   "fluid_W": 1.7,
+   "electrical_W": "4-11",
+   "return_mbar": 1.72,
+   "box_mbar": 6.72,
+   "blower_in_mbar": 4.92,
+   "blower_out_mbar": 26.54,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 2,
+   "hepa": "clean",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.16,
+   "fluid_W": 1.7,
+   "electrical_W": "4-11",
+   "return_mbar": 1.72,
+   "box_mbar": 8.72,
+   "blower_in_mbar": 6.92,
+   "blower_out_mbar": 28.54,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 2.0,
+   "blower_rise_kPa": 2.21,
+   "fluid_W": 1.7,
+   "electrical_W": "4-12",
+   "return_mbar": 2.14,
+   "box_mbar": 4.14,
+   "blower_in_mbar": 1.92,
+   "blower_out_mbar": 23.97,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 5.0,
+   "blower_rise_kPa": 2.21,
+   "fluid_W": 1.7,
+   "electrical_W": "4-12",
+   "return_mbar": 2.14,
+   "box_mbar": 7.14,
+   "blower_in_mbar": 4.92,
+   "blower_out_mbar": 26.97,
+   "box_ok": true,
+   "inlet_above_room": true
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "hepas": 2,
+   "hepa": "loaded",
+   "vent_mbar": 7.0,
+   "blower_rise_kPa": 2.21,
+   "fluid_W": 1.7,
+   "electrical_W": "4-12",
+   "return_mbar": 2.14,
+   "box_mbar": 9.14,
+   "blower_in_mbar": 6.92,
+   "blower_out_mbar": 28.97,
+   "box_ok": true,
+   "inlet_above_room": true
+  }
+ ],
+ "design": {
+  "point": {
+   "bed": "T3",
+   "q": 110.0,
+   "hepas": 2,
+   "vent": 5.0
+  },
+  "rows": [
+   {
+    "bed": "T3",
+    "q_Lpm": 100.0,
+    "hepas": 2,
+    "hepa": "clean",
+    "vent_mbar": 5.0,
+    "blower_rise_kPa": 2.85,
+    "fluid_W": 4.7,
+    "electrical_W": "12-32",
+    "return_mbar": 6.44,
+    "box_mbar": 11.44,
+    "blower_in_mbar": 4.67,
+    "blower_out_mbar": 33.15,
+    "box_ok": true,
+    "inlet_above_room": true
+   },
+   {
+    "bed": "T3",
+    "q_Lpm": 100.0,
+    "hepas": 2,
+    "hepa": "loaded",
+    "vent_mbar": 5.0,
+    "blower_rise_kPa": 2.94,
+    "fluid_W": 4.9,
+    "electrical_W": "12-33",
+    "return_mbar": 7.34,
+    "box_mbar": 12.34,
+    "blower_in_mbar": 4.67,
+    "blower_out_mbar": 34.05,
+    "box_ok": true,
+    "inlet_above_room": true
+   },
+   {
+    "bed": "T3",
+    "q_Lpm": 110.0,
+    "hepas": 2,
+    "hepa": "clean",
+    "vent_mbar": 5.0,
+    "blower_rise_kPa": 3.06,
+    "fluid_W": 5.6,
+    "electrical_W": "14-37",
+    "return_mbar": 7.67,
+    "box_mbar": 12.67,
+    "blower_in_mbar": 4.61,
+    "blower_out_mbar": 35.24,
+    "box_ok": true,
+    "inlet_above_room": true
+   },
+   {
+    "bed": "T3",
+    "q_Lpm": 110.0,
+    "hepas": 2,
+    "hepa": "loaded",
+    "vent_mbar": 5.0,
+    "blower_rise_kPa": 3.16,
+    "fluid_W": 5.8,
+    "electrical_W": "14-39",
+    "return_mbar": 8.66,
+    "box_mbar": 13.66,
+    "blower_in_mbar": 4.61,
+    "blower_out_mbar": 36.23,
+    "box_ok": true,
+    "inlet_above_room": true
+   },
+   {
+    "bed": "T3",
+    "q_Lpm": 120.0,
+    "hepas": 2,
+    "hepa": "clean",
+    "vent_mbar": 5.0,
+    "blower_rise_kPa": 3.59,
+    "fluid_W": 7.2,
+    "electrical_W": "18-48",
+    "return_mbar": 9.0,
+    "box_mbar": 14.0,
+    "blower_in_mbar": 4.54,
+    "blower_out_mbar": 40.44,
+    "box_ok": true,
+    "inlet_above_room": true
+   },
+   {
+    "bed": "T3",
+    "q_Lpm": 120.0,
+    "hepas": 2,
+    "hepa": "loaded",
+    "vent_mbar": 5.0,
+    "blower_rise_kPa": 3.7,
+    "fluid_W": 7.4,
+    "electrical_W": "18-49",
+    "return_mbar": 10.08,
+    "box_mbar": 15.08,
+    "blower_in_mbar": 4.54,
+    "blower_out_mbar": 41.52,
+    "box_ok": true,
+    "inlet_above_room": true
+   }
+  ],
+  "blower_spec": {
+   "flow_Lpm": 120.0,
+   "rise_kPa": 4.6,
+   "d40_flow_Lpm": 47.3,
+   "d40_rise_kPa": 2.3
+  }
+ },
+ "feed_d7_110": {
+  "dp_kPa": 5.3,
+  "v": 47.6,
+  "Re": 24346
+ },
+ "cooler": [
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "collector_C": 63.0,
+   "m_g_s": 2.56,
+   "t_hepa": 35.8,
+   "t_blower_in": 29.2,
+   "heat_line_W": 36.2,
+   "heat_cooler_W": 8.7,
+   "h_in": 14.3,
+   "h_out": 30.6,
+   "UA": 1.25,
+   "mcp": 1.33
+  },
+  {
+   "bed": "T3",
+   "q_Lpm": 110.0,
+   "collector_C": 97.0,
+   "m_g_s": 2.56,
+   "t_hepa": 45.4,
+   "t_blower_in": 33.0,
+   "heat_line_W": 68.7,
+   "heat_cooler_W": 16.5,
+   "h_in": 14.3,
+   "h_out": 30.6,
+   "UA": 1.25,
+   "mcp": 1.33
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "collector_C": 63.0,
+   "m_g_s": 1.1,
+   "t_hepa": 27.0,
+   "t_blower_in": 25.6,
+   "heat_line_W": 20.6,
+   "heat_cooler_W": 0.8,
+   "h_in": 7.3,
+   "h_out": 30.6,
+   "UA": 0.73,
+   "mcp": 0.57
+  },
+  {
+   "bed": "D40",
+   "q_Lpm": 47.3,
+   "collector_C": 97.0,
+   "m_g_s": 1.1,
+   "t_hepa": 28.8,
+   "t_blower_in": 26.1,
+   "heat_line_W": 39.0,
+   "heat_cooler_W": 1.6,
+   "h_in": 7.3,
+   "h_out": 30.6,
+   "UA": 0.73,
+   "mcp": 0.57
+  }
+ ],
+ "o2_sources_mL_min": {
+  "box": {
+   "tight: sponge gasket and FKM permeation": 0.013803600784403208,
+   "1 \u00b5m gap along the whole seam, +5 mbar": 0.05226209634449387,
+   "3 \u00b5m gap along the whole seam, +5 mbar (the worst size)": 0.0913826522300669,
+   "the stage's body, 40 cm3, tau 60 min, at 1 h": 0.06518409606801465
+  },
+  "loop_joints": 1.8547846109989686e-05
+ },
+ "makeup": [
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "none",
+   "blower_leak_basis": "-",
+   "O2_in_mL_min": "0.0138",
+   "10_ppm_Lpm": "1.73",
+   "20_ppm_Lpm": "0.768",
+   "50_ppm_Lpm": "0.288",
+   "100_ppm_Lpm": "0.141",
+   "500_ppm_Lpm": "0.0278"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "hermetic (canned, magnetic drive, or a blower sealed in a can)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "0.0138",
+   "10_ppm_Lpm": "1.73",
+   "20_ppm_Lpm": "0.769",
+   "50_ppm_Lpm": "0.288",
+   "100_ppm_Lpm": "0.141",
+   "500_ppm_Lpm": "0.0278"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "hermetic (canned, magnetic drive, or a blower sealed in a can)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0138",
+   "10_ppm_Lpm": "1.73",
+   "20_ppm_Lpm": "0.768",
+   "50_ppm_Lpm": "0.288",
+   "100_ppm_Lpm": "0.141",
+   "500_ppm_Lpm": "0.0278"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "0.0262",
+   "10_ppm_Lpm": "3.28",
+   "20_ppm_Lpm": "1.46",
+   "50_ppm_Lpm": "0.546",
+   "100_ppm_Lpm": "0.268",
+   "500_ppm_Lpm": "0.0527"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0139",
+   "10_ppm_Lpm": "1.74",
+   "20_ppm_Lpm": "0.775",
+   "50_ppm_Lpm": "0.291",
+   "100_ppm_Lpm": "0.142",
+   "500_ppm_Lpm": "0.028"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "'sealed' (1e-1 mbar L/s)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "1.25",
+   "10_ppm_Lpm": "157",
+   "20_ppm_Lpm": "69.7",
+   "50_ppm_Lpm": "26.1",
+   "100_ppm_Lpm": "12.8",
+   "500_ppm_Lpm": "2.52"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "'sealed' (1e-1 mbar L/s)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0261",
+   "10_ppm_Lpm": "3.26",
+   "20_ppm_Lpm": "1.45",
+   "50_ppm_Lpm": "0.543",
+   "100_ppm_Lpm": "0.266",
+   "500_ppm_Lpm": "0.0523"
+  },
+  {
+   "box": "1 \u00b5m gap along the whole seam, +5 mbar",
+   "blower": "none",
+   "blower_leak_basis": "-",
+   "O2_in_mL_min": "0.0523",
+   "10_ppm_Lpm": "6.54",
+   "20_ppm_Lpm": "2.9",
+   "50_ppm_Lpm": "1.09",
+   "100_ppm_Lpm": "0.533",
+   "500_ppm_Lpm": "0.105"
+  },
+  {
+   "box": "1 \u00b5m gap along the whole seam, +5 mbar",
+   "blower": "hermetic (canned, magnetic drive, or a blower sealed in a can)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "0.0523",
+   "10_ppm_Lpm": "6.54",
+   "20_ppm_Lpm": "2.91",
+   "50_ppm_Lpm": "1.09",
+   "100_ppm_Lpm": "0.534",
+   "500_ppm_Lpm": "0.105"
+  },
+  {
+   "box": "1 \u00b5m gap along the whole seam, +5 mbar",
+   "blower": "hermetic (canned, magnetic drive, or a blower sealed in a can)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0523",
+   "10_ppm_Lpm": "6.54",
+   "20_ppm_Lpm": "2.9",
+   "50_ppm_Lpm": "1.09",
+   "100_ppm_Lpm": "0.533",
+   "500_ppm_Lpm": "0.105"
+  },
+  {
+   "box": "1 \u00b5m gap along the whole seam, +5 mbar",
+   "blower": "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "0.0647",
+   "10_ppm_Lpm": "8.09",
+   "20_ppm_Lpm": "3.59",
+   "50_ppm_Lpm": "1.35",
+   "100_ppm_Lpm": "0.66",
+   "500_ppm_Lpm": "0.13"
+  },
+  {
+   "box": "1 \u00b5m gap along the whole seam, +5 mbar",
+   "blower": "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0524",
+   "10_ppm_Lpm": "6.55",
+   "20_ppm_Lpm": "2.91",
+   "50_ppm_Lpm": "1.09",
+   "100_ppm_Lpm": "0.535",
+   "500_ppm_Lpm": "0.105"
+  },
+  {
+   "box": "1 \u00b5m gap along the whole seam, +5 mbar",
+   "blower": "'sealed' (1e-1 mbar L/s)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "1.29",
+   "10_ppm_Lpm": "162",
+   "20_ppm_Lpm": "71.8",
+   "50_ppm_Lpm": "26.9",
+   "100_ppm_Lpm": "13.2",
+   "500_ppm_Lpm": "2.6"
+  },
+  {
+   "box": "1 \u00b5m gap along the whole seam, +5 mbar",
+   "blower": "'sealed' (1e-1 mbar L/s)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0645",
+   "10_ppm_Lpm": "8.07",
+   "20_ppm_Lpm": "3.58",
+   "50_ppm_Lpm": "1.34",
+   "100_ppm_Lpm": "0.658",
+   "500_ppm_Lpm": "0.13"
+  },
+  {
+   "box": "3 \u00b5m gap along the whole seam, +5 mbar (the worst size)",
+   "blower": "none",
+   "blower_leak_basis": "-",
+   "O2_in_mL_min": "0.0914",
+   "10_ppm_Lpm": "11.4",
+   "20_ppm_Lpm": "5.08",
+   "50_ppm_Lpm": "1.9",
+   "100_ppm_Lpm": "0.933",
+   "500_ppm_Lpm": "0.184"
+  },
+  {
+   "box": "3 \u00b5m gap along the whole seam, +5 mbar (the worst size)",
+   "blower": "hermetic (canned, magnetic drive, or a blower sealed in a can)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "0.0914",
+   "10_ppm_Lpm": "11.4",
+   "20_ppm_Lpm": "5.08",
+   "50_ppm_Lpm": "1.9",
+   "100_ppm_Lpm": "0.933",
+   "500_ppm_Lpm": "0.184"
+  },
+  {
+   "box": "3 \u00b5m gap along the whole seam, +5 mbar (the worst size)",
+   "blower": "hermetic (canned, magnetic drive, or a blower sealed in a can)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0914",
+   "10_ppm_Lpm": "11.4",
+   "20_ppm_Lpm": "5.08",
+   "50_ppm_Lpm": "1.9",
+   "100_ppm_Lpm": "0.933",
+   "500_ppm_Lpm": "0.184"
+  },
+  {
+   "box": "3 \u00b5m gap along the whole seam, +5 mbar (the worst size)",
+   "blower": "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "0.104",
+   "10_ppm_Lpm": "13",
+   "20_ppm_Lpm": "5.77",
+   "50_ppm_Lpm": "2.16",
+   "100_ppm_Lpm": "1.06",
+   "500_ppm_Lpm": "0.208"
+  },
+  {
+   "box": "3 \u00b5m gap along the whole seam, +5 mbar (the worst size)",
+   "blower": "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0915",
+   "10_ppm_Lpm": "11.4",
+   "20_ppm_Lpm": "5.08",
+   "50_ppm_Lpm": "1.91",
+   "100_ppm_Lpm": "0.934",
+   "500_ppm_Lpm": "0.184"
+  },
+  {
+   "box": "3 \u00b5m gap along the whole seam, +5 mbar (the worst size)",
+   "blower": "'sealed' (1e-1 mbar L/s)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "1.33",
+   "10_ppm_Lpm": "166",
+   "20_ppm_Lpm": "74",
+   "50_ppm_Lpm": "27.7",
+   "100_ppm_Lpm": "13.6",
+   "500_ppm_Lpm": "2.67"
+  },
+  {
+   "box": "3 \u00b5m gap along the whole seam, +5 mbar (the worst size)",
+   "blower": "'sealed' (1e-1 mbar L/s)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.104",
+   "10_ppm_Lpm": "13",
+   "20_ppm_Lpm": "5.76",
+   "50_ppm_Lpm": "2.16",
+   "100_ppm_Lpm": "1.06",
+   "500_ppm_Lpm": "0.208"
+  },
+  {
+   "box": "the stage's body, 40 cm3, tau 60 min, at 1 h",
+   "blower": "none",
+   "blower_leak_basis": "-",
+   "O2_in_mL_min": "0.0652",
+   "10_ppm_Lpm": "8.15",
+   "20_ppm_Lpm": "3.62",
+   "50_ppm_Lpm": "1.36",
+   "100_ppm_Lpm": "0.665",
+   "500_ppm_Lpm": "0.131"
+  },
+  {
+   "box": "the stage's body, 40 cm3, tau 60 min, at 1 h",
+   "blower": "hermetic (canned, magnetic drive, or a blower sealed in a can)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "0.0652",
+   "10_ppm_Lpm": "8.15",
+   "20_ppm_Lpm": "3.62",
+   "50_ppm_Lpm": "1.36",
+   "100_ppm_Lpm": "0.665",
+   "500_ppm_Lpm": "0.131"
+  },
+  {
+   "box": "the stage's body, 40 cm3, tau 60 min, at 1 h",
+   "blower": "hermetic (canned, magnetic drive, or a blower sealed in a can)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0652",
+   "10_ppm_Lpm": "8.15",
+   "20_ppm_Lpm": "3.62",
+   "50_ppm_Lpm": "1.36",
+   "100_ppm_Lpm": "0.665",
+   "500_ppm_Lpm": "0.131"
+  },
+  {
+   "box": "the stage's body, 40 cm3, tau 60 min, at 1 h",
+   "blower": "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "0.0776",
+   "10_ppm_Lpm": "9.7",
+   "20_ppm_Lpm": "4.31",
+   "50_ppm_Lpm": "1.62",
+   "100_ppm_Lpm": "0.792",
+   "500_ppm_Lpm": "0.156"
+  },
+  {
+   "box": "the stage's body, 40 cm3, tau 60 min, at 1 h",
+   "blower": "gas-tight side-channel (helium leak rate 1e-3 mbar L/s)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0653",
+   "10_ppm_Lpm": "8.17",
+   "20_ppm_Lpm": "3.63",
+   "50_ppm_Lpm": "1.36",
+   "100_ppm_Lpm": "0.667",
+   "500_ppm_Lpm": "0.131"
+  },
+  {
+   "box": "the stage's body, 40 cm3, tau 60 min, at 1 h",
+   "blower": "'sealed' (1e-1 mbar L/s)",
+   "blower_leak_basis": "at 1 bar (the spec's own test)",
+   "O2_in_mL_min": "1.31",
+   "10_ppm_Lpm": "163",
+   "20_ppm_Lpm": "72.5",
+   "50_ppm_Lpm": "27.2",
+   "100_ppm_Lpm": "13.3",
+   "500_ppm_Lpm": "2.62"
+  },
+  {
+   "box": "the stage's body, 40 cm3, tau 60 min, at 1 h",
+   "blower": "'sealed' (1e-1 mbar L/s)",
+   "blower_leak_basis": "at 10 mbar across",
+   "O2_in_mL_min": "0.0774",
+   "10_ppm_Lpm": "9.68",
+   "20_ppm_Lpm": "4.3",
+   "50_ppm_Lpm": "1.61",
+   "100_ppm_Lpm": "0.79",
+   "500_ppm_Lpm": "0.156"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "unsealed shaft, 20 \u00b5m gap",
+   "blower_leak_basis": "blower inlet -5 mbar (air in 14.7 mL/min)",
+   "O2_in_mL_min": "3.1",
+   "10_ppm_Lpm": "388",
+   "20_ppm_Lpm": "172",
+   "50_ppm_Lpm": "64.7",
+   "100_ppm_Lpm": "31.7",
+   "500_ppm_Lpm": "6.23"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "unsealed shaft, 20 \u00b5m gap",
+   "blower_leak_basis": "blower inlet -1 mbar (air in 2.95 mL/min)",
+   "O2_in_mL_min": "0.632",
+   "10_ppm_Lpm": "79",
+   "20_ppm_Lpm": "35.1",
+   "50_ppm_Lpm": "13.2",
+   "100_ppm_Lpm": "6.45",
+   "500_ppm_Lpm": "1.27"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "unsealed shaft, 20 \u00b5m gap",
+   "blower_leak_basis": "blower inlet +2 mbar (argon out 5.9 mL/min)",
+   "O2_in_mL_min": "0.0138",
+   "10_ppm_Lpm": "1.73",
+   "20_ppm_Lpm": "0.768",
+   "50_ppm_Lpm": "0.288",
+   "100_ppm_Lpm": "0.141",
+   "500_ppm_Lpm": "0.0278"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "unsealed shaft, 100 \u00b5m gap",
+   "blower_leak_basis": "blower inlet -5 mbar (air in 1.84e+03 mL/min)",
+   "O2_in_mL_min": "386",
+   "10_ppm_Lpm": "4.83e+04",
+   "20_ppm_Lpm": "2.15e+04",
+   "50_ppm_Lpm": "8.05e+03",
+   "100_ppm_Lpm": "3.94e+03",
+   "500_ppm_Lpm": "776"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "unsealed shaft, 100 \u00b5m gap",
+   "blower_leak_basis": "blower inlet -1 mbar (air in 369 mL/min)",
+   "O2_in_mL_min": "77.3",
+   "10_ppm_Lpm": "9.66e+03",
+   "20_ppm_Lpm": "4.29e+03",
+   "50_ppm_Lpm": "1.61e+03",
+   "100_ppm_Lpm": "788",
+   "500_ppm_Lpm": "155"
+  },
+  {
+   "box": "tight: sponge gasket and FKM permeation",
+   "blower": "unsealed shaft, 100 \u00b5m gap",
+   "blower_leak_basis": "blower inlet +2 mbar (argon out 737 mL/min)",
+   "O2_in_mL_min": "0.0138",
+   "10_ppm_Lpm": "1.73",
+   "20_ppm_Lpm": "0.768",
+   "50_ppm_Lpm": "0.288",
+   "100_ppm_Lpm": "0.141",
+   "500_ppm_Lpm": "0.0278"
+  }
+ ],
+ "water": [
+  {
+   "makeup_Lpm": 0.5,
+   "powder_ppm_by_mass": 50.0,
+   "H2O_ppm": "118-295",
+   "frost_point_C": "-42.0 to -33.8"
+  },
+  {
+   "makeup_Lpm": 0.5,
+   "powder_ppm_by_mass": 150.0,
+   "H2O_ppm": "283-460",
+   "frost_point_C": "-34.1 to -29.5"
+  },
+  {
+   "makeup_Lpm": 0.5,
+   "powder_ppm_by_mass": 300.0,
+   "H2O_ppm": "532-709",
+   "frost_point_C": "-28.1 to -25.3"
+  },
+  {
+   "makeup_Lpm": 1.0,
+   "powder_ppm_by_mass": 50.0,
+   "H2O_ppm": "60-149",
+   "frost_point_C": "-47.7 to -40.0"
+  },
+  {
+   "makeup_Lpm": 1.0,
+   "powder_ppm_by_mass": 150.0,
+   "H2O_ppm": "143-232",
+   "frost_point_C": "-40.3 to -36.0"
+  },
+  {
+   "makeup_Lpm": 1.0,
+   "powder_ppm_by_mass": 300.0,
+   "H2O_ppm": "267-356",
+   "frost_point_C": "-34.7 to -32.0"
+  },
+  {
+   "makeup_Lpm": 2.0,
+   "powder_ppm_by_mass": 50.0,
+   "H2O_ppm": "32-76",
+   "frost_point_C": "-52.9 to -45.8"
+  },
+  {
+   "makeup_Lpm": 2.0,
+   "powder_ppm_by_mass": 150.0,
+   "H2O_ppm": "73-117",
+   "frost_point_C": "-46.1 to -42.1"
+  },
+  {
+   "makeup_Lpm": 2.0,
+   "powder_ppm_by_mass": 300.0,
+   "H2O_ppm": "135-179",
+   "frost_point_C": "-40.8 to -38.3"
+  },
+  {
+   "makeup_Lpm": 5.0,
+   "powder_ppm_by_mass": 50.0,
+   "H2O_ppm": "14-32",
+   "frost_point_C": "-58.9 to -52.8"
+  },
+  {
+   "makeup_Lpm": 5.0,
+   "powder_ppm_by_mass": 150.0,
+   "H2O_ppm": "31-49",
+   "frost_point_C": "-53.1 to -49.4"
+  },
+  {
+   "makeup_Lpm": 5.0,
+   "powder_ppm_by_mass": 300.0,
+   "H2O_ppm": "56-74",
+   "frost_point_C": "-48.3 to -46.0"
+  }
+ ],
+ "argon_per_build": [
+  {
+   "bed": "T3",
+   "mode": "once-through at 110 L/min",
+   "purge_m3": "0.36-0.90",
+   "build_m3": "21.75",
+   "cool_m3": "0.24",
+   "total_std_m3_Provo": "18.85-19.30"
+  },
+  {
+   "bed": "T3",
+   "mode": "loop, 1 L/min bleed",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "0.25",
+   "cool_m3": "0.05",
+   "total_std_m3_Provo": "0.60-1.12"
+  },
+  {
+   "bed": "T3",
+   "mode": "loop, 1 L/min bleed, 5% of the build at the 20 L/min boost",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "0.48",
+   "cool_m3": "0.05",
+   "total_std_m3_Provo": "0.79-1.32"
+  },
+  {
+   "bed": "T3",
+   "mode": "loop, 2 L/min bleed",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "0.49",
+   "cool_m3": "0.10",
+   "total_std_m3_Provo": "0.85-1.37"
+  },
+  {
+   "bed": "T3",
+   "mode": "loop, 2 L/min bleed, 5% of the build at the 20 L/min boost",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "0.71",
+   "cool_m3": "0.10",
+   "total_std_m3_Provo": "1.03-1.56"
+  },
+  {
+   "bed": "T3",
+   "mode": "loop, 5 L/min bleed",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "1.23",
+   "cool_m3": "0.24",
+   "total_std_m3_Provo": "1.59-2.11"
+  },
+  {
+   "bed": "T3",
+   "mode": "loop, 5 L/min bleed, 5% of the build at the 20 L/min boost",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "1.41",
+   "cool_m3": "0.24",
+   "total_std_m3_Provo": "1.75-2.27"
+  },
+  {
+   "bed": "D40",
+   "mode": "once-through at 47.3 L/min",
+   "purge_m3": "0.36-0.90",
+   "build_m3": "9.41",
+   "cool_m3": "0.24",
+   "total_std_m3_Provo": "8.44-8.89"
+  },
+  {
+   "bed": "D40",
+   "mode": "loop, 1 L/min bleed",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "0.25",
+   "cool_m3": "0.05",
+   "total_std_m3_Provo": "0.60-1.12"
+  },
+  {
+   "bed": "D40",
+   "mode": "loop, 1 L/min bleed, 5% of the build at the 20 L/min boost",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "0.48",
+   "cool_m3": "0.05",
+   "total_std_m3_Provo": "0.79-1.32"
+  },
+  {
+   "bed": "D40",
+   "mode": "loop, 2 L/min bleed",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "0.49",
+   "cool_m3": "0.10",
+   "total_std_m3_Provo": "0.85-1.37"
+  },
+  {
+   "bed": "D40",
+   "mode": "loop, 2 L/min bleed, 5% of the build at the 20 L/min boost",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "0.71",
+   "cool_m3": "0.10",
+   "total_std_m3_Provo": "1.03-1.56"
+  },
+  {
+   "bed": "D40",
+   "mode": "loop, 5 L/min bleed",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "1.23",
+   "cool_m3": "0.24",
+   "total_std_m3_Provo": "1.59-2.11"
+  },
+  {
+   "bed": "D40",
+   "mode": "loop, 5 L/min bleed, 5% of the build at the 20 L/min boost",
+   "purge_m3": "0.41-1.04",
+   "build_m3": "1.41",
+   "cool_m3": "0.24",
+   "total_std_m3_Provo": "1.75-2.27"
+  }
+ ],
+ "blocked_vent_rise_mbar_s_at_2Lpm": 1.0531234409170849
+}
