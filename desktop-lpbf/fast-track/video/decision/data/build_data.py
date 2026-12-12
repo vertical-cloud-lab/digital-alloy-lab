@@ -1577,7 +1577,8 @@ def build_made_parts():
         pieces_covered=f"{X['least']['pieces']} machined pieces priced across S1 to FT-1V and the T3 bed "
                        f"({to_coupons['pieces']} of them to FT-1's first coupons)",
         pieces_not_covered=f"{X['not_priced']['pieces']} pieces not priced (in house ${X['not_priced']['in_house_usd']:,.0f} "
-                           "at $65/h): sheet and flat parts, tube, Macor, PEEK and others",
+                           f"at $65/h): {', '.join(X['not_priced'].get('pids', []))} "
+                           "(fab/out/xometry/tables.md gives the reason for each)",
         price_parts=X["fastest"]["all_xometry_usd"], price_shipping=None, price_total=X["fastest"]["all_xometry_usd"],
         price_parts_least=X["least"]["all_xometry_usd"], price_parts_least_r500=r500s(X["least"]["all_xometry_usd"]),
         price_parts_standard=X["standard"]["all_xometry_usd"],
@@ -1615,8 +1616,7 @@ def build_made_parts():
                 "orders by stage, or a purchase order",
         not_covered_or_uncertain="Xometry's fastest arrives after the Dec 18-21 need dates of S1's, S2's and "
                                  "FT-0's pieces, so those are 'make' in its in-time mix. Arrival dates are as quoted "
-                                 "on Dec 11, not re-dated for a Dec 14 order. The Xometry run was still adding batches "
-                                 "(turned pieces, PEEK) when this was read",
+                                 "on Dec 11, not re-dated for a Dec 14 order",
         source=src("fab/out/xometry/totals.json") + "; " + src("fab/out/xometry-quotes.csv") + "; " +
         src("fab/out/xometry/tables.md", "totals, states"), status="quoted")
     for r in out:
