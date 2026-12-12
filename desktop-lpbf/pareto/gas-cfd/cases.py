@@ -1,0 +1,67 @@
+"""The reported cases of the gas-flow study (issue 389): each one's spec and its three meshes.
+
+  python cases.py list
+  python cases.py run REF_T3 KNIFE_T3 ...   # three-mesh studies, one after another (study.py), 2 cores each
+  python cases.py spec REF_T3               # print the spec
+
+Every case is run on three meshes (study.py: coarse from rest, the next level mapped from it, and so on), with the
+spatter tracking on each, and its GCI written to out/studies/<name>.json. LEVELS gives the meshes: the main cases use
+coarse / medium / fine (mesh factor 1.4 / 1.0 / 0.71); the bought-nozzle families whose finest mesh would pass 1.5
+million cells use xcoarse / coarse / medium (1.96 / 1.4 / 1.0).
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import families as F  # noqa: E402
+
+MAIN = ("coarse", "medium", "fine")
+LOWER = ("xcoarse", "coarse", "medium")
+
+
+def _even(plate, **kw):
+    a = dict(h=4.0, z0=2.0, theta=0.0, gap=7.0, lpm=86.0, tu=0.05, col_z1=8.0, col_gap=7.0)
+    a.update(kw)
+    if plate != "T3" and "lpm" not in kw:
+        a["lpm"] = 86.0 * F.slot_width(plate) / 120.0     # the same exit speed on a narrower exit
+    return F.spec("SLOT", plate, **a)
+
+
+CASES = {
+    # name: (spec builder, levels, description)
+    "U120_T3": (lambda: _even("T3"), MAIN,
+                "even 120 x 4 mm slot 2 mm over the bed, 7 mm before the plate, 86 L/min (FT-1T3's slot with an even exit: "
+                "a perforated-face or sintered-face box, or a DMLS nozzle whose exit is even)"),
+    "REF_T3": (lambda: F.spec("REF", "T3"), MAIN,
+               "FT-1T3's slot nozzle as built (MK-27 with three screens and the pin): the exit profile of the repo's "
+               "fix-2 fine-mesh run, 120 x 4 mm, 86 L/min"),
+}
+
+
+def get(name):
+    return CASES[name]
+
+
+def run(names, nps=(2, 2, 2)):
+    import study
+    for n in names:
+        build, levels, _ = CASES[n]
+        s = build()
+        mems = ("3g", "5g", "8g")
+        print("==", n, levels, flush=True)
+        study.run(n, s, nps=nps, levels=levels, mems=mems)
+
+
+if __name__ == "__main__":
+    what = sys.argv[1]
+    if what == "list":
+        for k, (b, lv, d) in CASES.items():
+            print(f"{k}: {lv}: {d}")
+    elif what == "spec":
+        print(json.dumps(CASES[sys.argv[2]][0](), indent=1))
+    elif what == "run":
+        run(sys.argv[2:])

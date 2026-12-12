@@ -35,15 +35,19 @@ PLATES = {
     "T3": dict(plate=dict(shape="rect", w=112.0, l=51.0),
                build=dict(kind="rects", rects=[[-52, 52, -22.5, -9.5], [-52, 52, -6.5, 6.5], [-52, 52, 9.5, 22.5]])),
     "D40": dict(plate=dict(shape="round", d=40.0), build=dict(kind="circle", d=30.0)),
-    "D25": dict(plate=dict(shape="round", d=25.0), build=dict(kind="circle", d=20.0)),
+    "D25": dict(plate=dict(shape="round", d=24.8), build=dict(kind="circle", d=20.0)),
     "BAR1": dict(plate=dict(shape="rect", w=112.0, l=21.0), build=dict(kind="rects", rects=[[-52, 52, -6.5, 6.5]])),
 }
 PLATE_W = {"T3": 112.0, "D40": 40.0, "D25": 25.0, "BAR1": 112.0}
 
 
+SLOT_W = {"T3": 120.0, "BAR1": 120.0, "D40": 45.0, "D25": 45.0}
+
+
 def slot_width(plate: str) -> float:
-    """The exit's width: the plate's plus 4 mm a side (T3: 120, as MK-27)."""
-    return PLATE_W[plate] + 8.0
+    """The exit's width: T3 120 (MK-27a), Ø40 45 (MK-11a, cad/ft_model.py nozzle_slot); the Ø25 sleeve sits in the Ø40
+    well and uses its nozzle; the single bar takes the T3's."""
+    return SLOT_W.get(plate, PLATE_W[plate] + 8.0)
 
 
 def ref_profile(bin_mm=4.0, half_w=60.0):
@@ -99,6 +103,10 @@ def spec(family: str, plate: str = "T3", *, h=4.0, z0=2.0, theta=0.0, gap=7.0, l
     s["noz"] = noz
     s["col"] = dict(w=w + 5.0, z0=col_z0, z1=col_z1, gap=col_gap, body_h=max(15.0, col_z1 + 4.0), body_d=20.0,
                     body_margin=5.0)
+    if family == "KNIFE":
+        # the collector draws the knife's real flow; the virtual slot's extra mass leaves by a vent in the chamber
+        # roof behind the collector (in the machine that gas is entrained chamber gas, not new gas)
+        s["col"].update(lpm=lpm, vent=True)
     s["chamber"] = dict(xh=200.0, y0=-150.0, y1=150.0, zt=148.0) if chamber is None else chamber
     s["iters"], s["avg"] = iters, avg
     s["family"] = family
@@ -129,13 +137,16 @@ def screen_dp(u, mesh_per_in=100.0, wire_mm=0.114, n=1):
     return n * f * RHO * u ** 2 * a * L / eps ** 2
 
 
-def sintered_dp(u, grade_um=40.0, t_mm=1.6):
-    """Darcy-Forchheimer for sintered 316L sheet. Viscous permeability from the media grade by the Mott/GKN class
-    rule K ~ (grade)^2 / 1500 (a 40 um grade ~1.1e-12 m2 a micron^2 basis; estimate within a factor 2-3), inertial
-    term with the Ergun ratio. Estimate."""
-    K = (grade_um * 1e-6) ** 2 / 1500.0
-    beta = 1.75 / (150 ** 0.5 * 0.35 ** 1.5) / K ** 0.5
-    return MU * u * t_mm * 1e-3 / K + beta * RHO * u ** 2 * t_mm * 1e-3
+MOTT = {10: (0.062, 7.0), 20: (0.062, 4.7), 40: (0.078, 2.9), 100: (0.093, 1.9)}   # grade: (thickness in, K_G)
+
+
+def sintered_dp(u, grade=20, mu_cp=0.0225):
+    """Pressure drop (Pa) of Mott 316L porous sheet at face speed u (m/s), from Mott's data sheet as read on
+    2026-12-12 (vendor/NOTES.md section 4): dP (psid) = K_G x flux (acfm/ft2) x viscosity (cP) x thickness (in).
+    Argon 0.0225 cP. The law is linear (viscous); at the few m/s of a slot face an inertial term would add to it."""
+    t_in, kg = MOTT[grade]
+    flux = u * 196.85                         # m/s -> ft/min (acfm per ft2)
+    return kg * flux * mu_cp * t_in * 6894.76
 
 
 def orifice_dp(u_hole, cd=0.62):
@@ -158,7 +169,7 @@ if __name__ == "__main__":
     for phi in (0.2, 0.3, 0.4):
         print("perforated K", phi, round(perforated_plate_K(phi), 2), "dp at 3 m/s", round(perforated_plate_K(phi) * 0.5 * RHO * 9, 1))
     print("screen dp 3 m/s x3", round(screen_dp(2.99, n=3), 1))
-    for g in (20, 40, 100):
-        print("sintered", g, "um, 1.6 mm, 0.5 m/s", round(sintered_dp(0.5, g), 1), "3 m/s", round(sintered_dp(3.0, g), 1))
+    for g in (10, 20, 40, 100):
+        print("Mott grade", g, "0.5 m/s", round(sintered_dp(0.5, g)), "Pa; 3 m/s", round(sintered_dp(3.0, g)), "Pa")
     print("knife 86 L/min 6 in", knife_dp(86, 152.4))
     print("knife 25 L/min 6 in", knife_dp(25, 152.4))

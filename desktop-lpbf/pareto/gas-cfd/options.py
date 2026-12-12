@@ -37,6 +37,27 @@ def vendor_reads():
     return out
 
 
+VR = None
+
+
+def vread(item, pn):
+    """A row of vendor/vendor_reads.csv (the live reads of 2026-12-12)."""
+    global VR
+    if VR is None:
+        VR = vendor_reads()
+    return VR[(item, pn)]
+
+
+def vpart(item, pn, qty, lead, high_factor=1.10, ship=0.0, note="", vendor=None, price=None, desc=None):
+    """A bought part priced from its live read: expected = the read price, low = the same, high = +10 % (a price rise
+    or a distributor's) unless given."""
+    r = vread(item, pn)
+    pr = float(price if price is not None else r["price_usd"])
+    return part(vendor or r["vendor"], f"{pn} {desc or r['description']}", qty, pr, pr, round(pr * high_factor, 2), lead,
+                "quote" if r["status"] == "read" else "estimate", r["source_url"] + " (vendor/vendor_reads.csv)",
+                r["read_utc"], note, ship=ship)
+
+
 def part(vendor, pn, qty, low, exp, high, lead, status, src, read, note="", taxed=False, ship=0.0):
     """A bought or made line. lead = (low, exp, high) calendar days to BYU. taxed: the price already has tax."""
     return dict(vendor=vendor, pn=pn, qty=qty, low=low, exp=exp, high=high, lead=lead, status=status, src=src, read=read,
@@ -129,6 +150,149 @@ HW.append(dict(
     family="SLOT"))
 
 
+# ------------------------------------------------------------------------------------------- shared bought pieces
+def P_col_dmls():
+    """The T3 collector (MK-27c, its 125 x 6 opening at z 2-8, 7 mm behind the plate) printed in DMLS, on its PEEK base."""
+    return [part("Craftcloud (GLINK TECHNOLOGY)", "MK-27c collector body, DMLS AlSi10Mg", 1, 59.41, 81.75, 89.93, (9, 11, 25),
+                 "quote", PRINTED, "2026-12-11"),
+            part("JLCCNC", "MK-27d PEEK base plate (collector), as drawn (estimate: as MK-27b)", 1, 13.57, 13.57, 20.36,
+                 (14, 15, 21), "estimate", SIB, "2026-12-11T04:35:56Z", "MK-27d was not quoted; taken as MK-27b")]
+
+
+def P_stack(name, scale, note):
+    """A laser-cut 5052 layer stack like FT-1's flat MK-11a/b (OSH Cut, standard), scaled from their cart prices by
+    plan area (estimate until the new layers are quoted)."""
+    return part("OSH Cut (estimate: FT-1's MK-11a/b cart scaled by area)", name, 1, round(50.0 * scale, 2),
+                round(53.22 * scale, 2), round(80.0 * scale, 2), (4, 5, 9), "estimate",
+                SIB + " (MP-MK-11a-oshcut-flat-standard, MP-MK-11b-oshcut-flat-standard)", "2026-12-11T04:23:47Z", note)
+
+
+FIT_NPT = part("McMaster-Carr (estimate)", "1/4 NPT to 3/8 in. tube compression fittings, brass or 316", 2, 8.0, 14.0,
+               25.0, (2, 3, 5), "estimate", "price class of McMaster compression fittings (not read live)", "",
+               "two fittings", ship=8.0)
+
+# 5. a stock 6 in. Coanda air knife (EXAIR Super Air Knife, 303 stainless, stainless shim) blowing over the bed
+HW.append(dict(
+    key="KNIFE-EXAIR", plate="T3", study="KNIFE_T3",
+    desc="Stock 6 in. compressed-air knife (EXAIR 110006SS, 303 stainless, 0.002 in. stainless shim) fed with argon at "
+         "low pressure, its exit at the bed 85 mm before the plate, blowing across it; the T3 collector (MK-27c) printed "
+         "in DMLS draws the same argon flow",
+    parts=[vpart("1_air_knife", "110006SS", 1, (4, 6, 10), ship=15.0,
+                 note="EXAIR: stock lengths ship the same day if ordered by 2:00 ET (EXAIR blog, via search); ground "
+                      "shipping to Provo assumed 3-6 days; $15 shipping is an estimate")] + [FIT_NPT] + P_col_dmls(),
+    lpm=25, byu_hours=2.5, byu_note="a bent-sheet bracket for the knife (1 h), the feed and its fittings (0.5 h), fit and "
+    "check (1 h); estimate",
+    supply=("knife", 25, 152.4),
+    safety_notes="303 stainless with a stainless shim (EXAIR rates it to 800 F); the knife's exit runs at about 50 m/s, so "
+                 "the bed between it and the plate sees high shear (see the case's upstream shear); argon only",
+    family="KNIFE"))
+# 6. Loc-Line flat-fan nozzles on a Loc-Line manifold (acetal)
+HW.append(dict(
+    key="FLAT-LOCLINE", plate="T3", study="FLAT_T3",
+    desc="Row of eight Loc-Line 1/4 in. flat-fan nozzles (acetal) on a Loc-Line modular manifold at 15 mm pitch, their "
+         "exits 2 mm over the bed, 15 mm before the plate, 40 L/min; the T3 collector (MK-27c) printed in DMLS",
+    parts=[vpart("2_flat_nozzle", "41483", 2, (5, 7, 12)), vpart("2_flat_nozzle", "21199", 1, (5, 7, 12)),
+           vpart("2_flat_nozzle", "41416", 4, (5, 7, 12)), vpart("2_flat_nozzle", "41401", 4, (5, 7, 12)),
+           vpart("2_flat_nozzle", "41406", 1, (5, 7, 12), ship=10.0)] + P_col_dmls(),
+    lpm=40, byu_hours=1.5, byu_note="snap the manifold together, set the nozzles' angle, fit and check (estimate)",
+    supply=("orifice", 40, 8, 6.0 * 1.5),
+    safety_pass="no",
+    safety_notes="acetal is rated to 170 F (Loc-Line), and the nozzles would sit next to the 200 C plate and block and "
+                 "in the laser's spatter: a plastic that softens and gives off formaldehyde when it overheats; a "
+                 "stainless flat-fan nozzle (Spraying Systems WindJet AA727-SS, Lechler 600.130.1Y) would pass but "
+                 "their prices are not public",
+    family="FLAT"))
+# 7. a drilled 316 tube
+HW.append(dict(
+    key="HOLES-TUBE", plate="T3", study="HOLES_T3",
+    desc="Drilled-tube manifold: 3/8 in. x 0.035 in. 316 tube, capped, with a row of small holes at 2 mm pitch over 120 mm "
+         "drilled at BYU, 2 mm over the bed, fed from both ends; the T3 collector (MK-27c) printed in DMLS",
+    parts=[vpart("5_tube", "33105 (ZUSA-HTM-101)", 1, (5, 8, 14), ship=0.0,
+                 note="drop-shipped; no ship time shown, 5-14 days assumed"), FIT_NPT] + P_col_dmls(),
+    lpm=None, byu_hours=3.5, byu_note="cut and cap the tube (0.5 h), drill the 60 holes on the mill with an indexer "
+    "(2 h), deburr and blow out, fit and check (1 h); estimate",
+    supply=("holes",),
+    family="JETS"))
+# 8. a laser-cut hole row on a laser-cut plenum
+HW.append(dict(
+    key="HOLES-LASER", plate="T3", study="HOLES_T3",
+    desc="Laser-cut nozzle: a 0.030 in. 304 face with a row of small holes at 2 mm pitch over 120 mm on a laser-cut 5052 "
+         "layer-stack plenum (as FT-1's flat MK-11a, scaled to 120 mm), 2 mm over the bed; collector as a flat stack "
+         "like MK-11b scaled to 125 mm",
+    parts=[P_stack("T3 nozzle stack with a laser-cut hole-row face (new drawing)", 2.4,
+                   "a new part needs its own quote; SendCutSend cuts holes down to 0.38 mm in 0.030 in. 304"),
+           P_stack("T3 collector stack (MK-11b scaled to 125 mm, new drawing)", 2.2, "a new part needs its own quote")],
+    lpm=None, byu_hours=2.5, byu_note="deburr and stack the layers with high-temperature epoxy or screws (1.5 h), fit and "
+    "check (1 h); estimate",
+    supply=("holes",),
+    family="JETS"))
+# 9. an even slot from laser-cut layers with a perforated face and a 100-mesh layer behind it
+HW.append(dict(
+    key="PERF-LASER", plate="T3", study="U120_T3",
+    desc="Laser-cut slot nozzle: a 5052 layer stack (as FT-1's flat MK-11a, scaled to the 120 x 4 slot) whose plenum ends "
+         "in a laser-cut 304 perforated layer (about 30 % open) with one layer of 100-mesh 304 cloth behind it, so the "
+         "exit is even; collector as a flat stack like MK-11b; CFD of an even 120 x 4 slot, 86 L/min",
+    parts=[P_stack("T3 nozzle stack with a perforated layer (new drawing)", 2.4, "a new part needs its own quote"),
+           P_stack("T3 collector stack (MK-11b scaled to 125 mm, new drawing)", 2.2, "a new part needs its own quote"),
+           vpart("3_wire_cloth", "100X100S0045", 1, (4, 6, 10), high_factor=3.5, ship=10.0,
+                 note="TWP's 'from' price is the smallest size; a 12 x 12 in. piece up to 3.5 times that")],
+    lpm=86, byu_hours=2.5, byu_note="cut the cloth, stack and bond the layers (1.5 h), fit and check (1 h); estimate",
+    supply=("perf", 86, 0.30),
+    family="SLOT"))
+# 10. an even slot from a porous sintered face
+HW.append(dict(
+    key="SINTER-FACE", plate="T3", study="U120_T3",
+    desc="Porous-face slot nozzle: a strip of 316L sintered plate (RCT THOMAPOR, 32 um, 3 mm) cut by wire EDM to fill a "
+         "120 x 4 exit in a laser-cut 5052 layer-stack plenum; the porous drop makes the exit even; collector as a flat "
+         "stack like MK-11b; CFD of an even 120 x 4 slot, 86 L/min",
+    parts=[vpart("4_porous_sheet", "52971", 1, (10, 16, 30), price=251.0 * 1.10, high_factor=1.15, ship=45.0,
+                 desc="RCT sinter plate 125 x 125 x 3 mm, 32 um (EUR 251 net at 1.10 USD/EUR; shipping from Germany "
+                      "and the rate are estimates)"),
+           part("a wire-EDM shop (estimate)", "cut 120 x 4 strips from the porous plate", 1, 80.0, 150.0, 300.0,
+                (5, 7, 14), "estimate", "estimate: a small wire-EDM job", ""),
+           P_stack("T3 nozzle stack holding the porous strip (new drawing)", 2.4, "a new part needs its own quote"),
+           P_stack("T3 collector stack (MK-11b scaled to 125 mm, new drawing)", 2.2, "a new part needs its own quote")],
+    lpm=86, byu_hours=2.5, byu_note="bond the porous strip into the stack with high-temperature epoxy, stack (1.5 h), fit "
+    "and check (1 h); estimate",
+    supply=("sinter", 86, 4.0, 120.0),
+    notes="RCT gives no permeability: the drop is Mott's data-sheet law for its grade-10 sheet scaled to 3 mm (estimate). "
+          "The drop, tens of kPa, needs the regulator set well above the FT-1 default.",
+    family="SLOT"))
+
+# ---------------------------------------------------------------------------------------------- the round plates
+HW.append(dict(
+    key="MK11-OSHCUT", plate="D40", study="U45_D40",
+    desc="FT-1's Ø40 slot nozzle and collector as its flat redesign (MK-11a/b, four laser-cut 5052 layers each, OSH Cut "
+         "standard): a 45 x 4.06 slot at z 2.03-6.10, 7 mm before the Ø40 plate, 27 L/min; CFD of an even exit",
+    parts=[part("OSH Cut", "MK-11a slot nozzle 45 x 4, flat (4 layers)", 1, 53.22, 53.22, 55.88, (4, 4, 8), "quote",
+                SIB + " (MP-MK-11a-oshcut-flat-standard)", "2026-12-11T04:23:47Z"),
+           part("OSH Cut", "MK-11b exhaust collector, flat (4 layers)", 1, 49.52, 49.52, 52.00, (4, 4, 8), "quote",
+                SIB + " (MP-MK-11b-oshcut-flat-standard)", "2026-12-11T04:23:47Z")],
+    lpm=27, byu_hours=2.0, byu_note="deburr, stack and screw the layers, bond the feed tube (flat/README.md), fit and "
+    "check; estimate",
+    supply=("feed", 1500.0),
+    notes="flat/README.md says no CFD covered the flat Ø40 parts; this case is that check (with an even exit).",
+    family="SLOT"))
+HW.append(dict(
+    key="MK11-XOMETRY", plate="D40", study="U45_D40",
+    desc="FT-1's Ø40 slot nozzle and collector machined as drawn (MK-11a/b, CNC 6061 at Xometry's standard tier): a 45 x "
+         "4 slot at z 2-6, 7 mm before the Ø40 plate, 27 L/min; CFD of an even exit",
+    parts=[part("Xometry", "MK-11a slot nozzle 45 x 4 (CNC 6061, standard tier)", 1, 248.33, 248.33, 273.91, (9, 9, 14),
+                "quote", SIB + " (MP-MK-11a-xometry-standard)", "2026-12-11T17:38:19Z"),
+           part("Xometry", "MK-11b exhaust collector (CNC 6061, standard tier)", 1, 254.06, 254.06, 279.81, (9, 9, 14),
+                "quote", SIB + " (MP-MK-11b-xometry-standard)", "2026-12-11T17:38:19Z")],
+    lpm=27, byu_hours=1.0, byu_note="fit and check; estimate", supply=("feed", 1500.0), family="SLOT"))
+HW.append(dict(
+    key="MK11-OSHCUT", plate="D25", study="U45_D25",
+    desc="The Ø25 sleeve in the Ø40 well, with the Ø40's flat nozzle and collector (MK-11a/b, OSH Cut): the same 45 x 4.06 "
+         "slot, now 14.6 mm before the Ø24.8 plate, 27 L/min; the Ø40 case's flow taken over the smaller plate",
+    parts=[part("OSH Cut", "MK-11a slot nozzle 45 x 4, flat (4 layers)", 1, 53.22, 53.22, 55.88, (4, 4, 8), "quote",
+                SIB + " (MP-MK-11a-oshcut-flat-standard)", "2026-12-11T04:23:47Z"),
+           part("OSH Cut", "MK-11b exhaust collector, flat (4 layers)", 1, 49.52, 49.52, 52.00, (4, 4, 8), "quote",
+                SIB + " (MP-MK-11b-oshcut-flat-standard)", "2026-12-11T04:23:47Z")],
+    lpm=27, byu_hours=2.0, byu_note="as the Ø40 (the sleeve is a bed part)", supply=("feed", 1500.0), family="SLOT"))
+
+
 def build_rows(studies: dict, extra_rows=()):
     rows = []
     for hw in HW:
@@ -147,39 +311,91 @@ def money(parts, which):
     return round(tot, 2)
 
 
-def fmt_metrics(st: dict | None, extra: dict | None = None) -> dict:
-    out = {}
+def supply_pa(hw: dict, st: dict | None):
+    """The element's own drop and the feed's (Pa), by the hardware's model (families.py), and a note."""
+    sp = hw.get("supply")
+    if not sp:
+        return None, ""
+    kind = sp[0]
+    if kind == "knife":
+        dp, u, M = F.knife_dp(sp[1], sp[2])
+        return dp + 300.0, f"knife gap {dp / 1000:.1f} kPa (isentropic, 0.002 in. x {sp[2]:.0f} mm, Cd 0.8; {u:.0f} m/s, " \
+                           f"Mach {M:.2f}) + 0.3 kPa feed (estimate)"
+    if kind == "orifice":
+        u = sp[1] / 60000.0 / (sp[2] * sp[3] * 1e-6)
+        dp = F.orifice_dp(u)
+        return dp + 500.0, f"nozzle orifices {dp:.0f} Pa ({u:.1f} m/s, Cd 0.62; 6 x 1.5 mm assumed) + 0.5 kPa manifold (estimate)"
+    if kind == "holes":
+        if not st:
+            return None, ""
+        n = st["spec"]["noz"]
+        a = math.pi / 4 * (n["d_hole"] * 1e-3) ** 2
+        u = n["lpm"] / 60000.0 / (n["n"] * a)
+        dp = F.orifice_dp(u)
+        return dp + 300.0, f"holes {dp:.0f} Pa ({n['n']} x Ø{n['d_hole']} mm at {u:.1f} m/s, Cd 0.62) + 0.3 kPa feed (estimate)"
+    if kind == "perf":
+        u = sp[1] / 60000.0 / (120e-3 * 4e-3)
+        k = F.perforated_plate_K(sp[2])
+        dpp = k * 0.5 * F.RHO * u ** 2
+        dps = F.screen_dp(u, n=1)
+        return dpp + dps + 1500.0, f"perforated layer {dpp:.0f} Pa (Idelchik, {sp[2]:.0%} open) + 100-mesh cloth {dps:.0f} Pa " \
+                                   f"(Armour & Cannon) at {u:.2f} m/s + 1.5 kPa feed and plenum (estimate)"
+    if kind == "sinter":
+        u = sp[1] / 60000.0 / (sp[2] * sp[3] * 1e-6)
+        dp = F.sintered_dp(u, 10) * (3.0 / (0.062 * 25.4))
+        return dp + 500.0, f"porous face {dp / 1000:.1f} kPa at {u:.2f} m/s (Mott grade-10 law scaled to 3 mm; estimate) + 0.5 kPa feed"
+    if kind == "feed":
+        return sp[1], f"feed, plenum and exit {sp[1] / 1000:.1f} kPa (estimate)"
+    return None, ""
+
+
+def fmt_metrics(hw: dict, st: dict | None, extra: dict | None = None) -> dict:
+    """function_metrics: numbers keyed by name with the unit in the name (the optimizer run's configurations.csv
+    names where there is one), from the finest mesh of the case's three-mesh study."""
+    out = {"plate": hw["plate"]}
     if st:
         L = st["levels"]
-        lev = "fine" if "fine" in L else ("medium" if "medium" in L else "coarse")
+        have = [l for l in ("xcoarse", "coarse", "medium", "fine") if l in L]
+        lev = have[-1]
         m = L[lev]["metrics"]
-        units = {"sheet_mean_3mm_m_s": ("sheet_mean_3mm", "m/s", 2), "sheet_min_3mm_m_s": ("sheet_min_3mm", "m/s", 2),
-                 "share_plate_ge_2p5_3mm": ("plate_share_ge_2p5_m_s_3mm", "%", 1),
-                 "share_build_ge_2p5_3mm": ("build_area_share_ge_2p5_m_s_3mm", "%", 1),
-                 "tau_max_plate_Pa": ("shear_peak_plate", "Pa", 3), "tau_mean_plate_Pa": ("shear_mean_plate", "Pa", 3),
-                 "tau_max_build_Pa": ("shear_peak_build_area", "Pa", 3),
-                 "frac_plate_tau_gt_0p118": ("plate_share_over_0p118_Pa", "%", 2),
-                 "fume_caught": ("fume_caught", "%", 1),
-                 "spatter_back_on_build_AlSi10Mg": ("spatter_back_on_build_AlSi10Mg", "%", 1),
-                 "spatter_back_on_build_316L": ("spatter_back_on_build_316L", "%", 1),
-                 "p_exit_total_Pa": ("exit_total_pressure_over_box", "Pa", 0)}
-        for k, (nm, u, nd) in units.items():
+        lpm = st["spec"]["noz"].get("knife", {}).get("lpm_real") or st["spec"]["noz"]["lpm"]
+        out["argon_L_min"] = round(lpm, 1)
+        keys = {"sheet_mean_3mm_m_s": ("gas_sheet_speed_mean_m_s", 1, 3), "sheet_min_3mm_m_s": ("gas_sheet_speed_min_m_s", 1, 3),
+                "share_plate_ge_2p5_3mm": ("gas_share_at_2p5_m_s_pct", 100, 1),
+                "share_build_ge_2p5_3mm": ("gas_share_build_at_2p5_m_s_pct", 100, 1),
+                "tau_max_plate_Pa": ("gas_bed_shear_max_Pa", 1, 4), "tau_p99_plate_Pa": ("gas_bed_shear_p99_Pa", 1, 4),
+                "tau_mean_plate_Pa": ("gas_bed_shear_mean_Pa", 1, 4), "tau_max_build_Pa": ("gas_build_shear_max_Pa", 1, 4),
+                "frac_plate_tau_gt_0p118": ("gas_plate_share_over_0p118_Pa_pct", 100, 2),
+                "tau_max_upstream_Pa": ("gas_upstream_bed_shear_max_Pa", 1, 4),
+                "fume_caught": ("gas_fume_caught_pct", 100, 1),
+                "spatter_back_on_build_AlSi10Mg": ("spatter_back_on_build_AlSi10Mg_pct", 100, 2),
+                "spatter_back_on_build_316L": ("spatter_back_on_build_316L_pct", 100, 2),
+                "p_exit_total_Pa": ("exit_total_pressure_over_box_Pa", 1, 1)}
+        for k, (nm, sc, nd) in keys.items():
             if k in m:
-                v = m[k] * (100 if u == "%" else 1)
-                out[nm] = f"{v:.{nd}f} {u}"
-        out["mesh"] = f"{lev} of 3 ({L[lev]['cells']:,} cells)" if len(L) == 3 else f"{lev} ({L[lev]['cells']:,} cells; {len(L)} of 3 meshes run)"
+                out[nm] = round(m[k] * sc, nd)
+        cells = ", ".join(f"{l} {L[l]['cells']:,}" for l in have)
+        out["cfd_mesh"] = f"{lev}, the finest of {len(have)} ({cells} cells)"
         g = st.get("gci", {})
-        for k, nm in (("tau_max_plate_Pa", "shear_peak_plate"), ("share_plate_ge_2p5_3mm", "plate_share_ge_2p5_m_s_3mm"),
-                      ("sheet_mean_3mm_m_s", "sheet_mean_3mm")):
-            if k in g:
+        for k, (nm, sc, nd) in keys.items():
+            if k in g and k in ("tau_max_plate_Pa", "share_plate_ge_2p5_3mm", "sheet_mean_3mm_m_s", "fume_caught",
+                                "tau_max_build_Pa", "spatter_back_on_build_AlSi10Mg"):
                 gg = g[k]
+                vals = [round(L[l]["metrics"][k] * sc, nd) for l in have[-3:]]
+                out[nm + "_3_meshes"] = vals
                 if gg.get("gci_fine") is not None:
-                    out[nm + "_gci"] = f"{100 * gg['gci_fine']:.1f} % (p {gg['p']})"
-                elif gg.get("band"):
-                    sc = 100 if k.startswith("share") else 1
-                    out[nm + "_3_meshes"] = f"{gg['band'][0] * sc:.3g}-{gg['band'][1] * sc:.3g} ({gg['kind']})"
+                    out[nm + "_gci_pct"] = round(100 * gg["gci_fine"], 1)
+                else:
+                    out[nm + "_convergence"] = gg.get("kind")
+        out["cfd_study"] = f"out/studies/{st['name']}.json"
+        dp, note = supply_pa(hw, st)
+        if dp is not None:
+            out["supply_pressure_kPa"] = round((dp + m.get("p_exit_total_Pa", 0.0)) / 1000.0, 2)
+            out["supply_pressure_basis"] = note + "; + the exit's total pressure from the CFD"
     if extra:
         out.update(extra)
+    if "argon_L_min" not in out and hw.get("lpm"):
+        out["argon_L_min"] = hw["lpm"]
     return out
 
 
@@ -189,14 +405,8 @@ def row_from(hw: dict, studies: dict) -> dict:
     lead = [max(p["lead"][i] for p in parts) for i in range(3)]
     lead = [v + (1 if hw.get("byu_hours", 0) > 0 else 0) for v in lead]
     status = "simulation" if (st or hw.get("metrics_extra")) else "estimate"
-    if any(p["status"] == "estimate" for p in parts):
-        cost_status = "with estimates"
-    else:
-        cost_status = "quotes"
-    fm = fmt_metrics(st, hw.get("metrics_extra"))
-    fm["argon"] = f"{hw.get('lpm', 'n/a')} L/min"
-    if hw.get("supply_Pa") is not None:
-        fm["supply_pressure_over_box"] = f"{hw['supply_Pa']:.0f} Pa"
+    cost_status = "with estimates" if any(p["status"] == "estimate" for p in parts) else "quotes and live list prices"
+    fm = fmt_metrics(hw, st, hw.get("metrics_extra"))
     reads = sorted({p["read"] for p in parts if p["read"]})
     return dict(
         option_id=f"GAS-{hw['plate']}-{hw['key']}", area="gas", description=hw["desc"],
@@ -204,12 +414,13 @@ def row_from(hw: dict, studies: dict) -> dict:
         part_numbers="; ".join(f"{p['pn']} x{p['qty']}" for p in parts), qty=1,
         cost_low_usd=money(parts, "low"), cost_exp_usd=money(parts, "exp"), cost_high_usd=money(parts, "high"),
         lead_days_low=lead[0], lead_days_exp=lead[1], lead_days_high=lead[2], byu_hours=hw.get("byu_hours", 0),
-        safety_pass=hw.get("safety_pass", "yes"), safety_notes=hw.get("safety_notes", "argon only, no change to the box's "
-                                                                   "O2 monitoring or interlocks; metal near the 200 C plate"),
+        safety_pass=hw.get("safety_pass", "yes"), safety_notes=hw.get("safety_notes", "argon only; no change to the box's "
+                                                                   "O2 monitoring or interlocks; metal parts near the 200 C plate"),
         function_metrics=json.dumps(fm), status=status,
         source_url=" | ".join(dict.fromkeys(p["src"] for p in parts)), read_utc="; ".join(reads),
-        notes=f"costs: {cost_status}, Provo tax 7.45 % added where not shown; BYU hours: {hw.get('byu_note', '')}. "
-              f"CFD: {'study ' + hw['study'] if st else 'not yet run'}. " + hw.get("notes", ""))
+        notes=f"costs: {cost_status}; Provo tax 7.45 % added where not shown; BYU hours: {hw.get('byu_note', '')}. "
+              f"CFD: {'three-mesh study ' + hw['study'] + ' (cases.py)' if st else 'study ' + hw['study'] + ' not yet run'}. "
+              + hw.get("notes", ""))
 
 
 def load_studies():

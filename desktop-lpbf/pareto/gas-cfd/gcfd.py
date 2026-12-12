@@ -123,7 +123,7 @@ def sizing(s: dict, f: float):
     mode = s["mode"]
     # x
     if mode == "cell":
-        sxf = b["sx_cell"]
+        sxf = max(b["sx_cell"], s["noz"]["pitch"] / 60.0 * f)   # wide cells (flat nozzles far apart) get coarser x
         def sx(t):
             return sxf
         xex = []
@@ -173,8 +173,8 @@ def build_mesh(s: dict, f: float):
     elif mode == "cell":
         half = n["pitch"] / 2
         a = (n.get("jet_w") or n["h"]) / 2
-        xb = [0.0, a, half]
-        xsegs = axis_nodes(xb, sx)
+        xb = [0.0, a, half] + ([a * t for t in (0.25, 0.5, 0.75)] if n.get("fan_deg") else [])
+        xsegs = axis_nodes(sorted(xb), sx)
     else:
         xb = [0.0, lay["pw"] / 2, n["w"] / 2, c["w"] / 2, lay["xn"], lay["xc"], ch["xh"]]
         if n.get("profile"):
@@ -224,7 +224,7 @@ def build_mesh(s: dict, f: float):
         if n["kind"] == "jets":
             jw = n.get("jet_w") or n["h"]
             if mode == "cell":
-                return 0 if xm < jw / 2 else None
+                return i if xm < jw / 2 else None
             p = n["pitch"]
             off = 0.5 * p if n.get("stagger") else 0.0
             kk = round((xm - off) / p)
@@ -303,7 +303,8 @@ def build_mesh(s: dict, f: float):
                 # z-max
                 face = (v[4], v[5], v[6], v[7])
                 if k == nzb - 1:
-                    add("walls", face)
+                    vent = c.get("vent") and Y[j] >= lay["yc_back"] - 1e-6
+                    add("vent" if vent else "walls", face)
                 elif solid(i, j, k + 1):
                     add("nozzle" if solid(i, j, k + 1) == "noz" else "collector", face)
 
@@ -326,7 +327,7 @@ def blockmesh_dict(m: dict, mode: str) -> str:
     for v, nx, ny, nz, gx, gy, gz in m["blocks"]:
         out.append(f"    hex ({' '.join(map(str, v))}) ({nx} {ny} {nz}) simpleGrading ({gx:.6g} {gy:.6g} {gz:.6g})\n")
     out.append(");\nedges ();\nboundary\n(\n")
-    types = {"sym": "symmetryPlane", "front": "empty", "back": "empty", "outlet": "patch"}
+    types = {"sym": "symmetryPlane", "front": "empty", "back": "empty", "outlet": "patch", "vent": "patch"}
     for name, faces in m["patches"].items():
         t = types.get(name, "patch" if name.startswith("in") else "wall")
         out.append(f"    {name}\n    {{\n        type {t};\n        faces\n        (\n")
@@ -381,10 +382,14 @@ def inlet_values(s: dict, m: dict):
                 p = n["pitch"]
                 off = 0.5 * p if n.get("stagger") else 0.0
                 xm = 0.5 * (x0 + x1)
-                xc0 = off + round((xm - off) / p) * p
+                xc0 = 0.0 if mode == "cell" else off + round((xm - off) / p) * p
                 ux = math.sin(fan * (xm - xc0) / ((n.get("jet_w") or n["h"]) / 2))
             uy = math.sqrt(max(0.0, 1 - ux ** 2))
             vals[f"in{c:03d}"] = (u0 * ux, u0 * uy * math.cos(th), -u0 * uy * math.sin(th))
+        if fan > 0 and n["kind"] == "jets" and mode != "2d":
+            # a fanned exit turns part of its speed sideways: scale so the flow through the exit stays q_model
+            q_t = sum(vals[f"in{c:03d}"][1] * (x1 - x0) for c, (x0, x1) in cols.items()) * hz * 1e-6
+            vals = {k: tuple(v * q_model / q_t for v in vv) for k, vv in vals.items()}
         if mode == "2d":
             vals = {"in000": (0.0, u0 * math.cos(th), -u0 * math.sin(th))}
     # outlet: even draw of the same flow
@@ -403,7 +408,8 @@ def inlet_values(s: dict, m: dict):
     else:
         for c, (x0, x1) in cols.items():
             q_in += vals[f"in{c:03d}"][1] * (x1 - x0) * hz * 1e-6
-    u_out = q_in / a_out
+    q_out = q_in * (oc["lpm"] / n["lpm"]) if oc.get("lpm") else q_in
+    u_out = q_out / a_out
     return vals, q_in, u_out, area
 
 
@@ -430,6 +436,10 @@ def write_case(spec: dict, out: str, res: str = "medium") -> dict:
     special = {"sym": "symmetryPlane", "front": "empty", "back": "empty"}
     sp_bc = "".join(f"    {p} {{ type {t}; }}\n" for p, t in special.items() if p in m["patches"])
     ub = "".join(f"    {p} {{ type fixedValue; value uniform ({v[0]:.12g} {v[1]:.12g} {v[2]:.12g}); }}\n" for p, v in vals.items())
+    has_vent = "vent" in m["patches"]
+    vU = "    vent { type pressureInletOutletVelocity; value uniform (0 0 0); }\n" if has_vent else ""
+    vp = "    vent { type fixedValue; value uniform 0; }\n" if has_vent else ""
+    vnut = "    vent { type calculated; value uniform 0; }\n" if has_vent else ""
     W = "(" + "|".join(walls) + ")"
     files = {}
     files["0/U"] = hdr("volVectorField", "U") + f"""dimensions [0 1 -1 0 0 0 0];
@@ -438,7 +448,7 @@ boundaryField
 {{
 {ub}    outlet {{ type fixedValue; value uniform (0 {u_out:.12g} 0); }}
     "{W}" {{ type noSlip; }}
-{sp_bc}}}
+{vU}{sp_bc}}}
 """
     files["0/p"] = hdr("volScalarField", "p") + f"""dimensions [0 2 -2 0 0 0 0];
 internalField uniform 0;
@@ -446,7 +456,7 @@ boundaryField
 {{
     "(in.*|outlet)" {{ type zeroGradient; }}
     "{W}" {{ type zeroGradient; }}
-{sp_bc}}}
+{vp}{sp_bc}}}
 """
     for name, val0, inbc, wall in (("k", k0, f"turbulentIntensityKineticEnergyInlet; intensity {tu:.4g}; value uniform {k_in:.4g}", "kqRWallFunction"),
                                    ("omega", w0, f"turbulentMixingLengthFrequencyInlet; mixingLength {lm:.4g}; value uniform {w_in:.4g}", "omegaWallFunction")):
@@ -458,7 +468,7 @@ boundaryField
     "in.*" {{ type {inbc}; }}
     outlet {{ type zeroGradient; }}
     "{W}" {{ type {wall}; value uniform {val0:.4g}; }}
-{sp_bc}}}
+{"    vent { type inletOutlet; inletValue uniform %.4g; value uniform %.4g; }" % (val0, val0) + chr(10) if has_vent else ""}{sp_bc}}}
 """
     files["0/nut"] = hdr("volScalarField", "nut") + f"""dimensions [0 2 -1 0 0 0 0];
 internalField uniform 0;
@@ -466,7 +476,7 @@ boundaryField
 {{
     "(in.*|outlet)" {{ type calculated; value uniform 0; }}
     "{W}" {{ type nutLowReWallFunction; value uniform 0; }}
-{sp_bc}}}
+{vnut}{sp_bc}}}
 """
     files["constant/transportProperties"] = hdr("dictionary", "transportProperties") + f"transportModel Newtonian;\nnu {NU:.6g};\n"
     files["constant/turbulenceProperties"] = hdr("dictionary", "turbulenceProperties") + \

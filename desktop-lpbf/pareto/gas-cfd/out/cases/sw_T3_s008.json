@@ -1,9 +1,350 @@
 {
  "case": "/tmp/gcfd/sw_T3_s008",
- "error": "ValueError: substring not found",
- "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/batch.py\", line 47, in run_one\n    m = gpost.metrics(case, spatter=spatter)\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/gpost.py\", line 437, in metrics\n    c = Case(case)\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/gpost.py\", line 103, in __init__\n    C, Cb = read_field(self.t / \"C\", [\"floor\", \"outlet\"] + inl)\n            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/gpost.py\", line 78, in read_field\n    out[p] = _parse_list(txt, j)\n             ~~~~~~~~~~~^^^^^^^^\n  File \"/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/pareto/gas-cfd/gpost.py\", line 51, in _parse_list\n    end = txt.index(\"\\n)\", start)\nValueError: substring not found\n",
+ "res": "medium",
+ "cells": 8314,
+ "mode": "2d",
+ "time": "1500",
+ "spec": {
+  "mode": "2d",
+  "plate": {
+   "shape": "rect",
+   "w": 112.0,
+   "l": 51.0
+  },
+  "build": {
+   "kind": "rects",
+   "rects": [
+    [
+     -52,
+     52,
+     -22.5,
+     -9.5
+    ],
+    [
+     -52,
+     52,
+     -6.5,
+     6.5
+    ],
+    [
+     -52,
+     52,
+     9.5,
+     22.5
+    ]
+   ]
+  },
+  "noz": {
+   "kind": "slot",
+   "w": 120.0,
+   "h": 3.05,
+   "z0": 3.06,
+   "theta": 2.482,
+   "gap": 22.45,
+   "lpm": 61.79,
+   "tu": 0.0449,
+   "lm": null,
+   "profile": null,
+   "body_h": 14.0,
+   "body_d": 28.0,
+   "body_margin": 7.5,
+   "n": 1,
+   "pitch": 4.0,
+   "fan_deg": 0.0
+  },
+  "col": {
+   "w": 125.0,
+   "z0": 0.27,
+   "z1": 9.24,
+   "gap": 11.95,
+   "body_h": 15.0,
+   "body_d": 20.0,
+   "body_margin": 5.0
+  },
+  "chamber": {
+   "xh": 200.0,
+   "y0": -150.0,
+   "y1": 150.0,
+   "zt": 148.0
+  },
+  "iters": 1500,
+  "avg": 500,
+  "family": "SLOT",
+  "plate_id": "T3"
+ },
+ "checkMesh_ok": true,
+ "p_residual_last": 0.000429194,
+ "sheet": {
+  "z1": {
+   "mean": 1.5640661215977503,
+   "min": 0.8963793554086342,
+   "max": 1.9384802155009062,
+   "p5": 1.0212002655842718,
+   "share_ge_2p5": 0.0
+  },
+  "z3": {
+   "mean": 1.880877952758632,
+   "min": 1.5881914120550908,
+   "max": 2.147157683666327,
+   "p5": 1.6339215781167895,
+   "share_ge_2p5": 0.0
+  },
+  "z5": {
+   "mean": 1.4163054945314977,
+   "min": 1.1714246442217262,
+   "max": 1.4814267233606557,
+   "p5": 1.225872631557377,
+   "share_ge_2p5": 0.0
+  },
+  "profile_y_3mm": {
+   "y_mm": [
+    -25.5,
+    -24.22,
+    -22.95,
+    -21.68,
+    -20.4,
+    -19.12,
+    -17.85,
+    -16.58,
+    -15.3,
+    -14.02,
+    -12.75,
+    -11.48,
+    -10.2,
+    -8.93,
+    -7.65,
+    -6.38,
+    -5.1,
+    -3.83,
+    -2.55,
+    -1.28,
+    0.0,
+    1.27,
+    2.55,
+    3.82,
+    5.1,
+    6.37,
+    7.65,
+    8.92,
+    10.2,
+    11.47,
+    12.75,
+    14.02,
+    15.3,
+    16.57,
+    17.85,
+    19.12,
+    20.4,
+    21.67,
+    22.95,
+    24.22,
+    25.5
+   ],
+   "speed": [
+    2.151,
+    2.134,
+    2.118,
+    2.102,
+    2.086,
+    2.071,
+    2.057,
+    2.043,
+    2.029,
+    2.016,
+    2.003,
+    1.99,
+    1.977,
+    1.965,
+    1.953,
+    1.941,
+    1.93,
+    1.918,
+    1.907,
+    1.895,
+    1.884,
+    1.873,
+    1.861,
+    1.85,
+    1.838,
+    1.826,
+    1.814,
+    1.802,
+    1.789,
+    1.776,
+    1.763,
+    1.75,
+    1.735,
+    1.72,
+    1.705,
+    1.688,
+    1.67,
+    1.651,
+    1.63,
+    1.608,
+    1.583
+   ]
+  },
+  "profile_z_center": {
+   "z_mm": [
+    0.25,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    15.0,
+    20.0
+   ],
+   "speed": [
+    0.502,
+    0.984,
+    1.612,
+    1.883,
+    1.963,
+    1.884,
+    1.692,
+    1.47,
+    1.253,
+    0.877,
+    0.602,
+    0.495,
+    0.487,
+    0.469
+   ]
+  },
+  "profile_z_far_edge": {
+   "z_mm": [
+    0.25,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    15.0,
+    20.0
+   ],
+   "speed": [
+    0.174,
+    0.418,
+    0.935,
+    1.3,
+    1.5,
+    1.603,
+    1.544,
+    1.434,
+    1.304,
+    1.036,
+    0.791,
+    0.582,
+    0.352,
+    0.228
+   ]
+  },
+  "profile_z_near_edge": {
+   "z_mm": [
+    0.25,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    8.0,
+    10.0,
+    12.0,
+    15.0,
+    20.0
+   ],
+   "speed": [
+    0.787,
+    1.404,
+    1.938,
+    2.198,
+    2.341,
+    2.137,
+    1.644,
+    1.188,
+    0.834,
+    0.4,
+    0.411,
+    0.475,
+    0.533,
+    0.564
+   ]
+  }
+ },
+ "shear": {
+  "plate": {
+   "mean": 0.04391234723918735,
+   "max": 0.07568045057147549,
+   "p99": 0.07568045057147549,
+   "frac_above_hi": 0.0,
+   "frac_above_lo": 0.3333333333333333,
+   "at_max_xy_mm": [
+    0.5,
+    -25.0
+   ]
+  },
+  "gap_upstream": {
+   "mean": 0.06834629854447365,
+   "max": 0.12734138933894154,
+   "p99": 0.12734138933894154,
+   "frac_above_hi": 0.04545454545454557,
+   "frac_above_lo": 0.681818181818181,
+   "at_max_xy_mm": [
+    0.5,
+    -41.32
+   ]
+  }
+ },
+ "pressure": {
+  "inlet_static_Pa": -0.9254922105,
+  "exit_dynamic_Pa": 6.531691547348883,
+  "inlet_total_Pa": 5.606199336848883,
+  "outlet_static_Pa": 0.9532399449999998,
+  "u_exit_m_s": 2.8137522768670316
+ },
+ "fume": {
+  "n": 100,
+  "caught": 1.0,
+  "escaped": 0.0,
+  "stalled": 0.0,
+  "caught_by_height": {
+   "0.5mm": 1.0,
+   "1mm": 1.0,
+   "2mm": 1.0,
+   "3mm": 1.0
+  }
+ },
+ "yplus_floor_max": 0.3748044,
+ "yplus_floor_mean": 0.18244663271844663,
  "name": "sw_T3_s008",
  "clock_solve_s": 50.8,
  "clock_post_s": 0.1,
- "cells": 8314
+ "objective": 0.5734865648220363,
+ "x": {
+  "h": 3.0538219520822167,
+  "z0": 3.0586816538125277,
+  "theta": 2.4822234688326716,
+  "gap": 22.450089752674103,
+  "lpm": 61.789873079396784,
+  "tu": 0.04487598814070225,
+  "col_z1": 9.237258344888687,
+  "col_gap": 11.948892728425562,
+  "col_z0": 0.2742169490084052
+ }
 }
