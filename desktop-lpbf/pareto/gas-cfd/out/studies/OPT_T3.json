@@ -19,6 +19,7 @@
     "tau_max_build_Pa": 0.07318363522304816,
     "tau_mean_build_Pa": 0.04804443059566177,
     "tau_max_upstream_Pa": 0.6479589071469068,
+    "tau_max_upstream_2mm_Pa": 0.2572176873138648,
     "spatter_back_on_build_AlSi10Mg": 0.047,
     "spatter_back_on_build_316L": 0.05255555555555556
    },
@@ -45,6 +46,7 @@
     "tau_max_build_Pa": 0.07466421001217062,
     "tau_mean_build_Pa": 0.04950078954147759,
     "tau_max_upstream_Pa": 0.7838052081721165,
+    "tau_max_upstream_2mm_Pa": 0.20317624685695146,
     "spatter_back_on_build_AlSi10Mg": 0.041555555555555554,
     "spatter_back_on_build_316L": 0.04622222222222222
    },

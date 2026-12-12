@@ -16,6 +16,7 @@
     "fume_caught": 0.64,
     "p_exit_total_Pa": 181.58258796269502,
     "tau_max_upstream_Pa": 3.2245537699704183,
+    "tau_max_upstream_2mm_Pa": 2.797958097408467,
     "spatter_back_on_build_AlSi10Mg": 0.03422222222222222,
     "spatter_back_on_build_316L": 0.03344444444444445
    },
@@ -39,6 +40,7 @@
     "fume_caught": 0.44,
     "p_exit_total_Pa": 177.343280775195,
     "tau_max_upstream_Pa": 2.863446196657394,
+    "tau_max_upstream_2mm_Pa": 2.863446196657394,
     "spatter_back_on_build_AlSi10Mg": 0.0818888888888889,
     "spatter_back_on_build_316L": 0.04611111111111112
    },
@@ -62,6 +64,7 @@
     "fume_caught": 0.46,
     "p_exit_total_Pa": 180.269992750195,
     "tau_max_upstream_Pa": 3.1325721547775625,
+    "tau_max_upstream_2mm_Pa": 3.1062739657481826,
     "spatter_back_on_build_AlSi10Mg": 0.08422222222222223,
     "spatter_back_on_build_316L": 0.04766666666666667
    },
@@ -248,6 +251,18 @@
     3.2245537699704183
    ],
    "half_range_rel": 0.057637550784311584
+  },
+  "tau_max_upstream_2mm_Pa": {
+   "f_fine": 3.1062739657481826,
+   "f_medium": 2.863446196657394,
+   "f_coarse": 2.797958097408467,
+   "r21": 1.239,
+   "r32": 1.208,
+   "kind": "monotone",
+   "p": 5.16,
+   "f_ext": 3.226445940030691,
+   "gci_fine": 0.04835857027084664,
+   "converging_ratio": 3.708
   },
   "spatter_back_on_build_AlSi10Mg": {
    "f_fine": 0.08422222222222223,

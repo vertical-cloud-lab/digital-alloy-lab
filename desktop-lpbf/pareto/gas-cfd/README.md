@@ -30,6 +30,57 @@ otherwise:
 - **Welding trailing shields** (Arc-Zone: CK, Argweld) are $550–1,025 and blow down onto a weld, not across a
   plate; not modelled.
 
+## The sweep and the surrogate
+
+The sweep ([`sweep.py`](sweep.py), every point in [`out/sweep_T3.csv`](out/sweep_T3.csv)) varied an even slot over
+the T3 bed in nine variables: the exit's height *h* (3–12 mm), its floor's height over the bed *z0* (0–6 mm), its
+angle down to the bed (0–15°), its gap to the plate (5–30 mm), the argon flow (25–100 L/min per 120 mm of width), the
+exit's turbulence (2–10 %), and the collector's opening (top 6–16 mm, bottom 0–3 mm, gap behind the plate 3–20 mm).
+Each point is a 2D centre-plane case on the medium mesh (6,000–12,000 cells, 30–80 s of solver time on one core). It scored
+each point by
+
+    min(slowest 3 mm speed over the plate, 2.7) / 2.5 − 5 × max(0, peak shear − 0.094) / 0.094 − 2 × (1 − fume caught) − 0.1 × flow / 100 L/min
+
+so that a sheet at 2.5 m/s everywhere scores 1, the peak shear is held under 0.094 Pa (the shear at which the
+optimizer run's shear score starts to fall), all the fume must be caught, and argon is cheap.
+
+- **48 scrambled Sobol points** (seed 389). The best, `s007`, was a 4.1 mm exit almost on the bed, angled 13° down,
+  30 mm before the plate, 88 L/min: 71 % of the plate at 2.5 m/s, 0.091 Pa, all fume caught.
+- **16 SAASBO points** (four rounds of four, BoTorch's fully Bayesian SAAS GP with NUTS and qLogNEI). None beat
+  `s007`: with 48 points in nine variables, the acquisition went to the box's corners (a thin, slow sheet at 25 L/min
+  scores well on shear and fume), and the best, `b006`, scored 0.67.
+- **12 targeted points** built from what the surrogates' lengthscales said mattered (the exit's height and the flow
+  for the sheet; those two, the exit's height over the bed and the gap for the shear; the collector's opening for
+  the fume). The best, **`t001`: a 5.3 mm exit with its floor on the bed, no angle, 15 mm before the plate,
+  100 L/min: 82 % of the plate at 2.5 m/s, 0.071 Pa, all fume caught.** It is the only point of the 76 with a
+  sheet over 80 %, a peak under 0.094 Pa and over 95 % of the fume. Its neighbours show the trade: the same slot
+  7 mm before the plate gives 96 % and 0.115 Pa (`t002`), 25 mm before gives 57 % and 0.057 Pa (`t000`). Lifted 1–2 mm off the bed, 7 mm before the
+  plate, a 4–5 mm slot at 74–95 L/min puts at most 34 % of the plate at 2.5 m/s in 2D (`t006`–`t009`): the share
+  is a steep function of the flow when the mean speed is near 2.5 m/s.
+
+![Peak plate shear against the share of the plate at 2.5 m/s or more, for the 76 sweep points](out/fig_sweep_T3.png)
+
+*The 76 2D sweep points: peak shear on the plate against the share of the plate with a 3 mm speed of 2.5 m/s or
+more. Lines: 0.094 Pa (the optimizer's full shear score) and 0.118 Pa (the top of the 63 µm pick-up band).*
+
+**The surrogate.** One SAAS GP per metric (the objective, the share at 2.5 m/s, the mean 3 mm speed, the peak and
+99th-percentile shear on log scales, the fume caught, the exit's total pressure on a log scale) fitted on all 76
+points and saved in [`out/surrogate/T3/`](out/surrogate/T3/): `<metric>.pt` holds the GP's state with its MCMC
+samples and the training data, `train.csv` the data, `summary.json` each GP's median lengthscales and fit. Load
+one with [`surrogate.py`](surrogate.py):
+
+    python surrogate.py T3 tau_max_Pa h=5.3 z0=0 theta=0 gap=15 lpm=100 tu=0.02 col_z1=10.6 col_gap=11 col_z0=0.6
+    # -> 0.0718 +/- 0.0032 Pa (t001's own run: 0.0705)
+
+- The fits at the training points are tight for the mean speed, the shear, the fume and the pressure (root-mean-square
+  error 0.02 m/s, 1.5 % in log shear, 0.1 point of fume), but **the share at 2.5 m/s is rough** (0.11 against a spread of
+  0.28): it is a step-like function of the slowest speed over the plate, so read it from the mean and the slowest
+  speed instead.
+- In 2D the plate is a line of about 100 cells, so the 99th-percentile shear equals the peak and its GP repeats the
+  peak's.
+- These are fits to 2D centre-plane cases. The 3D cases read the peak shear 12–15 % higher than 2D at the sweep's
+  best (the slot's ends), so use the GPs to rank designs and run the pick in 3D, as `cases.py` does.
+
 ## What was run
 
 - **One parametric OpenFOAM v2406 case for every nozzle family** ([`gcfd.py`](gcfd.py)). A structured blockMesh of
@@ -37,13 +88,13 @@ otherwise:
   collector bodies are cut out of the mesh. The nozzle's exit is a set of inlet patches (a slot, possibly with the
   repo's measured exit profile; a row of round or flat-fan jets; an air knife as a 0.6 mm slot with the knife's
   momentum). The collector's opening draws the same flow evenly. The solver set-up is the repo's
-  (`analysis/cfd/make_case.py`): steady `simpleFoam`, k-ω SST, argon at 1.65 kg/m³ and 22.6 µPa s, the first cell
+  ([`make_case.py`](../../fast-track/analysis/cfd/make_case.py)): steady `simpleFoam`, k-ω SST, argon at 1.65 kg/m³ and 22.6 µPa s, the first cell
   at y+ < 1 on the bed. Chamber: FT-1's Saginaw box (398 × 296 mm inside, 148 mm over the powder plane).
 - **The same metrics as the repo's gas runs** ([`gpost.py`](gpost.py)): the horizontal speed 1, 3 and 5 mm over
   the plate on a 0.5 mm grid and its share at 2.5 m/s or more; the wall shear on the bed against the 0.053–0.118 Pa
-  pick-up band of 63 µm AlSi10Mg (the repo's `ft1t3.json` thresholds); massless fume tracers from 0.5–3 mm over the
+  pick-up band of 63 µm AlSi10Mg (the thresholds in [`ft1t3.json`](../../fast-track/analysis/out/cfd/ft1t3.json)); massless fume tracers from 0.5–3 mm over the
   build area, caught by the collector or not; spatter (the launch set and drag physics of
-  `analysis/configurations/gas_spatter.py`: 10–150 µm AlSi10Mg and 316L droplets at 1–10 m/s, seed 20261211, 18,000
+  [`gas_spatter.py`](../../fast-track/analysis/configurations/gas_spatter.py): 10–150 µm AlSi10Mg and 316L droplets at 1–10 m/s, seed 20261211, 18,000
   launches), counted when it lands back on the build area.
 - **Three meshes for every reported case** ([`study.py`](study.py), [`cases.py`](cases.py)): mesh factors 1.4,
   1.0 and 0.71 (coarse, medium, fine; the fine has about 2.6 times the medium's cells), each finer mesh started

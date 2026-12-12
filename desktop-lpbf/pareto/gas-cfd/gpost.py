@@ -253,6 +253,10 @@ class Case:
             regions["build"] = self.build_mask(x, y)
         lay = self.lay
         regions["gap_upstream"] = (y > lay["yn"]) & (y < -lay["pl"] / 2) & (np.abs(x) <= self.s["noz"]["w"] / 2 if self.mode == "3d" else True)
+        # the same strip from 2 mm past the exit: an exit flush with the bed starts the bed's boundary layer at the exit
+        # line in the model (an even plug), where a real nozzle's floor has already grown one; that line's shear rises
+        # without bound as the mesh is refined, so the strip's peak is read from 2 mm on
+        regions["gap_upstream_2mm"] = regions["gap_upstream"] & (y > lay["yn"] + 2.0)
         for name, m in regions.items():
             if not np.any(m):
                 continue

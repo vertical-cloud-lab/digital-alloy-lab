@@ -5,9 +5,9 @@
   python cases.py spec REF_T3               # print the spec
 
 Every case is run on three meshes (study.py: coarse from rest, the next level mapped from it, and so on), with the
-spatter tracking on each, and its GCI written to out/studies/<name>.json. LEVELS gives the meshes: the main cases use
-coarse / medium / fine (mesh factor 1.4 / 1.0 / 0.71); the bought-nozzle families whose finest mesh would pass 1.5
-million cells use xcoarse / coarse / medium (1.96 / 1.4 / 1.0).
+spatter tracking on each, and its GCI written to out/studies/<name>.json. The cases use coarse / medium / fine
+(mesh factor 1.4 / 1.0 / 0.71); the two chamber checks, read against their base case mesh by mesh, use xcoarse /
+coarse / medium (1.96 / 1.4 / 1.0) to fit the run's six hours.
 """
 from __future__ import annotations
 
@@ -82,10 +82,10 @@ CASES = {
                "(2.6 m/s at the exit, as t001), 5 % turbulence; collector 133 x 10 at z 0.6-10.6, 11 mm behind the plate"),
     # chamber checks (the chamber run's options, origin/claude/pareto-chamber-20261212 @ fdffba3d, chamber/options.csv);
     # the powder plane is taken 62.7 mm over the box floor as in FT-1's Saginaw box, 70 mm in the cube (estimates)
-    "OPT_T3_CH05": (lambda: dict(CASES["OPT_T3"][0](), chamber=dict(xh=250.0, y0=-200.0, y1=200.0, zt=137.0)), MAIN, IT3D,
+    "OPT_T3_CH05": (lambda: dict(CASES["OPT_T3"][0](), chamber=dict(xh=250.0, y0=-200.0, y1=200.0, zt=137.0)), LOWER, IT3D,
                     "OPT_T3 in the chamber run's roomier stock box, CH-05 (Hubbell-Wiegmann 20 x 16 x 8 in., about 500 x "
                     "400 x 200 inside): the flow along its 400 mm, 137 mm over the powder"),
-    "U45_D40_CH07": (lambda: dict(CASES["U45_D40"][0](), chamber=dict(xh=144.8, y0=-144.8, y1=144.8, zt=220.0)), MAIN, IT3D,
+    "U45_D40_CH07": (lambda: dict(CASES["U45_D40"][0](), chamber=dict(xh=144.8, y0=-144.8, y1=144.8, zt=220.0)), LOWER, IT3D,
                      "U45_D40 in the smallest box, CH-07 (FT-1V's 12 in. cube, 289.6 inside), 220 mm over the powder"),
     "OPT_BAR1": (lambda: F.spec("SLOT", "BAR1", w=128.0, h=5.0, z0=0.0, theta=0.0, gap=15.0, lpm=100.0, tu=0.05,
                                 col_z1=10.6, col_gap=11.0, col_z0=0.6), MAIN, IT3D,

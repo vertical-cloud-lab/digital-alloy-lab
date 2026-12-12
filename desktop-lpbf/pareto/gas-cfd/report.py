@@ -14,7 +14,7 @@ OUT = HERE / "out"
 SHOW = [("sheet_mean_3mm_m_s", "sheet 3 mm, mean (m/s)", 1, 2), ("sheet_min_3mm_m_s", "slowest (m/s)", 1, 2),
         ("share_plate_ge_2p5_3mm", "plate ≥ 2.5 m/s (%)", 100, 1), ("tau_max_plate_Pa", "peak shear, plate (Pa)", 1, 3),
         ("tau_p99_plate_Pa", "99th pct shear (Pa)", 1, 3), ("tau_max_build_Pa", "peak shear, build area (Pa)", 1, 3),
-        ("frac_plate_tau_gt_0p118", "plate over 0.118 Pa (%)", 100, 2), ("tau_max_upstream_Pa", "peak shear before the plate (Pa)", 1, 3),
+        ("frac_plate_tau_gt_0p118", "plate over 0.118 Pa (%)", 100, 2), ("tau_max_upstream_2mm_Pa", "peak shear before the plate, from 2 mm past the exit (Pa)", 1, 3),
         ("fume_caught", "fume caught (%)", 100, 1), ("spatter_back_on_build_AlSi10Mg", "AlSi10Mg spatter back on the part (%)", 100, 2),
         ("spatter_back_on_build_316L", "316L spatter back (%)", 100, 2), ("p_exit_total_Pa", "exit total pressure (Pa)", 1, 1)]
 

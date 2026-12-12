@@ -43,6 +43,8 @@ def metric_list(m: dict) -> dict:
         d["tau_mean_build_Pa"] = m["shear"]["build"]["mean"]
     if "gap_upstream" in m["shear"] and m["shear"]["gap_upstream"].get("max") is not None:
         d["tau_max_upstream_Pa"] = m["shear"]["gap_upstream"]["max"]
+    if m["shear"].get("gap_upstream_2mm", {}).get("max") is not None:
+        d["tau_max_upstream_2mm_Pa"] = m["shear"]["gap_upstream_2mm"]["max"]
     if "spatter" in m:
         for mat in ("AlSi10Mg", "316L"):
             d[f"spatter_back_on_build_{mat}"] = m["spatter"][mat]["mean_over_sizes"]["build"]

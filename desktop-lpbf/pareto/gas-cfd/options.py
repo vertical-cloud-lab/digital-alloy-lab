@@ -409,7 +409,7 @@ def fmt_metrics(hw: dict, st: dict | None, extra: dict | None = None) -> dict:
                 "tau_max_plate_Pa": ("gas_bed_shear_max_Pa", 1, 4), "tau_p99_plate_Pa": ("gas_bed_shear_p99_Pa", 1, 4),
                 "tau_mean_plate_Pa": ("gas_bed_shear_mean_Pa", 1, 4), "tau_max_build_Pa": ("gas_build_shear_max_Pa", 1, 4),
                 "frac_plate_tau_gt_0p118": ("gas_plate_share_over_0p118_Pa_pct", 100, 2),
-                "tau_max_upstream_Pa": ("gas_upstream_bed_shear_max_Pa", 1, 4),
+                "tau_max_upstream_2mm_Pa": ("gas_upstream_bed_shear_max_Pa", 1, 4),   # from 2 mm past the exit (gpost.py)
                 "fume_caught": ("gas_fume_caught_pct", 100, 1),
                 "spatter_back_on_build_AlSi10Mg": ("spatter_back_on_build_AlSi10Mg_pct", 100, 2),
                 "spatter_back_on_build_316L": ("spatter_back_on_build_316L_pct", 100, 2),

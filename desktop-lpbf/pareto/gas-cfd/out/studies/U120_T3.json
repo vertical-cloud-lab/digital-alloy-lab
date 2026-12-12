@@ -19,6 +19,7 @@
     "tau_max_build_Pa": 0.10421623568490263,
     "tau_mean_build_Pa": 0.06197611361019018,
     "tau_max_upstream_Pa": 0.14479119546772273,
+    "tau_max_upstream_2mm_Pa": 0.14479119546772273,
     "spatter_back_on_build_AlSi10Mg": 0.049777777777777775,
     "spatter_back_on_build_316L": 0.05777777777777778
    },
@@ -45,6 +46,7 @@
     "tau_max_build_Pa": 0.10566907243941495,
     "tau_mean_build_Pa": 0.06367981020422055,
     "tau_max_upstream_Pa": 0.15051029362769844,
+    "tau_max_upstream_2mm_Pa": 0.15051029362769844,
     "spatter_back_on_build_AlSi10Mg": 0.049777777777777775,
     "spatter_back_on_build_316L": 0.05533333333333333
    },
@@ -71,6 +73,7 @@
     "tau_max_build_Pa": 0.10529291858947669,
     "tau_mean_build_Pa": 0.06305565004373676,
     "tau_max_upstream_Pa": 0.1825229999468463,
+    "tau_max_upstream_2mm_Pa": 0.1825229999468463,
     "spatter_back_on_build_AlSi10Mg": 0.058777777777777776,
     "spatter_back_on_build_316L": 0.06077777777777778
    },
@@ -279,6 +282,18 @@
    "half_range_rel": 0.013509468166997276
   },
   "tau_max_upstream_Pa": {
+   "f_fine": 0.1825229999468463,
+   "f_medium": 0.15051029362769844,
+   "f_coarse": 0.14479119546772273,
+   "r21": 1.357,
+   "r32": 1.318,
+   "kind": "monotone",
+   "p": 5.015,
+   "f_ext": 0.19136633593884697,
+   "gci_fine": 0.06056316186573743,
+   "converging_ratio": 5.598
+  },
+  "tau_max_upstream_2mm_Pa": {
    "f_fine": 0.1825229999468463,
    "f_medium": 0.15051029362769844,
    "f_coarse": 0.14479119546772273,

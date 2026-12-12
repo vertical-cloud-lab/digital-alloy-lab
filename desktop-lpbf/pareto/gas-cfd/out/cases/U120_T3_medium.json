@@ -329,6 +329,14 @@
     58.0,
     -29.0
    ]
+  },
+  "gap_upstream_2mm": {
+   "max": 0.15051029362769844,
+   "at_max_xy_mm": [
+    58.0,
+    -29.0
+   ],
+   "from_full_strip": true
   }
  },
  "pressure": {
