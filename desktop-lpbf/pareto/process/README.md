@@ -111,7 +111,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      That set needs the laser's full 300 W (the in-focus one 297 W, 99 %). The controls run's `ftctl` (its README at
      `3cf27e23`) checks a program against the lower of the rating and the output measured at 100 %, so if the used
      unit measures under 300 W it refuses the set: run cube C's 90 % set instead (270 W at the laser, the same spot,
-     King 11.8, 12.7 cm³/h).
+     King 11.8, 12.7 cm³/h). A unit that measures under 270 W needs the sets recomputed at its measured power
+     (`process_pareto.py`).
      **Put the focus above the powder** (the plate farther from the lens), not below it. The spot is the same
      either way, but a stalled beam then reaches the deck and the box floor, 52.7 mm down, wider: at 0.86 times
      the irradiance the safety run's burn-through screening assumed (`nhz-300w.md`, focus on the powder), where
@@ -182,8 +183,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      400 W laser.
    - **The rows carry their optics for the gate.** A design merged onto `gate.baseline()`, as the optimizer's
      `gatelink` does, keeps FT-1's 254 mm and 5 mm unless it restates them (since 1.8 a design that states no optics
-     fails LAS-00). So the PR rows carry `focal_length_mm` (the sheets' EFL: 331.4 and 420.5 mm for the f = 330 and
-     420 lenses), `beam_diameter_mm`, `m2` and `wavelength_nm`, with the gate's panel number
+     fails LAS-00). So the PR rows carry `focal_length_mm` (the sheet's EFL, 331.4 mm, for the f = 330 lens; the
+     f = 420 lens row, LO-LENS-04, uses its 420.5), `beam_diameter_mm`, `m2` and `wavelength_nm`, with the gate's panel number
      (`gate18_panel_W_cm2_0p3m`).
    - **k now rests on LINOS's own figure, not an assumed principal plane.** The fast track's lens sheet gives no
      telecentricity, but its 980 nm twin does: the 4401-526 has the same housing, the first six of its seven
@@ -371,7 +372,7 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 | same, 2.5 mm collimator (`R300c`; fails gate 1.9's LAS-13 with LSI panels, §7) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
 | same, f = 330 lens (`R300f330`) | 99 µm | 15.7 | 123 W | 8.9 | 100 % |
 | same, f = 420 lens (fails gate 1.9's LAS-13 with LSI panels, §7) | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
-| same, 7.5 mm collimator or f = 160 | 51 / 48 µm | closed | — | 3.0 / 2.2 | — |
+| same, 7.5 mm collimator or f = 160 (both fail back reflection on the Ø40, §7) | 51 / 48 µm | closed | — | 3.0 / 2.2 | — |
 | YLR-200-AC (`R200`) | 76 µm | 9.1 | 75 W | 5.6 | 100 % |
 | YLM-400-AC + 48 V (`R400m`) | 73 µm | 12.8 | 192 W | 9.0 | 69 % |
 | QUBE AC 300 (`RQ300`) | 77 µm | 13.8 | 122 W | 8.6 | 100 % |
@@ -404,7 +405,7 @@ over its item pages even through the rig (08:58Z), so its three rows stay snippe
 
 **Heads.** The hurrySCAN 25 stays first: it is the only 25 mm head seen near $1,500, and its rating, XY2-100 and
 ±15 V supply match the fast track. The intelliSCAN III 20 is the one to buy if the head's water has to go: rated
-1 kW air-cooled, about the same price used, and faster, but it needs a 30/48 V supply, a new mount and the right
+1 kW air-cooled, listed new and open box for about the same price, and faster, but it needs a 30/48 V supply, a new mount and the right
 interface build.
 
 | Row | Head | Rating at 1064 nm | Interface, supply | Cost | Lead days | Safety | Source |

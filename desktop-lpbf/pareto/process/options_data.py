@@ -699,7 +699,7 @@ HEADS += [
              protocol="digital SL2-100 or XY2-100 Enhanced, by build (the listing's generic text names both and "
                       "'pairs directly with SCANLAB RTC5 or RTC6', not this unit's build: ask)",
              supply="30 or 48 V DC, 6 A max (SCANLAB; the listing's generic text: '+- 15V DC (max 6A) or a 30V/48V "
-                    "DC rail depending on the specific integration revision'; a supply is in the high cost)",
+                    "DC rail depending on the specific integration revision block'; a supply is in the high cost)",
              scan_angle_rad="+-0.35 optical, typical", beam_displacement_mm=25.25,
              mark_speed_m_s_f160=1.0, mark_speed_m_s_f254="1.59 (1.55 on the model's 0.05 m/s grid)",
              position_speed_m_s_f160=11.0, typical_field_mm_f160="60 x 60 (SCANLAB)",
