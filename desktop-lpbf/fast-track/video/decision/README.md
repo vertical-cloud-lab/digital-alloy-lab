@@ -4,25 +4,30 @@ A narrated video that compares the desktop LPBF fast track's options (the machin
 made, power and cooling in CB 154) on cost, dates, performance and risk. It ends with six configurations side by
 side and a recommendation.
 
-**Video:** https://youtu.be/KZq7omeYP78 (14:35, public, on the BYU Vertical Cloud Lab channel; uploaded 2026-12-12)
+**Video:** https://youtu.be/kzvd8kmrozY (14:54, public, on the BYU Vertical Cloud Lab channel; uploaded 2026-12-12)
+
+This is version 2. It replaces the first upload (`KZq7omeYP78`, 14:35), in which six statements were wrong, two of
+them in ways that matter (configuration F's dates, and what a 120 V laser needs from the room): see
+[Corrections in version 2](#corrections-in-version-2).
 
 **Chapters**
 
-- [0:00](https://youtu.be/KZq7omeYP78?t=0) The decision
-- [0:50](https://youtu.be/KZq7omeYP78?t=50) The machine, stage by stage
-- [3:03](https://youtu.be/KZq7omeYP78?t=183) The laser
-- [5:38](https://youtu.be/KZq7omeYP78?t=338) Power and cooling in CB 154
-- [6:21](https://youtu.be/KZq7omeYP78?t=381) The made parts
-- [8:12](https://youtu.be/KZq7omeYP78?t=492) The schedule from a Monday order
-- [9:12](https://youtu.be/KZq7omeYP78?t=552) What the simulations show
-- [10:58](https://youtu.be/KZq7omeYP78?t=658) What is still open, and the risks
-- [11:38](https://youtu.be/KZq7omeYP78?t=698) Six configurations and the recommendation
+- [0:00](https://youtu.be/kzvd8kmrozY?t=0) The decision
+- [0:50](https://youtu.be/kzvd8kmrozY?t=50) The machine, stage by stage
+- [3:03](https://youtu.be/kzvd8kmrozY?t=183) The laser
+- [5:35](https://youtu.be/kzvd8kmrozY?t=335) Power and cooling in CB 154
+- [6:32](https://youtu.be/kzvd8kmrozY?t=392) The made parts
+- [8:23](https://youtu.be/kzvd8kmrozY?t=503) The schedule from a Monday order
+- [9:23](https://youtu.be/kzvd8kmrozY?t=563) What the simulations show
+- [11:09](https://youtu.be/kzvd8kmrozY?t=669) What is still open, and the risks
+- [11:49](https://youtu.be/kzvd8kmrozY?t=709) Six configurations and the recommendation
 
 ## The six configurations, as the video shows them
 
-B is the base, and each other configuration changes one thing, so a difference has one cause. Costs are low to
-high, to the nearest $500 (bought parts with the monitoring set, made parts and stock, shop time at $65 an hour).
-First coupons are for an order on Monday, Dec 14, 2026, early to late end.
+A is the plan as written. B changes its parts route, C, D and E change B's laser, and F changes A's machine, so a
+difference has one cause. Costs are low to high, to the nearest $500 (bought parts with the monitoring set, made
+parts and stock, shop time at $65 an hour). First coupons are for an order on Monday, Dec 14, 2026, early to late
+end.
 
 | Configuration | Machine | Laser | Made parts | Cost | First coupons | cm³/h, Al / 316L | Three bars, with the dwell | Circuits, cooling | Oxygen, expected |
 |---|---|---|---|---|---|---|---|---|---|
@@ -31,12 +36,23 @@ First coupons are for an order on Monday, Dec 14, 2026, early to late end.
 | **C** 200 W first | FT-1 | used 200 W | flat, cut at rush | $44,000–62,500 | Jan 6 to Feb 3 | 10.7 / 6.5 | 5.5 h | 3, chiller | 100–1,000 ppm |
 | **D** 300 W on 120 V | FT-1 | used 300 W | flat, cut at rush | $44,500–62,000 | Jan 19 to Feb 8 (estimate) | 13.7 / 9.7 | 5.6 h | 2, no chiller | 100–1,000 ppm |
 | **E** New 500 W | FT-1 | new 500 W | flat, cut at rush | $41,500–59,500 + the laser | by quote | 10–14 / 7–10 | 5.5–5.6 h | 3, chiller | 100–1,000 ppm |
-| **F** Vacuum cube | FT-1V, vacuum cube | used 400 W | machined at BYU | $49,000–71,500 | Feb 5 to Apr 5 | 13.7 / 9.7 | cubes only | 4, chiller | under 100 ppm |
+| **F** Vacuum cube | FT-1V, vacuum cube | used 400 W | machined at BYU | $49,000–71,500 | Jan 20 to Feb 26 (estimate) | 13.7 / 9.7 | cubes only | 4, chiller | under 100 ppm |
 
 The rate is the build rate while scanning. "Three bars" is the time for three tensile bars in AlSi10Mg with the dwell
 that holds the plate within 10 K of 200 °C. "Circuits" counts what CB 154 has to provide: the laser's circuit, the
 machine's 120 V outlet, one for a chiller, and for F one more for the vacuum pump. The oxygen column is the expected
 level, not a simulation result.
+
+- **A 120 V laser (C, D) still needs a 20 A circuit of its own.** CB 154 has six 120 V 20 A circuits, each assigned
+  to an instrument, so the laser's is one of those if Facilities frees it, or a new single-pole circuit
+  ([`../../day0/cb154-facility.md`](../../day0/cb154-facility.md); section 4 of
+  [the 120 V sourcing report](../../sourcing/2026-12-11-120v-lasers.md)). That is a smaller job than the two-pole
+  208/240 V circuit, not no job.
+- **F's dates are an estimate on A's basis:** A's dates plus the 5 to 15 working days by which FT-1V's first coupons
+  follow FT-1's in `fast_track.py`'s schedule, with the cube ordered on the order day (`configs.cube_extra_wd()`).
+  That matches F's cost, which is for FT-1V built instead of FT-1. In the mock order schedule
+  ([`../../orders/out/stages.csv`](../../orders/out/stages.csv)) the cube is ordered only after FT-0's oxygen log,
+  and first coupons in the cube then come Feb 5 to Apr 5; the chart's note gives those dates too.
 
 **Recommendation: B.** Build FT-0 and grow it into FT-1 (the Ø40 bed first, the three-bar bed after its gas check),
 have the flat parts cut at OSH Cut's Priority Rush, and put two people in the shop for the first two weeks. Buy the
@@ -49,10 +65,10 @@ A different choice wins if:
 | If | Then |
 |---|---|
 | circuit 1PA-3,5 is not free, or the 400 W unit is gone | C: the 200 W on 120 V |
-| first coupons can wait 10 to 12 weeks for a new laser, with no chiller and no electrical work | D: the air-cooled 300 W |
+| first coupons can wait 10 to 12 weeks for a new laser, with no chiller and no two-pole circuit | D: the air-cooled 300 W |
 | a new laser with a warranty matters most | E: quote a PRC-made 500 W |
 | oxygen must stay under 100 ppm from the first build | F: the vacuum cube |
-| the shop has two people and no outside budget | A: machine every piece at BYU |
+| the shop has two people and no outside budget | A: machine every piece at BYU, about a week later |
 
 The full table, with what sets each date, the payment route and the main risk, is
 [`out/configurations.md`](out/configurations.md). Every number the video states is in
@@ -83,7 +99,7 @@ Nothing has been built or measured. Every number is a model result, a hand calcu
   piece is bought only where it arrives by its need date).
 - **Still estimates:** every 316L number; the share of the beam the plate absorbs (30 to 60 %); a new 300 W laser's
   lead time (10 to 12 weeks); the chiller's price ($1,000 to $2,500); the vacuum cube's oxygen level; the PRC
-  lasers' price, duty and lead time; the approvals' turnaround; and D's shipping time.
+  lasers' price, duty and lead time; the approvals' turnaround; D's shipping time; and F's dates.
 
 ## How it is built
 
@@ -139,3 +155,20 @@ gate on the final file, its loudness, and the whole track heard back.
   | FT-1V | 2, 18.2 s | 89.6 % to 94.6 % | 0 of 2 steps with a feature meet it: `ft1v-1` 71 % (92 % facing); `ft1v-2` 57 % (86 % facing) | 0 of 98 |
 
 - **What the clips do not show:** the hopper fades in at its place in FT-1 and FT-1T3 (no clear way in was found under the lid); FT-1's clip clamps the rod-end block before the stage comes in, where the model's order of work has the stage first; tubes, leads and cables fade in at the end of each clip.
+
+## Corrections in version 2
+
+The first upload (`KZq7omeYP78`, 2026-12-12 03:05 UTC, 14:35) was checked against its sources after it went up.
+Version 2 corrects six statements. None changes the recommendation.
+
+| What the first upload said | What the sources say | What changed |
+|---|---|---|
+| Configuration F's first coupons come Feb 5 to Apr 5, "about a month later" | Those are the mock order schedule's dates, where the cube is ordered only after FT-0's oxygen log. F's cost is for FT-1V built instead of FT-1. On that basis `fast_track.py`'s schedule puts it 5 to 15 working days after A: Jan 20 to Feb 26, an estimate | the date chart, its note and narration, the table, the description |
+| The 120 V lasers need "no new circuit" and "no electrical work" | A 120 V laser needs a 20 A circuit of its own, and CB 154's six are each assigned to an instrument. One must be freed, or a single-pole circuit added | the 120 V laser slide's title, the CB 154 slide, the cooling table's note, four narration passages, the Monday list |
+| "Configurations A to D all come to about $44,000 to $62,500" | A is $42,500 to $67,500 | the cost chart's narration |
+| "Only the vacuum cube adds $5,000 or more" | A's high end is also $5,000 over B's. The cube costs $5,000 to $9,000 more than B | the cost chart's title and narration |
+| The three PRC lasers "run on 220 volts" | one states 220 V, one 230 V ± 10 %, and one states no mains | the clause is dropped from the narration |
+| "B is the base, and each other one changes one thing" | F differs from B in the machine and in the parts route. It changes one thing in A | the configuration table's title and narration |
+
+The first upload stays public until someone with the channel's login sets it to private: the upload token cannot
+change a video's privacy.

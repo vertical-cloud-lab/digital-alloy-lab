@@ -76,22 +76,22 @@ Limits: at most 10 jumps a minute, 3% of frames jumping, a median steady run of 
 |---|---:|---:|---:|---:|---:|---|
 | The decision | 50 | 0.0 | 50.0 | 0.0% | 0.000 | pass |
 | The machine, stage by stage | 133 | 0.5 | 66.5 | 1.7% | 0.010 | pass |
-| The laser | 155 | 0.0 | 155.0 | 0.0% | 0.000 | pass |
-| Power and cooling in CB 154 | 43 | 0.0 | 43.0 | 0.0% | 0.000 | pass |
+| The laser | 152 | 0.0 | 152.0 | 0.0% | 0.000 | pass |
+| Power and cooling in CB 154 | 57 | 0.0 | 57.0 | 0.0% | 0.000 | pass |
 | The made parts | 111 | 0.0 | 111.0 | 0.0% | 0.000 | pass |
 | The schedule from a Monday order | 60 | 0.0 | 60.0 | 0.0% | 0.000 | pass |
 | What the simulations show | 106 | 0.0 | 106.0 | 0.0% | 0.000 | pass |
 | What is still open, and the risks | 40 | 0.0 | 40.0 | 0.0% | 0.000 | pass |
-| Six configurations and the recommendation | 177 | 0.0 | 176.9 | 0.0% | 0.000 | pass |
-| **Whole video** | 875 | 0.1 | 437.4 | 0.3% | 0.001 | pass |
+| Six configurations and the recommendation | 185 | 0.0 | 184.9 | 0.0% | 0.000 | pass |
+| **Whole video** | 894 | 0.1 | 446.9 | 0.3% | 0.001 | pass |
 
 ## The final file (`final_checks.py`)
 
-- `decision.mp4`: 874.87 s, 66.2 MB; video h264 High, 1920 x 1080, 30/1 fps, yuv420p; audio aac LC, 48000 Hz, 1 channel.
+- `decision.mp4`: 893.93 s, 67.1 MB; video h264 High, 1920 x 1080, 30/1 fps, yuv420p; audio aac LC, 48000 Hz, 1 channel.
 - **Loudness:** -16.3 LUFS integrated (the mix aims at -16), range 3.3 LU, true peak -0.9 dBFS.
 - **Black stretches of 0.3 s or more:** none.
-- **The whole track heard back** (faster-whisper base.en on the file's audio, against every passage in order): 2252 words heard for 2336 meant, match 0.952, 83 differences. Differences of four words or more: "c b one fifty four" heard as "cb 154"; "dollars j l c c n c" heard as "jlccnc". Speech ends at 874.7 s of 874.9 s.
+- **The whole track heard back** (faster-whisper base.en on the file's audio, against every passage in order): 2320 words heard for 2403 meant, match 0.953, 83 differences. Differences of four words or more: "c b one fifty four" heard as "cb154"; "dollars j l c c n c" heard as "jlccnc". Speech ends at 893.5 s of 893.9 s.
 
 ## The composed video
 
-`decision.mp4`: 26246 frames, 874.9 s at 30 fps, 1920x1080. Passages with estimated lengths: 0. Clips missing: none.
+`decision.mp4`: 26818 frames, 893.9 s at 30 fps, 1920x1080. Passages with estimated lengths: 0. Clips missing: none.
