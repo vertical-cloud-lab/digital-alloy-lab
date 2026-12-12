@@ -107,10 +107,11 @@ class GaussianProcessNetwork(Model):
 
         for k in range(self.n_nodes):
             if Y[k] is not None:
+                # Noise per point (n x m), broadcast over any leading fantasy dims of Y.
                 Yvar_k = (
                     Yvar[k]
                     if Yvar is not None and Yvar[k] is not None
-                    else torch.ones(Y[k].shape[1:], dtype=Y[k].dtype) * 1e-6
+                    else torch.full(Y[k].shape[-2:], 1e-6, dtype=Y[k].dtype)
                 )
                 # Ensure cache is populated before conditioning
                 _dummy = torch.rand(
@@ -119,8 +120,12 @@ class GaussianProcessNetwork(Model):
                     device=self.train_X[k].device,
                 )
                 _ = self.node_GPs[k].posterior(_dummy)
+                # Pass raw inputs: condition_on_observations applies the node GP's
+                # input transform itself (botorch/models/gpytorch.py:253 in BoTorch
+                # 0.17.2). Transforming here as well normalized the inputs twice
+                # (issue 343, mcmc_shapes_probe.py section F).
                 fantasy_model = self.node_GPs[k].condition_on_observations(
-                    X=self.node_GPs[k].transform_inputs(X[k]),
+                    X=X[k],
                     Y=Y[k],
                     noise=Yvar_k,
                 )
