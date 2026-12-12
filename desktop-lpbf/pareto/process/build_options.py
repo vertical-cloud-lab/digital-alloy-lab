@@ -155,11 +155,7 @@ def process_rows(res, therm):
                          back_reflection_nearest_mm=NEAREST[plate], back_reflection_k=r(k, 2),
                          focal_length_mm=fe, beam_diameter_mm=c["beam_mm"],
                          m2=LASER_OPTICS[laser][0], wavelength_nm=LASER_OPTICS[laser][1],
-                         gate18_panel_W_cm2_0p3m=round(D.panel_w_cm2(fe, c["beam_mm"], c["laser_W"],
-                                                                     *LASER_OPTICS[laser])),
-                         gate18_lsi_panels=("pass" if D.panel_w_cm2(fe, c["beam_mm"], c["laser_W"],
-                                                                   *LASER_OPTICS[laser]) <= D.GATE18_PANEL_W_CM2
-                                            else f"fail ({D.CATCH_OK})"),
+                         **D.panel_metrics(fe, c["beam_mm"], c["laser_W"], *LASER_OPTICS[laser]),
                          back_reflection_core_W=float(f"{br_core:.2e}"),
                          back_reflection_margin_mm=r(NEAREST[plate] - br_lim, 1))
                 Qsrc = Q10_SRC_EST.get(plate) or (therm or {}).get("source", {}).get(plate, "")
@@ -179,7 +175,7 @@ def process_rows(res, therm):
                                                f"{k:.2f}"
                                                + (" (under the 1 uW line)" if br_core < D.P_CORE_LIMIT else
                                                   " (over the 1 uW line: move the lens axis further off)")
-                                               + ". " + D.gate18_note(fe, c["beam_mm"], c["laser_W"],
+                                               + ". " + D.gate_note(fe, c["beam_mm"], c["laser_W"],
                                                                       *LASER_OPTICS[laser])),
                                  function_metrics=json.dumps(m, ensure_ascii=False),
                                  status=("simulation" if alloy == "AlSi10Mg" and plate not in Q10_SRC_EST

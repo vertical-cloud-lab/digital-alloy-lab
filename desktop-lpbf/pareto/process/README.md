@@ -34,8 +34,10 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
 - **Safety:** back reflection passes on every plate if the plates' offset from the lens axis stays along galvo 2
   (k = 0.60; measure it with the guide laser) and IPG's 5 mm beam reaches the head collimated (check the lens in the
   hurrySCAN's input turret). The safety gate's stalled-beam check passes every optic here with the baseline's or the
-  cube's aluminum beam catch. With the LSI hardwall's rated panels, f = 420 and the 2.5 mm collimator fail it, and
-  four chamber options' stainless catches fail it at 300 W with any optics.
+  cube's aluminum beam catch. Since gate 1.13 (11:25) it fails every optic here with the LSI hardwall's rated panels
+  at 0.3 m (FT-1's optics pass there only with a rating for a 2.6 mm or wider beam), and f = 420 and the 2.5 mm
+  collimator fail the bought Class 1 enclosure's panels too. Four chamber options' stainless catches fail it at
+  300 W with any optics.
 - **One option worth weighing:** an air-cooled intelliSCAN III 20 (rated 1 kW, ≈ $1,500, listed new and open box)
   takes the water off the head and is 10–11 % faster in the model, at the cost of a 30/48 V supply, a new mount
   (its Y mirror within 24 mm of the lens's first surface, for the back-reflection margin, and IPG's collimator in
@@ -231,25 +233,34 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
    - **Lens and beam choices:** the 7.5 mm collimator option fails (14.2 mm line, 18 mW at the Ø40's nearest
      point). An f = 160 lens fails (16.6 mm line). The 2.5 mm option and longer lenses pass back reflection with
      room to spare (the gate's panel check is next).
-   - **The stalled beam under the safety gate (LAS-13, the same in gates 1.8 to 1.12) depends on the optics too.**
+   - **The stalled beam under the safety gate (LAS-13) depends on the optics too, and gate 1.13 tightened it.**
      A longer lens or a smaller beam makes a narrower cone, which spreads more slowly past its focus, so a beam
-     stalled by a fault is more intense 0.3 m on. Against the safety run's LSI hardwall panels (rated 4,000 W/cm² for
-     100 s at 0.3 m), at 300 W: f = 254.4 gives 2,200 W/cm², f = 330 3,700 (passes by 7 %), and **f = 420 (6,000)
-     and the 2.5 mm collimator (8,800) fail**. A 5 mm beam passes up to f ≈ 343 mm. So with the LSI panels the beam
-     and the lens must pair up: a 5 mm beam passes both this and back reflection at the Ø40 on a lens of about
-     f = 238–343 mm, and a 2.5 mm beam on about f = 147–172 mm (no row pairs those two); the 7.5 mm beam fails one
-     or the other on any lens (k from `options_data.k_for`).
+     stalled by a fault is more intense 0.3 m on. Gates 1.8 to 1.12 compared a panel's 100 s rating with the beam's
+     peak irradiance. 1.13 (the safety run's `4aef4e99`, 11:25) multiplies it by EN 12254's beam-size factor: ratings
+     are tested with a 1 mm beam, and a wider beam is harder on a panel. At 300 W and 0.3 m, f = 254.4 counts as
+     12,600 W/cm² (2,200 at its peak), f = 330 15,500, f = 420 18,600 and the 2.5 mm collimator 21,600
+     (`options_data.panel_rating_w_cm2`, which gives the gate's `rating_irradiance_w_cm2` to the watt on every row).
+     - **The safety run's LSI hardwall panels (4,000 W/cm² for 100 s, tested with a 1 mm beam) now fail every optic
+       here at 0.3 m.** FT-1's f = 254.4 and 5 mm beam passes there only with a rating for a 2.6 mm or wider beam
+       (f = 330: 3.1 mm), or from 1.17 m past the focus; f = 420 and the 2.5 mm collimator fail at 0.3 m whatever
+       the test beam. The safety run asks LSI for the wider-beam rating.
+     - **The bought Class 1 enclosure's panels (`SAF-ENC-CLASS1-BOUGHT`, 17,000 W/cm²) pass f = 254.4 and f = 330
+       (by 9 %) but fail f = 420 and the 2.5 mm collimator** (so the `R300c` and `R300c40` routes). With them, a
+       5 mm beam passes both this and back reflection at the Ø40 on a lens of about f = 238–374 mm, and a 2.5 mm
+       beam on about f = 147–187 mm (no row pairs those two); the 7.5 mm beam fails back reflection on any lens
+       (k from `options_data.k_for`). Under 1.8 to 1.12 the LSI panels set those upper bounds, at f ≈ 343 and 172 mm.
    - **A thick-metal beam catch is screened on the power and the plate alone** (`guard_screen`), so with one that
      holds 300 W every optic here passes: the baseline's 6.35 mm aluminum (and the chamber options that keep it),
      the cube's 12.7 mm aluminum (CH-07) and CH-09's 6 mm stainless. **The 4.8 mm stainless of CH-08 and CH-10 and
      the 3 mm stainless of CH-12 and CH-15 fail LAS-13 at 300 W with any optics** (4.8 mm holds to 249 W and 3 mm to
-     141 W; the safety run's `out/sibling-chamber-gate.json`, now at 1.12). CH-09's 6 mm holds to 328 W, so it fails the
+     141 W; the safety run's `out/sibling-chamber-gate.json`, now at 1.13). CH-09's 6 mm holds to 328 W, so it fails the
      400 W laser. The chamber run's new portal options, CH-16 and CH-18, keep the re-sized beam catch and pass.
    - **The rows carry their optics for the gate.** A design merged onto `gate.baseline()`, as the optimizer's
      `gatelink` does, keeps FT-1's 254 mm and 5 mm unless it restates them (since 1.8 a design that states no optics
      fails LAS-00). So the PR rows carry `focal_length_mm` (the sheet's EFL, 331.4 mm, for the f = 330 lens; the f =
      420 lens row, LO-LENS-04, uses its 420.5), `beam_diameter_mm`, `m2` and `wavelength_nm`, with the gate's panel
-     number (`gate18_panel_W_cm2_0p3m`).
+     numbers (`panel_peak_W_cm2_0p3m`; 1.13's `gate113_panel_W_cm2_0p3m`, and its verdicts on both rated
+     enclosures).
    - **k now rests on LINOS's own figure, not an assumed principal plane.** The fast track's lens sheet gives no
      telecentricity, but its 980 nm twin does: the 4401-526 has the same housing, the first six of its seven
      focused back-reflex positions within 0.7 mm of the 288's (the seventh, far behind the lens, 6.8 mm off), and a
@@ -351,7 +362,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      **Take the expander off and mount IPG's collimator on the head.** With the expander fitted, the 5 mm beam
      becomes 8 mm, the spot in focus shrinks from 76 to 48 µm, and the 1 µW back-reflection line moves from 9.5 to
      15.2 mm, past the Ø40's nearest point (57 mW into the fiber's core there). The bars, T3 and Ø25 still pass, and
-     so does the gate's panel check (858 W/cm²). The older intelliSCAN 20 is rated 2,000 W air-cooled
+     the gate's panel figure falls (8,700 W/cm² under gate 1.13, against 12,600 with the 5 mm beam).
+     The older intelliSCAN 20 is rated 2,000 W air-cooled
      ([LO-HEAD-04](options.csv), ≈ $2,500; that listing wasn't on PicClick's mirror at 08:47Z). Of 31 intelliSCAN 20
      titles on PicClick's search page, 16 are the III generation; the cheapest, at $499, is listed "Won't Move In X",
      and the next is $899.
@@ -414,10 +426,12 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
 - **Pass each route's optics to the gate.** `gatelink.gate_design` merges onto `gate.baseline()`, so every design
   gets FT-1's 254 mm lens and 5 mm beam. For `R300c` and `R300c40` (2.5 mm beam) and `R300f330`, restate
   `laser.focal_length_mm` and `laser.beam_diameter_mm` from the row's metrics. The front's box and cube both use an
-  aluminum beam catch that holds 300 W (6.35 and 12.7 mm), so the verdicts don't change today, but `R300c` and
-  `R300c40` would fail with the LSI hardwall's rated panels. With a stainless catch the laser's power decides,
-  whatever the optics: CH-12's and CH-15's 3 mm fails every route, CH-08's and CH-10's 4.8 mm every route over
-  249 W, and CH-09's 6 mm the 400 W one (§7).
+  aluminum beam catch that holds 300 W (6.35 and 12.7 mm), so the verdicts don't change today. With rated panels
+  instead, gate 1.13 fails every route on the LSI hardwall's at 0.3 m (the 300 W routes on FT-1's optics pass
+  there only with a rating for a 2.6 mm or wider beam; `R200` 1.9 mm, `R300f330` 3.1 mm, `R400m` 3.3 mm), and
+  `R300c` and `R300c40` on the bought Class 1 enclosure's too (rows' `gate113_*` metrics, §7). With a stainless
+  catch the laser's power decides, whatever the optics: CH-12's and CH-15's 3 mm fails every route, CH-08's and
+  CH-10's 4.8 mm every route over 249 W, and CH-09's 6 mm the 400 W one (§7).
 - **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500, listed new and open box, air-cooled,
   rated 1 kW): with it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the
   hurrySCAN 25), 316L is unchanged, and with an air-cooled laser only the beam dump needs water, during power checks
@@ -461,9 +475,9 @@ is the build time and drift (answer 5) and the back-reflection margin (answer 7)
 | Route (rows) | Spot | AlSi10Mg rate | AlSi10Mg window | 316L rate | Laser load (Al) |
 |---|---:|---:|---:|---:|---:|
 | YLR-300-AC, f = 254.4, in focus (`R300`) | 76 µm | 13.7 | 123 W | 8.6 | 99 % |
-| same, 2.5 mm collimator (`R300c`; fails the gate's LAS-13 with LSI panels, §7) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
+| same, 2.5 mm collimator (`R300c`; fails the gate's LAS-13 with rated panels, even the bought Class 1 enclosure's, §7) | 152 µm | 14.4 | 113 W | 9.3 | 100 % |
 | same, f = 330 lens (`R300f330`) | 99 µm | 15.7 | 123 W | 8.9 | 100 % |
-| same, f = 420 lens (fails the gate's LAS-13 with LSI panels, §7) | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
+| same, f = 420 lens (fails the gate's LAS-13 with rated panels, even the bought Class 1 enclosure's, §7) | 126 µm | 17.1 | 113 W | 9.2 | 100 % |
 | same, 7.5 mm collimator or f = 160 (both fail back reflection on the Ø40, §7) | 51 / 48 µm | closed | — | 3.0 / 2.2 | — |
 | YLR-200-AC (`R200`) | 76 µm | 9.1 | 75 W | 5.6 | 100 % |
 | YLM-400-AC + 48 V (`R400m`) | 73 µm | 12.8 | 192 W | 9.0 | 69 % |

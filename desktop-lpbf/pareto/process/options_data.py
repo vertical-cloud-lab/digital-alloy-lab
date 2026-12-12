@@ -280,18 +280,24 @@ def br_r_limit(P=300.0, D=5.0, k=K_MIN):
     return (D / 2) / (2 * k) * math.sqrt(math.log(R_AL * T_ROUND * P / P_CORE_LIMIT))
 
 
-# The safety gate's stalled-beam check on rated panels (LAS-13; gate.py beam_irradiance_w_cm2 on
-# claude/pareto-safety-20261212, 1.8 at fc69da62, 1.9 at e4a70a13, 1.10 at 89f30fa4, 1.11 at 893b5678 and 1.12 at
-# 1fc2666f, the same figures): the peak irradiance of the focused beam 0.3 m past its focus, against the 100 s rating
-# of the LSI hardwall's panels (SAF-ENC-LSI-HARDWALL: 0.3 m, 4,000 W/cm2). A thick-metal beam catch is screened on the
-# power and the plate alone (guard_screen), whatever the optics: GUARD_PMAX_W. A design merged onto gate.baseline(),
-# as the optimizer's gatelink does, carries FT-1's 254 mm and 5 mm unless it restates them; since 1.8 a design that
-# states no optics fails LAS-00.
+# The safety gate's stalled-beam check on rated panels (LAS-13; gate.py on claude/pareto-safety-20261212). Gates 1.8
+# (fc69da62) to 1.12 (1fc2666f) compared a panel's 100 s rating with the peak irradiance of the focused beam 0.3 m past
+# its focus (beam_irradiance_w_cm2; panel_w_cm2 here). 1.13 (4aef4e99, from PR 419) multiplies it by EN 12254's
+# beam-size factor F(d) = d^1.2233 (d the beam's 1/e diameter in mm, held to 1-15 mm) over F of the rating's test beam
+# (1 mm unless the maker states one), never less than 1 (rating_irradiance_w_cm2; panel_rating_w_cm2 here, which gives
+# the same figures). The safety run's two rated enclosures, both 0.3 m from the focus: the LSI hardwall's sheets
+# (SAF-ENC-LSI-HARDWALL: 4,000 W/cm2 for 100 s, tested with a 1 mm beam), which 1.13 fails with FT-1's optics, and
+# the bought Class 1 enclosure's panels (SAF-ENC-CLASS1-BOUGHT: 17,000 W/cm2). A thick-metal beam catch is screened
+# on the power and the plate alone (guard_screen), whatever the optics: GUARD_PMAX_W. A design merged onto
+# gate.baseline(), as the optimizer's gatelink does, carries FT-1's 254 mm and 5 mm unless it restates them; since 1.8
+# a design that states no optics fails LAS-00.
 GATE18_PANEL_M, GATE18_PANEL_W_CM2 = 0.3, 4000.0
+CLASS1_PANEL_W_CM2 = 17000.0
+BEAM_SIZE_EXP, BEAM_SIZE_D_MM = 1.2233, (1.0, 15.0)
 # guard_screen's highest power for each beam catch the chamber options use (gate 1.9 at e4a70a13, unchanged in 1.10 at
-# 89f30fa4, 1.11 at 893b5678 and 1.12 at 1fc2666f; the safety run's out/sibling-chamber-gate.json, now at 1.12: CH-08,
-# CH-10, CH-12 and CH-15 fail LAS-13 at 300 W; CH-01 to CH-03 keep the baseline's; CH-16 and CH-18 keep the beam
-# catch)
+# 89f30fa4, 1.11 at 893b5678, 1.12 at 1fc2666f and 1.13 at 4aef4e99; the safety run's out/sibling-chamber-gate.json,
+# now at 1.13: CH-08, CH-10, CH-12 and CH-15 fail LAS-13 at 300 W; CH-01 to CH-03 keep the baseline's; CH-16 and
+# CH-18 keep the beam catch)
 GUARD_PMAX_W = (("6.35 mm aluminum (the baseline and most chamber options)", 1278.0),
                 ("12.7 mm aluminum (CH-07, the cube)", 3065.0), ("6 mm stainless (CH-09)", 328.0),
                 ("4.8 mm stainless (CH-08, CH-10)", 249.0), ("3 mm stainless (CH-12, CH-15)", 141.0))
@@ -299,12 +305,65 @@ CATCH_OK = "passes with the baseline's or the cube's aluminum beam catch"
 
 
 def panel_w_cm2(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, dist_m=GATE18_PANEL_M):
+    """The beam's peak irradiance dist_m past its focus (what gates 1.8 to 1.12 compared with a panel's rating)."""
     import math
     lam, f, w_in = lam_nm * 1e-9, f_mm * 1e-3, beam_mm * 1e-3 / 2
     w0 = m2 * lam * f / (math.pi * w_in)
     zr = math.pi * w0 ** 2 / (m2 * lam)
     w = w0 * math.sqrt(1 + (dist_m / zr) ** 2) * 100
     return 2 * P / (math.pi * w ** 2)
+
+
+def _size_factor(d_mm):
+    return min(max(d_mm, BEAM_SIZE_D_MM[0]), BEAM_SIZE_D_MM[1]) ** BEAM_SIZE_EXP
+
+
+def _diameter_1e_mm(peak_w_cm2, P):
+    import math
+    return math.sqrt(2) * math.sqrt(2 * P / (math.pi * peak_w_cm2)) * 10    # sqrt(2) x the 1/e2 radius
+
+
+def panel_rating_w_cm2(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, dist_m=GATE18_PANEL_M, test_beam_mm=1.0):
+    """What a panel's 100 s rating must cover under gate 1.13: the peak times F(d)/F(test beam), at least 1."""
+    peak = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm, dist_m)
+    return peak * max(1.0, _size_factor(_diameter_1e_mm(peak, P)) / _size_factor(test_beam_mm))
+
+
+def panel_test_beam_mm(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, rating=GATE18_PANEL_W_CM2):
+    """The narrowest test beam (1/e, mm, rounded up to 0.1) whose rating holds at 0.3 m under 1.13; None if none does
+    (the peak alone is over the rating)."""
+    import math
+    peak = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
+    if peak > rating:
+        return None
+    d = min(max(_diameter_1e_mm(peak, P), BEAM_SIZE_D_MM[0]), BEAM_SIZE_D_MM[1])
+    return max(1.0, math.ceil(10 * d * (peak / rating) ** (1 / BEAM_SIZE_EXP) - 1e-9) / 10)
+
+
+def panel_hold_m(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, rating=GATE18_PANEL_W_CM2):
+    """How far past the focus (m, rounded up to 0.01) a rating tested with a 1 mm beam holds under 1.13."""
+    import math
+    lo, hi = GATE18_PANEL_M, 50.0
+    if panel_rating_w_cm2(f_mm, beam_mm, P, m2, lam_nm, lo) <= rating:
+        return lo
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if panel_rating_w_cm2(f_mm, beam_mm, P, m2, lam_nm, mid) <= rating else (mid, hi)
+    return math.ceil(100 * hi) / 100
+
+
+def panel_metrics(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0, suffix=""):
+    """The rows' gate metrics: the peak (1.8 to 1.12), 1.13's figure and its verdicts on both rated enclosures."""
+    e = panel_rating_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
+    t = panel_test_beam_mm(f_mm, beam_mm, P, m2, lam_nm)
+    hold = panel_hold_m(f_mm, beam_mm, P, m2, lam_nm)
+    lsi = ("pass" if e <= GATE18_PANEL_W_CM2 else
+           (f"fail at 0.3 m with a 1 mm test beam ({CATCH_OK}); passes there with a rating for a {t:.1f} mm or "
+            f"wider beam, or from {hold:.2f} m with a 1 mm one" if t else
+            f"fail at 0.3 m whatever the test beam ({CATCH_OK}); holds from {hold:.2f} m with a 1 mm one"))
+    return {f"panel_peak_W_cm2_0p3m{suffix}": round(panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)),
+            f"gate113_panel_W_cm2_0p3m{suffix}": round(e), "gate113_lsi_panels": lsi,
+            "gate113_class1_bought_panels": "pass" if e <= CLASS1_PANEL_W_CM2 else f"fail ({CATCH_OK})"}
 
 
 def _and(xs):
@@ -319,11 +378,21 @@ def catch_note(P=300.0):
             f"optics: at {P:.0f} W, " + "; ".join(parts) + ".")
 
 
-def gate18_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
-    e = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
-    verdict = "passes" if e <= GATE18_PANEL_W_CM2 else "FAILS"
-    return (f"Gate 1.12 (LAS-13, as in 1.8 to 1.11): a stalled {P:.0f} W beam at f = {f_mm:g} mm with a {beam_mm:g} mm beam gives "
-            f"{e:,.0f} W/cm2 at 0.3 m, so it {verdict} with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s). "
+def gate_note(f_mm, beam_mm=5.0, P=300.0, m2=1.1, lam_nm=1070.0):
+    peak = panel_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
+    e = panel_rating_w_cm2(f_mm, beam_mm, P, m2, lam_nm)
+    t = panel_test_beam_mm(f_mm, beam_mm, P, m2, lam_nm)
+    hold = panel_hold_m(f_mm, beam_mm, P, m2, lam_nm)
+    lsi = ("passes with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s, tested with a 1 mm beam)"
+           if e <= GATE18_PANEL_W_CM2 else
+           "fails with the LSI hardwall's rated panels (4,000 W/cm2 for 100 s, tested with a 1 mm beam; "
+           + (f"it passes at 0.3 m with a rating for a {t:.1f} mm or wider beam, or from {hold:.2f} m past the focus)"
+              if t else f"no test beam passes it at 0.3 m; it passes from {hold:.2f} m past the focus)"))
+    c1 = "passes" if e <= CLASS1_PANEL_W_CM2 else "FAILS"
+    return (f"Gate 1.13 (LAS-13, with EN 12254's beam-size factor since 1.13): a stalled {P:.0f} W beam at "
+            f"f = {f_mm:g} mm with a {beam_mm:g} mm beam counts as {e:,.0f} W/cm2 at 0.3 m ({peak:,.0f} at its peak, "
+            f"which 1.8 to 1.12 compared), so it {lsi} and {c1} with the bought Class 1 enclosure's panels "
+            f"(17,000 W/cm2). "
             + catch_note(P) + " Restate focal_length_mm and beam_diameter_mm in the gate design.")
 
 
@@ -344,7 +413,7 @@ COLLIMATORS = [
                       br_r_1uW_mm=round(br_r_limit(300, 5.0), 1),
                       br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 5.0),
                       br_core_W_t3_nearest=br_core_w(NEAREST_MM["t3"], 300, 5.0),
-                      gate18_panel_W_cm2_0p3m_f254=round(panel_w_cm2(254.4, 5.0)), gate18_lsi_panels="pass"),
+                      **panel_metrics(254.4, 5.0, suffix="_f254")),
          status="datasheet", src="ipg_ylr_ds",
          notes="Included with the laser (IPG YLR sheet rev. 2/26). The design's spot."),
     dict(option_id="LO-COL-02", part="collimator",
@@ -352,11 +421,10 @@ COLLIMATORS = [
                      "the laser)",
          vendor="IPG Photonics (factory option)", part_numbers="YLR-SM affixed collimator, 2.5 mm", qty=1,
          cost=(0.0, 300.0, 1000.0), lead=(0, 0, 0), byu_hours=0.0, safety_pass="yes",
-         safety_notes=gate18_note(254.4, 2.5),
+         safety_notes=gate_note(254.4, 2.5),
          metrics=dict(beam_mm=2.5, spot_um_f254=spot_um(2.5), br_r_1uW_mm=round(br_r_limit(300, 2.5), 1),
                       br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 2.5),
-                      gate18_panel_W_cm2_0p3m_f254=round(panel_w_cm2(254.4, 2.5)),
-                      gate18_lsi_panels=f"fail ({CATCH_OK})"),
+                      **panel_metrics(254.4, 2.5, suffix="_f254")),
          status="estimate", src="ipg_ylr_ds",
          notes="Listed as an option on IPG's sheet; price difference unknown (ESTIMATE). Fixed at order: a used laser "
                "keeps the collimator it has. A 5 mm beam defocused gives the same spot without this option (process rows).",
@@ -368,10 +436,10 @@ COLLIMATORS = [
          safety_notes="Fails back reflection on the Ø40 as drawn: its nearest point (10 mm from the lens axis) couples "
                       "18 mW into the core at 300 W, over the 1 uW line, which sits at 14.2 mm for this beam (as "
                       "LO-KIT-02's 7.5-12 mm beam). The bars (16 mm) and the Ø25 (17.5 mm) clear it; the Ø40 would "
-                      "need its offset from the lens axis raised by about 4.2 mm. " + gate18_note(254.4, 7.5),
+                      "need its offset from the lens axis raised by about 4.2 mm. " + gate_note(254.4, 7.5),
          metrics=dict(beam_mm=7.5, spot_um_f254=spot_um(7.5), br_r_1uW_mm=round(br_r_limit(300, 7.5), 1),
                       br_core_W_d40_nearest=br_core_w(NEAREST_MM["d40"], 300, 7.5),
-                      gate18_panel_W_cm2_0p3m_f254=round(panel_w_cm2(254.4, 7.5)), gate18_lsi_panels="pass"),
+                      **panel_metrics(254.4, 7.5, suffix="_f254")),
          status="estimate", src="ipg_ylr_ds",
          notes="Smaller spot, narrower window at 300 W (process rows); a 7.5 mm beam also fills more of a 10 mm head's "
                "aperture.",
@@ -419,8 +487,7 @@ def lens_metrics(f_mm, field_mm, T=None, beam=5.0, P=300.0, k=None, k_note=None,
                 telecentricity_k_min=round(k, 2), br_r_1uW_mm=round(br_r_limit(P, beam, k), 1),
                 br_core_W_d40_nearest=float(f"{br_core_w(NEAREST_MM['d40'], P, beam, k):.2e}"),
                 br_core_W_t3_nearest=float(f"{br_core_w(NEAREST_MM['t3'], P, beam, k):.2e}"),
-                gate18_panel_W_cm2_0p3m=round(panel_w_cm2(fe, beam, P)),
-                gate18_lsi_panels="pass" if panel_w_cm2(fe, beam, P) <= GATE18_PANEL_W_CM2 else f"fail ({CATCH_OK})",
+                **panel_metrics(fe, beam, P),
                 **({"gate_focal_length_mm_efl": efl_mm} if efl_mm else {}),
                 **({"transmission": T} if T else {}), **({"telecentricity_basis": k_note} if k_note else {}))
 
@@ -728,8 +795,10 @@ HEADS += [
              photos="label 'intelliSCAN III 20', 1080 nm, no build shown; 'test passed' sticker dated 13.02.16; an "
                     "EOS 1:1.6 beam expander on the input (read 10:46Z)",
              with_eos_expander_8mm_beam="spot 47.7 um in focus; 1 uW line 15.2 mm at k 0.58; Ø40 5.7e-02 W (fails); "
-                                        "bars and T3 1.1e-07 W, Ø25 1.7e-09 W (pass); LAS-13 panel 858 W/cm2 (passes). "
-                                        "Take it off.",
+                                        "bars and T3 1.1e-07 W, Ø25 1.7e-09 W (pass); LAS-13 panels "
+                                        f"{panel_rating_w_cm2(254.4, 8.0):,.0f} W/cm2 under gate 1.13 "
+                                        f"({panel_w_cm2(254.4, 8.0):,.0f} at the peak), below the 5 mm "
+                                        f"beam's {panel_rating_w_cm2(254.4, 5.0):,.0f}. Take it off.",
              mark_speed_m_s_f160=1.0, mark_speed_m_s_f254="1.59 (1.55 on the model's 0.05 m/s grid)",
              position_speed_m_s_f160=11.0, typical_field_mm_f160="60 x 60 (SCANLAB)",
              drift="offset < 20 urad/K, gain < 15 ppm/K", repeatability_urad_rms=2, weight_kg=5.8,
@@ -762,7 +831,8 @@ HEADS += [
         "input, so the head most likely came from an EOS machine or its spares, and 'open box' may not mean unused. "
         "With the expander, IPG's 5 mm beam becomes 8 mm (spot 47.7 um in focus at f = 254.4), and the 1 uW line "
         "moves to 15.2 mm at k 0.58: the Ø40's nearest point (10 mm) gets 5.7e-02 W into the core, while the bars "
-        "and T3 (16 mm, 1.1e-07 W) and the Ø25 (17.5 mm, 1.7e-09 W) pass and the LAS-13 panel sees 858 W/cm2. "
+        "and T3 (16 mm, 1.1e-07 W) and the Ø25 (17.5 mm, 1.7e-09 W) pass, and the LAS-13 panels see "
+        f"{panel_rating_w_cm2(254.4, 8.0):,.0f} W/cm2 under gate 1.13, less than with the 5 mm beam. "
         "So the expander comes off and IPG's collimator mounts on the head (the new mount the CAD needs anyway; not "
         "priced here)."),
 ]
@@ -777,7 +847,8 @@ LENSES += [
     row("LO-LENS-03", "lens", "LINOS F-Theta-Ronar 4401-360-000-21, new (DigiKey): f = 330, max beam 16 mm, Last Time Buy",
         "DigiKey (US)", "Excelitas 4401-360-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
         "Longer lens: back-reflection line at 8.1 mm (k about 0.68, ESTIMATE: its sheet gives no telecentric error). "
-        + gate18_note(331.4) + " The margin there is 7 %.",
+        + gate_note(331.4) + f" The margin on the Class 1 enclosure's panels is "
+        f"{100 * (1 - panel_rating_w_cm2(331.4) / CLASS1_PANEL_W_CM2):.0f} %.",
         lens_metrics(330.0, "217 x 217 (sheet: EFL 331.4, +-18.7 deg)", efl_mm=331.4),
         "quote", "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
         "Read live on DigiKey's category page: $1,378.95, 4 in stock, Last Time Buy. The f = 330 route (process rows "
@@ -787,7 +858,7 @@ LENSES += [
         "and the beam tube change."),
     row("LO-LENS-04", "lens", "LINOS F-Theta-Ronar 4401-350-000-21, new (DigiKey): f = 420, Last Time Buy",
         "DigiKey (US)", "Excelitas 4401-350-000-21", listing(1378.95, 0.0, 0.0), LEAD_DK, 1.0, "yes",
-        "Back-reflection line at 7.4 mm (ESTIMATE: its sheet gives no telecentric error). " + gate18_note(420.5),
+        "Back-reflection line at 7.4 mm (ESTIMATE: its sheet gives no telecentric error). " + gate_note(420.5),
         lens_metrics(420.0, "291 x 291 (sheet: EFL 420.5, +-19.8 deg)", efl_mm=420.5), "quote",
         "https://www.digikey.com/en/products/filter/laser-optics-f-theta-lenses/1041", "2026-12-12T07:00Z",
         "Read live: $1,378.95, 11 in stock, Last Time Buy. 126 um spot: 17.1 cm3/h AlSi10Mg at 300 W. Its sheet "
