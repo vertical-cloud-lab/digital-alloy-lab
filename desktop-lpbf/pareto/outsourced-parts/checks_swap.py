@@ -9,6 +9,8 @@ its own axis (holes kept), for the states that carry the Ø40 bed.
     python desktop-lpbf/pareto/outsourced-parts/checks_swap.py <lane>     # lane: ft0 | ft1 | d40 | g-* | h-* | c-ft1v,
                                                                            # one per process
     python desktop-lpbf/pareto/outsourced-parts/checks_swap.py s-g|s-c    # sight lines, as drawn and swapped
+    python desktop-lpbf/pareto/outsourced-parts/checks_swap.py r-ft1|r-ft1v[-drawn]   # recoater and piston sweeps
+    python desktop-lpbf/pareto/outsourced-parts/checks_swap.py r-key      # FT-1V's gaps the swap could close
     python desktop-lpbf/pareto/outsourced-parts/checks_swap.py merge      # -> out/checks/checks_swap.json and .md
 
 The gusset lanes (g-s1, g-s2, g-ft0, g-ft1) check MK-09g cut from 3/8 in. plate at OSH Cut (oshcut_more.py): the two
@@ -18,13 +20,19 @@ trapezoid gussets over the input stack (y -100.6 and -15) drawn 8.0 thick become
 from 0.080 in. sheet at OSH Cut's inside radius on the model's mold lines, for mon_parts' square-cornered 2.0 boxes.
 The cube lane (c-ft1v) puts in oshcut_cube.py's pieces: flat_b's bent MK-08e (picked for FT-1; the cube shares it) with
 the flat MK-08f arm, and the bent MK-12b shield. It then sweeps the bracket and arm over the X-LSM100B's travel, with
-these pieces and as drawn (ft_checks.py's own recoater sweep is in its tail).
+these pieces and as drawn (ft_checks.py's own recoater sweep, which moves every recoater part, is lane r-ft1v).
 
 Each lane is ft_checks.py's own state run (interference with OpenCascade's exact booleans, the scanned-beam cone, the
-gas and vacuum lines, the fiber route), the same calls as fast-track/cad/out/checks.json's run r3; the sweeps, door,
-camera and gas tables (ft_checks.py's tail) are not re-run: none of them involves the substrate's rim. The tail's
-sight lines are (`s-g`, `s-c`): the share of the plate the layer camera sees and each light reaches, as drawn and then
-with the gussets (grown 1.525 on both faces), MK-15d as quoted and the cube's pieces swapped in.
+gas and vacuum lines, the fiber route), the same calls as fast-track/cad/out/checks.json's run r3. Two parts of
+ft_checks.py's tail are re-run, each as drawn and swapped. Its sight lines (`s-g`, `s-c`): the share of the plate the
+layer camera sees and each light reaches, with the gussets (grown 1.525 on both faces), MK-15d as quoted and the
+cube's pieces swapped in. Its recoater and piston sweeps for FT-1 and FT-1V (`r-ft1`, `r-ft1v`; `-drawn` for as
+drawn): the exact-boolean recoater sweep with its smallest gaps, the piston checks at the stroke's ends and the
+python-fcl sweeps, with MK-05-S, MK-15d as quoted (it rides the piston on the rod-end block) and, in FT-1V, the cube's
+pieces. Those lanes are slow (over 40 min each on a 4-core runner); `r-key` is the short form for FT-1V with every
+swap (11 min): each recoater part against the swapped shield, MK-15d and the substrate at three hopper positions, and
+MK-15d and the substrate against every static part at the stroke's ends. The rest of the tail (the door, tube removal,
+the bed swaps, the camera and gas tables) is not re-run.
 """
 from __future__ import annotations
 
@@ -45,6 +53,7 @@ G_T_DRAWN, G_T_NEW = 8.0, 25.4 * 3 / 8
 H_LANES = {"h-ft1": ("FT-1", "FT-1"), "h-ft1v": ("FT-1V", "FT-1V")}   # MK-15d as quoted at OSH Cut (oshcut_more.py)
 C_LANES = {"c-ft1v": ("FT-1V", "FT-1V")}   # the cube's flat pieces (oshcut_cube.py) with the bent MK-08e
 S_LANES = {"s-g": ("FT-0", "FT-1"), "s-c": ("FT-1V",)}   # sight lines (ft_checks' tail), as drawn and swapped
+R_LANES = {"r-ft1": "FT-1", "r-ft1v": "FT-1V"}   # the tail's recoater and piston sweeps; "<lane>-drawn" as drawn
 G_T_ENVELOPE = G_T_DRAWN + 2 * 1.525      # 1.525 more on both faces: covers the cut plate drilled toward either face
 CUBE_ARM = "Carriage bracket and arm (MK-08)"
 CUBE_SHIELD = "Stage shield (MK-12)"
@@ -398,6 +407,70 @@ def merge():
                "drilled toward either face) and MK-15d as quoted. `s-c`: FT-1V with the cube's flat pieces and the bent "
                "MK-08e. The substrate is left out of the scene in ft_checks itself, so MK-05-S can't change these.", "",
                "| state | hopper | seen by | as drawn (%) | swapped (%) |", "|---|---|---|---:|---:|"] + rows
+    out["sweep_lanes"] = {}
+    srows, grows = [], []
+    base = json.loads((CAD / "out" / "checks.json").read_text())["states"]     # run r3, as drawn
+    for name, st in R_LANES.items():
+        p1, p0 = OUTC / f"sweeps-{name}.json", OUTC / f"sweeps-{name}-drawn.json"
+        if not p1.exists():
+            continue
+        r1 = json.loads(p1.read_text())
+        if p0.exists():
+            r0, lab0 = json.loads(p0.read_text()), "as drawn"
+        else:
+            r0 = {k: base[st][k] for k in ("recoater_clashes", "recoater_gaps", "piston", "mesh")}
+            lab0 = "as drawn (checks.json r3)"
+        out["sweep_lanes"][name] = dict(swapped=r1, as_drawn=r0, as_drawn_from=lab0)
+        for lab, r in ((lab0, r0), ("swapped", r1)):
+            pis = r["piston"]
+            top, bot = pis.get("pz=+5", {}), pis.get("pz=-15", {})
+            n_pc = len(bot.get("clashes", [])) + len(top.get("clashes", []))
+            mr, mp = r["mesh"]["recoater"], r["mesh"]["piston"]
+            srows.append(f"| {st} | {lab} | {len(r['recoater_clashes'])} | {mr['n_contacts']} in {mr['poses']} poses | "
+                         f"{n_pc} | {mp['n_contacts']} in {mp['poses']} poses | "
+                         f"{top.get('block_top_below_gland_mm', '?')} | {bot.get('plate_bottom_above_deck_mm', '?')} | "
+                         f"{bot.get('rope_inside_bore', '?')} and {top.get('rope_inside_bore', '?')} |")
+        d0 = {(g["mover"], g["part"]): g for g in r0["recoater_gaps"]}
+        for g in r1["recoater_gaps"][:6]:
+            g0 = d0.get((g["mover"], g["part"]), {})
+            grows.append(f"| {st} | {g['mover'][:48]} | {g['part'][:48]} | {g0.get('min_gap_mm', '')} | "
+                         f"{g0.get('at_hx', '')} | {g['min_gap_mm']} | {g['at_hx']} |")
+        n0 = {(g["mover"], g["part"]): g for g in r0["mesh"]["piston"]["nearest"]}
+        for g in r1["mesh"]["piston"]["nearest"][:3]:
+            g0 = n0.get((g["mover"], g["part"]), {})
+            grows.append(f"| {st}, piston (fcl) | {g['mover'][:48]} | {g['part'][:48]} | {g0.get('min_dist_mm', '')} | "
+                         f"{g0.get('at', '')} | {g['min_dist_mm']} | {g['at']} |")
+    if srows:
+        md += ["", "## The recoater and piston sweeps (`r-ft1`, `r-ft1v`, each also `-drawn`)", "",
+               "ft_checks.py's own `recoater_sweep` (exact booleans at 13 hopper positions over the stage's travel), "
+               "`piston_checks` (the stroke's ends) and `mesh_sweeps` (python-fcl: the recoater in 2.5 mm steps, its "
+               "flexible rolling loop left out as ft_checks does, and the piston in 1 mm steps), run as drawn and with "
+               "MK-05-S, MK-15d as quoted and, in FT-1V, the cube's flat pieces with the bent MK-08e swapped in.", "",
+               "| state | run | recoater clashes | fcl recoater contacts | piston clashes | fcl piston contacts "
+               "| block top under the gland at the top (mm) | plate bottom over the deck at the bottom (mm) "
+               "| rope in the bore |", "|---|---|---:|---:|---:|---:|---:|---:|---|"] + srows
+        md += ["", "Smallest gaps, swapped against as drawn (the recoater's from the 13-position boolean sweep, at the "
+               "hopper's x; the piston's from fcl, at its z offset):", "",
+               "| state | mover | part | as drawn (mm) | at | swapped (mm) | at |",
+               "|---|---|---|---:|---:|---:|---:|"] + grows
+    kp = OUTC / "key-gaps.json"
+    if kp.exists():
+        k = json.loads(kp.read_text())
+        out["key_gaps"] = k
+        g0 = [g for g in base["FT-1V"]["recoater_gaps"] if g["part"] == CUBE_SHIELD and "rolling loop" in g["mover"]]
+        md += ["", "## FT-1V's key gaps with every swap (`r-key`)", "",
+               "FT-1V with MK-05-S, MK-15d as quoted and the cube's flat pieces with the bent MK-08e: every recoater "
+               "part against the bent MK-12b, MK-15d and the substrate with the hopper at the stage's travel ends and "
+               "the sweep's second position, then MK-15d and the substrate against every static part at the piston "
+               "stroke's ends (exact booleans and distances). As drawn, ft_checks' own recoater sweep (checks.json r3) "
+               "puts the vibration motor cable's rolling loop "
+               + (f"{g0[0]['min_gap_mm']} mm from the machined shield at x {g0[0]['at_hx']}" if g0 else "(not listed)")
+               + ". The names are the model's; the shapes are the swapped ones (the substrate is MK-05-S, Ø39.60).", "",
+               "| sweep | at | mover | part | common volume (mm3) | gap (mm) |", "|---|---|---|---|---:|---:|"]
+        for kk in ("recoater", "piston"):
+            for r in k[kk][:6]:
+                md.append(f"| {kk} | {r['at']} | {r['mover'][:60]} | {r['part'][:60]} | {r['volume_mm3']} | "
+                          f"{r['gap_mm']} |")
     gn = OUTC / "gusset_clearance.json"
     if gn.exists():
         g = json.loads(gn.read_text())
@@ -452,12 +525,101 @@ def sight(name):
     print(f"{name}: done in {res['wall_s']} s; pieces swapped: {len(seen)}")
 
 
+def sweeps(name):
+    """ft_checks.py's recoater sweep (exact booleans at 13 hopper positions, with the smallest gaps), piston checks
+    (the stroke's two ends) and python-fcl sweeps (recoater over its travel in 2.5 mm steps, piston over its stroke in
+    1 mm), for FT-1 or FT-1V: with MK-05-S, MK-15d as quoted and, in FT-1V, the cube's pieces (install_cube) swapped
+    in; `<lane>-drawn` runs the same calls as drawn -> out/checks/sweeps-<name>.json"""
+    drawn = name.endswith("-drawn")
+    st = R_LANES[name[:-len("-drawn")] if drawn else name]
+    sys.path.insert(0, str(CAD))
+    os.chdir(CAD)
+    import ft_model as M
+    import ft_checks as C
+    log = []
+    if not drawn:
+        install(M, log)
+        install_holddown(M, log)
+        if st == "FT-1V":
+            install_cube(M, log)
+    t0 = time.time()
+    c, g = C.recoater_sweep(st)
+    res = dict(lane=name, state=st, swapped=not drawn, recoater_clashes=c, recoater_gaps=g[:12])
+    print(f"{name}: recoater sweep {len(c)} clashes ({time.time() - t0:.0f} s)", flush=True)
+    res["piston"] = C.piston_checks(st)
+    print(f"{name}: piston checks ({time.time() - t0:.0f} s)", flush=True)
+    res["mesh"] = C.mesh_sweeps(st)
+    seen = {}
+    for e in log:
+        seen.setdefault((e["state"], e.get("bed"), e["name"], e.get("y"), e.get("y_top")), e)
+    res["swap_log"] = list(seen.values())
+    res["wall_s"] = round(time.time() - t0)
+    OUTC.mkdir(parents=True, exist_ok=True)
+    (OUTC / f"sweeps-{name}.json").write_text(json.dumps(res, indent=1, default=str))
+    print(f"{name}: done in {res['wall_s']} s; fcl {res['mesh']['recoater']['n_contacts']} / "
+          f"{res['mesh']['piston']['n_contacts']} contacts; pieces swapped: {len(seen)}")
+
+
+def key_gaps():
+    """the gaps the swap could close, without the full sweeps (`r-key`): FT-1V with MK-05-S, MK-15d as quoted and the
+    cube's pieces swapped in. Every recoater part against the bent MK-12b, MK-15d and the substrate, with the hopper at
+    the stage's two travel ends and the recoater sweep's second position (the as-drawn sweep's nearest gaps are at the
+    near end); then MK-15d and the substrate against every static part at the piston stroke's two ends. Exact common
+    volume and distance, ft_checks' joints and VOL_TOL -> out/checks/key-gaps.json"""
+    sys.path.insert(0, str(CAD))
+    os.chdir(CAD)
+    import ft_model as M
+    import ft_checks as C
+    log = []
+    install(M, log)
+    install_holddown(M, log)
+    install_cube(M, log)
+    st = "FT-1V"
+    rc = M.rc_of(st)
+    half = rc["travel"] / 2
+    picked = lambda n: n == CUBE_SHIELD or n.startswith("AE sensor hold-down") or n.startswith("Substrate disc")  # noqa
+    res, t0 = dict(state=st, recoater=[], piston=[]), time.time()
+
+    def pairs(movers, statics, key, pos):
+        for m_ in movers:
+            mbb = m_.shape.BoundingBox()
+            for s_ in statics:
+                if not C.bb_overlap(mbb, s_.shape.BoundingBox(), pad=15.0) or C.joint(m_.name, s_.name):
+                    continue
+                v = C.common_volume(m_.shape, s_.shape)
+                d = 0.0 if v > C.VOL_TOL else m_.shape.distance(s_.shape)
+                res[key].append(dict(at=pos, mover=m_.name, part=s_.name, volume_mm3=round(v, 2), gap_mm=round(d, 2)))
+    for hx in (rc["x0"] - half, rc["x0"] - half + 2 * half / 12, rc["x0"] + half):
+        parts = M.build(st, hx=hx)
+        pairs([p for p in parts if p.group == "recoater"],
+              [p for p in parts if p.group != "recoater" and picked(p.name)], "recoater", f"hx={hx:.1f}")
+        print(f"r-key: hopper at x {hx:.1f} ({time.time() - t0:.0f} s)", flush=True)
+    for pz in (M.P["pz_bot"], M.P["pz_top"]):
+        parts = M.build(st, pz=pz)
+        pairs([p for p in parts if p.group == "piston" and picked(p.name)],
+              [p for p in parts if p.group != "piston"], "piston", f"pz={pz:+.0f}")
+        print(f"r-key: piston at z {pz:+.0f} ({time.time() - t0:.0f} s)", flush=True)
+    for k in ("recoater", "piston"):
+        res[k].sort(key=lambda r: r["gap_mm"])
+    seen = {}
+    for e in log:
+        seen.setdefault((e["state"], e.get("bed"), e["name"], e.get("y"), e.get("y_top")), e)
+    res["swap_log"], res["wall_s"] = list(seen.values()), round(time.time() - t0)
+    OUTC.mkdir(parents=True, exist_ok=True)
+    (OUTC / "key-gaps.json").write_text(json.dumps(res, indent=1, default=str))
+    print(f"r-key: done in {res['wall_s']} s; nearest: {res['recoater'][:2]} {res['piston'][:2]}")
+
+
 if __name__ == "__main__":
     arg = sys.argv[1] if len(sys.argv) > 1 else ""
     if arg in LANES or arg in G_LANES or arg in H_LANES or arg in C_LANES:
         lane(arg)
     elif arg in S_LANES:
         sight(arg)
+    elif arg.removesuffix("-drawn") in R_LANES:
+        sweeps(arg)
+    elif arg == "r-key":
+        key_gaps()
     elif arg == "g-near":
         gusset_near()
     elif arg == "merge":

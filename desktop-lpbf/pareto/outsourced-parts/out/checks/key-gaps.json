@@ -1,0 +1,683 @@
+{
+ "state": "FT-1V",
+ "recoater": [
+  {
+   "at": "hx=-45.8",
+   "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 0.19
+  },
+  {
+   "at": "hx=-37.3",
+   "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 0.19
+  },
+  {
+   "at": "hx=55.8",
+   "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 0.19
+  },
+  {
+   "at": "hx=-45.8",
+   "mover": "Carriage bracket and arm (MK-08)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 1.65
+  },
+  {
+   "at": "hx=-37.3",
+   "mover": "Carriage bracket and arm (MK-08)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 1.65
+  },
+  {
+   "at": "hx=55.8",
+   "mover": "Carriage bracket and arm (MK-08)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 1.65
+  },
+  {
+   "at": "hx=-45.8",
+   "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 2.4
+  },
+  {
+   "at": "hx=-37.3",
+   "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 2.4
+  },
+  {
+   "at": "hx=55.8",
+   "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 2.4
+  },
+  {
+   "at": "hx=-45.8",
+   "mover": "X-LSM carriage",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 3.09
+  },
+  {
+   "at": "hx=-37.3",
+   "mover": "X-LSM carriage",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 3.09
+  },
+  {
+   "at": "hx=55.8",
+   "mover": "X-LSM carriage",
+   "part": "Stage shield (MK-12)",
+   "volume_mm3": 0.0,
+   "gap_mm": 3.09
+  },
+  {
+   "at": "hx=-37.3",
+   "mover": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+   "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "volume_mm3": 0.0,
+   "gap_mm": 9.76
+  },
+  {
+   "at": "hx=-37.3",
+   "mover": "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+   "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "volume_mm3": 0.0,
+   "gap_mm": 20.92
+  },
+  {
+   "at": "hx=-37.3",
+   "mover": "Carriage bracket and arm (MK-08)",
+   "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "volume_mm3": 0.0,
+   "gap_mm": 32.43
+  },
+  {
+   "at": "hx=-45.8",
+   "mover": "Carriage bracket and arm (MK-08)",
+   "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "volume_mm3": 0.0,
+   "gap_mm": 36.7
+  }
+ ],
+ "piston": [
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Well block, \u00d840.00 bore (MK-03)",
+   "volume_mm3": 0.0,
+   "gap_mm": 0.2
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Well block, \u00d840.00 bore (MK-03)",
+   "volume_mm3": 0.0,
+   "gap_mm": 0.2
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Cord clamp (MK-08)",
+   "volume_mm3": 0.0,
+   "gap_mm": 3.7
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+   "volume_mm3": 0.0,
+   "gap_mm": 3.95
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Silicone-cord blade, 3 mm, 46 long",
+   "volume_mm3": 0.0,
+   "gap_mm": 4.2
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Rod gland plate, 2 O-rings (MK-07)",
+   "volume_mm3": 0.0,
+   "gap_mm": 5.26
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Slot nozzle 45 x 4 mm (MK-11)",
+   "volume_mm3": 0.0,
+   "gap_mm": 7.2
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Exhaust collector (MK-11)",
+   "volume_mm3": 0.0,
+   "gap_mm": 7.2
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+   "volume_mm3": 0.0,
+   "gap_mm": 7.87
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Cube bottom plate P108171, bored for the rod gland (MK-14)",
+   "volume_mm3": 0.0,
+   "gap_mm": 7.88
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+   "volume_mm3": 0.0,
+   "gap_mm": 8.1
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+   "volume_mm3": 0.0,
+   "gap_mm": 8.1
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+   "volume_mm3": 0.0,
+   "gap_mm": 8.58
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Silicone-cord blade, 3 mm, 46 long",
+   "volume_mm3": 0.0,
+   "gap_mm": 15.96
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Slot nozzle 45 x 4 mm (MK-11)",
+   "volume_mm3": 0.0,
+   "gap_mm": 16.64
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Exhaust collector (MK-11)",
+   "volume_mm3": 0.0,
+   "gap_mm": 16.64
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+   "volume_mm3": 0.0,
+   "gap_mm": 17.37
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",
+   "volume_mm3": 0.0,
+   "gap_mm": 25.92
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Carriage bracket and arm (MK-08)",
+   "volume_mm3": 0.0,
+   "gap_mm": 28.49
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",
+   "volume_mm3": 0.0,
+   "gap_mm": 29.95
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "volume_mm3": 0.0,
+   "gap_mm": 32.16
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "volume_mm3": 0.0,
+   "gap_mm": 32.16
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Carriage bracket and arm (MK-08)",
+   "volume_mm3": 0.0,
+   "gap_mm": 42.7
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "T-slot base and support rails",
+   "volume_mm3": 0.0,
+   "gap_mm": 66.35
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "T-slot base and support rails",
+   "volume_mm3": 0.0,
+   "gap_mm": 66.76
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Ideal Vacuum 12 in. Cube frame P107540",
+   "volume_mm3": 0.0,
+   "gap_mm": 69.78
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Cube O-rings P108428 (6, Viton)",
+   "volume_mm3": 0.0,
+   "gap_mm": 78.95
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Ideal Vacuum 12 in. Cube frame P107540",
+   "volume_mm3": 0.0,
+   "gap_mm": 80.18
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)",
+   "volume_mm3": 0.0,
+   "gap_mm": 84.51
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Cube O-rings P108428 (6, Viton)",
+   "volume_mm3": 0.0,
+   "gap_mm": 91.81
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Cube plate screws, 1/4-20 x 5/16 in. SHCS (5 x 16, hardware kit P108176)",
+   "volume_mm3": 0.0,
+   "gap_mm": 96.16
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "KF-25 bulkhead U-clamps P108102 with their #10 screws",
+   "volume_mm3": 0.0,
+   "gap_mm": 112.7
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "KF-25 bulkhead U-clamps P108102 with their #10 screws",
+   "volume_mm3": 0.0,
+   "gap_mm": 113.26
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "volume_mm3": 0.0,
+   "gap_mm": 114.43
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "volume_mm3": 0.0,
+   "gap_mm": 114.43
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+   "volume_mm3": 0.0,
+   "gap_mm": 114.86
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "KF-25 ports: centering rings P101243 and mating flanges (pump, Pirani, argon, exhaust, 2 electrical)",
+   "volume_mm3": 0.0,
+   "gap_mm": 116.05
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+   "volume_mm3": 0.0,
+   "gap_mm": 148.02
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+   "volume_mm3": 0.0,
+   "gap_mm": 150.19
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+   "volume_mm3": 0.0,
+   "gap_mm": 159.17
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+   "volume_mm3": 0.0,
+   "gap_mm": 161.96
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+   "volume_mm3": 0.0,
+   "gap_mm": 162.44
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+   "volume_mm3": 0.0,
+   "gap_mm": 164.36
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Gantry uprights",
+   "volume_mm3": 0.0,
+   "gap_mm": 186.48
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Gantry uprights",
+   "volume_mm3": 0.0,
+   "gap_mm": 186.48
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+   "volume_mm3": 0.0,
+   "gap_mm": 214.07
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Gantry braces: a diagonal per side, two knee braces at the back",
+   "volume_mm3": 0.0,
+   "gap_mm": 217.9
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+   "volume_mm3": 0.0,
+   "gap_mm": 220.08
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Gantry braces: a diagonal per side, two knee braces at the back",
+   "volume_mm3": 0.0,
+   "gap_mm": 222.11
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+   "volume_mm3": 0.0,
+   "gap_mm": 222.94
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+   "volume_mm3": 0.0,
+   "gap_mm": 223.75
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+   "volume_mm3": 0.0,
+   "gap_mm": 224.59
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+   "volume_mm3": 0.0,
+   "gap_mm": 225.75
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Gantry uprights",
+   "volume_mm3": 0.0,
+   "gap_mm": 227.02
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Gantry uprights",
+   "volume_mm3": 0.0,
+   "gap_mm": 227.02
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+   "volume_mm3": 0.0,
+   "gap_mm": 227.98
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+   "volume_mm3": 0.0,
+   "gap_mm": 233.49
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+   "volume_mm3": 0.0,
+   "gap_mm": 235.46
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+   "volume_mm3": 0.0,
+   "gap_mm": 238.09
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+   "volume_mm3": 0.0,
+   "gap_mm": 258.99
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)",
+   "volume_mm3": 0.0,
+   "gap_mm": 258.99
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+   "volume_mm3": 0.0,
+   "gap_mm": 312.46
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+   "volume_mm3": 0.0,
+   "gap_mm": 315.64
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+   "volume_mm3": 0.0,
+   "gap_mm": 316.15
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
+   "volume_mm3": 0.0,
+   "gap_mm": 324.38
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Head cooling water out hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 334.76
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Head cooling water out hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 334.8
+  },
+  {
+   "at": "pz=+5",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Head cooling water in hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 340.61
+  },
+  {
+   "at": "pz=-15",
+   "mover": "AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)",
+   "part": "Head cooling water in hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 340.64
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Head purge air hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 361.35
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Head purge air hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 361.35
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Head cooling water out hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 367.96
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Head cooling water out hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 367.96
+  },
+  {
+   "at": "pz=-15",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Head cooling water in hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 374.66
+  },
+  {
+   "at": "pz=+5",
+   "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "part": "Head cooling water in hose, \u00d86 PU (L7)",
+   "volume_mm3": 0.0,
+   "gap_mm": 374.66
+  }
+ ],
+ "swap_log": [
+  {
+   "state": "?",
+   "name": "MK-15d",
+   "y_top": 25.6,
+   "vol_model": 1580.7,
+   "vol_quoted": 1539.0,
+   "outside_model_mm3": 25.71
+  },
+  {
+   "state": "FT-1V",
+   "bed": null,
+   "name": "Substrate disc \u00d839.8 x 6 (MK-05)",
+   "d_old": 39.8,
+   "d_new": 39.6,
+   "vol_old": 7368.7,
+   "vol_new": 7293.9
+  },
+  {
+   "state": "FT-1V",
+   "name": "Carriage bracket and arm (MK-08)",
+   "y": null,
+   "xc": -45.8,
+   "z_powder_plane": 13.34,
+   "vol_model": 33196.2,
+   "vol_flat": 28107.3,
+   "outside_model_mm3": 1275.3
+  },
+  {
+   "state": "FT-1V",
+   "name": "Stage shield (MK-12)",
+   "y": null,
+   "z_deck_top": -39.37,
+   "vol_model": 11702.1,
+   "vol_flat": 10751.4,
+   "outside_model_mm3": 85.5
+  }
+ ],
+ "wall_s": 674
+}

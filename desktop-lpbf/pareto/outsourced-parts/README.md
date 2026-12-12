@@ -178,25 +178,29 @@ All prices below are vendor quotes read Dec 9–12, 2026, for a Monday Dec 14 or
    - the bought, polished MK-06 rods;
    - PEEK, which JLCCNC doesn't stock (MK-27b, MK-27d);
    - single-pointed SM1 or C-mount threads, which JLCCNC asks to settle with its support (MK-19b, MK-21a, MK-20c).
-7. **Nothing collides.** With the simplified pieces swapped in, `ft_checks.py`'s state runs find 0 clashes and 0
-   beam hits in FT-0, FT-1 and FT-1 on the Ø40 bed ([`out/checks/checks_swap.md`](out/checks/checks_swap.md)).
-   The only simplified piece whose finished shape changes is the substrate disc, Ø39.60 instead of Ø39.80. The
-   others leave BYU as drawn once BYU has drilled the holes the vendor skipped. The 3/8″ gussets also give 0
-   clashes and 0 beam hits in S1, S2, FT-0 and FT-1, but centered on the drawn plane they come within 0.49 mm of
-   the flange-to-beam angle bracket and 0.86 mm of the head's plug keep-out (1.25 and 1.62 as drawn). Drilling
-   the edge holes 4.0 mm from the face toward that part, instead of on the plate's mid-plane, puts all the extra
-   1.5 mm on the open side and keeps every drawn gap. Both gussets are then the same part, one mounted flipped.
-   That matters only for OSH Cut's 3/8″ plate: the pick is now SendCutSend's 5/16″, the drawn thickness.
-   MK-15d as quoted (bent sheet on the model's mold lines, below) gives 0 clashes and 0 beam hits in FT-1 and
-   FT-1V. So do the cube's flat pieces in FT-1V (573 parts). That lane also swaps in the bent 1/4″ 304 carriage
-   bracket, MK-08e: it is FT-1's pick, and the cube shares it. Swept over the X-LSM100B's full travel (13
-   positions), the bracket and arm touch nothing. Their nearest part is the bent shield, 1.65 mm away, against
-   1.35 mm with the machined bracket and shield. That gap is with the bracket bent at R6.35 as drawn; the flat
+7. **Nothing collides.** With the simplified pieces swapped in, `ft_checks.py`'s state runs find 0 clashes and 0 beam
+   hits in FT-0, FT-1 and FT-1 on the Ø40 bed ([`out/checks/checks_swap.md`](out/checks/checks_swap.md)). The only
+   simplified piece whose finished shape changes is the substrate disc, Ø39.60 instead of Ø39.80. The others leave BYU
+   as drawn once BYU has drilled the holes the vendor skipped. The 3/8″ gussets also give 0 clashes and 0 beam hits in
+   S1, S2, FT-0 and FT-1, but centered on the drawn plane they come within 0.49 mm of the flange-to-beam angle bracket
+   and 0.86 mm of the head's plug keep-out (1.25 and 1.62 as drawn). Drilling the edge holes 4.0 mm from the face toward
+   that part, instead of on the plate's mid-plane, puts all the extra 1.5 mm on the open side and keeps every drawn gap.
+   Both gussets are then the same part, one mounted flipped. That matters only for OSH Cut's 3/8″ plate: the pick is now
+   SendCutSend's 5/16″, the drawn thickness. MK-15d as quoted (bent sheet on the model's mold lines, below) gives 0
+   clashes and 0 beam hits in FT-1 and FT-1V. So do the cube's flat pieces in FT-1V (573 parts). That lane also swaps in
+   the bent 1/4″ 304 carriage bracket, MK-08e: it is FT-1's pick, and the cube shares it. Swept over the X-LSM100B's
+   full travel (13 positions), the bracket and arm touch nothing. Their nearest part is the bent shield, 1.65 mm away,
+   against 1.35 mm with the machined bracket and shield. That gap is with the bracket bent at R6.35 as drawn; the flat
    study puts it at about 1.3 mm with OSH Cut's own R11.2 bend. ft_checks' sight lines (from its tail) don't move
    either: the share of the plate the layer camera sees and each light reaches is the same to 0.1 % as drawn and
    swapped, at both hopper parks, in FT-0, FT-1 and FT-1V. That was checked with the gussets grown 1.525 mm on both
    faces, which covers the edge holes drilled toward either face (`s-g`, `s-c` in
-   [`out/checks/checks_swap.md`](out/checks/checks_swap.md)).
+   [`out/checks/checks_swap.md`](out/checks/checks_swap.md)). With every swap in FT-1V, the moving parts still touch
+   nothing (`r-key`, from ft_checks' recoater and piston sweeps). The vibration motor cable's rolling loop clears the
+   bent MK-12b by 0.19 mm at both travel ends, the same as the machined shield as drawn. That is with the 0.036″ sheet
+   drawn; SendCutSend's 0.030″ moves a face by at most 0.15 mm, so the gap stays open, and the loop is a flexible cable.
+   MK-15d as quoted rides the piston 5.26 mm under the rod gland plate at the top of the stroke, and MK-05-S leaves 0.2
+   mm to the bore at both ends of it.
 
 ## Fresh quotes
 
@@ -315,7 +319,7 @@ a diamond saw and a drill, as the fab plan already had them.
 | SendCutSend's configurator for the five flat pieces only OSH Cut had priced: rows from the recorded reads, on each piece's OSH Cut row (`shots <dir>` brings the screenshots in) | [`sendcutsend_more.py`](sendcutsend_more.py) | `out/sendcutsend_options.csv`, [`out/sendcutsend/`](out/sendcutsend/) |
 | every route | [`options.py`](options.py) | [`options.csv`](options.csv) |
 | best route per piece, the schedule sweep, the bundle rows (run after `options.py`) | [`best.py`](best.py) | [`out/best.md`](out/best.md), `out/best.csv`, `out/best_tradeoff.csv`, `out/best_bundles.csv`, the `MP-bundle-*` rows of `options.csv` |
-| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`); the cube's flat pieces with the bent MK-08e, and a sweep of the bracket over the stage's travel (`c-ft1v`); sight lines as drawn and swapped (`s-g`, `s-c`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
+| interference and beam with the swap; the 3/8″ gussets (lanes `g-*`, `g-near`); MK-15d as quoted (`h-*`); the cube's flat pieces with the bent MK-08e, and a sweep of the bracket over the stage's travel (`c-ft1v`); sight lines as drawn and swapped (`s-g`, `s-c`); FT-1V's moving parts against the swapped pieces (`r-key`) | [`checks_swap.py`](checks_swap.py) | [`out/checks/`](out/checks/) |
 
 Run them in that order. The quotes themselves were run with
 `desktop-lpbf/analysis/outsourcing/xometry/xometry_quote.py batch <manifest> <batch>` and `leads`.
@@ -407,11 +411,14 @@ Run them in that order. The quotes themselves were run with
   flatness instead of 0.02. The O₂ monitor and a leak-down test at FT-0 would show a leak. MK-05-S's Ø39.60 substrate
   leaves 0.2 mm a side in the Ø40.00 bore instead of 0.1 mm. The heater plate guides it and the rope seals below it, but
   more powder will sit in the gap.
-- **`ft_checks.py` was re-run for its states and its sight lines** (interference, beam, gas lines, fiber; the
-  camera's and lights' view of the plate), not the rest of its tail (the recoater and piston sweeps, door, tube
-  removal, bed swaps, gas tables). None of those touches the substrate's rim or the gussets over the input stack,
-  and the other simplified pieces finish as drawn. The one piece that moves with the recoater, the cube's bent
-  bracket and flat arm, got a sweep of its own (`c-ft1v`, above).
+- **`ft_checks.py` was re-run for its states and its sight lines** (interference, beam, gas lines, fiber; the camera's
+  and lights' view of the plate). Its recoater and piston sweeps were re-run in short form for FT-1V with every swap
+  (`r-key`): each recoater part against the swapped shield, MK-15d and the substrate at three hopper positions, and
+  MK-15d and the substrate against every static part at the stroke's ends. The full sweeps (`r-ft1`, `r-ft1v`, 13
+  boolean positions and the fcl sweeps) were started but took longer than the run had left. The rest of the tail (door,
+  tube removal, bed swaps, gas tables) wasn't re-run. A smaller substrate can't add a contact in those, the picked
+  gussets are as drawn, and the other simplified pieces finish as drawn. MK-15d as quoted and the cube's flat pieces
+  haven't been through them.
 - **Xometry proposed tube cutting** for MK-10a-S and the MK-06a rods when they were uploaded. Neither can take it:
   MK-10a needs a Ø92 counterbore for the flange's spigot and ends square within 0.1, and MK-06a needs faced,
   polished ends for its rod seal. Both stay on a lathe (the quotes were set to CNC).

@@ -63,6 +63,25 @@ ft_checks.py's `sight_lines` (from its tail), run in one process as drawn and th
 | FT-1V | hopper at the left park (hx -33.6) | MON2 lights | 0.0 | 0.0 |
 | FT-1V | hopper at the left park (hx -33.6) | MON3 lights | 90.8 | 90.8 |
 
+## FT-1V's key gaps with every swap (`r-key`)
+
+FT-1V with MK-05-S, MK-15d as quoted and the cube's flat pieces with the bent MK-08e: every recoater part against the bent MK-12b, MK-15d and the substrate with the hopper at the stage's travel ends and the sweep's second position, then MK-15d and the substrate against every static part at the piston stroke's ends (exact booleans and distances). As drawn, ft_checks' own recoater sweep (checks.json r3) puts the vibration motor cable's rolling loop 0.19 mm from the machined shield at x -45.8. The names are the model's; the shapes are the swapped ones (the substrate is MK-05-S, Ø39.60).
+
+| sweep | at | mover | part | common volume (mm3) | gap (mm) |
+|---|---|---|---|---:|---:|
+| recoater | hx=-45.8 | Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0. | Stage shield (MK-12) | 0.0 | 0.19 |
+| recoater | hx=-37.3 | Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0. | Stage shield (MK-12) | 0.0 | 0.19 |
+| recoater | hx=55.8 | Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0. | Stage shield (MK-12) | 0.0 | 0.19 |
+| recoater | hx=-45.8 | Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 0.0 | 1.65 |
+| recoater | hx=-37.3 | Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 0.0 | 1.65 |
+| recoater | hx=55.8 | Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 0.0 | 1.65 |
+| piston | pz=-15 | Substrate disc Ø39.8 x 6 (MK-05) | Well block, Ø40.00 bore (MK-03) | 0.0 | 0.2 |
+| piston | pz=+5 | Substrate disc Ø39.8 x 6 (MK-05) | Well block, Ø40.00 bore (MK-03) | 0.0 | 0.2 |
+| piston | pz=+5 | Substrate disc Ø39.8 x 6 (MK-05) | Cord clamp (MK-08) | 0.0 | 3.7 |
+| piston | pz=-15 | Substrate disc Ø39.8 x 6 (MK-05) | Well-block heaters, 4 x Ø6 x 20, 50 W | 0.0 | 3.95 |
+| piston | pz=+5 | Substrate disc Ø39.8 x 6 (MK-05) | Silicone-cord blade, 3 mm, 46 long | 0.0 | 4.2 |
+| piston | pz=+5 | AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5) | Rod gland plate, 2 O-rings (MK-07) | 0.0 | 5.26 |
+
 Nearest parts to each trapezoid gusset that it doesn't bolt to (`g-near`, exact distances; the same in S1, S2, FT-0 and FT-1). "Cut, one side" keeps the drawn face next to the nearest part where it is and puts all 1.525 mm on the other face, with the M5 edge holes drilled 4.0 mm from the kept face instead of on the plate's mid-plane:
 
 | gusset at y | nearest part | drawn, 8.0 thick | cut, centered | cut, one side | grown toward |
