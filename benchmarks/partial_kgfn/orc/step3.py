@@ -165,9 +165,17 @@ def result_path(out: Path, args) -> Path:
     return out / args.family / f"q{args.q}" / f"{args.method}{tag}_seed{args.seed}.json"
 
 
+def install_problem(args: argparse.Namespace) -> None:
+    if args.dummies:
+        from benchmarks.partial_kgfn.orc.highdim import install_highdim
+
+        install_highdim(args.dummies)
+
+
 def stage_run(args: argparse.Namespace) -> None:
     out = Path(args.out)
     mb.OUT = out  # initial fits (init/seedN.json) and optimum.json are read from here
+    install_problem(args)
     path = result_path(out, args)
     if path.exists() and not args.force:
         print(f"skip {path} (exists)")
@@ -205,6 +213,7 @@ def stage_init(args: argparse.Namespace) -> None:
     """Initial design and NUTS fit for each seed, cached as ``init/seedN.json``."""
     out = Path(args.out)
     mb.OUT = out
+    install_problem(args)
     prob = mb.problem()
     for seed in args.seeds:
         t0 = time.perf_counter()
@@ -219,6 +228,8 @@ def main() -> None:
     common.add_argument("--warmup", type=int, default=128)
     common.add_argument("--samples", type=int, default=64)
     common.add_argument("--thinning", type=int, default=8)
+    common.add_argument("--dummies", type=int, default=0,
+                        help="irrelevant inputs added to each root node (highdim.ManuHD); 0 is Manu")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="stage", required=True)
     r = sub.add_parser("run", parents=[common])

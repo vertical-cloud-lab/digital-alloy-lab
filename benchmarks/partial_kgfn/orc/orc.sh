@@ -68,10 +68,12 @@ submit)
     init)
         shift 3
         seeds="$*"
+        o="out/${OUTNAME:-step3}"
+        mkdir -p "$RUN/$o/init"
         sbatch "${common[@]}" --job-name=dal343-init --cpus-per-task="${CPUS:-12}" --mem="${MEM:-48G}" \
             --time="${TIME:-00:30:00}" --wrap "cd $RUN && source venv/bin/activate && export PYTHONPATH=$d OMP_NUM_THREADS=1 && ulimit -c 0 && \
-for s in $seeds; do python -m benchmarks.partial_kgfn.orc.step3 init --out out/step3 --seeds \$s > out/step3/init/fit_seed\$s.log 2>&1 & done; wait; \
-sed -i -e \"s#\$HOME#~#g\" -e \"s#\\b\$USER\\b#<user>#g\" out/step3/init/fit_seed*.log; ls out/step3/init | wc -l"
+for s in $seeds; do python -m benchmarks.partial_kgfn.orc.step3 init --out $o --seeds \$s ${EXTRA:-} > $o/init/fit_seed\$s.log 2>&1 & done; wait; \
+sed -i -e \"s#\$HOME#~#g\" -e \"s#\\b\$USER\\b#<user>#g\" $o/init/fit_seed*.log; ls $o/init | wc -l"
         ;;
     step3)
         fam="${4:?FAMILY}"; array="${5:?ARRAY}"; dep="${6:-}"
