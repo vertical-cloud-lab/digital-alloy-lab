@@ -1,0 +1,35 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object controlDict;
+}
+application buoyantSimpleFoam;
+startFrom latestTime;
+startTime 0;
+stopAt endTime;
+endTime 1600;
+deltaT 1;
+writeControl timeStep;
+writeInterval 250;
+purgeWrite 0;
+writeFormat ascii;
+writePrecision 7;
+writeCompression off;
+timeFormat general;
+runTimeModifiable true;
+functions
+{
+    preCICE_Adapter { type preciceAdapterFunctionObject; libs ("libpreciceAdapterFunctionObject.so"); }
+    wallHeatFlux { type wallHeatFlux; libs (fieldFunctionObjects); patches (bed floor walls nozzle collector);
+                   executeControl timeStep; executeInterval 1; writeControl writeTime; log false; }
+    bedQ    { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name bed; operation areaIntegrate;
+              fields (wallHeatFlux); writeFields false; writeControl timeStep; writeInterval 5; log false; }
+    bedT    { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name bed; operation areaAverage;
+              fields (T); writeFields false; writeControl timeStep; writeInterval 5; log false; }
+    outletT { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name outlet; operation areaAverage;
+              fields (T); writeFields false; writeControl timeStep; writeInterval 5; log false; }
+    outletTm { type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name outlet; operation weightedAreaAverage;
+              weightField phi; fields (T); writeFields false; writeControl timeStep; writeInterval 5; log false; }
+}

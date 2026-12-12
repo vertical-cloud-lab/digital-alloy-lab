@@ -1,0 +1,151 @@
+{
+ "case": "idle",
+ "inputs": {
+  "h_built_mm": 0.0,
+  "h_built": 0.0,
+  "laser_W": 0.0,
+  "q_plate_W": 31.3,
+  "q_block_W": 77.2
+ },
+ "coupling": "preCICE 3.5.0 Robin-Robin (Sink-Temperature + Heat-Transfer-Coefficient both ways), nearest-neighbor mapping; window = 5 buoyantSimpleFoam iterations (deltaT 1) = one CalculiX *HEAT TRANSFER, DIRECT increment, densities x0.01; scheme in precice-config.xml",
+ "interface_heat_W": {
+  "fluid_side_wallHeatFlux": 24.281,
+  "solid_side_film": 24.487,
+  "sign": "positive = heat from the bed top into the gas; whole bed = 2 x half model"
+ },
+ "interface_T_C": {
+  "area_mean_solid": 199.395,
+  "max_solid_node": 200.256,
+  "area_mean_fluid_face": 199.434,
+  "solid_time_s": 1000.0
+ },
+ "solid_probe_T_C": {
+  "substrate_top_center": {
+   "T": 199.511,
+   "node": 16545,
+   "xyz_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "block_TC": {
+   "T": 199.998,
+   "node": 8094,
+   "xyz_m": [
+    0.0600666667,
+    0.0,
+    -0.021
+   ]
+  }
+ },
+ "fluid_outlet_T_C": {
+  "area_mean": 59.685,
+  "mass_flow_weighted_mean": 52.956
+ },
+ "convergence": {
+  "windows_compared": 50,
+  "interface_heat_change_W": 0.007,
+  "probe_change_K": {
+   "substrate_top_center": 0.0353,
+   "block_TC": 0.0369
+  },
+  "converged_by_criterion": true,
+  "probe_history_C": {
+   "substrate_top_center": [
+    [
+     100.0,
+     187.191
+    ],
+    [
+     200.0,
+     195.76
+    ],
+    [
+     300.0,
+     198.376
+    ],
+    [
+     400.0,
+     199.171
+    ],
+    [
+     500.0,
+     199.394
+    ],
+    [
+     600.0,
+     199.447
+    ],
+    [
+     700.0,
+     199.466
+    ],
+    [
+     800.0,
+     199.485
+    ],
+    [
+     900.0,
+     199.504
+    ],
+    [
+     1000.0,
+     199.511
+    ]
+   ],
+   "block_TC": [
+    [
+     100.0,
+     189.164
+    ],
+    [
+     200.0,
+     196.704
+    ],
+    [
+     300.0,
+     199.003
+    ],
+    [
+     400.0,
+     199.699
+    ],
+    [
+     500.0,
+     199.892
+    ],
+    [
+     600.0,
+     199.933
+    ],
+    [
+     700.0,
+     199.952
+    ],
+    [
+     800.0,
+     199.971
+    ],
+    [
+     900.0,
+     199.993
+    ],
+    [
+     1000.0,
+     199.998
+    ]
+   ]
+  }
+ },
+ "windows": 200,
+ "coupling_iterations_per_window": 1,
+ "fluid_iterations_net": 1000,
+ "wall_time_s": 759.3,
+ "last_export": "Solid-Faces-Solid.dt200.csv",
+ "one_way": {
+  "Q_gas_top_W": 24.457,
+  "T_sub_C": 200.0,
+  "T_blockTC_C": 200.0
+ }
+}

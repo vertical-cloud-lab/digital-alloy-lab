@@ -1,0 +1,8 @@
+participants:
+    Solid:
+        interfaces:
+        - faces-mesh: Solid-Faces
+          patch: bed
+          read-data: [Sink-Temperature-Fluid, Heat-Transfer-Coefficient-Fluid]
+          write-data: [Sink-Temperature-Solid, Heat-Transfer-Coefficient-Solid]
+precice-config-file: ../precice-config.xml
