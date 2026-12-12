@@ -34,6 +34,7 @@ It extends the study in [`../README.md`](../README.md).
 | [`vendor/laser-optics/`](vendor/laser-optics/) | #348: the laser source and beam path redrawn from drawings, listing photos and, for the beam dump, its maker's CAD (`lo_parts.py`, used by `ft_model.py` in every state; `lo_parts.py step` → `out/lo-*.step`), each part's grade and source ([`FIDELITY.md`](vendor/laser-optics/FIDELITY.md)), `fetch_sources.py` (URL + sha256 of every drawing, datasheet and photo, fetched to `/tmp`), `lo_render.py` → [`../img/lo-*.png`](../img/) (each part before and after), `lo_mass.py` → [`vendor/laser-optics/out/mass.md`](vendor/laser-optics/out/mass.md) (what MK-09 carries: 9.67 kg, not the FEA's 7.14), and `lo_keepouts.py` → [`vendor/laser-optics/out/keepouts.md`](vendor/laser-optics/out/keepouts.md) (where the head's and the laser's plugs and hoses go, for #352, and the room the laser's back and the fiber take behind the bench: 179 mm), and `lo_vendor_cad.py` → [`vendor/laser-optics/out/vendor_cad.md`](vendor/laser-optics/out/vendor_cad.md) (the dump against Standa's STEP, fetched to `/tmp`: its M8 × 1.25 ports, IoU 0.995) |
 | [`ft_doser.py`](ft_doser.py) | #363: FT-1's planned upgrade, #354's doser line on its fixed bridge, drawn with `build("FT-1", bed="t3", doser=True)` ([below](#the-merged-model-363-2026-12-10-the-doser-bridge-the-dumps-glands-and-what-is-still-open)) |
 | [`out/grades.md`](out/grades.md) | #363: every part the six reconstructions' `FIDELITY.md` files still grade C or D, with why and what would raise it |
+| [`ft_cooling.py`](ft_cooling.py) → `out/ft-cooling.step`, [`out/cooling-route.json`](out/cooling-route.json), [`../img/cad-cooling.png`](../img/cad-cooling.png), [`../img/cad-cooling-skid.png`](../img/cad-cooling-skid.png) | #411: the building chilled-water option, a skid on a drip tray under the laser and its insulated route from the atomizer's chilled-water valves (the room layout is assumed; [`../cooling/README.md`](../cooling/README.md)) |
 | `out/ft-0.step`, `out/ft-1.step`, `out/ft-1v.step`, `out/ft-1-thorlabs.step` | the machines as STEP assemblies |
 
 ```bash
@@ -49,6 +50,8 @@ python desktop-lpbf/fast-track/cad/ft_progression.py                # out/progre
 python desktop-lpbf/fast-track/cad/ft_cassette.py                   # out/cassette.*  (~6 min)
 python desktop-lpbf/fast-track/cad/ft_cassette.py estimates         # adds the estimated openings (~2 min)
 python desktop-lpbf/fast-track/cad/ft_head_service.py               # out/head-service.*  (~2 min)
+python desktop-lpbf/fast-track/cad/ft_cooling.py                    # out/ft-cooling.step, out/cooling-route.json (then re-run cooling/cooling.py)
+xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_cooling.py render   # img/cad-cooling*.png
 python desktop-lpbf/fast-track/cad/ft_checks.py gantry four_post_braced_front_g4b,four_post_braced_front_g4   # ~9 min
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_render.py
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_render.py gantry_g4   # img/cad-gantry-g4.png
