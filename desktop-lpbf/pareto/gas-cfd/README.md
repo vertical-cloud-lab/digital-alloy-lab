@@ -71,7 +71,29 @@ Every number below is from a three-mesh study in [`out/studies/`](out/studies/);
    So the three-bar bed's peak, which the repo left at 0.11–0.14 Pa, is 0.115 Pa over the bars and 0.13–0.14 Pa
    on the plate's margins. That holds in this reduced model, whose fix-2 sheet is 8–9 % slower than the repo's
    full-CAD run (see Limits).
-5. **Other plates.** (running)
+5. **Other plates.**
+   - **Single bar** (112 × 21 plate, one 104 × 13 blank; the sweep's best nozzle with the collector 30 mm closer;
+     [`OPT_BAR1`](out/studies/OPT_BAR1.json), the three lower meshes): the whole plate is at 2.5 m/s (2.64–2.65 m/s
+     mean). It peaks at 0.076 / 0.078 / 0.081 Pa, catches all the fume, and 0.5–1.3 % of the AlSi10Mg spatter falls
+     back on the bar.
+   - **Ø40, FT-1's flat MK-11 parts at 27 L/min** ([`U45_D40`](out/studies/U45_D40.json)):
+     - 0.066–0.068 Pa over the Ø30 build area (the repo's full-CAD run: 0.064–0.070 Pa), and 0.079 / 0.082 /
+       0.088 Pa at the plate's rim beside the slot's ends, rising with the mesh;
+     - 96–98 % of the fume caught, and 2.3–3.0 % of the spatter back on the build area;
+     - but the even exit runs at 2.46 m/s, so the sheet is 2.18–2.26 m/s and none of the plate reaches 2.5 m/s in
+       this model. The repo's run of the real nozzle gives 2.63 m/s.
+   - **The same parts at 32.4 L/min** ([`GAS-D40-MK11-OSHCUT-32`](options.csv); the repo's higher-flow case;
+     [`U45_D40_32`](out/studies/U45_D40_32.json), the three lower meshes). Only the regulator changes:
+     - the sheet is 2.69–2.71 m/s, with 90–92 % of the plate and 99–100 % of the build area at 2.5 m/s;
+     - the build area peaks at 0.085–0.088 Pa, under 0.094 Pa;
+     - the rim reaches 0.099 / 0.101 / 0.113 Pa, rising with the mesh;
+     - 97–98 % of the fume is caught, and 1.1–1.8 % of the spatter falls back on the build area.
+   - **The Ø25 sleeve in the Ø40 well**, read from the same flows over the Ø24.8 plate:
+     - at 27 L/min ([`U45_D25`](out/studies/U45_D25.json)), 0.066–0.068 Pa and 98–100 % of the fume, but
+       2.23–2.30 m/s;
+     - at 32.4 L/min ([`U45_D25_32`](out/studies/U45_D25_32.json)), all of the plate at 2.5 m/s (2.72–2.75 m/s),
+       0.085–0.088 Pa, all the fume, and 0.3–0.6 % of the spatter back.
+   - **The sweep's recipe on the Ø40** ([`OPT_D40`](out/studies/OPT_D40.json)): (running)
 6. **Chambers.** (running)
 
 ![Wall shear on the bed for the current slot, the even slot and the sweep's best, fine meshes](out/fig_shear_T3.png)
@@ -104,10 +126,10 @@ prices are expected costs with Provo tax, and the rows marked `estimate` in the 
 | `GAS-BAR1-OPT-DMLS` | BAR1 | 207 | 16 | 100.0 | 0.081 / 0.071 | 100 | 100.0 | 1.1 | 2.0 | yes |
 | `GAS-D40-MK11-OSHCUT` | D40 | 110 | 5 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
 | `GAS-D40-MK11-XOMETRY` | D40 | 540 | 10 | 27.0 | 0.088 / 0.067 | 0 | 97.9 | 2.7 | 1.5 | yes |
-| `GAS-D40-MK11-OSHCUT-32` | D40 | 110 | 5 | 32.4 | running |  |  |  |  | yes |
+| `GAS-D40-MK11-OSHCUT-32` | D40 | 110 | 5 | 32.4 | 0.113 / 0.088 | 92 | 97.9 | 1.8 | 2.0 | yes |
 | `GAS-D40-OPT-OSHCUT` | D40 | 164 | 7 | 43 | running |  |  |  |  | yes |
 | `GAS-D25-MK11-OSHCUT` | D25 | 110 | 5 | 27.0 | 0.067 / 0.066 | 0 | 100.0 | 0.9 | 1.5 | yes |
-| `GAS-D25-MK11-OSHCUT-32` | D25 | 110 | 5 | 32.4 | running |  |  |  |  | yes |
+| `GAS-D25-MK11-OSHCUT-32` | D25 | 110 | 5 | 32.4 | 0.088 / 0.086 | 100 | 100.0 | 0.6 | 2.0 | yes |
 | `GAS-D25-OPT-OSHCUT` | D25 | 164 | 7 | 43 | running |  |  |  |  | yes |
 <!-- /options-table -->
 
@@ -204,8 +226,11 @@ one with [`surrogate.py`](surrogate.py):
   [`gas_spatter.py`](../../fast-track/analysis/configurations/gas_spatter.py): 10–150 µm AlSi10Mg and 316L droplets at 1–10 m/s, seed 20261211, 18,000
   launches), counted when it lands back on the build area.
 - **Three meshes for every reported case** ([`study.py`](study.py), [`cases.py`](cases.py)): mesh factors 1.4,
-  1.0 and 0.71 (coarse, medium, fine; the fine has about 2.6 times the medium's cells), each finer mesh started
-  from the coarser one's solution, every field averaged over its last 150–500 iterations. The grid convergence index
+  1.0 and 0.71 (coarse, medium, fine; the fine has about 2.4 times the medium's cells). The flat fans and the cases
+  added late in the run (the single bar, the Ø40 variants, the widened slot and the chamber checks) use 1.96, 1.4
+  and 1.0 (xcoarse, coarse, medium) to fit the six hours. Each finer mesh starts from the coarser one's solution,
+  and every field is averaged over its last 150–500 iterations. The Ø25 is the Ø40's flow read over the smaller plate
+  ([`study.repost_plate`](study.py)). The grid convergence index
   (Celik et al. 2008, [`gci.py`](gci.py)) is given where the three values converge monotonically, with the last
   change smaller than the one before and an observed order of 0.5–6. Oberkampf & Roy's more conservative GCI
   (safety factor 3) is given next to it. Otherwise the three values are shown as a band. The 2D knife uses
@@ -236,7 +261,9 @@ residuals and y+):
 | [`REF_T3`](out/studies/REF_T3.json) | coarse / medium / fine | 202 / 485 / 1179 | 0.140 / 0.128 / 0.132 | oscillates | 67 / 71 / 75 | not converging | 98.1 / 98.4 / 99.0 | not converging |
 | [`U120_T3`](out/studies/U120_T3.json) | coarse / medium / fine | 198 / 453 / 1131 | 0.110 / 0.118 / 0.122 | GCI 2.9 %; 11 % Roy | 73 / 75 / 79 | not converging | 98.2 / 99.3 / 99.6 | GCI 0.2 %; 1 % Roy |
 | [`U45_D25`](out/studies/U45_D25.json) | coarse / medium / fine | 128 / 299 / 716 | 0.066 / 0.068 / 0.067 | oscillates | 0 / 0 / 0 | flat | 97.9 / 100.0 / 100.0 | monotone, no order |
+| [`U45_D25_32`](out/studies/U45_D25_32.json) | xcoarse / coarse / medium | 70 / 128 / 299 | 0.085 / 0.086 / 0.088 | GCI 8.9 %; 21 % Roy | 100 / 100 / 100 | flat | 100.0 / 100.0 / 100.0 | flat |
 | [`U45_D40`](out/studies/U45_D40.json) | coarse / medium / fine | 128 / 299 / 716 | 0.079 / 0.082 / 0.088 | not converging | 0 / 0 / 0 | flat | 95.9 / 97.6 / 97.9 | monotone, no order |
+| [`U45_D40_32`](out/studies/U45_D40_32.json) | xcoarse / coarse / medium | 70 / 128 / 299 | 0.099 / 0.101 / 0.113 | not converging | 90 / 91 / 92 | GCI 0.4 %; 3 % Roy | 97.2 / 97.5 / 97.9 | not converging |
 <!-- /mesh-table -->
 
 ![Peak plate shear against the number of cells for the 3D studies](out/fig_mesh.png)
@@ -307,7 +334,7 @@ build area it holds at 0.066–0.068 Pa.*
 | [`out/cases/`](out/cases/) | one JSON per OpenFOAM case (sweep points `sw_*`, screens `kn2d_*`, `jc_*`, `fc_*`, study meshes `<study>_<mesh>`) with its full spec |
 | [`out/sweep_T3.csv`](out/sweep_T3.csv) | every sweep point with its design and metrics, best first |
 | [`out/surrogate/T3/`](out/surrogate/T3/) | the saved SAAS GPs (`<metric>.pt`), their training data (`train.csv`) and lengthscales (`summary.json`) |
-| [`out/fig_sweep_T3.png`](out/fig_sweep_T3.png), [`out/fig_mesh.png`](out/fig_mesh.png) | the two figures |
+| [`out/fig_sweep_T3.png`](out/fig_sweep_T3.png), [`out/fig_mesh.png`](out/fig_mesh.png), [`out/fig_shear_T3.png`](out/fig_shear_T3.png) | the figures (`python figures.py`; the shear maps need the cases: `python figures.py maps <dir>`) |
 | [`vendor/`](vendor/) | the live vendor reads and their notes |
 | [`gcfd.py`](gcfd.py), [`grun.sh`](grun.sh), [`gpost.py`](gpost.py) | case writer, runner (Docker `opencfd/openfoam-run:2406`), post-processing |
 | [`families.py`](families.py) | the nozzle families, the plates and the pressure-drop models |
@@ -315,4 +342,4 @@ build area it holds at 0.066–0.068 Pa.*
 | [`sweep.py`](sweep.py), [`surrogate.py`](surrogate.py) | Sobol + SAASBO sweep and the surrogate loader |
 | [`batch.py`](batch.py), [`figures.py`](figures.py), [`report.py`](report.py), [`options.py`](options.py) | helpers |
 
-To re-run a study: `python cases.py run OPT_T3` (Docker, 2 cores, about 45 minutes on this runner).
+To re-run a study: `python cases.py run OPT_T3` (Docker, 2 cores; its three meshes took 80 minutes on this 4-core runner while other cases ran beside it). `python cases.py list` gives every case and its meshes.
