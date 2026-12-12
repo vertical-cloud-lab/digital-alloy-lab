@@ -328,7 +328,10 @@ HEADS = [
                       "tested alone by the seller: check both axes with the guide laser before full power.",
          metrics=dict(aperture_mm=25, protocol="XY2-100 (2003 build)", supply="+-15 V (parts.csv L6)",
                       mark_speed_m_s_f160=0.8, mark_speed_m_s_f254=1.27, position_speed_m_s_f254=7.95,
-                      field_mm_f254="157 x 157 (LINOS)", spot_um_f254=spot_um(5.0),
+                      field_mm_f254="about 132 x 157 (galvo 1 +-0.26 rad = +-66 mm; the LINOS limits galvo 2 to "
+                                    "+-78.5 mm); the plates use <= 0.204 / 0.240 rad",
+                      cooling="water 5 L/min and mirror air 20 L/min standard; drift specified without water at "
+                              "constant load (SCANLAB 12/2014)", spot_um_f254=spot_um(5.0),
                       br_r_1uW_mm=round(br_r_limit(300, 5.0), 1)),
          status="quote", source_url="https://www.ebay.com/itm/358291508540", read_utc="2026-12-11T15:36Z",
          notes="Listing as read on 2026-12-11 (US $1,286.29 or Best Offer + $53.73 UPS Ground, 30-day returns): not "
