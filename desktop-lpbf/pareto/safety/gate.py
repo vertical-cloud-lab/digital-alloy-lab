@@ -38,7 +38,8 @@ STABLE API (gate version 1.x; other runs may rely on these names and return shap
     gate.laser_numbers(power_w=300, ...) -> dict    # MPE, Class 1 limit, NHZ, eyewear and window OD
     gate.beam_irradiance_w_cm2(power_w, distance_m) -> float   # the beam's peak irradiance past the focus
     gate.guard_screen(power_w, material, thickness_mm) -> dict  # does a metal plate hold a stalled beam? (1.7)
-    gate.names_reactive_metal(name) -> bool, gate.known_non_reactive(name) -> bool   # the powder-name screens (1.8-1.10)
+    gate.names_reactive_metal(name) -> bool, gate.known_non_reactive(name) -> bool   # the powder-name screens (1.8-1.12)
+    gate.NON_REACTIVE_POWDERS                       # the closed list known_non_reactive() reads (1.12)
     gate.bought_machine(...) -> dict                # a template for a commercial machine (the maker's enclosure,
                                                     # interlocks and chamber O2; the lab's room, gas and powder)
     gate.o2_after_release(gas_m3, space_m3) -> float, gate.o2_steady(...) -> float
@@ -110,6 +111,15 @@ characters (a zero-width space) are dropped; ™ is stripped before normalizatio
 filler alloys (4047) are caught; digits before a size count only as a size (at most two numbers of up to three
 digits). LAS-05's duplicate check is linear, and od_needed doesn't go below 0.
 
+SIXTH PASS (1.12), after a sixth independent review found 27 more names that 1.11's parser read as non-reactive:
+aluminum bronzes ("Alloy 954"), beryllium copper ("Copper Alloy 25 -325 mesh"), zirconium ("Alloy 702"), 6061 split
+by an invisible character, symbol letters ("316L (🆃🅸)") and "316L + TiN". 1.12 drops the parser: a non-reactive flag
+counts only on a name from the closed list NON_REACTIVE_POWDERS (74 iron, steel, nickel, cobalt, copper,
+tungsten and molybdenum alloys with at most about 1 % aluminum or titanium), matched whole, give or take case, spaces,
+hyphens, periods, slashes, a trademark sign, a steel's AISI/SS/stainless words and a trailing "powder", in printable
+ASCII. A listed name with a size, lot, supplier or note added is unknown, so taken as reactive: keep those in a key of
+your own that starts with "_". No rule changed, and no other run's result did (none marks its powder non-reactive).
+
 DESIGN SCHEMA (all lengths in mm unless named otherwise; booleans mean "in the design", not "bought yet")
 ------------------------------------------------------------------------------------------------------
 name: str
@@ -173,8 +183,9 @@ room:       name, machine_space_m3, supply_space_m3, fresh_air_ach: float | None
                                     gas.supply.space is "other")
             o2_monitor: {"fixed": bool, "alarm_pct": float, "sensors": int, "entry_alarm": bool,
                          "relay_to_supply": bool, "part": str}
-powder:     material, reactive_metal: bool (1.9: false counts only if known_non_reactive(material); 1.10: give the
-            alloy's name alone, e.g. "316L" or "IN718", with the supplier or lot in parentheses),
+powder:     material, reactive_metal: bool (1.9: false counts only if known_non_reactive(material); 1.12: give the
+            alloy's name alone, from NON_REACTIVE_POWDERS, e.g. "316L" or "IN718"; a supplier, lot or size in the name
+            makes it unknown, so put them in a key of your own such as "_lot"),
             inventory_kg: float, maq_kg: float | None (1.6: the Fire Marshal's maximum allowable quantity for this
             powder; needed at 5 lb (2.268 kg) or more),
             handling: "glovebox" | "glove_bag" | "enclosed_transfer" | "open_with_lev" | "open"
@@ -1336,7 +1347,8 @@ _DATE_WORDS = {"lot", "batch", "received", "bought", "purchased", "dated", "date
 
 # 1.12: the closed list. Iron, steel, nickel, cobalt, copper, tungsten and molybdenum alloys that LPBF machines print,
 # with no more than about 1 % aluminum or titanium (IN718: Ti up to 1.15 %) and no beryllium, magnesium or lithium;
-# CuCrZr's zirconium is a trace (0.05-0.25 %). Left out on purpose, so taken as reactive: gamma-prime nickel alloys
+# CuCrZr's zirconium is a trace (0.05-0.25 %), and niobium is only an alloying addition (IN718 ~5 %, IN625 ~3.6 %,
+# GRCop's bound in Cr2Nb). There are 74 names. Left out on purpose, so taken as reactive: gamma-prime nickel alloys
 # with a few percent of aluminum and titanium (Haynes 282, IN738LC, IN939, Monel K-500), aluminum bronzes, beryllium,
 # zirconium and titanium coppers (C17200, C15000, C19900), brasses, and names too vague to rule those out ("bronze",
 # "copper alloy", "nickel alloy", "maraging steel"). Add a name only after checking its composition.
