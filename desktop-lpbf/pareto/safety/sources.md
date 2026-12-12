@@ -69,6 +69,36 @@ references and the whole trajectory. The parts the gate uses:
   have no source. The gate uses them only to widen its ranges.
 - **Edison's claim that Laser Notice 50 covers research builds is wrong.** See the FDA line above.
 
+## Literature on passive guards (Edison, task `d071c346`)
+
+[`desktop-lpbf/edison/pareto-safety-guards/`](../../edison/pareto-safety-guards) holds the query, the answer, the
+references and the whole trajectory (contact e-mails and phone numbers quoted from the papers are redacted). It
+checks gate 1.7's beam-catch screening (`guard_screen`, LAS-13):
+
+- **Wolfrum et al. (2025)**, *Standardization of high-energy laser impact tests with respect to temperature,
+  reflection and perforation time*, Meas. Sci. Technol., [doi:10.1088/1361-6501/adb171](https://doi.org/10.1088/1361-6501/adb171).
+  Polished 10 mm aluminum alloy under a 10 mm spot at 1030/1070 nm wasn't perforated at 0.5 kW or 1.5 kW; at 5 kW it
+  was, after 45–57.5 s. This supports the screening's credit for 1/4 in. 6061 at 300–500 W.
+- **Lugauer, Moosbauer and Zaeh**, on the statistics of protection times for passive laser safety barriers (IEC
+  60825-4 testing): 1.5 mm coated steel failed in 11.5–23 s at 3–7 kW under 60–80 mm spots. They warn against
+  designing guards from irradiance alone.
+- **Keyhole thresholds.** About 100 kW/cm² for steels at 1 µm (Kleine 2010,
+  [doi:10.17638/00001295](https://doi.org/10.17638/00001295)). For aluminum, a P/d of about 3–4 kW/mm (Guo et al.
+  2020, [doi:10.1063/1.5132776](https://doi.org/10.1063/1.5132776)). FT-1's stalled beam at deck level (about 70 kW/cm²
+  at 300 W, a 1 mm spot) is in conduction mode, where the screening's model applies. Edison writes that Okon (2023)'s
+  ">10⁶ W/cm²" is ">100 kW/cm²". That is wrong: 10⁶ W/cm² is 1,000 kW/cm².
+- **Absorptance at 1053–1070 nm** (Bergström, Powell and Kaplan 2007; Rubenchik et al. 2014,
+  [doi:10.1117/1.oe.53.12.122506](https://doi.org/10.1117/1.oe.53.12.122506); Volpp 2023,
+  [doi:10.2139/ssrn.4243716](https://doi.org/10.2139/ssrn.4243716)):
+  - mild steel: 52 % cold-rolled, 86–88 % with mill scale or rust;
+  - 304/316 stainless: 37 % cold-rolled, 56 % hot-rolled;
+  - iron, solid or molten: 35–38 %.
+
+  The screening's hot values (0.40 aluminum, 0.60 steels) are upper values. Even at 0.37, 3 mm 304 holds only to
+  about 230 W by the screening, so it still fails at 300 W.
+- **IEC 60825-4** asks for a test, not a calculation: T1 = 30,000 s, T2 = 100 s, T3 = 10 s, and a protection time of
+  0.7 (μ − 3σ) from at least six samples. That is why the LSO request asks whether a burn test is wanted.
+
 ## Repo sources
 
 - [`desktop-lpbf/safety_calcs.py`](../../safety_calcs.py) and [`safety.md`](../../safety.md) (PR 266): the laser,

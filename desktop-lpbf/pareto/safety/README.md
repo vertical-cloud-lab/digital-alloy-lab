@@ -708,4 +708,8 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
   default; 1.6 fails them, and the review's probes are tests. It also found the √2 error in the NHZ, which 1.6
   corrects. The review's other notes:
   - FT-1's optics are inherited unless a design restates them (f = 420 mm would change the LSI panel check);
-  - `thick_metal` is a declared category, not a calculation from `wall_thickness_mm`.
+  - `thick_metal` was a declared category, not a calculation. Since 1.7 it is a calculation (`guard_screen`), and
+    Edison's literature check ([`sources.md`](sources.md), task `d071c346`) supports it: 10 mm aluminum held
+    1.5 kW with no perforation, and FT-1's stalled beam stays in conduction mode. It is still a screening, though.
+    IEC 60825-4 qualifies a guard by test (six samples or more), and published burn-through data at 300–500 W on
+    mm-size spots weren't found.
