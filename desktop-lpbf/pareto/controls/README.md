@@ -365,7 +365,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   which no IPG document found rates (item 6, [`pl-estimate.md`](out/pl-estimate.md)). Ask IPG with the order
   ([`CTL-OUT-IPG`](options.csv)). If IPG gives no rating, add the contactor stage ([`CTL-OUT-2K`](options.csv),
   about $357 and 4.5 h, estimates) with a relay that has a third safety output: the safety run's cheaper LG5925
-  has one, as do the PNOZ s4 and the SC10-2roe; the G9SE-201 as drawn doesn't. So order the LG5925 on day 0. The same applies to every assembled design with a bought laser whose
+  has one, as do the PNOZ s4 and the SC10-2roe; the G9SE-201 as drawn doesn't. So order the LG5925 on day 0.
+  The safety run's own rule for bought machines points the same way: a maker's chain counts only if the maker states
+  its PL and category in writing, and FT-1's chain ends in the YLR's loops, which IPG hasn't rated. The same applies to every assembled design with a bought laser whose
   maker doesn't rate its interlock.
 - **The laser runs near its limit.** The process run's fastest AlSi10Mg set needs 297 W, 99 % of the
   YLR-300-AC (item 7). The laser's own circuit (13.3 A with the PC and monitor) doesn't change with the set.
