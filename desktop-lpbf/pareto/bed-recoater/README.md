@@ -144,9 +144,10 @@ Prices in this README are rounded; the CSVs keep them exact.
    - The MISUMI LX ball-screw stages give the cheapest combinations on paper, about $4,000-$5,000. They show no price
      until configured and need their own motor, driver and controller (estimated at 14 h each), so those rows are
      estimates.
-   - The fixed plate with a lifted recoater is the only way to get the T3 bed's parts in 12 days. It is a concept: the
-     blade must run inside a walled well, the scan head must ride a second lift to keep focus (the Rayleigh range is
-     3.9 mm), and nothing is drawn.
+   - The fixed plate with a lifted recoater leaves out the rod, gland and rod-end block, but now that the simplified
+     pieces arrive Dec 18 it saves no time and costs more. It is also only a concept: the blade must run inside a
+     walled well, the scan head must ride a second lift to keep focus (the Rayleigh range is 3.9 mm), and nothing is
+     drawn.
    - The doser line (PR 355's auger line) and a dose piston both lose to the hopper on cost and time. They are worth
      having only if the hopper fix fails on the bench.
    - A spring-closed shutter under the slot ($20-40) is the backup for a free-flowing lot.
