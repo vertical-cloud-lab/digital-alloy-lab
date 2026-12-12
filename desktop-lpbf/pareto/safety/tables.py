@@ -107,6 +107,7 @@ def routes() -> str:
                              field_eval_prebooked=True)),
         ("Bought, not listed, nothing documented", gate.bought_machine("unlisted, undocumented")),
     ]
+    log = []
     out = ["| Route | Gate | Approvals alongside ordering and assembly, weeks | After assembly, in series, weeks | "
            "First print, weeks, if the build or delivery takes 3 / 4 / 6 weeks |", "|---|---|---|---|---|"]
     fmt = lambda w: f"{w[1]:g} ({w[0]:g}–{w[2]:g})"
@@ -116,6 +117,13 @@ def routes() -> str:
         verdict = "pass" if r["pass"] else "**fail** " + ", ".join(r["failed_rules"])
         fp = gate.first_print_weeks(d, [3, 4, 6])
         out.append(f"| {name} | {verdict} | {fmt(aw['parallel'])} | {fmt(aw['after_assembly'])} | {fmt(fp)} |")
+        log.append({"route": name, "pass": r["pass"], "failed_rules": r["failed_rules"],
+                    "approval_weeks": {k: aw[k] for k in ("parallel", "after_assembly")},
+                    "first_print_weeks_if_build_3_4_6": fp, "needs": [n["key"] for n in r["needs"]]})
+    import json
+    with open(HERE / "out" / "routes.json", "w") as fh:
+        json.dump({"gate_version": gate.GATE_VERSION, "note": "all weeks are estimates; holidays not counted",
+                   "routes": log}, fh, indent=1)
     return "\n".join(out)
 
 

@@ -84,6 +84,13 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
   (`rated_w_cm2`, `rated_s`; 1.2): one that can see the direct or specular beam passes only if its rating covers the
   beam's irradiance at its distance for 100 s.
 - The design schema is at the top of [`gate.py`](gate.py). The API is version 1.x: names and return shapes stay.
+- Versions (the API hasn't changed since 1.0; later versions add keys and change estimates):
+  - 1.1: `parallel` / `after_assembly` and `first_print_weeks()`.
+  - 1.2: `bought_machine()`, window and panel ratings, and a pre-booked field evaluation.
+  - 1.3: eyewear covers the full beam, and the meaning of `max_release_lpm` is fixed.
+  - 1.4: wider approval estimates after Edison's query, and `LSO_CUSTOM` for a lab-built enclosure.
+  
+  [`out/routes.json`](out/routes.json) has the route comparison below as data.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
   (with `"_merge_onto_baseline": true` to merge it).
 - Tests: `python desktop-lpbf/pareto/safety/test_gate.py`.
