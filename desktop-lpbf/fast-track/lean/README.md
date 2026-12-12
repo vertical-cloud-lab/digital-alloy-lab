@@ -391,14 +391,16 @@ It needs numpy. It reads:
 
 It imports `../fast_track.py`, `../orders/mock_orders.py`, `../cad/ft_progression.py` and `../fab/plan.py`, and it
 uses `oshcut/lean_carts.csv` when [`oshcut_lean_cart.py`](oshcut_lean_cart.py) has run (`python3 oshcut_lean_cart.py`
-needs `requests` and re-quotes both carts through OSH Cut's public API, without an account). The placeholders are at the top
-of the script: `LABOR_RATE`, `CREW`, `CONTINGENCY`, `BUILDS`, `SHOP_RATE`. It rewrites `out/` and the vendor list
-below.
+needs `requests` and re-quotes both carts through OSH Cut's public API, without an account). The placeholders are at
+the top of the script: `LABOR_RATE`, `CREW`, `CONTINGENCY`, `BUILDS`, `SHOP_RATE`. It rewrites `out/`, the three
+tables marked in this README, and the vendor list below.
 
 | File | What it is |
 |---|---|
 | [`lean_cost.py`](lean_cost.py) | the costing: bought lines, both made-parts variants, the order and date network, the all-in lines, the cut path |
 | [`prices.csv`](prices.csv) | this run's public price reads: Provo sales tax, the Thorlabs bundle, glove bag, glovebox, argon, powder, filament, refurbished PC |
+| [`oshcut_lean_cart.py`](oshcut_lean_cart.py) | re-quotes the lean flat set (both variants' carts) through OSH Cut's public API, from the Dec 11 set cart's files, materials and hole features |
+| [`oshcut/lean_carts.csv`](oshcut/lean_carts.csv), [`oshcut/lean_carts.json`](oshcut/lean_carts.json) | that quote: each cart's total and ship date by lead time, read Dec 12, with the cart links and IDs taken out |
 | [`out/lean-bom.csv`](out/lean-bom.csv) | one row per line item, with its source |
 | [`out/made-parts.csv`](out/made-parts.csv) | each made piece: both variants and every outside option |
 | [`out/orders.csv`](out/orders.csv) | variant 1's orders: vendor, card or PO, order and arrival dates |
