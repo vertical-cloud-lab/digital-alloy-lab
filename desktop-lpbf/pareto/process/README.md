@@ -286,14 +286,20 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      ([SCANLAB data sheet, 12/2014](https://photonics.laser2000.co.uk/wp-content/uploads/2021/08/06_hurrySCAN_scan-head-series.pdf)).
      But SCANLAB gives its drift figures "without water cooling" at constant load, so it can run dry; the water
      holds it steady under varying load. Dry, its offset drift is 15 µrad/K, 3.8 µm per kelvin at f = 254.4, which
-     is small next to a 100 µm hatch. So the chiller can go. Tap water through L11 is the cheap insurance, and the
-     mirror air needs a clean, filtered supply either way. Whether the hurrySCAN 25 needs water at 300 W CW is a
-     question for SCANLAB (below).
+     is small next to a 100 µm hatch. So the laser's chiller can go, but not all the water: the calorimetric beam
+     dump (`parts.csv` L9, 1 kW, water-cooled) takes 400–500 W at about 2 L/min during power checks. The cooling
+     run ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411), PR #417,
+     `fast-track/cooling/README.md` §4) recommends a CW-5000DI recirculator (about $500, 3–5 days) for the head and
+     the dump with the air-cooled YLR-300-AC. It needs about 6 A at 120 V (inrush 10–15 A), and CB 154's 120 V
+     circuits are all assigned (§1), so it shares one: the laser's own 20 A circuit, at 14.8 A with the laser at
+     full power, under the 16 A continuous limit (not circuit B, FT-1's other loads, at 15.2 A). The mirror air
+     needs a clean, filtered supply either way. Whether the hurrySCAN 25 needs water at 300 W CW is a question for
+     SCANLAB (below).
    - **An air-cooled head is listed for about the same money: the intelliSCAN III 20**
      ([LO-HEAD-08](options.csv), ≈ $1,500, listed as "New – Open box" with a 30-day warranty by a top-rated US
      seller, 1080 nm coating; PicClick's eBay mirror at 08:48Z). SCANLAB rates it **1,000 W at 1064 nm with air cooling** at 100 % duty, water optional
      ([comparison page](https://www.scanlab.de/en/print-product/622), read 09:21Z), so with an air-cooled laser
-     nothing in the machine needs water. Its 1.0 m/s marking speed at f = 160 (0.8 for the hurrySCAN 25) raises the
+     only the beam dump needs water, and only during power checks. Its 1.0 m/s marking speed at f = 160 (0.8 for the hurrySCAN 25) raises the
      model's AlSi10Mg rate about 10 %, to 15.4 cm³/h at 110 µm (11 % in focus, to 15.2), and cuts the three bars from 5.5 to 5.0 h (30 %
      absorbed), because each layer then puts less heat into the plate ([`out/head_speed.md`](out/head_speed.md)).
      What it costs: a 30 or 48 V, 6 A supply instead of the fast track's ±15 V (SCANLAB's figure); the right build
@@ -360,8 +366,8 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   so they don't change. Defocused to 110 µm, they gain the most: 17.5 cm³/h at 400 W (King 17.5) and 20.5 at
   500 W (King 21.9), against 14.0 at 300 W.
 - **The chiller line for air-cooled lasers.** The optimizer drops `L10p1` with an air-cooled laser. That chiller's
-  optics loop fed the head; the head can run dry (§8), but add tap water through L11 (well under $500, estimate)
-  for an even match.
+  optics loop fed the head, and the calorimetric beam dump (L9) needs water during power checks too. The head can
+  run dry (§8), but the dump can't: add the cooling run's CW-5000DI (#411, about $500, 3–5 days) for both.
 - **Pass each route's optics to the gate.** `gatelink.gate_design` merges onto `gate.baseline()`, so every design
   gets FT-1's 254 mm lens and 5 mm beam. For `R300c` and `R300c40` (2.5 mm beam) and `R300f330`, restate
   `laser.focal_length_mm` and `laser.beam_diameter_mm` from the row's metrics. The front's box and cube both use an
@@ -371,7 +377,7 @@ condition is two 120 V 20 A circuits, or the controls run's plan C (208 V on 1PA
   249 W, and CH-09's 6 mm the 400 W one (§7).
 - **A head option, [LO-HEAD-08](options.csv)** (intelliSCAN III 20, ≈ $1,500, listed new and open box, air-cooled, rated 1 kW): with
   it the 300 W AlSi10Mg rates are 15.2 cm³/h in focus and 15.4 at 110 µm (13.7 and 14.0 with the hurrySCAN 25),
-  316L is unchanged, and no part of the machine needs water with an air-cooled laser
+  316L is unchanged, and with an air-cooled laser only the beam dump needs water, during power checks
   ([`out/head_speed.json`](out/head_speed.json)). Its defocused set has its own rows, `PR-<plate>-R300d110i-*`;
   the other routes keep the hurrySCAN 25.
 - **Two more rows to price in.** [LO-LAS-11](options.csv) is L1's seller's second YLR-400-SM-EOS at $1,299.99
