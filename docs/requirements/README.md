@@ -1,0 +1,26 @@
+# Sterling's requirements, by project
+
+Compiled for [issue 401](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/401) on 2026-12-12 from every
+issue, PR and comment in this repo (206 issues, 192 PRs, 1,592 comments; the repo has no PR reviews or review comments).
+
+**Sources.** What Sterling (`sgbaird`, plus his `sgbaird-alt` and `sgbaird-yolo` accounts) wrote himself, and the
+quoted prompt in the `Written by Claude Code from Sterling's prompt` footnote of posts made for him. PR bodies that
+Claude or Copilot wrote, including those of PRs moved from `digital-alloy-lab-private` and `byu-vcl` ("Moved from
+..."), count only where they cite one of his decisions. Comments by vcl-bot and other agents count only where he
+approved them.
+
+**Format.** One line per requirement, with a link to the comment it comes from. Each project is split into hard
+constraints, objectives, process rules (how runs should work) and open questions he left unanswered. A superseded
+requirement stays, struck through, with what replaced it and both links.
+
+| File | Project |
+|---|---|
+| [desktop-lpbf.md](desktop-lpbf.md) | Desktop LPBF machine, FT-1 fast track, and LPBF access (M2, Aconity, Crabtree) |
+| [atomizer.md](atomizer.md) | rePowder ultrasonic atomizer, feedstock, powder handling and lab safety |
+| [corrosion-cubxl.md](corrosion-cubxl.md) | Corrosion and electrochemistry on the CubXL |
+| [bofn-twin.md](bofn-twin.md) | BOFN, benchmarks, the digital twin, simulation and HPC |
+| [alloy-campaign.md](alloy-campaign.md) | New alloy discovery campaign, composition space, characterization |
+| [proposals.md](proposals.md) | Proposals, abstracts, papers and their figures |
+| [agent-runs.md](agent-runs.md) | How `@claude` runs work in this repo (CI, pushing, uploads, logins) |
+| [other.md](other.md) | Everything else |
+| [splits.md](splits.md) | Split versions of the same work that never merged back |
