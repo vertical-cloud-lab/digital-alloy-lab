@@ -355,6 +355,22 @@ lead text is in the CSV's notes.
 | SAF-POWDER-TEST | approval | alt | Combustibility tests of the AlSi10Mg powder (Kst/Pmax, MIE, LOC) if the Fire Marshal won't accept published data | (dust-testing lab): (service) | $5,000 ($2,000–$15,000) | 42 (21–70) | pass | estimate |
 <!-- END options -->
 
+**Cheapest and fastest passing sets** ([`out/bundles.json`](out/bundles.json)). These swap gate-passing alternatives
+into FT-1's safety items.
+
+- **Cheapest:** $15,219 expected, against $16,364. The swaps:
+  - IDEM INCH switches for the D4NS;
+  - a Dold relay for the G9SE;
+  - Newport glasses;
+  - an SST O₂ board on the exhaust;
+  - the atomizer's cylinder racks, if a place is free;
+  - the field evaluation booked during procurement.
+- **Fastest:** also uses the LSI 438 window, which ships in 1–3 days, and PureAire's trace analyzer, which is in stock.
+  With the window the part with the longest lead is no longer made to order, but the Facilities work still sets the
+  longest lead.
+
+Changing the relay or the switches changes FT-1's wiring drawings, so the controls run should agree first.
+
 **Sites that blocked the reads or showed no price.** These were not bypassed. Several would need an account
 (McMaster's prices, Airgas, Swagelok) or a quote request, which this run doesn't make.
 

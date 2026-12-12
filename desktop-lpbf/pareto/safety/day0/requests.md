@@ -126,7 +126,8 @@ Ask an NRTL's field-evaluation service, or an NFPA 790 body the Fire Marshal acc
 - **Lasermet:** a price and lead time for a Class 1 enclosure (Laser Castle Lite or the Active Lucas table-top) around a
   desktop machine with a 300 W fiber laser.
 - **OptoSigma:** the OD of YLC-1Plus film at 1070 nm (the page prints "< 3").
-- **AutomationDirect / IDEM:** is the INCH-3-223001 tongue switch direct opening (IEC 60947-5-1 Annex K)?
+- **AutomationDirect / IDEM:** IDEM's catalogue gives the INCH-3-223001 6 mm of positive-opening travel to
+  EN 60947-5-1. If we use it in place of the D4NS, ask for the declaration of conformity.
 - **The maker of any machine we might buy:**
   - its UL 2011 listing, if any;
   - its Class 1 certification and FDA accession number;

@@ -163,7 +163,8 @@ opt(id="SAF-SW-INCH", group="interlock_switch", role="alt",
     desc="Tongue interlock switches, 1NO+2NC, with keys (lid and beam tube)", vendor="AutomationDirect",
     parts="IDEM INCH-3-223001 + 140180 key (x2)", qty=2, read=[R(I, "INCH-3-223001"), R(I, "140180")], ship=(0, 10, 15),
     byu_hours=3, gate=devices("IDEM INCH-3-223001", "tongue_direct_opening"),
-    safety_notes="LAS-06 if IDEM's data sheet confirms direct opening (not on the product page)",
+    safety_notes="LAS-06: IDEM's catalogue gives 6 mm of positive-opening travel and lists EN 60947-5-1, ISO 14119 and "
+                 "ISO 13849-1 (search summary of the catalogue; the cut sheet shows 2 NC safety contacts, slow action)",
     metrics={"contacts": "1NO+2NC"})
 opt(id="SAF-SW-RFID", group="interlock_switch", role="alt",
     desc="RFID-coded non-contact interlocks with actuators (lid and beam tube)", vendor="Digi-Key",
@@ -597,11 +598,39 @@ def main():
             "baseline_with_fixes": _bundle(rows, by_role("baseline", "fix")),
             "parts_only_with_fixes": _bundle(rows, [o for o in by_role("baseline", "fix")
                                                     if o["group"] != "approval" and o["id"] != "SAF-EXHAUST-RUN"])}
+    # Swaps: each FT-1 or fix row and the rows that can stand in for it (same job, gate-checked). Pick the cheapest
+    # passing row, or the fastest, per slot; the rest of the bundle is unchanged.
+    swaps = {"SAF-SW-D4NS": ["SAF-SW-INCH", "SAF-SW-RFID", "SAF-SW-LOCK"],
+             "SAF-RELAY-G9SE": ["SAF-RELAY-DOLD", "SAF-RELAY-SCR21", "SAF-CTRL-SC10"],
+             "SAF-WIN-CAM": ["SAF-WIN-LSI438", "SAF-WIN-KG5", "SAF-WIN-FILM"],
+             "SAF-EYEWEAR": ["SAF-EYEWEAR-NYG3", "SAF-EYEWEAR-MSE", "SAF-EYEWEAR-IPG", "SAF-EYEWEAR-OD5"],
+             "SAF-O2-ROOM": ["SAF-O2-ROOM-OX12", "SAF-O2-ROOM-ZR"],
+             "SAF-O2-TRACE": ["SAF-O2-TRACE-PUREAIRE", "SAF-O2-TRACE-GPR"],
+             "SAF-O2-PCT-EXH": ["SAF-O2-PCT-SST"],
+             "SAF-AR-STAND": ["SAF-CYL-RACKS"],
+             "SAF-HEPA": ["SAF-HEPA-CAP"],
+             "SAF-CLASSD": ["SAF-CLASSD-ULINE", "SAF-CLASSD-B570"],
+             "SAF-FIELD-EVAL": ["SAF-FIELD-EVAL-PREBOOKED"]}
+    by_id = {r["option_id"]: r for r in rows}
+    base_ids = [o["id"] for o in by_role("baseline", "fix")]
+    for name, key in (("cheapest_passing", lambda r: (float(r["cost_exp_usd"]), int(r["lead_days_exp"]))),
+                      ("fastest_passing", lambda r: (int(r["lead_days_exp"]), float(r["cost_exp_usd"])))):
+        picked, chosen = [], {}
+        for oid in base_ids:
+            cands = [by_id[x] for x in [oid] + swaps.get(oid, []) if by_id[x]["safety_pass"] in ("yes", "na")]
+            best = min(cands, key=key)
+            picked.append(next(o for o in OPTIONS if o["id"] == best["option_id"]))
+            if best["option_id"] != oid:
+                chosen[oid] = best["option_id"]
+        sums[name] = _bundle(rows, picked)
+        sums[name]["swaps"] = chosen
+        sums[name]["note"] = ("SAF-CYL-RACKS assumes a free place in the atomizer's racks; SAF-WIN-LSI438 has no power "
+                              "rating, so it needs the baffle like the NoIR window")
     with open(out / "bundles.json", "w") as fh:
         json.dump(sums, fh, indent=1)
     n_read = sum(1 for o in OPTIONS if o["status"] == "quote")
     print(f"{len(rows)} options ({n_read} priced from a read) -> options.csv; gate checks -> out/option-gate.json")
-    for k in ("as_drawn", "baseline_with_fixes", "parts_only_with_fixes"):
+    for k in ("as_drawn", "baseline_with_fixes", "parts_only_with_fixes", "cheapest_passing", "fastest_passing"):
         b = sums[k]
         print(f"  {k}: ${b['cost_usd']}, lead {b['lead_days_max']} d ({b['longest_lead_option']}), "
               f"{b['byu_hours']} h, all pass {b['all_pass']}")
