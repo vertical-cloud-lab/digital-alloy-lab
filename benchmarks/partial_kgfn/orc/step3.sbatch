@@ -12,7 +12,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=9
 #SBATCH --mem=64G
-#SBATCH --time=06:00:00
+#SBATCH --time=04:30:00
 #SBATCH --output=%x-%A_%a.out
 
 set -uo pipefail

@@ -114,6 +114,24 @@ def install_node_variant(nodes: str) -> None:
     mb.fit_saas_node, mb.initial_fit, mb.pkgfn_batch = fit, initial_fit, pkgfn_batch
 
 
+def install_time_cap(max_seconds: float) -> dict:
+    """Stop a pKGFN run cleanly after ``max_seconds``: once the time is up, the next
+    batch sets the budget to the current cost, so ``run_pkgfn`` ends its loop and the
+    run is written (flagged ``truncated``) instead of being killed at the Slurm limit."""
+    state = {"t0": time.perf_counter(), "truncated": False}
+    orig = mb.pkgfn_batch
+
+    def pkgfn_batch(models, prob, data, method, args, seed):
+        out = orig(models, prob, data, method, args, seed)
+        if time.perf_counter() - state["t0"] > max_seconds:
+            args.budget = 0.0  # run_pkgfn checks ``cost >= args.budget`` before each batch
+            state["truncated"] = True
+        return out
+
+    mb.pkgfn_batch = pkgfn_batch
+    return state
+
+
 # ---------------------------------------------------------------------------
 # Stages
 # ---------------------------------------------------------------------------
@@ -132,6 +150,7 @@ def stage_run(args: argparse.Namespace) -> None:
         print(f"skip {path} (exists)")
         return
     install_node_variant(args.nodes)
+    cap = install_time_cap(args.max_seconds)
     prob = mb.problem()
     opt = mb.optimum(prob)
     if args.family == "eifn":
@@ -143,6 +162,7 @@ def stage_run(args: argparse.Namespace) -> None:
     run = mb.run_eifn if args.family == "eifn" else mb.run_pkgfn
     res = run(args.seed, args.method, args, opt)
     res.update({"family": args.family, "method": args.method, "q": args.q, "nodes": args.nodes,
+                "truncated": cap["truncated"],
                 "seed": args.seed, "f_star": opt["f"],
                 "settings": {k: v for k, v in vars(args).items() if k != "out"},
                 "total_seconds": time.perf_counter() - t0,
@@ -186,6 +206,8 @@ def main() -> None:
     r.add_argument("--budget", type=float, default=8 * FULL_COST + 24 * FULL_COST,
                    help="pKGFN: stop once the cumulative cost reaches this (default: EIFN's total)")
     r.add_argument("--max-batches", type=int, default=1000)
+    r.add_argument("--max-seconds", type=float, default=3.5 * 3600,
+                   help="pKGFN: finish the current batch and stop after this long")
     r.add_argument("--n-mc", type=int, default=64)
     r.add_argument("--fantasies", type=int, default=8)
     r.add_argument("--pending-fantasies", type=int, default=4)
