@@ -399,6 +399,7 @@ C = dict(
     pcb="#2f7d4f", red="#d22b2b", yellow="#f0c419", green="#2bb24c", blue="#2b6cd2", wood="#c8b28a",
     hose="#7f8890", white="#f2f2f2", cube="#b4bcc4", powder="#8b8d8f", copper="#c87533", target="#30343a",
     water="#3d8fd1", gas="#6cb6e0", thor="#1d1f22", epoxy="#2b2420", mon="#8a4fbf", cable="#202326", peek="#cdb88f",
+    satin="#b4ada2", brass="#b8963c",   # #407: the hurrySCAN's satin stainless cover and brass push-in bodies (photos)
 )
 
 
@@ -1035,12 +1036,23 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     # #348: the head as delivered (SN 28805): housing to SCANLAB's drawing; sockets and push-ins where the drawing and
     # the seller's photos put them (vendor/laser-optics/lo_parts.py, FIDELITY.md)
     h25 = LO.hurryscan25()
-    add("SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)", h25["body"].translate(AX), C["head"], "L3",
+    # #407: as built, not one dark block: three bare aluminum plates (entrance, bottom with the objective, far end; every
+    # hole SCANLAB drew is in them) and a satin stainless cover over the top and both sides (calibrated listing photos)
+    add("SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)", h25["frame"].translate(AX), C["alu"], "L3",
         "optics")
+    add("SCANLAB hurrySCAN 25 cover: satin stainless over the top and both sides (listing photos)",
+        h25["cover"].translate(AX), C["satin"], "L3", "optics")
     add("hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)", h25["connectors"].translate(AX),
         C["ss"], "L3", "optics")
-    add("hurrySCAN push-ins: water in and out, air", h25["fittings"].translate(AX), C["water"], "L3", "optics")
-    add("hurrySCAN labels: type plate, SCAN check, socket names", h25["labels"].translate(AX), C["white"], "L3", "optics")
+    add("hurrySCAN push-ins: WATER in and out, brass bodies", h25["fittings_brass"].translate(AX), C["brass"], "L3",
+        "optics")
+    add("hurrySCAN push-ins: WATER in and out, push-in elbows", h25["fittings_elbows"].translate(AX), C["black"], "L3",
+        "optics")
+    add("hurrySCAN push-ins: AIR, nickel hex and straight push-in", h25["fittings_air"].translate(AX), C["ss"], "L3",
+        "optics")
+    add("hurrySCAN labels: type plate, socket names (black)", h25["labels_black"].translate(AX), C["black"], "L3",
+        "optics")
+    add("hurrySCAN labels: SCAN check sticker", h25["label_check"].translate(AX), C["ss"], "L3", "optics")
     add("Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's)", h25["keepout"].translate(AX),
         C["cable"], "", "keepout", opacity=0.35)
     lens_, lens_lbl = LO.linos_4401_288()

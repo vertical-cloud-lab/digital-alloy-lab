@@ -398,6 +398,17 @@ HS25 = dict(disp=29.88, conn_y=-31.0, db25_z=148.1, de9_z=100.9, fit_x=8.3, fit_
 # so this is how they are installed, not a feature of the head: turned to +y, as first drawn, the second elbow's
 # outlet faced the first elbow's body 4 mm away and no Ø6 tube could leave it at any bend radius.
 HS25_ELBOW = (1.0, 0.0, 0.0)
+# #407: how the housing is put together, which the sheets don't show. Photos 06 and 08, rectified onto the drawn -y, +y
+# and top faces through the calibrated cameras (recon/hs25/frame.py, 26 profiles across the seams), show three bare
+# aluminum plates and a satin stainless cover bent round the top and both sides between them: the entrance plate
+# 20.1 +- 0.6 thick (to x -37.05), the bottom plate 10.6 +- 0.4 (to z 10.6) and the far-end plate 7.6 +- 1.1 (from
+# x 142.15). Every seam is a dark line in the photos (drawn as a 0.6 x 0.6 groove); the cover's two bends along the top
+# are about R 3 (photo 09, by eye). The push-ins stand in the entrance plate's top edge, the sockets in its face, the
+# type plate and the SCAN check sticker on the cover's -y side. The type plate and the socket names are black with
+# white print (photos 06, 07); the sticker is a silver hologram; the WATER push-ins are black elbows on brass bodies,
+# the AIR one a straight push-in on a nickel hex (photos 07, 09). Was one solid in a near-black gray, which the unit
+# isn't: its only black part is the objective.
+HS25_FRAME = dict(entrance=20.1, bottom=10.6, far=7.6, seam=0.6, bend=3.0)
 
 
 def hurryscan25_ports():
@@ -432,7 +443,10 @@ def hurryscan25():
     """Local frame as ft_vendor.scanlab_hurryscan25(): objective axis on z, the housing's bottom face on z = 0 (its round
     objective plate below, to z = -4.6: the lens seats there), the entrance face on x = -57.15, the input beam at
     y = -29.88, z = 30.0, traveling +x. HS25 conn_y and fit_y are offsets from the +y face (y = +60.12).
-    Returns dict(body, connectors, fittings, keepout (mating plugs and tubes), labels)."""
+    Returns dict(body (the housing, one solid), frame (its three aluminum plates, with every drawn hole), cover (the
+    satin stainless cover over the top and both sides; frame + cover = body), connectors, fittings (and by finish:
+    fittings_brass, fittings_elbows, fittings_air), keepout (mating plugs and tubes), labels (and by finish:
+    labels_black, label_check))."""
     L, H = HS["L"], HS["H"]
     x0, y0, y1 = -HS["obj_x"], -HS["side_neg"], HS["side_pos"]
     yi, zi = -HS25["disp"], HS["in_z"]
@@ -461,16 +475,16 @@ def hurryscan25():
     db25 = _dsub_place(_dsub_local(25), (x0, yc, HS25["db25_z"]), out, along_z)
     de9 = _dsub_place(_dsub_local(9), (x0, yc, HS25["de9_z"]), out, along_z)
     conns = cq.Compound.makeCompound([db25, de9])
-    fits = []
+    brass, elbows, air = [], [], []
     xf = x0 + HS25["fit_x"]
     for k, dy in enumerate(HS25["fit_y"]):
         yf = y1 + dy
         if k < 2:                                                                   # WATER: brass body + push-in elbow
-            fits += [_cyl(6.0, (xf, yf, H), (0, 0, 1), 16.0), _cyl(6.5, (xf, yf, H + 16), (0, 0, 1), 10.0),
-                     _cyl(5.5, (xf, yf, H + 21), HS25_ELBOW, 20.0)]
+            brass += [_cyl(6.0, (xf, yf, H), (0, 0, 1), 16.0)]
+            elbows += [_cyl(6.5, (xf, yf, H + 16), (0, 0, 1), 10.0), _cyl(5.5, (xf, yf, H + 21), HS25_ELBOW, 20.0)]
         else:                                                                       # AIR: hex + straight push-in
-            fits += [_hex(12.0, (xf, yf, H), (0, 0, 1), 7.0), _cyl(6.0, (xf, yf, H + 7), (0, 0, 1), 15.0)]
-    fittings = cq.Compound.makeCompound(fits)
+            air += [_hex(12.0, (xf, yf, H), (0, 0, 1), 7.0), _cyl(6.0, (xf, yf, H + 7), (0, 0, 1), 15.0)]
+    fittings = cq.Compound.makeCompound(brass + elbows + air)
     keep = [_backshell(25, (x0 - 7, yc, HS25["db25_z"]), out, along_z, 50.0),
             _backshell(9, (x0 - 7, yc, HS25["de9_z"]), out, along_z, 45.0)]
     pr = hurryscan25_ports()
@@ -479,10 +493,22 @@ def hurryscan25():
         keep.append(_cyl(3.0, p, d, 40.0))
     keepout = cq.Compound.makeCompound(keep)
     Lb = HS25_LABELS
-    labels = cq.Compound.makeCompound(
-        [_plate((x, y0, z), (0, -1, 0), (1, 0, 0), w, h) for (x, z), (w, h) in (Lb["type_plate"], Lb["scan_check"])]
-        + [_plate((x0, y, z), (-1, 0, 0), (0, 0, 1), w, h) for (y, z), (w, h) in (Lb["digital_in"], Lb["power_in"])])
-    return dict(body=body, connectors=conns, fittings=fittings, keepout=keepout, labels=labels)
+    side = [_plate((x, y0, z), (0, -1, 0), (1, 0, 0), w, h) for (x, z), (w, h) in (Lb["type_plate"], Lb["scan_check"])]
+    names = [_plate((x0, y, z), (-1, 0, 0), (0, 0, 1), w, h) for (y, z), (w, h) in (Lb["digital_in"], Lb["power_in"])]
+    labels = cq.Compound.makeCompound(side + names)
+    # #407: the housing as built (HS25_FRAME): the cover is the drawn outline between the plates, its two top edges bent
+    # R 3, set back by the seam's groove where it meets a plate; the frame is the rest of the drawn solid
+    Fr = HS25_FRAME
+    xa, xb, zb, g = x0 + Fr["entrance"], x0 + L - Fr["far"], Fr["bottom"], Fr["seam"]
+    skin = (cq.Workplane("XY").box(xb - xa - 2 * g, y1 - y0, H - zb - g, centered=False).edges("|X and >Z")
+            .fillet(Fr["bend"]).val().translate(V(xa + g, y0, zb + g)))
+    cover = _fuse([skin, _box(xa, xb, y0 + g, y1 - g, zb, H - g)]).intersect(body)      # the bore's top, and so on
+    frame = body.cut(_box(xa, xb, y0 - 1, y1 + 1, zb, H + 1))
+    body = _fuse([frame, cover])
+    return dict(body=body, frame=frame, cover=cover, connectors=conns, fittings=fittings,
+                fittings_brass=cq.Compound.makeCompound(brass), fittings_elbows=cq.Compound.makeCompound(elbows),
+                fittings_air=cq.Compound.makeCompound(air), keepout=keepout, labels=labels,
+                labels_black=cq.Compound.makeCompound([side[0]] + names), label_check=side[1])
 
 
 # --------------------------------------------------------------------------------------------------
