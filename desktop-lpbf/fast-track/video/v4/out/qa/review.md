@@ -116,4 +116,7 @@ floats. The open items are listed below and in the README's "Not done".
 
 ## The camera gate (PR 266's `video_qa.py`)
 
-Per chapter, on each joined chapter before the upload: all pass. Cuts per minute 3.6–5.3, jump frames 0.2–0.3%, median shot 6.0–8.0 s, no shots under 2 s, and p95 camera speed 0.007–0.066 frame widths per second. The run on the whole uploaded file is in [`video_qa.json`](video_qa.json).
+On the uploaded file ([`video_qa.json`](video_qa.json)): **PASS**. Cuts per minute 4.7 (limit 10), jump frames 0.3%
+(limit 3%), median shot 6.0 s (at least 4 s), no shots under 2 s, and p95 camera speed 0.015 frame widths a second
+(limit 0.143). Each chapter checked on its own before the upload also passes: 3.6–5.4 cuts a minute and a median
+shot of 6.0–8.0 s.
