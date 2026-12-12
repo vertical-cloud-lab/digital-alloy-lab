@@ -1,0 +1,1807 @@
+{
+ "sources": {
+  "electrical_json": "desktop-lpbf/fast-track/cad/out/electrical.json",
+  "mean_well": "https://www.meanwell.com/Upload/PDF/<series>/<series>-SPEC.PDF (2026-12-12)",
+  "lasers": "desktop-lpbf/fast-track/sourcing/power_120v_check.py",
+  "cb154": "desktop-lpbf/fast-track/day0/cb154-facility.md"
+ },
+ "machine_base": {
+  "no_heat_peak": 9.87,
+  "no_heat_held": 9.87,
+  "nameplate_other": 15.5,
+  "nameplate_other_right_sized": 10.9,
+  "check_t3_peak": 14.0,
+  "check_t3_held": 10.8
+ },
+ "machine": [
+  {
+   "bed": "d25",
+   "supply": "LRS-350-24",
+   "peak_A": 14.4,
+   "held_A": 10.9,
+   "nameplate_A": 22.3,
+   "nameplate_right_sized_A": 17.7,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "d25",
+   "supply": "HRP-600-24",
+   "peak_A": 12.5,
+   "held_A": 10.5,
+   "nameplate_A": 23.1,
+   "nameplate_right_sized_A": 18.5,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "d25",
+   "supply": "SDR-480-24",
+   "peak_A": 12.3,
+   "held_A": 10.4,
+   "nameplate_A": 20.5,
+   "nameplate_right_sized_A": 15.9,
+   "fits_20A_right_sized": true,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "d25",
+   "supply": "RSP-1000-24",
+   "peak_A": 12.3,
+   "held_A": 10.4,
+   "nameplate_A": 27.5,
+   "nameplate_right_sized_A": 22.9,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "d40",
+   "supply": "LRS-350-24",
+   "peak_A": 15.3,
+   "held_A": 10.9,
+   "nameplate_A": 22.3,
+   "nameplate_right_sized_A": 17.7,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": false
+  },
+  {
+   "bed": "d40",
+   "supply": "HRP-600-24",
+   "peak_A": 13.0,
+   "held_A": 10.5,
+   "nameplate_A": 23.1,
+   "nameplate_right_sized_A": 18.5,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "d40",
+   "supply": "SDR-480-24",
+   "peak_A": 12.7,
+   "held_A": 10.4,
+   "nameplate_A": 20.5,
+   "nameplate_right_sized_A": 15.9,
+   "fits_20A_right_sized": true,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "d40",
+   "supply": "RSP-1000-24",
+   "peak_A": 12.8,
+   "held_A": 10.4,
+   "nameplate_A": 27.5,
+   "nameplate_right_sized_A": 22.9,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "t3",
+   "supply": "HRP-600-24",
+   "peak_A": 14.0,
+   "held_A": 11.0,
+   "nameplate_A": 23.1,
+   "nameplate_right_sized_A": 18.5,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "t3",
+   "supply": "SDR-480-24",
+   "peak_A": 13.7,
+   "held_A": 10.9,
+   "nameplate_A": 20.5,
+   "nameplate_right_sized_A": 15.9,
+   "fits_20A_right_sized": true,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "t3",
+   "supply": "RSP-1000-24",
+   "peak_A": 13.8,
+   "held_A": 10.9,
+   "nameplate_A": 27.5,
+   "nameplate_right_sized_A": 22.9,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": true
+  },
+  {
+   "bed": "p100",
+   "supply": "RSP-1000-24",
+   "peak_A": 17.3,
+   "held_A": 11.7,
+   "nameplate_A": 27.5,
+   "nameplate_right_sized_A": 22.9,
+   "fits_20A_right_sized": false,
+   "fits_20A_load": true,
+   "fits_20A_nameplate": false,
+   "fits_15A_load": false
+  }
+ ],
+ "heaters": [
+  {
+   "bed": "d25",
+   "bed_name": "\u00d825 sleeve in the \u00d840 well",
+   "cartridges": 5,
+   "heater_W": 250.0,
+   "heater_A_24V": 10.42,
+   "held_W": 57.1,
+   "supply": "LRS-350-24",
+   "supply_rated_A": 14.6,
+   "use_pct": 71,
+   "fits": true,
+   "ac_warmup_A_115": 4.49,
+   "ac_held_A_115": 1.03,
+   "ac_nameplate_A_115": 6.8,
+   "inrush_A_115": 60.0,
+   "pfc": false,
+   "src": "thermal_t3.md, \u00d825: one 50 W axial cartridge (7.4 W held) + the \u00d840 block's 4 x 50 W (49.7 W)"
+  },
+  {
+   "bed": "d25",
+   "bed_name": "\u00d825 sleeve in the \u00d840 well",
+   "cartridges": 5,
+   "heater_W": 250.0,
+   "heater_A_24V": 10.42,
+   "held_W": 57.1,
+   "supply": "HRP-600-24",
+   "supply_rated_A": 27.0,
+   "use_pct": 39,
+   "fits": true,
+   "ac_warmup_A_115": 2.58,
+   "ac_held_A_115": 0.59,
+   "ac_nameplate_A_115": 7.6,
+   "inrush_A_115": 35.0,
+   "pfc": true,
+   "src": "thermal_t3.md, \u00d825: one 50 W axial cartridge (7.4 W held) + the \u00d840 block's 4 x 50 W (49.7 W)"
+  },
+  {
+   "bed": "d25",
+   "bed_name": "\u00d825 sleeve in the \u00d840 well",
+   "cartridges": 5,
+   "heater_W": 250.0,
+   "heater_A_24V": 10.42,
+   "held_W": 57.1,
+   "supply": "SDR-480-24",
+   "supply_rated_A": 20.0,
+   "use_pct": 52,
+   "fits": true,
+   "ac_warmup_A_115": 2.39,
+   "ac_held_A_115": 0.54,
+   "ac_nameplate_A_115": 5.0,
+   "inrush_A_115": 40.0,
+   "pfc": true,
+   "src": "thermal_t3.md, \u00d825: one 50 W axial cartridge (7.4 W held) + the \u00d840 block's 4 x 50 W (49.7 W)"
+  },
+  {
+   "bed": "d25",
+   "bed_name": "\u00d825 sleeve in the \u00d840 well",
+   "cartridges": 5,
+   "heater_W": 250.0,
+   "heater_A_24V": 10.42,
+   "held_W": 57.1,
+   "supply": "RSP-1000-24",
+   "supply_rated_A": 40.0,
+   "use_pct": 26,
+   "fits": true,
+   "ac_warmup_A_115": 2.46,
+   "ac_held_A_115": 0.56,
+   "ac_nameplate_A_115": 12.0,
+   "inrush_A_115": 25.0,
+   "pfc": true,
+   "src": "thermal_t3.md, \u00d825: one 50 W axial cartridge (7.4 W held) + the \u00d840 block's 4 x 50 W (49.7 W)"
+  },
+  {
+   "bed": "d40",
+   "bed_name": "\u00d840 plate",
+   "cartridges": 6,
+   "heater_W": 300.0,
+   "heater_A_24V": 12.5,
+   "held_W": 56.8,
+   "supply": "LRS-350-24",
+   "supply_rated_A": 14.6,
+   "use_pct": 86,
+   "fits": true,
+   "ac_warmup_A_115": 5.39,
+   "ac_held_A_115": 1.02,
+   "ac_nameplate_A_115": 6.8,
+   "inrush_A_115": 60.0,
+   "pfc": false,
+   "src": "ft_electrical.HEATERS d40 (2 plate + 4 block); thermal.md: 56.8 W held"
+  },
+  {
+   "bed": "d40",
+   "bed_name": "\u00d840 plate",
+   "cartridges": 6,
+   "heater_W": 300.0,
+   "heater_A_24V": 12.5,
+   "held_W": 56.8,
+   "supply": "HRP-600-24",
+   "supply_rated_A": 27.0,
+   "use_pct": 46,
+   "fits": true,
+   "ac_warmup_A_115": 3.1,
+   "ac_held_A_115": 0.59,
+   "ac_nameplate_A_115": 7.6,
+   "inrush_A_115": 35.0,
+   "pfc": true,
+   "src": "ft_electrical.HEATERS d40 (2 plate + 4 block); thermal.md: 56.8 W held"
+  },
+  {
+   "bed": "d40",
+   "bed_name": "\u00d840 plate",
+   "cartridges": 6,
+   "heater_W": 300.0,
+   "heater_A_24V": 12.5,
+   "held_W": 56.8,
+   "supply": "SDR-480-24",
+   "supply_rated_A": 20.0,
+   "use_pct": 62,
+   "fits": true,
+   "ac_warmup_A_115": 2.86,
+   "ac_held_A_115": 0.54,
+   "ac_nameplate_A_115": 5.0,
+   "inrush_A_115": 40.0,
+   "pfc": true,
+   "src": "ft_electrical.HEATERS d40 (2 plate + 4 block); thermal.md: 56.8 W held"
+  },
+  {
+   "bed": "d40",
+   "bed_name": "\u00d840 plate",
+   "cartridges": 6,
+   "heater_W": 300.0,
+   "heater_A_24V": 12.5,
+   "held_W": 56.8,
+   "supply": "RSP-1000-24",
+   "supply_rated_A": 40.0,
+   "use_pct": 31,
+   "fits": true,
+   "ac_warmup_A_115": 2.96,
+   "ac_held_A_115": 0.56,
+   "ac_nameplate_A_115": 12.0,
+   "inrush_A_115": 25.0,
+   "pfc": true,
+   "src": "ft_electrical.HEATERS d40 (2 plate + 4 block); thermal.md: 56.8 W held"
+  },
+  {
+   "bed": "t3",
+   "bed_name": "T3, 112 x 51 plate (three sub-size E8 bars)",
+   "cartridges": 8,
+   "heater_W": 400.0,
+   "heater_A_24V": 16.67,
+   "held_W": 108.5,
+   "supply": "LRS-350-24",
+   "supply_rated_A": 14.6,
+   "use_pct": 114,
+   "fits": false,
+   "ac_warmup_A_115": 7.19,
+   "ac_held_A_115": 1.95,
+   "ac_nameplate_A_115": 6.8,
+   "inrush_A_115": 60.0,
+   "pfc": false,
+   "src": "ft_electrical.HEATERS t3 (4 + 4); thermal_t3.md: 106-108.5 W held with the argon on, 86.8 W idle"
+  },
+  {
+   "bed": "t3",
+   "bed_name": "T3, 112 x 51 plate (three sub-size E8 bars)",
+   "cartridges": 8,
+   "heater_W": 400.0,
+   "heater_A_24V": 16.67,
+   "held_W": 108.5,
+   "supply": "HRP-600-24",
+   "supply_rated_A": 27.0,
+   "use_pct": 62,
+   "fits": true,
+   "ac_warmup_A_115": 4.13,
+   "ac_held_A_115": 1.12,
+   "ac_nameplate_A_115": 7.6,
+   "inrush_A_115": 35.0,
+   "pfc": true,
+   "src": "ft_electrical.HEATERS t3 (4 + 4); thermal_t3.md: 106-108.5 W held with the argon on, 86.8 W idle"
+  },
+  {
+   "bed": "t3",
+   "bed_name": "T3, 112 x 51 plate (three sub-size E8 bars)",
+   "cartridges": 8,
+   "heater_W": 400.0,
+   "heater_A_24V": 16.67,
+   "held_W": 108.5,
+   "supply": "SDR-480-24",
+   "supply_rated_A": 20.0,
+   "use_pct": 83,
+   "fits": true,
+   "ac_warmup_A_115": 3.82,
+   "ac_held_A_115": 1.04,
+   "ac_nameplate_A_115": 5.0,
+   "inrush_A_115": 40.0,
+   "pfc": true,
+   "src": "ft_electrical.HEATERS t3 (4 + 4); thermal_t3.md: 106-108.5 W held with the argon on, 86.8 W idle"
+  },
+  {
+   "bed": "t3",
+   "bed_name": "T3, 112 x 51 plate (three sub-size E8 bars)",
+   "cartridges": 8,
+   "heater_W": 400.0,
+   "heater_A_24V": 16.67,
+   "held_W": 108.5,
+   "supply": "RSP-1000-24",
+   "supply_rated_A": 40.0,
+   "use_pct": 42,
+   "fits": true,
+   "ac_warmup_A_115": 3.94,
+   "ac_held_A_115": 1.07,
+   "ac_nameplate_A_115": 12.0,
+   "inrush_A_115": 25.0,
+   "pfc": true,
+   "src": "ft_electrical.HEATERS t3 (4 + 4); thermal_t3.md: 106-108.5 W held with the argon on, 86.8 W idle"
+  },
+  {
+   "bed": "p100",
+   "bed_name": "100 x 100 mm plate (estimate)",
+   "cartridges": 15,
+   "heater_W": 750.0,
+   "heater_A_24V": 31.25,
+   "held_W": 190.0,
+   "supply": "LRS-350-24",
+   "supply_rated_A": 14.6,
+   "use_pct": 214,
+   "fits": false,
+   "ac_warmup_A_115": 13.47,
+   "ac_held_A_115": 3.41,
+   "ac_nameplate_A_115": 6.8,
+   "inrush_A_115": 60.0,
+   "pfc": false,
+   "src": "T3's 0.0700 W/mm2 installed, scaled by area (estimate)"
+  },
+  {
+   "bed": "p100",
+   "bed_name": "100 x 100 mm plate (estimate)",
+   "cartridges": 15,
+   "heater_W": 750.0,
+   "heater_A_24V": 31.25,
+   "held_W": 190.0,
+   "supply": "HRP-600-24",
+   "supply_rated_A": 27.0,
+   "use_pct": 116,
+   "fits": false,
+   "ac_warmup_A_115": 7.75,
+   "ac_held_A_115": 1.96,
+   "ac_nameplate_A_115": 7.6,
+   "inrush_A_115": 35.0,
+   "pfc": true,
+   "src": "T3's 0.0700 W/mm2 installed, scaled by area (estimate)"
+  },
+  {
+   "bed": "p100",
+   "bed_name": "100 x 100 mm plate (estimate)",
+   "cartridges": 15,
+   "heater_W": 750.0,
+   "heater_A_24V": 31.25,
+   "held_W": 190.0,
+   "supply": "SDR-480-24",
+   "supply_rated_A": 20.0,
+   "use_pct": 156,
+   "fits": false,
+   "ac_warmup_A_115": 7.16,
+   "ac_held_A_115": 1.81,
+   "ac_nameplate_A_115": 5.0,
+   "inrush_A_115": 40.0,
+   "pfc": true,
+   "src": "T3's 0.0700 W/mm2 installed, scaled by area (estimate)"
+  },
+  {
+   "bed": "p100",
+   "bed_name": "100 x 100 mm plate (estimate)",
+   "cartridges": 15,
+   "heater_W": 750.0,
+   "heater_A_24V": 31.25,
+   "held_W": 190.0,
+   "supply": "RSP-1000-24",
+   "supply_rated_A": 40.0,
+   "use_pct": 78,
+   "fits": true,
+   "ac_warmup_A_115": 7.39,
+   "ac_held_A_115": 1.87,
+   "ac_nameplate_A_115": 12.0,
+   "inrush_A_115": 25.0,
+   "pfc": true,
+   "src": "T3's 0.0700 W/mm2 installed, scaled by area (estimate)"
+  },
+  {
+   "bed": "p120",
+   "bed_name": "120 x 120 mm plate (estimate)",
+   "cartridges": 21,
+   "heater_W": 1050.0,
+   "heater_A_24V": 43.75,
+   "held_W": 273.5,
+   "supply": "LRS-350-24",
+   "supply_rated_A": 14.6,
+   "use_pct": 300,
+   "fits": false,
+   "ac_warmup_A_115": 18.86,
+   "ac_held_A_115": 4.91,
+   "ac_nameplate_A_115": 6.8,
+   "inrush_A_115": 60.0,
+   "pfc": false,
+   "src": "T3's 0.0700 W/mm2 installed, scaled by area (estimate)"
+  },
+  {
+   "bed": "p120",
+   "bed_name": "120 x 120 mm plate (estimate)",
+   "cartridges": 21,
+   "heater_W": 1050.0,
+   "heater_A_24V": 43.75,
+   "held_W": 273.5,
+   "supply": "HRP-600-24",
+   "supply_rated_A": 27.0,
+   "use_pct": 162,
+   "fits": false,
+   "ac_warmup_A_115": 10.85,
+   "ac_held_A_115": 2.83,
+   "ac_nameplate_A_115": 7.6,
+   "inrush_A_115": 35.0,
+   "pfc": true,
+   "src": "T3's 0.0700 W/mm2 installed, scaled by area (estimate)"
+  },
+  {
+   "bed": "p120",
+   "bed_name": "120 x 120 mm plate (estimate)",
+   "cartridges": 21,
+   "heater_W": 1050.0,
+   "heater_A_24V": 43.75,
+   "held_W": 273.5,
+   "supply": "SDR-480-24",
+   "supply_rated_A": 20.0,
+   "use_pct": 219,
+   "fits": false,
+   "ac_warmup_A_115": 10.02,
+   "ac_held_A_115": 2.61,
+   "ac_nameplate_A_115": 5.0,
+   "inrush_A_115": 40.0,
+   "pfc": true,
+   "src": "T3's 0.0700 W/mm2 installed, scaled by area (estimate)"
+  },
+  {
+   "bed": "p120",
+   "bed_name": "120 x 120 mm plate (estimate)",
+   "cartridges": 21,
+   "heater_W": 1050.0,
+   "heater_A_24V": 43.75,
+   "held_W": 273.5,
+   "supply": "RSP-1000-24",
+   "supply_rated_A": 40.0,
+   "use_pct": 109,
+   "fits": false,
+   "ac_warmup_A_115": 10.35,
+   "ac_held_A_115": 2.7,
+   "ac_nameplate_A_115": 12.0,
+   "inrush_A_115": 25.0,
+   "pfc": true,
+   "src": "T3's 0.0700 W/mm2 installed, scaled by area (estimate)"
+  }
+ ],
+ "lasers": [
+  {
+   "id": "L1v1",
+   "laser": "IPG YLR-300-AC, new",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 8.8,
+   "A_208": 5.1,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "GoPhotonics 1000 W; IPG sheet 2/26: 100-240 V"
+  },
+  {
+   "id": "L1v2",
+   "laser": "IPG YLR-300-AC, used (as-is)",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 8.8,
+   "A_208": 5.1,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "as L1v1"
+  },
+  {
+   "id": "L1v3",
+   "laser": "IPG YLR-200-AC, used",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 6.1,
+   "A_208": 3.5,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "GoPhotonics 700 W"
+  },
+  {
+   "id": "L1v4",
+   "laser": "SPI redPOWER QUBE AC 300",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 10.0,
+   "A_208": 5.8,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "SPI sheet: 5-12 A over 100-240 V"
+  },
+  {
+   "id": "L1v5",
+   "laser": "SPI redPOWER QUBE AC 500",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 16.7,
+   "A_208": 9.6,
+   "own_120V_circuit_A": 30,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-30P or L5-30P (10 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "SPI sheet: 8-20 A over 100-240 V"
+  },
+  {
+   "id": "L1v7",
+   "laser": "IPG YLM-200-AC + 48 V supply",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 5.7,
+   "A_208": 3.3,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "IPG YLM-SM sheet: 48 V DC, 600 W"
+  },
+  {
+   "id": "L1v6",
+   "laser": "IPG YLM-300-AC + 48 V supply",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 8.6,
+   "A_208": 5.0,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "IPG YLM-SM sheet: 900 W"
+  },
+  {
+   "id": "L1v6b",
+   "laser": "IPG YLM-400-AC + 48 V supply",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 11.4,
+   "A_208": 6.6,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "IPG YLM-SM sheet: 1200 W"
+  },
+  {
+   "id": "L1v8",
+   "laser": "JPT CW-300 SM + 48 V supply",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 11.4,
+   "A_208": 6.6,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "JPT sheet: 1200 W max"
+  },
+  {
+   "id": "L1v8b",
+   "laser": "JPT CW-500 SM + 48 V supply",
+   "supply_V": "100-240",
+   "cooling": "air",
+   "A_120": 19.1,
+   "A_208": 11.0,
+   "own_120V_circuit_A": 30,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-30P or L5-30P (10 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "JPT sheet: 2000 W max"
+  },
+  {
+   "id": "L1v9",
+   "laser": "Raycus RFL-C330-LM + 48 V supply",
+   "supply_V": "100-240",
+   "cooling": "water",
+   "A_120": 13.7,
+   "A_208": 7.9,
+   "own_120V_circuit_A": 20,
+   "shares_20A_with_machine": null,
+   "plug_120": "NEMA 5-20P (12 AWG cord)",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": true,
+   "basis": "Laser Resale 7955: 48 V DC, 30 A max"
+  },
+  {
+   "id": "L1",
+   "laser": "IPG YLR-400-SM-EOS, used (the plan before 2026-12-11)",
+   "supply_V": "200-240",
+   "cooling": "water (probably)",
+   "A_120": null,
+   "A_208": 10.0,
+   "own_120V_circuit_A": null,
+   "shares_20A_with_machine": false,
+   "plug_120": "n/a: 208/240 V only",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": true,
+   "basis": "label: 1/N/PE 200-240 VAC, 10 A (parts.csv L1)"
+  },
+  {
+   "id": "L1b",
+   "laser": "IPG YLR-200-SM-EOS, refurbished (the listed backup)",
+   "supply_V": "200-240",
+   "cooling": "water",
+   "A_120": null,
+   "A_208": 10.0,
+   "own_120V_circuit_A": null,
+   "shares_20A_with_machine": false,
+   "plug_120": "n/a: 208/240 V only",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": true,
+   "basis": "type plate in the listing photos: 1/N/PE 230 VAC, 10 A (parts.csv L1b, #348); not 110-230 V as the older sheet"
+  },
+  {
+   "id": "L1e",
+   "laser": "IPG YLR-500-AC, used",
+   "supply_V": "200-240",
+   "cooling": "air",
+   "A_120": null,
+   "A_208": 8.1,
+   "own_120V_circuit_A": null,
+   "shares_20A_with_machine": false,
+   "plug_120": "n/a: 208/240 V only",
+   "plug_208": "NEMA 6-15P or 6-20P on a two-pole circuit",
+   "chiller": false,
+   "basis": "IPG sheet 2/26: 500 W air-cooled is 200-240 V (GoPhotonics and the listing say 100-240 V: settle on the label)"
+  }
+ ],
+ "plans": [
+  {
+   "laser_id": "L1v1",
+   "laser": "IPG YLR-300-AC, new",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 8.8,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "nothing from existing circuits",
+     "chiller_on": null,
+     "laser_A": 8.8,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 8.8,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 5.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 5.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v2",
+   "laser": "IPG YLR-300-AC, used (as-is)",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 8.8,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "nothing from existing circuits",
+     "chiller_on": null,
+     "laser_A": 8.8,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 8.8,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 5.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 5.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v3",
+   "laser": "IPG YLR-200-AC, used",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 6.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "nothing from existing circuits",
+     "chiller_on": null,
+     "laser_A": 6.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 6.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 3.5,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 3.5,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v4",
+   "laser": "SPI redPOWER QUBE AC 300",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 10.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "nothing from existing circuits",
+     "chiller_on": null,
+     "laser_A": 10.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 10.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 5.8,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 5.8,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v5",
+   "laser": "SPI redPOWER QUBE AC 500",
+   "options": [
+    {
+     "plan": "E",
+     "laser_on": "new 1-pole 30 A, 5-30R (10 AWG)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming; a 30 A circuit is about as much work as a two-pole 208 V one",
+     "chiller_on": null,
+     "laser_A": 16.7,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "E2",
+     "laser_on": "new 1-pole 30 A, 5-30R (10 AWG)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "two breaker spaces",
+     "chiller_on": null,
+     "laser_A": 16.7,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 9.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 9.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v7",
+   "laser": "IPG YLM-200-AC + 48 V supply",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 5.7,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "nothing from existing circuits",
+     "chiller_on": null,
+     "laser_A": 5.7,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 5.7,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 3.3,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 3.3,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v6",
+   "laser": "IPG YLM-300-AC + 48 V supply",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 8.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "nothing from existing circuits",
+     "chiller_on": null,
+     "laser_A": 8.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 8.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 5.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 5.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v6b",
+   "laser": "IPG YLM-400-AC + 48 V supply",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 11.4,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "nothing from existing circuits",
+     "chiller_on": null,
+     "laser_A": 11.4,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 11.4,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 6.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 6.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v8",
+   "laser": "JPT CW-300 SM + 48 V supply",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 11.4,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "nothing from existing circuits",
+     "chiller_on": null,
+     "laser_A": 11.4,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 11.4,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 6.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 6.6,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v8b",
+   "laser": "JPT CW-500 SM + 48 V supply",
+   "options": [
+    {
+     "plan": "E",
+     "laser_on": "new 1-pole 30 A, 5-30R (10 AWG)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming; a 30 A circuit is about as much work as a two-pole 208 V one",
+     "chiller_on": null,
+     "laser_A": 19.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "E2",
+     "laser_on": "new 1-pole 30 A, 5-30R (10 AWG)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "two breaker spaces",
+     "chiller_on": null,
+     "laser_A": 19.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 11.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 11.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1v9",
+   "laser": "Raycus RFL-C330-LM + 48 V supply",
+   "options": [
+    {
+     "plan": "A",
+     "laser_on": "1PA-12 (existing NEMA 5-20R)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "the MX120 not coming",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 13.7,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "D",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 3,
+     "needs": "nothing from existing circuits",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 13.7,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "B",
+     "laser_on": "new 1-pole 20 A, 5-20R",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 2,
+     "needs": "the MX120 not coming",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 13.7,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 7.9,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 7.9,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1",
+   "laser": "IPG YLR-400-SM-EOS, used (the plan before 2026-12-11)",
+   "options": [
+    {
+     "plan": "F",
+     "laser_on": "new two-pole 208 V 15-20 A, NEMA 6-15R/6-20R, lockable disconnect",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 2,
+     "needs": "the MX120 not coming; two breaker spaces in 1PA",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": null,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "F2",
+     "laser_on": "new two-pole 208 V 15-20 A",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 3,
+     "needs": "three breaker spaces in 1PA",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": null,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 10.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 10.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1b",
+   "laser": "IPG YLR-200-SM-EOS, refurbished (the listed backup)",
+   "options": [
+    {
+     "plan": "F",
+     "laser_on": "new two-pole 208 V 15-20 A, NEMA 6-15R/6-20R, lockable disconnect",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 2,
+     "needs": "the MX120 not coming; two breaker spaces in 1PA",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": null,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "F2",
+     "laser_on": "new two-pole 208 V 15-20 A",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 3,
+     "needs": "three breaker spaces in 1PA",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": null,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 10.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": "another new 1-pole 20 A circuit (6.7 A)",
+     "laser_A": 10.0,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  },
+  {
+   "laser_id": "L1e",
+   "laser": "IPG YLR-500-AC, used",
+   "options": [
+    {
+     "plan": "F",
+     "laser_on": "new two-pole 208 V 15-20 A, NEMA 6-15R/6-20R, lockable disconnect",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 1,
+     "needs": "the MX120 not coming; two breaker spaces in 1PA",
+     "chiller_on": null,
+     "laser_A": null,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "F2",
+     "laser_on": "new two-pole 208 V 15-20 A",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 2,
+     "needs": "three breaker spaces in 1PA",
+     "chiller_on": null,
+     "laser_A": null,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C",
+     "laser_on": "1PA-3,5 at 208 V (Type F receptacle changed to NEMA 6-15R/6-20R)",
+     "machine_on": "1PA-12 (existing 5-20R)",
+     "new_circuits": 0,
+     "needs": "1PA-3,5 unused, its breaker <= 20 A (IPG) and >= the laser's label; the MX120 not coming",
+     "chiller_on": null,
+     "laser_A": 8.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    },
+    {
+     "plan": "C2",
+     "laser_on": "1PA-3,5 at 208 V (receptacle changed)",
+     "machine_on": "new 1-pole 20 A, 5-20R",
+     "new_circuits": 1,
+     "needs": "1PA-3,5 unused",
+     "chiller_on": null,
+     "laser_A": 8.1,
+     "machine_A_peak": 14.0,
+     "machine_A_held": 11.0,
+     "machine_A_nameplate": 23.1
+    }
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "laser": "IPG YLR-300-AC, new",
+   "laser_A": 8.8,
+   "sum_held": 19.8,
+   "sum_peak": 22.8,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "IPG YLR-300-AC, used (as-is)",
+   "laser_A": 8.8,
+   "sum_held": 19.8,
+   "sum_peak": 22.8,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "IPG YLR-200-AC, used",
+   "laser_A": 6.1,
+   "sum_held": 17.1,
+   "sum_peak": 20.1,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "SPI redPOWER QUBE AC 300",
+   "laser_A": 10.0,
+   "sum_held": 21.0,
+   "sum_peak": 24.0,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "SPI redPOWER QUBE AC 500",
+   "laser_A": 16.7,
+   "sum_held": 27.7,
+   "sum_peak": 30.7,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "IPG YLM-200-AC + 48 V supply",
+   "laser_A": 5.7,
+   "sum_held": 16.7,
+   "sum_peak": 19.7,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "IPG YLM-300-AC + 48 V supply",
+   "laser_A": 8.6,
+   "sum_held": 19.6,
+   "sum_peak": 22.6,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "IPG YLM-400-AC + 48 V supply",
+   "laser_A": 11.4,
+   "sum_held": 22.4,
+   "sum_peak": 25.4,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "JPT CW-300 SM + 48 V supply",
+   "laser_A": 11.4,
+   "sum_held": 22.4,
+   "sum_peak": 25.4,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "JPT CW-500 SM + 48 V supply",
+   "laser_A": 19.1,
+   "sum_held": 30.1,
+   "sum_peak": 33.1,
+   "limit": 16.0,
+   "fits": false
+  },
+  {
+   "laser": "Raycus RFL-C330-LM + 48 V supply",
+   "laser_A": 13.7,
+   "sum_held": 24.7,
+   "sum_peak": 27.7,
+   "limit": 16.0,
+   "fits": false
+  }
+ ],
+ "inrush_peak_A": 198,
+ "leakage_mA_120": 1.1,
+ "choice": {
+  "d25": "SDR-480-24",
+  "d40": "SDR-480-24",
+  "t3": "SDR-480-24",
+  "p100": "RSP-1000-24",
+  "p120": null
+ },
+ "cb154": {
+  "1PA-12": {
+   "V": 120,
+   "A": 20,
+   "recept": "NEMA 5-20R",
+   "planned": "Mastrex MX120 (its maker asks for 35 A; whether it was bought isn't recorded)",
+   "free": "only if the MX120 isn't coming"
+  },
+  "1PA-3,5": {
+   "V": 208,
+   "A": null,
+   "recept": "Type F (Schuko), two-pole",
+   "planned": "atomizer's heat exchanger, which its maker says plugs into the induction module",
+   "free": "may be unused; breaker size not on the sheet"
+  },
+  "1PA-14": {
+   "V": 120,
+   "A": 20,
+   "recept": "NEMA 5-20R (NEMA 12 housing)",
+   "planned": "particle sizer",
+   "free": "no"
+  },
+  "1PA-10": {
+   "V": 120,
+   "A": 20,
+   "recept": "NEMA 5-20R (NEMA 12 housing)",
+   "planned": "tensile tester",
+   "free": "no"
+  },
+  "1PA-16": {
+   "V": 120,
+   "A": 20,
+   "recept": "NEMA 5-20R (NEMA 12 housing)",
+   "planned": "glovebox (115 V 15 A + 10 A feedthrough)",
+   "free": "no"
+  },
+  "1PA-4": {
+   "V": 120,
+   "A": 20,
+   "recept": "NEMA 5-20R (NEMA 12 housing)",
+   "planned": "explosion-proof vacuum",
+   "free": "no"
+  },
+  "1PA-18": {
+   "V": 120,
+   "A": 20,
+   "recept": "NEMA 5-20R (NEMA 12 housing)",
+   "planned": "dehumidifier (runs all the time)",
+   "free": "no"
+  },
+  "1PA-20": {
+   "V": 120,
+   "A": 20,
+   "recept": "GFCI",
+   "planned": "counter",
+   "free": "no: a GFCI counter circuit"
+  }
+ },
+ "nec": [
+  {
+   "point": "Continuous load",
+   "section": "NEC 210.19, 210.20(A)",
+   "what": "A build runs 2-11 h, so it is a continuous load (3 h or more): each circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; machine 10.8 A held (T3), 14.0 A for the 10-15 min warm-up."
+  },
+  {
+   "point": "One cord-and-plug load",
+   "section": "NEC 210.23(B)(1); Table 210.21(B)(2)",
+   "what": "No single cord-and-plug load over 80 % of the branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A."
+  },
+  {
+   "point": "Receptacle rating",
+   "section": "NEC 210.21(B)(1)",
+   "what": "A single receptacle on an individual branch circuit is rated at least the circuit: a 20 A circuit gets a NEMA 5-20R (a 5-15P still fits its T-slot)."
+  },
+  {
+   "point": "Cord size and use",
+   "section": "NEC 400.5, 400.10, 400.12, 240.5",
+   "what": "The cabinet's cord is protected only by the 20 A branch breaker, so use 12 AWG (SJOOW 12/3) with the 5-20P, not the 14 AWG drawn (C6). Cords only to connect equipment that is moved or serviced; never through walls, doors or ceilings, never as fixed wiring; no extension cords; a relocatable power tap (UL 1363) only as its listing allows, never daisy-chained (OSHA 1910.303(b)(2))."
+  },
+  {
+   "point": "Listing and approval",
+   "section": "NEC 110.2, 110.3(B)",
+   "what": "The laser, PC and supplies carry listings or recognitions; the assembled machine and its cabinet don't. Facilities may ask for a field evaluation (NFPA 791) or a panel built and labeled to UL 508A. Ask before ordering the cabinet."
+  },
+  {
+   "point": "Panel and machine markings",
+   "section": "NEC 409.110, 670.3",
+   "what": "If Facilities treats the cabinet as an industrial control panel or the machine as industrial machinery: mark supply voltage, phase, full-load current (load-based 14.0 A peak), short-circuit current rating (the FAZ breakers' 10 kA) and enclosure type on the cabinet."
+  },
+  {
+   "point": "Disconnect",
+   "section": "NEC 110.22, 422.33(A) by analogy; NFPA 79; OSHA 1910.147(a)(2)(iii)",
+   "what": "Cord-and-plug: the plug is the disconnect, locked out with a plug lockout (Master Lock 487) so it stays under the operator's control; mark the laser's receptacle as its disconnect (IPG asks for a breaker of 20 A or less marked as the laser's)."
+  },
+  {
+   "point": "Working space",
+   "section": "NEC 110.26(A)",
+   "what": "If the cabinet is serviced energized: 900 mm (3 ft) clear in front, 760 mm (30 in.) wide, 2.0 m high (0-150 V to ground)."
+  },
+  {
+   "point": "Grounding and bonding",
+   "section": "NEC 250.114, 250.138",
+   "what": "Every cord-and-plug part grounded through its cord's EGC; the cabinet, box, frame and stages bonded (the powder's static bonding is NFPA 77's and the lab's 0.1 ohm SOP)."
+  },
+  {
+   "point": "GFCI",
+   "section": "NEC 210.8(B)",
+   "what": "A receptacle within 1.8 m (6 ft) of a sink or in a damp location needs GFCI (5 mA trip). The cabinet's supplies leak about 1 mA at 120 V (data sheets, scaled); the PC (up to 3.5 mA allowed by IEC 62368-1) and the laser (not published) add to it, and the switching supplies' filters can trip a GFCI on start-up: keep the machine off GFCI circuits (1PA-20)."
+  },
+  {
+   "point": "Hazardous location",
+   "section": "NEC 500, 502; NFPA 484, 499, 652",
+   "what": "Aluminum powder is a Class II, Group E dust. If EHS's dust hazard analysis classifies any part of CB 154, the laser, cabinet and PC must stay outside it (none is rated for Class II). The renovation's NEMA 12 receptacle housings keep dust out; they are not Class II rated."
+  },
+  {
+   "point": "Inrush",
+   "section": "NEC 240 (coordination; not a code limit)",
+   "what": "Every supply switched on at once draws ~200 A cold-start peak (data sheets, plus ~30 A for the PC): at or past a C-curve 20 A breaker's 100-200 A magnetic trip. Switch Q1-Q4 on in turn, or use a D-curve Q1 (FAZ-D20-2)."
+  }
+ ]
+}

@@ -1,0 +1,2121 @@
+{
+ "gate_source": "origin/claude/pareto-safety-20261212:desktop-lpbf/pareto/safety/gate.py at f1198753",
+ "gate_version": "1.0",
+ "results": [
+  {
+   "option_id": "EL-CIRC-A-PC",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.0
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-CIRC-A",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-CIRC-A-ASDRAWN",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        23.1
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "ELE-01"
+    ],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "new 120 V 20 A (machine): 23.1 A continuous on a 20 A breaker (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     },
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "new 120 V 20 A (machine): a 23.1 A cord-and-plug load on a 20 A receptacle (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "EL-CIRC-B",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "new 120 V 20 A (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.0
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.9
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_NEW",
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-CIRC-C",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-3,5 (208 V)",
+       "volts": 208,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        5.1
+       ],
+       "assigned_to": "atomizer heat exchanger (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.9
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-CIRC-C-PCWITHCABINET",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-3,5 (208 V)",
+       "volts": 208,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        5.1
+       ],
+       "assigned_to": "atomizer heat exchanger (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        16.9
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "ELE-01"
+    ],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "1PA-12: 16.9 A continuous on a 20 A breaker (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     },
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "1PA-12: a 16.9 A cord-and-plug load on a 20 A receptacle (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "EL-CIRC-C2",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-3,5 (208 V)",
+       "volts": 208,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        5.1
+       ],
+       "assigned_to": "atomizer heat exchanger (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.9
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "1PA-20 (GFCI counter, general use)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        4.0
+       ],
+       "assigned_to": "counter receptacles",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-CIRC-D",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "new 120 V 20 A (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.0
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-CIRC-ONE",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        11.0
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "ELE-01"
+    ],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "1PA-12: 19.8 A continuous on a 20 A breaker (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v2",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12 (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v3",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12 (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        6.1
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v4",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12 (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        10.0
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v5",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "new 120 V 30 A (laser)",
+       "volts": 120,
+       "breaker_a": 30,
+       "receptacle_a": 30,
+       "loads_a": [
+        16.7
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_NEW",
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v7",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12 (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        5.7
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v6",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12 (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.6
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v6b",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12 (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        11.4
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v8",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12 (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        11.4
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v8b",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "new 120 V 30 A (laser)",
+       "volts": 120,
+       "breaker_a": 30,
+       "receptacle_a": 30,
+       "loads_a": [
+        19.1
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_NEW",
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1v9",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12 (laser)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        13.7
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "new 120 V 20 A (chiller)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        6.7
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "new 208 V 2-pole 20 A (laser)",
+       "volts": 208,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        10.0
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (chiller)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        6.7
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_NEW",
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1b",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "new 208 V 2-pole 20 A (laser)",
+       "volts": 208,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        10.0
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (chiller)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        6.7
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_NEW",
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-LASER-L1e",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "new 208 V 2-pole 20 A (laser)",
+       "volts": 208,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.1
+       ],
+       "assigned_to": null,
+       "new": true
+      },
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_NEW",
+     "CIRCUIT_CONFIRM",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-HTR-LRS-350-24",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.0
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        14.7
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-HTR-HRP-600-24",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.0
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.5
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-HTR-SDR-480-24",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.0
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        12.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-HTR-RSP-1000-24",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8,
+        3.0,
+        1.0
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (cabinet)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        19.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "ELE-01"
+    ],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "new 120 V 20 A (cabinet): 19.9 A continuous on a 20 A breaker (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     },
+     {
+      "rule": "ELE-01",
+      "text": "Each circuit's continuous load is <= 80 % of its breaker, and each cord-and-plug load <= 80 % of its receptacle (16 A on a 20 A circuit).",
+      "why": "new 120 V 20 A (cabinet): a 19.9 A cord-and-plug load on a 20 A receptacle (limit 16.0 A)",
+      "source": "NFPA 70 (NEC 2023) 210.19(A), 210.20(A), 210.21(B)(2) (free read needs an NFPA account; as usually quoted)"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "EL-PSU-RIGHT",
+   "changes": {
+    "electrical": {
+     "circuits": [
+      {
+       "id": "1PA-12",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        8.8
+       ],
+       "assigned_to": "Mastrex MX120 (planned on R4939 E1.0)",
+       "confirmed_free": "pending"
+      },
+      {
+       "id": "new 120 V 20 A (machine)",
+       "volts": 120,
+       "breaker_a": 20,
+       "receptacle_a": 20,
+       "loads_a": [
+        15.9
+       ],
+       "assigned_to": null,
+       "new": true
+      }
+     ]
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "EL-DISC30",
+   "changes": {
+    "electrical": {
+     "isolation": "lockable_disconnect"
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-IO-*",
+   "changes": {
+    "gas": {
+     "laser_o2_permissive": "software"
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-SAFE-G9SE",
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "Omron G9SE-201",
+      "kind": "safety_relay",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-SAFE-PNOZS4",
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "Pilz PNOZ s4 24VDC 3 n/o 1 n/c",
+      "kind": "safety_relay",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-SAFE-LG5924",
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "Dold LG5924-02-61-24",
+      "kind": "safety_relay",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-SAFE-SC10",
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "Banner SC10-2roe",
+      "kind": "safety_controller",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-SAFE-XS26",
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "Banner XS26-2",
+      "kind": "safety_controller",
+      "pl": "e",
+      "manual_reset": true,
+      "response_ms": 20
+     }
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-SAFE-PLC",
+   "changes": {
+    "interlocks": {
+     "logic": {
+      "part": "AutomationDirect CLICK PLUS",
+      "kind": "plc",
+      "pl": "b",
+      "manual_reset": true,
+      "response_ms": 20
+     },
+     "achieved_pl": "b"
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "LAS-07"
+    ],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "LAS-07",
+      "text": "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
+      "why": "interlock logic 'plc' is not a safety relay or safety controller",
+      "source": "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops)"
+     },
+     {
+      "rule": "LAS-07",
+      "text": "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
+      "why": "logic PL b < PLr d",
+      "source": "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops)"
+     },
+     {
+      "rule": "LAS-07",
+      "text": "A safety relay or safety controller (PL >= d) takes both channels and its outputs open the laser's hardware interlock loops; the guard function reaches PLr d (ISO 13849-1). Software may only request emission.",
+      "why": "achieved PL b < PLr d",
+      "source": "ISO 13849-1:2023 risk graph (paywalled; PLr estimated S2-F1-P2 = d); Omron G9SE data sheet (PLe/Cat 4); IPG YLR guide (two interlock loops)"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "CTL-ILK-D4NS",
+   "changes": {
+    "interlocks": {
+     "devices": [
+      {
+       "part": "Omron D4NS-2CF",
+       "kind": "tongue_direct_opening",
+       "channels": 2,
+       "on": "lid"
+      },
+      {
+       "part": "Omron D4NS-2CF",
+       "kind": "tongue_direct_opening",
+       "channels": 2,
+       "on": "beam tube"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-ILK-REED",
+   "changes": {
+    "interlocks": {
+     "devices": [
+      {
+       "part": "generic reed switch",
+       "kind": "plain_reed",
+       "channels": 1,
+       "on": "lid"
+      },
+      {
+       "part": "generic reed switch",
+       "kind": "plain_reed",
+       "channels": 1,
+       "on": "beam tube"
+      }
+     ]
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "LAS-06"
+    ],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "LAS-06",
+      "text": "Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count.",
+      "why": "lid is marked interlocked but no safety-rated device is on it",
+      "source": "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md \u00a72"
+     },
+     {
+      "rule": "LAS-06",
+      "text": "Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count.",
+      "why": "beam tube is marked interlocked but no safety-rated device is on it",
+      "source": "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md \u00a72"
+     },
+     {
+      "rule": "LAS-06",
+      "text": "Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count.",
+      "why": "generic reed switch (plain_reed) is not a safety-rated interlock device",
+      "source": "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md \u00a72"
+     },
+     {
+      "rule": "LAS-06",
+      "text": "Interlock devices are safety-rated: direct-opening (IEC 60947-5-1 Annex K), coded (ISO 14119) or guard-locking. Plain reed switches, microswitches and software do not count.",
+      "why": "generic reed switch (plain_reed) is not a safety-rated interlock device",
+      "source": "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md \u00a72"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "CTL-O2-TRACE-AO3000-USED",
+   "changes": {
+    "gas": {
+     "chamber_o2_trace": true
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-O2-TRACE-DELTAF-USED",
+   "changes": {
+    "gas": {
+     "chamber_o2_trace": true
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-O2-TRACE-AO3000-NEW",
+   "changes": {
+    "gas": {
+     "chamber_o2_trace": true
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-O2-TRACE-PUREAIRE",
+   "changes": {
+    "gas": {
+     "chamber_o2_trace": true
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-O2-PCT-LUMINOX",
+   "changes": {
+    "gas": {
+     "chamber_o2_trace": false
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "GAS-06"
+    ],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "GAS-06",
+      "text": "With reactive metal powder, chamber O2 is measured in ppm and lasing needs it below the set point.",
+      "why": "no ppm-range chamber O2 measurement",
+      "source": "IFC 2024 \u00a7319.3.6 -> NFPA 484 (AM provisions, paywalled); industry practice (LPBF makers interlock lasing on chamber O2)"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "CTL-O2-ROOM-OX6",
+   "changes": {
+    "room": {
+     "o2_monitor": {
+      "fixed": true,
+      "alarm_pct": 19.5,
+      "sensors": 1,
+      "entry_alarm": true,
+      "relay_to_supply": true,
+      "part": "OX-6"
+     }
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-O2-ROOM-KGD6",
+   "changes": {
+    "room": {
+     "o2_monitor": {
+      "fixed": true,
+      "alarm_pct": 19.5,
+      "sensors": 1,
+      "entry_alarm": true,
+      "relay_to_supply": false,
+      "part": "KGD-6-O2"
+     }
+    }
+   },
+   "areas": [
+    "laser",
+    "gas",
+    "powder",
+    "electrical"
+   ],
+   "result": {
+    "passed": false,
+    "failed_rules": [
+     "GAS-02"
+    ],
+    "needs": [
+     "CLASS1_MEASURE",
+     "SOP",
+     "LSO",
+     "EXHAUST",
+     "DHA",
+     "EHS",
+     "POWDER_TEST",
+     "RESPIRATOR",
+     "FIELD_EVAL",
+     "PERMIT",
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": [
+     {
+      "rule": "GAS-02",
+      "text": "A full release of every connected cylinder can't take the space below 16 % O2 (below 19.5 % only with GAS-01's detection), and a supply leak at its maximum flow is stopped by the monitor or diluted by confirmed ventilation.",
+      "why": "no flow limit, and no fixed monitor whose relay closes a normally closed supply valve",
+      "source": "OSHA 29 CFR 1910.134(b); IFC 2024 \u00a75307 (not read); program rule from PR 266 safety.md \u00a75 (LBNL effects table)"
+     }
+    ]
+   }
+  },
+  {
+   "option_id": "CTL-PANEL-DIY",
+   "changes": {
+    "electrical": {
+     "control_panel": "UL508A_practice"
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-PANEL-PREMADE",
+   "changes": {
+    "electrical": {
+     "control_panel": "UL508A_practice"
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  },
+  {
+   "option_id": "CTL-PANEL-SHOP",
+   "changes": {
+    "electrical": {
+     "control_panel": "UL508A_listed"
+    }
+   },
+   "areas": [
+    "electrical"
+   ],
+   "result": {
+    "passed": true,
+    "failed_rules": [],
+    "needs": [
+     "CIRCUIT_CONFIRM",
+     "CIRCUIT_NEW",
+     "TEST_DATA"
+    ],
+    "new_needs": [],
+    "failed": []
+   }
+  }
+ ]
+}
