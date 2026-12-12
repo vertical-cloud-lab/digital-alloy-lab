@@ -75,7 +75,7 @@ def main():
         V, Q = o["gas_L"], o.get("q_L_min", 20.0)
         k_hi = 2.0 if o.get("obstructed") else 1.0
         ke = cal[o["k_from_cfd"]]["k"] if o.get("k_from_cfd") else k_exp     # an option the CFD itself ran keeps its own k
-        r = dict(gas_L=V, q_L_min=Q, ports=o.get("ports", "low diffuser, high vent"),
+        r = dict(label=o.get("label", o["id"]), gas_L=V, q_L_min=Q, ports=o.get("ports", "low diffuser, high vent"),
                  t1000_min=dict(low=t_purge(V, Q, 1000, k_lo), expected=t_purge(V, Q, 1000, ke), high=t_purge(V, Q, 1000, k_hi)),
                  t100_min=dict(low=t_purge(V, Q, 100, k_lo), expected=t_purge(V, Q, 100, ke), high=t_purge(V, Q, 100, k_hi)),
                  seal_m=o.get("seal_m"), seal_kind=o.get("seal_kind", "sponge"), note=o.get("note", ""),
@@ -100,7 +100,7 @@ def main():
         t = r["t1000_min"]
         fl = r.get("leak_floor_ppm_27Lmin")
         pp = r.get("pump_purge")
-        L.append(f"| {k} | {r['gas_L']:.0f} | {r['q_L_min']:.0f} | {r['ports']} | {t['low']:.1f} / **{t['expected']:.1f}** / {t['high']:.1f} | "
+        L.append(f"| `{k}`: {r['label']} | {r['gas_L']:.0f} | {r['q_L_min']:.0f} | {r['ports']} | {t['low']:.1f} / **{t['expected']:.1f}** / {t['high']:.1f} | "
                  f"{r['t100_min']['expected']:.1f} | {r['argon_L_to_1000']['expected']:.0f} | "
                  f"{'' if not fl else f'{fl[0]:.0f}-{fl[1]:.0f}'} | {'' if not pp else f'{pp[0] if False else pp['t_min']:.1f} min, {pp['argon_L']:.0f} L, ~{pp['ppm']:.0f} ppm'} |")
     L += ["", "Calibration (box average, 20 L/min, from cfd.json):", ""]

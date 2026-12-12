@@ -2090,5 +2090,3543 @@
   "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
   "utc": "2026-12-12 07:07",
   "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "cube_boxriser_stiff_head_h12": {
+  "freqs_hz": [
+   200.23,
+   225.66,
+   469.64,
+   625.23,
+   632.67,
+   649.86
+  ],
+  "modes": [
+   {
+    "f_hz": 200.2299,
+    "head_translation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.02,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.183972504907839,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 225.6607,
+    "head_translation_dir": [
+     1.0,
+     0.02,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.1287598930612937,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 469.6401,
+    "head_translation_dir": [
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.61,
+     0.71,
+     0.34
+    ],
+    "max_at": [
+     -3.0,
+     62.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9948894812735377,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 625.2347,
+    "head_translation_dir": [
+     0.06,
+     0.48,
+     0.87
+    ],
+    "head_rotation_dir": [
+     0.01,
+     -0.0,
+     -1.0
+    ],
+    "max_at": [
+     -130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.0004985535778671829,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 632.6682,
+    "head_translation_dir": [
+     -0.02,
+     -1.0,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.02,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.050567492615415745,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 649.8578,
+    "head_translation_dir": [
+     1.0,
+     -0.02,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     -1.0,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.07211704909884874,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 21,
+  "nodes": 76236,
+  "elements": 37716,
+  "geometry": "cube_boxriser",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 12,
+  "joints": [
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
+  "utc": "2026-12-12 07:07",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "cube_boxriser_plate_edge_head_h12": {
+  "freqs_hz": [
+   271.06,
+   304.61,
+   614.64,
+   813.48,
+   836.38,
+   848.29
+  ],
+  "modes": [
+   {
+    "f_hz": 271.0588,
+    "head_translation_dir": [
+     -0.01,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.01,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.193210379829355,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 304.6082,
+    "head_translation_dir": [
+     1.0,
+     0.02,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.1372667904973581,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 614.6397,
+    "head_translation_dir": [
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.34,
+     0.92,
+     0.18
+    ],
+    "max_at": [
+     -3.0,
+     62.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9922280142869306,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 813.4825,
+    "head_translation_dir": [
+     0.01,
+     -1.0,
+     0.03
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.02469289270676801,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 836.3838,
+    "head_translation_dir": [
+     -1.0,
+     0.01,
+     -0.08
+    ],
+    "head_rotation_dir": [
+     0.0,
+     1.0,
+     0.01
+    ],
+    "max_at": [
+     130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.03343220221406032,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 848.2902,
+    "head_translation_dir": [
+     0.36,
+     0.53,
+     -0.77
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.0,
+     1.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.00042655046035246886,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 20,
+  "nodes": 76236,
+  "elements": 37716,
+  "geometry": "cube_boxriser",
+  "joints_case": "plate_edge",
+  "kr_N_mm_per_rad": 30000000.0,
+  "kt_N_per_mm": 100000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 12,
+  "joints": [
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
+  "utc": "2026-12-12 07:08",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "cube_boxriser_rigid_head_h12": {
+  "freqs_hz": [
+   559.14,
+   592.17,
+   1097.33,
+   1135.14,
+   1196.51,
+   1241.63
+  ],
+  "modes": [
+   {
+    "f_hz": 559.1444,
+    "head_translation_dir": [
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    "max_at": [
+     6.0,
+     110.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.2197393023838576,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 592.167,
+    "head_translation_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     87.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.1400051132947733,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 1097.325,
+    "head_translation_dir": [
+     -0.0,
+     0.0,
+     -1.0
+    ],
+    "head_rotation_dir": [
+     -0.79,
+     -0.61,
+     0.01
+    ],
+    "max_at": [
+     152.0,
+     0.0,
+     83.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.2410768400067495,
+    "max_in": "cube (frame and plates, bonded)"
+   },
+   {
+    "f_hz": 1135.14,
+    "head_translation_dir": [
+     0.0,
+     -0.01,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.83,
+     0.56,
+     -0.01
+    ],
+    "max_at": [
+     -3.0,
+     -152.0,
+     82.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.35389897362091316,
+    "max_in": "cube (frame and plates, bonded)"
+   },
+   {
+    "f_hz": 1196.51,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     0.04
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "max_at": [
+     -1.0,
+     152.0,
+     74.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.13907963771094722,
+    "max_in": "cube (frame and plates, bonded)"
+   },
+   {
+    "f_hz": 1241.634,
+    "head_translation_dir": [
+     -1.0,
+     0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "max_at": [
+     -152.0,
+     0.0,
+     73.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.11404030308283256,
+    "max_in": "cube (frame and plates, bonded)"
+   }
+  ],
+  "ccx_s": 20,
+  "nodes": 76236,
+  "elements": 37716,
+  "geometry": "cube_boxriser",
+  "joints_case": "rigid",
+  "kr_N_mm_per_rad": 1000000000000.0,
+  "kt_N_per_mm": 10000000.0,
+  "head_kg": 7.14,
+  "hmax": 12.0,
+  "n_joints": 12,
+  "joints": [
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
+  "utc": "2026-12-12 07:08",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "cube_boxriser_soft_fullhead_h12": {
+  "freqs_hz": [
+   77.19,
+   87.46,
+   195.22,
+   260.03,
+   273.94,
+   278.96
+  ],
+  "modes": [
+   {
+    "f_hz": 77.18505,
+    "head_translation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.02,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     110.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.20723144019107,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 87.45578,
+    "head_translation_dir": [
+     1.0,
+     0.02,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.1469195725852106,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 195.2194,
+    "head_translation_dir": [
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.87,
+     -0.16,
+     0.46
+    ],
+    "max_at": [
+     -3.0,
+     62.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9978266843402821,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 260.0322,
+    "head_translation_dir": [
+     -0.06,
+     -0.23,
+     0.97
+    ],
+    "head_rotation_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "max_at": [
+     -130.0,
+     -110.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.00048337866400629333,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 273.9433,
+    "head_translation_dir": [
+     0.06,
+     1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     1.0,
+     -0.04,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.07032935255505379,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 278.9585,
+    "head_translation_dir": [
+     1.0,
+     -0.04,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.05,
+     -1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.09544619153716516,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 20,
+  "nodes": 76236,
+  "elements": 37716,
+  "geometry": "cube_boxriser",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 12,
+  "joints": [
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
+  "utc": "2026-12-12 07:08",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "cube_boxriser_middle_fullhead_h12": {
+  "freqs_hz": [
+   108.79,
+   123.09,
+   271.09,
+   365.54,
+   384.88,
+   391.36
+  ],
+  "modes": [
+   {
+    "f_hz": 108.7944,
+    "head_translation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.02,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     110.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.2106087251203796,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 123.0925,
+    "head_translation_dir": [
+     1.0,
+     0.02,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.1493171720057473,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 271.0948,
+    "head_translation_dir": [
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.88,
+     0.09,
+     0.47
+    ],
+    "max_at": [
+     -3.0,
+     62.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9970342912352316,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 365.5394,
+    "head_translation_dir": [
+     -0.03,
+     -0.12,
+     0.99
+    ],
+    "head_rotation_dir": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "max_at": [
+     -130.0,
+     -110.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.0004188203384847912,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 384.8786,
+    "head_translation_dir": [
+     0.06,
+     1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     1.0,
+     -0.04,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.07139984163968549,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 391.3649,
+    "head_translation_dir": [
+     1.0,
+     -0.04,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.05,
+     -1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.09600468740833738,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 24,
+  "nodes": 76236,
+  "elements": 37716,
+  "geometry": "cube_boxriser",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 12,
+  "joints": [
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
+  "utc": "2026-12-12 07:09",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "cube_boxriser_stiff_fullhead_h12": {
+  "freqs_hz": [
+   167.24,
+   189.11,
+   407.17,
+   564.34,
+   581.0,
+   591.56
+  ],
+  "modes": [
+   {
+    "f_hz": 167.2439,
+    "head_translation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.01,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.2185349696488548,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 189.1109,
+    "head_translation_dir": [
+     1.0,
+     0.02,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.1570991497967797,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 407.1715,
+    "head_translation_dir": [
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.62,
+     0.7,
+     0.36
+    ],
+    "max_at": [
+     -3.0,
+     62.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9948137911932411,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 564.3444,
+    "head_translation_dir": [
+     0.01,
+     0.27,
+     0.96
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.0,
+     -1.0
+    ],
+    "max_at": [
+     -130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.00036653506320239186,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 581.0031,
+    "head_translation_dir": [
+     -0.04,
+     -1.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.03,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.06865482861262816,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 591.5608,
+    "head_translation_dir": [
+     1.0,
+     -0.02,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.03,
+     -1.0,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.09132515192058942,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 23,
+  "nodes": 76236,
+  "elements": 37716,
+  "geometry": "cube_boxriser",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 12,
+  "joints": [
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
+  "utc": "2026-12-12 07:09",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "cube_boxriser_plate_edge_fullhead_h12": {
+  "freqs_hz": [
+   226.61,
+   255.83,
+   534.44,
+   753.83,
+   767.49,
+   769.55
+  ],
+  "modes": [
+   {
+    "f_hz": 226.6086,
+    "head_translation_dir": [
+     -0.01,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.01,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.2292423981667358,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 255.828,
+    "head_translation_dir": [
+     1.0,
+     0.01,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.02,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     -110.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.1665361485310428,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 534.4351,
+    "head_translation_dir": [
+     -0.0,
+     0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.33,
+     0.92,
+     0.2
+    ],
+    "max_at": [
+     -3.0,
+     62.0,
+     335.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9919126868275725,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 753.8274,
+    "head_translation_dir": [
+     -0.01,
+     -1.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.01,
+     0.01
+    ],
+    "max_at": [
+     130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.056517127537246734,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 767.4852,
+    "head_translation_dir": [
+     -0.8,
+     0.52,
+     -0.31
+    ],
+    "head_rotation_dir": [
+     0.01,
+     0.01,
+     1.0
+    ],
+    "max_at": [
+     130.0,
+     110.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.0010408236168449887,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 769.5533,
+    "head_translation_dir": [
+     1.0,
+     -0.01,
+     0.03
+    ],
+    "head_rotation_dir": [
+     -0.01,
+     -1.0,
+     0.02
+    ],
+    "max_at": [
+     130.0,
+     -110.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.07099080617138569,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 20,
+  "nodes": 76236,
+  "elements": 37716,
+  "geometry": "cube_boxriser",
+  "joints_case": "plate_edge",
+  "kr_N_mm_per_rad": 30000000.0,
+  "kt_N_per_mm": 100000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 12,
+  "joints": [
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
+  "utc": "2026-12-12 07:10",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "cube_boxriser_rigid_fullhead_h12": {
+  "freqs_hz": [
+   484.26,
+   520.84,
+   1022.63,
+   1113.86,
+   1160.69,
+   1221.85
+  ],
+  "modes": [
+   {
+    "f_hz": 484.26,
+    "head_translation_dir": [
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    "max_at": [
+     103.0,
+     70.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.2680585541283396,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 520.8388,
+    "head_translation_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -0.0,
+     1.0,
+     -0.0
+    ],
+    "max_at": [
+     -103.0,
+     19.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.169677825273885,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 1022.635,
+    "head_translation_dir": [
+     -0.0,
+     0.0,
+     -1.0
+    ],
+    "head_rotation_dir": [
+     -0.67,
+     -0.74,
+     0.01
+    ],
+    "max_at": [
+     -31.0,
+     6.0,
+     221.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.5999022345571511,
+    "max_in": "cube (frame and plates, bonded)"
+   },
+   {
+    "f_hz": 1113.857,
+    "head_translation_dir": [
+     0.01,
+     -0.01,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.81,
+     0.59,
+     0.0
+    ],
+    "max_at": [
+     -1.0,
+     -152.0,
+     74.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.07522096272920091,
+    "max_in": "cube (frame and plates, bonded)"
+   },
+   {
+    "f_hz": 1160.692,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     0.03
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    "max_at": [
+     2.0,
+     152.0,
+     79.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.11101614067779916,
+    "max_in": "cube (frame and plates, bonded)"
+   },
+   {
+    "f_hz": 1221.851,
+    "head_translation_dir": [
+     -1.0,
+     0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.0,
+     -1.0,
+     0.0
+    ],
+    "max_at": [
+     -152.0,
+     0.0,
+     73.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.09347474489235234,
+    "max_in": "cube (frame and plates, bonded)"
+   }
+  ],
+  "ccx_s": 20,
+  "nodes": 76236,
+  "elements": 37716,
+  "geometry": "cube_boxriser",
+  "joints_case": "rigid",
+  "kr_N_mm_per_rad": 1000000000000.0,
+  "kt_N_per_mm": 10000000.0,
+  "head_kg": 10.37,
+  "hmax": 12.0,
+  "n_joints": 12,
+  "joints": [
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +x",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "cube (frame and plates, bonded) / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall -y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / riser wall +y",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +x / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "riser wall +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "cube as one bonded aluminum shell; closed riser of four 12.7 mm 6061 walls under the head plate",
+  "utc": "2026-12-12 07:10",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_soft_head_h14": {
+  "freqs_hz": [
+   20.61,
+   51.94,
+   129.61,
+   177.88,
+   247.83,
+   282.11
+  ],
+  "modes": [
+   {
+    "f_hz": 20.60676,
+    "head_translation_dir": [
+     -1.0,
+     -0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     27.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.6251767772093365,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 51.94461,
+    "head_translation_dir": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.022480659093269,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 129.6103,
+    "head_translation_dir": [
+     0.01,
+     -0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.63,
+     0.77,
+     0.05
+    ],
+    "max_at": [
+     -130.0,
+     51.0,
+     345.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9841495055373577,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 177.8786,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.99,
+     0.13
+    ],
+    "max_at": [
+     -130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.44418099546067735,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 247.826,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.19256700583587658,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 282.1108,
+    "head_translation_dir": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     0.0,
+     0.07,
+     1.0
+    ],
+    "max_at": [
+     130.0,
+     190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.03437083156717353,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 42,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 7.14,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:15",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_middle_head_h14": {
+  "freqs_hz": [
+   35.46,
+   75.73,
+   152.19,
+   218.44,
+   295.71,
+   326.94
+  ],
+  "modes": [
+   {
+    "f_hz": 35.46002,
+    "head_translation_dir": [
+     -1.0,
+     -0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -41.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.6312225103498019,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 75.73466,
+    "head_translation_dir": [
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0285647521274983,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 152.1928,
+    "head_translation_dir": [
+     0.01,
+     -0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.72,
+     0.69,
+     0.04
+    ],
+    "max_at": [
+     -130.0,
+     51.0,
+     345.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.97939773885022,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 218.4402,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.98,
+     0.2
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.4201982739478709,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 295.7056,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     -122.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.21571132693693143,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 326.9449,
+    "head_translation_dir": [
+     -0.0,
+     0.79,
+     0.61
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "max_at": [
+     0.0,
+     -47.0,
+     237.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.0045093782374809885,
+    "max_in": "box frame with bonded panels (front = door, not counted)"
+   }
+  ],
+  "ccx_s": 38,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 7.14,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:16",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_stiff_head_h14": {
+  "freqs_hz": [
+   63.53,
+   101.78,
+   178.39,
+   259.51,
+   328.08,
+   341.46
+  ],
+  "modes": [
+   {
+    "f_hz": 63.53454,
+    "head_translation_dir": [
+     -1.0,
+     -0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -41.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.64436469228604,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 101.7787,
+    "head_translation_dir": [
+     0.0,
+     -1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0260334752184839,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 178.3913,
+    "head_translation_dir": [
+     0.01,
+     -0.01,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.79,
+     0.61,
+     0.04
+    ],
+    "max_at": [
+     -130.0,
+     51.0,
+     345.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9748650246562381,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 259.5079,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.97,
+     0.26
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.3882616725932998,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 328.0827,
+    "head_translation_dir": [
+     -0.0,
+     -0.91,
+     0.41
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "max_at": [
+     0.0,
+     -47.0,
+     237.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.007529288487005083,
+    "max_in": "box frame with bonded panels (front = door, not counted)"
+   },
+   {
+    "f_hz": 341.4613,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -105.0,
+     339.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.23034125103726305,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 37,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 7.14,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:16",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_plate_edge_head_h14": {
+  "freqs_hz": [
+   104.69,
+   120.28,
+   199.82,
+   282.03,
+   329.24,
+   364.16
+  ],
+  "modes": [
+   {
+    "f_hz": 104.6858,
+    "head_translation_dir": [
+     -1.0,
+     -0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.0,
+     -1.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -41.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.6775503250199436,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 120.2841,
+    "head_translation_dir": [
+     0.0,
+     -1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.01,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0128174905723042,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 199.8188,
+    "head_translation_dir": [
+     0.01,
+     -0.01,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.82,
+     0.56,
+     0.05
+    ],
+    "max_at": [
+     -130.0,
+     51.0,
+     345.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9729127960413311,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 282.0265,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.96,
+     0.26
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.34971763169105563,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 329.242,
+    "head_translation_dir": [
+     -0.01,
+     -0.48,
+     0.88
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.01,
+     -0.0
+    ],
+    "max_at": [
+     0.0,
+     -47.0,
+     237.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.005282187907602337,
+    "max_in": "box frame with bonded panels (front = door, not counted)"
+   },
+   {
+    "f_hz": 364.1644,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -102.0,
+     342.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.2423737599719902,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 38,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "plate_edge",
+  "kr_N_mm_per_rad": 30000000.0,
+  "kt_N_per_mm": 100000.0,
+  "head_kg": 7.14,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:17",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_rigid_head_h14": {
+  "freqs_hz": [
+   143.56,
+   242.33,
+   248.07,
+   330.71,
+   385.51,
+   398.25
+  ],
+  "modes": [
+   {
+    "f_hz": 143.5612,
+    "head_translation_dir": [
+     -0.0,
+     -1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.05,
+     -0.03
+    ],
+    "max_at": [
+     123.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9701775000079889,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 242.3292,
+    "head_translation_dir": [
+     -0.02,
+     0.01,
+     -1.0
+    ],
+    "head_rotation_dir": [
+     -0.77,
+     -0.63,
+     -0.08
+    ],
+    "max_at": [
+     -130.0,
+     48.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9674111636957782,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 248.0747,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.02
+    ],
+    "head_rotation_dir": [
+     0.01,
+     0.98,
+     0.22
+    ],
+    "max_at": [
+     130.0,
+     -54.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.034753248508641,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 330.7121,
+    "head_translation_dir": [
+     0.01,
+     0.13,
+     -0.99
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.01,
+     0.0
+    ],
+    "max_at": [
+     -13.0,
+     -45.0,
+     237.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.010747925839454164,
+    "max_in": "box frame with bonded panels (front = door, not counted)"
+   },
+   {
+    "f_hz": 385.5105,
+    "head_translation_dir": [
+     1.0,
+     -0.09,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.06,
+     0.99,
+     -0.14
+    ],
+    "max_at": [
+     130.0,
+     -54.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.11031882168841667,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 398.246,
+    "head_translation_dir": [
+     0.03,
+     1.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.04,
+     -0.0
+    ],
+    "max_at": [
+     -130.0,
+     -95.0,
+     342.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.26926215211376286,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 38,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "rigid",
+  "kr_N_mm_per_rad": 1000000000000.0,
+  "kt_N_per_mm": 10000000.0,
+  "head_kg": 7.14,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:18",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_soft_fullhead_h14": {
+  "freqs_hz": [
+   17.05,
+   45.49,
+   111.95,
+   165.44,
+   223.69,
+   262.92
+  ],
+  "modes": [
+   {
+    "f_hz": 17.04568,
+    "head_translation_dir": [
+     -1.0,
+     -0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     34.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.6763686191156284,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 45.48619,
+    "head_translation_dir": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0300373345222444,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 111.9489,
+    "head_translation_dir": [
+     0.01,
+     -0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.71,
+     0.7,
+     0.05
+    ],
+    "max_at": [
+     -130.0,
+     51.0,
+     345.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9847653713855951,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 165.4377,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.99,
+     0.12
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.3920845491440567,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 223.6943,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.15404489111403388,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 262.9202,
+    "head_translation_dir": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "head_rotation_dir": [
+     0.0,
+     0.07,
+     1.0
+    ],
+    "max_at": [
+     130.0,
+     190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.0280135176604289,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 38,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "soft",
+  "kr_N_mm_per_rad": 1000000.0,
+  "kt_N_per_mm": 10000.0,
+  "head_kg": 10.37,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:18",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_middle_fullhead_h14": {
+  "freqs_hz": [
+   29.32,
+   66.26,
+   131.08,
+   204.23,
+   265.03,
+   326.88
+  ],
+  "modes": [
+   {
+    "f_hz": 29.31987,
+    "head_translation_dir": [
+     -1.0,
+     -0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -41.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.6827187279558621,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 66.25515,
+    "head_translation_dir": [
+     0.0,
+     -1.0,
+     -0.0
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0406122682606507,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 131.0811,
+    "head_translation_dir": [
+     0.01,
+     -0.0,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.78,
+     0.62,
+     0.04
+    ],
+    "max_at": [
+     -130.0,
+     51.0,
+     345.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9800730824760361,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 204.2278,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.98,
+     0.18
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.37217090865492425,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 265.0256,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -115.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.1640709499519536,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 326.8826,
+    "head_translation_dir": [
+     -0.0,
+     0.58,
+     0.82
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.01,
+     0.01
+    ],
+    "max_at": [
+     0.0,
+     -47.0,
+     237.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.0023562335031499463,
+    "max_in": "box frame with bonded panels (front = door, not counted)"
+   }
+  ],
+  "ccx_s": 37,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "middle",
+  "kr_N_mm_per_rad": 3000000.0,
+  "kt_N_per_mm": 20000.0,
+  "head_kg": 10.37,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:19",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_stiff_fullhead_h14": {
+  "freqs_hz": [
+   52.48,
+   89.11,
+   153.29,
+   244.78,
+   303.26,
+   328.38
+  ],
+  "modes": [
+   {
+    "f_hz": 52.47984,
+    "head_translation_dir": [
+     -1.0,
+     -0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.0,
+     -1.0,
+     -0.0
+    ],
+    "max_at": [
+     130.0,
+     -41.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.6963606361916634,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 89.10712,
+    "head_translation_dir": [
+     0.0,
+     -1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.0431980529968494,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 153.2872,
+    "head_translation_dir": [
+     0.01,
+     -0.01,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.84,
+     0.54,
+     0.03
+    ],
+    "max_at": [
+     -130.0,
+     51.0,
+     345.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.975553250947305,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 244.7843,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.97,
+     0.24
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.3458603442685226,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 303.2574,
+    "head_translation_dir": [
+     -0.0,
+     -1.0,
+     -0.02
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     -102.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.17060397656570225,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 328.3767,
+    "head_translation_dir": [
+     -0.0,
+     0.8,
+     0.59
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    "max_at": [
+     0.0,
+     -47.0,
+     237.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.0036446838898055913,
+    "max_in": "box frame with bonded panels (front = door, not counted)"
+   }
+  ],
+  "ccx_s": 39,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "stiff",
+  "kr_N_mm_per_rad": 10000000.0,
+  "kt_N_per_mm": 50000.0,
+  "head_kg": 10.37,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:20",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_plate_edge_fullhead_h14": {
+  "freqs_hz": [
+   86.29,
+   105.49,
+   171.57,
+   267.65,
+   321.86,
+   329.73
+  ],
+  "modes": [
+   {
+    "f_hz": 86.29369,
+    "head_translation_dir": [
+     -1.0,
+     -0.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -0.0,
+     -1.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -41.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.7295357287600348,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 105.4921,
+    "head_translation_dir": [
+     0.0,
+     -1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     -0.01
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 1.033395505512238,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 171.5656,
+    "head_translation_dir": [
+     0.01,
+     -0.01,
+     1.0
+    ],
+    "head_rotation_dir": [
+     0.87,
+     0.48,
+     0.04
+    ],
+    "max_at": [
+     -130.0,
+     51.0,
+     345.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9735242482914371,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 267.6467,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     0.0,
+     -0.97,
+     0.25
+    ],
+    "max_at": [
+     130.0,
+     -190.0,
+     335.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 0.3157597430413439,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 321.8571,
+    "head_translation_dir": [
+     -0.0,
+     -1.0,
+     -0.01
+    ],
+    "head_rotation_dir": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "max_at": [
+     130.0,
+     -95.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.17789634994356773,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 329.7299,
+    "head_translation_dir": [
+     -0.0,
+     0.96,
+     0.29
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    "max_at": [
+     -13.0,
+     -45.0,
+     243.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.01094377617608266,
+    "max_in": "box frame with bonded panels (front = door, not counted)"
+   }
+  ],
+  "ccx_s": 38,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "plate_edge",
+  "kr_N_mm_per_rad": 30000000.0,
+  "kt_N_per_mm": 100000.0,
+  "head_kg": 10.37,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:20",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
+ },
+ "panel_box_rigid_fullhead_h14": {
+  "freqs_hz": [
+   126.65,
+   207.91,
+   212.06,
+   330.37,
+   350.13,
+   352.27
+  ],
+  "modes": [
+   {
+    "f_hz": 126.6471,
+    "head_translation_dir": [
+     0.0,
+     1.0,
+     0.01
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     0.03,
+     0.02
+    ],
+    "max_at": [
+     123.0,
+     -190.0,
+     348.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.9915362151156385,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 207.9098,
+    "head_translation_dir": [
+     -0.03,
+     0.01,
+     -1.0
+    ],
+    "head_rotation_dir": [
+     -0.65,
+     -0.75,
+     -0.08
+    ],
+    "max_at": [
+     -130.0,
+     48.0,
+     342.0
+    ],
+    "dominant_head_axis": "z (vertical)",
+    "head_share": 0.9601467546497773,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 212.0593,
+    "head_translation_dir": [
+     1.0,
+     -0.0,
+     -0.03
+    ],
+    "head_rotation_dir": [
+     0.01,
+     0.99,
+     0.15
+    ],
+    "max_at": [
+     130.0,
+     -47.0,
+     348.0
+    ],
+    "dominant_head_axis": "x (along the cross-beams)",
+    "head_share": 1.037077380108648,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 330.3655,
+    "head_translation_dir": [
+     0.0,
+     0.71,
+     -0.71
+    ],
+    "head_rotation_dir": [
+     -1.0,
+     -0.02,
+     -0.01
+    ],
+    "max_at": [
+     42.0,
+     -19.0,
+     237.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.008114650543050906,
+    "max_in": "box frame with bonded panels (front = door, not counted)"
+   },
+   {
+    "f_hz": 350.1342,
+    "head_translation_dir": [
+     -0.0,
+     -1.0,
+     -0.04
+    ],
+    "head_rotation_dir": [
+     0.99,
+     0.17,
+     -0.03
+    ],
+    "max_at": [
+     130.0,
+     -88.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.18250687098929588,
+    "max_in": "head plate"
+   },
+   {
+    "f_hz": 352.2668,
+    "head_translation_dir": [
+     0.22,
+     0.97,
+     0.02
+    ],
+    "head_rotation_dir": [
+     -0.29,
+     0.94,
+     -0.17
+    ],
+    "max_at": [
+     -130.0,
+     -61.0,
+     335.0
+    ],
+    "dominant_head_axis": "y (fore-aft)",
+    "head_share": 0.03700179619807808,
+    "max_in": "head plate"
+   }
+  ],
+  "ccx_s": 37,
+  "nodes": 125038,
+  "elements": 65453,
+  "geometry": "panel_box",
+  "joints_case": "rigid",
+  "kr_N_mm_per_rad": 1000000000000.0,
+  "kt_N_per_mm": 10000000.0,
+  "head_kg": 10.37,
+  "hmax": 14.0,
+  "n_joints": 10,
+  "joints": [
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub -x+y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x-y",
+    "cls": "other"
+   },
+   {
+    "name": "box frame with bonded panels (front = door, not counted) / post stub +x+y",
+    "cls": "other"
+   },
+   {
+    "name": "post stub -x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub -x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x-y / bridge beam -y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "post stub +x+y / bridge beam +y",
+    "cls": "beam-post"
+   },
+   {
+    "name": "bridge beam -y / head plate",
+    "cls": "mount"
+   },
+   {
+    "name": "bridge beam +y / head plate",
+    "cls": "mount"
+   }
+  ],
+  "note": "30 mm T-slot box 460 x 380 mm, front door; panels 6.35 mm 5052 bonded on back, sides, floor, top; head on two 30 x 60 bridge beams over four post stubs",
+  "utc": "2026-12-12 07:21",
+  "status": "simulated (CalculiX 2.21, ft_joints.py joint model)"
  }
 }

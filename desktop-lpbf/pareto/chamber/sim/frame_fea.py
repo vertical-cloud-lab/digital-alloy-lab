@@ -129,18 +129,24 @@ def _bb(shape):
 
 
 def geo_panel_box(panels=True):
+    """A 30 mm T-slot box with a front door: 4 posts and 8 rails, 6.35 mm 5052 panels bonded on the back, both sides,
+    the floor and the top (the top carries the window; the front is the gasketed door and is not counted). Above the
+    top, four post stubs (the same extrusions continuing up, joined to the box rigidly) carry two 30 x 60 bridge beams
+    and the 12.7 mm head plate. Each stub is its own member so that every joint is local (ft_joints ties each pair of
+    members with one pair of rigid patches, so two contacts far apart in one pair would act as one joint)."""
     al = S.MAT["al6061"]
     eq = S.equivalent_tube(S.I_TSLOT, 380.0)                 # 30 mm 8-slot: I 2.7 cm4 (ft_struct), A ~3.8 cm2 (estimate)
     fr = dict(al, rho=al["rho"] * eq["rho_scale"])
     X, Y = 460.0, 380.0
     zb, zt = -63.0 - 30.0, 237.0                             # bottom rails' underside; top rails' top (box top)
-    zp1 = Z_HB - 12.7 - 60.0                                 # posts run up to the bridge beams
-    posts, rails = [], []
+    zp1 = Z_HB - 12.7 - 60.0                                 # stubs run up to the bridge beams
+    posts, rails, stubs = [], [], []
     for sx in (-1, 1):
         for sy in (-1, 1):
             x0 = sx * X / 2 - (30.0 if sx > 0 else 0.0)
             y0 = sy * Y / 2 - (30.0 if sy > 0 else 0.0)
-            posts.append(S.tube_box(x0, x0 + 30, y0, y0 + 30, zb, zp1, eq["t"], "z"))
+            posts.append(S.tube_box(x0, x0 + 30, y0, y0 + 30, zb, zt, eq["t"], "z"))
+            stubs.append((sx, sy, S.tube_box(x0, x0 + 30, y0, y0 + 30, zt, zp1, eq["t"], "z")))
     for z0 in (zb, zt - 30.0):
         for sy in (-1, 1):
             y0 = sy * Y / 2 - (30.0 if sy > 0 else 0.0)
@@ -150,18 +156,24 @@ def geo_panel_box(panels=True):
             rails.append(_tube_y(x0, x0 + 30, -Y / 2 + 30, Y / 2 - 30, z0, z0 + 30, eq["t"]))
     bodies = [(f"post {k}", p) for k, p in enumerate(posts)] + [(f"rail {k}", r) for k, r in enumerate(rails)]
     mats = [fr] * len(bodies)
+    tp = 6.35
     if panels:
-        tp = 6.35
         a52 = dict(al, E=70300.0)
-        pz0, pz1 = zb, zt
-        bodies += [("panel -y", box(-X / 2, X / 2, -Y / 2 - tp, -Y / 2, pz0, pz1)), ("panel +y", box(-X / 2, X / 2, Y / 2, Y / 2 + tp, pz0, pz1)),
-                   ("panel -x", box(-X / 2 - tp, -X / 2, -Y / 2, Y / 2, pz0, pz1)), ("panel +x", box(X / 2, X / 2 + tp, -Y / 2, Y / 2, pz0, pz1)),
-                   ("floor", box(-X / 2, X / 2, -Y / 2, Y / 2, zb - tp, zb))]
+        top = box(-X / 2, X / 2, -Y / 2, Y / 2, zt, zt + tp).cut(cq.Solid.makeCylinder(47.0, tp + 2, cq.Vector(0, 0, zt - 1)))
+        for sx in (-1, 1):                                    # the stubs pass through the top panel's corners
+            for sy in (-1, 1):
+                x0 = sx * X / 2 - (30.0 if sx > 0 else 0.0)
+                y0 = sy * Y / 2 - (30.0 if sy > 0 else 0.0)
+                top = top.cut(box(x0 - 0.5, x0 + 30.5, y0 - 0.5, y0 + 30.5, zt - 1, zt + tp + 1))
+        bodies += [("panel +y", box(-X / 2, X / 2, Y / 2, Y / 2 + tp, zb, zt)),
+                   ("panel -x", box(-X / 2 - tp, -X / 2, -Y / 2, Y / 2, zb, zt)), ("panel +x", box(X / 2, X / 2 + tp, -Y / 2, Y / 2, zb, zt)),
+                   ("floor", box(-X / 2, X / 2, -Y / 2, Y / 2, zb - tp, zb)), ("top", top)]
         mats += [a52] * 5
-    G = [dict(name="box frame" + (" with bonded panels" if panels else ""), kind="post", bodies=bodies, mats=mats,
-              env=("box", (-X / 2 - 7, X / 2 + 7, -Y / 2 - 7, Y / 2 + 7, zb - 7, zp1)))]
-    # bridge beams: 30 x 60 (two 30 mm profiles' worth; I about the bending axis from the 30 x 60 equivalent tube), along x
-    # on top of the posts, at y = +-(Y/2 - 15)
+    G = [dict(name="box frame" + (" with bonded panels (front = door, not counted)" if panels else ""), kind="box", bodies=bodies, mats=mats,
+              env=("box", (-X / 2 - 7, X / 2 + 7, -Y / 2 - 7, Y / 2 + 7, zb - 7, zt + (tp if panels else 0.0))))]
+    for sx, sy, st in stubs:
+        G.append(dict(name=f"post stub {'+' if sx > 0 else '-'}x{'+' if sy > 0 else '-'}y", kind="post", bodies=[("stub", st)], mats=[fr],
+                      env=("box", tuple(_bb(st)))))
     I60 = 2 * S.I_TSLOT + 2 * 380.0 * 15.0 ** 2                # two 30 mm profiles stacked (estimate for a 30 x 60 profile)
     t60 = _wall_for(30.0, 60.0, I60)
     for sy in (-1, 1):
@@ -171,8 +183,9 @@ def geo_panel_box(panels=True):
                       env=("box", tuple(_bb(b)))))
     hp = box(-130.0, 130.0, -Y / 2, Y / 2, Z_HB - 12.7, Z_HB).cut(cq.Solid.makeCylinder(62.5, 16.0, cq.Vector(0, 0, Z_HB - 14.0)))
     G.append(dict(name="head plate", kind="mount", bodies=[("head plate", hp)], mats=[al], env=("box", tuple(_bb(hp)))))
-    return dict(G=G, held=[], posts=[], head=head_data(), feet_z=zb - (6.35 if panels else 0.0), feet_box=(-X / 2, X / 2, -Y / 2, Y / 2),
-                head_group=len(G) - 1, note=f"30 mm T-slot box {X:.0f} x {Y:.0f} mm, panels {'6.35 mm 5052 bonded' if panels else 'none'}")
+    return dict(G=G, held=[], posts=[], head=head_data(), feet_z=zb - (tp if panels else 0.0), feet_box=(-X / 2, X / 2, -Y / 2, Y / 2),
+                head_group=len(G) - 1, rigid_classes=("other",),
+                note=f"30 mm T-slot box {X:.0f} x {Y:.0f} mm, front door; panels {'6.35 mm 5052 bonded on back, sides, floor, top' if panels else 'none'}; head on two 30 x 60 bridge beams over four post stubs")
 
 
 def _tube_y(x0, x1, y0, y1, z0, z1, t):
@@ -221,7 +234,11 @@ def run(geom, hmax=10.0, which=("soft", "middle", "stiff", "plate_edge", "rigid"
         for cn in which:
             key = f"{geom}_{cn}_{'fullhead' if fh else 'head'}_h{hmax:g}"
             t0 = time.time()
-            r = J.modal(key, m, mats, foot, feet, joints, CASES[cn], True)
+            case = dict(CASES[cn])
+            if geo.get("rigid_classes"):                     # continuous members split only for the joint search
+                case["kr_by"] = {**case.get("kr_by", {}), **{c: J.STIFF for c in geo["rigid_classes"]}}
+                case["kt_by"] = {**case.get("kt_by", {}), **{c: J.STIFF_T for c in geo["rigid_classes"]}}
+            r = J.modal(key, m, mats, foot, feet, joints, case, True)
             r.update(geometry=geom, joints_case=cn, kr_N_mm_per_rad=CASES[cn]["kr"], kt_N_per_mm=CASES[cn]["kt"],
                      head_kg=S.HEAD["mass"] + S.LENS["mass"], hmax=hmax, n_joints=len(joints),
                      joints=[dict(name=j["name"], cls=j["cls"]) for j in joints], note=geo["note"],
