@@ -80,11 +80,12 @@ Run of 2026-12-12 20:25 UTC: **380,211 designs where BYU only assembles, 207,361
 
 ![The front: function score and price against weeks to first print](front/synthesis_front.png)
 
-Both panels have weeks on the x axis: function score on the left, all-in price on the right. Each colored point is on the front,
-grouped by laser: the used 400 W L1, the air-cooled used L1c, and the used 120 V units (L1v2's YLR-300-AC and
-L1v3's 200 W YLR-200-AC). Gray points are designs that pass the gate but are dominated. ★ is the pick once the requirements are applied, ◆ the fastest real
-part, and ○ the optimizer's own knee. The dashed lines are the 3-week goal and the 6-week threshold, and the solid line is $35,000. The
-run's own plot, colored by price, is [`front/front.png`](front/front.png).
+Both panels have weeks on the x axis: function score on the left, all-in price on the right. Each colored point is on
+the front, grouped by laser: the used 400 W L1, the air-cooled used L1c, and the used 120 V units (L1v2's YLR-300-AC
+and L1v3's 200 W YLR-200-AC). Gray points are designs that pass the gate but are dominated. ★ is the pick once the
+requirements are applied, ◆ the fastest real part, and ○ the optimizer's own knee. The dashed lines are the 3-week
+goal and the 6-week threshold, and the solid line is $35,000. The run's own plot, colored by price, is
+[`front/front.png`](front/front.png).
 
 ## The front
 
@@ -194,14 +195,14 @@ moves, and in the expected all-in. A change to facility work is noted separately
   design as drawn (46.5 → 33.7 Hz). [`front/bench_frames.py`](front/bench_frames.py) puts the bench in series
   with each frame, fitted to that pair (checked against fixturing's doubled-joint case: 35.0 Hz against its 35.6).
   Every frame then lands at 29–41 Hz. The function falls by 0.05–0.09 on every point (the pick 0.967 → 0.880; the
-  welded points least), 19 welded and steel-portal points join the front and none leave, and R-FRAME-60HZ misses on every point
-  ([`front/bench_frames.md`](front/bench_frames.md)). Fixturing's advice stands: build the frame as drawn, tap-test
-  it on arrival, and keep the fans and the pump off its measured modes.
-- **Weights.** In 1,000 random draws of the function weights, the optimizer's knee was the knee 36 % of the time.
-  Its g3-frame twin was the knee 25 % of the time, and the Ø40-only points with the gas run's 47 L/min recipe 23 %
-  (welded frame) and 11 % (g4b) ([`front/knee.md`](front/knee.md)). The pick itself was the knee in 2.2 % of draws: the knee rule sees
-  only function, weeks and price, and the BO case is about $1,000 cheaper for 0.016 less function. The pick comes
-  from the requirements (R-PART-GAS on the worst mesh), not from the weights.
+  welded points least), 19 welded and steel-portal points join the front and none leave, and R-FRAME-60HZ misses on
+  every point ([`front/bench_frames.md`](front/bench_frames.md)). Fixturing's advice stands: build the frame as
+  drawn, tap-test it on arrival, and keep the fans and the pump off its measured modes.
+- **Weights.** In 1,000 random draws of the function weights, the optimizer's knee was the knee 36 % of the time. Its
+  g3-frame twin was the knee 25 % of the time, and the Ø40-only points with the gas run's 47 L/min recipe 23 % (welded
+  frame) and 11 % (g4b) ([`front/knee.md`](front/knee.md)). The pick itself was the knee in 2.2 % of draws: the knee
+  rule sees only function, weeks and price, and the BO case is about $1,000 cheaper for 0.016 less function. The pick
+  comes from the requirements (R-PART-GAS on the worst mesh), not from the weights.
 - **One variable at a time** (from the optimizer's knee; [`front/knee.md`](front/knee.md)):
   - If L1 is gone or not as described, the next laser is L1c: −0.1 weeks, +$11,500.
   - If Facilities can't free 1PA-3,5 and 1PA-12 (plan C): +0.4 weeks, and $1,500 more facility work.
@@ -343,10 +344,11 @@ reasons: [`front/requirements.md`](front/requirements.md) and [`front/requiremen
   the BO case, whose sheet is 67 % on the medium mesh. The pick's bars use the gas run's 110 L/min T3 recipe, and the
   fastest real part the 47 L/min Ø40 recipe; both pass on the worst mesh. (The pick's first Ø40 coupons run on the
   drawn nozzle and aren't scored; see the answer.)
-- **R-CARDS-POS fails on the 6 L1v3 points.** The eBay laser is up to $6,500 with tax (its two search prices disagree), over a card's $3,500 limit, so buying it is
-  a question for purchasing. The other 40 are "edge": Zaber's order is $3,438 with tax at the low shipping estimate
-  and $3,518 at the high one. The pick has 49 card orders, $57,000 at the high end, so it needs at least six cards'
-  $10,000 monthly limits in December (five to seven across the front).
+- **R-CARDS-POS fails on the 6 L1v3 points.** The eBay laser is up to $6,500 with tax (its two search prices
+  disagree), over a card's $3,500 limit, so buying it is a question for purchasing. The other 40 are "edge": Zaber's
+  order is $3,438 with tax at the low shipping estimate and $3,518 at the high one. The pick has 49 card orders,
+  $57,000 at the high end, so it needs at least six cards' $10,000 monthly limits in December (five to seven across
+  the front).
 - **A-INERT-CYL is a task on every T3 point.** The second cylinder on a manifold (G2b) needs the industrial
   hygienist's review. At 110 L/min a build uses about 2.0 cylinders (an estimate), so there's no margin. Asked on day
   0, the review is off the path to first print.
@@ -383,10 +385,10 @@ the cooling work, the exhaust run and the field evaluation.
 
 None of A–F is on the front. The last column counts the front points that dominate each one (at least as good on
 function, weeks and price, and better on one) and names the cheapest of them. Each configuration is the optimizer's
-knee with the video's choices put in. So all six have BYU's shop make the machined parts, as the video's lean
-variant 2 does (B, C and D with OSH Cut's Priority Rush for the flat parts), and A–D have it make the T3 pieces too.
-"BYU only assembles" rules that out. E (a new PRC-made 500 W laser, by quote) has no price, so it isn't evaluated. The video's own prices are
-lower than the all-in because the video leaves out labor, tax, contingency, the safety kit and cooling.
+knee with the video's choices put in. So all six have BYU's shop make the machined parts, as the video's lean variant
+2 does (B, C and D with OSH Cut's Priority Rush for the flat parts), and A–D have it make the T3 pieces too. "BYU only
+assembles" rules that out. E (a new PRC-made 500 W laser, by quote) has no price, so it isn't evaluated. The video's
+own prices are lower than the all-in because the video leaves out labor, tax, contingency, the safety kit and cooling.
 
 ## The 120 V YLR-300-AC
 
@@ -430,9 +432,9 @@ cools the scan head and the dump. Which 120 V circuit the laser uses is still fo
   ([`front/sensitivities.md`](front/sensitivities.md)). Left free, the chiller would beat the loop at every
   water-cooled point, since cooling moves no sub-score. The loop's case is one circuit fewer and less heat in the
   room, not price. The air-cooled YLR-300-AC needs only a CW-5000DI recirculator for the head and dump.
-- **The safety kit (#412, PR 419)** is in every point's bill: eyewear, the service barrier, the lit door sign,
-  powder handling, bonding, respirators, storage and signs (S2 and S7–S28). The gate reads the kit from the bill, and a design
-  missing any of it fails. The kit replaces five of the gate's own add-on rows, so nothing is counted twice.
+- **The safety kit (#412, PR 419)** is in every point's bill: eyewear, the service barrier, the lit door sign, powder
+  handling, bonding, respirators, storage and signs (S2 and S7–S28). The gate reads the kit from the bill, and a
+  design missing any of it fails. The kit replaces five of the gate's own add-on rows, so nothing is counted twice.
 - **The cabinet table (#408, PR 420)** is in every point (C6b). Its H2c shelf for FT-0's LRS-350-24 is left out,
   because the lean build runs H2b's 600 W supply from FT-0 on (`ftlib.py`).
 - **Fixturing (#409, PR 421, not merged)** is read from its branch at `79ef30dc`, where B9 is four base plates
