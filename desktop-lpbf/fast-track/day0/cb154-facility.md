@@ -19,7 +19,7 @@ CB 154 is the lab's powder room in the Clyde Building. It was renovated in 2026 
 
 ## Other utilities in the room
 
-- **Cooling water:** building chilled water runs to the atomizer's heat exchanger, which keeps the atomizer's loop separate. The atomizer needs 4–5 bar and about 15 L/min, 10 kW for the induction module. Whether there's spare capacity for a water-cooled laser or scan head is open.
+- **Cooling water:** building chilled water runs to the atomizer's heat exchanger, which keeps the atomizer's loop separate. The atomizer needs 4–5 bar and about 15 L/min, 10 kW for the induction module. Whether there's spare capacity for a water-cooled laser or scan head is open. A closed loop off this supply, and how it compares with a chiller, is in [`../cooling/README.md`](../cooling/README.md).
 - **Argon:** the atomizer takes 8 bar, up to 100 L/min while purging only (15 L/min average), on a 10 × 8 mm tube. Its exhaust is a female 3/8 in. BSP port with a brass filter; room ventilation is enough, with no exhaust hookup. Cylinder racks were part of the work order.
 - **Compressed air:** an airline was added for the explosion-proof vacuum (35 CFM at 80–100 psi, 1/2 in.).
 - **Enclosure air:** a 120 V dehumidifier supplies 337–391 CFM through a MERV 13 filter, about 15–18.5 air changes per hour. That implies an enclosure of about 1,300 ft³.
@@ -38,6 +38,6 @@ The fast track's laser (section 3 of [`README.md`](README.md)) asks for a dedica
 - whether the Type F receptacle was installed and is unused, and 1PA's voltage and the breaker on 3,5;
 - spare spaces in 1PA;
 - the printer's 35 A conflict;
-- spare chilled-water capacity.
+- spare chilled-water capacity, with the rest of [`chilled-water-questions.md`](chilled-water-questions.md).
 
 Measure on site before ordering: the receptacle, the wall space next to it and the route to the bench.

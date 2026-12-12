@@ -1,0 +1,122 @@
+{
+ "primary_one_way_m": 8.66,
+ "supply_m": 8.74,
+ "return_m": 8.58,
+ "loop_hoses_m": {
+  "Loop hose to the laser (supply)": 1.59,
+  "Loop hose from the laser (return)": 1.26,
+  "Loop hose to the scan head (supply)": 1.59,
+  "Loop hose from the scan head (return)": 1.82
+ },
+ "supply_points": [
+  [
+   -5350.0,
+   640.0,
+   -587.0
+  ],
+  [
+   -5350.0,
+   640.0,
+   -587.0
+  ],
+  [
+   -5350.0,
+   640.0,
+   1113.0
+  ],
+  [
+   -930.0,
+   640.0,
+   1113.0
+  ],
+  [
+   -930.0,
+   640.0,
+   -683.0
+  ],
+  [
+   -930.0,
+   214.6,
+   -683.0
+  ],
+  [
+   -535.0,
+   214.6,
+   -683.0
+  ]
+ ],
+ "return_points": [
+  [
+   -5260.0,
+   640.0,
+   -587.0
+  ],
+  [
+   -5260.0,
+   550.0,
+   -587.0
+  ],
+  [
+   -5260.0,
+   550.0,
+   1023.0
+  ],
+  [
+   -840.0,
+   550.0,
+   1023.0
+  ],
+  [
+   -840.0,
+   550.0,
+   -793.0
+  ],
+  [
+   -840.0,
+   214.6,
+   -793.0
+  ],
+  [
+   -535.0,
+   214.6,
+   -793.0
+  ]
+ ],
+ "layout": {
+  "wall_y": 700.0,
+  "atomizer_valves_x": -5500.0,
+  "valves_z": -587.0,
+  "high_z": 1113.0,
+  "off_wall": 60.0,
+  "pitch": 90.0,
+  "drop_x": -930.0,
+  "skid": [
+   -835.0,
+   -310.0
+  ]
+ },
+ "floor_z": -1187.0,
+ "assumed": "CB 154's public floor plan places no equipment: the atomizer's position, the wall and the 2.3 m run are assumptions; change LAY and re-run",
+ "skid_ports": {
+  "building_supply_in": [
+   -535.0,
+   214.6,
+   -683.0
+  ],
+  "building_return_out": [
+   -535.0,
+   214.6,
+   -793.0
+  ],
+  "loop_out": [
+   -65.0,
+   271.6,
+   -978.0
+  ],
+  "loop_in": [
+   -275.0,
+   271.6,
+   -923.0
+  ]
+ }
+}
