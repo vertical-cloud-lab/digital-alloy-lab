@@ -1,0 +1,41 @@
+1. (brisse2025automatedcontrolcabinet pages 1-3): Milan Brisse, Elias Milloch, Johannes Prior, and Bernd Kuhlenkötter. Automated control cabinet wiring solution for scalable renewable energy systems. Lecture Notes in Mechanical Engineering, pages 333-341, Jan 2025. URL: https://doi.org/10.1007/978-3-031-93891-7\_37, doi:10.1007/978-3-031-93891-7\_37. This article has 3 citations and is from a peer-reviewed journal.
+
+2. (frohlig2025costassessmentof pages 3-4): Simon Fröhlig, Friedrich Daub, Patrick Bründl, and Jörg Franke. Cost assessment of a novel pneumatic conveying approach for pre-assembled wires and subsequent processes in control cabinet manufacturing. Procedia CIRP, 134:729-734, Jan 2025. URL: https://doi.org/10.1016/j.procir.2025.02.193, doi:10.1016/j.procir.2025.02.193. This article has 1 citations and is from a peer-reviewed journal.
+
+3. (frohlig2025costassessmentof pages 4-5): Simon Fröhlig, Friedrich Daub, Patrick Bründl, and Jörg Franke. Cost assessment of a novel pneumatic conveying approach for pre-assembled wires and subsequent processes in control cabinet manufacturing. Procedia CIRP, 134:729-734, Jan 2025. URL: https://doi.org/10.1016/j.procir.2025.02.193, doi:10.1016/j.procir.2025.02.193. This article has 1 citations and is from a peer-reviewed journal.
+
+4. (brisse2026dualrobotwiringfor pages 6-9): Milan Brisse, Elias Milloch, and Bernd Kuhlenkötter. Dual-robot wiring for high-speed control cabinet assembly. Lecture Notes in Mechanical Engineering, pages 590-598, Jan 2026. URL: https://doi.org/10.1007/978-3-032-21157-6\_65, doi:10.1007/978-3-032-21157-6\_65. This article has 0 citations and is from a peer-reviewed journal.
+
+5. (szajna2020assessmentofaugmented pages 11-13): Andrzej Szajna, Roman Stryjski, Waldemar Woźniak, Norbert Chamier-Gliszczyński, and Mariusz Kostrzewski. Assessment of augmented reality in manual wiring production process with use of mobile ar glasses. Sensors (Basel, Switzerland), 20:4755, Aug 2020. URL: https://doi.org/10.3390/s20174755, doi:10.3390/s20174755. This article has 98 citations.
+
+6. (szajna2020assessmentofaugmented pages 13-16): Andrzej Szajna, Roman Stryjski, Waldemar Woźniak, Norbert Chamier-Gliszczyński, and Mariusz Kostrzewski. Assessment of augmented reality in manual wiring production process with use of mobile ar glasses. Sensors (Basel, Switzerland), 20:4755, Aug 2020. URL: https://doi.org/10.3390/s20174755, doi:10.3390/s20174755. This article has 98 citations.
+
+7. (szajna2020assessmentofaugmented pages 16-18): Andrzej Szajna, Roman Stryjski, Waldemar Woźniak, Norbert Chamier-Gliszczyński, and Mariusz Kostrzewski. Assessment of augmented reality in manual wiring production process with use of mobile ar glasses. Sensors (Basel, Switzerland), 20:4755, Aug 2020. URL: https://doi.org/10.3390/s20174755, doi:10.3390/s20174755. This article has 98 citations.
+
+8. (kenney2024moderntechnologyand pages 57-64): K Kenney. Modern technology and its impact on the control panel manufacturing industry. Unknown journal, 2024.
+
+9. (lukac2022usingdigitaltwins pages 2-4): Dr. Dusko Lukac. Using digital twins for the optimization of control cabinet engineering. IFAC-PapersOnLine, 55:351-355, Jan 2022. URL: https://doi.org/10.1016/j.ifacol.2022.06.058, doi:10.1016/j.ifacol.2022.06.058. This article has 3 citations and is from a peer-reviewed journal.
+
+10. (esserUnknownyearsccr–overallpanelshort pages 7-8): DIW Esser. Sccr–overall panel short circuit current rating–per nec and ul standards–. Unknown journal, Unknown year.
+
+11. (esserUnknownyearsccr–overallpanelshort pages 5-6): DIW Esser. Sccr–overall panel short circuit current rating–per nec and ul standards–. Unknown journal, Unknown year.
+
+12. (gitter2014regulatorycompliancefor pages 32-36): T Gitter. Regulatory compliance for industrial machinery. Unknown journal, 2014.
+
+13. (collin2024voltagedisturbancesand pages 2-3): A. J. Collin and Sasa Z. Djokic. Voltage disturbances and inrush current of dc power supplies. Jan 2024. URL: https://doi.org/10.24084/repqj08.503, doi:10.24084/repqj08.503. This article has 11 citations.
+
+14. (okilly2020inrushcurrentcontrol pages 1-3): Ahmed H. Okilly, Namhun Kim, and Jeihoon Baek. Inrush current control of high power density dc–dc converter. Energies, 13:4301, Aug 2020. URL: https://doi.org/10.3390/en13174301, doi:10.3390/en13174301. This article has 31 citations.
+
+15. (collin2024voltagedisturbancesand pages 4-4): A. J. Collin and Sasa Z. Djokic. Voltage disturbances and inrush current of dc power supplies. Jan 2024. URL: https://doi.org/10.24084/repqj08.503, doi:10.24084/repqj08.503. This article has 11 citations.
+
+16. (collin2024voltagedisturbancesand pages 1-2): A. J. Collin and Sasa Z. Djokic. Voltage disturbances and inrush current of dc power supplies. Jan 2024. URL: https://doi.org/10.24084/repqj08.503, doi:10.24084/repqj08.503. This article has 11 citations.
+
+17. (collin2024voltagedisturbancesand pages 6-7): A. J. Collin and Sasa Z. Djokic. Voltage disturbances and inrush current of dc power supplies. Jan 2024. URL: https://doi.org/10.24084/repqj08.503, doi:10.24084/repqj08.503. This article has 11 citations.
+
+18. (di2023…onlinecondition pages 44-48): ISULMDC DI. … online condition monitoring of induction motors with a digital programmable protection unit moulded-case circuit breaker. Unknown journal, 2023.
+
+19. (mannar2022ananalysisof pages 59-60): UR Mannar. An analysis of inrush current. Unknown journal, 2022.
+
+20. (mannar2022ananalysisof pages 62-64): UR Mannar. An analysis of inrush current. Unknown journal, 2022.
+
+21. (collin2024voltagedisturbancesand pages 5-6): A. J. Collin and Sasa Z. Djokic. Voltage disturbances and inrush current of dc power supplies. Jan 2024. URL: https://doi.org/10.24084/repqj08.503, doi:10.24084/repqj08.503. This article has 11 citations.

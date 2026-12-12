@@ -274,11 +274,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2027-01-11",
-    "build_hours": 44.3,
-    "build_workdays": 7.4,
-    "cabinet_ready": "2027-01-05",
-    "cabinet_rest_ready": "2027-01-05",
-    "ft0_hours": 44.3,
+    "build_hours": 49.8,
+    "build_workdays": 8.3,
+    "cabinet_ready": "2027-01-06",
+    "cabinet_rest_ready": "2027-01-06",
+    "ft0_hours": 49.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -286,13 +286,13 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2027-01-11",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-05",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-05"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-06",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-06"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": -21,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -14,
-     "the rest of the cabinet (FT-1 re-commission starts)": -8
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -15,
+     "the rest of the cabinet (FT-1 re-commission starts)": -9
     },
     "worst_slack_days": -21,
     "binding": "laser on a circuit, scan card and PC (S1 checks start)",
@@ -311,11 +311,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2027-01-11",
-    "build_hours": 44.3,
-    "build_workdays": 3.7,
-    "cabinet_ready": "2026-12-28",
-    "cabinet_rest_ready": "2026-12-28",
-    "ft0_hours": 44.3,
+    "build_hours": 49.8,
+    "build_workdays": 4.1,
+    "cabinet_ready": "2026-12-29",
+    "cabinet_rest_ready": "2026-12-29",
+    "ft0_hours": 49.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -323,13 +323,13 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2027-01-11",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-28",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-28"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-29",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-29"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": -21,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
-     "the rest of the cabinet (FT-1 re-commission starts)": 0
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -7,
+     "the rest of the cabinet (FT-1 re-commission starts)": -1
     },
     "worst_slack_days": -21,
     "binding": "laser on a circuit, scan card and PC (S1 checks start)",
@@ -498,11 +498,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-19",
-    "build_hours": 44.3,
-    "build_workdays": 7.4,
-    "cabinet_ready": "2027-01-05",
-    "cabinet_rest_ready": "2027-01-05",
-    "ft0_hours": 44.3,
+    "build_hours": 49.8,
+    "build_workdays": 8.3,
+    "cabinet_ready": "2027-01-06",
+    "cabinet_rest_ready": "2027-01-06",
+    "ft0_hours": 49.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -510,21 +510,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-19",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-05",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-05"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-06",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-06"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 2,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -14,
-     "the rest of the cabinet (FT-1 re-commission starts)": -8
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -15,
+     "the rest of the cabinet (FT-1 re-commission starts)": -9
     },
-    "worst_slack_days": -14,
+    "worst_slack_days": -15,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
-    "late_workdays": 6,
+    "late_workdays": 7,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-14",
-    "late_workdays_same_crew": 8,
-    "first_coupons_same_crew": "2027-01-19"
+    "first_coupons_with_controls": "2027-01-15",
+    "late_workdays_same_crew": 9,
+    "first_coupons_same_crew": "2027-01-20"
    },
    "low/2p": {
     "circuits": "EL-CIRC-A-PC",
@@ -535,11 +535,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-19",
-    "build_hours": 44.3,
-    "build_workdays": 3.7,
-    "cabinet_ready": "2026-12-28",
-    "cabinet_rest_ready": "2026-12-28",
-    "ft0_hours": 44.3,
+    "build_hours": 49.8,
+    "build_workdays": 4.1,
+    "cabinet_ready": "2026-12-29",
+    "cabinet_rest_ready": "2026-12-29",
+    "ft0_hours": 49.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -547,21 +547,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-19",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-28",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-28"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-29",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-29"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 2,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
-     "the rest of the cabinet (FT-1 re-commission starts)": 0
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -7,
+     "the rest of the cabinet (FT-1 re-commission starts)": -1
     },
-    "worst_slack_days": -6,
+    "worst_slack_days": -7,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
-    "late_workdays": 2,
+    "late_workdays": 3,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-08",
-    "late_workdays_same_crew": 4,
-    "first_coupons_same_crew": "2027-01-12"
+    "first_coupons_with_controls": "2027-01-11",
+    "late_workdays_same_crew": 5,
+    "first_coupons_same_crew": "2027-01-13"
    },
    "exp/1p": {
     "circuits": "EL-CIRC-A-PC",
@@ -722,11 +722,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 44.3,
-    "build_workdays": 7.4,
-    "cabinet_ready": "2027-01-05",
-    "cabinet_rest_ready": "2027-01-05",
-    "ft0_hours": 44.3,
+    "build_hours": 49.8,
+    "build_workdays": 8.3,
+    "cabinet_ready": "2027-01-06",
+    "cabinet_rest_ready": "2027-01-06",
+    "ft0_hours": 49.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -734,21 +734,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-18",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-05",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-05"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-06",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-06"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 3,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -14,
-     "the rest of the cabinet (FT-1 re-commission starts)": -8
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -15,
+     "the rest of the cabinet (FT-1 re-commission starts)": -9
     },
-    "worst_slack_days": -14,
+    "worst_slack_days": -15,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
-    "late_workdays": 6,
+    "late_workdays": 7,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-14",
-    "late_workdays_same_crew": 8,
-    "first_coupons_same_crew": "2027-01-19"
+    "first_coupons_with_controls": "2027-01-15",
+    "late_workdays_same_crew": 9,
+    "first_coupons_same_crew": "2027-01-20"
    },
    "low/2p": {
     "circuits": "EL-CIRC-BORROW",
@@ -759,11 +759,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 44.3,
-    "build_workdays": 3.7,
-    "cabinet_ready": "2026-12-28",
-    "cabinet_rest_ready": "2026-12-28",
-    "ft0_hours": 44.3,
+    "build_hours": 49.8,
+    "build_workdays": 4.1,
+    "cabinet_ready": "2026-12-29",
+    "cabinet_rest_ready": "2026-12-29",
+    "ft0_hours": 49.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -771,21 +771,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-18",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-28",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-28"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-29",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-29"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 3,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
-     "the rest of the cabinet (FT-1 re-commission starts)": 0
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -7,
+     "the rest of the cabinet (FT-1 re-commission starts)": -1
     },
-    "worst_slack_days": -6,
+    "worst_slack_days": -7,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
-    "late_workdays": 2,
+    "late_workdays": 3,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-08",
-    "late_workdays_same_crew": 4,
-    "first_coupons_same_crew": "2027-01-12"
+    "first_coupons_with_controls": "2027-01-11",
+    "late_workdays_same_crew": 5,
+    "first_coupons_same_crew": "2027-01-13"
    },
    "exp/1p": {
     "circuits": "EL-CIRC-BORROW",
@@ -946,11 +946,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 41.7,
-    "build_workdays": 7.0,
-    "cabinet_ready": "2027-01-04",
-    "cabinet_rest_ready": "2027-01-04",
-    "ft0_hours": 41.7,
+    "build_hours": 46.8,
+    "build_workdays": 7.8,
+    "cabinet_ready": "2027-01-05",
+    "cabinet_rest_ready": "2027-01-05",
+    "ft0_hours": 46.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -958,21 +958,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-18",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-04",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-04"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-05",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-05"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 3,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -13,
-     "the rest of the cabinet (FT-1 re-commission starts)": -7
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -14,
+     "the rest of the cabinet (FT-1 re-commission starts)": -8
     },
-    "worst_slack_days": -13,
+    "worst_slack_days": -14,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
-    "late_workdays": 5,
+    "late_workdays": 6,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-13",
-    "late_workdays_same_crew": 7,
-    "first_coupons_same_crew": "2027-01-15"
+    "first_coupons_with_controls": "2027-01-14",
+    "late_workdays_same_crew": 8,
+    "first_coupons_same_crew": "2027-01-19"
    },
    "low/2p": {
     "circuits": "EL-CIRC-BORROW",
@@ -983,11 +983,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 41.7,
-    "build_workdays": 3.5,
+    "build_hours": 46.8,
+    "build_workdays": 3.9,
     "cabinet_ready": "2026-12-28",
     "cabinet_rest_ready": "2026-12-28",
-    "ft0_hours": 41.7,
+    "ft0_hours": 46.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -1170,11 +1170,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 44.3,
-    "build_workdays": 7.4,
-    "cabinet_ready": "2026-12-28",
-    "cabinet_rest_ready": "2027-01-05",
-    "ft0_hours": 21.3,
+    "build_hours": 49.8,
+    "build_workdays": 8.3,
+    "cabinet_ready": "2026-12-29",
+    "cabinet_rest_ready": "2027-01-06",
+    "ft0_hours": 25.0,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -1182,21 +1182,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-18",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-28",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-05"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-29",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-06"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 3,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
-     "the rest of the cabinet (FT-1 re-commission starts)": -8
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -7,
+     "the rest of the cabinet (FT-1 re-commission starts)": -9
     },
-    "worst_slack_days": -8,
+    "worst_slack_days": -9,
     "binding": "the rest of the cabinet (FT-1 re-commission starts)",
-    "late_workdays": 4,
+    "late_workdays": 5,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-12",
-    "late_workdays_same_crew": 8,
-    "first_coupons_same_crew": "2027-01-19"
+    "first_coupons_with_controls": "2027-01-13",
+    "late_workdays_same_crew": 9,
+    "first_coupons_same_crew": "2027-01-20"
    },
    "low/2p": {
     "circuits": "EL-CIRC-BORROW",
@@ -1207,11 +1207,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 44.3,
-    "build_workdays": 3.7,
-    "cabinet_ready": "2026-12-22",
-    "cabinet_rest_ready": "2026-12-28",
-    "ft0_hours": 21.3,
+    "build_hours": 49.8,
+    "build_workdays": 4.1,
+    "cabinet_ready": "2026-12-23",
+    "cabinet_rest_ready": "2026-12-29",
+    "ft0_hours": 25.0,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -1219,21 +1219,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-18",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-28"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-23",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-29"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 3,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": 0,
-     "the rest of the cabinet (FT-1 re-commission starts)": 0
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -1,
+     "the rest of the cabinet (FT-1 re-commission starts)": -1
     },
-    "worst_slack_days": 0,
+    "worst_slack_days": -1,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
-    "late_workdays": 0,
+    "late_workdays": 1,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-06",
-    "late_workdays_same_crew": 4,
-    "first_coupons_same_crew": "2027-01-12"
+    "first_coupons_with_controls": "2027-01-07",
+    "late_workdays_same_crew": 5,
+    "first_coupons_same_crew": "2027-01-13"
    },
    "exp/1p": {
     "circuits": "EL-CIRC-BORROW",
@@ -1394,11 +1394,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-19",
-    "build_hours": 44.3,
-    "build_workdays": 7.4,
-    "cabinet_ready": "2026-12-28",
-    "cabinet_rest_ready": "2027-01-05",
-    "ft0_hours": 21.3,
+    "build_hours": 49.8,
+    "build_workdays": 8.3,
+    "cabinet_ready": "2026-12-29",
+    "cabinet_rest_ready": "2027-01-06",
+    "ft0_hours": 25.0,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -1406,21 +1406,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-19",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-28",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-05"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-29",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-06"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 2,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
-     "the rest of the cabinet (FT-1 re-commission starts)": -8
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -7,
+     "the rest of the cabinet (FT-1 re-commission starts)": -9
     },
-    "worst_slack_days": -8,
+    "worst_slack_days": -9,
     "binding": "the rest of the cabinet (FT-1 re-commission starts)",
-    "late_workdays": 4,
+    "late_workdays": 5,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-12",
-    "late_workdays_same_crew": 8,
-    "first_coupons_same_crew": "2027-01-19"
+    "first_coupons_with_controls": "2027-01-13",
+    "late_workdays_same_crew": 9,
+    "first_coupons_same_crew": "2027-01-20"
    },
    "low/2p": {
     "circuits": "EL-CIRC-A-PC",
@@ -1431,11 +1431,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-19",
-    "build_hours": 44.3,
-    "build_workdays": 3.7,
-    "cabinet_ready": "2026-12-22",
-    "cabinet_rest_ready": "2026-12-28",
-    "ft0_hours": 21.3,
+    "build_hours": 49.8,
+    "build_workdays": 4.1,
+    "cabinet_ready": "2026-12-23",
+    "cabinet_rest_ready": "2026-12-29",
+    "ft0_hours": 25.0,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -1444,20 +1444,20 @@
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-19",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-28",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-28"
+     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-29"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 2,
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
-     "the rest of the cabinet (FT-1 re-commission starts)": 0
+     "the rest of the cabinet (FT-1 re-commission starts)": -1
     },
     "worst_slack_days": -6,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
     "late_workdays": 2,
     "first_coupons_schedule": "2027-01-06",
     "first_coupons_with_controls": "2027-01-08",
-    "late_workdays_same_crew": 4,
-    "first_coupons_same_crew": "2027-01-12"
+    "late_workdays_same_crew": 5,
+    "first_coupons_same_crew": "2027-01-13"
    },
    "exp/1p": {
     "circuits": "EL-CIRC-A-PC",
@@ -1618,11 +1618,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 54.8,
-    "build_workdays": 9.1,
+    "build_hours": 59.3,
+    "build_workdays": 9.9,
     "cabinet_ready": "2027-01-06",
     "cabinet_rest_ready": "2027-01-06",
-    "ft0_hours": 54.8,
+    "ft0_hours": 59.3,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -1655,11 +1655,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 54.8,
-    "build_workdays": 4.6,
+    "build_hours": 59.3,
+    "build_workdays": 4.9,
     "cabinet_ready": "2026-12-28",
     "cabinet_rest_ready": "2026-12-28",
-    "ft0_hours": 54.8,
+    "ft0_hours": 59.3,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -1842,11 +1842,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 33.3,
-    "build_workdays": 5.5,
+    "build_hours": 34.2,
+    "build_workdays": 5.7,
     "cabinet_ready": "2027-01-12",
     "cabinet_rest_ready": "2027-01-12",
-    "ft0_hours": 33.3,
+    "ft0_hours": 34.2,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -1879,11 +1879,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 33.3,
-    "build_workdays": 2.8,
+    "build_hours": 34.2,
+    "build_workdays": 2.9,
     "cabinet_ready": "2027-01-07",
     "cabinet_rest_ready": "2027-01-07",
-    "ft0_hours": 33.3,
+    "ft0_hours": 34.2,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -2066,11 +2066,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 44.3,
-    "build_workdays": 7.4,
-    "cabinet_ready": "2027-01-05",
-    "cabinet_rest_ready": "2027-01-05",
-    "ft0_hours": 44.3,
+    "build_hours": 49.8,
+    "build_workdays": 8.3,
+    "cabinet_ready": "2027-01-06",
+    "cabinet_rest_ready": "2027-01-06",
+    "ft0_hours": 49.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -2078,21 +2078,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-05",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-05"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2027-01-06",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2027-01-06"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 0,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -14,
-     "the rest of the cabinet (FT-1 re-commission starts)": -8
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -15,
+     "the rest of the cabinet (FT-1 re-commission starts)": -9
     },
-    "worst_slack_days": -14,
+    "worst_slack_days": -15,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
-    "late_workdays": 6,
+    "late_workdays": 7,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-14",
-    "late_workdays_same_crew": 8,
-    "first_coupons_same_crew": "2027-01-19"
+    "first_coupons_with_controls": "2027-01-15",
+    "late_workdays_same_crew": 9,
+    "first_coupons_same_crew": "2027-01-20"
    },
    "low/2p": {
     "circuits": "EL-CIRC-C",
@@ -2103,11 +2103,11 @@
     "late_parts_ready": "2026-12-19",
     "last_late_part": "CTL-O2-TRACE-AO3000-USED",
     "pc_ready": "2026-12-14",
-    "build_hours": 44.3,
-    "build_workdays": 3.7,
-    "cabinet_ready": "2026-12-28",
-    "cabinet_rest_ready": "2026-12-28",
-    "ft0_hours": 44.3,
+    "build_hours": 49.8,
+    "build_workdays": 4.1,
+    "cabinet_ready": "2026-12-29",
+    "cabinet_rest_ready": "2026-12-29",
+    "ft0_hours": 49.8,
     "need": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
      "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-22",
@@ -2115,21 +2115,21 @@
     },
     "ready": {
      "laser on a circuit, scan card and PC (S1 checks start)": "2026-12-21",
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-28",
-     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-28"
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": "2026-12-29",
+     "the rest of the cabinet (FT-1 re-commission starts)": "2026-12-29"
     },
     "slack_days": {
      "laser on a circuit, scan card and PC (S1 checks start)": 0,
-     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -6,
-     "the rest of the cabinet (FT-1 re-commission starts)": 0
+     "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)": -7,
+     "the rest of the cabinet (FT-1 re-commission starts)": -1
     },
-    "worst_slack_days": -6,
+    "worst_slack_days": -7,
     "binding": "cabinet wired: heaters, O2, gas (FT-0 purge and heat starts)",
-    "late_workdays": 2,
+    "late_workdays": 3,
     "first_coupons_schedule": "2027-01-06",
-    "first_coupons_with_controls": "2027-01-08",
-    "late_workdays_same_crew": 4,
-    "first_coupons_same_crew": "2027-01-12"
+    "first_coupons_with_controls": "2027-01-11",
+    "late_workdays_same_crew": 5,
+    "first_coupons_same_crew": "2027-01-13"
    },
    "exp/1p": {
     "circuits": "EL-CIRC-C",

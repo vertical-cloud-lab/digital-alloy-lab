@@ -336,8 +336,15 @@ NEC = [
     ("Continuous load", "NEC 210.19, 210.20(A)", "A build runs 2-11 h, so it is a continuous load (3 h or more): each "
      "circuit's held load must stay at or under 80 % of its breaker (16 A on 20 A). Laser 8.8 A; machine 10.8 A held "
      "(T3), 14.0 A for the 10-15 min warm-up."),
-    ("One cord-and-plug load", "NEC 210.23(B)(1); Table 210.21(B)(2)", "No single cord-and-plug load over 80 % of the "
-     "branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A."),
+    ("One cord-and-plug load", "NEC 210.23(B)(1); Table 210.21(B)(2); 409.20; NFPA 79", "No single cord-and-plug load "
+     "over 80 % of the branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A. The load is the "
+     "rated input current, not a measured one: 409.20 sizes a control panel's supply from the sum of its loads' "
+     "full-load ratings, and NFPA 79 marks a power supply by its input-current rating (Edison check, "
+     "edison/wiring-hours-and-fla/). So the cabinet counts 23.1 A as drawn, 15.9 A right-sized."),
+    ("Equipment fastened in place", "NEC 210.23(B)(2)", "If the laser or the cabinet is fastened in place (bolted to a "
+     "bench or rack) on a circuit that also feeds cord-and-plug equipment, it may take only 50 % of the circuit (10 A on "
+     "20 A). The laser's 8.8 A passes; its label current isn't published. Keep both cord-and-plug and not fastened, or "
+     "give a fastened one its own circuit."),
     ("Receptacle rating", "NEC 210.21(B)(1)", "A single receptacle on an individual branch circuit is rated at least "
      "the circuit: a 20 A circuit gets a NEMA 5-20R (a 5-15P still fits its T-slot)."),
     ("Cord size and use", "NEC 400.5, 400.10, 400.12, 240.5", "The cabinet's cord is protected only by the 20 A branch "
@@ -365,8 +372,11 @@ NEC = [
      "dust hazard analysis classifies any part of CB 154, the laser, cabinet and PC must stay outside it (none is "
      "rated for Class II). The renovation's NEMA 12 receptacle housings keep dust out; they are not Class II rated."),
     ("Inrush", "NEC 240 (coordination; not a code limit)", "Every supply switched on at once draws ~200 A cold-start "
-     "peak (data sheets, plus ~30 A for the PC): at or past a C-curve 20 A breaker's 100-200 A magnetic trip. Switch "
-     "Q1-Q4 on in turn, or use a D-curve Q1 (FAZ-D20-2)."),
+     "peak (data sheets, plus ~30 A for the PC), under 1 ms (about 40 A2s): near the magnetic trip of a C-curve 20 A "
+     "breaker (100-200 A). US plug-in breakers (QO, BR) are UL 489 with maker-specific curves, so it is a credible but "
+     "not certain nuisance trip (Edison check; Collin and Djokic 2024, doi:10.24084/repqj08.503). Switch Q1-Q4 on in "
+     "turn, which lowers the peak at the panel's 20 A breaker too; a D-curve Q1 (FAZ-D20-2) keeps only the cabinet's own "
+     "breaker from tripping."),
 ]
 
 

@@ -10,7 +10,11 @@ devices drawn, 19 cables: 14 cut and terminated at BYU, 2 bought made up, 3 hose
 hours = terminations x rate + devices mounted x rate + cables made x rate + bought cables x rate
         + I/O points checked x rate + fixed tasks + software bring-up
 Rates (h), low / expected / high:
-- a terminated conductor end (cut, strip, ferrule or crimp, label, land, pull-test): 0.04 / 0.07 / 0.12
+- a terminated conductor end (cut, strip, ferrule or crimp, label, land, pull-test): 0.055 / 0.07 / 0.12. Calibrated
+  against the one published per-wire figure Edison found (edison/wiring-hours-and-fla/): 266 s, 4.4 min, to install one
+  two-ended wire by hand in a production cabinet shop (Brisse et al. 2025, doi:10.1007/978-3-031-93891-7_37; Froehlig et
+  al. 2025, doi:10.1016/j.procir.2025.02.193), or 2.2 min a conductor end. Low = 1.5x that (Edison's first-of-a-kind
+  penalty is 1.5-2.5x, an estimate; the low was 0.04 h, 1.1x, before the check); expected 1.9x; high 3.3x
 - a DIN-rail or panel device mounted, with its share of rail and duct: 0.10 / 0.20 / 0.30
 - a field cable made at BYU (both ends, sleeve, gland, continuity check): 0.5 / 1.0 / 1.5
 - a bought made-up cable routed and plugged: 0.1 / 0.2 / 0.3
@@ -22,7 +26,7 @@ from __future__ import annotations
 
 import copy
 
-RATE = dict(term=(0.04, 0.07, 0.12), device=(0.10, 0.20, 0.30), cable_made=(0.5, 1.0, 1.5),
+RATE = dict(term=(0.055, 0.07, 0.12), device=(0.10, 0.20, 0.30), cable_made=(0.5, 1.0, 1.5),
             cable_bought=(0.1, 0.2, 0.3), io_check=(0.08, 0.15, 0.25))
 
 # Subsystems as drawn (FT-1). terms: conductor ends; devices: mounted parts; fixed and software: (low, exp, high) h.

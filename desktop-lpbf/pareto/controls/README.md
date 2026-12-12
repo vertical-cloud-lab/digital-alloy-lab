@@ -35,8 +35,9 @@ gives is labeled an estimate.
    SDR-120-24 and HRP-150-48. The gate uses the nameplate sum, which is my reading of UL 508A practice (the panel's
    full-load current is the sum of its loads' input ratings); Facilities may accept the load figure instead. The
    cabinet's mains cord must be 12 AWG with a 5-20P, not the 14 AWG drawn in C6 ([`EL-CORD-12AWG`](options.csv)).
-   Switching every supply on at once draws about 198 A of cold-start inrush, so switch Q1-Q4 on in turn, or use a
-   D-curve Q1 ([`EL-Q1-DCURVE`](options.csv), $145.17).
+   Switching every supply on at once draws about 198 A of cold-start inrush. Switch Q1-Q4 on in turn, which also
+   protects the panel's 20 A breaker. A D-curve Q1 ([`EL-Q1-DCURVE`](options.csv), $145.17) protects only the
+   cabinet's own breaker.
 3. **Heater supply by plate** ([`power-budget.md`](out/power-budget.md), Mean Well data sheets):
 
    | Plate | Heaters | LRS-350-24 ($34.81) | HRP-600-24 ($153.19) | SDR-480-24 ($151.10) | RSP-1000-24 ($298.21) |
@@ -52,7 +53,7 @@ gives is labeled an estimate.
    in stock today ([`EL-HTR-RSP-1000-24`](options.csv): lead 7 / 21 / 60 days).
 4. **Building the control cabinet is on the critical path.** `flat/`'s schedule
    ([`schedule_flat.md`](../../fast-track/flat/out/schedule_flat.md)) has no task for building and wiring the
-   cabinet. It needs about **82 h of BYU work** (expected; 44-139 h, all estimates), apart from the interlock wiring
+   cabinet. It needs about **82 h of BYU work** (expected; 50-139 h, all estimates), apart from the interlock wiring
    and the PC, which the schedule already carries ([`hours.py`](hours.py)). With today's part leads, two people
    finish it about **Jan 5**, but FT-0's purge and heat needs it on Dec 22. The check is
    [`schedule.py`](schedule.py) → [`controls-schedule.md`](out/controls-schedule.md) (expected case, 2 people, orders
@@ -142,7 +143,7 @@ gives is labeled an estimate.
    - its analog input's range (config.Laser assumes 1-10 V = 10-100 %);
    - its interlock pinout and loop count;
    - which STA bit shows an open interlock (the simulated unit uses bit 11, power supply off).
-8. **BYU hours: about 106 h as drawn** (56-181 h, estimates from [`hours.py`](hours.py): 429 conductor ends, 78 I/O
+8. **BYU hours: about 106 h as drawn** (63-181 h, estimates from [`hours.py`](hours.py): 429 conductor ends, 78 I/O
    points, devices, cables and software).
 
    | Subsystem | Expected (h) |
@@ -157,7 +158,14 @@ gives is labeled an estimate.
 
    Changes from as drawn (expected): premade cables −5 h, a UL 508A panel shop −25 h (but 3-6 weeks), a CLICK PLC
    +14 h, an open XY2-100 board +139 h. Neither `fab/` nor `flat/` gives wiring hours, so every figure here is an
-   estimate. An Edison literature check on the per-wire rate is in [`edison/`](edison/).
+   estimate.
+
+   An Edison literature check ([`edison/`](edison/)) found one published per-wire figure: 4.4 min to install a
+   two-ended wire by hand in a production cabinet shop ([Brisse et al. 2025](https://doi.org/10.1007/978-3-031-93891-7_37);
+   [Fröhlig et al. 2025](https://doi.org/10.1016/j.procir.2025.02.193)). This model's 4.2 min per conductor end is
+   1.9× that. Edison judged the expected case defensible for a first-of-a-kind university build, but the old low case
+   (1.1×) too optimistic, so the low rate is now 1.5× (3.3 min per end). No published figure exists for devices, I/O
+   checkout or commissioning.
 
 ## Day 0: what to ask and order
 
@@ -193,7 +201,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | Topic | NEC | Point |
 |---|---|---|
 | Continuous load | 210.19, 210.20(A) | A build runs 3 h or more, so held load must stay at or under 80 % of the breaker |
-| One cord-and-plug load | 210.23(B)(1), Table 210.21(B)(2) | 16 A on a 20 A circuit |
+| One cord-and-plug load | 210.23(B)(1), Table 210.21(B)(2), 409.20 | 16 A on a 20 A circuit, counted from rated input currents, not a measured load |
+| Fastened in place | 210.23(B)(2) | A laser or cabinet bolted in place, on a circuit that also feeds plug-in equipment, may take only 10 A |
 | Receptacle | 210.21(B)(1) | A single receptacle on an individual circuit is rated for the circuit: 5-20R |
 | Cords | 400.5, 400.10, 400.12, 240.5 | 12 AWG; never fixed wiring; no extension cords |
 | Approval | 110.2, 110.3(B) | Nothing assembled is listed. Facilities may ask for UL 508A or a field evaluation |
@@ -203,7 +212,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 | Grounding | 250.114, 250.138 | Through each cord; cabinet, box, frame and stages bonded |
 | GFCI | 210.8(B) | Keep the cabinet and laser off GFCI circuits. In plan C the PC alone is on 1PA-20, where a nuisance trip stops the supervisor but not the hardware chain |
 | Hazardous location | 500, 502 | Aluminum powder is Class II Group E dust; the laser, cabinet and PC stay outside any classified area |
-| Inrush | 240 (coordination) | About 198 A cold start: staged switch-on or a D-curve Q1 |
+| Inrush | 240 (coordination) | About 198 A cold start: switch Q1-Q4 on in turn (this also protects the panel's breaker) |
 
 ## For the optimizer and the synthesis
 
@@ -211,7 +220,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   nothing and needs only CIRCUIT_CONFIRM (4 / 7 / 14 days, against C's 7 / 14 / 28 for the receptacle change). It
   is temporary: a new circuit ([`EL-CIRC-A-PC`](options.csv)) has to follow.
 - **The cabinet build** should be a task in the weeks model.
-  - Duration: 82 h of BYU work (44-139 h) divided by the crew's hours. About 38 h of it (21-64 h) comes before
+  - Duration: 82 h of BYU work (50-139 h) divided by the crew's hours. About 38 h of it (25-64 h) comes before
     FT-0's purge and heat, and the rest before FT-1 re-commission.
   - Start: when the panel parts arrive, about 7 calendar days after ordering (working day 5).
   - The field evaluation can only start once the cabinet is done.
@@ -238,7 +247,7 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   account were stopped at once, without retrying: eBay (403, even through the rig), Digi-Key (a bot check through
   the rig), Jameco, Zoro, CDW and TrustedParts. No quotes were requested and nothing was added to a cart.
 - **Hours** ([`hours.py`](hours.py)): per-subsystem counts of conductor ends, devices, cables and I/O points from
-  FT-1's drawings, times rates (2.4 / 4.2 / 7.2 min per end; 6 / 12 / 18 min per device; 30 / 60 / 90 min per
+  FT-1's drawings, times rates (3.3 / 4.2 / 7.2 min per end; 6 / 12 / 18 min per device; 30 / 60 / 90 min per
   hand-made cable; 5 / 9 / 15 min per I/O point checked), plus fixed tasks and software. Each option changes some
   counts.
 - **Schedule check** ([`schedule.py`](schedule.py)): `flat/`'s expected schedule (2 people) and its holidays.
@@ -259,9 +268,15 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 
 ## Limits
 
-- **The nameplate reading is mine.** If Facilities sizes the cabinet's circuit by load, the as-drawn supplies fit,
-  and `EL-PSU-RIGHT` becomes optional. It is cheap, so the recommendation stands. The Edison check in
-  [`edison/`](edison/) asks the same question.
+- **The nameplate reading is mine, and Edison agrees.** The NEC and UL 508A count a panel's rated input currents,
+  not a measured load: NEC 409.20 sizes a control panel's supply from the sum of its loads' full-load ratings, and
+  NFPA 79 marks a power supply by its input rating. Edison's sources for this are grey literature (a UL 508A SCCR
+  guide and a thesis), not the standards themselves, which are paywalled. Facilities decides. If they accept a
+  measured load, the as-drawn supplies fit and `EL-PSU-RIGHT` becomes optional; it is cheap, so the recommendation
+  stands.
+- **Inrush.** US plug-in breakers (QO, BR) are UL 489 breakers with maker-specific trip curves, so about 200 A for
+  under 1 ms is a credible nuisance trip but not a certain one ([Collin and Djokic 2024](https://doi.org/10.24084/repqj08.503),
+  via Edison). Staged switch-on also protects the panel's breaker; a D-curve Q1 protects only the cabinet's own.
 - **Neither borrowed circuit is confirmed.** Sheet E1.0 assigns 1PA-10 and 1PA-14 to the tensile tester and the
   particle sizer. Borrowing one works only if its instrument isn't installed yet, and only until it is.
 - **The used parts' listings were not re-read today**, because eBay blocks this runner and the rig. That covers the

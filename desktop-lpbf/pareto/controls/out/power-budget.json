@@ -1750,8 +1750,13 @@
   },
   {
    "point": "One cord-and-plug load",
-   "section": "NEC 210.23(B)(1); Table 210.21(B)(2)",
-   "what": "No single cord-and-plug load over 80 % of the branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A."
+   "section": "NEC 210.23(B)(1); Table 210.21(B)(2); 409.20; NFPA 79",
+   "what": "No single cord-and-plug load over 80 % of the branch circuit (16 A on 20 A); the sum on a multi-outlet 20 A circuit also 16 A. The load is the rated input current, not a measured one: 409.20 sizes a control panel's supply from the sum of its loads' full-load ratings, and NFPA 79 marks a power supply by its input-current rating (Edison check, edison/wiring-hours-and-fla/). So the cabinet counts 23.1 A as drawn, 15.9 A right-sized."
+  },
+  {
+   "point": "Equipment fastened in place",
+   "section": "NEC 210.23(B)(2)",
+   "what": "If the laser or the cabinet is fastened in place (bolted to a bench or rack) on a circuit that also feeds cord-and-plug equipment, it may take only 50 % of the circuit (10 A on 20 A). The laser's 8.8 A passes; its label current isn't published. Keep both cord-and-plug and not fastened, or give a fastened one its own circuit."
   },
   {
    "point": "Receptacle rating",
@@ -1801,7 +1806,7 @@
   {
    "point": "Inrush",
    "section": "NEC 240 (coordination; not a code limit)",
-   "what": "Every supply switched on at once draws ~200 A cold-start peak (data sheets, plus ~30 A for the PC): at or past a C-curve 20 A breaker's 100-200 A magnetic trip. Switch Q1-Q4 on in turn, or use a D-curve Q1 (FAZ-D20-2)."
+   "what": "Every supply switched on at once draws ~200 A cold-start peak (data sheets, plus ~30 A for the PC), under 1 ms (about 40 A2s): near the magnetic trip of a C-curve 20 A breaker (100-200 A). US plug-in breakers (QO, BR) are UL 489 with maker-specific curves, so it is a credible but not certain nuisance trip (Edison check; Collin and Djokic 2024, doi:10.24084/repqj08.503). Switch Q1-Q4 on in turn, which lowers the peak at the panel's 20 A breaker too; a D-curve Q1 (FAZ-D20-2) keeps only the cabinet's own breaker from tripping."
   }
  ]
 }

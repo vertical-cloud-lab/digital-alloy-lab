@@ -426,8 +426,11 @@ def build(G, gate_src, pb, reads):
         function_metrics=metrics(circuits_needed=0, peak_current=f"{pb['inrush_peak_A']} A inrush, cold start",
                                  integration_hours="0.3 h (estimate)"),
         status="quote", source_url=reads["faz_dk"]["url"], read_utc=reads["faz_dk"]["read_utc"],
-        notes=f"Digi-Key, {reads['faz_dk']['stock_or_lead']} (price agent, opened). Free alternative: switch Q1-Q4 "
-              "on in turn (procedure).")
+        notes=f"Digi-Key, {reads['faz_dk']['stock_or_lead']} (price agent, opened). Prefer the free procedure, "
+              "Q1-Q4 switched on in turn: it also lowers the peak at the panel's 20 A breaker, which a D-curve Q1 "
+              "doesn't. US plug-in breakers (QO, BR) are UL 489 with maker-specific curves, so ~200 A for under 1 ms "
+              "(~40 A2s) is a credible but not certain nuisance trip (Edison check, edison/wiring-hours-and-fla/; "
+              "Collin and Djokic 2024, doi:10.24084/repqj08.503).")
 
     # ---------------- scan cards ----------------
     h_rtc4 = hours.option_hours("scan_rtc4")
