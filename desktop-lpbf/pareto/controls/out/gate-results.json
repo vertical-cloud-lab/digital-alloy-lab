@@ -1741,28 +1741,6 @@
    }
   },
   {
-   "option_id": "EL-TEST-RECORD",
-   "changes": {
-    "electrical": {
-     "acceptance": "custom_test_data"
-    }
-   },
-   "areas": [
-    "electrical"
-   ],
-   "result": {
-    "passed": true,
-    "failed_rules": [],
-    "needs": [
-     "CIRCUIT_CONFIRM",
-     "CIRCUIT_NEW",
-     "TEST_DATA"
-    ],
-    "new_needs": [],
-    "failed": []
-   }
-  },
-  {
    "option_id": "EL-DISC30",
    "changes": {
     "electrical": {
@@ -2291,76 +2269,6 @@
       "source": "ISO 14119:2024 and IEC 60947-5-1 Annex K (paywalled; Omron D4NS catalog read); control/README.md \u00a72"
      }
     ]
-   }
-  },
-  {
-   "option_id": "CTL-OUT-IPG",
-   "changes": {
-    "interlocks": {
-     "achieved_pl": "d"
-    }
-   },
-   "areas": [
-    "laser",
-    "gas",
-    "powder",
-    "electrical"
-   ],
-   "result": {
-    "passed": true,
-    "failed_rules": [],
-    "needs": [
-     "CLASS1_MEASURE",
-     "SOP",
-     "LSO",
-     "EXHAUST",
-     "DHA",
-     "EHS",
-     "POWDER_TEST",
-     "RESPIRATOR",
-     "FIELD_EVAL",
-     "PERMIT",
-     "CIRCUIT_CONFIRM",
-     "CIRCUIT_NEW",
-     "TEST_DATA"
-    ],
-    "new_needs": [],
-    "failed": []
-   }
-  },
-  {
-   "option_id": "CTL-OUT-2K",
-   "changes": {
-    "interlocks": {
-     "achieved_pl": "d"
-    }
-   },
-   "areas": [
-    "laser",
-    "gas",
-    "powder",
-    "electrical"
-   ],
-   "result": {
-    "passed": true,
-    "failed_rules": [],
-    "needs": [
-     "CLASS1_MEASURE",
-     "SOP",
-     "LSO",
-     "EXHAUST",
-     "DHA",
-     "EHS",
-     "POWDER_TEST",
-     "RESPIRATOR",
-     "FIELD_EVAL",
-     "PERMIT",
-     "CIRCUIT_CONFIRM",
-     "CIRCUIT_NEW",
-     "TEST_DATA"
-    ],
-    "new_needs": [],
-    "failed": []
    }
   },
   {

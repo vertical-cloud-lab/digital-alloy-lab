@@ -2,12 +2,13 @@
 
 Issue [#392](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/392), for PR #294's fast track. The rows
 are in [`options.csv`](options.csv): `area = electrical` for circuits and supplies, `area = controls` for the rest.
-There are 93 rows. The 62 that change something the safety run's gate (`gate.py` 1.11) models were checked with it
-(59 calls). Two more, the plug lockouts and the 12 AWG cord, are marked as passing without a call, because they are
-what the gate's baseline already assumes; the other 29 change nothing it models. Nine are marked as failing: eight
-fail the gate (four on purpose, kept so the reason is on record, and four as findings), and the LG5924 passes it on
-its maker's rating but fails this run's interlock check (item 6). Costs and lead times are reads from Dec 9-12, most of them today
-([`reads.csv`](reads.csv), 134 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
+There are 93 rows. The 59 that change something the safety run's gate (`gate.py` 1.11) models were checked with it
+(56 calls). Four more are marked as passing without a call, because the gate's baseline already assumes them: the
+plug lockouts, the 12 AWG cord, the test record (the baseline's acceptance route) and the contactor stage (what makes
+the baseline's PL d true, item 6). The other 30 change nothing it models. Nine are marked as failing: eight fail the
+gate (four on purpose, kept so the reason is on record, and four as findings), and the LG5924 passes it on its
+maker's rating but is marked as failing for the lid (item 6). Costs and lead times are reads from Dec 9-12, most of
+them today ([`reads.csv`](reads.csv), 135 reads, most with their URL and UTC time). Anything that no data sheet, quote or simulation
 gives is labeled an estimate.
 
 ## Answer first
@@ -92,8 +93,8 @@ gives is labeled an estimate.
    | As drawn, lab spare PC, borrowed circuits (or plan C) | Jan 5 | Jan 14-15 |
    | Premade cables (−5 h of cabinet work) | Jan 5 | Jan 14-15 |
    | CLICK PLC as the I/O node (+14 h) | Jan 7 | Jan 19 |
-   | The 5-day Dell config ($2,482; Dec 17 if ordered today, Dec 19 from the Dec 14 order), new cabinet circuit | Jan 5 | Jan 21 |
-   | The Dell base config ($1,010): Jan 12 if ordered today, **Jan 14** from the Dec 14 order | Jan 5 | Jan 27 |
+   | The 5-day Dell config ($2,482; Dec 17 if ordered today, about Dec 19 from the Dec 14 order, estimate), new cabinet circuit | Jan 5 | Jan 21 |
+   | The Dell base config ($1,010): Jan 12 if ordered today, about **Jan 14** from the Dec 14 order (estimate) | Jan 5 | Jan 27 |
    | UL 508A panel shop (3-6 weeks, estimate) | Jan 26 | Feb 4 |
 
    The first date in each pair assumes another pair of hands builds the cabinet; the second assumes the schedule's own
@@ -112,23 +113,23 @@ gives is labeled an estimate.
 
    | Function | Pick | Expected cost | Lead | Alternatives that pass the gate |
    |---|---|---:|---:|---|
-   | Scan card | used RTC4 PCIe (eBay, parts.csv L5b) | $433.80 | 7 | other used RTC4s ($615-765); RTC5 + converter ($2,521, estimate); open XY2-100 board ($152, +139 h); JCZ board ($200, +37 h) |
+   | Scan card | used RTC4 PCIe (eBay, parts.csv L5b: $340, was $400, on the process run's 10:34Z read) | $373.80 | 7 | other used RTC4s ($615-765); RTC5 + converter ($2,521, estimate); open XY2-100 board ($152, +139 h); JCZ board ($200, +37 h) |
    | PC | a lab spare with a free PCIe slot | $0 (estimate) | 1 | retail tower ($980, estimate); Dell QCT1250 ($2,482, 5 days: Dec 17 if ordered today); the base config ($1,010) takes a month (Jan 12 if ordered today) |
    | I/O | Pi 5 node with MCC HATs, as drawn | $1,000 | 7 | CLICK PLC ($1,256); LabJack T7 ($743); USB-2408 ($829); Opta ($551, estimate); Revolution Pi ($1,750, estimate); groov RIO ($2,490) |
-   | Safety relay and station | Omron G9SE-201 (Digi-Key 218 in stock at $275.29) + the IDEC station | $1,000 | 5 | Dold LG5925 ($867.71 with the station; the safety run's cheaper pick), PNOZ s4, SC10-2roe, XS26. The LG5924 fails: it's a one-channel E-stop module |
-   | Interlock switches | 2 × D4NS-2CF + keys, 4 × 67L075 | $264.12 | 5 | IDEM INCH-3-223001 + keys ($164.44; the safety run's cheaper pick, same wiring); plain reed switches fail LAS-06 |
+   | Safety relay and station | Dold LG5925-48-61-24 (AutomationDirect $143.00, 370 available; the safety run's pick, with a third safety output) + the IDEC station | $867.71 | 5 | Omron G9SE-201 as drawn ($1,000 with the station; no third output), PNOZ s4, SC10-2roe, XS26. The LG5924 passes the gate but not for the lid: it's a one-channel E-stop module |
+   | Interlock switches | 2 × IDEM INCH-3-223001 + keys, 4 × 67L075 (the safety run's pick) | $164.44 | 5 | 2 × D4NS-2CF + keys as drawn ($264.12, same wiring); plain reed switches fail LAS-06 |
    | Chamber O₂ (ppm) | used Alpha Omega Series 3000 (eBay) | $807.65 | 8 | used Delta F ($596); new AO 3000 ($6,219); PureAire ($5,260). A 0-25 % sensor alone fails GAS-06 |
    | Room O₂ | Macurco OX-6, its relay closing the argon supply | $521.90 | 7 | a transmitter with no relay (KGD-6) fails GAS-02 |
    | Box pressure | Dwyer 616KD (4-20 mA) | $233.92 | 6 | Setra 264; Sensirion SDP810 on the Pi ($47) |
    | Cabinet | built at BYU to UL 508A practice: Saginaw 24 × 24 × 8 in. (AutomationDirect, available in about 1 business day) | $1,250 | 6 | with premade cables ($1,685, −7 h); a UL 508A panel shop ($6,500, estimate; no quote requested) |
 
-   **The picks above total $6,000** expected ($5,371-7,318) with borrowed circuits, the right-sized supplies, the
-   12 AWG cord and the plug lockouts. That is $3,406 without the parts the safety run also prices. BYU work comes to
-   111 h (69-186 h, estimates): `hours.py`'s 106 h for the whole design, plus the circuit request's 1.5 h, the
-   supplies' 2 h, the lab PC's 2 h of clearing and set-up, and the lockouts. Every bundle's totals are in
-   [`controls-schedule.md`](out/controls-schedule.md); a new cabinet circuit and the 5-day Dell bring it to
-   $10,482. The safety run's LG5925 and IDEM switches bring it to $5,768 ($5,162-7,078) with the same dates, and the
-   LG5925 has the third safety output that item 6's contactor stage needs, so those are what Day 0 orders.
+   **The picks above total $5,708** expected ($5,102-7,018), built in stages, with borrowed circuits, the
+   right-sized supplies, the 12 AWG cord and the plug lockouts. That is $3,346 without the parts the safety run also
+   prices. BYU work comes to 111.5 h (69-187 h, estimates): `hours.py`'s 106 h for the whole design, plus the circuit
+   request's 1.5 h, the supplies' 2 h, the lab PC's 2 h of clearing and set-up, the lockouts, and 0.2 h for the
+   LG5925. The G9SE-201 and D4NS as drawn come to $5,940 with the same dates, but the G9SE-201 has no third safety
+   output for item 6's contactor stage. Every bundle's totals are in [`controls-schedule.md`](out/controls-schedule.md);
+   a new cabinet circuit and the 5-day Dell bring the as-drawn set to $10,422.
 
    **Check the RTC4 driver on the PC first.** SCANLAB's current RTC4 software package (release 2023-11-02, DLL
    460; [`reads.csv`](reads.csv) `scanlab_rtc4_sw`) lists drivers for 32- and 64-bit Windows 10, 8, 7, Vista, XP and
@@ -149,17 +150,21 @@ gives is labeled an estimate.
    [manual](https://www.turck.de/attachment/XS26_SC26_SC10%20Manual.pdf), 174868 Rev. P, calls it a concurrency
    fault, code 2.1, cleared only by cycling the input off and on, §12.5; Pilz's
    [manual](https://www.pilz.com/download/open/OM_PNOZ_s4_21396-EN-23.pdf) 21396-EN-23 blocks power-up until both
-   channels open together, p. 20, with the PNOZ s4 set to detect shorts across contacts). **The Dold LG5924 fails.**
-   AutomationDirect's [sheet](https://cdn.automationdirect.com/static/specs/safetyrelay1chestop.pdf) shows a
-   one-channel E-stop module with no cross-monitoring between its two channels, rated PL e only for an E-stop
-   button in the same cabinet, so a stuck contact goes undetected ([`CTL-SAFE-LG5924`](options.csv)). A laser
+   channels open together, p. 20, with the PNOZ s4 set to detect shorts across contacts). **The Dold LG5924 isn't for the lid.**
+   AutomationDirect's [sheet](https://cdn.automationdirect.com/static/specs/safetyrelay1chestop.pdf) describes a
+   one-channel E-stop module, rated PL e only for an E-stop button in the same cabinet. It describes no
+   cross-monitoring, and its two-channel wiring (A1(+) and S21(−)) has none. Modeled that way, it stops emission on
+   every single fault, but 14 of 16 (every stuck switch contact) go undetected, so the lid's input has no diagnostic
+   coverage and can't reach Category 3. A one-loop laser with K5, by contrast, leaves only a welded relay output to
+   the proof test ([`CTL-SAFE-LG5924`](options.csv)). A laser
    with one interlock loop (JPT, Raycus) needs a contactor K5 with feedback on the relay's second output. With K5,
    every single fault is still safe, but a welded first output goes undetected, so it needs a proof test. Without K5
    it fails. A relay without cross-monitoring (the check's counter-example) is still safe
    on any single fault with a two-loop laser, but no stuck contact is detected, so a second fault can defeat it;
    with a one-loop laser it fails. The relays are rated PL e (Category 4), but the chain isn't: with every switch in
    one series string, ISO/TR 24119's simplified method allows at most Medium diagnostic coverage for FT-1's two
-   guards (the lid and the beam tube, each opened less than once an hour). That is enough for Category 3, which the
+   guards (the lid and the beam tube), whether or not the lid counts as frequently used, that is opened more than
+   once an hour (`pl_estimate.py`'s wear bound, 20 openings a working day, would make it so). That is enough for Category 3, which the
    gate's PL d rests on, and not for Category 4, which needs High ([Kasprzyczak 2023](https://doi.org/10.5604/01.3001.0053.9063)'s reproduction of the report's table, read
    through [Edison](edison/series-fault-masking/answer.md); neither the report nor the paper was opened here).
    One condition: the report gives None when guards are foreseeably opened together, in use or in service. If
@@ -288,17 +293,18 @@ stage ([`CTL-OUT-2K`](options.csv)) and a relay with a third safety output.
 
 Order from stock on day 0:
 - the cabinet's parts, with the enclosure from AutomationDirect;
-- the right-sized supplies (EL-PSU-RIGHT, or EL-PSU-RIGHT-DIN if the rail layout is to stay as drawn);
+- the right-sized supplies (EL-PSU-RIGHT, or EL-PSU-RIGHT-DIN if the rail layout is to stay as drawn), with one
+  HRP-300-48 in place of the two 15 V supplies if the process run's LO-HEAD-08 head is chosen (EL-PSU-HEAD-48V);
 - the Dold LG5925 and the station, rather than the G9SE-201: it has the third safety output the contactor stage
-  needs if IPG gives no rating, and with the IDEM switches the staged bundle comes to $5,768 instead of $6,000, with
+  needs if IPG gives no rating, and with the IDEM switches the staged bundle comes to $5,708 instead of $5,940, with
   the same dates ([`controls-schedule.md`](out/controls-schedule.md));
 - the IDEM INCH-3-223001 switches and keys (or the D4NS, the same wiring);
 - the MCC HATs (Digi-Key had 49 MCC 128s);
 - a 12 AWG cord with a 5-20P;
 - two plug lockouts.
 
-Use a lab spare PC, or buy one at a store. Don't order the base Dell: ordered today it arrives Jan 12 (Jan 14 from a
-Dec 14 order), which puts first coupons at Jan 27.
+Use a lab spare PC, or buy one at a store. Don't order the base Dell: ordered today it arrives Jan 12 (about Jan 14 from a
+Dec 14 order, estimate), which puts first coupons at Jan 27.
 
 Add "control cabinet built and checked" to `flat/`'s schedule. Start it when the panel parts arrive (about Dec 21),
 and do the FT-0 part first: the panel, the heaters and the I/O for O₂, pressure and the argon valves (about 38 h).
@@ -373,7 +379,8 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   never caught. That is the series-chain fault masking of [ISO/TR 24119](https://www.iso.org/standard/63160.html),
   and the reason FT-1 has one lid switch, not two. The report's simplified method ([Kasprzyczak 2023](https://doi.org/10.5604/01.3001.0053.9063)'s reproduction, read
   through [Edison](edison/series-fault-masking/answer.md)) caps a series chain's diagnostic coverage by its number of guards. With none opened more than once
-  an hour, 2-4 guards give at most Medium and 5-30 give Low. Guards foreseeably opened together give None. The
+  an hour, 2-4 guards give at most Medium and 5-30 give Low. With one guard opened more often, one more guard
+  gives Medium and 2-4 more give Low. Guards foreseeably opened together give None. The
   E-stop, key and bimetal switches aren't guards in this count. So FT-1 as drawn (two guards) gets Medium, and
   the glovebox (five) gets Low, or None with the caps opened together. Category 3 needs at least Low, so with the
   caps opened together the guard function no longer supports the gate's PL d. The chamber run's pick is CH-16,
@@ -398,14 +405,16 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   safety run decides; its gate notes masking only through the daily proof test.
 - **The safety run's fixes** that the optimizer adds to every design change little here. The OX-6's horn/strobe
   (SAF-O2-STROBE) is a few watts at 24 V on the OX-6's relay. The beam-catch strip's extra switch (SAF-BEAMCATCH) is
-  one more contact in the series chain, which the interlock check already covers; as a third guard it keeps the
-  chain within ISO/TR 24119's 2-4 guards (Medium coverage, previous bullet). Wiring both is about 1 h (estimate).
+  one more contact in the series chain, which the interlock check already covers. As a third guard it keeps Medium
+  coverage if the lid is opened less than once an hour; if the lid is opened more often, coverage drops to Low,
+  which still supports PL d at Category 3 (the IFA's Examples 17 and 18 reach PL d with Low coverage). Wiring both
+  is about 1 h (estimate).
 - **The safety run's cheaper relay and switches.** Its cheapest set swaps the G9SE-201 for a Dold LG5925 and the
   D4NS-2CF for IDEM INCH-3-223001 switches, and asks this run to agree. It does:
   [`CTL-SAFE-LG5925`](options.csv) passes the interlock check, with its latch taken from Dold's instructions. The
   INCH-3's two positive-opening NC contacts take the D4NS's place one for one
   ([`CTL-ILK-INCH`](options.csv)). The wiring drawings change only in part numbers and terminal labels. Set the
-  LG5925's switch S2 to manual start. With both, the staged bundle costs $5,768 instead of $6,000, with the same dates
+  LG5925's switch S2 to manual start. With both, the staged bundle costs $5,708 instead of $5,940, with the same dates
   and +0.2 h ([`controls-schedule.md`](out/controls-schedule.md)).
 - **Same parts as the safety run's rows:** count them once. The `same_parts_as_safety_run` field in
   `function_metrics` names the matching row.
@@ -422,14 +431,16 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
 - **Safety gate.** Each row that changes something the gate models is merged onto `gate.baseline()` with
   `gate.with_changes()` and checked with `gate.check()`. The gate is the safety run's
   (`claude/pareto-safety-20261212`, `desktop-lpbf/pareto/safety/gate.py` 1.11 at `888000b4`), and
-  [`out/gate-results.json`](out/gate-results.json) keeps every call. Gates 1.0, 1.4, 1.5, 1.7, 1.8, 1.9, 1.10 and 1.11
-  give the same passes and failures for these rows. 1.8 also wants each circuit's receptacle rating and its E1.0
+  [`out/gate-results.json`](out/gate-results.json) keeps every call. Each gate update from 1.0 to 1.11 was re-run on the
+  rows then present without changing a pass or a failure (`out/gate-results.json` at earlier commits keeps each run,
+  e.g. 1.10 at `9636a605`); rows added after 1.10 were checked only with 1.11. 1.8 also wants each circuit's receptacle rating and its E1.0
   assignment, 1.9 a lockable disconnect for a hardwired circuit, and 1.10 Facilities' confirmation for a new circuit
   that E1.0 assigns to an instrument; every circuit here gives its receptacle rating and E1.0 assignment and is
   cord-and-plug, and no new circuit here is one E1.0 assigns, so each passes on the numbers, not on a default. 1.11
-  changes powder names, GAS-06 and LAS-05's checks, none of which these rows touch. The gate takes a relay's PL
-  from its maker and has no field for cross-monitoring, so the LG5924 passes it and is marked as failing on this
-  run's interlock check instead. `schedule.py` also merges each bundle's rows into one design and checks that, over every
+  changes the powder-name checks, GAS-06's nitrogen rule and LAS-05's duplicate check; these rows reach GAS-06
+  only through its ppm-O₂ clauses, which didn't change, and touch neither of the others. The gate takes a relay's
+  PL from its maker and has no field for cross-monitoring, so the LG5924 passes it and is marked as failing here
+  instead (item 6). `schedule.py` also merges each bundle's rows into one design and checks that, over every
   area. All ten bundles pass ([`controls-schedule.md`](out/controls-schedule.md)), on the gate baseline's
   `achieved_pl = "d"`, which item 6 shows isn't established until IPG rates the laser's loops or the contactor
   stage goes in.
@@ -465,8 +476,9 @@ The full table is in [`power-budget.md`](out/power-budget.md#nfpa-70-2023-nec-po
   the two channels, and Table 6.7 for subsystems in series, the approximation for when their PFHD values aren't
   known). Its worked Examples 17 and 18 reach PL d at Category 3 with high MTTFD and only low coverage, so medium
   coverage does at least as well. The operations per year (the lid opened up to 20 times a working day) and the
-  contactors' durability are estimates; T10D, the tighter of the two limits, changes the answer only past about
-  300 lid openings a working day, or for contactors rated below about 50,000 operations. Edison checked the
+  contactors' durability are estimates, and neither changes the PL: MTTFD stays high up to about 2,000 lid
+  openings a working day. Past about 300 openings a day, or for contactors rated below about 50,000 operations,
+  the part only needs replacing at T10D. Edison checked the
   approach ([`edison/laser-interlock-output/`](edison/laser-interlock-output/answer.md), task c4e35751).
 - **Driver** ([`ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py),
   [`test_ylr_ac.py`](../../fast-track/control/tests/test_ylr_ac.py)). The interfaces come from IPG's YLR data sheet

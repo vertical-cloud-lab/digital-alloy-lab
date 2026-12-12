@@ -23,7 +23,8 @@ Method and numbers, with where each comes from (ISO 13849-1 itself is paywalled 
   (HTTP 403), so the D4NS isn't computed; it gets the same treatment from its own B10D.
 - DCavg of the series chain: at most Medium for FT-1's two guards (ISO/TR 24119's simplified method through
   Kasprzyczak 2023, edison/series-fault-masking/).
-- Relays: PL e / Category 4 by their makers (G9SE-201 through the safety run; Dold LG5925 instructions; Banner SC10-2).
+- Relays: PL e / Category 4 by their makers (G9SE-201 through the safety run; Dold LG5925 instructions; Banner SC10-2;
+  Pilz PNOZ s4 operating manual 21396-EN-23, p. 34: PFHD 2.31e-9).
 - Output: no IPG document found gives a category, PL or reliability figure for the YLR's interlock loops
   (search 2026-12-12; the loops' behavior comes from the YLR guide in ftctl/interlock.py).
 - Edison (edison/laser-interlock-output/, task c4e35751): not crediting the laser's loops without the maker's
@@ -162,13 +163,14 @@ def estimate():
                                           "LG5925 or the PNOZ s4, or one of the SC10-2roe's six; the G9SE-201's "
                                           "two both drive the laser's loops"),
         notes=["The whole chain's DCavg is capped by series masking (ISO/TR 24119); the lid alone would be 99 %.",
-               "The B10D values give MTTFD far above the 100-year cap, so the operations-per-year estimate doesn't "
-               "change the PL until the lid opens more than about "
-               f"{int(B10D_INCH / (0.1 * CAP[3]) / DAYS)} times a working day. T10D binds first: the switch "
-               f"outlasts the {MISSION_YEARS}-year mission time up to about "
-               f"{int(B10D_INCH / (MISSION_YEARS * DAYS))} openings a working day, and the contactors do if their "
-               f"electrical durability (B10) is at least about {int(MISSION_YEARS * NOP_LID / 2):,} operations "
-               f"(MTTFD alone needs {int(0.1 * CAP[3] * NOP_LID / 2):,}). Past either, replace the part at T10D.",
+               "The B10D values give MTTFD far above the 100-year cap: the switch stays at the cap up to about "
+               f"{int(B10D_INCH / (0.1 * CAP[3]) / DAYS)} lid openings a working day and in the high class (30 "
+               f"years or more) up to about {int(B10D_INCH / (0.1 * 30) / DAYS):,}, so the operations-per-year "
+               "estimate doesn't change the PL. T10D binds first: the switch outlasts the "
+               f"{MISSION_YEARS}-year mission time up to about {int(B10D_INCH / (MISSION_YEARS * DAYS))} openings a "
+               "working day, and the contactors do if their electrical durability (B10) is at least about "
+               f"{int(MISSION_YEARS * NOP_LID / 2):,} operations (MTTFD alone needs "
+               f"{int(0.1 * CAP[3] * NOP_LID / 2):,}). Past either, replace the part at T10D; the PL holds.",
                "IPG may say whether cutting the laser's mains at each lid opening is acceptable; if not, ask for "
                "the loops' rating instead."])
 

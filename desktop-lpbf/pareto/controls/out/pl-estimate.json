@@ -56,7 +56,7 @@
  },
  "notes": [
   "The whole chain's DCavg is capped by series masking (ISO/TR 24119); the lid alone would be 99 %.",
-  "The B10D values give MTTFD far above the 100-year cap, so the operations-per-year estimate doesn't change the PL until the lid opens more than about 600 times a working day. T10D binds first: the switch outlasts the 20-year mission time up to about 300 openings a working day, and the contactors do if their electrical durability (B10) is at least about 50,000 operations (MTTFD alone needs 25,000). Past either, replace the part at T10D.",
+  "The B10D values give MTTFD far above the 100-year cap: the switch stays at the cap up to about 600 lid openings a working day and in the high class (30 years or more) up to about 2,000, so the operations-per-year estimate doesn't change the PL. T10D binds first: the switch outlasts the 20-year mission time up to about 300 openings a working day, and the contactors do if their electrical durability (B10) is at least about 50,000 operations (MTTFD alone needs 25,000). Past either, replace the part at T10D; the PL holds.",
   "IPG may say whether cutting the laser's mains at each lid opening is acceptable; if not, ask for the loops' rating instead."
  ]
 }

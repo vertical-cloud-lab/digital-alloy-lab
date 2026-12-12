@@ -570,7 +570,9 @@ def build(G, gate_src, pb, reads):
     # The gate's ELE-08 route for an assembled machine (baseline: custom_test_data -> the TEST_DATA need): the
     # test record itself, and a tester if BYU has none.
     rt, rf = reads["fluke1507_teq"], reads["fluke1507_fluke"]
-    ok, note = gate_eval(G, "EL-TEST-RECORD", {"electrical": {"acceptance": "custom_test_data"}}, areas=("electrical",))
+    # The gate's baseline already takes acceptance = custom_test_data, so a call would only restate it: marked as
+    # passing without a call, like the lockouts and the cord.
+    ok, note = "yes", f"no gate call: the gate {G.GATE_VERSION} baseline's own acceptance route (ELE-08 TEST_DATA)"
     add(option_id="EL-TEST-RECORD", area="electrical",
         description="OSHA 1910.399 custom-equipment test record for the assembled machine (the gate's ELE-08 "
                     "TEST_DATA route): protective-bond continuity from each exposed metal part to the cord's ground "
@@ -630,7 +632,7 @@ def build(G, gate_src, pb, reads):
     # ---------------- scan cards ----------------
     h_rtc4 = hours.option_hours("scan_rtc4")
     for oid, key, desc, lead, status in (
-            ("CTL-SCAN-RTC4-L5B", "rtc4_ebay_400", "SCANLAB RTC4 PCIe, used (eBay, Sacramento): parts.csv L5b",
+            ("CTL-SCAN-RTC4-L5B", "rtc4_picclick_340", "SCANLAB RTC4 PCIe, used (eBay, Sacramento): parts.csv L5b",
              (4, 7, 12), "quote"),
             ("CTL-SCAN-RTC4-L5C", "rtc4_ebay_740", "SCANLAB RTC4, used (eBay): parts.csv L5c", (10, 14, 18), "quote"),
             ("CTL-SCAN-RTC4-DE", "rtc4_ebayde_590", "SCANLAB RTC4 V1.1, used (ebay.de)", (10, 18, 30), "quote")):
@@ -931,10 +933,15 @@ def build(G, gate_src, pb, reads):
                                                                 "manual_reset": True, "response_ms": 20}}})
         if oid in ilk_model and not ilk_res(oid, "2 loops")["passes"]:
             # the gate takes the maker's PL as given and has no field for cross-monitoring
-            ok, note = "no", (f"{note}, on the maker's PL {pl}, which the gate takes as given; but it fails this "
-                              f"run's interlock check" + (", and Dold rates it PL e only for an E-stop button in the "
-                                                          "same cabinet, not for a guard interlock"
-                                                          if oid == "CTL-SAFE-LG5924" else ""))
+            r2 = ilk_res(oid, "2 loops")
+            ok, note = "no", (f"{note}, on the maker's PL {pl}, which the gate takes as given; marked as failing here: "
+                              + ("Dold rates it PL e only for an E-stop button in the same cabinet, not for a guard "
+                                 "interlock, and " if oid == "CTL-SAFE-LG5924" else "")
+                              + f"with no cross-monitoring the interlock check finds "
+                                f"{len(r2['single_fault_undetected'])} of {r2['single_faults']} single faults (every "
+                                "stuck switch contact) undetected, so the lid's input has no diagnostic coverage and "
+                                "can't reach Category 3 (a one-loop laser with K5 leaves only a welded relay output "
+                                "to a proof test)")
         add(option_id=oid, area="controls", description=desc, vendor=r["vendor"], part_numbers=part, qty=1,
             cost_low_usd=round(cost[0], 2), cost_exp_usd=round(cost[1], 2), cost_high_usd=round(cost[2], 2),
             lead_days_low=lead[0], lead_days_exp=lead[1], lead_days_high=lead[2], byu_hours=h["own"][1],
@@ -1012,7 +1019,9 @@ def build(G, gate_src, pb, reads):
     pl_note = ("the gate takes interlocks.achieved_pl as the designer's estimate and can't see the output stage; "
                "pl_estimate.py: input (the lid switch) PL d, logic PL e, output = the YLR's loops, which no IPG "
                "document found rates, so the function's PL is unknown until this row (out/pl-estimate.md)")
-    ok, note = gate_eval(G, "CTL-OUT-IPG", {"interlocks": {"achieved_pl": "d"}})
+    # A question, not a part: the gate's baseline already takes achieved_pl = "d", so there is nothing to check.
+    ok, note = "na", (f"no gate call: a question for IPG, not a change the gate {G.GATE_VERSION} models (its baseline "
+                      "already takes achieved_pl d); the function's PL is d only if IPG rates the loops PL d or better")
     add(option_id="CTL-OUT-IPG", area="controls",
         description="Ask IPG in writing, with the order, for the ISO 13849-1 category and PFHD (or PL) of the "
                     "YLR-300-AC's two interlock loops, and whether cutting its mains at each lid opening is "
@@ -1035,7 +1044,10 @@ def build(G, gate_src, pb, reads):
                f"{kk[0]['single_faults']} single faults, each safe and detected, welded K5, K6 and output 3 "
                f"included); checked only with relays that have a third safety output (out/interlock-bought.txt)")
     assert len(kk_pass) == len(kk) >= 2
-    ok, note = gate_eval(G, "CTL-OUT-2K", {"interlocks": {"achieved_pl": "d"}})
+    # The gate's baseline already takes achieved_pl = "d"; this row is what makes it true (pl_estimate.py), so it is
+    # marked as passing without a call, like the lockouts and the cord.
+    ok, note = "yes", (f"no gate call: the gate {G.GATE_VERSION} baseline's own achieved_pl d, which the gate can't "
+                       "see the output stage of; this row is what makes it true")
     add(option_id="CTL-OUT-2K", area="controls",
         description="Two contactors in series in the laser's supply, 120 V (or 208 V in plan C): a small box on its "
                     "cord, with an inlet from the laser's circuit and an outlet for the laser; coils on the safety "

@@ -4,16 +4,16 @@
 
 | Bundle | Gate | Cost: low / exp / high | Without the safety run's parts | BYU hours | Cabinet ready for FT-0 / all | First coupons: parts limit -> same crew |
 |---|---|---|---|---|---|---|
-| as drawn, base Dell PC | pass | $7,181 / $9,010 / $12,278 | $4,416 | 109.3 (66.5-184.4) | 2027-01-05 / 2027-01-05 | 2027-01-27 -> 2027-01-27 |
-| as drawn, the 5-day Dell | pass | $8,653 / $10,482 / $13,750 | $5,888 | 109.3 (66.5-184.4) | 2027-01-05 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
-| as drawn, lab spare PC, borrowed circuits | pass | $5,371 / $6,000 / $7,318 | $3,406 | 111.3 (68.5-186.4) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
-| premade cables, lab PC, borrowed circuits | pass | $5,687 / $6,435 / $7,823 | $3,842 | 104.0 (64.1-174.9) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
-| as drawn, staged build, lab PC, borrowed circuits | pass | $5,371 / $6,000 / $7,318 | $3,406 | 111.3 (68.5-186.4) | 2026-12-29 / 2027-01-05 | 2027-01-12 -> 2027-01-15 |
-| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | pass | $5,162 / $5,768 / $7,078 | $3,406 | 111.5 (68.6-186.7) | 2026-12-29 / 2027-01-05 | 2027-01-12 -> 2027-01-15 |
-| as drawn, staged build, fast Dell, new cabinet circuit | pass | $8,653 / $10,482 / $13,750 | $5,888 | 109.3 (66.5-184.4) | 2026-12-29 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
-| CLICK I/O, lab PC, borrowed circuits | pass | $5,652 / $6,256 / $7,609 | $3,662 | 125.1 (78.0-208.1) | 2027-01-07 / 2027-01-07 | 2027-01-19 -> 2027-01-19 |
-| UL 508A panel shop, lab PC, borrowed circuits | pass | $5,855 / $8,595 / $12,915 | $7,266 | 84.1 (48.0-142.7) | 2027-01-26 / 2027-01-26 | 2027-02-04 -> 2027-02-04 |
-| as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | pass | $5,671 / $6,600 / $8,518 | $4,006 | 111.3 (68.5-186.4) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
+| as drawn, base Dell PC | pass | $7,121 / $8,950 / $12,218 | $4,356 | 109.3 (66.5-184.4) | 2027-01-05 / 2027-01-05 | 2027-01-27 -> 2027-01-27 |
+| as drawn, the 5-day Dell | pass | $8,593 / $10,422 / $13,690 | $5,828 | 109.3 (66.5-184.4) | 2027-01-05 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
+| as drawn, lab spare PC, borrowed circuits | pass | $5,311 / $5,940 / $7,258 | $3,346 | 111.3 (68.5-186.4) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
+| premade cables, lab PC, borrowed circuits | pass | $5,627 / $6,375 / $7,763 | $3,782 | 104.0 (64.1-174.9) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
+| as drawn, staged build, lab PC, borrowed circuits | pass | $5,311 / $5,940 / $7,258 | $3,346 | 111.3 (68.5-186.4) | 2026-12-29 / 2027-01-05 | 2027-01-12 -> 2027-01-15 |
+| staged build, the safety run's Dold relay and IDEM switches, lab PC, borrowed circuits | pass | $5,102 / $5,708 / $7,018 | $3,346 | 111.5 (68.6-186.7) | 2026-12-29 / 2027-01-05 | 2027-01-12 -> 2027-01-15 |
+| as drawn, staged build, fast Dell, new cabinet circuit | pass | $8,593 / $10,422 / $13,690 | $5,828 | 109.3 (66.5-184.4) | 2026-12-29 / 2027-01-05 | 2027-01-21 -> 2027-01-21 |
+| CLICK I/O, lab PC, borrowed circuits | pass | $5,592 / $6,196 / $7,549 | $3,602 | 125.1 (78.0-208.1) | 2027-01-07 / 2027-01-07 | 2027-01-19 -> 2027-01-19 |
+| UL 508A panel shop, lab PC, borrowed circuits | pass | $5,795 / $8,535 / $12,855 | $7,206 | 84.1 (48.0-142.7) | 2027-01-26 / 2027-01-26 | 2027-02-04 -> 2027-02-04 |
+| as drawn, lab PC, 1PA-3,5 at 208 V (no new circuit) | pass | $5,611 / $6,540 / $8,458 | $3,946 | 111.3 (68.5-186.4) | 2027-01-05 / 2027-01-05 | 2027-01-14 -> 2027-01-15 |
 
 Cost: the bundle's rows in options.csv (circuits, PC, panel parts, I/O, safety relay and station, switches, O2 analyzers, box pressure, cord and lockouts), at each row's low, expected and high. The laser, the scan head and the safety run's own items are not in it. 'Without the safety run's parts' drops the rows whose parts the safety run's options.csv prices too (G9SE and station, D4NS, OX-6, the trace analyzer, a new circuit), for adding to that run's total. BYU hours: hours.py's total for all subsystems, plus the circuit and supply rows' own hours (estimates).
 
