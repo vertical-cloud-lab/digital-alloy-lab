@@ -56,6 +56,8 @@ OPTIONS = {
                      "field wires land on the RIOs' own terminals (2-3 units); new Modbus TCP or REST backend"),
     "io_labjack": ("io", dict(terms=100, devices=6, cables_bought=1, software=(8, 16, 24)),
                    "T7 + CB37 + relay board; new LJM backend"),
+    "io_revpi": ("io", dict(terms=100, devices=8, software=(12, 20, 32)),
+                 "Connect S + DIO + 2 AIO on their own rail bus; 4 TC transmitters to wire; new process-image backend"),
     "io_opta": ("io", dict(terms=90, devices=6, software=(16, 28, 48)),
                 "Opta + expansions; new Modbus TCP backend and a PLC-side program"),
     # scan card

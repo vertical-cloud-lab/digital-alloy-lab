@@ -299,8 +299,8 @@ def build(G, gate_src, pb, reads):
     heat = pb["heaters"]
     for sup, key, part in (("LRS-350-24", "lrs350", "Mean Well LRS-350-24"),
                            ("HRP-600-24", "hrp600", "Mean Well HRP-600-24"),
-                           ("SDR-480-24", None, "Mean Well SDR-480-24"),
-                           ("RSP-1000-24", None, "Mean Well RSP-1000-24")):
+                           ("SDR-480-24", "sdr480_dk", "Mean Well SDR-480-24"),
+                           ("RSP-1000-24", "rsp1000_trc", "Mean Well RSP-1000-24")):
         rows_s = [h for h in heat if h["supply"] == sup]
         fits = {h["bed"]: f"{h['use_pct']} % {'ok' if h['fits'] else 'OVER'}" for h in rows_s}
         beds_ok = [h["bed"] for h in rows_s if h["fits"]]
@@ -317,7 +317,9 @@ def build(G, gate_src, pb, reads):
             vendor="Mean Well (distributors)", part_numbers=sup, qty=1,
             cost_low_usd=price if price else "", cost_exp_usd=price if price else "",
             cost_high_usd=round(price * 1.2, 2) if price else "",
-            lead_days_low=3 if price else "", lead_days_exp=5 if price else "", lead_days_high=10 if price else "",
+            lead_days_low=(7 if sup == "RSP-1000-24" else 3) if price else "",
+            lead_days_exp=(21 if sup == "RSP-1000-24" else 5) if price else "",
+            lead_days_high=(60 if sup == "RSP-1000-24" else 10) if price else "",
             byu_hours=0.5, safety_pass=ok,
             safety_notes=note + f" (cabinet on its own 20 A circuit, nameplate {cab} A with right-sized supplies and "
                                 "the PC on the laser's circuit)",
@@ -333,26 +335,39 @@ def build(G, gate_src, pb, reads):
             read_utc=r["read_utc"] if r else "2026-12-12T07:00Z",
             notes=("Price: " + (f"${price:.2f}, {r['stock_or_lead']} ({r['how']})" if price else "not read yet") +
                    f". Data sheet: {power_budget.SUPPLIES[sup]['note']}. Plates over 400 W (p100 ~750 W, p120 "
-                   "~1050 W) are scaled by area from the T3 (estimate)."))
+                   "~1050 W) are scaled by area from the T3 (estimate)." +
+                   (" RSP-1000-24 stock is thin: TRC not in stock, Avnet 0 with a 136-week factory lead (search "
+                    "result), Digi-Key about 246 (search result); lead days are an estimate." if sup == "RSP-1000-24"
+                    else "") +
+                   (" Digi-Key 196 in stock (17-week factory lead for more)." if sup == "SDR-480-24" else "")))
 
     # ---------------- right-sized supply set ----------------
     ok, note = gate_eval(G, "EL-PSU-RIGHT", {"electrical": {"circuits": [
         circ("1PA-12", [8.8], assigned=MX120, pending=True),
         circ("new 120 V 20 A (machine)", [np_right["t3|SDR-480-24"]], new=True)]}}, areas=("electrical",))
+    rs = dict(h15=(float(reads["hrp15015_jameco"]["price_usd"]), float(reads["hrp15015_mouser"]["price_usd"])),
+              s120=float(reads["sdr120_master"]["price_usd"]), h48=float(reads["hrp15048_master"]["price_usd"]),
+              s480=float(reads["sdr480_dk"]["price_usd"]))
+    rs_low = 2 * rs["h15"][0] + rs["s120"] + rs["h48"] + rs["s480"]
+    rs_exp = 2 * rs["h15"][1] + rs["s120"] + rs["h48"] + rs["s480"]
     add(option_id="EL-PSU-RIGHT", area="electrical",
         description="Right-sized PFC supplies in the cabinet: 2 x HRP-150-15 for the head's +-15 V, SDR-120-24 for "
                     "the 24 V control, HRP-150-48 for the stages, SDR-480-24 for the heaters (in place of 2 x "
                     "HDR-150-15, SDR-240-24, the Zaber brick and the HRP-600-24)",
         vendor="Mean Well (distributors)", part_numbers="HRP-150-15 x2, SDR-120-24, HRP-150-48, SDR-480-24", qty=5,
-        cost_low_usd=350, cost_exp_usd=450, cost_high_usd=600, lead_days_low=3, lead_days_exp=5, lead_days_high=10,
-        byu_hours=0, safety_pass=ok, safety_notes=note,
+        cost_low_usd=round(rs_low, 2), cost_exp_usd=round(rs_exp, 2), cost_high_usd=round(rs_exp * 1.25, 2),
+        lead_days_low=3, lead_days_exp=5, lead_days_high=14, byu_hours=0, safety_pass=ok, safety_notes=note,
         function_metrics=metrics(circuits_needed=1, peak_current=f"{np_right['t3|SDR-480-24']} A machine nameplate "
                                                                  f"(as drawn {np_drawn['t3|HRP-600-24']} A)",
                                  nameplate_without_pc=f"{cab_right_sdr:.1f} A",
                                  integration_hours="0 h (same rail positions and wiring as drawn, estimate)"),
-        status="estimate", source_url=PB_URL, read_utc="2026-12-12T07:00Z",
-        notes="Currents from Mean Well's data sheets (read 2026-12-12); prices not read yet (estimate $350-600 for "
-              "the five). Brings a strict nameplate sum under 16 A so one 20 A circuit carries the machine.")
+        status="quote", source_url=reads["sdr480_dk"]["url"], read_utc=reads["sdr480_dk"]["read_utc"],
+        notes=(f"Prices: HRP-150-15 ${rs['h15'][0]:.2f}-{rs['h15'][1]:.2f} (search results), SDR-120-24 "
+               f"${rs['s120']:.2f} (Master Electronics, 1,993 in stock, opened), HRP-150-48 ${rs['h48']:.2f} (Master "
+               f"Electronics, 17 in stock, opened), SDR-480-24 ${rs['s480']:.2f} (Digi-Key, 196 in stock, opened). "
+               "The SDR-120-24 page shows end-of-life labels and the HRP-150-48 is no longer manufactured: buy now "
+               "or pick their successors before ordering. Currents from Mean Well's data sheets. Brings a strict "
+               "nameplate sum under 16 A so one 20 A circuit carries the machine."))
 
     # ---------------- cords, plugs, lockout, disconnect, inrush ----------------
     r = reads["masterlock487"]
@@ -393,13 +408,16 @@ def build(G, gate_src, pb, reads):
     add(option_id="EL-Q1-DCURVE", area="electrical",
         description="Inrush: a D-curve cabinet breaker (FAZ-D20-2) or Q1-Q4 switched on in turn; every supply "
                     "starting at once draws about 198 A cold-start peak (data sheets)",
-        vendor="Eaton (distributors)", part_numbers="FAZ-D20-2", qty=1, cost_low_usd=40, cost_exp_usd=60,
-        cost_high_usd=90, lead_days_low=3, lead_days_exp=7, lead_days_high=21, byu_hours=0.3, safety_pass="na",
+        vendor="Digi-Key", part_numbers="Eaton FAZ-D20/2-NA", qty=1,
+        cost_low_usd=float(reads["faz_dk"]["price_usd"]), cost_exp_usd=float(reads["faz_dk"]["price_usd"]),
+        cost_high_usd=float(reads["faz_dk"]["price_usd"]) + 20, lead_days_low=3, lead_days_exp=5, lead_days_high=10,
+        byu_hours=0.3, safety_pass="na",
         safety_notes="nuisance trips, not a safety rule (the gate doesn't model inrush)",
         function_metrics=metrics(circuits_needed=0, peak_current=f"{pb['inrush_peak_A']} A inrush, cold start",
                                  integration_hours="0.3 h (estimate)"),
-        status="estimate", source_url=PB_URL, read_utc="2026-12-12T07:00Z",
-        notes="Price not read (estimate). Free alternative: switch Q1-Q4 on in turn (procedure).")
+        status="quote", source_url=reads["faz_dk"]["url"], read_utc=reads["faz_dk"]["read_utc"],
+        notes=f"Digi-Key, {reads['faz_dk']['stock_or_lead']} (price agent, opened). Free alternative: switch Q1-Q4 "
+              "on in turn (procedure).")
 
     # ---------------- scan cards ----------------
     h_rtc4 = hours.option_hours("scan_rtc4")
@@ -462,10 +480,10 @@ def build(G, gate_src, pb, reads):
 
     # ---------------- PC ----------------
     h = hours.fixed_rows()["pc"]
-    for oid, key, desc, lead in (("CTL-PC-QCT1250", "dell_qct1250_1010", "Dell Pro Tower QCT1250 (i5-14500, 8 GB, "
-                                  "256 GB, Windows 11 Pro), as drawn (parts.csv C1)", (24, 26, 30)),
-                                 ("CTL-PC-OPTIPLEX7020", "optiplex7020_newegg", "Dell OptiPlex 7020 Tower (i7-14700, "
-                                  "8 GB, 1 TB)", (5, 8, 14))):
+    for oid, key, desc, lead in (("CTL-PC-QCT1250", "dell_qct1250_rig", "Dell Pro Tower QCT1250 (i5-14500, 8 GB, "
+                                  "256 GB, Windows 11 Pro), as drawn (parts.csv C1)", (28, 31, 38)),
+                                 ("CTL-PC-QCT1250-FAST", "dell_qct1250_fast", "Dell Pro Tower QCT1250 (i7-14700, 32 GB, "
+                                  "1 TB, Windows 11 Pro): the configuration Dell ships this week", (5, 5, 10))):
         r = reads[key]
         add(option_id=oid, area="controls", description=desc + "; a full-height PCIe slot for the RTC card",
             vendor=r["vendor"], part_numbers=r["part_number"], qty=1, cost_low_usd=float(r["price_usd"]),
@@ -474,14 +492,17 @@ def build(G, gate_src, pb, reads):
             safety_notes="not in the gate (supervisor only; the chain is hardwired)",
             function_metrics=metrics(circuits_needed=0, peak_current="3.0 A nameplate (on the laser's circuit)",
                                      integration_hours=hrs(h)),
-            status="quote", source_url=r["url"], read_utc=r["read_utc"], notes=f"{r['how']}; {r['stock_or_lead']}")
+            status="quote", source_url=r["url"], read_utc=r["read_utc"],
+            notes=f"{r['how']}; {r['stock_or_lead']}. {r['notes']}")
     add(option_id="CTL-PC-LAB", area="controls", description="A lab spare PC with a free PCIe slot and Windows 10/11",
         vendor="BYU (on hand)", part_numbers="-", qty=1, cost_low_usd=0, cost_exp_usd=0, cost_high_usd=200,
         lead_days_low=0, lead_days_exp=1, lead_days_high=3, byu_hours=h[1] + 2, safety_pass="na",
         safety_notes="not in the gate",
         function_metrics=metrics(circuits_needed=0, peak_current="~3 A (label to check)",
                                  integration_hours=f"{h[1] + 2} h (estimate: +2 h to clear and set up)"),
-        status="estimate", source_url="", read_utc="", notes="Whether one exists isn't recorded (estimate).")
+        status="estimate", source_url="", read_utc="",
+        notes="Whether one exists isn't recorded (estimate). The Newegg OptiPlex 7020 ($1,099.99 in search results) "
+              "was out of stock when opened (2026-12-12T07:24Z).")
 
     # ---------------- I/O ----------------
     io_ok, io_note = gate_eval(G, "CTL-IO-*", {"gas": {"laser_o2_permissive": "software"}})
@@ -492,16 +513,18 @@ def build(G, gate_src, pb, reads):
                     "opto input board, USB-RS485 (parts.csv C2 + C3)",
         vendor="Digilent (MCC) + Digi-Key + Raspberry Pi resellers",
         part_numbers="Raspberry Pi 5 + MCC 134 + MCC 128 + 8 x Weidmuller 8937920000 + 8 x Phoenix 2966171", qty=1,
-        cost_low_usd=915, cost_exp_usd=1000, cost_high_usd=1105, lead_days_low=5, lead_days_exp=10,
-        lead_days_high=364, byu_hours=h["own"][1], safety_pass=io_ok,
+        cost_low_usd=915, cost_exp_usd=1000, cost_high_usd=1105, lead_days_low=4, lead_days_exp=7,
+        lead_days_high=14, byu_hours=h["own"][1], safety_pass=io_ok,
         safety_notes=io_note + "; the O2 permissive is software (gate: laser_o2_permissive = software passes GAS-06); interlocks "
                      "don't pass through it",
         function_metrics=metrics(circuits_needed=0, peak_current="1.2 A nameplate (HDR-60-5)",
                                  integration_hours=hrs(h["own"]), io_points=78, software="ftctl/hw/pinode.py exists"),
-        status="quote", source_url=rc3["url"] or reads["mcc128"]["url"], read_utc=reads["mcc128"]["read_utc"],
-        notes="C2 $100-140 (estimate) + C3 $815-965. MCC 128: Mouser shows a 52-week lead time (search result, "
-              "2026-12-12); if no distributor has it, the high lead stands, or swap it (CLICK analog module over "
-              "Modbus, or an ADC HAT with 250 ohm shunts).")
+        status="quote", source_url=reads["mcc128_digilent"]["url"], read_utc=reads["mcc128_digilent"]["read_utc"],
+        notes="C2 $100-140 (estimate) + C3 $815-965 (parts.csv). MCC 128 $199.00: Digi-Key 49 in stock, Mouser, "
+              "Newark and element14 0 (Digilent's distributor list, opened through the lab Pi rig 07:22Z; Digi-Key "
+              "page opened by the price agent: 49 in stock, 18-week factory lead). Mouser's 52-week figure is a "
+              "restock lead. Fallbacks if the 49 go: MCC 118 ($102, 805 at Digi-Key) with 250 ohm shunts, or a "
+              "Sequent 8-thermocouple HAT ($120, RobotShop) in place of the MCC 134.")
     click = ["click_c203", "click_thm", "click_ad", "click_nd", "click_tr", "click_tr", "click_ps"]
     p = sum(float(reads[k]["price_usd"]) for k in click) + 4 * float(reads["zl_cbl20"]["price_usd"]) + \
         4 * float(reads["zl_rtb20"]["price_usd"])
@@ -559,42 +582,78 @@ def build(G, gate_src, pb, reads):
                                  integration_hours="20 h (12-32, estimate: new backend, shunts)"),
         status="quote", source_url=r["url"], read_utc=r["read_utc"],
         notes=f"{r['how']}; {r['stock_or_lead']}. Replaces the MCC 134 + MCC 128 if the MCC 128's lead time holds.")
+    rt, rcb = reads["labjack_t7"], reads["labjack_cb37"]
+    h = hours.option_hours("io_labjack")
+    add(option_id="CTL-IO-LABJACK", area="controls",
+        description="LabJack T7 (14 analog inputs, thermocouples with its CJC, 23 digital I/O) + CB37 terminal board + "
+                    "an 8-relay DIN board, as the I/O node over Ethernet",
+        vendor="LabJack / Digi-Key", part_numbers="T7 + CB37 + 8-ch relay board", qty=1,
+        cost_low_usd=float(rt["price_usd"]) + 58 + 60, cost_exp_usd=float(rt["price_usd"]) + float(rcb["price_usd"]) + 90,
+        cost_high_usd=float(reads["labjack_t7pro"]["price_usd"]) + float(rcb["price_usd"]) + 150, lead_days_low=4,
+        lead_days_exp=7, lead_days_high=14, byu_hours=h["own"][1], safety_pass=io_ok,
+        safety_notes=io_note + "; software O2 permissive",
+        function_metrics=metrics(circuits_needed=0, peak_current="USB/PoE or 5 V", integration_hours=hrs(h["own"]),
+                                 software="new LJM backend (estimate 8-24 h)"),
+        status="quote", source_url=rt["url"], read_utc=rt["read_utc"],
+        notes=f"T7 ${rt['price_usd']} ({rt['how']}); CB37 ${rcb['price_usd']} (Digi-Key marketplace, "
+              f"{rcb['stock_or_lead']}); relay board an estimate. High: T7-Pro. Thermocouples need the T7's "
+              "low-level inputs and CJC wiring (or an LJTick-InAmp).")
+    rcs, rd, ra = reads["revpi_connect_s"], reads["revpi_dio"], reads["revpi_aio"]
+    h = hours.option_hours("io_revpi")
+    add(option_id="CTL-IO-REVPI", area="controls",
+        description="Revolution Pi (KUNBUS): Connect S + DIO + 2 x AIO (4-20 mA and RTD; no thermocouple module, so "
+                    "4 TC-to-4-20 mA transmitters), as a DIN-rail industrial Pi",
+        vendor="KUNBUS (revolutionpi.com) / TME", part_numbers="RevPi Connect S + RevPi DIO + 2 x RevPi AIO", qty=1,
+        cost_low_usd=1450, cost_exp_usd=1750, cost_high_usd=2200, lead_days_low=7, lead_days_exp=14,
+        lead_days_high=28, byu_hours=h["own"][1], safety_pass=io_ok, safety_notes=io_note + "; software O2 permissive",
+        function_metrics=metrics(circuits_needed=0, peak_current="24 V, ~0.5 A (estimate)",
+                                 integration_hours=hrs(h["own"]),
+                                 software="new process-image backend (estimate 12-32 h)"),
+        status="estimate", source_url=rcs["url"], read_utc=rcs["read_utc"],
+        notes=(f"Shop prices in EUR: Connect S {rcs['price_usd']}, DIO {rd['price_usd']}, AIO {ra['price_usd']} "
+               "(price agent; Connect S and AIO 'Ready for dispatch: 5 - 8 working days'). TME's US listings "
+               "(search results): Connect S $498.35, DIO about $221.57, AIO $365.15. Cost = those + 4 transmitters "
+               "(estimate $50-150 each) + shipping from Europe (estimate). Industrial Shields' Raspberry PLCs were "
+               "not added: 0-10 V inputs only, no 4-20 mA or thermocouple, and the 38AR shows 'Not Available For "
+               "Sale'."))
 
     # ---------------- safety logic and devices ----------------
-    for oid, key, kind, part, pl, desc, lead, hk in (
-            ("CTL-SAFE-G9SE", "g9se201_s1", "safety_relay", "Omron G9SE-201", "e",
+    station = 1000 - 275.29        # S1 less its G9SE-201 (parts.csv S1: G9SE-201 $275.29)
+    for oid, key, kind, part, pl, desc, price, lead, hk, extra in (
+            ("CTL-SAFE-G9SE", "omron_g9se_dk", "safety_relay", "Omron G9SE-201", "e",
              "Omron G9SE-201 safety relay + IDEC station (box, E-stop, key, reset, lamp) + stack light (parts.csv S1), "
-             "as drawn", (3, 5, 119), "safety_g9se"),
-            ("CTL-SAFE-PNOZS4", "pnoz_s4", "safety_relay", "Pilz PNOZ s4 24VDC 3 n/o 1 n/c", "e",
-             "Pilz PNOZ s4 safety relay in place of the G9SE-201 (same wiring idea; station as S1)", (3, 7, 21),
-             "safety_pnoz_s4"),
+             "as drawn", (252.00, 275.29, 300.36), (3, 5, 10), "safety_g9se",
+             "In stock: Digi-Key 218 (+804 at the factory, 17-week lead for more), Newark 924 at $300.36, Heilind 12 "
+             "at $252.00 (Findchips through the lab Pi rig, 07:20Z)."),
+            ("CTL-SAFE-PNOZS4", "pilz_zoro", "safety_relay", "Pilz PNOZ s4 24VDC 3 n/o 1 n/c (750104)", "e",
+             "Pilz PNOZ s4 safety relay in place of the G9SE-201 (same wiring idea; station as S1)",
+             (210.00, 449.99, 500.00), (3, 7, 84), "safety_pnoz_s4",
+             "Low: an earlier search result ($210); expected: Zoro $449.99 (search result, page 403); element14 SG "
+             "250 in stock, 12-week factory lead (search result)."),
             ("CTL-SAFE-LG5924", "dold_lg5924", "safety_relay", "Dold LG5924-02-61-24", "e",
-             "Dold LG5924 safety relay in place of the G9SE-201 (station as S1)", (5, 10, 28), "safety_lg5924"),
-            ("CTL-SAFE-SC10", "sc10_2roe", "safety_controller", "Banner SC10-2roe", "e",
+             "Dold LG5924 safety relay in place of the G9SE-201 (station as S1)", (112.00, 200.00, 300.00),
+             (5, 10, 28), "safety_lg5924", "Low: an undated price chart ($112); expected and high are estimates."),
+            ("CTL-SAFE-SC10", "banner_dk", "safety_controller", "Banner SC10-2roe", "e",
              "Banner SC10-2roe configurable safety relay (10 inputs): the lid, beam tube, key, E-stop and the two "
-             "temperature-switch channels on one module (station as S1)", (28, 30, 35), "safety_sc10"),
+             "temperature-switch channels on one module (station as S1)", (594.00, 628.00, 700.00), (3, 5, 10),
+             "safety_sc10", "Digi-Key $628, 397 in stock, 4-week factory lead (price agent, opened)."),
             ("CTL-SAFE-XS26", "xs26_2", "safety_controller", "Banner XS26-2", "e",
-             "Banner XS26-2 programmable safety controller base (station as S1)", (5, 14, 42), "safety_xs26")):
+             "Banner XS26-2 programmable safety controller base (station as S1)", (1034.01, 1034.01, 1200.00),
+             (5, 14, 42), "safety_xs26", "Base only (search result); expansion modules not priced.")):
         r = reads[key]
-        price = float(r["price_usd"])
-        station = 1000 - 275.29        # S1 less its G9SE (parts.csv S1: G9SE-201 $275.29)
-        cost = price if key == "g9se201_s1" else price + station
+        cost = [price[k] + station for k in range(3)]
         h = hours.option_hours(hk)
         ok, note = gate_eval(G, oid, {"interlocks": {"logic": {"part": part, "kind": kind, "pl": pl,
                                                                 "manual_reset": True, "response_ms": 20}}})
         add(option_id=oid, area="controls", description=desc, vendor=r["vendor"], part_numbers=part, qty=1,
-            cost_low_usd=round(cost, 2), cost_exp_usd=round(cost + 50, 2), cost_high_usd=round(cost + 250, 2),
+            cost_low_usd=round(cost[0], 2), cost_exp_usd=round(cost[1], 2), cost_high_usd=round(cost[2], 2),
             lead_days_low=lead[0], lead_days_exp=lead[1], lead_days_high=lead[2], byu_hours=h["own"][1],
             safety_pass=ok, safety_notes=note + "; the bought chain's 1,048,576-transition check: see "
                                                 "interlock_bought.py (stage 3)",
             function_metrics=metrics(circuits_needed=0, peak_current="<0.2 A at 24 V (Class 2 supply)",
                                      integration_hours=hrs(h["own"]), pl=f"PL {pl} (maker)", reset="manual"),
-            status="quote",
-            source_url=r["url"], read_utc=r["read_utc"],
-            notes=f"{r['how']}; {r['stock_or_lead']}. " + ("" if key == "g9se201_s1" else
-                                                           f"Cost adds S1's station (${station:.2f}). ") +
-                  ("G9SE-201: Digi-Key now shows a 17-week manufacturer lead time (search result 2026-12-12); "
-                   "220 were in stock on 2026-12-10. High lead = 17 weeks." if key == "g9se201_s1" else ""))
+            status="quote", source_url=r["url"], read_utc=r["read_utc"],
+            notes=f"{extra} Cost adds S1's station and stack light (${station:.2f}, parts.csv S1).")
     ok, note = gate_eval(G, "CTL-SAFE-PLC", {"interlocks": {"logic": {"part": "AutomationDirect CLICK PLUS",
                                                                       "kind": "plc", "pl": "b", "manual_reset": True,
                                                                       "response_ms": 20},
@@ -693,15 +752,22 @@ def build(G, gate_src, pb, reads):
             notes=f"{r['how']}; {r['stock_or_lead']}; lead an estimate.")
 
     # ---------------- panels and harnesses ----------------
+    harness = (2 * float(reads["db25_lcom"]["price_usd"]) + 4 * float(reads["m12_murr"]["price_usd"]) + 45,
+               2 * float(reads["db25_dk"]["price_usd"]) + 4 * float(reads["m12_phoenix"]["price_usd"]) + 50,
+               2 * float(reads["db25_dk"]["price_usd"]) + 4 * float(reads["m12_phoenix"]["price_usd"]) + 60 + 60)
     for oid, hk, desc, cost, lead, status, vend, src, note_extra in (
             ("CTL-PANEL-DIY", "panel_diy", "Control cabinet built at BYU as drawn (parts.csv C6: Saginaw 24 x 24 x 8 "
              "in., back panel, rails, duct, Q1-Q4, glands, stand), to UL 508A practice", (1000, 1250, 1500),
              (5, 10, 21), "quote", "Solutions Direct (Saginaw) + AutomationDirect + Digi-Key + McMaster",
              reads["cabinet_c6"]["url"], "parts.csv C6 price range"),
-            ("CTL-PANEL-PREMADE", "panel_diy_premade", "As drawn, with bought made-up cables (molded D-sub, M12 "
-             "cordsets, a molded mains cord) in place of 6 of the 14 field cables", (1150, 1450, 1800), (5, 10, 21),
-             "estimate", "as C6 + L-com / Phoenix / Lapp", reads["lcom_db25"]["url"],
-             f"L-com DB25 10 ft ${reads['lcom_db25']['price_usd']} (search result); the rest estimates"),
+            ("CTL-PANEL-PREMADE", "panel_diy_premade", "As drawn, with bought made-up cables (2 molded DB25, 4 M12 "
+             "cordsets, a molded mains cord) in place of 6 of the 14 field cables",
+             (1000 + harness[0], 1250 + harness[1], 1500 + harness[2]), (5, 10, 21), "quote",
+             "as C6 + Digi-Key (L-com) + Phoenix Contact / Murrelektronik", reads["db25_dk"]["url"],
+             f"C6 $1,000-1,500 (parts.csv) + harnesses ${harness[0]:.0f}-{harness[2]:.0f}: DB25 10 ft "
+             f"${reads['db25_dk']['price_usd']} (Digi-Key, {reads['db25_dk']['stock_or_lead']}) or "
+             f"${reads['db25_lcom']['price_usd']} (L-com, backorder); M12 5-pin 5 m ${reads['m12_murr']['price_usd']}-"
+             f"{reads['m12_phoenix']['price_usd']} (search results); 5-20P cord set about $45-60 (search results)"),
             ("CTL-PANEL-SHOP", "panel_shop", "Cabinet built, labeled and tested by a UL 508A panel shop to BYU's "
              "drawings (no catalog UL 508A panel for this machine exists: panel shops quote per job)",
              (4000, 6500, 10000), (21, 32, 45), "estimate", "a UL 508A panel shop (none contacted)", "",

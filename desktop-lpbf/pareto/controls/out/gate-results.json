@@ -1429,7 +1429,7 @@
    "changes": {
     "interlocks": {
      "logic": {
-      "part": "Pilz PNOZ s4 24VDC 3 n/o 1 n/c",
+      "part": "Pilz PNOZ s4 24VDC 3 n/o 1 n/c (750104)",
       "kind": "safety_relay",
       "pl": "e",
       "manual_reset": true,
