@@ -1,0 +1,546 @@
+{
+ "order_day": "2026-12-14",
+ "target": 35000.0,
+ "tax": 0.0745,
+ "labor_rate": 30.0,
+ "crew": 1,
+ "contingency": 0.1,
+ "builds": 5,
+ "need_wd": {
+  "S1": 10.0,
+  "S2": 10.0,
+  "FT-0": 10.94,
+  "FT-1": 12.97
+ },
+ "first_coupons_all_made_day0": "2027-01-15",
+ "variant1": {
+  "rule": "on time",
+  "total": [
+   40477.70093647212,
+   48647.396121595724,
+   56817.09130671933
+  ],
+  "fc": [
+   "2027-01-19",
+   "2027-02-15"
+  ],
+  "lines": [
+   [
+    "Bought parts (listing prices)",
+    24999.700000000004,
+    28582.35,
+    32165.000000000004
+   ],
+   [
+    "Made parts (outside vendors)",
+    3767.0642319659187,
+    3822.0789435642146,
+    3877.093655162511
+   ],
+   [
+    "Filament: 1 kg PC, 1 kg PETG (the H2D's pieces and fixtures)",
+    40.98,
+    48.980000000000004,
+    56.980000000000004
+   ],
+   [
+    "Argon refills and cylinder rental",
+    337.96999999999997,
+    1004.985,
+    1672.0
+   ],
+   [
+    "AlSi10Mg powder",
+    120.0,
+    232.0,
+    344.0
+   ],
+   [
+    "Consumables",
+    100.0,
+    200.0,
+    300.0
+   ],
+   [
+    "Shipping not in the listings (allowance)",
+    426.45000000000005,
+    806.45,
+    1186.45
+   ],
+   [
+    "Sales tax, 7.45 % (Provo)",
+    2187.745710281461,
+    2524.8343487955335,
+    2861.9229873096074
+   ],
+   [
+    "Contingency, 10 %",
+    3197.9909942247386,
+    3722.167829235975,
+    4246.344664247213
+   ],
+   [
+    "Assembly and commissioning labor at $30/h",
+    5299.8,
+    7703.550000000001,
+    10107.300000000001
+   ]
+  ],
+  "done": {
+   "S1": [
+    10,
+    10
+   ],
+   "S2": [
+    11,
+    11
+   ],
+   "FT-0": [
+    12,
+    12
+   ],
+   "FT-1": [
+    10,
+    10
+   ]
+  },
+  "labor_hours": [
+   176.66,
+   256.785,
+   336.91
+  ],
+  "orders": {
+   "OSH Cut": {
+    "lo": 1100.2942319659185,
+    "hi": 1210.3236551625105,
+    "channel": "card"
+   },
+   "SendCutSend": {
+    "lo": 38.56,
+    "hi": 38.56,
+    "channel": "card"
+   },
+   "Xometry": {
+    "lo": 2602.6200000000003,
+    "hi": 2602.6200000000003,
+    "channel": "card"
+   },
+   "JLC3DP": {
+    "lo": 25.59,
+    "hi": 25.59,
+    "channel": "card"
+   }
+  },
+  "chain_early": [
+   [
+    "FT-0 parts made",
+    12
+   ],
+   [
+    "FT-0 assembled in the box",
+    13
+   ],
+   [
+    "FT-0 purge and heat (O2 log)",
+    14
+   ],
+   [
+    "FT-0 -> FT-1 upgrade",
+    15
+   ],
+   [
+    "FT-1 re-commission",
+    16
+   ],
+   [
+    "FT-1 powder layers: dose, spread, pads",
+    19
+   ],
+   [
+    "FT-1 FIRST COUPONS",
+    21
+   ]
+  ],
+  "chain_late": [
+   [
+    "S2 FULL POWER INTO THE DUMP: parts in",
+    26
+   ],
+   [
+    "S2 FULL POWER INTO THE DUMP",
+    28
+   ],
+   [
+    "FT-0 FIRST TRACKS",
+    30
+   ],
+   [
+    "FT-1 powder layers: dose, spread, pads",
+    35
+   ],
+   [
+    "FT-1 FIRST COUPONS",
+    40
+   ]
+  ]
+ },
+ "variant1_other": {
+  "rule": "cheapest",
+  "total": [
+   40477.70093647212,
+   48647.396121595724,
+   56817.09130671933
+  ],
+  "fc": [
+   "2027-01-19",
+   "2027-02-15"
+  ],
+  "done": {
+   "S1": [
+    10,
+    10
+   ],
+   "S2": [
+    11,
+    11
+   ],
+   "FT-0": [
+    12,
+    12
+   ],
+   "FT-1": [
+    10,
+    10
+   ]
+  },
+  "orders": {
+   "OSH Cut": {
+    "lo": 1100.2942319659185,
+    "hi": 1210.3236551625105,
+    "channel": "card"
+   },
+   "SendCutSend": {
+    "lo": 38.56,
+    "hi": 38.56,
+    "channel": "card"
+   },
+   "Xometry": {
+    "lo": 2602.6200000000003,
+    "hi": 2602.6200000000003,
+    "channel": "card"
+   },
+   "JLC3DP": {
+    "lo": 25.59,
+    "hi": 25.59,
+    "channel": "card"
+   }
+  }
+ },
+ "variant2": {
+  "total": [
+   39726.80786863406,
+   48913.160860815755,
+   59242.79885299746
+  ],
+  "fc": [
+   "2027-01-19",
+   "2027-02-15"
+  ],
+  "lines": [
+   [
+    "Bought parts (listing prices)",
+    25249.700000000004,
+    28882.35,
+    32515.0
+   ],
+   [
+    "Made parts (outside vendors)",
+    1282.220907089177,
+    1343.1244524436358,
+    1404.0279977980947
+   ],
+   [
+    "Filament: 1 kg PC, 1 kg PETG (the H2D's pieces and fixtures)",
+    40.98,
+    48.980000000000004,
+    56.980000000000004
+   ],
+   [
+    "Argon refills and cylinder rental",
+    337.96999999999997,
+    1004.985,
+    1672.0
+   ],
+   [
+    "AlSi10Mg powder",
+    120.0,
+    232.0,
+    344.0
+   ],
+   [
+    "Consumables",
+    100.0,
+    200.0,
+    300.0
+   ],
+   [
+    "Shipping not in the listings (allowance)",
+    426.45000000000005,
+    806.45,
+    1186.45
+   ],
+   [
+    "Sales tax, 7.45 % (Provo)",
+    2021.249882578144,
+    2362.502239207051,
+    2703.754595835958
+   ],
+   [
+    "BYU shop time at $65/h",
+    1866.8,
+    2737.7999999999997,
+    4648.150000000001
+   ],
+   [
+    "Contingency, 10 %",
+    3144.5370789667327,
+    3761.819169165068,
+    4483.036259363405
+   ],
+   [
+    "Assembly and commissioning labor at $30/h",
+    5136.9,
+    7533.15,
+    9929.400000000001
+   ]
+  ],
+  "done": {
+   "S1": [
+    5,
+    6
+   ],
+   "S2": [
+    5.24,
+    6
+   ],
+   "FT-0": [
+    12,
+    12
+   ],
+   "FT-1": [
+    5,
+    6
+   ]
+  },
+  "shop_hours": [
+   28.72,
+   42.12,
+   71.51
+  ],
+  "sim": {
+   "low": {
+    "S1": 1.15,
+    "S2": 5.18,
+    "FT-0": 5.26,
+    "FT-1": 2.03
+   },
+   "exp": {
+    "S1": 1.21,
+    "S2": 5.24,
+    "FT-0": 5.28,
+    "FT-1": 2.41
+   },
+   "high": {
+    "S1": 1.34,
+    "S2": 5.65,
+    "FT-0": 5.41,
+    "FT-1": 3.72
+   }
+  },
+  "labor_hours": [
+   171.23,
+   251.105,
+   330.98
+  ],
+  "chain_early": [
+   [
+    "FT-0 parts made",
+    12
+   ],
+   [
+    "FT-0 assembled in the box",
+    13
+   ],
+   [
+    "FT-0 purge and heat (O2 log)",
+    14
+   ],
+   [
+    "FT-0 -> FT-1 upgrade",
+    15
+   ],
+   [
+    "FT-1 re-commission",
+    16
+   ],
+   [
+    "FT-1 powder layers: dose, spread, pads",
+    19
+   ],
+   [
+    "FT-1 FIRST COUPONS",
+    21
+   ]
+  ],
+  "chain_late": [
+   [
+    "S2 FULL POWER INTO THE DUMP: parts in",
+    26
+   ],
+   [
+    "S2 FULL POWER INTO THE DUMP",
+    28
+   ],
+   [
+    "FT-0 FIRST TRACKS",
+    30
+   ],
+   [
+    "FT-1 powder layers: dose, spread, pads",
+    35
+   ],
+   [
+    "FT-1 FIRST COUPONS",
+    40
+   ]
+  ]
+ },
+ "argon_powder": {
+  "build_m3": [
+   14.15,
+   26.85
+  ],
+  "com_days": [
+   8,
+   15
+  ],
+  "com_m3": [
+   22.312,
+   86.355
+  ],
+  "total_m3": [
+   36.462,
+   113.20500000000001
+  ],
+  "cylinders": [
+   3.838105263157895,
+   11.916315789473686
+  ],
+  "refills": [
+   3,
+   11
+  ],
+  "argon_usd": [
+   337.96999999999997,
+   1672.0
+  ],
+  "powder_g": [
+   400.0,
+   825.0
+  ],
+  "powder_kg": [
+   1.0,
+   1.0
+  ],
+  "powder_usd": [
+   70.0,
+   194.0
+  ],
+  "flow_h": [
+   1.5,
+   3.0
+  ]
+ },
+ "levers": [
+  {
+   "kind": "alt",
+   "change": "Laser: L1b, the refurbished 200 W YLR-200-SM-EOS (30-day returns; fails PR 375's 400-500 W gate)",
+   "delta": -29.536930499999745
+  },
+  {
+   "kind": "alt",
+   "change": "Laser: rank 6, the Vallejo YLR-500-WC at $1,300 OBO + $500 freight (no returns, no label, fiber end not shown; a collimator may be needed, unpriced)",
+   "delta": -1181.9381804999998
+  },
+  {
+   "kind": "alt",
+   "change": "Laser: rank 3, a second YLR-400-SM-EOS in Houston, $3,995 OBO (14-day returns; no fiber in its photos)",
+   "delta": 2003.4170695000003
+  },
+  {
+   "kind": "alt",
+   "change": "Window: \u00d850.8 (L8) in place of the \u00d8100 (L8b); the box's window stack and the flat parts MK-02a-e are redrawn for it",
+   "delta": -827.9205165000001
+  },
+  {
+   "kind": "alt",
+   "change": "Glovebox: Cleatech 2200-2-A acrylic ($1,210 + $120 gas port and relief valve) in place of the glove bag",
+   "delta": 1426.0226750000002
+  },
+  {
+   "kind": "alt",
+   "change": "Piston stage: the Zaber X-VSR20A (M2) in place of the Thorlabs bundle; both Zaber stages then pass $3,500 together (a purchase order, 10-14 working days)",
+   "delta": 1183.486535
+  },
+  {
+   "kind": "cut",
+   "change": "CB 154 already has a Class D extinguisher within reach of the bench (S3)",
+   "delta": -1087.654029
+  },
+  {
+   "kind": "cut",
+   "change": "CB 154's room O2-deficiency monitor covers the bench (S4)",
+   "delta": -1145.30955
+  },
+  {
+   "kind": "cut",
+   "change": "A lab PC with a free PCIe slot (C1)",
+   "delta": -599.8337152500001
+  },
+  {
+   "kind": "cut",
+   "change": "No sample pump (G8): the box's 5-10 mbar pushes the trace analyzer's sample (control/README.md section 10 says 'maybe')",
+   "delta": -467.461225
+  },
+  {
+   "kind": "cut",
+   "change": "A wall bracket and chain for the one cylinder in place of the Justrite stand (G10b), estimate $60-120",
+   "delta": -510.60240000000005
+  },
+  {
+   "kind": "cut",
+   "change": "The lab's own AlSi10Mg powder, if it has 1 kg",
+   "delta": null
+  }
+ ],
+ "dump_in_stock": {
+  "1": [
+   "2027-01-19",
+   "2027-02-04"
+  ],
+  "2": [
+   "2027-01-19",
+   "2027-02-04"
+  ]
+ },
+ "video_basis": {
+  "v1": [
+   28766.764231965924,
+   36042.09365516251
+  ],
+  "v2": [
+   28398.72090708918,
+   38567.1779977981
+  ]
+ }
+}
