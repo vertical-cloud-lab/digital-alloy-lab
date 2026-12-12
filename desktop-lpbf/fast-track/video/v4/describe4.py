@@ -14,8 +14,32 @@ TREE = f"{REPO}/tree/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track"
 TITLE = "Desktop LPBF fast track, v4: the whole assembly, step by step (S1 to FT-1V)"
 
 
+def sources():
+    """The makers' manuals and pages the procedure's steps cite (procedure.yaml's source), most-cited first."""
+    import collections
+    import re
+    import yaml
+    doc = yaml.safe_load(open(os.path.join(HERE, "procedure.yaml")))
+    c = collections.Counter()
+    n_est = 0
+    for st in doc["steps"]:
+        src = str(st.get("source") or "").strip()
+        if not src:
+            continue
+        if src.startswith("estimate") or src.startswith("our part"):
+            n_est += src.startswith("estimate")
+            continue
+        src = re.sub(r"\s*\((?:1-1/4 turns|hand-tight|positions)[^)]*\)", "", src)
+        src = src.replace(" and the E4 row of parts.csv", "").replace(" (not public): estimate", " (not public)")
+        src = re.sub(r" and the head's drawing.*$", "", src)
+        c[src] += 1
+    return [k for k, _ in c.most_common()], n_est, len(doc["steps"])
+
+
 def main():
     comp = json.load(open(os.path.join(OUTD, "compose.json")))
+    srcs, n_est, n_steps = sources()
+    src_line = "; ".join(srcs)
     ch = "\n".join(f"{c['at']} {c['title']}" for c in comp["youtube_chapters"])
     mins = comp["total_s"] / 60
     desc = f"""The whole assembly of BYU's desktop laser powder bed fusion fast track, from the boxes to the first coupons in the vacuum cube, step by step, in the order a person at the bench would do it ({mins:.0f} min). Supersedes version 3: https://youtu.be/FVzxie8CCY8
@@ -40,6 +64,8 @@ The order is generated from a dependency graph of the merged CAD model (support 
 - Mock orders and schedule: {TREE}/orders/out/schedule.md
 - Scan programs and melt-pool model: {TREE}/process
 - Dose sequence: {REPO}/pull/418
+
+Sources for the steps (each step's own source is in PROCEDURE.md): {src_line}. {n_est} of the {n_steps:,} steps have no maker's instruction and are marked "estimate", with positions from the CAD model.
 
 Estimates, labeled on screen: the laser spot (optics model, 76 µm), the melt pools (calibrated model), the dose (DEM), the build times, and the mock schedule's dates and costs (rounded to $500). Fasteners are drawn from the model's own geometry, not vendor CAD.
 
