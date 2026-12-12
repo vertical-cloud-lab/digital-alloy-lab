@@ -26,6 +26,7 @@ import collections
 import datetime as dt
 import glob
 import json
+import math
 import re
 
 from common import (FAB, FT, HERE, NEED_BY, ORDER_DAY, OUT, busday_add, cal_days, d, jdump, num, read_csv,
@@ -52,6 +53,19 @@ POWDER = {"MK-03", "MK-04", "MK-05", "MK-06a", "MK-06b", "MK-06c", "MK-06d", "MK
           "MK-29a", "MK-29b", "MK-29c", "MK-29d", "MK-30", "MK-15d", "MK-17b"}
 # outside the box or used before the laser runs at power (printed/README.md): a polymer print is allowed
 PRINT_OK = {"MK-18a", "MK-20a", "MK-20c", "MK-17b"}
+
+
+def _nonsel():
+    """fresh.py's factor on the price Xometry lists for a tier the quote could not select (expedite: x0.60)"""
+    p = OUT / "fit_with_fresh.json"
+    if not p.exists():
+        return {}
+    fits = json.load(open(p))["fits"]
+    return {t: dict(factor=f["design_nonsel"]["nonsel_factor"], s=f["design_nonsel"]["loo_rmse_log"])
+            for t, f in fits.items() if "design_nonsel" in f and t == "expedite"}
+
+
+NONSEL = _nonsel()
 
 
 def safety(pid: str, metal: bool, note_extra: str = ""):
@@ -149,16 +163,25 @@ def xometry_rows(inv, byu):
             for tier, t in (rec.get("tiers") or {}).items():
                 if not t.get("price"):
                     continue
+                if tier == "super_expedite" and not t.get("selectable"):
+                    continue        # never selectable on any quote here (109 of 109), often below expedite
                 prod = t["lead_days"]
                 lo, ex, hi = lead_from_bd(prod + XSHIP[tier])
                 status = "quote" if t.get("selectable") else "estimate"
+                p_lo = p_ex = float(t["price"])
+                p_hi = t["price"] * XQUOTE_SPREAD
+                nf = NONSEL.get(tier)
+                if nf and not t.get("selectable"):
+                    # an unselectable tier's listed price runs low (fresh.py: expedite x0.60); the price it would cost
+                    p_ex = t["price"] / nf["factor"]
+                    p_lo, p_hi = p_ex * math.exp(-nf["s"]), p_ex * math.exp(nf["s"])
                 sp, sn = safety(pid, True)
                 out.append(row(
                     option_id=f"MP-{pid}-xometry-{tier}" + ("-small" if check else ""),
                     description=f"{pid} {i.get('name', '')[:70]}: CNC at Xometry, {tier.replace('_', ' ')} tier "
                                 f"({t.get('made', '')}), as drawn with the drawing's callouts",
                     vendor="Xometry", part_numbers=pid, qty=qty,
-                    cost_low_usd=t["price"], cost_exp_usd=t["price"], cost_high_usd=t["price"] * XQUOTE_SPREAD,
+                    cost_low_usd=p_lo, cost_exp_usd=p_ex, cost_high_usd=p_hi,
                     lead_days_low=lo, lead_days_exp=ex, lead_days_high=hi,
                     byu_hours=byu["machined_out"](pid), safety_pass=sp, safety_notes=sn,
                     function_metrics=metrics(i, {"route": "CNC, as drawn", "fits_quoted": True,
@@ -171,6 +194,9 @@ def xometry_rows(inv, byu):
                     notes=("tier not selectable on this quote (Xometry's own record lists it; PR 379: a quote seems to "
                            "offer expedite only when every part on it qualifies, so a smaller quote may)" if
                            status == "estimate" else "") +
+                          (f"; listed ${t['price']:.2f}, raised x{1 / nf['factor']:.2f} (fresh.py: on issue 391's "
+                           f"quotes an unselectable tier's listed price ran low)" if nf and not t.get("selectable")
+                           else "") +
                           ("; a small check quote (PR 379) " if check else "") +
                           "; Utah tax not included; Xometry's price, shipping not separately stated",
                 ))
@@ -494,10 +520,17 @@ def main():
     rows += machined_floor_rows(inv, byu)
     rows += printed_rows(inv, byu)
     rows += lab_rows(inv)
+    fresh_ids = set()
     for extra in ("fresh_options.csv", "predicted_options.csv", "catalog_options.csv"):
         p = OUT / extra
         if p.exists():
-            rows += read_csv(p)
+            got = read_csv(p)
+            if extra == "fresh_options.csv":
+                fresh_ids = {r["option_id"] for r in got}
+            if extra == "predicted_options.csv":
+                # a prediction is dropped where a fresh quote has the same piece, tier and quantity
+                got = [r for r in got if r["option_id"].replace("-predicted", "") not in fresh_ids]
+            rows += got
     rows += order_rows()
     ids = collections.Counter(r["option_id"] for r in rows)
     for r in rows:
