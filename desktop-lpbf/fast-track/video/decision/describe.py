@@ -31,12 +31,15 @@ FT_DIR = HERE.parent.parent                       # desktop-lpbf/fast-track
 REPO_DIR = FT_DIR.parent.parent
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 
-TITLE = "Desktop LPBF fast track: which machine, laser and parts route? (decision video v3, PR 294)"
+TITLE = "Desktop LPBF fast track: which machine, laser and parts route? (decision video v3.1, PR 294)"
 V2 = "https://youtu.be/kzvd8kmrozY"
+V3 = "https://youtu.be/JgtzrobaLdU"
 VERSION_NOTE = [
-    f"Version 3 (2026-12-12). Supersedes version 2: {V2}",
-    "Every chart now shows the tool and setup behind it, how to read it, and its source, and values that rest on "
-    "an assumption are tagged as estimates. The plan is now D: FT-1 with IPG's air-cooled 300 W YLR-300-AC on "
+    f"Version 3.1 (2026-12-12). Supersedes version 2: {V2}",
+    f"It corrects version 3 ({V3}): the 200 W backup's plate reads 230 V; the braced frame stiffens all 16 "
+    "brace ends.",
+    "Every chart shows its tool and setup, how to read it and its source; values resting on an assumption are "
+    "tagged as estimates. The plan is now D: FT-1 with IPG's air-cooled 300 W YLR-300-AC on "
     "120 V.",
 ]
 
@@ -99,7 +102,13 @@ def screen_refs():
         for r in dict.fromkeys(x for x in refs if x):
             files = []
             for tok in _TOKEN.findall(r):
-                p = resolve(tok)
+                p = None
+                if files:      # a name after a path ("....csv (README.md §1)", "....md · thermal/README.md") is read
+                    d = Path(files[-1]).parent      # beside that path first: the nearest one up it, then as usual
+                    while p is None and str(d) not in ("", "."):
+                        p = resolve(str(d / tok))
+                        d = d.parent
+                p = p or resolve(tok)
                 if p is None:
                     raise SystemExit(f"slide {s['id']}: the reference names {tok!r}, which is not in the checkout")
                 files.append(p)
@@ -109,7 +118,7 @@ def screen_refs():
 
 def write_sources_md(sha: str):
     lines = [
-        "# Decision video v3: every on-screen source, with links",
+        "# Decision video v3.1: every on-screen source, with links",
         "",
         f"Built by `describe.py`. Analysis, sourcing and design files are linked at `{MT.COMMIT}` (the fast-track "
         f"branch when version 3 began); the video's own files at `{sha}`. The YouTube description carries the short "
@@ -145,34 +154,33 @@ def main():
     lines = [
         "Which machine, laser and parts route for the desktop laser powder bed fusion (LPBF) fast track (PR 294)? "
         "Cost, schedule, performance and risk for six configurations, the simulations behind them, and the plan. "
-        "Every number on screen is read from the repository's files.",
+        "Every number is read from the repository's files.",
         "",
         *VERSION_NOTE,
         "",
         "Chapters",
         *chapters,
         "",
-        "The six configurations: machine, laser, parts route; parts and shop time to the nearest $500; first "
-        "coupons for an order on Mon Dec 14, 2026.",
+        "The six configurations: machine, laser, parts route; parts and shop time, nearest $500; first coupons if "
+        "ordered Mon Dec 14, 2026.",
         *config_lines(),
         "",
         "The plan: D. Build FT-0 and grow it into FT-1 on 120 V with IPG's air-cooled 300 W laser (no chiller, a "
         "20 A circuit of its own), flat parts cut at rush, two people in the shop. Otherwise B if circuit 1PA-3,5 is "
-        "free and the used 400 W still for sale; C if the 200 W's label reads 110-230 V; F if oxygen must stay "
+        "free and the used 400 W still for sale; C if the used 400 W is gone but 1PA-3,5 is free; F if oxygen must stay "
         "under 100 ppm; A with two people and no outside budget.",
         "",
-        "Coming next: the Pareto study (issues 386 to 394) was not merged when this was made, so none of its "
-        "results are in this video.",
+        "Coming next: the Pareto study (issues 386 to 394), not merged when this was made, so not in this video.",
         "",
-        "Sources (analysis and sourcing files at commit " + MT.COMMIT + ", the video's files at " + sha + "):",
+        "Sources (analysis and sourcing files at " + MT.COMMIT + ", the video's at " + sha + "):",
         *src,
-        f"Every slide's on-screen reference, with links: {link('video/decision/out/sources.md', src_sha)}",
+        f"Every slide's reference, linked: {link('video/decision/out/sources.md', src_sha)}",
         "",
         "Papers and data sheets:",
         *[f"{name}: {where}" for name, where in MT.PAPERS],
         "IPG YLR-300-AC data sheet, as summarized in the 120 V lasers report, section 3",
         "",
-        "Narration: Kokoro-82M (voice af_heart), an open text-to-speech model, not a recording of a person.",
+        "Narration: Kokoro-82M (voice af_heart), open text-to-speech, not a recording of a person.",
     ]
     text = "\n".join(lines)
     for ch in "<>":

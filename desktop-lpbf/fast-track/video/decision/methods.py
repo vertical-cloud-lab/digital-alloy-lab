@@ -166,7 +166,7 @@ M["window"] = dict(
 )
 
 M["buildrate"] = dict(
-    ref="Eagar–Tsai model · analysis/out/configurations/README.md §1 · process/process_by_laser.csv",
+    ref="Eagar–Tsai model · analysis/out/configurations/process/process_by_laser.csv (README.md §1)",
     beats=[
         dict(head="How it is computed", items=[
             # metrics.csv:97: speed x hatch x layer while the beam is on
@@ -423,8 +423,8 @@ M["config-dates"] = dict(
 # ------------------------------------------------------------------------------------------------ the sources list
 # (label, path) for the description, in the order the video uses them; papers and data sheets after.
 SOURCES = [
-    ("Video scripts, data, narration and QA", "video/decision/"),
-    ("Every number the video states, with its source", "video/decision/out/inputs.md"),
+    ("Video scripts, data and QA", "video/decision/"),
+    ("Every number stated, with its source", "video/decision/out/inputs.md"),
     ("The fast-track design study", "README.md"),
     ("120 V lasers (the plan's laser)", "sourcing/2026-12-11-120v-lasers.md"),
     ("Parts and prices", "parts.csv"),

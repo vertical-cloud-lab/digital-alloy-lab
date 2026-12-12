@@ -207,7 +207,7 @@ def cooling_narration():
             "simulation. The plan's air-cooled 300 watt laser draws 8.8 amps at 120 volts: it needs a 20 amp circuit "
             "of its own, one of the room's six if Facilities frees it or a new single-pole circuit, plus the "
             "machine's outlet, and no chiller. The used 400 watt laser needs three: the two-pole one, the machine's "
-            "outlet, and one for the chiller it most likely needs. The 200 watt backup's type plate reads 230 "
+            "outlet, and one for the chiller it most likely needs. The 200 watt backup's nameplate reads 230 "
             "volts, so it needs the two-pole circuit too, unless IPG confirms it runs on 120 volts, and its "
             "chassis is water-cooled.")
 
@@ -542,7 +542,7 @@ def decide_slides():
         ["Six configurations cover the real choices, each a machine, a laser and a way to make the parts. A is the "
          "execution plan as written: FT-1 with the used 400 watt laser, every piece machined at BYU. B is FT-1 with "
          "the same laser and flat parts cut at rush.",
-         "C is FT-1 with the 200 watt backup laser, whose type plate reads 230 volts. D, the plan, is FT-1 with "
+         "C is FT-1 with the 200 watt backup laser, whose nameplate reads 230 volts. D, the plan, is FT-1 with "
          "IPG's air-cooled 300 watt laser on 120 volts; both use flat parts. E is FT-1 with a new 500 watt laser "
          "from a PRC maker. And F is "
          "FT-1V, the vacuum cube, with the used 400 watt laser and machined parts."])
@@ -648,8 +648,8 @@ def decide_slides():
          "shipping from abroad, and then two to four weeks to bring up S1, S2 and FT-0 with it: first coupons "
          f"from about {say_date(dd[0])}.",
          f"A new one from IPG takes {CF.NEW_LEAD_WEEKS[0]} to {CF.NEW_LEAD_WEEKS[1]} weeks, which moves them to "
-         f"about {say_date(dn[0])}. Both are estimates: the used unit's dates assume the order and shipping times, "
-         "and the new one's wait on IPG's quote. E has no date until its laser is quoted, "
+         f"about {say_date(dn[0])}. Both are estimates: the dates for the used unit assume the order and shipping "
+         "times, and those for a new one depend on IPG's quote. E has no date until its laser is quoted, "
          f"and F, the vacuum cube, comes a week or more after A."],
         beats=[dict(panel=dict(head="How to read it", items=[
             MT.item("Bars", "first coupons, early end to late end"),
@@ -679,8 +679,8 @@ def decide_slides():
          f"With the used unit, parts and shop time come to about {say_k(*d['total'])}. The laser's delivery sets "
          "the date: first "
          f"coupons around {say_date(dd[0])} with the one used unit, which is sold as is from abroad, or around "
-         f"{say_date(dn[0])} with a new one from IPG. Both are estimates: the used unit's dates assume the order "
-         "and shipping times, and the new one's wait on IPG's quote."])
+         f"{say_date(dn[0])} with a new one from IPG. Both are estimates: the dates for the used unit assume the "
+         "order and shipping times, and those for a new one depend on IPG's quote."])
 
     add("otherwise", "Another configuration is the better choice if one of these turns out true", "table",
         dict(cols=["Then choose"], label_w=1100, row_h=124, px=35, rows=[

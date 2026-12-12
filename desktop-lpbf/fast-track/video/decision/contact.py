@@ -135,7 +135,7 @@ def main():
         sheets.append(name)
     # checklist
     yes = lambda b: "yes" if b else "**no**"
-    md = ["# Decision video v3: every chart slide, checked", "",
+    md = ["# Decision video v3.1: every chart slide, checked", "",
           f"Stills from `{video.name}` at the middle of each panel state's passage, in "
           + ", ".join(f"[`{n}`]({n})" for n in sheets) + ". Built by `contact.py`.", "",
           "| Slide | At | States | Panel headings | Panel labels | Estimate tags | Tool and setup | How to read | "
