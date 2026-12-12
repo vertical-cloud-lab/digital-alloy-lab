@@ -118,6 +118,16 @@ DELIVERY_DAYS = (1, 3, 7)          # dock to room, rigger scheduling
 FIRST_BUILD_DAYS = (1, 3, 7)       # load powder, first build, remove the plate
 
 
+def condition(r):
+    """'untested' if the listing says it wasn't tested, 'unknown' if it says nothing, else 'working'."""
+    t = str(r.get("tested") or "not stated").lower()
+    if t.startswith("no (") or "not been tested" in t or "untested" in t:
+        return "untested"
+    if t.startswith("not stated"):
+        return "unknown"
+    return "working"
+
+
 def install(kind, basis, tested):
     """Install and commissioning: cost, days after delivery and power, BYU hours (estimate)."""
     if kind == "kit":
@@ -126,14 +136,17 @@ def install(kind, basis, tested):
         return (0, 0, 1000), (3, 7, 21), (40, 80, 150)
     if kind == "new":
         return (0, 2500, 8000), (3, 7, 14), (30, 50, 80)
-    untested = isinstance(tested, str) and tested.startswith("no")
     cost = (5000, 10000, 18000)              # an OEM or independent service visit to recommission it
     days = (10, 21, 42)                      # waiting for that visit
     hours = (60, 100, 160)
-    if untested:                             # parts and a second visit if it doesn't come up
+    if tested == "untested":                 # parts and a second visit if it doesn't come up
         cost = (cost[0], cost[1] + 6000, cost[2] + 25000)
         days = (days[0], days[1] + 14, days[2] + 60)
         hours = (80, 150, 250)
+    elif tested == "unknown":                # the listing doesn't say: half that allowance
+        cost = (cost[0], cost[1] + 3000, cost[2] + 15000)
+        days = (days[0], days[1] + 7, days[2] + 40)
+        hours = (70, 125, 200)
     return cost, days, hours
 
 
@@ -154,8 +167,10 @@ def consumables(bx, by, bz, shape):
     return tuple(a + b + c for a, b, c in zip(argon, powder, parts))
 
 
-# Contingency on everything but labor: 10 % as fast-track/lean/ uses, 20 % for an untested used machine (estimate).
-CONTINGENCY = {"new": 0.10, "kit": 0.10, "crowd": 0.10, "used": 0.10, "used-untested": 0.20, "request": 0.10}
+# Contingency on everything but labor: 10 % as fast-track/lean/ uses, 20 % for a used machine sold untested and 15 %
+# for one whose listing doesn't say (estimate).
+CONTINGENCY = {"new": 0.10, "kit": 0.10, "crowd": 0.10, "used": 0.10, "used-untested": 0.20, "used-unknown": 0.15,
+               "request": 0.10}
 
 
 def add(*ts):
@@ -217,8 +232,8 @@ def own_screen(r):
                      "; room O2 monitor S4")
     notes.append("powder: IFC 2024 §319.3 permit, DHA, SOPs, Class D extinguisher S3; Al needs a wet or passivated filter")
     notes.append("electrical: no UL 2011 listing found, so a field evaluation (IFC §319.3.2), costed")
-    if isinstance(r.get("tested"), str) and r["tested"].startswith("no"):
-        notes.append("untested: interlocks and O2 control checked at recommissioning before any lasing")
+    if r["kind"] == "used" and condition(r) != "working":
+        notes.append("not shown working: interlocks and O2 control checked at recommissioning before any lasing")
     return ("yes" if ok else "no"), "; ".join(notes)
 
 
@@ -336,7 +351,7 @@ def evaluate(r, mode="air"):
         fr = scale(fr, 0.5)
     rig = rigging(r["weight_kg"])
     el_cost, el_days, el_what = ELECTRICAL[r["supply_class"]]
-    tested = r.get("tested")
+    tested = condition(r)
     inst_cost, inst_days, hours = install(kind, basis, tested)
     sw = software(kind)
     fe_cost, fe_days = FIELD_EVAL
@@ -347,8 +362,8 @@ def evaluate(r, mode="air"):
     # electrical work this machine needs beyond the existing 120 V circuit FT-1 assumes. The IFC §319.3.2 field
     # evaluation and the approvals apply to FT-1 as well and sit outside the total, as in lean/.
     subtotal = add(machine, acc, imp, fr, rig, el_cost, inst_cost, sw, GAS_HOOKUP, LAB_SAFETY, cons, tax)
-    if kind == "used" and isinstance(tested, str) and tested.startswith("no"):
-        ck = CONTINGENCY["used-untested"]
+    if kind == "used" and tested in ("untested", "unknown"):
+        ck = CONTINGENCY["used-" + tested]
     elif basis == "request":
         ck = CONTINGENCY["request"]
     else:
@@ -400,6 +415,41 @@ def fmt_dims(r):
     return f"{r['bx']:g} x {r['by']:g} x {r['bz']:g} mm"
 
 
+# CB 154 (day0/cb154-facility.md): the door's width and the floor's rating are not on record; the atomizer (about
+# 300 kg on four feet) is the heaviest thing known to be in the room. A 36 x 80 in. door is this run's assumption.
+DOOR_W_MM, DOOR_H_MM = 36 * 25.4, 80 * 25.4
+
+
+def facility_fit(r):
+    """Power, door, floor, argon and exhaust for one machine in CB 154 (screening; measure the door and ask Facilities
+    for the floor rating before any order)."""
+    out = {"power": {"120V-15A": "120 V, on 1PA-12 (NEMA 5-20) if the MX120 isn't coming",
+                     "120V-20A": "120 V 20 A, on 1PA-12 if the MX120 isn't coming",
+                     "120V-35A": "a new 120 V 35 A hardwired circuit (Facilities)",
+                     "240V-1ph": "1PA-3,5 (two-pole, probably 208 V) if unused, else a new two-pole circuit",
+                     "400V-3ph": "no 400 V panel: a 3-phase feed, transformer and panel"}[r["supply_class"]]}
+    dims, kg = r.get("dims_mm"), r.get("weight_kg")
+    if dims and dims[0] and dims[1]:
+        w, d, h = dims
+        narrow = min(w, d)
+        out["door"] = (f"{narrow:.0f} mm narrowest side: fits a 36 in. door" if narrow <= DOOR_W_MM - 25 else
+                       f"{narrow:.0f} mm narrowest side: wider than a 36 in. door (measure CB 154's door)")
+        out["height"] = ("not published" if not h else f"{h:.0f} mm: under an 80 in. door frame" if h <= DOOR_H_MM - 25
+                         else f"{h:.0f} mm: taller than an 80 in. door frame; tilt it in or remove parts (ask the rigger)")
+    else:
+        out["door"] = "dimensions not published"
+    if kg:
+        out["floor"] = (f"{kg} kg: no heavier than the atomizer" if kg <= 300 else
+                        f"{kg} kg: heavier than the atomizer (300 kg); ask Facilities for the floor rating" if kg <= 800
+                        else f"{kg} kg: well over the atomizer; floor check and a rigger with skates")
+    else:
+        out["floor"] = "weight not published"
+    out["argon"] = ("CB 154's argon (8 bar, the atomizer's supply) or a cylinder on the strapped stand"
+                    if "Ar" in str(r.get("gas") or "Ar") else "nitrogen only: a cylinder or generator")
+    out["exhaust"] = "the machine's own filter; duct its gas outlet to the building exhaust nearby (gate GAS-03)"
+    return out
+
+
 ASK = ("the maker's Class 1 certification at this laser power (21 CFR 1040.10 report or CDRH accession number, or "
        "an IEC 60825-1 report), the interlock circuit's PL (ISO 13849-1, d or better), the viewing window's OD at "
        "1064-1070 nm")
@@ -427,8 +477,9 @@ def safety_fields(r, e):
     parts.append("No UL 2011 listing found, so the IFC 2024 §319.3.2 field evaluation applies, at the final site.")
     if r["location"] != "US":
         parts.append("Import: FDA Form 2877 and the maker's laser-product report at entry.")
-    if isinstance(r.get("tested"), str) and r["tested"].startswith("no"):
-        parts.append("Sold untested: interlocks and O2 control proven at recommissioning before any lasing.")
+    if r["kind"] == "used" and condition(r) != "working":
+        parts.append(("Sold untested" if condition(r) == "untested" else "Condition not stated") +
+                     ": interlocks and O2 control proven at recommissioning before any lasing.")
     gm = {"version": GATE.GATE_VERSION, "source": GATE_WHERE, "pass": strict["pass"],
           "failed_rules": strict["failed_rules"], "pass_if_documented": doc["pass"],
           "failed_if_documented": doc["failed_rules"], "needs": needs,
@@ -506,6 +557,7 @@ def option_rows():
                 "ul2011_listing": r.get("ul2011"),
                 "class1": r.get("class1"),
                 "freight_mode": mode if r["location"] != "US" else "domestic",
+                "cb154_fit": facility_fit(r),
             }
             sp, sn, gm = safety_fields(r, e)
             metrics["safety_gate"] = gm
@@ -531,7 +583,49 @@ def option_rows():
                 function_metrics=json.dumps(metrics, ensure_ascii=False), status=status,
                 source_url=" ".join(r["src"]), read_utc=r["read"], notes=note))
             details.append((oid, r, e))
+    rows.append(donor_row())
     return rows, details
+
+
+LEAN_BOUGHT = (24900, 28500, 32000)   # fast-track/lean/README.md: lean FT-1's bought parts at listing prices
+LEAN_FIRST_MADE = "2027-01-04"          # lean/README.md: the earliest made parts (MK-10a, MK-10c) land Jan 4-5
+
+
+def donor_row():
+    """Partial buy: the untested Mlab 200R (Baltimore) stripped for its chamber, recoater, build module, gas loop,
+    scan head and 200 W laser to go into FT-1. Costed on the same basis as the machines."""
+    r = next(x for x in LISTINGS if x["id"] == "U-MLAB200R-US")
+    e = evaluate(r)
+    strip_h = (40, 80, 120)                      # BYU hours to strip, label and store the parts (estimate)
+    goods = e["machine"]
+    sub = add(goods, e["freight"], e["rigging"], scale(goods, TAX))
+    total = add(sub, scale(sub, 0.10), scale(strip_h, LABOR_RATE))
+    metrics = {
+        "replaces_in_ft1": "chamber, recoater, build module, gas loop, scan head and laser, if they fit FT-1 or FT-1 is "
+                           "redrawn around them",
+        "lean_ft1_bought_parts_usd": dict(zip(("low", "exp", "high"), LEAN_BOUGHT)),
+        "donor_in_hand_days": dict(zip(("low", "exp", "high"), (round(x) for x in e["in_hand"]))),
+        "ft1_earliest_made_parts": LEAN_FIRST_MADE,
+        "shortens_ft1_build": "no: FT-1's schedule is set by made parts and approvals, and its laser chain is already "
+                              "used parts in stock (parts.csv L1, L3, L4, L5b)",
+        "laser_power": "1 x 200 W (Mlab 200R)",
+        "build_volume": fmt_dims(r),
+    }
+    return dict(
+        option_id="P-DONOR-MLAB200R-US", area="commercial",
+        description="partial buy: untested Concept Laser Mlab 200R (Baltimore MD) stripped for parts for FT-1",
+        vendor=r["seller"], part_numbers=r["model"], qty=1,
+        cost_low_usd=round(total[0]), cost_exp_usd=round(total[1]), cost_high_usd=round(total[2]),
+        lead_days_low=round(e["in_hand"][0]), lead_days_exp=round(e["in_hand"][1]), lead_days_high=round(e["in_hand"][2]),
+        byu_hours=strip_h[1], safety_pass="na",
+        safety_notes="Parts into FT-1, so FT-1's own gate result applies; the donor's interlocks and Class 1 rating don't "
+                     "carry over.",
+        function_metrics=json.dumps(metrics, ensure_ascii=False), status="estimate",
+        source_url=" ".join(r["src"] + ["../../fast-track/lean/README.md", "../../fast-track/parts.csv"]),
+        read_utc=r["read"],
+        notes="Dominated: the donor alone costs more than lean FT-1's whole bought-part list "
+              f"(${LEAN_BOUGHT[1]:,} expected) and arrives later than FT-1's first made parts (Jan 4-5). Costs: price, "
+              "freight, rigging, tax, 10 % contingency and 80 h of stripping at $30/h (estimate).")
 
 
 FIELDS = ["option_id", "area", "description", "vendor", "part_numbers", "qty", "cost_low_usd", "cost_exp_usd",
@@ -565,6 +659,8 @@ def write(rows, details):
           "All-in, low / exp / high | Machine in hand | First print (weeks, no holidays) | Safety |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     for row in rows:
+        if row["option_id"] not in by:          # the partial-buy row has no machine model
+            continue
         r, e = by[row["option_id"]]
         b = e["bars"]
         e8 = f"{b['flat_blank']} / {b['flat_net']} / {b['upright_net']}"
@@ -591,6 +687,8 @@ def plot(rows, details):
     fig, ax = plt.subplots(figsize=(19.2, 10.8), dpi=100)
     colors = {"new": "#2b6cb0", "used": "#c05621", "kit": "#6b46c1", "crowd": "#2f855a"}
     for row in rows:
+        if row["option_id"] not in by:          # the partial-buy row has no machine model
+            continue
         r, e = by[row["option_id"]]
         x = list(e["first_wk"])
         y = [v / 1000 for v in e["total"]]
