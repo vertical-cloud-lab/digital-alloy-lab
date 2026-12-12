@@ -127,6 +127,34 @@ def test_electrical_rules():
     assert _fails({"electrical": {"acceptance": "none"}}, "ELE-08")
 
 
+def test_window_and_panel_ratings():
+    # NoIR YAGW125: 300 W/cm² for 100 s at 1070 nm: fails in the direct beam at 0.17 m (~6,800 W/cm²)
+    noir = {"name": "YAGW125", "od_1070": 7, "eye_accessible": True, "sees": "direct", "distance_m": 0.17,
+            "rated_w_cm2": 300, "rated_s": 100}
+    assert _fails({"enclosure": {"windows": [noir]}}, "LAS-03")
+    assert not _fails({"enclosure": {"windows": [dict(noir, sees="diffuse")]}}, "LAS-03")
+    assert 6000 < gate.beam_irradiance_w_cm2(300, 0.17) < 7500
+    # LSI hardwall panel, 4,000 W/cm² for 100 s: passes at 0.3 m (~2,200 W/cm²), fails at 0.15 m
+    ch = {"enclosure": {"scan_cone_surfaces": "rated_panel", "scan_cone_min_distance_m": 0.3, "panel_rated_w_cm2": 4000}}
+    assert not _fails(ch, "LAS-13")
+    ch["enclosure"]["scan_cone_min_distance_m"] = 0.15
+    assert _fails(ch, "LAS-13")
+
+
+def test_field_eval_prebooked_and_bought():
+    a = gate.check(gate.with_changes({"powder": {"field_eval_prebooked": True}}))["approval_weeks"]["after_assembly"]
+    b = gate.check(gate.baseline())["approval_weeks"]["after_assembly"]
+    assert a[1] < b[1]
+    listed = gate.bought_machine("listed, certified", listed_ul2011=True, class1_certified=True)
+    r = gate.check(listed)
+    assert r["pass"], r["failed_rules"]
+    assert not any(n["key"].startswith("FIELD_EVAL") for n in r["needs"])
+    unknown = gate.bought_machine("unlisted import, no documents")
+    r = gate.check(unknown)
+    assert not r["pass"] and "LAS-07" in r["failed_rules"] and "LAS-03" in r["failed_rules"]
+    assert any(n["key"].startswith("FIELD_EVAL") for n in r["needs"])
+
+
 def test_missing_keys_fail_closed():
     r = gate.check({"name": "empty"})
     assert not r["pass"]

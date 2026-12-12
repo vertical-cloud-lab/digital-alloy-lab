@@ -31,6 +31,9 @@ STABLE API (gate version 1.x; other runs may rely on these names and return shap
     gate.ft1_as_drawn() -> dict                     # FT-1 as on claude/desktop-lpbf-fast-track (0ec1fe8d+), at 300 W
     gate.with_changes(changes, base=None) -> dict   # deep-merge your option onto baseline() (or onto `base`)
     gate.laser_numbers(power_w=300, ...) -> dict    # MPE, Class 1 limit, NHZ, eyewear and window OD
+    gate.beam_irradiance_w_cm2(power_w, distance_m) -> float   # the beam's peak irradiance past the focus
+    gate.bought_machine(...) -> dict                # a template for a commercial machine (the maker's enclosure,
+                                                    # interlocks and chamber O2; the lab's room, gas and powder)
     gate.o2_after_release(gas_m3, space_m3) -> float, gate.o2_steady(...) -> float
     gate.RULES                                      # tuple of Rule(id, area, text, source, url, read)
     python desktop-lpbf/pareto/safety/gate.py [design.json | --rules | --baseline | --as-drawn]
@@ -60,15 +63,19 @@ enclosure:  type: "metal_box" | "metal_cabinet" | "commercial_class1" | "laser_p
                            design: we claim Class 1 by construction and must measure it)
             rated_power_w: float | None       (for maker_certified enclosures: the laser power they are rated for)
             beam_path_enclosed: bool          (fiber to plate, no open beam outside the enclosure)
-            scan_cone_surfaces: "thick_metal" | "watched" | "thin_unwatched" | "unknown"
+            scan_cone_surfaces: "thick_metal" | "watched" | "rated_panel" | "thin_unwatched" | "unknown"
+                          (rated_panel: give scan_cone_min_distance_m and panel_rated_w_cm2, the panel's 100 s rating)
                           (every surface a stalled or misdirected beam can reach through the process window:
                            thick_metal = >= 6 mm Al or >= 3 mm steel/Cu, watched = a stray-beam sensor in the chain)
             access_panels: [{"name", "tool_free": bool, "interlocked": bool}]
             windows: [{"name", "od_1070": float | None, "eye_accessible": bool, "sees": "direct" | "specular" |
-                       "diffuse" | "none", "distance_m": float, "rated_for": "direct" | "diffuse"}]
+                       "diffuse" | "none", "distance_m": float, "rated_for": "direct" | "diffuse",
+                       "rated_w_cm2": float, "rated_s": float}]   (a window rating at 1070 nm, e.g. NoIR YAGW125:
+                       300 W/cm² for 100 s; it passes a direct view only if that covers the irradiance at its distance)
 interlocks: devices: [{"part", "kind": "tongue_direct_opening" | "coded" | "guard_lock" | "hinge_safety" |
                        "plain_reed" | "microswitch" | "software_only", "channels": int, "on": panel name}]
-            logic: {"part", "kind": "safety_relay" | "safety_controller" | "safety_plc" | "plc" | "software" | "none",
+            logic: {"part", "kind": "safety_relay" | "safety_controller" | "safety_plc" | "plc" | "software" | "none"
+                    | "undocumented" (a bought machine whose maker hasn't documented its interlock circuit),
                     "pl": "a".."e", "manual_reset": bool, "response_ms": float}
             outputs_to_laser_hardware_interlock: bool
             achieved_pl: "a".."e" | None      (your ISO 13849-1 estimate for the guard function)
@@ -95,7 +102,8 @@ powder:     material, reactive_metal: bool, inventory_kg: float,
             class_d: {"present": bool, "travel_ft": float}, filter_changeout: "inert_bag_out" |
             "controlled_passivation" | "none", dha: "done" | "planned" | "none",
             powder_tested: "done" | "planned" | "none", respirator_program: bool, storage: "closed_grounded" | "open",
-            listing: "UL2011_listed" | "field_evaluation" | "none", permit: "done" | "planned" | "none"
+            listing: "UL2011_listed" | "field_evaluation" | "none", field_eval_prebooked: bool,
+            permit: "done" | "planned" | "none"
 electrical: circuits: [{"id", "volts", "breaker_a", "receptacle_a", "loads_a": [continuous A, ...],
                         "assigned_to": str | None, "confirmed_free": True | False | "pending", "new": bool}]
                        ("pending": we will ask Facilities; passes with a need)
@@ -114,7 +122,7 @@ import math
 import sys
 from dataclasses import dataclass
 
-GATE_VERSION = "1.1"
+GATE_VERSION = "1.2"
 AREAS = ("laser", "gas", "powder", "electrical")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -175,6 +183,16 @@ def laser_numbers(power_w: float = 300.0, wavelength_nm: float = 1070.0, m2: flo
     # A window that can only see light scattered off the bed (Lambertian, reflectance 1, normal, 0.1 m): conservative
     out["od_window_diffuse_0p1m"] = od_diffuse(power_w, 0.1)
     return out
+
+
+def beam_irradiance_w_cm2(power_w: float, distance_m: float, m2: float = 1.1, wavelength_nm: float = 1070.0,
+                          beam_diameter_mm: float = 5.0, focal_length_mm: float = 254.0) -> float:
+    """Peak irradiance (W/cm²) of the focused beam at distance_m from its focus (Gaussian, the beam past the focus)."""
+    lam, f, w_in = wavelength_nm * 1e-9, focal_length_mm * 1e-3, beam_diameter_mm * 1e-3 / 2
+    w0 = m2 * lam * f / (PI * w_in)
+    zr = PI * w0 ** 2 / (m2 * lam)
+    w = w0 * math.sqrt(1 + (distance_m / zr) ** 2) * 100
+    return 2 * power_w / (PI * w ** 2)
 
 
 def od_diffuse(power_w: float, distance_m: float, rho: float = 1.0) -> float:
@@ -378,8 +396,12 @@ NEED_WEEKS = {
                     "else a lab test (Kst, MIE)", "lab / test lab", (0, 2, 8), "parallel"),
     "PERMIT": ("IFC §319.3.1 operational permit and the §319.3.12 occupancy reading from the fire code official",
                "BYU Fire Marshal Office", (1, 3, 8), "parallel"),
-    "FIELD_EVAL": ("Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), after assembly and before powder",
-                   "an NRTL's field-evaluation service, booked by BYU", (2, 4, 8), "after_assembly"),
+    "FIELD_EVAL": ("Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), requested after assembly: "
+                   "scheduling, the visit, and rework if it fails", "an NRTL or NFPA 790 field evaluation body, booked by BYU",
+                   (1.5, 3, 8), "after_assembly"),
+    "FIELD_EVAL_PREBOOKED": ("Field evaluation booked during procurement for the week after assembly; label on site if it "
+                             "passes, rework and a second visit if not", "an NRTL or NFPA 790 field evaluation body, booked by BYU",
+                             (0.5, 1.5, 5), "after_assembly"),
     "LISTED_INSPECTION": ("Fire Marshal and LSO inspection of a listed machine as installed", "BYU RMS + Fire Marshal", (0.5, 1, 2),
                           "after_assembly"),
     "CLASS1_MEASURE": ("Measure accessible emission at every seam and window at full power (power meter), with the LSO",
@@ -450,6 +472,13 @@ SAFE_DEVICES = {"tongue_direct_opening", "coded", "guard_lock", "hinge_safety"}
 SAFE_LOGIC = {"safety_relay", "safety_controller", "safety_plc"}
 
 
+def _optics(d: dict) -> dict:
+    lp = _get(d, "laser", {}) or {}
+    return {"m2": float(lp.get("m2") or 1.1), "wavelength_nm": float(lp.get("wavelength_nm") or 1070.0),
+            "beam_diameter_mm": float(lp.get("beam_diameter_mm") or 5.0),
+            "focal_length_mm": float(lp.get("focal_length_mm") or 254.0)}
+
+
 def _check_laser(d: dict, nums: dict) -> _Area:
     a = _Area("laser")
     p = _get(d, "laser.power_w")
@@ -494,8 +523,17 @@ def _check_laser(d: dict, nums: dict) -> _Area:
             need = nums["od_window_class1_full_beam"]
             if od < need:
                 a.fail("LAS-03", f"{name} can see the {sees} beam: OD {od} < {need:.1f}")
-            if w.get("rated_for", "diffuse") != "direct":
-                a.fail("LAS-03", f"{name} can see the {sees} beam but is rated only for diffuse light (it would burn through)")
+            dist = float(w.get("distance_m", 0.1))
+            e = beam_irradiance_w_cm2((0.9 if sees == "specular" else 1.0) * p, dist,
+                                      **{k: v for k, v in _optics(d).items()})
+            r_w, r_s = w.get("rated_w_cm2"), w.get("rated_s")
+            if r_w is not None:
+                if r_w < e or (r_s or 0) < 100:
+                    a.fail("LAS-03", f"{name} can see the {sees} beam: {e:.0f} W/cm² at {dist} m against its rating of "
+                                     f"{r_w} W/cm² for {r_s} s (needs >= the irradiance for 100 s)")
+            elif w.get("rated_for", "diffuse") != "direct":
+                a.fail("LAS-03", f"{name} can see the {sees} beam ({e:.0f} W/cm² at {dist} m) but is rated only for diffuse "
+                                 "light: it would burn through")
         elif sees == "diffuse":
             need = od_diffuse(p, max(0.05, float(w.get("distance_m", 0.1))))
             if od < need:
@@ -523,10 +561,15 @@ def _check_laser(d: dict, nums: dict) -> _Area:
     # LAS-07 logic and PL
     kind = _req(a, d, "interlocks.logic.kind", "LAS-07")
     if kind is not _MISSING:
-        if kind not in SAFE_LOGIC:
-            a.fail("LAS-07", f"interlock logic '{kind}' is not a safety relay or safety controller")
         lpl = _get(d, "interlocks.logic.pl")
-        if lpl is None or PL_ORDER.index(lpl) < PL_ORDER.index(PL_REQUIRED_GUARD):
+        if kind == "undocumented":
+            a.fail("LAS-07", "the maker's interlock circuit is undocumented: get its PL and category in writing, or add our "
+                             "own chain (safety relay into the laser's interlock)")
+        elif kind not in SAFE_LOGIC:
+            a.fail("LAS-07", f"interlock logic '{kind}' is not a safety relay or safety controller")
+        elif lpl is None:
+            a.fail("LAS-07", "the safety relay's PL is not given")
+        elif PL_ORDER.index(lpl) < PL_ORDER.index(PL_REQUIRED_GUARD):
             a.fail("LAS-07", f"logic PL {lpl} < PLr {PL_REQUIRED_GUARD}")
     if _req(a, d, "interlocks.outputs_to_laser_hardware_interlock", "LAS-07") is False:
         a.fail("LAS-07", "the safety outputs do not open the laser's hardware interlock")
@@ -534,8 +577,9 @@ def _check_laser(d: dict, nums: dict) -> _Area:
         a.notes.append("laser has a single interlock loop: the second channel must remove power or close a shutter")
     apl = _get(d, "interlocks.achieved_pl")
     if apl is None:
-        a.fail("LAS-07", "achieved PL for the guard function not estimated")
-    elif PL_ORDER.index(apl) < PL_ORDER.index(PL_REQUIRED_GUARD):
+        if _get(d, "interlocks.logic.kind") != "undocumented":   # an undocumented chain already failed above
+            a.fail("LAS-07", "achieved PL for the guard function not estimated")
+    elif apl not in PL_ORDER or PL_ORDER.index(apl) < PL_ORDER.index(PL_REQUIRED_GUARD):
         a.fail("LAS-07", f"achieved PL {apl} < PLr {PL_REQUIRED_GUARD}")
     # LAS-08..12
     if _req(a, d, "interlocks.logic.manual_reset", "LAS-08") is False:
@@ -546,7 +590,16 @@ def _check_laser(d: dict, nums: dict) -> _Area:
             a.fail(rid, f"{path} is false")
     # LAS-13 stationary beam
     cone = _req(a, d, "enclosure.scan_cone_surfaces", "LAS-13")
-    if cone is not _MISSING and cone not in ("thick_metal", "watched"):
+    if cone == "rated_panel":
+        dist = _get(d, "enclosure.scan_cone_min_distance_m")
+        r_w = _get(d, "enclosure.panel_rated_w_cm2")
+        if dist is None or r_w is None:
+            a.fail("LAS-13", "rated panels: give scan_cone_min_distance_m and panel_rated_w_cm2 (100 s rating at 1064/1070 nm)")
+        else:
+            e = beam_irradiance_w_cm2(p, float(dist), **_optics(d))
+            if r_w < e:
+                a.fail("LAS-13", f"panels at {dist} m see {e:.0f} W/cm², over their {r_w} W/cm² (100 s) rating")
+    elif cone is not _MISSING and cone not in ("thick_metal", "watched"):
         a.fail("LAS-13", f"surfaces reachable through the window are '{cone}': add a thick beam-catch plate or a stray-beam "
                          "sensor in the chain")
     # LAS-14 service
@@ -702,7 +755,7 @@ def _check_powder(d: dict, nums: dict) -> _Area:
     if lst == "none":
         a.fail("POW-11", "not listed and no field evaluation planned")
     elif lst == "field_evaluation":
-        a.need("FIELD_EVAL", "POW-11")
+        a.need("FIELD_EVAL_PREBOOKED" if _get(d, "powder.field_eval_prebooked") else "FIELD_EVAL", "POW-11")
     elif lst == "UL2011_listed":
         a.need("LISTED_INSPECTION", "POW-11")
     pm = _req(a, d, "powder.permit", "POW-12")
@@ -754,7 +807,7 @@ def _check_electrical(d: dict, nums: dict) -> _Area:
     elif acc == "custom_test_data":
         a.need("TEST_DATA", "ELE-08")
     elif acc == "field_evaluation":
-        a.need("FIELD_EVAL", "ELE-08")
+        a.need("FIELD_EVAL_PREBOOKED" if _get(d, "powder.field_eval_prebooked") else "FIELD_EVAL", "ELE-08")
     return a
 
 
@@ -932,6 +985,50 @@ def baseline() -> dict:
          "assigned_to": None, "new": True},
     ]
     d["electrical"]["acceptance"] = "custom_test_data"
+    return d
+
+
+def bought_machine(name: str, power_w: float = 300.0, listed_ul2011: bool = False, class1_certified: bool | None = None,
+                   interlock_pl: str | None = None, window_od_1070: float | None = None, argon_lpm: float = 20.0,
+                   build_hours: float = 4.0, chamber_o2_trace: bool = True, circuits: list | None = None,
+                   field_eval_prebooked: bool = False) -> dict:
+    """A commercial LPBF machine in CB 154: the maker supplies the enclosure, interlocks, window and chamber O2; the lab
+    supplies what baseline() has for the room, argon supply, powder handling, PPE and approvals.
+
+    class1_certified: True if the maker certifies the product Class 1 at this power (a 21 CFR 1040.10 report, a
+    CDRH accession number, or an IEC 60825-1 report); None if unknown, which the gate treats as a Class 1 claim we
+    must verify by measurement, with the interlock PL and window OD unknown until the maker documents them.
+    listed_ul2011: True only for a machine with an NRTL listing to UL 2011; otherwise it needs a field evaluation like
+    an assembled machine (IFC 2024 §319.3.2)."""
+    d = baseline()
+    d["name"] = name
+    d["laser"].update({"power_w": float(power_w), "fiber_termination": "affixed_collimator"})
+    cert = bool(class1_certified)
+    d["enclosure"] = {
+        "type": "commercial_class1", "wall_material": "steel", "wall_thickness_mm": None,
+        "class1_claim": "maker_certified" if cert else "design", "rated_power_w": float(power_w) if cert else None,
+        "beam_path_enclosed": True, "scan_cone_surfaces": "thick_metal" if cert else "unknown",
+        "access_panels": [{"name": "door", "tool_free": True, "interlocked": True},
+                          {"name": "service panels", "tool_free": False, "interlocked": False}],
+        "windows": [{"name": "maker's viewing window", "od_1070": window_od_1070 if window_od_1070 is not None else
+                     (7.0 if cert else None), "eye_accessible": True, "sees": "diffuse", "distance_m": 0.3,
+                     "rated_for": "direct" if cert else "diffuse"}],
+    }
+    d["interlocks"] = {
+        "devices": [{"part": "maker's door interlock", "kind": "coded", "channels": 2, "on": "door"}],
+        "logic": {"part": "maker's safety circuit", "kind": "safety_relay" if (cert or interlock_pl) else "undocumented",
+                  "pl": interlock_pl or ("d" if cert else None), "manual_reset": True, "response_ms": None},
+        "outputs_to_laser_hardware_interlock": True, "achieved_pl": interlock_pl or ("d" if cert else None),
+        "key_switch": True, "emission_indicator": True, "estop": True, "daily_proof_test": True,
+    }
+    d["gas"].update({"process_flow_lpm": float(argon_lpm), "build_hours": float(build_hours),
+                     "chamber_o2_trace": chamber_o2_trace, "laser_o2_permissive": "hardware" if chamber_o2_trace else "none"})
+    d["powder"].update({"listing": "UL2011_listed" if listed_ul2011 else "field_evaluation",
+                        "field_eval_prebooked": field_eval_prebooked})
+    d["electrical"].update({"control_panel": "UL508A_listed" if listed_ul2011 else "UL508A_practice",
+                            "acceptance": "listed" if listed_ul2011 else "field_evaluation"})
+    if circuits is not None:
+        d["electrical"]["circuits"] = circuits
     return d
 
 

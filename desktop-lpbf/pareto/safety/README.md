@@ -6,7 +6,7 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (07:30 UTC):** `gate.py` 1.1 with its stable API, the rule list, tests, a first `options.csv` built from
+**Status (07:20 UTC):** `gate.py` 1.2 with its stable API, the rule list, tests, a first `options.csv` built from
 prices already in the repo (each row keeps its own read time), and the 300 W hazard numbers for the box and for
 bought enclosures (`nhz.py`). Live vendor reads and the approval path come in the next pushes. Nothing here has been
 seen by BYU's Laser Safety Officer, EHS or Fire Marshal; it is a design gate, not an approval.
@@ -49,7 +49,13 @@ r["pass"], r["failed_rules"], r["approval_weeks"]
   max(build, parallel approvals) + after-assembly steps. (Gate 1.1; 1.0's `before_order` key is kept as an alias.)
 - `gate.baseline()` passes; `gate.ft1_as_drawn()` doesn't. `gate.with_changes(changes)` deep-merges onto the
   baseline. Missing keys fail closed ("not specified").
-- `gate.laser_numbers(power_w=...)`, `gate.o2_after_release(...)`, `gate.o2_steady(...)` give the arithmetic.
+- `gate.bought_machine(name, listed_ul2011=..., class1_certified=..., interlock_pl=..., window_od_1070=...)` (1.2)
+  describes a commercial machine from what its maker documents; anything left as `None` fails closed. An unlisted
+  machine with no documents fails LAS-03, LAS-07 and LAS-13 and still needs a field evaluation.
+- `gate.laser_numbers(power_w=...)`, `gate.beam_irradiance_w_cm2(power_w, distance_m)` (1.2),
+  `gate.o2_after_release(...)`, `gate.o2_steady(...)` give the arithmetic. Windows and panels may carry a rating
+  (`rated_w_cm2`, `rated_s`; 1.2): one that can see the direct or specular beam passes only if its rating covers the
+  beam's irradiance at its distance for 100 s.
 - The design schema is at the top of [`gate.py`](gate.py). The API is version 1.x: names and return shapes stay.
 - From the shell: `python desktop-lpbf/pareto/safety/gate.py` (both reference designs), `--rules`, or a JSON file
   (with `"_merge_onto_baseline": true` to merge it).
@@ -143,13 +149,13 @@ the "How it was read" column says.
 | EHS confirms its aluminum approval covers this machine's powder steps, PPE and storage | BYU RMS (EHS) | 1 / 2 / 4 | in parallel with ordering and assembly |
 | Powder combustibility data for the fire code official (IFC §319.3.4): published AlSi10Mg data if accepted, else a lab test (Kst, MIE) | lab / test lab | 0 / 2 / 8 | in parallel with ordering and assembly |
 | Respirator medical clearance and fit test in BYU's respiratory protection program | BYU RMS | 1 / 2 / 4 | in parallel with ordering and assembly |
-| Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), after assembly and before powder | an NRTL's field-evaluation service, booked by BYU | 2 / 4 / 8 | after assembly (in series) |
+| Field evaluation of the assembled machine by an approved agency (IFC §319.3.2), requested after assembly: scheduling, the visit, and rework if it fails | an NRTL or NFPA 790 field evaluation body, booked by BYU | 1.5 / 3 / 8 | after assembly (in series) |
 | IFC §319.3.1 operational permit and the §319.3.12 occupancy reading from the fire code official | BYU Fire Marshal Office | 1 / 3 / 8 | in parallel with ordering and assembly |
 | Facilities confirms an assigned CB 154 circuit is free | BYU Physical Facilities | 0.5 / 1 / 2 | in parallel with ordering and assembly |
 | New branch circuit in CB 154 (revision to work order R4939) | BYU Physical Facilities | 2 / 4 / 8 | in parallel with ordering and assembly |
 | OSHA 1910.399 custom-equipment test record: grounding continuity, insulation, interlock proof tests | lab | 0.2 / 0.5 / 1 | after assembly (in series) |
 
-The longest approval track runs 4 weeks (range 2–8) alongside ordering and assembly; after assembly the steps add 5.0 weeks (range 2.4–10).
+The longest approval track runs 4 weeks (range 2–8) alongside ordering and assembly; after assembly the steps add 4.0 weeks (range 1.9–10).
 <!-- END asdrawn -->
 
 ## Numbers at 300 W, for the box and a bought enclosure
