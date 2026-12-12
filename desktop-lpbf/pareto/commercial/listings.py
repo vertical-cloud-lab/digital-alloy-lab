@@ -158,7 +158,9 @@ LISTINGS = [
                "doubts both. Band 14,000 / 25,000 / 40,000 is this run's (the high end is FastForm's next units, at "
                "$40,000-50,000 in the same article). The maker lists Ti, CoCr and TC4, not aluminum. Dental machine. "
                "The dealer gives the build as Ø100 x 57 mm without the plate. FastForm says it shipped nearly 1,000 "
-               "machines in the first half of 2025."),
+               "machines in the first half of 2025. TÜV Rheinland's directory lists an EMC certificate of conformity "
+               "(50740444) for the DeskFab X1, H1 and M100: electromagnetic compatibility only, not a safety listing "
+               "(Certipedia, read 2026-12-12T08:56:31Z through the rig)."),
     dict(id="N-ZRAPID-ISLM160", kind="new", make="ZRapid (China)", model="iSLM160 (500 W)", seller="ZRapid, on Made-in-China (direct import)",
          location="CN", origin="CN", year=2026, hours=None, tested="new",
          price=None, cur="USD", price_basis="request", price_band=(65000, 70000, 75000), includes=None,
@@ -433,8 +435,8 @@ DOI = {
     "asnafi2021": "https://doi.org/10.3390/met11030458",
     "ferreira2023": "https://doi.org/10.1007/s40964-023-00534-4",
 }
-_M100 = ("maker lists", "aluminum reported on the M 100 (Edison, from a 2020 review and a 2018 thesis; not read here)",
-         DOI["khorasani2020"])
+_M100 = ("published", "AlSi10Mg production on the M 100 reported in published work (Edison, from a 2020 review and a "
+         "2018 thesis; not read here)", DOI["khorasani2020"])
 _TP1000 = ("maker lists", "the maker lists aluminum alloys (Edison, from two reviews); no AlSi10Mg paper on this model found",
            DOI["ferreira2023"])
 _M270 = ("published", "AlSi10Mg single tracks on an EOSINT M 270 at 200 W (Martucci et al. 2021, as cited by Edison)",
@@ -504,7 +506,7 @@ SERVICE = {
     "U-TP1000-RS": dict(seller="GINDUMAC GmbH (Kaiserslautern, Germany), a used-machine dealer; the machine is in Serbia", service=_TP_SVC,
                         software="not stated: ask"),
     "U-ORLAS-DE": dict(seller="machinery dealer, Emmelshausen",
-                       service="discontinued: no maker service", software="ask for the software keys"),
+                       service="maker support unclear (Edison): ask Coherent, which owns OR Laser, who services it", software="ask for the software keys"),
     "U-SLM125HL-DE": dict(seller="machinery dealer, Gueglingen",
                           service=_SLM_SVC, software="not stated: ask"),
     "U-EOSM270-DE": dict(seller="machinery dealer, Borken",

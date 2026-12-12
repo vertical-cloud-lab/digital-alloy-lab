@@ -8,7 +8,8 @@ buying a machine (new, used, a kit or a crowdfunded one) beats assembling FT-1 o
 
 Every row is in [`options.csv`](options.csv) (`area = commercial`, the shared Pareto format). The table of all 44
 machine options is [`out/summary.md`](out/summary.md), and every cost line and time step is in
-[`out/breakdown.csv`](out/breakdown.csv). Prices in prose are rounded to $500; exact figures are in the CSVs.
+[`out/breakdown.csv`](out/breakdown.csv). This folder's all-in figures are rounded to $500 in prose (exact figures are in the CSVs); listing prices and
+constants are given as published.
 
 ![All-in cost against weeks to first print](out/front.png)
 
@@ -16,20 +17,29 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
 
 1. **Nothing you can buy meets both thresholds.**
    - **Under $35,000 all-in** there are only the Scrap 1 kit ($26,000 expected), the SnowPod ($17,500) and the
-     Metal 1.0 ($21,500). None ships before mid-2027, so first print is 40 to 47 weeks out at expected values.
+     Metal 1.0 ($21,500). None has a firm ship date: the Scrap 1's roadmap says a June 2027 launch, the SnowPod
+     says 2027 and the Metal 1.0 gives none. With this run's 26–52 week estimate, first print is 40 to 47 weeks
+     out at expected values.
      None of the three documents a laser class or a chamber O₂ sensor.
-   - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 12 weeks. Only the
-     low ends of the new 120 V machines reach 4.6 weeks, and those depend on lead times their makers don't publish.
-2. **Assembling FT-1 beats every machine that arrives working, on both cost and time.** These figures come from the
-   optimizer's front, with the safety gate's steps after assembly added so they match this folder's time basis:
-   - The optimizer's knee (the Ø40 bed): about **$56,000 and 9.9 weeks**.
-   - The T3 bed, which makes three E8 bars a build: about **$67,000 and 10.5 weeks**.
+   - **Within 6 weeks**, nothing qualifies at expected values. The fastest machines take about 12 weeks. Low ends
+     get under 6 weeks only for the new machines whose makers publish no lead time (4.6 weeks, from an assumed
+     1-week lead) and for three used US units (5.5–5.8 weeks: the Mlab 200R, the DMP Dental 100 and the ProX DMP
+     200).
+2. **Assembling FT-1 is sooner than every machine you can buy, and cheaper than nearly all of them.** These
+   figures come from the optimizer's front, with the safety gate's steps after assembly added so they match this
+   folder's time basis:
+   - The optimizer's knee (the Ø40 bed, smaller bars): about **$56,000 and 9.9 weeks**. Only the Scrap 1, the
+     SnowPod and the Metal 1.0 cost less, and they are 40–47 weeks out.
+   - The T3 bed, which makes three E8 bars a build: about **$67,000 and 10.5 weeks**. Of the bought machines that
+     make E8 bars flat, only the Matrix SLM 120D costs less ($64,000, an Alibaba listing), and it takes 15.9
+     weeks. The X1 and the MX100 also cost less, but fit a bar only tilted.
    - The optimizer's own latest run puts the gate inside its schedule and books the field evaluation ahead
      (`00bcc3e`, run at 08:13 UTC with gate 1.5, reading this folder at `16038c8`). It gives the same order:
      - its knee is $66,000 and 5.7 weeks (3.6–13.8);
      - its fastest design that makes E8 bars (T3) is $73,000 and 6.2 weeks;
      - its only bought machine that passes the strict gate is the XM200G, at $143,500 and 16.9 weeks;
-     - if the makers' Class 1 reports are read, the MX100 PRO comes to $82,500 and 9.5 weeks.
+     - if the makers' Class 1 reports are read, its front adds the MX100 PRO ($82,500, 9.5 weeks), the Matrix SLM
+       120D, the ProX DMP 320, the ZRapid iSLM160, the Scrap 1 and the SnowPod.
 3. **The closest bought machine is the Mastrex MX120:** about **$73,000 all-in** ($63,000–93,000) and
    **12 weeks** (4.6–30.6).
    - It prints 3 of FT-1T3's 104 × 13 × 11 mm blanks flat, or 4 near-net bars a build.
@@ -40,18 +50,19 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
      ($31,000–105,000). That holds only if the maker's price claims, as
      [3DPrint.com](https://3dprint.com/320049/push-button-metal-fastform-sells-1000-lpbf-machines/) reported them,
      are right: "starts at $14,000" for the X1, and "the printer starts at $25,000". The article's author doubts both.
-     The maker lists no aluminum, and there is no US distributor.
+     The maker lists no aluminum, and no US office or distributor was found.
    - All three Mastrex figures depend on two things Mastrex hasn't published:
      - a lead time: 1 to 10 weeks is assumed;
      - Class 1 documents: see the next point.
-   - No aluminum process is published for any Mastrex machine: the literature check found no AlSi10Mg parameters or
+   - No aluminum process was found for any Mastrex machine: the literature check found no AlSi10Mg parameters or
      paper. Seller question 9 asks for them.
 4. **The safety gate passes only the Xact Metal XM200G on what its maker publishes.** It is
    [`gate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-safety-20261212/desktop-lpbf/pareto/safety/gate.py)
    1.7 (commit `97445c1`), run through its `bought_machine()` template.
    - **XM200G:** its sheet says "Class 1 laser product". It costs about $134,500 ($114,500–170,000) and takes
      19.4 weeks, because it ships in 11–12 weeks.
-   - **Every other machine fails three rules until its seller documents three things:**
+   - **Every other machine fails three rules until its seller documents three things** (kits and crowdfunded
+     machines fail a fourth, GAS-06, for the O₂ sensor):
 
      | Rule | What the seller must document |
      |---|---|
@@ -63,8 +74,10 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
      sensor that stops the laser.
    - The literature check (Edison) found no NRTL listing and no CDRH accession number for any of these machines. It
      reports Class 1 statements in the big makers' literature, but only from reviews, so they aren't credited here.
-   - **Field evaluation:** no compact machine has a UL 2011 listing, so every one needs the IFC 2024 §319.3.2 field
-     evaluation after installation, just as FT-1 does. The gate adds 5 weeks (2.5–14) after installation for the
+   - **Field evaluation:** no UL 2011 listing was found for any compact machine, so every one is costed with the
+     IFC 2024 §319.3.2 field evaluation after installation, just as FT-1 is. Edison reports UL claims by Xact Metal
+     and 3D Systems for some US configurations, but it found no directory record, and TÜV Rheinland's public
+     directory has no product certificate for Xact Metal or Mastrex. Xact question 3 asks for the listing mark. The gate adds 5 weeks (2.5–14) after installation for the
      field evaluation and the inspection.
 5. **Used machines cost about twice their asking price by the time they print.** The priced compact units come to
    **$101,000–147,000 all-in** and first print at **13.4–17.6 weeks**:
@@ -73,17 +86,20 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
    - TruPrint 1000, Romania: €75,000 or near offer.
    - Mlab 200R, Maryland: $44,000, sold untested.
 
-   The rest of the cost is import duty, air freight, rigging, a recommissioning visit, a software license transfer
-   and contingency, all estimates. US units are in hand soonest (29–33 days), but most US listings give no price.
+   The ProX DMP 100 in Wales (£75,000 fixed) comes to $182,000–190,500 and 14.3–18.6 weeks. The rest of the cost
+   is import duty, freight, rigging, a recommissioning visit, a software license transfer and contingency, all
+   estimates. US units are in hand soonest (29–33 days), but most US listings give no price.
 
    Seller and its marketplace record, service, software and aluminum for each listing are in
    [`out/used.md`](out/used.md):
-   - **Aluminum:** published AlSi10Mg work exists only for the Mlab cusing R and 200R and the EOSINT M 270
-     ([Martucci et al. 2021](https://doi.org/10.3390/ma14185171),
-     [Aktürk et al. 2021](https://doi.org/10.1016/j.jmrt.2021.11.062)). 3D Systems' compact DMP machines (the DMP
-     Dental 100 and the ProX DMP 100) don't list aluminum at all.
+   - **Aluminum:** published AlSi10Mg work was found only for the Mlab cusing R and 200R, the EOSINT M 270/M 280
+     family and the EOS M 100 ([Martucci et al. 2021](https://doi.org/10.3390/ma14185171),
+     [Aktürk et al. 2021](https://doi.org/10.1016/j.jmrt.2021.11.062),
+     [Khorasani et al. 2020](https://doi.org/10.1007/s00170-020-05361-3); all as cited by Edison, not read here).
+     Aluminum isn't confirmed on 3D Systems' compact DMP machines (the DMP Dental 100 and the ProX DMP 100): a
+     2021 review's material list for the DMP Flex 100 has none.
    - **Service:** EOS phases out M 100 support in September 2027 (EOS Store), about six months after an M 100 bought
-     now would first print. The ORLAS CREATOR is discontinued and has no maker service. A US M 270 was replaced "to
+     now would first print. Maker support for the ORLAS CREATOR is unclear (Edison). A US M 270 was replaced "to
      maintain compatibility with EOS service program requirements", so EOS may not service it.
    - **Software and inspection:** makers usually inspect a resold machine for a fee before they service it, and
      software licenses follow the serial number (Edison's summary of industry practice, without sources). Only the
@@ -94,7 +110,7 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
        Machinio, and GINDUMAC (the 2016 TruPrint 1000 in Serbia) has 4.33 stars from 3 reviews and Machinio's
        "Trusted Seller" badge.
      - The US dealers selling the M 270, DMP Dental 100 and ProX DMP 200 have listed on MachineTools.com for almost
-       22 years. The ProX DMP 320's seller has listed there for just over 1 year.
+       22 years. The ProX DMP 320's seller has listed there for over 1 year.
      - Two European sellers joined Machineseeker in 2026: the Mlab 100R's (which says the maker authorizes it) and
        the Romanian TruPrint 1000's. The Borken dealer (M 270, LASERTEC 30) has been registered since 2012 and has
        644 listings.
@@ -112,13 +128,16 @@ machine options is [`out/summary.md`](out/summary.md), and every cost line and t
      hardwired one (estimate: about $3,000 and 4 weeks).
    - **The XM200G and the ORLAS:** they can use 1PA-12 (120 V 20 A) if the MX120 isn't coming.
    - **The 230 V European machines:** they need 1PA-3,5, if it is free and they run at 208 V.
-   - **The 400 V three-phase machines** (M 270, M 280, SLM 125/280, ProX DMP 320) need a new feed and transformer,
-     about $20,000 expected. Those with published sizes are wider than a 36 in. door.
+   - **The 400 V three-phase machines** (M 270, M 280, SLM 125/280, ProX DMP 320, LASERTEC 30 SLM) need a new
+     feed and transformer, about $20,000 expected. Those with known sizes are wider than a 36 in. door.
    - **Weight:** every machine over 300 kg is heavier than the atomizer and needs the floor's rating. That includes
      the XM200G (380 kg), the EOS M 100 (about 575 kg), the TruPrint 1000 (705 kg) and the Mlab (700 kg).
 
-**What would put a bought machine on the front:** the MX120 is the only candidate. The table below changes one
-assumption at a time ([`out/whatif.md`](out/whatif.md)); every case assumes Mastrex sends the Class 1 documents.
+**What would put a bought machine ahead of FT-1T3 on time:** the MX120 and the MX100 PRO are the closest (the
+same price and weeks; the table uses the MX120). The Matrix SLM 120D already costs $3,000 less than FT-1T3 but
+takes 5.4 weeks longer, so it stays on a front that includes FT-1 only for someone who puts cost first. The
+table below changes one assumption at a time ([`out/whatif.md`](out/whatif.md)); every case assumes Mastrex sends
+the Class 1 documents.
 FT-1T3 is about $67,000 and 10.5 weeks on the same basis (8.0 weeks if its field evaluation is also booked ahead).
 
 | MX120 case | All-in, expected | First print, weeks (low / exp / high) | Against FT-1T3 |
@@ -142,7 +161,7 @@ whether the machine makes E8 bars. In `options.csv` it is `on_front` / `on_front
 `function_metrics`. The optimizer combines it with the other areas.
 
 The optimizer's run at `c204d4e` read this folder's first `options.csv` (`f57fc92`). That file marked 21 used and
-refurbished machines Class 1 without a source, and four of them reached the optimizer's front: the ProX DMP 200,
+refurbished rows (15 listings) Class 1 without a source, and four of them reached the optimizer's front: the ProX DMP 200,
 the Mlab 200R, the SLM 125 HL and the ProX DMP 320. As documented, each fails the gate (LAS-03, LAS-07, LAS-13)
 until its seller sends the Class 1 report. The optimizer's run at `00bcc3e` read this folder at `16038c8`, after
 the fix, and all four left its strict front: the XM200G is the only bought machine there.
@@ -167,17 +186,21 @@ Two more things about how the optimizer reads this folder:
 | `K-SNOWPOD` SnowPod (Kickstarter), 200 W, 80 × 80 × 100 mm | $17,500 ($12,000–30,000) | 46.3 (28.9–74.6) | tilted 17° only | passes once documented, with an O₂ sensor | if documented |
 | *Reference: FT-1 assembled, the optimizer's knee* | *$56,000 ($44,500–68,000)* | *9.9 (6.0–22.3)* | *Ø40 bed: smaller bars* | *passes (baseline)* | *(other areas)* |
 
-Cheapest per kind, off the front:
+The cheapest machines off the front, under $120,000 expected (all 44 options are in [`out/summary.md`](out/summary.md)):
 
-| Option | All-in, expected (low–high) | First print, weeks | E8 bars | Machine in hand |
+| Option | All-in, expected (low–high) | First print, weeks | E8 bars a build | Machine in hand |
 |---|---|---|---|---|
+| `N-RITON-MLAB` Riton MLAB (China), 250 W, Ø100 × 80 mm, $65,000 list from a US dental dealer | $91,500 ($79,500–113,500) | 12.0 | tilted 22° | 44 days |
 | `U-MLAB100R-CZ` Mlab 100R 2021, 800 h, €40,000 fixed (ocean / air) | $101,000 / $105,000 | 17.6 / 13.4 | 1 / 2 / 0 | 70 / 40 days |
-| `U-EOSM100D-BA` EOS M 100 Dental 2016, €45,000 or near offer (ocean / air) | $102,500 / $106,500 | 17.6 / 13.4 | tilted 22° | 70 / 40 days |
+| `U-ORLAS-DE` ORLAS CREATOR 2018, price on request (ocean / air) | $102,000 / $106,000 | 19.1 / 14.9 | upright only (0 / 0 / 48) | 74 / 44 days |
 | `U-DMPD100-US` 3D Systems DMP Dental 100 2018, US, price on request | $102,000 ($49,500–184,500) | 13.4 | 2 / 4 / 0 | 33 days |
+| `U-EOSM100D-BA` EOS M 100 Dental 2016, €45,000 or near offer (ocean / air) | $102,500 / $106,500 | 17.6 / 13.4 | tilted 22° | 70 / 40 days |
 | `U-MLAB200R-US` Mlab cusing 200R, Baltimore, $44,000, sold untested | $106,000 ($74,000–166,000) | 13.7 | 2 / 4 / 0 | 29 days |
-| `U-TP1000-RO` TruPrint 1000 2022, 5,000 h, €75,000 or near offer (ocean / air) | $143,500 / $147,000 | 17.6 / 13.4 | tilted 25° | 70 / 40 days |
-| `N-EOSM100R` EOS M 100 refurbished by EOS (2017 demo), price on request | $147,500 ($98,500–210,000) | 13.9 | tilted 22° | 58 days |
-| `N-MYSINT100` Sisma MYSINT100 with the RM pack (US) | $146,000 ($124,500–197,000) | 12.0 | tilted 22° | 44 days |
+| `U-TP1000-RS` TruPrint 1000 2016, 8,000 h, Serbia, price on request (ocean / air) | $114,500 / $118,500 | 19.1 / 14.9 | tilted 25° | 74 / 44 days |
+| `U-EOSM270-US` EOSINT M 270 2007, US, price on request (250 mm, 400 V) | $116,500 ($62,000–197,500) | 17.6 | 15 / 19 / 513 | 33 days |
+
+The Romanian TruPrint 1000 (€75,000, $143,500), the US-sold Sisma MYSINT100 ($146,000) and the maker-refurbished
+EOS M 100 ($147,500) cost more.
 
 ## How the safety gate is applied
 
@@ -187,8 +210,8 @@ weeks here as 1.6 did. For each machine it runs
 `gate.bought_machine()` twice:
 
 - **As documented.** `class1_certified` is true only where the maker's own sheet says Class 1. That was read for the
-  XM200G only. A first pass here had also marked the used EOS, Concept Laser, 3D Systems, TRUMPF, SLM and Renishaw
-  machines Class 1 without a source; those entries are now "not read: ask the seller".
+  XM200G only. A first pass here had also marked the used EOS, Concept Laser, 3D Systems, TRUMPF, SLM, Renishaw and DMG
+  MORI machines Class 1 without a source; those entries are now "not read: ask the seller".
   - A commercial machine gets the template's default credit for its own chamber O₂ sensor.
   - A kit or crowdfunded machine gets that credit only if an O₂ figure is published.
 - **If documented.** `class1_certified` and the O₂ sensor are true. This is the verdict once the seller answers the
@@ -235,8 +258,8 @@ works from [`day0/cb154-facility.md`](../../fast-track/day0/cb154-facility.md):
 | Fits a 36 in. door, under 80 in. tall, no heavier than the atomizer | MX100, MX100 PRO, MX120, Riton MLAB, FastForm X1, Scrap 1, SnowPod |
 | Fits the door, heavier than the atomizer (ask for the floor rating) | XM200G 380 kg, MPRINT 440 kg, MYSINT100 650 kg, Mlab 100R/200R 700 kg, TruPrint 1000 705 kg, ORLAS 350 kg, metalONE 315 kg |
 | Fits the door but taller than 80 in. (tilt in or remove parts) | EOS M 100 (2,250 mm, about 575 kg), xBUILD 1000 (2,050 mm, 900 kg) |
-| Wider than a 36 in. door | EOS M 270 and M 280 (1,050–1,070 mm), DMP Dental 100 (1,210 mm), SLM 125 HL (1,100 mm), ZRapid iSLM160 (1,100 mm) |
-| Size not published | Matrix SLM 120D, Metal 1.0, ProX DMP 100/200/320, LASERTEC 30 SLM, SLM 280HL |
+| Wider than a 36 in. door | EOS M 270 (1,050 mm) and M 280 (about 1,070 mm, estimated), DMP Dental 100 (1,210 mm), SLM 125 HL (1,100 mm), ZRapid iSLM160 (1,100 mm) |
+| Size not published | Matrix SLM 120D, Metal 1.0, ProX DMP 100/200/320, LASERTEC 30 SLM, SLM 280HL; Fusion S (600 mm wide, height and weight not published) |
 
 ## Machines checked but not costed
 
@@ -247,14 +270,17 @@ The research passes and the marketplace reads found 36 machines and listings tha
   - Europe: Aconity's MINI and MICRO, AltForm's (ex-Prima Additive) Print Sharp 100, and DMG MORI's LASERTEC 12 SLM.
   - US: 3D Systems' DMP Flex 200.
   - China: Farsoon's FS191M, Eplus3D's EP-M150, BLT's S210 and A160, ZRapid's iSLM80P, HBD's 150, Han's Laser's
-    HANS M100, Laseradd's DiMetal-100 and Thunder Laser's SLM-175.
+    HANS M100, Laseradd's DiMetal-100, Thunder Laser's SLM-175, Beijing Longyuan's AFS-M120 and Wuhan Huake's
+    HK M125 (whose site looks abandoned).
   - India: INTECH's iFusion150 and amace's STLR-120.
 
-  None of these is published for 120 V. Every one that gives a supply needs 220–240 V single-phase or three-phase.
+  None of these is published for 120 V. Every one that gives a supply needs 200–240 V single-phase or
+  three-phase.
 - **Not current:** Xact Metal's XM200C and XM200S, Prima's Print Sharp 150, Farsoon's FS121M and 3D Systems' DMP Flex
   100. The XM200C ran on 120 V and started at $65,000 in 2021, so a demo or used one is worth asking Xact about.
-- **Three-phase or over $150,000:** Kurtz Ersa's ALPHA 140 (400 V), Open Additive's PANDA ($199,000 in 2020), One
-  Click Metal's MPRINTpro ($149,000), and Sodick's and Matsuura's smallest machines. A used Phenix ProX 300 in France
+- **Three-phase or about $150,000 and up:** Kurtz Ersa's ALPHA 140 (400 V), Open Additive's PANDA ($199,000 in
+  2020), One Click Metal's MPRINTpro ($149,000, 220–240 V; the costed 200 W MPRINT already comes to $222,500
+  all-in), and Sodick's and Matsuura's smallest machines. A used Phenix ProX 300 in France
   (2015, 33,105 hours, EUR 55,000) runs on 400/480 V and draws 15 kW.
 - **Unverified marketplace listings:**
   - Matrix's SLM-HM150, $37,500–41,500;
@@ -312,25 +338,27 @@ found had sold, and no used MYSINT100 or XM200G was listed. No used research LPB
 ## What the literature check added
 
 Edison's LITERATURE_HIGH task ([`edison/commercial-machines/`](edison/commercial-machines): query, answer,
-references and the full trajectory) ran from 08:04 to 08:21. It worked from papers and reviews. It did not reach the
-makers' site guides, the NRTL directories or the FDA accession database, so it fills gaps but settles none of the
-seller questions.
+references and the full trajectory) started at 08:04. Its trajectory's last step is at 08:13, and the files were
+fetched at 08:21. Paper authors' e-mails and a phone number quoted in the trajectory are redacted. It worked from
+papers and reviews. It did not reach the makers' site guides, the NRTL directories or the FDA accession database,
+so it fills gaps but settles none of the seller questions.
 
 - **NRTL listings: none found for any of these machines.** That matches this run's `ul2011 = none found`, so the
   field evaluation stays on every machine. Some US-configured EOSINT M 270s were reportedly ETL-marked, so a used
   M 270 or M 280 seller should be asked what marks are on the nameplate.
 - **Class 1:** Edison reports Class 1 statements in the literature of EOS, TRUMPF, Concept Laser, 3D Systems, Xact
   Metal, Renishaw and One Click Metal. It infers them from reviews, though, and it found no CDRH accession number for
-  any machine. It found no Class 1 statement for the Mastrex machines, the MYSINT100 or the ORLAS, and the Scrap 1 is
-  not Class 1 as supplied. So the gate here still credits Class 1 only to the XM200G, whose data sheet was read. For
+  any machine. It found no Class 1 statement for the Mastrex machines, the MYSINT100 or the ORLAS, and it infers, without
+  a source, that the Scrap 1 is not Class 1 as supplied. So the gate here still credits Class 1 only to the XM200G, whose data sheet was read. For
   the big makers' used machines the documents probably exist; the question is whether the seller still has the manual
   and the laser-product report.
 - **Interlock PL and window OD:** none found for any machine.
 - **Aluminum** is now `aluminum` in `function_metrics` and a column in [`out/summary.md`](out/summary.md). Each
   machine gets a level: published, maker lists, other Al, not listed, not found or not checked.
-  - Published AlSi10Mg work: the Mlab cusing R and 200R, and the EOSINT M 270.
-  - On the maker's list, according to reviews: the XM200G, the TruPrint 1000 and the EOS M 100.
-  - No aluminum on 3D Systems' compact DMP list.
+  - Published AlSi10Mg work: the Mlab cusing R and 200R, the EOSINT M 270/M 280 family, and the EOS M 100 (from a
+    2020 review and a 2018 thesis). All as cited by Edison; the papers weren't read here.
+  - On the maker's list, according to reviews: the XM200G and the TruPrint 1000.
+  - Not confirmed on 3D Systems' compact DMP machines: a 2021 review's DMP Flex 100 material list has no aluminum.
   - Nothing found for the Mastrex machines, the ORLAS, the MPRINT (nitrogen by default) or the Scrap 1.
   - The MYSINT100 listing says its RM pack (a glovebox, under 100 ppm O₂) is needed for aluminum.
 - **Used market:** Edison's industry figures, given without sources, are $5,000–25,000 for recommissioning, licenses
@@ -340,7 +368,8 @@ seller questions.
 - **Lead times:** Edison's trade figures, also without sources, are 8–16 weeks to ship for the big makers' compact
   machines and 4–8 weeks for the XM200G. This run keeps the XM200G's 11–12 weeks, read from its reseller.
 - **Where Edison is wrong or out of date:**
-  - It gives the XM200G as 100 W and 125 mm on 208–240 V. Those look like the older XM200C's figures. Xact's 2025 data
+  - It gives the XM200G as 100 W and 125 mm on 208–240 V. The power and size look like the older XM200C's, but
+    the XM200C took 100–120 or 200–240 V, so the supply matches neither. Xact's 2025 data
     sheet gives 200 W, 150 mm and 100–120 or 200–240 V, and Edison's own "3.38 dm³" matches 150 mm.
   - It puts the Mastrex at $14,000–18,000 without a source, against Mastrex's published $39,000 and $49,000.
   - It says any 70 × 70 mm plate takes a sub-size E8 bar. `bars.py` finds that a 70 × 70 × 80 mm build fits one only
@@ -375,7 +404,8 @@ seller questions.
 
 1. What are today's lead time and price for a 1 × 200 W (or 400 W) configuration that runs on 120 V?
 2. Please send the Class 1 documents behind the data sheet's statement, plus the interlock PL and the window OD.
-3. Does the machine have an NRTL listing? Will Xact support a field evaluation?
+3. Does the machine have an NRTL listing (UL 2011 or UL 61010-1)? Please send the listing mark and file number.
+   If it has none, will Xact support a field evaluation?
 4. Are there demo or refurbished units with a warranty? A 2024 single-laser XM200G and a 2025 XM200G2 in South Elgin,
    IL, were listed and have ended. Is a demo or used XM200C available? It ran on 120 V, had a 127 mm cube build (7
    blanks a build) and started at $65,000 in 2021.
@@ -457,7 +487,8 @@ All figures are low / expected / high:
   | Two-pole 208/240 V | $500 / 2,500 / 5,500 | 7 / 28 / 56 |
   | 400 V three-phase, with a transformer | $12,000 / 20,000 / 35,000 | 42 / 70 / 120 |
 
-  All estimates. They bracket the controls run's circuit plans
+  All estimates. The 120 V 20 A row allows for 1PA-12 being free, so it starts at $0. Compare the controls run's
+  circuit plans
   ([`controls/options.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/pareto-controls-20261212/desktop-lpbf/pareto/controls/options.csv)):
   - a new 120 V 20 A circuit: $800 / 2,000 / 4,000, in 14 / 28 / 56 days (EL-CIRC-A);
   - 1PA-3,5 at 208 V with its Type F receptacle changed to a 6-20R: $300 / 600 / 1,200, in 7 / 14 / 28 days
@@ -469,8 +500,8 @@ All figures are low / expected / high:
   - New machine: $0 / 2,500 / 8,000, plus 30–80 BYU hours.
   - Used machine, recommissioning visit by the maker or an independent technician: $5,000 / 10,000 / 18,000, and
     60–160 h.
-  - Extra for a used machine that is untested or whose condition isn't stated: +$6,000 / +25,000 at the expected
-    / high ends if sold untested, and half that if the condition isn't stated.
+  - Extra for a used machine sold untested: +$6,000 / +25,000 at the expected / high ends, and +14 / +60 days.
+    If the listing doesn't state the condition: +$3,000 / +15,000 and +7 / +40 days.
   - Kit: 60–200 h.
   - All estimates.
 - **Software:** $0 / 8,000 / 20,000 to transfer the license of a used machine; $0 / 0 / 3,000 for a new one
@@ -491,8 +522,10 @@ All figures are low / expected / high:
 Dec 24, 25 and 31, Jan 1 and Jan 18 (as in `fast-track/flat/schedule_flat.py`), plus Feb 15. The steps:
 
 - **Machine in hand** (the `lead_days` columns):
-  - Purchasing: 3–14 days in the US, 10–30 days for a foreign seller.
-  - The seller's lead time. Where it is published, that figure is used. A new machine without one takes
+  - Purchasing: 3 / 7 / 14 days for a new machine in the US, 5 / 10 / 21 for a used one, 10 / 15 / 30 for a
+    foreign seller, and 1 / 3 / 7 for a crowdfunding pledge.
+  - The seller's lead time. Where it is published, that figure is used, with 2 weeks added at the high end. A
+    new machine without one takes
     1 / 4 / 10 weeks. A used one takes 5–20 days to crate, or 7–30 days if the listing has no price.
   - Transit: 3–10 days in the US; air 7–20 days; ocean 30–60 days.
   - Delivery to the room: 1–7 days.
@@ -535,8 +568,10 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 
 ## Limits
 
-- **This run's web-search allowance ran out at 07:09 UTC**, used up by its two research passes on new machines.
-  Later reads went only to known pages and to marketplaces' own catalogs, through the lab Pi rig (exit AS6510, BYU).
+- **This run's web-search allowance ran out at 07:09 UTC**, used up by its two research passes on new machines
+  and three narrower follow-ups. Later reads went only to known pages, marketplaces' own catalogs and one
+  certificate directory, through the lab Pi rig (exit AS6510, BYU), except the FastForm X1's maker page and
+  press article, read with WebFetch at 08:32.
   So the used-frame search and a check of each maker's Class 1 statement weren't done. The Edison literature check
   covered part of that gap (see [What the literature check added](#what-the-literature-check-added)), but it reached
   no maker documents or directories.
@@ -549,8 +584,9 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
   - Many US used listings give no price. Several listings had ended or returned 404 when opened
     ([`reads.csv`](reads.csv)).
 - **Prices on request:** 12 listings (16 rows, counting the air and ocean variants) use this run's bands. The new
-  machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller) and the crowdfunding
-  dates.
+  machines' lead times are not published except the XM200G's (11–12 weeks, from its reseller), the ZRapid
+  iSLM160's (about a month, listing) and the Matrix SLM 120D's (31 days, listing). The crowdfunding lead times
+  (26–52 weeks) are this run's estimates.
 - **Not modeled:** what a used machine is really in, its parts and its interlocks. The untested and "not stated"
   allowances are guesses. Every machine's O₂ figure and argon use are what was published; most publish neither.
 - **Assumptions to measure:** the door (36 × 80 in.), the floor rating, and 1PA-3,5's voltage and breaker.
