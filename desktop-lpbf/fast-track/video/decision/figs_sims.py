@@ -276,7 +276,7 @@ def slides():
                     bands=[(LIFT[0], LIFT[1], f"powder can start to lift: {LIFT[0]} to {LIFT[1]} Pa", "#fdecc4")]),
         beats=_beats("gas"),
         narration=[
-            "Third, the gas over the bed, from OpenFOAM, version 2406: a steady simulation of argon at room "
+            "Third, the gas over the bed, from OpenFOAM, version twenty-four oh six: a steady simulation of argon at room "
             "temperature, with the k-omega SST turbulence model. The whole box is modeled in 3D from the CAD, and "
             "the bed is a smooth, cold wall with no powder on it. The argon flows at 27 liters a minute over the "
             "40 millimeter bed, and 86 over the three-bar bed.",

@@ -408,14 +408,19 @@ def power_ladder(rows, marks=(), xlim=(0, 560), xlabel="", note=None, left=0.17)
                  (r["lo"], r["hi"], T.ACCENT, f"usable: {r['lo']:.0f}–{r['hi']:.0f} W"),
                  (r["hi"], r["keyhole"], T.BLUE_LIGHT, "margin"),
                  (r["keyhole"], xlim[1], T.MUTED, "keyholing")]
+        aw = ax.get_position().width * _W()
         for x0, x1, color, name in zones:
             if x1 - x0 <= gap:
                 continue
             ax.barh(i, x1 - x0 - gap, left=x0 + gap / 2, height=h, color=color, lw=0, zorder=2)
-            if (x1 - x0) / (xlim[1] - xlim[0]) > 0.11:
+            wt = "semibold" if color == T.ACCENT else "regular"
+            zone_px = (x1 - x0) / (xlim[1] - xlim[0]) * aw
+            if T.font(34, wt).getlength(name) + 12 <= zone_px:            # the name fits under its zone
                 ax.text((x0 + x1) / 2, i + h / 2 + 0.07, _t(name), ha="center", va="top", fontsize=FS, color=T.INK,
-                        fontweight="semibold" if color == T.ACCENT else "regular", zorder=5,
-                        bbox=dict(facecolor=T.SURFACE, edgecolor="none", pad=3))
+                        fontweight=wt, zorder=5, bbox=dict(facecolor=T.SURFACE, edgecolor="none", pad=3))
+            elif color == T.ACCENT:                                          # the usable range goes above the bar
+                ax.text((x0 + x1) / 2, i - h / 2 - 0.07, _t(name), ha="center", va="bottom", fontsize=FS,
+                        color=T.INK, fontweight=wt, zorder=5, bbox=dict(facecolor=T.SURFACE, edgecolor="none", pad=3))
     ax.set_yticks(range(n))
     ax.set_yticklabels([_t(r["label"]) for r in rows], fontsize=FS_BIG, color=T.INK, fontweight="semibold")
     for x, text in marks:
@@ -557,7 +562,8 @@ def ranges_above(rows, xlim, ticks=None, tick_labels=None, marks=(), xlabel="", 
     return _png(fig)
 
 
-def bars_above(rows, xlim, ticks=None, marks=(), xlabel="", pitch=112, top=0.90, bottom=None, label_min_x=None):
+def bars_above(rows, xlim, ticks=None, marks=(), xlabel="", pitch=112, top=0.90, bottom=None, label_min_x=None,
+               tick_labels=None):
     """Bars from zero with each row's name above its bar (rows: label, sub, value, text, emph)."""
     n = len(rows)
     fig = _fig()
@@ -572,6 +578,8 @@ def bars_above(rows, xlim, ticks=None, marks=(), xlabel="", pitch=112, top=0.90,
     _names_above(ax, rows)
     if ticks is not None:
         ax.set_xticks(ticks)
+        if tick_labels is not None:
+            ax.set_xticklabels([_t(x) for x in tick_labels])
     for x, text in marks:
         ax.axvline(x, color=T.INK, lw=2, zorder=3)
         ax.text(x, -0.55, _t(text), ha="center", va="bottom", fontsize=FS, color=T.INK, fontweight="semibold")

@@ -271,6 +271,8 @@ def k_image(img, spec):
     if chips:                                    # a row of chips under the image, centered: never over its text
         gap, pad = 18, 18
         ws = [width(c, 34, "medium") + 2 * pad for c in chips]
+        if sum(ws) + gap * (len(chips) - 1) > x1 - x0:
+            raise ValueError(f"{_CUR['slide']}: the chips are wider than the slide: {chips}")
         x = (x0 + x1 - sum(ws) - gap * (len(chips) - 1)) // 2
         yy = y1 + (88 if cap else 22)
         for c, w_ in zip(chips, ws):
@@ -316,7 +318,8 @@ def k_tiles(img, spec):
     for i, t in enumerate(tiles):
         tx = x0 + i * (tw + gap)
         hl = t.get("highlight")
-        d.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=18, fill=T.BLUE_LIGHT if hl else T.WASH)
+        d.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=18,
+                            fill=t.get("fill") or (T.BLUE_LIGHT if hl else T.WASH))
         put(d, (tx + 32, ty + 30), t["label"], 36, "medium", fill=T.INK2, max_w=tw - 64)
         vpx = fit_px(t["value"], "semibold", tw - 64, (96, 84, 72, 64, 56, 48))
         put(d, (tx + 32, ty + 150), t["value"], vpx, "semibold")
@@ -362,8 +365,14 @@ def k_table(img, spec):
         ry = y0 + head_h + i * rh
         if hr is None or i not in (hr, hr + 1):
             d.line([x0, ry, x1, ry], fill=T.GRID, width=1)
-        put(d, (x0, ry + (rh - px) // 2 - 4), row["label"], px, "semibold" if i == hr else "medium",
-            fill=T.INK if i == hr else T.INK2)
+        lw_, lf = ("semibold" if i == hr else "medium"), (T.INK if i == hr else T.INK2)
+        if row.get("sub"):                       # a name and a gray line under it (a configuration's parts route)
+            if width(row["label"], px, lw_) > lab_w - 20 or width(row["sub"], 34, "regular") > lab_w - 20:
+                raise ValueError(f"{_CUR['slide']}: row label too wide for its column: {row['label']!r}")
+            put(d, (x0, ry + rh // 2 - px - 4), row["label"], px, lw_, fill=lf)
+            put(d, (x0, ry + rh // 2 + 6), row["sub"], 34, "regular", fill=T.INK2)
+        else:
+            put(d, (x0, ry + (rh - px) // 2 - 4), row["label"], px, lw_, fill=lf)
         for j, cell in enumerate(row["cells"]):
             txt, mark = (cell if isinstance(cell, (tuple, list)) else (cell, None))
             cx = x0 + lab_w + j * cw + cw // 2
@@ -401,7 +410,9 @@ def k_split(img, spec):
     src = Image.open(spec["path"])
     if spec.get("crop"):
         src = src.crop(tuple(spec["crop"]))
-    paste_fit(img, src, (x0, y0, split - 30, y1), border=spec.get("border", False), align="left")
+    r = paste_fit(img, src, (x0, y0, split - 30, y1), border=spec.get("border", False), align="left")
+    if spec.get("stage"):                        # the machine's stage, named on its render
+        chip(d, (r[0] + 16, r[1] + 16), spec["stage"], px=36, fill=T.INK, ink=T.SURFACE, weight="semibold")
     y = y0 + spec.get("top", 60)
     for f in spec["facts"]:
         if f.get("label"):

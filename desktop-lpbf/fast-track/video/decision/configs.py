@@ -185,8 +185,13 @@ def build():
                  "E": "new PRC 500 W", "F": "used 400 W"}[c["id"]]
         c["laser_long"] = laser
         # follow-up on PR 378 (2026-12-12): every configuration named with its machine as well as its letter
-        c["label"] = f"{c['id']}: {c['stage']}, {laser}"
-        c["sub"] = c["route_s"] + (" · the plan" if c["id"] == PLAN else "")
+        # (F's name carries the cube, so its laser moves to the gray line to keep its rows one line wide)
+        if c["id"] == "F":
+            c["label"] = f"{c['id']}: {c['stage']}"
+            c["sub"] = f"{laser}, {c['route_s']}"
+        else:
+            c["label"] = f"{c['id']}: {c['stage']}, {laser}"
+            c["sub"] = c["route_s"] + (" · the plan" if c["id"] == PLAN else "")
         c["full"] = f"{c['id']}: {c['stage']}, {laser}, {c['route_s']}"
     return out
 
@@ -241,7 +246,7 @@ def shown_md():
     configuration is, its cost, its first-coupon dates, and the performance table's columns)."""
     import figs_process
     cs = build()
-    perf = {r["label"].split()[0]: r["cells"] for r in figs_process.config_slides(cs)[0]["spec"]["rows"]}
+    perf = {r["id"]: r["cells"] for r in figs_process.config_slides(cs)[0]["spec"]["rows"]}
 
     def txt(c):
         return c[0] if isinstance(c, tuple) else c

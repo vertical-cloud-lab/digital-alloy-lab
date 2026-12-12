@@ -314,35 +314,44 @@ M["hours"] = dict(
 )
 
 M["gantt"] = dict(
-    ref="flat/schedule_flat.py (critical path) · flat/out/schedule_flat.json",
+    ref="flat/schedule_flat.py on cad/ft_progression.py's task network · flat/out/schedule_flat.json",
     beats=[
         dict(head="How it is computed", items=[
-            item("Tool", "flat/schedule_flat.py: a critical-path network over BYU working days, closed Dec 24 to "
-                         "Jan 1"),
-            item("Case", "B: FT-1, used 400 W, flat parts at rush, two people, expected shop hours"),
-            item("Approvals", "laser registration, powder review and the circuit: 1 to 15 working days", est=True),
+            # flat/schedule_flat.py:1-9, HOLIDAYS at :32-33 (acadcalendar.com, not confirmed with BYU HR)
+            item("Tool", "flat/schedule_flat.py: the critical path through the task network, over BYU working "
+                         "days; Dec 24–25 and Dec 31–Jan 1 off"),
+            item("Case", "B: FT-1, used 400 W, flat parts at rush; order Mon Dec 14; two people"),
+            # fast_track.py:661-664 (estimates)
+            item("Approvals", "laser registration and powder review 5 to 15 working days; the new circuit 3 to 15",
+                 est=True),
+            # cad/ft_progression.py:70-100
+            item("Steps", "each commissioning step 1 to 5 working days", est=True),
         ]),
         dict(head="How to read it", items=[
-            item("Rows", "tasks; blue is the critical path, gray has slack"),
-            item("Thin gray", "the late end, if approvals and the circuit take three weeks each"),
-            item("Shading", "BYU closed; the black line is three weeks from the order"),
+            item("Rows", "tasks, in the order they finish"),
+            item("Blue", "the critical path; gray tasks have slack"),
+            item("Dates", "the early end, then the late end"),
+            item("Thin gray", "the late end: every order, approval and step at the long end of its range"),
+            item("Shading", "BYU closed; the black line is 3 weeks from the order"),
         ]),
     ],
-    sources=[("Schedule with flat parts", "flat/out/schedule_flat.json")],
+    sources=[("Schedule with flat parts", "flat/out/schedule_flat.json"),
+             ("Task network and durations", "cad/ft_progression.py")],
 )
 
 M["first-coupons"] = dict(
-    ref="flat/schedule_flat.py · flat/out/schedule_flat.json (first_coupons_dates_by_run)",
+    ref="flat/schedule_flat.py · flat/out/schedule_flat.json (first coupons by run)",
     beats=[
         dict(head="How it is computed", items=[
-            item("Tool", "the same schedule run for each parts route and crew"),
+            item("Tool", "the same schedule, run for each parts route and crew"),
+            item("Laser", "B's used 400 W, arriving in the first week"),
             item("Hours", "expected shop hours to the high estimate", est=True),
             item("Approvals", "at their early end"),
         ]),
         dict(head="How to read it", items=[
             item("Bars", "first coupons, from the expected to the high estimate"),
-            item("Blue", "flat parts with two people"),
-            item("Line", "three weeks from the order"),
+            item("Blue", "flat parts with two people: configuration B"),
+            item("Line", "3 weeks from the order"),
         ]),
     ],
     sources=[],
