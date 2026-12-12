@@ -1,0 +1,25 @@
+1. (werner2019safedrivecontrols pages 9-12): C Werner, H Zilligen, B Köhler, and R Apfeld. Safe drive controls with frequency inverters. Unknown journal, 2019.
+
+2. (iyenghar2025cleverhansin pages 71-73): Padma Iyenghar. Clever hans in the loop? a critical examination of chatgpt in a human-in-the-loop framework for machinery functional safety risk analysis. Eng, 6:31, Feb 2025. URL: https://doi.org/10.3390/eng6020031, doi:10.3390/eng6020031. This article has 30 citations.
+
+3. (iyenghar2025cleverhansin pages 73-75): Padma Iyenghar. Clever hans in the loop? a critical examination of chatgpt in a human-in-the-loop framework for machinery functional safety risk analysis. Eng, 6:31, Feb 2025. URL: https://doi.org/10.3390/eng6020031, doi:10.3390/eng6020031. This article has 30 citations.
+
+4. (poisson2016designofa pages 8-11): Pascal Poisson, Yuvin Chinniah, and Sabrina Jocelyn. Design of a safety control system to improve the verification step in machinery lockout procedures: a case study. Reliab. Eng. Syst. Saf., 156:266-276, Dec 2016. URL: https://doi.org/10.1016/j.ress.2016.07.016, doi:10.1016/j.ress.2016.07.016. This article has 18 citations.
+
+5. (iyenghar2025cleverhansin pages 61-63): Padma Iyenghar. Clever hans in the loop? a critical examination of chatgpt in a human-in-the-loop framework for machinery functional safety risk analysis. Eng, 6:31, Feb 2025. URL: https://doi.org/10.3390/eng6020031, doi:10.3390/eng6020031. This article has 30 citations.
+
+6. (iyenghar2025cleverhansin pages 70-71): Padma Iyenghar. Clever hans in the loop? a critical examination of chatgpt in a human-in-the-loop framework for machinery functional safety risk analysis. Eng, 6:31, Feb 2025. URL: https://doi.org/10.3390/eng6020031, doi:10.3390/eng6020031. This article has 30 citations.
+
+7. (trojanek2019laserfacilitysafety pages 1-2): P TROJANEK, M REHAKOVA, and P CRHA. Laser facility safety control system. Unknown journal, 2019.
+
+8. (trojanek2019laserfacilitysafety pages 3-5): P TROJANEK, M REHAKOVA, and P CRHA. Laser facility safety control system. Unknown journal, 2019.
+
+9. (poisson2016designofa pages 11-13): Pascal Poisson, Yuvin Chinniah, and Sabrina Jocelyn. Design of a safety control system to improve the verification step in machinery lockout procedures: a case study. Reliab. Eng. Syst. Saf., 156:266-276, Dec 2016. URL: https://doi.org/10.1016/j.ress.2016.07.016, doi:10.1016/j.ress.2016.07.016. This article has 18 citations.
+
+10. (poisson2016designofa media 302c831c): Pascal Poisson, Yuvin Chinniah, and Sabrina Jocelyn. Design of a safety control system to improve the verification step in machinery lockout procedures: a case study. Reliab. Eng. Syst. Saf., 156:266-276, Dec 2016. URL: https://doi.org/10.1016/j.ress.2016.07.016, doi:10.1016/j.ress.2016.07.016. This article has 18 citations.
+
+11. (iyenghar2025cleverhansin pages 129-133): Padma Iyenghar. Clever hans in the loop? a critical examination of chatgpt in a human-in-the-loop framework for machinery functional safety risk analysis. Eng, 6:31, Feb 2025. URL: https://doi.org/10.3390/eng6020031, doi:10.3390/eng6020031. This article has 30 citations.
+
+12. (iyenghar2025cleverhansin pages 127-129): Padma Iyenghar. Clever hans in the loop? a critical examination of chatgpt in a human-in-the-loop framework for machinery functional safety risk analysis. Eng, 6:31, Feb 2025. URL: https://doi.org/10.3390/eng6020031, doi:10.3390/eng6020031. This article has 30 citations.
+
+13. (iyenghar2025cleverhansin pages 52-53): Padma Iyenghar. Clever hans in the loop? a critical examination of chatgpt in a human-in-the-loop framework for machinery functional safety risk analysis. Eng, 6:31, Feb 2025. URL: https://doi.org/10.3390/eng6020031, doi:10.3390/eng6020031. This article has 30 citations.
