@@ -625,7 +625,9 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
 3. Its back-reflection tolerance, and whether an isolator can be fitted to the affixed collimator (and its effect on
    beam size and M²).
 4. Interface details: interlock loops, emission-on and fault outputs, and the analog 0–10 V and gate inputs on the
-   rear (the YLR guide's §5 checks in [`control/README.md`](../../fast-track/control/README.md)).
+   rear (the YLR guide's §5 checks in [`control/README.md`](../../fast-track/control/README.md)). With these, the
+   controls run's question (its `CTL-OUT-IPG`): the ISO 13849-1 category and PFHD of the two interlock loops, and
+   whether the laser's mains may be cut at each lid opening.
 5. Whether the YLM-300/400-AC modules are still sold for 48 V, and at what price and lead time.
 
 **SPI / TRUMPF (QUBE AC 300, TruFiber 300 P compact):** price and lead time, the collimator options for a 5 mm
