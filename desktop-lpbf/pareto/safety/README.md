@@ -6,7 +6,7 @@ Sterling's first objective for an assemble-only desktop LPBF is safe operation, 
 fails the laser, gas, powder or electrical rules is off the front. This folder turns that into code that the other
 eight runs call, and lists the ready-made safety parts with prices and lead times.
 
-**Status (11:47 UTC):** `gate.py` 1.14, which fails closed after seven independent reviews, screens beam-catch plates
+**Status (11:52 UTC):** `gate.py` 1.14, which fails closed after seven independent reviews, screens beam-catch plates
 at the laser's power, credits a non-reactive powder only by a closed list of names (1.12) and rates panels and windows
 with the EN 12254 beam-size factor (1.13, from PR 419), with its stable API, the rule list and tests; `options.csv` v2 with 77 safety options, 63 of them priced from today's vendor reads
 ([`reads/`](reads)), each one checked by the gate; the 300 W hazard numbers for the box and for bought enclosures
@@ -1043,6 +1043,8 @@ comparing it with a barrier's rating. 1.2–1.12 compared the rating with the pe
   No run calls the gate with rated panels or windows in the beam. The process run's `options_data.py` copies 1.11's
   panel check (`GATE18_PANEL_M`, `GATE18_PANEL_W_CM2`: the LSI sheets at 0.3 m) as a constraint on its optics. Under
   1.13 that constraint holds only with a rating for a wider beam, so that run (or the synthesis) should recheck it.
+  It has since done so (`028fe89c`): its copy now applies the same factor, and gives 1.14's figures exactly (checked
+  here at focal lengths of 100–420 mm).
 
 **1.14 closes 4 gaps that a seventh independent review found in 1.12 and 1.13.** It found no crashes, and its
 recomputation of the beam-size numbers (12,586 W/cm² at 0.3 m, 1.16 m, 2.6 mm) matched. The probes are tests
@@ -1067,3 +1069,7 @@ recomputation of the beam-size numbers (12,586 W/cm² at 0.3 m, 1.16 m, 2.6 mm) 
   - the commercial run's 51 rows at `ceb794db`: identical;
   - the chamber run's own check of its 18 options at `bb36672c`: identical;
   - this folder's 77 options, 18 chambers, routes, bundles and NHZ tables: identical apart from the version string.
+- **And directly from 1.11 to 1.14, at the heads of 11:47 UTC:** the optimizer's 132 cases at `a76ab841` (72 strict
+  passes), the controls run's 94 options at `d965ac41`, the commercial run's 51 rows at `ef60c27f` and the chamber
+  run's 18 options at `5851de54` are identical. The chamber run has also re-run its options through 1.14 itself
+  (`5851de54`, no verdict changes).
