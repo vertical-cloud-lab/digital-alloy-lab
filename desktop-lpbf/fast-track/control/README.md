@@ -73,7 +73,8 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
      Error/Ready output low; the supervisor polls the first at 5 Hz while scanning and watches the second, and stops
      on either. Whether this unit has back-reflection protection is a question for IPG with the serial number.
 - **Power:** the laser on its own 208/240 V, 15 A 2-pole circuit (label: 200-240 V, 10 A); everything else ~560 W
-  typical and 15.2 A at most (sum of rated inputs) on one 120 V 20 A circuit; a third circuit only if the laser turns
+  typical and 15.2 A at most (peak load; only the heater supply is counted at its rated input, and the rated inputs
+  sum to 24.6 A with the PC and monitor, see `pareto/controls/` and §13) on one 120 V 20 A circuit; a third circuit only if the laser turns
   out to be water-cooled (§3). FT-1T3 (2026-12-09) put the heaters on a Mean Well HRP-600-24: the T3 bed's eight
   cartridges draw 16.7 A at 24 V, over the LRS-350-24's 14.6 A (`../analysis/out/fea/thermal_t3.md`).
 
@@ -285,7 +286,7 @@ What that means:
 | Circuit | Loads | Typical | Max |
 |---|---|---:|---:|
 | A: 208 or 240 V 1-phase, 2-pole 15 A | IPG YLR-400-SM-EOS (label 200-240 V 10 A) | ~1.4 kW (estimate) | 10 A |
-| B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (sum of rated inputs; 16 A continuous allowed) |
+| B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (peak load, with the heater supply at its rated 7.6 A; 16 A continuous allowed). The rated inputs sum to 24.6 A with the PC and monitor (the cabinet alone 20.1 A), over 16 A; right-sized supplies bring the cabinet alone to 12.9 A (§13) |
 | C: 120 V 15-20 A (only if water-cooled) | chiller ~1.4 kW cooling (TEYU CW-5200 class) | ~0.6 kW | 6.7 A |
 
 **What the room must provide:**
@@ -628,3 +629,42 @@ turns on each step after reading the logs of the one before.
 as a "radiometer"; the office decides. With closed-loop software (d), FT-1 would meet 2B910 too. Send PR 266's
 question 8 ([`export-control-closed-loop.md`](../../drafts/export-control-closed-loop.md); closed-loop.md §6) before
 MON10 is ordered. Nobody has been contacted.
+
+## 13. Other lasers, the YLR-300-AC driver and the bought chain (Pareto controls run, 2026-12-12)
+
+Issue #392 (the Pareto study's controls run, `desktop-lpbf/pareto/controls/`) added three modules. Nothing
+existing changed apart from two new subcommands and a `--laser` option. There are now 125 tests, 27 of them new.
+
+| Module | What it does | Command |
+|---|---|---|
+| [`ftctl/hw/ylr_ac.py`](ftctl/hw/ylr_ac.py) | `IpgYlrAc`: the 120 V YLR-300-AC (and the YLR-200/500-AC) over RS-232 (57,600 8N1) or Ethernet (TCP 10001). Power comes from the scan card's analog output, as drawn, or from a serial setpoint (`SDC`, for cards without an analog output). It refuses setpoints below the unit's `RNC` floor, and checks that `EMON` really started emission. `YlrAcSim` and `SimServer` are a simulated unit with the key switch, the interlock, the 3 s start-up and the unit's error replies | `tests/test_ylr_ac.py` |
+| [`ftctl/lasers.py`](ftctl/lasers.py) | A `config.Laser` preset for each laser option (YLR-400-SM-EOS, YLR-300/200/500-AC, YLM-AC, SPI QUBE AC, JPT CW, Raycus C), with what ftctl needs to drive each, and a check of the scan program's highest power against the laser's | `python -m ftctl lasers`; `python -m ftctl simulate --laser ylr-300-ac` (exits 2 if the program needs more power than the laser has: `--laser ylr-200-ac` does) |
+| [`ftctl/interlock_bought.py`](ftctl/interlock_bought.py) | §2.2's exhaustive check for each bought safety relay (G9SE-201, PNOZ s4, LG5924, LG5925, SC10-2roe) with each kind of laser interlock (2 loops; 1 loop with K5 and feedback; 1 loop; 2 or 1 loops plus two contactors K5 and K6 in the laser's supply on a third safety output, with their mirror contacts in the feedback loop), plus single faults; `GLOVEBOX_DEVICES` adds the chamber run's glovebox switches (10 devices); `reachability_inputs` and `single_faults_inputs` check a controller with one two-channel input per group of devices (the SC10-2roe), the fix ISO/TR 24119 points to for series fault masking | `python -m ftctl interlock --bought` |
+
+**Results** (`desktop-lpbf/pareto/controls/out/`):
+- With a two-loop laser, the G9SE-201, PNOZ s4, LG5925 and SC10-2roe each pass all 1,048,576 transitions, and all
+  16 single faults are safe and detected. The LG5924 is a one-channel E-stop module with no cross-monitoring between
+  the two channels, so its stuck contacts go undetected: it's not for the lid.
+- A one-loop laser needs K5 with feedback and a proof test (a welded first output goes undetected); without K5 it
+  fails.
+- The as-drawn program's highest power, 255 W, is 85 % of a YLR-300-AC.
+- The process run's fastest AlSi10Mg set (issue #390) needs 297 W at the laser, 99 % of a YLR-300-AC, with the
+  optics as drawn. The power check passes it with a warning. It checks against the lower of the rating and the
+  top of the calibration table: once the arrival measurement goes into `config.Laser.calibration`, a unit that
+  gives 285 W at 100 % refuses a 297 W program instead of running it at 285 W, which `setpoint_pct` would do
+  without saying so (`tests/test_ylr_ac.py`).
+
+**Power at 120 V** (`desktop-lpbf/pareto/controls/out/power-budget.md`): the YLR-300-AC draws about 8.8 A, so the
+laser and circuit B need two 20 A circuits. By rated inputs, circuit B is 24.6 A as drawn: 20.1 A for the cabinet
+and 4.5 A for the PC and monitor (1.5 A is Dell's rating for a common 24 in. monitor). Right-sized supplies bring the
+cabinet to 12.9 A, but 17.4 A with the PC and monitor, which is over 16 A, so they move to the laser's circuit (13.3 A
+there).
+
+**Arrival checks for a YLR-300-AC**, in addition to §5's (IPG's data sheet, rev 2/26, gives no pinout or protocol):
+- the serial port or IP address;
+- which key-switch position allows `EMON` over RS-232 or Ethernet (the 24-pin guide and a public mock disagree);
+- the analog input's range (the preset assumes 1-10 V = 10-100 %);
+- the interlock pinout and loop count;
+- which `STA` bit shows an open interlock (the simulated unit uses bit 11, power supply off);
+- the `RNC` floor (the mock gives 12 %). The driver reads it on `open()` and refuses setpoints below it, so copy it
+  into the preset's `min_setpoint_pct` (`tests/test_ylr_ac.py` shows how).

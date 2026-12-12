@@ -1,0 +1,19 @@
+1. (kasprzyczak2023commonerrorsin pages 4-9): Leszek Kasprzyczak. Common errors in machine safety-related control systems and methods of their elimination. Journal of Konbin, 53:141-151, Sep 2023. URL: https://doi.org/10.5604/01.3001.0053.9063, doi:10.5604/01.3001.0053.9063. This article has 1 citations.
+
+2. (kasprzyczak2023commonerrorsin pages 9-12): Leszek Kasprzyczak. Common errors in machine safety-related control systems and methods of their elimination. Journal of Konbin, 53:141-151, Sep 2023. URL: https://doi.org/10.5604/01.3001.0053.9063, doi:10.5604/01.3001.0053.9063. This article has 1 citations.
+
+3. (kasprzyczak2023commonerrorsin media 27543639): Leszek Kasprzyczak. Common errors in machine safety-related control systems and methods of their elimination. Journal of Konbin, 53:141-151, Sep 2023. URL: https://doi.org/10.5604/01.3001.0053.9063, doi:10.5604/01.3001.0053.9063. This article has 1 citations.
+
+4. (annex2009safetyrelatedblockdiagram pages 63-66): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+5. (annex2009safetyrelatedblockdiagram pages 69-72): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+6. (annex2009safetyrelatedblockdiagram pages 266-269): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+7. (annex2009safetyrelatedblockdiagram pages 77-79): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+8. (annex2009safetyrelatedblockdiagram pages 131-133): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+9. (annex2009safetyrelatedblockdiagram pages 197-201): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+10. (trojanek2019laserfacilitysafety pages 1-2): P TROJANEK, M REHAKOVA, and P CRHA. Laser facility safety control system. Unknown journal, 2019.
