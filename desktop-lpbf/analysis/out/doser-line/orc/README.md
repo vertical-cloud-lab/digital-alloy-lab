@@ -13,7 +13,7 @@
 - **`doser4`'s tube mesh had the same kind of fault** in most of its faces (item 4 below). With every face wound toward
   the powder, its smoke run completes too.
 - **Running past this session:**
-  - the full real-size `strip`, job 16313676, ~17 h;
+  - the full real-size `strip`, job 16313676, ~20 h (a frame every 30 min, 40 frames);
   - the full `push4`, job 16313638, ~1.3 h (24 frames over its 3 s stroke);
   - the full `doser4`, job 16314104, ~1.3 h (3.1 s at 120 rpm, 62 mm of gantry travel).
 - No doser result is in yet, so the runner's coarse-grained results in `doser-line.md` are still unchecked at real
@@ -109,7 +109,7 @@ as they are on #354's branch (identical on PR 355's branch). Apply it with `git 
 | 16313246 | `push4` | `--jkr`, cord wound outward | 3 min | one parcel at 315 m/s and 7.7e7 rad/s: the rolling spring |
 | 16313507 | `push4` | `--jkr` and `DEME_ROLL_CAP=0.15`, cord wound outward | 6 min | **completes**, fastest 0.79 m/s |
 | 16313508 | `push4` | `--crr 0` (DEME's Hertz, no rolling resistance), cord wound outward | 14 min | GPU launch failure, after heating (1.7 m/s in frame 2) |
-| 16313637 | `strip`, full (not smoke) | DEME's Hertz, cord wound outward | 1.5 min | cancelled: at the smoke's speed it needs ~77 h, so it was resubmitted with `--jkr` (job 16313676), ~17 h |
+| 16313637 | `strip`, full (not smoke) | DEME's Hertz, cord wound outward | 1.5 min | cancelled: at the smoke's speed it needs ~77 h, so it was resubmitted with `--jkr` (job 16313676), ~20 h |
 | 16313765 | `doser4` | `--jkr`, `DEME_ROLL_CAP=0.15`, tube wound toward the powder (first version, 0.1 mm probe) | 3.4 min | hot from 17 ms where the first flight leaves the shelf (7 m/s), then DEME's velocity limit |
 | 16313887 | `doser4` | the same, every face wound toward the powder | 12 min | **completes**: 0.5 s at 120 rpm, 8,500 of 147,925 parcels out of the exit. The fastest is mostly under 0.7 m/s, with up to 9 parcels at 1–3.8 m/s near the first flight's lower end |
 
@@ -181,4 +181,6 @@ scp -r orc:dal_hpc/doser-line/push4_jkr orc:dal_hpc/doser-line/doser4_jkr orc:da
 ```
 
 Outputs go to `~/dal_hpc/doser-line/<name>/`, with CSV frames and `meta.json`. Logs are in `~/dal_hpc/logs/`. The
-core dumps from these aborts are in `~/dal_hpc/core.*`; nothing reads them, so they can be deleted.
+core dumps from these aborts (and #346's) are in `~/dal_hpc/core.*`: 34 files, 79 GB at the end of 12 December. Nothing
+reads them, so they can be deleted (`rm ~/dal_hpc/core.*`, left for a person to OK); `ulimit -c 0` in the job files
+would stop new ones.

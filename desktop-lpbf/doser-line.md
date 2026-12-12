@@ -636,7 +636,7 @@ on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `st
   is why the runner never noticed. `orc/make_inputs.py` now winds every face toward the powder (in the patch below),
   and the smoke run completes: 0.5 s at 120 rpm, with 8,500 of 148,000 parcels out of the exit. A few parcels (up to
   9) still reach 1–4 m/s near the first flight's lower end, where it sits on the funnel's shelf.
-- **Running on ORC past this session:** the full `strip` (real size, 4 mm wide, the whole 112 mm stroke, ~17 h),
+- **Running on ORC past this session:** the full `strip` (real size, 4 mm wide, the whole 112 mm stroke, ~20 h),
   `push4` (~1.3 h) and `doser4` (62 mm of gantry travel, ~1.3 h).
 
 [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) has the runs, the fixes (as a patch to `orc/`), the job
