@@ -7,7 +7,7 @@ from the planned timeline (out/timeline.json, written by `anim4.py plan`, the sa
 - every step of each stage appears on screen, once, in that stage's chapter;
 - no step appears before any of its prerequisites (procedure.yaml's `prereq`) has appeared, counting the earlier
   chapters as done;
-- where the picture's order differs from procedure.yaml's (each stage's deliveries are shown first, on their days),
+- where the picture's order differs from procedure.yaml's (each stage's boxes are opened first, at its start),
   the difference is listed, with the prerequisites of the steps involved.
 
   python qa_order.py        # -> out/qa/order.json, out/qa/order.md; exit 1 on a step before its prerequisite
@@ -81,7 +81,7 @@ def main():
                 pre = b.get("prereq") or []
                 md.append(f"- {b['id']} ({b['kind']}: {b['title'][:60]}) is shown after {a['id']} ({a['kind']}: "
                           f"{a['title'][:60]}). Its prerequisites: {', '.join(pre) if pre else 'none'}. The "
-                          f"deliveries are shown first, on their days")
+                          f"stage's boxes are opened first, at its start")
             md.append("")
     from anim4_text import us_spelling
     md = us_spelling("\n".join(md)).split("\n")

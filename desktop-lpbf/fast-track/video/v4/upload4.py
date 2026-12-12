@@ -31,7 +31,7 @@ def main(path):
     title, desc = meta["title"], meta["description"]
     assert len(title) <= 100, len(title)
     assert "<" not in desc and ">" not in desc, "YouTube refuses < and > in a description"
-    assert len(desc) <= 4800, f"description is {len(desc)} characters; the run's link is appended, limit 5000"
+    assert len(desc.encode()) <= 4800, f"description is {len(desc.encode())} bytes; the run's link is appended, limit 5000"
     rec_p = os.path.join(OUTD, "youtube_upload.json")
     if os.path.exists(rec_p):
         raise SystemExit(f"already uploaded: {json.load(open(rec_p))['url']} (delete {rec_p} only to upload a new video)")

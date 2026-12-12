@@ -17,17 +17,17 @@ From [`qa_order.py`](../../qa_order.py), on the timeline every chapter is render
 
 ## Chapter 4: S2: the box closed around the beam
 
-- S2-001 (remove: Remove: Anodized target, 80 x 80 x 3 mm) is shown after S2-007 (unpack: Unpack: EKSMA Optics (L9)). Its prerequisites: none. The deliveries are shown first, on their days
+- S2-001 (remove: Remove: Anodized target, 80 x 80 x 3 mm) is shown after S2-007 (unpack: Unpack: EKSMA Optics (L9)). Its prerequisites: none. The stage's boxes are opened first, at its start
 
 ## Chapter 5: FT-0: the cassette, the gas and the first tracks
 
-- FT-0-001 (remove: Remove: Dump water lines) is shown after FT-0-020 (unpack: Unpack: Cleatech (P1)). Its prerequisites: none. The deliveries are shown first, on their days
+- FT-0-001 (remove: Remove: Dump water lines) is shown after FT-0-020 (unpack: Unpack: Cleatech (P1)). Its prerequisites: none. The stage's boxes are opened first, at its start
 
 ## Chapter 6: FT-1: the piston, the recoater and the first coupons
 
-- FT-1-001 (remove: Remove: Argon supply: hose ends, 5/8-18 male nuts (McMaster,) is shown after FT-1-027 (unpack: Unpack: Zaber (M1d M2)). Its prerequisites: none. The deliveries are shown first, on their days
+- FT-1-001 (remove: Remove: Argon supply: hose ends, 5/8-18 male nuts (McMaster,) is shown after FT-1-027 (unpack: Unpack: Zaber (M1d M2)). Its prerequisites: none. The stage's boxes are opened first, at its start
 
 ## Chapter 8: FT-1V: the same cassette in a vacuum cube
 
-- FT-1V-001 (remove: Remove: Argon supply: hose to the gas panel, 1/4 in. ID, 9/1) is shown after FT-1V-115 (unpack: Unpack: Ideal Vacuum (E2)). Its prerequisites: none. The deliveries are shown first, on their days
+- FT-1V-001 (remove: Remove: Argon supply: hose to the gas panel, 1/4 in. ID, 9/1) is shown after FT-1V-115 (unpack: Unpack: Ideal Vacuum (E2)). Its prerequisites: none. The stage's boxes are opened first, at its start
 

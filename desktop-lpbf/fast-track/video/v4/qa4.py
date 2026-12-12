@@ -75,14 +75,14 @@ def main(video):
     os.makedirs(QA, exist_ok=True)
     comp = json.load(open(os.path.join(OUTD, "compose.json")))
     tl = json.load(open(os.path.join(OUTD, "timeline.json")))
-    sd = os.path.join(QA, "stills")
+    sd = os.path.join(os.environ.get("FT_VIDEO", "/tmp/ft-video4"), "qa_stills")   # the sheets are committed
     os.makedirs(sd, exist_ok=True)
     groups = [("0:00-3:00", [2.0 * k for k in range(0, 91)])]
     t0 = 0.0
     for c in comp["chapters"]:
         groups.append((f"chapter {c['chapter']}: first 30 s", [t0 + 2.0 * k for k in range(0, 15)]))
         t0 += c["frames"] / comp["fps"]
-    rows = ["| Still | Time | Chapter | Step on screen |", "|---|---|---|---|"]
+    rows = ["| Sheet | Time | Chapter | Step on screen |", "|---|---|---|---|"]
     for gi, (name, ts) in enumerate(groups):
         items = []
         for t in ts:
@@ -94,7 +94,7 @@ def main(video):
             if ev:
                 lab = f"{ev.get('id', '')} {ev.get('title', '')}".strip()
             items.append((t, p, f"ch{n} · {lab}"))
-            rows.append(f"| [{os.path.basename(p)}](stills/{os.path.basename(p)}) | {stamp(t)} | {n} | {lab} |")
+            rows.append(f"| sheet-{gi:02d} | {stamp(t)} | {n} | {lab} |")
         sheet(items, os.path.join(QA, f"sheet-{gi:02d}.jpg"), f"v4 QA stills: {name}")
         print(name, len(items), flush=True)
     open(os.path.join(QA, "stills.md"), "w").write("\n".join(rows) + "\n")
