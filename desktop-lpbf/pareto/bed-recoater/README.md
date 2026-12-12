@@ -200,8 +200,14 @@ Combinations that fail, and why, are counted at the end of [`out/front.md`](out/
 - **Prices and lead times.**
   - Stages, heaters and the gearmotor were read live on 2026-12-12 between 06:58 and 07:13 UTC, with headless Chrome
     on the runner ([`reads.csv`](reads.csv): each URL and its UTC time).
-  - Made pieces come from the repo's 2026-12-11 quotes. Lead days are counted from that date, so an order placed on
-    Monday 14 December lands about 3 days later than shown.
+  - Made pieces come from the repo's 2026-12-11 quotes and from the outsourced-parts run's 2026-12-12 quotes of the
+    simplified pieces (issue 391). Lead days are counted from Dec 11. Xometry's expedite cards read on Dec 12 give
+    Dec 18 themselves; for the Dec 11 quotes, an order placed on Monday 14 December lands about 3 days later than
+    shown.
+  - Each bed is priced on four routes. `least`: the date the cheapest route of every piece sets, then each piece's
+    cheapest route that arrives by then. `-MID`: the same for a Dec 28 deadline. `-FAST`: the same for the earliest
+    date every piece can make. `-CLAMP`: `-FAST` with a bought flange-mount shaft clamp in place of MK-15c (an
+    estimate).
   - No site was logged in to, no cart was used, and nothing was ordered or requested.
   - Zoro's ground-blank pages came back empty, so their prices are search snippets (estimates).
 - **Spreading DEM** ([`sim/dem/spread_more.py`](sim/dem/spread_more.py)): PR 355's `dem.py` and `spread_dem.py`

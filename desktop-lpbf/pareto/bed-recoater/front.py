@@ -40,7 +40,7 @@ def write_front(combos, path):
     n_ok = sum(c["ok"] for c in combos)
     L = [f"# Bed-and-recoater front ({len(front)} of {n_ok} passing combinations, {len(combos)} enumerated)", "",
          "Objectives: E8 bars a build (then cubes), single-stroke layer CV, days to a ready bed (parts + BYU hours), "
-         "expected cost, build hours of the first coupons at 300 W (A = 0.45). Gates: safety, dose <= 6 layers a "
+         "expected cost, build hours of the first coupons at 300 W (A = 0.45). Gates: safety, a dose of 1.2-6 layers a "
          "stroke, a spreading result, piston margin >= 1.25, parts within 42 days. Written by `bed_recoater.py`.", "",
          "| option_id | bars | cubes | layer CV | dose (layers) | margin | build h | days | BYU h | cost $ |",
          "|---|---|---|---|---|---|---|---|---|---|"]
