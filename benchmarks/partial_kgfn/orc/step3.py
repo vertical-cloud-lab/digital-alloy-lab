@@ -1,0 +1,207 @@
+"""Step 3 of issue 343 at full scale on ORC: q-batches for EIFN and pKGFN with SAAS nodes.
+
+One call runs one (family, method, q, seed, nodes) combination of the batch benchmark in
+``../mcmc_batch.py`` and writes one JSON file. The Slurm array task for a seed
+(``step3.sbatch``) starts one call per combination, each on its own core.
+
+What it adds to ``mcmc_batch.py``:
+
+- an output folder of its own (``--out``), so ORC results never touch the hosted run's
+  ``results/mcmc_batch/``;
+- a common budget for every q: EIFN takes ``--evals`` full evaluations after the initial
+  design, in ``ceil(evals / q)`` batches; pKGFN runs until its cumulative cost reaches
+  ``--budget`` (the same total cost as EIFN by default);
+- ``q = 1``, the sequential reference, where MC pending points and fantasy models are the
+  same method (it is run once, as ``pending``);
+- ``--nodes``, how the node GPs carry their hyperparameters, for the SAASBO extension:
+  ``saas`` (option (a) of ``mcmc_network.py``: aligned NUTS draws, the default),
+  ``point`` (option (d): the element-wise median of the same NUTS draws, one GP per
+  node) and ``map`` (no NUTS: a MAP fit of the same Matern-5/2 ARD kernel, packed as a
+  one-draw SAAS model so the rest of the code is unchanged).
+
+Run from the repo root::
+
+    python -m benchmarks.partial_kgfn.orc.step3 run --out OUT --family eifn --method pending --q 4 --seed 0
+    python -m benchmarks.partial_kgfn.orc.step3 init --out OUT --seeds 12 13
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import math
+import os
+import resource
+import sys
+import time
+from pathlib import Path
+
+import torch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+
+from benchmarks.partial_kgfn import mcmc_batch as mb  # noqa: E402  (sets dtype and threads)
+from benchmarks.partial_kgfn.mcmc_compare import saas_from_draws  # noqa: E402
+from benchmarks.partial_kgfn.mcmc_network import get_mcmc_samples, point_estimate_model  # noqa: E402
+
+FULL_COST = mb.FULL_COST
+
+
+# ---------------------------------------------------------------------------
+# Node models for the SAASBO extension
+# ---------------------------------------------------------------------------
+
+
+def fit_map_node(train_X: torch.Tensor, train_Y: torch.Tensor, seed: int | None = None):
+    """MAP GP with the SAAS model's kernel (Matern-5/2 ARD, scaled, constant mean),
+    as a one-draw ``SaasFullyBayesianSingleTaskGP`` with the same transforms."""
+    from botorch.fit import fit_gpytorch_mll
+    from botorch.models import SingleTaskGP
+    from botorch.models.transforms.input import Normalize
+    from botorch.models.transforms.outcome import Standardize
+    from gpytorch.kernels import MaternKernel, ScaleKernel
+    from gpytorch.likelihoods import GaussianLikelihood
+    from gpytorch.mlls import ExactMarginalLogLikelihood
+    from gpytorch.priors import GammaPrior
+
+    if seed is not None:
+        torch.manual_seed(seed)
+    d = train_X.shape[-1]
+    # BoTorch's priors before 0.12 (the ones the original p-KGFN code was written with)
+    covar = ScaleKernel(MaternKernel(nu=2.5, ard_num_dims=d, lengthscale_prior=GammaPrior(3.0, 6.0)),
+                        outputscale_prior=GammaPrior(2.0, 0.15))
+    lik = GaussianLikelihood(noise_prior=GammaPrior(1.1, 0.05))
+    gp = SingleTaskGP(train_X, train_Y, covar_module=covar, likelihood=lik,
+                      input_transform=Normalize(d=d), outcome_transform=Standardize(m=1))
+    fit_gpytorch_mll(ExactMarginalLogLikelihood(gp.likelihood, gp))
+    draws = {
+        "mean": gp.mean_module.constant.detach().reshape(1),
+        "lengthscale": covar.base_kernel.lengthscale.detach().reshape(1, d),
+        "noise": gp.likelihood.noise.detach().reshape(1),
+        "outputscale": covar.outputscale.detach().reshape(1),
+    }
+    return saas_from_draws(train_X, train_Y, draws)
+
+
+def install_node_variant(nodes: str) -> None:
+    """Patch ``mcmc_batch`` so every fit (initial and refits) yields the chosen variant."""
+    if nodes == "saas":
+        return
+    orig_fit, orig_init, orig_batch = mb.fit_saas_node, mb.initial_fit, mb.pkgfn_batch
+
+    def fit(train_X, train_Y, warmup_steps=64, num_samples=64, thinning=4, seed=None):
+        if nodes == "map":
+            return fit_map_node(train_X, train_Y, seed=seed)
+        return point_estimate_model(orig_fit(train_X, train_Y, warmup_steps=warmup_steps,
+                                             num_samples=num_samples, thinning=thinning, seed=seed))
+
+    def initial_fit(prob, seed, args):
+        X, Y, models, dt = orig_init(prob, seed, args)  # the shared cached NUTS fit
+        if nodes == "point":
+            return X, Y, [point_estimate_model(m) for m in models], dt
+        data = mb.NodeData(prob, X, Y)
+        t0 = time.perf_counter()
+        models = [fit_map_node(data.tX[k], data.tY[k], seed=100000 * seed - 100 + k)
+                  for k in range(prob.n_nodes)]
+        return X, Y, models, time.perf_counter() - t0
+
+    def pkgfn_batch(models, prob, data, method, args, seed):
+        a = copy.copy(args)
+        a.thinning = a.samples  # one configuration: pkgfn_batch reads C = samples // thinning
+        return orig_batch(models, prob, data, method, a, seed)
+
+    mb.fit_saas_node, mb.initial_fit, mb.pkgfn_batch = fit, initial_fit, pkgfn_batch
+
+
+# ---------------------------------------------------------------------------
+# Stages
+# ---------------------------------------------------------------------------
+
+
+def result_path(out: Path, args) -> Path:
+    tag = "" if args.nodes == "saas" else f"_{args.nodes}"
+    return out / args.family / f"q{args.q}" / f"{args.method}{tag}_seed{args.seed}.json"
+
+
+def stage_run(args: argparse.Namespace) -> None:
+    out = Path(args.out)
+    mb.OUT = out  # initial fits (init/seedN.json) and optimum.json are read from here
+    path = result_path(out, args)
+    if path.exists() and not args.force:
+        print(f"skip {path} (exists)")
+        return
+    install_node_variant(args.nodes)
+    prob = mb.problem()
+    opt = mb.optimum(prob)
+    if args.family == "eifn":
+        args.batches = math.ceil(args.evals / args.q)
+        args.wilson = args.wilson and args.method == "pending" and args.q > 1 and args.nodes == "saas"
+    else:
+        args.batches = args.max_batches
+    t0 = time.perf_counter()
+    run = mb.run_eifn if args.family == "eifn" else mb.run_pkgfn
+    res = run(args.seed, args.method, args, opt)
+    res.update({"family": args.family, "method": args.method, "q": args.q, "nodes": args.nodes,
+                "seed": args.seed, "f_star": opt["f"],
+                "settings": {k: v for k, v in vars(args).items() if k != "out"},
+                "total_seconds": time.perf_counter() - t0,
+                "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
+                "threads": torch.get_num_threads()})
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(res))
+    tmp.replace(path)
+    print(f"wrote {path.relative_to(out)} in {res['total_seconds']:.0f} s "
+          f"(peak RSS {res['peak_rss_mb']:.0f} MB)", flush=True)
+
+
+def stage_init(args: argparse.Namespace) -> None:
+    """Initial design and NUTS fit for each seed, cached as ``init/seedN.json``."""
+    out = Path(args.out)
+    mb.OUT = out
+    prob = mb.problem()
+    for seed in args.seeds:
+        t0 = time.perf_counter()
+        mb.initial_fit(prob, seed, args)
+        print(f"init seed {seed}: {time.perf_counter() - t0:.1f} s", flush=True)
+
+
+def main() -> None:
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--out", required=True)
+    common.add_argument("--n-init", type=int, default=8)
+    common.add_argument("--warmup", type=int, default=128)
+    common.add_argument("--samples", type=int, default=64)
+    common.add_argument("--thinning", type=int, default=8)
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="stage", required=True)
+    r = sub.add_parser("run", parents=[common])
+    r.add_argument("--family", choices=["eifn", "pkgfn"], required=True)
+    r.add_argument("--method", choices=["pending", "fantasy"], required=True)
+    r.add_argument("--q", type=int, required=True)
+    r.add_argument("--seed", type=int, required=True)
+    r.add_argument("--nodes", choices=["saas", "point", "map"], default="saas")
+    r.add_argument("--evals", type=int, default=24, help="EIFN: full evaluations after the initial design")
+    r.add_argument("--budget", type=float, default=8 * FULL_COST + 24 * FULL_COST,
+                   help="pKGFN: stop once the cumulative cost reaches this (default: EIFN's total)")
+    r.add_argument("--max-batches", type=int, default=1000)
+    r.add_argument("--n-mc", type=int, default=64)
+    r.add_argument("--fantasies", type=int, default=8)
+    r.add_argument("--pending-fantasies", type=int, default=4)
+    r.add_argument("--restarts", type=int, default=4)
+    r.add_argument("--raw", type=int, default=128)
+    r.add_argument("--maxiter", type=int, default=100)
+    r.add_argument("--n-cand", type=int, default=16)
+    r.add_argument("--grid", type=int, default=64)
+    r.add_argument("--chunk", type=int, default=8)
+    r.add_argument("--wilson", action=argparse.BooleanOptionalAction, default=True)
+    r.add_argument("--force", action="store_true")
+    i = sub.add_parser("init", parents=[common])
+    i.add_argument("--seeds", type=int, nargs="+", required=True)
+    args = p.parse_args()
+    {"run": stage_run, "init": stage_init}[args.stage](args)
+
+
+if __name__ == "__main__":
+    main()
