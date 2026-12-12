@@ -180,15 +180,16 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      aperture, is rated 1,000 W, passes > 93 % and has a water-cooled housing. Its price and lead are estimates
      (≈ $6,000, 4–12 weeks), and it is specified at 1064 nm, so ask for its isolation at 1070.
    - **The others fail.** Coherent's PAVOS Ultra (400 W, [LO-ISO-03](options.csv)) needs linearly polarized
-     input. Thorlabs' IO-10-1064-VHP (≈ $6,500 from a snippet, [LO-ISO-04](options.csv)) is rated 200 W, and
-     Newport's 5 mm ISO-FRDY-05-1064-N ([LO-ISO-01](options.csv), read live: $1,580, in stock) 50 W. 500 W
-     fiber-input isolators exist, but they would be spliced into the laser's fiber.
+     input. Thorlabs' IO-10-1064-VHP ([LO-ISO-04](options.csv), read live through the lab rig: $6,090, not in
+     stock, lead time only through an inquiry form) is rated 200 W, and Newport's 5 mm ISO-FRDY-05-1064-N
+     ([LO-ISO-01](options.csv), read live: $1,580, in stock) 50 W. 500 W fiber-input isolators exist, but they
+     would be spliced into the laser's fiber.
    - **An isolator costs power.** With CASTECH's the optics pass 0.81 as drawn: AlSi10Mg drops from 13.7 to
      12.9 cm³/h (13.1 defocused), now limited by laser power, and the NIR II slide brings it back to 13.5 (13.7).
      316L drops to 8.0 (8.3). Ask IPG for a collimator-mounted isolator first (Edison's precedent).
 8. **Scan head, lens and card:** the used set the fast track chose, a hurrySCAN 25 + LINOS f = 254.4 + RTC4 PCIe
    ([LO-HEAD-01, LO-LENS-01, LO-CARD-01](options.csv)), costs about **$2,500** and arrives in 1–2 weeks. The
-   market survey (25 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money.
+   market survey (26 more rows, [below](#scan-heads-lenses-and-cards)) found nothing better for the money.
    - **Confirm the head and card are still listed.** They were read on 2026-12-11. Today eBay refuses this runner,
      and a Google search for their item numbers through the rig found no match at 07:32Z, while the lens's was
      still indexed. They may have ended. The backup head is solid: a second used hurrySCAN 25 in the US
@@ -219,8 +220,8 @@ a data sheet, a listing read on 2026-12-11 or 12, or a simulation file linked be
      an RTC4). Whether the hurrySCAN 25 needs water at 300 W CW is a question for SCANLAB (below).
    - **No complete head + lens + card kit is rated for 200–500 W.** The kits found are a 3 kW welding head (its
      100 mm collimator makes a 7.5–12 mm beam, which pushes the 1 µW back-reflection line from 9.5 mm out to
-     14–23.5 mm, inside the plates), an unrated Rofin head and a costly RAYLASE 10 mm bundle. All three fail the
-     safety column as listed.
+     14–23.5 mm, inside the plates), an unrated Rofin head and a RAYLASE 10 mm bundle that Edmund no longer sells
+     (read through the rig at 08:28Z). All three fail the safety column as listed.
    - **The new LINOS 4401-288 is in Last Time Buy** (DigiKey's last order date 23 Dec 2026, $1,822 before tax).
      Used ones are listed (LO-LENS-01, -09), and the f = 330 and f = 420 LINOS lenses are in stock, also in Last
      Time Buy. The fused-silica LINOS f = 255 is current but costs ≈ $5,000.
@@ -320,11 +321,13 @@ the 200 W. So for 316L the 300 W's lead over the 200 W holds across the range.
 
 Every row is in [`options.csv`](options.csv) with its source, read time, field, spot and back-reflection numbers.
 The spot and the 1 µW back-reflection line come from `lens_metrics()` in [`options_data.py`](options_data.py): a 5 mm
-beam at 300 W, with k = 1 − d/f at the LINOS's mirror distance (an estimate for lenses other than the LINOS).
+beam at 300 W, with k = 1 − d/f at the LINOS's mirror distance (an estimate for lenses other than the LINOS;
+LO-LENS-07 and -10 take k from their own sheets, `telecentricity.py`).
 Prices here are expected costs rounded to $500; the exact figures, shipping and Utah tax are in the CSV.
-"Snippet" means the price came from a search result because the site refuses this runner (eBay, Edmund, AliExpress
-item pages, two Shopify stores); those rows are estimates until someone opens the listing. Reads are from
-2026-12-11 (LO-*-01) and 2026-12-12, 06:52–07:21 UTC.
+"Snippet" means the price came from a search result because the site refuses this runner (eBay, AliExpress item
+pages, a Shopify store); those rows are estimates until someone opens the listing. Edmund, Thorlabs and Next Day
+Automation refused the runner too, but opened through the lab rig (`CLAUDE.md`), so their rows are live. Reads are
+from 2026-12-11 (LO-*-01) and 2026-12-12, 06:52–08:30 UTC (the rig's from 08:21).
 
 **Heads.** The hurrySCAN 25 stays first: it is the only 25 mm head seen near $1,500, and its rating, XY2-100 and
 ±15 V supply match the fast track. The intelliSCAN 20 is the one to buy if the head's water has to go.
@@ -337,10 +340,13 @@ item pages, two Shopify stores); those rows are estimates until someone opens th
 | [LO-HEAD-04](options.csv) | SCANLAB intelliSCAN 20, used (IndustryMall, eBay) | 2,000 W, air-cooled | SL2-100 or XY2-100 Enhanced; 30/48 V | ≈ $2,500 | 9–28 | yes | snippet; maker page read live |
 | [LO-HEAD-05](options.csv) | Greenstone LC2830-GST, new, 30 mm | 3,000 W, 1064–1080 nm, water | XY2-100; ±24 V | ≈ $2,500 (estimate) | 21–56 | yes | [maker page](https://www.greenstone-tech.com/machinery-equipment/lc2830-gst-high-power-galvo-scanner-30-mm-laser-input-aperture-water-cooled-xy2-100-for-3000-w-fiber-lasers/), no price |
 | [LO-HEAD-06](options.csv) | 10 mm marking heads (Sino-Galvo SG7110 set, RC1001, Cloudray) | 100 W or unstated | XY2-100; ±15 V | ≈ $500 | 11–37 | **no** | AliExpress search page |
+| [LO-HEAD-07](options.csv) | ScannerMAX Saturn 9B dual-axis, new (Edmund #21-969): 10 mm, dielectric mirrors, "tuned for small-signal applications, such as laser marking" | unstated, no cooling | XY2-100; ±24 V | ≈ $4,500 | 7–56 | **no** | [live (rig), 08:29Z](https://www.edmundoptics.com/p/10mm-aperture-ndyag-5321064nm-dielectric-saturn-9b-dual-axis-galvanometer-scanner/47757/), clearance, no stock shown |
 
 Also seen and left out: an intelliSCAN III 20 on eBay.de (≈ $1,500, snippet), SCANcube 10 and basiCube 10 (150–200 W),
 an intelliSCAN SE 20 (SL2-100 only, ≈ $6,000), a Ray-Motion Quantum-20 (≈ $500, rating unknown), Cambridge
-Technology ProSeries II 10 mm (EUR 1,999) and unlabeled Cambridge and RAYLASE surplus heads.
+Technology ProSeries II 10 mm (EUR 1,999), unlabeled Cambridge and RAYLASE surplus heads, and ScannerMAX's
+protected-silver Saturn 9B and Compact 506 at Edmund (≈ $3,000–4,500, in stock, read through the rig at 08:29Z;
+silver absorbs a few percent at 1064 nm, several watts on each uncooled mirror at 300 W).
 
 **Lenses.** The LINOS lenses (Excelitas gives M85 × 1 for the family except the 4401-261), Eksma's, OptoSigma's
 fθ-270 and the AliExpress lens are M85 × 1, which the CAD's adapter ring takes (`lens_ring` in

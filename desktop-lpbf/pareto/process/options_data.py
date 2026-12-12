@@ -570,6 +570,26 @@ HEADS += [
         "estimate", "https://www.aliexpress.com/item/3256812763332560.html", "2026-12-12T07:08Z",
         "Price from AliExpress's search-results page (item page redirects to login). Listed so the optimizer sees why "
         "cheap marking heads are out."),
+    row("LO-HEAD-07", "head", "ScannerMAX Saturn 9B dual-axis galvo set, new (Edmund #21-969): 10 mm, dielectric "
+        "635/1064 nm mirrors, XY2-100, 'tuned for small-signal applications, such as laser marking'",
+        "Edmund Optics (US)", "#21-969 + #16-045 (UP150D +-24 V supply)", listing(4150.0 + 142.0, 0.0, 500.0),
+        (7, 21, 56), 8.0, "no",
+        "Ruled out as LO-HEAD-06 is: Edmund lists it as tuned for marking, with no power rating and no cooling, so its "
+        "mirrors' rating for 300 W CW is unknown.",
+        dict(aperture_mm=10, scan_angle_deg_optical=40, mirror="dielectric 635/1064 nm on silicon, <= lambda/4",
+             protocol="XY2-100 (daughterboard included)", supply="+-24 V DC (UP150D, #16-045)",
+             step_response_us_0p1deg=300, rated_W="unstated (marking)",
+             field_mm_f254="157 x 157 with the LINOS (its +-17.7 deg; the galvos reach +-20 deg)",
+             spot_um_f254=spot_um(5.0), br_r_1uW_mm_f254=round(br_r_limit(300, 5.0), 1)),
+        "quote", "https://www.edmundoptics.com/p/10mm-aperture-ndyag-5321064nm-dielectric-saturn-9b-dual-axis-galvanometer-scanner/47757/",
+        "2026-12-12T08:29Z",
+        "Read live through the lab rig at 08:29:24Z: $4,150, clearance, 'Contact us' where stock would show, so the lead "
+        "is an ESTIMATE. It ships with the Mach-DSP servo driver, cables and the XY2100 daughterboard; the +-24 V supply "
+        "is $142 (#16-045, 14 in stock, read 08:30Z). A lens mount and cover window would have to be made (in the high "
+        "cost). Protected-silver versions are in stock (#16-041 dual axis $4,095, 4 in stock; Compact 506 #16-038 "
+        "$2,940, 3 in stock), but silver absorbs a few percent at 1064 nm, several watts on each uncooled mirror at "
+        "300 W. Edmund's RAYLASE SUPERSCAN IV (LO-KIT-03) is no longer available. Listed so the optimizer sees why new "
+        "marking galvos are out."),
 ]
 
 LENSES += [
@@ -694,13 +714,15 @@ KITS = [
         "76 um plan, so it would run defocused; the fiber's real mode field sets this (check). Still needs a card. "
         "No complete head + lens + card kit rated 200-500 W was found."),
     row("LO-KIT-03", "kit", "RAYLASE SUPERSCAN IV 10 mm 1064 nm bundle (head, control board set, SP-ICE-3 adapter, cable), "
-        "sold by Edmund Optics", "Edmund Optics (EU)", "#21-954, #21-962, #21-964, #21-965", listing(8675.0 * EUR, 0.0, 1000.0),
+        "once sold by Edmund Optics: no longer available", "Edmund Optics (EU)", "#21-954, #21-962, #21-964, #21-965", listing(8675.0 * EUR, 0.0, 1000.0),
         (21, 42, 70), 8.0, "no", "Not shown safe at 300 W: rating not in the snippet; the adapter set is for a TRUMPF "
         "TruPulse nano, not an IPG.",
-        dict(aperture_mm=10, card="RAYLASE SP-ICE-3", protocol="XY2-100 / SL2-100"), "estimate", "https://www.edmundoptics.eu/",
-        "2026-12-12T07:21Z",
-        "EUR 8,675 from a search snippet; Edmund's pages returned 403. Lens ring, power supply and software are extra; "
-        "partly discontinued. Costly: listed for completeness."),
+        dict(aperture_mm=10, card="RAYLASE SP-ICE-3", protocol="XY2-100 / SL2-100", available="no (Edmund, 08:28Z)"),
+        "estimate", "https://www.edmundoptics.com/search/?criteria=21-954&Tab=Products", "2026-12-12T08:28Z",
+        "EUR 8,675 from a search snippet (07:21Z, when Edmund's pages returned 403 to this runner). Read through the lab "
+        "rig at 08:28Z: Edmund's US pages mark #21-954 (the head) and #21-962 (the control board set) 'No longer "
+        "available at Edmund Optics', and its RAYLASE family page now lists only a 48 V supply ($545) and a lens ring. "
+        "Kept so the optimizer sees it is gone."),
 ]
 
 CONTROLLERS = [
@@ -773,12 +795,14 @@ WINDOWS += [
         "23 dB. No price ('a Coherent specialist will reach out'): ESTIMATE. Would fit IPG's linearly polarized YLR-LP "
         "series, which isn't in this survey."),
     row("LO-ISO-04", "isolator", "Thorlabs IO-10-1064-VHP free-space isolator, 10 mm, rated 200 W", "Thorlabs",
-        "IO-10-1064-VHP", (6089.71, 6089.71 * (1 + TAX), 6600.0), LEAD_US, 4.0, "no",
+        "IO-10-1064-VHP", (6089.71, 6089.71 * (1 + TAX), 6600.0), (10, 28, 56), 4.0, "no",
         "Rated 200 W (forward plus reverse): not for 300 W. 1059-1069 nm, short of the YLR's 1070.",
         dict(clear_aperture_mm=10, max_beam_mm=9, rated_W=200, isolation_dB="33-40", wavelengths_nm="1059-1069"),
-        "estimate", "https://www.thorlabs.com/thorproduct.cfm?partnumber=IO-10-1064-VHP", "2026-12-12T07:49Z",
-        "$6,089.71 from a search snippet (Thorlabs' page loads by script, so it wasn't read); specs from GoPhotonics, "
-        "read live 07:57Z. The highest-rated isolator found with any price. Fiber-input 500 W isolators (GKER, "
+        "quote", "https://www.thorlabs.com/thorproduct.cfm?partnumber=IO-10-1064-VHP", "2026-12-12T08:27Z",
+        "Read live through the lab rig at 08:27:57Z: $6,089.71, 'Free-Space Isolator, 1064 nm, Ø9 mm Max Beam, 200 W "
+        "Max', not in stock: its 'Lead Time' link opens an inquiry form that needs a name and e-mail, so it wasn't sent "
+        "and the lead is an ESTIMATE. Specs from GoPhotonics, read live 07:57Z. The highest-rated isolator found with any "
+        "price. Fiber-input 500 W isolators (GKER, "
         "Advanced Fiber Resources, Hitronics) would mean splicing into the laser's fiber, so they aren't listed."),
 ]
 
