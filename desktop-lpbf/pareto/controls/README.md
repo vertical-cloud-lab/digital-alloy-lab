@@ -125,7 +125,9 @@ gives is labeled an estimate.
    instruction sheet. The other three are assumed to latch the same way, so check that in the manual of whichever
    one is bought. A laser with one interlock loop (JPT, Raycus) needs a contactor K5 with feedback on the relay's
    second output. With K5, every single fault is still safe, but a welded first output goes undetected, so it needs a
-   proof test. Without K5 it fails. A relay without cross-monitoring fails: stuck contacts go undetected.
+   proof test. Without K5 it fails. A relay without cross-monitoring (the check's counter-example) is still safe
+   on any single fault with a two-loop laser, but no stuck contact is detected, so a second fault can defeat it;
+   with a one-loop laser it fails.
 7. **Software: the YLR-300-AC driver is written and tested against a simulated unit.**
    [`ftctl/hw/ylr_ac.py`](../../fast-track/control/ftctl/hw/ylr_ac.py) talks to the laser over RS-232
    (57,600 8N1) or Ethernet (TCP 10001), with power set by the scan card's analog output (as drawn) or by serial
