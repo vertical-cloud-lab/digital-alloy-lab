@@ -538,6 +538,9 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
 | [`reads/`](reads) | the three vendor-read passes of 2026-12-12 (laser, interlocks, gas and powder): price text, stock or lead text, URL, read time, method, and every blocked or hidden read |
 | [`nhz.py`](nhz.py) → [`out/nhz-300w.md`](out/nhz-300w.md), [`.csv`](out/nhz-300w.csv) | the 300 W hazard numbers for the box and a bought enclosure |
 | [`tables.py`](tables.py) | refreshes this README's generated tables |
+| [`sources.md`](sources.md) | every code, regulation, institutional page and paper used, how each was read, what wasn't readable, and the spot checks of the vendor reads |
+| [`day0/requests.md`](day0/requests.md) | the requests to the Fire Marshal, LSO, EHS, Facilities, a field-evaluation body and sellers (written, not sent) |
+| [`../../edison/pareto-safety-approval/`](../../edison/pareto-safety-approval) | Edison's literature answer on the approval path, with references and the whole trajectory |
 
 ## Limits
 
