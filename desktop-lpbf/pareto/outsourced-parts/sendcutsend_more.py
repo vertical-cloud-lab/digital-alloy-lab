@@ -78,8 +78,8 @@ READS = {
         breaks={"2": 15.40, "10": 11.53, "50": 8.37, "100": 7.62, "1000": 5.17}, arrives="2026-12-16",
         read_utc="2026-12-12T11:14:32Z", shot="MK-12b_q1.png",
         note="SendCutSend's 304 comes in .030 and .048, not the drawn .036: quoted at .030, as the flat study "
-             "quoted the box's MK-12. The thinner shield still blocks stray light; its clearance to the swept "
-             "bracket can only grow"),
+             "quoted the box's MK-12. The thinner shield still blocks stray light, and its faces move by at most the "
+             "0.15 mm gauge difference, against the 1.65 mm the swept bracket clears it by (checks_swap.py c-ft1v)"),
 }
 
 
