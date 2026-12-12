@@ -160,7 +160,7 @@ def ch0_frame(t, cache):
     elif name == "boxes":
         rows = cache["boxes"]
         d.text((80, 50), "What arrives, and when: 44 boxes and one pickup", font=font(44, True), fill=INK)
-        d.text((80, 112), "Cost is the middle of each quote, rounded to $500. Shop time at BYU is extra.", font=font(24),
+        d.text((80, 112), "Cost is each quote's range, rounded to $500; Total adds up their middles. Shop time at BYU is extra.", font=font(24),
                fill=(210, 216, 222))
         cols = [(80, "Arrives"), (330, "Vendor"), (760, "Lines"), (1200, "For"), (1500, "Cost"), (1700, "Total")]
         y0 = 170
@@ -175,7 +175,8 @@ def ch0_frame(t, cache):
         tot = 0.0
         tots = []
         for r in rows:
-            tot += (float(r["cost_low"]) + float(r["cost_high"])) / 2
+            if "OSH" not in r["vendor"]:           # OSH Cut's flat set isn't in the mock orders' totals
+                tot += (float(r["cost_low"]) + float(r["cost_high"])) / 2
             tots.append(tot)
         k0 = int(scroll)
         off = (scroll - k0) * rh
@@ -186,13 +187,13 @@ def ch0_frame(t, cache):
             yy = (i - k0) * rh - off
             fill = GOLD if "OSH" in r["vendor"] else INK
             vals = [dtxt(r["arr"]), r["vendor"][:34], r["ids"][:36], r["stages"][:20],
-                    r.get("cost", ""), money(tots[i])]
+                    r.get("cost", ""), "separate" if "OSH" in r["vendor"] else money(tots[i])]
             for (x, _), v in zip(cols, vals):
                 cd.text((x - 80, yy), v, font=font(21), fill=fill)
         im.paste(clip, (80, y0 + 44))
         d = ImageDraw.Draw(im)
-        d.text((80, H - 60), f"Everything bought, S1 to FT-1V: {cache['total']} in the mock orders, plus OSH Cut's flat "
-                             "set, about $2,500 at Priority Rush (flat/README.md)", font=font(24, True), fill=GOLD)
+        d.text((80, H - 60), f"Everything bought, S1 to FT-1V: {cache['total']} in the mock orders; OSH Cut's flat set is "
+                             "extra (about $2,500 at Priority Rush)", font=font(24, True), fill=GOLD)
     else:
         d.text((140, 90), "Chapters", font=font(48, True), fill=INK)
         y = 180
@@ -273,13 +274,13 @@ def cache_for(n):
     if n == 0:
         c["steps"] = steps_count()
         c["gantt"] = Image.open(os.path.join(FT, "orders", "out", "gantt.png")).convert("RGB")
-        osh = dict(arr=day("2026-12-16"), vendor="OSH Cut, Spanish Fork (pickup)", ids="MK flat set", stages="S1",
-                   cost="$2,500 (Priority Rush)", cost_low="2286", cost_high="2286")
+        osh = dict(arr=day("2026-12-16"), vendor="OSH Cut, Spanish Fork (pickup)", ids="MK flat set", stages="S1, Priority Rush",
+                   cost="$2,500", cost_low="2286", cost_high="2286")
         rows = sorted(rows + [osh], key=lambda r: r["arr"])
         c["boxes"] = rows
         c["chapters"] = ["0  Day 0: the orders go out", "1  S1: the boxes arrive and are unpacked",
                          "2  S1: the frame, from bare extrusion", "3  S1: the laser, the cabinet and the optics",
-                         "4  S2: the box closed round the beam",
+                         "4  S2: the box closed around the beam",
                          "5  FT-0: the cassette, the gas and the first tracks",
                          "6  FT-1: the piston, the recoater and the first coupons", "7  FT-1T3: the three-bar plate",
                          "8  FT-1V: the same cassette in a vacuum cube", "9  Milestones, and what the fast track cost"]

@@ -1070,7 +1070,7 @@ class Clip:
             kd = "contour" if self.prog.kind[self.prog.lp[0] + row] == 1 else ("track" if self.key == "ft0"
                                                                                else "hatch")
             out.append(("h", f"{part['name']}: {kd} {row + 1} of {len(arr)}"))
-            out.append(("k", ("Laser", f"{P:.0f} W, IPG fibre laser, 1070 nm; {vv / 1000:.2f} m/s")))
+            out.append(("k", ("Laser", f"{P:.0f} W, IPG fiber laser, 1070 nm; {vv / 1000:.2f} m/s")))
             out.append(("k", ("Spot", f"Ø{2 * W0_UM:.0f} µm at 1/e² (optics model, estimate)")))
             out.append(("k", ("Melt pool", f"{wmm * 1000:.0f} µm wide, {lmm * 1000:.0f} µm long, {dum:.0f} µm deep")))
             out.append(("e", f"Pool from the melt-pool model in process/meltpool.py (absorptance {A_ABS:.2f} fitted to "

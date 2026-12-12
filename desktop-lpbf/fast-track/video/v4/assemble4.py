@@ -28,7 +28,8 @@ PARTS = {
     5: ["ch5-00000.mp4", "ch5-00260.mp4", "ch5-00520.mp4", "cu-ft0.mp4"],
     6: ["ch6-00000.mp4", "ch6-00220.mp4", "cu-ft1.mp4"],
     7: ["ch7-00000.mp4", "cu-t3.mp4"],
-    8: ["ch8-00000.mp4", "ch8-00290.mp4", "ch8-00570.mp4", "ch8-00860.mp4", "cu-ft1v.mp4"],
+    8: ["ch8-00000.mp4", "ch8-00290.mp4", "ch8-00430.mp4", "ch8-00570.mp4", "ch8-00715.mp4", "ch8-00860.mp4",
+        "cu-ft1v.mp4"],
     9: ["ch9.mp4"],
 }
 TITLES = {
@@ -36,7 +37,7 @@ TITLES = {
     1: "S1: the boxes arrive and are unpacked",
     2: "S1: the frame, from bare extrusion",
     3: "S1: the laser, the cabinet and the optics",
-    4: "S2: the box closed round the beam",
+    4: "S2: the box closed around the beam",
     5: "FT-0: the cassette, the gas and the first tracks",
     6: "FT-1: the piston, the recoater and the first coupons",
     7: "FT-1T3: the three-bar plate",

@@ -4054,7 +4054,7 @@
   ]
  },
  "4": {
-  "title": "S2: the box closed round the beam",
+  "title": "S2: the box closed around the beam",
   "length_s": 345.5,
   "events": 106,
   "shots": 33,
@@ -4235,7 +4235,7 @@
     "kind": "title",
     "id": "",
     "section": "",
-    "title": "S2: the box closed round the beam",
+    "title": "S2: the box closed around the beam",
     "what": "",
     "module": ""
    },

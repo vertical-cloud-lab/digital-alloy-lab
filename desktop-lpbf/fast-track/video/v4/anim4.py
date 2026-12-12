@@ -63,7 +63,7 @@ CHAPTERS = [
     dict(n=1, title="S1: the boxes arrive and are unpacked", stage="S1", part="arrive"),
     dict(n=2, title="S1: the frame, from bare extrusion", stage="S1", part="frame"),
     dict(n=3, title="S1: the laser, the cabinet and the optics", stage="S1", part="rest"),
-    dict(n=4, title="S2: the box closed round the beam", stage="S2", part="all"),
+    dict(n=4, title="S2: the box closed around the beam", stage="S2", part="all"),
     dict(n=5, title="FT-0: the cassette, the gas and the first tracks", stage="FT-0", part="all"),
     dict(n=6, title="FT-1: the piston, the recoater and the first coupons", stage="FT-1", part="all"),
     dict(n=7, title="FT-1T3: the three-bar plate", stage="FT-1T3", part="all"),
@@ -96,7 +96,7 @@ def us_spelling(s):
                  ("Centre", "Center"), ("litre", "liter"), ("metre", "meter"), ("grey", "gray"), ("Grey", "Gray"),
                  ("catalogue", "catalog")):
         s = s.replace(a, b)
-    return s
+    return re.sub(r"\bround the\b", "around the", s)
 
 
 # ------------------------------------------------------------------------------------------------ poses and tracks
@@ -2170,11 +2170,11 @@ class Renderer:
 
     def layered(self):
         """The shot's camera is fixed: the static scene is drawn once per shot (with its depth), and each frame draws
-        only what moves (parts and tools), composited over it by depth. A frame with a fading (translucent) moving part
-        is drawn whole instead (returns None)."""
-        movers = [a for it, a in self.dyn] + [a for a, segs in self.tool_actors.values()]
-        if any(a.GetVisibility() and a.prop.opacity < 0.99 for it, a in self.dyn):
-            return None
+        only what moves (parts and tools), composited over it by depth. See-through movers (windows, boxes, bags, a
+        fading part) are drawn opaque on their own, back faces then front faces, and blended over what is behind them
+        at their own opacity, as VTK blends translucent surfaces."""
+        dyn = [a for it, a in self.dyn]
+        movers = dyn + [a for a, segs in self.tool_actors.values()]
         ren = self.pl.renderer
         if self.static_img is None:
             vis = [(a, a.GetVisibility()) for a in movers]
@@ -2187,19 +2187,57 @@ class Renderer:
             self.static_z = self.depth()
             for a, v in vis:
                 a.SetVisibility(v)
-        if not any(a.GetVisibility() for a in movers):
+        shown = [a for a in movers if a.GetVisibility()]
+        if not shown:
             return self.static_img
+        trans = [a for a in dyn if a.GetVisibility() and a.prop.opacity < 0.99]
+        tid = set(id(a) for a in trans)
+        opaque = [a for a in shown if id(a) not in tid]
         for a in self.static_actors:
             a.SetVisibility(False)
         fx = ren.GetUseFXAA()
         ren.SetUseFXAA(False)
-        self.pl.render()
-        dimg = self.pl.screenshot(return_img=True)
-        dz = self.depth()
-        ren.SetUseFXAA(fx)
-        m = dz > self.static_z + 1e-6                 # depth is -distance: nearer is larger
         out = self.static_img.copy()
-        out[m] = dimg[m]
+        zc = self.static_z
+        if opaque:
+            for a in trans:
+                a.SetVisibility(False)
+            self.pl.render()
+            dimg = self.pl.screenshot(return_img=True)
+            dz = self.depth()
+            m = dz > zc + 1e-6                        # depth is -distance: nearer is larger
+            out[m] = dimg[m]
+            zc = np.where(m, dz, zc)
+        if trans:
+            for a in opaque:
+                a.SetVisibility(False)
+            groups = collections.defaultdict(list)
+            for a in trans:
+                groups[round(float(a.prop.opacity), 2)].append(a)
+                a.SetVisibility(False)
+            for op, acts in sorted(groups.items()):
+                for a in acts:
+                    a.SetVisibility(True)
+                    a.prop.opacity = 1.0
+                for front_cull in (True, False):         # the far faces first, then the near ones
+                    for a in acts:
+                        a.prop.SetFrontfaceCulling(front_cull)
+                        a.prop.SetBackfaceCulling(not front_cull)
+                    self.pl.render()
+                    timg = self.pl.screenshot(return_img=True)
+                    tz = self.depth()
+                    m = tz > zc + 1e-6
+                    if m.any():
+                        out[m] = (op * timg[m].astype(np.float32) + (1.0 - op) * out[m].astype(np.float32)
+                                  + 0.5).astype(np.uint8)
+                for a in acts:
+                    a.prop.SetFrontfaceCulling(False)
+                    a.prop.SetBackfaceCulling(False)
+                    a.prop.opacity = op
+                    a.SetVisibility(False)
+            for a in shown:
+                a.SetVisibility(True)
+        ren.SetUseFXAA(fx)
         return out
 
     def event_at(self, t):
