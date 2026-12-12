@@ -1,6 +1,17 @@
 --- a/desktop-lpbf/analysis/doser-line/orc/deme_doser.py
 +++ b/desktop-lpbf/analysis/doser-line/orc/deme_doser.py
-@@ -33,7 +33,17 @@
+@@ -1,7 +1,8 @@
+ """GPU DEM (Chrono DEM-Engine) for the doser line (issue #347): the cases the 4-vCPU runner can't hold.
+ 
+-Written for BYU's ORC L40S nodes (see README.md here). NOT yet run: the GitHub runner has no GPU, and DEM-Engine has no
+-CPU backend (powder-doser's sim/dem/engines/gpu_engines_on_cpu.md). Start every case with --smoke, which runs 1 % of it.
++Written for BYU's ORC GPUs (see README.md here). First run on ORC's P100s on 12 December 2026, with --E 1e6 and, for
++strip and push4, --jkr and DEME_ROLL_CAP=0.15: see ../../out/doser-line/orc/README.md. Start every case with --smoke,
++which runs 1 % of it.
+ 
+ Cases
+   strip     real-size AlSi10Mg (20-63 um, three bins) in a 4 mm wide strip, the WHOLE 112 mm FT-1T3 stroke: the cord
+@@ -33,7 +34,18 @@
  
  RHO = 2680.0
  NU = 0.3
@@ -16,13 +27,25 @@
 +MU_R_JKR = 0.1                  # its SDS rolling friction coefficient (the runner's rolling_friction epsd2 analogue)
 +_JKR_MATS = []                  # (material, its constants, is powder) as loaded, for the pair values
 +LIKE346 = False                 # --like346: set up as #346's runs (powder family 2, one template per clump, no box BCs)
++BISECT = set()                  # --bisect no-cord,one-size,floor-wall,settle-only: push4 diagnostics (README)
  D50, SIG = 36.0e-6, 0.36
  EDGES = (20e-6, 30e-6, 43e-6, 63e-6)
  
-@@ -71,31 +81,190 @@
-             f.write(f"f {c0} {b} {a}\nf {c1} {a + n} {b + n}\n")
- 
- 
+@@ -65,37 +77,199 @@
+                 f.write(f"v {x0 + r * math.cos(t):.7e} {y:.7e} {z0 + r * math.sin(t):.7e}\n")
+         f.write(f"v {x0:.7e} {ylo:.7e} {z0:.7e}\nv {x0:.7e} {yhi:.7e} {z0:.7e}\n")
+         c0, c1 = 2 * n + 1, 2 * n + 2
++        # faces wound so their normals point out of the cord, as DEME takes a triangle's normal for the outside (first
++        # written the other way round, every normal pointed inward, and spheres touching the cord heated up: ORC,
++        # 2026-12-12, digital-alloy-lab PR 355's branch)
+         for i in range(n):
+             a, b = i + 1, (i + 1) % n + 1
+-            f.write(f"f {a} {b} {b + n}\nf {a} {b + n} {a + n}\n")
+-            f.write(f"f {c0} {b} {a}\nf {c1} {a + n} {b + n}\n")
++            f.write(f"f {a} {b + n} {b}\nf {a} {a + n} {b + n}\n")
++            f.write(f"f {c0} {a} {b}\nf {c1} {b + n} {a + n}\n")
++
++
 +def deposit_modules():
 +    """#346's dem.py and gpu/deme_common.py (DAL_DEPOSIT: its powder/deposit folder, default this checkout's)."""
 +    import sys
@@ -59,8 +82,8 @@
 +        if m is not pm:
 +            for k in dc.PAIR_PROPS:
 +                S.SetMaterialPropertyPair(k, pm, m, float(t[k]))
-+
-+
+ 
+ 
  def solver_common(DEME, out, dt):
 -    S = DEME.DEMSolver()
 +    if JKR:
@@ -213,7 +236,7 @@
      return time.time() - t0
  
  
-@@ -103,22 +272,30 @@
+@@ -103,22 +277,30 @@
      """Real size, 4 mm wide (frictionless side walls), 112 mm stroke of the cord at v over a rough substrate."""
      fr, d = psd_bins()
      r = d / 2
@@ -251,7 +274,7 @@
      # fixed 30 um bumps at 35 % cover, as dem_spread.py's substrate
      rng = np.random.default_rng(1)
      nb = int(0.35 * L * W / (math.pi * (13.2e-6) ** 2))
-@@ -128,6 +305,7 @@
+@@ -128,6 +310,7 @@
      bumps.SetFamily(1)
      S.SetFamilyFixed(1)
      S.DisableContactBetweenFamilies(1, 1)
@@ -259,7 +282,7 @@
      # the heap in front of the cord: loose HCP fill of the three sizes, as many layers as the mass needs
      types = [S.LoadSphereType(RHO * 4 / 3 * math.pi * ri ** 3, ri, mp) for ri in r]
      spacing = 2.05 * r.max()
-@@ -135,24 +313,34 @@
+@@ -135,30 +318,42 @@
      n_total = int(heap_mass / RHO / np.sum(fr * 1.0) / np.average(vol_each, weights=fr / vol_each))
      hx = 1.5e-3
      hz = max(0.6e-3, n_total * spacing ** 3 / 0.74 / (2 * hx * W) / 2)
@@ -300,7 +323,15 @@
  
  
  def push4(a, DEME):
-@@ -166,41 +354,72 @@
+     """Coarse-grained (CG 4) heap push of a measured line profile over the 112 mm stroke, gap 0."""
+     fr, d = psd_bins()
+     cg = 4.0
++    if "one-size" in BISECT:
++        d = np.full(3, d[1])
+     r = d * cg / 2
+     z = np.load(a.profile)
+     if "y_mm" in z:                                              # line_figures.py's <case>_profile.npz (1 mm bins)
+@@ -166,41 +361,79 @@
      else:                                                        # a raw line_profile.npz from a doser_dem.py work dir
          e, mg = z["edges"], z["mg"]
          yc = 0.5 * (e[:-1] + e[1:])
@@ -335,7 +366,8 @@
 +        fl.SetFamily(5)
 +        S.SetFamilyFixed(5)
 +    else:
-+        S.AddBCPlane([0, 0, 0], [0, 0, 1], mp)
++        S.AddBCPlane([0, 0, 0], [0, 0, 1], material(S, {"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.4, "Crr": CRR}, cg)
++                     if "floor-wall" in BISECT else mp)
      types = [S.LoadSphereType(RHO * 4 / 3 * math.pi * ri ** 3, ri, mp) for ri in r]
      vol_each = 4 / 3 * math.pi * r ** 3
      pn = fr / vol_each
@@ -359,6 +391,10 @@
 -    pts, kinds = np.array(pts), np.array(kinds)
 -    for k in range(3):
 -        S.AddClumps(types[k], pts[kinds == k].tolist())
+-    write_obj_cylinder_y(os.path.join(a.out, "cord.obj"), -0.0065, 1.5e-3, 1.5e-3, -0.0285, 0.0285)
+-    cord = S.AddWavefrontMeshObject(os.path.join(a.out, "cord.obj"), mc)
+-    cord.SetFamily(10)
+-    S.SetFamilyFixed(10)
 +        n = min(int(round(m * 1e-6 / m_avg)), len(lat))
 +        if n:
 +            q = lat[:n].copy()
@@ -372,15 +408,21 @@
 +        for k in range(3):
 +            if (kinds == k).any():
 +                S.AddClumps(types[k], pts[kinds == k].tolist())
-     write_obj_cylinder_y(os.path.join(a.out, "cord.obj"), -0.0065, 1.5e-3, 1.5e-3, -0.0285, 0.0285)
-     cord = S.AddWavefrontMeshObject(os.path.join(a.out, "cord.obj"), mc)
-     cord.SetFamily(10)
-     S.SetFamilyFixed(10)
-+    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")   # before Initialize: DEME compiles prescriptions in
-+    S.SetFamilyPrescribedAngVel(11, "0", "0", "0")
++    if "no-cord" not in BISECT:
++        write_obj_cylinder_y(os.path.join(a.out, "cord.obj"), -0.0065, 1.5e-3, 1.5e-3, -0.0285, 0.0285)
++        cord = S.AddWavefrontMeshObject(os.path.join(a.out, "cord.obj"), mc)
++        cord.SetFamily(10)
++        S.SetFamilyFixed(10)
++        S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")   # before Initialize: DEME compiles prescriptions in
++        S.SetFamilyPrescribedAngVel(11, "0", "0", "0")
 +    jkr_pairs(S)
      S.Initialize()
 -    S.DoDynamics(0.05)
++    if "settle-only" in BISECT:     # the settle in 5 ms pieces, a frame after each: where the heating starts
++        for k in range(10):
++            advance(S, 0.005)
++            S.WriteSphereFile(os.path.join(a.out, f"settle_{k:04d}.csv"))
++        return
 +    advance(S, 0.05)
      S.ChangeFamily(10, 11)
 -    S.SetFamilyPrescribedLinVel(11, str(a.v * 1e-3), "0", "0")
@@ -390,7 +432,7 @@
                open(os.path.join(a.out, "meta.json"), "w"), indent=1)
  
  
-@@ -209,16 +428,31 @@
+@@ -209,16 +442,31 @@
      fr, d = psd_bins()
      cg = 4.0
      r = d * cg / 2
@@ -427,7 +469,7 @@
      auger.SetFamily(10)
      w = 2 * math.pi * a.rpm / 60
      ax = (math.cos(tilt), 0.0, math.sin(tilt))
-@@ -232,10 +466,12 @@
+@@ -232,10 +480,12 @@
      pn /= pn.sum()
      pick = rng.choice(3, size=len(fill), p=pn)
      for k in range(3):
@@ -442,7 +484,7 @@
                open(os.path.join(a.out, "meta.json"), "w"), indent=1)
  
  
-@@ -253,7 +489,28 @@
+@@ -253,7 +503,30 @@
      ap.add_argument("--fill", help="npy of pre-fill points, meters (doser4)")
      ap.add_argument("--rpm", type=float, default=120.0)
      ap.add_argument("--deck-mm", type=float, default=5.0)
@@ -455,6 +497,7 @@
 +    ap.add_argument("--dt-frac", type=float, default=0.15, help="dt as a fraction of the smallest Rayleigh time")
 +    ap.add_argument("--jkr", action="store_true", help="#346's JKR/Mindlin/SDS model at zero adhesion (implies --safe)")
 +    ap.add_argument("--like346", action="store_true", help="powder in family 2, one template per clump, no box BCs")
++    ap.add_argument("--bisect", default="", help="push4 diagnostics: no-cord,one-size,floor-wall,settle-only")
 +    ap.add_argument("--cd-freq", type=int, default=15, help="steps between contact detections (without --safe)")
 +    ap.add_argument("--rr", choices=["deme", "capped"], default="deme",
 +                    help="rolling resistance: DEME 3.2's built-in couple, or the same capped per step")
@@ -467,6 +510,7 @@
 +    DT_FRAC, CD_FREQ = a.dt_frac, a.cd_freq
 +    JKR = a.jkr
 +    LIKE346 = a.like346
++    BISECT = set(filter(None, a.bisect.split(",")))
 +    SAFE = SAFE or JKR
      if a.v is None:
          a.v = 20.0 if a.case == "doser4" else 40.0

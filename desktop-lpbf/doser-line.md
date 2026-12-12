@@ -621,21 +621,24 @@ on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `st
 | `push4` | the heap push at CG 4 on L3's line: is D_y independent of parcel size? | ~0.25 M |
 | `doser4` | the line tube at CG 4 over a deck at 20 mm/s: the line's CV with parcels 2.75× finer | ~0.2–0.4 M |
 
-**The first ORC runs (12 December 2026) give no result yet.** The three smoke cases ran on ORC's P100s (the L40S
-partition was full) at 1 MPa. Each heats up, with the fastest particles at 7–24 m/s, and DEME stops on a non-finite
-force or the 50 m/s limit within 1–19 min. Ten variants (twelve runs) didn't cure it:
-- no rolling resistance, or a capped rolling couple;
-- #346's contact-detection settings, or contact detection at every step;
-- the floor as an external object;
-- synchronized stepping, or a third of the time step;
-- the powder in a family of its own, one template per clump, and no box boundaries, as #346 sets up;
-- #346's own JKR model, which runs stably on the same GPUs at real size, in spreading strips of up to 4.5e5 spheres and
-  hopper slices of 2e5–4e5 over 0.3 s.
+**The first ORC runs (12 December 2026): the cases now start, but no result is in yet.**
 
-So the cause is in how these cases are set up, not in the contact model, and it isn't found yet. `push4` heats during
-its settle, within 2–3 min of GPU time, so bisecting its set-up against #346's working scripts is cheap.
-[`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) has the runs, the fixes the cases needed to start (as a
-patch to `orc/`) and how to resume. The coarse-grained results above are still unchecked at real size and at CG 4.
+- **At first every case heated up and aborted,** with particles at 7–24 m/s, then a non-finite force or the 50 m/s
+  limit. Ten variants (twelve runs) didn't cure it, #346's contact model among them.
+- **A bisection of `push4`'s settle found the cause:** the cord's mesh was wound inside out. `write_obj_cylinder_y`
+  pointed every face's normal into the cord. DEME takes the normal for the outside, so every sphere that touched the
+  cord gained energy.
+- **With the faces wound outward:**
+  - the real-size `strip` smoke run completes, with DEME's Hertz model and with #346's JKR model;
+  - `push4` completes with #346's JKR model (zero adhesion, the rolling spring capped at 0.15 of its explicit limit).
+- **Running on ORC past this session:** the full `strip` (real size, 4 mm wide, the whole 112 mm stroke, ~17 h) and
+  `push4` (~1 h).
+- **`doser4` waits on its tube mesh.** It has the same kind of fault: the bore wall's normals point away from the
+  powder inside it. LIGGGHTS treats mesh walls as two-sided, which is why the runner never noticed.
+
+[`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md) has the runs, the fixes (as a patch to `orc/`), the job
+IDs and how to fetch them. Until those runs are back, the coarse-grained results above are unchecked at real size and
+at CG 4.
 
 
 ## 3. What a line makes possible that a hopper can't
@@ -898,12 +901,15 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
   bore. It still needs a coupling to the rig's drive at its collar, which depends on the rig. Then run it on
   powder-doser's rig (§4.5, step 1): 20 lines at 120 rpm over a plate moving at 20 mm/s, each weighed in 5 mm slices.
   Then #346's bench check 3 for the pulsed hopper.
-- **A GPU run that finishes.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole
-  stroke, the heap push at CG 4 and the line tube at CG 4. Their smoke runs on ORC (12 December 2026) heat up and abort
-  with DEME's built-in contact model and with #346's (§2.7). Apply
-  [`out/doser-line/orc/orc_fixes.patch`](analysis/out/doser-line/orc/orc_fixes.patch), then find which part of the
-  set-up heats `push4`'s settle (its README lists what still differs from #346's working runs). Smoke-test with
-  `SBATCH_PARTITION=m9g SBATCH_GPUS=1 EXTRA_ARGS="--E 1e6 --jkr" bash orc/orc_doser.sh smoke` on an ORC login node.
+- **The GPU runs' results.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole stroke,
+  the heap push at CG 4 and the line tube at CG 4.
+  - The strip (job 16313676) and the push (job 16313638) were running on ORC at the end of 12 December 2026. Fetch
+    them and compare them with §2.3 and §2.4, as [`out/doser-line/orc/`](analysis/out/doser-line/orc/README.md)
+    describes.
+  - The line tube needs its mesh's faces wound toward the powder first.
+  - The fixes are in [`out/doser-line/orc/orc_fixes.patch`](analysis/out/doser-line/orc/orc_fixes.patch). To smoke-test,
+    run `SBATCH_PARTITION=m9g SBATCH_GPUS=1 EXTRA_ARGS="--E 1e6 --jkr" DEME_ROLL_CAP=0.15 bash orc/orc_doser.sh smoke`
+    on an ORC login node.
 - **Cohesion in the tube and the heap.** The twin runs dry. A cohesive lot (Γ 1) would slow the start-up and change
   the heap's leveling. Add `"gamma_real": 1.0` to a copy of `dem/cases/L4_micro_primed_along.json`, then
   `cd dem && /tmp/venv/bin/python doser_dem.py run cases/<copy>.json --np 2`.
