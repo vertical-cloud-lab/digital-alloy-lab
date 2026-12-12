@@ -277,7 +277,8 @@ def options():
         8.0, "as CH-01 without the 80/20 assembly (estimate)",
         {**m1, "frame_first_mode_hz": 74.7, "frame_first_mode_head_only_hz": None, "frame_first_mode_range_hz": "full head 74.7 (g4b, rigid joints); 57.7 on the g3 geometry",
          "frame_basis": "repo: configurations README section 4, rigid joints as the weld's upper bound", "frame_ok": True},
-        "estimate", "", "", "Rigid joints stand in for welds (upper bound). Needs a weld-shop quote and lead time.")
+        "estimate", O[0]["source_url"], "2026-12-12T07:00Z",   # the box as CH-01; the weldment is unquoted
+        "Rigid joints stand in for welds (upper bound). Needs a weld-shop quote and lead time.")
 
     # ---- CH-04: Wiegmann 16x12x8 with 4 clamps (drop-in for the Saginaw), g4b
     w16 = seal("wiegmann_SSN4161208", "nema_clamp")
@@ -460,7 +461,7 @@ def options():
         dict(interior_mm="360 x 300 x 230", beds_fit=BED_WIDE, **purge("madebox"), **tub, **WINDOW_LID,
              frame_first_mode_hz=55.4, frame_first_mode_head_only_hz=62.0, frame_first_mode_range_hz="as CH-02", frame_basis="repo (stiffer frame)", frame_ok=False,
              feedthroughs="glands and bulkheads", vacuum_capable="no", laser_enclosure="304 tub and 6061 lid; Class 1 with the lid and tube switched"),
-        "estimate", "https://www.oshcut.com/", "",
+        "estimate", "https://www.oshcut.com/", "2026-12-12T07:00Z",   # the 80/20 list prices; the tub is unquoted (OSH Cut prices only through a cart)
         "Sized to the deck, so the least argon; the bent corners must be sealed by hand (or welded at extra cost).")
 
     # ---- CH-15: outsourced welded box with a front door, head on a riser on the fixed top
@@ -473,7 +474,7 @@ def options():
              frame_first_mode_hz=None, frame_first_mode_head_only_hz=None, frame_first_mode_range_hz="estimate above 77 Hz (cube_boxriser on a 15 mm aluminum top gives 77-167)",
              frame_basis="estimate from out/frame_fea.json cube_boxriser", frame_ok=None, feedthroughs="glands and bulkheads; or welded KF ports", vacuum_capable="no (unless specified)",
              laser_enclosure="welded 304; Class 1 with the door switched"),
-        "estimate", "https://www.xometry.com/", "",
+        "estimate", "https://www.xometry.com/", "2026-12-12T10:42Z",   # Xometry asks for a business e-mail before any price
         "Probably the stiffest head mount with a T3-size chamber, but the price and lead are unquoted estimates.")
     # ---- CH-16 and CH-18: Wiegmann 16x12x8 with 4 clamps under a bolted plate portal (no gantry): 3/8 in. 6061 or
     # 1/4 in. mild steel walls under a 1/2 in. 6061 head plate, five foot angles a wall
