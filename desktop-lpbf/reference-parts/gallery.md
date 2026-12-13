@@ -2,7 +2,7 @@
 
 174 reconstructions of the 174 parts in [`catalog.md`](catalog.md) (issue 430). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 47, D 125.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 55, D 117.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -66,7 +66,7 @@ Sources: [S1](https://additivemanufacturing.media/articles/one-3d-printed-turbin
 
 [<img src="delavan-am-nozzle-tip-us20140367494/render.png" width="640" alt="render of delavan-am-nozzle-tip-us20140367494">](delavan-am-nozzle-tip-us20140367494/RECONSTRUCTION.md)
 
-**Grade C** · LPBF: direct metal laser sintering (DMLS), layers about 0.02 · IN625 · 49 × 34 × 72 mm · FT-1: 0.44x on D40 · status: patent application filed 2013-06-14, published 2014-12-18, a · [`delavan-am-nozzle-tip-us20140367494/`](delavan-am-nozzle-tip-us20140367494/RECONSTRUCTION.md)
+**Grade C** · LPBF: direct metal laser sintering (DMLS), layers about 0.02 · IN625 · 48 × 34 × 72 mm · FT-1: 0.44x on D40 · status: patent application filed 2013-06-14, published 2014-12-18, a · [`delavan-am-nozzle-tip-us20140367494/`](delavan-am-nozzle-tip-us20140367494/RECONSTRUCTION.md)
 
 Sources: [S1](https://patents.google.com/patent/US20140367494A1/en) US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector
 
@@ -126,13 +126,13 @@ Sources: [S1](https://3dprint.com/282283/first-critical-jet-engine-part-made-wit
 
 Sources: [S1](https://3dprint.com/229050/ge-receives-faa-approval-for-3d-printed-engine-bracket/) GE receives FAA approval for 3D printed engine bracket
 
-### GE/CFM LEAP additive fuel nozzle tip (D-grade reconstruction)
+### GE/CFM LEAP additive fuel nozzle tip (inner injector body, D-grade reconstruction)
 
 [<img src="ge-leap-fuel-nozzle-tip/render.png" width="640" alt="render of ge-leap-fuel-nozzle-tip">](ge-leap-fuel-nozzle-tip/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · cobalt-chrome (GE9X's near-identical tip is CoCr) · 26 × 26 × 46 mm · FT-1: 0.58x on D40 · status: production; 30,000th tip Oct 2018 [S1]; 100,000th nozzle shi · [`ge-leap-fuel-nozzle-tip/`](ge-leap-fuel-nozzle-tip/RECONSTRUCTION.md)
+**Grade D** · LPBF · cobalt-chrome (S8 names CoCr; GE9X's near-identical tip is CoCr) · 42 × 42 × 38 mm · FT-1: 0.39x on D40 · status: production; 30,000th tip Oct 2018 [S1]; 100,000th nozzle shi · [`ge-leap-fuel-nozzle-tip/`](ge-leap-fuel-nozzle-tip/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.ge.com/news/reports/transformation-3d-walnut-sized-part-changed-way-ge-aviation-builds-jet-engines) The transformation: the 3D walnut-sized part that changed how GE builds jet engines · [S2](https://patents.google.com/patent/US8806871B2/en) US8806871B2 Fuel nozzle (unitary swirler and distributor made by rapid manufacturing)
+Sources: [S1](https://www.ge.com/news/reports/transformation-3d-walnut-sized-part-changed-way-ge-aviation-builds-jet-engines) The transformation: the 3D walnut-sized part that changed how GE builds jet engines · [S7](https://www.ge.com/news/sites/default/files/Reports/uploads/2015/04/14193347/tumblr_inline_nmtb8sXUfK1qzgziy_540.jpg) Photo: 'A 3D-printed fuel nozzle for the LEAP' (image credit CFM International), in 'The F · [S8](https://patents.google.com/patent/US8806871B2/en) US 8,806,871 B2, Fuel nozzle (unitary conduit, swirler, distributor, venturi and centerbod
 
 ### GE9X cyclonic inducer (envelope reconstruction)
 
@@ -299,11 +299,27 @@ Sources: [S1](https://3dprintingindustry.com/news/safran-use-3d-printed-parts-ne
 
 Sources: [S1](https://ntrs.nasa.gov/citations/20220018157) Current State of NASA Continuously Rotating Detonation Cycle Engine Development (AIAA pape · [S2](https://ntrs.nasa.gov/citations/20250000643) NASA's Rotating Detonation Rocket Engine Development
 
+### Relativity Space Aeon 1: printed GRCop-42 regeneratively cooled thrust chamber with injector head
+
+[<img src="relativity-aeon-1-engine/render.png" width="640" alt="render of relativity-aeon-1-engine">](relativity-aeon-1-engine/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · GRCop-42 · 390 × 389 × 721 mm · FT-1: 0.039x on D40 · status: flown (2023-03) · [`relativity-aeon-1-engine/`](relativity-aeon-1-engine/RECONSTRUCTION.md)
+
+Sources: [S1](https://spinoff.nasa.gov/node/11488) NASA Spinoff: Relativity Space Aeon 1 (3D-printed rocket engines built with a NASA copper  · [S6](https://en.wikipedia.org/wiki/Terran_1) Terran 1 · [S7](https://en.wikipedia.org/wiki/Aeon_1) Relativity Space (section on Aeon 1) · [S8](https://spinoff.nasa.gov/sites/default/files/2023-06/Relativity_Space_4_web.jpg) Nine Aeon 1 engines fill out the business end of the first stage of Terran 1 (photo, credi · [S9](https://spinoff.nasa.gov/sites/default/files/2023-06/Relativity_Space_3_web.jpg) One of Relativity Space's 3D-printed rocket engines undergoes hot fire testing on Stennis 
+
+### Relativity Space Terran 1: Stargate-printed first-stage structure (tanks with common dome, transfer tube, interstage), coarse
+
+[<img src="relativity-terran-1-stargate-structure/render.png" width="640" alt="render of relativity-terran-1-stargate-structure">](relativity-terran-1-stargate-structure/RECONSTRUCTION.md)
+
+**Grade C** · DED-wire (Stargate: three robot arms, one carrying the wire  · Al alloy (Relativity custom wire) · 22970 × 2266 × 2280 mm · FT-1: 0.0048x on T3 · status: flown (2023-03-22) · [`relativity-terran-1-stargate-structure/`](relativity-terran-1-stargate-structure/RECONSTRUCTION.md)
+
+Sources: [S1](https://viterbischool.usc.edu/news/2023/03/first-3d-printed-rocket-created-by-trojan-engineers-soars-into-the-upper-atmosphere/) First 3D-printed rocket, created by Trojan engineers, soars into the upper atmosphere · [S3](https://en.wikipedia.org/wiki/Terran_1) Terran 1 · [S4](https://spectrum.ieee.org/aerospace/space-flight/the-worlds-largest-3d-metal-printer-is-churning-out-rockets) The world's largest 3D metal printer is churning out rockets · [S5](https://spinoff.nasa.gov/node/11488) NASA Spinoff: Relativity Space · [S6](https://static1.squarespace.com/static/59a8fb50d2b8575fad311abb/t/5f68d35cda98575604906432/1600705386517/Relativity+Terran+1+Payload+User%27s+Guide_Rev2.0.pdf) Terran 1 Payload User's Guide, version 2.0 · [S7](https://spinoff.nasa.gov/sites/default/files/2023-06/Relativity_Space_4_web.jpg) Nine Aeon 1 engines fill out the business end of the first stage of Terran 1 (photo, credi
+
 ### SpaceX SuperDraco regeneratively cooled combustion chamber (DMLS Inconel, Crew Dragon abort engine)
 
 [<img src="spacex-superdraco-chamber/render.png" width="640" alt="render of spacex-superdraco-chamber">](spacex-superdraco-chamber/RECONSTRUCTION.md)
 
-**Grade C** · LPBF · IN718 · 240 × 224 × 460 mm · FT-1: 0.067x on D40 · status: flown (pad abort 2015) · [`spacex-superdraco-chamber/`](spacex-superdraco-chamber/RECONSTRUCTION.md)
+**Grade C** · LPBF · IN718 · 240 × 223 × 459 mm · FT-1: 0.067x on D40 · status: flown (pad abort 2015) · [`spacex-superdraco-chamber/`](spacex-superdraco-chamber/RECONSTRUCTION.md)
 
 Sources: [S1](https://en.wikipedia.org/wiki/SuperDraco) SuperDraco · [S3](https://www.digitalengineering247.com/article/spacex-tests-3d-printed-superdraco-thruster) SpaceX tests 3D printed SuperDraco thruster · [S7](https://commons.wikimedia.org/wiki/File:SuperDraco_engine_jet_pack.jpg) SuperDraco engine pod on display at SpaceX Hawthorne (File:SuperDraco engine jet pack.jpg) · [S8](https://commons.wikimedia.org/wiki/File:SuperDraco_rocket_engines_at_SpaceX_Hawthorne_facility_(16789102495).jpg) SuperDraco rocket engines at SpaceX Hawthorne facility (Flickr 16789102495) · [S9](https://www.faa.gov/about/office_org/headquarters_offices/ast/media/20140513_DragonFly_DraftEA_Appendices%28reduced%29.pdf) Noise Study in Support of the EA for Issuing an Experimental Permit to SpaceX for Operatio · [S10](https://commons.wikimedia.org/wiki/File:SpaceX_superdraco_on_a_test_stand_KSC-20180102-PH_SPX01_0005~orig.jpg) SuperDraco hot fire on the McGregor test stand (KSC-20180102-PH_SPX01_0005)
 
@@ -322,6 +338,14 @@ Sources: [S1](https://en.wikipedia.org/wiki/Rutherford_(rocket_engine)) Rutherfo
 **Grade C** · LPBF · GRCop-42 · 1051 × 1048 × 1604 mm · FT-1: 0.014x on D40 · status: tested (2021) · [`aerojet-rl10c-x-copper-chamber-injector-nozzle/`](aerojet-rl10c-x-copper-chamber-injector-nozzle/RECONSTRUCTION.md)
 
 Sources: [S1](https://satnews.com/2021/05/11/aerojet-rocketdynes-3d-printed-rl10c-x-engine-passes-altitude-hot-fire-test-series/) Aerojet Rocketdyne's 3D-printed RL10C-X engine passes altitude hot-fire test series · [S2](https://ntrs.nasa.gov/citations/19970010379) RL10A-3-3A Rocket Engine Modeling Project (NASA TM-107318)
+
+### Blue Origin BE-4 oxidizer boost pump housing (one-piece printed aluminum with integral flow passages; outside from Blue Origin's photo)
+
+[<img src="blue-origin-be4-ox-boost-pump/render.png" width="640" alt="render of blue-origin-be4-ox-boost-pump">](blue-origin-be4-ox-boost-pump/RECONSTRUCTION.md)
+
+**Grade C** · LPBF (est.; the sources say only that the parts are 3D print · AlSi10Mg · 377 × 388 × 355 mm · FT-1: 0.042x on D40 · status: tested (2016-2017); engine in flight service from 2024 [S2] · [`blue-origin-be4-ox-boost-pump/`](blue-origin-be4-ox-boost-pump/RECONSTRUCTION.md)
+
+Sources: [S1](https://3dprint.com/163811/additive-manufacturing-blue-origin/) Blue Origin's Liquid-Fueled BE-4 Rocket Engine Utilizes Additive Manufacturing to Make Boo · [S3](https://www.geekwire.com/2017/jeff-bezos-blue-origin-be4-ox-boost-pump/) Jeff Bezos gives a geeky boost to Blue Origin's BE-4 rocket engine boost pump
 
 ### ISRO PS4 engine printed as one piece by LPBF (7.33 kN, NTO/MMH; Wipro 3D, qualified May 2024)
 
@@ -367,7 +391,7 @@ Sources: [S1](https://ntrs.nasa.gov/citations/20190030433) GRCop-42 Development 
 
 [<img src="nasa-grcop84-1-2k-workhorse-liners/render.png" width="640" alt="render of nasa-grcop84-1-2k-workhorse-liners">](nasa-grcop84-1-2k-workhorse-liners/RECONSTRUCTION.md)
 
-**Grade C** · LPBF · GRCop-84 · 83 × 83 × 201 mm · FT-1: 0.17x on D40 · status: tested (2013-2018) · [`nasa-grcop84-1-2k-workhorse-liners/`](nasa-grcop84-1-2k-workhorse-liners/RECONSTRUCTION.md)
+**Grade C** · LPBF · GRCop-84 · 82 × 82 × 201 mm · FT-1: 0.17x on D40 · status: tested (2013-2018) · [`nasa-grcop84-1-2k-workhorse-liners/`](nasa-grcop84-1-2k-workhorse-liners/RECONSTRUCTION.md)
 
 Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process De · [S2](https://ntrs.nasa.gov/citations/20170008950) Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for · [S4](https://ntrs.nasa.gov/citations/20190030433) GRCop-42 Development and Hot-fire Testing Using Additive Manufacturing Powder Bed Fusion f
 
@@ -383,7 +407,7 @@ Sources: [S1](https://ntrs.nasa.gov/citations/20120002904) Using Innovative Tech
 
 [<img src="nasa-lcusp-35k-bimetallic-chamber/render.png" width="640" alt="render of nasa-lcusp-35k-bimetallic-chamber">](nasa-lcusp-35k-bimetallic-chamber/RECONSTRUCTION.md)
 
-**Grade C** · LPBF (liner, INFCR) + DED-wire-EB (EBAM) jacket · GRCop-84 · 400 × 399 × 551 mm · FT-1: 0.038x on D40 · status: tested (2018) · [`nasa-lcusp-35k-bimetallic-chamber/`](nasa-lcusp-35k-bimetallic-chamber/RECONSTRUCTION.md)
+**Grade C** · LPBF (liner, INFCR) + DED-wire-EB (EBAM) jacket · GRCop-84 · 399 × 398 × 549 mm · FT-1: 0.038x on D40 · status: tested (2018) · [`nasa-lcusp-35k-bimetallic-chamber/`](nasa-lcusp-35k-bimetallic-chamber/RECONSTRUCTION.md)
 
 Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process De · [S7](https://ntrs.nasa.gov/citations/20170008950) Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for · [S6](https://ntrs.nasa.gov/citations/20205007409) Large scale and multi-alloy rocket engine component development using various metal additi
 
@@ -402,6 +426,14 @@ Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturin
 **Grade C** · LPBF · GRCop-84 · 140 × 140 × 356 mm · FT-1: 0.095x on D40 · status: tested (2017) · [`nasa-met1-1k-lox-ch4-chamber/`](nasa-met1-1k-lox-ch4-chamber/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.2514/6.2018-4625) Additive Manufacturing of Liquid Rocket Engine Combustion Devices (AIAA 2018-4625) · [S2](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process De · [S3](https://ntrs.nasa.gov/citations/20170008950) Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for
+
+### NASA MSFC META4 4K lbf LOX/methane regeneratively cooled chamber (LPBF GRCop-84, two sections, bolted joint)
+
+[<img src="nasa-meta4-lox-methane-chamber/render.png" width="640" alt="render of nasa-meta4-lox-methane-chamber">](nasa-meta4-lox-methane-chamber/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · GRCop-84 · 279 × 279 × 410 mm · FT-1: 0.054x on D40 · status: tested (2015-2018) · [`nasa-meta4-lox-methane-chamber/`](nasa-meta4-lox-methane-chamber/RECONSTRUCTION.md)
+
+Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process De · [S2](https://ntrs.nasa.gov/citations/20170008950) Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for · [S3](https://ntrs.nasa.gov/citations/20170008942) Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for · [S4](https://ntrs.nasa.gov/citations/20100034924) Performance and Stability Analyses of Rocket Thrust Chambers with Oxygen/Methane Propellan
 
 ### NASA MSFC Nanolaunch 100 lbf LOX/propane six-element swirl-coax injector (one-piece LPBF, 2012)
 
@@ -434,22 +466,6 @@ Sources: [S2](https://www.esa.int/ESA_Multimedia/Images/2017/12/Prometheus_casin
 **Grade D** · LPBF · IN718 · 132 × 130 × 220 mm · FT-1: 0.12x on D40 · status: flown (2024-05-30) · [`agnikul-agnilet-single-piece-inconel-engine/`](agnikul-agnilet-single-piece-inconel-engine/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprintingindustry.com/news/agnikul-wins-us-patent-for-its-new-single-piece-3d-printed-inconel-engine-243417/) Agnikul wins US patent for its new single-piece 3D printed Inconel engine · [S2](https://patents.google.com/patent/US12313024B2/en) Manufacturing of a single piece rocket engine (US 12,313,024 B2) · [S3](https://spectrum.ieee.org/3d-printed-rocket) 3D printed rocket (Agnikul's Agnibaan SOrTeD)
-
-### Relativity Space Aeon 1: printed GRCop-42 regeneratively cooled thrust chamber with injector head
-
-[<img src="relativity-aeon-1-engine/render.png" width="640" alt="render of relativity-aeon-1-engine">](relativity-aeon-1-engine/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · GRCop-42 · 279 × 278 × 576 mm · FT-1: 0.054x on D40 · status: flown (2023-03) · [`relativity-aeon-1-engine/`](relativity-aeon-1-engine/RECONSTRUCTION.md)
-
-Sources: [S1](https://spinoff.nasa.gov/node/11488) NASA Spinoff: Relativity Space Aeon 1 (3D-printed rocket engines built with a NASA copper  · [S6](https://en.wikipedia.org/wiki/Terran_1) Terran 1 · [S7](https://en.wikipedia.org/wiki/Aeon_1) Relativity Space (section on Aeon 1)
-
-### Relativity Space Terran 1: Stargate-printed aluminum tank barrel (representative 600 mm section of the 2.3 m vehicle)
-
-[<img src="relativity-terran-1-stargate-structure/render.png" width="640" alt="render of relativity-terran-1-stargate-structure">](relativity-terran-1-stargate-structure/RECONSTRUCTION.md)
-
-**Grade D** · DED-wire (Stargate: three robot arms, one carrying the wire  · Al alloy (Relativity custom wire) · 2306 × 2300 × 606 mm · FT-1: 0.018x on T3 · status: flown (2023-03-22) · [`relativity-terran-1-stargate-structure/`](relativity-terran-1-stargate-structure/RECONSTRUCTION.md)
-
-Sources: [S1](https://viterbischool.usc.edu/news/2023/03/first-3d-printed-rocket-created-by-trojan-engineers-soars-into-the-upper-atmosphere/) First 3D-printed rocket, created by Trojan engineers, soars into the upper atmosphere · [S3](https://en.wikipedia.org/wiki/Terran_1) Terran 1 · [S4](https://spectrum.ieee.org/aerospace/space-flight/the-worlds-largest-3d-metal-printer-is-churning-out-rockets) The world's largest 3D metal printer is churning out rockets · [S5](https://spinoff.nasa.gov/node/11488) NASA Spinoff: Relativity Space
 
 ### Skyroot Raman-1 restartable hypergolic vacuum engine (~0.9 kN), printed (envelope reconstruction)
 
@@ -531,14 +547,6 @@ Sources: [S1](https://esa.int/Enabling_Support/Space_Transportation/3D-printed_t
 
 Sources: [S1](https://3dprint.com/299780/blue-origin-and-aerojet-rocketdyne-3d-printing-to-push-nasas-space-exploration-with-3d-printing/) Blue Origin and Aerojet Rocketdyne 3D printing to push NASA's space exploration · [S3](https://3dprint.com/276466/blue-origin-3d-printed-lunar-lander-engine-could-take-first-woman-to-the-moon/) Blue Origin 3D printed lunar lander engine could take first woman to the Moon · [S2](https://en.wikipedia.org/wiki/BE-7) BE-7
 
-### Blue Origin BE-4 oxidizer boost pump housing (one-piece printed aluminum with integral flow passages; Monel turbine stages)
-
-[<img src="blue-origin-be4-ox-boost-pump/render.png" width="640" alt="render of blue-origin-be4-ox-boost-pump">](blue-origin-be4-ox-boost-pump/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (est.; the sources say only that the parts are 3D print · AlSi10Mg · 475 × 420 × 400 mm · FT-1: 0.037x on D40 · status: tested (2016-2017); engine in flight service from 2024 [S2] · [`blue-origin-be4-ox-boost-pump/`](blue-origin-be4-ox-boost-pump/RECONSTRUCTION.md)
-
-Sources: [S1](https://3dprint.com/163811/additive-manufacturing-blue-origin/) Blue Origin's Liquid-Fueled BE-4 Rocket Engine Utilizes Additive Manufacturing to Make Boo
-
 ### Launcher E-2 one-piece CuCrZr thrust chamber (1 m, AMCM M4K) with its coaxial swirl injector
 
 [<img src="launcher-e2-copper-chamber-and-injector/render.png" width="640" alt="render of launcher-e2-copper-chamber-and-injector">](launcher-e2-copper-chamber-and-injector/RECONSTRUCTION.md)
@@ -602,14 +610,6 @@ Sources: [S3](https://ntrs.nasa.gov/citations/20230017675) Extreme Temperature A
 **Grade D** · DED-powder · NASA HR-1 · 239 × 239 × 201 mm · FT-1: 0.075x on D40 · status: tested (2020 hot fire) · [`nasa-llama-iron-nickel-lander-nozzle/`](nasa-llama-iron-nickel-lander-nozzle/RECONSTRUCTION.md)
 
 Sources: [S5](https://ntrs.nasa.gov/citations/20210018424) Process Development and Hot-fire Testing of Additively Manufactured NASA HR-1 for Liquid R · [S2](https://doi.org/10.2514/6.2021-3233) Extreme environment hot-fire of LLAMA GRCop-42 liner (AIAA 2021-3233)
-
-### NASA MSFC META4 4K lbf LOX/methane regeneratively cooled chamber (LPBF GRCop-84, two sections, bolted joint)
-
-[<img src="nasa-meta4-lox-methane-chamber/render.png" width="640" alt="render of nasa-meta4-lox-methane-chamber">](nasa-meta4-lox-methane-chamber/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · GRCop-84 · 229 × 229 × 408 mm · FT-1: 0.066x on D40 · status: tested (2015-2018) · [`nasa-meta4-lox-methane-chamber/`](nasa-meta4-lox-methane-chamber/RECONSTRUCTION.md)
-
-Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process De · [S2](https://ntrs.nasa.gov/citations/20170008950) Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for
 
 ### NASA RAMPT 40 in (1,016 mm) x 38 in (965 mm) blown-powder DED integral-channel nozzle, NASA HR-1
 
@@ -752,6 +752,14 @@ Sources: [S1](https://www.materialise.com/en/inspiration/cases/bradford-space-co
 
 Sources: [S1](https://www.jpl.nasa.gov/images/pia26706-jpl-3d-printed-part-springs-forward/) JPL 3D-Printed Part Springs Forward (PIA26706)
 
+### Hellas Sat 3 / Inmarsat S EAN antenna and Ku-horn support (Thales Alenia Space / LISI Aerospace AM, LPBF AlSi7Mg0.6, 2017): shape from one photo, envelope stated
+
+[<img src="lisi-tas-hellas-sat-3-antenna-ku-horn-supports/render.png" width="640" alt="render of lisi-tas-hellas-sat-3-antenna-ku-horn-supports">](lisi-tas-hellas-sat-3-antenna-ku-horn-supports/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · F357 · 378 × 364 × 480 mm · FT-1: 0.041x on D40 · status: flown (Hellas Sat 3 / Inmarsat S EAN launched June 2017) [S2 · [`lisi-tas-hellas-sat-3-antenna-ku-horn-supports/`](lisi-tas-hellas-sat-3-antenna-ku-horn-supports/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.eucass.eu/doi/EUCASS2019-0677.pdf) Additive manufacturing of Scalmalloy satellite parts (EUCASS 2019, DOI 10.13009/EUCASS2019 · [S2](https://www.thalesaleniaspace.com/en/news/addictive-manufacturing) 'Addictive' manufacturing (Thales Alenia Space feature) · [S3](https://www.thalesaleniaspace.com/en/press-releases/thales-alenia-space-world-champion-3d-printed-parts-orbit) Thales Alenia Space, world champion in 3D-printed parts in orbit! (press release)
+
 ### Perseverance MOXIE heat exchanger plate (outline and channel field from JPL X-ray PIA24100)
 
 [<img src="perseverance-moxie-heat-exchanger/render.png" width="640" alt="render of perseverance-moxie-heat-exchanger">](perseverance-moxie-heat-exchanger/RECONSTRUCTION.md)
@@ -840,6 +848,14 @@ Sources: [S1](https://www.nlr.org/newsroom/case/development-of-am-propellant-tan
 
 Sources: [S1](https://patents.google.com/patent/US11827389B2/en) US 11,827,389 B2: Additively manufactured satellite
 
+### ISRO GSAT-19 'North West Feed Cluster' (four Ku-band horns with lattice, flanges and lugs; one-piece LPBF aluminum, Wipro 3D / EOS, 2017)
+
+[<img src="isro-gsat19-ku-band-feed-cluster/render.png" width="640" alt="render of isro-gsat19-ku-band-feed-cluster">](isro-gsat19-ku-band-feed-cluster/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · AlSi10Mg · 233 × 233 × 320 mm · FT-1: 0.064x on D40 · status: flight (GSAT-19, 2017) · [`isro-gsat19-ku-band-feed-cluster/`](isro-gsat19-ku-band-feed-cluster/RECONSTRUCTION.md)
+
+Sources: [S1](https://businesstoday.in/technology/news/all-you-need-to-know-about-the-country-first-3d-printed-functional-component-wipro-isro-gsat-19/story/259887.html) All you need to know about the country's first 3D printed functional component · [S2](https://3dprintingindustry.com/news/isro-uses-3d-printed-antenna-feed-on-gsat-19-satellite-120833/) 3D printed components rocket with Indian satellite launch
+
 ### SDL / Velo3D half-ESPA volume-optimized Ti-6Al-4V propellant tank with integral printed vane PMD
 
 [<img src="sdl-velo3d-half-espa-titanium-propellant-tank/render.png" width="640" alt="render of sdl-velo3d-half-espa-titanium-propellant-tank">](sdl-velo3d-half-espa-titanium-propellant-tank/RECONSTRUCTION.md)
@@ -864,14 +880,6 @@ Sources: [S1](https://3dprint.com/310466/metal-engine-nozzle-3d-printed-for-intu
 
 Sources: [S1](https://www.eucass.eu/doi/EUCASS2019-0677.pdf) Additive manufacturing of Scalmalloy satellite parts (EUCASS 2019, DOI 10.13009/EUCASS2019
 
-### Hellas Sat 3 / Inmarsat S EAN antenna and Ku-horn support (Thales Alenia Space / LISI Aerospace AM, LPBF AlSi7Mg0.6, 2017): shape from one photo, size estimated
-
-[<img src="lisi-tas-hellas-sat-3-antenna-ku-horn-supports/render.png" width="640" alt="render of lisi-tas-hellas-sat-3-antenna-ku-horn-supports">](lisi-tas-hellas-sat-3-antenna-ku-horn-supports/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · F357 · 450 × 284 × 470 mm · FT-1: 0.053x on D40 · status: flown (Hellas Sat 3 / Inmarsat S EAN launched June 2017) [S2 · [`lisi-tas-hellas-sat-3-antenna-ku-horn-supports/`](lisi-tas-hellas-sat-3-antenna-ku-horn-supports/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.eucass.eu/doi/EUCASS2019-0677.pdf) Additive manufacturing of Scalmalloy satellite parts (EUCASS 2019, DOI 10.13009/EUCASS2019 · [S2](https://www.thalesaleniaspace.com/en/news/addictive-manufacturing) 'Addictive' manufacturing (Thales Alenia Space feature)
-
 ### Telkom 3S TMTC antenna support (Thales Alenia Space / LISI Aerospace AM, LPBF AlSi7Mg0.6, 2017): shape from one photo, size estimated
 
 [<img src="lisi-tas-telkom-3s-tmtc-support/render.png" width="640" alt="render of lisi-tas-telkom-3s-tmtc-support">](lisi-tas-telkom-3s-tmtc-support/RECONSTRUCTION.md)
@@ -888,19 +896,19 @@ Sources: [S1](https://www.eucass.eu/doi/EUCASS2019-0677.pdf) Additive manufactur
 
 Sources: [S1](https://www.voxelmatters.com/omnidirectional-gps-antenna-3d-printed-by-lockheed-martin.md) Omnidirectional GPS antenna 3D printed by Lockheed Martin · [S2](https://www.lockheedmartin.com/en-us/news/features/2023/3d-printed-gps-antenna-a-pathfinder-for-future-satellites.html) 3D-Printed GPS Antenna a Pathfinder for Future Satellites
 
-### Juno waveguide bracket (plausible saddle bracket for WR-75, palm size)
+### Juno waveguide bracket (plausible saddle bracket for X-band WR-112, palm size)
 
 [<img src="lockheed-juno-waveguide-mounting-brackets/render.png" width="640" alt="render of lockheed-juno-waveguide-mounting-brackets">](lockheed-juno-waveguide-mounting-brackets/RECONSTRUCTION.md)
 
-**Grade D** · EBM · Ti-6Al-4V (titanium alloy; grade not stated) · 80 × 44 × 24 mm · FT-1: 0.46x on T3 · status: flown (Juno at Jupiter 2016) · [`lockheed-juno-waveguide-mounting-brackets/`](lockheed-juno-waveguide-mounting-brackets/RECONSTRUCTION.md)
+**Grade D** · EBM · Ti-6Al-4V (titanium alloy; grade not stated) · 80 × 52 × 28 mm · FT-1: 0.39x on D40 · status: flown (Juno at Jupiter 2016) · [`lockheed-juno-waveguide-mounting-brackets/`](lockheed-juno-waveguide-mounting-brackets/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.digitalengineering247.com/article/juno-launches-with-3d-printed-parts) Juno launches with 3D-printed parts · [S2](https://www.lockheedmartin.com/en-us/products/juno.html) Juno spacecraft page · [S3](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)) WR-75 rectangular waveguide: inner 19.05 x 9.525 mm, wall about 1.0 mm
+Sources: [S2](https://www.digitalengineering247.com/article/juno-launches-with-3d-printed-parts) Juno launches with 3D-printed parts · [S3](https://www.lockheedmartin.com/en-us/products/juno.html) Juno spacecraft page · [S4](https://pds.nasa.gov/data/pds3/releases/latest/2024/202402-juno/zzold/HOST.CAT) Juno host catalog: telecommunications subsystem · [S5](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)) WR-112 rectangular waveguide (7.05-10 GHz): inner 28.50 x 12.62 mm, wall 1.63 mm (0.064 in · [S6](https://www.fabbaloo.com/2016/07/junos-3d-printed-parts-survive-trip-to-jupiter) Juno's 3D printed parts survive trip to Jupiter
 
 ### Orion crew module RCS: MR-104G (160 lbf hydrazine) printed nozzle extension, scarfed flush with the backshell
 
 [<img src="orion-rcs-mr104g-nozzle-extension/render.png" width="640" alt="render of orion-rcs-mr104g-nozzle-extension">](orion-rcs-mr104g-nozzle-extension/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · IN625 · 115 × 116 × 172 mm · FT-1: 0.13x on D40 · status: flown (2022, est.) · [`orion-rcs-mr104g-nozzle-extension/`](orion-rcs-mr104g-nozzle-extension/RECONSTRUCTION.md)
+**Grade D** · LPBF · IN625 · 115 × 116 × 171 mm · FT-1: 0.13x on D40 · status: flown (2022, est.) · [`orion-rcs-mr104g-nozzle-extension/`](orion-rcs-mr104g-nozzle-extension/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.spacedaily.com/reports/Thrusters_with_additively_manufactured_components_qualified_to_fly_humans_on_Orion_spacecraft_999.html) Thrusters with additively manufactured components qualified to fly humans on Orion spacecr · [S2](https://ntrs.nasa.gov/citations/20120007843) Plume-free stream interaction heating effects during Orion crew module reentry · [S3](https://www.fplib.org/partners/mwade/engines/mr104.htm) MR-104 (Encyclopedia Astronautica entry, mirror) · [S4](https://ntrs.nasa.gov/citations/20140006053) Design, Integration, Certification and Testing of the Orion Crew Module Propulsion System 
 
@@ -950,7 +958,7 @@ Sources: [S1](https://esa.int/ESA_Multimedia/Images/2015/06/3D-printed_platinum_
 
 **Grade D** · LPBF · AlSi10Mg · 392 × 191 × 305 mm · FT-1: 0.072x on D40 · status: development (RF tested, no flight heritage) · [`lpbf-18-element-ku-band-feed-cluster/`](lpbf-18-element-ku-band-feed-cluster/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.1109/JMW.2023.3250343) How 3D-Printing Is Changing RF Front-End Design for Space Applications (Peverini, Lumia, A · [S2](https://doi.org/10.1109/JMW.2023.3250343) Ku-band SFB-cluster manufactured by additive manufacturing techniques (Kilian et al.) · [S3](https://doi.org/10.1109/JMW.2023.3250343) Multiple spot beam reflector antenna for high throughput satellites using additive manufac · [S4](https://doi.org/10.1109/EuCAP.2016.7481434) Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing (Szymkie
+Sources: [S1](https://doi.org/10.1109/JMW.2023.3250343) How 3D-Printing Is Changing RF Front-End Design for Space Applications (Peverini, Lumia, A · [S2](https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Ku-band%20SFB-cluster%20manufactured%20by%20additive%20manufacturing%20techniques) Ku-band SFB-cluster manufactured by additive manufacturing techniques · [S3](https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Multiple%20spot%20beam%20reflector%20antenna%20for%20high%20throughput%20satellites%20using%20additive%20manufacturing%20technology) Multiple spot beam reflector antenna for high throughput satellites using additive manufac · [S4](https://doi.org/10.1109/EuCAP.2016.7481434) Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing · [S5](https://indico.esa.int/event/236/contributions/2237/) Additive manufacturing of RF components for multiple beam antennas (abstract, ESA 5B.121 A
 
 ### NASA MSFC AM C103 green-propulsion thruster and thrust stand-off (1 N class)
 
@@ -1024,14 +1032,6 @@ Sources: [S1](https://patents.google.com/patent/US12294161B2/en) Arrangement of 
 
 Sources: [S1](https://orbi.uliege.be/bitstream/2268/344998/1/_1600_Bigot.pdf) Development and test of a three and an half space applications using additive manufacturin
 
-### ISRO GSAT-19 'North West Feed Cluster' (2x2 antenna feed cluster, one-piece LPBF aluminum, Wipro 3D / EOS, 2017)
-
-[<img src="isro-gsat19-ku-band-feed-cluster/render.png" width="640" alt="render of isro-gsat19-ku-band-feed-cluster">](isro-gsat19-ku-band-feed-cluster/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · AlSi10Mg · 136 × 136 × 320 mm · FT-1: 0.1x on D40 · status: flight (GSAT-19, 2017) · [`isro-gsat19-ku-band-feed-cluster/`](isro-gsat19-ku-band-feed-cluster/RECONSTRUCTION.md)
-
-Sources: [S1](https://businesstoday.in/technology/news/all-you-need-to-know-about-the-country-first-3d-printed-functional-component-wipro-isro-gsat-19/story/259887.html) All you need to know about the country's first 3D printed functional component · [S2](https://3dprintingindustry.com/news/isro-uses-3d-printed-antenna-feed-on-gsat-19-satellite-120833/) 3D printed components rocket with Indian satellite launch
-
 ### ASTRO-H ADR thermal-switch reentrant tube, DMLS Ti-6Al-4V (NASA GSFC, flight spare)
 
 [<img src="nasa-gsfc-astro-h-adr-reentrant-tube/render.png" width="640" alt="render of nasa-gsfc-astro-h-adr-reentrant-tube">](nasa-gsfc-astro-h-adr-reentrant-tube/RECONSTRUCTION.md)
@@ -1060,6 +1060,22 @@ Sources: [S1](https://3dprintingindustry.com/news/swissto12-delivers-3d-printed-
 **Grade C** · LPBF · Ti-6Al-4V · 78 × 38 × 18 mm · FT-1: 0.61x on T3 · status: flown (installed on operational F-22, reported Jan 2019) · [`f22-cockpit-kick-panel-bracket/`](f22-cockpit-kick-panel-bracket/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/) First metallic 3D printed part installed on F-22 · [S2](https://media.defense.gov/2019/Jan/17/2002080684/2000/2000/0/190116-F-OD616-0001.JPG) Photo 190116-F-OD616-0001: the printed part beside the aluminum part it replaces · [S3](https://3dprintingindustry.com/news/f-22-raptor-fitted-with-3d-printed-titanium-part-147384/) F-22 Raptor fitted with 3D printed titanium part
+
+### Airbus A350 XWB pylon bracket (Arconic, Ti-6Al-4V LPBF; pocketed foot and triangular leg)
+
+[<img src="a350-xwb-pylon-bracket-arconic/render.png" width="640" alt="render of a350-xwb-pylon-bracket-arconic">](a350-xwb-pylon-bracket-arconic/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · Ti-6Al-4V · 113 × 51 × 57 mm · FT-1: 0.29x on D40 · status: production (2017-09) · [`a350-xwb-pylon-bracket-arconic/`](a350-xwb-pylon-bracket-arconic/RECONSTRUCTION.md)
+
+Sources: [S1](https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production) First titanium 3D-printed part installed into serial production aircraft · [S2](https://arconic.com/-/arconic-and-airbus-achieve-3d-printing-first) Arconic and Airbus achieve 3D printing first (via search summary) · [S3](https://www.airbus.com/en/newsroom/news/2016-03-pioneering-bionic-3d-printing) Pioneering bionic 3D printing · [S9](https://3dprintingindustry.com/news/airbus-installs-first-3d-printed-titanium-bracket-production-a350-aircraft-121212/) ALM Bracket Assembly 1 and 2 (Airbus press photos, F. Lancelot / master films), as reprodu · [S10](https://aerospacemanufacturinganddesign.com/article/arconic-3d-prints-part-for-airbus-production-aircraft) Arconic 3D prints part for Airbus production aircraft
+
+### COMAC C919 central wing spar flange (3.07 m titanium spar cap, laser additive manufacturing, NPU/BLT, 2012)
+
+[<img src="comac-c919-ti-central-wing-spar-flange/render.png" width="640" alt="render of comac-c919-ti-central-wing-spar-flange">](comac-c919-ti-central-wing-spar-flange/RECONSTRUCTION.md)
+
+**Grade C** · DED-powder · Ti-6Al-4V · 430 × 297 × 3070 mm · FT-1: 0.036x on T3 · status: verification article (2012-2013); production use not confirm · [`comac-c919-ti-central-wing-spar-flange/`](comac-c919-ti-central-wing-spar-flange/RECONSTRUCTION.md)
+
+Sources: [S1](https://m.huanqiu.com/article/9CaKrnKhf7P) 3D printing a 3.07 m C919 central wing spar flange (in Chinese) · [S2](https://3dprintingindustry.com/news/going-large-on-3d-printed-aerospace-parts-4791/) Going large on 3D printed aerospace parts · [S3](https://avweb.com/news/printed-airplane-parts/) Printed Airplane Parts · [S4](http://www.researching.cn/ArticlePdf/m00002/2013/50/3/031405.pdf) Scanning path optimization of laser solid forming based on style (in Chinese), Laser & Opt · [S5](https://finance.sina.cn/2022-09-21/detail-imqqsmrn9872452.d.html) BLT: from making aircraft parts to 3D printing (in Chinese; from China Industry & Commerce
 
 ### 787 aft galley floor fitting, about 33 cm (diagonal strut fitting with clevis ends)
 
@@ -1093,13 +1109,13 @@ Sources: [S1](https://doi.org/10.3390/aerospace10010069) Design and qualificatio
 
 Sources: [S1](https://doi.org/10.1016/j.matdes.2021.110008) Metal additive manufacturing in aerospace: a review · [S2](https://pfonline.com/cdn/cms/uploadedfiles/topology-optimization-of-an-additive-layer-manufactured-aerospace-part.pdf) Topology optimization of an additive layer manufactured (ALM) aerospace part (EADS Innovat · [S3](https://www.digitalengineering247.com/article/eads-eos-pair-for-am-sustainability-study/additive-manufacturing) EADS, EOS pair for AM sustainability study
 
-### A380 spoiler actuator hydraulic valve block (envelope with ports and internal passages)
+### A380 spoiler actuator valve block (Liebherr, titanium LPBF; valve bores and curved tubes, size estimated)
 
 [<img src="a380-liebherr-spoiler-actuator-valve-block/render.png" width="640" alt="render of a380-liebherr-spoiler-actuator-valve-block">](a380-liebherr-spoiler-actuator-valve-block/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · Ti-6Al-4V · 144 × 64 × 52 mm · FT-1: 0.25x on D40 · status: flown (2017-03-30) · [`a380-liebherr-spoiler-actuator-valve-block/`](a380-liebherr-spoiler-actuator-valve-block/RECONSTRUCTION.md)
+**Grade D** · LPBF · Ti-6Al-4V · 140 × 93 × 48 mm · FT-1: 0.23x on T3 · status: flown (2017-03-30) · [`a380-liebherr-spoiler-actuator-valve-block/`](a380-liebherr-spoiler-actuator-valve-block/RECONSTRUCTION.md)
 
-Sources: [S1](https://3dprint.com/171292/3d-print-hydraulic-aircraft-part/) World premiere: first 3D printed primary flight control component flown on an Airbus aircr
+Sources: [S1](https://3dprint.com/171292/3d-print-hydraulic-aircraft-part/) World premiere: first 3D printed primary flight control component flown on an Airbus aircr · [S5](https://www-assets.liebherr.com/media/bu-media/lhbu-corp/news/corp_news_2017/corp_f_2017_04/corp_13_17/corp_aer_9/liebherr-airbus-first-flight-3d-flight-control-actuator-april2017.pdf) World Premier: First Ever 3D Printed Primary Flight Control Component from Liebherr-Aerosp · [S6](https://www.tu-chemnitz.de/tu/pressestelle/aktuell/7973/en) Lift off: 3D Printing for Airbus A380 Systems
 
 ### B-1 cold-spray repair coupons: hydraulic tube sleeve and skin panel patch
 
@@ -1133,14 +1149,6 @@ Sources: [S1](https://aircraft.airbus.com/en/newsroom/press-releases/2020-10-sat
 
 Sources: [S1](https://airbus.com/en/newsroom/press-releases/2018-09-airbus-helicopters-to-start-large-scale-printing-of-a350-xwb) Airbus Helicopters to start large-scale printing of A350 XWB components (via search summar
 
-### A350 XWB engine pylon titanium bracket (clevis bracket envelope)
-
-[<img src="a350-xwb-pylon-bracket-arconic/render.png" width="640" alt="render of a350-xwb-pylon-bracket-arconic">](a350-xwb-pylon-bracket-arconic/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · Ti-6Al-4V · 160 × 90 × 74 mm · FT-1: 0.2x on D40 · status: production (2017-09) · [`a350-xwb-pylon-bracket-arconic/`](a350-xwb-pylon-bracket-arconic/RECONSTRUCTION.md)
-
-Sources: [S1](https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production) First titanium 3D-printed part installed into serial production aircraft · [S2](https://arconic.com/-/arconic-and-airbus-achieve-3d-printing-first) Arconic and Airbus achieve 3D printing first (via search summary) · [S3](https://www.airbus.com/en/newsroom/news/2016-03-pioneering-bionic-3d-printing) Pioneering bionic 3D printing
-
 ### A350 cargo door surround structural titanium frame section (near-net preform, envelope)
 
 [<img src="airbus-a350-cargo-door-surround-wded-titanium/render.png" width="640" alt="render of airbus-a350-cargo-door-surround-wded-titanium">](airbus-a350-cargo-door-surround-wded-titanium/RECONSTRUCTION.md)
@@ -1148,14 +1156,6 @@ Sources: [S1](https://airbus.com/en/newsroom/press-releases/2017-09-first-titani
 **Grade D** · DED-wire-plasma (RPD) · Ti-6Al-4V · 198 × 1266 × 80 mm · FT-1: 0.09x on T3 · status: production (2026-01) · [`airbus-a350-cargo-door-surround-wded-titanium/`](airbus-a350-cargo-door-surround-wded-titanium/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.airbus.com/en/newsroom/stories/2026-01-how-airbus-is-pioneering-aircraft-manufacturing-with-titanium-3d-printing) How Airbus is pioneering aircraft manufacturing with titanium 3D printing
-
-### COMAC C919 central wing spar flange (3.07 m titanium spar cap, laser additive manufacturing, NPU/BLT, 2012)
-
-[<img src="comac-c919-ti-central-wing-spar-flange/render.png" width="640" alt="render of comac-c919-ti-central-wing-spar-flange">](comac-c919-ti-central-wing-spar-flange/RECONSTRUCTION.md)
-
-**Grade D** · DED-powder · Ti-6Al-4V · 3070 × 180 × 190 mm · FT-1: 0.037x on T3 · status: verification article (2012-2013); production use not confirm · [`comac-c919-ti-central-wing-spar-flange/`](comac-c919-ti-central-wing-spar-flange/RECONSTRUCTION.md)
-
-Sources: [S1](https://m.huanqiu.com/article/9CaKrnKhf7P) 3D printing a 3.07 m C919 central wing spar flange (in Chinese) · [S2](https://3dprintingindustry.com/news/going-large-on-3d-printed-aerospace-parts-4791/) Going large on 3D printed aerospace parts · [S3](https://avweb.com/news/printed-airplane-parts/) Printed Airplane Parts
 
 ### A330 fuel scavenge jet pump (motive nozzle, mixing throat and diffuser in one printed body)
 
@@ -1189,13 +1189,13 @@ Sources: [S1](https://3dprint.com/310529/airbus-approves-serialized-3d-printing-
 
 Sources: [S1](https://liebherr.com/en/are/latest-news/news-press-releases/detail/liebherr-to-supply-first-complex-3d-printed-component-for-airbus%E2%80%99-a350-fleet.html?page=68) Liebherr to supply first complex 3D printed component for Airbus A350 fleet
 
-### A350 NLG proximity sensor bracket (topology-optimized bracket envelope)
+### A350 NLG proximity sensor bracket (inverted-U AM design, sized by estimate)
 
 [<img src="liebherr-a350-nlg-proximity-sensor-bracket/render.png" width="640" alt="render of liebherr-a350-nlg-proximity-sensor-bracket">](liebherr-a350-nlg-proximity-sensor-bracket/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (titanium AM; process named only as additive layer manu · Ti-6Al-4V · 70 × 34 × 54 mm · FT-1: 0.44x on D40 · status: production (2019-01) · [`liebherr-a350-nlg-proximity-sensor-bracket/`](liebherr-a350-nlg-proximity-sensor-bracket/RECONSTRUCTION.md)
+**Grade D** · LPBF (titanium AM; process named only as additive layer manu · Ti-6Al-4V · 97 × 29 × 70 mm · FT-1: 0.38x on T3 · status: production (2019-01) · [`liebherr-a350-nlg-proximity-sensor-bracket/`](liebherr-a350-nlg-proximity-sensor-bracket/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.aviationpros.com/aircraft-maintenance-technology/aircraft-technology/maintenance-providers/accessory-maintenance/press-release/12440689/liebherr-aerospace-transportation-sas-liebherr-aerospace-starts-serial-production-of-3d-printed-components) Liebherr-Aerospace starts serial production of 3D printed components
+Sources: [S1](https://www.aviationpros.com/aircraft-maintenance-technology/aircraft-technology/maintenance-providers/accessory-maintenance/press-release/12440689/liebherr-aerospace-transportation-sas-liebherr-aerospace-starts-serial-production-of-3d-printed-components) Liebherr-Aerospace starts serial production of 3D printed components · [S2](https://www-assets.liebherr.com/media/bu-media/lhbu-corp/news/corp_news_2019/corp_01_23/corp_f_2019_01_17/liebherr-press-information-liebherr-start-3d-printed-series-production-jan2019.pdf) Liebherr-Aerospace Starts Serial Production of 3D Printed Components (press information, w
 
 ### 787 forward-fuselage access-door latch back-up fitting (RPD near-net preform, envelope)
 
@@ -1376,9 +1376,9 @@ Sources: [S1](https://www.metal-am.com/mbda-achieves-missile-system-flight-with-
 
 [<img src="ursa-major-lynx-srm-raytheon/render.png" width="640" alt="render of ursa-major-lynx-srm-raytheon">](ursa-major-lynx-srm-raytheon/RECONSTRUCTION.md)
 
-**Grade D** · other (Ursa Major's Lynx: metal 3D printing combined with pr · Ti-6Al-4V · 231 × 244 × 1129 mm · FT-1: 0.048x on T3 · status: flown (2024) · [`ursa-major-lynx-srm-raytheon/`](ursa-major-lynx-srm-raytheon/RECONSTRUCTION.md)
+**Grade D** · other (Ursa Major's Lynx: metal 3D printing combined with pr · Ti-6Al-4V · 230 × 244 × 1129 mm · FT-1: 0.048x on T3 · status: flown (2024) · [`ursa-major-lynx-srm-raytheon/`](ursa-major-lynx-srm-raytheon/RECONSTRUCTION.md)
 
-Sources: [S1](https://3dprintingindustry.com/news/ursa-majors-new-3d-printed-solid-rocket-motor-completes-successful-flight-test-235216/) Ursa Major's new 3D printed solid rocket motor completes successful flight test
+Sources: [S1](https://3dprintingindustry.com/news/ursa-majors-new-3d-printed-solid-rocket-motor-completes-successful-flight-test-235216/) Ursa Major's new 3D printed solid rocket motor completes successful flight test · [S2](https://www.defensenews.com/land/2024/12/18/ursa-major-tests-long-range-rocket-motor-for-army-as-firm-eyes-growth/) Ursa Major tests long-range rocket motor for Army as firm eyes growth · [S3](https://www.rtx.com/news/news-center/2024/12/18/rtxs-raytheon-and-ursa-major-conduct-successful-flight-test) RTX's Raytheon and Ursa Major conduct successful flight test (press release)
 
 ### CoAspire RAACM cruise missile airframe (printed fuselages, wings and fins by Divergent DAPS; USAF; flight-tested 2025)
 
