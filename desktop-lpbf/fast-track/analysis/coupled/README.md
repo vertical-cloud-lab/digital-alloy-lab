@@ -721,13 +721,13 @@ ORC's nodes have no Docker.
 | Group | Jobs | CPU-hours | What it settles |
 |---|---:|---:|---|
 | A: the mesh ladder to 2.8 M cells | 6 | 22 | The GCI of the plate's peak shear on the finest pair |
-| B: both nozzles × 6 flows × 3 bed temperatures, fine mesh, plus Provo's pressure | 38 | 98 | Q3's response surface at 1.17 M cells instead of 86.5 k |
+| B: both nozzles × 6 flows × 3 bed temperatures, fine mesh, plus Provo's pressure | 38 | 98 | Q3's response surface at 1.18 M cells instead of 485–600 k |
 | C: 5–30 L/min holds with the hot walls | 3 | 12 | Q2's cross-flow-off row |
 | D: preCICE bed ↔ fine gas, A 0.3 / 0.45 / 0.6, both nozzles | 6 | 20 | Q1's two-way row at the fine mesh |
 | E: box walls ↔ gas at the fine mesh: the design point at A 0.3 / 0.45 / 0.6, and the bound at A 0.45 | 4 | 21 | Q4's wall temperatures and the box-air probe |
 | **Total** | **57** | **173** (216 with 25 % for reruns) | About 39 GB of fields |
 
-**Sizing.** The cost per cell-iteration (3.6–6.7 × 10⁻⁶ core-s) is measured on the runner on three meshes, then scaled
+**Sizing.** The cost per cell-iteration (3.6–6.7 × 10⁻⁶ core-s) is measured on the runner on four meshes, then scaled
 for ORC ([`orc/size_jobs.py`](orc/size_jobs.py), [`orc/sizing.md`](orc/sizing.md)).
 
 **Provenance.** [`orc/provenance.py`](orc/provenance.py) and [`orc/lib.sh`](orc/lib.sh) follow CLAUDE.md's ORC

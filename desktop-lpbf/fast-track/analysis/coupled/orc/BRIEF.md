@@ -72,7 +72,8 @@ sbatch --array=54-57 cht_sweep.sbatch         # E, the box walls and the gas
    bundles to Box and OneDrive as CLAUDE.md says.
 5. **Analyze on the runner:**
    - `python validate/validate.py` with the fine and xfine levels added to `LADDER` (the GCI on the finest three);
-   - `python sweep/rs.py gas` with `GAS_CASES` pointed at the fine rows (the response surface at 1.17 M cells);
+   - `python sweep/rs.py gas` with a `fine` entry added to `GAS_CASES` (the response surface at 1.18 M cells; add `fine` to
+     the plot's mesh list too);
    - Q2's purge-off row from group C, Q1's from group D, and Q4's from group E, as the table below says.
 6. **Report** in the thread, kept short:
    - the GCI and the shear verdict;
