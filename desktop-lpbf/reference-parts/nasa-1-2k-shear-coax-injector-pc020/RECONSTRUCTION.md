@@ -30,7 +30,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 3. Rings counted on the face: about 12 inner and 20 outer elements; 40 film holes at the rim.
 4. Internal topology from S3's CT section (central tube, LOX cavity, outer annular fuel passage, plenum behind
    the faceplate); sizes are estimates.
-5. This is the same injector as catalog row nasa-2013-subscale-injector-one-piece (S3 describes it).
+5. This is also the injector in NASA's 2013 "one-piece" release (S3); that catalog row was merged into this one on 2026-12-13.
 
 ## Dimensions
 

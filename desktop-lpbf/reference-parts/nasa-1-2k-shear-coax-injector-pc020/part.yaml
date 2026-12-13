@@ -1,7 +1,7 @@
 slug: nasa-1-2k-shear-coax-injector-pc020
 part: NASA MSFC 1.2K lbf LOX/GH2 shear-coax workhorse injector, AM (PC020B/C), 32 elements
 catalog_id: nasa-1-2k-shear-coax-injector-pc020
-generated_utc: '2026-12-13T05:22:48Z'
+generated_utc: '2026-12-13T05:47:47Z'
 fidelity:
   grade: C
   reason: face diameter (2.25 in) and element count are stated in S1 Table 1; the outline, ring pattern, posts and

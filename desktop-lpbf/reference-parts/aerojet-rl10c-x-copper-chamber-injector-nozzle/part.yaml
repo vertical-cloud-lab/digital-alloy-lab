@@ -1,0 +1,207 @@
+slug: aerojet-rl10c-x-copper-chamber-injector-nozzle
+part: 'Aerojet Rocketdyne RL10C-X thrust chamber: printed copper-alloy chamber with injector head and printed nickel-alloy
+  regeneratively cooled nozzle'
+catalog_id: aerojet-rl10c-x-copper-chamber-injector-nozzle
+generated_utc: '2026-12-13T05:47:43Z'
+fidelity:
+  grade: C
+  reason: 'the gas-side contour is the RL10 family''s, tabulated in a NASA report (S2: throat, chamber radius and
+    area ratio at 17 axial stations, grade B for the RL10A-3-3A); that the printed C-X keeps it is an assumption,
+    and the walls, channels, joint and injector head are plausible.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-42
+sources:
+  S1:
+    title: Aerojet Rocketdyne's 3D-printed RL10C-X engine passes altitude hot-fire test series
+    org: Satnews (Aerojet Rocketdyne release)
+    date: '2021-05-11'
+    url: https://satnews.com/2021/05/11/aerojet-rocketdynes-3d-printed-rl10c-x-engine-passes-altitude-hot-fire-test-series/
+    license: copyrighted, cited only
+    used_for: copper-alloy chamber, nickel-alloy nozzle, about 24,000 lbf, over 5,000 s and 32 starts, 2021 altitude
+      series
+  S2:
+    title: RL10A-3-3A Rocket Engine Modeling Project (NASA TM-107318)
+    org: NASA Lewis (Glenn) Research Center
+    date: 1997-01
+    url: https://ntrs.nasa.gov/citations/19970010379
+    license: US government work (public domain)
+    used_for: 'Table 2.5.1: chamber 5.13 in and throat 2.47 in (radii; the throat area is 19.19 in^2, p. 15), area
+      ratio 61, 482 psia, O/F 5.26; Table 2.4.1: hot wall 0.013 in; Table E1: area ratio at 17 axial stations from
+      -12 to +41.8 in; app. D: 360-tube pass-and-a-half jacket, inlet manifold just below the throat'
+dimensions:
+  Rt:
+    value: 62.738
+    unit: mm
+    source: 'S2 Table 2.5.1 ''2.47 in'' read as the radius: pi r^2 = 19.17 in^2 matches the 19.19 in^2 throat area
+      on p. 15 of S2'
+    uncertainty: +-0.01 in
+    note: RL10A-3-3A; the C-X is assumed to keep it
+  Rc:
+    value: 130.302
+    unit: mm
+    source: S2 Table 2.5.1 '5.13 in' read as the radius (contraction ratio 4.31, matching the 4.27 at -12 in in
+      Table E1)
+    uncertainty: +-0.05 in
+  eps_exit:
+    value: 61.0
+    unit: '-'
+    source: 'S2 Table 2.5.1: nozzle area ratio 61 (end of the regenerative section)'
+    uncertainty: exact
+  contour:
+    value: 17 stations
+    unit: ''
+    source: 'S2 Table E1: area ratio at axial positions -12.00 to +41.84 in'
+    uncertainty: +-0.5 % (3 digits)
+  face_to_throat:
+    value: 342.9
+    unit: mm
+    source: 'est.: the face lies about 1.5 in ahead of the last tabulated subsonic station (-12 in)'
+    uncertainty: +-1 in
+  z_exit:
+    value: 45.56
+    unit: in wrt throat
+    source: 'derived: Table E1 extrapolated to area ratio 61'
+    uncertainty: +-0.5 in
+  z_joint:
+    value: 228.3206
+    unit: mm
+    source: 'est.: copper chamber to nickel nozzle joint put at the Table E1 station with area ratio 9.95; S1 gives
+      no split'
+    uncertainty: +-4 in
+  thrust:
+    value: 24000
+    unit: lbf
+    source: 'S1: about 24,000 lbf (RL10A-3-3A: 16,500 lbf at 482 psia on the same throat, S2)'
+    uncertainty: nominal
+  pc_cx:
+    value: 652.0
+    unit: psia
+    source: 'derived: Pc = F / (Cf At) with the family throat and Cf 1.92 (est., vacuum at area ratio 61 plus extension)'
+    uncertainty: +-8 %
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: plausible for a printed copper liner (the tube wall was 0.013 in, S2), not published
+    uncertainty: +-0.3
+  chan_h:
+    value: 3.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  outer_wall:
+    value: 2.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: +-0.5
+  chan_count:
+    value: 120
+    unit: count
+    source: plausible, not published (the tube jacket had 180 long tubes, S2)
+    uncertainty: unknown
+  chan_w_barrel:
+    value: 3.5
+    unit: mm
+    source: plausible, not published; about 1.9 mm at the throat
+    uncertainty: unknown
+  nozzle_wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: nickel-alloy channel wall, drawn solid'
+    uncertainty: +-1.5
+  manifold_w:
+    value: 22.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  manifold_h:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  inj_flange_t:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  inj_dome_h:
+    value: 76.19999999999999
+    unit: mm
+    source: 'est.: LOX dome of the injector head'
+    uncertainty: +-1 in
+  weld_land_w:
+    value: 12.0
+    unit: mm
+    source: 'est.: weld land at the copper-to-nickel joint'
+    uncertainty: +-4
+  exit_ring_w:
+    value: 30.0
+    unit: mm
+    source: 'est.: turn-around / extension attach ring at the exit'
+    uncertainty: +-10
+plausible_features:
+- the copper-to-nickel joint at area ratio 10
+- 120 channels (3.5 mm wide in the barrel, about 1.9 mm at the throat, 3 mm tall) under a 1.0 mm hot wall in the
+  copper chamber; the nickel nozzle's channel wall is drawn solid (4 mm)
+- inlet manifold at the joint and outlet manifold behind the injector flange, one port each
+- GRCop-42 for the unnamed copper alloy (S1 says 'copper alloy')
+- the injector face 13.5 in ahead of the throat
+pins_down:
+- throat 4.94 in and contraction ratio 4.31 (S2)
+- 'contour from 17 tabulated stations (S2 Table E1), extrapolated to area ratio 61 at 45.6 in behind the throat:
+  exit 38.6 in'
+- '24,000 lbf on the family throat implies about 652 psia (RL10A-3-3A: 482 psia for 16,500 lbf, S2), in the range
+  of the RL10C-1'
+still_guessed:
+- whether the C-X keeps the family contour exactly
+- where the copper chamber ends
+- every wall, channel and manifold
+- the radiation-cooled nozzle extension beyond area ratio 61 is not drawn
+model:
+  bbox_mm:
+  - 1050.929
+  - 1047.999
+  - 1600.863
+  volume_mm3: 14978681.4
+  valid_solid: true
+  mass_g_in_original_material: 131812.4
+  mass_g_in_AlSi10Mg: 39993.1
+  stl_triangles: 44180
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0105
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 1048.0
+      - 1599.22
+      height_mm: 1045.07
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0144
+      up_axis: y
+      footprint_dia_mm: 1771.64
+      height_mm: 1045.07
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0117
+      up_axis: x
+      footprint_dia_mm: 1770.68
+      height_mm: 1048.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0144
+  fine_features:
+  - 'smallest wall 0.0144 mm at 0.0144 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0248 mm at 0.0144 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0144x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aerojet-rl10c-x-copper-chamber-injector-nozzle.step
+  stl: aerojet-rl10c-x-copper-chamber-injector-nozzle.stl
+  render: render.png
+section_suggestion: a 10 mm-tall ring cut at the throat, split into arcs of 100 mm on the T3 plate (copper channel
+  wall with 120 channels)
