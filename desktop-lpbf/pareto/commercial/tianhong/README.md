@@ -43,14 +43,14 @@ constants are given as published.
    - The same check matches the MX120 to the maker's dental LM-M100D (700 × 700 × 1300 mm, 180 kg) and the MX150 to
      its LM-M150, by specs only ([section 1](#1-the-maker-and-its-small-machines)).
 3. **The maker lists the LM-M100D Lite at US$18,000 FOB China** for one to three units (120,251 CNY at the ECB rate of
-   2026-12-11), on its own Alibaba.com store, read four times today, the last at 05:58 UTC [prices 11, 31; lead 1, 9].
-   That price includes a 1-year warranty with free parts and online support, and no installation or training. Mastrex
-   lists the MX100 at $39,000, which includes installation, training, transport and a 2-year warranty. The maker's
-   Made-in-China showroom asks as little as US$15,000 for a listing it describes with a 200 W laser, which would cut the
-   all-in by about $5,500 [prices 117] ([`out/landed.md`](out/landed.md)). No other seller showing a Tianhong machine or
-   its price was found besides Mastrex and its US distributors. LiMN's "Join Us" page lists four companies, in Ukraine,
-   the UAE, Israel and New Jersey, with no machine or price, and the New Jersey one's own site shows no metal printer
-   [limn 29, 31] ([sections 2](#2-prices-the-maker-other-sellers-and-mastrex) and
+   2026-12-11), on its own Alibaba.com store, read five times today, the last at 07:43 UTC [prices 11, 31; lead 1, 9,
+   12]. That price includes a 1-year warranty with free parts and online support, and no installation or training.
+   Mastrex lists the MX100 at $39,000, which includes installation, training, transport and a 2-year warranty. The
+   maker's Made-in-China showroom asks as little as US$15,000 for a listing it describes with a 200 W laser, which would
+   cut the all-in by about $5,500 [prices 117] ([`out/landed.md`](out/landed.md)). No other seller showing a Tianhong
+   machine or its price was found besides Mastrex and its US distributors. LiMN's "Join Us" page lists four companies,
+   in Ukraine, the UAE, Israel and New Jersey, with no machine or price, and the New Jersey one's own site shows no
+   metal printer [limn 29, 31] ([sections 2](#2-prices-the-maker-other-sellers-and-mastrex) and
    [8](#8-other-sellers-and-look-alikes)).
 
    | Bought from | Price as listed | Landed at CB 154's dock | All-in (`commercial.py`) | With direct-import items | First print |
@@ -283,8 +283,9 @@ T/T or L/C payment and a 1–3 month lead time [prices 16].
   way, $15,000 would cut the all-in by about $5,500, to $44,500 ([`out/landed.md`](out/landed.md)). The showroom
   lists FOB, CFR, CIF, CPT and EXW terms and a lead time of one month off-season, 1–3 months in peak season
   [prices 119].
-- **Re-read later.** At 05:58 UTC, about two hours after the first reads, every price in the table was re-read from
-  the same pages, and none had changed [lead 9–11].
+- **Re-read later.** At 05:58 and 07:43 UTC, about two and four hours after the first reads, every price in the
+  table was re-read from the same pages, and none had changed. Nor had a listing for the LM-M100D Gen.2 appeared
+  [lead 9–14].
 - **Asks, not sale prices.** The Alibaba store, which also sells the maker's laser welders, markers and cutters,
   shows an online revenue band of "$50K-$100K" [prices 81]. A TH-M150 listing at $4,000 looks like a placeholder
   [prices 80, 81]. No listing date is shown.
@@ -968,8 +969,8 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
 - **An independent fact-check** of this README against `reads.csv` and the CSVs finished at about 04:45 UTC; its
   fixes are in.
 - **The lead's own reads** are the `[lead n]` rows: the 3DPrint.com article; the maker's price and machine size and
-  Mastrex's size, re-read at 04:01–04:02 UTC as cross-checks; the Lunar New Year dates; a Tech-Labs page; and two
-  archive reads of Mastrex's site at 05:33 UTC.
+  Mastrex's size, re-read at 04:01–04:02 UTC as cross-checks; the Lunar New Year dates; a Tech-Labs page; two
+  archive reads of Mastrex's site at 05:33 UTC; and two re-reads of every price, at 05:58 and 07:43 UTC.
 - **Quotes.** Chinese text is quoted verbatim from the page as fetched (not from a model's summary), with an English
   translation beside it. [`reads.csv`](reads.csv) has every page read: its time, how it was read, the result, what it
   showed, and the quote and translation.
