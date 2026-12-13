@@ -1,0 +1,115 @@
+slug: satair-a320ceo-wingtip-fence
+part: A320ceo wingtip fence (hollow shell with ribs, envelope)
+catalog_id: satair-a320ceo-wingtip-fence
+generated_utc: '2026-12-13T03:52:13Z'
+fidelity:
+  grade: D
+  reason: S1 gives only that a titanium AM spare replaced a cast fence; no dimensions. The planform and size are
+    estimates for the small fin at the A320ceo wing tip.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Satair provided metal printed flying spare part
+    org: Airbus / Satair
+    date: '2020-10-27'
+    url: https://aircraft.airbus.com/en/newsroom/press-releases/2020-10-satair-provided-metal-printed-flying-spare-part
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+dimensions:
+  chord_root:
+    value: 520
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  chord_tip:
+    value: 260
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  height:
+    value: 480
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  thick_max:
+    value: 30
+    unit: mm
+    source: 'est.: plausible, no published value; a fin of 6 % thickness ratio at the root'
+    uncertainty: +-40 %
+  skin:
+    value: 1.5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  rib_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  ribs:
+    value: 6
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  sweep:
+    value: 180
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+plausible_features:
+- planform (520 mm root chord, 260 mm tip chord, 480 mm high), thickness, skin 1.5 mm and rib layout; the cast original
+  is solid or lightly cored and its drawing is not public
+pins_down:
+- Satair and Airbus announced a titanium printed A320ceo wingtip fence as a flying spare for a cast part no longer
+  supplied; printed at Airbus Reference Manufacturing in Filton (2020)
+still_guessed:
+- planform, thickness, internal structure, attachment pattern
+model:
+  bbox_mm:
+  - 563.491
+  - 70.154
+  - 523.491
+  volume_mm3: 694618.9
+  valid_solid: true
+  mass_g_in_original_material: 3077.2
+  mass_g_in_AlSi10Mg: 1854.6
+  stl_triangles: 568
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0967
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 520.0
+      - 486.0
+      height_mm: 60.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0539
+      up_axis: y
+      footprint_dia_mm: 664.41
+      height_mm: 60.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0313
+      up_axis: y
+      footprint_dia_mm: 664.41
+      height_mm: 60.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0967
+  fine_features:
+  - 'smallest wall 0.145 mm at 0.0967 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.774 mm at 0.0967 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0967x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: satair-a320ceo-wingtip-fence.step
+  stl: satair-a320ceo-wingtip-fence.stl
+  render: render.png
+section_suggestion: a 100 x 30 mm window of the shell's skin and one rib, 11 mm tall, at full size on T3

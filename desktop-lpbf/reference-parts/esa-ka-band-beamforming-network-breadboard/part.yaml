@@ -1,0 +1,115 @@
+slug: esa-ka-band-beamforming-network-breadboard
+part: ESA miniaturized Ka-band beam-forming network breadboard (plausible WR-28 1:4 divider tree)
+catalog_id: esa-ka-band-beamforming-network-breadboard
+generated_utc: '2026-12-13T03:53:59Z'
+fidelity:
+  grade: D
+  reason: S1 is a study summary with no dimensions or figures; the layout is a plausible unit cell (1:4 divider)
+    in standard WR-28.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: aluminum (assumed)
+sources:
+  S1:
+    title: Miniaturised Ka Band Beam Forming Networks Using Additive Manufacturing Techniques
+    org: ESA
+    date: '2021'
+    url: https://resilience.esa.int/?p=18496
+    license: copyrighted, cited only (study summary; no figures used)
+    used_for: ESA study of printed Ka-band beam-forming networks (BFN); the breadboard is a printed waveguide network
+  S2:
+    title: WR-28 rectangular waveguide, standard inner size 7.112 x 3.556 mm
+    org: industry standard
+    date: n/a
+    url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
+    license: standard dimensions (cited only)
+    used_for: inner cross-section assumed for Ka band
+dimensions:
+  wr_a:
+    value: 7.112
+    unit: mm
+    source: WR-28 inner width (standard, Ka band)
+    uncertainty: assumed
+  wr_b:
+    value: 3.556
+    unit: mm
+    source: WR-28 inner height
+    uncertainty: assumed
+  wall:
+    value: 0.8
+    unit: mm
+    source: plausible
+    uncertainty: +-0.3
+  block_len:
+    value: 80.0
+    unit: mm
+    source: plausible
+    uncertainty: +-30
+  out_pitch:
+    value: 10.0
+    unit: mm
+    source: plausible output spacing (about 1 free-space wavelength at 30 GHz)
+    uncertainty: +-3
+  n_out:
+    value: 4
+    unit: count
+    source: 'plausible: a 1:4 divider as the unit cell of a BFN'
+    uncertainty: unknown
+  flange:
+    value: 19.0
+    unit: mm
+    source: assumed WR-28 flange (UG-599/U-class), 19 mm square, 4 holes
+    uncertainty: assumed
+plausible_features:
+- WR-28 guide, a 1:4 H-plane T-junction tree, output spacing, wall, block size, mounting holes
+pins_down:
+- Ka band and printed (additive) waveguide beam-forming networks are the subject of the ESA study (S1)
+still_guessed:
+- 'everything geometric: layout, guide, layers, material, mass'
+model:
+  bbox_mm:
+  - 80.0
+  - 44.712
+  - 5.16
+  volume_mm3: 12915.5
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 34.5
+  stl_triangles: 1552
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.0512
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 80.0
+      - 44.71
+      height_mm: 5.16
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3906
+      up_axis: z
+      footprint_dia_mm: 91.65
+      height_mm: 5.16
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2595
+      up_axis: y
+      footprint_dia_mm: 80.17
+      height_mm: 44.71
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+files:
+  step: esa-ka-band-beamforming-network-breadboard.step
+  stl: esa-ka-band-beamforming-network-breadboard.stl
+  render: render.png
+section_suggestion: the whole divider (80 x 45 x 5.2 mm) at full size on the T3 plate

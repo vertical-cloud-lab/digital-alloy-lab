@@ -1,0 +1,140 @@
+slug: safran-business-jet-nlg-main-fitting
+part: Business-jet nose landing gear main fitting (455 x 295 x 805 mm envelope, hollow tube with trunnions and lugs)
+catalog_id: safran-business-jet-nlg-main-fitting
+generated_utc: '2026-12-13T03:52:22Z'
+fidelity:
+  grade: D
+  reason: S1 states the overall bounding box 455 x 295 x 805 mm; the internal form is a plausible hollow tubular
+    fitting with trunnion arms and lugs, redesigned (15 % lighter than the forged aluminum part) by Safran.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Safran 3D prints a titanium nose landing gear component for a business jet
+    org: 3Dnatives
+    date: '2021-04-07'
+    url: https://www.3dnatives.com/en/safran-3d-prints-a-titanium-nose-landing-gear-component-070420216/amp/
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+dimensions:
+  env_x:
+    value: 455
+    unit: mm
+    source: S1 (stated, 455 mm)
+    uncertainty: +-1 mm
+  env_y:
+    value: 295
+    unit: mm
+    source: S1 (stated, 295 mm)
+    uncertainty: +-1 mm
+  env_z:
+    value: 805
+    unit: mm
+    source: S1 (stated, 805 mm)
+    uncertainty: +-1 mm
+  tube_od:
+    value: 190
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-20 %
+  tube_wall:
+    value: 9
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  trunnion_od:
+    value: 90
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-25 %
+  trunnion_wall:
+    value: 8
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  trunnion_z:
+    value: 560
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-15 %
+  lug_t:
+    value: 24
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  lug_gap:
+    value: 50
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  lug_od:
+    value: 80
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  lug_bore:
+    value: 36
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  web_t:
+    value: 10
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+plausible_features:
+- 'tube diameter and wall, trunnion size and position, lug pair, webs: all drawn from the stated envelope and the
+  function of a nose gear main fitting'
+pins_down:
+- overall envelope 455 x 295 x 805 mm (S1); built on an SLM Solutions SLM 800 (S1); about 15 % lighter than the
+  forged part and printed in a few days against months for a forging
+still_guessed:
+- wall thicknesses, the lug and trunnion layout, internal bores, ribbing
+model:
+  bbox_mm:
+  - 455.279
+  - 295.169
+  - 805.87
+  volume_mm3: 6898486.5
+  valid_solid: true
+  mass_g_in_original_material: 30560.3
+  mass_g_in_AlSi10Mg: 18419.0
+  stl_triangles: 1936
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0373
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 455.0
+      - 805.0
+      height_mm: 294.62
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0433
+      up_axis: y
+      footprint_dia_mm: 827.12
+      height_mm: 294.62
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0252
+      up_axis: x
+      footprint_dia_mm: 827.0
+      height_mm: 455.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0433
+  fine_features:
+  - 'smallest wall 0.346 mm at 0.0433 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0433x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: safran-business-jet-nlg-main-fitting.step
+  stl: safran-business-jet-nlg-main-fitting.stl
+  render: render.png
+section_suggestion: a 100 x 50 mm, 11 mm-high window of the 9 mm tube wall with a gusset web, at full size on T3,
+  to test large-diameter thin-wall build

@@ -1,0 +1,145 @@
+slug: swissto12-single-piece-waveguide-heat-pipe
+part: SWISSto12 monolithic waveguide assembly with integral heat pipe (US 12,294,161 B2, plausible WR-42 x 3)
+catalog_id: swissto12-single-piece-waveguide-heat-pipe
+generated_utc: '2026-12-13T03:53:10Z'
+fidelity:
+  grade: D
+  reason: The patent (S1) names the elements (waveguides, links, fixation interfaces, a grooved heat pipe) but states
+    no dimensions or band; this is a plausible arrangement in the sense of its Figs. 4a-4c.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: aluminum (assumed; patent allows polymer or ceramic cores with metal layers)
+sources:
+  S1:
+    title: Arrangement of a waveguide assembly and its manufacturing process, US 12,294,161 B2
+    org: SWISSto12 SA (USPTO)
+    date: '2025-05-06'
+    url: https://patents.google.com/patent/US12294161B2/en
+    license: US patent (public domain drawings)
+    used_for: waveguide assembly + fixation interfaces + links + a heat pipe that heats or cools the waveguides,
+      formed as a single piece by 3D printing; Figs. 4a-4c show several waveguides and a heat pipe; no dimensions
+      stated
+  S2:
+    title: WR-42 rectangular waveguide, standard inner size 10.668 x 4.318 mm
+    org: industry standard
+    date: n/a
+    url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
+    license: standard dimensions (cited only)
+    used_for: assumed guide
+dimensions:
+  wr_a:
+    value: 10.668
+    unit: mm
+    source: WR-42 inner width (standard, assumed; the patent names no band)
+    uncertainty: assumed
+  wr_b:
+    value: 4.318
+    unit: mm
+    source: WR-42 inner height
+    uncertainty: assumed
+  wall:
+    value: 1.0
+    unit: mm
+    source: plausible
+    uncertainty: +-0.4
+  length:
+    value: 110.0
+    unit: mm
+    source: plausible run length
+    uncertainty: +-40
+  n_guides:
+    value: 3
+    unit: count
+    source: S1 Figs. 4a-4c show several waveguides (count here plausible)
+    uncertainty: +-1
+  guide_pitch:
+    value: 17.0
+    unit: mm
+    source: plausible
+    uncertainty: +-4
+  hp_outer_w:
+    value: 14.0
+    unit: mm
+    source: plausible heat pipe width
+    uncertainty: +-4
+  hp_outer_h:
+    value: 9.0
+    unit: mm
+    source: plausible heat pipe height
+    uncertainty: +-3
+  hp_wall:
+    value: 0.8
+    unit: mm
+    source: plausible
+    uncertainty: +-0.3
+  groove:
+    value: 0.5
+    unit: mm
+    source: 'S1: grooves or fins on the inner surface return the fluid by capillary action; size plausible'
+    uncertainty: +-0.2
+  link_dia:
+    value: 2.5
+    unit: mm
+    source: plausible rod links tying guides to the pipe
+    uncertainty: +-1
+  foot:
+    value: 14.0
+    unit: mm
+    source: plausible fixation interface pads
+    uncertainty: +-4
+plausible_features:
+- guide count and size (WR-42 x 3), spacing, wall, run length
+- heat pipe size, groove pattern and the fill port; link positions, pad size
+- the material (the patent lists polymer or ceramic plus metal)
+pins_down:
+- 'elements and topology from the patent abstract: waveguides + links + fixation interfaces + a heat pipe, one piece'
+still_guessed:
+- every dimension, the band, the working fluid, wick geometry (the patent mentions grooves or fins)
+model:
+  bbox_mm:
+  - 112.0
+  - 78.334
+  - 9.003
+  volume_mm3: 16294.7
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 43.5
+  stl_triangles: 1188
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 112.0
+      - 78.33
+      height_mm: 9.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2635
+      up_axis: z
+      footprint_dia_mm: 135.87
+      height_mm: 9.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1856
+      up_axis: y
+      footprint_dia_mm: 112.04
+      height_mm: 78.33
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6
+  fine_features:
+  - 'smallest channel/hole 0.5 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.3 mm at 0.6 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.6x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: swissto12-single-piece-waveguide-heat-pipe.step
+  stl: swissto12-single-piece-waveguide-heat-pipe.stl
+  render: render.png
+section_suggestion: the heat pipe plus the two nearest guides, cut to 100 mm long (about 100 x 47 x 9 mm), full
+  size on the T3 plate

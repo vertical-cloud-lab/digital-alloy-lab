@@ -1,0 +1,125 @@
+slug: eaton-a330-fuel-scavenge-jet-pump
+part: A330 fuel scavenge jet pump (motive nozzle, mixing throat and diffuser in one printed body)
+catalog_id: eaton-a330-fuel-scavenge-jet-pump
+generated_utc: '2026-12-13T03:56:55Z'
+fidelity:
+  grade: D
+  reason: S1 (a workshop slide deck) shows a photo comparison of the conventional and additive pump with no dimensions.
+    The geometry is a standard jet-pump layout (nozzle, suction chamber, throat, diffuser) at an estimated size.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Eaton Aerospace Additive Manufacturing, 7th Joint EASA-FAA AM Workshop
+    org: Eaton
+    date: '2024-09-17'
+    url: https://www.wichita.edu/industry_and_defense/NIAR/Documents/1120-DAH-Eaton-2024-Eaton-Aerospace-FAA-EASA-AM-Workshop-Final.pdf
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+dimensions:
+  length:
+    value: 150
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  body_od:
+    value: 34
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  inlet_dia:
+    value: 14
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  nozzle_dia:
+    value: 4.5
+    unit: mm
+    source: 'est.: plausible, no published value; motive orifice'
+    uncertainty: +-40 %
+  throat_dia:
+    value: 9.0
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  throat_len:
+    value: 45
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  outlet_dia:
+    value: 20
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  suction_dia:
+    value: 18
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  wall:
+    value: 1.6
+    unit: mm
+    source: 'est.: plausible, no published value; AM thin wall'
+    uncertainty: +-40 %
+  flange_t:
+    value: 4
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+plausible_features:
+- body contours and station positions of the nozzle, throat and diffuser
+- the single-piece consolidation; wall 1.6 mm
+pins_down:
+- Eaton states an additive jet pump replaced a conventional fuel scavenge jet pump on the A330 (S1), where an orifice
+  accelerates fuel and transports it
+still_guessed:
+- every dimension; the real pump may be a freeform bent body
+model:
+  bbox_mm:
+  - 150.139
+  - 48.325
+  - 34.531
+  volume_mm3: 32871.0
+  valid_solid: true
+  mass_g_in_original_material: 87.8
+  mass_g_in_AlSi10Mg: 87.8
+  stl_triangles: 3728
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3242
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 150.0
+      - 48.0
+      height_mm: 33.93
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2365
+      up_axis: y
+      footprint_dia_mm: 151.38
+      height_mm: 48.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1374
+      up_axis: y
+      footprint_dia_mm: 151.38
+      height_mm: 48.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3242
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.324x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: eaton-a330-fuel-scavenge-jet-pump.step
+  stl: eaton-a330-fuel-scavenge-jet-pump.stl
+  render: render.png
+section_suggestion: the nozzle end (motive inlet, 4.5 mm nozzle, 34 mm chamber), 60 mm long, as a half-shell split
+  along the axis, printed at 0.6 scale on T3

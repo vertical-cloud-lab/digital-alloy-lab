@@ -1,0 +1,134 @@
+slug: airbus-esa-printed-aluminum-waveguide-filter
+part: Airbus / ESA monolithic printed aluminum waveguide filter (plausible Ku-band WR-75, five cavities)
+catalog_id: airbus-esa-printed-aluminum-waveguide-filter
+generated_utc: '2026-12-13T03:50:32Z'
+fidelity:
+  grade: D
+  reason: S1 gives no band, size or photo-scalable dimension; this is a plausible WR-75 iris-coupled filter of the
+    type described (one piece, no fasteners).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Metal 3D printed waveguides proven for telecom satellites
+    org: ESA
+    date: '2017-08-21'
+    url: https://www.esa.int/Our_Activities/Space_Engineering_Technology/Metal_3D-printed_waveguides_proven_for_telecom_satellites
+    license: copyrighted, cited only (photo not used)
+    used_for: monolithic aluminum filter printed by Airbus (UK) on a 3D Systems machine in Belgium; mass cut by
+      50 %; three aluminum variants passed vibration, vacuum and temperature tests; the best was silver plated
+  S2:
+    title: WR-75 rectangular waveguide, standard inner size 19.05 x 9.525 mm (EIA)
+    org: industry standard
+    date: n/a
+    url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
+    license: standard dimensions (cited only)
+    used_for: inner cross-section assumed for a Ku-band filter
+dimensions:
+  wr_a:
+    value: 19.05
+    unit: mm
+    source: WR-75 inner width (standard); band of the real filter not stated (assumed Ku)
+    uncertainty: assumed
+  wr_b:
+    value: 9.525
+    unit: mm
+    source: WR-75 inner height (standard)
+    uncertainty: assumed
+  n_cav:
+    value: 5
+    unit: count
+    source: plausible order of a channel filter
+    uncertainty: unknown
+  cav_len:
+    value: 16.5
+    unit: mm
+    source: 'half a guide wavelength at 12 GHz in WR-75 (derived: lambda_g = 33.1 mm)'
+    uncertainty: +-1.5
+  iris_thk:
+    value: 2.0
+    unit: mm
+    source: plausible
+    uncertainty: +-0.5
+  iris_w:
+    value: 0.0
+    unit: '-'
+    source: windows 9.0 / 6.5 / 5.8 / 5.8 / 6.5 / 9.0 mm, a typical Chebyshev pattern (plausible)
+    uncertainty: unknown
+  end_guide:
+    value: 10.0
+    unit: mm
+    source: plausible
+    uncertainty: +-3
+  wall:
+    value: 1.2
+    unit: mm
+    source: plausible printed wall; real wall not published
+    uncertainty: +-0.4
+  flange:
+    value: 38.0
+    unit: mm
+    source: assumed square flange for WR-75 (UBR120-like), 4 bolt holes
+    uncertainty: assumed
+  flange_thk:
+    value: 4.0
+    unit: mm
+    source: assumed
+    uncertainty: +-1
+plausible_features:
+- the band (Ku), the guide (WR-75), five cavities, iris windows, tuning bosses, flange size
+- 'everything except: aluminum, one monolithic piece, no fasteners, about half the mass of the machined version'
+pins_down:
+- the part is one piece in aluminum, printed by laser powder-bed fusion (S1)
+- in WR-75 at 12 GHz a half-guide-wavelength cavity is 16.5 mm (cutoff 7.87 GHz, lambda_g = 33.1 mm)
+still_guessed:
+- band, guide size, order, iris pattern, wall thickness, flange and mount
+- the silver plating (not modeled)
+model:
+  bbox_mm:
+  - 122.505
+  - 38.0
+  - 38.0
+  volume_mm3: 20076.7
+  valid_solid: true
+  mass_g_in_original_material: 53.6
+  mass_g_in_AlSi10Mg: 53.6
+  stl_triangles: 4844
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2895
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 122.5
+      - 38.0
+      height_mm: 38.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2791
+      up_axis: z
+      footprint_dia_mm: 128.26
+      height_mm: 38.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1622
+      up_axis: z
+      footprint_dia_mm: 128.26
+      height_mm: 38.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2895
+  fine_features:
+  - 'smallest wall 0.347 mm at 0.289 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.289x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: airbus-esa-printed-aluminum-waveguide-filter.step
+  stl: airbus-esa-printed-aluminum-waveguide-filter.stl
+  render: render.png
+section_suggestion: the middle three cavities (about 50 mm long), cut along the guide's mid-height, as a 5 mm slab
+  on the T3 plate

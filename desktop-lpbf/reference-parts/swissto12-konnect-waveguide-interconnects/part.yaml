@@ -1,0 +1,114 @@
+slug: swissto12-konnect-waveguide-interconnects
+part: SWISSto12 Konnect waveguide interconnect (plausible WR-42 double-bend run with flanges)
+catalog_id: swissto12-konnect-waveguide-interconnects
+generated_utc: '2026-12-13T03:52:09Z'
+fidelity:
+  grade: D
+  reason: S1 shows only photos and gives no dimensions; this is a plausible double-bend WR-42 interconnect.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: aluminum (assumed)
+sources:
+  S1:
+    title: SWISSto12 delivers 3D printed waveguide signal interconnects for Eutelsat Konnect VHTS program
+    org: 3D Printing Industry
+    date: '2021'
+    url: https://3dprintingindustry.com/news/swissto12-delivers-3d-printed-waveguide-signal-interconnects-for-eutelsat-konnect-vhts-program-177577/
+    license: copyrighted, cited only (no images used)
+    used_for: printed waveguide interconnects supplied for the Konnect payload
+  S2:
+    title: WR-42 rectangular waveguide, standard inner size 10.668 x 4.318 mm
+    org: industry standard
+    date: n/a
+    url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
+    license: standard dimensions (cited only)
+    used_for: inner cross-section assumed (K/Ka band)
+dimensions:
+  wr_a:
+    value: 10.668
+    unit: mm
+    source: WR-42 inner width (standard); band of the real part not stated
+    uncertainty: assumed
+  wr_b:
+    value: 4.318
+    unit: mm
+    source: WR-42 inner height (standard)
+    uncertainty: assumed
+  wall:
+    value: 1.0
+    unit: mm
+    source: plausible printed wall
+    uncertainty: +-0.4
+  span_x:
+    value: 90.0
+    unit: mm
+    source: 'plausible: end-to-end length of one interconnect'
+    uncertainty: +-30
+  offset_y:
+    value: 30.0
+    unit: mm
+    source: 'plausible: lateral offset of the two flanges (a double bend)'
+    uncertainty: +-15
+  flange:
+    value: 19.0
+    unit: mm
+    source: assumed WR-42 flange (UG-595/U-class), about 19 mm square, 4 holes
+    uncertainty: assumed
+  flange_thk:
+    value: 3.0
+    unit: mm
+    source: assumed
+    uncertainty: +-1
+plausible_features:
+- guide size (WR-42), flange size, bend geometry, run length and offset, wall
+pins_down:
+- the part is a printed waveguide interconnect with flanges, supplied for Eutelsat Konnect VHTS (S1)
+still_guessed:
+- band, guide, geometry, material, mass
+model:
+  bbox_mm:
+  - 96.003
+  - 49.0
+  - 19.0
+  volume_mm3: 5221.0
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 13.9
+  stl_triangles: 2256
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5789
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 96.0
+      - 49.0
+      height_mm: 19.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3322
+      up_axis: z
+      footprint_dia_mm: 107.78
+      height_mm: 19.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2125
+      up_axis: y
+      footprint_dia_mm: 97.86
+      height_mm: 49.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5789
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.579x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: swissto12-konnect-waveguide-interconnects.step
+  stl: swissto12-konnect-waveguide-interconnects.stl
+  render: render.png
+section_suggestion: the bent run without its flanges (about 90 x 41 x 6.3 mm) at full size, lying flat on the T3
+  plate

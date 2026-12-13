@@ -1,0 +1,149 @@
+slug: southampton-sstl-printed-resistojet
+part: Southampton / SSTL additively manufactured high-temperature resistojet (concentric-tube heater, plausible)
+catalog_id: southampton-sstl-printed-resistojet
+generated_utc: '2026-12-13T03:58:56Z'
+fidelity:
+  grade: D
+  reason: the architecture (monolithic concentric thin-walled tubes acting as heater and regenerative heat exchanger
+    ending in a nozzle) is published (S1, S2); dimensions are taken from the analogous J3 resistojet (S2) and an
+    unverified 16.5 mm maximum diameter (S3).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN625
+sources:
+  S1:
+    title: Endurance testing of engineering model additive-manufactured high temperature resistojets made from Inconel
+      625 and tantalum (Materials & Design 2022)
+    org: University of Southampton and SSTL
+    date: 2022-10
+    url: https://eprints.soton.ac.uk/477282/
+    license: 'CC BY 4.0 per the eprint page (full text not retrievable here: bot check)'
+    used_for: 'abstract: eight engineering-model thrusters, five Inconel 625 at 30 W, three tantalum at 60 W; 6000
+      and 10000 heating cycles (4000 required)'
+  S2:
+    title: Multiphysics Model Validation of Resistojets with Concentric Tubular Heat Exchanger (EUCASS 2017)
+    org: University of Southampton and SSTL
+    date: '2017'
+    url: https://www.eucass.eu/doi/EUCASS2017-378.pdf
+    license: copyrighted by the authors, published by EUCASS (cited only)
+    used_for: concentric tubular heat exchanger resistojet concept; the J3 resistojet's nozzle (throat 1.31 mm,
+      inlet tube 2.10 mm, 18 deg half angle, area ratio 100) and tube thicknesses (0.70, 0.165, 0.125, 0.40 mm;
+      struts 1 mm; nozzle skirt 0.7 mm) - used as scale analogs only
+  S3:
+    title: Endurance testing of the additively manufactured STAR resistojet (search summaries of the prototype)
+    org: University of Southampton
+    date: '2019'
+    url: https://eprints.soton.ac.uk/417912/
+    license: cited only; page returned 403
+    used_for: a prototype with maximum diameter 16.5 mm (a figure quoted in a search summary, not verified)
+dimensions:
+  od_max:
+    value: 16.5
+    unit: mm
+    source: S3 search summary (maximum diameter 16.5 mm); unverified
+    uncertainty: +-2
+  n_tubes:
+    value: 5
+    unit: count
+    source: 'S1 context: concentric thin-walled cylinders (five in a Robinson et al. table, via search summary)'
+    uncertainty: +-1
+  tube_wall:
+    value: 0.4
+    unit: mm
+    source: S2 analog (J3 outer heater tube 0.40 mm); LPBF minimum thin wall
+    uncertainty: +-0.15
+  gap:
+    value: 1.0
+    unit: mm
+    source: plausible radial flow gap (S2's J3 uses 2 mm cold-flow tubes)
+    uncertainty: +-0.4
+  hx_len:
+    value: 20.0
+    unit: mm
+    source: plausible; a quoted 8 mm 'length' in a search summary is not reconciled
+    uncertainty: +-10
+  base_od:
+    value: 22.0
+    unit: mm
+    source: plausible mounting flange
+    uncertainty: +-4
+  base_thk:
+    value: 3.0
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+  throat_d:
+    value: 0.6
+    unit: mm
+    source: plausible for 30 W argon (J3's 1.31 mm is for 3 kW hydrogen)
+    uncertainty: +-0.3
+  exit_half:
+    value: 18.0
+    unit: deg
+    source: S2 (J3 conical nozzle, 18 deg half angle) as analog
+    uncertainty: +-4
+  area_ratio:
+    value: 100.0
+    unit: '-'
+    source: S2 (J3 area ratio 100) as analog
+    uncertainty: +-40
+  strut:
+    value: 1.0
+    unit: mm
+    source: S2 (J3 struts 1 mm) as analog
+    uncertainty: +-0.3
+plausible_features:
+- tube count, radii, gaps, length, strut layout, base flange, throat size, nozzle, flow routing (alternating tube
+  ends)
+pins_down:
+- monolithic concentric-tube heat exchanger with integrated nozzle, Inconel 625 and tantalum, 30 W / 60 W (S1, S2)
+still_guessed:
+- every dimension of the actual STAR/HTR thruster; electrical interface; support part added after the retrofit
+model:
+  bbox_mm:
+  - 22.014
+  - 22.021
+  - 34.342
+  volume_mm3: 2731.8
+  valid_solid: true
+  mass_g_in_original_material: 23.1
+  mass_g_in_AlSi10Mg: 7.3
+  stl_triangles: 6172
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5003
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 21.99
+      - 34.31
+      height_mm: 21.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.6822
+      up_axis: x
+      footprint_dia_mm: 38.16
+      height_mm: 21.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5451
+      up_axis: y
+      footprint_dia_mm: 38.16
+      height_mm: 21.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.6822
+  fine_features:
+  - 'smallest wall 0.273 mm at 0.682 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.682 mm at 0.682 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.682x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: southampton-sstl-printed-resistojet.step
+  stl: southampton-sstl-printed-resistojet.stl
+  render: render.png
+section_suggestion: 'the whole heat exchanger and flange (22 mm across, about 36 mm tall) as a 15 mm tall half:
+  the lower 15 mm at full size on the D25 sleeve'

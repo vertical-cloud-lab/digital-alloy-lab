@@ -1,0 +1,166 @@
+slug: polarcube-corrugated-feed-horn-118ghz
+part: PolarCube 118.75 GHz corrugated feed horn with bent WR-8 transition
+catalog_id: polarcube-corrugated-feed-horn-118ghz
+generated_utc: '2026-12-13T03:49:09Z'
+fidelity:
+  grade: C
+  reason: overall length, aperture and the 17.3 deg bend are stated (S1, S2); WR-8 section and flange are standards
+    (assumed); corrugation depth, pitch and count are quarter-wave design rules, not the paper's optimized values
+    (D).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Prelaunch Performance of the 118.75 GHz PolarCube 3U Temperature Sounding Radiometer (URSI GASS 2017)
+    org: University of Colorado Boulder
+    date: '2017'
+    url: https://www.ursi.org/proceedings/procGA17/papers/Paper_F26-3(2512).pdf
+    license: copyrighted, cited only (no images used)
+    used_for: horn length about 32 mm, aperture 5.5 wavelengths, 17.3 deg bent transition, 110-127 GHz, 3D printed
+      aluminum
+  S2:
+    title: 'An All-Metal, 3-D-Printed CubeSat Feed Horn: assessment at 118.7503 GHz on a robotic antenna range'
+    org: NIST (IEEE Antennas & Propagation Magazine)
+    date: 2017-04
+    url: https://www.nist.gov/publications/assessment-3d-printed-aluminum-corrugated-feed-horn-1187503-ghz
+    license: NIST page; full text not retrievable here (cited only)
+    used_for: AlSi10Mg powder-bed fusion; measured aperture diameter 13.98 mm and gain 20.32 dB (via search summary
+      of the paper)
+dimensions:
+  wavelength:
+    value: 2.5245578326960016
+    unit: mm
+    source: 'derived: c / 118.7503 GHz'
+    uncertainty: exact
+    note: free-space
+  horn_length_total:
+    value: 32.0
+    unit: mm
+    source: S1 (stated, 'about 32 mm')
+    uncertainty: +-1
+  aperture_dia:
+    value: 13.98
+    unit: mm
+    source: S2 (measured 13.98 mm; S1 gives 5.5 lambda = 13.9 mm)
+    uncertainty: +-0.1
+  throat_dia:
+    value: 3.0
+    unit: mm
+    source: 'est.: circular guide above TE11 cutoff (about 59 GHz-mm / r) with margin'
+    uncertainty: +-0.5
+  wr8_a:
+    value: 2.032
+    unit: mm
+    source: WR-8 inner width (standard, 0.080 in)
+    uncertainty: +-0.01
+  wr8_b:
+    value: 1.016
+    unit: mm
+    source: WR-8 inner height (standard, 0.040 in)
+    uncertainty: +-0.01
+  bend_angle:
+    value: 17.3
+    unit: deg
+    source: S1 (stated, bent rectangular-to-circular transition)
+    uncertainty: +-0.5
+  slot_depth_aperture:
+    value: 0.6311394581740004
+    unit: mm
+    source: quarter-wave design rule at the aperture end
+    uncertainty: +-0.1
+    note: 'plausible: the paper''s HFSS-optimized depths are not retrievable'
+  slot_depth_throat:
+    value: 1.2622789163480008
+    unit: mm
+    source: half-wave rule at the throat end (mode converter), plausible
+    uncertainty: +-0.2
+  pitch:
+    value: 0.8
+    unit: mm
+    source: plausible, about lambda/3
+    uncertainty: +-0.15
+  slot_width:
+    value: 0.5
+    unit: mm
+    source: plausible, tooth 0.30 mm
+    uncertainty: +-0.1
+  outer_skin:
+    value: 0.9
+    unit: mm
+    source: 'est.: wall behind the slot bottoms'
+    uncertainty: +-0.3
+  body_len:
+    value: 6.0
+    unit: mm
+    source: 'est.: block carrying the transition'
+    uncertainty: +-3
+  flange_dia:
+    value: 19.05
+    unit: mm
+    source: assumed UG-387/U-style round flange (0.75 in), 4 holes
+    uncertainty: assumed
+  flange_thk:
+    value: 2.5
+    unit: mm
+    source: assumed
+    uncertainty: +-0.5
+plausible_features:
+- 29 corrugation slots, depth tapering from lambda/2 (throat) to lambda/4 (aperture), 0.5 mm wide on a 0.8 mm pitch
+- the transition from WR-8 to the circular throat (a straight tilted stub and a circular bore, not a smooth taper)
+- the outer body shape and the UG-387-style flange (the real horn's mounting is not shown in what was retrieved)
+pins_down:
+- wavelength 2.525 mm at 118.7503 GHz; aperture 13.98 mm = 5.54 lambda (stated 5.5)
+- overall length about 32 mm; 17.3 deg bend; WR-8 input is 2.032 x 1.016 mm
+still_guessed:
+- actual slot depths and pitch (HFSS-optimized in the paper), throat diameter, outer envelope
+- which WR-8 flange the real part has
+model:
+  bbox_mm:
+  - 19.062
+  - 18.95
+  - 35.28
+  volume_mm3: 2309.6
+  valid_solid: true
+  mass_g_in_original_material: 6.2
+  mass_g_in_AlSi10Mg: 6.2
+  stl_triangles: 17564
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5812
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 19.04
+      - 35.22
+      height_mm: 18.93
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.7926
+      up_axis: y
+      footprint_dia_mm: 37.74
+      height_mm: 18.93
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5512
+      up_axis: y
+      footprint_dia_mm: 37.74
+      height_mm: 18.93
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.7926
+  fine_features:
+  - 'smallest wall 0.3 mm full size: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest wall 0.238 mm at 0.793 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.793x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: polarcube-corrugated-feed-horn-118ghz.step
+  stl: polarcube-corrugated-feed-horn-118ghz.stl
+  render: render.png
+notes: Images from the papers are copyrighted and are not included.
+section_suggestion: the aperture-end 14 mm of the cone (the finest, quarter-wave corrugations) at full size standing
+  on the Ø25 sleeve

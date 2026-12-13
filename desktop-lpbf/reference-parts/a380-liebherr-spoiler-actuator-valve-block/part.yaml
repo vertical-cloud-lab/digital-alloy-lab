@@ -1,0 +1,130 @@
+slug: a380-liebherr-spoiler-actuator-valve-block
+part: A380 spoiler actuator hydraulic valve block (envelope with ports and internal passages)
+catalog_id: a380-liebherr-spoiler-actuator-valve-block
+generated_utc: '2026-12-13T03:49:05Z'
+fidelity:
+  grade: D
+  reason: press photos only (S1); no dimensions or pressure published. Block size is estimated from typical aircraft
+    servo-valve manifolds; ports and passages are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'World premiere: first 3D printed primary flight control component flown on an Airbus aircraft'
+    org: Liebherr / 3DPrint.com coverage
+    date: '2017-04-14'
+    url: https://3dprint.com/171292/3d-print-hydraulic-aircraft-part/
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+dimensions:
+  block_l:
+    value: 110
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  block_w:
+    value: 64
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  block_h:
+    value: 52
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  spool_bore:
+    value: 14
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  port_dia:
+    value: 9
+    unit: mm
+    source: 'est.: plausible, no published value; about 3/8 in tube'
+    uncertainty: +-30 %
+  drill_dia:
+    value: 5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  curve_dia:
+    value: 5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  curve_r:
+    value: 14
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  flange_t:
+    value: 8
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  bolt_dia:
+    value: 6.5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  skin:
+    value: 3.0
+    unit: mm
+    source: 'est.: plausible, no published value; near-net skin over passages'
+    uncertainty: +-50 %
+plausible_features:
+- external size, port count and positions
+- the spool bore and the drilled and curved internal passages (first-principles layout, no pressure or flow data)
+pins_down:
+- Liebherr and Chemnitz University of Technology report a titanium valve block for the A380 spoiler actuator, the
+  first AM primary flight control part to fly on an Airbus aircraft
+still_guessed:
+- all sizes and every internal passage
+model:
+  bbox_mm:
+  - 144.0
+  - 64.056
+  - 52.056
+  volume_mm3: 345981.7
+  valid_solid: true
+  mass_g_in_original_material: 1532.7
+  mass_g_in_AlSi10Mg: 923.8
+  stl_triangles: 4860
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2115
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 144.0
+      - 64.0
+      height_mm: 52.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2452
+      up_axis: z
+      footprint_dia_mm: 145.99
+      height_mm: 52.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1442
+      up_axis: y
+      footprint_dia_mm: 144.22
+      height_mm: 64.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2452
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.245x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: a380-liebherr-spoiler-actuator-valve-block.step
+  stl: a380-liebherr-spoiler-actuator-valve-block.stl
+  render: render.png
+section_suggestion: an 11 mm-thick, 100 x 50 mm slab from the top face, with the 9 mm port counterbores and 5 mm
+  drilled passages, on T3 at full size

@@ -1,0 +1,134 @@
+slug: norsk-787-structural-titanium-fittings
+part: 787 forward-fuselage access-door latch back-up fitting (RPD near-net preform, envelope)
+catalog_id: norsk-787-structural-titanium-fittings
+generated_utc: '2026-12-13T03:57:06Z'
+fidelity:
+  grade: D
+  reason: no drawing or size is published; only that the aft galley floor fitting is about 33 cm (S3) and that these
+    are RPD preforms machined at Spirit AeroSystems. A near-net back-up fitting plate with bosses is an estimated
+    envelope.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-wire-plasma
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Norsk Titanium to deliver the world's first FAA-approved 3D-printed structural titanium components to
+      Boeing
+    org: Norsk Titanium (Business Wire)
+    date: '2017-04-10'
+    url: https://businesswire.com/news/home/20170410005330/en/Norsk-Titanium-Deliver-World%E2%80%99s-FAA-Approved-3D-Printed-Structural
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+  S2:
+    title: Norsk Titanium delivers 3D printed titanium components for Boeing 787 Dreamliner (Leonardo)
+    org: 3DPrint.com
+    date: '2021-01-11'
+    url: https://3dprint.com/277658/norsk-titanium-delivers-3d-printed-titanium-components-for-boeing-787-dreamliner/
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+  S3:
+    title: Norsk Titanium starts qualification of 3D printed production at Spirit
+    org: 3D Printing Industry
+    date: '2018'
+    url: https://3dprintingindustry.com/news/norsk-titanium-starts-qualification-of-3d-printed-production-at-spirit-136380/
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+dimensions:
+  len:
+    value: 260
+    unit: mm
+    source: 'est.: plausible, no published value; same class as the 33 cm galley fitting (S3)'
+    uncertainty: +-40 %
+  wid:
+    value: 110
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  plate_t:
+    value: 12
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  boss_od:
+    value: 48
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  boss_h:
+    value: 30
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  boss_bore:
+    value: 18
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  rib_t:
+    value: 8
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  rib_h:
+    value: 22
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  stock:
+    value: 3.0
+    unit: mm
+    source: RPD net shape leaves 2 to 4 mm machining stock (typical, est.)
+    uncertainty: +-50 %
+plausible_features:
+- all geometry
+pins_down:
+- Norsk Titanium delivered RPD Ti-6Al-4V structural parts for the Boeing 787, the first FAA-approved AM structural
+  titanium parts (2017); one is a back-up fitting for a forward-fuselage access-door latch machined by Spirit AeroSystems
+still_guessed:
+- actual shape and dimensions; machining stock
+model:
+  bbox_mm:
+  - 260.092
+  - 110.092
+  - 42.112
+  volume_mm3: 512299.5
+  valid_solid: true
+  mass_g_in_original_material: 2269.5
+  mass_g_in_AlSi10Mg: 1367.8
+  stl_triangles: 940
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2619
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 260.0
+      - 110.0
+      height_mm: 42.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1364
+      up_axis: y
+      footprint_dia_mm: 260.28
+      height_mm: 110.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0799
+      up_axis: y
+      footprint_dia_mm: 260.28
+      height_mm: 110.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2619
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.262x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: norsk-787-structural-titanium-fittings.step
+  stl: norsk-787-structural-titanium-fittings.stl
+  render: render.png
+section_suggestion: an 80 x 50 mm, 11 mm tall piece of the plate with one boss, at full size on T3

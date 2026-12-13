@@ -1,0 +1,113 @@
+slug: a350-door-latch-shaft-airbus-helicopters
+part: A350 XWB door latch locking shaft (shaft with cams and lever, envelope)
+catalog_id: a350-door-latch-shaft-airbus-helicopters
+generated_utc: '2026-12-13T03:51:58Z'
+fidelity:
+  grade: D
+  reason: photos only (S1); no dimensions. A shaft with two cam lobes, a lever and a hollow core is a plausible
+    latch-shaft form.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Airbus Helicopters to start large-scale printing of A350 XWB components (via search summaries)
+    org: Airbus / EOS / 3DPrint.com
+    date: 2018-09
+    url: https://airbus.com/en/newsroom/press-releases/2018-09-airbus-helicopters-to-start-large-scale-printing-of-a350-xwb
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+dimensions:
+  length:
+    value: 150
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  dia:
+    value: 22
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  cam_r:
+    value: 20
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  cam_t:
+    value: 14
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  lever_len:
+    value: 50
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  lever_t:
+    value: 12
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  bore:
+    value: 10
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  pin_dia:
+    value: 6
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+plausible_features:
+- hollow core, cam lobes, lever and cross holes (shape from the type of mechanism, not from the photo)
+pins_down:
+- Airbus Helicopters (Donauworth) announced in 2018 it would print the A350 XWB passenger-door locking shaft in
+  titanium on EOS LPBF machines, about 3 years of development and qualification
+still_guessed:
+- all dimensions and the hollow core
+model:
+  bbox_mm:
+  - 150.098
+  - 70.06
+  - 28.096
+  volume_mm3: 65427.9
+  valid_solid: true
+  mass_g_in_original_material: 289.8
+  mass_g_in_AlSi10Mg: 174.7
+  stl_triangles: 2814
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3929
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 150.0
+      - 70.0
+      height_mm: 28.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2278
+      up_axis: z
+      footprint_dia_mm: 157.14
+      height_mm: 28.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1372
+      up_axis: y
+      footprint_dia_mm: 151.6
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3929
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.393x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: a350-door-latch-shaft-airbus-helicopters.step
+  stl: a350-door-latch-shaft-airbus-helicopters.stl
+  render: render.png
+section_suggestion: the 12 x 50 mm pinned lever with its pin hole and fillets, at full size on T3
