@@ -55,7 +55,10 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
    `condition_on_observations(X, Y, noise=...)` on a GP with an inferred-noise likelihood (every
    SAAS GP) uses `noise` for the conditioned covariance but each draw's fitted noise for the mean,
    so the model does not pass through the values it was conditioned on (see below).
-   `fantasize_network` now conditions exactly. <!--TBD:fixed-rerun one-liner-->
+   `fantasize_network` now conditions exactly. Conditioned exactly, EIFN fantasy models ended
+   level with MC pending points at q = 2 and 3.9 times lower at q = 4 (12 seeds), so for EIFN
+   batches of 4 or more they are worth trying. ORC's 48-seed job (`orc/fixed_fantasy.sh`) would
+   settle it.
 7. **Draw every node's QMC normals from one Sobol sequence** (`draw_base_samples`). Separate
    samplers per node, as `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the
    nodes' draws (see the caveats).
@@ -258,7 +261,44 @@ columns are the fitted-noise conditioning; the fixed method is below.)
 
 ### Fantasy models conditioned exactly (hosted rerun)
 
-<!--TBD:fixed-rerun section-->
+The fantasy-model columns above condition noise-free fantasies with each node's fitted noise (see
+[the GPyTorch bug](#conditioning-on-noise-free-fantasies-a-gpytorch-cache-bug) below). With the
+fix, the EIFN comparison with local starts was rerun on a GitHub runner at q = 2 and 4 for seeds
+0-11. The rerun goes through ORC's own code path (`orc/step3.py run --local-starts`), settings
+and NUTS seeds, from the same designs and initial NUTS fits; only the conditioning differs. Each run
+pairs with ORC's MC-pending and fitted-noise fantasy runs of the same seed
+([`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py); every table is in
+[`results/fixed_fantasy_tables.md`](results/fixed_fantasy_tables.md)).
+
+![EIFN regret with the exact fantasy conditioning, q = 2 and 4](figures/mcmc_fixed_fantasy.png)
+
+| q | MC pending points (ORC) | fantasy, fitted noise (ORC) | fantasy, exact (rerun) | paired log10, pending minus exact | exact minus fitted noise | batches with two points within 0.05: pending, fitted noise, exact |
+|---|---|---|---|---|---|---|
+| 2 | 1.51e-05 | 9.52e-06 | 1.00e-05 | +0.18 [-0.21, +0.55] | +0.02 [-0.40, +0.42] | 4, 25 and 15 of 144 |
+| 4 | 3.47e-05 | 2.56e-05 | 8.88e-06 | **+0.59 [+0.23, +0.98]** | -0.46 [-0.92, -0.00] | 11, 41 and 17 of 72 |
+
+(Final regret, geometric mean over 12 seeds; paired log10 regret at the budget with 95%
+bootstrap intervals, so a positive "pending minus exact" favors the exact fantasy method; bold
+intervals exclude 0.)
+
+- **The fix changes the batches as the tower check predicts.** Batches with two points within
+  0.05 of each other fall from 25 of 144 to 15 of 144 at q = 2 and from 41 of 72 to 17 of 72 at q = 4
+  (MC pending points: 4 of 144 and 11 of 72). At q = 4 the median closest pair in a batch is 0.10
+  with the fix, against 0.03 with the fitted noise and 0.16 for MC pending points.
+- **At q = 4, exactly conditioned fantasy models ended ahead:** 3.9 times lower final regret than
+  MC pending points (in 8 of 12 seeds), and 2.9 times lower than with the fitted noise (interval
+  just reaching 0). At q = 2 the three methods ended level. Midway (costs 1260 and 1750) no
+  difference is significant at either q.
+- **Compute.** On the same machine and state, one batch with the fix takes 0.83 (q = 2) and
+  1.14 (q = 4) times as long as with the fitted noise, and an MC-pending batch takes 0.57
+  and 0.84 times as long as the fixed one. The NUTS refits (35-45 s per batch) dominate either
+  way.
+- **The pairing across machines is by design and initial fit.** Rerun here, ORC's MC-pending run
+  for seed 0 (q = 2) picks identical points for five batches. A 2e-4 difference at batch 6 then
+  grows, and the run ends at 2.2e-5 here against 1.3e-5 on ORC. Any two methods diverge the same
+  way from their first different pick, so the intervals include this run-to-run spread.
+- **12 seeds, against ORC's 48.** [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) reruns the
+  exact method on ORC for all 48 seeds and adds q = 8.
 
 ### pKGFN: MC pending points as good or better, at half the compute
 
@@ -358,8 +398,9 @@ it was, most visibly at the root nodes. The cause is in GPyTorch 1.15.2, the lat
   small-noise covariance. The miss is largest where the fitted noise is largest: here the root
   nodes, with noise draws of 0.06-0.31 in standardized units on seed 0, where the mean missed the
   fantasy by up to 0.17. Fixed-noise models (`FixedNoiseGaussianLikelihood`) are unaffected, and
-  BoTorch's `fantasize()` passes no noise for inferred-noise models, so it conditions consistently
-  with the fitted noise. The cache-key mismatch is GPyTorch issue
+  BoTorch's `fantasize()` draws noisy observations and, for inferred-noise models, conditions on
+  them with the fitted noise, which is consistent. pKGFN's fantasies here are built the same way
+  (`mixture_fantasy_condition`), so the bug doesn't touch them. The cache-key mismatch is GPyTorch issue
   [2669](https://github.com/cornellius-gp/gpytorch/issues/2669) (open, reported as a wasted
   computation; open fix in PR [2771](https://github.com/cornellius-gp/gpytorch/pull/2771)); the
   wrong mean under `noise` is a consequence not noted there.
