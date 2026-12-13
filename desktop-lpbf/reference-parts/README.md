@@ -79,8 +79,10 @@ lives in a different environment). Running a `build.py` directly also works but 
 ## Sources and copyright
 
 Every number in the catalog carries a source tag (`[S1]`) that points to the row's own source list, or is marked
-`(est.)`. Images are committed only if they are public domain (US government works, US patent drawings) or openly
-licensed (CC BY and similar), with the license recorded. Everything else is cited by link and figure number, and
-copies kept for reference live in the lab's private vendor cache under `reference/aerospace-am/<slug>/`. The
+`(est.)`; a few say in words where they come from (a press report, a search summary) when the page itself could not
+be read. Images are committed only if they are public domain (US government works, US patent drawings) or openly
+licensed (CC BY, CC0), with the license recorded; the two MOXIE photos are JPL images, under JPL's image use policy
+(any use, with credit). Everything else is cited by link and figure number, and copies kept for reference live in
+the lab's private vendor cache under `reference/aerospace-am/<slug>/`. The
 renders are our own work. Only public information was used: nothing export-controlled, proprietary or
 confidential, and no page behind a login or captcha.

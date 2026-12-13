@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Airbus Helicopters to start large-scale printing of A350 XWB components (via search summaries)](https://airbus.com/en/newsroom/press-releases/2018-09-airbus-helicopters-to-start-large-scale-printing-of-a350-xwb) (Airbus / EOS / 3DPrint.com, 2018-09) | copyrighted, cited only | context and stated facts only; no image committed |
+| S1 | [Airbus Helicopters to start large-scale printing of A350 XWB components (via search summaries)](https://web.archive.org/web/20260722073433/https://www.airbus.com/en/newsroom/press-releases/2018-09-airbus-helicopters-to-start-large-scale-printing-of-a350-xwb) (Airbus / EOS / 3DPrint.com, 2018-09) | copyrighted, cited only | context and stated facts only; no image committed |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

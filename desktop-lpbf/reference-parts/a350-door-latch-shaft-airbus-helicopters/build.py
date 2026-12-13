@@ -12,7 +12,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 EST = "est.: plausible, no published value"
 S = [
-    Source('S1', 'Airbus Helicopters to start large-scale printing of A350 XWB components (via search summaries)', 'Airbus / EOS / 3DPrint.com', '2018-09', 'https://airbus.com/en/newsroom/press-releases/2018-09-airbus-helicopters-to-start-large-scale-printing-of-a350-xwb', "copyrighted, cited only", 'context and stated facts only; no image committed'),
+    Source('S1', 'Airbus Helicopters to start large-scale printing of A350 XWB components (via search summaries)', 'Airbus / EOS / 3DPrint.com', '2018-09', 'https://web.archive.org/web/20260722073433/https://www.airbus.com/en/newsroom/press-releases/2018-09-airbus-helicopters-to-start-large-scale-printing-of-a350-xwb', "copyrighted, cited only", 'context and stated facts only; no image committed'),
 ]
 d = {
     'length': Dim(150, 'est.: plausible, no published value', '+-30 %'),
