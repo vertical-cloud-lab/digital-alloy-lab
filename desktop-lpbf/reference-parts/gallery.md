@@ -2,7 +2,7 @@
 
 174 reconstructions of the 174 parts in [`catalog.md`](catalog.md) (issue 430). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 69, D 103.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 70, D 102.
 
 **FT-1:** 4 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -816,6 +816,14 @@ Sources: [S1](https://www.thalesgroup.com/en/news-centre/press-releases/thales-a
 
 Sources: [S1](https://www.eos.info/industries/customer-success-stories/space/ruag-aerospace-3d-printed-satellite-components) RUAG 3D printed satellite parts: antenna bracket for RUAG's Sentinel satellite (success st · [S2](https://web.archive.org/web/20251107023321/https://www.esa.int/ESA_Multimedia/Images/2014/11/3D-printed_antenna_support) 3D printed antenna support (ESA image page) · [S4](https://www.mwrf.com/technologies/components/passive-components/article/21845990/3d-printed-aluminum-antenna-support-may-be-space-bound) 3D-printed aluminum antenna support may be space-bound (with the Altair design-evolution f · [S5](https://mobile.engineering.com/amp/8805.html) 3D printing and optimized design are pushing space systems further (Altair announcement)
 
+### Airbus / ESA monolithic printed aluminum waveguide filter (outline scaled from ESA's photo; interior plausible)
+
+[<img src="airbus-esa-printed-aluminum-waveguide-filter/render.png" width="640" alt="render of airbus-esa-printed-aluminum-waveguide-filter">](airbus-esa-printed-aluminum-waveguide-filter/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · AlSi10Mg · 130 × 27 × 27 mm · FT-1: 0.41x on T3 · status: tested (2015 R&D, published 2017-08-21) · [`airbus-esa-printed-aluminum-waveguide-filter/`](airbus-esa-printed-aluminum-waveguide-filter/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.esa.int/articles/metal-3d-printed-waveguides-proven-for-telecom-satellites) Metal 3D printed waveguides proven for telecom satellites · [S2](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)) WR-51 and WR-75 rectangular waveguides, standard inner sizes (EIA) · [S3](https://media.esa.int/legacy/web/images/esa_multimedia/images/2017/08/3d-printed_filter/17117406-2-eng-GB/203201/image-thumb__203201__fit_large/3D-printed_filter~-~media--92aa2fb2--query.7ebd7726.webp) 3D-printed filter (photo on the S1 page: the printed filter beside a UK 2-pound coin) · [S4](https://www.royalmint.com/discover/uk-coins/coin-design-and-specifications/two-pound-coin/) UK 2-pound coin specification (bimetallic, 28.40 mm diameter)
+
 ### University of Birmingham 4th-order spherical dual-mode Invar OMUX channel filter, 11.48 GHz (LPBF, silver plated)
 
 [<img src="birmingham-esa-invar-spherical-dual-mode-omux-filter/render.png" width="640" alt="render of birmingham-esa-invar-spherical-dual-mode-omux-filter">](birmingham-esa-invar-spherical-dual-mode-omux-filter/RECONSTRUCTION.md)
@@ -935,14 +943,6 @@ Sources: [S1](https://www.metal-am.com/additively-manufactured-titanium-componen
 **Grade D** · LPBF · AlSi10Mg · 150 × 88 × 24 mm · FT-1: 0.47x on T3 · status: production (2021) · [`airbus-eurostar-neo-waveguide-switch-networks/`](airbus-eurostar-neo-waveguide-switch-networks/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.airbus.com/en/newsroom/stories/2021-02-large-scale-3d-printing-goes-to-space-on-airbus-eurostar-neo-satellites) Large-scale 3D printing goes to space on Airbus' Eurostar Neo satellites · [S2](https://www.digitalengineering247.com/article/airbus-deploys-additive-manufacturing-for-rf-components-with-help-from-3d-systems/Additive-Manufacturing) Airbus deploys additive manufacturing for RF components with help from 3D Systems · [S3](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)) WR-75 rectangular waveguide, standard inner size 19.05 x 9.525 mm
-
-### Airbus / ESA monolithic printed aluminum waveguide filter (plausible Ku-band WR-75, five cavities)
-
-[<img src="airbus-esa-printed-aluminum-waveguide-filter/render.png" width="640" alt="render of airbus-esa-printed-aluminum-waveguide-filter">](airbus-esa-printed-aluminum-waveguide-filter/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · AlSi10Mg · 123 × 38 × 38 mm · FT-1: 0.29x on T3 · status: tested (2015 R&D, published 2017-08-21) · [`airbus-esa-printed-aluminum-waveguide-filter/`](airbus-esa-printed-aluminum-waveguide-filter/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.esa.int/Our_Activities/Space_Engineering_Technology/Metal_3D-printed_waveguides_proven_for_telecom_satellites) Metal 3D printed waveguides proven for telecom satellites · [S2](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)) WR-75 rectangular waveguide, standard inner size 19.05 x 9.525 mm (EIA)
 
 ### ESA miniaturized Ka-band beam-forming network breadboard (5 TX + 5 RX E-H dividers, WR-51 / WR-34)
 

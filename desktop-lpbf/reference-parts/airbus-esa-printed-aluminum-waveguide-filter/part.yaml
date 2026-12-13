@@ -1,11 +1,13 @@
 slug: airbus-esa-printed-aluminum-waveguide-filter
-part: Airbus / ESA monolithic printed aluminum waveguide filter (plausible Ku-band WR-75, five cavities)
+part: Airbus / ESA monolithic printed aluminum waveguide filter (outline scaled from ESA's photo; interior plausible)
 catalog_id: airbus-esa-printed-aluminum-waveguide-filter
-generated_utc: '2026-12-13T03:50:32Z'
+generated_utc: '2026-12-13T09:59:03Z'
 fidelity:
-  grade: D
-  reason: S1 gives no band, size or photo-scalable dimension; this is a plausible WR-75 iris-coupled filter of the
-    type described (one piece, no fasteners).
+  grade: C
+  reason: 'the outline is scaled from ESA''s photo of the printed filter beside a UK 2-pound coin (28.40 mm, S3,
+    S4): length 130 mm (+-10 %), bar about 17 x 17 mm and flanges about 27 mm square and 7 mm thick (+-15-25 %,
+    perspective); the band, guide size, cavity count and iris windows are not published and are drawn as a plausible
+    WR-51 iris-coupled filter that fits inside the measured bar.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -15,120 +17,147 @@ sources:
     title: Metal 3D printed waveguides proven for telecom satellites
     org: ESA
     date: '2017-08-21'
-    url: https://www.esa.int/Our_Activities/Space_Engineering_Technology/Metal_3D-printed_waveguides_proven_for_telecom_satellites
-    license: copyrighted, cited only (photo not used)
+    url: https://www.esa.int/articles/metal-3d-printed-waveguides-proven-for-telecom-satellites
+    license: copyrighted, cited only
     used_for: monolithic aluminum filter printed by Airbus (UK) on a 3D Systems machine in Belgium; mass cut by
       50 %; three aluminum variants passed vibration, vacuum and temperature tests; the best was silver plated
   S2:
-    title: WR-75 rectangular waveguide, standard inner size 19.05 x 9.525 mm (EIA)
+    title: WR-51 and WR-75 rectangular waveguides, standard inner sizes (EIA)
     org: industry standard
     date: n/a
     url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
     license: standard dimensions (cited only)
-    used_for: inner cross-section assumed for a Ku-band filter
+    used_for: WR-51 inner 12.954 x 6.477 mm, the standard guide that fits inside the measured bar
+  S3:
+    title: '3D-printed filter (photo on the S1 page: the printed filter beside a UK 2-pound coin)'
+    org: ESA
+    date: 2017-08
+    url: https://media.esa.int/legacy/web/images/esa_multimedia/images/2017/08/3d-printed_filter/17117406-2-eng-GB/203201/image-thumb__203201__fit_large/3D-printed_filter~-~media--92aa2fb2--query.7ebd7726.webp
+    license: copyrighted, cited only (copy in the private cache)
+    used_for: straight square-section bar with a rectangular bolt flange at each end and an embossed part number;
+      the coin gives the scale
+  S4:
+    title: UK 2-pound coin specification (bimetallic, 28.40 mm diameter)
+    org: The Royal Mint
+    date: n/a
+    url: https://www.royalmint.com/discover/uk-coins/coin-design-and-specifications/two-pound-coin/
+    license: cited only
+    used_for: coin diameter 28.40 mm, the scale reference in S3
 dimensions:
-  wr_a:
-    value: 19.05
+  coin:
+    value: 28.4
     unit: mm
-    source: WR-75 inner width (standard); band of the real filter not stated (assumed Ku)
+    source: S4 (UK 2-pound coin diameter; round, bimetallic, 'TWO POUNDS' on the ring in S3)
+    uncertainty: exact
+  length:
+    value: 130.0
+    unit: mm
+    source: 'S3 photo scaled from the coin: flange face to flange face 543 px after tilt correction'
+    uncertainty: +-13
+  bar_w:
+    value: 17.0
+    unit: mm
+    source: 'S3 photo scaled from the coin: top face of the bar near the coin''s depth, 70-74 px'
+    uncertainty: +-3
+  bar_h:
+    value: 17.0
+    unit: mm
+    source: 'S3 photo scaled from the coin: side face 35 px at about 29 deg view (projection 0.485)'
+    uncertainty: +-4
+  flange:
+    value: 27.0
+    unit: mm
+    source: 'S3 photo: flange about 1.6x the bar in the same view, drawn square'
+    uncertainty: +-4
+  flange_thk:
+    value: 7.0
+    unit: mm
+    source: 'S3 photo: flange top face about 31 px along the axis'
+    uncertainty: +-2
+  wr_a:
+    value: 12.954
+    unit: mm
+    source: 'S2: WR-51 inner width; the real filter''s band is not stated (WR-51 is the largest standard guide that
+      fits the measured bar with walls of 2 mm)'
     uncertainty: assumed
   wr_b:
-    value: 9.525
+    value: 6.477
     unit: mm
-    source: WR-75 inner height (standard)
+    source: 'S2: WR-51 inner height'
+    uncertainty: assumed
+  f0:
+    value: 19.0
+    unit: GHz
+    source: assumed center frequency for WR-51 (Ka-band downlink range)
     uncertainty: assumed
   n_cav:
-    value: 5
+    value: 8
     unit: count
-    source: plausible order of a channel filter
+    source: 'plausible: fills the scaled body length with half-wave cavities'
     uncertainty: unknown
-  cav_len:
-    value: 16.5
-    unit: mm
-    source: 'half a guide wavelength at 12 GHz in WR-75 (derived: lambda_g = 33.1 mm)'
-    uncertainty: +-1.5
   iris_thk:
-    value: 2.0
+    value: 1.5
     unit: mm
     source: plausible
     uncertainty: +-0.5
-  iris_w:
-    value: 0.0
-    unit: '-'
-    source: windows 9.0 / 6.5 / 5.8 / 5.8 / 6.5 / 9.0 mm, a typical Chebyshev pattern (plausible)
-    uncertainty: unknown
-  end_guide:
-    value: 10.0
+  hole_d:
+    value: 2.5
     unit: mm
-    source: plausible
-    uncertainty: +-3
-  wall:
-    value: 1.2
-    unit: mm
-    source: plausible printed wall; real wall not published
-    uncertainty: +-0.4
-  flange:
-    value: 38.0
-    unit: mm
-    source: assumed square flange for WR-75 (UBR120-like), 4 bolt holes
-    uncertainty: assumed
-  flange_thk:
-    value: 4.0
-    unit: mm
-    source: assumed
-    uncertainty: +-1
+    source: plausible tapped holes (eight seen around the far flange in S3, approximate)
+    uncertainty: +-0.5
 plausible_features:
-- the band (Ku), the guide (WR-75), five cavities, iris windows, tuning bosses, flange size
-- 'everything except: aluminum, one monolithic piece, no fasteners, about half the mass of the machined version'
+- 'the interior: guide (WR-51), center frequency, eight half-wave cavities, iris windows and thickness'
+- flange hole count, size and positions; the embossed part number on the bar is not drawn
 pins_down:
-- the part is one piece in aluminum, printed by laser powder-bed fusion (S1)
-- in WR-75 at 12 GHz a half-guide-wavelength cavity is 16.5 mm (cutoff 7.87 GHz, lambda_g = 33.1 mm)
+- one straight monolithic aluminum bar with an integral bolt flange at each end, no tuning screws or bosses on the
+  outside (S3 photo); about 130 mm long, 17 mm square (scaled from the coin, S3, S4)
+- printed by Airbus (UK) on a 3D Systems machine in Belgium; half the mass of the two-part machined filter; the
+  best variant was silver plated (S1)
 still_guessed:
-- band, guide size, order, iris pattern, wall thickness, flange and mount
-- the silver plating (not modeled)
+- band and guide size, filter order and irises, wall thickness, flange pattern
 model:
   bbox_mm:
-  - 122.505
-  - 38.0
-  - 38.0
-  volume_mm3: 20076.7
+  - 130.0
+  - 27.0
+  - 27.0
+  volume_mm3: 32965.4
   valid_solid: true
-  mass_g_in_original_material: 53.6
-  mass_g_in_AlSi10Mg: 53.6
-  stl_triangles: 4844
+  mass_g_in_original_material: 88.0
+  mass_g_in_AlSi10Mg: 88.0
+  stl_triangles: 4448
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.2895
+      scale: 0.4074
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 122.5
-      - 38.0
-      height_mm: 38.0
+      - 130.0
+      - 27.0
+      height_mm: 27.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2791
-      up_axis: z
-      footprint_dia_mm: 128.26
-      height_mm: 38.0
+      scale: 0.2696
+      up_axis: y
+      footprint_dia_mm: 132.77
+      height_mm: 27.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1622
-      up_axis: z
-      footprint_dia_mm: 128.26
-      height_mm: 38.0
+      scale: 0.1567
+      up_axis: y
+      footprint_dia_mm: 132.77
+      height_mm: 27.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.2895
+  best_scale: 0.4074
   fine_features:
-  - 'smallest wall 0.347 mm at 0.289 scale: near FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.289x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - none flagged
+  verdict: does not fit full size; best is 0.407x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: airbus-esa-printed-aluminum-waveguide-filter.step
   stl: airbus-esa-printed-aluminum-waveguide-filter.stl
   render: render.png
-section_suggestion: the middle three cavities (about 50 mm long), cut along the guide's mid-height, as a 5 mm slab
-  on the T3 plate
+section_suggestion: the middle four cavities (about 50 mm long), cut at the guide's mid-height, as a 5 mm slab on
+  the T3 plate
