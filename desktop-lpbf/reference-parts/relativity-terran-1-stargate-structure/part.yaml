@@ -1,12 +1,15 @@
 slug: relativity-terran-1-stargate-structure
-part: 'Relativity Space Terran 1: Stargate-printed aluminum tank barrel (representative 600 mm section of the 2.3
-  m vehicle)'
+part: 'Relativity Space Terran 1: Stargate-printed first-stage structure (tanks with common dome, transfer tube,
+  interstage), coarse'
 catalog_id: relativity-terran-1-stargate-structure
-generated_utc: '2026-12-13T06:02:35Z'
+generated_utc: '2026-12-13T07:56:03Z'
 fidelity:
-  grade: D
-  reason: the 2.3 m diameter is stated (S3); the wall, the end lands and the section height are estimates, and any
-    integral stiffening (isogrid, rings) is unknown, so this is an envelope of a barrel section.
+  grade: C
+  reason: the 2.28 m diameter and 24.3 m stage length are stated (S3, S6), the interstage length and the engines'
+    protrusion are scaled from the payload user's guide figure against that stated length (S6), and the engine pattern
+    in the aft heat shield is scaled from Relativity's aft-end photo (S7). The common dome, the transfer tube and
+    the stage make-up are stated (S6) but their sizes and positions are estimates, as are every wall and dome height;
+    no stiffening is drawn.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: DED-wire (Stargate; heat source typically a laser per S4)
@@ -25,8 +28,8 @@ sources:
     date: '2026'
     url: https://en.wikipedia.org/wiki/Terran_1
     license: CC BY-SA (text, cited)
-    used_for: 35.2 m tall, 2.3 m (7 ft 7 in) diameter, both stages 2.3 m; primary and secondary structures welded
-      from aluminum alloy on Stargate; 90 % of the mass printed
+    used_for: 35.2 m tall, 2.3 m (7 ft 7 in) diameter, both stages 2.3 m; stage 1 24.3 m, stage 2 8.1 m; primary
+      and secondary structures welded from aluminum alloy on Stargate; 90 % of the mass printed
   S4:
     title: The world's largest 3D metal printer is churning out rockets
     org: IEEE Spectrum
@@ -42,93 +45,178 @@ sources:
     url: https://spinoff.nasa.gov/node/11488
     license: US-gov text
     used_for: Terran 1 85 % printed by mass, including its body and engines
+  S6:
+    title: Terran 1 Payload User's Guide, version 2.0
+    org: Relativity Space
+    date: 2020-08
+    url: https://static1.squarespace.com/static/59a8fb50d2b8575fad311abb/t/5f68d35cda98575604906432/1600705386517/Relativity+Terran+1+Payload+User%27s+Guide_Rev2.0.pdf
+    license: copyrighted, cited only
+    used_for: 'pp. 7-11: vehicle 35 m x 2.3 m (7.5 ft); stage 1 24.3 m (79.8 ft), stage 2 8.1 m (26.5 ft); stage
+      1 = thrust structure, tank and interstage; tanks share a common dome and airframe printed as monolithic sections
+      joined by horizontal welds; a LOX transfer tube runs through the center of the LNG tank; Stargate prints up
+      to 3.4 m diameter x 7.6 m tall; p. 11 vehicle figure (interstage seam)'
+  S7:
+    title: Nine Aeon 1 engines fill out the business end of the first stage of Terran 1 (photo, credit Relativity
+      Space Inc.)
+    org: NASA Spinoff (image credited to Relativity Space)
+    date: 2023-06
+    url: https://spinoff.nasa.gov/sites/default/files/2023-06/Relativity_Space_4_web.jpg
+    license: copyrighted, cited only
+    used_for: 'straight-on aft end: heat shield 588 px across; eight engines on a 424 px circle plus one in the
+      center; engine boots about 140 px across'
 dimensions:
   od:
-    value: 2300.0
+    value: 2280.0
     unit: mm
-    source: 'S3: vehicle and both stages 2.3 m (7 ft 7 in) in diameter'
-    uncertainty: +-10 (rounded in S3)
-  section_h:
-    value: 600.0
+    source: 'S3, S6: 2.3 m (7.5 ft) for both stages; 7.5 ft = 2.286 m'
+    uncertainty: +-10
+  stage1_len:
+    value: 24300.0
     unit: mm
-    source: 'est.: a representative barrel section, not a print segment from the sources'
-    uncertainty: n/a
+    source: 'S3, S6: stage 1 24.3 m (79.8 ft), taken as interstage top to engine exits'
+    uncertainty: +-100
+  engine_below:
+    value: 1330.0
+    unit: mm
+    source: 'S6 figure: engines protrude 85 px of the 1552 px bracket below the stage body'
+    uncertainty: +-300
+  interstage_len:
+    value: 5200.0
+    unit: mm
+    source: 'S6 figure: interstage seam 307-350 px below the stage top (rim center or back edge) of the 1509-1552
+      px bracket, so 4.9-5.5 m'
+    uncertainty: +-400
   wall:
     value: 5.0
     unit: mm
     source: 'est.: plausible final wall of a printed and machined aluminum tank at this diameter; not published'
     uncertainty: 3-8
-  land_t:
-    value: 12.0
-    unit: mm
-    source: 'est.: thickened weld/joint land at each end of the section'
-    uncertainty: +-5
-  land_h:
-    value: 30.0
+  dome_wall:
+    value: 5.0
     unit: mm
     source: est.
-    uncertainty: +-10
-  taper_h:
-    value: 20.0
+    uncertainty: 3-8
+  dome_k:
+    value: 0.7071067811865475
+    unit: '-'
+    source: 'est.: dome height / radius of a common tank dome'
+    uncertainty: 0.5-0.8
+  aft_skirt:
+    value: 1200.0
     unit: mm
-    source: 'est.: taper from land to wall'
-    uncertainty: +-10
+    source: 'est.: heat shield to the aft dome''s apex (room for the turbopumps)'
+    uncertainty: +-400
+  of_ratio:
+    value: 3.3
+    unit: '-'
+    source: 'est.: LOX/methane gas-generator mixture ratio; not published'
+    uncertainty: +-0.3
+  rho_lox:
+    value: 1141.0
+    unit: kg/m3
+    source: handbook
+    uncertainty: ''
+  rho_lng:
+    value: 423.0
+    unit: kg/m3
+    source: handbook (methane)
+    uncertainty: ''
+  tube_od:
+    value: 250.0
+    unit: mm
+    source: 'est.: LOX transfer tube through the LNG tank (S6 states it; size not given)'
+    uncertainty: +-80
+  tube_wall:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  shield_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: aft heat shield / closeout plate'
+    uncertainty: +-5
+  ring_dia:
+    value: 1640.0
+    unit: mm
+    source: 'S7: eight engines on a circle 424 px of the 588 px shield'
+    uncertainty: +-5 %
+  boot_dia:
+    value: 540.0
+    unit: mm
+    source: 'S7: engine boots about 140 px across'
+    uncertainty: +-10 %
+  common_dome_z:
+    value: 9580.0
+    unit: mm
+    source: 'derived: LOX:LNG volume 1.22:1 at the estimated mixture ratio'
+    uncertainty: +-1000
 plausible_features:
-- 5 mm wall (no thickness is published)
-- 12 mm joint lands with tapers at each end
-- 'a plain unstiffened barrel: whether Terran 1''s printed tanks had integral ribs or grids is not stated in the
-  sources read'
+- 5 mm walls everywhere (no thickness is published)
+- ellipsoidal domes with height 0.71 R
+- common dome at 9.6 m from the LOX:LNG volume ratio at an estimated mixture ratio 3.3
+- 250 mm LOX transfer tube from the common dome to the aft dome
+- 'a plain unstiffened skin: whether Terran 1''s printed tanks had integral ribs or grids is not stated in the sources
+  read'
+- aft skirt length and a flat 10 mm heat shield with 0.55 m engine openings
 pins_down:
-- outside diameter 2.3 m for both stages (S3)
-- printed from aluminum alloy wire on Stargate, three robot arms with one print head and two finishing tools (S3,
-  S4)
-- 85-90 % of the vehicle printed by mass (S3, S5)
+- outside diameter 2.28 m (7.5 ft) for both stages (S3, S6)
+- 'stage 1 is 24.3 m: thrust structure, integrally printed tanks with a common dome, a LOX transfer tube through
+  the LNG tank, and a printed interstage (S6)'
+- 'from the S6 figure against the stated 24.3 m: interstage about 5.2 m, engines protruding about 1.3 m, so a stage
+  body about 23.0 m long'
+- 'S7: eight engines on a 1.64 m circle plus one in the center'
+- printed from aluminum alloy wire on Stargate, up to 3.4 m x 7.6 m per print, segments joined by horizontal welds
+  (S4, S6)
+- 'tank volumes in this model: LOX 37 m3, LNG 31 m3 (about 56 t of propellant)'
 still_guessed:
 - wall thickness and any stiffening
-- the split into printed segments and their joints
+- the common dome's position and every dome's shape
+- the split into printed segments and their weld lands
 - the alloy (Relativity's own aluminum wire)
+- the thrust structure, which is drawn only as a skirt and a flat heat shield
 model:
   bbox_mm:
-  - 2306.431
-  - 2300.0
-  - 606.431
-  volume_mm3: 25647355.0
+  - 22970.0
+  - 2265.588
+  - 2280.0
+  volume_mm3: 960739837.6
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 68478.4
-  stl_triangles: 672
+  mass_g_in_AlSi10Mg: 2565175.4
+  stl_triangles: 6036
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0183
+      scale: 0.0048
       up_axis: z
-      turn_deg: 0.0
+      turn_deg: 19.0
       footprint_mm:
-      - 2300.0
-      - 2293.57
-      height_mm: 600.0
+      - 22455.44
+      - 9618.36
+      height_mm: 2280.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0156
+      scale: 0.0016
       up_axis: z
-      footprint_dia_mm: 2300.0
-      height_mm: 600.0
+      footprint_dia_mm: 23081.24
+      height_mm: 2280.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.009
+      scale: 0.0009
       up_axis: z
-      footprint_dia_mm: 2300.0
-      height_mm: 600.0
+      footprint_dia_mm: 23081.24
+      height_mm: 2280.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.0183
+  best_scale: 0.0048
   fine_features:
-  - 'smallest wall 0.0915 mm at 0.0183 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  verdict: does not fit full size; best is 0.0183x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest wall 0.024 mm at 0.0048 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0048x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: relativity-terran-1-stargate-structure.step
   stl: relativity-terran-1-stargate-structure.stl
   render: render.png
-section_suggestion: a 100 x 10 mm strip of the wall, 47 mm tall (cut across the joint land), on the T3 plate
+section_suggestion: a 100 x 10 mm strip of the 5 mm tank wall, 11 mm tall, on the T3 plate (wall coupon)
