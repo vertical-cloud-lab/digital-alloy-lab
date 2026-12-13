@@ -1,0 +1,4 @@
+# Issue 343 (PR 381): one "<name>.tar <folder>" line per bundle, packed by scripts/orc_bundle.sh
+issue343-orc-run1.tar benchmarks/partial_kgfn/orc/results
+issue343-orc-run2-exact-fantasy.tar benchmarks/partial_kgfn/orc/results_fixed_fantasy
+issue343-hosted-mcmc-batch.tar benchmarks/partial_kgfn/results/mcmc_batch
