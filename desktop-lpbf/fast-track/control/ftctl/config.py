@@ -41,6 +41,10 @@ class Gas:
     bleed_Lpm: float = 2.0              # make-up that always runs: holds the powder's water near -45 C frost (loop.py)
     boost_on_ppm: float = 100.0         # the boost (ARGON) opens above this O2 ...
     boost_off_ppm: float = 70.0         # ... and closes below this
+    boost_min_s: float = 30.0           # the boost holds each state at least this long, so sensor lag and noise can't
+                                        # make it chatter (Edison's review of the loop: 30-60 s)
+    boost_warn_s: float = 300.0         # a warning if the boost has run this long: a leak or a sensor fault (the
+                                        # review's recovery timer; a warning, since the O2 interlock is unchanged)
     blower_spinup_s: float = 5.0        # LOOP_FLOW_OK is checked this long after the blower starts (estimate)
     flow_lost_s: float = 1.0            # LOOP_FLOW_OK may drop this long before GAS_FLOW_LOST (debounce; estimate)
 
@@ -52,9 +56,9 @@ class Gas:
             return replace(self, box_volume_L=23.6, build_flow_Lpm=86.0)
         return replace(self)
 
-    def with_loop(self, loop_L: float = 3.6) -> "Gas":
-        """#426: the recirculating loop fitted: its tubes, trap, HEPA housings, cooler and blower add ~3.6 L of gas
-        (analysis/argon/loop.py LOOP_EXTRA_L) that the purge has to clear with the box."""
+    def with_loop(self, loop_L: float = 6.7) -> "Gas":
+        """#426: the recirculating loop fitted: its tubes, trap, HEPA housings, cooler, blower and dryer add ~6.7 L
+        of gas (analysis/argon/loop.py LOOP_EXTRA_L) that the purge has to clear with the box."""
         return replace(self, loop=True, box_volume_L=self.box_volume_L + loop_L)
 
 

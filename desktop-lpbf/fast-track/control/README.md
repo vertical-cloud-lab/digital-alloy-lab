@@ -272,18 +272,24 @@ the plume. It drops to ARGON_LOW through the recoat and is back `layer_settle_s`
 0.3 and 0.5 s are estimates, so turn it on only after a bench test (an anemometer at the bed while the supervisor
 switches) shows the sheet is back within `layer_settle_s`.
 
-**The loop** (`Config().with_loop()`, which sets `Gas.loop` and adds the loop's 3.6 L to the purged volume). A blower
-moves the gas round: box, collector, settling trap, HEPA, vent tee, cooler, blower, check valve, nozzle. The vent's
+**The loop** (`Config().with_loop()`, which sets `Gas.loop` and adds the loop's 6.7 L to the purged volume). A blower
+moves the gas round: box, collector, settling trap, HEPA, vent tee, cooler, blower, check valve, dryer, guard filter,
+nozzle. The vent's
 check valve after the HEPA (+5 mbar to the hood) sets the loop's pressure. The blower's inlet sits at about +4.6 mbar
 and the box at +13 mbar, so every joint leaks argon out, not air in. The two argon valves change jobs:
 
 - **ARGON**, with its flowmeter at the purge flow, does the purge (the blower runs from the start, to stir the loop's
   gas in), then works as the boost. After the purge the supervisor opens it when O₂ passes `boost_on_ppm` (100) and
-  shuts it below `boost_off_ppm` (70). It only does this while the trace cell samples.
+  shuts it below `boost_off_ppm` (70). It only does this while the trace cell samples. Each state holds at least
+  `boost_min_s` (30 s), so a lagging or noisy reading can't make it chatter. If the boost runs past `boost_warn_s`
+  (300 s), the supervisor logs BOOST_LONG, which points to a leak or a failing cell. The purge's own flow, carried on
+  down to 70 ppm, gets as long again as the purge took. These came from Edison's review of the loop
+  (`analysis/argon/README.md` §3.6). It is a warning only: the O₂ interlock doesn't change.
 - **ARGON_LOW**'s needle valve is the bleed. Set at `bleed_Lpm` (2 L/min), it runs all the time after the purge. It
-  holds 9-48 ppm O₂ (a tight box to the worst gap in `loop.py`'s leak budget). It also carries off the water from the
-  powder, which a closed loop would otherwise collect: 32-117 ppm, a −42 to −53 °C frost point. The O₂ start (1000 ppm) and trip (1500 ppm) thresholds
-  don't change.
+  holds 9-48 ppm O₂ (a tight box to the worst gap in `loop.py`'s leak budget). On its own it would leave the powder's
+  water at 32-117 ppm, a −42 to −53 °C frost point. The dryer, a 3A molecular-sieve column on the blower's outlet,
+  takes that to 2-3 ppm. A dew-point transmitter on the sample line would show it; it isn't wired to the Pi yet. The
+  O₂ start (1000 ppm) and trip (1500 ppm) thresholds don't change.
 - **BLOWER** is a ninth relay output on GPIO 6, the last free pin (`io-list.csv` G-10). Its coil is fed through K4's
   NO1, like the argon valves, and through the box pressure switch (G-12). So the room O₂ alarm stops it, and so does a
   box that can't hold +2 mbar (a hose off, the lid open), without the Pi. With no GPIO left, the two switches reach
@@ -296,7 +302,7 @@ vent's +5 mbar: no flow over the bed, but nothing hot is in air. The Pi's watchd
 the argon. A room O₂ alarm stops the blower and both argon valves in hardware, as before. The passive relief, the O₂
 interlocks and the room monitor are unchanged. The sim checks each case in `tests/test_loop.py`: a dead blower, a
 blocked loop, a hose off (which stops the blower before the supervisor acts), the room alarm, a blower dead before
-arming, and the bleed-only and boost behavior. The once-through rows of the option table remain the fallback, and
+arming, the bleed-only and boost behavior, and the boost's hold and warning. The once-through rows of the option table remain the fallback, and
 the purge never depends on the blower.
 
 ## 2. Interlocks

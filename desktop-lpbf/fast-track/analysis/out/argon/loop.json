@@ -53,7 +53,8 @@
    "hepa": 0.6,
    "trap": 0.5,
    "cooler": 0.45,
-   "blower": 0.3
+   "blower": 0.3,
+   "dryer": 3.06
   },
   "blower_leak": {
    "hermetic (canned, magnetic drive, or a blower sealed in a can)": 1e-06,
@@ -4125,6 +4126,161 @@
    "frost_point_C": "-48.3 to -46.0"
   }
  ],
+ "dryer": {
+  "rows": [
+   {
+    "bed": "T3",
+    "dryer_Lpm": 110.0,
+    "powder_ppm_by_mass": 50.0,
+    "H2O_ppm_dryer_out_0.1": "0.7-1.5",
+    "H2O_ppm_dryer_out_1": "1.5-2.3",
+    "H2O_ppm_dryer_out_2": "2.5-3.3",
+    "frost_point_C": "-79.7 to -69.4"
+   },
+   {
+    "bed": "T3",
+    "dryer_Lpm": 110.0,
+    "powder_ppm_by_mass": 150.0,
+    "H2O_ppm_dryer_out_0.1": "1.4-2.2",
+    "H2O_ppm_dryer_out_1": "2.3-3.1",
+    "H2O_ppm_dryer_out_2": "3.3-4.1",
+    "frost_point_C": "-75.0 to -68.0"
+   },
+   {
+    "bed": "T3",
+    "dryer_Lpm": 110.0,
+    "powder_ppm_by_mass": 300.0,
+    "H2O_ppm_dryer_out_0.1": "2.5-3.3",
+    "H2O_ppm_dryer_out_1": "3.4-4.2",
+    "H2O_ppm_dryer_out_2": "4.4-5.2",
+    "frost_point_C": "-71.2 to -66.3"
+   },
+   {
+    "bed": "D40",
+    "dryer_Lpm": 47.3,
+    "powder_ppm_by_mass": 50.0,
+    "H2O_ppm_dryer_out_0.1": "1.4-3.2",
+    "H2O_ppm_dryer_out_1": "2.2-4.0",
+    "H2O_ppm_dryer_out_2": "3.2-5.0",
+    "frost_point_C": "-75.1 to -66.6"
+   },
+   {
+    "bed": "D40",
+    "dryer_Lpm": 47.3,
+    "powder_ppm_by_mass": 150.0,
+    "H2O_ppm_dryer_out_0.1": "3.1-4.9",
+    "H2O_ppm_dryer_out_1": "3.9-5.7",
+    "H2O_ppm_dryer_out_2": "4.9-6.7",
+    "frost_point_C": "-69.9 to -64.5"
+   },
+   {
+    "bed": "D40",
+    "dryer_Lpm": 47.3,
+    "powder_ppm_by_mass": 300.0,
+    "H2O_ppm_dryer_out_0.1": "5.6-7.4",
+    "H2O_ppm_dryer_out_1": "6.4-8.2",
+    "H2O_ppm_dryer_out_2": "7.4-9.2",
+    "frost_point_C": "-65.8 to -62.2"
+   }
+  ],
+  "side_stream_Lpm_for_ref": [
+   13.327991748069023,
+   87.24295048841414
+  ],
+  "columns": [
+   {
+    "column": "DN100 (4 in.), 300 mm bed",
+    "bead_mm": 2.0,
+    "sieve_kg": 1.55,
+    "speed_m_s_at_110": 0.248,
+    "contact_s_at_110": 1.2,
+    "dp_Pa_at_110": 743,
+    "dp_Pa_at_120": 841,
+    "gas_L": 1.7
+   },
+   {
+    "column": "DN100 (4 in.), 300 mm bed",
+    "bead_mm": 3.2,
+    "sieve_kg": 1.55,
+    "speed_m_s_at_110": 0.248,
+    "contact_s_at_110": 1.2,
+    "dp_Pa_at_110": 361,
+    "dp_Pa_at_120": 412,
+    "gas_L": 1.7
+   },
+   {
+    "column": "DN160 (6 in.), 200 mm bed",
+    "bead_mm": 2.0,
+    "sieve_kg": 2.47,
+    "speed_m_s_at_110": 0.104,
+    "contact_s_at_110": 1.9,
+    "dp_Pa_at_110": 158,
+    "dp_Pa_at_120": 176,
+    "gas_L": 3.06
+   },
+   {
+    "column": "DN160 (6 in.), 200 mm bed",
+    "bead_mm": 3.2,
+    "sieve_kg": 2.47,
+    "speed_m_s_at_110": 0.104,
+    "contact_s_at_110": 1.9,
+    "dp_Pa_at_110": 70,
+    "dp_Pa_at_120": 79,
+    "gas_L": 3.06
+   }
+  ],
+  "pick": {
+   "column": "DN160 (6 in.), 200 mm bed",
+   "bead_mm": 2.0,
+   "sieve_kg": 2.47,
+   "speed_m_s_at_110": 0.104,
+   "contact_s_at_110": 1.9,
+   "dp_Pa_at_110": 158,
+   "dp_Pa_at_120": 176,
+   "gas_L": 3.06
+  },
+  "build_water_g": [
+   0.010379602411115652,
+   0.06392568880261544
+  ],
+  "purge_water_g": 0.29205329246787587,
+  "sieve_holds_g": 123.50000000000001,
+  "builds_between_regenerations": [
+   346.930595618954,
+   1931.9306887929406
+  ],
+  "added_kPa": [
+   0.358,
+   0.6759999999999999
+  ],
+  "blower_lift_kPa": [
+   3.418,
+   3.8360000000000003
+  ],
+  "blower_spec_kPa": 5.5,
+  "frost_point_C": {
+   "5 ppm": -66.6,
+   "1 ppm": -77.2
+  },
+  "guard_kPa": [
+   0.2,
+   0.5
+  ],
+  "sieve": {
+   "bead_mm": [
+    2.0,
+    3.2
+   ],
+   "void": 0.38,
+   "bulk_kg_L": 0.7,
+   "work_cap": 0.05
+  },
+  "out_ppm": [
+   0.1,
+   1.0,
+   2.0
+  ]
+ },
  "argon_per_build": [
   {
    "bed": "T3",
@@ -4137,50 +4293,50 @@
   {
    "bed": "T3",
    "mode": "loop, 1 L/min bleed",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "0.25",
    "cool_m3": "0.05",
-   "total_std_m3_Provo": "0.60-1.12"
+   "total_std_m3_Provo": "0.64-1.22"
   },
   {
    "bed": "T3",
    "mode": "loop, 1 L/min bleed, 5% of the build at the 20 L/min boost",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "0.48",
    "cool_m3": "0.05",
-   "total_std_m3_Provo": "0.79-1.32"
+   "total_std_m3_Provo": "0.83-1.42"
   },
   {
    "bed": "T3",
    "mode": "loop, 2 L/min bleed",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "0.49",
    "cool_m3": "0.10",
-   "total_std_m3_Provo": "0.85-1.37"
+   "total_std_m3_Provo": "0.88-1.47"
   },
   {
    "bed": "T3",
    "mode": "loop, 2 L/min bleed, 5% of the build at the 20 L/min boost",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "0.71",
    "cool_m3": "0.10",
-   "total_std_m3_Provo": "1.03-1.56"
+   "total_std_m3_Provo": "1.07-1.66"
   },
   {
    "bed": "T3",
    "mode": "loop, 5 L/min bleed",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "1.23",
    "cool_m3": "0.24",
-   "total_std_m3_Provo": "1.59-2.11"
+   "total_std_m3_Provo": "1.63-2.21"
   },
   {
    "bed": "T3",
    "mode": "loop, 5 L/min bleed, 5% of the build at the 20 L/min boost",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "1.41",
    "cool_m3": "0.24",
-   "total_std_m3_Provo": "1.75-2.27"
+   "total_std_m3_Provo": "1.78-2.37"
   },
   {
    "bed": "D40",
@@ -4193,51 +4349,51 @@
   {
    "bed": "D40",
    "mode": "loop, 1 L/min bleed",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "0.25",
    "cool_m3": "0.05",
-   "total_std_m3_Provo": "0.60-1.12"
+   "total_std_m3_Provo": "0.64-1.22"
   },
   {
    "bed": "D40",
    "mode": "loop, 1 L/min bleed, 5% of the build at the 20 L/min boost",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "0.48",
    "cool_m3": "0.05",
-   "total_std_m3_Provo": "0.79-1.32"
+   "total_std_m3_Provo": "0.83-1.42"
   },
   {
    "bed": "D40",
    "mode": "loop, 2 L/min bleed",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "0.49",
    "cool_m3": "0.10",
-   "total_std_m3_Provo": "0.85-1.37"
+   "total_std_m3_Provo": "0.88-1.47"
   },
   {
    "bed": "D40",
    "mode": "loop, 2 L/min bleed, 5% of the build at the 20 L/min boost",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "0.71",
    "cool_m3": "0.10",
-   "total_std_m3_Provo": "1.03-1.56"
+   "total_std_m3_Provo": "1.07-1.66"
   },
   {
    "bed": "D40",
    "mode": "loop, 5 L/min bleed",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "1.23",
    "cool_m3": "0.24",
-   "total_std_m3_Provo": "1.59-2.11"
+   "total_std_m3_Provo": "1.63-2.21"
   },
   {
    "bed": "D40",
    "mode": "loop, 5 L/min bleed, 5% of the build at the 20 L/min boost",
-   "purge_m3": "0.41-1.04",
+   "purge_m3": "0.46-1.15",
    "build_m3": "1.41",
    "cool_m3": "0.24",
-   "total_std_m3_Provo": "1.75-2.27"
+   "total_std_m3_Provo": "1.78-2.37"
   }
  ],
- "blocked_vent_rise_mbar_s_at_2Lpm": 1.0531234409170849
+ "blocked_vent_rise_mbar_s_at_2Lpm": 0.9462534722031838
 }

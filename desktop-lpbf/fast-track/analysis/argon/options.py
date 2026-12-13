@@ -188,10 +188,11 @@ EJECTOR_MAKEUP_STD = {"T3": (26.0, 38.0), "D40": (11.0, 13.0)}  # std L/min: res
 
 
 # --------------------------------------------------------------------------------------------------
-# 4. Capital, from parts.csv (the loop's rows are G11-G11k, added for this issue)
+# 4. Capital, from parts.csv (the loop's rows are G11-G11l, added for this issue; G11k-G11l, the dryer and its
+# dew-point transmitter, after Edison's review)
 # --------------------------------------------------------------------------------------------------
 PARTS = {r["id"]: r for r in csv.DictReader(open(FT / "parts.csv", newline=""))}
-LOOP_COMMON = {"G11c": 1, "G11d": 1, "G11e": 1, "G11f": 1, "G11g": 1, "G11h": 1, "G11i": 1}
+LOOP_COMMON = {"G11c": 1, "G11d": 1, "G11e": 1, "G11f": 1, "G11g": 1, "G11h": 1, "G11i": 1, "G11k": 1, "G11l": 1}
 LOOP_BLOWER = {"gas-tight side-channel (Becker VASF)": {"G11": 1},
                "canned 24 V blower (Micronel U65HN)": {"G11a": 1, "G11b": 1}}
 EJECTOR_IDS = {"G11j": 1}
@@ -217,12 +218,15 @@ def bed_gas():
     worst = box["3 µm gap along the whole seam, +5 mbar (the worst size)"]
     w_loop = L.water(BLEED, T)
     w_once = L.water(RUN_BASE, T)
+    src = L.h2o_source_ml_min(T)                    # the dryer (G11k) takes the whole loop flow at a 1 ppm outlet
     return dict(
         tight_mL_min=tight, worst_mL_min=worst, loop_joints_mL_min=loop_joints,
         once_o2=(o2_ppm(ft.T3_LPM, tight), o2_ppm(ft.T3_LPM, worst)),
         loop_o2=(o2_ppm(BLEED, tight + loop_joints), o2_ppm(BLEED, worst + loop_joints)),
         loop_h2o=(min(w_loop[50]), max(w_loop[150])), once_h2o=(min(w_once[50]), max(w_once[150])),
         loop_frost=(L.frost_point_C(min(w_loop[50])), L.frost_point_C(max(w_loop[150]))),
+        dried_h2o=(min(L.h2o_dried(BLEED, RUN_BASE, 1.0, s) for s in src[50]),
+                   max(L.h2o_dried(BLEED, RUN_BASE, 1.0, s) for s in src[150])),
     )
 
 
@@ -253,14 +257,17 @@ def build():
     ej = [q / STD for q in EJECTOR_MAKEUP_STD["T3"]]
     cap_b = capital({**LOOP_COMMON, **LOOP_BLOWER["gas-tight side-channel (Becker VASF)"]})
     cap_c = capital({**LOOP_COMMON, **LOOP_BLOWER["canned 24 V blower (Micronel U65HN)"]})
-    cap_e = capital({**{k: v for k, v in LOOP_COMMON.items() if k != "G11e"}, **EJECTOR_IDS})   # no cooler: the
-    # ejector takes the 36-45 C return as it is (Piab: -10 to 80 C)
+    cap_e = capital({**{k: v for k, v in LOOP_COMMON.items() if k not in ("G11e", "G11k", "G11l")}, **EJECTOR_IDS})
+    # no cooler (the ejector takes the 36-45 C return as it is; Piab: -10 to 80 C) and no dryer (its 26-38 L/min of
+    # fresh argon flushes the water as once-through does)
     once_safety = ("all of it goes to the exhaust; a supply hose off puts up to the full flow in the room "
                    "(S4 trips K4, which shuts both argon valves); nothing new to fail")
     loop_safety = ("2 L/min goes to the exhaust (50 times less); the blower stopping, a hose off, or a blocked "
                    "supply or return each end with the laser off (new: LOOP_FLOW_OK, BOX_P_OK; as now: O2_HIGH); "
                    "the O2 interlock, the relief (E6) and the room monitor (S4, K4) unchanged; K4 also stops the "
-                   "blower; at most the loop's 27 L reaches the room at once")
+                   "blower; at most the loop's 30 L reaches the room at once. Before the first Al build: a dust "
+                   "hazard analysis (NFPA 484/652), bonding across every joint, and a way to change the HEPA "
+                   "without its catch meeting air (Edison's review)")
     opts = []
 
     def add(key, name, m3, cap, lead, weeks, o2, safety, notes="", liquid=None, hours=T):
@@ -335,7 +342,9 @@ def build():
         "26-38 L/min to the exhaust; no moving parts; the sheet stops if the motive gas does (needs LOOP_FLOW_OK)",
         "the loop's plumbing with an ejector for the blower: research/ejectors.md")
     o2_loop = (f"{rng(*g['loop_o2'], '{:.0f}')} ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); "
-               f"H2O {rng(*g['loop_h2o'], '{:.0f}')} ppm (frost {g['loop_frost'][1]:.0f} to {g['loop_frost'][0]:.0f} C)")
+               f"H2O {rng(*g['dried_h2o'], '{:.0f}')} ppm with the dryer (G11k) at a 1 ppm outlet, "
+               f"{rng(*g['loop_h2o'], '{:.0f}')} without it (frost {g['loop_frost'][1]:.0f} to "
+               f"{g['loop_frost'][0]:.0f} C)")
     lm = loop_argon()
     add("K", "Loop with a gas-tight side-channel blower (Becker VASF 2.50/2-1.AC115, 115 V)", lm,
         f"{usd(cap_b[0])}-{usd(cap_b[1])}", "blower: quote (unknown); the rest 1-2 weeks", "0 (after the first print)",
@@ -404,8 +413,11 @@ def main():
            f"Once-through dilutes them in 86-110 L/min, so the bed sees the argon's own O₂ ({L.AR_O2:g} ppm for 5.0) "
            f"plus under 1 ppm. The loop's 2 L/min bleed holds {rng(*g['loop_o2'], '{:.0f}')} ppm; the controller "
            "opens the boost when O₂ passes its set point (100 ppm), and the trip stays at 1500 ppm. Water from the "
-           f"powder sets the loop's floor: {rng(*g['loop_h2o'], '{:.0f}')} ppm, against "
-           f"{rng(*g['once_h2o'], '{:.0f}')} once-through.", ""]
+           f"powder sets the loop's floor: {rng(*g['loop_h2o'], '{:.0f}')} ppm without a dryer, against "
+           f"{rng(*g['once_h2o'], '{:.0f}')} once-through and the {L.H2O_REF_PPM:g} ppm Al LPBF has been run at "
+           "(Edison's review, desktop-lpbf/edison/ft-argon-loop-review/answer.md §2). Rows K and L include a 3A "
+           f"molecular-sieve column on the whole flow (G11k), which holds {rng(*g['dried_h2o'], '{:.0f}')} ppm at a "
+           "1 ppm outlet, and a dew-point transmitter to show it (G11l): loop.py §4.", ""]
     md += recommendation(b)
     (OUT / "options.md").write_text("\n".join(md) + "\n")
     with open(OUT / "options.csv", "w", newline="") as f:
@@ -446,9 +458,15 @@ def recommendation(b):
             f"{o['B']['argon_std_m3']} std m³ to {o['K']['argon_std_m3']}, saving about ${s_lo:,.0f}-{s_hi:,.0f} a "
             f"build at the sourced prices, so {usd(cap_lo)}-{usd(cap_hi)} of parts pay back in "
             f"{math.ceil(cap_lo / s_hi)}-{math.ceil(cap_hi / s_lo)} builds. While the layers run it vents the 2 L/min "
-            "bleed instead of 110 L/min. Order the parts after the first print. Ask Becker for the gas-tight VASF first. If its price "
-            "or lead time is poor, can a 24 V blower instead, proving the can with a $63 test blower before buying "
-            "the Micronel. The once-through path stays as the purge, and as the fallback whenever the blower is off.",
+            "bleed instead of 110 L/min. Those parts include a dryer and a dew-point transmitter (G11k, G11l): "
+            f"without them the loop holds {rng(*b['gas']['loop_h2o'], '{:.0f}')} ppm of water, "
+            f"{b['gas']['loop_h2o'][0] / L.H2O_REF_PPM:.0f}-{b['gas']['loop_h2o'][1] / L.H2O_REF_PPM:.0f} times "
+            f"the {L.H2O_REF_PPM:g} ppm Al LPBF has been run at, and AlSi10Mg is the alloy most prone to hydrogen "
+            "porosity (Edison's review). Order the parts after the first print. Ask Becker for the gas-tight VASF "
+            "first. If its price or lead time is poor, can a 24 V blower instead, proving the can with a $63 test "
+            "blower before buying the Micronel. Before the first aluminum build in the loop, do a dust hazard "
+            "analysis (NFPA 484/652), bond every joint, and write how the HEPA is changed without its catch meeting "
+            "air. The once-through path stays as the purge, and as the fallback whenever the blower is off.",
             "", "Not recommended: the 3 mm and 2 mm slots (over the lift threshold), one bar across the flow (no "
             "saving), and a liquid cylinder (cheaper only at two or more once-through builds a week, and pointless "
             "with the loop). The ejector and one bar along the flow save half or less of what the loop does.", ""]

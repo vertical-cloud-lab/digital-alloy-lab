@@ -26,8 +26,8 @@ to 100 ppm and the cool-down included.
 | H | B with low flow whenever the laser is off, real switching times | 20-21 (23-24 without) | 320-330 / 490-510 | $0 (`ftctl`) | a bench test of the sheet's return | as A | as A |
 | I | B from a 180 L liquid cylinder | 19 | about $210 at 4 builds a month, $160 at 8 | $0 (rented) | about 1 week; EHS's O₂-deficiency review | as A | 138 std m³ in one vessel in the room, venting about 1.8 std m³ a day |
 | J | Partial recirculation with an ejector | 6-9 | 90-140 / 140-210 | $1,500-3,000 | 1-3 weeks | O₂ <6 ppm, H₂O 4-10 ppm | 26-38 L/min to the exhaust; no moving parts |
-| K | **The loop, with Becker's gas-tight side-channel blower** | **1.0-1.6** | **20-30 / 30-40** | **$2,500-5,500** | blower: quote; the rest 1-2 weeks; after the first print | O₂ 9-48 ppm, H₂O 32-117 ppm (−42 to −53 °C frost) | 2 L/min to the exhaust; see §3.4 |
-| L | **The loop, with a 24 V blower sealed in a can** | **1.0-1.6** | **20-30 / 30-40** | **$2,000-4,500** | 2-3 weeks with a leak test; after the first print | as K | as K |
+| K | **The loop, with Becker's gas-tight side-channel blower and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,500-10,500** | blower: quote; the rest 1-2 weeks; after the first print | O₂ 9-48 ppm; H₂O 2-3 ppm with the dryer (32-117 without) | 2 L/min to the exhaust; see §3.4. A dust hazard analysis first (§3.6) |
+| L | **The loop, with a 24 V blower sealed in a can and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,000-10,000** | 2-3 weeks with a leak test; after the first print | as K | as K |
 
 Prices are $16 (industrial) and $24 (UHP) per std m³: a size-300 cylinder on E&I's Airgas contract with a month's
 rental, and the delivery and hazmat charges shared by two cylinders (§5). The sourced range is $10-30. The full table
@@ -44,10 +44,15 @@ with every column, the exact ranges and the notes is [`../out/argon/options.md`]
 - Turn on `ftctl`'s low flow between scans (`Config.argon_low_between_scans`, added here, off by default) once a bench
   test shows the sheet is back over the bed in time.
 
-**Steady use: the recirculating loop (K or L).**
-- It cuts a build from about 19 std m³ to 1.0-1.6 and saves about $280-440 a build, so its $2,000-5,500 of parts pay
-  back in 5-19 builds.
+**Steady use: the recirculating loop (K or L), with a dryer.**
+- It cuts a build from about 19 std m³ to 1.1-1.7 and saves about $280-430 a build, so its $4,000-10,500 of parts pay
+  back in 10-37 builds.
 - While the layers run, 2 L/min goes to the exhaust instead of 110.
+- The parts include a 3A molecular-sieve column on the whole flow and a dew-point transmitter (§3.3). Without the
+  dryer the loop holds 32-117 ppm of water, 6-23 times the 5 ppm that Al LPBF has been run at. AlSi10Mg is the alloy
+  most prone to hydrogen porosity (Edison's review, §3.6). The transmitter is the larger cost, $1,000-3,500.
+- Before the first aluminum build in the loop, do a dust hazard analysis (NFPA 484/652), bond every joint, and write
+  down how the HEPA is changed without its catch meeting air (§3.6).
 - Order it after the first print. Ask Becker for the gas-tight VASF first. If its price or lead time is poor, use the
   canned 24 V blower. Prove the can with a cheap test blower before buying the Micronel.
 - The once-through path stays as the purge, and as the fallback whenever the blower is off.
@@ -85,7 +90,7 @@ notes are in [`research/`](research/):
   with its 375-row table in [`research/who_uses_what.csv`](research/who_uses_what.csv).
 
 The spec, from §3:
-- T3: 120 L/min of argon at 4.6 kPa.
+- T3: 120 L/min of argon at 4.6 kPa, or 5.5 kPa with the dryer (§3.3), which both blowers below clear easily.
 - Ø40: 47 L/min at 2.3 kPa.
 - Gas at 30-45 °C after the cooler.
 - 120 V or 24 V.
@@ -101,9 +106,10 @@ What fits:
   - The gas-tight version is quote only. The standard VASF 2.50/2-0 lists at about €1,500, so `parts.csv` G11 carries
     $1,500-3,000 as an estimate.
 - **A 24 V brushless radial blower sealed in a stainless can** (Micronel U65HN-024KS-6, SM-S13, about $500-1,000 with
-  its driver and supply, plus about $500-1,000 for the can and feedthrough).
-  - The blower has no leak rating, so the can sets the tightness. It is a KF nipple with blank flanges and a KF Sub-D
-    feedthrough for the motor's wires.
+  its driver and supply, plus about $1,000-1,500 for the can and feedthrough).
+  - The blower has no leak rating, so the can sets the tightness. It is an ISO-K DN100 nipple with two blank flanges
+    and a KF-50 Sub-D feedthrough for the motor's wires. The blower's corners don't fit a KF-50 or DN63 bore (the CAD,
+    §6).
   - It has to be leak-tested, and a cheap turbo-blower kit can prove the can first.
   - Inert's gloveboxes mount their blowers "inside an enclosure" on KF-40 ports in the same way.
 - **Senior Metal Bellows MB-602** (SM-B01): hermetic welded bellows, about 1 × 10⁻⁷ mbar·L/s of helium, and enough flow
@@ -132,7 +138,8 @@ this run can't put into an outside service. Send Becker's and Senior's first.
 [`loop.py`](loop.py) writes [`../out/argon/loop.md`](../out/argon/loop.md). The loop runs:
 
     box -> collector -> settling trap -> HEPA (two isolation valves) -> tee: vent check valve to the hood
-        -> cooler (a coil under a fan) -> gas-tight blower -> check valve -> 3/4 in. line -> nozzle -> box
+        -> cooler (a coil under a fan) -> gas-tight blower -> check valve -> dryer (3A molecular sieve)
+        -> guard filter -> 3/4 in. line -> nozzle -> box
     make-up: a fixed argon bleed into the blower's inlet (needle valve), and the purge flow as an O2-controlled boost
 
 ### 3.1 Pressure
@@ -143,6 +150,8 @@ The design point is the T3 at 110 L/min, with two HEPA housings in parallel and 
 - The blower lifts 3.1-3.2 kPa, about 6 W into the gas.
 - The nozzle (PR 397's stack, 1.7 kPa) and the HEPA (0.2 kPa clean, an estimate) are the largest drops.
 - The T3 nozzle's present Ø7 feed would add 5.3 kPa, so the loop's nozzle needs a 1/2 in. or larger feed.
+- The dryer and its guard filter sit after the blower, on the pressure side, so they leave the box's and the inlet's
+  pressures alone. They add 0.4-0.7 kPa: the blower lifts 3.4-3.8 kPa.
 - The blower's outlet (+30 to +45 mbar) can feed the trace O₂ analyzer's sample, which the box's pressure can't. The
   sample then returns to the blower's inlet and costs no argon.
 
@@ -163,11 +172,23 @@ x = x_argon + O₂ in / make-up.
 - A "sealed" blower at 0.1 mbar·L/s would need up to 13 L/min for 100 ppm, if its rating held at the loop's
   pressures. That is why only gas-tight and hermetic movers fit.
 
-The bleed is set by water, not O₂. Powder gives up its water during a build. Once-through flushes it at 110 L/min,
-which holds 4-5 ppm. A 2 L/min bleed holds 32-117 ppm, a −42 to −53 °C frost point. Dried powder reaches the low end. At
-2 L/min, O₂ sits at 9-48 ppm. The boost (the purge flow, through the same valve as today) opens if O₂ passes 100 ppm
-and shuts below 70. A molecular-sieve side stream would take water lower without more argon. FT-1 has no dew-point
-sensor to tell.
+Without a dryer the bleed would be set by water, not O₂. Powder gives up its water during a build. Once-through
+flushes it at 110 L/min, which holds 4-5 ppm. A 2 L/min bleed holds 32-117 ppm, a −42 to −53 °C frost point. Dried
+powder reaches the low end. That is 6-23 times the 5 ppm that Al LPBF has been run at (Cauwenbergh et al. 2019, via
+Edison's review), so the loop gets a dryer (`loop.md` §4):
+- A column of 3A molecular sieve takes the whole flow after the blower. 3A's pores take water and turn away argon
+  and O₂. A side stream would need 13-87 L/min to hold 5 ppm, so it may as well take all of it.
+- With the dryer's outlet at 1 ppm, the box holds 2-3 ppm on the T3 (1.5-4.2 over every powder case), against
+  once-through's 4-5. The Ø40's 47 L/min holds 2-8 ppm.
+- The pick is 200 mm of 8×12 mesh beads in a 6 in. (DN160) tube: 2.5 kg of sieve, 0.2 kPa at 110 L/min, and 3.1 L of
+  gas that the purge now counts.
+- A build gives it 0.01-0.06 g of water, plus up to 0.3 g from the air the purge displaces. At a 5 % working capacity,
+  that is about 350 builds between bakes at 200-250 °C.
+- A dew-point transmitter on the trace O₂ analyzer's sample line shows whether it works. 5 ppm is a −67 °C frost
+  point at the box's pressure, so it has to read to about −80 °C.
+
+At 2 L/min, O₂ sits at 9-48 ppm. The boost (the purge flow, through the same valve as today) opens if O₂ passes
+100 ppm and shuts below 70.
 
 ### 3.4 What fails safe
 
@@ -177,15 +198,16 @@ sensor to tell.
 | Failure | Caught by | Ends in |
 |---|---|---|
 | The blower stops | the nozzle's differential-pressure switch (LOOP_FLOW_OK): GAS_FLOW_LOST after 1 s | the laser off, the blower off, the bleed on, the box at rest at +5 mbar |
-| A hose comes off on the supply side | LOOP_FLOW_OK; the box pressure switch (BOX_P_OK, +2 mbar) opens and stops the blower in hardware | as above; at most the loop's 27 L reaches the room at once |
+| A hose comes off on the supply side | LOOP_FLOW_OK; the box pressure switch (BOX_P_OK, +2 mbar) opens and stops the blower in hardware | as above; at most the loop's 30 L reaches the room at once |
 | A hose comes off on the return side | the blower blows room air into the box: O2_HIGH within seconds, if the trace cell samples the blower's outlet (§3.1) | the laser off |
 | The supply or return is blocked | LOOP_FLOW_OK, and BOX_P_OK if the box is pulled down | the passive relief takes any rise |
 | The make-up fails open or shut | the vent's rotameter, the cylinder's pressure, O2_HIGH | as once-through today |
-| A room O₂ alarm | the OX-6 drops K4, which closes both argon valves and now also the blower's relay coil | everything off; people leave |
+| The dryer is spent | the dew-point transmitter (a warning; no interlock until A/B builds set a limit) | the build goes on; the next waits for a baked column |
+| A room O₂ alarm | the OX-6 drops K4, which closes both argon valves, the bleed's included, and now also the blower's relay coil | everything off; people leave |
 
 What changes for people:
 - During the layers, 2 L/min of argon reaches the exhaust instead of 110.
-- A loose hose can put the loop's 27 L into the room. Once-through, a loose hose puts the full flow there until K4
+- A loose hose can put the loop's 30 L into the room. Once-through, a loose hose puts the full flow there until K4
   trips.
 - The HEPA gets two isolation valves, closed by hand before anyone opens the loop. Its condensate is a fire hazard
   in air (PR 266 §3.7).
@@ -194,11 +216,69 @@ What changes for people:
 
 | Bed | Once-through | Loop, 2 L/min bleed, 5 % of the build on the boost |
 |---|---:|---:|
-| T3 | 18.9-19.3 (110 L/min) | 1.0-1.6 |
-| Ø40 | 8.4-8.9 (47.3 L/min) | 1.0-1.6 |
+| T3 | 18.8-19.3 (110 L/min) | 1.1-1.7 |
+| Ø40 | 8.4-8.9 (47.3 L/min) | 1.1-1.7 |
 
-The loop's own 3.6 L joins the purge, and the purge is most of what is left. It purges through the loop's dead legs,
-so the 2-5× mixing penalty applies to the loop's volume too.
+The loop's own 6.7 L, the dryer's 3.1 L included, joins the purge, and the purge is most of what is left. It purges
+through the loop's dead legs, so the 2-5× mixing penalty applies to the loop's volume too.
+
+### 3.6 Edison's review of the loop
+
+Edison (literature, high effort) reviewed the loop as a critical reviewer, on 2026-12-13. The query, the answer and the
+whole trajectory are in [`../../../edison/ft-argon-loop-review/`](../../../edison/ft-argon-loop-review/answer.md).
+
+What it changed here:
+- **Water.** It put the undried loop's 32-117 ppm at 6-23 times the ≤5 ppm that Al LPBF has been run at (Cauwenbergh
+  et al. 2019; US20230356330A1). AlSi10Mg is the alloy most prone to hydrogen porosity (Weiss et al. 2022). The loop
+  now has the dryer and the dew-point transmitter (§3.3; `parts.csv` G11k, G11l).
+- **The boost.** It asked for minimum on and off times (30-60 s) and a timer that flags a boost that can't recover
+  (about 5 min). `ftctl` now holds each state for `boost_min_s` (30 s) and logs BOOST_LONG after `boost_warn_s`
+  (300 s) (control §1.6, `tests/test_loop.py`).
+
+Where it misread the query:
+- **Room O₂.** It asked that a room O₂ alarm close the bleed too. It already does. The bleed is ARGON_LOW's needle
+  valve, and K4 closes both argon valves in hardware. The query only said the bleed stays on in the safe state.
+- **The HEPA's temperature.** It took the HEPA to see 63-97 °C. The return line cools the gas to 36-45 °C at the HEPA
+  (§3.2), which the query didn't say.
+
+What it asks for that isn't done here (§8):
+- **Combustible dust.** NFPA 484, with NFPA 652 and 654, asks for:
+  - a dust hazard analysis;
+  - bonding and grounding across every flexible joint and valve;
+  - control of static.
+
+  Fine aluminum dust ignites at about 50 mJ, and thin flakes at about 0.1 mJ. A badly grounded hose once gave about
+  150 mJ (Cadwallader 2003). FT-1's once-through HEPA already collects the same condensate, so the analysis covers
+  today's machine as well as the loop.
+- **Changing the HEPA.** Closing its two valves doesn't passivate the catch. One LPBF patent floods the loaded filter
+  with water before it is opened (EP2992942B1), which makes hydrogen. Another changes sealed canisters under argon
+  (US20230150204A1). FT-1 needs a written procedure either way, once-through too.
+- **The filter train.** Commercial machines put a cyclone and F9 prefilters ahead of the H13 HEPA and read the drop
+  across each stage (EP2992942B1). The loop has a settling trap, one HEPA stage and only the vent tee's pressure tap.
+  Next would be a differential-pressure gauge across the HEPA, then a cyclone.
+- **More interlocks:**
+  - valve-position switches on the HEPA's two valves;
+  - the blower's current;
+  - the cooler's outlet temperature;
+  - a high-high box pressure.
+- **Stricter O₂ logic** for aluminum:
+  - a rate-of-rise abort;
+  - a 500 ppm scan inhibit, with 1000 ppm only as the purge's permissive;
+  - a latching 1500 ppm trip;
+  - a cross-check of the two O₂ sensors.
+
+  This change leaves the O₂ interlock as it is, as the issue asks. A fault already ends the run, so the 1500 ppm trip
+  needs a person to start again.
+- **The safe state.** It would keep the blower running after faults that aren't the loop's own: the laser off, with
+  verified recirculation and cooling. It would stop the blower only for a rupture, a fire or unsafe pressure.
+  - `ftctl` stops the blower on every fault. That is the simpler state, and nothing then pushes gas out of a broken
+    hose.
+  - The safe stop turns the laser and the heaters off, so no new heat or fume is made, and the bleed keeps the box
+    under argon.
+
+  It stays an open question for the dust hazard analysis.
+- **The 2.5 m/s.** It agreed: 2.5 m/s is a reasonable lowest operating point and 2.0 m/s is marginal (§4.1). It asked
+  for the sheet to be mapped hot with a loaded filter.
 
 ## 4. The cheaper once-through fixes (step 3)
 
@@ -276,21 +356,36 @@ Until both exist, 2.5 m/s stands.
 
 ## 6. What this changed in the machine files (step 6)
 
-- **`parts.csv`:** G11-G11j cover the gas-tight blower, the canned blower with its can and feedthrough, the trap, the
-  second HEPA, the cooler, the check valves, the ball valves, the switches, the blower's relay output, the tube and
-  the ejector. All are at qty 0, so FT-1's totals don't change.
+- **`parts.csv`:** G11-G11l, all at qty 0, so FT-1's totals don't change. They cover:
+  - the gas-tight blower, and the canned blower with its ISO-K DN100 can and feedthrough;
+  - the trap, the second HEPA, the cooler, the check valves and the ball valves;
+  - the switches, the blower's relay output and the tube;
+  - the ejector;
+  - the dryer with its guard filter, and the dew-point transmitter.
 - **`control/`:**
   - `Config().with_loop()` adds the blower, the 2 L/min bleed and the O₂-controlled boost.
   - The new fault is GAS_FLOW_LOST.
   - BLOWER is a ninth relay output on GPIO 6. K4 and BOX_P_OK sit in its relay's coil.
   - LOOP_FLOW_OK and BOX_P_OK reach the MCC 128 through dividers.
   - `argon_low_between_scans` drops the flow between scans once-through.
+  - The boost holds each state for `boost_min_s` (30 s), and BOOST_LONG warns after `boost_warn_s` (300 s).
   - The I/O list has rows G-10 to G-12. The power budget lists the blower after the circuit totals: Becker's 600 W
     needs its own receptacle.
-  - `tests/test_loop.py` has 10 cases.
+  - `tests/test_loop.py` has 11 cases.
 - **`fast_track.py`:** the sourced prices and a line comparing the issue's options.
 - **The README:** the gas paragraphs.
-- **The gas module's CAD:** not drawn yet.
+- **The gas module's CAD** draws the loop behind a flag: `ft_model.build("FT-1", bed="t3", gas_loop=True)`
+  ([`cad/vendor/gas-vacuum/gv_loop.py`](../../cad/vendor/gas-vacuum/gv_loop.py), its section in that folder's
+  README, and `out/loop.md`). Every state builds as before with the flag off.
+  - Drawn: the trap in the CB75's place, a ball valve, the 1 in. return, the HEPA moved to the bench's right end,
+    the second valve, the vent tee with the CB75 on it, the cooler, the canned blower in its DN100 can, and the
+    check valve.
+  - No clashes with the rest of the model; every bend and hand clearance passes.
+  - The cooler fits only 0.96 m of tube. That still holds the blower's inlet at 31-38 °C.
+  - Not drawn:
+    - the supply line to the nozzle (no route past the box's left side was found: the frame's brackets and braces,
+      the feed bulkhead and MON2's light port are in the way);
+    - the dryer, the second HEPA and the switches.
 
 ## 7. Rerun
 
@@ -301,6 +396,7 @@ Until both exist, 2.5 m/s stands.
 /tmp/venv/bin/python desktop-lpbf/fast-track/fast_track.py                 # reads options.json for its argon line
 cd desktop-lpbf/fast-track/control && python -m pytest -q tests/test_loop.py
 python -m ftctl simulate --loop --layers 30                                 # or --low-between-scans, --fault blower@layer5
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_loop.py             # the loop's CAD and its checks (cadquery; ~2 min)
 ```
 
 ## 8. Not done
@@ -318,4 +414,17 @@ python -m ftctl simulate --loop --layers 30                                 # or
   `loop.py`'s cooler sizing doesn't include it.
 - **The return-side hose** is caught by O2_HIGH (seconds), not by a switch. A second pressure switch at the blower's
   inlet would catch it in under a second.
-- **Edison** wasn't asked to review the loop.
+- **From Edison's review** (§3.6):
+  - a dust hazard analysis, bonding and grounding, and a written way to change the HEPA, which today's once-through
+    HEPA needs too;
+  - a cyclone or prefilter, and a differential-pressure gauge across the HEPA;
+  - valve-position, blower-current and cooler-temperature interlocks;
+  - the stricter O₂ logic;
+  - the safe-state question.
+- **The dryer is sized, not proven.** Its 1 ppm outlet and 5 % working capacity are glovebox and textbook numbers. It
+  needs the dew-point transmitter, which isn't wired into `ftctl` yet. A water limit for AlSi10Mg needs A/B builds:
+  the same bars with the loop and once-through, compared by density and CT.
+- **The loop's supply line isn't routed in the CAD** (§6), and the canned blower's after-cooler isn't drawn or
+  sized.
+- **No prices for the dryer or the transmitter** were read. They are estimates, because the run's web search budget
+  ran out.

@@ -58,7 +58,7 @@ def test_loop_build_runs_on_the_bleed(rig):
     assert after < 0.2 * once and rate < once        # once-through: the 27 L/min sheet, 5 L/min in the dwells
     assert r.m.io.out["BLOWER"] and r.w.blower_running and not r.m.io.out["ARGON"]
     assert s["layers_done"] == 30
-    assert not [e for e in r.log.events if e["kind"] == "warning" and e["code"] == "LOOP_FLOW"]
+    assert not [e for e in r.log.events if e["kind"] == "warning" and e["code"] in ("LOOP_FLOW", "BOOST_LONG")]
 
 
 def test_boost_cycles_in_a_leakier_box(rig):
@@ -83,6 +83,49 @@ def test_leaky_box_holds_on_the_boost(rig):
     assert abs(rate - (g.purge_flow_Lpm + g.bleed_Lpm)) < 0.5
     h = read_h5(s["files"]["hdf5"])
     assert np.nanmax(h["layers"]["o2_ppm_scan_start"]) < g.o2_start_ppm
+
+
+def test_boost_holds_each_state_and_warns_when_long(rig):
+    # Edison's review of the loop: minimum on and off times keep a lagging or noisy O2 reading from making the boost
+    # chatter, and a boost that runs for minutes means a leak or a failed cell (a warning; the O2 interlock is unchanged)
+    def handed_over(argon):
+        r = rig(loop_cfg())
+        sup = r.sup
+        sup._makeup, sup.times["purge_s"] = True, 1500.0      # as the purge hands over
+        sup.set_out("TRACE_SAMPLE", True)
+        sup.set_out("ARGON", argon)
+
+        def at(t, o2):
+            sup._loop(t, dict(o2_ppm=o2, BOX_P_OK=True, LOOP_FLOW_OK=True))
+            return sup.outputs["ARGON"]
+        return r, at
+
+    # the purge's flow, carried on: no hold, and as long again as the purge took before a warning
+    r, at = handed_over(True)
+    g = r.cfg.gas
+    assert not at(0.0, 60.0)                            # straight off: nothing to hold
+    r, at = handed_over(True)
+    assert at(0.0, 400.0)                               # the hand-over
+    assert at(1500.0 + g.boost_warn_s - 1.0, 400.0)
+    assert not [e for e in r.log.events if e["code"] == "BOOST_LONG"]
+    assert at(1500.0 + g.boost_warn_s + 1.0, 400.0)
+    assert [e["code"] for e in r.log.events if e["kind"] == "warning"] == ["BOOST_LONG"]
+
+    # the make-up control's own boost
+    r, at = handed_over(False)
+    assert at(0.0, 120.0)                               # on above boost_on_ppm
+    assert at(5.0, 60.0)                                # held on for boost_min_s, though under boost_off_ppm
+    t_off = g.boost_min_s + 1.0
+    assert not at(t_off, 60.0)                          # then off
+    assert not at(t_off + 5.0, 150.0)                   # held off
+    t_on = t_off + g.boost_min_s + 1.0
+    assert at(t_on, 150.0)
+    assert at(t_on + g.boost_warn_s - 1.0, 150.0)
+    assert not [e for e in r.log.events if e["code"] == "BOOST_LONG"]
+    assert at(t_on + g.boost_warn_s + 1.0, 150.0)
+    warn = [e for e in r.log.events if e["code"] == "BOOST_LONG"]
+    assert len(warn) == 1 and warn[0]["kind"] == "warning"
+    assert [e["code"] for e in r.log.events].count("BOOST") == 2
 
 
 def run_with(rig, hook_layer, fn, n=8, cfg=None):

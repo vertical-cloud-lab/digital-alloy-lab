@@ -5,7 +5,8 @@ FT-1 runs its cross-flow once-through from the cylinder: about 15 std m3 a three
 recirculate through a filter and add a few L/min of make-up. This script sizes that loop for FT-1's T3 and Ø40 beds:
 
     box -> collector -> settling trap -> HEPA (two isolation valves) -> tee: vent check valve to the hood
-        -> cooler (a coil of 3/4 in. tube under a fan) -> sealed blower -> check valve -> 3/4 in. line -> nozzle -> box
+        -> cooler (a coil of 3/4 in. tube under a fan) -> sealed blower -> check valve -> dryer (3A molecular sieve)
+        -> guard filter -> 3/4 in. line -> nozzle -> box
     make-up: a fixed argon bleed into the blower's inlet (needle valve), plus the purge flow (G1b) on O2
 
 and answers:
@@ -13,7 +14,8 @@ and answers:
    deliver, and where the box and the blower's inlet sit against the room (the vent after the HEPA sets them);
 2. the cooler: the gas leaves the collector at 63 °C (97 °C with bare joints; analysis/out/fea/thermal_t3.md);
 3. the make-up flow that holds 10-500 ppm O2 against the box's leaks (analysis/cfd/o2_budget.py), with and without
-   the blower's own in-leak, and the water that builds up instead of being flushed out;
+   the blower's own in-leak, and the water that builds up instead of being flushed out, which the dryer takes out
+   (added after Edison's review, desktop-lpbf/edison/ft-argon-loop-review/);
 4. the argon a build uses with the loop, against once-through;
 5. what fails safe: the blower stopping, a hose coming off, a blocked line, a failed valve.
 
@@ -107,6 +109,34 @@ POWDER_G, POWDER_PPM_MASS = 150.0, (50.0, 150.0, 300.0)   # 150 g in the box (va
 H2O_OTHER_ML_MIN = dict(gasket=(0.0109, 0.0545),       # silicone gasket at 50 % RH, dense / sponge x5 (o2_budget)
                         walls_and_hepa=(0.005, 0.05))  # unbaked steel after a door opening, and the polyester and
                                                        # fibreglass 9179K14 (vacuum-and-purge.md: not a water source)
+H2O_REF_PPM = 5.0                                      # Al LPBF has been run at <= 5 ppm H2O (Cauwenbergh et al. 2019;
+                                                       # US20230356330A1: 0.1-5 ppm), via Edison's review of this loop
+                                                       # (desktop-lpbf/edison/ft-argon-loop-review/answer.md §2)
+# The dryer that review asks for: a column of 3A molecular sieve (it takes water; argon and O2 are too big for its
+# pores) on the blower's outlet, after the check valve, then a guard filter so no sieve dust reaches the bed. On the
+# pressure side, so its drop adds to the blower's lift and leaves the box's and the blower inlet's pressures as they
+# are. Sizes and capacities are estimates; the outlet is the review's glovebox numbers (Pack 1969: under 0.1 ppm at
+# best, 1-2 ppm in service).
+DRYER_COLUMNS = {"DN100 (4 in.), 300 mm bed": (97.0, 300.0), "DN160 (6 in.), 200 mm bed": (150.0, 200.0)}  # bore, bed mm
+DRYER_PICK = "DN160 (6 in.), 200 mm bed"
+SIEVE = dict(bead_mm=(2.0, 3.2), void=0.38, bulk_kg_L=0.70, work_cap=0.05)   # 8x12 / 4x8 mesh beads; random packing;
+                                                       # bulk density and a working capacity of 5 % by mass (3A holds
+                                                       # 10-20 % at these water pressures at 25 C): estimates
+DRYER_OUT_PPM = (0.1, 1.0, 2.0)
+GUARD_KPA = (0.2, 0.5)                                 # the guard filter's drop at 110-120 L/min (estimate)
+ROOM_AIR = dict(rh=0.5, t_C=22.0)                      # the air the purge displaces (estimate)
+DRYER_END_MM = 60.0                                    # free bore past the bed's two screens, together (estimate)
+BEAD_PORE = 0.3                                        # the beads' own macropores, a share of their volume (estimate)
+
+
+def dryer_gas_L(name=DRYER_PICK):
+    """Gas the column holds: the voids between the beads, the beads' macropores, and the free ends."""
+    bore, bed = DRYER_COLUMNS[name]
+    v_bed = math.pi / 4 * (bore / 100) ** 2 * bed / 100               # L
+    return v_bed * (SIEVE["void"] + (1 - SIEVE["void"]) * BEAD_PORE) + math.pi / 4 * (bore / 100) ** 2 * DRYER_END_MM / 100
+
+
+LOOP_EXTRA_L["dryer"] = round(dryer_gas_L(), 2)          # the dryer is part of the loop from here on (issue 426, Edison)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -275,6 +305,39 @@ def water(q_mu_lpm, build_h):
     return out
 
 
+def h2o_source_ml_min(build_h):
+    """{powder ppm by mass: (low, high)} mL/min of water vapor at 25 C from the powder and the other sources."""
+    other = [sum(v[i] for v in H2O_OTHER_ML_MIN.values()) for i in (0, 1)]
+    out = {}
+    for ppm_m in POWDER_PPM_MASS:
+        ml = POWDER_G * ppm_m * 1e-6 / 18.015 * 24.47 * 1000
+        out[ppm_m] = [ml / (build_h * 60) + o for o in other]
+    return out
+
+
+def h2o_dried(q_bleed, q_dry, x_out_ppm, src_ml_min):
+    """Steady H2O (ppm) in the box when q_dry L/min of the loop's gas passes the dryer at x_out_ppm and the bleed
+    carries the rest out: (S + Qb x_ar + Qd x_out) / (Qb + Qd)."""
+    return (src_ml_min / 1000 + q_bleed * AR_H2O * 1e-6 + q_dry * x_out_ppm * 1e-6) / (q_bleed + q_dry) * 1e6
+
+
+def ergun_pa(q_lpm, bore_mm, bed_mm, bead_mm, void=SIEVE["void"], rho=RHO, mu=MU):
+    """A packed bed's drop (Ergun) and the superficial speed."""
+    v = q_lpm / 60000 / _area(bore_mm)
+    d = bead_mm / 1000
+    per_m = (150 * mu * (1 - void) ** 2 / (void ** 3 * d ** 2) * v + 1.75 * rho * (1 - void) / (void ** 3 * d) * v ** 2)
+    return per_m * bed_mm / 1000, v
+
+
+def purge_water_g(gas_L):
+    """Water in the room air the purge displaces from the box and the loop (g): an upper bound on what a dryer
+    in the loop takes during the purge."""
+    t = ROOM_AIR["t_C"]
+    p_sat_kpa = 0.61094 * math.exp(17.625 * t / (t + 243.04))      # Magnus (Alduchov & Eskridge 1996)
+    n = ft.P_PROVO_KPA * 1000 * gas_L / 1000 / (8.314 * (t + 273.15))
+    return n * ROOM_AIR["rh"] * p_sat_kpa / ft.P_PROVO_KPA * 18.015
+
+
 def frost_point_C(ppm, p_kpa=ft.P_PROVO_KPA + 1.0):
     """Frost point of ppm(v) water at p (Murphy & Koop 2005 ice line, inverted by bisection)."""
     pw = ppm * 1e-6 * p_kpa * 1000
@@ -351,6 +414,11 @@ FAILURES = [
      "The box loses pressure slowly to its leaks, and O2 and water climb at the leak rate (hours at a tight box)",
      "O2_HIGH; the cylinder's pressure",
      "as the once-through design today"),
+    ("The dryer is spent, or the column is left out",
+     "Water climbs over hours toward the 32-117 ppm of a loop without one (§4); nothing unsafe, but AlSi10Mg's "
+     "hydrogen porosity can rise",
+     "the dew-point transmitter on the sample line: a warning, not an interlock, until A/B builds set the limit",
+     "the build goes on; the next one waits for a fresh or baked column"),
     ("The vent sticks shut",
      "The bleed raises the box about 1.4 mbar/s at 2 L/min... (see blocked_rate)",
      "the box pressure transmitter",
@@ -368,6 +436,83 @@ def md_table(rows, cols):
     for r in rows:
         out.append("| " + " | ".join(str(r.get(c, "")) for c in cols) + " |")
     return "\n".join(out)
+
+
+def dryer_section(res, run_c, run_l, spec, top):
+    """The dryer: water with it, the side stream it would take instead, the columns, its load, the blower."""
+    src = h2o_source_ml_min(ft.T3_BUILD_H)
+    rows = []
+    for bed in ("T3", "D40"):
+        q = RUN[bed]
+        for ppm_m, (s_lo, s_hi) in src.items():
+            x = [h2o_dried(2.0, q, xo, s) for xo in DRYER_OUT_PPM for s in (s_lo, s_hi)]
+            rows.append(dict(bed=bed, dryer_Lpm=q, powder_ppm_by_mass=ppm_m,
+                             **{f"H2O_ppm_dryer_out_{xo:g}": f"{h2o_dried(2.0, q, xo, s_lo):.1f}-"
+                                                             f"{h2o_dried(2.0, q, xo, s_hi):.1f}" for xo in DRYER_OUT_PPM},
+                             frost_point_C=f"{frost_point_C(min(x))} to {frost_point_C(max(x))}"))
+    s_worst = max(max(v) for v in src.values()) / 1000                 # L/min of vapor
+    s_dry = min(min(v) for v in src.values()) / 1000
+    xo = 1.0
+    side = [(s + 2.0 * (AR_H2O - H2O_REF_PPM) * 1e-6) / ((H2O_REF_PPM - xo) * 1e-6) for s in (s_dry, s_worst)]
+    cols = []
+    for name, (bore, bed_mm) in DRYER_COLUMNS.items():
+        kg = math.pi / 4 * (bore / 100) ** 2 * bed_mm / 100 * SIEVE["bulk_kg_L"]
+        for bead in SIEVE["bead_mm"]:
+            dp110, v110 = ergun_pa(110.0, bore, bed_mm, bead)
+            dp120, v120 = ergun_pa(120.0, bore, bed_mm, bead)
+            cols.append(dict(column=name, bead_mm=bead, sieve_kg=round(kg, 2), speed_m_s_at_110=round(v110, 3),
+                             contact_s_at_110=round(bed_mm / 1000 / v110, 1), dp_Pa_at_110=round(dp110),
+                             dp_Pa_at_120=round(dp120), gas_L=round(dryer_gas_L(name), 2)))
+    pick = next(c for c in cols if c["column"] == DRYER_PICK and c["bead_mm"] == SIEVE["bead_mm"][0])
+    build_g = [s / 24470 * 18.015 * ft.T3_BUILD_H * 60 for s in (min(min(v) for v in src.values()),
+                                                                  max(max(v) for v in src.values()))]
+    purge_g = purge_water_g(ft.GAS_L + sum(LOOP_EXTRA_L.values()))
+    hold_g = pick["sieve_kg"] * SIEVE["work_cap"] * 1000
+    builds = (hold_g / (build_g[1] + purge_g), hold_g / build_g[1])
+    add = (pick["dp_Pa_at_110"] / 1000 + GUARD_KPA[0], pick["dp_Pa_at_120"] / 1000 + GUARD_KPA[1])
+    lift = (run_c["blower_rise_kPa"] + add[0], run_l["blower_rise_kPa"] + add[1])
+    spec_dry = round(1.25 * (top + add[1]), 1)
+    fp5, fp1 = frost_point_C(H2O_REF_PPM), frost_point_C(1.0)
+    res["dryer"] = dict(rows=rows, side_stream_Lpm_for_ref=side, columns=cols, pick=pick, build_water_g=build_g,
+                        purge_water_g=purge_g, sieve_holds_g=hold_g, builds_between_regenerations=builds,
+                        added_kPa=add, blower_lift_kPa=lift, blower_spec_kPa=spec_dry,
+                        frost_point_C={"5 ppm": fp5, "1 ppm": fp1}, guard_kPa=GUARD_KPA, sieve=SIEVE,
+                        out_ppm=DRYER_OUT_PPM)
+    once = water(RUN["T3"] * ft.T3_LASING, ft.T3_BUILD_H)
+    return [
+        "### The dryer", "",
+        "A column of 3A molecular sieve on the blower's outlet, after its check valve, then a guard filter that keeps "
+        "sieve dust off the bed. On the pressure side, it leaves §1's box and blower-inlet pressures as they are. "
+        "3A's pores take water and turn away argon and O2. Box H2O with the dryer taking the whole loop flow and the "
+        f"2 L/min bleed carrying the rest out, for the review's dryer outlets of {DRYER_OUT_PPM[0]:g}, "
+        f"{DRYER_OUT_PPM[1]:g} and {DRYER_OUT_PPM[2]:g} ppm (Pack 1969: under 0.1 ppm at best, 1-2 ppm in service):", "",
+        md_table(rows, list(rows[0])), "",
+        f"Once-through at 110 L/min holds {min(once[50.0]):.1f}-{max(once[300.0]):.1f} ppm for the same sources. A "
+        f"side stream at a 1 ppm outlet would need {side[0]:.0f}-{side[1]:.0f} L/min to hold {H2O_REF_PPM:g} ppm (dried "
+        "powder to humid powder), so the dryer takes the whole flow.", "",
+        "Columns (Ergun, argon at fast_track's density, random-packed beads; the gas volume counts the voids, the "
+        f"beads' macropores at {BEAD_PORE:.0%} of their volume, and {DRYER_END_MM:g} mm of free bore):", "",
+        md_table(cols, list(cols[0])), "",
+        f"**The pick: {DRYER_PICK} of 8x12 mesh beads**, {pick['sieve_kg']:g} kg of sieve, "
+        f"{pick['contact_s_at_110']:g} s of contact at 110 L/min. It adds {pick['gas_L']:g} L to the loop "
+        f"(LOOP_EXTRA_L, so the purge in §5 counts it).",
+        f"- Water a build: {build_g[0]:.2f}-{build_g[1]:.2f} g from the powder and the box during the build, and up to "
+        f"{purge_g:.2f} g from the room air the purge displaces, if the blower runs through the purge. At a "
+        f"{SIEVE['work_cap']:.0%} working capacity the column holds {hold_g:.0f} g: {builds[0]:.0f} builds between "
+        f"regenerations with the purge's water, {builds[1]:.0f} without. Regenerate by baking the column at "
+        "200-250 °C under a slow argon flow, or pour in fresh beads.",
+        f"- The blower: the column and the guard filter ({GUARD_KPA[0]:g}-{GUARD_KPA[1]:g} kPa) add "
+        f"{add[0]:.1f}-{add[1]:.1f} kPa, so the lift becomes {lift[0]:.1f}-{lift[1]:.1f} kPa at 110 L/min, and the "
+        f"spec (25 % over the loaded case at {spec['flow_Lpm']:g} L/min) {spec_dry:g} kPa instead of "
+        f"{spec['rise_kPa']:g}. Both candidates have far more: Becker's two-stage VASF reaches +510 mbar, the "
+        "Micronel about 85-90 hPa at 110 L/min in air (blowers.csv SC-C2, SM-S13).",
+        "- The gas reaches the column at about 30-50 °C behind the Becker: §2's 29-33 °C at its inlet, plus the rise "
+        "its chart shows for air at 0-100 mbar (an outlet of about 20-40 °C, blowers.csv SC-C2). The canned blower "
+        "puts its whole 40 W into the gas, about 25 K more, and needs its after-cooler before the column.",
+        f"- A dew-point transmitter tells whether it works. {H2O_REF_PPM:g} ppm is a frost point of {fp5:g} °C at the "
+        f"box's pressure, and 1 ppm {fp1:g} °C, so it has to read to about -80 °C. It goes on the trace O2 "
+        "analyzer's sample line (§1: from the blower's outlet, before the column, back to the blower's inlet), so "
+        "it reads the box's water and costs no argon.", ""]
 
 
 def main():
@@ -500,8 +645,12 @@ def main():
           f"{once[150.0][0]:.0f}-{once[150.0][1]:.0f} ppm (150 ppm powder).", "",
           md_table(wt, list(wt[0])), "",
           "The powder sets the water, as vacuum-and-purge.md found. A bleed of 2 L/min with dried powder (50 ppm by "
-          "mass) holds about -50 °C; powder as received about -45 to -40 °C. A molecular-sieve side stream would take "
-          "it lower without more argon; a dew-point sensor would tell (not in FT-1's parts).", ""]
+          "mass) holds about -50 °C; powder as received about -45 to -40 °C. That is "
+          f"{min(w[0] for w in water(2.0, ft.T3_BUILD_H).values()) / H2O_REF_PPM:.0f}-"
+          f"{max(w[1] for w in water(2.0, ft.T3_BUILD_H).values()) / H2O_REF_PPM:.0f} times the {H2O_REF_PPM:g} ppm "
+          "that Al LPBF has been run at, and AlSi10Mg is the alloy most prone to hydrogen porosity (Edison's review, "
+          "desktop-lpbf/edison/ft-argon-loop-review/answer.md §2). So the loop gets a dryer:", ""]
+    L += dryer_section(res, run_c, run_l, spec, top)
 
     # 4. argon per build
     gas_loop = ft.GAS_L + sum(LOOP_EXTRA_L.values())

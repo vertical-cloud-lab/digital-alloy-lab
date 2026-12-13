@@ -823,17 +823,21 @@ waits by the manifold. The purge table and the CFD below are the Ø40's.
   plus 0.3–0.9 m³ for the purge, so about 2–4 builds per size-300 cylinder. Without the low flow in dwells it is about
   three times that ([`control/`](control/README.md) §7).
 - **The recirculating loop (issue 426, [`analysis/argon/`](analysis/argon/README.md)) is the fix once builds are
-  routine.** A gas-tight blower moves the gas round through a settling trap, the HEPA and a cooler. A 2 L/min bleed and
-  an O₂-controlled boost replace the once-through flow. That cuts a T3 build from about 19 std m³ to 1–1.6, for about
-  $2,000–5,500 of parts, which pay back in 5–19 builds. Becker's gas-tight VASF 2.50 is the one blower found with a
-  published helium leak rate at this size on 115 V; a 24 V blower sealed in a stainless can is the other route. The parts
-  are in `parts.csv` (G11–G11j) at qty 0, and `ftctl` runs it with `Config().with_loop()` (control §1.6). The O₂
-  interlock, the passive relief and the room O₂ monitor are unchanged. A room O₂ alarm or a box that can't hold
-  +2 mbar stops the blower in hardware.
+  routine.** A gas-tight blower moves the gas round through a settling trap, the HEPA, a cooler and a molecular-sieve
+  dryer. A 2 L/min bleed and an O₂-controlled boost replace the once-through flow. That cuts a T3 build from about
+  19 std m³ to 1.1–1.7, for about $4,000–10,500 of parts, which pay back in 10–37 builds. Becker's gas-tight VASF 2.50
+  is the one blower found with a published helium leak rate at this size on 115 V. A 24 V blower sealed in a stainless
+  can is the other route. The parts are in `parts.csv` (G11–G11l) at qty 0, and `ftctl` runs it with
+  `Config().with_loop()` (control §1.6). The O₂ interlock, the passive relief and the room O₂ monitor are unchanged.
+  A room O₂ alarm or a box that can't hold +2 mbar stops the blower in hardware. Edison's review of the loop asks for
+  a dust hazard analysis (NFPA 484/652), bonding across every joint and a HEPA change-out procedure before the first
+  aluminum build in it. The once-through exhaust collects the same condensate, so these apply today too
+  ([`analysis/argon/`](analysis/argon/README.md) §3.6).
 - **Water matters more than O₂ for Al** ([`vacuum-and-purge.md`](../vacuum-and-purge.md)): dry the powder in a vacuum
   oven and load it dry. Heating the plate drives water off the powder into the gas, which the once-through flow carries
-  away. With the loop only the 2 L/min bleed carries it: 32–117 ppm of water at the bed (a −42 to −53 °C frost point)
-  against 4–5 ppm once-through.
+  away. With the loop and no dryer, only the 2 L/min bleed carries it: 32–117 ppm of water at the bed (a −42 to −53 °C
+  frost point), against 4–5 ppm once-through and the ≤5 ppm Al LPBF has been run at. So the loop takes a 3A
+  molecular-sieve column on its whole flow, which holds 2–3 ppm, and a dew-point transmitter to show it.
 
 ### 3.5 Heat
 

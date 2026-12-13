@@ -223,41 +223,41 @@
   {
    "key": "K",
    "option": "Loop with a gas-tight side-channel blower (Becker VASF 2.50/2-1.AC115, 115 V)",
-   "argon_std_m3": "1.0-1.6",
+   "argon_std_m3": "1.1-1.7",
    "cylinders": "0.1-0.2",
-   "usd_industrial": "17-25",
-   "usd_uhp": "25-38",
-   "usd_range": "10-47",
-   "capital": "$2,667-$5,355",
+   "usd_industrial": "17-26",
+   "usd_uhp": "26-40",
+   "usd_range": "11-50",
+   "capital": "$4,367-$10,355",
    "lead": "blower: quote (unknown); the rest 1-2 weeks",
    "weeks_added": "0 (after the first print)",
-   "o2_at_bed": "9-48 ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); H2O 32-117 ppm (frost -42 to -53 C)",
-   "safety": "2 L/min goes to the exhaust (50 times less); the blower stopping, a hose off, or a blocked supply or return each end with the laser off (new: LOOP_FLOW_OK, BOX_P_OK; as now: O2_HIGH); the O2 interlock, the relief (E6) and the room monitor (S4, K4) unchanged; K4 also stops the blower; at most the loop's 27 L reaches the room at once",
+   "o2_at_bed": "9-48 ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); H2O 2-3 ppm with the dryer (G11k) at a 1 ppm outlet, 32-117 without it (frost -42 to -53 C)",
+   "safety": "2 L/min goes to the exhaust (50 times less); the blower stopping, a hose off, or a blocked supply or return each end with the laser off (new: LOOP_FLOW_OK, BOX_P_OK; as now: O2_HIGH); the O2 interlock, the relief (E6) and the room monitor (S4, K4) unchanged; K4 also stops the blower; at most the loop's 30 L reaches the room at once. Before the first Al build: a dust hazard analysis (NFPA 484/652), bonding across every joint, and a way to change the HEPA without its catch meeting air (Edison's review)",
    "machine_h": "4.1",
    "notes": "helium-tested to <1e-5 mbar L/s by its maker",
    "m3": [
-    1.0321896997823456,
-    1.5563511647289654
+    1.0716556011892573,
+    1.6550159182462443
    ]
   },
   {
    "key": "L",
    "option": "Loop with a canned 24 V blower (Micronel U65HN in a sealed stainless can)",
-   "argon_std_m3": "1.0-1.6",
+   "argon_std_m3": "1.1-1.7",
    "cylinders": "0.1-0.2",
-   "usd_industrial": "17-25",
-   "usd_uhp": "25-38",
-   "usd_range": "10-47",
-   "capital": "$2,122-$4,333",
+   "usd_industrial": "17-26",
+   "usd_uhp": "26-40",
+   "usd_range": "11-50",
+   "capital": "$4,122-$9,833",
    "lead": "2-3 weeks with a leak test (estimate)",
    "weeks_added": "0 (after the first print)",
-   "o2_at_bed": "9-48 ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); H2O 32-117 ppm (frost -42 to -53 C)",
-   "safety": "2 L/min goes to the exhaust (50 times less); the blower stopping, a hose off, or a blocked supply or return each end with the laser off (new: LOOP_FLOW_OK, BOX_P_OK; as now: O2_HIGH); the O2 interlock, the relief (E6) and the room monitor (S4, K4) unchanged; K4 also stops the blower; at most the loop's 27 L reaches the room at once",
+   "o2_at_bed": "9-48 ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); H2O 2-3 ppm with the dryer (G11k) at a 1 ppm outlet, 32-117 without it (frost -42 to -53 C)",
+   "safety": "2 L/min goes to the exhaust (50 times less); the blower stopping, a hose off, or a blocked supply or return each end with the laser off (new: LOOP_FLOW_OK, BOX_P_OK; as now: O2_HIGH); the O2 interlock, the relief (E6) and the room monitor (S4, K4) unchanged; K4 also stops the blower; at most the loop's 30 L reaches the room at once. Before the first Al build: a dust hazard analysis (NFPA 484/652), bonding across every joint, and a way to change the HEPA without its catch meeting air (Edison's review)",
    "machine_h": "4.1",
    "notes": "tightness is the can's: leak-test it before use",
    "m3": [
-    1.0321896997823456,
-    1.5563511647289654
+    1.0716556011892573,
+    1.6550159182462443
    ]
   }
  ],
@@ -284,6 +284,10 @@
   "loop_frost": [
    -52.9,
    -42.1
+  ],
+  "dried_h2o": [
+   1.5474282767167507,
+   3.0779991158645386
   ]
  },
  "h4": {
@@ -391,13 +395,13 @@
  ],
  "cap": {
   "becker": [
-   2666.57,
-   5355.3,
+   4366.57,
+   10355.3,
    []
   ],
   "canned": [
-   2121.57,
-   4332.8,
+   4121.57,
+   9832.8,
    []
   ],
   "ejector": [
@@ -412,8 +416,8 @@
    8.894283816872065
   ],
   "loop": [
-   1.0321896997823456,
-   1.5563511647289654
+   1.0716556011892573,
+   1.6550159182462443
   ],
   "ejector": [
    2.949756411649633,

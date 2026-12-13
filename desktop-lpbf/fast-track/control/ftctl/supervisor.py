@@ -99,6 +99,8 @@ class Supervisor:
         self._pv = {}
         self._makeup = False            # #426: the loop's make-up control is running (after the purge)
         self._blower_t = None           # when BLOWER was last switched on
+        self._boost_t = None            # when the make-up control last switched the boost (ARGON)
+        self._boost_carried = False     # the boost is the purge's flow, carried on past the purge
         self._flow_bad_since = None
         self._ready_since = None
         log.attrs["config"] = cfg.to_json()
@@ -161,18 +163,29 @@ class Supervisor:
         """#426, the recirculating loop (Gas.loop). While the laser is armed and the blower is on, the flow across the
         nozzle (LOOP_FLOW_OK) and the box's pressure (BOX_P_OK) must hold, or GAS_FLOW_LOST stops the build (the
         box pressure switch also stops the blower itself, in its relay's coil). After the purge, the bleed
-        (ARGON_LOW) runs all the time and the boost (ARGON) holds O2 between boost_off_ppm and boost_on_ppm."""
+        (ARGON_LOW) runs all the time and the boost (ARGON) holds O2 between boost_off_ppm and boost_on_ppm. The
+        boost holds each state for boost_min_s, and a boost that runs past boost_warn_s is a warning (the purge's
+        flow, carried on down to boost_off_ppm, gets as long again as the purge took first)."""
         g = self.cfg.gas
         if not g.loop:
             return
         if self._makeup and self.outputs.get("TRACE_SAMPLE"):
-            o2 = s["o2_ppm"]
-            if o2 > g.boost_on_ppm and not self.outputs.get("ARGON"):
+            o2, on = s["o2_ppm"], bool(self.outputs.get("ARGON"))
+            if self._boost_t is None:               # the first look after the purge: no hold on what it hands over
+                self._boost_t, self._boost_carried = t, True
+            held = not self._boost_carried and t - self._boost_t < g.boost_min_s
+            limit = g.boost_warn_s + (self.times.get("purge_s", 0.0) if self._boost_carried else 0.0)
+            if o2 > g.boost_on_ppm and not on and not held:
                 self.set_out("ARGON", True)
+                self._boost_t, self._boost_carried = t, False
                 self.log.event("info", "BOOST", f"O2 {o2:.0f} ppm: make-up boost on")
-            elif o2 < g.boost_off_ppm and self.outputs.get("ARGON"):
+            elif o2 < g.boost_off_ppm and on and not held:
                 self.set_out("ARGON", False)
+                self._boost_t, self._boost_carried = t, False
                 self.log.event("info", "BOOST_OFF", f"O2 {o2:.0f} ppm: make-up boost off, the bleed alone")
+            elif on and t - self._boost_t > limit:
+                self._warn("BOOST_LONG", f"the make-up boost has run {t - self._boost_t:.0f} s and O2 is still "
+                                         f"{o2:.0f} ppm: a leak (a lid, a loop joint) or the trace O2 cell")
         if not self.outputs.get("BLOWER") or self._blower_t is None or t - self._blower_t < g.blower_spinup_s:
             self._flow_bad_since = None
             return
@@ -397,7 +410,7 @@ class Supervisor:
         t0 = self.clock.now()
         self.sm.go(S.PURGE, f"argon on, purge to {g.o2_start_ppm:.0f} ppm")
         self.set_out("ARGON", True)
-        if g.loop:                      # #426: the blower stirs the loop's 3.6 L into the purge (the vent lets it out)
+        if g.loop:                      # #426: the blower stirs the loop's 6.7 L into the purge (the vent lets it out)
             self.blower(True)
 
         def purged():
@@ -415,7 +428,7 @@ class Supervisor:
         self.times["purge_s"] = self.clock.now() - t0
         if g.loop:                      # #426: from here the bleed runs and the boost follows O2
             self.set_out("ARGON_LOW", True)
-            self._makeup = True
+            self._makeup, self._boost_t = True, None
         t1 = self.clock.now()
         self.sm.go(S.HEAT, f"plate and block to {th.setpoint_C:.0f} C")
         if not self.heating:

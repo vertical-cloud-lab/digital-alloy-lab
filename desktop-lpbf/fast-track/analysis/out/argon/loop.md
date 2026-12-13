@@ -173,28 +173,58 @@ Make-up flow (L/min) for each O2 target:
 | 5.0 | 150.0 | 31-49 | -53.1 to -49.4 |
 | 5.0 | 300.0 | 56-74 | -48.3 to -46.0 |
 
-The powder sets the water, as vacuum-and-purge.md found. A bleed of 2 L/min with dried powder (50 ppm by mass) holds about -50 °C; powder as received about -45 to -40 °C. A molecular-sieve side stream would take it lower without more argon; a dew-point sensor would tell (not in FT-1's parts).
+The powder sets the water, as vacuum-and-purge.md found. A bleed of 2 L/min with dried powder (50 ppm by mass) holds about -50 °C; powder as received about -45 to -40 °C. That is 6-36 times the 5 ppm that Al LPBF has been run at, and AlSi10Mg is the alloy most prone to hydrogen porosity (Edison's review, desktop-lpbf/edison/ft-argon-loop-review/answer.md §2). So the loop gets a dryer:
+
+### The dryer
+
+A column of 3A molecular sieve on the blower's outlet, after its check valve, then a guard filter that keeps sieve dust off the bed. On the pressure side, it leaves §1's box and blower-inlet pressures as they are. 3A's pores take water and turn away argon and O2. Box H2O with the dryer taking the whole loop flow and the 2 L/min bleed carrying the rest out, for the review's dryer outlets of 0.1, 1 and 2 ppm (Pack 1969: under 0.1 ppm at best, 1-2 ppm in service):
+
+| bed | dryer_Lpm | powder_ppm_by_mass | H2O_ppm_dryer_out_0.1 | H2O_ppm_dryer_out_1 | H2O_ppm_dryer_out_2 | frost_point_C |
+|---|---|---|---|---|---|---|
+| T3 | 110.0 | 50.0 | 0.7-1.5 | 1.5-2.3 | 2.5-3.3 | -79.7 to -69.4 |
+| T3 | 110.0 | 150.0 | 1.4-2.2 | 2.3-3.1 | 3.3-4.1 | -75.0 to -68.0 |
+| T3 | 110.0 | 300.0 | 2.5-3.3 | 3.4-4.2 | 4.4-5.2 | -71.2 to -66.3 |
+| D40 | 47.3 | 50.0 | 1.4-3.2 | 2.2-4.0 | 3.2-5.0 | -75.1 to -66.6 |
+| D40 | 47.3 | 150.0 | 3.1-4.9 | 3.9-5.7 | 4.9-6.7 | -69.9 to -64.5 |
+| D40 | 47.3 | 300.0 | 5.6-7.4 | 6.4-8.2 | 7.4-9.2 | -65.8 to -62.2 |
+
+Once-through at 110 L/min holds 3.7-7.0 ppm for the same sources. A side stream at a 1 ppm outlet would need 13-87 L/min to hold 5 ppm (dried powder to humid powder), so the dryer takes the whole flow.
+
+Columns (Ergun, argon at fast_track's density, random-packed beads; the gas volume counts the voids, the beads' macropores at 30% of their volume, and 60 mm of free bore):
+
+| column | bead_mm | sieve_kg | speed_m_s_at_110 | contact_s_at_110 | dp_Pa_at_110 | dp_Pa_at_120 | gas_L |
+|---|---|---|---|---|---|---|---|
+| DN100 (4 in.), 300 mm bed | 2.0 | 1.55 | 0.248 | 1.2 | 743 | 841 | 1.7 |
+| DN100 (4 in.), 300 mm bed | 3.2 | 1.55 | 0.248 | 1.2 | 361 | 412 | 1.7 |
+| DN160 (6 in.), 200 mm bed | 2.0 | 2.47 | 0.104 | 1.9 | 158 | 176 | 3.06 |
+| DN160 (6 in.), 200 mm bed | 3.2 | 2.47 | 0.104 | 1.9 | 70 | 79 | 3.06 |
+
+**The pick: DN160 (6 in.), 200 mm bed of 8x12 mesh beads**, 2.47 kg of sieve, 1.9 s of contact at 110 L/min. It adds 3.06 L to the loop (LOOP_EXTRA_L, so the purge in §5 counts it).
+- Water a build: 0.01-0.06 g from the powder and the box during the build, and up to 0.29 g from the room air the purge displaces, if the blower runs through the purge. At a 5% working capacity the column holds 124 g: 347 builds between regenerations with the purge's water, 1932 without. Regenerate by baking the column at 200-250 °C under a slow argon flow, or pour in fresh beads.
+- The blower: the column and the guard filter (0.2-0.5 kPa) add 0.4-0.7 kPa, so the lift becomes 3.4-3.8 kPa at 110 L/min, and the spec (25 % over the loaded case at 120 L/min) 5.5 kPa instead of 4.6. Both candidates have far more: Becker's two-stage VASF reaches +510 mbar, the Micronel about 85-90 hPa at 110 L/min in air (blowers.csv SC-C2, SM-S13).
+- The gas reaches the column at about 30-50 °C behind the Becker: §2's 29-33 °C at its inlet, plus the rise its chart shows for air at 0-100 mbar (an outlet of about 20-40 °C, blowers.csv SC-C2). The canned blower puts its whole 40 W into the gas, about 25 K more, and needs its after-cooler before the column.
+- A dew-point transmitter tells whether it works. 5 ppm is a frost point of -66.6 °C at the box's pressure, and 1 ppm -77.2 °C, so it has to read to about -80 °C. It goes on the trace O2 analyzer's sample line (§1: from the blower's outlet, before the column, back to the blower's inlet), so it reads the box's water and costs no argon.
 
 ## 5. Argon a build
 
-The 4.1 h build of PR 339 §10.2 on both beds (the Ø40's real builds are shorter: scale the build column), box m3 at +10 mbar and 25 C, and the total in standard m3 at Provo (x0.844). The loop's gas is the box's 23.5 L plus 3.6 L of loop, purged once-through to 100 ppm at the repo's 2-5x mixing penalty; the cool-down runs on the bleed.
+The 4.1 h build of PR 339 §10.2 on both beds (the Ø40's real builds are shorter: scale the build column), box m3 at +10 mbar and 25 C, and the total in standard m3 at Provo (x0.844). The loop's gas is the box's 23.5 L plus 6.7 L of loop, purged once-through to 100 ppm at the repo's 2-5x mixing penalty; the cool-down runs on the bleed.
 
 | bed | mode | purge_m3 | build_m3 | cool_m3 | total_std_m3_Provo |
 |---|---|---|---|---|---|
 | T3 | once-through at 110 L/min | 0.36-0.90 | 21.75 | 0.24 | 18.85-19.30 |
-| T3 | loop, 1 L/min bleed | 0.41-1.04 | 0.25 | 0.05 | 0.60-1.12 |
-| T3 | loop, 1 L/min bleed, 5% of the build at the 20 L/min boost | 0.41-1.04 | 0.48 | 0.05 | 0.79-1.32 |
-| T3 | loop, 2 L/min bleed | 0.41-1.04 | 0.49 | 0.10 | 0.85-1.37 |
-| T3 | loop, 2 L/min bleed, 5% of the build at the 20 L/min boost | 0.41-1.04 | 0.71 | 0.10 | 1.03-1.56 |
-| T3 | loop, 5 L/min bleed | 0.41-1.04 | 1.23 | 0.24 | 1.59-2.11 |
-| T3 | loop, 5 L/min bleed, 5% of the build at the 20 L/min boost | 0.41-1.04 | 1.41 | 0.24 | 1.75-2.27 |
+| T3 | loop, 1 L/min bleed | 0.46-1.15 | 0.25 | 0.05 | 0.64-1.22 |
+| T3 | loop, 1 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 0.48 | 0.05 | 0.83-1.42 |
+| T3 | loop, 2 L/min bleed | 0.46-1.15 | 0.49 | 0.10 | 0.88-1.47 |
+| T3 | loop, 2 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 0.71 | 0.10 | 1.07-1.66 |
+| T3 | loop, 5 L/min bleed | 0.46-1.15 | 1.23 | 0.24 | 1.63-2.21 |
+| T3 | loop, 5 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 1.41 | 0.24 | 1.78-2.37 |
 | D40 | once-through at 47.3 L/min | 0.36-0.90 | 9.41 | 0.24 | 8.44-8.89 |
-| D40 | loop, 1 L/min bleed | 0.41-1.04 | 0.25 | 0.05 | 0.60-1.12 |
-| D40 | loop, 1 L/min bleed, 5% of the build at the 20 L/min boost | 0.41-1.04 | 0.48 | 0.05 | 0.79-1.32 |
-| D40 | loop, 2 L/min bleed | 0.41-1.04 | 0.49 | 0.10 | 0.85-1.37 |
-| D40 | loop, 2 L/min bleed, 5% of the build at the 20 L/min boost | 0.41-1.04 | 0.71 | 0.10 | 1.03-1.56 |
-| D40 | loop, 5 L/min bleed | 0.41-1.04 | 1.23 | 0.24 | 1.59-2.11 |
-| D40 | loop, 5 L/min bleed, 5% of the build at the 20 L/min boost | 0.41-1.04 | 1.41 | 0.24 | 1.75-2.27 |
+| D40 | loop, 1 L/min bleed | 0.46-1.15 | 0.25 | 0.05 | 0.64-1.22 |
+| D40 | loop, 1 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 0.48 | 0.05 | 0.83-1.42 |
+| D40 | loop, 2 L/min bleed | 0.46-1.15 | 0.49 | 0.10 | 0.88-1.47 |
+| D40 | loop, 2 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 0.71 | 0.10 | 1.07-1.66 |
+| D40 | loop, 5 L/min bleed | 0.46-1.15 | 1.23 | 0.24 | 1.63-2.21 |
+| D40 | loop, 5 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 1.41 | 0.24 | 1.78-2.37 |
 
 ## 6. What fails safe
 
@@ -203,10 +233,11 @@ The laser's hard-wired chain, the O2 interlock (O2_HIGH), the passive relief (E6
 | Failure | What happens | Detected by | Safe state |
 |---|---|---|---|
 | The blower stops (power, its own thermal cut-out, a fault) | The sheet over the bed stops within a second; the box holds its pressure on the bleed; nothing vents into the room | a differential-pressure switch across the nozzle (LOOP_FLOW_OK) -> GAS_FLOW_LOST: the scan stops at once; the window's 55/65 °C software limits and its 75 °C switches stay the backstop for a fouled window | laser off, blower off, the bleed on, the box static at the vent's pressure |
-| A hose comes off on the supply side (blower to nozzle) | The blower blows the loop's gas into the room until it stops: the loop holds about 27 L, and the bleed is 2 L/min (once-through sends 110 L/min into the hood all build); the box falls to the room's pressure and air diffuses in | LOOP_FLOW_OK drops, and BOX_P_OK opens as the box falls under +2 mbar, which also stops the blower in hardware (it is in the blower relay's coil) -> GAS_FLOW_LOST; O2_HIGH if O2 rises first | as above; the room O2 monitor (S4) and K4 stay as they are |
-| A hose comes off on the return side (box to blower) | The blower draws room air into the nozzle: O2 climbs at the box's turnover, 27 L at 110 L/min, about 15 s | the % O2 transmitter (G6) on the return, 15 s t90 -> O2_HIGH (> 1500 ppm while scanning); the loop also fails LOOP_FLOW_OK if the hose is upstream of the HEPA's pressure tap | laser off and the blower off; the HEPA's two valves closed by hand before anyone opens the loop (its condensate meets air only through the loose end) |
+| A hose comes off on the supply side (blower to nozzle) | The blower blows the loop's gas into the room until it stops: the loop holds about 30 L, and the bleed is 2 L/min (once-through sends 110 L/min into the hood all build); the box falls to the room's pressure and air diffuses in | LOOP_FLOW_OK drops, and BOX_P_OK opens as the box falls under +2 mbar, which also stops the blower in hardware (it is in the blower relay's coil) -> GAS_FLOW_LOST; O2_HIGH if O2 rises first | as above; the room O2 monitor (S4) and K4 stay as they are |
+| A hose comes off on the return side (box to blower) | The blower draws room air into the nozzle: O2 climbs at the box's turnover, 30 L at 110 L/min, about 16 s | the % O2 transmitter (G6) on the return, 15 s t90 -> O2_HIGH (> 1500 ppm while scanning); the loop also fails LOOP_FLOW_OK if the hose is upstream of the HEPA's pressure tap | laser off and the blower off; the HEPA's two valves closed by hand before anyone opens the loop (its condensate meets air only through the loose end) |
 | The supply is blocked (a valve shut, the nozzle's face clogged) | The blower pulls the box down through the return: a hinged lid can't hold a vacuum, so air comes in at the gasket | a box pressure switch (BOX_P_OK, opens below +2 mbar) in series with the blower's relay, so it stops even if the software hangs; GAS_FLOW_LOST | blower off by hardware; the bleed refills the box |
 | The return is blocked (the HEPA clogs, a valve shut) | The flow over the bed stops; the blower pulls its inlet below the room's pressure and pumps the bleed into the box, which can no longer vent (the vent is past the blockage): the box rises at the bleed's rate | LOOP_FLOW_OK; a pressure tap after the HEPA (the vent's tee) reads the HEPA's drop: change the element at twice its clean drop | the relief (E6) passes anything over +20 mbar, as now |
 | The make-up valve fails open | Argon at the bleed's needle valve, or at the purge flow if the boost sticks, leaves through the vent's check valve into the hood | the vent's own flow (a rotameter on it) or the cylinder's pressure | harmless: the box stays at the vent's pressure; the relief takes a blocked vent |
 | The make-up valve fails shut, or the cylinder runs out | The box loses pressure slowly to its leaks, and O2 and water climb at the leak rate (hours at a tight box) | O2_HIGH; the cylinder's pressure | as the once-through design today |
-| The vent sticks shut | The bleed raises the box about 1.1 mbar/s at 2 L/min | the box pressure transmitter | the passive relief (E6) opens below +20 mbar; it is sized for 120 L/min, far over any bleed |
+| The dryer is spent, or the column is left out | Water climbs over hours toward the 32-117 ppm of a loop without one (§4); nothing unsafe, but AlSi10Mg's hydrogen porosity can rise | the dew-point transmitter on the sample line: a warning, not an interlock, until A/B builds set the limit | the build goes on; the next one waits for a fresh or baked column |
+| The vent sticks shut | The bleed raises the box about 0.9 mbar/s at 2 L/min | the box pressure transmitter | the passive relief (E6) opens below +20 mbar; it is sized for 120 L/min, far over any bleed |
