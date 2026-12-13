@@ -35,8 +35,9 @@ channel under 0.8 mm is near the limit and under 0.4 mm is below it.
 
 Also cut and ready: the [NASA Nanolaunch 100 lbf injector face core](nasa-nanolaunch-100lbf-injector/print/face-core-36mm.stl)
 (hot-fired in 2013; element orifices, an igniter port and a ring of 0.5 mm film-cooling holes), the
-[TF33 anti-ice gasket half ring](tf33-anti-ice-gasket/print/half-ring.stl) (US Air Force, tested) and the [Delavan dual-fuel nozzle tip exit end](delavan-am-nozzle-tip-us20140367494/print/exit-end-15mm.stl)
-(patent geometry: swirl vanes and 0.6 mm ports).
+[TF33 anti-ice gasket half ring](tf33-anti-ice-gasket/print/half-ring.stl) (US Air Force, tested), the [Delavan dual-fuel nozzle tip exit end](delavan-am-nozzle-tip-us20140367494/print/exit-end-15mm.stl)
+(patent geometry: swirl vanes and 0.6 mm ports) and the [Optisys Ka-band array tube mouths](optisys-ka-band-4x4-monopulse-array/print/tube-mouths-3x3-11mm.stl)
+(nine of the sixteen horn tubes at full size, 36.3 x 36.3 x 11 mm on T3: 0.8 mm walls and 0.6 mm slots, tested to 30 GHz).
 
 ## Why these ten
 

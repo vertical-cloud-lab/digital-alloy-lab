@@ -18,6 +18,11 @@ from refpart import _vtk_render, ft1_fit  # noqa: E402
 
 # name, kind ("whole" | "box" | "cyl"), params (model mm), scale, what it tests
 SECTIONS = {
+    "optisys-ka-band-4x4-monopulse-array": [
+        ("tube-mouths-3x3-11mm", "box", dict(x0=-24.6, x1=12.32, y0=-24.6, y1=12.32, z0=17.4, z1=28.5), 1.0,
+         "nine of the sixteen horn tubes at full size, their top 11 mm: 0.8 mm walls with 0.6 mm slots between "
+         "neighbors (near FT-1's limits; the 11 mm deep slots must be cleared of powder), built mouths-up like the original"),
+    ],
     "polarcube-corrugated-feed-horn-118ghz": [
         ("aperture-end-14mm", "cyl", dict(r=12.0, z0=12.97, z1=27.1), 1.0,
          "the plain collar and the last 16 corrugations: 0.28 mm teeth, 0.56 mm slots, built aperture-up as the "

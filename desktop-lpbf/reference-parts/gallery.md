@@ -1193,7 +1193,7 @@ Sources: [S1](https://www.airbus.com/en/newsroom/stories/2026-01-how-airbus-is-p
 
 [<img src="eaton-a330-fuel-scavenge-jet-pump/render.png" width="640" alt="render of eaton-a330-fuel-scavenge-jet-pump">](eaton-a330-fuel-scavenge-jet-pump/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · AlSi10Mg · 231 × 28 × 68 mm · FT-1: 0.39x on T3 · status: production · [`eaton-a330-fuel-scavenge-jet-pump/`](eaton-a330-fuel-scavenge-jet-pump/RECONSTRUCTION.md)
+**Grade D** · LPBF · AlSi10Mg · 231 × 28 × 67 mm · FT-1: 0.39x on T3 · status: production · [`eaton-a330-fuel-scavenge-jet-pump/`](eaton-a330-fuel-scavenge-jet-pump/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.wichita.edu/industry_and_defense/NIAR/Documents/1120-DAH-Eaton-2024-Eaton-Aerospace-FAA-EASA-AM-Workshop-Final.pdf) Eaton Aerospace Additive Manufacturing, 7th Joint EASA-FAA AM Workshop
 

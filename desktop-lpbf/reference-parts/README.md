@@ -6,7 +6,7 @@ and how it was qualified. Each part also has a CAD reconstruction, so the lab ca
 on FT-1 (`desktop-lpbf/fast-track/` on the `claude/desktop-lpbf-fast-track` branch, PR 294).
 
 <!-- status:begin -->
-**Status (2026-12-13):** 174 cataloged parts, each with a reconstruction: grade A 0, B 2, C 65, D 107. Thirteen
+**Status (2026-12-13):** 174 cataloged parts, each with a reconstruction: grade A 0, B 2, C 65, D 107. Fourteen
 parts have ready-to-print FT-1 pieces in their `print/` folders, and [`PRINT_FIRST.md`](PRINT_FIRST.md) lists
 the ten to print first. Counts by system, process, material and status are at the top of
 [`catalog.md`](catalog.md).
