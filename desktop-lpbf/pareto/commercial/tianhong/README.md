@@ -28,7 +28,8 @@ constants are given as published.
    - The launch image of Vulcan (Mastrex's former name) shows the LM-M100D Lite's front layout, recolored. A photo
      of a real MX100 shows the same chamber door [maker 49, 56, 82; shows 535].
    - VoxelMatters corrected its Vulcan launch story to say that Vulcan resells "Chinese-made systems" [maker 27].
-   - Two things differ: weight (125 kg against 150 kg) and supply (120 V against 220 V).
+   - Two things differ: weight (125 kg against 150 kg; the maker's new LM-M100D Gen.2 is 130 kg) and supply (120 V
+     against 220 V).
    - Neither company says the two are the same machine. 3DPrint.com named the Tianhong model as "LM110DLite"
      [lead 4]; no such model exists [maker 31]. The repo's "LM-M100D Lite" is the right model.
    - The same check matches the MX120 to the maker's dental LM-M100D (700 × 700 × 1300 mm, 180 kg) and the MX150 to
@@ -60,7 +61,9 @@ constants are given as published.
 5. **The same machine has the same safety and documentation gaps either way.**
    - No page from the maker or from Mastrex states a laser class, the viewing window's OD at 1070 nm, or the
      interlock circuit's rating. Without them, both fail safety-gate items LAS-03, LAS-07 and LAS-13 as documented.
-   - No UL, ETL or CSA listing was found for either, so the IFC §319.3.2 field evaluation applies to both.
+   - No UL, ETL or CSA listing was found for either, so the IFC §319.3.2 field evaluation applies to both. LiMN
+     says its new Gen.2 is CE certified, but for this kind of machine CE is the maker's own declaration, and OSHA
+     doesn't accept it.
    - No FDA record of any kind was found: no import alert, refusal or report number. FDA publishes no lookup of
      laser product reports.
    - Bought directly, BYU becomes the importer, which the law treats as a manufacturer. Entry needs the maker's report
@@ -70,9 +73,11 @@ constants are given as published.
    - The maker publishes 220 V only, and China's grid is 50 Hz. The machine comes with a 1-year warranty and online
      support only; no US office, parts stock or service center was found.
 6. **Openness is unknown for both.**
-   - The maker's own software, TH-3D print, slices and runs the machine and offers "up to 100 slicing parameter
-     settings". No page says whether power, speed, hatch, layer thickness and scan strategy can be edited freely.
-     Mastrex says it is writing its own control software.
+   - The maker's own software, TH-3D print (an in-house C++/Qt Windows application), slices and runs the machine and
+     offers "up to 100 slicing parameter settings". Build preparation runs in Magics or VoxelDance on the buyer's
+     licence. No page says whether power, speed, hatch, layer thickness and scan strategy can be edited freely.
+   - Mastrex promises "your preferred slicing software" and any powder, not open laser parameters, and says it is
+     writing its own control software.
    - The maker claims a per-layer print report (O₂, pressure, temperatures, axis positions) for its larger machine,
      with no export format given.
    - Neither names the scanner card, scan head or laser. The maker's Alibaba listings say "IPG"; its 2024 annual report
@@ -472,9 +477,12 @@ Both options fail these three items as documented and pass once documented, as t
 
 The maker's control software, TH-3D print, appears on both its English and Chinese pages [maker 7, 19]. For the
 dental LM-M100D, build preparation is "Magics, Mange (provided by the client)", so the buyer supplies that licence
-[openness 16]. No screenshot or manual was readable to check the interface language; the maker's 54.5 MB brochure
-sits behind a login [regulatory 37, 38]. Mastrex says it is "developing our own firmware/control software" and
-supports Netfabb, Magics, Fusion 360 and 3DXpert [maker 24].
+[openness 16]. No screenshot or manual was readable to check the interface language: the maker's 54.5 MB brochure
+sits behind a login, its English copy and product images return 403, and the archive has no copy [regulatory 37, 38;
+openness 117–119, 150]. Mastrex's product images show an English, Mastrex-branded touchscreen (Load Job, Preheat,
+Maintenance, O₂ in ppm), but the same mock-up appears on the MX100 and MX120 images [openness 148, 149]. Mastrex says
+it is "developing our own firmware/control software" and supports Netfabb, Magics, Fusion 360 and 3DXpert
+[maker 24].
 
 ## 5. Openness
 
@@ -487,7 +495,8 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
   says "Tianhong customized" [openness 16].
   - A December 2025 job post for Linmu seeks developers with "五年以上C++、QT开发经验" ("5+ years of C++/Qt") and Visual
     Studio and WinDbg to build "公司3D打印软件核心服务" ("the core services of the company's 3D printing software"), so
-    it is an in-house Windows application [openness 71].
+    it is an in-house Windows application [openness 71]. The group reports 70 software copyrights and 138 patents
+    [openness 143, 144].
   - The English LM-M100D Lite page offers "Up to 100 slicing parameter settings … completing all slicing processes
     with one click" and takes STL files [openness 8, 15].
 - **Build preparation: third-party, on the buyer's licence.** The dental LM-M100D page: "Data processing software:
@@ -529,7 +538,9 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
     [maker 24]. Its October 2026 catalog prints "Built with premium German-made Scanlab scan heads and IPG lasers"
     only on the MX220, MX300 and MX400 pages [openness 137].
 
-  So the laser and scan head in an LM-M100D Lite are unknown; ask for their nameplates or a parts list in a quote.
+  A SourceReady page lists Raycus, JPT, MAX and IPG sources with Sino-Galvo scanners, but those records come from a
+  different seller merged into the maker's entry [openness 146]. So the laser and scan head in an LM-M100D Lite are
+  unknown; ask for their nameplates or a parts list in a quote.
 - **Aluminum.** The LM-M100D Lite's own pages, the dental explainer, its TCT Asia 2026 entry and the sibling
   LM-M120D Lite list only titanium, cobalt-chrome and stainless steel [openness 8, 15, 96, 104, 134]. Its YouTube
   demo prints CoCr crowns, "One full build in approximately 5.5 hours" [openness 79].
@@ -609,9 +620,10 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
      report.
    - It takes a 220 V/50 Hz build and a 1-year warranty with online support, instead of a 120 V machine with US
      installation, training and 2 years of warranty.
-3. **Mastrex's price is mostly duty.** About $8,700 of its $21,000 premium over the maker's price is the 40 % duty
-   and fees, and $3,500 is freight. Its remaining $9,500 pays for installation, the second warranty year and support.
-   A direct purchase would also have to buy those, as section 3.4 does.
+3. **Mastrex's price is mostly import costs.** Of its $21,000 premium over the maker's one-unit price, about $8,000
+   is the 40 % duty, MPF and broker, and $3,500 is air freight. That leaves about $9,500 for US delivery,
+   installation, training, the second warranty year, support and margin. A direct purchase would also have to buy
+   most of those, as section 3.4 does.
 4. **When buying direct would make sense.** All four must hold:
    - the maker provides an FDA accession number for the LM-M100D Lite, its Class 1 documents and a 60 Hz build;
    - BYU Purchasing accepts a T/T payment to a Chinese seller;
@@ -639,6 +651,15 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
 7. Is the $18,000 for the Ø100 × 80 mm build? What does it include: chiller, sieve, filter, software licence,
    crating?
 8. Who services it in the US, and what do an on-site commissioning visit and a second warranty year cost?
+9. Does the LM-M100D Gen.2 replace the Lite, and at what price? Please send the Gen.2's CE declaration of conformity,
+   with the standards it cites.
+
+And to Mastrex:
+
+1. Which FDA accession number covers the MX100, and who filed it? If Mastrex changed the supply to 120 V or the
+   control software, did it file its own report?
+2. Is the MX100's laser source under the 2-year warranty, or 1 year, as in Mastrex's earlier generic terms?
+3. Can the user edit laser power, scan speed, hatch and scan strategy, or only choose the slicer and layer?
 
 ## 8. Other sellers and look-alikes
 
@@ -821,7 +842,42 @@ These also failed, without a screenshot:
 
 ## Not found or not done
 
-<!-- to be completed -->
+**Not found** (absence from public pages is not proof):
+
+- an FDA accession number or CDRH acknowledgement for the maker or Mastrex;
+- a Class 1 statement, the window's OD or material, or the interlock's PL, for the LM-M100D Lite or the MX100;
+- a CE declaration or certificate, or a UL, ETL, CSA or TÜV listing, for any Tianhong or LiMN machine;
+- a 120 V or 60 Hz version from the maker, and the machine's current draw;
+- the laser, scan head, scanner card, PLC and PC brands, and the interface language;
+- whether a user can edit laser power, speed, hatch and scan strategy, and the format the logs export in;
+- a Chinese procurement award, or a price in CNY, for any Tianhong metal printer;
+- a seller other than Mastrex and Tech-Labs, and who bought the ten LM-M100D Lites shipped to the Philippines;
+- any paper, thesis or conference paper that used a Tianhong or LiMN powder-bed machine, and any aluminum result on
+  one;
+- an MX100 manual, or a photo of an MX100 nameplate or interior;
+- a price for the LM-M100D Gen.2, the LM-M120D Lite or the new consumer machine, and parts lead times.
+
+**Not done:**
+
+- **No one was contacted,** by rule. Every price is a public asking price, and nothing was confirmed with the maker
+  or Mastrex; section 7 lists the questions a person could ask.
+- **Chinese sources the runner couldn't reach** were not tried another way, by rule: CNKI, Wanfang, Baidu Scholar,
+  1688, JD, ccgp.gov.cn and the provincial procurement searches ([Sites that blocked the runner](#sites-that-blocked-the-runner)).
+- **No web searches after about 03:58 UTC,** when the session's shared search budget ran out; later reads fetched
+  pages whose addresses were already known.
+- **`commercial.py` was not edited.** So:
+  - the new points in `out/front.png` are unlabeled;
+  - its MPF limits are FY2026's ($33.58 and $651.50); FY2027's are $34.58 and $670.86, which changes nothing at these
+    prices [import 18];
+  - its freight bands are above this month's published rates for a 150 kg crate: about $1,520 / $2,500 / $3,900 by
+    air and $660 / $1,200 / $2,550 by ocean LCL, door to dock [import 30, 33, 47, 59, 62]. At those rates the direct
+    option would cost about $1,000 less than shown.
+- **A proposed Section 301 action** on Chinese excess capacity (December 3, 2026) is not in the costs. If made final
+  as proposed, it would add 7.5 points of duty on these machines, or 27.5 under USTR's alternative; hearings start in
+  late January 2027 [import 17, 72].
+- **The direct-import items in section 3.4 are this study's estimates,** not quotes, and they stay outside
+  `options.csv`'s totals, so the front is computed on `commercial.py`'s basis alone.
+- **Not costed:** the LM-M100D Gen.2 and the LM-M120D Lite, for want of a price.
 
 ## Files
 
