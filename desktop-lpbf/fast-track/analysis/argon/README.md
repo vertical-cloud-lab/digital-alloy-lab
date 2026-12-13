@@ -466,6 +466,10 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_loop.py             # th
 - **The dryer is sized, not proven.** Its 1 ppm outlet and 5 % working capacity are glovebox and textbook numbers. It
   needs the dew-point transmitter, which `ftctl` only warns on for now. A water limit for AlSi10Mg needs A/B builds:
   the same bars with the loop and once-through, compared by density and CT.
-- **The loop's supply line isn't routed in the CAD** (§6), and the canned blower's after-cooler isn't drawn.
+- **The CAD leaves out** the loop's supply line (no route past the box's left side was found, §6), the second HEPA,
+  the two pressure switches and the canned blower's after-cooler.
+- **The two O₂ sensors are compared only at the purge.** A trace sample valve that fails shut mid-build would freeze
+  the cell's reading unseen, in both modes. A running cross-check against the percent sensor is part of Edison's
+  stricter O₂ logic (§3.6).
 - **No prices for the dryer or the transmitter** were read. They are estimates, because the run's web search budget
   ran out.
