@@ -1,0 +1,133 @@
+slug: lockheed-gps-iii-am-omni-antenna
+part: Lockheed Martin GPS III omnidirectional TT&C antenna (one-piece additively manufactured 6061-type aluminum,
+  GPS III SV10)
+catalog_id: lockheed-gps-iii-am-omni-antenna
+generated_utc: '2026-12-13T07:06:52Z'
+fidelity:
+  grade: D
+  reason: the sources give the function, the one-piece aluminum construction and a teardrop shape but no dimension;
+    the size is an S-band estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; sources say additive manufacturing)
+material: 6061-RAM2
+sources:
+  S1:
+    title: Omnidirectional GPS antenna 3D printed by Lockheed Martin
+    org: VoxelMatters
+    date: '2023-02-07'
+    url: https://www.voxelmatters.com/omnidirectional-gps-antenna-3d-printed-by-lockheed-martin.md
+    license: copyrighted, cited only
+    used_for: 6061-based aluminum alloy, one piece replacing hand-soldered parts, GPS III SV10
+  S2:
+    title: 3D-Printed GPS Antenna a Pathfinder for Future Satellites
+    org: Lockheed Martin
+    date: '2023'
+    url: https://www.lockheedmartin.com/en-us/news/features/2023/3d-printed-gps-antenna-a-pathfinder-for-future-satellites.html
+    license: copyrighted, cited only
+    used_for: teardrop-shaped omni antenna; photo (page refused the runner)
+dimensions:
+  wavelength:
+    value: 136.3
+    unit: mm
+    source: 'est.: S-band TT&C (about 2.2 GHz) assumed'
+    uncertainty: +-15 %
+  height:
+    value: 165.0
+    unit: mm
+    source: 'est.: about 1.2 wavelengths overall, a common size for a broadband omni radiator'
+    uncertainty: +-50 mm
+  max_dia:
+    value: 90.0
+    unit: mm
+    source: 'est.: teardrop maximum diameter, about 0.65 wavelength'
+    uncertainty: +-30 mm
+  neck_dia:
+    value: 28.0
+    unit: mm
+    source: 'est.: narrow end of the teardrop where the coaxial feed enters'
+    uncertainty: +-10 mm
+  wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: printed radiator wall'
+    uncertainty: +-1 mm
+  flange_dia:
+    value: 110.0
+    unit: mm
+    source: 'est.: mounting flange'
+    uncertainty: +-20 mm
+  flange_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-2 mm
+  coax_bore:
+    value: 12.0
+    unit: mm
+    source: 'est.: TNC/SMA-class coaxial feed bore'
+    uncertainty: +-4 mm
+  bolt_dia:
+    value: 4.4
+    unit: mm
+    source: 'est.: M4 clearance holes, six on a 94 mm circle'
+    uncertainty: +-1 mm
+plausible_features:
+- every dimension (S-band sizing)
+- a hollow teardrop radiator fed by a coaxial bore through the neck
+- the mounting flange and its bolt pattern
+- '6061-RAM2: S1 says a 6061-based aluminum alloy'
+pins_down:
+- one-piece printed aluminum body replacing a hand-soldered assembly (S1)
+- teardrop outline (S2)
+still_guessed:
+- size, wall and internal features (S1 says the part can only be made by AM, so it has internal geometry not drawn
+  here)
+- the feed and connector
+model:
+  bbox_mm:
+  - 109.932
+  - 109.966
+  - 165.0
+  volume_mm3: 118749.3
+  valid_solid: true
+  mass_g_in_original_material: 320.6
+  mass_g_in_AlSi10Mg: 317.1
+  stl_triangles: 4730
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1001
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 109.97
+      - 165.0
+      height_mm: 109.93
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1364
+      up_axis: x
+      footprint_dia_mm: 183.32
+      height_mm: 109.93
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1135
+      up_axis: y
+      footprint_dia_mm: 183.31
+      height_mm: 109.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1364
+  fine_features:
+  - 'smallest wall 0.273 mm at 0.136 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.6 mm at 0.136 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.136x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: lockheed-gps-iii-am-omni-antenna.step
+  stl: lockheed-gps-iii-am-omni-antenna.stl
+  render: render.png
+section_suggestion: the teardrop at 0.22x (about 24 x 24 x 36 mm) on the D40 plate, or a full-size 11 mm ring slice
+  of the flange and neck

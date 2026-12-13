@@ -1,0 +1,157 @@
+slug: siemens-sgt-700-800-burner-tip-slm-repair
+part: Siemens SGT-700/SGT-800 DLE burner tip rebuilt by LPBF on the retained burner body (Finspong repair)
+catalog_id: siemens-sgt-700-800-burner-tip-slm-repair
+generated_utc: '2026-12-13T07:07:13Z'
+fidelity:
+  grade: D
+  reason: only the rebuilt height (about 20 mm) and the 800 mm burner are stated (S1); the tip diameter, wall and
+    pilot-fuel features are estimates; S1 Fig. 6 (CC BY 4.0) is a schematic.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF repair (built onto the machined burner body)
+material: Hastelloy X
+sources:
+  S1:
+    title: Streamlined frameworks for advancing metal based additive manufacturing technologies (Fu, Haberland,
+      Klapdor, Rule, Piegert)
+    org: Siemens, Journal of the Global Power and Propulsion Society 2:317-328
+    date: '2018'
+    url: https://doi.org/10.22261/JGPPS.QJLS4L
+    license: CC BY 4.0
+    used_for: 'p.325 and Fig. 6: first commercially established AM repair in industrial gas turbines; about 20 mm
+      of the damaged tip removed and rebuilt on the burner body; machine enlarged for the 800 mm-tall burner, with
+      optical measurement; about 10x faster; Fig. 6 schematic steps a-h (tip drawn as a short ring with a circle
+      of small holes)'
+  S2:
+    title: SGT-700 DLE combustion system extended fuel capabilities (Blomstedt, Larsson), 15-IAGT-101
+    org: Siemens Industrial Turbomachinery AB, IAGT Symposium
+    date: '2015'
+    url: https://www.eiseverywhere.com/file_uploads/59e549711e9e08aa66e5ab3e38f144ea_101Finalpaper.pdf
+    license: copyrighted, cited only
+    used_for: '3rd-generation DLE burner: cone split in four, mixing tube downstream of the cone, pilot fuel entering
+      at the burner tip; same burner in SGT-700 (18 burners, annular combustor) and SGT-800 (30 burners); Fig. 2
+      burner cutaway'
+  S3:
+    title: 'Siemens: 3D printing for turbine repair (burner)'
+    org: EOS customer case study
+    date: '2016'
+    url: https://www.eos.info/industries/customer-success-stories/energy/siemens-3d-printing-turbine-repair-burner
+    license: copyrighted, cited only
+    used_for: customized EOSINT M 280 with a larger build chamber, camera and optical measurement; 800 mm burner;
+      90 % less repair time
+dimensions:
+  rebuilt_height:
+    value: 20.0
+    unit: mm
+    source: 'S1 p.325 (stated: about 20 mm of tip removed and rebuilt)'
+    uncertainty: +-3
+  burner_height:
+    value: 800.0
+    unit: mm
+    source: 'S1 p.325 and S3 (stated: 800 mm burner)'
+    uncertainty: +-20
+    note: the retained body, not drawn
+  tip_od:
+    value: 120.0
+    unit: mm
+    source: 'est.: mixing-tube exit that fits the SGT-800''s 30 burners on an annular combustor of about 1.5 m mean
+      diameter (pitch about 157 mm)'
+    uncertainty: +-30 %
+  tip_wall:
+    value: 10.0
+    unit: mm
+    source: 'est.: wall thick enough to carry the pilot-fuel gallery'
+    uncertainty: +-3
+  gallery_w:
+    value: 3.0
+    unit: mm
+    source: 'plausible: annular pilot-fuel gallery in the tip wall (S2: pilot fuel enters at the tip)'
+    uncertainty: unknown
+  gallery_h:
+    value: 4.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  pilot_holes:
+    value: 24
+    unit: count
+    source: S1 Fig. 6, a circle of small holes on the tip face (count est.)
+    uncertainty: +-8
+  pilot_hole_dia:
+    value: 1.2
+    unit: mm
+    source: est.
+    uncertainty: +-0.4
+  feed_passages:
+    value: 4
+    unit: count
+    source: 'plausible: passages from the retained body into the gallery'
+    uncertainty: unknown
+  feed_dia:
+    value: 2.5
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+plausible_features:
+- 120 mm OD and 10 mm wall
+- the pilot-fuel gallery, 24 face holes and 4 feed passages (S2 says pilot fuel enters at the burner tip; S1 Fig.
+  6 shows a circle of small holes)
+- material Hastelloy X (S1 does not name the alloy)
+pins_down:
+- about 20 mm of tip rebuilt by LPBF on the retained 800 mm burner body (S1, S3)
+- the 3rd-generation DLE burner (four-piece cone, mixing tube, pilot fuel at the tip) common to the SGT-700 (18
+  burners) and SGT-800 (30 burners) (S2)
+- repair about 10x faster, 90 % less repair time (S1, S3)
+still_guessed:
+- tip diameter and the real pilot-fuel layout
+- the retained burner body (not drawn)
+model:
+  bbox_mm:
+  - 119.925
+  - 119.963
+  - 20.0
+  volume_mm3: 64357.7
+  valid_solid: true
+  mass_g_in_original_material: 529.0
+  mass_g_in_AlSi10Mg: 171.8
+  stl_triangles: 8428
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3919
+      up_axis: z
+      turn_deg: 50.0
+      footprint_mm:
+      - 119.96
+      - 119.93
+      height_mm: 20.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2983
+      up_axis: z
+      footprint_dia_mm: 120.0
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1733
+      up_axis: z
+      footprint_dia_mm: 120.0
+      height_mm: 20.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3919
+  fine_features:
+  - 'smallest channel/hole 0.47 mm at 0.392 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.392x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-700-800-burner-tip-slm-repair.step
+  stl: siemens-sgt-700-800-burner-tip-slm-repair.stl
+  render: render.png
+section_suggestion: a 60 deg arc of the tip ring (gallery, face holes), 20 mm tall cut to 11 mm, on the T3 plate
+committed_images:
+- file: ref-jgpps-2018-fig6-burner-tip-repair.png
+  source: S1
+  license: CC BY 4.0 (Fu et al., JGPPS 2018)
+  shows: 'S1 Fig. 6: schematic of the burner tip repair for SGT-700 and SGT-800 by AM (steps a-h)'

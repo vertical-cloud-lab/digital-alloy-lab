@@ -1,0 +1,153 @@
+slug: blue-origin-be4-ox-boost-pump
+part: Blue Origin BE-4 oxidizer boost pump housing (one-piece printed aluminum with integral flow passages; Monel
+  turbine stages)
+catalog_id: blue-origin-be4-ox-boost-pump
+generated_utc: '2026-12-13T07:09:58Z'
+fidelity:
+  grade: D
+  reason: the source names the printed parts and materials but gives no dimension; the housing is sized from the
+    engine's LOX flow and its layout is a generic boost-pump arrangement.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; source says 3-D additive manufacturing)
+material: AlSi10Mg
+sources:
+  S1:
+    title: Blue Origin's Liquid-Fueled BE-4 Rocket Engine Utilizes Additive Manufacturing to Make Boost Pump Components
+    org: 3DPrint.com (quoting Blue Origin)
+    date: '2017-02-02'
+    url: https://3dprint.com/163811/additive-manufacturing-blue-origin/
+    license: copyrighted, cited only
+    used_for: printed aluminum housing with integral flow passages, printed Monel turbine stages; OBP photo
+  S2:
+    title: Edison answer, rocket propulsion, part 12 (BE-4)
+    org: Edison Scientific (lab query)
+    date: '2026'
+    url: ''
+    license: lab-generated summary
+    used_for: BE-4 thrust about 2,400 kN (550,000 lbf); first Vulcan flight January 2024
+dimensions:
+  thrust:
+    value: 2400.0
+    unit: kN
+    source: S2 (stated, about 550,000 lbf)
+    uncertainty: +-5 %
+  lox_flow:
+    value: 618
+    unit: kg/s
+    source: 'derived: thrust / (Isp 310 s est. x g) x O/F 3.6/(1+3.6) (est.)'
+    uncertainty: +-15 %
+  bore:
+    value: 300.0
+    unit: mm
+    source: 'derived: about 8 m/s inlet velocity at the LOX volume flow (est.)'
+    uncertainty: +-60 mm
+    note: volume flow 0.54 m3/s
+  wall:
+    value: 8.0
+    unit: mm
+    source: 'est.: aluminum pressure wall of a low-pressure boost pump'
+    uncertainty: +-4 mm
+  length:
+    value: 400.0
+    unit: mm
+    source: 'est.: inducer plus hydraulic-turbine stages, about 1.3 bore diameters'
+    uncertainty: +-100 mm
+  flange_od:
+    value: 380.0
+    unit: mm
+    source: 'est.: inlet and outlet bolted flanges'
+    uncertainty: +-40 mm
+  flange_t:
+    value: 20.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  hub_dia:
+    value: 110.0
+    unit: mm
+    source: 'est.: bearing and shaft hub carried on struts'
+    uncertainty: +-30 mm
+  strut_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: six inlet struts'
+    uncertainty: +-4 mm
+  torus_r:
+    value: 185.0
+    unit: mm
+    source: 'est.: turbine-drive manifold (annular box ring) centerline radius'
+    uncertainty: +-30 mm
+  torus_tube:
+    value: 50.0
+    unit: mm
+    source: 'est.: manifold ring section, 50 x 50 mm with 4 mm walls'
+    uncertainty: +-15 mm
+  drive_port:
+    value: 40.0
+    unit: mm
+    source: 'est.: turbine drive-flow inlet bore'
+    uncertainty: +-10 mm
+  nozzle_hole:
+    value: 10.0
+    unit: mm
+    source: 'est.: six feed holes from the manifold to the turbine nozzle ring'
+    uncertainty: +-4 mm
+plausible_features:
+- 'the whole layout: barrel, strut-mounted hub, annular turbine-drive manifold with six feed holes, two flanges'
+- every dimension (sized from an estimated 600 kg/s LOX flow)
+- 'AlSi10Mg: the source says aluminum'
+pins_down:
+- a single printed aluminum housing with integral internal flow passages (S1)
+- printed Monel hydraulic-turbine stages, nozzle and rotors (not drawn) (S1)
+still_guessed:
+- size, flange and port positions
+- the real internal passage routing
+- rotor and turbine parts (not drawn)
+model:
+  bbox_mm:
+  - 474.602
+  - 419.801
+  - 400.0
+  volume_mm3: 8188228.8
+  valid_solid: true
+  mass_g_in_original_material: 21862.6
+  mass_g_in_AlSi10Mg: 21862.6
+  stl_triangles: 12009
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0275
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 474.6
+      - 419.8
+      height_mm: 400.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0375
+      up_axis: z
+      footprint_dia_mm: 476.27
+      height_mm: 400.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0375
+      up_axis: z
+      footprint_dia_mm: 476.27
+      height_mm: 400.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0375
+  fine_features:
+  - 'smallest wall 0.15 mm at 0.0375 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.375 mm at 0.0375 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0375x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: blue-origin-be4-ox-boost-pump.step
+  stl: blue-origin-be4-ox-boost-pump.stl
+  render: render.png
+section_suggestion: a 0.1x model (38 x 38 x 40 mm) on the D40 plate, or a full-size 11 mm slice of the manifold
+  wall and feed hole

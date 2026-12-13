@@ -1,0 +1,146 @@
+slug: bae-typhoon-waam-rear-frame
+part: Eurofighter Typhoon rear (engine) frame, WAAM Ti-6Al-4V (BAE Systems / Cranfield WAAMMat, 2019)
+catalog_id: bae-typhoon-waam-rear-frame
+generated_utc: '2026-12-13T07:07:20Z'
+fidelity:
+  grade: D
+  reason: only the planar size (2.5 x 1.5 m), the alloy and the layer count are stated (S2); the spectacle-frame
+    layout around the two engines, the depth, web and flange sizes are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Laser-based additive manufacturing technologies for aerospace applications
+    org: Advanced Engineering Materials
+    date: '2019'
+    url: https://doi.org/10.1002/adem.201900617
+    license: copyrighted, cited only
+    used_for: the catalog row (WAAM titanium Typhoon rear frame, 2019)
+  S2:
+    title: Cranfield unveils highest profile WAAM parts to date for BAE Systems and Thales Alenia Space
+    org: 3D Printing Industry
+    date: '2019'
+    url: https://3dprintingindustry.com/news/cranfield-unveils-highest-profile-waam-parts-to-date-for-bae-systems-and-thales-alenia-space-150215/
+    license: copyrighted, cited only
+    used_for: Ti-6Al-4V; 2.5 m x 1.5 m planar area; 200 layers of 7,000 tool-path points each; the frame supports
+      the two EJ200 engines; fatigue 'equal to or better than current forgings'; no distortion, local shielding
+      only; photo of the frame (via BAE Systems)
+  S3:
+    title: How do you produce aircraft parts more efficiently? (story)
+    org: BAE Systems
+    date: c. 2023
+    url: https://www.baesystems.com/en-uk/story/ai-tactics0
+    license: copyrighted, cited only
+    used_for: WAAM development programme with Cranfield 'culminating in a Typhoon Rear Frame on display in Samlesbury'
+      (search summary)
+dimensions:
+  plan_w:
+    value: 2500.0
+    unit: mm
+    source: 'S2 (stated): 2.5 m x 1.5 m planar area'
+    uncertainty: +-5 %
+  plan_h:
+    value: 1500.0
+    unit: mm
+    source: S2 (stated)
+    uncertainty: +-5 %
+  layers:
+    value: 200
+    unit: '-'
+    source: 'S2 (stated): 200 layers'
+    uncertainty: ''
+  depth:
+    value: 150.0
+    unit: mm
+    source: 'est.: 200 layers at about 0.75 mm each for Ti-6Al-4V WAAM walls; also a typical frame depth'
+    uncertainty: +-50 %
+  engine_dia:
+    value: 737.0
+    unit: mm
+    source: EJ200 maximum diameter, about 0.74 m (public engine data, est. reference)
+    uncertainty: +-5 %
+    note: sets the aperture size with clearance
+  aperture_dia:
+    value: 900.0
+    unit: mm
+    source: 'est.: engine diameter plus about 80 mm radial clearance for the engine bay'
+    uncertainty: +-10 %
+  engine_pitch:
+    value: 1050.0
+    unit: mm
+    source: 'est.: side-by-side engines with a keel between them'
+    uncertainty: +-15 %
+  web_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: machined frame web'
+    uncertainty: +-50 %
+  flange_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: WAAM wall, machined (Ti-6Al-4V WAAM walls are about 6 to 10 mm wide)'
+    uncertainty: +-50 %
+  corner_r:
+    value: 400.0
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+plausible_features:
+- 'the layout: a web with two engine apertures, an outer flange, aperture flanges and a keel stiffener'
+- depth 150 mm from 200 layers at about 0.75 mm (est.)
+- corner lightening holes
+pins_down:
+- Ti-6Al-4V WAAM, 2.5 m x 1.5 m planar area, 200 layers (S2)
+- 'the frame''s job: it supports the two EJ200 engines (S2)'
+still_guessed:
+- the frame's real outline, cut-outs, stiffeners and attachment lugs
+- depth and wall thicknesses
+- whether the displayed part is a full frame or a frame segment
+model:
+  bbox_mm:
+  - 2500.0
+  - 150.0
+  - 1500.0
+  volume_mm3: 34354360.4
+  valid_solid: true
+  mass_g_in_original_material: 152189.8
+  mass_g_in_AlSi10Mg: 91726.1
+  stl_triangles: 3148
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0313
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 2500.0
+      - 1500.0
+      height_mm: 150.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0136
+      up_axis: y
+      footprint_dia_mm: 2638.08
+      height_mm: 150.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0083
+      up_axis: z
+      footprint_dia_mm: 2504.5
+      height_mm: 1500.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0313
+  fine_features:
+  - 'smallest wall 0.25 mm at 0.0313 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0313x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: bae-typhoon-waam-rear-frame.step
+  stl: bae-typhoon-waam-rear-frame.stl
+  render: render.png
+section_suggestion: a full-size 11 mm-tall slice of a WAAM flange-and-web corner (about 100 x 40 mm) on the T3 plate,
+  as a wall-on-web coupon
