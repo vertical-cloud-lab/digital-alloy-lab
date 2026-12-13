@@ -1,7 +1,7 @@
 slug: nasa-lcusp-35k-bimetallic-chamber
 part: NASA LCUSP 35K lbf bimetallic chamber (GRCop-84 LPBF liner, EBF3 Inconel 625 jacket) with the LPBF INFCR
 catalog_id: nasa-lcusp-35k-bimetallic-chamber
-generated_utc: '2026-12-13T05:09:43Z'
+generated_utc: '2026-12-13T08:00:16Z'
 fidelity:
   grade: C
   reason: the chamber bore (7.5 in), chamber pressure and thrust are stated in S1 and the INFCR's 15.7 in diameter
@@ -231,9 +231,9 @@ still_guessed:
 - the AMDE injector and the augmented spark igniter are not drawn
 model:
   bbox_mm:
-  - 399.895
   - 398.78
-  - 550.938
+  - 397.665
+  - 548.562
   volume_mm3: 8000200.0
   valid_solid: true
   mass_g_in_original_material: 70481.8

@@ -1,15 +1,17 @@
 slug: blue-origin-be4-ox-boost-pump
-part: Blue Origin BE-4 oxidizer boost pump housing (one-piece printed aluminum with integral flow passages; Monel
-  turbine stages)
+part: Blue Origin BE-4 oxidizer boost pump housing (one-piece printed aluminum with integral flow passages; outside
+  from Blue Origin's photo)
 catalog_id: blue-origin-be4-ox-boost-pump
-generated_utc: '2026-12-13T07:09:58Z'
+generated_utc: '2026-12-13T08:06:46Z'
 fidelity:
-  grade: D
-  reason: the source names the printed parts and materials but gives no dimension; the housing is sized from the
-    engine's LOX flow and its layout is a generic boost-pump arrangement.
+  grade: C
+  reason: the outside (stepped flange with a ring of about 40 bolt holes, barrel, upper bulge, top collar, the bolted
+    side cover and its fittings) is read from Blue Origin's photo of the printed housing (S3) and scaled from the
+    technician in the frame (+-20 %); the inside (bore, turbine-drive manifold, feed holes, hub and struts) is plausible,
+    since no source shows it.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: LPBF (est.; source says 3-D additive manufacturing)
+process: LPBF (est.; the sources say only that it is 3D printed)
 material: AlSi10Mg
 sources:
   S1:
@@ -18,136 +20,184 @@ sources:
     date: '2017-02-02'
     url: https://3dprint.com/163811/additive-manufacturing-blue-origin/
     license: copyrighted, cited only
-    used_for: printed aluminum housing with integral flow passages, printed Monel turbine stages; OBP photo
+    used_for: printed aluminum housing with integral flow passages, printed Monel turbine stages
   S2:
     title: Edison answer, rocket propulsion, part 12 (BE-4)
     org: Edison Scientific (lab query)
     date: '2026'
     url: ''
     license: lab-generated summary
-    used_for: BE-4 thrust about 2,400 kN (550,000 lbf); first Vulcan flight January 2024
+    used_for: BE-4 role and thrust class; first Vulcan flight January 2024
+  S3:
+    title: Jeff Bezos gives a geeky boost to Blue Origin's BE-4 rocket engine boost pump
+    org: GeekWire
+    date: '2017-01-19'
+    url: https://www.geekwire.com/2017/jeff-bezos-blue-origin-be4-ox-boost-pump/
+    license: copyrighted, cited only (photo credited to Blue Origin; private copy in the lab's vendor cache)
+    used_for: 'photo of the printed OBP housing on a bench with a technician measuring its top face (630 x 812 px);
+      text quoting Blue Origin: one printed aluminum housing with complex internal flow passages, Monel turbine
+      stages, nozzles and rotors, tested 2016-2017'
 dimensions:
-  thrust:
-    value: 2400.0
-    unit: kN
-    source: S2 (stated, about 550,000 lbf)
-    uncertainty: +-5 %
-  lox_flow:
-    value: 618
-    unit: kg/s
-    source: 'derived: thrust / (Isp 310 s est. x g) x O/F 3.6/(1+3.6) (est.)'
-    uncertainty: +-15 %
-  bore:
+  scale:
+    value: 1.25
+    unit: mm/px
+    source: 'S3 photo: the technician''s eyeglass frame (91 px, taken as 138 +-8 mm) and head breadth (116 px, about
+      155 mm) give 1.34-1.52 mm/px at his face, which is roughly 0.15 m behind the housing''s axis; corrected to
+      the axis (est. x0.85). Consistent with the 9/16 in hexes of the -4 AN fittings (about 12 px) and a #10 bolt
+      pitch on the flange (about 40 holes)'
+    uncertainty: +-20 %
+  flange_od:
+    value: 361.25
+    unit: mm
+    source: S3, flange silhouette 289 px
+    uncertainty: +-20 %
+  flange_t:
+    value: 35.0
+    unit: mm
+    source: S3, flange edge about 28 px at the silhouette
+    uncertainty: +-30 %
+  bolt_circle:
+    value: 348.75
+    unit: mm
+    source: S3, row of about 40 small holes on the flange's top face, 275-283 px across at the silhouette (placed
+      between the step ring and the rim)
+    uncertainty: +-20 %
+  n_bolts:
+    value: 40
+    unit: count
+    source: S3, about 22 px spacing along the front of the hole row (40 +-4)
+    uncertainty: +-4
+  bolt_hole:
+    value: 5.2
+    unit: mm
+    source: 'est.: #10 clearance; holes about 4 px across in S3'
+    uncertainty: +-1.5 mm
+  step_od:
+    value: 336.25
+    unit: mm
+    source: S3, narrow step ring between barrel and flange (about 12 px tall)
+    uncertainty: +-20 %
+  barrel_od:
+    value: 333.75
+    unit: mm
+    source: S3, lower barrel 267 px across
+    uncertainty: +-20 %
+  bulge_od:
+    value: 365.0
+    unit: mm
+    source: S3, widest point of the upper bulge 292 px across, about 205 px above the flange bottom
+    uncertainty: +-20 %
+  collar_od:
+    value: 271.25
+    unit: mm
+    source: S3, top collar 217 px across
+    uncertainty: +-20 %
+  height:
+    value: 355.0
+    unit: mm
+    source: S3, flange bottom to collar top at the silhouette, 284 px
+    uncertainty: +-20 %
+  wall:
+    value: 7.0
+    unit: mm
+    source: 'est.: pressure wall of an aluminum low-pressure LOX housing'
+    uncertainty: +-3 mm
+  inlet_bore:
+    value: 240.0
+    unit: mm
+    source: 'est.: top opening, collar OD less a 15 mm sealing face (not visible in S3)'
+    uncertainty: +-25 mm
+  outlet_bore:
     value: 300.0
     unit: mm
-    source: 'derived: about 8 m/s inlet velocity at the LOX volume flow (est.)'
-    uncertainty: +-60 mm
-    note: volume flow 0.54 m3/s
-  wall:
-    value: 8.0
-    unit: mm
-    source: 'est.: aluminum pressure wall of a low-pressure boost pump'
-    uncertainty: +-4 mm
-  length:
-    value: 400.0
-    unit: mm
-    source: 'est.: inducer plus hydraulic-turbine stages, about 1.3 bore diameters'
-    uncertainty: +-100 mm
-  flange_od:
-    value: 380.0
-    unit: mm
-    source: 'est.: inlet and outlet bolted flanges'
-    uncertainty: +-40 mm
-  flange_t:
-    value: 20.0
-    unit: mm
-    source: est.
-    uncertainty: +-6 mm
-  hub_dia:
-    value: 110.0
-    unit: mm
-    source: 'est.: bearing and shaft hub carried on struts'
+    source: 'est.: outlet through the flange, inside the bolt circle (not visible in S3)'
     uncertainty: +-30 mm
-  strut_t:
-    value: 12.0
+  cover_dia:
+    value: 105.0
     unit: mm
-    source: 'est.: six inlet struts'
-    uncertainty: +-4 mm
-  torus_r:
-    value: 185.0
+    source: S3, round bolted cover on the bulge, 84 px across, 8 bolts
+    uncertainty: +-20 %
+  cover_bc:
+    value: 89.375
     unit: mm
-    source: 'est.: turbine-drive manifold (annular box ring) centerline radius'
-    uncertainty: +-30 mm
-  torus_tube:
-    value: 50.0
+    source: S3, cover bolt circle 71.5 px
+    uncertainty: +-20 %
+  cover_angle:
+    value: 19.0
+    unit: deg
+    source: S3, cover center 47 px right of the axis on the bulge (asin 47/150)
+    uncertainty: +-5
+  fitting_hex:
+    value: 14.3
     unit: mm
-    source: 'est.: manifold ring section, 50 x 50 mm with 4 mm walls'
-    uncertainty: +-15 mm
-  drive_port:
-    value: 40.0
+    source: 'S3: the small fittings read as -4 AN (9/16 in hex, about 12 px) (est.)'
+    uncertainty: +-3 mm
+  manifold_holes:
+    value: 6.0
     unit: mm
-    source: 'est.: turbine drive-flow inlet bore'
-    uncertainty: +-10 mm
-  nozzle_hole:
-    value: 10.0
-    unit: mm
-    source: 'est.: six feed holes from the manifold to the turbine nozzle ring'
-    uncertainty: +-4 mm
+    source: 'plausible: 24 turbine-nozzle feed holes from the manifold into the bore (not visible)'
+    uncertainty: unknown
 plausible_features:
-- 'the whole layout: barrel, strut-mounted hub, annular turbine-drive manifold with six feed holes, two flanges'
-- every dimension (sized from an estimated 600 kg/s LOX flow)
-- 'AlSi10Mg: the source says aluminum'
+- 'every internal feature: the 240 mm inlet bore, the annular turbine-drive manifold inside the bulge with 24 feed
+  holes into the bore, the discharge cavity below it (a 7 mm shell inside the barrel with a conical roof and a 300
+  mm outlet), the hub on five struts, and the blind holes in the top sealing face'
+- a 7 mm wall
+- AlSi10Mg (the sources say aluminum)
+- the side rib and boss sizes
 pins_down:
-- a single printed aluminum housing with integral internal flow passages (S1)
-- printed Monel hydraulic-turbine stages, nozzle and rotors (not drawn) (S1)
+- a single printed aluminum housing with integral internal flow passages (S1, S3)
+- 'the outside: a flange with about 40 small bolt holes and a narrow step, a plain lower barrel, an upper bulge
+  about 9 % wider than the barrel, a short top collar, a round 8-bolt cover with a hex plug on the bulge, and -4-size
+  fittings below it and on the left (S3)'
+- overall about 360 mm across the flange and 355 mm tall (S3, +-20 %)
 still_guessed:
-- size, flange and port positions
-- the real internal passage routing
-- rotor and turbine parts (not drawn)
+- absolute scale (+-20 %, from a person in the frame)
+- everything inside the housing
+- the back of the housing, which S3 does not show
 model:
   bbox_mm:
-  - 474.602
-  - 419.801
-  - 400.0
-  volume_mm3: 8188228.8
+  - 377.375
+  - 388.421
+  - 355.0
+  volume_mm3: 6399471.4
   valid_solid: true
-  mass_g_in_original_material: 21862.6
-  mass_g_in_AlSi10Mg: 21862.6
-  stl_triangles: 12009
+  mass_g_in_original_material: 17086.6
+  mass_g_in_AlSi10Mg: 17086.6
+  stl_triangles: 24376
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0275
+      scale: 0.031
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 474.6
-      - 419.8
-      height_mm: 400.0
+      - 377.38
+      - 388.42
+      height_mm: 355.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0375
+      scale: 0.0423
       up_axis: z
-      footprint_dia_mm: 476.27
-      height_mm: 400.0
+      footprint_dia_mm: 396.21
+      height_mm: 355.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0375
+      scale: 0.0423
       up_axis: z
-      footprint_dia_mm: 476.27
-      height_mm: 400.0
+      footprint_dia_mm: 396.21
+      height_mm: 355.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0375
+  best_scale: 0.0423
   fine_features:
-  - 'smallest wall 0.15 mm at 0.0375 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.375 mm at 0.0375 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.0375x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.296 mm at 0.0423 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.22 mm at 0.0423 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0423x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: blue-origin-be4-ox-boost-pump.step
   stl: blue-origin-be4-ox-boost-pump.stl
   render: render.png
-section_suggestion: a 0.1x model (38 x 38 x 40 mm) on the D40 plate, or a full-size 11 mm slice of the manifold
-  wall and feed hole
+section_suggestion: a full-size 11 mm slice through the bulge at the feed-hole height (manifold, 7 mm walls, one
+  6 mm feed hole), about 100 x 47 mm on the T3 plate; or a 0.1x model on the D40 plate

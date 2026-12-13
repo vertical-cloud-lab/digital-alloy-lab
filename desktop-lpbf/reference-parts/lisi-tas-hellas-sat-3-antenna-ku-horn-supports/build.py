@@ -26,20 +26,28 @@ S = [
            "Koreasat 5A and 7 carried the largest printed parts made in Europe at the time; 'the record was broken by "
            "the RF (radio-frequency) horn and antenna bracket for the Hellas Sat 3/Inmarsat S EAN satellite launched in "
            "June 2017'"),
+    Source("S3", "Thales Alenia Space, world champion in 3D-printed parts in orbit! (press release)", "Thales Alenia "
+           "Space", "2017-05-16", "https://www.thalesaleniaspace.com/en/press-releases/thales-alenia-space-world-champion-3d-printed-parts-orbit",
+           "copyrighted, cited only", "'dual antenna supports for a new telecom satellite, to be launched shortly. "
+           "These parts measure 480 x 378 x 364 mm'; read here as the Hellas Sat 3 / Inmarsat S EAN supports, the "
+           "next Thales telecom satellite launched (June 2017), whose 'RF horn and antenna bracket' S2 says broke the "
+           "size record"),
 ]
 d = {
-    "horn_pitch": Dim(200.0, "est.: S1 photo, the two covered horns stacked about one cover diameter apart; overall size "
-                             "set so the support is larger than the 447 mm Koreasat support whose size record it broke "
-                             "(S2)", "+-40 %"),
+    "env_h": Dim(480.0, "S3: the dual antenna supports measure 480 x 378 x 364 mm (stated; read as the Hellas Sat 3 "
+                        "part, see notes); 480 taken as the height over the feet, the tallest extent in S1's photo",
+                  "+-0 (stated), axis assignment est."),
+    "env_reach": Dim(378.0, "S3: 378 mm taken as the reach from the horn rings to the wall feet", "axis assignment est."),
+    "env_w": Dim(364.0, "S3: 364 mm taken as the width across the wall feet", "axis assignment est."),
+    "horn_pitch": Dim(270.0, "S1 photo scaled from the 480 mm height: covered horns about 70 px apart in a support about "
+                             "120 px tall", "+-20 %"),
     "ring_od": Dim(120.0, "est.: horn interface ring", "+-30 %"),
     "ring_id": Dim(92.0, "est.", "+-30 %"),
     "ring_t": Dim(9.0, "est.", "+-3 mm"),
     "ring_holes": Dim(8, "est.: eight M4 holes per ring", "unknown", unit="count"),
-    "reach": Dim(450.0, "est.: S1 photo, the truss runs about 2.2 horn pitches from the horns to the wall", "+-40 %"),
-    "base_w": Dim(260.0, "est.: foot spacing across on the wall", "+-40 %"),
-    "base_h": Dim(420.0, "est.: foot spacing along the wall; with the feet the support is about 470 mm tall, larger "
-                         "than the 447 x 204.5 x 391 mm Koreasat support (S2: the Hellas Sat 3 part broke its record)",
-                  "+-40 %"),
+    "reach": Dim(378.0, "S3: the 378 mm envelope from the ring faces to the wall feet", "axis assignment est."),
+    "base_w": Dim(340.0, "S3: 364 mm envelope less the 24 mm foot width", "axis assignment est."),
+    "base_h": Dim(430.0, "S3: 480 mm envelope less the 50 mm foot length", "axis assignment est."),
     "foot_w": Dim(24.0, "est.: foot pads", "+-8 mm"),
     "foot_l": Dim(50.0, "est.: foot pads with two bolts each", "+-10 mm"),
     "foot_t": Dim(7.0, "est.", "+-3 mm"),
@@ -130,22 +138,27 @@ print("crossing balls:", len(extra))
 part = Part(
     slug="lisi-tas-hellas-sat-3-antenna-ku-horn-supports",
     name="Hellas Sat 3 / Inmarsat S EAN antenna and Ku-horn support (Thales Alenia Space / LISI Aerospace AM, LPBF "
-         "AlSi7Mg0.6, 2017): shape from one photo, size estimated",
+         "AlSi7Mg0.6, 2017): shape from one photo, envelope stated",
     catalog_id="lisi-tas-hellas-sat-3-antenna-ku-horn-supports",
     material="F357",
     process="LPBF (LISI Aerospace Additive Manufacturing)",
-    grade="D",
-    grade_reason="only a small photo of the installed support (S1 Fig. 1) is public: a cantilevered truss carrying "
-                 "two covered horns; every size is an estimate (+-40 %), scaled only so the part is larger than the "
-                 "Koreasat support whose size record it broke (S2).",
+    grade="C",
+    grade_reason="the overall envelope is stated (S3: 480 x 378 x 364 mm for the 'dual antenna supports' of the next "
+                 "Thales telecom satellite, launched June 2017, which S2 identifies as Hellas Sat 3 / Inmarsat S EAN "
+                 "by its size record); the truss topology and the horn pitch are read from the one small photo (S1 "
+                 "Fig. 1) scaled to that envelope. Which envelope number is which axis, the strut pattern and every "
+                 "ring, foot and strut size are estimates.",
     sources=S,
     dims=d,
-    plausible=["all sizes", "two identical horn rings (the photo shows two covered horns, one above the other)",
+    plausible=["ring, foot and strut sizes", "two identical horn rings (the photo shows two covered horns, one above the other)",
                "four feet on the wall and the strut pattern (harness hides most of the truss)"],
     pins_down=["a lattice support holding two horns away from the spacecraft wall (S1 Fig. 1)",
                "AlSi7Mg0.6, LISI AM for TAS, in orbit since June 2017 (S1); a size record for printed satellite parts "
-               "at launch (S2)"],
-    still_guessed=["everything dimensional", "horn sizes and flange patterns"],
+               "at launch (S2)", "envelope 480 x 378 x 364 mm (S3), drawn as 480 tall over the feet, 378 reach and 364 "
+               "wide"],
+    still_guessed=["which envelope number is which axis (378 and 364 differ by 4 %)", "ring, foot and strut sizes",
+                   "horn sizes and flange patterns", "that S3's 'dual antenna supports' are this part (inferred from "
+                   "the dates and S2's size-record statement)"],
     min_wall=rt, min_hole=d["ring_hole"].value,
     section_axis="y", section_at=0.0, view=(-1.0, -1.4, 0.7),
     role="Support that holds the Ku-band horns and an antenna off the side of Hellas Sat 3 / Inmarsat S EAN, a "
@@ -154,17 +167,19 @@ part = Part(
     method="""
 1. S1's Fig. 1 has a small photo (174 x 157 px) of the support installed: two horns under white covers, one above
    the other, carried by a lattice of slender struts that runs back to the spacecraft wall among harnesses.
-2. No dimension is published. Thales says this bracket broke the size record held by the Koreasat 5A/7 TT&C
-   support (447 x 204.5 x 391 mm), so the overall size is set a little above it: 200 mm horn pitch, 450 mm reach
-   (about 2.2 pitches, as in the photo) and about 470 mm tall over the feet. Ring, foot and strut sizes are
-   estimates; the mass is not published.
+2. Thales's May 2017 release (S3) gives 480 x 378 x 364 mm for the 'dual antenna supports for a new telecom
+   satellite, to be launched shortly'; the next Thales telecom satellite launched was Hellas Sat 3 / Inmarsat S EAN
+   (June 2017), whose horn and antenna bracket broke the size record (S2), so the envelope is read as this part's.
+   The photo's tallest extent takes the 480 mm (height over the feet), the reach 378 mm and the width 364 mm. The
+   horns sit about 70 px apart in a support about 120 px tall, so the horn pitch is about 270 mm. Ring, foot and
+   strut sizes are estimates; the mass is not published.
 3. The truss is drawn as struts from four nodes on each horn ring to four two-bolt feet on the wall, with cross
    members and a ball wherever struts cross.
 """,
     section_suggestion="one horn interface ring with its strut roots (about 140 x 140 x 16 mm; at 0.33x on the T3 "
                        "plate, or a 60 deg ring sector full size)",
     print_note="""
-At an estimated 0.45 m reach the support does not fit FT-1. A full-size ring sector with two holes and a strut root
+At 480 x 378 x 364 mm the support does not fit FT-1. A full-size ring sector with two holes and a strut root
 fits the T3 plate. AlSi7Mg0.6 is close to FT-1's AlSi10Mg.
 """,
 )
