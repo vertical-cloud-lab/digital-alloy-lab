@@ -69,12 +69,12 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Model and FT-1
 
-- Bounding box 173.5 × 167.0 × 364.6 mm, volume 101.9 cm³ (834.9 g in IN718 by handbook density; 272.2 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.09x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.066 (up axis y, height 166.67 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.09 (up axis y, height 166.67 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.053 (up axis x, height 173.33 mm)
-- Fine features: smallest wall 0.09 mm at 0.09 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.108 mm at 0.09 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Bounding box 218.9 × 201.4 × 386.1 mm, volume 1239.2 cm³ (10149.2 g in IN718 by handbook density; 3308.7 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0745x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0546 (up axis y, height 201.38 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0745 (up axis y, height 201.38 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0491 (up axis x, height 218.89 mm)
+- Fine features: smallest wall 0.0745 mm at 0.0745 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.0894 mm at 0.0745 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
 - Full-size section that fits: a 10 mm-tall ring of the throat (about 90 mm across) does not fit; print a 100 mm arc of it on the T3 plate
 
 ## Printing it on FT-1

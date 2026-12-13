@@ -19,7 +19,7 @@ S = [
            "Sec. 2.4: the Vulcain 2 GG injector printed by SLM with orifices, recess and interfaces unchanged "
            "(form, fit, function); Fig. 7 photo of the printed head (shape and proportions read here) and on the "
            "P8 bench; Fig. 8 the redesigned Vulcain 2.1 head; both hot-fired 2015 and 2016; IN718 and 316L "
-           "material programme"),
+           "material program"),
     Source("S2", "Vulcain 2.1 test fired, 3D printed rocket engine parts lift off 2020", "3D Printing Industry",
            "2018-01-25", "https://3dprintingindustry.com/news/vulcain-2-1-test-fired-3d-printed-rocket-engine-parts-lift-off-2020-127970/",
            "copyrighted, cited only", "the Vulcain 2.1 with a printed gas generator test-fired at DLR Lampoldshausen"),
@@ -112,7 +112,7 @@ part = Part(
     dims=d,
     plausible=["internal layout: hydrogen torus manifold, central oxygen dome, 13 coax elements (12 on a ring plus "
                "one at the center), element sizes", "which inlet feeds which manifold", "IN718: S1's material "
-               "programme covers IN718 and 316L; the flight head's alloy is not stated"],
+               "program covers IN718 and 316L; the flight head's alloy is not stated"],
     pins_down=["the topology: a domed head on a bolted flange with two flanged inlet necks and a central igniter "
                "boss, all one piece (S1 Fig. 7)", "proportions of flange, dome, top flat and inlet flanges (S1 Fig. 7, "
                "+-10-20 %)", "interfaces identical to the flight hardware (S1 Sec. 2.4)"],

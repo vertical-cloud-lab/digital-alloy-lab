@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Design and testing of liquid rocket engine injectors for additive manufacturing (EUCASS2017-306)](https://www.eucass.eu/doi/EUCASS2017-306.pdf) (Airbus Safran Launchers (Soller et al.), 2017) | copyrighted, cited only | Sec. 2.4: the Vulcain 2 GG injector printed by SLM with orifices, recess and interfaces unchanged (form, fit, function); Fig. 7 photo of the printed head (shape and proportions read here) and on the P8 bench; Fig. 8 the redesigned Vulcain 2.1 head; both hot-fired 2015 and 2016; IN718 and 316L material programme |
+| S1 | [Design and testing of liquid rocket engine injectors for additive manufacturing (EUCASS2017-306)](https://www.eucass.eu/doi/EUCASS2017-306.pdf) (Airbus Safran Launchers (Soller et al.), 2017) | copyrighted, cited only | Sec. 2.4: the Vulcain 2 GG injector printed by SLM with orifices, recess and interfaces unchanged (form, fit, function); Fig. 7 photo of the printed head (shape and proportions read here) and on the P8 bench; Fig. 8 the redesigned Vulcain 2.1 head; both hot-fired 2015 and 2016; IN718 and 316L material program |
 | S2 | [Vulcain 2.1 test fired, 3D printed rocket engine parts lift off 2020](https://3dprintingindustry.com/news/vulcain-2-1-test-fired-3d-printed-rocket-engine-parts-lift-off-2020-127970/) (3D Printing Industry, 2018-01-25) | copyrighted, cited only | the Vulcain 2.1 with a printed gas generator test-fired at DLR Lampoldshausen |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
@@ -64,7 +64,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 - the inlet positions on the far side
 - **Plausible, not from evidence:** internal layout: hydrogen torus manifold, central oxygen dome, 13 coax elements (12 on a ring plus one at the center), element sizes
 - **Plausible, not from evidence:** which inlet feeds which manifold
-- **Plausible, not from evidence:** IN718: S1's material programme covers IN718 and 316L; the flight head's alloy is not stated
+- **Plausible, not from evidence:** IN718: S1's material program covers IN718 and 316L; the flight head's alloy is not stated
 
 ## Model and FT-1
 

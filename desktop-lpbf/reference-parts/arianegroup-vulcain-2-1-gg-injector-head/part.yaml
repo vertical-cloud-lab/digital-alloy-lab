@@ -1,7 +1,7 @@
 slug: arianegroup-vulcain-2-1-gg-injector-head
 part: Vulcain 2 / 2.1 gas-generator injector head, one-piece SLM (form-fit-function copy, ArianeGroup)
 catalog_id: arianegroup-vulcain-2-1-gg-injector-head
-generated_utc: '2026-12-13T05:50:14Z'
+generated_utc: '2026-12-13T06:24:20Z'
 fidelity:
   grade: D
   reason: shape and proportions read from the photo of the printed head (S1 Fig. 7), but no dimension or scale reference
@@ -20,7 +20,7 @@ sources:
     license: copyrighted, cited only
     used_for: 'Sec. 2.4: the Vulcain 2 GG injector printed by SLM with orifices, recess and interfaces unchanged
       (form, fit, function); Fig. 7 photo of the printed head (shape and proportions read here) and on the P8 bench;
-      Fig. 8 the redesigned Vulcain 2.1 head; both hot-fired 2015 and 2016; IN718 and 316L material programme'
+      Fig. 8 the redesigned Vulcain 2.1 head; both hot-fired 2015 and 2016; IN718 and 316L material program'
   S2:
     title: Vulcain 2.1 test fired, 3D printed rocket engine parts lift off 2020
     org: 3D Printing Industry
@@ -131,7 +131,7 @@ plausible_features:
 - 'internal layout: hydrogen torus manifold, central oxygen dome, 13 coax elements (12 on a ring plus one at the
   center), element sizes'
 - which inlet feeds which manifold
-- 'IN718: S1''s material programme covers IN718 and 316L; the flight head''s alloy is not stated'
+- 'IN718: S1''s material program covers IN718 and 316L; the flight head''s alloy is not stated'
 pins_down:
 - 'the topology: a domed head on a bolted flange with two flanged inlet necks and a central igniter boss, all one
   piece (S1 Fig. 7)'

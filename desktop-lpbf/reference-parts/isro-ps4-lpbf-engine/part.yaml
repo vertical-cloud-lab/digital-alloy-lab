@@ -1,7 +1,7 @@
 slug: isro-ps4-lpbf-engine
 part: ISRO PS4 engine printed as one piece by LPBF (7.33 kN, NTO/MMH; Wipro 3D, qualified May 2024)
 catalog_id: isro-ps4-lpbf-engine
-generated_utc: '2026-12-13T06:10:22Z'
+generated_utc: '2026-12-13T06:18:06Z'
 fidelity:
   grade: C
   reason: outline read from ISRO's photo of the printed engine (S2) and scaled from the throat, which ISRO's stated
@@ -143,45 +143,45 @@ still_guessed:
 - the nozzle extension of the flight engine (beyond the printed skirt) is not drawn
 model:
   bbox_mm:
-  - 173.52
-  - 166.967
-  - 364.593
-  volume_mm3: 101944.5
+  - 218.892
+  - 201.381
+  - 386.081
+  volume_mm3: 1239217.9
   valid_solid: true
-  mass_g_in_original_material: 834.9
-  mass_g_in_AlSi10Mg: 272.2
-  stl_triangles: 6368
+  mass_g_in_original_material: 10149.2
+  mass_g_in_AlSi10Mg: 3308.7
+  stl_triangles: 27212
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.066
+      scale: 0.0546
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 173.33
-      - 364.29
-      height_mm: 166.67
+      - 218.89
+      - 383.06
+      height_mm: 201.38
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.09
+      scale: 0.0745
       up_axis: y
-      footprint_dia_mm: 392.19
-      height_mm: 166.67
+      footprint_dia_mm: 428.01
+      height_mm: 201.38
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.053
+      scale: 0.0491
       up_axis: x
-      footprint_dia_mm: 392.18
-      height_mm: 173.33
+      footprint_dia_mm: 423.54
+      height_mm: 218.89
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.09
+  best_scale: 0.0745
   fine_features:
-  - 'smallest wall 0.09 mm at 0.09 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.108 mm at 0.09 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.09x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.0745 mm at 0.0745 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0894 mm at 0.0745 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0745x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: isro-ps4-lpbf-engine.step
   stl: isro-ps4-lpbf-engine.stl

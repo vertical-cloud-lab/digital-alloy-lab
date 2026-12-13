@@ -1,0 +1,165 @@
+slug: orbex-prime-single-piece-engine
+part: 'Orbex Prime single-piece printed LOX/propane engine (nickel alloy, SLM 800): envelope reconstruction'
+catalog_id: orbex-prime-single-piece-engine
+generated_utc: '2026-12-13T06:22:46Z'
+fidelity:
+  grade: D
+  reason: no dimension, thrust or pressure is published; the envelope is bounded by the SLM 800's stated 260 mm
+    bed side and 800 mm height (S1) and sized with thrust-class physics, so it is a plausible shape with the right
+    topology only.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: SLM Solutions 3D prints landmark single-piece rocket engine for Orbex
+    org: 3D Printing Industry
+    date: '2019-02-11'
+    url: https://3dprintingindustry.com/news/slm-solutions-3d-prints-landmark-single-piece-rocket-engine-for-orbex-148726/
+    license: copyrighted, cited only
+    used_for: single piece, nickel alloy, SLM 800 (260 x 500 mm bed, parts up to 800 mm tall); LOX/propane; 90 %
+      shorter turnaround and over 50 % lower cost than CNC machining; Prime 19 m tall, 1.3 m diameter
+dimensions:
+  bed_w:
+    value: 260.0
+    unit: mm
+    source: 'S1: SLM 800 bed 260 x 500 mm (stated); the one-piece engine''s exit must fit the 260 mm side'
+    uncertainty: exact
+  bed_h:
+    value: 800.0
+    unit: mm
+    source: 'S1: parts up to 800 mm tall (stated)'
+    uncertainty: exact
+  pc:
+    value: 40.0
+    unit: bar
+    source: 'est.: not published'
+    uncertainty: +-30 %
+  gamma:
+    value: 1.2
+    unit: '-'
+    source: 'est.: LOX / propane'
+    uncertainty: +-0.03
+  eps:
+    value: 10.0
+    unit: '-'
+    source: 'est.: first-stage class nozzle'
+    uncertainty: +-4
+  cf_eff:
+    value: 0.97
+    unit: '-'
+    source: est.
+    uncertainty: +-0.02
+  exit_od:
+    value: 240.0
+    unit: mm
+    source: 'est.: exit plus wall and manifold kept inside the 260 mm bed side less margins'
+    uncertainty: +-15 mm
+  contraction:
+    value: 3.5
+    unit: '-'
+    source: est.
+    uncertainty: +-1
+  lstar:
+    value: 1100.0
+    unit: mm
+    source: 'est.: L* for LOX / hydrocarbon'
+    uncertainty: +-250 mm
+  conv_angle:
+    value: 30.0
+    unit: deg
+    source: est.
+    uncertainty: +-8 deg
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_h:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  closeout:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_n:
+    value: 60
+    unit: count
+    source: 'est.: plausible regenerative channels'
+    uncertainty: unknown
+  chan_frac:
+    value: 0.5
+    unit: '-'
+    source: est.
+    uncertainty: unknown
+  head_h:
+    value: 45.0
+    unit: mm
+    source: 'est.: integral injector head'
+    uncertainty: +-15 mm
+  orifice_d:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: unknown
+plausible_features:
+- 'everything: contour, chamber pressure (40 bar) and area ratio (10), channels, manifold, the integral injector
+  head and inlets'
+- IN718 for S1's unnamed 'nickel alloy'
+pins_down:
+- one piece, nickel alloy, built on an SLM 800, so it fits 260 x 500 x 800 mm (S1)
+- with the exit inside the 260 mm side, the throat is about 69 mm and the sea-level thrust about 22 kN at 40 bar
+  (est.)
+still_guessed:
+- thrust, chamber pressure and every dimension
+- which Prime stage the engine belongs to
+model:
+  bbox_mm:
+  - 254.479
+  - 240.979
+  - 655.601
+  volume_mm3: 1632690.9
+  valid_solid: true
+  mass_g_in_original_material: 13371.7
+  mass_g_in_AlSi10Mg: 4359.3
+  stl_triangles: 35228
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0459
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 253.76
+      - 652.49
+      height_mm: 239.56
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0533
+      up_axis: x
+      footprint_dia_mm: 671.92
+      height_mm: 253.76
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.031
+      up_axis: x
+      footprint_dia_mm: 671.92
+      height_mm: 253.76
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0533
+  fine_features:
+  - 'smallest wall 0.0533 mm at 0.0533 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0799 mm at 0.0533 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0533x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: orbex-prime-single-piece-engine.step
+  stl: orbex-prime-single-piece-engine.stl
+  render: render.png
+section_suggestion: a 100 mm arc of the throat wall, 10 mm tall, on the T3 plate
