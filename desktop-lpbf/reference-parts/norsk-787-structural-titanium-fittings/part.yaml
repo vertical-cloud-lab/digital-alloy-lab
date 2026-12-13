@@ -1,12 +1,15 @@
 slug: norsk-787-structural-titanium-fittings
-part: 787 forward-fuselage access-door latch back-up fitting (RPD near-net preform, envelope)
+part: Norsk Titanium RPD Ti-6Al-4V 787 structural part, in-process preform as photographed (first FAA-approved,
+  2017)
 catalog_id: norsk-787-structural-titanium-fittings
-generated_utc: '2026-12-13T03:57:06Z'
+generated_utc: '2026-12-13T08:48:08Z'
 fidelity:
-  grade: D
-  reason: no drawing or size is published; only that the aft galley floor fitting is about 33 cm (S3) and that these
-    are RPD preforms machined at Spirit AeroSystems. A near-net back-up fitting plate with bosses is an estimated
-    envelope.
+  grade: C
+  reason: the outline in the photographed view (length, plate and block heights, the stiffener's stepped top, the
+    end rib and the notch) is scaled from the two hands holding the part in Norsk's photo (S8, about +-25 %); the
+    section depths (plate, block and stiffener thickness) cannot be seen and are estimated. S3 ties the photo to
+    the first FAA-approved 3D-printed structural titanium 787 part; whether it is the access-door latch back-up
+    fitting is not stated.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: DED-wire-plasma
@@ -33,102 +36,178 @@ sources:
     date: '2018'
     url: https://3dprintingindustry.com/news/norsk-titanium-starts-qualification-of-3d-printed-production-at-spirit-136380/
     license: copyrighted, cited only
-    used_for: context and stated facts only; no image committed
+    used_for: hosts the S8 photo with the caption naming it the first FAA-approved 3D-printed structural titanium
+      part certified for flight on a 787 (2017)
+  S8:
+    title: RPD In Process 787 Component (photo via Norsk Titanium, published with S3)
+    org: Norsk Titanium
+    date: 2017-06
+    url: https://3dprintingindustry.com/app/uploads/2017/06/RPD-In-Process-787-Component.jpg
+    license: copyrighted, cited only
+    used_for: 'the part in two hands: L-section on a wrought substrate, deposited stiffener with a stepped top,
+      deposited end rib, machined faces; length and heights scaled from the hands (private copy, not committed)'
 dimensions:
-  len:
-    value: 260
+  length:
+    value: 404
     unit: mm
-    source: 'est.: plausible, no published value; same class as the 33 cm galley fitting (S3)'
-    uncertainty: +-40 %
-  wid:
-    value: 110
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): 487 px end to end'
+    uncertainty: +-25 %
+  web_h:
+    value: 105
     unit: mm
-    source: 'est.: plausible, no published value'
-    uncertainty: +-40 %
-  plate_t:
-    value: 12
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): substrate plate top to the bottom
+      edge, 126 px'
+    uncertainty: +-25 %
+  web_t:
+    value: 10.0
     unit: mm
-    source: 'est.: plausible, no published value'
-    uncertainty: +-50 %
-  boss_od:
-    value: 48
+    source: 'est.: not visible in S8 (the view is from the front and slightly above); the top face of the plate
+      reads about 10 px but is foreshortened'
+    uncertainty: +-4 mm
+  block_h:
+    value: 44
     unit: mm
-    source: 'est.: plausible, no published value'
-    uncertainty: +-40 %
-  boss_h:
-    value: 30
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): machined front face, 53 px tall
+      at the left end'
+    uncertainty: +-25 %
+  block_d:
+    value: 50.0
     unit: mm
-    source: 'est.: plausible, no published value'
-    uncertainty: +-40 %
-  boss_bore:
-    value: 18
-    unit: mm
-    source: 'est.: plausible, no published value'
-    uncertainty: +-40 %
-  rib_t:
-    value: 8
-    unit: mm
-    source: 'est.: plausible, no published value'
-    uncertainty: +-50 %
-  rib_h:
+    source: 'est.: not visible in S8 (the view is from the front and slightly above): depth of the machined front
+      block'
+    uncertainty: +-20 mm
+  block_x0:
     value: 22
     unit: mm
-    source: 'est.: plausible, no published value'
-    uncertainty: +-50 %
-  stock:
-    value: 3.0
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): the front block starts 27 px
+      in from the left end'
+    uncertainty: +-25 %
+  block_x1:
+    value: 357
     unit: mm
-    source: RPD net shape leaves 2 to 4 mm machining stock (typical, est.)
-    uncertainty: +-50 %
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): the front block ends 430 px
+      from the left end, short of the end rib'
+    uncertainty: +-25 %
+  stiff_t:
+    value: 24.0
+    unit: mm
+    source: 'est.: not visible in S8 (the view is from the front and slightly above): thickness of the deposited
+      stiffener (several RPD beads)'
+    uncertainty: +-10 mm
+  stiff_hi:
+    value: 48
+    unit: mm
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): stiffener face height above
+      the block, left and right segments (58 px)'
+    uncertainty: +-25 %
+  stiff_lo:
+    value: 25
+    unit: mm
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): stiffener height in the low
+      middle segment (30 px)'
+    uncertainty: +-30 %
+  seg1_x1:
+    value: 124
+    unit: mm
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): end of the high left segment,
+      150 px from the left end'
+    uncertainty: +-25 %
+  seg2_x1:
+    value: 241
+    unit: mm
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): end of the low middle segment,
+      290 px'
+    uncertainty: +-25 %
+  seg3_x1:
+    value: 305
+    unit: mm
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): top of the ramp, 367 px'
+    uncertainty: +-25 %
+  rib_t:
+    value: 35
+    unit: mm
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): deposited end rib, about 42
+      px along the length'
+    uncertainty: +-30 %
+  rib_rise:
+    value: 16
+    unit: mm
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): end rib tip above the substrate
+      plate top (19 px)'
+    uncertainty: +-40 %
+  notch_x:
+    value: 72
+    unit: mm
+    source: 'S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %): machined notch in the shelf,
+      87 to 117 px from the left end'
+    uncertainty: +-25 %
+  notch_w:
+    value: 25
+    unit: mm
+    source: S8 photo, scaled from the hands holding the part (0.83 mm/px, +-25 %)
+    uncertainty: +-30 %
+  notch_d:
+    value: 12.0
+    unit: mm
+    source: 'est.: not visible in S8 (the view is from the front and slightly above): notch depth'
+    uncertainty: +-6 mm
 plausible_features:
-- all geometry
+- 'section depths: substrate plate thickness, front block depth and stiffener thickness'
+- the far side and underside (not visible)
+- the end rib's lean and tip shape (drawn straight)
+- the finished, fully machined part (the photo shows a partly machined preform; machining stock not drawn)
 pins_down:
-- Norsk Titanium delivered RPD Ti-6Al-4V structural parts for the Boeing 787, the first FAA-approved AM structural
-  titanium parts (2017); one is a back-up fitting for a forward-fuselage access-door latch machined by Spirit AeroSystems
+- an L-section about 400 mm long and about 105 mm tall on a wrought substrate plate, with a deposited stiffener
+  whose top steps high-low-ramp-high along the length and a deposited end rib rising above the plate (S8, scaled
+  from the hands)
+- first FAA-approved 3D-printed structural titanium part on a 787, 2017 (S3 caption, S1)
 still_guessed:
-- actual shape and dimensions; machining stock
+- all depths into the photo
+- the hand-based scale (+-25 %)
+- which 787 part it is (the row's access-door latch back-up fitting is a later Spirit part, S5)
 model:
   bbox_mm:
-  - 260.092
-  - 110.092
-  - 42.112
-  volume_mm3: 512299.5
+  - 404.0
+  - 64.0
+  - 121.0
+  volume_mm3: 1636988.8
   valid_solid: true
-  mass_g_in_original_material: 2269.5
-  mass_g_in_AlSi10Mg: 1367.8
-  stl_triangles: 940
+  mass_g_in_original_material: 7251.9
+  mass_g_in_AlSi10Mg: 4370.8
+  stl_triangles: 96
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.2619
-      up_axis: z
+      scale: 0.1719
+      up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 260.0
-      - 110.0
-      height_mm: 42.0
+      - 404.0
+      - 121.0
+      height_mm: 64.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.1364
-      up_axis: y
-      footprint_dia_mm: 260.28
-      height_mm: 110.0
+      scale: 0.0875
+      up_axis: z
+      footprint_dia_mm: 409.04
+      height_mm: 121.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0799
-      up_axis: y
-      footprint_dia_mm: 260.28
-      height_mm: 110.0
+      scale: 0.0509
+      up_axis: z
+      footprint_dia_mm: 409.04
+      height_mm: 121.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.2619
+  best_scale: 0.1719
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.262x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.172x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: norsk-787-structural-titanium-fittings.step
   stl: norsk-787-structural-titanium-fittings.stl
   render: render.png
-section_suggestion: an 80 x 50 mm, 11 mm tall piece of the plate with one boss, at full size on T3
+section_suggestion: a 100 mm length of the left end cut to an 11 mm tall slice of the L-section (plate, block and
+  stiffener foot), lying flat on T3

@@ -37,8 +37,8 @@ d = {
     "rx_pitch": Dim(11.0, "est.: RX output pitch, about one wavelength at 28-30 GHz", "+-2"),
     "cell": Dim(31.0, "est.: square cell per element (TX divider plus 1 mm walls); RX cells drawn the same size so "
                 "the two kinds interleave as a checkerboard", "+-5"),
-    "height": Dim(23.5, "est.: floor, E-plane split, H-plane splits and output stubs stacked with 1.5 mm walls",
-                  "+-5"),
+    "height": Dim(22.0, "est.: floor, first split, second splits and output stubs stacked with 1.5-3 mm walls; "
+                  "chosen with the cell size so the block's mass falls in S1's 360-400 g", "+-5"),
     "floor": Dim(3.0, "est.: floor around the common ports (flange face)", "+-1"),
     "web": Dim(1.5, "est.: wall between the two divider levels", "+-0.5"),
     "mass_stated": Dim(380.0, "S1: 360-400 g (stated); the model's AlSi10Mg mass is checked against it", "+-20",
@@ -83,6 +83,8 @@ tool = tools[0]
 for t_ in tools[1:]:
     tool = tool.union(t_)
 solid = block.cut(tool)
+mass_g = solid.val().Volume() / 1000 * 2.67  # AlSi10Mg, same density as refpart
+in_range = "inside" if 360 <= mass_g <= 400 else "outside"
 assert sum(1 for c in cells if c[0] == "TX") == int(v["n_tx"]) and sum(1 for c in cells if c[0] == "RX") == int(v["n_rx"])
 
 part = Part(
@@ -93,8 +95,8 @@ part = Part(
     grade_reason="ESA's project page states the element count (5 TX, 5 RX, interleaved), the element type (a hybrid "
                  "E-H divider feeding a 4-horn cluster), the common-port waveguides (WR-51 TX, WR-34 RX, so those "
                  "cross-sections are exact) and the mass (360-400 g) (S1, S2); no photo, drawing or size is public, so "
-                 "the cell layout, pitches and block size are plausible. The drawn block weighs about 390 g in "
-                 "AlSi10Mg, inside the stated range.",
+                 f"the cell layout, pitches and block size are plausible. The drawn block weighs about {mass_g:.0f} g in "
+                 f"AlSi10Mg, {in_range} the stated range.",
     sources=S, dims=d,
     plausible=["the 5 x 2 checkerboard layout and the 31 mm square cells (S1 says only that TX and RX elements are "
                "interleaved)", "output pitches, the two-level divider routing and the 1.5-3 mm walls",
@@ -109,20 +111,20 @@ part = Part(
          "receive channel among the four horns of a beam's cluster. SWISSto12 and Thales Alenia Space France printed "
          "the ten elements (five transmit, five receive) as one interleaved metal block for ESA, cutting the mass "
          "from about 1.15 kg to 360-400 g (S1).",
-    method="""
+    method=f"""
 1. Stated (S1): 5 TX and 5 RX elements, interleaved; each a hybrid E-H divider, one common port to four horns; common
    ports WR51 (TX) and WR34 (RX); 360-400 g, one SLM part.
 2. Each element is drawn as a two-level divider in its own guide size (S2): the common port enters through the floor,
    splits along X, rises and splits along Y, and four output stubs leave through the top face at a 16 mm (TX) or
    11 mm (RX) pitch (about one wavelength at 20 and 30 GHz).
-3. Ten 31 mm square cells in a 5 x 2 checkerboard (TX and RX alternating), 23.5 mm tall: 155 x 62 x 23.5 mm. The
-   AlSi10Mg mass of this block, about 390 g, sits inside the stated 360-400 g, a check on the envelope, not proof
-   of it.
+3. Ten 31 mm square cells in a 5 x 2 checkerboard (TX and RX alternating), 22 mm tall: 155 x 62 x 22 mm. The
+   AlSi10Mg mass of this block, about {mass_g:.0f} g, is {in_range} the stated 360-400 g: a check on the envelope,
+   not proof of it.
 """,
     section_suggestion="one TX and one RX cell side by side, cut 11 mm tall from the floor (62 x 31 x 11 mm, common "
                        "ports and the first split), on the T3 plate",
     print_note="""
-The block is 155 x 62 x 23.5 mm: longer and deeper than the T3 plate (108 x 47 mm usable) and taller than its 11 mm
+The block is 155 x 62 x 22 mm: longer and deeper than the T3 plate (108 x 47 mm usable) and taller than its 11 mm
 builds. Full-size option: two cells (one TX, one RX) cut 11 mm tall from the floor, which holds the WR-51 and WR-34
 common ports and the first split (6.5 and 4.3 mm tall channels with 1.5-3 mm walls). Ka-band losses need smooth walls
 (roughness well under 1 um); as-printed walls are rougher, so use the print for geometry and powder removal, and

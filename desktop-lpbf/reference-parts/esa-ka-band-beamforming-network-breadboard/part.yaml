@@ -1,115 +1,164 @@
 slug: esa-ka-band-beamforming-network-breadboard
-part: ESA miniaturized Ka-band beam-forming network breadboard (plausible WR-28 1:4 divider tree)
+part: ESA miniaturized Ka-band beam-forming network breadboard (5 TX + 5 RX E-H dividers, WR-51 / WR-34)
 catalog_id: esa-ka-band-beamforming-network-breadboard
-generated_utc: '2026-12-13T03:53:59Z'
+generated_utc: '2026-12-13T08:45:06Z'
 fidelity:
   grade: D
-  reason: S1 is a study summary with no dimensions or figures; the layout is a plausible unit cell (1:4 divider)
-    in standard WR-28.
+  reason: ESA's project page states the element count (5 TX, 5 RX, interleaved), the element type (a hybrid E-H
+    divider feeding a 4-horn cluster), the common-port waveguides (WR-51 TX, WR-34 RX, so those cross-sections are
+    exact) and the mass (360-400 g) (S1, S2); no photo, drawing or size is public, so the cell layout, pitches and
+    block size are plausible. The drawn block weighs about 390 g in AlSi10Mg, inside the stated range.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
-process: LPBF
-material: aluminum (assumed)
+process: LPBF (SLM)
+material: AlSi10Mg
 sources:
   S1:
     title: Miniaturised Ka Band Beam Forming Networks Using Additive Manufacturing Techniques
-    org: ESA
+    org: ESA (ARTES project page; SWISSto12 S.A., Thales Alenia Space - France)
     date: '2021'
     url: https://resilience.esa.int/?p=18496
-    license: copyrighted, cited only (study summary; no figures used)
-    used_for: ESA study of printed Ka-band beam-forming networks (BFN); the breadboard is a printed waveguide network
+    license: copyrighted, cited only (project summary; no figures used)
+    used_for: 'stated: a breadboard of 5 TX and 5 RX BFN elements, interleaved to shrink the footprint; each element
+      a hybrid E-H divider (a 5-port device), each beam made by a cluster of 4 horns, 2 antennas; common ports standard
+      WR51 (TX) and WR34 (RX); SLM, all-metal monolithic; 360-400 g vs about 1.15 kg conventional'
   S2:
-    title: WR-28 rectangular waveguide, standard inner size 7.112 x 3.556 mm
-    org: industry standard
+    title: 'Rectangular waveguide standards: WR-51 (15-22 GHz) inner 12.954 x 6.477 mm; WR-34 (22-33 GHz) inner
+      8.636 x 4.318 mm'
+    org: industry standard (EIA)
     date: n/a
     url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
     license: standard dimensions (cited only)
-    used_for: inner cross-section assumed for Ka band
+    used_for: guide cross-sections of the TX and RX networks
 dimensions:
-  wr_a:
-    value: 7.112
+  tx_a:
+    value: 12.954
     unit: mm
-    source: WR-28 inner width (standard, Ka band)
-    uncertainty: assumed
-  wr_b:
-    value: 3.556
+    source: S2 WR-51 inner width; S1 names WR51 for the TX common port (stated)
+    uncertainty: standard
+  tx_b:
+    value: 6.477
     unit: mm
-    source: WR-28 inner height
-    uncertainty: assumed
-  wall:
-    value: 0.8
+    source: S2 WR-51 inner height
+    uncertainty: standard
+  rx_a:
+    value: 8.636
     unit: mm
-    source: plausible
-    uncertainty: +-0.3
-  block_len:
-    value: 80.0
+    source: S2 WR-34 inner width; S1 names WR34 for the RX common port (stated)
+    uncertainty: standard
+  rx_b:
+    value: 4.318
     unit: mm
-    source: plausible
-    uncertainty: +-30
-  out_pitch:
-    value: 10.0
-    unit: mm
-    source: plausible output spacing (about 1 free-space wavelength at 30 GHz)
-    uncertainty: +-3
+    source: S2 WR-34 inner height
+    uncertainty: standard
+  n_tx:
+    value: 5
+    unit: count
+    source: S1 (stated)
+    uncertainty: exact
+  n_rx:
+    value: 5
+    unit: count
+    source: S1 (stated)
+    uncertainty: exact
   n_out:
     value: 4
     unit: count
-    source: 'plausible: a 1:4 divider as the unit cell of a BFN'
-    uncertainty: unknown
-  flange:
-    value: 19.0
+    source: 'S1: each beam from a cluster of 4 horns, each element a 5-port E-H divider (stated)'
+    uncertainty: exact
+  tx_pitch:
+    value: 16.0
     unit: mm
-    source: assumed WR-28 flange (UG-599/U-class), 19 mm square, 4 holes
-    uncertainty: assumed
+    source: 'est.: TX output pitch, about one wavelength at 19-20 GHz and room for WR-51 side by side'
+    uncertainty: +-3
+  rx_pitch:
+    value: 11.0
+    unit: mm
+    source: 'est.: RX output pitch, about one wavelength at 28-30 GHz'
+    uncertainty: +-2
+  cell:
+    value: 31.0
+    unit: mm
+    source: 'est.: square cell per element (TX divider plus 1 mm walls); RX cells drawn the same size so the two
+      kinds interleave as a checkerboard'
+    uncertainty: +-5
+  height:
+    value: 22.0
+    unit: mm
+    source: 'est.: floor, first split, second splits and output stubs stacked with 1.5-3 mm walls; chosen with the
+      cell size so the block''s mass falls in S1''s 360-400 g'
+    uncertainty: +-5
+  floor:
+    value: 3.0
+    unit: mm
+    source: 'est.: floor around the common ports (flange face)'
+    uncertainty: +-1
+  web:
+    value: 1.5
+    unit: mm
+    source: 'est.: wall between the two divider levels'
+    uncertainty: +-0.5
+  mass_stated:
+    value: 380.0
+    unit: g
+    source: 'S1: 360-400 g (stated); the model''s AlSi10Mg mass is checked against it'
+    uncertainty: +-20
 plausible_features:
-- WR-28 guide, a 1:4 H-plane T-junction tree, output spacing, wall, block size, mounting holes
+- the 5 x 2 checkerboard layout and the 31 mm square cells (S1 says only that TX and RX elements are interleaved)
+- output pitches, the two-level divider routing and the 1.5-3 mm walls
+- the output guides drawn in the same size as each element's common port
+- AlSi10Mg (S1 says all-metal, SLM)
 pins_down:
-- Ka band and printed (additive) waveguide beam-forming networks are the subject of the ESA study (S1)
+- 5 TX and 5 RX elements, interleaved, each a 5-port hybrid E-H divider feeding 4 horns (S1)
+- common ports WR-51 (TX) and WR-34 (RX) (S1), so 12.954 x 6.477 mm and 8.636 x 4.318 mm (S2)
+- mass 360-400 g against about 1.15 kg conventional; one monolithic SLM part (S1)
 still_guessed:
-- 'everything geometric: layout, guide, layers, material, mass'
+- the real layout and envelope
+- the output interfaces to the horns
+- mounting features
 model:
   bbox_mm:
-  - 80.0
-  - 44.712
-  - 5.16
-  volume_mm3: 12915.5
+  - 155.0
+  - 62.0
+  - 22.0
+  volume_mm3: 146121.5
   valid_solid: true
-  mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 34.5
-  stl_triangles: 1552
+  mass_g_in_original_material: 390.1
+  mass_g_in_AlSi10Mg: 390.1
+  stl_triangles: 1772
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.0512
+      scale: 0.5
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 80.0
-      - 44.71
-      height_mm: 5.16
-      fits_full_size: true
+      - 155.0
+      - 62.0
+      height_mm: 22.0
+      fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.3906
-      up_axis: z
-      footprint_dia_mm: 91.65
-      height_mm: 5.16
+      scale: 0.2287
+      up_axis: y
+      footprint_dia_mm: 156.55
+      height_mm: 62.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.2595
+      scale: 0.1329
       up_axis: y
-      footprint_dia_mm: 80.17
-      height_mm: 44.71
+      footprint_dia_mm: 156.55
+      height_mm: 62.0
       fits_full_size: false
   margin_mm: 2.0
-  fits_full_size_on:
-  - T3 (112 x 51 mm, 11 mm tall)
+  fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 1.0
+  best_scale: 0.5
   fine_features:
   - none flagged
-  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+  verdict: does not fit full size; best is 0.5x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: esa-ka-band-beamforming-network-breadboard.step
   stl: esa-ka-band-beamforming-network-breadboard.stl
   render: render.png
-section_suggestion: the whole divider (80 x 45 x 5.2 mm) at full size on the T3 plate
+section_suggestion: one TX and one RX cell side by side, cut 11 mm tall from the floor (62 x 31 x 11 mm, common
+  ports and the first split), on the T3 plate

@@ -66,7 +66,7 @@ def main():
             L += ["", f"## {sysc}", "", f"{n} parts.", ""]
         m = d["model"]
         srcs = d.get("sources") or {}
-        links = " · ".join(f"[{sid}]({s.get('url', '')}) {re.sub(r'[\[\]|]', '', s.get('title', ''))[:90]}"
+        links = " · ".join(f"[{sid}]({re.sub(r'^\.\./', '', s.get('url', ''))}) {re.sub(r'[\[\]|]', '', s.get('title', ''))[:90]}"
                            for sid, s in srcs.items() if s.get("url"))
         proc = r.get("process", d.get("process", ""))
         L += [f"### {d['part']}", "",
