@@ -1,0 +1,200 @@
+slug: nasa-rdre-v1-thrust-chamber
+part: NASA 7K lbf RDRE, variant 1 thrust chamber (outer body, inner body, 30 deg plug)
+catalog_id: nasa-rdre-v1-v2-thrust-chamber-grcop
+generated_utc: '2026-12-13T03:43:18Z'
+fidelity:
+  grade: B
+  reason: the gas-side geometry (bore, gap, face-to-throat, length, expansion ratio) is stated in S1 Table 1; the
+    outside (wall, flange, bosses) is scaled from S1 Fig. 4 (C); internal channels are plausible (D).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-84
+sources:
+  S1:
+    title: Current State of NASA Continuously Rotating Detonation Cycle Engine Development (AIAA paper)
+    org: NASA Marshall Space Flight Center, IN Space LLC, Purdue University
+    date: '2022'
+    url: https://ntrs.nasa.gov/citations/20220018157
+    license: US government work, NTRS determination GOV_PERMITTED (public use permitted)
+    used_for: Table 1 chamber geometry; Fig. 4 exploded CAD of V1 (MER05415-001); Tables 3-4 hot-fire record
+  S2:
+    title: NASA's Rotating Detonation Rocket Engine Development
+    org: NASA Marshall Space Flight Center
+    date: '2025'
+    url: https://ntrs.nasa.gov/citations/20250000643
+    license: NASA technical report (cited only)
+    used_for: later 10K lbf hardware and 1250 psia subscale test, for context
+dimensions:
+  inner_body_dia:
+    value: 141.986
+    unit: mm
+    source: S1 Table 1 (stated 5.59 in)
+    uncertainty: +-0.005 in (3 decimals printed)
+  annulus_gap:
+    value: 8.382
+    unit: mm
+    source: S1 Table 1 (stated 0.33 in)
+    uncertainty: +-0.005 in
+  face_to_throat:
+    value: 69.4944
+    unit: mm
+    source: S1 Table 1, L' (stated 2.736 in)
+    uncertainty: +-0.0005 in
+  overall_length:
+    value: 208.7372
+    unit: mm
+    source: S1 Table 1 (stated 8.218 in)
+    uncertainty: +-0.0005 in
+    note: taken as injector face to plug tip
+  expansion_ratio:
+    value: 5.0
+    unit: '-'
+    source: S1 Table 1
+    uncertainty: +-0.05
+    note: 'check: pi/4*Do^2 / annulus area = 5.00 with Do = Di + 2 gap'
+  plug_half_angle:
+    value: 30.0
+    unit: deg
+    source: S1 Table 3 part name 'Aerospike 30 Cone' (MER05419), read as a 30 deg half angle; Fig. 4 cone length
+      about 0.9 x its base diameter agrees
+    uncertainty: +-3 deg
+  outer_wall:
+    value: 13.97
+    unit: mm
+    source: Fig. 4 of S1, scaled from the 6.25 in bore
+    uncertainty: +-0.15 in
+  flange_od:
+    value: 234.95
+    unit: mm
+    source: Fig. 4 of S1, flange OD about 1.5 x the bore
+    uncertainty: +-0.5 in
+  flange_thk:
+    value: 10.16
+    unit: mm
+    source: Fig. 4 of S1
+    uncertainty: +-0.1 in
+  flange_bolts:
+    value: 16
+    unit: count
+    source: Fig. 4 of S1, 8-9 holes visible on the near half
+    uncertainty: +-2
+  bolt_hole:
+    value: 9.906
+    unit: mm
+    source: 'est.: clearance for 3/8 in bolts'
+    uncertainty: +-0.05 in
+  boss_count:
+    value: 16
+    unit: count
+    source: Fig. 4 of S1, calorimeter manifold blocks round the outer body
+    uncertainty: +-2
+  boss_w:
+    value: 13.97
+    unit: mm
+    source: Fig. 4 of S1
+    uncertainty: +-0.15 in
+  boss_h:
+    value: 11.43
+    unit: mm
+    source: Fig. 4 of S1
+    uncertainty: +-0.15 in
+  inner_bore:
+    value: 78.74
+    unit: mm
+    source: Fig. 4 of S1, bore about 0.55 x the inner body OD
+    uncertainty: +-0.3 in
+  chan_count_outer:
+    value: 96
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  chan_count_inner:
+    value: 80
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  chan_w:
+    value: 1.0
+    unit: mm
+    source: plausible (typical of LPBF GRCop chambers), not published
+    uncertainty: unknown
+  chan_h:
+    value: 2.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+plausible_features:
+- 'coolant channels in the outer and inner bodies (count, 1 x 2 mm section, 1 mm hot wall): S1 says the bodies are
+  channel-cooled (calorimeter outer body; inner body water-cooled) but shows no section'
+- the inner body running 0.64 in past the throat plane before the cone starts, so that the plug tip falls at the
+  stated overall length
+pins_down:
+- 'annulus: inner body 5.59 in, outer bore 6.25 in (derived), gap 0.33 in'
+- 'throat at the annulus exit: area 6.14 in^2; with L* = 2.9 in this gives a chamber volume of 17.8 in^3 against
+  the 17.8 in^3 stated (S1)'
+- 'expansion ratio of the plug: pi/4 Do^2 / At = 5.00, matching the stated 5.0, so the external expansion ends at
+  the outer body''s bore'
+- face to throat 2.736 in and overall length 8.218 in
+still_guessed:
+- outer wall thickness, flange OD and thickness, bolt count, manifold boss count and size (Fig. 4 is a perspective
+  render with no scale)
+- the inner body's bore
+- the injector (MER05650, Alloy 718 or GRCop-42) is not drawn
+model:
+  bbox_mm:
+  - 235.607
+  - 234.95
+  - 210.837
+  volume_mm3: 2343787.2
+  valid_solid: true
+  mass_g_in_original_material: 20648.8
+  mass_g_in_AlSi10Mg: 6257.9
+  stl_triangles: 6297
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0527
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 234.95
+      - 234.29
+      height_mm: 208.74
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0719
+      up_axis: z
+      footprint_dia_mm: 234.95
+      height_mm: 208.74
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0719
+      up_axis: z
+      footprint_dia_mm: 234.95
+      height_mm: 208.74
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0719
+  fine_features:
+  - 'smallest wall 0.0719 mm at 0.0719 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0719 mm at 0.0719 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0719x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-rdre-v1-thrust-chamber.step
+  stl: nasa-rdre-v1-thrust-chamber.stl
+  render: render.png
+section_suggestion: a 10 mm-tall, 100 mm-long arc of the outer body's channel wall (bore radius 79.4 mm) on the
+  T3 plate
+committed_images:
+- file: ref-ntrs-20220018157-fig4.png
+  source: S1
+  license: US government work, public use permitted (NTRS GOV_PERMITTED)
+  shows: S1 Fig. 4, the V1 chamber assembly per MER05415-001, exploded

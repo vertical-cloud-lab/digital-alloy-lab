@@ -91,6 +91,11 @@ class Part:
     min_hole: float | None = None  # smallest designed channel or hole (mm, full scale)
     section_axis: str = "y"  # plane normal for the half-section render
     section_at: float | None = None  # plane position along section_axis (default: bbox center)
+    method: str = ""  # how the geometry was derived (markdown)
+    print_note: str = ""  # what to print on FT-1: scale, section, orientation (markdown)
+    section_suggestion: str = ""  # one line for the catalog: a full-size section that fits FT-1
+    images: list = field(default_factory=list)  # committed reference images: (file, source id, license, what)
+    role: str = ""  # one-line system role, for the page header
     view: tuple = (1, -1, 0.8)  # isometric view direction
     notes: str = ""
 
@@ -328,7 +333,9 @@ def render(part: Part, stl_path, cut_stl_path, png_path, subtitle, cut_plane=Non
         y0 = img.shape[0] - 30
         ax.plot([30, 30 + px], [y0, y0], color="#222222", lw=3)
         ax.text(30 + px / 2, y0 - 12, f"{L:g} mm", ha="center", va="bottom", fontsize=9, color="#222222")
-    fig.suptitle(f"{part.name}\n{subtitle}", fontsize=10.5)
+    import textwrap
+    title = "\n".join(textwrap.wrap(part.name, 95) + textwrap.wrap(subtitle, 120))
+    fig.suptitle(title, fontsize=10)
     fig.tight_layout()
     fig.savefig(png_path, facecolor="white")
     plt.close(fig)
@@ -417,8 +424,64 @@ def finish(part: Part, shape: cq.Workplane, here: Path, tol=0.05, angtol=0.2, se
     }
     if part.notes:
         rec["notes"] = part.notes
+    if part.section_suggestion:
+        rec["section_suggestion"] = part.section_suggestion
+    if part.images:
+        rec["committed_images"] = [{"file": f, "source": sid, "license": lic, "shows": what} for f, sid, lic, what in part.images]
     rec = _plain(rec)
     (here / "part.yaml").write_text(yaml.safe_dump(rec, sort_keys=False, allow_unicode=True, width=110))
+    write_md(part, rec, here)
     print(part.slug, "bbox", rec["model"]["bbox_mm"], "vol", rec["model"]["volume_mm3"], "valid",
           rec["model"]["valid_solid"], "|", fit["verdict"])
     return rec
+
+
+def write_md(part: Part, rec: dict, here: Path):
+    """RECONSTRUCTION.md for one part, in the layout of autonomous-cnt-growth's
+    cad/library/kurt-j-lesker/RECONSTRUCTION.md: sources, method, dimensions with uncertainty, what the evidence
+    pins down, what is still guessed, and (here) the FT-1 fit."""
+    L = [f"# {part.name}: reconstruction", ""]
+    if part.role:
+        L += [part.role, ""]
+    L += [f"Catalog row `{part.catalog_id}` in [`../catalog.md`](../catalog.md). Process {part.process}, material "
+          f"{part.material}. **Fidelity {part.grade}**: {part.grade_reason}", "",
+          "Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), "
+          f"[`{part.slug}.step`]({part.slug}.step), [`{part.slug}.stl`]({part.slug}.stl), [`part.yaml`](part.yaml), "
+          "[`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.", "",
+          "![render](render.png)", "", "## Sources", "", "| Id | Source | License | Used for |", "|---|---|---|---|"]
+    for s_ in part.sources:
+        L.append(f"| {s_.id} | [{s_.title}]({s_.url}) ({s_.org}, {s_.date}) | {s_.license} | {s_.used_for} |")
+    if part.images:
+        L += ["", "Committed reference images (public domain or openly licensed only):", ""]
+        for f, sid, lic, what in part.images:
+            L.append(f"- [`{f}`]({f}): {what} ({sid}; {lic})")
+    L += ["", "No third-party image that is not public domain or openly licensed is committed; such sources are "
+          "cited above by link and figure.", ""]
+    if part.method:
+        L += ["## Method", "", part.method.strip(), ""]
+    L += ["## Dimensions", "", "| Dimension | Value | Source | Uncertainty |", "|---|---|---|---|"]
+    for k, d in part.dims.items():
+        val = f"{d.value:g} {d.unit}" if isinstance(d.value, (int, float)) else f"{d.value} {d.unit}"
+        L.append(f"| `{k}` | {val} | {d.source}{(' — ' + d.note) if d.note else ''} | {d.unc} |")
+    if part.pins_down:
+        L += ["", "## What the evidence pins down", ""] + [f"- {x}" for x in part.pins_down]
+    if part.still_guessed or part.plausible:
+        L += ["", "## Still guessed", ""] + [f"- {x}" for x in part.still_guessed] + \
+             [f"- **Plausible, not from evidence:** {x}" for x in part.plausible]
+    m = rec["model"]
+    fit = rec["ft1"]
+    L += ["", "## Model and FT-1", "",
+          f"- Bounding box {m['bbox_mm'][0]:.1f} × {m['bbox_mm'][1]:.1f} × {m['bbox_mm'][2]:.1f} mm, volume "
+          f"{m['volume_mm3'] / 1000:.1f} cm³ ({m['mass_g_in_original_material']} g in {part.material} by handbook "
+          f"density; {m['mass_g_in_AlSi10Mg']} g in AlSi10Mg), valid solid: {m['valid_solid']}.",
+          f"- **FT-1:** {fit['verdict']}."]
+    for bed, r in fit["beds"].items():
+        L.append(f"  - {bed}: largest scale {r['scale']:.3g} (up axis {r['up_axis']}, height {r['height_mm']} mm)")
+    L.append("- Fine features: " + "; ".join(fit["fine_features"]))
+    if part.section_suggestion:
+        L.append(f"- Full-size section that fits: {part.section_suggestion}")
+    if part.print_note:
+        L += ["", "## Printing it on FT-1", "", part.print_note.strip()]
+    if part.notes:
+        L += ["", "## Notes", "", part.notes.strip()]
+    (here / "RECONSTRUCTION.md").write_text("\n".join(L) + "\n")
