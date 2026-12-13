@@ -44,8 +44,8 @@ constants are given as published.
    - The same check matches the MX120 to the maker's dental LM-M100D (700 × 700 × 1300 mm, 180 kg) and the MX150 to
      its LM-M150, by specs only ([section 1](#1-the-maker-and-its-small-machines)).
 3. **The maker lists the LM-M100D Lite at US$18,000 FOB China** for one to three units (120,251 CNY at the ECB rate of
-   2026-12-11), on its own Alibaba.com store, read five times today, the last at 07:43 UTC [prices 11, 31; lead 1, 9,
-   12]. That listing gives a 1-year warranty with free parts and online support, and names no installation or training.
+   2026-12-11), on its own Alibaba.com store, read six times today, the last at 08:04 UTC [prices 11, 31; lead 1, 9, 12,
+   15]. That listing gives a 1-year warranty with free parts and online support, and names no installation or training.
    Mastrex lists the MX100 at $39,000, which includes installation, training, transport and a 2-year warranty. The
    maker's Made-in-China showroom asks as little as US$15,000 for a listing it describes with a 200 W laser, which would
    cut the all-in by about $5,500 [prices 117] ([`out/landed.md`](out/landed.md)). No other seller showing a Tianhong
@@ -289,10 +289,12 @@ T/T or L/C payment and a 1–3 month lead time [prices 16].
   way, $15,000 would cut the all-in by about $5,500, to $44,500 ([`out/landed.md`](out/landed.md)). The showroom
   lists FOB, CFR, CIF, CPT and EXW terms and a lead time of one month off-season, 1–3 months in peak season
   [prices 119].
-- **Re-read later.** At 05:58 and 07:43 UTC, about 1.5 to 4 hours after the first reads, the maker's six Alibaba
+- **Re-read later.** At 05:58, 07:43 and 08:04 UTC, about 1.5 to 4.3 hours after the first reads, the maker's Alibaba
   listings, its Made-in-China showroom and Mastrex's MX100 page and October catalogs were re-read, and no price had
-  changed [lead 9–14]. The showroom still had no LM-M100D Gen.2 listing [lead 13]; the Alibaba re-reads opened only
-  the six listings.
+  changed [lead 9–17]. The last pass added the second Alibaba TH-M150 listing and the other two Made-in-China TH-M150
+  listings, so every live listing in the table has been re-read at least once [lead 15, 16]; the SourceReady capture and
+  the April catalog are dated documents. The showroom still had no LM-M100D Gen.2 listing [lead 13, 16]; the Alibaba
+  re-reads opened only the listings.
 - **Asks, not sale prices.** The Alibaba store, which also sells the maker's laser welders, markers and cutters,
   shows an online revenue band of "$50K-$100K" [prices 81]. A TH-M150 listing at $4,000 looks like a placeholder
   [prices 80, 81]. No listing date is shown.
@@ -976,7 +978,8 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
   fixes are in.
 - **The lead's own reads** are the `[lead n]` rows: the 3DPrint.com article; the maker's price and machine size and
   Mastrex's size, re-read at 04:01–04:02 UTC as cross-checks; the Lunar New Year dates; a Tech-Labs page; two archive
-  reads of Mastrex's site at 05:33 UTC; and two re-reads of the live listings and catalogs, at 05:58 and 07:43 UTC.
+  reads of Mastrex's site at 05:33 UTC; and three re-reads of the live listings and catalogs, at 05:58, 07:43 and 08:04
+  UTC.
 - **Quotes.** Chinese text is quoted verbatim from the page as fetched (not from a model's summary), with an English
   translation beside it. [`reads.csv`](reads.csv) has every page read: its time, how it was read, the result, what it
   showed, and the quote and translation.
