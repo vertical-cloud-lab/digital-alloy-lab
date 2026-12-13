@@ -6,7 +6,7 @@ Built with `ft_model.build('FT-1', bed='t3', gas_loop=True)`; the default model 
 
 | parts | build_s | checks_s | interference_s | clashes | contacts | routes | routes_failing | loop_nuts | loop_nuts_blocked | loop_backups_blocked | loop_by_hand | loop_by_hand_blocked | loop_bench | loop_bench_blocked_in_place |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 59 | 82 | 44 | 9 | 0 | 76 | 4 | 0 | 0 | 0 | 0 | 17 | 0 | 6 | 1 |
+| 59 | 81 | 43 | 9 | 0 | 76 | 4 | 0 | 0 | 0 | 0 | 17 | 0 | 6 | 1 |
 
 ## Parts
 
@@ -146,7 +146,7 @@ Designed contacts: 76 (KF joints, threads, welds; `LOOP_JOINTS` and ft_checks' J
 ## Not drawn
 
 - The 3/4 in. supply line from the dryer's guard filter back to the box's feed, and the 3/8 in. tee in the feed line just outside the left wall's bulkhead (gv_model.FEED, y -87.8, z 8) that it would join through a 3/4 x 3/8 reducer: no route through the frame was found in this pass. The probed free space: the bench's back strip (y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's light port above. The guard filter's outlet is drawn and named; the line starts there.
-- The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn; the second would lie beside it on its own cradle with a KF-25 tee before and after it, between the two ball valves.
+- The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn. The second fits stacked above it, on a riser from the cradle, with a KF-25 tee before and after the pair, between the two ball valves: the model has nothing in x 760-930, y 400-545, z -100 to +120, and the bench runs to x 963. Beside it there is no room: toward +x is past the bench's edge, and toward -x is the return line.
 - The two pressure switches (G11h, Dwyer 1910 class): LOOP_FLOW_OK across the nozzle (taps on the supply line just before the box and on the box) and BOX_P_OK from the box to the room. Not placed: the supply line they tap isn't drawn.
 - G-06 (the exhaust OX-6) stays where it was, facing the place the HEPA's discharge was; in the loop it belongs at the vent's discharge (the CB75's outlet, to the hood).
 - The vent's hose from the CB75 to the hood, and the make-up's needle valve and 0.5-5 L/min flowmeter (G11i).

@@ -171,7 +171,10 @@ are ISO 1609 class sizes, not read from a maker's table (grade D).
   feed line outside the left wall's bulkhead is drawn: no route through the frame was found. The bench's back strip
   is clear, but the left side of the box is blocked by the frame's brackets and braces, the feed bulkhead and MON2's
   light port.
-- **The second HEPA in parallel** (G11d), the design point in loop.md.
+- **The second HEPA in parallel** (G11d), the design point in loop.md. It fits stacked above the drawn housing, on
+  a riser from the cradle, with a KF-25 tee before and after the pair: the model has nothing in x 760-930,
+  y 400-545, z -100 to +120, and the bench runs to x 963. Beside it, toward +x is past the bench's edge and toward
+  -x is the return line.
 - **The two pressure switches** (G11h).
 - **G-06's move** to the vent's discharge.
 - **The vent's hose to the hood.**

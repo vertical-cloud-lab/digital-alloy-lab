@@ -58,8 +58,10 @@ NOT_DRAWN = [
     "(y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left "
     "side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's "
     "light port above. The guard filter's outlet is drawn and named; the line starts there.",
-    "The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn; the second "
-    "would lie beside it on its own cradle with a KF-25 tee before and after it, between the two ball valves.",
+    "The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn. The second "
+    "fits stacked above it, on a riser from the cradle, with a KF-25 tee before and after the pair, between the two "
+    "ball valves: the model has nothing in x 760-930, y 400-545, z -100 to +120, and the bench runs to x 963. Beside "
+    "it there is no room: toward +x is past the bench's edge, and toward -x is the return line.",
     "The two pressure switches (G11h, Dwyer 1910 class): LOOP_FLOW_OK across the nozzle (taps on the supply line just "
     "before the box and on the box) and BOX_P_OK from the box to the room. Not placed: the supply line they tap isn't "
     "drawn.",
