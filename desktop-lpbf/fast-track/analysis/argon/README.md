@@ -23,7 +23,7 @@ to 100 ppm and the cool-down included.
 | E | B with a 3 mm slot | 15-16 | 250-260 / 380-390 | about $500 | about 1 week | as A | **rejected**: 0.144 Pa, over the 0.118 Pa lift threshold |
 | F | One bar at a time, across the flow (three runs) | 18-20 | 280-320 / 430-490 | $0 | 5.7 h of machine time a set | as A | **rejected**: no saving |
 | G | One bar at a time, along the flow: a 29 × 8 mm slot at 41-45 L/min (three runs) | 9-11 | 140-170 / 210-260 | about $500 (a new stack) | about 1 week; 5.7 h a set | as A | as A; shear at the lift threshold |
-| H | B with low flow whenever the laser is off, real switching times | 20-21 (23-24 without) | 320-330 / 490-510 | $0 (`ftctl`) | a bench test of the sheet's return | as A | as A |
+| H | B with low flow whenever the laser is off, real switching times | 20-21 (23-24 without) | 330 / 500-510 | $0 (`ftctl`) | a bench test of the sheet's return | as A | as A |
 | I | B from a 180 L liquid cylinder | 19 | about $210 at 4 builds a month, $160 at 8 | $0 (rented) | about 1 week; EHS's O₂-deficiency review | as A | 138 std m³ in one vessel in the room, venting about 1.8 std m³ a day |
 | J | Partial recirculation with an ejector | 6-9 | 90-140 / 140-210 | $1,500-3,000 | 1-3 weeks | O₂ <6 ppm, H₂O 4-10 ppm | 26-38 L/min to the exhaust; no moving parts |
 | K | **The loop, with Becker's gas-tight side-channel blower and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,500-10,500** | blower: quote; the rest 1-2 weeks; after the first print | O₂ 9-48 ppm; H₂O 2-3 ppm with the dryer (32-117 without) | 2 L/min to the exhaust; see §3.4. A dust hazard analysis first (§3.6) |
@@ -409,14 +409,14 @@ Until both exist, 2.5 m/s stands.
   ([`cad/vendor/gas-vacuum/gv_loop.py`](../../cad/vendor/gas-vacuum/gv_loop.py), its section in that folder's
   README, and `out/loop.md`). Every state builds as before with the flag off.
   - Drawn: the trap in the CB75's place, a ball valve, the 1 in. return, the HEPA moved to the bench's right end,
-    the second valve, the vent tee with the CB75 on it, the cooler, the canned blower in its DN100 can, and the
-    check valve.
+    the second valve, the vent tee with the CB75 on it, the cooler, the canned blower in its DN100 can, the check
+    valve, and the dryer standing above it with its guard filter.
   - No clashes with the rest of the model; every bend and hand clearance passes.
   - The cooler fits only 0.96 m of tube. That still holds the blower's inlet at 31-38 °C.
   - Not drawn:
     - the supply line to the nozzle (no route past the box's left side was found: the frame's brackets and braces,
       the feed bulkhead and MON2's light port are in the way);
-    - the dryer, the second HEPA and the switches.
+    - the second HEPA, the switches, and the canned blower's after-cooler.
 
 ## 7. Rerun
 

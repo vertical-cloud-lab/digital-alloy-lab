@@ -5,7 +5,7 @@ topology and sizes are analysis/argon/loop.py's:
 
     box -> collector -> exhaust lines and the 3/4 in. tee -> settling trap -> ball valve -> HEPA -> ball valve
         -> tee: vent check valve (the CB75, moved here) to the hood -> cooler under a 120 mm fan -> canned blower
-        -> low-crack check valve -> 3/4 in. supply line -> the box's feed
+        -> low-crack check valve -> dryer (3A sieve) -> guard filter -> 3/4 in. supply line -> the box's feed
 
 This file holds the loop's own parts (each with ``GP_.src()``; they register only when the loop is built, so
 FIDELITY.md, written from the default model's sources, is unchanged), the layout ``gv_model.box_exhaust_outside(...,
@@ -52,12 +52,12 @@ TUBE_1 = dict(od=25.4, wall=1.65)        # 1 in. x 0.065 in. (the KF-25 stubs' o
 TUBE_125 = dict(od=31.75, wall=1.65)     # 1-1/4 in. x 0.065 in. (the cooler)
 
 NOT_DRAWN = [
-    "The 3/4 in. supply line from the blower's check valve back to the box's feed, and the 3/8 in. tee in the feed "
+    "The 3/4 in. supply line from the dryer's guard filter back to the box's feed, and the 3/8 in. tee in the feed "
     "line just outside the left wall's bulkhead (gv_model.FEED, y -87.8, z 8) that it would join through a 3/4 x 3/8 "
     "reducer: no route through the frame was found in this pass. The probed free space: the bench's back strip "
     "(y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left "
     "side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's "
-    "light port above. The check valve's outlet is drawn and named; the line starts there.",
+    "light port above. The guard filter's outlet is drawn and named; the line starts there.",
     "The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn; the second "
     "would lie beside it on its own cradle with a KF-25 tee before and after it, between the two ball valves.",
     "The two pressure switches (G11h, Dwyer 1910 class): LOOP_FLOW_OK across the nozzle (taps on the supply line just "
@@ -68,9 +68,9 @@ NOT_DRAWN = [
     "The vent's hose from the CB75 to the hood, and the make-up's needle valve and 0.5-5 L/min flowmeter (G11i).",
     "The T3 nozzle's feed: loop.md says its present Ø7 feed adds about 5.3 kPa at 110 L/min, so the loop's nozzle "
     "needs a 1/2 in. or larger feed (PR 397's new stacks take it). The inside of the box is not redrawn.",
-    "The dryer and its guard filter (G11k), which loop.py added after Edison's review: a 6 in. column of 3A molecular "
-    "sieve about 250 mm long on the check valve's outlet, so it starts the supply line; and the canned blower's "
-    "after-cooler before it.",
+    "The canned blower's after-cooler (a second G11e coil, which loop.py sizes: 31-42 C at the dryer instead of 41-68 C), "
+    "between the can and the dryer. The bench's right end has no room for another 1.5 m coil under the blower; the "
+    "free space above the check valve, beside the dryer, or a finned can are the places to look.",
 ]
 
 # Contacts by design, for the interference check of the loop variant (the default model's JOINTS are untouched)
@@ -177,6 +177,51 @@ def loop_check(L=110.0, d=50.0):
               {"a": Port((0, 0, 0), (0, 0, -1), "kf", 25), "b": Port((0, 0, L), (0, 0, 1), "kf", 25)}, [])
 
 
+GP_.src("loop_dryer", vendor="class (6 in. tri-clamp sanitary fittings, 316L) + lab supplier (3A sieve)",
+        pn="dryer: a 6 in. tri-clamp spool 250 long, two end caps with 3/4 in. ports and KF-25 weld stubs, two clamps and "
+        "FKM gaskets, two 316 mesh screens, 2.5 kg of 3A molecular sieve beads (8x12 mesh)", grade="D", read=READ,
+        url="", price="parts.csv G11k", dims="estimate: 6 in. sanitary tube Ø152.4 x 2.1 (ASME BPE), ferrule flanges and "
+        "caps Ø166.6, the clamps Ø190 x 22; the 200 mm bed in the 250 mm spool (analysis/argon/loop.py DRYER_PICK)",
+        license="our geometry")
+
+
+def loop_dryer(L=250.0, Ls=30.0, r_t=76.2, w=2.1, r_f=83.3, h_f=12.0, t_c=9.5, bed=200.0):
+    """'a' (in) at z 0 facing -z, 'b' (out) at the top facing +z: KF-25 stubs on two tri-clamp end caps, the flow up
+    through the bed between two screens."""
+    z0, z1 = Ls + t_c, Ls + t_c + L                        # the spool's faces
+    zt = z1 + t_c + Ls
+    fa = VP.kf_weld_stub(25, Ls).rotate(V(0, 0, 0), V(1, 0, 0), 180)
+    fb = VP.kf_weld_stub(25, Ls).translate(V(0, 0, zt))
+    bore = cyl(r_t - w, (0, 0, z0 - 1.0), (0, 0, 1), L + 2.0)
+    spool = fuse([cyl(r_t, (0, 0, z0), (0, 0, 1), L), cyl(r_f, (0, 0, z0), (0, 0, 1), h_f),
+                  cyl(r_f, (0, 0, z1 - h_f), (0, 0, 1), h_f)]).cut(bore)
+    caps = fuse([cyl(r_f, (0, 0, Ls), (0, 0, 1), t_c), cyl(r_f, (0, 0, z1), (0, 0, 1), t_c), fa, fb])
+    for z in (Ls - 1.0, z1 - 1.0):
+        caps = caps.cut(cyl(11.05, (0, 0, z), (0, 0, 1), t_c + 2.0))
+    clamps = fuse([cyl(95.0, (0, 0, za), (0, 0, 1), t_c + h_f).cut(cyl(r_f + 0.5, (0, 0, za - 1.0), (0, 0, 1),
+                                                                      t_c + h_f + 2.0))
+                   for za in (Ls, z1 - h_f)])
+    zb0 = z0 + (L - bed) / 2
+    sieve = cyl(r_t - w - 0.5, (0, 0, zb0), (0, 0, 1), bed)
+    screens = fuse([cyl(r_t - w - 0.5, (0, 0, zb0 - 1.0), (0, 0, 1), 1.0), cyl(r_t - w - 0.5, (0, 0, zb0 + bed), (0, 0, 1), 1.0)])
+    return GP("loop_dryer", {"spool": spool, "end_caps": caps, "clamps": clamps, "sieve_bed": sieve, "screens": screens},
+              {"spool": GP_.SS, "end_caps": GP_.SS, "clamps": GP_.SS_D, "sieve_bed": GP_.CREAM, "screens": GP_.SS_D},
+              {"a": Port((0, 0, 0), (0, 0, -1), "kf", 25), "b": Port((0, 0, zt), (0, 0, 1), "kf", 25)}, [])
+
+
+GP_.src("loop_guard", vendor="class (sintered 316L or a 0.3 um cartridge, KF-25 ends)", pn="the dryer's guard filter, "
+        "3/4 in.", grade="D", read=READ, url="", price="parts.csv G11k", dims="estimate: Ø60 x 100 body between two "
+        "KF-25 weld stubs, 140 face to face", license="our geometry")
+
+
+def loop_guard(L=140.0, d=60.0):
+    """'a' (in) at z 0 facing -z, 'b' (out) at z L facing +z."""
+    fa = VP.kf_weld_stub(25, 20.0).rotate(V(0, 0, 0), V(1, 0, 0), 180)
+    fb = VP.kf_weld_stub(25, 20.0).translate(V(0, 0, L))
+    return GP("loop_guard", {"filter": fuse([cyl(d / 2, (0, 0, 20.0), (0, 0, 1), L - 40.0), fa, fb])}, {"filter": GP_.SS},
+              {"a": Port((0, 0, 0), (0, 0, -1), "kf", 25), "b": Port((0, 0, L), (0, 0, 1), "kf", 25)}, [])
+
+
 GP_.src("micronel_u65hn", vendor="Micronel AG", pn="U65HN-024KS-6 radial blower (24 V BLDC, Hall sensors, NTC)",
         grade="B", read=READ, url="https://inelso.ru/upload//specs/U65HN.pdf (a copy of Micronel's spec, rev. 02, "
         "2021-04-20)", price="parts.csv G11a",
@@ -270,7 +315,7 @@ def fan_120():
 
 
 GP_.src("loop_made", vendor="made (6061 and 304)", pn="the loop's stands (the cooler's clips, the fan's bracket, the "
-        "blower can's saddle) and the cooler's 1-1/4 x 1 in. butt-weld reducers", grade="made", read=READ, url="", price="shop stock",
+        "blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers", grade="made", read=READ, url="", price="shop stock",
         dims="drawn here", license="ours")
 
 
@@ -393,8 +438,31 @@ def loop_return(lay, zb, mc):
     po2 = can.ports["out"]
     _joint(lay, "Loop: blower can to the check valve", po2, wing=(1, 0, 0))
     ck = loop_check().at_port("a", po2.p, tuple(-np.array(po2.d)))
-    lay.part("Loop: supply check valve, 3/4 in. low-crack, KF-25 (class); the 3/4 in. supply line starts at its "
-             "outlet (not drawn)", ck, "G11f")
+    lay.part("Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)", ck, "G11f")
+    # the dryer (G11k), standing in the free space above the check valve (the cooler runs under the valve's outlet):
+    # an elbow up, the column with the flow upward through its bed, and the guard filter on top
+    pc = ck.ports["b"]
+    _joint(lay, "Loop: check valve to the dryer's elbow", pc, wing=(-1, 0, 0))
+    de = GP_.kf25_elbow().at_port("a", pc.p, tuple(-np.array(pc.d)), 0.0, (0, 0, 1))
+    lay.part("Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)", de, "G11i")
+    pe = de.ports["b"]
+    _joint(lay, "Loop: elbow to the dryer", pe, wing=(-1, 0, 0))
+    dr = loop_dryer().at_port("a", pe.p, tuple(-np.array(pe.d)))
+    lay.part("Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k)", dr, "G11k")
+    pd = dr.ports["b"]
+    _joint(lay, "Loop: dryer to its guard filter", pd, wing=(-1, 0, 0))
+    gd = loop_guard().at_port("a", pd.p, tuple(-np.array(pd.d)))
+    lay.part("Loop: dryer's guard filter, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+             gd, "G11k")
+    dbb = dr.bodies["clamps"].BoundingBox()
+    cx, cy = (dbb.xmin + dbb.xmax) / 2, (dbb.ymin + dbb.ymax) / 2
+    zm = (dbb.zmin + dbb.zmax) / 2
+    yp = dbb.ymin - 12.0                                                     # the post clear of the clamps
+    post = box(cx - 15.0, cx + 15.0, yp - 30.0, yp, zb, zm + 15.0)
+    band = cyl(79.2, (cx, cy, zm - 12.5), (0, 0, 1), 25.0).cut(cyl(76.2, (cx, cy, zm - 13.5), (0, 0, 1), 27.0))
+    arm = box(cx - 10.0, cx + 10.0, yp, cy - 78.0, zm - 12.5, zm + 12.5)
+    lay.part("Loop: dryer's post and band clamp (made: 6061)",
+             GP("loop_made", {"s": G.comp([post, band, arm])}, {"s": GP_.ALU}, {}, []), "G11k")
     # stands: the can's saddle and the cooler's clips on two posts from the bench (made)
     cb_ = can.bodies["nipple"].BoundingBox()
     zs = cb_.zmin

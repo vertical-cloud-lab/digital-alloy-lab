@@ -137,6 +137,11 @@ loop part against every part of the model.
    and guard blowing across its lower half.
 5. The canned blower (G11a and G11b) on a saddle at the top of the U, then the low-crack check valve (G11f) on the
    can's outlet. Both ball valves are drawn as McMaster's 4123K45 (KF-25), the KF version of G11g's 3/4 in. valve.
+6. The dryer (G11k). The cooler runs under the check valve's outlet, so a KF-25 elbow turns the gas up into the free
+   space above it. The column stands there: a 6 in. tri-clamp spool, 250 mm long, holding the 200 mm bed of 3A
+   sieve between two screens. Its end caps carry KF-25 stubs, so the flow goes up through the bed. The guard filter
+   sits on top, about 630 mm above the bench, and a 6061 post with a band clamp holds the column. All three KF-25
+   clamps are done up by hand.
 
 **The blower's can.** The Micronel U65HN-024KS-6 is drawn from its spec's drawing (rev. 02, p. 4, grade B):
 
@@ -156,13 +161,13 @@ are ISO 1609 class sizes, not read from a maker's table (grade D).
 
 **Estimated:**
 
-- grade D: the can, the KF-25 x 3/4 MNPT adapter and the check valve;
-- made: the trap, the stands and the cooler's reducers;
+- grade D: the can, the KF-25 x 3/4 MNPT adapter, the check valve, the dryer and its guard filter;
+- made: the trap, the stands, the dryer's post and the cooler's reducers;
 - the bend radii for 1 in. (4 in.) and 1-1/4 in. (3-3/4 in.) tube.
 
 **Not drawn** (`gv_loop.NOT_DRAWN`, repeated in `out/loop.md`):
 
-- **The 3/4 in. supply line.** Neither the line from the check valve to the box's feed nor the 3/8 in. tee in the
+- **The 3/4 in. supply line.** Neither the line from the guard filter to the box's feed nor the 3/8 in. tee in the
   feed line outside the left wall's bulkhead is drawn: no route through the frame was found. The bench's back strip
   is clear, but the left side of the box is blocked by the frame's brackets and braces, the feed bulkhead and MON2's
   light port.
@@ -175,8 +180,9 @@ are ISO 1609 class sizes, not read from a maker's table (grade D).
 - **The cooler's length.** It is drawn at about 1.0 m in two bends, short of loop.py's 1.5 m and four bends, because
   the bench's right end has no more room. That is enough: `loop.cooler()` with 0.96 m gives 31-38 °C at the blower
   (110-120 L/min, the collector at 63-97 °C), under the Becker's 45 °C and the Micronel's 50 °C.
-- **The dryer and its guard filter** (G11k), which `loop.py` added after Edison's review: a 6 in. column of 3A
-  molecular sieve, about 250 mm long, on the check valve's outlet, so it would start the supply line.
+- **The canned blower's after-cooler**, a second G11e coil. `loop.py` sizes it at 31-42 °C into the dryer, against
+  41-68 °C without it. Another 1.5 m coil doesn't fit under the blower. It could go in the free space above the
+  check valve beside the dryer, or the can could be finned instead.
 
 ## Assembly order
 

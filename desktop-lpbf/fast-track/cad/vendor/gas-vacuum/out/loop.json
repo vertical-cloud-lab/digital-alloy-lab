@@ -1,17 +1,17 @@
 {
  "summary": {
-  "parts": 49,
-  "build_s": 81,
-  "checks_s": 43,
-  "interference_s": 7,
+  "parts": 59,
+  "build_s": 82,
+  "checks_s": 44,
+  "interference_s": 9,
   "clashes": 0,
-  "contacts": 64,
+  "contacts": 76,
   "routes": 4,
   "routes_failing": 0,
   "loop_nuts": 0,
   "loop_nuts_blocked": 0,
   "loop_backups_blocked": 0,
-  "loop_by_hand": 14,
+  "loop_by_hand": 17,
   "loop_by_hand_blocked": 0,
   "loop_bench": 6,
   "loop_bench_blocked_in_place": 1
@@ -274,14 +274,14 @@
    "pid": "G11e",
    "key": "loop_made",
    "grade": "made",
-   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
+   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
   },
   {
    "part": "Loop: cooler's 1-1/4 x 1 in. reducers (made: butt-weld), outlet",
    "pid": "G11e",
    "key": "loop_made",
    "grade": "made",
-   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
+   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
   },
   {
    "part": "Loop: cooler's KF-25 weld stubs (McMaster 5786N23), outlet",
@@ -333,18 +333,88 @@
    "source": "McMaster-Carr: 4518K72"
   },
   {
-   "part": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+   "part": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
    "pid": "G11f",
    "key": "loop_check",
    "grade": "D",
    "source": "class (light-spring or swing check, KF-25 ends): 3/4 in. low-crack check valve, Cv about 10, about 2 mbar to crack (loop.py CHECK_SUPPLY)"
   },
   {
+   "part": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: check valve to the dryer's elbow: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "pid": "G11i",
+   "key": "kf25_elbow",
+   "grade": "A",
+   "source": "Ideal Vacuum: P101225, KF25 90 deg elbow, 304"
+  },
+  {
+   "part": "Loop: elbow to the dryer: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: elbow to the dryer: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k)",
+   "pid": "G11k",
+   "key": "loop_dryer",
+   "grade": "D",
+   "source": "class (6 in. tri-clamp sanitary fittings, 316L) + lab supplier (3A sieve): dryer: a 6 in. tri-clamp spool 250 long, two end caps with 3/4 in. ports and KF-25 weld stubs, two clamps and FKM gaskets, two 316 mesh screens, 2.5 kg of 3A molecular sieve beads (8x12 mesh)"
+  },
+  {
+   "part": "Loop: dryer to its guard filter: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: dryer to its guard filter: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: dryer's guard filter, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+   "pid": "G11k",
+   "key": "loop_guard",
+   "grade": "D",
+   "source": "class (sintered 316L or a 0.3 um cartridge, KF-25 ends): the dryer's guard filter, 3/4 in."
+  },
+  {
+   "part": "Loop: dryer's post and band clamp (made: 6061)",
+   "pid": "G11k",
+   "key": "loop_made",
+   "grade": "made",
+   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
+  },
+  {
    "part": "Loop: stands, the can's saddle, the cooler's clips and the fan's bracket (made: 6061)",
    "pid": "G11i",
    "key": "loop_made",
    "grade": "made",
-   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
+   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
   },
   {
    "part": "Loop: return line, 1 in. x 0.065 304, ball valve 1 to the HEPA (welded to KF-25 stubs)",
@@ -870,6 +940,39 @@
    "note": "-"
   },
   {
+   "part": "Loop: check valve to the dryer's elbow: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: elbow to the dryer: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: dryer to its guard filter: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
    "part": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5)",
    "hex": "inlet nut",
    "role": "nut",
@@ -1334,34 +1437,106 @@
   },
   {
    "a": "Loop: blower can to the check valve: KF-25 centering ring (FKM): ring",
-   "b": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+   "b": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
    "volume_mm3": 322.7,
    "why": "KF joints, threads, welds and the bodies of one part"
   },
   {
    "a": "Loop: blower can to the check valve: KF-25 centering ring (FKM): o ring",
-   "b": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+   "b": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
+   "b": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
+   "b": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM): ring",
+   "b": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "volume_mm3": 328.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "b": "Loop: elbow to the dryer: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 328.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "b": "Loop: elbow to the dryer: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: elbow to the dryer: KF-25 centering ring (FKM): ring",
+   "b": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k): end caps",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: elbow to the dryer: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k): end caps",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k): end caps",
+   "b": "Loop: dryer to its guard filter: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k): end caps",
+   "b": "Loop: dryer to its guard filter: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer to its guard filter: KF-25 centering ring (FKM): ring",
+   "b": "Loop: dryer's guard filter, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer to its guard filter: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: dryer's guard filter, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
    "volume_mm3": 1165.3,
    "why": "KF joints, threads, welds and the bodies of one part"
   }
  ],
  "notes": [
   "Loop (#426): cooler 961 mm of 1-1/4 in. tube in two bends (loop.py assumes 1.5 m and four bends; a longer coil needs room the bench's right end doesn't have; loop.cooler() with 0.96 m still gives 31-38 C at the blower)",
-  "Loop (#426) not drawn: The 3/4 in. supply line from the blower's check valve back to the box's feed, and the 3/8 in. tee in the feed line just outside the left wall's bulkhead (gv_model.FEED, y -87.8, z 8) that it would join through a 3/4 x 3/8 reducer: no route through the frame was found in this pass. The probed free space: the bench's back strip (y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's light port above. The check valve's outlet is drawn and named; the line starts there.",
+  "Loop (#426) not drawn: The 3/4 in. supply line from the dryer's guard filter back to the box's feed, and the 3/8 in. tee in the feed line just outside the left wall's bulkhead (gv_model.FEED, y -87.8, z 8) that it would join through a 3/4 x 3/8 reducer: no route through the frame was found in this pass. The probed free space: the bench's back strip (y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's light port above. The guard filter's outlet is drawn and named; the line starts there.",
   "Loop (#426) not drawn: The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn; the second would lie beside it on its own cradle with a KF-25 tee before and after it, between the two ball valves.",
   "Loop (#426) not drawn: The two pressure switches (G11h, Dwyer 1910 class): LOOP_FLOW_OK across the nozzle (taps on the supply line just before the box and on the box) and BOX_P_OK from the box to the room. Not placed: the supply line they tap isn't drawn.",
   "Loop (#426) not drawn: G-06 (the exhaust OX-6) stays where it was, facing the place the HEPA's discharge was; in the loop it belongs at the vent's discharge (the CB75's outlet, to the hood).",
   "Loop (#426) not drawn: The vent's hose from the CB75 to the hood, and the make-up's needle valve and 0.5-5 L/min flowmeter (G11i).",
   "Loop (#426) not drawn: The T3 nozzle's feed: loop.md says its present \u00d87 feed adds about 5.3 kPa at 110 L/min, so the loop's nozzle needs a 1/2 in. or larger feed (PR 397's new stacks take it). The inside of the box is not redrawn.",
-  "Loop (#426) not drawn: The dryer and its guard filter (G11k), which loop.py added after Edison's review: a 6 in. column of 3A molecular sieve about 250 mm long on the check valve's outlet, so it starts the supply line; and the canned blower's after-cooler before it."
+  "Loop (#426) not drawn: The canned blower's after-cooler (a second G11e coil, which loop.py sizes: 31-42 C at the dryer instead of 41-68 C), between the can and the dryer. The bench's right end has no room for another 1.5 m coil under the blower; the free space above the check valve, beside the dryer, or a finned can are the places to look."
  ],
  "not_drawn": [
-  "The 3/4 in. supply line from the blower's check valve back to the box's feed, and the 3/8 in. tee in the feed line just outside the left wall's bulkhead (gv_model.FEED, y -87.8, z 8) that it would join through a 3/4 x 3/8 reducer: no route through the frame was found in this pass. The probed free space: the bench's back strip (y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's light port above. The check valve's outlet is drawn and named; the line starts there.",
+  "The 3/4 in. supply line from the dryer's guard filter back to the box's feed, and the 3/8 in. tee in the feed line just outside the left wall's bulkhead (gv_model.FEED, y -87.8, z 8) that it would join through a 3/4 x 3/8 reducer: no route through the frame was found in this pass. The probed free space: the bench's back strip (y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's light port above. The guard filter's outlet is drawn and named; the line starts there.",
   "The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn; the second would lie beside it on its own cradle with a KF-25 tee before and after it, between the two ball valves.",
   "The two pressure switches (G11h, Dwyer 1910 class): LOOP_FLOW_OK across the nozzle (taps on the supply line just before the box and on the box) and BOX_P_OK from the box to the room. Not placed: the supply line they tap isn't drawn.",
   "G-06 (the exhaust OX-6) stays where it was, facing the place the HEPA's discharge was; in the loop it belongs at the vent's discharge (the CB75's outlet, to the hood).",
   "The vent's hose from the CB75 to the hood, and the make-up's needle valve and 0.5-5 L/min flowmeter (G11i).",
   "The T3 nozzle's feed: loop.md says its present \u00d87 feed adds about 5.3 kPa at 110 L/min, so the loop's nozzle needs a 1/2 in. or larger feed (PR 397's new stacks take it). The inside of the box is not redrawn.",
-  "The dryer and its guard filter (G11k), which loop.py added after Edison's review: a 6 in. column of 3A molecular sieve about 250 mm long on the check valve's outlet, so it starts the supply line; and the canned blower's after-cooler before it."
+  "The canned blower's after-cooler (a second G11e coil, which loop.py sizes: 31-42 C at the dryer instead of 41-68 C), between the can and the dryer. The bench's right end has no room for another 1.5 m coil under the blower; the free space above the check valve, beside the dryer, or a finned can are the places to look."
  ]
 }
