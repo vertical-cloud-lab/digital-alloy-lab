@@ -58,8 +58,10 @@ with every column, the exact ranges and the notes is [`../out/argon/options.md`]
 - The purge stays once-through, with the blower running, since its outlet feeds the trace O₂ sample. Once-through
   stays the fallback.
 
-The O₂ interlock, the passive relief and the room O₂ monitor are unchanged. The loop fails to a safe state: the laser
-off, the blower off, and the box at rest under argon on the bleed (§3.4).
+The passive relief, the room O₂ monitor and the O₂ interlock's thresholds and trip are unchanged. The loop fails to a
+safe state: the laser off, the blower off, and the box at rest under argon on the bleed (§3.4). Three reviews of the
+loop's control added one check, which applies once-through too: the purge ends only once the trace O₂ cell has
+shown it is sampling the box (§6).
 
 ## 1. Where today's number comes from
 
