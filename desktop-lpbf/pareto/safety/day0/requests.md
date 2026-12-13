@@ -57,8 +57,9 @@ scan head and an f = 254 mm f-theta lens into a closed stainless box flushed wit
 ([`out/nhz-300w.md`](../out/nhz-300w.md); method from FT-1's `lso-numbers.md`):
 
 - NHZ: 199 m for the direct beam from the focus, 1.4 m for diffuse light off the powder. (FT-1's day0/lso_numbers.py gives 140 m: it puts 1/e² beam angles into Z136.1's formula, which takes 1/e angles, so its NHZs are √2 short.)
-- Eyewear: OD ≥ 5.2 at 1070 nm for the full beam, ≥ 4.2 for 30 W alignment. We plan Thorlabs LG1 (OD 7+ at
-  950–1080 nm) for both, because the alignment power cap is set in software.
+- Eyewear: OD ≥ 5.2 at 1070 nm for the full beam. We plan Thorlabs LG1 (OD 7+ at 950–1080 nm), three pairs, worn
+  for first light until the Class 1 check passes. Since 2026-12-13 nothing fires above the guide laser with a guard
+  open: every such step runs in the closed, interlocked box (the fast track's `day0/safety-equipment.md` §2).
 - Window: a camera port seeing only diffuse light needs OD ≥ 1.8. We plan OD 7+ (NoIR YAGW125, rated 300 W/cm² for
   100 s at 1070 nm) behind a baffle, because the direct beam would put 6,800 W/cm² on it at 0.17 m.
 - Interlocks: two direct-opening tongue switches into an Omron G9SE-201 safety relay, whose two outputs open the
@@ -81,10 +82,11 @@ Questions:
 2. Which measurement do you want after assembly to accept Class 1 in operation: which meter, which positions, and at
    what power?
 3. Do you accept the chain above at PL d, or do you want PL e (a second lid switch on a separate actuator)?
-4. Is OD 7 eyewear for the full beam the right call, or do you require a hardware power cap for alignment? The
-   damage rating matters too: LG1 is EN 207 D LB6, which holds the collimated 300 W beam only up to 98 W (PR 419), and
-   none of the 1 µm eyewear we read is rated higher. So with the beam path open (the beam tube off, or the lid open in
-   service), only a power limit protects the eyewear. Is a written 30 W limit enough, or must it be in hardware?
+4. Is OD 7 eyewear for the full beam the right call? The damage rating matters too: LG1 is EN 207 D LB6, which holds
+   the collimated 300 W beam only up to 98 W (PR 419), and none of the 1 µm eyewear we read is rated higher. So the
+   plan (2026-12-13) keeps the beam in the box. Every step above the guide laser runs with the lid shut and the beam
+   tube on, service with a guard open is guide laser only, and there is no barrier. Do you accept that, or do you want
+   a hardware power cap, or a barrier for service (a ceiling curtain at the strip doors, or Newport's PLSP-02)?
 5. **FDA.** We found no exemption for a university's own build in 21 CFR 1040.10. Does BYU treat an in-house machine as
    outside the FDA's certification and reporting requirements, or should we certify it and file a product report?
 6. BYU's laser-safety pages need a BYU login, so we couldn't read them. Please send the requirements that apply to a

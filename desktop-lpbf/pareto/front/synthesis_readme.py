@@ -128,12 +128,15 @@ def main():
              ("fastest", fastest["id"]), ("cheapest", cheapest["id"])]
     res = sens["results"]
     scen = [("osh_shipped", "OSH Cut shipped, not picked up"), ("recut_pickup", "a re-cut after fit-up, picked up"),
-            ("recut_shipped", "the re-cut shipped"), ("barrier_later", "barrier only for service"),
+            ("recut_shipped", "the re-cut shipped"),
+            ("curtain", "LSO asks for the curtain (S9a) before full power"),
+            ("newport", "LSO asks for the PLSP-02 (S9b) before full power"),
+            ("newport_later", "the PLSP-02 for service only"), ("door_sign", "LSO asks for the lit door sign"),
             ("cab3", "3 on the cabinet"), ("chiller", "chiller, not the loop"),
             ("stagger10", "Xometry's second card order two weeks after its first, not one"),
             ("cool_fast", "Facilities in 2 weeks"), ("dump_fast", "EKSMA dump in stock"),
             ("field_fast", "field evaluation as assembly ends"), ("laser_ok", "the used laser passes"),
-            ("all_five", "all five at once")]
+            ("all_four", "all four at once")]
     P = ["| Scenario | " + " | ".join(f"[{role}](front/bom/{pid}.md)" for role, pid in roles) + " |",
          "|---|" + "---|" * len(roles)]
     P.append("| **The plan** (weeks low / exp / high; all-in expected, and with facility work) | " + " | ".join(

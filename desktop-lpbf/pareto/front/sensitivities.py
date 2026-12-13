@@ -5,7 +5,10 @@ process (the order network is built at import), and the table gives the change a
 
 Scenarios (each one change):
   osh_shipped     OSH Cut's parts shipped (1-2 days in transit) instead of picked up in Spanish Fork
-  barrier_later   the LSO lets alignment run on the guide laser, so the barrier (S9) is needed only for service
+  curtain         the LSO asks for the fallback curtain at the strip doors (S9a, a card order) before first full power
+  newport         the LSO asks for the fallback Newport PLSP-02 (S9b, a PO and 5 weeks) before first full power
+  newport_later   the same PLSP-02 bought for service only, after first full power
+  door_sign       the LSO asks for the lit door sign (S7, S8)
   cab3            three people on the control cabinet instead of two (controls run's crew sensitivity)
   recut_pickup    one re-cut of the flat parts after fit-up, OSH Cut Priority Rush picked up
   recut_shipped   the same re-cut, shipped
@@ -23,10 +26,18 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SCEN = {
-    "plan": ({}, {}, "the plan as run: OSH Cut picked up, barrier before first full power, 2 on the cabinet, building loop"),
+    "plan": ({}, {}, "the plan as run: OSH Cut picked up, no barrier (the sealed Class 1 kit, 2026-12-13), 2 on the "
+                     "cabinet, building loop"),
     "osh_shipped": ({"FRONT_OSH_PICKUP": "0"}, {}, "OSH Cut's parts shipped instead of picked up in Spanish Fork"),
-    "barrier_later": ({"FRONT_BARRIER_TASK": "later"}, {},
-                      "the barrier needed only for service (alignment on the guide laser; the LSO decides)"),
+    "curtain": ({"FRONT_BARRIER": "curtain"}, {},
+                "the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, "
+                "in stock) before first full power"),
+    "newport": ({"FRONT_BARRIER": "newport"}, {},
+                "the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first "
+                "full power"),
+    "newport_later": ({"FRONT_BARRIER": "newport", "FRONT_BARRIER_TASK": "later"}, {},
+                      "the same PLSP-02 bought for service only, after first full power (holds no task)"),
+    "door_sign": ({"FRONT_DOOR_SIGN": "1"}, {}, "the LSO asks for the lit door sign (parts.csv S7, S8)"),
     "cab3": ({"FRONT_CAB_PEOPLE": "3"}, {}, "three people on the control cabinet instead of two"),
     "recut_pickup": ({"FRONT_OSH_RECUT": "1"}, {},
                      "one re-cut of the flat parts after fit-up, OSH Cut Priority Rush picked up (+2 / +3 days)"),
@@ -45,9 +56,9 @@ SCEN = {
                   "EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run)"),
     "field_fast": ({"FRONT_PATCH": "field_fast"}, {},
                    "the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5)"),
-    "all_five": ({"FRONT_PATCH": "cool_fast,laser_ok,dump_fast,field_fast", "FRONT_BARRIER_TASK": "later"}, {},
+    "all_four": ({"FRONT_PATCH": "cool_fast,laser_ok,dump_fast,field_fast"}, {},
                  "all at once: Facilities in 2 weeks, the laser passes, the dump in stock, the field evaluation "
-                 "the day assembly ends, the barrier only for service"),
+                 "the day assembly ends (the fifth, the barrier only for service, is the plan since 2026-12-13)"),
 }
 # what-ifs that change a level's numbers, applied in the child before it evaluates (estimates, for "what would change
 # the pick"; not levels of the design space)

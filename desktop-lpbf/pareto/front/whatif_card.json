@@ -19,7 +19,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 101364
+    "price_ex_facility_expected": 87504
    },
    "L1": {
     "id": "L1-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -29,7 +29,7 @@
      6.55,
      14.82
     ],
-    "price_ex_facility_expected": 89691
+    "price_ex_facility_expected": 75831
    },
    "L1b": {
     "id": "L1b-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -39,7 +39,7 @@
      6.55,
      14.82
     ],
-    "price_ex_facility_expected": 89698
+    "price_ex_facility_expected": 75838
    },
    "L1v3": {
     "id": "L1v3-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -49,7 +49,7 @@
      7.05,
      14.82
     ],
-    "price_ex_facility_expected": 89648
+    "price_ex_facility_expected": 75787
    },
    "L1v2": {
     "id": "L1v2-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -59,7 +59,7 @@
      8.04,
      14.82
     ],
-    "price_ex_facility_expected": 88202
+    "price_ex_facility_expected": 74342
    },
    "L1v1": {
     "id": "L1v1-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -69,7 +69,7 @@
      18.66,
      22.4
     ],
-    "price_ex_facility_expected": 102507
+    "price_ex_facility_expected": 88647
    }
   },
   "joined": {
@@ -80,7 +80,7 @@
      6.55,
      14.82
     ],
-    "price_ex_facility_expected": 91569
+    "price_ex_facility_expected": 77709
    },
    "L1-box-t3-xometry-gasr110-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2": {
     "function": 0.979,
@@ -89,7 +89,7 @@
      6.55,
      14.82
     ],
-    "price_ex_facility_expected": 93004
+    "price_ex_facility_expected": 79143
    },
    "L1-box-t3-xometry-gasbo-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2": {
     "function": 0.912,
@@ -98,7 +98,7 @@
      6.55,
      14.82
     ],
-    "price_ex_facility_expected": 89905
+    "price_ex_facility_expected": 76044
    },
    "L1-box-t3-xometry-gasbo-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
     "function": 0.952,
@@ -107,7 +107,7 @@
      6.55,
      14.82
     ],
-    "price_ex_facility_expected": 90365
+    "price_ex_facility_expected": 76504
    },
    "L1c-box-t3-xometry-gasr110-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
     "function": 0.967,
@@ -116,7 +116,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 103242
+    "price_ex_facility_expected": 89382
    },
    "L1c-box-t3-xometry-gasr110-thor-t3_hopper-welded-outside-eksma-d100-circC-fepre-c2": {
     "function": 0.979,
@@ -125,7 +125,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 104677
+    "price_ex_facility_expected": 90817
    },
    "L1c-box-t3-xometry-gasbo-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2": {
     "function": 0.912,
@@ -134,7 +134,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 101578
+    "price_ex_facility_expected": 87718
    },
    "L1c-box-t3-xometry-gasbo-thor-t3_hopper-g4b-outside-eksma-d100-circC-fepre-c2": {
     "function": 0.952,
@@ -143,7 +143,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 102038
+    "price_ex_facility_expected": 88178
    }
   },
   "left": [
@@ -160,7 +160,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 101364
+    "price_ex_facility_expected": 87504
    },
    "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2": {
     "function": 0.669,
@@ -169,7 +169,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 104613
+    "price_ex_facility_expected": 90753
    },
    "L1c-box-t3-xometry-thor-t3_hopper-g3-outside_rush-eksma-d100-circC-fepre-c2": {
     "function": 0.669,
@@ -178,7 +178,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 101912
+    "price_ex_facility_expected": 88051
    },
    "L1c-box-t3-xometry-thor-t3_hopper-g3-outside_rush-ophir-d100-circC-fepre-c2": {
     "function": 0.669,
@@ -187,7 +187,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 105161
+    "price_ex_facility_expected": 91300
    }
   },
   "pick_detail": {
@@ -198,7 +198,7 @@
      6.7,
      15.08
     ],
-    "price_ex_facility_expected": 89433
+    "price_ex_facility_expected": 75573
    },
    "fastest real part": {
     "function": 0.751,
@@ -207,7 +207,7 @@
      6.24,
      14.43
     ],
-    "price_ex_facility_expected": 80449
+    "price_ex_facility_expected": 66589
    },
    "fastest E8 bars": {
     "function": 0.967,
@@ -216,7 +216,7 @@
      6.55,
      14.82
     ],
-    "price_ex_facility_expected": 91569
+    "price_ex_facility_expected": 77709
    },
    "cheapest, requirements applied": {
     "function": 0.751,
@@ -225,7 +225,7 @@
      7.38,
      15.41
     ],
-    "price_ex_facility_expected": 78541
+    "price_ex_facility_expected": 64681
    }
   }
  },
@@ -249,7 +249,7 @@
      7.42,
      14.95
     ],
-    "price_ex_facility_expected": 100087
+    "price_ex_facility_expected": 86226
    },
    "L1": {
     "id": "L1-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -259,7 +259,7 @@
      7.55,
      14.95
     ],
-    "price_ex_facility_expected": 88413
+    "price_ex_facility_expected": 74553
    },
    "L1b": {
     "id": "L1b-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -269,7 +269,7 @@
      7.55,
      14.95
     ],
-    "price_ex_facility_expected": 88420
+    "price_ex_facility_expected": 74560
    },
    "L1v2": {
     "id": "L1v2-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -279,7 +279,7 @@
      8.04,
      14.95
     ],
-    "price_ex_facility_expected": 88202
+    "price_ex_facility_expected": 74342
    },
    "L1v3": {
     "id": "L1v3-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -289,7 +289,7 @@
      8.05,
      14.95
     ],
-    "price_ex_facility_expected": 88370
+    "price_ex_facility_expected": 74510
    },
    "L1v1": {
     "id": "L1v1-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -299,7 +299,7 @@
      18.66,
      22.4
     ],
-    "price_ex_facility_expected": 102507
+    "price_ex_facility_expected": 88647
    }
   },
   "joined": {},
@@ -312,7 +312,7 @@
      7.42,
      14.95
     ],
-    "price_ex_facility_expected": 101364
+    "price_ex_facility_expected": 87504
    },
    "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circA-fepre-c2": {
     "function": 0.669,
@@ -321,7 +321,7 @@
      7.42,
      14.95
     ],
-    "price_ex_facility_expected": 101364
+    "price_ex_facility_expected": 87504
    },
    "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circD-fepre-c2": {
     "function": 0.669,
@@ -330,7 +330,7 @@
      7.42,
      14.95
     ],
-    "price_ex_facility_expected": 101364
+    "price_ex_facility_expected": 87504
    },
    "L1c-box-t3-xometry-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2": {
     "function": 0.669,
@@ -339,7 +339,7 @@
      7.42,
      14.95
     ],
-    "price_ex_facility_expected": 104613
+    "price_ex_facility_expected": 90753
    }
   },
   "pick_detail": {
@@ -350,7 +350,7 @@
      6.7,
      15.08
     ],
-    "price_ex_facility_expected": 89433
+    "price_ex_facility_expected": 75573
    },
    "fastest real part": {
     "function": 0.751,
@@ -359,7 +359,7 @@
      6.24,
      14.43
     ],
-    "price_ex_facility_expected": 80449
+    "price_ex_facility_expected": 66589
    },
    "fastest E8 bars": {
     "function": 0.967,
@@ -368,7 +368,7 @@
      6.7,
      15.08
     ],
-    "price_ex_facility_expected": 89433
+    "price_ex_facility_expected": 75573
    },
    "cheapest, requirements applied": {
     "function": 0.751,
@@ -377,7 +377,7 @@
      7.38,
      15.41
     ],
-    "price_ex_facility_expected": 78541
+    "price_ex_facility_expected": 64681
    }
   }
  },
@@ -401,7 +401,7 @@
      6.84,
      14.82
     ],
-    "price_ex_facility_expected": 102408
+    "price_ex_facility_expected": 88548
    },
    "L1": {
     "id": "L1-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -411,7 +411,7 @@
      6.96,
      14.82
     ],
-    "price_ex_facility_expected": 90734
+    "price_ex_facility_expected": 76874
    },
    "L1b": {
     "id": "L1b-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -421,7 +421,7 @@
      6.96,
      14.82
     ],
-    "price_ex_facility_expected": 90742
+    "price_ex_facility_expected": 76882
    },
    "L1v3": {
     "id": "L1v3-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -431,7 +431,7 @@
      7.46,
      14.82
     ],
-    "price_ex_facility_expected": 90691
+    "price_ex_facility_expected": 76831
    },
    "L1v2": {
     "id": "L1v2-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -441,7 +441,7 @@
      8.04,
      14.82
     ],
-    "price_ex_facility_expected": 90523
+    "price_ex_facility_expected": 76663
    },
    "L1v1": {
     "id": "L1v1-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2",
@@ -451,7 +451,7 @@
      18.66,
      22.4
     ],
-    "price_ex_facility_expected": 104828
+    "price_ex_facility_expected": 90968
    }
   },
   "joined": {},
@@ -464,7 +464,7 @@
      6.84,
      14.82
     ],
-    "price_ex_facility_expected": 102408
+    "price_ex_facility_expected": 88548
    },
    "L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circA-fepre-c2": {
     "function": 0.669,
@@ -473,7 +473,7 @@
      6.84,
      14.82
     ],
-    "price_ex_facility_expected": 102408
+    "price_ex_facility_expected": 88548
    },
    "L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-eksma-d100-circD-fepre-c2": {
     "function": 0.669,
@@ -482,7 +482,7 @@
      6.84,
      14.82
     ],
-    "price_ex_facility_expected": 102408
+    "price_ex_facility_expected": 88548
    },
    "L1c-box-t3-mix_fast-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2": {
     "function": 0.669,
@@ -491,7 +491,7 @@
      6.84,
      14.82
     ],
-    "price_ex_facility_expected": 105657
+    "price_ex_facility_expected": 91797
    }
   },
   "pick_detail": {
@@ -502,7 +502,7 @@
      6.7,
      15.08
     ],
-    "price_ex_facility_expected": 89433
+    "price_ex_facility_expected": 75573
    },
    "fastest real part": {
     "function": 0.751,
@@ -511,7 +511,7 @@
      6.24,
      14.43
     ],
-    "price_ex_facility_expected": 80449
+    "price_ex_facility_expected": 66589
    },
    "fastest E8 bars": {
     "function": 0.967,
@@ -520,7 +520,7 @@
      6.7,
      15.08
     ],
-    "price_ex_facility_expected": 89433
+    "price_ex_facility_expected": 75573
    },
    "cheapest, requirements applied": {
     "function": 0.751,
@@ -529,7 +529,7 @@
      7.38,
      15.41
     ],
-    "price_ex_facility_expected": 78541
+    "price_ex_facility_expected": 64681
    }
   }
  },

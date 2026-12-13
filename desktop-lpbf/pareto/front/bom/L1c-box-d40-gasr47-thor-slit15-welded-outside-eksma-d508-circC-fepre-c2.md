@@ -1,7 +1,7 @@
 # L1c-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2
 
 - Function score 0.794; weeks 4.2 / 6.1 / 14.4 (first print 2027-01-19 / 2027-02-02 / 2027-04-01, FT-1 FIRST COUPONS)
-- All-in $74,334 / $94,017 / $125,927, with CB 154's facility work apart (R-FACILITY-APART); with it $77,744 / $102,157 / $151,447
+- All-in $64,061 / $80,157 / $108,480, with CB 154's facility work apart (R-FACILITY-APART); with it $67,471 / $88,297 / $134,000
 - Safety: pass
 
 ## The levels
@@ -34,7 +34,7 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 
 | Line | Low | Expected | High | Note |
 |---|---:|---:|---:|---|
-| Bought parts (listing prices) | $48,708 | $58,533 | $68,359 | lines below |
+| Bought parts (listing prices) | $40,342 | $47,398 | $54,455 | lines below |
 | Freight inside listing prices (not taxed) | $554 | $554 | $554 | lasers' and scan head's freight |
 | Made parts (outside vendors) | $3,696 | $3,696 | $3,696 | [lean/out/made-parts.csv](../../../../desktop-lpbf/fast-track/lean/out/made-parts.csv) |
 | Filament: 1 kg PC, 1 kg PETG | $41 | $49 | $57 | [lean/prices.csv](../../../../desktop-lpbf/fast-track/lean/prices.csv) |
@@ -42,8 +42,8 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | AlSi10Mg powder | $70 | $132 | $194 | 400-825 g for commissioning and 5 builds |
 | Powder's hazmat freight (not taxed) | $50 | $100 | $150 | estimate |
 | Consumables | $100 | $200 | $300 | estimate |
-| Shipping not in the listings (allowance) | $686 | $1,381 | $2,076 | lean_cost.SHIP_EST a vendor order |
-| Sales tax, 7.45 % (Provo) | $3,964 | $4,796 | $5,627 | on goods |
+| Shipping not in the listings (allowance) | $356 | $776 | $1,196 | lean_cost.SHIP_EST a vendor order |
+| Sales tax, 7.45 % (Provo) | $3,341 | $3,966 | $4,591 | on goods |
 | BYU shop time at $65/h | $0 | $0 | $0 | 0.0 / 0.0 / 0.0 h |
 | CB 154 circuits, estimate (*facility work*) | $300 | $600 | $1,200 | plan C: EL-CIRC-C ([desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged)) |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping | $448 | $462 | $490 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
@@ -51,30 +51,29 @@ Lines marked *facility work* are CB 154's: the circuits, the cooling work, the e
 | Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate | $84 | $116 | $149 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate (*facility work*) | $2,500 | $6,000 | $20,000 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged); IFC 2024 319.3.2 |
 | Cabinet power supplies, right-sized (EL-PSU-RIGHT), with tax | $397 | $420 | $525 | [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged) EL-PSU-RIGHT |
-| Contingency, 10 % | $6,249 | $7,960 | $10,831 | not on labor |
+| Contingency, 10 % | $5,317 | $6,703 | $9,249 | not on labor |
 | Used-laser risk allowance: used, shown running on video, no returns stated (p = 0.10), estimate | $0 | $1,425 | $14,250 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $7,511 | $10,707 | $13,902 | 11.7-22.8 days x 8 h x 2, 16 h hand work, 17-42 h changes, 45 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $7,488 | $10,673 | $13,857 | 11.7-22.8 days x 8 h x 2, 16 h hand work, 17-42 h changes, 42 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | [desktop-lpbf/pareto/controls/hours.py](../../../../desktop-lpbf/pareto/controls/hours.py) and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
-| **All-in, facility work apart** | **$74,334** | **$94,017** | **$125,927** | |
-| **With facility work** | **$77,744** | **$102,157** | **$151,447** | |
+| **All-in, facility work apart** | **$64,061** | **$80,157** | **$108,480** | |
+| **With facility work** | **$67,471** | **$88,297** | **$134,000** | |
 
 ## Vendors (each line's vendor; how the order is bought)
 
 | Vendor | Lines | Low | High | Bought by | Line ids |
 |---|---:|---:|---:|---|---|
 | Laser Resale (SF), L1c (PO) | 1 | $14,000 | $14,500 | purchase order | L1c |
-| Laservision USA | 1 | $7,099 | $12,598 | purchase order | S9 |
 | McMaster | 20 | $3,610 | $5,308 | card, 2 orders by stage (day 0, day 5) | F1, H3, H4, G1, G3, G4, G7, G9, G10, G10d, E6, E8 ... |
-| Thorlabs | 5 | $3,787 | $3,862 | card, 3 orders by stage (day 0, day 5, day 10) | S2, S7, S10, TH1, TH2 |
 | McMaster (dust vacuum) | 1 | $0 | $3,190 | card (day 3) | S20 |
 | Zaber | 3 | $3,162 | $3,162 | card | M1d, C5a, ZU1 |
+| Thorlabs | 4 | $2,669 | $2,744 | card | S2, S10, TH1, TH2 |
 | Xometry | 11 | $2,603 | $2,603 | made-part order $2,603: card | MK-02a, MK-03, MK-04, MK-05, MK-06a, MK-07, MK-09c, MK-10a, MK-10c, MK-15c, MK-22b |
 | Solutions Direct | 2 | $1,694 | $2,500 | card | C6, E1 |
 | 80/20 Inc. | 4 | $1,368 | $2,468 | card | L12, E4, C6b, B10 |
 | welder (chamber run CH-03, estimate) | 1 | $451 | $2,385 | card | FRW |
-| Uline | 11 | $1,539 | $2,040 | card | S11, S12, S13, S14, S16, S21, S22, S24, S26, S27, S28 |
+| Uline | 10 | $1,451 | $1,952 | card | S11, S13, S14, S16, S21, S22, S24, S26, S27, S28 |
 | Kele | 2 | $1,216 | $1,938 | card | G6, S4 |
-| Digi-Key | 9 | $1,511 | $1,742 | card | L7, L11, S1, S5, S6, C4, E7, S8, JB1 |
+| Digi-Key | 8 | $1,451 | $1,642 | card | L7, L11, S1, S5, S6, C4, E7, JB1 |
 | eBay: scan head | 1 | $1,286 | $1,360 | eBay (card) | L3 |
 | Global Industrial | 3 | $1,251 | $1,251 | card | S15, S17, B1 |
 | OSH Cut | 16 | $1,029 | $1,029 | made-part order $1,029: card | MK-01, MK-02b, MK-02c, MK-02d, MK-02e, MK-08d, MK-08e, MK-09a, MK-09d, MK-09e, MK-09f, MK-12 ... |
@@ -111,8 +110,8 @@ Before tax and the shipping allowance. A vendor's order whose goods reach $3,201
 
 ## BYU-side work
 
-- The lab crew's hours in all: 300 / 439 / 602 h at $30/h, of which:
-  - assembly, commissioning, orders and hand work: 250 / 357 / 463 h (11.7-22.8 days x 8 h x 2, 16 h hand work, 17-42 h changes, 45 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows)
+- The lab crew's hours in all: 299 / 438 / 601 h at $30/h, of which:
+  - assembly, commissioning, orders and hand work: 250 / 356 / 462 h (11.7-22.8 days x 8 h x 2, 16 h hand work, 17-42 h changes, 42 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows)
   - the control cabinet build: 50 / 82 / 139 h (controls run, estimate)
 - BYU shop: 0.0 / 0.0 / 0.0 h at $65/h
 - Made by BYU's own hands, not bought: MK-03s Macor standoffs (4) (lab, hand: diamond saw, drill, lap (H4's Macor rod)); MK-17b FT-0 lead terminal bracket under the gland (bent sheet) (lab H2D, printed on the H2D (PC)); MK-18a Guide-laser target stand (lab H2D, printed on the H2D (PC))

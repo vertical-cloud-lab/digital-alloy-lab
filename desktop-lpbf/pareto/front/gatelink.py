@@ -85,7 +85,7 @@ CIRCUIT_PLANS = {
 PSU_RIGHT = "EL-PSU-RIGHT"     # the cabinet fits one 20 A circuit by nameplate only with right-sized supplies
 
 # Safety rows added to every assembled design: the gate's fixes and the gate baseline's items the lean FT-1 lacks.
-# The synthesis (2026-12-12): #412's safety kit (parts.csv S7-S28, in every design's lines through ftlib.KIT) now
+# The synthesis (2026-12-12): #412's safety kit (parts.csv S10-S28, in every design's lines through ftlib.KIT) now
 # supplies the signs and labels (SAF-SIGNS), the respirators (SAF-RESP), the flame-resistant coats and heat gloves
 # (SAF-FR), bonding (SAF-BOND) and the dry sand (SAF-SAND, in S19's spill kit), so those rows are no longer added;
 # SAF-BAGOUT is counted without its scoop (S18 has one). The rest the kit doesn't have.
@@ -97,9 +97,13 @@ FIELD_EVAL_ID = "SAF-FIELD-EVAL"
 
 # The gate's fields the kit supplies (#412, parts.csv): a design whose lines lack any of a field's kit lines gets the
 # field's failing value, so the gate fails it. That is how the gate includes the kit: it reads it from the bill.
+# 2026-12-13 (the sealed Class 1 kit): with the box or the beam tube open nothing fires above the guide laser, so the
+# temporary controlled area for service is the enclosure behind the strip doors, posted with S10's NOTICE sign (ANSI
+# Z136.1's posting for a temporary controlled area) and run by the SOP; no barrier. S10 is also the area-entry sign
+# and S25 the machine's labels (LAS-16); the lit door sign (S7) is the LSO's option.
 KIT_FIELDS = {
-    "service.signs_labels": (("S7", "S10", "S25"), False, "LAS-16"),
-    "service.controlled_area_plan": (("S9", "S10"), False, "LAS-14"),
+    "service.signs_labels": (("S10", "S25"), False, "LAS-16"),
+    "service.controlled_area_plan": (("S10",), False, "LAS-14"),
     "service.eyewear_od_1070": (("S2",), 0.0, "LAS-14"),
     "powder.bonded_grounded": (("S17",), False, "POW-04"),
     "powder.vacuum": (("S20",), "none", "POW-05"),

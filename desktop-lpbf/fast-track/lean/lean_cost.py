@@ -1607,4 +1607,14 @@ def write(bought, need, f0, M, v1, r1, v2, r2, mixes, key1, other, lev, dump, pa
 
 
 if __name__ == "__main__":
-    main()
+    # 2026-12-13 (PR 294): parts.csv now carries lines this file predates and doesn't place: the safety kit (#412, as
+    # trimmed for a sealed Class 1 machine on 2026-12-13), #408's braced table (C6b) and shelf supply (H2c, dropped
+    # here as before), and #409's bench and fixturing (B1-B10). bought_lines() stops on them. The Pareto synthesis
+    # places each on the task its arrival holds (../../pareto/front/ftlib.py), so the lean run goes through it: ftlib
+    # imports this file as the module lean_cost, places the lines there, and that module's main() runs.
+    # FRONT_OSH_PICKUP=0 keeps this file's own OSH Cut timing (shipped, not picked up in Spanish Fork).
+    import os
+    os.environ.setdefault("FRONT_OSH_PICKUP", "0")
+    sys.path.insert(0, str(FT.parent / "pareto" / "front"))
+    import ftlib  # noqa: E402
+    ftlib.LC.main()

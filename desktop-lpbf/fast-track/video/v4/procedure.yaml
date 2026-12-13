@@ -6798,7 +6798,7 @@ steps:
   - Guide-laser target stand (MK-18)
   module: target-stand
   what: anodized target, 80 x 80 x 3 mm
-  why: the guide laser and the first low-power marks go on it
+  why: the guide laser goes on it (S1 is guide laser only; the first marks are burned at S2, in the closed box)
   source: 'our part: cad/ft_model.py MADE (positions from the model)'
   url: ''
   pid: MK-18

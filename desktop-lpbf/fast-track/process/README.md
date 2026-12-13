@@ -740,8 +740,10 @@ Sent to the lead as `/tmp/ft-process/cad_changes.md`:
   - burn a delay test pattern to measure the tracking error;
   - burn a reference cross on the plate margin at the start and end of each build. The new head's 8 h drift was
     < 0.6 mrad, which is 0.15 mm at f = 254.4.
-- **The X mirror's gold-looking coating** may reflect the red guide laser poorly. If the guide spot is faint, align
-  with a low-power burn instead. A coaxial camera through the head would also see little visible light.
+- **The X mirror's gold-looking coating** may reflect the red guide laser poorly. If the guide spot is faint, find it
+  with a camera or a sensitive card, and make any alignment burn at S2 in the closed box, on a plate at the powder
+  plane (2026-12-13: nothing fires above the guide laser with the box open, `../day0/safety-equipment.md` §2). A
+  coaxial camera through the head would also see little visible light.
 - **The head's adjustable input lens** must be set to infinity (collimated) for the LINOS lens, or it moves the
   focus.
 - **Ask IPG,** with the serial, for the back-reflection protection and its threshold.

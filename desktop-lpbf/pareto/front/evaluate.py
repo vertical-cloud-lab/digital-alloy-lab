@@ -622,19 +622,22 @@ def card_orders(Lb):
 
 
 def kit_usd(extra_s2_pairs=0):
-    """The safety kit's lines (#412, parts.csv S7-S28, and S2's extra pairs) with tax and an allowance for shipping:
-    (low, exp, high), for a bought machine, whose bill has no kit lines of its own."""
+    """The safety kit's lines (#412 as trimmed on 2026-12-13: parts.csv S10-S28 less S12, and S2's extra pairs) with tax
+    and an allowance for shipping from the kit's own vendors: (low, exp, high), for a bought machine, whose bill has no
+    kit lines of its own."""
     lo = hi = 0.0
-    for i in ftlib.KIT:
+    vendors = set()
+    for i, (_task, vk, _why) in ftlib.KIT.items():
         if not i.startswith("S"):
             continue
         r = S.PARTS[i]
-        q = float(r["FT1"] or 0)
+        q = ftlib.KIT_QTY.get(i, float(r["FT1"] or 0))
         lo, hi = lo + q * float(r["unit_low"]), hi + q * float(r["unit_high"])
+        vendors.add(vk)
     r = S.PARTS["S2"]
     lo, hi = lo + extra_s2_pairs * float(r["unit_low"]), hi + extra_s2_pairs * float(r["unit_high"])
-    ship = (sum(v[0] for k, v in ftlib.NEW_SHIP.items() if "OSH" not in k),
-            sum(v[1] for k, v in ftlib.NEW_SHIP.items() if "OSH" not in k))
+    ship = (sum(v[0] for k, v in ftlib.NEW_SHIP.items() if k in vendors),
+            sum(v[1] for k, v in ftlib.NEW_SHIP.items() if k in vendors))
     t = tri(lo * (1 + TAX) + ship[0], hi * (1 + TAX) + ship[1])
     return t
 
@@ -657,8 +660,9 @@ def safety_rows(d, commercial=False):
                      "scoop), estimate", *GLK.BAGOUT_LESS_SCOOP, False, src))
         hours += GLK.options("safety")[0]["SAF-BAGOUT"]["hours"]
     if commercial:
-        rows.append(("Safety kit (#412: parts.csv S7-S28 and four more pairs of S2), with tax and shipping",
-                     *kit_usd(extra_s2_pairs=4), False, "desktop-lpbf/fast-track/parts.csv; day0/safety-equipment.md"))
+        rows.append(("Safety kit (#412 as trimmed on 2026-12-13: parts.csv S10-S28 less S12, and a third pair of S2), "
+                     "with tax and shipping", *kit_usd(extra_s2_pairs=1), False,
+                     "desktop-lpbf/fast-track/parts.csv; day0/safety-equipment.md"))
     usd, h, found = GLK.opt_cost("safety", [GLK.FIELD_EVAL_ID])
     if found:
         rows.append(("Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate", *usd, False,

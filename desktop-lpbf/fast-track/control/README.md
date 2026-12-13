@@ -401,7 +401,10 @@ no latency and is too slow for in-layer control. Both step responses are measure
 2. Powered, key off: voltages on the interlock and the outputs.
 3. RS-232 read-out.
 4. Close the loops through the G9SE with the lid and beam tube closed, and the beam into the water-cooled dump. With a
-   scope on PS Active, open each device in turn and time the drop (< 500 ms).
+   scope on PS Active, open each device in turn and time the drop (< 500 ms). Time the lid and the beam tube with the
+   laser armed and no emission (2026-12-13: nothing fires above the guide laser with a guard open,
+   `../day0/safety-equipment.md` §2); PS Active is a separate output from Emission ON, so confirm on arrival that it
+   drops with the chain without a beam.
 5. Connect the RTC5's LASERON and ANALOG OUT1 and run a test list with the key off; scope both to check levels and the
    laser delays.
 6. First light (`commission.focus_ladder`): 50 W, 5 mm lines 8 mm off the field centre on an anodised or bead-blasted

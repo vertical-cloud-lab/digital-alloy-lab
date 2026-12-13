@@ -177,7 +177,8 @@ def check(row):
     T = {}
     # hard thresholds
     T["R-SAFE-GATE"] = ("pass", "strict gate, fails closed (safety/gate.py)")
-    T["R-SAFETY-KIT"] = ("pass", "S2 eyewear, S9 barrier, S25 sign and the rest of #412's kit in the bill and the price")
+    T["R-SAFETY-KIT"] = ("pass", "S2 eyewear (3 pairs), S10 NOTICE sign, S25 labels and the rest of the kit (#412 as "
+                                 "trimmed for a sealed Class 1 machine, 2026-12-13) in the bill and the price")
     T["A-INERT-CYL"] = argon_test(d, row.get("argon_cylinders"))
     T["R-WEEKS-6"] = ("pass" if wk[1] <= 6.0 else "fail",
                       f"{wk[1]:.1f} weeks expected ({wk[0]:.1f}-{wk[2]:.1f})" + ("; the high end too" if wk[2] <= 6
