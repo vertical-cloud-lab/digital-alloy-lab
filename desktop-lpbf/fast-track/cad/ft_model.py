@@ -908,16 +908,20 @@ def _cube_kf_x(xc):
 
 
 def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None, doser=False,
-          shutter=False):
+          shutter=False, gas_loop=False):
     """Parts for a state. pz: substrate top (0 = start of a build); hx: hopper centre x (None = parked at the right:
     T3['park'][1] for the T3 plate, P['hx_default'] for the Ø40). piston: 'zaber' (X-VSR20A) or 'thorlabs' (MTS50/M-Z8
     on end). monitoring: draw the MON parts. bed (FT-1 only): 't3' (default), 'd40' or 'd25' (bed_of). doser (FT-1
     with the T3 plate only): FT-1's planned upgrade, #354's doser line on its bridge in place of MK-28's hopper
     (ft_doser.py; #363). shutter (the Ø40 hopper, FT-1 and FT-1V): its backup outlet shutter, parts.csv M3s, closed
-    (True) or lifted as while the vibrator runs ('open') (ft_shutter.py; #413)."""
+    (True) or lifted as while the vibrator runs ('open') (ft_shutter.py; #413). gas_loop (FT-1 with the T3 plate only):
+    the recirculating argon loop on the exhaust, an option for steady use after the first print (#426;
+    vendor/gas-vacuum/gv_loop.py)."""
     assert state in STATES, state
     assert piston in ("zaber", "thorlabs"), piston
     bed = bed_of(state, bed)
+    if gas_loop and not (state == "FT-1" and bed == "t3"):
+        raise ValueError("gas_loop: the recirculating loop (#426) is drawn for FT-1 with the T3 bed only")
     GV.LAST.clear()                                  # #351: this build's gas and vacuum layouts (gv_checks.py)
     L = levels(state)
     dz = L["dz"]
@@ -1874,7 +1878,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             add(n_, s_, C[c_], pid_, g_)
     if has_cassette:                                  # #351: the supply, panel, lines, exhaust train and vacuum train
         if has_box:
-            _gv_add(add, GV.outside(state, zb, zbed, box_=(x0, x1, y1, t)))
+            _gv_add(add, GV.outside(state, zb, zbed, box_=(x0, x1, y1, t), loop=gas_loop))
         else:
             F_, pb_ = P["cube_frame"], P["cube_plate_t"] - P["cube_boss"]
             _gv_add(add, GV.outside(state, zb, zbed, cube_=dict(

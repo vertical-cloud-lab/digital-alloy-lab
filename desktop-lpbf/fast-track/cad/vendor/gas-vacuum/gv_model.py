@@ -312,11 +312,14 @@ def tee_at(s, c, run_dir, branch_dir):
     return g.placed(tuple(c), tuple(x), tuple(z))
 
 
-def box_exhaust_outside(zb, b1, b2, tee=None, line1_from=None):
+def box_exhaust_outside(zb, b1, b2, tee=None, line1_from=None, loop=False):
     """Both lines to the 3/4 in. tee behind the box's right end, its branch down: N2404-12-12, the CB75 (flow down) and
     a 3/4 x 1/2 hex nipple into the HEPA housing, which lies on a cradle on the bench, its outlet toward -x. (No 1 in.
     hose: the CB75 to HEPA run is 30 mm, so the hose and its barbs drop out.) The AO 3000 samples the CB75's 1/8 NPT
-    tap through G-04; the second OX-6 (G-06) watches the HEPA's discharge."""
+    tap through G-04; the second OX-6 (G-06) watches the HEPA's discharge.
+    loop (#426, FT-1T3's recirculating loop, an option): the settling trap takes the CB75's place (its sample tap where
+    the CB75's was), and the HEPA, the vent (the CB75, moved), the cooler and the canned blower follow (gv_loop.py).
+    G-06 stays where it was."""
     lay = Layout()
     T_ = tee or TEE
     zt = T_["z"]
@@ -352,14 +355,20 @@ def box_exhaust_outside(zb, b1, b2, tee=None, line1_from=None):
     tube("Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector", [tube_end(br), tube_end(mc.ports["tube"])],
          0.75, lay, "G3b", check_ends=False)
     cb = npt_female_on(GP_.cb75(), "in", mc.ports["npt"], up=(0, -1, 0))          # its 1/8 NPT tap toward -x
-    lay.part("Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)", cb, "G3b")
-    nip = GP_.hex_nipple(0.75, 0.5)
-    nip = npt_into(nip, "big", cb.ports["out"])
-    lay.part("Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)", nip, "G4")
-    he = npt_female_on(GP_.mcm_5169K72(), "in", nip.ports["small"], up=(0, 0, 1))   # lid +x, outlet -x
-    lay.part("Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14)", he, "G4")
-    cr = GP_.hepa_cradle(he, zb)
-    lay.part("Exhaust HEPA cradle (made: 6061, a V on the bench)", cr, "G4")
+    if loop:                                  # #426: the trap here, the CB75 moved to the vent (gv_loop.py)
+        import gv_loop as LP                  # noqa: PLC0415  (its parts' sources register only when it's drawn)
+        nip = npt_into(GP_.hex_nipple(0.75, 0.5), "big", cb.ports["out"])
+        he = npt_female_on(GP_.mcm_5169K72(), "in", nip.ports["small"], up=(0, 0, 1))   # where G-06 still looks
+        cb = LP.loop_return(lay, zb, mc)
+    else:
+        lay.part("Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)", cb, "G3b")
+        nip = GP_.hex_nipple(0.75, 0.5)
+        nip = npt_into(nip, "big", cb.ports["out"])
+        lay.part("Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (Parker 216P-12-8)", nip, "G4")
+        he = npt_female_on(GP_.mcm_5169K72(), "in", nip.ports["small"], up=(0, 0, 1))   # lid +x, outlet -x
+        lay.part("Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14)", he, "G4")
+        cr = GP_.hepa_cradle(he, zb)
+        lay.part("Exhaust HEPA cradle (made: 6061, a V on the bench)", cr, "G4")
     # the second OX-6 (G-06, percent O2 on the exhaust): on its 4 in. box on a stand, facing the HEPA's outlet
     po = he.ports["out"]
     ox_p = np.array(po.p) + np.array(po.d) * 41.0                       # the detector's face, 41 off the outlet
@@ -933,10 +942,14 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
 # --------------------------------------------------------------------------------------------------
 # Everything outside the enclosure for a state (ft_model.build calls this once)
 # --------------------------------------------------------------------------------------------------
-def outside(state, zb, zbed, box_=None, cube_=None):
+def outside(state, zb, zbed, box_=None, cube_=None, loop=False):
     """FT-0 and FT-1 (box_ = the box's inner faces x0, x1, y1 and wall t): the bulkheads, the feed line, the exhaust
     train; FT-1V (cube_: xs_r, xs_l, ys_b, kf_left, kf_back): the cube's feedthroughs, lines and vacuum train. Every
-    state with gas: the panel (the RMC-104 on FT-1 only) and the argon supply (FT-1 the two-cylinder header)."""
+    state with gas: the panel (the RMC-104 on FT-1 only) and the argon supply (FT-1 the two-cylinder header).
+    loop (#426): FT-1's recirculating loop on the exhaust (gv_loop.py); ft_model.build(gas_loop=True) passes it for
+    FT-1 with the T3 bed only."""
+    if loop and (state != "FT-1" or box_ is None):
+        raise ValueError("the recirculating loop (#426) is drawn for FT-1 with the T3 bed only")
     lay = Layout()
     two = state == "FT-1"
     pn, outlet, inlet = gas_panel(zb, rmc=two)
@@ -947,7 +960,7 @@ def outside(state, zb, zbed, box_=None, cube_=None):
         bl, bf, b1, b2 = box_bulkheads(*box_)
         lay.add(bl)
         lay.add(feed_outside(outlet, bf))
-        ex, _, _ = box_exhaust_outside(zb, b1, b2)
+        ex, _, _ = box_exhaust_outside(zb, b1, b2, loop=loop)
         lay.add(ex)
     else:
         _, fa, fb = cube_inside(zbed, cube_["xs_r"])
