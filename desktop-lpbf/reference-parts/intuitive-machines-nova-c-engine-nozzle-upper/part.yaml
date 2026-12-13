@@ -1,0 +1,170 @@
+slug: intuitive-machines-nova-c-engine-nozzle-upper
+part: 'Intuitive Machines Nova-C VR900 main engine: EBAM refractory upper nozzle section (envelope model)'
+catalog_id: intuitive-machines-nova-c-engine-nozzle-upper
+generated_utc: '2026-12-13T06:37:57Z'
+fidelity:
+  grade: D
+  reason: the role (upper section of the descent engine nozzle), refractory alloy, EBAM process and 16 h build are
+    stated (S2), but no dimension is published; the section is sized from a throat derived from an assumed 900 lbf
+    thrust and 1.2 MPa chamber, between plausible area ratios 6 and 20.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-wire-EB (EBAM)
+material: C103
+sources:
+  S1:
+    title: Metal Engine Nozzle 3D Printed for Intuitive Machines' Lunar Mission
+    org: 3DPrint.com
+    date: '2023'
+    url: https://3dprint.com/310466/metal-engine-nozzle-3d-printed-for-intuitive-machines-lunar-mission/
+    license: copyrighted, cited only
+    used_for: photo; three upper sections made, two for hot fire (page refused the runner)
+  S2:
+    title: Intuitive Machines Lands on the Moon Using Sciaky EBAM-Made Part (press release)
+    org: Sciaky
+    date: 2024-02
+    url: https://sciaky.com/news/press-releases/ebam-part-lands-on-moon-with-intuitive-machines
+    license: copyrighted, cited only (search summary)
+    used_for: upper section of the main engine nozzle in a refractory alloy, built in about 16 h by EBAM; two more
+      sections for hot-fire testing; met expectations in flight
+dimensions:
+  thrust:
+    value: 4003.3998
+    unit: N
+    source: 'est.: VR900 read as a 900 lbf-class engine (designation); not stated in the sources read'
+    uncertainty: +-20 %
+  chamber_pressure:
+    value: 1.2
+    unit: MPa
+    source: 'est.: pressure-fed LOX/methane lander engine (about 175 psia)'
+    uncertainty: +-40 %
+  thrust_coeff:
+    value: 1.85
+    unit: '-'
+    source: 'est.: vacuum Cf, LOX/methane, area ratio about 50'
+    uncertainty: +-0.08
+  throat_dia:
+    value: 47.9
+    unit: mm
+    source: 'derived: At = F/(Cf Pc) (estimate)'
+    uncertainty: +-25 %
+  eps_top:
+    value: 6.0
+    unit: '-'
+    source: 'plausible: the printed section starts where the cooled chamber hands over'
+    uncertainty: unknown
+  eps_bottom:
+    value: 20.0
+    unit: '-'
+    source: 'plausible: joint to a lower nozzle extension'
+    uncertainty: unknown
+  angle_top:
+    value: 28.0
+    unit: deg
+    source: 'est.: bell wall angle near the start of the section'
+    uncertainty: +-6
+  angle_bottom:
+    value: 14.0
+    unit: deg
+    source: 'est.: bell wall angle at the joint'
+    uncertainty: +-5
+  wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: radiation-cooled refractory wall'
+    uncertainty: +-0.7
+  top_flange_w:
+    value: 18.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  top_flange_t:
+    value: 6.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  top_bolts:
+    value: 24
+    unit: count
+    source: plausible
+    uncertainty: unknown
+  bot_flange_w:
+    value: 12.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  bot_flange_t:
+    value: 4.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  bot_bolts:
+    value: 32
+    unit: count
+    source: plausible
+    uncertainty: unknown
+  bolt_hole:
+    value: 5.5
+    unit: mm
+    source: 'plausible: M5 clearance'
+    uncertainty: unknown
+plausible_features:
+- alloy drawn as C-103 niobium (S2 says only 'refractory alloy')
+- area ratios of the section's ends
+- bell wall angles
+- both bolted flanges
+- 1.5 mm wall
+pins_down:
+- upper section of the main (descent) engine nozzle of the Nova-C lander, refractory alloy, Sciaky EBAM, about 16
+  h per part; three made, two hot-fired, one flew on IM-1, which landed in February 2024 (S1, S2)
+- throat about 48 mm for 900 lbf at 1.2 MPa (estimate)
+still_guessed:
+- thrust and chamber pressure of the VR900
+- where the section starts and ends
+- contour, wall, flanges and the alloy
+model:
+  bbox_mm:
+  - 241.347
+  - 241.374
+  - 124.185
+  volume_mm3: 176057.9
+  valid_solid: true
+  mass_g_in_original_material: 1558.1
+  mass_g_in_AlSi10Mg: 470.1
+  stl_triangles: 32526
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0886
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 241.24
+      - 241.27
+      height_mm: 124.09
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1209
+      up_axis: z
+      footprint_dia_mm: 241.29
+      height_mm: 124.09
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0862
+      up_axis: z
+      footprint_dia_mm: 241.29
+      height_mm: 124.09
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1209
+  fine_features:
+  - 'smallest wall 0.181 mm at 0.121 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.665 mm at 0.121 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.121x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: intuitive-machines-nova-c-engine-nozzle-upper.step
+  stl: intuitive-machines-nova-c-engine-nozzle-upper.stl
+  render: render.png
+section_suggestion: a 100 mm arc of the top flange and the first 9 mm of wall (R about 60 mm), on the T3 plate

@@ -1,0 +1,187 @@
+slug: aerojet-rocketdyne-am-bipropellant-rcs-quad
+part: 'Aerojet Rocketdyne AM bipropellant RCS quad: Mk II Ti-6Al-4V injector block for four 100 lbf thrusters'
+catalog_id: aerojet-rocketdyne-am-bipropellant-rcs-quad
+generated_utc: '2026-12-13T06:35:00Z'
+fidelity:
+  grade: D
+  reason: the shape (octagonal block, lattice-filled shell, four bolted injector faces) is read off trade-press
+    photos (S2) but no dimension is published; the size follows from a throat derived from the 100 lbf thrust and
+    an assumed 100 psia chamber, so the scale is an estimate (+-20 %).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Additively manufactured RCS for small spacecraft (as cited in the Edison answer)
+    org: conference paper
+    date: '2022'
+    url: ''
+    license: copyrighted, cited only
+    used_for: Mark I-III figures pp. 4-7 (not retrieved here)
+  S2:
+    title: To the Moon and Beyond with Additive Manufacturing
+    org: Power Transmission Engineering (June 2022; Velo3D / Aerojet Rocketdyne feature)
+    date: 2022-06
+    url: https://ik.imagekit.io/agmamedia/issues/0622/To-the-Moon-and-Beyond-with-Additive-Manufacturing-June-2022-Power-Transmission-Engineering.pdf
+    license: copyrighted, cited only
+    used_for: 'p. 35 nTopology top view of the quad injector body (four injector faces, shell and lattice); p. 36
+      photo of the Mk II Ti-6Al-4V block as built (octagonal body, lattice top, four bolted injector faces) and
+      hot fire; text: Apollo R-4D quad heritage, MON-25, Mk I in Inconel 718 printed at 45 deg with supports, Mk
+      II in Ti-6Al-4V on a Sapphire without supports, mass halved by nTopology, thruster 1/5 mass, 1/2 size, 1/3
+      cost'
+dimensions:
+  thrust:
+    value: 444.8222
+    unit: N
+    source: 'S1/S2: 100 lbf-class thrusters, four per quad (R-4D heritage)'
+    uncertainty: +-10 %
+  chamber_pressure:
+    value: 0.689476
+    unit: MPa
+    source: 'est.: R-4D-class chamber pressure about 100 psia'
+    uncertainty: +-30 %
+  thrust_coeff:
+    value: 1.85
+    unit: '-'
+    source: 'est.: vacuum Cf of MON/MMH at a high area ratio'
+    uncertainty: +-0.1
+  throat_dia:
+    value: 21.1
+    unit: mm
+    source: 'derived: At = F/(Cf Pc) (estimate)'
+    uncertainty: +-15 %
+  chamber_dia:
+    value: 39.4
+    unit: mm
+    source: 'derived: contraction ratio 3.5 (est.)'
+    uncertainty: +-20 %
+  injector_boss_od:
+    value: 74.9
+    unit: mm
+    source: 'S2 p. 36 photo: injector face about 1.9x the chamber diameter (scaled from the derived chamber)'
+    uncertainty: +-20 %
+  block_width:
+    value: 157.0
+    unit: mm
+    source: 'S2 p. 36 photo: block about 2.1x the injector-face diameter across the flats'
+    uncertainty: +-20 %
+  block_height:
+    value: 126.0
+    unit: mm
+    source: 'S2 p. 36 photo: height about 0.8x the width'
+    uncertainty: +-20 %
+  chamfer:
+    value: 35.0
+    unit: mm
+    source: 'S2 p. 35/36: corners cut at 45 deg, about 0.22 of the width'
+    uncertainty: +-25 %
+  boss_proud:
+    value: 6.0
+    unit: mm
+    source: S2 p. 36 photo
+    uncertainty: +-3
+  face_bolts:
+    value: 12
+    unit: count
+    source: 'S2 p. 36 photo: a ring of holes round each injector face (about 12)'
+    uncertainty: +-4
+  bolt_hole:
+    value: 4.5
+    unit: mm
+    source: 'est.: M4 clearance'
+    uncertainty: +-1
+  orifices:
+    value: 16
+    unit: count
+    source: 'plausible: impinging doublet orifices on each injector face'
+    uncertainty: unknown
+  orifice_dia:
+    value: 0.8
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  lattice_pitch:
+    value: 10.0
+    unit: mm
+    source: 'S2 p. 36 photo: square lattice cells on the top about 1/16 of the width'
+    uncertainty: +-4
+  lattice_depth:
+    value: 6.0
+    unit: mm
+    source: 'plausible: lattice-filled pockets of the shelled body, shown here as pockets'
+    uncertainty: unknown
+  inlet_dia:
+    value: 9.5
+    unit: mm
+    source: 'plausible: 3/8 in fuel and oxidizer inlets underneath'
+    uncertainty: unknown
+  manifold_dia:
+    value: 5.0
+    unit: mm
+    source: 'plausible: internal feed passages, one per propellant per thruster'
+    uncertainty: unknown
+plausible_features:
+- injector orifice pattern
+- internal feed passages and base ring manifolds
+- lattice drawn as square pockets
+- inlet positions
+pins_down:
+- four injector faces on one printed block (quad), octagonal body with a lattice-filled shell (S2 photos)
+- Mk I Inconel 718 printed at 45 deg with supports; Mk II Ti-6Al-4V on a Velo3D Sapphire without supports; nTopology
+  shell-and-fill halved the block's mass (S2)
+- throat about 21 mm and chamber about 39 mm for 100 lbf at 100 psia (estimate)
+still_guessed:
+- all dimensions (scaled from the derived chamber)
+- injector element type and count
+- manifold routing
+- valve and chamber interfaces
+- 'the interior: S2 says the body was shelled to stress-driven walls and filled with a thin lattice; it is drawn
+  solid here, so the model''s mass (about 12 kg in Ti-6Al-4V) far overstates the real block'
+model:
+  bbox_mm:
+  - 169.093
+  - 169.093
+  - 126.006
+  volume_mm3: 2832146.7
+  valid_solid: true
+  mass_g_in_original_material: 12546.4
+  mass_g_in_AlSi10Mg: 7561.8
+  stl_triangles: 52544
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0873
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 169.0
+      - 169.0
+      height_mm: 126.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.119
+      up_axis: z
+      footprint_dia_mm: 184.85
+      height_mm: 126.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1125
+      up_axis: z
+      footprint_dia_mm: 184.85
+      height_mm: 126.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.119
+  fine_features:
+  - 'smallest wall 0.19 mm at 0.119 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0952 mm at 0.119 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.119x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aerojet-rocketdyne-am-bipropellant-rcs-quad.step
+  stl: aerojet-rocketdyne-am-bipropellant-rcs-quad.stl
+  render: render.png
+section_suggestion: one injector face with its boss, bolt ring and a 15 mm slab of the block behind it, on the D40
+  plate (face down)
