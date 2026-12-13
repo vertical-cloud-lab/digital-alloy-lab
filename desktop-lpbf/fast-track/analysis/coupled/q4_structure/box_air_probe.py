@@ -27,6 +27,7 @@ CASES = {   # case directory -> what it stands for
     "box_A0.3_a0.35_e0.2_fan9_duty0.70_it2": "two-way as designed at A 0.3 (the hottest box), x-coarse",
     "box_A0.6_a0.35_e0.2_fan9_duty0.39_it2": "two-way as designed at A 0.6, x-coarse",
     "box_A0.3_a0.35_e0.2_it2": "two-way bound at A 0.3: no box fan, planned duty, x-coarse",
+    "box_A0.45_a0.35_e0.2_fan9_duty0.50_coarse_it2": "two-way as designed, A 0.45, coarse mesh (the mesh check)",
     "hold5_xc": "ftctl's 5 L/min dwell hold, laser off, fan-cooled walls, x-coarse",
     "hold5_walls_xc": "5 L/min hold with the bound's hot walls (no fan), x-coarse",
 }

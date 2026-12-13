@@ -118,6 +118,18 @@
     48.68
    ]
   },
+  "box_A0.45_a0.35_e0.2_fan9_duty0.50_coarse_it2": {
+   "what": "two-way as designed, A 0.45, coarse mesh (the mesh check)",
+   "time": 600,
+   "cells": 201814,
+   "y90": 37.56,
+   "y127": 37.74,
+   "y-90": 37.11,
+   "probe_range_C": [
+    37.11,
+    37.74
+   ]
+  },
   "hold5_xc": {
    "what": "ftctl's 5 L/min dwell hold, laser off, fan-cooled walls, x-coarse",
    "time": 1200,

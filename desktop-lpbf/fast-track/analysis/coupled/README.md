@@ -301,6 +301,8 @@ a size).
 | REF at 110 L/min, xcoarse | 3.39 m/s | 100 % | 96.1 % | 5.0 % | 19.7 W / 21.1 / 0.083, 0.172 Pa | 37.6 / 45.1 / 61.3 °C |
 | OPT slot (128 × 5 mm) at 70 L/min, xcoarse (123 k cells) | 1.83 m/s | 0 % | 97.8 % | 11.1 % | 8.9 W / 9.6 / 0.027, 0.046 Pa | 37.0 / 47.8 / 77.8 °C |
 | **OPT at 100 L/min** (the Pareto pick), xcoarse | 2.63 m/s | 84 % | 98.8 % | 6.4 % | 10.6 W / 11.4 / 0.043, 0.076 Pa | 35.6 / 47.0 / 64.2 °C |
+| OPT at 100 L/min, coarse (249 k cells) | 2.64 m/s | 86 % | 98.7 % | 4.8 % | 10.7 W / 11.5 / 0.044, 0.080 Pa | 34.6 / 47.5 / 61.0 °C |
+| OPT at 100 L/min, medium (600 k cells) | 2.66 m/s | 89 % | 99.6 % | 5.4 % | 10.8 W / 11.5 / 0.045, 0.083 Pa | 35.7 / 47.3 / 60.9 °C |
 | OPT at 130 L/min, xcoarse | 3.41 m/s | 100 % | 99.4 % | 4.6 % | 12.2 W / 13.1 / 0.064, 0.113 Pa | 35.8 / 46.6 / 58.0 °C |
 | REF at Provo's 85.6 kPa, xcoarse | 2.63 m/s | 73 % | 96.4 % | 7.3 % | 15.3 W / 16.4 / 0.052, 0.110 Pa | 37.5 / 45.2 / 66.9 °C |
 
@@ -359,12 +361,25 @@ third, at 0.10–0.12 Pa. It falls to 0.03 Pa at the collector side.
 - **At Provo's 85.6 kPa the shear drops 8 %** (the case above). The rotameter reads 86 L/min in the box, so the speeds
   are the same and the argon is less dense. The medium mesh's 0.121 Pa peak becomes about 0.112 Pa, under the 63 µm
   band's top everywhere on the plate.
-- **The OPT nozzle (the Pareto pick: a 128 × 5 mm slot at 100 L/min) does better on every count** at the same sheet
-  speed (2.63 m/s):
+- **The OPT nozzle (the Pareto pick: a 128 × 5 mm slot at 100 L/min) does better on every gas count over the plate**
+  at the same sheet speed (2.63 m/s, x-coarse):
   - peak shear 0.077 Pa against 0.119 Pa;
   - fume caught 98.8 % against 95.8 %;
   - spatter back 6.4 % against 7.6 %.
+
   The thicker slot carries the jet's core higher, so the floor sees less shear for the same speed 3 mm up.
+- **OPT on three meshes** (123 k, 249 k and 600 k cells; `out/q3/opt100_*.json`):
+  - The plate's peak shear rises 0.0765 → 0.0798 → 0.0826 Pa, matching the Pareto study's isothermal 0.082–0.083 Pa.
+  - The fume capture holds at 98.7–99.6 %, and the spatter return at 4.8–6.4 %.
+  - The plate's film coefficient moves 1.3 % (11.39 → 11.53 W/m²K), so Q1's OPT rows stand.
+  - On the medium meshes, OPT against REF: peak shear 0.083 against 0.121 Pa, fume caught 99.6 against 97.6 %,
+    spatter back 5.4 against 6.5 %.
+- **OPT's costs** are the plate's cooling (Q1: about an hour more of dwell per build) and a harder scour just past its
+  slot's lip.
+  - The lip itself reads 0.6–0.9 Pa, growing with the mesh, as in the Pareto study's isothermal runs (0.65–0.95 Pa):
+    a singularity at the lip.
+  - From 2 mm downstream, the Pareto study has 0.20–0.26 Pa on OPT's block top, against 0.15–0.19 Pa for REF.
+  - Either way, powder left on the block top will move.
 
 ### Verdict
 
@@ -431,9 +446,13 @@ ambient ("box air with the fan on the box: 9–14 K rise").
 |---|---:|---:|---:|---:|---:|---:|
 | As designed, A 0.3 (the hottest box) | 48.2 °C | 38.5–39.3 °C | **40.7–40.8 °C** | 48.6 °C | 41.2 °C | +0.8 W |
 | As designed, A 0.45 | 38.9 °C | 33.2–33.6 °C | **38.2–38.7 °C** | 47.0 °C | 40.2 °C | −2.2 W |
+| As designed, A 0.45, coarse mesh (202 k cells) | 38.9 °C | 33.3–33.6 °C | **37.1–37.7 °C** | 48.3 °C | 38.6 °C | −1.9 W |
 | As designed, A 0.6 | 33.9 °C | 30.5–30.6 °C | **36.9–37.4 °C** | 46.1 °C | 39.3 °C | −3.8 W |
 | Bound, A 0.3 | 68.8 °C | 54.0–55.8 °C | **45.7–48.7 °C** | 51.6 °C | 44.6 °C | +8.1 W |
 | Bound, A 0.45 | 61.0 °C | 49.1–50.5 °C | **44.5–46.2 °C** | 50.5 °C | 43.5 °C | +5.7 W |
+
+The rows are x-coarse (86.5 k cells) unless named. On the coarse mesh the walls move under 0.1 K, and the probe reads
+1 K lower, so the margins above stand.
 
 **Wall temperatures by absorptivity** ([`out/q4/box_fan_dwell.json`](out/q4/box_fan_dwell.json); two-way gas side):
 
@@ -565,7 +584,8 @@ or under a bare 65 °C lid):
 - **Flow.** REF ran at 60, 86 and 110 L/min, and OPT at 70, 100 and 130 L/min, on the x-coarse mesh with the bed at
   200 °C.
 - **The fits are exact quadratics through three runs each.** They interpolate; they don't test themselves.
-  - The mesh study puts the x-coarse peak shear 1.7 % under the medium mesh's.
+  - The mesh studies put the x-coarse peak shear under the medium mesh's: by 1.7 % for REF, and 7 % for OPT
+    (0.077 against 0.083 Pa).
   - Group B of the ORC sweep adds the in-between flows on the medium mesh.
 
 | Nozzle, flow | Spatter back on the bed (Al) | Fume caught | Peak shear on the plate | Sheet 3 mm up | Plate's film coefficient |
@@ -708,11 +728,14 @@ python q1_bed/column.py run                       # Q1 one-way (out/q1/oneway_*.
 python q1_bed/bed_ccx.py calibrate                # the 3D bed's film coefficients against the FE's 31.3 / 77.2 W
 python q3_gas/runs.py run h200_xc h255_xc nog200_xc hold5_xc h200_c h200_m   # Q3 cases (out/q3/), about 1 h on 2 cores
 python q3_gas/runs.py run ref60_xc ref110_xc opt70_xc opt100_xc opt130_xc h200_provo_xc hold5_walls_xc   # the sweep
-python q3_gas/runs.py run h200_f                  # the fine mesh, 1.17 M cells: about 70 min on 2 cores
+python q3_gas/runs.py run h200_f                  # the fine mesh, 1.18 M cells: 54 min on 2 cores
+python q3_gas/runs.py run opt100_c opt100_m       # the OPT nozzle's mesh check (600 k cells: 27 min on 2 cores)
 python q1_bed/twoway.py                           # Q1 two-way (out/q1/twoway_column.json)
 python q2_window/window.py run --coupled out/q2/coupled_states.json   # Q2 one-way and two-way rows
 python q4_structure/box.py && python q4_structure/box_cfd.py 0.45 0.35 0.2 2   # Q4 walls: one-way, two-way bound
 python q4_structure/box_cfd.py 0.45 0.35 0.2 2 heat_xcoarse 9 0.495            # two-way as designed (fan, dwell)
+python q4_structure/box_cfd.py 0.3 0.35 0.2 2 heat_xcoarse 9 0.7008695652173913   # as designed at A 0.3 (and 0.6: 0.3909)
+CPL_RES=coarse python q4_structure/box_cfd.py 0.45 0.35 0.2 2 h200_c 9 0.4950859950859951   # the coarse-mesh check
 python q4_structure/box.py fan                    # walls by absorptivity with the fan and the dwell
 python q4_structure/box_air_probe.py $CPL_RUNS    # what ftctl's box-air probe reads in each case
 python q4_structure/frame_drift.py                # the gantry's thermal drift (needs cadquery, gmsh, shapely)
@@ -740,6 +763,11 @@ The preCICE cases are built and run as [`precice/README.md`](precice/README.md) 
 - All four questions answered, one-way against two-way, with a verdict on each (the answer table).
 - **The three-bar bed's shear settled on the gas side**, mesh-converged on four meshes up to 1.18 M cells (the fine
   mesh ran on the runner, 54 minutes on 2 cores).
+- **Mesh checks on two more answers:**
+  - the OPT nozzle (the Pareto pick) on three meshes, up to 600 k cells;
+  - the design-point box exchange on the coarse mesh.
+
+  Both hold.
 - **Sweeps and response surfaces:**
   - power × interlayer delay × argon flow for growth;
   - power × soot × lid for the window and focus shift;
