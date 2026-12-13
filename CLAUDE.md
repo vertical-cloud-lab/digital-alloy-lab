@@ -560,6 +560,9 @@ copy with a matching sha256 exists off ORC.
   `zenodo: false` with `hf_repo`) only if its redaction gate passes, and otherwise leaves a draft. Artifacts are
   public, so `age`-encrypt them to `ORC_DATA_AGE_RECIPIENT` and the transcript key. Bulk data past 50 GB that isn't
   worth publishing goes only to Box and OneDrive.
+- **Artifacts:** put the `.age` files and `MANIFEST.csv` in `$RUNNER_TEMP/orc-artifacts/`; the `claude-orc` job uploads
+  them as `orc-data-<run id>` and refuses anything unencrypted. `$ORC_DATA_AGE_RECIPIENT` and
+  `$CLAUDE_TRANSCRIPT_AGE_RECIPIENT` are in the session's environment.
 - **Here, `.github/workflows/orc-data.yml` is the caller.** For data committed in this repo, put `MANIFEST.csv`,
   `REVIEW.json` and `BUNDLES` in one folder and list each bundle's sha256 from `scripts/orc_bundle.sh` (its header
   says how). Runs can't dispatch workflows, so say in the thread that it's ready; Sterling's local session dispatches it.
