@@ -40,7 +40,7 @@ S = [
            "p. 4: 'RS-25 Pogo Z-Baffle - used existing design with AM to reduce complexity from 127 welds to 4 "
            "welds', next to the RS-25 hot-fire; photo of the printed baffle under a structured-light scanner "
            "(slotted hood, bolted flange ring, short body); committed as ref-ntrs-20210025775-p4-zbaffle-scan.jpg"),
-    Source("S15", "Andy Hardin with 3-D printed engine part (NASA image MSFC-1500693, photo by Emmett Given)",
+    Source("S15", "3-D printed engine part held by an MSFC propulsion engineer (NASA image MSFC-1500693)",
            "NASA MSFC", "2015-06-22", "https://images.nasa.gov/details/MSFC-1500693", "US-gov public domain",
            "an MSFC propulsion engineer holds the printed slotted, flanged RS-25 part in the MSFC additive "
            "manufacturing lab; his thumb on the flange gives the scale; committed as "
@@ -51,7 +51,9 @@ S = [
 # flange. The flange ellipse spans about 300 px across its long axis.
 MM_PER_PX = 23.0 / 26.0
 d = {
-    "flange_od": Dim(265.0, "S15 photo, about 300 px across the flange at 0.87 mm/px (thumb scale)", "+-40 mm",
+    "flange_od": Dim(265.0, "S15 photo, about 300 px across the flange at 0.87 mm/px (thumb scale); cross-check: "
+                            "S14 scan photo, about 480 px across the flange against breadboard holes about 48 px "
+                            "apart (25 mm pitch assumed), about 250 mm", "+-40 mm",
                      note=f"300 px x {MM_PER_PX:.2f} mm/px = {300 * MM_PER_PX:.0f} mm"),
     "bore": Dim(205.0, "S15 photo, flange ring band about 34 px wide at the flange's left side (30 mm); "
                        "265 - 2 x 30", "+-35 mm"),
@@ -135,7 +137,8 @@ part = Part(
     grade_reason="scaled from a NASA photo (S15, public domain) of the printed slotted, flanged part held by an MSFC "
                  "engineer: the thumb on the flange (about 23 mm) sets 0.87 mm/px, giving a flange about 265 mm "
                  "across (+-15 %); S14 (NASA, 2021) names this part as the hot-fired RS-25 pogo Z-baffle and shows "
-                 "its shape; S13's CT gives the flange-hole count (about 32) and the height-to-diameter ratio "
+                 "its shape, and its optical breadboard (25 mm hole pitch assumed) gives about 250 mm as a "
+                 "cross-check; S13's CT gives the flange-hole count (about 32) and the height-to-diameter ratio "
                  "(about 0.56). Stated: nothing in mm. Scaled: flange OD, bore, flange band, hood rise, slot count, "
                  "width and pitch. Estimated: wall, body diameter and the web's exact path.",
     sources=S,
@@ -172,7 +175,9 @@ part = Part(
    baffle.
 2. Scale: in S15 (1920 x 1171 px) the engineer's thumb on the flange is 25-27 px across at the nail; an adult
    man's thumb is about 22-24 mm there, so about 0.87 mm/px at the flange. The flange spans about 300 px across
-   its long axis: 265 mm (+-40 mm). The flange band is about 34 px (30 mm), giving a 205 mm bore.
+   its long axis: 265 mm (+-40 mm). The flange band is about 34 px (30 mm), giving a 205 mm bore. Cross-check:
+   in S14's scan photo the part stands on an optical breadboard; assuming the usual 25 mm (or 1 in) hole pitch,
+   the holes near the part are about 48 px apart and the flange about 480 px across, about 250 mm.
 3. Slots: 13 counted across the hood in S15, about 7 px wide at 17-20 px pitch: 6.5 mm at 15 mm.
 4. Height: S13's CT section gives the height as about 0.56 x the diameter (148 mm at 265 mm); the hood rise
    (54 mm, from the S14 and S15 views) plus the 14 mm flange leaves an 80 mm body behind the flange.
@@ -183,8 +188,8 @@ part = Part(
     section_suggestion="a full-size 11 mm-tall slice of the slotted hood (13 slots, 6.5 mm wide at 15 mm pitch, "
                        "about 100 x 50 mm) on the T3 plate",
     print_note="""
-At about 265 x 150 x 265 mm the baffle is far beyond FT-1's beds (best whole-part scale about 0.14 on the D40
-plate, where the 4 mm wall would be 0.55 mm). Print a full-size 11 mm-tall slice of the slotted hood (about
+At about 265 x 148 x 264 mm the baffle is far beyond FT-1's beds (best whole-part scale 0.10 on the D40 plate,
+where the 4 mm wall would be 0.4 mm and the slots 0.65 mm). Print a full-size 11 mm-tall slice of the slotted hood (about
 100 x 50 mm, 6.5 mm slots at 15 mm pitch) on the T3 plate as a slotted-baffle coupon, or a 30 mm flange-ring arc
 with three bolt holes. Alloy 718 is not an FT-1 alloy yet; 316L stands in.
 """,

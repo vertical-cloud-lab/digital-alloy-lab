@@ -2,7 +2,7 @@
 
 174 reconstructions of the 174 parts in [`catalog.md`](catalog.md) (issue 430). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 67, D 105.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 68, D 104.
 
 **FT-1:** 4 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -489,7 +489,7 @@ Sources: [S1](https://www.metal-am.com/northrop-grumman-tests-rocket-motor-with-
 
 **Grade C** · LPBF · IN718 · 265 × 148 × 264 mm · FT-1: 0.1x on D40 · status: tested (2017-12-13) · [`rs25-pogo-accumulator-assembly/`](rs25-pogo-accumulator-assembly/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.nasa.gov/humans-in-space/nasa-tests-3-d-printed-rocket-part-to-reduce-future-sls-engine-costs/) NASA Tests 3-D Printed Rocket Part to Reduce Future SLS Engine Costs · [S12](https://ntrs.nasa.gov/citations/19770006184) Analysis of pogo on the space shuttle: accumulator design guidelines and planar multiengin · [S11](https://ntrs.nasa.gov/citations/20090034946) Design Analysis of the Ares I Pogo Accumulator · [S13](https://ntrs.nasa.gov/citations/20140016447) Nondestructive Evaluation of Additive Manufacturing State-of-the-Discipline Report · [S14](https://ntrs.nasa.gov/citations/20210025775) Additive Manufacturing for SLS and Beyond (MIT APETS presentation) · [S15](https://images.nasa.gov/details/MSFC-1500693) Andy Hardin with 3-D printed engine part (NASA image MSFC-1500693, photo by Emmett Given)
+Sources: [S1](https://www.nasa.gov/humans-in-space/nasa-tests-3-d-printed-rocket-part-to-reduce-future-sls-engine-costs/) NASA Tests 3-D Printed Rocket Part to Reduce Future SLS Engine Costs · [S12](https://ntrs.nasa.gov/citations/19770006184) Analysis of pogo on the space shuttle: accumulator design guidelines and planar multiengin · [S11](https://ntrs.nasa.gov/citations/20090034946) Design Analysis of the Ares I Pogo Accumulator · [S13](https://ntrs.nasa.gov/citations/20140016447) Nondestructive Evaluation of Additive Manufacturing State-of-the-Discipline Report · [S14](https://ntrs.nasa.gov/citations/20210025775) Additive Manufacturing for SLS and Beyond (MIT APETS presentation) · [S15](https://images.nasa.gov/details/MSFC-1500693) 3-D printed engine part held by an MSFC propulsion engineer (NASA image MSFC-1500693)
 
 ### Prometheus turbopump: printed pump main casing (IN718, EOS M400, biggest one-run M400 part)
 
@@ -498,6 +498,14 @@ Sources: [S1](https://www.nasa.gov/humans-in-space/nasa-tests-3-d-printed-rocket
 **Grade C** · LPBF (pump main casing built on an EOS M400 from Inconel pow · IN718 · 364 × 422 × 255 mm · FT-1: 0.059x on D40 · status: development · [`arianegroup-prometheus-am-turbopump-parts/`](arianegroup-prometheus-am-turbopump-parts/RECONSTRUCTION.md)
 
 Sources: [S2](https://www.esa.int/ESA_Multimedia/Images/2017/12/Prometheus_casing_prototype) Prometheus casing prototype (image and caption) · [S3](https://en.wikipedia.org/wiki/Prometheus_(rocket_engine)) Prometheus (rocket engine)
+
+### Orbex Prime single-piece printed LOX/propane thrust chamber (nickel alloy, SLM 800), scaled from Orbex's photos
+
+[<img src="orbex-prime-single-piece-engine/render.png" width="640" alt="render of orbex-prime-single-piece-engine">](orbex-prime-single-piece-engine/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · IN718 · 240 × 251 × 513 mm · FT-1: 0.063x on D40 · status: development (2019 unveil) · [`orbex-prime-single-piece-engine/`](orbex-prime-single-piece-engine/RECONSTRUCTION.md)
+
+Sources: [S1](https://3dprintingindustry.com/news/slm-solutions-3d-prints-landmark-single-piece-rocket-engine-for-orbex-148726/) SLM Solutions 3D prints landmark single-piece rocket engine for Orbex · [S2](https://commons.wikimedia.org/wiki/File:Orbex_Prime_rocket_engine.jpg) Orbex Prime rocket engine (File:Orbex Prime rocket engine.jpg) · [S3](https://commons.wikimedia.org/wiki/File:Orbex_Prime_rocket_second_stage.jpg) Orbex Prime rocket second stage (File:Orbex Prime rocket second stage.jpg) · [S4](https://en.wikipedia.org/wiki/Prime_(rocket)) Prime (rocket)
 
 ### Agnikul Agnilet single-piece printed semi-cryogenic engine (6.2 kN, Inconel, LPBF)
 
@@ -674,14 +682,6 @@ Sources: [S1](https://ntrs.nasa.gov/citations/20230002374) Design of a GRCop-42 
 **Grade D** · LPBF · IN718 · 318 × 287 × 148 mm · FT-1: 0.1x on D40 · status: development · [`arianegroup-eos-injector-head-122-element/`](arianegroup-eos-injector-head-122-element/RECONSTRUCTION.md)
 
 Sources: [S1](https://uk.eos.info/01_parts-and-applications/case_studies_applications_parts/_case_studies_pdf/en_cases/cs_m_aerospace_arianegroup_en.pdf) Future Ariane Propulsion Module: Simplified by Additive Manufacturing (success story) · [S3](https://www.eucass.eu/doi/EUCASS2017-306.pdf) Design and testing of liquid rocket engine injectors for additive manufacturing (EUCASS201 · [S4](https://en.wikipedia.org/wiki/Vinci_(rocket_engine)) Vinci (rocket engine)
-
-### Orbex Prime single-piece printed LOX/propane engine (nickel alloy, SLM 800): envelope reconstruction
-
-[<img src="orbex-prime-single-piece-engine/render.png" width="640" alt="render of orbex-prime-single-piece-engine">](orbex-prime-single-piece-engine/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · IN718 · 254 × 241 × 656 mm · FT-1: 0.053x on D40 · status: development (2019 unveil) · [`orbex-prime-single-piece-engine/`](orbex-prime-single-piece-engine/RECONSTRUCTION.md)
-
-Sources: [S1](https://3dprintingindustry.com/news/slm-solutions-3d-prints-landmark-single-piece-rocket-engine-for-orbex-148726/) SLM Solutions 3D prints landmark single-piece rocket engine for Orbex
 
 ### Firefly Aerospace Reaver printed injector head and combustion chamber (tap-off cycle, LOX/RP-1, Alpha stage 1)
 
@@ -1149,13 +1149,13 @@ Sources: [S1](https://doi.org/10.1002/adem.201900617) Laser-based additive manuf
 
 Sources: [S1](https://3dprint.com/171292/3d-print-hydraulic-aircraft-part/) World premiere: first 3D printed primary flight control component flown on an Airbus aircr · [S5](https://www-assets.liebherr.com/media/bu-media/lhbu-corp/news/corp_news_2017/corp_f_2017_04/corp_13_17/corp_aer_9/liebherr-airbus-first-flight-3d-flight-control-actuator-april2017.pdf) World Premier: First Ever 3D Printed Primary Flight Control Component from Liebherr-Aerosp · [S6](https://www.tu-chemnitz.de/tu/pressestelle/aktuell/7973/en) Lift off: 3D Printing for Airbus A380 Systems
 
-### B-1 cold-spray repair coupons: hydraulic tube sleeve and skin panel patch
+### B-1 cold-spray repairs: hydraulic tube sleeve and FEB panel fastener-hole repair coupon
 
 [<img src="b1-cold-spray-hydraulic-line-and-panel-repairs/render.png" width="640" alt="render of b1-cold-spray-hydraulic-line-and-panel-repairs">](b1-cold-spray-hydraulic-line-and-panel-repairs/RECONSTRUCTION.md)
 
-**Grade D** · cold-spray · Hydraulic tube and panel alloys not stated; aluminum stand-in · 120 × 91 × 46 mm · FT-1: 0.26x on D40 · status: flown (2009-2012 repairs) · [`b1-cold-spray-hydraulic-line-and-panel-repairs/`](b1-cold-spray-hydraulic-line-and-panel-repairs/RECONSTRUCTION.md)
+**Grade D** · cold-spray · Aluminum panel with steel fasteners (S4); hydraulic tube alloy not stated; aluminum stand-in · 120 × 81 × 26 mm · FT-1: 0.43x on T3 · status: flown (2009-2012 repairs) · [`b1-cold-spray-hydraulic-line-and-panel-repairs/`](b1-cold-spray-hydraulic-line-and-panel-repairs/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.army.mil/article/148465/Army_researchers_develop_cold_spray_system__transition_to_industry/) Army researchers develop cold-spray system, transition to industry
+Sources: [S1](https://www.army.mil/article/148465/Army_researchers_develop_cold_spray_system__transition_to_industry/) Army researchers develop cold-spray system, transition to industry · [S3](https://www.dvidshub.net/news/188640/cold-war-technology-savior-aging-b-1s) Cold War technology savior for aging B-1s · [S4](https://www.dvidshub.net/image/2398159/cold-war-technology-savior-aging-b-1s) Cold War technology savior for aging B-1s Image 2 of 2 (VIRIN 160120-F-SE307-034) · [S5](https://www.dvidshub.net/image/2398157/cold-war-technology-savior-aging-b-1s) Cold War technology savior for aging B-1s Image 1 of 2 (VIRIN 130131-F-FM358-013)
 
 ### F/A-18 gearbox housing, cold-spray repair region (coupon envelope)
 

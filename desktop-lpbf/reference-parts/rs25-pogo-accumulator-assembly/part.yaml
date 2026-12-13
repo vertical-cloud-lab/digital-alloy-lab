@@ -1,14 +1,15 @@
 slug: rs25-pogo-accumulator-assembly
 part: 'RS-25 pogo accumulator assembly: printed pogo Z-baffle (LPBF Alloy 718)'
 catalog_id: rs25-pogo-accumulator-assembly
-generated_utc: '2026-12-13T09:31:57Z'
+generated_utc: '2026-12-13T09:40:20Z'
 fidelity:
   grade: C
   reason: 'scaled from a NASA photo (S15, public domain) of the printed slotted, flanged part held by an MSFC engineer:
     the thumb on the flange (about 23 mm) sets 0.87 mm/px, giving a flange about 265 mm across (+-15 %); S14 (NASA,
-    2021) names this part as the hot-fired RS-25 pogo Z-baffle and shows its shape; S13''s CT gives the flange-hole
-    count (about 32) and the height-to-diameter ratio (about 0.56). Stated: nothing in mm. Scaled: flange OD, bore,
-    flange band, hood rise, slot count, width and pitch. Estimated: wall, body diameter and the web''s exact path.'
+    2021) names this part as the hot-fired RS-25 pogo Z-baffle and shows its shape, and its optical breadboard (25
+    mm hole pitch assumed) gives about 250 mm as a cross-check; S13''s CT gives the flange-hole count (about 32)
+    and the height-to-diameter ratio (about 0.56). Stated: nothing in mm. Scaled: flange OD, bore, flange band,
+    hood rise, slot count, width and pitch. Estimated: wall, body diameter and the web''s exact path.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF, then HIP and machining
@@ -58,7 +59,7 @@ sources:
       4 welds'', next to the RS-25 hot-fire; photo of the printed baffle under a structured-light scanner (slotted
       hood, bolted flange ring, short body); committed as ref-ntrs-20210025775-p4-zbaffle-scan.jpg'
   S15:
-    title: Andy Hardin with 3-D printed engine part (NASA image MSFC-1500693, photo by Emmett Given)
+    title: 3-D printed engine part held by an MSFC propulsion engineer (NASA image MSFC-1500693)
     org: NASA MSFC
     date: '2015-06-22'
     url: https://images.nasa.gov/details/MSFC-1500693
@@ -69,7 +70,9 @@ dimensions:
   flange_od:
     value: 265.0
     unit: mm
-    source: S15 photo, about 300 px across the flange at 0.87 mm/px (thumb scale)
+    source: 'S15 photo, about 300 px across the flange at 0.87 mm/px (thumb scale); cross-check: S14 scan photo,
+      about 480 px across the flange against breadboard holes about 48 px apart (25 mm pitch assumed), about 250
+      mm'
     uncertainty: +-40 mm
     note: 300 px x 0.88 mm/px = 265 mm
   bore:

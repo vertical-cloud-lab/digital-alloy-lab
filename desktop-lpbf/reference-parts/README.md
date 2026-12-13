@@ -6,7 +6,7 @@ and how it was qualified. Each part also has a CAD reconstruction, so the lab ca
 on FT-1 (`desktop-lpbf/fast-track/` on the `claude/desktop-lpbf-fast-track` branch, PR 294).
 
 <!-- status:begin -->
-**Status (2026-12-13):** 174 cataloged parts, each with a reconstruction: grade A 0, B 2, C 67, D 105. Fourteen
+**Status (2026-12-13):** 174 cataloged parts, each with a reconstruction: grade A 0, B 2, C 68, D 104. Fourteen
 parts have ready-to-print FT-1 pieces in their `print/` folders, and [`PRINT_FIRST.md`](PRINT_FIRST.md) lists
 the ten to print first. Counts by system, process, material and status are at the top of
 [`catalog.md`](catalog.md).
@@ -81,7 +81,7 @@ lives in a different environment). Running a `build.py` directly also works but 
 Every number in the catalog carries a source tag (`[S1]`) that points to the row's own source list, or is marked
 `(est.)`; a few say in words where they come from (a press report, a search summary) when the page itself could not
 be read. Images are committed only if they are public domain (US government works, US patent drawings) or openly
-licensed (CC BY, CC0), with the license recorded; the two MOXIE photos are JPL images, under JPL's image use policy
+licensed (CC BY, CC BY-SA, CC0), with the license recorded; the two MOXIE photos are JPL images, under JPL's image use policy
 (any use, with credit). Everything else is cited by link and figure number, and copies kept for reference live in
 the lab's private vendor cache under `reference/aerospace-am/<slug>/`. The
 renders are our own work. Only public information was used: nothing export-controlled, proprietary or

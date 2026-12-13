@@ -1,14 +1,18 @@
 slug: b1-cold-spray-hydraulic-line-and-panel-repairs
-part: 'B-1 cold-spray repair coupons: hydraulic tube sleeve and skin panel patch'
+part: 'B-1 cold-spray repairs: hydraulic tube sleeve and FEB panel fastener-hole repair coupon'
 catalog_id: b1-cold-spray-hydraulic-line-and-panel-repairs
-generated_utc: '2026-12-13T03:54:32Z'
+generated_utc: '2026-12-13T09:39:56Z'
 fidelity:
   grade: D
-  reason: S1 is text only and gives no geometry; the two coupons are envelopes of the repair types it names.
+  reason: 'The panel repair''s topology is now from US Air Force photos: the 28th Bomb Wing poster (S4) shows worn
+    and elongated countersunk fastener holes in the aluminum forward equipment bay (FEB) panel, repaired by filling
+    with cold-spray deposit, grinding flush and re-drilling to OEM size, and S5 shows a row of countersunk edge
+    holes being sprayed. Neither photo has a scale that can be trusted (the only hand is a glove well in front of
+    the panel), so every size is an estimate. The hydraulic tube repair has no photo.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Cold spray (repair)
-material: Hydraulic tube and panel alloys not stated; aluminum stand-in
+material: Aluminum panel with steel fasteners (S4); hydraulic tube alloy not stated; aluminum stand-in
 sources:
   S1:
     title: Army researchers develop cold-spray system, transition to industry
@@ -17,6 +21,31 @@ sources:
     url: https://www.army.mil/article/148465/Army_researchers_develop_cold_spray_system__transition_to_industry/
     license: US-gov public domain
     used_for: B-1 repairs (hydraulic lines and panels) in service about 3,000 flight hours; text only, no certification
+  S3:
+    title: Cold War technology savior for aging B-1s
+    org: 28th Bomb Wing Public Affairs (US Air Force, via DVIDS)
+    date: '2016-02-11'
+    url: https://www.dvidshub.net/news/188640/cold-war-technology-savior-aging-b-1s
+    license: US-gov public domain
+    used_for: 28th Maintenance Group at Ellsworth AFB repairs B-1 parts by cold spray with SDSMT; about $225,000
+      saved per equipment bay panel; text only
+  S4:
+    title: Cold War technology savior for aging B-1s [Image 2 of 2] (VIRIN 160120-F-SE307-034)
+    org: US Air Force (28th Bomb Wing, via DVIDS)
+    date: '2016-01-25'
+    url: https://www.dvidshub.net/image/2398159/cold-war-technology-savior-aging-b-1s
+    license: US-gov public domain (U.S. Air Force photo)
+    used_for: '28th Bomb Wing poster: FEB panel photo, "Typical Damage on FEB Fastener Holes" (chafing wear from
+      repeated opening and closing, steel fastener in an aluminum panel; damaged elongated countersunk hole) and
+      "Repaired Surface" (deposited material ground flush, hole filled and re-drilled back to OEM specifications)'
+  S5:
+    title: Cold War technology savior for aging B-1s [Image 1 of 2] (VIRIN 130131-F-FM358-013)
+    org: US Air Force (via DVIDS)
+    date: '2013-01-31'
+    url: https://www.dvidshub.net/image/2398157/cold-war-technology-savior-aging-b-1s
+    license: US-gov public domain (U.S. Air Force photo)
+    used_for: 'cold spray of an aircraft panel at SDSMT: a row of countersunk holes along a primed panel edge, each
+      with an abraded prep area, one with a fresh deposit ring'
 dimensions:
   tube_od:
     value: 19.05
@@ -44,81 +73,124 @@ dimensions:
     source: est.
     uncertainty: +-0.6 mm
   panel_l:
-    value: 90.0
+    value: 100.0
     unit: mm
-    source: est.
-    uncertainty: +-40 mm
+    source: 'est.: coupon along the fastener row (three holes), sized to fit the T3 plate'
+    uncertainty: +-30 mm
+    note: the real FEB panel is a large curved skin (S4 photo); its curvature is ignored over a coupon
   panel_w:
-    value: 60.0
+    value: 45.0
     unit: mm
-    source: est.
-    uncertainty: +-25 mm
+    source: 'est.: coupon width from the edge'
+    uncertainty: +-15 mm
   panel_t:
-    value: 2.0
+    value: 3.2
     unit: mm
-    source: 'est.: skin panel'
+    source: 'est.: 0.125 in aluminum skin, thick enough for a flush countersink'
+    uncertainty: +-1 mm
+  hole_d:
+    value: 6.6
+    unit: mm
+    source: 'est.: clearance for a 1/4 in steel fastener (S4 says steel fasteners)'
+    uncertainty: +-1.5 mm
+  csk_d:
+    value: 12.7
+    unit: mm
+    source: 'est.: 100 deg flush countersink for a 1/4 in head'
+    uncertainty: +-2 mm
+  csk_angle:
+    value: 100.0
+    unit: deg
+    source: 'est.: standard aircraft flush-head countersink'
+    uncertainty: +-0
+  pitch:
+    value: 35.0
+    unit: mm
+    source: 'est.: perimeter fastener pitch (S5 shows evenly spaced edge holes; no scale)'
+    uncertainty: +-15 mm
+  edge:
+    value: 13.0
+    unit: mm
+    source: 'est.: 2D edge distance for a 1/4 in fastener'
+    uncertainty: +-4 mm
+  blend_d:
+    value: 20.0
+    unit: mm
+    source: 'est.: worn, elongated countersink area blended out before spraying (S4 close-ups, S5 prep areas)'
+    uncertainty: +-6 mm
+  blend_depth:
+    value: 1.5
+    unit: mm
+    source: 'est.: blend depth below the skin surface'
     uncertainty: +-0.8 mm
-  patch_dia:
-    value: 24.0
-    unit: mm
-    source: est.
-    uncertainty: +-10 mm
-  patch_depth:
-    value: 1.0
-    unit: mm
-    source: est.
-    uncertainty: +-0.6 mm
 plausible_features:
-- a 3/4 in tube with a 30 mm sprayed band
-- a 90 x 60 x 2 mm skin panel with a patched 24 mm pocket
-- all dimensions
+- 1/4 in countersunk fasteners at 35 mm pitch, 13 mm from the edge
+- 3.2 mm skin
+- a 20 mm x 1.5 mm blend round the repaired hole
+- the whole hydraulic tube coupon (3/4 in tube, 30 mm sprayed band)
 pins_down:
-- Army cold-spray repairs of B-1 hydraulic lines and panels flew about 3,000 hours (S1)
+- FEB panel damage is chafing wear and elongation of countersunk fastener holes, from steel fasteners in an aluminum
+  panel opened and closed repeatedly (S4)
+- the repair fills the hole with cold-spray deposit, grinds it flush with the surface and re-drills the hole to
+  OEM size (S4)
+- about $225,000 saved per FEB panel repaired (S3, S4)
+- B-1 hydraulic line and panel repairs flew about 3,000 hours (S1)
 still_guessed:
-- everything geometric
+- every dimension
+- panel curvature (ignored)
+- tube size and band length
 model:
   bbox_mm:
-  - 120.024
-  - 90.525
-  - 45.535
-  volume_mm3: 20548.3
+  - 120.0
+  - 80.512
+  - 25.522
+  volume_mm3: 23414.2
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 54.9
-  stl_triangles: 1520
+  mass_g_in_AlSi10Mg: 62.5
+  stl_triangles: 3306
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.2416
+      scale: 0.431
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
       - 120.0
-      - 90.51
-      height_mm: 45.52
+      - 80.51
+      height_mm: 25.52
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.2559
+      scale: 0.2617
       up_axis: z
-      footprint_dia_mm: 139.9
-      height_mm: 45.52
+      footprint_dia_mm: 136.8
+      height_mm: 25.52
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1657
+      scale: 0.1712
       up_axis: y
       footprint_dia_mm: 121.5
-      height_mm: 90.51
+      height_mm: 80.51
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.2559
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.431
   fine_features:
-  - 'smallest wall 0.307 mm at 0.256 scale: near FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.256x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.366 mm at 0.431 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.431x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: b1-cold-spray-hydraulic-line-and-panel-repairs.step
   stl: b1-cold-spray-hydraulic-line-and-panel-repairs.stl
   render: render.png
-section_suggestion: the 90 x 60 x 2 mm panel patch coupon at full size on the T3 plate (60 mm is wider than 51 mm,
-  so print a 50 x 50 mm square)
+section_suggestion: the panel coupon (100 x 45 x 3.2 mm) whole on the T3 plate, flat
+committed_images:
+- file: ref-usaf-160120-F-SE307-034-feb-panel-poster.jpg
+  source: S4
+  license: U.S. Air Force photo, public domain
+  shows: '28th Bomb Wing cold-spray poster: FEB panel, typical fastener-hole damage and the repaired surface (downsized
+    to 1200 px)'
+- file: ref-usaf-130131-F-FM358-013-panel-spray.jpg
+  source: S5
+  license: U.S. Air Force photo, public domain
+  shows: cold spray of countersunk edge holes on an aircraft panel at SDSMT (downsized to 1200 px)
