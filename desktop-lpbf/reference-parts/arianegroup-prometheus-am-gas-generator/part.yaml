@@ -1,0 +1,159 @@
+slug: arianegroup-prometheus-am-gas-generator
+part: 'Prometheus LOX/CH4 full-AM gas generator: integral 7-element swirl injector head and chamber'
+catalog_id: arianegroup-prometheus-am-gas-generator
+generated_utc: '2026-12-13T05:53:31Z'
+fidelity:
+  grade: D
+  reason: the injector topology (seven coax swirl elements, peripheral fuel distribution ring, one radial inlet)
+    is read from S2 Fig. 12 on the assumption that it is the Prometheus GG injector; every size is an engine-level
+    estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: 'Prometheus: Precursor of New Low-Cost Rocket Engine Family (as cited in the Edison answer)'
+    org: ArianeGroup / CNES / ESA
+    date: '2019'
+    url: ''
+    license: copyrighted, cited only
+    used_for: full-AM gas generator; two DLR Lampoldshausen campaigns 2017-2018, more than 1,300 s (catalog row)
+  S2:
+    title: Design and testing of liquid rocket engine injectors for additive manufacturing (EUCASS2017-306)
+    org: Airbus Safran Launchers (Soller et al.)
+    date: '2017'
+    url: https://www.eucass.eu/doi/EUCASS2017-306.pdf
+    license: copyrighted, cited only
+    used_for: 'Sec. 2.4 and Fig. 12: an integral LOX/LCH4 gas-generator injector with coax swirl elements (formerly
+      seven machined injectors EB-welded to the manifolds), CFD of its fuel manifold (seven elements, a peripheral
+      distribution ring, one radial inlet); Fig. 13 flow check; hot fire planned autumn 2017'
+  S3:
+    title: Prometheus (rocket engine)
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Prometheus_(rocket_engine)
+    license: copyrighted, cited only
+    used_for: LOX/CH4 gas-generator cycle, about 980 kN sea-level thrust, 100 bar
+dimensions:
+  elements:
+    value: 7
+    unit: count
+    source: 'S2 Fig. 12 (seven swirl elements: one central, six on a ring), taken as the Prometheus GG injector
+      (assumption: same group, same propellants, hot fire planned 2017)'
+    uncertainty: exact if the assumption holds
+  gg_flow:
+    value: 9.0
+    unit: kg/s
+    source: 'est.: about 3 % of a 980 kN, 100 bar engine''s ~310 kg/s (S3 thrust, est. 320 s Isp)'
+    uncertainty: +-40 %
+  chamber_id:
+    value: 110.0
+    unit: mm
+    source: 'est.: S2 Fig. 12 element cups about 0.11 x the manifold diameter, with ~14 mm cups for ~1.3 kg/s per
+      element (est.)'
+    uncertainty: +-25 %
+  chamber_len:
+    value: 260.0
+    unit: mm
+    source: 'est.: GG residence length'
+    uncertainty: +-30 %
+  chamber_wall:
+    value: 6.0
+    unit: mm
+    source: 'est.: uncooled IN718 wall at ~900 K gas'
+    uncertainty: +-2 mm
+  element_ring_d:
+    value: 60.50000000000001
+    unit: mm
+    source: S2 Fig. 12, outer elements on a ring about 0.55 x the manifold diameter
+    uncertainty: +-10 %
+  element_cup_d:
+    value: 13.97
+    unit: mm
+    source: S2 Fig. 12, swirl cups about 0.11 x the manifold diameter
+    uncertainty: +-15 %
+  manifold_d:
+    value: 127.0
+    unit: mm
+    source: 'est.: fuel manifold diameter (chamber + distribution ring, S2 Fig. 12)'
+    uncertainty: +-25 %
+  dist_slots:
+    value: 16
+    unit: count
+    source: 'S2 Fig. 12: about 16 feed slots in the peripheral distribution ring'
+    uncertainty: +-3
+  head_h:
+    value: 70.0
+    unit: mm
+    source: 'est.: injector head height (fuel manifold + LOX dome)'
+    uncertainty: +-20 mm
+  inlet_d:
+    value: 32.0
+    unit: mm
+    source: 'est.: radial fuel inlet (S2 Fig. 12 shows one) and axial LOX inlet bores'
+    uncertainty: +-10 mm
+  outlet_flange_od:
+    value: 190.0
+    unit: mm
+    source: 'est.: hot-gas flange to the turbine inlet duct'
+    uncertainty: +-30 mm
+plausible_features:
+- chamber diameter, length and wall; the turbine-side flange; the axial LOX inlet and the igniter boss
+- 'IN718 and LPBF: the AM process and alloy are not published for this part'
+- the injector and chamber printed as one piece ('full-AM' in S1 could also mean separate printed parts)
+pins_down:
+- seven coax swirl elements, a peripheral distribution ring with about 16 slots and a single radial fuel inlet (S2
+  Fig. 12)
+- LOX/CH4, gas-generator cycle engine of about 980 kN at 100 bar (S3)
+still_guessed:
+- all dimensions (scale from a ~9 kg/s GG flow estimate)
+- whether S2's GG injector is the Prometheus one
+- mixture ratio, pressure and temperature of the GG
+model:
+  bbox_mm:
+  - 214.564
+  - 190.27
+  - 380.222
+  volume_mm3: 1576498.1
+  valid_solid: true
+  mass_g_in_original_material: 12911.5
+  mass_g_in_AlSi10Mg: 4209.2
+  stl_triangles: 10668
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0579
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 214.32
+      - 380.0
+      height_mm: 189.91
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.079
+      up_axis: y
+      footprint_dia_mm: 404.83
+      height_mm: 189.91
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0514
+      up_axis: y
+      footprint_dia_mm: 404.83
+      height_mm: 189.91
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.079
+  fine_features:
+  - 'smallest wall 0.198 mm at 0.079 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.474 mm at 0.079 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.079x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: arianegroup-prometheus-am-gas-generator.step
+  stl: arianegroup-prometheus-am-gas-generator.stl
+  render: render.png
+section_suggestion: a 36 mm-diameter core of the injector face with the central swirl element, 15 mm tall, on the
+  D40 plate

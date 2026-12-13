@@ -1,0 +1,193 @@
+slug: aerojet-ar1-am-injector
+part: Aerojet Rocketdyne AR1 additively manufactured main-injector element (single-element hot-fire article, SLM)
+catalog_id: aerojet-ar1-am-injector
+generated_utc: '2026-12-13T05:54:20Z'
+fidelity:
+  grade: D
+  reason: the sources say only that single AR1 main-injector elements were printed by SLM and fired above 2,000
+    psi (S2); the element and its test body are plausible shapes sized from AR1-class flows.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN625
+sources:
+  S1:
+    title: 'Additive manufacturing of rocket engine components: AR1 injector (review, as cited in the catalog row)'
+    org: (Edison answer)
+    date: '2023'
+    url: ''
+    license: copyrighted, cited only
+    used_for: 70 % cost reduction; about one year to four months; hot fire at NASA Glenn
+  S2:
+    title: Aerojet Rocketdyne hot-fire tests additive manufactured components for the AR1 engine to maintain 2019
+      delivery
+    org: Space Foundation (Aerojet Rocketdyne release)
+    date: '2015-03-16'
+    url: https://www.spacefoundation.org/2015/03/16/aerojet-rocketdyne-hot-fire-tests-additive-manufactured-components-for-the-ar1-engine-to-maintain-2019-delivery/
+    license: copyrighted, cited only
+    used_for: single-element main-injector hot-fire tests of several element designs and fabrication methods, selective
+      laser melting, above 2,000 psi, at Sacramento
+  S3:
+    title: NASA, industry test additively manufactured rocket engine injector
+    org: NASA
+    date: 2013-07
+    url: https://www.nasa.gov/news-release/nasa-industry-test-additively-manufactured-rocket-engine-injector
+    license: US-gov public domain (text)
+    used_for: Glenn firings for Aerojet Rocketdyne of a LOX/gaseous-hydrogen SLM injector assembly (not AR1 hardware);
+      more than a year conventionally against under four months, 70 % lower cost
+dimensions:
+  engine_thrust:
+    value: 500000
+    unit: lbf
+    source: 'catalog row / S2: AR1 is a 500,000 lbf-class LOX/kerosene ORSC booster engine'
+    uncertainty: class
+  engine_flow:
+    value: 730.0
+    unit: kg/s
+    source: 'est.: 2.22 MN / (311 s x 9.81) at an assumed sea-level Isp of 311 s'
+    uncertainty: +-10 %
+  elements:
+    value: 450
+    unit: count
+    source: 'est.: main-injector element count of a 500 klbf ORSC engine (RD-180 class, per chamber)'
+    uncertainty: 300-600
+  gas_bore:
+    value: 12.0
+    unit: mm
+    source: 'est.: about 1.2 kg/s of oxygen-rich gas per element at about 110 kg/m3 and 100 m/s'
+    uncertainty: +-3
+  post_wall:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  fuel_gap:
+    value: 1.0
+    unit: mm
+    source: 'est.: kerosene swirl annulus around the post tip'
+    uncertainty: +-0.4
+  swirl_holes:
+    value: 4
+    unit: count
+    source: 'est.: tangential kerosene inlets'
+    uncertainty: +-2
+  swirl_hole_d:
+    value: 1.6
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  recess:
+    value: 4.0
+    unit: mm
+    source: 'est.: post recess behind the face'
+    uncertainty: +-2
+  body_od:
+    value: 60.0
+    unit: mm
+    source: 'est.: single-element test body'
+    uncertainty: +-15
+  body_len:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20
+  manifold_id:
+    value: 20.0
+    unit: mm
+    source: 'est.: kerosene manifold round the post'
+    uncertainty: +-5
+  manifold_od:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  manifold_h:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  fuel_port_bore:
+    value: 6.0
+    unit: mm
+    source: 'est.: radial kerosene inlet'
+    uncertainty: +-2
+  flange_od:
+    value: 90.0
+    unit: mm
+    source: 'est.: bolted to the test chamber'
+    uncertainty: +-15
+  flange_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  flange_bolts:
+    value: 6
+    unit: count
+    source: est.
+    uncertainty: +-2
+  bolt_hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance'
+    uncertainty: +-1
+plausible_features:
+- 'a swirl-coaxial element: oxygen-rich turbine gas through a 12 mm post, kerosene swirled in through four tangential
+  holes into a 1 mm annulus'
+- the test body, kerosene manifold, radial inlet and bolted flange
+- 'IN625: the alloy is not published (oxygen-rich service favors nickel alloys)'
+pins_down:
+- 'AR1-class flow: about 730 kg/s, of which about 72 % is oxygen-rich gas, so about 1.2 kg/s per element across
+  an estimated 450 elements'
+- single-element hot fires above 2,000 psi of SLM-built elements, several designs (S2)
+still_guessed:
+- element type and every dimension
+- the alloy
+- the full-scale main injector is not drawn
+model:
+  bbox_mm:
+  - 90.056
+  - 90.084
+  - 70.119
+  volume_mm3: 214430.3
+  valid_solid: true
+  mass_g_in_original_material: 1809.8
+  mass_g_in_AlSi10Mg: 572.5
+  stl_triangles: 7188
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1571
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 89.94
+      - 89.97
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2143
+      up_axis: z
+      footprint_dia_mm: 90.0
+      height_mm: 70.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2143
+      up_axis: z
+      footprint_dia_mm: 90.0
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2143
+  fine_features:
+  - 'smallest wall 0.321 mm at 0.214 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.343 mm at 0.214 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.214x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aerojet-ar1-am-injector.step
+  stl: aerojet-ar1-am-injector.stl
+  render: render.png
+section_suggestion: the whole element body fits the D40 plate at 0.4x; a full-size 15 mm slice through the swirl
+  plane (90 mm flange) does not fit, but the body without its flange (60 mm) fits the T3 plate as an 11 mm slice
