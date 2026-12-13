@@ -1,0 +1,321 @@
+# FT-1's argon: a gas-tight blower, a recirculating loop, and the cheaper once-through fixes (issue 426)
+
+FT-1T3 runs its cross-flow once-through from the cylinder. `fast_track.py` counts 15 std m³ a three-bar build at
+86 L/min, which is 1.6 size-300 cylinders. PR 397's gas study then set the T3's nozzle at 100-110 L/min.
+Recirculation had been dropped because no gas-tight blower was found. This folder redoes that search, sizes the loop,
+prices the cheaper once-through fixes with new CFD where PR 397's didn't answer, sources the argon price, and
+compares them all in one table.
+
+Everything here is a hand calculation, a CFD estimate or a published number with its source. Nothing is measured on
+FT-1. Argon is in standard m³ (1 atm, 70 °F) at Provo, which is the box's m³ at +10 mbar and 25 °C times 0.844
+(`fast_track.t3_std_factor`). A T3 build is `fast_track.py`'s three bars: 4.1 h with the laser on 80 % of it, the purge
+to 100 ppm and the cool-down included.
+
+## Short answer
+
+| # | Option (T3, three bars) | Argon a build (std m³) | $ a build, industrial / UHP | Capital | Lead time; weeks added to the first print | O₂ and H₂O at the bed | Safety |
+|---|---|---:|---|---|---|---|---|
+| A | Once-through as drawn, 86 L/min (`fast_track.py`'s count) | 15 | 240 / 370 | $0 | 0 | O₂ <4 ppm, H₂O 4-5 ppm | all of it to the exhaust; nothing new to fail |
+| A' | The same, as `ftctl` ran it before this change (full flow through the recoats) | 18-19 | 290-300 / 450-460 | $0 | 0 | as A | as A |
+| B | PR 397's nozzle at its 110 L/min | 19 | 300-310 / 460-470 | about $500 (PR 397's stack) | about 1 week; 0 if cut with the other parts | as A | as A |
+| C | B at 2.0 m/s instead of 2.5 (88 L/min) | 15-16 | 240-250 / 370-380 | $0 | two A/B test builds, after the first print | as A | as A |
+| D | B with a 4 mm slot (98-99 L/min) | 17-18 | 270-280 / 410-430 | $0 if cut now | about 1 week | as A | as A; **not recommended**: under 10 % shear margin |
+| E | B with a 3 mm slot | 15-16 | 250-260 / 380-390 | about $500 | about 1 week | as A | **rejected**: 0.144 Pa, over the 0.118 Pa lift threshold |
+| F | One bar at a time, across the flow (three runs) | 18-20 | 280-320 / 430-490 | $0 | 5.7 h of machine time a set | as A | **rejected**: no saving |
+| G | One bar at a time, along the flow: a 29 × 8 mm slot at 41-45 L/min (three runs) | 9-11 | 140-170 / 210-260 | about $500 (a new stack) | about 1 week; 5.7 h a set | as A | as A; shear at the lift threshold |
+| H | B with low flow whenever the laser is off, real switching times | 20-21 (23-24 without) | 320-330 / 490-510 | $0 (`ftctl`) | a bench test of the sheet's return | as A | as A |
+| I | B from a 180 L liquid cylinder | 19 | about $210 at 4 builds a month, $160 at 8 | $0 (rented) | about 1 week; EHS's O₂-deficiency review | as A | 138 std m³ in one vessel in the room, venting about 1.8 std m³ a day |
+| J | Partial recirculation with an ejector | 6-9 | 90-140 / 140-210 | $1,500-3,000 | 1-3 weeks | O₂ <6 ppm, H₂O 4-10 ppm | 26-38 L/min to the exhaust; no moving parts |
+| K | **The loop, with Becker's gas-tight side-channel blower** | **1.0-1.6** | **20-30 / 30-40** | **$2,500-5,500** | blower: quote; the rest 1-2 weeks; after the first print | O₂ 9-48 ppm, H₂O 32-117 ppm (−42 to −53 °C frost) | 2 L/min to the exhaust; see §3.4 |
+| L | **The loop, with a 24 V blower sealed in a can** | **1.0-1.6** | **20-30 / 30-40** | **$2,000-4,500** | 2-3 weeks with a leak test; after the first print | as K | as K |
+
+Prices are $16 (industrial) and $24 (UHP) per std m³: a size-300 cylinder on E&I's Airgas contract with a month's
+rental, and the delivery and hazmat charges shared by two cylinders (§5). The sourced range is $10-30. The full table
+with every column, the exact ranges and the notes is [`../out/argon/options.md`](../out/argon/options.md), written by
+[`options.py`](options.py).
+
+**First print: once-through, as drawn (A, B).** Nothing here should hold up the first print.
+- Fit PR 397's nozzle and run its 110 L/min.
+- At that flow a build takes 20-21 std m³ if `ftctl` drops the flow between scans, and 23-24 if it doesn't. Either is
+  more than the 19 std m³ in the manifold's two size-300 cylinders. Keep a third cylinder by the manifold, and pick a
+  manifold with a valve on each pigtail so an empty one can be swapped mid-build.
+- Buy industrial or prepurified argon through BYU Purchasing, not UHP at retail.
+- Don't cut the 4 mm slot: a slot cut 0.5 mm narrow crosses the lift threshold.
+- Turn on `ftctl`'s low flow between scans (`Config.argon_low_between_scans`, added here, off by default) once a bench
+  test shows the sheet is back over the bed in time.
+
+**Steady use: the recirculating loop (K or L).**
+- It cuts a build from about 19 std m³ to 1.0-1.6 and saves about $280-440 a build, so its $2,000-5,500 of parts pay
+  back in 5-19 builds.
+- While the layers run, 2 L/min goes to the exhaust instead of 110.
+- Order it after the first print. Ask Becker for the gas-tight VASF first. If its price or lead time is poor, use the
+  canned 24 V blower. Prove the can with a cheap test blower before buying the Micronel.
+- The once-through path stays as the purge, and as the fallback whenever the blower is off.
+
+The O₂ interlock, the passive relief and the room O₂ monitor are unchanged. The loop fails to a safe state: the laser
+off, the blower off, and the box at rest under argon on the bleed (§3.4).
+
+## 1. Where today's number comes from
+
+| What | Std m³ a build | Source |
+|---|---:|---|
+| `fast_track.py`, 86 L/min while lasing, 2 L/min between scans | 14.9-15.3 | `argon_t3()` |
+| The same, as `ftctl` ran it: the full flow through every recoat, the hold flow only in thermal dwells | 18.4-18.8 | `options.py` row A' |
+| PR 397's 110 L/min, instant switching | 18.8-19.3 | row B |
+| PR 397's 110 L/min, a 0.3 s hold after each scan and a 0.5 s settle before the next | 20.2-20.7 | row H |
+| PR 397's 110 L/min as `ftctl` ran it | 23.3-23.8 | row H's note |
+
+Two things change the issue's 15 std m³. PR 397's nozzle needs 110 L/min, not 86, to hold 2.5 m/s over the far bar.
+And the controller didn't do what the count assumed: it kept the full flow through every recoat. `ftctl` now has the
+switch (`Config.argon_low_between_scans`, control README §1.6). It stays off until a bench test, an anemometer at the
+bed while the supervisor switches, shows the sheet is back within 0.5 s.
+
+The $32/std m³ at the top of the old range was a guess. The sourced top is $30: UHP delivered one cylinder at a time.
+The issue's $175-490 a build becomes $150-460 at 86 L/min. That is about $240 of industrial argon or $370 of UHP.
+
+## 2. The blower search (step 1)
+
+76 movers are in [`blowers.csv`](blowers.csv), each with its URL, read time, a verbatim snippet and a verdict. The
+notes are in [`research/`](research/):
+- side-channel and regenerative blowers: [`research/side_channel_blowers.md`](research/side_channel_blowers.md);
+- sealed brushless, canned, fuel-cell, claw and scroll movers: [`research/sealed_movers.md`](research/sealed_movers.md);
+- diaphragm, metal-bellows and magnetic-drive pumps: [`research/diaphragm_bellows.md`](research/diaphragm_bellows.md);
+- ejectors: [`research/ejectors.md`](research/ejectors.md);
+- what research LPBF machines, commercial machines and gloveboxes use: [`research/who_uses_what.md`](research/who_uses_what.md),
+  with its 375-row table in [`research/who_uses_what.csv`](research/who_uses_what.csv).
+
+The spec, from §3:
+- T3: 120 L/min of argon at 4.6 kPa.
+- Ø40: 47 L/min at 2.3 kPa.
+- Gas at 30-45 °C after the cooler.
+- 120 V or 24 V.
+- A helium leak rate low enough for 100-500 ppm O₂.
+
+What fits:
+
+- **Becker VASF 2.50/2-1.AC115 gas-tight** (two-stage, SC-C2; the single-stage /1-1 is SC-C1).
+  - It is the only blower found with a published helium leak rate at this size on 115 V: under 1 × 10⁻⁵ mbar·L/s for
+    the whole unit, tested on a helium leak detector.
+  - Its own inverter sets the speed, so one blower covers both beds.
+  - The gas limit is 45 °C, so the cooler goes before it.
+  - The gas-tight version is quote only. The standard VASF 2.50/2-0 lists at about €1,500, so `parts.csv` G11 carries
+    $1,500-3,000 as an estimate.
+- **A 24 V brushless radial blower sealed in a stainless can** (Micronel U65HN-024KS-6, SM-S13, about $500-1,000 with
+  its driver and supply, plus about $500-1,000 for the can and feedthrough).
+  - The blower has no leak rating, so the can sets the tightness. It is a KF nipple with blank flanges and a KF Sub-D
+    feedthrough for the motor's wires.
+  - It has to be leak-tested, and a cheap turbo-blower kit can prove the can first.
+  - Inert's gloveboxes mount their blowers "inside an enclosure" on KF-40 ports in the same way.
+- **Senior Metal Bellows MB-602** (SM-B01): hermetic welded bellows, about 1 × 10⁻⁷ mbar·L/s of helium, and enough flow
+  in one unit. It is quote only, over 300 W, and pulses.
+
+What doesn't, or is unknown:
+- Standard side-channel blowers aren't gas-tight. The "sealed" versions are rated at 5-15 cc/min, about
+  0.08-0.25 mbar·L/s: 100 times the loop's budget or more.
+- AMETEK Rotron's MD 101 magnetic-drive blower (about $5,000-10,500, 4-6 weeks) publishes no leak rate.
+- Diaphragm pumps big enough for 110 L/min are heavy and pulse.
+- An ejector (J) needs no moving parts, but 26-38 std L/min of motive argon goes to the exhaust.
+
+Who uses what:
+- Every small commercial machine that describes its gas system recirculates, through filters and a pump, and draws
+  0.3-5 L/min while running. Renishaw's RenAM 500 runs at +10 mbar and draws under 0.8 L/min.
+- Both documented lab-built machines recirculate: NIST's AMMT with a 4 kW compressor, and DTU's OpenAM-PBF.
+- Machines with vacuum-rated chambers pump down before back-filling. FT-1's hinged lid can't, so its purge dominates
+  its gas use once the loop is closed.
+
+Seven quote requests are drafted in [`quote-requests.md`](quote-requests.md): Becker, Senior, AMETEK Bison, Air Squared,
+Busch, EagleBurgmann, and KNF/Fox/Anver. **None was sent.** Each needs a person's name and a lab reply address, which
+this run can't put into an outside service. Send Becker's and Senior's first.
+
+## 3. The loop (step 2)
+
+[`loop.py`](loop.py) writes [`../out/argon/loop.md`](../out/argon/loop.md). The loop runs:
+
+    box -> collector -> settling trap -> HEPA (two isolation valves) -> tee: vent check valve to the hood
+        -> cooler (a coil under a fan) -> gas-tight blower -> check valve -> 3/4 in. line -> nozzle -> box
+    make-up: a fixed argon bleed into the blower's inlet (needle valve), and the purge flow as an O2-controlled boost
+
+### 3.1 Pressure
+
+The design point is the T3 at 110 L/min, with two HEPA housings in parallel and the vent's check valve at +5 mbar.
+- The box sits at +12.7 mbar with clean elements and +13.7 loaded. The passive relief opens below +20.
+- The blower's inlet is at +4.6 mbar, so every joint and the blower's own seals leak argon out, not air in.
+- The blower lifts 3.1-3.2 kPa, about 6 W into the gas.
+- The nozzle (PR 397's stack, 1.7 kPa) and the HEPA (0.2 kPa clean, an estimate) are the largest drops.
+- The T3 nozzle's present Ø7 feed would add 5.3 kPa, so the loop's nozzle needs a 1/2 in. or larger feed.
+- The blower's outlet (+30 to +45 mbar) can feed the trace O₂ analyzer's sample, which the box's pressure can't. The
+  sample then returns to the blower's inlet and costs no argon.
+
+### 3.2 Temperature
+
+The gas leaves the collector at 63 °C, or 97 °C with bare joints (`analysis/out/fea/thermal_t3.md`). The bare return
+line takes it to 36-45 °C at the HEPA. Then 1.5 m of 1 in. tube coiled under a 120 mm fan takes it to 29-33 °C at the
+blower, under Becker's 45 °C.
+
+### 3.3 Make-up, O₂ and water
+
+In a loop, the O₂ that leaks in stays until the vented make-up carries it out. At steady state,
+x = x_argon + O₂ in / make-up.
+- The leaks are `o2_budget.py`'s: 0.014 mL/min of O₂ for a tight box, 0.091 with the worst gap.
+- The loop's 12 FKM joints add 2 × 10⁻⁵ mL/min.
+- A gas-tight blower, read conservatively at 10⁻³ mbar·L/s (100 times Becker's rating), adds almost nothing.
+- Make-up for 100 ppm: 0.14-0.93 L/min. For 500 ppm: 0.03-0.18 L/min.
+- A "sealed" blower at 0.1 mbar·L/s would need up to 13 L/min for 100 ppm, if its rating held at the loop's
+  pressures. That is why only gas-tight and hermetic movers fit.
+
+The bleed is set by water, not O₂. Powder gives up its water during a build. Once-through flushes it at 110 L/min,
+which holds 4-5 ppm. A 2 L/min bleed holds 32-117 ppm, a −42 to −53 °C frost point. Dried powder reaches the low end. At
+2 L/min, O₂ sits at 9-48 ppm. The boost (the purge flow, through the same valve as today) opens if O₂ passes 100 ppm
+and shuts below 70. A molecular-sieve side stream would take water lower without more argon. FT-1 has no dew-point
+sensor to tell.
+
+### 3.4 What fails safe
+
+[`../out/argon/loop.md`](../out/argon/loop.md) §6 has the table, and `ftctl` implements it (control README §1.6,
+`tests/test_loop.py`):
+
+| Failure | Caught by | Ends in |
+|---|---|---|
+| The blower stops | the nozzle's differential-pressure switch (LOOP_FLOW_OK): GAS_FLOW_LOST after 1 s | the laser off, the blower off, the bleed on, the box at rest at +5 mbar |
+| A hose comes off on the supply side | LOOP_FLOW_OK; the box pressure switch (BOX_P_OK, +2 mbar) opens and stops the blower in hardware | as above; at most the loop's 27 L reaches the room at once |
+| A hose comes off on the return side | the blower blows room air into the box: O2_HIGH within seconds, if the trace cell samples the blower's outlet (§3.1) | the laser off |
+| The supply or return is blocked | LOOP_FLOW_OK, and BOX_P_OK if the box is pulled down | the passive relief takes any rise |
+| The make-up fails open or shut | the vent's rotameter, the cylinder's pressure, O2_HIGH | as once-through today |
+| A room O₂ alarm | the OX-6 drops K4, which closes both argon valves and now also the blower's relay coil | everything off; people leave |
+
+What changes for people:
+- During the layers, 2 L/min of argon reaches the exhaust instead of 110.
+- A loose hose can put the loop's 27 L into the room. Once-through, a loose hose puts the full flow there until K4
+  trips.
+- The HEPA gets two isolation valves, closed by hand before anyone opens the loop. Its condensate is a fire hazard
+  in air (PR 266 §3.7).
+
+### 3.5 Argon a build
+
+| Bed | Once-through | Loop, 2 L/min bleed, 5 % of the build on the boost |
+|---|---:|---:|
+| T3 | 18.9-19.3 (110 L/min) | 1.0-1.6 |
+| Ø40 | 8.4-8.9 (47.3 L/min) | 1.0-1.6 |
+
+The loop's own 3.6 L joins the purge, and the purge is most of what is left. It purges through the loop's dead legs,
+so the 2-5× mixing penalty applies to the loop's volume too.
+
+## 4. The cheaper once-through fixes (step 3)
+
+[`cfd_fixes.py`](cfd_fixes.py) writes [`../out/argon/cfd/fixes.md`](../out/argon/cfd/fixes.md).
+- It adds 24 2D cases on PR 397's generator: OpenFOAM v2406, PR 397's medium mesh, 1500 iterations with the last 500
+  averaged.
+- It adds two small 3D cases: a half chamber on the coarse mesh, 600 iterations with the last 250 averaged.
+- Each change's run flow is PR 397's 110 L/min scaled by its sheet speed per L/min.
+- Its 3D peak shear is the 2D fit (τ = a qⁿ) times PR 397's own 3D/2D ratio at 110 L/min (1.15).
+- 63 µm powder lifts at 0.118 Pa.
+
+| Change | Run flow (L/min) | 3D peak shear at the run flow (Pa) | Verdict |
+|---|---:|---:|---|
+| 2.0 m/s instead of 2.5 | 88 | under 0.07 | needs evidence (§4.1) |
+| 4 mm slot | 98-99 | 0.107-0.110 | passes, but a slot 0.5 mm narrow (PR 397's tolerance study, +15 %) crosses 0.118 |
+| 3 mm slot | 90 | 0.144-0.145 | over |
+| 2 mm slot | 82-92 | 0.243-0.288 | over |
+| one bar across the flow | 96-103 | 0.086-0.096 | passes, but saves nothing over three runs |
+| one bar along the flow, 29 × 8 mm slot (3D) | 41-45 | 0.100-0.102 at 41; 0.116-0.118 at 45 | at the threshold |
+| one bar along the flow, 40 × 8 mm slot (3D) | 57-60 | 0.100-0.111 | passes |
+
+The bar cases' pressure residual plateaus at 0.01-0.05 because the bar's wake sheds. The plateau averages match PR
+397's converged 3D run of the same case (2.652 m/s and 0.080 Pa in 2D against 2.652 m/s and 0.081 Pa in 3D).
+
+Two fixes need no CFD:
+- **Per-layer low flow (H):** a software change, priced with real switching times. It is now `ftctl`'s
+  `argon_low_between_scans`.
+- **A liquid cylinder (I):** a 180 L industrial fill is $688 on E&I's contract (NAT-EI-08). With rental and 1.3 %/day
+  evaporation it beats cylinders only at two or more builds a week. It needs EHS's review, and the loop makes it
+  pointless.
+
+### 4.1 The 2.0 m/s question
+
+PR 397 designs for 2.5 m/s over every bar. 2.0 m/s would save about 3 std m³ a build at 88 L/min. Against it:
+- Reijonen et al. 2020 ([doi:10.1016/j.addma.2019.101030](https://doi.org/10.1016/j.addma.2019.101030), via
+  [Edison's design review](../../../edison/followup-design-review/answer.md)) kept porosity under 0.1 % at
+  2.5-4.0 m/s. Melt pools went unstable and porosity rose below about 2.0 m/s.
+
+For it:
+- Shen et al. 2020 ([doi:10.1007/s11837-020-04020-y](https://doi.org/10.1007/s11837-020-04020-y)) put the floor
+  near 1.5 m/s.
+- Kjer et al. 2023 ([doi:10.3390/jmmp7040143](https://doi.org/10.3390/jmmp7040143)) asks for 1 m/s or more on
+  average at the plate.
+
+Where the speed is measured matters as much as the number. NIST mapped an EOS M290 at about 3.5 m/s at the nozzle
+but about 2 m/s at 10 mm over mid-plate (Weaver et al. 2021,
+[doi:10.6028/NIST.AMS.100-43](https://doi.org/10.6028/NIST.AMS.100-43)).
+
+**What would allow 2.0 m/s on FT-1:**
+- FT-1's own A/B test: two builds of the same bars at 110 and 88 L/min, with density by Archimedes and CT, and the
+  fume on the cover slide.
+- A hot-wire or vane map of the sheet over the plate, at 3 and 10 mm up, to tie the CFD's 2.5 m/s to the real
+  nozzle.
+
+Until both exist, 2.5 m/s stands.
+
+## 5. Argon prices (step 4)
+
+[`argon_prices.csv`](argon_prices.csv) has 65 sourced rows: Utah, national contract lists and liquid. Notes are in
+[`research/argon_prices.md`](research/argon_prices.md).
+
+| Basis | $/std m³ | Row |
+|---|---:|---|
+| low: industrial size 200, gas only, the University of Utah's stockroom (Airgas) | 10.04 | UT-01 |
+| industrial size 300 on E&I's Airgas contract, Tier 2, a month's rental, delivery and hazmat shared by two | 16.01 | NAT-EI-02 |
+| prepurified 4.8, the same terms | 18.18 | NAT-EI-05 |
+| UHP 5.0, the same terms (the grade `parts.csv` G2 names) | 24.40 | NAT-EI-04 |
+| high: UHP 5.0 delivered one at a time | 30.18 | NAT-EI-04 |
+
+- Norco's site blocks automated reads, and Airgas's retail prices need a login or a ZIP code, which weren't entered.
+  Matheson appears only through other states' bids (its rental terms, NAT-NE-02), with no Utah price.
+- BYU's contract price isn't public. BYU Chemistry's stockroom adds $20 or 20 % to a special order (BYU-01). BYU
+  Purchasing buys lab gases under commodity category SS, with no vendor or price published (BYU-02).
+- A person with a BYU account should ask Purchasing for its argon price.
+
+## 6. What this changed in the machine files (step 6)
+
+- **`parts.csv`:** G11-G11j cover the gas-tight blower, the canned blower with its can and feedthrough, the trap, the
+  second HEPA, the cooler, the check valves, the ball valves, the switches, the blower's relay output, the tube and
+  the ejector. All are at qty 0, so FT-1's totals don't change.
+- **`control/`:**
+  - `Config().with_loop()` adds the blower, the 2 L/min bleed and the O₂-controlled boost.
+  - The new fault is GAS_FLOW_LOST.
+  - BLOWER is a ninth relay output on GPIO 6. K4 and BOX_P_OK sit in its relay's coil.
+  - LOOP_FLOW_OK and BOX_P_OK reach the MCC 128 through dividers.
+  - `argon_low_between_scans` drops the flow between scans once-through.
+  - The I/O list has rows G-10 to G-12. The power budget lists the blower after the circuit totals: Becker's 600 W
+    needs its own receptacle.
+  - `tests/test_loop.py` has 10 cases.
+- **`fast_track.py`:** the sourced prices and a line comparing the issue's options.
+- **The README:** the gas paragraphs.
+- **The gas module's CAD:** not drawn yet.
+
+## 7. Rerun
+
+```bash
+/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/argon/loop.py        # the loop -> analysis/out/argon/loop.*
+/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/argon/cfd_fixes.py table   # the CFD table (run / run3d need Docker)
+/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/argon/options.py     # the option table -> analysis/out/argon/options.*
+/tmp/venv/bin/python desktop-lpbf/fast-track/fast_track.py                 # reads options.json for its argon line
+cd desktop-lpbf/fast-track/control && python -m pytest -q tests/test_loop.py
+python -m ftctl simulate --loop --layers 30                                 # or --low-between-scans, --fault blower@layer5
+```
+
+## 8. Not done
+
+- **No quote was sent** (§2). The Becker gas-tight price and lead time, and Senior's, are the two numbers the
+  steady-use choice turns on.
+- **BYU's own argon price** wasn't found (§5).
+- **Nothing is measured.**
+  - The HEPA element's drop.
+  - The box's real leak rate (the trace analyzer's first purge).
+  - The sheet's return time after a flow switch.
+  - Whether a canned blower's can holds a helium leak rate.
+- **The canned blower's heat.** A canned motor puts its whole input, about 40 W, into the gas. That is about 30 K at
+  110 L/min after the cooler. It needs an after-cooler or a finned can, as `research/sealed_movers.md` notes, and
+  `loop.py`'s cooler sizing doesn't include it.
+- **The return-side hose** is caught by O2_HIGH (seconds), not by a switch. A second pressure switch at the blower's
+  inlet would catch it in under a second.
+- **Edison** wasn't asked to review the loop.

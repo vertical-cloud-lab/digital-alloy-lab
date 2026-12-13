@@ -34,7 +34,7 @@
    "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
    "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
    "machine_h": "4.1",
-   "notes": "ftctl drops to ARGON_LOW only in thermal dwells (supervisor.dwell), not between scans",
+   "notes": "with argon_low_between_scans off (the default) ftctl drops to ARGON_LOW only in thermal dwells (supervisor.dwell), not between scans",
    "m3": [
     18.35075773686596,
     18.804819322623604
@@ -162,14 +162,14 @@
   },
   {
    "key": "H",
-   "option": "Low flow whenever the laser is off, per layer (an ftctl change): counted in every once-through row here, but not done today",
+   "option": "Low flow whenever the laser is off, per layer, with real switching times (ftctl's argon_low_between_scans, added here and off by default)",
    "argon_std_m3": "20.2-20.7",
    "cylinders": "2.1-2.2",
    "usd_industrial": "324-331",
    "usd_uhp": "494-505",
    "usd_range": "203-624",
    "capital": "$0 (software)",
-   "lead": "about 1 day",
+   "lead": "a bench test of the sheet's return",
    "weeks_added": "0",
    "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
    "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
@@ -385,6 +385,10 @@
  ],
  "q20": 88.0,
  "switch_share": 0.8615384615384616,
+ "h_today": [
+  23.330926332721006,
+  23.78498791847865
+ ],
  "cap": {
   "becker": [
    2666.57,

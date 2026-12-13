@@ -321,7 +321,8 @@ FAILURES = [
      "The blower blows the loop's gas into the room until it stops: the loop holds about {inv:.0f} L, and the bleed is "
      "2 L/min (once-through sends 110 L/min into the hood all build); the box falls to the room's pressure and air "
      "diffuses in",
-     "LOOP_FLOW_OK drops; then O2 rises (the % transmitter, then the trace cell) -> O2_HIGH",
+     "LOOP_FLOW_OK drops, and BOX_P_OK opens as the box falls under +2 mbar, which also stops the blower in "
+     "hardware (it is in the blower relay's coil) -> GAS_FLOW_LOST; O2_HIGH if O2 rises first",
      "as above; the room O2 monitor (S4) and K4 stay as they are"),
     ("A hose comes off on the return side (box to blower)",
      "The blower draws room air into the nozzle: O2 climbs at the box's turnover, {inv:.0f} L at 110 L/min, about "

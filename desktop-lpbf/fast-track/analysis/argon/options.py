@@ -289,7 +289,8 @@ def build():
         "the issue's 15 std m3; below PR 397's 100-110 L/min for its recipe")
     add("A'", f"Once-through as ftctl runs it today: {ft.T3_LPM:g} L/min through the recoats too",
         once_through(ft.T3_LPM, full_share=1.0), "$0", "-", "0", o2_once, once_safety,
-        "ftctl drops to ARGON_LOW only in thermal dwells (supervisor.dwell), not between scans")
+        "with argon_low_between_scans off (the default) ftctl drops to ARGON_LOW only in thermal dwells "
+        "(supervisor.dwell), not between scans")
     add("B", f"PR 397's recipe, run at {RUN_BASE:g} L/min (128 x 5 mm slot)", base110, "about $300 (PR 397's stack)",
         "about 1 week (PR 397)", "0 if cut with the other parts", o2_once, once_safety,
         "what FT-1T3 will burn with PR 397's nozzle; the reference for the fixes below")
@@ -317,8 +318,9 @@ def build():
         "layout", hours=along_h)
     h_on = once_through(RUN_BASE, full_share=switch_share)
     h_off = once_through(RUN_BASE, full_share=1.0)
-    add("H", "Low flow whenever the laser is off, per layer (an ftctl change): counted in every once-through row "
-        "here, but not done today", h_on, "$0 (software)", "about 1 day", "0", o2_once, once_safety,
+    add("H", "Low flow whenever the laser is off, per layer, with real switching times (ftctl's "
+        "argon_low_between_scans, added here and off by default)", h_on, "$0 (software)",
+        "a bench test of the sheet's return", "0", o2_once, once_safety,
         f"at {RUN_BASE:g} L/min: {rng(*h_on)} std m3 with a 0.3 s hold after each scan and a 0.5 s settle before "
         f"the next (the full flow {switch_share:.0%} of the build), against {rng(*h_off)} as ftctl runs today; "
         "fast_track.py's count (B) assumes instant switching")
@@ -342,6 +344,7 @@ def build():
         f"{usd(cap_c[0])}-{usd(cap_c[1])}", "2-3 weeks with a leak test (estimate)", "0 (after the first print)",
         o2_loop, loop_safety, "tightness is the can's: leak-test it before use")
     return dict(opts=opts, gas=g, h4=h4, h3=h3, h2=h2, bar1=bar1, along=along, q20=q20, switch_share=switch_share,
+                h_today=h_off,
                 cap=dict(becker=cap_b, canned=cap_c, ejector=cap_e),
                 d40=dict(once=once_through(47.3), loop=lm, ejector=once_through(sum(EJECTOR_MAKEUP_STD["D40"]) / 2 / STD)),
                 prices={k: v[0] for k, v in PRICE.items()})
@@ -421,10 +424,15 @@ def recommendation(b):
     p_ind, p_uhp = PRICE["industrial"][0], PRICE["UHP"][0]
     s_lo, s_hi = min(save) * p_ind, max(save) * p_uhp
     cap_lo, cap_hi = b["cap"]["canned"][0], b["cap"]["becker"][1]
+    h_today = b["h_today"]
     return ["## 5. Recommendation", "",
             "**First print: once-through, as drawn (rows A/B).** Nothing on this list should hold up the first "
-            "print. Fit PR 397's nozzle and run it at its 110 L/min on the gas panel already bought, with two size-300 "
-            "cylinders on the manifold (G2b), and buy industrial or prepurified argon through BYU Purchasing rather "
+            "print. Fit PR 397's nozzle and run it at its 110 L/min on the gas panel already bought. At that flow a "
+            f"build takes {rng(*o['H']['m3'])} std m³ with low flow between scans and {rng(*h_today)} without it, "
+            f"more than the {2 * M3_SIZE300:.0f} std m³ of the two size-300 cylinders on the manifold (G2b). So keep a "
+            "third full cylinder by the manifold, and pick a manifold with a valve on each pigtail, so an empty one "
+            "can be swapped mid-build. Buy industrial "
+            "or prepurified argon through BYU Purchasing rather "
             "than UHP at retail (the University of Utah's stockroom pays Airgas about $10/std m³ for industrial, "
             "UT-01). Don't cut the 4 mm slot (row D): it saves "
             f"{rng(o['B']['m3'][0] - o['D']['m3'][1], o['B']['m3'][1] - o['D']['m3'][0], '{:.1f}')} std m³ a build, "
