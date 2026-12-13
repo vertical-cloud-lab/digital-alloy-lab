@@ -855,6 +855,7 @@ circuit key and a coupon type. The optimizer can then add it as a `family` level
 | [`img/`](img) | The two block screenshots |
 | [`reads/`](reads) | The ECB reference rates used |
 | [`edison/`](edison) | The Edison literature check: query, answer, references, artifact and full trajectory |
+| [`tianhong/`](tianhong/README.md) | The maker behind the Mastrex MX100, MX120 and MX150 (Tianhong Laser's LM-M100D Lite, LM-M100D and LM-M150), its own prices, the landed and all-in cost in CB 154, and what a direct import lacks (PR 294). It adds the three `N-TH-` rows to `options.csv` (54 rows now); the LM-M100D Lite bought from its maker joins the front if documented, and only if the maker has an FDA laser product report for it |
 
 Run: `git fetch origin claude/pareto-safety-20261212` (for the gate until the branches merge), then
 `python3 commercial.py`.

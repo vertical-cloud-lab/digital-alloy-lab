@@ -108,8 +108,10 @@ MASTREX = {
 # Aluminum evidence, in listings.py's ALUMINUM format: (level, evidence, source)
 _NO_PAPER = "no paper, thesis or patent naming a Tianhong or LiMN machine found (Edison and this study, 2026-12-13)"
 ALUMINUM_TH = {
-    "N-TH-M100DL": ("not listed", "the maker lists titanium, cobalt-chrome and stainless steel (钛合金、钴铬合金、不锈钢等), "
-                    "while Mastrex lists aluminum for the same machine; " + _NO_PAPER,
+    "N-TH-M100DL": ("not listed", "the maker lists titanium, cobalt-chrome and stainless steel (钛合金、钴铬合金、不锈钢等) "
+                    "for this model, though its export site listed AlSi10Mg, AlSi7Mg0.6, A6061 and AlSi12 for its metal "
+                    "printers in general and Linmu's test engineers run aluminum process tests; Mastrex lists aluminum "
+                    "for the same machine; " + _NO_PAPER,
                     "https://www.tianhonglaser.com/product/247.html"),
     "N-TH-M100D": ("not listed", "the maker lists titanium, cobalt-chrome and stainless steel; Mastrex's MX120 catalog "
                    "sells 6061 powder (ZY6061) for the same machine; " + _NO_PAPER,

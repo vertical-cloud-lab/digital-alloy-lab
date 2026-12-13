@@ -138,6 +138,7 @@ constants are given as published.
 |---|---|---|---|---|---|---|---|
 | LM-M100D Lite [maker 7, 19] | Ø100 × 80 mm | 300 W (500 W option on the Chinese page) | 600 × 640 × 900 mm, 150 kg | 220 V | $18,000 [prices 11] | MX100: Ø100 × 80, 300 W, 600 × 640 × 900 mm, 125 kg, 120 V [maker 12] | $39,000 |
 | LM-M100D, dental [maker 20] | Ø120 × 100 or Ø100 × 80 mm | 300 W | 700 × 700 × 1300 mm, 180 kg | 220 V [prices 34] | $33,000 [prices 13] | MX120: Ø120 × 100, 300 W, 700 × 700 × 1300 mm, 180 kg, 120 V [maker 39] | $49,000 (April 2026) |
+| LM-M100D Gen.2 (launched at Formnext 2026) [shows 153, 154] | Ø100 × 80 mm | 300 W | 700 × 650 × 900 mm, 130 kg | 220 V | not found | none yet | |
 | LM-M120D Lite [maker 8] | Ø120 × 100 mm | 500 or 1000 W | 650 × 600 × 930 mm, 180 kg | 220 V | not found | none clear | |
 | LM-M150 / TH-M150 [maker 9] | 153 × 153 × 120 mm | 500 W | 1000 × 730 × 1788 mm, 0.8 t | 380 V, 4.1 kW | $25,000 [prices 10] | MX150: 150 × 150 × 120 (April) or × 170 (October), 500 W, 960 × 730 × 1790 mm, 800 kg [maker 14, 40] | $89,000 |
 | LM-M280 / TH-M280 [maker 18] | 286 × 286 × 380 mm | 1 or 2 × 500 W | 2.1 t | 380 V, 14 kW | $96,000 (March 2026 capture) [prices 8] | 3DPrint.com compares it with the MX280 [lead 4]; the MX280 is gone from Mastrex's menu | |
@@ -183,7 +184,8 @@ For:
 Against, or unknown:
 
 - **Weight and supply differ.** The MX100 is 125 kg at 120 V; the LM-M100D Lite is 150 kg at 220 V. 3DPrint.com
-  noticed that "Mastrex systems are remarkably lighter than Tianhong ones" [maker 24].
+  noticed that "Mastrex systems are remarkably lighter than Tianhong ones" [maker 24]. The maker's newer LM-M100D Gen.2 weighs
+  130 kg, but in a 700 × 650 × 900 mm frame [shows 154], so the MX100 matches neither version on both counts.
 - **No statement or nameplate.** No photo of a nameplate or the inside was found, and neither company says the two
   are the same machine. Mastrex says its machines are "Designed, Assembled, and Tested in the U.S." [maker 79]. The
   weight and the supply show that something was changed. "Sourced and adapted" fits the evidence as well as a plain
@@ -327,49 +329,78 @@ without an FDA report would add at least a month: FDA asks for the report a mont
 
 ## 4. What a direct import needs and lacks
 
-<!-- regulatory worker's final findings to be merged here -->
+The short version: the FDA entry and the power supply are problems only for a direct import. The safety gate's three
+items and the electrical listing are the same gap for both routes. Support is thinner direct.
 
 ### 4.1 FDA/CDRH
 
 - **What entry needs.** A laser product needs Form FDA 2877 at entry; CBP's system declares it as affirmation RB1
   with the report's accession number [regulatory 29; import 41]. Declaration B1 reads "COMPLY WITH THE PERFORMANCE
   STANDARDS … COMPLIANCE DOCUMENTED IN: … ACCESSION NUMBER of Report … Name of MANUFACTURER OF RECORD"
-  [regulatory 29].
-  - Without a report, declaration C allows a noncompliant product in "only for research, investigations/studies,
-    demonstration or training", under a Temporary Import Bond, then export or destruction.
-  - Declaration D allows it in to be "brought into compliance with standards under FDA supervision" under an approved
-    plan. It is "also made for failure to provide reports, failure to certify" [regulatory 29].
-  - An uncertified product is refused, then destroyed or exported, unless FDA grants a petition to bring it into
-    compliance [regulatory 20; import 38].
+  [regulatory 29]. FDA asks for an imported product's report "at least one month before you present your products
+  for import" [regulatory 34].
+- **Without a report**, the routes are narrow [regulatory 15, 20, 22, 29]:
+  - Declaration C lets a noncompliant product in "only for research, investigations/studies, demonstration or
+    training", under a Temporary Import Bond, then it must be exported or destroyed. That is not ownership.
+  - Declaration D lets it in to be "brought into compliance with standards under FDA supervision" under an approved
+    plan (Form FDA 766). It is "also made for failure to provide reports, failure to certify", for occasional
+    shipments only.
+  - Otherwise FDA detains the entry, offers a hearing, and without an approved plan refuses it; it must then be
+    exported or destroyed within 90 days.
+  - A variance under 21 CFR 1010.4 is for manufacturers, and the 1010.5 exemption covers US Government use only.
+  - False declarations on the form carry up to $10,000 or 5 years; civil penalties are $1,000 per violation, up to
+    $300,000 [regulatory 29].
 - **Who is responsible.** FDA counts importers as manufacturers: "any person engaged in the business of
-  manufacturing, assembling, or importing electronic products" [regulatory 34]. Every foreign maker must name a
-  permanent US resident as its agent before offering a product for import, under 21 CFR 1005.25 [regulatory 20].
-  The report covers the worst hazard inside, so a Class 1 machine with a Class 4 laser reports as Class 4
-  [regulatory 21].
+  manufacturing, assembling, or importing electronic products" [regulatory 34]. So buying direct makes BYU the party
+  that must hold the report, the certification label (1010.2) and the identification label (1010.3) [regulatory 22].
+  Every foreign maker must name a permanent US resident as its agent before offering a product for import, under
+  21 CFR 1005.25 [regulatory 20]. The report covers the worst hazard inside, so a Class 1 machine with a Class 4 laser
+  reports in the Class IIIb/IV category [regulatory 21].
+- **An IEC report is not enough on its own.** Laser Notice 56 lets a maker meet 21 CFR 1040.10 by conforming to
+  IEC 60825-1 Ed. 3, but an import must still be certified, identified and reported to FDA [regulatory 27]. FDA's FAQ
+  says neither the acknowledgement letter nor the accession number is an approval [regulatory 34].
 - **What was found.** No FDA record exists for Tianhong, LiMN, Mastrex or Vulcan:
   - none on the red lists of Import Alerts 95-04 or 95-05 [regulatory 12, 14];
   - none of the 276,459 import refusal lines from 2014 to November 2026 [regulatory 16];
-  - FDA publishes no lookup of report accession numbers [regulatory 31, 34].
+  - no device establishment registration (openFDA) [regulatory 96];
+  - FDA publishes no lookup of report accession numbers [regulatory 31, 34]. Only the maker's CDRH acknowledgement
+    letter can show one.
 
   The absence of refusals says nothing about a report: a product never shipped to the US leaves no record. FDA does
   refuse Chinese laser machines for missing reports ("NO REGISTR-476": "no reporting has been provided"), 54 laser
-  cutters since 2024 among them [regulatory 16].
+  cutters since 2024 among them [regulatory 16]. Since March 2026, Import Alert 95-05 also lists Sino-Galvo, a
+  Chinese scanner maker, for its own laser markers [regulatory 14].
 - **Mastrex.** Its pages and catalogs state no laser class, accession number, UL, ETL or CE listing
   [regulatory 46–51, 76–79]. 3DPrint.com saw ISO 9001, CE and FDA logos on its site in September 2026 [maker 24];
-  they are gone now [regulatory 76].
+  they are gone now [regulatory 76]. As importer, Mastrex carries the FDA duties for the MX100. Under 21 CFR
+  1040.10(i), anyone "engaged in the business of manufacturing, assembling, or modifying laser products" who changes
+  a certified product in a way that affects the standard "shall recertify and reidentify the product"
+  [regulatory 23]. If Mastrex's 120 V build or its own control software changes the interlock or control logic, it
+  would need its own report (this study's reading).
 
-### 4.2 Listing
+### 4.2 Listing and CE
 
 No UL, ETL, CSA or TÜV record was found for Tianhong, LiMN or Mastrex.
 
-- Intertek's directory lists none of them [regulatory 53].
-- UL Product iQ blocked the runner [regulatory 54].
-- TÜV Rheinland's Certipedia was down [regulatory 56].
-- The maker's honors page lists Chinese government titles only [regulatory 39].
+- **CSA's Certified Product Listing**, searched through its own search service with known makers as a control, has
+  none of them [regulatory 104].
+- **Intertek's directory** lists none of them, but it covers building products only, so it would not list an LPBF
+  machine anyway [regulatory 53].
+- **Blocked or down:** UL Product iQ blocked the runner, TÜV Rheinland's Certipedia was down twice, and SGS's
+  directory blocked it [regulatory 54, 56, 105, 106].
+- **The maker's own pages** list Chinese government titles only, and its Made-in-China profile lists ISO 9001 only
+  [regulatory 39, 92].
+- **CE.** LiMN says the new LM-M100D Gen.2 "设备通过CE认证" ("is CE certified") [shows 153]; a DirectIndustry profile
+  (seen only as a search extract) claims "EU CE certification" for the company [regulatory 3, 55]. No certificate,
+  declaration of conformity or notified-body number was found for any Tianhong machine. For machinery outside Annex IV
+  of the Machinery Directive, which lists no laser or additive machines, CE is the maker's own declaration after
+  internal checks [regulatory 82, 83].
+- **Aggregators.** SourceReady lists "ISO 9001, ISO 13485, CE, FDA, UL" for the maker, but its own data marks each
+  one unverified [regulatory 89].
 
-OSHA accepts electrical equipment that an NRTL lists, or, for a kind no NRTL lists, equipment inspected by the
-authority having jurisdiction [regulatory 67, 68]. The IFC §319.3.2 field evaluation in the safety gate applies
-either way.
+OSHA's NRTL FAQ says the CE mark "is unrelated to the requirements for product safety in the United States"; equipment
+must carry an NRTL's mark or, for a kind no NRTL lists, be inspected by the authority having jurisdiction
+[regulatory 67, 68, 107]. The IFC §319.3.2 field evaluation in the safety gate applies either way.
 
 ### 4.3 The safety gate's three items
 
@@ -380,74 +411,146 @@ The safety gate needs three things. No page from the maker or from Mastrex gives
 - LAS-13: a Class 1 statement at full laser power, which would settle what is reachable through the window.
 
 The maker's spec tables, honors page and annual report state no laser class, window or interlock [regulatory 35,
-36, 39, 40, 43, 57]. Mastrex's catalogs and FAQ don't either; the FAQ requires "laser safety protocols and PPE" for
-all operators [regulatory 78]. Both options fail these three items as documented and pass once documented, as the
-MX100 row already does.
+36, 39, 40, 43, 57]. Its brochure download needs a login [regulatory 38]. Mastrex's catalogs and FAQ don't state
+them either; the FAQ requires "laser safety protocols and appropriate PPE" for all operators [regulatory 78]. Its
+only published manual is for a laser engraver, not the MX100 [regulatory 101]. The dental LM-M100D's screen monitors
+"PLC connection status" and the emergency stop [openness 16], which is not by itself evidence of a PL d circuit.
+
+For reference, Laser Notice 56 notes that IEC 60825-1 Ed. 3 "indirectly requires redundancy or safe-failure for
+safety interlocks" [regulatory 27]. 21 CFR 1040.10(f)(2) requires redundant interlocks where one failure would allow
+access above Class IIIa, and (f)(8) requires viewing windows to keep accessible radiation below the Class I limits
+[regulatory 23].
+
+Both options fail these three items as documented and pass once documented, as the MX100 row already does.
 
 ### 4.4 Power
 
-- **Voltage.** The maker publishes 220 V for the LM-M100D Lite, LM-M100D and LM-M120D Lite, and 380 V for the LM-M150
-  [regulatory 36, 40, 41; prices 31]. It publishes no frequency or current. Mastrex lists the MX100 at 120 V.
-- **What that means.** The maker can apparently build other voltages, but the only published 120 V version is
-  Mastrex's.
-- **In CB 154.** A 220 V machine needs a two-pole circuit, 1PA-3,5 if it is free. If the panel is 208Y/120, it may
-  also need a buck-boost transformer; the chiller must be the 60 Hz version.
+- **Voltage.** The maker publishes "220V" ("电力消耗 220V") for the LM-M100D Lite, LM-M100D and LM-M120D Lite, and 380 V
+  for the LM-M150 [regulatory 35, 36, 40, 41; prices 31]. It publishes no frequency, phase, current or tolerance, and
+  no 110/120 V or 60 Hz version. Mastrex lists the MX100, and the MX120, at 120 V [regulatory 46–48, 50, 51].
+  The MX120's size and weight match the maker's 220 V machine, so either Mastrex re-specifies parts or the 120 V
+  figure is wrong; only Mastrex can say.
+- **Frequency.** A 50 Hz motor runs about 20 % faster on 60 Hz, and single-phase 50 Hz motors may not start properly
+  [regulatory 63]. Fiber-laser chillers come in separate 50 Hz and 60 Hz versions (TEYU's CWFL "A" and "B")
+  [regulatory 60, 61]. So the chiller, vacuum pump, fans and powder-handling motors must be ordered for 60 Hz.
+- **In CB 154.** A 220 V machine needs a two-pole circuit, 1PA-3,5 if it is free. On a 208Y/120 panel, the
+  utilization range is 187–218 V, the low edge for a "220 V" nameplate, so it may need a buck-boost transformer
+  [regulatory 65]. Section 3.4 costs both.
 
 ### 4.5 Warranty, spares and service
 
-- **Warranty.** The maker's listings give 1 year, "free parts replacement + online support" [prices 31; regulatory
-  44, 45]. Mastrex gives 2 years, "Free On-Site Installation and Training" and "Lifetime Support", with US-based
-  support [regulatory 51].
-- **Service.** No US office, distributor or service center was found for the maker. It exhibited at RAPID + TCT 2025
-  in Detroit [shows 34].
-- **A failed laser or scanner.** Neither is named, so the route is the maker:
+- **The maker's terms.**
+  - Its Alibaba listings give 1 year: "1年质保: 免费配件更换，包含配件寄送费用和维修服务费用" ("1-year warranty: free
+    parts replacement, including parts shipping and repair service fees"), plus "免费更换零部件和在线技术支持" ("free
+    replacement parts and online technical support") [regulatory 108; prices 31].
+  - Its export site said "Tianhong laser provides one-year warranty and life-long maintenance service" and "We
+    provide our customers with installation, commissioning and training services" [regulatory 94]. Who pays for an
+    engineer to travel is not stated.
+  - A December 2025 job post for Linmu lists after-sales installation, commissioning, repair, operator training,
+    "线上远程" ("online remote") and on-site support, and has its overseas sales staff work with "国外代理" ("foreign
+    agents") [regulatory 99].
+- **Mastrex's terms.** 2 years, "Free On-Site Installation and Training", "Lifetime Support" and US-based support
+  [regulatory 47, 49, 51, 79]. Its earlier generic warranty, written for laser cutters and since removed, gave the
+  "Laser source, laser power supply" and mainboard 1 year only, motion parts 3 years, and after year one parts and
+  remote guidance, with the customer paying shipping both ways [regulatory 100, 102]. Get the MX100's laser-source
+  term in writing.
+- **US service.** No US office, distributor or service partner of the maker was found other than Mastrex and
+  Tech-Labs [regulatory 84, 92]. The maker's Made-in-China profile gives 1–3 foreign-trade staff, 11–20 % exports,
+  main markets the Middle East, East Asia and Western Europe, and "Exportation via agency" [regulatory 92]. It
+  exhibited at RAPID + TCT 2025 in Detroit [shows 34].
+- **A failed laser or scanner.** Neither is named for any Tianhong machine (section 5), so the route is the maker:
   - for a Chinese part, a swap shipped from China by air, with a formal entry and about 40 % duty on the part;
-  - SCANLAB repairs only at its own plant, under an RMA [regulatory 69, 70];
-  - Raycus lists no US service center [regulatory 71];
+  - Raycus lists no US office ("North and South America" are served from China) [regulatory 71];
   - JPT lists a US e-mail contact only [regulatory 73];
-  - IPG has US service staff [regulatory 74].
+  - SCANLAB repairs only at its own plant, under an RMA, with no published turnaround [regulatory 69, 70];
+  - IPG has US service staff in Massachusetts [regulatory 74].
+
+  A replacement laser is outside the 1040.10 standard only if it carries the "solely as a component" label and its
+  maker has registered it with CDRH [regulatory 97]; whether Chinese source makers have done so isn't public.
 
 ### 4.6 Software language
 
-The maker's software, TH-3D print, appears on both its English and Chinese pages [maker 7, 19]. No screenshot or
-manual was readable to check the interface language; the maker's 54.5 MB brochure sits behind a login
-[regulatory 37, 38].
+The maker's control software, TH-3D print, appears on both its English and Chinese pages [maker 7, 19]. For the
+dental LM-M100D, build preparation is "Magics, Mange (provided by the client)", so the buyer supplies that licence
+[openness 16]. No screenshot or manual was readable to check the interface language; the maker's 54.5 MB brochure
+sits behind a login [regulatory 37, 38]. Mastrex says it is "developing our own firmware/control software" and
+supports Netfabb, Magics, Fusion 360 and 3DXpert [maker 24].
 
 ## 5. Openness
 
-<!-- openness worker's final findings to be merged here -->
+Short version: the maker writes its own control software, and build preparation runs in Magics or VoxelDance on the
+buyer's licence. No page says whether a user can edit laser power, speed, hatch or scan strategy, what the logs
+export as, or which laser and scanner are inside. Mastrex promises open slicing and powder, but not open parameters.
 
-- **Software.** The maker's own software is "TH-3D print", described as "天弘自主研发" (developed by Tianhong itself) on
-  every current model page [openness 6–9, 15, 17, 18, 45, 46].
-  - The English LM-M100D Lite page: "Up to 100 slicing parameter settings … completing all slicing processes with one
-    click" [openness 15]. So the machine slices STL files itself.
-  - The older dental LM-M100D page: "Control software: Tianhong customized", and "Data processing software: Magics,
-    Mange (provided by the client)", so Magics is supported if the customer brings the licence [openness 16].
-- **Parameters.** The only explicit "open" claim is for the green-laser LM-M250G: "开源系统开放更多参数设定" ("an
-  open-source system opens more parameter settings") [openness 5, 9]. The Formnext 2026 news offers universities "a
-  flexible, open printing platform" [openness 14].
-  - No page says whether power, speed, hatch, layer thickness and scan strategy can be edited per part or region, and
-    none says they are locked.
-  - Mastrex supports third-party build preparation (Netfabb, Magics, Fusion 360, 3DXpert) and says it is writing its
-    own control software [maker 24].
-- **Logs.** For the TH-M280, the maker claims "automatic generation of electronic version of the print report" and a
-  per-layer log of "part temperature, chamber pressure, oxygen content, molding cylinder position, material cylinder
-  position, powder spreading car position, processing time" [openness 46]. No export format is stated, and no
-  melt-pool or layer camera is claimed for any model.
-- **Controller, scanner and laser.** No maker page names the scanner card, scan head or laser [openness 7]. The
-  sources disagree on the laser:
-  - the Alibaba listings say "IPG Fiber Laser" [prices 31–35];
+- **Control software: the maker's own.** Every current model page names "TH-3D print" / "TH-3Dprint", "天弘自主研发"
+  ("developed by Tianhong itself") [openness 6–9, 15, 17, 18, 45, 46, 88, 102, 104]. The older dental LM-M100D page
+  says "Tianhong customized" [openness 16].
+  - A December 2025 job post for Linmu seeks developers with "五年以上C++、QT开发经验" ("5+ years of C++/Qt") and Visual
+    Studio and WinDbg to build "公司3D打印软件核心服务" ("the core services of the company's 3D printing software"), so
+    it is an in-house Windows application [openness 71].
+  - The English LM-M100D Lite page offers "Up to 100 slicing parameter settings … completing all slicing processes
+    with one click" and takes STL files [openness 8, 15].
+- **Build preparation: third-party, on the buyer's licence.** The dental LM-M100D page: "Data processing software:
+  Magics, Mange (provided by the client)" [openness 16]. Mange (漫格科技) makes VoxelDance Additive [openness 72]. The
+  same job post asks process engineers for "3-magic或漫格切片软件" ("Magics or Mange slicing software") and to build
+  "工艺数据库" ("the process database") [openness 71]. A 2024 patent's method starts from a "CL切片数据文件" ("CL slice
+  data file"), very likely CLI, the layer format Magics and VoxelDance export [openness 52]. If so, hatch and scan
+  strategy are set in software the user licenses; that is this study's inference.
+- **Parameters.** No page says whether a user can edit power, speed, hatch, layer thickness and scan strategy per part
+  or region, or whether profiles are locked.
+  - The only explicit "open" claim is for the green-laser LM-M250G: "开源系统开放更多参数设定" ("an open-source system
+    opens more parameter settings") [openness 5, 9]. The Formnext 2026 news offers universities "a flexible, open
+    printing platform" [openness 14]. A DirectIndustry catalog for the LM-100D Lite reportedly says "open API
+    interface, supports secondary development", but that was seen only as a search extract [openness 76, 77].
+  - The maker's own marketing faults rival machines whose buyers lack "针对特定材料的标准化工艺参数" ("standardized
+    process parameters for specific materials") [openness 128]. So it ships ready-made sets per material; whether a
+    user can change them isn't said.
+  - Mastrex: "You can use almost any LPBF software and material. We don't lock users into only our solutions"
+    [openness 87]. Its October 2026 catalogs say "use your preferred slicing software. Our open approach…"
+    [openness 130, 137], and its MX100 FAQ says "Engineers can investigate process windows" [openness 129]. That
+    implies open slicing input and user-set layers, not editable laser power, speed or scan strategy.
+- **Logs.** The maker claims a print report generated after each build and that "process parameters can be traced"
+  [openness 13, 46, 88, 123]. For the TH-M280 it claims a per-layer log of "part temperature, chamber pressure, oxygen
+  content, molding cylinder position, material cylinder position, powder spreading car position, processing time"
+  [openness 46, 102]. No export format, raw O₂ trend, laser-power log, layer image or melt-pool monitor is stated for
+  any model.
+- **Controller.** The dental LM-M100D lists "PLC connection status" among the monitored states, and Ethernet and USB
+  ports [openness 16], so there is a PLC and a PC; neither brand is named. The TH-M150 claims "one-button printing and
+  remote operation and maintenance" [openness 45].
+- **Scanner and laser.** No maker page names the scanner card, scan head or laser [openness 7]. The maker claims a
+  "self-designed optical system" (TH-M280) and "customized core optics" (LM-M150) [openness 46, 88]; its patents show a
+  galvanometer head [openness 53]. The sources disagree on the laser:
+  - the maker's Alibaba listings say "IPG Fiber Laser" (IPG光纤激光器) on all five listings seen [openness 122, 136;
+    prices 31–35], a seller-picked attribute;
   - the 2024 annual report says "设备核心光源及部分器件定制国产品牌替代" ("the machines' core light source and some
-    components have been replaced with customized domestic brands") [regulatory 57];
-  - Mastrex's founder says Chinese lasers are standard on the MX150 and smaller [maker 24].
+    components have been replaced with customized domestic brands") [regulatory 57; openness 74];
+  - the maker's marketing faults machines that "依赖进口核心部件" ("rely on imported core components") [openness 128];
+  - Mastrex's founder says Chinese lasers are standard on the MX150 and smaller, with IPG and SCANLAB optional
+    [maker 24]. Its October 2026 catalog prints "Built with premium German-made Scanlab scan heads and IPG lasers"
+    only on the MX220, MX300 and MX400 pages [openness 137].
 
-  Broker research cited in a search extract says Chinese AM makers are moving to domestic lasers (Raycus) and that
-  JCZ leads galvo control [regulatory 59]; that is the industry, not this maker.
-- **Published work.** Edison's literature search found no paper, thesis or patent that names a Tianhong or LiMN
-  powder-bed machine, for aluminum or any other alloy. The Chinese papers it found name Farsoon, BLT and Aerospace
-  Additive machines instead ([`edison/tianhong-lm-m100d/answer.md`](edison/tianhong-lm-m100d/answer.md)).
-  Europe PMC and OpenAlex found Tianhong only in laser welding, texturing and cutting work [openness 32–34]. Baidu
-  Scholar, Google Scholar and Wanfang blocked the runner [openness 25–30, 36, 37].
+  So the laser and scan head in an LM-M100D Lite are unknown; ask for their nameplates or a parts list in a quote.
+- **Aluminum.** The LM-M100D Lite's own pages, the dental explainer, its TCT Asia 2026 entry and the sibling
+  LM-M120D Lite list only titanium, cobalt-chrome and stainless steel [openness 8, 15, 96, 104, 134]. Its YouTube
+  demo prints CoCr crowns, "One full build in approximately 5.5 hours" [openness 79].
+  - The maker's export site listed "AlSi10Mg (A)", "AlSi7Mg0.6 (A)", "A6061-RAM2 (A)" and "AlSi12 (B)" for its metal
+    printers in general [openness 41]. The LM-M280, LM-M400, LM-M800 and English LM-M150 pages list aluminum alloys
+    [openness 7, 17, 18, 88]. Linmu's test engineers run "铝基" ("aluminum-based") process tests [openness 71].
+  - Mastrex lists aluminum for the MX100, sells AlSi10Mg powder at $24/lb, and its materials page lists AlSi10Mg and
+    ZY6061 for MX systems in general [openness 57, 59, 130, 133]. Its MX100 FAQ tells aluminum buyers to "confirm the
+    exact alloy and process parameters required for their application" [openness 129].
+  - No density, strength or parameter set for aluminum on any Tianhong machine was found.
+- **Published work.** No paper, thesis or conference paper names a Tianhong or LiMN powder-bed machine, for aluminum
+  or any other alloy.
+  - Edison's search found Chinese papers on Farsoon, BLT and Aerospace Additive machines instead
+    ([`edison/tianhong-lm-m100d/answer.md`](edison/tianhong-lm-m100d/answer.md)).
+  - Europe PMC and OpenAlex full-text searches found Tianhong only in laser welding, texturing and cutting work
+    [openness 31–34].
+  - Baidu Scholar, Google Scholar and Wanfang blocked the runner, and CNKI failed TLS [openness 25–30, 36, 37, 82]. So
+    Chinese theses are the main gap.
+  - The SLM line went on sale about 2024, and AM revenue was CNY 8–21 million a year in 2024–2025 [openness 69, 97],
+    so a thin record is expected. The maker names Zhejiang University, Soochow University and Zhejiang University of
+    Technology as R&D partners [openness 63]; they are the likeliest future sources.
 - **Patents.** The maker holds powder-bed patents from 2024–2025, all with 苏州天弘激光股份有限公司 as assignee [openness 48–54]:
 
   | Number | Filed | Status | Title (translation) | Covers |
@@ -457,6 +560,11 @@ manual was readable to check the interface language; the maker's 54.5 MB brochur
   | CN222567181U | 2024-05-28 | utility model, granted 2025-03-07 | 不间断运行的过滤循环装置及应用其的金属增材制造设备 (uninterrupted filter-circulation unit, and metal AM equipment) | filtration: three stages, back-flush, twin waste canisters swappable mid-build |
   | CN119501098A | 2024-11-25 | application | 3D打印方法、激光输出装置及应用其的3D打印设备 (3D printing method, laser output device and 3D printer) | a CW laser for the core and a pulsed MOPA laser for skin cleaning |
   | CN120620646A | 2025-06-30 | application | 一种多激光3D打印设备 (a multi-laser 3D printing machine) | removable build module, powder-cleaning station, O₂ sensor purge |
+
+  An older utility model, CN214214763U (2020), covers a laser cladding remanufacturing machine, not powder bed
+  [openness 54]. The search also listed a galvanometer calibration patent (CN103008878B, 2012) and a fiber-laser heat
+  management application (CN114649726A, 2022), whose pages Google then blocked [openness 48, 94]. None was found under
+  Linmu or LiMN; the company dates only from 2024 [openness 48, 74].
 
 ## 6. The front
 
@@ -534,35 +642,76 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
 
 ## 8. Other sellers and look-alikes
 
-<!-- shows worker's reseller findings to be merged here -->
+No seller of a Tianhong or LiMN machine was found other than Mastrex and Tech-Labs, which resells Mastrex's machines.
+
+- **The maker names no agent.** LiMN's contact page lists service points in China only: Suzhou, Wenling, Huizhou,
+  Xi'an and Quanzhou (Jinjiang) [shows 156]. No distributor was named at any show.
+- **The filings mention agents but don't name them.** The 2025 annual report says the overseas dental market was
+  opened "结合当地代理合作模式" ("through local agent partnerships") [prices 54]. The 2026 interim report plans
+  "通过不同国家、区域经销商合作模式……构建经销商网络" ("to build a dealer network through dealers in different
+  countries and regions") [prices 55].
+- **Some shipments show up, but no reseller.** The maker's YouTube channel shows "10 Units of LM100D-LITE Heading to
+  the Philippines" (April 2026) and an LM-M280 and LM-M400 shipped to Belarus [openness 78]. SourceReady, a sourcing
+  aggregator, credits the maker with 57 recorded shipments, "key market Mexico", and "key customer CNPEM" (Brazil's
+  national research center for energy and materials) [prices 9]. No seller in those countries was identified.
+- **Not at the shows.** Mastrex, Matrix Technology Global and "Fluidform" are not among TCT Asia 2026's 537
+  exhibitors [shows 143].
+
+The machines 3DPrint.com grouped with Mastrex, and others in the same Ø100 mm, 300 W class, are other makers' designs:
 
 | Machine | Seller found | Price | The same machine as a Tianhong? | Source |
 |---|---|---|---|---|
 | Mastrex MX100, MX120, MX150 (formerly Vulcan's MX Series) | Mastrex (NJ); Tech-Labs (US education distributor) | $39,000 / $49,000 / $89,000 | yes, by specs and render (section 1.3) | [maker 12–14, 38–41; shows 534, 535] |
-| Riton MLAB (Riton 3D, Guangzhou) | 3DNA Dental (US distributor); Starcona Dental Supply (Miami) | $65,000, with an N₂ generator, furnace, cutter and vacuum | no: different screen, door and specs (100 × 80 mm, 250 W, 135 kg) | [shows 516, 517] |
-| Matrix "New SLM 120D" (MTX-H120D; Hong Kong seller, made in Guangdong) | Alibaba | $24,888 for 1–4 | no: 700 × 700 × 900 mm, 200 kg, different cabinet | [shows 507, 508] |
-| FastForm DeskFab X1 (美光(江苏)三维科技) | dealers in Ukraine and Taiwan | ₴1,607,894 (Ukraine) | no: its own maker, software and footprint | [shows 518–522] |
+| Riton MLAB (Riton 3D, Guangzhou) | 3DNA Dental (US distributor); Starcona Dental Supply (Miami) | $65,000, with an N₂ generator, furnace, cutter and vacuum | no: different screen, door and specs (100 × 80 mm, 250 W, 135 kg; Φ100 × 90 mm at TCT Asia 2026) | [shows 516, 517, 112] |
+| Matrix "New SLM 120D" (MTX-H120D; Hong Kong seller, made in Guangdong) | Alibaba | $24,888 for 1–4 | no: 700 × 700 × 900 mm, 200 kg, different cabinet | [shows 507, 508; prices 26] |
+| FastForm DeskFab X1 (美光(江苏)三维科技, also in Suzhou Industrial Park) | dealers in Ukraine and Taiwan | ₴1,607,894 (Ukraine). 3DPrint.com says FastForm's site gave "starts at $14,000" and elsewhere "$25,000" | no: its own maker, software and footprint | [shows 518–522, 540, 144] |
 | Avimetal MT100 (中航迈特, Beijing) | Alibaba | a $2,900 deposit only | no: 675 × 675 × 920 mm, its own cabinet | [shows 525–527] |
+| Kings 3D DiMetal-100 (Shenzhen) | none found | not announced | no: Φ120 × 100 mm, 140 kg, three-phase 6 kW | [shows 541] |
+| Phrozen FORGE | none found | "around $50,000" (3DPrint.com, for the class) | unknown: 100 × 80 mm, 300 W IPG; no layout compared | [shows 539] |
+| Hangzhou Yixing "M120" | Alibaba | $42,000 for 1–2 | no evidence it is | [shows 530; prices 27] |
 | "Fluidform" | — | — | no metal LPBF company of that name found; probably FastForm | [shows 524] |
+
+**For scale.** At TCT Asia 2025, Chinese desktop dental LPBF machines were "priced around 100,000 CNY" (about
+$15,000). The GLB-120M (120 × 80 mm) was "starting at just 99,000 CNY", and the DeskFab X1 was "under 100,000 CNY"
+(tax status not stated) [prices 46]. On Alibaba, Matrix asks $41,500 for its 150 mm cube machine [prices 67]. So the
+maker's $18,000 sits at the low end of Chinese asking prices for this class, and well below US resellers' (the
+MX100's $39,000 and the Riton MLAB's $65,000 with accessories).
 
 ## 9. Trade shows
 
-<!-- shows worker's final trade-show table to be merged here -->
+The maker shows its metal machines in China every year and at Formnext in Frankfurt; it was at RAPID + TCT once.
 
 | Show | Booth | Small machine shown | Source |
 |---|---|---|---|
-| TCT Asia 2024, Shanghai | not read | no: TH-M400 and TH-M150 printed live; TH-M250, TH-M280 and TH-M800 launched | [shows 80, 82, 83] |
+| TCT Asia 2024, Shanghai, from May 7 | not read | no: TH-M400 and TH-M150 printed live; TH-M250, TH-M280 and TH-M800 launched | [shows 80, 82, 83, 124] |
 | Formnext + PM South China 2024, Shenzhen, Aug 28–30 | Hall 13, C81 | no: TH-M400, TH-M150 | [shows 92, 6] |
 | Formnext 2024, Frankfurt | 12.0-B62 | not stated | [shows 77, 66, 93] |
-| RAPID + TCT 2025, Detroit, Apr 8–10 | 1320 | categories include "Dental" and "Metal Laser Sintering"; no products named | [shows 34, 36, 37] |
-| TCT Asia 2025, Shanghai | 8.1 / 8C30 | no: the TH-S400 shoe-mold machine only | [shows 46, 104] |
-| Formnext 2025, Frankfurt | 12.0-B18 | not stated | [shows 72] |
-| TCT Asia 2026, Shanghai | 7.1 / 7Q55 | **yes: the LM-M100DLite**, "desktop" dental machine, "p100*80mm, laser power of 300W", "World Premier / Asia Premier" | [shows 7, 8, 13, 14] |
-| Formnext 2026, Frankfurt, Nov 17–20 (as LiMN) | 11.0-C73 | **yes:** an "upgraded desktop metal 3D printer" with top powder feed, and a new "consumer-grade" metal printer; no model or price | [shows 17, 79] |
+| TCT Asia 2025, Shanghai, Mar 17–19 | 8.1 / 8C30 | **yes:** a "齿科专用桌面金属3D打印机" ("dental-specific desktop metal 3D printer"), no model named; also TH-M150 and the TH-S400 shoe-mold machine. The organizer's page lists only the TH-S400 | [shows 108, 46] |
+| RAPID + TCT 2025, Detroit, Apr 8–10 | 1320 | categories include "Dental" and "Metal Laser Sintering"; no products named | [shows 34, 36, 109] |
+| Turbine show 2025, Suzhou, May 27–29 | not given | no: TH-M280 | [shows 125] |
+| Medtec China 2025, Shanghai, Sep 24–26 | Hall 1, 1K407 (the organizer's list agrees) | **yes:** "LM-M100金属3D打印齿科专机" ("LM-M100 metal 3D printing dental machine"), the booth's focus, with a CoCr tooth "3.5小时完成" ("completed in 3.5 hours") | [shows 115, 116, 146] |
+| Formnext 2025, Frankfurt | 12.0-B18 | not stated | [shows 72, 117] |
+| LMAM 2025 (laser and AM show, November) | not given | no: the LM-M250G green-laser machine | [shows 118, 119] |
+| Asiamold Select 2026, Guangzhou, Mar 4–6 | not given | not stated | [shows 68, 130] |
+| TCT Asia 2026, Shanghai, Mar 17–19 | 7.1 / 7Q55 | **yes: the LM-M100DLite**, "desktop" dental machine, "p100*80mm, laser power of 300W", "World Premier / Asia Premier"; also the LM-M400 | [shows 7, 8, 13, 14, 132] |
+| Jinjiang footwear expo 2026, Apr 19–22 (with LiMN) | not given | no: LM-M400 and the LM-S400 shoe-mold machine | [shows 133] |
+| Formnext 2026, Frankfurt, Nov 17–20 (as Suzhou Linmu / LiMN) | 11.0-C73 (3Dnatives' list agrees) | **yes:** the launch of the "LM-M100D Gen.2" with top powder feed, and an unnamed "消费级金属3D打印机" ("consumer-grade metal 3D printer") | [shows 17, 79, 152, 153] |
 
-No show page gave a price. The Formnext 2026 news calls the consumer machine "高性价比 … 低成本入门" ("high value for
-money … a low-cost entry") [shows 17]. A cheaper Tianhong desktop machine may be coming, but no price or date was
-found.
+- **No show page gave a price.** The Formnext 2026 news pitches the consumer machine at "个人用户、手工爱好者及新手"
+  ("individuals, hobbyists and beginners") with "低成本入门" ("a low-cost entry") [shows 153]. A cheaper Tianhong
+  metal printer may be coming, but no model, spec, price or date was found.
+- **The LM-M100D Gen.2** has the same Ø100 × 80 mm build, 300 W laser and 7 m/s, in a 700 × 650 × 900 mm, 130 kg
+  machine at 220 V, with O₂ ≤ 100 ppm and the TH-3D print control system [shows 154]. LiMN says "设备通过CE认证" ("the
+  machine is CE certified") [shows 153]. The MX100's 125 kg is closer to the Gen.2's 130 kg than to the Lite's 150 kg,
+  but its 600 × 640 × 900 mm is the Lite's.
+- **The "World Premier" tag** on the LM-M100DLite at TCT Asia 2026 doesn't fit the maker's own record of showing a
+  dental desktop machine in March and September 2025 [shows 14, 108, 116]. It is the exhibitor's own label.
+- **US shows.** The maker was at RAPID + TCT 2025 (booth 1320). Its 2026 news lists no RAPID + TCT 2026, and SME's
+  2026 exhibitor list refused the runner (HTTP 406) [shows 121, 141].
+- **Not found** (the maker's own news, 383 items from 2017 to 2026, lists none of these either) [shows 127, 141]:
+  Formnext Asia Shenzhen 2025 and 2026; TCT Shenzhen 2024; LASER World of PHOTONICS CHINA 2026; CIIF; the dental
+  shows Sino-Dental, DenTech China, Dental South China and IDS; AM China; the Xi'an and Beijing AM shows; the Canton
+  Fair. Absence from the maker's news is not proof it wasn't there.
 
 ## How this was read
 
