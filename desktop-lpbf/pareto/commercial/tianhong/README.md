@@ -93,7 +93,7 @@ constants are given as published.
      maker's particle-size and flowability standards [limn 7, 44].
 6. **Openness: the maker claims it and a booth photo shows some of it, but neither seller documents it.**
    - The maker's own software, TH-3D print (an in-house C++/Qt Windows application), runs the machine. The Lite's
-     2025 brochures show an English build-prep screen branded "Shape X CAM" [limn 11, 27]; for the dental LM-M100D,
+     February 2025 brochure shows an English build-prep screen branded "Shape X CAM" [limn 27]; for the dental LM-M100D,
      build preparation runs in Magics or VoxelDance on the buyer's license [openness 16].
    - The maker's 2026 English brochure for the Lite offers an "Open API interface, supports secondary development".
      Its Chinese research page, which recommends the Lite, promises low-level adjustment of laser power, scan strategy
@@ -302,10 +302,11 @@ T/T or L/C payment and a 1–3 month lead time [prices 16].
 **Other sellers.** No other seller showing a Tianhong machine or its price was found, in the US or anywhere else
 ([section 8](#8-other-sellers-and-look-alikes)). Mastrex's US distributors show no price: Tech-Labs, a US education
 distributor, shows "Get a Quote" [maker 38; lead 6], and Ugogo3D and NeoMetrix show none [shows 574, 583, 584]. LiMN's
-"Join Us" page gives no machine or price for its four companies (of their own sites, only SwiftShape's was read), and
-the distributors named on the maker's Made-in-China profile show none [limn 29, 31; prices 114, 122, 123]. Vulcan was
-Mastrex's earlier name [maker 37]. The machines 3DPrint.com grouped with Mastrex are other makers' designs: Riton's MLAB
-($65,000 from a US dental dealer), Matrix's SLM 120D ($24,888 on Alibaba), FastForm's DeskFab X1 and Avimetal's MT100.
+"Join Us" page gives no machine or price for its four companies (of their own sites, only SwiftShape's was read). Of the
+two distributors named on the maker's Made-in-China profile, the Czech one's home pages show no Tianhong printer or
+price, and no site was found for the Australian one [limn 29, 31; prices 114, 122, 123]. Vulcan was Mastrex's earlier
+name [maker 37]. The machines 3DPrint.com grouped with Mastrex are other makers' designs: Riton's MLAB ($65,000 from a
+US dental dealer), Matrix's SLM 120D ($24,888 on Alibaba), FastForm's DeskFab X1 and Avimetal's MT100.
 
 **Procurement notices.** No Chinese government, university or hospital award notice (中标公告, 成交公告) for a Tianhong or
 LiMN printer was found. ccgp.gov.cn blocked the runner on the first request [prices 18]. ebnew.com's tender search
@@ -605,10 +606,10 @@ documented.
   [limn 47]. The Lite's still renders show a placeholder graphic with Chinese labels [limn 10, 22, 25]; in its 2026
   video the screen shows a dark layer view with unreadable labels, and the PC build-prep program has Chinese-looking
   labels, too blurred to read [limn 33].
-- **Build preparation.** The 2025 brochures' build-prep screen is in English, with the steps "Import > Materials >
-  Parameters > Align > Support > Print" and a "Shape X CAM" logo [limn 11, 27]. For the dental LM-M100D, build
-  preparation is "Magics, Mange (provided by the client)", so the buyer supplies that license [openness 16]. LiMN
-  trains users on Magics [limn 3, 8].
+- **Build preparation.** The February 2025 brochure's build-prep screen is in English, with the steps "Import >
+  Materials > Parameters > Align > Support > Print" and a "Shape X CAM" logo [limn 27]; the July 2025 brochure has what
+  looks like the same screen, too small to read [limn 11]. For the dental LM-M100D, build preparation is "Magics, Mange
+  (provided by the client)", so the buyer supplies that license [openness 16]. LiMN trains users on Magics [limn 3, 8].
 - **No manual.** LiMN's downloads, among them an "LM-M100D Lite 产品介绍" ("product introduction"), sit behind a
   form, which this study didn't fill in [limn 45]. The maker's 54.5 MB brochure sits behind a login and its CDN copy
   returns 403 [regulatory 37, 38; openness 117–119]; its product images return 403 too, and the archive has no copy
@@ -621,8 +622,8 @@ documented.
 ## 5. Openness
 
 Short version: the maker writes its own control software. For the dental LM-M100D, build preparation runs in Magics or
-VoxelDance on the buyer's license; the Lite's 2025 brochures show an English build-prep screen branded "Shape X CAM".
-The maker claims open parameters and an "Open API" for research users, and a photo from its booth shows a
+VoxelDance on the buyer's license; the Lite's February 2025 brochure shows an English build-prep screen branded "Shape X
+CAM". The maker claims open parameters and an "Open API" for research users, and a photo from its booth shows a
 machine-control program, presumably its own, with fields for fill power, speed and hatch distance. No Lite manual, spec
 sheet or quote says what a buyer may change, what the logs export as, or which laser and scanner are inside. Mastrex
 promises open slicing and powder, but not open parameters.
@@ -642,8 +643,8 @@ promises open slicing and powder, but not open parameters.
   72]. The same job post asks process engineers for "3-magic或漫格切片软件" ("Magics or Mange slicing software") and to
   build "工艺数据库" ("the process database") [openness 71]. A 2024 patent's method starts from a "CL切片数据文件" ("CL
   slice data file"), very likely CLI, the layer format Magics and VoxelDance export [openness 52]. If so, hatch and scan
-  strategy are set in software the user licenses; that is this study's inference. For the Lite, the 2025 brochures show
-  an English build-prep screen branded "Shape X CAM" instead (section 4.6) [limn 11, 27].
+  strategy are set in software the user licenses; that is this study's inference. For the Lite, the February 2025
+  brochure shows an English build-prep screen branded "Shape X CAM" instead (section 4.6) [limn 27].
 - **Parameters.** The maker says they are open. No Lite manual, spec sheet or quote says which ones a user may edit
   per part or region, or whether its profiles are locked; the research page's promise below is general [limn 49].
   - The Lite's 2026 English brochure: "Open API interface, supports secondary development, suitable for teaching and
@@ -714,8 +715,8 @@ promises open slicing and powder, but not open parameters.
     ZY6061 for MX systems in general [openness 57, 59, 130, 133]. Its MX100 FAQ tells aluminum buyers to "confirm the
     exact alloy and process parameters required for their application" [openness 129].
   - No density, strength or parameter set for aluminum on any Tianhong machine was found.
-- **Published work.** No paper, thesis or conference paper names a Tianhong or LiMN powder-bed machine, for aluminum
-  or any other alloy.
+- **Published work.** No paper, thesis or conference paper naming a Tianhong or LiMN powder-bed machine was found, for
+  aluminum or any other alloy; the Chinese databases couldn't be reached from the runner (below).
   - Edison's search found Chinese papers on Farsoon, BLT and Aerospace Additive machines instead
     ([`edison/tianhong-lm-m100d/answer.md`](edison/tianhong-lm-m100d/answer.md)).
   - Europe PMC and OpenAlex full-text searches found Tianhong only in laser welding, texturing and cutting work
@@ -866,7 +867,8 @@ and NeoMetrix's site doesn't mention Mastrex [shows 583, 584].
   prices and quotes by configuration, and its store-locator map holds only two unrelated placeholder entries [shows 166,
   168, 172; limn 30]. Neither LiMN site gives a price; both offer only a quote form [limn 2, 43]. No distributor was
   named at any show. The maker's Made-in-China profile names distributors for Australia and New Zealand and for Belarus
-  and the Czech Republic; neither shows a Tianhong printer or price [prices 114, 122, 123].
+  and the Czech Republic. The Czech one's home pages show no Tianhong printer or price, and no site was found for the
+  Australian one [prices 114, 122, 123].
 - **The filings mention agents but don't name them.** The 2025 annual report says the overseas dental market was
   opened "结合当地代理合作模式" ("through local agent partnerships") [prices 54]. The 2026 interim report plans
   "通过不同国家、区域经销商合作模式……构建经销商网络" ("to build a dealer network through dealers in different
