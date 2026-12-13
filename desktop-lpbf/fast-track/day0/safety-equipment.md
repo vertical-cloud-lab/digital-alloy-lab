@@ -118,7 +118,7 @@ group.
 
 **Three pairs (S2, down from six).** They cover two operators and the LSO for the first full-power runs before the
 Class 1 check. In operation the machine is Class 1 and needs no eyewear. With the box open it runs the guide laser
-only. LG1 is "Available Today" at Thorlabs (parts.csv S2, read 2026-12-12). Keep them in their cases inside the
+only. LG1 is "Available Today" at Thorlabs (parts.csv S2, read 2026-12-12 and again 2026-12-13, §4.1). Keep them in their cases inside the
 strip doors, away from powder. The dispenser (S12) is optional.
 
 **Is LG1 enough?**
@@ -170,11 +170,11 @@ utility specs gathered for it.
 
 | Item | What the records say | Priced at | If the room has it |
 |---|---|---|---|
-| S20 dust vacuum | **The room has one.** R4939 planned an explosion-proof vacuum on receptacle 1PA-4, and added an air line for it (35 CFM at 80–100 psi). Whether its nameplate lists Class II Div 1 Group E is **unknown** | $0 low, $3,190 high (a new McMaster 5572N116) | $0 |
+| S20 dust vacuum | **The room has one.** R4939 planned an explosion-proof vacuum on receptacle 1PA-4, and added an air line for it (35 CFM at 80–100 psi). Whether its nameplate lists Class II Div 1 Group E is **unknown** | $0 low, $3,190 high (a new McMaster 5572N116) | $0 low, -$3,190 high |
 | S3 Class D extinguisher | **Unknown.** Not in R4939's summary, and no record seen | $920 | -$920 |
 | S4 room O₂ monitor (and S23, its bump-test kit) | **Unknown.** Not in R4939's summary. The atomizer purges argon at up to 100 L/min and the glovebox uses inert gas, so one may exist. The Pareto's safety requests already ask EHS (`../../pareto/safety/day0/requests.md` C4) | $663–1,275, and $670 | -$1,333 to -$1,945 |
-| S28 eyewash | **Unknown.** The space has hot and cold water and a drain nearby, but no eyewash is recorded | $0–250 | $0 |
-| S27 first aid | **Unknown.** No record | $0–211 | $0 |
+| S28 eyewash | **Unknown.** The space has hot and cold water and a drain nearby, but no eyewash is recorded | $0–250 | $0 low, -$250 high |
+| S27 first aid | **Unknown.** No record | $0–211 | $0 low, -$211 high |
 | S22 cylinder restraint | R4939 included **cylinder racks** for the atomizer's argon. Whether two places are free is **unknown** (requests.md D6 asks Facilities) | $134 | -$134 |
 | S21 powder storage | **Unknown.** The atomizer makes powder in the room, so some storage may exist | $821 | -$821 |
 
