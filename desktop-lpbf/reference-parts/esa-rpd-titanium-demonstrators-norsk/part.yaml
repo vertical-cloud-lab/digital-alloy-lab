@@ -1,0 +1,144 @@
+slug: esa-rpd-titanium-demonstrators-norsk
+part: Norsk Titanium RPD Ti-6Al-4V space demonstrator bracket (ESA GSTP), as machined
+catalog_id: esa-rpd-titanium-demonstrators-norsk
+generated_utc: '2026-12-13T06:49:13Z'
+fidelity:
+  grade: D
+  reason: 'the layout (base flange, windowed front frame, triangular gussets, rear web with round holes, top flange)
+    is read off the one photo in S1, but nothing in it has a known size: the scale comes from reading the flange
+    holes as M6 clearance, so every dimension carries about +-30 %.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-wire-plasma (RPD)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Direct metal deposition for titanium now feasible for space
+    org: ESA (GSTP, with Norsk Titanium)
+    date: '2022-04-08'
+    url: https://www.esa.int/Enabling_Support/Space_Engineering_Technology/Shaping_the_Future/Direct_metal_deposition_for_titanium_now_feasible_for_space
+    license: copyrighted, cited only
+    used_for: 'text: GSTP contract with Norsk Titanium on qualifying RPD titanium for space, demonstrator parts
+      made; article photo of a machined RPD demonstrator bracket (layout and proportions used here)'
+dimensions:
+  hole_ref:
+    value: 6.6
+    unit: mm
+    source: 'est.: base-flange holes read as M6 clearance; sets the photo scale (about 0.47 mm/px)'
+    uncertainty: +-30 %
+  base_w:
+    value: 400.0
+    unit: mm
+    source: 'S1 photo: base flange about 865 px wide at the front edge (scaled from the hole size)'
+    uncertainty: +-30 %
+  base_d:
+    value: 150.0
+    unit: mm
+    source: 'S1 photo: base depth about 0.37x its width (scaled, foreshortened)'
+    uncertainty: +-30 %
+  base_t:
+    value: 6.0
+    unit: mm
+    source: S1 photo (scaled)
+    uncertainty: +-3
+  frame_w:
+    value: 230.0
+    unit: mm
+    source: 'S1 photo: front frame about 0.57x the base width'
+    uncertainty: +-30 %
+  frame_h:
+    value: 200.0
+    unit: mm
+    source: 'S1 photo: frame height about 0.87x its width'
+    uncertainty: +-30 %
+  web_t:
+    value: 5.0
+    unit: mm
+    source: 'S1 photo: machined webs (scaled)'
+    uncertainty: +-2
+  window1:
+    value: 150.0
+    unit: mm
+    source: 'S1 photo: upper window about 0.65x the frame width'
+    uncertainty: +-30 %
+  gusset_d:
+    value: 170.0
+    unit: mm
+    source: 'S1 photo: side gussets run back about 1.1x the base depth'
+    uncertainty: +-30 %
+  back_holes:
+    value: 4
+    unit: count
+    source: 'S1 photo: four round lightening holes in the rear web'
+    uncertainty: +-0
+  back_hole_d:
+    value: 40.0
+    unit: mm
+    source: S1 photo (scaled)
+    uncertainty: +-30 %
+  flange_holes:
+    value: 8
+    unit: count
+    source: 'S1 photo: holes along the base flange (about 8 visible)'
+    uncertainty: +-2
+plausible_features:
+- overall scale (from the assumed hole size)
+- the rear web's lean and the top flange
+- hidden faces
+pins_down:
+- a machined RPD titanium demonstrator bracket from ESA's GSTP contract with Norsk Titanium, published 2022-04-08
+  (S1)
+- 'layout: base flange with a row of holes and a central cutout, a front frame with two rounded windows, triangular
+  gussets with triangular cut-outs, a rear web with four round holes (S1 photo)'
+still_guessed:
+- all dimensions
+- what the bracket mounts (not stated)
+- wall thicknesses and hole sizes
+- the deposition preform before machining
+model:
+  bbox_mm:
+  - 400.0
+  - 190.0
+  - 208.01
+  volume_mm3: 922486.5
+  valid_solid: true
+  mass_g_in_original_material: 4086.6
+  mass_g_in_AlSi10Mg: 2463.0
+  stl_triangles: 5456
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0579
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 400.0
+      - 208.0
+      height_mm: 190.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0789
+      up_axis: y
+      footprint_dia_mm: 442.51
+      height_mm: 190.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0487
+      up_axis: z
+      footprint_dia_mm: 427.2
+      height_mm: 208.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0789
+  fine_features:
+  - 'smallest wall 0.394 mm at 0.0789 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.521 mm at 0.0789 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0789x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: esa-rpd-titanium-demonstrators-norsk.step
+  stl: esa-rpd-titanium-demonstrators-norsk.stl
+  render: render.png
+section_suggestion: one triangular gusset with its cut-out and a strip of base, 100 mm long and 11 mm thick, lying
+  flat on the T3 plate

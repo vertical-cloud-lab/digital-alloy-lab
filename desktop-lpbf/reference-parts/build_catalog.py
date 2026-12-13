@@ -51,12 +51,17 @@ def material_class(m):
              ("aluminium", "aluminum alloy"), ("f357", "aluminum alloy"), ("a20x", "aluminum alloy"),
              ("ti-6", "titanium alloy"), ("titanium", "titanium alloy"), ("ti64", "titanium alloy"),
              ("cobalt", "cobalt-chrome"), ("co-cr", "cobalt-chrome"), ("cocr", "cobalt-chrome"),
+             ("grx-810", "nickel superalloy"), ("grx810", "nickel superalloy"), ("in939", "nickel superalloy"),
+             ("in-939", "nickel superalloy"), ("mar-m", "nickel superalloy"), ("cmsx", "nickel superalloy"),
+             ("superalloy", "nickel superalloy"), ("invar", "iron-nickel (Invar)"),
              ("inconel", "nickel superalloy"), ("in718", "nickel superalloy"), ("in625", "nickel superalloy"),
              ("718", "nickel superalloy"), ("625", "nickel superalloy"), ("nickel", "nickel superalloy"),
              ("hastelloy", "nickel superalloy"), ("haynes", "nickel superalloy"), ("hr-1", "iron-nickel (NASA HR-1)"),
              ("iron-nickel", "iron-nickel (NASA HR-1)"), ("platinum", "precious metal"), ("niobium", "refractory"),
              ("c103", "refractory"), ("tungsten", "refractory"), ("tantalum", "refractory"), ("refractory", "refractory"),
-             ("steel", "steel"), ("17-4", "steel"), ("316", "steel"), ("347", "steel"))
+             ("steel", "steel"), ("stainless", "steel"), ("maraging", "steel"), ("17-4", "steel"), ("15-5", "steel"),
+             ("316", "steel"), ("347", "steel"), ("304", "steel"), ("magnesium", "magnesium alloy"),
+             ("pt-rh", "precious metal"), ("rhodium", "precious metal"), ("iridium", "precious metal"))
     for key, cls in rules:
         if key in m:
             return cls
