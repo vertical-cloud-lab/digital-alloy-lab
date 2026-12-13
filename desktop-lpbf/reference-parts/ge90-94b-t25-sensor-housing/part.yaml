@@ -1,0 +1,134 @@
+slug: ge90-94b-t25-sensor-housing
+part: GE90-94B T25 sensor housing (envelope reconstruction)
+catalog_id: ge90-94b-t25-sensor-housing
+generated_utc: '2026-12-13T03:47:42Z'
+fidelity:
+  grade: D
+  reason: only 'fist-sized', the material and the function are public; the shape is a plausible flanged hollow strut
+    scaled to a fist (hand ~85 mm palm width).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: cobalt-chrome
+sources:
+  S1:
+    title: The FAA cleared the first 3D printed part to fly in GE jet engines
+    org: GE Reports
+    date: '2015-04-14'
+    url: https://www.ge.com/news/reports/the-faa-cleared-the-first-3d-printed-part-to-fly-2
+    license: copyrighted, cited only
+    used_for: fist-sized; cobalt-chrome; in the high-pressure compressor inlet; photo of the housing held in a hand
+      (not committed)
+  S2:
+    title: GE Begins Retrofitting 400 GE90 Jet Engines With First Ever 3D Printed Component, A Sensor Housing
+    org: 3DPrint.com
+    date: '2015'
+    url: https://3dprint.com/58327/ge90-3d-print-sensor-housing/
+    license: copyrighted, cited only
+    used_for: 'function: shields the T25 sensor electronics from icing and airflow'
+dimensions:
+  flange_w:
+    value: 60.0
+    unit: mm
+    source: 'S1 photo in a hand, fist-sized: scaled from a ~85 mm palm width'
+    uncertainty: +-15 mm
+  flange_d:
+    value: 40.0
+    unit: mm
+    source: S1 photo, scaled from the hand
+    uncertainty: +-10 mm
+  flange_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-2 mm
+  bolt_dia:
+    value: 5.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-1 mm
+  strut_chord:
+    value: 30.0
+    unit: mm
+    source: S1 photo, scaled from the hand
+    uncertainty: +-8 mm
+  strut_thk:
+    value: 16.0
+    unit: mm
+    source: S1 photo, scaled from the hand
+    uncertainty: +-5 mm
+  strut_h:
+    value: 55.0
+    unit: mm
+    source: S1 photo, scaled from the hand (overall fist-sized, about 90 mm)
+    uncertainty: +-15 mm
+  wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  inlet_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  inlet_h:
+    value: 14.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+plausible_features:
+- flanged hollow streamlined strut with a sensor cavity and two inlet windows
+- wall thickness, bolt pattern
+pins_down:
+- fist-sized overall (about 60 x 40 x 60 mm)
+- cobalt-chrome LPBF, first AM part cleared to fly in a GE commercial engine
+still_guessed:
+- every dimension beyond overall size
+- the real shape (streamlined body, anti-ice passages, connector features)
+model:
+  bbox_mm:
+  - 60.014
+  - 40.014
+  - 59.743
+  volume_mm3: 13709.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 36.6
+  stl_triangles: 3982
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.275
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 60.0
+      - 59.0
+      height_mm: 40.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.375
+      up_axis: y
+      footprint_dia_mm: 76.56
+      height_mm: 40.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2717
+      up_axis: y
+      footprint_dia_mm: 76.56
+      height_mm: 40.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.375
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.375x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ge90-94b-t25-sensor-housing.step
+  stl: ge90-94b-t25-sensor-housing.stl
+  render: render.png
+section_suggestion: 'the full part: 60 x 40 mm footprint, 59 mm tall, best whole-part scale 0.375x on D40, lying
+  on its side, or print the flange plus the lower 10 mm of the strut at full size'

@@ -1,0 +1,149 @@
+slug: ge-leap-fuel-nozzle-tip
+part: GE/CFM LEAP additive fuel nozzle tip (D-grade reconstruction)
+catalog_id: ge-leap-fuel-nozzle-tip
+generated_utc: '2026-12-13T03:46:25Z'
+fidelity:
+  grade: D
+  reason: only 'walnut-sized' and 'one piece replacing about 20 welded parts' are public; the envelope is scaled
+    from a walnut and every internal feature is a plausible type-shape.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: cobalt-chrome (GE9X's near-identical tip is CoCr)
+sources:
+  S1:
+    title: 'The transformation: the 3D walnut-sized part that changed how GE builds jet engines'
+    org: GE Aerospace
+    date: '2018'
+    url: https://www.ge.com/news/reports/transformation-3d-walnut-sized-part-changed-way-ge-aviation-builds-jet-engines
+    license: copyrighted, cited only
+    used_for: walnut size; one piece replacing about 20 brazed and welded parts
+  S2:
+    title: US8806871B2 Fuel nozzle (unitary swirler and distributor made by rapid manufacturing)
+    org: patent, Google Patents
+    date: '2014'
+    url: https://patents.google.com/patent/US8806871B2/en
+    license: US patent (public domain drawings)
+    used_for: general layout of a laser-sintered nozzle with swirler and distributor passages; not confirmed as
+      the LEAP tip
+dimensions:
+  body_dia:
+    value: 26.0
+    unit: mm
+    source: 'S1 photos: walnut-sized (about 30-35 mm); body set to 26 mm'
+    uncertainty: +-5 mm
+  body_len:
+    value: 34.0
+    unit: mm
+    source: S1 photos, scaled against a walnut
+    uncertainty: +-6 mm
+  stem_dia:
+    value: 14.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  stem_len:
+    value: 12.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  air_bore:
+    value: 9.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  swirl_outer:
+    value: 15.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  vane_count:
+    value: 10
+    unit: count
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-4
+  vane_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  vane_len:
+    value: 7.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  gallery_r_in:
+    value: 8.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  gallery_r_out:
+    value: 10.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  orifice_dia:
+    value: 0.9
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  orifice_count:
+    value: 12
+    unit: count
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-6
+plausible_features:
+- central air bore, swirler vane count and twist, annular fuel gallery, orifice pattern and sizes
+- stem (mount) end
+pins_down:
+- envelope of about 26 x 46 mm (walnut-sized)
+- one monolithic piece (no joints)
+still_guessed:
+- every internal passage and orifice size
+- the real swirler and the pilot/main fuel circuits
+- material (CoCr from the GE9X listing, not named for LEAP)
+model:
+  bbox_mm:
+  - 26.016
+  - 26.024
+  - 46.044
+  volume_mm3: 13731.2
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 36.7
+  stl_triangles: 4848
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4233
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 25.99
+      - 46.0
+      height_mm: 25.98
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5773
+      up_axis: x
+      footprint_dia_mm: 50.58
+      height_mm: 25.98
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.4112
+      up_axis: y
+      footprint_dia_mm: 50.58
+      height_mm: 25.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5773
+  fine_features:
+  - 'smallest channel/hole 0.52 mm at 0.577 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.577x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ge-leap-fuel-nozzle-tip.step
+  stl: ge-leap-fuel-nozzle-tip.stl
+  render: render.png
+section_suggestion: the front 14 mm (lip, swirler and orifices) at full size on the D40 plate

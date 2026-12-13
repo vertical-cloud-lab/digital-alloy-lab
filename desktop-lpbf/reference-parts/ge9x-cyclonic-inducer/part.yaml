@@ -1,0 +1,137 @@
+slug: ge9x-cyclonic-inducer
+part: GE9X cyclonic inducer (envelope reconstruction)
+catalog_id: ge9x-cyclonic-inducer
+generated_utc: '2026-12-13T03:53:17Z'
+fidelity:
+  grade: D
+  reason: the press gives the count (8 per engine), the alloy, the machine, that 13 parts became one and the purpose;
+    size and shape are a plausible swirl tube with vanes and scavenge slots.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: cobalt-chrome
+sources:
+  S1:
+    title: 'A flying start: GE Aerospace''s additive manufacturing journey'
+    org: TCT Magazine
+    date: '2023'
+    url: https://www.tctmagazine.com/ge-aerospace-additive-manufacturing-journey/
+    license: copyrighted, cited only
+    used_for: eight per engine; cobalt-chrome on a Concept Laser M2; 13 parts into one; centrifugal particle separation
+  S2:
+    title: GE Announces Additive Manufacturing Breakthrough in Commercial Aviation
+    org: Additive Manufacturing Media
+    date: '2015'
+    url: https://additivemanufacturing.media/news/ge-announces-additive-manufacturing-breakthrough-in-commercial-aviation
+    license: copyrighted, cited only
+    used_for: cobalt-chrome inducer and mixer
+dimensions:
+  tube_od:
+    value: 46.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-15 mm
+  tube_wall:
+    value: 1.6
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-0.6 mm
+  tube_len:
+    value: 95.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-30 mm
+  vane_n:
+    value: 4
+    unit: count
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-2
+  vane_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  vane_len:
+    value: 40.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  vane_twist:
+    value: 120.0
+    unit: deg
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  flange_od:
+    value: 64.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  flange_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  scavenge_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  scavenge_l:
+    value: 30.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+plausible_features:
+- 46 mm tube with four twisted vanes and scavenge slots, flange
+- every dimension
+pins_down:
+- cobalt-chrome LPBF, one piece from 13, 8 per engine, centrifugal separation of dust
+still_guessed:
+- all dimensions and the vane form
+- whether it is a single tube or a curved cyclonic scoop
+model:
+  bbox_mm:
+  - 64.04
+  - 64.06
+  - 95.128
+  volume_mm3: 28514.4
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 76.1
+  stl_triangles: 3188
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.172
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 63.98
+      - 95.0
+      height_mm: 63.96
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2345
+      up_axis: x
+      footprint_dia_mm: 110.26
+      height_mm: 63.96
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1887
+      up_axis: y
+      footprint_dia_mm: 110.25
+      height_mm: 63.98
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2345
+  fine_features:
+  - 'smallest wall 0.375 mm at 0.234 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.234x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ge9x-cyclonic-inducer.step
+  stl: ge9x-cyclonic-inducer.stl
+  render: render.png
+section_suggestion: the vane section (40 mm of tube with four twisted vanes) at 0.6 scale on D40, or full size on
+  its side on T3

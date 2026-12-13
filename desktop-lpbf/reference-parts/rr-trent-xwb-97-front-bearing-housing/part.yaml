@@ -1,0 +1,123 @@
+slug: rr-trent-xwb-97-front-bearing-housing
+part: Rolls-Royce Trent XWB-97 front bearing housing (envelope with 48 aerofoils)
+catalog_id: rr-trent-xwb-97-front-bearing-housing
+generated_utc: '2026-12-13T03:50:29Z'
+fidelity:
+  grade: D
+  reason: outer diameter, depth and aerofoil count are stated (S1), but the ring, hub and aerofoil sizes are plausible;
+    no drawing or scaled photo is committed. B for the envelope, D for the rest.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: titanium (Ti-6Al-4V not confirmed)
+sources:
+  S1:
+    title: Rolls-Royce to fly largest 3D printed part ever flown
+    org: 3D Printing Industry
+    date: '2015-02-19'
+    url: https://3dprintingindustry.com/news/rolls-royce-to-fly-largest-3d-printed-part-ever-flown-42795/
+    license: copyrighted, cited only
+    used_for: 1.5 m across, 0.5 m thick, 48 aerofoils (stated); photo (not committed)
+dimensions:
+  ring_od:
+    value: 1500.0
+    unit: mm
+    source: S1 (stated 1.5 m across)
+    uncertainty: +-50 mm
+  depth:
+    value: 500.0
+    unit: mm
+    source: S1 (stated 0.5 m thick)
+    uncertainty: +-25 mm
+    note: taken as the axial depth of the whole housing, hub included
+  n_aerofoils:
+    value: 48
+    unit: count
+    source: S1 (stated 48 aerofoils)
+    uncertainty: exact
+  ring_wall:
+    value: 12.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-5 mm
+  ring_len:
+    value: 300.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-100 mm
+    note: outer ring shorter than the hub's full 500 mm depth
+  hub_od:
+    value: 520.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-100 mm
+  hub_wall:
+    value: 10.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-5 mm
+  chord:
+    value: 140.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-60 mm
+  thk:
+    value: 16.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-6 mm
+plausible_features:
+- hub diameter, ring length and wall thicknesses
+- hollow aerofoils (2.5 mm wall), chord, thickness and lens section (the real ones are cambered and may vary in
+  section)
+pins_down:
+- 1.5 m outer diameter, 0.5 m depth, 48 aerofoils (stated)
+still_guessed:
+- hub and ring dimensions
+- aerofoil sections
+- bosses, flanges, oil and service passages
+model:
+  bbox_mm:
+  - 1510.937
+  - 1500.0
+  - 503.646
+  volume_mm3: 37833211.2
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 101014.7
+  stl_triangles: 6176
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.022
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 1500.0
+      - 1489.06
+      height_mm: 500.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0239
+      up_axis: z
+      footprint_dia_mm: 1500.0
+      height_mm: 500.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0139
+      up_axis: z
+      footprint_dia_mm: 1500.0
+      height_mm: 500.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0239
+  fine_features:
+  - 'smallest wall 0.0598 mm at 0.0239 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0239x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: rr-trent-xwb-97-front-bearing-housing.step
+  stl: rr-trent-xwb-97-front-bearing-housing.stl
+  render: render.png
+section_suggestion: a single aerofoil with 15 mm of hub and ring wall on the T3 plate at full size
