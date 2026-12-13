@@ -299,10 +299,12 @@ a size).
 | The 5 L/min hold (ftctl's dwell flow, laser off), xcoarse | 0.11 m/s | 0 % | 64 % | 47 % | 3.9 W / 4.2 / 0.002, 0.003 Pa | 43.1 / 51.8 / 74.8 °C |
 | REF at 60 L/min, xcoarse | 1.83 m/s | 0 % | 96.6 % | 11.9 % | 13.7 W / 14.6 / 0.033, 0.070 Pa | 37.8 / 45.3 / 69.5 °C |
 | REF at 60 L/min, medium | 1.83 m/s | 0 % | 97.6 % | 11.1 % | 13.8 W / 14.7 / 0.033, 0.071 Pa | 35.5 / 48.0 / 61.3 °C |
+| REF at 75 L/min, medium (held out of the fit) | 2.30 m/s | 18 % | 97.4 % | 7.9 % | 15.7 W / 16.8 / 0.046, 0.099 Pa | 35.3 / 47.5 / 59.1 °C |
 | REF at 110 L/min, xcoarse | 3.39 m/s | 100 % | 96.1 % | 5.0 % | 19.7 W / 21.1 / 0.083, 0.172 Pa | 37.6 / 45.1 / 61.3 °C |
 | REF at 110 L/min, medium | 3.40 m/s | 100 % | 98.0 % | 4.9 % | 19.9 W / 21.3 / 0.082, 0.175 Pa | 36.6 / 46.9 / 55.8 °C |
 | OPT slot (128 × 5 mm) at 70 L/min, xcoarse (123 k cells) | 1.83 m/s | 0 % | 97.8 % | 11.1 % | 8.9 W / 9.6 / 0.027, 0.046 Pa | 37.0 / 47.8 / 77.8 °C |
 | OPT at 70 L/min, medium | 1.85 m/s | 0 % | 99.9 % | 10.6 % | 9.0 W / 9.7 / 0.027, 0.049 Pa | 37.2 / 48.2 / 79.0 °C |
+| OPT at 85 L/min, medium (held out of the fit) | 2.26 m/s | 0 % | 99.1 % | 7.1 % | 9.9 W / 10.6 / 0.035, 0.065 Pa | 36.2 / 47.7 / 64.9 °C |
 | **OPT at 100 L/min** (the Pareto pick), xcoarse | 2.63 m/s | 84 % | 98.8 % | 6.4 % | 10.6 W / 11.4 / 0.043, 0.076 Pa | 35.6 / 47.0 / 64.2 °C |
 | OPT at 100 L/min, coarse (249 k cells) | 2.64 m/s | 86 % | 98.7 % | 4.8 % | 10.7 W / 11.5 / 0.044, 0.080 Pa | 34.6 / 47.5 / 61.0 °C |
 | OPT at 100 L/min, medium (600 k cells) | 2.66 m/s | 89 % | 99.6 % | 5.4 % | 10.8 W / 11.5 / 0.045, 0.083 Pa | 35.7 / 47.3 / 60.9 °C |
@@ -556,7 +558,7 @@ Over a 56 mm half field at F = 254.4 mm, the spot drift at the plate's edge is:
 
 ## Response surfaces
 
-Each surface is a quadratic fitted to the runs marked on it ([`sweep/rs.py`](sweep/rs.py)): a full quadratic in two
+Each surface is a quadratic fitted to the runs marked on it, except the gas plot's diamonds, which are held out ([`sweep/rs.py`](sweep/rs.py)): a full quadratic in two
 variables for growth and the window, and a quadratic in flow for each nozzle for the gas.
 The fits and the runs are in `out/sweep/`.
 
@@ -591,9 +593,16 @@ or under a bare 65 °C lid):
 - **Inlet geometry** is the nozzle: REF, the slot as drawn, against OPT, the DAL Pareto study's optimum.
 - **Flow.** REF ran at 60, 86 and 110 L/min, and OPT at 70, 100 and 130 L/min, with the bed at 200 °C. Each ran on
   the medium mesh (485 k cells for REF, 600 k for OPT: the solid lines and the table) and on x-coarse (dashed).
-- **The fits are exact quadratics through three runs each.** They interpolate; they don't test themselves. Group B of
-  the ORC sweep reruns both nozzles on the fine mesh at six flows (60–130 L/min) and three bed temperatures (200, 230
-  and 260 °C).
+- **The fits are exact quadratics through three runs each, so one run per nozzle was held out to test them** (the
+  diamonds; `checks` in `out/sweep/gas.json`):
+  - REF at 75 L/min: the fit misses the peak shear by 0.1 % (0.0987 against 0.0986 Pa), the spatter return by 0.15
+    points (8.1 against 7.9 %) and the fume capture by 0.17 points;
+  - OPT at 85 L/min: the peak shear by 0.2 % (0.0649 against 0.0648 Pa), the spatter return by 0.44 points (7.5
+    against 7.1 %) and the fume capture by 0.53 points (99.6 against 99.1 %).
+  - The shear curves can be read as they are. The fume curves' bends are inside the tracker's scatter: read fume
+    capture as flat.
+- **Group B of the ORC sweep** reruns both nozzles on the fine mesh at six flows (60–130 L/min) and three bed
+  temperatures (200, 230 and 260 °C).
 - **What the medium mesh changed:**
   - x-coarse read the peak shear low, by 1–2 % for REF and by 7–8 % for OPT;
   - it read the spatter return high, by 0.1–1.1 points, and the fume capture low, by 0.5–2.1 points;
@@ -745,6 +754,7 @@ python q3_gas/runs.py run h200_f                  # the fine mesh, 1.18 M cells:
 python q3_gas/runs.py run opt100_c opt100_m       # the OPT nozzle's mesh check (600 k cells: 27 min on 2 cores)
 python q3_gas/runs.py run ref60_m ref110_m opt70_m opt130_m   # the flow sweep on the medium mesh (23–28 min each on 2 cores)
 NP=4 python q3_gas/runs.py run h200_provo_m      # Provo's 85.6 kPa on the medium mesh (11 min on 4 cores)
+NP=4 python q3_gas/runs.py run ref75_m opt85_m   # held out of the gas fits (11 and 14 min on 4 cores)
 python q1_bed/twoway.py                           # Q1 two-way (out/q1/twoway_column.json)
 python q2_window/window.py run --coupled out/q2/coupled_states.json   # Q2 one-way and two-way rows
 python q4_structure/box.py && python q4_structure/box_cfd.py 0.45 0.35 0.2 2   # Q4 walls: one-way, two-way bound
@@ -786,7 +796,8 @@ The preCICE cases are built and run as [`precice/README.md`](precice/README.md) 
 - **Sweeps and response surfaces:**
   - power × interlayer delay × argon flow for growth;
   - power × soot × lid for the window and focus shift;
-  - flow × nozzle for spatter and shear, on the medium mesh (485 k / 600 k cells) and on x-coarse;
+  - flow × nozzle for spatter and shear, on the medium mesh (485 k / 600 k cells) and on x-coarse, tested against a
+    run held out of each fit;
   - chilled-water flow × inlet wander for the head's drift.
 - **Validation:** against the DAL CFD and thermal FE, published LPBF gas speeds and pick-up thresholds, the plane
   wall-jet law and NIST's chamber temperatures.

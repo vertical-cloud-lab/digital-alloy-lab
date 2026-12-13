@@ -76,6 +76,9 @@ CASES = {
     "ref110_m": dict(res="medium", tbed=200.0, spec=lambda: ref_spec(110.0), iters=800),
     "opt70_m": dict(res="medium", tbed=200.0, spec=lambda: opt_spec(70.0), iters=800),
     "opt130_m": dict(res="medium", tbed=200.0, spec=lambda: opt_spec(130.0), iters=800),
+    # held out of the fits: they test the quadratics between their runs
+    "ref75_m": dict(res="medium", tbed=200.0, spec=lambda: ref_spec(75.0), iters=800),
+    "opt85_m": dict(res="medium", tbed=200.0, spec=lambda: opt_spec(85.0), iters=800),
     # Provo: 85.6 kPa absolute (the same 86 L/min in the box, so the same velocities and less dense argon)
     "h200_provo_xc": dict(res="xcoarse", tbed=200.0, src="heat_xcoarse", p0=85600.0),
     "h200_provo_m": dict(res="medium", tbed=200.0, p0=85600.0, iters=800),

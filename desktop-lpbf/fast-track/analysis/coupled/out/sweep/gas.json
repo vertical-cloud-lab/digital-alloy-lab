@@ -167,6 +167,36 @@
    "tau_max_plate_Pa": 0.1218,
    "tau_mean_plate_Pa": 0.066,
    "h_plate": 13.297
+  },
+  {
+   "mesh": "medium",
+   "cells": 485272,
+   "nozzle": "REF",
+   "lpm": 75.0,
+   "spatter_back_Al": 0.07944444444444446,
+   "spatter_back_316L": 0.07677777777777778,
+   "spatter_collector_Al": 0.357,
+   "fume_caught": 0.9735714285714285,
+   "sheet_3mm": 2.300882466240131,
+   "tau_max_plate_Pa": 0.0986,
+   "tau_mean_plate_Pa": 0.0457,
+   "h_plate": 16.758,
+   "check": true
+  },
+  {
+   "mesh": "medium",
+   "cells": 599688,
+   "nozzle": "OPT",
+   "lpm": 85.0,
+   "spatter_back_Al": 0.07055555555555557,
+   "spatter_back_316L": 0.07377777777777778,
+   "spatter_collector_Al": 0.43933333333333335,
+   "fume_caught": 0.9910714285714286,
+   "sheet_3mm": 2.2608343864176157,
+   "tau_max_plate_Pa": 0.0648,
+   "tau_mean_plate_Pa": 0.0353,
+   "h_plate": 10.625,
+   "check": true
   }
  ],
  "fits": {
@@ -326,5 +356,61 @@
    ],
    "note": "exact quadratic through 3 runs, medium mesh"
   }
- }
+ },
+ "checks": [
+  {
+   "mesh": "medium",
+   "nozzle": "REF",
+   "lpm": 75.0,
+   "metric": "spatter_back_Al",
+   "run": 0.07944444444444446,
+   "fit": 0.08096,
+   "miss": 0.00152
+  },
+  {
+   "mesh": "medium",
+   "nozzle": "REF",
+   "lpm": 75.0,
+   "metric": "fume_caught",
+   "run": 0.9735714285714285,
+   "fit": 0.97529,
+   "miss": 0.00172
+  },
+  {
+   "mesh": "medium",
+   "nozzle": "REF",
+   "lpm": 75.0,
+   "metric": "tau_max_plate_Pa",
+   "run": 0.0986,
+   "fit": 0.09867,
+   "miss": 7e-05
+  },
+  {
+   "mesh": "medium",
+   "nozzle": "OPT",
+   "lpm": 85.0,
+   "metric": "spatter_back_Al",
+   "run": 0.07055555555555557,
+   "fit": 0.07496,
+   "miss": 0.0044
+  },
+  {
+   "mesh": "medium",
+   "nozzle": "OPT",
+   "lpm": 85.0,
+   "metric": "fume_caught",
+   "run": 0.9910714285714286,
+   "fit": 0.99634,
+   "miss": 0.00527
+  },
+  {
+   "mesh": "medium",
+   "nozzle": "OPT",
+   "lpm": 85.0,
+   "metric": "tau_max_plate_Pa",
+   "run": 0.0648,
+   "fit": 0.06495,
+   "miss": 0.00015
+  }
+ ]
 }
