@@ -101,10 +101,11 @@ constants are given as published.
      than either and also make bars ([section 6](#6-the-front)).
 8. **Recommendation: neither, until a seller documents the machine; then buy it from Mastrex, not from the maker.**
    - Bought directly, the same machine costs about $3,500 less, expected, once the direct-import items are counted
-     ($11,500 less on `commercial.py`'s basis alone). For that, the lab waits about 6 weeks longer, becomes the
-     importer of record for a laser product with no known FDA report, takes a 220 V machine with no published 60 Hz
-     version, and gets 1 year
-     of warranty with online support instead of 2 years with US installation and support.
+     ($11,500 less on `commercial.py`'s basis alone). At the $15,000 Made-in-China ask, for a listing that says
+     200 W, the saving would be about $9,000.
+   - For that, the lab waits about 6 weeks longer, becomes the importer of record for a laser product with no known
+     FDA report, takes a 220 V machine with no published 60 Hz version, and gets 1 year of warranty with online
+     support instead of 2 years with US installation and support.
    - A direct purchase makes sense only if the maker supplies the accession number, the Class 1 documents and a 60 Hz
      build, and only if the lab doesn't need the machine before about April 2027.
    - The maker's $18,000 price is useful leverage with Mastrex. Since most of the $21,000 gap is duty and freight,
@@ -196,17 +197,18 @@ For:
 Against, or unknown:
 
 - **Weight and supply differ.** The MX100 is 125 kg at 120 V; the LM-M100D Lite is 150 kg at 220 V. 3DPrint.com
-  noticed that "Mastrex systems are remarkably lighter than Tianhong ones" [maker 24]. The maker's newer LM-M100D Gen.2 weighs
-  130 kg, but in a 700 × 650 × 900 mm frame [shows 154], so the MX100 matches neither version on both counts.
+  noticed that "Mastrex systems are remarkably lighter than Tianhong ones" [maker 24]. The maker's newer LM-M100D
+  Gen.2 weighs 130 kg, but in a 700 × 650 × 900 mm frame [shows 154], so the MX100 matches neither version on both
+  counts.
 - **No statement or nameplate.** No photo of a nameplate or the inside was found, and neither company says the two
   are the same machine. Mastrex says its machines are "Designed, Assembled, and Tested in the U.S." [maker 79]. The
   weight and the supply show that something was changed. "Sourced and adapted" fits the evidence as well as a plain
   rebadge.
 - **The comparison images.** The maker's image server refused hotlinks [maker 23], so the comparison uses renders
   hosted elsewhere (FOBShanghai, TCT Asia) and the press images. They are linked, not copied here.
-- **The order of launches is odd.** Vulcan launched the MX Series "with prices starting at $39,000" in October 2025 [maker 26; shows 534].
-  The maker's TCT Asia 2026 entry tags the LM-M100DLite "全球首发 / 亚洲首发" ("world premiere / Asia premiere")
-  [shows 14]. The tag is the exhibitor's own; it may mark an update.
+- **The order of launches is odd.** Vulcan launched the MX Series "with prices starting at $39,000" in October 2025
+  [maker 26; shows 534]. The maker's TCT Asia 2026 entry tags the LM-M100DLite "全球首发 / 亚洲首发" ("world premiere /
+  Asia premiere") [shows 14]. The tag is the exhibitor's own; it may mark an update.
 
 ## 2. Prices: the maker, other sellers and Mastrex
 
@@ -255,8 +257,8 @@ found no award either [prices 42], and neither did Edison
 ([`edison/tianhong-lm-m100d/answer.md`](edison/tianhong-lm-m100d/answer.md)).
 
 **For scale.** At TCT Asia 2025, Chinese desktop dental LPBF machines were "priced around 100,000 CNY" (about
-$15,000) [prices 46]. On Made-in-China, Procisio's Prs-M100 dental machine asks US$14,000–22,000, and a Wuhan seller lists FastForm's
-DeskFab X1 model at US$16,800–18,800 [prices 126, 127].
+$15,000) [prices 46]. On Made-in-China, Procisio's Prs-M100 dental machine asks US$14,000–22,000, and a Wuhan seller
+lists FastForm's DeskFab X1 model at US$16,800–18,800 [prices 126, 127].
 
 ## 3. Landed and all-in in CB 154
 
@@ -652,11 +654,13 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
 2. **Buying direct saves little.**
    - The saving is about $11,500 expected on `commercial.py`'s basis. It is about $3,500 once the direct import's
      own costs are counted, and up to $14,000 at the low end. At the high end, the direct option costs $23,000 more.
+     At the $15,000 Made-in-China ask (a 200 W listing), the expected saving would be about $9,000
+     ([`out/landed.md`](out/landed.md)).
    - For that saving the lab waits about 6 weeks longer, or 10 by ocean, with Lunar New Year in the way.
    - It becomes the importer of record, and so a manufacturer under FDA's rules, for a laser product with no known
      report.
-   - It takes a 220 V build with no published 60 Hz version, and a 1-year warranty with online support, instead of a 120 V machine with US
-     installation, training and 2 years of warranty.
+   - It takes a 220 V build with no published 60 Hz version, and a 1-year warranty with online support, instead of
+     a 120 V machine with US installation, training and 2 years of warranty.
 3. **Mastrex's price is mostly import costs.** Of its $21,000 premium over the maker's one-unit price, about $8,000
    is the 40 % duty, MPF and broker, and $3,500 is air freight. That leaves about $9,500 for US delivery,
    installation, training, the second warranty year, support and margin. A direct purchase would also have to buy

@@ -151,11 +151,13 @@ def main():
     ev_b, ev_l = c.evaluate(base), c.evaluate(low_ask)
     md += ["", "Sensitivity: the maker's Made-in-China showroom asks US$15,000 for an LM-M100D Lite listing that it "
            "describes with a 200 W laser (prices 116, 117). Costed the same way, by air:", "",
-           "| Price used | All-in, low / expected / high | Change, expected |", "|---|---|---|",
+           "| Price used | All-in, low / expected / high | Change, expected | With the direct-import items, expected |",
+           "|---|---|---|---|",
            f"| $18,000 (Alibaba, 300 W; `options.csv`) | {money(ev_b['total'][0])} / {money(ev_b['total'][1])} / "
-           f"{money(ev_b['total'][2])} | |",
+           f"{money(ev_b['total'][2])} | | {money(ev_b['total'][1] + tot[1] * (1 + ev_b['cont_k']))} |",
            f"| $15,000 (Made-in-China, 200 W) | {money(ev_l['total'][0])} / {money(ev_l['total'][1])} / "
-           f"{money(ev_l['total'][2])} | -{money(ev_b["total"][1] - ev_l["total"][1])} |"]
+           f"{money(ev_l['total'][2])} | -{money(ev_b['total'][1] - ev_l['total'][1])} | "
+           f"{money(ev_l['total'][1] + tot[1] * (1 + ev_l['cont_k']))} |"]
     out_rows.append(dict(case="N-TH-M100DL-air-at-15000", line="total", low=round(ev_l["total"][0]),
                          exp=round(ev_l["total"][1]), high=round(ev_l["total"][2])))
     with open(OUT / "landed.csv", "w", newline="") as f:

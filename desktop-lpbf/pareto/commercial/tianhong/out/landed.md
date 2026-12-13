@@ -55,7 +55,7 @@ Mastrex's list price against the maker's own price for the same machine (expecte
 
 Sensitivity: the maker's Made-in-China showroom asks US$15,000 for an LM-M100D Lite listing that it describes with a 200 W laser (prices 116, 117). Costed the same way, by air:
 
-| Price used | All-in, low / expected / high | Change, expected |
-|---|---|---|
-| $18,000 (Alibaba, 300 W; `options.csv`) | $37,276 / $49,866 / $75,687 | |
-| $15,000 (Made-in-China, 200 W) | $32,481 / $44,501 / $69,385 | -$5,365 |
+| Price used | All-in, low / expected / high | Change, expected | With the direct-import items, expected |
+|---|---|---|---|
+| $18,000 (Alibaba, 300 W; `options.csv`) | $37,276 / $49,866 / $75,687 | | $57,896 |
+| $15,000 (Made-in-China, 200 W) | $32,481 / $44,501 / $69,385 | -$5,365 | $52,531 |
