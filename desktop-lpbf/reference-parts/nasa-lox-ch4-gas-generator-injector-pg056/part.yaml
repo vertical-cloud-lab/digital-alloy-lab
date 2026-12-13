@@ -1,0 +1,191 @@
+slug: nasa-lox-ch4-gas-generator-injector-pg056
+part: NASA MSFC LOX/methane gas generator injector PG056 (20 FOF impinging elements, LPBF Inconel 718)
+catalog_id: nasa-lox-ch4-gas-generator-injector-pg056
+generated_utc: '2026-12-13T05:13:54Z'
+fidelity:
+  grade: C
+  reason: face diameter (1.8 in) and element count/type are stated in S1 Table 1; the orifice rings, igniter recess,
+    pilot and 12-bolt flange are scaled from the S1 Fig. 7 face photo using the face; the body behind the flange
+    is not shown anywhere and is plausible (D).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA Marshall Space Flight Center
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US government work, NTRS determination PUBLIC_USE_PERMITTED
+    used_for: 'Table 1 (PG056: FOF, 20 elements, Dc 1.8 in, 1,200 psia, Inco 718); p. 11 text (fully AM impinging
+      injector for a 22 klbf LOX/CH4 gas generator, printed FOF orifices, direct spark ignition; performance below
+      target, orifice resize planned); Fig. 7 face photo; Fig. 11 water flow and hot fire'
+dimensions:
+  face_dia:
+    value: 45.72
+    unit: mm
+    source: S1 Table 1, Dc (stated 1.8 in), taken as the dark as-printed face disc
+    uncertainty: +-0.02 in
+  elements:
+    value: 20
+    unit: count
+    source: S1 Table 1 (stated), FOF triplets
+    uncertainty: exact
+  flange_od:
+    value: 92.964
+    unit: mm
+    source: 'S1 Fig. 7 face photo: flange about 340 px vs 167 px for the face'
+    uncertainty: +-0.3 in
+  bolts:
+    value: 12
+    unit: count
+    source: S1 Fig. 7 (counted)
+    uncertainty: exact
+  bolt_circle:
+    value: 79.502
+    unit: mm
+    source: S1 Fig. 7, holes at 145 px from the center
+    uncertainty: +-0.15 in
+  bolt_hole:
+    value: 9.143999999999998
+    unit: mm
+    source: S1 Fig. 7, 33 px holes
+    uncertainty: +-0.05 in
+  pilot_od:
+    value: 54.60999999999999
+    unit: mm
+    source: S1 Fig. 7, bright ring round the face (pilot into the chamber, est.)
+    uncertainty: +-0.1 in
+  pilot_len:
+    value: 6.0
+    unit: mm
+    source: 'est.: pilot length'
+    uncertainty: +-3
+  flange_t:
+    value: 16.0
+    unit: mm
+    source: 'est.: flange thickness for 1,200 psia with 12 bolts'
+    uncertainty: +-5
+  fuel_r_in:
+    value: 0.45
+    unit: x face radius
+    source: S1 Fig. 7 zoom, inner ring of small holes at 0.45 of the face radius
+    uncertainty: +-0.05
+  ox_r:
+    value: 0.62
+    unit: x face radius
+    source: S1 Fig. 7 zoom, ring of larger holes at 0.62 R
+    uncertainty: +-0.05
+  fuel_r_out:
+    value: 0.8
+    unit: x face radius
+    source: S1 Fig. 7 zoom, outer ring of small holes at about 0.80-0.85 R
+    uncertainty: +-0.05
+  ox_orifice:
+    value: 1.1
+    unit: mm
+    source: S1 Fig. 7 zoom, larger holes about 16 of 670 px across the face
+    uncertainty: +-0.3
+  fuel_orifice:
+    value: 0.8
+    unit: mm
+    source: S1 Fig. 7 zoom, smaller holes about 12 of 670 px
+    uncertainty: +-0.3
+  impinge_dist:
+    value: 8.0
+    unit: mm
+    source: 'est.: impingement 8 mm off the face (water-flow fans in S1 Fig. 11 form close to the face)'
+    uncertainty: +-4
+  igniter_cup:
+    value: 0.4
+    unit: x face dia
+    source: S1 Fig. 7 zoom, central igniter recess 0.40 of the face
+    uncertainty: +-0.04
+  igniter_cup_depth:
+    value: 6.0
+    unit: mm
+    source: 'est.: recess depth (spark plug tip visible inside)'
+    uncertainty: +-3
+  plug_thread:
+    value: 14.0
+    unit: mm
+    source: 'est.: 14 mm spark plug in the rear boss'
+    uncertainty: +-2
+  body_d:
+    value: 70.0
+    unit: mm
+    source: 'est.: manifold body behind the flange (not shown in any photo)'
+    uncertainty: +-15
+  body_len:
+    value: 38.0
+    unit: mm
+    source: est.
+    uncertainty: +-15
+plausible_features:
+- the manifold body, inlet bosses and their routing behind the flange (no photo of the back)
+- the impingement distance and the radial FOF layout (fuel holes on the inner and outer rings aimed at the middle
+  ox ring)
+- orifice diameters (photo shows dots only)
+- spark plug size
+pins_down:
+- 20 FOF elements on a 1.8 in face (S1 Table 1)
+- three rings of orifices round a central spark-igniter recess, a pilot ring and a 12-bolt flange about 2 x the
+  face (S1 Fig. 7)
+still_guessed:
+- flange thickness
+- everything behind the face
+- which ring is fuel and which is oxidizer
+model:
+  bbox_mm:
+  - 93.052
+  - 93.096
+  - 75.087
+  volume_mm3: 191732.5
+  valid_solid: true
+  mass_g_in_original_material: 1570.3
+  mass_g_in_AlSi10Mg: 511.9
+  stl_triangles: 29562
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1467
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 92.88
+      - 92.92
+      height_mm: 75.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2
+      up_axis: z
+      footprint_dia_mm: 92.96
+      height_mm: 75.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2
+      up_axis: z
+      footprint_dia_mm: 92.96
+      height_mm: 75.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2
+  fine_features:
+  - 'smallest wall 0.2 mm at 0.2 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.16 mm at 0.2 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.2x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-lox-ch4-gas-generator-injector-pg056.step
+  stl: nasa-lox-ch4-gas-generator-injector-pg056.stl
+  render: render.png
+section_suggestion: 'the whole face region at full size: the central 36 mm of the 46 mm face with its triplets and
+  igniter recess, 15 mm tall, on the D40 plate'
+committed_images:
+- file: ref-ntrs-20180006344-fig7-pg056.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS)
+  shows: S1 Fig. 7, the PG056 LOX/methane gas generator injector face

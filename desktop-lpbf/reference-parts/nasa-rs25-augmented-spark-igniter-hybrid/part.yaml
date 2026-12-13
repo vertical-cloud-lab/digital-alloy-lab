@@ -1,0 +1,244 @@
+slug: nasa-rs25-augmented-spark-igniter-hybrid
+part: NASA MSFC / DMG MORI / UAH bimetallic RS-25 augmented spark igniter, hybrid DED/CNC (2017)
+catalog_id: nasa-rs25-augmented-spark-igniter-hybrid
+generated_utc: '2026-12-13T05:15:06Z'
+fidelity:
+  grade: C
+  reason: overall height (10 in) and flange diameter (7 in) are stated (S3) and agree with each other in the S1
+    Fig. 36 section photo (60 px/in both ways), so every visible feature is scaled from that photo (+-0.1 in); the
+    fuel manifold, orifices and the head's depth are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: hybrid DED/CNC (blown-powder laser DED + machining)
+material: IN625
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA Marshall Space Flight Center
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US government work, NTRS determination PUBLIC_USE_PERMITTED
+    used_for: 'Table 4 (ASI hot-fire record); pp. 27-30 text; Fig. 34 (LPBF regen-cooled ASI); Fig. 35 (build);
+      Fig. 36 (sectioned first build and the hot-fire unit: all proportions); Fig. 38'
+  S3:
+    title: NASA Tests First 3-D Printed Rocket Engine Part Made with Two Different Alloys
+    org: NASA Marshall Space Flight Center
+    date: '2017-09-18'
+    url: https://www.nasa.gov/humans-in-space/nasa-tests-first-3-d-printed-rocket-engine-part-made-with-two-different-alloys/
+    license: US government work (public domain)
+    used_for: 'stated size: about 10 in tall and 7 in at its widest diameter; one part instead of four brazed and
+      welded parts; more than 30 low-pressure hot fires in July 2017'
+dimensions:
+  height:
+    value: 254.0
+    unit: mm
+    source: 'S3 (stated: about 10 in tall)'
+    uncertainty: +-0.25 in
+  flange_od:
+    value: 177.79999999999998
+    unit: mm
+    source: 'S3 (stated: 7 in at its widest diameter)'
+    uncertainty: +-0.25 in
+    note: both stated sizes give the same 60 px/in in S1 Fig. 36, a consistency check
+  tube_od:
+    value: 29.63333333333333
+    unit: mm
+    source: S1 Fig. 36, torch tube 70 px
+    uncertainty: +-0.08 in
+  tube_bore:
+    value: 21.166666666666664
+    unit: mm
+    source: S1 Fig. 36 section, bore 50 px
+    uncertainty: +-0.08 in
+  exit_bore:
+    value: 23.28333333333333
+    unit: mm
+    source: S1 Fig. 36 section, bore widens toward the exit
+    uncertainty: +-0.1 in
+  tube_len:
+    value: 121.91999999999999
+    unit: mm
+    source: S1 Fig. 36, tube from the exit to the boss
+    uncertainty: +-0.1 in
+  thread_len:
+    value: 29.63333333333333
+    unit: mm
+    source: S1 Fig. 36, threaded end
+    uncertainty: +-0.1 in
+  boss_d:
+    value: 50.8
+    unit: mm
+    source: S1 Fig. 36, boss under the hub
+    uncertainty: +-0.15 in
+  hub_d:
+    value: 139.7
+    unit: mm
+    source: S1 Fig. 36 and Fig. 36 right, lower hub of the flange
+    uncertainty: +-0.15 in
+  hub_bottom:
+    value: 139.7
+    unit: mm
+    source: S1 Fig. 36, hub underside
+    uncertainty: +-0.08 in
+  plate_bottom:
+    value: 162.98333333333332
+    unit: mm
+    source: S1 Fig. 36, flange plate underside
+    uncertainty: +-0.08 in
+  plate_top:
+    value: 170.17999999999998
+    unit: mm
+    source: S1 Fig. 36, flange plate top
+    uncertainty: +-0.08 in
+  rim_lip:
+    value: 3.8099999999999996
+    unit: mm
+    source: S1 Fig. 36, raised lip at the flange rim
+    uncertainty: +-0.05 in
+  neck_d:
+    value: 31.749999999999996
+    unit: mm
+    source: S1 Fig. 36, neck between flange and head
+    uncertainty: +-0.1 in
+  head_bottom:
+    value: 188.3833333333333
+    unit: mm
+    source: S1 Fig. 36, underside of the head block
+    uncertainty: +-0.08 in
+  head_w:
+    value: 93.13333333333333
+    unit: mm
+    source: S1 Fig. 36, head block 220 px wide
+    uncertainty: +-0.1 in
+  head_d:
+    value: 76.19999999999999
+    unit: mm
+    source: S1 Fig. 36 right (other side of the head, oblique), est.
+    uncertainty: +-0.4 in
+  head_chamfer:
+    value: 15.239999999999998
+    unit: mm
+    source: S1 Fig. 36, chamfer on one top edge
+    uncertainty: +-0.15 in
+  plug_port:
+    value: 14.816666666666665
+    unit: mm
+    source: S1 Fig. 36, threaded spark-plug port on the axis
+    uncertainty: +-0.08 in
+  plug_port_depth:
+    value: 25.4
+    unit: mm
+    source: S1 Fig. 36
+    uncertainty: +-0.1 in
+  ox_port:
+    value: 19.049999999999997
+    unit: mm
+    source: S1 Fig. 36, second threaded port on the head top, 82 px off the axis
+    uncertainty: +-0.08 in
+  ox_port_offset:
+    value: 34.71333333333333
+    unit: mm
+    source: S1 Fig. 36
+    uncertainty: +-0.08 in
+  manifold_slot_d:
+    value: 55.033333333333324
+    unit: mm
+    source: S1 Fig. 36, dark horizontal slot below the copper insert
+    uncertainty: +-0.15 in
+  chamber_top:
+    value: 203.2
+    unit: mm
+    source: S1 Fig. 36, top of the igniter chamber bore
+    uncertainty: +-0.1 in
+  dome_cavity_d:
+    value: 19.049999999999997
+    unit: mm
+    source: S1 Fig. 36, copper-lined cavity above the bore (est.)
+    uncertainty: +-0.15 in
+  fuel_port:
+    value: 14.224
+    unit: mm
+    source: S1 Fig. 36 right, threaded hole on the head's side face (est. size)
+    uncertainty: +-0.1 in
+  fuel_orifices:
+    value: 8
+    unit: count
+    source: 'est.: S1 says the hot-fire unit adds fuel orifices in the internal geometry; count not given'
+    uncertainty: unknown
+  fuel_orifice_d:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  flange_holes:
+    value: 2
+    unit: count
+    source: S1 Fig. 36 right, two holes in the flange top beside the neck
+    uncertainty: exact
+plausible_features:
+- head depth (3.0 in) and the fuel-side port, fuel manifold and eight fuel orifices (S1 shows the sectioned unit
+  had none; the hot-fire unit's are not shown)
+- two flange holes taken as through holes
+- threads drawn as plain diameters
+pins_down:
+- 10 in tall, 7 in flange (S3)
+- 'layout from the S1 Fig. 36 section: head block with two threaded top ports and a copper-lined igniter chamber,
+  neck, dished flange with a rim lip over a 5.5 in hub, 1.17 in torch tube with a 0.83 in bore and a threaded end'
+- 'bimetal: C18150 copper alloy round the igniter chamber, Inconel 625 elsewhere (S1, S3)'
+still_guessed:
+- the head's depth and side-face features
+- the copper/Inconel boundary (one solid here)
+- internal close-out volumes S1 mentions
+model:
+  bbox_mm:
+  - 177.969
+  - 178.053
+  - 254.042
+  volume_mm3: 1028169.0
+  valid_solid: true
+  mass_g_in_original_material: 8677.7
+  mass_g_in_AlSi10Mg: 2745.2
+  stl_triangles: 6846
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0619
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 177.72
+      - 254.0
+      height_mm: 177.63
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0844
+      up_axis: x
+      footprint_dia_mm: 260.38
+      height_mm: 177.63
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0799
+      up_axis: x
+      footprint_dia_mm: 260.38
+      height_mm: 177.63
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0844
+  fine_features:
+  - 'smallest wall 0.169 mm at 0.0844 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.127 mm at 0.0844 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0844x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-rs25-augmented-spark-igniter-hybrid.step
+  stl: nasa-rs25-augmented-spark-igniter-hybrid.stl
+  render: render.png
+section_suggestion: the head block and igniter chamber region (93 x 76 mm) is too big; print a 35 mm-diameter, 15
+  mm slice of the torch tube and bore at full size on the D40 plate
+committed_images:
+- file: ref-ntrs-20180006344-fig36-asi.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS)
+  shows: 'S1 Fig. 36: sectioned first build (left) and the hot-fire unit (right)'
