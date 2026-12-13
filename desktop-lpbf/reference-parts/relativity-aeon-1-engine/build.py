@@ -182,12 +182,19 @@ S = [
     Source("S5", "Maturation and hot-fire testing of extreme environment AM alloys for rocket engine applications "
            "(as cited in the catalog row)", "NASA", "2024", "", "US-gov public domain",
            "GRCop-42 integral-channel chambers flew on Terran 1 (March 2023)"),
+    Source("S7", "Relativity Space (section on Aeon 1)", "Wikipedia", "2026", "https://en.wikipedia.org/wiki/Aeon_1",
+           "CC BY-SA (text, cited)", "Aeon 1: 23,000 lbf (100 kN) sea level and 25,400 lbf (113 kN) vacuum, LNG/LOX, "
+           "GRCop, fewer than 100 parts; over 500 test firings on NASA Stennis E-3 by February 2022"),
 ]
 d = {
-    "thrust": Dim(100e3, "S6: 100 kN (23,000 lbf) per engine, sea level", "nominal", unit="N"),
+    "thrust": Dim(23000 * 4.44822, "S6, S7: 23,000 lbf (100 kN) per engine, sea level", "nominal", unit="N"),
     "pc": Dim(6.9, "est.: 1,000 psi, typical of gas-generator LOX/methane engines of this class; not published",
               "+-30 %", unit="MPa"),
-    "eps_sl": Dim(13.0, "est.: sea-level nozzle area ratio for a 7 MPa first-stage engine", "+-4", unit="-"),
+    "thrust_vac": Dim(25400 * 4.44822, "S7: 25,400 lbf (113 kN) in vacuum (S7 gives 23,000 lbf at sea level)",
+                      "+-100 lbf (rounding)", unit="N"),
+    "De": Dim(0.0, "derived: exit area = (F_vac - F_sl) / p_atm, from the S7 thrust pair (same chamber pressure)",
+              "+-3 % (from the rounding of the two thrusts)"),
+    "eps_sl": Dim(0.0, "derived: (De / Dt)^2", "+-15 %", unit="-"),
     "gamma": Dim(1.18, "est.: LOX/CH4 products", "+-0.02", unit="-"),
     "nozzle_eff": Dim(0.96, "est.", "+-0.02", unit="-"),
     "Dt": Dim(0.0, "derived: At = F / (Cf Pc), Cf at the sea-level area ratio above", "+-15 % (Pc)"),
@@ -229,12 +236,23 @@ def _cf(eps):
     return cfm + (pr - pa_pc) * eps
 
 
+# exit area from the sea-level / vacuum thrust difference, then the throat from the vacuum thrust at the assumed Pc
+Ae = (d["thrust_vac"].value - F) / 101325.0
+De_sl = math.sqrt(4 * Ae / math.pi) * 1000
+d["De"].value = round(De_sl, 1)
+pa_pc_save = pa_pc
+pa_pc = 0.0
+Dt = De_sl / 3
+for _ in range(200):
+    cf_vac = lam * _cf((De_sl / Dt) ** 2)
+    Dt = math.sqrt(4 * d["thrust_vac"].value / (cf_vac * PC) / math.pi) * 1000
+pa_pc = pa_pc_save
+d["eps_sl"].value = round((De_sl / Dt) ** 2, 2)
 cf = lam * _cf(d["eps_sl"].value)
-Dt = math.sqrt(4 * F / (cf * PC) / math.pi) * 1000
 d["Dt"].value = round(Dt, 1)
+d["Dt"].source = "derived: F_vac = Cf_vac Pc At at the area ratio set by the derived exit (solved together)"
 Rt = Dt / 2
 Re_cu = Rt * math.sqrt(d["eps_cu"].value)
-De_sl = Dt * math.sqrt(d["eps_sl"].value)
 Rc = Rt * math.sqrt(d["CR"].value)
 args = (d["conv_half_angle"].value, d["R1_over_Rt"].value * Rt, d["R2_over_Rt"].value * Rt,
         d["Rd_over_Rt"].value * Rt, Re_cu)
@@ -275,16 +293,17 @@ part = Part(
     material="GRCop-42",
     process="LPBF",
     grade="D",
-    grade_reason="only the thrust (100 kN), propellants and cycle are public (S6) and the alloy and process (S1); "
-                 "chamber pressure, area ratios, contraction ratio and L* are typical estimates, so this is an "
+    grade_reason="the sea-level and vacuum thrusts (S7) fix the exit diameter; chamber pressure, contraction ratio, "
+                 "L* and the copper chamber's extent are estimates and the inside is plausible, so this is an "
                  "envelope with the right topology.",
     sources=S,
     dims=d,
     plausible=["90 axial channels (2.4 mm wide in the barrel, about 1.4 mm at the throat, 3 mm tall) under a 1.0 mm "
                "hot wall", "the copper chamber ending at area ratio 4 with a bolted flange for a nozzle extension "
                "(not drawn)", "manifolds, ports and the domed injector head (element pattern not drawn)"],
-    pins_down=[f"100 kN sea level at an estimated 6.9 MPa and area ratio 13: throat {Dt:.0f} mm, sea-level exit "
-               f"{De_sl:.0f} mm (nine of these fit the 2.3 m stage, S6)", "GRCop-42 by powder bed fusion with "
+    pins_down=[f"exit {De_sl:.0f} mm from the 2,400 lbf gap between the stated vacuum and sea-level thrusts (S7); "
+               f"at an estimated 6.9 MPa the throat is {Dt:.0f} mm and the area ratio {d['eps_sl'].value:.1f} (nine "
+               "such exits fit the 2.3 m stage, S6)", "GRCop-42 by powder bed fusion with "
                "integral channels, developed with NASA MSFC (S1, S5)"],
     still_guessed=["chamber pressure (so the throat, +-15 %)", "all lengths and the split between the copper chamber "
                    "and the nozzle extension", "every wall and channel", "the turbopump, gas generator and valves "
@@ -298,9 +317,11 @@ part = Part(
          "cooling channels, developed with NASA Marshall under Space Act Agreements and hot-fired at Stennis (S1). "
          "Terran 1 flew once, on 22 March 2023; the first stage performed nominally (S6).",
     method=f"""
-1. Thrust 100 kN at sea level (S6). Chamber pressure is not published; 6.9 MPa (1,000 psi) is assumed as typical of
-   gas-generator methane engines of this size, with an area ratio of 13 for a sea-level nozzle.
-2. Throat from At = F / (Cf Pc) with the ideal sea-level Cf (gamma 1.18) times 0.96: Dt = {Dt:.0f} mm.
+1. Thrust 23,000 lbf at sea level and 25,400 lbf in vacuum (S7). At the same chamber pressure the difference is the
+   ambient pressure times the exit area, so the exit is {De_sl:.0f} mm across.
+2. Chamber pressure is not published; 6.9 MPa (1,000 psi) is assumed. The throat then follows from the vacuum
+   thrust with the ideal vacuum Cf (gamma 1.18) times 0.96 at the area ratio of that exit: Dt = {Dt:.0f} mm, area
+   ratio {d['eps_sl'].value:.1f}.
 3. Contraction ratio 3, L* 1.0 m and a 28 deg initial expansion up to area ratio 4, where a GRCop chamber
    typically meets its nozzle extension; the barrel length follows from L*.
 4. Channels, manifolds, flanges and the injector head are plausible shapes only.

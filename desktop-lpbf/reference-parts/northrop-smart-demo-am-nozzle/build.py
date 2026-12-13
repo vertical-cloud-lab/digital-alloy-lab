@@ -1,6 +1,6 @@
 """Northrop Grumman SMART Demo solid rocket motor: additively manufactured titanium nozzle structure (2023) and
 primary nozzle (2025 test). Reconstruction for issue 430: grade D envelope of a titanium nozzle housing for an
-assumed 0.5 m-class motor, with the ablative liner shown as the void it fills; no dimensions are public.
+assumed 29 in (BAMM-class) motor, with the ablative liner shown as the void it fills; no dimensions are public.
 Run with the CadQuery env: python build.py
 """
 import math
@@ -29,11 +29,24 @@ S = [
     Source("S4", "Solid Motor Annual Rocket Technology (SMART) Demonstrator", "Northrop Grumman", "2025",
            "https://northropgrumman.com/space/smart-demo", "copyrighted, cited only",
            "annual design-build-test series; additively manufactured motor components and tooling"),
+    Source("S5", "2024 SMART Demo datasheet (approved for public release)", "Northrop Grumman", "2025",
+           "https://media.northropgrumman.com/e1b04591-29f4-4c4b-926c-b3850018c858/SMART-Demo-datasheet-2024_Original%20file.pdf",
+           "copyrighted, cited only", "2024 motor: 'additively manufactured nozzle structure' and 'high-strength "
+           "nozzle structure' among its AM components; cutaway marked not to scale"),
+    Source("S6", "2025 SMART Demo datasheet (NG25-2002)", "Northrop Grumman", "2025",
+           "https://media.northropgrumman.com/5a6931e5-3bdc-4d91-9ec6-b427002e47b8/smart-demo-data-sheet_2025_v15_Original%20file.pdf",
+           "copyrighted, cited only", "2025 motors BAMM 2.0 and SMASH!22, building on previous projects; BAMM 2.0 "
+           "lists additively manufactured components"),
+    Source("S7", "Northrop solid rocket motor test (BAMM!29 2.0)", "The Defense Post", "2026-02-02",
+           "https://thedefensepost.com/2026/02/02/northrop-solid-rocket-motor-test/", "copyrighted, cited only",
+           "BAMM!29 2.0 is a 29 in motor, static-fired two months after SMASH!22 (22 in); both in the program's "
+           "third year"),
 ]
 d = {
-    "motor_dia": Dim(530.0, "est.: a 21 in tactical-class motor; the SMART Demo motor's size is not published",
-                     "unknown (could be 0.3-1.3 m)"),
-    "throat_dia": Dim(110.0, "est.: about 0.2 x the motor diameter", "+-40 %"),
+    "motor_dia": Dim(29 * 25.4, "est.: the 2024 motor with the AM nozzle structure (S5) is taken to be the first "
+                                "BAMM, whose 2.0 version is 29 in (S7); not confirmed by the sources",
+                     "22-29 in (SMASH!22 / BAMM!29)"),
+    "throat_dia": Dim(0.2 * 29 * 25.4, "est.: about 0.2 x the motor diameter", "+-40 %"),
     "eps": Dim(12.0, "est.: sea-level static-test nozzle", "+-5", unit="-"),
     "entry_dia": Dim(0.0, "est.: 0.55 x motor diameter at the aft-closure joint", "+-20 %"),
     "conv_half_angle": Dim(35.0, "est.", "+-10 deg", unit="deg"),
@@ -97,18 +110,20 @@ part = Part(
     process="AM (process not published)",
     grade="D",
     grade_reason="the sources say only that a titanium nozzle structure (2023) and a primary nozzle (2025) were made "
-                 "by AM for SMART Demo static tests; the motor size is not published, so this is an envelope of a "
-                 "typical titanium nozzle housing for an assumed 0.5 m-class motor.",
+                 "by AM for SMART Demo static tests; the nozzle size is not published, so this is an envelope of a "
+                 "typical titanium nozzle housing for a 29 in motor (an association, not a stated fact).",
     sources=S,
     dims=d,
-    plausible=["the whole size: motor diameter 530 mm, throat 110 mm, area ratio 12 (all assumed)", "a conical "
+    plausible=["the whole size: motor diameter 29 in (737 mm) by association with BAMM!29, throat 147 mm, area ratio "
+               "12 (all assumed)", "a conical "
                "convergent-divergent titanium housing outside an ablative liner (drawn as the void it fills)",
                "attach flange with 24 M10 bolts and an exit ring (any stiffening ribs or lattice are not drawn)", "Ti-6Al-4V: S2 says "
                "titanium only"],
     pins_down=["an additively manufactured titanium structure in the nozzle (S2, 2023) and an additively "
                "manufactured primary nozzle (S1, 2025), both on static tests at Promontory, Utah",
-               "7 December 2023 static fire of about 30 s (S2)"],
-    still_guessed=["every dimension (scale unknown within about a factor of two)", "the AM process", "the liner, "
+               "7 December 2023 static fire of about 30 s (S2)", "the 2024 motor's AM 'high-strength nozzle structure' "
+               "(S5)"],
+    still_guessed=["every dimension (which motor carried the AM nozzle, and so its scale, is inferred)", "the AM process", "the liner, "
                    "throat insert and any flex seal are not drawn"],
     min_wall=d["shell_t"].value,
     min_hole=d["bolt_hole"].value,
@@ -120,14 +135,15 @@ part = Part(
          "an additively manufactured primary nozzle (S1, S2). The nozzle housing carries the pressure and thrust "
          "loads of the ablative liner and bolts to the motor's aft closure.",
     method="""
-1. No size is published. A 530 mm (21 in) tactical-class motor is assumed, with a 110 mm throat, area ratio 12 and
-   a conical exit cone (17 deg) for a sea-level static test.
+1. No nozzle size is published. The 2024 SMART Demo motor, whose nozzle structure was additively manufactured
+   (S5), is taken to be the first BAMM, so 29 in across like BAMM!29 2.0 (S7); a throat of 0.2 motor diameters,
+   area ratio 12 and a conical exit cone (17 deg) for a sea-level static test are assumed.
 2. The titanium housing is drawn 4 mm thick outside an assumed ablative liner (18 mm at the throat, 7 mm at the
    exit), with an attach flange at the entry and an exit ring. All estimates.
 """,
-    section_suggestion="a 10 mm-tall arc of the throat housing (about 170 mm across) on the T3 plate, cut to 100 mm",
+    section_suggestion="a 10 mm-tall, 100 mm-long arc of the throat housing (about 220 mm across) on the T3 plate",
     print_note="""
-At about 400 mm across and 600 mm long the assumed housing is far beyond FT-1. A full-size 100 mm arc of the
+At about 0.55 m across and 0.8 m long the assumed housing is far beyond FT-1. A full-size 100 mm arc of the
 throat housing, 10 mm tall, fits the T3 plate; titanium is not an FT-1 alloy, so 316L or AlSi10Mg stand in for a
 geometry check.
 """,

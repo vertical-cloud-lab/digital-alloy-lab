@@ -1,11 +1,11 @@
 slug: relativity-aeon-1-engine
 part: 'Relativity Space Aeon 1: printed GRCop-42 regeneratively cooled thrust chamber with injector head'
 catalog_id: relativity-aeon-1-engine
-generated_utc: '2026-12-13T05:44:37Z'
+generated_utc: '2026-12-13T06:07:30Z'
 fidelity:
   grade: D
-  reason: only the thrust (100 kN), propellants and cycle are public (S6) and the alloy and process (S1); chamber
-    pressure, area ratios, contraction ratio and L* are typical estimates, so this is an envelope with the right
+  reason: the sea-level and vacuum thrusts (S7) fix the exit diameter; chamber pressure, contraction ratio, L* and
+    the copper chamber's extent are estimates and the inside is plausible, so this is an envelope with the right
     topology.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
@@ -36,22 +36,40 @@ sources:
     url: ''
     license: US-gov public domain
     used_for: GRCop-42 integral-channel chambers flew on Terran 1 (March 2023)
+  S7:
+    title: Relativity Space (section on Aeon 1)
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Aeon_1
+    license: CC BY-SA (text, cited)
+    used_for: 'Aeon 1: 23,000 lbf (100 kN) sea level and 25,400 lbf (113 kN) vacuum, LNG/LOX, GRCop, fewer than
+      100 parts; over 500 test firings on NASA Stennis E-3 by February 2022'
 dimensions:
   thrust:
-    value: 100000.0
+    value: 102309.06
     unit: N
-    source: 'S6: 100 kN (23,000 lbf) per engine, sea level'
+    source: 'S6, S7: 23,000 lbf (100 kN) per engine, sea level'
     uncertainty: nominal
   pc:
     value: 6.9
     unit: MPa
     source: 'est.: 1,000 psi, typical of gas-generator LOX/methane engines of this class; not published'
     uncertainty: +-30 %
+  thrust_vac:
+    value: 112984.788
+    unit: N
+    source: 'S7: 25,400 lbf (113 kN) in vacuum (S7 gives 23,000 lbf at sea level)'
+    uncertainty: +-100 lbf (rounding)
+  De:
+    value: 366.3
+    unit: mm
+    source: 'derived: exit area = (F_vac - F_sl) / p_atm, from the S7 thrust pair (same chamber pressure)'
+    uncertainty: +-3 % (from the rounding of the two thrusts)
   eps_sl:
-    value: 13.0
+    value: 10.91
     unit: '-'
-    source: 'est.: sea-level nozzle area ratio for a 7 MPa first-stage engine'
-    uncertainty: +-4
+    source: 'derived: (De / Dt)^2'
+    uncertainty: +-15 %
   gamma:
     value: 1.18
     unit: '-'
@@ -63,9 +81,9 @@ dimensions:
     source: est.
     uncertainty: +-0.02
   Dt:
-    value: 109.7
+    value: 110.9
     unit: mm
-    source: 'derived: At = F / (Cf Pc), Cf at the sea-level area ratio above'
+    source: 'derived: F_vac = Cf_vac Pc At at the area ratio set by the derived exit (solved together)'
     uncertainty: +-15 % (Pc)
   eps_cu:
     value: 4.0
@@ -188,7 +206,7 @@ dimensions:
     source: 'est.: LOX inlet on the injector head'
     uncertainty: +-12
   L_cyl:
-    value: 266.8
+    value: 266.1
     unit: mm
     source: derived from L* on this contour
     uncertainty: follows L*
@@ -197,8 +215,8 @@ plausible_features:
 - the copper chamber ending at area ratio 4 with a bolted flange for a nozzle extension (not drawn)
 - manifolds, ports and the domed injector head (element pattern not drawn)
 pins_down:
-- '100 kN sea level at an estimated 6.9 MPa and area ratio 13: throat 110 mm, sea-level exit 396 mm (nine of these
-  fit the 2.3 m stage, S6)'
+- exit 366 mm from the 2,400 lbf gap between the stated vacuum and sea-level thrusts (S7); at an estimated 6.9 MPa
+  the throat is 111 mm and the area ratio 10.9 (nine such exits fit the 2.3 m stage, S6)
 - GRCop-42 by powder bed fusion with integral channels, developed with NASA MSFC (S1, S5)
 still_guessed:
 - chamber pressure (so the throat, +-15 %)
@@ -207,45 +225,45 @@ still_guessed:
 - the turbopump, gas generator and valves are not drawn
 model:
   bbox_mm:
-  - 276.185
-  - 275.415
-  - 574.639
-  volume_mm3: 2812779.7
+  - 278.572
+  - 277.795
+  - 576.277
+  volume_mm3: 2853317.7
   valid_solid: true
-  mass_g_in_original_material: 24752.5
-  mass_g_in_AlSi10Mg: 7510.1
-  stl_triangles: 37010
+  mass_g_in_original_material: 25109.2
+  mass_g_in_AlSi10Mg: 7618.4
+  stl_triangles: 37008
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0401
+      scale: 0.0397
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 275.41
-      - 572.51
-      height_mm: 274.64
+      - 277.8
+      - 574.12
+      height_mm: 277.02
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0546
+      scale: 0.0541
       up_axis: y
-      footprint_dia_mm: 606.86
-      height_mm: 274.64
+      footprint_dia_mm: 608.94
+      height_mm: 277.02
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0343
+      scale: 0.0342
       up_axis: x
-      footprint_dia_mm: 606.66
-      height_mm: 275.41
+      footprint_dia_mm: 608.75
+      height_mm: 277.8
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0546
+  best_scale: 0.0541
   fine_features:
-  - 'smallest wall 0.0546 mm at 0.0546 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.077 mm at 0.0546 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.0546x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.0541 mm at 0.0541 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0763 mm at 0.0541 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0541x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: relativity-aeon-1-engine.step
   stl: relativity-aeon-1-engine.stl

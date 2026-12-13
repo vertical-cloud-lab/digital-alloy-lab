@@ -1,0 +1,134 @@
+slug: relativity-terran-1-stargate-structure
+part: 'Relativity Space Terran 1: Stargate-printed aluminum tank barrel (representative 600 mm section of the 2.3
+  m vehicle)'
+catalog_id: relativity-terran-1-stargate-structure
+generated_utc: '2026-12-13T06:02:35Z'
+fidelity:
+  grade: D
+  reason: the 2.3 m diameter is stated (S3); the wall, the end lands and the section height are estimates, and any
+    integral stiffening (isogrid, rings) is unknown, so this is an envelope of a barrel section.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-wire (Stargate; heat source typically a laser per S4)
+material: Al alloy (Relativity custom wire)
+sources:
+  S1:
+    title: First 3D-printed rocket, created by Trojan engineers, soars into the upper atmosphere
+    org: USC Viterbi
+    date: 2023-03
+    url: https://viterbischool.usc.edu/news/2023/03/first-3d-printed-rocket-created-by-trojan-engineers-soars-into-the-upper-atmosphere/
+    license: copyrighted, cited only
+    used_for: launch of 22 March 2023 from LC-16; printed structure
+  S3:
+    title: Terran 1
+    org: Wikipedia (citing Relativity Space)
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Terran_1
+    license: CC BY-SA (text, cited)
+    used_for: 35.2 m tall, 2.3 m (7 ft 7 in) diameter, both stages 2.3 m; primary and secondary structures welded
+      from aluminum alloy on Stargate; 90 % of the mass printed
+  S4:
+    title: The world's largest 3D metal printer is churning out rockets
+    org: IEEE Spectrum
+    date: '2019'
+    url: https://spectrum.ieee.org/aerospace/space-flight/the-worlds-largest-3d-metal-printer-is-churning-out-rockets
+    license: copyrighted, cited only
+    used_for: 'Stargate: three robot arms, one with the wire print head and two with finishing tools; wire melted
+      typically by a laser; 2 m and 3 m propellant tanks'
+  S5:
+    title: 'NASA Spinoff: Relativity Space'
+    org: NASA
+    date: '2024-01-29'
+    url: https://spinoff.nasa.gov/node/11488
+    license: US-gov text
+    used_for: Terran 1 85 % printed by mass, including its body and engines
+dimensions:
+  od:
+    value: 2300.0
+    unit: mm
+    source: 'S3: vehicle and both stages 2.3 m (7 ft 7 in) in diameter'
+    uncertainty: +-10 (rounded in S3)
+  section_h:
+    value: 600.0
+    unit: mm
+    source: 'est.: a representative barrel section, not a print segment from the sources'
+    uncertainty: n/a
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: plausible final wall of a printed and machined aluminum tank at this diameter; not published'
+    uncertainty: 3-8
+  land_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: thickened weld/joint land at each end of the section'
+    uncertainty: +-5
+  land_h:
+    value: 30.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  taper_h:
+    value: 20.0
+    unit: mm
+    source: 'est.: taper from land to wall'
+    uncertainty: +-10
+plausible_features:
+- 5 mm wall (no thickness is published)
+- 12 mm joint lands with tapers at each end
+- 'a plain unstiffened barrel: whether Terran 1''s printed tanks had integral ribs or grids is not stated in the
+  sources read'
+pins_down:
+- outside diameter 2.3 m for both stages (S3)
+- printed from aluminum alloy wire on Stargate, three robot arms with one print head and two finishing tools (S3,
+  S4)
+- 85-90 % of the vehicle printed by mass (S3, S5)
+still_guessed:
+- wall thickness and any stiffening
+- the split into printed segments and their joints
+- the alloy (Relativity's own aluminum wire)
+model:
+  bbox_mm:
+  - 2306.431
+  - 2300.0
+  - 606.431
+  volume_mm3: 25647355.0
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 68478.4
+  stl_triangles: 672
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0183
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 2300.0
+      - 2293.57
+      height_mm: 600.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0156
+      up_axis: z
+      footprint_dia_mm: 2300.0
+      height_mm: 600.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.009
+      up_axis: z
+      footprint_dia_mm: 2300.0
+      height_mm: 600.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0183
+  fine_features:
+  - 'smallest wall 0.0915 mm at 0.0183 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0183x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: relativity-terran-1-stargate-structure.step
+  stl: relativity-terran-1-stargate-structure.stl
+  render: render.png
+section_suggestion: a 100 x 10 mm strip of the wall, 47 mm tall (cut across the joint land), on the T3 plate

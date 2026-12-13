@@ -1,0 +1,167 @@
+slug: skyroot-raman-1-engine
+part: Skyroot Raman-1 restartable hypergolic vacuum engine (~0.9 kN), printed (envelope reconstruction)
+catalog_id: skyroot-raman-1-engine
+generated_utc: '2026-12-13T06:08:09Z'
+fidelity:
+  grade: D
+  reason: no figure or dimension found; the envelope is sized from the stated 890 N with an estimated 8.5 bar chamber
+    pressure and vacuum area ratio 40, so every dimension is an estimate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: Skyroot's Vikram-1 reaches orbit on India's first fully 3D printed rocket engine
+    org: 3D Printing Industry
+    date: '2026'
+    url: https://3dprintingindustry.com/news/skyroots-vikram-1-reaches-orbit-on-indias-first-fully-3d-printed-rocket-engine-253353/
+    license: copyrighted, cited only
+    used_for: Vikram-1 orbit, July 18, 2026; four Raman-1 engines (MMH/NTO) on the fourth stage; machine, alloy
+      and part count not disclosed (via search summary)
+  S2:
+    title: Raman Engine
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Raman_Engine
+    license: copyrighted, cited only
+    used_for: Raman-1 890 N; Raman-2 820 N sea level / 1,500 N vacuum; 3D printed injector plate; Vikram-1 fourth
+      stage 4 x Raman-1 + 1 x Raman-2 + 4 x Raman Mini, about 5.26 kN; first test 12 August 2020
+dimensions:
+  thrust:
+    value: 0.89
+    unit: kN
+    source: 'S2: Raman-1 890 N (stated), taken as vacuum'
+    uncertainty: +-10 %
+  pc:
+    value: 8.5
+    unit: bar
+    source: 'est.: the nominal 8.5 bar reported for Raman-2 (search summary) applied to Raman-1'
+    uncertainty: +-30 %
+  gamma:
+    value: 1.24
+    unit: '-'
+    source: 'est.: hypergolic MMH or UDMH / NTO'
+    uncertainty: +-0.03
+  eps:
+    value: 40.0
+    unit: '-'
+    source: 'est.: vacuum engine'
+    uncertainty: +-15
+  cf_eff:
+    value: 0.97
+    unit: '-'
+    source: est.
+    uncertainty: +-0.02
+  contraction:
+    value: 6.0
+    unit: '-'
+    source: 'est.: small storable engine'
+    uncertainty: +-2
+  lstar:
+    value: 800.0
+    unit: mm
+    source: 'est.: L* for hypergolic storables'
+    uncertainty: +-200 mm
+  conv_angle:
+    value: 40.0
+    unit: deg
+    source: est.
+    uncertainty: +-8 deg
+  hot_wall:
+    value: 0.8
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_h:
+    value: 1.2
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  closeout:
+    value: 1.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_n:
+    value: 36
+    unit: count
+    source: 'est.: plausible regenerative channels to area ratio 6'
+    uncertainty: unknown
+  chan_frac:
+    value: 0.5
+    unit: '-'
+    source: est.
+    uncertainty: unknown
+  eps_cooled:
+    value: 6.0
+    unit: '-'
+    source: 'est.: channels end at a manifold at area ratio 6; the bell beyond is solid (radiation-cooled)'
+    uncertainty: +-3
+  head_t:
+    value: 22.0
+    unit: mm
+    source: 'est.: printed injector head (S2: injector plate printed)'
+    uncertainty: +-6 mm
+  orifice_d:
+    value: 0.7
+    unit: mm
+    source: 'est.: impinging-doublet orifice'
+    uncertainty: unknown
+plausible_features:
+- 'the whole geometry: contour, regenerative channels to area ratio 6 and a solid radiation-cooled bell beyond,
+  injector head with doublet orifices and two inlet bosses, valve mounting pad'
+- IN718 (Skyroot has not disclosed the alloy, S1)
+pins_down:
+- about 890 N per Raman-1, hypergolic, restartable, four on Vikram-1's orbital adjustment module (S1, S2)
+- throat about 27 mm from At = F / (Cf Pc) at the estimated 8.5 bar (Cf 1.79)
+still_guessed:
+- chamber pressure, area ratio, cooling scheme and every dimension
+- which parts are printed (S2 names the injector plate; S1 says fully printed)
+model:
+  bbox_mm:
+  - 185.362
+  - 185.447
+  - 399.823
+  volume_mm3: 462288.7
+  valid_solid: true
+  mass_g_in_original_material: 3786.1
+  mass_g_in_AlSi10Mg: 1234.3
+  stl_triangles: 22164
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0616
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 178.52
+      - 394.97
+      height_mm: 178.44
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0841
+      up_axis: x
+      footprint_dia_mm: 415.26
+      height_mm: 178.44
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0501
+      up_axis: x
+      footprint_dia_mm: 415.26
+      height_mm: 178.44
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0841
+  fine_features:
+  - 'smallest wall 0.0673 mm at 0.0841 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.7 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.0589 mm at 0.0841 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0841x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: skyroot-raman-1-engine.step
+  stl: skyroot-raman-1-engine.stl
+  render: render.png
+section_suggestion: a full-size 36 mm core of the injector head (15 mm tall) on the D40 plate

@@ -1,12 +1,12 @@
 slug: northrop-smart-demo-am-nozzle
 part: 'Northrop Grumman SMART Demo solid rocket motor: additively manufactured titanium nozzle structure (housing)'
 catalog_id: northrop-smart-demo-am-nozzle
-generated_utc: '2026-12-13T06:01:13Z'
+generated_utc: '2026-12-13T06:05:21Z'
 fidelity:
   grade: D
   reason: the sources say only that a titanium nozzle structure (2023) and a primary nozzle (2025) were made by
-    AM for SMART Demo static tests; the motor size is not published, so this is an envelope of a typical titanium
-    nozzle housing for an assumed 0.5 m-class motor.
+    AM for SMART Demo static tests; the nozzle size is not published, so this is an envelope of a typical titanium
+    nozzle housing for a 29 in motor (an association, not a stated fact).
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: AM (process not published)
@@ -42,14 +42,39 @@ sources:
     url: https://northropgrumman.com/space/smart-demo
     license: copyrighted, cited only
     used_for: annual design-build-test series; additively manufactured motor components and tooling
+  S5:
+    title: 2024 SMART Demo datasheet (approved for public release)
+    org: Northrop Grumman
+    date: '2025'
+    url: https://media.northropgrumman.com/e1b04591-29f4-4c4b-926c-b3850018c858/SMART-Demo-datasheet-2024_Original%20file.pdf
+    license: copyrighted, cited only
+    used_for: '2024 motor: ''additively manufactured nozzle structure'' and ''high-strength nozzle structure'' among
+      its AM components; cutaway marked not to scale'
+  S6:
+    title: 2025 SMART Demo datasheet (NG25-2002)
+    org: Northrop Grumman
+    date: '2025'
+    url: https://media.northropgrumman.com/5a6931e5-3bdc-4d91-9ec6-b427002e47b8/smart-demo-data-sheet_2025_v15_Original%20file.pdf
+    license: copyrighted, cited only
+    used_for: 2025 motors BAMM 2.0 and SMASH!22, building on previous projects; BAMM 2.0 lists additively manufactured
+      components
+  S7:
+    title: Northrop solid rocket motor test (BAMM!29 2.0)
+    org: The Defense Post
+    date: '2026-02-02'
+    url: https://thedefensepost.com/2026/02/02/northrop-solid-rocket-motor-test/
+    license: copyrighted, cited only
+    used_for: BAMM!29 2.0 is a 29 in motor, static-fired two months after SMASH!22 (22 in); both in the program's
+      third year
 dimensions:
   motor_dia:
-    value: 530.0
+    value: 736.5999999999999
     unit: mm
-    source: 'est.: a 21 in tactical-class motor; the SMART Demo motor''s size is not published'
-    uncertainty: unknown (could be 0.3-1.3 m)
+    source: 'est.: the 2024 motor with the AM nozzle structure (S5) is taken to be the first BAMM, whose 2.0 version
+      is 29 in (S7); not confirmed by the sources'
+    uncertainty: 22-29 in (SMASH!22 / BAMM!29)
   throat_dia:
-    value: 110.0
+    value: 147.32000000000002
     unit: mm
     source: 'est.: about 0.2 x the motor diameter'
     uncertainty: +-40 %
@@ -59,7 +84,7 @@ dimensions:
     source: 'est.: sea-level static-test nozzle'
     uncertainty: +-5
   entry_dia:
-    value: 291.5
+    value: 405.1
     unit: mm
     source: 'est.: 0.55 x motor diameter at the aft-closure joint'
     uncertainty: +-20 %
@@ -109,7 +134,8 @@ dimensions:
     source: 'est.: M10 clearance'
     uncertainty: +-2
 plausible_features:
-- 'the whole size: motor diameter 530 mm, throat 110 mm, area ratio 12 (all assumed)'
+- 'the whole size: motor diameter 29 in (737 mm) by association with BAMM!29, throat 147 mm, area ratio 12 (all
+  assumed)'
 - a conical convergent-divergent titanium housing outside an ablative liner (drawn as the void it fills)
 - attach flange with 24 M10 bolts and an exit ring (any stiffening ribs or lattice are not drawn)
 - 'Ti-6Al-4V: S2 says titanium only'
@@ -117,53 +143,54 @@ pins_down:
 - an additively manufactured titanium structure in the nozzle (S2, 2023) and an additively manufactured primary
   nozzle (S1, 2025), both on static tests at Promontory, Utah
 - 7 December 2023 static fire of about 30 s (S2)
+- the 2024 motor's AM 'high-strength nozzle structure' (S5)
 still_guessed:
-- every dimension (scale unknown within about a factor of two)
+- every dimension (which motor carried the AM nozzle, and so its scale, is inferred)
 - the AM process
 - the liner, throat insert and any flex seal are not drawn
 model:
   bbox_mm:
-  - 420.533
-  - 419.361
-  - 593.49
-  volume_mm3: 2751161.8
+  - 550.189
+  - 548.655
+  - 807.295
+  volume_mm3: 4580201.1
   valid_solid: true
-  mass_g_in_original_material: 12187.6
-  mass_g_in_AlSi10Mg: 7345.6
+  mass_g_in_original_material: 20290.3
+  mass_g_in_AlSi10Mg: 12229.1
   stl_triangles: 5724
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0263
+      scale: 0.0201
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 419.36
-      - 572.89
-      height_mm: 418.19
+      - 548.65
+      - 777.75
+      height_mm: 547.12
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0359
+      scale: 0.0274
       up_axis: y
-      footprint_dia_mm: 703.15
-      height_mm: 418.19
+      footprint_dia_mm: 940.84
+      height_mm: 547.12
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0296
+      scale: 0.0221
       up_axis: x
-      footprint_dia_mm: 702.49
-      height_mm: 419.36
+      footprint_dia_mm: 940.01
+      height_mm: 548.65
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0359
+  best_scale: 0.0274
   fine_features:
-  - 'smallest wall 0.144 mm at 0.0359 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.377 mm at 0.0359 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.0359x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.11 mm at 0.0274 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.288 mm at 0.0274 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0274x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: northrop-smart-demo-am-nozzle.step
   stl: northrop-smart-demo-am-nozzle.stl
   render: render.png
-section_suggestion: a 10 mm-tall arc of the throat housing (about 170 mm across) on the T3 plate, cut to 100 mm
+section_suggestion: a 10 mm-tall, 100 mm-long arc of the throat housing (about 220 mm across) on the T3 plate

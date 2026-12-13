@@ -1,0 +1,147 @@
+slug: ursa-major-lynx-srm-raytheon
+part: 'Ursa Major Lynx solid rocket motor for Raytheon / US Army: metal additively manufactured motor case (envelope)'
+catalog_id: ursa-major-lynx-srm-raytheon
+generated_utc: '2026-12-13T06:03:46Z'
+fidelity:
+  grade: D
+  reason: S1 gives no size, material or list of printed parts; this is a generic printed tactical SRM case (domes,
+    polar boss, nozzle flange, launch lugs) at an assumed 230 mm diameter.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: 'AM (Lynx: metal printing with product-agnostic tooling; process not published)'
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Ursa Major's new 3D printed solid rocket motor completes successful flight test
+    org: 3D Printing Industry
+    date: '2024-12-19'
+    url: https://3dprintingindustry.com/news/ursa-majors-new-3d-printed-solid-rocket-motor-completes-successful-flight-test-235216/
+    license: copyrighted, cited only
+    used_for: long-range SRM made with Ursa Major's Lynx process (metal 3D printing with product-agnostic tooling),
+      developed with Raytheon, flown twice at NAWS China Lake for the US Army; next flight 2025, qualification 2026;
+      Ursa Major also printing the Navy Mk 104 dual-thrust motor
+dimensions:
+  case_od:
+    value: 230.0
+    unit: mm
+    source: 'est.: a tactical long-range rocket class (for scale only; S1 gives no size)'
+    uncertainty: unknown
+  cyl_len:
+    value: 1000.0
+    unit: mm
+    source: 'est.: cylindrical length'
+    uncertainty: unknown
+  wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: metal case wall for about 10 MPa at this diameter (thin-wall hoop stress about 380 MPa)'
+    uncertainty: +-1
+  dome_ratio:
+    value: 2.0
+    unit: '-'
+    source: 'est.: 2:1 ellipsoidal domes'
+    uncertainty: ''
+  fwd_boss_r:
+    value: 30.0
+    unit: mm
+    source: 'est.: forward polar boss (igniter port) radius'
+    uncertainty: +-10
+  fwd_boss_h:
+    value: 20.0
+    unit: mm
+    source: est.
+    uncertainty: +-8
+  aft_open_r:
+    value: 60.0
+    unit: mm
+    source: 'est.: aft opening for the nozzle'
+    uncertainty: +-15
+  aft_flange_t:
+    value: 14.0
+    unit: mm
+    source: 'est.: integral nozzle-attach flange'
+    uncertainty: +-5
+  aft_flange_w:
+    value: 18.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  lug_l:
+    value: 60.0
+    unit: mm
+    source: 'est.: launch lug / hanger'
+    uncertainty: +-20
+  lug_w:
+    value: 20.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  lug_h:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  mdp:
+    value: 10.0
+    unit: MPa
+    source: 'est.: maximum expected operating pressure used for the wall estimate'
+    uncertainty: unknown
+plausible_features:
+- 'the whole size: 230 mm diameter, 1.0 m cylinder, 3 mm wall'
+- 2:1 ellipsoidal domes, a forward igniter boss, an aft nozzle-attach flange and two launch lugs
+- that the case is the printed part (S1 says only that Lynx, a metal-printing process, made the motor)
+- 'Ti-6Al-4V: no alloy is stated'
+pins_down:
+- a long-range SRM made with Ursa Major's Lynx metal-printing process, developed with Raytheon and flown twice at
+  NAWS China Lake for the US Army; a further flight planned for 2025 and qualification for 2026 (S1)
+still_guessed:
+- every dimension (the motor's class is not public)
+- which parts are printed
+- the alloy
+- the propellant grain, liner, insulation and nozzle are not drawn
+model:
+  bbox_mm:
+  - 230.643
+  - 244.0
+  - 1129.284
+  volume_mm3: 2717740.8
+  valid_solid: true
+  mass_g_in_original_material: 12039.6
+  mass_g_in_AlSi10Mg: 7256.4
+  stl_triangles: 4332
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0478
+      up_axis: x
+      turn_deg: 37.0
+      footprint_mm:
+      - 797.57
+      - 975.18
+      height_mm: 230.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0315
+      up_axis: x
+      footprint_dia_mm: 1135.58
+      height_mm: 230.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0183
+      up_axis: x
+      footprint_dia_mm: 1135.58
+      height_mm: 230.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0478
+  fine_features:
+  - 'smallest wall 0.143 mm at 0.0478 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0478x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ursa-major-lynx-srm-raytheon.step
+  stl: ursa-major-lynx-srm-raytheon.stl
+  render: render.png
+section_suggestion: a 10 mm-tall ring of the case wall (230 mm across) does not fit; a 100 mm arc of it with a launch
+  lug, 11 mm tall, fits the T3 plate

@@ -2,7 +2,7 @@
 
 Aeon 1 is Relativity Space's 100 kN LOX/methane gas-generator engine: nine on Terran 1's first stage and a vacuum version on the second. Its thrust chamber is printed in NASA's GRCop-42 copper alloy with integral cooling channels, developed with NASA Marshall under Space Act Agreements and hot-fired at Stennis (S1). Terran 1 flew once, on 22 March 2023; the first stage performed nominally (S6).
 
-Catalog row `relativity-aeon-1-engine` in [`../catalog.md`](../catalog.md). Process LPBF, material GRCop-42. **Fidelity D**: only the thrust (100 kN), propellants and cycle are public (S6) and the alloy and process (S1); chamber pressure, area ratios, contraction ratio and L* are typical estimates, so this is an envelope with the right topology.
+Catalog row `relativity-aeon-1-engine` in [`../catalog.md`](../catalog.md). Process LPBF, material GRCop-42. **Fidelity D**: the sea-level and vacuum thrusts (S7) fix the exit diameter; chamber pressure, contraction ratio, L* and the copper chamber's extent are estimates and the inside is plausible, so this is an envelope with the right topology.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`relativity-aeon-1-engine.step`](relativity-aeon-1-engine.step), [`relativity-aeon-1-engine.stl`](relativity-aeon-1-engine.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -15,14 +15,17 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S1 | [NASA Spinoff: Relativity Space Aeon 1 (3D-printed rocket engines built with a NASA copper alloy)](https://spinoff.nasa.gov/node/11488) (NASA, 2024-01-29) | US-gov text (images credited to Relativity Space, not reused) | powder bed fusion; GRCop-42 developed with NASA MSFC under Space Act Agreements; hot fire on Stennis E4A; nine Aeon 1 on stage 1 |
 | S6 | [Terran 1](https://en.wikipedia.org/wiki/Terran_1) (Wikipedia (citing Relativity and CNBC), 2026) | CC BY-SA (text, cited) | nine Aeon 1, methane/oxygen, gas generator, 100 kN (23,000 lbf) each; AeonVac 126 kN; vehicle 2.3 m diameter |
 | S5 | [Maturation and hot-fire testing of extreme environment AM alloys for rocket engine applications (as cited in the catalog row)]() (NASA, 2024) | US-gov public domain | GRCop-42 integral-channel chambers flew on Terran 1 (March 2023) |
+| S7 | [Relativity Space (section on Aeon 1)](https://en.wikipedia.org/wiki/Aeon_1) (Wikipedia, 2026) | CC BY-SA (text, cited) | Aeon 1: 23,000 lbf (100 kN) sea level and 25,400 lbf (113 kN) vacuum, LNG/LOX, GRCop, fewer than 100 parts; over 500 test firings on NASA Stennis E-3 by February 2022 |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-1. Thrust 100 kN at sea level (S6). Chamber pressure is not published; 6.9 MPa (1,000 psi) is assumed as typical of
-   gas-generator methane engines of this size, with an area ratio of 13 for a sea-level nozzle.
-2. Throat from At = F / (Cf Pc) with the ideal sea-level Cf (gamma 1.18) times 0.96: Dt = 110 mm.
+1. Thrust 23,000 lbf at sea level and 25,400 lbf in vacuum (S7). At the same chamber pressure the difference is the
+   ambient pressure times the exit area, so the exit is 366 mm across.
+2. Chamber pressure is not published; 6.9 MPa (1,000 psi) is assumed. The throat then follows from the vacuum
+   thrust with the ideal vacuum Cf (gamma 1.18) times 0.96 at the area ratio of that exit: Dt = 111 mm, area
+   ratio 10.9.
 3. Contraction ratio 3, L* 1.0 m and a 28 deg initial expansion up to area ratio 4, where a GRCop chamber
    typically meets its nozzle extension; the barrel length follows from L*.
 4. Channels, manifolds, flanges and the injector head are plausible shapes only.
@@ -31,12 +34,14 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 | Dimension | Value | Source | Uncertainty |
 |---|---|---|---|
-| `thrust` | 100000 N | S6: 100 kN (23,000 lbf) per engine, sea level | nominal |
+| `thrust` | 102309 N | S6, S7: 23,000 lbf (100 kN) per engine, sea level | nominal |
 | `pc` | 6.9 MPa | est.: 1,000 psi, typical of gas-generator LOX/methane engines of this class; not published | +-30 % |
-| `eps_sl` | 13 - | est.: sea-level nozzle area ratio for a 7 MPa first-stage engine | +-4 |
+| `thrust_vac` | 112985 N | S7: 25,400 lbf (113 kN) in vacuum (S7 gives 23,000 lbf at sea level) | +-100 lbf (rounding) |
+| `De` | 366.3 mm | derived: exit area = (F_vac - F_sl) / p_atm, from the S7 thrust pair (same chamber pressure) | +-3 % (from the rounding of the two thrusts) |
+| `eps_sl` | 10.91 - | derived: (De / Dt)^2 | +-15 % |
 | `gamma` | 1.18 - | est.: LOX/CH4 products | +-0.02 |
 | `nozzle_eff` | 0.96 - | est. | +-0.02 |
-| `Dt` | 109.7 mm | derived: At = F / (Cf Pc), Cf at the sea-level area ratio above | +-15 % (Pc) |
+| `Dt` | 110.9 mm | derived: F_vac = Cf_vac Pc At at the area ratio set by the derived exit (solved together) | +-15 % (Pc) |
 | `eps_cu` | 4 - | est.: GRCop chambers usually end near area ratio 3-5 at a flange for a nozzle extension | +-1.5 |
 | `CR` | 3 - | est.: typical contraction ratio for a 100 mm-class throat | 2.5-4 |
 | `Lstar` | 1000 mm | est.: typical LOX/methane L* (0.9-1.2 m) | +-200 |
@@ -61,11 +66,11 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `port_od` | 24 mm | est. | +-6 |
 | `port_bore` | 14 mm | est. | +-4 |
 | `lox_inlet_od` | 56 mm | est.: LOX inlet on the injector head | +-12 |
-| `L_cyl` | 266.8 mm | derived from L* on this contour | follows L* |
+| `L_cyl` | 266.1 mm | derived from L* on this contour | follows L* |
 
 ## What the evidence pins down
 
-- 100 kN sea level at an estimated 6.9 MPa and area ratio 13: throat 110 mm, sea-level exit 396 mm (nine of these fit the 2.3 m stage, S6)
+- exit 366 mm from the 2,400 lbf gap between the stated vacuum and sea-level thrusts (S7); at an estimated 6.9 MPa the throat is 111 mm and the area ratio 10.9 (nine such exits fit the 2.3 m stage, S6)
 - GRCop-42 by powder bed fusion with integral channels, developed with NASA MSFC (S1, S5)
 
 ## Still guessed
@@ -80,12 +85,12 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Model and FT-1
 
-- Bounding box 276.2 × 275.4 × 574.6 mm, volume 2812.8 cm³ (24752.5 g in GRCop-42 by handbook density; 7510.1 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.0546x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
-  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0401 (up axis y, height 274.64 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.0546 (up axis y, height 274.64 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0343 (up axis x, height 275.41 mm)
-- Fine features: smallest wall 0.0546 mm at 0.0546 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.077 mm at 0.0546 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Bounding box 278.6 × 277.8 × 576.3 mm, volume 2853.3 cm³ (25109.2 g in GRCop-42 by handbook density; 7618.4 g in AlSi10Mg), valid solid: True.
+- **FT-1:** does not fit full size; best is 0.0541x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+  - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0397 (up axis y, height 277.02 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.0541 (up axis y, height 277.02 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0342 (up axis x, height 277.8 mm)
+- Fine features: smallest wall 0.0541 mm at 0.0541 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.0763 mm at 0.0541 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
 - Full-size section that fits: a 100 mm arc of the throat region's channel wall, 10 mm tall, on the T3 plate
 
 ## Printing it on FT-1
