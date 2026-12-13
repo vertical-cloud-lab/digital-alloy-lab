@@ -1,7 +1,7 @@
 slug: perseverance-moxie-heat-exchanger
 part: Perseverance MOXIE heat exchanger plate (outline and channel field from JPL X-ray PIA24100)
 catalog_id: perseverance-moxie-heat-exchanger
-generated_utc: '2026-12-13T03:55:25Z'
+generated_utc: '2026-12-13T05:31:00Z'
 fidelity:
   grade: C
   reason: outline, header regions, port positions and the channel count are read from NASA/JPL images (S2, S3) scaled
@@ -16,7 +16,7 @@ sources:
     org: NASA JPL
     date: 2020-10
     url: https://www.jpl.nasa.gov/news/nasas-perseverance-rover-bringing-3d-printed-metal-parts-to-mars/
-    license: NASA/JPL-Caltech, public domain
+    license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
     used_for: six palm-size nickel-alloy plates, each printed as one piece at Caltech (the conventional design needs
       two welded halves), hot isostatic pressed; X-ray used to confirm channels were free of powder
   S2:
@@ -24,7 +24,7 @@ sources:
     org: NASA/JPL-Caltech
     date: 2020-10
     url: https://mars.nasa.gov/resources/25328/x-ray-image-of-3d-printed-moxie-part/
-    license: NASA/JPL-Caltech, public domain
+    license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
     used_for: plate outline, header regions and about 50 parallel channels, scaled from an assumed 110 mm plate
       length
   S3:
@@ -32,7 +32,7 @@ sources:
     org: NASA/JPL-Caltech
     date: 2020-10
     url: https://www.jpl.nasa.gov/images/pia24171-close-up-of-3d-printed-moxie-heat-exchanger/
-    license: NASA/JPL-Caltech, public domain
+    license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
     used_for: a cut-open plate showing ribbed channels, two through holes and a port
 dimensions:
   plate_len:
@@ -132,11 +132,11 @@ files:
   render: render.png
 section_suggestion: the channel field cut out of the plate (about 55 x 50 x 8 mm), full size, on the T3 plate
 committed_images:
-- file: ref-jpl-pia24100-xray.png
+- file: ref-jpl-pia24100-xray.jpg
   source: S2
-  license: NASA/JPL-Caltech, public domain
+  license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
   shows: X-ray image of the part (PIA24100)
-- file: ref-jpl-pia24171-closeup.png
+- file: ref-jpl-pia24171-closeup.jpg
   source: S3
-  license: NASA/JPL-Caltech, public domain
+  license: NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)
   shows: close-up of a cut-open plate (PIA24171), 1000 px

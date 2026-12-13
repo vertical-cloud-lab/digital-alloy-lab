@@ -13,14 +13,14 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 S = [
     Source("S1", "NASA's Perseverance Rover Bringing 3D-Printed Metal Parts to Mars", "NASA JPL", "2020-10",
            "https://www.jpl.nasa.gov/news/nasas-perseverance-rover-bringing-3d-printed-metal-parts-to-mars/",
-           "NASA/JPL-Caltech, public domain",
+           "NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)",
            "six palm-size nickel-alloy plates, each printed as one piece at Caltech (the conventional design needs two "
            "welded halves), hot isostatic pressed; X-ray used to confirm channels were free of powder"),
     Source("S2", "PIA24100: X-ray image of a 3D-printed MOXIE part", "NASA/JPL-Caltech", "2020-10",
-           "https://mars.nasa.gov/resources/25328/x-ray-image-of-3d-printed-moxie-part/", "NASA/JPL-Caltech, public domain",
+           "https://mars.nasa.gov/resources/25328/x-ray-image-of-3d-printed-moxie-part/", "NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)",
            "plate outline, header regions and about 50 parallel channels, scaled from an assumed 110 mm plate length"),
     Source("S3", "PIA24171: Close-up of 3D printed MOXIE heat exchanger", "NASA/JPL-Caltech", "2020-10",
-           "https://www.jpl.nasa.gov/images/pia24171-close-up-of-3d-printed-moxie-heat-exchanger/", "NASA/JPL-Caltech, public domain",
+           "https://www.jpl.nasa.gov/images/pia24171-close-up-of-3d-printed-moxie-heat-exchanger/", "NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)",
            "a cut-open plate showing ribbed channels, two through holes and a port"),
 ]
 PX = 0.1  # mm per pixel of the X-ray image: plate 1100 px long -> 110 mm ("palm-size", about 1.3 x a 85 mm palm)
@@ -101,8 +101,8 @@ scale, or cut a 52 x 47 x 8 mm piece through the channel field at full size. Cha
 the channels were clear of powder, so print the field piece and test powder removal and the pressure drop with air.
 Printing the channels on edge (horizontal channels along the build) avoids a 52 mm flat roof; nickel superalloy is
 not an FT-1 alloy yet.""",
-    images=[("ref-jpl-pia24100-xray.png", "S2", "NASA/JPL-Caltech, public domain", "X-ray image of the part (PIA24100)"),
-            ("ref-jpl-pia24171-closeup.png", "S3", "NASA/JPL-Caltech, public domain", "close-up of a cut-open plate (PIA24171), 1000 px")],
+    images=[("ref-jpl-pia24100-xray.jpg", "S2", "NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)", "X-ray image of the part (PIA24100)"),
+            ("ref-jpl-pia24171-closeup.jpg", "S3", "NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain)", "close-up of a cut-open plate (PIA24171), 1000 px")],
 )
 if __name__ == "__main__":
     finish(part, solid, HERE, tol=0.05, angtol=0.2)

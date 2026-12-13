@@ -12,14 +12,14 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [NASA's Perseverance Rover Bringing 3D-Printed Metal Parts to Mars](https://www.jpl.nasa.gov/news/nasas-perseverance-rover-bringing-3d-printed-metal-parts-to-mars/) (NASA JPL, 2020-10) | NASA/JPL-Caltech, public domain | six palm-size nickel-alloy plates, each printed as one piece at Caltech (the conventional design needs two welded halves), hot isostatic pressed; X-ray used to confirm channels were free of powder |
-| S2 | [PIA24100: X-ray image of a 3D-printed MOXIE part](https://mars.nasa.gov/resources/25328/x-ray-image-of-3d-printed-moxie-part/) (NASA/JPL-Caltech, 2020-10) | NASA/JPL-Caltech, public domain | plate outline, header regions and about 50 parallel channels, scaled from an assumed 110 mm plate length |
-| S3 | [PIA24171: Close-up of 3D printed MOXIE heat exchanger](https://www.jpl.nasa.gov/images/pia24171-close-up-of-3d-printed-moxie-heat-exchanger/) (NASA/JPL-Caltech, 2020-10) | NASA/JPL-Caltech, public domain | a cut-open plate showing ribbed channels, two through holes and a port |
+| S1 | [NASA's Perseverance Rover Bringing 3D-Printed Metal Parts to Mars](https://www.jpl.nasa.gov/news/nasas-perseverance-rover-bringing-3d-printed-metal-parts-to-mars/) (NASA JPL, 2020-10) | NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain) | six palm-size nickel-alloy plates, each printed as one piece at Caltech (the conventional design needs two welded halves), hot isostatic pressed; X-ray used to confirm channels were free of powder |
+| S2 | [PIA24100: X-ray image of a 3D-printed MOXIE part](https://mars.nasa.gov/resources/25328/x-ray-image-of-3d-printed-moxie-part/) (NASA/JPL-Caltech, 2020-10) | NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain) | plate outline, header regions and about 50 parallel channels, scaled from an assumed 110 mm plate length |
+| S3 | [PIA24171: Close-up of 3D printed MOXIE heat exchanger](https://www.jpl.nasa.gov/images/pia24171-close-up-of-3d-printed-moxie-heat-exchanger/) (NASA/JPL-Caltech, 2020-10) | NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain) | a cut-open plate showing ribbed channels, two through holes and a port |
 
 Committed reference images (public domain or openly licensed only):
 
-- [`ref-jpl-pia24100-xray.png`](ref-jpl-pia24100-xray.png): X-ray image of the part (PIA24100) (S2; NASA/JPL-Caltech, public domain)
-- [`ref-jpl-pia24171-closeup.png`](ref-jpl-pia24171-closeup.png): close-up of a cut-open plate (PIA24171), 1000 px (S3; NASA/JPL-Caltech, public domain)
+- [`ref-jpl-pia24100-xray.jpg`](ref-jpl-pia24100-xray.jpg): X-ray image of the part (PIA24100) (S2; NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain))
+- [`ref-jpl-pia24171-closeup.jpg`](ref-jpl-pia24171-closeup.jpg): close-up of a cut-open plate (PIA24171), 1000 px (S3; NASA/JPL-Caltech; JPL image use policy allows any use with credit (Caltech copyright, not public domain))
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
