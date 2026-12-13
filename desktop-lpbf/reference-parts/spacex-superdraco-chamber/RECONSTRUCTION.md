@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [SuperDraco](https://en.wikipedia.org/wiki/SuperDraco) (Wikipedia (citing SpaceX releases of 2014-05-27 and 2014-07-31 and NASASpaceflight 2014-05-29), 2026) | CC BY-SA (text, cited) | 16,000 lbf sea level, 1,000 psi chamber pressure, Isp 235 s, throttle 100-20 %, Inconel DMLS, regeneratively cooled, over 80 firings and 300 s by July 2014; Musk's 'hourglass chamber whose wall is entirely internal cooling channels' (2015 talk) |
+| S1 | [SuperDraco](https://en.wikipedia.org/wiki/SuperDraco) (Wikipedia (citing SpaceX releases of 2014-05-27 and 2014-07-31 and NASASpaceflight 2014-05-29), 2026) | CC BY-SA (text, cited) | 16,000 lbf sea level, 1,000 psi chamber pressure, Isp 235 s, throttle 100-20 %, Inconel DMLS, regeneratively cooled, over 80 firings and 300 s by July 2014; SpaceX's CEO's 'hourglass chamber whose wall is entirely internal cooling channels' (2015 talk) |
 | S3 | [SpaceX tests 3D printed SuperDraco thruster](https://www.digitalengineering247.com/article/spacex-tests-3d-printed-superdraco-thruster) (Digital Engineering 24/7, 2014-06) | copyrighted, cited only | 16,000 lbf per engine; printed Inconel combustion chamber |
 | S7 | [SuperDraco engine pod on display at SpaceX Hawthorne (File:SuperDraco engine jet pack.jpg)](https://commons.wikimedia.org/wiki/File:SuperDraco_engine_jet_pack.jpg) (SpaceX (via Wikimedia Commons), 2014-05-29) | CC0 (SpaceX release) | a two-engine pod with the frame cut away: injector crown, barrel with a circumferential band, throat behind the frame cross-member, nozzle exits with matte printed lips inside polished shrouds; barrel-to-exit proportion (committed, downsized) |
 | S8 | [SuperDraco rocket engines at SpaceX Hawthorne facility (Flickr 16789102495)](https://commons.wikimedia.org/wiki/File:SuperDraco_rocket_engines_at_SpaceX_Hawthorne_facility_(16789102495).jpg) (SpaceX (via Wikimedia Commons), 2014-05-29) | CC0 (SpaceX release) | second view of the same pod: the exit lips and the nozzle shrouds |
@@ -37,7 +37,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 3. The barrel is 0.82 of the exit lip's diameter in SpaceX's CC0 photos of the pod (S7, S10), giving
    167 mm and a contraction ratio of 3.04. The barrel length follows from an estimated L* of 0.80 m.
 4. Convergence (30 deg), throat radii (1.5 and 0.382 Rt) and an 80 % bell (30 to 8 deg) are standard estimates.
-5. Channels, manifolds, flange and ports are plausible: S1 records Musk describing an hourglass chamber whose wall
+5. Channels, manifolds, flange and ports are plausible: S1 records SpaceX's CEO describing an hourglass chamber whose wall
    is entirely cooling channels, which is what is drawn, but no section is public.
 
 ## Dimensions

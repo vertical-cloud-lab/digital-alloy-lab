@@ -28,7 +28,7 @@ Sources: [S1](https://www.ge.com/news/reports/the-faa-cleared-the-first-3d-print
 
 **Grade C** · EBM (electron beam melting; listed among ORNL/Arcam EBM appl · Ti-6Al-4V · 100 × 40 × 44 mm · FT-1: 0.34x on D40 · status: tested (studied and mechanically evaluated; installation not · [`lockheed-f35-bald-bleed-air-leak-detect-bracket/`](lockheed-f35-bald-bleed-air-leak-detect-bracket/RECONSTRUCTION.md)
 
-Sources: [S2](https://doi.org/10.1002/adem.201900617) Laser-based additive manufacturing technologies for aerospace applications · [S3](https://www.osti.gov/biblio/1069333-case-study-additive-manufacturing-aerospace-brackets) Case study: additive manufacturing of aerospace brackets (R. R. Dehoff, C. Tallman, C. E.  · [S4](https://info.ornl.gov/sites/publications/Files/Pub122196.pdf) Electron beam melting technology improvements, CRADA final report NFE-12-04045 (R. R. Deho
+Sources: [S2](https://doi.org/10.1002/adem.201900617) Laser-based additive manufacturing technologies for aerospace applications · [S3](https://www.osti.gov/biblio/1069333-case-study-additive-manufacturing-aerospace-brackets) Case study: additive manufacturing of aerospace brackets (ORNL) · [S4](https://info.ornl.gov/sites/publications/Files/Pub122196.pdf) Electron beam melting technology improvements, CRADA final report NFE-12-04045
 
 ### NASA Glenn GRX-810 ODS combustor dome (L-PBF), multi-nozzle injector layout
 
@@ -68,7 +68,7 @@ Sources: [S1](https://additivemanufacturing.media/articles/one-3d-printed-turbin
 
 **Grade C** · LPBF: direct metal laser sintering (DMLS), layers about 0.02 · IN625 · 49 × 34 × 72 mm · FT-1: 0.44x on D40 · status: patent application filed 2013-06-14, published 2014-12-18, a · [`delavan-am-nozzle-tip-us20140367494/`](delavan-am-nozzle-tip-us20140367494/RECONSTRUCTION.md)
 
-Sources: [S1](https://patents.google.com/patent/US20140367494A1/en) US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector (M. R. Donovan)
+Sources: [S1](https://patents.google.com/patent/US20140367494A1/en) US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector
 
 ### UTC duplex fuel injector body cast around an AM sacrificial core (US 9,975,169 B2)
 
@@ -1091,7 +1091,7 @@ Sources: [S1](https://doi.org/10.3390/aerospace10010069) Design and qualificatio
 
 **Grade C** · LPBF · Ti-6Al-4V · 165 × 47 × 63 mm · FT-1: 0.24x on T3 · status: Demonstrator (research redesign 2011 and life-cycle study 20 · [`airbus-a320-nacelle-hinge-bracket/`](airbus-a320-nacelle-hinge-bracket/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.1016/j.matdes.2021.110008) Metal additive manufacturing in aerospace: a review · [S2](https://pfonline.com/cdn/cms/uploadedfiles/topology-optimization-of-an-additive-layer-manufactured-aerospace-part.pdf) Topology optimization of an additive layer manufactured (ALM) aerospace part (M. Tomlin, J · [S3](https://www.digitalengineering247.com/article/eads-eos-pair-for-am-sustainability-study/additive-manufacturing) EADS, EOS pair for AM sustainability study
+Sources: [S1](https://doi.org/10.1016/j.matdes.2021.110008) Metal additive manufacturing in aerospace: a review · [S2](https://pfonline.com/cdn/cms/uploadedfiles/topology-optimization-of-an-additive-layer-manufactured-aerospace-part.pdf) Topology optimization of an additive layer manufactured (ALM) aerospace part (EADS Innovat · [S3](https://www.digitalengineering247.com/article/eads-eos-pair-for-am-sustainability-study/additive-manufacturing) EADS, EOS pair for AM sustainability study
 
 ### A380 spoiler actuator hydraulic valve block (envelope with ports and internal passages)
 

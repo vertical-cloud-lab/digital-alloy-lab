@@ -178,7 +178,7 @@ S = [
     Source("S1", "SuperDraco", "Wikipedia (citing SpaceX releases of 2014-05-27 and 2014-07-31 and NASASpaceflight "
            "2014-05-29)", "2026", "https://en.wikipedia.org/wiki/SuperDraco", "CC BY-SA (text, cited)",
            "16,000 lbf sea level, 1,000 psi chamber pressure, Isp 235 s, throttle 100-20 %, Inconel DMLS, "
-           "regeneratively cooled, over 80 firings and 300 s by July 2014; Musk's 'hourglass chamber whose wall is "
+           "regeneratively cooled, over 80 firings and 300 s by July 2014; SpaceX's CEO's 'hourglass chamber whose wall is "
            "entirely internal cooling channels' (2015 talk)"),
     Source("S3", "SpaceX tests 3D printed SuperDraco thruster", "Digital Engineering 24/7", "2014-06",
            "https://www.digitalengineering247.com/article/spacex-tests-3d-printed-superdraco-thruster",
@@ -356,7 +356,7 @@ part = Part(
 3. The barrel is 0.82 of the exit lip's diameter in SpaceX's CC0 photos of the pod (S7, S10), giving
    {Dc:.0f} mm and a contraction ratio of {CR:.2f}. The barrel length follows from an estimated L* of 0.80 m.
 4. Convergence (30 deg), throat radii (1.5 and 0.382 Rt) and an 80 % bell (30 to 8 deg) are standard estimates.
-5. Channels, manifolds, flange and ports are plausible: S1 records Musk describing an hourglass chamber whose wall
+5. Channels, manifolds, flange and ports are plausible: S1 records SpaceX's CEO describing an hourglass chamber whose wall
    is entirely cooling channels, which is what is drawn, but no section is public.
 """,
     section_suggestion="a 100 mm arc of the barrel's channel wall, 10 mm tall (72 channels of 3 x 2.5 mm under a "
