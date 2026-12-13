@@ -43,12 +43,12 @@ constants are given as published.
    - The same check matches the MX120 to the maker's dental LM-M100D (700 × 700 × 1300 mm, 180 kg) and the MX150 to
      its LM-M150, by specs only ([section 1](#1-the-maker-and-its-small-machines)).
 3. **The maker lists the LM-M100D Lite at US$18,000 FOB China** for one to three units (120,251 CNY at the ECB rate of
-   2026-12-11), on its own Alibaba.com store, read three times today [prices 11, 31; lead 1]. That price includes a
-   1-year warranty with free parts and online support, and no installation or training. Mastrex lists the MX100 at
-   $39,000, which includes installation, training, transport and a 2-year warranty. The maker's Made-in-China
-   showroom asks as little as US$15,000 for a listing it describes with a 200 W laser, which would cut the all-in by
-   about $5,500 [prices 117] ([`out/landed.md`](out/landed.md)). No other seller showing a Tianhong machine or its
-   price was found besides Mastrex and its US distributors. LiMN's "Join Us" page lists four companies, in Ukraine,
+   2026-12-11), on its own Alibaba.com store, read four times today, the last at 05:58 UTC [prices 11, 31; lead 1, 9].
+   That price includes a 1-year warranty with free parts and online support, and no installation or training. Mastrex
+   lists the MX100 at $39,000, which includes installation, training, transport and a 2-year warranty. The maker's
+   Made-in-China showroom asks as little as US$15,000 for a listing it describes with a 200 W laser, which would cut the
+   all-in by about $5,500 [prices 117] ([`out/landed.md`](out/landed.md)). No other seller showing a Tianhong machine or
+   its price was found besides Mastrex and its US distributors. LiMN's "Join Us" page lists four companies, in Ukraine,
    the UAE, Israel and New Jersey, with no machine or price, and the New Jersey one's own site shows no metal printer
    [limn 29, 31] ([sections 2](#2-prices-the-maker-other-sellers-and-mastrex) and
    [8](#8-other-sellers-and-look-alikes)).
@@ -273,7 +273,7 @@ T/T or L/C payment and a 1–3 month lead time [prices 16].
 | Mastrex (Mount Laurel, NJ), October 2026 catalog | MX100 | $39,000 | 260,543 | installation, training, transport, touchscreen PC, 3 build plates, tools; 2-year warranty | [maker 13, 14, 38; regulatory 47] |
 | Mastrex | MX100 PRO, MX150 | $49,000; $89,000 | 327,349; 594,573 | as the MX100 | [maker 14] |
 | Mastrex, April 2026 catalog (Tech-Labs copy) | MX120 | $49,000 | 327,349 | as the MX100 | [maker 39, 40] |
-| The maker, Made-in-China showroom (cntianhonglaser), two listings | LM-M100DLite | US$15,000; US$18,000 | 100,209; 120,251 | no incoterm on the price; the listings say "200W fiber laser", Ø100 × 50 or 80 mm, 55 × 55 × 80 cm, 220 V | [prices 116, 117] (04:34) |
+| The maker, Made-in-China showroom (cntianhonglaser), two listings | LM-M100DLite | US$15,000; US$18,000 | 100,209; 120,251 | FOB, per the showroom's product list [lead 10]; the listings say "200W fiber laser", Ø100 × 50 or 80 mm, 55 × 55 × 80 cm, 220 V | [prices 116, 117] (04:34) |
 | The maker, Made-in-China, two listings | "LM-M100D", with the Lite's specs (Ø100 × 50 mm, 55 × 55 × 80 cm, "Dual 200W") | US$17,000; US$19,000 | 113,570; 126,931 | port Shanghai; T/T or PayPal | [prices 112, 114, 115] (04:33) |
 | The maker, Made-in-China, three listings | TH-M150 | US$25,000 | 167,015 | "light source: 200" (200 W; Alibaba says 500 W) | [prices 120, 121] (04:34) |
 | The maker, Alibaba listing 1601422248852 | TH-M150 | US$22,500 (10 % off $25,000) | 150,313 | "Ready to Ship" | [prices 85] (04:07) |
@@ -284,6 +284,8 @@ T/T or L/C payment and a 1–3 month lead time [prices 16].
   way, $15,000 would cut the all-in by about $5,500, to $44,500 ([`out/landed.md`](out/landed.md)). The showroom
   lists FOB, CFR, CIF, CPT and EXW terms and a lead time of one month off-season, 1–3 months in peak season
   [prices 119].
+- **Re-read later.** At 05:58 UTC, about two hours after the first reads, every price in the table was re-read from
+  the same pages, and none had changed [lead 9–11].
 - **Asks, not sale prices.** The Alibaba store, which also sells the maker's laser welders, markers and cutters,
   shows an online revenue band of "$50K-$100K" [prices 81]. A TH-M150 listing at $4,000 looks like a placeholder
   [prices 80, 81]. No listing date is shown.
