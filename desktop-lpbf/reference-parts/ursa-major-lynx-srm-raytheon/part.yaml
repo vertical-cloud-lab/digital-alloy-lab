@@ -1,11 +1,12 @@
 slug: ursa-major-lynx-srm-raytheon
 part: 'Ursa Major Lynx solid rocket motor for Raytheon / US Army: metal additively manufactured motor case (envelope)'
 catalog_id: ursa-major-lynx-srm-raytheon
-generated_utc: '2026-12-13T06:03:46Z'
+generated_utc: '2026-12-13T08:06:51Z'
 fidelity:
   grade: D
-  reason: S1 gives no size, material or list of printed parts; this is a generic printed tactical SRM case (domes,
-    polar boss, nozzle flange, launch lugs) at an assumed 230 mm diameter.
+  reason: 'the only published size is an upper bound (S2: diameter under 10 in, range under 1,000 km); no material,
+    length or list of printed parts is public, so this is a generic printed tactical SRM case (domes, polar boss,
+    nozzle flange, launch lugs) at an assumed 230 mm diameter.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: 'AM (Lynx: metal printing with product-agnostic tooling; process not published)'
@@ -20,12 +21,29 @@ sources:
     used_for: long-range SRM made with Ursa Major's Lynx process (metal 3D printing with product-agnostic tooling),
       developed with Raytheon, flown twice at NAWS China Lake for the US Army; next flight 2025, qualification 2026;
       Ursa Major also printing the Navy Mk 104 dual-thrust motor
+  S2:
+    title: Ursa Major tests long-range rocket motor for Army as firm eyes growth
+    org: Defense News
+    date: '2024-12-18'
+    url: https://www.defensenews.com/land/2024/12/18/ursa-major-tests-long-range-rocket-motor-for-army-as-firm-eyes-growth/
+    license: copyrighted, cited only
+    used_for: 'Ursa Major''s CEO: the motor has a diameter of less than 10 inches and a range of less than 1,000
+      km; Raytheon program not named'
+  S3:
+    title: RTX's Raytheon and Ursa Major conduct successful flight test (press release)
+    org: RTX
+    date: '2024-12-18'
+    url: https://www.rtx.com/news/news-center/2024/12/18/rtxs-raytheon-and-ursa-major-conduct-successful-flight-test
+    license: copyrighted, cited only
+    used_for: advanced long-range solid rocket motor for the U.S. Army (Raytheon Land and Air Defense Systems, Tucson);
+      nearly 300 static test fires in 2024; flight tests in 2025, qualification 2026
 dimensions:
   case_od:
     value: 230.0
     unit: mm
-    source: 'est.: a tactical long-range rocket class (for scale only; S1 gives no size)'
-    uncertainty: unknown
+    source: 'est.: under the stated upper bound of 10 in (254 mm) (S2: ''a diameter of less than 10 inches''); the
+      exact size is not published'
+    uncertainty: 230-254 (est.)
   cyl_len:
     value: 1000.0
     unit: mm
@@ -94,16 +112,17 @@ plausible_features:
 pins_down:
 - a long-range SRM made with Ursa Major's Lynx metal-printing process, developed with Raytheon and flown twice at
   NAWS China Lake for the US Army; a further flight planned for 2025 and qualification for 2026 (S1)
+- diameter under 10 in (254 mm) and range under 1,000 km (S2); nearly 300 static fires in 2024 (S3)
 still_guessed:
-- every dimension (the motor's class is not public)
+- every dimension (only the 10 in upper bound is public)
 - which parts are printed
 - the alloy
 - the propellant grain, liner, insulation and nozzle are not drawn
 model:
   bbox_mm:
-  - 230.643
-  - 244.0
-  - 1129.284
+  - 230.0
+  - 243.678
+  - 1128.96
   volume_mm3: 2717740.8
   valid_solid: true
   mass_g_in_original_material: 12039.6

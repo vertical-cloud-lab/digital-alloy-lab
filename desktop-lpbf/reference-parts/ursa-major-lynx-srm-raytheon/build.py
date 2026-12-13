@@ -20,9 +20,18 @@ S = [
            "copyrighted, cited only", "long-range SRM made with Ursa Major's Lynx process (metal 3D printing with "
            "product-agnostic tooling), developed with Raytheon, flown twice at NAWS China Lake for the US Army; next "
            "flight 2025, qualification 2026; Ursa Major also printing the Navy Mk 104 dual-thrust motor"),
+    Source("S2", "Ursa Major tests long-range rocket motor for Army as firm eyes growth", "Defense News", "2024-12-18",
+           "https://www.defensenews.com/land/2024/12/18/ursa-major-tests-long-range-rocket-motor-for-army-as-firm-eyes-growth/",
+           "copyrighted, cited only", "Ursa Major's CEO: the motor has a diameter of less than 10 inches and a range "
+           "of less than 1,000 km; Raytheon program not named"),
+    Source("S3", "RTX's Raytheon and Ursa Major conduct successful flight test (press release)", "RTX", "2024-12-18",
+           "https://www.rtx.com/news/news-center/2024/12/18/rtxs-raytheon-and-ursa-major-conduct-successful-flight-test",
+           "copyrighted, cited only", "advanced long-range solid rocket motor for the U.S. Army (Raytheon Land and Air "
+           "Defense Systems, Tucson); nearly 300 static test fires in 2024; flight tests in 2025, qualification 2026"),
 ]
 d = {
-    "case_od": Dim(230.0, "est.: a tactical long-range rocket class (for scale only; S1 gives no size)", "unknown"),
+    "case_od": Dim(230.0, "est.: under the stated upper bound of 10 in (254 mm) (S2: 'a diameter of less than 10 "
+                          "inches'); the exact size is not published", "230-254 (est.)"),
     "cyl_len": Dim(1000.0, "est.: cylindrical length", "unknown"),
     "wall": Dim(3.0, "est.: metal case wall for about 10 MPa at this diameter (thin-wall hoop stress about 380 MPa)",
                 "+-1"),
@@ -77,7 +86,8 @@ part = Part(
     material="Ti-6Al-4V",
     process="AM (Lynx: metal printing with product-agnostic tooling; process not published)",
     grade="D",
-    grade_reason="S1 gives no size, material or list of printed parts; this is a generic printed tactical SRM case "
+    grade_reason="the only published size is an upper bound (S2: diameter under 10 in, range under 1,000 km); no "
+                 "material, length or list of printed parts is public, so this is a generic printed tactical SRM case "
                  "(domes, polar boss, nozzle flange, launch lugs) at an assumed 230 mm diameter.",
     sources=S,
     dims=d,
@@ -86,8 +96,9 @@ part = Part(
                "(S1 says only that Lynx, a metal-printing process, made the motor)", "Ti-6Al-4V: no alloy is stated"],
     pins_down=["a long-range SRM made with Ursa Major's Lynx metal-printing process, developed with Raytheon and "
                "flown twice at NAWS China Lake for the US Army; a further flight planned for 2025 and qualification "
-               "for 2026 (S1)"],
-    still_guessed=["every dimension (the motor's class is not public)", "which parts are printed", "the alloy",
+               "for 2026 (S1)", "diameter under 10 in (254 mm) and range under 1,000 km (S2); nearly 300 static "
+               "fires in 2024 (S3)"],
+    still_guessed=["every dimension (only the 10 in upper bound is public)", "which parts are printed", "the alloy",
                    "the propellant grain, liner, insulation and nozzle are not drawn"],
     min_wall=t,
     min_hole=None,
