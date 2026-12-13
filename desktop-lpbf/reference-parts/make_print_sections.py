@@ -23,6 +23,11 @@ SECTIONS = {
          "the plain collar and the last 16 corrugations: 0.28 mm teeth, 0.56 mm slots, built aperture-up as the "
          "real horn was"),
     ],
+    "trident-ii-d5-connector-backshell": [
+        ("whole-part", "whole", {}, 1.0, "the whole flown backshell at full size: 1 mm hood walls, the cable spout and "
+         "1.7 mm holes in the two mounting ears; built base-down, the hood's 6 mm roof span is the overhang to watch "
+         "(print it as drawn to see how FT-1 bridges it, or add supports inside)"),
+    ],
     "frce-ah1z-pylon-fitting": [
         ("whole-part", "whole", {}, 1.0, "the whole flight-certified fitting at full size"),
     ],
@@ -102,6 +107,13 @@ def main(slugs):
             tol = max(0.01, max(bb.xlen, bb.ylen, bb.zlen) / 4000)
             cq.exporters.export(piece, str(stl), tolerance=tol, angularTolerance=0.15)
             m = trimesh.load(stl, force="mesh")
+            if not m.is_watertight:  # fillets meeting at a point can leave zero-area triangles; drop them
+                m.merge_vertices()
+                m.update_faces(m.nondegenerate_faces(height=1e-9))
+                m.remove_unreferenced_vertices()
+                m.merge_vertices()
+                if m.is_watertight:
+                    m.export(stl)
             fit = ft1_fit(m.vertices, mw * scale if mw else None, mh * scale if mh else None)
             img, _ = _vtk_render(stl, (1.0, -1.2, 0.9), size=(520, 420))
             import matplotlib

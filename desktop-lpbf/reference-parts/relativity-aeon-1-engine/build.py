@@ -1,7 +1,8 @@
 """Relativity Space Aeon 1 (Terran 1 first stage): printed GRCop-42 regeneratively cooled thrust chamber with its
-injector head, up to the nozzle-extension flange. Reconstruction for issue 430 from the stated thrust (100 kN, LOX/
-methane, gas generator) with an estimated chamber pressure; grade D, envelope with the right topology.
-Every number is a Dim with its source; run with the CadQuery env: python build.py
+injector head, up to the joint flange where the nozzle's exit skirt starts. Reconstruction for issue 430, upgraded
+to grade C: the outer profile is scaled from Relativity's hot-fire photo (S9), whose exit rim is sized from the
+nine exit covers on Terran 1's 2.28 m stage in Relativity's aft-end photo (S8). Every number is a Dim with its
+source; run with the CadQuery env: python build.py
 """
 import math
 import sys
@@ -178,53 +179,100 @@ S = [
            "hot fire on Stennis E4A; nine Aeon 1 on stage 1"),
     Source("S6", "Terran 1", "Wikipedia (citing Relativity and CNBC)", "2026", "https://en.wikipedia.org/wiki/Terran_1",
            "CC BY-SA (text, cited)", "nine Aeon 1, methane/oxygen, gas generator, 100 kN (23,000 lbf) each; AeonVac "
-           "126 kN; vehicle 2.3 m diameter"),
+           "126 kN; vehicle diameter 2.28 m (7.5 ft)"),
     Source("S5", "Maturation and hot-fire testing of extreme environment AM alloys for rocket engine applications "
            "(as cited in the catalog row)", "NASA", "2024", "", "US-gov public domain",
            "GRCop-42 integral-channel chambers flew on Terran 1 (March 2023)"),
     Source("S7", "Relativity Space (section on Aeon 1)", "Wikipedia", "2026", "https://en.wikipedia.org/wiki/Aeon_1",
            "CC BY-SA (text, cited)", "Aeon 1: 23,000 lbf (100 kN) sea level and 25,400 lbf (113 kN) vacuum, LNG/LOX, "
            "GRCop, fewer than 100 parts; over 500 test firings on NASA Stennis E-3 by February 2022"),
+    Source("S8", "Nine Aeon 1 engines fill out the business end of the first stage of Terran 1 (photo, credit "
+           "Relativity Space Inc.)", "NASA Spinoff (image credited to Relativity Space)", "2023-06",
+           "https://spinoff.nasa.gov/sites/default/files/2023-06/Relativity_Space_4_web.jpg", "copyrighted, cited only",
+           "straight-on view of the aft end: the nine exit covers are 105 px across on the 588 px heat shield; eight "
+           "engines on a circle 424 px across and one in the center"),
+    Source("S9", "One of Relativity Space's 3D-printed rocket engines undergoes hot fire testing on Stennis Space "
+           "Center's E4A test stand (photo, credit Relativity Space Inc.)", "NASA Spinoff (image credited to "
+           "Relativity Space)", "2023-06", "https://spinoff.nasa.gov/sites/default/files/2023-06/Relativity_Space_3_web.jpg",
+           "copyrighted, cited only", "near side view of the firing engine (600 x 691 px): copper barrel, zigzag "
+           "manifold band, convergent, throat collar, bell, joint flange and exit skirt (exit rim 139 px)"),
 ]
+STAGE_D = 2280.0
+COVER = 105.0 / 588.0 * STAGE_D  # S8: cover diameter from the 2.28 m stage
+PX = 139.0  # S9: exit rim width, px
 d = {
     "thrust": Dim(23000 * 4.44822, "S6, S7: 23,000 lbf (100 kN) per engine, sea level", "nominal", unit="N"),
-    "pc": Dim(6.9, "est.: 1,000 psi, typical of gas-generator LOX/methane engines of this class; not published",
-              "+-30 %", unit="MPa"),
-    "thrust_vac": Dim(25400 * 4.44822, "S7: 25,400 lbf (113 kN) in vacuum (S7 gives 23,000 lbf at sea level)",
-                      "+-100 lbf (rounding)", unit="N"),
-    "De": Dim(0.0, "derived: exit area = (F_vac - F_sl) / p_atm, from the S7 thrust pair (same chamber pressure)",
-              "+-3 % (from the rounding of the two thrusts)"),
-    "eps_sl": Dim(0.0, "derived: (De / Dt)^2", "+-15 %", unit="-"),
+    "thrust_vac": Dim(25400 * 4.44822, "S7: 25,400 lbf (113 kN) in vacuum", "+-100 lbf (rounding)", unit="N"),
+    "stage_d": Dim(STAGE_D, "S6: Terran 1 diameter 2.28 m (7.5 ft), taken as the heat shield's 588 px in S8", "+-3 %"),
+    "cover_d": Dim(round(COVER, 0), "S8: exit covers 105 px of 588 px, scaled from the 2.28 m stage", "+-5 %"),
+    "exit_od": Dim(395.0, "S8: the cover less an estimated 6 mm rim each side", "+-20"),
+    "photo_scale": Dim(round(395.0 / PX, 3), "S9: 395 mm over the exit rim's 139 px", "+-6 %", unit="mm/px"),
+    "barrel_od": Dim(265.0, "S9: 94 px across the barrel, scaled", "+-20"),
+    "throat_od": Dim(170.0, "S9: 60 px at the narrowest point beside the collar, scaled", "+-15"),
+    "collar_od": Dim(178.0, "S9: 61-64 px across the throat collar, scaled", "+-15"),
+    "collar_h": Dim(23.0, "S9: about 8 px tall, scaled", "+-6"),
+    "bell_od_97": Dim(253.0, "S9: 89 px across, 34 px (97 mm) past the throat", "+-15"),
+    "joint_od": Dim(270.0, "S9: 95 px across the bell just above the joint flange, 159 mm past the throat", "+-15"),
+    "L_throat_joint": Dim(159.0, "S9: 56 px from the throat to the joint flange, scaled", "+-15"),
+    "L_joint_exit": Dim(136.0, "S9: 48 px from the joint flange to the exit rim (skirt, not drawn)", "+-15"),
+    "flange_od": Dim(390.0, "S9: the step at the joint widens to about 137 px", "+-20"),
+    "flange_t": Dim(17.0, "S9: about 6 px, scaled", "+-6"),
+    "L_inj_throat": Dim(471.0, "S9: 166 px from the top of the barrel (y ~ 100 px, behind the plumbing) to the throat",
+                        "+-40"),
+    "band_top": Dim(168.0, "S9: top of the zigzag band 59 px ahead of the throat", "+-15"),
+    "band_bot": Dim(74.0, "S9: bottom of the zigzag band 26 px ahead of the throat", "+-10"),
+    "ring_dia": Dim(round(424.0 / 588.0 * STAGE_D, 0), "S8: the eight outer engines sit on a circle 424 px across",
+                    "+-5 %"),
     "gamma": Dim(1.18, "est.: LOX/CH4 products", "+-0.02", unit="-"),
     "nozzle_eff": Dim(0.96, "est.", "+-0.02", unit="-"),
-    "Dt": Dim(0.0, "derived: At = F / (Cf Pc), Cf at the sea-level area ratio above", "+-15 % (Pc)"),
-    "eps_cu": Dim(4.0, "est.: GRCop chambers usually end near area ratio 3-5 at a flange for a nozzle extension",
-                  "+-1.5", unit="-"),
-    "CR": Dim(3.0, "est.: typical contraction ratio for a 100 mm-class throat", "2.5-4", unit="-"),
-    "Lstar": Dim(1000.0, "est.: typical LOX/methane L* (0.9-1.2 m)", "+-200"),
-    "conv_half_angle": Dim(30.0, "est.", "+-5 deg", unit="deg"),
+    "conv_half_angle": Dim(30.0, "S9: about 30 deg between the band and the throat (15 px over 26 px)", "+-5 deg",
+                           unit="deg"),
     "R1_over_Rt": Dim(1.0, "est.", "", unit="-"), "R2_over_Rt": Dim(1.5, "est.: Rao convention", "", unit="-"),
     "Rd_over_Rt": Dim(0.382, "est.: Rao convention", "", unit="-"),
-    "div_half_angle": Dim(28.0, "est.: initial expansion angle up to the copper chamber's exit", "+-5 deg", unit="deg"),
+    "bell_theta_n": Dim(38.0, "fitted to the S9 diameters 97 and 159 mm past the throat", "+-5 deg", unit="deg"),
+    "bell_theta_e": Dim(4.0, "fitted to the S9 diameters", "+-3 deg", unit="deg"),
     "hot_wall": Dim(1.0, "plausible (NASA GRCop-42 chambers use about 0.8-1.0 mm), not published", "+-0.3"),
     "chan_h": Dim(3.0, "plausible, not published", "unknown"),
     "outer_wall": Dim(2.0, "plausible, not published", "+-0.5"),
-    "chan_count": Dim(90, "plausible, not published", "unknown", unit="count"),
-    "chan_w_barrel": Dim(2.4, "plausible, not published; about 1.4 mm at the throat", "unknown"),
+    "chan_count": Dim(120, "plausible, not published", "unknown", unit="count"),
+    "chan_w_barrel": Dim(3.0, "plausible, not published; about 2.0 mm at the throat", "unknown"),
     "manifold_w": Dim(16.0, "est.", "+-5"), "manifold_h": Dim(9.0, "est.", "+-3"),
+    "band_h": Dim(7.0, "est.: the zigzag band drawn as a manifold standing 4 mm proud", "+-3"),
     "inj_flange_t": Dim(14.0, "est.", "+-5"),
-    "aft_flange_t": Dim(12.0, "est.: bolted flange for the nozzle extension", "+-4"),
-    "aft_flange_w": Dim(22.0, "est.", "+-6"),
-    "bolts": Dim(24, "est.", "+-6", unit="count"), "bolt_hole": Dim(6.6, "est.: M6 clearance", "+-1"),
-    "inj_dome_h": Dim(70.0, "est.: injector head with LOX dome (printed per the catalog row)", "+-20"),
+    "bolts": Dim(24, "est.", "+-6", unit="count"), "bolt_hole": Dim(8.4, "est.: M8 clearance", "+-1"),
+    "inj_dome_h": Dim(70.0, "est.: injector head with LOX dome (hidden behind the plumbing in S9)", "+-20"),
     "port_od": Dim(24.0, "est.", "+-6"), "port_bore": Dim(14.0, "est.", "+-4"),
     "lox_inlet_od": Dim(56.0, "est.: LOX inlet on the injector head", "+-12"),
 }
-F, PC = d["thrust"].value, d["pc"].value * 1e6
-g, lam, pa_pc = d["gamma"].value, d["nozzle_eff"].value, 101325 / (d["pc"].value * 1e6)
+hw, hc, ow = d["hot_wall"].value, d["chan_h"].value, d["outer_wall"].value
+t_all = hw + hc + ow
+Rt = d["throat_od"].value / 2 - t_all
+Rc = d["barrel_od"].value / 2 - t_all
+Rj = d["joint_od"].value / 2 - t_all
+Re_full = d["exit_od"].value / 2 - 7.5  # gas-side exit of the whole nozzle (rim lip est. 7.5 mm)
+d["Dt"] = Dim(round(2 * Rt, 1), "derived: S9 throat OD less twice the plausible 6 mm wall stack", "+-12 %")
+d["Dc"] = Dim(round(2 * Rc, 1), "derived: S9 barrel OD less twice the wall stack", "+-10 %")
+d["Dj"] = Dim(round(2 * Rj, 1), "derived: S9 bell OD at the joint less twice the wall stack", "+-10 %")
+args = (d["conv_half_angle"].value, d["R1_over_Rt"].value * Rt, d["R2_over_Rt"].value * Rt,
+        d["Rd_over_Rt"].value * Rt, Rj)
+bell = (d["bell_theta_n"].value, d["bell_theta_e"].value, d["L_throat_joint"].value)
+lo, hi = 0.0, 800.0
+for _ in range(60):  # barrel length that puts the throat 471 mm from the injector face
+    mid = (lo + hi) / 2
+    lo, hi = (mid, hi) if contour(Rc, Rt, mid, *args, bell=bell)[1] < d["L_inj_throat"].value else (lo, mid)
+Lc = (lo + hi) / 2
+d["L_cyl"] = Dim(round(Lc, 1), "derived: barrel length that puts the throat 471 mm from the injector face", "+-40")
+wall, zt = contour(Rc, Rt, Lc, *args, bell=bell, n_arc=4)
+z_exit = wall[-1][0]
+Lstar = chamber_volume(wall, zt) / (math.pi * Rt * Rt)
+CR = (Rc / Rt) ** 2
+eps_cu = (Rj / Rt) ** 2
+eps_full = (Re_full / Rt) ** 2
+De_thrust = math.sqrt(4 * (d["thrust_vac"].value - d["thrust"].value) / 101325.0 / math.pi) * 1000
+g, lam = d["gamma"].value, d["nozzle_eff"].value
 
 
-def _cf(eps):
+def _cf(eps, pa_pc):
     lo, hi = 1.0001, 30.0
     f = lambda M: (1 / M) * ((2 / (g + 1)) * (1 + (g - 1) / 2 * M * M)) ** ((g + 1) / (2 * (g - 1))) - eps
     for _ in range(200):
@@ -233,46 +281,31 @@ def _cf(eps):
     M = (lo + hi) / 2
     pr = (1 + (g - 1) / 2 * M * M) ** (-g / (g - 1))
     cfm = math.sqrt(2 * g * g / (g - 1) * (2 / (g + 1)) ** ((g + 1) / (g - 1)) * (1 - pr ** ((g - 1) / g)))
-    return cfm + (pr - pa_pc) * eps
+    return cfm + (pr - pa_pc) * eps, pr
 
 
-# exit area from the sea-level / vacuum thrust difference, then the throat from the vacuum thrust at the assumed Pc
-Ae = (d["thrust_vac"].value - F) / 101325.0
-De_sl = math.sqrt(4 * Ae / math.pi) * 1000
-d["De"].value = round(De_sl, 1)
-pa_pc_save = pa_pc
-pa_pc = 0.0
-Dt = De_sl / 3
-for _ in range(200):
-    cf_vac = lam * _cf((De_sl / Dt) ** 2)
-    Dt = math.sqrt(4 * d["thrust_vac"].value / (cf_vac * PC) / math.pi) * 1000
-pa_pc = pa_pc_save
-d["eps_sl"].value = round((De_sl / Dt) ** 2, 2)
-cf = lam * _cf(d["eps_sl"].value)
-d["Dt"].value = round(Dt, 1)
-d["Dt"].source = "derived: F_vac = Cf_vac Pc At at the area ratio set by the derived exit (solved together)"
-Rt = Dt / 2
-Re_cu = Rt * math.sqrt(d["eps_cu"].value)
-Rc = Rt * math.sqrt(d["CR"].value)
-args = (d["conv_half_angle"].value, d["R1_over_Rt"].value * Rt, d["R2_over_Rt"].value * Rt,
-        d["Rd_over_Rt"].value * Rt, Re_cu)
-Lc = lcyl_for_lstar(d["Lstar"].value, Rc, Rt, args, thd=d["div_half_angle"].value)
-d["L_cyl"] = Dim(round(Lc, 1), "derived from L* on this contour", "follows L*")
-wall, zt = contour(Rc, Rt, Lc, *args, thd=d["div_half_angle"].value, n_arc=4)
-z_exit = wall[-1][0]
-hw, hc, ow = d["hot_wall"].value, d["chan_h"].value, d["outer_wall"].value
-t_all = hw + hc + ow
+At = math.pi * (Rt / 1000) ** 2
+pc = 5.0e6
+for _ in range(100):  # chamber pressure the photo's throat implies at the stated sea-level thrust
+    cf, pr = _cf(eps_full, 101325 / pc)
+    pc = d["thrust"].value / (lam * cf * At)
+d["pc_implied"] = Dim(round(pc / 1e6, 2), "derived: F = 0.96 Cf Pc At at the photo's throat and full exit", "+-25 %",
+                      unit="MPa")
+pe_atm = pr * pc / 101325
 mw, mh = d["manifold_w"].value, d["manifold_h"].value
-tfl, tafl = d["inj_flange_t"].value, d["aft_flange_t"].value
+tfl, tafl = d["inj_flange_t"].value, d["flange_t"].value
 z_fwd = tfl + mw / 2 + 3.0
 z_aft = z_exit - tafl - mw / 2 - 3.0
+z_band = zt - (d["band_top"].value + d["band_bot"].value) / 2
+w_band = d["band_top"].value - d["band_bot"].value - 5.0
 r_fl = Rc + hw + mh + ow + 8.0
-r_afl = Re_cu + t_all + d["aft_flange_w"].value
+r_afl = d["flange_od"].value / 2
 flanges = [(0.0, tfl, Rc + 0.5, r_fl, 0, 0, 0),
-           (z_exit - tafl, z_exit, Re_cu + 0.5, r_afl, int(d["bolts"].value), d["bolt_hole"].value,
-            r_afl - d["aft_flange_w"].value / 2 + 2.0)]
+           (z_exit - tafl, z_exit, Rj + 0.5, r_afl, int(d["bolts"].value), d["bolt_hole"].value, r_afl - 12.0)]
 ports = [(z_aft, 0.0, mh + ow + 18.0, d["port_od"].value, d["port_bore"].value),
          (z_aft, 180.0, mh + ow + 18.0, d["port_od"].value, d["port_bore"].value)]
+ch = d["collar_h"].value
+collar = shell(wall, zt - ch / 2, zt + ch / 2, 0.5, d["collar_od"].value / 2 - Rt)
 H = d["inj_dome_h"].value
 dome_out = (cq.Workplane("XZ").polyline([(0, 0), (r_fl, 0), (r_fl, -H * 0.35), (Rc * 0.55, -H * 0.85), (0, -H * 0.9)])
             .close().revolve(360, (0, 0, 0), (0, 1, 0)).val())
@@ -281,10 +314,11 @@ dome_cav = (cq.Workplane("XZ").polyline([(0, -5.0), (Rc - 4.0, -5.0), (Rc - 4.0,
 lox_boss = cq.Solid.makeCylinder(d["lox_inlet_od"].value / 2, H * 0.45, cq.Vector(0, 0, -H * 1.30))
 lox_bore = cq.Solid.makeCylinder(d["lox_inlet_od"].value / 2 - 5.0, H * 0.8, cq.Vector(0, 0, -H * 1.40))
 chamber = regen_chamber(wall, hw, hc, ow, int(d["chan_count"].value), d["chan_w_barrel"].value, z_fwd, z_aft,
-                        [(z_fwd, mw, mh), (z_aft, mw, mh)], flanges, ports,
-                        extra_adds=[dome_out, lox_boss], extra_tools=[dome_cav, lox_bore])
+                        [(z_fwd, mw, mh), (z_band, w_band, d["band_h"].value), (z_aft, mw, mh)], flanges, ports,
+                        extra_adds=[dome_out, lox_boss, collar], extra_tools=[dome_cav, lox_bore])
 w_throat = d["chan_w_barrel"].value * (Rt + hw + hc / 2) / (Rc + hw + hc / 2)
 shape = cq.Workplane("XY").add(chamber)
+r97 = r_at(wall, zt + 97) + t_all
 
 part = Part(
     slug="relativity-aeon-1-engine",
@@ -292,22 +326,40 @@ part = Part(
     catalog_id="relativity-aeon-1-engine",
     material="GRCop-42",
     process="LPBF",
-    grade="D",
-    grade_reason="the sea-level and vacuum thrusts (S7) fix the exit diameter; chamber pressure, contraction ratio, "
-                 "L* and the copper chamber's extent are estimates and the inside is plausible, so this is an "
-                 "envelope with the right topology.",
+    grade="C",
+    grade_reason="the outer profile (barrel, zigzag manifold band, convergent, throat and collar, bell, joint flange) "
+                 "is scaled from Relativity's hot-fire photo (S9), whose 139 px exit rim is set to 395 mm from the "
+                 "exit covers in Relativity's straight-on aft-end photo (S8), 105 px on Terran 1's 2.28 m stage (S6). "
+                 "The thrust-difference exit (S7) agrees. The 6 mm wall stack, the channels, the manifolds' insides "
+                 "and the hidden injector head are plausible, so the gas side is the scaled outer profile less an "
+                 "estimate; the scale assumes the test engine in S9 carries the flight nozzle.",
     sources=S,
     dims=d,
-    plausible=["90 axial channels (2.4 mm wide in the barrel, about 1.4 mm at the throat, 3 mm tall) under a 1.0 mm "
-               "hot wall", "the copper chamber ending at area ratio 4 with a bolted flange for a nozzle extension "
-               "(not drawn)", "manifolds, ports and the domed injector head (element pattern not drawn)"],
-    pins_down=[f"exit {De_sl:.0f} mm from the 2,400 lbf gap between the stated vacuum and sea-level thrusts (S7); "
-               f"at an estimated 6.9 MPa the throat is {Dt:.0f} mm and the area ratio {d['eps_sl'].value:.1f} (nine "
-               "such exits fit the 2.3 m stage, S6)", "GRCop-42 by powder bed fusion with "
-               "integral channels, developed with NASA MSFC (S1, S5)"],
-    still_guessed=["chamber pressure (so the throat, +-15 %)", "all lengths and the split between the copper chamber "
-                   "and the nozzle extension", "every wall and channel", "the turbopump, gas generator and valves "
+    plausible=["120 axial channels (3.0 mm wide in the barrel, about 2.0 mm at the throat, 3 mm tall) under a 1.0 mm "
+               "hot wall (a 6 mm wall stack in all)", "the zigzag band drawn as a manifold and the throat collar as a "
+               "solid ring", "forward and aft manifolds with two ports; 24 M8 holes in the joint flange",
+               "the domed injector head (hidden in S9; element pattern not drawn)",
+               "the exit skirt below the joint flange (136 mm to a 395 mm rim in S9) is not drawn"],
+    pins_down=[f"S8: exit covers {COVER:.0f} mm from the 2.28 m stage, so exit rims about 395 mm; the thrust "
+               f"difference (S7) gives a {De_thrust:.0f} mm gas-side exit, against {2 * Re_full:.0f} mm here",
+               f"S9 scaled: barrel OD 265 mm, throat OD 170 mm (collar 178), bell OD 253 mm 97 mm past the throat "
+               f"(model {2 * r97:.0f}), joint 270 mm at 159 mm, joint flange about 390 mm, injector end to throat "
+               f"about 471 mm",
+               f"gas side: throat {2 * Rt:.0f} mm, chamber {2 * Rc:.0f} mm (contraction ratio {CR:.1f}), L* "
+               f"{Lstar:.0f} mm (typical for LOX/methane), area ratio {eps_cu:.1f} at the joint and {eps_full:.1f} at "
+               "the exit",
+               f"the stated 100 kN then needs about {pc / 1e6:.1f} MPa in the chamber (exit at {pe_atm:.2f} atm); no "
+               "chamber pressure is published",
+               f"S8: the eight outer engines sit on a circle about {d['ring_dia'].value / 1000:.2f} m across",
+               "GRCop-42 by powder bed fusion with integral channels, developed with NASA MSFC (S1, S5)"],
+    still_guessed=["the wall stack (so the gas-side throat, +-12 %, and the implied chamber pressure)",
+                   "where the injector face sits behind the plumbing (+-40 mm)", "every wall and channel",
+                   "whether the S9 test engine has the flight nozzle", "the turbopump, gas generator and valves "
                    "are not drawn"],
+    notes="The previous grade-D model assumed 6.9 MPa and got a 111 mm throat with L* 1.0 m from an assumed contraction "
+          "ratio of 3. The photos put the throat's outside at about 170 mm; with a regen wall of a few millimeters "
+          "the gas-side throat is near 158 mm, the chamber pressure near 3.6 MPa and L* near 1.1 m, a consistent set. "
+          "A thick structural jacket would shrink the throat and raise the pressure.",
     min_wall=hw,
     min_hole=round(w_throat, 2),
     section_axis="y",
@@ -317,20 +369,26 @@ part = Part(
          "cooling channels, developed with NASA Marshall under Space Act Agreements and hot-fired at Stennis (S1). "
          "Terran 1 flew once, on 22 March 2023; the first stage performed nominally (S6).",
     method=f"""
-1. Thrust 23,000 lbf at sea level and 25,400 lbf in vacuum (S7). At the same chamber pressure the difference is the
-   ambient pressure times the exit area, so the exit is {De_sl:.0f} mm across.
-2. Chamber pressure is not published; 6.9 MPa (1,000 psi) is assumed. The throat then follows from the vacuum
-   thrust with the ideal vacuum Cf (gamma 1.18) times 0.96 at the area ratio of that exit: Dt = {Dt:.0f} mm, area
-   ratio {d['eps_sl'].value:.1f}.
-3. Contraction ratio 3, L* 1.0 m and a 28 deg initial expansion up to area ratio 4, where a GRCop chamber
-   typically meets its nozzle extension; the barrel length follows from L*.
-4. Channels, manifolds, flanges and the injector head are plausible shapes only.
+1. Scale: S8 is a straight-on photo of Terran 1's aft end. The heat shield (588 px) is taken as the 2.28 m stage
+   (S6); the nine exit covers measure 105 px, so {COVER:.0f} mm, and the exit rims about 395 mm (cover less an
+   estimated 6 mm rim). The sea-level / vacuum thrust gap (S7) gives a {De_thrust:.0f} mm gas-side exit, which
+   agrees.
+2. S9 is a near side view of an Aeon 1 firing on E4A. Its exit rim (139 px) is set to 395 mm
+   ({d['photo_scale'].value:.2f} mm/px). Scaled: barrel OD 265 mm, zigzag band 74-168 mm ahead of the throat,
+   throat OD 170 mm with a 178 mm collar, bell OD 253 mm 97 mm past the throat and 270 mm at the joint flange
+   159 mm past it, flange about 390 mm, then a 136 mm skirt to the rim (not drawn); the barrel runs about 471 mm
+   from the injector end to the throat.
+3. Gas side = outer less a plausible 6 mm wall: throat {2 * Rt:.0f} mm, chamber {2 * Rc:.0f} mm. The barrel length
+   ({Lc:.0f} mm) puts the throat 471 mm from the injector face; L* comes out at {Lstar:.0f} mm. The bell (38 deg
+   in, 4 deg out) is fitted to the two scaled diameters.
+4. The stated 100 kN at this throat and the full exit needs about {pc / 1e6:.1f} MPa.
+5. Channels, manifolds, flanges and the injector head are plausible shapes only.
 """,
     section_suggestion="a 100 mm arc of the throat region's channel wall, 10 mm tall, on the T3 plate",
     print_note="""
-At about 320 mm across and 450 mm long the chamber is far beyond FT-1. A full-size channel-wall arc (10 mm tall)
-on the T3 plate tests 1.4-2.4 mm channels under a 1 mm wall. GRCop-42 is not an FT-1 alloy yet; CuCrZr or 316L
-stand in for geometry checks.
+At about 390 mm across the flange and 600 mm long the chamber is far beyond FT-1. A full-size channel-wall arc
+(10 mm tall) on the T3 plate tests 2-3 mm channels under a 1 mm wall. GRCop-42 is not an FT-1 alloy yet; CuCrZr
+or 316L stand in for geometry checks.
 """,
 )
 

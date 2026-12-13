@@ -1,15 +1,18 @@
 slug: ge-leap-fuel-nozzle-tip
-part: GE/CFM LEAP additive fuel nozzle tip (D-grade reconstruction)
+part: GE/CFM LEAP additive fuel nozzle tip (inner injector body, D-grade reconstruction)
 catalog_id: ge-leap-fuel-nozzle-tip
-generated_utc: '2026-12-13T03:46:25Z'
+generated_utc: '2026-12-13T07:51:13Z'
 fidelity:
   grade: D
-  reason: only 'walnut-sized' and 'one piece replacing about 20 welded parts' are public; the envelope is scaled
-    from a walnut and every internal feature is a plausible type-shape.
+  reason: front-face diameters are scaled from CFM's photo of the whole nozzle (S7) via its fuel fittings, assumed
+    -4 (+-25 %), and agree with 'walnut-sized' (S1) only if the printed tip is the inner injector body inside the
+    outer mixer cup, which is our reading of S1's caption, not a stated fact. The body length is hidden and estimated.
+    Internal features follow GE's TAPS patent (S8), whose hole and wall sizes are stated, but GE does not tie the
+    patent to the LEAP tip.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
-material: cobalt-chrome (GE9X's near-identical tip is CoCr)
+material: cobalt-chrome (S8 names CoCr; GE9X's near-identical tip is CoCr)
 sources:
   S1:
     title: 'The transformation: the 3D walnut-sized part that changed how GE builds jet engines'
@@ -17,133 +20,163 @@ sources:
     date: '2018'
     url: https://www.ge.com/news/reports/transformation-3d-walnut-sized-part-changed-way-ge-aviation-builds-jet-engines
     license: copyrighted, cited only
-    used_for: walnut size; one piece replacing about 20 brazed and welded parts
-  S2:
-    title: US8806871B2 Fuel nozzle (unitary swirler and distributor made by rapid manufacturing)
-    org: patent, Google Patents
-    date: '2014'
+    used_for: walnut-sized, small enough to hold in a palm; one piece replacing about 20 brazed and welded parts;
+      25 % lighter; the tip sits inside a ring section (photo caption)
+  S7:
+    title: 'Photo: ''A 3D-printed fuel nozzle for the LEAP'' (image credit CFM International), in ''The FAA cleared
+      the first 3D printed part to fly in GE jet engines'''
+    org: GE Reports / CFM International
+    date: '2015-04-14'
+    url: https://www.ge.com/news/sites/default/files/Reports/uploads/2015/04/14193347/tumblr_inline_nmtb8sXUfK1qzgziy_540.jpg
+    license: copyrighted, cited only (copy in the private vendor cache, not committed)
+    used_for: 'the whole LEAP fuel nozzle: tip cup with concentric front rings, stem, four-hole flange and two 37
+      deg flared fuel fittings; front-face diameters scaled from the fittings'
+  S8:
+    title: US 8,806,871 B2, Fuel nozzle (unitary conduit, swirler, distributor, venturi and centerbody made by laser
+      sintering; TAPS nozzles)
+    org: General Electric (Google Patents)
+    date: '2014-08-19'
     url: https://patents.google.com/patent/US8806871B2/en
     license: US patent (public domain drawings)
-    used_for: general layout of a laser-sintered nozzle with swirler and distributor passages; not confirmed as
-      the LEAP tip
+    used_for: 'internal layout (figs. 2-4, 18) and stated sizes: insulation gaps 0.015-0.025 in, CoCr heat shield
+      0.030-0.060 in thick, centerbody with three rows of 60-80 openings of 0.020-0.030 in, heat-shield cooling
+      holes 0.026-0.030 in (50-70 per row); a GE TAPS nozzle, not confirmed by GE as the LEAP tip'
 dimensions:
-  body_dia:
-    value: 26.0
+  fitting_thread:
+    value: 11.112499999999999
     unit: mm
-    source: 'S1 photos: walnut-sized (about 30-35 mm); body set to 26 mm'
-    uncertainty: +-5 mm
+    source: assumed -4 (7/16-20) 37 deg flared fitting; about 31 px in S7
+    uncertainty: +-20 % (dash size)
+    note: sets the photo scale, 0.358 mm/px; a -3 or -6 fitting would scale everything by 0.86 or 1.29
+  cup_od:
+    value: 74.106
+    unit: mm
+    source: S7, outer mixer cup 207 px (major axis of the face ellipse); not modeled, see note
+    uncertainty: +-25 %
+    note: if the printed tip is the whole cup, the part is about 74 mm across, not walnut-sized
+  body_od:
+    value: 41.885999999999996
+    unit: mm
+    source: S7, inner injector face 117 px across, inside the cup; consistent with 'walnut-sized' (S1)
+    uncertainty: +-25 %
+  pilot_lip_od:
+    value: 19.689999999999998
+    unit: mm
+    source: S7, bright inner ring 55 px
+    uncertainty: +-25 %
+  pilot_tip_od:
+    value: 8.95
+    unit: mm
+    source: S7, innermost ring 25 px
+    uncertainty: +-30 %
+  pilot_orifice:
+    value: 4.295999999999999
+    unit: mm
+    source: S7, central dark hole about 12 px
+    uncertainty: +-40 %
   body_len:
-    value: 34.0
+    value: 30.0
     unit: mm
-    source: S1 photos, scaled against a walnut
-    uncertainty: +-6 mm
-  stem_dia:
+    source: 'est.: hidden in S7; walnut-like proportions (S1)'
+    uncertainty: +-10 mm
+  stem_od:
     value: 14.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
+    source: 'est.: stub where the tip joins the stem (S7 shows the stem about 0.35 of the cup width)'
+    uncertainty: +-4 mm
   stem_len:
-    value: 12.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  air_bore:
-    value: 9.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  swirl_outer:
-    value: 15.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  vane_count:
-    value: 10
-    unit: count
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-4
-  vane_t:
-    value: 0.8
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  vane_len:
-    value: 7.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  gallery_r_in:
     value: 8.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  gallery_r_out:
-    value: 10.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  orifice_dia:
-    value: 0.9
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  orifice_count:
-    value: 12
+    source: est.
+    uncertainty: +-4 mm
+  row_holes:
+    value: 64
     unit: count
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-6
+    source: S8, 60-80 openings per centerbody row (one of the three rows drawn)
+    uncertainty: +-10
+  row_hole_dia:
+    value: 0.635
+    unit: mm
+    source: S8, openings 0.020-0.030 in (stated)
+    uncertainty: +-0.13 mm
+  ins_gap:
+    value: 0.508
+    unit: mm
+    source: S8, insulation gaps 0.015-0.025 in (stated)
+    uncertainty: +-0.13 mm
+  shield_t:
+    value: 1.1429999999999998
+    unit: mm
+    source: S8, CoCr heat shield 0.030-0.060 in (stated); used for the front wall
+    uncertainty: +-0.4 mm
+  gallery_w:
+    value: 2.0
+    unit: mm
+    source: 'est.: main fuel gallery radial width'
+    uncertainty: +-1 mm
+  feed_dia:
+    value: 2.5
+    unit: mm
+    source: 'est.: pilot and main fuel feeds from the stem'
+    uncertainty: +-1 mm
 plausible_features:
-- central air bore, swirler vane count and twist, annular fuel gallery, orifice pattern and sizes
-- stem (mount) end
+- the body length, the stem stub and the conical front recess
+- the gallery, the feeds and the insulation gap's placement (sizes from S8, layout est.)
+- one row of 64 openings standing for S8's three rows
 pins_down:
-- envelope of about 26 x 46 mm (walnut-sized)
-- one monolithic piece (no joints)
+- 'front-face ring diameters relative to the fuel fittings: body about 42 mm, pilot lip about 20 mm, pilot tip about
+  9 mm (S7, +-25 %)'
+- 'feature sizes of GE''s laser-sintered TAPS nozzle: 0.5-0.76 mm openings, 0.38-0.64 mm insulation gaps, 0.76-1.5
+  mm CoCr heat shield (S8, stated)'
 still_guessed:
-- every internal passage and orifice size
-- the real swirler and the pilot/main fuel circuits
-- material (CoCr from the GE9X listing, not named for LEAP)
+- which part of the nozzle is the printed one-piece tip (inner body, about 42 mm, or the whole cup, about 74 mm)
+- the fitting dash size behind the scale
+- the real pilot and main fuel circuits and their 14 passages (S1), the swirlers and the length
 model:
   bbox_mm:
-  - 26.016
-  - 26.024
-  - 46.044
-  volume_mm3: 13731.2
+  - 41.886
+  - 41.886
+  - 38.0
+  volume_mm3: 34199.4
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 36.7
-  stl_triangles: 4848
+  mass_g_in_AlSi10Mg: 91.3
+  stl_triangles: 26970
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.4233
-      up_axis: x
+      scale: 0.2895
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 25.99
-      - 46.0
-      height_mm: 25.98
+      - 41.89
+      - 41.89
+      height_mm: 38.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.5773
-      up_axis: x
-      footprint_dia_mm: 50.58
-      height_mm: 25.98
+      scale: 0.3947
+      up_axis: z
+      footprint_dia_mm: 41.89
+      height_mm: 38.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.4112
-      up_axis: y
-      footprint_dia_mm: 50.58
-      height_mm: 25.99
+      scale: 0.3947
+      up_axis: z
+      footprint_dia_mm: 41.89
+      height_mm: 38.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.5773
+  best_scale: 0.3947
   fine_features:
-  - 'smallest channel/hole 0.52 mm at 0.577 scale: near FT-1''s resolution (< 0.8 mm, est.)'
-  verdict: does not fit full size; best is 0.577x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.201 mm at 0.395 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.635 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.251 mm at 0.395 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.395x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: ge-leap-fuel-nozzle-tip.step
   stl: ge-leap-fuel-nozzle-tip.stl
   render: render.png
-section_suggestion: the front 14 mm (lip, swirler and orifices) at full size on the D40 plate
+section_suggestion: the front 14 mm of the tip (pilot boss, lip, recess and the opening row) at full size on the
+  D40 plate
