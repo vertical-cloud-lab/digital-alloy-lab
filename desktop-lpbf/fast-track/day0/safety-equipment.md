@@ -236,32 +236,39 @@ rating, so (c), film on the strip doors, is not a Class 4 barrier. The numbers a
 [`safety-kit-numbers.md`](safety-kit-numbers.md) C and D. #412's proposal, the ten-panel Laservision ring at
 $7,000–12,500, stays in parts.csv as S9, at zero quantity, for the record.
 
-### 4.1 Live prices and stock (2026-12-13, 01:25–01:40 UTC)
+### 4.1 Live prices and stock (2026-12-13, 01:25–02:25 UTC)
 
-Read from the makers' own pages: Thorlabs and Ophir in a headless browser, Laser Safety Industries (LSI) from its
-store's product data, Newport and EKSMA as plain pages. Prices are before tax and shipping.
+Read from the makers' own pages: Thorlabs, Ophir and Edmund Optics in a headless browser, Laser Safety Industries
+(LSI) from its store's product data, Newport and EKSMA as plain pages. LG1, EKSMA and Ophir were read twice, the
+second time at about 02:20. Prices are before tax and shipping. The S2, S9a, S9b and L9 lines of
+[`../parts.csv`](../parts.csv) carry these reads.
 
 | For | Item | Price | Stock as read | Notes |
 |---|---|---:|---|---|
-| S2 eyewear | Thorlabs LG1 | $217.47 a pair | "Available Today" | three pairs, $652 |
+| S2 eyewear | Thorlabs LG1 | $217.47 a pair | "Available Today" (both reads) | three pairs, $652. Thorlabs' family page: the Universal frame "can be worn over prescription glasses" |
 | S10 NOTICE sign | Thorlabs LSS10N | $29.92 | "Available Today" | |
 | S7 lit sign (option) | Thorlabs LSS10 lightbox and LSS10D4 sign | $436.15 + $29.92 | "Available Today" (both) | |
 | S9a curtain (option), Thorlabs | two LPCP57B panels (1.45 × 2.13 m), two LPCL16 tracks (1.6 m), an LPC12 connector, four LPC08 ceiling brackets, LPC05 end stops, LPC07 runners | about $2,950 (a panel is $1,254.47) | every part "Available Today" | EN 12254 D AB6 |
 | S9a curtain (option), LSI | two 2,250 W/cm² curtains, 60 × 84 in. (100-85-PNL-5'x7'-2250w-standard), and a rod | $1,898 and a rod | "In Stock"; "Typically ships in 2.5 business days" (a new product: 6 shipments so far) | 2,250 W/cm², 100 s, 1 mm beam, at 1,064 nm. LSI's 575 W/cm² curtain ($674) doesn't hold the 40 W case |
 | S9b barrier (option) | MKS Newport PLSP-02 (PLSP-03) | $3,720 ($4,550) | not shown: the "Show" link gives nothing to an anonymous reader. On 2026-12-12: "5 Weeks" (PLSP-02), "In Stock" (PLSP-03) | 2,500 W/cm² |
 | Another barrier, not in parts.csv | LSI collapsible hardwall barrier (100-90-C10): one panel, 6 ft 6 in. or 10 ft 6 in. wide, 6 ft 7 in. high | $3,275 | "Typically ships in 10 business days" (median 9.5, 12 shipments in 3 months); freight, in a crate | 4,000 W/cm², 100 s, 1 mm beam, at 1,064 nm: the highest rating read, for less than the PLSP-02. $3,519 with tax, so a requisition too |
-| L9 beam dump | EKSMA 990-0820 | $376 | "Out of stock" | the S2 gate's part |
+| L9 beam dump | EKSMA 990-0820 | $376 | "Out of stock" (both reads) | the S2 gate's part |
 | L9, same design | Standa 10BDWC01-2 | by quote | not published | EKSMA's page carries Standa's description |
 | L9, water-cooled | Ophir BD5000W-BB-50 (7Z17206): 5 kW, Ø50 mm, 3 kW/cm² | $2,744 | not shown (as for Newport) | parts.csv's "$3,162, in stock" (a 2026-11-27 search snapshot) was its protective housing (7Z08344), so the Pareto's `ophir` level is now priced at $2,744 and stays a what-if |
 | L9, fan-cooled | Ophir BDFL1500A-BB-65 (7Z17203): 1,500 W, Ø65 mm, 1.5 kW/cm² | $1,058 | not shown | needs no water, but its fan puts the beam's heat (up to 400 W) into the closed box's air, and it gives no calorimetric reading, so S2's power check would need a thermal power sensor. At 400 W it needs the beam at least 5.8 mm across on its cone |
 | L9, fan-cooled | Ophir BDFL500A-BB-50 (7Z17200): 500 W, Ø50 mm, 7 kW/cm² | $935 | not shown | as above, with 25 % headroom over 400 W; the beam at least 2.7 mm across |
+| L9, water-cooled | Ophir BD10K-W (7Z17205): 11 kW, Ø45 mm | $4,487 | not shown | far more than needed, and a requisition with tax |
+| L9 and the power check in one | Coherent PM1K+ (1409621), a water-cooled thermopile, 5 W–1 kW, at Edmund Optics (#12-399), with a meter (Coherent LabMax-Pro SSIM, #35-203) | $2,810 + $1,685 | not shown (the page offers "Contact us") | it reads the power directly, to its 3 % calibration, instead of S2's calorimetric estimate; about $4,500, so a requisition |
+| L9, by quote | Lasermet BD-HCX-45 (Ø45 mm, water-cooled, wants over 1,000 L/h of distilled water at 15–25 °C); Kentek's water-cooled LC beam dumps (to 1 kW, sold through Laser Components) | by quote | not published | |
 
 - **If the LSO picks Thorlabs' curtain, order it on its own.** Thorlabs' other lines (S2, S10 and MON4) are about
   $2,500. With the curtain on the same order it comes to about $5,500, over the $3,500 card limit, and the whole
   order becomes a requisition (10–14 working days).
-- **The dump.** EKSMA's is still out of stock, and none of the water-cooled alternatives shows its stock to an
-  anonymous reader. Ask EKSMA, Standa and Ophir for ship dates on day 0. A dump in stock doesn't move the pick's
-  first print alone, because Facilities' cooling tie-in holds S2 (`../../pareto/README.md`).
+- **The dump.** EKSMA's is still out of stock at the second read, and none of the water-cooled alternatives shows its
+  stock to an anonymous reader. EKSMA's $376 is still the cheapest. Ophir's BD5000W-BB-50, at $2,744, is the cheapest
+  water-cooled alternative with a public price. A search found no water-cooled dump from Thorlabs or Edmund Optics.
+  Ask EKSMA, Standa and Ophir for ship dates on day 0. A dump in stock doesn't move the pick's first print alone,
+  because Facilities' cooling tie-in holds S2 (`../../pareto/README.md`).
 
 ## 5. Questions
 
