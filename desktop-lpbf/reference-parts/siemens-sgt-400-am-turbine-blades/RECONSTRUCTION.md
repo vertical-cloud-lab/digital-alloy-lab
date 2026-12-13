@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Siemens achieves breakthrough with 3D printed gas turbine blades (press release, reposted)](https://idw-online.de/en/news669487) (Siemens AG via idw-online, 2017-03-14) | copyrighted, cited only | SGT-400, 13,000 rpm, gas over 1,250 C, over 1,600 km/h, 11 t load, cooling air over 400 C; polycrystalline nickel superalloy powder; Materials Solutions, Worcester; photos idw newsimage 285588 (blades in a disc) and 285589 (single blade) |
+| S1 | [Siemens achieves breakthrough with 3D printed gas turbine blades (press release, reposted)](https://idw-online.de/de/news669487) (Siemens AG via idw-online, 2017-03-14) | copyrighted, cited only | SGT-400, 13,000 rpm, gas over 1,250 C, over 1,600 km/h, 11 t load, cooling air over 400 C; polycrystalline nickel superalloy powder; Materials Solutions, Worcester; photos idw newsimage 285588 (blades in a disc) and 285589 (single blade) |
 | S2 | [Emerging technology awards: manufacturing](https://www.asme.org/) (ASME Mechanical Engineering magazine, 2017) | copyrighted, cited only | 13,600 rpm and a blade tip speed of 480 m/s |
 | S3 | [Siemens 3D prints power turbine blades](https://digitalengineering247.com/article/siemens-3d-prints-power-turbine-blades) (Digital Engineering 24/7 (Reuters interview), 2017) | copyrighted, cited only | 'the blade weighs 180 grams' (Siemens AM team lead) |
 | S4 | [A review on the processing of aero-turbine blade using 3D print techniques](https://doi.org/10.3390/jmmp6010016) (J. Manuf. Mater. Process., 2022) | CC BY 4.0 | summary of the Siemens test conditions |

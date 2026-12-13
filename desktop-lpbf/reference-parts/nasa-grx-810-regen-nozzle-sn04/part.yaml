@@ -1,7 +1,7 @@
 slug: nasa-grx-810-regen-nozzle-sn04
 part: NASA GRX-810 LPBF regeneratively cooled truncated-ideal-contour nozzle SN04 (ORCA, LOX/LCH4)
 catalog_id: nasa-grx-810-regen-nozzle-sn04
-generated_utc: '2026-12-13T05:22:21Z'
+generated_utc: '2026-12-13T09:08:57Z'
 fidelity:
   grade: D
   reason: only the test pressures, mixture ratios and the nozzle type (truncated ideal contour, integral manifolds
@@ -143,9 +143,9 @@ still_guessed:
 - all dimensions
 model:
   bbox_mm:
-  - 144.163
-  - 144.232
-  - 110.549
+  - 143.848
+  - 143.916
+  - 110.0
   volume_mm3: 186416.5
   valid_solid: true
   mass_g_in_original_material: 1565.9

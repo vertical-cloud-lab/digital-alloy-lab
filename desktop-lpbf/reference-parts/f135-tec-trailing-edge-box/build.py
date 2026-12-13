@@ -13,7 +13,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Pratt plans 3-D printed parts for F-35 engine", "Breaking Defense", "2024-07",
-           "https://breakingdefense.com/2024/07/pratt-plans-3-d-printed-parts-for-f-35-engine/", "copyrighted, cited only",
+           "https://web.archive.org/web/20251004155819/https://breakingdefense.com/2024/07/pratt-plans-3-d-printed-parts-for-f-35-engine/", "copyrighted, cited only",
            "Pratt began work in 2018 to additively manufacture the turbine exhaust case trailing edge box, which "
            "directs exhaust gases; it departs from hydroforming (high-pressure fluid shaping metal plates)"),
 ]

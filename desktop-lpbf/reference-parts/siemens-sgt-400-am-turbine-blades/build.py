@@ -14,7 +14,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
     Source("S1", "Siemens achieves breakthrough with 3D printed gas turbine blades (press release, reposted)",
-           "Siemens AG via idw-online", "2017-03-14", "https://idw-online.de/en/news669487", "copyrighted, cited only",
+           "Siemens AG via idw-online", "2017-03-14", "https://idw-online.de/de/news669487", "copyrighted, cited only",
            "SGT-400, 13,000 rpm, gas over 1,250 C, over 1,600 km/h, 11 t load, cooling air over 400 C; polycrystalline "
            "nickel superalloy powder; Materials Solutions, Worcester; photos idw newsimage 285588 (blades in a disc) "
            "and 285589 (single blade)"),

@@ -52,7 +52,7 @@ Sources: [S1](https://doi.org/10.1038/s41586-023-05893-0) A 3D printable alloy d
 
 **Grade C** · LPBF · Mar-M-247 · 42 × 23 × 80 mm · FT-1: 0.47x on T3 · status: tested (engine validation) · [`siemens-sgt-400-am-turbine-blades/`](siemens-sgt-400-am-turbine-blades/RECONSTRUCTION.md)
 
-Sources: [S1](https://idw-online.de/en/news669487) Siemens achieves breakthrough with 3D printed gas turbine blades (press release, reposted) · [S2](https://www.asme.org/) Emerging technology awards: manufacturing · [S3](https://digitalengineering247.com/article/siemens-3d-prints-power-turbine-blades) Siemens 3D prints power turbine blades · [S4](https://doi.org/10.3390/jmmp6010016) A review on the processing of aero-turbine blade using 3D print techniques
+Sources: [S1](https://idw-online.de/de/news669487) Siemens achieves breakthrough with 3D printed gas turbine blades (press release, reposted) · [S2](https://www.asme.org/) Emerging technology awards: manufacturing · [S3](https://digitalengineering247.com/article/siemens-3d-prints-power-turbine-blades) Siemens 3D prints power turbine blades · [S4](https://doi.org/10.3390/jmmp6010016) A review on the processing of aero-turbine blade using 3D print techniques
 
 ### TF33-P103 anti-ice gasket, printed metal (OC-ALC, Tinker AFB)
 
@@ -68,7 +68,7 @@ Sources: [S1](https://www.af.mil/News/Article-Display/Article/2298254/tinker-afb
 
 **Grade C** · LPBF · Hastelloy X · 100 × 97 × 113 mm · FT-1: 0.15x on D40 · status: development · [`sierra-turbines-unicore-combustor/`](sierra-turbines-unicore-combustor/RECONSTRUCTION.md)
 
-Sources: [S1](https://additivemanufacturing.media/articles/one-3d-printed-turbine-replaced-61-parts-with-1-here-is-what-that-means) This 3D Printed Turbine Replaced 61 Parts With 1: Here Is What That Means · [S2](https://cdn.goengineer.com/Sierra%20Turbines_VELO3D%20Case%20Study%20final.pdf) Sierra Turbines VELO3D case study · [S3](https://velo3d.com/case_studies/sierra-turbines-drives-innovation-for-microturbines/) Sapphire metal AM system specifications
+Sources: [S1](https://additivemanufacturing.media/articles/one-3d-printed-turbine-replaced-61-parts-with-1-here-is-what-that-means) This 3D Printed Turbine Replaced 61 Parts With 1: Here Is What That Means · [S2](https://cdn.goengineer.com/Sierra%20Turbines_VELO3D%20Case%20Study%20final.pdf) Sierra Turbines VELO3D case study · [S3](https://web.archive.org/web/20251213123912/https://velo3d.com/case_studies/sierra-turbines-drives-innovation-for-microturbines/) Sapphire metal AM system specifications
 
 ### Delavan additively manufactured dual-fuel nozzle tip (nozzle body 125, US 2014/0367494 A1)
 
@@ -92,7 +92,7 @@ Sources: [S1](https://patents.google.com/patent/US9975169B2/en) US 9,975,169 B2,
 
 **Grade D** · other (metal AM; process not named) · IN625 · 120 × 53 × 233 mm · FT-1: 0.21x on T3 · status: development or production (work began 2018; in-service statu · [`f135-tec-trailing-edge-box/`](f135-tec-trailing-edge-box/RECONSTRUCTION.md)
 
-Sources: [S1](https://breakingdefense.com/2024/07/pratt-plans-3-d-printed-parts-for-f-35-engine/) Pratt plans 3-D printed parts for F-35 engine
+Sources: [S1](https://web.archive.org/web/20251004155819/https://breakingdefense.com/2024/07/pratt-plans-3-d-printed-parts-for-f-35-engine/) Pratt plans 3-D printed parts for F-35 engine
 
 ### GE Catalyst additive parts family (12 stand-in solids, no part-specific geometry)
 
@@ -345,7 +345,7 @@ Sources: [S1](https://satnews.com/2021/05/11/aerojet-rocketdynes-3d-printed-rl10
 
 **Grade C** · LPBF · IN718 · 544 × 594 × 1028 mm · FT-1: 0.028x on D40 · status: tested (2020) · [`avio-m10-lox-methane-tca/`](avio-m10-lox-methane-tca/RECONSTRUCTION.md)
 
-Sources: [S1](https://esa.int/Enabling_Support/Space_Transportation/3D-printed_thrust_chamber_passes_first_tests_for_Vega_evolutions) 3D-printed thrust chamber passes first tests for Vega evolutions · [S2](https://www.eucass.eu/doi/EUCASS2019-0315.pdf) Development of the liquid oxygen and methane M10 rocket engine for the Vega-E upper stage  · [S3](https://www.avio.com/m-10) VEGA Family: M10 · [S4](https://www.esa.int/ESA_Multimedia/Images/2021/11/ESA_propulsion_projects) ESA propulsion projects (infographic) · [S5](https://en.wikipedia.org/wiki/M10_(rocket_engine)) M10 (rocket engine)
+Sources: [S1](https://esa.int/Enabling_Support/Space_Transportation/3D-printed_thrust_chamber_passes_first_tests_for_Vega_evolutions) 3D-printed thrust chamber passes first tests for Vega evolutions · [S2](https://www.eucass.eu/doi/EUCASS2019-0315.pdf) Development of the liquid oxygen and methane M10 rocket engine for the Vega-E upper stage  · [S3](https://web.archive.org/web/20260117171344/https://www.avio.com/m-10) VEGA Family: M10 · [S4](https://www.esa.int/ESA_Multimedia/Images/2021/11/ESA_propulsion_projects) ESA propulsion projects (infographic) · [S5](https://en.wikipedia.org/wiki/M10_(rocket_engine)) M10 (rocket engine)
 
 ### Blue Origin BE-4 oxidizer boost pump housing (one-piece printed aluminum with integral flow passages; outside from Blue Origin's photo)
 
@@ -615,7 +615,7 @@ Sources: [S1](https://ntrs.nasa.gov/citations/20230017675) Extreme Temperature A
 
 [<img src="nasa-grx-810-regen-nozzle-sn04/render.png" width="640" alt="render of nasa-grx-810-regen-nozzle-sn04">](nasa-grx-810-regen-nozzle-sn04/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · GRX-810 · 144 × 144 × 111 mm · FT-1: 0.14x on D40 · status: tested · [`nasa-grx-810-regen-nozzle-sn04/`](nasa-grx-810-regen-nozzle-sn04/RECONSTRUCTION.md)
+**Grade D** · LPBF · GRX-810 · 144 × 144 × 110 mm · FT-1: 0.14x on D40 · status: tested · [`nasa-grx-810-regen-nozzle-sn04/`](nasa-grx-810-regen-nozzle-sn04/RECONSTRUCTION.md)
 
 Sources: [S3](https://ntrs.nasa.gov/citations/20230017675) Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing · [S1](https://doi.org/10.2514/6.2024-0997) Extreme temperature additively manufactured GRX-810 alloy development and hot-fire testing
 
@@ -742,7 +742,7 @@ Sources: [S1](https://www.eos.info/industries/customer-success-stories/airbus-sp
 
 **Grade C** · LPBF · Ti-6Al-4V · 99 × 20 × 23 mm · FT-1: 0.55x on T3 · status: flown · [`bradford-comet-titanium-brackets/`](bradford-comet-titanium-brackets/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.materialise.com/en/inspiration/cases/bradford-space-comet-propulsion-system-3d-printed-brackets) Bradford Space: Comet propulsion system 3D printed brackets (case study) · [S2](https://static1.squarespace.com/static/603ed12be884730013401d7a/t/626bcf7265e32e1812caae98/1651490903933/SP2022_252+Performance+and+Capabilities+of+the+Comet+Water+Propulsion+System.pdf) Performance and capabilities of the Comet water propulsion system (Space Propulsion 2022, 
+Sources: [S1](https://www.materialise.com/en/inspiration/cases/bradford-space-comet-propulsion-system-3d-printed-brackets) Bradford Space: Comet propulsion system 3D printed brackets (case study) · [S2](https://web.archive.org/web/20240706202540/https://static1.squarespace.com/static/603ed12be884730013401d7a/t/626bcf7265e32e1812caae98/1651490903933/SP2022_252+Performance+and+Capabilities+of+the+Comet+Water+Propulsion+System.pdf) Performance and capabilities of the Comet water propulsion system (Space Propulsion 2022, 
 
 ### JPL Additive Compliant Canister (JACC), printed titanium deployable spring (deployed state)
 
@@ -814,7 +814,7 @@ Sources: [S1](https://www.thalesgroup.com/en/news-centre/press-releases/thales-a
 
 **Grade C** · LPBF · AlSi10Mg · 215 × 91 × 338 mm · FT-1: 0.12x on T3 · status: tested (2014 prototype; certified per EOS) · [`ruag-sentinel-1-s-band-antenna-bracket/`](ruag-sentinel-1-s-band-antenna-bracket/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.eos.info/industries/customer-success-stories/space/ruag-aerospace-3d-printed-satellite-components) RUAG 3D printed satellite parts: antenna bracket for RUAG's Sentinel satellite (success st · [S2](https://www.esa.int/ESA_Multimedia/Images/2014/11/3D-printed_antenna_support) 3D printed antenna support (ESA image page) · [S4](https://www.mwrf.com/technologies/components/passive-components/article/21845990/3d-printed-aluminum-antenna-support-may-be-space-bound) 3D-printed aluminum antenna support may be space-bound (with the Altair design-evolution f · [S5](https://mobile.engineering.com/amp/8805.html) 3D printing and optimized design are pushing space systems further (Altair announcement)
+Sources: [S1](https://www.eos.info/industries/customer-success-stories/space/ruag-aerospace-3d-printed-satellite-components) RUAG 3D printed satellite parts: antenna bracket for RUAG's Sentinel satellite (success st · [S2](https://web.archive.org/web/20251107023321/https://www.esa.int/ESA_Multimedia/Images/2014/11/3D-printed_antenna_support) 3D printed antenna support (ESA image page) · [S4](https://www.mwrf.com/technologies/components/passive-components/article/21845990/3d-printed-aluminum-antenna-support-may-be-space-bound) 3D-printed aluminum antenna support may be space-bound (with the Altair design-evolution f · [S5](https://mobile.engineering.com/amp/8805.html) 3D printing and optimized design are pushing space systems further (Altair announcement)
 
 ### University of Birmingham 4th-order spherical dual-mode Invar OMUX channel filter, 11.48 GHz (LPBF, silver plated)
 
@@ -1091,7 +1091,7 @@ Sources: [S1](https://aerospaceamerica.aiaa.org/departments/making-3d-printed-pa
 
 **Grade C** · DED-wire-plasma (RPD) · Ti-6Al-4V · 292 × 49 × 87 mm · FT-1: 0.22x on T3 · status: production (2017 onward) · [`norsk-787-structural-titanium-fittings/`](norsk-787-structural-titanium-fittings/RECONSTRUCTION.md)
 
-Sources: [S1](https://businesswire.com/news/home/20170410005330/en/Norsk-Titanium-Deliver-World%E2%80%99s-FAA-Approved-3D-Printed-Structural) Norsk Titanium to deliver the world's first FAA-approved 3D-printed structural titanium co · [S2](https://3dprint.com/277658/norsk-titanium-delivers-3d-printed-titanium-components-for-boeing-787-dreamliner/) Norsk Titanium delivers 3D printed titanium components for Boeing 787 Dreamliner (Leonardo · [S3](https://3dprintingindustry.com/news/norsk-titanium-starts-qualification-of-3d-printed-production-at-spirit-136380/) Norsk Titanium starts qualification of 3D printed production at Spirit · [S5](https://www.ainonline.com/aviation-news/air-transport/2018-12-26/spirit-aero-norsk-add-3-d-titanium-part-boeing-787) Spirit AeroSystems to deliver first 3D printed commercial aircraft part · [S8](https://3dprintingindustry.com/app/uploads/2017/06/RPD-In-Process-787-Component.jpg) RPD In Process 787 Component (photo via Norsk Titanium, published with S3)
+Sources: [S1](https://web.archive.org/web/20210126143431/http://www.businesswire.com/news/home/20170410005330/en/Norsk-Titanium-Deliver-World%E2%80%99s-FAA-Approved-3D-Printed-Structural) Norsk Titanium to deliver the world's first FAA-approved 3D-printed structural titanium co · [S2](https://3dprint.com/277658/norsk-titanium-delivers-3d-printed-titanium-components-for-boeing-787-dreamliner/) Norsk Titanium delivers 3D printed titanium components for Boeing 787 Dreamliner (Leonardo · [S3](https://3dprintingindustry.com/news/norsk-titanium-starts-qualification-of-3d-printed-production-at-spirit-136380/) Norsk Titanium starts qualification of 3D printed production at Spirit · [S5](https://www.ainonline.com/aviation-news/air-transport/2018-12-26/spirit-aero-norsk-add-3-d-titanium-part-boeing-787) Spirit AeroSystems to deliver first 3D printed commercial aircraft part · [S8](https://3dprintingindustry.com/app/uploads/2017/06/RPD-In-Process-787-Component.jpg) RPD In Process 787 Component (photo via Norsk Titanium, published with S3)
 
 ### EWIRA aileron hinge fitting, strut-based EBM Ti-6Al-4V (Aciturri / MTC, Clean Sky 2)
 
@@ -1099,7 +1099,7 @@ Sources: [S1](https://businesswire.com/news/home/20170410005330/en/Norsk-Titaniu
 
 **Grade C** · EBM (electron beam melting) [S2] · Ti-6Al-4V · 126 × 97 × 71 mm · FT-1: 0.21x on D40 · status: Development: in-flight demonstrator fittings planned for fli · [`aciturri-ewira-aileron-hinge-fitting/`](aciturri-ewira-aileron-hinge-fitting/RECONSTRUCTION.md)
 
-Sources: [S1](https://doi.org/10.19062/2247-3173.2019.21.23) Design for additive manufacturing with case studies on aircrafts and propulsion systems (O · [S2](https://www.the-mtc.org/insights/ewira-external-wing-regional-aircraft-demonstrator) EWIRA: External Wing for Regional Aircraft demonstrator · [S3](https://ncam.the-mtc.org/resources/publicly-funded-collaborative-projects/ewira/) EWIRA project page
+Sources: [S1](https://doi.org/10.19062/2247-3173.2019.21.23) Design for additive manufacturing with case studies on aircrafts and propulsion systems (O · [S2](https://www.the-mtc.org/insights/ewira-external-wing-regional-aircraft-demonstrator) EWIRA: External Wing for Regional Aircraft demonstrator · [S3](https://web.archive.org/web/20240226095400/https://ncam.the-mtc.org/resources/publicly-funded-collaborative-projects/ewira/) EWIRA project page
 
 ### Cranfield WAAM titanium wing spar demonstrator (1.2 m, BAE Systems design, 2014)
 
@@ -1303,11 +1303,11 @@ Sources: [S1](https://the-mtc.org/case-studies/next-generation-additively-manufa
 
 Sources: [S1](https://www.dvidshub.net/news/563693/frce-delivers-first-metal-3d-printed-parts-fleet) FRCE delivers first metal 3D printed parts to fleet · [S2](https://www.voxelmatters.com/us-navy-depot-delivers-first-flight-certified-metal-3d-printed-parts-to-fleet/) US Navy depot delivers first flight-certified metal 3D printed parts to fleet
 
-### QinetiQ AW109 air-data boom hinge (recycled titanium)
+### QinetiQ A109S air-data boom hinge (recycled titanium)
 
 [<img src="qinetiq-a109-air-data-boom-hinge/render.png" width="640" alt="render of qinetiq-a109-air-data-boom-hinge">](qinetiq-a109-air-data-boom-hinge/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · Titanium recovered from decommissioned aircraft (98 % recycled); Ti-6Al-4V assumed · 60 × 30 × 18 mm · FT-1: 0.61x on T3 · status: flown (2026-02) · [`qinetiq-a109-air-data-boom-hinge/`](qinetiq-a109-air-data-boom-hinge/RECONSTRUCTION.md)
+**Grade D** · LPBF · Titanium recovered from decommissioned aircraft (98 % recycled); Ti-6Al-4V assumed · 75 × 38 × 26 mm · FT-1: 0.46x on D40 · status: flown (2026-02) · [`qinetiq-a109-air-data-boom-hinge/`](qinetiq-a109-air-data-boom-hinge/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.qinetiq.com/en/news/uk-pioneers-3d-printing-of-aircraft-parts-using-recycled-titanium) UK pioneers 3D printing of aircraft parts using recycled titanium
 

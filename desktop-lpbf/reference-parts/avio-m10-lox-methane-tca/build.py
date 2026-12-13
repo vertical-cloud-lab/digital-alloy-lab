@@ -174,7 +174,7 @@ S = [
            "expander closed cycle; Fig. 2 M10 engine layout (rendering of the whole engine with its nozzle extension, "
            "scaled here from S4's height); Fig. 5 photo of the full-scale TCA models (proportions read here); Fig. 4 "
            "sub-scale"),
-    Source("S3", "VEGA Family: M10", "Avio", "2026", "https://www.avio.com/m-10", "copyrighted, cited only",
+    Source("S3", "VEGA Family: M10", "Avio", "2026", "https://web.archive.org/web/20260117171344/https://www.avio.com/m-10", "copyrighted, cited only",
            "98 kN thrust, mixture ratio 3.4, minimum Isp 362 s (via search summary)"),
     Source("S4", "ESA propulsion projects (infographic)", "ESA", "2021-11-29",
            "https://www.esa.int/ESA_Multimedia/Images/2021/11/ESA_propulsion_projects",

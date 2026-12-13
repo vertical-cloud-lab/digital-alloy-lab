@@ -22,7 +22,7 @@ S = [
            "two brackets plus 30 tensile bars, CT and overload tests; page-1 photo of the bracket lying on its side "
            "(proportions of box, arm and tip)"),
     Source("S2", "3D printed antenna support (ESA image page)", "ESA", "2014-11",
-           "https://www.esa.int/ESA_Multimedia/Images/2014/11/3D-printed_antenna_support",
+           "https://web.archive.org/web/20251107023321/https://www.esa.int/ESA_Multimedia/Images/2014/11/3D-printed_antenna_support",
            "copyrighted, cited only; returns 404 (moved) on 2026-12-13", "0.94 kg vs 1.4 kg (catalog row, earlier fetch)"),
     Source("S4", "3D-printed aluminum antenna support may be space-bound (with the Altair design-evolution figure)",
            "Microwaves & RF", "2014-12-02",

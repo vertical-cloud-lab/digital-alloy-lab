@@ -24,7 +24,7 @@ S = [
            "with a bore); EBM Ti-6Al-4V, topology optimization, strut-based design, 15 % weight reduction, design "
            "allowables test program, surface finishing for fatigue, flight-test demonstration planned"),
     Source("S3", "EWIRA project page", "MTC / National Centre for Additive Manufacturing", "c. 2022",
-           "https://ncam.the-mtc.org/resources/publicly-funded-collaborative-projects/ewira/", "copyrighted, cited only",
+           "https://web.archive.org/web/20240226095400/https://ncam.the-mtc.org/resources/publicly-funded-collaborative-projects/ewira/", "copyrighted, cited only",
            "project facts (April 2016 to March 2022, Clean Sky 2, Aciturri, MTC, Caetano Aeronautic, Airbus D&S topic "
            "manager); 15 % weight and 90 % waste reduction for the redesigned hinge fitting (search summary)"),
 ]

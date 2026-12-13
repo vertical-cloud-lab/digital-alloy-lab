@@ -14,7 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [This 3D Printed Turbine Replaced 61 Parts With 1: Here Is What That Means](https://additivemanufacturing.media/articles/one-3d-printed-turbine-replaced-61-parts-with-1-here-is-what-that-means) (Additive Manufacturing Media, ) | copyrighted, cited only | 61 parts to 1; cross-section photo credited to Velo3D |
 | S2 | [Sierra Turbines VELO3D case study](https://cdn.goengineer.com/Sierra%20Turbines_VELO3D%20Case%20Study%20final.pdf) (Velo3D (hosted by GoEngineer), 2020) | copyrighted, cited only | p.1 photo: two printed combustors on the Sapphire build plate; p.2 cutaway photo (liner with dilution holes, vane ring, lattice, central tunnel); p.4 photo of the front face (vane ring, hub, rim holes, side boss); text: Hastelloy X, 61 parts consolidated, walls under 1 mm in places, hundreds of small holes, dozens of internal cooling channels, about 50 h to print, about 50 % lighter |
-| S3 | [Sapphire metal AM system specifications](https://velo3d.com/case_studies/sierra-turbines-drives-innovation-for-microturbines/) (Velo3D, 2020) | copyrighted, cited only | Sapphire build volume 315 mm diameter x 400 mm (machine spec, used for scale) |
+| S3 | [Sapphire metal AM system specifications](https://web.archive.org/web/20251213123912/https://velo3d.com/case_studies/sierra-turbines-drives-innovation-for-microturbines/) (Velo3D, 2020) | copyrighted, cited only | Sapphire build volume 315 mm diameter x 400 mm (machine spec, used for scale) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

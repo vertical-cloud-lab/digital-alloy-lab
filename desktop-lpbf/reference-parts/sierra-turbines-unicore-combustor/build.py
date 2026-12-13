@@ -22,7 +22,7 @@ S = [
            "boss); text: Hastelloy X, 61 parts consolidated, walls under 1 mm in places, hundreds of small holes, "
            "dozens of internal cooling channels, about 50 h to print, about 50 % lighter"),
     Source("S3", "Sapphire metal AM system specifications", "Velo3D", "2020",
-           "https://velo3d.com/case_studies/sierra-turbines-drives-innovation-for-microturbines/",
+           "https://web.archive.org/web/20251213123912/https://velo3d.com/case_studies/sierra-turbines-drives-innovation-for-microturbines/",
            "copyrighted, cited only", "Sapphire build volume 315 mm diameter x 400 mm (machine spec, used for scale)"),
 ]
 PLATE = 315.0
