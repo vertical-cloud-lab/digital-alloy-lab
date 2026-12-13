@@ -84,10 +84,48 @@ CIRCUIT_PLANS = {
 }
 PSU_RIGHT = "EL-PSU-RIGHT"     # the cabinet fits one 20 A circuit by nameplate only with right-sized supplies
 
-# Safety rows added to every assembled design: the gate's fixes and the gate baseline's items the lean FT-1 lacks
-SAFETY_FIX_IDS = ["SAF-BEAMCATCH", "SAF-WIN-CAM", "SAF-SIGNS", "SAF-O2-STROBE"]
-SAFETY_EXTRA_IDS = ["SAF-SAND", "SAF-BOND", "SAF-BAGOUT", "SAF-RESP", "SAF-FR", "SAF-EXHAUST-RUN"]
+# Safety rows added to every assembled design: the gate's fixes and the gate baseline's items the lean FT-1 lacks.
+# The synthesis (2026-12-12): #412's safety kit (parts.csv S10-S28, in every design's lines through ftlib.KIT) now
+# supplies the signs and labels (SAF-SIGNS), the respirators (SAF-RESP), the flame-resistant coats and heat gloves
+# (SAF-FR), bonding (SAF-BOND) and the dry sand (SAF-SAND, in S19's spill kit), so those rows are no longer added;
+# SAF-BAGOUT is counted without its scoop (S18 has one). The rest the kit doesn't have.
+SAFETY_FIX_IDS = ["SAF-BEAMCATCH", "SAF-WIN-CAM", "SAF-O2-STROBE"]
+SAFETY_EXTRA_IDS = ["SAF-BAGOUT", "SAF-EXHAUST-RUN"]
+SAFETY_KIT_REPLACES = ["SAF-SIGNS", "SAF-RESP", "SAF-FR", "SAF-BOND", "SAF-SAND"]
+BAGOUT_LESS_SCOOP = (84.0, 116.5, 149.0)   # SAF-BAGOUT's bags ($47-100) and butyl gloves ($37-49), its notes
 FIELD_EVAL_ID = "SAF-FIELD-EVAL"
+
+# The gate's fields the kit supplies (#412, parts.csv): a design whose lines lack any of a field's kit lines gets the
+# field's failing value, so the gate fails it. That is how the gate includes the kit: it reads it from the bill.
+# 2026-12-13 (the sealed Class 1 kit): with the box or the beam tube open nothing fires above the guide laser, so the
+# temporary controlled area for service is the enclosure behind the strip doors, posted with S10's NOTICE sign (ANSI
+# Z136.1's posting for a temporary controlled area) and run by the SOP; no barrier. S10 is also the area-entry sign
+# and S25 the machine's labels (LAS-16); the lit door sign (S7) is the LSO's option.
+KIT_FIELDS = {
+    "service.signs_labels": (("S10", "S25"), False, "LAS-16"),
+    "service.controlled_area_plan": (("S10",), False, "LAS-14"),
+    "service.eyewear_od_1070": (("S2",), 0.0, "LAS-14"),
+    "powder.bonded_grounded": (("S17",), False, "POW-04"),
+    "powder.vacuum": (("S20",), "none", "POW-05"),
+    "powder.respirator_program": (("S13", "S14"), False, "POW-09"),
+    "powder.storage": (("S21",), "open", "POW-10"),
+}
+KIT_IDS = sorted({i for ids, _, _ in KIT_FIELDS.values() for i in ids})
+
+
+def kit_missing(line_ids) -> tuple:
+    """The kit lines a design's bill lacks (an empty tuple for every design the optimizer builds)."""
+    have = set(line_ids)
+    return tuple(i for i in KIT_IDS if i not in have)
+
+
+def kit_changes(missing) -> dict:
+    out = {}
+    for path, (ids, bad, _rule) in KIT_FIELDS.items():
+        if any(i in missing for i in ids):
+            a, b = path.split(".")
+            out.setdefault(a, {})[b] = bad
+    return out
 
 # Where the gate's needs sit in the fast track's order network
 BEFORE_LIGHT = ("LSO", "LSO_CUSTOM", "SOP")
@@ -127,7 +165,8 @@ def _volts(circuit_key: str) -> str:
     return "120" if circuit_key.startswith("120") else "208"
 
 
-def circuits_for(laser: str, las_circuit: str, cooling: str, plan: str, optimistic: bool) -> list[dict]:
+def circuits_for(laser: str, las_circuit: str, cooling: str, plan: str, optimistic: bool,
+                 cool_level: str = "loop") -> list[dict]:
     """The gate's electrical.circuits for a laser and a circuit plan."""
     g = LASER_GATE[laser]
     v = _volts(las_circuit)
@@ -154,9 +193,9 @@ def circuits_for(laser: str, las_circuit: str, cooling: str, plan: str, optimist
                   assigned_to=None, new=True),
              dict(id="new 120 V 20 A (cabinet)", volts=120, breaker_a=20, receptacle_a=20, loads_a=[machine_a],
                   assigned_to=None, new=True)]
-    if cooling == "water":
-        c.append(dict(id="counter circuit (chiller)", volts=120, breaker_a=20, receptacle_a=20, loads_a=[6.0],
-                      assigned_to=None, confirmed_free="pending"))
+    if cooling == "water" and cool_level == "chiller":      # #411's fallback: the chiller on a circuit of its own
+        c.append(dict(id="new 120 V 20 A (chiller)", volts=120, breaker_a=20, receptacle_a=20, loads_a=[9.0],
+                      assigned_to=None, new=True))
     return c
 
 
@@ -174,7 +213,7 @@ def gate_design(d: dict, las_meta: dict, optimistic: bool = False) -> dict:
                     "fiber_termination": "affixed_collimator" if (g["fiber"] or known) else None},
           "powder": {"field_eval_prebooked": d.get("field_eval") == "prebooked"},
           "electrical": {"circuits": circuits_for(d["laser"], las_meta["circuit"], las_meta["cooling"],
-                                                  d.get("circuits", "A"), optimistic)}}
+                                                  d.get("circuits", "A"), optimistic, d.get("cooling") or "loop")}}
     if d.get("chamber") == "cube":
         # Gate 1.6+ makes a change of enclosure type restate every type-dependent field (gate.TYPE_DEPENDENT). The cube
         # is the chamber run's CH-07 as the safety run encodes it (safety/out/sibling-chamber-gate.json; safety README,
@@ -188,6 +227,8 @@ def gate_design(d: dict, las_meta: dict, optimistic: bool = False) -> dict:
         ch["gas"] = {"chamber_o2_trace": None}
     if d.get("handling") in ("glove_bag", "glovebox", "lab_glovebox"):
         ch["powder"]["handling"] = "glove_bag" if d["handling"] == "glove_bag" else "glovebox"
+    for a, kv in kit_changes(d.get("_kit_missing", ())).items():     # the safety kit, read from the bill
+        ch.setdefault(a, {}).update(kv)
     return G.with_changes(ch)
 
 
@@ -198,7 +239,7 @@ def _check_cached(key):
     return r
 
 
-GATE_VARS = ("laser", "chamber", "circuits", "field_eval", "site", "pump", "handling")
+GATE_VARS = ("laser", "cooling", "chamber", "circuits", "field_eval", "site", "pump", "handling", "_kit_missing")
 
 
 def check(d: dict, las_meta: dict, optimistic: bool = False) -> dict:

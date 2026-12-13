@@ -11,6 +11,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 
 | File | What it is |
 |---|---|
+| [`../pareto/README.md`](../pareto/README.md) | 2026-12-12 (PR 294's Pareto study): the front for the machine BYU only assembles, with the picks, what would change them, each point's BOM, the requirements check and the decision video's A–F |
 | [`README.md`](README.md) | this note |
 | [`parts.csv`](parts.csv) | the parts for FT-0, FT-1 and FT-1V, with price, condition, availability as read, source and fetch time |
 | [`live-reads-2026-11-26.csv`](live-reads-2026-11-26.csv) | every listing and vendor page read today through the lab Pi (BYU network), including the ones eBay refused |
@@ -37,20 +38,57 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [`lean/`](lean/README.md) | 2026-12-12: the lean FT-1 (Ø40 bed only, monitoring deferred, Thorlabs piston stage) costed all-in with tax, labor, gas, powder and contingency, two made-parts variants, the cuts a $35,000 total would need, and the parts list by vendor |
 | [`analysis/out/fea/fixturing.md`](analysis/out/fea/fixturing.md) | 2026-12-12 (#409): how the machine is held to its bench and the room (the bench and B1–B10, in the CAD and `parts.csv`), the gantry and the fiber mast on their real fixturing (CalculiX), and the tip, push, earthquake and cylinder checks |
 
+## The Pareto front (2026-12-12)
+
+The Pareto study on PR 294 puts the nine child runs, the 12-12 merges and the requirements audit (#401) on one front
+for the machine BYU only assembles: [`../pareto/README.md`](../pareto/README.md). It ranks safety first (the strict
+gate, with #412's kit in every bill), then function, then weeks, then price.
+
+- **Nothing meets either threshold.** No design that passes the gate reaches first print in 6 weeks (expected) or
+  costs under $35,000. The cheapest point is $77,500 all-in with CB 154's facility work apart, and the best low end
+  is 4.2 weeks.
+- **The pick** once the requirements are applied is the used YLR-400 (L1), with Ø40 coupons and then the T3 bed for
+  three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $89,500 all-in ($99,000 with facility
+  work), first E8 bars at 6.7 weeks (4.7–15.1), and a function score of 0.97. Its Ø40 coupons, at about 6.2 weeks,
+  run on the drawn nozzle and are a shakedown, not the real part.
+- **Three holds tie at days 19.5–23.5:** Facilities' cooling tie-in, EKSMA's dump and the field evaluation. The
+  barrier's purchase order was a fourth until the safety kit was trimmed on 2026-12-13. Pulled in together, with the
+  used laser passing its acceptance test (S2's full-power check), they bring the pick to 5.7 weeks.
+  OSH Cut pickup and re-cuts don't move any point.
+- **BYU's card limit holds the T3-first designs back.** Xometry's made parts and its share of the T3 pieces can't
+  both go on cards on day 0. Under the order model's own rule, the pieces go a week later, or on a purchase order
+  when they alone reach a card's $3,201 of goods, as the fastest mix's $3,239 does. The T3-first designs are now
+  7.3 weeks at best and off the front (6.4 if BYU's shop made the other parts, so that Xometry's only order is the
+  T3 pieces; R-BYU-ASSEMBLES rules that out). The pick's expected 6.7 weeks don't move, since its T3 pieces aren't needed
+  until after the Ø40 coupons; its low end goes from 4.5 to 4.7 weeks (5.7 if purchasing wants the two orders two
+  weeks apart).
+- **No frame reaches 60 Hz on the bench.** Fixturing's FEA (PR 421, merged 2026-12-12) puts the design as drawn at
+  33.7 Hz on the anchored bench, against 46.5 Hz on a rigid base (38.8 against 47.8 Hz on its finer mesh).
+  Re-scored on the bench, every point's function falls by 0.05–0.09 and no pick changes. On the finer mesh it falls
+  by 0.03–0.06, and the knee rule with the requirements applied would take a Ø40-only point with the steel portal
+  over the pick.
+- **None of the decision video's configurations is on the front.** A–D and F are each dominated by at least seven
+  front points, and all six evaluated rows (D, used and new, among them) have BYU's shop make the machined parts. E (a new PRC-made 500 W laser, by quote) has no
+  price, so it isn't evaluated.
+
 ## Short answer
 
 Updated in round 3 (2026-11-28), for FT-1T3 (2026-12-09), and on 2026-12-12 for the safety equipment (#412), the Ø40
 hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, working through round 2's not-done list;
 §0a lists what round 2's detailed design changed.
 
-- **Safety equipment (#412, 2026-12-12): the kit is complete, and it is $15,500–25,500 of each option**
-  ([§3.7a](#37a-safety-equipment-412-2026-12-12), [`day0/safety-equipment.md`](day0/safety-equipment.md)).
-  - **Eyewear:** six pairs of LG1, which fit over prescription glasses.
-  - **Service barrier:** a ring of rated barrier panels around the bench, used only when the beam path is open, at
-    30 W at most. It is $7,000–12,500 of the kit; the strip doors stay as they are.
-  - **Door sign:** a lit sign outside the strip doors, wired to the safety relay. The supervisor won't arm with it dark.
-  - **Powder, argon and room gear:** respirators, a flame-resistant coat, bonding, non-sparking tools, a spill kit,
-    storage, cylinder brackets, the O₂ bump test, lockout, first aid and an eyewash.
+- **Safety equipment (#412, trimmed on 2026-12-13 to what a sealed Class 1 machine needs): $7,500–11,500 of each
+  option**, down from #412's $15,500–25,500
+  ([§3.7a](#37a-safety-equipment-412-2026-12-12-trimmed-2026-12-13), [`day0/safety-equipment.md`](day0/safety-equipment.md)).
+  - **No service barrier.** Every step that fires the laser above the guide laser runs in the closed, interlocked box
+    (the audit in `safety-equipment.md` §2), so service with the box open is guide laser only. Two fallbacks for the
+    LSO are listed at zero quantity: a ceiling curtain at the strip doors (S9a, $2,000–3,000) and Newport's PLSP-02
+    (S9b, $4,000 with tax: a purchase order and "5 Weeks").
+  - **Eyewear:** three pairs of LG1, which fit over prescription glasses, for first light before the Class 1 check.
+  - **Signs:** a NOTICE sign at the strip doors and the machine's labels. The lit door sign is the LSO's option.
+  - **Powder, argon and room gear, unchanged:** respirators, a flame-resistant coat, bonding, non-sparking tools, a
+    spill kit, storage, cylinder brackets, the O₂ bump test, lockout, first aid and an eyewash. CB 154 may already
+    have the Class D extinguisher, the O₂ monitor, a qualifying vacuum, the eyewash and first aid; EHS is asked.
   - **Cost:** FT-1 now comes to $55,000–89,000.
 
 - **Fixturing and stability (#409, 2026-12-12)** ([`fixturing.md`](analysis/out/fea/fixturing.md)).
@@ -607,32 +645,37 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     chiller, which parts line L10 allows for (up to $1.5k, estimate).
 - **Each of these is under BYU's $3,500 PCard limit** ([finserve.byu.edu](https://finserve.byu.edu/paying-for-goods-and-services)),
   so none waits for a purchase order. Whether a PCard may be used on eBay was not checked.
-- **Check each on arrival, inside its return window:**
+- **Check each inside its return window.** On arrival, only what needs no emission: the label, the interface, the
+  hours and fault log, and the guide laser. Everything that fires the main laser (items 4, 6 and 8) runs at S2, in the
+  closed, interlocked box with the beam into the dump, at day 21 expected, inside the 30-day window
+  ([`day0/safety-equipment.md`](day0/safety-equipment.md) §2, 2026-12-13):
   1. the laser's interface: an EOS unit may carry EOS-specific settings. Find the analog power input (0–10 V), the
      modulation or gate input, the hardware interlock loop and the guide laser, from IPG's YLR user guide;
   2. its hours, fault log and cooling (forced air, or water and a chiller), and its mains supply (probably 200–240 V
      single phase; check the label, and ask for a circuit on day 0 if the room has none);
-  3. whether the fibre ends in a collimator, and its beam diameter. IPG's standard beams are 5 mm (76 µm spot at
+  3. whether the fibre ends in a collimator, and its beam diameter, from the collimator's label or from IPG with the
+     serial number, not by firing the beam with the path open. IPG's standard beams are 5 mm (76 µm spot at
      f = 254 mm) and 7.5 mm (51 µm). A used IPG collimator was listed at $495 on 2026-11-20;
   4. output power against setpoint, with a calorimetric check: a 1 kW water-cooled dump (EKSMA 990-0820, $376, out of
      stock on 2026-11-27, and Standa's 10BDWC01-2 under its maker's name, a second source; round 1's Thorlabs LB2 is
      an 80 W block), a flowmeter (Gems FT-110 173931, #348) and two
      type-T probes (Omega TC-T-NPT-U-72, in Parker 2203P-4 tees) (power = flow ×
      heat capacity × temperature rise). Then the spot: burn a focus ladder of
-     short lines on anodised aluminium at low power, stepping the plate height, and measure the line widths. Edison
+     short lines on anodised aluminium at low power, stepping the plate height, and measure the line widths (at S2,
+     on a metal plate at the powder plane in the closed box). Edison
      found no published acceptance test of ex-EOS IPG lasers, and recommends exactly these checks plus a fibre
      inspection and a scanner field calibration before any powder;
   5. the scan head's mirrors and coatings (it is rated to 1500 W at 1064 nm), its ±15 V supply, its XY2-100 link to the
      RTC4, its water-cooled aperture, and the focal length of its own objective, with the guide laser only;
   6. back reflection (round 2): with the head 30 mm in front of the plate's centre, 50 W on a bead-blasted plate while
-     the supervisor watches the laser's back-reflection status bit; ask IPG, with the serial number, whether this unit
+     the supervisor watches the laser's back-reflection status bit (at S2, in the closed box); ask IPG, with the serial number, whether this unit
      has back-reflection protection;
   7. the country of manufacture on its rating label (2026-12-09: no PRC-made laser, new or used; used purchases are
      fine, PR 266's [`decisions.md`](../decisions.md) item 3). The listing states neither the country nor which IPG
      plant built the unit, so ask the seller for a photo of the label before paying, and read it again on arrival;
   8. the analog power input's step response (2026-12-09, for closed-loop control): whether this unit has the input at
      all, or takes its power only over RS-232 ([`control/`](control/README.md) §5), and how fast its output follows a
-     10–90 % step, timed with a fast photodiode into the dump (NIST measured 50–60 µs on a YLR-1000-SM; the 2007 YLR-SM
+     10–90 % step, timed with a fast photodiode into the dump at S2, in the closed box (NIST measured 50–60 µs on a YLR-1000-SM; the 2007 YLR-SM
      sheet lists the YLR-500-SM at only 0–5 kHz modulation). Without the input, the in-layer mode acts on the gate
      instead ([`control/`](control/README.md) §12).
 - **This laser is FT-1's** (PR 266's [`decisions.md`](../decisions.md) item 2): it is tested inside its return window
@@ -847,12 +890,15 @@ sit on 2 mm PEEK base plates. Its 4 + 4 cartridges need a Mean Well HRP-600-24, 
   2016, via Edison). FT-1 lets air back in slowly through the inlet filter, which also passivates fresh condensate, and
   the lid stays shut until a percent-range O₂ transmitter on the exhaust reads air (round 2: the trace analyzer reads
   only to 10,000 ppm).
-- **Alignment and service are Class 4.** They need:
-  - a written SOP;
-  - the guide laser for alignment, then 30 W at most while the box is open or the beam tube is off;
-  - Thorlabs LG1 glasses. At 300 W the beam needs OD ≥ 5.2, and LG1 has OD 7+, but its EN 207 rating (D LB6) holds
-    the collimated beam only up to 98 W;
-  - a ring of rated barrier panels around the bench as the temporary controlled area (§3.7a).
+- **Service with the box open is guide laser only (2026-12-13).** Every step that fires the laser above the guide
+  laser runs in the closed, interlocked box: the calorimetric check, the focus ladders, the field calibration, the
+  step responses, the Class 1 check and the cover-slide test ([`day0/safety-equipment.md`](day0/safety-equipment.md)
+  §2). `ftctl` has no mode that emits with a guard open. Service needs:
+  - a written SOP, and the enclosure behind the strip doors posted with the NOTICE sign while the box is open;
+  - Thorlabs LG1 glasses for first light at S2, until the LSO's Class 1 check passes. At 300 W the beam needs
+    OD ≥ 5.2, and LG1 has OD 7+, but its EN 207 rating (D LB6) holds the collimated beam only up to 98 W, which is
+    why the beam never leaves the box;
+  - no barrier, unless the LSO wants one of the two fallbacks (§3.7a).
 - **Aluminum powder** (PR 266 §3.7; NFPA 484 is now NFPA 660, 2025: Chapter 7 for the dust hazard analysis,
   Chapter 22 for metals, 22.15 for AM):
   - a Class D extinguisher (McMaster 6435T23);
@@ -883,90 +929,99 @@ sit on 2 mm PEEK base plates. Its 4 + 4 cartridges need a Mean Well HRP-600-24, 
   machine on aluminum, so its SOPs and dust hazard analysis are the closest template. The questions on the safety
   equipment are in [`day0/safety-equipment.md`](day0/safety-equipment.md) §5.
 
-### 3.7a Safety equipment (#412, 2026-12-12)
+### 3.7a Safety equipment (#412, 2026-12-12; trimmed 2026-12-13)
 
 Where it is:
-- **Full kit, the reasons, and the questions for the LSO and EHS:**
+- **The kit, the full-power step audit, the fallbacks and the questions for the LSO and EHS:**
   [`day0/safety-equipment.md`](day0/safety-equipment.md).
-- **Parts:** [`parts.csv`](parts.csv) S1–S28.
-- **Numbers:** [`day0/safety_kit.py`](day0/safety_kit.py).
+- **Parts:** [`parts.csv`](parts.csv) S1–S28, with S9a and S9b.
+- **Numbers for the eyewear and the fallback barriers:** [`day0/safety_kit.py`](day0/safety_kit.py).
 - **Drawings:** [`cad/ft_safety.py`](cad/ft_safety.py), in the CAD and the video's room model
-  ([`img/video-room-safety.png`](img/video-room-safety.png): `video/scene.py`'s `room()` and `service_barrier()`, as the video
-  draws them).
+  ([`img/video-room-safety.png`](img/video-room-safety.png)). These still show #412's proposal: the lit sign, the
+  dispenser and the barrier ring, which are now options.
 
-| Outside the strip doors | Inside, by the doors | Service: the barrier ring |
+| Outside the strip doors | Inside, by the doors | #412's barrier ring (now not in the kit) |
 |---|---|---|
 | ![door](img/cad-safety-door.png) | ![inside](img/cad-safety-inside.png) | ![service](img/cad-safety-service.png) |
 
 | Need | What | parts.csv | Price |
 |---|---|---|---:|
-| Eyewear | Thorlabs LG1 (OD 7+, EN 207 D LB6 at 1070 nm; fits over prescription glasses), six pairs, in a dispenser inside the doors | S2, S12 | $1,500 |
-| Service barrier | Laservision USA BFS.M5P06 folding panels, 49.5 × 83 in.: six in a U against a hard wall, or ten in a 3.8 × 2.5 m ring round a free-standing bench | S9 | $7,000–12,500 |
-| Lit door sign | Thorlabs LSS10 lightbox and LSS10D4 Class 4 DANGER sign outside the strip doors, switched by K5 on the G9SE's X1; its contact is the Pi's SIGN_LIT | S7, S8 | $500 |
-| Other signs and labels | NOTICE sign for the barrier (Thorlabs LSS10N), posted procedures and authorized-user list, labels on the machine, hot-surface labels | S10, S11, S24, S25 | under $500 |
+| Class 1 | safety relay and interlock station, tongue switches on the lid and the beam tube, stray-beam thermostats | S1, S5, S6 | $1,500 |
+| Eyewear | Thorlabs LG1 (OD 7+, EN 207 D LB6 at 1070 nm; fits over prescription glasses), three pairs, for first light before the Class 1 check | S2 | $500 |
+| Signs and labels | the NOTICE sign at the strip doors (Thorlabs LSS10N), posted procedures and authorized-user list, labels on the machine, hot-surface labels and gloves | S10, S11, S24, S25 | under $500 |
 | Powder | respirators and P100 filters, flame-resistant coats, gloves, bonding cables, bronze scoop and spatula, spill kit, steel cabinet and cans | S13–S19, S21 | $2,500 |
-| Dust vacuum | the room's air-powered vacuum, if its nameplate lists Class II Group E; if not, McMaster 5572N116 | S20 | $0–3,000 |
+| Dust vacuum | the room's air-powered explosion-proof vacuum, if its nameplate lists Class II Group E; if not, McMaster 5572N116 | S20 | $0–3,000 |
+| Room | Class D extinguisher, room O₂ monitor (CB 154 may have both: asked) | S3, S4 | $1,500–2,000 |
 | Argon | wall brackets, a strap per cylinder, twice; O₂ bump-test kit | S22, S23 | $1,000 |
 | Lockout, first aid, eyewash | lockout kit and two plug lockouts; ANSI Class B and burn kits; a self-contained eyewash outside the enclosure | S26–S28 | $500 |
-| Already listed | safety relay and interlock station, tongue switches, stray-beam switches, Class D extinguisher, room O₂ monitor | S1, S3–S6 | $3,000–3,500 |
-| **Safety group** (`out/costs.csv`) | | | **$15,500–25,500** |
+| **Safety group** (`out/costs.csv`) | | | **$7,500–11,500** |
+| Options for the LSO, at zero quantity | ceiling curtain at the strip doors (S9a, $2,000–3,000); Newport PLSP-02 (S9b, $3,720 list: a purchase order and "5 Weeks"); the lit door sign (S7, S8, $500); an eyewear dispenser (S12) | S7–S9b, S12 | $0 |
 
-**Barrier: (b), a portable rated barrier around the bench for service; the strip doors stay as they are.**
-- **When the hazard exists.** The machine is Class 1 in operation. The beam leaves it only during service, so the
-  ring encloses only that place and time. It doesn't depend on the enclosure's walls, which may be clear like the
-  doors, and others in the enclosure keep working.
-- **The rule that goes with it.** Its panels and the eyewear share one rule: with the box open or the beam tube off,
-  the guide laser or 30 W at most.
-  - At 30 W every barrier read holds every case.
-  - At 300 W the D AB6 panels hold the f-theta beam from 1.5 m past the focus, but not the collimated beam.
-  - Rigid Phillips panels ($17,500 for ten) hold that too, if the LSO wants them.
-- **(a), a rated curtain at the strip doors, is cheaper at about $3,000.** But it needs opaque enclosure walls, and
-  it makes the whole enclosure the controlled area during service.
-- **(c), film on the strips, has no damage rating.** It stops diffuse light only.
+**No barrier: every step above the guide laser runs in the closed box.**
+- **The audit.** `day0/safety-equipment.md` §2 lists 15 steps that fire the laser above the guide laser, from S1 to
+  the first full-power build.
+- **What moved.** Three were open-box as written, and each moves into the closed box:
+  - S1's "first low-power marks" become S2's, on a burn plate inside the box;
+  - an alignment burn, if the guide spot is faint, is made the same way;
+  - the emission check on arrival becomes S2's first step, into the dump inside the box.
+- **What changed in the procedure.** The interlock drop is timed on the lid and the beam tube with the laser armed
+  and no emission. #412's open-path alignment at 30 W is dropped: nothing in the plan needs it.
+- **What service is now.** With the box open, it is guide laser only. The enclosure behind the strip doors is posted
+  with the NOTICE sign during service, which is ANSI Z136.1's temporary controlled area for a Class 1 machine with an
+  embedded Class 4 laser.
+- **What stays.** Nothing that makes the machine Class 1 changes: the enclosure, the two windows (the baffled camera
+  port's included), the G9SE-201 chain and the thermostats.
 
-**Lit door sign.** Wired to the safety relay, it is lit exactly while emission is possible. `ftctl` won't arm with it
-dark, and stops a build if it goes dark (fault DOOR_SIGN_DARK; [`control/`](control/README.md) §2.1). It warns; the
-interlock chain doesn't depend on it.
+**The eyewear is for first light.** Until the LSO's Class 1 check at full power passes, the people in the powder
+enclosure wear LG1 while S2 runs. The three pairs are for two operators and the LSO.
 
-**Ordering.**
-- The barrier is over the $3,500 card limit, so it needs a Workday requisition. So do Thorlabs' lines, which the
-  eyewear and signs take just over the limit (§3.8).
-- Everything else read as in stock, shipping in days.
-- The schedule allows 3–10 working days for the safety parts. That is inside the LSO's 5–15, so no date moves.
+**Lit door sign: optional.** With it fitted (S7, S8), set `Config.door_sign = True`. `ftctl` then won't arm with the
+sign dark, and stops a build if it goes dark (fault DOOR_SIGN_DARK; [`control/`](control/README.md) §2.1). Without it,
+the supervisor doesn't read SIGN_LIT.
+
+**Ordering.** Every safety line goes on a card now, and nothing in the kit needs a requisition. The schedule allows
+2–5 working days for the safety parts (was 3–10), and no milestone moves (`out/summary.md`).
 
 ### 3.8 Parts and cost
 
-From [`parts.csv`](parts.csv) (`python fast_track.py`, rerun 2026-12-12 for #412), each line rounded to the nearest $500
-on its own (so the groups need not add up to the total; exact sums in [`out/costs.csv`](out/costs.csv)). Since FT-1T3 (2026-12-09), FT-1 carries
-the three-bar bed, the X-LSM150B, the Ø100 window, the 600 W heater supply and the 86 L/min gas line; FT-0 and FT-1V
-keep the Ø40.
+From [`parts.csv`](parts.csv) (`python fast_track.py`, rerun 2026-12-13 with the trimmed safety kit), each line rounded to
+the nearest $500 on its own (so the groups need not add up to the total; exact sums in [`out/costs.csv`](out/costs.csv)).
+Since FT-1T3 (2026-12-09), FT-1 carries the three-bar bed, the X-LSM150B, the Ø100 window, the 600 W heater supply and
+the 86 L/min gas line; FT-0 and FT-1V keep the Ø40.
 
 | Group | FT-0 | FT-1 (FT-1T3 bed) | FT-1V |
 |---|---:|---:|---:|
 | Laser and optics (used) | $6,500–9,500 | $6,500–9,500 | $6,000–8,500 |
-| Scan control and computing | $2,500–4,500 | $2,500–4,500 | $2,500–4,500 |
+| Scan control and computing | $2,500–5,000 | $2,500–5,000 | $2,500–5,000 |
 | Motion | $0–0 | $6,000–6,500 | $6,000–6,000 |
 | Enclosure and chamber | $2,000–2,500 | $2,000–3,000 | $12,000–14,500 |
-| Heated plate | $500–1,000 | $1,500–2,000 | $1,000–1,500 |
+| Heated plate | $500–1,500 | $1,500–2,000 | $1,000–1,500 |
 | Gas and O₂ | $3,500–5,500 | $4,500–7,500 | $3,500–5,500 |
-| Safety (#412's kit, §3.7a) | $15,500–25,500 | $15,500–25,500 | $15,500–25,500 |
+| Safety (the trimmed kit, §3.7a) | $7,500–11,500 | $7,500–11,500 | $7,500–11,500 |
 | Stock and shop time ($65/h) | $4,500–9,000 | $9,500–19,000 | $7,500–15,500 |
 | Glovebox (if the lab has none free) | $0–2,500 | $0–2,500 | $0–2,500 |
 | Monitoring (camera, lights, photodiode, AE, digitizer) | $6,000–7,500 | $7,000–9,000 | $6,500–8,500 |
-| **Total** | **$41,500–68,500** | **$55,000–89,000** | **$61,500–93,500** |
-| Total without monitoring | $35,500–60,500 | $48,000–80,000 | $54,500–84,500 |
+| Bench and fixturing (#409) | $1,500–2,000 | $1,500–2,000 | $1,500–2,000 |
+| **Total** | **$35,000–57,500** | **$48,500–78,000** | **$54,500–82,000** |
+| Total without monitoring | $28,500–50,000 | $41,500–69,000 | $48,000–73,500 |
+| With #412's full kit (2026-12-12), before #408's and #409's lines | $41,500–68,500 | $55,000–89,000 | $61,500–93,500 |
 | Before #412's safety kit (2026-12-12) | $29,000–46,500 | $42,500–67,500 | $49,000–71,500 |
 | Round 3 (2026-11-28), before FT-1T3 | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
+
+The trim takes $8,500–14,000 off each option before tax: the barrier ring, three pairs of eyewear, the lit sign and
+its relay box, and the dispenser. The rerun also picks up lines merged since 2026-12-12: #408's braced cabinet table
+(C6b, in scan control) and FT-0's shelf supply (H2c, in the heated plate), and #409's bench and fixturing (B1–B10).
 
 - **Purchase orders.** The Zaber stages need one if both go on one order ($6,029 with the X-LSM150B; FT-1V's
   X-LSM100B pair is $5,896). Buying the piston stage from
   Thorlabs instead (MTS50/M-Z8 + KDC101, $2,179.18, both "Available: Today") keeps the stage orders under $3,500. Its
   44 N vertical rating carries the rod only with one O-ring at about 10 % squeeze (structural FEA). FT-1V adds a PO to
-  Ideal Vacuum (~$9.5k). #412's safety kit changes two vendors:
-  - **Laservision USA**, for the barrier ($7,000–12,500), needs a PO.
-  - **Thorlabs**' lines come to about $3,500, just over the card limit: about $2,000 of eyewear and signs (S2, S7, S10)
-    plus the machine's Thorlabs parts. So they need a PO too: charging them to a card in parts would be a split purchase,
-    which BYU's card rules (below) don't allow.
+  Ideal Vacuum (~$9.5k). The trimmed safety kit (2026-12-13) needs no PO:
+  - **Laservision USA**'s barrier, #412's one safety PO, is out of the kit. The fallback that would need one is
+    Newport's PLSP-02 (S9b, $4,000 with tax), if the LSO picks it.
+  - **Thorlabs**' own lines now come to about $2,500 (three pairs of eyewear, the NOTICE sign and the photodiode branch),
+    under the card limit. With #412's six pairs and the lit sign they were about $3,500 and needed a PO. If the
+    monitoring lights (MON2) also come from Thorlabs at their high price, the order goes over again.
 
   **At the high end McMaster's lines now come to about $5,500–6,500** (stock, the four-post frame,
   fittings, HEPA, extinguisher, and $3,000 for a dust vacuum if the room's doesn't qualify), over the $3,500 PCard limit: they fall naturally into orders days apart (S1's frame and
@@ -974,8 +1029,9 @@ keep the Ø40.
 - **BYU's purchasing-card rules** (public page, read in round 3): at most $3,500 a purchase, no split purchases, and
   $10k a month on a card ($20k on a department custodian's card). Two Zaber stages on two charges would be a split
   purchase, so they need a Workday requisition, or the piston stage comes from Thorlabs. `fast_track.py` totals what
-  is left for cards: FT-1's card orders come to about $44,500 at the high prices, 4.4 times one card's monthly limit,
-  so they go on several cards or over two months. Public pages don't mention eBay.
+  is left for cards: FT-1's card orders come to about $49,500 at the high prices, 4.9 times one card's monthly limit,
+  so they go on several cards or over two months. (They rose from $44,500 on 2026-12-13: Thorlabs' lines moved
+  from a PO to a card, and #409's bench lines were added.) Public pages don't mention eBay.
 - **Prices** are in [`live-reads-2026-11-26.csv`](live-reads-2026-11-26.csv) and round 2's
   [`live-reads-2026-11-27.csv`](live-reads-2026-11-27.csv) (all 14 eBay listings read; the Edwards RV3 pump had sold), and
   round 3's [`live-reads-2026-11-28.csv`](live-reads-2026-11-28.csv) (PicoScope, the Pi HQ camera, the AE chain, the
@@ -1133,7 +1189,7 @@ spot works.
 
 | Risk | Check | Fallback |
 |---|---|---|
-| The used laser is faulty or EOS-locked | interface, hours, power check on arrival, inside "Free returns" | the YLR-200-SM-EOS backup; the new IPG (12–15 weeks) |
+| The used laser is faulty or EOS-locked | interface and hours on arrival; the power check at S2, in the closed box, inside "Free returns" | the YLR-200-SM-EOS backup; the new IPG (12–15 weeks) |
 | The RTC4 won't run with this head (the 64-bit DLL exists: round 3) | ask the seller for the card's driver package; guide-laser test in week 1; correXion grid | the RTC5 with SCANLAB's XY2-100 converter (quote), or a Teensy XY2-100 controller (OPAL / DTU) |
 | Back reflection damages the used laser | the 30 mm lens offset; 50 W test on a bead-blasted plate watching the status bit; ask IPG about protection | tilt the head 3° (defocuses the edges ±1 mm) |
 | The shop can't give 8–12 hours a working day | book it on day 0 | send the plates and sheet parts out (fab/'s outsourced split) |
@@ -1285,7 +1341,15 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
   simulated.
 - **The doser line** (#354, ~$1,000): drawn as FT-1's planned upgrade (`build("FT-1", bed="t3", doser=True)`); buy it
   once a bench day proves the line tube.
-- **The coupled chamber model** (#424, [`analysis/coupled/`](analysis/coupled/README.md), simulated): FT-1 needs its box fan (without it, box air reaches ftctl's 45 °C hold), an IR thermometer on the slide (the ring can't see soot), a room held to ±2 K, and a blow test for the bed's shear. The 57-job ORC sweep is written, not run.
+- **A two-sided recoat** (#422, [`two-sided-recoat/`](two-sided-recoat/README.md)): not adopted. Spreading on both
+  passes would save at most 9 min of a three-bar build and 4 min of a Ø40 build, because the plate's heat sets most
+  layers. On the T3 it needs more travel than the X-LSM150B has, unless it doses with a doser line at each end. Decide
+  it again with the doser line, where a second line would hide the doser's 5–7 s a layer in the scan. To test at
+  commissioning: step the plate before the return. In the DEM, the return at the spread's height drags the fresh
+  layer, and stepping first stops that at no cost.
+- **The coupled chamber model** (#424, [`analysis/coupled/`](analysis/coupled/README.md), simulated): FT-1 needs its box
+  fan (without it, box air reaches ftctl's 45 °C hold), an IR thermometer on the slide (the ring can't see soot), a
+  room held to ±2 K, and a blow test for the bed's shear. The 57-job ORC sweep is written, not run.
 
 ## 7. Decisions for Sterling
 

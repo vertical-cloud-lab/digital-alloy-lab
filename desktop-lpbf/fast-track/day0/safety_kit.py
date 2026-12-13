@@ -95,7 +95,7 @@ def z_where_lb_holds(p_w: float, n: int) -> float:
 def rows_a():
     out = []
     for lab, p in (("direct beam, 300 W", P_NEW), ("specular off bare Al, 0.9 x 300 W", R_SPEC * P_NEW),
-                   ("alignment at 10 % (30 W)", 0.1 * P_NEW), ("alignment at 1 % (3 W)", 0.01 * P_NEW),
+                   ("10 % (30 W, the floor)", 0.1 * P_NEW), ("1 % (3 W)", 0.01 * P_NEW),
                    ("direct beam, 400 W (L1, for comparison)", P_OLD)):
         need = od_needed(p)
         out.append((lab, f"{need:.2f} (>= {math.ceil(need * 10) / 10:.1f})", f"7+ (margin {LG1['od'] - need:.1f})",
@@ -106,8 +106,8 @@ def rows_a():
 def rows_b():
     out = []
     for lab, p in (("collimated 5 mm beam (scan head off), 300 W", P_NEW),
-                   ("collimated 5 mm beam, alignment at 30 W", 0.1 * P_NEW),
-                   ("collimated 5 mm beam, alignment at 3 W", 0.01 * P_NEW)):
+                   ("collimated 5 mm beam at 10 % (30 W)", 0.1 * P_NEW),
+                   ("collimated 5 mm beam at 1 % (3 W)", 0.01 * P_NEW)):
         e = e63(p, D_COL)
         n = lb_needed(e)
         out.append((lab, f"{D_COL / math.sqrt(2) * 1e3:.1f} mm", f"{e:.2e}", f"D LB{n}",
@@ -130,7 +130,7 @@ def rows_c():
     a, pk = irr_cm2(P_NEW, D_COL)
     out.append(("collimated 5 mm beam (scan head off), any distance in the room", "5 mm", f"{a:,.0f}", f"{pk:,.0f}"))
     a, pk = irr_cm2(0.1 * P_NEW, D_COL)
-    out.append(("collimated beam at 30 W (alignment)", "5 mm", f"{a:,.0f}", f"{pk:,.0f}"))
+    out.append(("collimated beam at 10 % (30 W)", "5 mm", f"{a:,.0f}", f"{pk:,.0f}"))
     return out
 
 
@@ -213,12 +213,15 @@ def main():
     L += [f"| {a} | {b} | {c} | {d} | {e} |" for a, b, c, d, e in rows_b()]
     L += ["", f"- **LG1's D LB6 covers the collimated beam up to {p6:.0f} W**, and the full 300 W once the beam is "
           f"**{z6:.2f} m** or more past the f-theta's focus.",
-          "- So LG1 is rated for every exposure the procedures allow: the diverging beam past the lens at a working "
-          "distance, diffuse and specular light, and the collimated beam at alignment power (≤ 30 W).",
-          "- It is not rated for the collimated beam at full power. The rule that follows: **with the beam path open "
-          "between the collimator and the scan head, the laser stays at ≤ 30 W** (or the guide laser only). None "
-          "of the 1 µm eyewear read on 2026-12-12 is rated above D LB6 at 1070 nm (NoIR YG3, which is Thorlabs LG1 "
-          "and Newport N-YG3-34; Laservision P1M02; MSE LSADY-3A, OD 8+; issue 386's reads).", "",
+          "- So LG1 is rated for the diverging beam past the lens at a working distance, for diffuse and specular "
+          f"light, and for the collimated beam up to {p6:.0f} W.",
+          "- It is not rated for the collimated beam at full power. None of the 1 µm eyewear read on 2026-12-12 is "
+          "rated above D LB6 at 1070 nm (NoIR YG3, which is Thorlabs LG1 and Newport N-YG3-34; Laservision P1M02; "
+          "MSE LSADY-3A, OD 8+; issue 386's reads). The rule that follows (2026-12-13, "
+          "[`safety-equipment.md`](safety-equipment.md) §2): **with the box open or the beam tube off, the guide "
+          "laser only.** Every step above it runs in the closed, interlocked box. This replaces #412's \"30 W at "
+          "most\" with the path open: `ftctl`'s floor on the 400 W L1 is 40 W, and nothing in the plan needs power "
+          "with the box open.", "",
           "## C. What a barrier sees (300 W)", "",
           "| Beam at the barrier | 1/e² diameter | Average (W/cm²) | Peak (W/cm²) |", "|---|---|---:|---:|"]
     L += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows_c()]
@@ -252,12 +255,14 @@ def main():
                  + " | ".join("holds" if eq <= r else "**exceeds**" for _, _, r in RATINGS) + " |")
     z_ab6 = z_where_holds(P_NEW, RATINGS[0][2])
     L += ["", "Ratings as 1 mm equivalents: " + "; ".join(f"{n}: {r:,.0f} W/cm²" for _, n, r in RATINGS) + ".", "",
-          "- **At 30 W (the laser's 10 % minimum, the alignment power) every barrier read holds every case.** At 300 W "
+          "- **At 30 W (the YLR-300's 10 % floor) every barrier read holds every case**, and at 40 W (the L1's "
+          "floor, 1,910 W/cm² for the collimated beam) too. At 300 W "
           "only the rigid Phillips panels hold the collimated beam, and the D AB6 panels and curtains hold the f-theta "
           f"beam only from {z_ab6:.1f} m past the focus.",
-          "- So the panels or curtain go with the same rule as the eyewear: **with the box open or the beam tube off, "
-          "guide laser or 30 W at most; full power only with the machine closed and interlocked** (Class 1), as for "
-          "the calorimetric power check (parts.csv L9) inside the closed box.", ""]
+          "- Since 2026-12-13 the kit has no barrier: **with the box open or the beam tube off, the guide laser "
+          "only; every step above it runs with the machine closed and interlocked** (Class 1), as the calorimetric "
+          "power check (parts.csv L9) does. The panels and curtain here are the LSO's fallbacks (S9a, S9b; "
+          "[`safety-equipment.md`](safety-equipment.md) §4), sized for a step the LSO approves at the 40 W floor.", ""]
     (HERE / "safety-kit-numbers.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

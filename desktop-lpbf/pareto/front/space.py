@@ -126,6 +126,13 @@ LASER_FREIGHT = {"L1": (300.0, 600.0), "L1v2": (1265.80, 1765.80), "L1d": (500.0
                  "L1h": (500.0, 500.0), "L1c": (500.0, 500.0), "L1p3": (300.0, 600.0), "L1v9": (300.0, 600.0),
                  "L1v1": (300.0, 800.0)}
 CHILLER_LINES = ("L10p1",)              # in the lean FT-1 for its water-cooled L1
+COOL_SRC = "desktop-lpbf/fast-track/cooling/README.md (#411, PR 417)"
+# An air-cooled laser (YLR-300-AC) still needs water for the scan head (60-190 W) and the dump during power checks:
+# a TEYU CW-5000DI on an ordinary outlet, about $500, ships in days (#411). The 12:00 run had no cooling for these.
+RECIRC = line("L10a", 1, "S2", "TEYU CW-5000DI recirculator for the scan head and the dump (air-cooled laser)",
+              vendor("TEYU CW-5000DI seller", (0, 2), (2, 5), "ships in days (cooling/README.md, #411): estimate"),
+              450.0, 600.0, "#411: an air-cooled laser's scan head and dump", f"{COOL_SRC}; parts.csv L10 note",
+              gate="S2 FULL POWER INTO THE DUMP", status="estimate")
 
 
 def laser_levels():
@@ -142,6 +149,7 @@ def laser_levels():
         remove = ["L1"]
         if cool == "air":
             remove += list(CHILLER_LINES)
+            add.append(RECIRC)           # #411: the scan head and the dump still need water
         power = cfg(lid, "laser_power_W", 0.0)
         rk = RISK[RISK_CLASS[lid]]
         meta = dict(power_W=power, cooling=cool, circuit=circ, returns=returns, backend_h=backend_h,
@@ -198,6 +206,33 @@ D25_X = xometry_set(D25_PIECES)
 CUBE_X = xometry_set(CUBE_PIECES)
 
 
+def vendor_of_route(route):
+    """'Xometry CNC, economy' -> 'Xometry'; 'OSH Cut flat, standard' -> 'OSH Cut'; 'SendCutSend, 28a-...' -> 'SendCutSend'."""
+    v = route.split(",")[0].strip()
+    for tail in (" CNC", " flat"):
+        v = v[:-len(tail)] if v.endswith(tail) else v
+    return v
+
+
+def _t3_vendor_usd():
+    """Each T3 route's spend per vendor (USD, the quotes): the order model needs Xometry's share, which shares a
+    vendor with the made-part order (reviewer finding, 2026-12-12)."""
+    import csv
+    out = {"xometry": {"Xometry": T3_X[0]}, "mix_cheap": {}, "mix_fast": {}}
+    p = HERE.parent / "outsourced-parts" / "out" / "best.csv"
+    if p.exists():
+        best = {x["pid"]: x for x in csv.DictReader(open(p))}
+        for route, k in (("mix_cheap", "cheapest"), ("mix_fast", "fastest")):
+            for pid in T3_PIECES:
+                if pid in best:
+                    v = vendor_of_route(best[pid][f"{k}_route"])
+                    out[route][v] = out[route].get(v, 0.0) + float(best[pid][f"{k}_usd"])
+    return out
+
+
+T3_VENDOR_USD = _t3_vendor_usd()
+
+
 def gas_meta(cid):
     return dict(sheet_mean=cfg(cid, "gas_sheet_speed_mean_m_s"), sheet_share=cfg(cid, "gas_share_at_2p5_m_s_pct"),
                 shear_Pa=cfg(cid, "gas_bed_shear_max_Pa"), fume_pct=cfg(cid, "gas_fume_caught_pct"),
@@ -219,7 +254,9 @@ def bed_levels():
     h1 = PARTS["H1"]
     t3_add.append(line("H1t3", 8, "FT-1T3", "Cartridge heaters for the T3 bed (8)", "LulzBot", 8 * float(h1["unit_low"]),
                        8 * float(h1["unit_high"]), "the T3 bed's eight cartridges (lean: they come later)",
-                       f"{PARTS_SRC} H1 x 8", gate="FT-1T3 pieces made", status="quote"))
+                       f"{PARTS_SRC} H1 x 8", gate="FT-1T3 bed in, 86 L/min commissioning", status="quote"))
+    # (gated on the bed going in, not on the pieces: the pieces are an outside vendor's arrival from day 0, and a gate
+    # on them made the plan add that arrival to the heaters' delivery; reviewer finding of 2026-12-12)
     t3_meta = dict(coupon="e8_subsize", coupon_text="three sub-size ASTM E8 flat bars a build (11 mm tall blanks)",
                    plate="112 x 51 mm", gas=gas_meta("FT-1T3"), dose_layers_per_stroke=cfg("FT-1T3", "dose_factor_pulsed"),
                    layer_text=cfg("FT-1T3", "deposit_even_line"), heater_W=cfg("FT-1T3", "thermal_heater_held_200C_W"),
@@ -262,13 +299,14 @@ def t3_route_levels():
         Level("t3_route", "mix_cheap", "T3 pieces, cheapest mix of vendors (outsourced-parts run)", (), (),
               dict(usd=(1631.0, 1773.0), arr_wd=(17, 18), shop_h=(0, 0, 0), hand_h=2.3 + 1.0), "quote",
               "desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): "
-              "the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, 24 days (17 wd)",
+              "the 14 T3 pieces at the cheapest safe route each: $1,631-1,773, in hand by working day 17-18",
               "flat pieces MK-26, MK-28a-e, MK-30 at SendCutSend or OSH Cut; machined ones at Xometry economy",
               origin="outsourced-parts"),
         Level("t3_route", "mix_fast", "T3 pieces, fastest mix of vendors (outsourced-parts run)", (), (),
               dict(usd=(3925.0, 4271.0), arr_wd=(10, 12), shop_h=(0, 0, 0), hand_h=2.3 + 1.0), "quote",
               "desktop-lpbf/pareto/outsourced-parts/options.csv (claude/pareto-outsourced-parts-20261212 c80cb04a): "
-              "the 14 T3 pieces at the fastest safe route each: $3,925-4,271, 14-16 days (10-12 wd)",
+              "the 14 T3 pieces at the fastest safe route each: $3,925-4,271, in hand by working day 10-12 (the "
+              "longest, MK-06c, 21 days); Xometry's share, $3,239, is over a card's $3,201 of goods, so a PO",
               "Xometry expedite where it is selectable", origin="outsourced-parts"),
         Level("t3_route", "na", "no T3 bed", (), (), {}, "na", ""),
     ]
@@ -329,11 +367,31 @@ def bo_medium(case):
     return bo_meshchecks(case).get("medium")
 
 
+GAS_SRC = "desktop-lpbf/pareto/gas-cfd/options.csv (issue 389, PR 397; OpenFOAM, GCI on the finest three meshes)"
+
+
+def _gas_line(i, item, lo, hi, gate, why, src):
+    return line(i, 1, "FT-1", item, "OSH Cut (fixturing plates)", lo, hi, why, src, gate=gate, status="quote")
+
+
 def t3_gas_levels():
+    rec = _gas_line("GZT3", "T3 slot nozzle to the gas run's recipe: laser-cut 5052 layer stack, 128 x 5 mm slot with "
+                    "the deck as its floor, exit 15 mm before the plate; 304 perforated layer and 100-mesh cloth "
+                    "(GAS-T3-OPT-PERF-LASER)", 279.37, 477.41, "FT-0 -> FT-1 upgrade",
+                    "the gas run's best T3 nozzle (its MK-27a, still counted in the T3 pieces, is the overlap)", GAS_SRC)
     out = [Level("t3_gas", "na", "no T3 bed", (), (), {}, "na", ""),
-           Level("t3_gas", "drawn", "the drawn MK-27 nozzle at 86 L/min", (), (),
-                 dict(lpm=86.0, gas=None), "simulation", f"{CFG_SRC} row FT-1T3",
-                 "peak shear 0.106-0.142 Pa by mesh (configurations README, Limits)")]
+           Level("t3_gas", "drawn", "the drawn MK-27 nozzle (fix 2: three screens and a pin) at 86 L/min", (), (),
+                 dict(lpm=86.0, gas=dict(sheet_mean=2.65, sheet_share=75.1, shear_Pa=0.132, shear_hi_Pa=0.140,
+                                         fume_pct=99.0, flow_L_min=86.0)),
+                 "simulation", f"{GAS_SRC} GAS-T3-REF-*",
+                 "the gas run: 0.115 Pa over the bars, 0.128-0.140 at the side margins; 75 % of the bed at 2.5 m/s"),
+           Level("t3_gas", "recipe110", "the gas run's T3 recipe at 110 L/min: 128 x 5 mm slot, deck as floor, laser-cut "
+                 "stack (OSH Cut)", (), (rec,),
+                 dict(lpm=110.0, redraw_h=(2.0, 4.0), gas=dict(sheet_mean=2.821, sheet_share=100.0, shear_Pa=0.0936,
+                                                              shear_hi_Pa=0.0936, fume_pct=100.0, flow_L_min=110.0)),
+                 "simulation", f"{GAS_SRC} GAS-T3-OPT-PERF-LASER-110",
+                 "run 10 % over the 100 L/min design point, as the gas run advises; 0.094 Pa peak, all of the bed at "
+                 "2.5 m/s, all the fume caught", origin="gas")]
     b = bo_best()
     if b is not None:
         g = dict(sheet_mean=b["sheet_mean_m_s"], sheet_share=b["coverage_pct"],
@@ -369,6 +427,31 @@ def t3_gas_levels():
     return out
 
 
+def d40_gas_levels():
+    """The Ø40 (and Ø25) bed's nozzle (gas run, issue 389). Its mesh-checked CFD has the drawn MK-11 at 27 L/min
+    with no part of the bed at 2.5 m/s (mean 2.26 m/s), so the drawn nozzle runs at the repo's 32.4 L/min case."""
+    rec = _gas_line("GZD40", "Ø40 slot nozzle to the gas run's recipe: laser-cut 5052 stack (MK-11a redrawn), 55 x 5 mm "
+                    "slot with the deck as its floor, exit 15 mm before the plate, perforated layer and cloth "
+                    "(GAS-D40-OPT-OSHCUT)", 145.06 - 13.56, 262.51 - 13.56, "FT-0 -> FT-1 upgrade",
+                    "the gas run's Ø40 recipe, less the drawn MK-11a it replaces at the made-part route's price "
+                    "(JLC3DP $13.56, lean/out/made-parts.csv; the credit was OSH Cut's $110.39 before a reviewer's "
+                    "finding of 2026-12-12)", GAS_SRC)
+    return [
+        Level("d40_gas", "na", "not the Ø40 bed", (), (), {}, "na", ""),
+        Level("d40_gas", "drawn32", "the drawn MK-11 flat nozzle at 32.4 L/min", (), (),
+              dict(lpm=32.4, gas=dict(sheet_mean=2.713, sheet_share=93.0, shear_Pa=0.1187, shear_hi_Pa=0.124,
+                                      fume_pct=98.1, flow_L_min=32.4)),
+              "simulation", f"{GAS_SRC} GAS-D40-MK11-OSHCUT-32",
+              "93 % of the bed at 2.5 m/s, but the rim reaches 0.119-0.124 Pa, at the 0.118 Pa lift line", origin="gas"),
+        Level("d40_gas", "recipe47", "the gas run's Ø40 recipe at 47 L/min: 55 x 5 mm slot, deck as floor (OSH Cut)",
+              (), (rec,),
+              dict(lpm=47.3, redraw_h=(1.0, 2.0), gas=dict(sheet_mean=2.89, sheet_share=100.0, shear_Pa=0.0951,
+                                                            shear_hi_Pa=0.0951, fume_pct=100.0, flow_L_min=47.3)),
+              "simulation", f"{GAS_SRC} GAS-D40-OPT-OSHCUT-47",
+              "run 10 % over the 43 L/min design point, as the gas run advises", origin="gas"),
+    ]
+
+
 def piston_levels():
     m2 = part_line("M2", stage="FT-1", gate="stages arrive", why="Zaber X-VSR20A piston stage, 100 N (on the Zaber order)")
     return [
@@ -386,14 +469,15 @@ def piston_levels():
 def powder_levels():
     m3s = part_line("M3s", stage="FT-1", why="Ø40 hopper outlet shutter (powder-deposit.md remedy 6)")
     return [
-        Level("powder", "slot3_as_drawn", "Ø40 hopper as drawn (3.0 mm slot)", (), (),
+        Level("powder", "slot3_as_drawn", "Ø40 hopper before #413 (3.0 mm slot)", (), (),
               dict(layers_per_stroke=90.3, s_layer=0.10, redraw_h=(0, 0)), "simulation",
               f"{CFG_SRC} FT-1-d40 dose_factor_pulsed (PR 355 DEM)", "keeps flowing after the vibrator stops: 90 layers "
               "a stroke, so it cannot run a build as drawn"),
-        Level("powder", "slit15", "Ø40 hopper redrawn with the T3 hopper's 1.5 mm slit, pulsed", (), (),
-              dict(layers_per_stroke=2.0, s_layer=0.85, redraw_h=(2.0, 4.0)), "estimate",
-              f"{CFG_SRC} FT-1T3 dose_factor_pulsed 1.96 (DEM of the T3 hopper's slit)",
-              "the T3 hopper's slit gives 2.0 layers a stroke and an even sheet; the Ø40 hopper with it is not simulated"),
+        Level("powder", "slit15", "Ø40 hopper as re-cut in #413 (1.5 mm slit, 1.0 mm lips), pulsed", (), (),
+              dict(layers_per_stroke=2.0, s_layer=0.90, redraw_h=(0, 0)), "simulation",
+              "desktop-lpbf/fast-track/README.md §3.3 (#413, PR 418: AlSi10Mg 2.0 layers a stroke in the DEM); "
+              "desktop-lpbf/pareto/bed-recoater (issue 388: 2.2 layers at 30 um)",
+              "now the drawing (MK-08a/b re-cut); 316L runs free through the slit and needs the shutter (M3s)"),
         Level("powder", "shutter", "Ø40 hopper with an outlet shutter (M3s)", (), (m3s,),
               dict(layers_per_stroke=None, s_layer=0.75, redraw_h=(4.0, 8.0)), "estimate",
               f"{PARTS_SRC} M3s; desktop-lpbf/powder-deposit.md remedy 6", "planned remedy, not simulated"),
@@ -414,6 +498,18 @@ def frame_levels():
                   451.0, 2385.0, "a welded frame clears 60 Hz with the full head (74.7 Hz, upper bound)",
                   "desktop-lpbf/pareto/chamber/options.csv CH-03 minus CH-02 (estimate)", gate="S1 optics bench assembled",
                   status="estimate")
+    pv = vendor("SendCutSend plates + weld (chamber run CH-16)", (2, 14), (0, 2),
+                "SendCutSend instant quote: plates as soon as Dec 16, the flange Dec 15; the gussets' weld and the "
+                "face skim an estimate (chamber run: 6 / 11 / 25 days)")
+    portal = line("FRP", 1, "S1", "Plate portal (CH-16): 3/8 in. 6061 walls and front frame, 1/2 in. head plate, 43 "
+                  "angles in tapped holes, the head's 1/2 in. flange with six welded gussets; the Wiegmann 16x12x8 for "
+                  "the Saginaw. Cost over the lean frame", pv, 150.0 + 1509.0, 400.0 + 2150.0,
+                  "89 Hz with the full head (g4b: 55.4 Hz)", "desktop-lpbf/pareto/chamber/options.csv CH-16 - CH-02, "
+                  "plus g4b's braces it replaces", gate="S1 optics bench assembled", status="quote")
+    portal_s = line("FRS", 1, "S1", "Plate portal with 1/4 in. steel walls (CH-18). Cost over the lean frame", pv,
+                    150.0 + 722.0, 400.0 + 1330.0, "89.7 Hz with the full head; 55.4 if both legs are joints",
+                    "desktop-lpbf/pareto/chamber/options.csv CH-18 - CH-02, plus g4b's braces it replaces",
+                    gate="S1 optics bench assembled", status="quote")
     return [
         Level("frame", "g3", "gantry as drawn (g3)", (), (),
               dict(f1_Hz=cfg("FT-1-d40", "struct_f1_full_head_Hz"), f1_head_lens_Hz=cfg("FT-1-d40", "struct_f1_bolted_Hz"),
@@ -422,6 +518,16 @@ def frame_levels():
               dict(f1_Hz=cfg("FT-1-d40", "struct_f1_full_head_g4b_Hz"),
                    f1_head_lens_Hz=cfg("FT-1-d40", "struct_f1_g4b_Hz"), hours=(3.0, 6.0)), "simulation",
               f"{CFG_SRC} struct_f1_full_head_g4b_Hz (CalculiX, bolted joints)"),
+        Level("frame", "portal", "aluminum plate portal with the head's welded flange, Wiegmann box (chamber run "
+              "CH-16)", (), (portal,), dict(f1_Hz=89.2, f1_head_lens_Hz=89.2, f1_both_legs_Hz=58.4, hours=(10.0, 13.0)),
+              "simulation", "desktop-lpbf/pareto/chamber/README.md 'For the optimizer' (CH-16 - CH-02; CalculiX, middle "
+              "joints, one spring set an angle)", "72 / 89 / 112 Hz at soft / middle / stiff joints; 58.4 Hz if both "
+              "legs of every angle are joints; needs a tap test", origin="chamber"),
+        Level("frame", "portal_steel", "steel plate portal with the head's welded flange, Wiegmann box (chamber run "
+              "CH-18)", (), (portal_s,),
+              dict(f1_Hz=89.7, f1_head_lens_Hz=89.7, f1_both_legs_Hz=55.4, hours=(10.5, 13.5)), "simulation",
+              "desktop-lpbf/pareto/chamber/README.md 'For the optimizer' (CH-18 - CH-02)",
+              "55.4 Hz, no better than g4b, if both legs of every angle are joints", origin="chamber"),
         Level("frame", "welded", "welded g4b gantry (chamber run CH-03)", (), (welded,),
               dict(f1_Hz=74.7, f1_head_lens_Hz=74.7, hours=(4.0, 8.0)), "estimate",
               "desktop-lpbf/pareto/chamber/options.csv CH-03 (claude/pareto-chamber-20261212 fdffba3d): 74.7 Hz "
@@ -471,11 +577,15 @@ def site_levels():
                     vendor("Cleatech (glovebox)", (10, 20), (3, 5), "built to order: not read (estimate); freight"),
                     1330.0, 1450.0, "in place of the glove bag", "desktop-lpbf/fast-track/lean/prices.csv glovebox",
                     gate="FT-0 hand-spread layers and pads", status="quote")
-    dump_alt = line("L9o", 1, "S2", "Ophir/MKS BD5000W-BB-50 5 kW water-cooled beam dump (in stock in a search "
-                    "snapshot) with a flowmeter and thermocouples", vendor("Ophir/MKS (dump)", (0, 2), (2, 4),
-                                                                         "listed in stock (search snapshot)"),
-                    3312.0, 3462.0, "in place of the out-of-stock EKSMA dump (L9)", f"{PARTS_SRC} L9 availability note",
-                    gate="S2 FULL POWER INTO THE DUMP", status="estimate")
+    # 2026-12-13 (PR 294): Ophir's page lists the dump (7Z17206) at $2,744. The "$3,162, In Stock" of the 2026-11-27
+    # search snapshot was its protective housing and shutter (7Z08344), so the dump's stock isn't known: its "Show"
+    # link gives nothing to an anonymous reader. The level stays a what-if: the dump if it is in stock.
+    dump_alt = line("L9o", 1, "S2", "Ophir/MKS BD5000W-BB-50 5 kW water-cooled beam dump, if in stock ($2,744 read "
+                    "2026-12-13; stock not shown) with a flowmeter and thermocouples",
+                    vendor("Ophir/MKS (dump)", (0, 2), (2, 4), "what-if: in stock (not read; the page hides it)"),
+                    2894.0, 3044.0, "in place of the out-of-stock EKSMA dump (L9)",
+                    "ophiropt.com BD5000W-BB-50 (7Z17206) $2,744, read 2026-12-13; flowmeter and thermocouples "
+                    "$150-300 as parts.csv L9", gate="S2 FULL POWER INTO THE DUMP", status="quote")
     lv = [
         Level("site", "buy", "Class D extinguisher and room O2 monitor bought (S3, S4)", (), (), dict(cond=()), "quote",
               f"{PARTS_SRC} S3, S4"),
@@ -496,8 +606,8 @@ def site_levels():
               dict(cond=("G8: the trace analyzer's sample flow at +5 mbar must be shown at commissioning",)), "estimate",
               "lean README cut path"),
         Level("dump", "eksma", "EKSMA 1 kW dump (out of stock; lean L9)", (), (), dict(), "quote", f"{PARTS_SRC} L9"),
-        Level("dump", "ophir", "Ophir/MKS 5 kW dump in stock", ("L9",), (dump_alt,), dict(), "estimate",
-              f"{PARTS_SRC} L9 availability note"),
+        Level("dump", "ophir", "Ophir/MKS 5 kW dump, if in stock", ("L9",), (dump_alt,), dict(), "quote",
+              "ophiropt.com BD5000W-BB-50, read 2026-12-13"),
         Level("window", "d100", "Ø100 window stack (as drawn)", (), (), dict(redraw_h=(0, 0)), "quote", f"{PARTS_SRC} L8b"),
         Level("window", "d508", "Ø50.8 window, stack redrawn", ("L8b",), (part_line("L8", stage="S2",
               gate="window, cover slides, beam dump (Edmund, Thorlabs)"),), dict(redraw_h=(4.0, 8.0)), "quote",
@@ -576,22 +686,64 @@ def field_eval_levels():
     return [
         Level("field_eval", "prebooked", "field evaluation booked during procurement for the week after assembly",
               (), (), dict(key="FIELD_EVAL_PREBOOKED"), "estimate", f"{SAFETY_SRC} NEED_WEEKS FIELD_EVAL_PREBOOKED "
-              "0.5/1.5/5 weeks; SAF-FIELD-EVAL $2,000/$4,000/$8,000", origin="safety"),
+              "0.5/1.5/6 weeks; SAF-FIELD-EVAL $2,500/$6,000/$20,000 (safety options.csv)", origin="safety"),
         Level("field_eval", "after", "field evaluation requested after assembly", (), (), dict(key="FIELD_EVAL"),
-              "estimate", f"{SAFETY_SRC} NEED_WEEKS FIELD_EVAL 1.5/3/8 weeks; SAF-FIELD-EVAL $2,000/$4,000/$8,000",
+              "estimate", f"{SAFETY_SRC} NEED_WEEKS FIELD_EVAL 2/4/12 weeks; SAF-FIELD-EVAL $2,500/$6,000/$20,000 "
+              "(safety options.csv)",
               origin="safety"),
     ]
 
 # --------------------------------------------------------------------------------------------------------------
+# Cooling of a water-cooled laser (#411): the building's chilled water through a loop of its own, or a chiller
+# --------------------------------------------------------------------------------------------------------------
+# Both wait on Facilities: the loop on its tie-in (approval time unknown, cooling/README.md), the chiller on a
+# dedicated 20 A circuit (question 12 of day0/chilled-water-questions.md). Timed as the gate's new-circuit track,
+# 2 / 4 / 8 weeks (estimate). The loop is the plan; the chiller is the fallback if Facilities says no. Ignored for
+# an air-cooled laser (laser_levels adds its recirculator).
+FAC_COOL_WD = (10.0, 20.0, 40.0)
+
+
+def cooling_levels():
+    loop = line("L10w", 1, "S2", "Building chilled-water loop: brazed-plate heat exchanger, pump, reservoir, control "
+                "valve, flow and leak interlocks, drip tray, insulated PEX to a tee upstream of the atomizer's valves",
+                vendor("Chilled-water loop parts", (0, 3), (2, 5), "parts mostly in stock (cooling/parts-loop.csv); "
+                       "one solenoid made to order, an in-stock ASCO works"),
+                3500.0, 3500.0, "#411: a water-cooled laser on building water, if Facilities confirms capacity",
+                f"{PARTS_SRC} L10w; {COOL_SRC} §4 ($3,500 of parts; Facilities' tie-in, $500-2,000, is listed apart "
+                "as CB 154 facility work)", gate="S2 FULL POWER INTO THE DUMP",
+                status="estimate")
+    chiller = line("L10c", 1, "S2", "TEYU CW-6000DN chiller for a dedicated 20 A circuit (the circuit is listed apart)",
+                   vendor("TEYU CW-6000DN seller", (0, 2), (2, 5), "stocked in the US, ships in days (#411)"),
+                   1700.0, 2333.0, "#411's fallback if Facilities says no to the loop",
+                   f"{COOL_SRC} §4 ($1,700-2,333 for the chiller; the new circuit, $500-2,000, is listed apart as CB 154 "
+                   "facility work)", gate="S2 FULL POWER INTO THE DUMP", status="estimate")
+    return [
+        Level("cooling", "loop", "building chilled water through a loop of its own (water-cooled lasers)",
+              CHILLER_LINES, (loop,), dict(fac_wd=FAC_COOL_WD, new_circuit=False, fac_usd=(500.0, 2000.0),
+                                           fac_row="CB 154 cooling work: Facilities' chilled-water tie-in",
+                                           fac_text="Facilities: chilled-water tie-in (time unknown: timed as a new "
+                                                    "circuit, 2/4/8 weeks)"),
+              "estimate", COOL_SRC, "the plan if Facilities answers questions 1-7 favorably"),
+        Level("cooling", "chiller", "TEYU CW-6000DN chiller on its own circuit (the fallback)", CHILLER_LINES,
+              (chiller,), dict(fac_wd=FAC_COOL_WD, new_circuit=True, fac_usd=(500.0, 2000.0),
+                               fac_row="CB 154 cooling work: a dedicated 20 A circuit for the chiller",
+                               fac_text="Facilities: a dedicated 20 A circuit for the chiller (2/4/8 weeks)"),
+              "estimate", COOL_SRC, "if Facilities says no to the loop"),
+    ]
+
+
+# --------------------------------------------------------------------------------------------------------------
 # The space
 # --------------------------------------------------------------------------------------------------------------
-ORDER = ["family", "laser", "chamber", "bed", "t3_route", "t3_gas", "piston", "powder", "frame", "route", "dump", "window",
-         "circuits", "field_eval", "site", "handling", "cylinder", "pump", "controls", "monitoring", "crew"]
+ORDER = ["family", "laser", "cooling", "chamber", "bed", "t3_route", "t3_gas", "d40_gas", "piston", "powder", "frame",
+         "route", "dump", "window", "circuits", "field_eval", "site", "handling", "cylinder", "pump", "controls",
+         "monitoring", "crew"]
 
 
 def build_levels():
     B = ftlib.baseline()
-    lv = (family_levels() + laser_levels() + chamber_levels() + bed_levels() + t3_route_levels() + t3_gas_levels()
+    lv = (family_levels() + laser_levels() + cooling_levels() + chamber_levels() + bed_levels() + t3_route_levels()
+          + t3_gas_levels() + d40_gas_levels()
           + piston_levels()
           + powder_levels() + frame_levels() + route_levels(B) + site_levels() + circuit_levels()
           + field_eval_levels())
@@ -625,6 +777,10 @@ def feasible(d) -> tuple[bool, str]:
         return False, "a T3 bed needs a gas setting"
     if not t3 and d.get("t3_gas", "na") != "na":
         return False, "no T3 gas setting without the T3 bed"
+    if t3 and d.get("d40_gas", "na") != "na":
+        return False, "the T3 bed's coupons use the T3 nozzle (the Ø40's first coupons are not scored)"
+    if not t3 and d.get("d40_gas", "drawn32") == "na":
+        return False, "the Ø40 or Ø25 bed needs its nozzle setting"
     if t3 and d["powder"] not in ("t3_hopper",) and bed == "t3":
         return False, "the T3 bed uses the T3 hopper"
     if bed == "d40_then_t3" and d["powder"] == "t3_hopper":

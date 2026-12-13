@@ -729,10 +729,15 @@ Sent to the lead as `/tmp/ft-process/cad_changes.md`:
    instead of 2.4 z_R.
 6. **Optional:** a 3° head tilt about X, only if the back-reflection alarm trips.
 
-## 6. Checks on arrival this work adds
+## 6. Checks this work adds
+
+Every burn here fires the main laser, so it runs at S2 or later, in the closed, interlocked box, on a metal plate at
+the powder plane (2026-12-13, [`../day0/safety-equipment.md`](../day0/safety-equipment.md) §2). On arrival, run only
+what needs no beam: the head's status, the mirror positions and the input lens's setting.
 
 - **Telecentricity:** burn a cross at two plate heights 2 mm apart at r = 10 and 50 mm. The shift gives k, which
-  fixes the window-stack centre to ±1 mm.
+  fixes the window-stack centre to ±1 mm. S2's field is Ø62.1 mm, so at S2 burn r = 10 and 30 mm; r = 50 mm needs the
+  T3 plate.
 - **The head's mirror positions relative to the lens datum:** the 52.6 mm and 19.6 mm ghost foci must stay ≥ 3 mm off
   the mirrors.
 - **The 2003 galvos:**
@@ -740,8 +745,10 @@ Sent to the lead as `/tmp/ft-process/cad_changes.md`:
   - burn a delay test pattern to measure the tracking error;
   - burn a reference cross on the plate margin at the start and end of each build. The new head's 8 h drift was
     < 0.6 mrad, which is 0.15 mm at f = 254.4.
-- **The X mirror's gold-looking coating** may reflect the red guide laser poorly. If the guide spot is faint, align
-  with a low-power burn instead. A coaxial camera through the head would also see little visible light.
+- **The X mirror's gold-looking coating** may reflect the red guide laser poorly. If the guide spot is faint, find it
+  with a camera or a sensitive card, and make any alignment burn at S2 in the closed box, on a plate at the powder
+  plane (2026-12-13: nothing fires above the guide laser with the box open, `../day0/safety-equipment.md` §2). A
+  coaxial camera through the head would also see little visible light.
 - **The head's adjustable input lens** must be set to infinity (collimated) for the LINOS lens, or it moves the
   focus.
 - **Ask IPG,** with the serial, for the back-reflection protection and its threshold.

@@ -143,7 +143,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning | the laser, if it has the protection |
 | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`) | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
 | COOLING_FAULT | scan head water flow switch open | - |
-| DOOR_SIGN_DARK | the lit door sign's interlock relay (SIGN_LIT) open while SAFETY_OK is high: refuses to arm, or stops the build (#412) | - (the sign warns; the chain doesn't depend on it) |
+| DOOR_SIGN_DARK | only with the optional lit door sign fitted (`Config.door_sign = True`): its interlock relay (SIGN_LIT) open while SAFETY_OK is high: refuses to arm, or stops the build (#412) | - (the sign warns; the chain doesn't depend on it) |
 | RTC_ERROR | `get_last_error` ≠ 0, or a list running > 1 s past its plan | - |
 | O2_HIGH | O₂ > 1500 ppm during a scan, or a box O₂ signal lost (4-20 mA < 3.6 mA) | - |
 | O2_TIMEOUT | the purge, or a hold, does not get under 1000 ppm in time | - |
@@ -278,8 +278,12 @@ on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
   the 24 V heater bus, ahead of the two SOLO-driven SSRs.
 - **Gas:** the room monitor's alarm relay holds K4, and K4 feeds both argon valves, so a room O₂ alarm closes the
   argon with no software involved.
-- **Lit door sign (#412):** a Thorlabs LSS10 lightbox with a Class 4 DANGER sign lettered "LASER IN USE – DO NOT
-  ENTER", outside CB 154's strip doors (`../day0/safety-equipment.md` §3).
+- **Lit door sign (#412; optional since 2026-12-13):** a Thorlabs LSS10 lightbox with a Class 4 DANGER sign lettered
+  "LASER IN USE – DO NOT ENTER", outside CB 154's strip doors (`../day0/safety-equipment.md` §3). The machine is
+  Class 1 in operation, so the sign is the LSO's option (parts.csv S7, S8, at zero quantity); the default kit has the
+  NOTICE sign S10 at the doors instead. If it is fitted, wire it as below and set `Config.door_sign = True`; without
+  it, K5 and SIGN_LIT are left out and the supervisor doesn't read SIGN_LIT (`tests/test_faults.py`,
+  `test_no_door_sign_fitted`).
   - K5, a 24 V slim relay in a small box by the door, switches the sign's 120 V. K5's coil hangs on the G9SE's X1 with
     K3 and the Pi's SAFETY_OK, so the sign is lit whenever the safety outputs are closed, which emission needs: from
     RESET with the key on until the chain opens.
@@ -287,7 +291,7 @@ on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
     supply follows within 500 ms). If X1 fails low, the sign is dark and the list is stopped together.
   - The sign's own interlock relay (closed while it is powered and switched on) goes to a spare opto input,
     SIGN_LIT (GPIO 5). The supervisor refuses to arm, or stops the build, while SAFETY_OK is high and SIGN_LIT is
-    low (`ftctl` fault DOOR_SIGN_DARK, tested in `tests/test_faults.py`).
+    low (`ftctl` fault DOOR_SIGN_DARK with `Config.door_sign = True`, tested in `tests/test_faults.py`).
   - The sign is a warning, not a safeguard: nothing in the chain depends on it, so the contact-level check below is
     unchanged.
 
@@ -326,7 +330,7 @@ What that means:
 | A: 208 or 240 V 1-phase, 2-pole 15 A | IPG YLR-400-SM-EOS (label 200-240 V 10 A) | ~1.4 kW (estimate) | 10 A |
 | B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (peak load, with the heater supply at its rated 7.6 A; 16 A continuous allowed). The rated inputs sum to 24.6 A with the PC and monitor (the cabinet alone 20.1 A), over 16 A; right-sized supplies bring the cabinet alone to 12.9 A (§13) |
 | C: 120 V 15-20 A (only if water-cooled) | chiller ~1.4 kW cooling (TEYU CW-5200 class) | ~0.6 kW | 6.7 A |
-| D: any 120 V receptacle by the strip doors (#412) | the lit door sign, through K5 | 12 W | 0.13 A |
+| D: any 120 V receptacle by the strip doors (#412; only with the optional lit sign) | the lit door sign, through K5 | 12 W | 0.13 A |
 
 **What the room must provide:**
 - circuit A, dedicated, with a lockable disconnect within reach of the laser: IPG's guide asks for a breaker of no
@@ -356,8 +360,8 @@ available fault current.
   (a changeover relay: its NC contact brakes the motor, §1.5),
   HEAT_EN 25, LEDS 4, BEACON 18;
 - opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
-  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the lit door
-  sign's interlock relay; one 16-channel opto board now).
+  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the optional lit
+  door sign's interlock relay, read only with `Config.door_sign = True`; one 16-channel opto board now).
 
 The camera is the Pi HQ camera, which has no external trigger input (the Global Shutter camera has one). Layer images
 are taken in software after each spread and scan, when the bed is still.
@@ -397,7 +401,11 @@ no latency and is too slow for in-layer control. Both step responses are measure
 2. Powered, key off: voltages on the interlock and the outputs.
 3. RS-232 read-out.
 4. Close the loops through the G9SE with the lid and beam tube closed, and the beam into the water-cooled dump. With a
-   scope on PS Active, open each device in turn and time the drop (< 500 ms).
+   scope on PS Active, open each device in turn and time the drop (< 500 ms). Time the lid and the beam tube with the
+   laser's supply started (LASER START, PS Active high) and emission off (EMOFF), so it can't emit: not `arm()`,
+   which sends EMON (2026-12-13: nothing fires above the guide laser with a guard open,
+   `../day0/safety-equipment.md` §2). PS Active is a separate output from Emission ON, so confirm at the no-emission
+   check that it drops with the chain; if it doesn't, time the G9SE-201's outputs on the scope instead.
 5. Connect the RTC5's LASERON and ANALOG OUT1 and run a test list with the key off; scope both to check levels and the
    laser delays.
 6. First light (`commission.focus_ladder`): 50 W, 5 mm lines 8 mm off the field centre on an anodised or bead-blasted
@@ -703,7 +711,9 @@ there).
 
 **Arrival checks for a YLR-300-AC**, in addition to §5's (IPG's data sheet, rev 2/26, gives no pinout or protocol):
 - the serial port or IP address;
-- which key-switch position allows `EMON` over RS-232 or Ethernet (the 24-pin guide and a public mock disagree);
+- which key-switch position allows `EMON` over RS-232 or Ethernet (the 24-pin guide and a public mock disagree): try
+  it at S2, with the G9SE-201 chain wired and the beam into the dump in the closed box, never with the interlock
+  loops jumpered;
 - the analog input's range (the preset assumes 1-10 V = 10-100 %);
 - the interlock pinout and loop count;
 - which `STA` bit shows an open interlock (the simulated unit uses bit 11, power supply off);

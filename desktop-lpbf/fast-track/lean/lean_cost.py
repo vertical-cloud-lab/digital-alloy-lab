@@ -98,6 +98,7 @@ TAX = price("tax_rate")[0]
 # goods at the high price stay under ($3,500 - $60 shipping) / (1 + tax) = $3,201. mock_orders' check uses this too.
 CARD_SHIP_MARGIN = 60.0
 PO_LIMIT = (CARD_LIMIT - CARD_SHIP_MARGIN) / (1 + TAX)
+_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 F.PO_LIMIT = PO_LIMIT
 SHIP_TAXABLE = bool(price("ship_taxable")[0])
 
@@ -1408,8 +1409,10 @@ def write_vendor_list(bought, v1, r1, orders):
            "- Consumables (wipes, gloves, IPA, filters, spare seals), card, as needed", "",
            f"Cards: the orders above that go on a card come to ${card_total[0]:,.0f}-{card_total[1]:,.0f} with tax, "
            "all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; "
-           "../README.md's purchasing row), so December's orders need two department cards or four individual "
-           "ones. The eBay purchases are on top.", ""]
+           "../README.md's purchasing row), so December's orders need "
+           f"{_WORDS.get(math.ceil(card_total[1] / 20000), '?')} department cards or "
+           f"{_WORDS.get(math.ceil(card_total[1] / 10000), '?')} individual ones at the high end. "
+           "The eBay purchases are on top.", ""]
     (OUT / "parts-by-vendor.md").write_text("\n".join(md) + "\n")
     readme_block("parts-by-vendor", "\n".join(md[2:]))      # the README carries the same list
 
@@ -1607,4 +1610,18 @@ def write(bought, need, f0, M, v1, r1, v2, r2, mixes, key1, other, lev, dump, pa
 
 
 if __name__ == "__main__":
-    main()
+    # 2026-12-13 (PR 294): parts.csv now carries lines this file predates and doesn't place: the safety kit (#412, as
+    # trimmed for a sealed Class 1 machine on 2026-12-13), #408's braced table (C6b) and shelf supply (H2c, dropped
+    # here as before), and #409's bench and fixturing (B1-B10). bought_lines() stops on them. The Pareto synthesis
+    # places each on the task its arrival holds (../../pareto/front/ftlib.py), so the lean run goes through it: ftlib
+    # imports this file as the module lean_cost, places the lines there, and main() runs.
+    # This module is registered as lean_cost first, so ftlib's import doesn't run the file a second time: a second run
+    # would read F.PO_LIMIT after line 101 lowered it, and take the card limit as $3,201 instead of $3,500.
+    # FRONT_OSH_PICKUP=0 keeps this file's own OSH Cut timing (shipped, not picked up in Spanish Fork).
+    import os
+    os.environ.setdefault("FRONT_OSH_PICKUP", "0")
+    sys.modules.setdefault("lean_cost", sys.modules[__name__])
+    sys.path.insert(0, str(FT.parent / "pareto" / "front"))
+    import ftlib  # noqa: E402
+    assert ftlib.LC is sys.modules[__name__] and CARD_LIMIT == 3500.0, "lean_cost ran twice"
+    ftlib.LC.main()

@@ -38,16 +38,20 @@ network (PR 266's `drafts/pr294-changes.md` §1). Nobody has been contacted.
 - the eyewear;
 - the training;
 - whether the room needs to be a controlled area;
-- **the safety equipment (#412, [`safety-equipment.md`](safety-equipment.md) §5):**
-  - **The barrier for service.** Which one they will accept:
-    - (b), a ring of rated panels around the bench, our proposal;
-    - (a), a rated curtain at the strip doors, with the whole powder enclosure as the controlled area;
-    - (c), film on the strips, which stops diffuse light only.
-
-    Do they accept the rule of 30 W at most with the box open, or want rigid panels that hold full power?
-  - **The eyewear.** LG1, OD 7+ and EN 207 D LB6 at 1070 nm, under the same 30 W rule.
-  - **The lit door sign.** It is wired to the safety relay and checked by the supervisor. Is it enough at doors that
-    can't be locked? What wording do they want on the DANGER and NOTICE signs?
+- **the safety equipment (#412, trimmed 2026-12-13; [`safety-equipment.md`](safety-equipment.md) §5):**
+  - **No open-beam service.** Every step above the guide laser runs in the closed, interlocked box
+    ([`safety-equipment.md`](safety-equipment.md) §2), and service with the box open is guide laser only. Do they
+    accept that, so that no barrier is needed? If they want one anyway: a ceiling curtain at the strip doors (S9a) or
+    Newport's PLSP-02 (S9b)?
+  - **First light before the Class 1 check.** Is the closed box enough for S2's first full-power runs, with the
+    eyewear worn and the NOTICE sign posted?
+  - **The eyewear.** Three pairs of LG1 (OD 7+, EN 207 D LB6 at 1070 nm), for two operators and the LSO.
+  - **Signs.** Is the NOTICE sign at the strip doors enough, or do they want the lit door sign (S7, S8)? What
+    wording, and a sign on CB 154's own door too?
+  - **Interlock proof.** Timing the lid and beam-tube switches with the laser's supply on and emission off (EMOFF).
+  - **S1 with the loops open.** At S1 the chain isn't built, so the laser's interlock loops stay open, with no
+    jumpers. If the guide laser needs the loops made, how do they want S1 run? We'd wait for the chain.
+  - **Beam-catch strip.** The screening calculation, or a burn test run in the closed box?
 
 ### 1.1 The laser and the beam path
 
@@ -70,18 +74,21 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 - **Software:** it can only request emission.
 - **Checked:** a contact-level model of the chain never emits with a contact open, over 1,048,576 transitions.
 - **Emission lamp:** on the frame.
-- **Service and alignment are Class 4.**
-  - **Procedure:** guard open, guide laser first, then the lowest stable power with a beam block.
-  - **Controlled area:** with eyewear, inside a ring of barrier panels set up round the bench (#412).
-  - **Eyewear OD at 1070 nm:**
-    - with the 300 W YLR-300-AC: ≥ 5.2 for the direct beam and ≥ 4.2 at 30 W ([`safety-kit-numbers.md`](safety-kit-numbers.md));
-    - with the 400 W L1: 5.3 and 4.3 at 40 W (`lso-numbers.md`).
-  - **Eyewear damage rating:** LG1's D LB6 holds the collimated beam only up to 98 W. So the beam path is opened only
-    with the guide laser or at the laser's 10 % minimum (30 W).
+- **Service with the box open is guide laser only (2026-12-13).**
+  - **Procedure:** every step above the guide laser runs in the closed, interlocked box: the calorimetric check, the
+    focus ladders, the field calibration, the step responses and the Class 1 check
+    ([`safety-equipment.md`](safety-equipment.md) §2). `ftctl` has no mode that emits with a guard open.
+  - **Controlled area for service:** the enclosure behind the strip doors, posted with the NOTICE sign (S10) while the
+    box is open. No barrier, unless the LSO picks a fallback (S9a, S9b).
+  - **Eyewear OD at 1070 nm**, worn for first light at S2 until the Class 1 check passes:
+    - with the 300 W YLR-300-AC: ≥ 5.2 for the direct beam ([`safety-kit-numbers.md`](safety-kit-numbers.md));
+    - with the 400 W L1: ≥ 5.3 (`lso-numbers.md`).
+  - **Eyewear damage rating:** LG1's D LB6 holds the collimated beam only up to 98 W, so the beam never leaves the box.
   - **Who decides:** the LSO sets the actual rating and the eyewear.
-- **Lit door sign (#412):** a Thorlabs LSS10 lightbox outside the strip doors, switched by relay K5 on the safety
-  relay's X1 output. It is lit exactly while emission is possible. Its contact is a Pi input, and the supervisor won't
-  arm, or stops a build, with the sign dark (`../control/README.md` §2.1).
+- **Lit door sign (#412; optional since 2026-12-13):** a Thorlabs LSS10 lightbox outside the strip doors, switched by
+  relay K5 on the safety relay's X1 output. It is lit exactly while emission is possible. If the LSO wants it, set
+  `Config.door_sign = True`: the supervisor then won't arm, or stops a build, with the sign dark
+  (`../control/README.md` §2.1).
 
 ## 2. EHS and the Fire Marshal's office: aluminum powder and argon
 
@@ -117,7 +124,10 @@ approval covers FT-1's powder steps and the dust hazard analysis below, rather t
 - for the respirator program and fit testing;
 - where the O₂ monitor and the cylinders go, and whether a 180 L liquid argon cylinder may stand in the lab (it boils
   off about 1.8 std m³ a day);
-- **the safety equipment (#412, [`safety-equipment.md`](safety-equipment.md) §4 and §5):**
+- **the safety equipment (#412, trimmed 2026-12-13; [`safety-equipment.md`](safety-equipment.md) §3 and §5):**
+  - **What CB 154 already has:** a Class D extinguisher within reach of the bench, a fixed O₂ monitor (and who
+    bump-tests it), a plumbed eyewash within 10 s, a first aid kit, two free places in R4939's cylinder racks, and
+    storage for aluminum powder. Each is priced in the kit until EHS says the room has it.
   - **PPE:** required or voluntary respirator use for the powder; whether a flame-resistant coat and personnel
     grounding are required.
   - **Storage:** which cabinet they want for aluminum powder. The one found is rated for flammable liquids.
@@ -125,7 +135,7 @@ approval covers FT-1's powder steps and the dust hazard analysis below, rather t
   - **The O₂ sensor's height for argon:** Macurco says about 5 ft, while a vendor chart says 12–18 in. Also who
     bump-tests it.
   - **Cylinders:** whether "double fastened" means two straps per cylinder.
-  - **Eyewash:** whether one is required, and whether a plumbed one is within 10 s.
+  - **Eyewash:** whether one is required.
   - **First aid kit:** whether one is wanted. BYU's lab safety program and its workers' comp manual disagree.
   - **Lockout:** whether unplugging and locking the plug is enough.
   - **Hot work:** whether laser melting in a closed machine needs a hot-work permit.
@@ -163,7 +173,7 @@ approval covers FT-1's powder steps and the dust hazard analysis below, rather t
 **Card limits on BYU's public pages**, from `../live-reads-2026-11-28.csv` (read 2026-11-28):
 - **Per purchase:** "up to $3,500". Raises "will not be approved", and split transactions are prohibited. Over $3,500, "Create a Workday requisition instead".
 - **Per month:** $10,000 on an individual card, $20,000 on a department custodian card.
-- **What that means for FT-1:** its card purchases come to about $44,500 at high prices (`../fast_track.py`, rerun 2026-12-12 with #412's safety kit). Plan the day-0 orders across more than one card, or put some vendors on a Workday requisition. McMaster, Thorlabs and Laservision USA (the barrier) are each over $3,500 and need one.
+- **What that means for FT-1:** its card purchases come to about $49,500 at high prices (`../fast_track.py`, rerun 2026-12-13 with the trimmed safety kit). Plan the day-0 orders across more than one card, or put some vendors on a Workday requisition. McMaster and Zaber (both stages on one order) are each over $3,500 and need one. Since the trim, Thorlabs' lines are under the limit, and there is no Laservision order.
 
 ## 5. BYU's metal-AM lab
 

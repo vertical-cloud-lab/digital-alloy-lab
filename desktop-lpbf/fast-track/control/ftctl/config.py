@@ -305,6 +305,10 @@ class Config:
     flow_settle_s: float = 2.0          # main flow back on this long before a scan that follows a dwell (estimate)
     camera: bool = True
     vent_after_build: bool = True
+    # The lit door sign (parts.csv S7, S8; io-list S-16, S-17) is optional since 2026-12-13: the machine is Class 1
+    # in operation and the interlock chain doesn't depend on the sign. With it fitted, the supervisor won't arm, and
+    # stops a build, while it is dark (DOOR_SIGN_DARK); without it, SIGN_LIT is not read.
+    door_sign: bool = False
     scan_field: ScanField = field(default_factory=lambda: scan_field("FT-1", "d40"))   # ScanField; for_bed, for_state
 
     def to_json(self) -> str:

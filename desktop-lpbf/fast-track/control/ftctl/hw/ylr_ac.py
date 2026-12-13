@@ -17,7 +17,8 @@ The data sheet gives no pinout, protocol or analog range. This module takes:
   ('RNC: 12.0' in the mock); EMOD, DMOD, EEC and DEC while emitting return 'ERR: Emission is on'; EMON and EMOFF
   return 'ERR: Keyswitch in remote' when the key switch is not where remote emission is allowed.
 To confirm on the unit (control/README arrival checks): the serial port and IP address, which key-switch position
-allows EMON over RS-232/Ethernet (the 24-pin guide and the mock disagree), the analog input's range (config.Laser
+allows EMON over RS-232/Ethernet (the 24-pin guide and the mock disagree; tried at S2, with the G9SE-201 chain wired
+and the beam into the dump in the closed box, never with the interlock loops jumpered), the analog input's range (config.Laser
 assumes the 24-pin guide's 1-10 V = 10-100 %), the interlock pinout and loop count, and which STA bit shows an open
 hardware interlock (the simulated unit shows it as bit 11, power supply off).
 
@@ -25,7 +26,8 @@ Two ways to set power:
 - power_source="analog" (as drawn): the scan card's ANALOG OUT drives the laser's analog input (EEC) and LASERON its
   modulation input (EMOD). The software only enables emission and reads status.
 - power_source="serial": the setpoint is sent with SDC (DEC), and LASERON still gates the beam (EMOD). For scan cards
-  without a usable analog output (an open XY2-100 board, a JCZ board) or for the first low-power tests.
+  without a usable analog output (an open XY2-100 board, a JCZ board) or for the first low-power tests (at S2, in the
+  closed box: day0/safety-equipment.md section 2).
 """
 from __future__ import annotations
 

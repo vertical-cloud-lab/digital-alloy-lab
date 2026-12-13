@@ -222,7 +222,8 @@ gives is labeled an estimate.
      needs **297 W, 99 % of the laser**, with the optics as drawn. The check passes it with a warning (over 95 %).
      It now checks against the lower of the rating and the top of the measured calibration. So once a used unit
      is measured at, say, 285 W at 100 %, a 297 W program is refused instead of quietly running at 285 W.
-     **Measure the output at 100 % on arrival** and put it in `config.Laser.calibration`.
+     **Measure the output at 100 % at S2, into the dump in the closed box** (2026-12-13: nothing fires above the
+     guide laser with the box open), and put it in `config.Laser.calibration`.
    - **125 ftctl tests pass**, 27 of them new.
 
    What each other option needs ([`CTL-SW-*`](options.csv),

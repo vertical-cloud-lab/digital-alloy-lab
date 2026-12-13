@@ -92,8 +92,9 @@ US $2,499.99 ([eBay 188743591545](https://www.ebay.com/itm/188743591545), 02:43)
   (on a card if the laser and freight come to under $3,500, otherwise a Workday requisition, whose turnaround BYU
   doesn't publish); LTL from El Paso, 3–6 business days (estimate); a no-emission check on arrival (power on, read the
   status, alarms and hours over its interface, guide laser through the collimator, about 1 day); then a low-power
-  emission check into a water-cooled beam dump (1–2 days). That last step needs the LSO's approval, the 208/240 V
-  circuit and a temporary controlled area. **About 1.5–2.5 weeks**, if those are ready. The 30-day window runs from
+  emission check into a water-cooled beam dump (1–2 days). That last step needs the LSO's approval and the
+  208/240 V circuit. Since 2026-12-13 it is S2's first step, into the dump inside the closed, interlocked box, so it
+  needs no temporary controlled area (`day0/safety-equipment.md` §2). **About 1.5–2.5 weeks**, if those are ready. The 30-day window runs from
   delivery, so a laser delivered in week 2 has to be fired by about week 6.
 - **Ask the seller before paying** ([`day0/README.md`](day0/README.md) §4): hours, back-reflection protection, which
   collimator and beam diameter, and **water or air cooling**. Aucto's text says water-cooled. If it is, FT-1 needs a
@@ -110,7 +111,7 @@ Tempest Supply (Minneapolis) at US $495 or Best Offer, delivered Dec 12–14, 30
 with f = 120 mm for more than 10 kW
 ([gophotonics.com](https://www.gophotonics.com/products/collimators/ipg-photonics/50-152-p30-001277), ~02:52), which
 would give a beam of about 15 mm on a single-mode fiber (estimate). **Don't buy it.** M6860's listing photos show the fiber ending in a collimator-type head (`parts.csv` L2's note), and
-IPG's quote says single-mode lasers up to 400 W come with a 5 mm affixed collimator; measure the beam on arrival. If the backup arrives without one, IPG's D25 f = 50 mm is quote-only, 2–6 weeks (estimate).
+IPG's quote says single-mode lasers up to 400 W come with a 5 mm affixed collimator; on arrival, read its label (the beam itself is measured at S2, in the closed box, by the focus ladder). If the backup arrives without one, IPG's D25 f = 50 mm is quote-only, 2–6 weeks (estimate).
 
 **L3, the scan head, SCANLAB hurrySCAN 25 (single point of failure: yes, but three US listings are live).**
 
@@ -418,7 +419,7 @@ block, the T3 plates and the Ø25 set, so the beds' critical path runs through X
 | **0** | Phone OCO about M6860 (stock, cooling, collimator, hours, back-reflection) and buy with freight; buy the backup laser and the doubled used parts; order Zaber, the window, the Ophir dump, the box, the glovebox, the safety parts, O₂ transmitters, gas parts, camera | Export per-piece STEPs; draw supplier drawings for the A and S pieces; upload to Xometry (Expedite) and SendCutSend/OSH Cut; book the lab's shop for the B pieces; send MK-24 to the EDM RFQ | **Send every `day0/` request on day 0**: LSO (§1), EHS and Fire Marshal (§2, with the questions below), Physical Facilities' circuit (§3), seller questions (§4), Purchasing (eBay on a card), the metal-AM lab's SOP and DHA (§5); ask the gas supplier for two size-300 argon cylinders | |
 | **1** | Scan heads, lenses, RTC4s, O₂ analyzers arrive (eBay: Dec 12–22). PC with a PCIe slot; RTC4 package installed; heads driven, guide laser through each | A and S pieces back (3–4 business days + overnight); B pieces in the lab's shop (FT-0's well, plate, discs first) | Answer the LSO's and EHS's follow-up questions; electrician's visit | **S1**: box and head, guide laser on the deck |
 | **2** | M6860 arrives by LTL; no-emission check (status, hours, guide laser). Backup laser arrives | B pieces done; MK-24 milled and sent for EDM | **LSO approval and circuit A needed by the end of this week** for the emission check | **S2**: window and beam tube |
-| **3** | Emission check at low power into the Ophir dump, then power ladder (inside the 30-day window); argon line, O₂ analyzer spanned | FT-1 stage parts assembled; hopper riveted | **DHA, SOPs and the AM permit** in review; field evaluation scheduled if the fire code official requires it before powder | **FT-0 rung 1**: bare-plate tracks |
+| **3** | Emission check at low power into the Ophir dump, then power ladder (inside the 30-day window; in the closed box, S2); argon line, O₂ analyzer spanned | FT-1 stage parts assembled; hopper riveted | **DHA, SOPs and the AM permit** in review; field evaluation scheduled if the fire code official requires it before powder | **FT-0 rung 1**: bare-plate tracks |
 | **4** | Powder in the glovebox; Class D extinguisher mounted; respirator fit tests done | | **Powder sign-off needed** (§319 permit, DHA, field evaluation if required) | **FT-0 rungs 2–3**: one powder layer, then at 200 °C |
 | **5** | FT-1 stages in; recoater and piston commissioned | MK-24 back from EDM (6–16 working days) | | **FT-1 first coupons** (rung 4: 10 × 10 × 5 mm AlSi10Mg) |
 | **6–7** | T3 bed in, 86 L/min line commissioned, gas sheet checked | T3 pieces done | | **FT-1T3 first bars** |
@@ -453,7 +454,7 @@ block, the T3 plates and the Ø25 set, so the beds' critical path runs through X
 |---|---|---|
 | §4, Purchasing: can eBay go on a BYU card? | the used chain | day 0–1 (otherwise a Workday requisition, turnaround not published) |
 | §4, the laser's seller: hours, cooling, collimator, back-reflection | buying M6860 | day 0 |
-| §1, the LSO: registration, SOP, eyewear, training, a temporary controlled area | the laser's emission check | end of week 2 |
+| §1, the LSO: registration, SOP, eyewear, training, and agreement that every step above the guide laser runs in the closed box (no controlled area for service; `day0/safety-equipment.md`) | S2's first light, the laser's first emission (in the closed box) | end of week 2 |
 | §3, Physical Facilities: 208/240 V 15 A two-pole circuit (and a chiller circuit if water-cooled) | the laser's emission check | end of week 2 |
 | §2, EHS and the Fire Marshal: O₂ alarm, argon storage, cylinders | first argon flow | week 3 |
 | §2, EHS and the Fire Marshal: DHA, SOPs, the AM permit, UL 2011 or field evaluation, Class D, respirators | first powder | week 4 |

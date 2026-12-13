@@ -471,7 +471,7 @@ HQ camera's IMX477: 4056 × 3040 px of 1.55 µm, 6.29 × 4.71 mm. The entrance p
   distances to the real parts as in R3.1. `ft_checks.py` checks the same openings with the CAD's helper, and its beam
   check finds no part in the beam. The lens's exit (Ø70) is an estimate.
 - **k, the head's mirror heights, its entrance (Ø18) and turret (Ø16) are estimates,** as in R3.4. The k range sets
-  every margin in §2, so measure k on arrival (a focus ladder at two heights).
+  every margin in §2, so measure k at S2 (a focus ladder at two heights, burned in the closed box).
 - **The NIR II reflectance is the brief's ≤ 1.0 % at 1064 nm,** taken as the same at 1070 nm and not re-read on
   Edmund's site. The coat's absorption (200 ppm a face) is an estimate; 0.1 % is the bound.
 - **Ghosts use a thin-lens model** of the LINOS lens to follow them past its exit. Their focus heights and spot sizes

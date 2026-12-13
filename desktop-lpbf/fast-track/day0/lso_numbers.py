@@ -63,7 +63,8 @@ def main():
     for rho in (0.1, 0.5):
         rows.append((f"NHZ, diffuse off powder (rho {rho})", f"{math.sqrt(rho * P / (PI * MPE_EYE)) / 100:.2f} m", "Lambertian, normal viewing"))
     for lab, pw in (("Eyewear OD, direct 400 W", P), ("Eyewear OD, specular 0.9 x 400 W", R_SPEC * P),
-                    ("Eyewear OD, alignment at 40 W (10 %)", 40.0), ("Eyewear OD, alignment at 4 W (1 %)", 4.0)):
+                    ("Eyewear OD, 40 W (ftctl's 10 % floor; no step runs it with the box open)", 40.0),
+                    ("Eyewear OD, 4 W (1 %)", 4.0)):
         rows.append((lab, f">= {od(pw):.1f}", "OD = log10(H0/MPE), 7 mm pupil"))
     rows.append(("Window or viewing-panel OD for Class 1 behind it, full 400 W", f">= {math.log10(P / AEL1):.1f}", "derived"))
     for t_ms, lab in ((1, "laser gate (12 µs) and wiring, 1 ms"), (20, "safety relay into the laser's interlock loop, 20 ms"),

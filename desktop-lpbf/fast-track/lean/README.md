@@ -9,40 +9,52 @@ below are written by the script.
 
 ## The answer
 
-1. **No. At expected prices the lean FT-1 comes to about $48,500 all-in, $13,500 over $35,000, and the high end
-   ($56,500) is further off.** That's with every made part from outside vendors (variant 1, recommended). With BYU's
-   shop machining the pieces that aren't cut flat (variant 2), it's about $49,000 ($39,500–59,000).
+1. **No. At expected prices the lean FT-1 comes to about $58,500 all-in, $23,500 over $35,000, and the high end
+   ($69,500) is further off.** That's with every made part from outside vendors (variant 1, recommended). With BYU's
+   shop machining the pieces that aren't cut flat (variant 2), it's about $59,000 ($46,500–72,000).
+   - **It was $48,500 until 2026-12-13.** That figure predates the lines merged into `parts.csv` on 2026-12-12:
+     #412's safety kit, #408's braced cabinet table (C6b) and #409's bench and fixturing (B1–B10). `lean_cost.py`
+     stopped on them, so it wasn't rerun until it was routed through the Pareto run's
+     [`ftlib.py`](../../pareto/front/ftlib.py), which places them. With tax, shipping and contingency they add about
+     $10,000 at expected: about $7,000 for the safety kit as trimmed for a sealed Class 1 machine on 2026-12-13
+     (S10–S28 less S12, and a third pair of S2 eyewear), and about $3,000 for the table, bench and fixturing. With
+     #412's kit as merged (the barrier, the lit sign and six pairs of eyewear), it would be about $72,000
+     ([`../day0/safety-equipment.md`](../day0/safety-equipment.md)).
+   - Of the kit, the dust vacuum (S20), first-aid kit (S27) and eyewash (S28) are priced from $0 (CB 154 may have
+     them) to new, and the Class D extinguisher (S3) and room O₂ monitor (S4) at new; the cut path below takes S3
+     and S4 out if EHS agrees the room's own reach the bench.
 2. **Where the money goes.** On the decision video's basis (bought parts, made parts and shop time only), this build
-   is $28,500–35,500, about $32,000 at expected prices. All-in adds about $16,000:
-   - assembly and commissioning labor, $7,700 (about 255 h at the $30/h placeholder);
-   - contingency at 10 %, $3,700;
-   - Provo sales tax at 7.45 %, $2,500;
+   is $34,500–46,000, about $40,500 at expected prices. All-in adds about $18,000:
+   - assembly and commissioning labor, $7,800 (about 260 h at the $30/h placeholder);
+   - contingency at 10 %, $4,600;
+   - Provo sales tax at 7.45 %, $3,100;
    - argon, powder, filament and consumables, $1,500;
-   - shipping that the listings don't include, $800.
-3. **What would have to give for $35,000 at expected prices.** Five changes, in this order, reach $34,100 (variant 1,
-   to the nearest $100, because the line crossed matters):
+   - shipping that the listings don't include, $1,000.
+3. **$35,000 is out of reach at expected prices now.** The seven changes below, in this order, reach $41,400
+   (variant 1, to the nearest $100). Before the lines above were added, the first five reached $34,100.
 
    <!-- BEGIN cut-path (lean_cost.py writes this) -->
 
    | Change (each keeps the ones above it) | What it gives up | All-in, expected | All-in, high |
    |---|---|---:|---:|
-   | The lean FT-1 as costed |  | $48,400 | $56,400 |
-   | CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $46,100 | $53,800 |
-   | A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $45,300 | $52,700 |
-   | Purchases through BYU, tax-exempt (at the till from $1,000, by refund below that) | nothing, if the exemption applies; the request assumes it doesn't | $42,800 | $49,900 |
-   | Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~255 h; someone else does | $35,100 | $39,800 |
-   | No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $34,100 | $38,500 |
-   | The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $33,400 | $37,700 |
-   | The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $32,300 | $36,700 |
+   | The lean FT-1 as costed |  | $58,300 | $69,300 |
+   | CB 154's own Class D extinguisher and room O2 monitor cover the bench (S3, S4) | nothing, if EHS agrees they reach the bench | $56,100 | $66,700 |
+   | A lab PC with a free PCIe slot (C1) and 1 kg of the lab's own AlSi10Mg | nothing, if both exist | $55,200 | $65,600 |
+   | Purchases through BYU, tax-exempt (at the till from $1,000, by refund below that) | nothing, if the exemption applies; the request assumes it doesn't | $52,000 | $61,900 |
+   | Assembly and commissioning by people not charged to the build | the funder doesn't pay the ~255 h; someone else does | $44,200 | $51,700 |
+   | No sample pump (G8); a wall bracket and chain for the one cylinder in place of the stand (G10b) | the trace analyzer relies on the box's 5-10 mbar to push its sample | $43,300 | $50,400 |
+   | The Ø50.8 window (L8) in place of the Ø100 (L8b) | the window stack goes back to the pre-T3 drawings, re-quoted; the T3 bed later needs the Ø100 anyway | $42,500 | $49,600 |
+   | The rank-6 laser (L1g, 500 W, $1,300 OBO + freight) in place of L1 | returns: L1 has OCO's 30-day guarantee, L1g none, no label, fiber end not shown | $41,400 | $48,600 |
 
    <!-- END cut-path -->
 
-   Labor is the step that matters: with the other four changes made and labor still charged, the total is $41,800.
-   The tax step counts the refund Utah pays on purchases under $1,000 ([Purchasing](#purchasing)); without it, the
-   five changes reach $34,800.
-4. **The high end doesn't fit, even with all seven changes ($36,700).** It gets under $35,000 only if the 10 %
-   contingency goes too ($33,400), and then the funder carries any overrun. Variant 2's high end stays over even then
-   ($35,900), because its shop time runs to 71.5 h.
+   Labor is still the biggest step: with the other four of the first five changes made and labor still charged, the
+   total is $51,100. The tax step counts the refund Utah pays on purchases under $1,000 ([Purchasing](#purchasing));
+   without it, the first five changes reach $44,100. Taking out the 10 % contingency as well brings all seven to
+   $37,700, still over.
+4. **The high end is further off: $48,600 with all seven changes, and $44,200 with the 10 % contingency gone too.**
+   Variant 2's high end is $51,400 and $46,800, because its shop time runs to 71.5 h. Only the low ends get under
+   $35,000 with all seven changes ($34,300 and $33,900).
 5. **Xometry: yes, in variant 1.** Xometry's lowest-price tier makes the 11 pieces that aren't cut flat, printed or
    made by hand: $2,603, on one card. Ten of them carry tolerance callouts of ±0.0005–0.002 in.; the eleventh
    (MK-09c, standard ±0.005 in.) goes there because SendCutSend's CNC quote is dearer. JLCCNC quoted eight of the ten
@@ -53,8 +65,8 @@ below are written by the script.
    monitoring. Five PETG fixtures take 12.3 h and 467 g. The funder buys 1 kg of Bambu PC ($24–40) and 1 kg of PETG
    Basic ($17). No piece prints in carbon-fiber nylon: the FEA rejected that for the hopper arm, carriage bracket and
    piston riser ([`../printed/README.md`](../printed/README.md)).
-7. **Variant 1 is the recommendation.** It's cheaper at expected prices ($48,500 against $49,000) and at the high end
-   ($56,500 against $59,000). Its made parts are fixed quotes, where variant 2's shop time runs from 28.7 to 71.5 h.
+7. **Variant 1 is the recommendation.** It's cheaper at expected prices ($58,500 against $59,000) and at the high end
+   ($69,500 against $72,000). Its made parts are fixed quotes, where variant 2's shop time runs from 28.7 to 71.5 h.
    It costs one working day at the early end: Jan 19 against Jan 15, because Jan 18 is a holiday.
 8. **First coupons from a Dec 14 order: Jan 19 to Feb 15** (variant 1), **Jan 15 to Feb 15** (variant 2).
    - **The late end is the EKSMA beam dump (L9).** It's out of stock, arriving Jan 6 to Jan 26. If it ships from
@@ -73,20 +85,20 @@ estimate, 42.1 h, is lower than the middle, 50.1 h).
 
 | | Variant 1: no BYU shop time (recommended) | Variant 2: BYU shop at $65/h |
 |---|---|---|
-| Bought parts at listing prices (with the laser's and scan head's freight) | $24,900 / $28,500 / $32,000 | $25,200 / $28,800 / $32,400 |
+| Bought parts at listing prices (with the laser's and scan head's freight) | $30,700 / $36,600 / $42,500 | $31,000 / $36,900 / $42,800 |
 | Made parts from outside vendors | $3,700 / $3,700 / $3,700 | $1,200 / $1,200 / $1,200 |
 | BYU shop time at $65/h | – | $1,900 / $3,300 / $4,600 (28.7 / 50.1 / 71.5 h) |
 | Filament: 1 kg PC, 1 kg PETG | $41 / $49 / $57 | $41 / $49 / $57 |
 | Argon refills and cylinder rental | $340 / $1,000 / $1,700 | $340 / $1,000 / $1,700 |
 | AlSi10Mg powder, 1 kg, with hazmat freight | $120 / $230 / $340 | $120 / $230 / $340 |
 | Consumables | $100 / $200 / $300 | $100 / $200 / $300 |
-| Shipping not in the listings | $430 / $820 / $1,200 | $470 / $850 / $1,200 |
-| Sales tax, 7.45 % (Provo) | $2,100 / $2,500 / $2,800 | $2,000 / $2,300 / $2,600 |
-| Contingency, 10 % | $3,200 / $3,700 / $4,200 | $3,100 / $3,800 / $4,500 |
-| Assembly and commissioning labor at $30/h | $5,300 / $7,700 / $10,100 (177 / 257 / 337 h) | $5,100 / $7,500 / $9,900 (170 / 250 / 330 h) |
-| **All-in, low / expected / high** | **$40,500 / $48,500 / $56,500** | **$39,500 / $49,000 / $59,000** |
-| All-in without labor | $35,000 / $40,500 / $46,500 | $34,500 / $41,500 / $49,000 |
-| On the video's basis (parts and shop time only) | $28,500–35,500 | $28,500–38,500 |
+| Shipping not in the listings | $520 / $1,000 / $1,600 | $550 / $1,100 / $1,600 |
+| Sales tax, 7.45 % (Provo) | $2,600 / $3,100 / $3,600 | $2,400 / $2,900 / $3,400 |
+| Contingency, 10 % | $3,800 / $4,600 / $5,400 | $3,800 / $4,700 / $5,600 |
+| Assembly and commissioning labor at $30/h | $5,400 / $7,800 / $10,200 (179 / 260 / 341 h) | $5,200 / $7,600 / $10,000 (173 / 254 / 335 h) |
+| **All-in, low / expected / high** | **$47,500 / $58,500 / $69,500** | **$46,500 / $59,000 / $72,000** |
+| All-in without labor | $42,000 / $50,500 / $59,000 | $41,500 / $51,500 / $61,500 |
+| On the video's basis (parts and shop time only) | $34,500–46,000 | $34,000–48,500 |
 | First coupons, Dec 14 order | Tue Jan 19 to Mon Feb 15 | Fri Jan 15 to Mon Feb 15 |
 
 <!-- END variants-table -->
@@ -94,7 +106,7 @@ estimate, 42.1 h, is lower than the middle, 50.1 h).
 | | Variant 1: no BYU shop time (recommended) | Variant 2: BYU shop at $65/h |
 |---|---|---|
 | What sets the early end | Xometry's lowest tier and the printed nozzle: the beam tube and lens collar (MK-10a, MK-10c) land Jan 4, a working day after S2 needs them, and the piston rod (MK-06a), nozzle and collector land Jan 5, a working day after FT-0 needs them | the bought parts (the beam dump) |
-| Payment | every order on a card (29 card orders, 4 eBay); none needs a purchase order, though Zaber's leaves only $102 for shipping ([below](#purchasing)) | the same, with no Xometry order |
+| Payment | every order on a card (38 card orders, 4 eBay); none needs a purchase order, though Zaber's leaves only $102 for shipping, and the dust vacuum's at its high end $73 ([below](#purchasing)) | the same, with no Xometry order |
 | What it gives up compared with B | everything in the list below, plus BYU's shop: 11 pieces depend on one outside vendor arriving as quoted, with no slack | everything in the list below; BYU's shop does what B's shop did, without B's Rush cutting |
 
 Closing variant 1's one-day gap takes the tube, collar and rod on Xometry's faster tiers, and the nozzle and collector
@@ -213,7 +225,7 @@ The change to the expected all-in total, with tax and contingency:
 | No sample pump (G8) | –$500 |
 | A wall bracket for the cylinder (G10b) | –$500 |
 | The lab's own 1 kg of powder | –$300 |
-| BYU's tax exemption, if it applies | –$2,700 |
+| BYU's tax exemption, if it applies | –$3,400 |
 | Two people on each assembly and commissioning day (`CREW = 2`) | about +$6,400 |
 
 ## Monitoring deferred: what to fit now
@@ -302,9 +314,9 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
   - 18–35 assembly and commissioning days at 8 h, one person (`CREW`);
   - 16 h of hand work on made parts;
   - 8–24 h for the stage swap's drawings and code;
-  - 33 orders at 0.25–0.5 h each.
+  - 42 orders at 0.25–0.5 h each.
 
-  That's 177 / 257 / 337 h. A second person on each day adds about $6,400 at expected.
+  That's 179 / 260 / 341 h. A second person on each day adds about $6,400 at expected.
 - **Argon, 36–113 m³:**
   - commissioning is 8–15 days of purging to 100 ppm, plus 1.5–3 h of nozzle flow a day;
   - five builds of 10–15 mm on the Ø40 plate take 14–27 m³;
@@ -312,14 +324,15 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
     rental at $8–11.
 - **Powder: 400–825 g**, so one 1 kg bottle of AlSi10Mg at $70–194/kg, plus $50–150 hazmat freight. That's five
   builds' doses, 150–400 g of commissioning layers, and a 100–200 g heel left in the hopper.
-- **Contingency: 10 % on everything but labor** ($3,200–4,200). The prices are this week's listings and quotes, so
+- **Contingency: 10 % on everything but labor** ($3,800–5,400). The prices are this week's listings and quotes, so
   the estimate itself is firm. 10 % covers what isn't:
   - five lines are used units ($4,700–5,800: the laser, scan head, f-theta lens, RTC4 and O₂ analyzer). Each has a
     30-day return window, so a fault found after the first month is the buyer's;
   - freight and shipping are allowances;
   - the Thorlabs layout and its gland aren't drawn yet.
 
-  10 % ($3,700 at expected) is about what replacing both the laser and the scan head would cost.
+  10 % ($4,600 at expected) is a little more than replacing both the laser and the scan head would cost
+  ($3,700–4,100).
 
 ## Purchasing
 
@@ -328,23 +341,26 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
   - The largest order is Zaber's: $3,162, or $3,398 with tax. It stays on a card only if Zaber's shipping is under
     $102, so ask Zaber for the freight before ordering.
   - If it has to go on a purchase order instead, first coupons don't move (the stage isn't on the critical path).
+  - The dust vacuum (S20, McMaster's own order) is $0–3,190: $0 if CB 154 already has a vacuum listed for
+    combustible metal dust (an EHS question), and $3,427 with tax at the high end, which leaves $73 for shipping.
   - Zaber is closed Dec 25, Dec 28 and Jan 1, with limited service Dec 24 to Jan 1, and says lead times may run
     longer than listed until Jan 4. On Dec 12 its pages listed the X-LSM150B-E03 at $3,004 and the X-USBDC at $46,
     both with a 1–5 day lead time, so an order on Dec 14 should ship before the break.
 - **McMaster is two orders a week apart.** The first goes on Dec 14 for S1, S2 and the early lines, the second on
   Dec 21 for FT-0, as `orders/mock_orders.py` staggers a vendor over the limit. If purchasing calls that a split, one
   purchase order on Dec 14 leaves variant 1's dates unchanged and moves variant 2's early end to Jan 19.
-- **The card orders come to $28,300–35,100 with tax, all in December.** BYU's cards take $10,000 a month each
-  ($20,000 on a department card), so December's orders need two department cards or four individual ones.
+- **The card orders come to $34,500–46,500 with tax, all in December.** BYU's cards take $10,000 a month each
+  ($20,000 on a department card), so December's orders need three department cards or five individual ones at the
+  high end (two or four at the low end).
 - **The four eBay purchases come to $2,500–3,300 with tax.** Whether a BYU card may pay eBay is `day0/README.md` §4's open
   question.
-- **Sales tax is in, as asked.** If BYU buys and its exemption applies, the total drops by about $2,700.
+- **Sales tax is in, as asked.** If BYU buys and its exemption applies, the total drops by about $3,400.
   - Utah Code [59-12-104.1](https://le.utah.gov/xcode/Title59/Chapter12/C59-12-S104.1_2026050620260506.pdf) (read
     Dec 12) exempts a 501(c)(3)'s purchases for its regular functions. The exemption applies at the till to purchases
     of $1,000 or more (on form TC-721RC). On smaller ones the tax is paid, and BYU applies to the Tax Commission for a
     refund.
-  - The cut path counts that refund. Without it, the tax step saves about $1,800 rather than $2,500, and the five
-    changes reach $34,800 rather than $34,100.
+  - The cut path counts that refund. Without it, the tax step saves about $2,300 rather than $3,200, and the first
+    five changes reach $44,100 rather than $43,300.
 
 ## Outside the total
 
@@ -413,17 +429,28 @@ tables marked in this README, and the vendor list below.
 
 Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with tax and shipping, so each order's goods stay under $3,201 at the high price. Prices are listing prices before tax; the high end with 7.45 % tax is in parentheses.
 
-**1. Zaber**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 28; $3,162 ($3,398 with tax)
+**1. McMaster (dust vacuum)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Mon Dec 21; $0-3,190 ($3,427 with tax)
+
+- S20 ×1, $0-3,190: Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484) …
+
+**2. Zaber**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 28; $3,162 ($3,398 with tax)
 
 - M1d ×1, $3,004.00: Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N
 - C5a ×1, $112.00: Zaber PS14S-48V37 (48 V 3.75 A) for the X-LSM150B
 - ZU1 ×1, $46.00: Zaber X-USBDC (M8 female to USB-A, 2 m): the PC to the X-LSM150B
 
-**2. OCO Industrial (laser, LTL)**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 28; $2,400-2,700 ($2,901 with tax)
+**3. Thorlabs**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $2,669-2,744 ($2,948 with tax)
+
+- S2 ×3, $652.41: Laser safety glasses, Universal frame (fits over prescription glasses): OD 7+ …
+- S10 ×1, $29.92: NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors: a Class 1 laser …
+- TH1 ×1, $1,986.20: Thorlabs KMTS50E/M: MTS50/M-Z8 stage, KDC101 controller and KPS101 supply in …
+- TH2 ×1, $0-75: Thorlabs PAA701, 1 m extension for the stage's 0.5 m cable, if it doesn't …
+
+**4. OCO Industrial (laser, LTL)**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 28; $2,400-2,700 ($2,901 with tax)
 
 - L1 ×1, $2,400-2,700: 400 W single-mode CW fiber laser, 1070 nm
 
-**3. Xometry (made parts)**: card; ordered Mon Dec 14, arrives Tue Jan 5; $2,603 ($2,797 with tax)
+**5. Xometry (made parts)**: card; ordered Mon Dec 14, arrives Tue Jan 5; $2,603 ($2,797 with tax)
 
 - MK-02a ×1, $185.51: Window ring Ø120, Ø100.5 seat (box) (Xometry least)
 - MK-03 ×1, $237.38: Well block, 40.00 H7 bore (Xometry least)
@@ -437,18 +464,19 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - MK-15c ×1, $244.28: Rod-end block: rod clamp, lead pocket, AE face (Xometry least)
 - MK-22b ×1, $219.05: Collimator clamp block, hung under the front cross-beam (Xometry least)
 
-**4. Solutions Direct**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 28; $1,694-2,500 ($2,686 with tax)
+**6. Solutions Direct**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 28; $1,694-2,500 ($2,686 with tax)
 
 - C6 ×1, $1,000-1,500: Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back …
 - E1 ×1, $694-1,000: 304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one …
 
-**5. Thorlabs**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $2,421-2,496 ($2,682 with tax)
+**7. 80/20 Inc.**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Tue Dec 29; $1,368-2,468 ($2,652 with tax)
 
-- S2 ×2, $434.94: Laser safety glasses
-- TH1 ×1, $1,986.20: Thorlabs KMTS50E/M: MTS50/M-Z8 stage, KDC101 controller and KPS101 supply in …
-- TH2 ×1, $0-75: Thorlabs PAA701, 1 m extension for the stage's 0.5 m cable, if it doesn't …
+- L12 ×1, $150-250: Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right …
+- E4 ×1, $1,000-1,500: Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails, cross members …
+- C6b ×1, $0-500: Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot …
+- B10 ×1, $217.84: Base-frame knee braces: 8 x 80/20 30-2565 45 degree supports, two at each …
 
-**6. McMaster**: card; ordered Mon Dec 14, arrives Tue Dec 15 to Wed Dec 16; $1,445-2,200 ($2,364 with tax)
+**8. McMaster**: card; ordered Mon Dec 14, arrives Tue Dec 15 to Wed Dec 16; $1,445-2,200 ($2,364 with tax)
 
 - F1 ×1, $100-250: Seals, O-rings and fasteners (variant 1: the made parts come with their own …
 - H4 ×1, $60-140: Thermal break and wiper: Macor standoffs, radiation shield, fibreglass rope …
@@ -456,17 +484,25 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - S3 ×1, $920.22: Class D extinguisher
 - FIT1 ×1, $15-40: Monitoring, fit now: three spare M16/M20 IP68 cable glands with blanking …
 
-**7. Kele**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Tue Dec 29; $1,216-1,938 ($2,082 with tax)
+**9. Uline**: card; ordered Mon Dec 14, arrives Tue Dec 15 to Fri Dec 18; $1,451-1,952 ($2,097 with tax)
+
+- S11 ×1, $20-60: Posted procedures and authorized-user list: two-pocket acrylic wall holder …
+- S13 ×2, $86.00: Half-facepiece respirator, 3M 6502QL (medium; size at the fit test)
+- S14 ×3, $45.00: P100 particulate filters, 3M 2091, 2 per pack
+- S16 ×2, $34.00: Nitrile gloves, powder-free, 6 mil, blue (carton)
+- S21 ×1, $821.00: Sealed powder storage: steel cabinet (double wall, 17 x 17 x 22 in.) and a …
+- S22 ×2, $134.00: Argon cylinder restraint: two-cylinder wall brackets with a strap per …
+- S24 ×1, $56.03: Heat: heat-resistant gloves (Showa 8814, to 500 F; 2 pairs) and WARNING HOT …
+- S26 ×1, $255.00: Lockout/tagout: electrical kit (3 keyed-alike padlocks, hasps, 12 tags …
+- S27 ×1, $0-211: First aid: ANSI Z308.1 Class B kit (metal case) and a burn kit
+- S28 ×1, $0-250: Eyewash: self-contained gravity station, 15 min flow, ANSI Z358.1, outside …
+
+**10. Kele**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Tue Dec 29; $1,216-1,938 ($2,082 with tax)
 
 - G6 ×1, $554-663: Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analyzer …
 - S4 ×1, $663-1,275: Room O2-deficiency monitor
 
-**8. 80/20 Inc.**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Tue Dec 29; $1,150-1,750 ($1,880 with tax)
-
-- L12 ×1, $150-250: Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right …
-- E4 ×1, $1,000-1,500: Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails, cross members …
-
-**9. Digi-Key**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $1,451-1,642 ($1,765 with tax)
+**11. Digi-Key**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $1,451-1,642 ($1,765 with tax)
 
 - L7 ×1, $50-150: XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser
 - L11 ×1, $40-80: Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input)
@@ -477,19 +513,25 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - E7 ×1, $54-75: 120 mm box fan: ebm-papst 4414 F (24 VDC, 7.4 W, 170 m3/h) with an LZ30-4 …
 - JB1 ×1, $20-50: Junction box outside the enclosure for the recoater's M8 cordset: an M8 male …
 
-**10. Sign-In Global (chiller)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Fri Jan 8; $1,269-1,380 ($1,483 with tax)
+**12. Sign-In Global (chiller)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Fri Jan 8; $1,269-1,380 ($1,483 with tax)
 
 - L10p1 ×1, $1,269-1,380: Chiller for a 500 W fiber laser: two loops (laser and optics), 1,800 W …
 
-**11. eBay: scan head**: eBay (a card, if BYU's card may pay eBay: day0/README.md section 4's open question); ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 21; $1,286-1,360 ($1,461 with tax)
+**13. eBay: scan head**: eBay (a card, if BYU's card may pay eBay: day0/README.md section 4's open question); ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 21; $1,286-1,360 ($1,461 with tax)
 
 - L3 ×1, $1,286-1,360: 2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optics
 
-**12. Edmund Optics**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $1,041-1,150 ($1,236 with tax)
+**14. Global Industrial**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $1,251 ($1,344 with tax)
+
+- S15 ×2, $259.90: Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 …
+- S17 ×1, $222.12: Grounding and bonding: a retracting 10 ft cable with two FM-approved clamps …
+- B1 ×1, $769.00: Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga …
+
+**15. Edmund Optics**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $1,041-1,150 ($1,236 with tax)
 
 - L8b ×1, $1,041-1,150: Chamber window for the box: Ø100 x 5 mm fused silica (Corning 7980), NIR II …
 
-**13. OSH Cut (made parts)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Mon Dec 21; $1,029 ($1,105 with tax)
+**16. OSH Cut (made parts)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Mon Dec 21; $1,029 ($1,105 with tax)
 
 - MK-01 ×1, $164.29: Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs) (flat: OSH Cut)
 - MK-02b ×1, $61.61: Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the … (flat: OSH Cut)
@@ -509,87 +551,113 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - MK-18b ×2, $29.51: Target plate 80 x 80 x 1/8 in., black anodised (flat: OSH Cut)
 - one cart at Standard; the prices are the 2026-12-11 set cart's, the high end +10 % until re-quoted
 
-**14. Digilent**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Fri Dec 18; $815-965 ($1,037 with tax)
+**17. Digilent**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Fri Dec 18; $815-965 ($1,037 with tax)
 
 - C3 ×1, $815-965: Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidmüller MOS …
 
-**15. TRC Electronics**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $598-918 ($987 with tax)
+**18. TRC Electronics**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $598-918 ($987 with tax)
 
 - L6 ×1, $60-150: +-15 V supply for the scan head
 - H2b ×1, $538-768: Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Mean Well …
 
-**16. Alpha Omega**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Jan 4; $0-791 ($850 with tax)
+**19. Safety Emporium**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $796 ($855 with tax)
+
+- S19 ×1, $795.91: Powder spill kit: Class D agent (Met-L-X, 50 lb pail), its sign, a bronze …
+
+**20. Alpha Omega**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Jan 4; $0-791 ($850 with tax)
 
 - G8 ×1, $0-791: Sample pump for the trace analyzer, if the box's +5-10 mbar can't push …
 
-**17. eBay: O2 analyzer**: eBay (a card, if BYU's card may pay eBay: day0/README.md section 4's open question); ordered Mon Dec 14, arrives Wed Dec 16 to Tue Dec 22; $650-780 ($838 with tax)
+**21. eBay: O2 analyzer**: eBay (a card, if BYU's card may pay eBay: day0/README.md section 4's open question); ordered Mon Dec 14, arrives Wed Dec 16 to Tue Dec 22; $650-780 ($838 with tax)
 
 - G5 ×1, $650-780: Trace O2 analyzer
 
-**18. EKSMA Optics**: card; ordered Mon Dec 14, arrives Wed Jan 6 to Tue Jan 26; $526-676 ($726 with tax)
+**22. OSH Cut (fixturing plates)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Tue Dec 22; $460-750 ($806 with tax)
+
+- B2 ×1, $110-180: Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, countersunk …
+- B5 ×1, $150-230: Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and …
+- B9 ×1, $200-340: Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut …
+
+**23. EKSMA Optics**: card; ordered Mon Dec 14, arrives Wed Jan 6 to Tue Jan 26; $526-676 ($726 with tax)
 
 - L9 ×1, $526-676: Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a …
 
-**19. Refurbished PC seller**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Wed Dec 23; $415-600 ($645 with tax)
+**24. JMAC Supply**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $670 ($720 with tax)
+
+- S23 ×1, $670.00: O2 monitor bump-test kit: 17.0 % O2 cylinder, regulator and test hood (for S4)
+
+**25. Refurbished PC seller**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Wed Dec 23; $415-600 ($645 with tax)
 
 - C1 ×1, $415-600: Refurbished tower PC with a free full-height PCIe slot (Dell OptiPlex 7060 …
 
-**20. eBay: f-theta lens**: eBay (a card, if BYU's card may pay eBay: day0/README.md section 4's open question); ordered Mon Dec 14, arrives Tue Dec 15 to Fri Dec 18; $0-540 ($580 with tax)
+**26. eBay: f-theta lens**: eBay (a card, if BYU's card may pay eBay: day0/README.md section 4's open question); ordered Mon Dec 14, arrives Tue Dec 15 to Fri Dec 18; $0-540 ($580 with tax)
 
 - L4 ×1, $0-540: f-theta lens, f = 254 mm, 1064 nm
 
-**21. Justrite**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Jan 4; $522 ($561 with tax)
+**27. Justrite**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Jan 4; $522 ($561 with tax)
 
 - G10b ×1, $522.00: Gas-cylinder process stand, 2 cylinders, 11-gauge steel, control panel on top …
 
-**22. eBay: RTC4 card**: eBay (a card, if BYU's card may pay eBay: day0/README.md section 4's open question); ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 23; $400 ($430 with tax)
+**28. eBay: RTC4 card**: eBay (a card, if BYU's card may pay eBay: day0/README.md section 4's open question); ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 23; $400 ($430 with tax)
 
 - L5b ×1, $400.00: Scan controller card, RTC4 PCIe (drives XY2-100 heads natively)
 
-**23. Local gas supplier**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $100-300 ($322 with tax)
+**29. PartsSource**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $387 ($416 with tax)
+
+- S18 ×1, $387.35: Non-sparking powder tools: scoop 3 x 8 in. and stiff spatula, aluminum bronze
+
+**30. Local gas supplier**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $100-300 ($322 with tax)
 
 - G2 ×1, $100-300: Argon cylinder rental and first fill (UHP, size 300)
 
-**24. AutomationDirect**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $256-276 ($297 with tax)
+**31. AutomationDirect**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $256-276 ($297 with tax)
 
 - H5 ×1, $256-276: Second heater zone (plate and well block controlled apart): SOLO SL4848-VR-D …
 
-**25. LulzBot**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Fri Dec 18; $120-180 ($193 with tax)
+**32. LulzBot**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Fri Dec 18; $120-180 ($193 with tax)
 
 - H1 ×6, $120-180: Cartridge heaters, 24 V 50 W, Ø6 x 20 mm (Ø40 bed: 2 in the plate, 2-4 in the …
 
-**26. Adafruit**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $100-140 ($150 with tax)
+**33. Adafruit**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $100-140 ($150 with tax)
 
 - C2 ×1, $100-140: Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O …
 
-**27. Glove bag seller**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Wed Dec 23; $117-130 ($140 with tax)
+**34. Glove bag seller**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Wed Dec 23; $117-130 ($140 with tax)
 
 - GB1 ×1, $117-130: Glove bag, 2 hands: Sigma-Aldrich AtmosBag Z530212 (39 x 48 x 15 in, 280 L …
 
-**28. Mouser**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $114-129 ($139 with tax)
+**35. Mouser**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 21; $114-129 ($139 with tax)
 
 - C5b ×1, $114-129: Mean Well SDR-240-24 (24 V 10 A DIN) and a DDR-30G-12 converter
 
-**29. Hopper bits seller**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $30-80 ($86 with tax)
+**36. Hopper bits seller**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Wed Dec 30; $30-80 ($86 with tax)
 
 - M3 ×1, $30-80: Moving hopper's bought parts: QFF-130DHVZ-12290 vibration motor, 4 x 3/32 in. …
 
-**30. Tameson**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Dec 28; $20-61 ($66 with tax)
+**37. Tameson**: card; ordered Mon Dec 14, arrives Mon Dec 21 to Mon Dec 28; $20-61 ($66 with tax)
 
 - M1e ×1, $20-61: Recoater chain cabling: right-angle M8 female cordset (PUR 4 x 0.25, 5 m, cut …
 
-**31. SendCutSend (made parts)**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Fri Dec 18; $39 ($41 with tax)
+**38. Safety sign seller**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Mon Dec 28; $20-60 ($64 with tax)
+
+- S25 ×1, $20-60: Laser warning labels for the machine: Class 4 DANGER label and 'when open' …
+
+**39. SendCutSend (made parts)**: card; ordered Mon Dec 14, arrives Thu Dec 17 to Fri Dec 18; $39 ($41 with tax)
 
 - MK-08a ×1, $17.51: Hopper wall A (with both end walls) (flat: SendCutSend)
 - MK-08b ×1, $16.32: Hopper wall B (with rivet flanges) (flat: SendCutSend)
 - MK-08c ×1, $4.73: Cord clamp (flat: SendCutSend)
 
-**32. JLC3DP (made parts)**: card; ordered Mon Dec 14, arrives Tue Jan 5; $26 ($27 with tax)
+**40. Woodcraft**: card; ordered Mon Dec 14, arrives Mon Dec 14 to Thu Dec 17; $15-35 ($38 with tax)
+
+- B8 ×1, $15-35: Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass …
+
+**41. JLC3DP (made parts)**: card; ordered Mon Dec 14, arrives Tue Jan 5; $26 ($27 with tax)
 
 - MK-11a ×1, $13.56: Slot nozzle 45 x 4 (Al 6061, SLM (JLC3DP) (cheapest of 5 offers))
 - MK-11b ×1, $12.03: Exhaust collector (Al 6061, SLM (JLC3DP) (cheapest of 5 offers))
 
-**33. McMaster**: card; ordered Mon Dec 21, arrives Tue Dec 22 to Wed Dec 23; $1,630-2,277 ($2,447 with tax)
+**42. McMaster**: card; ordered Mon Dec 21, arrives Tue Dec 22 to Wed Dec 23; $1,875-2,667 ($2,866 with tax)
 
 - H3 ×1, $90-160: Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire
 - G1 ×1, $334.00: Argon regulator / flowmeter (0-70 scfh)
@@ -601,6 +669,10 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - E6 ×1, $60-200: Door hold-down and relief: two toggle clamps on the box's front wall near the …
 - E8 ×1, $15-40: Dump water-line glands: 2 x M25 x 1.5 IP68 nylon cable glands (13-18 mm …
 - M4 ×1, $30-80: FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1/2 x 1-1/4 in. …
+- B3 ×1, $15-30: Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fender …
+- B4 ×1, $40-80: Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. …
+- B6 ×1, $100-140: Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. …
+- B7 ×1, $90-140: Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. …
 
 **Made in the lab (no order)**
 
@@ -615,6 +687,6 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - Powder seller: 1 kg AlSi10Mg (hazmat freight), card
 - Consumables (wipes, gloves, IPA, filters, spare seals), card, as needed
 
-Cards: the orders above that go on a card come to $28,269-35,094 with tax, all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; ../README.md's purchasing row), so December's orders need two department cards or four individual ones. The eBay purchases are on top.
+Cards: the orders above that go on a card come to $34,459-46,318 with tax, all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; ../README.md's purchasing row), so December's orders need three department cards or five individual ones at the high end. The eBay purchases are on top.
 
 <!-- END parts-by-vendor -->

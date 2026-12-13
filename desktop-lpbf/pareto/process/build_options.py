@@ -247,7 +247,8 @@ def write_purchase(by_id):
            "6-20P on plan C's 208 V). Its label reads 1,250 VA: 10.4 A at 120 V.",
            "- **LO-HEAD-01:** ask the focal length of the lens in its input turret, and whether both axes were seen "
            "moving. The spots and back-reflection margins assume IPG's collimated 5 mm beam into the head, so "
-           "measure the beam after the turret, or take the lens out.",
+           "check with the guide laser that the beam leaves the turret collimated, or take the lens out. The "
+           "focus and spot at power come from S2's focus ladder, in the closed box.",
            "- **LO-LENS-01:** ask for photos of both faces (scratches or burn marks) and its reflectance at "
            "1070-1080 nm (it is coated for 1064 nm).",
            "- **LO-CARD-01:** check the PC can run SCANLAB's RTC4 driver, and install it before the card arrives: "
@@ -257,9 +258,10 @@ def write_purchase(by_id):
            "16 A), with the PC and monitor on the counter circuit 1PA-20 (the controls run's "
            "`EL-CIRC-BORROW-RECIRC`); otherwise, and on plan C, it goes on 1PA-20, a GFCI circuit whose trip stops "
            "the build.",
-           "- **On arrival:** measure the laser's output at 100 % (the controls run's `ftctl` checks each program "
-           "against it). The recommended defocused set needs the full 300 W at the laser, 261 W at the powder with "
-           "the optics as drawn."]
+           "- **At S2, in the closed box:** measure the laser's output at 100 % into the dump (the controls run's "
+           "`ftctl` checks each program against it). On arrival, check only what needs no emission. The "
+           "recommended defocused set needs the full 300 W at the laser, 261 W at the powder with the optics as "
+           "drawn."]
     (HERE / "out" / "purchase.md").write_text("\n".join(md) + "\n")
 
 

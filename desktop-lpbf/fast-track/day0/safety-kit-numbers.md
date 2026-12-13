@@ -8,8 +8,8 @@ Inputs: IPG YLR-300-AC (parts.csv L1v1), 300 W CW at 1070 nm, M² 1.1, 5 mm coll
 |---|---|---|---|
 | direct beam, 300 W | 5.19 (>= 5.2) | 7+ (margin 1.8) | yes |
 | specular off bare Al, 0.9 x 300 W | 5.15 (>= 5.2) | 7+ (margin 1.9) | yes |
-| alignment at 10 % (30 W) | 4.19 (>= 4.2) | 7+ (margin 2.8) | yes |
-| alignment at 1 % (3 W) | 3.19 (>= 3.2) | 7+ (margin 3.8) | yes |
+| 10 % (30 W, the floor) | 4.19 (>= 4.2) | 7+ (margin 2.8) | yes |
+| 1 % (3 W) | 3.19 (>= 3.2) | 7+ (margin 3.8) | yes |
 | direct beam, 400 W (L1, for comparison) | 5.32 (>= 5.4) | 7+ (margin 1.7) | yes |
 
 ## B. EN 207 damage rating for CW light (scale number D LBn: the filter and frame hold 10^(n+1) W/m² for 5 s; Thorlabs quotes 10 s)
@@ -17,8 +17,8 @@ Inputs: IPG YLR-300-AC (parts.csv L1v1), 300 W CW at 1070 nm, M² 1.1, 5 mm coll
 | Beam at the eyewear | 1/e diameter | Power density (W/m²) | Needed | LG1 (D LB6) enough? |
 |---|---|---|---|---|
 | collimated 5 mm beam (scan head off), 300 W | 3.5 mm | 3.06e+07 | D LB7 | NO |
-| collimated 5 mm beam, alignment at 30 W | 3.5 mm | 3.06e+06 | D LB6 | yes |
-| collimated 5 mm beam, alignment at 3 W | 3.5 mm | 3.06e+05 | D LB5 | yes |
+| collimated 5 mm beam at 10 % (30 W) | 3.5 mm | 3.06e+06 | D LB6 | yes |
+| collimated 5 mm beam at 1 % (3 W) | 3.5 mm | 3.06e+05 | D LB5 | yes |
 | 300 W, 0.1 m past the f-theta's focus | 1.4 mm | 1.97e+08 | D LB8 | NO |
 | 300 W, 0.2 m past the f-theta's focus | 2.8 mm | 4.93e+07 | D LB7 | NO |
 | 300 W, 0.3 m past the f-theta's focus | 4.2 mm | 2.19e+07 | D LB7 | NO |
@@ -27,8 +27,8 @@ Inputs: IPG YLR-300-AC (parts.csv L1v1), 300 W CW at 1070 nm, M² 1.1, 5 mm coll
 | 300 W, 2.0 m past the f-theta's focus | 27.8 mm | 4.93e+05 | D LB5 | yes |
 
 - **LG1's D LB6 covers the collimated beam up to 98 W**, and the full 300 W once the beam is **0.44 m** or more past the f-theta's focus.
-- So LG1 is rated for every exposure the procedures allow: the diverging beam past the lens at a working distance, diffuse and specular light, and the collimated beam at alignment power (≤ 30 W).
-- It is not rated for the collimated beam at full power. The rule that follows: **with the beam path open between the collimator and the scan head, the laser stays at ≤ 30 W** (or the guide laser only). None of the 1 µm eyewear read on 2026-12-12 is rated above D LB6 at 1070 nm (NoIR YG3, which is Thorlabs LG1 and Newport N-YG3-34; Laservision P1M02; MSE LSADY-3A, OD 8+; issue 386's reads).
+- So LG1 is rated for the diverging beam past the lens at a working distance, for diffuse and specular light, and for the collimated beam up to 98 W.
+- It is not rated for the collimated beam at full power. None of the 1 µm eyewear read on 2026-12-12 is rated above D LB6 at 1070 nm (NoIR YG3, which is Thorlabs LG1 and Newport N-YG3-34; Laservision P1M02; MSE LSADY-3A, OD 8+; issue 386's reads). The rule that follows (2026-12-13, [`safety-equipment.md`](safety-equipment.md) §2): **with the box open or the beam tube off, the guide laser only.** Every step above it runs in the closed, interlocked box. This replaces #412's "30 W at most" with the path open: `ftctl`'s floor on the 400 W L1 is 40 W, and nothing in the plan needs power with the box open.
 
 ## C. What a barrier sees (300 W)
 
@@ -41,7 +41,7 @@ Inputs: IPG YLR-300-AC (parts.csv L1v1), 300 W CW at 1070 nm, M² 1.1, 5 mm coll
 | direct 300 W beam, 3.0 m past the focus | 59 mm | 11 | 22 |
 | direct 300 W beam, 5.0 m past the focus | 98 mm | 4 | 8 |
 | collimated 5 mm beam (scan head off), any distance in the room | 5 mm | 1,528 | 3,056 |
-| collimated beam at 30 W (alignment) | 5 mm | 153 | 306 |
+| collimated beam at 10 % (30 W) | 5 mm | 153 | 306 |
 
 | Diffuse reflection off powder or a matte plate (ρ 0.5), normal viewing | 300 W | vs MPE 5 mW/cm² |
 |---|---:|---|
@@ -74,6 +74,6 @@ EN 12254 holds a screen to its rating for 100 s with a 1 mm (1/e) beam. A wider 
 
 Ratings as 1 mm equivalents: Laservision BFS and Newport PLSP panels, Thorlabs LPCP curtain (EN 12254 D AB6): 2,500 W/cm²; Laser Safety Industries 2,250 W/cm² curtain: 2,250 W/cm²; Phillips LaserEdge Rigid (30 kW/cm² at 3 mm for 100 s): 115,023 W/cm².
 
-- **At 30 W (the laser's 10 % minimum, the alignment power) every barrier read holds every case.** At 300 W only the rigid Phillips panels hold the collimated beam, and the D AB6 panels and curtains hold the f-theta beam only from 1.5 m past the focus.
-- So the panels or curtain go with the same rule as the eyewear: **with the box open or the beam tube off, guide laser or 30 W at most; full power only with the machine closed and interlocked** (Class 1), as for the calorimetric power check (parts.csv L9) inside the closed box.
+- **At 30 W (the YLR-300's 10 % floor) every barrier read holds every case**, and at 40 W (the L1's floor, 1,910 W/cm² for the collimated beam) too. At 300 W only the rigid Phillips panels hold the collimated beam, and the D AB6 panels and curtains hold the f-theta beam only from 1.5 m past the focus.
+- Since 2026-12-13 the kit has no barrier: **with the box open or the beam tube off, the guide laser only; every step above it runs with the machine closed and interlocked** (Class 1), as the calorimetric power check (parts.csv L9) does. The panels and curtain here are the LSO's fallbacks (S9a, S9b; [`safety-equipment.md`](safety-equipment.md) §4), sized for a step the LSO approves at the 40 W floor.
 

@@ -1,198 +1,321 @@
-# Safety equipment for the fast-track machine (issue #412, 2026-12-12)
+# Safety equipment for the fast-track machine (#412; trimmed for a sealed Class 1 machine, 2026-12-13)
 
-This is the full safety kit for FT-1 in CB 154 with the 300 W IPG YLR-300-AC:
-- the eyewear;
-- a barrier for service;
-- the signs and entry control;
-- the powder, argon, heat, electrical and first-aid gear.
+This is the safety kit for FT-1 in CB 154. On 2026-12-13 (PR 294) the kit was cut to what a sealed, Class 1 machine
+needs:
+
+| | #412's kit (2026-12-12) | Trimmed kit (2026-12-13) |
+|---|---|---|
+| Safety group in [`../out/costs.csv`](../out/costs.csv), each of FT-0, FT-1 and FT-1V | $15,500–25,500 | **$7,500–11,500** |
+| Service barrier | a ring of Laservision panels (S9), $7,000–12,500 | **none.** Two fallbacks for the LSO to pick, at zero quantity (S9a, S9b; §4) |
+| Eyewear (S2) | six pairs | **three pairs** |
+| Lit door sign (S7, S8) and eyewear dispenser (S12) | in the kit | **options** (§4), at zero quantity |
+| Interlocks, enclosure, windows, NOTICE sign, labels, powder and argon gear | in the kit | unchanged |
+
+**Why the barrier can go.** The audit in §2 lists every step that fires the laser above the guide laser. Five were
+written with the box or the beam tube open, or didn't say. With these changes, none runs open:
+- three move into the closed box at S2: S1's "first low-power marks", an alignment burn if the guide spot is faint,
+  and the emission check on arrival;
+- the open-path alignment at 30 W is dropped, because nothing in the plan needs it;
+- the interlock drop timing of the lid and the beam tube is done with the laser's supply on and emission off (EMOFF).
+
+A second pass found notes that fired the laser "on arrival" without saying where: the telecentricity crosses and the
+delay pattern ([`../process/README.md`](../process/README.md) §6), the focus ladder for k
+(`../process/out/ft1t3-optics.md`), and the Pareto's 100 % power measurement and turret-lens check
+(`../../pareto/controls/`, `../../pareto/process/`). They now say S2, in the closed box. A burn test of the beam-catch
+strip, if the LSO wants one, also runs closed (§2 #16).
+
+So service with the box open is guide laser only, and a Class 1 machine with no open-beam service needs no barrier.
+
+**What stays as it was.** Nothing that makes the machine Class 1 changes:
+- the beam enclosed from the fiber to the plate;
+- the laser entry window, and the baffled camera-port window (SAF-WIN-CAM, a fix the safety gate asks for);
+- the stainless box;
+- the G9SE-201 chain, with D4NS-2CF tongue switches on the lid and the beam tube and the 67L075 thermostats;
+- the beam-catch strip.
 
 Where the details live:
-- **Parts:** the S lines of [`../parts.csv`](../parts.csv). Those lines keep the exact list prices, with the stock text as read on 2026-12-12; prices here are rounded to the nearest $500.
-- **Numbers:** from [`safety_kit.py`](safety_kit.py), written to [`safety-kit-numbers.md`](safety-kit-numbers.md).
-- **Drawings:** in [`../cad/ft_safety.py`](../cad/ft_safety.py), which also feeds the video's room model (`../video/scene.py`: `room()`, `service_barrier()` and the cameras in `safety_cams()`). [`../img/video-room-safety.png`](../img/video-room-safety.png) shows them as the video draws them.
+- **Parts:** the S lines of [`../parts.csv`](../parts.csv), which keep the exact list prices with the stock text as read. Prices here are rounded to the nearest $500.
+- **Numbers:** for the eyewear and the fallback barriers, [`safety-kit-numbers.md`](safety-kit-numbers.md), written by [`safety_kit.py`](safety_kit.py).
+- **Drawings:** [`../cad/ft_safety.py`](../cad/ft_safety.py) still draws #412's proposal, including the lit sign, the dispenser and the barrier ring. They are now options (§4), and the drawing hasn't been updated.
+- **Questions for the LSO and EHS:** in §5, and in [`README.md`](README.md) §1 and §2.
 
-The LSO and EHS decide all of this. These are the proposals and the reasons to put to them. Their questions are in §5 and in [`README.md`](README.md) §1 and §2.
+The LSO and EHS decide all of this. These are the proposals and the reasons to put to them.
 
-| Outside the strip doors | Inside, by the doors | Service: the barrier ring |
-|---|---|---|
-| ![door](../img/cad-safety-door.png) | ![inside](../img/cad-safety-inside.png) | ![service](../img/cad-safety-service.png) |
+## 1. When the hazard exists
 
-**When the hazard exists:**
-- **In operation, the machine is Class 1.** The beam is enclosed from the fiber to the plate, and the lid and beam tube are interlocked through the G9SE-201 (`../control/README.md` §2).
-- **Service and alignment are Class 4.** With the box open or the beam tube off, the beam can leave the machine. The eyewear and the barrier are sized for that case.
+- **In operation the machine is Class 1.** The beam is enclosed from the fiber to the plate: collimator, scan head,
+  lens, a tube from the lens to the window ring, the window, and the 304 stainless box (parts.csv E1). The lid and
+  the beam tube are interlocked through the G9SE-201 ([`../control/README.md`](../control/README.md) §2). The only
+  windows are the laser's entry window (L8b) and the camera port's window, behind its baffle (SAF-WIN-CAM).
+- **The machine can't emit with a guard open.** The chain's two outputs open the laser's hardware interlock loops,
+  and software can only request emission. A contact-level model of the chain never emits with a contact open, over
+  1,048,576 transitions. `ftctl` has no service, bypass or override mode. With the box open or the beam tube off,
+  the only light is the guide laser.
+- **Service with the box open is guide laser only.** This replaces #412's rule of "the guide laser or 30 W at most".
+  That rule couldn't be kept on the 400 W L1 in any case: `ftctl`'s setpoint floor is 10 %, which is 40 W
+  (`../control/ftctl/config.py`, `min_setpoint_pct`).
+- **Until the Class 1 check passes, first light at S2 is treated as Class 4.** The box is closed for the first
+  full-power runs, but until the LSO has measured every seam and window at full power (the gate's Class 1 check), the
+  people in the powder enclosure wear the eyewear, and the NOTICE sign (S10) is posted at the strip doors. That is
+  what the three pairs are for: two operators and the LSO.
 
-## 1. Eyewear
+## 2. Every step that fires the laser above the guide laser
 
-**What it has to stop at 300 W** ([`safety-kit-numbers.md`](safety-kit-numbers.md) A and B):
-- **OD:** at least 5.2 at 1070 nm for the direct or specular beam, and 4.2 at 30 W.
-- **EN 207 rating:** D LB7 for the collimated 300 W beam with the scan head off, and D LB6 at 30 W.
+Every step in the commissioning ladder, [`../process/`](../process/README.md), [`../cad/`](../cad/README.md)'s S1
+and S2, [`../control/`](../control/README.md), the schedule and the Pareto's gate tasks that runs the main laser.
+"Closed" means the lid is shut, the beam tube is on, and the chain is made. The changes are in **bold**.
 
-**Thorlabs LG1** (parts.csv S2, read 2026-12-12):
-- NoIR YG3 filter: OD 7+ at >950–1080 nm, EN 207 D LB6 + IRM LB7 at >950–1080 nm, 59 % visible light transmission.
-- Its Universal frame "can be worn over prescription glasses".
-- In stock ("Available Today"). Use within 5 years of the production date.
+| # | Step | Power | Box and beam tube | The beam ends on | Source | With the trimmed kit |
+|---:|---|---|---|---|---|---|
+| 1 | S1 guide-laser and scanner checks: the head and the RTC4 talk; field size and distortion on the target at the powder plane; the photodiode branch aligned | guide laser | no box (the optics bench) | the anodized target (MK-18) | `../cad/README.md` S1 row; `../README.md` §3.2 item 5 | guide laser only: no change. The chain is built at S2, so at S1 the laser's interlock loops stay open, with no jumpers, and the main laser can't emit. Confirm at the no-emission check on arrival that the guide laser lights with the loops open; if it doesn't, ask IPG and the LSO before S1 (§5, LSO question 8), and never jumper the loops |
+| 2 | **S1's "first low-power marks" on the target** | "low power" (no value) | no box | the target | the video's procedure list, S1-319 (`../video/v4/procedure4.py`) | **Moved to S2, in the closed box (#7).** The text conflicts with `cad/README.md` ("guide laser only") and `ftctl` ("S1 has no field: nothing there is meant to be marked"), and now reads "guide laser only" |
+| 3 | **Alignment by a low-power burn if the guide spot is faint** (the gold-looking X mirror may reflect the red guide poorly) | "low power" | not stated; at S1, open | not stated | `../process/README.md` §6 | **Burned in the closed box at S2 on the burn plate (#7). At S1, a camera or a sensitive card finds the faint spot.** A faint spot is the expected case at S1: MON4's dichroic (DMSP1000, a 1000 nm short-pass) replaces the head's input mirror there and passes most visible light out of the back port (our reading of the part; check Thorlabs' curve). Do the guide checks with a camera, or before the dichroic goes in; never switch to the main laser to find the spot |
+| 4 | **Open-path alignment and service at 30 W or less** (40 W on L1) | 30 W, "the lowest stable power" | open (the box or the beam tube) | a beam block | `../README.md` §3.7; `README.md` §3; #412's version of this page | **Dropped.** Nothing in the plan needs it: the fiber ends in a collimator bolted to the head, so there is no free-space path to align at power, and the head and field are set with the guide laser and the marks of #7 and #9. `ftctl` has no mode that could do it |
+| 5 | **Emission check on arrival**, at low power into a water-cooled dump | low | not stated; written as needing "a temporary controlled area" | the dump | `../execution-plan.md` §1.2 (the laser) and §4.2 (week 3) | **Becomes S2's first step, into L9 in the closed box.** The no-emission check on arrival (status, hours, the guide laser through the collimator) stays. S2 comes at day 21 expected, inside the 30-day window for a laser delivered in week 2 |
+| 6 | **Interlock drop timing**: "open each device in turn and time the drop (< 500 ms)" | the beam into the dump | closed, then each device opened in turn, including the lid and the beam tube | the dump | `../control/README.md` §5, order of work 4 | **Time the lid and the beam tube with the laser's supply started (LASER START, PS Active high) and emission off (EMOFF), so it can't emit.** Not `ftctl`'s `arm()`, which sends EMON and leaves only the RTC5's LASERON gating the beam. PS Active is the laser's power-supply status, a separate output from Emission ON (§5's status outputs), so its drop should time the chain without a beam; confirm that on the unit at the no-emission check. If it doesn't drop, time the G9SE-201's safety outputs opening on a scope instead (the chain's share of the 500 ms), and take the laser's own interlock-to-off time from IPG's manual: neither needs the beam. The other devices (E-stop, key, thermostats, the room-O₂ relay) are timed with the beam in the dump and the box closed |
+| 7 | S2 full power into the dump: the calorimetric check, the power ladder and the focus ladder; first light (`commission.focus_ladder`, 50 W, 5 mm lines); the back-reflection test (50 W, head 30 mm in front of the plate's center) | 50 W, then up to full power | closed ("inside a closed Class 1 box"; "still in the closed box") | L9 under the window at the focus; **for the ladders, a burn plate at the powder plane** | `../cad/README.md` S2 row; `../control/README.md` §5 (order of work 6) and §8; `../README.md` §3.2 items 4 and 6; `../process/README.md` §1.5 | closed: no change. **S2 needs a plate for its focus ladder.** The target stand MK-18 and its anodized target leave at S1 → S2 (`../cad/out/progression.md`), and the ladder routine steps FT-1's piston. Put the anodized target plate (MK-18b, 6061) back in the box beside the dump on metal standoffs at the powder plane, with shims for the plate heights, or run the ladder at FT-0 on the plate. Not on a printed stand: the printed MK-18a (`../printed/`) is labeled "guide laser only" |
+| 8 | Step responses: the L9b photodiode fixture (DET10A2 aimed at the dump's mouth, "while S2 runs full power into the dump") and the gate's response at 1, 10 and 50 kHz | up to full power | closed (S2); the BNC cable leaves along the dump's water lines | the dump | `../cad/README.md` (L9b); `../control/README.md` §5 | closed: no change |
+| 9 | Scanner field calibration: the correXion grid, burned "through the window and slide"; the telecentricity crosses at two plate heights; the galvos' delay test pattern | low (not stated) | closed (through the window) | an anodized plate at the powder plane | `../process/README.md` §1.2 and §6; `../README.md` §3.2 | closed: no change. The grid needs a plate covering the field used: MK-18b's 80 × 80 mm target on metal standoffs in the box (#7), or the build plate. S2's field is Ø62.1 mm, so the telecentricity crosses at r = 50 mm wait for the T3 plate |
+| 10 | The Class 1 check with the LSO: every seam and window measured at full power | full | closed (it measures the closed box) | the dump | the gate's task after S2 (`../../pareto/front/evaluate.py`); `../../pareto/safety/day0/requests.md` question 2 | closed: no change |
+| 11 | Cooling commissioning, with the dump taking full power | full | closed (S2) | the dump | `../cooling/README.md` | closed: no change |
+| 12 | Cover-slide fouling: "5 min at full power on Al, then the slide's transmission" | full | closed | an aluminum plate at the powder plane, under argon | `../README.md` §6.1 (Edison's risks, rank 5) | closed: no change. Scan a hatch rather than parking the beam ("never park the beam at full power", `../process/README.md` §1.4) |
+| 13 | The setpoint re-measured after a slide change; the mode-3 trial "into the beam dump on a power meter" | up to full | closed, with the dump put back under the window | the dump | `../../pareto/process/README.md`; `../control/README.md` §12 | closed. From FT-0 on, the dump's ports are blanked (`../cad/README.md`), so these refit L9 in the chamber, on its S2 stand, before the lid closes |
+| 14 | Reference crosses and the focus check at the start of each build | low | closed | the back half of the plate's margin | `../process/README.md` §R3.1, §1.4 and §6 | closed: no change |
+| 15 | FT-0 rung 1 (bare plate: 50 W, then 100–400 W); rungs 2–3 (single tracks, 155–355 W); pads; rung 4 cubes and FT-1's first coupons (255 W); the T3 bars; the first full-power build | up to full | closed, under argon | the plate | `../process/README.md` §2.2; `../README.md` §3.11 | closed: no change |
+| 16 | A burn test of the beam-catch strip (IEC 60825-4 style), only if the LSO asks for one instead of the screening calculation | full, parked on the strip for the test time | closed (it tests a guard inside the box) | the strip | `../../pareto/safety/day0/requests.md` B question 8 | closed, at S2 or FT-0, watched on the camera with the LSO there. Nothing else in the plan parks the beam |
 
-**Is it enough?**
-- **The OD is ample.**
-- **The damage rating is the limit.** D LB6 holds the collimated beam only up to 98 W, and the full 300 W only from 0.44 m past the focus.
-- None of the 1 µm eyewear read is rated above D LB6 at 1070 nm: Newport N-YG3-34 and NoIR YG3, which is the same filter, Laservision P1M02, MSE LSADY-3A and IPG's own (issue 386's reads). So the rule goes with the eyewear, not with a better pair: **with the box open or the beam tube off, the guide laser or 30 W at most.** 30 W is 10 % of the YLR-300-AC's 300 W, the setpoint floor `../control/README.md` §12 gives the laser (40 W on the 400 W), and the "lowest stable power" of [`README.md`](README.md) §1.2.
+**Steps confirmed below the guide laser or with no emission:**
+- the scan head's own checks, "with the guide laser only" (`../README.md` §3.2 item 5), which the schedule calls the
+  "bench check of laser + scan head" (`../fast_track.py`, S1: the guide laser and the no-emission checks only);
+- the no-emission check on arrival (`../execution-plan.md` §2);
+- the Pareto's k measurement, which locks out the main laser;
+- the daily chain proof test, "with the laser off" (`../control/ftctl/commission.py`);
+- the Pareto's own arrival notes (`../../pareto/process/`, `../../pareto/controls/`), which now put the 100 % power
+  measurement at S2, into the dump in the closed box, and check the head's input lens with the guide laser.
 
-**With the 400 W YLR-400-SM (L1) instead**, everything here still holds:
-- the OD needed is 5.32;
-- the minimum is 40 W, and LG1 holds 40 W of the collimated beam;
-- so does the barrier (1,910 W/cm² equivalent against 2,500).
+**Result.**
+- With #2–#6 changed as in the last column, **every step above the guide laser runs in the closed, interlocked box**,
+  so the kit has no barrier.
+- No step is left that needs power with the box or the beam tube open. If the LSO ever approves one, that step gets
+  one of the fallbacks in §4 and its own written procedure. A rated barrier for it would be sized at the 40 W floor:
+  1,910 W/cm² equivalent for the collimated beam (1,432 at 30 W in [`safety-kit-numbers.md`](safety-kit-numbers.md)
+  D, scaled to 40 W).
 
-**Six pairs** (S2, up from two, about $1,500): two or three users, the LSO and visitors. They are kept in a clear dispenser inside the strip doors (Uline H-4157, S12), which keeps powder off the filters.
+## 3. The kit
 
-## 2. The strip doors: three options, and a recommendation
+### 3.1 Laser: Class 1 and the eyewear
 
-**The setting.**
-- CB 154's powder enclosure, about 1,300 ft³ ([`cb154-facility.md`](cb154-facility.md)), opens through clear PVC strip doors.
-- Clear PVC passes 1070 nm.
-- The room model draws a 4 × 7 ft doorway in the enclosure's back wall, 2.6–3.3 m from the focus. The real doorway and walls are to be measured.
-
-**What a barrier has to hold** at 300 W ([`safety-kit-numbers.md`](safety-kit-numbers.md) C and D):
-
-| Beam at the barrier | Irradiance over the 1/e area |
-|---|---:|
-| f-theta beam, 1.0 m past the focus | 197 W/cm² |
-| f-theta beam, 2.0 m past the focus | 49 W/cm² |
-| The 5 mm collimated beam (scan head off) | 3,056 W/cm² |
-
-The ratings are tested differently:
-- **The test.** EN 12254 holds a screen to its rating for 100 s with a 1 mm beam. Almost every priced barrier was tested that way, and a 1 mm test beam at 2,500 W/cm² carries only about 20 W.
-- **Correcting for beam size.** A wider beam is harder on a screen, so we multiply by the beam-size factor used to choose EN 207/12254 filters (Gappenach et al. 2015, [doi:10.1515/aot-2015-0043](https://doi.org/10.1515/aot-2015-0043)). That factor was fitted on eyewear plastics, so using it here is our estimate.
-
-On that basis:
-- **At 30 W, every barrier read holds every case** (collimated: 1,432 W/cm² equivalent against 2,150–2,500).
-- **At 300 W**, the D AB6 panels and curtains hold the f-theta beam only from 1.5 m past the focus, and only the rigid Phillips panels hold the collimated beam.
-
-The barrier therefore works under the same rule as the eyewear.
-
-| | (a) Rated curtain at the strip doors | (b) Portable barrier around the bench (recommended) | (c) Film on the strips |
-|---|---|---|---|
-| **What** | Thorlabs LPCP57B split curtain on a 2 m ceiling track (EN 12254 D AB6, tested at 1070 nm); or Laservision USA or Laser Safety Industries curtains (2,150–2,250 W/cm², 100 s, 1 mm) | Laservision USA BFS.M5P06 folding panels: aluminum skins on a polyallomer core, 49.5 × 83 in., wheeled, light-tight hinges (2,500 W/cm², 100 s, 1 mm). Newport PLSP is the same spec | Laservision P5P26 (OD 4+ at 1070 nm, 42 % visible light); Phillips YLC-1PLUS (OD 3+ at 1070 nm) |
-| **Size here** | Two 1.45 × 2.13 m panels for a 4–6 × 7 ft door | Ten panels on a 3.8 × 2.5 m ring round a free-standing bench; six in a U if the bench stands against a hard wall | 6–8 running m of 1.5 m film per face of a 6 × 8 ft strip door |
-| **Price** | About $3,000 (7 or 8 ft); about $2,000 for the others plus a rod | About $7,000 (six panels) to $12,500 (ten), parts.csv S9 | About €2,500–3,500 per face |
-| **Distance from the focus** | 2.6–3.3 m | 0.9–2.1 m | 2.6–3.3 m |
-| **Holds, by our estimate** | Every 30 W case; the 300 W f-theta beam; not the 300 W collimated beam | Every 30 W case; the 300 W f-theta beam from 1.5 m; not the 300 W collimated beam | No damage rating at all: diffuse light only |
-| **What else it needs** | Enclosure walls opaque at 1070 nm. During service the whole enclosure is the controlled area, so the atomizer's and glovebox's users leave or wear eyewear. A curtain heavy enough to change the strip doors' airflow | Floor space for the ring (about 3.8 × 2.5 m); setting it up for each service | Nothing it can replace |
-| **Verdict** | Cheapest. Only if the walls are opaque and the LSO wants the enclosure as the controlled area | **Recommended** | Not a Class 4 barrier |
-
-**Recommendation: (b), a ring of rated panels set up around the bench for service, with the strip doors left as they are.**
-
-Why:
-- **The ring encloses only where the hazard is, and only while it exists.** That is ANSI Z136.1's temporary laser controlled area, and IEC 60825-4's temporary guard.
-- **It doesn't depend on the enclosure's walls,** which may be clear like the doors.
-- **Others in the enclosure keep working** outside the ring: the atomizer, the glovebox.
-- **The strip doors keep their job** of containing dust and letting the enclosure's air out.
-
-It goes with two rules, the same as the eyewear's:
-- with the box open or the beam tube off, the guide laser or 30 W at most;
-- full power only with the machine closed and interlocked, as for the calorimetric power check (parts.csv L9) inside the closed box.
-
-The NOTICE sign (S10) hangs on the ring's entry panel, and everyone inside the ring wears the eyewear.
-
-**Buying it.**
-- **Product:** Laservision USA's BFS.M5P06 is in stock on its maker's page. Its hinges are sold as light-tight, which matters because the joints are where a barrier fails.
-- **Cost:** about $7,000 for six panels, or $12,500 for ten (six plus four). The ten-panel ring is drawn.
-- **Requisition:** both sizes are over the $3,500 card limit, so the order goes on a Workday requisition ([`README.md`](README.md) §4).
-- **Same spec elsewhere:** Newport PLSP-05 is about $7,000 and ships in 1 week.
-- **If the LSO wants the ring to hold full power with the box open:** Phillips LaserEdge Rigid LSB-48RIGID. It is rated 30 kW/cm² at a 3 mm spot for 100 s at 1070 nm (ANSI Z136.7 Appendix G) and costs about $2,000 per 4 × 8 ft panel, about $17,500 for ten. Its page has no stock text, and its joints aren't described.
-
-**Ask the maker first:**
-- the protection time at our beam sizes, at 300 W and 30 W;
-- whether the rating holds at the hinges and at the joint between two sets;
-- fire and static behavior near metal powder;
-- whether the panels can be wiped clean of powder.
-
-## 3. Signs and entry control
-
-- **Lit sign outside the strip doors** (S7, about $500): a Thorlabs LSS10 LED lightbox with the LSS10D4, the ANSI Z535 Class 4 DANGER sign.
-  - **Lettering:** Thorlabs ships its signs blank for wavelength and OD and says to write them on. Write 1070 nm, 300 W CW and the eyewear's OD. Letter "LASER IN USE – DO NOT ENTER" on it, or on a printed 10 × 14 in. insert, as the LSO prefers.
-  - **When it is lit:** relay K5 in a small door-sign box (S8) switches it, with its coil on the G9SE-201's X1 output. So it is lit exactly while the safety relay's outputs are closed, which emission needs, and the same edge stops the scan list.
-  - **The sign checks itself:** the lightbox's interlock contact (closed while lit) is the Pi's input SIGN_LIT. `ftctl` refuses to arm, or stops a build, if the sign is dark with the chain closed (fault DOOR_SIGN_DARK, `../control/tests/test_faults.py`).
-  - **It is a warning, not a safeguard.** The interlock chain doesn't depend on it.
-  - **Power:** any 120 V receptacle by the doors, 8–15 W.
-  - **Where it is drawn:** `../control/README.md` §2.1, `io-list.csv` S-16 and S-17, the ladder and single-line drawings.
-- **NOTICE sign for service** (S10, Thorlabs LSS10N, under $500): ANSI Z535 NOTICE, hung on the barrier's entry panel while the ring is up. The LSO sets the wording, for example "laser service in progress – eyewear required inside".
-- **Posted procedures and the authorized-user list** (S11): a two-pocket wall holder under the lit sign, holding:
-  - the SOP, with the emergency section the College of Engineering's lab safety plan asks for;
-  - the service procedure;
-  - the list of trained users the LSO has approved.
-- **Labels on the machine** (S25): a Class 4 DANGER label and "when open" labels on the lid and the beam tube. BYU's College of Engineering plan: "All lasers must bear an FDA label indicating the power and class". The IPG laser carries its own.
-- **Hot-surface labels** (S24) on the box door next to the 200 °C plate.
-
-## 4. Everything else
-
-| Need | What | parts.csv | Price | Basis |
+| Need | What | parts.csv | Price | Must-have? |
 |---|---|---|---:|---|
-| Respirator | 3M 6502QL half mask (2) with 3M 2091 P100 filters (3 packs) | S13, S14 | under $500 | BYU Risk tip "Respiratory Protection": "Employees must be medically cleared, trained, and respirator fit tested prior to respirator use", every year. RMS does the fit test, so the lab buys no fit-test kit |
-| Clothing | Bulwark KNL2 flame-resistant lab coat (2; NFPA 2112, EN 1149-5 antistatic), nitrile gloves | S15, S16 | under $500 | BYU LCSP: lab coat and gloves for hazardous materials. No public BYU page requires FR clothing; asked below |
-| Grounding and bonding | DENIOS M320076W retracting two-clamp cable (container to frame), two Justrite 08496 grounding wires (frame and box to building ground) | S17 | under $500 | NFPA 660 (484) bonding; OSHA Technical Manual Sec. IV Ch. 6 |
-| Powder tools | Ampco S-43 scoop and S-91 spatula, aluminum bronze (non-sparking, conductive) | S18 | under $500 | Aluminum Association F-1: natural-fiber brushes and non-sparking, conductive tools for aluminum fines |
-| Spill kit | Met-L-X 50 lb pail and its sign, an Ampco D-50 bronze dustpan, horsehair brushes, steel pails for dry sand and waste | S19 | $1,000 | BYU College of Engineering plan: "maintain a spill kit adequate for the size of spill(s) they can safely clean up". The Class D extinguisher (S3) stays |
-| Dust vacuum | The room's air-powered explosion-proof vacuum, if its nameplate lists Class II Div 1 Group E (McMaster 5572N116 matches its 35 CFM; $3,000 if a new one is needed) | S20 | $0–3,000 | NFPA 660 (484) |
-| Powder storage | Uline H-2569M double-wall steel cabinet, 17 × 17 × 22 in., and a carton of unlined 1 gal steel cans | S21 | $1,000 | Dry, sealed, away from water, acids and oxidizers. The cabinet is rated for flammable liquids, and no cabinet sold for metal powders was readable; asked below |
-| Argon cylinders | Two Uline H-10677 wall brackets, a strap per cylinder at 1/3 and 2/3 height, bolted to the wall or an anchored bench | S22 | under $500 | BYU LCSP: each cylinder "secured independently (not ganged behind a single chain)"; "double fastened to the wall or cabinet that has been bolted to the floor" |
-| O₂ alarm testing | Macurco OX-FTK bump-test kit (17.0 % O₂) for the room monitor (S4) | S23 | $500 | OX-6 manual. The CAD has the OX-6 on the gas panel, 1.2–1.3 m above the floor. Macurco says about 5 ft, in the breathing zone; a vendor chart puts argon sensors at 12–18 in. Asked below |
-| Heat | Showa 8814 gloves (to 500 °F; 2 pairs), WARNING HOT SURFACE labels | S24 | under $500 | The 200 °C plate |
-| Lockout/tagout | Uline H-3402 electrical kit and two H-3435 plug lockouts (the laser's and the machine's 120 V plugs) | S26 | under $500 | BYU College of Engineering plan: circuits "completely de-energized and locked out"; BYU RMS's lockout flyer: only the person who placed a lock removes it |
-| First aid | Uline H-6470 ANSI Class B kit and an H-4172 burn kit | S27 | under $500 | BYU's lab safety program calls kits "generally not recommended except for remote operations"; its workers' comp manual recommends them. Asked below |
-| Eyewash | Uline H-9832 self-contained eyewash, 15 min, ANSI Z358.1, outside the powder enclosure | S28 | under $500 | BYU LCSP: "An adequate number and placement of safety showers, eyewash units, and fire extinguishers should be provided for the laboratory". $0 if a plumbed unit is within 10 s. Water and fine aluminum powder don't mix, so it stays outside the enclosure |
+| Interlock chain | Omron G9SE-201 safety relay and an IDEC station (E-stop, key switch, RESET, emission lamp) | S1 | $1,000 | yes: the Class 1 claim |
+| Guard switches | Omron D4NS-2CF tongue switches (2NC/1NO), one on the lid and one on the beam tube | S5 | under $500 | yes: the Class 1 claim |
+| Stray-beam backstop | 67L075 NC thermostats on the beam tube and the window ring (4) | S6 | under $500 | yes |
+| Eyewear | Thorlabs LG1, OD 7+ and EN 207 D LB6 + IRM LB7 at >950–1080 nm, 59 % visible transmission; fits over prescription glasses; three pairs | S2 | $500 ($652) | yes, for first light before the Class 1 check (§1) and any service the LSO approves |
 
-**BYU's own pages.** BYU's laser, PPE, respirator, lockout and hot-work program pages need a BYU sign-in, so the rules above come from the public sources:
-- the Ira A. Fulton College of Engineering's *Laboratory & Shop Safety Plan (Including Chemical Hygiene Plan)*, March 26, 2024, linked from [engineering.byu.edu/college-health-safety-documents](https://engineering.byu.edu/college-health-safety-documents). It says "Class 3 and 4 lasers must be used in an area that has been set up properly. This controlled area is to satisfy the most recent version of ANSI Z136.1 requirements";
-- RMS's *Laboratory and Chemical Safety Program* (LCSP; reviewed December 2020; read from the Internet Archive's copy);
-- RMS's risk tips on [respiratory protection](https://risk.byu.edu/risk-tip/respiratory-protection) and [electrical safety](https://risk.byu.edu/risk-tip/electrical-safety), and its [chemical storage](https://risk.byu.edu/ehs/environmental/chemical-storage-and-compatibility) page (Internet Archive copies);
-- BYU's [risk management and safety policy](https://policy.byu.edu/view/risk-management-and-safety-policy).
+The camera-port window (SAF-WIN-CAM) and the beam-catch strip (SAF-BEAMCATCH) are the safety gate's own fixes, costed
+in every design by the Pareto ([`../../pareto/front/gatelink.py`](../../pareto/front/gatelink.py)), not in this
+group.
 
-**Safety group in [`../out/costs.csv`](../out/costs.csv): $15,500–25,500 for each of FT-0, FT-1 and FT-1V, up from $3,500–4,000.**
-- **Barrier:** $7,000–12,500 of it.
-- **Rest of the rise:** the six pairs of eyewear, the lit sign and the powder and argon gear.
-- **Highs that may not happen:** the vacuum and the eyewash, which the room may already have.
+**Three pairs (S2, down from six).** They cover two operators and the LSO for the first full-power runs before the
+Class 1 check. In operation the machine is Class 1 and needs no eyewear. With the box open it runs the guide laser
+only. LG1 is "Available Today" at Thorlabs (parts.csv S2, read 2026-12-12). Keep them in their cases inside the
+strip doors, away from powder. The dispenser (S12) is optional.
+
+**Is LG1 enough?**
+- **OD.** The OD is ample: 5.3 is needed for the full 400 W beam (`lso-numbers.md`), and 5.2 at 300 W.
+- **Damage rating.** D LB6 holds the collimated beam only up to 98 W, and the full 300 W only from 0.44 m past the
+  focus ([`safety-kit-numbers.md`](safety-kit-numbers.md) A and B).
+- **Why that is now acceptable.** #412 met the damage limit with the 30 W rule. The trimmed kit meets it by never
+  having the beam out of the box. The eyewear is the backup for a leak found at the Class 1 check, not the main
+  protection.
+
+### 3.2 Signs and entry control
+
+| Need | What | parts.csv | Price | Must-have? |
+|---|---|---|---:|---|
+| Sign at the strip doors | ANSI Z535 NOTICE (Thorlabs LSS10N, 10 × 14 in.): "a Class 1 laser system with an embedded Class 4 laser; service by authorized users only", or the LSO's wording | S10 | under $500 ($30) | yes: the area-entry sign (the gate's LAS-16), and the posting for service with the box open (LAS-14) |
+| Posted procedures | a two-pocket wall holder: the SOP with its emergency section, the service procedure, the authorized-user list | S11 | under $500 | yes |
+| Labels on the machine | a Class 4 DANGER label, and "when open" labels on the lid and the beam tube; the IPG laser carries its own | S25 | under $500 | yes: 21 CFR 1040.10(g) labels; BYU's College of Engineering plan, "All lasers must bear an FDA label indicating the power and class" |
+| Hot-surface labels and gloves | Showa 8814 gloves (2 pairs), WARNING HOT SURFACE labels on the box door by the 200 °C plate | S24 | under $500 | yes |
+
+The lit door sign is an option (§4).
+
+### 3.3 Powder, argon, lockout and first aid
+
+These are what EHS will expect for aluminum powder. They are unchanged from #412's kit except for the notes in the
+last column.
+
+| Need | What | parts.csv | Price | Must-have? |
+|---|---|---|---:|---|
+| Grounding and bonding | DENIOS M320076W retracting two-clamp cable (container to frame); two Justrite 08496 grounding wires (frame and box to building ground) | S17 | under $500 | **yes**: NFPA 660 (formerly 484) bonding; OSHA Technical Manual Sec. IV Ch. 6 |
+| Non-sparking tools | Ampco S-43 scoop and S-91 spatula, aluminum bronze | S18 | under $500 | **yes**: the Aluminum Association's F-1 |
+| Spill kit | Met-L-X 50 lb pail and its sign, an Ampco D-50 bronze dustpan, horsehair brushes, steel pails for dry sand and waste | S19 | $1,000 | **yes**: BYU's College of Engineering plan, "maintain a spill kit adequate for the size of spill(s) they can safely clean up" |
+| Sealed storage | Uline H-2569M double-wall steel cabinet and unlined 1 gal steel cans | S21 | $1,000 | **yes**, dry and sealed. The room may already store the atomizer's powder (§3.4) |
+| Respirators | 3M 6502QL half masks (2) and 3M 2091 P100 filters (3 packs) | S13, S14 | under $500 | **yes**, once EHS sets required or voluntary use. RMS does the fit test, which needs medical clearance, training and a yearly test |
+| Gloves | nitrile, powder-free | S16 | under $500 | **yes**: BYU LCSP, lab coat and gloves for hazardous materials |
+| Flame-resistant coats | Bulwark KNL2 (NFPA 2112, EN 1149-5 antistatic), 2 | S15 | under $500 | recommended: no public BYU page requires FR clothing, so EHS decides |
+| Dust vacuum | listed for combustible metal dust (Class II Div 1 Group E). The room has an explosion-proof air-powered vacuum (§3.4); McMaster 5572N116 if its nameplate doesn't list Group E | S20 | $0–3,000 | **yes**: NFPA 660 |
+| Class D extinguisher | McMaster | S3 | $1,000 ($920) | **yes**, unless the room's is within reach (§3.4) |
+| Room O₂ monitor | Macurco OX-6 class, with its relay closing the argon (K4) | S4 | $500–1,500 | **yes**, unless the room's reaches the bench (§3.4) |
+| O₂ bump test | Macurco OX-FTK (17.0 % O₂) | S23 | $500 ($670) | yes with our own S4; $0 if the room's monitor is used and its owner tests it |
+| Cylinder restraint | two Uline H-10677 wall brackets, a strap per cylinder at 1/3 and 2/3 height | S22 | under $500 | **yes**: BYU LCSP, "secured independently (not ganged behind a single chain)". $0 if R4939's cylinder racks have two free places (§3.4) |
+| Lockout | Uline H-3402 electrical kit and two H-3435 plug lockouts (the laser's and the machine's plugs) | S26 | under $500 | **yes**: BYU's College of Engineering plan, circuits "completely de-energized and locked out" |
+| Eyewash | Uline H-9832 self-contained, 15 min, ANSI Z358.1, outside the powder enclosure | S28 | under $500 ($0–250) | EHS decides; $0 if a plumbed unit is within 10 s |
+| First aid | Uline H-6470 ANSI Class B kit and an H-4172 burn kit | S27 | under $500 ($0–211) | EHS decides: BYU's two documents disagree |
+
+### 3.4 What CB 154 may already have
+
+Checked against [`cb154-facility.md`](cb154-facility.md), the summary of R4939's electrical sheet E1.0, and the
+utility specs gathered for it.
+
+| Item | What the records say | Priced at | If the room has it |
+|---|---|---|---|
+| S20 dust vacuum | **The room has one.** R4939 planned an explosion-proof vacuum on receptacle 1PA-4, and added an air line for it (35 CFM at 80–100 psi). Whether its nameplate lists Class II Div 1 Group E is **unknown** | $0 low, $3,190 high (a new McMaster 5572N116) | $0 |
+| S3 Class D extinguisher | **Unknown.** Not in R4939's summary, and no record seen | $920 | -$920 |
+| S4 room O₂ monitor (and S23, its bump-test kit) | **Unknown.** Not in R4939's summary. The atomizer purges argon at up to 100 L/min and the glovebox uses inert gas, so one may exist. The Pareto's safety requests already ask EHS (`../../pareto/safety/day0/requests.md` C4) | $663–1,275, and $670 | -$1,333 to -$1,945 |
+| S28 eyewash | **Unknown.** The space has hot and cold water and a drain nearby, but no eyewash is recorded | $0–250 | $0 |
+| S27 first aid | **Unknown.** No record | $0–211 | $0 |
+| S22 cylinder restraint | R4939 included **cylinder racks** for the atomizer's argon. Whether two places are free is **unknown** (requests.md D6 asks Facilities) | $134 | -$134 |
+| S21 powder storage | **Unknown.** The atomizer makes powder in the room, so some storage may exist | $821 | -$821 |
+
+Each unknown is in the EHS questions (§5). If the room has all of them, the safety group drops to about **$4,000**
+($4,118–4,198).
+
+### 3.5 What the group costs
+
+FT-1's safety group in [`../out/costs.csv`](../out/costs.csv) (`python ../fast_track.py`, rerun 2026-12-13); FT-0
+and FT-1V are the same:
+
+| | Low | High |
+|---|---:|---:|
+| #412's kit (2026-12-12) | $15,691 | $25,573 |
+| less the barrier ring (S9) | -$7,099 | -$12,598 |
+| less three pairs of eyewear (S2) | -$652 | -$652 |
+| less the lit door sign and its relay box (S7, S8), now options | -$526 | -$566 |
+| less the eyewear dispenser (S12), now an option | -$88 | -$88 |
+| **Trimmed kit** | **$7,326** | **$11,669** |
+
+These are list prices before tax and shipping.
+
+Two other changes come with the trim:
+- **Ordering.** Every safety line now goes on a card, and there is no Laservision order.
+  - **Thorlabs.** Its own lines (S2, S10 and the photodiode branch MON4) come to about $2,500, under the $3,500
+    limit, so they no longer need a purchase order. If the monitoring lights (MON2) also come from Thorlabs at their
+    high price, the order goes over the limit again.
+  - **The schedule.** `fast_track.py` now allows 2–5 working days for the safety parts, against 3–10 days for #412's
+    requisition. The milestones don't move.
+- **The Pareto's all-in totals** (tax, shipping, a 10 % contingency and labor added) fall by $10,500 low, $14,000
+  expected and $17,500 high for every front point ([`../../pareto/README.md`](../../pareto/README.md)). No front
+  point's expected weeks change by more than 0.02. With BYU's shop allowed, the shop points come 0.1–0.3 weeks sooner
+  (the picks don't use the shop).
+
+## 4. Options for the LSO: the fallback barriers and the lit sign
+
+These are separate lines in parts.csv at zero quantity. The LSO picks one if it wants it, and its quantity becomes 1.
+
+| Option | What | parts.csv | Price | Stock and ordering | When it would be needed |
+|---|---|---|---:|---|---|
+| **Ceiling curtain** | A rated curtain across the strip doors on a ceiling track or rod: Thorlabs LPCP57B split curtain on a 2 m track (about $3,000), or a Laservision USA or Laser Safety Industries curtain and a rod (about $2,000). Two 1.45 × 2.13 m panels for a 4–6 × 7 ft door | S9a | $2,000–3,000 | Laser Safety Industries' curtain read "In Stock", shipping in about 2 business days (2026-12-12, `../../pareto/safety/reads/laser.csv`); Thorlabs' and Laservision's not read. On a card | if the LSO wants a barrier for service. It makes the whole powder enclosure the controlled area during service, and it needs walls opaque at 1070 nm |
+| **Newport PLSP-02** | MKS Newport portable barrier: 2 folding panels, 99 × 83 in. overall, 2,500 W/cm² for 100 s at 1050–1400 nm (1 mm beam) | S9b | $4,000 ($3,720 list; $4,047–4,197 with tax and shipping) | "5 Weeks" (read 2026-12-12 07:00 UTC). Over the card limit, so it needs a Workday requisition (10–14 working days) first. PLSP-03 (3 panels) is $4,550 and was "In Stock" | the same, screening just the bench. At the 40 W floor the collimated beam is 1,910 W/cm² equivalent, under its 2,500. Pick a curtain (S9a) of at least that rating: Laser Safety Industries' standard 575 W/cm² curtain doesn't hold it |
+| **Lit door sign** | Thorlabs LSS10 lightbox and LSS10D4 Class 4 DANGER sign outside the strip doors, lettered "LASER IN USE – DO NOT ENTER", switched by K5 on the G9SE's X1; its contact goes to the Pi's SIGN_LIT input | S7, S8 | $500 | LSS10 and LSS10D4 "Today" at Thorlabs (2026-12-12) | if the LSO wants a lit sign at doors that can't be locked. Set `Config.door_sign = True` in `ftctl`: the supervisor then won't arm with the sign dark (fault DOOR_SIGN_DARK). Without it, SIGN_LIT isn't read (`../control/README.md` §2.1) |
+| **Eyewear dispenser** | Uline H-4157 clear wall dispenser inside the doors | S12 | under $500 ($88) | "In stock, ships today" (2026-12-12) | the LSO's choice |
+
+How the fallbacks affect the pick's schedule and all-in price, with tax, shipping and contingency
+([`../../pareto/front/sensitivities.md`](../../pareto/front/sensitivities.md); the same on every pick):
+- **The curtain** is a card order shipped in days. Bought before first full power, it costs no time: +$3,000 all-in
+  (+$2,500 to +$3,500 across low to high).
+- **The PLSP-02** waits for the requisition and then 5 weeks. If the LSO wanted it before first full power, it
+  would hold S2: +4.6 weeks expected (first bars at 11.3 weeks instead of 6.7) and +$4,500.
+- **Either one bought for service only**, after first full power, holds nothing: the PLSP-02 is then +$4,500 and no
+  weeks.
+- **The lit door sign** is +$500 (S7 on the Thorlabs order, S8's relay box from Digi-Key) and no weeks.
+
+**#412's barrier analysis still applies to the fallbacks.** It compared a curtain at the doors, a ring around the
+bench and film on the strips, and the ratings against our beam sizes. Clear PVC passes 1070 nm, and film has no damage
+rating, so (c), film on the strip doors, is not a Class 4 barrier. The numbers are in
+[`safety-kit-numbers.md`](safety-kit-numbers.md) C and D. #412's proposal, the ten-panel Laservision ring at
+$7,000–12,500, stays in parts.csv as S9, at zero quantity, for the record.
+
+### 4.1 Live prices and stock (2026-12-13, 01:25–01:40 UTC)
+
+Read from the makers' own pages: Thorlabs and Ophir in a headless browser, Laser Safety Industries (LSI) from its
+store's product data, Newport and EKSMA as plain pages. Prices are before tax and shipping.
+
+| For | Item | Price | Stock as read | Notes |
+|---|---|---:|---|---|
+| S2 eyewear | Thorlabs LG1 | $217.47 a pair | "Available Today" | three pairs, $652 |
+| S10 NOTICE sign | Thorlabs LSS10N | $29.92 | "Available Today" | |
+| S7 lit sign (option) | Thorlabs LSS10 lightbox and LSS10D4 sign | $436.15 + $29.92 | "Available Today" (both) | |
+| S9a curtain (option), Thorlabs | two LPCP57B panels (1.45 × 2.13 m), two LPCL16 tracks (1.6 m), an LPC12 connector, four LPC08 ceiling brackets, LPC05 end stops, LPC07 runners | about $2,950 (a panel is $1,254.47) | every part "Available Today" | EN 12254 D AB6 |
+| S9a curtain (option), LSI | two 2,250 W/cm² curtains, 60 × 84 in. (100-85-PNL-5'x7'-2250w-standard), and a rod | $1,898 and a rod | "In Stock"; "Typically ships in 2.5 business days" (a new product: 6 shipments so far) | 2,250 W/cm², 100 s, 1 mm beam, at 1,064 nm. LSI's 575 W/cm² curtain ($674) doesn't hold the 40 W case |
+| S9b barrier (option) | MKS Newport PLSP-02 (PLSP-03) | $3,720 ($4,550) | not shown: the "Show" link gives nothing to an anonymous reader. On 2026-12-12: "5 Weeks" (PLSP-02), "In Stock" (PLSP-03) | 2,500 W/cm² |
+| Another barrier, not in parts.csv | LSI collapsible hardwall barrier (100-90-C10): one panel, 6 ft 6 in. or 10 ft 6 in. wide, 6 ft 7 in. high | $3,275 | "Typically ships in 10 business days" (median 9.5, 12 shipments in 3 months); freight, in a crate | 4,000 W/cm², 100 s, 1 mm beam, at 1,064 nm: the highest rating read, for less than the PLSP-02. $3,519 with tax, so a requisition too |
+| L9 beam dump | EKSMA 990-0820 | $376 | "Out of stock" | the S2 gate's part |
+| L9, same design | Standa 10BDWC01-2 | by quote | not published | EKSMA's page carries Standa's description |
+| L9, water-cooled | Ophir BD5000W-BB-50 (7Z17206): 5 kW, Ø50 mm, 3 kW/cm² | $2,744 | not shown (as for Newport) | parts.csv's "$3,162, in stock" (a 2026-11-27 search snapshot) was its protective housing (7Z08344), so the Pareto's `ophir` level is now priced at $2,744 and stays a what-if |
+| L9, fan-cooled | Ophir BDFL1500A-BB-65 (7Z17203): 1,500 W, Ø65 mm, 1.5 kW/cm² | $1,058 | not shown | needs no water, but its fan puts the beam's heat (up to 400 W) into the closed box's air, and it gives no calorimetric reading, so S2's power check would need a thermal power sensor. At 400 W it needs the beam at least 5.8 mm across on its cone |
+| L9, fan-cooled | Ophir BDFL500A-BB-50 (7Z17200): 500 W, Ø50 mm, 7 kW/cm² | $935 | not shown | as above, with 25 % headroom over 400 W; the beam at least 2.7 mm across |
+
+- **If the LSO picks Thorlabs' curtain, order it on its own.** Thorlabs' other lines (S2, S10 and MON4) are about
+  $2,500. With the curtain on the same order it comes to about $5,500, over the $3,500 card limit, and the whole
+  order becomes a requisition (10–14 working days).
+- **The dump.** EKSMA's is still out of stock, and none of the water-cooled alternatives shows its stock to an
+  anonymous reader. Ask EKSMA, Standa and Ophir for ship dates on day 0. A dump in stock doesn't move the pick's
+  first print alone, because Facilities' cooling tie-in holds S2 (`../../pareto/README.md`).
 
 ## 5. Questions
 
-**For the LSO** (added to [`README.md`](README.md) §1):
-1. **The barrier.** Which will you accept for service:
-   - (b), the ring of rated panels (our proposal);
-   - (a), a rated curtain at the strip doors, with the whole enclosure as the controlled area;
-   - (c), film on the strips, which we don't propose?
+**For the LSO** (also in [`README.md`](README.md) §1):
+1. **Class 1 in operation.** Is the closed machine Class 1 in operation, with the enclosure, the two windows and the
+   chain as drawn, so that the powder enclosure needs no controlled area then? Which measurement do you want to
+   accept it (meter, positions, power)?
+2. **No open-beam service.** Do you accept the plan in §2, with every step above the guide laser in the closed,
+   interlocked box and service with the box open on the guide laser only? If yes, no barrier is needed. If you want
+   one anyway, which fallback: the ceiling curtain (S9a) or Newport's PLSP-02 (S9b)?
+3. **First light before the Class 1 check.** Is the closed box enough for S2's first full-power runs, with the
+   eyewear worn and the NOTICE sign posted, or do you want a controlled area or a barrier until the check passes?
+4. **Eyewear.** Are three pairs of LG1 (OD 7+, D LB6 at 1070 nm) enough, for two operators and you?
+5. **Signs.** Is the NOTICE sign at the strip doors (S10) enough, or do you want the lit door sign (S7, S8)? What
+   wording, and should a sign also go on CB 154's own door? Do you supply the machine's labels?
+6. **Interlock proof.** Is timing the lid and beam-tube switches with the laser's supply on and emission off (EMOFF)
+   acceptable (§2 #6)?
+7. **Paperwork.** The registration, the SOP template, the training and the format of the authorized-user list.
+8. **S1 with the loops open.** At S1 the chain isn't built yet, so the laser's interlock loops stay open, with no
+   jumpers, and only the guide laser can light (§2 #1). If the guide laser turns out to need the loops made, how do
+   you want S1 run? Our proposal is to wait for the chain rather than jumper anything.
+9. **Beam-catch strip.** Do you accept it on the screening calculation, or do you want a burn test, run in the
+   closed box (§2 #16)?
 
-   With (b), is the 30 W rule enough, or should the ring hold full power with the box open (the Phillips rigid panels)?
-2. **The eyewear.** Is LG1 (OD 7+, D LB6 at 1070 nm) acceptable with the 30 W rule for the open beam path? Should the power cap be enforced in hardware, such as a key-switched clamp on the laser's analog input?
-3. **The controlled area.**
-   - Is the closed machine Class 1 in operation, so that the enclosure needs no controlled area then?
-   - Is the ring, with its NOTICE sign, the controlled area during service?
-4. **Entry control.**
-   - The strip doors can't be locked. Is the lit sign, wired to the safety relay and checked by the supervisor, enough at the doors?
-   - Should a sign also go on CB 154's own door?
-   - What wording do you want on the DANGER and NOTICE signs, and do you supply the machine's labels?
-5. **Paperwork.**
-   - The registration and the SOP template.
-   - The training, and the format of the authorized-user list.
+**For EHS** (also in [`README.md`](README.md) §2):
+1. **What CB 154 already has** (§3.4): a Class D extinguisher within reach of the bench? A fixed O₂ monitor, where,
+   and who bump-tests it? Does the room's explosion-proof vacuum's nameplate list Class II Div 1 Group E (we'll read
+   it)? A plumbed eyewash within 10 s? A first aid kit? Two free places in the cylinder racks? Storage for aluminum
+   powder?
+2. **Respirator and clothing.** Is a respirator required or voluntary for 20–63 µm aluminum powder, and does that need a
+   workplace assessment? Is a P100 half mask enough? Is a flame-resistant coat required? Is personnel grounding
+   required (wrist strap, heel grounder)?
+3. **Combustible dust.** The dust hazard analysis under NFPA 660, and the room's powder limit.
+4. **Storage.** Which cabinet and containers do you want for aluminum powder? The steel cabinet we found is rated for
+   flammable liquids.
+5. **Argon.** Where should the O₂ sensor go for argon: about 5 ft, as Macurco says, or 12–18 in.? What alarm setpoint,
+   and who bump-tests and how often? Does "double fastened" mean two straps per cylinder?
+6. **Eyewash and first aid.** Is an eyewash required, and is a first aid kit wanted, given the two BYU documents that
+   disagree?
+7. **Lockout.** Is unplugging and locking the plug enough under the cord-and-plug exception? Does each person need
+   their own lock?
+8. **Hot work.** Does laser melting inside a closed machine need a hot-work permit?
 
-**For EHS** (added to [`README.md`](README.md) §2):
-1. **Respirator and clothing.**
-   - Is a respirator required or voluntary for 20–63 µm aluminum powder, and does that need a workplace assessment?
-   - Is a P100 half mask enough?
-   - Is a flame-resistant coat required?
-   - Is personnel grounding required (wrist strap, heel grounder)?
-2. **Combustible dust.**
-   - The dust hazard analysis under NFPA 660, and the room's powder limit.
-   - Is the room's air-powered vacuum listed for Group E? We'll read its nameplate.
-3. **Storage.** Which cabinet and containers do you want for aluminum powder? The steel cabinet we found is rated for flammable liquids.
-4. **Argon.**
-   - Where should the O₂ sensor go for argon: about 5 ft, as Macurco says, or 12–18 in.?
-   - What alarm setpoint, and who bump-tests and how often?
-   - Does "double fastened" mean two straps per cylinder?
-5. **Eyewash and first aid.**
-   - Is an eyewash required, and is a plumbed one within 10 s of CB 154?
-   - Is a first aid kit wanted, given the two BYU documents that disagree?
-6. **Lockout.**
-   - Is unplugging and locking the plug enough under the cord-and-plug exception?
-   - Does each person need their own lock?
-7. **Hot work and signs.**
-   - Does laser melting inside a closed machine need a hot-work permit?
-   - Is the door sign ordered through RMS's Lab Sign Request app?
+**BYU's own pages.** BYU's laser, PPE, respirator, lockout and hot-work program pages need a BYU sign-in, so the
+rules above come from the public sources:
+- the Ira A. Fulton College of Engineering's *Laboratory & Shop Safety Plan (Including Chemical Hygiene Plan)*,
+  March 26, 2024, linked from
+  [engineering.byu.edu/college-health-safety-documents](https://engineering.byu.edu/college-health-safety-documents).
+  It says "Class 3 and 4 lasers must be used in an area that has been set up properly. This controlled area is to
+  satisfy the most recent version of ANSI Z136.1 requirements";
+- RMS's *Laboratory and Chemical Safety Program* (LCSP; reviewed December 2020; read from the Internet Archive's
+  copy);
+- RMS's risk tips on [respiratory protection](https://risk.byu.edu/risk-tip/respiratory-protection) and
+  [electrical safety](https://risk.byu.edu/risk-tip/electrical-safety), and its
+  [chemical storage](https://risk.byu.edu/ehs/environmental/chemical-storage-and-compatibility) page (Internet Archive
+  copies);
+- BYU's [risk management and safety policy](https://policy.byu.edu/view/risk-management-and-safety-policy).
