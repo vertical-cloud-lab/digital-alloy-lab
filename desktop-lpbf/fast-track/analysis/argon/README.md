@@ -209,7 +209,9 @@ At 2 L/min, O₂ sits at 9-48 ppm. The boost (the purge flow, through the same v
 | The dryer is spent | the dew-point transmitter: `ftctl` logs H2O_HIGH over −62 °C frost point (about 10 ppm); no interlock until A/B builds set a limit | the build goes on; the next waits for a baked column |
 | A room O₂ alarm | the OX-6 drops K4, which closes both argon valves, the bleed's included, and now also the blower's relay coil | everything off; people leave |
 | The PC loses the Pi | IO_LINK_LOST; the Pi's watchdog drops the heaters and the blower after 5 s | the laser off from the PC; the valves as they were |
-| A fault before the purge ends, or in the vent | the fault itself; a blower that won't run in the purge is GAS_FLOW_LOST within seconds, since the trace O₂ sample needs it | the blower off; the valves as they were, as once-through (the bleed isn't opened into a box of air) |
+| A fault before the purge ends, or in the vent | the fault itself; a blower that won't run in the purge is GAS_FLOW_LOST after 60 s, since the trace O₂ sample needs it | the blower off; the valves as they were, as once-through (the bleed isn't opened into a box of air) |
+| The loop's flow is lost with the laser off (heating, homing, the cool-down) | LOOP_FLOW, a warning: the trace cell's reading is frozen | the make-up shuts the boost and rests on the bleed until the flow is back; arming fails on GAS_FLOW_LOST |
+| The trace cell's sample valve sticks shut | the cell must rise toward its range within 90 s of opening on a purge from air: O2_HIGH if it doesn't | the purge stopped; the valves as they were |
 
 What changes for people:
 - During the layers, 2 L/min of argon reaches the exhaust instead of 110.
@@ -278,7 +280,9 @@ What it asks for that isn't done here (§8):
   - a rate-of-rise abort;
   - a 500 ppm scan inhibit, with 1000 ppm only as the purge's permissive;
   - a latching 1500 ppm trip;
-  - a cross-check of the two O₂ sensors.
+  - a cross-check of the two O₂ sensors. `ftctl` now has one at the purge only: a trace cell that opens on a purge
+    from air must rise toward its range, or the purge stops (control §1.1). A third review found a valve stuck shut
+    could otherwise end the purge on the cell's sealed-in reading.
 
   This change leaves the O₂ interlock as it is, as the issue asks. A fault already ends the run, so the 1500 ppm trip
   needs a person to start again.
@@ -403,11 +407,15 @@ Until both exist, 2.5 m/s stands.
     the box at rest on the bleed. Before the purge and in the vent, it leaves the valves as they were. The Pi's
     watchdog drops the blower.
   - The blower feeds the trace O₂ sample, so it runs through the cool-down with the make-up, and a blower that won't
-    run in the purge stops it within seconds. The vent stops the blower first.
+    run in the purge stops it after 60 s. If the flow is lost while the laser is off, the make-up rests on the bleed.
+    The vent stops the blower first.
   - The purge ends only once the trace cell has sampled for 90 s. A cell sealed in argon since the last vent reads
     low, so the purge used to end at about 1.5 % O₂ as the cell opened, once-through too.
+  - A cell whose valve sticks shut never rises when it opens on a purge from air, and that now stops the purge. Before,
+    the purge ended on its sealed-in reading. In the loop the make-up then shut the boost, and the layers scanned at
+    about 8,000 ppm.
   - Once-through, a hold on the low flow turns the full flow back on.
-  - `tests/test_loop.py` has 21 cases.
+  - `tests/test_loop.py` has 26 cases.
 - **`fast_track.py`:** the sourced prices and a line comparing the issue's options.
 - **The README:** the gas paragraphs.
 - **The gas module's CAD** draws the loop behind a flag: `ft_model.build("FT-1", bed="t3", gas_loop=True)`

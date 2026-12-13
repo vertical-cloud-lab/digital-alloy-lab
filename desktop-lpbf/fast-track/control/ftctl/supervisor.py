@@ -99,6 +99,8 @@ class Supervisor:
         self._pv = {}
         self._makeup = False            # #426: the loop's make-up control is running (after the purge)
         self._trace_t = None            # when TRACE_SAMPLE last opened (None while it is shut)
+        self._trace_open_ppm = None     # the percent sensor's O2 as it opened, and the cell's highest reading since
+        self._trace_max = None
         self._blower_t = None           # when BLOWER was last switched on
         self._boost_t = None            # when the make-up control last switched the boost (ARGON)
         self._boost_carried = False     # the boost is the purge's flow, carried on past the purge
@@ -137,6 +139,7 @@ class Supervisor:
         self.m.io.set(name, on)
         if name == "TRACE_SAMPLE" and bool(on) != self.outputs.get(name, False):
             self._trace_t = self.clock.now() if on else None
+            self._trace_open_ppm = self._trace_max = None
         self.outputs[name] = bool(on)
 
     def ask(self, kind: str, message: str, cond: Callable[[], bool], timeout: float) -> None:
@@ -171,7 +174,9 @@ class Supervisor:
         flow, carried on down to boost_off_ppm, gets as long again as the purge took first). After the purge, O2 over
         o2_trip_ppm with the blower on is O2_HIGH whether or not the laser is scanning. The trace O2 sample is taken
         from the blower's outlet and returned to its inlet, so a loop that loses its flow in the purge is GAS_FLOW_LOST
-        too: the purge could never be confirmed. Between the purge and arming, and in the cool-down, it is a warning."""
+        too (after purge_flow_wait_s): the purge could never be confirmed. Between the purge and arming, and in the
+        cool-down, it is a warning, and the make-up rests on the bleed until the flow is back: the cell's reading is
+        frozen."""
         g = self.cfg.gas
         if not g.loop:
             return
@@ -182,21 +187,30 @@ class Supervisor:
                 # nozzle's flow on, so neither switch sees it, while the blower pumps room air over the hot bed
                 raise Fault(Code.O2_HIGH, f"O2 {o2:.0f} ppm with the blower on: air is getting into the loop (a hose "
                                           "off on the blower's suction side, a joint, the box open)", t)
-            if self._boost_t is None:               # the first look after the purge: no hold on what it hands over
-                self._boost_t, self._boost_carried = t, True
-            held = not self._boost_carried and t - self._boost_t < g.boost_min_s
-            limit = g.boost_warn_s + (self.times.get("purge_s", 0.0) if self._boost_carried else 0.0)
-            if o2 > g.boost_on_ppm and not on and not held:
-                self.set_out("ARGON", True)
-                self._boost_t, self._boost_carried = t, False
-                self.log.event("info", "BOOST", f"O2 {o2:.0f} ppm: make-up boost on")
-            elif o2 < g.boost_off_ppm and on and not held:
-                self.set_out("ARGON", False)
-                self._boost_t, self._boost_carried = t, False
-                self.log.event("info", "BOOST_OFF", f"O2 {o2:.0f} ppm: make-up boost off, the bleed alone")
-            elif on and t - self._boost_t > limit:
-                self._warn("BOOST_LONG", f"the make-up boost has run {t - self._boost_t:.0f} s and O2 is still "
-                                         f"{o2:.0f} ppm: a leak (a lid, a loop joint) or the trace O2 cell")
+            if not s["LOOP_FLOW_OK"]:
+                # the blower moves the sample through the cell, so with no flow its reading is frozen: the make-up
+                # rests on the bleed until the flow is back (LOOP_FLOW warns; armed, GAS_FLOW_LOST stops the build)
+                if on:
+                    self.set_out("ARGON", False)
+                    self._boost_t, self._boost_carried = t, False
+                    self.log.event("info", "BOOST_OFF", "no flow through the loop, so the trace sample is still: "
+                                                        "make-up boost off, the bleed alone")
+            else:
+                if self._boost_t is None:           # the first look after the purge: no hold on what it hands over
+                    self._boost_t, self._boost_carried = t, True
+                held = not self._boost_carried and t - self._boost_t < g.boost_min_s
+                limit = g.boost_warn_s + (self.times.get("purge_s", 0.0) if self._boost_carried else 0.0)
+                if o2 > g.boost_on_ppm and not on and not held:
+                    self.set_out("ARGON", True)
+                    self._boost_t, self._boost_carried = t, False
+                    self.log.event("info", "BOOST", f"O2 {o2:.0f} ppm: make-up boost on")
+                elif o2 < g.boost_off_ppm and on and not held:
+                    self.set_out("ARGON", False)
+                    self._boost_t, self._boost_carried = t, False
+                    self.log.event("info", "BOOST_OFF", f"O2 {o2:.0f} ppm: make-up boost off, the bleed alone")
+                elif on and t - self._boost_t > limit:
+                    self._warn("BOOST_LONG", f"the make-up boost has run {t - self._boost_t:.0f} s and O2 is still "
+                                             f"{o2:.0f} ppm: a leak (a lid, a loop joint) or the trace O2 cell")
         if self._makeup and self.armed:        # the dryer: a warning, not an interlock (Gas.h2o_warn_fp_C)
             fp = s.get("h2o_fp_C", float("nan"))
             if fp != fp:
@@ -221,8 +235,9 @@ class Supervisor:
         if not (self.armed or purging):
             self._warn("LOOP_FLOW", "; ".join(bad) + " (not armed)")
             return
-        if t - self._flow_bad_since >= g.flow_lost_s:
-            # in the purge too: the blower drives the trace O2 sample, so without it the purge can never be confirmed
+        if t - self._flow_bad_since >= (g.purge_flow_wait_s if purging else g.flow_lost_s):
+            # in the purge too: the blower drives the trace O2 sample, so without it the purge can never be confirmed.
+            # The purge allows purge_flow_wait_s: the blower starts only once the argon has the box over +2 mbar
             raise Fault(Code.GAS_FLOW_LOST, "; ".join(bad) + (" in the purge: the trace O2 sample, which the blower "
                                                               "drives, can't confirm it" if purging else ""), t)
 
@@ -452,10 +467,25 @@ class Supervisor:
                 self.heaters(True)
             if not self.outputs.get("TRACE_SAMPLE", False):
                 return False
+            now = self.clock.now()
             if self._trace_t is None:                   # opened before this purge (run(startup=False) and the like)
-                self._trace_t = self.clock.now()
+                self._trace_t = now
+            if self._trace_open_ppm is None:            # the box as the cell opened, by the percent sensor
+                self._trace_open_ppm = pct * 1e4
+            elif now > self._trace_t:                   # the cell's readings since it opened
+                self._trace_max = max(self._trace_max or 0.0, self.snap["o2_ppm"])
             # a cell left sealed in argon reads low at first: its reading counts only after trace_settle_s of sampling
-            return self.clock.now() - self._trace_t >= g.trace_settle_s and self.snap["o2_ppm"] < g.o2_start_ppm
+            if now - self._trace_t < g.trace_settle_s:
+                return False
+            # and it must have shown the box: one that opens on a purge from air (~1.5 %) rises toward its range. If
+            # it never rose, it isn't sampling (the valve, its relay, the line): a lost signal, never a good one
+            if (self._trace_open_ppm >= 0.5 * g.trace_open_below_pct * 1e4
+                    and (self._trace_max or 0.0) < 0.5 * min(self._trace_open_ppm, g.analyzer_range_ppm)):
+                raise Fault(Code.O2_HIGH, f"the trace O2 cell read at most {self._trace_max or 0.0:.0f} ppm in the "
+                                          f"{now - self._trace_t:.0f} s since its sample valve opened on a box at "
+                                          f"{self._trace_open_ppm / 1e4:.2f} % (the percent sensor): it isn't seeing "
+                                          "the box (the sample valve, its relay or the sample line)", now)
+            return self.snap["o2_ppm"] < g.o2_start_ppm
 
         if not self.wait_until(purged, g.purge_timeout_s, poll=0.5):
             raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.o2_start_ppm:.0f} ppm in {g.purge_timeout_s:.0f} s "

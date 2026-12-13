@@ -50,6 +50,8 @@ class SimWorld:
         #                                    valve, a blinded HEPA)
         self.hose_off = False              # fault injection: a loop hose off: the box open to the room through it
         self.dryer_spent = False           # fault injection: the dryer's sieve is saturated: it passes water through
+        self.trace_valve_stuck = False     # fault injection: the trace cell's sample valve stays shut (its coil, its
+        #                                    relay): the cell keeps what it last saw
         self.suction_open = False          # fault injection: a hose off between the HEPA's tee and the blower: the
         #                                    blower draws room air and pumps it into the box, which stays above +2 mbar
         self.h2o = g.air_h2o_ppm           # the box's water, ppm(v)
@@ -191,7 +193,7 @@ class SimWorld:
             self.o2 = css + (self.o2 - css) * math.exp(-k * dt)
         # #426: in the loop the sample is taken from the blower's outlet and returned to its inlet, so it flows only
         # while the blower runs; stopped, the cell holds the last gas it saw
-        if io.get("TRACE_SAMPLE") and (self.blower_running or not g.loop):
+        if io.get("TRACE_SAMPLE") and not self.trace_valve_stuck and (self.blower_running or not g.loop):
             tau = g.analyzer_t90_s / math.log(10.0)
             target = min(self.o2, g.analyzer_range_ppm)
             self.o2_reading += (target - self.o2_reading) * (1.0 - math.exp(-dt / tau))

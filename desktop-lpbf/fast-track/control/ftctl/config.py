@@ -58,6 +58,9 @@ class Gas:
     dryer_out_ppm: float = 1.0          # the column's outlet (glovebox purifiers: under 0.1 ppm at best, 1-2 in service)
     blower_spinup_s: float = 5.0        # LOOP_FLOW_OK is checked this long after the blower starts (estimate)
     flow_lost_s: float = 1.0            # LOOP_FLOW_OK may drop this long before GAS_FLOW_LOST (debounce; estimate)
+    purge_flow_wait_s: float = 60.0     # in the purge the flow may be missing this long (after blower_spinup_s): the
+                                        # blower can't start until the argon has raised a just-vented box to +2 mbar,
+                                        # since BOX_P_OK is in its relay's coil (estimate)
 
     def for_bed(self, bed: str) -> "Gas":
         """The defaults are the Ø40 bed's (and the Ø25's, which shares its nozzle). FT-1T3's bed (2026-12-09) runs its

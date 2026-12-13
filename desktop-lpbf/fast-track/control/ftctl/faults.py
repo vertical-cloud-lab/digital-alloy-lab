@@ -69,7 +69,9 @@ TABLE = {
     Code.RTC_ERROR: ("get_last_error != 0, or a list that runs past its planned time by > 1 s", "stop_execution, EMOFF",
                      "-"),
     Code.O2_HIGH: ("box O2 > o2_trip_ppm while a layer is being scanned, or, with the loop fitted (#426), at any time "
-                   "after the purge while the blower is on (air drawn in on its suction side)",
+                   "after the purge while the blower is on (air drawn in on its suction side); also a box O2 signal "
+                   "lost, or a trace cell that never rose toward its range in the trace_settle_s after its valve "
+                   "opened on a purge from air (it isn't seeing the box)",
                    "stop_execution (the layer is aborted and logged incomplete), EMOFF, keep argon flowing (with the "
                    "loop: the blower off, the boost shut, the bleed on), SAFE_STOP", "-"),
     Code.O2_TIMEOUT: ("box O2 stays above o2_start_ppm for o2_hold_timeout_s before a layer, or the start-up purge "
@@ -119,8 +121,9 @@ TABLE = {
                        "STRAY_BEAM) and the bimetal switches that open the chain at stray_switch_C"),
     Code.GAS_FLOW_LOST: ("recirculating loop only (Gas.loop, #426), from blower_spinup_s after the blower starts: the "
                          "nozzle's differential-pressure switch (Pi LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, "
-                         "+2 mbar) open for flow_lost_s while the laser is armed, or in the purge (the blower drives the "
-                         "trace O2 sample, so the purge can't be confirmed without it); a warning otherwise",
+                         "+2 mbar) open for flow_lost_s while the laser is armed, or for purge_flow_wait_s in the purge (the "
+                         "blower drives the trace O2 sample, so the purge can't be confirmed without it); a warning "
+                         "otherwise, and the make-up then rests on the bleed (the cell's reading is frozen)",
                          "stop_execution, EMOFF, stop stages, blower off, make-up control off, bleed on, heaters off, "
                          "SAFE_STOP: the box rests under argon at the vent's check valve (+5 mbar). In the purge the "
                          "valves stay as they were",
