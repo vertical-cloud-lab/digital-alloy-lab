@@ -82,7 +82,7 @@ fig.text(0.012, 0.955, f"Bought from its maker, the machine Mastrex sells as the
 fig.legend(handles=[Patch(facecolor=c, label=g) for g, _, c in GROUPS], loc="upper left", bbox_to_anchor=(0.008, 0.905),
            ncol=3, frameon=False, fontsize=12, labelcolor=INK, handlelength=1.2, columnspacing=1.8)
 fig.text(0.012, 0.025, "Expected values; out/landed.csv has low and high. The maker's rows assume it has an FDA laser "
-         "product report for the machine; without one, it can't be imported as bought (README section 5).",
+         "product report for the machine; without one, it can't be imported as bought (README section 4).",
          fontsize=11, color=INK2, ha="left")
 fig.subplots_adjust(left=0.235, right=0.975, top=0.80, bottom=0.15)
 (HERE / "img").mkdir(exist_ok=True)

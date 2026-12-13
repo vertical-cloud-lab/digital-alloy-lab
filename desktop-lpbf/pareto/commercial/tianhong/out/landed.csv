@@ -191,9 +191,9 @@ N-TH-M150-ocean,el_days_days,42,70,120
 N-TH-M150-ocean,ready_days,72,126,216
 N-TH-M150-ocean,first_days,90,164,321
 N-TH-M150-ocean,first_print_weeks,12.1,22.6,45.0
-N-TH-M100DL-air,total_with_extras,37826,58446,105937
-N-TH-M100DL-ocean,total_with_extras,37301,57373,103768
-N-TH-M100D-air,total_with_extras,61800,85271,137452
-N-TH-M100D-ocean,total_with_extras,61295,84221,135308
-N-TH-M150-air,total_with_extras,69546,102246,171027
-N-TH-M150-ocean,total_with_extras,66830,98434,165020
+N-TH-M100DL-air,total_with_extras,37826,57896,103737
+N-TH-M100DL-ocean,total_with_extras,37301,56823,101568
+N-TH-M100D-air,total_with_extras,61800,84721,135252
+N-TH-M100D-ocean,total_with_extras,61295,83671,133108
+N-TH-M150-air,total_with_extras,69546,101696,168827
+N-TH-M150-ocean,total_with_extras,66830,97884,162820

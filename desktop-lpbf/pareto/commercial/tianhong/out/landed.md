@@ -36,16 +36,16 @@ Direct-import items commercial.py's basis doesn't carry (this study's estimates;
 
 | Item | Low | Expected | High | Why |
 |---|---|---|---|---|
-| The maker's engineer on site to commission it (air fare, hotel, visa, service days), on top of commercial.py's install line | $0 | $4,000 | $12,000 | The maker's listings offer online support only. Low: commissioning by video; high: two engineers, or a second trip |
+| The maker's engineer on site to commission it (air fare, hotel, visa, service days), on top of commercial.py's install line | $0 | $4,000 | $12,000 | The listings offer online support; the maker's export site offers installation, commissioning and training, and its after-sales engineers do on-site work, but no price or US visit terms are published. Low: commissioning by video; high: two engineers, or a second trip |
 | A 60 Hz chiller and 60 Hz motors, ordered with the machine | $0 | $500 | $3,000 | China's grid is 50 Hz and the maker publishes 220 V only. Chiller makers sell 50 Hz and 60 Hz versions, chosen at order; a 50 Hz single-phase motor may not start properly on 60 Hz |
 | A 208-to-230 V buck-boost transformer, if CB 154's two-pole circuit is 208 V | $0 | $800 | $1,500 | A 208Y/120 V service gives 187-218 V at the outlet (ANSI C84.1 Range A, as PacifiCorp publishes it), up to 15 % under the maker's 220 V |
 | Spares bought with the machine (protective windows, recoater blades, filters, seals) | $500 | $1,500 | $3,000 | No US stock or service center found for the maker; otherwise each part waits on air freight and a customs entry |
-| Year-2 cover: the expected cost of a laser, scanner or controller fault in the second year, which Mastrex's 2-year warranty covers and the maker's 1-year warranty doesn't | $0 | $1,000 | $8,000 | A part shipped from China by air, with about 40 % duty and a broker's entry; the weeks of downtime aren't costed |
-| Sum | $500 | $7,800 | $27,500 | |
+| Year-2 cover: the expected cost of a laser, scanner or controller fault in the second year, which Mastrex's 2-year warranty may cover and the maker's 1-year warranty doesn't | $0 | $500 | $6,000 | A part shipped from China by air, with about 40 % duty and a broker's entry; the weeks of downtime aren't costed. Mastrex's catalogs promise 2 years, but its earlier generic warranty covered the laser source and its power supply for 1 year only, so the difference may be smaller |
+| Sum | $500 | $7,300 | $25,500 | |
 
-`N-TH-M100DL-air` with these items (and 10% contingency on them): $37,826 / $58,446 / $105,937; the Mastrex MX100 (`N-MX100`) is $51,639 / $61,352 / $80,551.
+`N-TH-M100DL-air` with these items (and 10% contingency on them): $37,826 / $57,896 / $103,737; the Mastrex MX100 (`N-MX100`) is $51,639 / $61,352 / $80,551.
 
-`N-TH-M100D-air` with these items (and 10% contingency on them): $61,800 / $85,271 / $137,452; the Mastrex MX120 (`N-MX120`) is $62,867 / $73,171 / $92,962.
+`N-TH-M100D-air` with these items (and 10% contingency on them): $61,800 / $84,721 / $135,252; the Mastrex MX120 (`N-MX120`) is $62,867 / $73,171 / $92,962.
 
 Mastrex's list price against the maker's own price for the same machine (expected values):
 

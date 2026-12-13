@@ -114,8 +114,8 @@ ALUMINUM_TH = {
     "N-TH-M100D": ("not listed", "the maker lists titanium, cobalt-chrome and stainless steel; Mastrex's MX120 catalog "
                    "sells 6061 powder (ZY6061) for the same machine; " + _NO_PAPER,
                    "https://en.tianhonglaser.com/product/232.html"),
-    "N-TH-M150": ("not checked", "the maker's LM-M150 page lists no materials; " + _NO_PAPER,
-                  "https://www.tianhonglaser.com/product/230.html"),
+    "N-TH-M150": ("maker lists", "the maker's English TH-M150 page lists 'aluminum alloys' (its Chinese page lists no "
+                  "materials); " + _NO_PAPER, "https://en.tianhonglaser.com/product/229.html"),
 }
 
 # The duty on a China-origin LPBF machine, split by part (rate on the customs value). commercial.py's IMPORT_RATE['CN']
@@ -135,8 +135,9 @@ DUTY = {"hts": "8485.10.01.00", "parts": [
 EXTRAS = [
     ("The maker's engineer on site to commission it (air fare, hotel, visa, service days), on top of commercial.py's "
      "install line", 0, 4000, 12000,
-     "The maker's listings offer online support only. Low: commissioning by video; high: two engineers, or a second "
-     "trip"),
+     "The listings offer online support; the maker's export site offers installation, commissioning and training, "
+     "and its after-sales engineers do on-site work, but no price or US visit terms are published. Low: commissioning "
+     "by video; high: two engineers, or a second trip"),
     ("A 60 Hz chiller and 60 Hz motors, ordered with the machine", 0, 500, 3000,
      "China's grid is 50 Hz and the maker publishes 220 V only. Chiller makers sell 50 Hz and 60 Hz versions, chosen "
      "at order; a 50 Hz single-phase motor may not start properly on 60 Hz"),
@@ -146,6 +147,8 @@ EXTRAS = [
     ("Spares bought with the machine (protective windows, recoater blades, filters, seals)", 500, 1500, 3000,
      "No US stock or service center found for the maker; otherwise each part waits on air freight and a customs entry"),
     ("Year-2 cover: the expected cost of a laser, scanner or controller fault in the second year, which Mastrex's "
-     "2-year warranty covers and the maker's 1-year warranty doesn't", 0, 1000, 8000,
-     "A part shipped from China by air, with about 40 % duty and a broker's entry; the weeks of downtime aren't costed"),
+     "2-year warranty may cover and the maker's 1-year warranty doesn't", 0, 500, 6000,
+     "A part shipped from China by air, with about 40 % duty and a broker's entry; the weeks of downtime aren't costed. "
+     "Mastrex's catalogs promise 2 years, but its earlier generic warranty covered the laser source and its power "
+     "supply for 1 year only, so the difference may be smaller"),
 ]

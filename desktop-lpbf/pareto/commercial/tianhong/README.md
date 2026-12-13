@@ -19,8 +19,9 @@ constants are given as published.
 1. **The maker is Suzhou Tianhong Laser Co., Ltd.** (苏州天弘激光股份有限公司), a laser cutting, marking and welding
    company founded in 2001 in Suzhou Industrial Park, Jiangsu, and listed on China's NEEQ (430549). It entered metal
    additive manufacturing in 2024 and sells its machines through a subsidiary, Suzhou Linmu Additive Technology
-   (苏州蔺沐增材技术有限公司, brand "LiMN"). Metal AM was 2.5 % of its 2024 revenue: CNY 8.26 million of CNY 327.4
-   million [regulatory 57].
+   (苏州蔺沐增材技术有限公司, brand "LiMN"). Metal AM was 2.5 % of its 2024 revenue, CNY 8.26 million of CNY 327.4 million
+   [regulatory 57]. A trade report on its 2025 accounts puts it at CNY 21.2 million, up 157 % "mainly from opening the
+   overseas medical/dental market" [openness 69].
 2. **The MX100 is the LM-M100D Lite, as far as public specifications and images can show.**
    - The maker's English page and Mastrex's MX100 page give the same machine size, 600 × 640 × 900 mm [lead 2, 3].
      Both also give the same Ø100 × 80 mm build, 300 W laser, 20–60 µm layers and 7 m/s scan speed.
@@ -41,10 +42,10 @@ constants are given as published.
    | Bought from | Price as listed | Landed at CB 154's dock | All-in (`commercial.py`) | With direct-import items | First print |
    |---|---|---|---|---|---|
    | Mastrex, MX100 | $39,000 | $40,500 | $61,500 ($51,500–80,500) | not needed | 12.0 weeks |
-   | The maker, LM-M100D Lite, by air | $18,000 | $32,000 | $50,000 ($37,500–75,500) | $58,500 ($38,000–106,000) | 17.9 weeks |
-   | The maker, LM-M100D Lite, by ocean | $18,000 | $31,000 | $49,000 ($36,500–73,500) | $57,500 | 22.1 weeks |
+   | The maker, LM-M100D Lite, by air | $18,000 | $32,000 | $50,000 ($37,500–75,500) | $58,000 ($38,000–103,500) | 17.9 weeks |
+   | The maker, LM-M100D Lite, by ocean | $18,000 | $31,000 | $49,000 ($36,500–73,500) | $57,000 | 22.1 weeks |
    | Mastrex, MX120 (April 2026 list) | $49,000 | $50,500 | $73,000 ($63,000–93,000) | not needed | 12.0 weeks |
-   | The maker, LM-M100D (dental), by air | $33,000 | $55,000 | $76,500 ($61,000–107,000) | $85,500 | 16.9 weeks |
+   | The maker, LM-M100D (dental), by air | $33,000 | $55,000 | $76,500 ($61,000–107,000) | $84,500 | 16.9 weeks |
 
    "Landed" is the machine (at its price-basis factor), freight, 40 % duty, MPF and the broker. The direct-import
    items are this study's estimates of what a direct purchase needs beyond `commercial.py`'s basis: the maker's
@@ -87,7 +88,7 @@ constants are given as published.
    - `N-TH-M100D` and `N-TH-M150` are dominated: the MX120 is cheaper and sooner than either
      ([section 6](#6-the-front)).
 8. **Recommendation: neither, until a seller documents the machine; then buy it from Mastrex, not from the maker.**
-   - Bought directly, the same machine costs about $3,000 less, expected, once the direct-import items are counted
+   - Bought directly, the same machine costs about $3,500 less, expected, once the direct-import items are counted
      ($11,500 less on `commercial.py`'s basis alone). For that, the lab waits about 6 weeks longer, becomes the
      importer of record for a laser product with no known FDA report, takes a 220 V/50 Hz machine, and gets 1 year
      of warranty with online support instead of 2 years with US installation and support.
@@ -114,7 +115,11 @@ constants are given as published.
   - Its products are battery and EV-motor production lines, laser welding and fine-processing machines, and laser
     metal AM machines [maker 35]. Made-in-China shows its laser cutting, marking and welding machines [prices 16].
   - 2024 revenue was CNY 327,428,241.35. "激光金属增材制造设备及加工" (laser metal additive manufacturing equipment and
-    processing) was CNY 8,258,412.39 of that, about 2.5 % [regulatory 57].
+    processing) was CNY 8,258,412.39 of that, about 2.5 %, at a 49 % gross margin [regulatory 57; openness 97].
+  - For 2025, Nanjixiong reports from the annual report "激光金属增材制造设备及加工业务实现收入 2121.54万元，较上年同期的826万元猛增
+    156.89%" (laser metal AM equipment and processing earned CNY 21.2154 million, up 156.89 % from CNY 8.26 million),
+    "主要得益于成功开拓海外医疗齿科行业市场" (mainly from opening the overseas medical/dental market) [openness 69].
+  - The maker's YouTube channel shows "10 Units of LM100D-LITE Heading to the Philippines" [openness 78].
 - **The metal-AM subsidiaries.**
   - The board approved 苏州蔺沐增材技术有限公司 (Suzhou Linmu Additive Technology Co., Ltd.) on 2024-08-07, with RMB 50
     million of registered capital, saying "公司拟布局金属激光 3D 打印业务市场" ("the company plans to enter the metal laser 3D
@@ -210,7 +215,7 @@ T/T or L/C payment and a 1–3 month lead time [prices 16].
 
 **Other sellers.** No other seller or rebrand of a Tianhong machine was found, in the US or anywhere else
 ([section 8](#8-other-sellers-and-look-alikes)). Tech-Labs, a US education distributor, sells Mastrex's machines
-[maker 38]. Vulcan was Mastrex's earlier name [maker 37]. The machines 3DPrint.com grouped with Mastrex are other
+and shows no price, only "Get a Quote" [maker 38; lead 6]. Vulcan was Mastrex's earlier name [maker 37]. The machines 3DPrint.com grouped with Mastrex are other
 makers' designs: Riton's MLAB ($65,000 from a US dental dealer), Matrix's SLM 120D ($24,888 on Alibaba), FastForm's
 DeskFab X1 and Avimetal's MT100.
 
@@ -305,10 +310,10 @@ study's estimates, with `commercial.py`'s 10 % contingency added on top:
 | A 60 Hz chiller and 60 Hz motors, ordered with the machine | $0 | $500 | $3,000 | China's grid is 50 Hz. Chiller makers sell 50 Hz and 60 Hz versions, chosen at order [regulatory 60, 61], and a 50 Hz single-phase motor may not start properly on 60 Hz [regulatory 62, 63] |
 | A 208-to-230 V buck-boost transformer, if CB 154's two-pole circuit is 208 V | $0 | $800 | $1,500 | A 208Y/120 V service gives 187–218 V at the outlet [regulatory 65], up to 15 % under 220 V |
 | Spares bought with the machine (windows, recoater blades, filters, seals) | $500 | $1,500 | $3,000 | No US stock or service center found for the maker |
-| The second warranty year, as an expected cost of a laser, scanner or controller fault | $0 | $1,000 | $8,000 | A part from China by air, with about 40 % duty and an entry; downtime not costed |
-| **Sum** | **$500** | **$7,800** | **$27,500** | |
+| The second warranty year, as an expected cost of a laser, scanner or controller fault | $0 | $500 | $6,000 | A part from China by air, with about 40 % duty and an entry; downtime not costed. Mastrex's catalogs promise 2 years, but its earlier generic warranty covered the laser source and its power supply for 1 year only [regulatory 102] |
+| **Sum** | **$500** | **$7,300** | **$25,500** | |
 
-With these, the LM-M100D Lite by air comes to **$58,500 ($38,000–106,000)**, against the MX100's $61,500
+With these, the LM-M100D Lite by air comes to **$58,000 ($38,000–103,500)**, against the MX100's $61,500
 ($51,500–80,500). The same items would apply to the other imports in `options.csv` (the FastForm X1, Matrix SLM 120D,
 ZRapid and metalONE), so they don't change how those rank against each other.
 
@@ -316,7 +321,8 @@ ZRapid and metalONE), so they don't change how those rank against each other.
 
 By air, the machine is in hand 86 days after the order, against 44 for the MX100. First print is 17.9 weeks
 expected, against 12.0. By ocean it is 22.1 weeks. An order placed mid-December with a 3–13 week lead would ship
-around Lunar New Year 2027 (February 6), when Chinese factories and forwarders close for a week or more. A maker
+around Lunar New Year (Saturday, February 6, 2027). Many Chinese companies close from its eve to the seventh day
+[lead 5], and forwarders are busy for weeks around it. A maker
 without an FDA report would add at least a month: FDA asks for the report a month before import [regulatory 34].
 
 ## 4. What a direct import needs and lacks
@@ -471,7 +477,7 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
     interlock's PL, and the window's OD;
   - the maker has an FDA laser product report for the machine, with the accession number to put on Form FDA 2877.
     Without the report, a direct import can't enter as a complying product (section 4.1).
-- **With the direct-import items** ($58,500), it would sit level with the FastForm X1. The FastForm X1 is also an
+- **With the direct-import items** ($58,000), it would sit level with the FastForm X1 ($58,500). The FastForm X1 is also an
   import and would need most of the same items.
 - **Other effects of the rerun:**
   - The gate-source label in every row changed, from the old branch name to `desktop-lpbf/pareto/safety/gate.py`,
@@ -488,8 +494,8 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
    until someone documents Class 1, the interlock and the window. Mastrex is the seller with the most to gain from
    doing so, and with US staff to do it.
 2. **Buying direct saves little.**
-   - The saving is about $11,500 expected on `commercial.py`'s basis. It is about $3,000 once the direct import's
-     own costs are counted, and up to $13,500 at the low end. At the high end, the direct option costs $25,000 more.
+   - The saving is about $11,500 expected on `commercial.py`'s basis. It is about $3,500 once the direct import's
+     own costs are counted, and up to $14,000 at the low end. At the high end, the direct option costs $23,000 more.
    - For that saving the lab waits about 6 weeks longer, or 10 by ocean, with Lunar New Year in the way.
    - It becomes the importer of record, and so a manufacturer under FDA's rules, for a laser product with no known
      report.
