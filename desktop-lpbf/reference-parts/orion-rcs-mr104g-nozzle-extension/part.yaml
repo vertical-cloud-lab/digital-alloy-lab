@@ -1,7 +1,7 @@
 slug: orion-rcs-mr104g-nozzle-extension
 part: 'Orion crew module RCS: MR-104G (160 lbf hydrazine) printed nozzle extension, scarfed flush with the backshell'
 catalog_id: orion-rcs-mr104g-nozzle-extension
-generated_utc: '2026-12-13T06:26:20Z'
+generated_utc: '2026-12-13T07:57:54Z'
 fidelity:
   grade: D
   reason: only the thrust (S1) and the scarfed, flush-mounted topology (S2) are published for the G model; the throat
@@ -134,9 +134,9 @@ still_guessed:
 - whether the extension is a cone or a bell
 model:
   bbox_mm:
-  - 115.164
-  - 116.126
-  - 171.669
+  - 114.56
+  - 115.522
+  - 171.345
   volume_mm3: 34492.0
   valid_solid: true
   mass_g_in_original_material: 291.1

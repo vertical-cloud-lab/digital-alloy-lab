@@ -21,18 +21,17 @@ S = [
            "chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to the test interface, one "
            "LPBF aluminum-alloy part; 191 mm x 392 mm x 305 mm; about 2270 g, almost 90 % lighter than machining; "
            "40-beam European coverage from a three-reflector single-feed-per-beam antenna"),
-    Source("S2", "Ku-band SFB-cluster manufactured by additive manufacturing techniques (Kilian et al.)",
+    Source("S2", "Ku-band SFB-cluster manufactured by additive manufacturing techniques",
            "Proc. 13th European Conference on Antennas and Propagation (EuCAP 2019), Airbus Defence and Space",
            "2019", "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Ku-band%20SFB-cluster%20manufactured%20by%20additive%20manufacturing%20techniques",
            "copyrighted, cited only (S1 ref. [82]; original not retrieved)",
            "original report of the cluster (S1 ref. [82]); URL is an IEEE Xplore title search"),
     Source("S3", "Multiple spot beam reflector antenna for high throughput satellites using additive manufacturing "
-           "technology (Sommer et al.)", "Proc. EuCAP 2019, Airbus Defence and Space", "2019",
+           "technology", "Proc. EuCAP 2019, Airbus Defence and Space", "2019",
            "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Multiple%20spot%20beam%20reflector%20antenna%20for%20high%20throughput%20satellites%20using%20additive%20manufacturing%20technology",
            "copyrighted, cited only (S1 ref. [81]; original not retrieved)",
            "the antenna the cluster serves (S1 ref. [81]); URL is an IEEE Xplore title search"),
-    Source("S4", "Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing (Szymkiewicz, "
-           "Konkel, Hartwanger, Schneider)", "EuCAP 2016, Airbus Defence and Space", "2016",
+    Source("S4", "Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing", "EuCAP 2016, Airbus Defence and Space", "2016",
            "https://doi.org/10.1109/EuCAP.2016.7481434", "copyrighted, cited only",
            "the same group's printed Ku-band side-arm OMT, the OMT type drawn here (topology only)"),
     Source("S5", "Additive manufacturing of RF components for multiple beam antennas (abstract, ESA 5B.121 ADMAC)",

@@ -2,7 +2,7 @@ slug: lpbf-18-element-ku-band-feed-cluster
 part: Integrated 18-element Ku-band multibeam feed cluster (spline horns, side-coupling OMTs, routing) in one LPBF
   build
 catalog_id: lpbf-18-element-ku-band-feed-cluster
-generated_utc: '2026-12-13T07:51:21Z'
+generated_utc: '2026-12-13T07:57:50Z'
 fidelity:
   grade: D
   reason: 'stated (S1): the envelope 191 x 392 x 305 mm, the mass (about 2270 g), the element count (18) and each
@@ -27,7 +27,7 @@ sources:
       one LPBF aluminum-alloy part; 191 mm x 392 mm x 305 mm; about 2270 g, almost 90 % lighter than machining;
       40-beam European coverage from a three-reflector single-feed-per-beam antenna'
   S2:
-    title: Ku-band SFB-cluster manufactured by additive manufacturing techniques (Kilian et al.)
+    title: Ku-band SFB-cluster manufactured by additive manufacturing techniques
     org: Proc. 13th European Conference on Antennas and Propagation (EuCAP 2019), Airbus Defence and Space
     date: '2019'
     url: https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Ku-band%20SFB-cluster%20manufactured%20by%20additive%20manufacturing%20techniques
@@ -35,15 +35,13 @@ sources:
     used_for: original report of the cluster (S1 ref. [82]); URL is an IEEE Xplore title search
   S3:
     title: Multiple spot beam reflector antenna for high throughput satellites using additive manufacturing technology
-      (Sommer et al.)
     org: Proc. EuCAP 2019, Airbus Defence and Space
     date: '2019'
     url: https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Multiple%20spot%20beam%20reflector%20antenna%20for%20high%20throughput%20satellites%20using%20additive%20manufacturing%20technology
     license: copyrighted, cited only (S1 ref. [81]; original not retrieved)
     used_for: the antenna the cluster serves (S1 ref. [81]); URL is an IEEE Xplore title search
   S4:
-    title: Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing (Szymkiewicz, Konkel,
-      Hartwanger, Schneider)
+    title: Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing
     org: EuCAP 2016, Airbus Defence and Space
     date: '2016'
     url: https://doi.org/10.1109/EuCAP.2016.7481434

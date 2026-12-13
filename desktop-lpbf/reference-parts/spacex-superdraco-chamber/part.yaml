@@ -1,7 +1,7 @@
 slug: spacex-superdraco-chamber
 part: SpaceX SuperDraco regeneratively cooled combustion chamber (DMLS Inconel, Crew Dragon abort engine)
 catalog_id: spacex-superdraco-chamber
-generated_utc: '2026-12-13T05:37:46Z'
+generated_utc: '2026-12-13T07:58:30Z'
 fidelity:
   grade: C
   reason: the nozzle exit diameter (8.0 in), thrust, mass flow and exhaust velocity are stated in an FAA record
@@ -258,9 +258,9 @@ still_guessed:
 - the injector, valves and igniter above the flange are not drawn
 model:
   bbox_mm:
-  - 240.02
-  - 223.624
-  - 459.555
+  - 239.672
+  - 222.999
+  - 458.915
   volume_mm3: 1189954.0
   valid_solid: true
   mass_g_in_original_material: 9745.7

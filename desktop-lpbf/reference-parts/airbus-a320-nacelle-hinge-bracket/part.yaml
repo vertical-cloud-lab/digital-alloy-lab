@@ -1,7 +1,7 @@
 slug: airbus-a320-nacelle-hinge-bracket
 part: Airbus A320 nacelle hinge bracket, topology-optimized DMLS Ti-6Al-4V (EADS IW / AVLAM, 2011)
 catalog_id: airbus-a320-nacelle-hinge-bracket
-generated_utc: '2026-12-13T06:57:34Z'
+generated_utc: '2026-12-13T07:57:30Z'
 fidelity:
   grade: C
   reason: topology and proportions from the published CAD figures of the original and the optimized bracket (S2
@@ -20,8 +20,8 @@ sources:
     license: copyrighted, cited only
     used_for: the catalog row's original source (titanium replacing HC101 steel, about 10 kg per aircraft)
   S2:
-    title: Topology optimization of an additive layer manufactured (ALM) aerospace part (EADS
-      Innovation Works; 7th Altair CAE Technology Conference)
+    title: Topology optimization of an additive layer manufactured (ALM) aerospace part (EADS Innovation Works;
+      7th Altair CAE Technology Conference)
     org: Altair Engineering
     date: '2011'
     url: https://pfonline.com/cdn/cms/uploadedfiles/topology-optimization-of-an-additive-layer-manufactured-aerospace-part.pdf

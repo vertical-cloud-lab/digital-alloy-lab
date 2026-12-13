@@ -1,7 +1,7 @@
 slug: nasa-grcop84-1-2k-workhorse-liners
 part: NASA MSFC 1.2K lbf LOX/GH2 workhorse slip-jacket chamber liner (LPBF GRCop-84; PG034, PH034, PH171)
 catalog_id: nasa-grcop84-1-2k-workhorse-liners
-generated_utc: '2026-12-13T05:12:02Z'
+generated_utc: '2026-12-13T07:58:46Z'
 fidelity:
   grade: C
   reason: the bore is stated (Dc 2.25 in, S1 Table 1); the rest of the gas-side contour and the wall are read off
@@ -139,9 +139,9 @@ still_guessed:
 - O-ring grooves and the injector seat at the forward end (not drawn)
 model:
   bbox_mm:
-  - 82.551
-  - 82.577
-  - 201.184
+  - 82.449
+  - 82.474
+  - 200.91
   volume_mm3: 279145.7
   valid_solid: true
   mass_g_in_original_material: 2459.3

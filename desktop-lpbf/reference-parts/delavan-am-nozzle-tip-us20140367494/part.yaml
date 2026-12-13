@@ -1,7 +1,7 @@
 slug: delavan-am-nozzle-tip-us20140367494
 part: Delavan additively manufactured dual-fuel nozzle tip (nozzle body 125, US 2014/0367494 A1)
 catalog_id: delavan-am-nozzle-tip-us20140367494
-generated_utc: '2026-12-13T06:31:58Z'
+generated_utc: '2026-12-13T07:57:35Z'
 fidelity:
   grade: C
   reason: topology and proportions from the patent's sectioned FIG. 2-4 (public domain); absolute scale from reading
@@ -186,9 +186,9 @@ still_guessed:
 - the feed arm 112, inlet fittings and pressure atomizer are not drawn (not part of the AM body)
 model:
   bbox_mm:
-  - 48.521
-  - 34.054
-  - 72.466
+  - 48.452
+  - 33.997
+  - 72.379
   volume_mm3: 25991.7
   valid_solid: true
   mass_g_in_original_material: 219.4
