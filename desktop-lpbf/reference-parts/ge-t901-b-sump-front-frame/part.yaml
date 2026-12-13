@@ -1,11 +1,13 @@
 slug: ge-t901-b-sump-front-frame
-part: GE T901 B-sump front frame (two-piece envelope)
+part: GE T901 front frame and B-sump (drawn to the Army photos)
 catalog_id: ge-t901-b-sump-front-frame
-generated_utc: '2026-12-13T03:55:36Z'
+generated_utc: '2026-12-13T09:14:01Z'
 fidelity:
   grade: D
-  reason: the Army article gives the process, that the part is built in two pieces for build-height reasons and
-    nothing else; frame size, hub and struts are plausible.
+  reason: the shapes follow the two US Army photos (S1 Figures 6 and 3), but neither photo has an object of stated
+    size. The front frame's size is an estimate bounded by the engine's 640-660 mm diameter (S3, itself an estimate)
+    and its proportions are read from Fig. 6; the B-sump is scaled from tube fittings assumed to be 1/4 in, so both
+    stay grade D. Walls, holes, struts and internal layout are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF (DMLM)
@@ -17,103 +19,240 @@ sources:
     date: '2021-07-16'
     url: https://www.army.mil/article/248519/additive_manufacturing_and_the_u_s_armys_improved_turbine_engine
     license: US-gov public domain
-    used_for: the T901's B-sump and front frame are printed by DMLM; the front frame is built in two pieces because
-      it exceeds the build height of the qualified printer; no dimensions
+    used_for: the B-sump (Figure 3, one printed part replacing more than 50 T700 parts, 20% lighter) and the front
+      frame (Figure 6, the T901's largest additive part, built in two pieces because it exceeds the qualified printer's
+      z height); both photos are committed here; no dimensions
+  S3:
+    title: General Electric T901 (General characteristics)
+    org: Wikipedia
+    date: '2025-12-19'
+    url: https://web.archive.org/web/20251219144728/https://en.wikipedia.org/wiki/General_Electric_T901
+    license: CC BY-SA 4.0 (text, cited only)
+    used_for: 'engine length 48.2 in (1,220 mm) and diameter 25-26 in (640-660 mm), marked as estimates: the bound
+      on the front frame''s size'
 dimensions:
-  frame_od:
-    value: 520.0
+  ff_dmax:
+    value: 500.0
     unit: mm
-    source: 'est.: T901 (3,000 shp class) inlet frame, about half a meter across'
-    uncertainty: +-120 mm
-  ring_wall:
+    source: 'est.: largest width over the side pad; bounded by the engine''s stated 640-660 mm diameter (S3, itself
+      an estimate), which must contain the frame'
+    uncertainty: +-80 mm
+  ff_len:
+    value: 310.0
+    unit: mm
+    source: 'S1 Fig. 6 (front frame photo), proportion read from the photo, scaled from ff_dmax: bottom ring to
+      stud deck about 0.62 of the largest width'
+    uncertainty: +-60 mm
+  ff_barrel_d:
+    value: 460.0
+    unit: mm
+    source: 'S1 Fig. 6 (front frame photo), proportion read from the photo, scaled from ff_dmax: barrel (scroll)
+      about 0.92 of the largest width'
+    uncertainty: +-80 mm
+  ff_ring_od:
+    value: 300.0
+    unit: mm
+    source: 'S1 Fig. 6 (front frame photo), proportion read from the photo, scaled from ff_dmax: bottom ring about
+      0.60 of the largest width'
+    uncertainty: +-60 mm
+  ff_ring_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-4 mm
+  ff_deck_od:
+    value: 370.0
+    unit: mm
+    source: 'S1 Fig. 6 (front frame photo), proportion read from the photo, scaled from ff_dmax: stud deck about
+      0.74 of the largest width'
+    uncertainty: +-60 mm
+  ff_hub_od:
+    value: 80.0
+    unit: mm
+    source: 'S1 Fig. 6 (front frame photo), proportion read from the photo, scaled from ff_dmax: central hub about
+      0.16 of the largest width'
+    uncertainty: +-25 mm
+  ff_hub_rise:
+    value: 35.0
+    unit: mm
+    source: 'S1 Fig. 6 (front frame photo), proportion read from the photo, scaled from ff_dmax: hub stands about
+      0.07 of the largest width above the deck'
+    uncertainty: +-15 mm
+  ff_pad:
+    value: 85.0
+    unit: mm
+    source: 'S1 Fig. 6 (front frame photo), proportion read from the photo, scaled from ff_dmax: flat side pad about
+      0.17 of the largest width, square, five holes'
+    uncertainty: +-25 mm
+  ff_studs:
+    value: 16
+    unit: count
+    source: 'S1 Fig. 6: about 16 studs on the deck in uneven groups; drawn equally spaced'
+    uncertainty: +-4
+  ff_stud_d:
+    value: 8.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-2 mm
+  ff_stud_len:
+    value: 28.0
+    unit: mm
+    source: S1 Fig. 6 (front frame photo), proportion read from the photo, scaled from ff_dmax
+    uncertainty: +-10 mm
+  ff_wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-1.5 mm
+  ff_ring_holes:
+    value: 36
+    unit: count
+    source: S1 Fig. 6 shows a close row of small holes in the bottom ring; count est.
+    uncertainty: +-12
+  ff_struts:
+    value: 8
+    unit: count
+    source: 'est.: plausible for this part type, not published (the struts are not visible in Fig. 6)'
+    uncertainty: +-3
+  ff_drains:
+    value: 3
+    unit: count
+    source: 'S1 Fig. 6: three downward bosses under the side pad'
+    uncertainty: '-'
+  bs_w:
+    value: 260.0
+    unit: mm
+    source: 'est.: scaled from the tube fittings in S1 Fig. 3 taken as 1/4 in (6.35 mm) tubes; an assumed fitting
+      size, so grade D'
+    uncertainty: +-40 %
+  bs_h:
+    value: 182.0
+    unit: mm
+    source: 'S1 Fig. 3 (B-sump photo), proportion read from the photo (about 25 deg downward view allowed for),
+      scaled from bs_w: height about 0.70 of the base width'
+    uncertainty: +-40 %
+  bs_neck_d:
+    value: 135.0
+    unit: mm
+    source: 'S1 Fig. 3 (B-sump photo), proportion read from the photo (about 25 deg downward view allowed for),
+      scaled from bs_w: neck about 0.52 of the base width'
+    uncertainty: +-40 %
+  bs_flange_d:
+    value: 159.0
+    unit: mm
+    source: 'S1 Fig. 3 (B-sump photo), proportion read from the photo (about 25 deg downward view allowed for),
+      scaled from bs_w: scalloped top flange about 0.61 of the base width'
+    uncertainty: +-40 %
+  bs_lobes:
+    value: 12
+    unit: count
+    source: 'S1 Fig. 3: twelve lobes on the top flange (counted)'
+    uncertainty: '-'
+  bs_ribs:
+    value: 12
+    unit: count
+    source: 'S1 Fig. 3: ribs from the neck down to the base flange, about 12'
+    uncertainty: +-2
+  bs_tubes:
+    value: 6
+    unit: count
+    source: 'S1 Fig. 3: six tube stubs with fittings visible (some may be hidden)'
+    uncertainty: +-2
+  bs_lugs:
+    value: 8
+    unit: count
+    source: 'S1 Fig. 3: about five clamped lugs visible on the near side; 8 drawn equally spaced'
+    uncertainty: +-2
+  bs_wall:
     value: 3.0
     unit: mm
     source: 'est.: plausible for this part type, not published'
     uncertainty: +-1 mm
-  ring_len:
-    value: 130.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-50 mm
-  hub_od:
-    value: 190.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-60 mm
-  hub_wall:
-    value: 3.5
+  bs_jet_holes:
+    value: 36
+    unit: count
+    source: S1 Fig. 3 shows a band of about 50-60 small holes inside the neck; 36 drawn
+    uncertainty: unknown
+  bs_jet_d:
+    value: 3.0
     unit: mm
     source: 'est.: plausible for this part type, not published'
     uncertainty: +-1 mm
-  strut_n:
-    value: 8
-    unit: count
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-3
-  strut_chord:
-    value: 70.0
+  layout_gap:
+    value: 60.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  strut_thk:
-    value: 14.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  split_gap:
-    value: 40.0
-    unit: mm
-    source: 'layout only: the two pieces are shown 40 mm apart'
+    source: 'layout only: the B-sump is drawn 60 mm beside the frame (not its place in the engine)'
     uncertainty: '-'
 plausible_features:
-- 520 mm outer ring, 190 mm hub, eight struts
-- the axial split plane at mid length (the real joint is not public)
+- internal struts and hub of the front frame (not visible in Fig. 6)
+- the scroll bulges and raised veins of the frame's barrel drawn as a smooth revolved barrel
+- stud, hole, rib, lug and tube counts where the photo shows only part of the ring
+- B-sump wall thickness, the inner sleeve and its jet holes (Fig. 3 shows a band of small holes)
+- 'the two-piece split of the front frame (S1) is not drawn: neither the joint nor its height is public'
 pins_down:
-- built by DMLM in two pieces joined afterwards, because it is taller than the printer's z height
+- 'front frame: squat barrel with a bottom ring, a stud deck, a central hub standing above the deck, a square side
+  pad with five holes and three downward bosses below it (S1 Fig. 6)'
+- 'B-sump: trumpet-shaped cone with about 12 ribs, a neck with a 12-lobe top flange, a band of small holes inside
+  the neck, a lugged base flange and tube stubs with fittings (S1 Fig. 3)'
+- the front frame is the T901's largest additive part and is built in two pieces because it exceeds the qualified
+  printer's z height; the B-sump replaces more than 50 T700 parts and is 20% lighter (S1)
 still_guessed:
-- all dimensions, the alloy and the split location
+- every absolute size (no stated dimension or object of known size in either photo)
+- the alloy (not named in S1)
+- wall thicknesses, internal passages and the split plane
+- where the B-sump sits in the engine (drawn beside the frame for layout only)
 model:
   bbox_mm:
-  - 521.454
-  - 520.0
-  - 172.87
-  volume_mm3: 1976676.5
+  - 812.016
+  - 479.576
+  - 345.0
+  volume_mm3: 6366951.3
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 5277.7
-  stl_triangles: 3068
+  mass_g_in_AlSi10Mg: 16999.8
+  stl_triangles: 46090
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0647
+      scale: 0.0319
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 520.0
-      - 518.55
-      height_mm: 170.0
+      - 812.02
+      - 479.58
+      height_mm: 345.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0688
+      scale: 0.0435
       up_axis: z
-      footprint_dia_mm: 520.0
-      height_mm: 170.0
+      footprint_dia_mm: 817.4
+      height_mm: 345.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.04
+      scale: 0.0254
       up_axis: z
-      footprint_dia_mm: 520.0
-      height_mm: 170.0
+      footprint_dia_mm: 817.4
+      height_mm: 345.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0688
+  best_scale: 0.0435
   fine_features:
-  - 'smallest wall 0.206 mm at 0.0688 scale: near FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.0688x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.131 mm at 0.0435 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.131 mm at 0.0435 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0435x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: ge-t901-b-sump-front-frame.step
   stl: ge-t901-b-sump-front-frame.stl
   render: render.png
-section_suggestion: a 60 mm sector of one strut with its hub and ring wall at full size on T3
+section_suggestion: a 60 mm sector of the B-sump's base flange, rib and cone wall at full size on T3
+committed_images:
+- file: ref-army-2021-07-16-t901-front-frame.jpg
+  source: S1
+  license: US Army photo, public domain (army.mil, 2021-07-16)
+  shows: 'S1 Figure 6: the printed T901 front frame, axis vertical, stud deck up'
+- file: ref-army-2021-07-16-t901-b-sump.jpg
+  source: S1
+  license: US Army photo, public domain (army.mil, 2021-07-16)
+  shows: 'S1 Figure 3: the printed T901 B-sump on a fixture plate'

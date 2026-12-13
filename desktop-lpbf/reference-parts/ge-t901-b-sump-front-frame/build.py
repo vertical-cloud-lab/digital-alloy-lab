@@ -29,6 +29,17 @@ def rev(pts_start, spline_pts, pts_end):
     return s
 
 
+def inset(pts, t):
+    """Offset an (r, z) polyline by t along its inward normal (the material side of an outer profile)."""
+    out = []
+    for i in range(len(pts)):
+        a, b = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
+        dr, dz = b[0] - a[0], b[1] - a[1]
+        m = math.hypot(dr, dz)
+        out.append((pts[i][0] - t * dz / m, pts[i][1] + t * dr / m))
+    return out
+
+
 def ring(r_out, r_in, z0, h):
     return cq.Workplane("XY").workplane(offset=z0).circle(r_out).circle(r_in).extrude(h)
 
@@ -105,12 +116,12 @@ Ri = 0.25 * Dm  # inner bowl wall and bottom-ring bore (Fig. 6 proportion)
 prof = [(0.36 * Dm, 0.08 * L), (0.44 * Dm, 0.22 * L), (Rb, 0.45 * L), (Rb - 0.005 * Dm, 0.70 * L), (0.42 * Dm, 0.88 * L),
         (Rd, L - 10)]
 body = rev([(0, tr), (Rr, tr)], prof, [(0, L - 10)])
-cav = rev([(0, -1), (Ri - 2.5, -1), (Ri - 2.5, tr + 4)], [(r - t, z) for r, z in prof[:-1]] + [(Rd - t, L - 10 - t)],
+cav = rev([(0, -1), (Ri - 2.5, -1), (Ri - 2.5, tr + 4)], inset([(Rr, tr)] + prof, t)[1:],
           [(Ri - 2.5, L - 10 - t), (Ri - 2.5, L + 1), (0, L + 1)])
 ff = body.cut(cav)
 ff = ff.union(ring(Rr, Ri, 0, tr + 1))  # bottom ring
 ff = ff.union(ring(Rd, Ri, L - 12, 12))  # stud deck
-ff = ff.union(ring(Ri, Ri - t, 0.35 * L, 0.65 * L - 12))  # inner bowl wall
+ff = ff.union(ring(Ri + 2, Ri - 2, 0.35 * L, 0.65 * L - 10))  # inner bowl wall
 rh, rhb = v["ff_hub_od"] / 2, 0.05 * Dm
 ff = ff.union(ring(rh, rhb, 0.30 * L, 0.70 * L + v["ff_hub_rise"]))  # hub
 span = Rb - t - rh + 4
@@ -133,7 +144,7 @@ for ang in (200.0, 215.0, 340.0):  # short radial bosses at the upper barrel (Fi
     side.append(cyl(7.0, 0.07 * Dm + 10, (0.42 * Dm * c, 0.42 * Dm * s_, 0.70 * L), (c, s_, 0)))
 for ang in (20.0, 30.0, 160.0):  # upright bosses at the deck edge (Fig. 6)
     c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-    side.append(cyl(7.0, 0.20 * L + 20, (0.40 * Dm * c, 0.40 * Dm * s_, 0.80 * L), (0, 0, 1)))
+    side.append(cyl(7.0, 0.12 * L + 20, (0.40 * Dm * c, 0.40 * Dm * s_, 0.88 * L), (0, 0, 1)))
 ff = ff.union(compound(side))
 ff = ff.cut(compound([cyl(3.3, tr + 4, p, (0, 0, 1)) for p in polar(0.275 * Dm, int(v["ff_ring_holes"]), -1)]))
 
@@ -142,15 +153,15 @@ W, H, tb = v["bs_w"], v["bs_h"], v["bs_wall"]
 rn = v["bs_neck_d"] / 2
 cone = [(0.36 * W, 0.12 * H), (0.30 * W, 0.25 * H), (rn + 0.01 * W, 0.40 * H), (rn, 0.55 * H)]
 bs = rev([(0, 8), (0.42 * W, 8)], cone, [(rn, H - 14), (0, H - 14)])
-rib = (cq.Workplane("XZ").polyline([(rn - 4, 8), (0.44 * W, 8), (0.44 * W, 14), (rn + 6, 0.80 * H), (rn - 4, 0.80 * H)])
-       .close().extrude(2.5, both=True))
+rib = (cq.Workplane("XZ").polyline([(rn - 4, 8), (0.44 * W, 8), (0.44 * W, 12)] + [(r + 9, z) for r, z in cone]
+                                   + [(rn + 6, 0.80 * H), (rn - 4, 0.80 * H)]).close().extrude(2.5, both=True))
 if rib.val().BoundingBox().zmax < 0.5 * H:
     rib = rib.mirror("XY")
 for i in range(int(v["bs_ribs"])):
     bs = bs.union(rib.rotate((0, 0, 0), (0, 0, 1), 15.0 + 360.0 * i / v["bs_ribs"]))
-bs = bs.union(ring(0.45 * W, 0.36 * W, 0, 9))  # base flange
+bs = bs.union(ring(0.44 * W, 0.36 * W, 0, 9))  # base flange
 rbore = 0.22 * W
-bcav = rev([(0, -1), (0.355 * W, -1), (0.355 * W, 10)], [(r - tb, z) for r, z in cone],
+bcav = rev([(0, -1), (0.355 * W, -1), (0.355 * W, 10)], inset([(0.42 * W, 8)] + cone, tb)[1:],
            [(rn - tb, H - 16), (rbore, H - 16), (rbore, H + 1), (0, H + 1)])
 bs = bs.cut(bcav)
 nl = int(v["bs_lobes"])
@@ -159,10 +170,10 @@ fl = fl.union(compound([cyl(11.0, 14, p, (0, 0, 1)) for p in polar(v["bs_flange_
 fl = fl.cut(compound([cyl(3.3, 16, p, (0, 0, 1)) for p in polar(v["bs_flange_d"] / 2 - 11, nl, H - 15)]))
 fl = fl.cut(cq.Workplane("XY").workplane(offset=H - 15).circle(rbore).extrude(16))
 bs = bs.union(fl)
-lugs = compound([cq.Workplane("XY").box(34, 26, 9, centered=(False, True, False)).translate((0.43 * W, 0, 0))
+lugs = compound([cq.Workplane("XY").box(0.10 * W, 26, 9, centered=(False, True, False)).translate((0.40 * W, 0, 0))
                  .rotate((0, 0, 0), (0, 0, 1), 360.0 * i / v["bs_lugs"]) for i in range(int(v["bs_lugs"]))])
 bs = bs.union(lugs)
-bs = bs.cut(compound([cyl(4.0, 11, p, (0, 0, 1)) for p in polar(0.48 * W, int(v["bs_lugs"]), -1)]))
+bs = bs.cut(compound([cyl(4.0, 11, p, (0, 0, 1)) for p in polar(0.465 * W, int(v["bs_lugs"]), -1)]))
 sleeve = ring(0.21 * W, 0.19 * W, H - 45, 39).union(ring(rn - tb + 1, 0.19 * W, H - 45, 3))
 sleeve = sleeve.cut(compound([cyl(v["bs_jet_d"] / 2, 0.03 * W + 4, (x * (0.19 * W - 2) / (0.20 * W),
                                                                     y * (0.19 * W - 2) / (0.20 * W), z),

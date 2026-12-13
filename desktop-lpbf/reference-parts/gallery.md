@@ -270,13 +270,13 @@ Sources: [S1](https://www.aerospacetestinginternational.com/news/industry-news/s
 
 Sources: [S1](https://www.safran-group.com/pressroom/safran-obtains-certification-leapr-engine-lubrication-unit-made-using-additive-manufacturing-2019-06-17) Safran obtains certification for LEAP engine lubrication unit made using additive manufact · [S2](https://3dprintingindustry.com/news/amaa-2026-safran-scales-additive-manufacturing-across-flight-critical-engine-parts-252495/) AMAA 2026: Safran scales additive manufacturing across flight-critical engine parts
 
-### GE T901 B-sump front frame (two-piece envelope)
+### GE T901 front frame and B-sump (drawn to the Army photos)
 
 [<img src="ge-t901-b-sump-front-frame/render.png" width="640" alt="render of ge-t901-b-sump-front-frame">](ge-t901-b-sump-front-frame/RECONSTRUCTION.md)
 
-**Grade D** · LPBF (DMLM) [S1] · not named · 521 × 520 × 173 mm · FT-1: 0.069x on D40 · status: development · [`ge-t901-b-sump-front-frame/`](ge-t901-b-sump-front-frame/RECONSTRUCTION.md)
+**Grade D** · LPBF (DMLM) [S1] · not named · 812 × 480 × 345 mm · FT-1: 0.043x on D40 · status: development · [`ge-t901-b-sump-front-frame/`](ge-t901-b-sump-front-frame/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.army.mil/article/248519/additive_manufacturing_and_the_u_s_armys_improved_turbine_engine) Additive manufacturing and the U.S. Army's Improved Turbine Engine
+Sources: [S1](https://www.army.mil/article/248519/additive_manufacturing_and_the_u_s_armys_improved_turbine_engine) Additive manufacturing and the U.S. Army's Improved Turbine Engine · [S3](https://web.archive.org/web/20251219144728/https://en.wikipedia.org/wiki/General_Electric_T901) General Electric T901 (General characteristics)
 
 ### Safran Aneto-1K gyratory-combustor fuel injector (3D-printed; drawn by analogy with the Arrano injector)
 
@@ -1177,9 +1177,9 @@ Sources: [S1](https://aircraft.airbus.com/en/newsroom/press-releases/2020-10-sat
 
 [<img src="a350-door-latch-shaft-airbus-helicopters/render.png" width="640" alt="render of a350-door-latch-shaft-airbus-helicopters">](a350-door-latch-shaft-airbus-helicopters/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · Ti-6Al-4V · 150 × 70 × 28 mm · FT-1: 0.39x on T3 · status: production (2018-09 serial) · [`a350-door-latch-shaft-airbus-helicopters/`](a350-door-latch-shaft-airbus-helicopters/RECONSTRUCTION.md)
+**Grade D** · LPBF · Ti-6Al-4V · 150 × 70 × 28 mm · FT-1: 0.39x on T3 · status: production: launched 2018-09-21 at Donauworth; qualification · [`a350-door-latch-shaft-airbus-helicopters/`](a350-door-latch-shaft-airbus-helicopters/RECONSTRUCTION.md)
 
-Sources: [S1](https://airbus.com/en/newsroom/press-releases/2018-09-airbus-helicopters-to-start-large-scale-printing-of-a350-xwb) Airbus Helicopters to start large-scale printing of A350 XWB components (via search summar
+Sources: [S1](https://web.archive.org/web/20260722073433/https://www.airbus.com/en/newsroom/press-releases/2018-09-airbus-helicopters-to-start-large-scale-printing-of-a350-xwb) Airbus Helicopters to start large-scale printing of A350 XWB components (via search summar
 
 ### A350 cargo door surround structural titanium frame section (near-net preform, envelope)
 

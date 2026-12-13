@@ -22,9 +22,9 @@ channel under 0.8 mm is near the limit and under 0.4 mm is below it.
 
 | # | Part | Grade | Status | Piece (full size unless noted) | Bed | What it tests |
 |---|---|---|---|---|---|---|
-| 1 | [PolarCube 118.75 GHz corrugated feed horn](polarcube-corrugated-feed-horn-118ghz/RECONSTRUCTION.md) | B | RF-measured at NIST (2017) | [aperture end, 17 x 17 x 14 mm](polarcube-corrugated-feed-horn-118ghz/print/aperture-end-14mm.stl) | D40 | 0.28 mm corrugation teeth and 0.56 mm slots, built cone-up like the original; AlSi10Mg as flown |
+| 1 | [PolarCube 118.75 GHz corrugated feed horn](polarcube-corrugated-feed-horn-118ghz/RECONSTRUCTION.md) | B | RF-measured at NIST (2017) | [aperture end, 17 x 17 x 14 mm](polarcube-corrugated-feed-horn-118ghz/print/aperture-end-14mm.stl) | D40 | 0.28 mm corrugation teeth and 0.56 mm slots, built cone-up like the original; AlSi10Mg, as the original was printed |
 | 2 | [Trident II D5 connector backshell](trident-ii-d5-connector-backshell/RECONSTRUCTION.md) | C | flown on three Trident II D5 test flights (March 2016) | [whole part, 25 x 8 x 12 mm](trident-ii-d5-connector-backshell/print/whole-part.stl) | D40 or T3 | a whole flown aluminum part: 1 mm hood walls, a 6 mm roof span over the open underside, the cable spout and 1.7 mm ear holes |
-| 3 | [AH-1Z Viper weapons-pylon fitting (FRCE)](frce-ah1z-pylon-fitting/RECONSTRUCTION.md) | C | flight-certified, delivered 2025 | [whole part, 50 x 17 x 6 mm](frce-ah1z-pylon-fitting/print/whole-part.stl) | T3 | a whole certified aluminum part: flatness, hole size and position |
+| 3 | [AH-1Z Viper weapons-pylon fitting (FRCE)](frce-ah1z-pylon-fitting/RECONSTRUCTION.md) | C | delivered 2025; the depot calls it flight-certified, another source non-flight-critical | [whole part, 50 x 17 x 6 mm](frce-ah1z-pylon-fitting/print/whole-part.stl) | T3 | a whole certified aluminum part: flatness, hole size and position |
 | 4 | [Perseverance MOXIE heat exchanger](perseverance-moxie-heat-exchanger/RECONSTRUCTION.md) | C | flown to Mars (2021) | [channel field, 56 x 46 x 8 mm](perseverance-moxie-heat-exchanger/print/channel-field-56x46.stl) | T3 | about 46 closed horizontal channels 0.56 mm wide under a 3.25 mm roof; clearing powder from them |
 | 5 | [NASA 1.2K LOX/GH2 shear-coax injector (PC020)](nasa-1-2k-shear-coax-injector-pc020/RECONSTRUCTION.md) | C | hot-fire tested (2012–2013) | [face core, 35.8 mm across, 15 mm tall](nasa-1-2k-shear-coax-injector-pc020/print/face-core-36mm.stl) | D40 | 12 coax elements: 2.2 mm posts, 1.0 mm bores, 0.35 mm annular fuel gaps (below the limit) |
 | 6 | [SDL / Velo3D half-ESPA propellant tank](sdl-velo3d-half-espa-titanium-propellant-tank/RECONSTRUCTION.md) | C | qualified (2024) | [wall and vane coupon, 100 x 32 x 11 mm](sdl-velo3d-half-espa-titanium-propellant-tank/print/wall-vane-coupon-100x45x11.stl) | T3 | the 3.2 mm wall, a 2 mm PMD vane root and two exterior ribs, the joint where the tank yielded first in burst |
@@ -52,9 +52,9 @@ Also cut and ready: the [NASA Nanolaunch 100 lbf injector face core](nasa-nanola
    2016 and was designed and made in about half the usual time. The model is scaled from Lockheed Martin's press
    photo (+-25 %), and the whole part fits either bed at full size. Built base-down, its hood roof spans about
    6 mm over the open underside, so it tests how far FT-1 can bridge, along with 1 mm walls and small holes.
-3. **AH-1Z pylon fitting.** Fleet Readiness Center East's first flight-certified metal AM part (delivered to the
-   H-1 fleet support team in early 2025), and, with the Trident
-   backshell, one of two whole flight parts in the catalog that fit FT-1 at full size. It is simple (a plate, a raised boss, two holes), so it
+3. **AH-1Z pylon fitting.** Fleet Readiness Center East calls it its first flight-certified metal AM part (another
+   source says it is not flight-critical); delivered to the H-1 fleet support team in early 2025. With the Trident
+   backshell, it is one of two whole flight parts in the catalog that fit FT-1 at full size. It is simple (a plate, a raised boss, two holes), so it
    is a clean check of flatness, hole size and position. The scale comes from a hand in a public-domain DVIDS
    photo (+-15 %).
 4. **MOXIE heat exchanger.** It flew to Mars, and its makers X-rayed it to check that no powder was left in the
