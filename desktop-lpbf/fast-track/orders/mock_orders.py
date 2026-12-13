@@ -97,6 +97,35 @@ VENDOR = {
     "MON1": "Digi-Key", "MON1b": "Machine Vision Direct", "MON2": "Thorlabs", "MON4": "Thorlabs", "MON6": "Labfacility",
     "MON8": "Pico Technology", "M5": "Doser line parts",
 }
+# 2026-12-13 (PR 294): the lines merged on 2026-12-12 (#408's table, #409's bench and fixturing, and #412's safety kit
+# as trimmed for a sealed Class 1 machine), with the sellers and lead times that pareto/front/ftlib.py gives them
+# (KIT, FIXTURING, NEW_VENDORS). Without them, lines() matched their vendor strings and fell back to McMaster, which
+# put Uline's, Global Industrial's and the others' lines in McMaster's FT-0 box and made it a purchase order.
+VENDOR.update({
+    "S10": "Thorlabs", "S11": "Uline", "S13": "Uline", "S14": "Uline", "S15": "Global Industrial", "S16": "Uline",
+    "S17": "Global Industrial", "S18": "PartsSource", "S19": "Safety Emporium", "S20": "McMaster (dust vacuum)",
+    "S21": "Uline", "S22": "Uline", "S23": "JMAC Supply", "S24": "Uline", "S25": "Safety sign seller", "S26": "Uline",
+    "S27": "Uline", "S28": "Uline", "C6b": "80/20 Inc.", "H2c": "SendCutSend",
+    "B1": "Global Industrial", "B2": "OSH Cut (fixturing plates)", "B3": "McMaster", "B4": "McMaster",
+    "B5": "OSH Cut (fixturing plates)", "B6": "McMaster", "B7": "McMaster", "B8": "Woodcraft",
+    "B9": "OSH Cut (fixturing plates)", "B10": "80/20 Inc.",
+})
+for _k, _v in {   # the same values as ftlib.py's NEW_VENDORS (ftlib's own update still wins when it runs)
+    "Uline": ("US", (0, 1), (1, 3), "'ships today' (parts.csv S12-S16, S21-S28, read 2026-12-12); ground: estimate"),
+    "Global Industrial": ("US", (1, 5), (2, 5), "'Ships within 1 Business Day' (S15) and 'Ships in 5 Business Days' "
+                          "(S17's wires); ground: estimate"),
+    "PartsSource": ("US", (1, 5), (2, 5), "no stock text read: estimate"),
+    "Safety Emporium": ("US", (1, 5), (2, 5), "Met-L-X '1-3 business days'; the dustpan 'Usually Ships in 5 Business "
+                        "Days' (parts.csv S19)"),
+    "JMAC Supply": ("US", (1, 5), (2, 5), "no stock text (parts.csv S23): estimate"),
+    "Safety sign seller": ("US", (1, 3), (2, 5), "not chosen (parts.csv S25): estimate"),
+    "Woodcraft": ("Utah", (0, 1), (0, 2), "a stocked pack (parts.csv B8 on #409's branch): estimate"),
+    "OSH Cut (fixturing plates)": ("Spanish Fork UT", (3, 4), (0, 0), "OSH Cut Standard ships Thu Dec 17 for a Monday "
+                                   "order (lean/oshcut/lean_carts.csv), 3-4 business days; picked up in Spanish Fork "
+                                   "on the ship day (no transit)"),
+    "McMaster (dust vacuum)": V["McMaster"],
+}.items():
+    V.setdefault(_k, _v)
 # Lines bought later, on a date the build sets (#364): parts.csv line -> (the task it follows, working days after it,
 # why). Each is its own box, counted in the stage it upgrades once it is ordered, with no stage bar of its own.
 LATER = {"M5": ("FT-1 FIRST BARS", 2, "FT-1's planned upgrade (#354): ordered after FT-1T3's first bars and a bench day "
