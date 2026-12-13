@@ -1,6 +1,6 @@
 orc_path,bytes,sha256,repo_path,copies
-~/dal_hpc/runs/343-48943363625/env/module_list.txt,91,fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd,benchmarks/partial_kgfn/orc/results/env/module_list.txt,ORC only (the repo's .gitignore rule env/ kept it off the branch)
-~/dal_hpc/runs/343-48943363625/env/pip_freeze.txt,501,2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a,benchmarks/partial_kgfn/orc/results/env/pip_freeze.txt,ORC only (the repo's .gitignore rule env/ kept it off the branch)
+~/dal_hpc/runs/343-48943363625/env/module_list.txt,91,fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd,benchmarks/partial_kgfn/orc/results/env/module_list.txt,ORC; repo (this branch; fetched 2026-12-13 by the second ORC session; sha256 checked)
+~/dal_hpc/runs/343-48943363625/env/pip_freeze.txt,501,2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a,benchmarks/partial_kgfn/orc/results/env/pip_freeze.txt,ORC; repo (this branch; fetched 2026-12-13 by the second ORC session; sha256 checked)
 ~/dal_hpc/runs/343-48943363625/out/batch_check/logs/q2_seed0.log,1089,ba86844897e9e98a3b1975c0659cbeebcb891e5007ef3a0e11ea3d37b5213f25,benchmarks/partial_kgfn/orc/results/batch_check/logs/q2_seed0.log,ORC; repo (this branch)
 ~/dal_hpc/runs/343-48943363625/out/batch_check/logs/q2_seed1.log,1089,a3970c76791e7bcbd1e32ddf4e300a41a5d88c5f25b4df834149bafe69fbf88e,benchmarks/partial_kgfn/orc/results/batch_check/logs/q2_seed1.log,ORC; repo (this branch)
 ~/dal_hpc/runs/343-48943363625/out/batch_check/logs/q2_seed10.log,1091,3c39120bbd361922d9ddc6f8dd98de6bc1d7442d9e45123d012c9aa2a81ad40c,benchmarks/partial_kgfn/orc/results/batch_check/logs/q2_seed10.log,ORC; repo (this branch)

@@ -98,10 +98,11 @@ fitted noise (PR 381, 7f28d956).
   that resample the same seeds for every method; differences are paired per seed.
 - **Compute.** ORC's `m12` partition (`zen3`: AMD EPYC 7763), one core per run (one PyTorch
   thread), Slurm job arrays with one seed per task. Python 3.12.2, torch 2.15.0+cpu, BoTorch
-  0.17.2, GPyTorch 1.15.2, Pyro 1.9.2, SciPy 1.18.1, NumPy 2.5.5. The environment lock
-  (`env/pip_freeze.txt`) stayed on ORC: the repo's `.gitignore` rule `env/` kept
-  `results/env/` off this branch (found on 2026-12-12 by the integration run, which then
-  exempted that folder).
+  0.17.2, GPyTorch 1.15.2, Pyro 1.9.2, SciPy 1.18.1, NumPy 2.5.5. The environment lock is
+  [`results/env/`](results/env/) (`pip_freeze.txt`, `module_list.txt`). The repo's `.gitignore`
+  rule `env/` first kept it off this branch; the integration run exempted the folder on
+  2026-12-12, and the second ORC session fetched both files on 2026-12-13, with sha256 matching
+  `MANIFEST.csv`.
 
 ## Step 3: batches with MC pending points vs. fantasy models
 
@@ -526,14 +527,15 @@ Slurm jobs, all on `m12` (`zen3`), no QOS, each task with its `PROVENANCE.json`:
 
 Every job ran from a snapshot of `benchmarks/` at a pushed commit of this branch
 (`git archive`, unpacked on ORC with the commit in a `COMMIT` file), so later commits never
-changed a queued job. The environment lock (`env/pip_freeze.txt`, `env/module_list.txt`) is on
-ORC only; see "Compute" above.
+changed a queued job. The environment lock (`env/pip_freeze.txt`, `env/module_list.txt`) is in
+[`results/env/`](results/env/); see "Compute" above.
 
 ## Data
 
-Every file this run wrote under `out/` in its ORC folder has a copy with a matching sha256 on
-this branch, under [`results/`](results/). The two files under `env/` do not: `fetch.sh` copied
-them to `results/env/`, but the repo's `.gitignore` rule `env/` kept them out of the commit. [`results/MANIFEST.csv`](results/MANIFEST.csv)
+Every file this run wrote under `out/` and `env/` in its ORC folder has a copy with a matching
+sha256 on this branch, under [`results/`](results/). The two `env/` files came last: the repo's
+`.gitignore` rule `env/` kept them out of the first commit, and the second ORC session fetched
+them on 2026-12-13. [`results/MANIFEST.csv`](results/MANIFEST.csv)
 lists each file's ORC path, size, sha256 and repo path; [`fetch.sh`](fetch.sh) checked every sum
 after the transfer, and checked that no file names the ORC user. Per folder
 ([`data_table.py`](data_table.py); the digest is the sha256 of the folder's sorted
@@ -541,7 +543,7 @@ after the transfer, and checked that no file names the ORC user. Per folder
 
 | folder on ORC (`~/dal_hpc/runs/343-48943363625/`) | files | size | sha256 digest (first 16 hex) | copies |
 |---|---|---|---|---|
-| `env` | 2 | 0.00 MB | `ae1f03fdaaf36de1` | ORC only (dropped by `.gitignore`) |
+| `env` | 2 | 0.00 MB | `ae1f03fdaaf36de1` | ORC; repo (this branch, since 2026-12-13) |
 | `out` | 1 | 0.00 MB | `b76bfd0dfc9a55d0` | ORC; repo (this branch) |
 | `out/batch_check` | 336 | 0.91 MB | `caa6308f051d652b` | ORC; repo (this branch) |
 | `out/grad_check` | 7 | 0.04 MB | `5cb948f71ab1c95e` | ORC; repo (this branch) |
@@ -568,14 +570,13 @@ after the transfer, and checked that no file names the ORC user. Per folder
 | `out/wilson` | 96 | 0.26 MB | `4f393ed4481501c9` | ORC; repo (this branch) |
 | `out/wilson_logmax` | 72 | 0.21 MB | `2febf08ef234d920` | ORC; repo (this branch) |
 | `out/wilson_smoke` | 4 | 0.01 MB | `a7f553159c379aa5` | ORC; repo (this branch) |
-| **total** | 7011 | 44.6 MB | `MANIFEST.csv` sha256 `b3cf27c7d04ae9f1` (1.72 MB, before the `env` rows were corrected) | 2 files only on ORC (`env`) |
+| **total** | 7011 | 44.6 MB | `MANIFEST.csv` sha256 `b3cf27c7d04ae9f1` (1.72 MB, before the `env` rows were corrected) | none only on ORC |
 
 Only on ORC, and not needed to reuse the results:
 
 | what | size | why there is no copy |
 |---|---|---|
 | `venv/` | 1.2 GB | the Python environment; `orc.sh setup` rebuilds it with the pinned versions |
-| `env/pip_freeze.txt`, `env/module_list.txt` | 592 bytes | the environment lock; `.gitignore` kept it off this branch (sha256 in `MANIFEST.csv`) |
 | `code/` | 296 MB, 15 snapshots | `git archive` of `benchmarks/` at pushed commits of this branch (the jobs table's `code` column) |
 | `floor_check.py` | under 1 kB | the copy run on the login node; [`floor_check.py`](floor_check.py) here is the same file with its recorded output added as a docstring |
 | `pack.tgz`, `sums.txt` | 11 MB, 0.8 MB | the last transfer's tarball and checksums |
