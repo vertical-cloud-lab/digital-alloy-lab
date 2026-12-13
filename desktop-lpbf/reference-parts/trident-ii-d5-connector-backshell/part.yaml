@@ -1,0 +1,133 @@
+slug: trident-ii-d5-connector-backshell
+part: Trident II D5 connector backshell (assumed 38999 size 13 straight backshell)
+catalog_id: trident-ii-d5-connector-backshell
+generated_utc: '2026-12-13T03:46:58Z'
+fidelity:
+  grade: D
+  reason: only the 'about an inch across' size and the aluminum alloy are published (S1); everything else is a plausible
+    standard backshell shape.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal powder-bed AM
+material: Aluminum alloy (AlSi10Mg stand-in)
+sources:
+  S1:
+    title: 'Big Time Savings on Small Part: First 3-D printed component flies on U.S. Navy''s Trident II D5 missile'
+    org: Lockheed Martin
+    date: '2016-03-18'
+    url: https://news.lockheedmartin.com/2016-03-18-Big-Time-Savings-on-Small-Part-First-3-D-printed-Component-Flies-on-U-S-Navys-Trident-II-D5-Missile
+    license: copyrighted, cited only
+    used_for: 'text: ''about an inch across'', aluminum alloy, protects cable connectors in the missile'
+  S2:
+    title: MIL-DTL-38999 Series III circular connector, shell size 13 (generic envelope)
+    org: US DoD / connector industry
+    date: n/a
+    url: https://quicksearch.dla.mil/
+    license: standard (dimensions used as order-of-magnitude only; no drawing copied)
+    used_for: rear accessory thread about 0.8125-20 UNEF and shell OD about 21 mm for size 13 (assumption, not from
+      S1)
+dimensions:
+  overall_dia:
+    value: 25.4
+    unit: mm
+    source: S1 'about an inch across' (stated)
+    uncertainty: +-3 mm
+    note: taken as the largest diameter
+  thread_major:
+    value: 20.6
+    unit: mm
+    source: 'assumed connector series: 38999 size 13 rear thread 0.8125-20 UNEF (S2, assumption)'
+    uncertainty: +-1 mm
+  ring_len:
+    value: 9.0
+    unit: mm
+    source: 'est.: coupling ring depth'
+    uncertainty: +-2 mm
+  body_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: straight backshell'
+    uncertainty: +-6 mm
+  neck_od:
+    value: 15.0
+    unit: mm
+    source: est.
+    uncertainty: +-2 mm
+  cable_bore:
+    value: 7.0
+    unit: mm
+    source: 'est.: 7 mm wire bundle'
+    uncertainty: +-1.5 mm
+  wall:
+    value: 1.2
+    unit: mm
+    source: 'est.: thinnest wall of a printed aluminum shell'
+    uncertainty: unknown
+  clamp_od:
+    value: 19.0
+    unit: mm
+    source: 'est.: strain-relief clamp saddle'
+    uncertainty: +-3 mm
+  clamp_len:
+    value: 7.0
+    unit: mm
+    source: est.
+    uncertainty: +-2 mm
+  screw_hole:
+    value: 2.2
+    unit: mm
+    source: 'est.: M2.5 clearance for the saddle screws'
+    uncertainty: unknown
+plausible_features:
+- 'every feature: coupling ring, tapered body, neck, saddle clamp and its screw hole'
+- the connector series (38999 size 13)
+pins_down:
+- the part is about 25 mm across, so it fits FT-1's D40 or T3 plates at full size
+still_guessed:
+- the real shape, thread, keying, cable bore, wall thickness and length
+model:
+  bbox_mm:
+  - 25.485
+  - 25.485
+  - 30.023
+  volume_mm3: 6661.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 17.8
+  stl_triangles: 3148
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4331
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 25.4
+      - 30.0
+      height_mm: 25.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5906
+      up_axis: x
+      footprint_dia_mm: 37.53
+      height_mm: 25.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.5542
+      up_axis: y
+      footprint_dia_mm: 37.53
+      height_mm: 25.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5906
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.591x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: trident-ii-d5-connector-backshell.step
+  stl: trident-ii-d5-connector-backshell.stl
+  render: render.png
+section_suggestion: the backshell split along its axis, one 12.7 mm-tall half at full size, flat on the D40 plate
+  (15 mm builds)

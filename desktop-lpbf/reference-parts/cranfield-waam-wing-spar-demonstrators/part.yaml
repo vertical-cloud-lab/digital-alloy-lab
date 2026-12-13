@@ -1,0 +1,121 @@
+slug: cranfield-waam-wing-spar-demonstrators
+part: Cranfield WAAM titanium wing spar demonstrator (1.2 m)
+catalog_id: cranfield-waam-wing-spar-demonstrators
+generated_utc: '2026-12-13T03:53:57Z'
+fidelity:
+  grade: D
+  reason: only the lengths (1.2 m titanium, over 2.5 m aluminum) are stated (S1); the I-section with ribs is a plausible
+    shape tuned to about 20 kg (S2, unverified).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire + arc DED)
+material: Ti-6Al-4V (titanium part); aluminum for the 2.5 m part (not drawn)
+sources:
+  S1:
+    title: WAAMMat
+    org: Cranfield University
+    date: unknown
+    url: https://www.cranfield.ac.uk/case-studies/waammat
+    license: copyrighted, cited only
+    used_for: 'stated lengths: 1.2 m titanium and over 2.5 m aluminum demonstrators'
+  S2:
+    title: Wire + Arc Additive Manufacturing (review) and WAAM3D article
+    org: Materials Science and Technology (Taylor & Francis); Metal AM magazine
+    date: '2016'
+    url: https://www.tandfonline.com/doi/full/10.1179/1743284715Y.0000000073
+    license: copyrighted, cited only
+    used_for: 1.2 m, 20 kg Ti-6Al-4V fast-jet wing spar (via search summary, unverified)
+dimensions:
+  length:
+    value: 1200.0
+    unit: mm
+    source: S1 (stated 1.2 m)
+    uncertainty: +-30 mm
+  web_h:
+    value: 200.0
+    unit: mm
+    source: est.
+    uncertainty: +-60 mm
+  web_t:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  flange_w:
+    value: 100.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 mm
+  flange_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: tuned so mass is about 20 kg'
+    uncertainty: +-3 mm
+  rib_pitch:
+    value: 100.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 mm
+  rib_t:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  rib_h:
+    value: 60.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+plausible_features:
+- 200 mm web, 100 mm flanges, stiffener ribs every 100 mm
+- the over-2.5 m aluminum spar is not drawn
+pins_down:
+- 1.2 m length of the titanium demonstrator; about 20 kg reported
+still_guessed:
+- cross-section, rib layout, taper
+model:
+  bbox_mm:
+  - 1200.0
+  - 100.0
+  - 200.0
+  volume_mm3: 4484160.0
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 11972.7
+  stl_triangles: 428
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.09
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 1200.0
+      - 200.0
+      height_mm: 100.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0297
+      up_axis: z
+      footprint_dia_mm: 1204.16
+      height_mm: 200.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0173
+      up_axis: z
+      footprint_dia_mm: 1204.16
+      height_mm: 200.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.09
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.09x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: cranfield-waam-wing-spar-demonstrators.step
+  stl: cranfield-waam-wing-spar-demonstrators.stl
+  render: render.png
+section_suggestion: a 100 mm long, 1:5 scale spar section (20 mm flanges, 40 mm web) on the T3 plate; the full-size
+  web does not fit

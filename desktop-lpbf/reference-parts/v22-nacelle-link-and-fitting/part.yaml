@@ -1,0 +1,136 @@
+slug: v22-nacelle-link-and-fitting
+part: V-22 Osprey nacelle link and fitting assembly (titanium)
+catalog_id: v22-nacelle-link-and-fitting
+generated_utc: '2026-12-13T03:50:58Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 name the assembly and its role only; no dimension, drawing or usable photo was reviewed (the
+    NAVAIR photo page returned HTTP 403).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder-bed AM (process not stated)
+material: Titanium (Ti-6Al-4V assumed)
+sources:
+  S1:
+    title: NAVAIR marks first flight with 3-D printed, safety-critical parts
+    org: DSIAC (reprint of US Navy article)
+    date: '2016-08-02'
+    url: https://dsiac.dtic.mil/articles/navair-marks-first-flight-with-3-d-printed-safety-critical-parts
+    license: US-gov public domain (Navy release)
+    used_for: 'names the assembly: one of four that attach the engine nacelle to the primary wing structure; titanium;
+      no dimensions'
+  S2:
+    title: NAWCAD members enable Osprey flight with 3D-printed parts
+    org: Joint Base McGuire-Dix-Lakehurst (US DoD)
+    date: '2016'
+    url: https://www.jbmdl.jb.mil/News/Article-Display/Article/883173/nawcad-members-enable-osprey-flight-with-3d-printed-parts/
+    license: US-gov public domain
+    used_for: printed at NAWCAD Lakehurst; link and fitting assembly
+dimensions:
+  link_len:
+    value: 180.0
+    unit: mm
+    source: 'est.: nacelle-to-wing tension/compression link'
+    uncertainty: +-60 mm
+  link_od:
+    value: 26.0
+    unit: mm
+    source: est.
+    uncertainty: +-8 mm
+  link_bore:
+    value: 14.0
+    unit: mm
+    source: 'est.: hollow link'
+    uncertainty: +-6 mm
+  eye_od:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+  eye_w:
+    value: 22.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  pin:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+  fit_l:
+    value: 110.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 mm
+  fit_w:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-25 mm
+  fit_h:
+    value: 55.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  fit_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  bolt:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+plausible_features:
+- a hollow link with an eye at each end and a base-plate fitting with two clevis ears
+- all dimensions and the pin and bolt layout
+pins_down:
+- it is one of four link-and-fitting assemblies attaching the V-22 engine nacelle to the wing; titanium
+still_guessed:
+- every dimension
+model:
+  bbox_mm:
+  - 285.024
+  - 70.0
+  - 75.03
+  volume_mm3: 208502.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 556.7
+  stl_triangles: 3380
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1571
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 285.0
+      - 75.0
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1236
+      up_axis: z
+      footprint_dia_mm: 289.71
+      height_mm: 75.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0718
+      up_axis: z
+      footprint_dia_mm: 289.71
+      height_mm: 75.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1571
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.157x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: v22-nacelle-link-and-fitting.step
+  stl: v22-nacelle-link-and-fitting.stl
+  render: render.png
+section_suggestion: the clevis end of the link (one 40 mm eye with 40 mm of tube) at full size on the T3 plate

@@ -1,0 +1,109 @@
+slug: qinetiq-a109-air-data-boom-hinge
+part: QinetiQ AW109 air-data boom hinge (recycled titanium)
+catalog_id: qinetiq-a109-air-data-boom-hinge
+generated_utc: '2026-12-13T03:49:00Z'
+fidelity:
+  grade: D
+  reason: S1 has photos but no dimensions or drawing, and sources disagree on hinge versus bracket; the shape is
+    a plausible three-knuckle hinge base.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Titanium recovered from decommissioned aircraft (98 % recycled); Ti-6Al-4V assumed
+sources:
+  S1:
+    title: UK pioneers 3D printing of aircraft parts using recycled titanium
+    org: QinetiQ
+    date: 2026-02
+    url: https://www.qinetiq.com/en/news/uk-pioneers-3d-printing-of-aircraft-parts-using-recycled-titanium
+    license: copyrighted, cited only
+    used_for: photos only, no dimensions; titanium recovered from decommissioned aircraft, 98 % recycled
+dimensions:
+  base_l:
+    value: 60.0
+    unit: mm
+    source: 'est.: small hinge bracket'
+    uncertainty: +-20 mm
+  base_w:
+    value: 30.0
+    unit: mm
+    source: est.
+    uncertainty: +-10 mm
+  base_t:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5 mm
+  knuckle_od:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-4 mm
+  pin_dia:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: +-1.5 mm
+  knuckle_w:
+    value: 9.0
+    unit: mm
+    source: 'est.: each of 3 knuckles'
+    uncertainty: +-3 mm
+  bolt:
+    value: 4.5
+    unit: mm
+    source: est.
+    uncertainty: +-1 mm
+plausible_features:
+- base plate with four bolt holes and two outer knuckles with a pin bore (the middle leaf is not drawn)
+- all dimensions
+pins_down:
+- titanium, hinge part of an air-data boom on an AW109 helicopter
+still_guessed:
+- everything geometric; hinge versus bracket
+model:
+  bbox_mm:
+  - 60.014
+  - 30.01
+  - 18.015
+  volume_mm3: 10080.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 26.9
+  stl_triangles: 2028
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6111
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 60.0
+      - 30.0
+      height_mm: 18.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5496
+      up_axis: z
+      footprint_dia_mm: 65.13
+      height_mm: 18.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3412
+      up_axis: y
+      footprint_dia_mm: 60.96
+      height_mm: 30.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6111
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.611x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: qinetiq-a109-air-data-boom-hinge.step
+  stl: qinetiq-a109-air-data-boom-hinge.stl
+  render: render.png
+section_suggestion: the whole hinge base at full size (60 x 30 mm base) on the T3 plate, knuckles trimmed to 11
+  mm tall
