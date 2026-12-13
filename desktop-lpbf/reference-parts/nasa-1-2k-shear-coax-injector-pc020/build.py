@@ -174,8 +174,8 @@ part = Part(
    the faceplate); sizes are estimates.
 5. This is also the injector in NASA's 2013 "one-piece" release (S3); that catalog row was merged into this one on 2026-12-13.
 """,
-    section_suggestion="a 25 mm-diameter, 15 mm-tall face core holding the 12-element inner ring with posts and "
-                       "plenum, on the D25 sleeve or D40 plate",
+    section_suggestion="a 35.8 mm-diameter, 15 mm-tall face core holding the 12-element inner ring (14.5 mm radius) "
+                       "with posts and plenum, on the D40 plate (print/face-core-36mm.stl)",
     print_note="""
 At 66 mm across and about 70 mm long the injector fits FT-1 only at about 0.23 scale (D40). Full-size options:
 - **Face core:** the central 35 mm of the face, 15 mm tall, with the 12-element inner ring (2.2 mm posts,

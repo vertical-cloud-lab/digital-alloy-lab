@@ -1,7 +1,7 @@
 slug: nasa-1-2k-shear-coax-injector-pc020
 part: NASA MSFC 1.2K lbf LOX/GH2 shear-coax workhorse injector, AM (PC020B/C), 32 elements
 catalog_id: nasa-1-2k-shear-coax-injector-pc020
-generated_utc: '2026-12-13T05:47:47Z'
+generated_utc: '2026-12-13T07:32:03Z'
 fidelity:
   grade: C
   reason: face diameter (2.25 in) and element count are stated in S1 Table 1; the outline, ring pattern, posts and
@@ -156,9 +156,9 @@ still_guessed:
 - port sizes
 model:
   bbox_mm:
-  - 66.125
-  - 66.1
-  - 71.823
+  - 66.0
+  - 65.975
+  - 71.8
   volume_mm3: 66152.1
   valid_solid: true
   mass_g_in_original_material: 558.3
@@ -200,8 +200,8 @@ files:
   step: nasa-1-2k-shear-coax-injector-pc020.step
   stl: nasa-1-2k-shear-coax-injector-pc020.stl
   render: render.png
-section_suggestion: a 25 mm-diameter, 15 mm-tall face core holding the 12-element inner ring with posts and plenum,
-  on the D25 sleeve or D40 plate
+section_suggestion: a 35.8 mm-diameter, 15 mm-tall face core holding the 12-element inner ring (14.5 mm radius)
+  with posts and plenum, on the D40 plate (print/face-core-36mm.stl)
 committed_images:
 - file: ref-nasa-2013-printed-injector.jpg
   source: S3

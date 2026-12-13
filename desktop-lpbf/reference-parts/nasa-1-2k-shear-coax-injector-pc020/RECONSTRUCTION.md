@@ -76,13 +76,13 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Model and FT-1
 
-- Bounding box 66.1 × 66.1 × 71.8 mm, volume 66.2 cm³ (558.3 g in IN625 by handbook density; 176.6 g in AlSi10Mg), valid solid: True.
+- Bounding box 66.0 × 66.0 × 71.8 mm, volume 66.2 cm³ (558.3 g in IN625 by handbook density; 176.6 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.227x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.167 (up axis y, height 65.97 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.227 (up axis y, height 65.97 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.227 (up axis y, height 65.97 mm)
 - Fine features: smallest wall 0.136 mm at 0.227 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.35 mm full size: BELOW FT-1's resolution (< 0.4 mm, est.); smallest channel/hole 0.0796 mm at 0.227 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
-- Full-size section that fits: a 25 mm-diameter, 15 mm-tall face core holding the 12-element inner ring with posts and plenum, on the D25 sleeve or D40 plate
+- Full-size section that fits: a 35.8 mm-diameter, 15 mm-tall face core holding the 12-element inner ring (14.5 mm radius) with posts and plenum, on the D40 plate (print/face-core-36mm.stl)
 
 ## Printing it on FT-1
 
