@@ -7,7 +7,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 
 | File | What it is |
 |---|---|
-| [`io-list.csv`](io-list.csv) | 75 signals: device, signal, type, level, connector and pin, from, to, owner, status, source |
+| [`io-list.csv`](io-list.csv) | 76 signals: device, signal, type, level, connector and pin, from, to, owner, status, source |
 | [`power-budget.csv`](power-budget.csv) | every load with its supply, typical and maximum power, and the circuit totals |
 | [`make_tables.py`](make_tables.py) | writes both CSVs from one source and checks the totals |
 | [`diagrams/`](diagrams/) | `interlock-ladder`, `power-single-line`, `signal-flow` (PNG and SVG), drawn by [`draw.py`](diagrams/draw.py) with schemdraw |
@@ -288,8 +288,10 @@ and the box at +13 mbar, so every joint leaks argon out, not air in. The two arg
 - **ARGON_LOW**'s needle valve is the bleed. Set at `bleed_Lpm` (2 L/min), it runs all the time after the purge. It
   holds 9-48 ppm O₂ (a tight box to the worst gap in `loop.py`'s leak budget). On its own it would leave the powder's
   water at 32-117 ppm, a −42 to −53 °C frost point. The dryer, a 3A molecular-sieve column on the blower's outlet,
-  takes that to 2-3 ppm. A dew-point transmitter on the sample line would show it; it isn't wired to the Pi yet. The
-  O₂ start (1000 ppm) and trip (1500 ppm) thresholds don't change.
+  takes that to 2-3 ppm. A dew-point transmitter on the sample line shows it (io-list G-13, MCC 128 ch 5,
+  `h2o_fp_C` in the log). While armed, a frost point over `h2o_warn_fp_C` (−62 °C, about 10 ppm) logs H2O_HIGH. It
+  is a warning, not an interlock, until A/B builds set a limit. The O₂ start (1000 ppm) and trip (1500 ppm)
+  thresholds don't change.
 - **BLOWER** is a ninth relay output on GPIO 6, the last free pin (`io-list.csv` G-10). Its coil is fed through K4's
   NO1, like the argon valves, and through the box pressure switch (G-12). So the room O₂ alarm stops it, and so does a
   box that can't hold +2 mbar (a hose off, the lid open), without the Pi. With no GPIO left, the two switches reach
@@ -302,7 +304,7 @@ vent's +5 mbar: no flow over the bed, but nothing hot is in air. The Pi's watchd
 the argon. A room O₂ alarm stops the blower and both argon valves in hardware, as before. The passive relief, the O₂
 interlocks and the room monitor are unchanged. The sim checks each case in `tests/test_loop.py`: a dead blower, a
 blocked loop, a hose off (which stops the blower before the supervisor acts), the room alarm, a blower dead before
-arming, the bleed-only and boost behavior, and the boost's hold and warning. The once-through rows of the option table remain the fallback, and
+arming, the bleed-only and boost behavior, the boost's hold and warning, and a spent dryer (H2O_HIGH). The once-through rows of the option table remain the fallback, and
 the purge never depends on the blower.
 
 ## 2. Interlocks
@@ -395,7 +397,7 @@ available fault current.
 | Owner | Rows | What |
 |---|---:|---|
 | SAFETY | 23 | the chain, its outputs into the laser, K3/K4, buttons, lamps, the room-O₂ cut-off, the door sign's relay K5, the loop's box pressure switch (option) |
-| PI | 23 | 8 relays (9 with the loop), 10 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128), camera, LEDs, the lit door sign, the loop's blower and flow switch (option, §1.6) |
+| PI | 24 | 8 relays (9 with the loop), 10 opto inputs, 4 thermocouples (MCC 134), 3 × 4-20 mA (MCC 128, 4 with the loop), camera, LEDs, the lit door sign, the loop's blower, flow switch and dew-point transmitter (option, §1.6) |
 | RTC | 8 | scan head link, LASERON, ANALOG OUT1, layer marker, /STOP, head status |
 | STANDALONE | 8 | two SOLO PIDs, two SSRs, the CN708, K2, heaters |
 | REC | 5 | photodiode, AE, laser power monitor, BUSY, the recorder |
@@ -410,7 +412,8 @@ available fault current.
 - opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
   ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the optional lit
   door sign's interlock relay, read only with `Config.door_sign = True`; one 16-channel opto board now);
-- with the loop, two contacts on spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK ch 3, BOX_P_OK ch 4.
+- with the loop, two contacts on spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK ch 3, BOX_P_OK ch 4;
+  and the dew-point transmitter's 4-20 mA on ch 5.
 
 The camera is the Pi HQ camera, which has no external trigger input (the Global Shutter camera has one). Layer images
 are taken in software after each spread and scan, when the bed is still.

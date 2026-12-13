@@ -58,7 +58,9 @@ def test_loop_build_runs_on_the_bleed(rig):
     assert after < 0.2 * once and rate < once        # once-through: the 27 L/min sheet, 5 L/min in the dwells
     assert r.m.io.out["BLOWER"] and r.w.blower_running and not r.m.io.out["ARGON"]
     assert s["layers_done"] == 30
-    assert not [e for e in r.log.events if e["kind"] == "warning" and e["code"] in ("LOOP_FLOW", "BOOST_LONG")]
+    assert not [e for e in r.log.events if e["kind"] == "warning" and e["code"] in ("LOOP_FLOW", "BOOST_LONG",
+                                                                                   "H2O_HIGH", "H2O_SIGNAL")]
+    assert r.w.h2o < 5.0                                 # the dryer holds the powder's water to a few ppm
 
 
 def test_boost_cycles_in_a_leakier_box(rig):
@@ -126,6 +128,25 @@ def test_boost_holds_each_state_and_warns_when_long(rig):
     warn = [e for e in r.log.events if e["code"] == "BOOST_LONG"]
     assert len(warn) == 1 and warn[0]["kind"] == "warning"
     assert [e["code"] for e in r.log.events].count("BOOST") == 2
+
+
+def test_dryer_spent_warns_and_the_build_goes_on(rig):
+    # Edison's review: a dew-point transmitter on the sample line shows whether the dryer works. A spent dryer lets the
+    # powder's water climb; that is a warning (H2O_HIGH), not a fault, until A/B builds set a limit
+    cfg = loop_cfg()
+    cfg.gas.h2o_src_mL_min = 1.0                         # a wet build, so the climb shows within the test's layers
+    r = run_with(rig, 3, lambda w: setattr(w, "dryer_spent", True), n=30, cfg=cfg)
+    assert r.summary["result"] == "complete", r.summary["fault"]
+    warn = [e for e in r.log.events if e["kind"] == "warning" and e["code"] == "H2O_HIGH"]
+    assert len(warn) == 1 and "dryer" in warn[0]["text"]
+    assert r.w.h2o > 10.0
+
+
+def test_frost_point_round_trip():
+    from ftctl.config import frost_point_C, ppm_at_frost_point
+    for ppm, fp in ((1.0, -77.1), (5.0, -66.5), (10.0, -61.6), (100.0, -43.4)):   # loop.py's Murphy & Koop: -77.2,
+        assert abs(frost_point_C(ppm) - fp) < 0.2                                  # -66.6, -61.6, -43.4
+        assert abs(ppm_at_frost_point(frost_point_C(ppm)) - ppm) < 1e-6 * ppm + 1e-9
 
 
 def run_with(rig, hook_layer, fn, n=8, cfg=None):

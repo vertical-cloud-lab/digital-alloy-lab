@@ -44,6 +44,8 @@ FAULTS = {
     "blower": ("the loop's blower stops (--loop)", lambda w: setattr(w, "blower_failed", True)),
     "loop_blocked": ("no flow across the nozzle with the blower on (--loop)", lambda w: setattr(w, "loop_blocked", True)),
     "hose_off": ("a loop hose comes off: the box open to the room (--loop)", lambda w: setattr(w, "hose_off", True)),
+    "dryer": ("the loop's dryer is spent: water climbs, H2O_HIGH warns (--loop)",
+              lambda w: setattr(w, "dryer_spent", True)),
 }
 
 

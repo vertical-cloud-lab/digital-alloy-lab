@@ -18,7 +18,7 @@ import math
 import random
 from typing import Callable, Dict, List, Optional, Set
 
-from ..config import Config
+from ..config import Config, frost_point_C
 from ..scanprog import layer_time
 from .interfaces import ANALOG, INPUTS, OUTPUTS, Axis, Camera, HeaterZone, IoNode, Laser, Machine, ScanCard
 
@@ -49,6 +49,8 @@ class SimWorld:
         self.loop_blocked = False          # fault injection: no flow across the nozzle with the blower on (a shut
         #                                    valve, a blinded HEPA)
         self.hose_off = False              # fault injection: a loop hose off: the box open to the room through it
+        self.dryer_spent = False           # fault injection: the dryer's sieve is saturated: it passes water through
+        self.h2o = g.air_h2o_ppm           # the box's water, ppm(v)
         # heat
         self.room_C = room_C
         self.box_C = room_C
@@ -192,6 +194,14 @@ class SimWorld:
                 self.trace_cell_air_s += dt            # time the trace cell spent in near-air (shortens its life)
         tau = g.pct_t90_s / math.log(10.0)
         self.o2_pct_reading += (self.o2 / 1e4 - self.o2_pct_reading) * (1.0 - math.exp(-dt / tau))
+        # water (#426), mixed as the O2 is: the argon's and the in-leak's, the powder's and the box's own (a constant
+        # source), and, while the blower moves the loop's flow, the dryer returning it at its outlet
+        q_dry = g.loop_flow_Lpm if (self.blower_running and not self.loop_blocked and not self.dryer_spent) else 0.0
+        q_h = q + q_dry
+        if q_h > 0:
+            css = (q_ar * g.argon_h2o_ppm + q_air * g.air_h2o_ppm + g.h2o_src_mL_min * 1e3 + q_dry * g.dryer_out_ppm) / q_h
+            k = q_h / 60.0 / (g.mixing_factor * g.box_volume_L)
+            self.h2o = css + (self.h2o - css) * math.exp(-k * dt)
 
     def _heat(self, t0, t1, dt):
         th = self.cfg.thermal
@@ -513,7 +523,9 @@ class SimIo(IoNode):
         nan = float("nan")
         return {"o2_ppm": nan if "o2_ppm" in w.loops_broken else min(w.o2_reading, w.cfg.gas.analyzer_range_ppm),
                 "o2_pct": nan if "o2_pct" in w.loops_broken else w.o2_pct_reading,
-                "room_o2_pct": nan if "room_o2_pct" in w.loops_broken else w.room_o2_pct}
+                "room_o2_pct": nan if "room_o2_pct" in w.loops_broken else w.room_o2_pct,
+                "h2o_fp_C": (frost_point_C(w.h2o) if w.cfg.gas.loop and "h2o_fp_C" not in w.loops_broken
+                             else nan)}       # the dew-point transmitter comes with the loop
 
 class SimCamera(Camera):
     def __init__(self, world):

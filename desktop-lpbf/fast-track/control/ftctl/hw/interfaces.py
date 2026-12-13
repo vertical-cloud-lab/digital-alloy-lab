@@ -11,7 +11,8 @@ INPUTS = ("SAFETY_OK", "WATER_OK", "LID_CLOSED", "LASER_PS_ACTIVE", "LASER_EMISS
           "ROOM_O2_OK", "K1_ON", "SIGN_LIT", "LOOP_FLOW_OK", "BOX_P_OK")   # #426: BLOWER and the last two: the
           # recirculating loop (io-list.csv G-10 to G-12); with no loop fitted they read False and nothing reads them
 TEMPS = ("window", "beam_tube", "box_air", "stage")
-ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct")
+ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct", "h2o_fp_C")   # h2o_fp_C: the loop's dew-point transmitter (#426); NaN
+                                                           # without it
 
 
 class ScanCard(ABC):

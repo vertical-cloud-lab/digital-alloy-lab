@@ -27,7 +27,7 @@ to 100 ppm and the cool-down included.
 | I | B from a 180 L liquid cylinder | 19 | about $210 at 4 builds a month, $160 at 8 | $0 (rented) | about 1 week; EHS's O₂-deficiency review | as A | 138 std m³ in one vessel in the room, venting about 1.8 std m³ a day |
 | J | Partial recirculation with an ejector | 6-9 | 90-140 / 140-210 | $1,500-3,000 | 1-3 weeks | O₂ <6 ppm, H₂O 4-10 ppm | 26-38 L/min to the exhaust; no moving parts |
 | K | **The loop, with Becker's gas-tight side-channel blower and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,500-10,500** | blower: quote; the rest 1-2 weeks; after the first print | O₂ 9-48 ppm; H₂O 2-3 ppm with the dryer (32-117 without) | 2 L/min to the exhaust; see §3.4. A dust hazard analysis first (§3.6) |
-| L | **The loop, with a 24 V blower sealed in a can and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,500-10,000** | 2-3 weeks with a leak test; after the first print | as K | as K |
+| L | **The loop, with a 24 V blower sealed in a can and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,500-10,500** | 2-3 weeks with a leak test; after the first print | as K | as K |
 
 Prices are $16 (industrial) and $24 (UHP) per std m³: a size-300 cylinder on E&I's Airgas contract with a month's
 rental, and the delivery and hazmat charges shared by two cylinders (§5). The sourced range is $10-30. The full table
@@ -46,7 +46,7 @@ with every column, the exact ranges and the notes is [`../out/argon/options.md`]
 
 **Steady use: the recirculating loop (K or L), with a dryer.**
 - It cuts a build from about 19 std m³ to 1.1-1.7 and saves about $280-430 a build, so its $4,500-10,500 of parts pay
-  back in 10-38 builds.
+  back in 11-38 builds.
 - While the layers run, 2 L/min goes to the exhaust instead of 110.
 - The parts include a 3A molecular-sieve column on the whole flow and a dew-point transmitter (§3.3). Without the
   dryer the loop holds 32-117 ppm of water, 6-23 times the 5 ppm that Al LPBF has been run at. AlSi10Mg is the alloy
@@ -111,6 +111,8 @@ What fits:
     and a KF-50 Sub-D feedthrough for the motor's wires. The blower's corners don't fit a KF-50 or DN63 bore (the CAD,
     §6).
   - It has to be leak-tested, and a cheap turbo-blower kit can prove the can first.
+  - Its motor's whole input, 16-47 W, goes into the gas, which leaves the can at 41-68 °C. A second cooler coil after
+    the can (a second G11e) brings it to 31-42 °C before the dryer (`loop.md`, the dryer).
   - Inert's gloveboxes mount their blowers "inside an enclosure" on KF-40 ports in the same way.
 - **Senior Metal Bellows MB-602** (SM-B01): hermetic welded bellows, about 1 × 10⁻⁷ mbar·L/s of helium, and enough flow
   in one unit. It is quote only, over 300 W, and pulses.
@@ -130,8 +132,9 @@ Who uses what:
   its gas use once the loop is closed.
 
 Eight quote requests are drafted in [`quote-requests.md`](quote-requests.md): Becker, Senior, AMETEK Bison, Air
-Squared, Busch, EagleBurgmann, KNF/Fox/Anver, and a moisture transmitter from Vaisala or Michell. **None was sent.** Each needs a person's name and a lab reply address, which
-this run can't put into an outside service. Send Becker's and Senior's first.
+Squared, Busch, EagleBurgmann, KNF/Fox/Anver, and a moisture transmitter from Vaisala or Michell. **None was sent.**
+Each needs a person's name and a lab reply address, which this run can't put into an outside service. Send Becker's
+and Senior's first.
 
 ## 3. The loop (step 2)
 
@@ -202,7 +205,7 @@ At 2 L/min, O₂ sits at 9-48 ppm. The boost (the purge flow, through the same v
 | A hose comes off on the return side | the blower blows room air into the box: O2_HIGH within seconds, if the trace cell samples the blower's outlet (§3.1) | the laser off |
 | The supply or return is blocked | LOOP_FLOW_OK, and BOX_P_OK if the box is pulled down | the passive relief takes any rise |
 | The make-up fails open or shut | the vent's rotameter, the cylinder's pressure, O2_HIGH | as once-through today |
-| The dryer is spent | the dew-point transmitter (a warning; no interlock until A/B builds set a limit) | the build goes on; the next waits for a baked column |
+| The dryer is spent | the dew-point transmitter: `ftctl` logs H2O_HIGH over −62 °C frost point (about 10 ppm); no interlock until A/B builds set a limit | the build goes on; the next waits for a baked column |
 | A room O₂ alarm | the OX-6 drops K4, which closes both argon valves, the bleed's included, and now also the blower's relay coil | everything off; people leave |
 
 What changes for people:
@@ -230,16 +233,20 @@ whole trajectory are in [`../../../edison/ft-argon-loop-review/`](../../../ediso
 What it changed here:
 - **Water.** It put the undried loop's 32-117 ppm at 6-23 times the ≤5 ppm that Al LPBF has been run at (Cauwenbergh
   et al. 2019; US20230356330A1). AlSi10Mg is the alloy most prone to hydrogen porosity (Weiss et al. 2022). The loop
-  now has the dryer and the dew-point transmitter (§3.3; `parts.csv` G11k, G11l).
+  now has the dryer and the dew-point transmitter (§3.3; `parts.csv` G11k, G11l). `ftctl` reads the transmitter
+  and warns (H2O_HIGH) when the box's frost point passes −62 °C, about 10 ppm.
 - **The boost.** It asked for minimum on and off times (30-60 s) and a timer that flags a boost that can't recover
   (about 5 min). `ftctl` now holds each state for `boost_min_s` (30 s) and logs BOOST_LONG after `boost_warn_s`
   (300 s) (control §1.6, `tests/test_loop.py`).
 
-Where it misread the query:
+Where the design already answers it:
 - **Room O₂.** It asked that a room O₂ alarm close the bleed too. It already does. The bleed is ARGON_LOW's needle
   valve, and K4 closes both argon valves in hardware. The query only said the bleed stays on in the safe state.
 - **The HEPA's temperature.** It took the HEPA to see 63-97 °C. The return line cools the gas to 36-45 °C at the HEPA
   (§3.2), which the query didn't say.
+- **Pressure control.** It would rather control the make-up on pressure than run a fixed bleed. Here the vent's check
+  valve holds the pressure. Any leak big enough to drop the box under +2 mbar opens BOX_P_OK. That stops the blower
+  in hardware, and the laser too if it is armed (GAS_FLOW_LOST). A smaller leak shows as O₂, which the boost answers.
 
 What it asks for that isn't done here (§8):
 - **Combustible dust.** NFPA 484, with NFPA 652 and 654, asks for:
@@ -384,9 +391,10 @@ Until both exist, 2.5 m/s stands.
   - LOOP_FLOW_OK and BOX_P_OK reach the MCC 128 through dividers.
   - `argon_low_between_scans` drops the flow between scans once-through.
   - The boost holds each state for `boost_min_s` (30 s), and BOOST_LONG warns after `boost_warn_s` (300 s).
+  - The dew-point transmitter is io-list G-13 on MCC 128 channel 5. H2O_HIGH warns over `h2o_warn_fp_C` (−62 °C).
   - The I/O list has rows G-10 to G-12. The power budget lists the blower after the circuit totals: Becker's 600 W
     needs its own receptacle.
-  - `tests/test_loop.py` has 11 cases.
+  - `tests/test_loop.py` has 13 cases.
 - **`fast_track.py`:** the sourced prices and a line comparing the issue's options.
 - **The README:** the gas paragraphs.
 - **The gas module's CAD** draws the loop behind a flag: `ft_model.build("FT-1", bed="t3", gas_loop=True)`
@@ -424,9 +432,7 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_loop.py             # th
   - The box's real leak rate (the trace analyzer's first purge).
   - The sheet's return time after a flow switch.
   - Whether a canned blower's can holds a helium leak rate.
-- **The canned blower's heat.** A canned motor puts its whole input, about 40 W, into the gas. That is about 30 K at
-  110 L/min after the cooler. It needs an after-cooler or a finned can, as `research/sealed_movers.md` notes, and
-  `loop.py`'s cooler sizing doesn't include it.
+  - The canned blower's heat, 16-47 W from its efficiency, which sizes its after-cooler.
 - **The return-side hose** is caught by O2_HIGH (seconds), not by a switch. A second pressure switch at the blower's
   inlet would catch it in under a second.
 - **From Edison's review** (§3.6):
@@ -437,9 +443,8 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_loop.py             # th
   - the stricter O₂ logic;
   - the safe-state question.
 - **The dryer is sized, not proven.** Its 1 ppm outlet and 5 % working capacity are glovebox and textbook numbers. It
-  needs the dew-point transmitter, which isn't wired into `ftctl` yet. A water limit for AlSi10Mg needs A/B builds:
+  needs the dew-point transmitter, which `ftctl` only warns on for now. A water limit for AlSi10Mg needs A/B builds:
   the same bars with the loop and once-through, compared by density and CT.
-- **The loop's supply line isn't routed in the CAD** (§6), and the canned blower's after-cooler isn't drawn or
-  sized.
+- **The loop's supply line isn't routed in the CAD** (§6), and the canned blower's after-cooler isn't drawn.
 - **No prices for the dryer or the transmitter** were read. They are estimates, because the run's web search budget
   ran out.

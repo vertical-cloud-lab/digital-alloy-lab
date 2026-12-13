@@ -4279,7 +4279,22 @@
    0.1,
    1.0,
    2.0
-  ]
+  ],
+  "canned_blower": {
+   "heat_W": [
+    15.7,
+    46.9
+   ],
+   "out_C": [
+    41.0,
+    68.2
+   ],
+   "after_cooler_C": [
+    31.3,
+    41.9
+   ],
+   "after_cooler_Pa": 39
+  }
  },
  "argon_per_build": [
   {

@@ -25,7 +25,7 @@ import math
 from typing import Callable, Dict, Iterable, Optional
 
 from .clock import Clock
-from .config import Config
+from .config import Config, ppm_at_frost_point
 from .envelope import MAX_MODE, Envelope, EnvelopeError, Proposal, apply, copy_layer, part_names
 from .faults import Code, Fault
 from .field import check_layer as field_check_layer, check_program as field_check_program
@@ -186,6 +186,13 @@ class Supervisor:
             elif on and t - self._boost_t > limit:
                 self._warn("BOOST_LONG", f"the make-up boost has run {t - self._boost_t:.0f} s and O2 is still "
                                          f"{o2:.0f} ppm: a leak (a lid, a loop joint) or the trace O2 cell")
+        if self._makeup and self.armed:        # the dryer: a warning, not an interlock (Gas.h2o_warn_fp_C)
+            fp = s.get("h2o_fp_C", float("nan"))
+            if fp != fp:
+                self._warn("H2O_SIGNAL", "the dew-point transmitter reads nothing (its 4-20 mA loop below 3.6 mA)")
+            elif fp > g.h2o_warn_fp_C:
+                self._warn("H2O_HIGH", f"box frost point {fp:.1f} C, over {g.h2o_warn_fp_C:.1f} C (about "
+                                       f"{ppm_at_frost_point(fp):.0f} ppm of water): the dryer may be spent")
         if not self.outputs.get("BLOWER") or self._blower_t is None or t - self._blower_t < g.blower_spinup_s:
             self._flow_bad_since = None
             return
@@ -215,7 +222,7 @@ class Supervisor:
         self.log.sample(dict(
             t=t, state=self.sm.state.value, plate_C=s["plate_C"], block_C=s["block_C"],
             plate_out_pct=self.m.plate.output_pct(), block_out_pct=self.m.block.output_pct(), o2_ppm=s["o2_ppm"],
-            o2_pct=s["o2_pct"],
+            o2_pct=s["o2_pct"], h2o_fp_C=s.get("h2o_fp_C", float("nan")),
             room_o2_pct=s["room_o2_pct"], box_air_C=s["box_air"], window_C=s["window"], beam_tube_C=s["beam_tube"],
             stage_C=s["stage"], piston_mm=self.m.piston.position(), recoater_mm=self.m.recoater.position(),
             safety_ok=float(s["SAFETY_OK"]), laser_ps=float(s["LASER_PS_ACTIVE"]),

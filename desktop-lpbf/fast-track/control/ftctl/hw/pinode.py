@@ -34,7 +34,9 @@ IN_PINS = {"SAFETY_OK": 14, "LASER_PS_ACTIVE": 15, "LASER_EMISSION": 16, "LASER_
            "ROOM_O2_OK": 21, "WATER_OK": 2, "LID_CLOSED": 3, "K1_ON": 7,   # GPIO 7 needs dtoverlay=spi0-1cs
            "SIGN_LIT": 5}   # #412: the lit door sign's interlock relay (io-list S-17)
 TC_CHANNELS = {"window": 0, "beam_tube": 1, "box_air": 2, "stage": 3}      # MCC 134, type K
-MA_CHANNELS = {"o2_ppm": (0, 0.0, 10_000.0), "o2_pct": (1, 0.0, 25.0), "room_o2_pct": (2, 0.0, 25.0)}  # MCC 128
+MA_CHANNELS = {"o2_ppm": (0, 0.0, 10_000.0), "o2_pct": (1, 0.0, 25.0), "room_o2_pct": (2, 0.0, 25.0),  # MCC 128
+               "h2o_fp_C": (5, -80.0, 20.0)}   # #426: the loop's dew-point transmitter, 4-20 mA = -80 to +20 C frost
+                                               # point (io-list G-13); NaN (an open loop) when it isn't fitted
 # #426: the loop's two switches have no GPIO left, so each 24 V contact reaches a spare MCC 128 channel through a
 # 33k/10k divider (24 V -> 5.6 V; open -> 0 V): high = closed (io-list G-11, G-12)
 DI_CHANNELS = {"LOOP_FLOW_OK": 3, "BOX_P_OK": 4}

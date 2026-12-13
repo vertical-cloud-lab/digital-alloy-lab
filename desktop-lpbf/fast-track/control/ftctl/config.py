@@ -45,6 +45,14 @@ class Gas:
                                         # make it chatter (Edison's review of the loop: 30-60 s)
     boost_warn_s: float = 300.0         # a warning if the boost has run this long: a leak or a sensor fault (the
                                         # review's recovery timer; a warning, since the O2 interlock is unchanged)
+    # #426: the loop's dryer (a 3A molecular-sieve column on the blower's outlet, parts.csv G11k) and its dew-point
+    # transmitter (G11l, io-list G-13). The box's water is a warning, not an interlock, until A/B builds set a limit.
+    h2o_warn_fp_C: float = -62.0        # frost point at the box's pressure: about 10 ppm, twice the <= 5 ppm Al LPBF
+                                        # has been run at (analysis/argon/loop.py §4)
+    argon_h2o_ppm: float = 3.0          # argon 5.0, supplier maximum (analysis/cfd/o2_budget.py)
+    air_h2o_ppm: float = 15_000.0       # room air at 50 % RH and 22 C at Provo (estimate)
+    h2o_src_mL_min: float = 0.14        # water vapor from the powder and the box during a build (loop.py: 0.06-0.36)
+    dryer_out_ppm: float = 1.0          # the column's outlet (glovebox purifiers: under 0.1 ppm at best, 1-2 in service)
     blower_spinup_s: float = 5.0        # LOOP_FLOW_OK is checked this long after the blower starts (estimate)
     flow_lost_s: float = 1.0            # LOOP_FLOW_OK may drop this long before GAS_FLOW_LOST (debounce; estimate)
 
@@ -358,6 +366,21 @@ class Config:
         if state == "FT-1V":
             return replace(self.for_bed("d40"), motion=self.motion.x_lsm100b(), scan_field=scan_field("FT-1V", "d40"))
         return replace(self, scan_field=scan_field(state, bed))
+
+
+P_BOX_KPA = 86.6                        # Provo's 85.6 kPa plus the box's ~+10 mbar (fast_track.P_PROVO_KPA)
+
+
+def frost_point_C(ppm: float, p_kpa: float = P_BOX_KPA) -> float:
+    """Frost point of ppm(v) water at p: Magnus over ice (Alduchov & Eskridge 1996), within 0.1 C of
+    analysis/argon/loop.py's Murphy & Koop line at -80 to -40 C."""
+    a = math.log(max(ppm, 1e-6) * 1e-6 * p_kpa * 1000.0 / 611.15)
+    return 272.55 * a / (22.452 - a)
+
+
+def ppm_at_frost_point(fp_C: float, p_kpa: float = P_BOX_KPA) -> float:
+    """The inverse: ppm(v) of water whose frost point at p is fp_C."""
+    return 611.15 * math.exp(22.452 * fp_C / (272.55 + fp_C)) / (p_kpa * 1000.0) * 1e6
 
 
 def perfect_mixing_minutes(gas: Gas, target_ppm: float, flow_Lpm: float | None = None) -> float:

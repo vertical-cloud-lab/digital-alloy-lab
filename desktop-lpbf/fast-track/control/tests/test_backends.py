@@ -206,7 +206,8 @@ def test_pi_node_over_tcp_with_mock_pins():
 
     f = MockFactory()
     volts = {0: 4.0 * 250 / 1000 + 0.05 * 250 / 1000 * 0, 1: 1.0, 2: 0.0,     # 4 mA = 0 ppm; 4 mA; 0 mA (open loop)
-             3: 24.0 * 10 / 43, 4: 0.0}                                    # #426: loop flow switch closed; box pressure switch open
+             3: 24.0 * 10 / 43, 4: 0.0,                                    # #426: loop flow switch closed; box pressure switch open
+             5: 6.88 * 250 / 1000}                                         # #426: 6.88 mA = -62 C frost point
     zone = Zone()
     node = PiIoNode(pin_factory=f, tc_reader=lambda ch: [41.0, 25.0, 38.5, -9999.0][ch],
                     volt_reader=lambda ch: volts[ch], zones={"plate": zone}, watchdog_s=0.6)
@@ -225,6 +226,7 @@ def test_pi_node_over_tcp_with_mock_pins():
         assert s["window"] == 41.0 and s["stage"] != s["stage"]  # open thermocouple -> NaN
         assert s["o2_ppm"] == 0.0 and s["room_o2_pct"] != s["room_o2_pct"]   # 0 mA -> NaN (broken loop)
         assert s["LOOP_FLOW_OK"] is True and s["BOX_P_OK"] is False         # 24 V through the divider; open
+        assert abs(s["h2o_fp_C"] - -62.0) < 0.01                               # the dew-point transmitter's scale
         pc.set("BLOWER", True)
         assert f.pin(OUT_PINS["BLOWER"]).state
         pc.set("BLOWER", False)

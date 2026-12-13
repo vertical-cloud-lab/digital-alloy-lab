@@ -195,7 +195,8 @@ PARTS = {r["id"]: r for r in csv.DictReader(open(FT / "parts.csv", newline=""))}
 LOOP_COMMON = {"G11c": 1, "G11d": 1, "G11e": 1, "G11f": 1, "G11g": 1, "G11h": 1, "G11i": 1, "G11k": 1, "G11l": 1,
                "G11m": 1}
 LOOP_BLOWER = {"gas-tight side-channel (Becker VASF)": {"G11": 1},
-               "canned 24 V blower (Micronel U65HN)": {"G11a": 1, "G11b": 1}}
+               "canned 24 V blower (Micronel U65HN)": {"G11a": 1, "G11b": 1, "G11e": 2}}
+# (the canned blower's G11e: 2 replaces LOOP_COMMON's 1: the cooler, and the can's after-cooler; loop.md's dryer section)
 EJECTOR_IDS = {"G11j": 1}
 
 
@@ -351,7 +352,7 @@ def build():
     add("K", "Loop with a gas-tight side-channel blower (Becker VASF 2.50/2-1.AC115, 115 V)", lm,
         f"{usd(cap_b[0])}-{usd(cap_b[1])}", "blower: quote (unknown); the rest 1-2 weeks", "0 (after the first print)",
         o2_loop, loop_safety, "helium-tested to <1e-5 mbar L/s by its maker")
-    add("L", "Loop with a canned 24 V blower (Micronel U65HN in a sealed stainless can)", lm,
+    add("L", "Loop with a canned 24 V blower (Micronel U65HN in a sealed stainless can, with an after-cooler)", lm,
         f"{usd(cap_c[0])}-{usd(cap_c[1])}", "2-3 weeks with a leak test (estimate)", "0 (after the first print)",
         o2_loop, loop_safety, "tightness is the can's: leak-test it before use")
     return dict(opts=opts, gas=g, h4=h4, h3=h3, h2=h2, bar1=bar1, along=along, q20=q20, switch_share=switch_share,

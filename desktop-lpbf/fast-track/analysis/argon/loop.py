@@ -47,7 +47,7 @@ RUN = {"T3": 110.0, "D40": 47.3}                       # what PR 397 says to run
 # The nozzle's own drop (plenum, distributor, perforated face, cloth, exit) over the box: PR 397's options.csv
 # supply_pressure_kPa for the laser-cut stacks (GAS-T3-OPT-PERF-LASER(-110), GAS-D40-OPT-OSHCUT(-47)), which carry a
 # 1.5 kPa "feed and plenum" estimate. Their feed has to be 1/2 in. or larger: the T3 nozzle's present Ø7 feed would
-# add about 4 kPa at 110 L/min (see feed_d7()).
+# add about 5 kPa at 110 L/min (see feed_d7()).
 NOZZLE_KPA = {("T3", 100.0): 1.68, ("T3", 110.0): 1.71, ("D40", 43.0): 1.68, ("D40", 47.3): 1.71}
 
 # The return side: FT-1T3's exhaust as fast_track.py models it, with its 'bigger bores' (EXH_BIG: Ø10.9 branches,
@@ -231,16 +231,10 @@ def feed_d7(q):
 
 
 # --------------------------------------------------------------------------------------------------
-def cooler(q, t_in):
-    """Gas temperatures: the bare return line (1 in., still air) from the collector to the HEPA's outlet, then the
-    cooler (3/4 in. coil, fan air across it): Dittus-Boelter inside, Hilpert outside (Incropera, 7.4)."""
-    m = q / 60000 * RHO_PROVO
-    mcp = m * CP_AR
-    # return line: outside natural convection limits
-    a_line = math.pi * RETURN_LINE["d_out_mm"] / 1000 * RETURN_LINE["L_m"] + 0.06      # + the HEPA housing and the trap
-    ntu_line = H_LINE_OUT * a_line / mcp
-    t_hepa = T_ROOM + (t_in - T_ROOM) * math.exp(-ntu_line)
-    # cooler
+def coil(q, t_in):
+    """Gas out of a G11e coil (1-1/4 in. tube, fan air across it) at q from t_in: Dittus-Boelter inside, Hilpert
+    outside (Incropera, 7.4). Returns the outlet temperature, UA and mcp (W/K), and h inside and out."""
+    mcp = q / 60000 * RHO_PROVO * CP_AR
     d_i, d_o = COOLER["d_mm"] / 1000, COOLER["d_out_mm"] / 1000
     v = q / 60000 / _area(COOLER["d_mm"])
     re = RHO_PROVO * v * d_i / MU
@@ -251,7 +245,19 @@ def cooler(q, t_in):
     h_o = c * re_o ** mm * PR_AIR ** (1 / 3) * K_AIR / d_o
     u_i = 1 / (1 / h_i + d_i / (d_o * h_o))
     ua = u_i * math.pi * d_i * COOLER["L_m"]
-    t_out = T_ROOM + (t_hepa - T_ROOM) * math.exp(-ua / mcp)
+    return T_ROOM + (t_in - T_ROOM) * math.exp(-ua / mcp), ua, mcp, h_i, h_o
+
+
+def cooler(q, t_in):
+    """Gas temperatures: the bare return line (1 in., still air) from the collector to the HEPA's outlet, then the
+    cooler (coil())."""
+    m = q / 60000 * RHO_PROVO
+    mcp = m * CP_AR
+    # return line: outside natural convection limits
+    a_line = math.pi * RETURN_LINE["d_out_mm"] / 1000 * RETURN_LINE["L_m"] + 0.06      # + the HEPA housing and the trap
+    ntu_line = H_LINE_OUT * a_line / mcp
+    t_hepa = T_ROOM + (t_in - T_ROOM) * math.exp(-ntu_line)
+    t_out, ua, _, h_i, h_o = coil(q, t_hepa)
     return dict(m_g_s=round(m * 1000, 2), t_hepa=round(t_hepa, 1), t_blower_in=round(t_out, 1),
                 heat_line_W=round(mcp * (t_in - t_hepa), 1), heat_cooler_W=round(mcp * (t_hepa - t_out), 1),
                 h_in=round(h_i, 1), h_out=round(h_o, 1), UA=round(ua, 2), mcp=round(mcp, 2))
@@ -477,12 +483,23 @@ def dryer_section(res, run_c, run_l, spec, top):
     add = (pick["dp_Pa_at_110"] / 1000 + GUARD_KPA[0], pick["dp_Pa_at_120"] / 1000 + GUARD_KPA[1])
     lift = (run_c["blower_rise_kPa"] + add[0], run_l["blower_rise_kPa"] + add[1])
     spec_dry = round(1.25 * (top + add[1]), 1)
+    # the canned blower: its motor's whole input goes into the gas (fluid power / BLOWER_EFF at the dryer's lift), from
+    # §2's blower inlet; a second G11e coil after the can is its after-cooler
+    q = RUN["T3"]
+    heat = (q / 60000 * lift[0] * 1000 / BLOWER_EFF[1], q / 60000 * lift[1] * 1000 / BLOWER_EFF[0])
+    t_in = [cooler(q, t)["t_blower_in"] for t in (T_COLLECTOR[0], T_COLLECTOR[-1])]
+    mcp = coil(q, T_ROOM)[2]
+    t_can = (t_in[0] + heat[0] / mcp, t_in[1] + heat[1] / mcp)
+    t_ac = tuple(coil(q, t)[0] for t in t_can)
+    dp_ac = _tube(q, COOLER["d_mm"], COOLER["L_m"], COOLER["bends"] * 0.4)[0]
     fp5, fp1 = frost_point_C(H2O_REF_PPM), frost_point_C(1.0)
     res["dryer"] = dict(rows=rows, side_stream_Lpm_for_ref=side, columns=cols, pick=pick, build_water_g=build_g,
                         purge_water_g=purge_g, sieve_holds_g=hold_g, builds_between_regenerations=builds,
                         added_kPa=add, blower_lift_kPa=lift, blower_spec_kPa=spec_dry,
                         frost_point_C={"5 ppm": fp5, "1 ppm": fp1}, guard_kPa=GUARD_KPA, sieve=SIEVE,
-                        out_ppm=DRYER_OUT_PPM)
+                        out_ppm=DRYER_OUT_PPM,
+                        canned_blower=dict(heat_W=[round(h, 1) for h in heat], out_C=[round(t, 1) for t in t_can],
+                                           after_cooler_C=[round(t, 1) for t in t_ac], after_cooler_Pa=round(dp_ac)))
     once = water(RUN["T3"] * ft.T3_LASING, ft.T3_BUILD_H)
     return [
         "### The dryer", "",
@@ -513,7 +530,10 @@ def dryer_section(res, run_c, run_l, spec, top):
         "Micronel about 85-90 hPa at 110 L/min in air (blowers.csv SC-C2, SM-S13).",
         "- The gas reaches the column at about 30-50 °C behind the Becker: §2's 29-33 °C at its inlet, plus the rise "
         "its chart shows for air at 0-100 mbar (an outlet of about 20-40 °C, blowers.csv SC-C2). The canned blower "
-        "puts its whole 40 W into the gas, about 25 K more, and needs its after-cooler before the column.",
+        f"puts its motor's whole input into the gas: {heat[0]:.0f}-{heat[1]:.0f} W at that lift (fluid power over "
+        f"BLOWER_EFF's {BLOWER_EFF[0]:g}-{BLOWER_EFF[1]:g}), so the gas leaves the can at {t_can[0]:.0f}-{t_can[1]:.0f} °C. "
+        f"A second G11e coil after the can, its after-cooler, takes that to {t_ac[0]:.0f}-{t_ac[1]:.0f} °C, inside the "
+        f"Becker's range, for {dp_ac:.0f} Pa more lift. Option L counts it.",
         f"- A dew-point transmitter tells whether it works. {H2O_REF_PPM:g} ppm is a frost point of {fp5:g} °C at the "
         f"box's pressure, and 1 ppm {fp1:g} °C, so it has to read to about -80 °C. It goes on the trace O2 "
         "analyzer's sample line (§1: from the blower's outlet, before the column, back to the blower's inlet), so "
