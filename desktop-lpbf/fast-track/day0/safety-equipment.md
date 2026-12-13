@@ -240,16 +240,17 @@ rating, so (c), film on the strip doors, is not a Class 4 barrier. The numbers a
 [`safety-kit-numbers.md`](safety-kit-numbers.md) C and D. #412's proposal, the ten-panel Laservision ring at
 $7,000–12,500, stays in parts.csv as S9, at zero quantity, for the record.
 
-### 4.1 Live prices and stock (2026-12-13, 01:25–02:52 UTC)
+### 4.1 Live prices and stock (2026-12-13, 01:25–02:55 UTC)
 
 Read from the makers' own pages: Thorlabs, Ophir and Edmund Optics in a headless browser, Laser Safety Industries
-(LSI) from its store's product data, Newport, EKSMA and Laservision USA (at 02:52) as plain pages. LG1, EKSMA and Ophir were read twice, the
+(LSI) from its store's product data, Newport, EKSMA and Laservision USA (at 02:52–02:55) as plain pages. LG1, EKSMA and Ophir were read twice, the
 second time at 02:15–02:17. Prices are before tax and shipping. The S2, S9a, S9b and L9 lines of
 [`../parts.csv`](../parts.csv) carry these reads.
 
 | For | Item | Price | Stock as read | Notes |
 |---|---|---:|---|---|
 | S2 eyewear | Thorlabs LG1 | $217.47 a pair | "Available Today" (both reads) | three pairs, $652. Thorlabs' family page: the Universal frame "can be worn over prescription glasses" |
+| S2 eyewear, backup source | MKS Newport N-YG3-34: the same YG3 filter in a Lasersport frame, with a prescription insert | $200 a pair | not shown | OD 7+ and D LB6 + IRM LB7 at >950–1080 nm, 59 % visible transmission, as LG1. For if LG1 sells out |
 | S10 NOTICE sign | Thorlabs LSS10N | $29.92 | "Available Today" | |
 | S7 lit sign (option) | Thorlabs LSS10 lightbox and LSS10D4 sign | $436.15 + $29.92 | "Available Today" (both) | |
 | S9a curtain (option), Thorlabs | two LPCP57B panels (1.45 × 2.13 m), two LPCL16 tracks (1.6 m), an LPC12 connector, four LPC08 ceiling brackets, LPC05 end stops, LPC07 runners | about $2,950 (a panel is $1,254.47) | every part "Available Today" | EN 12254 D AB6 |
