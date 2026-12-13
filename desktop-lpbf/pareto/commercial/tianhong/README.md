@@ -624,8 +624,8 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
 | Option | All-in, expected (low–high) | First print, weeks | E8 bars a build | Front |
 |---|---|---|---|---|
 | `N-TH-M100DL`, LM-M100D Lite from the maker, by air | $50,000 ($37,500–75,500) | 17.9 (7.9–39.3) | 0 flat; one fits tilted 22° | **if documented** |
-| `N-TH-M100D`, LM-M100D from the maker, by air | $76,500 ($61,000–107,000) | 16.9 (6.1–39.3) | 3 / 4 / 0 | no: the MX120 is cheaper and sooner |
-| `N-TH-M150`, LM-M150 from the maker, by air | $93,500 ($69,000–141,000) | 18.4 (8.9–39.3) | 9 / 11 / 176 | no: the MX120 is cheaper and sooner and also makes bars |
+| `N-TH-M100D`, LM-M100D from the maker, by air | $76,500 ($61,000–107,000) | 16.9 (6.1–39.3) | 3 / 4 / 0 | no: the MX120 and the MX100 PRO cost less, print sooner and also make bars |
+| `N-TH-M150`, LM-M150 from the maker, by air | $93,500 ($69,000–141,000) | 18.4 (8.9–39.3) | 9 / 11 / 176 | no: the MX120 and the MX100 PRO cost less, print sooner and also make bars |
 
 - **`N-TH-M100DL` joins the front if documented.** It is the third-cheapest option on it, after the SnowPod ($17,500,
   47.3 weeks) and the Metal 1.0 kit ($23,000, 29.2 weeks). It is the cheapest new machine on it, ahead of the
@@ -941,8 +941,8 @@ These also failed, without a screenshot:
     air and $660 / $1,200 / $2,550 by ocean LCL, door to dock [import 30, 33, 47, 59, 62]. At those rates the direct
     option would cost about $1,000 less than shown.
 - **A proposed Section 301 action** on Chinese excess capacity (December 3, 2026) is not in the costs. If made final
-  as proposed, it would add 7.5 points of duty on these machines, or 27.5 under USTR's alternative; hearings start in
-  late January 2027 [import 17, 72].
+  as proposed, it would add up to 7.5 points of duty on these machines, or up to 27.5 under USTR's alternative;
+  hearings start in late January 2027 [import 17, 72].
 - **The direct-import items in section 3.4 are this study's estimates,** not quotes, and they stay outside
   `options.csv`'s totals, so the front is computed on `commercial.py`'s basis alone.
 - **Not costed:** the LM-M100D Gen.2 and the LM-M120D Lite, for want of a price.
