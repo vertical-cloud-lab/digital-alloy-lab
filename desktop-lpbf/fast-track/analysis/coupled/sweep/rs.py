@@ -139,33 +139,40 @@ def head():
 
 
 # ------------------------------------------------------------------ Q3: the gas (from the heated CFD runs)
-GAS_CASES = {"REF": [("ref60_xc", 60.0), ("h200_xc", 86.0), ("ref110_xc", 110.0)],
-             "OPT": [("opt70_xc", 70.0), ("opt100_xc", 100.0), ("opt130_xc", 130.0)]}
+GAS_CASES = {"xcoarse": {"REF": [("ref60_xc", 60.0), ("h200_xc", 86.0), ("ref110_xc", 110.0)],
+                         "OPT": [("opt70_xc", 70.0), ("opt100_xc", 100.0), ("opt130_xc", 130.0)]},
+             "medium": {"REF": [("ref60_m", 60.0), ("h200_m", 86.0), ("ref110_m", 110.0)],
+                        "OPT": [("opt70_m", 70.0), ("opt100_m", 100.0), ("opt130_m", 130.0)]}}
 
 
 def gas():
+    """Rows for every run found; fits keyed '<nozzle>_<metric>' (x-coarse) and 'medium_<nozzle>_<metric>'."""
     rows = []
-    for fam, lst in GAS_CASES.items():
-        for name, lpm in lst:
-            p = CPL / "out/q3" / f"{name}.json"
-            if not p.exists():
-                continue
-            d = json.loads(p.read_text())
-            g, h = d["gas"], d["heat"]
-            sp = g["spatter"]["AlSi10Mg"]["mean_over_sizes"]
-            sp3 = g["spatter"]["316L"]["mean_over_sizes"]
-            rows.append(dict(nozzle=fam, lpm=lpm, spatter_back_Al=sp["build"] + sp["plate"], spatter_back_316L=sp3["build"] + sp3["plate"],
-                             spatter_collector_Al=sp["collector"], fume_caught=g["fume"]["caught"],
-                             sheet_3mm=g["sheet"]["z3"]["mean"], tau_max_plate_Pa=h["plate"]["tau_max_Pa"],
-                             tau_mean_plate_Pa=h["plate"]["tau_mean_Pa"], h_plate=h["plate"]["h_vs_inlet"]))
+    for mesh, fams in GAS_CASES.items():
+        for fam, lst in fams.items():
+            for name, lpm in lst:
+                p = CPL / "out/q3" / f"{name}.json"
+                if not p.exists():
+                    continue
+                d = json.loads(p.read_text())
+                g, h = d["gas"], d["heat"]
+                sp = g["spatter"]["AlSi10Mg"]["mean_over_sizes"]
+                sp3 = g["spatter"]["316L"]["mean_over_sizes"]
+                rows.append(dict(mesh=mesh, cells=h.get("ncells"), nozzle=fam, lpm=lpm, spatter_back_Al=sp["build"] + sp["plate"],
+                                 spatter_back_316L=sp3["build"] + sp3["plate"],
+                                 spatter_collector_Al=sp["collector"], fume_caught=g["fume"]["caught"],
+                                 sheet_3mm=g["sheet"]["z3"]["mean"], tau_max_plate_Pa=h["plate"]["tau_max_Pa"],
+                                 tau_mean_plate_Pa=h["plate"]["tau_mean_Pa"], h_plate=h["plate"]["h_vs_inlet"]))
     fits = {}
-    for fam in GAS_CASES:
-        r = [q for q in rows if q["nozzle"] == fam]
-        if len(r) >= 3:
-            x = np.array([q["lpm"] for q in r])
-            for m in ("spatter_back_Al", "fume_caught", "tau_max_plate_Pa"):
-                c = np.polyfit(x, [q[m] for q in r], 2)
-                fits[f"{fam}_{m}"] = dict(coef=c.tolist(), terms=["x^2", "x", "1"], note="exact quadratic through 3 runs")
+    for mesh, fams in GAS_CASES.items():
+        for fam in fams:
+            r = [q for q in rows if q["nozzle"] == fam and q["mesh"] == mesh]
+            if len(r) >= 3:
+                x = np.array([q["lpm"] for q in r])
+                for m in ("spatter_back_Al", "fume_caught", "tau_max_plate_Pa"):
+                    c = np.polyfit(x, [q[m] for q in r], 2)
+                    key = f"{fam}_{m}" if mesh == "xcoarse" else f"{mesh}_{fam}_{m}"
+                    fits[key] = dict(coef=c.tolist(), terms=["x^2", "x", "1"], note=f"exact quadratic through 3 runs, {mesh} mesh")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "gas.json").write_text(json.dumps(dict(rows=rows, fits=fits), indent=1))
     return rows
@@ -275,20 +282,27 @@ def plots():
             for ax, (m, lab, scale) in zip(axs, (("spatter_back_Al", "AlSi10Mg spatter back on the plate and part (%)", 100),
                                                   ("fume_caught", "fume caught by the collector (%)", 100),
                                                   ("tau_max_plate_Pa", "peak shear on the plate (Pa)", 1))):
+                main = "medium" if any(f"medium_{f}_{m}" in d["fits"] for f in ("REF", "OPT")) else "xcoarse"
                 for fam, col in (("REF", S1), ("OPT", S2)):
-                    r = sorted([q for q in d["rows"] if q["nozzle"] == fam], key=lambda q: q["lpm"])
-                    if not r:
-                        continue
-                    fk = f"{fam}_{m}"
-                    if fk in d["fits"]:            # the fitted quadratic through the three runs
-                        xs = np.linspace(r[0]["lpm"], r[-1]["lpm"], 60)
-                        ax.plot(xs, np.polyval(d["fits"][fk]["coef"], xs) * scale, color=col, lw=2)
-                    ax.plot([q["lpm"] for q in r], [q[m] * scale for q in r], color=col, lw=0, marker="o", ms=7,
-                            mec="white", label={"REF": "REF slot 120×4 (as drawn)", "OPT": "OPT slot 128×5 (Pareto pick)"}[fam])
-                    wp = {"REF": 86.0, "OPT": 100.0}[fam]
-                    for q in r:
-                        if q["lpm"] == wp:
-                            ax.plot([wp], [q[m] * scale], marker="*", ms=13, color=col, mec="white", zorder=5)
+                    name = {"REF": "REF slot 120×4 (as drawn)", "OPT": "OPT slot 128×5 (Pareto pick)"}[fam]
+                    for mesh in ("xcoarse", "medium"):
+                        r = sorted([q for q in d["rows"] if q["nozzle"] == fam and q.get("mesh", "xcoarse") == mesh],
+                                   key=lambda q: q["lpm"])
+                        fk = f"{fam}_{m}" if mesh == "xcoarse" else f"medium_{fam}_{m}"
+                        if not r or fk not in d["fits"]:
+                            continue
+                        lead = mesh == main
+                        xs = np.linspace(r[0]["lpm"], r[-1]["lpm"], 60)     # the fitted quadratic through the three runs
+                        ax.plot(xs, np.polyval(d["fits"][fk]["coef"], xs) * scale, color=col, lw=2 if lead else 1,
+                                ls="-" if lead else (0, (3, 2)), alpha=1 if lead else 0.6)
+                        ax.plot([q["lpm"] for q in r], [q[m] * scale for q in r], color=col, lw=0, marker="o",
+                                ms=7 if lead else 5, mec="white" if lead else col, mfc=col if lead else "white",
+                                label=name if lead else None)
+                        if lead:
+                            wp = {"REF": 86.0, "OPT": 100.0}[fam]
+                            for q in r:
+                                if q["lpm"] == wp:
+                                    ax.plot([wp], [q[m] * scale], marker="*", ms=13, color=col, mec="white", zorder=5)
                 if m == "tau_max_plate_Pa":
                     ax.axhspan(0.0525, 0.1179, color=WARN, alpha=0.15, lw=0, label="63 µm AlSi10Mg pick-up band\n(Shao & Lu 2000)")
                     ax.legend(handles=[ax.get_legend_handles_labels()[0][-1]], fontsize=7, frameon=False, loc="upper left")
@@ -296,7 +310,11 @@ def plots():
                 ax.set_title(lab, fontsize=9, color=INK)
                 _style(ax)
             axs[0].legend(fontsize=7, frameon=False)
-            fig.suptitle("SIMULATED: heated half-chamber CFD, bed 200 °C, buoyantSimpleFoam k-ω SST (xcoarse: 86.5 k REF / 123 k OPT cells)", fontsize=10, color=INK)
+            if main == "medium":
+                fig.suptitle("SIMULATED: heated half-chamber CFD, bed 200 °C, buoyantSimpleFoam k-ω SST (medium: 485 k REF / 600 k OPT cells; "
+                             "dashed, hollow: x-coarse)", fontsize=10, color=INK)
+            else:
+                fig.suptitle("SIMULATED: heated half-chamber CFD, bed 200 °C, buoyantSimpleFoam k-ω SST (xcoarse: 86.5 k REF / 123 k OPT cells)", fontsize=10, color=INK)
             _stamp(fig, "q3_gas/runs.py + the Pareto study's gpost.py spatter tracker (2 alloys x 5 sizes x 1,800 a size); lines: quadratic through the 3 runs a nozzle; stars: 86 / 100 L/min working points")
             fig.savefig(FIG / "rs_q3_gas.png", dpi=150); plt.close(fig); made.append("rs_q3_gas.png")
     return made

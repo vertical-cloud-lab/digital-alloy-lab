@@ -31,7 +31,7 @@ takes fixed values from the others. **Two-way:** they exchange temperatures and 
 | **Q2. Stress** | ≤ 1.23 MPa | ≤ 1.07 MPa; 1.62 MPa over a chilled ring | Fused silica 6.9 MPa | **A quarter of the limit at worst** |
 | **Q2. Focus shift** (thermal lens, layer mean) | ≤ 0.066 mm | 0.033 mm as designed; 0.074 mm worst | 3.88 mm Rayleigh range | **2 % of it.** Only a beam parked on the axis reaches 2.1 mm |
 | **Q2. With and without the argon purge** | Slide purge: sooted slide 152 → 126 °C | Bound: slide purge 158.5 → 129.8 °C, ring 1–2 K. Cross-flow cut to 5 L/min while scanning: slide +2–5 K, ring +0.5 K | – | **A slide purge cools the sooted slide by about 30 K; the cross-flow barely reaches the window.** Neither is needed for a limit |
-| **Q3. Buoyancy and removal** | Ri ≈ 0.03. Fume caught 96–98 %, spatter back 7.6 %. Hot bed vs isothermal: sheet speed +8 %, spatter about 1 point | Box walls coupled: plate heat 16.93 W and peak shear 0.119 Pa, both unchanged | – | **Buoyancy changes nothing. One-way is enough.** OPT at 100 L/min: fume 98.8 %, spatter 6.4 % |
+| **Q3. Buoyancy and removal** | Ri ≈ 0.03. Fume caught 96–98 %, spatter back 6–8 % (four meshes). Hot bed vs isothermal: sheet speed +8 %, spatter about 1 point | Box walls coupled: plate heat 16.93 W and peak shear 0.119 Pa, both unchanged | – | **Buoyancy changes nothing. One-way is enough.** OPT at 100 L/min (600 k cells): fume 99.6 %, spatter 5.4 % |
 | **Q3. Gas shear on the powder** | Mean 0.056 Pa; 99th percentile 0.116 Pa; peak 0.121 Pa (four meshes to 1.18 M cells, ±0.3 %) | 0.0564 / 0.119 Pa (x-coarse, box walls coupled) | Pick-up band for 63 µm AlSi10Mg: 0.0525–0.1179 Pa (center 0.079 Pa); Shen 2020's 3.5 m/s | **Settled on the gas side: no general lifting at 86 L/min.** Under 1 % of the plate passes the band's top, by 2–3 %. The powder's cohesion is what's open: a 10-minute blow test settles it |
 | **Q4. Viton** (window gasket, gland O-rings) | Ring 38–41 °C | As designed: ring 38–47 °C, gland 41–50 °C. Bound: ring 55–58 °C | 200 °C | **Over 150 K of margin** |
 | **Q4. Camera port in the lid** (the viewport) | Lid 53–67 °C bare | As designed: 35–49 °C bare, 32–43 °C painted. Bound: 53–68 °C | Pi HQ camera 50 °C | **1.2 K of margin at A 0.3, bare.** Paint the lid's outside, or stand the camera off it |
@@ -298,12 +298,16 @@ a size).
 | Bed 200 °C, fine (1.18 M cells) | 2.66 m/s | 79 % | 98.3 % | 5.8 % | 17.1 W / 18.3 / 0.056, 0.121 Pa | 35.5 / 46.8 / 58.8 °C |
 | The 5 L/min hold (ftctl's dwell flow, laser off), xcoarse | 0.11 m/s | 0 % | 64 % | 47 % | 3.9 W / 4.2 / 0.002, 0.003 Pa | 43.1 / 51.8 / 74.8 °C |
 | REF at 60 L/min, xcoarse | 1.83 m/s | 0 % | 96.6 % | 11.9 % | 13.7 W / 14.6 / 0.033, 0.070 Pa | 37.8 / 45.3 / 69.5 °C |
+| REF at 60 L/min, medium | 1.83 m/s | 0 % | 97.6 % | 11.1 % | 13.8 W / 14.7 / 0.033, 0.071 Pa | 35.5 / 48.0 / 61.3 °C |
 | REF at 110 L/min, xcoarse | 3.39 m/s | 100 % | 96.1 % | 5.0 % | 19.7 W / 21.1 / 0.083, 0.172 Pa | 37.6 / 45.1 / 61.3 °C |
+| REF at 110 L/min, medium | 3.40 m/s | 100 % | 98.0 % | 4.9 % | 19.9 W / 21.3 / 0.082, 0.175 Pa | 36.6 / 46.9 / 55.8 °C |
 | OPT slot (128 × 5 mm) at 70 L/min, xcoarse (123 k cells) | 1.83 m/s | 0 % | 97.8 % | 11.1 % | 8.9 W / 9.6 / 0.027, 0.046 Pa | 37.0 / 47.8 / 77.8 °C |
+| OPT at 70 L/min, medium | 1.85 m/s | 0 % | 99.9 % | 10.6 % | 9.0 W / 9.7 / 0.027, 0.049 Pa | 37.2 / 48.2 / 79.0 °C |
 | **OPT at 100 L/min** (the Pareto pick), xcoarse | 2.63 m/s | 84 % | 98.8 % | 6.4 % | 10.6 W / 11.4 / 0.043, 0.076 Pa | 35.6 / 47.0 / 64.2 °C |
 | OPT at 100 L/min, coarse (249 k cells) | 2.64 m/s | 86 % | 98.7 % | 4.8 % | 10.7 W / 11.5 / 0.044, 0.080 Pa | 34.6 / 47.5 / 61.0 °C |
 | OPT at 100 L/min, medium (600 k cells) | 2.66 m/s | 89 % | 99.6 % | 5.4 % | 10.8 W / 11.5 / 0.045, 0.083 Pa | 35.7 / 47.3 / 60.9 °C |
 | OPT at 130 L/min, xcoarse | 3.41 m/s | 100 % | 99.4 % | 4.6 % | 12.2 W / 13.1 / 0.064, 0.113 Pa | 35.8 / 46.6 / 58.0 °C |
+| OPT at 130 L/min, medium | 3.44 m/s | 100 % | 99.9 % | 4.0 % | 12.4 W / 13.3 / 0.066, 0.122 Pa | 37.2 / 46.9 / 57.2 °C |
 | REF at Provo's 85.6 kPa, xcoarse | 2.63 m/s | 73 % | 96.4 % | 7.3 % | 15.3 W / 16.4 / 0.052, 0.110 Pa | 37.5 / 45.2 / 66.9 °C |
 
 **Buoyancy changes nothing that matters.** The Richardson number over the plate, gβΔT·L/U², is about 0.03, and gravity on or off
@@ -581,30 +585,35 @@ or under a bare 65 °C lid):
 ![Spatter back on the bed, fume caught and peak plate shear against argon flow, for the REF and OPT nozzles](figures/rs_q3_gas.png)
 
 - **Inlet geometry** is the nozzle: REF, the slot as drawn, against OPT, the DAL Pareto study's optimum.
-- **Flow.** REF ran at 60, 86 and 110 L/min, and OPT at 70, 100 and 130 L/min, on the x-coarse mesh with the bed at
-  200 °C.
-- **The fits are exact quadratics through three runs each.** They interpolate; they don't test themselves.
-  - The mesh studies put the x-coarse peak shear under the medium mesh's: by 1.7 % for REF, and 7 % for OPT
-    (0.077 against 0.083 Pa).
-  - Group B of the ORC sweep adds the in-between flows on the medium mesh.
+- **Flow.** REF ran at 60, 86 and 110 L/min, and OPT at 70, 100 and 130 L/min, with the bed at 200 °C. Each ran on
+  the medium mesh (485 k cells for REF, 600 k for OPT: the solid lines and the table) and on x-coarse (dashed).
+- **The fits are exact quadratics through three runs each.** They interpolate; they don't test themselves. Group B of
+  the ORC sweep reruns both nozzles on the fine mesh at six flows (60–130 L/min) and three bed temperatures (200, 230
+  and 260 °C).
+- **What the medium mesh changed:**
+  - x-coarse read the peak shear low, by 1–2 % for REF and by 7–8 % for OPT;
+  - it read the spatter return high, by 0.1–1.1 points, and the fume capture low, by 0.5–2.1 points;
+  - the trends, and the ranking of the two nozzles, are the same on both meshes.
 
-| Nozzle, flow | Spatter back on the bed (Al) | Fume caught | Peak shear on the plate | Sheet 3 mm up | Plate's film coefficient |
+| Nozzle, flow (medium mesh) | Spatter back on the bed (Al) | Fume caught | Peak shear on the plate | Sheet 3 mm up | Plate's film coefficient |
 |---|---:|---:|---:|---:|---:|
-| REF, 60 L/min | 11.9 % | 96.6 % | 0.070 Pa | 1.83 m/s | 14.6 W/m²K |
-| **REF, 86 L/min (design)** | **7.6 %** | **95.8 %** | **0.119 Pa** | **2.64 m/s** | **18.1 W/m²K** |
-| REF, 110 L/min | 5.0 % | 96.1 % | 0.172 Pa | 3.39 m/s | 21.1 W/m²K |
-| OPT, 70 L/min | 11.1 % | 97.8 % | 0.046 Pa | 1.83 m/s | 9.6 W/m²K |
-| **OPT, 100 L/min** | **6.4 %** | **98.8 %** | **0.077 Pa** | **2.63 m/s** | **11.4 W/m²K** |
-| OPT, 130 L/min | 4.6 % | 99.4 % | 0.113 Pa | 3.41 m/s | 13.1 W/m²K |
+| REF, 60 L/min | 11.1 % | 97.6 % | 0.071 Pa | 1.83 m/s | 14.7 W/m²K |
+| **REF, 86 L/min (design)** | **6.5 %** | **97.6 %** | **0.121 Pa** | **2.64 m/s** | **18.2 W/m²K** |
+| REF, 110 L/min | 4.9 % | 98.0 % | 0.175 Pa | 3.40 m/s | 21.3 W/m²K |
+| OPT, 70 L/min | 10.6 % | 99.9 % | 0.049 Pa | 1.85 m/s | 9.7 W/m²K |
+| **OPT, 100 L/min** | **5.4 %** | **99.6 %** | **0.083 Pa** | **2.66 m/s** | **11.5 W/m²K** |
+| OPT, 130 L/min | 4.0 % | 99.9 % | 0.122 Pa | 3.44 m/s | 13.3 W/m²K |
 
-- **Spatter return falls with flow for both nozzles.** It halves from 60 to 110 L/min.
-- **REF's fume capture stays flat at 96–97 %.** OPT's rises to 99 %.
-- **REF reaches the 63 µm pick-up band's top (0.118 Pa) at its design flow.** OPT stays under it up to 130 L/min.
+- **Spatter return falls with flow for both nozzles.** With REF it more than halves from 60 to 110 L/min (11.1 →
+  4.9 %).
+- **Fume capture is flat with flow:** 97.6–98.0 % for REF, and 99.6–99.9 % for OPT.
+- **The plate's peak shear reaches the 63 µm pick-up band's top (0.118 Pa)** at about 85 L/min with REF, just under
+  its design flow, and at about 127 L/min with OPT. On x-coarse, OPT had stayed under it up to 130 L/min.
 - **OPT at 100 L/min against REF at 86 L/min:**
-  - the same sheet speed;
-  - 36 % less peak shear;
-  - three more points of fume caught, and one fewer of spatter.
-  - **Its cost is the plate's cooling** (11.4 against 18.1 W/m²K): 3–17 K more rise and about an hour more of dwell
+  - the same sheet speed (2.66 against 2.64 m/s);
+  - 32 % less peak shear (0.083 against 0.121 Pa);
+  - two more points of fume caught (99.6 against 97.6 %), and one fewer of spatter back (5.4 against 6.5 %).
+  - **Its cost is the plate's cooling** (11.5 against 18.2 W/m²K): 3–17 K more rise and about an hour more of dwell
     (Q1). That trade is where two-way coupling earns its keep.
 
 **Spot drift from the scan head on chilled water** (Q4; water flow × the inlet's wander):
@@ -730,6 +739,7 @@ python q3_gas/runs.py run h200_xc h255_xc nog200_xc hold5_xc h200_c h200_m   # Q
 python q3_gas/runs.py run ref60_xc ref110_xc opt70_xc opt100_xc opt130_xc h200_provo_xc hold5_walls_xc   # the sweep
 python q3_gas/runs.py run h200_f                  # the fine mesh, 1.18 M cells: 54 min on 2 cores
 python q3_gas/runs.py run opt100_c opt100_m       # the OPT nozzle's mesh check (600 k cells: 27 min on 2 cores)
+python q3_gas/runs.py run ref60_m ref110_m opt70_m opt130_m   # the flow sweep on the medium mesh (23–28 min each on 2 cores)
 python q1_bed/twoway.py                           # Q1 two-way (out/q1/twoway_column.json)
 python q2_window/window.py run --coupled out/q2/coupled_states.json   # Q2 one-way and two-way rows
 python q4_structure/box.py && python q4_structure/box_cfd.py 0.45 0.35 0.2 2   # Q4 walls: one-way, two-way bound
@@ -771,7 +781,7 @@ The preCICE cases are built and run as [`precice/README.md`](precice/README.md) 
 - **Sweeps and response surfaces:**
   - power × interlayer delay × argon flow for growth;
   - power × soot × lid for the window and focus shift;
-  - flow × nozzle for spatter and shear;
+  - flow × nozzle for spatter and shear, on the medium mesh (485 k / 600 k cells) and on x-coarse;
   - chilled-water flow × inlet wander for the head's drift.
 - **Validation:** against the DAL CFD and thermal FE, published LPBF gas speeds and pick-up thresholds, the plane
   wall-jet law and NIST's chamber temperatures.

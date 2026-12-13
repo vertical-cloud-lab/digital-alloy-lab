@@ -8,11 +8,11 @@ CLAUDE.md's ORC section ("ORC provenance and data retention"). Everything below 
 | Group | Rows of `cases.csv` | Jobs | What | Why the runner couldn't |
 |---|---|---:|---|---|
 | A_mesh | 1-6 | 6 | REF 86 L/min and OPT 100 L/min, bed 200 °C, at the medium, fine and xfine meshes (0.49, 1.17, 2.8 M cells) | The runner reached fine (1.18 M) for REF: the peak shear converged to ±0.3 %. ORC repeats the ladder on one machine, adds OPT and goes to 2.8 M |
-| B_sweep | 7-42 | 36 | Both nozzles × 60, 75, 86, 100, 110, 130 L/min × bed 200, 230, 260 °C, fine mesh | The runner's sweep is xcoarse (86.5 k cells, 6 flows at 200 °C). This replaces Q3's response surface |
+| B_sweep | 7-42 | 36 | Both nozzles × 60, 75, 86, 100, 110, 130 L/min × bed 200, 230, 260 °C, fine mesh | The runner's sweep is 6 flows at 200 °C on the medium mesh (485 k REF / 600 k OPT cells), with x-coarse alongside. This replaces Q3's response surface |
 | B_provo | 43-44 | 2 | The two working points at Provo's 85.6 kPa | Same as B |
 | C_hold | 45-47 | 3 | 5, 15 and 30 L/min with the walls at Q4's two-way temperatures | The purge-off case on the runner is xcoarse only |
 | D_precice | 48-53 | 6 | The CalculiX bed coupled two ways through preCICE to the fine gas, A = 0.3, 0.45, 0.6, both nozzles | The runner coupled the xcoarse gas only |
-| E_box | 54-57 | 4 | The box walls exchanged with the gas (two passes) at the fine mesh: the design point (box fan, ftctl's dwell) at A = 0.3, 0.45, 0.6, and the bound (no fan, planned duty) at A = 0.45 | The runner did A = 0.45 at xcoarse, both ways |
+| E_box | 54-57 | 4 | The box walls exchanged with the gas (two passes) at the fine mesh: the design point (box fan, ftctl's dwell) at A = 0.3, 0.45, 0.6, and the bound (no fan, planned duty) at A = 0.45 | The runner did all four at xcoarse, plus the bound at A = 0.3, and the design point at A = 0.45 on the coarse mesh |
 
 ## Size (`size_jobs.py`, written to `sizing.md`)
 
@@ -21,7 +21,7 @@ CLAUDE.md's ORC section ("ORC provenance and data retention"). Everything below 
 - Each job uses 8 cores and 4, 8 or 16 GB of memory (medium, fine, xfine). Set no QOS. Jobs with no constraint land on
   m8. `--constraint=zen3` gets the AMD nodes on m12, which should run faster. No GPU is needed.
 - **The cost model**: buoyantSimpleFoam took 3.6e-6 to 6.7e-6 core-seconds per cell-iteration on the runner, measured
-  on three meshes (xcoarse 86,526 cells, coarse 201,814, medium 485,272). The sizing uses 8e-6 to cover slower m8
+  on four meshes (xcoarse 86,526 cells, coarse 201,814, medium 485,272, fine 1,178,598: 6.4e-6). The sizing uses 8e-6 to cover slower m8
   cores and 80 % parallel efficiency. A preCICE case costs its fluid run × 1.3, and a box case × 2 (two passes).
 - **Wall time**: with 12 jobs at a time, the campaign takes about 2 hours of fine-mesh work plus the 3 xfine jobs
   (about 6 h each on 8 cores). Order matters only for D and E, which start from group B's results.
