@@ -1,11 +1,14 @@
 slug: v22-nacelle-link-and-fitting
 part: V-22 Osprey nacelle link and fitting assembly (titanium)
 catalog_id: v22-nacelle-link-and-fitting
-generated_utc: '2026-12-13T03:50:58Z'
+generated_utc: '2026-12-13T09:31:55Z'
 fidelity:
-  grade: D
-  reason: S1 and S2 name the assembly and its role only; no dimension, drawing or usable photo was reviewed (the
-    NAVAIR photo page returned HTTP 403).
+  grade: C
+  reason: 'Link redrawn from US Navy photo 160728-N-JM744-166e [S4] (public domain), which shows the finished printed
+    link in a mechanic''s hand: the large eye (55 mm), its bearing bores, the eye thickness and the web width are
+    scaled from his thumb (about 21 mm, +-15 %). The center distance (150 mm, +-30 %) and window length depend on
+    a foreshortening factor read from the large eye''s ellipse, and the small eye is partly hidden. Nothing is stated.
+    The fitting appears in no photo found and is a plausible clevis fitting (grade D on its own).'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: Powder-bed AM (process not stated)
@@ -26,101 +29,171 @@ sources:
     url: https://www.jbmdl.jb.mil/News/Article-Display/Article/883173/nawcad-members-enable-osprey-flight-with-3d-printed-parts/
     license: US-gov public domain
     used_for: printed at NAWCAD Lakehurst; link and fitting assembly
+  S4:
+    title: NAVAIR marks first flight with 3-D printed, safety-critical parts (NAVAIR news page with two US Navy
+      photos)
+    org: Naval Air Systems Command
+    date: '2016-07-29'
+    url: https://www.navair.navy.mil/node/23951
+    license: US-gov public domain (both photos credited "U.S. Navy photo")
+    used_for: 'photo 160728-N-JM744-166e (https://navair-pub-sites.s3.amazonaws.com/160728-N-JM744-166e.jpg, 3110
+      x 4665 px): a NAVAIR aviation mechanic holds the printed titanium link in his right hand before fitting it
+      to the MV-22 nacelle, July 28 2016 (caption); every link dimension here is scaled from his thumb'
 dimensions:
-  link_len:
-    value: 180.0
+  thumb:
+    value: 21.0
     unit: mm
-    source: 'est.: nacelle-to-wing tension/compression link'
-    uncertainty: +-60 mm
-  link_od:
-    value: 26.0
-    unit: mm
-    source: est.
-    uncertainty: +-8 mm
-  link_bore:
-    value: 14.0
-    unit: mm
-    source: 'est.: hollow link'
-    uncertainty: +-6 mm
-  eye_od:
-    value: 40.0
-    unit: mm
-    source: est.
-    uncertainty: +-10 mm
-  eye_w:
-    value: 22.0
-    unit: mm
-    source: est.
-    uncertainty: +-6 mm
-  pin:
-    value: 12.0
-    unit: mm
-    source: est.
-    uncertainty: +-4 mm
-  fit_l:
-    value: 110.0
-    unit: mm
-    source: est.
-    uncertainty: +-40 mm
-  fit_w:
-    value: 70.0
-    unit: mm
-    source: est.
-    uncertainty: +-25 mm
-  fit_h:
+    source: 'reference: adult male thumb breadth near the nail (anthropometric, est.)'
+    uncertainty: +-3 mm
+    note: 82 px across in the full-resolution photo at the link, so about 0.26 mm/px (+-15 %)
+  eye1_od:
     value: 55.0
     unit: mm
-    source: est.
-    uncertainty: +-20 mm
-  fit_t:
+    source: S4 photo 166e, scaled from the thumb (214 px across the large eye boss)
+    uncertainty: +-8 mm
+  eye1_bore:
+    value: 42.0
+    unit: mm
+    source: S4 photo 166e, scaled (the polished bearing outer race, about 165 px)
+    uncertainty: +-6 mm
+    note: bore for a pressed-in spherical bearing; the bearing itself is not drawn
+  eye1_ball_bore:
+    value: 14.0
+    unit: mm
+    source: S4 photo 166e, scaled (dark bore of the bearing ball, about 55 px)
+    uncertainty: +-4 mm
+    note: sets the clevis pin of the fitting
+  eye_t:
+    value: 12.0
+    unit: mm
+    source: S4 photo 166e, scaled from the side band of the large eye (45 px, eye seen about 16 deg from edge-on)
+    uncertainty: +-4 mm
+  eye2_od:
+    value: 32.0
+    unit: mm
+    source: S4 photo 166e, scaled; partly hidden by the index finger and thumb, perspective corrected
+    uncertainty: +-10 mm
+  eye2_bore:
+    value: 20.0
+    unit: mm
+    source: S4 photo 166e, est. from the visible polished ring of the small eye
+    uncertainty: +-6 mm
+  link_cc:
+    value: 150.0
+    unit: mm
+    source: 'S4 photo 166e: 157 px between eye centers, divided by the 0.26 foreshortening read from the large eye''s
+      ellipse (56/214 px)'
+    uncertainty: +-45 mm
+    note: the link points away from the camera; the least certain link number
+  web_w1:
+    value: 40.0
+    unit: mm
+    source: S4 photo 166e, scaled across the side rails next to the large eye (about 140 px, right edge behind the
+      thumb)
+    uncertainty: +-8 mm
+  web_w2:
+    value: 26.0
+    unit: mm
+    source: 'est.: web narrows to suit the small eye'
+    uncertainty: +-8 mm
+  web_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: web a little thinner than the eye bosses'
+    uncertainty: +-4 mm
+  win_l:
+    value: 35.0
+    unit: mm
+    source: 'S4 photo 166e: dark window 35 px tall between the rails, divided by the 0.26 foreshortening'
+    uncertainty: +-15 mm
+  win_w:
+    value: 14.0
+    unit: mm
+    source: S4 photo 166e, scaled between the side rails
+    uncertainty: +-5 mm
+  fit_ear_t:
     value: 8.0
     unit: mm
-    source: est.
+    source: 'est.: clevis ear thickness'
+    uncertainty: +-3 mm
+  fit_gap:
+    value: 1.0
+    unit: mm
+    source: 'est.: side clearance each side of the eye'
+    uncertainty: +-1 mm
+  fit_reach:
+    value: 52.0
+    unit: mm
+    source: 'est.: pin center to the fitting base'
+    uncertainty: +-20 mm
+  fit_base_w:
+    value: 80.0
+    unit: mm
+    source: 'est.: base flange width'
+    uncertainty: +-25 mm
+  fit_base_h:
+    value: 70.0
+    unit: mm
+    source: 'est.: base flange height'
+    uncertainty: +-25 mm
+  fit_base_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: base flange thickness'
     uncertainty: +-3 mm
   bolt:
     value: 9.0
     unit: mm
-    source: est.
+    source: 'est.: four flange bolt holes (about 5/16 in bolts)'
     uncertainty: +-3 mm
 plausible_features:
-- a hollow link with an eye at each end and a base-plate fitting with two clevis ears
-- all dimensions and the pin and bolt layout
+- 'the whole fitting: two clevis ears on a four-bolt flange, all sizes'
+- the small eye's bore and the web taper toward it
+- web thickness
+- which eye the fitting holds (drawn at the large eye)
 pins_down:
-- it is one of four link-and-fitting assemblies attaching the V-22 engine nacelle to the wing; titanium
+- one of four link-and-fitting assemblies attaching the V-22 engine nacelle to the wing; titanium [S1]
+- 'the link is a two-eye link: a large eye with a pressed-in spherical bearing, a smaller eye at the far end, and
+  a windowed web between them [S4 photo 166e]'
+- large eye about 55 mm across and about 12 mm thick, bearing housing about 42 mm, bearing bore about 14 mm (scaled)
+  [S4]
 still_guessed:
-- every dimension
+- center distance (+-30 %)
+- small eye size (+-30 %)
+- every fitting dimension
+- web thickness
 model:
   bbox_mm:
-  - 285.024
+  - 226.0
+  - 80.0
   - 70.0
-  - 75.03
-  volume_mm3: 208502.3
+  volume_mm3: 154416.9
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 556.7
-  stl_triangles: 3380
+  mass_g_in_AlSi10Mg: 412.3
+  stl_triangles: 3260
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
       scale: 0.1571
-      up_axis: y
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 285.0
-      - 75.0
+      - 226.0
+      - 80.0
       height_mm: 70.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.1236
-      up_axis: z
-      footprint_dia_mm: 289.71
-      height_mm: 75.0
+      scale: 0.1546
+      up_axis: y
+      footprint_dia_mm: 231.57
+      height_mm: 80.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0718
-      up_axis: z
-      footprint_dia_mm: 289.71
-      height_mm: 75.0
+      scale: 0.0898
+      up_axis: y
+      footprint_dia_mm: 231.57
+      height_mm: 80.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
@@ -133,4 +206,16 @@ files:
   step: v22-nacelle-link-and-fitting.step
   stl: v22-nacelle-link-and-fitting.stl
   render: render.png
-section_suggestion: the clevis end of the link (one 40 mm eye with 40 mm of tube) at full size on the T3 plate
+section_suggestion: the large eye with 30 mm of web (55 x 40 x 12 mm, lying flat) full size on the T3 plate, or
+  the whole link at 0.5x
+committed_images:
+- file: ref-usn-160728-N-JM744-166-link-in-hand.jpg
+  source: S4
+  license: U.S. Navy photo, public domain
+  shows: a NAVAIR mechanic holds the printed titanium link before installing it in the MV-22 nacelle (downsized
+    to 1200 px)
+- file: ref-usn-160728-N-JM744-166-crop.jpg
+  source: S4
+  license: U.S. Navy photo, public domain
+  shows: 'full-resolution crop of the link in his hand: large eye with spherical bearing, windowed web, small eye
+    behind the fingers'

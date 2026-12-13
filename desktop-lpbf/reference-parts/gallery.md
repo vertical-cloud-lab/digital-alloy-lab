@@ -2,7 +2,7 @@
 
 174 reconstructions of the 174 parts in [`catalog.md`](catalog.md) (issue 430). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 65, D 107.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 67, D 105.
 
 **FT-1:** 4 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -483,6 +483,14 @@ Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturin
 
 Sources: [S1](https://www.metal-am.com/northrop-grumman-tests-rocket-motor-with-am-nozzle/) Northrop Grumman tests rocket motor with AM nozzle · [S2](https://spacenews.com/?p=213768) Northrop Grumman tests new solid rocket motor (SMART Demo, 2023-12-07) · [S3](https://www.digitalengineering247.com/article/northrop-grumman-tests-solid-rocket-motor) Northrop Grumman tests solid rocket motor · [S4](https://northropgrumman.com/space/smart-demo) Solid Motor Annual Rocket Technology (SMART) Demonstrator · [S5](https://media.northropgrumman.com/e1b04591-29f4-4c4b-926c-b3850018c858/SMART-Demo-datasheet-2024_Original%20file.pdf) 2024 SMART Demo datasheet (approved for public release) · [S6](https://media.northropgrumman.com/5a6931e5-3bdc-4d91-9ec6-b427002e47b8/smart-demo-data-sheet_2025_v15_Original%20file.pdf) 2025 SMART Demo datasheet (NG25-2002) · [S7](https://thedefensepost.com/2026/02/02/northrop-solid-rocket-motor-test/) Northrop solid rocket motor test (BAMM!29 2.0)
 
+### RS-25 pogo accumulator assembly: printed pogo Z-baffle (LPBF Alloy 718)
+
+[<img src="rs25-pogo-accumulator-assembly/render.png" width="640" alt="render of rs25-pogo-accumulator-assembly">](rs25-pogo-accumulator-assembly/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · IN718 · 265 × 148 × 264 mm · FT-1: 0.1x on D40 · status: tested (2017-12-13) · [`rs25-pogo-accumulator-assembly/`](rs25-pogo-accumulator-assembly/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.nasa.gov/humans-in-space/nasa-tests-3-d-printed-rocket-part-to-reduce-future-sls-engine-costs/) NASA Tests 3-D Printed Rocket Part to Reduce Future SLS Engine Costs · [S12](https://ntrs.nasa.gov/citations/19770006184) Analysis of pogo on the space shuttle: accumulator design guidelines and planar multiengin · [S11](https://ntrs.nasa.gov/citations/20090034946) Design Analysis of the Ares I Pogo Accumulator · [S13](https://ntrs.nasa.gov/citations/20140016447) Nondestructive Evaluation of Additive Manufacturing State-of-the-Discipline Report · [S14](https://ntrs.nasa.gov/citations/20210025775) Additive Manufacturing for SLS and Beyond (MIT APETS presentation) · [S15](https://images.nasa.gov/details/MSFC-1500693) Andy Hardin with 3-D printed engine part (NASA image MSFC-1500693, photo by Emmett Given)
+
 ### Prometheus turbopump: printed pump main casing (IN718, EOS M400, biggest one-run M400 part)
 
 [<img src="arianegroup-prometheus-am-turbopump-parts/render.png" width="640" alt="render of arianegroup-prometheus-am-turbopump-parts">](arianegroup-prometheus-am-turbopump-parts/RECONSTRUCTION.md)
@@ -642,14 +650,6 @@ Sources: [S1](https://www.metal-am.com/pangea-aerospace-successfully-hot-fires-a
 **Grade D** · LPBF · IN718 · 655 × 653 × 1030 mm · FT-1: 0.023x on D40 · status: tested (from 2024) · [`rocket-lab-archimedes-printed-hardware/`](rocket-lab-archimedes-printed-hardware/RECONSTRUCTION.md)
 
 Sources: [S1](https://satnews.com/2024/05/07/rocket-lab-completes-archimedes-engine-build-initiates-engine-test-campaign/) Rocket Lab Completes Archimedes Engine Build, Initiates Engine Test Campaign · [S2](https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-completes-successful-first-hot-fire-archimedes-engine) Rocket Lab Completes Successful First Hot Fire of Archimedes Engine
-
-### RS-25 pogo accumulator assembly (accumulator and Z-baffle), LPBF Alloy 718, Aerojet Rocketdyne
-
-[<img src="rs25-pogo-accumulator-assembly/render.png" width="640" alt="render of rs25-pogo-accumulator-assembly">](rs25-pogo-accumulator-assembly/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · IN718 · 335 × 368 × 353 mm · FT-1: 0.045x on D40 · status: tested (2017-12-13) · [`rs25-pogo-accumulator-assembly/`](rs25-pogo-accumulator-assembly/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.nasa.gov/humans-in-space/nasa-tests-3-d-printed-rocket-part-to-reduce-future-sls-engine-costs/) NASA Tests 3-D Printed Rocket Part to Reduce Future SLS Engine Costs · [S12](https://ntrs.nasa.gov/citations/19770006184) Analysis of pogo on the space shuttle: accumulator design guidelines and planar multiengin · [S11](https://ntrs.nasa.gov/citations/20090034946) Design Analysis of the Ares I Pogo Accumulator
 
 ### SpaceX Raptor 3 engine envelope (integrated cooling and secondary flow circuits; LPBF parts on Velo3D machines)
 
@@ -1303,6 +1303,14 @@ Sources: [S1](https://the-mtc.org/case-studies/next-generation-additively-manufa
 
 Sources: [S1](https://www.dvidshub.net/news/563693/frce-delivers-first-metal-3d-printed-parts-fleet) FRCE delivers first metal 3D printed parts to fleet · [S2](https://www.voxelmatters.com/us-navy-depot-delivers-first-flight-certified-metal-3d-printed-parts-to-fleet/) US Navy depot delivers first flight-certified metal 3D printed parts to fleet
 
+### V-22 Osprey nacelle link and fitting assembly (titanium)
+
+[<img src="v22-nacelle-link-and-fitting/render.png" width="640" alt="render of v22-nacelle-link-and-fitting">](v22-nacelle-link-and-fitting/RECONSTRUCTION.md)
+
+**Grade C** · LPBF (not stated in S1; powder bed fusion widely reported, u · Titanium (Ti-6Al-4V assumed) · 226 × 80 × 70 mm · FT-1: 0.16x on T3 · status: flown (2016-07-29) · [`v22-nacelle-link-and-fitting/`](v22-nacelle-link-and-fitting/RECONSTRUCTION.md)
+
+Sources: [S1](https://dsiac.dtic.mil/articles/navair-marks-first-flight-with-3-d-printed-safety-critical-parts) NAVAIR marks first flight with 3-D printed, safety-critical parts · [S2](https://www.jbmdl.jb.mil/News/Article-Display/Article/883173/nawcad-members-enable-osprey-flight-with-3d-printed-parts/) NAWCAD members enable Osprey flight with 3D-printed parts · [S4](https://www.navair.navy.mil/node/23951) NAVAIR marks first flight with 3-D printed, safety-critical parts (NAVAIR news page with t
+
 ### QinetiQ A109S air-data boom hinge (recycled titanium)
 
 [<img src="qinetiq-a109-air-data-boom-hinge/render.png" width="640" alt="render of qinetiq-a109-air-data-boom-hinge">](qinetiq-a109-air-data-boom-hinge/RECONSTRUCTION.md)
@@ -1310,14 +1318,6 @@ Sources: [S1](https://www.dvidshub.net/news/563693/frce-delivers-first-metal-3d-
 **Grade D** · LPBF · Titanium recovered from decommissioned aircraft (98 % recycled); Ti-6Al-4V assumed · 75 × 38 × 26 mm · FT-1: 0.46x on D40 · status: flown (2026-02) · [`qinetiq-a109-air-data-boom-hinge/`](qinetiq-a109-air-data-boom-hinge/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.qinetiq.com/en/news/uk-pioneers-3d-printing-of-aircraft-parts-using-recycled-titanium) UK pioneers 3D printing of aircraft parts using recycled titanium
-
-### V-22 Osprey nacelle link and fitting assembly (titanium)
-
-[<img src="v22-nacelle-link-and-fitting/render.png" width="640" alt="render of v22-nacelle-link-and-fitting">](v22-nacelle-link-and-fitting/RECONSTRUCTION.md)
-
-**Grade D** · LPBF (not stated in S1; powder bed fusion widely reported, u · Titanium (Ti-6Al-4V assumed) · 285 × 70 × 75 mm · FT-1: 0.16x on T3 · status: flown (2016-07-29) · [`v22-nacelle-link-and-fitting/`](v22-nacelle-link-and-fitting/RECONSTRUCTION.md)
-
-Sources: [S1](https://dsiac.dtic.mil/articles/navair-marks-first-flight-with-3-d-printed-safety-critical-parts) NAVAIR marks first flight with 3-D printed, safety-critical parts · [S2](https://www.jbmdl.jb.mil/News/Article-Display/Article/883173/nawcad-members-enable-osprey-flight-with-3d-printed-parts/) NAWCAD members enable Osprey flight with 3D-printed parts
 
 ### Aidro helicopter hydraulic manifold block (stand-in)
 
