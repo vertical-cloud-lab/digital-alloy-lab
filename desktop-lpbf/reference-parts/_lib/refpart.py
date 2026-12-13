@@ -1,0 +1,424 @@
+"""Shared helpers for the aerospace reference-part reconstructions (issue 430).
+
+Every part folder has a `build.py` that defines its dimensions as `Dim` records (value, source, uncertainty),
+builds the solid with CadQuery and calls `finish()`, which writes:
+
+- `<slug>.step` and `<slug>.stl` (full scale, mm),
+- `render.png` (an orthographic isometric view and a half section, with a scale bar),
+- `part.yaml` (sources, every dimension with its source and uncertainty, model extents, FT-1 fit).
+
+Run a part with the CadQuery environment: `python desktop-lpbf/reference-parts/<slug>/build.py`.
+Renders use VTK on a virtual display (`DISPLAY=:97` by default; start `Xvfb :97 -screen 0 1600x1200x24`).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import math
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+import cadquery as cq
+
+# --------------------------------------------------------------------------------------------------------------
+# FT-1's beds (desktop-lpbf/fast-track/README.md on claude/desktop-lpbf-fast-track, read 2026-12-13):
+# the T3 plate is 112 x 51 mm with 11 mm builds; the D40 plate is 39.8 mm across with 15 mm builds (20 mm piston
+# travel); a D25 sleeve takes a 24.8 mm plate. The usable areas below keep a 2 mm margin to each edge (our
+# estimate, not a FT-1 number). Laser spot 76 um, layers 30 um, hatch 0.10 mm (same README).
+# --------------------------------------------------------------------------------------------------------------
+MARGIN = 2.0
+BEDS = {
+    "T3 (112 x 51 mm, 11 mm tall)": {"kind": "rect", "w": 112.0 - 2 * MARGIN, "d": 51.0 - 2 * MARGIN, "h": 11.0},
+    "D40 (39.8 mm, 15 mm tall)": {"kind": "circle", "dia": 39.8 - 2 * MARGIN, "h": 15.0},
+    "D25 (24.8 mm, 15 mm tall)": {"kind": "circle", "dia": 24.8 - 2 * MARGIN, "h": 15.0},
+}
+SPOT_MM = 0.076
+# Our thresholds (estimates from the 76 um spot and common LPBF practice, not FT-1 measurements):
+WALL_NEAR, WALL_BELOW = 0.40, 0.20  # mm: a wall under 0.40 is near the resolution, under 0.20 is below it
+HOLE_NEAR, HOLE_BELOW = 0.80, 0.40  # mm: channels/holes under 0.8 are hard to clear of powder, under 0.4 below
+
+DENSITY = {  # g/cm3, handbook values used only for mass estimates
+    "AlSi10Mg": 2.67, "Scalmalloy": 2.67, "A20X": 2.83, "F357": 2.68, "6061-RAM2": 2.70,
+    "Ti-6Al-4V": 4.43, "TiAl (Ti-48Al-2Cr-2Nb)": 3.90, "IN718": 8.19, "IN625": 8.44, "Hastelloy X": 8.22,
+    "Haynes 282": 8.29, "CoCr": 8.30, "GRCop-42": 8.80, "GRCop-84": 8.81, "CuCrZr": 8.89, "C18150": 8.89,
+    "NASA HR-1": 7.90, "316L": 7.95, "17-4PH": 7.80, "15-5PH": 7.80, "Maraging 300": 8.00, "C103": 8.85,
+    "Mar-M-247": 8.54, "Invar 36": 8.05, "Ti-6242": 4.54, "Ta": 16.6, "W": 19.3, "Mo": 10.2, "GRX-810": 8.4,
+}
+
+
+@dataclass
+class Dim:
+    """One dimension: value in mm (or as unit says), where it came from, and how sure we are."""
+    value: float
+    source: str  # e.g. "S1 fig. 4 (stated)", "S2 photo, scaled from the 1/4-20 bolt", "est.: plausible"
+    unc: str = ""  # e.g. "+-0.5", "+-10 %"
+    unit: str = "mm"
+    note: str = ""
+
+    def __float__(self):
+        return float(self.value)
+
+
+@dataclass
+class Source:
+    id: str
+    title: str
+    org: str
+    date: str
+    url: str
+    license: str  # "US-gov public domain", "US patent (public domain drawings)", "CC BY 4.0", "copyrighted, cited only"
+    used_for: str = ""
+
+
+@dataclass
+class Part:
+    slug: str
+    name: str
+    catalog_id: str
+    material: str
+    process: str
+    grade: str  # A-D
+    grade_reason: str
+    sources: list
+    dims: dict
+    plausible: list = field(default_factory=list)  # features drawn as plausible, not from evidence
+    pins_down: list = field(default_factory=list)
+    still_guessed: list = field(default_factory=list)
+    min_wall: float | None = None  # smallest designed wall (mm, full scale)
+    min_hole: float | None = None  # smallest designed channel or hole (mm, full scale)
+    section_axis: str = "y"  # plane normal for the half-section render
+    section_at: float | None = None  # plane position along section_axis (default: bbox center)
+    view: tuple = (1, -1, 0.8)  # isometric view direction
+    notes: str = ""
+
+
+def D(dims, key):
+    return float(dims[key].value)
+
+
+# --------------------------------------------------------------------------------------------------------------
+# geometry helpers
+# --------------------------------------------------------------------------------------------------------------
+def mesh_points(stl_path):
+    import trimesh
+    m = trimesh.load(stl_path, force="mesh")
+    return m
+
+
+def _min_enclosing_circle(pts):
+    """Welzl-free approximation good to <0.5 %: iterative farthest-point refinement over the hull."""
+    from scipy.spatial import ConvexHull
+    if len(pts) < 3:
+        c = pts.mean(axis=0)
+        return c, float(np.max(np.linalg.norm(pts - c, axis=1)))
+    hull = pts[ConvexHull(pts).vertices]
+    c = hull.mean(axis=0)
+    step = 0.5
+    for _ in range(4000):
+        d = np.linalg.norm(hull - c, axis=1)
+        far = hull[np.argmax(d)]
+        c = c + step * (far - c) * 0.02
+        step *= 0.999
+    r = float(np.max(np.linalg.norm(hull - c, axis=1)))
+    # polish with scipy minimize of max distance
+    from scipy.optimize import minimize
+    res = minimize(lambda x: np.max(np.linalg.norm(hull - x, axis=1)), c, method="Nelder-Mead",
+                   options={"xatol": 1e-4, "fatol": 1e-5, "maxiter": 4000})
+    return res.x, float(res.fun)
+
+
+def ft1_fit(vertices, min_wall=None, min_hole=None):
+    """Best FT-1 bed and orientation for a part (any face down, any turn about the vertical).
+
+    Returns a dict: per bed the largest scale that fits (1.0 = full size) and the orientation, plus the
+    overall verdict and fine-feature flags at full scale and at the best scale."""
+    v = np.asarray(vertices, dtype=float)
+    out = {"beds": {}, "margin_mm": MARGIN}
+    best = None
+    for up in range(3):
+        others = [i for i in range(3) if i != up]
+        h = float(v[:, up].max() - v[:, up].min())
+        fp = v[:, others]
+        fp = fp - fp.mean(axis=0)
+        from scipy.spatial import ConvexHull
+        try:
+            hull = fp[ConvexHull(fp).vertices]
+        except Exception:
+            hull = fp
+        for bed, spec in BEDS.items():
+            if spec["kind"] == "rect":
+                s_best, ang_best, wd = 0.0, 0.0, None
+                for ang in np.arange(0.0, 180.0, 1.0):
+                    a = math.radians(ang)
+                    R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]])
+                    p = hull @ R.T
+                    w, d = np.ptp(p[:, 0]), np.ptp(p[:, 1])
+                    s = min(spec["w"] / max(w, 1e-9), spec["d"] / max(d, 1e-9), spec["h"] / max(h, 1e-9))
+                    if s > s_best:
+                        s_best, ang_best, wd = s, ang, (w, d)
+                rec = {"scale": s_best, "up_axis": "xyz"[up], "turn_deg": ang_best,
+                       "footprint_mm": [round(wd[0], 2), round(wd[1], 2)], "height_mm": round(h, 2)}
+            else:
+                _, r = _min_enclosing_circle(hull)
+                s_best = min(spec["dia"] / max(2 * r, 1e-9), spec["h"] / max(h, 1e-9))
+                rec = {"scale": s_best, "up_axis": "xyz"[up], "footprint_dia_mm": round(2 * r, 2),
+                       "height_mm": round(h, 2)}
+            cur = out["beds"].get(bed)
+            if cur is None or rec["scale"] > cur["scale"]:
+                out["beds"][bed] = rec
+            if best is None or rec["scale"] > best[1]["scale"]:
+                best = (bed, rec)
+    for rec in out["beds"].values():
+        rec["scale"] = round(min(rec["scale"], 99.0), 4)
+        rec["fits_full_size"] = rec["scale"] >= 1.0
+    full = [b for b, r in out["beds"].items() if r["fits_full_size"]]
+    out["fits_full_size_on"] = full
+    bbed, brec = best
+    out["best_bed"] = bbed
+    out["best_scale"] = round(min(brec["scale"], 1.0), 4)
+    s = out["best_scale"]
+    flags = []
+    for label, val, near, below in (("wall", min_wall, WALL_NEAR, WALL_BELOW), ("channel/hole", min_hole, HOLE_NEAR, HOLE_BELOW)):
+        if val is None:
+            continue
+        for tag, scale in (("full size", 1.0), (f"at {s:.3g} scale", s)):
+            x = val * scale
+            if x < below:
+                flags.append(f"smallest {label} {x:.3g} mm {tag}: BELOW FT-1's resolution (< {below} mm, est.)")
+            elif x < near:
+                flags.append(f"smallest {label} {x:.3g} mm {tag}: near FT-1's resolution (< {near} mm, est.)")
+            if scale == s and s == 1.0:
+                break
+    out["fine_features"] = flags or ["none flagged"]
+    if full:
+        out["verdict"] = "fits full size on " + ", ".join(full)
+    else:
+        out["verdict"] = f"does not fit full size; best is {s:.3g}x on {bbed} (or print a full-size section)"
+    return out
+
+
+# --------------------------------------------------------------------------------------------------------------
+# rendering (VTK, orthographic), composed with matplotlib
+# --------------------------------------------------------------------------------------------------------------
+def _vtk_render(stl_path, view, size=(900, 800), color=(0.70, 0.73, 0.78), cut=None, parallel=True):
+    """Orthographic render of an STL. `cut` = (axis index, plane coordinate): faces lying on that plane are
+    drawn orange so a half section reads as a section."""
+    os.environ.setdefault("DISPLAY", ":97")
+    import trimesh
+    import vtkmodules.vtkRenderingOpenGL2  # noqa: F401
+    import vtkmodules.vtkInteractionStyle  # noqa: F401
+    from vtkmodules.vtkCommonCore import vtkPoints, vtkUnsignedCharArray
+    from vtkmodules.vtkCommonDataModel import vtkCellArray, vtkPolyData
+    from vtkmodules.vtkRenderingCore import (vtkActor, vtkPolyDataMapper, vtkRenderer, vtkRenderWindow,
+                                             vtkWindowToImageFilter)
+    from vtkmodules.vtkRenderingCore import vtkLightKit
+    from vtkmodules.vtkFiltersCore import vtkPolyDataNormals
+    from vtkmodules.util.numpy_support import vtk_to_numpy, numpy_to_vtk, numpy_to_vtkIdTypeArray
+
+    mesh = trimesh.load(stl_path, force="mesh")
+    V = np.asarray(mesh.vertices, dtype=float)
+    F = np.asarray(mesh.faces, dtype=np.int64)
+    on = np.zeros(len(F), dtype=bool)
+    if cut is not None:
+        ax, pos = cut
+        n = mesh.face_normals
+        cen = mesh.triangles_center
+        on = (np.abs(n[:, ax]) > 0.999) & (np.abs(cen[:, ax] - pos) < 1e-3 * max(1.0, np.ptp(V[:, ax])))
+
+    def actor_for(faces, col):
+        pts = vtkPoints()
+        pts.SetData(numpy_to_vtk(V, deep=True))
+        cells = vtkCellArray()
+        conn = np.hstack([np.full((len(faces), 1), 3, dtype=np.int64), faces]).ravel()
+        cells.SetCells(len(faces), numpy_to_vtkIdTypeArray(conn, deep=True))
+        poly = vtkPolyData()
+        poly.SetPoints(pts)
+        poly.SetPolys(cells)
+        nrm = vtkPolyDataNormals()
+        nrm.SetInputData(poly)
+        nrm.SetFeatureAngle(35)
+        nrm.SplittingOn()
+        nrm.ConsistencyOn()
+        nrm.Update()
+        mapper = vtkPolyDataMapper()
+        mapper.SetInputConnection(nrm.GetOutputPort())
+        mapper.ScalarVisibilityOff()
+        act = vtkActor()
+        act.SetMapper(mapper)
+        pr = act.GetProperty()
+        pr.SetColor(*col)
+        pr.SetSpecular(0.25)
+        pr.SetSpecularPower(30)
+        pr.SetDiffuse(0.85)
+        pr.SetAmbient(0.10)
+        return act, poly
+
+    ren = vtkRenderer()
+    ren.SetBackground(1, 1, 1)
+    act, poly = actor_for(F[~on], color)
+    ren.AddActor(act)
+    if on.any():
+        ren.AddActor(actor_for(F[on], (0.90, 0.47, 0.24))[0])
+    kit = vtkLightKit()
+    kit.SetKeyLightIntensity(0.80)
+    kit.AddLightsToRenderer(ren)
+    win = vtkRenderWindow()
+    win.SetOffScreenRendering(1)
+    win.AddRenderer(ren)
+    win.SetSize(*size)
+    win.SetMultiSamples(8)
+    b = (V[:, 0].min(), V[:, 0].max(), V[:, 1].min(), V[:, 1].max(), V[:, 2].min(), V[:, 2].max())
+    cam = ren.GetActiveCamera()
+    c = np.array([(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2])
+    vd = np.array(view, dtype=float)
+    vd /= np.linalg.norm(vd)
+    diag = math.dist((b[0], b[2], b[4]), (b[1], b[3], b[5]))
+    cam.SetFocalPoint(*c)
+    cam.SetPosition(*(c + vd * diag * 3))
+    cam.SetViewUp(0, 0, 1) if abs(vd[2]) < 0.95 else cam.SetViewUp(0, 1, 0)
+    cam.SetParallelProjection(1 if parallel else 0)
+    ren.ResetCamera()
+    cam.SetParallelScale(cam.GetParallelScale() * 0.92)
+    ren.ResetCameraClippingRange()
+    win.Render()
+    w2i = vtkWindowToImageFilter()
+    w2i.SetInput(win)
+    w2i.SetInputBufferTypeToRGB()
+    w2i.ReadFrontBufferOff()
+    w2i.Update()
+    img = w2i.GetOutput()
+    nx, ny, _ = img.GetDimensions()
+    arr = vtk_to_numpy(img.GetPointData().GetScalars()).reshape(ny, nx, 3)[::-1]
+    mm_per_px = 2 * cam.GetParallelScale() / size[1]
+    win.Finalize()
+    return arr, mm_per_px
+
+
+def _nice(x):
+    for f in (1, 2, 5, 10):
+        for e in range(-3, 5):
+            pass
+    cands = [m * 10 ** e for e in range(-2, 5) for m in (1, 2, 5)]
+    return max([c for c in cands if c <= x] or [cands[0]])
+
+
+def render(part: Part, stl_path, cut_stl_path, png_path, subtitle, cut_plane=None):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    views = [("isometric", stl_path, None, part.view)]
+    if cut_stl_path:
+        ax_i = "xyz".index(part.section_axis)
+        vd = list(part.view)
+        vd[ax_i] = abs(vd[ax_i]) if abs(vd[ax_i]) > 0.2 else 1.0
+        views.append(("half section (cut faces orange)", cut_stl_path, cut_plane, tuple(vd)))
+    fig, axes = plt.subplots(1, len(views), figsize=(6.0 * len(views), 5.6), dpi=130)
+    axes = np.atleast_1d(axes)
+    for ax, (label, path, cut, vd) in zip(axes, views):
+        img, mmpp = _vtk_render(path, vd, cut=cut)
+        ax.imshow(img)
+        ax.set_axis_off()
+        ax.set_title(label, fontsize=10, color="#333333")
+        # scale bar, bottom left; true in the view plane (orthographic camera)
+        L = _nice(img.shape[1] * mmpp * 0.25)
+        px = L / mmpp
+        y0 = img.shape[0] - 30
+        ax.plot([30, 30 + px], [y0, y0], color="#222222", lw=3)
+        ax.text(30 + px / 2, y0 - 12, f"{L:g} mm", ha="center", va="bottom", fontsize=9, color="#222222")
+    fig.suptitle(f"{part.name}\n{subtitle}", fontsize=10.5)
+    fig.tight_layout()
+    fig.savefig(png_path, facecolor="white")
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------------------------------------------
+# finish: export, check, render, record
+# --------------------------------------------------------------------------------------------------------------
+def _section(shape: cq.Workplane, axis: str, at=None):
+    """Remove the half of the part on the + side of a plane normal to `axis` (through the bbox center unless
+    `at` is given). Returns (cut shape, (axis index, plane coordinate))."""
+    bb = shape.val().BoundingBox()
+    big = 4 * max(bb.xlen, bb.ylen, bb.zlen) + 10
+    cx, cy, cz = bb.center.x, bb.center.y, bb.center.z
+    i = "xyz".index(axis)
+    c = [cx, cy, cz]
+    if at is not None:
+        c[i] = at
+    off = list(c)
+    off[i] = c[i] + big / 2
+    cutter = cq.Workplane("XY").box(big, big, big).translate(tuple(off))
+    try:
+        return shape.cut(cutter), (i, c[i])
+    except Exception:
+        return None, None
+
+
+def _plain(o):
+    if isinstance(o, dict):
+        return {str(k): _plain(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_plain(v) for v in o]
+    if isinstance(o, np.generic):
+        return o.item()
+    return o
+
+
+def finish(part: Part, shape: cq.Workplane, here: Path, tol=0.05, angtol=0.2, section=True):
+    here = Path(here)
+    step = here / f"{part.slug}.step"
+    stl = here / f"{part.slug}.stl"
+    cq.exporters.export(shape, str(step))
+    cq.exporters.export(shape, str(stl), tolerance=tol, angularTolerance=angtol)
+    solid = shape.val()
+    bb = solid.BoundingBox()
+    vol = float(solid.Volume())
+    m = mesh_points(stl)
+    fit = ft1_fit(m.vertices, part.min_wall, part.min_hole)
+    cut_path, plane = None, None
+    if section:
+        cut, plane = _section(shape, part.section_axis, getattr(part, "section_at", None))
+        if cut is not None:
+            cut_path = Path("/tmp") / f"{part.slug}-section.stl"
+            cq.exporters.export(cut, str(cut_path), tolerance=tol, angularTolerance=angtol)
+    dens = DENSITY.get(part.material)
+    subtitle = (f"reconstruction, fidelity {part.grade} ({part.process}, {part.material}); "
+                f"{bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm; FT-1: {fit['verdict']}")
+    render(part, stl, cut_path, here / "render.png", subtitle, cut_plane=plane)
+    rec = {
+        "slug": part.slug,
+        "part": part.name,
+        "catalog_id": part.catalog_id,
+        "generated_utc": dt.datetime.now(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "fidelity": {"grade": part.grade, "reason": part.grade_reason,
+                     "scale": "A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures "
+                              "scaled from a known dimension; D envelope or plausible shape"},
+        "process": part.process,
+        "material": part.material,
+        "sources": {s.id: {k: getattr(s, k) for k in ("title", "org", "date", "url", "license", "used_for")}
+                    for s in part.sources},
+        "dimensions": {k: {"value": d.value, "unit": d.unit, "source": d.source, "uncertainty": d.unc,
+                           **({"note": d.note} if d.note else {})} for k, d in part.dims.items()},
+        "plausible_features": part.plausible,
+        "pins_down": part.pins_down,
+        "still_guessed": part.still_guessed,
+        "model": {
+            "bbox_mm": [round(bb.xlen, 3), round(bb.ylen, 3), round(bb.zlen, 3)],
+            "volume_mm3": round(vol, 1),
+            "valid_solid": bool(solid.isValid()),
+            "mass_g_in_original_material": round(vol / 1000 * dens, 1) if dens else None,
+            "mass_g_in_AlSi10Mg": round(vol / 1000 * DENSITY["AlSi10Mg"], 1),
+            "stl_triangles": int(len(m.faces)),
+        },
+        "ft1": fit,
+        "files": {"step": step.name, "stl": stl.name, "render": "render.png"},
+    }
+    if part.notes:
+        rec["notes"] = part.notes
+    rec = _plain(rec)
+    (here / "part.yaml").write_text(yaml.safe_dump(rec, sort_keys=False, allow_unicode=True, width=110))
+    print(part.slug, "bbox", rec["model"]["bbox_mm"], "vol", rec["model"]["volume_mm3"], "valid",
+          rec["model"]["valid_solid"], "|", fit["verdict"])
+    return rec
