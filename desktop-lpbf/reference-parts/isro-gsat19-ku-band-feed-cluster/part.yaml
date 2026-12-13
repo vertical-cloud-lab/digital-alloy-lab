@@ -1,0 +1,127 @@
+slug: isro-gsat19-ku-band-feed-cluster
+part: ISRO GSAT-19 'North West Feed Cluster' (2x2 antenna feed cluster, one-piece LPBF aluminum, Wipro 3D / EOS,
+  2017)
+catalog_id: isro-gsat19-ku-band-feed-cluster
+generated_utc: '2026-12-13T07:06:09Z'
+fidelity:
+  grade: D
+  reason: only the height (320 mm), the 2 mm wall and the 2x2 cluster arrangement are public (S1, S2); horn size,
+    spacing, the waveguide stems and the flange are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: All you need to know about the country's first 3D printed functional component
+    org: Business Today (India)
+    date: '2017-09-07'
+    url: https://businesstoday.in/technology/news/all-you-need-to-know-about-the-country-first-3d-printed-functional-component-wipro-isro-gsat-19/story/259887.html
+    license: copyrighted, cited only
+    used_for: '''Feed Cluster'', aluminum, 320 mm tall, 2 mm wall, EOS printer, flying on GSAT-19'
+  S2:
+    title: 3D printed components rocket with Indian satellite launch
+    org: 3D Printing Industry
+    date: '2017-09-04'
+    url: https://3dprintingindustry.com/news/isro-uses-3d-printed-antenna-feed-on-gsat-19-satellite-120833/
+    license: copyrighted, cited only
+    used_for: '''North West Feed Cluster'', aluminum, Wipro with EOS, GSAT-19 launched 5 June 2017; SAC photos'
+dimensions:
+  height:
+    value: 320.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1 mm
+  wall:
+    value: 2.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-0.2 mm
+  aperture_id:
+    value: 60.0
+    unit: mm
+    source: 'est.: about 2.4 wavelengths at 12 GHz, typical of a multi-beam Ku-band feed horn'
+    uncertainty: +-15 mm
+  throat_id:
+    value: 18.0
+    unit: mm
+    source: 'est.: circular waveguide just above cutoff for Ku-band (WC75-class)'
+    uncertainty: +-3 mm
+  horn_len:
+    value: 150.0
+    unit: mm
+    source: 'est.: flare length'
+    uncertainty: +-40 mm
+  pitch:
+    value: 63.0
+    unit: mm
+    source: 'est.: horns packed so their outer walls merge (aperture OD 64 mm)'
+    uncertainty: +-10 mm
+  flange_side:
+    value: 136.0
+    unit: mm
+    source: 'est.: square rear mounting flange spanning the 2x2 stems'
+    uncertainty: +-20 mm
+  flange_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: rear flange thickness'
+    uncertainty: +-3 mm
+plausible_features:
+- four smooth conical horns (real feeds may be corrugated or multimode)
+- circular waveguide stems to a common rear flange
+- 'Ku-band sizing: the sources do not name the band'
+- 'AlSi10Mg: the sources say aluminum'
+pins_down:
+- overall height 320 mm and the 2 mm wall (S1)
+- one aluminum piece holding four feeds (S1, S2)
+still_guessed:
+- horn aperture and flare profile
+- how the feeds are combined or bent behind the cluster
+- mounting interface
+model:
+  bbox_mm:
+  - 136.0
+  - 136.0
+  - 320.0
+  volume_mm3: 375063.2
+  valid_solid: true
+  mass_g_in_original_material: 1001.4
+  mass_g_in_AlSi10Mg: 1001.4
+  stl_triangles: 9076
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0809
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 136.0
+      - 320.0
+      height_mm: 136.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1035
+      up_axis: x
+      footprint_dia_mm: 346.0
+      height_mm: 136.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0601
+      up_axis: x
+      footprint_dia_mm: 346.0
+      height_mm: 136.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1035
+  fine_features:
+  - 'smallest wall 0.207 mm at 0.103 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.103x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: isro-gsat19-ku-band-feed-cluster.step
+  stl: isro-gsat19-ku-band-feed-cluster.stl
+  render: render.png
+section_suggestion: one full-size horn mouth ring (64 mm OD) is too big; print a 0.3x model of the cluster (41 x
+  41 x 96 mm) lying down, or a full-size 11 mm slice through two horn walls on the T3 plate

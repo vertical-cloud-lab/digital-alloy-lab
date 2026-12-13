@@ -1,0 +1,221 @@
+slug: siemens-sgt-400-am-turbine-blades
+part: Siemens SGT-400 additively manufactured turbine blade (Materials Solutions, full-load engine test 2017)
+catalog_id: siemens-sgt-400-am-turbine-blades
+generated_utc: '2026-12-13T07:03:31Z'
+fidelity:
+  grade: C
+  reason: proportions read off the Siemens press photo (S1); absolute size from the stated 180 g blade mass (S3),
+    consistent with the stated 480 m/s tip speed and 11 t load (S1, S2); airfoil sections, cavity and fir-tree detail
+    are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS)
+material: Mar-M-247
+sources:
+  S1:
+    title: Siemens achieves breakthrough with 3D printed gas turbine blades (press release, reposted)
+    org: Siemens AG via idw-online
+    date: '2017-03-14'
+    url: https://idw-online.de/en/news669487
+    license: copyrighted, cited only
+    used_for: SGT-400, 13,000 rpm, gas over 1,250 C, over 1,600 km/h, 11 t load, cooling air over 400 C; polycrystalline
+      nickel superalloy powder; Materials Solutions, Worcester; photos idw newsimage 285588 (blades in a disc) and
+      285589 (single blade)
+  S2:
+    title: 'Emerging technology awards: manufacturing'
+    org: ASME Mechanical Engineering magazine
+    date: '2017'
+    url: https://www.asme.org/
+    license: copyrighted, cited only
+    used_for: 13,600 rpm and a blade tip speed of 480 m/s
+  S3:
+    title: Siemens 3D prints power turbine blades
+    org: Digital Engineering 24/7 (Reuters interview)
+    date: '2017'
+    url: https://digitalengineering247.com/article/siemens-3d-prints-power-turbine-blades
+    license: copyrighted, cited only
+    used_for: '''the blade weighs 180 grams'' (Siemens AM team lead)'
+  S4:
+    title: A review on the processing of aero-turbine blade using 3D print techniques
+    org: J. Manuf. Mater. Process.
+    date: '2022'
+    url: https://doi.org/10.3390/jmmp6010016
+    license: CC BY 4.0
+    used_for: summary of the Siemens test conditions
+dimensions:
+  mass_ref:
+    value: 180.0
+    unit: g
+    source: S3 (stated 180 g)
+    uncertainty: +-5 %
+  tip_radius:
+    value: 335.0
+    unit: mm
+    source: 'derived: 480 m/s at 13,600 rpm (S2) gives 337 mm; 1,600 km/h at 13,000 rpm (S1) 326 mm'
+    uncertainty: +-10
+  span:
+    value: 35.6
+    unit: mm
+    source: S1 photo 220 px x 0.162 mm/px (scale from the 180 g mass)
+    uncertainty: +-12 %
+  hub_chord:
+    value: 28.4
+    unit: mm
+    source: S1 photo, airfoil root about 0.8 x the platform's axial length (foreshortened est.)
+    uncertainty: +-20 %
+  tip_chord:
+    value: 25.0
+    unit: mm
+    source: S1 photo, slight taper
+    uncertainty: +-20 %
+  hub_turning:
+    value: 105.0
+    unit: deg
+    source: 'est.: HP rotor blade (inlet 40 deg, exit -65 deg)'
+    uncertainty: +-15 deg
+  tip_turning:
+    value: 90.0
+    unit: deg
+    source: est.
+    uncertainty: +-15 deg
+  hub_tmax:
+    value: 0.22
+    unit: '-'
+    source: 'est.: thickness/chord at the hub'
+    uncertainty: +-0.04
+  tip_tmax:
+    value: 0.16
+    unit: '-'
+    source: est.
+    uncertainty: +-0.04
+  te_thk:
+    value: 1.0
+    unit: mm
+    source: 'est.: cooled trailing edge with a slot row (S1 photo)'
+    uncertainty: +-0.3
+  platform_ax:
+    value: 32.4
+    unit: mm
+    source: S1 photo, platform 200 px axially without the seal wings
+    uncertainty: +-12 %
+  platform_tan:
+    value: 23.4
+    unit: mm
+    source: 'derived: pitch at the platform radius for about 65 blades (est.)'
+    uncertainty: +-20 %
+  platform_t:
+    value: 3.3
+    unit: mm
+    source: S1 photo
+    uncertainty: +-1.5
+  seal_wing:
+    value: 5.2
+    unit: mm
+    source: S1 photo, seal wings project about 20 px fore and aft
+    uncertainty: +-2
+  shank_h:
+    value: 15.4
+    unit: mm
+    source: S1 photo, shank 95 px tall
+    uncertainty: +-15 %
+  shank_tan:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  root_h:
+    value: 25.9
+    unit: mm
+    source: S1 photo, root block 160 px tall
+    uncertainty: +-15 %
+  root_ax:
+    value: 30.8
+    unit: mm
+    source: S1 photo, root 190 px axially
+    uncertainty: +-12 %
+  root_tan:
+    value: 21.7
+    unit: mm
+    source: 'est.: fir-tree width (the disc photo shows about 3 lobes per side)'
+    uncertainty: +-5
+  fir_lobes:
+    value: 3
+    unit: count
+    source: S1 photo 285588 (blades in a disc), about 3 lobes per side
+    uncertainty: +-1
+  cavity_wall:
+    value: 1.3
+    unit: mm
+    source: 'plausible: hollow airfoil, cavity offset 1.3 mm inside the section from 12 to 70 % of the camber'
+    uncertainty: unknown
+  te_slots:
+    value: 14
+    unit: count
+    source: S1 photo, a row of slots along the trailing edge (about 14 visible)
+    uncertainty: +-4
+  te_slot:
+    value: 0.8
+    unit: mm
+    source: est.
+    uncertainty: +-0.3
+plausible_features:
+- airfoil sections (circular-arc camber, 105-90 deg turning, NACA-like thickness) and their stacking
+- the hollow cavity (1.3 mm walls, 12-70 % of the camber) open at the tip rim and fed by a slot through the root
+- three-lobe fir tree (S1's own blade photo shows an unmachined block root)
+- 'alloy: S1 says only ''polycrystalline nickel superalloy''; Mar-M-247 is used for the mass estimate'
+pins_down:
+- blade mass 180 g (S3), matched by the model's volume; tip radius about 0.33 m from the stated tip speed (S1, S2)
+- 'layout from S1''s photo: tapered, twisted airfoil with a slot row along the trailing edge, platform with seal
+  wings fore and aft, a shank and a root about as tall as the airfoil'
+- full-load test at 13,000-13,600 rpm, gas over 1,250 C, 11 t centrifugal load (S1, S2)
+still_guessed:
+- stage, blade count (about 65 from the platform pitch, est.)
+- 'internal cooling layout (S1: a new design with revised internal cooling was tested)'
+- fir-tree profile
+model:
+  bbox_mm:
+  - 41.8
+  - 23.4
+  - 80.18
+  volume_mm3: 21183.0
+  valid_solid: true
+  mass_g_in_original_material: 180.9
+  mass_g_in_AlSi10Mg: 56.6
+  stl_triangles: 2086
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4701
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 41.8
+      - 80.18
+      height_mm: 23.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4205
+      up_axis: y
+      footprint_dia_mm: 85.13
+      height_mm: 23.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2568
+      up_axis: x
+      footprint_dia_mm: 80.99
+      height_mm: 41.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4701
+  fine_features:
+  - 'smallest wall 0.376 mm at 0.47 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.376 mm at 0.47 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.47x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: siemens-sgt-400-am-turbine-blades.step
+  stl: siemens-sgt-400-am-turbine-blades.stl
+  render: render.png
+section_suggestion: an 11 mm span slice of the airfoil (28 mm chord, cavity and trailing-edge slots), full size
+  on the T3 plate

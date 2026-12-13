@@ -392,9 +392,14 @@ def finish(part: Part, shape: cq.Workplane, here: Path, tol=0.05, angtol=0.2, se
     cq.exporters.export(shape, str(step))
     cq.exporters.export(shape, str(stl), tolerance=tol, angularTolerance=angtol)
     solid = shape.val()
-    bb = solid.BoundingBox()
     vol = float(solid.Volume())
     m = mesh_points(stl)
+    # extents from the exported mesh: OCC's BoundingBox() can be several percent loose on curved surfaces
+    _ext = m.bounds[1] - m.bounds[0]
+
+    class _BB:  # same attribute names as cq.BoundBox for the code below
+        xlen, ylen, zlen = (float(x) for x in _ext)
+    bb = _BB()
     fit = ft1_fit(m.vertices, part.min_wall, part.min_hole)
     cut_path, plane = None, None
     if section:
