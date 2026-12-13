@@ -73,6 +73,10 @@ NOT_DRAWN = [
     "The canned blower's after-cooler (a second G11e coil, which loop.py sizes: 31-42 C at the dryer instead of 41-68 C), "
     "between the can and the dryer. The bench's right end has no room for another 1.5 m coil under the blower; the "
     "free space above the check valve, beside the dryer, or a finned can are the places to look.",
+    "The loop's trace sample line. loop.py takes the AO 3000's sample, and the dew-point transmitter's, from the "
+    "blower's outlet before the dryer (+30 to +45 mbar) and returns it to the blower's inlet: the blower drives it, "
+    "and it costs no argon. ftctl assumes that plumbing, so its cell sees the box only while the blower runs. The "
+    "drawn trace line still starts at the trap's tap, as once-through; that tap stays for the once-through fallback.",
 ]
 
 # Contacts by design, for the interference check of the loop variant (the default model's JOINTS are untouched)

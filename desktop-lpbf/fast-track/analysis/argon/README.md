@@ -431,7 +431,8 @@ Until both exist, 2.5 m/s stands.
   - Not drawn:
     - the supply line to the nozzle (no route past the box's left side was found: the frame's brackets and braces,
       the feed bulkhead and MON2's light port are in the way);
-    - the second HEPA, the switches, and the canned blower's after-cooler.
+    - the second HEPA (it fits stacked on the first), the switches, the canned blower's after-cooler, and the trace
+      sample line from the blower's outlet (the drawn line still starts at the trap, as once-through).
 
 ## 7. Rerun
 
@@ -469,7 +470,7 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_loop.py             # th
   needs the dew-point transmitter, which `ftctl` only warns on for now. A water limit for AlSi10Mg needs A/B builds:
   the same bars with the loop and once-through, compared by density and CT.
 - **The CAD leaves out** the loop's supply line (no route past the box's left side was found, §6), the second HEPA,
-  the two pressure switches and the canned blower's after-cooler.
+  the two pressure switches, the canned blower's after-cooler and the trace sample line from the blower's outlet.
 - **The two O₂ sensors are compared only at the purge.** A trace sample valve that fails shut mid-build would freeze
   the cell's reading unseen, in both modes. A running cross-check against the percent sensor is part of Edison's
   stricter O₂ logic (§3.6).

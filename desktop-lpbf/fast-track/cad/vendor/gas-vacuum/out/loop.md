@@ -6,7 +6,7 @@ Built with `ft_model.build('FT-1', bed='t3', gas_loop=True)`; the default model 
 
 | parts | build_s | checks_s | interference_s | clashes | contacts | routes | routes_failing | loop_nuts | loop_nuts_blocked | loop_backups_blocked | loop_by_hand | loop_by_hand_blocked | loop_bench | loop_bench_blocked_in_place |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 59 | 81 | 43 | 9 | 0 | 76 | 4 | 0 | 0 | 0 | 0 | 17 | 0 | 6 | 1 |
+| 59 | 82 | 43 | 9 | 0 | 76 | 4 | 0 | 0 | 0 | 0 | 17 | 0 | 6 | 1 |
 
 ## Parts
 
@@ -152,4 +152,5 @@ Designed contacts: 76 (KF joints, threads, welds; `LOOP_JOINTS` and ft_checks' J
 - The vent's hose from the CB75 to the hood, and the make-up's needle valve and 0.5-5 L/min flowmeter (G11i).
 - The T3 nozzle's feed: loop.md says its present Ø7 feed adds about 5.3 kPa at 110 L/min, so the loop's nozzle needs a 1/2 in. or larger feed (PR 397's new stacks take it). The inside of the box is not redrawn.
 - The canned blower's after-cooler (a second G11e coil, which loop.py sizes: 31-42 C at the dryer instead of 41-68 C), between the can and the dryer. The bench's right end has no room for another 1.5 m coil under the blower; the free space above the check valve, beside the dryer, or a finned can are the places to look.
+- The loop's trace sample line. loop.py takes the AO 3000's sample, and the dew-point transmitter's, from the blower's outlet before the dryer (+30 to +45 mbar) and returns it to the blower's inlet: the blower drives it, and it costs no argon. ftctl assumes that plumbing, so its cell sees the box only while the blower runs. The drawn trace line still starts at the trap's tap, as once-through; that tap stays for the once-through fallback.
 

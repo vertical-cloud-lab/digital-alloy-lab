@@ -124,7 +124,8 @@ loop part against every part of the model.
 1. The settling trap (G11c, made) hangs from the exhaust tee's branch where the CB75 was. It is a 2-1/2 in. 304
    pot, 140 mm long, with a 3/4 NPT coupling in its top cap and a KF-25 outlet on the side 89 mm below the inlet. A
    55 mm sump sits under the outlet, with a KF-25 drain and a blank flange 25 mm below the pot, so a hand reaches
-   its clamp. Its 1/8 NPT sample tap is where the CB75's was, so the AO 3000's trace line is unchanged.
+   its clamp. Its 1/8 NPT sample tap is where the CB75's was, so the AO 3000's once-through trace line still fits it.
+   In the loop the sample comes from the blower's outlet instead, which isn't drawn (below).
 2. The spool, elbow, ball valve 1 and the HEPA. A KF-25 nipple and elbow turn the line along the bench's back at
    z -165, between the cabinet stand's brackets and the laser cables (y 490). Ball valve 1 sits on that run, its
    lever swinging toward the bench's back edge. A straight 1 in. x 0.065 line, welded to KF-25 stubs, then runs to
@@ -186,6 +187,10 @@ are ISO 1609 class sizes, not read from a maker's table (grade D).
 - **The canned blower's after-cooler**, a second G11e coil. `loop.py` sizes it at 31-42 °C into the dryer, against
   41-68 °C without it. Another 1.5 m coil doesn't fit under the blower. It could go in the free space above the
   check valve beside the dryer, or the can could be finned instead.
+- **The loop's trace sample line.** `loop.py` takes the AO 3000's sample, and the dew-point transmitter's, from the
+  blower's outlet before the dryer (+30 to +45 mbar) and returns it to the blower's inlet. The blower drives it, and
+  it costs no argon. `ftctl` assumes that plumbing: the cell sees the box only while the blower runs. The drawn trace
+  line still starts at the trap's tap, as once-through. That tap stays for the once-through fallback.
 
 ## Assembly order
 
