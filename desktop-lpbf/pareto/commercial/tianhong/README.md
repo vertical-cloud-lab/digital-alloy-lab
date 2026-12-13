@@ -635,8 +635,8 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
     interlock's PL, and the window's OD;
   - the maker has an FDA laser product report for the machine, with the accession number to put on Form FDA 2877.
     Without the report, a direct import can't enter as a complying product (section 4.1).
-- **With the direct-import items** ($58,000), it would sit level with the FastForm X1 ($58,500). The FastForm X1 is also an
-  import and would need most of the same items.
+- **With the direct-import items** ($58,000), it would sit level with the FastForm X1 ($58,500). The FastForm X1 is
+  also an import and would need most of the same items.
 - **Other effects of the rerun:**
   - The gate-source label in every row changed, from the old branch name to `desktop-lpbf/pareto/safety/gate.py`,
     since the gate is now on this branch; no number changed.
@@ -673,8 +673,9 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
 
    Even then, the saving is within the cost range.
 5. **The larger machine is different.** The MX150's $89,000 is 3.6 times the maker's $25,000 for the LM-M150, leaving
-   $44,000 for delivery, installation, warranty, support and margin. If the lab ever wants a 150 mm machine with flat E8 bars, buying that one direct is worth costing
-   properly. It needs 380 V three-phase power (about $20,000 of work in CB 154) and is off the front today.
+   $44,000 for delivery, installation, warranty, support and margin. If the lab ever wants a 150 mm machine with
+   flat E8 bars, buying that one direct is worth costing properly. It needs 380 V three-phase power (about $20,000
+   of work in CB 154) and is off the front today.
 6. **DoD money.** FY2026 NDAA §849 bars DoD from buying AM machines made in China (see the commercial study), so
    neither option fits DoD-funded work.
 
@@ -800,7 +801,8 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
 - **From the Actions runner only.** Every page was read on 2026-12-13 from this job's GitHub-hosted runner, whose exit
   network is AS8075 (Microsoft). The tools were WebSearch, WebFetch, plain HTTP fetches without a proxy, and headless
   Chrome for screenshots. Nothing went through the lab Pi, its SOCKS tunnel or any other tailnet device, even where a
-  site blocked the runner. Each block was screenshotted once and not retried ([Sites that blocked the runner](#sites-that-blocked-the-runner)).
+  site blocked the runner. Each block was screenshotted once and not retried
+  ([Sites that blocked the runner](#sites-that-blocked-the-runner)).
 - **No contact.** No form, inquiry button, chat, account, sign-in, quote request or cart was used. Prices are what
   public pages showed.
 - **Six workers in parallel,** each searching in English and Chinese:
@@ -927,7 +929,8 @@ These also failed, without a screenshot:
 - **No one was contacted,** by rule. Every price is a public asking price, and nothing was confirmed with the maker
   or Mastrex; section 7 lists the questions a person could ask.
 - **Chinese sources the runner couldn't reach** were not tried another way, by rule: CNKI, Wanfang, Baidu Scholar,
-  1688, JD, ccgp.gov.cn and the provincial procurement searches ([Sites that blocked the runner](#sites-that-blocked-the-runner)).
+  1688, JD, ccgp.gov.cn and the provincial procurement searches
+  ([Sites that blocked the runner](#sites-that-blocked-the-runner)).
 - **No web searches after about 03:58 UTC,** when the session's shared search budget ran out; later reads fetched
   pages whose addresses were already known.
 - **`commercial.py` was not edited.** So:
