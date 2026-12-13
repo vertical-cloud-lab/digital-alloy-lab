@@ -15,7 +15,7 @@ S = [
     Source('S1', 'NAVAIR marks first flight with 3-D printed, safety-critical parts', 'DSIAC (reprint of US Navy article)', '2016-08-02',
            'https://dsiac.dtic.mil/articles/navair-marks-first-flight-with-3-d-printed-safety-critical-parts',
            'US-gov public domain (Navy release)', 'names the assembly: one of four that attach the engine nacelle to the primary wing structure; titanium; no dimensions'),
-    Source('S2', 'NAWCAD members enable Osprey flight with 3D-printed parts', 'Joint Base McGuire-Dix-Lakehurst (US DoD)', '2016',
+    Source('S7', 'NAWCAD members enable Osprey flight with 3D-printed parts', 'Joint Base McGuire-Dix-Lakehurst (US DoD)', '2016',
            'https://www.jbmdl.jb.mil/News/Article-Display/Article/883173/nawcad-members-enable-osprey-flight-with-3d-printed-parts/',
            'US-gov public domain', 'printed at NAWCAD Lakehurst; link and fitting assembly'),
     Source('S4', 'NAVAIR marks first flight with 3-D printed, safety-critical parts (NAVAIR news page with two US Navy photos)',

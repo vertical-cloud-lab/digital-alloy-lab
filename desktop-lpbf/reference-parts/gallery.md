@@ -1309,7 +1309,7 @@ Sources: [S1](https://www.dvidshub.net/news/563693/frce-delivers-first-metal-3d-
 
 **Grade C** · LPBF (not stated in S1; powder bed fusion widely reported, u · Titanium (Ti-6Al-4V assumed) · 226 × 80 × 70 mm · FT-1: 0.16x on T3 · status: flown (2016-07-29) · [`v22-nacelle-link-and-fitting/`](v22-nacelle-link-and-fitting/RECONSTRUCTION.md)
 
-Sources: [S1](https://dsiac.dtic.mil/articles/navair-marks-first-flight-with-3-d-printed-safety-critical-parts) NAVAIR marks first flight with 3-D printed, safety-critical parts · [S2](https://www.jbmdl.jb.mil/News/Article-Display/Article/883173/nawcad-members-enable-osprey-flight-with-3d-printed-parts/) NAWCAD members enable Osprey flight with 3D-printed parts · [S4](https://www.navair.navy.mil/node/23951) NAVAIR marks first flight with 3-D printed, safety-critical parts (NAVAIR news page with t
+Sources: [S1](https://dsiac.dtic.mil/articles/navair-marks-first-flight-with-3-d-printed-safety-critical-parts) NAVAIR marks first flight with 3-D printed, safety-critical parts · [S7](https://www.jbmdl.jb.mil/News/Article-Display/Article/883173/nawcad-members-enable-osprey-flight-with-3d-printed-parts/) NAWCAD members enable Osprey flight with 3D-printed parts · [S4](https://www.navair.navy.mil/node/23951) NAVAIR marks first flight with 3-D printed, safety-critical parts (NAVAIR news page with t
 
 ### QinetiQ A109S air-data boom hinge (recycled titanium)
 
