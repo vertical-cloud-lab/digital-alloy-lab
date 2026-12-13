@@ -169,7 +169,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 90753
+    "price_ex_facility_expected": 90259
    },
    "L1c-box-t3-xometry-thor-t3_hopper-g3-outside_rush-eksma-d100-circC-fepre-c2": {
     "function": 0.669,
@@ -187,7 +187,7 @@
      6.42,
      14.82
     ],
-    "price_ex_facility_expected": 91300
+    "price_ex_facility_expected": 90806
    }
   },
   "pick_detail": {
@@ -339,7 +339,7 @@
      7.42,
      14.95
     ],
-    "price_ex_facility_expected": 90753
+    "price_ex_facility_expected": 90259
    }
   },
   "pick_detail": {
@@ -491,7 +491,7 @@
      6.84,
      14.82
     ],
-    "price_ex_facility_expected": 91797
+    "price_ex_facility_expected": 91303
    }
   },
   "pick_detail": {

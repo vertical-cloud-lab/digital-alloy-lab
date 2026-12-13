@@ -19,7 +19,7 @@ Plan: 4.7 / 6.7 / 15.1 weeks, $75,000 all-in expected ($84,500 with facility wor
 | Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 4.7 / 6.7 / 15.1 | +0.00 | $73,000 | -$2,000 | $82,500 | -$2,000 | pass |
 | a vendor's second card order (the T3 pieces) two weeks after its first instead of one (mock_orders.py's STAGGER puts FT-1T3's own order on day 10) | 5.7 / 6.7 / 15.1 | +0.00 | $75,000 | +$0 | $84,500 | +$0 | pass |
 | Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 4.7 / 6.7 / 15.1 | -0.02 | $75,000 | +$0 | $84,500 | +$0 | pass |
-| the used laser passes its bench test (the used-laser risk allowance taken out) | 4.7 / 6.3 / 12.6 | -0.38 | $74,500 | +$0 | $84,000 | +$0 | pass |
+| the used laser passes its acceptance test (the used-laser risk allowance taken out) | 4.7 / 6.3 / 12.6 | -0.38 | $74,500 | +$0 | $84,000 | +$0 | pass |
 | both of the last two | 4.7 / 6.3 / 12.6 | -0.39 | $74,500 | +$0 | $84,000 | +$0 | pass |
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 4.7 / 6.7 / 15.1 | +0.00 | $75,000 | +$0 | $84,500 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.7 / 6.7 / 15.1 | +0.00 | $75,000 | +$0 | $84,500 | +$0 | pass |
@@ -42,7 +42,7 @@ Plan: 5.3 / 8.1 / 16.4 weeks, $75,000 all-in expected ($84,500 with facility wor
 | Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 5.3 / 8.1 / 16.4 | +0.00 | $73,500 | -$2,000 | $83,000 | -$2,000 | pass |
 | a vendor's second card order (the T3 pieces) two weeks after its first instead of one (mock_orders.py's STAGGER puts FT-1T3's own order on day 10) | 5.8 / 8.1 / 16.4 | +0.00 | $75,000 | +$0 | $84,500 | +$0 | pass |
 | Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 5.3 / 8.1 / 16.4 | +0.00 | $75,000 | +$0 | $84,500 | +$0 | pass |
-| the used laser passes its bench test (the used-laser risk allowance taken out) | 5.3 / 7.7 / 13.9 | -0.37 | $75,000 | +$0 | $84,500 | +$0 | pass |
+| the used laser passes its acceptance test (the used-laser risk allowance taken out) | 5.3 / 7.7 / 13.9 | -0.37 | $75,000 | +$0 | $84,500 | +$0 | pass |
 | both of the last two | 5.3 / 7.7 / 13.9 | -0.37 | $75,000 | +$0 | $84,500 | +$0 | pass |
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 5.3 / 8.1 / 16.4 | +0.00 | $75,000 | +$0 | $84,500 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 5.3 / 7.7 / 16.4 | -0.40 | $75,000 | +$0 | $84,500 | +$0 | pass |
@@ -65,7 +65,7 @@ Plan: 4.7 / 6.7 / 15.1 weeks, $75,500 all-in expected ($85,000 with facility wor
 | Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 4.7 / 6.7 / 15.1 | +0.00 | $74,000 | -$2,000 | $83,500 | -$2,000 | pass |
 | a vendor's second card order (the T3 pieces) two weeks after its first instead of one (mock_orders.py's STAGGER puts FT-1T3's own order on day 10) | 5.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$0 | $85,000 | +$0 | pass |
 | Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 4.7 / 6.7 / 15.1 | -0.02 | $75,500 | +$0 | $85,000 | +$0 | pass |
-| the used laser passes its bench test (the used-laser risk allowance taken out) | 4.7 / 6.3 / 12.6 | -0.38 | $75,500 | +$0 | $85,000 | +$0 | pass |
+| the used laser passes its acceptance test (the used-laser risk allowance taken out) | 4.7 / 6.3 / 12.6 | -0.38 | $75,500 | +$0 | $85,000 | +$0 | pass |
 | both of the last two | 4.7 / 6.3 / 12.6 | -0.39 | $75,500 | +$0 | $85,000 | +$0 | pass |
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 4.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$0 | $85,000 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$0 | $85,000 | +$0 | pass |
@@ -88,7 +88,7 @@ Plan: 4.2 / 6.2 / 14.4 weeks, $66,500 all-in expected ($76,000 with facility wor
 | Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 4.2 / 6.2 / 14.4 | +0.00 | $65,000 | -$2,000 | $74,500 | -$2,000 | pass |
 | a vendor's second card order (the T3 pieces) two weeks after its first instead of one (mock_orders.py's STAGGER puts FT-1T3's own order on day 10) | 4.2 / 6.2 / 14.4 | +0.00 | $66,500 | +$0 | $76,000 | +$0 | pass |
 | Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 4.2 / 6.2 / 14.4 | -0.02 | $66,500 | +$0 | $76,000 | +$0 | pass |
-| the used laser passes its bench test (the used-laser risk allowance taken out) | 4.2 / 5.9 / 11.9 | -0.38 | $66,500 | +$0 | $76,000 | +$0 | pass |
+| the used laser passes its acceptance test (the used-laser risk allowance taken out) | 4.2 / 5.9 / 11.9 | -0.38 | $66,500 | +$0 | $76,000 | +$0 | pass |
 | both of the last two | 4.2 / 5.8 / 11.9 | -0.39 | $66,500 | +$0 | $76,000 | +$0 | pass |
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 4.2 / 6.2 / 14.4 | +0.00 | $66,500 | +$0 | $76,000 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.2 / 6.2 / 14.4 | +0.00 | $66,500 | +$0 | $76,000 | +$0 | pass |
@@ -111,7 +111,7 @@ Plan: 4.7 / 6.7 / 15.1 weeks, $75,500 all-in expected ($85,000 with facility wor
 | Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 4.7 / 6.7 / 15.1 | +0.00 | $74,000 | -$2,000 | $83,500 | -$2,000 | pass |
 | a vendor's second card order (the T3 pieces) two weeks after its first instead of one (mock_orders.py's STAGGER puts FT-1T3's own order on day 10) | 5.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$0 | $85,000 | +$0 | pass |
 | Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 4.7 / 6.7 / 15.1 | -0.02 | $75,500 | +$0 | $85,000 | +$0 | pass |
-| the used laser passes its bench test (the used-laser risk allowance taken out) | 4.7 / 6.3 / 12.6 | -0.38 | $75,500 | +$0 | $85,000 | +$0 | pass |
+| the used laser passes its acceptance test (the used-laser risk allowance taken out) | 4.7 / 6.3 / 12.6 | -0.38 | $75,500 | +$0 | $85,000 | +$0 | pass |
 | both of the last two | 4.7 / 6.3 / 12.6 | -0.39 | $75,500 | +$0 | $85,000 | +$0 | pass |
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 4.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$0 | $85,000 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$0 | $85,000 | +$0 | pass |
@@ -134,7 +134,7 @@ Plan: 4.9 / 7.4 / 15.4 weeks, $64,500 all-in expected ($74,000 with facility wor
 | Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 4.9 / 7.4 / 15.4 | +0.00 | $63,000 | -$2,000 | $72,500 | -$2,000 | pass |
 | a vendor's second card order (the T3 pieces) two weeks after its first instead of one (mock_orders.py's STAGGER puts FT-1T3's own order on day 10) | 4.9 / 7.4 / 15.4 | +0.00 | $64,500 | +$0 | $74,000 | +$0 | pass |
 | Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 4.9 / 7.4 / 15.4 | +0.00 | $64,500 | +$0 | $74,000 | +$0 | pass |
-| the used laser passes its bench test (the used-laser risk allowance taken out) | 4.9 / 7.0 / 12.9 | -0.38 | $64,500 | +$0 | $74,000 | +$0 | pass |
+| the used laser passes its acceptance test (the used-laser risk allowance taken out) | 4.9 / 7.0 / 12.9 | -0.38 | $64,500 | +$0 | $74,000 | +$0 | pass |
 | both of the last two | 4.9 / 7.0 / 12.9 | -0.38 | $64,500 | +$0 | $74,000 | +$0 | pass |
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 4.9 / 7.4 / 15.4 | +0.00 | $64,500 | +$0 | $74,000 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.9 / 7.0 / 15.4 | -0.40 | $64,500 | +$0 | $74,000 | +$0 | pass |
@@ -157,7 +157,7 @@ Plan: 5.2 / 8.9 / 15.4 weeks, $63,500 all-in expected ($71,500 with facility wor
 | Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 5.2 / 8.9 / 15.4 | +0.00 | $63,500 | +$0 | $71,500 | +$0 | pass |
 | a vendor's second card order (the T3 pieces) two weeks after its first instead of one (mock_orders.py's STAGGER puts FT-1T3's own order on day 10) | 5.2 / 8.9 / 15.4 | +0.00 | $63,500 | +$0 | $71,500 | +$0 | pass |
 | Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 5.2 / 8.9 / 15.4 | +0.00 | $63,500 | +$0 | $71,500 | +$0 | pass |
-| the used laser passes its bench test (the used-laser risk allowance taken out) | 5.2 / 8.3 / 12.9 | -0.62 | $62,500 | -$1,000 | $70,500 | -$1,000 | pass |
+| the used laser passes its acceptance test (the used-laser risk allowance taken out) | 5.2 / 8.3 / 12.9 | -0.62 | $62,500 | -$1,000 | $70,500 | -$1,000 | pass |
 | both of the last two | 5.2 / 8.3 / 12.9 | -0.62 | $62,500 | -$1,000 | $70,500 | -$1,000 | pass |
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 5.2 / 8.9 / 15.4 | +0.00 | $63,500 | +$0 | $71,500 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 5.2 / 8.9 / 15.4 | +0.00 | $63,500 | +$0 | $71,500 | +$0 | pass |
@@ -180,7 +180,7 @@ Plan: 4.2 / 6.1 / 14.4 weeks, $77,500 all-in expected ($85,500 with facility wor
 | Facilities says no to the loop: the TEYU CW-6000DN on its own circuit | 4.2 / 6.1 / 14.4 | +0.00 | $77,500 | +$0 | $85,500 | +$0 | pass |
 | a vendor's second card order (the T3 pieces) two weeks after its first instead of one (mock_orders.py's STAGGER puts FT-1T3's own order on day 10) | 4.2 / 6.1 / 14.4 | +0.00 | $77,500 | +$0 | $85,500 | +$0 | pass |
 | Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4) | 4.2 / 6.1 / 14.4 | +0.00 | $77,500 | +$0 | $85,500 | +$0 | pass |
-| the used laser passes its bench test (the used-laser risk allowance taken out) | 4.2 / 5.9 / 11.9 | -0.25 | $76,000 | -$1,500 | $84,000 | -$1,500 | pass |
+| the used laser passes its acceptance test (the used-laser risk allowance taken out) | 4.2 / 5.9 / 11.9 | -0.25 | $76,000 | -$1,500 | $84,000 | -$1,500 | pass |
 | both of the last two | 4.2 / 5.9 / 11.9 | -0.25 | $76,000 | -$1,500 | $84,000 | -$1,500 | pass |
 | EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run) | 4.2 / 6.1 / 14.4 | +0.00 | $77,500 | +$0 | $85,500 | +$0 | pass |
 | the field evaluation booked for the day assembly ends (0.5 weeks expected instead of 1.5) | 4.2 / 6.1 / 14.4 | +0.00 | $77,500 | +$0 | $85,500 | +$0 | pass |

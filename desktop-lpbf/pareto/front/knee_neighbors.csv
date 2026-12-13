@@ -21,7 +21,7 @@ frame,g4b,portal,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal-outside-e
 frame,g4b,portal_steel,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2,yes,0.0116,0.0,1476,False
 frame,g4b,welded,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2,yes,0.0116,0.0,1435,False
 route,outside,outside_rush,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside_rush-eksma-d100-circC-fepre-c2,yes,0.0,0.0,547,False
-dump,eksma,ophir,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-ophir-d100-circC-fepre-c2,yes,0.0,0.0,3249,False
+dump,eksma,ophir,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-ophir-d100-circC-fepre-c2,yes,0.0,0.0,2755,False
 circuits,C,A,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circA-fepre-c2,yes,0.0,0.39,0,False
 circuits,C,D,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circD-fepre-c2,yes,0.0,0.39,0,False
 field_eval,prebooked,after,L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-feafter-c2,yes,0.0,2.48,0,False

@@ -39,7 +39,7 @@ and [`synthesis_readme.py`](front/synthesis_readme.py). The last one writes this
 ## The answer
 
 <!-- BEGIN headline -->
-Run of 2026-12-13 01:00 UTC: **380,211 designs where BYU only assembles, 207,361 pass the strict safety gate, 42 on the front** (all assembled; no bought machine is on it). With BYU's shop allowed as well, the run has 887,091 designs and 55 front points ([`front/with_shop/`](front/with_shop/)).
+Run of 2026-12-13 01:43 UTC: **380,211 designs where BYU only assembles, 207,361 pass the strict safety gate, 42 on the front** (all assembled; no bought machine is on it). With BYU's shop allowed as well, the run has 887,091 designs and 55 front points ([`front/with_shop/`](front/with_shop/)).
 
 - **The pick once the requirements are applied:** [`L1-box-d40_then_t3-mix_cheap-gasr110-slit15-g4b-outside-d100-circC-c2`](front/bom/L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2.md), function 0.97, **6.7 weeks** to first E8 bars (4.7-15.1), **$75,500 all-in** ($60,500-$92,000) with CB 154's facility work apart; $85,000 with it.
 - **The fastest real part, with the requirements applied:** [`L1-box-d40-gasr47-slit15-g3-outside-d508-circC-c2`](front/bom/L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2.md), function 0.75, 6.2 weeks to first coupons on the Ø40 plate, $66,500 all-in ($76,000 with facility work). Without R-USED-OK, [`L1c-box-d40-gasr47-slit15-g3-outside-d508-circC-c2`](front/bom/L1c-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2.md) is 0.1 weeks faster, at $78,500 all-in, but its laser (L1c) has no return window or guarantee.

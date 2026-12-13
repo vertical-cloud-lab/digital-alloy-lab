@@ -8,7 +8,7 @@ A Ø40-then-T3 design needs its T3 pieces only after the Ø40 coupons. On a samp
 
 25920 T3-first designs re-evaluated; the front has 46 points (8 join, 4 leave). Knee: `L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2` (as run).
 
-Fastest T3-first designs: `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2` 6.42 weeks, function 0.669, $87,500; `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2` 6.42 weeks, function 0.669, $91,000.
+Fastest T3-first designs: `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2` 6.42 weeks, function 0.669, $87,500; `L1c-box-t3-xometry-thor-t3_hopper-g3-outside-ophir-d100-circC-fepre-c2` 6.42 weeks, function 0.669, $90,500.
 
 The fastest T3-first design for each laser: L1c 6.42 weeks (`L1c-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.669, $87,500); L1 6.55 weeks (`L1-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.669, $76,000); L1b 6.55 weeks (`L1b-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.620, $76,000); L1v3 7.05 weeks (`L1v3-box-t3-xometry-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.620, $76,000); L1v2 8.04 weeks (`L1v2-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.666, $74,500); L1v1 18.66 weeks (`L1v1-box-t3-mix_cheap-thor-t3_hopper-g3-outside-eksma-d100-circC-fepre-c2`, function 0.666, $88,500).
 

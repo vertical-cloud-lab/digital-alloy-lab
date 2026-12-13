@@ -50,7 +50,7 @@ SCEN = {
     "cool_fast": ({"FRONT_PATCH": "cool_fast"}, {},
                   "Facilities does the water-cooled laser's tie-in in 1-4 weeks, 2 expected (instead of 2-8, 4)"),
     "laser_ok": ({"FRONT_PATCH": "laser_ok"}, {},
-                 "the used laser passes its bench test (the used-laser risk allowance taken out)"),
+                 "the used laser passes its acceptance test (the used-laser risk allowance taken out)"),
     "both": ({"FRONT_PATCH": "cool_fast,laser_ok"}, {}, "both of the last two"),
     "dump_fast": ({"FRONT_PATCH": "dump_fast"}, {},
                   "EKSMA's dump in stock again (2-4 days to ship instead of 10-20; out of stock since the lean run)"),
