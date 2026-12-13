@@ -368,10 +368,13 @@ items and the electrical listing are the same gap for both routes. Support is th
   - none on the red lists of Import Alerts 95-04 or 95-05 [regulatory 12, 14];
   - none of the 276,459 import refusal lines from 2014 to November 2026 [regulatory 16];
   - no device establishment registration (openFDA) [regulatory 96];
-  - FDA publishes no lookup of report accession numbers [regulatory 31, 34]. Only the maker's CDRH acknowledgement
-    letter can show one.
+  - FDA publishes no lookup of report accession numbers [regulatory 31, 34]. Its import guidance says officers use
+    the number "to query the CDRH computer data base to verify that the product being imported has been certified
+    and reported", an internal check [regulatory 113]. Only the maker's CDRH acknowledgement letter can show one.
 
-  The absence of refusals says nothing about a report: a product never shipped to the US leaves no record. FDA does
+  The absence of refusals says nothing about a report: a product never shipped to the US leaves no record. Nor does
+  the maker's RAPID + TCT 2025 booth: a noncompliant product may enter for a trade show under bond, and "Class IIIb
+  and IV lasers may NOT operate (turn on product(s)) at trade shows" [regulatory 114]. FDA does
   refuse Chinese laser machines for missing reports ("NO REGISTR-476": "no reporting has been provided"), 54 laser
   cutters since 2024 among them [regulatory 16]. Since March 2026, Import Alert 95-05 also lists Sino-Galvo, a
   Chinese scanner maker, for its own laser markers [regulatory 14].
