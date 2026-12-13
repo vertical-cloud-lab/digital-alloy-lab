@@ -1,0 +1,27 @@
+{
+ "slug": "delavan-am-nozzle-tip-us20140367494",
+ "piece": "exit-end-15mm",
+ "scale": 1.0,
+ "tests": "the exit end: air lip, swirl vanes, fuel conic and exit ports (0.6 mm holes)",
+ "extent_mm": [
+  34.0,
+  34.0,
+  15.0
+ ],
+ "volume_mm3": 8216.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.6 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "cyl",
+  "r": 17.9,
+  "z0": 23.0,
+  "z1": 38.1
+ }
+}

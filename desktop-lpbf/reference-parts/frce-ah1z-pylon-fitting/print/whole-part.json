@@ -1,0 +1,24 @@
+{
+ "slug": "frce-ah1z-pylon-fitting",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "the whole flight-certified fitting at full size",
+ "extent_mm": [
+  50.0,
+  17.0,
+  6.0
+ ],
+ "volume_mm3": 3474.3,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

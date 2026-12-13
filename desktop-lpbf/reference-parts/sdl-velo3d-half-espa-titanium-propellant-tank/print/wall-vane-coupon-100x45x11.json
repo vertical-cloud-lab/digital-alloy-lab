@@ -1,0 +1,30 @@
+{
+ "slug": "sdl-velo3d-half-espa-titanium-propellant-tank",
+ "piece": "wall-vane-coupon-100x45x11",
+ "scale": 1.0,
+ "tests": "3.2 mm sidewall with one 2 mm vane root and two exterior ribs, the joint where the burst test yielded",
+ "extent_mm": [
+  100.0,
+  32.2,
+  11.0
+ ],
+ "volume_mm3": 4394.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -50,
+  "x1": 50,
+  "y0": -140,
+  "y1": -95,
+  "z0": 60,
+  "z1": 71
+ }
+}
