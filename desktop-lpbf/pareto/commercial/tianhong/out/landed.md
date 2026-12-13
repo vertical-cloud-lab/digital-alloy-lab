@@ -50,5 +50,12 @@ Direct-import items commercial.py's basis doesn't carry (this study's estimates;
 Mastrex's list price against the maker's own price for the same machine (expected values):
 
 - `N-TH-M100DL` (LM-M100D Lite (300 W)) against the Mastrex MX100 ($39,000 list): the maker asks $18,000 FOB (120,251 CNY at the ECB rate of 2026-12-11), so Mastrex's list is 2.17 times it. Landed at CB 154's dock by air (40 % duty, MPF, broker, freight) the maker's one-unit price comes to about $29,462, which leaves $9,538 (24% of Mastrex's list) for Mastrex's US freight, install, training, warranty, support and margin, if Mastrex pays the maker's one-unit price and the same duty.
-- `N-TH-M100D` (LM-M100D, dental (300 W, Ø120 x 100 mm)) against the Mastrex MX120 ($49,000 list): the maker asks $33,000 FOB (220,460 CNY at the ECB rate of 2026-12-11), so Mastrex's list is 1.48 times it. Landed at CB 154's dock by air (40 % duty, MPF, broker, freight) the maker's one-unit price comes to about $50,514, $1,514 more than Mastrex's list, so Mastrex buys for less than the maker's one-unit price, or set that list price before the 12.5 % duty of 2026-07-24.
+- `N-TH-M100D` (LM-M100D, dental (300 W, Ø120 x 100 mm)) against the Mastrex MX120 ($49,000 list): the maker asks $33,000 FOB (220,460 CNY at the ECB rate of 2026-12-11), so Mastrex's list is 1.48 times it. Landed at CB 154's dock by air (40 % duty, MPF, broker, freight) the maker's one-unit price comes to about $50,514, $1,514 more than Mastrex's list, so Mastrex must pay the maker less than its one-unit price (the maker's own ladder goes down for larger orders).
 - `N-TH-M150` (TH-M150 / LM-M150 (500 W)) against the Mastrex MX150 ($89,000 list): the maker asks $25,000 FOB (167,015 CNY at the ECB rate of 2026-12-11), so Mastrex's list is 3.56 times it. Landed at CB 154's dock by air (40 % duty, MPF, broker, freight) the maker's one-unit price comes to about $44,787, which leaves $44,213 (50% of Mastrex's list) for Mastrex's US freight, install, training, warranty, support and margin, if Mastrex pays the maker's one-unit price and the same duty.
+
+Sensitivity: the maker's Made-in-China showroom asks US$15,000 for an LM-M100D Lite listing that it describes with a 200 W laser (prices 116, 117). Costed the same way, by air:
+
+| Price used | All-in, low / expected / high | Change, expected |
+|---|---|---|
+| $18,000 (Alibaba, 300 W; `options.csv`) | $37,276 / $49,866 / $75,687 | |
+| $15,000 (Made-in-China, 200 W) | $32,481 / $44,501 / $69,385 | -$5,365 |

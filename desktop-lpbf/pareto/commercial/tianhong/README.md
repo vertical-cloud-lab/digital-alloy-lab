@@ -16,15 +16,18 @@ constants are given as published.
 
 ## Answer first
 
-1. **The maker is Suzhou Tianhong Laser Co., Ltd.** (苏州天弘激光股份有限公司), a laser cutting, marking and welding
-   company founded in 2001 in Suzhou Industrial Park, Jiangsu, and listed on China's NEEQ (430549). It entered metal
-   additive manufacturing in 2024 and sells its machines through a subsidiary, Suzhou Linmu Additive Technology
-   (苏州蔺沐增材技术有限公司, brand "LiMN"). Metal AM was 2.5 % of its 2024 revenue, CNY 8.26 million of CNY 327.4 million
+1. **The maker is Suzhou Tianhong Laser Co., Ltd.** (苏州天弘激光股份有限公司), a laser equipment maker (battery and
+   EV-motor production lines, laser welding, cutting and marking machines) founded in 2001 in Suzhou Industrial Park,
+   Jiangsu, and listed on China's NEEQ (430549). Its powder-bed line dates from about 2023–24, after earlier DED and
+   cladding work [openness 41, 54, 74]. In 2024 it set up a metal-AM subsidiary, Suzhou Linmu Additive Technology
+   (苏州蔺沐增材技术有限公司, brand "LiMN"), but still sells mainly under its own name; LiMN booked CNY 2.77 million of
+   2025's AM revenue [prices 103]. Metal AM was 2.5 % of its 2024 revenue, CNY 8.26 million of CNY 327.4 million
    [regulatory 57]. A trade report on its 2025 accounts puts it at CNY 21.2 million, up 157 % "mainly from opening the
    overseas medical/dental market" [openness 69].
 2. **The MX100 is the LM-M100D Lite, as far as public specifications and images can show.**
    - The maker's English page and Mastrex's MX100 page give the same machine size, 600 × 640 × 900 mm [lead 2, 3].
-     Both also give the same Ø100 × 80 mm build, 300 W laser, 20–60 µm layers and 7 m/s scan speed.
+     Both give the same Ø100 × 80 mm build and 300 W laser, and the maker's Chinese page the same 20–60 µm layers
+     and 7 m/s scan speed [maker 7, 19].
    - The launch image of Vulcan (Mastrex's former name) shows the LM-M100D Lite's front layout, recolored. A photo
      of a real MX100 shows the same chamber door [maker 49, 56, 82; shows 535].
    - VoxelMatters corrected its Vulcan launch story to say that Vulcan resells "Chinese-made systems" [maker 27].
@@ -33,18 +36,20 @@ constants are given as published.
    - Neither company says the two are the same machine. 3DPrint.com named the Tianhong model as "LM110DLite"
      [lead 4]; no such model exists [maker 31]. The repo's "LM-M100D Lite" is the right model.
    - The same check matches the MX120 to the maker's dental LM-M100D (700 × 700 × 1300 mm, 180 kg) and the MX150 to
-     its LM-M150 ([section 1](#1-the-maker-and-its-small-machines)).
+     its LM-M150, by specs only ([section 1](#1-the-maker-and-its-small-machines)).
 3. **The maker lists the LM-M100D Lite at US$18,000 FOB China** for one to three units (120,251 CNY at the ECB rate of
-   2026-12-11), on its own Alibaba.com store, read twice today [prices 11, 31; lead 1]. That price includes a
+   2026-12-11), on its own Alibaba.com store, read three times today [prices 11, 31; lead 1]. That price includes a
    1-year warranty with free parts and online support, and no installation or training. Mastrex lists the MX100 at
-   $39,000, which includes installation, training, transport and a 2-year warranty. No other seller of a Tianhong
-   machine was found ([section 2](#2-prices-the-maker-other-sellers-and-mastrex)).
+   $39,000, which includes installation, training, transport and a 2-year warranty. The maker's Made-in-China
+   showroom asks as little as US$15,000 for a listing it describes with a 200 W laser, which would cut the all-in by
+   about $5,500 [prices 117]. No other seller of a Tianhong machine was found besides Mastrex and its US
+   distributors ([section 2](#2-prices-the-maker-other-sellers-and-mastrex)).
 
    | Bought from | Price as listed | Landed at CB 154's dock | All-in (`commercial.py`) | With direct-import items | First print |
    |---|---|---|---|---|---|
    | Mastrex, MX100 | $39,000 | $40,500 | $61,500 ($51,500–80,500) | not needed | 12.0 weeks |
    | The maker, LM-M100D Lite, by air | $18,000 | $32,000 | $50,000 ($37,500–75,500) | $58,000 ($38,000–103,500) | 17.9 weeks |
-   | The maker, LM-M100D Lite, by ocean | $18,000 | $31,000 | $49,000 ($36,500–73,500) | $57,000 | 22.1 weeks |
+   | The maker, LM-M100D Lite, by ocean | $18,000 | $31,000 | $49,000 ($37,000–73,500) | $57,000 | 22.1 weeks |
    | Mastrex, MX120 (April 2026 list) | $49,000 | $50,500 | $73,000 ($63,000–93,000) | not needed | 12.0 weeks |
    | The maker, LM-M100D (dental), by air | $33,000 | $55,000 | $76,500 ($61,000–107,000) | $84,500 | 16.9 weeks |
 
@@ -55,13 +60,15 @@ constants are given as published.
 4. **Most of the gap between $18,000 and $39,000 is the import, not Mastrex's margin.** Landed at a US dock by air, the
    maker's one-unit price comes to about $29,500. That leaves Mastrex about $9,500 (24 % of its list) for US delivery,
    installation and training, the second warranty year, support and margin, if it pays the one-unit price.
-   - The MX150's $89,000 list is 3.6 times the LM-M150's $25,000, which leaves about $44,000.
-   - The MX120's old $49,000 list was below the landed cost of the maker's $33,000 LM-M100D. It predates the 12.5 %
-     duty of July 24, 2026, and the MX120 is gone from Mastrex's October catalog.
+   - The MX150's $89,000 list is 3.6 times the LM-M150's $25,000, which leaves about $44,000 for the same items.
+   - The MX120's April 2026 list of $49,000 was below the landed cost of the maker's $33,000 one-unit price for the
+     dental LM-M100D, so Mastrex must pay the maker less than that; the maker's ladder goes down to $31,000 for six
+     or more, which lands at about $47,700 [prices 13]. The MX120 is gone from Mastrex's October catalog.
 5. **The same machine has the same safety and documentation gaps either way.**
    - No page from the maker or from Mastrex states a laser class, the viewing window's OD at 1070 nm, or the
      interlock circuit's rating. Without them, both fail safety-gate items LAS-03, LAS-07 and LAS-13 as documented.
-   - No UL, ETL or CSA listing was found for either, so the IFC §319.3.2 field evaluation applies to both. LiMN
+   - No CSA listing was found for either, and UL's and Intertek's (ETL) directories couldn't be checked from the
+     runner, so the IFC §319.3.2 field evaluation applies to both. LiMN
      says its new Gen.2 is CE certified, but for this kind of machine CE is the maker's own declaration, and OSHA
      doesn't accept it.
    - No FDA record of any kind was found: no import alert, refusal or report number. FDA publishes no lookup of
@@ -90,12 +97,13 @@ constants are given as published.
    - It joins on two conditions. The maker must document Class 1, the window's OD and the interlock's PL, as for
      every bought machine but the XM200G. The maker must also have an FDA laser product report (an accession number)
      for it.
-   - `N-TH-M100D` and `N-TH-M150` are dominated: the MX120 is cheaper and sooner than either
-     ([section 6](#6-the-front)).
+   - `N-TH-M100D` and `N-TH-M150` are dominated: the MX120 and the MX100 PRO, among others, are cheaper and sooner
+     than either and also make bars ([section 6](#6-the-front)).
 8. **Recommendation: neither, until a seller documents the machine; then buy it from Mastrex, not from the maker.**
    - Bought directly, the same machine costs about $3,500 less, expected, once the direct-import items are counted
      ($11,500 less on `commercial.py`'s basis alone). For that, the lab waits about 6 weeks longer, becomes the
-     importer of record for a laser product with no known FDA report, takes a 220 V/50 Hz machine, and gets 1 year
+     importer of record for a laser product with no known FDA report, takes a 220 V machine with no published 60 Hz
+     version, and gets 1 year
      of warranty with online support instead of 2 years with US installation and support.
    - A direct purchase makes sense only if the maker supplies the accession number, the Class 1 documents and a 60 Hz
      build, and only if the lab doesn't need the machine before about April 2027.
@@ -146,8 +154,8 @@ constants are given as published.
 | LM-M100D Gen.2 (launched at Formnext 2026) [shows 153, 154] | Ø100 × 80 mm | 300 W | 700 × 650 × 900 mm, 130 kg | 220 V | not found | none yet | |
 | LM-M120D Lite [maker 8] | Ø120 × 100 mm | 500 or 1000 W | 650 × 600 × 930 mm, 180 kg | 220 V | not found | none clear | |
 | LM-M150 / TH-M150 [maker 9] | 153 × 153 × 120 mm | 500 W | 1000 × 730 × 1788 mm, 0.8 t | 380 V, 4.1 kW | $25,000 [prices 10] | MX150: 150 × 150 × 120 (April) or × 170 (October), 500 W, 960 × 730 × 1790 mm, 800 kg [maker 14, 40] | $89,000 |
-| LM-M280 / TH-M280 [maker 18] | 286 × 286 × 380 mm | 1 or 2 × 500 W | 2.1 t | 380 V, 14 kW | $96,000 (March 2026 capture) [prices 8] | 3DPrint.com compares it with the MX280 [lead 4]; the MX280 is gone from Mastrex's menu | |
-| LM-M400 / TH-M400 [maker 18] | 406 × 406 × 450 mm | 1, 2 or 4 × 500 W | 4.2 t | 27 kW | $179,000–207,000 (March 2026 capture) [prices 8] | MX400: 420 × 350 × 400 mm, 4 × 500 W, 4,200 kg [shows 514] | not priced |
+| LM-M280 / TH-M280 [maker 18] | 286 × 286 × 380 mm | 1 or 2 × 500 W | 2.1 t | 380 V, 14 kW | $96,000 (March 2026 capture) [prices 9] | 3DPrint.com compares it with the MX280 [lead 4]; the MX280 is gone from Mastrex's menu | |
+| LM-M400 / TH-M400 [maker 18] | 406 × 406 × 450 mm | 1, 2 or 4 × 500 W | 4.2 t | 27 kW | $179,000–207,000 (March 2026 capture) [prices 9] | MX400: 420 × 300 × 400 or 420 × 350 × 400 mm (both on its page) [maker 62];, 4 × 500 W, 4,200 kg [shows 514] | not priced |
 | LM-M800 [maker 18] | 807 × 607 × 900 mm | 4, 6 or 8 lasers | | | not found | MX800: 800 × 600 × 900 mm (Vulcan, 2025) [shows 534] | not priced |
 
 The MX100 PRO (100 × 100 × 80 mm, 500 W) matches no published Tianhong build; the LM-M100D Lite's 500 W option is
@@ -163,8 +171,8 @@ For:
   - Mastrex: "600x640x900mm" [maker 12; lead 3].
 
   The build, laser, layer range and scan speed match too. Mastrex's catalogs give 560 × 560 × 800 mm [maker 13, 41],
-  close to the 55 × 55 × 80 cm on the maker's Alibaba listing [prices 31]. The Chinese page gives
-  "L(630)xW(600)xH(850)" [maker 7].
+  within 10 mm of the "55*55*80cm" in the maker's own July 2025 LM-M100D Lite brochure and on its Alibaba listing
+  [shows 174; prices 31]. The Chinese page gives "L(630)xW(600)xH(850)" [maker 7].
 - **The same face.** The launch images of Vulcan, Mastrex's former name, show the smallest machine with the
   LINMU-badged LM-M100D Lite's front, recolored dark gray [maker 56; shows 535]. That front is on the maker's renders
   [maker 49; shows 510]: a top band with a centered touchscreen, a latched window, a row of round buttons with a laser
@@ -172,7 +180,6 @@ For:
   - Vulcan's MX-280 and MX-400 copy the TH-M400's layout too [maker 56].
   - In the one photo of a real MX100 (3DPrint.com, RAPID + TCT 2026), the outer shell is new. The open chamber door
     has the render's green laser-filter window, two hinge blocks on the left and a latch on the right [maker 82].
-  - Mastrex's current render is a restyled skin [shows 503].
 - **The same family.** The MX120 matches the maker's dental LM-M100D in size and weight. The MX150 matches the
   LM-M150 (the English page's 960 × 730 × 1788 mm against Mastrex's 960 × 730 × 1790) [maker 65, 74]. The MX300 and
   MX400 weigh what the LM-M280 and LM-M400 weigh, 2,100 and 4,200 kg [maker 61, 62]. Vulcan's MX800 (800 × 600 ×
@@ -197,7 +204,7 @@ Against, or unknown:
   rebadge.
 - **The comparison images.** The maker's image server refused hotlinks [maker 23], so the comparison uses renders
   hosted elsewhere (FOBShanghai, TCT Asia) and the press images. They are linked, not copied here.
-- **The order of launches is odd.** Vulcan launched the MX100 at "from $39,000" in October 2025 [maker 26; shows 534].
+- **The order of launches is odd.** Vulcan launched the MX Series "with prices starting at $39,000" in October 2025 [maker 26; shows 534].
   The maker's TCT Asia 2026 entry tags the LM-M100DLite "全球首发 / 亚洲首发" ("world premiere / Asia premiere")
   [shows 14]. The tag is the exhibitor's own; it may mark an update.
 
@@ -216,13 +223,28 @@ T/T or L/C payment and a 1–3 month lead time [prices 16].
 | SourceReady (a sourcing aggregator), capture of 2026-03-16 | LM-M100DLite and LIMU-100DLite | US$20,000 | 133,612 | MOQ 1, 220 V, 1-year warranty | [prices 8] (03:42) |
 | The maker, listing 10000024450738 | LM-M100D (dental) | US$33,000 / $32,000 / $31,000 | 220,460 | FOB; "Ready to Ship", 7 days; Ø120 × 100 or Ø100 × 80 | [prices 13, 34] (03:43, 03:49) |
 | The maker, listings 1601349968123 and 11000019722605 | TH-M150 | US$25,000 / $23,000 / $20,500 | 167,015 | FOB; 380 V; lead time 30 days | [prices 10, 28, 35] (03:43–03:50) |
-| Mastrex (Mount Laurel, NJ), October 2026 catalog | MX100 | $39,000 | 260,543 | installation, training, transport, touchscreen PC, 3 build plates, tools; 2-year warranty | [maker 13, 14] |
+| Mastrex (Mount Laurel, NJ), October 2026 catalog | MX100 | $39,000 | 260,543 | installation, training, transport, touchscreen PC, 3 build plates, tools; 2-year warranty | [maker 13, 14, 38; regulatory 47] |
 | Mastrex | MX100 PRO, MX150 | $49,000; $89,000 | 327,349; 594,573 | as the MX100 | [maker 14] |
 | Mastrex, April 2026 catalog (Tech-Labs copy) | MX120 | $49,000 | 327,349 | as the MX100 | [maker 39, 40] |
+| The maker, Made-in-China showroom (cntianhonglaser), two listings | LM-M100DLite | US$15,000; US$18,000 | 100,209; 120,251 | no incoterm on the price; the listings say "200W fiber laser", Ø100 × 50 or 80 mm, 55 × 55 × 80 cm, 220 V | [prices 116, 117] (04:34) |
+| The maker, Made-in-China, two listings | "LM-M100D", with the Lite's specs (Ø100 × 50 mm, 55 × 55 × 80 cm, "Dual 200W") | US$17,000; US$19,000 | 113,570; 126,931 | port Shanghai; T/T or PayPal | [prices 112, 114, 115] (04:33) |
+| The maker, Made-in-China, three listings | TH-M150 | US$25,000 | 167,015 | "light source: 200" (200 W; Alibaba says 500 W) | [prices 120, 121] (04:34) |
+| The maker, Alibaba listing 1601422248852 | TH-M150 | US$22,500 (10 % off $25,000) | 150,313 | "Ready to Ship" | [prices 85] (04:07) |
+
+- **The lowest ask.** The Made-in-China showroom's US$15,000 is the lowest public ask for the Lite, but for a
+  listing that gives a 200 W laser and the Ø100 × 50 mm build, where Alibaba gives 300 W and a 50 or 80 mm build
+  [prices 117, 31]. `options.csv` keeps the $18,000 Alibaba price, which matches the MX100's 300 W. Costed the same
+  way, $15,000 would cut the all-in by about $5,500, to $44,500 ([`out/landed.md`](out/landed.md)). The showroom
+  lists FOB, CFR, CIF, CPT and EXW terms and a lead time of one month off-season, 1–3 months in peak season
+  [prices 119].
+- **Asks, not sale prices.** The Alibaba store, which also sells the maker's laser welders, markers and cutters,
+  shows an online revenue band of "$50K-$100K" [prices 81]. A TH-M150 listing at $4,000 looks like a placeholder
+  [prices 80, 81]. No listing date is shown.
 
 **Other sellers.** No other seller or rebrand of a Tianhong machine was found, in the US or anywhere else
-([section 8](#8-other-sellers-and-look-alikes)). Tech-Labs, a US education distributor, sells Mastrex's machines
-and shows no price, only "Get a Quote" [maker 38; lead 6]. Vulcan was Mastrex's earlier name [maker 37]. The machines 3DPrint.com grouped with Mastrex are other
+([section 8](#8-other-sellers-and-look-alikes)). Mastrex's US distributors show no price: Tech-Labs, a US education
+distributor, shows "Get a Quote" [maker 38; lead 6], and Ugogo3D and NeoMetrix show none [shows 574, 583, 584].
+Vulcan was Mastrex's earlier name [maker 37]. The machines 3DPrint.com grouped with Mastrex are other
 makers' designs: Riton's MLAB ($65,000 from a US dental dealer), Matrix's SLM 120D ($24,888 on Alibaba), FastForm's
 DeskFab X1 and Avimetal's MT100.
 
@@ -233,7 +255,8 @@ found no award either [prices 42], and neither did Edison
 ([`edison/tianhong-lm-m100d/answer.md`](edison/tianhong-lm-m100d/answer.md)).
 
 **For scale.** At TCT Asia 2025, Chinese desktop dental LPBF machines were "priced around 100,000 CNY" (about
-$15,000) [prices 46].
+$15,000) [prices 46]. On Made-in-China, Procisio's Prs-M100 dental machine asks US$14,000–22,000, and a Wuhan seller lists FastForm's
+DeskFab X1 model at US$16,800–18,800 [prices 126, 127].
 
 ## 3. Landed and all-in in CB 154
 
@@ -256,11 +279,12 @@ $8,700, expected. What no longer applies:
 
 - the IEEPA duties, which stopped for entries from Feb 24, 2026 [import 14];
 - the Section 122 surcharge, which expired at the end of July 23, 2026 [import 15];
-- Section 232: the robotics and industrial machinery investigation ended in negotiations, with no tariff
+- Section 232: the robotics and industrial machinery investigation led to negotiations, with no tariff so far
   [import 13].
 
-The risk is upward. USTR proposed a further Section 301 action on Dec 3, 2026, which would add 7.5 points, or 27.5
-under its alternative [import 17, 72]. Hearings start Jan 25, 2027.
+The risk is upward. USTR proposed a further Section 301 action on Dec 3, 2026: tariffs of "up to 20 percent, net of"
+the 12.5 % forced-labor duty, on goods not in its annexes, which include these machines. That would add up to 7.5
+points, or up to 27.5 under its alternative [import 17, 72]. Hearings start Jan 25, 2027.
 
 ### 3.2 Freight, entry and fees
 
@@ -268,7 +292,7 @@ under its alternative [import 17, 72]. Hearings start Jan 25, 2027.
 
 | Mode | `commercial.py` (low / exp / high) | This month's rates, built up for a 150 kg crate | Source |
 |---|---|---|---|
-| Air | $2,000 / $3,500 / $6,000 | $1,500 / $2,500 / $3,900; $10.33 per kg China–North America | [import 30, 33, 59] |
+| Air | $2,000 / $3,500 / $6,000 | $1,520 / $2,500 / $3,900; $10.33 per kg China–North America | [import 30, 33, 59] |
 | Ocean LCL | $1,500 / $2,500 / $4,000 | $660 / $1,200 / $2,550; $477 per CBM Shanghai–Los Angeles | [import 47, 62, 33] |
 
 So the direct options are about $1,000 cheaper than the tables here show. Entry and fees:
@@ -277,8 +301,9 @@ So the direct options are about $1,000 cheaper than the tables here show. Entry 
 - MPF is 0.3464 %, with a minimum of $34.58 and a maximum of $670.86 for FY2027 [import 18]. `commercial.py` carries
   FY2026's limits, which makes no difference at these prices.
 - HMF is 0.125 %, on ocean only [import 19].
-- Published broker price lists come to about $1,000 for a $27,500 machine, including a 5 % fee on duty the broker
-  advances [import 26, 56]. `commercial.py` carries $400 / $700 / $1,200.
+- Published broker price lists come to about $1,000 for a $27,500 machine (the TH-M150 at its price-basis factor),
+  including a 5 % fee on duty the broker advances; for the LM-M100D Lite it is closer to `commercial.py`'s expected
+  $700 [import 26, 56]. `commercial.py` carries $400 / $700 / $1,200.
 - Provo's sales and use tax is 7.45 % in both the October 2026 and January 2027 charts [import 35, 36].
 
 ### 3.3 All-in
@@ -352,7 +377,8 @@ items and the electrical listing are the same gap for both routes. Support is th
     shipments only.
   - Otherwise FDA detains the entry, offers a hearing, and without an approved plan refuses it; it must then be
     exported or destroyed within 90 days.
-  - A variance under 21 CFR 1010.4 is for manufacturers, and the 1010.5 exemption covers US Government use only.
+  - A variance under 21 CFR 1010.4 allows alternative safety measures, not entry without a report, and the 1010.5
+    exemption covers US Government use only.
   - False declarations on the form carry up to $10,000 or 5 years; civil penalties are $1,000 per violation, up to
     $300,000 [regulatory 29].
 - **Who is responsible.** FDA counts importers as manufacturers: "any person engaged in the business of
@@ -375,11 +401,12 @@ items and the electrical listing are the same gap for both routes. Support is th
   The absence of refusals says nothing about a report: a product never shipped to the US leaves no record. Nor does
   the maker's RAPID + TCT 2025 booth: a noncompliant product may enter for a trade show under bond, and "Class IIIb
   and IV lasers may NOT operate (turn on product(s)) at trade shows" [regulatory 114]. FDA does
-  refuse Chinese laser machines for missing reports ("NO REGISTR-476": "no reporting has been provided"), 54 laser
-  cutters since 2024 among them [regulatory 16]. Since March 2026, Import Alert 95-05 also lists Sino-Galvo, a
+  refuse Chinese laser machines: 54 refusal lines for laser cutters since 2024, mostly charged NON STD-47 (not meeting
+  the standard) and NO TAG-278 (no certification label), some NO REGISTR-476 ("no reporting has been provided")
+  [regulatory 16]. Since March 2026, Import Alert 95-05 also lists Sino-Galvo, a
   Chinese scanner maker, for its own laser markers [regulatory 14].
 - **Mastrex.** Its pages and catalogs state no laser class, accession number, UL, ETL or CE listing
-  [regulatory 46–51, 76–79]. 3DPrint.com saw ISO 9001, CE and FDA logos on its site in September 2026 [maker 24];
+  [regulatory 46–51, 76–79]. 3DPrint.com saw ISO 9001, CE and FDA logos on its site in September 2026 [regulatory 75];
   they are gone now [regulatory 76]. As importer, Mastrex carries the FDA duties for the MX100. Under 21 CFR
   1040.10(i), anyone "engaged in the business of manufacturing, assembling, or modifying laser products" who changes
   a certified product in a way that affects the standard "shall recertify and reidentify the product"
@@ -433,8 +460,9 @@ Both options fail these three items as documented and pass once documented, as t
 
 ### 4.4 Power
 
-- **Voltage.** The maker publishes "220V" ("电力消耗 220V") for the LM-M100D Lite, LM-M100D and LM-M120D Lite, and 380 V
-  for the LM-M150 [regulatory 35, 36, 40, 41; prices 31]. It publishes no frequency, phase, current or tolerance, and
+- **Voltage.** The maker publishes "220V" ("电力消耗 220V") for the LM-M100D Lite and LM-M120D Lite, and 380 V for the
+  LM-M150 [regulatory 35, 36, 40, 41]; its Alibaba listings give 220 V for the LM-M100D too [prices 31, 34;
+  regulatory 108]. It publishes no frequency, phase, current or tolerance, and
   no 110/120 V or 60 Hz version. Mastrex lists the MX100, and the MX120, at 120 V [regulatory 46–48, 50, 51].
   The MX120's size and weight match the maker's 220 V machine, so either Mastrex re-specifies parts or the 120 V
   figure is wrong; only Mastrex can say.
@@ -448,7 +476,7 @@ Both options fail these three items as documented and pass once documented, as t
 ### 4.5 Warranty, spares and service
 
 - **The maker's terms.**
-  - Its Alibaba listings give 1 year: "1年质保: 免费配件更换，包含配件寄送费用和维修服务费用" ("1-year warranty: free
+  - Its Alibaba listings give "1年质保" ("1-year warranty"), "免费配件更换，包含配件寄送费用和维修服务费用" ("free
     parts replacement, including parts shipping and repair service fees"), plus "免费更换零部件和在线技术支持" ("free
     replacement parts and online technical support") [regulatory 108; prices 31].
   - Its export site said "Tianhong laser provides one-year warranty and life-long maintenance service" and "We
@@ -460,7 +488,8 @@ Both options fail these three items as documented and pass once documented, as t
 - **Mastrex's terms.** 2 years, "Free On-Site Installation and Training", "Lifetime Support" and US-based support
   [regulatory 47, 49, 51, 79]. Its earlier generic warranty, written for laser cutters and since removed, gave the
   "Laser source, laser power supply" and mainboard 1 year only, motion parts 3 years, and after year one parts and
-  remote guidance, with the customer paying shipping both ways [regulatory 100, 102]. Get the MX100's laser-source
+  their shipping, with the customer doing the repair under remote guidance and paying shipping both ways only if
+  "in-lab service" is needed [regulatory 100, 102]. Get the MX100's laser-source
   term in writing.
 - **US service.** No US office, distributor or service partner of the maker was found other than Mastrex and
   Tech-Labs [regulatory 84, 92]. The maker's Made-in-China profile gives 1–3 foreign-trade staff, 11–20 % exports,
@@ -470,7 +499,8 @@ Both options fail these three items as documented and pass once documented, as t
   - for a Chinese part, a swap shipped from China by air, with a formal entry and about 40 % duty on the part;
   - Raycus lists no US office ("North and South America" are served from China) [regulatory 71];
   - JPT lists a US e-mail contact only [regulatory 73];
-  - SCANLAB repairs only at its own plant, under an RMA, with no published turnaround [regulatory 69, 70];
+  - SCANLAB has a US subsidiary in Rock Hill, SC, but says warranty repairs "will be performed at SCANLAB", with no
+    published turnaround [regulatory 69, 70];
   - IPG has US service staff in Massachusetts [regulatory 74].
 
   A replacement laser is outside the 1040.10 standard only if it carries the "solely as a component" label and its
@@ -484,8 +514,8 @@ dental LM-M100D, build preparation is "Magics, Mange (provided by the client)", 
 sits behind a login, its English copy and product images return 403, and the archive has no copy [regulatory 37, 38;
 openness 117–119, 150]. Mastrex's product images show an English, Mastrex-branded touchscreen (Load Job, Preheat,
 Maintenance, O₂ in ppm), but the same mock-up appears on the MX100 and MX120 images [openness 148, 149]. Mastrex says
-it is "developing our own firmware/control software" and supports Netfabb, Magics, Fusion 360 and 3DXpert
-[maker 24].
+it is "developing our own firmware/control software" [maker 24] and supports Netfabb, Magics, Fusion 360 and
+3DXpert [openness 87].
 
 ## 5. Openness
 
@@ -493,8 +523,9 @@ Short version: the maker writes its own control software, and build preparation 
 buyer's licence. No page says whether a user can edit laser power, speed, hatch or scan strategy, what the logs
 export as, or which laser and scanner are inside. Mastrex promises open slicing and powder, but not open parameters.
 
-- **Control software: the maker's own.** Every current model page names "TH-3D print" / "TH-3Dprint", "天弘自主研发"
-  ("developed by Tianhong itself") [openness 6–9, 15, 17, 18, 45, 46, 88, 102, 104]. The older dental LM-M100D page
+- **Control software: the maker's own.** Every current model page names "TH-3D print" / "TH-3Dprint" as the control
+  system, and most call it "天弘自主研发" ("developed by Tianhong itself") [openness 6–9, 15, 17, 18, 45, 46, 88, 102,
+  104]. The older dental LM-M100D page
   says "Tianhong customized" [openness 16].
   - A December 2025 job post for Linmu seeks developers with "五年以上C++、QT开发经验" ("5+ years of C++/Qt") and Visual
     Studio and WinDbg to build "公司3D打印软件核心服务" ("the core services of the company's 3D printing software"), so
@@ -510,7 +541,7 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
   strategy are set in software the user licenses; that is this study's inference.
 - **Parameters.** No page says whether a user can edit power, speed, hatch, layer thickness and scan strategy per part
   or region, or whether profiles are locked.
-  - The only explicit "open" claim is for the green-laser LM-M250G: "开源系统开放更多参数设定" ("an open-source system
+  - The only explicit "open" claim is for the green-laser LM-M250G: "开源系统开放更多參数设定" ("an open-source system
     opens more parameter settings") [openness 5, 9]. The Formnext 2026 news offers universities "a flexible, open
     printing platform" [openness 14]. A DirectIndustry catalog for the LM-100D Lite reportedly says "open API
     interface, supports secondary development", but that was seen only as a search extract [openness 76, 77].
@@ -548,7 +579,9 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
   LM-M120D Lite list only titanium, cobalt-chrome and stainless steel [openness 8, 15, 96, 104, 134]. Its YouTube
   demo prints CoCr crowns, "One full build in approximately 5.5 hours" [openness 79].
   - The maker's export site listed "AlSi10Mg (A)", "AlSi7Mg0.6 (A)", "A6061-RAM2 (A)" and "AlSi12 (B)" for its metal
-    printers in general [openness 41]. The LM-M280, LM-M400, LM-M800 and English LM-M150 pages list aluminum alloys
+    printers in general [openness 41]. One of the maker's Alibaba listings for the Lite (LIMU-100DLite) names
+    "铝合金" ("aluminum alloy") among its materials, in a mislabeled field [openness 136]. The LM-M280, LM-M400,
+    LM-M800 and English LM-M150 pages list aluminum alloys
     [openness 7, 17, 18, 88]. Linmu's test engineers run "铝基" ("aluminum-based") process tests [openness 71].
   - Mastrex lists aluminum for the MX100, sells AlSi10Mg powder at $24/lb, and its materials page lists AlSi10Mg and
     ZY6061 for MX systems in general [openness 57, 59, 130, 133]. Its MX100 FAQ tells aluminum buyers to "confirm the
@@ -565,7 +598,8 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
   - The SLM line went on sale about 2024, and AM revenue was CNY 8–21 million a year in 2024–2025 [openness 69, 97],
     so a thin record is expected. The maker names Zhejiang University, Soochow University and Zhejiang University of
     Technology as R&D partners [openness 63]; they are the likeliest future sources.
-- **Patents.** The maker holds powder-bed patents from 2024–2025, all with 苏州天弘激光股份有限公司 as assignee [openness 48–54]:
+- **Patents.** The maker filed powder-bed patents in 2024–2025, two granted and three still applications, all with
+  苏州天弘激光股份有限公司 as assignee [openness 48–54]:
 
   | Number | Filed | Status | Title (translation) | Covers |
   |---|---|---|---|---|
@@ -576,8 +610,8 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
   | CN120620646A | 2025-06-30 | application | 一种多激光3D打印设备 (a multi-laser 3D printing machine) | removable build module, powder-cleaning station, O₂ sensor purge |
 
   An older utility model, CN214214763U (2020), covers a laser cladding remanufacturing machine, not powder bed
-  [openness 54]. The search also listed a galvanometer calibration patent (CN103008878B, 2012) and a fiber-laser heat
-  management application (CN114649726A, 2022), whose pages Google then blocked [openness 48, 94]. None was found under
+  [openness 54]. Google blocked the runner before it could read three more of the maker's laser patents (CN103008878B,
+  CN114649726A and CN219561800U) [openness 94]. None was found under
   Linmu or LiMN; the company dates only from 2024 [openness 48, 74].
 
 ## 6. The front
@@ -621,7 +655,7 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
    - For that saving the lab waits about 6 weeks longer, or 10 by ocean, with Lunar New Year in the way.
    - It becomes the importer of record, and so a manufacturer under FDA's rules, for a laser product with no known
      report.
-   - It takes a 220 V/50 Hz build and a 1-year warranty with online support, instead of a 120 V machine with US
+   - It takes a 220 V build with no published 60 Hz version, and a 1-year warranty with online support, instead of a 120 V machine with US
      installation, training and 2 years of warranty.
 3. **Mastrex's price is mostly import costs.** Of its $21,000 premium over the maker's one-unit price, about $8,000
    is the 40 % duty, MPF and broker, and $3,500 is air freight. That leaves about $9,500 for US delivery,
@@ -634,8 +668,8 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
    - the lab accepts remote support.
 
    Even then, the saving is within the cost range.
-5. **The larger machine is different.** The MX150's $89,000 is 3.6 times the maker's $25,000 for the LM-M150, a $44,000
-   margin. If the lab ever wants a 150 mm machine with flat E8 bars, buying that one direct is worth costing
+5. **The larger machine is different.** The MX150's $89,000 is 3.6 times the maker's $25,000 for the LM-M150, leaving
+   $44,000 for delivery, installation, warranty, support and margin. If the lab ever wants a 150 mm machine with flat E8 bars, buying that one direct is worth costing
    properly. It needs 380 V three-phase power (about $20,000 of work in CB 154) and is off the front today.
 6. **DoD money.** FY2026 NDAA §849 bars DoD from buying AM machines made in China (see the commercial study), so
    neither option fits DoD-funded work.
@@ -666,18 +700,32 @@ And to Mastrex:
 
 ## 8. Other sellers and look-alikes
 
-No seller of a Tianhong or LiMN machine was found other than Mastrex and Tech-Labs, which resells Mastrex's machines.
+No seller of a Tianhong or LiMN machine was found other than Mastrex and its US distributors: Tech-Labs, which lists
+the MX100 and MX120 with no price [maker 38], and Ugogo3D (Boston) and NeoMetrix Technologies (Florida), which Mastrex
+named as distributors in February 2026 [shows 574]. Ugogo3D has a Mastrex page with no price, and NeoMetrix's site
+doesn't mention Mastrex [shows 583, 584].
 
-- **The maker names no agent.** LiMN's contact page lists service points in China only: Suzhou, Wenling, Huizhou,
-  Xi'an and Quanzhou (Jinjiang) [shows 156]. No distributor was named at any show.
+- **The maker names no agent for its printers.** LiMN's contact page lists service points in China only: Suzhou,
+  Wenling, Huizhou, Xi'an and Quanzhou (Jinjiang) [shows 156]. Its English export site, limn3d.com, says it publishes
+  no machine prices and quotes by configuration, and its world map holds only two unrelated placeholder entries
+  [shows 166, 168, 172]. No distributor was named at any show. The maker's Made-in-China profile names distributors
+  for Australia and New Zealand and for Belarus and the Czech Republic; neither shows a Tianhong printer or price
+  [prices 114, 122, 123].
 - **The filings mention agents but don't name them.** The 2025 annual report says the overseas dental market was
   opened "结合当地代理合作模式" ("through local agent partnerships") [prices 54]. The 2026 interim report plans
   "通过不同国家、区域经销商合作模式……构建经销商网络" ("to build a dealer network through dealers in different
   countries and regions") [prices 55].
-- **Some shipments show up, but no reseller.** The maker's YouTube channel shows "10 Units of LM100D-LITE Heading to
-  the Philippines" (April 2026) and an LM-M280 and LM-M400 shipped to Belarus [openness 78]. SourceReady, a sourcing
-  aggregator, credits the maker with 57 recorded shipments, "key market Mexico", and "key customer CNPEM" (Brazil's
-  national research center for energy and materials) [prices 9]. No seller in those countries was identified.
+- **Customers abroad, but no reseller.**
+  - LiMN's English site tells of LM-M100D Lites sold directly to a dental equipment supplier in Lahore, Pakistan,
+    and a dental CAD/CAM center in Ukraine, with no dealer named [shows 169, 170].
+  - A maker video of April 2026 shows "10 Units of LM100D-LITE Heading to the Philippines", crated for "our customers
+    in the Philippines", ending "Wishing our partners a thriving business!" [openness 78; shows 178]. That suggests a
+    dealer buying in volume, but none is named.
+  - An LM-M280 and an LM-M400 went to Belarus [shows 157, 179].
+  - SourceReady, a sourcing aggregator, credits the maker with 57 recorded shipments, "key market Mexico", and "key
+    customer CNPEM" (Brazil's national research center for energy and materials) [prices 8]. Alibaba gives the store's
+    main markets as the UAE, Serbia, Venezuela and the US [prices 79].
+  - DHgate and IndiaMART list no Tianhong printer [prices 99, 128].
 - **Not at the shows.** Mastrex, Matrix Technology Global and "Fluidform" are not among TCT Asia 2026's 537
   exhibitors [shows 143].
 
@@ -685,7 +733,7 @@ The machines 3DPrint.com grouped with Mastrex, and others in the same Ø100 mm, 
 
 | Machine | Seller found | Price | The same machine as a Tianhong? | Source |
 |---|---|---|---|---|
-| Mastrex MX100, MX120, MX150 (formerly Vulcan's MX Series) | Mastrex (NJ); Tech-Labs (US education distributor) | $39,000 / $49,000 / $89,000 | yes, by specs and render (section 1.3) | [maker 12–14, 38–41; shows 534, 535] |
+| Mastrex MX100, MX120, MX150 (formerly Vulcan's MX Series) | Mastrex (NJ); its distributors Tech-Labs, Ugogo3D and NeoMetrix (no prices) | $39,000 / $49,000 / $89,000 | yes: the MX100 by specs and render, the MX120 and MX150 by specs (section 1.3) | [maker 12–14, 38–41; shows 534, 535, 574, 583, 584] |
 | Riton MLAB (Riton 3D, Guangzhou) | 3DNA Dental (US distributor); Starcona Dental Supply (Miami) | $65,000, with an N₂ generator, furnace, cutter and vacuum | no: different screen, door and specs (100 × 80 mm, 250 W, 135 kg; Φ100 × 90 mm at TCT Asia 2026) | [shows 516, 517, 112] |
 | Matrix "New SLM 120D" (MTX-H120D; Hong Kong seller, made in Guangdong) | Alibaba | $24,888 for 1–4 | no: 700 × 700 × 900 mm, 200 kg, different cabinet | [shows 507, 508; prices 26] |
 | FastForm DeskFab X1 (美光(江苏)三维科技, also in Suzhou Industrial Park) | dealers in Ukraine and Taiwan | ₴1,607,894 (Ukraine). 3DPrint.com says FastForm's site gave "starts at $14,000" and elsewhere "$25,000" | no: its own maker, software and footprint | [shows 518–522, 540, 144] |
@@ -711,29 +759,35 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
 | Formnext + PM South China 2024, Shenzhen, Aug 28–30 | Hall 13, C81 | no: TH-M400, TH-M150 | [shows 92, 6] |
 | Formnext 2024, Frankfurt | 12.0-B62 | not stated | [shows 77, 66, 93] |
 | TCT Asia 2025, Shanghai, Mar 17–19 | 8.1 / 8C30 | **yes:** a "齿科专用桌面金属3D打印机" ("dental-specific desktop metal 3D printer"), no model named; also TH-M150 and the TH-S400 shoe-mold machine. The organizer's page lists only the TH-S400 | [shows 108, 46] |
-| RAPID + TCT 2025, Detroit, Apr 8–10 | 1320 | categories include "Dental" and "Metal Laser Sintering"; no products named | [shows 34, 36, 109] |
+| RAPID + TCT 2025, Detroit, Apr 8–10 | 1320 | categories include "Dental" and "metal laser sintering"; no products named | [shows 34, 36, 109; openness 99] |
 | Turbine show 2025, Suzhou, May 27–29 | not given | no: TH-M280 | [shows 125] |
 | Medtec China 2025, Shanghai, Sep 24–26 | Hall 1, 1K407 (the organizer's list agrees) | **yes:** "LM-M100金属3D打印齿科专机" ("LM-M100 metal 3D printing dental machine"), the booth's focus, with a CoCr tooth "3.5小时完成" ("completed in 3.5 hours") | [shows 115, 116, 146] |
-| Formnext 2025, Frankfurt | 12.0-B18 | not stated | [shows 72, 117] |
+| 25th International Shoes & Leather Exhibition, Ho Chi Minh City, Jul 9–11 | Hall A, H16 | no (shoe molds) | [shows 167] |
+| Formnext + PM South China 2025, Shenzhen, Aug 26–28 | not given | not stated; only a card on the maker's English site, with this show's dates and venue | [shows 167] |
+| Formnext 2025, Frankfurt, Nov 18–21 | 12.0-B18 | **yes:** "its upgraded dental metal 3D printer – LM-M100DLite" | [shows 72, 117, 171] |
 | LMAM 2025 (laser and AM show, November) | not given | no: the LM-M250G green-laser machine | [shows 118, 119] |
 | Asiamold Select 2026, Guangzhou, Mar 4–6 | not given | not stated | [shows 68, 130] |
 | TCT Asia 2026, Shanghai, Mar 17–19 | 7.1 / 7Q55 | **yes: the LM-M100DLite**, "desktop" dental machine, "p100*80mm, laser power of 300W", "World Premier / Asia Premier"; also the LM-M400 | [shows 7, 8, 13, 14, 132] |
+| IDEC dental exhibition, Istanbul Expo Center, Apr 15–18, 2026 | Hall 4, B28 | **yes:** tagged "Dental" and "LM-M100DLite" (the maker's events page only; no organizer page found) | [shows 167, 175] |
 | Jinjiang footwear expo 2026, Apr 19–22 (with LiMN) | not given | no: LM-M400 and the LM-S400 shoe-mold machine | [shows 133] |
-| Formnext 2026, Frankfurt, Nov 17–20 (as Suzhou Linmu / LiMN) | 11.0-C73 (3Dnatives' list agrees) | **yes:** the launch of the "LM-M100D Gen.2" with top powder feed, and an unnamed "消费级金属3D打印机" ("consumer-grade metal 3D printer") | [shows 17, 79, 152, 153] |
+| Formnext 2026, Frankfurt, Nov 17–20 (as Suzhou Linmu / LiMN) | 11.0-C73 (3Dnatives' list agrees) | **yes:** the launch of the "LM-M100D Gen.2" with top powder feed, and a "消费级金属3D打印机" ("consumer-grade metal 3D printer"), named "LM-DC1" (Φ80 × 50 mm, stainless steel only) in LiMN's images and "LM-M080" on a booth sign | [shows 17, 79, 152, 153, 161; prices 111] |
 
 - **No show page gave a price.** The Formnext 2026 news pitches the consumer machine at "个人用户、手工爱好者及新手"
   ("individuals, hobbyists and beginners") with "低成本入门" ("a low-cost entry") [shows 153]. A cheaper Tianhong
-  metal printer may be coming, but no model, spec, price or date was found.
+  metal printer is coming, Φ80 × 50 mm in stainless steel, but no price or date was found [shows 161].
+- **The small machine has been shown since March 2025,** mostly at AM and dental shows: TCT Asia 2025, Medtec China
+  2025, Formnext 2025, TCT Asia 2026, IDEC Istanbul 2026 and Formnext 2026. No distributor was named at any of them.
 - **The LM-M100D Gen.2** has the same Ø100 × 80 mm build, 300 W laser and 7 m/s, in a 700 × 650 × 900 mm, 130 kg
   machine at 220 V, with O₂ ≤ 100 ppm and the TH-3D print control system [shows 154]. LiMN says "设备通过CE认证" ("the
   machine is CE certified") [shows 153]. The MX100's 125 kg is closer to the Gen.2's 130 kg than to the Lite's 150 kg,
   but its 600 × 640 × 900 mm is the Lite's.
 - **The "World Premier" tag** on the LM-M100DLite at TCT Asia 2026 doesn't fit the maker's own record of showing a
-  dental desktop machine in March and September 2025 [shows 14, 108, 116]. It is the exhibitor's own label.
+  dental desktop machine in March, September and November 2025 [shows 14, 108, 116, 171]. It is the exhibitor's own
+  label.
 - **US shows.** The maker was at RAPID + TCT 2025 (booth 1320). Its 2026 news lists no RAPID + TCT 2026, and SME's
   2026 exhibitor list refused the runner (HTTP 406) [shows 121, 141].
-- **Not found** (the maker's own news, 383 items from 2017 to 2026, lists none of these either) [shows 127, 141]:
-  Formnext Asia Shenzhen 2025 and 2026; TCT Shenzhen 2024; LASER World of PHOTONICS CHINA 2026; CIIF; the dental
+- **Not found** (the maker's own news, 383 items, lists none of these either) [shows 127, 141]:
+  Formnext Asia Shenzhen 2026; TCT Shenzhen 2024; LASER World of PHOTONICS CHINA 2026; CIIF; the dental
   shows Sino-Dental, DenTech China, Dental South China and IDS; AM China; the Xi'an and Beijing AM shows; the Canton
   Fair. Absence from the maker's news is not proof it wasn't there.
 
@@ -855,11 +909,14 @@ These also failed, without a screenshot:
 - the laser, scan head, scanner card, PLC and PC brands, and the interface language;
 - whether a user can edit laser power, speed, hatch and scan strategy, and the format the logs export in;
 - a Chinese procurement award, or a price in CNY, for any Tianhong metal printer;
-- a seller other than Mastrex and Tech-Labs, and who bought the ten LM-M100D Lites shipped to the Philippines;
+- a seller other than Mastrex and its US distributors, and who bought the ten LM-M100D Lites shipped to the
+  Philippines;
 - any paper, thesis or conference paper that used a Tianhong or LiMN powder-bed machine, and any aluminum result on
   one;
 - an MX100 manual, or a photo of an MX100 nameplate or interior;
-- a price for the LM-M100D Gen.2, the LM-M120D Lite or the new consumer machine, and parts lead times.
+- a price for the LM-M100D Gen.2, the LM-M120D Lite or the new consumer machine (LM-DC1 or LM-M080), and parts lead
+  times;
+- the organizer's record of the Istanbul dental show, and the maker at RAPID + TCT 2026 or Medtec China 2026.
 
 **Not done:**
 

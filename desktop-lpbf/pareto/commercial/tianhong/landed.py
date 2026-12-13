@@ -143,8 +143,21 @@ def main():
                           "Mastrex's US freight, install, training, warranty, support and margin, if Mastrex pays the "
                           "maker's one-unit price and the same duty.")
             else:
-                md.append(head + f"{money(-left)} more than Mastrex's list, so Mastrex buys for less than the maker's "
-                          "one-unit price, or set that list price before the 12.5 % duty of 2026-07-24.")
+                md.append(head + f"{money(-left)} more than Mastrex's list, so Mastrex must pay the maker less than its "
+                          "one-unit price (the maker's own ladder goes down for larger orders).")
+    # ---- sensitivity: a lower ask for the LM-M100D Lite on the maker's Made-in-China showroom (prices 116, 117)
+    base = next(r for r in LISTINGS_TH if r["id"] == "N-TH-M100DL")
+    low_ask = dict(base, price=15000)
+    ev_b, ev_l = c.evaluate(base), c.evaluate(low_ask)
+    md += ["", "Sensitivity: the maker's Made-in-China showroom asks US$15,000 for an LM-M100D Lite listing that it "
+           "describes with a 200 W laser (prices 116, 117). Costed the same way, by air:", "",
+           "| Price used | All-in, low / expected / high | Change, expected |", "|---|---|---|",
+           f"| $18,000 (Alibaba, 300 W; `options.csv`) | {money(ev_b['total'][0])} / {money(ev_b['total'][1])} / "
+           f"{money(ev_b['total'][2])} | |",
+           f"| $15,000 (Made-in-China, 200 W) | {money(ev_l['total'][0])} / {money(ev_l['total'][1])} / "
+           f"{money(ev_l['total'][2])} | -{money(ev_b["total"][1] - ev_l["total"][1])} |"]
+    out_rows.append(dict(case="N-TH-M100DL-air-at-15000", line="total", low=round(ev_l["total"][0]),
+                         exp=round(ev_l["total"][1]), high=round(ev_l["total"][2])))
     with open(OUT / "landed.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["case", "line", "low", "exp", "high"])
         w.writeheader()
