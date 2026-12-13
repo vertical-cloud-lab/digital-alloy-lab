@@ -1,7 +1,7 @@
 slug: nasa-lox-ch4-gas-generator-injector-pg056
 part: NASA MSFC LOX/methane gas generator injector PG056 (20 FOF impinging elements, LPBF Inconel 718)
 catalog_id: nasa-lox-ch4-gas-generator-injector-pg056
-generated_utc: '2026-12-13T05:13:54Z'
+generated_utc: '2026-12-13T05:23:03Z'
 fidelity:
   grade: C
   reason: face diameter (1.8 in) and element count/type are stated in S1 Table 1; the orifice rings, igniter recess,

@@ -57,7 +57,7 @@ S = [
            "Table 1 (SN01-SN03 hot-fire record); text p. 10-13 (four injectors printed on an EOS M280, HIP, pentad "
            "elements, center torch igniter, ORCA and RAMFIRE series at MSFC TS115); Fig. 7C (injector body); Fig. 8 "
            "(build steps: post-HIP manifold rings, face polish); Fig. 10 (thrust chamber render); Figs. 14-15 (faces)"),
-    Source("S2", "Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing for "
+    Source("S4", "Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing for "
                  "Liquid Rocket Engines (presentation)", "NASA Marshall Space Flight Center", "2024-01",
            "https://ntrs.nasa.gov/citations/20240000067", "US government work (NTRS)",
            "test conditions (Pc about 750 psig, MR ranges); injector A/B/C start counts"),
@@ -182,13 +182,13 @@ part = Part(
     method="""
 1. Topology from S1 Fig. 15 (face before and after 3, 6 and 9 tests: pentads round a center torch hole, smaller
    and more widely spread orifices than the methane units) and the common body of Figs. 7C and 8.
-2. Size as for the methane unit SN03: 5,400 lbf class (S3), Pc about 750 psia (S2), throat about 2.47 in, chamber
+2. Size as for the methane unit SN03: 5,400 lbf class (S3), Pc about 750 psia (S4), throat about 2.47 in, chamber
    and face 4.35 in from the S1 Fig. 10 render (grade D, +-20 %).
 3. About 640 orifices counted on the face, drawn as 128 pentads in six rings at a 7.4 mm pitch (estimate).
 """,
     section_suggestion="a 35 mm-wide, 15 mm-tall face segment with 8 pentads and the plenum, on the D40 plate",
     print_note="""
-Same envelope as SN03 (about 168 x 168 x 86 mm, 0.09 scale on FT-1). Print a full-size face segment on the D40
+Same envelope as SN03 (about 168 x 168 x 86 mm, 0.17 scale on FT-1). Print a full-size face segment on the D40
 plate: 0.8 mm angled satellites at a 3.2 mm offset are near FT-1's hole limit (est.).
 """,
     images=[("ref-ntrs-20230017675-fig15-face.jpg", "S1", "US government work, public use permitted (NTRS)",

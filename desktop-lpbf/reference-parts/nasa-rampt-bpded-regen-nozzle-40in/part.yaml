@@ -1,0 +1,189 @@
+slug: nasa-rampt-bpded-regen-nozzle-40in
+part: NASA RAMPT 40 in (1,016 mm) x 38 in (965 mm) blown-powder DED integral-channel nozzle, NASA HR-1
+catalog_id: nasa-rampt-bpded-regen-nozzle-40in
+generated_utc: '2026-12-13T05:21:03Z'
+fidelity:
+  grade: D
+  reason: the overall diameter (40 in) and length (38 in) are stated (S1, S11, S12), but the inlet, contour, channel
+    count and sizes and the manifolds are not; the shape is a plausible 40K-class bell with integral channels.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-powder
+material: NASA HR-1
+sources:
+  S1:
+    title: Lightweight Thrust Chamber Assemblies using Multi-Alloy Additive Manufacturing and Composite Overwrap
+      (RAMPT slides)
+    org: NASA MSFC
+    date: '2020-08-24'
+    url: https://ntrs.nasa.gov/citations/20205005682
+    license: US-gov public domain
+    used_for: 'slide 8: 40 in diameter x 38 in long BP-DED nozzle (photo); slide 7: 40K-lbf nozzle'
+  S11:
+    title: Lightweight Thrust Chamber Assemblies using Multi-Alloy Additive Manufacturing and Composite Overwrap
+      (AIAA paper, NTRS copy)
+    org: NASA MSFC
+    date: '2020'
+    url: https://ntrs.nasa.gov/citations/20205004830
+    license: US-gov public domain
+    used_for: 'Fig. 10 and text: 40 in (1016 mm) x 38 in (965 mm), various channel sizes and transitions, about
+      30 days, deviations under 0.02 in; Fig. 7 40k-lbf JBK-75 nozzle; Fig. 28'
+  S12:
+    title: Process Development and Hot-fire Testing of Additively Manufactured NASA HR-1 for Liquid Rocket Engine
+      Applications
+    org: NASA MSFC
+    date: '2021'
+    url: https://ntrs.nasa.gov/citations/20210018424
+    license: US-gov public domain
+    used_for: 40 in / 38 in nozzle; LP-DED minimum wall 0.040 in (1 mm); bifurcated channels as the diameter grows;
+      constant land with continuously varying channel width (65 % MTD)
+dimensions:
+  exit_od:
+    value: 1016.0
+    unit: mm
+    source: 'S1 slide 8, S11 Fig. 10, S12: ''40 in (1016 mm) diameter'' (stated; taken as the largest diameter,
+      at the aft manifold)'
+    uncertainty: +-0.5 in
+  length:
+    value: 965.1999999999999
+    unit: mm
+    source: 'S1, S11, S12: ''38 in (965 mm)'' long (stated)'
+    uncertainty: +-0.5 in
+  inlet_id:
+    value: 266.7
+    unit: mm
+    source: 'est.: attach diameter of a 40K-lbf-class nozzle to an L-PBF GRCop-42 chamber limited to 15.6 in OD
+      (S11)'
+    uncertainty: +-2 in
+  inlet_angle:
+    value: 25.0
+    unit: deg
+    source: 'est.: bell wall angle at the attach plane'
+    uncertainty: +-5 deg
+  exit_angle:
+    value: 8.0
+    unit: deg
+    source: 'est.: bell exit angle'
+    uncertainty: +-4 deg
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: 'S12: LP-DED minimum wall 0.040 in (1 mm) (stated as typical; taken as the hot wall)'
+    uncertainty: +-0.3
+  chan_h:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  outer_wall:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  chan_w_inlet:
+    value: 1.8
+    unit: mm
+    source: 'est.: grows with radius (constant angular width) to about 6.5 mm at the exit; the real part bifurcates
+      the channels instead (S12)'
+    uncertainty: unknown
+  chan_count:
+    value: 240
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  manifold_w:
+    value: 40.0
+    unit: mm
+    source: est.
+    uncertainty: +-15
+  manifold_h:
+    value: 25.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  flange_od:
+    value: 355.59999999999997
+    unit: mm
+    source: 'est.: bolted joint to the chamber (S11: de-coupled hardware has a bolted joint)'
+    uncertainty: +-2 in
+  flange_t:
+    value: 25.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.3 in
+  bolts:
+    value: 36
+    unit: count
+    source: est.
+    uncertainty: +-8
+  bolt_hole:
+    value: 13.462
+    unit: mm
+    source: 'est.: 1/2 in bolts'
+    uncertainty: ''
+  exit_id:
+    value: 951.0
+    unit: mm
+    source: 'derived: the stated 40 in less the aft manifold and wall (est.)'
+    uncertainty: +-1 in
+plausible_features:
+- 240 channels of constant angular width (1.8 mm at the inlet, about 6.4 mm at the exit, 3 mm tall); only a representative
+  45 deg sector of them is drawn to keep the 1 m model light; S12 says the real nozzles keep a constant land and
+  vary the width, bifurcating as the diameter grows
+- inlet diameter, bell angles, manifolds and the bolted forward flange
+pins_down:
+- 40 in (1,016 mm) largest diameter and 38 in (965 mm) length (stated)
+- integral channels formed during deposition, no closeout; about 30 days of deposition; within 0.02 in (0.51 mm)
+  of nominal after build (S11, S12)
+still_guessed:
+- throat and attach area ratio (the nozzle's own area ratio here is 12.7 from inlet to exit)
+- channel layout
+- manifold design
+model:
+  bbox_mm:
+  - 1007.746
+  - 1008.223
+  - 967.667
+  volume_mm3: 12090246.9
+  valid_solid: true
+  mass_g_in_original_material: 95513.0
+  mass_g_in_AlSi10Mg: 32281.0
+  stl_triangles: 19652
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0114
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 1005.79
+      - 1006.27
+      height_mm: 965.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0155
+      up_axis: z
+      footprint_dia_mm: 1006.75
+      height_mm: 965.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0155
+      up_axis: z
+      footprint_dia_mm: 1006.75
+      height_mm: 965.2
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0155
+  fine_features:
+  - 'smallest wall 0.0155 mm at 0.0155 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0279 mm at 0.0155 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0155x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-rampt-bpded-regen-nozzle-40in.step
+  stl: nasa-rampt-bpded-regen-nozzle-40in.stl
+  render: render.png
+notes: Channels are drawn on a 45 deg sector only (30 of the 240 plausible channels); the rest of the wall is solid.
+section_suggestion: a 10 mm-tall ring sector of the inlet wall (about 100 mm of arc, 1.8 mm channels) on the T3
+  plate

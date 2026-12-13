@@ -184,7 +184,7 @@ part = Part(
     section_suggestion="the head block and igniter chamber region (93 x 76 mm) is too big; print a 35 mm-diameter, "
                        "15 mm slice of the torch tube and bore at full size on the D40 plate",
     print_note="""
-At 178 mm across and 254 mm tall the igniter fits FT-1 only at about 0.06 scale. Useful full-size prints: a
+At 178 mm across and 254 mm tall the igniter fits FT-1 only at about 0.08 scale. Useful full-size prints: a
 15 mm-tall slice of the torch tube (29.7 mm OD, 21 mm bore) on the D40 plate, or a 0.2-scale head-and-neck model
 for form. The real part is bimetallic (C18150 inside Inconel 625) by DED; FT-1 can only show the shape.
 """,

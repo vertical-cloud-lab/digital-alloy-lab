@@ -1,7 +1,7 @@
 slug: nasa-grx-810-lox-lh2-injector-sn01
 part: NASA GRX-810 LOX/liquid-hydrogen pentad injector SN01 (RAMFIRE series, 9 starts)
 catalog_id: nasa-grx-810-lox-lh2-injector-sn01
-generated_utc: '2026-12-13T05:18:43Z'
+generated_utc: '2026-12-13T05:25:30Z'
 fidelity:
   grade: D
   reason: no dimension is published; topology from NASA photos (S1 Fig. 15 face, Fig. 7C/8 body), size from the
@@ -21,7 +21,7 @@ sources:
     used_for: 'Table 1 (SN01-SN03 hot-fire record); text p. 10-13 (four injectors printed on an EOS M280, HIP, pentad
       elements, center torch igniter, ORCA and RAMFIRE series at MSFC TS115); Fig. 7C (injector body); Fig. 8 (build
       steps: post-HIP manifold rings, face polish); Fig. 10 (thrust chamber render); Figs. 14-15 (faces)'
-  S2:
+  S4:
     title: Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing for Liquid
       Rocket Engines (presentation)
     org: NASA Marshall Space Flight Center

@@ -16,19 +16,16 @@ S = [
     Source("S1", "Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments "
            "and Hot-Fire Testing Results (AIAA-2018-4625)", "NASA MSFC", "2018",
            "https://ntrs.nasa.gov/citations/20180006344", "US-gov public domain",
-           "Table 2 hot-fire record (PG055, PH135, PI051); META4, META4X4 and MET1 design text; Figs. 14-17"),
+           "Table 1 (MET1 Dc 3 in at 350 psia); Table 2 hot-fire record (PG055, PH135, PI051); META4, META4X4 and MET1 design text; Figs. 14-17"),
     Source("S2", "Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid "
            "Rocket Engine Applications (AIAA-2017-4670)", "NASA MSFC / GRC", "2017",
            "https://ntrs.nasa.gov/citations/20170008950", "US-gov public domain",
            "META4 text: injector-end inner diameter close to 6 in, META4x4 4 in; two printed sections; aft inlet manifold with welded closeout; forward open manifold and welded copper flange; Fig. 20"),
-    Source("S3", "Additive Manufacturing of Liquid Rocket Engine Combustion Devices (AIAA-2018-4625), Table 1",
-           "NASA MSFC", "2018", "https://ntrs.nasa.gov/citations/20180006344", "US-gov public domain",
-           "Table 1: MET1 (PH127) Dc 3 in at 350 psia, the scaled-down sibling used here to estimate META4's chamber pressure"),
 ]
 d = {
     "thrust": Dim(4000, "S1/S2: 4K lbf class (stated)", "nominal", unit="lbf"),
     "Dc": Dim(6.0 * IN, "S2: 'inner diameter of the META4 chamber at the injector end is close to 6 in' (stated)", "+-0.25 in"),
-    "pc": Dim(350, "est.: the scaled-down MET1 runs at 350 psia (S3 Table 1, stated); META4 assumed the same", "+-30 %", unit="psia"),
+    "pc": Dim(350, "est.: the scaled-down MET1 runs at 350 psia (S1 Table 1, stated); META4 assumed the same", "+-30 %", unit="psia"),
     "cf": Dim(1.45, "est.: sea-level test, short bell", "+-0.08", unit="-"),
     "Dt": Dim(0.0, "derived: At = F / (Cf Pc)", "+-17 % (from Pc)"),
     "Lstar": Dim(40 * IN, "est.: typical LOX/CH4 L*", "35-50 in"),
@@ -269,7 +266,7 @@ part = Part(
          "(welded joint, PG055) 4 starts, 26 s; META4 #2 (bolted joint, PH135) 17 starts, 141 s with throttling (S1).",
     method="""
 1. Stated: injector-end bore close to 6 in and the 4K lbf class (S2, S1).
-2. Chamber pressure is not given; 350 psia is assumed from MET1, the scaled-down sibling (S3 Table 1). The throat
+2. Chamber pressure is not given; 350 psia is assumed from MET1, the scaled-down sibling (S1 Table 1). The throat
    follows from At = F / (Cf Pc) with Cf 1.45.
 3. Barrel length is set for L* = 40 in (typical LOX/CH4); 30 deg convergence with Rao throat radii; an 80 % bell
    to area ratio 3.

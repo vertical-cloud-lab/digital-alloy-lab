@@ -79,6 +79,6 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-At about 229 mm across the injector needs about 0.15 scale to fit FT-1 whole, which would close every passage.
+At about 229 mm across the injector needs about 0.10 scale to fit FT-1 whole, which would close every passage.
 Print a full-size element segment instead (three 9.9 mm face holes, 7.6 mm posts, 5.1 mm bores, 1.1 mm fuel gaps)
 on the D40 plate, face up.

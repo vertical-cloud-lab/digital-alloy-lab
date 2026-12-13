@@ -1,7 +1,7 @@
 slug: nasa-amde-35k-swirl-coax-injector
 part: NASA MSFC 35K lbf AMDE LOX/GH2 swirl-coaxial injector, 62 elements (PF057, PG040, PF086)
 catalog_id: nasa-amde-35k-swirl-coax-injector
-generated_utc: '2026-12-13T05:08:13Z'
+generated_utc: '2026-12-13T05:22:35Z'
 fidelity:
   grade: C
   reason: chamber diameter (7.5 in), element count (62) and element type are stated in S1 Table 1; the face, element

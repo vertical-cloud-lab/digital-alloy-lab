@@ -177,7 +177,7 @@ part = Part(
     section_suggestion="a 25 mm-diameter, 15 mm-tall face core holding the 12-element inner ring with posts and "
                        "plenum, on the D25 sleeve or D40 plate",
     print_note="""
-At 66 mm across and about 70 mm long the injector fits FT-1 only at about 0.21 scale (D40). Full-size options:
+At 66 mm across and about 70 mm long the injector fits FT-1 only at about 0.23 scale (D40). Full-size options:
 - **Face core:** the central 35 mm of the face, 15 mm tall, with the 12-element inner ring (2.2 mm posts,
   1.0 mm bores, 0.35 mm fuel gaps) on the D40 plate. The 0.35 mm gap and 1.0 mm bore are at or below FT-1's
   powder-clearing limit (est.), so this is a true resolution test.

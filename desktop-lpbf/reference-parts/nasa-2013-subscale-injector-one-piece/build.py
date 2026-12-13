@@ -180,7 +180,7 @@ part = Part(
     section_suggestion="a 35 mm-diameter, 15 mm-tall face core with the 12-element inner ring, posts and plenum, on "
                        "the D40 plate",
     print_note="""
-Same as the PC020 row: the whole injector (66 x 72 mm) fits FT-1 only at about 0.21 scale. Print the full-size
+Same as the PC020 row: the whole injector (66 x 72 mm) fits FT-1 only at about 0.23 scale. Print the full-size
 face core (inner ring of 12 posts, 0.35 mm fuel gaps, 1.0 mm bores) on the D40 plate, inlet side down as NASA
 printed it (S1 photo), as a resolution and powder-removal test.
 """,

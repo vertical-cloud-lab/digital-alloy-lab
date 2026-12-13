@@ -12,16 +12,15 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments and Hot-Fire Testing Results (AIAA-2018-4625)](https://ntrs.nasa.gov/citations/20180006344) (NASA MSFC, 2018) | US-gov public domain | Table 2 hot-fire record (PG055, PH135, PI051); META4, META4X4 and MET1 design text; Figs. 14-17 |
+| S1 | [Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments and Hot-Fire Testing Results (AIAA-2018-4625)](https://ntrs.nasa.gov/citations/20180006344) (NASA MSFC, 2018) | US-gov public domain | Table 1 (MET1 Dc 3 in at 350 psia); Table 2 hot-fire record (PG055, PH135, PI051); META4, META4X4 and MET1 design text; Figs. 14-17 |
 | S2 | [Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid Rocket Engine Applications (AIAA-2017-4670)](https://ntrs.nasa.gov/citations/20170008950) (NASA MSFC / GRC, 2017) | US-gov public domain | META4 text: injector-end inner diameter close to 6 in, META4x4 4 in; two printed sections; aft inlet manifold with welded closeout; forward open manifold and welded copper flange; Fig. 20 |
-| S3 | [Additive Manufacturing of Liquid Rocket Engine Combustion Devices (AIAA-2018-4625), Table 1](https://ntrs.nasa.gov/citations/20180006344) (NASA MSFC, 2018) | US-gov public domain | Table 1: MET1 (PH127) Dc 3 in at 350 psia, the scaled-down sibling used here to estimate META4's chamber pressure |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
 1. Stated: injector-end bore close to 6 in and the 4K lbf class (S2, S1).
-2. Chamber pressure is not given; 350 psia is assumed from MET1, the scaled-down sibling (S3 Table 1). The throat
+2. Chamber pressure is not given; 350 psia is assumed from MET1, the scaled-down sibling (S1 Table 1). The throat
    follows from At = F / (Cf Pc) with Cf 1.45.
 3. Barrel length is set for L* = 40 in (typical LOX/CH4); 30 deg convergence with Rao throat radii; an 80 % bell
    to area ratio 3.
@@ -34,7 +33,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 |---|---|---|---|
 | `thrust` | 4000 lbf | S1/S2: 4K lbf class (stated) | nominal |
 | `Dc` | 152.4 mm | S2: 'inner diameter of the META4 chamber at the injector end is close to 6 in' (stated) | +-0.25 in |
-| `pc` | 350 psia | est.: the scaled-down MET1 runs at 350 psia (S3 Table 1, stated); META4 assumed the same | +-30 % |
+| `pc` | 350 psia | est.: the scaled-down MET1 runs at 350 psia (S1 Table 1, stated); META4 assumed the same | +-30 % |
 | `cf` | 1.45 - | est.: sea-level test, short bell | +-0.08 |
 | `Dt` | 80.46 mm | derived: At = F / (Cf Pc) | +-17 % (from Pc) |
 | `Lstar` | 1016 mm | est.: typical LOX/CH4 L* | 35-50 in |

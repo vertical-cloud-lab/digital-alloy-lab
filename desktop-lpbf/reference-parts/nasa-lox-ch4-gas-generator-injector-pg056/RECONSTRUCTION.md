@@ -80,6 +80,6 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-The flange (93 mm) and body put the whole injector at about 0.27 scale on FT-1. A full-size face core (36 mm of
+The flange (93 mm) and body put the whole injector at about 0.20 scale on FT-1. A full-size face core (36 mm of
 the 46 mm face with 0.8 and 1.1 mm angled orifices and the plenum behind) fits the D40 plate; angled 0.8 mm
 orifices are exactly where NASA found printed impinging injectors hardest (S1).

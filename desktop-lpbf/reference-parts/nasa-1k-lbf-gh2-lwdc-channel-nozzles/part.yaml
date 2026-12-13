@@ -1,0 +1,184 @@
+slug: nasa-1k-lbf-gh2-lwdc-channel-nozzles
+part: NASA MSFC laser wire direct closeout (LWDC) channel-wall nozzle for the 1.2K lbf LOX/GH2 workhorse (PH034)
+catalog_id: nasa-1k-lbf-gh2-lwdc-channel-nozzles
+generated_utc: '2026-12-13T05:21:25Z'
+fidelity:
+  grade: D
+  reason: the inlet follows from the 1.2K chamber it bolts to (S4, and that chamber's grade C reconstruction); the
+    exit area ratio, length, channel layout and manifolds are not published and are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-wire-laser
+material: IN625
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA MSFC
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US-gov public domain
+    used_for: Table 3 hot-fire record; Figs. 31-32
+  S4:
+    title: Channel Wall Nozzle Manufacturing and Hot-Fire Testing Using a Laser Wire Direct Closeout Technique for
+      Liquid Rocket Engines (AIAA-2018-4860, NTRS copy)
+    org: NASA MSFC
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006343
+    license: US-gov public domain
+    used_for: Table 1 nozzle configuration; TCA text (bolted to the aft end of the 1.2K GRCop-84 slip-jacket chamber);
+      proof test over 1,800 psig; Figs. 6-9
+  S5:
+    title: Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers (AIAA-2017-4670)
+    org: NASA MSFC / GRC
+    date: '2017'
+    url: https://ntrs.nasa.gov/citations/20170008950
+    license: US-gov public domain
+    used_for: 'Fig. 27: the 1.2K slip-jacket chamber whose exit is this nozzle''s inlet (see nasa-grcop84-1-2k-workhorse-liners)'
+dimensions:
+  Dt:
+    value: 31.07
+    unit: mm
+    source: 1.2K workhorse liner reconstruction (S5 Fig. 27 scaled from the stated 2.25 in bore)
+    uncertainty: +-3 %
+  inlet_id:
+    value: 63.6
+    unit: mm
+    source: 'the liner''s exit diameter in the same reconstruction (area ratio 4.2); S4: the nozzle bolts to the
+      aft end of that chamber'
+    uncertainty: +-3 %
+  eps_exit:
+    value: 16.0
+    unit: '-'
+    source: 'est.: plausible for a sea-level-tested extension at 750-800 psig (Pc/Pa about 55)'
+    uncertainty: +-5
+  inlet_angle:
+    value: 24.0
+    unit: deg
+    source: 'est.: continues the liner''s 26 deg divergence'
+    uncertainty: +-4 deg
+  exit_angle:
+    value: 9.0
+    unit: deg
+    source: est.
+    uncertainty: +-4 deg
+  length:
+    value: 150.0
+    unit: mm
+    source: 'est.: plausible bell length for this area ratio'
+    uncertainty: +-40
+  hot_wall:
+    value: 0.9
+    unit: mm
+    source: est.
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  outer_wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: LWDC closeout and jacket'
+    uncertainty: +-1
+  chan_w_inlet:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_count:
+    value: 60
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  manifold_w:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  manifold_h:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  flange_od:
+    value: 110.0
+    unit: mm
+    source: 'est.: bolted to the chamber''s aft ring (S4)'
+    uncertainty: +-15
+  flange_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  bolts:
+    value: 12
+    unit: count
+    source: est.
+    uncertainty: +-4
+  bolt_hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 / 1/4 in bolts'
+    uncertainty: ''
+plausible_features:
+- exit area ratio 16 and the bell shape
+- 60 water-jet-milled channels (1.5 mm wide at the inlet, 2 mm deep, 0.9 mm hot wall) and the LWDC closeout thickness
+- manifolds (EB-welded on the real part, S4) drawn integral
+- flange and bolt pattern
+pins_down:
+- 'inlet 63.6 mm, the 1.2K liner''s exit (area ratio 4.2): S4 says each nozzle bolted to the aft end of the 1.2K
+  GRCop-84 slip-jacket chamber'
+- 'liner: forged CRES 347 (nozzle 1) or arc-deposited Inconel 625 (nozzle 2); channels water-jet milled; closeout
+  by laser wire deposition (S4 Table 1)'
+- proof tested over 1,800 psig for 30 s (S4)
+still_guessed:
+- everything downstream of the inlet
+model:
+  bbox_mm:
+  - 146.538
+  - 146.607
+  - 150.543
+  volume_mm3: 269074.8
+  valid_solid: true
+  mass_g_in_original_material: 2271.0
+  mass_g_in_AlSi10Mg: 718.4
+  stl_triangles: 17670
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0752
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 146.29
+      - 150.0
+      height_mm: 146.22
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1026
+      up_axis: x
+      footprint_dia_mm: 198.71
+      height_mm: 146.22
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1026
+      up_axis: x
+      footprint_dia_mm: 198.71
+      height_mm: 146.22
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1026
+  fine_features:
+  - 'smallest wall 0.0923 mm at 0.103 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.154 mm at 0.103 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.103x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-1k-lbf-gh2-lwdc-channel-nozzles.step
+  stl: nasa-1k-lbf-gh2-lwdc-channel-nozzles.stl
+  render: render.png
+section_suggestion: the inlet ring with the forward flange and manifold, cut to 11 mm tall (110 mm OD exceeds T3's
+  47 mm depth, so a 90 deg sector)

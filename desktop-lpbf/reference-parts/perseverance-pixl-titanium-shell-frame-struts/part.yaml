@@ -1,0 +1,151 @@
+slug: perseverance-pixl-titanium-shell-frame-struts
+part: Perseverance PIXL printed titanium shell (two halves), mounting frame and two struts (JPL, Carpenter Additive)
+catalog_id: perseverance-pixl-titanium-shell-frame-struts
+generated_utc: '2026-12-13T05:20:02Z'
+fidelity:
+  grade: D
+  reason: the shell's front outline, aperture ring and bosses are scaled from a JPL photo using the optical breadboard's
+    hole grid (+-15 %), but its depth, wall and the frame and struts have no evidence; drawn as an envelope with
+    plausible parts.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Carpenter Additive)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: NASA's Perseverance Rover Bringing 3D-Printed Metal Parts to Mars
+    org: NASA JPL
+    date: 2020-10
+    url: https://www.jpl.nasa.gov/news/nasas-perseverance-rover-bringing-3d-printed-metal-parts-to-mars/
+    license: Caltech/JPL web text (cited only)
+    used_for: 'five of the rover''s 11 printed parts are in PIXL: a two-piece titanium shell, a mounting frame and
+      two support struts, designed hollow and extremely thin; printed by Carpenter Additive; 3-4x less mass than
+      conventional; PIXL is lunchbox-size, in the 40 kg turret on the 2 m arm'
+  S3:
+    title: 'PIXL sensor head with the 3D-printed titanium shell; inset: front half of the shell'
+    org: NASA/JPL-Caltech
+    date: 2020-10
+    url: https://d2pn8kiwq2w21t.cloudfront.net/original_images/imagesmars2020202010172-PIXL-3D-print-front-cover-16.jpg
+    license: NASA/JPL-Caltech image (cited only)
+    used_for: front face outline, aperture ring, upper boss, flange screws and hexapod legs; scale from the optical
+      breadboard's hole grid (taken as 25 mm) just below the shell
+dimensions:
+  face_w:
+    value: 266.07142857142856
+    unit: mm
+    source: S3, front face 745 px wide
+    uncertainty: +-15 %
+  face_h:
+    value: 254.28571428571428
+    unit: mm
+    source: S3, front face 712 px tall
+    uncertainty: +-15 %
+  depth:
+    value: 130.0
+    unit: mm
+    source: 'est.: ''lunchbox-size'' (S1); the inset''s front half is a shallow dish about 0.15 x its width'
+    uncertainty: +-30 mm
+  front_depth:
+    value: 40.0
+    unit: mm
+    source: S3 inset, front half about 0.15 x its width deep (est.)
+    uncertainty: +-10 mm
+  corner_r:
+    value: 21.142857142857146
+    unit: mm
+    source: S3, corner radius about 37 px in the 1000 px preview
+    uncertainty: +-25 %
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'plausible: S1 says ''hollow and extremely thin''; thickness not published'
+    uncertainty: unknown
+  flange_w:
+    value: 8.0
+    unit: mm
+    source: S3 inset, a flange lip with screw holes round the split line (est.)
+    uncertainty: +-3 mm
+  aperture_ring_od:
+    value: 91.42857142857143
+    unit: mm
+    source: S3, ring of lamps round the X-ray aperture, 256 px
+    uncertainty: +-15 %
+  aperture_dia:
+    value: 28.571428571428573
+    unit: mm
+    source: S3, central window about 80 px
+    uncertainty: +-20 %
+  upper_boss_dia:
+    value: 42.85714285714286
+    unit: mm
+    source: S3, round boss above the aperture, 120 px
+    uncertainty: +-20 %
+  strut_dia:
+    value: 25.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  strut_len:
+    value: 120.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+plausible_features:
+- shell depth (130 mm) and the split position (40 mm front half)
+- a uniform 1.0 mm wall
+- 'the mounting frame (rectangular ring) and two tubular struts: S1 names them but no picture shows them'
+- Ti-6Al-4V (S1 says titanium)
+pins_down:
+- 'the parts: a two-piece hollow, very thin titanium shell, a mounting frame and two support struts (S1)'
+- front face about 266 x 254 mm with a lamp ring round the X-ray aperture and a round boss above it (S3, +-15 %)
+still_guessed:
+- depth, wall and internal ribs of the shell
+- frame and strut geometry
+- the absolute scale (hinges on the breadboard's 25 mm pitch and the shell sitting at the same depth as those holes)
+model:
+  bbox_mm:
+  - 282.178
+  - 262.11
+  - 270.392
+  volume_mm3: 410869.5
+  valid_solid: true
+  mass_g_in_original_material: 1820.2
+  mass_g_in_AlSi10Mg: 1097.0
+  stl_triangles: 7360
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.042
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 282.07
+      - 270.29
+      height_mm: 262.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0573
+      up_axis: y
+      footprint_dia_mm: 366.52
+      height_mm: 262.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0568
+      up_axis: y
+      footprint_dia_mm: 366.52
+      height_mm: 262.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0573
+  fine_features:
+  - 'smallest wall 0.0573 mm at 0.0573 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.183 mm at 0.0573 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0573x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: perseverance-pixl-titanium-shell-frame-struts.step
+  stl: perseverance-pixl-titanium-shell-frame-struts.stl
+  render: render.png
+section_suggestion: a full-size 11 mm-tall corner of the shell (1 mm wall, flange lip with screw holes), about 100
+  x 45 mm, on the T3 plate

@@ -91,6 +91,6 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-At 178 mm across and 254 mm tall the igniter fits FT-1 only at about 0.06 scale. Useful full-size prints: a
+At 178 mm across and 254 mm tall the igniter fits FT-1 only at about 0.08 scale. Useful full-size prints: a
 15 mm-tall slice of the torch tube (29.7 mm OD, 21 mm bore) on the D40 plate, or a 0.2-scale head-and-neck model
 for form. The real part is bimetallic (C18150 inside Inconel 625) by DED; FT-1 can only show the shape.

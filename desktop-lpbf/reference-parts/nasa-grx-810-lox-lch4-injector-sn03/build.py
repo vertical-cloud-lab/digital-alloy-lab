@@ -57,7 +57,7 @@ S = [
            "Table 1 (SN01-SN03 hot-fire record); text p. 10-13 (four injectors printed on an EOS M280, HIP, pentad "
            "elements, center torch igniter, ORCA and RAMFIRE series at MSFC TS115); Fig. 7C (injector body); Fig. 8 "
            "(build steps: post-HIP manifold rings, face polish); Fig. 10 (thrust chamber render); Figs. 14-15 (faces)"),
-    Source("S2", "Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing for "
+    Source("S4", "Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing for "
                  "Liquid Rocket Engines (presentation)", "NASA Marshall Space Flight Center", "2024-01",
            "https://ntrs.nasa.gov/citations/20240000067", "US government work (NTRS)",
            "test conditions (Pc about 750 psig, MR ranges); injector A/B/C start counts"),
@@ -184,7 +184,7 @@ part = Part(
     method="""
 1. Topology from S1: Fig. 14 (face after 13 and 84 tests: pentads in about five rings, center torch hole), Fig. 8
    (post-HIP view with concentric manifold rings, polished face), Fig. 7C (body with a 12-lug flange).
-2. Size: S3 gives the shared TS115 hardware a 5,400 lbf class. With Pc about 750 psia (S2) and Cf about 1.5 the
+2. Size: S3 gives the shared TS115 hardware a 5,400 lbf class. With Pc about 750 psia (S4) and Cf about 1.5 the
    throat is about 2.47 in; the barrel-to-neck ratio of S1 Fig. 10 (215/135 px outside, less a 0.35 in wall)
    then gives a 4.35 in chamber and face, and 42.6 px/in for the rest of the render (grade D, +-20 %).
 3. Element rings 8-32 (about 100 pentads) from the spacing in Fig. 14; orifices and plenums are estimates.
@@ -192,7 +192,7 @@ part = Part(
     section_suggestion="a 35 mm-wide, 15 mm-tall face segment with 6-8 pentads, angled 0.9 mm satellites and the "
                        "plenum, on the D40 plate",
     print_note="""
-At about 168 mm across the lugs and 86 mm tall the injector fits FT-1 only at about 0.09 scale. A full-size face
+At about 168 mm across the lugs and 86 mm tall the injector fits FT-1 only at about 0.17 scale. A full-size face
 segment (pentads with 0.9 mm angled satellites, 1.3 mm centers, the plenum and posts) fits the D40 plate; FT-1
 would print it in 316L or IN718 as a geometry and powder-removal check, since GRX-810 powder is a NASA alloy.
 """,

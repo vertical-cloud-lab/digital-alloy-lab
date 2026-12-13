@@ -1,0 +1,172 @@
+slug: nasa-msfc-c103-green-propulsion-thruster
+part: NASA MSFC AM C103 green-propulsion thruster and thrust stand-off (1 N class)
+catalog_id: nasa-msfc-c103-green-propulsion-thruster
+generated_utc: '2026-12-13T05:24:30Z'
+fidelity:
+  grade: D
+  reason: 'both parts'' layout and proportions come from S1 Fig. 14 (a photo), but the only scale is an assumed
+    #4 clearance for the stand-off''s bolt holes (+-30 %); walls and internals are plausible.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (GE Concept Laser M2 at Castheon)
+material: C103
+sources:
+  S1:
+    title: Additive Manufacture of Refractory Alloy C103 for Propulsion Applications (AIAA 2020-3500)
+    org: NASA MSFC (Mireles, Rodriguez), Castheon Inc. (Gao), ATI Specialty Alloys (Philips)
+    date: '2020'
+    url: https://ntrs.nasa.gov/citations/20205003679
+    license: NTRS copy GOV_PERMITTED (public use permitted); Fig. 14 committed
+    used_for: Fig. 14 photo of the printed thruster (chamber, nozzle, mounting cup) and stand-off (six-hole base,
+      legs, top boss, feed tube); GE Concept Laser M2 at Castheon (80 um spot); maximum unsupported overhang 40-45
+      deg; hot-fire tests; TRL 3 to 5
+  S2:
+    title: Additive Manufacture of Refractory Metal Green Propulsion Thrusters (abstract)
+    org: NASA MSFC (Mireles, Cavender, Perry, McKinney)
+    date: '2020'
+    url: https://ntrs.nasa.gov/citations/20205011825
+    license: US government work (cited only)
+    used_for: C103, Mo and W reaction chambers and thrust stand-offs plus iridium ultra-fine lattice catalysts for
+      1 N green propulsion thrusters
+dimensions:
+  bolt_hole:
+    value: 3.1
+    unit: mm
+    source: 'est.: #4 clearance; 14 px in S1 Fig. 14'
+    uncertainty: +-0.5 mm
+    note: sets the photo scale (0.224 mm/px)
+  chamber_od:
+    value: 14.56
+    unit: mm
+    source: S1 Fig. 14, chamber 65 px across
+    uncertainty: +-30 %
+  chamber_len:
+    value: 29.12
+    unit: mm
+    source: S1 Fig. 14, chamber from the cup's rim to the convergent, 130 px
+    uncertainty: +-30 %
+  nozzle_exit_od:
+    value: 12.32
+    unit: mm
+    source: S1 Fig. 14, nozzle exit 55 px
+    uncertainty: +-30 %
+  nozzle_len:
+    value: 13.888
+    unit: mm
+    source: S1 Fig. 14, cone 62 px long
+    uncertainty: +-30 %
+  throat_od:
+    value: 3.136
+    unit: mm
+    source: S1 Fig. 14, neck 14 px across
+    uncertainty: +-40 %
+  throat_id:
+    value: 0.8
+    unit: mm
+    source: 'est.: 1 N (S2) at about 200 psia chamber pressure needs a throat near 0.8 mm'
+    uncertainty: +-0.3 mm
+  cup_od:
+    value: 28.0
+    unit: mm
+    source: S1 Fig. 14, mounting cup 125 px
+    uncertainty: +-30 %
+  cup_h:
+    value: 27.328
+    unit: mm
+    source: S1 Fig. 14, cup 122 px tall
+    uncertainty: +-30 %
+  wall:
+    value: 0.8
+    unit: mm
+    source: plausible thin chamber wall, not published
+    uncertainty: unknown
+  so_base_across:
+    value: 38.08
+    unit: mm
+    source: S1 Fig. 14, stand-off base about 170 px across the bolt bosses
+    uncertainty: +-30 %
+  so_height:
+    value: 58.24
+    unit: mm
+    source: S1 Fig. 14, stand-off 260 px tall
+    uncertainty: +-30 %
+  so_leg_w:
+    value: 3.36
+    unit: mm
+    source: S1 Fig. 14, legs about 15 px wide
+    uncertainty: +-30 %
+  so_top_od:
+    value: 15.68
+    unit: mm
+    source: S1 Fig. 14, top boss 70 px
+    uncertainty: +-30 %
+  feed_tube_od:
+    value: 1.792
+    unit: mm
+    source: S1 Fig. 14, central tube about 8 px
+    uncertainty: +-40 %
+plausible_features:
+- 0.8 mm chamber and nozzle walls; the 0.8 mm throat (from the 1 N class, S2)
+- the injector orifice, feed port and the mounting cup's lower spigot
+- three stand-off legs (the photo shows at least three)
+- 'the catalyst bed (S2: iridium ultra-fine lattice) is not drawn'
+pins_down:
+- 'two printed C103 parts: a chamber with a conical nozzle seated in a mounting cup, and a truss stand-off with
+  a six-bolt base, legs, a top boss and a central feed tube (S1 Fig. 14)'
+- 1 N green-propellant class (S2); C103 by L-PBF on a Concept Laser M2 (S1)
+still_guessed:
+- absolute scale (hinges on the bolt size)
+- all wall thicknesses and internal geometry
+- how the stand-off and the thruster join
+model:
+  bbox_mm:
+  - 74.092
+  - 33.787
+  - 80.37
+  volume_mm3: 11371.6
+  valid_solid: true
+  mass_g_in_original_material: 100.6
+  mass_g_in_AlSi10Mg: 30.4
+  stl_triangles: 10598
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3256
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 74.08
+      - 80.34
+      height_mm: 33.78
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3572
+      up_axis: y
+      footprint_dia_mm: 100.23
+      height_mm: 33.78
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2075
+      up_axis: y
+      footprint_dia_mm: 100.23
+      height_mm: 33.78
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.3572
+  fine_features:
+  - 'smallest wall 0.286 mm at 0.357 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.286 mm at 0.357 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.357x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-msfc-c103-green-propulsion-thruster.step
+  stl: nasa-msfc-c103-green-propulsion-thruster.stl
+  render: render.png
+section_suggestion: the whole thruster (about 28 x 28 x 74 mm) at 0.2x on the D25 sleeve, or a full-size 11 mm-tall
+  slice of the stand-off base with its six bolt bosses (38 mm across) on the D40 plate
+committed_images:
+- file: ref-ntrs-20205003679-fig14.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS GOV_PERMITTED)
+  shows: S1 Fig. 14, the printed C103 thruster (left) and stand-off (right)

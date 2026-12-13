@@ -91,7 +91,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Printing it on FT-1
 
-At about 305 mm across the injector is far beyond FT-1 (best whole-part scale about 0.12). Useful prints:
+At about 305 mm across the injector is far beyond FT-1 (best whole-part scale about 0.11). Useful prints:
 - **Element segment, full size:** a 35 mm-wide, 15 mm-tall block of the face and plenum holding three or four
   swirl-coax elements (10 mm face holes, 8 mm posts, 5.3 mm LOX bores, 1.1 mm fuel gaps) on the D40 plate. The
   1.1 mm annular gap is near the limit for powder removal; print it face-up.

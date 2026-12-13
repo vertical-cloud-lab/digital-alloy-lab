@@ -1,7 +1,7 @@
 slug: nasa-meta4-lox-methane-chamber
 part: NASA MSFC META4 4K lbf LOX/methane regeneratively cooled chamber (LPBF GRCop-84, two sections, bolted joint)
 catalog_id: nasa-meta4-lox-methane-chamber
-generated_utc: '2026-12-13T05:17:05Z'
+generated_utc: '2026-12-13T05:24:26Z'
 fidelity:
   grade: D
   reason: only the injector-end bore (about 6 in) and the thrust class are stated; the throat follows from an assumed
@@ -20,7 +20,8 @@ sources:
     date: '2018'
     url: https://ntrs.nasa.gov/citations/20180006344
     license: US-gov public domain
-    used_for: Table 2 hot-fire record (PG055, PH135, PI051); META4, META4X4 and MET1 design text; Figs. 14-17
+    used_for: Table 1 (MET1 Dc 3 in at 350 psia); Table 2 hot-fire record (PG055, PH135, PI051); META4, META4X4
+      and MET1 design text; Figs. 14-17
   S2:
     title: Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid Rocket
       Engine Applications (AIAA-2017-4670)
@@ -30,14 +31,6 @@ sources:
     license: US-gov public domain
     used_for: 'META4 text: injector-end inner diameter close to 6 in, META4x4 4 in; two printed sections; aft inlet
       manifold with welded closeout; forward open manifold and welded copper flange; Fig. 20'
-  S3:
-    title: Additive Manufacturing of Liquid Rocket Engine Combustion Devices (AIAA-2018-4625), Table 1
-    org: NASA MSFC
-    date: '2018'
-    url: https://ntrs.nasa.gov/citations/20180006344
-    license: US-gov public domain
-    used_for: 'Table 1: MET1 (PH127) Dc 3 in at 350 psia, the scaled-down sibling used here to estimate META4''s
-      chamber pressure'
 dimensions:
   thrust:
     value: 4000
@@ -52,7 +45,7 @@ dimensions:
   pc:
     value: 350
     unit: psia
-    source: 'est.: the scaled-down MET1 runs at 350 psia (S3 Table 1, stated); META4 assumed the same'
+    source: 'est.: the scaled-down MET1 runs at 350 psia (S1 Table 1, stated); META4 assumed the same'
     uncertainty: +-30 %
   cf:
     value: 1.45

@@ -1,7 +1,7 @@
 slug: nasa-20k-lox-gh2-subscale-injectors
 part: NASA MSFC 20K lbf-class subscale LOX/GH2 swirl-coax injector PD114 (28 elements; PE040 has 40)
 catalog_id: nasa-20k-lox-gh2-subscale-injectors
-generated_utc: '2026-12-13T05:09:19Z'
+generated_utc: '2026-12-13T05:22:41Z'
 fidelity:
   grade: C
   reason: face diameter (5.66 in) and element count are stated in S1 Table 1; the ring pattern, element holes and
