@@ -494,8 +494,10 @@ function.
   best observed and the picked points; the best 4 of them and 128 Sobol points as restarts).
   BoTorch's `sample_around_best` initializer option is a similar idea and was not tried.
 - **ORC's fantasy-model runs used the fitted-noise conditioning.** The exact conditioning was
-  rerun on a GitHub runner for q = 2 and 4 (above); [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh)
-  is a ready-to-run ORC job for all 48 seeds at q = 2, 4 and 8.
+  rerun on a GitHub runner for q = 2 and 4 with 15 seeds (above). Its lead at q = 4 is one of
+  several comparisons made here, so it is worth confirming with
+  [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh), a ready-to-run ORC job for all 48 seeds at
+  q = 2, 4 and 8.
 - **Draw every node's QMC normals from one Sobol sequence.** Index-paired draws from separately
   seeded scrambled Sobol sequences are strongly correlated: the first coordinates of two sequences
   with random seeds have |corr| of about 0.65 (median of 200 seed pairs) at 8, 64 and 256 points
