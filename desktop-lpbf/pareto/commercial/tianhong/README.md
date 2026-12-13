@@ -208,8 +208,10 @@ For:
   protected distribution rights" [limn 29]. SwiftShape's own site sells desktop CO₂ laser cutters and no metal
   printer [limn 31]. An April 2026 archive copy of Mastrex's "Metal 3D Printers" page carried a "SwiftShape LX30
   Plus" product block, used a WordPress theme named "hello-theme-child-swift", and answered reviews as "SwiftShape"
-  [limn 52]; Mastrex's live home page shows none of this [limn 51]. So the maker's only US partner and Mastrex share a
-  shop setup at least; nothing public shows ownership or who buys from whom.
+  [limn 52]; Mastrex's live home page shows none of this [limn 51]. In the same month Mastrex's fiber-laser FX12 page
+  sat at `mastrex.com/product/swiftshape-fx12` and offered the "SwiftShape LX30 Pro", and the only manual its site
+  listed was for the LX30 [lead 7, 8; regulatory 101]. So the maker's only US partner and Mastrex shared a web shop
+  at least; nothing public shows ownership or who buys from whom.
 - **The press and Mastrex.**
   - VoxelMatters corrected its Vulcan launch story: "this article has been modified from its original version on
     October 18th to reflect the fact that Vulcan is a US-based entity reselling Chinese-made systems and not a local
@@ -923,8 +925,9 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
   partner page are not recorded.
 - **An independent fact-check** of this README against `reads.csv` and the CSVs finished at about 04:45 UTC; its
   fixes are in.
-- **The lead's cross-checks** are `[lead n]` rows: the maker's price and machine size, and Mastrex's size, re-read at
-  04:01–04:02 UTC.
+- **The lead's own reads** are the `[lead n]` rows: the 3DPrint.com article; the maker's price and machine size and
+  Mastrex's size, re-read at 04:01–04:02 UTC as cross-checks; the Lunar New Year dates; a Tech-Labs page; and two
+  archive reads of Mastrex's site at 05:33 UTC.
 - **Quotes.** Chinese text is quoted verbatim from the page as fetched (not from a model's summary), with an English
   translation beside it. [`reads.csv`](reads.csv) has every page read: its time, how it was read, the result, what it
   showed, and the quote and translation.
