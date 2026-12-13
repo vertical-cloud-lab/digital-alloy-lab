@@ -2,7 +2,7 @@
 
 174 reconstructions of the 174 parts in [`catalog.md`](catalog.md) (issue 430). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 56, D 116.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 59, D 113.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -443,6 +443,14 @@ Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturin
 
 Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process De
 
+### NASA RAMPT 40 in (1,016 mm) x 38 in (965 mm) blown-powder DED integral-channel nozzle, NASA HR-1
+
+[<img src="nasa-rampt-bpded-regen-nozzle-40in/render.png" width="640" alt="render of nasa-rampt-bpded-regen-nozzle-40in">](nasa-rampt-bpded-regen-nozzle-40in/RECONSTRUCTION.md)
+
+**Grade C** · DED-powder · NASA HR-1 · 1015 × 1016 × 965 mm · FT-1: 0.015x on D40 · status: tested (2020; 7K- and 40K-lbf hot-fire planned then) · [`nasa-rampt-bpded-regen-nozzle-40in/`](nasa-rampt-bpded-regen-nozzle-40in/RECONSTRUCTION.md)
+
+Sources: [S1](https://ntrs.nasa.gov/citations/20205005682) Lightweight Thrust Chamber Assemblies using Multi-Alloy Additive Manufacturing and Composi · [S11](https://ntrs.nasa.gov/citations/20205004830) Lightweight Thrust Chamber Assemblies using Multi-Alloy Additive Manufacturing and Composi · [S12](https://ntrs.nasa.gov/citations/20210018424) Process Development and Hot-fire Testing of Additively Manufactured NASA HR-1 for Liquid R
+
 ### NASA MSFC / DMG MORI / UAH bimetallic RS-25 augmented spark igniter, hybrid DED/CNC (2017)
 
 [<img src="nasa-rs25-augmented-spark-igniter-hybrid/render.png" width="640" alt="render of nasa-rs25-augmented-spark-igniter-hybrid">](nasa-rs25-augmented-spark-igniter-hybrid/RECONSTRUCTION.md)
@@ -551,7 +559,7 @@ Sources: [S1](https://3dprint.com/299780/blue-origin-and-aerojet-rocketdyne-3d-p
 
 [<img src="launcher-e2-copper-chamber-and-injector/render.png" width="640" alt="render of launcher-e2-copper-chamber-and-injector">](launcher-e2-copper-chamber-and-injector/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · CuCrZr · 429 × 487 × 1157 mm · FT-1: 0.03x on D40 · status: tested (2022) · [`launcher-e2-copper-chamber-and-injector/`](launcher-e2-copper-chamber-and-injector/RECONSTRUCTION.md)
+**Grade D** · LPBF · CuCrZr · 427 × 487 × 1146 mm · FT-1: 0.03x on D40 · status: tested (2022) · [`launcher-e2-copper-chamber-and-injector/`](launcher-e2-copper-chamber-and-injector/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.metal-am.com/articles/metal-additive-manufacturing-and-the-new-space-race-the-inside-track-with-launcher-and-amcm/) Metal Additive Manufacturing and the new Space Race: The inside track with Launcher and AM · [S2](https://www.voxelmatters.com/launchers-3d-printed-e-2-liquid-rocket-engine-achieves-full-thrust/) Launcher's 3D printed E-2 liquid rocket engine achieves full thrust
 
@@ -610,14 +618,6 @@ Sources: [S3](https://ntrs.nasa.gov/citations/20230017675) Extreme Temperature A
 **Grade D** · DED-powder · NASA HR-1 · 239 × 239 × 201 mm · FT-1: 0.075x on D40 · status: tested (2020 hot fire) · [`nasa-llama-iron-nickel-lander-nozzle/`](nasa-llama-iron-nickel-lander-nozzle/RECONSTRUCTION.md)
 
 Sources: [S5](https://ntrs.nasa.gov/citations/20210018424) Process Development and Hot-fire Testing of Additively Manufactured NASA HR-1 for Liquid R · [S2](https://doi.org/10.2514/6.2021-3233) Extreme environment hot-fire of LLAMA GRCop-42 liner (AIAA 2021-3233)
-
-### NASA RAMPT 40 in (1,016 mm) x 38 in (965 mm) blown-powder DED integral-channel nozzle, NASA HR-1
-
-[<img src="nasa-rampt-bpded-regen-nozzle-40in/render.png" width="640" alt="render of nasa-rampt-bpded-regen-nozzle-40in">](nasa-rampt-bpded-regen-nozzle-40in/RECONSTRUCTION.md)
-
-**Grade D** · DED-powder · NASA HR-1 · 1008 × 1008 × 968 mm · FT-1: 0.015x on D40 · status: tested (2020; 7K- and 40K-lbf hot-fire planned then) · [`nasa-rampt-bpded-regen-nozzle-40in/`](nasa-rampt-bpded-regen-nozzle-40in/RECONSTRUCTION.md)
-
-Sources: [S1](https://ntrs.nasa.gov/citations/20205005682) Lightweight Thrust Chamber Assemblies using Multi-Alloy Additive Manufacturing and Composi · [S11](https://ntrs.nasa.gov/citations/20205004830) Lightweight Thrust Chamber Assemblies using Multi-Alloy Additive Manufacturing and Composi · [S12](https://ntrs.nasa.gov/citations/20210018424) Process Development and Hot-fire Testing of Additively Manufactured NASA HR-1 for Liquid R
 
 ### Northrop Grumman SMART Demo solid rocket motor: additively manufactured titanium nozzle structure (housing)
 
@@ -1016,13 +1016,13 @@ Sources: [S1](https://www.esa.int/articles/mirror-mirror-testing-3d-printing-for
 
 Sources: [S1](https://3dprintingindustry.com/news/3d-systems-and-fleet-space-partner-to-3d-print-patch-antennas-for-satellites-212708/) 3D Systems and Fleet Space partner to 3D print patch antennas for satellites · [S2](https://satnews.com/2021/12/03/constellation-of-worlds-first-fully-3d-printed-smallsats-to-be-developed-launched-by-fleet-space/) Constellation of world's first fully 3D printed smallsats to be developed and launched by 
 
-### SWISSto12 monolithic waveguide assembly with integral heat pipe (US 12,294,161 B2, plausible WR-42 x 3)
+### SWISSto12 monolithic waveguide assembly with integral heat pipe (US 12,294,161 B2 Figs. 4a-4c; WR-42 assumed)
 
 [<img src="swissto12-single-piece-waveguide-heat-pipe/render.png" width="640" alt="render of swissto12-single-piece-waveguide-heat-pipe">](swissto12-single-piece-waveguide-heat-pipe/RECONSTRUCTION.md)
 
-**Grade D** · other (3D printing, metal; unstated) · aluminum (assumed; patent allows polymer or ceramic cores with metal layers) · 112 × 78 × 9 mm · FT-1: 0.6x on T3 · status: development (granted 2025-05-06) · [`swissto12-single-piece-waveguide-heat-pipe/`](swissto12-single-piece-waveguide-heat-pipe/RECONSTRUCTION.md)
+**Grade D** · other (3D printing, metal; unstated) · AlSi10Mg · 103 × 48 × 61 mm · FT-1: 0.31x on D40 · status: development (granted 2025-05-06) · [`swissto12-single-piece-waveguide-heat-pipe/`](swissto12-single-piece-waveguide-heat-pipe/RECONSTRUCTION.md)
 
-Sources: [S1](https://patents.google.com/patent/US12294161B2/en) Arrangement of a waveguide assembly and its manufacturing process, US 12,294,161 B2 · [S2](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)) WR-42 rectangular waveguide, standard inner size 10.668 x 4.318 mm
+Sources: [S1](https://patentsgazette.uspto.gov/week18/OG/html/1534-1/US12294161-20250506.html) US 12,294,161 B2: Arrangement of a waveguide assembly and its manufacturing process · [S2](https://patents.google.com/patent/US12294161B2/en) US 12,294,161 B2 full text and drawings (Google Patents) · [S3](https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)) WR-42 rectangular waveguide (18-26.5 GHz): inner 10.668 x 4.318 mm
 
 ### Large multifunctional telecom-platform bracket (Thales Alenia Space France / LISI Aerospace AM, ESA GSTP, LPBF AlSi7Mg, 2018): plausible layout
 
@@ -1101,6 +1101,14 @@ Sources: [S1](https://doi.org/10.19062/2247-3173.2019.21.23) Design for additive
 
 Sources: [S1](https://doi.org/10.3390/aerospace10010069) Design and qualification of an additively manufactured manifold for aircraft landing gears · [S2](https://doi.org/10.3390/app14114647) Novel aluminum alloy tailored for additive manufacturing: structural characterization and 
 
+### Business-jet nose landing gear main fitting (Safran Landing Systems / SLM Solutions, LPBF titanium, 455 x 295 x 805 mm)
+
+[<img src="safran-business-jet-nlg-main-fitting/render.png" width="640" alt="render of safran-business-jet-nlg-main-fitting">](safran-business-jet-nlg-main-fitting/RECONSTRUCTION.md)
+
+**Grade C** · LPBF · Ti-6Al-4V · 458 × 295 × 805 mm · FT-1: 0.042x on D40 · status: development · [`safran-business-jet-nlg-main-fitting/`](safran-business-jet-nlg-main-fitting/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.3dnatives.com/en/safran-3d-prints-a-titanium-nose-landing-gear-component-070420216/amp/) Safran 3D prints a titanium nose landing gear component for a business jet · [S3](https://mmsonline.com/articles/tall-am-build-envelope-cuts-months-of-aerospace-prototyping) Tall AM build envelope cuts months of aerospace prototyping
+
 ### Airbus A320 nacelle hinge bracket, topology-optimized DMLS Ti-6Al-4V (EADS IW / AVLAM, 2011)
 
 [<img src="airbus-a320-nacelle-hinge-bracket/render.png" width="640" alt="render of airbus-a320-nacelle-hinge-bracket">](airbus-a320-nacelle-hinge-bracket/RECONSTRUCTION.md)
@@ -1108,6 +1116,14 @@ Sources: [S1](https://doi.org/10.3390/aerospace10010069) Design and qualificatio
 **Grade C** · LPBF · Ti-6Al-4V · 165 × 47 × 63 mm · FT-1: 0.24x on T3 · status: Demonstrator (research redesign 2011 and life-cycle study 20 · [`airbus-a320-nacelle-hinge-bracket/`](airbus-a320-nacelle-hinge-bracket/RECONSTRUCTION.md)
 
 Sources: [S1](https://doi.org/10.1016/j.matdes.2021.110008) Metal additive manufacturing in aerospace: a review · [S2](https://pfonline.com/cdn/cms/uploadedfiles/topology-optimization-of-an-additive-layer-manufactured-aerospace-part.pdf) Topology optimization of an additive layer manufactured (ALM) aerospace part (EADS Innovat · [S3](https://www.digitalengineering247.com/article/eads-eos-pair-for-am-sustainability-study/additive-manufacturing) EADS, EOS pair for AM sustainability study
+
+### Eurofighter Typhoon rear (engine) frame, WAAM Ti-6Al-4V (BAE Systems / Cranfield WAAMMat, 2019)
+
+[<img src="bae-typhoon-waam-rear-frame/render.png" width="640" alt="render of bae-typhoon-waam-rear-frame">](bae-typhoon-waam-rear-frame/RECONSTRUCTION.md)
+
+**Grade C** · WAAM · Ti-6Al-4V · 2462 × 212 × 1500 mm · FT-1: 0.031x on T3 · status: Demonstrator: unveiled at the 2019 Additive Manufacturing in · [`bae-typhoon-waam-rear-frame/`](bae-typhoon-waam-rear-frame/RECONSTRUCTION.md)
+
+Sources: [S1](https://doi.org/10.1002/adem.201900617) Laser-based additive manufacturing technologies for aerospace applications · [S2](https://3dprintingindustry.com/news/cranfield-unveils-highest-profile-waam-parts-to-date-for-bae-systems-and-thales-alenia-space-150215/) Cranfield unveils highest profile WAAM parts to date for BAE Systems and Thales Alenia Spa · [S3](https://www.baesystems.com/en-uk/story/ai-tactics0) How do you produce aircraft parts more efficiently? (story)
 
 ### A380 spoiler actuator valve block (Liebherr, titanium LPBF; valve bores and curved tubes, size estimated)
 
@@ -1229,14 +1245,6 @@ Sources: [S1](https://www.eos.info/industries/customer-success-stories/aviation/
 
 Sources: [S1](https://www.cranfield.ac.uk/case-studies/waammat) WAAMMat · [S2](https://www.tandfonline.com/doi/full/10.1179/1743284715Y.0000000073) Wire + Arc Additive Manufacturing (review) and WAAM3D article
 
-### Business-jet nose landing gear main fitting (455 x 295 x 805 mm envelope, hollow tube with trunnions and lugs)
-
-[<img src="safran-business-jet-nlg-main-fitting/render.png" width="640" alt="render of safran-business-jet-nlg-main-fitting">](safran-business-jet-nlg-main-fitting/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · Ti-6Al-4V · 455 × 295 × 806 mm · FT-1: 0.043x on D40 · status: development · [`safran-business-jet-nlg-main-fitting/`](safran-business-jet-nlg-main-fitting/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.3dnatives.com/en/safran-3d-prints-a-titanium-nose-landing-gear-component-070420216/amp/) Safran 3D prints a titanium nose landing gear component for a business jet
-
 ### Sciaky EBAM titanium wing spar (3.7 m)
 
 [<img src="sciaky-ebam-ti-wing-spar-12ft/render.png" width="640" alt="render of sciaky-ebam-ti-wing-spar-12ft">](sciaky-ebam-ti-wing-spar-12ft/RECONSTRUCTION.md)
@@ -1244,14 +1252,6 @@ Sources: [S1](https://www.3dnatives.com/en/safran-3d-prints-a-titanium-nose-land
 **Grade D** · DED-wire-EB (EBAM) · Titanium (Ti-6Al-4V assumed) · 3700 × 140 × 300 mm · FT-1: 0.031x on T3 · status: development · [`sciaky-ebam-ti-wing-spar-12ft/`](sciaky-ebam-ti-wing-spar-12ft/RECONSTRUCTION.md)
 
 Sources: [S1](https://www.qualitymag.com/articles/93730-sciaky-to-deliver-large-industrial-scale-metal-3d-printer-to-airbus) Sciaky to deliver large industrial-scale metal 3D printer to Airbus
-
-### Eurofighter Typhoon rear (engine) frame, WAAM Ti-6Al-4V (BAE Systems / Cranfield WAAMMat, 2019)
-
-[<img src="bae-typhoon-waam-rear-frame/render.png" width="640" alt="render of bae-typhoon-waam-rear-frame">](bae-typhoon-waam-rear-frame/RECONSTRUCTION.md)
-
-**Grade D** · WAAM · Ti-6Al-4V · 2500 × 150 × 1500 mm · FT-1: 0.031x on T3 · status: Demonstrator: unveiled at the 2019 Additive Manufacturing in · [`bae-typhoon-waam-rear-frame/`](bae-typhoon-waam-rear-frame/RECONSTRUCTION.md)
-
-Sources: [S1](https://doi.org/10.1002/adem.201900617) Laser-based additive manufacturing technologies for aerospace applications · [S2](https://3dprintingindustry.com/news/cranfield-unveils-highest-profile-waam-parts-to-date-for-bae-systems-and-thales-alenia-space-150215/) Cranfield unveils highest profile WAAM parts to date for BAE Systems and Thales Alenia Spa · [S3](https://www.baesystems.com/en-uk/story/ai-tactics0) How do you produce aircraft parts more efficiently? (story)
 
 
 ## cabin

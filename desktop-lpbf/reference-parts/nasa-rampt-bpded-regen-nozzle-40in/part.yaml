@@ -1,11 +1,14 @@
 slug: nasa-rampt-bpded-regen-nozzle-40in
 part: NASA RAMPT 40 in (1,016 mm) x 38 in (965 mm) blown-powder DED integral-channel nozzle, NASA HR-1
 catalog_id: nasa-rampt-bpded-regen-nozzle-40in
-generated_utc: '2026-12-13T05:21:03Z'
+generated_utc: '2026-12-13T08:29:07Z'
 fidelity:
-  grade: D
-  reason: the overall diameter (40 in) and length (38 in) are stated (S1, S11, S12), but the inlet, contour, channel
-    count and sizes and the manifolds are not; the shape is a plausible 40K-class bell with integral channels.
+  grade: C
+  reason: the outer profile (inlet ring, groove, shoulder, bell and exit bead ring) is scaled from NASA's side photo
+    on S1 slide 8, using the stated 40 in diameter (radial scale) and 38 in height (axial scale); the channel count
+    at the inlet is counted from the channel ends exposed under the inlet ring on the same slide's close-up; the
+    hot wall (1 mm) is S12's minimum LP-DED wall; the channel height, the outer wall, the inner contour near the
+    inlet ring, the bifurcation and the aft manifold are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: DED-powder
@@ -18,7 +21,9 @@ sources:
     date: '2020-08-24'
     url: https://ntrs.nasa.gov/citations/20205005682
     license: US-gov public domain
-    used_for: 'slide 8: 40 in diameter x 38 in long BP-DED nozzle (photo); slide 7: 40K-lbf nozzle'
+    used_for: 'slide 8: ''40 in dia and 38 in height'' caption on a side photo of the nozzle standing on its exit
+      (profile scaled from it) and a close-up of the inlet ring with the channel ends exposed below it (channel
+      count); slide 7: 40K-lbf nozzle'
   S11:
     title: Lightweight Thrust Chamber Assemblies using Multi-Alloy Additive Manufacturing and Composite Overwrap
       (AIAA paper, NTRS copy)
@@ -38,33 +43,93 @@ sources:
     used_for: 40 in / 38 in nozzle; LP-DED minimum wall 0.040 in (1 mm); bifurcated channels as the diameter grows;
       constant land with continuously varying channel width (65 % MTD)
 dimensions:
-  exit_od:
+  od_max:
     value: 1016.0
     unit: mm
-    source: 'S1 slide 8, S11 Fig. 10, S12: ''40 in (1016 mm) diameter'' (stated; taken as the largest diameter,
-      at the aft manifold)'
+    source: 'S1 slide 8, S11, S12: ''40 in (1016 mm)'' diameter (stated); on the photo it is the largest diameter,
+      the bead ring at the exit end'
     uncertainty: +-0.5 in
-  length:
+  height:
     value: 965.1999999999999
     unit: mm
-    source: 'S1, S11, S12: ''38 in (965 mm)'' long (stated)'
+    source: 'S1, S11, S12: ''38 in (965 mm)'' (stated)'
     uncertainty: +-0.5 in
-  inlet_id:
-    value: 266.7
+  px_od:
+    value: 567
+    unit: px
+    source: 'S1 slide 8 photo (606 x 702 px): exit bead ring 567 px across (measured)'
+    uncertainty: +-4 px
+  px_h:
+    value: 521
+    unit: px
+    source: 'S1 slide 8 photo: inlet-ring center line (y 79) to the exit bead''s widest line (y 600), 521 px (measured)'
+    uncertainty: +-6 px
+  mm_px_r:
+    value: 1.7919
+    unit: mm/px
+    source: 'derived: radial scale = 40 in / 567 px'
+    uncertainty: +-1 %
+  mm_px_z:
+    value: 1.8526
+    unit: mm/px
+    source: 'derived: axial scale = 38 in / 521 px (3 % larger than the radial scale: the camera is above the nozzle
+      and close to it)'
+    uncertainty: +-2 %
+  outer_profile:
+    value: see build.py
+    unit: ''
+    source: 'S1 slide 8 photo: half-widths (px) of the outer surface every 50 px down the bell, measured on both
+      edges and averaged, then scaled'
+    uncertainty: +-2 % (+-8 mm)
+  inlet_ring_od:
+    value: 339.0
     unit: mm
-    source: 'est.: attach diameter of a 40K-lbf-class nozzle to an L-PBF GRCop-42 chamber limited to 15.6 in OD
-      (S11)'
-    uncertainty: +-2 in
-  inlet_angle:
-    value: 25.0
-    unit: deg
-    source: 'est.: bell wall angle at the attach plane'
-    uncertainty: +-5 deg
-  exit_angle:
-    value: 8.0
-    unit: deg
-    source: 'est.: bell exit angle'
-    uncertainty: +-4 deg
+    source: 'S1 slide 8 photo: inlet ring 189 px across (scaled)'
+    uncertainty: +-3 %
+  inlet_id:
+    value: 290.0
+    unit: mm
+    source: 'S1 slide 8: inner edge of the inlet ring is 0.81 of its outer edge on the close-up and 0.89 on the
+      side photo; 290 mm taken (scaled)'
+    uncertainty: +-15
+  ring_h:
+    value: 40.0
+    unit: mm
+    source: 'S1 slide 8 photo: inlet ring side about 20 px plus its top face (scaled)'
+    uncertainty: +-8
+  groove_h:
+    value: 16.0
+    unit: mm
+    source: 'S1 slide 8 close-up: open groove under the ring exposing the channel ends (scaled from the ring)'
+    uncertainty: +-5
+  exit_id:
+    value: 897.0
+    unit: mm
+    source: 'derived: the bell''s inner wall extended through the exit bead at its last measured slope'
+    uncertainty: +-3 %
+  chan_count_inlet:
+    value: 216
+    unit: count
+    source: 'S1 slide 8 close-up: channel ends under the inlet ring at an 11.2 px pitch on a 381 px ring radius,
+      so 2 pi x 381 / 11.2 = 214; 216 drawn (counted/scaled)'
+    uncertainty: +-8 %
+  chan_count_exit:
+    value: 432
+    unit: count
+    source: 'S12: channels bifurcate as the diameter grows (stated); one bifurcation half way down is plausible,
+      not published'
+    uncertainty: unknown
+  z_bifurcate:
+    value: 480.0
+    unit: mm
+    source: 'plausible: where the inlet channels reach about 5.7 mm wide'
+    uncertainty: unknown
+  chan_w_inlet:
+    value: 2.3
+    unit: mm
+    source: 'S1 slide 8 close-up: channel ends and lands about equal at the inlet (pitch 4.6 mm at 216 channels;
+      scaled)'
+    uncertainty: +-0.6
   hot_wall:
     value: 1.0
     unit: mm
@@ -80,75 +145,41 @@ dimensions:
     unit: mm
     source: est.
     uncertainty: +-0.5
-  chan_w_inlet:
-    value: 1.8
+  chan_w_after_split:
+    value: 2.56
     unit: mm
-    source: 'est.: grows with radius (constant angular width) to about 6.5 mm at the exit; the real part bifurcates
-      the channels instead (S12)'
-    uncertainty: unknown
-  chan_count:
-    value: 240
-    unit: count
-    source: plausible, not published
-    uncertainty: unknown
-  manifold_w:
-    value: 40.0
-    unit: mm
-    source: est.
-    uncertainty: +-15
-  manifold_h:
-    value: 25.0
-    unit: mm
-    source: est.
-    uncertainty: +-10
-  flange_od:
-    value: 355.59999999999997
-    unit: mm
-    source: 'est.: bolted joint to the chamber (S11: de-coupled hardware has a bolted joint)'
-    uncertainty: +-2 in
-  flange_t:
-    value: 25.4
-    unit: mm
-    source: est.
-    uncertainty: +-0.3 in
-  bolts:
-    value: 36
-    unit: count
-    source: est.
-    uncertainty: +-8
-  bolt_hole:
-    value: 13.462
-    unit: mm
-    source: 'est.: 1/2 in bolts'
-    uncertainty: ''
-  exit_id:
-    value: 951.0
-    unit: mm
-    source: 'derived: the stated 40 in less the aft manifold and wall (est.)'
-    uncertainty: +-1 in
+    source: 'derived: 432 channels with the inlet land (2.8 mm) restored at the split (S12: constant land, varying
+      width; each set is drawn at constant angular width)'
+    uncertainty: follows the plausible layout
 plausible_features:
-- 240 channels of constant angular width (1.8 mm at the inlet, about 6.4 mm at the exit, 3 mm tall); only a representative
-  45 deg sector of them is drawn to keep the 1 m model light; S12 says the real nozzles keep a constant land and
-  vary the width, bifurcating as the diameter grows
-- inlet diameter, bell angles, manifolds and the bolted forward flange
+- 216 channels 2.3 mm wide at the inlet (constant angular width, about 4.8 mm at z = 480 mm), one bifurcation to
+  432 channels 2.6 mm wide; S12 says the real nozzles keep a constant land, vary the width and bifurcate as the
+  diameter grows; channels drawn only on a representative 45 deg sector to keep the 1 m model light
+- inner contour inside the inlet ring and shoulder
+- aft manifold cavity in the exit bead ring
+- 3 mm channel height and 1.5 mm outer wall
 pins_down:
-- 40 in (1,016 mm) largest diameter and 38 in (965 mm) length (stated)
+- 40 in (1,016 mm) largest diameter and 38 in (965 mm) height (stated)
+- 'photo profile: inlet ring about 339 mm across, bell 428 mm across near the top to 874 mm above the exit bead;
+  inner exit about 897 mm; inlet-to-exit area ratio of this piece about 9.6'
+- about 216 channels at the inlet (counted from S1 slide 8's close-up, +-8 %)
 - integral channels formed during deposition, no closeout; about 30 days of deposition; within 0.02 in (0.51 mm)
   of nominal after build (S11, S12)
+- no bolt holes on the inlet ring (S1 slide 8 close-up)
 still_guessed:
-- throat and attach area ratio (the nozzle's own area ratio here is 12.7 from inlet to exit)
-- channel layout
+- inlet bore (+-15 mm) and the contour inside the ring
+- channel height, outer wall and the bifurcation
 - manifold design
 model:
   bbox_mm:
-  - 1007.746
-  - 1008.223
-  - 967.667
-  volume_mm3: 12090246.9
+  - 1015.036
+  - 1015.518
+  - 965.2
+  volume_mm3: 21611567.9
   valid_solid: true
-  mass_g_in_original_material: 95513.0
-  mass_g_in_AlSi10Mg: 32281.0
-  stl_triangles: 19652
+  mass_g_in_original_material: 170731.4
+  mass_g_in_AlSi10Mg: 57702.9
+  stl_triangles: 20658
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -156,20 +187,20 @@ ft1:
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 1005.79
-      - 1006.27
+      - 1015.04
+      - 1015.52
       height_mm: 965.2
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0155
       up_axis: z
-      footprint_dia_mm: 1006.75
+      footprint_dia_mm: 1016.0
       height_mm: 965.2
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0155
       up_axis: z
-      footprint_dia_mm: 1006.75
+      footprint_dia_mm: 1016.0
       height_mm: 965.2
       fits_full_size: false
   margin_mm: 2.0
@@ -178,12 +209,22 @@ ft1:
   best_scale: 0.0155
   fine_features:
   - 'smallest wall 0.0155 mm at 0.0155 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.0279 mm at 0.0155 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.0356 mm at 0.0155 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
   verdict: does not fit full size; best is 0.0155x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: nasa-rampt-bpded-regen-nozzle-40in.step
   stl: nasa-rampt-bpded-regen-nozzle-40in.stl
   render: render.png
-notes: Channels are drawn on a 45 deg sector only (30 of the 240 plausible channels); the rest of the wall is solid.
-section_suggestion: a 10 mm-tall ring sector of the inlet wall (about 100 mm of arc, 1.8 mm channels) on the T3
+notes: Channels are drawn on a 45 deg sector only; the rest of the wall is solid.
+section_suggestion: a 10 mm-tall ring sector of the inlet wall (about 100 mm of arc, 2.3 mm channels) on the T3
   plate
+committed_images:
+- file: ref-ntrs-20205005682-slide8-nozzle.jpg
+  source: S1
+  license: US-gov public domain
+  shows: 'S1 slide 8: the nozzle standing on its exit (captioned 40 in dia and 38 in height); profile scaled from
+    it'
+- file: ref-ntrs-20205005682-slide8-inlet-channels.jpg
+  source: S1
+  license: US-gov public domain
+  shows: 'S1 slide 8: inlet ring with the channel ends exposed in the groove below it; channel count from it'

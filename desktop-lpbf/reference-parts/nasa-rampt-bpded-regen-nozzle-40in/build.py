@@ -45,6 +45,8 @@ def band(inner, outer, angle=360.0, start=0.0):
     """Solid of revolution about Z between an inner and an outer (z, r) polyline."""
     loop = [(r, z) for z, r in inner] + [(r, z) for z, r in reversed(outer)]
     s = cq.Workplane("XZ").polyline(loop).close().revolve(angle, (0, 0, 0), (0, 1, 0)).val()
+    if s.Volume() < 0:  # OCC can return an inside-out solid for this loop orientation; such a tool adds material
+        s = cq.Workplane("XZ").polyline(list(reversed(loop))).close().revolve(angle, (0, 0, 0), (0, 1, 0)).val()
     if start:
         s = s.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), start)
     return s
@@ -162,7 +164,11 @@ d["exit_id"].value = round(2 * inner[-1][1], 0)
 
 
 def revolve_rz(pts):
-    return cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
+    """Closed (r, z) loop revolved about Z; the loop is reversed if OCC returns an inside-out solid."""
+    s = cq.Workplane("XZ").polyline(pts).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
+    if s.Volume() < 0:
+        s = cq.Workplane("XZ").polyline(list(reversed(pts))).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
+    return s
 
 
 noz = revolve_rz([(r, z) for z, r in inner] + [(r, z) for z, r in reversed(outer)])
@@ -174,9 +180,11 @@ w1 = d["chan_w_inlet"].value
 r1 = r_at(inner, 50.0) + hw + hc / 2
 ang1 = w1 / r1
 r_bif = r_at(inner, zbif) + hw + hc / 2
-w2 = 2 * math.pi * r_bif / n2 - (2 * math.pi * r_bif / n1 - ang1 * r_bif)  # same land as just before the split
-d["chan_w_after_split"] = Dim(round(w2, 2), "derived: keeps the land width across the bifurcation (S12: constant "
-                              "land, varying width)", "follows the plausible layout")
+land = 2 * math.pi * r1 / n1 - w1  # land between channels at the inlet
+w2 = 2 * math.pi * r_bif / n2 - land  # after the split the land returns to the inlet value (S12: constant land)
+d["chan_w_after_split"] = Dim(round(w2, 2), f"derived: {n2} channels with the inlet land ({land:.1f} mm) restored at the "
+                              "split (S12: constant land, varying width; each set is drawn at constant angular width)",
+                              "follows the plausible layout")
 
 
 def resample(wall, z0, z1, n=9):
@@ -187,17 +195,13 @@ ch = channels(resample(inner, zg0 + 4.0, zbif + 2.0), zg0 + 4.0, zbif + 2.0, hw,
 ch = ch[:int(round(n1 * SECTOR / 360.0))]
 ch2 = channels(resample(inner, zbif - 2.0, H - 30.0), zbif - 2.0, H - 30.0, hw, hc, w2, r_bif, n2, phase=-180.0 / n2 * 0)
 ch2 = [c for i, c in enumerate(ch2[:int(round(n2 * SECTOR / 360.0))])]
-import resource, time as _t
-# open groove under the inlet ring exposing the channel ends (as on the close-up), and the aft manifold in the bead;
-# cut before the channels (cutting them after the channels needed about 2.3 GB more)
+noz = cq.Workplane("XY").add(noz).cut(cq.Workplane("XY").add(cq.Compound.makeCompound(ch + ch2)))
+# open groove under the inlet ring exposing the channel ends (as on the close-up), and the aft manifold in the bead
 zm = H - 50.0
-tools = [ring(zm - 18.0, zm + 18.0, r_at(inner, zm + 18.0) + hw + 0.3, r_at(inner, zm) + 30.0)]
-noz = cq.Workplane("XY").add(noz).cut(cq.Workplane("XY").add(cq.Compound.makeCompound(tools)))
-print("rings cut, rss MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, flush=True)
-noz = noz.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(ch + ch2)))
-print("channels cut, rss MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, flush=True)
+tools = [ring(zg0 + 1.0, zg1 - 1.0, r_at(inner, zg1) + hw + hc - 0.6, 400.0),
+         ring(zm - 18.0, zm + 18.0, r_at(inner, zm + 18.0) + hw + 0.3, r_at(inner, zm) + 30.0)]
+noz = noz.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(tools)))
 shape = noz
-print("all cut, faces", len(shape.val().Faces()), "rss MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, flush=True)
 eps_ratio = (inner[-1][1] / r_in0) ** 2
 part = Part(
     slug="nasa-rampt-bpded-regen-nozzle-40in",
@@ -252,7 +256,8 @@ part = Part(
 4. The close-up on the same slide shows the channel ends in an open groove under the inlet ring: 11.2 px pitch near
    the middle on a ring of about 381 px radius gives about 214 channels (216 drawn), about as wide as their lands.
 5. One bifurcation half way down (S12: channels bifurcate as the diameter grows) is plausible; channels are drawn
-   on a 45 deg sector only. The aft manifold cavity in the exit bead is plausible.
+   on a 45 deg sector only. The open groove under the inlet ring exposes their ends as on the close-up; the aft
+   manifold cavity in the exit bead is plausible.
 """,
     section_suggestion="a 10 mm-tall ring sector of the inlet wall (about 100 mm of arc, 2.3 mm channels) on the T3 plate",
     print_note="""
