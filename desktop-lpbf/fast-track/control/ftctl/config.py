@@ -29,6 +29,9 @@ class Gas:
     analyzer_t90_s: float = 30.0        # electrochemical trace cell, 90 % response (estimate; not in the Series 3000 sheet)
     analyzer_range_ppm: float = 10_000.0  # Alpha Omega Series 3000: ranges 0-1 ppm up to 0-10,000 ppm (datasheet)
     trace_open_below_pct: float = 1.5   # open the trace cell's sample valve only below this (keeps the cell out of air)
+    trace_settle_s: float = 90.0        # the purge counts as done only once the cell has sampled this long (3 x
+                                        # analyzer_t90_s): a cell left sealed in argon after the last vent reads low
+                                        # until the box's gas reaches it (#426's second review)
     pct_t90_s: float = 15.0             # percent-range O2 transmitter on the exhaust, 0-25 % (estimate)
     vent_flow_Lpm: float = 10.0         # slow air vent through the inlet filter after a build (estimate)
     open_o2_ppm: float = 195_000.0      # lid may open at >= 19.5 % O2 (NIST AMMT practice, study 3.7)

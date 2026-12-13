@@ -35,12 +35,13 @@ def build_rate(r, n):
 
 
 def mark_boost_off(r):
-    """Record the argon used and the time whenever the make-up control shuts the boost."""
+    """Record the argon used and the time whenever the make-up control shuts an open boost."""
     marks, orig = [], r.sup.set_out
 
     def set_out(name, on):
+        was = r.sup.outputs.get(name, False)
         orig(name, on)
-        if name == "ARGON" and not on and r.sup._makeup:
+        if name == "ARGON" and was and not on and r.sup._makeup:
             marks.append((r.w.argon_used_L, r.clock.now()))
     r.sup.set_out = set_out
     return marks
@@ -248,10 +249,11 @@ def test_a_fault_in_the_vent_leaves_the_bleed_shut(rig):
     assert io["VENT"] and not io["ARGON"] and not io["ARGON_LOW"] and not io["BLOWER"]
 
 
-def test_the_cool_down_keeps_the_make_up(rig):
-    # the blower stops for the cool-down, but the bleed and the boost hold O2 until the vent: a leaky box (the sim's
-    # default floor, ~2,000 ppm on the bleed alone) reaches the vent near the boost's band, not at ~1,400 ppm
-    seen = {}
+def test_the_cool_down_keeps_the_blower_and_the_make_up(rig):
+    # the blower drives the trace O2 sample, so it runs through the cool-down and the make-up with it: a leaky box (the
+    # sim's default floor, ~2,000 ppm on the bleed alone) reaches the vent near the boost's band, not at ~1,400 ppm.
+    # The vent stops the blower before the argon and opens the vent valve last.
+    seen, offs = {}, []
 
     def run(cfg):
         r = rig(cfg)
@@ -259,14 +261,17 @@ def test_the_cool_down_keeps_the_make_up(rig):
 
         def set_out(name, on):
             if name == "VENT" and on:
-                seen.update(o2=r.w.o2, blower=r.m.io.out["BLOWER"])
+                seen.update(o2=r.w.o2, blower=r.m.io.out["BLOWER"], argon=r.m.io.out["ARGON_LOW"])
+            if name == "BLOWER" and not on and r.m.io.out.get("BLOWER"):
+                offs.append((r.sup.sm.state.value, r.w.blower_running, r.m.io.out["ARGON_LOW"]))
             orig(name, on)
         r.sup.set_out = set_out
         r.run(6)
         return r
     r = run(loop_cfg(floor_ppm=150.0))
     assert r.summary["result"] == "complete", r.summary["fault"]
-    assert seen["o2"] < 3 * r.cfg.gas.boost_on_ppm and not seen["blower"]
+    assert offs == [("VENT", True, True)]            # running until the vent, and stopped before the bleed shuts
+    assert seen["o2"] < 3 * r.cfg.gas.boost_on_ppm and not seen["blower"] and not seen["argon"]
     io = r.m.io.out
     assert io["VENT"] and not io["ARGON"] and not io["ARGON_LOW"] and not r.sup._makeup
     cfg = loop_cfg()
@@ -275,6 +280,44 @@ def test_the_cool_down_keeps_the_make_up(rig):
     r.run(6)
     io = r.m.io.out
     assert not io["BLOWER"] and not io["ARGON"] and io["ARGON_LOW"] and not r.sup._makeup
+
+
+def test_a_cell_sealed_in_argon_does_not_end_the_purge_early(rig):
+    # the last vent leaves the trace cell sealed in argon, reading low: the purge hands over only once the cell has
+    # sampled the box for trace_settle_s. Before, it handed over at ~1.5 % O2 as the cell opened: the heaters started
+    # there, and in the loop O2_HIGH tripped a few seconds later
+    for cfg in (Config(), loop_cfg()):
+        r = rig(cfg)
+        r.w.o2_reading = 20.0
+        seen = {}
+        orig = r.sup.sm.go
+
+        def go(new, reason="", r=r, orig=orig, seen=seen):
+            if new.value == "HEAT":
+                seen.update(o2=r.w.o2, reading=r.w.o2_reading)
+            orig(new, reason)
+        r.sup.sm.go = go
+        s = r.run(3, finish=False)
+        assert s["result"] == "complete", s["fault"]
+        assert seen["o2"] < r.cfg.gas.o2_start_ppm and seen["reading"] < r.cfg.gas.o2_start_ppm
+
+
+def test_a_failed_write_at_rest_still_shuts_the_boost(rig):
+    # putting the loop at rest clears the make-up flag only after its writes: if one fails, safe_stop still shuts the
+    # boost and opens the bleed (a leaky box keeps the boost open to the last layer)
+    r = rig(loop_cfg(floor_ppm=150.0))
+    orig, failed = r.m.io.set, []
+
+    def flaky(name, on):
+        if name == "BLOWER" and not on and r.sup.sm.state.value == "DONE" and not failed:
+            failed.append(r.m.io.out["ARGON"])
+            raise ConnectionError("the I/O node didn't answer")
+        return orig(name, on)
+    r.m.io.set = flaky
+    s = r.run(4, finish=False)
+    assert s["fault"]["code"] == "INTERNAL_ERROR" and failed == [True]
+    out = r.m.io.out
+    assert not out["ARGON"] and out["ARGON_LOW"] and not out["BLOWER"] and not r.sup._makeup
 
 
 def test_blower_stops_without_the_supervisor(program, tmp_path):
@@ -301,9 +344,27 @@ def test_blower_stops_without_the_supervisor(program, tmp_path):
     assert w.blower_running
 
 
-def test_a_dead_blower_before_arming_is_a_warning_then_a_fault(rig):
+def test_a_dead_blower_stops_the_purge(rig):
+    # the blower drives the trace O2 sample: without it the purge could never be confirmed, so it stops at once
+    # instead of running out purge_timeout_s (an hour of argon)
     r = rig(loop_cfg())
     r.w.blower_failed = True
+    r.run(4, finish=False)
+    r.assert_safe()
+    f = r.summary["fault"]
+    assert f["code"] == "GAS_FLOW_LOST" and "purge" in f["message"] and f["t"] < 60.0
+    assert r.summary["layers_done"] == 0 and not r.sup.heating
+
+
+def test_a_blower_dead_before_arming_is_a_warning_then_a_fault(rig):
+    r = rig(loop_cfg())
+    orig = r.sup.sm.go
+
+    def go(new, reason=""):
+        if new.value == "HEAT":                    # the purge is done: the blower dies while the plate heats
+            r.w.blower_failed = True
+        orig(new, reason)
+    r.sup.sm.go = go
     r.run(4, finish=False)
     r.assert_safe()
     assert r.summary["fault"]["code"] == "GAS_FLOW_LOST"

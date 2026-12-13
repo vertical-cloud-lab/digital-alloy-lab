@@ -189,7 +189,9 @@ class SimWorld:
             css = (q_ar * g.argon_o2_ppm + q_air * g.air_o2_ppm) / q
             k = q / 60.0 / (g.mixing_factor * g.box_volume_L)
             self.o2 = css + (self.o2 - css) * math.exp(-k * dt)
-        if io.get("TRACE_SAMPLE"):
+        # #426: in the loop the sample is taken from the blower's outlet and returned to its inlet, so it flows only
+        # while the blower runs; stopped, the cell holds the last gas it saw
+        if io.get("TRACE_SAMPLE") and (self.blower_running or not g.loop):
             tau = g.analyzer_t90_s / math.log(10.0)
             target = min(self.o2, g.analyzer_range_ppm)
             self.o2_reading += (target - self.o2_reading) * (1.0 - math.exp(-dt / tau))

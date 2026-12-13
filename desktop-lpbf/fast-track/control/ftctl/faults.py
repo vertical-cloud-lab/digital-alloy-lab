@@ -68,8 +68,10 @@ TABLE = {
                           "- (the sign warns people outside the strip doors; the chain does not depend on it)"),
     Code.RTC_ERROR: ("get_last_error != 0, or a list that runs past its planned time by > 1 s", "stop_execution, EMOFF",
                      "-"),
-    Code.O2_HIGH: ("box O2 > o2_trip_ppm while a layer is being scanned", "stop_execution (the layer is aborted and "
-                   "logged incomplete), EMOFF, keep argon flowing, SAFE_STOP", "-"),
+    Code.O2_HIGH: ("box O2 > o2_trip_ppm while a layer is being scanned, or, with the loop fitted (#426), at any time "
+                   "after the purge while the blower is on (air drawn in on its suction side)",
+                   "stop_execution (the layer is aborted and logged incomplete), EMOFF, keep argon flowing (with the "
+                   "loop: the blower off, the boost shut, the bleed on), SAFE_STOP", "-"),
     Code.O2_TIMEOUT: ("box O2 stays above o2_start_ppm for o2_hold_timeout_s before a layer, or the start-up purge "
                       "does not reach it within purge_timeout_s", "SAFE_STOP with argon flowing", "-"),
     Code.ROOM_O2_LOW: ("Macurco OX-6 relay (Pi input ROOM_O2_OK) or its 4-20 mA below 19.5 %",
@@ -99,7 +101,8 @@ TABLE = {
     Code.BOX_AIR_HOT: ("box air > box_air_fault_C (holds between layers above box_air_hold_C)",
                        "stop_execution, EMOFF, SAFE_STOP", "-"),
     Code.IO_LINK_LOST: ("no reply from the Pi I/O node for 2 s", "stop_execution, EMOFF, stop stages, SAFE_STOP",
-                        "the Pi node's own watchdog drops HEAT_EN and the vibrator after 5 s without a request"),
+                        "the Pi node's own watchdog drops HEAT_EN, the vibrator, the LEDs and the blower after 5 s "
+                        "without a request"),
     Code.OPERATOR_STOP: ("stop button in the UI or Ctrl-C", "graceful: finish the layer then SAFE_STOP; abort: as "
                          "INTERLOCK_OPEN", "-"),
     Code.INTERNAL_ERROR: ("an exception from a device driver or the supervisor itself", "as INTERLOCK_OPEN", "-"),
@@ -116,9 +119,11 @@ TABLE = {
                        "STRAY_BEAM) and the bimetal switches that open the chain at stray_switch_C"),
     Code.GAS_FLOW_LOST: ("recirculating loop only (Gas.loop, #426), from blower_spinup_s after the blower starts: the "
                          "nozzle's differential-pressure switch (Pi LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, "
-                         "+2 mbar) open for flow_lost_s while the laser is armed; a warning when not armed",
+                         "+2 mbar) open for flow_lost_s while the laser is armed, or in the purge (the blower drives the "
+                         "trace O2 sample, so the purge can't be confirmed without it); a warning otherwise",
                          "stop_execution, EMOFF, stop stages, blower off, make-up control off, bleed on, heaters off, "
-                         "SAFE_STOP: the box rests under argon at the vent's check valve (+5 mbar)",
+                         "SAFE_STOP: the box rests under argon at the vent's check valve (+5 mbar). In the purge the "
+                         "valves stay as they were",
                          "BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar (a hose off, "
                          "the lid open) or a room O2 alarm stops the blower, so it can't pull air in through the box; "
                          "the passive relief caps the box pressure"),

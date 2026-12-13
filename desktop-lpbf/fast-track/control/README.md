@@ -110,7 +110,9 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 ### 1.1 The sequence
 
 - **Start-up.** Argon on (~27 L/min). The trace cell's sample valve opens once the percent sensor reads < 1.5 %. The
-  heaters start below 1 % O₂ and the purge ends below 1000 ppm. Plate and block must then hold 200 ± 3 °C for 60 s.
+  heaters start below 1 % O₂. The purge ends below 1000 ppm, but only once the cell has sampled for `trace_settle_s`
+  (90 s): a cell left sealed in argon since the last vent reads low until the box's gas reaches it. Plate and block
+  must then hold 200 ± 3 °C for 60 s.
   The stages home hot, so the piston's zero is at its working temperature. The operator closes the chain (SAFETY
   RESET) and starts the laser's supply (LASER START); the supervisor sends `EEC EMOD DGM DLE ABF` and `EMON`.
   Before any of it, the whole recipe is checked against the state's scan field (§1.5) and, if one is signed, the
@@ -159,7 +161,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | IO_LINK_LOST | the Pi doesn't answer for 2 s | the Pi's watchdog drops HEAT_EN, the vibrator, the LEDs and the loop's blower after 5 s |
 | OPERATOR_STOP, INTERNAL_ERROR | stop request; an exception in a driver | - |
 | ENVELOPE | the recipe, or a layer's list with the accepted closed-loop changes, outside the signed envelope (§12; tested in `tests/test_envelope.py`) | the enable relay's NC contacts give the laser the recipe; the power ceiling clamp |
-| GAS_FLOW_LOST | the loop only (§1.6): the nozzle's flow switch (LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, +2 mbar) open for 1 s while armed, from 5 s after the blower starts; a warning when not armed | BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar, or a room O₂ alarm, stops the blower |
+| GAS_FLOW_LOST | the loop only (§1.6): the nozzle's flow switch (LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, +2 mbar) open for 1 s while armed, or in the purge (the blower feeds the trace O₂ sample), from 5 s after the blower starts; a warning otherwise | BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar, or a room O₂ alarm, stops the blower |
 | FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`) | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
@@ -300,27 +302,35 @@ and the box at +13 mbar, so every joint leaks argon out, not air in. The two arg
   channel 3, and BOX_P_OK on channel 4, tapped after K4 and the switch.
 
 **What fails safe.** GAS_FLOW_LOST (§1.2) stops the laser if the flow or the box pressure is lost while armed.
-After the purge, O₂ over the 1500 ppm trip with the blower on is O2_HIGH whether or not the laser is scanning. That
-catches a hose off on the blower's suction side: the box stays above +2 mbar and the nozzle's flow holds, so neither
-switch sees it, while the blower pumps room air over the bed.
+The trace O₂ sample is taken from the blower's outlet and returned to its inlet, so the cell sees the box only while
+the blower runs. A blower that won't run in the purge is therefore GAS_FLOW_LOST too, within seconds, since the
+purge could never be confirmed. After the purge, O₂ over the 1500 ppm trip with the blower on is O2_HIGH whether or
+not the laser is scanning. That catches a hose off on the blower's suction side: the box stays above +2 mbar and the
+nozzle's flow holds, so neither switch sees it, while the blower pumps room air over the bed.
 
 The safe stop turns the blower and the make-up control off. After the purge it also shuts the boost and leaves the
 bleed on, so the box rests under argon at the vent's +5 mbar: no flow over the bed, but nothing hot is in air. Before
-the purge and during the vent, it leaves the valves as they are, as once-through does. The loop ends in the same rest
-when a build stops without the vent, and the Pi's watchdog drops the blower along with HEAT_EN. Through the cool-down
-the blower is off, but the bleed and the boost hold O₂ until the vent. A room O₂ alarm stops the blower and both
-argon valves in hardware, as before. The passive relief, the O₂ interlocks and the room monitor are unchanged.
+the purge and during the vent, it leaves the valves as they are, as once-through does. The make-up's flag is cleared
+only after the valves are written, so if a write fails, the safe stop still shuts the boost. The loop ends in the
+same rest when a build stops without the vent, and the Pi's watchdog drops the blower along with HEAT_EN. The blower
+and the make-up run through the cool-down, so O₂ is still measured and held until the vent. The vent stops the
+blower first, so the room's damp air isn't pumped through the dryer. A room O₂ alarm stops the blower and both argon
+valves in hardware, as before. The passive relief, the O₂ interlocks and the room monitor are unchanged.
 
 The sim checks each case in `tests/test_loop.py`:
-- a dead blower, a blocked loop, and a hose off (which stops the blower before the supervisor acts);
+- a blower that dies mid-build, in the purge or before arming, a blocked loop, and a hose off (which stops the
+  blower before the supervisor acts);
 - air drawn in on the blower's suction side (`--fault suction`);
-- the room alarm, and a blower dead before arming;
-- a fault before the purge and one in the vent, and the cool-down;
+- the room alarm;
+- a fault before the purge, one in the vent, and a failed write as the loop goes to rest;
+- the cool-down;
 - the bleed-only and boost behavior, and the boost's hold and warning;
 - a spent dryer (H2O_HIGH);
+- a trace cell sealed in argon since the last vent, in both modes;
 - once-through, a hold on low flow.
 
-The once-through rows of the option table remain the fallback, and the purge never depends on the blower.
+The once-through rows of the option table remain the fallback. The purge's argon doesn't need the blower, but its
+end does, since the blower feeds the trace O₂ sample.
 
 ## 2. Interlocks
 

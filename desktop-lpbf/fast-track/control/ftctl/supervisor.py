@@ -98,6 +98,7 @@ class Supervisor:
         self._t_pv = -1e9
         self._pv = {}
         self._makeup = False            # #426: the loop's make-up control is running (after the purge)
+        self._trace_t = None            # when TRACE_SAMPLE last opened (None while it is shut)
         self._blower_t = None           # when BLOWER was last switched on
         self._boost_t = None            # when the make-up control last switched the boost (ARGON)
         self._boost_carried = False     # the boost is the purge's flow, carried on past the purge
@@ -134,6 +135,8 @@ class Supervisor:
 
     def set_out(self, name: str, on: bool) -> None:
         self.m.io.set(name, on)
+        if name == "TRACE_SAMPLE" and bool(on) != self.outputs.get(name, False):
+            self._trace_t = self.clock.now() if on else None
         self.outputs[name] = bool(on)
 
     def ask(self, kind: str, message: str, cond: Callable[[], bool], timeout: float) -> None:
@@ -166,7 +169,9 @@ class Supervisor:
         (ARGON_LOW) runs all the time and the boost (ARGON) holds O2 between boost_off_ppm and boost_on_ppm. The
         boost holds each state for boost_min_s, and a boost that runs past boost_warn_s is a warning (the purge's
         flow, carried on down to boost_off_ppm, gets as long again as the purge took first). After the purge, O2 over
-        o2_trip_ppm with the blower on is O2_HIGH whether or not the laser is scanning."""
+        o2_trip_ppm with the blower on is O2_HIGH whether or not the laser is scanning. The trace O2 sample is taken
+        from the blower's outlet and returned to its inlet, so a loop that loses its flow in the purge is GAS_FLOW_LOST
+        too: the purge could never be confirmed. Between the purge and arming, and in the cool-down, it is a warning."""
         g = self.cfg.gas
         if not g.loop:
             return
@@ -210,13 +215,16 @@ class Supervisor:
         if not bad:
             self._flow_bad_since = None
             return
-        if not self.armed:
-            self._warn("LOOP_FLOW", "; ".join(bad) + " (not armed)")
-            return
         if self._flow_bad_since is None:
             self._flow_bad_since = t
+        purging = self.sm.state == S.PURGE
+        if not (self.armed or purging):
+            self._warn("LOOP_FLOW", "; ".join(bad) + " (not armed)")
+            return
         if t - self._flow_bad_since >= g.flow_lost_s:
-            raise Fault(Code.GAS_FLOW_LOST, "; ".join(bad), t)
+            # in the purge too: the blower drives the trace O2 sample, so without it the purge can never be confirmed
+            raise Fault(Code.GAS_FLOW_LOST, "; ".join(bad) + (" in the purge: the trace O2 sample, which the blower "
+                                                              "drives, can't confirm it" if purging else ""), t)
 
     def blower(self, on: bool) -> None:
         if on and not self.outputs.get("BLOWER"):
@@ -225,11 +233,12 @@ class Supervisor:
 
     def _loop_rest(self) -> None:
         """#426: the loop at rest, as after a fault: the make-up control and the blower off, the boost shut, the box
-        under argon on the bleed."""
-        self._makeup = False
+        under argon on the bleed. The flag is cleared after the writes: if one fails, safe_stop still shuts the boost
+        and opens the bleed."""
         self.blower(False)
         self.set_out("ARGON", False)
         self.set_out("ARGON_LOW", True)
+        self._makeup = False
 
     def _sample(self, t, s):
         self._t_sample = t
@@ -441,7 +450,12 @@ class Supervisor:
                 self.log.event("info", "TRACE_SAMPLE", f"trace O2 cell sampling at {pct:.2f} %")
             if self.cfg.overlap_heat_with_purge and not self.heating and pct * 1e4 < g.heat_below_ppm:
                 self.heaters(True)
-            return self.outputs.get("TRACE_SAMPLE", False) and self.snap["o2_ppm"] < g.o2_start_ppm
+            if not self.outputs.get("TRACE_SAMPLE", False):
+                return False
+            if self._trace_t is None:                   # opened before this purge (run(startup=False) and the like)
+                self._trace_t = self.clock.now()
+            # a cell left sealed in argon reads low at first: its reading counts only after trace_settle_s of sampling
+            return self.clock.now() - self._trace_t >= g.trace_settle_s and self.snap["o2_ppm"] < g.o2_start_ppm
 
         if not self.wait_until(purged, g.purge_timeout_s, poll=0.5):
             raise Fault(Code.O2_TIMEOUT, f"purge did not reach {g.o2_start_ppm:.0f} ppm in {g.purge_timeout_s:.0f} s "
@@ -808,9 +822,8 @@ class Supervisor:
         t0 = self.clock.now()
         self.sm.go(S.COOLDOWN, f"heaters off, argon at the idle flow until the plate < {th.open_plate_C:.0f} C")
         self.heaters(False)
-        if g.loop:                      # #426: the blower off; the bleed, and the boost as O2 needs it, until the vent
-            self.blower(False)
-            self.set_out("ARGON_LOW", True)
+        if g.loop:                      # #426: the blower runs on, since it drives the trace sample through the cell,
+            self.set_out("ARGON_LOW", True)     # and the make-up with it: the bleed, and the boost as O2 needs it
         else:
             self.set_out("ARGON_LOW", True)
             self.set_out("ARGON", False)
@@ -820,10 +833,12 @@ class Supervisor:
         self.times["cooldown_s"] = self.clock.now() - t0
         t1 = self.clock.now()
         self.sm.go(S.VENT, "argon off, trace cell isolated, air in slowly through the inlet filter")
-        self._makeup = False
+        if g.loop:                      # #426: the blower off first, so the vent's damp air isn't pumped through the
+            self.blower(False)          # dryer and the HEPA
         self.set_out("TRACE_SAMPLE", False)
         self.set_out("ARGON", False)
         self.set_out("ARGON_LOW", False)
+        self._makeup = False            # after the argon's writes: if one fails, safe_stop shuts the boost
         self.set_out("VENT", True)
         if not self.wait_until(lambda: self.snap["o2_pct"] * 1e4 >= g.open_o2_ppm, 3 * 3600.0, poll=2.0):
             raise Fault(Code.O2_TIMEOUT, "vent did not reach 19.5 % O2 in 3 h", self.clock.now())

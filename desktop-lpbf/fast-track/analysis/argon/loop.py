@@ -387,8 +387,9 @@ def once_through_per_build(q_lpm, build_h=ft.T3_BUILD_H, lasing=ft.T3_LASING, dw
 FAILURES = [
     ("The blower stops (power, its own thermal cut-out, a fault)",
      "The sheet over the bed stops within a second; the box holds its pressure on the bleed; nothing vents into the room",
-     "a differential-pressure switch across the nozzle (LOOP_FLOW_OK) -> GAS_FLOW_LOST: the scan stops at once; the "
-     "window's 55/65 °C software limits and its 75 °C switches stay the backstop for a fouled window",
+     "a differential-pressure switch across the nozzle (LOOP_FLOW_OK) -> GAS_FLOW_LOST: the scan stops at once (in "
+     "the purge too: the blower feeds the trace O2 sample, so the purge can't end without it); the window's 55/65 °C "
+     "software limits and its 75 °C switches stay the backstop for a fouled window",
      "laser off, blower off, the boost shut and the bleed on, the box static at the vent's pressure"),
     ("A hose comes off on the supply side (blower to nozzle)",
      "The blower blows the loop's gas into the room until it stops: the loop holds about {inv:.0f} L, and the bleed is "
@@ -705,7 +706,7 @@ def main():
           f"the build column), box m3 at +10 mbar and 25 C, and the total in standard m3 at Provo (x{std:.3f}). "
           f"The loop's gas is the box's {ft.GAS_L:.1f} L plus {sum(LOOP_EXTRA_L.values()):.1f} L of loop, purged "
           f"once-through to 100 ppm at the repo's 2-5x mixing penalty. The bleed runs through the build and the "
-          f"cool-down, and the boost on top of it when O2 runs high (ftctl runs the make-up until the vent).", "",
+          f"cool-down, and the boost on top of it when O2 runs high (ftctl runs the blower and the make-up until the vent).", "",
           md_table(ab, list(ab[0])), ""]
 
     # 5. failures

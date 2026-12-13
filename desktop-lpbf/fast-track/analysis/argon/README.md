@@ -55,7 +55,8 @@ with every column, the exact ranges and the notes is [`../out/argon/options.md`]
   down how the HEPA is changed without its catch meeting air (§3.6).
 - Order it after the first print. Ask Becker for the gas-tight VASF first. If its price or lead time is poor, use the
   canned 24 V blower. Prove the can with a cheap test blower before buying the Micronel.
-- The once-through path stays as the purge, and as the fallback whenever the blower is off.
+- The purge stays once-through, with the blower running, since its outlet feeds the trace O₂ sample. Once-through
+  stays the fallback.
 
 The O₂ interlock, the passive relief and the room O₂ monitor are unchanged. The loop fails to a safe state: the laser
 off, the blower off, and the box at rest under argon on the bleed (§3.4).
@@ -208,7 +209,7 @@ At 2 L/min, O₂ sits at 9-48 ppm. The boost (the purge flow, through the same v
 | The dryer is spent | the dew-point transmitter: `ftctl` logs H2O_HIGH over −62 °C frost point (about 10 ppm); no interlock until A/B builds set a limit | the build goes on; the next waits for a baked column |
 | A room O₂ alarm | the OX-6 drops K4, which closes both argon valves, the bleed's included, and now also the blower's relay coil | everything off; people leave |
 | The PC loses the Pi | IO_LINK_LOST; the Pi's watchdog drops the heaters and the blower after 5 s | the laser off from the PC; the valves as they were |
-| A fault before the purge, or in the vent | the fault itself | the blower off; the valves as they were, as once-through (the bleed isn't opened into a box of air) |
+| A fault before the purge ends, or in the vent | the fault itself; a blower that won't run in the purge is GAS_FLOW_LOST within seconds, since the trace O₂ sample needs it | the blower off; the valves as they were, as once-through (the bleed isn't opened into a box of air) |
 
 What changes for people:
 - During the layers, 2 L/min of argon reaches the exhaust instead of 110.
@@ -399,10 +400,14 @@ Until both exist, 2.5 m/s stands.
   - The I/O list has rows G-10 to G-13. The power budget lists the blower after the circuit totals: Becker's 600 W
     needs its own receptacle.
   - After the purge, O₂ over the 1500 ppm trip with the blower on is O2_HIGH, scanning or not. A fault then leaves
-    the box at rest on the bleed. Before the purge and in the vent, it leaves the valves as they were. The cool-down
-    keeps the bleed and the boost until the vent, and the Pi's watchdog drops the blower.
+    the box at rest on the bleed. Before the purge and in the vent, it leaves the valves as they were. The Pi's
+    watchdog drops the blower.
+  - The blower feeds the trace O₂ sample, so it runs through the cool-down with the make-up, and a blower that won't
+    run in the purge stops it within seconds. The vent stops the blower first.
+  - The purge ends only once the trace cell has sampled for 90 s. A cell sealed in argon since the last vent reads
+    low, so the purge used to end at about 1.5 % O₂ as the cell opened, once-through too.
   - Once-through, a hold on the low flow turns the full flow back on.
-  - `tests/test_loop.py` has 18 cases.
+  - `tests/test_loop.py` has 21 cases.
 - **`fast_track.py`:** the sourced prices and a line comparing the issue's options.
 - **The README:** the gas paragraphs.
 - **The gas module's CAD** draws the loop behind a flag: `ft_model.build("FT-1", bed="t3", gas_loop=True)`
