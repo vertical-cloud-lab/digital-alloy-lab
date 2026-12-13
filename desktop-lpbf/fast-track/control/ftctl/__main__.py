@@ -40,6 +40,14 @@ FAULTS = {
     "back_reflection": ("laser reports high back reflection (STA bit 3)", lambda w: setattr(w, "laser_bits", 1 << 3)),
     "cover_slide": ("cover slide fouled: 8 % of the beam absorbed at the window", lambda w: setattr(w, "cover_slide_fouling", 0.08)),
     "room_o2": ("room O2 falls to 19.0 %", lambda w: setattr(w, "room_o2_pct", 19.0)),
+    # #426, with --loop
+    "blower": ("the loop's blower stops (--loop)", lambda w: setattr(w, "blower_failed", True)),
+    "loop_blocked": ("no flow across the nozzle with the blower on (--loop)", lambda w: setattr(w, "loop_blocked", True)),
+    "hose_off": ("a loop hose comes off: the box open to the room (--loop)", lambda w: setattr(w, "hose_off", True)),
+    "dryer": ("the loop's dryer is spent: water climbs, H2O_HIGH warns (--loop)",
+              lambda w: setattr(w, "dryer_spent", True)),
+    "suction": ("a hose off on the blower's suction side: the blower pumps room air in, O2_HIGH (--loop)",
+                lambda w: setattr(w, "suction_open", True)),
 }
 
 
@@ -55,6 +63,13 @@ def load_program(arg):
 
 def cmd_simulate(a):
     cfg = Config().for_state(a.state, a.bed)
+    if getattr(a, "loop", False):
+        cfg = cfg.with_loop()
+        g = cfg.gas
+        print(f"recirculating loop: bleed {g.bleed_Lpm:g} L/min, boost {g.purge_flow_Lpm:g} L/min above "
+              f"{g.boost_on_ppm:g} ppm O2")
+    if getattr(a, "low_between_scans", False):
+        cfg.argon_low_between_scans = True
     if getattr(a, "laser", None):
         from .lasers import preset
         cfg.laser = preset(a.laser)
@@ -186,6 +201,9 @@ def main(argv=None):
     s.add_argument("--no-startup", action="store_true")
     s.add_argument("--no-finish", action="store_true", help="stop hot under argon after the last layer")
     s.add_argument("--no-vent", action="store_true")
+    s.add_argument("--loop", action="store_true", help="the recirculating loop fitted (#426): blower, bleed and boost")
+    s.add_argument("--low-between-scans", action="store_true",
+                   help="once-through: low argon flow whenever the laser is off (#426)")
     s.add_argument("--fault", action="append", help=f"NAME@T or NAME@layerK; names: {', '.join(FAULTS)}")
     s.add_argument("--envelope", default=None, help="a signed envelope (JSON): the recipe is checked against it")
     s.add_argument("--envelope-sha256", default=None,

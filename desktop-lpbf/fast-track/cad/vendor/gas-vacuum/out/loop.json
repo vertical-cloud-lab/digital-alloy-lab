@@ -1,0 +1,1544 @@
+{
+ "summary": {
+  "parts": 59,
+  "build_s": 82,
+  "checks_s": 43,
+  "interference_s": 9,
+  "clashes": 0,
+  "contacts": 76,
+  "routes": 4,
+  "routes_failing": 0,
+  "loop_nuts": 0,
+  "loop_nuts_blocked": 0,
+  "loop_backups_blocked": 0,
+  "loop_by_hand": 17,
+  "loop_by_hand_blocked": 0,
+  "loop_bench": 6,
+  "loop_bench_blocked_in_place": 1
+ },
+ "parts": [
+  {
+   "part": "Loop: settling trap, 3/4 FNPT in, KF-25 out and drain, in the CB75's place (made)",
+   "pid": "G11c",
+   "key": "loop_trap",
+   "grade": "made",
+   "source": "made (304): settling trap: 2-1/2 in. x 0.065 in. 304 tube pot, 140 long, 3/4 NPT half coupling in its top cap, a 1/8 NPT sample tap, a KF-25 weld stub out (McMaster 5786N23) and a KF-25 drain with a blank flange"
+  },
+  {
+   "part": "Loop: trap's drain, KF-25 blank flange",
+   "pid": "G11c",
+   "key": "kf25_blank",
+   "grade": "B",
+   "source": "KF hardware class (Kurt J. Lesker, MDC, Ideal Vacuum): KF-25 blank flange, 304"
+  },
+  {
+   "part": "Loop: trap's drain: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: trap's drain: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: trap to the spool: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: trap to the spool: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: spool, KF-25 full nipple, 124 face to face (class, as gv_parts.kf25_nipple)",
+   "pid": "G11i",
+   "key": "kf25_nipple",
+   "grade": "B",
+   "source": "KF hardware class (Kurt J. Lesker, MDC, Ideal Vacuum): KF25 full nipple, 4 in. face to face"
+  },
+  {
+   "part": "Loop: spool to the elbow: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: spool to the elbow: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: return elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "pid": "G11i",
+   "key": "kf25_elbow",
+   "grade": "A",
+   "source": "Ideal Vacuum: P101225, KF25 90 deg elbow, 304"
+  },
+  {
+   "part": "Loop: elbow to ball valve 1: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: elbow to ball valve 1: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: ball valve 1, KF-25, before the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "pid": "G11g",
+   "key": "mcm_4123K45",
+   "grade": "A",
+   "source": "McMaster-Carr: 4123K45"
+  },
+  {
+   "part": "Loop: ball valve 1 to the return line: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: ball valve 1 to the return line: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved)",
+   "pid": "G4",
+   "key": "mcm_5169K72",
+   "grade": "A",
+   "source": "McMaster-Carr: 5169K72 + 9179K14"
+  },
+  {
+   "part": "Loop: HEPA's raised cradle (made: 6061, V blocks on the bench)",
+   "pid": "G4",
+   "key": "hepa_cradle",
+   "grade": "made",
+   "source": "made (6061): (drawn here)"
+  },
+  {
+   "part": "Loop: HEPA inlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "pid": "G11i",
+   "key": "p101972",
+   "grade": "A",
+   "source": "Ideal Vacuum: P101972, KF-25 x 1/2 MNPT adapter, 304"
+  },
+  {
+   "part": "Loop: HEPA outlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "pid": "G11i",
+   "key": "p101972",
+   "grade": "A",
+   "source": "Ideal Vacuum: P101972, KF-25 x 1/2 MNPT adapter, 304"
+  },
+  {
+   "part": "Loop: return line to the HEPA: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: return line to the HEPA: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: return line's KF-25 weld stubs (McMaster 5786N23), valve end",
+   "pid": "G11i",
+   "key": "kf25_stub",
+   "grade": "A",
+   "source": "McMaster-Carr: 5786N23"
+  },
+  {
+   "part": "Loop: return line's KF-25 weld stubs (McMaster 5786N23), HEPA end",
+   "pid": "G11i",
+   "key": "kf25_stub",
+   "grade": "A",
+   "source": "McMaster-Carr: 5786N23"
+  },
+  {
+   "part": "Loop: HEPA to ball valve 2: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: HEPA to ball valve 2: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: ball valve 2, KF-25, after the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "pid": "G11g",
+   "key": "mcm_4123K45",
+   "grade": "A",
+   "source": "McMaster-Carr: 4123K45"
+  },
+  {
+   "part": "Loop: ball valve 2 to the vent tee: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: ball valve 2 to the vent tee: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: vent tee, KF-25 (McMaster 4518K21), branch up to the vent",
+   "pid": "G11i",
+   "key": "kf25_tee",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K21"
+  },
+  {
+   "part": "Loop: vent tee to the vent's adapter: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: vent tee to the vent's adapter: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: vent adapter, KF-25 x 3/4 MNPT (class)",
+   "pid": "G11i",
+   "key": "kf25_npt34",
+   "grade": "D",
+   "source": "KF hardware class (Kurt J. Lesker, MDC): KF-25 x 3/4 MNPT adapter, 304"
+  },
+  {
+   "part": "Loop: vent check valve, 3/4 FNPT, flow up to the hood (Control Devices CB75, moved from the exhaust's branch; sets the loop at about +5 mbar)",
+   "pid": "G3b",
+   "key": "cb75",
+   "grade": "B",
+   "source": "Control Devices (CDI): CB75, cast brass check valve, 3/4 NPT, plugged 1/8 NPT unloader port"
+  },
+  {
+   "part": "Loop: vent tee to the cooler: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: vent tee to the cooler: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: cooler's KF-25 weld stubs (McMaster 5786N23), inlet",
+   "pid": "G11e",
+   "key": "kf25_stub",
+   "grade": "A",
+   "source": "McMaster-Carr: 5786N23"
+  },
+  {
+   "part": "Loop: cooler's 1-1/4 x 1 in. reducers (made: butt-weld), inlet",
+   "pid": "G11e",
+   "key": "loop_made",
+   "grade": "made",
+   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
+  },
+  {
+   "part": "Loop: cooler's 1-1/4 x 1 in. reducers (made: butt-weld), outlet",
+   "pid": "G11e",
+   "key": "loop_made",
+   "grade": "made",
+   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
+  },
+  {
+   "part": "Loop: cooler's KF-25 weld stubs (McMaster 5786N23), outlet",
+   "pid": "G11e",
+   "key": "kf25_stub",
+   "grade": "A",
+   "source": "McMaster-Carr: 5786N23"
+  },
+  {
+   "part": "Loop: cooler fan, 120 mm 24 V with a guard (ebm-papst 4414 F class)",
+   "pid": "G11e",
+   "key": "fan_120",
+   "grade": "B",
+   "source": "ebm-papst: 4414 F class, 119 x 119 x 25 mm, 24 V, with a wire guard"
+  },
+  {
+   "part": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D)",
+   "pid": "G11a",
+   "key": "loop_can",
+   "grade": "D",
+   "source": "vacuum supplier class (Pfeiffer, Leybold, Kurt J. Lesker, MDC) + VACOM: the blower's can: an ISO-K DN100 full nipple, 150 face to face, two ISO-K DN100 blank flanges (one with two KF-25 weld stubs, gas in and out; one with a KF-50 weld stub for a VACOM KF50-SUBD-15-DE-CE-SSG class 15-pin Sub-D feedthrough), ISO-K claw clamps and FKM centering rings"
+  },
+  {
+   "part": "Loop: cooler to the blower can: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: cooler to the blower can: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: blower can to the check valve: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: blower can to the check valve: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
+   "pid": "G11f",
+   "key": "loop_check",
+   "grade": "D",
+   "source": "class (light-spring or swing check, KF-25 ends): 3/4 in. low-crack check valve, Cv about 10, about 2 mbar to crack (loop.py CHECK_SUPPLY)"
+  },
+  {
+   "part": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: check valve to the dryer's elbow: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "pid": "G11i",
+   "key": "kf25_elbow",
+   "grade": "A",
+   "source": "Ideal Vacuum: P101225, KF25 90 deg elbow, 304"
+  },
+  {
+   "part": "Loop: elbow to the dryer: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: elbow to the dryer: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k)",
+   "pid": "G11k",
+   "key": "loop_dryer",
+   "grade": "D",
+   "source": "class (6 in. tri-clamp sanitary fittings, 316L) + lab supplier (3A sieve): dryer: a 6 in. tri-clamp spool 250 long, two end caps with 3/4 in. ports and KF-25 weld stubs, two clamps and FKM gaskets, two 316 mesh screens, 2.5 kg of 3A molecular sieve beads (8x12 mesh)"
+  },
+  {
+   "part": "Loop: dryer to its guard filter: KF-25 centering ring (FKM)",
+   "pid": "G11i",
+   "key": "kf25_ring",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K63"
+  },
+  {
+   "part": "Loop: dryer to its guard filter: KF-25 wing-nut clamp",
+   "pid": "G11i",
+   "key": "kf25_clamp",
+   "grade": "A",
+   "source": "McMaster-Carr: 4518K72"
+  },
+  {
+   "part": "Loop: dryer's guard filter, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+   "pid": "G11k",
+   "key": "loop_guard",
+   "grade": "D",
+   "source": "class (sintered 316L or a 0.3 um cartridge, KF-25 ends): the dryer's guard filter, 3/4 in."
+  },
+  {
+   "part": "Loop: dryer's post and band clamp (made: 6061)",
+   "pid": "G11k",
+   "key": "loop_made",
+   "grade": "made",
+   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
+  },
+  {
+   "part": "Loop: stands, the can's saddle, the cooler's clips and the fan's bracket (made: 6061)",
+   "pid": "G11i",
+   "key": "loop_made",
+   "grade": "made",
+   "source": "made (6061 and 304): the loop's stands (the cooler's clips, the fan's bracket, the blower can's saddle, the dryer's post and band) and the cooler's 1-1/4 x 1 in. butt-weld reducers"
+  },
+  {
+   "part": "Loop: return line, 1 in. x 0.065 304, ball valve 1 to the HEPA (welded to KF-25 stubs)",
+   "pid": "G11i",
+   "key": "tubing",
+   "grade": "B",
+   "source": "25.40 OD, 319 mm, bends [] deg at R -"
+  },
+  {
+   "part": "Loop: cooler, 1-1/4 in. x 0.065 304 bent on a 3-3/4 in. radius, under the fan",
+   "pid": "G11e",
+   "key": "tubing",
+   "grade": "B",
+   "source": "31.75 OD, 961 mm, bends [90, 90] deg at R 95.25"
+  }
+ ],
+ "bends": [
+  {
+   "route": "Loop: return line, 1 in. x 0.065 304, ball valve 1 to the HEPA (welded to KF-25 stubs)",
+   "kind": "tube",
+   "od_mm": 25.4,
+   "length_mm": 319.1,
+   "bends": 0,
+   "min_r_mm": 101.6,
+   "smallest_r_mm": "-",
+   "radius_ok": true,
+   "ends": [
+    {
+     "straight_mm": 319.1,
+     "fitting": "bonded or open",
+     "need_mm": null,
+     "ok": null
+    },
+    {
+     "straight_mm": 319.1,
+     "fitting": "bonded or open",
+     "need_mm": null,
+     "ok": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "route": "Loop: cooler, 1-1/4 in. x 0.065 304 bent on a 3-3/4 in. radius, under the fan",
+   "kind": "tube",
+   "od_mm": 31.75,
+   "length_mm": 960.8,
+   "bends": 2,
+   "min_r_mm": 95.2,
+   "smallest_r_mm": 95.2,
+   "radius_ok": true,
+   "ends": [
+    {
+     "straight_mm": 356.8,
+     "fitting": "bonded or open",
+     "need_mm": null,
+     "ok": null
+    },
+    {
+     "straight_mm": 244.8,
+     "fitting": "bonded or open",
+     "need_mm": null,
+     "ok": null
+    }
+   ],
+   "ok": true
+  },
+  {
+   "route": "Trace sample: 1/4 in. 316 tube, G-04 to the analyzer's inlet",
+   "kind": "tube",
+   "od_mm": 6.35,
+   "length_mm": 58.1,
+   "bends": 0,
+   "min_r_mm": 14.2,
+   "smallest_r_mm": "-",
+   "radius_ok": true,
+   "ends": [
+    {
+     "straight_mm": 58.1,
+     "fitting": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), out (tube)",
+     "need_mm": 20.6,
+     "ok": "True"
+    },
+    {
+     "straight_mm": 58.1,
+     "fitting": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5) (in)",
+     "need_mm": 20.6,
+     "ok": "True"
+    }
+   ],
+   "ok": true
+  },
+  {
+   "route": "Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04",
+   "kind": "hose",
+   "od_mm": 6.35,
+   "length_mm": 935.5,
+   "bends": "-",
+   "min_r_mm": 19.1,
+   "smallest_r_mm": 30.0,
+   "radius_ok": true,
+   "ends": [],
+   "ok": true
+  }
+ ],
+ "wrench": [
+  {
+   "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+   "hex": "0.5 in. nut, inside (made up on the bench with the right exhaust line)",
+   "role": "bench",
+   "af_mm": 22.23,
+   "status": "BLOCKED",
+   "combination_free_deg": 0.0,
+   "stubby_free_deg": 0.0,
+   "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the support rails' T-nuts",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+   "hex": "body hex (backup)",
+   "role": "backup",
+   "af_mm": 24.0,
+   "status": "stubby only",
+   "combination_free_deg": 0.0,
+   "stubby_free_deg": 5.0,
+   "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+   "hex": "locknut",
+   "role": "nut",
+   "af_mm": 24.0,
+   "status": "combination wrench",
+   "combination_free_deg": 100.0,
+   "stubby_free_deg": 145.0,
+   "blockers": "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on), T-slot base and support rails",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+   "hex": "0.5 in. nut",
+   "role": "nut",
+   "af_mm": 22.23,
+   "status": "stubby only",
+   "combination_free_deg": 0.0,
+   "stubby_free_deg": 110.0,
+   "blockers": "Gantry uprights, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+   "hex": "0.5 in. nut",
+   "role": "nut",
+   "af_mm": 22.23,
+   "status": "crowfoot",
+   "combination_free_deg": 0.0,
+   "stubby_free_deg": 0.0,
+   "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails, Gantry uprights",
+   "note": "7/8 in. crowfoot, 3/8 in. drive, no extension, handle at 90 deg"
+  },
+  {
+   "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+   "hex": "body hex (backup)",
+   "role": "backup",
+   "af_mm": 24.0,
+   "status": "combination wrench",
+   "combination_free_deg": 15.0,
+   "stubby_free_deg": 15.0,
+   "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+   "hex": "locknut",
+   "role": "nut",
+   "af_mm": 24.0,
+   "status": "combination wrench",
+   "combination_free_deg": 25.0,
+   "stubby_free_deg": 80.0,
+   "blockers": "Gantry uprights, 120 mm fan blowing on the enclosure: bracket",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+   "hex": "0.5 in. nut",
+   "role": "nut",
+   "af_mm": 22.23,
+   "status": "combination wrench",
+   "combination_free_deg": 105.0,
+   "stubby_free_deg": 245.0,
+   "blockers": "120 mm fan blowing on the enclosure: bracket, 120 mm fan blowing on the enclosure (E7) [frame]",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+   "hex": "body flats (backup)",
+   "role": "backup",
+   "af_mm": 27.0,
+   "status": "combination wrench",
+   "combination_free_deg": 5.0,
+   "stubby_free_deg": 5.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
+   "note": "made up before the cables are routed past it"
+  },
+  {
+   "part": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+   "hex": "a: 0.75 in. nut",
+   "role": "nut",
+   "af_mm": 28.58,
+   "status": "combination wrench",
+   "combination_free_deg": 60.0,
+   "stubby_free_deg": 85.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+   "note": "made up before the cables are routed past it"
+  },
+  {
+   "part": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+   "hex": "b: 0.75 in. nut",
+   "role": "nut",
+   "af_mm": 28.58,
+   "status": "combination wrench",
+   "combination_free_deg": 80.0,
+   "stubby_free_deg": 170.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+   "note": "made up before the cables are routed past it"
+  },
+  {
+   "part": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
+   "hex": "branch: 0.75 in. nut",
+   "role": "nut",
+   "af_mm": 28.58,
+   "status": "combination wrench",
+   "combination_free_deg": 65.0,
+   "stubby_free_deg": 95.0,
+   "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+   "note": "made up before the cables are routed past it"
+  },
+  {
+   "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+   "hex": "0.5 in. nut",
+   "role": "nut",
+   "af_mm": 22.23,
+   "status": "combination wrench",
+   "combination_free_deg": 20.0,
+   "stubby_free_deg": 165.0,
+   "blockers": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier], +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
+   "hex": "body hex (backup)",
+   "role": "backup",
+   "af_mm": 22.2,
+   "status": "combination wrench",
+   "combination_free_deg": 50.0,
+   "stubby_free_deg": 200.0,
+   "blockers": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier], +-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+   "hex": "0.5 in. nut",
+   "role": "nut",
+   "af_mm": 22.23,
+   "status": "combination wrench",
+   "combination_free_deg": 15.0,
+   "stubby_free_deg": 145.0,
+   "blockers": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
+   "hex": "body hex (backup)",
+   "role": "backup",
+   "af_mm": 22.2,
+   "status": "combination wrench",
+   "combination_free_deg": 95.0,
+   "stubby_free_deg": 150.0,
+   "blockers": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs, Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
+   "hex": "0.75 in. nut",
+   "role": "nut",
+   "af_mm": 28.58,
+   "status": "combination wrench",
+   "combination_free_deg": 85.0,
+   "stubby_free_deg": 90.0,
+   "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+   "note": "-"
+  },
+  {
+   "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
+   "hex": "body hex",
+   "role": "bench",
+   "af_mm": 26.99,
+   "status": "BLOCKED",
+   "combination_free_deg": 0.0,
+   "stubby_free_deg": 0.0,
+   "blockers": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield, T-slot base and support rails, Gantry uprights",
+   "note": "-"
+  },
+  {
+   "part": "Loop: settling trap, 3/4 FNPT in, KF-25 out and drain, in the CB75's place (made)",
+   "hex": "inlet coupling (made up on the male connector on the bench)",
+   "role": "bench",
+   "af_mm": 34.93,
+   "status": "combination wrench",
+   "combination_free_deg": 65.0,
+   "stubby_free_deg": 75.0,
+   "blockers": "T-slot base and support rails, PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+   "note": "-"
+  },
+  {
+   "part": "Loop: trap's drain: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: trap to the spool: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: spool to the elbow: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: elbow to ball valve 1: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: ball valve 1, KF-25, before the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "hex": "lever (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand, counterclockwise from above",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: ball valve 1 to the return line: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: HEPA inlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "hex": "P101972 hex (made up on the bench)",
+   "role": "bench",
+   "af_mm": 23.7,
+   "status": "combination wrench",
+   "combination_free_deg": 180.0,
+   "stubby_free_deg": 235.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "note": "-"
+  },
+  {
+   "part": "Loop: HEPA outlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "hex": "P101972 hex (made up on the bench)",
+   "role": "bench",
+   "af_mm": 23.7,
+   "status": "combination wrench",
+   "combination_free_deg": 150.0,
+   "stubby_free_deg": 220.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Cabinet table (#408): two 30 mm T-slot front legs",
+   "note": "-"
+  },
+  {
+   "part": "Loop: return line to the HEPA: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: HEPA to ball valve 2: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: ball valve 2, KF-25, after the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "hex": "lever (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand, clockwise from above",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: ball valve 2 to the vent tee: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: vent tee to the vent's adapter: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: vent adapter, KF-25 x 3/4 MNPT (class)",
+   "hex": "hex (made up on the bench)",
+   "role": "bench",
+   "af_mm": 28.58,
+   "status": "BLOCKED",
+   "combination_free_deg": 0.0,
+   "stubby_free_deg": 0.0,
+   "blockers": "Loop: vent tee to the vent's adapter: KF-25 wing-nut clamp, Loop: stands, the can's saddle, the cooler's clips and the fan's bracket (made: 6061), Interlock-station cable: E-stop (2 x NC + 1 NC to K1), key switch, RESET, lamp; 12 x 0.5 mm2, oil-resistant",
+   "note": "-"
+  },
+  {
+   "part": "Loop: vent check valve, 3/4 FNPT, flow up to the hood (Control Devices CB75, moved from the exhaust's branch; sets the loop at about +5 mbar)",
+   "hex": "inlet hex",
+   "role": "bench",
+   "af_mm": 38.1,
+   "status": "combination wrench",
+   "combination_free_deg": 45.0,
+   "stubby_free_deg": 45.0,
+   "blockers": "Loop: stands, the can's saddle, the cooler's clips and the fan's bracket (made: 6061), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+   "note": "-"
+  },
+  {
+   "part": "Loop: vent check valve, 3/4 FNPT, flow up to the hood (Control Devices CB75, moved from the exhaust's branch; sets the loop at about +5 mbar)",
+   "hex": "outlet hex",
+   "role": "bench",
+   "af_mm": 38.1,
+   "status": "combination wrench",
+   "combination_free_deg": 45.0,
+   "stubby_free_deg": 45.0,
+   "blockers": "Loop: stands, the can's saddle, the cooler's clips and the fan's bracket (made: 6061), PC with the RTC4: tower (Dell Pro Tower QCT1250) [case, inlet, rear mouths, bezel grooves, front panel carrier]",
+   "note": "-"
+  },
+  {
+   "part": "Loop: vent tee to the cooler: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: cooler to the blower can: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: blower can to the check valve: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: check valve to the dryer's elbow: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: elbow to the dryer: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Loop: dryer to its guard filter: KF-25 wing-nut clamp",
+   "hex": "wing nut (by hand)",
+   "role": "by hand",
+   "af_mm": "-",
+   "status": "by hand",
+   "combination_free_deg": "-",
+   "stubby_free_deg": "-",
+   "blockers": "-",
+   "note": "-"
+  },
+  {
+   "part": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5)",
+   "hex": "inlet nut",
+   "role": "nut",
+   "af_mm": 14.29,
+   "status": "combination wrench",
+   "combination_free_deg": 70.0,
+   "stubby_free_deg": 185.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Recoater M8 cordset outside the box, to the X-VSR20A",
+   "note": "-"
+  },
+  {
+   "part": "Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5)",
+   "hex": "outlet nut",
+   "role": "nut",
+   "af_mm": 14.29,
+   "status": "combination wrench",
+   "combination_free_deg": 130.0,
+   "stubby_free_deg": 185.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "note": "-"
+  },
+  {
+   "part": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+   "hex": "0.25 in. nut",
+   "role": "nut",
+   "af_mm": 14.29,
+   "status": "combination wrench",
+   "combination_free_deg": 20.0,
+   "stubby_free_deg": 145.0,
+   "blockers": "T-slot base and support rails, Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1)",
+   "note": "-"
+  },
+  {
+   "part": "Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)",
+   "hex": "body hex",
+   "role": "bench",
+   "af_mm": 12.7,
+   "status": "combination wrench",
+   "combination_free_deg": 30.0,
+   "stubby_free_deg": 155.0,
+   "blockers": "T-slot base and support rails, Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+   "note": "-"
+  },
+  {
+   "part": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), out",
+   "hex": "0.25 in. nut",
+   "role": "nut",
+   "af_mm": 14.29,
+   "status": "combination wrench",
+   "combination_free_deg": 130.0,
+   "stubby_free_deg": 185.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Bench frame: 2 in. square 14 ga legs, top and lower rails, bolted (B1)",
+   "note": "-"
+  },
+  {
+   "part": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), out",
+   "hex": "body hex",
+   "role": "bench",
+   "af_mm": 14.29,
+   "status": "combination wrench",
+   "combination_free_deg": 30.0,
+   "stubby_free_deg": 40.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): coil housing",
+   "note": "-"
+  },
+  {
+   "part": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in",
+   "hex": "0.25 in. nut",
+   "role": "nut",
+   "af_mm": 14.29,
+   "status": "combination wrench",
+   "combination_free_deg": 110.0,
+   "stubby_free_deg": 110.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Fiber mast base plate: 1/2 in. 6061-T651, 152 x 145 (B5)",
+   "note": "-"
+  },
+  {
+   "part": "Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in",
+   "hex": "body hex",
+   "role": "bench",
+   "af_mm": 14.29,
+   "status": "combination wrench",
+   "combination_free_deg": 30.0,
+   "stubby_free_deg": 40.0,
+   "blockers": "Bench top: 72 x 36 x 1-3/4 in. maple butcher block (B1), Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022): coil housing",
+   "note": "-"
+  }
+ ],
+ "clashes": [],
+ "contacts": [
+  {
+   "a": "Loop: settling trap, 3/4 FNPT in, KF-25 out and drain, in the CB75's place (made)",
+   "b": "Loop: trap's drain: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: settling trap, 3/4 FNPT in, KF-25 out and drain, in the CB75's place (made)",
+   "b": "Loop: trap's drain: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: settling trap, 3/4 FNPT in, KF-25 out and drain, in the CB75's place (made)",
+   "b": "Loop: trap to the spool: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: settling trap, 3/4 FNPT in, KF-25 out and drain, in the CB75's place (made)",
+   "b": "Loop: trap to the spool: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: trap's drain, KF-25 blank flange",
+   "b": "Loop: trap's drain: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 454.2,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: trap's drain, KF-25 blank flange",
+   "b": "Loop: trap's drain: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: trap to the spool: KF-25 centering ring (FKM): ring",
+   "b": "Loop: spool, KF-25 full nipple, 124 face to face (class, as gv_parts.kf25_nipple)",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: trap to the spool: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: spool, KF-25 full nipple, 124 face to face (class, as gv_parts.kf25_nipple)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: spool, KF-25 full nipple, 124 face to face (class, as gv_parts.kf25_nipple)",
+   "b": "Loop: spool to the elbow: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: spool, KF-25 full nipple, 124 face to face (class, as gv_parts.kf25_nipple)",
+   "b": "Loop: spool to the elbow: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: spool to the elbow: KF-25 centering ring (FKM): ring",
+   "b": "Loop: return elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "volume_mm3": 328.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: spool to the elbow: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: return elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: return elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "b": "Loop: elbow to ball valve 1: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 328.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: return elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "b": "Loop: elbow to ball valve 1: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: elbow to ball valve 1: KF-25 centering ring (FKM): ring",
+   "b": "Loop: ball valve 1, KF-25, before the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "volume_mm3": 454.2,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: elbow to ball valve 1: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: ball valve 1, KF-25, before the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: ball valve 1, KF-25, before the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "b": "Loop: ball valve 1 to the return line: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 454.2,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: ball valve 1, KF-25, before the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "b": "Loop: ball valve 1 to the return line: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: ball valve 1 to the return line: KF-25 centering ring (FKM): ring",
+   "b": "Loop: return line's KF-25 weld stubs (McMaster 5786N23), valve end",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: ball valve 1 to the return line: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: return line's KF-25 weld stubs (McMaster 5786N23), valve end",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): housing",
+   "b": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): lid",
+   "volume_mm3": 28.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): housing",
+   "b": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): bail clips",
+   "volume_mm3": 119.8,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): housing",
+   "b": "Loop: HEPA's raised cradle (made: 6061, V blocks on the bench)",
+   "volume_mm3": 14.0,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): housing",
+   "b": "Loop: HEPA inlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "volume_mm3": 44.1,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): housing",
+   "b": "Loop: HEPA outlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "volume_mm3": 132.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): lid",
+   "b": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): bail clips",
+   "volume_mm3": 11.8,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): lid",
+   "b": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): hepa element",
+   "volume_mm3": 15733.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA housing and element, lying, outlet toward -y (McMaster 5169K72 + 9179K14, G4 moved): bail clips",
+   "b": "Loop: HEPA's raised cradle (made: 6061, V blocks on the bench)",
+   "volume_mm3": 626.6,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA inlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "b": "Loop: return line to the HEPA: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 332.0,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA inlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "b": "Loop: return line to the HEPA: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA outlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "b": "Loop: HEPA to ball valve 2: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 332.0,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA outlet adapter, KF-25 x 1/2 MNPT (Ideal Vacuum P101972)",
+   "b": "Loop: HEPA to ball valve 2: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: return line to the HEPA: KF-25 centering ring (FKM): ring",
+   "b": "Loop: return line's KF-25 weld stubs (McMaster 5786N23), HEPA end",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: return line to the HEPA: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: return line's KF-25 weld stubs (McMaster 5786N23), HEPA end",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA to ball valve 2: KF-25 centering ring (FKM): ring",
+   "b": "Loop: ball valve 2, KF-25, after the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "volume_mm3": 454.2,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: HEPA to ball valve 2: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: ball valve 2, KF-25, after the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: ball valve 2, KF-25, after the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "b": "Loop: ball valve 2 to the vent tee: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 454.2,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: ball valve 2, KF-25, after the HEPA (McMaster 4123K45 for G11g's 3/4 in. valve)",
+   "b": "Loop: ball valve 2 to the vent tee: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: ball valve 2 to the vent tee: KF-25 centering ring (FKM): ring",
+   "b": "Loop: vent tee, KF-25 (McMaster 4518K21), branch up to the vent",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: ball valve 2 to the vent tee: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: vent tee, KF-25 (McMaster 4518K21), branch up to the vent",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent tee, KF-25 (McMaster 4518K21), branch up to the vent",
+   "b": "Loop: vent tee to the vent's adapter: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent tee, KF-25 (McMaster 4518K21), branch up to the vent",
+   "b": "Loop: vent tee to the vent's adapter: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent tee, KF-25 (McMaster 4518K21), branch up to the vent",
+   "b": "Loop: vent tee to the cooler: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent tee, KF-25 (McMaster 4518K21), branch up to the vent",
+   "b": "Loop: vent tee to the cooler: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent tee to the vent's adapter: KF-25 centering ring (FKM): ring",
+   "b": "Loop: vent adapter, KF-25 x 3/4 MNPT (class)",
+   "volume_mm3": 454.2,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent tee to the vent's adapter: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: vent adapter, KF-25 x 3/4 MNPT (class)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent check valve, 3/4 FNPT, flow up to the hood (Control Devices CB75, moved from the exhaust's branch; sets the loop at about +5 mbar)",
+   "b": "Loop: stands, the can's saddle, the cooler's clips and the fan's bracket (made: 6061)",
+   "volume_mm3": 67.9,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent tee to the cooler: KF-25 centering ring (FKM): ring",
+   "b": "Loop: cooler's KF-25 weld stubs (McMaster 5786N23), inlet",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: vent tee to the cooler: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: cooler's KF-25 weld stubs (McMaster 5786N23), inlet",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: cooler's KF-25 weld stubs (McMaster 5786N23), outlet",
+   "b": "Loop: cooler to the blower can: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: cooler's KF-25 weld stubs (McMaster 5786N23), outlet",
+   "b": "Loop: cooler to the blower can: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): nipple",
+   "b": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): claw clamps",
+   "volume_mm3": 10008.1,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): nipple",
+   "b": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blower",
+   "volume_mm3": 165.0,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): nipple",
+   "b": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): centering ring",
+   "volume_mm3": 1195.8,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blank A",
+   "b": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): claw clamps",
+   "volume_mm3": 4170.0,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blank A",
+   "b": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): centering ring",
+   "volume_mm3": 3481.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blank A",
+   "b": "Loop: cooler to the blower can: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blank A",
+   "b": "Loop: cooler to the blower can: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blank A",
+   "b": "Loop: blower can to the check valve: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blank A",
+   "b": "Loop: blower can to the check valve: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blank B",
+   "b": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): claw clamps",
+   "volume_mm3": 4170.0,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): blower",
+   "b": "Loop: canned blower (G11a: Micronel U65HN-024KS-6 in G11b's ISO-K DN100 can, its 15-pin KF-50 Sub-D): fkm sleeve",
+   "volume_mm3": 37.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: blower can to the check valve: KF-25 centering ring (FKM): ring",
+   "b": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: blower can to the check valve: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
+   "b": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: supply check valve, 3/4 in. low-crack, KF-25 (class)",
+   "b": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM): ring",
+   "b": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "volume_mm3": 328.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: check valve to the dryer's elbow: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "b": "Loop: elbow to the dryer: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 328.4,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer's elbow, KF-25 90 deg (Ideal Vacuum P101225)",
+   "b": "Loop: elbow to the dryer: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: elbow to the dryer: KF-25 centering ring (FKM): ring",
+   "b": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k): end caps",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: elbow to the dryer: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k): end caps",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k): end caps",
+   "b": "Loop: dryer to its guard filter: KF-25 centering ring (FKM): ring",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer, 3A molecular sieve in a 6 in. tri-clamp spool (G11k): end caps",
+   "b": "Loop: dryer to its guard filter: KF-25 centering ring (FKM): o ring",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer to its guard filter: KF-25 centering ring (FKM): ring",
+   "b": "Loop: dryer's guard filter, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+   "volume_mm3": 322.7,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  },
+  {
+   "a": "Loop: dryer to its guard filter: KF-25 centering ring (FKM): o ring",
+   "b": "Loop: dryer's guard filter, KF-25 (class); the 3/4 in. supply line starts at its outlet (not drawn)",
+   "volume_mm3": 1165.3,
+   "why": "KF joints, threads, welds and the bodies of one part"
+  }
+ ],
+ "notes": [
+  "Loop (#426): cooler 961 mm of 1-1/4 in. tube in two bends (loop.py assumes 1.5 m and four bends; a longer coil needs room the bench's right end doesn't have; loop.cooler() with 0.96 m still gives 31-38 C at the blower)",
+  "Loop (#426) not drawn: The 3/4 in. supply line from the dryer's guard filter back to the box's feed, and the 3/8 in. tee in the feed line just outside the left wall's bulkhead (gv_model.FEED, y -87.8, z 8) that it would join through a 3/4 x 3/8 reducer: no route through the frame was found in this pass. The probed free space: the bench's back strip (y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's light port above. The guard filter's outlet is drawn and named; the line starts there.",
+  "Loop (#426) not drawn: The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn. The second fits stacked above it, on a riser from the cradle, with a KF-25 tee before and after the pair, between the two ball valves: the model has nothing in x 760-930, y 400-545, z -100 to +120, and the bench runs to x 963. Beside it there is no room: toward +x is past the bench's edge, and toward -x is the return line.",
+  "Loop (#426) not drawn: The two pressure switches (G11h, Dwyer 1910 class): LOOP_FLOW_OK across the nozzle (taps on the supply line just before the box and on the box) and BOX_P_OK from the box to the room. Not placed: the supply line they tap isn't drawn.",
+  "Loop (#426) not drawn: G-06 (the exhaust OX-6) stays where it was, facing the place the HEPA's discharge was; in the loop it belongs at the vent's discharge (the CB75's outlet, to the hood).",
+  "Loop (#426) not drawn: The vent's hose from the CB75 to the hood, and the make-up's needle valve and 0.5-5 L/min flowmeter (G11i).",
+  "Loop (#426) not drawn: The T3 nozzle's feed: loop.md says its present \u00d87 feed adds about 5.3 kPa at 110 L/min, so the loop's nozzle needs a 1/2 in. or larger feed (PR 397's new stacks take it). The inside of the box is not redrawn.",
+  "Loop (#426) not drawn: The canned blower's after-cooler (a second G11e coil, which loop.py sizes: 31-42 C at the dryer instead of 41-68 C), between the can and the dryer. The bench's right end has no room for another 1.5 m coil under the blower; the free space above the check valve, beside the dryer, or a finned can are the places to look.",
+  "Loop (#426) not drawn: The loop's trace sample line. loop.py takes the AO 3000's sample, and the dew-point transmitter's, from the blower's outlet before the dryer (+30 to +45 mbar) and returns it to the blower's inlet: the blower drives it, and it costs no argon. ftctl assumes that plumbing, so its cell sees the box only while the blower runs. The drawn trace line still starts at the trap's tap, as once-through; that tap stays for the once-through fallback."
+ ],
+ "not_drawn": [
+  "The 3/4 in. supply line from the dryer's guard filter back to the box's feed, and the 3/8 in. tee in the feed line just outside the left wall's bulkhead (gv_model.FEED, y -87.8, z 8) that it would join through a 3/4 x 3/8 reducer: no route through the frame was found in this pass. The probed free space: the bench's back strip (y 500-554, z -270 to -153) is clear from x -420 to 960 except the PC's mains cord at x 540-600; the box's left side is blocked by the frame's corner brackets and knee braces below z 0, the feed bulkhead at z 0-30 and MON2's light port above. The guard filter's outlet is drawn and named; the line starts there.",
+  "The second HEPA housing in parallel (G11d, the loop's design point in loop.md): one housing is drawn. The second fits stacked above it, on a riser from the cradle, with a KF-25 tee before and after the pair, between the two ball valves: the model has nothing in x 760-930, y 400-545, z -100 to +120, and the bench runs to x 963. Beside it there is no room: toward +x is past the bench's edge, and toward -x is the return line.",
+  "The two pressure switches (G11h, Dwyer 1910 class): LOOP_FLOW_OK across the nozzle (taps on the supply line just before the box and on the box) and BOX_P_OK from the box to the room. Not placed: the supply line they tap isn't drawn.",
+  "G-06 (the exhaust OX-6) stays where it was, facing the place the HEPA's discharge was; in the loop it belongs at the vent's discharge (the CB75's outlet, to the hood).",
+  "The vent's hose from the CB75 to the hood, and the make-up's needle valve and 0.5-5 L/min flowmeter (G11i).",
+  "The T3 nozzle's feed: loop.md says its present \u00d87 feed adds about 5.3 kPa at 110 L/min, so the loop's nozzle needs a 1/2 in. or larger feed (PR 397's new stacks take it). The inside of the box is not redrawn.",
+  "The canned blower's after-cooler (a second G11e coil, which loop.py sizes: 31-42 C at the dryer instead of 41-68 C), between the can and the dryer. The bench's right end has no room for another 1.5 m coil under the blower; the free space above the check valve, beside the dryer, or a finned can are the places to look.",
+  "The loop's trace sample line. loop.py takes the AO 3000's sample, and the dew-point transmitter's, from the blower's outlet before the dryer (+30 to +45 mbar) and returns it to the blower's inlet: the blower drives it, and it costs no argon. ftctl assumes that plumbing, so its cell sees the box only while the blower runs. The drawn trace line still starts at the trap's tap, as once-through; that tap stays for the once-through fallback."
+ ]
+}

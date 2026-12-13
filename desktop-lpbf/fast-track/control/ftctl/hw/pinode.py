@@ -11,8 +11,8 @@ which the pin map below avoids. Two AutomationDirect SOLO SL4848-VR-D PID contro
 0x1000 (read only; 0x8002-0x8007 = sensor errors), SV at 0x1001 in 0.1 C, written only with P3-12 CoSH = ON (SOLO user
 manual). Stopping a zone writes SV = 0 C (no unconfirmed run/stop register is used); K1 cuts the heater supply anyway.
 
-Watchdog: if the PC sends nothing for watchdog_s, the node drops HEAT_EN (K1), the vibrator and the LEDs on its own.
-Argon is left as it is: inert gas over hot powder is the safe state.
+Watchdog: if the PC sends nothing for watchdog_s, the node drops HEAT_EN (K1), the vibrator, the LEDs and the loop's
+blower (#426) on its own. Argon is left as it is: inert gas over hot powder is the safe state.
 """
 from __future__ import annotations
 
@@ -29,12 +29,18 @@ from .interfaces import ANALOG, INPUTS, OUTPUTS, TEMPS, HeaterZone, IoNode
 # BCM numbers. Outputs drive a ULN2803A into 24 V DIN-rail interface relays (active high); inputs come from an
 # opto-isolated 24 V input board whose outputs pull the pin low when the 24 V signal is present (active low).
 OUT_PINS = {"ARGON": 17, "ARGON_LOW": 27, "VENT": 22, "TRACE_SAMPLE": 23, "VIBRATOR": 24, "HEAT_EN": 25, "LEDS": 4,
-            "BEACON": 18}
+            "BEACON": 18, "BLOWER": 6}   # #426: GPIO 6, the last free pin (the HATs use 8-13 and 26), a ninth MOS module
 IN_PINS = {"SAFETY_OK": 14, "LASER_PS_ACTIVE": 15, "LASER_EMISSION": 16, "LASER_READY": 19, "LIMIT_OK": 20,
            "ROOM_O2_OK": 21, "WATER_OK": 2, "LID_CLOSED": 3, "K1_ON": 7,   # GPIO 7 needs dtoverlay=spi0-1cs
            "SIGN_LIT": 5}   # #412: the lit door sign's interlock relay (io-list S-17)
 TC_CHANNELS = {"window": 0, "beam_tube": 1, "box_air": 2, "stage": 3}      # MCC 134, type K
-MA_CHANNELS = {"o2_ppm": (0, 0.0, 10_000.0), "o2_pct": (1, 0.0, 25.0), "room_o2_pct": (2, 0.0, 25.0)}  # MCC 128
+MA_CHANNELS = {"o2_ppm": (0, 0.0, 10_000.0), "o2_pct": (1, 0.0, 25.0), "room_o2_pct": (2, 0.0, 25.0),  # MCC 128
+               "h2o_fp_C": (5, -80.0, 20.0)}   # #426: the loop's dew-point transmitter, 4-20 mA = -80 to +20 C frost
+                                               # point (io-list G-13); NaN (an open loop) when it isn't fitted
+# #426: the loop's two switches have no GPIO left, so each 24 V contact reaches a spare MCC 128 channel through a
+# 33k/10k divider (24 V -> 5.6 V; open -> 0 V): high = closed (io-list G-11, G-12)
+DI_CHANNELS = {"LOOP_FLOW_OK": 3, "BOX_P_OK": 4}
+DI_THRESHOLD_V = 2.5
 OPEN_TC = -9999.0
 
 
@@ -112,7 +118,7 @@ class PiIoNode(IoNode):
     def _watchdog(self):
         while not self._stop.wait(0.2):
             if time.monotonic() - self.last_request > self.watchdog_s and not self.tripped:
-                for n in ("HEAT_EN", "VIBRATOR", "LEDS"):
+                for n in ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER"):     # BLOWER: #426, the loop at rest
                     self.outs[n].off()
                 self.tripped = True
 
@@ -124,6 +130,8 @@ class PiIoNode(IoNode):
         self.outs[name].on() if on else self.outs[name].off()
 
     def get(self, name):
+        if name in DI_CHANNELS:
+            return self.volt_reader(DI_CHANNELS[name]) > DI_THRESHOLD_V
         return bool(self.ins[name].value)               # pull_up=True: gpiozero reads a low pin (24 V present) as 1
 
     def temps(self):

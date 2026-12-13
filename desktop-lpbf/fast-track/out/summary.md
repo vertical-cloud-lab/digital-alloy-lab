@@ -12,8 +12,8 @@ Build time, argon and powder:
 
 | build_mm | layers | scan_s_per_layer | hours_low | hours_high | nozzle_L_min | argon_m3_low | argon_m3_high | builds_per_cylinder | argon_usd | powder_g |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.83 | 3.88 | 2.4-3.4 | 33-124 | 30 |
-| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.8 | 5.37 | 1.8-2.5 | 45-172 | 45 |
+| 10.0 | 333 | 4.9 | 1.19 | 1.84 | 27.0 | 2.83 | 3.88 | 2.4-3.4 | 28-117 | 30 |
+| 15.0 | 500 | 4.9 | 1.79 | 2.76 | 27.0 | 3.8 | 5.37 | 1.8-2.5 | 38-162 | 45 |
 
 Heat budget at 200 °C (well block + plate on Macor standoffs):
 
@@ -79,7 +79,9 @@ FT-1T3's argon a build (PR 339 §10.2, re-derived; 'box' = volume at the box's p
 | cool-down | 0.24 | 0.20 | 0.8 h at 5 L/min |
 | a build, start to safe-to-open | 17.62-18.16 | 14.86-15.32 | the sum |
 
-So a build takes about 1.6 size-300 cylinders (9.5 std m3 each): two on a manifold a build (parts.csv G2b), or a 180 L liquid cylinder (140 std m3 of gas, 350 SCFH continuous against the 154 needed, 1.3 %/day boil-off, about 1.8 std m3 a day standing) for about 9 builds; a liquid cylinder in the lab needs an O2-deficiency check with EHS. At 11.8-32 $/std m3 (low: a public refill price for 330 cu ft, read 2026-12-09; high: estimate) a build's argon is $175-490, before rental and delivery; no public price was found for a liquid fill.
+So a build takes about 1.6 size-300 cylinders (9.5 std m3 each): two on a manifold a build (parts.csv G2b), or a 180 L liquid cylinder (140 std m3 of gas, 350 SCFH continuous against the 154 needed, 1.3 %/day boil-off, about 1.8 std m3 a day standing) for about 9 builds; a liquid cylinder in the lab needs an O2-deficiency check with EHS. At 10-30.2 $/std m3 (sourced, issue 426: University of Utah's Airgas price to E&I's contract, rental and delivery in) a build's argon is $149-463: about $241 industrial and $368 UHP on a university Airgas contract (analysis/argon/options.md).
+
+The count above runs 86 L/min and drops to 2 L/min whenever the laser is off. Issue 426's option table (analysis/out/argon/options.md) puts the same build at 18.4-18.8 std m3 as ftctl runs it today (the full flow through the recoats), 18.8-19.3 at PR 397's 110 L/min, and 1.1-1.7 with the recirculating loop (an option for steady use after the first print: a gas-tight blower, a dryer, a 2 L/min bleed and O2-controlled make-up; parts.csv G11-G11m at qty 0, ftctl Gas.loop).
 
 Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its own, so the groups need not add up to the total; exact sums in out/costs.csv):
 

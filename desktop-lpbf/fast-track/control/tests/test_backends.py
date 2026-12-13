@@ -205,7 +205,9 @@ def test_pi_node_over_tcp_with_mock_pins():
             self.on = on
 
     f = MockFactory()
-    volts = {0: 4.0 * 250 / 1000 + 0.05 * 250 / 1000 * 0, 1: 1.0, 2: 0.0}     # 4 mA = 0 ppm; 4 mA; 0 mA (open loop)
+    volts = {0: 4.0 * 250 / 1000 + 0.05 * 250 / 1000 * 0, 1: 1.0, 2: 0.0,     # 4 mA = 0 ppm; 4 mA; 0 mA (open loop)
+             3: 24.0 * 10 / 43, 4: 0.0,                                    # #426: loop flow switch closed; box pressure switch open
+             5: 6.88 * 250 / 1000}                                         # #426: 6.88 mA = -62 C frost point
     zone = Zone()
     node = PiIoNode(pin_factory=f, tc_reader=lambda ch: [41.0, 25.0, 38.5, -9999.0][ch],
                     volt_reader=lambda ch: volts[ch], zones={"plate": zone}, watchdog_s=0.6)
@@ -223,13 +225,18 @@ def test_pi_node_over_tcp_with_mock_pins():
         assert s["SAFETY_OK"] is True and s["LIMIT_OK"] is False
         assert s["window"] == 41.0 and s["stage"] != s["stage"]  # open thermocouple -> NaN
         assert s["o2_ppm"] == 0.0 and s["room_o2_pct"] != s["room_o2_pct"]   # 0 mA -> NaN (broken loop)
+        assert s["LOOP_FLOW_OK"] is True and s["BOX_P_OK"] is False         # 24 V through the divider; open
+        assert abs(s["h2o_fp_C"] - -62.0) < 0.01                               # the dew-point transmitter's scale
+        pc.set("BLOWER", True)
+        assert f.pin(OUT_PINS["BLOWER"]).state
         rz = RemoteZone(pc, "plate")
         rz.set_sv(200.0)
         rz.run(True)
         assert zone.sv == 200.0 and zone.on and rz.pv() == 199.6
-        # watchdog: no request for 0.6 s -> HEAT_EN drops on the Pi by itself; argon stays on
+        # watchdog: no request for 0.6 s -> HEAT_EN and the loop's blower drop on the Pi by themselves; argon stays on
         time.sleep(1.0)
         assert not f.pin(OUT_PINS["HEAT_EN"]).state
+        assert not f.pin(OUT_PINS["BLOWER"]).state
         assert f.pin(OUT_PINS["ARGON"]).state
         pc.close()
     finally:

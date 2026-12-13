@@ -48,11 +48,13 @@ TARGETS_PPM = (1000, 500, 100)
 NOZZLE_W_MM, NOZZLE_H_MM, NOZZLE_V = 45.0, 4.0, 2.5   # m/s at the slot (gas-flow.md's target is 2.5 m/s over the plate)
 CYLINDER_M3 = 9.5                                      # size-300 cylinder of argon: "approximately 336 Cubic Foot" (Airgas
                                                        # AR 300 page, read 2026-12-09) = 9.5 std m3 (1 atm, 70 F)
-ARGON_USD_PER_M3 = (11.8, 32.0)                        # low: Stoody Industrial & Welding Supply's catalog, "Refill Only
-                                                       # AR-330CF $109.99" (330 cu ft = 9.3 std m3; undated page, read
-                                                       # 2026-12-09); high: the earlier unsourced estimate (route-catalogue-
-                                                       # chambers.csv), for a small account's rental and delivery
-ARGON_PRICE_BASIS = "low: a public refill price for 330 cu ft, read 2026-12-09; high: estimate"
+ARGON_USD_PER_M3 = (10.0, 30.2)                        # issue 426 (analysis/argon/argon_prices.csv, options.md section 1):
+                                                       # low: industrial size 200, gas only, the University of Utah's Airgas
+                                                       # price (UT-01, $71.07); high: UHP 5.0 size 300 on E&I's Airgas
+                                                       # contract, one at a time with a month's rental, delivery and hazmat
+                                                       # (NAT-EI-04); read 2026-12-12. Was 11.8-32.0 (the high an estimate)
+ARGON_USD_TYPICAL = {"industrial": 16.0, "UHP": 24.4}  # the same contract, two cylinders a delivery (NAT-EI-02, NAT-EI-04)
+ARGON_PRICE_BASIS = "sourced, issue 426: University of Utah's Airgas price to E&I's contract, rental and delivery in"
 DEWAR = ("180 L", 140.0, 350.0, 1.3)                   # Chart Dura-Cyl 180 MP: 4,961 cu ft of argon (140 std m3), 350 SCFH
                                                        # continuous gas flow, 1.3 %/day normal evaporation (Chart's Liquid
                                                        # Cylinder Product Manual, P/N 10642912 Rev. P, p. 39, read 2026-12-09).
@@ -179,7 +181,9 @@ def optics():
 # --------------------------------------------------------------------------------------------------
 T3_LPM = 86.0            # argon while lasing, as a volume flow in the box (the CFD's, which sets the 2.5 m/s over the
                          # blanks): 1.2 x FT-1's 0.6 L/min per mm of the 120 mm slot (PR 339 §6.2; cad/ft_model.py T3["lpm"])
-T3_DWELL_LPM = 2.0       # the low flow between scans (PR 339 §10.2; analysis/cfd/o2_budget.py's 2 L/min dwell)
+T3_DWELL_LPM = 2.0       # the low flow between scans (PR 339 §10.2; analysis/cfd/o2_budget.py's 2 L/min dwell). ftctl
+                         # does this only with Config.argon_low_between_scans (issue 426); by default it keeps the full
+                         # flow through every recoat and drops to its hold flow only in thermal dwells
 T3_BUILD_H = 4.1         # three bars at FT-1's starting set, no dwell (PR 339 §10.2)
 T3_LASING = 0.80         # share of the build the laser is on and the cross-flow runs (PR 339 §10.2)
 COOL_H, COOL_LPM = 0.8, 5.0   # cool-down to 60 C on the hold flow (control/README.md: 47 min; ftctl Gas.idle_flow_Lpm 5)
@@ -567,9 +571,30 @@ def argon_t3():
             f"against the {scfh:.0f} needed, {DEWAR[3]:g} %/day boil-off, about {DEWAR[1] * DEWAR[3] / 100:.1f} std m3 a "
             f"day standing) for {nb} builds; a liquid cylinder in the lab needs an "
             f"O2-deficiency check with EHS. At {ARGON_USD_PER_M3[0]:g}-{ARGON_USD_PER_M3[1]:g} $/std m3 "
-            f"({ARGON_PRICE_BASIS}) a build's argon is ${s[0] * ARGON_USD_PER_M3[0]:.0f}-{s[1] * ARGON_USD_PER_M3[1]:.0f}, "
-            "before rental and delivery; no public price was found for a liquid fill.")
+            f"({ARGON_PRICE_BASIS}) a build's argon is ${s[0] * ARGON_USD_PER_M3[0]:.0f}-{s[1] * ARGON_USD_PER_M3[1]:.0f}: "
+            f"about ${sum(s) / 2 * ARGON_USD_TYPICAL['industrial']:.0f} industrial and "
+            f"${sum(s) / 2 * ARGON_USD_TYPICAL['UHP']:.0f} UHP on a university Airgas contract (analysis/argon/options.md).")
     return dict(rows=rows, note=note, std_m3=s, box_m3=tot)
+
+
+def argon_options_t3() -> str:
+    """Issue 426's gas options for the T3 (analysis/argon/options.py writes analysis/out/argon/options.json; run it
+    after changing anything above). '' if it hasn't been run."""
+    f = HERE / "analysis" / "out" / "argon" / "options.json"
+    if not f.exists():
+        return ""
+    o = {r["key"]: r for r in json.loads(f.read_text())["opts"]}
+
+    def m3(k):
+        lo, hi = o[k]["m3"]
+        return f"{lo:.1f}-{hi:.1f}"
+    today = m3("A'")
+    return (f"The count above runs {T3_LPM:g} L/min and drops to {T3_DWELL_LPM:g} L/min whenever the laser is off. "
+            f"Issue 426's option table (analysis/out/argon/options.md) puts the same build at {today} std m3 as "
+            f"ftctl runs it today (the full flow through the recoats), {m3('B')} at PR 397's 110 L/min, and "
+            f"{m3('K')} with the recirculating loop (an option for steady use after the first print: a gas-tight "
+            f"blower, a dryer, a 2 L/min bleed and O2-controlled make-up; parts.csv G11-G11m at qty 0, ftctl "
+            f"Gas.loop).")
 
 
 # --------------------------------------------------------------------------------------------------
@@ -957,6 +982,9 @@ def main():
     lines += ["FT-1T3's argon a build (PR 339 §10.2, re-derived; 'box' = volume at the box's pressure and 25 C, 'std' = "
               "1 atm and 70 F, what cylinder contents are quoted in):", "", md_table(at3["rows"], list(at3["rows"][0])),
               at3["note"], ""]
+    ao = argon_options_t3()
+    if ao:
+        lines += [ao, ""]
     rows, c = costs()
     lines += [f"Cost by alternative (parts.csv), rounded to the nearest ${ROUND_TO:,.0f} (each line on its own, so the "
               "groups need not add up to the total; exact sums in out/costs.csv):", ""]

@@ -11,6 +11,7 @@ state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
 | [`gv_parts.py`](gv_parts.py) | Each bought part, from the best source found, with its source recorded by `src()` |
 | [`gv_model.py`](gv_model.py) | Places the parts in each state: inside the box or cube, the gas panel and supply, the exhaust train, the pump train; the designed contacts (`JOINTS`) for `ft_checks.py` |
 | [`gv_checks.py`](gv_checks.py) | Bend radius and wrench clearance; `ft_checks.py` runs it on every gas state (section 9 of `../../out/checks.md`) |
+| [`gv_loop.py`](gv_loop.py) | FT-1T3's recirculating argon loop, an option (#426): its parts and layout (`build(gas_loop=True)`), and a script that builds and checks it (`out/loop.md`) |
 | [`gv_render.py`](gv_render.py) | Before and after stills, the parts one by one, and FT-1's exhaust train and FT-1V's pump line exploded (`../../../img/gas-vacuum/`) |
 | [`gv_export.py`](gv_export.py) | STEP export of the gas and vacuum parts, one named, colored assembly per state (written to `/tmp/gv-step`, not committed: about 10 MB a state) |
 | [`gv_flow.py`](gv_flow.py) | Writes [`FLOW.md`](FLOW.md): FT-1's feed and exhaust pressure drops at 86 L/min on the drawn routes and fittings (`fast_track.py`'s terms), the split between the two exhaust lines, what brings the box down, and FT-0's and FT-1V's exhaust at 39 L/min |
@@ -101,6 +102,95 @@ coupling and a 9005700 valve (1/2 MNPT x CGA 580, the header's own station valve
 Chosen because it keeps child 3's fitted 25GX and its 7915A3 hose and adds a shutoff at the header's outlet. Harris
 publishes no lengths for the valve or the coupling, so `nps_cga580_adapter` stays one envelope (55 mm, grade D) until
 the three are measured; then the 25GX turns 90 deg onto the valve's side outlet and the 7915A3 is laid again.
+
+## The recirculating loop (option, #426)
+
+FT-1T3's recirculating argon loop (`analysis/argon/loop.py`, parts.csv G11 to G11m at qty 0) is drawn behind a flag:
+`ft_model.build("FT-1", bed="t3", gas_loop=True)`, which passes `loop=True` to `gv_model.outside()` and
+`box_exhaust_outside()`. Any other state or bed raises. With the flag off (the default) every state builds exactly
+as before. The loop's parts and their sources are in [`gv_loop.py`](gv_loop.py). They register only when the loop
+is built, so `FIDELITY.md` doesn't list them. `gv_loop.py` lists them, with their grades, in `out/loop.md`.
+
+```bash
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_loop.py   # builds FT-1 (T3) with the loop and checks it -> out/loop.{md,json}
+```
+
+The script runs `gv_checks.py`'s bend-radius and wrench checks on the loop's layout. It also runs an interference
+check (OpenCascade's common volume, `ft_checks.py`'s tolerance and designed contacts plus `LOOP_JOINTS`) of every
+loop part against every part of the model.
+
+**What's drawn,** in the order the gas flows:
+
+1. The settling trap (G11c, made) hangs from the exhaust tee's branch where the CB75 was. It is a 2-1/2 in. 304
+   pot, 140 mm long, with a 3/4 NPT coupling in its top cap and a KF-25 outlet on the side 89 mm below the inlet. A
+   55 mm sump sits under the outlet, with a KF-25 drain and a blank flange 25 mm below the pot, so a hand reaches
+   its clamp. Its 1/8 NPT sample tap is where the CB75's was, so the AO 3000's once-through trace line still fits it.
+   In the loop the sample comes from the blower's outlet instead, which isn't drawn (below).
+2. The spool, elbow, ball valve 1 and the HEPA. A KF-25 nipple and elbow turn the line along the bench's back at
+   z -165, between the cabinet stand's brackets and the laser cables (y 490). Ball valve 1 sits on that run, its
+   lever swinging toward the bench's back edge. A straight 1 in. x 0.065 line, welded to KF-25 stubs, then runs to
+   the HEPA at the bench's right end. That HEPA is G4's 5169K72, moved there, lying along y on a raised cradle, with
+   P101972 adapters at its ports.
+3. Ball valve 2 (its stem toward +x, the lever swinging up past the bench's right edge), then a KF-25 tee. The
+   tee's branch goes up through a KF-25 x 3/4 MNPT adapter to the CB75 (flow up, to the hood), which sets the loop
+   at about +5 mbar.
+4. The cooler (G11e): 1-1/4 in. x 0.065 tube in a U in the y-z plane (two bends at 3-3/4 in.), with a 120 mm fan
+   and guard blowing across its lower half.
+5. The canned blower (G11a and G11b) on a saddle at the top of the U, then the low-crack check valve (G11f) on the
+   can's outlet. Both ball valves are drawn as McMaster's 4123K45 (KF-25), the KF version of G11g's 3/4 in. valve.
+6. The dryer (G11k). The cooler runs under the check valve's outlet, so a KF-25 elbow turns the gas up into the free
+   space above it. The column stands there: a 6 in. tri-clamp spool, 250 mm long, holding the 200 mm bed of 3A
+   sieve between two screens. Its end caps carry KF-25 stubs, so the flow goes up through the bed. The guard filter
+   sits on top, about 630 mm above the bench, and a 6061 post with a band clamp holds the column. All three KF-25
+   clamps are done up by hand.
+
+**The blower's can.** The Micronel U65HN-024KS-6 is drawn from its spec's drawing (rev. 02, p. 4, grade B):
+
+- outline: 73.8 across the volute and outlet, 66.3 high, 66 on the axis;
+- outlet: a Ø15 spigot 25.8 off the axis, ending 42 from it;
+- motor body: Ø46, scaled from the drawing (grade C).
+
+It won't go in a KF-50 nipple (Ø48 bore) or an ISO-K DN63 (Ø66), so the can is an ISO-K DN100 full nipple, 150 face
+to face. It is closed by two ISO-K DN100 blank flanges with claw clamps and FKM rings:
+
+- blank A carries two KF-25 weld stubs, gas in and out;
+- blank B carries a KF-50 stub for the 15-pin Sub-D feedthrough (VACOM KF50-SUBD-15-DE-CE-SSG class).
+
+The blower lies with its axis across the can (its corners 45-47 mm from the can's axis), its outlet spigot on the
+out port through an FKM sleeve. The can is the blower's inlet plenum. The flange sizes (Ø130 x 12, tube Ø104 x 2)
+are ISO 1609 class sizes, not read from a maker's table (grade D).
+
+**Estimated:**
+
+- grade D: the can, the KF-25 x 3/4 MNPT adapter, the check valve, the dryer and its guard filter;
+- made: the trap, the stands, the dryer's post and the cooler's reducers;
+- the bend radii for 1 in. (4 in.) and 1-1/4 in. (3-3/4 in.) tube.
+
+**Not drawn** (`gv_loop.NOT_DRAWN`, repeated in `out/loop.md`):
+
+- **The 3/4 in. supply line.** Neither the line from the guard filter to the box's feed nor the 3/8 in. tee in the
+  feed line outside the left wall's bulkhead is drawn: no route through the frame was found. The bench's back strip
+  is clear, but the left side of the box is blocked by the frame's brackets and braces, the feed bulkhead and MON2's
+  light port.
+- **The second HEPA in parallel** (G11d), the design point in loop.md. It fits stacked above the drawn housing, on
+  a riser from the cradle, with a KF-25 tee before and after the pair: the model has nothing in x 760-930,
+  y 400-545, z -100 to +120, and the bench runs to x 963. Beside it, toward +x is past the bench's edge and toward
+  -x is the return line.
+- **The two pressure switches** (G11h).
+- **G-06's move** to the vent's discharge.
+- **The vent's hose to the hood.**
+- **The nozzle's larger feed.** loop.md: the T3 nozzle's present Ø7 feed adds about 5.3 kPa at 110 L/min, so the
+  loop's nozzle needs a 1/2 in. or larger feed, which PR 397's new stacks take.
+- **The cooler's length.** It is drawn at about 1.0 m in two bends, short of loop.py's 1.5 m and four bends, because
+  the bench's right end has no more room. That is enough: `loop.cooler()` with 0.96 m gives 31-38 °C at the blower
+  (110-120 L/min, the collector at 63-97 °C), under the Becker's 45 °C and the Micronel's 50 °C.
+- **The canned blower's after-cooler**, a second G11e coil. `loop.py` sizes it at 31-42 °C into the dryer, against
+  41-68 °C without it. Another 1.5 m coil doesn't fit under the blower. It could go in the free space above the
+  check valve beside the dryer, or the can could be finned instead.
+- **The loop's trace sample line.** `loop.py` takes the AO 3000's sample, and the dew-point transmitter's, from the
+  blower's outlet before the dryer (+30 to +45 mbar) and returns it to the blower's inlet. The blower drives it, and
+  it costs no argon. `ftctl` assumes that plumbing: the cell sees the box only while the blower runs. The drawn trace
+  line still starts at the trap's tap, as once-through. That tap stays for the once-through fallback.
 
 ## Assembly order
 

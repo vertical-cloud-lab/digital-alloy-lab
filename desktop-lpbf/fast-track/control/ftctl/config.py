@@ -29,10 +29,38 @@ class Gas:
     analyzer_t90_s: float = 30.0        # electrochemical trace cell, 90 % response (estimate; not in the Series 3000 sheet)
     analyzer_range_ppm: float = 10_000.0  # Alpha Omega Series 3000: ranges 0-1 ppm up to 0-10,000 ppm (datasheet)
     trace_open_below_pct: float = 1.5   # open the trace cell's sample valve only below this (keeps the cell out of air)
+    trace_settle_s: float = 90.0        # the purge counts as done only once the cell has sampled this long (3 x
+                                        # analyzer_t90_s): a cell left sealed in argon after the last vent reads low
+                                        # until the box's gas reaches it (#426's second review)
     pct_t90_s: float = 15.0             # percent-range O2 transmitter on the exhaust, 0-25 % (estimate)
     vent_flow_Lpm: float = 10.0         # slow air vent through the inlet filter after a build (estimate)
     open_o2_ppm: float = 195_000.0      # lid may open at >= 19.5 % O2 (NIST AMMT practice, study 3.7)
     room_alarm_pct: float = 19.5        # Macurco OX-6 low alarm (OSHA oxygen-deficient atmosphere)
+    # #426, the recirculating loop (analysis/argon/loop.py; off = once-through as drawn). The blower moves the gas over
+    # the bed; ARGON_LOW's needle valve is the bleed that always runs; ARGON, with the flowmeter set to the purge
+    # flow, is the purge and the boost when O2 runs high. The vent's check valve after the HEPA lets the same out.
+    loop: bool = False
+    loop_flow_Lpm: float = 110.0        # the blower's flow through the nozzle: PR 397's T3 run flow
+    bleed_Lpm: float = 2.0              # make-up that always runs: holds the powder's water near -45 C frost (loop.py)
+    boost_on_ppm: float = 100.0         # the boost (ARGON) opens above this O2 ...
+    boost_off_ppm: float = 70.0         # ... and closes below this
+    boost_min_s: float = 30.0           # the boost holds each state at least this long, so sensor lag and noise can't
+                                        # make it chatter (Edison's review of the loop: 30-60 s)
+    boost_warn_s: float = 300.0         # a warning if the boost has run this long: a leak or a sensor fault (the
+                                        # review's recovery timer; a warning, since the O2 interlock is unchanged)
+    # #426: the loop's dryer (a 3A molecular-sieve column on the blower's outlet, parts.csv G11k) and its dew-point
+    # transmitter (G11l, io-list G-13). The box's water is a warning, not an interlock, until A/B builds set a limit.
+    h2o_warn_fp_C: float = -62.0        # frost point at the box's pressure: about 10 ppm, twice the <= 5 ppm Al LPBF
+                                        # has been run at (analysis/argon/loop.py §4)
+    argon_h2o_ppm: float = 3.0          # argon 5.0, supplier maximum (analysis/cfd/o2_budget.py)
+    air_h2o_ppm: float = 15_000.0       # room air at 50 % RH and 22 C at Provo (estimate)
+    h2o_src_mL_min: float = 0.14        # water vapor from the powder and the box during a build (loop.py: 0.06-0.36)
+    dryer_out_ppm: float = 1.0          # the column's outlet (glovebox purifiers: under 0.1 ppm at best, 1-2 in service)
+    blower_spinup_s: float = 5.0        # LOOP_FLOW_OK is checked this long after the blower starts (estimate)
+    flow_lost_s: float = 1.0            # LOOP_FLOW_OK may drop this long before GAS_FLOW_LOST (debounce; estimate)
+    purge_flow_wait_s: float = 60.0     # in the purge the flow may be missing this long (after blower_spinup_s): the
+                                        # blower can't start until the argon has raised a just-vented box to +2 mbar,
+                                        # since BOX_P_OK is in its relay's coil (estimate)
 
     def for_bed(self, bed: str) -> "Gas":
         """The defaults are the Ø40 bed's (and the Ø25's, which shares its nozzle). FT-1T3's bed (2026-12-09) runs its
@@ -41,6 +69,11 @@ class Gas:
         if bed == "t3":
             return replace(self, box_volume_L=23.6, build_flow_Lpm=86.0)
         return replace(self)
+
+    def with_loop(self, loop_L: float = 6.7) -> "Gas":
+        """#426: the recirculating loop fitted: its tubes, trap, HEPA housings, cooler, blower and dryer add ~6.7 L
+        of gas (analysis/argon/loop.py LOOP_EXTRA_L) that the purge has to clear with the box."""
+        return replace(self, loop=True, box_volume_L=self.box_volume_L + loop_L)
 
 
 @dataclass
@@ -303,6 +336,12 @@ class Config:
     overlap_heat_with_purge: bool = True
     argon_low_in_dwell: bool = True     # cross-flow only while recoating and scanning; the low flow holds the box in dwells
     flow_settle_s: float = 2.0          # main flow back on this long before a scan that follows a dwell (estimate)
+    # #426: once-through, low flow whenever the laser is off, every layer: the main flow stays on scan_hold_s after
+    # each scan (the plume), drops to ARGON_LOW through the recoat, and is back layer_settle_s before the next scan.
+    # fast_track.py's argon count assumes this; off by default until a build shows the sheet is back in time.
+    argon_low_between_scans: bool = False
+    scan_hold_s: float = 0.3            # estimate
+    layer_settle_s: float = 0.5         # the nozzle's plenum refills in well under 0.1 s at 110 L/min (estimate)
     camera: bool = True
     vent_after_build: bool = True
     # The lit door sign (parts.csv S7, S8; io-list S-16, S-17) is optional since 2026-12-13: the machine is Class 1
@@ -320,6 +359,10 @@ class Config:
         return replace(self, gas=self.gas.for_bed(bed), thermal=self.thermal.for_bed(bed),
                        motion=self.motion.for_bed(bed), scan_field=scan_field("FT-1", bed))
 
+    def with_loop(self) -> "Config":
+        """#426: the same machine with the recirculating loop fitted (Gas.with_loop)."""
+        return replace(self, gas=self.gas.with_loop())
+
     def for_state(self, state: str, bed: Optional[str] = None) -> "Config":
         """A state other than FT-1's default: 'FT-1' with a bed is for_bed(bed); 'FT-1V' is the X-LSM100B with the
         Ø40 and its own field; 'FT-0' and 'S2' change only the scan field (single tracks on the Ø40, and the beam into
@@ -329,6 +372,21 @@ class Config:
         if state == "FT-1V":
             return replace(self.for_bed("d40"), motion=self.motion.x_lsm100b(), scan_field=scan_field("FT-1V", "d40"))
         return replace(self, scan_field=scan_field(state, bed))
+
+
+P_BOX_KPA = 86.6                        # Provo's 85.6 kPa plus the box's ~+10 mbar (fast_track.P_PROVO_KPA)
+
+
+def frost_point_C(ppm: float, p_kpa: float = P_BOX_KPA) -> float:
+    """Frost point of ppm(v) water at p: Magnus over ice (Alduchov & Eskridge 1996), within 0.1 C of
+    analysis/argon/loop.py's Murphy & Koop line at -80 to -40 C."""
+    a = math.log(max(ppm, 1e-6) * 1e-6 * p_kpa * 1000.0 / 611.15)
+    return 272.55 * a / (22.452 - a)
+
+
+def ppm_at_frost_point(fp_C: float, p_kpa: float = P_BOX_KPA) -> float:
+    """The inverse: ppm(v) of water whose frost point at p is fp_C."""
+    return 611.15 * math.exp(22.452 * fp_C / (272.55 + fp_C)) / (p_kpa * 1000.0) * 1e6
 
 
 def perfect_mixing_minutes(gas: Gas, target_ppm: float, flow_Lpm: float | None = None) -> float:

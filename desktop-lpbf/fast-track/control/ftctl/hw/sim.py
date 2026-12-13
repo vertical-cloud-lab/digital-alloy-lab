@@ -18,7 +18,7 @@ import math
 import random
 from typing import Callable, Dict, List, Optional, Set
 
-from ..config import Config
+from ..config import Config, frost_point_C
 from ..scanprog import layer_time
 from .interfaces import ANALOG, INPUTS, OUTPUTS, Axis, Camera, HeaterZone, IoNode, Laser, Machine, ScanCard
 
@@ -42,6 +42,19 @@ class SimWorld:
         self.room_o2_pct = 20.9
         self.argon_used_L = 0.0
         self.trace_cell_air_s = 0.0
+        # #426, the recirculating loop (Gas.loop): the blower runs only while its relay is on AND K4 and the box
+        # pressure switch (BOX_P_OK, closed above +2 mbar) are closed: both sit in the relay's coil (io-list G-10, G-12)
+        self.blower_running = False
+        self.blower_failed = False         # fault injection: the blower stops (its supply, its own thermal cut-out)
+        self.loop_blocked = False          # fault injection: no flow across the nozzle with the blower on (a shut
+        #                                    valve, a blinded HEPA)
+        self.hose_off = False              # fault injection: a loop hose off: the box open to the room through it
+        self.dryer_spent = False           # fault injection: the dryer's sieve is saturated: it passes water through
+        self.trace_valve_stuck = False     # fault injection: the trace cell's sample valve stays shut (its coil, its
+        #                                    relay): the cell keeps what it last saw
+        self.suction_open = False          # fault injection: a hose off between the HEPA's tee and the blower: the
+        #                                    blower draws room air and pumps it into the box, which stays above +2 mbar
+        self.h2o = g.air_h2o_ppm           # the box's water, ppm(v)
         # heat
         self.room_C = room_C
         self.box_C = room_C
@@ -162,16 +175,25 @@ class SimWorld:
         g = self.cfg.gas
         io = self.io.out if self.io else {}
         room_ok = self.room_o2_pct >= g.room_alarm_pct        # the OX-6 relay is in series with both argon coils
-        q_ar = (g.build_flow_Lpm if io.get("ARGON") else 0.0) + (g.idle_flow_Lpm if io.get("ARGON_LOW") else 0.0)
+        box_p_ok = g.loop and not self.hose_off           # a box open to the room can't hold +2 mbar
+        self.blower_running = (g.loop and bool(io.get("BLOWER")) and room_ok and box_p_ok   # K4 and BOX_P_OK in its
+                               and not self.blower_failed)                                  # relay's coil
+        if g.loop:     # loop: ARGON is the purge and the boost (the flowmeter at the purge flow), ARGON_LOW the bleed
+            q_ar = (g.purge_flow_Lpm if io.get("ARGON") else 0.0) + (g.bleed_Lpm if io.get("ARGON_LOW") else 0.0)
+        else:
+            q_ar = (g.build_flow_Lpm if io.get("ARGON") else 0.0) + (g.idle_flow_Lpm if io.get("ARGON_LOW") else 0.0)
         q_ar = q_ar if room_ok else 0.0
-        q_air = self.leak_Lpm + self.extra_leak_Lpm + (g.vent_flow_Lpm if io.get("VENT") else 0.0)
+        q_air = (self.leak_Lpm + self.extra_leak_Lpm + (g.vent_flow_Lpm if io.get("VENT") else 0.0)
+                 + (g.loop_flow_Lpm if self.blower_running and self.suction_open else 0.0))
         q = q_ar + q_air
         self.argon_used_L += q_ar * dt / 60.0
         if q > 0:
             css = (q_ar * g.argon_o2_ppm + q_air * g.air_o2_ppm) / q
             k = q / 60.0 / (g.mixing_factor * g.box_volume_L)
             self.o2 = css + (self.o2 - css) * math.exp(-k * dt)
-        if io.get("TRACE_SAMPLE"):
+        # #426: in the loop the sample is taken from the blower's outlet and returned to its inlet, so it flows only
+        # while the blower runs; stopped, the cell holds the last gas it saw
+        if io.get("TRACE_SAMPLE") and not self.trace_valve_stuck and (self.blower_running or not g.loop):
             tau = g.analyzer_t90_s / math.log(10.0)
             target = min(self.o2, g.analyzer_range_ppm)
             self.o2_reading += (target - self.o2_reading) * (1.0 - math.exp(-dt / tau))
@@ -179,6 +201,14 @@ class SimWorld:
                 self.trace_cell_air_s += dt            # time the trace cell spent in near-air (shortens its life)
         tau = g.pct_t90_s / math.log(10.0)
         self.o2_pct_reading += (self.o2 / 1e4 - self.o2_pct_reading) * (1.0 - math.exp(-dt / tau))
+        # water (#426), mixed as the O2 is: the argon's and the in-leak's, the powder's and the box's own (a constant
+        # source), and, while the blower moves the loop's flow, the dryer returning it at its outlet
+        q_dry = g.loop_flow_Lpm if (self.blower_running and not self.loop_blocked and not self.dryer_spent) else 0.0
+        q_h = q + q_dry
+        if q_h > 0:
+            css = (q_ar * g.argon_h2o_ppm + q_air * g.air_h2o_ppm + g.h2o_src_mL_min * 1e3 + q_dry * g.dryer_out_ppm) / q_h
+            k = q_h / 60.0 / (g.mixing_factor * g.box_volume_L)
+            self.h2o = css + (self.h2o - css) * math.exp(-k * dt)
 
     def _heat(self, t0, t1, dt):
         th = self.cfg.thermal
@@ -478,6 +508,11 @@ class SimIo(IoNode):
             "ROOM_O2_OK": w.room_o2_pct >= w.cfg.gas.room_alarm_pct,
             "K1_ON": self.out["HEAT_EN"] and w.estop_ok,
             "SIGN_LIT": w.g9se and w.sign_ok,   # K5 follows the G9SE's X1 (io-list S-16, S-17)
+            # #426: the nozzle's differential-pressure switch, and the box pressure switch (open under +2 mbar);
+            # with no loop fitted neither is wired and both read False
+            "LOOP_FLOW_OK": w.blower_running and not w.loop_blocked and not w.hose_off,
+            "BOX_P_OK": (w.cfg.gas.loop and not w.hose_off       # read after K4 and the switch (io-list G-12)
+                         and w.room_o2_pct >= w.cfg.gas.room_alarm_pct),
         }[name]
 
     def temps(self):
@@ -495,7 +530,9 @@ class SimIo(IoNode):
         nan = float("nan")
         return {"o2_ppm": nan if "o2_ppm" in w.loops_broken else min(w.o2_reading, w.cfg.gas.analyzer_range_ppm),
                 "o2_pct": nan if "o2_pct" in w.loops_broken else w.o2_pct_reading,
-                "room_o2_pct": nan if "room_o2_pct" in w.loops_broken else w.room_o2_pct}
+                "room_o2_pct": nan if "room_o2_pct" in w.loops_broken else w.room_o2_pct,
+                "h2o_fp_C": (frost_point_C(w.h2o) if w.cfg.gas.loop and "h2o_fp_C" not in w.loops_broken
+                             else nan)}       # the dew-point transmitter comes with the loop
 
 class SimCamera(Camera):
     def __init__(self, world):

@@ -169,7 +169,8 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
     first coupons at 5.2–13.9 weeks.
   - One 112 × 51 mm three-bar plate (FT-1T3), with the Ø40 and a Ø25 as hand swaps, instead of Ø25/50/75 modules;
     11 mm bars, and builds up to 15 mm on the Ø40.
-  - No VLM tray fit, no robot features, no recirculating gas loop (argon runs once through).
+  - No VLM tray fit, no robot features, no recirculating gas loop for the first print (argon runs once through; a
+    loop is sized as the option for steady use, issue 426, [`analysis/argon/`](analysis/argon/README.md)).
 - **What it keeps:** the physics PR 266 chose. A CW single-mode fibre laser at 1070 nm with a galvo and f-theta (76 µm
   spot), argon, a 200 °C plate, a few tens of grams of powder per build, hardwired interlocks and Python control (the
   supervisor `ftctl` runs a whole simulated build today: [`control/`](control/README.md)).
@@ -280,8 +281,11 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
     check valve). The HEPA element's drop isn't published: measure it at 86 L/min before the first T3 build.
   - A blocked exhaust takes the box from +10 to +22 mbar in 0.23 s, too fast for software: the relief has to be
     passive and pass about 119 L/min under +20 mbar.
-  - A build takes about 15 std m³ of argon, 1.6 size-300 cylinders: two on a manifold (G2b), or a 180 L liquid
-    cylinder for about nine builds. $175–490 of argon a build.
+  - A build takes about 15 std m³ of argon at 86 L/min, 1.6 size-300 cylinders: two on a manifold (G2b), or a 180 L
+    liquid cylinder for about nine builds. At PR 397's 110 L/min it is 20–24 std m³, depending on whether `ftctl`
+    drops the flow between scans: a third cylinder to swap in. At 86 L/min that is about $240–250 of industrial argon a
+    build on a university Airgas contract, or $360–370 UHP ($150–460 at the sourced $10–30 per std m³; issue 426,
+    [`analysis/argon/`](analysis/argon/README.md)). A recirculating loop would cut a build to 1.1–1.7 std m³.
 
 - **Heat** ([`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), `ft_thermal.py --bed t3`, CalculiX-checked
   FE of the T3 bed with its nozzle and collector and 86 L/min through them):
@@ -387,7 +391,7 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 - Measure the HEPA element at 86 L/min, and set the passive relief, before the first T3 build.
 - Look at the lens's nose after the first full-power build (the window's ghosts).
 - **Put two full argon cylinders on the manifold before each build:** a build takes about 15 std m³, 1.6 size-300
-  cylinders.
+  cylinders. At PR 397's 110 L/min it takes 20–24 std m³, so keep a third by the manifold to swap in.
 - **Choose the dwell before the build:** 5.5–11.0 h holding the layers' mean within +10 K with the block at the set
   point, or 4.1–6.2 h with the block 20 K under the plate and the plate's heater off.
 - **Keep the box fan on:** the X-LSM150B runs at 39 °C with it and 71 °C without it, past its 0–50 °C rating.
@@ -517,7 +521,7 @@ The parts that make the machine slow come from requirements a first machine does
 | Heated build modules Ø25/50/75 on a sealed piston | honed bores, hot sliding seals, clearances that close as the plate heats, zero-point clamps | one Ø40 mm plate in a well heated to the same temperature, so the clearance doesn't change |
 | Fits a VLM tray (≤ 695 mm) | low-profile layout, folded Z, 12U rack, dock, UPS | a bench machine |
 | Robot-tended | drawbar, grip blocks, liners, AprilTags, pneumatic door | Python control of every axis now; robot features later |
-| Recirculating gas at 140–200 L/min | a sealed blower (none found), plenums, a HEPA housing in the loop | once-through cross-flow from the cylinder, ~27 L/min |
+| Recirculating gas at 140–200 L/min | a sealed blower, plenums, a HEPA housing in the loop | once-through cross-flow from the cylinder for the first print (~27 L/min on the Ø40, 86–110 on the T3); a loop with a gas-tight blower is sized as the option for steady use ([`analysis/argon/`](analysis/argon/README.md), issue 426) |
 | Class 1 guard around the whole machine | T-slot guard, sliding guard door, guard lock | the stainless box and a beam tube are the enclosure |
 
 ## 2. The alternatives
@@ -766,7 +770,8 @@ well block 20 K below the plate, or 2.1–4.2 h with the block at setpoint ([`co
 **FT-1T3 (2026-12-09):** the three-bar bed runs 86 L/min through a 120 mm slot nozzle with a screen pack and a
 deflector pin, and out through a two-port collector. In the CFD, 82–91 % of the blanks are at 2.5 m/s or more (the
 far blank, at about 2.5 m/s, is the weak spot) and the bed shear is at most 0.155 Pa. A build takes about 15 std m³ of argon, so two cylinders go on a manifold
-([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). The purge table and the CFD below are the Ø40's.
+([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)); at PR 397's 110 L/min it is 20–24 std m³, so a third
+waits by the manifold. The purge table and the CFD below are the Ø40's.
 
 | O₂ target | Volume changes (perfect mixing) | Ideal time at 20 L/min | Expected (2–5× for dead space and porous powder) | Argon |
 |---|---:|---:|---:|---:|
@@ -816,10 +821,24 @@ far blank, at about 2.5 m/s, is the weak spot) and the bed shear is at most 0.15
 - **Argon use** (round 2, `ftctl`'s simulated builds at the FE conductance): with the cross-flow dropped to a 5 L/min
   hold during dwells, a 15 mm build uses about 1.6–3.0 m³ while building (1.8 m³ with the block 20 K cooler, A 0.45),
   plus 0.3–0.9 m³ for the purge, so about 2–4 builds per size-300 cylinder. Without the low flow in dwells it is about
-  three times that ([`control/`](control/README.md) §7). PR 266's recirculating loop is the fix once builds are routine.
+  three times that ([`control/`](control/README.md) §7).
+- **The recirculating loop (issue 426, [`analysis/argon/`](analysis/argon/README.md)) is the fix once builds are
+  routine.** A gas-tight blower moves the gas round through a settling trap, the HEPA, a cooler and a molecular-sieve
+  dryer. A 2 L/min bleed and an O₂-controlled boost replace the once-through flow. That cuts a T3 build from about
+  19 std m³ to 1.1–1.7, for about $4,500–10,500 of parts, which pay back in 11–38 builds. Becker's gas-tight VASF 2.50
+  is the one blower found with a published helium leak rate at this size on 115 V. A 24 V blower sealed in a stainless
+  can is the other route. The parts are in `parts.csv` (G11–G11m) at qty 0, and `ftctl` runs it with
+  `Config().with_loop()` (control §1.6). The passive relief, the room O₂ monitor and the O₂ interlock's thresholds
+  and trip are unchanged. One check from the loop's reviews applies once-through too, so to the first print: the
+  purge ends only once the trace O₂ cell has shown it is sampling the box (control §1.1). A room O₂ alarm or a box that can't hold +2 mbar stops the blower in hardware. Edison's review of the loop asks for
+  a dust hazard analysis (NFPA 484/652), bonding across every joint and a HEPA change-out procedure before the first
+  aluminum build in it. The once-through exhaust collects the same condensate, so these apply today too
+  ([`analysis/argon/`](analysis/argon/README.md) §3.6).
 - **Water matters more than O₂ for Al** ([`vacuum-and-purge.md`](../vacuum-and-purge.md)): dry the powder in a vacuum
   oven and load it dry. Heating the plate drives water off the powder into the gas, which the once-through flow carries
-  away.
+  away. With the loop and no dryer, only the 2 L/min bleed carries it: 32–117 ppm of water at the bed (a −42 to −53 °C
+  frost point), against 4–5 ppm once-through and the ≤5 ppm Al LPBF has been run at. So the loop takes a 3A
+  molecular-sieve column on its whole flow, which holds 2–3 ppm, and a dew-point transmitter to show it.
 
 ### 3.5 Heat
 

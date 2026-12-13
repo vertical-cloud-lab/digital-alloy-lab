@@ -1,0 +1,434 @@
+{
+ "opts": [
+  {
+   "key": "A",
+   "option": "Once-through as drawn: 86 L/min, 2 L/min between scans (fast_track.py's count)",
+   "argon_std_m3": "14.9-15.3",
+   "cylinders": "1.6",
+   "usd_industrial": "238-245",
+   "usd_uhp": "363-374",
+   "usd_range": "149-462",
+   "capital": "$0 (in parts.csv)",
+   "lead": "-",
+   "weeks_added": "0",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "4.1",
+   "notes": "the issue's 15 std m3; below PR 397's 100-110 L/min for its recipe",
+   "m3": [
+    14.86475728825826,
+    15.318573464506569
+   ]
+  },
+  {
+   "key": "A'",
+   "option": "Once-through as ftctl runs it today: 86 L/min through the recoats too",
+   "argon_std_m3": "18.4-18.8",
+   "cylinders": "1.9-2.0",
+   "usd_industrial": "294-301",
+   "usd_uhp": "448-459",
+   "usd_range": "184-568",
+   "capital": "$0",
+   "lead": "-",
+   "weeks_added": "0",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "4.1",
+   "notes": "with argon_low_between_scans off (the default) ftctl drops to ARGON_LOW only in thermal dwells (supervisor.dwell), not between scans",
+   "m3": [
+    18.35075773686596,
+    18.804819322623604
+   ]
+  },
+  {
+   "key": "B",
+   "option": "PR 397's recipe, run at 110 L/min (128 x 5 mm slot)",
+   "argon_std_m3": "18.8-19.3",
+   "cylinders": "2.0",
+   "usd_industrial": "302-309",
+   "usd_uhp": "460-471",
+   "usd_range": "189-583",
+   "capital": "about $300 (PR 397's stack)",
+   "lead": "about 1 week (PR 397)",
+   "weeks_added": "0 if cut with the other parts",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "4.1",
+   "notes": "what FT-1T3 will burn with PR 397's nozzle; the reference for the fixes below",
+   "m3": [
+    18.848774596451467,
+    19.30283618220911
+   ]
+  },
+  {
+   "key": "C",
+   "option": "B at 2.0 m/s instead of 2.5 m/s: 88 L/min",
+   "argon_std_m3": "15.2-15.7",
+   "cylinders": "1.6",
+   "usd_industrial": "243-250",
+   "usd_uhp": "371-382",
+   "usd_range": "153-472",
+   "capital": "$0",
+   "lead": "two A/B test builds",
+   "weeks_added": "0 (test after the first print)",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "4.1",
+   "notes": "allowed only by FT-1's own density test (analysis/argon/README.md, the 2.0 m/s question)",
+   "m3": [
+    15.1966509594911,
+    15.650712545248744
+   ]
+  },
+  {
+   "key": "D",
+   "option": "B with a 4 mm slot: 98-99 L/min",
+   "argon_std_m3": "16.8-17.5",
+   "cylinders": "1.8",
+   "usd_industrial": "270-281",
+   "usd_uhp": "411-428",
+   "usd_range": "169-530",
+   "capital": "$0 if cut 4 mm now; about $300 later",
+   "lead": "about 1 week",
+   "weeks_added": "0",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "4.1",
+   "notes": "3D peak shear 0.107-0.110 Pa against the 0.118 Pa lift threshold (estimate): a slot cut 0.5 mm narrow adds about 15 % (PR 397's tolerance study) and passes it",
+   "m3": [
+    16.84934623927162,
+    17.548607978818158
+   ]
+  },
+  {
+   "key": "E",
+   "option": "B with a 3 mm slot: 90 L/min (rejected)",
+   "argon_std_m3": "15.4-16.0",
+   "cylinders": "1.6-1.7",
+   "usd_industrial": "247-256",
+   "usd_uhp": "377-390",
+   "usd_range": "155-483",
+   "capital": "about $300",
+   "lead": "about 1 week",
+   "weeks_added": "-",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "4.1",
+   "notes": "3D peak shear 0.144-0.145 Pa: over the lift threshold",
+   "m3": [
+    15.449464684628934,
+    15.986393057045525
+   ]
+  },
+  {
+   "key": "F",
+   "option": "One bar at a time, across the flow: 96-103 L/min, three runs (rejected)",
+   "argon_std_m3": "17.6-20.2",
+   "cylinders": "1.9-2.1",
+   "usd_industrial": "282-324",
+   "usd_uhp": "431-494",
+   "usd_range": "177-611",
+   "capital": "$0",
+   "lead": "-",
+   "weeks_added": "-",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "5.7",
+   "notes": "three purges and cool-downs eat the 6-13 % of flow saved",
+   "m3": [
+    17.64632365979553,
+    20.240588357828045
+   ]
+  },
+  {
+   "key": "G",
+   "option": "One bar at a time, along the flow: a 29 x 8 mm slot at 41-45 L/min, three runs",
+   "argon_std_m3": "8.6-10.6",
+   "cylinders": "0.9-1.1",
+   "usd_industrial": "138-170",
+   "usd_uhp": "210-260",
+   "usd_range": "86-321",
+   "capital": "about $300 (a new stack)",
+   "lead": "about 1 week",
+   "weeks_added": "0 (not for the first print)",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "5.7",
+   "notes": "3D peak 0.116-0.118 Pa: at the lift threshold; three runs, a new plate layout",
+   "m3": [
+    8.615830914742194,
+    10.646708571962954
+   ]
+  },
+  {
+   "key": "H",
+   "option": "Low flow whenever the laser is off, per layer, with real switching times (ftctl's argon_low_between_scans, added here and off by default)",
+   "argon_std_m3": "20.4-20.8",
+   "cylinders": "2.1-2.2",
+   "usd_industrial": "326-333",
+   "usd_uhp": "497-508",
+   "usd_range": "205-629",
+   "capital": "$0 (software)",
+   "lead": "a bench test of the sheet's return",
+   "weeks_added": "0",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
+   "machine_h": "4.4",
+   "notes": "at 110 L/min: 20.4-20.8 std m3 with a 0.3 s hold after each scan and a 0.5 s settle before the next, which make the build 6% longer (the full flow 81% of it, ARGON_LOW's 5 L/min the rest), against 23.3-23.8 as ftctl runs today; fast_track.py's count (B) assumes instant switching at 2 L/min",
+   "m3": [
+    20.377941748640293,
+    20.832003334397935
+   ]
+  },
+  {
+   "key": "I",
+   "option": "B from a 180 L liquid cylinder (industrial, rented)",
+   "argon_std_m3": "18.8-19.3",
+   "cylinders": "2.0",
+   "usd_industrial": "$212 at 4 builds a month; $161 at 8 builds a month",
+   "usd_uhp": "-",
+   "usd_range": "-",
+   "capital": "$0 (rented)",
+   "lead": "about 1 week (supplier); EHS O2-deficiency review",
+   "weeks_added": "0 if ordered now",
+   "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
+   "safety": "as B, plus 138 std m3 of argon in one vessel in the room, which vents about 1.8 std m3 a day while idle: needs EHS's review",
+   "machine_h": "4.1",
+   "notes": "rental, fills and evaporation: $212 at 4 builds a month; $161 at 8 builds a month",
+   "m3": [
+    18.848774596451467,
+    19.30283618220911
+   ]
+  },
+  {
+   "key": "J",
+   "option": "Partial recirculation with an ejector: 26-38 std L/min make-up",
+   "argon_std_m3": "5.7-8.5",
+   "cylinders": "0.6-0.9",
+   "usd_industrial": "91-136",
+   "usd_uhp": "139-208",
+   "usd_range": "57-257",
+   "capital": "$1,387-$2,955",
+   "lead": "1-3 weeks (estimate)",
+   "weeks_added": "0 (after the first print)",
+   "o2_at_bed": "<6 ppm O2; H2O 4-10 ppm",
+   "safety": "26-38 L/min to the exhaust; no moving parts; the sheet stops if the motive gas does (needs LOOP_FLOW_OK)",
+   "machine_h": "4.1",
+   "notes": "the loop's plumbing with an ejector for the blower: research/ejectors.md",
+   "m3": [
+    5.704956411649634,
+    8.520617997407276
+   ]
+  },
+  {
+   "key": "K",
+   "option": "Loop with a gas-tight side-channel blower (Becker VASF 2.50/2-1.AC115, 115 V)",
+   "argon_std_m3": "1.1-1.7",
+   "cylinders": "0.1-0.2",
+   "usd_industrial": "18-27",
+   "usd_uhp": "28-42",
+   "usd_range": "11-52",
+   "capital": "$4,517-$10,655",
+   "lead": "blower: quote (unknown); the rest 1-2 weeks",
+   "weeks_added": "0 (after the first print)",
+   "o2_at_bed": "9-48 ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); H2O 2-3 ppm with the dryer (G11k) at a 1 ppm outlet, 32-117 without it (frost -42 to -53 C)",
+   "safety": "2 L/min goes to the exhaust (50 times less); the blower stopping, a hose off, or a blocked supply or return each end with the laser off (new: LOOP_FLOW_OK, BOX_P_OK; as now: O2_HIGH); the O2 interlock, the relief (E6) and the room monitor (S4, K4) unchanged; K4 also stops the blower; at most the loop's 30 L reaches the room at once. Before the first Al build: a dust hazard analysis (NFPA 484/652), bonding across every joint, and a way to change the HEPA without its catch meeting air (Edison's review)",
+   "machine_h": "4.1",
+   "notes": "helium-tested to <1e-5 mbar L/s by its maker",
+   "m3": [
+    1.132895479248044,
+    1.716255796305031
+   ]
+  },
+  {
+   "key": "L",
+   "option": "Loop with a canned 24 V blower (Micronel U65HN in a sealed stainless can, with an after-cooler)",
+   "argon_std_m3": "1.1-1.7",
+   "cylinders": "0.1-0.2",
+   "usd_industrial": "18-27",
+   "usd_uhp": "28-42",
+   "usd_range": "11-52",
+   "capital": "$4,352-$10,333",
+   "lead": "2-3 weeks with a leak test (estimate)",
+   "weeks_added": "0 (after the first print)",
+   "o2_at_bed": "9-48 ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); H2O 2-3 ppm with the dryer (G11k) at a 1 ppm outlet, 32-117 without it (frost -42 to -53 C)",
+   "safety": "2 L/min goes to the exhaust (50 times less); the blower stopping, a hose off, or a blocked supply or return each end with the laser off (new: LOOP_FLOW_OK, BOX_P_OK; as now: O2_HIGH); the O2 interlock, the relief (E6) and the room monitor (S4, K4) unchanged; K4 also stops the blower; at most the loop's 30 L reaches the room at once. Before the first Al build: a dust hazard analysis (NFPA 484/652), bonding across every joint, and a way to change the HEPA without its catch meeting air (Edison's review)",
+   "machine_h": "4.1",
+   "notes": "tightness is the can's: leak-test it before use",
+   "m3": [
+    1.132895479248044,
+    1.716255796305031
+   ]
+  }
+ ],
+ "gas": {
+  "tight_mL_min": 0.013803600784403208,
+  "worst_mL_min": 0.0913826522300669,
+  "loop_joints_mL_min": 1.8547846109989686e-05,
+  "once_o2": [
+   2.1605069858651538,
+   3.062588979419383
+  ],
+  "loop_o2": [
+   8.911074315256599,
+   47.70060003808845
+  ],
+  "loop_h2o": [
+   31.655983496138045,
+   117.36795048841414
+  ],
+  "once_h2o": [
+   3.5210178817479645,
+   5.07941728160753
+  ],
+  "loop_frost": [
+   -52.9,
+   -42.1
+  ],
+  "dried_h2o": [
+   1.5210178817479645,
+   3.07941728160753
+  ]
+ },
+ "h4": {
+  "q_run": [
+   97.95565861659408,
+   99.43271797153024
+  ],
+  "tau_3d": [
+   0.10746058584916386,
+   0.10982976219111762
+  ],
+  "n": 1.4571010920624383,
+  "r3d": 1.1499176771018946,
+  "cases": [
+   "T3_h4_q90",
+   "T3_h4_q84"
+  ]
+ },
+ "h3": {
+  "q_run": [
+   89.52292268989598,
+   90.02210330033503
+  ],
+  "tau_3d": [
+   0.14392907339666466,
+   0.14514692693827846
+  ],
+  "n": 1.5153053167334445,
+  "r3d": 1.1499176771018946,
+  "cases": [
+   "T3_h3_q80",
+   "T3_h3_q72",
+   "T3_h3_q64"
+  ]
+ },
+ "h2": {
+  "q_run": [
+   82.27593594437967,
+   91.56794108627555
+  ],
+  "tau_3d": [
+   0.24253711441653436,
+   0.28834968199824607
+  ],
+  "n": 1.6169630224520568,
+  "r3d": 1.1499176771018946,
+  "cases": [
+   "T3_h2_q66",
+   "T3_h2_q58",
+   "T3_h2_q50"
+  ]
+ },
+ "bar1": {
+  "q_run": [
+   95.67058294812531,
+   103.0925
+  ],
+  "tau_3d": [
+   0.08608106897032548,
+   0.09624600224054697
+  ],
+  "n": 1.4939002411537843,
+  "r3d": 1.1499176771018946,
+  "cases": [
+   "BAR1_h5_q100",
+   "BAR1_h5_q75",
+   "BAR1_h5_q60"
+  ]
+ },
+ "along": [
+  {
+   "case": "BAR1L3D_w29_h8_q45.3",
+   "slot": "29 x 8 mm",
+   "q": 41.271865889212826,
+   "q_run": 45.3,
+   "tau": [
+    0.10049950763630791,
+    0.10245095438652747
+   ],
+   "tau_at_run": [
+    0.115566,
+    0.11781
+   ]
+  },
+  {
+   "case": "BAR1L3D_w40_h8_q60",
+   "slot": "40 x 8 mm",
+   "q": 56.753688989784344,
+   "q_run": 60.0,
+   "tau": [
+    0.10006113186827675,
+    0.10200406646766078
+   ],
+   "tau_at_run": [
+    0.108768,
+    0.11088
+   ]
+  }
+ ],
+ "q20": 88.0,
+ "switch_share": 0.8115942028985508,
+ "h_today": [
+  23.330926332721006,
+  23.78498791847865
+ ],
+ "cap": {
+  "becker": [
+   4516.57,
+   10655.3,
+   []
+  ],
+  "canned": [
+   4351.57,
+   10332.8,
+   []
+  ],
+  "ejector": [
+   1386.57,
+   2955.3,
+   []
+  ]
+ },
+ "d40": {
+  "once": [
+   8.44022223111442,
+   8.894283816872065
+  ],
+  "loop": [
+   1.132895479248044,
+   1.716255796305031
+  ],
+  "ejector": [
+   2.949756411649633,
+   3.403817997407278
+  ]
+ },
+ "prices": {
+  "low": 10.038135593220337,
+  "industrial": 16.00525762355415,
+  "prepurified": 18.17981072555205,
+  "UHP": 24.4006309148265,
+  "high": 30.184016824395375
+ }
+}

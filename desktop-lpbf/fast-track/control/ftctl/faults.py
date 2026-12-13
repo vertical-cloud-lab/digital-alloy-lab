@@ -35,6 +35,7 @@ class Code(str, Enum):
     INTERNAL_ERROR = "INTERNAL_ERROR"
     ENVELOPE = "ENVELOPE"
     FIELD_LIMIT = "FIELD_LIMIT"
+    GAS_FLOW_LOST = "GAS_FLOW_LOST"     # #426: the loop's flow over the bed, or the box pressure, lost
 
 
 # code -> (how it is detected, what the supervisor does, what acts without the supervisor)
@@ -67,13 +68,18 @@ TABLE = {
                           "- (the sign warns people outside the strip doors; the chain does not depend on it)"),
     Code.RTC_ERROR: ("get_last_error != 0, or a list that runs past its planned time by > 1 s", "stop_execution, EMOFF",
                      "-"),
-    Code.O2_HIGH: ("box O2 > o2_trip_ppm while a layer is being scanned", "stop_execution (the layer is aborted and "
-                   "logged incomplete), EMOFF, keep argon flowing, SAFE_STOP", "-"),
+    Code.O2_HIGH: ("box O2 > o2_trip_ppm while a layer is being scanned, or, with the loop fitted (#426), at any time "
+                   "after the purge while the blower is on (air drawn in on its suction side); also a box O2 signal "
+                   "lost, or a trace cell that never rose toward its range in the trace_settle_s after its valve "
+                   "opened on a purge from air (it isn't seeing the box)",
+                   "stop_execution (the layer is aborted and logged incomplete), EMOFF, keep argon flowing (with the "
+                   "loop: the blower off, the boost shut, the bleed on), SAFE_STOP", "-"),
     Code.O2_TIMEOUT: ("box O2 stays above o2_start_ppm for o2_hold_timeout_s before a layer, or the start-up purge "
                       "does not reach it within purge_timeout_s", "SAFE_STOP with argon flowing", "-"),
     Code.ROOM_O2_LOW: ("Macurco OX-6 relay (Pi input ROOM_O2_OK) or its 4-20 mA below 19.5 %",
                        "SAFE_STOP, argon valve request off, alarm; people leave the room",
-                       "the OX-6 relay is in series with the argon valve coil and closes it"),
+                       "the OX-6 relay is in series with the argon valve coil and closes it (and, with the loop "
+                       "fitted, K4 also feeds the blower relay's coil: the blower stops)"),
     Code.STAGE_FAULT: ("Zaber warning flags starting with F (FS stalled, FD driver disabled, FE limit error, FT twist, "
                        "FQ encoder, FM motor temperature, FV voltage, FF critical ...), a move that overruns its "
                        "planned time, or a position error > 0.05 mm after a move",
@@ -97,7 +103,8 @@ TABLE = {
     Code.BOX_AIR_HOT: ("box air > box_air_fault_C (holds between layers above box_air_hold_C)",
                        "stop_execution, EMOFF, SAFE_STOP", "-"),
     Code.IO_LINK_LOST: ("no reply from the Pi I/O node for 2 s", "stop_execution, EMOFF, stop stages, SAFE_STOP",
-                        "the Pi node's own watchdog drops HEAT_EN and the vibrator after 5 s without a request"),
+                        "the Pi node's own watchdog drops HEAT_EN, the vibrator, the LEDs and the blower after 5 s "
+                        "without a request"),
     Code.OPERATOR_STOP: ("stop button in the UI or Ctrl-C", "graceful: finish the layer then SAFE_STOP; abort: as "
                          "INTERLOCK_OPEN", "-"),
     Code.INTERNAL_ERROR: ("an exception from a device driver or the supervisor itself", "as INTERLOCK_OPEN", "-"),
@@ -112,6 +119,17 @@ TABLE = {
                        "nothing is loaded: before the purge the build doesn't start; at a layer, SAFE_STOP before the list",
                        "a beam on an aperture's edge heats it: the window-ring and beam-tube thermocouples (WINDOW_HOT, "
                        "STRAY_BEAM) and the bimetal switches that open the chain at stray_switch_C"),
+    Code.GAS_FLOW_LOST: ("recirculating loop only (Gas.loop, #426), from blower_spinup_s after the blower starts: the "
+                         "nozzle's differential-pressure switch (Pi LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, "
+                         "+2 mbar) open for flow_lost_s while the laser is armed, or for purge_flow_wait_s in the purge (the "
+                         "blower drives the trace O2 sample, so the purge can't be confirmed without it); a warning "
+                         "otherwise, and the make-up then rests on the bleed (the cell's reading is frozen)",
+                         "stop_execution, EMOFF, stop stages, blower off, make-up control off, bleed on, heaters off, "
+                         "SAFE_STOP: the box rests under argon at the vent's check valve (+5 mbar). In the purge the "
+                         "valves stay as they were",
+                         "BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar (a hose off, "
+                         "the lid open) or a room O2 alarm stops the blower, so it can't pull air in through the box; "
+                         "the passive relief caps the box pressure"),
 }
 
 
