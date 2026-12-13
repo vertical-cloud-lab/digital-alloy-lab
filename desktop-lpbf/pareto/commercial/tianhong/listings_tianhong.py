@@ -35,7 +35,7 @@ LISTINGS_TH = [
          seller_short="maker direct (Alibaba, FOB China)", mastrex_twin="MX100",
          location="CN", origin="CN", year=2026, hours=None, tested="new",
          price=18000, cur="USD", price_basis="from", includes=_TERMS,
-         laser_w=300, laser_n=1, spot_um=None, shape="round", bx=100, by=None, bz=80, o2_ppm=None,
+         laser_w=300, laser_n=1, spot_um=None, shape="round", bx=100, by=None, bz=80, o2_ppm=100,
          gas="N2 or Ar (maker: 保护气体 氮气/氩气)",
          supply="220 V (maker: 电力消耗 220V), 50 Hz in China; under 3 kW (DirectIndustry extract); no 120 V or 60 Hz "
                 "version published", supply_class="240V-1ph",
@@ -45,15 +45,16 @@ LISTINGS_TH = [
               _ALI + "LM-M100D-Litepiocreat-Dental-3D-Printer_10000024464694.html",
               _ALI + "Professional-LIMU-100DLite-Desktop-Metal-3d_1601406790842.html",
               "https://www.tianhonglaser.com/product/247.html", "https://en.tianhonglaser.com/product/233.html",
-              "https://www.made-in-china.com/showroom/101591"],
+              "https://www.tianhonglaser.com/news_1/24.html", "https://www.made-in-china.com/showroom/101591"],
          read="2026-12-13 03:43-03:50 UTC (this study, from the Actions runner)", status="datasheet",
-         read_rows="prices 11, 12, 14, 16, 31-33; maker 7, 19",
+         read_rows="prices 11, 12, 14, 16, 31-33; maker 7, 19, 67; lead 1, 2",
          notes=f"US$18,000 FOB for 1-3 units ({_cny(18000)} at the ECB rate of 2026-12-11), $17,000 for 4-5, $16,000 "
                "for 6 or more, on two of the maker's Alibaba listings; $20,000 for 1-2 on its 'LIMU-100DLite' listing, "
                "and $20,000 in a March 2026 aggregator capture. One price covers both build heights (Ø100 x 50 and "
                "Ø100 x 80 mm), so it is costed as a 'from' price. 'IPG Fiber Laser' (listing attribute); lead time 20 "
-               "days for 1-3 units (listing), 1-3 months (the maker's Made-in-China profile). 150 kg; the English page "
-               "gives 600 x 640 x 900 mm, as Mastrex's MX100 page does; the Chinese page gives 630 x 600 x 850 mm."),
+               "days for 1-3 units (listing), 1-3 months (the maker's Made-in-China profile). O2 <= 100 ppm (the maker's "
+               "2026-09-10 article on the 'LIMN 3D LM-M100D Lite'). 150 kg; the English page gives 600 x 640 x 900 "
+               "mm, as Mastrex's MX100 page does; the Chinese page gives 630 x 600 x 850 mm."),
     dict(id="N-TH-M100D", kind="new", make="Tianhong Laser (Suzhou)", model="LM-M100D, dental (300 W, Ø120 x 100 mm)",
          seller="Suzhou Tianhong Laser Co., Ltd. (the maker), its Alibaba.com store; the machine Mastrex sold as the MX120",
          seller_short="maker direct (Alibaba, FOB China)", mastrex_twin="MX120",
@@ -85,13 +86,14 @@ LISTINGS_TH = [
          src=[_ALI + "3d-Metal-Printer-TH-M150-Metal_1601349968123.html",
               _ALI_UK + "3d-Metal-Printer-TH-M150-Metal_1601349968123.html",
               _ALI + "Entry-Level-TH-M150-Mini-Laser_11000019722605.html",
-              "https://www.tianhonglaser.com/product/230.html"],
-         read="2026-12-13 03:43-03:50 UTC (this study, from the Actions runner)", status="datasheet",
-         read_rows="prices 8, 10, 28, 35; maker 9",
+              "https://www.tianhonglaser.com/product/230.html", "https://en.tianhonglaser.com/product/229.html"],
+         read="2026-12-13 03:43-04:02 UTC (this study, from the Actions runner)", status="datasheet",
+         read_rows="prices 8, 10, 28, 35; maker 9, 74",
          notes=f"US$25,000 FOB for 1-3 units ({_cny(25000)}), $23,000 for 4-5, $20,500 for 6 or more, on two of the "
                "maker's listings; lead time 30 days (listing). 'IPG光纤激光器' (listing attribute). The maker's page: "
-               "O2 <= 100 ppm, spot 50-100 um, 20-120 um layers, up to 20 cm3/h, 0.8 t. Mastrex lists its MX150 "
-               "(960 x 730 x 1790 mm, 800 kg) at $89,000."),
+               "O2 <= 100 ppm, spot 50-100 um, 20-120 um layers, up to 20 cm3/h, 0.8 t, 1000 x 730 x 1788 mm (the "
+               "English page: 960 x 730 x 1788 mm and a 200 W laser). Mastrex lists its MX150 (960 x 730 x 1790 mm, "
+               "800 kg) at $89,000."),
 ]
 
 # Mastrex's list prices for the twins (Oct 2026 catalog; the MX120 from the Apr 2026 catalog Tech-Labs hosts).
