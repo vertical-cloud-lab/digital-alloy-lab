@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [Design of a GRCop-42 Regeneratively Cooled Thrust Chamber Assembly and Feed System (AIAA R3 paper)](https://ntrs.nasa.gov/citations/20230002374) (University of Akron / NASA, 2023) | NTRS public release (student paper with NASA support; cited, no figure committed) | design text: 800 lbf at sea level, Pc 400 psia, MR 3.2, L* about 30 in, subsonic area ratio 2-5, truncated ideal contour nozzle, rectangular channels of varying width and height; Fig. 2 render |
+| S1 | [Design of a GRCop-42 Regeneratively Cooled Thrust Chamber Assembly and Feed System (AIAA R3 paper)](https://ntrs.nasa.gov/citations/20230002374) (University of Akron / NASA, 2023) | NTRS public release (student paper with NASA support; cited, no figure committed) | design text: 800 lbf at sea level, Pc 400 psia, MR 3.2, L* about 30 in, subsonic area ratio 2-5, truncated ideal contour nozzle, rectangular channels of varying width and height; Fig. 2 render; Fig. 4 CT slice of the printed chamber (52 coolant channels counted, evenly spaced) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -23,7 +23,9 @@ No third-party image that is not public domain or openly licensed is committed; 
 2. Throat from S1's Eq. 6 (At = F / (Pc Cf)) with Cf 1.45 (our estimate of the CEA value).
 3. Contraction ratio 3.0 (estimate in S1's range); barrel length solved for L* = 30 in on a 30 deg convergence with
    Rao throat radii; a truncated bell to area ratio 3.6.
-4. Channels, manifolds and flanges are plausible.
+4. 52 channels, counted in S1 Fig. 4's CT slice (evenly spaced, 6.9 deg apart), about 1.3 mm wide at the barrel
+   (scaled from the slice against the derived chamber radius); their height, the manifolds and the flanges are
+   plausible.
 
 ## Dimensions
 
@@ -47,8 +49,8 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `hot_wall` | 0.9 mm | est. | +-0.3 |
 | `chan_h` | 2 mm | est. | unknown |
 | `outer_wall` | 2 mm | est. | +-1 |
-| `chan_w_barrel` | 1.6 mm | est.: narrows to about 1.0 mm at the throat (S1: width and height varied) | unknown |
-| `chan_count` | 40 count | plausible, not published | unknown |
+| `chan_w_barrel` | 1.3 mm | S1 Fig. 4 CT slice: channels about 0.046 of the bore radius across (scaled from the derived chamber radius); narrows toward the throat (S1: width and height varied) | +-0.4 |
+| `chan_count` | 52 count | S1 Fig. 4 CT slice of the printed chamber: 52 channels counted, evenly spaced (6.9 deg) | exact (count) |
 | `manifold_w` | 10 mm | est. | +-4 |
 | `manifold_h` | 8 mm | est. | +-3 |
 | `fwd_flange_od` | 114.3 mm | est.: injector flange | +-0.75 in |
@@ -64,25 +66,26 @@ No third-party image that is not public domain or openly licensed is committed; 
 - throat 1.33 in (33.7 mm) from 800 lbf, 400 psia and Cf 1.45 (S1 Eq. 6)
 - barrel 234 mm for the stated L* of 30 in at a contraction ratio of 3.0
 - truncated ideal contour nozzle, regen channels of varying width and height (S1)
+- 52 evenly spaced coolant channels, counted in S1 Fig. 4's CT slice of the printed chamber
 
 ## Still guessed
 
 - contraction ratio (S1: between 2 and 5)
 - nozzle exit area ratio
-- channel count and sizes
-- **Plausible, not from evidence:** 40 rectangular channels (1.6 mm wide at the barrel, about 1.0 mm at the throat, 2 mm tall)
+- channel height and the width profile along the chamber
+- **Plausible, not from evidence:** the channels' rectangular section and 2 mm height (the count, 52, is from S1 Fig. 4; the 1.3 mm width is scaled from the CT slice)
 - **Plausible, not from evidence:** contraction ratio 3.0
 - **Plausible, not from evidence:** flange and manifold sizes
 - **Plausible, not from evidence:** the one-piece injector is not drawn
 
 ## Model and FT-1
 
-- Bounding box 114.4 × 114.5 × 308.7 mm, volume 385.1 cm³ (3388.6 g in GRCop-42 by handbook density; 1028.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 114.2 × 114.2 × 308.5 mm, volume 383.2 cm³ (3372.5 g in GRCop-42 by handbook density; 1023.2 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.109x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0963 (up axis x, height 114.19 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.109 (up axis y, height 114.25 mm)
   - D25 (24.8 mm, 15 mm tall): largest scale 0.0636 (up axis y, height 114.25 mm)
-- Fine features: smallest wall 0.0985 mm at 0.109 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.106 mm at 0.109 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
+- Fine features: smallest wall 0.0985 mm at 0.109 scale: BELOW FT-1's resolution (< 0.2 mm, est.); smallest channel/hole 0.78 mm full size: near FT-1's resolution (< 0.8 mm, est.); smallest channel/hole 0.0853 mm at 0.109 scale: BELOW FT-1's resolution (< 0.4 mm, est.)
 - Full-size section that fits: a 10 mm-tall slice of the throat wall (half the circumference) on the T3 plate
 
 ## Printing it on FT-1

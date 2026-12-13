@@ -16,7 +16,8 @@ S = [
            "University of Akron / NASA", "2023", "https://ntrs.nasa.gov/citations/20230002374",
            "NTRS public release (student paper with NASA support; cited, no figure committed)",
            "design text: 800 lbf at sea level, Pc 400 psia, MR 3.2, L* about 30 in, subsonic area ratio 2-5, truncated "
-           "ideal contour nozzle, rectangular channels of varying width and height; Fig. 2 render"),
+           "ideal contour nozzle, rectangular channels of varying width and height; Fig. 2 render; Fig. 4 CT slice "
+           "of the printed chamber (52 coolant channels counted, evenly spaced)"),
 ]
 d = {
     "thrust": Dim(800, "S1 (stated, sea level)", "nominal", unit="lbf"),
@@ -35,8 +36,10 @@ d = {
     "R2_over_Rt": Dim(1.5, "est.: Rao convention", "", unit="-"),
     "Rd_over_Rt": Dim(0.382, "est.: Rao convention", "", unit="-"),
     "hot_wall": Dim(0.9, "est.", "+-0.3"), "chan_h": Dim(2.0, "est.", "unknown"), "outer_wall": Dim(2.0, "est.", "+-1"),
-    "chan_w_barrel": Dim(1.6, "est.: narrows to about 1.0 mm at the throat (S1: width and height varied)", "unknown"),
-    "chan_count": Dim(40, "plausible, not published", "unknown", unit="count"),
+    "chan_w_barrel": Dim(1.3, "S1 Fig. 4 CT slice: channels about 0.046 of the bore radius across (scaled from the "
+                         "derived chamber radius); narrows toward the throat (S1: width and height varied)", "+-0.4"),
+    "chan_count": Dim(52, "S1 Fig. 4 CT slice of the printed chamber: 52 channels counted, evenly spaced (6.9 deg)",
+                      "exact (count)", unit="count"),
     "manifold_w": Dim(10.0, "est.", "+-4"), "manifold_h": Dim(8.0, "est.", "+-3"),
     "fwd_flange_od": Dim(4.5 * IN, "est.: injector flange", "+-0.75 in"),
     "fwd_flange_t": Dim(0.5 * IN, "est.", "+-0.2 in"),
@@ -240,12 +243,15 @@ part = Part(
                  "stated ranges; S1's Fig. 2 render has no scale.",
     sources=S,
     dims=d,
-    plausible=["40 rectangular channels (1.6 mm wide at the barrel, about 1.0 mm at the throat, 2 mm tall)",
+    plausible=["the channels' rectangular section and 2 mm height (the count, 52, is from S1 Fig. 4; the 1.3 mm "
+               "width is scaled from the CT slice)",
                "contraction ratio 3.0", "flange and manifold sizes", "the one-piece injector is not drawn"],
     pins_down=[f"throat {Dt / IN:.2f} in ({Dt:.1f} mm) from 800 lbf, 400 psia and Cf 1.45 (S1 Eq. 6)",
                f"barrel {Lc:.0f} mm for the stated L* of 30 in at a contraction ratio of {CR:.1f}",
-               "truncated ideal contour nozzle, regen channels of varying width and height (S1)"],
-    still_guessed=["contraction ratio (S1: between 2 and 5)", "nozzle exit area ratio", "channel count and sizes"],
+               "truncated ideal contour nozzle, regen channels of varying width and height (S1)",
+               "52 evenly spaced coolant channels, counted in S1 Fig. 4's CT slice of the printed chamber"],
+    still_guessed=["contraction ratio (S1: between 2 and 5)", "nozzle exit area ratio", "channel height and the "
+                   "width profile along the chamber"],
     min_wall=d["hot_wall"].value,
     min_hole=round(d["chan_w_barrel"].value * (Rt + 1.9) / (Rc + 1.9), 2),
     section_axis="y",
@@ -260,7 +266,9 @@ part = Part(
 2. Throat from S1's Eq. 6 (At = F / (Pc Cf)) with Cf 1.45 (our estimate of the CEA value).
 3. Contraction ratio 3.0 (estimate in S1's range); barrel length solved for L* = 30 in on a 30 deg convergence with
    Rao throat radii; a truncated bell to area ratio 3.6.
-4. Channels, manifolds and flanges are plausible.
+4. 52 channels, counted in S1 Fig. 4's CT slice (evenly spaced, 6.9 deg apart), about 1.3 mm wide at the barrel
+   (scaled from the slice against the derived chamber radius); their height, the manifolds and the flanges are
+   plausible.
 """,
     section_suggestion="a 10 mm-tall slice of the throat wall (half the circumference) on the T3 plate",
     print_note="""

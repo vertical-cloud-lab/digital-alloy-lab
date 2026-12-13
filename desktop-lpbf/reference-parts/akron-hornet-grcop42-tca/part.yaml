@@ -1,7 +1,7 @@
 slug: akron-hornet-grcop42-tca
 part: University of Akron HORNET 800 lbf N2O/ethanol regeneratively cooled thrust chamber (LPBF GRCop-42)
 catalog_id: akron-hornet-grcop42-tca
-generated_utc: '2026-12-13T05:18:01Z'
+generated_utc: '2026-12-13T08:36:48Z'
 fidelity:
   grade: D
   reason: thrust, chamber pressure, mixture ratio and L* are stated in S1 and give the throat and chamber volume;
@@ -19,7 +19,8 @@ sources:
     url: https://ntrs.nasa.gov/citations/20230002374
     license: NTRS public release (student paper with NASA support; cited, no figure committed)
     used_for: 'design text: 800 lbf at sea level, Pc 400 psia, MR 3.2, L* about 30 in, subsonic area ratio 2-5,
-      truncated ideal contour nozzle, rectangular channels of varying width and height; Fig. 2 render'
+      truncated ideal contour nozzle, rectangular channels of varying width and height; Fig. 2 render; Fig. 4 CT
+      slice of the printed chamber (52 coolant channels counted, evenly spaced)'
 dimensions:
   thrust:
     value: 800
@@ -113,15 +114,16 @@ dimensions:
     source: est.
     uncertainty: +-1
   chan_w_barrel:
-    value: 1.6
+    value: 1.3
     unit: mm
-    source: 'est.: narrows to about 1.0 mm at the throat (S1: width and height varied)'
-    uncertainty: unknown
+    source: 'S1 Fig. 4 CT slice: channels about 0.046 of the bore radius across (scaled from the derived chamber
+      radius); narrows toward the throat (S1: width and height varied)'
+    uncertainty: +-0.4
   chan_count:
-    value: 40
+    value: 52
     unit: count
-    source: plausible, not published
-    uncertainty: unknown
+    source: 'S1 Fig. 4 CT slice of the printed chamber: 52 channels counted, evenly spaced (6.9 deg)'
+    uncertainty: exact (count)
   manifold_w:
     value: 10.0
     unit: mm
@@ -168,7 +170,8 @@ dimensions:
     source: derived from the L* above on this contour
     uncertainty: follows L*
 plausible_features:
-- 40 rectangular channels (1.6 mm wide at the barrel, about 1.0 mm at the throat, 2 mm tall)
+- the channels' rectangular section and 2 mm height (the count, 52, is from S1 Fig. 4; the 1.3 mm width is scaled
+  from the CT slice)
 - contraction ratio 3.0
 - flange and manifold sizes
 - the one-piece injector is not drawn
@@ -176,20 +179,21 @@ pins_down:
 - throat 1.33 in (33.7 mm) from 800 lbf, 400 psia and Cf 1.45 (S1 Eq. 6)
 - barrel 234 mm for the stated L* of 30 in at a contraction ratio of 3.0
 - truncated ideal contour nozzle, regen channels of varying width and height (S1)
+- 52 evenly spaced coolant channels, counted in S1 Fig. 4's CT slice of the printed chamber
 still_guessed:
 - 'contraction ratio (S1: between 2 and 5)'
 - nozzle exit area ratio
-- channel count and sizes
+- channel height and the width profile along the chamber
 model:
   bbox_mm:
-  - 114.408
-  - 114.463
-  - 308.689
-  volume_mm3: 385070.2
+  - 114.192
+  - 114.246
+  - 308.482
+  volume_mm3: 383239.5
   valid_solid: true
-  mass_g_in_original_material: 3388.6
-  mass_g_in_AlSi10Mg: 1028.1
-  stl_triangles: 20666
+  mass_g_in_original_material: 3372.5
+  mass_g_in_AlSi10Mg: 1023.2
+  stl_triangles: 24170
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -219,7 +223,8 @@ ft1:
   best_scale: 0.1094
   fine_features:
   - 'smallest wall 0.0985 mm at 0.109 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.106 mm at 0.109 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.78 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.0853 mm at 0.109 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
   verdict: does not fit full size; best is 0.109x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: akron-hornet-grcop42-tca.step

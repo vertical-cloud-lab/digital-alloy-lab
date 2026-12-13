@@ -24,16 +24,22 @@ S = [
            "Fig. 1: SEP chassis with the CFRP strut truss and its nodes, people for scale (strut diameter estimate)"),
     Source("S3", "NASA's Psyche spacecraft chassis arrives at the agency's JPL (PIA24474)", "NASA/JPL-Caltech",
            "2021-03-28", "https://www.jpl.nasa.gov/images/pia24474-nasas-psyche-spacecraft-chassis-arrives-at-the-agencys-jpl/",
-           "NASA/JPL-Caltech image (cited only; page refused the runner)",
-           "SEP chassis built by Maxar Palo Alto: primary and secondary structure, about 80 % of the spacecraft's mass"),
+           "NASA/JPL-Caltech image (Caltech copyright; cited only, the photo is kept in the lab's private cache)",
+           "SEP chassis built by Maxar Palo Alto: primary and secondary structure, about 80 % of the spacecraft's mass; "
+           "the 4176 x 2784 px photo shows the chassis on the crane with the CFRP strut truss on its left: the "
+           "strut diameters are read off it against the bus face (S4)"),
+    Source("S4", "Psyche press kit: spacecraft", "NASA/JPL", "2023", "https://www.jpl.nasa.gov/press-kits/psyche/mission/spacecraft/",
+           "copyrighted, cited only (Caltech/JPL web text)",
+           "bus about 2.2 m wide and 2.4 m deep (stated): the scale for S3"),
 ]
 d = {
-    "strut_od": Dim(40.0, "S2 Fig. 1: struts about 8 px wide where a standing person is about 335 px (1.75 m, est.)",
-                    "+-15"),
+    "strut_od": Dim(42.0, "S3 photo: the truss's lower longeron is 14 px across at 3.0 mm/px, the scale of the bus "
+                    "face (800 px = 2.4 m, S4; if that face is the 2.2 m one, 39 mm); thin diagonals and verticals read "
+                    "8 px (24 mm); S2 Fig. 1 with people for scale gave about 40 mm", "+-6"),
     "tube_wall": Dim(2.0, "est.: CFRP strut wall", "+-1"),
     "bond_length": Dim(55.0, "est.: bonded spigot about 1.4 x the tube diameter", "+-20"),
     "spigot_wall": Dim(2.0, "est.: thin EBM spigot wall", "+-0.8"),
-    "collar_od": Dim(46.0, "est.: tube stop shoulder 3 mm proud of the strut", "+-5"),
+    "collar_od": Dim(48.0, "est.: tube stop shoulder 3 mm proud of the strut", "+-5"),
     "collar_len": Dim(6.0, "est.", "+-3"),
     "hub_radius": Dim(32.0, "est.: hub just large enough for four spigots to meet", "+-8"),
     "hub_cavity_r": Dim(22.0, "plausible: hollow hub (EBM powder escapes through the spigot bores)", "unknown"),
@@ -88,9 +94,10 @@ part = Part(
     material="Ti-6Al-4V",
     process="EBM",
     grade="D",
-    grade_reason="the role (nodes joining CFRP tubes of a strut truss), alloy and process are stated (S1, S2); the node "
-                 "geometry is not published, so this is a plausible 4-way node sized from the strut diameter read off a "
-                 "photo with people for scale (S2 Fig. 1).",
+    grade_reason="the role (nodes joining CFRP tubes of a strut truss), alloy and process are stated (S1, S2); the "
+                 "strut diameter it accepts (42 mm) is now scaled from NASA/JPL's photo of the chassis (S3) against "
+                 "the stated bus size (S4), with people in the frame as a cross-check; the node's own shape is not "
+                 "visible in any public photo, so the node stays a plausible 4-way design (grade D).",
     sources=S,
     dims=d,
     plausible=["the whole node shape: hub, four bonded spigots with tube-stop collars, a bolted pad and a hollow hub",
@@ -98,7 +105,9 @@ part = Part(
     pins_down=["Ti-6Al-4V, electron-beam powder bed fusion, Zenith Tecnica (Auckland) for Maxar (S1, S2)",
                "the nodes join carbon-composite tubes in the SEP chassis truss (S1, S2); flown on Psyche, launched "
                "2023-10-13",
-               "struts about 40 mm across (S2 Fig. 1, scaled from people; +-15 mm)"],
+               "struts about 42 mm across (lower longeron) and 24 mm (thin diagonals and verticals), scaled from the S3 "
+               "photo at 3.0 mm/px against the stated 2.4 m bus face (S4); the upper longeron reads 26 px (78 mm), "
+               "probably two tubes overlapping in the view"],
     still_guessed=["how many nodes and how many node types; their size and arms", "joint type (bonded spigot vs. "
                    "sleeve vs. clevis)", "wall thicknesses and the interface to the chassis panels"],
     min_wall=d["spigot_wall"].value,
@@ -111,17 +120,22 @@ part = Part(
          "several carbon-composite tubes and ties the truss to the chassis (S1, S2). Psyche launched on 2023-10-13.",
     method="""
 1. Role, alloy and process from S1 and S2 (text). No node dimension or drawing is published.
-2. Strut diameter about 40 mm, read off S2 Fig. 1 (struts about 8 px wide; a standing person about 335 px for an
-   assumed 1.75 m, at about the same depth): grade D, +-15 mm.
+2. Strut diameter from NASA/JPL's photo PIA24474 (S3, 4176 x 2784 px): the chassis face nearest the camera spans
+   800 px edge to edge and 680 px top to bottom; taken as the 2.4 m bus depth (S4; the face is wider than tall, so
+   the longer plan size), that is 3.0 mm/px (2.75 mm/px, 8 % smaller, if it is the 2.2 m width). The truss on the
+   chassis's left hangs at about the same depth: its lower longeron is 14 px (42 mm), thin diagonals and verticals
+   8 px (24 mm). Cross-check: people behind the chassis image at 5.4 mm/px and the person in front at 2.2 mm/px for
+   1.7 m, bracketing 3.0 mm/px. S2 Fig. 1 (people for scale) had given about 40 mm.
 3. A representative 4-way node is drawn: a hollow hub, four spigots sized to the tube bore (tube wall 2 mm assumed)
    with 55 mm bond lands and tube-stop collars, and a bolted pad. All of this is plausible, not evidence.
 """,
-    section_suggestion="one spigot with its collar and a 20 mm stub of hub (36 mm OD, 2 mm wall) standing upright on "
-                       "the D40 plate, cut to 15 mm tall",
+    section_suggestion="one spigot ring (38 mm OD, 2 mm wall) cut 11 mm tall, on the T3 plate (the 48 mm collar "
+                       "does not fit FT-1's beds at full size)",
     print_note="""
-The node is about 184 x 131 x 157 mm, so whole-part prints are about 0.1x (0.115x on the D40 plate). The useful full-size print is the
-bonded-joint geometry: a spigot ring (36 mm OD, 2 mm wall, collar 46 mm) cut 15 mm tall on the D40 plate, which
-checks a 2 mm thin wall and a collar overhang. EBM Ti-6Al-4V leaves a rough surface; a bond land would be machined.
+The node is about 190 x 135 x 160 mm, so whole-part prints are about 0.1x. The useful full-size print is the
+bonded-joint geometry: a spigot ring (38 mm OD, 2 mm wall) cut 11 mm tall on the T3 plate, which checks a 2 mm thin
+wall around a 34 mm bore; the 48 mm tube-stop collar does not fit any FT-1 bed at full size. EBM Ti-6Al-4V leaves a
+rough surface; a bond land would be machined.
 """,
 )
 

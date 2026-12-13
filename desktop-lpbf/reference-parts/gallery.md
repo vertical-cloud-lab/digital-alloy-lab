@@ -916,9 +916,9 @@ Sources: [S1](https://www.spacedaily.com/reports/Thrusters_with_additively_manuf
 
 [<img src="psyche-titanium-sep-chassis-nodes/render.png" width="640" alt="render of psyche-titanium-sep-chassis-nodes">](psyche-titanium-sep-chassis-nodes/RECONSTRUCTION.md)
 
-**Grade D** · EBM (electron-beam powder bed fusion) [S1][S2] · Ti-6Al-4V · 184 × 131 × 157 mm · FT-1: 0.11x on D40 · status: flown (Psyche launched 2023-10, est. from mission) · [`psyche-titanium-sep-chassis-nodes/`](psyche-titanium-sep-chassis-nodes/RECONSTRUCTION.md)
+**Grade D** · EBM (electron-beam powder bed fusion) [S1][S2] · Ti-6Al-4V · 185 × 132 × 157 mm · FT-1: 0.11x on D40 · status: flown (Psyche launched 2023-10, est. from mission) · [`psyche-titanium-sep-chassis-nodes/`](psyche-titanium-sep-chassis-nodes/RECONSTRUCTION.md)
 
-Sources: [S1](https://www.metal-am.com/additively-manufactured-titanium-components-on-nasas-psyche/) Additively manufactured titanium components on NASA's Psyche · [S2](https://zenithtecnica.com/zenith-tecnica-announces-manufacture-of-3d-printed-ti6al4v-hardware-with-maxar-space-systems-for-nasa-psyche-mission/) Zenith Tecnica announces manufacture of 3D printed Ti6Al4V hardware with Maxar Space Syste · [S3](https://www.jpl.nasa.gov/images/pia24474-nasas-psyche-spacecraft-chassis-arrives-at-the-agencys-jpl/) NASA's Psyche spacecraft chassis arrives at the agency's JPL (PIA24474)
+Sources: [S1](https://www.metal-am.com/additively-manufactured-titanium-components-on-nasas-psyche/) Additively manufactured titanium components on NASA's Psyche · [S2](https://zenithtecnica.com/zenith-tecnica-announces-manufacture-of-3d-printed-ti6al4v-hardware-with-maxar-space-systems-for-nasa-psyche-mission/) Zenith Tecnica announces manufacture of 3D printed Ti6Al4V hardware with Maxar Space Syste · [S3](https://www.jpl.nasa.gov/images/pia24474-nasas-psyche-spacecraft-chassis-arrives-at-the-agencys-jpl/) NASA's Psyche spacecraft chassis arrives at the agency's JPL (PIA24474) · [S4](https://www.jpl.nasa.gov/press-kits/psyche/mission/spacecraft/) Psyche press kit: spacecraft
 
 ### Airbus Eurostar Neo waveguide switch-assembly network (plausible two-layer WR-75 manifold)
 
