@@ -940,8 +940,8 @@ Where it is:
 - **Numbers for the eyewear and the fallback barriers:** [`day0/safety_kit.py`](day0/safety_kit.py).
 - **Drawings:** [`cad/ft_safety.py`](cad/ft_safety.py), in the CAD and the video's room model. Redrawn on
   2026-12-13 for the trimmed kit: the NOTICE sign at the strip doors, the three pairs of eyewear on a shelf inside,
-  and no barrier. [`img/video-room-safety.png`](img/video-room-safety.png) is the room model as rendered for #412,
-  with the lit sign and the dispenser.
+  and no barrier. [`img/video-room-safety.png`](img/video-room-safety.png) is the video's room model with the same
+  kit ([`video/room_still.py`](video/room_still.py)). Videos published before 2026-12-13 were not re-rendered.
 
 | Outside the strip doors | Inside, by the doors |
 |---|---|

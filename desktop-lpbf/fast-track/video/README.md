@@ -151,6 +151,7 @@ jumps, so the short-run limit applies: 14 % against 15 %, from that sliver). No 
 | [`render.py`](render.py) | pyvista offscreen frames (1440 x 1080), metadata and the audit record per chapter |
 | [`compose.py`](compose.py) | panel, captions, charts, progress bar; the H.264 MP4, stills and contact sheet |
 | [`audit.py`](audit.py) | the frame audit |
+| [`room_still.py`](room_still.py) | `../img/video-room-safety.png`: the room model with the safety kit as trimmed on 2026-12-13, from v3's room camera and `cad/ft_safety.py`'s two |
 
 ```bash
 cd desktop-lpbf/fast-track/video
