@@ -127,5 +127,23 @@ DUTY = {"hts": "8485.10.01.00", "parts": [
      "CBP CSMS # 69326983; 91 FR 47318 (import 6, 7, 11, 12)"),
 ]}
 
-# Direct-import costs commercial.py's basis doesn't carry: (item, low, expected, high, why). This study's estimates.
-EXTRAS = []
+# Direct-import costs commercial.py's basis doesn't carry: (item, low, expected, high, why). This study's estimates;
+# landed.py adds them, with commercial.py's contingency on top, to give a second all-in that options.csv doesn't carry.
+# They assume the maker has an FDA laser product report for the machine; README.md treats that as a condition.
+EXTRAS = [
+    ("The maker's engineer on site to commission it (air fare, hotel, visa, service days), on top of commercial.py's "
+     "install line", 0, 4000, 12000,
+     "The maker's listings offer online support only. Low: commissioning by video; high: two engineers, or a second "
+     "trip"),
+    ("A 60 Hz chiller and 60 Hz motors, ordered with the machine", 0, 500, 3000,
+     "China's grid is 50 Hz and the maker publishes 220 V only. Chiller makers sell 50 Hz and 60 Hz versions, chosen "
+     "at order; a 50 Hz single-phase motor may not start properly on 60 Hz"),
+    ("A 208-to-230 V buck-boost transformer, if CB 154's two-pole circuit is 208 V", 0, 800, 1500,
+     "A 208Y/120 V service gives 187-218 V at the outlet (ANSI C84.1 Range A, as PacifiCorp publishes it), up to 15 % "
+     "under the maker's 220 V"),
+    ("Spares bought with the machine (protective windows, recoater blades, filters, seals)", 500, 1500, 3000,
+     "No US stock or service center found for the maker; otherwise each part waits on air freight and a customs entry"),
+    ("Year-2 cover: the expected cost of a laser, scanner or controller fault in the second year, which Mastrex's "
+     "2-year warranty covers and the maker's 1-year warranty doesn't", 0, 1000, 8000,
+     "A part shipped from China by air, with about 40 % duty and a broker's entry; the weeks of downtime aren't costed"),
+]

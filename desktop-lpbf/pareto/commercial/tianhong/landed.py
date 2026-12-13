@@ -71,10 +71,6 @@ def main():
             out_rows.append(dict(case=oid, line=k + "_days", low=round(e[k][0]), exp=round(e[k][1]), high=round(e[k][2])))
         out_rows.append(dict(case=oid, line="first_print_weeks", low=round(e["first_wk"][0], 1),
                              exp=round(e["first_wk"][1], 1), high=round(e["first_wk"][2], 1)))
-    with open(OUT / "landed.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["case", "line", "low", "exp", "high"])
-        w.writeheader()
-        w.writerows(out_rows)
 
     # ---- the landed-cost table: price to dock, then the all-in, expected values with the low-high range
     head = "| Line | " + " | ".join(f"`{oid}`" for oid, *_ in cases) + " |"
@@ -82,6 +78,11 @@ def main():
            head, "|---|" + "---|" * len(cases)]
     for k in LINES:
         md.append(f"| {NAMES[k]} | " + " | ".join(money(e[k][1]) for *_, e in cases) + " |")
+    md.append("| Landed at CB 154's dock (machine, freight, duty and fees), low-high | " +
+              " | ".join(f"{money(sum(e[k][0] for k in ('machine', 'freight', 'imp')))}-"
+                         f"{money(sum(e[k][2] for k in ('machine', 'freight', 'imp')))}" for *_, e in cases) + " |")
+    md.append("| Landed at CB 154's dock, expected | " +
+              " | ".join(money(sum(e[k][1] for k in ("machine", "freight", "imp"))) for *_, e in cases) + " |")
     md.append("| All-in, low-high | " + " | ".join(f"{money(e['total'][0])}-{money(e['total'][2])}" for *_, e in cases)
               + " |")
     md.append("| Outside the total: field evaluation, exhaust run | " +
@@ -109,12 +110,19 @@ def main():
         md.append(f"| {name} | {money(lo)} | {money(ex)} | {money(hi)} | {why} |")
         tot = [tot[0] + lo, tot[1] + ex, tot[2] + hi]
     md.append(f"| Sum | {money(tot[0])} | {money(tot[1])} | {money(tot[2])} | |")
+    adjusted = {}
     for oid, label, r, mode, e in cases:
-        if r in LISTINGS_TH and mode == "air":
+        if r in LISTINGS_TH:
             adj = [e["total"][i] + tot[i] * (1 + e["cont_k"]) for i in range(3)]
-            md.append(f"\n`{oid}` with these items (and contingency on them): {money(adj[0])} / {money(adj[1])} / "
-                      f"{money(adj[2])}; the MX100 is {money(e_mx['total'][0])} / {money(e_mx['total'][1])} / "
-                      f"{money(e_mx['total'][2])}.")
+            adjusted[oid] = adj
+            out_rows.append(dict(case=oid, line="total_with_extras", low=round(adj[0]), exp=round(adj[1]),
+                                 high=round(adj[2])))
+            tw = MASTREX[r["mastrex_twin"]]
+            if mode == "air" and tw["id"]:
+                et = c.evaluate(BY_ID[tw["id"]])
+                md.append(f"\n`{oid}` with these items (and {e['cont_k']:.0%} contingency on them): {money(adj[0])} / "
+                          f"{money(adj[1])} / {money(adj[2])}; the Mastrex {r['mastrex_twin']} (`{tw['id']}`) is "
+                          f"{money(et['total'][0])} / {money(et['total'][1])} / {money(et['total'][2])}.")
 
     # ---- markup: Mastrex's list price against the maker's price and against landed cost
     md += ["", "Mastrex's list price against the maker's own price for the same machine (expected values):", ""]
@@ -125,13 +133,22 @@ def main():
             duty = p * c.IMPORT_RATE["CN"][1]
             fees = min(max(p * c.MPF[0], c.MPF[1]), c.MPF[2]) + c.BROKER[1]
             landed = p + duty + fees + e["freight"][1]
-            md.append(f"- `{r['id']}` ({r['model']}) against the Mastrex {r['mastrex_twin']} (${tw['price']:,.0f} "
-                      f"list): the maker asks {money(p)} FOB ({p * CNY_PER_USD:,.0f} CNY at the ECB rate of {ECB_DATE}), "
-                      f"so Mastrex's list is {tw['price'] / p:.2f} times it. Landed at CB 154's dock by air (40 % duty, "
-                      f"MPF, broker, freight) it is about {money(landed)}, which leaves {money(tw['price'] - landed)} "
-                      f"({(tw['price'] - landed) / tw['price']:.0%} of Mastrex's list) for Mastrex's US freight, install, "
-                      "training, warranty, support and margin, if Mastrex imports whole machines at the maker's "
-                      "one-unit price and the same duty.")
+            left = tw["price"] - landed
+            head = (f"- `{r['id']}` ({r['model']}) against the Mastrex {r['mastrex_twin']} (${tw['price']:,.0f} list): "
+                    f"the maker asks {money(p)} FOB ({p * CNY_PER_USD:,.0f} CNY at the ECB rate of {ECB_DATE}), so "
+                    f"Mastrex's list is {tw['price'] / p:.2f} times it. Landed at CB 154's dock by air (40 % duty, MPF, "
+                    f"broker, freight) the maker's one-unit price comes to about {money(landed)}, ")
+            if left >= 0:
+                md.append(head + f"which leaves {money(left)} ({left / tw['price']:.0%} of Mastrex's list) for "
+                          "Mastrex's US freight, install, training, warranty, support and margin, if Mastrex pays the "
+                          "maker's one-unit price and the same duty.")
+            else:
+                md.append(head + f"{money(-left)} more than Mastrex's list, so Mastrex buys for less than the maker's "
+                          "one-unit price, or set that list price before the 12.5 % duty of 2026-07-24.")
+    with open(OUT / "landed.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["case", "line", "low", "exp", "high"])
+        w.writeheader()
+        w.writerows(out_rows)
     (OUT / "landed.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
