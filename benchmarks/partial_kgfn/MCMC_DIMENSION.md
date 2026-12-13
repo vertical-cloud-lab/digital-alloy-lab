@@ -44,14 +44,15 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
    with the same 64 it ended 2.9 times higher. (e), the outer product, costs `M^K`; use it only to
    check the others on small DAGs.
 5. **Batches: MC pending points (`X_pending` with sequential greedy), with local starts for the
-   later greedy steps.** `greedy_batch_local_starts` keeps BoTorch's default search for a batch's
-   first point and adds, at every later step, raw samples near the best observed points and the
-   points already picked. With those starts, MC pending points tie fantasy models for EIFN at
-   0.6-0.8 times the compute, and match or beat them for pKGFN at 0.5-0.8 times. With BoTorch's
+   later greedy steps, are the simple default.** `greedy_batch_local_starts` keeps BoTorch's
+   default search for a batch's first point and adds, at every later step, raw samples near the
+   best observed points and the points already picked. With those starts, MC pending points tie
+   ORC's fantasy models (conditioned with the fitted noise) for EIFN at 0.6-0.8 times the
+   compute, and match or beat them for pKGFN at 0.5-0.8 times. With BoTorch's
    default starts alone, late EIFN batches missed the best region and MC pending points ended 6
    times higher than fantasy models at q = 4. MC pending points need no conditioning and no
    `fantasize()`, which SAAS models lack.
-6. **If you condition fantasy models, use `condition_noiseless`.** In GPyTorch 1.15.2,
+6. **Condition fantasy models exactly, with `condition_noiseless`.** In GPyTorch 1.15.2,
    `condition_on_observations(X, Y, noise=...)` on a GP with an inferred-noise likelihood (every
    SAAS GP) uses `noise` for the conditioned covariance but each draw's fitted noise for the mean,
    so the model does not pass through the values it was conditioned on (see below).
@@ -86,6 +87,21 @@ def acq_for(X_pending):                    # qLogEI of [x, X_pending]: MC pendin
 
 X_best = X[Y[:, -1].topk(4).indices]       # later steps also start near these and the picked points
 X_next = greedy_batch_local_starts(acq_for, bounds, q=4, X_best=X_best, seed=0)
+```
+
+For fantasy models instead (worth trying for EIFN at q = 4 and up; see step 3), only `acq_for`
+changes:
+
+```python
+import torch
+from benchmarks.partial_kgfn.mcmc_network import FantasyNetworkLogEI, fantasize_network
+
+def acq_for(X_pending):                    # q = 1 LogEI averaged over exactly conditioned fantasy networks
+    if X_pending is None:
+        return NetworkQLogEI(net, best_f=best_f, n_mc=64)
+    fm, s = fantasize_network(models, dag, active_input_indices, X_pending, num_fantasies=8)
+    incumbent = torch.maximum(torch.as_tensor(best_f), s[..., -1].max(dim=-1).values)
+    return FantasyNetworkLogEI(fm, dag, active_input_indices, best_f=incumbent, n_mc=64)
 ```
 
 `greedy_batch_local_starts` finds the first point with `optimize_acqf` (4 restarts, 128 raw
