@@ -236,11 +236,11 @@ rating, so (c), film on the strip doors, is not a Class 4 barrier. The numbers a
 [`safety-kit-numbers.md`](safety-kit-numbers.md) C and D. #412's proposal, the ten-panel Laservision ring at
 $7,000–12,500, stays in parts.csv as S9, at zero quantity, for the record.
 
-### 4.1 Live prices and stock (2026-12-13, 01:25–02:25 UTC)
+### 4.1 Live prices and stock (2026-12-13, 01:25–02:17 UTC)
 
 Read from the makers' own pages: Thorlabs, Ophir and Edmund Optics in a headless browser, Laser Safety Industries
 (LSI) from its store's product data, Newport and EKSMA as plain pages. LG1, EKSMA and Ophir were read twice, the
-second time at about 02:20. Prices are before tax and shipping. The S2, S9a, S9b and L9 lines of
+second time at 02:15–02:17. Prices are before tax and shipping. The S2, S9a, S9b and L9 lines of
 [`../parts.csv`](../parts.csv) carry these reads.
 
 | For | Item | Price | Stock as read | Notes |
