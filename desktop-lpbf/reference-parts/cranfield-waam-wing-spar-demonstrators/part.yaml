@@ -1,15 +1,17 @@
 slug: cranfield-waam-wing-spar-demonstrators
-part: Cranfield WAAM titanium wing spar demonstrator (1.2 m)
+part: Cranfield WAAM titanium wing spar demonstrator (1.2 m, BAE Systems design, 2014)
 catalog_id: cranfield-waam-wing-spar-demonstrators
-generated_utc: '2026-12-13T03:53:57Z'
+generated_utc: '2026-12-13T08:35:00Z'
 fidelity:
-  grade: D
-  reason: only the lengths (1.2 m titanium, over 2.5 m aluminum) are stated (S1); the I-section with ribs is a plausible
-    shape tuned to about 20 kg (S2, unverified).
+  grade: C
+  reason: the outline (straight lower flange, wavy upper flange tapering from about 160 to 105 mm deep, six stiffeners)
+    is scaled from a face-on photo of the spar on its substrate plate (S5) using the stated 1.2 m length; the wall
+    standoff (45 mm) and the 8 mm web left from the plate are estimates, chosen so the mass comes near the quoted
+    17 kg (S4).
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: WAAM (wire + arc DED)
-material: Ti-6Al-4V (titanium part); aluminum for the 2.5 m part (not drawn)
+material: Ti-6Al-4V
 sources:
   S1:
     title: WAAMMat
@@ -19,103 +21,139 @@ sources:
     license: copyrighted, cited only
     used_for: 'stated lengths: 1.2 m titanium and over 2.5 m aluminum demonstrators'
   S2:
-    title: Wire + Arc Additive Manufacturing (review) and WAAM3D article
-    org: Materials Science and Technology (Taylor & Francis); Metal AM magazine
+    title: Wire + Arc Additive Manufacturing (review)
+    org: Materials Science and Technology 32(7):641-647 (Cranfield University)
     date: '2016'
-    url: https://www.tandfonline.com/doi/full/10.1179/1743284715Y.0000000073
+    url: https://doi.org/10.1179/1743284715Y.0000000073
+    license: 'CC BY 4.0 (not reached: publisher, CORE and Cranfield''s repository refused the runner)'
+    used_for: 1.2 m, about 20 kg Ti-6Al-4V wing spar (via search summary, unverified)
+  S4:
+    title: 'Directed energy deposition (DED) process: state of the art'
+    org: International Journal of Precision Engineering and Manufacturing-Green Technology
+    date: '2021'
+    url: https://doi.org/10.1007/s40684-020-00302-7
     license: copyrighted, cited only
-    used_for: 1.2 m, 20 kg Ti-6Al-4V fast-jet wing spar (via search summary, unverified)
+    used_for: Ti-6Al-4V wing spar about 1.2 x 0.2 m and about 17 kg (as quoted in the catalog row; not reread here)
+  S5:
+    title: Research at Cranfield yields large scale 3D printing metal process
+    org: 3D Printing Industry
+    date: '2014-01-02'
+    url: https://3dprintingindustry.com/news/research-cranfield-yields-large-scale-3d-printing-metal-process-21754/
+    license: copyrighted, cited only
+    used_for: 'text: 1.2 m titanium spar section designed by BAE Systems engineers, WAAM, built in 37 hours; photo
+      (492 x 277 px) of the spar face-on on its substrate plate, from which the outline is scaled'
 dimensions:
   length:
     value: 1200.0
     unit: mm
-    source: S1 (stated 1.2 m)
+    source: S1, S5 (stated 1.2 m); 466 px in S5's photo
     uncertainty: +-30 mm
-  web_h:
-    value: 200.0
+    note: sets the photo scale, 2.58 mm/px
+  h_left:
+    value: 162.2
     unit: mm
-    source: est.
-    uncertainty: +-60 mm
-  web_t:
-    value: 6.0
+    source: S5 photo, 63 px from the lower flange's bottom to the upper flange's top at the left end
+    uncertainty: +-10 mm
+    note: S4 quotes about 0.2 m for the overall size (plate included, est.)
+  h_right:
+    value: 105.6
     unit: mm
-    source: est.
-    uncertainty: +-3 mm
+    source: S5 photo, 41 px at the right end (the spar tapers)
+    uncertainty: +-10 mm
   flange_w:
-    value: 100.0
+    value: 21
     unit: mm
-    source: est.
-    uncertainty: +-30 mm
-  flange_t:
-    value: 12.0
+    source: S5 photo, flanges about 8 px wide as deposited
+    uncertainty: +-40 %
+  stiff_w:
+    value: 15.0
     unit: mm
-    source: 'est.: tuned so mass is about 20 kg'
-    uncertainty: +-3 mm
-  rib_pitch:
-    value: 100.0
+    source: S5 photo, stiffeners about 6 px wide
+    uncertainty: +-40 %
+  n_stiff:
+    value: 6
+    unit: count
+    source: S5 photo
+    uncertainty: exact
+  standoff:
+    value: 45.0
     unit: mm
-    source: est.
-    uncertainty: +-40 mm
-  rib_t:
-    value: 6.0
+    source: 'est.: wall height off the plate, chosen so the mass comes near S4''s 17 kg'
+    uncertainty: +-15 mm
+  web_t:
+    value: 8.0
     unit: mm
-    source: est.
-    uncertainty: +-3 mm
-  rib_h:
-    value: 60.0
+    source: 'est.: the substrate plate kept as the web'
+    uncertainty: +-4 mm
+  top_profile:
+    value: '[(0.0, 162.2), (95.3, 164.8), (224.0, 157.1), (424.9, 131.3), (625.8, 144.2), (867.8, 131.3), (1022.3,
+      105.6), (1200.0, 105.6)]'
     unit: mm
-    source: est.
-    uncertainty: +-20 mm
+    source: S5 photo, upper flange top edge at 8 stations (x, z mm)
+    uncertainty: +-8 mm
+  model_mass:
+    value: 17.8
+    unit: kg
+    source: model volume x 4.43 g/cm3
+    uncertainty: +-30 %
+    note: S4 quotes about 17 kg, S2 (unverified) about 20 kg
 plausible_features:
-- 200 mm web, 100 mm flanges, stiffener ribs every 100 mm
-- the over-2.5 m aluminum spar is not drawn
+- 'the web: the substrate plate kept between the flanges, 8 mm thick'
+- 45 mm standoff of the deposited walls off the plate
+- square-ended stiffeners (the photo shows flared T ends)
+- the over-2.5 m aluminum demonstrator is not drawn
 pins_down:
-- 1.2 m length of the titanium demonstrator; about 20 kg reported
+- 1.2 m length (stated)
+- 'the outline in the plane of the plate: a straight lower flange, an upper flange that waves and tapers from about
+  160 mm deep at one end to about 105 mm at the other, and six stiffeners (S5 photo, +-10 mm)'
+- built as walls on a plate, in 37 hours, to a BAE Systems design (S5)
 still_guessed:
-- cross-section, rib layout, taper
+- wall standoff and web thickness
+- the machined final section
+- flange widths (+-40 %)
 model:
   bbox_mm:
   - 1200.0
-  - 100.0
-  - 200.0
-  volume_mm3: 4484160.0
+  - 53.0
+  - 164.936
+  volume_mm3: 4018831.3
   valid_solid: true
-  mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 11972.7
-  stl_triangles: 428
+  mass_g_in_original_material: 17803.4
+  mass_g_in_AlSi10Mg: 10730.3
+  stl_triangles: 760
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.09
+      scale: 0.0916
       up_axis: y
-      turn_deg: 0.0
+      turn_deg: 163.0
       footprint_mm:
-      - 1200.0
-      - 200.0
-      height_mm: 100.0
+      - 1178.44
+      - 505.96
+      height_mm: 53.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0297
+      scale: 0.0298
       up_axis: z
-      footprint_dia_mm: 1204.16
-      height_mm: 200.0
+      footprint_dia_mm: 1201.17
+      height_mm: 164.94
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0173
       up_axis: z
-      footprint_dia_mm: 1204.16
-      height_mm: 200.0
+      footprint_dia_mm: 1201.17
+      height_mm: 164.94
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.09
+  best_scale: 0.0916
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.09x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.0916x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: cranfield-waam-wing-spar-demonstrators.step
   stl: cranfield-waam-wing-spar-demonstrators.stl
   render: render.png
-section_suggestion: a 100 mm long, 1:5 scale spar section (20 mm flanges, 40 mm web) on the T3 plate; the full-size
-  web does not fit
+section_suggestion: a full-size 11 mm-tall slice of the spar's cross section at one stiffener (web, both flanges,
+  about 165 x 53 mm) cut to 104 mm, or one flange with the web, on the T3 plate

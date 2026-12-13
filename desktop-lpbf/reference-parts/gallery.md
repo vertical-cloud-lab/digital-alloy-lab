@@ -663,7 +663,7 @@ Sources: [S1](https://www.3dnatives.com/en/spacex-optimizes-raptor-3-dfam-3d-pri
 
 [<img src="akron-hornet-grcop42-tca/render.png" width="640" alt="render of akron-hornet-grcop42-tca">](akron-hornet-grcop42-tca/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · GRCop-42 · 114 × 114 × 309 mm · FT-1: 0.11x on D40 · status: development (2023) · [`akron-hornet-grcop42-tca/`](akron-hornet-grcop42-tca/RECONSTRUCTION.md)
+**Grade D** · LPBF · GRCop-42 · 114 × 114 × 308 mm · FT-1: 0.11x on D40 · status: development (2023) · [`akron-hornet-grcop42-tca/`](akron-hornet-grcop42-tca/RECONSTRUCTION.md)
 
 Sources: [S1](https://ntrs.nasa.gov/citations/20230002374) Design of a GRCop-42 Regeneratively Cooled Thrust Chamber Assembly and Feed System (AIAA R
 
