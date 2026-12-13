@@ -218,7 +218,7 @@ These are separate lines in parts.csv at zero quantity. The LSO picks one if it 
 
 | Option | What | parts.csv | Price | Stock and ordering | When it would be needed |
 |---|---|---|---:|---|---|
-| **Ceiling curtain** | A rated curtain across the strip doors on a ceiling track or rod: Thorlabs LPCP57B split curtain on about 3.2 m of track (two 1.6 m tracks and a connector; about $2,950), or a Laservision USA or Laser Safety Industries curtain and a rod (about $2,000). Two 1.45 × 2.13 m panels for a 4–6 × 7 ft door | S9a | $2,000–3,000 | Thorlabs' parts "Available Today"; LSI's 2,250 W/cm² curtain "In Stock", "Typically ships in 2.5 business days" (both 2026-12-13, §4.1); Laservision's not read. On a card | if the LSO wants a barrier for service. It makes the whole powder enclosure the controlled area during service, and it needs walls opaque at 1070 nm |
+| **Ceiling curtain** | A rated curtain across the strip doors on a ceiling track or rod: Thorlabs LPCP57B split curtain on about 3.2 m of track (two 1.6 m tracks and a connector; about $2,950), or a Laservision USA or Laser Safety Industries curtain and a rod (about $2,000). Two 1.45 × 2.13 m panels for a 4–6 × 7 ft door | S9a | $2,000–3,000 | Thorlabs' parts "Available Today"; LSI's 2,250 W/cm² curtain "In Stock", "Typically ships in 2.5 business days" (both 2026-12-13, §4.1); Laservision USA's 2,150 W/cm² curtain $959, stock not shown (2026-12-13, §4.1). On a card | if the LSO wants a barrier for service. It makes the whole powder enclosure the controlled area during service, and it needs walls opaque at 1070 nm |
 | **Newport PLSP-02** | MKS Newport portable barrier: 2 folding panels, 99 × 83 in. overall, 2,500 W/cm² for 100 s at 1050–1400 nm (1 mm beam) | S9b | $4,000 ($3,720 list; $4,047–4,197 with tax and shipping) | "5 Weeks" (read 2026-12-12 07:00 UTC). Over the card limit, so it needs a Workday requisition (10–14 working days) first. PLSP-03 (3 panels) is $4,550 and was "In Stock" | the same, screening just the bench. At the 40 W floor the collimated beam is 1,910 W/cm² equivalent, under its 2,500. Pick a curtain (S9a) of at least that rating: Laser Safety Industries' standard 575 W/cm² curtain doesn't hold it |
 | **Lit door sign** | Thorlabs LSS10 lightbox and LSS10D4 Class 4 DANGER sign outside the strip doors, lettered "LASER IN USE – DO NOT ENTER", switched by K5 on the G9SE's X1; its contact goes to the Pi's SIGN_LIT input | S7, S8 | $500 | LSS10 and LSS10D4 "Today" at Thorlabs (2026-12-12) | if the LSO wants a lit sign at doors that can't be locked. Set `Config.door_sign = True` in `ftctl`: the supervisor then won't arm with the sign dark (fault DOOR_SIGN_DARK). Without it, SIGN_LIT isn't read (`../control/README.md` §2.1) |
 | **Eyewear dispenser** | Uline H-4157 clear wall dispenser inside the doors | S12 | under $500 ($88) | "In stock, ships today" (2026-12-12) | the LSO's choice |
@@ -240,10 +240,10 @@ rating, so (c), film on the strip doors, is not a Class 4 barrier. The numbers a
 [`safety-kit-numbers.md`](safety-kit-numbers.md) C and D. #412's proposal, the ten-panel Laservision ring at
 $7,000–12,500, stays in parts.csv as S9, at zero quantity, for the record.
 
-### 4.1 Live prices and stock (2026-12-13, 01:25–02:17 UTC)
+### 4.1 Live prices and stock (2026-12-13, 01:25–02:52 UTC)
 
 Read from the makers' own pages: Thorlabs, Ophir and Edmund Optics in a headless browser, Laser Safety Industries
-(LSI) from its store's product data, Newport and EKSMA as plain pages. LG1, EKSMA and Ophir were read twice, the
+(LSI) from its store's product data, Newport, EKSMA and Laservision USA (at 02:52) as plain pages. LG1, EKSMA and Ophir were read twice, the
 second time at 02:15–02:17. Prices are before tax and shipping. The S2, S9a, S9b and L9 lines of
 [`../parts.csv`](../parts.csv) carry these reads.
 
@@ -254,6 +254,7 @@ second time at 02:15–02:17. Prices are before tax and shipping. The S2, S9a, S
 | S7 lit sign (option) | Thorlabs LSS10 lightbox and LSS10D4 sign | $436.15 + $29.92 | "Available Today" (both) | |
 | S9a curtain (option), Thorlabs | two LPCP57B panels (1.45 × 2.13 m), two LPCL16 tracks (1.6 m), an LPC12 connector, four LPC08 ceiling brackets, LPC05 end stops, LPC07 runners | about $2,950 (a panel is $1,254.47) | every part "Available Today" | EN 12254 D AB6 |
 | S9a curtain (option), LSI | two 2,250 W/cm² curtains, 60 × 84 in. (100-85-PNL-5'x7'-2250w-standard), and a rod | $1,898 and a rod | "In Stock"; "Typically ships in 2.5 business days" (a new product: 6 shipments so far) | 2,250 W/cm², 100 s, 1 mm beam, at 1,064 nm. LSI's 575 W/cm² curtain ($674) doesn't hold the 40 W case |
+| S9a curtain (option), Laservision USA | two triple-layered curtains, 58 × 96 in. (BC0.F5P02.5000), six grommets and hook-and-loop sides each, and a rod | $959 each ($1,918) and a rod | not shown ("Add to cart", no stock status) | 2,150 W/cm², 100 s, tested at 1,064 nm with a 1 mm beam: it holds the 40 W case (1,910 W/cm²). Its double layer (575 W/cm², $699) and single layer (425 W/cm², $509) don't |
 | S9b barrier (option) | MKS Newport PLSP-02 (PLSP-03) | $3,720 ($4,550) | not shown: the "Show" link gives nothing to an anonymous reader. On 2026-12-12: "5 Weeks" (PLSP-02), "In Stock" (PLSP-03) | 2,500 W/cm² |
 | Another barrier, not in parts.csv | LSI collapsible hardwall barrier (100-90-C10): one panel, 6 ft 6 in. or 10 ft 6 in. wide, 6 ft 7 in. high | $3,275 | "Typically ships in 10 business days" (median 9.5, 12 shipments in 3 months); freight, in a crate | 4,000 W/cm², 100 s, 1 mm beam, at 1,064 nm: the highest rating read, for less than the PLSP-02. $3,519 with tax, so a requisition too |
 | L9 beam dump | EKSMA 990-0820 | $376 | "Out of stock" (both reads) | the S2 gate's part |
