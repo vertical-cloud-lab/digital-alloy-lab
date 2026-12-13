@@ -1,0 +1,169 @@
+slug: bradford-comet-titanium-brackets
+part: 'Bradford Space Comet propulsion system titanium bracket (Materialise LPBF, four per unit): arm and end blocks
+  from two product photos, scale from the M3 counterbores'
+catalog_id: bradford-comet-titanium-brackets
+generated_utc: '2026-12-13T06:43:05Z'
+fidelity:
+  grade: C
+  reason: two clear product photos (S1) give the shape; the scale rests on reading the counterbores as M3 socket-head
+    seats (+-30 %), checked only loosely against the 10 x 10 cm Comet-1000 envelope (S2); the plan bend and the
+    hidden back face are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Materialise Metal Competence Center, Bremen)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Bradford Space: Comet propulsion system 3D printed brackets (case study)'
+    org: Materialise
+    date: '2023-08-20'
+    url: https://www.materialise.com/en/inspiration/cases/bradford-space-comet-propulsion-system-3d-printed-brackets
+    license: copyrighted, cited only (photos kept in the private cache)
+    used_for: 'front-view and oblique product photos of one bracket and a photo of a Comet unit with its brackets;
+      text: titanium, made in Bremen since 2021, four brackets per Comet, more than 25 Comet systems and more than
+      100 brackets in orbit, tested to NASA standards'
+  S2:
+    title: Performance and capabilities of the Comet water propulsion system (Space Propulsion 2022, paper 252)
+    org: Bradford Engineering
+    date: '2022'
+    url: https://static1.squarespace.com/static/603ed12be884730013401d7a/t/626bcf7265e32e1812caae98/1651490903933/SP2022_252+Performance+and+Capabilities+of+the+Comet+Water+Propulsion+System.pdf
+    license: 'copyrighted, cited only (not opened: the file returns 404 to the runner; quoted via a search summary)'
+    used_for: Comet-1000 envelope about 10 x 10 x 26 cm
+dimensions:
+  px:
+    value: 0.17
+    unit: mm/px
+    source: 'S1 front view: the boss counterbores (about 33 px) read as 5.6 mm M3 socket-head seats; this makes
+      the bracket about 100 mm long, one side of the 10 x 10 cm Comet-1000 envelope (S2)'
+    uncertainty: +-30 %
+  length:
+    value: 100.0
+    unit: mm
+    source: 'S1 front view: about 589 px end to end, x PX'
+    uncertainty: +-30 %
+  end_h:
+    value: 21.0
+    unit: mm
+    source: 'S1 front view: end blocks about 125 px tall'
+    uncertainty: +-30 %
+  arm_h:
+    value: 3.0
+    unit: mm
+    source: 'S1 front view: arm about 15-18 px deep at the middle'
+    uncertainty: +-1 mm
+  bar:
+    value: 3.0
+    unit: mm
+    source: 'S1 front view: bottom bar of the end blocks (est.)'
+    uncertainty: +-1 mm
+  depth:
+    value: 8.0
+    unit: mm
+    source: 'S1 oblique view: the arm is a flat strip a few times wider than it is deep (est.)'
+    uncertainty: +-3 mm
+  boss_od:
+    value: 9.4
+    unit: mm
+    source: 'S1 front view: about 55 px'
+    uncertainty: +-30 %
+  cbore:
+    value: 5.6
+    unit: mm
+    source: 'S1: counterbore about 33 px (M3 socket head)'
+    uncertainty: +-30 %
+  cbore_d:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1 mm
+  hole:
+    value: 3.4
+    unit: mm
+    source: 'est.: M3 clearance'
+    uncertainty: +-0.5 mm
+  pad_pitch:
+    value: 40.0
+    unit: mm
+    source: 'S1 front view: pads under the arm about 235 px apart'
+    uncertainty: +-30 %
+  pad_d:
+    value: 6.0
+    unit: mm
+    source: 'S1 front view: about 30 px wide (est.)'
+    uncertainty: +-2 mm
+  pad_h:
+    value: 1.8
+    unit: mm
+    source: 'S1 front view: about 10 px'
+    uncertainty: +-1 mm
+  pad_hole:
+    value: 2.5
+    unit: mm
+    source: 'est.: M3 tap drill in each pad'
+    uncertainty: +-0.5 mm
+  plan_angle:
+    value: 12.0
+    unit: deg
+    source: 'S1 oblique view: each half turned about 10-15 deg in plan (est.)'
+    uncertainty: +-6 deg
+plausible_features:
+- scale (+-30 %)
+- depth of the strip and end blocks
+- plan angle of the two halves
+- pad holes
+- alloy (S1 says titanium; Ti-6Al-4V assumed)
+pins_down:
+- a slender arm dipping between two triangulated end blocks, a protruding counterbored boss in each end block, two
+  small pads under the arm (S1 front view)
+- the halves angled in plan so the bracket wraps around the unit (S1 oblique view and the unit photo)
+- titanium, four per Comet unit, more than 100 in orbit (S1)
+still_guessed:
+- all dimensions within +-30 %
+- the windows' exact outline (drawn as triangles)
+- how the pads and bosses attach to the unit and the satellite
+model:
+  bbox_mm:
+  - 99.483
+  - 19.838
+  - 22.852
+  volume_mm3: 7331.5
+  valid_solid: true
+  mass_g_in_original_material: 32.5
+  mass_g_in_AlSi10Mg: 19.6
+  stl_triangles: 3686
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.5549
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 99.48
+      - 22.8
+      height_mm: 19.82
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3599
+      up_axis: z
+      footprint_dia_mm: 99.48
+      height_mm: 22.8
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2091
+      up_axis: z
+      footprint_dia_mm: 99.48
+      height_mm: 22.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.5549
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.555x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: bradford-comet-titanium-brackets.step
+  stl: bradford-comet-titanium-brackets.stl
+  render: render.png
+section_suggestion: one half of the bracket without the plan bend, lying on its side (about 50 x 23 x 10 mm, fits
+  the T3 plate full size)

@@ -1,0 +1,161 @@
+slug: lpbf-18-element-ku-band-feed-cluster
+part: Integrated 18-element Ku-band multibeam feed cluster (horns, side-coupled OMTs, routing) in one LPBF build
+catalog_id: lpbf-18-element-ku-band-feed-cluster
+generated_utc: '2026-12-13T06:41:27Z'
+fidelity:
+  grade: D
+  reason: 'the envelope (191 x 392 x 305 mm) and mass (about 2,270 g) are stated (S1), but the layout is not known
+    here: an 18-feed 3 x 6 grid fills the stated face exactly, so it is drawn with plausible horns, OMTs and straight
+    routing.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: How 3-D printing is changing RF/microwave components
+    org: IEEE Journal of Microwaves
+    date: '2023'
+    url: https://doi.org/10.1109/jmw.2023.3250343
+    license: CC BY 4.0 journal (figure not retrieved; cited only)
+    used_for: 'Fig. 18: 18-element Ku-band feed cluster, 191 x 392 x 305 mm, about 2,270 g, nearly 90 % lighter
+      than machined (row data; the PDF refused the runner)'
+dimensions:
+  env_w:
+    value: 191.0
+    unit: mm
+    source: S1 (stated envelope)
+    uncertainty: +-1
+  env_l:
+    value: 392.0
+    unit: mm
+    source: S1 (stated envelope)
+    uncertainty: +-1
+  env_h:
+    value: 305.0
+    unit: mm
+    source: S1 (stated envelope)
+    uncertainty: +-1
+  mass:
+    value: 2270.0
+    unit: g
+    source: S1 (stated, about)
+    uncertainty: +-5 %
+  grid:
+    value: 18
+    unit: count
+    source: 'plausible: 3 x 6 grid; at a 63.7 mm pitch it fills the stated 191 x 392 mm face exactly (191/3 = 63.7,
+      392/6 = 65.3)'
+    uncertainty: unknown
+  pitch_x:
+    value: 65.3
+    unit: mm
+    source: 'derived: 392 mm / 6'
+    uncertainty: +-2
+  pitch_y:
+    value: 63.7
+    unit: mm
+    source: 'derived: 191 mm / 3'
+    uncertainty: +-2
+  horn_aperture:
+    value: 58.0
+    unit: mm
+    source: 'est.: aperture inner diameter just inside the pitch (about 2.2 wavelengths at 11.7 GHz)'
+    uncertainty: +-5
+  horn_len:
+    value: 130.0
+    unit: mm
+    source: 'est.: smooth-wall horn length'
+    uncertainty: +-30
+  throat_dia:
+    value: 18.0
+    unit: mm
+    source: 'est.: circular waveguide carrying the Ku-band TE11 mode (cutoff 9.8 GHz)'
+    uncertainty: +-1.5
+  omt_len:
+    value: 60.0
+    unit: mm
+    source: 'est.: side-coupled OMT section'
+    uncertainty: +-15
+  wg_a:
+    value: 19.05
+    unit: mm
+    source: standard WR-75 (10-15 GHz), chosen from the band
+    uncertainty: +-0
+  wg_b:
+    value: 9.525
+    unit: mm
+    source: standard WR-75
+    uncertainty: +-0
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: printed aluminum waveguide wall, set so the model''s mass comes near the stated 2,270 g'
+    uncertainty: +-0.5
+  plate_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: aperture and back plates'
+    uncertainty: +-1
+plausible_features:
+- 3 x 6 grid
+- smooth-wall conical horns 58 mm across
+- side-coupled OMTs with one side arm and one in-line port each
+- straight WR-75 routing to a back plate
+- corner posts
+pins_down:
+- envelope 191 x 392 x 305 mm and about 2,270 g, nearly 90 % lighter than a machined equivalent (S1)
+- horns, side-coupling OMTs and waveguide routing printed as one part in an aluminum alloy (S1)
+- a 3 x 6 grid at 65.3 x 63.7 mm pitch matches the 392 x 191 mm face
+still_guessed:
+- the real feed arrangement (could be hexagonal or staggered)
+- horn type and size
+- OMT type, the routing paths and port positions
+- wall thickness
+model:
+  bbox_mm:
+  - 392.0
+  - 191.0
+  - 305.159
+  volume_mm3: 884214.3
+  valid_solid: true
+  mass_g_in_original_material: 2360.9
+  mass_g_in_AlSi10Mg: 2360.9
+  stl_triangles: 40100
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0576
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 392.0
+      - 305.0
+      height_mm: 191.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0721
+      up_axis: y
+      footprint_dia_mm: 496.68
+      height_mm: 191.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0477
+      up_axis: z
+      footprint_dia_mm: 436.06
+      height_mm: 305.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0721
+  fine_features:
+  - 'smallest wall 0.0721 mm at 0.0721 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.687 mm at 0.0721 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0721x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: lpbf-18-element-ku-band-feed-cluster.step
+  stl: lpbf-18-element-ku-band-feed-cluster.stl
+  render: render.png
+section_suggestion: one horn's throat-to-OMT junction (about 40 mm tall, 25 mm across) cut 11 mm tall on the T3
+  plate, or a 60 mm WR-75 bend

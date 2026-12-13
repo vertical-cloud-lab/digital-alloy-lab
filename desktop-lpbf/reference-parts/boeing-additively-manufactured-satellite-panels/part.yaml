@@ -1,0 +1,171 @@
+slug: boeing-additively-manufactured-satellite-panels
+part: 'Boeing additively manufactured satellite (US 11,827,389): printed base panel with tank interface ring and
+  four thruster-bracket rings'
+catalog_id: boeing-additively-manufactured-satellite-panels
+generated_utc: '2026-12-13T06:44:14Z'
+fidelity:
+  grade: C
+  reason: skin, wall, rib and ring thicknesses, the cavity depth range and the body width range are stated in S1
+    (B-level numbers); the plan layout (ring sizes and positions, raised corners, edge depth) is read off the patent's
+    oblique figures 9-10 (C).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: 'US 11,827,389 B2: Additively manufactured satellite'
+    org: The Boeing Company (USPTO; Google Patents)
+    date: '2023-11-28'
+    url: https://patents.google.com/patent/US11827389B2/en
+    license: US patent (public domain drawings)
+    used_for: body width 10-30 in, preferably 16-20 in; base panel skins, side walls and ribs about 0.08 in (0.05-0.125
+      in); ring portions 1.5-2x the skins; cavities taper to a maximum depth of 0.5-2 in; four cavities and four
+      ribs; central interface ring and four thruster-bracket rings in raised corners (FIGS. 9-12); radiator and
+      equipment panel numbers for context
+dimensions:
+  width:
+    value: 450.0
+    unit: mm
+    source: 'S1: main body ''between approximately 16-20 inches (400-500 millimeters) in width'' (stated range,
+      midpoint)'
+    uncertainty: +-50
+  skin:
+    value: 2.032
+    unit: mm
+    source: 'S1: inner skin, outer skin, side walls and ribs ''approximately 0.08 inches thick'' (stated)'
+    uncertainty: +-0.3
+  ring_wall:
+    value: 3.556
+    unit: mm
+    source: 'S1: annular portions and ring wall 1.5-2x the skin (stated range, 1.75x used)'
+    uncertainty: +-0.6
+  cavity_depth_max:
+    value: 31.75
+    unit: mm
+    source: 'S1: cavities taper to a maximum depth of 0.5-2 in (stated range, 1.25 in used)'
+    uncertainty: +-0.75 in
+  edge_depth:
+    value: 12.0
+    unit: mm
+    source: 'S1 FIG. 10: the convex outer skin meets the inner skin near the perimeter; edge depth about a third
+      of the maximum (scaled)'
+    uncertainty: +-6
+  side_wall_h:
+    value: 18.0
+    unit: mm
+    source: 'S1 FIGS. 9-10: side walls rise toward the interior about 0.04x the width (scaled)'
+    uncertainty: +-6
+  center_ring_id:
+    value: 180.0
+    unit: mm
+    source: 'S1 FIGS. 9-10: central opening about 0.40x the width (scaled from the oblique views)'
+    uncertainty: +-15 %
+  center_flange_od:
+    value: 252.00000000000003
+    unit: mm
+    source: 'S1 FIG. 9: annular portion about 0.56x the width (scaled)'
+    uncertainty: +-15 %
+  center_bolts:
+    value: 24
+    unit: count
+    source: 'S1 FIG. 9: about 24 fastener columns round the ring (counted, about)'
+    uncertainty: +-4
+  corner_ring_id:
+    value: 63.00000000000001
+    unit: mm
+    source: 'S1 FIGS. 9-10: thruster-bracket ring opening about 0.14x the width (scaled)'
+    uncertainty: +-20 %
+  corner_ring_od:
+    value: 90.0
+    unit: mm
+    source: S1 FIG. 9 (scaled)
+    uncertainty: +-20 %
+  corner_offset:
+    value: 162.0
+    unit: mm
+    source: 'S1 FIGS. 9-10: corner ring centers about 0.36x the width from the center along each axis (scaled)'
+    uncertainty: +-10 %
+  corner_raise:
+    value: 10.0
+    unit: mm
+    source: 'S1 FIG. 9: raised corner portions 522 (scaled)'
+    uncertainty: +-5
+  bolt_hole:
+    value: 4.5
+    unit: mm
+    source: 'est.: fastener holes (M4 clearance)'
+    uncertainty: +-1
+  side_holes_pitch:
+    value: 45.0
+    unit: mm
+    source: 'S1 FIG. 10: side-wall fastener holes about 10 per side (counted, about)'
+    uncertainty: +-10
+plausible_features:
+- the convex outer skin drawn as a square frustum
+- raised corners drawn as solid 10 mm pads (the patent's are raised skin)
+- fastener hole size and spacing
+- the exact width (450 mm, the midpoint of the preferred 400-500 mm)
+pins_down:
+- 'base panel: hollow double skin about 0.08 in (2 mm) thick, four interior cavities split by four planar ribs along
+  the arms of a cross-shaped convex outer skin, a central interface ring for the propellant tank and separation
+  system, four thruster-bracket interface rings in raised corners, side walls with fastener holes overlapping the
+  radiator panels (S1, FIGS. 9-12)'
+- ring wall and annular portions 1.5-2x the skin; cavities taper to 0.5-2 in deep (S1)
+- laser-sintered aluminum alloy panels; titanium alloy tank and thruster brackets (S1)
+still_guessed:
+- the satellite width within 400-500 mm
+- ring diameters and positions (scaled from oblique figures)
+- cavity shape, fastener columns and holes
+model:
+  bbox_mm:
+  - 450.0
+  - 450.0
+  - 56.893
+  volume_mm3: 1387423.4
+  valid_solid: true
+  mass_g_in_original_material: 3704.4
+  mass_g_in_AlSi10Mg: 3704.4
+  stl_triangles: 16490
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1044
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 450.0
+      - 450.0
+      height_mm: 49.75
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0563
+      up_axis: z
+      footprint_dia_mm: 636.4
+      height_mm: 49.75
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0333
+      up_axis: x
+      footprint_dia_mm: 451.0
+      height_mm: 450.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1044
+  fine_features:
+  - 'smallest wall 0.212 mm at 0.104 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.47 mm at 0.104 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.104x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: boeing-additively-manufactured-satellite-panels.step
+  stl: boeing-additively-manufactured-satellite-panels.stl
+  render: render.png
+section_suggestion: a 100 x 45 mm strip across the panel edge (2 mm skins, a rib and the side wall with two fastener
+  holes), cut 11 mm tall, on the T3 plate
+committed_images:
+- file: ref-us11827389-figs9-10.png
+  source: S1
+  license: US patent drawing (public domain)
+  shows: 'US 11,827,389 B2 sheet 7: FIGS. 9-10, the base panel from inside and outside'
