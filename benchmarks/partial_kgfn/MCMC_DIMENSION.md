@@ -308,6 +308,33 @@ greedy batch has at least `1 - 1/e = 0.632` of the best batch's qEI
 
 ![Greedy batch against the best batch](orc/figures/orc_wilson.png)
 
+## The options inside the BO loop, and SAASBO with 20 inputs (ORC)
+
+Step 2 compares the options on fixed models. On ORC each one drove whole runs at q = 1 (same designs
+and initial fits as step 3), next to two point-estimate node GPs: (d), the element-wise median of
+the same NUTS draws, and a MAP GP with the same Matern-5/2 ARD kernel and no NUTS. Options (b) and
+(c) change only how an acquisition propagates samples, so they were run for EIFN; pKGFN's fantasies
+need configurations. Final regret (geometric mean) and paired log10 regret against (a) at cost
+2240:
+
+| node GPs | EIFN, Manu (24 seeds) | pKGFN, Manu (48 seeds) | EIFN, 20 inputs (24 seeds) | pKGFN, 20 inputs (24 seeds) |
+|---|---|---|---|---|
+| (a) SAAS draws, aligned | 2.11e-05 | 3.57e-04 | 6.89e-04 | 3.54e-04 |
+| (b) one draw per MC sample | 6.14e-05, **+0.46 [+0.15, +0.81]** | | | |
+| (c) moment-matched | 4.20e-05, **+0.30 [+0.05, +0.55]** | | | |
+| (d) median point estimate | 2.08e-05, -0.00 [-0.31, +0.30] | 3.84e-04, +0.03 [-0.04, +0.12] | 6.67e-04, -0.01 [-0.47, +0.46] | 4.10e-04, +0.06 [-0.07, +0.19] |
+| MAP GP, no SAAS prior | 2.30e-05, +0.04 [-0.37, +0.47] | 6.26e-04, **+0.24 [+0.07, +0.44]** | 5.51e-03, **+0.90 [+0.28, +1.54]** | 5.58e-03, **+1.20 [+0.82, +1.59]** |
+
+![End-to-end BO at q = 1 with each option and point estimate](orc/figures/orc_bo_options_saasbo.png)
+
+- (b) used the same 64 MC samples as (a), one configuration each, so its acquisition saw 8 times
+  fewer network samples than (a)'s; step 2's "(b) matches (a) at equal cost" would give it 512.
+- (d) ended level with (a) everywhere. Midway it was 0.27 decades ahead for EIFN (cost 1260) and
+  0.12 behind for pKGFN (cost 1120) on Manu. It still runs NUTS, so it saves only acquisition
+  time: 0.83-0.97 times (a)'s compute.
+- The 20-input Manu adds 8 irrelevant inputs to each root node ([`orc/highdim.py`](orc/highdim.py)),
+  the usual SAASBO setting. There, the MAP GP is 8 and 16 times worse, while (d) still matches (a).
+
 ## Conditioning on noise-free fantasies: a GPyTorch cache bug
 
 PR 381's first fantasy-model method conditioned each node on noise-free fantasies with the node's
@@ -396,33 +423,6 @@ function.
   needs nothing special: each output has its own chain, so configuration `c` uses draw `c` of every
   output.
 
-## The options inside the BO loop, and SAASBO with 20 inputs (ORC)
-
-Step 2 compares the options on fixed models. On ORC each one drove whole runs at q = 1 (same designs
-and initial fits as step 3), next to two point-estimate node GPs: (d), the element-wise median of
-the same NUTS draws, and a MAP GP with the same Matern-5/2 ARD kernel and no NUTS. Options (b) and
-(c) change only how an acquisition propagates samples, so they were run for EIFN; pKGFN's fantasies
-need configurations. Final regret (geometric mean) and paired log10 regret against (a) at cost
-2240:
-
-| node GPs | EIFN, Manu (24 seeds) | pKGFN, Manu (48 seeds) | EIFN, 20 inputs (24 seeds) | pKGFN, 20 inputs (24 seeds) |
-|---|---|---|---|---|
-| (a) SAAS draws, aligned | 2.11e-05 | 3.57e-04 | 6.89e-04 | 3.54e-04 |
-| (b) one draw per MC sample | 6.14e-05, **+0.46 [+0.15, +0.81]** | | | |
-| (c) moment-matched | 4.20e-05, **+0.30 [+0.05, +0.55]** | | | |
-| (d) median point estimate | 2.08e-05, -0.00 [-0.31, +0.30] | 3.84e-04, +0.03 [-0.04, +0.12] | 6.67e-04, -0.01 [-0.47, +0.46] | 4.10e-04, +0.06 [-0.07, +0.19] |
-| MAP GP, no SAAS prior | 2.30e-05, +0.04 [-0.37, +0.47] | 6.26e-04, **+0.24 [+0.07, +0.44]** | 5.51e-03, **+0.90 [+0.28, +1.54]** | 5.58e-03, **+1.20 [+0.82, +1.59]** |
-
-![End-to-end BO at q = 1 with each option and point estimate](orc/figures/orc_bo_options_saasbo.png)
-
-- (b) used the same 64 MC samples as (a), one configuration each, so its acquisition saw 8 times
-  fewer network samples than (a)'s; step 2's "(b) matches (a) at equal cost" would give it 512.
-- (d) ended level with (a) everywhere. Midway it was 0.27 decades ahead for EIFN (cost 1260) and
-  0.12 behind for pKGFN (cost 1120) on Manu. It still runs NUTS, so it saves only acquisition
-  time: 0.83-0.97 times (a)'s compute.
-- The 20-input Manu adds 8 irrelevant inputs to each root node ([`orc/highdim.py`](orc/highdim.py)),
-  the usual SAASBO setting. There, the MAP GP is 8 and 16 times worse, while (d) still matches (a).
-
 ## Caveats
 
 - **One benchmark.** Manu has 4 nodes with one or two inputs each (20 inputs in the SAASBO
@@ -501,10 +501,9 @@ python -m benchmarks.partial_kgfn.mcmc_fixed_fantasy
 python -m pytest benchmarks/partial_kgfn/test_mcmc_network.py benchmarks/partial_kgfn/test_gp_network_fixes.py
 ```
 
-`--fantasy-noise fitted` reproduces the old conditioning: with it, the rerun's code reproduces
-ORC's recorded seed-0 picks exactly on the GitHub runner (both methods, two batches, NUTS refits
-included). On ORC, [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) runs the fixed method for all 48
-seeds at q = 2, 4 and 8.
+`--fantasy-noise fitted` reproduces the old conditioning. On ORC,
+[`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) runs the fixed method for all 48 seeds at q = 2, 4
+and 8.
 
 ## References
 
