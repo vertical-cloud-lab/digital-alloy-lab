@@ -45,11 +45,11 @@ for the machine BYU only assembles: [`../pareto/README.md`](../pareto/README.md)
 gate, with #412's kit in every bill), then function, then weeks, then price.
 
 - **Nothing meets either threshold.** No design that passes the gate reaches first print in 6 weeks (expected) or
-  costs under $35,000. The cheapest point is $77,500 all-in with CB 154's facility work apart, and the best low end
-  is 4.2 weeks.
+  costs under $35,000. The cheapest point is $63,500 all-in with CB 154's facility work apart ($77,500 before the
+  safety kit was trimmed on 2026-12-13), and the best low end is 4.2 weeks.
 - **The pick** once the requirements are applied is the used YLR-400 (L1), with Ø40 coupons and then the T3 bed for
-  three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $89,500 all-in ($99,000 with facility
-  work), first E8 bars at 6.7 weeks (4.7–15.1), and a function score of 0.97. Its Ø40 coupons, at about 6.2 weeks,
+  three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $75,500 all-in ($85,000 with facility
+  work; $89,500 and $99,000 before the trim), first E8 bars at 6.7 weeks (4.7–15.1), and a function score of 0.97. Its Ø40 coupons, at about 6.2 weeks,
   run on the drawn nozzle and are a shakedown, not the real part.
 - **Three holds tie at days 19.5–23.5:** Facilities' cooling tie-in, EKSMA's dump and the field evaluation. The
   barrier's purchase order was a fourth until the safety kit was trimmed on 2026-12-13. Pulled in together, with the
@@ -89,7 +89,8 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - **Powder, argon and room gear, unchanged:** respirators, a flame-resistant coat, bonding, non-sparking tools, a
     spill kit, storage, cylinder brackets, the O₂ bump test, lockout, first aid and an eyewash. CB 154 may already
     have the Class D extinguisher, the O₂ monitor, a qualifying vacuum, the eyewash and first aid; EHS is asked.
-  - **Cost:** FT-1 now comes to $55,000–89,000.
+  - **Cost:** FT-1 now comes to $48,500–78,000, with the trimmed kit and #408's and #409's lines (§3.8). With #412's
+    full kit, before those lines, it was $55,000–89,000.
 
 - **Fixturing and stability (#409, 2026-12-12)** ([`fixturing.md`](analysis/out/fea/fixturing.md)).
   - **The bench.** The machine now stands on a real bench, Global Industrial's 606987BL: 72 × 36 in., a 1-3/4 in.
@@ -143,10 +144,10 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
   - **Custom parts:** 41 kinds of piece to FT-1 on CAD v2 (47 with FT-1V's), every machined one programmed in
     FreeCAD CAM: **81–164 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
     guessed 25–40) ([`fab/`](fab/)). A separate review found fixes the programs needed before they run; round 3 made them, and the review's own hours for FT-1 on v2 are 107–137 h with a machinist. No honing, no vacuum seals, no 4th axis.
-  - **Cost:** **$55,000–89,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
-    digitizer) and FT-1T3's bed, **$48,000–80,000 without the monitoring set** (nearest $500, `out/summary.md`,
-    2026-12-12), against $70.5k–154.1k for PR 266's BOM. The safety kit (#412) is $15,500–25,500 of it. Before the kit,
-    FT-1 came to $42,500–67,500.
+  - **Cost:** **$48,500–78,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
+    digitizer) and FT-1T3's bed, **$41,500–69,000 without the monitoring set** (nearest $500, `out/summary.md`,
+    2026-12-13), against $70.5k–154.1k for PR 266's BOM. The safety kit is $7,500–11,500 of it, trimmed on 2026-12-13
+    from #412's $15,500–25,500 (§3.7a). Before #412's kit, FT-1 came to $42,500–67,500.
     Round 3, before FT-1T3, had $30.6k–49.8k; its rise was the shop time on v2's pieces.
   - **Time:** first tracks at 3.2–9.0 weeks, **first coupons at 4.2–11.0 weeks** and FT-1T3's first bars at
     4.6–12.0 weeks, with the shop giving 5–8 hours a working day. The shop, not the parts, sets the date, so how the stages are bought no longer matters. At 12 shop
