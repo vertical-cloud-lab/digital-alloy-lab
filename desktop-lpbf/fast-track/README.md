@@ -42,7 +42,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 
 The Pareto study on PR 294 puts the nine child runs, the 12-12 merges and the requirements audit (#401) on one front
 for the machine BYU only assembles: [`../pareto/README.md`](../pareto/README.md). It ranks safety first (the strict
-gate, with #412's kit in every bill), then function, then weeks, then price.
+gate, with the safety kit (#412, trimmed 2026-12-13) in every bill), then function, then weeks, then price.
 
 - **Nothing meets either threshold.** No design that passes the gate reaches first print in 6 weeks (expected) or
   costs under $35,000. The cheapest point is $63,500 all-in with CB 154's facility work apart ($77,500 before the
@@ -155,8 +155,9 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
     11 working days, every piece is ready when the build needs it: first coupons at 3.5 weeks at the expected hours,
     4.6 at the high ones** ([`fab/out/plan.md`](fab/out/plan.md)). One person gives 5.5 weeks.
 - **FT-0 is FT-1's first half:** the same optics, box and heated plate without the stages, spread by hand with a 48 mm
-  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $41,500–68,500** ($35,500–60,500
-  without monitoring, with #412's safety kit), and it is worth doing even if FT-1 follows, because it checks the used laser chain inside its
+  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $35,000–57,500** ($28,500–50,000
+  without monitoring, with the safety kit as trimmed on 2026-12-13; $41,500–68,500 with #412's full kit), and it is
+  worth doing even if FT-1 follows, because it checks the used laser chain inside its
   return windows.
 - **What FT-1 gives up**, all of which can come back later:
   - O₂ of 100–1000 ppm by flow purge, against PR 266's 1–10 ppm by pump-purge. The purge CFD on CAD v2 has the box at
@@ -966,8 +967,8 @@ Where it is:
   - S1's "first low-power marks" become S2's, on a burn plate inside the box;
   - an alignment burn, if the guide spot is faint, is made the same way;
   - the emission check on arrival becomes S2's first step, into the dump inside the box.
-- **What changed in the procedure.** The interlock drop is timed on the lid and the beam tube with the laser armed
-  and no emission. #412's open-path alignment at 30 W is dropped: nothing in the plan needs it.
+- **What changed in the procedure.** The interlock drop is timed on the lid and the beam tube with the laser's supply
+  on (LASER START) and emission off (EMOFF), not with `ftctl`'s `arm()`, which sends EMON. #412's open-path alignment at 30 W is dropped: nothing in the plan needs it.
 - **What service is now.** With the box open, it is guide laser only. The enclosure behind the strip doors is posted
   with the NOTICE sign during service, which is ANSI Z136.1's temporary controlled area for a Class 1 machine with an
   embedded Class 4 laser.
@@ -1018,12 +1019,15 @@ its relay box, and the dispenser. The rerun also picks up lines merged since 202
   X-LSM100B pair is $5,896). Buying the piston stage from
   Thorlabs instead (MTS50/M-Z8 + KDC101, $2,179.18, both "Available: Today") keeps the stage orders under $3,500. Its
   44 N vertical rating carries the rod only with one O-ring at about 10 % squeeze (structural FEA). FT-1V adds a PO to
-  Ideal Vacuum (~$9.5k). The trimmed safety kit (2026-12-13) needs no PO:
+  Ideal Vacuum (~$9.5k). The trimmed safety kit (2026-12-13) needs no PO of its own:
   - **Laservision USA**'s barrier, #412's one safety PO, is out of the kit. The fallback that would need one is
     Newport's PLSP-02 (S9b, $4,000 with tax), if the LSO picks it.
   - **Thorlabs**' own lines now come to about $2,500 (three pairs of eyewear, the NOTICE sign and the photodiode branch),
     under the card limit. With #412's six pairs and the lit sign they were about $3,500 and needed a PO. If the
     monitoring lights (MON2) also come from Thorlabs at their high price, the order goes over again.
+  - **McMaster**'s safety lines (the S3 extinguisher, and the S20 vacuum at up to $3,190 if the room's doesn't
+    qualify) go with McMaster's other lines, below. Buy S20 on its own card order, as the Pareto does, so that it
+    doesn't push a McMaster order over the limit.
 
   **At the high end McMaster's lines now come to about $5,500–6,500** (stock, the four-post frame,
   fittings, HEPA, extinguisher, and $3,000 for a dust vacuum if the room's doesn't qualify), over the $3,500 PCard limit: they fall naturally into orders days apart (S1's frame and

@@ -33,8 +33,9 @@ network (PR 266's `drafts/pr294-changes.md` §1). Nobody has been contacted.
 **Ask for:**
 - the registration form;
 - the SOP template;
-- whether they will treat the closed machine as Class 1 in operation;
-- the alignment rules;
+- whether they will treat the closed machine as Class 1 in operation, and which measurement they want to accept it
+  (meter, positions, power);
+- the service rules: with the box open, the guide laser only (#412 asked for alignment rules at up to 30 W);
 - the eyewear;
 - the training;
 - whether the room needs to be a controlled area;
@@ -47,7 +48,7 @@ network (PR 266's `drafts/pr294-changes.md` §1). Nobody has been contacted.
     eyewear worn and the NOTICE sign posted?
   - **The eyewear.** Three pairs of LG1 (OD 7+, EN 207 D LB6 at 1070 nm), for two operators and the LSO.
   - **Signs.** Is the NOTICE sign at the strip doors enough, or do they want the lit door sign (S7, S8)? What
-    wording, and a sign on CB 154's own door too?
+    wording, and a sign on CB 154's own door too? Do they supply the machine's labels?
   - **Interlock proof.** Timing the lid and beam-tube switches with the laser's supply on and emission off (EMOFF).
   - **S1 with the loops open.** At S1 the chain isn't built, so the laser's interlock loops stay open, with no
     jumpers. If the guide laser needs the loops made, how do they want S1 run? We'd wait for the chain.

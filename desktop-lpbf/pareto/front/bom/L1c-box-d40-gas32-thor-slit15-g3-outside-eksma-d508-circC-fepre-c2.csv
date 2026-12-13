@@ -43,7 +43,7 @@ M3,"Moving hopper's bought parts: QFF-130DHVZ-12290 vibration motor, 4 x 3/32 in
 H5,"Second heater zone (plate and well block controlled apart): SOLO SL4848-VR-D, Crydom D1D20 SSR, heat sink",AutomationDirect,1,256.36,276.36,FT-1,quote,lean FT-1,"parts.csv H5: fetched ($143.00 + $93.36, control research) + estimate (heat sink)"
 E7,"120 mm box fan: ebm-papst 4414 F (24 VDC, 7.4 W, 170 m3/h) with an LZ30-4 finger guard and a bent 2 mm 5052 bracket (thi",Digi-Key,1,53.7,75.0,FT-1,quote,lean FT-1,parts.csv E7: fetched (Digi-Key) + estimate (bracket)
 S10,"NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors: a Class 1 laser system with an embedded Class 4 laser; service ",Thorlabs,1.0,29.92,29.92,FT-0,quote,safety kit (#412),parts.csv S10: fetched (Thorlabs)
-S11,"Posted procedures and authorized-user list: two-pocket acrylic wall holder for letter sheets, under the lit sign",Uline,1.0,20.0,60.0,FT-0,quote,safety kit (#412),parts.csv S11: estimate
+S11,"Posted procedures and authorized-user list: two-pocket acrylic wall holder for letter sheets, by the NOTICE sign",Uline,1.0,20.0,60.0,FT-0,quote,safety kit (#412),parts.csv S11: estimate
 S13,"Half-facepiece respirator, 3M 6502QL (medium; size at the fit test)",Uline,2.0,86.0,86.0,FT-0,quote,safety kit (#412),parts.csv S13: fetched (Uline)
 S14,"P100 particulate filters, 3M 2091, 2 per pack",Uline,3.0,45.0,45.0,FT-0,quote,safety kit (#412),parts.csv S14: fetched (Uline)
 S15,"Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antistatic)",Global Industrial,2.0,259.9,259.9,FT-0,quote,safety kit (#412),parts.csv S15: fetched (Global Industrial)

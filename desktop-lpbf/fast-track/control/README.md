@@ -279,7 +279,7 @@ on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
 - **Gas:** the room monitor's alarm relay holds K4, and K4 feeds both argon valves, so a room O₂ alarm closes the
   argon with no software involved.
 - **Lit door sign (#412; optional since 2026-12-13):** a Thorlabs LSS10 lightbox with a Class 4 DANGER sign lettered
-  "LASER IN USE – DO NOT ENTER", outside CB 154's strip doors (`../day0/safety-equipment.md` §3). The machine is
+  "LASER IN USE – DO NOT ENTER", outside CB 154's strip doors (`../day0/safety-equipment.md` §4). The machine is
   Class 1 in operation, so the sign is the LSO's option (parts.csv S7, S8, at zero quantity); the default kit has the
   NOTICE sign S10 at the doors instead. If it is fitted, wire it as below and set `Config.door_sign = True`; without
   it, K5 and SIGN_LIT are left out and the supervisor doesn't read SIGN_LIT (`tests/test_faults.py`,

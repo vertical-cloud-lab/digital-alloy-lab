@@ -454,7 +454,7 @@ block, the T3 plates and the Ø25 set, so the beds' critical path runs through X
 |---|---|---|
 | §4, Purchasing: can eBay go on a BYU card? | the used chain | day 0–1 (otherwise a Workday requisition, turnaround not published) |
 | §4, the laser's seller: hours, cooling, collimator, back-reflection | buying M6860 | day 0 |
-| §1, the LSO: registration, SOP, eyewear, training, and agreement that every step above the guide laser runs in the closed box (no controlled area for service; `day0/safety-equipment.md`) | S2's first light, the laser's first emission (in the closed box) | end of week 2 |
+| §1, the LSO: registration, SOP, eyewear, training, and agreement that every step above the guide laser runs in the closed box (service with the box open is guide laser only, in a temporary controlled area posted with the NOTICE sign, and no barrier; `day0/safety-equipment.md`) | S2's first light, the laser's first emission (in the closed box) | end of week 2 |
 | §3, Physical Facilities: 208/240 V 15 A two-pole circuit (and a chiller circuit if water-cooled) | the laser's emission check | end of week 2 |
 | §2, EHS and the Fire Marshal: O₂ alarm, argon storage, cylinders | first argon flow | week 3 |
 | §2, EHS and the Fire Marshal: DHA, SOPs, the AM permit, UL 2011 or field evaluation, Class D, respirators | first powder | week 4 |

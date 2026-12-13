@@ -505,9 +505,10 @@ cools the scan head and the dump. Which 120 V circuit the laser uses is still fo
   room, not price. The air-cooled YLR-300-AC needs only a CW-5000DI recirculator for the head and dump.
 - **The safety kit (#412, PR 419; trimmed for a sealed Class 1 machine on 2026-12-13)** is in every point's bill:
   three pairs of eyewear, the NOTICE sign at the strip doors, powder handling, bonding, respirators, storage, labels
-  and the room items CB 154 may already have, priced $0 to new (S2, S10, S11 and S13–S28). The service barrier (S9),
-  the lit door sign (S7, S8) and the eyewear dispenser (S12) are options the LSO can ask for: `FRONT_BARRIER` and
-  `FRONT_DOOR_SIGN` below. The gate reads the kit from the bill, and a
+  and the room items CB 154 may already have, priced $0 to new (S2, S10, S11 and S13–S28). #412's barrier ring (S9)
+  is out. The LSO can ask for a fallback barrier (S9a, a ceiling curtain, or S9b, Newport's PLSP-02) or the lit door
+  sign (S7, S8): `FRONT_BARRIER` and `FRONT_DOOR_SIGN` below. The eyewear dispenser (S12) is an option with no
+  switch. The gate reads the kit from the bill, and a
   design missing any of it fails. The kit replaces five of the gate's own add-on rows, so nothing is counted twice.
 - **The cabinet table (#408, PR 420)** is in every point (C6b). Its H2c shelf for FT-0's LRS-350-24 is left out,
   because the lean build runs H2b's 600 W supply from FT-0 on (`ftlib.py`).
