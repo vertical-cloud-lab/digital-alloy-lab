@@ -1,13 +1,15 @@
 slug: nasa-meta4-lox-methane-chamber
 part: NASA MSFC META4 4K lbf LOX/methane regeneratively cooled chamber (LPBF GRCop-84, two sections, bolted joint)
 catalog_id: nasa-meta4-lox-methane-chamber
-generated_utc: '2026-12-13T05:24:26Z'
+generated_utc: '2026-12-13T08:10:58Z'
 fidelity:
-  grade: D
-  reason: only the injector-end bore (about 6 in) and the thrust class are stated; the throat follows from an assumed
-    350 psia (MET1's stated value), L* and nozzle are typical values, and the channel layout, manifolds and flanges
-    are plausible, arranged as S1/S2 describe (two sections, bolted mid joint, split-ring crossover, aft inlet manifold,
-    forward flange).
+  grade: C
+  reason: 'the exterior (overall length, waisted barrel section, joint flanges, neck, aft flange, flange diameters,
+    bolt counts) is scaled from NASA''s photo of units #1 and #2 (S1 Fig. 15), with the scale set by the bore (5.71
+    in, from the stated 4 in META4X4 bore being 30 % smaller; ''close to 6 in'' in S2) plus an estimated 5.5 mm
+    wall stack at the barrel waist (+-5 %); the throat follows from the stated 4K lbf and the stated nominal 285
+    psig (S1 Fig. 16) with an estimated Cf; the throat position, exit size and convergence are read from the photos;
+    channels and manifold cavities are plausible.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -20,8 +22,9 @@ sources:
     date: '2018'
     url: https://ntrs.nasa.gov/citations/20180006344
     license: US-gov public domain
-    used_for: Table 1 (MET1 Dc 3 in at 350 psia); Table 2 hot-fire record (PG055, PH135, PI051); META4, META4X4
-      and MET1 design text; Figs. 14-17
+    used_for: 'Table 1 (PF037 Methane 4K injector: 40 swirl-coax elements, Pc 175-335 psia); Table 2 hot-fire record;
+      META4X4 ''chamber diameter reduced by 30%''; Fig. 15 photo of units #1 and #2 (proportions); Fig. 16 ''Nominal
+      Pc = 285 psig''; Fig. 14 aft flange'
   S2:
     title: Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid Rocket
       Engine Applications (AIAA-2017-4670)
@@ -30,7 +33,24 @@ sources:
     url: https://ntrs.nasa.gov/citations/20170008950
     license: US-gov public domain
     used_for: 'META4 text: injector-end inner diameter close to 6 in, META4x4 4 in; two printed sections; aft inlet
-      manifold with welded closeout; forward open manifold and welded copper flange; Fig. 20'
+      manifold with welded closeout; forward open manifold and welded copper flange; Fig. 20 (aft end on TS115)'
+  S3:
+    title: Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid Rocket
+      Engine Applications (JPC 2017 slides)
+    org: NASA MSFC
+    date: '2017-07-10'
+    url: https://ntrs.nasa.gov/citations/20170008942
+    license: US-gov public domain
+    used_for: 'slide 10: ''Full length - 4K-lbf thrust methane chamber'' photo (aft flange and throat neck of unit
+      #1)'
+  S4:
+    title: Performance and Stability Analyses of Rocket Thrust Chambers with Oxygen/Methane Propellants (JPC 2010)
+    org: NASA MSFC
+    date: '2010-07-25'
+    url: https://ntrs.nasa.gov/citations/20100034924
+    license: US-gov public domain
+    used_for: MSFC's in-house 28- and 40-element LOX/LCH4 swirl-coax injectors ran in 5.66 in diameter combustor
+      hardware (the 'available, high performance injector' of S2)
 dimensions:
   thrust:
     value: 4000
@@ -38,55 +58,173 @@ dimensions:
     source: 'S1/S2: 4K lbf class (stated)'
     uncertainty: nominal
   Dc:
-    value: 152.39999999999998
+    value: 145.1
     unit: mm
-    source: 'S2: ''inner diameter of the META4 chamber at the injector end is close to 6 in'' (stated)'
-    uncertainty: +-0.25 in
+    source: 'S1: META4X4 has a 4 in bore and a chamber diameter ''reduced by 30%'' from META4, so 4 / 0.7 = 5.71
+      in; S2: ''close to 6 in''; S4: MSFC''s 40-element LOX/LCH4 injectors ran in 5.66 in hardware (derived from
+      stated numbers)'
+    uncertainty: +-0.1 in
+    note: S1 Table 1 lists 6.6 in for the PF037 Methane 4K injector, which contradicts both statements; read as
+      a misprint of 5.66
   pc:
-    value: 350
+    value: 300
     unit: psia
-    source: 'est.: the scaled-down MET1 runs at 350 psia (S1 Table 1, stated); META4 assumed the same'
-    uncertainty: +-30 %
+    source: 'S1 Fig. 16: ''Nominal Pc = 285 psig'' on META4 #2, so about 300 psia (stated); throttled to 150 psig'
+    uncertainty: +-5
   cf:
-    value: 1.45
+    value: 1.4
     unit: '-'
-    source: 'est.: sea-level test, short bell'
-    uncertainty: +-0.08
+    source: 'est.: sea-level test with a short nozzle (area ratio about 2.5)'
+    uncertainty: +-0.06
   Dt:
-    value: 80.46
+    value: 88.4
     unit: mm
-    source: 'derived: At = F / (Cf Pc)'
-    uncertainty: +-17 % (from Pc)
-  Lstar:
-    value: 1016.0
+    source: 'derived: At = F / (Cf Pc) from the stated thrust class and nominal Pc'
+    uncertainty: +-5 % (from Cf)
+  mm_per_px:
+    value: 0.761
+    unit: mm/px
+    source: 'S1 Fig. 15 (unit #2), scale set by the barrel waist = bore + 2 x wall stack'
+    uncertainty: +-5 %
+  waist_px:
+    value: 205
+    unit: px
+    source: 'S1 Fig. 15, unit #2: barrel exterior at its waist (measured)'
+    uncertainty: +-6 px
+  wall_stack:
+    value: 5.5
     unit: mm
-    source: 'est.: typical LOX/CH4 L*'
-    uncertainty: 35-50 in
-  eps:
-    value: 3.0
+    source: 'est.: 1 mm hot wall + 2.5 mm channel + 2 mm outer wall at the barrel waist'
+    uncertainty: +-1.5
+  persp:
+    value: 1.035
     unit: '-'
-    source: 'est.: short sea-level nozzle on the printed chamber (photos S1 Figs. 14-16)'
-    uncertainty: +-1
-  bell_theta_n:
-    value: 28.0
-    unit: deg
-    source: est.
-    uncertainty: ''
-  bell_theta_e:
+    source: 'S1 Fig. 15: camera about 15 deg above the units (top-face ellipses about 0.26 of their width), so heights
+      are divided by cos 15 deg'
+    uncertainty: +-0.02
+  L_overall:
+    value: 410.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: forward flange top to aft flange bottom, 550 px, less about 25 mm of flange top
+      faces seen from above (scaled)'
+    uncertainty: +-25
+  fwd_flange_od:
+    value: 279.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: forward flange / separate fuel manifold ring, 366 px (scaled)'
+    uncertainty: +-6 %
+  fwd_flange_t:
+    value: 20.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: knurled copper ring 25 px (scaled)'
+    uncertainty: +-5
+  skin_r:
+    value: 91 / 82 / 78 / 85 / 99
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: barrel exterior radius at z 20, 60, 100, 140, 175 mm (240, 215, 205, 225, 260
+      px, scaled); the barrel section is waisted'
+    uncertainty: +-5 %
+  joint_z:
+    value: 210.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: bolted joint plane between the copper (barrel-side) and dark (throat-side) flanges
+      (scaled)'
+    uncertainty: +-15
+  joint_flange_od:
+    value: 245.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: 322 px (scaled)'
+    uncertainty: +-6 %
+  joint_flange_t:
+    value: 35.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: copper flange side 45 px (scaled); holds the crossover manifold'
+    uncertainty: +-6
+  joint_flange2_t:
     value: 12.0
-    unit: deg
-    source: est.
-    uncertainty: ''
-  bell_len_frac:
-    value: 0.8
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: dark flange below it, 15 px (scaled)'
+    uncertainty: +-4
+  joint_bolts:
+    value: 16
+    unit: count
+    source: 'S1 Fig. 15, unit #2: 8 bolt heads on the visible half (counted)'
+    uncertainty: +-2
+  joint_bc:
+    value: 225.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: bolt heads span about 296 px (scaled)'
+    uncertainty: +-12
+  joint_hole:
+    value: 7.1
+    unit: mm
+    source: 'est.: 1/4 in bolts (heads about 12 px)'
+    uncertainty: +-2
+  sleeve_r:
+    value: 80.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: brass-colored ring below the joint, 210 px (scaled)'
+    uncertainty: +-5 %
+  sleeve_len:
+    value: 51.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: 65 px (scaled)'
+    uncertainty: +-6
+  neck_r_aft:
+    value: 63.5
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: neck where it enters the aft flange, 167 px (scaled)'
+    uncertainty: +-5 %
+  aft_flange_od:
+    value: 236.0
+    unit: mm
+    source: 'S1 Fig. 15, units #1 and #2: aft flange (stands on the table), 310 px (scaled)'
+    uncertainty: +-6 %
+  aft_flange_t:
+    value: 43.0
+    unit: mm
+    source: 'S1 Fig. 15, unit #2: cylindrical side 55 px (scaled); conical back face above it'
+    uncertainty: +-6
+  aft_cone_len:
+    value: 37.0
+    unit: mm
+    source: 'S1 Fig. 15 / S2 Fig. 20: conical back face from the neck to the flange rim (scaled, corrected for the
+      view from above)'
+    uncertainty: +-10
+  aft_bolts:
+    value: 12
+    unit: count
+    source: 'S1 Fig. 14 and S2 Fig. 20: 12 bolt holes on the aft flange face; S1 Fig. 15: 12 oval openings where
+      they break out on the conical back face (counted)'
+    uncertainty: exact
+  aft_bc_frac:
+    value: 0.88
     unit: '-'
-    source: 'est.: 80 % bell'
-    uncertainty: ''
+    source: 'S2 Fig. 20 / S1 Fig. 14: bolt circle about 0.88-0.92 of the aft flange OD (measured)'
+    uncertainty: +-0.04
+  aft_hole:
+    value: 16.0
+    unit: mm
+    source: 'S1 Fig. 15: openings about 20 px wide (scaled)'
+    uncertainty: +-3
+  De:
+    value: 142.0
+    unit: mm
+    source: 'S2 Fig. 20 / S1 Fig. 14: exit opening about 0.6 of the aft flange OD (0.57 across, 0.69 along the oblique
+      view; scaled)'
+    uncertainty: +-10 %
+  z_throat:
+    value: 334.0
+    unit: mm
+    source: 'S1 Fig. 15: just inside the aft flange, aft of the neck (the neck''s exterior at the flange rim is
+      still about 127 mm across); scaled position'
+    uncertainty: +-15
   conv_half_angle:
-    value: 30.0
+    value: 25.0
     unit: deg
-    source: 'est.: typical; the NASA photos show a short, steep convergence'
-    uncertainty: +-5 deg
+    source: 'est.: the neck exterior tapers at about 18 deg in S1 Fig. 15; a 25 deg wall fits inside it with the
+      channel stack'
+    uncertainty: +-7 deg
   R1_over_Rt:
     value: 1.0
     unit: '-'
@@ -102,150 +240,115 @@ dimensions:
     unit: '-'
     source: 'est.: Rao convention'
     uncertainty: ''
+  bell_theta_n:
+    value: 28.0
+    unit: deg
+    source: est.
+    uncertainty: ''
+  bell_theta_e:
+    value: 14.0
+    unit: deg
+    source: est.
+    uncertainty: ''
   hot_wall:
     value: 1.0
     unit: mm
     source: est.
     uncertainty: +-0.3
   chan_h:
-    value: 3.0
+    value: 2.5
     unit: mm
     source: est.
     uncertainty: unknown
-  outer_wall:
-    value: 3.0
-    unit: mm
-    source: est.
-    uncertainty: +-1
   chan_w_barrel:
     value: 2.2
     unit: mm
-    source: 'est.: narrows by the radius ratio to about 1.3 mm at the throat'
+    source: 'est.: narrows by the radius ratio to about 1.4 mm at the throat'
     uncertainty: unknown
   chan_count:
     value: 96
     unit: count
     source: plausible, not published
     uncertainty: unknown
-  manifold_w:
-    value: 16.0
-    unit: mm
-    source: est.
-    uncertainty: +-5
-  manifold_h:
-    value: 12.0
-    unit: mm
-    source: est.
-    uncertainty: +-4
-  fwd_flange_od:
-    value: 228.6
-    unit: mm
-    source: 'est.: welded copper flange with the injector bolt pattern (S2)'
-    uncertainty: +-1 in
-  fwd_flange_t:
-    value: 22.86
-    unit: mm
-    source: est.
-    uncertainty: +-0.3 in
-  aft_flange_od:
-    value: 199.4
-    unit: mm
-    source: 'est.: aft inlet-manifold closeout ring, exit OD + 30 mm'
-    uncertainty: +-10
-  aft_flange_t:
-    value: 12.0
-    unit: mm
-    source: est.
-    uncertainty: +-4
-  joint_flange_od:
-    value: 215.89999999999998
-    unit: mm
-    source: 'est.: bolted/sealed mid-section joint of META4 #2 (S1)'
-    uncertainty: +-1 in
-  joint_flange_t:
-    value: 15.239999999999998
-    unit: mm
-    source: est.
-    uncertainty: +-0.2 in
-  bolts:
-    value: 16
-    unit: count
-    source: est.
-    uncertainty: +-4
-  bolt_hole:
-    value: 10.413999999999998
-    unit: mm
-    source: 'est.: 3/8 in bolts'
-    uncertainty: ''
   L_cyl:
-    value: 230.3
+    value: 248.7
     unit: mm
-    source: derived from the L* above on this contour
-    uncertainty: follows L*
-  joint_z:
-    value: 142.8
-    unit: mm
-    source: 'est.: joint between the barrel section and the throat section, where the split-ring manifold crosses
-      the coolant over (S1)'
-    uncertainty: +-20 %
+    source: 'derived: barrel length that puts the throat at the scaled position'
+    uncertainty: +-20
+  Lstar:
+    value: 32.2
+    unit: in
+    source: 'derived from this contour (check: typical LOX/CH4 values are 30-50 in)'
+    uncertainty: +-15 %
 plausible_features:
-- 96 channels (2.2 mm wide at the barrel, about 1.3 mm at the throat, 3 mm tall, 1 mm hot wall)
-- manifold sections and bosses; flange sizes and bolt counts
-- nozzle area ratio 3 and bell shape
-- S2's 'unique coolant channel features' (flow restrictions that kept the two-phase methane stable) are not drawn
+- 96 channels (2.2 mm wide at the barrel, about 1.4 mm at the throat, 2.5 mm tall, 1 mm hot wall), run straight
+  through the joint plane
+- 'manifold cavities: forward open manifold, crossover at the joint, aft inlet manifold (positions only)'
+- bell contour of the short nozzle
+- S2's 'unique coolant channel features' (restrictions that kept the two-phase methane stable) are not drawn
+- 'the separate forward fuel manifold of unit #2 is drawn as one ring with the forward flange'
 pins_down:
-- bore 6 in; with 350 psia and Cf 1.45 the throat is 3.17 in (contraction ratio 3.59)
-- barrel 230 mm for L* 40 in; overall 408 mm, which is why it was printed in two sections on the Concept Laser M1/M2
-  (S2)
+- bore 5.71 in; nominal Pc 285 psig with 4,000 lbf and Cf 1.40 gives a 3.48 in throat (contraction ratio 2.69)
+- overall about 410 mm on the photo; barrel 249 mm to the convergence; L* 32 in; exit about 142 mm (area ratio 2.6),
+  a short sea-level test nozzle inside the aft flange
+- two printed sections joined at a bolted 16-bolt flange pair about half way along (S1 Fig. 15)
 - coolant (liquid methane) enters an aft manifold, crosses over at the mid-section joint and leaves at the forward
   end into the injector (S1, S2)
 still_guessed:
-- chamber pressure, so the throat (+-17 %)
-- all lengths (L*)
+- Cf, so the throat (+-5 %)
+- the wall stack that sets the photo scale (+-1.5 mm, so +-2 % on every scaled size)
+- throat position and convergence angle (hidden inside the neck and aft flange)
 - channel count and sizes
+- bolt sizes
 model:
   bbox_mm:
-  - 228.817
-  - 228.925
-  - 407.927
-  volume_mm3: 2127603.1
+  - 278.735
+  - 278.868
+  - 410.0
+  volume_mm3: 5121927.5
   valid_solid: true
-  mass_g_in_original_material: 18744.2
-  mass_g_in_AlSi10Mg: 5680.7
-  stl_triangles: 53664
+  mass_g_in_original_material: 45124.2
+  mass_g_in_AlSi10Mg: 13675.5
+  stl_triangles: 41750
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0482
+      scale: 0.0395
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 228.49
-      - 407.52
-      height_mm: 228.38
+      - 278.87
+      - 410.0
+      height_mm: 278.74
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0657
+      scale: 0.0538
       up_axis: x
-      footprint_dia_mm: 460.54
-      height_mm: 228.38
+      footprint_dia_mm: 484.75
+      height_mm: 278.74
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0452
+      scale: 0.0429
       up_axis: y
-      footprint_dia_mm: 460.5
-      height_mm: 228.49
+      footprint_dia_mm: 484.7
+      height_mm: 278.87
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.0657
+  best_scale: 0.0538
   fine_features:
-  - 'smallest wall 0.0657 mm at 0.0657 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  - 'smallest channel/hole 0.0782 mm at 0.0657 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
-  verdict: does not fit full size; best is 0.0657x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.0538 mm at 0.0538 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0737 mm at 0.0538 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0538x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: nasa-meta4-lox-methane-chamber.step
   stl: nasa-meta4-lox-methane-chamber.stl
   render: render.png
 section_suggestion: a 10 mm-tall slice of the throat section wall (about 100 mm of arc) on the T3 plate
+committed_images:
+- file: ref-ntrs-20180006344-fig15-units.jpg
+  source: S1
+  license: US-gov public domain
+  shows: 'S1 Fig. 15: META4 units #1 (welded joint) and #2 (bolted joint) standing on their aft flanges; the photo
+    the exterior is scaled from'
