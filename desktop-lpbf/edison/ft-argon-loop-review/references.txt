@@ -1,0 +1,77 @@
+1. (baroutaji2023theinfluenceof pages 1-2): Ahmad Baroutaji, Arun Arjunan, James Beal, John Robinson, and Julio Coroado. The influence of atmospheric oxygen content on the mechanical properties of selectively laser melted alsi10mg tpms-based lattice. Materials, 16:430, Jan 2023. URL: https://doi.org/10.3390/ma16010430, doi:10.3390/ma16010430. This article has 37 citations.
+
+2. (baroutaji2023theinfluenceof pages 11-12): Ahmad Baroutaji, Arun Arjunan, James Beal, John Robinson, and Julio Coroado. The influence of atmospheric oxygen content on the mechanical properties of selectively laser melted alsi10mg tpms-based lattice. Materials, 16:430, Jan 2023. URL: https://doi.org/10.3390/ma16010430, doi:10.3390/ma16010430. This article has 37 citations.
+
+3. (pauzon2021tailoredprocessgasesa pages 58-63): CNG Pauzon. Tailored process gases for laser powder bed fusion. Unknown journal, 2021.
+
+4. (schwerz2024reductionofoxygen pages 1-3): Claudia Schwerz, Johan Moverare, Alain Kung, Benjamin A. Bircher, Dmitri Riabov, and Lars Nyborg. Reduction of oxygen content in laser powder bed fusion process atmosphere – effects on stochastic defect formation and mechanical properties. Journal of Materials Research and Technology, 30:4667-4681, May 2024. URL: https://doi.org/10.1016/j.jmrt.2024.04.177, doi:10.1016/j.jmrt.2024.04.177. This article has 9 citations and is from a peer-reviewed journal.
+
+5. (cauwenbergh2019reducinghydrogenpores pages 4-6): P Van Cauwenbergh. Reducing hydrogen pores and blisters by novel strategies and tailored heat treatments for laser powder bed fusion of alsi7mg0. 6. Unknown journal, 2019.
+
+6. (US20230356330A1 pages 44-45): Benyamin Buller. Three-dimensional printing. Patent (US), 2023.
+
+7. (pack1969aversatileinert pages 4-5): J. G. Pack and G. G. Libowitz. A versatile, inert atmosphere vacuum glove box. Review of Scientific Instruments, 40:414-419, Mar 1969. URL: https://doi.org/10.1063/1.1683961, doi:10.1063/1.1683961. This article has 10 citations and is from a peer-reviewed journal.
+
+8. (zimmermann2026handbookofestablishing pages 6-7): Sascha Jan Zimmermann, René Gustus, Lienhard Wegewitz, and Wolfgang Maus‐Friedrichs. Handbook of establishing and maintaining oxygen‐free atmospheres. Advanced Engineering Materials, Apr 2026. URL: https://doi.org/10.1002/adem.202502572, doi:10.1002/adem.202502572. This article has 1 citations and is from a peer-reviewed journal.
+
+9. (reijonen2020ontheeffect pages 4-5): Joni Reijonen, Alejandro Revuelta, Tuomas Riipinen, Kimmo Ruusuvuori, and Pasi Puukko. On the effect of shielding gas flow on porosity and melt pool geometry in laser powder bed fusion additive manufacturing. Additive Manufacturing, 32:101030, Mar 2020. URL: https://doi.org/10.1016/j.addma.2019.101030, doi:10.1016/j.addma.2019.101030. This article has 289 citations and is from a highest quality peer-reviewed journal.
+
+10. (reijonen2020ontheeffect pages 5-6): Joni Reijonen, Alejandro Revuelta, Tuomas Riipinen, Kimmo Ruusuvuori, and Pasi Puukko. On the effect of shielding gas flow on porosity and melt pool geometry in laser powder bed fusion additive manufacturing. Additive Manufacturing, 32:101030, Mar 2020. URL: https://doi.org/10.1016/j.addma.2019.101030, doi:10.1016/j.addma.2019.101030. This article has 289 citations and is from a highest quality peer-reviewed journal.
+
+11. (anwar2026acloserlook pages 12-15): Tasrif Ul Anwar and Nadia Kouraytem. A closer look at shielding gas in laser powder bed fusion: a review. Journal of Physics: Materials, 9(1):012003, Jan 2026. URL: https://doi.org/10.1088/2515-7639/ae2a70, doi:10.1088/2515-7639/ae2a70. This article has 1 citations.
+
+12. (weaver2021inertgasflow pages 12-15): Jordan S Weaver, Alec Schlenoff, David C Deisenroth, and Shawn P Moylan. Inert gas flow speed measurements in laser powder bed fusion additive manufacturing. ArXiv, Oct 2021. URL: https://doi.org/10.6028/nist.ams.100-43, doi:10.6028/nist.ams.100-43. This article has 37 citations.
+
+13. (pauzon2021tailoredprocessgases pages 26-29): CNG Pauzon. Tailored process gases for laser powder bed fusion. Unknown journal, 2021.
+
+14. (pauzon2021tailoredprocessgasesa pages 26-29): CNG Pauzon. Tailored process gases for laser powder bed fusion. Unknown journal, 2021.
+
+15. (pauzon2021tailoredprocessgasesa pages 23-26): CNG Pauzon. Tailored process gases for laser powder bed fusion. Unknown journal, 2021.
+
+16. (pauzon2021tailoredprocessgases pages 23-26): CNG Pauzon. Tailored process gases for laser powder bed fusion. Unknown journal, 2021.
+
+17. (pauzon2021controlofresidual pages 3-6): C. Pauzon, K. Dietrich, P. Forêt, S. Dubiez-Le Goff, E. Hryha, and G. Witt. Control of residual oxygen of the process atmosphere during laser-powder bed fusion processing of ti-6al-4v. Additive Manufacturing, 38:101765, Feb 2021. URL: https://doi.org/10.1016/j.addma.2020.101765, doi:10.1016/j.addma.2020.101765. This article has 64 citations and is from a highest quality peer-reviewed journal.
+
+18. (EP2992942B1 pages 4-5): Frank Junker. Apparatus for producing 3d work pieces by additive manufacturing with an …. Patent (EP,US,CN,JP), 2019.
+
+19. (EP2992942B1 pages 5-6): Frank Junker. Apparatus for producing 3d work pieces by additive manufacturing with an …. Patent (EP,US,CN,JP), 2019.
+
+20. (US20230150204A1 pages 227-229): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+21. (US20230150204A1 pages 231-233): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+22. (US20230150204A1 pages 229-231): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+23. (cadwallader2003dustcombustionsafety pages 21-25): L. C. Cadwallader. Dust combustion safety issues for fusion applications. ArXiv, May 2003. URL: https://doi.org/10.2172/910731, doi:10.2172/910731. This article has 3 citations.
+
+24. (cadwallader2003dustcombustionsafety pages 32-34): L. C. Cadwallader. Dust combustion safety issues for fusion applications. ArXiv, May 2003. URL: https://doi.org/10.2172/910731, doi:10.2172/910731. This article has 3 citations.
+
+25. (reding2018metaldustexplosion pages 4-5): Nicholas S. Reding and Mark B. Shiflett. Metal dust explosion hazards: a technical review. Industrial & Engineering Chemistry Research, 57:11473-11482, Aug 2018. URL: https://doi.org/10.1021/acs.iecr.8b02465, doi:10.1021/acs.iecr.8b02465. This article has 57 citations and is from a peer-reviewed journal.
+
+26. (EP2992942B1 pages 1-2): Frank Junker. Apparatus for producing 3d work pieces by additive manufacturing with an …. Patent (EP,US,CN,JP), 2019.
+
+27. (US20230150204A1 pages 237-239): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+28. (US20230150204A1 pages 1-4): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+29. (bruceUnknownyeartechnicalcommitteeon pages 22-26): LMD Bruce. Technical committee on combustible metals and metal dusts nfpa 484 second draft meeting agenda july 15-17, 2020 11: 00 am–5: 00 pm …. Unknown journal, Unknown year.
+
+30. (weiss2022investigationonthe pages 1-2): Christian Weiss, Jonas Heslenfeld, Jasmin Kathrin Saewe, Sebastian Bremen, and Constantin Leon Häfner. Investigation on the influence of powder humidity in laser powder bed fusion (lpbf). Procedia CIRP, 111:115-120, Jan 2022. URL: https://doi.org/10.1016/j.procir.2022.08.102, doi:10.1016/j.procir.2022.08.102. This article has 24 citations and is from a peer-reviewed journal.
+
+31. (kramer2026investigationofthe pages 2-4): Steffen Kramer, Victor Lubkowitz, Michael Haas, Johannes Michel, Christoph Spurk, Alexander Olowinsky, Guilherme Abreu Faria, Michael Jarwitz, Thomas Graf, Volker Schulze, and Frederik Zanger. Investigation of the formation and reduction of hydrogen porosity during laser welding of additively manufactured alsi10mg parts. The International Journal of Advanced Manufacturing Technology, 142:6105-6123, Jan 2026. URL: https://doi.org/10.1007/s00170-025-17198-9, doi:10.1007/s00170-025-17198-9. This article has 11 citations.
+
+32. (lubkowitz2024comparisonofinprocess pages 4-5): Victor Lubkowitz, Leonie Fayner, Steffen Kramer, Volker Schulze, and Frederik Zanger. Comparison of in-process laser drying with furnace and vacuum drying to reduce moisture of alsi10mg powder processed in laser powder bed fusion. Procedia CIRP, Oct 2024. URL: https://doi.org/10.1016/j.procir.2024.08.086, doi:10.1016/j.procir.2024.08.086. This article has 3 citations and is from a peer-reviewed journal.
+
+33. (lubkowitz2024comparisonofinprocess pages 5-6): Victor Lubkowitz, Leonie Fayner, Steffen Kramer, Volker Schulze, and Frederik Zanger. Comparison of in-process laser drying with furnace and vacuum drying to reduce moisture of alsi10mg powder processed in laser powder bed fusion. Procedia CIRP, Oct 2024. URL: https://doi.org/10.1016/j.procir.2024.08.086, doi:10.1016/j.procir.2024.08.086. This article has 3 citations and is from a peer-reviewed journal.
+
+34. (pack1969aversatileinert pages 2-4): J. G. Pack and G. G. Libowitz. A versatile, inert atmosphere vacuum glove box. Review of Scientific Instruments, 40:414-419, Mar 1969. URL: https://doi.org/10.1063/1.1683961, doi:10.1063/1.1683961. This article has 10 citations and is from a peer-reviewed journal.
+
+35. (zimmermann2026enhancingprotectivegas pages 2-2): Sascha Jan Zimmermann, René Gustus, and Wolfgang Maus-Friedrichs. Enhancing protective gas atmospheres: influence of trace moisture on the oxidation of titanium in oxygen-free atmospheres. Applied Surface Science Advances, 36:101084, Dec 2026. URL: https://doi.org/10.1016/j.apsadv.2026.101084, doi:10.1016/j.apsadv.2026.101084. This article has 0 citations and is from a peer-reviewed journal.
+
+36. (holcomb1967experiencewithglovebox pages 1-3): William F. Holcomb. Experience with glovebox inert atmosphere control system. Nuclear Engineering and Design, 6:213-216, Oct 1967. URL: https://doi.org/10.1016/0029-5493(67)90017-9, doi:10.1016/0029-5493(67)90017-9. This article has 4 citations and is from a highest quality peer-reviewed journal.
+
+37. (mavrokoridis2011argonpurificationstudies pages 16-19): K. Mavrokoridis, R. Calland, J. Coleman, P. Lightfoot, N. McCauley, K. McCormick, C. T. U. O. Liverpool, and U. York. Argon purification studies and a novel liquid argon re-circulation system. Journal of Instrumentation, 6:P08003-P08003, Aug 2011. URL: https://doi.org/10.1088/1748-0221/6/08/p08003, doi:10.1088/1748-0221/6/08/p08003. This article has 36 citations and is from a peer-reviewed journal.
+
+38. (pauzon2021tailoredprocessgases pages 50-54): CNG Pauzon. Tailored process gases for laser powder bed fusion. Unknown journal, 2021.
+
+39. (pauzon2021tailoredprocessgases pages 58-63): CNG Pauzon. Tailored process gases for laser powder bed fusion. Unknown journal, 2021.
