@@ -577,11 +577,15 @@ def site_levels():
                     vendor("Cleatech (glovebox)", (10, 20), (3, 5), "built to order: not read (estimate); freight"),
                     1330.0, 1450.0, "in place of the glove bag", "desktop-lpbf/fast-track/lean/prices.csv glovebox",
                     gate="FT-0 hand-spread layers and pads", status="quote")
-    dump_alt = line("L9o", 1, "S2", "Ophir/MKS BD5000W-BB-50 5 kW water-cooled beam dump (in stock in a search "
-                    "snapshot) with a flowmeter and thermocouples", vendor("Ophir/MKS (dump)", (0, 2), (2, 4),
-                                                                         "listed in stock (search snapshot)"),
-                    3312.0, 3462.0, "in place of the out-of-stock EKSMA dump (L9)", f"{PARTS_SRC} L9 availability note",
-                    gate="S2 FULL POWER INTO THE DUMP", status="estimate")
+    # 2026-12-13 (PR 294): Ophir's page lists the dump (7Z17206) at $2,744. The "$3,162, In Stock" of the 2026-11-27
+    # search snapshot was its protective housing and shutter (7Z08344), so the dump's stock isn't known: its "Show"
+    # link gives nothing to an anonymous reader. The level stays a what-if: the dump if it is in stock.
+    dump_alt = line("L9o", 1, "S2", "Ophir/MKS BD5000W-BB-50 5 kW water-cooled beam dump, if in stock ($2,744 read "
+                    "2026-12-13; stock not shown) with a flowmeter and thermocouples",
+                    vendor("Ophir/MKS (dump)", (0, 2), (2, 4), "what-if: in stock (not read; the page hides it)"),
+                    2894.0, 3044.0, "in place of the out-of-stock EKSMA dump (L9)",
+                    "ophiropt.com BD5000W-BB-50 (7Z17206) $2,744, read 2026-12-13; flowmeter and thermocouples "
+                    "$150-300 as parts.csv L9", gate="S2 FULL POWER INTO THE DUMP", status="quote")
     lv = [
         Level("site", "buy", "Class D extinguisher and room O2 monitor bought (S3, S4)", (), (), dict(cond=()), "quote",
               f"{PARTS_SRC} S3, S4"),
@@ -602,8 +606,8 @@ def site_levels():
               dict(cond=("G8: the trace analyzer's sample flow at +5 mbar must be shown at commissioning",)), "estimate",
               "lean README cut path"),
         Level("dump", "eksma", "EKSMA 1 kW dump (out of stock; lean L9)", (), (), dict(), "quote", f"{PARTS_SRC} L9"),
-        Level("dump", "ophir", "Ophir/MKS 5 kW dump in stock", ("L9",), (dump_alt,), dict(), "estimate",
-              f"{PARTS_SRC} L9 availability note"),
+        Level("dump", "ophir", "Ophir/MKS 5 kW dump, if in stock", ("L9",), (dump_alt,), dict(), "quote",
+              "ophiropt.com BD5000W-BB-50, read 2026-12-13"),
         Level("window", "d100", "Ø100 window stack (as drawn)", (), (), dict(redraw_h=(0, 0)), "quote", f"{PARTS_SRC} L8b"),
         Level("window", "d508", "Ø50.8 window, stack redrawn", ("L8b",), (part_line("L8", stage="S2",
               gate="window, cover slides, beam dump (Edmund, Thorlabs)"),), dict(redraw_h=(4.0, 8.0)), "quote",

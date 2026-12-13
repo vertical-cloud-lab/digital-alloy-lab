@@ -911,7 +911,8 @@ if __name__ == "__main__":
     import time
     t = time.time()
     r = evaluate(LEAN, detail=True)
-    print("lean FT-1 as costed (expect lean/README: $40,500 / $48,500 / $56,500 before circuit work; Jan 19 - Feb 15)")
+    print("lean FT-1 as costed (lean/README, 2026-12-13: $47,500 / $58,500 / $69,500 before the gate's rows and circuit "
+          "work; Jan 19 - Feb 15)")
     print("  price", [round(x) for x in r["price"]], "weeks", [round(x, 2) for x in r["weeks"]], r["date"])
     print("  function", round(r["function"], 3), {k: round(v, 2) for k, v in r["sub"].items()})
     print("  safety", r["safety"], r["safety_fails"], r["safety_conditions"])
