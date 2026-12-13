@@ -1,0 +1,238 @@
+slug: delavan-am-nozzle-tip-us20140367494
+part: Delavan additively manufactured dual-fuel nozzle tip (nozzle body 125, US 2014/0367494 A1)
+catalog_id: delavan-am-nozzle-tip-us20140367494
+generated_utc: '2026-12-13T06:31:58Z'
+fidelity:
+  grade: C
+  reason: topology and proportions from the patent's sectioned FIG. 2-4 (public domain); absolute scale from reading
+    the gas inlet fitting 118 as a -8 AN fitting (+-25 %); vane, port and strut counts are estimates; no dimension
+    is stated anywhere in S1.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (DMLS)
+material: IN625
+sources:
+  S1:
+    title: US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector (M. R. Donovan)
+    org: Delavan Inc. (USPTO application 13/918,437)
+    date: '2014-12-18'
+    url: https://patents.google.com/patent/US20140367494A1/en
+    license: US patent (public domain drawings)
+    used_for: 'FIG. 2 (whole injector: feed arm, inlet fittings, nozzle tip 116), FIG. 3 (section of the monolithic
+      nozzle body 125), FIG. 4 (body with the pressure atomizer 162); text: circuits, ports, vanes, DMLS, 0.02 mm
+      layers, Co-Cr or Ni-base powders, prior art for the Allison 501-K'
+dimensions:
+  fitting_thread_ref:
+    value: 19.049999999999997
+    unit: mm
+    source: 'assumed: fitting 118 in S1 FIG. 2 read as a -8 AN fitting (3/4-16 UNF)'
+    uncertainty: a -6 or -10 fitting would scale everything by 0.75 or 1.17
+  shroud_od:
+    value: 34.0
+    unit: mm
+    source: S1 FIG. 2, 500 px vs 280 px for the fitting thread
+    uncertainty: +-25 % (scale assumption) and +-5 % (reading)
+  tip_length:
+    value: 37.0
+    unit: mm
+    source: S1 FIG. 2, shroud lip to the start of the stem about 1.1 x the shroud OD
+    uncertainty: +-25 %
+  shroud_wall:
+    value: 2.0
+    unit: mm
+    source: S1 FIG. 2-3, hatched shroud wall about 0.06 x OD
+    uncertainty: +-0.7
+  gas_slot:
+    value: 1.4
+    unit: mm
+    source: S1 FIG. 2-3, outer gas passage 144 drawn as a narrow slot about 0.04 x OD
+    uncertainty: +-0.5
+  sleeve_wall:
+    value: 2.4
+    unit: mm
+    source: S1 FIG. 2-3, outer sleeve 142 about 0.07 x OD
+    uncertainty: +-0.7
+  lip_exit_r:
+    value: 9.0
+    unit: mm
+    source: S1 FIG. 3, air lip 152 converges to about 0.53 x the shroud radius
+    uncertainty: +-1.5
+  lip_len:
+    value: 4.0
+    unit: mm
+    source: S1 FIG. 3
+    uncertainty: +-1.5
+  swirler_od:
+    value: 15.0
+    unit: mm
+    source: S1 FIG. 2-4, air swirler 145 about 0.45 x the shroud OD
+    uncertainty: +-2
+  pilot_bore:
+    value: 8.0
+    unit: mm
+    source: S1 FIG. 4, pilot air channel 170 holding the pressure atomizer 162, about 0.24 x OD
+    uncertainty: +-1.5
+  fuel_annulus_r:
+    value: 5.7
+    unit: mm
+    source: S1 FIG. 3, liquid fuel transfer annulus 155 midway through the swirler wall
+    uncertainty: +-0.8
+  fuel_annulus_w:
+    value: 0.6
+    unit: mm
+    source: S1 FIG. 3, drawn as a thin slot
+    uncertainty: +-0.3
+  conic_len:
+    value: 4.0
+    unit: mm
+    source: S1 FIG. 3, fuel conic 160 at the forward end of the inner air sleeve 154
+    uncertainty: +-1.5
+  conic_tip_r:
+    value: 5.0
+    unit: mm
+    source: S1 FIG. 3
+    uncertainty: +-1
+  conic_proud:
+    value: 1.0
+    unit: mm
+    source: S1 FIG. 2, the conic stands slightly proud of the air lip
+    uncertainty: +-1
+  vane_count:
+    value: 8
+    unit: count
+    source: 'est.: S1 FIG. 3 shows 3 vanes 148 on the near half'
+    uncertainty: +-2
+  vane_angle:
+    value: 40.0
+    unit: deg
+    source: 'est.: typical swirl vane angle; S1 FIG. 3 shows inclined vanes'
+    uncertainty: +-10 deg
+  vane_thk:
+    value: 1.0
+    unit: mm
+    source: est.
+    uncertainty: +-0.3
+  vane_len:
+    value: 6.0
+    unit: mm
+    source: S1 FIG. 3, about 0.18 x OD axially
+    uncertainty: +-2
+  gas_port_count:
+    value: 8
+    unit: count
+    source: 'est.: S1 says ''a plurality of circumferentially disposed gas exit ports 150'''
+    uncertainty: +-4
+  gas_port_dia:
+    value: 1.0
+    unit: mm
+    source: S1 FIG. 3, round port 150 about 0.03 x OD
+    uncertainty: +-0.4
+  fuel_port_count:
+    value: 8
+    unit: count
+    source: 'est.: ''a plurality of radially outwardly extending fuel exit ports 158'''
+    uncertainty: +-4
+  fuel_port_dia:
+    value: 0.6
+    unit: mm
+    source: 'est.: not resolved in S1 FIG. 3'
+    uncertainty: +-0.3
+  stem_angle:
+    value: 27.0
+    unit: deg
+    source: S1 FIG. 2, feed arm 112 axis to nozzle tip axis
+    uncertainty: +-5 deg
+  stem_od:
+    value: 18.0
+    unit: mm
+    source: S1 FIG. 3, stem about 0.55-0.7 x the shroud OD (perspective)
+    uncertainty: +-4
+  stem_len:
+    value: 34.0
+    unit: mm
+    source: S1 FIG. 3, stem about 1 x the shroud OD long beyond the shell
+    uncertainty: +-8
+  stem_gas_bore:
+    value: 3.0
+    unit: mm
+    source: 'est.: bore carrying gas from the feed arm''s passage 122 into passage 144'
+    uncertainty: +-1.5
+  strut_count:
+    value: 3
+    unit: count
+    source: 'plausible: back struts carrying the swirler (not shown in S1)'
+    uncertainty: unknown
+  liquid_socket_dia:
+    value: 2.0
+    unit: mm
+    source: 'est.: socket for the main liquid feed tube 124 at fuel inlet 156'
+    uncertainty: +-0.8
+plausible_features:
+- three back struts carrying the air swirler (S1 only shows the vanes 148 joining it to the sleeve)
+- vane count (8), angle (40 deg) and flat-plate shape; gas and liquid port counts (8 each)
+- the socket for liquid feed tube 124 at fuel inlet 156, and the stem's gas bore joining passage 144
+- the stem cut away by the open back (S1 FIG. 3 shows a hollow stem; how air enters the body is not described),
+  material IN625 (S1 says Co-Cr or Ni-base powders)
+pins_down:
+- 'one monolithic body with: outer shroud 140 and outer sleeve 142 bridged at the ends with the gas passage 144
+  between them; air swirler 145 with radial vanes 148 to the sleeve; integral inner air sleeve 154 with the liquid
+  annulus 155, exit ports 158 and fuel conic 160; air lip 152; central pilot air channel 170 for a separate pressure
+  atomizer 162 (S1 text and FIG. 3-4)'
+- gas ports 150 upstream of the vanes; liquid ports 158 downstream; stem at about 27 deg to the tip axis
+- proportions relative to the shroud OD (+-5-10 % reading error on a sectioned perspective drawing)
+still_guessed:
+- 'absolute scale: hinges on the fitting size (a -6 or -10 fitting gives a 26 or 40 mm shroud)'
+- the hidden half (S1 shows half sections only), vane twist, port sizes
+- the feed arm 112, inlet fittings and pressure atomizer are not drawn (not part of the AM body)
+model:
+  bbox_mm:
+  - 48.521
+  - 34.054
+  - 72.466
+  volume_mm3: 25991.7
+  valid_solid: true
+  mass_g_in_original_material: 219.4
+  mass_g_in_AlSi10Mg: 69.4
+  stl_triangles: 8752
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3236
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 48.45
+      - 72.38
+      height_mm: 34.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4412
+      up_axis: y
+      footprint_dia_mm: 79.17
+      height_mm: 34.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2775
+      up_axis: x
+      footprint_dia_mm: 74.96
+      height_mm: 48.45
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.4412
+  fine_features:
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.265 mm at 0.441 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.441x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: delavan-am-nozzle-tip-us20140367494.step
+  stl: delavan-am-nozzle-tip-us20140367494.stl
+  render: render.png
+section_suggestion: the exit end of the tip (lip, vanes, conic, ports), 34 mm across and 15 mm tall, full size on
+  the D40 plate
+committed_images:
+- file: ref-us20140367494-fig3.png
+  source: S1
+  license: US patent drawing (public domain)
+  shows: S1 FIG. 3, section of the monolithic nozzle body 125 with reference numerals, downsized to 1200 px

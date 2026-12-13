@@ -1,0 +1,181 @@
+slug: orion-rcs-mr104g-nozzle-extension
+part: 'Orion crew module RCS: MR-104G (160 lbf hydrazine) printed nozzle extension, scarfed flush with the backshell'
+catalog_id: orion-rcs-mr104g-nozzle-extension
+generated_utc: '2026-12-13T06:26:20Z'
+fidelity:
+  grade: D
+  reason: only the thrust (S1) and the scarfed, flush-mounted topology (S2) are published for the G model; the throat
+    is derived from thrust and an assumed chamber pressure, the cone from heritage MR-104 data (S3), and the alloy,
+    scarf angle, flange and wall are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN625
+sources:
+  S1:
+    title: Thrusters with additively manufactured components qualified to fly humans on Orion spacecraft
+    org: Aerojet Rocketdyne via SpaceDaily (text read through the lab network)
+    date: '2018-10-29'
+    url: https://www.spacedaily.com/reports/Thrusters_with_additively_manufactured_components_qualified_to_fly_humans_on_Orion_spacecraft_999.html
+    license: copyrighted, cited only
+    used_for: '12 MR-104G hydrazine thrusters of 160 lbf; the nozzle extensions are printed; qual: 962 s, 619 lb
+      of propellant, shock and vibration above EM-1 levels'
+  S2:
+    title: Plume-free stream interaction heating effects during Orion crew module reentry
+    org: Jacobs Technology / NASA JSC (Marichalar, Lumpkin, Boyles)
+    date: '2012'
+    url: https://ntrs.nasa.gov/citations/20120007843
+    license: US-gov public domain (NASA work)
+    used_for: RCS nozzles are extended to be flush with the outer mold line, i.e. scarfed; 12 thrusters, 4 distinct
+      scarf geometries (roll, yaw, pitch-up, pitch-down); MR104 modeled as a conical chamber and C-D nozzle
+  S3:
+    title: MR-104 (Encyclopedia Astronautica entry, mirror)
+    org: Mark Wade
+    date: '2001'
+    url: https://www.fplib.org/partners/mwade/engines/mr104.htm
+    license: copyrighted, cited only
+    used_for: 'heritage MR-104: chamber pressure 3.8-19 atm, expansion ratio 53:1, nozzle length 17.8 cm, max diameter
+      15.2 cm, engine 46 cm long, 1.86 kg, 205-572 N'
+  S4:
+    title: Design, Integration, Certification and Testing of the Orion Crew Module Propulsion System (abstract)
+    org: Lockheed Martin / NASA JSC
+    date: '2014'
+    url: https://ntrs.nasa.gov/citations/20140006053
+    license: US-gov public domain (NASA co-authors)
+    used_for: MR-104G developed and qualified for the CM; complex thruster mounting system; operation at vacuum
+      and sea level
+dimensions:
+  thrust:
+    value: 711.7155200000001
+    unit: N
+    source: S1 '160 pounds of thrust' (stated)
+    uncertainty: +-0
+  chamber_pressure:
+    value: 1.93
+    unit: MPa
+    source: 'S3: top of the heritage MR-104 range (19 atm), assumed for the G model'
+    uncertainty: +-0.5
+  thrust_coeff:
+    value: 1.8
+    unit: '-'
+    source: 'est.: vacuum Cf of hydrazine products (gamma about 1.27) at area ratio 40-50'
+    uncertainty: +-0.1
+  throat_dia:
+    value: 16.15
+    unit: mm
+    source: 'derived: At = F/(Cf Pc) (estimate)'
+    uncertainty: +-15 %
+  half_angle:
+    value: 15.0
+    unit: deg
+    source: 'est.: conical nozzle; S3''s 53:1 exit reached in 17.8 cm from this throat implies about 15 deg'
+    uncertainty: +-3
+  nozzle_length:
+    value: 178.0
+    unit: mm
+    source: S3 heritage nozzle length 17.8 cm, taken throat to mean exit plane
+    uncertainty: +-25
+  attach_area_ratio:
+    value: 6.0
+    unit: '-'
+    source: 'plausible: extension joins the machined throat section at area ratio 6'
+    uncertainty: unknown
+  scarf_angle:
+    value: 30.0
+    unit: deg
+    source: 'plausible: one of S2''s four scarf geometries; angles not published'
+    uncertainty: +-20
+  wall:
+    value: 0.8
+    unit: mm
+    source: 'est.: radiation-cooled thin extension'
+    uncertainty: +-0.3
+  flange_od:
+    value: 64.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  flange_thk:
+    value: 3.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  flange_bolts:
+    value: 6
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  bolt_hole:
+    value: 3.4
+    unit: mm
+    source: 'plausible: M3 clearance'
+    uncertainty: unknown
+  stiffener_rings:
+    value: 2
+    unit: count
+    source: 'plausible: two rings stiffen the long thin cone'
+    uncertainty: unknown
+plausible_features:
+- alloy (drawn as IN625; Aerojet does not name it)
+- the 6-bolt flange at area ratio 6
+- the 30 deg scarf (S2 gives four distinct scarfs, no angles)
+- two stiffener rings
+- 0.8 mm wall
+pins_down:
+- 160 lbf thrust, hydrazine, 12 per crew module (S1)
+- the extension reaches the backshell outer mold line and is cut (scarfed) flush with it (S2)
+- throat about 16.2 mm from At = F/(Cf Pc) with Pc 19 atm and Cf 1.8 (estimate)
+- 'heritage conical nozzle 178 mm long at about 15 deg: mean exit 112 mm, area ratio 48 (S3 states 53 for the MR-104)'
+still_guessed:
+- chamber pressure and area ratio of the G model
+- where the printed extension starts (attach plane)
+- scarf angles of the four nozzle types
+- flange, wall, stiffeners and alloy
+- whether the extension is a cone or a bell
+model:
+  bbox_mm:
+  - 115.164
+  - 116.126
+  - 171.669
+  volume_mm3: 34492.0
+  valid_solid: true
+  mass_g_in_original_material: 291.1
+  mass_g_in_AlSi10Mg: 92.1
+  stl_triangles: 7512
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.096
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 115.52
+      - 171.34
+      height_mm: 114.56
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1309
+      up_axis: x
+      footprint_dia_mm: 197.65
+      height_mm: 114.56
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1161
+      up_axis: y
+      footprint_dia_mm: 179.11
+      height_mm: 115.52
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1309
+  fine_features:
+  - 'smallest wall 0.105 mm at 0.131 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.445 mm at 0.131 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.131x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: orion-rcs-mr104g-nozzle-extension.step
+  stl: orion-rcs-mr104g-nozzle-extension.stl
+  render: render.png
+section_suggestion: a full-size 100 x 40 mm patch of the 0.8 mm cone wall with one stiffener ring, 11 mm tall, on
+  the T3 plate

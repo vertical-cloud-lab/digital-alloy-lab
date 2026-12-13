@@ -1,0 +1,167 @@
+slug: lisi-tas-hellas-sat-3-antenna-ku-horn-supports
+part: 'Hellas Sat 3 / Inmarsat S EAN antenna and Ku-horn support (Thales Alenia Space / LISI Aerospace AM, LPBF
+  AlSi7Mg0.6, 2017): shape from one photo, size estimated'
+catalog_id: lisi-tas-hellas-sat-3-antenna-ku-horn-supports
+generated_utc: '2026-12-13T06:26:02Z'
+fidelity:
+  grade: D
+  reason: 'only a small photo of the installed support (S1 Fig. 1) is public: a cantilevered truss carrying two
+    covered horns; every size is an estimate (+-40 %), scaled only so the part is larger than the Koreasat support
+    whose size record it broke (S2).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (LISI Aerospace Additive Manufacturing)
+material: F357
+sources:
+  S1:
+    title: Additive manufacturing of Scalmalloy satellite parts (EUCASS 2019, DOI 10.13009/EUCASS2019-677)
+    org: CNES, Thales Alenia Space France, LISI Aerospace Additive Manufacturing
+    date: '2019'
+    url: https://www.eucass.eu/doi/EUCASS2019-0677.pdf
+    license: copyrighted (authors), cited only (photo kept in the private cache)
+    used_for: 'Fig. 1: photo of the Hellas Sat 3 / Inmarsat S EAN antenna support and Ku horn support installed
+      (two covered horns on a truss to the spacecraft wall), in orbit since June 2017; AlSi7Mg0.6'
+  S2:
+    title: '''Addictive'' manufacturing (Thales Alenia Space feature)'
+    org: Thales Alenia Space
+    date: '2018-01-15'
+    url: https://www.thalesaleniaspace.com/en/news/addictive-manufacturing
+    license: copyrighted, cited only
+    used_for: Koreasat 5A and 7 carried the largest printed parts made in Europe at the time; 'the record was broken
+      by the RF (radio-frequency) horn and antenna bracket for the Hellas Sat 3/Inmarsat S EAN satellite launched
+      in June 2017'
+dimensions:
+  horn_pitch:
+    value: 200.0
+    unit: mm
+    source: 'est.: S1 photo, the two covered horns stacked about one cover diameter apart; overall size set so the
+      support is larger than the 447 mm Koreasat support whose size record it broke (S2)'
+    uncertainty: +-40 %
+  ring_od:
+    value: 120.0
+    unit: mm
+    source: 'est.: horn interface ring'
+    uncertainty: +-30 %
+  ring_id:
+    value: 92.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  ring_t:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  ring_holes:
+    value: 8
+    unit: count
+    source: 'est.: eight M4 holes per ring'
+    uncertainty: unknown
+  reach:
+    value: 450.0
+    unit: mm
+    source: 'est.: S1 photo, the truss runs about 2.2 horn pitches from the horns to the wall'
+    uncertainty: +-40 %
+  base_w:
+    value: 260.0
+    unit: mm
+    source: 'est.: foot spacing across on the wall'
+    uncertainty: +-40 %
+  base_h:
+    value: 420.0
+    unit: mm
+    source: 'est.: foot spacing along the wall; with the feet the support is about 470 mm tall, larger than the
+      447 x 204.5 x 391 mm Koreasat support (S2: the Hellas Sat 3 part broke its record)'
+    uncertainty: +-40 %
+  foot_w:
+    value: 24.0
+    unit: mm
+    source: 'est.: foot pads'
+    uncertainty: +-8 mm
+  foot_l:
+    value: 50.0
+    unit: mm
+    source: 'est.: foot pads with two bolts each'
+    uncertainty: +-10 mm
+  foot_t:
+    value: 7.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+  foot_pitch:
+    value: 32.0
+    unit: mm
+    source: 'est.: bolt pitch in each foot'
+    uncertainty: +-8 mm
+  hole:
+    value: 5.5
+    unit: mm
+    source: 'est.: M5 clearance in the feet'
+    uncertainty: +-1 mm
+  ring_hole:
+    value: 4.5
+    unit: mm
+    source: 'est.: M4 clearance in the rings'
+    uncertainty: +-1 mm
+  strut_r:
+    value: 4.5
+    unit: mm
+    source: 'S1 photo: struts slender relative to the horns (est.)'
+    uncertainty: +-2 mm
+plausible_features:
+- all sizes
+- two identical horn rings (the photo shows two covered horns, one above the other)
+- four feet on the wall and the strut pattern (harness hides most of the truss)
+pins_down:
+- a lattice support holding two horns away from the spacecraft wall (S1 Fig. 1)
+- AlSi7Mg0.6, LISI AM for TAS, in orbit since June 2017 (S1); a size record for printed satellite parts at launch
+  (S2)
+still_guessed:
+- everything dimensional
+- horn sizes and flange patterns
+model:
+  bbox_mm:
+  - 450.376
+  - 284.0
+  - 470.0
+  volume_mm3: 560093.6
+  valid_solid: true
+  mass_g_in_original_material: 1501.1
+  mass_g_in_AlSi10Mg: 1495.5
+  stl_triangles: 18527
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0387
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 450.0
+      - 470.0
+      height_mm: 284.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0528
+      up_axis: y
+      footprint_dia_mm: 606.95
+      height_mm: 284.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0343
+      up_axis: y
+      footprint_dia_mm: 606.95
+      height_mm: 284.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0528
+  fine_features:
+  - 'smallest channel/hole 0.238 mm at 0.0528 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0528x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: lisi-tas-hellas-sat-3-antenna-ku-horn-supports.step
+  stl: lisi-tas-hellas-sat-3-antenna-ku-horn-supports.stl
+  render: render.png
+section_suggestion: one horn interface ring with its strut roots (about 140 x 140 x 16 mm; at 0.33x on the T3 plate,
+  or a 60 deg ring sector full size)

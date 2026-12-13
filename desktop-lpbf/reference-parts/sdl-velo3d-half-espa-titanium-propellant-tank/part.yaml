@@ -1,0 +1,159 @@
+slug: sdl-velo3d-half-espa-titanium-propellant-tank
+part: SDL / Velo3D half-ESPA volume-optimized Ti-6Al-4V propellant tank with integral printed PMD (envelope model)
+catalog_id: sdl-velo3d-half-espa-titanium-propellant-tank
+generated_utc: '2026-12-13T06:30:27Z'
+fidelity:
+  grade: D
+  reason: only the topology (cuboid tank with an integral printed PMD), alloy and MEOP are known (S1 abstract);
+    the paper with figures and dimensions refused the runner, so size, wall, internal ties, PMD and ports are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Qualification of 3D-Printed Titanium Volume-Optimized Propulsion Tanks for Small Satellites (SmallSat
+      2024, paper 128; abstract)
+    org: Space Dynamics Laboratory and Velo3D
+    date: '2024'
+    url: https://digitalcommons.usu.edu/smallsat/2024/all2024/128
+    license: copyrighted, cited only
+    used_for: 'abstract: Ti-6Al-4V, cuboid volume-optimized tank with integral printed PMD, MEOP 400 psi, half-ESPA
+      size, heat-treated, post-machined, precision cleaned, qualification tested; a full-ESPA tank also printed'
+dimensions:
+  meop:
+    value: 2.757904
+    unit: MPa
+    source: S1 abstract 'maximum expected operating pressure of 400 psi' (stated)
+    uncertainty: +-0
+  length:
+    value: 350.0
+    unit: mm
+    source: 'est.: cuboid sized for a half-ESPA satellite (about 15 L); not published'
+    uncertainty: +-30 %
+  width:
+    value: 300.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  height:
+    value: 150.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 %
+  edge_radius:
+    value: 30.0
+    unit: mm
+    source: 'est.: rounded cuboid edges'
+    uncertainty: +-15
+  wall:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  tie_pitch:
+    value: 55.0
+    unit: mm
+    source: 'derived: flat plate between ties, 0.5 p (s/t)^2 <= 600 MPa at 2.5 x MEOP gives s <= 33 mm at proof-burst
+      margins; 55 mm with the 2.5 mm wall at MEOP only (est.)'
+    uncertainty: +-15
+  tie_dia:
+    value: 6.0
+    unit: mm
+    source: 'plausible: internal tension posts carrying the flat walls'
+    uncertainty: unknown
+  port_od:
+    value: 16.0
+    unit: mm
+    source: 'plausible: welded boss for a 1/4 in tube'
+    uncertainty: unknown
+  port_bore:
+    value: 6.4
+    unit: mm
+    source: 'plausible: 1/4 in tube bore'
+    uncertainty: unknown
+  port_height:
+    value: 15.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  pmd_vanes:
+    value: 4
+    unit: count
+    source: 'plausible: S1 says an integral printed PMD; vane PMD drawn'
+    uncertainty: unknown
+  vane_thk:
+    value: 1.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  tab_thk:
+    value: 6.0
+    unit: mm
+    source: 'plausible: mounting tabs at mid-height'
+    uncertainty: unknown
+  tab_hole:
+    value: 5.5
+    unit: mm
+    source: 'plausible: M5 clearance'
+    uncertainty: unknown
+plausible_features:
+- the 350 x 300 x 150 mm envelope
+- a grid of 6 mm internal tension posts carrying the flat walls
+- a four-vane PMD around a bottom-center outlet
+- port bosses and mounting tabs
+pins_down:
+- cuboid ('volume-optimized ... in the desired cuboid mission geometries') Ti-6Al-4V tank with an integral printed
+  PMD, MEOP 400 psi (2.76 MPa), heat-treated, post-machined, precision cleaned and qualification tested (S1)
+- half-ESPA satellite class; a full-ESPA tank was also designed, printed and heat treated (S1)
+still_guessed:
+- all dimensions and internal volume
+- how the flat walls carry pressure (ties, ribs or lobes)
+- PMD type (vanes, sponge, screens)
+- ports, mounts, wall thickness
+model:
+  bbox_mm:
+  - 350.206
+  - 336.0
+  - 180.02
+  volume_mm3: 1044148.5
+  valid_solid: true
+  mass_g_in_original_material: 4625.6
+  mass_g_in_AlSi10Mg: 2787.9
+  stl_triangles: 15496
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0611
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 350.0
+      - 336.0
+      height_mm: 180.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.082
+      up_axis: z
+      footprint_dia_mm: 436.43
+      height_mm: 180.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0477
+      up_axis: z
+      footprint_dia_mm: 436.43
+      height_mm: 180.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.082
+  fine_features:
+  - 'smallest wall 0.082 mm at 0.082 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.525 mm at 0.082 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.082x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: sdl-velo3d-half-espa-titanium-propellant-tank.step
+  stl: sdl-velo3d-half-espa-titanium-propellant-tank.stl
+  render: render.png
+section_suggestion: a 100 x 45 mm corner patch of wall with two tension posts, 11 mm tall, on the T3 plate

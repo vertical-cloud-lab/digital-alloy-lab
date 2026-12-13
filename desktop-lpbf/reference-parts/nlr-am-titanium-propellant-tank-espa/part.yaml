@@ -1,0 +1,163 @@
+slug: nlr-am-titanium-propellant-tank-espa
+part: Dawn Aerospace / NLR additively manufactured titanium propellant tank for ESPA-class satellites (qual tank)
+catalog_id: nlr-am-titanium-propellant-tank-espa
+generated_utc: '2026-12-13T06:32:38Z'
+fidelity:
+  grade: C
+  reason: shape and proportions are read off one published photo of the qualification tank and scaled from its 1/4
+    in plumbing (S1); about +-20 %. The alloy grade, wall, pressure and process are not stated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'R&D case: Development of AM-propellant tanks for use in satellites'
+    org: Royal NLR
+    date: '2024-11-27'
+    url: https://www.nlr.org/newsroom/case/development-of-am-propellant-tanks-for-use-in-satellites
+    license: copyrighted, cited only
+    used_for: 'text: Dawn Aerospace (lead), NLR, TNO, 2021-2023, NSO SBIR; titanium AM tanks for ESPA and ESPA Grande
+      satellites; self-pressurizing propellants, no PMD; proof, cyclic, burst, sine and random vibration while pressurized,
+      leak-before-burst coupons. Photo ''VLAM-1 propellant tank on shaker'' (scaled here)'
+dimensions:
+  tube_ref:
+    value: 6.35
+    unit: mm
+    source: 'S1 photo: the plumbing loop is 1/4 in tube (nut hex about 2.3x the tube, as for 1/4 in Swagelok); used
+      as the scale'
+    uncertainty: +-0
+    note: scale about 0.71 mm/px at full resolution
+  diameter:
+    value: 190.0
+    unit: mm
+    source: 'S1 photo: about 270 px across the near end at 0.71 mm/px'
+    uncertainty: +-20 %
+  overall_length:
+    value: 395.0
+    unit: mm
+    source: 'S1 photo: length/diameter about 2.0 seen obliquely, about 2.1 corrected (est.)'
+    uncertainty: +-25 %
+  dome_depth:
+    value: 47.5
+    unit: mm
+    source: 'S1 photo: shallow end domes read as 2:1 ellipsoidal heads (depth D/4)'
+    uncertainty: +-15
+  wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: N2O at a 7.5 MPa MEOP x 1.5 on a 95 mm radius needs 1.2 mm of 900 MPa Ti-6Al-4V; 2 mm with AM
+      knock-down (pressure not published)'
+    uncertainty: +-0.7
+  port_boss_od:
+    value: 22.0
+    unit: mm
+    source: 'S1 photo: bosses about 1.5x the fitting hex'
+    uncertainty: +-5
+  port_boss_h:
+    value: 12.0
+    unit: mm
+    source: S1 photo
+    uncertainty: +-5
+  port_bore:
+    value: 4.6
+    unit: mm
+    source: 'est.: bore of a 1/4 in tube stub'
+    uncertainty: +-1
+  port_offset:
+    value: 55.0
+    unit: mm
+    source: 'S1 photo: vapor port near the top and liquid port near the bottom of the same end dome'
+    uncertainty: +-15
+  foot_count:
+    value: 4
+    unit: count
+    source: 'S1 photo: integral feet bolted to the shaker fixture (two seen on the near side)'
+    uncertainty: +-0
+  foot_l:
+    value: 30.0
+    unit: mm
+    source: S1 photo
+    uncertainty: +-10
+  foot_w:
+    value: 18.0
+    unit: mm
+    source: S1 photo
+    uncertainty: +-6
+  foot_t:
+    value: 8.0
+    unit: mm
+    source: S1 photo
+    uncertainty: +-4
+  foot_hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance'
+    uncertainty: +-1
+  foot_spacing:
+    value: 240.0
+    unit: mm
+    source: 'S1 photo: feet near the ends of the cylinder'
+    uncertainty: +-40
+plausible_features:
+- 2 mm wall
+- port bores
+- foot web shape
+pins_down:
+- 'capsule tank lying horizontal: cylinder with shallow domed ends, two ports on one end (vapor top, liquid bottom),
+  four integral bolted feet, as-printed surface (S1 photo)'
+- about 190 mm diameter and 395 mm long, about 9.8 L inside (scaled from the 1/4 in tube)
+- titanium, for self-pressurizing propellants (no PMD, no helium), qualified to proof, cyclic and burst pressure
+  and pressurized sine and random vibration with no anomaly (S1)
+still_guessed:
+- exact size (single oblique photo)
+- wall and MEOP (Dawn's N2O/propene would put MEOP near 6-8 MPa, est.)
+- AM process and alloy grade (S1 says titanium and metal AM only)
+- inner features
+model:
+  bbox_mm:
+  - 399.074
+  - 194.721
+  - 202.353
+  volume_mm3: 553618.5
+  valid_solid: true
+  mass_g_in_original_material: 2452.5
+  mass_g_in_AlSi10Mg: 1478.2
+  stl_triangles: 7606
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0579
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 398.23
+      - 199.99
+      height_mm: 190.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0789
+      up_axis: y
+      footprint_dia_mm: 409.17
+      height_mm: 190.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0522
+      up_axis: z
+      footprint_dia_mm: 398.53
+      height_mm: 199.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0789
+  fine_features:
+  - 'smallest wall 0.158 mm at 0.0789 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.363 mm at 0.0789 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0789x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nlr-am-titanium-propellant-tank-espa.step
+  stl: nlr-am-titanium-propellant-tank-espa.stl
+  render: render.png
+section_suggestion: a 100 x 45 mm patch of the 2 mm cylinder wall with one foot and its web, 11 mm tall, on the
+  T3 plate

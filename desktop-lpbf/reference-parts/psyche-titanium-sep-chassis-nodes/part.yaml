@@ -1,0 +1,167 @@
+slug: psyche-titanium-sep-chassis-nodes
+part: 'NASA Psyche SEP chassis: EBM Ti-6Al-4V strut-truss node (one representative 4-way node)'
+catalog_id: psyche-titanium-sep-chassis-nodes
+generated_utc: '2026-12-13T06:29:06Z'
+fidelity:
+  grade: D
+  reason: the role (nodes joining CFRP tubes of a strut truss), alloy and process are stated (S1, S2); the node
+    geometry is not published, so this is a plausible 4-way node sized from the strut diameter read off a photo
+    with people for scale (S2 Fig. 1).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Additively manufactured titanium components on NASA's Psyche
+    org: Metal AM magazine (text read through the lab network)
+    date: '2023-11-13'
+    url: https://www.metal-am.com/additively-manufactured-titanium-components-on-nasas-psyche/
+    license: copyrighted, cited only
+    used_for: Ti6Al4V nodes by PBF-EB joining the carbon composite tubes of the SEP chassis; Maxar design, strut-truss
+      heritage
+  S2:
+    title: Zenith Tecnica announces manufacture of 3D printed Ti6Al4V hardware with Maxar Space Systems for NASA
+      Psyche Mission
+    org: Zenith Tecnica
+    date: '2023-11-06'
+    url: https://zenithtecnica.com/zenith-tecnica-announces-manufacture-of-3d-printed-ti6al4v-hardware-with-maxar-space-systems-for-nasa-psyche-mission/
+    license: copyrighted, cited only (photos NASA/JPL-Caltech)
+    used_for: 'Fig. 1: SEP chassis with the CFRP strut truss and its nodes, people for scale (strut diameter estimate)'
+  S3:
+    title: NASA's Psyche spacecraft chassis arrives at the agency's JPL (PIA24474)
+    org: NASA/JPL-Caltech
+    date: '2021-03-28'
+    url: https://www.jpl.nasa.gov/images/pia24474-nasas-psyche-spacecraft-chassis-arrives-at-the-agencys-jpl/
+    license: NASA/JPL-Caltech image (cited only; page refused the runner)
+    used_for: 'SEP chassis built by Maxar Palo Alto: primary and secondary structure, about 80 % of the spacecraft''s
+      mass'
+dimensions:
+  strut_od:
+    value: 40.0
+    unit: mm
+    source: 'S2 Fig. 1: struts about 8 px wide where a standing person is about 335 px (1.75 m, est.)'
+    uncertainty: +-15
+  tube_wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: CFRP strut wall'
+    uncertainty: +-1
+  bond_length:
+    value: 55.0
+    unit: mm
+    source: 'est.: bonded spigot about 1.4 x the tube diameter'
+    uncertainty: +-20
+  spigot_wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: thin EBM spigot wall'
+    uncertainty: +-0.8
+  collar_od:
+    value: 46.0
+    unit: mm
+    source: 'est.: tube stop shoulder 3 mm proud of the strut'
+    uncertainty: +-5
+  collar_len:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  hub_radius:
+    value: 32.0
+    unit: mm
+    source: 'est.: hub just large enough for four spigots to meet'
+    uncertainty: +-8
+  hub_cavity_r:
+    value: 22.0
+    unit: mm
+    source: 'plausible: hollow hub (EBM powder escapes through the spigot bores)'
+    uncertainty: unknown
+  spigot_offset:
+    value: 36.0
+    unit: mm
+    source: 'est.: hub center to the collar'
+    uncertainty: +-8
+  n_spigots:
+    value: 4
+    unit: count
+    source: 'S2 Fig. 1: three to five struts meet at a node (four drawn)'
+    uncertainty: +-1
+  pad:
+    value: 90.0
+    unit: mm
+    source: 'plausible: square pad bolted to a chassis panel insert'
+    uncertainty: unknown
+  pad_thk:
+    value: 10.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+  pad_bolt:
+    value: 6.6
+    unit: mm
+    source: 'plausible: M6 clearance, four bolts'
+    uncertainty: unknown
+  neck_r:
+    value: 24.0
+    unit: mm
+    source: plausible
+    uncertainty: unknown
+plausible_features:
+- 'the whole node shape: hub, four bonded spigots with tube-stop collars, a bolted pad and a hollow hub'
+- strut directions (one vertical, two at 40 deg, one near-horizontal)
+pins_down:
+- Ti-6Al-4V, electron-beam powder bed fusion, Zenith Tecnica (Auckland) for Maxar (S1, S2)
+- the nodes join carbon-composite tubes in the SEP chassis truss (S1, S2); flown on Psyche, launched 2023-10-13
+- struts about 40 mm across (S2 Fig. 1, scaled from people; +-15 mm)
+still_guessed:
+- how many nodes and how many node types; their size and arms
+- joint type (bonded spigot vs. sleeve vs. clevis)
+- wall thicknesses and the interface to the chassis panels
+model:
+  bbox_mm:
+  - 184.353
+  - 130.892
+  - 157.03
+  volume_mm3: 275057.8
+  valid_solid: true
+  mass_g_in_original_material: 1218.5
+  mass_g_in_AlSi10Mg: 734.4
+  stl_triangles: 8653
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.084
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 184.33
+      - 157.0
+      height_mm: 130.88
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1146
+      up_axis: y
+      footprint_dia_mm: 192.33
+      height_mm: 130.88
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1082
+      up_axis: y
+      footprint_dia_mm: 192.33
+      height_mm: 130.88
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1146
+  fine_features:
+  - 'smallest wall 0.229 mm at 0.115 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.756 mm at 0.115 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.115x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: psyche-titanium-sep-chassis-nodes.step
+  stl: psyche-titanium-sep-chassis-nodes.stl
+  render: render.png
+section_suggestion: one spigot with its collar and a 20 mm stub of hub (36 mm OD, 2 mm wall) standing upright on
+  the D40 plate, cut to 15 mm tall
