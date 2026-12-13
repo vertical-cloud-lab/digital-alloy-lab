@@ -80,11 +80,13 @@ def material_class(m):
 
 
 def status_class(s):
+    """Earliest status word in the field's first statement (so 'flown ... not planned for production' reads flown)."""
     s = (s or "").lower()
-    for key in ("production", "flown", "tested", "certified", "development"):
-        if key in s:
-            return {"certified": "production"}.get(key, key)
-    return "not stated"
+    rules = ((r"flight[- ]spare", "tested"), (r"flight hardware delivered|delivered", "production"),
+             (r"(?<![a-z])production", "production"), (r"(?<![a-z])(?:flown|flight)", "flown"),
+             (r"(?<![a-z])(?:tested|qualified)", "tested"), (r"(?<![a-z])(?:certified|in service|serial)", "production"),
+             (r"(?<![a-z])development", "development"))
+    return _earliest(rules, (s.split(" | ")[0], s), "not stated")
 
 
 def fmt_sources(srcs):
