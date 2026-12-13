@@ -9,18 +9,29 @@ below are written by the script.
 
 ## The answer
 
-1. **No. At expected prices the lean FT-1 comes to about $48,500 all-in, $13,500 over $35,000, and the high end
-   ($56,500) is further off.** That's with every made part from outside vendors (variant 1, recommended). With BYU's
-   shop machining the pieces that aren't cut flat (variant 2), it's about $49,000 ($39,500–59,000).
+1. **No. At expected prices the lean FT-1 comes to about $58,500 all-in, $23,500 over $35,000, and the high end
+   ($69,500) is further off.** That's with every made part from outside vendors (variant 1, recommended). With BYU's
+   shop machining the pieces that aren't cut flat (variant 2), it's about $59,000 ($46,500–72,000).
+   - **It was $48,500 until 2026-12-13.** That figure predates the lines merged into `parts.csv` on 2026-12-12:
+     #412's safety kit, #408's braced cabinet table (C6b) and #409's bench and fixturing (B1–B10). `lean_cost.py`
+     stopped on them, so it wasn't rerun until it was routed through the Pareto run's
+     [`ftlib.py`](../../pareto/front/ftlib.py), which places them. With tax, shipping and contingency they add about
+     $10,000 at expected: about $7,000 for the safety kit as trimmed for a sealed Class 1 machine on 2026-12-13
+     (S10–S28 less S12, and a third pair of S2 eyewear), and about $3,000 for the table, bench and fixturing. With
+     #412's kit as merged (the barrier, the lit sign and six pairs of eyewear), it would be about $72,000
+     ([`../day0/safety-equipment.md`](../day0/safety-equipment.md)).
+   - Of the kit, the dust vacuum (S20), first-aid kit (S27) and eyewash (S28) are priced from $0 (CB 154 may have
+     them) to new, and the Class D extinguisher (S3) and room O₂ monitor (S4) at new; the cut path below takes S3
+     and S4 out if EHS agrees the room's own reach the bench.
 2. **Where the money goes.** On the decision video's basis (bought parts, made parts and shop time only), this build
-   is $28,500–35,500, about $32,000 at expected prices. All-in adds about $16,000:
-   - assembly and commissioning labor, $7,700 (about 255 h at the $30/h placeholder);
-   - contingency at 10 %, $3,700;
-   - Provo sales tax at 7.45 %, $2,500;
+   is $34,500–46,000, about $40,500 at expected prices. All-in adds about $18,000:
+   - assembly and commissioning labor, $7,800 (about 260 h at the $30/h placeholder);
+   - contingency at 10 %, $4,600;
+   - Provo sales tax at 7.45 %, $3,100;
    - argon, powder, filament and consumables, $1,500;
-   - shipping that the listings don't include, $800.
-3. **What would have to give for $35,000 at expected prices.** Five changes, in this order, reach $34,100 (variant 1,
-   to the nearest $100, because the line crossed matters):
+   - shipping that the listings don't include, $1,000.
+3. **$35,000 is out of reach at expected prices now.** The seven changes below, in this order, reach $41,400
+   (variant 1, to the nearest $100). Before the lines above were added, the first five reached $34,100.
 
    <!-- BEGIN cut-path (lean_cost.py writes this) -->
 
@@ -37,12 +48,13 @@ below are written by the script.
 
    <!-- END cut-path -->
 
-   Labor is the step that matters: with the other four changes made and labor still charged, the total is $41,800.
-   The tax step counts the refund Utah pays on purchases under $1,000 ([Purchasing](#purchasing)); without it, the
-   five changes reach $34,800.
-4. **The high end doesn't fit, even with all seven changes ($36,700).** It gets under $35,000 only if the 10 %
-   contingency goes too ($33,400), and then the funder carries any overrun. Variant 2's high end stays over even then
-   ($35,900), because its shop time runs to 71.5 h.
+   Labor is still the biggest step: with the other four of the first five changes made and labor still charged, the
+   total is $51,100. The tax step counts the refund Utah pays on purchases under $1,000 ([Purchasing](#purchasing));
+   without it, the first five changes reach $44,100. Taking out the 10 % contingency as well brings all seven to
+   $37,700, still over.
+4. **The high end is further off: $48,600 with all seven changes, and $44,200 with the 10 % contingency gone too.**
+   Variant 2's high end is $51,400 and $46,800, because its shop time runs to 71.5 h. Only the low ends get under
+   $35,000 with all seven changes ($34,300 and $33,900).
 5. **Xometry: yes, in variant 1.** Xometry's lowest-price tier makes the 11 pieces that aren't cut flat, printed or
    made by hand: $2,603, on one card. Ten of them carry tolerance callouts of ±0.0005–0.002 in.; the eleventh
    (MK-09c, standard ±0.005 in.) goes there because SendCutSend's CNC quote is dearer. JLCCNC quoted eight of the ten
@@ -53,8 +65,8 @@ below are written by the script.
    monitoring. Five PETG fixtures take 12.3 h and 467 g. The funder buys 1 kg of Bambu PC ($24–40) and 1 kg of PETG
    Basic ($17). No piece prints in carbon-fiber nylon: the FEA rejected that for the hopper arm, carriage bracket and
    piston riser ([`../printed/README.md`](../printed/README.md)).
-7. **Variant 1 is the recommendation.** It's cheaper at expected prices ($48,500 against $49,000) and at the high end
-   ($56,500 against $59,000). Its made parts are fixed quotes, where variant 2's shop time runs from 28.7 to 71.5 h.
+7. **Variant 1 is the recommendation.** It's cheaper at expected prices ($58,500 against $59,000) and at the high end
+   ($69,500 against $72,000). Its made parts are fixed quotes, where variant 2's shop time runs from 28.7 to 71.5 h.
    It costs one working day at the early end: Jan 19 against Jan 15, because Jan 18 is a holiday.
 8. **First coupons from a Dec 14 order: Jan 19 to Feb 15** (variant 1), **Jan 15 to Feb 15** (variant 2).
    - **The late end is the EKSMA beam dump (L9).** It's out of stock, arriving Jan 6 to Jan 26. If it ships from
@@ -94,7 +106,7 @@ estimate, 42.1 h, is lower than the middle, 50.1 h).
 | | Variant 1: no BYU shop time (recommended) | Variant 2: BYU shop at $65/h |
 |---|---|---|
 | What sets the early end | Xometry's lowest tier and the printed nozzle: the beam tube and lens collar (MK-10a, MK-10c) land Jan 4, a working day after S2 needs them, and the piston rod (MK-06a), nozzle and collector land Jan 5, a working day after FT-0 needs them | the bought parts (the beam dump) |
-| Payment | every order on a card (29 card orders, 4 eBay); none needs a purchase order, though Zaber's leaves only $102 for shipping ([below](#purchasing)) | the same, with no Xometry order |
+| Payment | every order on a card (38 card orders, 4 eBay); none needs a purchase order, though Zaber's leaves only $102 for shipping, and the dust vacuum's at its high end $73 ([below](#purchasing)) | the same, with no Xometry order |
 | What it gives up compared with B | everything in the list below, plus BYU's shop: 11 pieces depend on one outside vendor arriving as quoted, with no slack | everything in the list below; BYU's shop does what B's shop did, without B's Rush cutting |
 
 Closing variant 1's one-day gap takes the tube, collar and rod on Xometry's faster tiers, and the nozzle and collector
@@ -213,7 +225,7 @@ The change to the expected all-in total, with tax and contingency:
 | No sample pump (G8) | –$500 |
 | A wall bracket for the cylinder (G10b) | –$500 |
 | The lab's own 1 kg of powder | –$300 |
-| BYU's tax exemption, if it applies | –$2,700 |
+| BYU's tax exemption, if it applies | –$3,400 |
 | Two people on each assembly and commissioning day (`CREW = 2`) | about +$6,400 |
 
 ## Monitoring deferred: what to fit now
@@ -302,9 +314,9 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
   - 18–35 assembly and commissioning days at 8 h, one person (`CREW`);
   - 16 h of hand work on made parts;
   - 8–24 h for the stage swap's drawings and code;
-  - 33 orders at 0.25–0.5 h each.
+  - 42 orders at 0.25–0.5 h each.
 
-  That's 177 / 257 / 337 h. A second person on each day adds about $6,400 at expected.
+  That's 179 / 260 / 341 h. A second person on each day adds about $6,400 at expected.
 - **Argon, 36–113 m³:**
   - commissioning is 8–15 days of purging to 100 ppm, plus 1.5–3 h of nozzle flow a day;
   - five builds of 10–15 mm on the Ø40 plate take 14–27 m³;
@@ -312,14 +324,15 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
     rental at $8–11.
 - **Powder: 400–825 g**, so one 1 kg bottle of AlSi10Mg at $70–194/kg, plus $50–150 hazmat freight. That's five
   builds' doses, 150–400 g of commissioning layers, and a 100–200 g heel left in the hopper.
-- **Contingency: 10 % on everything but labor** ($3,200–4,200). The prices are this week's listings and quotes, so
+- **Contingency: 10 % on everything but labor** ($3,800–5,400). The prices are this week's listings and quotes, so
   the estimate itself is firm. 10 % covers what isn't:
   - five lines are used units ($4,700–5,800: the laser, scan head, f-theta lens, RTC4 and O₂ analyzer). Each has a
     30-day return window, so a fault found after the first month is the buyer's;
   - freight and shipping are allowances;
   - the Thorlabs layout and its gland aren't drawn yet.
 
-  10 % ($3,700 at expected) is about what replacing both the laser and the scan head would cost.
+  10 % ($4,600 at expected) is a little more than replacing both the laser and the scan head would cost
+  ($3,700–4,100).
 
 ## Purchasing
 
@@ -328,23 +341,26 @@ From [`../printed/out/slice.csv`](../printed/out/slice.csv) (Bambu Studio on the
   - The largest order is Zaber's: $3,162, or $3,398 with tax. It stays on a card only if Zaber's shipping is under
     $102, so ask Zaber for the freight before ordering.
   - If it has to go on a purchase order instead, first coupons don't move (the stage isn't on the critical path).
+  - The dust vacuum (S20, McMaster's own order) is $0–3,190: $0 if CB 154 already has a vacuum listed for
+    combustible metal dust (an EHS question), and $3,427 with tax at the high end, which leaves $73 for shipping.
   - Zaber is closed Dec 25, Dec 28 and Jan 1, with limited service Dec 24 to Jan 1, and says lead times may run
     longer than listed until Jan 4. On Dec 12 its pages listed the X-LSM150B-E03 at $3,004 and the X-USBDC at $46,
     both with a 1–5 day lead time, so an order on Dec 14 should ship before the break.
 - **McMaster is two orders a week apart.** The first goes on Dec 14 for S1, S2 and the early lines, the second on
   Dec 21 for FT-0, as `orders/mock_orders.py` staggers a vendor over the limit. If purchasing calls that a split, one
   purchase order on Dec 14 leaves variant 1's dates unchanged and moves variant 2's early end to Jan 19.
-- **The card orders come to $28,300–35,100 with tax, all in December.** BYU's cards take $10,000 a month each
-  ($20,000 on a department card), so December's orders need two department cards or four individual ones.
+- **The card orders come to $34,500–46,500 with tax, all in December.** BYU's cards take $10,000 a month each
+  ($20,000 on a department card), so December's orders need three department cards or five individual ones at the
+  high end (two or four at the low end).
 - **The four eBay purchases come to $2,500–3,300 with tax.** Whether a BYU card may pay eBay is `day0/README.md` §4's open
   question.
-- **Sales tax is in, as asked.** If BYU buys and its exemption applies, the total drops by about $2,700.
+- **Sales tax is in, as asked.** If BYU buys and its exemption applies, the total drops by about $3,400.
   - Utah Code [59-12-104.1](https://le.utah.gov/xcode/Title59/Chapter12/C59-12-S104.1_2026050620260506.pdf) (read
     Dec 12) exempts a 501(c)(3)'s purchases for its regular functions. The exemption applies at the till to purchases
     of $1,000 or more (on form TC-721RC). On smaller ones the tax is paid, and BYU applies to the Tax Commission for a
     refund.
-  - The cut path counts that refund. Without it, the tax step saves about $1,800 rather than $2,500, and the five
-    changes reach $34,800 rather than $34,100.
+  - The cut path counts that refund. Without it, the tax step saves about $2,300 rather than $3,200, and the first
+    five changes reach $44,100 rather than $43,300.
 
 ## Outside the total
 
@@ -411,13 +427,13 @@ tables marked in this README, and the vendor list below.
 
 <!-- BEGIN parts-by-vendor (lean_cost.py writes this) -->
 
-Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with tax and shipping, so each order's goods stay under $2,924 at the high price. Prices are listing prices before tax; the high end with 7.45 % tax is in parentheses.
+Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with tax and shipping, so each order's goods stay under $3,201 at the high price. Prices are listing prices before tax; the high end with 7.45 % tax is in parentheses.
 
-**1. McMaster (dust vacuum)**: purchase order; ordered Mon Dec 14, arrives Mon Jan 4 to Mon Jan 11; $0-3,190 ($3,427 with tax)
+**1. McMaster (dust vacuum)**: card; ordered Mon Dec 14, arrives Fri Dec 18 to Mon Dec 21; $0-3,190 ($3,427 with tax)
 
 - S20 ×1, $0-3,190: Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484) …
 
-**2. Zaber**: purchase order; ordered Mon Dec 14, arrives Tue Jan 5 to Wed Jan 20; $3,162 ($3,398 with tax)
+**2. Zaber**: card; ordered Mon Dec 14, arrives Wed Dec 16 to Mon Dec 28; $3,162 ($3,398 with tax)
 
 - M1d ×1, $3,004.00: Recoater stage: 152.4 mm, integrated controller, 104 mm/s, 25 N
 - C5a ×1, $112.00: Zaber PS14S-48V37 (48 V 3.75 A) for the X-LSM150B
@@ -671,6 +687,6 @@ Every order placed Mon Dec 14 unless shown. A card takes $3,500 a purchase with 
 - Powder seller: 1 kg AlSi10Mg (hazmat freight), card
 - Consumables (wipes, gloves, IPA, filters, spare seals), card, as needed
 
-Cards: the orders above that go on a card come to $31,061-39,493 with tax, all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; ../README.md's purchasing row), so December's orders need two department cards or four individual ones. The eBay purchases are on top.
+Cards: the orders above that go on a card come to $34,459-46,318 with tax, all in December. BYU's cards take $10,000 a month each ($20,000 on a department card; ../README.md's purchasing row), so December's orders need three department cards or five individual ones at the high end. The eBay purchases are on top.
 
 <!-- END parts-by-vendor -->

@@ -5,7 +5,8 @@ puts the nine child runs on one front, together with the fast-track merges of 20
 The objectives are ranked the way the request ranks them:
 
 1. **Safety first, never traded away.** A design is on the front only if it passes the strict safety gate
-   (`safety/gate.py` 1.15, which fails closed). The safety kit (#412) is in every point's bill.
+   (`safety/gate.py` 1.15, which fails closed). The safety kit (#412, trimmed on 2026-12-13 for a sealed Class 1
+   machine) is in every point's bill.
 2. **Printing a real part**, as a function score from 0 to 1. It is a weighted geometric mean of eight sub-scores,
    each from a simulation or a data sheet (coupon 0.30, process 0.15, shear 0.15, layer 0.15, frame 0.10, sheet 0.05,
    fume 0.05, O2 0.05).
@@ -48,8 +49,8 @@ Run of 2026-12-13 01:00 UTC: **380,211 designs where BYU only assembles, 207,361
 
 - **Nothing on the front meets either threshold.** No design that passes the gate reaches first print in 6 weeks at
   its expected end, or costs under $35,000. The 3-week goal is out of reach even at the low end, where the best is
-  4.2 weeks. The cheapest point is $77,500 all-in ($85,500 with facility work). The pick's bought parts alone are
-  $43,000–62,000 at listing prices: the lean FT-1's own $22,000–28,500, the safety kit's $11,500–21,000, and the bed,
+  4.2 weeks. The cheapest point is $63,500 all-in ($71,500 with facility work). The pick's bought parts alone are
+  $34,500–48,500 at listing prices: the lean FT-1's own $21,000–28,000, the safety kit's $4,000–7,500, and the bed,
   the cooling loop and the rest. That is before tax, labor, contingency and facility work
   ([§ Price](#price-why-nothing-is-near-35000)).
 - **The pick is the used 400 W laser (L1), Ø40 coupons first, then the T3 bed for three sub-size E8 bars.** It is
@@ -77,12 +78,13 @@ Run of 2026-12-13 01:00 UTC: **380,211 designs where BYU only assembles, 207,361
   ([`front/with_shop/`](front/with_shop/front.csv), 887,091 designs), the front has 55 points: 38 of the 42 here and
   17 with 42 shop hours. Eight of the 17 are T3-first designs with every T3 piece at Xometry. With the shop making the
   other parts, Xometry's only order is the T3 pieces ($2,783), on a card on day 0, so their first E8 bars come at
-  6.4 weeks (L1c) and 6.6 (L1, $90,000–93,000 all-in), against the pick's 6.7. They push the four L1c Ø40-then-T3
-  points off. The other nine are one-person builds 0.1 weeks before their assemble-only twins (7.3 against 7.4 weeks
-  to coupons, 8.0 against 8.1 to bars) at under $500 more. None of the 17 meets R-BYU-ASSEMBLES, so the pick stays.
-- **Four things each hold the pick's first print at days 20–23, so pulling in any one alone doesn't move it:** Facilities'
-  cooling tie-in, EKSMA's out-of-stock dump, the service barrier's purchase order and the field evaluation. With all
-  four pulled in and the used laser passing its bench test, the fastest real part reaches **5.3 weeks** and the pick
+  6.3 weeks (L1c) and 6.5 (L1, $76,000–79,500 all-in), against the pick's 6.7. They push the four L1c Ø40-then-T3
+  points off. The other nine are one-person builds 0.4 weeks before their assemble-only twins (7.0 against 7.4 weeks
+  to coupons, 7.7 against 8.1 to bars) at under $500 more. (Before the safety kit was trimmed on 2026-12-13, the eight
+  were at 6.4 and 6.6 weeks and the nine 0.1 weeks ahead. The trim moves these shop points, not the assemble-only
+  ones.) None of the 17 meets R-BYU-ASSEMBLES, so the pick stays.
+- **Three things each hold the pick's first print at days 19.5–23.5, so pulling in any one alone doesn't move it:**
+  Facilities' cooling tie-in, EKSMA's out-of-stock dump and the field evaluation. With all three pulled in and the used laser passing its bench test, the fastest real part reaches **5.3 weeks** and the pick
   **5.7** ([§ Getting under 6 weeks](#getting-under-6-weeks)).
 - **OSH Cut pickup changes no point's weeks,** and neither does a re-cut after fit-up. The flat parts have eight or
   more working days of slack, and the low end's path runs through machined parts, which OSH Cut doesn't make
@@ -94,7 +96,7 @@ Run of 2026-12-13 01:00 UTC: **380,211 designs where BYU only assembles, 207,361
   or on a PO if they alone are over ([`card_rule`](front/evaluate.py)). On the fastest mix, Xometry's share is
   $3,239, $38 over, so it goes on a PO. Its 8 T3-first points go from 6.4–6.6 weeks to 8.2–8.4 and leave the front,
   and four L1c Ø40-then-T3 points join it. The fastest T3-first designs in the run are now 7.3 weeks (L1c, every
-  T3 piece at Xometry, from $101,500 all-in, function up to 0.98) and 7.5 (L1). The pick's expected weeks don't
+  T3 piece at Xometry, from $87,500 all-in, function up to 0.98) and 7.5 (L1). The pick's expected weeks don't
   move, because its T3 pieces aren't needed until after the Ø40 coupons, but its low end goes from 4.5 to 4.7 weeks. "A week later" is the week `mock_orders.py`
   puts between a vendor's stage orders; its `STAGGER` table puts FT-1T3's own order on day 10, two weeks after the
   made parts. Read that way, the pick's low end is 5.7 weeks and its expected weeks are still 6.7
@@ -111,7 +113,7 @@ Run of 2026-12-13 01:00 UTC: **380,211 designs where BYU only assembles, 207,361
     - If purchasing let Xometry's two orders go as one card order on day 0 (about $5,400 of goods), the T3-first
       designs would come to 6.4 weeks (L1c) and 6.6 (L1). Eight would join the front and the four L1c Ø40-then-T3
       points would leave. The knee, and the knee with the requirements applied, stay. The fastest E8 bars with the
-      requirements applied would be a T3-first L1 on the 110 L/min recipe (6.6 weeks, $91,500 all-in, function
+      requirements applied would be a T3-first L1 on the 110 L/min recipe (6.6 weeks, $77,500 all-in, function
       0.97), 0.1 weeks before the pick for about $2,000 more. BYU's shop route frees the order the same way (above).
     - Ordering the T3 pieces first and Xometry's made parts a week later is slower (7.4 weeks at best), since FT-0
       waits on the made parts. No point joins.
@@ -222,11 +224,14 @@ moves, and in the expected all-in. A change to facility work is noted separately
 | all four at once | -0.98 wk (high -2.5) | -0.97 wk (high -2.5) | -0.98 wk (high -2.5) | -0.25 wk (high -2.5), -$1,500 | -0.62 wk (high -2.5), -$1,000 |
 <!-- END picks -->
 
-- **Why a single change doesn't move the pick.** On the expected chain, three tasks finish within days 20–23.5,
-  held by four things:
+- **Why a single change doesn't move the pick.** On the expected chain, three tasks finish within days 19.5–23.5,
+  held by three things:
   - Facilities' cooling tie-in for the water-cooled laser (2–8 weeks, 4 expected; an estimate from #411), at day 20;
-  - "S2 full power into the dump: parts in", at day 20, held by EKSMA's out-of-stock dump (L9, 10–20 days) and the
-    service barrier's purchase order (S9, Laservision USA, 10–14 working days for the PO);
+  - "S2 full power into the dump: parts in", at day 19.5, held by EKSMA's out-of-stock dump (L9, 10–20 days) alone.
+    The service barrier's purchase order held it at day 20 until the kit was trimmed on 2026-12-13: a sealed Class 1
+    machine needs no barrier, because no step fires above the guide laser with the box open
+    ([`safety-equipment.md`](../fast-track/day0/safety-equipment.md)). S2 itself still waits for the cooling tie-in
+    (day 20 + 1 day of work);
   - the field evaluation, at day 23.4, after FT-1's re-commission at day 15.9.
 
   Then come the Class 1 check at full power with the LSO (day 23.5), first tracks (24.5), FT-1's powder layers
@@ -246,8 +251,8 @@ moves, and in the expected all-in. A change to facility work is noted separately
   every point ([`front/bench_frames.md`](front/bench_frames.md)). On fixturing's finer mesh (9/18 mm), the design as
   drawn is 47.8 Hz rigid and 38.8 Hz on the bench. Every frame then lands at 32–50 Hz, still short of 60, and the
   function falls by 0.03–0.06. There, the same rule with the requirements applied would pick a Ø40-only point with the
-  steel portal (`L1-box-d40-gasr47-slit15-portal_steel-outside-d508-circC-c2`: 6.2 weeks, $82,500 all-in, function
-  0.77 on that mesh, against the pick's 0.91 at 6.7 weeks and $89,500). The steel portal keeps more of its frame
+  steel portal (`L1-box-d40-gasr47-slit15-portal_steel-outside-d508-circC-c2`: 6.2 weeks, $68,500 all-in, function
+  0.77 on that mesh, against the pick's 0.91 at 6.7 weeks and $75,500). The steel portal keeps more of its frame
   score than the g4b does. The pick stays the fastest E8 bars, and the request's order (a real part before weeks and
   price) still favors it. Fixturing's advice stands: build the frame as drawn, tap-test it on arrival, and keep the
   fans and the pump off its measured modes.
@@ -268,7 +273,7 @@ moves, and in the expected all-in. A change to facility work is noted separately
   - If the Ø40 hopper had kept its 3.0 mm slot (before #413): function −0.27, from 2.0 layers a stroke to an
     overdose.
 - **A preference for E8 bars by 6 weeks** isn't reachable either. With the requirements applied, the fastest E8 bars
-  are the pick's, at 6.7 weeks. On the front as a whole, L1c's Ø40-then-T3 points reach 6.6 weeks ($100,000–102,500
+  are the pick's, at 6.7 weeks. On the front as a whole, L1c's Ø40-then-T3 points reach 6.6 weeks ($86,000–88,500
   all-in), but L1c has no return window or guarantee (R-USED-OK). The T3-first points that were 6.4–6.6 weeks before
   the card rule (above) are now 8.2–8.4 weeks, and the fastest T3-first designs in the run are 7.3 weeks (6.4 with
   BYU's shop making the other parts, which R-BYU-ASSEMBLES rules out).
@@ -280,13 +285,12 @@ Each one, and what it would take:
 
 | Hold on the path | What would pull it in | Who decides |
 |---|---|---|
-| Facilities' cooling tie-in (2–8 weeks, #411's estimate) | Ask on day 0. Or use the air-cooled L1c, which needs no building water: it is the fastest front point, 6.1 weeks at $91,000 all-in | BYU Facilities |
+| Facilities' cooling tie-in (2–8 weeks, #411's estimate) | Ask on day 0. Or use the air-cooled L1c, which needs no building water: it is the fastest front point, 6.1 weeks at $77,500 all-in | BYU Facilities |
 | EKSMA's 1 kW dump, out of stock (10–20 days) | Back in stock (2–4 days). The Ophir dump costs $3,000 more and doesn't move the weeks alone | EKSMA |
-| The service barrier's purchase order (S9, 10–14 working days) | The LSO allows alignment on the guide laser, so the barrier is needed only for service | BYU's Laser Safety Officer |
 | The field evaluation (IFC 319.3.2) | Booked for the day assembly ends (0.5 weeks expected instead of 1.5) | An approved agency |
 | The used laser's risk allowance (0.4 weeks for L1) | The bench test passes on arrival | The laser, on the bench |
 
-With all five, the fastest real part is at 5.3 weeks, and the pick, which also has the fastest E8 bars with the
+With all four, the fastest real part is at 5.3 weeks, and the pick, which also has the fastest E8 bars with the
 requirements applied, at 5.7. That is
 under the threshold at the expected end only. The high ends come down only to 11.9 weeks for the fastest
 real part and 12.6 for the pick, because the late chain
@@ -352,11 +356,12 @@ Its bought and made lines by group (before tax and shipping; every line's vendor
 **BYU-side work:** 472 h expected of assembly, commissioning, orders, hand work and the cabinet build (the controls run's 50 / 82 / 139 h are in it), at the $30/h placeholder; no BYU shop time. The point's [BOM](front/bom/L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2.md#byu-side-work) splits the hours.
 <!-- END money -->
 
-The pick's all-in is $89,500. Without the labor line it is about $75,000, and without labor and sales tax about
-$70,500: the three ways OQ-35K-COVERS asks for. Its bought parts, freight and made parts alone come to about $58,500
+The pick's all-in is $75,500. Without the labor line it is about $61,500, and without labor and sales tax about
+$57,500: the three ways OQ-35K-COVERS asks for. Its bought parts, freight and made parts alone come to about $47,500
 expected, which is the basis the decision video uses. The safety kit and the cabinet table are
-in every point. The kit is $11,500–21,000 in parts before tax and shipping, and the barrier (S9) is $7,000–12,500 of
-it. The price a vendor charges BYU is a **quote** (read from the vendor's page, with its date in `parts.csv` or the
+in every point. The kit is $4,000–7,500 in parts before tax and shipping (S10–S28 less S12; S2's three pairs of eyewear are
+in the lean FT-1's lines). It was $11,500–21,000 before the 2026-12-13 trim, and the barrier (S9) was $7,000–12,500
+of that. The price a vendor charges BYU is a **quote** (read from the vendor's page, with its date in `parts.csv` or the
 child's `options.csv`), a **datasheet**, or an **estimate** (labor hours, facility work, the field evaluation,
 allowances). Each BOM line says which.
 
@@ -405,8 +410,8 @@ reasons: [`front/requirements.md`](front/requirements.md) and [`front/requiremen
   drawn nozzle and aren't scored; see the answer.)
 - **R-CARDS-POS fails on the 6 L1v3 points.** The eBay laser is up to $6,500 with tax (its two search prices
   disagree), over a card's $3,500 limit, so buying it is a question for purchasing. The other 36 are "edge": Zaber's
-  order is $3,438 with tax at the low shipping estimate and $3,518 at the high one. The pick has 47 card orders,
-  $57,000 at the high end, so it needs at least six cards' $10,000 monthly limits in December (five to seven across
+  order is $3,438 with tax at the low shipping estimate and $3,518 at the high one. The pick has 45 card orders,
+  $56,000 at the high end, so it needs at least six cards' $10,000 monthly limits in December (five to seven across
   the front).
 - **A-INERT-CYL is a task on every T3 point.** The second cylinder on a manifold (G2b) needs the industrial
   hygienist's review. At 110 L/min a build uses about 2.0 cylinders (an estimate), so there's no margin. Asked on day
@@ -463,8 +468,8 @@ one, and a used 200 W YLR-200-AC as the other 120 V unit:
 | Level | What it is | Best front point | Why not the pick |
 |---|---|---|---|
 | L1v1 | New, from IPG, by quote | not on the front | About 18.5 weeks to first print (IPG's lead); +$14,000 against L1 |
-| L1v2 | Used, imported as-is, on a purchase order | 8.9 weeks, $77,500 all-in, function 0.66 (the cheapest point on the front); its best-scoring point is 0.97 at 9.6 weeks and $88,500 | The PO and the import put it 1.7 weeks after L1 on the same design (7.9 weeks at best, with two people, off the front); no guarantee or return window (R-USED-OK) |
-| L1v3 | A used 200 W YLR-200-AC, not the 300 W; an eBay listing, unverified | 6.7 weeks, $79,500 all-in, function 0.61 (the drawn Ø40 gas case); its best-scoring point is 0.84 at 7.2 weeks and $88,000 | Up to $6,500 in one order, over a card's limit; 200 W; unverified, with no guarantee |
+| L1v2 | Used, imported as-is, on a purchase order | 8.9 weeks, $63,500 all-in, function 0.66 (the cheapest point on the front); its best-scoring point is 0.97 at 9.6 weeks and $75,000 | The PO and the import put it 1.7 weeks after L1 on the same design (7.9 weeks at best, with two people, off the front); no guarantee or return window (R-USED-OK) |
+| L1v3 | A used 200 W YLR-200-AC, not the 300 W; an eBay listing, unverified | 6.7 weeks, $65,500 all-in, function 0.61 (the drawn Ø40 gas case); its best-scoring point is 0.84 at 7.2 weeks and $74,500 | Up to $6,500 in one order, over a card's limit; 200 W; unverified, with no guarantee |
 
 On the knee, swapping L1 for L1v2 costs 0.005 of function (300 W against 400 W) and adds 1.7 weeks, at about the
 same all-in: it needs no water loop, and its facility work is less (no tie-in).
@@ -497,8 +502,11 @@ cools the scan head and the dump. Which 120 V circuit the laser uses is still fo
   ([`front/sensitivities.md`](front/sensitivities.md)). Left free, the chiller would beat the loop at every
   water-cooled point, since cooling moves no sub-score. The loop's case is one circuit fewer and less heat in the
   room, not price. The air-cooled YLR-300-AC needs only a CW-5000DI recirculator for the head and dump.
-- **The safety kit (#412, PR 419)** is in every point's bill: eyewear, the service barrier, the lit door sign, powder
-  handling, bonding, respirators, storage and signs (S2 and S7–S28). The gate reads the kit from the bill, and a
+- **The safety kit (#412, PR 419; trimmed for a sealed Class 1 machine on 2026-12-13)** is in every point's bill:
+  three pairs of eyewear, the NOTICE sign at the strip doors, powder handling, bonding, respirators, storage, labels
+  and the room items CB 154 may already have, priced $0 to new (S2, S10, S11 and S13–S28). The service barrier (S9),
+  the lit door sign (S7, S8) and the eyewear dispenser (S12) are options the LSO can ask for: `FRONT_BARRIER` and
+  `FRONT_DOOR_SIGN` below. The gate reads the kit from the bill, and a
   design missing any of it fails. The kit replaces five of the gate's own add-on rows, so nothing is counted twice.
 - **The cabinet table (#408, PR 420)** is in every point (C6b). Its H2c shelf for FT-0's LRS-350-24 is left out,
   because the lean build runs H2b's 600 W supply from FT-0 on (`ftlib.py`).
@@ -556,7 +564,7 @@ The items from each child's not-done list that could move a number on this front
 | Optimizer (#394, PR 396) | Superseded by this run, except the two gas knobs it left out (the slot's height and the gap) |
 | Fixturing (#409, PR 421) | The wall, the slab and whether CB 154 is at grade need measuring. EHS hasn't confirmed the anchoring. Merged at 20:48 UTC. On the anchored bench the gantry's head-against-bed mode is 33.7 Hz (38.8 Hz on the finer mesh; 33.2 Hz with MK-09's real 10.37 kg) against the 60 Hz minimum, and nothing tried on the bench passes; only a welded steel frame on a rigid base does (70.1 Hz). The cabinet's table is 8.3–9.7 Hz, a near-miss on its 10 Hz comfort criterion. The mast's 33.6 Hz is in the fans' band |
 | Chilled water (#411, PR 417) | BYU's chilled-water figures aren't public. The tie-in and a new circuit are allowances ($500–2,000 each), and the route is assumed |
-| Safety kit (#412, PR 419) | Nothing bought or sent. The barrier maker hasn't given protection times at our beam sizes. The doorway isn't measured |
+| Safety kit (#412, PR 419; trimmed 2026-12-13) | Nothing bought or sent. The LSO hasn't agreed that service with the box open is guide laser only, or said whether a barrier is wanted anyway (the curtain or the PLSP-02 are costed as options). Which room items CB 154 already has is unknown |
 | Hopper fix (#413, PR 418) | Four DEM cases were cut off, 316L with the shutter isn't simulated, and the shutter isn't yet marked required for 316L |
 
 ## How to re-run
@@ -579,5 +587,6 @@ python synthesis_readme.py        # this README's generated blocks
 ```
 
 Environment switches: `FRONT_OSH_PICKUP=0` (ship OSH Cut's parts), `FRONT_OSH_RECUT=1` (one re-cut after fit-up),
-`FRONT_BARRIER_TASK=later` (the barrier for service only), `FRONT_PATCH=cool_fast,laser_ok,dump_fast,field_fast`, and
+`FRONT_BARRIER=curtain|newport` (add a service barrier: S9a or S9b), `FRONT_BARRIER_TASK=later` (bought for
+service only, not before full power), `FRONT_DOOR_SIGN=1` (the lit door sign, S7 and S8), `FRONT_PATCH=cool_fast,laser_ok,dump_fast,field_fast`, and
 `FRONT_PRICE_WITH_FACILITY=1` (rank on the total with facility work).

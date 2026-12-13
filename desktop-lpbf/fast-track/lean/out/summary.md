@@ -50,7 +50,7 @@ Critical chain, variant 2, late: S2 FULL POWER INTO THE DUMP: parts in (Tue Jan 
 | cut | A wall bracket and chain for the one cylinder in place of the Justrite stand (G10b), estimate $60-120 | -$511 |
 | cut | The lab's own AlSi10Mg powder, if it has 1 kg | -$266 |
 
-With the beam dump (L9) shipped from stock: first coupons 2027-01-19 to 2027-02-09 (variant 1), 2027-01-14 to 2027-02-09 (variant 2).
+With the beam dump (L9) shipped from stock: first coupons 2027-01-19 to 2027-02-04 (variant 1), 2027-01-13 to 2027-02-04 (variant 2).
 
 On the decision video's basis (bought parts, made parts and shop time; no tax, shipping, labor, consumables or contingency): variant 1 $34,406-$46,187, variant 2 $34,060-$48,722.
 
@@ -102,7 +102,7 @@ From the tax-exempt step on, if the tax paid on purchases under $1,000 isn't cla
 
 Monitoring deferred (MON1, MON2, MON4, MON5, MON6, MON8, MON8b, C7, at FT-1's quantities): $6,728-8,823 of bought parts, before tax.
 
-Zaber's order: $3,162.00 before tax, $3,397.57 with it, so it stays on a card if shipping is under $-196.08. On a purchase order instead, first coupons 2027-01-19 to 2027-02-15 (variant 1), 2027-01-15 to 2027-02-15 (variant 2).
+Zaber's order: $3,162.00 before tax, $3,397.57 with it, so it stays on a card if shipping is under $102.43. On a purchase order instead, first coupons 2027-01-19 to 2027-02-15 (variant 1), 2027-01-15 to 2027-02-15 (variant 2).
 
 If McMaster's two orders count as a split and go on one purchase order: first coupons 2027-01-19 to 2027-02-15 (variant 1), 2027-01-19 to 2027-02-15 (variant 2).
 

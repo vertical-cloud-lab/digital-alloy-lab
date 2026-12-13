@@ -115,7 +115,9 @@ R-FT-FIRST, C-PAPER-DEADLINE (Feb 28, 2027, context only).
      the expected prices", all-in (lean ping), then "goal under $35,000; treat it as a threshold", ranked fourth
      (Pareto ping, 30 minutes later). The Genesis proposal had budgeted "a desktop LPBF (about $40,000)" (Apr 2026).
    - What it covers is open (OQ-35K-COVERS): the lean FT-1 came to about $48,500 all-in, and reached $35,000 only with
-     about 255 h of labor uncharged and a tax-exempt buyer.
+     about 255 h of labor uncharged and a tax-exempt buyer. Rerun on 2026-12-13 with the lines merged on 2026-12-12
+     (#412's safety kit, as trimmed for a sealed Class 1 machine; #408's table; #409's bench and fixturing), it is
+     about $58,500, and its seven cuts reach $41,400 ([`../../fast-track/lean/README.md`](../../fast-track/lean/README.md)).
    - The price definition doesn't match. R-FACILITY-APART keeps CB 154 work (circuit, exhaust, argon plumbing, LSO,
      EHS) out of the all-in total, but the study's evaluator adds circuit work, the exhaust run and the field
      evaluation to every price.
