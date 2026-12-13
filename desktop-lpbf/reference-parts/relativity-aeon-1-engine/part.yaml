@@ -1,7 +1,7 @@
 slug: relativity-aeon-1-engine
 part: 'Relativity Space Aeon 1: printed GRCop-42 regeneratively cooled thrust chamber with injector head'
 catalog_id: relativity-aeon-1-engine
-generated_utc: '2026-12-13T07:49:53Z'
+generated_utc: '2026-12-13T07:51:48Z'
 fidelity:
   grade: C
   reason: the outer profile (barrel, zigzag manifold band, convergent, throat and collar, bell, joint flange) is
@@ -376,6 +376,6 @@ files:
   render: render.png
 notes: The previous grade-D model assumed 6.9 MPa and got a 111 mm throat with L* 1.0 m from an assumed contraction
   ratio of 3. The photos put the throat's outside at about 170 mm; with a regen wall of a few millimeters the gas-side
-  throat is near 158 mm, the chamber pressure near 3.5 MPa and L* near 1.1 m, a consistent set. A thick structural
+  throat is near 158 mm, the chamber pressure near 3.6 MPa and L* near 1.1 m, a consistent set. A thick structural
   jacket would shrink the throat and raise the pressure.
 section_suggestion: a 100 mm arc of the throat region's channel wall, 10 mm tall, on the T3 plate

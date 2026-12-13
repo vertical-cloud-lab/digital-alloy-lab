@@ -131,4 +131,4 @@ or 316L stand in for geometry checks.
 
 ## Notes
 
-The previous grade-D model assumed 6.9 MPa and got a 111 mm throat with L* 1.0 m from an assumed contraction ratio of 3. The photos put the throat's outside at about 170 mm; with a regen wall of a few millimeters the gas-side throat is near 158 mm, the chamber pressure near 3.5 MPa and L* near 1.1 m, a consistent set. A thick structural jacket would shrink the throat and raise the pressure.
+The previous grade-D model assumed 6.9 MPa and got a 111 mm throat with L* 1.0 m from an assumed contraction ratio of 3. The photos put the throat's outside at about 170 mm; with a regen wall of a few millimeters the gas-side throat is near 158 mm, the chamber pressure near 3.6 MPa and L* near 1.1 m, a consistent set. A thick structural jacket would shrink the throat and raise the pressure.

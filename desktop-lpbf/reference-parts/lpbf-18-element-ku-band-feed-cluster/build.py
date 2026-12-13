@@ -23,17 +23,23 @@ S = [
            "40-beam European coverage from a three-reflector single-feed-per-beam antenna"),
     Source("S2", "Ku-band SFB-cluster manufactured by additive manufacturing techniques (Kilian et al.)",
            "Proc. 13th European Conference on Antennas and Propagation (EuCAP 2019), Airbus Defence and Space",
-           "2019", "https://doi.org/10.1109/JMW.2023.3250343",
+           "2019", "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Ku-band%20SFB-cluster%20manufactured%20by%20additive%20manufacturing%20techniques",
            "copyrighted, cited only (S1 ref. [82]; original not retrieved)",
-           "original report of the cluster (S1 ref. [82]); URL points to S1, which cites it"),
+           "original report of the cluster (S1 ref. [82]); URL is an IEEE Xplore title search"),
     Source("S3", "Multiple spot beam reflector antenna for high throughput satellites using additive manufacturing "
            "technology (Sommer et al.)", "Proc. EuCAP 2019, Airbus Defence and Space", "2019",
-           "https://doi.org/10.1109/JMW.2023.3250343", "copyrighted, cited only (S1 ref. [81]; original not retrieved)",
-           "the antenna the cluster serves (S1 ref. [81]); URL points to S1, which cites it"),
+           "https://ieeexplore.ieee.org/search/searchresult.jsp?queryText=Multiple%20spot%20beam%20reflector%20antenna%20for%20high%20throughput%20satellites%20using%20additive%20manufacturing%20technology",
+           "copyrighted, cited only (S1 ref. [81]; original not retrieved)",
+           "the antenna the cluster serves (S1 ref. [81]); URL is an IEEE Xplore title search"),
     Source("S4", "Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing (Szymkiewicz, "
            "Konkel, Hartwanger, Schneider)", "EuCAP 2016, Airbus Defence and Space", "2016",
            "https://doi.org/10.1109/EuCAP.2016.7481434", "copyrighted, cited only",
            "the same group's printed Ku-band side-arm OMT, the OMT type drawn here (topology only)"),
+    Source("S5", "Additive manufacturing of RF components for multiple beam antennas (abstract, ESA 5B.121 ADMAC)",
+           "Airbus Defence and Space at an ESA/ESTEC workshop (indico)", "2018-10",
+           "https://indico.esa.int/event/236/contributions/2237/", "copyrighted, cited only",
+           "context: single-feed-per-beam horn clusters for VHTS; Airbus designed, printed and measured feed chains "
+           "including network and horn under ESA's ADMAC activity"),
 ]
 d = {
     "env_w": Dim(191.0, "S1 (stated envelope)", "+-1"),
