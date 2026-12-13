@@ -100,6 +100,12 @@ table's legs on B9 plates too). With them parts.csv's totals, summed exactly and
 `fast_track.py`'s tables in `out/` were not regenerated (the README's §3.7 totals round each line first, so they read
 $500 lower at the top).
 
+**Since 2026-12-13** (PR 294) the safety kit is trimmed for a sealed Class 1 machine (no service barrier, three pairs
+of eyewear, the lit sign and the dispenser as options;
+[`../../../day0/safety-equipment.md`](../../../day0/safety-equipment.md)). With these lines and the trimmed kit,
+`out/costs.csv` gives FT-0 $35,000–57,500, FT-1 $48,500–78,000 and FT-1V $54,500–82,000
+([`../../../README.md`](../../../README.md) §3.8).
+
 **Clash check** ([`cad/ft_fixture_check.py`](../../../cad/ft_fixture_check.py) →
 [`cad/out/fixture-clashes.json`](../../../cad/out/fixture-clashes.json)). Every fixturing part, plus the mast's ties
 and the reel, was intersected with every part it touches in S1, S2, FT-0, FT-1 and FT-1V: **no clashes**, and 27–30
