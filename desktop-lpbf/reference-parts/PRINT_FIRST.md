@@ -3,7 +3,8 @@
 Issue 430. These are the ten reconstructions in [`catalog.md`](catalog.md) that we'd print first on FT-1
 (`desktop-lpbf/fast-track/` on the `claude/desktop-lpbf-fast-track` branch). Each one is a real aerospace part that has
 flown, been qualified, or been tested (hot fire, engine run or antenna range). Its geometry comes from stated dimensions or scaled figures
-(grade B or C, not a guessed envelope), and the piece fits an FT-1 bed at full size. Most pieces carry one feature
+(grade B or C, not a guessed envelope), and the piece fits an FT-1 bed (at full size, except the Bradford and F-22 brackets
+at 0.55x and 0.6x). Most pieces carry one feature
 near FT-1's limits: walls under 0.4 mm, channels under 0.8 mm, angled orifices, or closed internal passages.
 
 The pieces are already cut out of the models by [`make_print_sections.py`](make_print_sections.py): each part's
