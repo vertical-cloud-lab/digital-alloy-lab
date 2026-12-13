@@ -14,7 +14,7 @@ from refpart import Dim, Part, Source, finish  # noqa: E402
 
 IN = 25.4
 S = [
-    Source("S1", "US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector (M. R. Donovan)",
+    Source("S1", "US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector",
            "Delavan Inc. (USPTO application 13/918,437)", "2014-12-18",
            "https://patents.google.com/patent/US20140367494A1/en",
            "US patent (public domain drawings)",

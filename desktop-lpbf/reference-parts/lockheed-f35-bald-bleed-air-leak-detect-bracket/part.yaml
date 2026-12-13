@@ -27,8 +27,7 @@ sources:
     license: copyrighted, cited only
     used_for: the catalog row
   S3:
-    title: 'Case study: additive manufacturing of aerospace brackets (R. R. Dehoff, C. Tallman, C. E. Duty, W. H.
-      Peter, Y. Yamamoto, W. Chen, C. A. Blue)'
+    title: 'Case study: additive manufacturing of aerospace brackets (ORNL)'
     org: Advanced Materials & Processes 171(3):19-22 (ASM); OSTI 1069333
     date: 2013-03
     url: https://www.osti.gov/biblio/1069333-case-study-additive-manufacturing-aerospace-brackets
@@ -36,7 +35,7 @@ sources:
     used_for: the BALD bracket on the hot side of the engine of the F-35, a tertiary structure under light loading,
       chosen to show AM cutting cost and scrap (abstract via search summary; full text not read)
   S4:
-    title: Electron beam melting technology improvements, CRADA final report NFE-12-04045 (R. R. Dehoff)
+    title: Electron beam melting technology improvements, CRADA final report NFE-12-04045
     org: Oak Ridge National Laboratory, ORNL/TM-2019/1092
     date: '2019-01-18'
     url: https://info.ornl.gov/sites/publications/Files/Pub122196.pdf

@@ -17,13 +17,12 @@ S = [
     Source("S2", "Laser-based additive manufacturing technologies for aerospace applications",
            "Advanced Engineering Materials", "2019", "https://doi.org/10.1002/adem.201900617", "copyrighted, cited only",
            "the catalog row"),
-    Source("S3", "Case study: additive manufacturing of aerospace brackets (R. R. Dehoff, C. Tallman, C. E. Duty, "
-           "W. H. Peter, Y. Yamamoto, W. Chen, C. A. Blue)", "Advanced Materials & Processes 171(3):19-22 (ASM); "
+    Source("S3", "Case study: additive manufacturing of aerospace brackets (ORNL)", "Advanced Materials & Processes 171(3):19-22 (ASM); "
            "OSTI 1069333", "2013-03", "https://www.osti.gov/biblio/1069333-case-study-additive-manufacturing-aerospace-brackets",
            "copyrighted, cited only",
            "the BALD bracket on the hot side of the engine of the F-35, a tertiary structure under light loading, "
            "chosen to show AM cutting cost and scrap (abstract via search summary; full text not read)"),
-    Source("S4", "Electron beam melting technology improvements, CRADA final report NFE-12-04045 (R. R. Dehoff)",
+    Source("S4", "Electron beam melting technology improvements, CRADA final report NFE-12-04045",
            "Oak Ridge National Laboratory, ORNL/TM-2019/1092", "2019-01-18",
            "https://info.ornl.gov/sites/publications/Files/Pub122196.pdf",
            "approved for public release; copyrighted, cited only",

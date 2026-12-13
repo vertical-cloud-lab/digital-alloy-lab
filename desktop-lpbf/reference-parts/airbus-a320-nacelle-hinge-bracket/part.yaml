@@ -20,7 +20,7 @@ sources:
     license: copyrighted, cited only
     used_for: the catalog row's original source (titanium replacing HC101 steel, about 10 kg per aircraft)
   S2:
-    title: Topology optimization of an additive layer manufactured (ALM) aerospace part (M. Tomlin, J. Meyer, EADS
+    title: Topology optimization of an additive layer manufactured (ALM) aerospace part (EADS
       Innovation Works; 7th Altair CAE Technology Conference)
     org: Altair Engineering
     date: '2011'

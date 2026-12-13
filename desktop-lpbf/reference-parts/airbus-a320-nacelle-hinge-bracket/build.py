@@ -1,6 +1,6 @@
 """Airbus A320 nacelle hinge bracket, topology-optimized for LPBF (DMLS) Ti-6Al-4V (EADS Innovation Works, AVLAM
 project, 2011; EOS/EADS life-cycle study, 2014). Reconstruction for issue 430 from the figures and stated masses in
-Tomlin and Meyer (2011). Every number is a Dim with its source. Run with the CadQuery env: python build.py
+EADS Innovation Works' 2011 topology-optimization paper (S2). Every number is a Dim with its source. Run with the CadQuery env: python build.py
 """
 import sys
 from pathlib import Path
@@ -14,8 +14,8 @@ S = [
     Source("S1", "Metal additive manufacturing in aerospace: a review", "Materials & Design", "2021",
            "https://doi.org/10.1016/j.matdes.2021.110008", "copyrighted, cited only",
            "the catalog row's original source (titanium replacing HC101 steel, about 10 kg per aircraft)"),
-    Source("S2", "Topology optimization of an additive layer manufactured (ALM) aerospace part (M. Tomlin, J. Meyer, "
-           "EADS Innovation Works; 7th Altair CAE Technology Conference)", "Altair Engineering", "2011",
+    Source("S2", "Topology optimization of an additive layer manufactured (ALM) aerospace part "
+           "(EADS Innovation Works; 7th Altair CAE Technology Conference)", "Altair Engineering", "2011",
            "https://pfonline.com/cdn/cms/uploadedfiles/topology-optimization-of-an-additive-layer-manufactured-aerospace-part.pdf",
            "copyrighted, cited only",
            "the part and its job (6 bolts to the nacelle door, a hinge to the nacelle structure, 8 hinges per nacelle), "

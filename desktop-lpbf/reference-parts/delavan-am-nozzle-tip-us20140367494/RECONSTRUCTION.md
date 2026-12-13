@@ -12,7 +12,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector (M. R. Donovan)](https://patents.google.com/patent/US20140367494A1/en) (Delavan Inc. (USPTO application 13/918,437), 2014-12-18) | US patent (public domain drawings) | FIG. 2 (whole injector: feed arm, inlet fittings, nozzle tip 116), FIG. 3 (section of the monolithic nozzle body 125), FIG. 4 (body with the pressure atomizer 162); text: circuits, ports, vanes, DMLS, 0.02 mm layers, Co-Cr or Ni-base powders, prior art for the Allison 501-K |
+| S1 | [US 2014/0367494 A1, Additively manufactured nozzle tip for fuel injector](https://patents.google.com/patent/US20140367494A1/en) (Delavan Inc. (USPTO application 13/918,437), 2014-12-18) | US patent (public domain drawings) | FIG. 2 (whole injector: feed arm, inlet fittings, nozzle tip 116), FIG. 3 (section of the monolithic nozzle body 125), FIG. 4 (body with the pressure atomizer 162); text: circuits, ports, vanes, DMLS, 0.02 mm layers, Co-Cr or Ni-base powders, prior art for the Allison 501-K |
 
 Committed reference images (public domain or openly licensed only):
 
