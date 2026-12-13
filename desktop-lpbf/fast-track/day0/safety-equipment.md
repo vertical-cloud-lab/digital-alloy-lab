@@ -36,7 +36,7 @@ So service with the box open is guide laser only, and a Class 1 machine with no 
 Where the details live:
 - **Parts:** the S lines of [`../parts.csv`](../parts.csv), which keep the exact list prices with the stock text as read. Prices here are rounded to the nearest $500.
 - **Numbers:** for the eyewear and the fallback barriers, [`safety-kit-numbers.md`](safety-kit-numbers.md), written by [`safety_kit.py`](safety_kit.py).
-- **Drawings:** [`../cad/ft_safety.py`](../cad/ft_safety.py) still draws #412's proposal, including the lit sign, the dispenser and the barrier ring. They are now options (§4), and the drawing hasn't been updated.
+- **Drawings:** [`../cad/ft_safety.py`](../cad/ft_safety.py) draws the trimmed kit in the room (redrawn 2026-12-13): the NOTICE sign at the strip doors, the eyewear on a shelf inside, and no barrier ([`../README.md`](../README.md) §3.7a).
 - **Questions for the LSO and EHS:** in §5, and in [`README.md`](README.md) §1 and §2.
 
 The LSO and EHS decide all of this. These are the proposals and the reasons to put to them.

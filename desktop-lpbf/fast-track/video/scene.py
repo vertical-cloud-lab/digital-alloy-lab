@@ -120,9 +120,9 @@ def floor_z():
 
 def room():
     """{name: dict(V, F, color, opacity)}: floor, back wall, the bench's legs and shelf. The bench top is ft_model's.
-    The back wall comes from cad/ft_safety.py (#412), cut for CB 154's strip doors, with the lit sign and the posted
-    procedures outside them, and the eyewear cabinet, Class D extinguisher, first aid kit, lockout station, eyewash,
-    powder cabinet and spill kit inside. The strips are drawn at opacity 0.35; v3's story3.py draws every room actor
+    The back wall comes from cad/ft_safety.py (#412, trimmed 2026-12-13), cut for CB 154's strip doors, with the
+    NOTICE sign, the posted procedures and the eyewash outside them, and the eyewear shelf, Class D extinguisher,
+    first aid kit, lockout station, powder cabinet and spill kit inside. The strips are drawn at opacity 0.35; v3's story3.py draws every room actor
     opaque, which still reads as a strip door."""
     import ft_safety as FS
     zb = bench_z()
@@ -142,10 +142,10 @@ def room():
 
 
 def service_barrier():
-    """#412: the ring of laser barrier panels set up around the bench only while the beam path is open (alignment, power
-    checks, head service), with the ANSI NOTICE sign of the temporary laser controlled area on its entry panel; the
-    same {name: dict(V, F, ...)} as room(). cad/ft_safety.py CAMS has cameras for it ('service') and for the strip doors
-    from outside ('door') and inside ('inside')."""
+    """#412's ring of laser barrier panels, dropped on 2026-12-13 (PR 294): every step above the guide laser runs in the
+    closed, interlocked box, so service with the box open is guide laser only and needs no barrier. Kept so that older
+    scripts still run: it returns an empty {name: dict(V, F, ...)}. cad/ft_safety.py CAMS has cameras for the strip
+    doors from outside ('door') and inside ('inside')."""
     import ft_safety as FS
     return FS.meshes(floor_z(), ("service",))
 

@@ -34,7 +34,7 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [`fab/review-r3.md`](fab/review-r3.md) | round 3: a separate review of the fabrication programs and the shop-hour allowances |
 | [§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build), [`analysis/out/cfd/ft1t3.md`](analysis/out/cfd/ft1t3.md), [`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), [`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md) | FT-1T3 (2026-12-09): three tensile bars a build on FT-1, with its gas CFD, thermal FE and optics checks |
 | [`flat/`](flat/README.md), [`quotes/`](quotes/README.md) | 2026-12-11: FT-1's made parts redesigned as laser-cut, bent and stacked flat parts (DXF, STEP, checks, hours), instant quotes from OSH Cut and SendCutSend, and a 3-week schedule on the fastest options |
-| [`day0/safety-equipment.md`](day0/safety-equipment.md), [`cad/ft_safety.py`](cad/ft_safety.py) | 2026-12-12 (#412): the safety equipment (eyewear, the service barrier, the lit door sign, powder, argon, heat, lockout, first aid) with the LSO's and EHS's questions, drawn in the CAD and the video's room model |
+| [`day0/safety-equipment.md`](day0/safety-equipment.md), [`cad/ft_safety.py`](cad/ft_safety.py) | 2026-12-12 (#412), trimmed 2026-12-13 for a sealed Class 1 machine: the safety equipment (eyewear, signs, powder, argon, heat, lockout, first aid; no service barrier, with two fallbacks and the lit sign as the LSO's options), the full-power step audit, and the LSO's and EHS's questions, drawn in the CAD and the video's room model |
 | [`lean/`](lean/README.md) | 2026-12-12: the lean FT-1 (Ø40 bed only, monitoring deferred, Thorlabs piston stage) costed all-in with tax, labor, gas, powder and contingency, two made-parts variants, the cuts a $35,000 total would need, and the parts list by vendor |
 | [`analysis/out/fea/fixturing.md`](analysis/out/fea/fixturing.md) | 2026-12-12 (#409): how the machine is held to its bench and the room (the bench and B1–B10, in the CAD and `parts.csv`), the gantry and the fiber mast on their real fixturing (CalculiX), and the tip, push, earthquake and cylinder checks |
 
@@ -937,13 +937,14 @@ Where it is:
   [`day0/safety-equipment.md`](day0/safety-equipment.md).
 - **Parts:** [`parts.csv`](parts.csv) S1–S28, with S9a and S9b.
 - **Numbers for the eyewear and the fallback barriers:** [`day0/safety_kit.py`](day0/safety_kit.py).
-- **Drawings:** [`cad/ft_safety.py`](cad/ft_safety.py), in the CAD and the video's room model
-  ([`img/video-room-safety.png`](img/video-room-safety.png)). These still show #412's proposal: the lit sign, the
-  dispenser and the barrier ring, which are now options.
+- **Drawings:** [`cad/ft_safety.py`](cad/ft_safety.py), in the CAD and the video's room model. Redrawn on
+  2026-12-13 for the trimmed kit: the NOTICE sign at the strip doors, the three pairs of eyewear on a shelf inside,
+  and no barrier. [`img/video-room-safety.png`](img/video-room-safety.png) is the room model as rendered for #412,
+  with the lit sign and the dispenser.
 
-| Outside the strip doors | Inside, by the doors | #412's barrier ring (now not in the kit) |
-|---|---|---|
-| ![door](img/cad-safety-door.png) | ![inside](img/cad-safety-inside.png) | ![service](img/cad-safety-service.png) |
+| Outside the strip doors | Inside, by the doors |
+|---|---|
+| ![door](img/cad-safety-door.png) | ![inside](img/cad-safety-inside.png) |
 
 | Need | What | parts.csv | Price |
 |---|---|---|---:|

@@ -140,8 +140,8 @@ RATINGS = (("D AB6 panels, curtain", "Laservision BFS and Newport PLSP panels, T
             2500.0),
            ("LSI curtain", "Laser Safety Industries 2,250 W/cm² curtain", 2250.0),
            ("Phillips Rigid", "Phillips LaserEdge Rigid (30 kW/cm² at 3 mm for 100 s)", 30000.0 * 3.0 ** 1.2233))
-# distances from the focus (the plate's center, x = y = 0) to the barriers drawn in cad/ft_safety.py: the service
-# ring's back, right, front and left panels, and the strip doors (option a)
+# distances from the focus (the plate's center, x = y = 0) to #412's service ring as cad/ft_safety.py drew it until
+# 2026-12-13 (its back, right, front and left panels) and to the strip doors (option a): where a fallback would stand
 RING_M = (("service ring, back panel", 0.86), ("service ring, right and front panels", 1.63),
           ("service ring, left panel", 2.14), ("strip doors (option a)", 2.63))
 

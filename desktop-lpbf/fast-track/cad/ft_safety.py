@@ -1,26 +1,28 @@
-"""The fast-track machine's safety equipment in the room (#412): what the CAD and the video's room model draw.
+"""The fast-track machine's safety equipment in the room (#412, trimmed 2026-12-13): what the CAD and the video's
+room model draw.
 
 One list of primitives (boxes, vertical cylinders and lettering), in ft_model's frame (mm, z up, the floor at
 bench_z - 914.4), feeds both:
-  - the video's room model: video/scene.py room() and service_barrier() take triangle meshes from meshes();
+  - the video's room model: video/scene.py room() takes triangle meshes from meshes() (service_barrier() has no
+    barrier to draw since 2026-12-13);
   - the CAD: solids() gives CadQuery solids, written to out/ft-safety.step, and render() draws check images of them
-    with FT-1 (img/cad-safety-door.png, cad-safety-inside.png, cad-safety-service.png).
+    with FT-1 (img/cad-safety-door.png, cad-safety-inside.png).
 
 What is drawn (day0/safety-equipment.md has the parts, the ratings and the reasons; the S numbers are parts.csv's):
   room, always there
     - the back wall, standing for the wall of CB 154's powder enclosure, with its strip doors: clear PVC strips in a
       doorway, drawn 4 x 7 ft about 3 m from the focus. The real doorway's size and place, and what the enclosure's
       walls are made of, are to be measured;
-    - outside the strip doors: the lit sign (S7: Thorlabs LSS10 lightbox with the LSS10D4 Class 4 DANGER sign, lettered
-      LASER IN USE - DO NOT ENTER; lit only while the safety relay's outputs are closed, control/README.md 2.1), the
-      posted procedures and the authorized-user list under it (S11), and the eyewash (S28), kept out of the powder
-      enclosure;
-    - inside, by the doors: the laser eyewear dispenser (S12), the Class D extinguisher (S3), the first aid kit (S27),
-      the lockout/tagout kit (S26), the powder spill kit under its sign (S19) and the powder cabinet (S21);
-  service, set up only while the beam path is open (alignment, power checks, head service)
-    - a ring of portable laser barrier panels around the bench (S9: Laservision USA BFS.M5P06 folding panels,
-      49.5 x 83 in., ten panels on a 3.8 x 2.5 m ring), with the ANSI NOTICE sign of the temporary laser controlled
-      area on its entry panel (S10).
+    - outside the strip doors: the ANSI NOTICE sign (S10: Thorlabs LSS10N, "Class 1 laser system, embedded Class 4
+      laser, service by authorized users only"), the posted procedures and the authorized-user list under it (S11),
+      and the eyewash (S28), kept out of the powder enclosure;
+    - inside, by the doors: the three pairs of laser eyewear in their cases on a wall shelf (S2), the Class D
+      extinguisher (S3), the first aid kit (S27), the lockout/tagout kit (S26), the powder spill kit under its sign
+      (S19) and the powder cabinet (S21).
+  Trimmed on 2026-12-13 (PR 294) for a sealed Class 1 machine: every step above the guide laser runs in the closed,
+  interlocked box, so service with the box open is guide laser only and there is no barrier. #412's ring of ten
+  Laservision panels (S9), its lit DANGER sign (S7) and the eyewear dispenser (S12) are no longer drawn; the lit sign
+  and the dispenser are the LSO's options, and the fallback barriers S9a and S9b are in day0/safety-equipment.md 4.
 
 Run:  xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_safety.py [step] [render]
 """
@@ -44,15 +46,10 @@ DOOR = dict(x0=-2300.0, x1=-1080.0, h=2134.0)       # the strip doors: 4 x 7 ft 
 STRIP = dict(w=203.0, t=2.0, pitch=101.5, gap=25.0)  # 8 in. x 0.080 in. clear PVC strips, half overlapped
 OUTSIDE_Y = 4400.0                 # the floor outside the enclosure, for the door camera
 
-# the service barrier: Laservision USA BFS.M5P06 folding panels, 49.5 in. x 83 in. (1257 x 2108 mm), on casters
-PANEL = dict(w=1257.0, h=2108.0, t=25.0, lift=70.0)
-RING = dict(x0=-2140.0, nx=3, y0=-1650.0, ny=2)      # 3 panels along x, 2 along y: 3.77 x 2.51 m, 10 panels
-
 # cameras (pos, focal point, view angle), in the same frame: for the video and for render()
 CAMS = dict(
     door=((-350.0, 5900.0, 470.0), (-1250.0, 2420.0, 80.0), 44),           # outside the strip doors, at eye height
     inside=((1950.0, 250.0, 480.0), (-500.0, 2400.0, -270.0), 50),         # along the wall by the doors, from the right
-    service=((-3600.0, -4700.0, 2300.0), (-250.0, -300.0, -350.0), 40),     # the barrier ring and its entry
 )
 
 # colors
@@ -146,12 +143,11 @@ def items(zf):
         box(out, f"Room: strip doors, clear PVC strip {i + 1:02d}", xa, xa + STRIP["w"], y, y + STRIP["t"],
             zf + STRIP["gap"], zf + H - 30, STRIP_TINTS[i % 4], opacity=0.35)
 
-    # --- outside the doors (facing +y): the lit sign, and the procedures and authorized-user list under it
+    # --- outside the doors (facing +y): the NOTICE sign (S10), and the procedures and authorized-user list under it
     sx, sz = -760.0, zf + 1630.0
-    box(out, "Lit door sign: Thorlabs LSS10 lightbox", sx - 181, sx + 181, OUT_Y, OUT_Y + 50, sz - 128.5, sz + 128.5,
-        C["black"], pid="S7")
-    sign(out, "Lit door sign", (sx, OUT_Y + 50, sz), "+y", "DANGER",
-         [("LASER IN USE", 30.0), ("DO NOT ENTER", 30.0), ("CLASS 4 LASER - INVISIBLE RADIATION", 10.0)], pid="S7", lit=True)
+    sign(out, "NOTICE sign at the strip doors (Thorlabs LSS10N)", (sx, OUT_Y, sz), "+y", "NOTICE",
+         [("CLASS 1 LASER SYSTEM", 22.0), ("EMBEDDED CLASS 4 LASER", 20.0), ("SERVICE BY AUTHORIZED USERS ONLY", 11.0)],
+         pid="S10", kind="notice")
     hz = zf + 1220.0
     box(out, "Posted procedures and authorized users: acrylic holder", sx - 240, sx + 240, OUT_Y, OUT_Y + 22,
         hz - 160, hz + 160, C["gray"], pid="S11")
@@ -172,10 +168,12 @@ def items(zf):
         f = plate(out, f"{name}: label", (xc, WALL_Y - depth, zc), w, h, 0.8, "-y", plate_color, pid=pid)
         text(out, f"{name}: label lettering", s, f, th, "-y", ink, pid=pid, depth=0.6)
 
-    # the eyewear dispenser (Uline H-4157, 14 x 8 x 6.5 in., clear acrylic) with its label above
-    wall_box("Laser eyewear dispenser (Uline H-4157): LG1 glasses", -1000, -644, zf + 1300, zf + 1503, 165, "#a9c6d2",
-             "S12")
-    label("Laser eyewear dispenser", "LASER EYEWEAR", -822, zf + 1570, 0, 300, 52, C["yellow"], C["ink"], 22, "S12")
+    # the three pairs of LG1 eyewear in their cases on a small wall shelf, with a label above (S2; the dispenser, S12,
+    # is the LSO's option)
+    wall_box("Laser eyewear: wall shelf", -1000, -644, zf + 1300, zf + 1318, 150, C["dark"], "S2")
+    for k_, xa in enumerate((-985, -873, -761)):
+        wall_box(f"Laser eyewear: LG1 case {k_ + 1}", xa, xa + 100, zf + 1318, zf + 1368, 130, C["black"], "S2")
+    label("Laser eyewear", "LASER EYEWEAR", -822, zf + 1570, 0, 300, 52, C["yellow"], C["ink"], 22, "S2")
     # the Class D extinguisher on its bracket, its sign above (NFPA 10: top no higher than 1.53 m)
     wall_box("Class D extinguisher: wall bracket", -500, -400, zf + 300, zf + 700, 20, C["dark"], "S3")
     cyl(out, "Class D extinguisher (Met-L-X, 30 lb)", -450, WALL_Y - 20 - 98, 95, zf + 110, zf + 760, C["yellow"], pid="S3")
@@ -213,34 +211,6 @@ def items(zf):
     f = plate(out, "Eyewash station: sign", (0, OUT_Y, zf + 1400), 300, 110, 1.0, "+y", C["green"], pid="S28")
     text(out, "Eyewash station: sign lettering", "EYEWASH", f, 40, "+y", C["white"], pid="S28", depth=0.6)
 
-    # --- the service barrier: a ring of panels on casters, hinged at the corners, the NOTICE sign on the entry panel
-    W, Hp, T, L = PANEL["w"], PANEL["h"], PANEL["t"], PANEL["lift"]
-    xr0, yr0 = RING["x0"], RING["y0"]
-    xr1, yr1 = xr0 + RING["nx"] * W, yr0 + RING["ny"] * W
-    k = 0
-    for side, (ax, ay, bx, by, m) in enumerate(((xr0, yr0, xr1, yr0, RING["nx"]), (xr1, yr0, xr1, yr1, RING["ny"]),
-                                                (xr1, yr1, xr0, yr1, RING["nx"]), (xr0, yr1, xr0, yr0, RING["ny"]))):
-        for i in range(m):
-            k += 1
-            pa = (ax + (bx - ax) * i / m, ay + (by - ay) * i / m)
-            pb = (ax + (bx - ax) * (i + 1) / m, ay + (by - ay) * (i + 1) / m)
-            if ay == by:
-                box(out, f"Service barrier: panel {k:02d}", pa[0], pb[0], ay - T / 2, ay + T / 2, zf + L, zf + L + Hp,
-                    C["panel"], "service", "S9")
-            else:
-                box(out, f"Service barrier: panel {k:02d}", ax - T / 2, ax + T / 2, pa[1], pb[1], zf + L, zf + L + Hp,
-                    C["panel"], "service", "S9")
-            cyl(out, f"Service barrier: hinge post {k:02d}", pa[0], pa[1], 22, zf + 20, zf + L + Hp, C["steel"],
-                "service", "S9")
-            for q in (0.15, 0.85):
-                cx, cy = pa[0] + (pb[0] - pa[0]) * q, pa[1] + (pb[1] - pa[1]) * q
-                cyl(out, f"Service barrier: caster {k:02d}-{int(q * 100)}", cx, cy, 35, zf, zf + L, C["black"],
-                    "service", "S9")
-    # the entry: the middle panel of the front side; its NOTICE sign faces the room
-    ex = xr0 + 1.5 * W
-    sign(out, "Service barrier NOTICE sign", (ex, yr0 - T / 2, zf + 1600), "-y", "NOTICE",
-         [("LASER SERVICE", 26.0), ("IN PROGRESS", 26.0), ("EYEWEAR REQUIRED INSIDE", 13.0)], where="service",
-         pid="S10", kind="notice")
     return out
 
 
@@ -324,14 +294,14 @@ def _solid(p):
     return cq.Shape.cast(BRepBuilderAPI_Transform(s.wrapped, t, True).Shape())
 
 
-def solids(zf, which=("room", "service"), lettering=False):
+def solids(zf, which=("room",), lettering=False):
     """[(name, solid, color, opacity, pid, set)] for the sets in which. The lettering's B-spline glyphs make a STEP
     about 20 MB, so they are left out unless asked for: the meshes and the renders have them."""
     return [(p["name"], _solid(p), p["color"], p["opacity"], p["pid"], p["set"]) for p in items(zf)
             if p["set"] in which and (lettering or p["kind"] != "text")]
 
 
-def parts(zf, which=("room", "service"), lettering=False):
+def parts(zf, which=("room",), lettering=False):
     """The same as ft_model.Part objects, to draw or export with the machine."""
     import ft_model as M
     return [M.Part(n, s, col, pid, "safety", "", op) for (n, s, col, op, pid, _w) in solids(zf, which, lettering)]
@@ -346,7 +316,7 @@ def step(path=None):
 
 # ------------------------------------------------------------------------------------------------ check renders
 def render():
-    """FT-1 with the room's safety equipment: from outside the doors, inside by the doors, and with the service barrier."""
+    """FT-1 with the room's safety equipment: from outside the doors and inside by the doors."""
     import pyvista as pv
     from PIL import Image
     import ft_model as M
@@ -367,18 +337,14 @@ def render():
             m = pv.PolyData(d["V"].astype(float), np.c_[np.full(len(d["F"]), 3), d["F"]].ravel())
             pl.add_mesh(m, color=R.hex2rgb(d["color"]), opacity=d["opacity"], **R.MAT)
 
-    shots = (("door", ("room",), "Outside CB 154's strip doors: the lit sign (LASER IN USE - DO NOT ENTER), the posted "
-              "procedures, the authorized-user list and the eyewash",
-              "Thorlabs LSS10 lightbox with the LSS10D4 Class 4 DANGER sign, lit only while the G9SE's outputs are closed "
-              "(K5, control/README.md 2.1); the strip doors stay as they are"),
-             ("inside", ("room",), "Inside, by the strip doors: eyewear, Class D extinguisher, first aid, lockout/tagout, "
-              "the spill kit and the powder cabinet",
-              "drawn in the room model for the video (video/scene.py room()); parts in parts.csv S2-S28, "
-              "day0/safety-equipment.md"),
-             ("service", ("room", "service"), "Service: a ring of laser barrier panels around the bench, with the "
-              "NOTICE sign of the temporary laser controlled area",
-              "Laservision USA BFS.M5P06 folding panels, 49.5 x 83 in., ten panels on a 3.8 x 2.5 m ring; set up only "
-              "while the beam path is open (day0/safety-equipment.md 2)"))
+    shots = (("door", ("room",), "Outside CB 154's strip doors: the NOTICE sign, the posted procedures, the "
+              "authorized-user list and the eyewash",
+              "Thorlabs LSS10N, parts.csv S10; the lit DANGER sign (S7, S8) is the LSO's option. The strip doors stay as "
+              "they are (day0/safety-equipment.md 3.2, 2026-12-13)"),
+             ("inside", ("room",), "Inside, by the strip doors: three pairs of eyewear, Class D extinguisher, first aid, "
+              "lockout/tagout, the spill kit and the powder cabinet",
+              "drawn in the room model for the video (video/scene.py room()); parts in parts.csv S2-S28. No barrier: "
+              "service with the box open is guide laser only (day0/safety-equipment.md 2)"))
     for key, which, title, sub in shots:
         pl = R.plotter()
         base(pl, which)
