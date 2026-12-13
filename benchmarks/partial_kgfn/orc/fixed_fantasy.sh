@@ -3,8 +3,9 @@
 # (mcmc_network.condition_noiseless) and local starts, q = 2, 4 and 8, 48 seeds. It pairs
 # with the MC-pending runs with local starts already in results/step3/eifn/q*/pending_local_*
 # (same initial designs and NUTS fits, same code path; the helper reproduces those runs' raw
-# samples). The hosted run on PR 381 did seeds 0-11 at q = 2 and 4 on a GitHub runner
-# (../results/mcmc_batch/fixed_fantasy/); this extends that to 48 seeds and q = 8.
+# samples). The hosted run on PR 381 did seeds 0-14 at q = 2 and 4 on a GitHub runner
+# (../results/mcmc_batch/fixed_fantasy/), where the exact method ended level with MC pending
+# points at q = 2 and ahead at q = 4; this extends that to 48 seeds and q = 8.
 #
 # From a claude-orc session, with a fresh session folder and a pushed commit SHA of PR 381:
 #   git archive -o /tmp/code.tar SHA benchmarks

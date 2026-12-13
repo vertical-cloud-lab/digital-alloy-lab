@@ -57,7 +57,7 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
    SAAS GP) uses `noise` for the conditioned covariance but each draw's fitted noise for the mean,
    so the model does not pass through the values it was conditioned on (see below).
    `fantasize_network` now conditions exactly. Conditioned exactly, EIFN fantasy models ended
-   level with MC pending points at q = 2 and 3.9 times lower at q = 4 (12 seeds), so for EIFN
+   level with MC pending points at q = 2 and 3.4 times lower at q = 4 (15 seeds), so for EIFN
    batches of 4 or more they are worth trying. ORC's 48-seed job (`orc/fixed_fantasy.sh`) would
    settle it.
 7. **Draw every node's QMC normals from one Sobol sequence** (`draw_base_samples`). Separate
@@ -280,7 +280,7 @@ columns are the fitted-noise conditioning; the fixed method is below.)
 The fantasy-model columns above condition noise-free fantasies with each node's fitted noise (see
 [the GPyTorch bug](#conditioning-on-noise-free-fantasies-a-gpytorch-cache-bug) below). With the
 fix, the EIFN comparison with local starts was rerun on a GitHub runner at q = 2 and 4 for seeds
-0-11. The rerun goes through ORC's own code path (`orc/step3.py run --local-starts`), settings
+0-14. The rerun goes through ORC's own code path (`orc/step3.py run --local-starts`), settings
 and NUTS seeds, from the same designs and initial NUTS fits; only the conditioning differs. Each run
 pairs with ORC's MC-pending and fitted-noise fantasy runs of the same seed
 ([`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py); every table is in
@@ -290,20 +290,22 @@ pairs with ORC's MC-pending and fitted-noise fantasy runs of the same seed
 
 | q | MC pending points (ORC) | fantasy, fitted noise (ORC) | fantasy, exact (rerun) | paired log10, pending minus exact | exact minus fitted noise | batches with two points within 0.05: pending, fitted noise, exact |
 |---|---|---|---|---|---|---|
-| 2 | 1.51e-05 | 9.52e-06 | 1.00e-05 | +0.18 [-0.21, +0.55] | +0.02 [-0.40, +0.42] | 4, 25 and 15 of 144 |
-| 4 | 3.47e-05 | 2.56e-05 | 8.88e-06 | **+0.59 [+0.23, +0.98]** | -0.46 [-0.92, -0.00] | 11, 41 and 17 of 72 |
+| 2 | 1.43e-05 | 1.82e-05 | 2.76e-05 | -0.29 [-0.95, +0.26] | +0.18 [-0.35, +0.80] | 5, 32 and 16 of 180 |
+| 4 | 5.45e-05 | 6.88e-05 | 1.60e-05 | **+0.53 [+0.16, +0.90]** | **-0.63 [-1.08, -0.21]** | 13, 52 and 22 of 90 |
 
-(Final regret, geometric mean over 12 seeds; paired log10 regret at the budget with 95%
+(Final regret, geometric mean over 15 seeds; paired log10 regret at the budget with 95%
 bootstrap intervals, so a positive "pending minus exact" favors the exact fantasy method; bold
 intervals exclude 0.)
 
 - **The fix changes the batches as the tower check predicts.** Batches with two points within
-  0.05 of each other fall from 25 of 144 to 15 of 144 at q = 2 and from 41 of 72 to 17 of 72 at q = 4
-  (MC pending points: 4 of 144 and 11 of 72). At q = 4 the median closest pair in a batch is 0.10
-  with the fix, against 0.03 with the fitted noise and 0.16 for MC pending points.
-- **At q = 4, exactly conditioned fantasy models ended ahead:** 3.9 times lower final regret than
-  MC pending points (in 8 of 12 seeds), and 2.9 times lower than with the fitted noise (interval
-  just reaching 0). At q = 2 the three methods ended level. Midway (costs 1260 and 1750) no
+  0.05 of each other fall from 32 of 180 to 16 of 180 at q = 2 and from 52 of 90 to 22 of 90 at q = 4
+  (MC pending points: 5 of 180 and 13 of 90). At q = 4 the median closest pair in a batch is 0.10
+  with the fix, against 0.03 with the fitted noise and 0.15 for MC pending points.
+- **At q = 4, exactly conditioned fantasy models ended ahead:** 3.4 times lower final regret
+  than MC pending points (lower in 9 of 15 seeds) and 4.3 times lower than with the fitted noise
+  (11 of 15), with both intervals excluding 0. At q = 2 the three ended level. One run of the
+  exact method (seed 12) stayed in a poor region (final regret 0.17), which pulls its geometric
+  mean up; its median, 1.0e-05, is the lowest of the three. Midway (costs 1260 and 1750) no
   difference is significant at either q.
 - **Compute.** On the same machine and state, one batch with the fix takes 0.83 (q = 2) and
   1.14 (q = 4) times as long as with the fitted noise, and an MC-pending batch takes 0.57
@@ -313,7 +315,7 @@ intervals exclude 0.)
   for seed 0 (q = 2) picks identical points for five batches. A 2e-4 difference at batch 6 then
   grows, and the run ends at 2.2e-5 here against 1.3e-5 on ORC. Any two methods diverge the same
   way from their first different pick, so the intervals include this run-to-run spread.
-- **12 seeds, against ORC's 48.** [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) reruns the
+- **15 seeds, against ORC's 48.** [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) reruns the
   exact method on ORC for all 48 seeds and adds q = 8.
 
 ### pKGFN: MC pending points as good or better, at half the compute
