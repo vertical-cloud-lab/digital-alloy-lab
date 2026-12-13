@@ -7,7 +7,7 @@
 - waits until `free -m` shows >= 3500 MB available before starting;
 - runs `build.py` in its own systemd user scope with MemoryMax=3G (no swap) and a 15 min timeout,
   single-threaded BLAS/OCC, DISPLAY=:97 (shared Xvfb), and reports peak memory and wall time;
-- every CadQuery/VTK process ends with the scope.
+- every CadQuery/VTK process ends with the scope (stopped with systemctl --user stop afterwards).
 """
 import fcntl, os, subprocess, sys, time
 from pathlib import Path
@@ -39,13 +39,13 @@ def run(folder):
     if not (folder / "build.py").exists():
         print(f"[{folder.name}] no build.py"); return 2
     slot, fh = acquire()
+    unit = f"refpart-{folder.name[:40]}-{int(time.time())}"
     try:
         while avail_mb() < 3500:
             time.sleep(5)
         ensure_xvfb()
         env = dict(os.environ, DISPLAY=":97", OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1",
                    CASROOT="", MPLBACKEND="Agg", PYTHONDONTWRITEBYTECODE="1")
-        unit = f"refpart-{folder.name[:40]}-{int(time.time())}"
         cmd = ["systemd-run", "--user", "--scope", "--quiet", f"--unit={unit}", "-p", "MemoryMax=3G", "-p", "MemorySwapMax=0",
                "-p", "CPUQuota=100%", "--", "/usr/bin/time", "-f", "PEAK_RSS_KB=%M WALL_S=%e",
                "timeout", "-k", "10", "900", PY, str(folder / "build.py")]
@@ -57,7 +57,8 @@ def run(folder):
         print(f"[{folder.name}] slot {slot} {status} in {time.time()-t0:.0f} s\n{tail}\n", flush=True)
         return p.returncode
     finally:
-        subprocess.run(["pkill", "-f", f"{folder}/build.py"], capture_output=True)
+        # stop whatever is left in this build's own scope (never pkill -f: its pattern can match the calling shell)
+        subprocess.run(["systemctl", "--user", "stop", f"{unit}.scope"], capture_output=True)
         fcntl.flock(fh, fcntl.LOCK_UN); fh.close()
 if __name__ == "__main__":
     rc = 0
