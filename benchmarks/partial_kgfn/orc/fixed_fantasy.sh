@@ -12,7 +12,8 @@
 #   ssh orc 'bash -lc "mkdir -p ~/dal_hpc/runs/<folder>"'; scp /tmp/code.tar orc:dal_hpc/runs/<folder>/
 #   ssh orc 'bash -lc "cd ~/dal_hpc/runs/<folder> && mkdir -p x && tar -xf code.tar -C x && \
 #       RUN=\$PWD bash x/benchmarks/partial_kgfn/orc/fixed_fantasy.sh SHA < code.tar"'
-# Then `RUN=... bash orc.sh status`, and fetch.sh / analyze.py as in RESULTS.md.
+# Then `RUN=... bash orc.sh status`, fetch_fixed_fantasy.sh on the runner, and
+# mcmc_fixed_fantasy.py (ran 2026-12-13 as jobs 16340055-57; results in RESULTS.md).
 #
 # Each array task runs the three q of one seed on three cores; ORC's earlier fantasy runs with
 # local starts took 524-660 s of compute each, so 2 h is ample. Their peak RSS was 7.4, 8.6 and

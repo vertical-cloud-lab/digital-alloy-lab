@@ -1,11 +1,14 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
-> **Update (2026-12-12, PR 381's integration run).** [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md) is
-> now the single summary of issue 343 and links here for detail. The EIFN fantasy method compared
-> below conditions noise-free fantasies with each node's fitted noise. That is now fixed
-> (`mcmc_network.condition_noiseless`, which works around a GPyTorch cache bug), and the method was
-> rerun with local starts at q = 2 and 4 on a GitHub runner, paired with the runs here.
-> [`fixed_fantasy.sh`](fixed_fantasy.sh) is a ready-to-run ORC job for all 48 seeds and q = 8.
+> **Update (2026-12-13, the second ORC session).** [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md) is
+> the single summary of issue 343 and links here for detail. The EIFN fantasy method compared in
+> the first run's tables conditions noise-free fantasies with each node's fitted noise. That is
+> fixed (`mcmc_network.condition_noiseless`, which works around a GPyTorch cache bug), and a second
+> ORC session reran the fixed method for all 48 seeds at q = 2, 4 and 8, paired with the runs here:
+> see [EIFN fantasy models conditioned exactly](#eifn-fantasy-models-conditioned-exactly-second-session-48-seeds).
+> They end level with MC pending points at q = 2 and 4 and 2.1x lower at q = 8. The same session
+> committed this run's logs and Slurm output, which `.gitignore` had kept off the branch, and
+> prepared the campaign's data for Zenodo ([`zenodo/`](zenodo/)).
 
 This folder holds the compute-heavy part of issue 343's groundwork for PR 381, run on BYU's
 Office of Research Computing (ORC) supercomputer on 2026-12-12. It extends the hosted run's
@@ -42,6 +45,9 @@ carrying SAASBO's MCMC dimension down a BOFN network and recommends (a), aligned
   Given those starts in the BO loop, both methods improve and end level (paired log10 regret
   -0.12, -0.06 and -0.01 at q = 2, 4, 8, every interval spanning 0), with MC pending points using
   0.6-0.8x the compute.
+- **Fantasy models conditioned exactly (the second session, 2026-12-13)** end level with MC pending
+  points at q = 2 and 4 and 2.1x lower at q = 8 (paired log10 +0.33 [+0.08, +0.59], 48 seeds), at
+  1.3-1.9x their compute.
 - **pKGFN batches: MC pending points are as good as or better than fantasy models** (1.3x lower
   final regret at q = 4) at 0.5-0.8x the compute, and get within 1e-3 of the optimum in half the
   compute at q = 4 and 8.
@@ -73,9 +79,15 @@ global search for the first point. With these starts, batches of 2 and 4 cost EI
 sequential evaluation at the same number of evaluations; q = 8, which is 3 batches in this budget,
 costs 1.2 decades.
 
+**Fantasy models, conditioned exactly, pay off for larger EIFN batches.** The fantasy method in
+the first run's tables conditions noise-free fantasies with each node's fitted noise (PR 381,
+7f28d956). Conditioned exactly (the second session, below), it ends level with MC pending points
+at q = 2 and 4 and 2.1x lower at q = 8, at 1.3-1.9x their compute. So MC pending points with
+local starts remain the simple default, and exactly conditioned fantasy models are worth their
+extra compute for EIFN batches of about 8.
+
 These are results for one four-node problem (and its 20-input variant) with M = 8 draws per
-node, and the fantasy method compared here conditions noise-free fantasies with each node's
-fitted noise (PR 381, 7f28d956).
+node.
 
 ## Setup
 
@@ -281,6 +293,55 @@ pending is better):
   final geometric means are level. The batch runs keep BoTorch's default search for each batch's
   first point.
 
+### EIFN fantasy models conditioned exactly (second session, 48 seeds)
+
+The second ORC session (2026-12-13, PR 381) ran [`fixed_fantasy.sh`](fixed_fantasy.sh) at
+d145a879: EIFN fantasy models conditioned exactly (`fantasize_network` through
+`condition_noiseless`), with local starts, at q = 2, 4 and 8 for seeds 0-47 (job 16340055). Every
+run starts from the same design and initial NUTS fit as the first run's runs of its seed, on the
+same partition, with a byte-identical environment lock, so it pairs with the first run's MC-pending
+and fitted-noise fantasy runs with local starts (`results/step3/eifn/q*/{pending,fantasy}_local_*`).
+Two controls reran those two arms at d145a879 for seeds 0-7 (jobs 16340056 and 16340057): all
+48 control runs picked exactly the recorded points in every batch, so the differences below come
+from the conditioning alone. The tables are in
+[`../results/fixed_fantasy_tables.md`](../results/fixed_fantasy_tables.md) (from
+[`../mcmc_fixed_fantasy.py`](../mcmc_fixed_fantasy.py)) and the data in
+[`results_fixed_fantasy/`](results_fixed_fantasy/).
+
+![EIFN regret with the exact fantasy conditioning, q = 2, 4 and 8, 48 seeds](../figures/mcmc_fixed_fantasy.png)
+
+| q | MC pending points | fantasy, fitted noise | fantasy, exact | paired log10, pending minus exact | exact minus fitted noise | batches with two points within 0.05: pending, fitted noise, exact | compute, pending / exact |
+|---|---|---|---|---|---|---|---|
+| 2 | 1.82e-05 | 2.43e-05 | 3.10e-05 | -0.23 [-0.59, +0.12] | +0.11 [-0.10, +0.33] | 25, 111 and 41 of 576 | 0.76 |
+| 4 | 4.82e-05 | 5.58e-05 | 2.96e-05 | +0.21 [-0.06, +0.51] | -0.28 [-0.55, +0.03] | 41, 153 and 55 of 288 | 0.59 |
+| 8 | 4.90e-04 | 5.04e-04 | 2.30e-04 | **+0.33 [+0.08, +0.59]** | **-0.34 [-0.62, -0.07]** | 49, 77 and 32 of 144 | 0.53 |
+
+(Final regret, geometric mean over 48 seeds; paired log10 regret at the budget with 95% bootstrap
+intervals, so a positive "pending minus exact" favors the exact fantasy method; bold intervals
+exclude 0. Compute: the time to spend the budget, one core per run.)
+
+- **At q = 8, exactly conditioned fantasy models end ahead:** 2.1x lower final regret than MC
+  pending points, lower in 29 of 48 seeds, with a median per-seed difference of +0.22 and 5 runs
+  above 1e-3 against 12. They also end 2.2x lower than the fitted-noise version. They are ahead
+  after the first batch too (+0.22 [+0.10, +0.35] at cost 1260), and level after the second
+  (+0.07 [-0.12, +0.25] at 1750).
+- **At q = 4 the 15-seed lead doesn't hold.** The hosted rerun had exact fantasy models 3.4x lower
+  (+0.53 [+0.16, +0.90], seeds 0-14). Here the exact runs give +0.47 [+0.02, +0.92] on those same
+  seeds, so the hosted result was not a machine effect, but +0.09 [-0.23, +0.44] on the 33 new
+  seeds, and +0.21 [-0.06, +0.51] (1.6x) over all 48.
+- **At q = 2 the three end level**; MC pending points have the lowest geometric mean (1.7x below the
+  exact method), with an interval that spans 0.
+- **The fix spreads the batches out.** Batches with two points within 0.05 fall from 111 to 41 of
+  576 at q = 2, from 153 to 55 of 288 at q = 4 and from 77 to 32 of 144 at q = 8 (MC pending
+  points: 25, 41 and 49).
+- **Compute.** The exact method takes 1.3, 1.7 and 1.9x the compute of MC pending points to spend
+  the budget (acquisition 17.7, 57.3 and 147.6 s per batch against 4.4, 17.3 and 59.9 s; NUTS
+  refits about 40 s per batch for both), and about what the fitted-noise version took (1.03-1.07x).
+- **Across machines,** ORC's exact runs and the hosted rerun of seeds 0-14 pick identical points
+  through cost 1260 in every seed (the first different batch ends at cost 1400-1680), then drift
+  apart as two methods do: +0.10 [-0.05, +0.25] (q = 2) and +0.06 [-0.20, +0.33] (q = 4) log10
+  at the budget.
+
 ### pKGFN (48 seeds)
 
 **pKGFN's recorded regret had a floor.** `mcmc_batch.run_pkgfn` scores each state by the true
@@ -442,9 +503,10 @@ batch, the greedy batch against a joint optimization of all q points.
   functions drawn from GPs, and M = 8 NUTS draws per node. The batch results are for this
   problem and these settings; the scaling cells are the only part that goes deeper or to more
   draws.
-- **The EIFN fantasy method is the one in `mcmc_network.py`,** which conditions noise-free
-  fantasies with each node's fitted noise (PR 381, 7f28d956). An exactly conditioned fantasy
-  model was not run.
+- **The EIFN fantasy method in the first run's tables** conditions noise-free fantasies with
+  each node's fitted noise (PR 381, 7f28d956). The exactly conditioned method ran in the second
+  session (above); its q = 8 lead is one of nine paired comparisons there (three pairs at three q),
+  with no correction for their number, and the q = 4 lead seen at 15 seeds shrank at 48.
 - **The local starts are one untuned heuristic:** 16 Gaussian perturbations (sd 0.05) of each of
   the 4 best observed points and of each point picked so far, added to 128 Sobol raw samples, with
   the best 4 as restarts. BoTorch's `sample_around_best` initializer option (off by default) is a
@@ -487,8 +549,11 @@ Scripts (all in this folder, run from the repo root):
 | [`wilson.py`](wilson.py), [`wilson.sbatch`](wilson.sbatch) | greedy vs. best batch, exact (discrete) and with BoTorch's optimizer (continuous) |
 | [`provenance.py`](provenance.py), [`init_provenance.py`](init_provenance.py) | a `PROVENANCE.json` per job (`results/*/provenance/`), and post hoc from `sacct` for the three initial-fit jobs |
 | [`fetch.sh`](fetch.sh) | brings `out/` back from ORC, checks every sha256, runs the scrub gate, writes `results/MANIFEST.csv` |
+| [`fixed_fantasy.sh`](fixed_fantasy.sh) | the second session's job: EIFN fantasy models conditioned exactly, 48 seeds, q = 2, 4, 8, and the two reproduction controls (`REPRO_SEEDS`) |
+| [`fetch_fixed_fantasy.sh`](fetch_fixed_fantasy.sh) | the same as `fetch.sh` for the second session, into `results_fixed_fantasy/` |
+| [`zenodo/`](zenodo/) | the campaign's Zenodo bundles: `BUNDLES`, `MANIFEST.csv`, `REVIEW.json`, `.zenodo.json` (see "Data") |
 | [`analyze.py`](analyze.py) | every table ([`results/tables.md`](results/tables.md)) and figure ([`figures/`](figures/)) |
-| [`data_table.py`](data_table.py) | the data table below, from `MANIFEST.csv` |
+| [`data_table.py`](data_table.py) | the data tables below, from each session's `MANIFEST.csv` |
 
 To reproduce on ORC (the job comments in each `.sbatch` give the settings used):
 
@@ -524,6 +589,8 @@ Slurm jobs, all on `m12` (`zen3`), no QOS, each task with its `PROVENANCE.json`:
 | 16318093, 16318094, 16318126 | gradient check: the 46 (q, seed) runs missing from 16317521, one core and 24-48 GB each | 00868554 |
 | 16318225, 16318226 | EIFN MC pending points with local starts: smoke test (seed 0, short budget), then q = 2, 4, 8 | d45e5cea |
 | 16318672, 16318673 | EIFN fantasy models with local starts (q = 2, 4, 8), and q = 1 with local starts | c8a7c4a8 |
+| 16340055 | second session (2026-12-13): EIFN fantasy models conditioned exactly, local starts, q = 2, 4, 8, seeds 0-47 (`results_fixed_fantasy/`) | d145a879 |
+| 16340056, 16340057 | second session: reproduction controls, seeds 0-7: MC pending points, and fantasy models with the fitted noise (`--fantasy-noise fitted`), local starts, q = 2, 4, 8 | d145a879 |
 
 Every job ran from a snapshot of `benchmarks/` at a pushed commit of this branch
 (`git archive`, unpacked on ORC with the commit in a `COMMIT` file), so later commits never
@@ -554,7 +621,7 @@ after the transfer, and checked that no file names the ORC user. Per folder
 | `out/grad_check` | 7 | 0.04 MB | `5cb948f71ab1c95e` | ORC; repo (this branch) |
 | `out/grad_check2` | 382 | 2.21 MB | `97b022861e110e95` | ORC; repo (this branch) |
 | `out/scaling` | 18 | 0.06 MB | `c59a5fe5cef63def` | ORC; repo (this branch) |
-| `out/slurm` | 806 | 0.04 MB | `f8d93be5345b9fa5` | ORC; repo (this branch) |
+| `out/slurm` | 806 | 0.04 MB | `ee4f0a5399821b91` | ORC; repo (this branch; 2 files with a node name scrubbed, both sums in `MANIFEST.csv`) |
 | `out/smoke` | 24 | 0.05 MB | `7f862b8058923e32` | ORC; repo (this branch) |
 | `out/smoke2` | 7 | 0.01 MB | `20feb63012f1da30` | ORC; repo (this branch) |
 | `out/smoke_local` | 7 | 0.01 MB | `19f839f7a6c23a7c` | ORC; repo (this branch) |
@@ -575,7 +642,7 @@ after the transfer, and checked that no file names the ORC user. Per folder
 | `out/wilson` | 96 | 0.26 MB | `4f393ed4481501c9` | ORC; repo (this branch) |
 | `out/wilson_logmax` | 72 | 0.21 MB | `2febf08ef234d920` | ORC; repo (this branch) |
 | `out/wilson_smoke` | 4 | 0.01 MB | `a7f553159c379aa5` | ORC; repo (this branch) |
-| **total** | 7011 | 44.6 MB | `MANIFEST.csv` sha256 `b3cf27c7d04ae9f1` (1.72 MB, before the `env` rows were corrected) | none only on ORC |
+| **total** | 7011 | 44.6 MB | `MANIFEST.csv` sha256 `292644bfe18c257a` (1.71 MB) | none only on ORC |
 
 Only on ORC, and not needed to reuse the results:
 
@@ -586,4 +653,43 @@ Only on ORC, and not needed to reuse the results:
 | `floor_check.py` | under 1 kB | the copy run on the login node; [`floor_check.py`](floor_check.py) here is the same file with its recorded output added as a docstring |
 | `pack.tgz`, `sums.txt` | 11 MB, 0.8 MB | the last transfer's tarball and checksums |
 
-The results live on this branch only; no Zenodo record was made.
+### Second session (2026-12-13)
+
+Every file the second session wrote under `out/` and `env/` in its ORC folder has a copy with a
+matching sha256 on this branch: under [`results_fixed_fantasy/`](results_fixed_fantasy/), or, for
+the 48 initial fits and `optimum.json` the jobs read, the committed files they were copied from
+(`MANIFEST.csv` checks them against those). [`fetch_fixed_fantasy.sh`](fetch_fixed_fantasy.sh)
+checked every sum after the transfer, and that no file names the ORC user or is dropped by
+`.gitignore`. Per folder ([`data_table.py`](data_table.py) `results_fixed_fantasy`):
+
+| folder on ORC (`~/dal_hpc/runs/381-49055217243/`) | files | size | sha256 digest (first 16 hex) | copies |
+|---|---|---|---|---|
+| `env` | 4 | 0.00 MB | `e8c7efd374961092` | ORC; repo (this branch) |
+| `out` | 1 | 0.00 MB | `f9cf949324860c2d` | ORC; repo (this branch) |
+| `out/slurm` | 64 | 0.00 MB | `dcf247caa827911a` | ORC; repo (this branch) |
+| `out/step3` | 1 | 0.00 MB | `3c0e46e0bb1cf5e0` | ORC; repo (this branch) |
+| `out/step3/eifn` | 192 | 0.84 MB | `91b466df36bafb9a` | ORC; repo (this branch) |
+| `out/step3/init` | 48 | 0.16 MB | `ebeacd6e7b396e43` | ORC; repo (this branch) |
+| `out/step3/logs` | 192 | 0.34 MB | `6d700d1f9b1ad6a5` | ORC; repo (this branch) |
+| `out/step3/provenance` | 64 | 0.20 MB | `f5d547602bcbe158` | ORC; repo (this branch) |
+| **total** | 566 | 1.5 MB | `MANIFEST.csv` sha256 `6d42f234739d35ba` (0.15 MB) | 0 files only on ORC |
+
+Only on ORC, and not needed to reuse the results: `venv/` (1.2 GB, built from the first run's
+lock, `env/req_from_first_run.txt`), the code snapshot `code/d145a8798b60/` and its tarball
+(`git archive` of d145a879), `x/` (the same archive, unpacked to run `fixed_fantasy.sh`),
+`pack.tgz` and `sums.txt` (the transfer), and `run1_missing.txt` and `run1_missing.tgz` (the
+transfer of the first run's 3242 logs and Slurm output files).
+
+### Zenodo
+
+[`zenodo/`](zenodo/) is ready for `.github/workflows/orc-data.yml` (`path:
+benchmarks/partial_kgfn/orc/zenodo`, `mode: publish`). `BUNDLES` lists three tars, each one
+folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6998 files),
+`results_fixed_fantasy/` (the second session, 518 files) and the hosted runs'
+`../results/mcmc_batch/` (147 files). `MANIFEST.csv` gives each tar's sha256 (built twice, from a
+clean worktree and from a working tree, with identical bytes); `REVIEW.json` is the check against
+byu-vcl `transcripts-archive/REVIEW.md`, tied to that `MANIFEST.csv`; `.zenodo.json` gives the
+description, the creators and links to issue 343 and PR 381. The lab's redaction gate (byu-vcl's
+patterns and gitleaks 8.30.1) passed on these exact tars in a local run. The tars themselves are
+not committed: the workflow rebuilds them at the commit it is given and checks them against
+`MANIFEST.csv`.

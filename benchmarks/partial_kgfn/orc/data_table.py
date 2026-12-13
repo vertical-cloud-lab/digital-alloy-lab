@@ -1,26 +1,29 @@
 """The data table that ends each ORC report (CLAUDE.md, "ORC provenance and archiving").
 
-Reads ``results/MANIFEST.csv`` (written by ``fetch.sh``: every file of the campaign on ORC,
-its size and sha256, and where a copy with the same sha256 lives) and prints one row per
-folder: files, bytes, a digest of the folder (the sha256 of its sorted ``sha256  path``
-lines, so one value pins every file in it), and where the copies are. Per-file sizes and
-hashes are in the manifest itself. Run from the repo root::
+Reads a session's ``MANIFEST.csv`` (written by ``fetch.sh`` or ``fetch_fixed_fantasy.sh``:
+every file of the session on ORC, its size and sha256, and where a copy with the same sha256
+lives) and prints one row per folder: files, bytes, a digest of the folder (the sha256 of its
+sorted ``sha256  path`` lines, so one value pins every file in it), and where the copies are.
+Per-file sizes and hashes are in the manifest itself. Run from the repo root::
 
-    python benchmarks/partial_kgfn/orc/data_table.py
+    python benchmarks/partial_kgfn/orc/data_table.py                        # results/, the first session
+    python benchmarks/partial_kgfn/orc/data_table.py results_fixed_fantasy  # the second session
 """
 
 from __future__ import annotations
 
 import csv
 import hashlib
+import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
 
-def folder_of(orc_path: str) -> str:
-    rel = orc_path.split("343-48943363625/", 1)[1]
+def folder_of(orc_path: str, run: str) -> str:
+    rel = orc_path.split(f"{run}/", 1)[1]
     parts = rel.split("/")
     if parts[0] == "out" and len(parts) > 2:
         sub = parts[2] if parts[1] in ("step3", "step3_hd8") and len(parts) > 3 else ""
@@ -28,17 +31,18 @@ def folder_of(orc_path: str) -> str:
     return "/".join(parts[:2]) if len(parts) > 2 else parts[0]
 
 
-def main() -> None:
-    man = HERE / "results" / "MANIFEST.csv"
+def main(folder: str = "results") -> None:
+    man = HERE / folder / "MANIFEST.csv"
     rows = list(csv.DictReader(man.open()))
+    run = re.search(r"runs/([^/]+)/", rows[0]["orc_path"]).group(1)
     groups: dict = defaultdict(list)
     for r in rows:
-        groups[folder_of(r["orc_path"])].append(r)
-    print("| folder on ORC (`~/dal_hpc/runs/343-48943363625/`) | files | size | sha256 digest (first 16 hex) | copies |")
+        groups[folder_of(r["orc_path"], run)].append(r)
+    print(f"| folder on ORC (`~/dal_hpc/runs/{run}/`) | files | size | sha256 digest (first 16 hex) | copies |")
     print("|---|---|---|---|---|")
     for g in sorted(groups):
         rs = groups[g]
-        lines = sorted(f"{r['sha256']}  {r['orc_path'].split('343-48943363625/', 1)[1]}" for r in rs)
+        lines = sorted(f"{r['sha256']}  {r['orc_path'].split(f'{run}/', 1)[1]}" for r in rs)
         dig = hashlib.sha256("\n".join(lines).encode()).hexdigest()[:16]
         size = sum(int(r["bytes"]) for r in rs)
         copies = sorted({r["copies"] for r in rs})
@@ -51,4 +55,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:2])

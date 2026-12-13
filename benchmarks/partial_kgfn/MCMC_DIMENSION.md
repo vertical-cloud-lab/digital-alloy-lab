@@ -6,16 +6,17 @@ the `M` dimension be carried down the DAG, keeping gradients and fixed base samp
 `M` dimension at every node? And is SAASBO's built-in mixture mean and variance the right tool?
 
 This note is the single summary of PR 381's answer. It combines the hosted runs (the five options
-on fixed models, the knowledge-gradient check, the fantasy-conditioning fix and its rerun) with the
-runs on BYU's ORC supercomputer (batches at 48 seeds, the options inside the BO loop, scaling, the
-greedy bound). [`orc/RESULTS.md`](orc/RESULTS.md) has the ORC runs in full: every table, the
+on fixed models, the knowledge-gradient check, the fantasy-conditioning fix and a first rerun) with
+two sessions on BYU's ORC supercomputer: batches at 48 seeds, the options inside the BO loop,
+scaling and the greedy bound (2026-12-12), and the exactly conditioned fantasy models at 48 seeds
+(2026-12-13). [`orc/RESULTS.md`](orc/RESULTS.md) has the ORC runs in full: every table, the
 diagnostics, the Slurm jobs and the data. The BoTorch internals behind this note, with line
 citations at `v0.17.2`, are in [`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md).
 
 The code: [`mcmc_network.py`](mcmc_network.py) (the options, fantasy networks, acquisition
 functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
 [`mcmc_batch.py`](mcmc_batch.py) (step 3 and its checks), [`mcmc_plots.py`](mcmc_plots.py) and
-[`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py) (hosted tables and figures), and
+[`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py) (the exact-fantasy tables and figure), and
 [`orc/`](orc/) (the ORC jobs and their analysis).
 
 ## Recommendation
@@ -48,7 +49,8 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
    default search for a batch's first point and adds, at every later step, raw samples near the
    best observed points and the points already picked. With those starts, MC pending points tie
    ORC's fantasy models (conditioned with the fitted noise) for EIFN at 0.6-0.8 times the
-   compute, and match or beat them for pKGFN at 0.5-0.8 times. With BoTorch's
+   compute, and match or beat them for pKGFN at 0.5-0.8 times. Against exactly conditioned
+   fantasy models (recommendation 6) they also tie for EIFN at q = 2 and 4. With BoTorch's
    default starts alone, late EIFN batches missed the best region and MC pending points ended 6
    times higher than fantasy models at q = 4. MC pending points need no conditioning and no
    `fantasize()`, which SAAS models lack.
@@ -57,9 +59,11 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
    SAAS GP) uses `noise` for the conditioned covariance but each draw's fitted noise for the mean,
    so the model does not pass through the values it was conditioned on (see below).
    `fantasize_network` now conditions exactly. Conditioned exactly, EIFN fantasy models ended
-   level with MC pending points at q = 2 and 3.4 times lower at q = 4 (15 seeds), so for EIFN
-   batches of 4 or more they are worth trying. ORC's 48-seed job (`orc/fixed_fantasy.sh`) would
-   settle it.
+   level with MC pending points at q = 2 and 4 and 2.1 times lower at q = 8 (48 seeds on ORC), at
+   1.3 to 1.9 times their compute. So for EIFN batches of about 8 they are worth the extra compute;
+   for 4 and fewer, MC pending points do as well for less. (A first rerun of 15 seeds had them 3.4
+   times lower at q = 4; at 48 seeds that shrank to 1.6 times, with an interval spanning no
+   difference.)
 7. **Draw every node's QMC normals from one Sobol sequence** (`draw_base_samples`). Separate
    samplers per node, as `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the
    nodes' draws (see the caveats).
@@ -89,8 +93,8 @@ X_best = X[Y[:, -1].topk(4).indices]       # later steps also start near these a
 X_next = greedy_batch_local_starts(acq_for, bounds, q=4, X_best=X_best, seed=0)
 ```
 
-For fantasy models instead (worth trying for EIFN at q = 4 and up; see step 3), only `acq_for`
-changes:
+For fantasy models instead (worth their extra compute for EIFN batches of about 8; see step 3),
+only `acq_for` changes:
 
 ```python
 import torch
@@ -252,7 +256,7 @@ passes through its fantasy.
 
 (Final regret, geometric mean over 48 seeds; paired log10 regret is MC pending points minus fantasy
 models, so positive means fantasy models are better; bold intervals exclude 0. Both fantasy
-columns are the fitted-noise conditioning; the fixed method is below.)
+columns are the fitted-noise conditioning; the exact conditioning is below.)
 
 - **With BoTorch's default starts** (128 Sobol raw samples, 4 restarts), the two methods tie for
   the first half of the budget, then fantasy models pull ahead: 6 times lower final regret at
@@ -275,48 +279,55 @@ columns are the fitted-noise conditioning; the fixed method is below.)
   its compute (one NUTS refit per batch). q = 8, 3 batches in this budget, ends +1.22
   [+0.86, +1.57].
 
-### Fantasy models conditioned exactly (hosted rerun)
+### Fantasy models conditioned exactly (ORC, 48 seeds)
 
 The fantasy-model columns above condition noise-free fantasies with each node's fitted noise (see
 [the GPyTorch bug](#conditioning-on-noise-free-fantasies-a-gpytorch-cache-bug) below). With the
-fix, the EIFN comparison with local starts was rerun on a GitHub runner at q = 2 and 4 for seeds
-0-14. The rerun goes through ORC's own code path (`orc/step3.py run --local-starts`), settings
-and NUTS seeds, from the same designs and initial NUTS fits; only the conditioning differs. Each run
-pairs with ORC's MC-pending and fitted-noise fantasy runs of the same seed
+fix, a second ORC session (2026-12-13) reran the EIFN comparison with local starts at q = 2, 4
+and 8 for all 48 seeds ([`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh), job 16340055). It goes
+through the same code path (`orc/step3.py run --local-starts`), settings, NUTS seeds, partition
+and environment lock, from the same designs and initial NUTS fits; only the conditioning differs.
+Each run pairs with the first session's MC-pending and fitted-noise fantasy runs of the same seed.
+Two controls reran those two arms at the new commit for seeds 0-7, and all 48 control runs picked
+exactly the recorded points in every batch, so the differences come from the conditioning alone
 ([`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py); every table is in
-[`results/fixed_fantasy_tables.md`](results/fixed_fantasy_tables.md)).
+[`results/fixed_fantasy_tables.md`](results/fixed_fantasy_tables.md), the session in
+[`orc/RESULTS.md`](orc/RESULTS.md#eifn-fantasy-models-conditioned-exactly-second-session-48-seeds)).
 
-![EIFN regret with the exact fantasy conditioning, q = 2 and 4](figures/mcmc_fixed_fantasy.png)
+![EIFN regret with the exact fantasy conditioning, q = 2, 4 and 8, 48 seeds](figures/mcmc_fixed_fantasy.png)
 
-| q | MC pending points (ORC) | fantasy, fitted noise (ORC) | fantasy, exact (rerun) | paired log10, pending minus exact | exact minus fitted noise | batches with two points within 0.05: pending, fitted noise, exact |
-|---|---|---|---|---|---|---|
-| 2 | 1.43e-05 | 1.82e-05 | 2.76e-05 | -0.29 [-0.95, +0.26] | +0.18 [-0.35, +0.80] | 5, 32 and 16 of 180 |
-| 4 | 5.45e-05 | 6.88e-05 | 1.60e-05 | **+0.53 [+0.16, +0.90]** | **-0.63 [-1.08, -0.21]** | 13, 52 and 22 of 90 |
+| q | MC pending points | fantasy, fitted noise | fantasy, exact | paired log10, pending minus exact | exact minus fitted noise | batches with two points within 0.05: pending, fitted noise, exact | compute, pending / exact |
+|---|---|---|---|---|---|---|---|
+| 2 | 1.82e-05 | 2.43e-05 | 3.10e-05 | -0.23 [-0.59, +0.12] | +0.11 [-0.10, +0.33] | 25, 111 and 41 of 576 | 0.76 |
+| 4 | 4.82e-05 | 5.58e-05 | 2.96e-05 | +0.21 [-0.06, +0.51] | -0.28 [-0.55, +0.03] | 41, 153 and 55 of 288 | 0.59 |
+| 8 | 4.90e-04 | 5.04e-04 | 2.30e-04 | **+0.33 [+0.08, +0.59]** | **-0.34 [-0.62, -0.07]** | 49, 77 and 32 of 144 | 0.53 |
 
-(Final regret, geometric mean over 15 seeds; paired log10 regret at the budget with 95%
+(Final regret, geometric mean over 48 seeds; paired log10 regret at the budget with 95%
 bootstrap intervals, so a positive "pending minus exact" favors the exact fantasy method; bold
-intervals exclude 0.)
+intervals exclude 0. Compute: the time to spend the budget, one core per run.)
 
-- **The fix changes the batches as the tower check predicts.** Batches with two points within
-  0.05 of each other fall from 32 of 180 to 16 of 180 at q = 2 and from 52 of 90 to 22 of 90 at q = 4
-  (MC pending points: 5 of 180 and 13 of 90). At q = 4 the median closest pair in a batch is 0.10
-  with the fix, against 0.03 with the fitted noise and 0.15 for MC pending points.
-- **At q = 4, exactly conditioned fantasy models ended ahead:** 3.4 times lower final regret
-  than MC pending points (lower in 9 of 15 seeds) and 4.3 times lower than with the fitted noise
-  (11 of 15), with both intervals excluding 0. At q = 2 the three ended level. One run of the
-  exact method (seed 12) stayed in a poor region (final regret 0.17), which pulls its geometric
-  mean up; its median, 1.0e-05, is the lowest of the three. Midway (costs 1260 and 1750) no
-  difference is significant at either q.
-- **Compute.** On the same machine and state, one batch with the fix takes 0.83 (q = 2) and
-  1.14 (q = 4) times as long as with the fitted noise, and an MC-pending batch takes 0.57
-  and 0.84 times as long as the fixed one. The NUTS refits (35-45 s per batch) dominate either
-  way.
-- **The pairing across machines is by design and initial fit.** Rerun here, ORC's MC-pending run
-  for seed 0 (q = 2) picks identical points for five batches. A 2e-4 difference at batch 6 then
-  grows, and the run ends at 2.2e-5 here against 1.3e-5 on ORC. Any two methods diverge the same
-  way from their first different pick, so the intervals include this run-to-run spread.
-- **15 seeds, against ORC's 48.** [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) reruns the
-  exact method on ORC for all 48 seeds and adds q = 8.
+- **At q = 8, exactly conditioned fantasy models end ahead:** 2.1 times lower final regret than
+  MC pending points (lower in 29 of 48 seeds; median per-seed difference +0.22; 5 runs above 1e-3
+  against 12) and 2.2 times lower than with the fitted noise. Of its 3 batches, they are ahead
+  after the first (+0.22 [+0.10, +0.35] at cost 1260) and level after the second (+0.07
+  [-0.12, +0.25] at 1750).
+- **At q = 4 the first rerun's lead doesn't hold.** A rerun of seeds 0-14 on a GitHub runner had
+  exact fantasy models 3.4 times lower (+0.53 [+0.16, +0.90]). On ORC the same seeds give +0.47
+  [+0.02, +0.92], so that was not a machine effect, but the 33 new seeds give +0.09 [-0.23, +0.44],
+  and all 48 give +0.21 [-0.06, +0.51] (1.6 times).
+- **At q = 2 the three end level**; MC pending points have the lowest geometric mean, with an
+  interval that spans 0.
+- **The fix spreads the batches out, as the tower check predicts.** Batches with two points within
+  0.05 of each other fall from 111 to 41 of 576 at q = 2, from 153 to 55 of 288 at q = 4 and from
+  77 to 32 of 144 at q = 8 (MC pending points: 25, 41 and 49).
+- **Compute.** The exact method takes 1.3, 1.7 and 1.9 times as long as MC pending points to
+  spend the budget: its acquisition takes 17.7, 57.3 and 147.6 s per batch against 4.4, 17.3 and
+  59.9 s, and the NUTS refits about 40 s per batch for both. It takes about as long as the
+  fitted-noise version (1.03-1.07 times).
+- **Machines.** ORC's exact runs and the GitHub runner's rerun of seeds 0-14 pick identical points
+  through cost 1260 in every seed, then drift apart as any two methods do from their first
+  different pick: +0.10 [-0.05, +0.25] (q = 2) and +0.06 [-0.20, +0.33] (q = 4) log10 at the
+  budget.
 
 ### pKGFN: MC pending points as good or better, at half the compute
 
@@ -493,11 +504,10 @@ function.
 - **The local starts are one untuned heuristic** (16 perturbations, sd 2.5% of the range, of the 4
   best observed and the picked points; the best 4 of them and 128 Sobol points as restarts).
   BoTorch's `sample_around_best` initializer option is a similar idea and was not tried.
-- **ORC's fantasy-model runs used the fitted-noise conditioning.** The exact conditioning was
-  rerun on a GitHub runner for q = 2 and 4 with 15 seeds (above). Its lead at q = 4 is one of
-  several comparisons made here, so it is worth confirming with
-  [`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh), a ready-to-run ORC job for all 48 seeds at
-  q = 2, 4 and 8.
+- **The first ORC session's fantasy-model runs used the fitted-noise conditioning;** the exact
+  conditioning is the second session (above). Its q = 8 lead is one of nine paired comparisons
+  there (three pairs at three q), with no correction for their number, and the q = 4 lead seen at
+  15 seeds shrank at 48, so whether fantasy models keep gaining as batches grow past 8 is open.
 - **Draw every node's QMC normals from one Sobol sequence.** Index-paired draws from separately
   seeded scrambled Sobol sequences are strongly correlated: the first coordinates of two sequences
   with random seeds have |corr| of about 0.65 (median of 200 seed pairs) at 8, 64 and 256 points
@@ -552,7 +562,7 @@ python -m benchmarks.partial_kgfn.mcmc_plots
 # the fantasy conditioning: tower check and timing on the initial fits
 python -m benchmarks.partial_kgfn.mcmc_batch tower-check --seeds 0 1 2 3
 python -m benchmarks.partial_kgfn.mcmc_batch fantasy-timing --seeds 0 1 2 3
-# the rerun reads the committed initial fits and optimum from its output folder
+# the hosted rerun (seeds 0-14, q = 2 and 4) reads the committed initial fits and optimum from its output folder
 R=benchmarks/partial_kgfn/results/mcmc_batch/fixed_fantasy
 mkdir -p $R/init && cp benchmarks/partial_kgfn/results/mcmc_batch/init/seed*.json benchmarks/partial_kgfn/orc/results/step3/init/seed*.json $R/init/
 cp benchmarks/partial_kgfn/orc/results/step3/optimum.json $R/
@@ -563,8 +573,12 @@ python -m pytest benchmarks/partial_kgfn/test_mcmc_network.py benchmarks/partial
 ```
 
 `--fantasy-noise fitted` reproduces the old conditioning. On ORC,
-[`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) runs the fixed method for all 48 seeds at q = 2, 4
-and 8.
+[`orc/fixed_fantasy.sh`](orc/fixed_fantasy.sh) runs the exact method for all 48 seeds at q = 2, 4
+and 8 (with `REPRO_SEEDS=0-7`, also the two controls; its header has the commands), and
+[`orc/fetch_fixed_fantasy.sh`](orc/fetch_fixed_fantasy.sh) brings the results back into
+[`orc/results_fixed_fantasy/`](orc/results_fixed_fantasy/) with every file's sha256.
+`mcmc_fixed_fantasy.py` then reads both sessions and the hosted rerun. The data of both ORC
+sessions and the hosted batch runs are bundled for Zenodo by [`orc/zenodo/`](orc/zenodo/).
 
 ## References
 
