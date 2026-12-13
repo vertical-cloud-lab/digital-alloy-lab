@@ -828,8 +828,9 @@ waits by the manifold. The purge table and the CFD below are the Ø40's.
   19 std m³ to 1.1–1.7, for about $4,500–10,500 of parts, which pay back in 11–38 builds. Becker's gas-tight VASF 2.50
   is the one blower found with a published helium leak rate at this size on 115 V. A 24 V blower sealed in a stainless
   can is the other route. The parts are in `parts.csv` (G11–G11m) at qty 0, and `ftctl` runs it with
-  `Config().with_loop()` (control §1.6). The O₂ interlock, the passive relief and the room O₂ monitor are unchanged.
-  A room O₂ alarm or a box that can't hold +2 mbar stops the blower in hardware. Edison's review of the loop asks for
+  `Config().with_loop()` (control §1.6). The passive relief, the room O₂ monitor and the O₂ interlock's thresholds
+  and trip are unchanged. One check from the loop's reviews applies once-through too, so to the first print: the
+  purge ends only once the trace O₂ cell has shown it is sampling the box (control §1.1). A room O₂ alarm or a box that can't hold +2 mbar stops the blower in hardware. Edison's review of the loop asks for
   a dust hazard analysis (NFPA 484/652), bonding across every joint and a HEPA change-out procedure before the first
   aluminum build in it. The once-through exhaust collects the same condensate, so these apply today too
   ([`analysis/argon/`](analysis/argon/README.md) §3.6).
