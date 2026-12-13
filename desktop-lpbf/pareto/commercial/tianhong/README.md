@@ -25,12 +25,16 @@ constants are given as published.
    [regulatory 57]. A trade report on its 2025 accounts puts it at CNY 21.2 million, up 157 % "mainly from opening the
    overseas medical/dental market" [openness 69].
 2. **The MX100 is the LM-M100D Lite, as far as public specifications and images can show.**
-   - The maker's English page and Mastrex's MX100 page give the same machine size, 600 × 640 × 900 mm [lead 2, 3].
-     Both give the same Ø100 × 80 mm build and 300 W laser, and the maker's Chinese page the same 20–60 µm layers
-     and 7 m/s scan speed [maker 7, 19].
+   - The maker's English page and Mastrex's MX100 page give the same machine size, 600 × 640 × 900 mm, and so does
+     the maker's 2026 video of the Lite [lead 2, 3; limn 33]. Both give the same Ø100 × 80 mm build and 300 W laser,
+     and the maker's Chinese page the same 20–60 µm layers and 7 m/s scan speed [maker 7, 19].
    - The launch image of Vulcan (Mastrex's former name) shows the LM-M100D Lite's front layout, recolored. A photo
      of a real MX100 shows the same chamber door [maker 49, 56, 82; shows 535].
    - VoxelMatters corrected its Vulcan launch story to say that Vulcan resells "Chinese-made systems" [maker 27].
+   - The maker's partner page lists a New Jersey company, SwiftShape LLC, among four partners offered "Exclusive
+     Regional Rights" [limn 29]. In April 2026 Mastrex's own site sold a SwiftShape laser cutter and answered reviews
+     as "SwiftShape" [limn 52]. So the maker's one US partner appears tied to Mastrex, though nothing public shows who
+     owns what.
    - Two things differ: weight (125 kg against 150 kg; the maker's new LM-M100D Gen.2 is 130 kg) and supply (120 V
      against 220 V).
    - Neither company says the two are the same machine. 3DPrint.com named the Tianhong model as "LM110DLite"
@@ -43,7 +47,8 @@ constants are given as published.
    $39,000, which includes installation, training, transport and a 2-year warranty. The maker's Made-in-China
    showroom asks as little as US$15,000 for a listing it describes with a 200 W laser, which would cut the all-in by
    about $5,500 [prices 117]. No other seller of a Tianhong machine was found besides Mastrex and its US
-   distributors ([section 2](#2-prices-the-maker-other-sellers-and-mastrex)).
+   distributors. The maker's four listed partners, in Ukraine, the UAE, Israel and New Jersey, show no printer or
+   price ([sections 2](#2-prices-the-maker-other-sellers-and-mastrex) and [8](#8-other-sellers-and-look-alikes)).
 
    | Bought from | Price as listed | Landed at CB 154's dock | All-in (`commercial.py`) | With direct-import items | First print |
    |---|---|---|---|---|---|
@@ -78,17 +83,24 @@ constants are given as published.
      compliance under an FDA-approved plan, or temporarily for research and then exported or destroyed
      ([section 4](#4-what-a-direct-import-needs-and-lacks)).
    - The maker publishes 220 V only, and China's grid is 50 Hz. The machine comes with a 1-year warranty and online
-     support only; no US office, parts stock or service center was found.
-6. **Openness is unknown for both.**
+     support only; no US office, parts stock or service center was found. The maker's warranty excludes damage from
+     "non-original consumables", though its FAQ welcomes third-party powder [limn 7, 44].
+6. **Openness: the maker claims it and a booth photo shows some of it, but neither seller documents it.**
    - The maker's own software, TH-3D print (an in-house C++/Qt Windows application), slices and runs the machine and
      offers "up to 100 slicing parameter settings". Build preparation runs in Magics or VoxelDance on the buyer's
-     licence. No page says whether power, speed, hatch, layer thickness and scan strategy can be edited freely.
+     licence.
+   - The maker's 2026 English brochure for the Lite offers an "Open API interface, supports secondary development".
+     Its Chinese research page, which recommends the Lite, promises "low-level adjustment interfaces for laser power,
+     scan strategy, layer thickness" [limn 12, 49].
+   - A training slide photographed at the maker's 2026 Istanbul booth shows its machine software in English, with
+     editable fill power, speed, hatch distance, rotation angle and strip width [limn 36]. The photo doesn't name the
+     machine, and no document says what a Lite buyer may change.
    - Mastrex promises "your preferred slicing software" and any powder, not open laser parameters, and says it is
      writing its own control software.
    - The maker claims a per-layer print report (O₂, pressure, temperatures, axis positions) for its larger machine,
-     with no export format given.
+     and the Gen.2's screen has a "日志" ("Log") tab; no export format is given [openness 46; limn 47].
    - Neither names the scanner card, scan head or laser. The maker's Alibaba listings say "IPG"; its 2024 annual report
-     says the core light source was switched to customized domestic brands.
+     says the core light source was switched to customized domestic brands. LiMN's two websites name no brand.
    - Edison and this study found no paper, thesis or patent that names a Tianhong or LiMN machine, for aluminum or any
      other alloy ([section 5](#5-openness)).
 7. **Front:** `N-TH-M100DL`, the LM-M100D Lite bought from the maker by air, joins the front if documented.
@@ -108,9 +120,12 @@ constants are given as published.
      support instead of 2 years with US installation and support.
    - A direct purchase makes sense only if the maker supplies the accession number, the Class 1 documents and a 60 Hz
      build, and only if the lab doesn't need the machine before about April 2027.
+   - The maker's listed US partner appears tied to Mastrex (item 2). If that partner holds the US rights the maker
+     advertises, a direct order may be referred to it anyway; only the maker can say.
    - The maker's $18,000 price is useful leverage with Mastrex. Since most of the $21,000 gap is duty and freight,
      ask Mastrex for its Class 1 documents and FDA accession number, not for a deep discount.
-   - For DoD-funded work, FY2026 NDAA §849 rules out both, since both are made in China ([section 7](#7-recommendation)).
+   - For DoD-funded work, FY2026 NDAA §849 rules out both, since both are made in China
+     ([section 7](#7-recommendation)).
 
 ## 1. The maker and its small machines
 
@@ -174,6 +189,9 @@ For:
   The build, laser, layer range and scan speed match too. Mastrex's catalogs give 560 × 560 × 800 mm [maker 13, 41],
   within 10 mm of the "55*55*80cm" in the maker's own July 2025 LM-M100D Lite brochure and on its Alibaba listing
   [shows 174; prices 31]. The Chinese page gives "L(630)xW(600)xH(850)" [maker 7].
+  - The Lite's 2026 product video on LiMN's English site labels the machine "L: 600mm", "W: 640mm", "H: 900mm"
+    [limn 33], Mastrex's figures exactly. The same site's product page gives 630 × 600 × 850 mm, and LiMN's Chinese
+    page both "0.6m*0.635m*0.85m" and "L(630)xW(600)xH(850/930)" [limn 2, 43].
 - **The same face.** The launch images of Vulcan, Mastrex's former name, show the smallest machine with the
   LINMU-badged LM-M100D Lite's front, recolored dark gray [maker 56; shows 535]. That front is on the maker's renders
   [maker 49; shows 510]: a top band with a centered touchscreen, a latched window, a row of round buttons with a laser
@@ -185,6 +203,13 @@ For:
   LM-M150 (the English page's 960 × 730 × 1788 mm against Mastrex's 960 × 730 × 1790) [maker 65, 74]. The MX300 and
   MX400 weigh what the LM-M280 and LM-M400 weigh, 2,100 and 4,200 kg [maker 61, 62]. Vulcan's MX800 (800 × 600 ×
   900 mm) matches the LM-M800 (807 × 607 × 900 mm) [shows 534].
+- **A business link.** LiMN's "Join Us" page pins four partners on a world map, one of them SwiftShape LLC of
+  Northvale, NJ, and offers partners "Exclusive Regional Rights: Gain priority access to your local market with
+  protected distribution rights" [limn 29]. SwiftShape's own site sells desktop CO₂ laser cutters and no metal
+  printer [limn 31]. An April 2026 archive copy of Mastrex's "Metal 3D Printers" page carried a "SwiftShape LX30
+  Plus" product block, used a WordPress theme named "hello-theme-child-swift", and answered reviews as "SwiftShape"
+  [limn 52]; Mastrex's live home page shows none of this [limn 51]. So the maker's only US partner and Mastrex share a
+  shop setup at least; nothing public shows ownership or who buys from whom.
 - **The press and Mastrex.**
   - VoxelMatters corrected its Vulcan launch story: "this article has been modified from its original version on
     October 18th to reflect the fact that Vulcan is a US-based entity reselling Chinese-made systems and not a local
@@ -196,7 +221,8 @@ For:
 
 Against, or unknown:
 
-- **Weight and supply differ.** The MX100 is 125 kg at 120 V; the LM-M100D Lite is 150 kg at 220 V. 3DPrint.com
+- **Weight and supply differ.** The MX100 is 125 kg at 120 V; the LM-M100D Lite is 150 kg at 220 V (180 kg in the
+  maker's 2026 brochure, perhaps for its 500 W or 120 mm version) [limn 2, 12, 43]. 3DPrint.com
   noticed that "Mastrex systems are remarkably lighter than Tianhong ones" [maker 24]. The maker's newer LM-M100D
   Gen.2 weighs 130 kg, but in a 700 × 650 × 900 mm frame [shows 154], so the MX100 matches neither version on both
   counts.
@@ -464,10 +490,11 @@ Both options fail these three items as documented and pass once documented, as t
 
 - **Voltage.** The maker publishes "220V" ("电力消耗 220V") for the LM-M100D Lite and LM-M120D Lite, and 380 V for the
   LM-M150 [regulatory 35, 36, 40, 41]; its Alibaba listings give 220 V for the LM-M100D too [prices 31, 34;
-  regulatory 108]. It publishes no frequency, phase, current or tolerance, and
-  no 110/120 V or 60 Hz version. Mastrex lists the MX100, and the MX120, at 120 V [regulatory 46–48, 50, 51].
-  The MX120's size and weight match the maker's 220 V machine, so either Mastrex re-specifies parts or the 120 V
-  figure is wrong; only Mastrex can say.
+  regulatory 108]. It publishes no frequency, phase, current or tolerance, and no 110/120 V or 60 Hz version. LiMN's
+  FAQ says "Stable power supply (220V or 380V)", and its two websites mention 110/120 V or 60 Hz nowhere [limn 5, 6,
+  14, 15]. Mastrex lists the MX100, and the MX120, at 120 V [regulatory 46–48, 50, 51]. The MX120's size and weight
+  match the maker's 220 V machine, so either Mastrex re-specifies parts or the 120 V figure is wrong; only Mastrex
+  can say.
 - **Frequency.** A 50 Hz motor runs about 20 % faster on 60 Hz, and single-phase 50 Hz motors may not start properly
   [regulatory 63]. Fiber-laser chillers come in separate 50 Hz and 60 Hz versions (TEYU's CWFL "A" and "B")
   [regulatory 60, 61]. So the chiller, vacuum pump, fans and powder-handling motors must be ordered for 60 Hz.
@@ -484,6 +511,15 @@ Both options fail these three items as documented and pass once documented, as t
   - Its export site said "Tianhong laser provides one-year warranty and life-long maintenance service" and "We
     provide our customers with installation, commissioning and training services" [regulatory 94]. Who pays for an
     engineer to travel is not stated.
+  - LiMN's FAQ: "We provide a 12-month warranty for all major components, including the laser, control system, and
+    motion parts", with "free replacement for non-human-caused failures", remote support by video, remote desktop
+    and e-mail, and downloadable "parameter packages" with "material parameter presets" [limn 4]. Installation
+    "usually takes 1–3 days"; training courses run 1, 2–3 or 5 days, unpriced [limn 3, 5].
+  - LiMN's Chinese service page adds a response "2小时内" ("within 2 hours") and a solution "24小时内" ("within 24
+    hours"), and excludes from free repair damage from "使用非原厂耗材" ("use of non-original consumables") [limn 44].
+    Its FAQ says "We support third-party powders as long as they meet our particle size and flowability standards"
+    [limn 7]. Whether third-party powder voids the warranty is a question for the maker.
+  - Abroad, an LM-M280 and an LM-M400 were installed by three engineers sent from China [limn 21].
   - A December 2025 job post for Linmu lists after-sales installation, commissioning, repair, operator training,
     "线上远程" ("online remote") and on-site support, and has its overseas sales staff work with "国外代理" ("foreign
     agents") [regulatory 99].
@@ -493,10 +529,11 @@ Both options fail these three items as documented and pass once documented, as t
   their shipping, with the customer doing the repair under remote guidance and paying shipping both ways only if
   "in-lab service" is needed [regulatory 100, 102]. Get the MX100's laser-source
   term in writing.
-- **US service.** No US office, distributor or service partner of the maker was found other than Mastrex and
-  Tech-Labs [regulatory 84, 92]. The maker's Made-in-China profile gives 1–3 foreign-trade staff, 11–20 % exports,
-  main markets the Middle East, East Asia and Western Europe, and "Exportation via agency" [regulatory 92]. It
-  exhibited at RAPID + TCT 2025 in Detroit [shows 34].
+- **US service.** No US office, distributor or service partner of the maker was found besides Mastrex, Tech-Labs
+  [regulatory 84, 92] and SwiftShape, the New Jersey partner the maker lists, which shows no metal printer and
+  appears tied to Mastrex [limn 29, 31, 52]. The maker's Made-in-China profile gives 1–3 foreign-trade staff, 11–20 %
+  exports, main markets the Middle East, East Asia and Western Europe, and "Exportation via agency" [regulatory 92].
+  It exhibited at RAPID + TCT 2025 in Detroit [shows 34].
 - **A failed laser or scanner.** Neither is named for any Tianhong machine (section 5), so the route is the maker:
   - for a Chinese part, a swap shipped from China by air, with a formal entry and about 40 % duty on the part;
   - Raycus lists no US office ("North and South America" are served from China) [regulatory 71];
@@ -510,20 +547,45 @@ Both options fail these three items as documented and pass once documented, as t
 
 ### 4.6 Software language
 
-The maker's control software, TH-3D print, appears on both its English and Chinese pages [maker 7, 19]. For the
-dental LM-M100D, build preparation is "Magics, Mange (provided by the client)", so the buyer supplies that licence
-[openness 16]. No screenshot or manual was readable to check the interface language: the maker's 54.5 MB brochure
-sits behind a login, its English copy and product images return 403, and the archive has no copy [regulatory 37, 38;
-openness 117–119, 150]. Mastrex's product images show an English, Mastrex-branded touchscreen (Load Job, Preheat,
-Maintenance, O₂ in ppm), but the same mock-up appears on the MX100 and MX120 images [openness 148, 149]. Mastrex says
-it is "developing our own firmware/control software" [maker 24] and supports Netfabb, Magics, Fusion 360 and
-3DXpert [openness 87].
+An English version of the maker's machine software exists. Whether the LM-M100D Lite ships with it, or can switch
+languages, is not documented.
+
+- **The name.** The Lite's control software is "TH-3Dprint (developed in-house by Tianhong)" on the maker's English
+  and Chinese pages and in its 2026 brochure [maker 7, 19; limn 12, 16, 43]. LiMN's industrial machines use
+  "LM-3Dprint (developed in-house by limn)", and LiMN's Chinese Lite page also says "自主研发LM3D软件" ("self-developed
+  LM3D software") [limn 17, 35, 43].
+- **English, seen once.** LiMN's own photos from its IDEX Istanbul booth (April 2026) show a training slide,
+  "2.Operation process | 2.2Use the software", over a screenshot of the machine program in English [limn 36]:
+  - a "Part List" of .slc files, and tabs "Type", "Global", "Contour", "Advanced" and "Special";
+  - the fields "Fill Power(W) 80.00", "Fill Speed(mm/s) 1000.00", "Fill Distance(mm) 0.040", "Rotation Angle(°)
+    67.000", "Strip Scan", "Strip Width(mm) 20.000" and "Overlap Width(mm) 0.100", with "Save As" and "Apply";
+  - readouts of chamber pressure, filter pressure and "Oxygen Content(%)".
+
+  It runs on Windows with a Chinese input method, and its clock reads 2025/4/10. The slide names neither the
+  program nor the machine; the maker brought the Lite to that dental show [shows 167; limn 37].
+- **Chinese on the touchscreen.** In a render of the Gen.2, the touchscreen's tabs read "打印" ("Print"), "文件"
+  ("File"), "任务管理" ("Task management") and "日志" ("Log"), with buttons "停止" ("Stop") and "复位" ("Reset")
+  [limn 47]. The Lite's renders show only a placeholder graphic with Chinese labels [limn 10, 22, 25]. The PC
+  build-prep program in the Lite's video has Chinese-looking labels, too blurred to read [limn 33].
+- **Build preparation.** The 2025 brochures' build-prep screen is in English, with the steps "Import > Materials >
+  Parameters > Align > Support > Print" and a "Shape X CAM" logo [limn 11, 27]. For the dental LM-M100D, build
+  preparation is "Magics, Mange (provided by the client)", so the buyer supplies that licence [openness 16]. LiMN
+  trains users on Magics [limn 3, 8].
+- **No manual.** LiMN's downloads, among them an "LM-M100D Lite 产品介绍" ("product introduction"), sit behind a
+  form, which this study didn't fill in [limn 45]. The maker's 54.5 MB brochure sits behind a login, its English copy
+  and product images return 403, and the archive has no copy [regulatory 37, 38; openness 117–119, 150].
+- **Mastrex.** Its product images show an English, Mastrex-branded touchscreen (Load Job, Preheat, Maintenance, O₂ in
+  ppm), but the same mock-up appears on the MX100 and MX120 images [openness 148, 149]. Mastrex says it is
+  "developing our own firmware/control software" [maker 24] and supports Netfabb, Magics, Fusion 360 and 3DXpert
+  [openness 87].
 
 ## 5. Openness
 
 Short version: the maker writes its own control software, and build preparation runs in Magics or VoxelDance on the
-buyer's licence. No page says whether a user can edit laser power, speed, hatch or scan strategy, what the logs
-export as, or which laser and scanner are inside. Mastrex promises open slicing and powder, but not open parameters.
+buyer's licence. The maker claims open parameters and an "Open API" for research users, and a photo from its booth
+shows its software with editable fill power, speed and hatch distance. No document says what an LM-M100D Lite buyer
+may change, what the logs export as, or which laser and scanner are inside. Mastrex promises open slicing and
+powder, but not open parameters.
 
 - **Control software: the maker's own.** Every current model page names "TH-3D print" / "TH-3Dprint" as the control
   system, and most call it "天弘自主研发" ("developed by Tianhong itself") [openness 6–9, 15, 17, 18, 45, 46, 88, 102,
@@ -541,12 +603,24 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
   "工艺数据库" ("the process database") [openness 71]. A 2024 patent's method starts from a "CL切片数据文件" ("CL slice
   data file"), very likely CLI, the layer format Magics and VoxelDance export [openness 52]. If so, hatch and scan
   strategy are set in software the user licenses; that is this study's inference.
-- **Parameters.** No page says whether a user can edit power, speed, hatch, layer thickness and scan strategy per part
-  or region, or whether profiles are locked.
-  - The only explicit "open" claim is for the green-laser LM-M250G: "开源系统开放更多參数设定" ("an open-source system
-    opens more parameter settings") [openness 5, 9]. The Formnext 2026 news offers universities "a flexible, open
-    printing platform" [openness 14]. A DirectIndustry catalog for the LM-100D Lite reportedly says "open API
-    interface, supports secondary development", but that was seen only as a search extract [openness 76, 77].
+- **Parameters.** The maker says they are open. No document for the Lite says which ones a user may edit per part
+  or region, or whether its profiles are locked.
+  - The Lite's 2026 English brochure: "Open API interface, supports secondary development, suitable for teaching and
+    research experiments in metal additive manufacturing" [limn 12]. The LM-M120D Lite's says the same [limn 13].
+    This confirms a DirectIndustry catalog seen earlier only as a search extract [openness 76, 77].
+  - LiMN's Chinese research page recommends the Lite first. It promises "开放工艺参数权限，兼容自研或非标金属粉末"
+    ("opens process-parameter permissions, compatible with self-developed or non-standard metal powders") and
+    "提供底层激光功率、扫描策略、层厚等参数调节接口" ("provides low-level adjustment interfaces for laser power, scan
+    strategy, layer thickness and other parameters") [limn 49].
+  - LiMN's FAQ: "We offer open parameter settings and technical support for R&D institutions and advanced users",
+    and "Advanced users can access expert-level settings for more control" [limn 5, 7]. Its blog posts about the
+    multi-laser machines say power, speed, hatch and scan strategy can be adjusted, and call the parameters "open
+    source" [limn 18–20, 41].
+  - Seen: the booth slide in section 4.6 shows fill power, speed, hatch distance, rotation angle, strip width and
+    overlap as editable fields, with "Save As" and "Apply" and tabs for contour and advanced settings [limn 36].
+    Layer thickness isn't on it, and the photo doesn't name the machine.
+  - The green-laser LM-M250G: "开源系统开放更多參数设定" ("an open-source system opens more parameter settings")
+    [openness 5, 9]. The Formnext 2026 news offers universities "a flexible, open printing platform" [openness 14].
   - The maker's own marketing faults rival machines whose buyers lack "针对特定材料的标准化工艺参数" ("standardized
     process parameters for specific materials") [openness 128]. So it ships ready-made sets per material; whether a
     user can change them isn't said.
@@ -557,8 +631,9 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
 - **Logs.** The maker claims a print report generated after each build and that "process parameters can be traced"
   [openness 13, 46, 88, 123]. For the TH-M280 it claims a per-layer log of "part temperature, chamber pressure, oxygen
   content, molding cylinder position, material cylinder position, powder spreading car position, processing time"
-  [openness 46, 102]. No export format, raw O₂ trend, laser-power log, layer image or melt-pool monitor is stated for
-  any model.
+  [openness 46, 102]. LiMN claims "实时监控可追溯" ("real-time monitoring and traceability") for the Lite and remote
+  "detailed diagnostic reports", and the Gen.2's screen has a "日志" ("Log") tab [limn 3, 43, 47]. No export format,
+  raw O₂ trend, laser-power log, layer image or melt-pool monitor is stated for any model.
 - **Controller.** The dental LM-M100D lists "PLC connection status" among the monitored states, and Ethernet and USB
   ports [openness 16], so there is a PLC and a PC; neither brand is named. The TH-M150 claims "one-button printing and
   remote operation and maintenance" [openness 45].
@@ -575,11 +650,17 @@ export as, or which laser and scanner are inside. Mastrex promises open slicing 
     only on the MX220, MX300 and MX400 pages [openness 137].
 
   A SourceReady page lists Raycus, JPT, MAX and IPG sources with Sino-Galvo scanners, but those records come from a
-  different seller merged into the maker's entry [openness 146]. So the laser and scan head in an LM-M100D Lite are
-  unknown; ask for their nameplates or a parts list in a quote.
+  different seller merged into the maker's entry [openness 146]. LiMN's two websites name no laser, scan head or card
+  brand anywhere, across nine brochures, 108 posts and the index of its media library (1,024 of 1,088 files); the FAQ
+  says only "fiber lasers" [limn 6, 14, 15, 23, 35]. The group's patents include "振镜加工的四坐标系校正方法" ("a
+  four-coordinate-system calibration method for galvanometer processing") [limn 50]. So the laser and scan head in an
+  LM-M100D Lite are unknown; ask for their nameplates or a parts list in a quote.
 - **Aluminum.** The LM-M100D Lite's own pages, the dental explainer, its TCT Asia 2026 entry and the sibling
   LM-M120D Lite list only titanium, cobalt-chrome and stainless steel [openness 8, 15, 96, 104, 134]. Its YouTube
   demo prints CoCr crowns, "One full build in approximately 5.5 hours" [openness 79].
+  - LiMN's 2026 Lite brochure and its Gen.2 page say the same ("Titanium alloys, cobalt-chromium alloys, etc.")
+    [limn 12, 46]. Its FAQ lists "Aluminum Alloy (AlSi10Mg, optional)" among the powders for "our machines" in
+    general [limn 7]. The AlSi10Mg part on its research page was printed on the four-laser LM-M400 [limn 49].
   - The maker's export site listed "AlSi10Mg (A)", "AlSi7Mg0.6 (A)", "A6061-RAM2 (A)" and "AlSi12 (B)" for its metal
     printers in general [openness 41]. One of the maker's Alibaba listings for the Lite (LIMU-100DLite) names
     "铝合金" ("aluminum alloy") among its materials, in a mislabeled field [openness 136]. The LM-M280, LM-M400,
@@ -665,8 +746,9 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
    is the 40 % duty, MPF and broker, and $3,500 is air freight. That leaves about $9,500 for US delivery,
    installation, training, the second warranty year, support and margin. A direct purchase would also have to buy
    most of those, as section 3.4 does.
-4. **When buying direct would make sense.** All four must hold:
+4. **When buying direct would make sense.** All five must hold:
    - the maker provides an FDA accession number for the LM-M100D Lite, its Class 1 documents and a 60 Hz build;
+   - the maker sells to the lab itself, rather than referring it to its New Jersey partner (section 8);
    - BYU Purchasing accepts a T/T payment to a Chinese seller;
    - the lab can wait until about April 2027 for a first print;
    - the lab accepts remote support.
@@ -688,13 +770,18 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
 4. Which laser, scan head and scanner card are inside?
 5. Can it be built for 208–240 V at 60 Hz, or 120 V, as Mastrex's version is? What are the current and the chiller
    model?
-6. In TH-3D print, can power, speed, hatch, layer thickness and scan strategy be set per part? Are the build logs
-   exported, and in what format?
+6. In TH-3D print, can power, speed, hatch, layer thickness and scan strategy be set per part, as the training slide
+   from the Istanbul booth suggests? What does the "Open API" give access to? Are the build logs exported, and in
+   what format?
 7. Is the $18,000 for the Ø100 × 80 mm build? What does it include: chiller, sieve, filter, software licence,
    crating?
 8. Who services it in the US, and what do an on-site commissioning visit and a second warranty year cost?
 9. Does the LM-M100D Gen.2 replace the Lite, and at what price? Please send the Gen.2's CE declaration of conformity,
    with the standards it cites.
+10. Does third-party powder, such as AlSi10Mg from a US atomizer, void the warranty's cover, given its exclusion of
+    "非原厂耗材" ("non-original consumables")?
+11. Does SwiftShape LLC, or anyone else, hold rights to sell the maker's printers in the US? Would the maker sell to
+    a US university directly?
 
 And to Mastrex:
 
@@ -710,10 +797,22 @@ the MX100 and MX120 with no price [maker 38], and Ugogo3D (Boston) and NeoMetrix
 named as distributors in February 2026 [shows 574]. Ugogo3D has a Mastrex page with no price, and NeoMetrix's site
 doesn't mention Mastrex [shows 583, 584].
 
-- **The maker names no agent for its printers.** LiMN's contact page lists service points in China only: Suzhou,
-  Wenling, Huizhou, Xi'an and Quanzhou (Jinjiang) [shows 156]. Its English export site, limn3d.com, says it publishes
-  no machine prices and quotes by configuration, and its world map holds only two unrelated placeholder entries
-  [shows 166, 168, 172]. No distributor was named at any show. The maker's Made-in-China profile names distributors
+- **The maker's four partners.** LiMN's "Join Us" page pins four partners on a world map, with "Exclusive Regional
+  Rights: Gain priority access to your local market with protected distribution rights" [limn 29]:
+  - CAD CAM Market (Kyiv, Ukraine);
+  - ALIBDAA AL RAQMI GOODS WHOLESALERS, branded VCeramShop (Dubai, UAE);
+  - SwiftShape LLC (Northvale, NJ, USA);
+  - Fritech import and marketing ltd (Ginaton, Israel).
+
+  No partner is tied to a machine or a price. SwiftShape's own site sells desktop CO₂ laser cutters, no metal
+  printer, and its "Industrial" link returns 404 [limn 31]. In April 2026 Mastrex's "Metal 3D Printers" page carried
+  a SwiftShape product, a "hello-theme-child-swift" WordPress theme, and review replies signed "SwiftShape"
+  [limn 52]. So the maker's only US partner shares a shop setup with Mastrex; nothing public shows ownership.
+- **No agent for its printers otherwise.** LiMN's contact page lists service points in China only: Suzhou, Wenling,
+  Huizhou, Xi'an and Quanzhou (Jinjiang) [shows 156]. Its English export site, limn3d.com, says it publishes no
+  machine prices and quotes by configuration, and its store-locator map holds only two unrelated placeholder entries
+  [shows 166, 168, 172; limn 30]. Neither LiMN site gives a price; both offer only a quote form [limn 2, 43]. No
+  distributor was named at any show. The maker's Made-in-China profile names distributors
   for Australia and New Zealand and for Belarus and the Czech Republic; neither shows a Tianhong printer or price
   [prices 114, 122, 123].
 - **The filings mention agents but don't name them.** The 2025 annual report says the overseas dental market was
@@ -773,7 +872,7 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
 | LMAM 2025 (laser and AM show, November) | not given | no: the LM-M250G green-laser machine | [shows 118, 119] |
 | Asiamold Select 2026, Guangzhou, Mar 4–6 | not given | not stated | [shows 68, 130] |
 | TCT Asia 2026, Shanghai, Mar 17–19 | 7.1 / 7Q55 | **yes: the LM-M100DLite**, "desktop" dental machine, "p100*80mm, laser power of 300W", "World Premier / Asia Premier"; also the LM-M400 | [shows 7, 8, 13, 14, 132] |
-| IDEC dental exhibition, Istanbul Expo Center, Apr 15–18, 2026 | Hall 4, B28 | **yes:** tagged "Dental" and "LM-M100DLite" (the maker's events page only; no organizer page found) | [shows 167, 175] |
+| IDEX Istanbul (International Dental Exhibition & Conference), Istanbul Expo Center, Apr 15–18, 2026 | Hall 4, B28 | **yes:** tagged "Dental" and "LM-M100DLite" on the maker's events page; its booth photos show a "Suzhou Tianhong Laser Co., Ltd." backdrop and the software slide of section 4.6. No organizer page found | [shows 167, 175; limn 36, 37, 39] |
 | Jinjiang footwear expo 2026, Apr 19–22 (with LiMN) | not given | no: LM-M400 and the LM-S400 shoe-mold machine | [shows 133] |
 | Formnext 2026, Frankfurt, Nov 17–20 (as Suzhou Linmu / LiMN) | 11.0-C73 (3Dnatives' list agrees) | **yes:** the launch of the "LM-M100D Gen.2" with top powder feed, and a "消费级金属3D打印机" ("consumer-grade metal 3D printer"), named "LM-DC1" (Φ80 × 50 mm, stainless steel only) in LiMN's images and "LM-M080" on a booth sign | [shows 17, 79, 152, 153, 161; prices 111] |
 
@@ -781,7 +880,7 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
   ("individuals, hobbyists and beginners") with "低成本入门" ("a low-cost entry") [shows 153]. A cheaper Tianhong
   metal printer is coming, Φ80 × 50 mm in stainless steel, but no price or date was found [shows 161].
 - **The small machine has been shown since March 2025,** mostly at AM and dental shows: TCT Asia 2025, Medtec China
-  2025, Formnext 2025, TCT Asia 2026, IDEC Istanbul 2026 and Formnext 2026. No distributor was named at any of them.
+  2025, Formnext 2025, TCT Asia 2026, IDEX Istanbul 2026 and Formnext 2026. No distributor was named at any of them.
 - **The LM-M100D Gen.2** has the same Ø100 × 80 mm build, 300 W laser and 7 m/s, in a 700 × 650 × 900 mm, 130 kg
   machine at 220 V, with O₂ ≤ 100 ppm and the TH-3D print control system [shows 154]. LiMN says "设备通过CE认证" ("the
   machine is CE certified") [shows 153]. The MX100's 125 kg is closer to the Gen.2's 130 kg than to the Lite's 150 kg,
@@ -789,8 +888,9 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
 - **The "World Premier" tag** on the LM-M100DLite at TCT Asia 2026 doesn't fit the maker's own record of showing a
   dental desktop machine in March, September and November 2025 [shows 14, 108, 116, 171]. It is the exhibitor's own
   label.
-- **US shows.** The maker was at RAPID + TCT 2025 (booth 1320). Its 2026 news lists no RAPID + TCT 2026, and SME's
-  2026 exhibitor list refused the runner (HTTP 406) [shows 121, 141].
+- **US shows.** The maker was at RAPID + TCT 2025 (booth 1320). LiMN's own event entry for it is titled "Rapid + TCT
+  2025 – Los Angeles, USA", with no booth, dates or machine [limn 38]. Its 2026 news lists no RAPID + TCT 2026, and
+  SME's 2026 exhibitor list refused the runner (HTTP 406) [shows 121, 141].
 - **Not found** (the maker's own news, 383 items, lists none of these either) [shows 127, 141]:
   Formnext Asia Shenzhen 2026; TCT Shenzhen 2024; LASER World of PHOTONICS CHINA 2026; CIIF; the dental
   shows Sino-Dental, DenTech China, Dental South China and IDS; AM China; the Xi'an and Beijing AM shows; the Canton
@@ -816,6 +916,13 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
   An Edison `LITERATURE_HIGH` query ran alongside ([`edison/tianhong-lm-m100d/`](edison/tianhong-lm-m100d)). The
   shared web-search budget ran out at about 03:57 UTC. After that, the workers fetched only pages whose addresses
   they had.
+- **A follow-up worker,** from 04:50 to 05:20 UTC, read LiMN's English site, limn3d.com, through its public WordPress
+  JSON indexes, and its Chinese site, limnam.com, for the interface language, the laser and scanner, parameters,
+  logs, aluminum, partners, prices and power: the `[limn n]` rows. It read SwiftShape's and Mastrex's home pages once
+  each, and an archive copy of Mastrex's, to check the partner link. Street addresses and personal names on the
+  partner page are not recorded.
+- **An independent fact-check** of this README against `reads.csv` and the CSVs finished at about 04:45 UTC; its
+  fixes are in.
 - **The lead's cross-checks** are `[lead n]` rows: the maker's price and machine size, and Mastrex's size, re-read at
   04:01–04:02 UTC.
 - **Quotes.** Chinese text is quoted verbatim from the page as fetched (not from a model's summary), with an English
@@ -912,8 +1019,11 @@ These also failed, without a screenshot:
 - a Class 1 statement, the window's OD or material, or the interlock's PL, for the LM-M100D Lite or the MX100;
 - a CE declaration or certificate, or a UL, ETL, CSA or TÜV listing, for any Tianhong or LiMN machine;
 - a 120 V or 60 Hz version from the maker, and the machine's current draw;
-- the laser, scan head, scanner card, PLC and PC brands, and the interface language;
-- whether a user can edit laser power, speed, hatch and scan strategy, and the format the logs export in;
+- the laser, scan head, scanner card, PLC and PC brands;
+- a photo of the LM-M100D Lite's own control screen, a manual, or any statement of the languages its software offers;
+- a document saying which parameters an LM-M100D Lite buyer may edit (the booth slide in section 4.6 names no
+  machine), what the "Open API" exposes, and the format the logs export in;
+- which machines, and which region, LiMN's New Jersey partner covers;
 - a Chinese procurement award, or a price in CNY, for any Tianhong metal printer;
 - a seller other than Mastrex and its US distributors, and who bought the ten LM-M100D Lites shipped to the
   Philippines;
@@ -931,6 +1041,9 @@ These also failed, without a screenshot:
 - **Chinese sources the runner couldn't reach** were not tried another way, by rule: CNKI, Wanfang, Baidu Scholar,
   1688, JD, ccgp.gov.cn and the provincial procurement searches
   ([Sites that blocked the runner](#sites-that-blocked-the-runner)).
+- **Some of LiMN's files were not read:** its downloads sit behind a form [limn 45]; the non-Lite LM-M100D brochure's
+  text couldn't be extracted [limn 28]; and the Lite's 75 MB video on limnam.com is HEVC, which nothing on the
+  runner could decode [limn 56].
 - **No web searches after about 03:58 UTC,** when the session's shared search budget ran out; later reads fetched
   pages whose addresses were already known.
 - **`commercial.py` was not edited.** So:
