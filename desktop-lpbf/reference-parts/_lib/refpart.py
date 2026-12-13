@@ -208,7 +208,14 @@ def ft1_fit(vertices, min_wall=None, min_hole=None):
 # --------------------------------------------------------------------------------------------------------------
 # rendering (VTK, orthographic), composed with matplotlib
 # --------------------------------------------------------------------------------------------------------------
-def _vtk_render(stl_path, view, size=(900, 800), color=(0.70, 0.73, 0.78), cut=None, parallel=True):
+# Render caps (resumed run, 2026-12-13): the first run's runner died with nine builds rendering at once, so each
+# view is at most 640 x 560 px with 4x multisampling and the figure is saved at 110 dpi (about 1300 x 620 px).
+RENDER_PX = (640, 560)
+RENDER_MSAA = 4
+RENDER_DPI = 110
+
+
+def _vtk_render(stl_path, view, size=RENDER_PX, color=(0.70, 0.73, 0.78), cut=None, parallel=True):
     """Orthographic render of an STL. `cut` = (axis index, plane coordinate): faces lying on that plane are
     drawn orange so a half section reads as a section."""
     os.environ.setdefault("DISPLAY", ":97")
@@ -274,7 +281,7 @@ def _vtk_render(stl_path, view, size=(900, 800), color=(0.70, 0.73, 0.78), cut=N
     win.SetOffScreenRendering(1)
     win.AddRenderer(ren)
     win.SetSize(*size)
-    win.SetMultiSamples(8)
+    win.SetMultiSamples(RENDER_MSAA)
     b = (V[:, 0].min(), V[:, 0].max(), V[:, 1].min(), V[:, 1].max(), V[:, 2].min(), V[:, 2].max())
     cam = ren.GetActiveCamera()
     c = np.array([(b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2])
@@ -299,6 +306,7 @@ def _vtk_render(stl_path, view, size=(900, 800), color=(0.70, 0.73, 0.78), cut=N
     arr = vtk_to_numpy(img.GetPointData().GetScalars()).reshape(ny, nx, 3)[::-1]
     mm_per_px = 2 * cam.GetParallelScale() / size[1]
     win.Finalize()
+    del w2i, win, ren, img
     return arr, mm_per_px
 
 
@@ -320,7 +328,7 @@ def render(part: Part, stl_path, cut_stl_path, png_path, subtitle, cut_plane=Non
         vd = list(part.view)
         vd[ax_i] = abs(vd[ax_i]) if abs(vd[ax_i]) > 0.2 else 1.0
         views.append(("half section (cut faces orange)", cut_stl_path, cut_plane, tuple(vd)))
-    fig, axes = plt.subplots(1, len(views), figsize=(6.0 * len(views), 5.6), dpi=130)
+    fig, axes = plt.subplots(1, len(views), figsize=(6.0 * len(views), 5.6), dpi=RENDER_DPI)
     axes = np.atleast_1d(axes)
     for ax, (label, path, cut, vd) in zip(axes, views):
         img, mmpp = _vtk_render(path, vd, cut=cut)
@@ -375,6 +383,10 @@ def _plain(o):
 
 def finish(part: Part, shape: cq.Workplane, here: Path, tol=0.05, angtol=0.2, section=True):
     here = Path(here)
+    # coarser tessellation for big parts so meshes (and memory) stay bounded: chord tolerance at least
+    # 1/5000 of the bounding-box diagonal
+    _bb0 = shape.val().BoundingBox()
+    tol = max(tol, math.dist((_bb0.xmin, _bb0.ymin, _bb0.zmin), (_bb0.xmax, _bb0.ymax, _bb0.zmax)) / 5000)
     step = here / f"{part.slug}.step"
     stl = here / f"{part.slug}.stl"
     cq.exporters.export(shape, str(step))
