@@ -1,6 +1,9 @@
-"""Northrop Grumman SMART Demo solid rocket motor: additively manufactured titanium nozzle structure (2023) and
-primary nozzle (2025 test). Reconstruction for issue 430: grade D envelope of a titanium nozzle housing for an
-assumed 29 in (BAMM-class) motor, with the ablative liner shown as the void it fills; no dimensions are public.
+"""Northrop Grumman SMART Demo solid rocket motor: additively manufactured nozzle structure (housing) of the 2024
+SMART Demo motor (30 in diameter, 150 in long; static-fired 2025). Reconstruction for issue 430, grade C: the
+housing's profile is traced from the maker's cutaway of that motor (2024 datasheet, p. 2), scaled from the stated
+30 in motor diameter. The cutaway is marked 'Not to Scale', but its length-to-diameter ratio agrees with the stated
+150 x 30 in to 2-3 %, and the scaled throat (123 mm) matches a thrust/pressure estimate; the liners, throat insert
+and exit cone (not printed) are left out. The attach flange and bolts are plausible, not drawn in the source.
 Run with the CadQuery env: python build.py
 """
 import math
@@ -31,8 +34,10 @@ S = [
            "annual design-build-test series; additively manufactured motor components and tooling"),
     Source("S5", "2024 SMART Demo datasheet (approved for public release)", "Northrop Grumman", "2025",
            "https://media.northropgrumman.com/e1b04591-29f4-4c4b-926c-b3850018c858/SMART-Demo-datasheet-2024_Original%20file.pdf",
-           "copyrighted, cited only", "2024 motor: 'additively manufactured nozzle structure' and 'high-strength "
-           "nozzle structure' among its AM components; cutaway marked not to scale"),
+           "copyrighted, cited only", "p. 2: cutaway of the 2024 motor (marked 'Not to Scale') with the "
+           "'Additively Manufactured Nozzle Structure' labeled, traced and scaled for the housing profile; Motor "
+           "Specifications table: 4,200 lbm propellant, 40 s burn, 38,000 lbf max vacuum thrust, total length 150 in, "
+           "motor diameter 30 in; AM components list 'high-strength nozzle structure'"),
     Source("S6", "2025 SMART Demo datasheet (NG25-2002)", "Northrop Grumman", "2025",
            "https://media.northropgrumman.com/5a6931e5-3bdc-4d91-9ec6-b427002e47b8/smart-demo-data-sheet_2025_v15_Original%20file.pdf",
            "copyrighted, cited only", "2025 motors BAMM 2.0 and SMASH!22, building on previous projects; BAMM 2.0 "
@@ -42,60 +47,50 @@ S = [
            "BAMM!29 2.0 is a 29 in motor, static-fired two months after SMASH!22 (22 in); both in the program's "
            "third year"),
 ]
+# The cutaway on p. 2 of the 2024 datasheet (S5) was rendered at 300 dpi; the light-gray band its "Additively
+# Manufactured Nozzle Structure" arrow touches was traced column by column (top and bottom bands averaged).
+PX = 762.0 / 425.0  # mm per pixel: the 30 in case (S5 table) spans 425 +- 5 px in the cutaway
 d = {
-    "motor_dia": Dim(29 * 25.4, "est.: the 2024 motor with the AM nozzle structure (S5) is taken to be the first "
-                                "BAMM, whose 2.0 version is 29 in (S7); not confirmed by the sources",
-                     "22-29 in (SMASH!22 / BAMM!29)"),
-    "throat_dia": Dim(0.2 * 29 * 25.4, "est.: about 0.2 x the motor diameter", "+-40 %"),
-    "eps": Dim(12.0, "est.: sea-level static-test nozzle", "+-5", unit="-"),
-    "entry_dia": Dim(0.0, "est.: 0.55 x motor diameter at the aft-closure joint", "+-20 %"),
-    "conv_half_angle": Dim(35.0, "est.", "+-10 deg", unit="deg"),
-    "exit_half_angle": Dim(17.0, "est.: conical exit cone", "+-5 deg", unit="deg"),
-    "liner_throat": Dim(18.0, "est.: ablative / throat insert thickness at the throat (not part of the print)", "+-8"),
-    "liner_exit": Dim(7.0, "est.: liner thickness at the exit", "+-4"),
-    "shell_t": Dim(4.0, "est.: titanium housing wall", "+-2"),
-    "flange_t": Dim(16.0, "est.: attach flange to the aft closure", "+-5"),
-    "flange_w": Dim(30.0, "est.", "+-10"),
+    "motor_dia": Dim(762.0, "S5 p. 2 Motor Specifications (stated: 30 in, the 2024 motor with the AM nozzle "
+                            "structure)", "+-0.5 in"),
+    "motor_len": Dim(3810.0, "S5 p. 2 (stated: total length 150 in)", "+-0.5 in",
+                     note="check only: the cutaway's length/diameter is 4.89 vs 5.00 stated"),
+    "throat_dia": Dim(round(68.5 * PX, 0), "S5 p. 2 cutaway, scaled from the 30 in case (68.5 px gas-side throat)",
+                      "+-20 % (figure marked not to scale)",
+                      note="check: 38,000 lbf max vacuum thrust (S5) at Cf 1.6-1.7 and 1,000-1,500 psi gives 117-140 mm"),
+    "exit_dia": Dim(round(240 * PX, 0), "S5 p. 2 cutaway, scaled (gas side at the exit plane; not part of the print)",
+                    "+-20 %", note="area ratio about 12"),
+    "fwd_ro": Dim(round(106 * PX, 0), "S5 p. 2 cutaway, scaled: outer radius at the forward end", "+-20 %"),
+    "fwd_ri": Dim(round(95 * PX, 0), "S5 p. 2 cutaway, scaled: inner radius at the forward end", "+-20 %"),
+    "aft_ro": Dim(round(78 * PX, 0), "S5 p. 2 cutaway, scaled: outer radius of the aft (cylindrical) part", "+-20 %"),
+    "thr_ri": Dim(round(64 * PX, 0), "S5 p. 2 cutaway, scaled: inner radius at the thickest point (near the throat "
+                                     "plane), where the liner and throat insert sit", "+-20 %"),
+    "cone_len": Dim(round(90 * PX, 0), "S5 p. 2 cutaway, scaled: length of the conical forward part", "+-20 %"),
+    "len": Dim(round(140 * PX, 0), "S5 p. 2 cutaway, scaled: overall length of the band (forward end to where the "
+                                   "exit cone takes over)", "+-20 %"),
+    "aft_lip": Dim(10.0, "est.: the band thins to a feather edge in the cutaway; a 10 mm aft lip is assumed", "+-5"),
+    "flange_t": Dim(15.0, "est.: forward attach flange to the aft polar boss (not drawn in the source)", "+-5"),
+    "flange_w": Dim(40.0, "est.", "+-10"),
     "flange_bolts": Dim(24, "est.", "+-8", unit="count"),
-    "bolt_hole": Dim(10.5, "est.: M10 clearance", "+-2"),
+    "bolt_hole": Dim(13.0, "est.: M12 clearance", "+-2"),
 }
-Dm, Dt, eps = d["motor_dia"].value, d["throat_dia"].value, d["eps"].value
-De = Dt * math.sqrt(eps)
-d["entry_dia"].value = round(0.55 * Dm, 1)
-Rt, Re, Ri = Dt / 2, De / 2, d["entry_dia"].value / 2
-tc, te = math.radians(d["conv_half_angle"].value), math.radians(d["exit_half_angle"].value)
-Lc = (Ri - Rt) / math.tan(tc)
-Le = (Re - Rt) / math.tan(te)
-# gas-side contour (z = 0 at the entry, throat at z = Lc), then the liner, then the titanium shell outside it
-gas = [(0.0, Ri), (Lc - 8.0, Rt + 8.0 * math.tan(tc)), (Lc, Rt), (Lc + 8.0, Rt + 8.0 * math.tan(te)), (Lc + Le, Re)]
-lt, lx = d["liner_throat"].value, d["liner_exit"].value
-
-
-def liner_t(z):
-    """Liner thickness: constant through the entry and throat, tapering to the exit value (est.)."""
-    if z <= Lc:
-        return lt
-    return lt + (lx - lt) * (z - Lc) / Le
-
-
-inner = [(z, r + liner_t(z)) for z, r in gas]
-ts = d["shell_t"].value
-outer = [(z, r + ts / max(math.cos(math.atan2(abs(r2 - r1), z2 - z1)), 0.6)) for (z, r), (z1, r1), (z2, r2) in
-         zip(inner, [inner[0]] + inner[:-1], inner[1:] + [inner[-1]])]
+L, Lc, lip = d["len"].value, d["cone_len"].value, d["aft_lip"].value
+fro, fri, aro, tri = d["fwd_ro"].value, d["fwd_ri"].value, d["aft_ro"].value, d["thr_ri"].value
+# traced profile (z from the forward end, mm): outer and inner radii, px values x PX from the 300 dpi trace
+tr = [(0, 106, 95), (10, 102, 92), (20, 99, 88), (30, 96, 85), (40, 92, 82), (50, 89, 79), (60, 85, 75),
+      (70, 83, 72), (80, 80, 68), (90, 79, 66), (100, 78, 64), (110, 78, 66), (120, 78, 68), (130, 78, 72)]
+outer = [(z * PX, ro * PX) for z, ro, ri in tr] + [(L, aro)]
+inner = [(z * PX, ri * PX) for z, ro, ri in tr] + [(L, aro - lip)]
 loop = [(r, z) for z, r in inner] + [(r, z) for z, r in reversed(outer)]
 shell = cq.Workplane("XZ").polyline(loop).close().revolve(360, (0, 0, 0), (0, 1, 0)).val()
-fl_ri = inner[0][1]
-fl_ro = fl_ri + ts + d["flange_w"].value
-flange = cq.Solid.makeCylinder(fl_ro, d["flange_t"].value).cut(cq.Solid.makeCylinder(fl_ri + 0.5, d["flange_t"].value))
-ex_ring = (cq.Solid.makeCylinder(outer[-1][1] + 8.0, 10.0, cq.Vector(0, 0, Lc + Le - 10.0))
-           .cut(cq.Solid.makeCylinder(inner[-1][1] + 0.5, 12.0, cq.Vector(0, 0, Lc + Le - 11.0))))
-body = shell.fuse(flange, ex_ring)
-# (axial ribs were tried as separate fused solids, but the fuse corrupted the body; they are left out)
-rbc = fl_ri + ts + d["flange_w"].value / 2 + 2.0
-holes = [cq.Solid.makeCylinder(d["bolt_hole"].value / 2, d["flange_t"].value + 2,
-                               cq.Vector(rbc * math.cos(math.radians(k * 360.0 / int(d["flange_bolts"].value))),
-                                         rbc * math.sin(math.radians(k * 360.0 / int(d["flange_bolts"].value))), -1))
-         for k in range(int(d["flange_bolts"].value))]
+# plausible forward flange: a ring outside the forward end, bolting to the aft polar boss
+ft, fw, nb = d["flange_t"].value, d["flange_w"].value, int(d["flange_bolts"].value)
+flange = cq.Solid.makeCylinder(fro + fw, ft).cut(cq.Solid.makeCylinder(fri + 2.0, ft))
+body = shell.fuse(flange)
+rbc = fro + fw / 2
+holes = [cq.Solid.makeCylinder(d["bolt_hole"].value / 2, ft + 2,
+                               cq.Vector(rbc * math.cos(math.radians(k * 360.0 / nb)),
+                                         rbc * math.sin(math.radians(k * 360.0 / nb)), -1)) for k in range(nb)]
 tool = holes[0]
 for h in holes[1:]:
     tool = tool.fuse(h)
@@ -104,48 +99,60 @@ noz = max(noz.Solids(), key=lambda s_: s_.Volume()) if hasattr(noz, "Solids") el
 
 part = Part(
     slug="northrop-smart-demo-am-nozzle",
-    name="Northrop Grumman SMART Demo solid rocket motor: additively manufactured titanium nozzle structure (housing)",
+    name="Northrop Grumman 2024 SMART Demo solid rocket motor (30 in): additively manufactured nozzle structure "
+         "(housing), traced from the maker's cutaway",
     catalog_id="northrop-smart-demo-am-nozzle",
     material="Ti-6Al-4V",
     process="AM (process not published)",
-    grade="D",
-    grade_reason="the sources say only that a titanium nozzle structure (2023) and a primary nozzle (2025) were made "
-                 "by AM for SMART Demo static tests; the nozzle size is not published, so this is an envelope of a "
-                 "typical titanium nozzle housing for a 29 in motor (an association, not a stated fact).",
+    grade="C",
+    grade_reason="the motor that carried the AM nozzle structure is stated to be 30 in in diameter and 150 in long "
+                 "(S5 p. 2), and the housing's profile is traced from the maker's cutaway of that motor, scaled from "
+                 "the 30 in case. The cutaway is marked 'Not to Scale': its length/diameter agrees with the stated "
+                 "numbers to 2-3 % and the scaled 123 mm throat matches a thrust/pressure estimate, but the housing's "
+                 "radii, length and wall (about 20 mm) carry +-20 %. The forward flange and bolts are not in the "
+                 "source (estimates); the alloy is titanium only by association with the 2023 motor (S2).",
     sources=S,
     dims=d,
-    plausible=["the whole size: motor diameter 29 in (737 mm) by association with BAMM!29, throat 147 mm, area ratio "
-               "12 (all assumed)", "a conical "
-               "convergent-divergent titanium housing outside an ablative liner (drawn as the void it fills)",
-               "attach flange with 24 M10 bolts and an exit ring (any stiffening ribs or lattice are not drawn)", "Ti-6Al-4V: S2 says "
-               "titanium only"],
-    pins_down=["an additively manufactured titanium structure in the nozzle (S2, 2023) and an additively "
-               "manufactured primary nozzle (S1, 2025), both on static tests at Promontory, Utah",
-               "7 December 2023 static fire of about 30 s (S2)", "the 2024 motor's AM 'high-strength nozzle structure' "
-               "(S5)"],
-    still_guessed=["every dimension (which motor carried the AM nozzle, and so its scale, is inferred)", "the AM process", "the liner, "
-                   "throat insert and any flex seal are not drawn"],
-    min_wall=d["shell_t"].value,
+    plausible=["the forward attach flange (24 x M12 on a ring outside the forward end): the cutaway shows no flange",
+               "the 10 mm aft lip (the band thins to a feather edge under the exit cone in the cutaway)",
+               "Ti-6Al-4V: S2 says the 2023 motor's AM nozzle structure was titanium; the 2024 alloy is not stated"],
+    pins_down=["motor diameter 30 in and total length 150 in, 38,000 lbf max vacuum thrust, 40 s burn (S5 p. 2, "
+               "stated)", "which part of the nozzle is the AM structure: the housing band around the entrance and "
+               "throat, from the aft dome to the start of the exit cone (S5 p. 2 cutaway, labeled)",
+               "housing about 380 mm across at the forward end, 280 mm aft, 250 mm long; throat about 123 mm, exit "
+               "about 430 mm (scaled from S5 p. 2)", "an AM primary nozzle on the second SMART Demo motor, static-"
+               "fired at Promontory, Utah (S1)"],
+    still_guessed=["the true proportions (the cutaway is marked not to scale)", "the attach features, wall "
+                   "thickness and any stiffening or lattice", "the AM process and alloy",
+                   "the liners, throat insert and exit cone are not part of the print and are left out"],
+    min_wall=d["aft_lip"].value,
     min_hole=d["bolt_hole"].value,
     section_axis="y",
     view=(1.0, -1.2, 0.7),
     role="SMART Demo (Solid Motor Annual Rocket Technology) is Northrop Grumman's internally funded series of solid "
          "rocket motor demonstrators, each designed, built and static-fired within about a year at Promontory, "
-         "Utah. The 2023 motor carried an additively manufactured titanium structure in its nozzle; the 2025 motor "
-         "an additively manufactured primary nozzle (S1, S2). The nozzle housing carries the pressure and thrust "
-         "loads of the ablative liner and bolts to the motor's aft closure.",
+         "Utah. The 2024 motor (30 in across, 150 in long, 38,000 lbf) has an additively manufactured "
+         "'high-strength nozzle structure': the housing that holds the throat insert and liners, carries the nozzle's "
+         "pressure and thrust loads into the case's aft polar boss and holds the exit cone (S5). The 2023 motor had "
+         "an AM titanium structure in its nozzle (S2).",
     method="""
-1. No nozzle size is published. The 2024 SMART Demo motor, whose nozzle structure was additively manufactured
-   (S5), is taken to be the first BAMM, so 29 in across like BAMM!29 2.0 (S7); a throat of 0.2 motor diameters,
-   area ratio 12 and a conical exit cone (17 deg) for a sea-level static test are assumed.
-2. The titanium housing is drawn 4 mm thick outside an assumed ablative liner (18 mm at the throat, 7 mm at the
-   exit), with an attach flange at the entry and an exit ring. All estimates.
+1. The 2024 datasheet (S5 p. 2) states the motor's diameter (30 in) and total length (150 in) and labels its
+   'Additively Manufactured Nozzle Structure' in a cutaway marked 'Not to Scale'.
+2. The cutaway was rendered at 300 dpi. The case spans 425 +- 5 px, so 1 px = 1.79 mm; the motor's length in the
+   figure is 2,079 px, 4.89 diameters against 5.00 stated, so the figure is close to proportional.
+3. The light-gray band touched by the AM nozzle structure arrow was traced every 5 px (top and bottom averaged):
+   a cone from about 380 mm outside diameter at the forward end to 280 mm at the throat plane, then a cylinder to
+   where the exit cone takes over, about 250 mm long, with a wall of 18-25 mm. Those radii are revolved.
+4. Checks: the scaled gas-side throat is 123 mm; 38,000 lbf at a thrust coefficient of 1.6-1.7 and 1,000-1,500 psi
+   gives 117-140 mm. The scaled exit (430 mm) gives an area ratio of about 12.
+5. A forward attach flange with 24 M12 holes is added as a plausible feature; the cutaway shows none.
 """,
-    section_suggestion="a 10 mm-tall, 100 mm-long arc of the throat housing (about 220 mm across) on the T3 plate",
+    section_suggestion="a 10 mm-tall, 100 mm-long arc of the cylindrical aft part (280 mm across, 20 mm wall) on "
+                       "the T3 plate",
     print_note="""
-At about 0.55 m across and 0.8 m long the assumed housing is far beyond FT-1. A full-size 100 mm arc of the
-throat housing, 10 mm tall, fits the T3 plate; titanium is not an FT-1 alloy, so 316L or AlSi10Mg stand in for a
-geometry check.
+At about 0.46 m across the flange and 0.25 m long the housing is beyond FT-1. A full-size 100 mm arc of the
+cylindrical aft part, 10 mm tall with its 20 mm wall, fits the T3 plate; titanium is not an FT-1 alloy, so 316L or
+AlSi10Mg stand in for a geometry check.
 """,
 )
 

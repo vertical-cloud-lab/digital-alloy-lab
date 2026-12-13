@@ -2,7 +2,7 @@
 
 174 reconstructions of the 174 parts in [`catalog.md`](catalog.md) (issue 430). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 62, D 110.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 63, D 109.
 
 **FT-1:** 6 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -118,11 +118,11 @@ Sources: [S1](https://www.tctmagazine.com/ge-aerospace-additive-manufacturing-jo
 
 Sources: [S1](https://3dprint.com/282283/first-critical-jet-engine-part-made-with-metal-3d-printing-receives-air-force-approval/) First critical jet engine part made with metal 3D printing receives Air Force approval · [S2](https://www.geaerospace.com/news/articles/manufacturing-technology/accelerating-additive-ge-3d-printed-metal-part-receives-air-force) Accelerating additive: GE 3D-printed metal part receives Air Force airworthiness qualifica · [S3](https://www.dla.mil/About-DLA/News/News-Article-View/Article/2841785/rso-propulsion-partnership-yields-results/) RSO, Propulsion partnership yields results (AFLCMC Public Affairs, on dla.mil) · [S4](https://www.ge.com/news/reports/sump-it-up-ge-teams-up-with-us-air-force-to-3d-print-parts-for-fighter-planes) Sump it up: GE teams up with US Air Force to 3D print parts for fighter planes · [S5](https://3dprint.com/267470/u-s-air-force-ge-collaborate-parts-certification-produce-3d-printed-f110-sump-cover/) U.S. Air Force, GE collaborate on parts certification, produce 3D printed F110 sump cover
 
-### GEnx-2B PDOS bracket (envelope reconstruction)
+### GEnx-2B PDOS bracket, CoCr LPBF (shape from GE's photo, size estimated)
 
 [<img src="ge-genx-2b-pdos-bracket/render.png" width="640" alt="render of ge-genx-2b-pdos-bracket">](ge-genx-2b-pdos-bracket/RECONSTRUCTION.md)
 
-**Grade D** · LPBF · cobalt-chrome · 110 × 50 × 54 mm · FT-1: 0.3x on D40 · status: production (2018-11) [S1] · [`ge-genx-2b-pdos-bracket/`](ge-genx-2b-pdos-bracket/RECONSTRUCTION.md)
+**Grade D** · LPBF · cobalt-chrome · 209 × 65 × 76 mm · FT-1: 0.17x on D40 · status: production (2018-11) [S1] · [`ge-genx-2b-pdos-bracket/`](ge-genx-2b-pdos-bracket/RECONSTRUCTION.md)
 
 Sources: [S1](https://3dprint.com/229050/ge-receives-faa-approval-for-3d-printed-engine-bracket/) GE receives FAA approval for 3D printed engine bracket
 
@@ -467,6 +467,14 @@ Sources: [S1](https://ntrs.nasa.gov/citations/20205005682) Lightweight Thrust Ch
 
 Sources: [S1](https://ntrs.nasa.gov/citations/20180006344) Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process De · [S3](https://www.nasa.gov/humans-in-space/nasa-tests-first-3-d-printed-rocket-engine-part-made-with-two-different-alloys/) NASA Tests First 3-D Printed Rocket Engine Part Made with Two Different Alloys
 
+### Northrop Grumman 2024 SMART Demo solid rocket motor (30 in): additively manufactured nozzle structure (housing), traced from the maker's cutaway
+
+[<img src="northrop-smart-demo-am-nozzle/render.png" width="640" alt="render of northrop-smart-demo-am-nozzle">](northrop-smart-demo-am-nozzle/RECONSTRUCTION.md)
+
+**Grade C** · other (not specified in fetched summary) · Ti-6Al-4V · 460 × 459 × 251 mm · FT-1: 0.06x on D40 · status: tested (2025) · [`northrop-smart-demo-am-nozzle/`](northrop-smart-demo-am-nozzle/RECONSTRUCTION.md)
+
+Sources: [S1](https://www.metal-am.com/northrop-grumman-tests-rocket-motor-with-am-nozzle/) Northrop Grumman tests rocket motor with AM nozzle · [S2](https://spacenews.com/?p=213768) Northrop Grumman tests new solid rocket motor (SMART Demo, 2023-12-07) · [S3](https://www.digitalengineering247.com/article/northrop-grumman-tests-solid-rocket-motor) Northrop Grumman tests solid rocket motor · [S4](https://northropgrumman.com/space/smart-demo) Solid Motor Annual Rocket Technology (SMART) Demonstrator · [S5](https://media.northropgrumman.com/e1b04591-29f4-4c4b-926c-b3850018c858/SMART-Demo-datasheet-2024_Original%20file.pdf) 2024 SMART Demo datasheet (approved for public release) · [S6](https://media.northropgrumman.com/5a6931e5-3bdc-4d91-9ec6-b427002e47b8/smart-demo-data-sheet_2025_v15_Original%20file.pdf) 2025 SMART Demo datasheet (NG25-2002) · [S7](https://thedefensepost.com/2026/02/02/northrop-solid-rocket-motor-test/) Northrop solid rocket motor test (BAMM!29 2.0)
+
 ### Prometheus turbopump: printed pump main casing (IN718, EOS M400, biggest one-run M400 part)
 
 [<img src="arianegroup-prometheus-am-turbopump-parts/render.png" width="640" alt="render of arianegroup-prometheus-am-turbopump-parts">](arianegroup-prometheus-am-turbopump-parts/RECONSTRUCTION.md)
@@ -618,14 +626,6 @@ Sources: [S3](https://ntrs.nasa.gov/citations/20230017675) Extreme Temperature A
 **Grade D** · DED-powder · NASA HR-1 · 239 × 239 × 201 mm · FT-1: 0.075x on D40 · status: tested (2020 hot fire) · [`nasa-llama-iron-nickel-lander-nozzle/`](nasa-llama-iron-nickel-lander-nozzle/RECONSTRUCTION.md)
 
 Sources: [S5](https://ntrs.nasa.gov/citations/20210018424) Process Development and Hot-fire Testing of Additively Manufactured NASA HR-1 for Liquid R · [S2](https://doi.org/10.2514/6.2021-3233) Extreme environment hot-fire of LLAMA GRCop-42 liner (AIAA 2021-3233)
-
-### Northrop Grumman SMART Demo solid rocket motor: additively manufactured titanium nozzle structure (housing)
-
-[<img src="northrop-smart-demo-am-nozzle/render.png" width="640" alt="render of northrop-smart-demo-am-nozzle">](northrop-smart-demo-am-nozzle/RECONSTRUCTION.md)
-
-**Grade D** · other (not specified in fetched summary) · Ti-6Al-4V · 549 × 547 × 778 mm · FT-1: 0.027x on D40 · status: tested (2025) · [`northrop-smart-demo-am-nozzle/`](northrop-smart-demo-am-nozzle/RECONSTRUCTION.md)
-
-Sources: [S1](https://www.metal-am.com/northrop-grumman-tests-rocket-motor-with-am-nozzle/) Northrop Grumman tests rocket motor with AM nozzle · [S2](https://spacenews.com/?p=213768) Northrop Grumman tests new solid rocket motor (SMART Demo, 2023-12-07) · [S3](https://www.digitalengineering247.com/article/northrop-grumman-tests-solid-rocket-motor) Northrop Grumman tests solid rocket motor · [S4](https://northropgrumman.com/space/smart-demo) Solid Motor Annual Rocket Technology (SMART) Demonstrator · [S5](https://media.northropgrumman.com/e1b04591-29f4-4c4b-926c-b3850018c858/SMART-Demo-datasheet-2024_Original%20file.pdf) 2024 SMART Demo datasheet (approved for public release) · [S6](https://media.northropgrumman.com/5a6931e5-3bdc-4d91-9ec6-b427002e47b8/smart-demo-data-sheet_2025_v15_Original%20file.pdf) 2025 SMART Demo datasheet (NG25-2002) · [S7](https://thedefensepost.com/2026/02/02/northrop-solid-rocket-motor-test/) Northrop solid rocket motor test (BAMM!29 2.0)
 
 ### Pangea Aerospace DemoP1 dual regeneratively cooled LOX/methane aerospike (LPBF GRCop-42, two pieces, Aenium, 2021)
 
