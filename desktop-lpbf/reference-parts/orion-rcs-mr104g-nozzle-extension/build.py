@@ -25,7 +25,7 @@ S = [
            "https://ntrs.nasa.gov/citations/20120007843", "US-gov public domain (NASA work)",
            "RCS nozzles are extended to be flush with the outer mold line, i.e. scarfed; 12 thrusters, 4 distinct "
            "scarf geometries (roll, yaw, pitch-up, pitch-down); MR104 modeled as a conical chamber and C-D nozzle"),
-    Source("S3", "MR-104 (Encyclopedia Astronautica entry, mirror)", "Mark Wade", "2001",
+    Source("S3", "MR-104 (Encyclopedia Astronautica entry, mirror)", "Encyclopedia Astronautica", "2001",
            "https://www.fplib.org/partners/mwade/engines/mr104.htm", "copyrighted, cited only",
            "heritage MR-104: chamber pressure 3.8-19 atm, expansion ratio 53:1, nozzle length 17.8 cm, max diameter "
            "15.2 cm, engine 46 cm long, 1.86 kg, 205-572 N"),

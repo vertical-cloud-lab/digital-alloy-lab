@@ -87,6 +87,35 @@ def fmt_sources(srcs):
     return " || ".join(out)
 
 
+NOT_STATED = "not stated in the cited sources"
+# fields that are always shown; when the row's sources give nothing, the CSV says so and catalog.md lists them together
+ALWAYS = ["supplier", "process", "machine", "material", "post_processing", "size", "mass", "build_orientation",
+          "parts_replaced", "savings", "req_temperature", "req_pressure", "req_loads", "req_fatigue_life", "req_vibration",
+          "fluids", "certification", "standards", "test_history", "flight_history", "qual_data"]
+
+
+BLANK_LABELS = {"post_processing": "post-processing (heat treatment, HIP, finishing)", "req_fatigue_life": "fatigue life",
+                "standards": "standards or specs", "qual_data": "qualification data", "supplier": "who printed it",
+                "parts_replaced": "parts replaced", "build_orientation": "build orientation",
+                "req_temperature": "temperature", "req_pressure": "pressure", "req_loads": "loads",
+                "req_vibration": "vibration", "test_history": "test history", "flight_history": "flight history"}
+
+
+def model_note(field, d):
+    """For a blank size or mass: the reconstruction's own number, labeled as an estimate."""
+    if not d:
+        return ""
+    g, m = d["fidelity"]["grade"], d.get("model") or {}
+    if field == "size" and m.get("bbox_mm"):
+        x, y, z = (round(float(v), 1) for v in m["bbox_mm"])
+        return f"{NOT_STATED}; the grade {g} reconstruction is {x:g} x {y:g} x {z:g} mm (est.)"
+    if field == "mass" and g in "ABC":
+        mg = m.get("mass_g_in_original_material")
+        if mg:
+            return f"{NOT_STATED}; the grade {g} reconstruction weighs about {mg:,.0f} g in {d.get('material', 'its alloy')} (est.)"
+    return ""
+
+
 def load_recons():
     rec = {}
     for y in sorted(HERE.glob("*/part.yaml")):
@@ -132,8 +161,14 @@ def main():
         else:
             fit_txt, scale_txt, fine, recon, grade = ("not reconstructed yet; " + (size_note(r) or "size not published")), "", "", "", ""
         o = {"id": rid, "slug": r["slug"]}
+        blanks = []
         for k, _ in FIELDS:
-            o[k] = r.get(k, "")
+            o[k] = (r.get(k) or "").strip()
+            if not o[k] and k in ALWAYS:
+                o[k] = model_note(k, rc[0][1] if rc else None) or NOT_STATED
+                if o[k] == NOT_STATED:
+                    blanks.append(k)
+        o_blanks = blanks
         o["process_class"] = process_class(r.get("process"))
         o["material_class"] = material_class(r.get("material"))
         o["status_class"] = status_class(r.get("status"))
@@ -143,12 +178,12 @@ def main():
         o["ft1_fine_features"] = fine
         o["reconstruction"] = recon
         o["fidelity"] = grade
-        out_rows.append((o, r))
+        out_rows.append((o, r, o_blanks))
     cols = list(out_rows[0][0].keys())
     with (HERE / "catalog.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
-        for o, _ in out_rows:
+        for o, _, _ in out_rows:
             w.writerow(o)
     # ---- markdown
     md = []
@@ -160,9 +195,12 @@ def main():
               "committed unless it is public domain or openly licensed. FT-1's beds: the T3 plate (112 × 51 mm, "
               "11 mm builds), the Ø40 plate (15 mm builds) and the Ø25 sleeve, each used with a 2 mm margin (our "
               "estimate). Fidelity grades: **A** maker's CAD, **B** dimensioned drawing or stated dimensions, "
-              "**C** figures or photos scaled from a known dimension, **D** an envelope or plausible shape.\n")
+              "**C** figures or photos scaled from a known dimension, **D** an envelope or plausible shape. Fields the "
+              "row's sources don't give are listed under *Not stated in the cited sources* (in the CSV the cell says "
+              "so); where the size or mass is missing, the reconstruction's own value is given instead, marked "
+              "(est.) with the model's grade.\n")
     def counts(key, title):
-        c = Counter(o[key] for o, _ in out_rows)
+        c = Counter(o[key] for o, _, _ in out_rows)
         md.append(f"\n**By {title}:** " + ", ".join(f"{k} {v}" for k, v in c.most_common()) + "\n")
     md.append(f"\n## Counts ({len(out_rows)} parts)\n")
     counts("system_category", "system")
@@ -175,13 +213,14 @@ def main():
     def cell(x, n=90):
         x = re.sub(r"\s+", " ", str(x or "")).replace("|", "/")
         return x if len(x) <= n else x[: n - 1] + "…"
-    for o, r in out_rows:
+    for o, r, _ in out_rows:
         link = f"[{o['reconstruction'].split(',')[0].strip()}]({o['reconstruction'].split(',')[0].strip()}RECONSTRUCTION.md) ({o['fidelity']})" if o["reconstruction"] else ""
         md.append(f"| [{o['id']}](#{o['id'].lower()}) | {cell(o['part'], 70)} | {cell(o['oem'], 30)} / {cell(o['program'], 40)} | "
                   f"{o['system_category']} | {o['process_class']} | {o['material_class']} | {o['status_class']} | "
                   f"{cell(o['ft1_fit'], 60)} | {link} |")
     current = None
-    for o, r in out_rows:
+    labels = dict(FIELDS)
+    for o, r, blanks in out_rows:
         if o["system_category"] != current:
             current = o["system_category"]
             md.append(f"\n## {current.capitalize() if current else 'Other'}\n")
@@ -189,8 +228,10 @@ def main():
         md.append(f"**{o['part']}** — {o['oem']}, {o['program']} (`{o['slug']}`)\n")
         for k, label in FIELDS[3:]:
             v = o.get(k)
-            if v and k not in ("system_category",):
+            if v and k not in ("system_category",) and k not in blanks:
                 md.append(f"- **{label}:** {v}")
+        if blanks:
+            md.append("- **Not stated in the cited sources:** " + "; ".join(BLANK_LABELS.get(k, labels[k].lower()) for k in blanks))
         md.append(f"- **FT-1:** {o['ft1_fit']}" + (f"; {o['ft1_scale_or_section']}" if o["ft1_scale_or_section"] else ""))
         if o["ft1_fine_features"]:
             md.append(f"- **Fine features:** {o['ft1_fine_features']}")
@@ -198,7 +239,8 @@ def main():
             md.append(f"- **Reconstruction:** {o['reconstruction']} (fidelity {o['fidelity']})")
         md.append("- **Sources:**")
         for s in r.get("sources") or []:
-            md.append(f"  - {s.get('id')}: [{s.get('title', '')}]({s.get('url', '')}) ({s.get('org', '')}, {s.get('date', '')}; "
+            ttl = f"[{s.get('title', '')}]({s['url']})" if s.get("url") else s.get("title", "")
+            md.append(f"  - {s.get('id')}: {ttl} ({s.get('org', '')}, {s.get('date', '')}; "
                       f"{s.get('kind', '')}; {s.get('license', '')})" + (f". Shows: {s['shows']}" if s.get("shows") else ""))
     (HERE / "catalog.md").write_text("\n".join(md) + "\n")
     print(len(out_rows), "rows written")

@@ -30,7 +30,7 @@ sources:
       scarf geometries (roll, yaw, pitch-up, pitch-down); MR104 modeled as a conical chamber and C-D nozzle
   S3:
     title: MR-104 (Encyclopedia Astronautica entry, mirror)
-    org: Mark Wade
+    org: Encyclopedia Astronautica
     date: '2001'
     url: https://www.fplib.org/partners/mwade/engines/mr104.htm
     license: copyrighted, cited only
