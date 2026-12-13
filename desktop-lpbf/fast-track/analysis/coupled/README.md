@@ -32,7 +32,7 @@ takes fixed values from the others. **Two-way:** they exchange temperatures and 
 | **Q2. Focus shift** (thermal lens, layer mean) | ≤ 0.066 mm | 0.033 mm as designed; 0.074 mm worst | 3.88 mm Rayleigh range | **2 % of it.** Only a beam parked on the axis reaches 2.1 mm |
 | **Q2. With and without the argon purge** | Slide purge: sooted slide 152 → 126 °C | Bound: slide purge 158.5 → 129.8 °C, ring 1–2 K. Cross-flow cut to 5 L/min while scanning: slide +2–5 K, ring +0.5 K | – | **A slide purge cools the sooted slide by about 30 K; the cross-flow barely reaches the window.** Neither is needed for a limit |
 | **Q3. Buoyancy and removal** | Ri ≈ 0.03. Fume caught 96–98 %, spatter back 6–8 % (four meshes). Hot bed vs isothermal: sheet speed +8 %, spatter about 1 point | Box walls coupled: plate heat 16.93 W and peak shear 0.119 Pa, both unchanged | – | **Buoyancy changes nothing. One-way is enough.** OPT at 100 L/min (600 k cells): fume 99.6 %, spatter 5.4 % |
-| **Q3. Gas shear on the powder** | Mean 0.056 Pa; 99th percentile 0.116 Pa; peak 0.121 Pa (four meshes to 1.18 M cells, ±0.3 %) | 0.0564 / 0.119 Pa (x-coarse, box walls coupled) | Pick-up band for 63 µm AlSi10Mg: 0.0525–0.1179 Pa (center 0.079 Pa); Shen 2020's 3.5 m/s | **Settled on the gas side: no general lifting at 86 L/min.** Under 1 % of the plate passes the band's top, by 2–3 %. The powder's cohesion is what's open: a 10-minute blow test settles it |
+| **Q3. Gas shear on the powder** | Mean 0.056 Pa; 99th percentile 0.116 Pa; peak 0.121 Pa (four meshes to 1.18 M cells, ±0.3 %) | 0.0564 / 0.119 Pa (x-coarse, box walls coupled) | Pick-up band for 63 µm AlSi10Mg: 0.0525–0.1179 Pa (center 0.079 Pa); Shen 2020's 3.5 m/s | **Settled on the gas side: no general lifting at 86 L/min.** Under 1 % of the plate passes the band's top, by 2–3 %; at Provo's 85.6 kPa none does (peak 0.111 Pa). The powder's cohesion is what's open: a 10-minute blow test settles it |
 | **Q4. Viton** (window gasket, gland O-rings) | Ring 38–41 °C | As designed: ring 38–47 °C, gland 41–50 °C. Bound: ring 55–58 °C | 200 °C | **Over 150 K of margin** |
 | **Q4. Camera port in the lid** (the viewport) | Lid 53–67 °C bare | As designed: 35–49 °C bare, 32–43 °C painted. Bound: 53–68 °C | Pi HQ camera 50 °C | **1.2 K of margin at A 0.3, bare.** Paint the lid's outside, or stand the camera off it |
 | **Q4. Chamber walls and door gasket** | 44–67 °C | As designed: 31–49 °C | Silicone sponge, about 200 °C | **Large margin** |
@@ -309,6 +309,7 @@ a size).
 | OPT at 130 L/min, xcoarse | 3.41 m/s | 100 % | 99.4 % | 4.6 % | 12.2 W / 13.1 / 0.064, 0.113 Pa | 35.8 / 46.6 / 58.0 °C |
 | OPT at 130 L/min, medium | 3.44 m/s | 100 % | 99.9 % | 4.0 % | 12.4 W / 13.3 / 0.066, 0.122 Pa | 37.2 / 46.9 / 57.2 °C |
 | REF at Provo's 85.6 kPa, xcoarse | 2.63 m/s | 73 % | 96.4 % | 7.3 % | 15.3 W / 16.4 / 0.052, 0.110 Pa | 37.5 / 45.2 / 66.9 °C |
+| REF at Provo's 85.6 kPa, medium | 2.64 m/s | 75 % | 97.5 % | 6.6 % | 15.4 W / 16.4 / 0.052, 0.111 Pa | 35.3 / 47.6 / 59.2 °C |
 
 **Buoyancy changes nothing that matters.** The Richardson number over the plate, gβΔT·L/U², is about 0.03, and gravity on or off
 gives the same h (18.1 W/m²K), the same shear and the same spatter to within the tracker's scatter.
@@ -362,9 +363,12 @@ third, at 0.10–0.12 Pa. It falls to 0.03 Pa at the collector side.
   the mesh, as the isothermal study's 0.15–0.19 Pa did. Powder the recoater leaves there will blow onto the plate's
   leading edge.
 
-- **At Provo's 85.6 kPa the shear drops 8 %** (the case above). The rotameter reads 86 L/min in the box, so the speeds
-  are the same and the argon is less dense. The medium mesh's 0.121 Pa peak becomes about 0.112 Pa, under the 63 µm
-  band's top everywhere on the plate.
+- **At Provo's 85.6 kPa the shear drops 8 %** (the cases above). The rotameter reads 86 L/min in the box, so the speeds
+  are the same and the argon is less dense.
+  - On the medium mesh the plate's peak falls from 0.121 to 0.111 Pa, and none of the plate passes the 63 µm band's
+    top (0.8 % does at sea level).
+  - The plate's film coefficient drops 10 % (18.2 → 16.4 W/m²K), about what cutting the flow to 73 L/min does. By
+    Q1's flow axis, that adds about 0.1 µm to the worst layer.
 - **The OPT nozzle (the Pareto pick: a 128 × 5 mm slot at 100 L/min) does better on every gas count over the plate**
   at the same sheet speed (2.63 m/s, x-coarse):
   - peak shear 0.077 Pa against 0.119 Pa;
@@ -740,6 +744,7 @@ python q3_gas/runs.py run ref60_xc ref110_xc opt70_xc opt100_xc opt130_xc h200_p
 python q3_gas/runs.py run h200_f                  # the fine mesh, 1.18 M cells: 54 min on 2 cores
 python q3_gas/runs.py run opt100_c opt100_m       # the OPT nozzle's mesh check (600 k cells: 27 min on 2 cores)
 python q3_gas/runs.py run ref60_m ref110_m opt70_m opt130_m   # the flow sweep on the medium mesh (23–28 min each on 2 cores)
+NP=4 python q3_gas/runs.py run h200_provo_m      # Provo's 85.6 kPa on the medium mesh (11 min on 4 cores)
 python q1_bed/twoway.py                           # Q1 two-way (out/q1/twoway_column.json)
 python q2_window/window.py run --coupled out/q2/coupled_states.json   # Q2 one-way and two-way rows
 python q4_structure/box.py && python q4_structure/box_cfd.py 0.45 0.35 0.2 2   # Q4 walls: one-way, two-way bound

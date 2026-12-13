@@ -78,6 +78,7 @@ CASES = {
     "opt130_m": dict(res="medium", tbed=200.0, spec=lambda: opt_spec(130.0), iters=800),
     # Provo: 85.6 kPa absolute (the same 86 L/min in the box, so the same velocities and less dense argon)
     "h200_provo_xc": dict(res="xcoarse", tbed=200.0, src="heat_xcoarse", p0=85600.0),
+    "h200_provo_m": dict(res="medium", tbed=200.0, p0=85600.0, iters=800),
     # the cross-flow off (5 L/min hold) with the walls the scattered light heats (Q4's two-way box, A 0.45, bare 304)
     "hold5_walls_xc": dict(res="xcoarse", tbed=200.0, spec=lambda: ref_spec(5.0), src="hold5_xc", iters=1200,
                            walls=dict(lid=61.0, x_side=50.5, y_noz=49.4, y_col=49.1)),
