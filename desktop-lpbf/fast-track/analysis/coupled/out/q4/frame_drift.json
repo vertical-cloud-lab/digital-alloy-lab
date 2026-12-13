@@ -1,0 +1,625 @@
+{
+ "question": "FT-1: the laser spot's drift on the bed from thermal expansion of the scan-head gantry (issue 424, Q4)",
+ "script": "desktop-lpbf/fast-track/analysis/coupled/q4_structure/frame_drift.py",
+ "model": "desktop-lpbf/fast-track/analysis/fea/ft_struct.py case 4c_model, P['gantry'] = 'four_post_braced_front_g3' (the README's frame to build and the CAD default), geometry and bonded mesh via desktop-lpbf/fast-track/analysis/fea/ft_joints.py g3_geometry/mesh_model",
+ "utc": "2026-12-12 22:50",
+ "commit": "63c06a51",
+ "solver": "CalculiX 2.21, SPOOLES, OMP_NUM_THREADS=1",
+ "t_ref_C": 22.0,
+ "cases": {
+  "T1": "uniform +5 K on the whole frame (room drift)",
+  "T2": "cross-beams and head mount (plates, brackets, top flange, gussets) +8 K; posts and braces +2 K (plume off the lid)",
+  "T3": "as T2, head mount linear in z from +12 K (lowest point) to +6 K (highest point)",
+  "T4": "front posts (-y) +4 K, back posts (+y, hinge side) 0 K, beams and head mount +2 K, braces linear in y between",
+  "T5": "head mount only: +20 K on the head's footprint, steady conduction to 0 K at the cross-beams; rest 0 K"
+ },
+ "materials": {
+  "6061-T6 aluminium": {
+   "alpha_per_K": 2.36e-05,
+   "bodies": 18
+  }
+ },
+ "bodies": [
+  {
+   "group": "post 0 (back left)",
+   "kind": "post",
+   "body": "post 0",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "post 1 (back right)",
+   "kind": "post",
+   "body": "post 1",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "post 2 (front left)",
+   "kind": "post",
+   "body": "post 2",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "post 3 (front right)",
+   "kind": "post",
+   "body": "post 3",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "back beam",
+   "kind": "beam",
+   "body": "back beam",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "front beam",
+   "kind": "beam",
+   "body": "front beam",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "knee brace 0",
+   "kind": "brace",
+   "body": "brace 0",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "diagonal 1",
+   "kind": "brace",
+   "body": "brace 1",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "knee brace 2",
+   "kind": "brace",
+   "body": "brace 2",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "knee brace 3",
+   "kind": "brace",
+   "body": "brace 3",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "knee brace 4",
+   "kind": "brace",
+   "body": "brace 4",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "knee brace 5",
+   "kind": "brace",
+   "body": "brace 5",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "head mount, entrance side (MK-09 flange plate, brackets, top flange, gussets)",
+   "kind": "mount",
+   "body": "flange plate",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "head mount, entrance side (MK-09 flange plate, brackets, top flange, gussets)",
+   "kind": "mount",
+   "body": "angle brackets",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "head mount, entrance side (MK-09 flange plate, brackets, top flange, gussets)",
+   "kind": "mount",
+   "body": "Head-plate top flange",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "head mount, entrance side (MK-09 flange plate, brackets, top flange, gussets)",
+   "kind": "mount",
+   "body": "Head-plate gussets",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "head mount, far side (support plate and brackets)",
+   "kind": "mount",
+   "body": "Head far-side support plate",
+   "material": "6061-T6 aluminium"
+  },
+  {
+   "group": "head mount, far side (support plate and brackets)",
+   "kind": "mount",
+   "body": "Far-side support angle brackets",
+   "material": "6061-T6 aluminium"
+  }
+ ],
+ "conventions": {
+  "axes": "x along the cross-beams, y fore-aft, z up; z = 0 the bed's top (CAD model, mm)",
+  "front": "-y (away from the box door's hinge)",
+  "door_hinge_axis_yz_mm": [
+   188.0,
+   154.6
+  ],
+  "posts": [
+   {
+    "c": [
+     -288.0,
+     178.35
+    ],
+    "front": false
+   },
+   {
+    "c": [
+     232.0,
+     178.35
+    ],
+    "front": false
+   },
+   {
+    "c": [
+     -288.0,
+     -150.85
+    ],
+    "front": true
+   },
+   {
+    "c": [
+     232.0,
+     -150.85
+    ],
+    "front": true
+   }
+  ],
+  "bed_point_mm": [
+   0.0,
+   -30.0,
+   0.0
+  ],
+  "lens_bottom_mm": [
+   0.0,
+   -30.0,
+   298.1
+  ],
+  "head_cm_mm": [
+   37.6,
+   -38.0,
+   417.2
+  ],
+  "head_bottom_above_bed_mm": 348.1,
+  "head_bbox_mm": [
+   -57.2,
+   149.8,
+   -109.9,
+   30.1,
+   346.7,
+   531.3
+  ],
+  "spot": "u_bed = u_cm + theta x (bed - cm): dx, dy the spot's shift on the bed, dz the focus shift (+ = up)",
+  "boundary": "post feet and the diagonals' held lower ends fixed in x, y, z; bench and base rails rigid at 22 C; gravity off; head rigid (non-expanding) on its footprint"
+ },
+ "mesh": {
+  "hmax_mm": 10.0,
+  "hmin_mm": 1.5,
+  "curvature": 8,
+  "nodes": 139438,
+  "elements": 70627,
+  "element": "C3D10",
+  "mesh_s": 7.2,
+  "foot_nodes": 1720,
+  "feet_nodes": 520,
+  "bodies": 18,
+  "boolean_tolerance_mm": 0.0,
+  "brace_outer_radius_mm": 14.9
+ },
+ "T5_conduction": {
+  "job": "fd_h10_T5_conduction",
+  "ccx_s": 1.8,
+  "mount_nodes": 25305,
+  "hot_nodes": 1720,
+  "cold_nodes": 1016,
+  "cold_nodes_shared_with": {
+   "back beam": 512,
+   "front beam": 504
+  },
+  "mount_dT_K": {
+   "min": 0.0,
+   "mean": 12.030007529643154,
+   "max": 20.0
+  }
+ },
+ "results": {
+  "T1": {
+   "spot_dx_um": -2.92,
+   "spot_dy_um": -37.35,
+   "focus_dz_um": 76.69,
+   "tilt_urad": [
+    -66.4,
+    -1.05,
+    -14.3
+   ],
+   "tilt_xy_urad": 66.41,
+   "head_cm_u_um": [
+    -3.48,
+    -10.19,
+    77.26
+   ],
+   "lens_bottom_u_um": [
+    -3.24,
+    -17.56,
+    76.69
+   ],
+   "check_ref_node_u_um": null,
+   "check_rot_node_urad": null,
+   "footprint_fit_residual_um": {
+    "rms": 0.0,
+    "max": 0.0001
+   },
+   "frame_u_max_um": 320.7,
+   "frame_u_max_at_mm": [
+    -244.0,
+    193.0,
+    334.0
+   ],
+   "vm_max_MPa": 39.95,
+   "ccx_s": 24.8,
+   "ccx_warnings": [],
+   "dT_K": {
+    "min": 5.0,
+    "mean": 5.0,
+    "max": 5.0
+   },
+   "orphan_nodes": 0
+  },
+  "T2": {
+   "spot_dx_um": 5.52,
+   "spot_dy_um": -14.71,
+   "focus_dz_um": 28.84,
+   "tilt_urad": [
+    -12.11,
+    -22.21,
+    -0.17
+   ],
+   "tilt_xy_urad": 25.3,
+   "head_cm_u_um": [
+    -3.75,
+    -9.66,
+    29.77
+   ],
+   "lens_bottom_u_um": [
+    -1.11,
+    -11.1,
+    28.84
+   ],
+   "check_ref_node_u_um": null,
+   "check_rot_node_urad": null,
+   "footprint_fit_residual_um": {
+    "rms": 0.0,
+    "max": 0.0001
+   },
+   "frame_u_max_um": 97.0,
+   "frame_u_max_at_mm": [
+    -244.0,
+    193.0,
+    334.0
+   ],
+   "vm_max_MPa": 64.15,
+   "ccx_s": 24.5,
+   "ccx_warnings": [],
+   "dT_K": {
+    "min": 2.0,
+    "mean": 3.86,
+    "max": 8.0
+   },
+   "orphan_nodes": 0
+  },
+  "T3": {
+   "spot_dx_um": 19.34,
+   "spot_dy_um": -31.3,
+   "focus_dz_um": 18.89,
+   "tilt_urad": [
+    -50.38,
+    -46.98,
+    -1.7
+   ],
+   "tilt_xy_urad": 68.88,
+   "head_cm_u_um": [
+    -0.28,
+    -10.34,
+    21.06
+   ],
+   "lens_bottom_u_um": [
+    5.33,
+    -16.28,
+    18.89
+   ],
+   "check_ref_node_u_um": null,
+   "check_rot_node_urad": null,
+   "footprint_fit_residual_um": {
+    "rms": 0.0,
+    "max": 0.0001
+   },
+   "frame_u_max_um": 97.0,
+   "frame_u_max_at_mm": [
+    -244.0,
+    193.0,
+    334.0
+   ],
+   "vm_max_MPa": 78.33,
+   "ccx_s": 24.6,
+   "ccx_warnings": [],
+   "dT_K": {
+    "min": 2.0,
+    "mean": 3.891,
+    "max": 12.0
+   },
+   "orphan_nodes": 0,
+   "convention": {
+    "mount_z_mm": [
+     356.3,
+     476.3
+    ],
+    "front_posts_y_mm": -150.8,
+    "back_posts_y_mm": 178.3
+   }
+  },
+  "T4": {
+   "spot_dx_um": -2.84,
+   "spot_dy_um": -66.03,
+   "focus_dz_um": 44.67,
+   "tilt_urad": [
+    -199.06,
+    5.2,
+    4.28
+   ],
+   "tilt_xy_urad": 199.13,
+   "head_cm_u_um": [
+    -0.64,
+    17.19,
+    46.07
+   ],
+   "lens_bottom_u_um": [
+    -1.29,
+    -6.69,
+    44.67
+   ],
+   "check_ref_node_u_um": null,
+   "check_rot_node_urad": null,
+   "footprint_fit_residual_um": {
+    "rms": 0.0,
+    "max": 0.0001
+   },
+   "frame_u_max_um": 80.7,
+   "frame_u_max_at_mm": [
+    254.0,
+    -173.0,
+    496.0
+   ],
+   "vm_max_MPa": 15.85,
+   "ccx_s": 25.1,
+   "ccx_warnings": [],
+   "dT_K": {
+    "min": 0.0,
+    "mean": 2.174,
+    "max": 4.0
+   },
+   "orphan_nodes": 0,
+   "convention": {
+    "mount_z_mm": [
+     356.3,
+     476.3
+    ],
+    "front_posts_y_mm": -150.8,
+    "back_posts_y_mm": 178.3
+   }
+  },
+  "T5": {
+   "spot_dx_um": -5.48,
+   "spot_dy_um": -0.81,
+   "focus_dz_um": -0.22,
+   "tilt_urad": [
+    13.59,
+    15.73,
+    31.6
+   ],
+   "tilt_xy_urad": 20.79,
+   "head_cm_u_um": [
+    1.34,
+    -5.29,
+    -0.92
+   ],
+   "lens_bottom_u_um": [
+    -0.79,
+    -4.86,
+    -0.22
+   ],
+   "check_ref_node_u_um": null,
+   "check_rot_node_urad": null,
+   "footprint_fit_residual_um": {
+    "rms": 0.0,
+    "max": 0.0
+   },
+   "frame_u_max_um": 89.1,
+   "frame_u_max_at_mm": [
+    -310.0,
+    -173.0,
+    496.0
+   ],
+   "vm_max_MPa": 143.21,
+   "ccx_s": 25.5,
+   "ccx_warnings": [],
+   "dT_K": {
+    "min": 0.0,
+    "mean": 2.183,
+    "max": 20.0
+   },
+   "orphan_nodes": 0
+  }
+ },
+ "mesh_check": {
+  "case": "T2",
+  "coarse": {
+   "mesh": {
+    "hmax_mm": 10.0,
+    "hmin_mm": 1.5,
+    "curvature": 8,
+    "nodes": 139438,
+    "elements": 70627,
+    "element": "C3D10",
+    "mesh_s": 7.2,
+    "foot_nodes": 1720,
+    "feet_nodes": 520,
+    "bodies": 18,
+    "boolean_tolerance_mm": 0.0,
+    "brace_outer_radius_mm": 14.9
+   },
+   "spot_dx_um": 5.52,
+   "spot_dy_um": -14.71,
+   "focus_dz_um": 28.84,
+   "tilt_urad": [
+    -12.11,
+    -22.21,
+    -0.17
+   ]
+  },
+  "fine": {
+   "mesh": {
+    "hmax_mm": 8.5,
+    "hmin_mm": 1.5,
+    "curvature": 8,
+    "nodes": 182548,
+    "elements": 92333,
+    "element": "C3D10",
+    "mesh_s": 7.0,
+    "foot_nodes": 2387,
+    "feet_nodes": 624,
+    "bodies": 18,
+    "boolean_tolerance_mm": 0.0,
+    "brace_outer_radius_mm": 14.9
+   },
+   "spot_dx_um": 4.25,
+   "spot_dy_um": -14.91,
+   "focus_dz_um": 28.78,
+   "tilt_urad": [
+    -12.54,
+    -21.17,
+    0.3
+   ],
+   "ccx_s": 36.4
+  },
+  "change_um": {
+   "spot_dx_um": -1.27,
+   "spot_dy_um": -0.2,
+   "focus_dz_um": -0.06
+  },
+  "change_tilt_urad": [
+   -0.43,
+   1.04,
+   0.47
+  ],
+  "fine_full": {
+   "spot_dx_um": 4.25,
+   "spot_dy_um": -14.91,
+   "focus_dz_um": 28.78,
+   "tilt_urad": [
+    -12.54,
+    -21.17,
+    0.3
+   ],
+   "tilt_xy_urad": 24.61,
+   "head_cm_u_um": [
+    -4.58,
+    -9.66,
+    29.68
+   ],
+   "lens_bottom_u_um": [
+    -2.06,
+    -11.17,
+    28.78
+   ],
+   "check_ref_node_u_um": null,
+   "check_rot_node_urad": null,
+   "footprint_fit_residual_um": {
+    "rms": 0.0,
+    "max": 0.0001
+   },
+   "frame_u_max_um": 72.5,
+   "frame_u_max_at_mm": [
+    -266.0,
+    -128.0,
+    496.0
+   ],
+   "vm_max_MPa": 55.62,
+   "ccx_s": 36.4,
+   "ccx_warnings": []
+  }
+ },
+ "gravity_check": {
+  "spot_dx_um": 7.13,
+  "spot_dy_um": -1.4,
+  "focus_dz_um": -7.08,
+  "tilt_urad": [
+   -5.05,
+   -15.04,
+   3.02
+  ],
+  "tilt_xy_urad": 15.87,
+  "head_cm_u_um": [
+   0.88,
+   0.82,
+   -6.47
+  ],
+  "lens_bottom_u_um": [
+   2.65,
+   0.11,
+   -7.08
+  ],
+  "check_ref_node_u_um": null,
+  "check_rot_node_urad": null,
+  "footprint_fit_residual_um": {
+   "rms": 0.0,
+   "max": 0.0
+  },
+  "frame_u_max_um": 6466346026942.0,
+  "frame_u_max_at_mm": [
+   -238.0,
+   193.0,
+   327.0
+  ],
+  "vm_max_MPa": 1.85,
+  "ccx_s": 25.8,
+  "ccx_warnings": [
+   "*WARNING in calinput: no elastic constants"
+  ],
+  "struct_json_reference": {
+   "gravity": {
+    "head_ref_u_um": [
+     1.36,
+     -1.8,
+     -4.83
+    ],
+    "tilt_urad": [
+     5.6,
+     -14.0,
+     -0.5
+    ],
+    "lens_u_um": [
+     3.01,
+     -1.13,
+     -5.25
+    ],
+    "beam_error_at_bed_um": [
+     7.2,
+     0.5
+    ],
+    "focus_shift_um": -5.250437603263384,
+    "vm_max": 1.6187702291855908,
+    "u_max_um": 7.694680228456541
+   },
+   "run": {
+    "utc": "2026-11-27 13:10",
+    "commit": "047099f",
+    "nodes": 144587,
+    "elements": 73726,
+    "solver": "SPOOLES",
+    "hmax": 10.0
+   }
+  }
+ },
+ "wall_s": 206
+}

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<precice-configuration>
+  <log>
+    <sink filter="%Severity% > debug and %Rank% = 0" format="---[precice] %ColorizedSeverity% %Message%" enabled="true" />
+  </log>
+  <data:scalar name="Sink-Temperature-Fluid" />
+  <data:scalar name="Heat-Transfer-Coefficient-Fluid" />
+  <data:scalar name="Sink-Temperature-Solid" />
+  <data:scalar name="Heat-Transfer-Coefficient-Solid" />
+
+  <mesh name="Fluid-Mesh" dimensions="3">
+    <use-data name="Sink-Temperature-Fluid" />
+    <use-data name="Heat-Transfer-Coefficient-Fluid" />
+    <use-data name="Sink-Temperature-Solid" />
+    <use-data name="Heat-Transfer-Coefficient-Solid" />
+  </mesh>
+  <mesh name="Solid-Faces" dimensions="3">
+    <use-data name="Sink-Temperature-Fluid" />
+    <use-data name="Heat-Transfer-Coefficient-Fluid" />
+    <use-data name="Sink-Temperature-Solid" />
+    <use-data name="Heat-Transfer-Coefficient-Solid" />
+  </mesh>
+
+  <participant name="Fluid">
+    <provide-mesh name="Fluid-Mesh" />
+    <receive-mesh name="Solid-Faces" from="Solid" />
+    <write-data name="Sink-Temperature-Fluid" mesh="Fluid-Mesh" />
+    <write-data name="Heat-Transfer-Coefficient-Fluid" mesh="Fluid-Mesh" />
+    <read-data name="Sink-Temperature-Solid" mesh="Fluid-Mesh" />
+    <read-data name="Heat-Transfer-Coefficient-Solid" mesh="Fluid-Mesh" />
+    <mapping:nearest-neighbor direction="read" from="Solid-Faces" to="Fluid-Mesh" constraint="consistent" />
+  </participant>
+
+  <participant name="Solid">
+    <provide-mesh name="Solid-Faces" />
+    <receive-mesh name="Fluid-Mesh" from="Fluid" />
+    <write-data name="Sink-Temperature-Solid" mesh="Solid-Faces" />
+    <write-data name="Heat-Transfer-Coefficient-Solid" mesh="Solid-Faces" />
+    <read-data name="Sink-Temperature-Fluid" mesh="Solid-Faces" />
+    <read-data name="Heat-Transfer-Coefficient-Fluid" mesh="Solid-Faces" />
+    <mapping:nearest-neighbor direction="read" from="Fluid-Mesh" to="Solid-Faces" constraint="consistent" />
+    <export:csv directory="../precice-exports" every-n-time-windows="5" />
+  </participant>
+
+  <m2n:sockets acceptor="Fluid" connector="Solid" exchange-directory=".." />
+
+  <coupling-scheme:serial-explicit>
+    <participants first="Solid" second="Fluid" />
+    <time-window-size value="5.0" />
+    <max-time value="1000.0" />
+    <exchange data="Sink-Temperature-Solid" mesh="Solid-Faces" from="Solid" to="Fluid" />
+    <exchange data="Heat-Transfer-Coefficient-Solid" mesh="Solid-Faces" from="Solid" to="Fluid" />
+    <exchange data="Sink-Temperature-Fluid" mesh="Fluid-Mesh" from="Fluid" to="Solid" initialize="true" />
+    <exchange data="Heat-Transfer-Coefficient-Fluid" mesh="Fluid-Mesh" from="Fluid" to="Solid" initialize="true" />
+  </coupling-scheme:serial-explicit>
+</precice-configuration>

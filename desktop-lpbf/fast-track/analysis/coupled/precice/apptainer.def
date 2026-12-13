@@ -1,0 +1,30 @@
+# dal-precice 2406 as an Apptainer image, for ORC (no Docker on the nodes). Same contents as ./Dockerfile:
+# OpenFOAM v2406 + preCICE 3.5.0 + ccx_preCICE (CalculiX 2.20, adapter 2.20.2) + OpenFOAM adapter 1.4.0 + pyprecice 3.5.0.
+# On an ORC login node, in a folder holding this file and the three downloads (orc/BRIEF.md, "Setup", checks their sha256):
+#   apptainer build --fakeroot dal-precice2406.sif apptainer.def
+Bootstrap: docker
+From: opencfd/openfoam-dev:2406
+
+%files
+    libprecice3_3.5.0_noble.deb /tmp/debs/
+    calculix-precice3_2.20.2-1_amd64_noble.deb /tmp/debs/
+    openfoam-adapter-1.4.0-OpenFOAMv1812-v2606-newer.tar.gz /tmp/ofa.tar.gz
+
+%environment
+    export PATH=/opt/venv/bin:$PATH
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends /tmp/debs/libprecice3_3.5.0_noble.deb \
+        /tmp/debs/calculix-precice3_2.20.2-1_amd64_noble.deb pkg-config python3 python3-dev python3-venv python3-pip
+    rm -rf /var/lib/apt/lists/* /tmp/debs
+    precice-version && command -v ccx_preCICE
+    python3 -m venv /opt/venv
+    /opt/venv/bin/pip install --no-cache-dir numpy
+    MAKEFLAGS=-j4 /opt/venv/bin/pip install --no-cache-dir pyprecice==3.5.0
+    mkdir -p /tmp/ofa && tar xzf /tmp/ofa.tar.gz -C /tmp/ofa && cd /tmp/ofa/openfoam-adapter-1.4.0
+    bash -c 'source /usr/lib/openfoam/openfoam2406/etc/bashrc > /dev/null 2>&1 || true; mkdir -p "$FOAM_SITE_LIBBIN"; \
+        export PRECICE_OPENFOAM_TARGET_DIR="$FOAM_SITE_LIBBIN" WM_NCOMPPROCS=4; ./Allwmake; \
+        test -f "$FOAM_SITE_LIBBIN/libpreciceAdapterFunctionObject.so"'
+    rm -rf /tmp/ofa /tmp/ofa.tar.gz

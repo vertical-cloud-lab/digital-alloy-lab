@@ -1,0 +1,11 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+// bed: floor faces with x <= 0.068 and |y| <= 0.0325 (open bed between nozzle and collector)
+// bedstrip: floor faces with x <= 0.068 and 0.0325 < |y| <= 0.0455 (block top strips)
+actions
+(
+    { name bedFaces;   type faceSet; action new;      source patchToFace; patch floor; }
+    { name bedFaces;   type faceSet; action subset;   source boxToFace; box (-1 -0.0325 -1) (0.068 0.0325 1); }
+    { name stripFaces; type faceSet; action new;      source patchToFace; patch floor; }
+    { name stripFaces; type faceSet; action subset;   source boxToFace; box (-1 -0.0455 -1) (0.068 0.0455 1); }
+    { name stripFaces; type faceSet; action subtract; source faceToFace; set bedFaces; }
+);
