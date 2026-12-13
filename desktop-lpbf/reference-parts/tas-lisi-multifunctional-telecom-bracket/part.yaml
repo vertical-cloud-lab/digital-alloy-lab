@@ -1,0 +1,167 @@
+slug: tas-lisi-multifunctional-telecom-bracket
+part: 'Large multifunctional telecom-platform bracket (Thales Alenia Space France / LISI Aerospace AM, ESA GSTP,
+  LPBF AlSi7Mg, 2018): plausible layout'
+catalog_id: tas-lisi-multifunctional-telecom-bracket
+generated_utc: '2026-12-13T06:14:30Z'
+fidelity:
+  grade: D
+  reason: only the target envelope (280 x 554 x 343 mm), the mass goal (under 2 kg), the alloy and the functions
+    are published (S1); no figure. The layout (feet, struts, tilted equipment plate, conductive webs, ribbed radiative
+    plate) is plausible, not evidence.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (LISI Aerospace Additive Manufacturing)
+material: F357
+sources:
+  S1:
+    title: Development and test of a three and an half space applications using additive manufacturing technologies
+    org: Centre Spatial de Liege (ULiege), Lambda-X, Safran Aero Boosters, Thales Alenia Space France and Belgium,
+      3D Systems, ESA-ESTEC
+    date: '2018'
+    url: https://orbi.uliege.be/bitstream/2268/344998/1/_1600_Bigot.pdf
+    license: copyrighted, cited only
+    used_for: 'Sec. 5: large multifunctional bracket for a telecom platform: target size 280 x 554 x 343 mm, AlSi7Mg,
+      supports an equipment needing low temperatures, conducts heat to radiative surfaces (replacing a bonded design
+      with a liquid-vapour system), custom appendix to switch equipment interfaces and add a tilt, final mass goal
+      under 2 kg (over 40 % saving), LISI AM co-engineering; no figure'
+dimensions:
+  env_x:
+    value: 554.0
+    unit: mm
+    source: S1 (stated target size 280 x 554 x 343 mm)
+    uncertainty: +-1 mm
+    note: length
+  env_y:
+    value: 280.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1 mm
+    note: width
+  env_z:
+    value: 343.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1 mm
+    note: height (axis assignment is ours)
+  mass_goal:
+    value: 2000.0
+    unit: g
+    source: 'S1 (stated: ''intends to be less than 2kg'', over 40 % saving)'
+    uncertainty: upper bound
+  foot:
+    value: 30.0
+    unit: mm
+    source: 'est.: six square feet with one M5 hole each'
+    uncertainty: unknown
+  foot_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  hole:
+    value: 5.5
+    unit: mm
+    source: 'est.: M5 clearance'
+    uncertainty: unknown
+  plate_x:
+    value: 220.0
+    unit: mm
+    source: 'est.: equipment interface plate (''custom appendix'')'
+    uncertainty: unknown
+  plate_y:
+    value: 170.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  plate_t:
+    value: 5.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  plate_tilt:
+    value: 10.0
+    unit: deg
+    source: 'est.: S1 says the appendix can introduce an angle per mission'
+    uncertainty: unknown
+  plate_bore:
+    value: 110.0
+    unit: mm
+    source: 'est.: central opening for the equipment'
+    uncertainty: unknown
+  rad_h:
+    value: 200.0
+    unit: mm
+    source: 'est.: radiative plate height along the long side'
+    uncertainty: unknown
+  rad_t:
+    value: 1.6
+    unit: mm
+    source: 'est.: radiative plate thickness (thin, ribbed)'
+    uncertainty: unknown
+  web_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: conductive webs from the equipment plate to the radiative plate'
+    uncertainty: unknown
+  strut_r:
+    value: 5.0
+    unit: mm
+    source: 'est.: strut radius'
+    uncertainty: unknown
+plausible_features:
+- the whole layout and every member
+- which stated length is the height
+- a single ribbed radiative plate standing for the radiative surfaces of S1
+pins_down:
+- envelope 280 x 554 x 343 mm, AlSi7Mg, under 2 kg target, mechanical and thermal functions in one part, a custom
+  appendix for equipment interfaces and tilt (S1)
+still_guessed:
+- all geometry
+- the supported equipment (a unit needing low temperatures; not named)
+model:
+  bbox_mm:
+  - 554.0
+  - 280.0
+  - 343.008
+  volume_mm3: 730603.9
+  valid_solid: true
+  mass_g_in_original_material: 1958.0
+  mass_g_in_AlSi10Mg: 1950.7
+  stl_triangles: 6162
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0393
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 554.0
+      - 343.0
+      height_mm: 280.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0536
+      up_axis: y
+      footprint_dia_mm: 635.75
+      height_mm: 280.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0344
+      up_axis: z
+      footprint_dia_mm: 604.49
+      height_mm: 343.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0536
+  fine_features:
+  - 'smallest wall 0.0858 mm at 0.0536 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.295 mm at 0.0536 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0536x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: tas-lisi-multifunctional-telecom-bracket.step
+  stl: tas-lisi-multifunctional-telecom-bracket.stl
+  render: render.png
+section_suggestion: a corner of the equipment plate with a bolt hole and a strut root (about 60 x 40 x 11 mm) on
+  the T3 plate; or a 1.6 mm radiator strip with one rib as a thin-wall test

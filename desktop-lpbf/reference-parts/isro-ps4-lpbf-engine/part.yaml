@@ -1,0 +1,190 @@
+slug: isro-ps4-lpbf-engine
+part: ISRO PS4 engine printed as one piece by LPBF (7.33 kN, NTO/MMH; Wipro 3D, qualified May 2024)
+catalog_id: isro-ps4-lpbf-engine
+generated_utc: '2026-12-13T06:10:22Z'
+fidelity:
+  grade: C
+  reason: outline read from ISRO's photo of the printed engine (S2) and scaled from the throat, which ISRO's stated
+    thrust, chamber pressure and Isp fix to about +-3 % (with an estimated c*); the L* that results (about 0.8 m)
+    is right for NTO/MMH, a check on the scale. Channels and the injector are plausible only.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: India makes breakthrough by test-firing new 3D-printed rocket engine
+    org: Space.com / PTI
+    date: '2024-05-11'
+    url: https://space.com/india-test-fires-3d-printed-rocket-engine
+    license: copyrighted, cited only
+    used_for: 14 parts to 1, 19 welds; 13.7 kg powder against 565 kg of forgings and sheets; 60 % less production
+      time
+  S2:
+    title: ISRO successfully conducts long-duration hot tests of Additive Manufactured Liquid Engine
+    org: ISRO
+    date: 2024-05
+    url: https://www.isro.gov.in/ISRO_EN/ISRO_successfully_conducts_long-duration_hot_tests.html
+    license: copyrighted, cited only (photo copied to the private vendor cache)
+    used_for: '7.33 kN vacuum thrust of the PS4; NTO/MMH pressure-fed; LPBF at Wipro 3D; 665 s on 9 May 2024; table:
+      Pc 8.33 +-0.125 bar expected, 8.29 achieved; MR 1.40 / 1.37; Isp 307 +-2 s / 307.7 s; photo ''PS4 engine realized
+      through AM route'' (outline read here)'
+dimensions:
+  thrust:
+    value: 7.33
+    unit: kN
+    source: S2 (stated, vacuum)
+    uncertainty: +-1 %
+  pc:
+    value: 8.33
+    unit: bar
+    source: S2 table (stated, expected; 8.29 achieved)
+    uncertainty: +-0.125 bar
+  isp:
+    value: 307.0
+    unit: s
+    source: S2 table (stated, expected; 307.7 achieved)
+    uncertainty: +-2 s
+  cstar:
+    value: 1620.0
+    unit: m/s
+    source: 'est.: NTO/MMH at MR 1.4 and 8.3 bar, about 95 % of theoretical; gives Cf = 1.86, consistent with a
+      high-area-ratio vacuum nozzle'
+    uncertainty: +-4 %
+  px_neck:
+    value: 95.0
+    unit: px
+    source: 'S2 photo: outside of the neck (throat) about 95 px'
+    uncertainty: +-4 px
+  px_body:
+    value: 180.0
+    unit: px
+    source: 'S2 photo: widest part of the chamber about 180 px'
+    uncertainty: +-6 px
+  px_skirt:
+    value: 185.0
+    unit: px
+    source: 'S2 photo: skirt at the bottom about 185 px'
+    uncertainty: +-6 px
+  px_plate:
+    value: 240.0
+    unit: px
+    source: 'S2 photo: mounting plate about 240 px wide'
+    uncertainty: +-10 px
+  px_height:
+    value: 420.0
+    unit: px
+    source: 'S2 photo: plate top to skirt bottom about 420 px'
+    uncertainty: +-10 px
+  px_cyl:
+    value: 53.0
+    unit: px
+    source: 'S2 photo: near-parallel part below the plate about 53 px'
+    uncertainty: +-15 px
+  px_nozzle:
+    value: 110.0
+    unit: px
+    source: 'S2 photo: neck to skirt bottom about 110 px'
+    uncertainty: +-10 px
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_h:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  closeout:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_n:
+    value: 60
+    unit: count
+    source: 'est.: plausible fuel channels (S2 / Wipro: integral cooling channels)'
+    uncertainty: unknown
+  chan_frac:
+    value: 0.5
+    unit: '-'
+    source: est.
+    uncertainty: unknown
+  plate_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: mounting plate / injector back'
+    uncertainty: +-4 mm
+  orifice_d:
+    value: 1.2
+    unit: mm
+    source: 'est.: impinging-element orifice'
+    uncertainty: unknown
+  tubes:
+    value: 4
+    unit: count
+    source: 'S2 photo: four diagonal members from the plate down to the skirt (read as transfer tubes or ribs)'
+    uncertainty: +-1
+plausible_features:
+- 60 fuel channels of 2.0 mm under a 1.0 mm wall, the skirt manifold, the plenum and 36 orifices of the injector
+- 'IN718: the alloy is not stated'
+- the four diagonal members drawn as solid tubes
+pins_down:
+- 'throat 77.6 mm: mdot = 7.33 kN / (307 s g) = 2.43 kg/s, At = mdot c* / Pc with Pc 8.33 bar (S2) and c* 1620 m/s
+  (est.); Cf = F / (Pc At) = 1.86, a sensible vacuum value'
+- 'outline from the photo at 0.912 mm/px: chamber 155 mm inside, plate 219 mm, height 383 mm, skirt exit 154 mm
+  inside (area ratio 3.9 at the printed exit)'
+- 'chamber volume / throat area: L* = 0.71 m, typical of NTO/MMH engines'
+- one piece replacing 14 parts and 19 welds; 13.7 kg of powder (S1, S2)
+still_guessed:
+- channel layout, wall thicknesses, injector pattern and plate details
+- what the photo's diagonal members are (transfer tubes or stiffeners)
+- the nozzle extension of the flight engine (beyond the printed skirt) is not drawn
+model:
+  bbox_mm:
+  - 173.52
+  - 166.967
+  - 364.593
+  volume_mm3: 101944.5
+  valid_solid: true
+  mass_g_in_original_material: 834.9
+  mass_g_in_AlSi10Mg: 272.2
+  stl_triangles: 6368
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.066
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 173.33
+      - 364.29
+      height_mm: 166.67
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.09
+      up_axis: y
+      footprint_dia_mm: 392.19
+      height_mm: 166.67
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.053
+      up_axis: x
+      footprint_dia_mm: 392.18
+      height_mm: 173.33
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.09
+  fine_features:
+  - 'smallest wall 0.09 mm at 0.09 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.108 mm at 0.09 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.09x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: isro-ps4-lpbf-engine.step
+  stl: isro-ps4-lpbf-engine.stl
+  render: render.png
+section_suggestion: a 10 mm-tall ring of the throat (about 90 mm across) does not fit; print a 100 mm arc of it
+  on the T3 plate

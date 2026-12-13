@@ -15,6 +15,10 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S1 | [Aerojet Rocketdyne's 3D-printed RL10C-X engine passes altitude hot-fire test series](https://satnews.com/2021/05/11/aerojet-rocketdynes-3d-printed-rl10c-x-engine-passes-altitude-hot-fire-test-series/) (Satnews (Aerojet Rocketdyne release), 2021-05-11) | copyrighted, cited only | copper-alloy chamber, nickel-alloy nozzle, about 24,000 lbf, over 5,000 s and 32 starts, 2021 altitude series |
 | S2 | [RL10A-3-3A Rocket Engine Modeling Project (NASA TM-107318)](https://ntrs.nasa.gov/citations/19970010379) (NASA Lewis (Glenn) Research Center, 1997-01) | US government work (public domain) | Table 2.5.1: chamber 5.13 in and throat 2.47 in (radii; the throat area is 19.19 in^2, p. 15), area ratio 61, 482 psia, O/F 5.26; Table 2.4.1: hot wall 0.013 in; Table E1: area ratio at 17 axial stations from -12 to +41.8 in; app. D: 360-tube pass-and-a-half jacket, inlet manifold just below the throat |
 
+Committed reference images (public domain or openly licensed only):
+
+- [`ref-ntrs-19970010379-figE1.png`](ref-ntrs-19970010379-figE1.png): S2 Fig. E1: RL10A-3-3A chamber and nozzle profile with property nodes, injector and exit marked; detail of the cast silver throat insert (S2; US government work (public domain))
+
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
@@ -22,8 +26,9 @@ No third-party image that is not public domain or openly licensed is committed; 
 1. S2 (NASA TM-107318, RL10A-3-3A) gives the throat (radius 2.47 in, area 19.19 in^2), chamber radius (5.13 in),
    regenerative-section area ratio (61) and, in Table E1, the area ratio at 17 axial stations from 12 in ahead of
    the throat to 41.8 in behind it. Radii are Rt sqrt(area ratio).
-2. The exit is put at area ratio 61 by extrapolating the last two stations (45.6 in behind the throat); the
-   injector face 13.5 in ahead of the throat is an estimate.
+2. Fig. E1 of S2 marks the injector face 13.0 in ahead of the throat and the nozzle exit 46.2 in behind it (read
+   off the plot, +-0.3 in); the exit radius follows from area ratio 61 (extrapolating Table E1 puts that area ratio
+   at 45.6 in, a check).
 3. The C-X is assumed to keep the family throat: at 24,000 lbf (S1) this needs about 652 psia with
    a vacuum Cf of 1.92, close to the RL10C-1's.
 4. The copper chamber is drawn to area ratio 10 with channels and manifolds; the nickel nozzle continues to 61 as a
@@ -37,8 +42,8 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `Rc` | 130.302 mm | S2 Table 2.5.1 '5.13 in' read as the radius (contraction ratio 4.31, matching the 4.27 at -12 in in Table E1) | +-0.05 in |
 | `eps_exit` | 61 - | S2 Table 2.5.1: nozzle area ratio 61 (end of the regenerative section) | exact |
 | `contour` | 17 stations  | S2 Table E1: area ratio at axial positions -12.00 to +41.84 in | +-0.5 % (3 digits) |
-| `face_to_throat` | 342.9 mm | est.: the face lies about 1.5 in ahead of the last tabulated subsonic station (-12 in) | +-1 in |
-| `z_exit` | 45.56 in wrt throat | derived: Table E1 extrapolated to area ratio 61 | +-0.5 in |
+| `face_to_throat` | 330.2 mm | S2 Fig. E1: the 'Injector' line at -13.0 in, read off the plot (15.4 px/in at 200 dpi) | +-0.3 in |
+| `z_exit` | 46.2 in wrt throat | S2 Fig. E1: the 'Nozzle Exit' line at +46.2 in, read off the plot; extrapolating Table E1 to area ratio 61 gives 45.6 in | +-0.6 in |
 | `z_joint` | 228.321 mm | est.: copper chamber to nickel nozzle joint put at the Table E1 station with area ratio 9.95; S1 gives no split | +-4 in |
 | `thrust` | 24000 lbf | S1: about 24,000 lbf (RL10A-3-3A: 16,500 lbf at 482 psia on the same throat, S2) | nominal |
 | `pc_cx` | 652 psia | derived: Pc = F / (Cf At) with the family throat and Cf 1.92 (est., vacuum at area ratio 61 plus extension) | +-8 % |
@@ -58,7 +63,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 ## What the evidence pins down
 
 - throat 4.94 in and contraction ratio 4.31 (S2)
-- contour from 17 tabulated stations (S2 Table E1), extrapolated to area ratio 61 at 45.6 in behind the throat: exit 38.6 in
+- contour from 17 tabulated stations (S2 Table E1); injector face 13.0 in ahead of and exit 46.2 in behind the throat (S2 Fig. E1; Table E1 extrapolated gives 45.6 in): exit 38.6 in
 - 24,000 lbf on the family throat implies about 652 psia (RL10A-3-3A: 482 psia for 16,500 lbf, S2), in the range of the RL10C-1
 
 ## Still guessed
@@ -71,11 +76,10 @@ No third-party image that is not public domain or openly licensed is committed; 
 - **Plausible, not from evidence:** 120 channels (3.5 mm wide in the barrel, about 1.9 mm at the throat, 3 mm tall) under a 1.0 mm hot wall in the copper chamber; the nickel nozzle's channel wall is drawn solid (4 mm)
 - **Plausible, not from evidence:** inlet manifold at the joint and outlet manifold behind the injector flange, one port each
 - **Plausible, not from evidence:** GRCop-42 for the unnamed copper alloy (S1 says 'copper alloy')
-- **Plausible, not from evidence:** the injector face 13.5 in ahead of the throat
 
 ## Model and FT-1
 
-- Bounding box 1050.9 × 1048.0 × 1600.9 mm, volume 14978.7 cm³ (131812.4 g in GRCop-42 by handbook density; 39993.1 g in AlSi10Mg), valid solid: True.
+- Bounding box 1050.9 × 1048.0 × 1604.4 mm, volume 15117.0 cm³ (133029.7 g in GRCop-42 by handbook density; 40362.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0144x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0105 (up axis y, height 1045.07 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0144 (up axis y, height 1045.07 mm)

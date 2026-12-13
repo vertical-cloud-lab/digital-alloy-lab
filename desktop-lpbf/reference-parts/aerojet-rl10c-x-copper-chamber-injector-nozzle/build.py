@@ -196,9 +196,10 @@ d = {
     "eps_exit": Dim(61.0, "S2 Table 2.5.1: nozzle area ratio 61 (end of the regenerative section)", "exact", unit="-"),
     "contour": Dim("17 stations", "S2 Table E1: area ratio at axial positions -12.00 to +41.84 in", "+-0.5 % (3 digits)",
                    unit=""),
-    "face_to_throat": Dim(13.5 * IN, "est.: the face lies about 1.5 in ahead of the last tabulated subsonic station "
-                                     "(-12 in)", "+-1 in"),
-    "z_exit": Dim(0.0, "derived: Table E1 extrapolated to area ratio 61", "+-0.5 in"),
+    "face_to_throat": Dim(13.0 * IN, "S2 Fig. E1: the 'Injector' line at -13.0 in, read off the plot (15.4 px/in at "
+                                     "200 dpi)", "+-0.3 in"),
+    "z_exit": Dim(46.2, "S2 Fig. E1: the 'Nozzle Exit' line at +46.2 in, read off the plot; extrapolating Table E1 "
+                        "to area ratio 61 gives 45.6 in", "+-0.6 in", unit="in wrt throat"),
     "z_joint": Dim(8.989 * IN, "est.: copper chamber to nickel nozzle joint put at the Table E1 station with area "
                                "ratio 9.95; S1 gives no split", "+-4 in"),
     "thrust": Dim(24000, "S1: about 24,000 lbf (RL10A-3-3A: 16,500 lbf at 482 psia on the same throat, S2)", "nominal",
@@ -219,11 +220,10 @@ d = {
 }
 Rt, Rc = d["Rt"].value, d["Rc"].value
 L0 = d["face_to_throat"].value
-# exit station by linear extrapolation of the last two Table E1 stations
+# exit station read off Fig. E1 (the extrapolation of the last two Table E1 stations is kept as a check)
 (z1, e1), (z2, e2) = E1[-2], E1[-1]
-z_e = z2 + (d["eps_exit"].value - e2) / (e2 - e1) * (z2 - z1)
-d["z_exit"].value = round(z_e, 2)
-d["z_exit"].unit = "in wrt throat"
+z_extrap = z2 + (d["eps_exit"].value - e2) / (e2 - e1) * (z2 - z1)
+z_e = d["z_exit"].value
 wall = [(0.0, Rc)] + [(L0 + z * IN, Rt * math.sqrt(e)) for z, e in E1] + [(L0 + z_e * IN, Rt * math.sqrt(d["eps_exit"].value))]
 zt = L0
 F_lbf = d["thrust"].value
@@ -279,10 +279,10 @@ part = Part(
                "at the throat, 3 mm tall) under a 1.0 mm hot wall in the copper chamber; the nickel nozzle's channel "
                "wall is drawn solid (4 mm)", "inlet manifold at the joint and outlet manifold behind the injector "
                "flange, one port each", "GRCop-42 for the unnamed copper alloy (S1 says 'copper alloy')",
-               "the injector face 13.5 in ahead of the throat"],
+               ],
     pins_down=[f"throat {2 * Rt / IN:.2f} in and contraction ratio {(Rc / Rt) ** 2:.2f} (S2)",
-               f"contour from 17 tabulated stations (S2 Table E1), extrapolated to area ratio 61 at {z_e:.1f} in "
-               f"behind the throat: exit {2 * Re / IN:.1f} in",
+               f"contour from 17 tabulated stations (S2 Table E1); injector face 13.0 in ahead of and exit {z_e:.1f} in "
+               f"behind the throat (S2 Fig. E1; Table E1 extrapolated gives {z_extrap:.1f} in): exit {2 * Re / IN:.1f} in",
                f"24,000 lbf on the family throat implies about {d['pc_cx'].value:.0f} psia (RL10A-3-3A: 482 psia "
                "for 16,500 lbf, S2), in the range of the RL10C-1"],
     still_guessed=["whether the C-X keeps the family contour exactly", "where the copper chamber ends", "every wall, "
@@ -300,13 +300,17 @@ part = Part(
 1. S2 (NASA TM-107318, RL10A-3-3A) gives the throat (radius 2.47 in, area 19.19 in^2), chamber radius (5.13 in),
    regenerative-section area ratio (61) and, in Table E1, the area ratio at 17 axial stations from 12 in ahead of
    the throat to 41.8 in behind it. Radii are Rt sqrt(area ratio).
-2. The exit is put at area ratio 61 by extrapolating the last two stations ({z_e:.1f} in behind the throat); the
-   injector face 13.5 in ahead of the throat is an estimate.
+2. Fig. E1 of S2 marks the injector face 13.0 in ahead of the throat and the nozzle exit {z_e:.1f} in behind it (read
+   off the plot, +-0.3 in); the exit radius follows from area ratio 61 (extrapolating Table E1 puts that area ratio
+   at {z_extrap:.1f} in, a check).
 3. The C-X is assumed to keep the family throat: at 24,000 lbf (S1) this needs about {d['pc_cx'].value:.0f} psia with
    a vacuum Cf of 1.92, close to the RL10C-1's.
 4. The copper chamber is drawn to area ratio 10 with channels and manifolds; the nickel nozzle continues to 61 as a
    4 mm wall with an exit ring. Channels, joint position and injector head are plausible.
 """,
+    images=[("ref-ntrs-19970010379-figE1.png", "S2", "US government work (public domain)",
+             "S2 Fig. E1: RL10A-3-3A chamber and nozzle profile with property nodes, injector and exit marked; detail "
+             "of the cast silver throat insert")],
     section_suggestion="a 10 mm-tall ring cut at the throat, split into arcs of 100 mm on the T3 plate (copper "
                        "channel wall with 120 channels)",
     print_note="""

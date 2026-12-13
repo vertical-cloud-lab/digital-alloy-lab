@@ -1,0 +1,179 @@
+slug: thales-spacebus-neo-adpm-brackets
+part: Spacebus Neo ADPM ('mechanism') bracket, aluminum version (Thales Alenia Space / LISI Aerospace AM, LPBF AlSi7Mg0.6,
+  2019)
+catalog_id: thales-spacebus-neo-adpm-brackets
+generated_utc: '2026-12-13T06:11:41Z'
+fidelity:
+  grade: C
+  reason: 'topology from the EUCASS 2019 paper''s figures of the Spacebus Neo mechanism bracket (S2): banded ring
+    with a bolted flange, six legs to six tubular bosses, connector tab; sizes scaled from the 250 mm EOS M290 plate
+    in its Fig. 12 (+-5 % in plan); heights and the interface-plane tilt are estimates. Identifying this bracket
+    as the ADPM bracket of S1 is our reading (S2 calls it a mechanism bracket with one cylindrical interface to
+    the mechanism deployment arm).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (LISI Aerospace Additive Manufacturing)
+material: F357
+sources:
+  S1:
+    title: Thales Alenia Space takes 3D printing into series production (press release)
+    org: Thales Alenia Space / Thales Group
+    date: '2019-03-21'
+    url: https://www.thalesgroup.com/en/news-centre/press-releases/thales-alenia-space-takes-3d-printing-series-production
+    license: copyrighted, cited only (read through the lab network 2026-12-13)
+    used_for: 16 ADPM brackets per Spacebus Neo (4 aluminum, 12 titanium); orientation angles and interfaces adjusted
+      per position; connector and cable fittings printed in
+  S2:
+    title: Additive manufacturing of Scalmalloy satellite parts (EUCASS 2019, DOI 10.13009/EUCASS2019-677)
+    org: CNES, Thales Alenia Space France, LISI Aerospace Additive Manufacturing
+    date: '2019'
+    url: https://www.eucass.eu/doi/EUCASS2019-0677.pdf
+    license: copyrighted (authors), cited only (figures kept in the private cache)
+    used_for: 'Sec. 4.1 and Figs. 10-16: the Spacebus Neo mechanism bracket made in series in AlSi7Mg0.6 by LISI
+      AM: six screwed interface points to the satellite structure, one large cylindrical interface to the mechanism
+      deployment arm, post-machined interfaces, fits an EOS M290 (250 x 250 x 300 mm); Fig. 12 shows it on the M290
+      plate (scale), Fig. 10 the series with connector tabs, Figs. 14-15 the part'
+dimensions:
+  flange_od:
+    value: 126.7
+    unit: mm
+    source: S2 Fig. 12, ring flange 185 px across on the 250 mm plate
+    uncertainty: +-5 %
+  flange_id:
+    value: 99.3
+    unit: mm
+    source: S2 Fig. 12, 145 px
+    uncertainty: +-5 %
+  flange_t:
+    value: 6.0
+    unit: mm
+    source: 'est.: machined flange thickness'
+    uncertainty: +-2 mm
+  flange_holes:
+    value: 10
+    unit: count
+    source: S2 Fig. 12, about ten small holes round the flange
+    uncertainty: +-2
+  flange_hole:
+    value: 3.4
+    unit: mm
+    source: S2 Fig. 12, holes about 5 px (read as M3 clearance)
+    uncertainty: +-0.6 mm
+  band_od:
+    value: 118.0
+    unit: mm
+    source: 'S2 Figs. 12, 15: band just inside the flange rim'
+    uncertainty: +-5 mm
+  band_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: thin band wall with diamond windows (S2 Figs. 13-15)'
+    uncertainty: +-1 mm
+  band_h:
+    value: 55.0
+    unit: mm
+    source: S2 Fig. 15, band height about 0.45 x its diameter
+    uncertainty: +-10 mm
+  boss_od:
+    value: 20.6
+    unit: mm
+    source: S2 Fig. 12, tubular bosses about 30 px across
+    uncertainty: +-10 %
+  boss_hole:
+    value: 5.5
+    unit: mm
+    source: S2 Fig. 12, boss bores about 8 px (read as M5 clearance)
+    uncertainty: +-1 mm
+  boss_len:
+    value: 18.0
+    unit: mm
+    source: 'est.: S2 Figs. 14-15, short tubular bosses'
+    uncertainty: +-5 mm
+  boss_plane_z:
+    value: 100.0
+    unit: mm
+    source: 'est.: boss faces about 100 mm above the flange (part fits the 300 mm M290 height)'
+    uncertainty: +-30 mm
+  boss_plane_tilt:
+    value: 24.0
+    unit: deg
+    source: 'est.: angle between the satellite interface plane and the flange (S1: varies with position)'
+    uncertainty: +-15 deg
+  leg_r0:
+    value: 5.0
+    unit: mm
+    source: S2 Fig. 12, legs about 14 px wide at the bosses
+    uncertainty: +-1.5 mm
+  leg_r1:
+    value: 3.5
+    unit: mm
+    source: 'est.: legs thinning toward the band'
+    uncertainty: +-1.5 mm
+  tab_w:
+    value: 34.0
+    unit: mm
+    source: 'S2 Fig. 10: connector tab with a rectangular window on top of the band'
+    uncertainty: +-8 mm
+plausible_features:
+- the height of the bosses above the flange (100 mm) and the tilt of their plane (24 deg); S1 says the angles differ
+  between positions
+- leg paths drawn straight from each boss to the two nearest band nodes
+- eight diamond windows of equal size (S2 shows two staggered rows)
+- the titanium versions (12 of 16) may differ in shape
+pins_down:
+- six screwed interfaces to the satellite structure and one large cylindrical interface to the deployment arm, post-machined
+  (S2 Sec. 4.1)
+- ring about 127 mm across, bosses about 20 mm with M5-size bores, plan layout of the six bosses (S2 Fig. 12 on
+  the 250 mm plate)
+- fits an EOS M290 build volume, 250 x 250 x 300 mm (S2)
+- AlSi7Mg0.6 for the aluminum series (S2)
+still_guessed:
+- heights and tilt
+- flange thickness and hole count
+- band wall thickness
+model:
+  bbox_mm:
+  - 192.189
+  - 215.147
+  - 110.994
+  volume_mm3: 147888.0
+  valid_solid: true
+  mass_g_in_original_material: 396.3
+  mass_g_in_AlSi10Mg: 394.9
+  stl_triangles: 16524
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0992
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 192.03
+      - 215.0
+      height_mm: 110.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1353
+      up_axis: z
+      footprint_dia_mm: 227.13
+      height_mm: 110.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0916
+      up_axis: z
+      footprint_dia_mm: 227.13
+      height_mm: 110.84
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1353
+  fine_features:
+  - 'smallest channel/hole 0.46 mm at 0.135 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.135x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: thales-spacebus-neo-adpm-brackets.step
+  stl: thales-spacebus-neo-adpm-brackets.stl
+  render: render.png
+section_suggestion: one tubular boss with its two leg roots (about 30 x 30 x 11 mm) or a 60 deg sector of the ring
+  flange with two holes (about 65 x 30 x 11 mm) on the T3 plate

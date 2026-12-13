@@ -183,6 +183,12 @@ S = [
     Source("S6", "Comparison of orbital rocket engines", "Wikipedia", "2026",
            "https://en.wikipedia.org/wiki/Comparison_of_orbital_rocket_engines", "CC BY-SA (text, cited)",
            "Rutherford chamber pressure listed as 55 bar (unsourced in the table)"),
+    Source("S7", "Launch: Payload User's Guide, version 7.0", "Rocket Lab USA", "2022-11",
+           "https://rocketlabusa.com/assets/Electron-Payload-User-Guide-7.0-v6.pdf", "copyrighted, cited only",
+           "pp. 12-13: nine sea-level Rutherfords at 5,600 lbf and 311 s, one vacuum Rutherford at 5,800 lbf and 343 s; "
+           "stage 1 and stage 2 engines identical except for a larger expansion-ratio nozzle on stage 2; additively "
+           "manufactured regeneratively cooled thrust chamber, injector, pumps and main valves; 130 engines flown by "
+           "July 2020; stage diameter 1.2 m"),
     Source("S2", "Rocket Lab: the small firm that launched the 3D-printed space revolution", "MIT Technology Review",
            "2019-06-19", "https://www.technologyreview.com/2019/06/19/134877/rocket-lab-the-small-firm-that-launched-the-3d-printed-space-revolution/",
            "copyrighted, cited only", "context: printed engine, production rate"),
@@ -237,6 +243,11 @@ for _ in range(100):
     Dt = math.sqrt(4 * F / (cf * PC) / math.pi) * 1000
 eps = (De / Dt) ** 2
 pe_pa = pr / pa_pc
+# vacuum-engine check (S5 exit 600 mm, same throat per S7)
+_save = pa_pc
+pa_pc = 0.0
+F_vac_check = 0.97 * _cf((600.0 / Dt) ** 2)[0] * PC * math.pi / 4 * (Dt / 1000) ** 2
+pa_pc = _save
 d["Dt"].value, d["eps"].value = round(Dt, 1), round(eps, 1)
 Rt, Re = Dt / 2, De / 2
 Rc = Rt * math.sqrt(d["CR"].value)
@@ -294,12 +305,20 @@ part = Part(
     pins_down=[f"thrust 24.9 kN at {d['pc'].value} MPa with a 240 mm exit: throat {Dt:.1f} mm, area ratio {eps:.1f}, "
                f"sea-level Cf {cf:.3f}; the exit then runs at {pe_pa:.2f} atm, near the separation limit, as a "
                "first-stage nozzle sized at the 0.25 m envelope would",
-               "the vacuum engine (S5: 60 x 138.4 cm, 29.5 kg) has a 600 mm exit: with the same throat its area "
-               f"ratio is about {(600 / Dt) ** 2:.0f}, consistent with its 343 s",
-               "printed parts: regeneratively cooled chamber, injector, two pumps and main valves (S1, S5)"],
+               "the vacuum engine (S5: 60 x 138.4 cm, 29.5 kg) has a 600 mm exit and, per S7, is the same engine "
+               f"apart from the nozzle: with this throat its area ratio is about {(600 / Dt) ** 2:.0f} and it would make "
+               f"about {F_vac_check / 1000:.0f} kN at the same pressure, against 25.8 kN stated, so the stated numbers "
+               "do not all fit one chamber pressure (see notes)",
+               "printed parts: regeneratively cooled chamber, injector, two pumps and main valves (S1, S5, S7)"],
     still_guessed=["chamber pressure (+-25 %), so the throat (+-12 %)", f"barrel length {Lc:.0f} mm and overall "
                    f"length {z_exit + H * 1.3:.0f} mm", "every wall and channel", "the electric pumps, their motors and "
                    "the main valves (printed, S1) are not drawn"],
+    notes="Rocket Lab's guide (S7) gives 5,600 lbf at 311 s for the stage-1 engine and 5,800 lbf at 343 s for the "
+          "stage-2 engine, identical but for the nozzle. With a 0.25 m sea-level exit and the Smithsonian's 60 cm "
+          "vacuum exit, no single chamber pressure reproduces both thrusts (the vacuum engine would be about 30 % "
+          "stronger); the vacuum engine likely runs at lower flow (its mass flow is about 6 % lower from F / Isp), or "
+          "311 s is the stage-1 engine's vacuum Isp, as Wikipedia's talk page suggests. The throat here rests on the "
+          "sea-level numbers.",
     min_wall=hw,
     min_hole=round(w_throat, 2),
     section_axis="y",
@@ -313,7 +332,9 @@ part = Part(
    outside, so the gas-side exit is taken as 240 mm. Chamber pressure 5.5 MPa from S6 (an unsourced table).
 2. The throat is solved from F = Cf Pc At with Cf the ideal sea-level coefficient (gamma 1.20) at the area ratio the
    exit gives, times 0.95: Dt = {Dt:.1f} mm, area ratio {eps:.1f}. Cross-check with the Smithsonian's vacuum engine
-   (S5, 60 cm across): the same throat gives an area ratio near {(600 / Dt) ** 2:.0f}, in line with its 343 s.
+   (S5, 60 cm across, the same engine but for its nozzle per S7): the same throat gives an area ratio near
+   {(600 / Dt) ** 2:.0f}, which suits its 343 s, but about {F_vac_check / 1000:.0f} kN at this pressure against 25.8 kN
+   stated, so the vacuum engine probably runs at lower flow (see notes).
 3. Contraction ratio 4, L* 1.0 m, 30 deg convergence and an 80 % bell are typical estimates; the barrel length
    follows from L*.
 4. Channels, manifolds and the injector head are plausible shapes only.

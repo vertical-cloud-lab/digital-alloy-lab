@@ -2,7 +2,7 @@ slug: aerojet-rl10c-x-copper-chamber-injector-nozzle
 part: 'Aerojet Rocketdyne RL10C-X thrust chamber: printed copper-alloy chamber with injector head and printed nickel-alloy
   regeneratively cooled nozzle'
 catalog_id: aerojet-rl10c-x-copper-chamber-injector-nozzle
-generated_utc: '2026-12-13T05:47:43Z'
+generated_utc: '2026-12-13T06:09:29Z'
 fidelity:
   grade: C
   reason: 'the gas-side contour is the RL10 family''s, tabulated in a NASA report (S2: throat, chamber radius and
@@ -55,15 +55,16 @@ dimensions:
     source: 'S2 Table E1: area ratio at axial positions -12.00 to +41.84 in'
     uncertainty: +-0.5 % (3 digits)
   face_to_throat:
-    value: 342.9
+    value: 330.2
     unit: mm
-    source: 'est.: the face lies about 1.5 in ahead of the last tabulated subsonic station (-12 in)'
-    uncertainty: +-1 in
+    source: 'S2 Fig. E1: the ''Injector'' line at -13.0 in, read off the plot (15.4 px/in at 200 dpi)'
+    uncertainty: +-0.3 in
   z_exit:
-    value: 45.56
+    value: 46.2
     unit: in wrt throat
-    source: 'derived: Table E1 extrapolated to area ratio 61'
-    uncertainty: +-0.5 in
+    source: 'S2 Fig. E1: the ''Nozzle Exit'' line at +46.2 in, read off the plot; extrapolating Table E1 to area
+      ratio 61 gives 45.6 in'
+    uncertainty: +-0.6 in
   z_joint:
     value: 228.3206
     unit: mm
@@ -146,11 +147,10 @@ plausible_features:
   copper chamber; the nickel nozzle's channel wall is drawn solid (4 mm)
 - inlet manifold at the joint and outlet manifold behind the injector flange, one port each
 - GRCop-42 for the unnamed copper alloy (S1 says 'copper alloy')
-- the injector face 13.5 in ahead of the throat
 pins_down:
 - throat 4.94 in and contraction ratio 4.31 (S2)
-- 'contour from 17 tabulated stations (S2 Table E1), extrapolated to area ratio 61 at 45.6 in behind the throat:
-  exit 38.6 in'
+- 'contour from 17 tabulated stations (S2 Table E1); injector face 13.0 in ahead of and exit 46.2 in behind the
+  throat (S2 Fig. E1; Table E1 extrapolated gives 45.6 in): exit 38.6 in'
 - '24,000 lbf on the family throat implies about 652 psia (RL10A-3-3A: 482 psia for 16,500 lbf, S2), in the range
   of the RL10C-1'
 still_guessed:
@@ -162,12 +162,12 @@ model:
   bbox_mm:
   - 1050.929
   - 1047.999
-  - 1600.863
-  volume_mm3: 14978681.4
+  - 1604.384
+  volume_mm3: 15117007.0
   valid_solid: true
-  mass_g_in_original_material: 131812.4
-  mass_g_in_AlSi10Mg: 39993.1
-  stl_triangles: 44180
+  mass_g_in_original_material: 133029.7
+  mass_g_in_AlSi10Mg: 40362.4
+  stl_triangles: 41818
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -176,19 +176,19 @@ ft1:
       turn_deg: 0.0
       footprint_mm:
       - 1048.0
-      - 1599.22
+      - 1602.74
       height_mm: 1045.07
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
       scale: 0.0144
       up_axis: y
-      footprint_dia_mm: 1771.64
+      footprint_dia_mm: 1774.79
       height_mm: 1045.07
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
       scale: 0.0117
       up_axis: x
-      footprint_dia_mm: 1770.68
+      footprint_dia_mm: 1773.83
       height_mm: 1048.0
       fits_full_size: false
   margin_mm: 2.0
@@ -205,3 +205,9 @@ files:
   render: render.png
 section_suggestion: a 10 mm-tall ring cut at the throat, split into arcs of 100 mm on the T3 plate (copper channel
   wall with 120 channels)
+committed_images:
+- file: ref-ntrs-19970010379-figE1.png
+  source: S2
+  license: US government work (public domain)
+  shows: 'S2 Fig. E1: RL10A-3-3A chamber and nozzle profile with property nodes, injector and exit marked; detail
+    of the cast silver throat insert'
