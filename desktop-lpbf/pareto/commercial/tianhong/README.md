@@ -746,7 +746,78 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
 
 ## Sites that blocked the runner
 
-<!-- table of block screenshots to be added -->
+Each block was screenshotted once, from the runner, and not retried; nothing was routed through the Pi or any other
+tailnet device. The 48 screenshots are in [`img/`](img).
+
+- **Painted over in gray:** the runner's IP address, which five pages printed (two of them in a letter code); the
+  login QR codes on three pages; and eBay's stock photo of a child.
+- **Left out:** duplicates (six more Alibaba pages, a second ASU host, two more DirectIndustry pages, a second fda.gov
+  capture and a second brochure page; `reads.csv` points each to the screenshot kept). Also left out are four captures
+  that show no block: a trade-fair article with photos of people, a university instrument page that lists a staff
+  contact, an empty CBP rulings search and a blank PDF viewer.
+
+| Site | What the runner got | Read (UTC) | Row | Screenshot |
+|---|---|---|---|---|
+| 1688.com (Alibaba's domestic marketplace) | login wall | 03:55 | [prices 51] | [1688](img/block-1688-2026-12-13.png) |
+| Alibaba.com: the maker's store, product pages, search and mobile store (7 pages) | slider CAPTCHA | 03:42 | [prices 7] | [alibaba](img/block-alibaba-2026-12-13.png) |
+| American Bar Association article on tariffs | Cloudflare check | 03:42 | [import 5] | [americanbar](img/block-americanbar-2026-12-13.png) |
+| ASU copy of Form FDA 2877 | Cloudflare block | 03:53 | [import 39] | [asu](img/block-asu-2026-12-13.png) |
+| B2USA page for the maker | Cloudflare check | 04:00 | [shows 95] | [b2usa](img/block-b2usa-2026-12-13.png) |
+| bidcenter.com.cn (采招网) tender search | human verification | 03:46 | [prices 20] | [bidcenter](img/block-bidcenter-2026-12-13.png) |
+| ccgp.gov.cn, China's government procurement search | "frequent access" block | 03:45 | [prices 18] | [ccgp-search](img/block-ccgp-search-2026-12-13.png) |
+| cebpubservice.com, China's public tender platform | WAF 405 | 03:59 | [prices 62] | [cebpubservice](img/block-cebpubservice-2026-12-13.png) |
+| chinabidding.cn | WAF 405 | 03:46 | [prices 21] | [chinabidding](img/block-chinabidding-2026-12-13.png) |
+| cn.made-in-china.com product search | jigsaw CAPTCHA | 04:03 | [prices 77] | [cn-made-in-china](img/block-cn-made-in-china-2026-12-13.png) |
+| cnthlaser.com, the maker's old export site | hosting expired (site down, not a bot block) | 03:49 | [openness 40] | [cnthlaser](img/block-cnthlaser-2026-12-13.png) |
+| Container News freight update | Cloudflare check | 03:50 | [import 29] | [container-news](img/block-container-news-2026-12-13.png) |
+| DirectIndustry (.com, 3 pages) | Cloudflare check | 03:41 | [maker 3] | [directindustry](img/block-directindustry-2026-12-13.png) |
+| DirectIndustry (.de) | Cloudflare check | 03:58 | [prices 57] | [directindustry-de](img/block-directindustry-de-2026-12-13.png) |
+| DuckDuckGo | image CAPTCHA | 03:48 | [openness 37] | [duckduckgo](img/block-duckduckgo-2026-12-13.png) |
+| eBay search | error page (stock photo painted over) | 04:10 | [prices 91] | [ebay](img/block-ebay-2026-12-13.png) |
+| EC21 storefront for the maker | Cloudflare block | 04:09 | [prices 88] | [ec21](img/block-ec21-2026-12-13.png) |
+| fda.gov (every page, home page included) | plain "Not found" (404) | 03:53 | [import 37] | [fda](img/block-fda-2026-12-13.png) |
+| FedEx clearance fees | permission denied | 03:49 | [import 24] | [fedex](img/block-fedex-2026-12-13.png) |
+| Flexport help center (customs bond) | Cloudflare check | 03:49 | [import 25] | [flexport](img/block-flexport-2026-12-13.png) |
+| Global Sources page for the maker | CloudFront 403 (429 to plain HTTP) | 03:48 | [prices 29] | [globalsources](img/block-globalsources-2026-12-13.png) |
+| ImportYeti (US bills of lading) for the maker | Cloudflare check | 03:58 | [prices 58] | [importyeti-prices](img/block-importyeti-prices-2026-12-13.png) |
+| JD.com search | risk verification and login | 03:56 | [prices 52] | [jd](img/block-jd-2026-12-13.png) |
+| LinkedIn page for Linmu | login wall | 04:11 | [shows 150] | [linkedin](img/block-linkedin-2026-12-13.png) |
+| madeinchina.com (ZRapid iDen160 listing) | Cloudflare check | 03:51 | [prices 39] | [madeinchina-mall](img/block-madeinchina-mall-2026-12-13.png) |
+| ManualsLib | Cloudflare check | 04:05 | [regulatory 93] | [manualslib](img/block-manualslib-2026-12-13.png) |
+| MedicalExpo | Cloudflare check | 04:08 | [shows 566] | [medicalexpo](img/block-medicalexpo-2026-12-13.png) |
+| MercadoLibre Mexico search | error page | 04:10 | [prices 90] | [mercadolibre](img/block-mercadolibre-2026-12-13.png) |
+| Metal AM magazine | Cloudflare check | 03:51 | [maker 36] | [metal-am](img/block-metal-am-2026-12-13.png) |
+| OFweek 3D printing article | access denied | 04:01 | [maker 71] | [ofweek](img/block-ofweek-2026-12-13.png) |
+| TCT Asia online showroom, in headless Chrome (plain HTTP worked) | WAF 405 | 03:52 | [shows 509] | [online.tctasia](img/block-online.tctasia-2026-12-13.png) |
+| Google Patents, after the first pass | "unusual traffic" | 04:01 | [openness 95] | [patents.google](img/block-patents.google-2026-12-13.png) |
+| DirectIndustry catalogs (pdf.) | Cloudflare check | 03:41 | [maker 2] | [pdf.directindustry](img/block-pdf.directindustry-2026-12-13.png) |
+| Phrozen (the FORGE look-alike) | CloudFront 403 | 04:09 | [shows 567] | [phrozen3d](img/block-phrozen3d-2026-12-13.png) |
+| Qichacha (company registry) | anti-bot 405 | 04:03 | [maker 80] | [qcc](img/block-qcc-2026-12-13.png) |
+| Google Scholar | reCAPTCHA | 03:48 | [openness 30] | [scholar.google](img/block-scholar.google-2026-12-13.png) |
+| SGS certified-client directory | Akamai 403 | 04:14 | [regulatory 106] | [sgs](img/block-sgs-2026-12-13.png) |
+| the maker's 54.5 MB brochure on its file CDN | 403, PDF won't load | 04:08 | [openness 119] | [thefastfile-brochure](img/block-thefastfile-brochure-2026-12-13.png) |
+| the maker's image CDN (hotlinks) | HTTP 403 | 03:47 | [maker 23] | [thefastimg-cdn](img/block-thefastimg-cdn-2026-12-13.png) |
+| tianhonglaser.com in headless Chrome (plain HTTP worked) | WAF 403 | 03:46 | [maker 22] | [tianhonglaser](img/block-tianhonglaser-2026-12-13.png) |
+| tianhonglaser.com brochure download (2 pages) | WAF 403; login needed | 03:44 | [openness 12] | [tianhonglaser-brochure-login](img/block-tianhonglaser-brochure-login-2026-12-13.png) |
+| UL Product iQ | Cloudflare block; needs a login | 03:54 | [regulatory 54] | [ulproductiq](img/block-ulproductiq-2026-12-13.png) |
+| USITC publication 5823 | Akamai 403 | 03:56 | [import 45] | [usitc-pub](img/block-usitc-pub-2026-12-13.png) |
+| USPTO patent PDFs | HTTP 403 | 04:06 | [openness 114] | [uspto-ppubs](img/block-uspto-ppubs-2026-12-13.png) |
+| Wanfang Data (Chinese papers) | "fault filter abort" | 03:46 | [openness 28] | [wanfangdata](img/block-wanfangdata-2026-12-13.png) |
+| Wayback copy of an FDA import page | FDA's bot check, archived | 03:53 | [import 40] | [webarchive](img/block-webarchive-2026-12-13.png) |
+| Baidu Scholar | slider verification | 03:46 | [openness 26] | [xueshu.baidu](img/block-xueshu.baidu-2026-12-13.png) |
+| Zhihu | API refusal 40362 | 04:06 | [openness 116] | [zhihu](img/block-zhihu-2026-12-13.png) |
+
+These also failed, without a screenshot:
+
+- **Errors and refusals:** CNKI and researching.cn (TLS errors) [openness 82, 85]; TÜV Certipedia (503, twice)
+  [regulatory 56, 105]; SME's RAPID + TCT exhibitor lists (406) [shows 121]; EUR-Lex and NLM (empty 202 replies)
+  [regulatory 80, 25]; Max Photonics and ECPlaza (connection refused) [regulatory 72, 91].
+- **Behind a check:** YouTube watch pages (sign-in) [openness 79]; UPS's brokerage rates (Akamai) [import 23]; the
+  Jiangsu procurement search (an image code on every search) [prices 63].
+- **Gone:** the national public-resource trading platform and HC360 (DNS) [prices 89, 78]; the LiMN domain on
+  its Formnext profile (DNS) [shows 149].
+- **Search budget:** the session's shared WebSearch budget ran out at about 03:57–03:59 UTC [maker 92; shows 90;
+  regulatory 66].
 
 ## Not found or not done
 
