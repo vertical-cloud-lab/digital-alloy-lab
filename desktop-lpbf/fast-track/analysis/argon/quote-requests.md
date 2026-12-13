@@ -1,4 +1,4 @@
-# Quote requests for the argon loop's blower (issue 426): drafted, not sent
+# Quote requests for the argon loop's blower and moisture transmitter (issue 426): drafted, not sent
 
 The issue asks for quotes where a data sheet is silent. These requests are written and ready, but **none has been
 sent**. Each vendor's form or address needs a reply address and a person's name, and this run can't put a lab
@@ -14,6 +14,7 @@ was ordered, and no cart or checkout was opened.
 | 5 | Busch Vacuum Solutions | Supply voltage, low-speed duty, gearbox isolation and price of the **MINK MH 0018 A** claw blower | "Get free quote" on its product page | [`research/sealed_movers.md`](research/sealed_movers.md), 3 |
 | 6 | EagleBurgmann | Leak rate, small-flow curve and drive options of the **MagBlower 128** | the info address on its data sheets | [`research/side_channel_blowers.md`](research/side_channel_blowers.md), 3 |
 | 7 | KNF, Fox Venturi, Anver | Leak rate of the 24 V N 838.1.2 diaphragm pump; a low-lift argon ejector | their contact forms | [`research/diaphragm_bellows.md`](research/diaphragm_bellows.md), [`research/ejectors.md`](research/ejectors.md) |
+| 8 | Vaisala, or Michell (Process Sensing Technologies) | Price and lead time of a **trace-moisture transmitter** for the loop's dryer (`parts.csv` G11l, an estimate today) | their "contact sales" forms | below |
 
 Every request states the same duty, so the answers compare directly:
 
@@ -24,6 +25,26 @@ Every request states the same duty, so the answers compare directly:
 - 120 V single phase or 24 V DC;
 - an O₂ target of 100-500 ppm, so the request asks for a helium leak rate and its test method.
 
+The dryer added after Edison's review (README §3.3) puts the design point at 3.4-3.8 kPa, inside the 3-8 kPa asked.
+
 Send 1 and 2 first. Becker's gas-tight VASF is the bought blower the option table assumes for steady use
 ([`../out/argon/options.md`](../out/argon/options.md)); the MB-602 is the hermetic alternative. The canned 24 V
 blower drawn in the gas module needs no quote: its parts have catalog prices.
+
+## 8. The trace-moisture transmitter (Vaisala or Michell)
+
+> We are building a small recirculating argon loop for a laser powder bed fusion research machine. A 3A
+> molecular-sieve column dries the loop's gas, and we need a transmitter to show the water it leaves. Could you quote
+> a transmitter, with its price and lead time, for:
+>
+> - argon at 2-10 ppm(v) H₂O, a frost point of about -80 to -60 °C at about 870 mbar absolute (Provo, Utah, plus
+>   5-45 mbar);
+> - a sample line at 0.5-1 L/min from the blower's outlet, returned to its inlet, at 25-50 °C;
+> - a 4-20 mA output and a 24 VDC supply;
+> - a 1/4 in. or 1/8 in. tube connection, with a sampling cell if it needs one.
+>
+> Please include the accuracy at -70 °C frost point, the response time from -40 to -70 °C, and the calibration
+> interval.
+
+Candidates: Vaisala's DMT152 or DMT143 class, and Michell's Easidew class. The run couldn't read either maker's
+range or price (its web search budget ran out), so G11l carries $1,000-3,500 as an estimate.

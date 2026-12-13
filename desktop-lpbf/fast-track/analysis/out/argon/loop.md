@@ -181,12 +181,12 @@ A column of 3A molecular sieve on the blower's outlet, after its check valve, th
 
 | bed | dryer_Lpm | powder_ppm_by_mass | H2O_ppm_dryer_out_0.1 | H2O_ppm_dryer_out_1 | H2O_ppm_dryer_out_2 | frost_point_C |
 |---|---|---|---|---|---|---|
-| T3 | 110.0 | 50.0 | 0.7-1.5 | 1.5-2.3 | 2.5-3.3 | -79.7 to -69.4 |
-| T3 | 110.0 | 150.0 | 1.4-2.2 | 2.3-3.1 | 3.3-4.1 | -75.0 to -68.0 |
-| T3 | 110.0 | 300.0 | 2.5-3.3 | 3.4-4.2 | 4.4-5.2 | -71.2 to -66.3 |
-| D40 | 47.3 | 50.0 | 1.4-3.2 | 2.2-4.0 | 3.2-5.0 | -75.1 to -66.6 |
-| D40 | 47.3 | 150.0 | 3.1-4.9 | 3.9-5.7 | 4.9-6.7 | -69.9 to -64.5 |
-| D40 | 47.3 | 300.0 | 5.6-7.4 | 6.4-8.2 | 7.4-9.2 | -65.8 to -62.2 |
+| T3 | 110.0 | 50.0 | 0.6-1.4 | 1.5-2.3 | 2.5-3.3 | -80.1 to -69.4 |
+| T3 | 110.0 | 150.0 | 1.4-2.2 | 2.3-3.1 | 3.3-4.1 | -75.2 to -68.0 |
+| T3 | 110.0 | 300.0 | 2.5-3.3 | 3.4-4.2 | 4.4-5.2 | -71.3 to -66.3 |
+| D40 | 47.3 | 50.0 | 1.3-3.2 | 2.2-4.1 | 3.2-5.1 | -75.5 to -66.4 |
+| D40 | 47.3 | 150.0 | 3.1-4.9 | 4.0-5.8 | 5.0-6.8 | -69.9 to -64.4 |
+| D40 | 47.3 | 300.0 | 5.7-7.6 | 6.6-8.5 | 7.6-9.5 | -65.7 to -62.0 |
 
 Once-through at 110 L/min holds 3.7-7.0 ppm for the same sources. A side stream at a 1 ppm outlet would need 13-87 L/min to hold 5 ppm (dried powder to humid powder), so the dryer takes the whole flow.
 
@@ -236,8 +236,8 @@ The laser's hard-wired chain, the O2 interlock (O2_HIGH), the passive relief (E6
 | A hose comes off on the supply side (blower to nozzle) | The blower blows the loop's gas into the room until it stops: the loop holds about 30 L, and the bleed is 2 L/min (once-through sends 110 L/min into the hood all build); the box falls to the room's pressure and air diffuses in | LOOP_FLOW_OK drops, and BOX_P_OK opens as the box falls under +2 mbar, which also stops the blower in hardware (it is in the blower relay's coil) -> GAS_FLOW_LOST; O2_HIGH if O2 rises first | as above; the room O2 monitor (S4) and K4 stay as they are |
 | A hose comes off on the return side (box to blower) | The blower draws room air into the nozzle: O2 climbs at the box's turnover, 30 L at 110 L/min, about 16 s | the % O2 transmitter (G6) on the return, 15 s t90 -> O2_HIGH (> 1500 ppm while scanning); the loop also fails LOOP_FLOW_OK if the hose is upstream of the HEPA's pressure tap | laser off and the blower off; the HEPA's two valves closed by hand before anyone opens the loop (its condensate meets air only through the loose end) |
 | The supply is blocked (a valve shut, the nozzle's face clogged) | The blower pulls the box down through the return: a hinged lid can't hold a vacuum, so air comes in at the gasket | a box pressure switch (BOX_P_OK, opens below +2 mbar) in series with the blower's relay, so it stops even if the software hangs; GAS_FLOW_LOST | blower off by hardware; the bleed refills the box |
-| The return is blocked (the HEPA clogs, a valve shut) | The flow over the bed stops; the blower pulls its inlet below the room's pressure and pumps the bleed into the box, which can no longer vent (the vent is past the blockage): the box rises at the bleed's rate | LOOP_FLOW_OK; a pressure tap after the HEPA (the vent's tee) reads the HEPA's drop: change the element at twice its clean drop | the relief (E6) passes anything over +20 mbar, as now |
+| The return is blocked (the HEPA clogs, a valve shut) | The flow over the bed stops; the blower pulls its inlet below the room's pressure and pumps the bleed into the box, which can no longer vent (the vent is past the blockage): the box rises at the bleed's rate | LOOP_FLOW_OK; a gauge across the HEPA housings (G11m, read by eye) shows the loading: change the element at twice its clean drop | the relief (E6) passes anything over +20 mbar, as now |
 | The make-up valve fails open | Argon at the bleed's needle valve, or at the purge flow if the boost sticks, leaves through the vent's check valve into the hood | the vent's own flow (a rotameter on it) or the cylinder's pressure | harmless: the box stays at the vent's pressure; the relief takes a blocked vent |
 | The make-up valve fails shut, or the cylinder runs out | The box loses pressure slowly to its leaks, and O2 and water climb at the leak rate (hours at a tight box) | O2_HIGH; the cylinder's pressure | as the once-through design today |
 | The dryer is spent, or the column is left out | Water climbs over hours toward the 32-117 ppm of a loop without one (§4); nothing unsafe, but AlSi10Mg's hydrogen porosity can rise | the dew-point transmitter on the sample line: a warning, not an interlock, until A/B builds set the limit | the build goes on; the next one waits for a fresh or baked column |
-| The vent sticks shut | The bleed raises the box about 0.9 mbar/s at 2 L/min | the box pressure transmitter | the passive relief (E6) opens below +20 mbar; it is sized for 120 L/min, far over any bleed |
+| The vent sticks shut | The bleed raises the box about 0.9 mbar/s at 2 L/min | the box gauge (G11m), by eye: FT-1 has no box pressure transmitter, so nothing trips | the passive relief (E6) opens below +20 mbar; it is sized for 120 L/min, far over any bleed |

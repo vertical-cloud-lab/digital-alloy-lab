@@ -593,7 +593,7 @@ def argon_options_t3() -> str:
             f"Issue 426's option table (analysis/out/argon/options.md) puts the same build at {today} std m3 as "
             f"ftctl runs it today (the full flow through the recoats), {m3('B')} at PR 397's 110 L/min, and "
             f"{m3('K')} with the recirculating loop (an option for steady use after the first print: a gas-tight "
-            f"blower, a dryer, a 2 L/min bleed and O2-controlled make-up; parts.csv G11-G11l at qty 0, ftctl "
+            f"blower, a dryer, a 2 L/min bleed and O2-controlled make-up; parts.csv G11-G11m at qty 0, ftctl "
             f"Gas.loop).")
 
 

@@ -188,11 +188,12 @@ EJECTOR_MAKEUP_STD = {"T3": (26.0, 38.0), "D40": (11.0, 13.0)}  # std L/min: res
 
 
 # --------------------------------------------------------------------------------------------------
-# 4. Capital, from parts.csv (the loop's rows are G11-G11l, added for this issue; G11k-G11l, the dryer and its
-# dew-point transmitter, after Edison's review)
+# 4. Capital, from parts.csv (the loop's rows are G11-G11m, added for this issue; G11k-G11m, the dryer, its
+# dew-point transmitter and two pressure gauges, after Edison's review)
 # --------------------------------------------------------------------------------------------------
 PARTS = {r["id"]: r for r in csv.DictReader(open(FT / "parts.csv", newline=""))}
-LOOP_COMMON = {"G11c": 1, "G11d": 1, "G11e": 1, "G11f": 1, "G11g": 1, "G11h": 1, "G11i": 1, "G11k": 1, "G11l": 1}
+LOOP_COMMON = {"G11c": 1, "G11d": 1, "G11e": 1, "G11f": 1, "G11g": 1, "G11h": 1, "G11i": 1, "G11k": 1, "G11l": 1,
+               "G11m": 1}
 LOOP_BLOWER = {"gas-tight side-channel (Becker VASF)": {"G11": 1},
                "canned 24 V blower (Micronel U65HN)": {"G11a": 1, "G11b": 1}}
 EJECTOR_IDS = {"G11j": 1}
@@ -257,7 +258,8 @@ def build():
     ej = [q / STD for q in EJECTOR_MAKEUP_STD["T3"]]
     cap_b = capital({**LOOP_COMMON, **LOOP_BLOWER["gas-tight side-channel (Becker VASF)"]})
     cap_c = capital({**LOOP_COMMON, **LOOP_BLOWER["canned 24 V blower (Micronel U65HN)"]})
-    cap_e = capital({**{k: v for k, v in LOOP_COMMON.items() if k not in ("G11e", "G11k", "G11l")}, **EJECTOR_IDS})
+    cap_e = capital({**{k: v for k, v in LOOP_COMMON.items() if k not in ("G11e", "G11k", "G11l", "G11m")},
+                     **EJECTOR_IDS})
     # no cooler (the ejector takes the 36-45 C return as it is; Piab: -10 to 80 C) and no dryer (its 26-38 L/min of
     # fresh argon flushes the water as once-through does)
     once_safety = ("all of it goes to the exhaust; a supply hose off puts up to the full flow in the room "

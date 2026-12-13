@@ -228,7 +228,7 @@
    "usd_industrial": "17-26",
    "usd_uhp": "26-40",
    "usd_range": "11-50",
-   "capital": "$4,367-$10,355",
+   "capital": "$4,517-$10,655",
    "lead": "blower: quote (unknown); the rest 1-2 weeks",
    "weeks_added": "0 (after the first print)",
    "o2_at_bed": "9-48 ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); H2O 2-3 ppm with the dryer (G11k) at a 1 ppm outlet, 32-117 without it (frost -42 to -53 C)",
@@ -248,7 +248,7 @@
    "usd_industrial": "17-26",
    "usd_uhp": "26-40",
    "usd_range": "11-50",
-   "capital": "$4,122-$9,833",
+   "capital": "$4,272-$10,133",
    "lead": "2-3 weeks with a leak test (estimate)",
    "weeks_added": "0 (after the first print)",
    "o2_at_bed": "9-48 ppm O2 at the 2 L/min bleed (make-up adds argon above the set point); H2O 2-3 ppm with the dryer (G11k) at a 1 ppm outlet, 32-117 without it (frost -42 to -53 C)",
@@ -286,8 +286,8 @@
    -42.1
   ],
   "dried_h2o": [
-   1.5474282767167507,
-   3.0779991158645386
+   1.5210178817479645,
+   3.07941728160753
   ]
  },
  "h4": {
@@ -395,13 +395,13 @@
  ],
  "cap": {
   "becker": [
-   4366.57,
-   10355.3,
+   4516.57,
+   10655.3,
    []
   ],
   "canned": [
-   4121.57,
-   9832.8,
+   4271.57,
+   10132.8,
    []
   ],
   "ejector": [

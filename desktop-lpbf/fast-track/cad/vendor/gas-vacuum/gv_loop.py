@@ -1,6 +1,6 @@
 """FT-1's recirculating argon loop, drawn as an option (issue 426): ``ft_model.build("FT-1", gas_loop=True)``.
 
-The loop is for steady use after the first print and is not fitted by default (parts.csv G11 to G11l, qty 0). Its
+The loop is for steady use after the first print and is not fitted by default (parts.csv G11 to G11m, qty 0). Its
 topology and sizes are analysis/argon/loop.py's:
 
     box -> collector -> exhaust lines and the 3/4 in. tee -> settling trap -> ball valve -> HEPA -> ball valve
@@ -494,7 +494,7 @@ def main():
     (OUT / "loop.json").write_text(json.dumps(out, indent=1, default=str))
     md = ["# FT-1's recirculating argon loop, drawn (#426, option; `gv_loop.py`)", "",
           "Built with `ft_model.build('FT-1', bed='t3', gas_loop=True)`; the default model is unchanged. Topology and "
-          "sizes from `analysis/argon/loop.py` (`analysis/out/argon/loop.md`); parts from parts.csv G11 to G11l "
+          "sizes from `analysis/argon/loop.py` (`analysis/out/argon/loop.md`); parts from parts.csv G11 to G11m "
           "(qty 0). Grades as README.md's: B from a drawing or table, C photo, D class or estimate, made ours.", "",
           "## Summary", "", *GC._table([out["summary"]]), "## Parts", "", *GC._table(rows),
           "## Bend radius and the straight at each fitting (the loop's routes and the trace line)", "",

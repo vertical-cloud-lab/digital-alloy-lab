@@ -105,7 +105,7 @@ the three are measured; then the 25GX turns 90 deg onto the valve's side outlet 
 
 ## The recirculating loop (option, #426)
 
-FT-1T3's recirculating argon loop (`analysis/argon/loop.py`, parts.csv G11 to G11l at qty 0) is drawn behind a flag:
+FT-1T3's recirculating argon loop (`analysis/argon/loop.py`, parts.csv G11 to G11m at qty 0) is drawn behind a flag:
 `ft_model.build("FT-1", bed="t3", gas_loop=True)`, which passes `loop=True` to `gv_model.outside()` and
 `box_exhaust_outside()`. Any other state or bed raises. With the flag off (the default) every state builds exactly
 as before. The loop's parts and their sources are in [`gv_loop.py`](gv_loop.py). They register only when the loop

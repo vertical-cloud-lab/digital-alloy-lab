@@ -825,9 +825,9 @@ waits by the manifold. The purge table and the CFD below are the Ø40's.
 - **The recirculating loop (issue 426, [`analysis/argon/`](analysis/argon/README.md)) is the fix once builds are
   routine.** A gas-tight blower moves the gas round through a settling trap, the HEPA, a cooler and a molecular-sieve
   dryer. A 2 L/min bleed and an O₂-controlled boost replace the once-through flow. That cuts a T3 build from about
-  19 std m³ to 1.1–1.7, for about $4,000–10,500 of parts, which pay back in 10–37 builds. Becker's gas-tight VASF 2.50
+  19 std m³ to 1.1–1.7, for about $4,500–10,500 of parts, which pay back in 10–38 builds. Becker's gas-tight VASF 2.50
   is the one blower found with a published helium leak rate at this size on 115 V. A 24 V blower sealed in a stainless
-  can is the other route. The parts are in `parts.csv` (G11–G11l) at qty 0, and `ftctl` runs it with
+  can is the other route. The parts are in `parts.csv` (G11–G11m) at qty 0, and `ftctl` runs it with
   `Config().with_loop()` (control §1.6). The O₂ interlock, the passive relief and the room O₂ monitor are unchanged.
   A room O₂ alarm or a box that can't hold +2 mbar stops the blower in hardware. Edison's review of the loop asks for
   a dust hazard analysis (NFPA 484/652), bonding across every joint and a HEPA change-out procedure before the first

@@ -1,6 +1,6 @@
 # FT-1's recirculating argon loop, drawn (#426, option; `gv_loop.py`)
 
-Built with `ft_model.build('FT-1', bed='t3', gas_loop=True)`; the default model is unchanged. Topology and sizes from `analysis/argon/loop.py` (`analysis/out/argon/loop.md`); parts from parts.csv G11 to G11l (qty 0). Grades as README.md's: B from a drawing or table, C photo, D class or estimate, made ours.
+Built with `ft_model.build('FT-1', bed='t3', gas_loop=True)`; the default model is unchanged. Topology and sizes from `analysis/argon/loop.py` (`analysis/out/argon/loop.md`); parts from parts.csv G11 to G11m (qty 0). Grades as README.md's: B from a drawing or table, C photo, D class or estimate, made ours.
 
 ## Summary
 

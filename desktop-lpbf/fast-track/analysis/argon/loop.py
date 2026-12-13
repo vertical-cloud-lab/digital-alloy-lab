@@ -315,9 +315,13 @@ def h2o_source_ml_min(build_h):
     return out
 
 
-def h2o_dried(q_bleed, q_dry, x_out_ppm, src_ml_min):
-    """Steady H2O (ppm) in the box when q_dry L/min of the loop's gas passes the dryer at x_out_ppm and the bleed
-    carries the rest out: (S + Qb x_ar + Qd x_out) / (Qb + Qd)."""
+def h2o_dried(q_bleed, q_dry, x_out_ppm, src_ml_min, full_flow=True):
+    """Steady H2O (ppm) in the box with a dryer passing q_dry L/min at x_out_ppm.
+    full_flow: the dryer takes the loop's whole flow after the bleed has joined it, so everything the nozzle blows in
+    is at x_out and the box holds x_out + S / Qd. Otherwise a side stream in parallel with the bleed, taking the box's
+    gas and returning it dried: (S + Qb x_ar + Qd x_out) / (Qb + Qd)."""
+    if full_flow:
+        return x_out_ppm + src_ml_min / 1000 / q_dry * 1e6
     return (src_ml_min / 1000 + q_bleed * AR_H2O * 1e-6 + q_dry * x_out_ppm * 1e-6) / (q_bleed + q_dry) * 1e6
 
 
@@ -402,8 +406,8 @@ FAILURES = [
     ("The return is blocked (the HEPA clogs, a valve shut)",
      "The flow over the bed stops; the blower pulls its inlet below the room's pressure and pumps the bleed into the "
      "box, which can no longer vent (the vent is past the blockage): the box rises at the bleed's rate",
-     "LOOP_FLOW_OK; a pressure tap after the HEPA (the vent's tee) reads the HEPA's drop: change the element at twice "
-     "its clean drop",
+     "LOOP_FLOW_OK; a gauge across the HEPA housings (G11m, read by eye) shows the loading: change the element at "
+     "twice its clean drop",
      "the relief (E6) passes anything over +20 mbar, as now"),
     ("The make-up valve fails open",
      "Argon at the bleed's needle valve, or at the purge flow if the boost sticks, leaves through the vent's check valve "
@@ -421,7 +425,7 @@ FAILURES = [
      "the build goes on; the next one waits for a fresh or baked column"),
     ("The vent sticks shut",
      "The bleed raises the box about 1.4 mbar/s at 2 L/min... (see blocked_rate)",
-     "the box pressure transmitter",
+     "the box gauge (G11m), by eye: FT-1 has no box pressure transmitter, so nothing trips",
      "the passive relief (E6) opens below +20 mbar; it is sized for 120 L/min, far over any bleed"),
 ]
 
@@ -454,6 +458,7 @@ def dryer_section(res, run_c, run_l, spec, top):
     s_dry = min(min(v) for v in src.values()) / 1000
     xo = 1.0
     side = [(s + 2.0 * (AR_H2O - H2O_REF_PPM) * 1e-6) / ((H2O_REF_PPM - xo) * 1e-6) for s in (s_dry, s_worst)]
+    # (the side stream's flow from h2o_dried(..., full_flow=False) set equal to H2O_REF_PPM)
     cols = []
     for name, (bore, bed_mm) in DRYER_COLUMNS.items():
         kg = math.pi / 4 * (bore / 100) ** 2 * bed_mm / 100 * SIEVE["bulk_kg_L"]

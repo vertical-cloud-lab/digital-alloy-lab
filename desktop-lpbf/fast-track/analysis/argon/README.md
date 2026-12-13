@@ -27,7 +27,7 @@ to 100 ppm and the cool-down included.
 | I | B from a 180 L liquid cylinder | 19 | about $210 at 4 builds a month, $160 at 8 | $0 (rented) | about 1 week; EHS's O₂-deficiency review | as A | 138 std m³ in one vessel in the room, venting about 1.8 std m³ a day |
 | J | Partial recirculation with an ejector | 6-9 | 90-140 / 140-210 | $1,500-3,000 | 1-3 weeks | O₂ <6 ppm, H₂O 4-10 ppm | 26-38 L/min to the exhaust; no moving parts |
 | K | **The loop, with Becker's gas-tight side-channel blower and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,500-10,500** | blower: quote; the rest 1-2 weeks; after the first print | O₂ 9-48 ppm; H₂O 2-3 ppm with the dryer (32-117 without) | 2 L/min to the exhaust; see §3.4. A dust hazard analysis first (§3.6) |
-| L | **The loop, with a 24 V blower sealed in a can and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,000-10,000** | 2-3 weeks with a leak test; after the first print | as K | as K |
+| L | **The loop, with a 24 V blower sealed in a can and a dryer** | **1.1-1.7** | **20-30 / 30-40** | **$4,500-10,000** | 2-3 weeks with a leak test; after the first print | as K | as K |
 
 Prices are $16 (industrial) and $24 (UHP) per std m³: a size-300 cylinder on E&I's Airgas contract with a month's
 rental, and the delivery and hazmat charges shared by two cylinders (§5). The sourced range is $10-30. The full table
@@ -45,8 +45,8 @@ with every column, the exact ranges and the notes is [`../out/argon/options.md`]
   test shows the sheet is back over the bed in time.
 
 **Steady use: the recirculating loop (K or L), with a dryer.**
-- It cuts a build from about 19 std m³ to 1.1-1.7 and saves about $280-430 a build, so its $4,000-10,500 of parts pay
-  back in 10-37 builds.
+- It cuts a build from about 19 std m³ to 1.1-1.7 and saves about $280-430 a build, so its $4,500-10,500 of parts pay
+  back in 10-38 builds.
 - While the layers run, 2 L/min goes to the exhaust instead of 110.
 - The parts include a 3A molecular-sieve column on the whole flow and a dew-point transmitter (§3.3). Without the
   dryer the loop holds 32-117 ppm of water, 6-23 times the 5 ppm that Al LPBF has been run at. AlSi10Mg is the alloy
@@ -129,8 +129,8 @@ Who uses what:
 - Machines with vacuum-rated chambers pump down before back-filling. FT-1's hinged lid can't, so its purge dominates
   its gas use once the loop is closed.
 
-Seven quote requests are drafted in [`quote-requests.md`](quote-requests.md): Becker, Senior, AMETEK Bison, Air Squared,
-Busch, EagleBurgmann, and KNF/Fox/Anver. **None was sent.** Each needs a person's name and a lab reply address, which
+Eight quote requests are drafted in [`quote-requests.md`](quote-requests.md): Becker, Senior, AMETEK Bison, Air
+Squared, Busch, EagleBurgmann, KNF/Fox/Anver, and a moisture transmitter from Vaisala or Michell. **None was sent.** Each needs a person's name and a lab reply address, which
 this run can't put into an outside service. Send Becker's and Senior's first.
 
 ## 3. The loop (step 2)
@@ -179,7 +179,7 @@ Edison's review), so the loop gets a dryer (`loop.md` §4):
 - A column of 3A molecular sieve takes the whole flow after the blower. 3A's pores take water and turn away argon
   and O₂. A side stream would need 13-87 L/min to hold 5 ppm, so it may as well take all of it.
 - With the dryer's outlet at 1 ppm, the box holds 2-3 ppm on the T3 (1.5-4.2 over every powder case), against
-  once-through's 4-5. The Ø40's 47 L/min holds 2-8 ppm.
+  once-through's 4-5. The Ø40's 47 L/min holds 2-9 ppm.
 - The pick is 200 mm of 8×12 mesh beads in a 6 in. (DN160) tube: 2.5 kg of sieve, 0.2 kPa at 110 L/min, and 3.1 L of
   gas that the purge now counts.
 - A build gives it 0.01-0.06 g of water, plus up to 0.3 g from the air the purge displaces. At a 5 % working capacity,
@@ -255,7 +255,8 @@ What it asks for that isn't done here (§8):
   (US20230150204A1). FT-1 needs a written procedure either way, once-through too.
 - **The filter train.** Commercial machines put a cyclone and F9 prefilters ahead of the H13 HEPA and read the drop
   across each stage (EP2992942B1). The loop has a settling trap, one HEPA stage and only the vent tee's pressure tap.
-  Next would be a differential-pressure gauge across the HEPA, then a cyclone.
+  The loop now has a gauge across the HEPA and one on the box (G11m), read by eye. Transmitters and a cyclone
+  would come next.
 - **More interlocks:**
   - valve-position switches on the HEPA's two valves;
   - the blower's current;
@@ -279,6 +280,19 @@ What it asks for that isn't done here (§8):
   It stays an open question for the dust hazard analysis.
 - **The 2.5 m/s.** It agreed: 2.5 m/s is a reasonable lowest operating point and 2.0 m/s is marginal (§4.1). It asked
   for the sheet to be mapped hot with a loaded filter.
+
+The sources these points rest on, as the review cites them:
+- Van Cauwenbergh's 2019 thesis on hydrogen pores in LPBF AlSi7Mg0.6 (no link in the review).
+- Weiss et al. 2022, [doi:10.1016/j.procir.2022.08.102](https://doi.org/10.1016/j.procir.2022.08.102): powder
+  humidity in LPBF.
+- Cadwallader 2003, [doi:10.2172/910731](https://doi.org/10.2172/910731): dust combustion safety.
+- Pack and Libowitz 1969, [doi:10.1063/1.1683961](https://doi.org/10.1063/1.1683961): a glovebox's molecular-sieve
+  purifier.
+- Patents [EP2992942B1](https://patents.google.com/patent/EP2992942B1/en),
+  [US20230150204A1](https://patents.google.com/patent/US20230150204A1/en) and
+  [US20230356330A1](https://patents.google.com/patent/US20230356330A1/en).
+
+The rest are in the review's `references.txt`.
 
 ## 4. The cheaper once-through fixes (step 3)
 
@@ -356,12 +370,13 @@ Until both exist, 2.5 m/s stands.
 
 ## 6. What this changed in the machine files (step 6)
 
-- **`parts.csv`:** G11-G11l, all at qty 0, so FT-1's totals don't change. They cover:
+- **`parts.csv`:** G11-G11m, all at qty 0, so FT-1's totals don't change. They cover:
   - the gas-tight blower, and the canned blower with its ISO-K DN100 can and feedthrough;
   - the trap, the second HEPA, the cooler, the check valves and the ball valves;
   - the switches, the blower's relay output and the tube;
   - the ejector;
-  - the dryer with its guard filter, and the dew-point transmitter.
+  - the dryer with its guard filter, the dew-point transmitter, and two pressure gauges (the box, and across the
+    HEPA).
 - **`control/`:**
   - `Config().with_loop()` adds the blower, the 2 L/min bleed and the O₂-controlled boost.
   - The new fault is GAS_FLOW_LOST.
@@ -417,7 +432,7 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_loop.py             # th
 - **From Edison's review** (§3.6):
   - a dust hazard analysis, bonding and grounding, and a written way to change the HEPA, which today's once-through
     HEPA needs too;
-  - a cyclone or prefilter, and a differential-pressure gauge across the HEPA;
+  - a cyclone or prefilter, and transmitters across each filter stage (G11m's gauges are read by eye);
   - valve-position, blower-current and cooler-temperature interlocks;
   - the stricter O₂ logic;
   - the safe-state question.
