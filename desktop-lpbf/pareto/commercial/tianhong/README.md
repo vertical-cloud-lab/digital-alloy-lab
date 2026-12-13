@@ -122,6 +122,8 @@ constants are given as published.
      build, and only if the lab doesn't need the machine before about April 2027.
    - The maker's listed US partner appears tied to Mastrex (item 2). If that partner holds the US rights the maker
      advertises, a direct order may be referred to it anyway; only the maker can say.
+   - Openness doesn't separate them yet: the maker advertises open parameters and an API for research users, and
+     Mastrex says it is writing its own control software ([section 7](#7-recommendation)).
    - The maker's $18,000 price is useful leverage with Mastrex. Since most of the $21,000 gap is duty and freight,
      ask Mastrex for its Class 1 documents and FDA accession number, not for a deep discount.
    - For DoD-funded work, FY2026 NDAA §849 rules out both, since both are made in China
@@ -368,7 +370,7 @@ study's estimates, with `commercial.py`'s 10 % contingency added on top:
 
 | Item | Low | Expected | High | Why |
 |---|---|---|---|---|
-| The maker's engineer on site to commission it (air fare, hotel, visa, service days), on top of `commercial.py`'s install line | $0 | $4,000 | $12,000 | The listings offer online support only. Low: commissioning by video |
+| The maker's engineer on site to commission it (air fare, hotel, visa, service days), on top of `commercial.py`'s install line | $0 | $4,000 | $12,000 | The listings offer online support only; LiMN says installation takes 1–3 days, and it sent three engineers from China to install two machines in Eastern Europe [limn 5, 21]. Low: commissioning by video |
 | A 60 Hz chiller and 60 Hz motors, ordered with the machine | $0 | $500 | $3,000 | China's grid is 50 Hz. Chiller makers sell 50 Hz and 60 Hz versions, chosen at order [regulatory 60, 61], and a 50 Hz single-phase motor may not start properly on 60 Hz [regulatory 62, 63] |
 | A 208-to-230 V buck-boost transformer, if CB 154's two-pole circuit is 208 V | $0 | $800 | $1,500 | A 208Y/120 V service gives 187–218 V at the outlet [regulatory 65], up to 15 % under 220 V |
 | Spares bought with the machine (windows, recoater blades, filters, seals) | $500 | $1,500 | $3,000 | No US stock or service center found for the maker |
@@ -762,6 +764,10 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
    of work in CB 154) and is off the front today.
 6. **DoD money.** FY2026 NDAA §849 bars DoD from buying AM machines made in China (see the commercial study), so
    neither option fits DoD-funded work.
+7. **Openness doesn't separate them yet.** The maker advertises an "Open API" and open process parameters for
+   research users, and its software shows editable fill parameters [limn 12, 36, 49]. Mastrex promises open slicing
+   and powder, and says it is writing its own control software [openness 87; maker 24]. If the MX100 runs the maker's
+   software unchanged, the two are equally open; question 3 below asks Mastrex.
 
 **Questions a person could put to the maker.** This study contacted no one; these are for a person to ask.
 
@@ -790,7 +796,8 @@ And to Mastrex:
 1. Which FDA accession number covers the MX100, and who filed it? If Mastrex changed the supply to 120 V or the
    control software, did it file its own report?
 2. Is the MX100's laser source under the 2-year warranty, or 1 year, as in Mastrex's earlier generic terms?
-3. Can the user edit laser power, scan speed, hatch and scan strategy, or only choose the slicer and layer?
+3. Can the user edit laser power, scan speed, hatch and scan strategy, or only choose the slicer and layer? Does the
+   MX100 run the maker's TH-3Dprint, and does it keep the maker's "Open API" and open parameter settings?
 
 ## 8. Other sellers and look-alikes
 
