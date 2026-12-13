@@ -36,8 +36,8 @@ constants are given as published.
      2026 Mastrex's site ran a WordPress theme named "hello-theme-child-swift", carried SwiftShape LX30 blocks on its
      metal-printer and FX-12 pages, and had its review widget set to sign replies "SwiftShape" [limn 52; lead 8]. So
      LiMN's one US company and Mastrex appear connected, though nothing public shows who owns what.
-   - Two things differ: weight (125 kg against 150 kg; the maker's new LM-M100D Gen.2 is 130 kg) and supply (120 V
-     against 220 V).
+   - Two things differ: weight (125 kg against 150 kg, or 180 kg in the maker's 2026 brochure; the new LM-M100D Gen.2
+     is 130 kg) and supply (120 V against 220 V).
    - Neither company says the two are the same machine. 3DPrint.com named the Tianhong model as "LM110DLite"
      [lead 4]; no such model exists [maker 31]. The repo's "LM-M100D Lite" is the right model.
    - The same check matches the MX120 to the maker's dental LM-M100D (700 × 700 × 1300 mm, 180 kg) and the MX150 to
@@ -76,9 +76,8 @@ constants are given as published.
    - No page from the maker or from Mastrex states a laser class, the viewing window's OD at 1070 nm, or the
      interlock circuit's rating. Without them, both fail safety-gate items LAS-03, LAS-07 and LAS-13 as documented.
    - No CSA listing was found for either, and UL's and Intertek's (ETL) directories couldn't be checked from the
-     runner, so the IFC §319.3.2 field evaluation applies to both. LiMN
-     says its new Gen.2 is CE certified, but for this kind of machine CE is the maker's own declaration, and OSHA
-     doesn't accept it.
+     runner, so the IFC §319.3.2 field evaluation applies to both. LiMN says its new Gen.2 is CE certified, but for
+     this kind of machine CE is the maker's own declaration, and OSHA doesn't accept it.
    - No FDA record of any kind was found: no import alert, refusal or report number. FDA publishes no lookup of
      laser product reports.
    - Bought directly, BYU becomes the importer, which the law treats as a manufacturer. Entry needs the maker's report
@@ -774,15 +773,16 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
    - For that saving the lab waits about 6 weeks longer, or 10 by ocean, with Lunar New Year in the way.
    - It becomes the importer of record, and so a manufacturer under FDA's rules, for a laser product with no known
      report.
-   - It takes a 220 V build with no published 60 Hz version, and a 1-year warranty with online support, instead of
-     a 120 V machine with US installation, training and 2 years of warranty.
+   - It takes a 220 V build with no published 60 Hz version, and a 1-year warranty with remote support (on-site
+     visits unpriced), instead of a 120 V machine with US installation, training and 2 years of warranty.
 3. **Mastrex's price is mostly import costs.** Of its $21,000 premium over the maker's one-unit price, about $8,000
    is the 40 % duty, MPF and broker, and $3,500 is air freight. That leaves about $9,500 for US delivery,
    installation, training, the second warranty year, support and margin. A direct purchase would also have to buy
    most of those, as section 3.4 does.
 4. **When buying direct would make sense.** All five must hold:
    - the maker provides an FDA accession number for the LM-M100D Lite, its Class 1 documents and a 60 Hz build;
-   - the maker sells to the lab itself, rather than referring it to its New Jersey partner (section 8);
+   - the maker sells to the lab itself, rather than referring it to the New Jersey company on LiMN's "Join Us" page
+     (section 8);
    - BYU Purchasing accepts a T/T payment to a Chinese seller;
    - the lab can wait until about April 2027 for a first print;
    - the lab accepts remote support.
@@ -794,11 +794,10 @@ writes them to `options.csv` and `out/summary.md`. On the rerun:
    of work in CB 154) and is off the front today.
 6. **DoD money.** FY2026 NDAA §849 bars DoD from buying AM machines made in China (see the commercial study), so
    neither option fits DoD-funded work.
-7. **Openness doesn't separate them yet.** The maker advertises an "Open API" and open process parameters for
-   research users, and a booth photo shows a machine-control program, presumably its own, with fill-parameter
-   fields [limn 12, 36, 49]. Mastrex promises open slicing
-   and powder, and says it is writing its own control software [openness 87; maker 24]. If the MX100 runs the maker's
-   software unchanged, the two are equally open; question 3 below asks Mastrex.
+7. **Openness doesn't separate them yet.** The maker advertises an "Open API" and open process parameters for research
+   users, and a booth photo shows a machine-control program, presumably its own, with fill-parameter fields [limn 12,
+   36, 49]. Mastrex promises open slicing and powder, and says it is writing its own control software [openness 87;
+   maker 24]. If the MX100 runs the maker's software unchanged, the two are equally open; question 3 below asks Mastrex.
 
 **Questions a person could put to the maker.** This study contacted no one; these are for a person to ask.
 
@@ -833,10 +832,9 @@ And to Mastrex:
 ## 8. Other sellers and look-alikes
 
 No seller showing a Tianhong or LiMN machine or its price was found other than Mastrex and its US distributors:
-Tech-Labs, which lists
-the MX100 and MX120 with no price [maker 38], and Ugogo3D (Boston) and NeoMetrix Technologies (Florida), which Mastrex
-named as distributors in February 2026 [shows 574]. Ugogo3D has a Mastrex page with no price, and NeoMetrix's site
-doesn't mention Mastrex [shows 583, 584].
+Tech-Labs, which lists the MX100 and MX120 with no price [maker 38], and Ugogo3D (Boston) and NeoMetrix Technologies
+(Florida), which Mastrex named as distributors in February 2026 [shows 574]. Ugogo3D has a Mastrex page with no price,
+and NeoMetrix's site doesn't mention Mastrex [shows 583, 584].
 
 - **The four companies on LiMN's "Join Us" page.** Under "We're a distributed team / We have offices and teams all
   around the worid" [sic], the page pins four companies on a world map. Lower down, it pitches partners "Exclusive
@@ -853,12 +851,11 @@ doesn't mention Mastrex [shows 583, 584].
   sign replies "SwiftShape" [limn 52; lead 8]. So in spring 2026 Mastrex's site was built from SwiftShape's shop
   setup (section 1.3); nothing public shows ownership.
 - **No other agent shows its printers.** LiMN's contact page lists service points in China only: Suzhou, Wenling,
-  Huizhou, Xi'an and Quanzhou (Jinjiang) [shows 156]. Its English export site, limn3d.com, says it publishes no
-  machine prices and quotes by configuration, and its store-locator map holds only two unrelated placeholder entries
-  [shows 166, 168, 172; limn 30]. Neither LiMN site gives a price; both offer only a quote form [limn 2, 43]. No
-  distributor was named at any show. The maker's Made-in-China profile names distributors
-  for Australia and New Zealand and for Belarus and the Czech Republic; neither shows a Tianhong printer or price
-  [prices 114, 122, 123].
+  Huizhou, Xi'an and Quanzhou (Jinjiang) [shows 156]. Its English export site, limn3d.com, says it publishes no machine
+  prices and quotes by configuration, and its store-locator map holds only two unrelated placeholder entries [shows 166,
+  168, 172; limn 30]. Neither LiMN site gives a price; both offer only a quote form [limn 2, 43]. No distributor was
+  named at any show. The maker's Made-in-China profile names distributors for Australia and New Zealand and for Belarus
+  and the Czech Republic; neither shows a Tianhong printer or price [prices 114, 122, 123].
 - **The filings mention agents but don't name them.** The 2025 annual report says the overseas dental market was
   opened "结合当地代理合作模式" ("through local agent partnerships") [prices 54]. The 2026 interim report plans
   "通过不同国家、区域经销商合作模式……构建经销商网络" ("to build a dealer network through dealers in different
