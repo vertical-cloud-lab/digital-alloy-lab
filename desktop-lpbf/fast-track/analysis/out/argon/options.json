@@ -163,21 +163,21 @@
   {
    "key": "H",
    "option": "Low flow whenever the laser is off, per layer, with real switching times (ftctl's argon_low_between_scans, added here and off by default)",
-   "argon_std_m3": "20.2-20.7",
+   "argon_std_m3": "20.4-20.8",
    "cylinders": "2.1-2.2",
-   "usd_industrial": "324-331",
-   "usd_uhp": "494-505",
-   "usd_range": "203-624",
+   "usd_industrial": "326-333",
+   "usd_uhp": "497-508",
+   "usd_range": "205-629",
    "capital": "$0 (software)",
    "lead": "a bench test of the sheet's return",
    "weeks_added": "0",
    "o2_at_bed": "<4 ppm O2 once purged; H2O 4-5 ppm",
    "safety": "all of it goes to the exhaust; a supply hose off puts up to the full flow in the room (S4 trips K4, which shuts both argon valves); nothing new to fail",
-   "machine_h": "4.1",
-   "notes": "at 110 L/min: 20.2-20.7 std m3 with a 0.3 s hold after each scan and a 0.5 s settle before the next (the full flow 86% of the build), against 23.3-23.8 as ftctl runs today; fast_track.py's count (B) assumes instant switching",
+   "machine_h": "4.4",
+   "notes": "at 110 L/min: 20.4-20.8 std m3 with a 0.3 s hold after each scan and a 0.5 s settle before the next, which make the build 6% longer (the full flow 81% of it, ARGON_LOW's 5 L/min the rest), against 23.3-23.8 as ftctl runs today; fast_track.py's count (B) assumes instant switching at 2 L/min",
    "m3": [
-    20.227898207611325,
-    20.68195979336897
+    20.377941748640293,
+    20.832003334397935
    ]
   },
   {
@@ -225,9 +225,9 @@
    "option": "Loop with a gas-tight side-channel blower (Becker VASF 2.50/2-1.AC115, 115 V)",
    "argon_std_m3": "1.1-1.7",
    "cylinders": "0.1-0.2",
-   "usd_industrial": "17-26",
-   "usd_uhp": "26-40",
-   "usd_range": "11-50",
+   "usd_industrial": "18-27",
+   "usd_uhp": "28-42",
+   "usd_range": "11-52",
    "capital": "$4,517-$10,655",
    "lead": "blower: quote (unknown); the rest 1-2 weeks",
    "weeks_added": "0 (after the first print)",
@@ -236,8 +236,8 @@
    "machine_h": "4.1",
    "notes": "helium-tested to <1e-5 mbar L/s by its maker",
    "m3": [
-    1.0716556011892573,
-    1.6550159182462443
+    1.132895479248044,
+    1.716255796305031
    ]
   },
   {
@@ -245,9 +245,9 @@
    "option": "Loop with a canned 24 V blower (Micronel U65HN in a sealed stainless can, with an after-cooler)",
    "argon_std_m3": "1.1-1.7",
    "cylinders": "0.1-0.2",
-   "usd_industrial": "17-26",
-   "usd_uhp": "26-40",
-   "usd_range": "11-50",
+   "usd_industrial": "18-27",
+   "usd_uhp": "28-42",
+   "usd_range": "11-52",
    "capital": "$4,352-$10,333",
    "lead": "2-3 weeks with a leak test (estimate)",
    "weeks_added": "0 (after the first print)",
@@ -256,8 +256,8 @@
    "machine_h": "4.1",
    "notes": "tightness is the can's: leak-test it before use",
    "m3": [
-    1.0716556011892573,
-    1.6550159182462443
+    1.132895479248044,
+    1.716255796305031
    ]
   }
  ],
@@ -388,7 +388,7 @@
   }
  ],
  "q20": 88.0,
- "switch_share": 0.8615384615384616,
+ "switch_share": 0.8115942028985508,
  "h_today": [
   23.330926332721006,
   23.78498791847865
@@ -416,8 +416,8 @@
    8.894283816872065
   ],
   "loop": [
-   1.0716556011892573,
-   1.6550159182462443
+   1.132895479248044,
+   1.716255796305031
   ],
   "ejector": [
    2.949756411649633,

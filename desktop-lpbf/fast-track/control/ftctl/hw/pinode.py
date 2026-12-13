@@ -11,8 +11,8 @@ which the pin map below avoids. Two AutomationDirect SOLO SL4848-VR-D PID contro
 0x1000 (read only; 0x8002-0x8007 = sensor errors), SV at 0x1001 in 0.1 C, written only with P3-12 CoSH = ON (SOLO user
 manual). Stopping a zone writes SV = 0 C (no unconfirmed run/stop register is used); K1 cuts the heater supply anyway.
 
-Watchdog: if the PC sends nothing for watchdog_s, the node drops HEAT_EN (K1), the vibrator and the LEDs on its own.
-Argon is left as it is: inert gas over hot powder is the safe state.
+Watchdog: if the PC sends nothing for watchdog_s, the node drops HEAT_EN (K1), the vibrator, the LEDs and the loop's
+blower (#426) on its own. Argon is left as it is: inert gas over hot powder is the safe state.
 """
 from __future__ import annotations
 
@@ -118,7 +118,7 @@ class PiIoNode(IoNode):
     def _watchdog(self):
         while not self._stop.wait(0.2):
             if time.monotonic() - self.last_request > self.watchdog_s and not self.tripped:
-                for n in ("HEAT_EN", "VIBRATOR", "LEDS"):
+                for n in ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER"):     # BLOWER: #426, the loop at rest
                     self.outs[n].off()
                 self.tripped = True
 

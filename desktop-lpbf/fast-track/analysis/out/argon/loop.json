@@ -4315,11 +4315,11 @@
   },
   {
    "bed": "T3",
-   "mode": "loop, 1 L/min bleed, 5% of the build at the 20 L/min boost",
+   "mode": "loop, 1 L/min bleed, and the 20 L/min boost 5% of the time",
    "purge_m3": "0.46-1.15",
-   "build_m3": "0.48",
-   "cool_m3": "0.05",
-   "total_std_m3_Provo": "0.83-1.42"
+   "build_m3": "0.49",
+   "cool_m3": "0.10",
+   "total_std_m3_Provo": "0.88-1.47"
   },
   {
    "bed": "T3",
@@ -4331,11 +4331,11 @@
   },
   {
    "bed": "T3",
-   "mode": "loop, 2 L/min bleed, 5% of the build at the 20 L/min boost",
+   "mode": "loop, 2 L/min bleed, and the 20 L/min boost 5% of the time",
    "purge_m3": "0.46-1.15",
-   "build_m3": "0.71",
-   "cool_m3": "0.10",
-   "total_std_m3_Provo": "1.07-1.66"
+   "build_m3": "0.74",
+   "cool_m3": "0.14",
+   "total_std_m3_Provo": "1.13-1.72"
   },
   {
    "bed": "T3",
@@ -4347,11 +4347,11 @@
   },
   {
    "bed": "T3",
-   "mode": "loop, 5 L/min bleed, 5% of the build at the 20 L/min boost",
+   "mode": "loop, 5 L/min bleed, and the 20 L/min boost 5% of the time",
    "purge_m3": "0.46-1.15",
-   "build_m3": "1.41",
-   "cool_m3": "0.24",
-   "total_std_m3_Provo": "1.78-2.37"
+   "build_m3": "1.48",
+   "cool_m3": "0.29",
+   "total_std_m3_Provo": "1.88-2.46"
   },
   {
    "bed": "D40",
@@ -4371,11 +4371,11 @@
   },
   {
    "bed": "D40",
-   "mode": "loop, 1 L/min bleed, 5% of the build at the 20 L/min boost",
+   "mode": "loop, 1 L/min bleed, and the 20 L/min boost 5% of the time",
    "purge_m3": "0.46-1.15",
-   "build_m3": "0.48",
-   "cool_m3": "0.05",
-   "total_std_m3_Provo": "0.83-1.42"
+   "build_m3": "0.49",
+   "cool_m3": "0.10",
+   "total_std_m3_Provo": "0.88-1.47"
   },
   {
    "bed": "D40",
@@ -4387,11 +4387,11 @@
   },
   {
    "bed": "D40",
-   "mode": "loop, 2 L/min bleed, 5% of the build at the 20 L/min boost",
+   "mode": "loop, 2 L/min bleed, and the 20 L/min boost 5% of the time",
    "purge_m3": "0.46-1.15",
-   "build_m3": "0.71",
-   "cool_m3": "0.10",
-   "total_std_m3_Provo": "1.07-1.66"
+   "build_m3": "0.74",
+   "cool_m3": "0.14",
+   "total_std_m3_Provo": "1.13-1.72"
   },
   {
    "bed": "D40",
@@ -4403,11 +4403,11 @@
   },
   {
    "bed": "D40",
-   "mode": "loop, 5 L/min bleed, 5% of the build at the 20 L/min boost",
+   "mode": "loop, 5 L/min bleed, and the 20 L/min boost 5% of the time",
    "purge_m3": "0.46-1.15",
-   "build_m3": "1.41",
-   "cool_m3": "0.24",
-   "total_std_m3_Provo": "1.78-2.37"
+   "build_m3": "1.48",
+   "cool_m3": "0.29",
+   "total_std_m3_Provo": "1.88-2.46"
   }
  ],
  "blocked_vent_rise_mbar_s_at_2Lpm": 0.9462534722031838

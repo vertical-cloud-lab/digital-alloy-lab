@@ -283,9 +283,9 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
     passive and pass about 119 L/min under +20 mbar.
   - A build takes about 15 std m³ of argon at 86 L/min, 1.6 size-300 cylinders: two on a manifold (G2b), or a 180 L
     liquid cylinder for about nine builds. At PR 397's 110 L/min it is 20–24 std m³, depending on whether `ftctl`
-    drops the flow between scans: a third cylinder to swap in. At 86 L/min that is about $240 of industrial argon a
-    build on a university Airgas contract, or $370 UHP ($150–460 at the sourced $10–30 per std m³; issue 426,
-    [`analysis/argon/`](analysis/argon/README.md)). A recirculating loop would cut a build to 1–1.6 std m³.
+    drops the flow between scans: a third cylinder to swap in. At 86 L/min that is about $240–250 of industrial argon a
+    build on a university Airgas contract, or $360–370 UHP ($150–460 at the sourced $10–30 per std m³; issue 426,
+    [`analysis/argon/`](analysis/argon/README.md)). A recirculating loop would cut a build to 1.1–1.7 std m³.
 
 - **Heat** ([`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), `ft_thermal.py --bed t3`, CalculiX-checked
   FE of the T3 bed with its nozzle and collector and 86 L/min through them):

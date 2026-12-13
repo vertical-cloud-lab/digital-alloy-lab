@@ -156,7 +156,7 @@ Make-up flow (L/min) for each O2 target:
 
 ## 4. Water: what the loop keeps that once-through flushes
 
-150 g of powder in the box (vacuum-and-purge.md) giving up its water evenly over a 4.1 h T3 build, plus the gasket's permeation and the walls and the HEPA element ({'gasket': (0.0109, 0.0545), 'walls_and_hepa': (0.005, 0.05)}), mL/min. Once-through at 110 L/min would hold the same sources to 5-6 ppm (150 ppm powder).
+150 g of powder in the box (vacuum-and-purge.md) giving up its water evenly over a 4.1 h T3 build, plus the gasket's permeation and the walls and the HEPA element ({'gasket': (0.0109, 0.0545), 'walls_and_hepa': (0.005, 0.05)}), mL/min. Once-through at 110 L/min would hold the same sources to 4-5 ppm (dried powder to powder as received).
 
 | makeup_Lpm | powder_ppm_by_mass | H2O_ppm | frost_point_C |
 |---|---|---|---|
@@ -173,7 +173,7 @@ Make-up flow (L/min) for each O2 target:
 | 5.0 | 150.0 | 31-49 | -53.1 to -49.4 |
 | 5.0 | 300.0 | 56-74 | -48.3 to -46.0 |
 
-The powder sets the water, as vacuum-and-purge.md found. A bleed of 2 L/min with dried powder (50 ppm by mass) holds about -50 °C; powder as received about -45 to -40 °C. That is 6-36 times the 5 ppm that Al LPBF has been run at, and AlSi10Mg is the alloy most prone to hydrogen porosity (Edison's review, desktop-lpbf/edison/ft-argon-loop-review/answer.md §2). So the loop gets a dryer:
+The powder sets the water, as vacuum-and-purge.md found. A bleed of 2 L/min with dried powder (50 ppm by mass) holds about -50 °C; powder as received about -45 to -40 °C. That is 6-23 times the 5 ppm that Al LPBF has been run at (humid powder, 300 ppm: up to 36), and AlSi10Mg is the alloy most prone to hydrogen porosity (Edison's review, desktop-lpbf/edison/ft-argon-loop-review/answer.md §2). So the loop gets a dryer:
 
 ### The dryer
 
@@ -188,7 +188,7 @@ A column of 3A molecular sieve on the blower's outlet, after its check valve, th
 | D40 | 47.3 | 150.0 | 3.1-4.9 | 4.0-5.8 | 5.0-6.8 | -69.9 to -64.4 |
 | D40 | 47.3 | 300.0 | 5.7-7.6 | 6.6-8.5 | 7.6-9.5 | -65.7 to -62.0 |
 
-Once-through at 110 L/min holds 3.7-7.0 ppm for the same sources. A side stream at a 1 ppm outlet would need 13-87 L/min to hold 5 ppm (dried powder to humid powder), so the dryer takes the whole flow.
+Once-through at 110 L/min holds 3.5-6.2 ppm for the same sources. A side stream at a 1 ppm outlet would need 13-87 L/min to hold 5 ppm (dried powder to humid powder), so the dryer takes the whole flow.
 
 Columns (Ergun, argon at fast_track's density, random-packed beads; the gas volume counts the voids, the beads' macropores at 30% of their volume, and 60 mm of free bore):
 
@@ -207,24 +207,24 @@ Columns (Ergun, argon at fast_track's density, random-packed beads; the gas volu
 
 ## 5. Argon a build
 
-The 4.1 h build of PR 339 §10.2 on both beds (the Ø40's real builds are shorter: scale the build column), box m3 at +10 mbar and 25 C, and the total in standard m3 at Provo (x0.844). The loop's gas is the box's 23.5 L plus 6.7 L of loop, purged once-through to 100 ppm at the repo's 2-5x mixing penalty; the cool-down runs on the bleed.
+The 4.1 h build of PR 339 §10.2 on both beds (the Ø40's real builds are shorter: scale the build column), box m3 at +10 mbar and 25 C, and the total in standard m3 at Provo (x0.844). The loop's gas is the box's 23.5 L plus 6.7 L of loop, purged once-through to 100 ppm at the repo's 2-5x mixing penalty. The bleed runs through the build and the cool-down, and the boost on top of it when O2 runs high (ftctl runs the make-up until the vent).
 
 | bed | mode | purge_m3 | build_m3 | cool_m3 | total_std_m3_Provo |
 |---|---|---|---|---|---|
 | T3 | once-through at 110 L/min | 0.36-0.90 | 21.75 | 0.24 | 18.85-19.30 |
 | T3 | loop, 1 L/min bleed | 0.46-1.15 | 0.25 | 0.05 | 0.64-1.22 |
-| T3 | loop, 1 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 0.48 | 0.05 | 0.83-1.42 |
+| T3 | loop, 1 L/min bleed, and the 20 L/min boost 5% of the time | 0.46-1.15 | 0.49 | 0.10 | 0.88-1.47 |
 | T3 | loop, 2 L/min bleed | 0.46-1.15 | 0.49 | 0.10 | 0.88-1.47 |
-| T3 | loop, 2 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 0.71 | 0.10 | 1.07-1.66 |
+| T3 | loop, 2 L/min bleed, and the 20 L/min boost 5% of the time | 0.46-1.15 | 0.74 | 0.14 | 1.13-1.72 |
 | T3 | loop, 5 L/min bleed | 0.46-1.15 | 1.23 | 0.24 | 1.63-2.21 |
-| T3 | loop, 5 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 1.41 | 0.24 | 1.78-2.37 |
+| T3 | loop, 5 L/min bleed, and the 20 L/min boost 5% of the time | 0.46-1.15 | 1.48 | 0.29 | 1.88-2.46 |
 | D40 | once-through at 47.3 L/min | 0.36-0.90 | 9.41 | 0.24 | 8.44-8.89 |
 | D40 | loop, 1 L/min bleed | 0.46-1.15 | 0.25 | 0.05 | 0.64-1.22 |
-| D40 | loop, 1 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 0.48 | 0.05 | 0.83-1.42 |
+| D40 | loop, 1 L/min bleed, and the 20 L/min boost 5% of the time | 0.46-1.15 | 0.49 | 0.10 | 0.88-1.47 |
 | D40 | loop, 2 L/min bleed | 0.46-1.15 | 0.49 | 0.10 | 0.88-1.47 |
-| D40 | loop, 2 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 0.71 | 0.10 | 1.07-1.66 |
+| D40 | loop, 2 L/min bleed, and the 20 L/min boost 5% of the time | 0.46-1.15 | 0.74 | 0.14 | 1.13-1.72 |
 | D40 | loop, 5 L/min bleed | 0.46-1.15 | 1.23 | 0.24 | 1.63-2.21 |
-| D40 | loop, 5 L/min bleed, 5% of the build at the 20 L/min boost | 0.46-1.15 | 1.41 | 0.24 | 1.78-2.37 |
+| D40 | loop, 5 L/min bleed, and the 20 L/min boost 5% of the time | 0.46-1.15 | 1.48 | 0.29 | 1.88-2.46 |
 
 ## 6. What fails safe
 
@@ -232,9 +232,9 @@ The laser's hard-wired chain, the O2 interlock (O2_HIGH), the passive relief (E6
 
 | Failure | What happens | Detected by | Safe state |
 |---|---|---|---|
-| The blower stops (power, its own thermal cut-out, a fault) | The sheet over the bed stops within a second; the box holds its pressure on the bleed; nothing vents into the room | a differential-pressure switch across the nozzle (LOOP_FLOW_OK) -> GAS_FLOW_LOST: the scan stops at once; the window's 55/65 °C software limits and its 75 °C switches stay the backstop for a fouled window | laser off, blower off, the bleed on, the box static at the vent's pressure |
+| The blower stops (power, its own thermal cut-out, a fault) | The sheet over the bed stops within a second; the box holds its pressure on the bleed; nothing vents into the room | a differential-pressure switch across the nozzle (LOOP_FLOW_OK) -> GAS_FLOW_LOST: the scan stops at once; the window's 55/65 °C software limits and its 75 °C switches stay the backstop for a fouled window | laser off, blower off, the boost shut and the bleed on, the box static at the vent's pressure |
 | A hose comes off on the supply side (blower to nozzle) | The blower blows the loop's gas into the room until it stops: the loop holds about 30 L, and the bleed is 2 L/min (once-through sends 110 L/min into the hood all build); the box falls to the room's pressure and air diffuses in | LOOP_FLOW_OK drops, and BOX_P_OK opens as the box falls under +2 mbar, which also stops the blower in hardware (it is in the blower relay's coil) -> GAS_FLOW_LOST; O2_HIGH if O2 rises first | as above; the room O2 monitor (S4) and K4 stay as they are |
-| A hose comes off on the return side (box to blower) | The blower draws room air into the nozzle: O2 climbs at the box's turnover, 30 L at 110 L/min, about 16 s | the % O2 transmitter (G6) on the return, 15 s t90 -> O2_HIGH (> 1500 ppm while scanning); the loop also fails LOOP_FLOW_OK if the hose is upstream of the HEPA's pressure tap | laser off and the blower off; the HEPA's two valves closed by hand before anyone opens the loop (its condensate meets air only through the loose end) |
+| A hose comes off on the return side (box to blower) | The blower draws room air into the nozzle: O2 climbs at the box's turnover, 30 L at 110 L/min, about 16 s | before the HEPA, the box falls under +2 mbar and BOX_P_OK stops the blower in hardware. Between the HEPA and the blower, the box stays at about +8-11 mbar (§1's return drop) and the nozzle's flow holds, so neither switch sees it: the trace O2 cell does (O2_HIGH over 1500 ppm with the blower on after the purge, scanning or not; ftctl) | laser off and the blower off; the HEPA's two valves closed by hand before anyone opens the loop (its condensate meets air only through the loose end) |
 | The supply is blocked (a valve shut, the nozzle's face clogged) | The blower pulls the box down through the return: a hinged lid can't hold a vacuum, so air comes in at the gasket | a box pressure switch (BOX_P_OK, opens below +2 mbar) in series with the blower's relay, so it stops even if the software hangs; GAS_FLOW_LOST | blower off by hardware; the bleed refills the box |
 | The return is blocked (the HEPA clogs, a valve shut) | The flow over the bed stops; the blower pulls its inlet below the room's pressure and pumps the bleed into the box, which can no longer vent (the vent is past the blockage): the box rises at the bleed's rate | LOOP_FLOW_OK; a gauge across the HEPA housings (G11m, read by eye) shows the loading: change the element at twice its clean drop | the relief (E6) passes anything over +20 mbar, as now |
 | The make-up valve fails open | Argon at the bleed's needle valve, or at the purge flow if the boost sticks, leaves through the vent's check valve into the hood | the vent's own flow (a rotameter on it) or the cylinder's pressure | harmless: the box stays at the vent's pressure; the relief takes a blocked vent |

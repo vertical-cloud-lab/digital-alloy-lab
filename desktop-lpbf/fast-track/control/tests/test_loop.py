@@ -6,6 +6,7 @@ pressure switch and K4 stop the blower on their own (they are in its relay's coi
 import numpy as np
 
 from ftctl.config import Config
+from ftctl.faults import Code, Fault
 from ftctl.logger import read_h5
 
 
@@ -18,13 +19,15 @@ def loop_cfg(floor_ppm=1.0):
 
 
 def build_rate(r, n):
-    """Run n layers (no cool-down) and return the argon used while the layers ran, in L/min, and the summary."""
+    """Run n layers (no cool-down) and return the argon used while the layers ran, in L/min, and the summary. r.end
+    holds the outputs as the last layer ends: run(finish=False) then puts the loop at rest."""
     rec, orig = {}, r.sup.build
 
     def build(layers):
         rec["a0"], rec["t0"] = r.w.argon_used_L, r.clock.now()
         orig(layers)
         rec["a1"], rec["t1"] = r.w.argon_used_L, r.clock.now()
+        r.end = dict(out=dict(r.m.io.out), running=r.w.blower_running)
     r.sup.build = build
     s = r.run(n, finish=False)
     assert s["result"] == "complete", s["fault"]
@@ -56,8 +59,10 @@ def test_loop_build_runs_on_the_bleed(rig):
     after = (r.w.argon_used_L - a0) / ((r.clock.now() - t0) / 60.0)
     assert abs(after - g.bleed_Lpm) < 0.05          # then the bleed alone: a tight box holds ~15 ppm on it
     assert after < 0.2 * once and rate < once        # once-through: the 27 L/min sheet, 5 L/min in the dwells
-    assert r.m.io.out["BLOWER"] and r.w.blower_running and not r.m.io.out["ARGON"]
+    assert r.end["out"]["BLOWER"] and r.end["running"] and not r.end["out"]["ARGON"]
     assert s["layers_done"] == 30
+    io = r.m.io.out                                  # left hot: nobody watches the loop, so it rests on the bleed
+    assert not io["BLOWER"] and not io["ARGON"] and io["ARGON_LOW"] and not r.sup._makeup
     assert not [e for e in r.log.events if e["kind"] == "warning" and e["code"] in ("LOOP_FLOW", "BOOST_LONG",
                                                                                    "H2O_HIGH", "H2O_SIGNAL")]
     assert r.w.h2o < 5.0                                 # the dryer holds the powder's water to a few ppm
@@ -81,7 +86,7 @@ def test_leaky_box_holds_on_the_boost(rig):
     r = rig(loop_cfg(floor_ppm=150.0))
     rate, s = build_rate(r, 12)
     g = r.cfg.gas
-    assert r.m.io.out["ARGON"]
+    assert r.end["out"]["ARGON"]
     assert abs(rate - (g.purge_flow_Lpm + g.bleed_Lpm)) < 0.5
     h = read_h5(s["files"]["hdf5"])
     assert np.nanmax(h["layers"]["o2_ppm_scan_start"]) < g.o2_start_ppm
@@ -196,6 +201,82 @@ def test_room_o2_low_stops_the_blower_and_the_argon(rig):
     assert not io["BLOWER"] and not io["ARGON"] and not io["ARGON_LOW"]
 
 
+def test_air_drawn_in_between_scans_stops_the_blower(rig):
+    # a hose off between the HEPA's tee and the blower: the box stays above +2 mbar and the nozzle's flow holds, so
+    # neither switch sees it, while the blower pumps room air over the bed. O2 over the trip stops it between scans too
+    r = rig(loop_cfg())
+
+    def after_the_scan(w):
+        w.at(w.clock.now() + w.list_dur + 0.2, lambda w2: setattr(w2, "suction_open", True))
+    r.w.on_layer(3, after_the_scan)
+    r.run(8, finish=False)
+    r.assert_safe()
+    f = r.summary["fault"]
+    assert f["code"] == "O2_HIGH" and "blower" in f["message"]
+    assert [x["complete"] for x in r.log.layers if x["layer"] == 3] == [1.0]      # caught after layer 3's scan
+    io = r.m.io.out
+    assert not io["BLOWER"] and not io["ARGON"] and io["ARGON_LOW"]                # at rest on the bleed
+    r.clock.sleep(0.5)
+    assert not r.w.blower_running
+
+
+def test_a_fault_before_the_purge_leaves_the_valves_shut(rig):
+    # the safe stop opens the bleed only once the purge has handed over: before it, the box is still air, and argon
+    # into it would only make a box someone may open to fix the recipe
+    r = rig(loop_cfg())
+
+    def bad(layers):
+        raise Fault(Code.FIELD_LIMIT, "recipe outside the field (injected)", r.clock.now())
+    r.sup.check_recipe = bad
+    r.run(4, finish=False)
+    assert r.summary["fault"]["code"] == "FIELD_LIMIT"
+    assert not any(r.m.io.out.values())
+
+
+def test_a_fault_in_the_vent_leaves_the_bleed_shut(rig):
+    r = rig(loop_cfg())
+    orig = r.sup.set_out
+
+    def set_out(name, on):
+        orig(name, on)
+        if name == "VENT" and on:
+            r.sup.request_stop(graceful=False)
+    r.sup.set_out = set_out
+    r.run(6)
+    assert r.summary["fault"]["code"] == "OPERATOR_STOP"
+    io = r.m.io.out
+    assert io["VENT"] and not io["ARGON"] and not io["ARGON_LOW"] and not io["BLOWER"]
+
+
+def test_the_cool_down_keeps_the_make_up(rig):
+    # the blower stops for the cool-down, but the bleed and the boost hold O2 until the vent: a leaky box (the sim's
+    # default floor, ~2,000 ppm on the bleed alone) reaches the vent near the boost's band, not at ~1,400 ppm
+    seen = {}
+
+    def run(cfg):
+        r = rig(cfg)
+        orig = r.sup.set_out
+
+        def set_out(name, on):
+            if name == "VENT" and on:
+                seen.update(o2=r.w.o2, blower=r.m.io.out["BLOWER"])
+            orig(name, on)
+        r.sup.set_out = set_out
+        r.run(6)
+        return r
+    r = run(loop_cfg(floor_ppm=150.0))
+    assert r.summary["result"] == "complete", r.summary["fault"]
+    assert seen["o2"] < 3 * r.cfg.gas.boost_on_ppm and not seen["blower"]
+    io = r.m.io.out
+    assert io["VENT"] and not io["ARGON"] and not io["ARGON_LOW"] and not r.sup._makeup
+    cfg = loop_cfg()
+    cfg.vent_after_build = False                     # no vent: nobody watches the loop, so it rests on the bleed
+    r = rig(cfg)
+    r.run(6)
+    io = r.m.io.out
+    assert not io["BLOWER"] and not io["ARGON"] and io["ARGON_LOW"] and not r.sup._makeup
+
+
 def test_blower_stops_without_the_supervisor(program, tmp_path):
     """The hardware alone, nobody watching: K4 (the room O2 alarm) and the box pressure switch are in the blower
     relay's coil, so either stops the blower with its relay still on, and it runs again once both close."""
@@ -239,3 +320,15 @@ def test_once_through_low_flow_between_scans(rig):
     assert low < 0.8 * base
     assert s["layers_done"] == 12
     assert not r.m.io.out["BLOWER"]                  # no loop: the blower output is never used
+
+
+def test_a_hold_on_low_flow_recovers_on_the_full_flow(rig):
+    # a leaky box (450 ppm at the build flow) drifts over the start threshold on the low flow between scans: the hold
+    # turns the full flow back on, or it never gets back under it (O2_TIMEOUT at layer 15 before this was fixed)
+    cfg = Config()
+    cfg.gas.floor_ppm = 450.0
+    cfg.argon_low_between_scans = True
+    r = rig(cfg)
+    s = r.run(30, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    assert sum(1 for x in r.log.layers if x["hold_s"] > 0) >= 1

@@ -158,11 +158,13 @@ T = ft.T3_BUILD_H
 RECOAT_S = 2.6                # s a layer with the laser off: the recoat (control/README.md §7)
 LAYER_S = RECOAT_S / (1 - ft.T3_LASING)    # 13 s a T3 layer if the laser is on 80 % of it
 HOLD_S, SETTLE_S = 0.3, 0.5   # per-layer switching: full flow kept 0.3 s after the scan (the plume), and back on
-                              # 0.5 s before the next (ftctl's flow_settle_s is 2.0 s; estimate)
+                              # 0.5 s before the next (ftctl's scan_hold_s and layer_settle_s: waits it adds to each
+                              # layer, not time taken out of the recoat; estimates)
+LOW_LPM = 5.0                 # ftctl's ARGON_LOW once-through (Gas.idle_flow_Lpm), which row H switches to
 
 
-def once_through(q, full_share=ft.T3_LASING, runs=1, build_h=T):
-    d = L.once_through_per_build(q, build_h=build_h, lasing=full_share)
+def once_through(q, full_share=ft.T3_LASING, runs=1, build_h=T, low_lpm=ft.T3_DWELL_LPM):
+    d = L.once_through_per_build(q, build_h=build_h, lasing=full_share, dwell_lpm=low_lpm)
     return [x * STD * runs for x in d["total"]]
 
 
@@ -255,7 +257,8 @@ def build():
     along = bar_along_3d(rows)
     a29 = next(a for a in along if "w29" in a["case"])
     q20 = RUN_BASE * 2.0 / V_TARGET
-    switch_share = ft.T3_LASING + (HOLD_S + SETTLE_S) / LAYER_S
+    extra = (HOLD_S + SETTLE_S) / LAYER_S                 # each layer gets this much longer with the switching
+    switch_share = (ft.T3_LASING + extra) / (1 + extra)   # the full flow's share of that longer build
     ej = [q / STD for q in EJECTOR_MAKEUP_STD["T3"]]
     cap_b = capital({**LOOP_COMMON, **LOOP_BLOWER["gas-tight side-channel (Becker VASF)"]})
     cap_c = capital({**LOOP_COMMON, **LOOP_BLOWER["canned 24 V blower (Micronel U65HN)"]})
@@ -326,14 +329,15 @@ def build():
         "three runs", along_m3, "about $300 (a new stack)", "about 1 week", "0 (not for the first print)", o2_once,
         once_safety, f"3D peak {rng(*a29['tau_at_run'], '{:.3f}')} Pa: at the lift threshold; three runs, a new plate "
         "layout", hours=along_h)
-    h_on = once_through(RUN_BASE, full_share=switch_share)
+    h_on = once_through(RUN_BASE, full_share=switch_share, build_h=T * (1 + extra), low_lpm=LOW_LPM)
     h_off = once_through(RUN_BASE, full_share=1.0)
     add("H", "Low flow whenever the laser is off, per layer, with real switching times (ftctl's "
         "argon_low_between_scans, added here and off by default)", h_on, "$0 (software)",
         "a bench test of the sheet's return", "0", o2_once, once_safety,
         f"at {RUN_BASE:g} L/min: {rng(*h_on)} std m3 with a 0.3 s hold after each scan and a 0.5 s settle before "
-        f"the next (the full flow {switch_share:.0%} of the build), against {rng(*h_off)} as ftctl runs today; "
-        "fast_track.py's count (B) assumes instant switching")
+        f"the next, which make the build {extra:.0%} longer (the full flow {switch_share:.0%} of it, ARGON_LOW's "
+        f"{LOW_LPM:g} L/min the rest), against {rng(*h_off)} as ftctl runs today; fast_track.py's count (B) assumes "
+        f"instant switching at {ft.T3_DWELL_LPM:g} L/min", hours=T * (1 + extra))
     liq = "; ".join(f"{usd(liquid_per_build(sum(base110) / 2, n))} at {n} builds a month" for n in BUILDS_A_MONTH)
     add("I", f"B from a 180 L liquid cylinder (industrial, rented)", base110, "$0 (rented)",
         "about 1 week (supplier); EHS O2-deficiency review", "0 if ordered now", o2_once,
@@ -450,7 +454,7 @@ def recommendation(b):
             "or prepurified argon through BYU Purchasing rather "
             "than UHP at retail (the University of Utah's stockroom pays Airgas about $10/std m³ for industrial, "
             "UT-01). Don't cut the 4 mm slot (row D): it saves "
-            f"{rng(o['B']['m3'][0] - o['D']['m3'][1], o['B']['m3'][1] - o['D']['m3'][0], '{:.1f}')} std m³ a build, "
+            f"{rng(*sorted(o['B']['m3'][i] - o['D']['m3'][i] for i in (0, 1)), '{:.1f}')} std m³ a build, "
             f"but its peak shear ({rng(*b['h4']['tau_3d'], '{:.3f}')} Pa) leaves under 10 % to the 0.118 Pa lift "
             "threshold, and a slot cut 0.5 mm narrow (PR 397's tolerance study) crosses it. Fix the controller's "
             "count either way: today ftctl runs the full flow through every recoat (row A'), and fast_track.py's "

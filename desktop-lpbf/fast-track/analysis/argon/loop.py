@@ -363,12 +363,12 @@ def frost_point_C(ppm, p_kpa=ft.P_PROVO_KPA + 1.0):
 # --------------------------------------------------------------------------------------------------
 def argon_per_build(q_mu_lpm, gas_L, build_h, cool_h=ft.COOL_H, boost_share=0.0, boost_lpm=ft.PURGE_LPM):
     """Box m3 a build with the loop: the once-through purge of box + loop to 100 ppm (purge(), its mixing penalty),
-    the make-up bleed all build (plus boost_share of the build at the purge flow, when O2 runs high), and the bleed
-    through the cool-down."""
+    then the make-up through the build and the cool-down: the bleed all the time, and the boost at the purge flow on
+    top of it for boost_share of the time, when O2 runs high (as ftctl runs them)."""
     n = math.log(ft.AIR_O2_PPM / 100)
     purge = [n * gas_L * k / 1000 for k in ft.MIXING_PENALTY]
-    build = build_h * 60 * (q_mu_lpm * (1 - boost_share) + boost_lpm * boost_share) / 1000
-    cool = cool_h * 60 * q_mu_lpm / 1000
+    build = build_h * 60 * (q_mu_lpm + boost_lpm * boost_share) / 1000
+    cool = cool_h * 60 * (q_mu_lpm + boost_lpm * boost_share) / 1000
     return dict(purge=purge, build=build, cool=cool, total=[p + build + cool for p in purge])
 
 
@@ -389,7 +389,7 @@ FAILURES = [
      "The sheet over the bed stops within a second; the box holds its pressure on the bleed; nothing vents into the room",
      "a differential-pressure switch across the nozzle (LOOP_FLOW_OK) -> GAS_FLOW_LOST: the scan stops at once; the "
      "window's 55/65 °C software limits and its 75 °C switches stay the backstop for a fouled window",
-     "laser off, blower off, the bleed on, the box static at the vent's pressure"),
+     "laser off, blower off, the boost shut and the bleed on, the box static at the vent's pressure"),
     ("A hose comes off on the supply side (blower to nozzle)",
      "The blower blows the loop's gas into the room until it stops: the loop holds about {inv:.0f} L, and the bleed is "
      "2 L/min (once-through sends 110 L/min into the hood all build); the box falls to the room's pressure and air "
@@ -400,8 +400,10 @@ FAILURES = [
     ("A hose comes off on the return side (box to blower)",
      "The blower draws room air into the nozzle: O2 climbs at the box's turnover, {inv:.0f} L at 110 L/min, about "
      "{turn:.0f} s",
-     "the % O2 transmitter (G6) on the return, 15 s t90 -> O2_HIGH (> 1500 ppm while scanning); the loop also fails "
-     "LOOP_FLOW_OK if the hose is upstream of the HEPA's pressure tap",
+     "before the HEPA, the box falls under +2 mbar and BOX_P_OK stops the blower in hardware. Between the HEPA and "
+     "the blower, the box stays at about +{ret} mbar (§1's return drop) and the nozzle's flow holds, so neither "
+     "switch sees it: the trace O2 cell does (O2_HIGH over 1500 ppm with the blower on after the purge, scanning or "
+     "not; ftctl)",
      "laser off and the blower off; the HEPA's two valves closed by hand before anyone opens the loop (its condensate "
      "meets air only through the loose end)"),
     ("The supply is blocked (a valve shut, the nozzle's face clogged)",
@@ -500,7 +502,7 @@ def dryer_section(res, run_c, run_l, spec, top):
                         out_ppm=DRYER_OUT_PPM,
                         canned_blower=dict(heat_W=[round(h, 1) for h in heat], out_C=[round(t, 1) for t in t_can],
                                            after_cooler_C=[round(t, 1) for t in t_ac], after_cooler_Pa=round(dp_ac)))
-    once = water(RUN["T3"] * ft.T3_LASING, ft.T3_BUILD_H)
+    once = water(RUN["T3"], ft.T3_BUILD_H)
     return [
         "### The dryer", "",
         "A column of 3A molecular sieve on the blower's outlet, after its check valve, then a guard filter that keeps "
@@ -509,7 +511,7 @@ def dryer_section(res, run_c, run_l, spec, top):
         f"2 L/min bleed carrying the rest out, for the review's dryer outlets of {DRYER_OUT_PPM[0]:g}, "
         f"{DRYER_OUT_PPM[1]:g} and {DRYER_OUT_PPM[2]:g} ppm (Pack 1969: under 0.1 ppm at best, 1-2 ppm in service):", "",
         md_table(rows, list(rows[0])), "",
-        f"Once-through at 110 L/min holds {min(once[50.0]):.1f}-{max(once[300.0]):.1f} ppm for the same sources. A "
+        f"Once-through at {RUN['T3']:g} L/min holds {min(once[50.0]):.1f}-{max(once[300.0]):.1f} ppm for the same sources. A "
         f"side stream at a 1 ppm outlet would need {side[0]:.0f}-{side[1]:.0f} L/min to hold {H2O_REF_PPM:g} ppm (dried "
         "powder to humid powder), so the dryer takes the whole flow.", "",
         "Columns (Ergun, argon at fast_track's density, random-packed beads; the gas volume counts the voids, the "
@@ -662,18 +664,20 @@ def main():
             wt.append(dict(makeup_Lpm=q_mu, powder_ppm_by_mass=ppm_m, H2O_ppm=f"{lo:.0f}-{hi:.0f}",
                            frost_point_C=f"{frost_point_C(lo)} to {frost_point_C(hi)}"))
     res["water"] = wt
-    once = water(RUN["T3"] * ft.T3_LASING, ft.T3_BUILD_H)
+    once = water(RUN["T3"], ft.T3_BUILD_H)
+    w2 = water(2.0, ft.T3_BUILD_H)
     L += ["## 4. Water: what the loop keeps that once-through flushes", "",
           f"{POWDER_G:g} g of powder in the box (vacuum-and-purge.md) giving up its water evenly over a "
           f"{ft.T3_BUILD_H} h T3 build, plus the gasket's permeation and the walls and the HEPA element "
-          f"({H2O_OTHER_ML_MIN}), mL/min. Once-through at 110 L/min would hold the same sources to "
-          f"{once[150.0][0]:.0f}-{once[150.0][1]:.0f} ppm (150 ppm powder).", "",
+          f"({H2O_OTHER_ML_MIN}), mL/min. Once-through at {RUN['T3']:g} L/min would hold the same sources to "
+          f"{min(once[50.0]):.0f}-{max(once[150.0]):.0f} ppm (dried powder to powder as received).", "",
           md_table(wt, list(wt[0])), "",
           "The powder sets the water, as vacuum-and-purge.md found. A bleed of 2 L/min with dried powder (50 ppm by "
           "mass) holds about -50 °C; powder as received about -45 to -40 °C. That is "
-          f"{min(w[0] for w in water(2.0, ft.T3_BUILD_H).values()) / H2O_REF_PPM:.0f}-"
-          f"{max(w[1] for w in water(2.0, ft.T3_BUILD_H).values()) / H2O_REF_PPM:.0f} times the {H2O_REF_PPM:g} ppm "
-          "that Al LPBF has been run at, and AlSi10Mg is the alloy most prone to hydrogen porosity (Edison's review, "
+          f"{min(w2[50.0]) / H2O_REF_PPM:.0f}-{max(w2[150.0]) / H2O_REF_PPM:.0f} times the {H2O_REF_PPM:g} ppm "
+          f"that Al LPBF has been run at (humid powder, {max(POWDER_PPM_MASS):g} ppm: up to "
+          f"{max(w2[max(POWDER_PPM_MASS)]) / H2O_REF_PPM:.0f}), and AlSi10Mg is the alloy most prone to hydrogen "
+          "porosity (Edison's review, "
           "desktop-lpbf/edison/ft-argon-loop-review/answer.md §2). So the loop gets a dryer:", ""]
     L += dryer_section(res, run_c, run_l, spec, top)
 
@@ -690,8 +694,8 @@ def main():
         for q_mu in (1.0, 2.0, 5.0):
             for boost in (0.0, 0.05):
                 a = argon_per_build(q_mu, gas_loop, bh, boost_share=boost)
-                ab.append(dict(bed=bed, mode=f"loop, {q_mu:g} L/min bleed" + (f", {boost:.0%} of the build at the "
-                                                                               f"{ft.PURGE_LPM:g} L/min boost" if boost else ""),
+                ab.append(dict(bed=bed, mode=f"loop, {q_mu:g} L/min bleed" + (f", and the {ft.PURGE_LPM:g} L/min "
+                                                                               f"boost {boost:.0%} of the time" if boost else ""),
                                purge_m3=f"{a['purge'][0]:.2f}-{a['purge'][1]:.2f}", build_m3=f"{a['build']:.2f}",
                                cool_m3=f"{a['cool']:.2f}",
                                total_std_m3_Provo=f"{a['total'][0] * std:.2f}-{a['total'][1] * std:.2f}"))
@@ -700,7 +704,8 @@ def main():
           f"The {ft.T3_BUILD_H} h build of PR 339 §10.2 on both beds (the Ø40's real builds are shorter: scale "
           f"the build column), box m3 at +10 mbar and 25 C, and the total in standard m3 at Provo (x{std:.3f}). "
           f"The loop's gas is the box's {ft.GAS_L:.1f} L plus {sum(LOOP_EXTRA_L.values()):.1f} L of loop, purged "
-          f"once-through to 100 ppm at the repo's 2-5x mixing penalty; the cool-down runs on the bleed.", "",
+          f"once-through to 100 ppm at the repo's 2-5x mixing penalty. The bleed runs through the build and the "
+          f"cool-down, and the boost on top of it when O2 runs high (ftctl runs the make-up until the vent).", "",
           md_table(ab, list(ab[0])), ""]
 
     # 5. failures
@@ -709,10 +714,12 @@ def main():
           "(S4 and K4) stay as they are. The loop adds two inputs (LOOP_FLOW_OK, BOX_P_OK) and one output (BLOWER).", "",
           "| Failure | What happens | Detected by | Safe state |", "|---|---|---|---|"]
     rate = blocked_rate(2.0, gas_loop)
+    ret = [d["return_mbar"] for d in duty if d["bed"] == "T3" and d["q_Lpm"] == RUN["T3"]]
     for f in FAILURES:
         what = f[1].replace("about 1.4 mbar/s at 2 L/min... (see blocked_rate)", f"about {rate:.1f} mbar/s at 2 L/min")
         what = what.format(inv=gas_loop, turn=gas_loop / RUN["T3"] * 60)
-        L.append(f"| {f[0]} | {what} | {f[2]} | {f[3]} |")
+        how = f[2].format(ret=f"{min(ret):.0f}-{max(ret):.0f}")
+        L.append(f"| {f[0]} | {what} | {how} | {f[3]} |")
     L.append("")
     res["blocked_vent_rise_mbar_s_at_2Lpm"] = rate
     (OUT / "loop.json").write_text(json.dumps(res, indent=1, default=float))

@@ -165,12 +165,18 @@ class Supervisor:
         box pressure switch also stops the blower itself, in its relay's coil). After the purge, the bleed
         (ARGON_LOW) runs all the time and the boost (ARGON) holds O2 between boost_off_ppm and boost_on_ppm. The
         boost holds each state for boost_min_s, and a boost that runs past boost_warn_s is a warning (the purge's
-        flow, carried on down to boost_off_ppm, gets as long again as the purge took first)."""
+        flow, carried on down to boost_off_ppm, gets as long again as the purge took first). After the purge, O2 over
+        o2_trip_ppm with the blower on is O2_HIGH whether or not the laser is scanning."""
         g = self.cfg.gas
         if not g.loop:
             return
         if self._makeup and self.outputs.get("TRACE_SAMPLE"):
             o2, on = s["o2_ppm"], bool(self.outputs.get("ARGON"))
+            if o2 > g.o2_trip_ppm and self.outputs.get("BLOWER"):
+                # between scans too: a hose off on the blower's suction side leaves the box above +2 mbar and the
+                # nozzle's flow on, so neither switch sees it, while the blower pumps room air over the hot bed
+                raise Fault(Code.O2_HIGH, f"O2 {o2:.0f} ppm with the blower on: air is getting into the loop (a hose "
+                                          "off on the blower's suction side, a joint, the box open)", t)
             if self._boost_t is None:               # the first look after the purge: no hold on what it hands over
                 self._boost_t, self._boost_carried = t, True
             held = not self._boost_carried and t - self._boost_t < g.boost_min_s
@@ -216,6 +222,14 @@ class Supervisor:
         if on and not self.outputs.get("BLOWER"):
             self._blower_t = self.clock.now()
         self.set_out("BLOWER", on)
+
+    def _loop_rest(self) -> None:
+        """#426: the loop at rest, as after a fault: the make-up control and the blower off, the boost shut, the box
+        under argon on the bleed."""
+        self._makeup = False
+        self.blower(False)
+        self.set_out("ARGON", False)
+        self.set_out("ARGON_LOW", True)
 
     def _sample(self, t, s):
         self._t_sample = t
@@ -500,12 +514,18 @@ class Supervisor:
             return 0.0
         t0 = self.clock.now()
         self.sm.go(S.HOLD, f"O2 {s['o2_ppm']:.0f} ppm, box air {s['box_air']:.1f} C")
+        full = self._low_between() and not self.outputs.get("ARGON")
+        if full:                        # #426: hold on the full flow: on the low flow a leaky box may never get back
+            self.set_out("ARGON", True)                              # under the start threshold
+            self.set_out("ARGON_LOW", False)
         ok = self.wait_until(lambda: self.snap["o2_ppm"] < g.o2_start_ppm and self.snap["box_air"] < th.box_air_resume_C,
                              g.o2_hold_timeout_s, poll=0.5)
         if not ok:
             code = Code.O2_TIMEOUT if self.snap["o2_ppm"] >= g.o2_start_ppm else Code.BOX_AIR_HOT
             raise Fault(code, f"hold timed out: O2 {self.snap['o2_ppm']:.0f} ppm, box air {self.snap['box_air']:.1f} C",
                         self.clock.now())
+        if full:                        # and the sheet back over the bed, as build() waits after its own switch
+            self.wait_until(lambda: False, self.cfg.layer_settle_s - (self.clock.now() - t0), poll=0.1)
         return self.clock.now() - t0
 
     # ------------------------------------------------------------------ closed loop (README §12)
@@ -781,22 +801,28 @@ class Supervisor:
         self.armed = False
         self.log.event("armed", "EMOFF", "build done")
         if not self.cfg.vent_after_build:
+            if g.loop:                  # #426: nobody watches the loop from here: the blower off, the box on the bleed
+                self._loop_rest()
             self.sm.go(S.STOPPED, "no vent requested")
             return
         t0 = self.clock.now()
         self.sm.go(S.COOLDOWN, f"heaters off, argon at the idle flow until the plate < {th.open_plate_C:.0f} C")
         self.heaters(False)
-        self._makeup = False
-        self.blower(False)
-        self.set_out("ARGON_LOW", True)
-        self.set_out("ARGON", False)
+        if g.loop:                      # #426: the blower off; the bleed, and the boost as O2 needs it, until the vent
+            self.blower(False)
+            self.set_out("ARGON_LOW", True)
+        else:
+            self.set_out("ARGON_LOW", True)
+            self.set_out("ARGON", False)
         if not self.wait_until(lambda: max(self.snap["plate_C"], self.snap["block_C"]) < th.open_plate_C, 4 * 3600.0,
                                poll=2.0):
             raise Fault(Code.PLATE_OVERTEMP, "plate still hot after 4 h of cooling", self.clock.now())
         self.times["cooldown_s"] = self.clock.now() - t0
         t1 = self.clock.now()
         self.sm.go(S.VENT, "argon off, trace cell isolated, air in slowly through the inlet filter")
+        self._makeup = False
         self.set_out("TRACE_SAMPLE", False)
+        self.set_out("ARGON", False)
         self.set_out("ARGON_LOW", False)
         self.set_out("VENT", True)
         if not self.wait_until(lambda: self.snap["o2_pct"] * 1e4 >= g.open_o2_ppm, 3 * 3600.0, poll=2.0):
@@ -814,10 +840,15 @@ class Supervisor:
         steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", lambda: self.m.laser.emission(False)),
                  ("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
                  ("vibrator off", lambda: self.set_out("VIBRATOR", False))]
-        if self.cfg.gas.loop:          # #426: the blower off, the bleed on: laser off, the box static under argon
-            steps += [("blower off", lambda: self.blower(False)), ("make-up off", lambda: setattr(self, "_makeup", False))]
-            if fault.code != Code.ROOM_O2_LOW:
-                steps.append(("bleed on", lambda: self.set_out("ARGON_LOW", True)))
+        if self.cfg.gas.loop:
+            # #426: the blower off. After the purge, the boost shut and the bleed on: the box at rest under argon.
+            # Before the purge and in the vent, the valves stay as they are, as once-through leaves them.
+            makeup = self._makeup
+            steps += [("blower off", lambda: self.blower(False)),
+                      ("make-up off", lambda: setattr(self, "_makeup", False))]
+            if makeup and fault.code != Code.ROOM_O2_LOW:
+                steps += [("boost off", lambda: self.set_out("ARGON", False)),
+                          ("bleed on", lambda: self.set_out("ARGON_LOW", True))]
         if fault.code != Code.IO_LINK_LOST:
             steps.append(("heaters off", lambda: self.heaters(False)))
         if fault.code == Code.ROOM_O2_LOW:
@@ -883,6 +914,8 @@ class Supervisor:
             else:
                 self.m.laser.emission(False)
                 self.armed = False
+                if self.cfg.gas.loop:      # #426: nobody watches the loop from here: the blower off, the box on the bleed
+                    self._loop_rest()
                 self.sm.go(S.STOPPED, "left hot and under argon")
         except Fault as f:
             f.t = f.t or self.clock.now()

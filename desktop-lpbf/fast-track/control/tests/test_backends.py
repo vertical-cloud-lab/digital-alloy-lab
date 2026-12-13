@@ -229,14 +229,14 @@ def test_pi_node_over_tcp_with_mock_pins():
         assert abs(s["h2o_fp_C"] - -62.0) < 0.01                               # the dew-point transmitter's scale
         pc.set("BLOWER", True)
         assert f.pin(OUT_PINS["BLOWER"]).state
-        pc.set("BLOWER", False)
         rz = RemoteZone(pc, "plate")
         rz.set_sv(200.0)
         rz.run(True)
         assert zone.sv == 200.0 and zone.on and rz.pv() == 199.6
-        # watchdog: no request for 0.6 s -> HEAT_EN drops on the Pi by itself; argon stays on
+        # watchdog: no request for 0.6 s -> HEAT_EN and the loop's blower drop on the Pi by themselves; argon stays on
         time.sleep(1.0)
         assert not f.pin(OUT_PINS["HEAT_EN"]).state
+        assert not f.pin(OUT_PINS["BLOWER"]).state
         assert f.pin(OUT_PINS["ARGON"]).state
         pc.close()
     finally:

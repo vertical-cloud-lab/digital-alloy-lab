@@ -46,6 +46,8 @@ FAULTS = {
     "hose_off": ("a loop hose comes off: the box open to the room (--loop)", lambda w: setattr(w, "hose_off", True)),
     "dryer": ("the loop's dryer is spent: water climbs, H2O_HIGH warns (--loop)",
               lambda w: setattr(w, "dryer_spent", True)),
+    "suction": ("a hose off on the blower's suction side: the blower pumps room air in, O2_HIGH (--loop)",
+                lambda w: setattr(w, "suction_open", True)),
 }
 
 

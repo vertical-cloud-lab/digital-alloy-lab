@@ -50,6 +50,8 @@ class SimWorld:
         #                                    valve, a blinded HEPA)
         self.hose_off = False              # fault injection: a loop hose off: the box open to the room through it
         self.dryer_spent = False           # fault injection: the dryer's sieve is saturated: it passes water through
+        self.suction_open = False          # fault injection: a hose off between the HEPA's tee and the blower: the
+        #                                    blower draws room air and pumps it into the box, which stays above +2 mbar
         self.h2o = g.air_h2o_ppm           # the box's water, ppm(v)
         # heat
         self.room_C = room_C
@@ -179,7 +181,8 @@ class SimWorld:
         else:
             q_ar = (g.build_flow_Lpm if io.get("ARGON") else 0.0) + (g.idle_flow_Lpm if io.get("ARGON_LOW") else 0.0)
         q_ar = q_ar if room_ok else 0.0
-        q_air = self.leak_Lpm + self.extra_leak_Lpm + (g.vent_flow_Lpm if io.get("VENT") else 0.0)
+        q_air = (self.leak_Lpm + self.extra_leak_Lpm + (g.vent_flow_Lpm if io.get("VENT") else 0.0)
+                 + (g.loop_flow_Lpm if self.blower_running and self.suction_open else 0.0))
         q = q_ar + q_air
         self.argon_used_L += q_ar * dt / 60.0
         if q > 0:
