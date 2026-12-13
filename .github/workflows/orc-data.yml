@@ -5,8 +5,8 @@
 #
 # Two sources for the data:
 # - Committed in this repo (campaigns up to ~50 MB): give `ref` and `path`. `path` holds MANIFEST.csv,
-#   REVIEW.json, an optional .zenodo.json and BUNDLES, one "<name>.tar <folder>" line per bundle. The pack
-#   job builds each tar with scripts/orc_bundle.sh, which is byte-reproducible, so the session that reviewed
+#   REVIEW.json, an optional .zenodo.json (its description and keywords go to the record) and BUNDLES,
+#   one "<name>.tar <folder>" line per bundle. The pack job builds each tar with scripts/orc_bundle.sh, which is byte-reproducible, so the session that reviewed
 #   the data lists each tar's sha256 in MANIFEST.csv (and ties REVIEW.json to that MANIFEST) beforehand.
 # - An Actions artifact (`run_id` + `artifact`), as in CNT's orc-data.yml. claude-orc artifacts are
 #   age-encrypted to ORC_DATA_AGE_RECIPIENT; the reusable workflow decrypts them in the orc-data environment.
@@ -31,6 +31,9 @@ jobs:
   pack:
     if: inputs.path != ''
     runs-on: ubuntu-latest
+    outputs:
+      description: ${{ steps.meta.outputs.description }}
+      keywords: ${{ steps.meta.outputs.keywords }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,6 +59,20 @@ jobs:
               echo "::error::$name ($sum) is not in MANIFEST.csv: rebuild it with scripts/orc_bundle.sh at this ref"; exit 1; }
           done < "$DATA_PATH/BUNDLES"
           ls -la "$out"
+      - name: Description and keywords from .zenodo.json
+        id: meta
+        env:
+          DATA_PATH: ${{ inputs.path }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, secrets
+          p = pathlib.Path(os.environ["DATA_PATH"]) / ".zenodo.json"
+          m = json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+          d = secrets.token_hex(16)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"description<<{d}\n{m.get('description', '')}\n{d}\n")
+              f.write(f"keywords={','.join(m.get('keywords', []))}\n")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: orc-data-repo
@@ -72,6 +89,8 @@ jobs:
       title: ${{ inputs.title }}
       run_id: ${{ inputs.path != '' && github.run_id || inputs.run_id }}
       artifact: ${{ inputs.path != '' && 'orc-data-repo' || inputs.artifact }}
+      description: ${{ needs.pack.outputs.description }}
+      keywords: ${{ needs.pack.outputs.keywords }}
       mode: ${{ inputs.mode }}
       zenodo: ${{ inputs.zenodo }}
       hf_repo: ${{ inputs.hf_repo }}
