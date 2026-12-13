@@ -1,0 +1,170 @@
+slug: alloyed-300n-turbojet
+part: Alloyed 300 N, 3 kg drone turbojet (static structure as one printable solid)
+catalog_id: alloyed-300n-turbojet
+generated_utc: '2026-12-13T07:16:18Z'
+fidelity:
+  grade: D
+  reason: only thrust (300 N), mass (3 kg), the engine's sections and the production route (3D printing plus CNC
+    machining) are published (S1); the casing, vane rings and their sizes are a generic turbojet of that class.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (not stated; 3D printing plus CNC machining)
+material: IN718
+sources:
+  S1:
+    title: U.K. startup eyes faster design and production process for turbojet drone engines
+    org: Aerospace America (AIAA)
+    date: '2026-10-22'
+    url: https://aerospaceamerica.aiaa.org/u-k-startup-eyes-faster-design-production-process-for-turbojet-drone-engines/
+    license: copyrighted, cited only
+    used_for: 3 kg, 300 N engine with a compressor, combustion chamber and turbine, ramping to higher-rate production;
+      1,100 N variant in testing; digital modeling, 3D printing and CNC machining; proprietary aluminum, nickel,
+      niobium and magnesium alloys; first engine fired within 10 weeks in early 2025; deliveries began 2026; flight
+      tests from an airfield near Oxford; MGI Engineering's SkyShark drone (2.5 m) is a customer
+dimensions:
+  thrust:
+    value: 300
+    unit: N
+    source: S1 (stated)
+    uncertainty: ''
+  mass:
+    value: 3.0
+    unit: kg
+    source: 'S1 (stated): whole engine'
+    uncertainty: ''
+  case_od:
+    value: 132.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value'
+    uncertainty: +-15 %
+  length:
+    value: 350.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value'
+    uncertainty: +-20 %
+  wall:
+    value: 0.8
+    unit: mm
+    source: 'est.: thin printed casing wall consistent with a 3 kg engine (see method)'
+    uncertainty: +-0.3
+  inlet_hub_d:
+    value: 36.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value; front bearing housing'
+    uncertainty: +-25 %
+  n_inlet_struts:
+    value: 4
+    unit: '-'
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value'
+    uncertainty: ''
+  diff_r_in:
+    value: 46.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value; diffuser vane ring inner radius (compressor tip about 42 mm)'
+    uncertainty: +-20 %
+  n_diff_vanes:
+    value: 19
+    unit: '-'
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value'
+    uncertainty: ''
+  vane_t:
+    value: 1.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value'
+    uncertainty: +-0.3
+  tunnel_d:
+    value: 32.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value; shaft tunnel'
+    uncertainty: +-25 %
+  ngv_r_in:
+    value: 30.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value'
+    uncertainty: +-20 %
+  ngv_r_out:
+    value: 50.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value; turbine tip about 49 mm radius'
+    uncertainty: +-20 %
+  n_ngv:
+    value: 15
+    unit: '-'
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value'
+    uncertainty: ''
+  nozzle_exit_d:
+    value: 92.0
+    unit: mm
+    source: 'est.: sized for a 300 N single-spool centrifugal turbojet (this class is typically about 130 mm across
+      and 350 mm long); no published value'
+    uncertainty: +-20 %
+plausible_features:
+- 'the layout and every size: 132 mm x 350 mm casing with 0.8 mm walls, 4 intake struts, a 19-vane diffuser ring,
+  a 15-vane NGV ring, exhaust cone on 4 struts'
+- 'which parts are printed: S1 does not say; a one-piece casing with integral vane rings is drawn as the kind of
+  part a printed small turbojet consolidates'
+- 'IN718: Alloyed develops its own alloys (S1); the hot-section alloy is not named'
+pins_down:
+- 300 N thrust and 3 kg mass (S1)
+- compressor, combustion chamber and turbine; printed and CNC-machined parts (S1)
+still_guessed:
+- every dimension
+- the combustor (not drawn) and the rotating parts (not drawn)
+- alloys
+model:
+  bbox_mm:
+  - 350.0
+  - 137.809
+  - 137.875
+  volume_mm3: 272390.1
+  valid_solid: true
+  mass_g_in_original_material: 2230.9
+  mass_g_in_AlSi10Mg: 727.3
+  stl_triangles: 7490
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0798
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 350.0
+      - 137.87
+      height_mm: 137.81
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.097
+      up_axis: z
+      footprint_dia_mm: 369.16
+      height_mm: 137.87
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0563
+      up_axis: z
+      footprint_dia_mm: 369.16
+      height_mm: 137.87
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.097
+  fine_features:
+  - 'smallest wall 0.0776 mm at 0.097 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.097x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: alloyed-300n-turbojet.step
+  stl: alloyed-300n-turbojet.stl
+  render: render.png
+section_suggestion: an 11 mm ring slice through the diffuser vane ring (132 mm across) does not fit the 108 mm T3
+  plate; print a 60-degree sector of it, or the NGV ring (about 104 mm across) as a ring slice

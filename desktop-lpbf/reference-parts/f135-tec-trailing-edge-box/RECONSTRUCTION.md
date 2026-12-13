@@ -21,7 +21,8 @@ No third-party image that is not public domain or openly licensed is committed; 
 1. S1 gives only the name, the job (directs exhaust gases) and the change from hydroforming to AM.
 2. The model is one plausible trailing-edge box: a hollow wedge-section fairing 230 mm in span (an estimate of the
    TEC annulus height), 110 mm chord, 36 mm wide at the strut joint tapering to a 3 mm trailing edge, 1.0 mm walls
-   (the hydroformed sheet gauge it replaces), two chordwise ribs, one radial rib and bolted end flanges.
+   (the hydroformed sheet gauge it replaces), two chordwise ribs and bolted end flanges; every bay is open at the
+   forward end, where the box fits over the strut, so no powder is trapped.
 3. Every number is an estimate; treat the model as the right kind of part, not this part.
 
 ## Dimensions
@@ -46,16 +47,16 @@ No third-party image that is not public domain or openly licensed is committed; 
 - everything dimensional
 - how many boxes per engine (one per TEC strut is assumed)
 - process and alloy
-- **Plausible, not from evidence:** the whole geometry: a hollow wedge box forming the aft end of one TEC strut fairing, 230 mm span, 110 mm chord, 1.0 mm walls, two chordwise ribs, one radial rib, end flanges
+- **Plausible, not from evidence:** the whole geometry: a hollow wedge box forming the aft end of one TEC strut fairing, 230 mm span, 110 mm chord, 1.0 mm walls, two chordwise ribs, end flanges
 - **Plausible, not from evidence:** IN625: TEC sheet-metal parts are commonly nickel alloys; the alloy is not published
 
 ## Model and FT-1
 
-- Bounding box 119.8 × 52.8 × 234.0 mm, volume 105.9 cm³ (894.1 g in IN625 by handbook density; 282.8 g in AlSi10Mg), valid solid: True.
+- Bounding box 119.8 × 52.8 × 233.0 mm, volume 98.3 cm³ (829.5 g in IN625 by handbook density; 262.4 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.208x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.208 (up axis y, height 52.8 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.137 (up axis y, height 52.8 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.0867 (up axis x, height 119.8 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.0871 (up axis x, height 119.8 mm)
 - Fine features: smallest wall 0.208 mm at 0.208 scale: near FT-1's resolution (< 0.4 mm, est.)
 - Full-size section that fits: a 11 mm-tall chordwise slice of the box (110 x 36 mm wedge with 1.0 mm walls) on the T3 plate tests thin-wall wedge printing at full size
 

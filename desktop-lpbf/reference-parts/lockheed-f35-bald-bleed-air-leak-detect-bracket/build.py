@@ -64,14 +64,15 @@ for x in (x1, x2):
     plate = plate.cut(cq.Workplane("XZ").center(x, zc).circle(v("big_hole") / 2).extrude(20, both=True))
 # bent foot at the left end: turns 90 deg toward -y along the plate's lower left edge, rounded tip with a hole
 fl, fw = v("foot_len"), v("foot_w")
-foot = (cq.Workplane("YZ").moveTo(0, 2).lineTo(-fl + fw / 2, 2).threePointArc((-fl, 2 + fw / 2), (-fl + fw / 2, 2 + fw))
-        .lineTo(0, 2 + fw * 1.25).close().extrude(t))
+foot = (cq.Workplane("YZ").moveTo(t, 2).lineTo(-fl + fw / 2, 2).threePointArc((-fl, 2 + fw / 2), (-fl + fw / 2, 2 + fw))
+        .lineTo(0, 2 + fw * 1.25).lineTo(t, 2 + fw * 1.25).close().extrude(t))  # root overlaps the plate by t
 foot = foot.cut(cq.Workplane("YZ").center(-fl + fw / 2, 2 + fw / 2).circle(v("foot_hole") / 2).extrude(t * 3, both=True))
 # small tab at the right end, bent 90 deg toward -y, with a screw hole
 tl, tw = v("tab_len"), v("tab_w")
-tab = (cq.Workplane("YZ", origin=(L - t, 0, 0)).moveTo(0, H - tw).lineTo(-tl + tw / 2, H - tw)
-       .threePointArc((-tl, H - tw / 2), (-tl + tw / 2, H)).lineTo(0, H).close().extrude(t))
-tab = tab.cut(cq.Workplane("YZ", origin=(L - t, 0, 0)).center(-tl + tw / 2, H - tw / 2).circle(v("tab_hole") / 2)
+# the tab rises from the notched upper end of the plate (x = L - 6) and its root overlaps the plate by t
+tab = (cq.Workplane("YZ", origin=(L - 6 - t, 0, 0)).moveTo(t, H - tw).lineTo(-tl + tw / 2, H - tw)
+       .threePointArc((-tl, H - tw / 2), (-tl + tw / 2, H)).lineTo(t, H).close().extrude(t))
+tab = tab.cut(cq.Workplane("YZ", origin=(L - 6 - t, 0, 0)).center(-tl + tw / 2, H - tw / 2).circle(v("tab_hole") / 2)
               .extrude(t * 3, both=True))
 body = plate.union(foot).union(tab)
 # bend fillets on the inside of the two 90 deg bends
@@ -124,4 +125,5 @@ the scale the wrapper reports. The 2 mm plate and 1 mm rings are well above FT-1
 )
 
 if __name__ == "__main__":
+    print("solids in body:", len(body.solids().vals()))
     finish(part, cq.Workplane("XY").add(body.val()), HERE, tol=0.02, angtol=0.2)

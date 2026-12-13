@@ -1,7 +1,7 @@
 slug: f135-tec-trailing-edge-box
 part: F135 turbine exhaust case trailing edge box (Pratt & Whitney, AM in place of hydroforming)
 catalog_id: f135-tec-trailing-edge-box
-generated_utc: '2026-12-13T07:10:33Z'
+generated_utc: '2026-12-13T07:20:13Z'
 fidelity:
   grade: D
   reason: the only public facts are the part's name, its job (directing exhaust gases), that it replaces a hydroformed
@@ -64,7 +64,7 @@ dimensions:
     uncertainty: +-50 %
 plausible_features:
 - 'the whole geometry: a hollow wedge box forming the aft end of one TEC strut fairing, 230 mm span, 110 mm chord,
-  1.0 mm walls, two chordwise ribs, one radial rib, end flanges'
+  1.0 mm walls, two chordwise ribs, end flanges'
 - 'IN625: TEC sheet-metal parts are commonly nickel alloys; the alloy is not published'
 pins_down:
 - the part's role in the turbine exhaust case (it directs exhaust gases) and that the printed part replaces hydroformed
@@ -77,12 +77,12 @@ model:
   bbox_mm:
   - 119.8
   - 52.8
-  - 234.0
-  volume_mm3: 105931.6
+  - 233.0
+  volume_mm3: 98280.0
   valid_solid: true
-  mass_g_in_original_material: 894.1
-  mass_g_in_AlSi10Mg: 282.8
-  stl_triangles: 2208
+  mass_g_in_original_material: 829.5
+  mass_g_in_AlSi10Mg: 262.4
+  stl_triangles: 2188
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -90,20 +90,20 @@ ft1:
       up_axis: y
       turn_deg: 58.0
       footprint_mm:
-      - 260.23
-      - 224.54
+      - 259.81
+      - 224.27
       height_mm: 52.8
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.1371
+      scale: 0.1373
       up_axis: y
-      footprint_dia_mm: 261.14
+      footprint_dia_mm: 260.68
       height_mm: 52.8
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0867
+      scale: 0.0871
       up_axis: x
-      footprint_dia_mm: 239.88
+      footprint_dia_mm: 238.91
       height_mm: 119.8
       fits_full_size: false
   margin_mm: 2.0

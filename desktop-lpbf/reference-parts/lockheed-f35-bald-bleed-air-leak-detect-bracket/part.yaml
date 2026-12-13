@@ -1,7 +1,7 @@
 slug: lockheed-f35-bald-bleed-air-leak-detect-bracket
 part: F-35 BALD (bleed air leak detect) bracket, EBM titanium (Lockheed Martin / ORNL, 2013)
 catalog_id: lockheed-f35-bald-bleed-air-leak-detect-bracket
-generated_utc: '2026-12-13T07:09:04Z'
+generated_utc: '2026-12-13T07:19:39Z'
 fidelity:
   grade: C
   reason: 'shape from the ORNL photo of the bracket (S4 fig. 1): a thin plate with two ringed round openings, a
@@ -149,24 +149,24 @@ ft1:
       height_mm: 40.4
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.3324
-      up_axis: z
-      footprint_dia_mm: 107.7
-      height_mm: 44.16
+      scale: 0.342
+      up_axis: y
+      footprint_dia_mm: 104.66
+      height_mm: 40.4
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.1931
-      up_axis: z
-      footprint_dia_mm: 107.7
-      height_mm: 44.16
+      scale: 0.1987
+      up_axis: y
+      footprint_dia_mm: 104.66
+      height_mm: 40.4
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.3324
+  best_scale: 0.342
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.332x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.342x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: lockheed-f35-bald-bleed-air-leak-detect-bracket.step
   stl: lockheed-f35-bald-bleed-air-leak-detect-bracket.stl

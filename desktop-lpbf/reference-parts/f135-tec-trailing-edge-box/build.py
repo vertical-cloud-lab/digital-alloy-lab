@@ -39,17 +39,16 @@ inner_prof = [(-1, -wf / 2 + t), (c * 0.45, -wf * 0.38 + t), (c - 12, -wte / 2 -
               (c - 12, wte / 2 - 0.6), (c * 0.45, wf * 0.38 - t), (-1, wf / 2 - t)]
 inner = cq.Workplane("XY").polyline(inner_prof).close().extrude(sp - 2 * t).translate((0, 0, t))
 box = outer.cut(inner)  # open at the forward end (it fits over the strut), closed at the inner and outer ends
-# internal ribs: two chordwise ribs at 1/3 and 2/3 span, and one radial rib
-ribs = []
+# internal ribs: two chordwise ribs at 1/3 and 2/3 span; every bay stays open at the forward end
+ribs = []  # ribs are cut from the OUTER section so they overlap the walls and fuse with the box
 for zf in (1 / 3, 2 / 3):
-    ribs.append(cq.Workplane("XY").polyline(inner_prof).close().extrude(v("rib_t")).translate((0, 0, sp * zf)))
-rad = cq.Workplane("XY").box(v("rib_t"), wf, sp - 2 * t, centered=(True, True, False)).translate((c * 0.45, 0, t))
-rad = rad.intersect(cq.Workplane("XY").polyline(inner_prof).close().extrude(sp).translate((0, 0, 0)))
-for r in ribs + [rad]:
+    ribs.append(cq.Workplane("XY").polyline(prof).close().extrude(v("rib_t")).translate((0, 0, sp * zf)))
+# (no radial rib: with one, the aft bays would be sealed voids holding powder)
+for r in ribs:
     box = box.union(r)
 # attachment flanges at the inner and outer ends (lap joints to the hub and the outer case)
 fw, ft = v("flange_w"), v("flange_t")
-for z0 in (-ft, sp):
+for z0 in (-ft + 0.5, sp - 0.5):  # flanges overlap the end caps by 0.5 mm so they fuse
     fl = cq.Workplane("XY").rect(fw * 2.2, wf + 2 * fw * 0.6).extrude(ft).translate((fw * 0.4, 0, z0))
     fl = fl.cut(cq.Workplane("XY").pushPoints([(fw * 0.4 - fw * 0.75, s * (wf / 2 + fw * 0.3)) for s in (-1, 1)] +
                                                 [(fw * 0.4 + fw * 0.75, s * (wf / 2 + fw * 0.3)) for s in (-1, 1)])
@@ -69,7 +68,7 @@ part = Part(
     sources=S,
     dims=d,
     plausible=["the whole geometry: a hollow wedge box forming the aft end of one TEC strut fairing, 230 mm span, "
-               "110 mm chord, 1.0 mm walls, two chordwise ribs, one radial rib, end flanges",
+               "110 mm chord, 1.0 mm walls, two chordwise ribs, end flanges",
                "IN625: TEC sheet-metal parts are commonly nickel alloys; the alloy is not published"],
     pins_down=["the part's role in the turbine exhaust case (it directs exhaust gases) and that the printed part "
                "replaces hydroformed sheet (S1)"],
@@ -85,7 +84,8 @@ part = Part(
 1. S1 gives only the name, the job (directs exhaust gases) and the change from hydroforming to AM.
 2. The model is one plausible trailing-edge box: a hollow wedge-section fairing 230 mm in span (an estimate of the
    TEC annulus height), 110 mm chord, 36 mm wide at the strut joint tapering to a 3 mm trailing edge, 1.0 mm walls
-   (the hydroformed sheet gauge it replaces), two chordwise ribs, one radial rib and bolted end flanges.
+   (the hydroformed sheet gauge it replaces), two chordwise ribs and bolted end flanges; every bay is open at the
+   forward end, where the box fits over the strut, so no powder is trapped.
 3. Every number is an estimate; treat the model as the right kind of part, not this part.
 """,
     section_suggestion="a 11 mm-tall chordwise slice of the box (110 x 36 mm wedge with 1.0 mm walls) on the T3 plate "
@@ -97,4 +97,5 @@ slice on the T3 plate (the wedge section fits 108 x 47 mm), which tests 1.0 mm w
 )
 
 if __name__ == "__main__":
+    print("solids in body:", len(box.solids().vals()))
     finish(part, cq.Workplane("XY").add(box.val()), HERE, tol=0.03, angtol=0.2)

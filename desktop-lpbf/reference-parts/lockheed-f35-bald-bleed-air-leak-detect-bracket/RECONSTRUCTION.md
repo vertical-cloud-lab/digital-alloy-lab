@@ -64,10 +64,10 @@ No third-party image that is not public domain or openly licensed is committed; 
 ## Model and FT-1
 
 - Bounding box 99.8 × 40.4 × 44.2 mm, volume 9.9 cm³ (43.7 g in Ti-6Al-4V by handbook density; 26.4 g in AlSi10Mg), valid solid: True.
-- **FT-1:** does not fit full size; best is 0.332x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
+- **FT-1:** does not fit full size; best is 0.342x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.272 (up axis y, height 40.4 mm)
-  - D40 (39.8 mm, 15 mm tall): largest scale 0.332 (up axis z, height 44.16 mm)
-  - D25 (24.8 mm, 15 mm tall): largest scale 0.193 (up axis z, height 44.16 mm)
+  - D40 (39.8 mm, 15 mm tall): largest scale 0.342 (up axis y, height 40.4 mm)
+  - D25 (24.8 mm, 15 mm tall): largest scale 0.199 (up axis y, height 40.4 mm)
 - Fine features: none flagged
 - Full-size section that fits: the plate with both ringed openings, full size, lying flat (about 100 x 44 x 3 mm) fits the T3 plate; the foot and tab are bent up out of plane and would print as short walls
 

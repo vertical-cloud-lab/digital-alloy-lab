@@ -1,0 +1,164 @@
+slug: isar-aquila-thrust-chamber-assembly
+part: Isar Aerospace Aquila thrust chamber assembly (LPBF in house on AMCM M 450 and EOS M 290; Spectrum, orbit
+  2026)
+catalog_id: isar-aquila-thrust-chamber-assembly
+generated_utc: '2026-12-13T07:15:08Z'
+fidelity:
+  grade: D
+  reason: the source says the TCA is printed on the two machines but gives no dimension or thrust; the chamber is
+    sized for an assumed 75 kN, 7 MPa engine and drawn as one piece.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: How EOS and AMCM technology helped Isar Aerospace reach orbit on second attempt
+    org: VoxelMatters
+    date: '2026-09-07'
+    url: https://www.voxelmatters.com/how-eos-and-amcm-technology-helped-isar-aerospace-reach-orbit-on-second-attempt/
+    license: copyrighted, cited only
+    used_for: TCA printed on AMCM M 450 and EOS M 290; propane/LOX; nine engines on stage 1; flights
+  S2:
+    title: Isar Aerospace Completes 260-Second Hot Fire Test
+    org: European Spaceflight
+    date: 2023-10
+    url: https://europeanspaceflight.com/isar-aerospace-completes-260-second-hot-fire-test/
+    license: copyrighted, cited only
+    used_for: 260 s firing and six restarts at Esrange
+  S3:
+    title: Isar Aerospace launches Spectrum, fails early in first stage flight
+    org: NASASpaceflight.com
+    date: 2025-03
+    url: https://www.nasaspaceflight.com/2025/03/isar-first-launch/
+    license: copyrighted, cited only
+    used_for: first flight (context)
+dimensions:
+  thrust:
+    value: 75.0
+    unit: kN
+    source: 'est.: assumed sea-level thrust class (not in the sources read)'
+    uncertainty: +-30 %
+  pc:
+    value: 7.0
+    unit: MPa
+    source: 'est.: gas-generator-class chamber pressure'
+    uncertainty: +-30 %
+  cf:
+    value: 1.6
+    unit: '-'
+    source: est.
+    uncertainty: +-5 %
+  throat_dia:
+    value: 92.3
+    unit: mm
+    source: 'derived: At = F / (Cf x Pc)'
+    uncertainty: +-20 %
+  chamber_dia:
+    value: 157.0
+    unit: mm
+    source: 'est.: contraction ratio about 2.9'
+    uncertainty: +-20 %
+  chamber_len:
+    value: 180.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 mm
+  conv_len:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-20 mm
+  exit_dia:
+    value: 319.9
+    unit: mm
+    source: 'est.: area ratio 12 for a sea-level booster engine'
+    uncertainty: +-20 %
+  nozzle_len:
+    value: 330.0
+    unit: mm
+    source: est.
+    uncertainty: +-80 mm
+  liner:
+    value: 1.2
+    unit: mm
+    source: 'est.: hot wall'
+    uncertainty: +-0.4 mm
+  gap:
+    value: 2.0
+    unit: mm
+    source: 'est.: coolant passage (continuous annulus)'
+    uncertainty: +-0.8 mm
+  jacket:
+    value: 2.5
+    unit: mm
+    source: 'est.: outer wall'
+    uncertainty: +-1 mm
+  head_od:
+    value: 200.0
+    unit: mm
+    source: 'est.: injector head'
+    uncertainty: +-40 mm
+  head_h:
+    value: 70.0
+    unit: mm
+    source: 'est.: injector head with LOX dome and propane manifold'
+    uncertainty: +-20 mm
+plausible_features:
+- every dimension (75 kN, 7 MPa, area ratio 12 assumed)
+- a one-piece TCA (injector head, chamber, nozzle)
+- coolant drawn as a continuous annulus with a propane inlet manifold at the nozzle exit
+- 'IN718: the alloy is not public (a copper alloy liner is also plausible)'
+pins_down:
+- the TCA is printed in house on AMCM M 450 and EOS M 290 machines (S1)
+- LOX/propane; nine engines on stage 1 (S1)
+still_guessed:
+- all geometry
+- thrust
+- cooling layout
+- how many printed pieces make up the TCA
+model:
+  bbox_mm:
+  - 407.944
+  - 375.122
+  - 739.2
+  volume_mm3: 3663444.3
+  valid_solid: true
+  mass_g_in_original_material: 30003.6
+  mass_g_in_AlSi10Mg: 9781.4
+  stl_triangles: 20914
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0293
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 407.94
+      - 739.2
+      height_mm: 375.12
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.04
+      up_axis: y
+      footprint_dia_mm: 791.19
+      height_mm: 375.12
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0266
+      up_axis: x
+      footprint_dia_mm: 782.8
+      height_mm: 407.94
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.04
+  fine_features:
+  - 'smallest wall 0.048 mm at 0.04 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.04x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: isar-aquila-thrust-chamber-assembly.step
+  stl: isar-aquila-thrust-chamber-assembly.stl
+  render: render.png
+section_suggestion: a full-size 11 mm segment of the chamber wall at the throat on the T3 plate

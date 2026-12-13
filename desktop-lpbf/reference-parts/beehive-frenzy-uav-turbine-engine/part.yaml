@@ -1,0 +1,170 @@
+slug: beehive-frenzy-uav-turbine-engine
+part: Beehive Industries Frenzy 8 small turbojet, 200 lbf class (static structure as one printable solid)
+catalog_id: beehive-frenzy-uav-turbine-engine
+generated_utc: '2026-12-13T07:17:20Z'
+fidelity:
+  grade: D
+  reason: only thrust (200 lbf), the family's 5 to 8 in diameter range and test facts are published (S2, S3); the
+    casing, vane rings and their sizes are a generic turbojet of that class at 8 in.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (not stated; 'additively enabled')
+material: IN718
+sources:
+  S1:
+    title: 'Additive manufacturing in defense: applications and implementation framework for smaller nations'
+    org: Journal of Manufacturing and Materials Processing 10:428
+    date: '2026'
+    url: https://doi.org/10.3390/jmmp10100428
+    license: CC BY 4.0 (text only used)
+    used_for: 'the catalog row: Frenzy low-cost turbine family, AM used extensively'
+  S2:
+    title: Beehive's 100 lbf Frenzy 6 turbojet completes first engine test
+    org: 3D Printing Industry
+    date: '2025'
+    url: https://3dprintingindustry.com/news/beehives-100-lbf-frenzy-6-turbojet-completes-first-engine-test-256184/
+    license: copyrighted, cited only
+    used_for: Frenzy 6 (100 lbf, 80,000 rpm, first firing September 23, flight demonstration targeted for 2027)
+      and Frenzy 8 (200 lbf, high-altitude tests at a government facility in Ohio); $29.7 million U.S. Air Force
+      contract; production system for more than 8,000 engines a year; 'additively enabled'
+  S3:
+    title: 'AFA 2025: Beehive Industries brings 3D-printed engines to missile, UAV market (search summary)'
+    org: Janes
+    date: 2025-09
+    url: https://www.janes.com/osint-insights/defence-news/defence/afa-2025-beehive-industries-brings-3d-printed-engines-to-missile-uav-market
+    license: copyrighted, cited only
+    used_for: 'Frenzy family: 5 to 8 in diameter, 100 to 300 lbf thrust; Frenzy 8 altitude testing to 35,000 ft
+      simulated, incl. starts (search summary)'
+dimensions:
+  thrust:
+    value: 890
+    unit: N
+    source: 'S2 (stated): 200 lbf'
+    uncertainty: ''
+  case_od:
+    value: 203.0
+    unit: mm
+    source: 'S3 (stated): the Frenzy family spans 5 to 8 in diameter; the Frenzy 8 is taken as 8 in'
+    uncertainty: +-10 %
+  length:
+    value: 480.0
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value; about 2.4
+      diameters, like other turbojets of the class'
+    uncertainty: +-25 %
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value; thin printed
+      casing wall'
+    uncertainty: +-0.4
+  inlet_hub_d:
+    value: 54.0
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value; front bearing
+      housing'
+    uncertainty: +-25 %
+  n_inlet_struts:
+    value: 4
+    unit: '-'
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value'
+    uncertainty: ''
+  diff_r_in:
+    value: 70.0
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value; diffuser vane
+      ring inner radius (compressor tip about 64 mm)'
+    uncertainty: +-20 %
+  n_diff_vanes:
+    value: 21
+    unit: '-'
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value'
+    uncertainty: ''
+  vane_t:
+    value: 1.2
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value'
+    uncertainty: +-0.4
+  tunnel_d:
+    value: 48.0
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value; shaft tunnel'
+    uncertainty: +-25 %
+  ngv_r_in:
+    value: 46.0
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value'
+    uncertainty: +-20 %
+  ngv_r_out:
+    value: 76.0
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value; turbine tip
+      about 75 mm radius'
+    uncertainty: +-20 %
+  n_ngv:
+    value: 17
+    unit: '-'
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value'
+    uncertainty: ''
+  nozzle_exit_d:
+    value: 142.0
+    unit: mm
+    source: 'est.: sized for a 200 lbf (890 N) single-spool centrifugal turbojet; no published value'
+    uncertainty: +-20 %
+plausible_features:
+- 'the layout and every size except the 8 in diameter: 480 mm long, 1.0 mm walls, 4 intake struts, a 21-vane diffuser
+  ring, a 17-vane NGV ring, exhaust cone on 4 struts'
+- 'which parts are printed: not published; a one-piece casing with integral vane rings is drawn'
+- 'IN718 and LPBF: not published'
+pins_down:
+- 200 lbf thrust (Frenzy 8) and the family's 5 to 8 in diameters and 100 to 300 lbf (S2, S3)
+still_guessed:
+- length and every internal size
+- the combustor and the rotating parts (not drawn)
+- alloys
+model:
+  bbox_mm:
+  - 480.0
+  - 211.934
+  - 212.034
+  volume_mm3: 747750.4
+  valid_solid: true
+  mass_g_in_original_material: 6124.1
+  mass_g_in_AlSi10Mg: 1996.5
+  stl_triangles: 7798
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0519
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 480.0
+      - 212.03
+      height_mm: 211.93
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0698
+      up_axis: z
+      footprint_dia_mm: 512.93
+      height_mm: 212.03
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0406
+      up_axis: z
+      footprint_dia_mm: 512.93
+      height_mm: 212.03
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0698
+  fine_features:
+  - 'smallest wall 0.0698 mm at 0.0698 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0698x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: beehive-frenzy-uav-turbine-engine.step
+  stl: beehive-frenzy-uav-turbine-engine.stl
+  render: render.png
+section_suggestion: a 60-degree sector of the diffuser vane ring, or an 11 mm slice of the NGV ring (about 156 mm
+  across, so a sector), full size on the T3 plate
