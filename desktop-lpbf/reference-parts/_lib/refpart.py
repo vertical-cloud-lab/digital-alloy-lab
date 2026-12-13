@@ -46,6 +46,7 @@ DENSITY = {  # g/cm3, handbook values used only for mass estimates
     "Haynes 282": 8.29, "CoCr": 8.30, "GRCop-42": 8.80, "GRCop-84": 8.81, "CuCrZr": 8.89, "C18150": 8.89,
     "NASA HR-1": 7.90, "316L": 7.95, "17-4PH": 7.80, "15-5PH": 7.80, "Maraging 300": 8.00, "C103": 8.85,
     "Mar-M-247": 8.54, "Invar 36": 8.05, "Ti-6242": 4.54, "Ta": 16.6, "W": 19.3, "Mo": 10.2, "GRX-810": 8.4,
+    "IN939": 8.15, "Stellite 6": 8.44,
 }
 
 

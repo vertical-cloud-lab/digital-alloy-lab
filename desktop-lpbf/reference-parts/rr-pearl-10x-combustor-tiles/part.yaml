@@ -1,7 +1,7 @@
 slug: rr-pearl-10x-combustor-tiles
 part: Rolls-Royce Pearl 10X combustor tile (LPBF, cooling passages turning the air through 180 deg)
 catalog_id: rr-pearl-10x-combustor-tiles
-generated_utc: '2026-12-13T06:55:08Z'
+generated_utc: '2026-12-13T07:24:29Z'
 fidelity:
   grade: D
   reason: no image or dimension of a Pearl 10X tile is public; the topology (curved tile, cold-side rails and studs,
@@ -143,9 +143,9 @@ still_guessed:
 - whether the edge rails are cambered (S3 allows +-80 deg)
 model:
   bbox_mm:
-  - 20.002
-  - 90.615
-  - 75.863
+  - 19.568
+  - 90.106
+  - 75.0
   volume_mm3: 24481.2
   valid_solid: true
   mass_g_in_original_material: 201.2

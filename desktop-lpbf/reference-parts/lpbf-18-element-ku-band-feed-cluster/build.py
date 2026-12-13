@@ -1,7 +1,7 @@
-"""Integrated 18-element Ku-band multibeam feed cluster printed in one LPBF build (aluminum alloy): horns, side-coupled
-OMTs and waveguide routing. Reconstruction for issue 430 (grade D: overall envelope and mass stated; the feed
-layout is a plausible 3 x 6 grid that the stated envelope fits). Every number is a Dim with its source; run with the
-CadQuery env: python build.py
+"""Integrated 18-element Ku-band multibeam feed cluster printed in one LPBF build (aluminum alloy): spline-profile
+horns, side-coupling OMTs and waveguide routing (Airbus Defence and Space demonstrator, EuCAP 2019). Reconstruction
+for issue 430 (grade D: overall envelope, mass and element topology stated; the feed layout is a plausible 3 x 6
+grid that the stated envelope fits). Every number is a Dim with its source; run with the CadQuery env: python build.py
 """
 import math
 import sys
@@ -13,10 +13,27 @@ import cadquery as cq  # noqa: E402
 from refpart import Dim, Part, Source, finish  # noqa: E402
 
 S = [
-    Source("S1", "How 3-D printing is changing RF/microwave components", "IEEE Journal of Microwaves", "2023",
-           "https://doi.org/10.1109/jmw.2023.3250343", "CC BY 4.0 journal (figure not retrieved; cited only)",
-           "Fig. 18: 18-element Ku-band feed cluster, 191 x 392 x 305 mm, about 2,270 g, nearly 90 % lighter than "
-           "machined (row data; the PDF refused the runner)"),
+    Source("S1", "How 3D-Printing Is Changing RF Front-End Design for Space Applications (Peverini, Lumia, Addamo, "
+           "Virone, Fonseca)", "IEEE Journal of Microwaves 3(2)", "2023",
+           "https://doi.org/10.1109/JMW.2023.3250343",
+           "CC BY 4.0 article text; its Fig. 18 is credited (c) 2019 Airbus Defence and Space, so not reused (cited only)",
+           "Sec. IV-C and Fig. 18 (page text read through the lab network 2026-12-13): eighteen Ku-band Tx/Rx feed "
+           "chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to the test interface, one "
+           "LPBF aluminum-alloy part; 191 mm x 392 mm x 305 mm; about 2270 g, almost 90 % lighter than machining; "
+           "40-beam European coverage from a three-reflector single-feed-per-beam antenna"),
+    Source("S2", "Ku-band SFB-cluster manufactured by additive manufacturing techniques (Kilian et al.)",
+           "Proc. 13th European Conference on Antennas and Propagation (EuCAP 2019), Airbus Defence and Space",
+           "2019", "https://doi.org/10.1109/JMW.2023.3250343",
+           "copyrighted, cited only (S1 ref. [82]; original not retrieved)",
+           "original report of the cluster (S1 ref. [82]); URL points to S1, which cites it"),
+    Source("S3", "Multiple spot beam reflector antenna for high throughput satellites using additive manufacturing "
+           "technology (Sommer et al.)", "Proc. EuCAP 2019, Airbus Defence and Space", "2019",
+           "https://doi.org/10.1109/JMW.2023.3250343", "copyrighted, cited only (S1 ref. [81]; original not retrieved)",
+           "the antenna the cluster serves (S1 ref. [81]); URL points to S1, which cites it"),
+    Source("S4", "Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing (Szymkiewicz, "
+           "Konkel, Hartwanger, Schneider)", "EuCAP 2016, Airbus Defence and Space", "2016",
+           "https://doi.org/10.1109/EuCAP.2016.7481434", "copyrighted, cited only",
+           "the same group's printed Ku-band side-arm OMT, the OMT type drawn here (topology only)"),
 ]
 d = {
     "env_w": Dim(191.0, "S1 (stated envelope)", "+-1"),
@@ -29,7 +46,10 @@ d = {
     "pitch_y": Dim(63.7, "derived: 191 mm / 3", "+-2"),
     "horn_aperture": Dim(58.0, "est.: aperture inner diameter just inside the pitch (about 2.2 wavelengths at 11.7 GHz)",
                          "+-5"),
-    "horn_len": Dim(130.0, "est.: smooth-wall horn length", "+-30"),
+    "horn_len": Dim(130.0, "est.: spline-profile horn length (S1 states the profile type, not its size)", "+-30"),
+    "spline_a": Dim(0.75, "est.: weight of the sine-squared term in the spline profile r(u) = Rt + (Ra - Rt) * "
+                          "((1 - a) u + a sin^2(pi u / 2)); gives the S-shaped flare typical of spline horns",
+                    "unknown", unit="-"),
     "throat_dia": Dim(18.0, "est.: circular waveguide carrying the Ku-band TE11 mode (cutoff 9.8 GHz)", "+-1.5"),
     "omt_len": Dim(60.0, "est.: side-coupled OMT section", "+-15"),
     "wg_a": Dim(19.05, "standard WR-75 (10-15 GHz), chosen from the band", "+-0"),
@@ -49,8 +69,19 @@ a, b = d["wg_a"].value, d["wg_b"].value
 z_th = -Lh
 z_omt = z_th - Lo
 z_back = -H + pt
-horn_o = cq.Workplane("XZ").polyline([(0, 0), (Ra + t, 0), (Rt + t, z_th), (0, z_th)]).close().revolve(360, (0, 0, 0), (0, 1, 0))
-horn_i = cq.Workplane("XZ").polyline([(0, 1), (Ra, 1), (Ra, 0), (Rt, z_th), (0, z_th)]).close().revolve(360, (0, 0, 0), (0, 1, 0))
+A_sp = d["spline_a"].value
+
+
+def r_spline(u):  # u = 0 at the throat, 1 at the aperture
+    return Rt + (Ra - Rt) * ((1 - A_sp) * u + A_sp * math.sin(math.pi * u / 2) ** 2)
+
+
+us = [i / 14 for i in range(15)]
+prof = [(r_spline(u), z_th + u * Lh) for u in us]  # throat (z_th) to aperture (0)
+horn_o = (cq.Workplane("XZ").polyline([(0, z_th)] + [(r + t, z) for r, z in prof] + [(0, 0)]).close()
+          .revolve(360, (0, 0, 0), (0, 1, 0)))
+horn_i = (cq.Workplane("XZ").polyline([(0, z_th)] + prof + [(Ra, 1), (0, 1)]).close()
+          .revolve(360, (0, 0, 0), (0, 1, 0)))
 omt_o = cq.Workplane("XY").workplane(offset=z_omt).circle(Rt + t).extrude(Lo + 0.5)
 omt_i = cq.Workplane("XY").workplane(offset=z_omt + t).circle(Rt).extrude(Lo + 1)
 z_arm = z_th - Lo * 0.45
@@ -88,20 +119,25 @@ cluster = cluster.union(posts)
 
 part = Part(
     slug="lpbf-18-element-ku-band-feed-cluster",
-    name="Integrated 18-element Ku-band multibeam feed cluster (horns, side-coupled OMTs, routing) in one LPBF build",
+    name="Integrated 18-element Ku-band multibeam feed cluster (spline horns, side-coupling OMTs, routing) in one LPBF build",
     catalog_id="lpbf-18-element-ku-band-feed-cluster",
     material="AlSi10Mg",
     process="LPBF",
     grade="D",
-    grade_reason="the envelope (191 x 392 x 305 mm) and mass (about 2,270 g) are stated (S1), but the layout is not "
-                 "known here: an 18-feed 3 x 6 grid fills the stated face exactly, so it is drawn with plausible horns, "
-                 "OMTs and straight routing.",
+    grade_reason="stated (S1): the envelope 191 x 392 x 305 mm, the mass (about 2270 g), the element count (18) and "
+                 "each element's topology (spline-profile horn, side-coupling OMT, waveguide routing). Estimated: the "
+                 "layout (an 18-feed 3 x 6 grid fills the stated face exactly), horn size and profile, OMT and routing "
+                 "geometry. The photo (S1 Fig. 18(a), (c) Airbus DS) was not available to scale from, so grade D.",
     sources=S,
     dims=d,
-    plausible=["3 x 6 grid", "smooth-wall conical horns 58 mm across", "side-coupled OMTs with one side arm and one "
-               "in-line port each", "straight WR-75 routing to a back plate", "corner posts"],
-    pins_down=["envelope 191 x 392 x 305 mm and about 2,270 g, nearly 90 % lighter than a machined equivalent (S1)",
-               "horns, side-coupling OMTs and waveguide routing printed as one part in an aluminum alloy (S1)",
+    plausible=["3 x 6 grid", "spline horns 58 mm across and 130 mm long with an S-shaped profile (the type is "
+               "stated, the size and profile are not)", "side-coupled OMTs with one side arm and one in-line port each "
+               "(type stated, geometry not)", "straight WR-75 routing to a back plate", "corner posts"],
+    pins_down=["envelope 191 x 392 x 305 mm and about 2270 g, almost 90 % lighter than a machined equivalent (S1)",
+               "18 Ku-band Tx/Rx feed chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to "
+               "the measurement interface, printed as one LPBF part in an aluminum alloy (S1, citing S2 and S3)",
+               "18 elements were printed because that size fits the printer's build volume; the antenna it demonstrates "
+               "is a 40-beam European coverage from a three-reflector single-feed-per-beam antenna (S1)",
                "a 3 x 6 grid at 65.3 x 63.7 mm pitch matches the 392 x 191 mm face"],
     still_guessed=["the real feed arrangement (could be hexagonal or staggered)", "horn type and size", "OMT type, the "
                    "routing paths and port positions", "wall thickness"],
@@ -109,14 +145,17 @@ part = Part(
     min_hole=d["wg_b"].value,
     section_axis="y",
     view=(1.0, -1.6, 0.9),
-    role="Feed cluster of a space-borne multibeam reflector antenna: each of the 18 horns illuminates the reflector to "
-         "form one spot beam, its orthomode transducer separates two polarizations, and the waveguide routing brings "
-         "the 36 ports to the back face for the payload; printing all of it as one aluminum part removes flanges and "
-         "bolts and cuts mass by nearly 90 % (S1).",
+    role="Feed cluster demonstrator (Airbus Defence and Space, EuCAP 2019) for a single-feed-per-beam multibeam "
+         "antenna: a 40-beam European Ku-band coverage from three reflectors (S1). Each of the 18 spline horns "
+         "illuminates its reflector to form one spot beam, its side-coupling orthomode transducer separates Tx and Rx "
+         "polarizations, and the waveguide routing brings the ports to the test interface; printing all of it as "
+         "one aluminum part removes flanges and bolts and cuts mass by almost 90 % (S1).",
     method="""
-1. Envelope and mass from S1 (row data; the paper's Fig. 18 was not reachable).
-2. 18 feeds on a 3 x 6 grid fill the 191 x 392 mm face at 63.7 x 65.3 mm pitch, so that layout is drawn; horn
-   apertures 58 mm, length 130 mm, 18 mm circular throats (TE11 cutoff 9.8 GHz).
+1. Envelope, mass, element count and element topology from S1's text (read through the lab network on 2026-12-13;
+   its Fig. 18(a) photo is (c) 2019 Airbus DS and its sources S2 and S3 are paywalled EuCAP papers, none retrieved).
+2. 18 feeds on a 3 x 6 grid fill the 191 x 392 mm face at 63.7 x 65.3 mm pitch, so that layout is drawn; spline
+   horns (type from S1) with an S-shaped sine-squared profile, apertures 58 mm, length 130 mm, 18 mm circular throats
+   (TE11 cutoff 9.8 GHz).
 3. WR-75 (from the band) side-coupled OMTs and straight routing to a back plate; 1.0 mm walls and 2 mm plates,
    chosen so the model weighs close to the stated 2,270 g in AlSi10Mg. All plausible.
 """,

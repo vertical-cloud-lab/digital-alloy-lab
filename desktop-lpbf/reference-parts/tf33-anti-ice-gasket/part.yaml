@@ -1,7 +1,7 @@
 slug: tf33-anti-ice-gasket
 part: TF33-P103 anti-ice gasket, printed metal (OC-ALC, Tinker AFB)
 catalog_id: tf33-anti-ice-gasket
-generated_utc: '2026-12-13T05:43:29Z'
+generated_utc: '2026-12-13T07:24:16Z'
 fidelity:
   grade: C
   reason: outer and inner diameters are scaled from a US Air Force photo of two printed gaskets on a legal-size
@@ -71,9 +71,9 @@ still_guessed:
 - tolerances of the sealing face
 model:
   bbox_mm:
-  - 85.821
-  - 85.847
-  - 7.64
+  - 85.447
+  - 85.473
+  - 7.4
   volume_mm3: 9518.9
   valid_solid: true
   mass_g_in_original_material: null

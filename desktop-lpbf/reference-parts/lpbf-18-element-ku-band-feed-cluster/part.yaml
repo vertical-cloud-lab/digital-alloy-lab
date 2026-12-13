@@ -1,25 +1,54 @@
 slug: lpbf-18-element-ku-band-feed-cluster
-part: Integrated 18-element Ku-band multibeam feed cluster (horns, side-coupled OMTs, routing) in one LPBF build
+part: Integrated 18-element Ku-band multibeam feed cluster (spline horns, side-coupling OMTs, routing) in one LPBF
+  build
 catalog_id: lpbf-18-element-ku-band-feed-cluster
-generated_utc: '2026-12-13T06:41:27Z'
+generated_utc: '2026-12-13T07:25:22Z'
 fidelity:
   grade: D
-  reason: 'the envelope (191 x 392 x 305 mm) and mass (about 2,270 g) are stated (S1), but the layout is not known
-    here: an 18-feed 3 x 6 grid fills the stated face exactly, so it is drawn with plausible horns, OMTs and straight
-    routing.'
+  reason: 'stated (S1): the envelope 191 x 392 x 305 mm, the mass (about 2270 g), the element count (18) and each
+    element''s topology (spline-profile horn, side-coupling OMT, waveguide routing). Estimated: the layout (an 18-feed
+    3 x 6 grid fills the stated face exactly), horn size and profile, OMT and routing geometry. The photo (S1 Fig.
+    18(a), (c) Airbus DS) was not available to scale from, so grade D.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
 material: AlSi10Mg
 sources:
   S1:
-    title: How 3-D printing is changing RF/microwave components
-    org: IEEE Journal of Microwaves
+    title: How 3D-Printing Is Changing RF Front-End Design for Space Applications (Peverini, Lumia, Addamo, Virone,
+      Fonseca)
+    org: IEEE Journal of Microwaves 3(2)
     date: '2023'
-    url: https://doi.org/10.1109/jmw.2023.3250343
-    license: CC BY 4.0 journal (figure not retrieved; cited only)
-    used_for: 'Fig. 18: 18-element Ku-band feed cluster, 191 x 392 x 305 mm, about 2,270 g, nearly 90 % lighter
-      than machined (row data; the PDF refused the runner)'
+    url: https://doi.org/10.1109/JMW.2023.3250343
+    license: CC BY 4.0 article text; its Fig. 18 is credited (c) 2019 Airbus Defence and Space, so not reused (cited
+      only)
+    used_for: 'Sec. IV-C and Fig. 18 (page text read through the lab network 2026-12-13): eighteen Ku-band Tx/Rx
+      feed chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to the test interface,
+      one LPBF aluminum-alloy part; 191 mm x 392 mm x 305 mm; about 2270 g, almost 90 % lighter than machining;
+      40-beam European coverage from a three-reflector single-feed-per-beam antenna'
+  S2:
+    title: Ku-band SFB-cluster manufactured by additive manufacturing techniques (Kilian et al.)
+    org: Proc. 13th European Conference on Antennas and Propagation (EuCAP 2019), Airbus Defence and Space
+    date: '2019'
+    url: https://doi.org/10.1109/JMW.2023.3250343
+    license: copyrighted, cited only (S1 ref. [82]; original not retrieved)
+    used_for: original report of the cluster (S1 ref. [82]); URL points to S1, which cites it
+  S3:
+    title: Multiple spot beam reflector antenna for high throughput satellites using additive manufacturing technology
+      (Sommer et al.)
+    org: Proc. EuCAP 2019, Airbus Defence and Space
+    date: '2019'
+    url: https://doi.org/10.1109/JMW.2023.3250343
+    license: copyrighted, cited only (S1 ref. [81]; original not retrieved)
+    used_for: the antenna the cluster serves (S1 ref. [81]); URL points to S1, which cites it
+  S4:
+    title: Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing (Szymkiewicz, Konkel,
+      Hartwanger, Schneider)
+    org: EuCAP 2016, Airbus Defence and Space
+    date: '2016'
+    url: https://doi.org/10.1109/EuCAP.2016.7481434
+    license: copyrighted, cited only
+    used_for: the same group's printed Ku-band side-arm OMT, the OMT type drawn here (topology only)
 dimensions:
   env_w:
     value: 191.0
@@ -65,8 +94,14 @@ dimensions:
   horn_len:
     value: 130.0
     unit: mm
-    source: 'est.: smooth-wall horn length'
+    source: 'est.: spline-profile horn length (S1 states the profile type, not its size)'
     uncertainty: +-30
+  spline_a:
+    value: 0.75
+    unit: '-'
+    source: 'est.: weight of the sine-squared term in the spline profile r(u) = Rt + (Ra - Rt) * ((1 - a) u + a
+      sin^2(pi u / 2)); gives the S-shaped flare typical of spline horns'
+    uncertainty: unknown
   throat_dia:
     value: 18.0
     unit: mm
@@ -99,13 +134,17 @@ dimensions:
     uncertainty: +-1
 plausible_features:
 - 3 x 6 grid
-- smooth-wall conical horns 58 mm across
-- side-coupled OMTs with one side arm and one in-line port each
+- spline horns 58 mm across and 130 mm long with an S-shaped profile (the type is stated, the size and profile are
+  not)
+- side-coupled OMTs with one side arm and one in-line port each (type stated, geometry not)
 - straight WR-75 routing to a back plate
 - corner posts
 pins_down:
-- envelope 191 x 392 x 305 mm and about 2,270 g, nearly 90 % lighter than a machined equivalent (S1)
-- horns, side-coupling OMTs and waveguide routing printed as one part in an aluminum alloy (S1)
+- envelope 191 x 392 x 305 mm and about 2270 g, almost 90 % lighter than a machined equivalent (S1)
+- 18 Ku-band Tx/Rx feed chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to the measurement
+  interface, printed as one LPBF part in an aluminum alloy (S1, citing S2 and S3)
+- 18 elements were printed because that size fits the printer's build volume; the antenna it demonstrates is a 40-beam
+  European coverage from a three-reflector single-feed-per-beam antenna (S1)
 - a 3 x 6 grid at 65.3 x 63.7 mm pitch matches the 392 x 191 mm face
 still_guessed:
 - the real feed arrangement (could be hexagonal or staggered)
@@ -116,12 +155,12 @@ model:
   bbox_mm:
   - 392.0
   - 191.0
-  - 305.159
-  volume_mm3: 884214.3
+  - 305.0
+  volume_mm3: 883571.7
   valid_solid: true
-  mass_g_in_original_material: 2360.9
-  mass_g_in_AlSi10Mg: 2360.9
-  stl_triangles: 40100
+  mass_g_in_original_material: 2359.1
+  mass_g_in_AlSi10Mg: 2359.1
+  stl_triangles: 122180
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):

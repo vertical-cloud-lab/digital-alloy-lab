@@ -1,7 +1,7 @@
 slug: nlr-am-titanium-propellant-tank-espa
 part: Dawn Aerospace / NLR additively manufactured titanium propellant tank for ESPA-class satellites (qual tank)
 catalog_id: nlr-am-titanium-propellant-tank-espa
-generated_utc: '2026-12-13T06:32:38Z'
+generated_utc: '2026-12-13T07:24:21Z'
 fidelity:
   grade: C
   reason: shape and proportions are read off one published photo of the qualification tank and scaled from its 1/4
@@ -116,9 +116,9 @@ still_guessed:
 - inner features
 model:
   bbox_mm:
-  - 399.074
-  - 194.721
-  - 202.353
+  - 398.23
+  - 190.0
+  - 199.99
   volume_mm3: 553618.5
   valid_solid: true
   mass_g_in_original_material: 2452.5

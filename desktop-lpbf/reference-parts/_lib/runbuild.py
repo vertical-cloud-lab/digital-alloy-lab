@@ -3,7 +3,8 @@
 
     python3 desktop-lpbf/reference-parts/_lib/runbuild.py <part-folder> [<part-folder> ...]
 
-- waits for one of 3 slots (flock on /tmp/aero/slots/N.lock), so at most 3 builds run at once machine-wide;
+- waits for one of 3 slots (flock on $REFPART_SLOTS/N.lock, default /tmp/refpart-slots), so at most 3 builds run
+  at once machine-wide (everyone building must use the same slot folder);
 - waits until `free -m` shows >= 3500 MB available before starting;
 - runs `build.py` in its own systemd user scope with MemoryMax=3G (no swap) and a 15 min timeout,
   single-threaded BLAS/OCC, DISPLAY=:97 (shared Xvfb), and reports peak memory and wall time;

@@ -1,8 +1,8 @@
-# Integrated 18-element Ku-band multibeam feed cluster (horns, side-coupled OMTs, routing) in one LPBF build: reconstruction
+# Integrated 18-element Ku-band multibeam feed cluster (spline horns, side-coupling OMTs, routing) in one LPBF build: reconstruction
 
-Feed cluster of a space-borne multibeam reflector antenna: each of the 18 horns illuminates the reflector to form one spot beam, its orthomode transducer separates two polarizations, and the waveguide routing brings the 36 ports to the back face for the payload; printing all of it as one aluminum part removes flanges and bolts and cuts mass by nearly 90 % (S1).
+Feed cluster demonstrator (Airbus Defence and Space, EuCAP 2019) for a single-feed-per-beam multibeam antenna: a 40-beam European Ku-band coverage from three reflectors (S1). Each of the 18 spline horns illuminates its reflector to form one spot beam, its side-coupling orthomode transducer separates Tx and Rx polarizations, and the waveguide routing brings the ports to the test interface; printing all of it as one aluminum part removes flanges and bolts and cuts mass by almost 90 % (S1).
 
-Catalog row `lpbf-18-element-ku-band-feed-cluster` in [`../catalog.md`](../catalog.md). Process LPBF, material AlSi10Mg. **Fidelity D**: the envelope (191 x 392 x 305 mm) and mass (about 2,270 g) are stated (S1), but the layout is not known here: an 18-feed 3 x 6 grid fills the stated face exactly, so it is drawn with plausible horns, OMTs and straight routing.
+Catalog row `lpbf-18-element-ku-band-feed-cluster` in [`../catalog.md`](../catalog.md). Process LPBF, material AlSi10Mg. **Fidelity D**: stated (S1): the envelope 191 x 392 x 305 mm, the mass (about 2270 g), the element count (18) and each element's topology (spline-profile horn, side-coupling OMT, waveguide routing). Estimated: the layout (an 18-feed 3 x 6 grid fills the stated face exactly), horn size and profile, OMT and routing geometry. The photo (S1 Fig. 18(a), (c) Airbus DS) was not available to scale from, so grade D.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`lpbf-18-element-ku-band-feed-cluster.step`](lpbf-18-element-ku-band-feed-cluster.step), [`lpbf-18-element-ku-band-feed-cluster.stl`](lpbf-18-element-ku-band-feed-cluster.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -12,15 +12,20 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 
 | Id | Source | License | Used for |
 |---|---|---|---|
-| S1 | [How 3-D printing is changing RF/microwave components](https://doi.org/10.1109/jmw.2023.3250343) (IEEE Journal of Microwaves, 2023) | CC BY 4.0 journal (figure not retrieved; cited only) | Fig. 18: 18-element Ku-band feed cluster, 191 x 392 x 305 mm, about 2,270 g, nearly 90 % lighter than machined (row data; the PDF refused the runner) |
+| S1 | [How 3D-Printing Is Changing RF Front-End Design for Space Applications (Peverini, Lumia, Addamo, Virone, Fonseca)](https://doi.org/10.1109/JMW.2023.3250343) (IEEE Journal of Microwaves 3(2), 2023) | CC BY 4.0 article text; its Fig. 18 is credited (c) 2019 Airbus Defence and Space, so not reused (cited only) | Sec. IV-C and Fig. 18 (page text read through the lab network 2026-12-13): eighteen Ku-band Tx/Rx feed chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to the test interface, one LPBF aluminum-alloy part; 191 mm x 392 mm x 305 mm; about 2270 g, almost 90 % lighter than machining; 40-beam European coverage from a three-reflector single-feed-per-beam antenna |
+| S2 | [Ku-band SFB-cluster manufactured by additive manufacturing techniques (Kilian et al.)](https://doi.org/10.1109/JMW.2023.3250343) (Proc. 13th European Conference on Antennas and Propagation (EuCAP 2019), Airbus Defence and Space, 2019) | copyrighted, cited only (S1 ref. [82]; original not retrieved) | original report of the cluster (S1 ref. [82]); URL points to S1, which cites it |
+| S3 | [Multiple spot beam reflector antenna for high throughput satellites using additive manufacturing technology (Sommer et al.)](https://doi.org/10.1109/JMW.2023.3250343) (Proc. EuCAP 2019, Airbus Defence and Space, 2019) | copyrighted, cited only (S1 ref. [81]; original not retrieved) | the antenna the cluster serves (S1 ref. [81]); URL points to S1, which cites it |
+| S4 | [Ku-band sidearm orthomode transducer manufactured by additive layer manufacturing (Szymkiewicz, Konkel, Hartwanger, Schneider)](https://doi.org/10.1109/EuCAP.2016.7481434) (EuCAP 2016, Airbus Defence and Space, 2016) | copyrighted, cited only | the same group's printed Ku-band side-arm OMT, the OMT type drawn here (topology only) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
 ## Method
 
-1. Envelope and mass from S1 (row data; the paper's Fig. 18 was not reachable).
-2. 18 feeds on a 3 x 6 grid fill the 191 x 392 mm face at 63.7 x 65.3 mm pitch, so that layout is drawn; horn
-   apertures 58 mm, length 130 mm, 18 mm circular throats (TE11 cutoff 9.8 GHz).
+1. Envelope, mass, element count and element topology from S1's text (read through the lab network on 2026-12-13;
+   its Fig. 18(a) photo is (c) 2019 Airbus DS and its sources S2 and S3 are paywalled EuCAP papers, none retrieved).
+2. 18 feeds on a 3 x 6 grid fill the 191 x 392 mm face at 63.7 x 65.3 mm pitch, so that layout is drawn; spline
+   horns (type from S1) with an S-shaped sine-squared profile, apertures 58 mm, length 130 mm, 18 mm circular throats
+   (TE11 cutoff 9.8 GHz).
 3. WR-75 (from the band) side-coupled OMTs and straight routing to a back plate; 1.0 mm walls and 2 mm plates,
    chosen so the model weighs close to the stated 2,270 g in AlSi10Mg. All plausible.
 
@@ -36,7 +41,8 @@ No third-party image that is not public domain or openly licensed is committed; 
 | `pitch_x` | 65.3 mm | derived: 392 mm / 6 | +-2 |
 | `pitch_y` | 63.7 mm | derived: 191 mm / 3 | +-2 |
 | `horn_aperture` | 58 mm | est.: aperture inner diameter just inside the pitch (about 2.2 wavelengths at 11.7 GHz) | +-5 |
-| `horn_len` | 130 mm | est.: smooth-wall horn length | +-30 |
+| `horn_len` | 130 mm | est.: spline-profile horn length (S1 states the profile type, not its size) | +-30 |
+| `spline_a` | 0.75 - | est.: weight of the sine-squared term in the spline profile r(u) = Rt + (Ra - Rt) * ((1 - a) u + a sin^2(pi u / 2)); gives the S-shaped flare typical of spline horns | unknown |
 | `throat_dia` | 18 mm | est.: circular waveguide carrying the Ku-band TE11 mode (cutoff 9.8 GHz) | +-1.5 |
 | `omt_len` | 60 mm | est.: side-coupled OMT section | +-15 |
 | `wg_a` | 19.05 mm | standard WR-75 (10-15 GHz), chosen from the band | +-0 |
@@ -46,8 +52,9 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## What the evidence pins down
 
-- envelope 191 x 392 x 305 mm and about 2,270 g, nearly 90 % lighter than a machined equivalent (S1)
-- horns, side-coupling OMTs and waveguide routing printed as one part in an aluminum alloy (S1)
+- envelope 191 x 392 x 305 mm and about 2270 g, almost 90 % lighter than a machined equivalent (S1)
+- 18 Ku-band Tx/Rx feed chains, each a spline-profile horn, a side-coupling OMT and waveguide routing to the measurement interface, printed as one LPBF part in an aluminum alloy (S1, citing S2 and S3)
+- 18 elements were printed because that size fits the printer's build volume; the antenna it demonstrates is a 40-beam European coverage from a three-reflector single-feed-per-beam antenna (S1)
 - a 3 x 6 grid at 65.3 x 63.7 mm pitch matches the 392 x 191 mm face
 
 ## Still guessed
@@ -57,14 +64,14 @@ No third-party image that is not public domain or openly licensed is committed; 
 - OMT type, the routing paths and port positions
 - wall thickness
 - **Plausible, not from evidence:** 3 x 6 grid
-- **Plausible, not from evidence:** smooth-wall conical horns 58 mm across
-- **Plausible, not from evidence:** side-coupled OMTs with one side arm and one in-line port each
+- **Plausible, not from evidence:** spline horns 58 mm across and 130 mm long with an S-shaped profile (the type is stated, the size and profile are not)
+- **Plausible, not from evidence:** side-coupled OMTs with one side arm and one in-line port each (type stated, geometry not)
 - **Plausible, not from evidence:** straight WR-75 routing to a back plate
 - **Plausible, not from evidence:** corner posts
 
 ## Model and FT-1
 
-- Bounding box 392.0 × 191.0 × 305.2 mm, volume 884.2 cm³ (2360.9 g in AlSi10Mg by handbook density; 2360.9 g in AlSi10Mg), valid solid: True.
+- Bounding box 392.0 × 191.0 × 305.0 mm, volume 883.6 cm³ (2359.1 g in AlSi10Mg by handbook density; 2359.1 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0721x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0576 (up axis y, height 191.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0721 (up axis y, height 191.0 mm)

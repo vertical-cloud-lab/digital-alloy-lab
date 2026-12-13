@@ -1,7 +1,7 @@
 slug: siemens-sgt-700-in939-am-guide-vanes-gv1-gv2
 part: Siemens Energy SGT-700 GV1 turbine guide vane (LPBF IN939, radial in-wall cooling channels)
 catalog_id: siemens-sgt-700-in939-am-guide-vanes-gv1-gv2
-generated_utc: '2026-12-13T07:06:11Z'
+generated_utc: '2026-12-13T07:25:29Z'
 fidelity:
   grade: D
   reason: 'the cooling layout (radial in-wall channels round the profile fed from both platforms, internal cavity,
@@ -126,7 +126,7 @@ model:
   - 89.0
   volume_mm3: 84301.7
   valid_solid: true
-  mass_g_in_original_material: null
+  mass_g_in_original_material: 687.1
   mass_g_in_AlSi10Mg: 225.1
   stl_triangles: 10974
 ft1:
