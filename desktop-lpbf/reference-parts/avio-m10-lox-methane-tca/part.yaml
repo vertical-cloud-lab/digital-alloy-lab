@@ -1,0 +1,189 @@
+slug: avio-m10-lox-methane-tca
+part: Avio M10 full-scale printed thrust chamber (two halves welded at the middle, methane-cooled)
+catalog_id: avio-m10-lox-methane-tca
+generated_utc: '2026-12-13T06:00:47Z'
+fidelity:
+  grade: D
+  reason: 'proportions from the photo of the full-scale models (S2 Fig. 5) and the two-part, two-manifold architecture
+    from S2''s text, but the scale rests on an estimated chamber pressure (60 bar): the throat follows from At =
+    mdot c* / Pc with S3''s thrust and Isp, so sizes are +-15-20 %.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: 3D-printed thrust chamber passes first tests for Vega evolutions
+    org: ESA
+    date: '2020-03-03'
+    url: https://esa.int/Enabling_Support/Space_Transportation/3D-printed_thrust_chamber_passes_first_tests_for_Vega_evolutions
+    license: copyrighted, cited only
+    used_for: TCA printed in two parts and welded; 19 hot firings, 450 s, NASA MSFC; 10 t class LOX/methane expander;
+      cooling channels inspected
+  S2:
+    title: Development status of the M10 rocket engine (EUCASS2019-315)
+    org: Avio (Kajon et al.)
+    date: '2019'
+    url: https://www.eucass.eu/doi/EUCASS2019-0315.pdf
+    license: copyrighted, cited only
+    used_for: 'Sec. 4: chamber in two parts each with an integrated manifold, welded at the middle on the liner
+      and on the outer shell; sub-scale TCA one part and one material, 20 firings and 370 s (2018); methane-cooled
+      expander closed cycle; Fig. 5 photo of the full-scale TCA models (proportions read here); Fig. 4 sub-scale'
+  S3:
+    title: 'VEGA Family: M10'
+    org: Avio
+    date: '2026'
+    url: https://www.avio.com/m-10
+    license: copyrighted, cited only
+    used_for: 98 kN thrust, mixture ratio 3.4, minimum Isp 362 s (via search summary)
+dimensions:
+  thrust:
+    value: 98.0
+    unit: kN
+    source: S3 (stated), vacuum
+    uncertainty: +-2 %
+  isp:
+    value: 362.0
+    unit: s
+    source: S3, minimum vacuum Isp (stated)
+    uncertainty: +0/-0
+  pc:
+    value: 60.0
+    unit: bar
+    source: 'est.: not found in the sources read; typical of a methane expander upper-stage engine'
+    uncertainty: +-20 %
+  cstar:
+    value: 1810.0
+    unit: m/s
+    source: 'est.: LOX/CH4 at MR 3.4 (S3), 98 % of theoretical'
+    uncertainty: +-3 %
+  contraction:
+    value: 4.0
+    unit: '-'
+    source: 'S2 Fig. 5: chamber about 2.1 x the throat outside diameter (read as a contraction ratio near 4, between
+      the photo''s 5 and the usual 3)'
+    uncertainty: +-1
+  eps_printed:
+    value: 7.8
+    unit: '-'
+    source: 'S2 Fig. 5: exit about 2.8 x the throat (the flight nozzle extension continues past it)'
+    uncertainty: +-2
+  cyl_len_ratio:
+    value: 2.4
+    unit: '-'
+    source: 'S2 Fig. 5: cylinder about 2.4 x the throat outside diameter'
+    uncertainty: +-0.3
+  nozzle_len_ratio:
+    value: 2.0
+    unit: '-'
+    source: 'S2 Fig. 5: nozzle about 2.0 x the throat outside diameter'
+    uncertainty: +-0.3
+  conv_angle:
+    value: 30.0
+    unit: deg
+    source: S2 Fig. 5 (about 30 deg convergence)
+    uncertainty: +-8 deg
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: liner thickness'
+    uncertainty: unknown
+  chan_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: methane channel height'
+    uncertainty: unknown
+  closeout:
+    value: 3.0
+    unit: mm
+    source: 'est.: outer shell'
+    uncertainty: unknown
+  chan_n:
+    value: 72
+    unit: count
+    source: 'est.: channel count'
+    uncertainty: unknown
+  chan_frac:
+    value: 0.5
+    unit: '-'
+    source: 'est.: channel share of the pitch'
+    uncertainty: unknown
+  manifold_r:
+    value: 16.0
+    unit: mm
+    source: 'est.: manifold section radius (S2: each half has an integrated manifold)'
+    uncertainty: +-5 mm
+  flange_w:
+    value: 32.0
+    unit: mm
+    source: 'S2 Fig. 5: top flange about 1.3 x the chamber outside diameter'
+    uncertainty: +-10 mm
+  flange_t:
+    value: 18.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  bolts:
+    value: 24
+    unit: count
+    source: est.
+    uncertainty: +-6
+plausible_features:
+- 'IN718: S2 says the sub-scale chamber is ''one part and one material'' chosen against copper-liner designs, without
+  naming the alloy'
+- 72 channels of 3.0 mm, 1 mm liner, 3 mm shell
+- manifold stations and two ports each; flange bolting; the weld land drawn as a ring at the end of the cylinder
+pins_down:
+- two printed halves, each with an integrated manifold, welded at the middle on liner and shell (S2)
+- throat 103 mm (est.) from mdot = 27.6 kg/s (98 kN / 362 s, S3), c* 1810 m/s and Pc 60 bar
+- outline ratios (chamber, exit, cylinder and nozzle lengths against the throat) from S2 Fig. 5
+still_guessed:
+- chamber pressure, hence the absolute scale
+- channel design, manifold positions, flange
+- the injector head (S2 Fig. 5 shows two printed heads beside the chambers) is not drawn
+model:
+  bbox_mm:
+  - 342.834
+  - 391.032
+  - 640.985
+  volume_mm3: 3686948.8
+  valid_solid: true
+  mass_g_in_original_material: 30196.1
+  mass_g_in_AlSi10Mg: 9844.2
+  stl_triangles: 54372
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0323
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 390.99
+      - 635.58
+      height_mm: 340.72
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.044
+      up_axis: x
+      footprint_dia_mm: 711.12
+      height_mm: 340.72
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0298
+      up_axis: y
+      footprint_dia_mm: 698.45
+      height_mm: 390.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.044
+  fine_features:
+  - 'smallest wall 0.044 mm at 0.044 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.104 mm at 0.044 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.044x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: avio-m10-lox-methane-tca.step
+  stl: avio-m10-lox-methane-tca.stl
+  render: render.png
+section_suggestion: a 10 mm-tall, 100 mm-long arc of the throat wall with its channels on the T3 plate

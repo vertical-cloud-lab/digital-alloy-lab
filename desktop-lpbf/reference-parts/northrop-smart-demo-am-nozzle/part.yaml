@@ -1,0 +1,169 @@
+slug: northrop-smart-demo-am-nozzle
+part: 'Northrop Grumman SMART Demo solid rocket motor: additively manufactured titanium nozzle structure (housing)'
+catalog_id: northrop-smart-demo-am-nozzle
+generated_utc: '2026-12-13T06:01:13Z'
+fidelity:
+  grade: D
+  reason: the sources say only that a titanium nozzle structure (2023) and a primary nozzle (2025) were made by
+    AM for SMART Demo static tests; the motor size is not published, so this is an envelope of a typical titanium
+    nozzle housing for an assumed 0.5 m-class motor.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: AM (process not published)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Northrop Grumman tests rocket motor with AM nozzle
+    org: Metal AM magazine
+    date: 2025-09
+    url: https://www.metal-am.com/northrop-grumman-tests-rocket-motor-with-am-nozzle/
+    license: copyrighted, cited only (page refused the runner, 403; read from a search summary)
+    used_for: second SMART Demo static test at Promontory, Utah, with an additively manufactured primary nozzle
+  S2:
+    title: Northrop Grumman tests new solid rocket motor (SMART Demo, 2023-12-07)
+    org: SpaceNews
+    date: 2023-12
+    url: https://spacenews.com/?p=213768
+    license: copyrighted, cited only (read from a search summary; 429 on fetch)
+    used_for: static fire on 7 December 2023 at Promontory, about half a minute; additively manufactured parts including
+      a titanium structure in the nozzle; internally funded
+  S3:
+    title: Northrop Grumman tests solid rocket motor
+    org: Digital Engineering 24/7
+    date: 2023-12
+    url: https://www.digitalengineering247.com/article/northrop-grumman-tests-solid-rocket-motor
+    license: copyrighted, cited only (search summary)
+    used_for: nozzle structure components and long-lead tooling made by AM; developed in under a year; lead times
+      cut 75 % across the demo's technologies
+  S4:
+    title: Solid Motor Annual Rocket Technology (SMART) Demonstrator
+    org: Northrop Grumman
+    date: '2025'
+    url: https://northropgrumman.com/space/smart-demo
+    license: copyrighted, cited only
+    used_for: annual design-build-test series; additively manufactured motor components and tooling
+dimensions:
+  motor_dia:
+    value: 530.0
+    unit: mm
+    source: 'est.: a 21 in tactical-class motor; the SMART Demo motor''s size is not published'
+    uncertainty: unknown (could be 0.3-1.3 m)
+  throat_dia:
+    value: 110.0
+    unit: mm
+    source: 'est.: about 0.2 x the motor diameter'
+    uncertainty: +-40 %
+  eps:
+    value: 12.0
+    unit: '-'
+    source: 'est.: sea-level static-test nozzle'
+    uncertainty: +-5
+  entry_dia:
+    value: 291.5
+    unit: mm
+    source: 'est.: 0.55 x motor diameter at the aft-closure joint'
+    uncertainty: +-20 %
+  conv_half_angle:
+    value: 35.0
+    unit: deg
+    source: est.
+    uncertainty: +-10 deg
+  exit_half_angle:
+    value: 17.0
+    unit: deg
+    source: 'est.: conical exit cone'
+    uncertainty: +-5 deg
+  liner_throat:
+    value: 18.0
+    unit: mm
+    source: 'est.: ablative / throat insert thickness at the throat (not part of the print)'
+    uncertainty: +-8
+  liner_exit:
+    value: 7.0
+    unit: mm
+    source: 'est.: liner thickness at the exit'
+    uncertainty: +-4
+  shell_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: titanium housing wall'
+    uncertainty: +-2
+  flange_t:
+    value: 16.0
+    unit: mm
+    source: 'est.: attach flange to the aft closure'
+    uncertainty: +-5
+  flange_w:
+    value: 30.0
+    unit: mm
+    source: est.
+    uncertainty: +-10
+  flange_bolts:
+    value: 24
+    unit: count
+    source: est.
+    uncertainty: +-8
+  bolt_hole:
+    value: 10.5
+    unit: mm
+    source: 'est.: M10 clearance'
+    uncertainty: +-2
+plausible_features:
+- 'the whole size: motor diameter 530 mm, throat 110 mm, area ratio 12 (all assumed)'
+- a conical convergent-divergent titanium housing outside an ablative liner (drawn as the void it fills)
+- attach flange with 24 M10 bolts and an exit ring (any stiffening ribs or lattice are not drawn)
+- 'Ti-6Al-4V: S2 says titanium only'
+pins_down:
+- an additively manufactured titanium structure in the nozzle (S2, 2023) and an additively manufactured primary
+  nozzle (S1, 2025), both on static tests at Promontory, Utah
+- 7 December 2023 static fire of about 30 s (S2)
+still_guessed:
+- every dimension (scale unknown within about a factor of two)
+- the AM process
+- the liner, throat insert and any flex seal are not drawn
+model:
+  bbox_mm:
+  - 420.533
+  - 419.361
+  - 593.49
+  volume_mm3: 2751161.8
+  valid_solid: true
+  mass_g_in_original_material: 12187.6
+  mass_g_in_AlSi10Mg: 7345.6
+  stl_triangles: 5724
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0263
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 419.36
+      - 572.89
+      height_mm: 418.19
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0359
+      up_axis: y
+      footprint_dia_mm: 703.15
+      height_mm: 418.19
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0296
+      up_axis: x
+      footprint_dia_mm: 702.49
+      height_mm: 419.36
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0359
+  fine_features:
+  - 'smallest wall 0.144 mm at 0.0359 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.377 mm at 0.0359 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0359x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: northrop-smart-demo-am-nozzle.step
+  stl: northrop-smart-demo-am-nozzle.stl
+  render: render.png
+section_suggestion: a 10 mm-tall arc of the throat housing (about 170 mm across) on the T3 plate, cut to 100 mm
