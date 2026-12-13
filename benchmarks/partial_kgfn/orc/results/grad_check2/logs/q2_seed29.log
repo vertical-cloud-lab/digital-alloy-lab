@@ -1,0 +1,27 @@
+seed 29 q 2 pending: grad < 1e-5 at 0.00 of raw points, median move 0.232, qEI pair 9.374e-05
+seed 29 q 2 fantasy: grad < 1e-5 at 0.00 of raw points, median move 0.408, qEI pair 1.207e-03
+seed 29 q 2: batch qEI pending 512 MC 9.260e-05, pending local starts 1.746e-03
+wrote out/grad_check2/q2_seed29.json
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.grad_check --root out/step3 --out out/grad_check2 --seed 29 --q 2"
+	User time (seconds): 149.12
+	System time (seconds): 44.66
+	Percent of CPU this job got: 93%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:27.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8618460
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 13159884
+	Voluntary context switches: 6240
+	Involuntary context switches: 711
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 48
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

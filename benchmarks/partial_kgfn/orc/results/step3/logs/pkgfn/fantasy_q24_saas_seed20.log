@@ -1,0 +1,29 @@
+  pkgfn/fantasy seed 20 batch 1: nodes [2, 0, 2, 2, 2, 2, 0, 0, 3, 0, 0, 0, 2, 3, 0, 0, 2, 2, 3, 0, 2, 3, 2, 2] cost 895, regret (rec) 0.1144, acq 152.1 s, fit 30.1 s
+  pkgfn/fantasy seed 20 batch 2: nodes [0, 0, 0, 0, 2, 1, 0, 0, 0, 2, 0, 0, 2, 3, 0, 3, 3, 0, 2, 3, 2, 3, 3, 3] cost 1325, regret (rec) 0.0601, acq 193.3 s, fit 44.6 s
+  pkgfn/fantasy seed 20 batch 3: nodes [0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 3, 0, 1, 0, 0, 0, 3, 3, 3, 2, 2, 1, 1, 1] cost 1675, regret (rec) 0.0601, acq 157.5 s, fit 40.1 s
+  pkgfn/fantasy seed 20 batch 4: nodes [0, 0, 2, 0, 0, 0, 0, 2, 3, 0, 3, 3, 3, 1, 3, 1, 2, 3, 0, 3, 2, 0, 1, 3] cost 2150, regret (rec) 0.0601, acq 183.4 s, fit 41.0 s
+  pkgfn/fantasy seed 20 batch 5: nodes [0, 0, 3, 0, 0, 0, 2, 1, 3, 3, 2, 3, 1, 3, 3, 3, 0, 1, 3, 2, 0, 1, 1, 1] cost 2635, regret (rec) 0.0601, acq 201.6 s, fit 44.2 s
+wrote pkgfn/q24/fantasy_seed20.json in 1101 s (peak RSS 3285 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method fantasy --q 24 --nodes saas --seed 20 --no-wilson"
+	User time (seconds): 656.58
+	System time (seconds): 441.23
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:37.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3363660
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 192504890
+	Voluntary context switches: 8869
+	Involuntary context switches: 2713
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,28 @@
+  pkgfn/pending seed 15 batch 1: nodes [2, 0, 2, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 2, 3] cost 940, regret (rec) 0.1144, acq 26.3 s, fit 26.5 s
+  pkgfn/pending seed 15 batch 2: nodes [1, 0, 0, 1, 1, 1, 2, 2, 1, 1, 3, 3, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3] cost 1450, regret (rec) 0.1144, acq 35.9 s, fit 36.7 s
+  pkgfn/pending seed 15 batch 3: nodes [0, 0, 0, 0, 0, 3, 3, 3, 3, 2, 1, 1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2] cost 2120, regret (rec) 0.1144, acq 38.8 s, fit 39.0 s
+  pkgfn/pending seed 15 batch 4: nodes [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 2, 2, 0, 0, 0, 0, 2, 2, 2, 3, 1, 1, 3] cost 2395, regret (rec) 0.0601, acq 40.4 s, fit 43.4 s
+wrote pkgfn/q24/pending_seed15.json in 298 s (peak RSS 1349 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method pending --q 24 --nodes saas --seed 15 --no-wilson"
+	User time (seconds): 259.71
+	System time (seconds): 39.27
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:15.36
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1381176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 17963240
+	Voluntary context switches: 5933
+	Involuntary context switches: 1066
+	Swaps: 0
+	File system inputs: 232
+	File system outputs: 56
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

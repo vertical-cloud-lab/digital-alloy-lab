@@ -533,9 +533,14 @@ changed a queued job. The environment lock (`env/pip_freeze.txt`, `env/module_li
 ## Data
 
 Every file this run wrote under `out/` and `env/` in its ORC folder has a copy with a matching
-sha256 on this branch, under [`results/`](results/). The two `env/` files came last: the repo's
-`.gitignore` rule `env/` kept them out of the first commit, and the second ORC session fetched
-them on 2026-12-13. [`results/MANIFEST.csv`](results/MANIFEST.csv)
+sha256 on this branch, under [`results/`](results/). 3244 of them came late: the repo's
+`.gitignore` rules `env/`, `*.log` and `*.out` kept the environment lock, the 2436 per-run logs
+and the 806 Slurm output files out of this run's commits, although `MANIFEST.csv` listed them as
+committed. The second ORC session (2026-12-13) fetched them from this run's ORC folder, checked
+every sha256 against `MANIFEST.csv` (3244 of 3244 matched), exempted these folders from those
+rules, and committed them. Two Slurm output files named a compute node in a cancellation
+message; the copies here say `(node)` instead, and their `MANIFEST.csv` rows give both sums.
+[`results/MANIFEST.csv`](results/MANIFEST.csv)
 lists each file's ORC path, size, sha256 and repo path; [`fetch.sh`](fetch.sh) checked every sum
 after the transfer, and checked that no file names the ORC user. Per folder
 ([`data_table.py`](data_table.py); the digest is the sha256 of the folder's sorted

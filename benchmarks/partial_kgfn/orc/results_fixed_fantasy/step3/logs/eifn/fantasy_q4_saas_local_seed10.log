@@ -1,0 +1,30 @@
+  eifn/fantasy seed 10 batch 1: regret 0.0120 (rec 0.0120), acq 17.9 s, fit 36.6 s
+  eifn/fantasy seed 10 batch 2: regret 0.0120 (rec 0.0120), acq 22.7 s, fit 32.9 s
+  eifn/fantasy seed 10 batch 3: regret 0.0027 (rec 0.0027), acq 44.0 s, fit 39.1 s
+  eifn/fantasy seed 10 batch 4: regret 0.0004 (rec 0.0004), acq 46.2 s, fit 40.4 s
+  eifn/fantasy seed 10 batch 5: regret 0.0000 (rec 0.0000), acq 66.4 s, fit 34.1 s
+  eifn/fantasy seed 10 batch 6: regret 0.0000 (rec 0.0000), acq 99.1 s, fit 33.4 s
+wrote eifn/q4/fantasy_local_seed10.json in 532 s (peak RSS 8483 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method fantasy --q 4 --nodes saas --seed 10 --tag _local --local-starts --no-wilson"
+	User time (seconds): 359.88
+	System time (seconds): 171.54
+	Percent of CPU this job got: 94%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:22.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8686752
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 99
+	Minor (reclaiming a frame) page faults: 76031760
+	Voluntary context switches: 6886
+	Involuntary context switches: 3034
+	Swaps: 0
+	File system inputs: 22448
+	File system outputs: 64
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

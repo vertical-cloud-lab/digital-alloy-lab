@@ -1,0 +1,2 @@
+pkgfn_rec out/step3 seed 10: exit 0, 13 written, 0 failed
+pkgfn_rec out/step3_hd8 seed 10: exit 0, 2 written, 0 failed

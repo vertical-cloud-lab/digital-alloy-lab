@@ -1,0 +1,43 @@
+  pkgfn/pending seed 36 batch 1: nodes [2, 2, 0, 0, 0, 2, 2, 0] cost 620, regret (rec) 0.2438, acq 13.5 s, fit 32.4 s
+  pkgfn/pending seed 36 batch 2: nodes [2, 0, 0, 0, 0, 0, 1, 2] cost 675, regret (rec) 0.1144, acq 16.5 s, fit 46.4 s
+  pkgfn/pending seed 36 batch 3: nodes [3, 2, 2, 2, 2, 3, 2, 0] cost 820, regret (rec) 0.1144, acq 20.9 s, fit 55.7 s
+  pkgfn/pending seed 36 batch 4: nodes [0, 0, 0, 0, 2, 0, 0, 0] cost 865, regret (rec) 0.1144, acq 18.2 s, fit 39.7 s
+  pkgfn/pending seed 36 batch 5: nodes [0, 3, 1, 1, 0, 0, 2, 2] cost 965, regret (rec) 0.0601, acq 20.0 s, fit 121.4 s
+  pkgfn/pending seed 36 batch 6: nodes [0, 0, 0, 0, 3, 3, 2, 2] cost 1095, regret (rec) 0.0601, acq 45.4 s, fit 79.8 s
+  pkgfn/pending seed 36 batch 7: nodes [2, 0, 0, 0, 0, 1, 0, 0] cost 1145, regret (rec) 0.0601, acq 54.2 s, fit 101.3 s
+  pkgfn/pending seed 36 batch 8: nodes [0, 0, 0, 0, 0, 0, 2, 1] cost 1195, regret (rec) 0.0601, acq 56.7 s, fit 111.8 s
+  pkgfn/pending seed 36 batch 9: nodes [0, 0, 0, 2, 0, 0, 0, 1] cost 1245, regret (rec) 0.0601, acq 59.5 s, fit 104.5 s
+  pkgfn/pending seed 36 batch 10: nodes [0, 0, 0, 1, 3, 3, 0, 0] cost 1370, regret (rec) 0.0601, acq 63.4 s, fit 104.3 s
+  pkgfn/pending seed 36 batch 11: nodes [2, 2, 2, 1, 0, 3, 2, 3] cost 1515, regret (rec) 0.0601, acq 77.3 s, fit 89.4 s
+  pkgfn/pending seed 36 batch 12: nodes [2, 0, 0, 3, 2, 2, 0, 0] cost 1610, regret (rec) 0.0601, acq 44.4 s, fit 71.2 s
+  pkgfn/pending seed 36 batch 13: nodes [1, 0, 2, 0, 2, 0, 0, 0] cost 1665, regret (rec) 0.0601, acq 51.4 s, fit 100.4 s
+  pkgfn/pending seed 36 batch 14: nodes [3, 3, 0, 3, 2, 2, 2, 2] cost 1845, regret (rec) 0.0601, acq 98.3 s, fit 151.5 s
+  pkgfn/pending seed 36 batch 15: nodes [0, 3, 2, 2, 3, 0, 0, 1] cost 1980, regret (rec) 0.0601, acq 93.1 s, fit 181.4 s
+  pkgfn/pending seed 36 batch 16: nodes [0, 2, 1, 0, 2, 2, 1, 1] cost 2050, regret (rec) 0.0601, acq 92.7 s, fit 157.4 s
+  pkgfn/pending seed 36 batch 17: nodes [0, 0, 0, 0, 1, 0, 3, 1] cost 2140, regret (rec) 0.0601, acq 72.5 s, fit 143.7 s
+  pkgfn/pending seed 36 batch 18: nodes [0, 0, 0, 0, 0, 0, 0, 1] cost 2185, regret (rec) 0.0601, acq 59.5 s, fit 118.1 s
+  pkgfn/pending seed 36 batch 19: nodes [0, 0, 0, 3, 1, 2, 1, 1] cost 2285, regret (rec) 0.0601, acq 67.7 s, fit 235.9 s
+wrote pkgfn/q8/pending_seed36.json in 3199 s (peak RSS 2260 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family pkgfn --method pending --q 8 --nodes saas --seed 36"
+	User time (seconds): 929.64
+	System time (seconds): 105.17
+	Percent of CPU this job got: 32%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 53:47.29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2314464
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 48632846
+	Voluntary context switches: 6517
+	Involuntary context switches: 119620
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 192
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

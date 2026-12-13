@@ -1,0 +1,48 @@
+  eifn/pending seed 21 batch 1: regret 0.2260 (rec 0.2406), acq 0.6 s, fit 54.3 s
+  eifn/pending seed 21 batch 2: regret 0.2260 (rec 0.2976), acq 0.2 s, fit 47.4 s
+  eifn/pending seed 21 batch 3: regret 0.2260 (rec 0.0601), acq 0.6 s, fit 39.9 s
+  eifn/pending seed 21 batch 4: regret 0.2260 (rec 0.0601), acq 0.2 s, fit 33.3 s
+  eifn/pending seed 21 batch 5: regret 0.2260 (rec 0.0601), acq 0.2 s, fit 33.5 s
+  eifn/pending seed 21 batch 6: regret 0.0038 (rec 0.0038), acq 0.2 s, fit 31.5 s
+  eifn/pending seed 21 batch 7: regret 0.0038 (rec 0.0038), acq 0.3 s, fit 34.0 s
+  eifn/pending seed 21 batch 8: regret 0.0038 (rec 0.0038), acq 0.2 s, fit 32.7 s
+  eifn/pending seed 21 batch 9: regret 0.0038 (rec 0.0193), acq 0.5 s, fit 36.6 s
+  eifn/pending seed 21 batch 10: regret 0.0038 (rec 0.0038), acq 0.5 s, fit 36.3 s
+  eifn/pending seed 21 batch 11: regret 0.0020 (rec 0.0020), acq 0.8 s, fit 35.7 s
+  eifn/pending seed 21 batch 12: regret 0.0018 (rec 0.0018), acq 0.9 s, fit 70.5 s
+  eifn/pending seed 21 batch 13: regret 0.0018 (rec 0.0018), acq 0.7 s, fit 38.8 s
+  eifn/pending seed 21 batch 14: regret 0.0018 (rec 0.0018), acq 0.6 s, fit 38.1 s
+  eifn/pending seed 21 batch 15: regret 0.0018 (rec 0.0018), acq 1.2 s, fit 34.7 s
+  eifn/pending seed 21 batch 16: regret 0.0018 (rec 0.0018), acq 0.2 s, fit 37.1 s
+  eifn/pending seed 21 batch 17: regret 0.0001 (rec 0.0001), acq 0.7 s, fit 34.8 s
+  eifn/pending seed 21 batch 18: regret 0.0000 (rec 0.0000), acq 1.7 s, fit 35.8 s
+  eifn/pending seed 21 batch 19: regret 0.0000 (rec 0.0000), acq 0.3 s, fit 34.9 s
+  eifn/pending seed 21 batch 20: regret 0.0000 (rec 0.0000), acq 1.4 s, fit 34.8 s
+  eifn/pending seed 21 batch 21: regret 0.0000 (rec 0.0000), acq 0.8 s, fit 35.1 s
+  eifn/pending seed 21 batch 22: regret 0.0000 (rec 0.0000), acq 1.0 s, fit 33.1 s
+  eifn/pending seed 21 batch 23: regret 0.0000 (rec 0.0000), acq 1.2 s, fit 33.0 s
+  eifn/pending seed 21 batch 24: regret 0.0000 (rec 0.0000), acq 0.5 s, fit 33.8 s
+wrote eifn/q1/pending_point_seed21.json in 930 s (peak RSS 490 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 1 --nodes point --seed 21"
+	User time (seconds): 837.87
+	System time (seconds): 2.41
+	Percent of CPU this job got: 87%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:55.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 502220
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 216
+	Minor (reclaiming a frame) page faults: 1101438
+	Voluntary context switches: 7240
+	Involuntary context switches: 7824
+	Swaps: 0
+	File system inputs: 48376
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

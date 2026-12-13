@@ -42,6 +42,12 @@ hits=$(grep -rlw -e "$U" -e "$UID_ORC" -e "/home/$U" "$DEST" 2>/dev/null | wc -l
 echo "scrub gate: $hits files name the ORC user or user id"
 [ "$hits" -eq 0 ] || { grep -rlw -e "$U" -e "$UID_ORC" "$DEST" | head; exit 1; }
 
+# a file that .gitignore drops never reaches the branch, whatever MANIFEST.csv says (*.log, *.out
+# and env/ kept 3244 files of the first ORC run off it until 2026-12-13)
+ign=$(git ls-files --others --ignored --exclude-standard -- "$DEST" | wc -l)
+echo "ignore check: $ign files under $DEST are ignored by .gitignore"
+[ "$ign" -eq 0 ] || { git ls-files --others --ignored --exclude-standard -- "$DEST" | head; exit 1; }
+
 # MANIFEST.csv: every file, its size and sha256, and where each copy lives
 python3 - "$TMP/x/sums.txt" "$DEST" "$RUN_REMOTE" <<'PY'
 import csv, hashlib, re, sys

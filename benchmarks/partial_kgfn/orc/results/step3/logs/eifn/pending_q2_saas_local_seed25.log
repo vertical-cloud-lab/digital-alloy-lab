@@ -1,0 +1,38 @@
+  eifn/pending seed 25 batch 1: regret 0.5478 (rec 0.5478), acq 3.0 s, fit 33.4 s
+  eifn/pending seed 25 batch 2: regret 0.2085 (rec 0.2085), acq 2.1 s, fit 35.3 s
+  eifn/pending seed 25 batch 3: regret 0.0787 (rec 0.0787), acq 2.3 s, fit 40.8 s
+  eifn/pending seed 25 batch 4: regret 0.0085 (rec 0.0085), acq 2.0 s, fit 37.6 s
+  eifn/pending seed 25 batch 5: regret 0.0017 (rec 0.0017), acq 3.3 s, fit 37.7 s
+  eifn/pending seed 25 batch 6: regret 0.0017 (rec 0.0017), acq 5.3 s, fit 45.2 s
+  eifn/pending seed 25 batch 7: regret 0.0017 (rec 0.0017), acq 3.0 s, fit 37.7 s
+  eifn/pending seed 25 batch 8: regret 0.0001 (rec 0.0001), acq 3.5 s, fit 37.4 s
+  eifn/pending seed 25 batch 9: regret 0.0000 (rec 0.0000), acq 3.7 s, fit 35.7 s
+  eifn/pending seed 25 batch 10: regret 0.0000 (rec 0.0000), acq 4.7 s, fit 37.1 s
+~/dal_hpc/runs/343-48943363625/code/d45e5cea9ad1/benchmarks/partial_kgfn/orc/grad_check.py:91: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=prob.bounds[0], upper_bounds=prob.bounds[1],
+  eifn/pending seed 25 batch 11: regret 0.0000 (rec 0.0000), acq 10.2 s, fit 39.4 s
+  eifn/pending seed 25 batch 12: regret 0.0000 (rec 0.0000), acq 5.2 s, fit 37.9 s
+wrote eifn/q2/pending_local_seed25.json in 541 s (peak RSS 1375 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 2 --nodes saas --seed 25 --tag _local --local-starts --no-wilson"
+	User time (seconds): 499.70
+	System time (seconds): 40.71
+	Percent of CPU this job got: 95%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:25.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1408380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16409861
+	Voluntary context switches: 5989
+	Involuntary context switches: 1133
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

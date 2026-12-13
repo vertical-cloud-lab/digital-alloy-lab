@@ -1,0 +1,26 @@
+  eifn/pending seed 9 batch 1: regret 0.0755 (rec 0.0755), acq 194.1 s, fit 63.0 s
+  eifn/pending seed 9 batch 2: regret 0.0206 (rec 0.0206), acq 373.4 s, fit 54.0 s
+wrote eifn/q12/pending_logmax_seed9.json in 697 s (peak RSS 1383 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 12 --nodes saas --seed 9 --tag _logmax --no-wilson"
+	User time (seconds): 625.71
+	System time (seconds): 68.72
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 11:57.40
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1416068
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 20914191
+	Voluntary context switches: 5975
+	Involuntary context switches: 1737
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

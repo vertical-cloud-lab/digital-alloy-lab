@@ -1,0 +1,48 @@
+  eifn/pending seed 20 batch 1: regret 0.2055 (rec 0.2055), acq 0.7 s, fit 32.6 s
+  eifn/pending seed 20 batch 2: regret 0.0597 (rec 0.0597), acq 0.4 s, fit 34.0 s
+  eifn/pending seed 20 batch 3: regret 0.0597 (rec 0.0597), acq 1.0 s, fit 31.0 s
+  eifn/pending seed 20 batch 4: regret 0.0016 (rec 0.0016), acq 1.0 s, fit 34.9 s
+  eifn/pending seed 20 batch 5: regret 0.0016 (rec 0.0016), acq 0.6 s, fit 35.6 s
+  eifn/pending seed 20 batch 6: regret 0.0016 (rec 0.0016), acq 0.7 s, fit 36.6 s
+  eifn/pending seed 20 batch 7: regret 0.0016 (rec 0.0016), acq 0.8 s, fit 33.6 s
+  eifn/pending seed 20 batch 8: regret 0.0016 (rec 0.0016), acq 1.1 s, fit 39.3 s
+  eifn/pending seed 20 batch 9: regret 0.0016 (rec 0.0019), acq 1.8 s, fit 37.4 s
+  eifn/pending seed 20 batch 10: regret 0.0003 (rec 0.0003), acq 1.0 s, fit 34.9 s
+  eifn/pending seed 20 batch 11: regret 0.0003 (rec 0.0003), acq 1.0 s, fit 37.4 s
+  eifn/pending seed 20 batch 12: regret 0.0001 (rec 0.0001), acq 1.5 s, fit 38.0 s
+  eifn/pending seed 20 batch 13: regret 0.0000 (rec 0.0000), acq 1.2 s, fit 35.9 s
+  eifn/pending seed 20 batch 14: regret 0.0000 (rec 0.0000), acq 1.2 s, fit 32.9 s
+  eifn/pending seed 20 batch 15: regret 0.0000 (rec 0.0000), acq 1.0 s, fit 32.9 s
+  eifn/pending seed 20 batch 16: regret 0.0000 (rec 0.0000), acq 1.0 s, fit 34.3 s
+  eifn/pending seed 20 batch 17: regret 0.0000 (rec 0.0000), acq 1.1 s, fit 33.5 s
+  eifn/pending seed 20 batch 18: regret 0.0000 (rec 0.0000), acq 1.3 s, fit 32.2 s
+  eifn/pending seed 20 batch 19: regret 0.0000 (rec 0.0000), acq 2.7 s, fit 35.2 s
+  eifn/pending seed 20 batch 20: regret 0.0000 (rec 0.0000), acq 1.5 s, fit 33.3 s
+  eifn/pending seed 20 batch 21: regret 0.0000 (rec 0.0000), acq 1.7 s, fit 33.1 s
+  eifn/pending seed 20 batch 22: regret 0.0000 (rec 0.0000), acq 2.3 s, fit 33.6 s
+  eifn/pending seed 20 batch 23: regret 0.0000 (rec 0.0000), acq 1.9 s, fit 36.2 s
+  eifn/pending seed 20 batch 24: regret 0.0000 (rec 0.0000), acq 1.9 s, fit 34.7 s
+wrote eifn/q1/pending_local_seed20.json in 924 s (peak RSS 1217 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3 --family eifn --method pending --q 1 --nodes saas --seed 20 --tag _local --local-starts --local-first"
+	User time (seconds): 864.64
+	System time (seconds): 55.25
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:43.52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1246476
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 25529335
+	Voluntary context switches: 6443
+	Involuntary context switches: 3330
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

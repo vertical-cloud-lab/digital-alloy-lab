@@ -1,0 +1,36 @@
+wrote pkgfn_rec/q1/pending_map_seed4.json: regret 1.79e-02 (grid 0.1144), grid matches the run at 7 of 7 checkpoints, 13 s
+wrote pkgfn_rec/q24/fantasy_seed4.json: regret 2.00e-02 (grid 0.1144), grid matches the run at 7 of 7 checkpoints, 152 s
+wrote pkgfn_rec/q24/pending_seed4.json: regret 1.02e-03 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 205 s
+wrote pkgfn_rec/q12/fantasy_seed4.json: regret 1.67e-03 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 270 s
+wrote pkgfn_rec/q1/pending_point_seed4.json: regret 5.14e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 283 s
+wrote pkgfn_rec/q12/pending_seed4.json: regret 5.15e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 303 s
+wrote pkgfn_rec/q2/fantasy_seed4.json: regret 5.14e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 302 s
+wrote pkgfn_rec/q2/pending_seed4.json: regret 5.15e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 312 s
+wrote pkgfn_rec/q1/pending_seed4.json: regret 5.16e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 331 s
+wrote pkgfn_rec/q4/fantasy_seed4.json: regret 5.16e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 297 s
+wrote pkgfn_rec/q4/pending_seed4.json: regret 7.11e-05 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 281 s
+wrote pkgfn_rec/q8/fantasy_seed4.json: regret 5.20e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 252 s
+wrote pkgfn_rec/q8/pending_seed4.json: regret 5.23e-04 (grid 0.0601), grid matches the run at 7 of 7 checkpoints, 273 s
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.pkgfn_rec --root out/step3 --seed 4 --workers 8"
+	User time (seconds): 3099.29
+	System time (seconds): 245.26
+	Percent of CPU this job got: 527%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:34.60
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 780696
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 55
+	Minor (reclaiming a frame) page faults: 65441036
+	Voluntary context switches: 124828
+	Involuntary context switches: 24554
+	Swaps: 0
+	File system inputs: 584
+	File system outputs: 208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

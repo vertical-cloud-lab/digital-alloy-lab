@@ -1,0 +1,202 @@
+  pkgfn/pending seed 12 batch 1: nodes [0] cost 565, regret (rec) 0.6222, acq 1.8 s, fit 9.2 s
+  pkgfn/pending seed 12 batch 2: nodes [0] cost 570, regret (rec) 0.6913, acq 1.5 s, fit 9.9 s
+  pkgfn/pending seed 12 batch 3: nodes [0] cost 575, regret (rec) 0.6913, acq 1.3 s, fit 9.6 s
+  pkgfn/pending seed 12 batch 4: nodes [2] cost 585, regret (rec) 0.6913, acq 1.1 s, fit 9.5 s
+  pkgfn/pending seed 12 batch 5: nodes [0] cost 590, regret (rec) 0.1119, acq 1.1 s, fit 12.4 s
+  pkgfn/pending seed 12 batch 6: nodes [0] cost 595, regret (rec) 0.1119, acq 1.1 s, fit 10.9 s
+  pkgfn/pending seed 12 batch 7: nodes [0] cost 600, regret (rec) 0.5951, acq 1.1 s, fit 9.8 s
+  pkgfn/pending seed 12 batch 8: nodes [0] cost 605, regret (rec) 0.5189, acq 1.2 s, fit 11.9 s
+  pkgfn/pending seed 12 batch 9: nodes [2] cost 615, regret (rec) 0.7751, acq 1.1 s, fit 10.4 s
+  pkgfn/pending seed 12 batch 10: nodes [2] cost 625, regret (rec) 0.7751, acq 1.2 s, fit 14.0 s
+  pkgfn/pending seed 12 batch 11: nodes [0] cost 630, regret (rec) 0.3037, acq 1.1 s, fit 10.9 s
+  pkgfn/pending seed 12 batch 12: nodes [0] cost 635, regret (rec) 0.3037, acq 1.3 s, fit 10.1 s
+  pkgfn/pending seed 12 batch 13: nodes [2] cost 645, regret (rec) 0.3037, acq 1.2 s, fit 12.9 s
+  pkgfn/pending seed 12 batch 14: nodes [2] cost 655, regret (rec) 0.7751, acq 1.2 s, fit 11.5 s
+  pkgfn/pending seed 12 batch 15: nodes [2] cost 665, regret (rec) 0.3037, acq 1.3 s, fit 11.3 s
+  pkgfn/pending seed 12 batch 16: nodes [2] cost 675, regret (rec) 0.3037, acq 1.2 s, fit 13.0 s
+  pkgfn/pending seed 12 batch 17: nodes [0] cost 680, regret (rec) 0.3037, acq 1.1 s, fit 13.6 s
+  pkgfn/pending seed 12 batch 18: nodes [2] cost 690, regret (rec) 0.3037, acq 1.9 s, fit 25.2 s
+  pkgfn/pending seed 12 batch 19: nodes [0] cost 695, regret (rec) 0.3037, acq 1.6 s, fit 13.8 s
+  pkgfn/pending seed 12 batch 20: nodes [2] cost 705, regret (rec) 0.3037, acq 1.7 s, fit 23.2 s
+  pkgfn/pending seed 12 batch 21: nodes [2] cost 715, regret (rec) 0.3037, acq 2.9 s, fit 13.8 s
+  pkgfn/pending seed 12 batch 22: nodes [0] cost 720, regret (rec) 0.3037, acq 2.7 s, fit 14.8 s
+  pkgfn/pending seed 12 batch 23: nodes [0] cost 725, regret (rec) 0.3037, acq 1.9 s, fit 15.0 s
+  pkgfn/pending seed 12 batch 24: nodes [0] cost 730, regret (rec) 0.3037, acq 2.1 s, fit 21.7 s
+  pkgfn/pending seed 12 batch 25: nodes [0] cost 735, regret (rec) 0.3037, acq 2.8 s, fit 18.8 s
+  pkgfn/pending seed 12 batch 26: nodes [0] cost 740, regret (rec) 0.3037, acq 2.9 s, fit 16.4 s
+  pkgfn/pending seed 12 batch 27: nodes [0] cost 745, regret (rec) 0.2268, acq 2.1 s, fit 15.7 s
+  pkgfn/pending seed 12 batch 28: nodes [2] cost 755, regret (rec) 0.3037, acq 2.2 s, fit 11.5 s
+  pkgfn/pending seed 12 batch 29: nodes [0] cost 760, regret (rec) 0.3037, acq 2.8 s, fit 15.0 s
+  pkgfn/pending seed 12 batch 30: nodes [0] cost 765, regret (rec) 0.3346, acq 2.4 s, fit 17.5 s
+  pkgfn/pending seed 12 batch 31: nodes [0] cost 770, regret (rec) 0.3346, acq 3.0 s, fit 17.4 s
+  pkgfn/pending seed 12 batch 32: nodes [0] cost 775, regret (rec) 0.3346, acq 2.7 s, fit 17.9 s
+  pkgfn/pending seed 12 batch 33: nodes [0] cost 780, regret (rec) 0.3037, acq 3.2 s, fit 15.1 s
+  pkgfn/pending seed 12 batch 34: nodes [0] cost 785, regret (rec) 0.3346, acq 3.7 s, fit 17.7 s
+  pkgfn/pending seed 12 batch 35: nodes [2] cost 795, regret (rec) 0.3346, acq 2.0 s, fit 18.4 s
+  pkgfn/pending seed 12 batch 36: nodes [3] cost 840, regret (rec) 0.2377, acq 3.3 s, fit 14.4 s
+  pkgfn/pending seed 12 batch 37: nodes [0] cost 845, regret (rec) 0.2377, acq 3.3 s, fit 21.0 s
+  pkgfn/pending seed 12 batch 38: nodes [0] cost 850, regret (rec) 0.2377, acq 2.2 s, fit 18.4 s
+  pkgfn/pending seed 12 batch 39: nodes [2] cost 860, regret (rec) 0.2377, acq 2.0 s, fit 16.6 s
+  pkgfn/pending seed 12 batch 40: nodes [0] cost 865, regret (rec) 0.2377, acq 3.5 s, fit 25.2 s
+  pkgfn/pending seed 12 batch 41: nodes [0] cost 870, regret (rec) 0.2377, acq 3.3 s, fit 19.1 s
+  pkgfn/pending seed 12 batch 42: nodes [0] cost 875, regret (rec) 0.2377, acq 3.4 s, fit 24.4 s
+  pkgfn/pending seed 12 batch 43: nodes [0] cost 880, regret (rec) 0.2172, acq 2.9 s, fit 24.8 s
+  pkgfn/pending seed 12 batch 44: nodes [0] cost 885, regret (rec) 0.1983, acq 2.7 s, fit 24.7 s
+  pkgfn/pending seed 12 batch 45: nodes [0] cost 890, regret (rec) 0.1119, acq 3.0 s, fit 23.6 s
+  pkgfn/pending seed 12 batch 46: nodes [0] cost 895, regret (rec) 0.1119, acq 2.5 s, fit 21.2 s
+  pkgfn/pending seed 12 batch 47: nodes [2] cost 905, regret (rec) 0.1119, acq 3.5 s, fit 19.8 s
+  pkgfn/pending seed 12 batch 48: nodes [2] cost 915, regret (rec) 0.1119, acq 2.1 s, fit 19.4 s
+  pkgfn/pending seed 12 batch 49: nodes [2] cost 925, regret (rec) 0.1119, acq 1.6 s, fit 18.4 s
+  pkgfn/pending seed 12 batch 50: nodes [0] cost 930, regret (rec) 0.1119, acq 1.6 s, fit 24.9 s
+  pkgfn/pending seed 12 batch 51: nodes [0] cost 935, regret (rec) 0.1119, acq 3.8 s, fit 21.0 s
+  pkgfn/pending seed 12 batch 52: nodes [2] cost 945, regret (rec) 0.1119, acq 3.9 s, fit 22.6 s
+  pkgfn/pending seed 12 batch 53: nodes [0] cost 950, regret (rec) 0.1119, acq 3.0 s, fit 30.1 s
+  pkgfn/pending seed 12 batch 54: nodes [3] cost 995, regret (rec) 0.1119, acq 3.3 s, fit 9.1 s
+  pkgfn/pending seed 12 batch 55: nodes [0] cost 1000, regret (rec) 0.1119, acq 2.7 s, fit 21.5 s
+  pkgfn/pending seed 12 batch 56: nodes [2] cost 1010, regret (rec) 0.1119, acq 2.4 s, fit 21.4 s
+  pkgfn/pending seed 12 batch 57: nodes [2] cost 1020, regret (rec) 0.1119, acq 3.1 s, fit 30.9 s
+  pkgfn/pending seed 12 batch 58: nodes [1] cost 1030, regret (rec) 0.1119, acq 3.9 s, fit 11.4 s
+  pkgfn/pending seed 12 batch 59: nodes [0] cost 1035, regret (rec) 0.1119, acq 3.6 s, fit 28.4 s
+  pkgfn/pending seed 12 batch 60: nodes [0] cost 1040, regret (rec) 0.1119, acq 3.4 s, fit 29.9 s
+  pkgfn/pending seed 12 batch 61: nodes [0] cost 1045, regret (rec) 0.1119, acq 4.2 s, fit 29.2 s
+  pkgfn/pending seed 12 batch 62: nodes [0] cost 1050, regret (rec) 0.1119, acq 4.3 s, fit 27.9 s
+  pkgfn/pending seed 12 batch 63: nodes [2] cost 1060, regret (rec) 0.1119, acq 4.9 s, fit 27.3 s
+  pkgfn/pending seed 12 batch 64: nodes [2] cost 1070, regret (rec) 0.1119, acq 2.9 s, fit 23.6 s
+  pkgfn/pending seed 12 batch 65: nodes [0] cost 1075, regret (rec) 0.1119, acq 3.7 s, fit 30.2 s
+  pkgfn/pending seed 12 batch 66: nodes [0] cost 1080, regret (rec) 0.1119, acq 4.1 s, fit 29.3 s
+  pkgfn/pending seed 12 batch 67: nodes [3] cost 1125, regret (rec) 0.1119, acq 3.1 s, fit 9.9 s
+  pkgfn/pending seed 12 batch 68: nodes [0] cost 1130, regret (rec) 0.1119, acq 3.9 s, fit 26.4 s
+  pkgfn/pending seed 12 batch 69: nodes [3] cost 1175, regret (rec) 0.1119, acq 3.4 s, fit 13.5 s
+  pkgfn/pending seed 12 batch 70: nodes [0] cost 1180, regret (rec) 0.1119, acq 4.0 s, fit 26.4 s
+  pkgfn/pending seed 12 batch 71: nodes [0] cost 1185, regret (rec) 0.1119, acq 3.7 s, fit 24.6 s
+  pkgfn/pending seed 12 batch 72: nodes [0] cost 1190, regret (rec) 0.1119, acq 2.9 s, fit 23.7 s
+  pkgfn/pending seed 12 batch 73: nodes [0] cost 1195, regret (rec) 0.1119, acq 2.9 s, fit 27.0 s
+  pkgfn/pending seed 12 batch 74: nodes [0] cost 1200, regret (rec) 0.1119, acq 2.9 s, fit 28.6 s
+  pkgfn/pending seed 12 batch 75: nodes [3] cost 1245, regret (rec) 0.1119, acq 5.3 s, fit 9.0 s
+  pkgfn/pending seed 12 batch 76: nodes [0] cost 1250, regret (rec) 0.1119, acq 3.1 s, fit 29.8 s
+  pkgfn/pending seed 12 batch 77: nodes [0] cost 1255, regret (rec) 0.1119, acq 4.7 s, fit 29.4 s
+  pkgfn/pending seed 12 batch 78: nodes [1] cost 1265, regret (rec) 0.1119, acq 3.5 s, fit 13.8 s
+  pkgfn/pending seed 12 batch 79: nodes [0] cost 1270, regret (rec) 0.1119, acq 5.2 s, fit 35.8 s
+  pkgfn/pending seed 12 batch 80: nodes [0] cost 1275, regret (rec) 0.1119, acq 5.2 s, fit 29.6 s
+  pkgfn/pending seed 12 batch 81: nodes [0] cost 1280, regret (rec) 0.1119, acq 4.3 s, fit 34.1 s
+  pkgfn/pending seed 12 batch 82: nodes [2] cost 1290, regret (rec) 0.1119, acq 3.5 s, fit 22.8 s
+  pkgfn/pending seed 12 batch 83: nodes [0] cost 1295, regret (rec) 0.1119, acq 4.0 s, fit 37.3 s
+  pkgfn/pending seed 12 batch 84: nodes [2] cost 1305, regret (rec) 0.1119, acq 3.6 s, fit 28.0 s
+  pkgfn/pending seed 12 batch 85: nodes [0] cost 1310, regret (rec) 0.1119, acq 5.1 s, fit 30.7 s
+  pkgfn/pending seed 12 batch 86: nodes [1] cost 1320, regret (rec) 0.1119, acq 4.9 s, fit 16.6 s
+  pkgfn/pending seed 12 batch 87: nodes [2] cost 1330, regret (rec) 0.1119, acq 5.1 s, fit 28.5 s
+  pkgfn/pending seed 12 batch 88: nodes [0] cost 1335, regret (rec) 0.1119, acq 4.2 s, fit 26.1 s
+  pkgfn/pending seed 12 batch 89: nodes [2] cost 1345, regret (rec) 0.1119, acq 5.8 s, fit 27.3 s
+  pkgfn/pending seed 12 batch 90: nodes [2] cost 1355, regret (rec) 0.1119, acq 3.2 s, fit 25.0 s
+  pkgfn/pending seed 12 batch 91: nodes [2] cost 1365, regret (rec) 0.1119, acq 2.5 s, fit 21.9 s
+  pkgfn/pending seed 12 batch 92: nodes [0] cost 1370, regret (rec) 0.1119, acq 4.4 s, fit 33.0 s
+  pkgfn/pending seed 12 batch 93: nodes [2] cost 1380, regret (rec) 0.1119, acq 6.0 s, fit 24.8 s
+  pkgfn/pending seed 12 batch 94: nodes [3] cost 1425, regret (rec) 0.1119, acq 4.5 s, fit 12.7 s
+  pkgfn/pending seed 12 batch 95: nodes [0] cost 1430, regret (rec) 0.1119, acq 2.0 s, fit 34.1 s
+  pkgfn/pending seed 12 batch 96: nodes [0] cost 1435, regret (rec) 0.1119, acq 5.8 s, fit 34.8 s
+  pkgfn/pending seed 12 batch 97: nodes [0] cost 1440, regret (rec) 0.1119, acq 5.8 s, fit 35.4 s
+  pkgfn/pending seed 12 batch 98: nodes [2] cost 1450, regret (rec) 0.1119, acq 5.6 s, fit 29.2 s
+  pkgfn/pending seed 12 batch 99: nodes [1] cost 1460, regret (rec) 0.1119, acq 5.4 s, fit 15.0 s
+  pkgfn/pending seed 12 batch 100: nodes [3] cost 1505, regret (rec) 0.1119, acq 5.4 s, fit 12.6 s
+  pkgfn/pending seed 12 batch 101: nodes [0] cost 1510, regret (rec) 0.1119, acq 4.5 s, fit 37.7 s
+  pkgfn/pending seed 12 batch 102: nodes [2] cost 1520, regret (rec) 0.1119, acq 5.9 s, fit 31.5 s
+  pkgfn/pending seed 12 batch 103: nodes [0] cost 1525, regret (rec) 0.1119, acq 4.9 s, fit 29.2 s
+  pkgfn/pending seed 12 batch 104: nodes [2] cost 1535, regret (rec) 0.1119, acq 4.0 s, fit 29.5 s
+  pkgfn/pending seed 12 batch 105: nodes [0] cost 1540, regret (rec) 0.1119, acq 2.9 s, fit 27.4 s
+  pkgfn/pending seed 12 batch 106: nodes [3] cost 1585, regret (rec) 0.1119, acq 5.7 s, fit 8.8 s
+  pkgfn/pending seed 12 batch 107: nodes [2] cost 1595, regret (rec) 0.1119, acq 2.4 s, fit 24.0 s
+  pkgfn/pending seed 12 batch 108: nodes [0] cost 1600, regret (rec) 0.1119, acq 3.7 s, fit 24.4 s
+  pkgfn/pending seed 12 batch 109: nodes [2] cost 1610, regret (rec) 0.1119, acq 6.1 s, fit 21.5 s
+  pkgfn/pending seed 12 batch 110: nodes [1] cost 1620, regret (rec) 0.1119, acq 3.4 s, fit 9.9 s
+  pkgfn/pending seed 12 batch 111: nodes [2] cost 1630, regret (rec) 0.1119, acq 3.8 s, fit 23.4 s
+  pkgfn/pending seed 12 batch 112: nodes [0] cost 1635, regret (rec) 0.1119, acq 2.6 s, fit 35.3 s
+  pkgfn/pending seed 12 batch 113: nodes [0] cost 1640, regret (rec) 0.1119, acq 5.3 s, fit 37.3 s
+  pkgfn/pending seed 12 batch 114: nodes [0] cost 1645, regret (rec) 0.1119, acq 4.2 s, fit 36.6 s
+  pkgfn/pending seed 12 batch 115: nodes [2] cost 1655, regret (rec) 0.1119, acq 3.0 s, fit 32.4 s
+  pkgfn/pending seed 12 batch 116: nodes [0] cost 1660, regret (rec) 0.1119, acq 4.0 s, fit 41.0 s
+  pkgfn/pending seed 12 batch 117: nodes [0] cost 1665, regret (rec) 0.1119, acq 2.2 s, fit 40.1 s
+  pkgfn/pending seed 12 batch 118: nodes [0] cost 1670, regret (rec) 0.1119, acq 3.8 s, fit 37.0 s
+  pkgfn/pending seed 12 batch 119: nodes [1] cost 1680, regret (rec) 0.1119, acq 4.8 s, fit 15.1 s
+  pkgfn/pending seed 12 batch 120: nodes [0] cost 1685, regret (rec) 0.1119, acq 3.6 s, fit 41.2 s
+  pkgfn/pending seed 12 batch 121: nodes [0] cost 1690, regret (rec) 0.1119, acq 3.4 s, fit 40.0 s
+  pkgfn/pending seed 12 batch 122: nodes [2] cost 1700, regret (rec) 0.1119, acq 4.3 s, fit 33.1 s
+  pkgfn/pending seed 12 batch 123: nodes [3] cost 1745, regret (rec) 0.1119, acq 3.0 s, fit 10.0 s
+  pkgfn/pending seed 12 batch 124: nodes [0] cost 1750, regret (rec) 0.1119, acq 4.2 s, fit 34.7 s
+  pkgfn/pending seed 12 batch 125: nodes [2] cost 1760, regret (rec) 0.1119, acq 4.2 s, fit 31.0 s
+  pkgfn/pending seed 12 batch 126: nodes [1] cost 1770, regret (rec) 0.1119, acq 2.2 s, fit 15.9 s
+  pkgfn/pending seed 12 batch 127: nodes [0] cost 1775, regret (rec) 0.1119, acq 2.9 s, fit 36.9 s
+  pkgfn/pending seed 12 batch 128: nodes [2] cost 1785, regret (rec) 0.1119, acq 3.8 s, fit 24.2 s
+  pkgfn/pending seed 12 batch 129: nodes [0] cost 1790, regret (rec) 0.1119, acq 2.0 s, fit 25.4 s
+  pkgfn/pending seed 12 batch 130: nodes [0] cost 1795, regret (rec) 0.1119, acq 2.2 s, fit 36.4 s
+  pkgfn/pending seed 12 batch 131: nodes [0] cost 1800, regret (rec) 0.1119, acq 4.1 s, fit 29.0 s
+  pkgfn/pending seed 12 batch 132: nodes [1] cost 1810, regret (rec) 0.1119, acq 2.7 s, fit 10.4 s
+  pkgfn/pending seed 12 batch 133: nodes [0] cost 1815, regret (rec) 0.1119, acq 3.1 s, fit 37.4 s
+  pkgfn/pending seed 12 batch 134: nodes [0] cost 1820, regret (rec) 0.1119, acq 2.4 s, fit 30.3 s
+  pkgfn/pending seed 12 batch 135: nodes [0] cost 1825, regret (rec) 0.1119, acq 4.4 s, fit 38.8 s
+  pkgfn/pending seed 12 batch 136: nodes [0] cost 1830, regret (rec) 0.1119, acq 2.5 s, fit 40.5 s
+  pkgfn/pending seed 12 batch 137: nodes [0] cost 1835, regret (rec) 0.1119, acq 3.4 s, fit 41.9 s
+  pkgfn/pending seed 12 batch 138: nodes [0] cost 1840, regret (rec) 0.1119, acq 4.3 s, fit 38.1 s
+  pkgfn/pending seed 12 batch 139: nodes [0] cost 1845, regret (rec) 0.1119, acq 2.8 s, fit 45.0 s
+  pkgfn/pending seed 12 batch 140: nodes [0] cost 1850, regret (rec) 0.1119, acq 4.9 s, fit 45.3 s
+  pkgfn/pending seed 12 batch 141: nodes [2] cost 1860, regret (rec) 0.1119, acq 5.9 s, fit 30.4 s
+  pkgfn/pending seed 12 batch 142: nodes [0] cost 1865, regret (rec) 0.1119, acq 3.0 s, fit 38.5 s
+  pkgfn/pending seed 12 batch 143: nodes [0] cost 1870, regret (rec) 0.1119, acq 5.9 s, fit 38.1 s
+  pkgfn/pending seed 12 batch 144: nodes [1] cost 1880, regret (rec) 0.1119, acq 5.5 s, fit 15.1 s
+  pkgfn/pending seed 12 batch 145: nodes [0] cost 1885, regret (rec) 0.1119, acq 2.9 s, fit 45.8 s
+  pkgfn/pending seed 12 batch 146: nodes [2] cost 1895, regret (rec) 0.1119, acq 6.1 s, fit 34.5 s
+  pkgfn/pending seed 12 batch 147: nodes [0] cost 1900, regret (rec) 0.1119, acq 4.8 s, fit 40.8 s
+  pkgfn/pending seed 12 batch 148: nodes [3] cost 1945, regret (rec) 0.1119, acq 4.4 s, fit 13.2 s
+  pkgfn/pending seed 12 batch 149: nodes [0] cost 1950, regret (rec) 0.1119, acq 5.4 s, fit 33.4 s
+  pkgfn/pending seed 12 batch 150: nodes [0] cost 1955, regret (rec) 0.1119, acq 6.9 s, fit 41.2 s
+  pkgfn/pending seed 12 batch 151: nodes [2] cost 1965, regret (rec) 0.1119, acq 6.2 s, fit 24.3 s
+  pkgfn/pending seed 12 batch 152: nodes [2] cost 1975, regret (rec) 0.1119, acq 6.6 s, fit 35.9 s
+  pkgfn/pending seed 12 batch 153: nodes [2] cost 1985, regret (rec) 0.1119, acq 5.2 s, fit 34.6 s
+  pkgfn/pending seed 12 batch 154: nodes [2] cost 1995, regret (rec) 0.1119, acq 5.8 s, fit 38.3 s
+  pkgfn/pending seed 12 batch 155: nodes [0] cost 2000, regret (rec) 0.1119, acq 6.4 s, fit 48.1 s
+  pkgfn/pending seed 12 batch 156: nodes [0] cost 2005, regret (rec) 0.1119, acq 6.4 s, fit 52.0 s
+  pkgfn/pending seed 12 batch 157: nodes [0] cost 2010, regret (rec) 0.1119, acq 7.0 s, fit 51.9 s
+  pkgfn/pending seed 12 batch 158: nodes [1] cost 2020, regret (rec) 0.1119, acq 6.7 s, fit 17.7 s
+  pkgfn/pending seed 12 batch 159: nodes [1] cost 2030, regret (rec) 0.1119, acq 6.3 s, fit 16.4 s
+  pkgfn/pending seed 12 batch 160: nodes [3] cost 2075, regret (rec) 0.1119, acq 6.7 s, fit 11.9 s
+  pkgfn/pending seed 12 batch 161: nodes [0] cost 2080, regret (rec) 0.1119, acq 6.8 s, fit 48.6 s
+  pkgfn/pending seed 12 batch 162: nodes [0] cost 2085, regret (rec) 0.1119, acq 6.9 s, fit 46.1 s
+  pkgfn/pending seed 12 batch 163: nodes [2] cost 2095, regret (rec) 0.1119, acq 7.9 s, fit 36.9 s
+  pkgfn/pending seed 12 batch 164: nodes [2] cost 2105, regret (rec) 0.1119, acq 6.4 s, fit 34.9 s
+  pkgfn/pending seed 12 batch 165: nodes [0] cost 2110, regret (rec) 0.1119, acq 7.6 s, fit 52.1 s
+  pkgfn/pending seed 12 batch 166: nodes [2] cost 2120, regret (rec) 0.1119, acq 3.3 s, fit 33.4 s
+  pkgfn/pending seed 12 batch 167: nodes [0] cost 2125, regret (rec) 0.1119, acq 6.6 s, fit 39.0 s
+  pkgfn/pending seed 12 batch 168: nodes [0] cost 2130, regret (rec) 0.1119, acq 7.1 s, fit 37.2 s
+  pkgfn/pending seed 12 batch 169: nodes [0] cost 2135, regret (rec) 0.1119, acq 8.0 s, fit 51.3 s
+  pkgfn/pending seed 12 batch 170: nodes [0] cost 2140, regret (rec) 0.1119, acq 8.0 s, fit 56.5 s
+  pkgfn/pending seed 12 batch 171: nodes [0] cost 2145, regret (rec) 0.1119, acq 8.4 s, fit 55.0 s
+  pkgfn/pending seed 12 batch 172: nodes [1] cost 2155, regret (rec) 0.1119, acq 4.7 s, fit 19.4 s
+  pkgfn/pending seed 12 batch 173: nodes [2] cost 2165, regret (rec) 0.1119, acq 9.0 s, fit 37.7 s
+  pkgfn/pending seed 12 batch 174: nodes [0] cost 2170, regret (rec) 0.1119, acq 8.0 s, fit 55.4 s
+  pkgfn/pending seed 12 batch 175: nodes [2] cost 2180, regret (rec) 0.1119, acq 8.5 s, fit 36.8 s
+  pkgfn/pending seed 12 batch 176: nodes [0] cost 2185, regret (rec) 0.1119, acq 7.4 s, fit 55.6 s
+  pkgfn/pending seed 12 batch 177: nodes [3] cost 2230, regret (rec) 0.1119, acq 7.3 s, fit 10.5 s
+  pkgfn/pending seed 12 batch 178: nodes [2] cost 2240, regret (rec) 0.1119, acq 8.2 s, fit 39.9 s
+wrote pkgfn/q1/pending_seed12.json in 5912 s (peak RSS 2082 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/step3_hd8 --family pkgfn --method pending --q 1 --nodes saas --seed 12 --dummies 8"
+	User time (seconds): 5306.46
+	System time (seconds): 558.28
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:38:52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2131652
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 189028540
+	Voluntary context switches: 8941
+	Involuntary context switches: 7788
+	Swaps: 0
+	File system inputs: 1024
+	File system outputs: 1176
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
