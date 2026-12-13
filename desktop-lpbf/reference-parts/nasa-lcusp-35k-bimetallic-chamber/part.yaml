@@ -1,0 +1,285 @@
+slug: nasa-lcusp-35k-bimetallic-chamber
+part: NASA LCUSP 35K lbf bimetallic chamber (GRCop-84 LPBF liner, EBF3 Inconel 625 jacket) with the LPBF INFCR
+catalog_id: nasa-lcusp-35k-bimetallic-chamber
+generated_utc: '2026-12-13T05:09:43Z'
+fidelity:
+  grade: C
+  reason: the chamber bore (7.5 in), chamber pressure and thrust are stated in S1 and the INFCR's 15.7 in diameter
+    limit is stated; the throat is derived from them (F = Cf Pc At, Cf estimated); lengths and proportions are read
+    off the Fig. 26 render (perspective); channels and manifolds are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (liner, INFCR) + DED-wire-EB (EBF3 jacket)
+material: GRCop-84
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA MSFC
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US-gov public domain
+    used_for: 'Table 1 (35K AMDE injector for PF086: Dc 7.5 in, 1,400 psia, 62 swirl-coax elements); LCUSP text
+      (35,000 lbf, two-piece liner, EB weld, mid-chamber manifold, INFCR 15.7 in limit); Fig. 26 TCA render'
+  S7:
+    title: Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid Rocket
+      Engine Applications (AIAA-2017-4670)
+    org: NASA MSFC / GRC / LaRC
+    date: '2017'
+    url: https://ntrs.nasa.gov/citations/20170008950
+    license: US-gov public domain
+    used_for: 'LCUSP lessons learned: one inlet feeds three channels (Fig. 13), channels down to 0.030 in held to
+      +-0.001 in, liner ID shrank about 0.070 in in EBF3; Fig. 7 TCA and test article'
+  S6:
+    title: Large scale and multi-alloy rocket engine component development using various metal additive manufacturing
+      techniques (as summarized in the catalog row)
+    org: NASA MSFC (JANNAF 2020)
+    date: '2020'
+    url: https://ntrs.nasa.gov/citations/20205007409
+    license: US-gov public domain (cited only)
+    used_for: about 13 in diameter for the LCUSP bimetallic chamber (taken here as the largest flange)
+dimensions:
+  thrust:
+    value: 35000
+    unit: lbf
+    source: 'S1 LCUSP text: ''Nominal thrust of 35,000 lbf was targeted'' (stated)'
+    uncertainty: nominal
+  pc:
+    value: 1400
+    unit: psia
+    source: S1 Table 1, 35K AMDE row (PF086 = LCUSP test series), and S7 text (stated)
+    uncertainty: approx.
+  cf:
+    value: 1.75
+    unit: '-'
+    source: 'est.: thrust coefficient of a LOX/H2 chamber with a short bell, between sea-level and vacuum values'
+    uncertainty: +-0.10
+  Dc:
+    value: 190.5
+    unit: mm
+    source: S1 Table 1, Dc of the 35K AMDE injector used on PF086 (stated 7.5 in)
+    uncertainty: +-0.05 in
+  Dt:
+    value: 108.33
+    unit: mm
+    source: 'derived: At = F / (Cf Pc)'
+    uncertainty: +-4 % (from Cf)
+    note: value filled in below
+  L_cyl:
+    value: 247.64999999999998
+    unit: mm
+    source: 'S1 Fig. 26 render: barrel about 1.3 x its bore (perspective view)'
+    uncertainty: +-20 %
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: 'est.: typical, consistent with the Fig. 26 render'
+    uncertainty: +-5 deg
+  R1_over_Rt:
+    value: 1.0
+    unit: '-'
+    source: 'est.: barrel-to-cone blend radius / throat radius'
+    uncertainty: 0.5-1.5
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: upstream throat radius (Rao convention)'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: downstream throat radius (Rao convention)'
+    uncertainty: ''
+  eps_chamber_exit:
+    value: 1.7
+    unit: '-'
+    source: 'S1 Fig. 26 render: the INFCR joint sits just aft of the throat'
+    uncertainty: +-0.4
+  div_half_angle:
+    value: 25.0
+    unit: deg
+    source: 'est.: conical approximation of the chamber''s short diverging section'
+    uncertainty: +-5 deg
+  hot_wall:
+    value: 0.889
+    unit: mm
+    source: 'est.: typical GRCop-84 LPBF hot wall (S7 shows channels down to 0.030 in print to size)'
+    uncertainty: +-0.01 in
+  chan_h:
+    value: 2.54
+    unit: mm
+    source: 'est.: plausible channel height'
+    uncertainty: unknown
+  chan_w_barrel:
+    value: 2.032
+    unit: mm
+    source: 'est.: plausible width at the barrel; constant angular width gives about 0.047 in at the throat'
+    uncertainty: unknown
+  chan_count:
+    value: 150
+    unit: count
+    source: 'plausible, not published (S7: one inlet feeds three channels, so a multiple of 3)'
+    uncertainty: unknown
+  closeout:
+    value: 1.016
+    unit: mm
+    source: 'est.: GRCop-84 left over the channels before the EBF3 jacket'
+    uncertainty: unknown
+  jacket:
+    value: 7.619999999999999
+    unit: mm
+    source: 'est.: EBF3 Inconel 625 jacket thickness (S7 Fig. 12c section shows a thick deposit)'
+    uncertainty: +-0.1 in
+  joint_frac:
+    value: 0.55
+    unit: of L_cyl
+    source: 'est.: EB-welded mid-chamber joint and manifold in the barrel (S1: ''mid-chamber coolant manifold where
+      the two halves were joined'')'
+    uncertainty: +-0.15
+  manifold_w:
+    value: 15.239999999999998
+    unit: mm
+    source: 'est.: manifold axial width'
+    uncertainty: +-0.2 in
+  manifold_h:
+    value: 12.7
+    unit: mm
+    source: 'est.: manifold radial height'
+    uncertainty: +-0.2 in
+  fwd_flange_od:
+    value: 330.2
+    unit: mm
+    source: S6 'approximately 13 in diameter', taken as the injector flange OD
+    uncertainty: +-1 in
+  fwd_flange_t:
+    value: 25.4
+    unit: mm
+    source: 'est.: Fig. 26 render, flange about 0.13 x the bore'
+    uncertainty: +-0.3 in
+  bolts:
+    value: 24
+    unit: count
+    source: 'est.: Fig. 26 render shows a dense bolt circle'
+    uncertainty: +-6
+  bolt_hole:
+    value: 13.462
+    unit: mm
+    source: 'est.: clearance for 1/2 in bolts'
+    uncertainty: +-0.1 in
+  aft_flange_od:
+    value: 266.7
+    unit: mm
+    source: 'est.: Fig. 26 render, aft flange to the INFCR'
+    uncertainty: +-1 in
+  aft_flange_t:
+    value: 19.049999999999997
+    unit: mm
+    source: est.
+    uncertainty: +-0.25 in
+  infcr_max_dia:
+    value: 398.78
+    unit: mm
+    source: 'S1: INFCR ''designed to maximize the current size limitations for SLM at 15.7 in (400 mm) diameter''
+      (stated limit, taken as its largest diameter)'
+    uncertainty: +-0.1 in
+  infcr_eps_exit:
+    value: 6.0
+    unit: '-'
+    source: 'S1 Fig. 26 render: INFCR exit about 2.4 x the throat diameter'
+    uncertainty: +-1.5
+  infcr_half_angle:
+    value: 22.0
+    unit: deg
+    source: 'est.: conical approximation'
+    uncertainty: +-5 deg
+  infcr_chan_count:
+    value: 108
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  infcr_film_holes:
+    value: 72
+    unit: count
+    source: 'plausible, not published (S1: ''a separate inlet manifold that feeds individual film coolant holes
+      for the C-C extension'')'
+    uncertainty: unknown
+  film_hole_d:
+    value: 1.2
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+plausible_features:
+- 150 chamber channels (0.080 in wide at the barrel, narrowing to about 0.047 in at the throat, 0.10 in tall, 0.035
+  in hot wall) run from the aft inlet manifold through the mid-chamber manifold to the forward outlet manifold;
+  S1 and S7 give the circuit but not the channel count or size
+- manifold cross sections (0.6 x 0.5 in) and their bosses
+- 'INFCR: 108 channels, inlet and outlet manifolds, a film-coolant manifold and 72 film holes of 1.2 mm'
+- flange thicknesses and bolt patterns
+pins_down:
+- chamber bore 7.5 in (190.5 mm) at 1,400 psia and 35,000 lbf; throat 4.26 in (108.3 mm) with Cf = 1.75, giving
+  a contraction ratio of 3.09
+- with the barrel at 1.3 x the bore, L* = 38 in, inside the 30-40 in usual for LOX/H2, which supports the render-based
+  length
+- two-piece liner with an EB-welded joint and a mid-chamber manifold; coolant enters aft, crosses over at the joint
+  and leaves at the head end (S1)
+- INFCR largest diameter 15.7 in (400 mm), the EOS M400 limit (S1)
+still_guessed:
+- all axial lengths (render, perspective, +-20 %)
+- jacket thickness
+- the INFCR's exit area ratio and its internal circuit layout
+- the C-C extension is not drawn
+- the AMDE injector and the augmented spark igniter are not drawn
+model:
+  bbox_mm:
+  - 399.895
+  - 398.78
+  - 550.938
+  volume_mm3: 8000200.0
+  valid_solid: true
+  mass_g_in_original_material: 70481.8
+  mass_g_in_AlSi10Mg: 21360.5
+  stl_triangles: 81040
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0277
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 398.78
+      - 548.56
+      height_mm: 397.66
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0377
+      up_axis: y
+      footprint_dia_mm: 659.9
+      height_mm: 397.66
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0315
+      up_axis: x
+      footprint_dia_mm: 659.33
+      height_mm: 398.78
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0377
+  fine_features:
+  - 'smallest wall 0.0335 mm at 0.0377 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0443 mm at 0.0377 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0377x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-lcusp-35k-bimetallic-chamber.step
+  stl: nasa-lcusp-35k-bimetallic-chamber.stl
+  render: render.png
+notes: 'The model is a compound of two solids: the bimetallic chamber and the INFCR (Inconel 625). part.yaml''s
+  mass uses the GRCop-84 density for both, so it overstates the INFCR and jacket mass slightly (IN625 8.44 vs 8.81).'
+section_suggestion: a 10 mm-tall ring sector (about 100 mm of arc) of the throat wall with 1.2 mm channels, on the
+  T3 plate
+committed_images:
+- file: ref-ntrs-20180006344-fig26-tca.png
+  source: S1
+  license: US-gov public domain
+  shows: 'S1 Fig. 26 (left): cutaway render of the LCUSP TCA, chamber, INFCR and C-C extension'

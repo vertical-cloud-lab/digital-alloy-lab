@@ -1,0 +1,192 @@
+slug: nasa-grcop84-1-2k-workhorse-liners
+part: NASA MSFC 1.2K lbf LOX/GH2 workhorse slip-jacket chamber liner (LPBF GRCop-84; PG034, PH034, PH171)
+catalog_id: nasa-grcop84-1-2k-workhorse-liners
+generated_utc: '2026-12-13T05:12:02Z'
+fidelity:
+  grade: C
+  reason: the bore is stated (Dc 2.25 in, S1 Table 1); the rest of the gas-side contour and the wall are read off
+    NASA's section drawing (S2 Fig. 27) scaled from that bore, and the channel count and slot size off a photo of
+    a printed liner (S4 Fig. 21); hot wall and channel taper are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-84
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA MSFC
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US-gov public domain
+    used_for: 'Table 1: PC020B,C (1.2K) injector, Dc 2.25 in, 720 psia; Table 2 hot-fire record; Figs. 19-21'
+  S2:
+    title: Development and Hot-fire Testing of Additively Manufactured Copper Combustion Chambers for Liquid Rocket
+      Engine Applications (AIAA-2017-4670)
+    org: NASA MSFC / GRC
+    date: '2017'
+    url: https://ntrs.nasa.gov/citations/20170008950
+    license: US-gov public domain
+    used_for: Fig. 27 section drawing of the 1.2K chamber with slip jacket (proportions); design pressures; Fig.
+      23
+  S4:
+    title: GRCop-42 Development and Hot-fire Testing Using Additive Manufacturing Powder Bed Fusion for Channel-Cooled
+      Combustion Chambers (AIAA-2019-4228)
+    org: NASA MSFC / GRC
+    date: '2019'
+    url: https://ntrs.nasa.gov/citations/20190030433
+    license: US-gov public domain
+    used_for: Fig. 20 (same drawing as S2 Fig. 27); Fig. 21 photo of printed liners on the plate (channel count,
+      slot size)
+dimensions:
+  Dc:
+    value: 57.15
+    unit: mm
+    source: 'S1 Table 1, PC020B,C (1.2K) injector: Dc 2.25 in (stated); the AM liner replaced the heritage chamber
+      on this injector'
+    uncertainty: +-0.01 in
+  Dt:
+    value: 31.07
+    unit: mm
+    source: 'drawing: throat 81 px vs bore 149 px (S2 Fig. 27), scaled from Dc'
+    uncertainty: +-3 %
+    note: 'check: 1,223 lbf at the 720 psia stated for PC020 with Cf 1.45, 2,110 lbf at 1,224 psig'
+  L_cyl:
+    value: 131.9
+    unit: mm
+    source: 'drawing: forward face to start of convergence 344 px'
+    uncertainty: +-2 %
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: 'drawing: steepest convergence 27-31 deg'
+    uncertainty: +-3 deg
+  R1:
+    value: 20.0
+    unit: mm
+    source: fit to the drawing's face-to-throat length (428 px = 164 mm)
+    uncertainty: +-5
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: Rao convention, matches the drawing''s rounded throat'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  div_half_angle:
+    value: 26.0
+    unit: deg
+    source: 'fit to the drawing: throat to exit 92 px (35 mm) for an exit radius of 83 px'
+    uncertainty: +-3 deg
+  De:
+    value: 63.7
+    unit: mm
+    source: 'drawing: exit radius 83 px (area ratio 4.2)'
+    uncertainty: +-3 %
+  wall:
+    value: 7.67
+    unit: mm
+    source: 'drawing: liner wall 20 px in the barrel, about the same through the throat'
+    uncertainty: +-10 %
+  aft_flange_od:
+    value: 82.5
+    unit: mm
+    source: 'drawing: aft lip radius 107.5 px'
+    uncertainty: +-3 %
+  aft_flange_len:
+    value: 8.1
+    unit: mm
+    source: 'drawing: aft lip 21 px long'
+    uncertainty: +-20 %
+  chan_count:
+    value: 48
+    unit: count
+    source: 'S4 Fig. 21 photo of a printed liner: 26 channel exits counted on the visible half of the aft face,
+      about 7.4 deg apart'
+    uncertainty: +-2
+  chan_w_exit:
+    value: 1.46
+    unit: mm
+    source: 'S4 Fig. 21: slot width 0.046 x the slot-ring radius'
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.5
+    unit: mm
+    source: 'S4 Fig. 21: slot radial height, corrected for the view angle'
+    uncertainty: +-0.5
+  hot_wall:
+    value: 0.8
+    unit: mm
+    source: 'est.: plausible LPBF GRCop hot wall (S2: ''a constant hot wall thickness was maintained'')'
+    uncertainty: +-0.2
+plausible_features:
+- 0.8 mm hot wall
+- channels drawn with a constant angular width (1.46 mm at the aft face, about 0.76 mm at the throat); S2 says the
+  real channels change cross section between barrel, throat and nozzle with smooth transitions
+pins_down:
+- bore 57.2 mm, throat 31.1 mm, contraction ratio 3.38, exit area ratio 4.2; face to throat 166 mm, overall 201
+  mm, liner OD 72.5 mm
+- 'thrust check: 720 psia x At x Cf 1.45 = 1227 lbf (1.2K class); at 1,224 psig it is 2111 lbf (the GRCop-42 ''2K''
+  liners)'
+- L* = 20.4 in
+- 48 channels open at both ends (inlet and outlet for each channel, S1)
+- the one-piece liner fits the 250 mm M2 build box (S2)
+still_guessed:
+- hot wall thickness and channel heights along the length
+- O-ring grooves and the injector seat at the forward end (not drawn)
+model:
+  bbox_mm:
+  - 82.551
+  - 82.577
+  - 201.184
+  volume_mm3: 279145.7
+  valid_solid: true
+  mass_g_in_original_material: 2459.3
+  mass_g_in_AlSi10Mg: 745.3
+  stl_triangles: 17340
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1334
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 82.47
+      - 200.91
+      height_mm: 82.45
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1662
+      up_axis: y
+      footprint_dia_mm: 215.39
+      height_mm: 82.47
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0966
+      up_axis: y
+      footprint_dia_mm: 215.39
+      height_mm: 82.47
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1662
+  fine_features:
+  - 'smallest wall 0.133 mm at 0.166 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.76 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.126 mm at 0.166 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.166x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-grcop84-1-2k-workhorse-liners.step
+  stl: nasa-grcop84-1-2k-workhorse-liners.stl
+  render: render.png
+section_suggestion: the aft 11 mm of the liner (exit lip with 48 channel slots, about 83 mm across) on the T3 plate,
+  or a 25 mm-long throat sector
+committed_images:
+- file: ref-ntrs-20190030433-fig20-slip-jacket.png
+  source: S4
+  license: US-gov public domain
+  shows: 'S4 Fig. 20 (same as S2 Fig. 27): section of the slip-jacket chamber with the AM liner'
