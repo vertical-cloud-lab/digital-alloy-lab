@@ -1,0 +1,122 @@
+slug: tf33-anti-ice-gasket
+part: TF33-P103 anti-ice gasket, printed metal (OC-ALC, Tinker AFB)
+catalog_id: tf33-anti-ice-gasket
+generated_utc: '2026-12-13T05:43:29Z'
+fidelity:
+  grade: C
+  reason: outer and inner diameters are scaled from a US Air Force photo of two printed gaskets on a legal-size
+    form, mapped onto the paper plane (about +-3-4 %); the heights of the bore and the outer band are read off the
+    same photo at an angle (+-20-35 %).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM
+material: alloy not published
+sources:
+  S1:
+    title: Tinker AFB units produce first 3D printed engine component
+    org: US Air Force (72nd Air Base Wing Public Affairs), af.mil
+    date: '2020-08-03'
+    url: https://www.af.mil/News/Article-Display/Article/2298254/tinker-afb-units-produce-first-3d-printed-engine-component/
+    license: US government work, public domain
+    used_for: OC-ALC (76th PMXG, REACT lab, AFLCMC Propulsion Sustainment Division) printed an anti-ice gasket for
+      the TF33-P103 (E-3, B-52, E-8); 30 printed; engine acceptance test run passed; lead time 120-136 to 14-21
+      days; 'a basic component'
+  S2:
+    title: Photo 200612-F-FT183-003, printed anti-ice gaskets on a table (in S1)
+    org: Oklahoma City Air Logistics Complex courtesy photo, via media.defense.gov
+    date: '2020-06-12'
+    url: https://media.defense.gov/2020/Jul/31/2002469546/-1/-1/0/200612-F-FT183-003.JPG
+    license: U.S. Air Force photo, public domain (committed)
+    used_for: two printed gaskets lying on a printed 8.5 x 14 in form, the scale for the reconstruction
+dimensions:
+  paper:
+    value: 355.6
+    unit: mm
+    source: 'S2, legal paper 8.5 x 14 in: the only common size that makes the rings round after mapping the photo
+      onto the paper plane'
+    uncertainty: +-0 (identification)
+    note: letter would give 67 x 85 mm ellipses
+  od:
+    value: 85.5
+    unit: mm
+    source: S2, both rings 85.4-85.8 mm across on the paper plane (legal-size scale)
+    uncertainty: +-3 %
+  id:
+    value: 69.8
+    unit: mm
+    source: S2, top inner edge 69.8 mm across
+    uncertainty: +-4 %
+  h_inner:
+    value: 7.4
+    unit: mm
+    source: S2, the bore seen through the far side of the front ring is about 31 px tall at 5.36 px/mm and a 38.5
+      deg view (cos 0.78)
+    uncertainty: +-20 %
+  h_outer:
+    value: 2.7
+    unit: mm
+    source: S2, thin cylindrical band at the outer edge, about 11 px at the near side
+    uncertainty: +-35 %
+plausible_features:
+- a pure cone for the sealing face (the photo shows one wide bevel; a narrow land at the bore cannot be ruled out)
+- a flat bottom face
+pins_down:
+- a flat metal ring about 86 mm across with a 70 mm bore (S2)
+- a wide conical (beveled) top face from a tall bore down to a thin outer band, blued with layout dye for inspection
+  (S2)
+- 30 printed for the TF33-P103, engine acceptance test run passed (S1)
+still_guessed:
+- the alloy and the AM process (S1 says only 'additively manufactured metal')
+- surface finish and any machining after printing (the faces look machined in S2)
+- tolerances of the sealing face
+model:
+  bbox_mm:
+  - 85.821
+  - 85.847
+  - 7.64
+  volume_mm3: 9518.9
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 25.4
+  stl_triangles: 568
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.55
+      up_axis: z
+      turn_deg: 90.0
+      footprint_mm:
+      - 85.47
+      - 85.45
+      height_mm: 7.4
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4187
+      up_axis: z
+      footprint_dia_mm: 85.5
+      height_mm: 7.4
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2433
+      up_axis: z
+      footprint_dia_mm: 85.5
+      height_mm: 7.4
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.55
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.55x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: tf33-anti-ice-gasket.step
+  stl: tf33-anti-ice-gasket.stl
+  render: render.png
+section_suggestion: a full-size half ring (86 x 43 x 7.4 mm) on the T3 plate, or the whole ring at about 0.45x on
+  the D40 plate
+committed_images:
+- file: ref-af-200612-F-FT183-003-gaskets.jpg
+  source: S2
+  license: U.S. Air Force photo, public domain
+  shows: 'S2: two printed TF33 anti-ice gaskets on a printed 8.5 x 14 in form (the scale used here)'

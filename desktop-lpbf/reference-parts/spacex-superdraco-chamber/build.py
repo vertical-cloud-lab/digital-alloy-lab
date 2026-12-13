@@ -193,35 +193,39 @@ S = [
            "SpaceX (via Wikimedia Commons)", "2014-05-29",
            "https://commons.wikimedia.org/wiki/File:SuperDraco_rocket_engines_at_SpaceX_Hawthorne_facility_(16789102495).jpg",
            "CC0 (SpaceX release)", "second view of the same pod: the exit lips and the nozzle shrouds"),
-    Source("S10", "Noise Study in Support of the EA for Issuing an Experimental Permit to SpaceX for Operation of the "
+    Source("S9", "Noise Study in Support of the EA for Issuing an Experimental Permit to SpaceX for Operation of the "
            "DragonFly Vehicle at McGregor Test Site, TX (Draft EA, Appendix A)", "FAA Office of Commercial Space "
            "Transportation (Blue Ridge Research and Consulting)", "2014-05",
            "https://www.faa.gov/about/office_org/headquarters_offices/ast/media/20140513_DragonFly_DraftEA_Appendices%28reduced%29.pdf",
            "US government record (public)",
            "Table 4 p. 12: nozzle exit diameter 20 cm (8.0 in), exhaust velocity 2,300 m/s, mass flow 31 kg/s at "
            "15,325 lbf, 16,400 lbf maximum; Table 3: DragonFly 3.7 m diameter"),
-    Source("S11", "SuperDraco hot fire on the McGregor test stand (KSC-20180102-PH_SPX01_0005)", "SpaceX via NASA "
+    Source("S10", "SuperDraco hot fire on the McGregor test stand (KSC-20180102-PH_SPX01_0005)", "SpaceX via NASA "
            "(Wikimedia Commons)", "2014-05-21",
            "https://commons.wikimedia.org/wiki/File:SpaceX_superdraco_on_a_test_stand_KSC-20180102-PH_SPX01_0005~orig.jpg",
            "CC0 (SpaceX release)", "single engine wrapped in foil: bulbous barrel, short convergence, nozzle"),
 ]
 d = {
-    "thrust": Dim(16000, "S1 (SpaceX 2014 release): 16,000 lbf sea level; S10 Table 4 gives 16,400 lbf maximum",
+    "thrust": Dim(16000, "S1 (SpaceX 2014 release): 16,000 lbf sea level; S9 Table 4 gives 16,400 lbf maximum",
                   "nominal", unit="lbf"),
     "pc": Dim(1000, "S1 (citing NASASpaceflight 2014-05-29): 6.9 MPa (1,000 psi)", "+-10 % (secondary source)",
               unit="psia"),
-    "De": Dim(8.0 * IN, "S10 Table 4: nozzle exit diameter 20 cm (8.0 in) (stated)", "+-0.1 in"),
-    "ve": Dim(2300, "S10 Table 4: exhaust velocity 2,300 m/s (S1: Isp 235 s sea level)", "", unit="m/s"),
-    "mdot": Dim(31, "S10 Table 4: mass flow 31 kg/s per engine at 15,325 lbf", "", unit="kg/s"),
+    "De": Dim(8.0 * IN, "S9 Table 4: nozzle exit diameter 20 cm (8.0 in) (stated)", "+-0.1 in"),
+    "ve": Dim(2300, "S9 Table 4: exhaust velocity 2,300 m/s (S1: Isp 235 s sea level)", "", unit="m/s"),
+    "mdot": Dim(31, "S9 Table 4: mass flow 31 kg/s per engine at 15,325 lbf", "", unit="kg/s"),
     "gamma": Dim(1.24, "est.: NTO/MMH combustion products", "+-0.02", unit="-"),
-    "nozzle_eff": Dim(0.96, "est.: divergence and friction factor on the ideal sea-level Cf", "+-0.02", unit="-"),
+    "nozzle_eff": Dim(0.93, "est.: divergence, friction and short-nozzle factor on the ideal sea-level Cf; the stated "
+                            "Isp (235 s) is only about 86 % of ideal, so the losses are split between Cf and c*",
+                      "+-0.03 (Dt 94-99 mm)", unit="-"),
+    "cstar_ideal": Dim(1720, "est.: ideal c* of NTO/MMH near O/F 1.65 at 1,000 psia (standard tables)", "+-30",
+                       unit="m/s"),
     "Dt": Dim(0.0, "derived: At = F / (Cf Pc), with Cf the sea-level thrust coefficient at the area ratio set by "
                    "the stated exit diameter (solved together)", "+-5 %"),
     "eps": Dim(0.0, "derived: (De / Dt)^2", "+-10 %", unit="-"),
-    "Dc_over_De": Dim(0.82, "S7 and S11 photos: the barrel is about 0.8 of the exit lip's width after allowing for "
+    "Dc_over_De": Dim(0.82, "S7 and S10 photos: the barrel is about 0.8 of the exit lip's width after allowing for "
                             "perspective", "+-0.08", unit="-"),
     "Lstar": Dim(0.80 * 1000, "est.: typical NTO/MMH L* (0.76-0.89 m)", "+-0.1 m"),
-    "conv_half_angle": Dim(30.0, "est.: S11 shows a short, steep convergence", "+-5 deg", unit="deg"),
+    "conv_half_angle": Dim(30.0, "est.: S10 shows a short, steep convergence", "+-5 deg", unit="deg"),
     "R1_over_Rt": Dim(1.0, "est.", "0.5-1.5", unit="-"),
     "R2_over_Rt": Dim(1.5, "est.: Rao convention", "", unit="-"),
     "Rd_over_Rt": Dim(0.382, "est.: Rao convention", "", unit="-"),
@@ -272,8 +276,9 @@ for _ in range(100):
 eps = (De / Dt) ** 2
 d["Dt"].value = round(Dt, 1)
 d["eps"].value = round(eps, 2)
-cstar_check = PC * math.pi / 4 * (Dt / 1000) ** 2 / d["mdot"].value  # m/s, from the S10 mass flow (scaled to F)
-cstar_check *= F / (15325 * LBF)
+# c* implied by the S9 mass flow (31 kg/s at 15,325 lbf), scaled to the 16,000 lbf design point
+cstar_check = PC * math.pi / 4 * (Dt / 1000) ** 2 / (d["mdot"].value * F / (15325 * LBF))
+cstar_frac = cstar_check / d["cstar_ideal"].value
 Rt, Re = Dt / 2, De / 2
 Dc = d["Dc_over_De"].value * De
 Rc = Dc / 2
@@ -312,7 +317,7 @@ part = Part(
     process="LPBF",
     grade="C",
     grade_reason="the nozzle exit diameter (8.0 in), thrust, mass flow and exhaust velocity are stated in an FAA "
-                 "record (S10) and the chamber pressure in press (S1); the throat follows from them, and the barrel "
+                 "record (S9) and the chamber pressure in press (S1); the throat follows from them, and the barrel "
                  "is scaled from SpaceX's CC0 photos against the exit; lengths, walls and channels are estimates.",
     sources=S,
     dims=d,
@@ -321,10 +326,11 @@ part = Part(
                "but no section is public)", "coolant inlet manifold near the exit and outlet manifold behind the "
                "injector flange, with one radial port each", "injector flange size and 16 M6 bolts",
                "IN718: SpaceX says only 'Inconel'"],
-    pins_down=[f"exit diameter 8.0 in (S10); with 16,000 lbf at 1,000 psia the throat is {Dt:.1f} mm and the area "
+    pins_down=[f"exit diameter 8.0 in (S9); with 16,000 lbf at 1,000 psia the throat is {Dt:.1f} mm and the area "
                f"ratio {eps:.2f} (sea-level Cf {cf:.3f})",
-               f"cross-check: the stated 31 kg/s gives c* = {cstar_check:.0f} m/s, about 90 % of the ideal NTO/MMH "
-               "value; plausible with fuel-film cooling, so Pc and the exit are consistent to about 5 %",
+               f"cross-check: the stated 31 kg/s then gives c* = {cstar_check:.0f} m/s, {100 * cstar_frac:.0f} % of "
+               "the ideal NTO/MMH value, plausible with fuel-film cooling; putting all the loss in c* or all in the "
+               "nozzle moves the throat between about 94 and 99 mm",
                f"barrel {Dc:.0f} mm (contraction ratio {CR:.2f}) from the photos; an hourglass printed in one piece "
                "from injector flange to exit (S1, S7: the matte printed lip shows inside the pod's polished shroud)"],
     still_guessed=[f"L* (0.80 m) and so the barrel length ({Lc:.0f} mm) and overall length ({z_exit:.0f} mm)",
@@ -340,13 +346,14 @@ part = Part(
          "pod's shroud on the capsule wall. Qualified 2014 (over 80 firings, over 300 s); pad abort May 2015, "
          "in-flight abort January 2020 (S1).",
     method=f"""
-1. S10 (the FAA's DragonFly noise study, Table 4) states the exit diameter, 20 cm (8.0 in), the exhaust velocity
+1. S9 (the FAA's DragonFly noise study, Table 4) states the exit diameter, 20 cm (8.0 in), the exhaust velocity
    (2,300 m/s) and the mass flow (31 kg/s at 15,325 lbf). S1 gives 16,000 lbf and 1,000 psia.
 2. The throat is solved from F = Cf Pc At, with Cf the ideal sea-level thrust coefficient (gamma 1.24) at the area
-   ratio the 8.0 in exit gives, times 0.96 for divergence and friction: Dt = {Dt:.1f} mm, area ratio {eps:.2f}.
-   The stated mass flow then implies c* = {cstar_check:.0f} m/s, about 90 % of ideal, which fits a film-cooled
-   hypergolic engine; the two routes agree to about 5 %.
-3. The barrel is 0.82 of the exit lip's diameter in SpaceX's CC0 photos of the pod (S7, S11), giving
+   ratio the 8.0 in exit gives, times 0.93 for divergence, friction and the short nozzle: Dt = {Dt:.1f} mm, area
+   ratio {eps:.2f}. The stated mass flow then implies c* = {cstar_check:.0f} m/s ({100 * cstar_frac:.0f} % of
+   ideal), which fits a film-cooled hypergolic engine whose stated Isp (235 s) is about 86 % of ideal. Putting all
+   of that loss in the nozzle or all in c* bounds the throat at about 94 and 99 mm.
+3. The barrel is 0.82 of the exit lip's diameter in SpaceX's CC0 photos of the pod (S7, S10), giving
    {Dc:.0f} mm and a contraction ratio of {CR:.2f}. The barrel length follows from an estimated L* of 0.80 m.
 4. Convergence (30 deg), throat radii (1.5 and 0.382 Rt) and an 80 % bell (30 to 8 deg) are standard estimates.
 5. Channels, manifolds, flange and ports are plausible: S1 records Musk describing an hourglass chamber whose wall

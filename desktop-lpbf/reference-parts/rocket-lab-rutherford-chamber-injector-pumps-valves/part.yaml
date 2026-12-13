@@ -1,0 +1,261 @@
+slug: rocket-lab-rutherford-chamber-injector-pumps-valves
+part: 'Rocket Lab Rutherford (Electron stage 1): printed regeneratively cooled thrust chamber, nozzle and injector
+  head'
+catalog_id: rocket-lab-rutherford-chamber-injector-pumps-valves
+generated_utc: '2026-12-13T05:41:19Z'
+fidelity:
+  grade: D
+  reason: thrust and the 0.25 m engine diameter are stated (S1), the chamber pressure only in an unsourced table
+    (S6); the throat and nozzle follow from them, everything else is a typical or plausible shape. No dimensioned
+    figure or openly licensed photo was found.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: Rutherford (rocket engine)
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Rutherford_(rocket_engine)
+    license: CC BY-SA (text, cited)
+    used_for: 24.9 kN sea level, 25.8 kN vacuum version, Isp 311 / 343 s, diameter 0.25 m, dry mass 35 kg, two 37
+      kW pump motors at 40,000 rpm; chamber, injector, pumps and main valves printed (DMLS)
+  S5:
+    title: Rocket Engine, Rocket Lab Rutherford (vacuum), object A20220292000
+    org: Smithsonian National Air and Space Museum
+    date: '2022'
+    url: https://airandspace.si.edu/collection-objects/rocket-engine-rocket-lab-rutherford/nasm_A20220292000
+    license: record text cited; images 'usage conditions apply' (not committed)
+    used_for: '60 x 138.4 cm, 29.5 kg; 5,800 lbf, 343 s; printed regeneratively cooled chamber, injector, two pumps
+      and main valves, about 24 h to print; metals listed: nickel, chromium, iron, niobium, titanium, aluminum'
+  S6:
+    title: Comparison of orbital rocket engines
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Comparison_of_orbital_rocket_engines
+    license: CC BY-SA (text, cited)
+    used_for: Rutherford chamber pressure listed as 55 bar (unsourced in the table)
+  S2:
+    title: 'Rocket Lab: the small firm that launched the 3D-printed space revolution'
+    org: MIT Technology Review
+    date: '2019-06-19'
+    url: https://www.technologyreview.com/2019/06/19/134877/rocket-lab-the-small-firm-that-launched-the-3d-printed-space-revolution/
+    license: copyrighted, cited only
+    used_for: 'context: printed engine, production rate'
+dimensions:
+  thrust:
+    value: 24900.0
+    unit: N
+    source: 'S1: 24.9 kN sea level (first-stage engine)'
+    uncertainty: nominal
+  pc:
+    value: 5.5
+    unit: MPa
+    source: 'S6: 55 bar in a comparison table (unsourced there)'
+    uncertainty: +-25 %
+  De:
+    value: 240.0
+    unit: mm
+    source: 'S1: engine diameter 0.25 m, taken as the nozzle exit''s outside, less the wall'
+    uncertainty: +-15 mm
+  gamma:
+    value: 1.2
+    unit: '-'
+    source: 'est.: LOX/RP-1 products'
+    uncertainty: +-0.02
+  nozzle_eff:
+    value: 0.95
+    unit: '-'
+    source: 'est.: divergence and friction factor on the ideal sea-level Cf'
+    uncertainty: +-0.02
+  Dt:
+    value: 63.2
+    unit: mm
+    source: 'derived: F = Cf Pc At with Cf at the area ratio of the exit above (solved together)'
+    uncertainty: +-12 % (Pc)
+  eps:
+    value: 14.4
+    unit: '-'
+    source: 'derived: (De / Dt)^2'
+    uncertainty: +-25 %
+  CR:
+    value: 4.0
+    unit: '-'
+    source: 'est.: typical contraction ratio for a 60 mm throat; Rocket Lab photos show a slim barrel'
+    uncertainty: 3-5
+  Lstar:
+    value: 1000.0
+    unit: mm
+    source: 'est.: typical LOX/kerosene L* (1.0-1.3 m)'
+    uncertainty: +-200
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: est.
+    uncertainty: +-5 deg
+  R1_over_Rt:
+    value: 1.0
+    unit: '-'
+    source: est.
+    uncertainty: ''
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  bell_theta_n:
+    value: 30.0
+    unit: deg
+    source: est.
+    uncertainty: +-5 deg
+  bell_theta_e:
+    value: 10.0
+    unit: deg
+    source: est.
+    uncertainty: +-4 deg
+  bell_len_frac:
+    value: 0.8
+    unit: '-'
+    source: 'est.: 80 % bell'
+    uncertainty: ''
+  hot_wall:
+    value: 0.8
+    unit: mm
+    source: plausible, not published
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  outer_wall:
+    value: 1.2
+    unit: mm
+    source: plausible, not published
+    uncertainty: +-0.5
+  chan_count:
+    value: 60
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  chan_w_barrel:
+    value: 2.4
+    unit: mm
+    source: plausible, not published; about 1.4 mm at the throat
+    uncertainty: unknown
+  manifold_w:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  manifold_h:
+    value: 7.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  inj_flange_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  inj_dome_h:
+    value: 45.0
+    unit: mm
+    source: 'est.: injector head with LOX dome and fuel ring (printed, S1/S5)'
+    uncertainty: +-15
+  exit_lip_t:
+    value: 4.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  port_od:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  port_bore:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  lox_inlet_od:
+    value: 32.0
+    unit: mm
+    source: 'est.: LOX inlet on top of the injector head'
+    uncertainty: +-8
+  L_cyl:
+    value: 206.4
+    unit: mm
+    source: derived from L* on this contour
+    uncertainty: follows L*
+plausible_features:
+- 60 axial channels (2.4 mm wide in the barrel, about 1.4 mm at the throat, 2 mm tall) under a 0.8 mm hot wall over
+  the full length
+- contraction ratio 4 and L* 1.0 m
+- injector head drawn as a domed LOX manifold with a central inlet; element pattern not drawn
+- inlet and outlet manifolds with one port each
+- 'IN718: inferred from the metals S5 lists (nickel, chromium, iron, niobium, titanium)'
+pins_down:
+- 'thrust 24.9 kN at 5.5 MPa with a 240 mm exit: throat 63.2 mm, area ratio 14.4, sea-level Cf 1.444; the exit then
+  runs at 0.42 atm, near the separation limit, as a first-stage nozzle sized at the 0.25 m envelope would'
+- 'the vacuum engine (S5: 60 x 138.4 cm, 29.5 kg) has a 600 mm exit: with the same throat its area ratio is about
+  90, consistent with its 343 s'
+- 'printed parts: regeneratively cooled chamber, injector, two pumps and main valves (S1, S5)'
+still_guessed:
+- chamber pressure (+-25 %), so the throat (+-12 %)
+- barrel length 206 mm and overall length 605 mm
+- every wall and channel
+- the electric pumps, their motors and the main valves (printed, S1) are not drawn
+model:
+  bbox_mm:
+  - 269.588
+  - 256.595
+  - 606.066
+  volume_mm3: 1263069.0
+  valid_solid: true
+  mass_g_in_original_material: 10344.5
+  mass_g_in_AlSi10Mg: 3372.4
+  stl_triangles: 29940
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.043
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 269.19
+      - 604.74
+      height_mm: 255.84
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0566
+      up_axis: y
+      footprint_dia_mm: 632.56
+      height_mm: 255.84
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0329
+      up_axis: x
+      footprint_dia_mm: 631.64
+      height_mm: 269.19
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0566
+  fine_features:
+  - 'smallest wall 0.0453 mm at 0.0566 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0696 mm at 0.0566 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0566x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: rocket-lab-rutherford-chamber-injector-pumps-valves.step
+  stl: rocket-lab-rutherford-chamber-injector-pumps-valves.stl
+  render: render.png
+section_suggestion: the throat ring (about 75 mm outside) cut to an 11 mm-tall, 100 mm-long arc of the channel wall,
+  on the T3 plate

@@ -1,0 +1,253 @@
+slug: relativity-aeon-1-engine
+part: 'Relativity Space Aeon 1: printed GRCop-42 regeneratively cooled thrust chamber with injector head'
+catalog_id: relativity-aeon-1-engine
+generated_utc: '2026-12-13T05:44:37Z'
+fidelity:
+  grade: D
+  reason: only the thrust (100 kN), propellants and cycle are public (S6) and the alloy and process (S1); chamber
+    pressure, area ratios, contraction ratio and L* are typical estimates, so this is an envelope with the right
+    topology.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-42
+sources:
+  S1:
+    title: 'NASA Spinoff: Relativity Space Aeon 1 (3D-printed rocket engines built with a NASA copper alloy)'
+    org: NASA
+    date: '2024-01-29'
+    url: https://spinoff.nasa.gov/node/11488
+    license: US-gov text (images credited to Relativity Space, not reused)
+    used_for: powder bed fusion; GRCop-42 developed with NASA MSFC under Space Act Agreements; hot fire on Stennis
+      E4A; nine Aeon 1 on stage 1
+  S6:
+    title: Terran 1
+    org: Wikipedia (citing Relativity and CNBC)
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Terran_1
+    license: CC BY-SA (text, cited)
+    used_for: nine Aeon 1, methane/oxygen, gas generator, 100 kN (23,000 lbf) each; AeonVac 126 kN; vehicle 2.3
+      m diameter
+  S5:
+    title: Maturation and hot-fire testing of extreme environment AM alloys for rocket engine applications (as cited
+      in the catalog row)
+    org: NASA
+    date: '2024'
+    url: ''
+    license: US-gov public domain
+    used_for: GRCop-42 integral-channel chambers flew on Terran 1 (March 2023)
+dimensions:
+  thrust:
+    value: 100000.0
+    unit: N
+    source: 'S6: 100 kN (23,000 lbf) per engine, sea level'
+    uncertainty: nominal
+  pc:
+    value: 6.9
+    unit: MPa
+    source: 'est.: 1,000 psi, typical of gas-generator LOX/methane engines of this class; not published'
+    uncertainty: +-30 %
+  eps_sl:
+    value: 13.0
+    unit: '-'
+    source: 'est.: sea-level nozzle area ratio for a 7 MPa first-stage engine'
+    uncertainty: +-4
+  gamma:
+    value: 1.18
+    unit: '-'
+    source: 'est.: LOX/CH4 products'
+    uncertainty: +-0.02
+  nozzle_eff:
+    value: 0.96
+    unit: '-'
+    source: est.
+    uncertainty: +-0.02
+  Dt:
+    value: 109.7
+    unit: mm
+    source: 'derived: At = F / (Cf Pc), Cf at the sea-level area ratio above'
+    uncertainty: +-15 % (Pc)
+  eps_cu:
+    value: 4.0
+    unit: '-'
+    source: 'est.: GRCop chambers usually end near area ratio 3-5 at a flange for a nozzle extension'
+    uncertainty: +-1.5
+  CR:
+    value: 3.0
+    unit: '-'
+    source: 'est.: typical contraction ratio for a 100 mm-class throat'
+    uncertainty: 2.5-4
+  Lstar:
+    value: 1000.0
+    unit: mm
+    source: 'est.: typical LOX/methane L* (0.9-1.2 m)'
+    uncertainty: +-200
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: est.
+    uncertainty: +-5 deg
+  R1_over_Rt:
+    value: 1.0
+    unit: '-'
+    source: est.
+    uncertainty: ''
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  div_half_angle:
+    value: 28.0
+    unit: deg
+    source: 'est.: initial expansion angle up to the copper chamber''s exit'
+    uncertainty: +-5 deg
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: plausible (NASA GRCop-42 chambers use about 0.8-1.0 mm), not published
+    uncertainty: +-0.3
+  chan_h:
+    value: 3.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  outer_wall:
+    value: 2.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: +-0.5
+  chan_count:
+    value: 90
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  chan_w_barrel:
+    value: 2.4
+    unit: mm
+    source: plausible, not published; about 1.4 mm at the throat
+    uncertainty: unknown
+  manifold_w:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  manifold_h:
+    value: 9.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  inj_flange_t:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  aft_flange_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: bolted flange for the nozzle extension'
+    uncertainty: +-4
+  aft_flange_w:
+    value: 22.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  bolts:
+    value: 24
+    unit: count
+    source: est.
+    uncertainty: +-6
+  bolt_hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance'
+    uncertainty: +-1
+  inj_dome_h:
+    value: 70.0
+    unit: mm
+    source: 'est.: injector head with LOX dome (printed per the catalog row)'
+    uncertainty: +-20
+  port_od:
+    value: 24.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  port_bore:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  lox_inlet_od:
+    value: 56.0
+    unit: mm
+    source: 'est.: LOX inlet on the injector head'
+    uncertainty: +-12
+  L_cyl:
+    value: 266.8
+    unit: mm
+    source: derived from L* on this contour
+    uncertainty: follows L*
+plausible_features:
+- 90 axial channels (2.4 mm wide in the barrel, about 1.4 mm at the throat, 3 mm tall) under a 1.0 mm hot wall
+- the copper chamber ending at area ratio 4 with a bolted flange for a nozzle extension (not drawn)
+- manifolds, ports and the domed injector head (element pattern not drawn)
+pins_down:
+- '100 kN sea level at an estimated 6.9 MPa and area ratio 13: throat 110 mm, sea-level exit 396 mm (nine of these
+  fit the 2.3 m stage, S6)'
+- GRCop-42 by powder bed fusion with integral channels, developed with NASA MSFC (S1, S5)
+still_guessed:
+- chamber pressure (so the throat, +-15 %)
+- all lengths and the split between the copper chamber and the nozzle extension
+- every wall and channel
+- the turbopump, gas generator and valves are not drawn
+model:
+  bbox_mm:
+  - 276.185
+  - 275.415
+  - 574.639
+  volume_mm3: 2812779.7
+  valid_solid: true
+  mass_g_in_original_material: 24752.5
+  mass_g_in_AlSi10Mg: 7510.1
+  stl_triangles: 37010
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0401
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 275.41
+      - 572.51
+      height_mm: 274.64
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0546
+      up_axis: y
+      footprint_dia_mm: 606.86
+      height_mm: 274.64
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0343
+      up_axis: x
+      footprint_dia_mm: 606.66
+      height_mm: 275.41
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0546
+  fine_features:
+  - 'smallest wall 0.0546 mm at 0.0546 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.077 mm at 0.0546 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0546x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: relativity-aeon-1-engine.step
+  stl: relativity-aeon-1-engine.stl
+  render: render.png
+section_suggestion: a 100 mm arc of the throat region's channel wall, 10 mm tall, on the T3 plate
