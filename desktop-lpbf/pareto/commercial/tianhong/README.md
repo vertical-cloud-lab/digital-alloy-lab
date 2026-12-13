@@ -771,10 +771,10 @@ The maker shows its metal machines in China every year and at Formnext in Frankf
 ## Sites that blocked the runner
 
 Each block was screenshotted once, from the runner, and not retried; nothing was routed through the Pi or any other
-tailnet device. The 48 screenshots are in [`img/`](img).
+tailnet device. The 49 screenshots are in [`img/`](img).
 
 - **Painted over in gray:** the runner's IP address, which five pages printed (two of them in a letter code); the
-  login QR codes on three pages; and eBay's stock photo of a child.
+  login QR codes on four pages; and eBay's stock photo of a child.
 - **Left out:** duplicates (six more Alibaba pages, a second ASU host, two more DirectIndustry pages, a second fda.gov
   capture and a second brochure page; `reads.csv` points each to the screenshot kept). Also left out are four captures
   that show no block: a trade-fair article with photos of people, a university instrument page that lists a staff
@@ -785,7 +785,7 @@ tailnet device. The 48 screenshots are in [`img/`](img).
 | 1688.com (Alibaba's domestic marketplace) | login wall | 03:55 | [prices 51] | [1688](img/block-1688-2026-12-13.png) |
 | Alibaba.com: the maker's store, product pages, search and mobile store (7 pages) | slider CAPTCHA | 03:42 | [prices 7] | [alibaba](img/block-alibaba-2026-12-13.png) |
 | American Bar Association article on tariffs | Cloudflare check | 03:42 | [import 5] | [americanbar](img/block-americanbar-2026-12-13.png) |
-| ASU copy of Form FDA 2877 | Cloudflare block | 03:53 | [import 39] | [asu](img/block-asu-2026-12-13.png) |
+| ASU copy of Form FDA 2877 | Cloudflare block | 03:48 | [regulatory 28] | [asu](img/block-asu-2026-12-13.png) |
 | B2USA page for the maker | Cloudflare check | 04:00 | [shows 95] | [b2usa](img/block-b2usa-2026-12-13.png) |
 | bidcenter.com.cn (采招网) tender search | human verification | 03:46 | [prices 20] | [bidcenter](img/block-bidcenter-2026-12-13.png) |
 | ccgp.gov.cn, China's government procurement search | "frequent access" block | 03:45 | [prices 18] | [ccgp-search](img/block-ccgp-search-2026-12-13.png) |
@@ -799,7 +799,7 @@ tailnet device. The 48 screenshots are in [`img/`](img).
 | DuckDuckGo | image CAPTCHA | 03:48 | [openness 37] | [duckduckgo](img/block-duckduckgo-2026-12-13.png) |
 | eBay search | error page (stock photo painted over) | 04:10 | [prices 91] | [ebay](img/block-ebay-2026-12-13.png) |
 | EC21 storefront for the maker | Cloudflare block | 04:09 | [prices 88] | [ec21](img/block-ec21-2026-12-13.png) |
-| fda.gov (every page, home page included) | plain "Not found" (404) | 03:53 | [import 37] | [fda](img/block-fda-2026-12-13.png) |
+| fda.gov (every page, home page included) | plain "Not found" (404) | 03:43 | [regulatory 10] | [fda](img/block-fda-2026-12-13.png) |
 | FedEx clearance fees | permission denied | 03:49 | [import 24] | [fedex](img/block-fedex-2026-12-13.png) |
 | Flexport help center (customs bond) | Cloudflare check | 03:49 | [import 25] | [flexport](img/block-flexport-2026-12-13.png) |
 | Global Sources page for the maker | CloudFront 403 (429 to plain HTTP) | 03:48 | [prices 29] | [globalsources](img/block-globalsources-2026-12-13.png) |
@@ -819,6 +819,7 @@ tailnet device. The 48 screenshots are in [`img/`](img).
 | Qichacha (company registry) | anti-bot 405 | 04:03 | [maker 80] | [qcc](img/block-qcc-2026-12-13.png) |
 | Google Scholar | reCAPTCHA | 03:48 | [openness 30] | [scholar.google](img/block-scholar.google-2026-12-13.png) |
 | SGS certified-client directory | Akamai 403 | 04:14 | [regulatory 106] | [sgs](img/block-sgs-2026-12-13.png) |
+| Taobao search | slider CAPTCHA | 04:27 | [prices 98] | [taobao](img/block-taobao-2026-12-13.png) |
 | the maker's 54.5 MB brochure on its file CDN | 403, PDF won't load | 04:08 | [openness 119] | [thefastfile-brochure](img/block-thefastfile-brochure-2026-12-13.png) |
 | the maker's image CDN (hotlinks) | HTTP 403 | 03:47 | [maker 23] | [thefastimg-cdn](img/block-thefastimg-cdn-2026-12-13.png) |
 | tianhonglaser.com in headless Chrome (plain HTTP worked) | WAF 403 | 03:46 | [maker 22] | [tianhonglaser](img/block-tianhonglaser-2026-12-13.png) |
