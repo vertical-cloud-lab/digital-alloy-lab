@@ -711,3 +711,10 @@ SELLER_RECORD = {
     "U-SLM280-US": ("Machinio: 107 listings, no rating shown",
                     "https://www.machinio.com/listings/114865487-2014-slm-solutions-slm-280hl-in-lafayette-la", "2026-12-12T07:54:30Z"),
 }
+
+# Tianhong Laser's own small machines (the Mastrex MX100 appears to be its LM-M100D Lite), bought from the maker or
+# another reseller: read on 2026-12-13 from the Actions runner and kept with that study in tianhong/ (PR 294).
+from tianhong.listings_tianhong import ALUMINUM_TH, LISTINGS_TH  # noqa: E402
+
+LISTINGS += LISTINGS_TH
+ALUMINUM.update(ALUMINUM_TH)
