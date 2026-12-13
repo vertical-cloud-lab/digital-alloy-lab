@@ -15,8 +15,16 @@
 # Then `RUN=... bash orc.sh status`, and fetch.sh / analyze.py as in RESULTS.md.
 #
 # Each array task runs the three q of one seed on three cores; ORC's earlier fantasy runs with
-# local starts took 524-660 s of compute each, so 2 h is ample.
+# local starts took 524-660 s of compute each, so 2 h is ample. Their peak RSS was 7.4, 8.6 and
+# 10.9 GB at q = 2, 4 and 8 (27 GB together, under the 24 GB they ran with because the peaks
+# don't coincide), so this asks for 32 GB.
+#
+# REPRO_SEEDS (for example 0-7) adds two control arrays at the same commit, for those seeds:
+# MC pending points (--no-wilson, as recorded) and fantasy models conditioned with the fitted
+# noise (--fantasy-noise fitted), both with local starts. They check that this commit
+# reproduces the first ORC run's two arms, so the paired differences come from the method alone.
 set -eo pipefail
+ulimit -c 0  # no core dumps, here or in the jobs (step3.sbatch sets it too)
 : "${RUN:?set RUN to the session folder}"
 SHA="${1:?usage: RUN=... fixed_fantasy.sh SHA < code.tar}"
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -28,5 +36,13 @@ bash "$here/orc.sh" seed-inputs "$SHA" < /dev/null  # seeds 0-11 (the hosted run
 cp -n "$d/benchmarks/partial_kgfn/orc/results/step3/init/"seed*.json "$RUN/out/step3/init/"
 ls "$RUN/out/step3/init"/seed*.json | wc -l    # expect 48
 RUNS="fantasy:2:saas fantasy:4:saas fantasy:8:saas" RUNTAG=_local TAG=_fixed_fantasy \
-EXTRA="--local-starts --no-wilson" TIME=02:00:00 CPUS=3 MEM=24G \
-    bash "$here/orc.sh" submit step3 "$SHA" eifn 0-47 < /dev/null
+EXTRA="--local-starts --no-wilson" TIME=02:00:00 CPUS=3 MEM="${MEM:-32G}" \
+    bash "$here/orc.sh" submit step3 "$SHA" eifn "${SEEDS:-0-47}" < /dev/null
+if [ -n "${REPRO_SEEDS:-}" ]; then
+    RUNS="pending:2:saas pending:4:saas pending:8:saas" RUNTAG=_local_repro TAG=_repro_pending \
+    EXTRA="--local-starts --no-wilson" TIME=02:00:00 CPUS=3 MEM=12G \
+        bash "$here/orc.sh" submit step3 "$SHA" eifn "$REPRO_SEEDS" < /dev/null
+    RUNS="fantasy:2:saas fantasy:4:saas fantasy:8:saas" RUNTAG=_local_fitted_repro TAG=_repro_fitted \
+    EXTRA="--local-starts --no-wilson --fantasy-noise fitted" TIME=02:00:00 CPUS=3 MEM="${MEM:-32G}" \
+        bash "$here/orc.sh" submit step3 "$SHA" eifn "$REPRO_SEEDS" < /dev/null
+fi
