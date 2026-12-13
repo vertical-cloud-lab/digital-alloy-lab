@@ -187,13 +187,17 @@ ch = channels(resample(inner, zg0 + 4.0, zbif + 2.0), zg0 + 4.0, zbif + 2.0, hw,
 ch = ch[:int(round(n1 * SECTOR / 360.0))]
 ch2 = channels(resample(inner, zbif - 2.0, H - 30.0), zbif - 2.0, H - 30.0, hw, hc, w2, r_bif, n2, phase=-180.0 / n2 * 0)
 ch2 = [c for i, c in enumerate(ch2[:int(round(n2 * SECTOR / 360.0))])]
-noz = cq.Workplane("XY").add(noz).cut(cq.Workplane("XY").add(cq.Compound.makeCompound(ch + ch2)))
-# open groove under the inlet ring exposing the channel ends (as on the close-up), and the aft manifold in the bead
+import resource, time as _t
+# open groove under the inlet ring exposing the channel ends (as on the close-up), and the aft manifold in the bead;
+# cut before the channels (cutting them after the channels needed about 2.3 GB more)
 zm = H - 50.0
-tools = [ring(zg0 + 1.0, zg1 - 1.0, r_at(inner, zg1) + hw + hc, 400.0),
-         ring(zm - 18.0, zm + 18.0, r_at(inner, zm + 18.0) + hw + 0.3, r_at(inner, zm) + 30.0)]
-noz = noz.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(tools)))
+tools = [ring(zm - 18.0, zm + 18.0, r_at(inner, zm + 18.0) + hw + 0.3, r_at(inner, zm) + 30.0)]
+noz = cq.Workplane("XY").add(noz).cut(cq.Workplane("XY").add(cq.Compound.makeCompound(tools)))
+print("rings cut, rss MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, flush=True)
+noz = noz.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(ch + ch2)))
+print("channels cut, rss MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, flush=True)
 shape = noz
+print("all cut, faces", len(shape.val().Faces()), "rss MB", resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, flush=True)
 eps_ratio = (inner[-1][1] / r_in0) ** 2
 part = Part(
     slug="nasa-rampt-bpded-regen-nozzle-40in",

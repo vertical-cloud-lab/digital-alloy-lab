@@ -1,15 +1,17 @@
 slug: rr-trent-xwb-97-front-bearing-housing
-part: Rolls-Royce Trent XWB-97 front bearing housing (envelope with 48 aerofoils)
+part: Rolls-Royce Trent XWB-97 front bearing housing (1.5 m, 48 EBM titanium aerofoils, flight-test article 2015)
 catalog_id: rr-trent-xwb-97-front-bearing-housing
-generated_utc: '2026-12-13T03:50:29Z'
+generated_utc: '2026-12-13T08:21:05Z'
 fidelity:
-  grade: D
-  reason: outer diameter, depth and aerofoil count are stated (S1), but the ring, hub and aerofoil sizes are plausible;
-    no drawing or scaled photo is committed. B for the envelope, D for the rest.
+  grade: C
+  reason: the outer diameter (1.5 m), depth (0.5 m) and 48 aerofoils are stated (S1, S5); the vane-root, flange
+    and bearing-bore diameters are scaled from an axial photo of the flying-test-bed housing (S4) against the 1.5
+    m ring (+-3 %); axial positions, vane chord, camber and thickness, wall thicknesses and the conical support
+    are estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: EBM
-material: titanium (Ti-6Al-4V not confirmed)
+material: Ti-6Al-4V
 sources:
   S1:
     title: Rolls-Royce to fly largest 3D printed part ever flown
@@ -18,74 +20,132 @@ sources:
     url: https://3dprintingindustry.com/news/rolls-royce-to-fly-largest-3d-printed-part-ever-flown-42795/
     license: copyrighted, cited only
     used_for: 1.5 m across, 0.5 m thick, 48 aerofoils (stated); photo (not committed)
+  S4:
+    title: 3D printing of critical aircraft structures (impact case study)
+    org: University of Sheffield, Henry Royce Institute
+    date: 2021-11
+    url: https://sheffield.ac.uk/royce-institute/impact-and-outreach/impact/case-studies/3d-printing-aircraft-structures
+    license: copyrighted, cited only
+    used_for: 'photo ''Trent XWB-97 flying test bed engine front bearing housing, showing 3D printed core inlet
+      vane assembly'' (3840 x 5315 px, axial view): radii of the vane annulus, the inner flanges and the bore'
+  S5:
+    title: Rolls-Royce set to fly world's largest 3D printed aerospace part
+    org: TCT Magazine
+    date: 2015-02
+    url: https://www.tctmagazine.com/additive-manufacturing-3d-printing-news/rolls-royce-set-to-fly-worlds-largest-3d-printed-aerospace-part/
+    license: copyrighted, cited only
+    used_for: 1.5 m titanium structure, 0.5 m thick front bearing housing containing 48 aerofoils made with Arcam's
+      technology; research at Sheffield, piloting at the MTC; not planned for production
 dimensions:
   ring_od:
     value: 1500.0
     unit: mm
-    source: S1 (stated 1.5 m across)
-    uncertainty: +-50 mm
+    source: S1, S5 (stated 1.5 m); the outer gas-path ring in S4, 3530 px top to bottom
+    uncertainty: +-60 mm
+    note: taken as the outer ring of the vane annulus; any flange under the handling frame is hidden
   depth:
     value: 500.0
     unit: mm
-    source: S1 (stated 0.5 m thick)
+    source: S1, S5 (stated 0.5 m thick)
     uncertainty: +-25 mm
-    note: taken as the axial depth of the whole housing, hub included
+    note: axial depth of the whole housing
   n_aerofoils:
     value: 48
     unit: count
-    source: S1 (stated 48 aerofoils)
+    source: S1, S5 (stated 48 aerofoils); 48 vanes visible in S4
     uncertainty: exact
+  hub_od:
+    value: 1143
+    unit: mm
+    source: S4, vane-root ring 2690 px top to bottom (scaled from the 1.5 m ring)
+    uncertainty: +-30 mm
+  bore:
+    value: 272
+    unit: mm
+    source: S4, bearing bore 640 px
+    uncertainty: +-15 mm
+  brg_od:
+    value: 421
+    unit: mm
+    source: S4, slotted bearing-housing ring 990 px
+    uncertainty: +-20 mm
+  flange1_d:
+    value: 850
+    unit: mm
+    source: S4, middle bolted flange ring about 2000 px across
+    uncertainty: +-40 mm
+  flange2_d:
+    value: 531
+    unit: mm
+    source: S4, inner bolt ring about 1250 px across
+    uncertainty: +-30 mm
   ring_wall:
+    value: 10.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-4 mm
+  hub_wall:
     value: 12.0
     unit: mm
     source: 'est.: plausible for this part type, not published'
     uncertainty: +-5 mm
-  ring_len:
-    value: 300.0
+  vane_len:
+    value: 260.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-100 mm
-    note: outer ring shorter than the hub's full 500 mm depth
-  hub_od:
-    value: 520.0
+    source: 'est.: plausible for this part type, not published (axial length of the vane annulus, about half the
+      depth)'
+    uncertainty: +-60 mm
+  chord:
+    value: 200.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-100 mm
-  hub_wall:
+    source: 'est.: plausible for this part type, not published (about 2.3 pitches at mid-span; the vanes are strongly
+      cambered in S4)'
+    uncertainty: +-60 mm
+  vane_t:
     value: 10.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-5 mm
-  chord:
-    value: 140.0
+    source: 'est.: plausible for this part type, not published (maximum thickness, solid vane)'
+    uncertainty: +-4 mm
+  camber:
+    value: 35.0
+    unit: deg
+    source: 'est.: S4 shows strongly turned vanes (fan-exit de-swirl)'
+    uncertainty: +-15 deg
+  web_t:
+    value: 8.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-60 mm
-  thk:
-    value: 16.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-6 mm
+    source: 'est.: plausible for this part type, not published (conical bearing support)'
+    uncertainty: +-3 mm
+  n_bolts:
+    value: 36
+    unit: count
+    source: 'est.: S4 shows many more holes than drawn; one bolt circle stands for them'
+    uncertainty: ''
 plausible_features:
-- hub diameter, ring length and wall thicknesses
-- hollow aerofoils (2.5 mm wall), chord, thickness and lens section (the real ones are cambered and may vary in
-  section)
+- 'vane section: a circular-arc camber line with 35 deg turning, 200 mm chord and 10 mm solid section'
+- 'axial layout: the vane annulus in the front 260 mm, a conical web to a bearing housing at the back'
+- one bolt circle of 36 holes stands for the many bolt rows, bosses and oil pipes in S4
+- 'Ti-6Al-4V: the sources say titanium only'
 pins_down:
 - 1.5 m outer diameter, 0.5 m depth, 48 aerofoils (stated)
+- a vane annulus from about 1,143 to 1,500 mm diameter, i.e. vanes about 180 mm tall (S4, scaled)
+- a bearing bore of about 270 mm inside a slotted housing of about 420 mm (S4, scaled)
+- 'S4 calls the printed piece the core inlet vane assembly: the 48 aerofoils and their rings'
 still_guessed:
-- hub and ring dimensions
-- aerofoil sections
-- bosses, flanges, oil and service passages
+- axial positions and lengths of everything inside the 0.5 m depth
+- vane chord, camber and thickness (hollow or solid)
+- which parts of the housing are printed and which are machined forgings joined to them
+- bosses, oil and service passages, instrumentation
 model:
   bbox_mm:
-  - 1510.937
   - 1500.0
-  - 503.646
-  volume_mm3: 37833211.2
+  - 1489.063
+  - 500.0
+  volume_mm3: 62398007.9
   valid_solid: true
-  mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 101014.7
-  stl_triangles: 6176
+  mass_g_in_original_material: 276423.2
+  mass_g_in_AlSi10Mg: 166602.7
+  stl_triangles: 15821
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
@@ -114,10 +174,11 @@ ft1:
   best_bed: D40 (39.8 mm, 15 mm tall)
   best_scale: 0.0239
   fine_features:
-  - 'smallest wall 0.0598 mm at 0.0239 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest wall 0.191 mm at 0.0239 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.239 mm at 0.0239 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
   verdict: does not fit full size; best is 0.0239x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: rr-trent-xwb-97-front-bearing-housing.step
   stl: rr-trent-xwb-97-front-bearing-housing.stl
   render: render.png
-section_suggestion: a single aerofoil with 15 mm of hub and ring wall on the T3 plate at full size
+section_suggestion: one vane with 15 mm stubs of the outer and vane-root rings, shortened to 104 mm, on the T3 plate

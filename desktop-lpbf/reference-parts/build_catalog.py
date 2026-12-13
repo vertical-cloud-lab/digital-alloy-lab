@@ -32,20 +32,33 @@ SYSTEM_ORDER = ["engine", "rocket", "spacecraft", "airframe", "cabin", "rotorcra
 
 
 def process_class(p):
+    """Class from the process field's first statement (the part's own process), falling back to the whole field.
+    Whole-word patterns, so 'threaded' or 'described' never reads as DED."""
     p = (p or "").lower()
-    for key, cls in (("binder", "binder jet"), ("cold", "cold spray"), ("friction", "friction-stir AM"),
-                     ("waam", "WAAM (wire-arc DED)"), ("ebam", "EB-wire DED (EBAM)"), ("wire-eb", "EB-wire DED (EBAM)"),
-                     ("plasma", "plasma-wire DED (RPD)"), ("rpd", "plasma-wire DED (RPD)"),
-                     ("wire-laser", "laser-wire DED"), ("ded-powder", "powder DED"), ("ded", "DED (other)"),
-                     ("ebm", "EBM (EB-PBF)"), ("lpbf", "LPBF"), ("dmls", "LPBF"), ("slm", "LPBF")):
-        if key in p:
-            return cls
-    return "other / not stated"
+    rules = ((r"binder", "binder jet"), (r"cold[- ]?spray", "cold spray"), (r"friction", "friction-stir AM"),
+             (r"\bwaam\b|wire[- ]arc|ded-wire-arc", "WAAM (wire-arc DED)"),
+             (r"\bebam\b|ded-wire-eb|wire-eb|\bebf3?\b", "EB-wire DED (EBAM)"),
+             (r"ded-wire-plasma|plasma|\brpd\b", "plasma-wire DED (RPD)"), (r"ded-wire-laser|wire-laser|laser[- ]wire", "laser-wire DED"),
+             (r"ded-powder|powder ded|blown[- ]powder|laser solid forming|\blmd\b", "powder DED"),
+             (r"\bded\b|directed energy", "DED (other)"), (r"\bebm\b|eb-pbf|electron[- ]beam (?:powder|melting)", "EBM (EB-PBF)"),
+             (r"lpbf|l-pbf|laser powder|laser pbf|\bdmls\b|\bdmlm\b|\bslm\b|powder bed", "LPBF"))
+    return _earliest(rules, (p.split(" | ")[0], p), "other / not stated")
+
+
+def _earliest(rules, texts, default):
+    """The class whose pattern appears first in the first text that has any match (ties go to the earlier rule)."""
+    for text in texts:
+        hits = [(m.start(), i, cls) for i, (key, cls) in enumerate(rules) for m in [re.search(key, text)] if m]
+        if hits:
+            return min(hits)[2]
+    return default
 
 
 def material_class(m):
     m = (m or "").lower()
-    rules = (("tial", "titanium aluminide"), ("aluminide", "titanium aluminide"), ("grcop", "copper alloy"),
+    if re.match(r"\(?not stated", m):
+        return "not stated"
+    rules = (("titanium aluminide", "titanium aluminide"), ("tial", "titanium aluminide"), ("aluminide", "titanium aluminide"), ("grcop", "copper alloy"),
              ("copper", "copper alloy"), ("cucr", "copper alloy"), ("c-18150", "copper alloy"), ("c18150", "copper alloy"),
              ("scalmalloy", "aluminum alloy"), ("alsi", "aluminum alloy"), ("aluminum", "aluminum alloy"),
              ("aluminium", "aluminum alloy"), ("f357", "aluminum alloy"), ("a20x", "aluminum alloy"),
@@ -62,10 +75,8 @@ def material_class(m):
              ("steel", "steel"), ("stainless", "steel"), ("maraging", "steel"), ("17-4", "steel"), ("15-5", "steel"),
              ("316", "steel"), ("347", "steel"), ("304", "steel"), ("magnesium", "magnesium alloy"),
              ("pt-rh", "precious metal"), ("rhodium", "precious metal"), ("iridium", "precious metal"))
-    for key, cls in rules:
-        if key in m:
-            return cls
-    return "not stated"
+    rules = tuple((r"(?<![a-z])" + re.escape(key), cls) for key, cls in rules)
+    return _earliest(rules, (m.split(" | ")[0], m), "not stated")
 
 
 def status_class(s):
