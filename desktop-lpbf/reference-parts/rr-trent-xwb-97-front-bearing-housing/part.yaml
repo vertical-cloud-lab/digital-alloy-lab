@@ -1,13 +1,13 @@
 slug: rr-trent-xwb-97-front-bearing-housing
-part: Rolls-Royce Trent XWB-97 front bearing housing (1.5 m, 48 EBM titanium aerofoils, flight-test article 2015)
+part: Rolls-Royce Trent XWB-97 front bearing housing (1.5 m, 48 EBM titanium airfoils, flight-test article 2015)
 catalog_id: rr-trent-xwb-97-front-bearing-housing
-generated_utc: '2026-12-13T08:21:05Z'
+generated_utc: '2026-12-13T08:31:50Z'
 fidelity:
   grade: C
-  reason: the outer diameter (1.5 m), depth (0.5 m) and 48 aerofoils are stated (S1, S5); the vane-root, flange
-    and bearing-bore diameters are scaled from an axial photo of the flying-test-bed housing (S4) against the 1.5
-    m ring (+-3 %); axial positions, vane chord, camber and thickness, wall thicknesses and the conical support
-    are estimates.
+  reason: the outer diameter (1.5 m), depth (0.5 m) and 48 airfoils are stated (S1, S5); the vane-root, flange and
+    bearing-bore diameters are scaled from an axial photo of the flying-test-bed housing (S4) against the 1.5 m
+    ring (+-3 %); axial positions, vane chord, camber and thickness, wall thicknesses and the conical support are
+    estimates.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: EBM
@@ -19,7 +19,7 @@ sources:
     date: '2015-02-19'
     url: https://3dprintingindustry.com/news/rolls-royce-to-fly-largest-3d-printed-part-ever-flown-42795/
     license: copyrighted, cited only
-    used_for: 1.5 m across, 0.5 m thick, 48 aerofoils (stated); photo (not committed)
+    used_for: 1.5 m across, 0.5 m thick, 48 airfoils ('48 aerofoils', stated); photo (not committed)
   S4:
     title: 3D printing of critical aircraft structures (impact case study)
     org: University of Sheffield, Henry Royce Institute
@@ -34,8 +34,8 @@ sources:
     date: 2015-02
     url: https://www.tctmagazine.com/additive-manufacturing-3d-printing-news/rolls-royce-set-to-fly-worlds-largest-3d-printed-aerospace-part/
     license: copyrighted, cited only
-    used_for: 1.5 m titanium structure, 0.5 m thick front bearing housing containing 48 aerofoils made with Arcam's
-      technology; research at Sheffield, piloting at the MTC; not planned for production
+    used_for: '''1.5m diameter titanium structure with 0.5m-thick front bearing housing containing 48 aerofoils''
+      made with Arcam''s technology; research at Sheffield, piloting at the MTC; not planned for production'
 dimensions:
   ring_od:
     value: 1500.0
@@ -52,7 +52,7 @@ dimensions:
   n_aerofoils:
     value: 48
     unit: count
-    source: S1, S5 (stated 48 aerofoils); 48 vanes visible in S4
+    source: 'S1, S5 (stated: 48 aerofoils); 48 vanes visible in S4'
     uncertainty: exact
   hub_od:
     value: 1143
@@ -127,10 +127,10 @@ plausible_features:
 - one bolt circle of 36 holes stands for the many bolt rows, bosses and oil pipes in S4
 - 'Ti-6Al-4V: the sources say titanium only'
 pins_down:
-- 1.5 m outer diameter, 0.5 m depth, 48 aerofoils (stated)
+- 1.5 m outer diameter, 0.5 m depth, 48 airfoils (stated)
 - a vane annulus from about 1,143 to 1,500 mm diameter, i.e. vanes about 180 mm tall (S4, scaled)
 - a bearing bore of about 270 mm inside a slotted housing of about 420 mm (S4, scaled)
-- 'S4 calls the printed piece the core inlet vane assembly: the 48 aerofoils and their rings'
+- 'S4 calls the printed piece the core inlet vane assembly: the 48 airfoils and their rings'
 still_guessed:
 - axial positions and lengths of everything inside the 0.5 m depth
 - vane chord, camber and thickness (hollow or solid)

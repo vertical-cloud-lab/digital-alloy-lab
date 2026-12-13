@@ -1,7 +1,7 @@
 slug: launcher-e2-copper-chamber-and-injector
 part: Launcher E-2 one-piece CuCrZr thrust chamber (1 m, AMCM M4K) with its coaxial swirl injector
 catalog_id: launcher-e2-copper-chamber-and-injector
-generated_utc: '2026-12-13T05:44:39Z'
+generated_utc: '2026-12-13T08:29:32Z'
 fidelity:
   grade: D
   reason: the stated numbers (1 m height, 10 t thrust at 100 bar, MR 2.62, 1/25 in copper wall, LOX cooling, integral
@@ -176,9 +176,9 @@ still_guessed:
 - the restricted-flow channels of the October 2020 test (S1) are not represented
 model:
   bbox_mm:
-  - 429.451
-  - 486.858
-  - 1156.57
+  - 426.662
+  - 486.819
+  - 1146.0
   volume_mm3: 4518734.1
   valid_solid: true
   mass_g_in_original_material: 40171.5

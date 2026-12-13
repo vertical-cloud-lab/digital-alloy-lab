@@ -1,6 +1,6 @@
 # Eurofighter Typhoon rear (engine) frame, WAAM Ti-6Al-4V (BAE Systems / Cranfield WAAMMat, 2019): reconstruction
 
-A large titanium frame in the Typhoon's rear fuselage that carries the two Eurojet EJ200 engines. BAE Systems and Cranfield University's WAAMMat programme built it by wire-arc additive manufacturing (200 layers over a 2.5 x 1.5 m planar area) as an alternative to large forgings with multi-year lead times; it was shown at the 2019 Additive Manufacturing in Space and Aerospace Conference and is displayed at Samlesbury (S2, S3). No installation on an aircraft is reported.
+A large titanium frame in the Typhoon's rear fuselage that carries the two Eurojet EJ200 engines. BAE Systems and Cranfield University's WAAMMat program built it by wire-arc additive manufacturing (200 layers over a 2.5 x 1.5 m planar area) as an alternative to large forgings with multi-year lead times; it was shown at the 2019 Additive Manufacturing in Space and Aerospace Conference and is displayed at Samlesbury (S2, S3). No installation on an aircraft is reported.
 
 Catalog row `bae-typhoon-waam-rear-frame` in [`../catalog.md`](../catalog.md). Process WAAM, material Ti-6Al-4V. **Fidelity C**: the layout (two ladder-section arches meeting a central keel, a straight top chord, two posts, attachment tabs) is read from the BAE Systems slide photo of the deposited frame (S2) and fitted to the stated 2.5 x 1.5 m planar area; the photo's height is stretched 1.26x to fit 1.5 m, so the vertical positions are +-20 %. Wall height (200 layers at about 1 mm), wall and web thicknesses are estimates.
 
@@ -14,7 +14,7 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 |---|---|---|---|
 | S1 | [Laser-based additive manufacturing technologies for aerospace applications](https://doi.org/10.1002/adem.201900617) (Advanced Engineering Materials, 2019) | copyrighted, cited only | the catalog row (WAAM titanium Typhoon rear frame, 2019) |
 | S2 | [Cranfield unveils highest profile WAAM parts to date for BAE Systems and Thales Alenia Space](https://3dprintingindustry.com/news/cranfield-unveils-highest-profile-waam-parts-to-date-for-bae-systems-and-thales-alenia-space-150215/) (3D Printing Industry, 2019-03-04) | copyrighted, cited only | Ti-6Al-4V; 2.5 m x 1.5 m planar area; 200 layers of 7,000 tool-path points each; supports the two EJ200 engines; photo of a BAE Systems slide showing the deposited frame on its substrate plate (1600 x 1200 px), from which the layout is read |
-| S3 | [How do you produce aircraft parts more efficiently? (story)](https://www.baesystems.com/en-uk/story/ai-tactics0) (BAE Systems, c. 2023) | copyrighted, cited only | WAAM development programme with Cranfield 'culminating in a Typhoon Rear Frame on display in Samlesbury' (search summary) |
+| S3 | [How do you produce aircraft parts more efficiently? (story)](https://www.baesystems.com/en-uk/story/ai-tactics0) (BAE Systems, c. 2023) | copyrighted, cited only | WAAM development program with Cranfield 'culminating in a Typhoon Rear Frame on display in Samlesbury' (search summary) |
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 

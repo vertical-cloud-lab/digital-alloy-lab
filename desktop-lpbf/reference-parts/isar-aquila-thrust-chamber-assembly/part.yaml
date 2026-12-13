@@ -2,11 +2,12 @@ slug: isar-aquila-thrust-chamber-assembly
 part: Isar Aerospace Aquila thrust chamber assembly (LPBF in house on AMCM M 450 and EOS M 290; Spectrum, orbit
   2026)
 catalog_id: isar-aquila-thrust-chamber-assembly
-generated_utc: '2026-12-13T07:15:08Z'
+generated_utc: '2026-12-13T08:34:17Z'
 fidelity:
   grade: D
-  reason: the source says the TCA is printed on the two machines but gives no dimension or thrust; the chamber is
-    sized for an assumed 75 kN, 7 MPa engine and drawn as one piece.
+  reason: 'the nozzle exit is measured from ESA''s liftoff photo scaled from the stated 2 m stage (S4, S6) and the
+    thrust is Wikipedia''s 75 kN (S5), but no photo shows the chamber, throat or injector, so the rest is a typical
+    regeneratively cooled TCA sized from the thrust at an assumed 7 MPa (envelope and plausible shape: grade D).'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -33,21 +34,54 @@ sources:
     url: https://www.nasaspaceflight.com/2025/03/isar-first-launch/
     license: copyrighted, cited only
     used_for: first flight (context)
+  S4:
+    title: Spectrum liftoff close up (photo, Isar Aerospace's second Spectrum launch, Andoya, 5 September 2026)
+    org: ESA
+    date: '2026-09-09'
+    url: https://www.esa.int/ESA_Multimedia/Images/2026/09/Spectrum_liftoff_close_up
+    license: ESA Standard Licence (not open; cited only, private copy in the lab's vendor cache)
+    used_for: 'the first stage''s aft end from below during liftoff: the heat-shield disk as wide as the 2 m stage
+      (651 px at 1400 px width) and the nine Aquila nozzle exits (five front exits 122.5-125 px across); caption:
+      28 m tall, 2 m in diameter, nine in-house Aquila engines'
+  S5:
+    title: Spectrum (small-lift rocket)
+    org: Wikipedia
+    date: accessed 2026-12-13
+    url: https://en.wikipedia.org/wiki/Spectrum_(small-lift_rocket)
+    license: CC BY-SA 4.0 (text, facts only used)
+    used_for: 'infobox: Aquila 75 kN sea-level thrust (no citation given there); 9 x Aquila on stage 1, 1 on stage
+      2; 2 m diameter'
+  S6:
+    title: Spectrum (launch vehicle page)
+    org: Isar Aerospace
+    date: accessed 2026-12-13
+    url: https://www.isaraerospace.com/spectrum
+    license: copyrighted, cited only
+    used_for: 'text: 28 m vehicle length, 2 m vehicle diameter, nine first-stage engines and one second-stage engine,
+      in-house high-pressure turbopump-fed engines; a render of the aft end shows the nine bells (a ring of eight
+      around one) hanging about one exit diameter below the heat shield'
+  S7:
+    title: AMCM M 450 data sheet
+    org: AMCM
+    date: '2025'
+    url: https://amcm.com/assets/documents/amcm_datasheet_m450.pdf
+    license: copyrighted, cited only
+    used_for: building volume 450 x 450 x 360 mm (400 mm without heating)
 dimensions:
   thrust:
     value: 75.0
     unit: kN
-    source: 'est.: assumed sea-level thrust class (not in the sources read)'
-    uncertainty: +-30 %
+    source: 'S5: Wikipedia infobox, sea level (no citation given there)'
+    uncertainty: +-10 %
   pc:
     value: 7.0
     unit: MPa
-    source: 'est.: gas-generator-class chamber pressure'
+    source: 'est.: chamber pressure of a gas-generator engine of this class'
     uncertainty: +-30 %
   cf:
     value: 1.6
     unit: '-'
-    source: est.
+    source: 'est.: sea-level thrust coefficient'
     uncertainty: +-5 %
   throat_dia:
     value: 92.3
@@ -55,29 +89,31 @@ dimensions:
     source: 'derived: At = F / (Cf x Pc)'
     uncertainty: +-20 %
   chamber_dia:
-    value: 157.0
+    value: 159.7
     unit: mm
-    source: 'est.: contraction ratio about 2.9'
+    source: 'est.: contraction ratio 3'
     uncertainty: +-20 %
   chamber_len:
-    value: 180.0
+    value: 220.0
     unit: mm
-    source: est.
-    uncertainty: +-50 mm
+    source: 'est.: L* about 0.9 m for LOX/propane'
+    uncertainty: +-60 mm
   conv_len:
-    value: 70.0
+    value: 80.0
     unit: mm
     source: est.
     uncertainty: +-20 mm
   exit_dia:
-    value: 319.9
+    value: 382.0
     unit: mm
-    source: 'est.: area ratio 12 for a sea-level booster engine'
-    uncertainty: +-20 %
+    source: 'S4 + S6: ESA''s liftoff photo, the five front exits (122.5-125 px) against the 651 px heat shield as
+      wide as the stated 2 m stage; area ratio then about 17'
+    uncertainty: +-8 %
   nozzle_len:
-    value: 330.0
+    value: 432.0
     unit: mm
-    source: est.
+    source: 'derived: 80 % bell for area ratio 17 (est.); S6''s render shows about one exit diameter of bell below
+      the heat shield'
     uncertainty: +-80 mm
   liner:
     value: 1.2
@@ -105,58 +141,60 @@ dimensions:
     source: 'est.: injector head with LOX dome and propane manifold'
     uncertainty: +-20 mm
 plausible_features:
-- every dimension (75 kN, 7 MPa, area ratio 12 assumed)
-- a one-piece TCA (injector head, chamber, nozzle)
+- chamber, throat and injector sizes (7 MPa and contraction ratio 3 assumed)
+- the TCA drawn as one body; the AMCM M 450 builds at most 450 x 450 x 400 mm (S7), so the about 0.73 m TCA is probably
+  printed in two or more pieces (joints not shown)
 - coolant drawn as a continuous annulus with a propane inlet manifold at the nozzle exit
 - 'IN718: the alloy is not public (a copper alloy liner is also plausible)'
 pins_down:
 - the TCA is printed in house on AMCM M 450 and EOS M 290 machines (S1)
 - LOX/propane; nine engines on stage 1 (S1)
+- nozzle exit 382 mm +-8 % (S4 scaled from S6's 2 m)
+- 75 kN sea-level thrust (S5)
 still_guessed:
-- all geometry
-- thrust
+- chamber pressure, throat and chamber
 - cooling layout
 - how many printed pieces make up the TCA
 model:
   bbox_mm:
-  - 407.944
-  - 375.122
-  - 739.2
-  volume_mm3: 3663444.3
+  - 440.4
+  - 437.193
+  - 892.55
+  volume_mm3: 4445858.8
   valid_solid: true
-  mass_g_in_original_material: 30003.6
-  mass_g_in_AlSi10Mg: 9781.4
-  stl_triangles: 20914
+  mass_g_in_original_material: 36411.6
+  mass_g_in_AlSi10Mg: 11870.4
+  stl_triangles: 21814
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.0293
+      scale: 0.0252
       up_axis: y
       turn_deg: 0.0
       footprint_mm:
-      - 407.94
-      - 739.2
-      height_mm: 375.12
+      - 440.4
+      - 892.55
+      height_mm: 437.19
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.04
+      scale: 0.0343
       up_axis: y
-      footprint_dia_mm: 791.19
-      height_mm: 375.12
+      footprint_dia_mm: 941.92
+      height_mm: 437.19
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0266
-      up_axis: x
-      footprint_dia_mm: 782.8
-      height_mm: 407.94
+      scale: 0.0221
+      up_axis: y
+      footprint_dia_mm: 941.92
+      height_mm: 437.19
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.04
+  best_scale: 0.0343
   fine_features:
-  - 'smallest wall 0.048 mm at 0.04 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  verdict: does not fit full size; best is 0.04x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.0412 mm at 0.0343 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0343x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: isar-aquila-thrust-chamber-assembly.step
   stl: isar-aquila-thrust-chamber-assembly.stl

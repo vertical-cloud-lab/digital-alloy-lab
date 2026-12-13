@@ -1,5 +1,5 @@
-"""Rolls-Royce Trent XWB-97 front bearing housing, titanium, Arcam EBM aerofoils: 1.5 m diameter, 0.5 m thick,
-48 aerofoils (stated). Reconstruction for issue 430, grade C: the radii of the vane annulus, the bearing bore and
+"""Rolls-Royce Trent XWB-97 front bearing housing, titanium, Arcam EBM airfoils: 1.5 m diameter, 0.5 m thick,
+48 airfoils ("aerofoils" in the sources, stated). Reconstruction for issue 430, grade C: the radii of the vane annulus, the bearing bore and
 the inner rings are scaled from the University of Sheffield's photo of the flying-test-bed housing (axial view,
 S4) using the stated 1.5 m diameter; axial positions and sections are estimates.
 Run with the CadQuery env: python build.py
@@ -17,7 +17,7 @@ EST = "est.: plausible for this part type, not published"
 S = [
     Source("S1", "Rolls-Royce to fly largest 3D printed part ever flown", "3D Printing Industry", "2015-02-19",
            "https://3dprintingindustry.com/news/rolls-royce-to-fly-largest-3d-printed-part-ever-flown-42795/",
-           "copyrighted, cited only", "1.5 m across, 0.5 m thick, 48 aerofoils (stated); photo (not committed)"),
+           "copyrighted, cited only", "1.5 m across, 0.5 m thick, 48 airfoils ('48 aerofoils', stated); photo (not committed)"),
     Source("S4", "3D printing of critical aircraft structures (impact case study)", "University of Sheffield, Henry Royce "
            "Institute", "2021-11",
            "https://sheffield.ac.uk/royce-institute/impact-and-outreach/impact/case-studies/3d-printing-aircraft-structures",
@@ -27,7 +27,7 @@ S = [
     Source("S5", "Rolls-Royce set to fly world's largest 3D printed aerospace part", "TCT Magazine", "2015-02",
            "https://www.tctmagazine.com/additive-manufacturing-3d-printing-news/rolls-royce-set-to-fly-worlds-largest-3d-"
            "printed-aerospace-part/", "copyrighted, cited only",
-           "1.5 m titanium structure, 0.5 m thick front bearing housing containing 48 aerofoils made with Arcam's "
+           "'1.5m diameter titanium structure with 0.5m-thick front bearing housing containing 48 aerofoils' made with Arcam's "
            "technology; research at Sheffield, piloting at the MTC; not planned for production"),
 ]
 PX = 1500.0 / 3530.0  # mm per px in the S4 photo: the outer ring spans 3530 px top to bottom (the stated 1.5 m)
@@ -35,7 +35,7 @@ d = {
     "ring_od": Dim(1500.0, "S1, S5 (stated 1.5 m); the outer gas-path ring in S4, 3530 px top to bottom", "+-60 mm",
                    note="taken as the outer ring of the vane annulus; any flange under the handling frame is hidden"),
     "depth": Dim(500.0, "S1, S5 (stated 0.5 m thick)", "+-25 mm", note="axial depth of the whole housing"),
-    "n_aerofoils": Dim(48, "S1, S5 (stated 48 aerofoils); 48 vanes visible in S4", "exact", unit="count"),
+    "n_aerofoils": Dim(48, "S1, S5 (stated: 48 aerofoils); 48 vanes visible in S4", "exact", unit="count"),
     "hub_od": Dim(round(2690 * PX), "S4, vane-root ring 2690 px top to bottom (scaled from the 1.5 m ring)", "+-30 mm"),
     "bore": Dim(round(640 * PX), "S4, bearing bore 640 px", "+-15 mm"),
     "brg_od": Dim(round(990 * PX), "S4, slotted bearing-housing ring 990 px", "+-20 mm"),
@@ -109,10 +109,10 @@ body = body.cut(holes)
 
 part = Part(
     slug="rr-trent-xwb-97-front-bearing-housing",
-    name="Rolls-Royce Trent XWB-97 front bearing housing (1.5 m, 48 EBM titanium aerofoils, flight-test article 2015)",
+    name="Rolls-Royce Trent XWB-97 front bearing housing (1.5 m, 48 EBM titanium airfoils, flight-test article 2015)",
     catalog_id="rr-trent-xwb-97-front-bearing-housing", material="Ti-6Al-4V", process="EBM",
     grade="C",
-    grade_reason="the outer diameter (1.5 m), depth (0.5 m) and 48 aerofoils are stated (S1, S5); the vane-root, "
+    grade_reason="the outer diameter (1.5 m), depth (0.5 m) and 48 airfoils are stated (S1, S5); the vane-root, "
                  "flange and bearing-bore diameters are scaled from an axial photo of the flying-test-bed housing "
                  "(S4) against the 1.5 m ring (+-3 %); axial positions, vane chord, camber and thickness, wall "
                  "thicknesses and the conical support are estimates.",
@@ -121,20 +121,20 @@ part = Part(
                "axial layout: the vane annulus in the front 260 mm, a conical web to a bearing housing at the back",
                "one bolt circle of 36 holes stands for the many bolt rows, bosses and oil pipes in S4",
                "Ti-6Al-4V: the sources say titanium only"],
-    pins_down=["1.5 m outer diameter, 0.5 m depth, 48 aerofoils (stated)",
+    pins_down=["1.5 m outer diameter, 0.5 m depth, 48 airfoils (stated)",
                "a vane annulus from about 1,143 to 1,500 mm diameter, i.e. vanes about 180 mm tall (S4, scaled)",
                "a bearing bore of about 270 mm inside a slotted housing of about 420 mm (S4, scaled)",
-               "S4 calls the printed piece the core inlet vane assembly: the 48 aerofoils and their rings"],
+               "S4 calls the printed piece the core inlet vane assembly: the 48 airfoils and their rings"],
     still_guessed=["axial positions and lengths of everything inside the 0.5 m depth", "vane chord, camber and "
                    "thickness (hollow or solid)", "which parts of the housing are printed and which are machined "
                    "forgings joined to them", "bosses, oil and service passages, instrumentation"],
     min_wall=d["web_t"].value, min_hole=10.0, section_axis="y", view=(1, -1, 0.8),
     role="Front bearing housing of the Trent XWB-97 (A350-1000), behind the fan: the core flow passes through its 48 "
-         "aerofoils, which also carry the front bearing's loads out to the casing. Rolls-Royce flew it on its "
+         "airfoils, which also carry the front bearing's loads out to the casing. Rolls-Royce flew it on its "
          "flying test bed in 2015 as the largest AM part flown in an engine at the time; it was not planned for "
          "production (S1, S5).",
     method="""
-1. Outer diameter 1.5 m, depth 0.5 m and the 48 aerofoils are stated (S1, S5).
+1. Outer diameter 1.5 m, depth 0.5 m and the 48 airfoils are stated (S1, S5).
 2. S4 is a 3840 x 5315 px photo looking along the axis of the flying-test-bed housing in its handling frame. The
    camera is slightly off axis, so diameters were read top to bottom (vertical extents), where centers line up:
    outer ring 3530 px, vane-root ring 2690 px, slotted bearing ring 990 px, bore 640 px, plus two bolted flange

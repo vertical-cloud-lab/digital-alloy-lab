@@ -1,7 +1,7 @@
 slug: bae-typhoon-waam-rear-frame
 part: Eurofighter Typhoon rear (engine) frame, WAAM Ti-6Al-4V (BAE Systems / Cranfield WAAMMat, 2019)
 catalog_id: bae-typhoon-waam-rear-frame
-generated_utc: '2026-12-13T08:27:15Z'
+generated_utc: '2026-12-13T08:31:59Z'
 fidelity:
   grade: C
   reason: the layout (two ladder-section arches meeting a central keel, a straight top chord, two posts, attachment
@@ -35,7 +35,7 @@ sources:
     date: c. 2023
     url: https://www.baesystems.com/en-uk/story/ai-tactics0
     license: copyrighted, cited only
-    used_for: WAAM development programme with Cranfield 'culminating in a Typhoon Rear Frame on display in Samlesbury'
+    used_for: WAAM development program with Cranfield 'culminating in a Typhoon Rear Frame on display in Samlesbury'
       (search summary)
 dimensions:
   plan_w:

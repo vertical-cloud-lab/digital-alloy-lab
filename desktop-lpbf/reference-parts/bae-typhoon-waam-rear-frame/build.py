@@ -27,7 +27,7 @@ S = [
            "from which the layout is read"),
     Source("S3", "How do you produce aircraft parts more efficiently? (story)", "BAE Systems", "c. 2023",
            "https://www.baesystems.com/en-uk/story/ai-tactics0", "copyrighted, cited only",
-           "WAAM development programme with Cranfield 'culminating in a Typhoon Rear Frame on display in Samlesbury' "
+           "WAAM development program with Cranfield 'culminating in a Typhoon Rear Frame on display in Samlesbury' "
            "(search summary)"),
 ]
 EST = "est.: plausible, no published value"
@@ -156,7 +156,7 @@ part = Part(
     min_wall=v("web_t"), min_hole=None,
     section_axis="x", section_at=-650.0, view=(0.35, -1.0, 0.6),
     role="A large titanium frame in the Typhoon's rear fuselage that carries the two Eurojet EJ200 engines. BAE "
-         "Systems and Cranfield University's WAAMMat programme built it by wire-arc additive manufacturing (200 "
+         "Systems and Cranfield University's WAAMMat program built it by wire-arc additive manufacturing (200 "
          "layers over a 2.5 x 1.5 m planar area) as an alternative to large forgings with multi-year lead times; it was "
          "shown at the 2019 Additive Manufacturing in Space and Aerospace Conference and is displayed at Samlesbury "
          "(S2, S3). No installation on an aircraft is reported.",
