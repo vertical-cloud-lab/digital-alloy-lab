@@ -16,7 +16,13 @@ written with the box or the beam tube open, or didn't say. With these changes, n
 - three move into the closed box at S2: S1's "first low-power marks", an alignment burn if the guide spot is faint,
   and the emission check on arrival;
 - the open-path alignment at 30 W is dropped, because nothing in the plan needs it;
-- the interlock drop timing of the lid and the beam tube is done with the laser armed and no emission.
+- the interlock drop timing of the lid and the beam tube is done with the laser's supply on and emission off (EMOFF).
+
+A second pass found notes that fired the laser "on arrival" without saying where: the telecentricity crosses and the
+delay pattern ([`../process/README.md`](../process/README.md) §6), the focus ladder for k
+(`../process/out/ft1t3-optics.md`), and the Pareto's 100 % power measurement and turret-lens check
+(`../../pareto/controls/`, `../../pareto/process/`). They now say S2, in the closed box. A burn test of the beam-catch
+strip, if the LSO wants one, also runs closed (§2 #16).
 
 So service with the box open is guide laser only, and a Class 1 machine with no open-beam service needs no barrier.
 
@@ -61,27 +67,31 @@ and S2, [`../control/`](../control/README.md), the schedule and the Pareto's gat
 
 | # | Step | Power | Box and beam tube | The beam ends on | Source | With the trimmed kit |
 |---:|---|---|---|---|---|---|
-| 1 | S1 guide-laser and scanner checks: the head and the RTC4 talk; field size and distortion on the target at the powder plane; the photodiode branch aligned | guide laser | no box (the optics bench) | the anodized target (MK-18) | `../cad/README.md` S1 row; `../README.md` §3.2 item 5 | guide laser only: no change |
+| 1 | S1 guide-laser and scanner checks: the head and the RTC4 talk; field size and distortion on the target at the powder plane; the photodiode branch aligned | guide laser | no box (the optics bench) | the anodized target (MK-18) | `../cad/README.md` S1 row; `../README.md` §3.2 item 5 | guide laser only: no change. The chain is built at S2, so at S1 the laser's interlock loops stay open, with no jumpers, and the main laser can't emit. Confirm at the no-emission check on arrival that the guide laser lights with the loops open; if it doesn't, ask IPG and the LSO before S1 (§5, LSO question 8), and never jumper the loops |
 | 2 | **S1's "first low-power marks" on the target** | "low power" (no value) | no box | the target | the video's procedure list, S1-319 (`../video/v4/procedure4.py`) | **Moved to S2, in the closed box (#7).** The text conflicts with `cad/README.md` ("guide laser only") and `ftctl` ("S1 has no field: nothing there is meant to be marked"), and now reads "guide laser only" |
-| 3 | **Alignment by a low-power burn if the guide spot is faint** (the gold-looking X mirror may reflect the red guide poorly) | "low power" | not stated; at S1, open | not stated | `../process/README.md` §6 | **Burned in the closed box at S2 on the burn plate (#7). At S1, a camera or a sensitive card finds the faint spot** |
+| 3 | **Alignment by a low-power burn if the guide spot is faint** (the gold-looking X mirror may reflect the red guide poorly) | "low power" | not stated; at S1, open | not stated | `../process/README.md` §6 | **Burned in the closed box at S2 on the burn plate (#7). At S1, a camera or a sensitive card finds the faint spot.** A faint spot is the expected case at S1: MON4's dichroic (DMSP1000, a 1000 nm short-pass) replaces the head's input mirror there and passes most visible light out of the back port (our reading of the part; check Thorlabs' curve). Do the guide checks with a camera, or before the dichroic goes in; never switch to the main laser to find the spot |
 | 4 | **Open-path alignment and service at 30 W or less** (40 W on L1) | 30 W, "the lowest stable power" | open (the box or the beam tube) | a beam block | `../README.md` §3.7; `README.md` §3; #412's version of this page | **Dropped.** Nothing in the plan needs it: the fiber ends in a collimator bolted to the head, so there is no free-space path to align at power, and the head and field are set with the guide laser and the marks of #7 and #9. `ftctl` has no mode that could do it |
 | 5 | **Emission check on arrival**, at low power into a water-cooled dump | low | not stated; written as needing "a temporary controlled area" | the dump | `../execution-plan.md` §1.2 (the laser) and §4.2 (week 3) | **Becomes S2's first step, into L9 in the closed box.** The no-emission check on arrival (status, hours, the guide laser through the collimator) stays. S2 comes at day 21 expected, inside the 30-day window for a laser delivered in week 2 |
-| 6 | **Interlock drop timing**: "open each device in turn and time the drop (< 500 ms)" | the beam into the dump | closed, then each device opened in turn, including the lid and the beam tube | the dump | `../control/README.md` §5, order of work 4 | **Time the lid and the beam tube with the laser armed and no emission.** PS Active is the laser's power-supply status, a separate output from Emission ON (§5's status outputs), so its drop should time the chain without a beam; confirm that on the unit at the no-emission check. If it doesn't drop, time the G9SE-201's safety outputs opening on a scope instead (the chain's share of the 500 ms), and take the laser's own interlock-to-off time from IPG's manual: neither needs the beam. The other devices (E-stop, key, thermostats, the room-O₂ relay) are timed with the beam in the dump and the box closed |
-| 7 | S2 full power into the dump: the calorimetric check, the power ladder and the focus ladder; first light (`commission.focus_ladder`, 50 W, 5 mm lines); the back-reflection test (50 W, head 30 mm in front of the plate's center) | 50 W, then up to full power | closed ("inside a closed Class 1 box"; "still in the closed box") | L9 under the window at the focus; **for the ladders, a burn plate at the powder plane** | `../cad/README.md` S2 row; `../control/README.md` §5 (order of work 6) and §8; `../README.md` §3.2 items 4 and 6; `../process/README.md` §1.5 | closed: no change. **S2 needs a plate for its focus ladder.** The target stand MK-18 and its anodized target leave at S1 → S2 (`../cad/out/progression.md`), and the ladder routine steps FT-1's piston. Put MK-18 back in the box beside the dump, with shims for the plate heights, or run the ladder at FT-0 on the plate |
+| 6 | **Interlock drop timing**: "open each device in turn and time the drop (< 500 ms)" | the beam into the dump | closed, then each device opened in turn, including the lid and the beam tube | the dump | `../control/README.md` §5, order of work 4 | **Time the lid and the beam tube with the laser's supply started (LASER START, PS Active high) and emission off (EMOFF), so it can't emit.** Not `ftctl`'s `arm()`, which sends EMON and leaves only the RTC5's LASERON gating the beam. PS Active is the laser's power-supply status, a separate output from Emission ON (§5's status outputs), so its drop should time the chain without a beam; confirm that on the unit at the no-emission check. If it doesn't drop, time the G9SE-201's safety outputs opening on a scope instead (the chain's share of the 500 ms), and take the laser's own interlock-to-off time from IPG's manual: neither needs the beam. The other devices (E-stop, key, thermostats, the room-O₂ relay) are timed with the beam in the dump and the box closed |
+| 7 | S2 full power into the dump: the calorimetric check, the power ladder and the focus ladder; first light (`commission.focus_ladder`, 50 W, 5 mm lines); the back-reflection test (50 W, head 30 mm in front of the plate's center) | 50 W, then up to full power | closed ("inside a closed Class 1 box"; "still in the closed box") | L9 under the window at the focus; **for the ladders, a burn plate at the powder plane** | `../cad/README.md` S2 row; `../control/README.md` §5 (order of work 6) and §8; `../README.md` §3.2 items 4 and 6; `../process/README.md` §1.5 | closed: no change. **S2 needs a plate for its focus ladder.** The target stand MK-18 and its anodized target leave at S1 → S2 (`../cad/out/progression.md`), and the ladder routine steps FT-1's piston. Put the anodized target plate (MK-18b, 6061) back in the box beside the dump on metal standoffs at the powder plane, with shims for the plate heights, or run the ladder at FT-0 on the plate. Not on a printed stand: the printed MK-18a (`../printed/`) is labeled "guide laser only" |
 | 8 | Step responses: the L9b photodiode fixture (DET10A2 aimed at the dump's mouth, "while S2 runs full power into the dump") and the gate's response at 1, 10 and 50 kHz | up to full power | closed (S2); the BNC cable leaves along the dump's water lines | the dump | `../cad/README.md` (L9b); `../control/README.md` §5 | closed: no change |
-| 9 | Scanner field calibration: the correXion grid, burned "through the window and slide"; the telecentricity crosses at two plate heights; the galvos' delay test pattern | low (not stated) | closed (through the window) | an anodized plate at the powder plane | `../process/README.md` §1.2 and §6; `../README.md` §3.2 | closed: no change. The grid needs a plate covering the field used: MK-18's 80 × 80 mm target in the box (#7), or the build plate |
+| 9 | Scanner field calibration: the correXion grid, burned "through the window and slide"; the telecentricity crosses at two plate heights; the galvos' delay test pattern | low (not stated) | closed (through the window) | an anodized plate at the powder plane | `../process/README.md` §1.2 and §6; `../README.md` §3.2 | closed: no change. The grid needs a plate covering the field used: MK-18b's 80 × 80 mm target on metal standoffs in the box (#7), or the build plate. S2's field is Ø62.1 mm, so the telecentricity crosses at r = 50 mm wait for the T3 plate |
 | 10 | The Class 1 check with the LSO: every seam and window measured at full power | full | closed (it measures the closed box) | the dump | the gate's task after S2 (`../../pareto/front/evaluate.py`); `../../pareto/safety/day0/requests.md` question 2 | closed: no change |
 | 11 | Cooling commissioning, with the dump taking full power | full | closed (S2) | the dump | `../cooling/README.md` | closed: no change |
 | 12 | Cover-slide fouling: "5 min at full power on Al, then the slide's transmission" | full | closed | an aluminum plate at the powder plane, under argon | `../README.md` §6.1 (Edison's risks, rank 5) | closed: no change. Scan a hatch rather than parking the beam ("never park the beam at full power", `../process/README.md` §1.4) |
 | 13 | The setpoint re-measured after a slide change; the mode-3 trial "into the beam dump on a power meter" | up to full | closed, with the dump put back under the window | the dump | `../../pareto/process/README.md`; `../control/README.md` §12 | closed. From FT-0 on, the dump's ports are blanked (`../cad/README.md`), so these refit L9 in the chamber, on its S2 stand, before the lid closes |
 | 14 | Reference crosses and the focus check at the start of each build | low | closed | the back half of the plate's margin | `../process/README.md` §R3.1, §1.4 and §6 | closed: no change |
 | 15 | FT-0 rung 1 (bare plate: 50 W, then 100–400 W); rungs 2–3 (single tracks, 155–355 W); pads; rung 4 cubes and FT-1's first coupons (255 W); the T3 bars; the first full-power build | up to full | closed, under argon | the plate | `../process/README.md` §2.2; `../README.md` §3.11 | closed: no change |
+| 16 | A burn test of the beam-catch strip (IEC 60825-4 style), only if the LSO asks for one instead of the screening calculation | full, parked on the strip for the test time | closed (it tests a guard inside the box) | the strip | `../../pareto/safety/day0/requests.md` B question 8 | closed, at S2 or FT-0, watched on the camera with the LSO there. Nothing else in the plan parks the beam |
 
 **Steps confirmed below the guide laser or with no emission:**
-- the scan head's own checks, "with the guide laser only" (`../README.md` §3.2 item 5);
+- the scan head's own checks, "with the guide laser only" (`../README.md` §3.2 item 5), which the schedule calls the
+  "bench check of laser + scan head" (`../fast_track.py`, S1: the guide laser and the no-emission checks only);
 - the no-emission check on arrival (`../execution-plan.md` §2);
 - the Pareto's k measurement, which locks out the main laser;
-- the daily chain proof test, "with the laser off" (`../control/ftctl/commission.py`).
+- the daily chain proof test, "with the laser off" (`../control/ftctl/commission.py`);
+- the Pareto's own arrival notes (`../../pareto/process/`, `../../pareto/controls/`), which now put the 100 % power
+  measurement at S2, into the dump in the closed box, and check the head's input lens with the guide laser.
 
 **Result.**
 - With #2–#6 changed as in the last column, **every step above the guide laser runs in the closed, interlocked box**,
@@ -226,6 +236,33 @@ rating, so (c), film on the strip doors, is not a Class 4 barrier. The numbers a
 [`safety-kit-numbers.md`](safety-kit-numbers.md) C and D. #412's proposal, the ten-panel Laservision ring at
 $7,000–12,500, stays in parts.csv as S9, at zero quantity, for the record.
 
+### 4.1 Live prices and stock (2026-12-13, 01:25–01:40 UTC)
+
+Read from the makers' own pages: Thorlabs and Ophir in a headless browser, Laser Safety Industries (LSI) from its
+store's product data, Newport and EKSMA as plain pages. Prices are before tax and shipping.
+
+| For | Item | Price | Stock as read | Notes |
+|---|---|---:|---|---|
+| S2 eyewear | Thorlabs LG1 | $217.47 a pair | "Available Today" | three pairs, $652 |
+| S10 NOTICE sign | Thorlabs LSS10N | $29.92 | "Available Today" | |
+| S7 lit sign (option) | Thorlabs LSS10 lightbox and LSS10D4 sign | $436.15 + $29.92 | "Available Today" (both) | |
+| S9a curtain (option), Thorlabs | two LPCP57B panels (1.45 × 2.13 m), two LPCL16 tracks (1.6 m), an LPC12 connector, four LPC08 ceiling brackets, LPC05 end stops, LPC07 runners | about $2,950 (a panel is $1,254.47) | every part "Available Today" | EN 12254 D AB6 |
+| S9a curtain (option), LSI | two 2,250 W/cm² curtains, 60 × 84 in. (100-85-PNL-5'x7'-2250w-standard), and a rod | $1,898 and a rod | "In Stock"; "Typically ships in 2.5 business days" (a new product: 6 shipments so far) | 2,250 W/cm², 100 s, 1 mm beam, at 1,064 nm. LSI's 575 W/cm² curtain ($674) doesn't hold the 40 W case |
+| S9b barrier (option) | MKS Newport PLSP-02 (PLSP-03) | $3,720 ($4,550) | not shown: the "Show" link gives nothing to an anonymous reader. On 2026-12-12: "5 Weeks" (PLSP-02), "In Stock" (PLSP-03) | 2,500 W/cm² |
+| Another barrier, not in parts.csv | LSI collapsible hardwall barrier (100-90-C10): one panel, 6 ft 6 in. or 10 ft 6 in. wide, 6 ft 7 in. high | $3,275 | "Typically ships in 10 business days" (median 9.5, 12 shipments in 3 months); freight, in a crate | 4,000 W/cm², 100 s, 1 mm beam, at 1,064 nm: the highest rating read, for less than the PLSP-02. $3,519 with tax, so a requisition too |
+| L9 beam dump | EKSMA 990-0820 | $376 | "Out of stock" | the S2 gate's part |
+| L9, same design | Standa 10BDWC01-2 | by quote | not published | EKSMA's page carries Standa's description |
+| L9, water-cooled | Ophir BD5000W-BB-50 (7Z17206): 5 kW, Ø50 mm, 3 kW/cm² | $2,744 | not shown (as for Newport) | parts.csv's "$3,162, in stock" (a 2026-11-27 search snapshot) was its protective housing (7Z08344), so the Pareto's `ophir` level is now priced at $2,744 and stays a what-if |
+| L9, fan-cooled | Ophir BDFL1500A-BB-65 (7Z17203): 1,500 W, Ø65 mm, 1.5 kW/cm² | $1,058 | not shown | needs no water, but its fan puts the beam's heat (up to 400 W) into the closed box's air, and it gives no calorimetric reading, so S2's power check would need a thermal power sensor. At 400 W it needs the beam at least 5.8 mm across on its cone |
+| L9, fan-cooled | Ophir BDFL500A-BB-50 (7Z17200): 500 W, Ø50 mm, 7 kW/cm² | $935 | not shown | as above, with 25 % headroom over 400 W; the beam at least 2.7 mm across |
+
+- **If the LSO picks Thorlabs' curtain, order it on its own.** Thorlabs' other lines (S2, S10 and MON4) are about
+  $2,500. With the curtain on the same order it comes to about $5,500, over the $3,500 card limit, and the whole
+  order becomes a requisition (10–14 working days).
+- **The dump.** EKSMA's is still out of stock, and none of the water-cooled alternatives shows its stock to an
+  anonymous reader. Ask EKSMA, Standa and Ophir for ship dates on day 0. A dump in stock doesn't move the pick's
+  first print alone, because Facilities' cooling tie-in holds S2 (`../../pareto/README.md`).
+
 ## 5. Questions
 
 **For the LSO** (also in [`README.md`](README.md) §1):
@@ -240,9 +277,14 @@ $7,000–12,500, stays in parts.csv as S9, at zero quantity, for the record.
 4. **Eyewear.** Are three pairs of LG1 (OD 7+, D LB6 at 1070 nm) enough, for two operators and you?
 5. **Signs.** Is the NOTICE sign at the strip doors (S10) enough, or do you want the lit door sign (S7, S8)? What
    wording, and should a sign also go on CB 154's own door? Do you supply the machine's labels?
-6. **Interlock proof.** Is timing the lid and beam-tube switches with the laser armed and no emission acceptable
-   (§2 #6)?
+6. **Interlock proof.** Is timing the lid and beam-tube switches with the laser's supply on and emission off (EMOFF)
+   acceptable (§2 #6)?
 7. **Paperwork.** The registration, the SOP template, the training and the format of the authorized-user list.
+8. **S1 with the loops open.** At S1 the chain isn't built yet, so the laser's interlock loops stay open, with no
+   jumpers, and only the guide laser can light (§2 #1). If the guide laser turns out to need the loops made, how do
+   you want S1 run? Our proposal is to wait for the chain rather than jumper anything.
+9. **Beam-catch strip.** Do you accept it on the screening calculation, or do you want a burn test, run in the
+   closed box (§2 #16)?
 
 **For EHS** (also in [`README.md`](README.md) §2):
 1. **What CB 154 already has** (§3.4): a Class D extinguisher within reach of the bench? A fixed O₂ monitor, where,

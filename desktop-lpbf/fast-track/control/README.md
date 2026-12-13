@@ -402,9 +402,10 @@ no latency and is too slow for in-layer control. Both step responses are measure
 3. RS-232 read-out.
 4. Close the loops through the G9SE with the lid and beam tube closed, and the beam into the water-cooled dump. With a
    scope on PS Active, open each device in turn and time the drop (< 500 ms). Time the lid and the beam tube with the
-   laser armed and no emission (2026-12-13: nothing fires above the guide laser with a guard open,
-   `../day0/safety-equipment.md` §2); PS Active is a separate output from Emission ON, so confirm on arrival that it
-   drops with the chain without a beam.
+   laser's supply started (LASER START, PS Active high) and emission off (EMOFF), so it can't emit: not `arm()`,
+   which sends EMON (2026-12-13: nothing fires above the guide laser with a guard open,
+   `../day0/safety-equipment.md` §2). PS Active is a separate output from Emission ON, so confirm at the no-emission
+   check that it drops with the chain; if it doesn't, time the G9SE-201's outputs on the scope instead.
 5. Connect the RTC5's LASERON and ANALOG OUT1 and run a test list with the key off; scope both to check levels and the
    laser delays.
 6. First light (`commission.focus_ladder`): 50 W, 5 mm lines 8 mm off the field centre on an anodised or bead-blasted
@@ -710,7 +711,9 @@ there).
 
 **Arrival checks for a YLR-300-AC**, in addition to §5's (IPG's data sheet, rev 2/26, gives no pinout or protocol):
 - the serial port or IP address;
-- which key-switch position allows `EMON` over RS-232 or Ethernet (the 24-pin guide and a public mock disagree);
+- which key-switch position allows `EMON` over RS-232 or Ethernet (the 24-pin guide and a public mock disagree): try
+  it at S2, with the G9SE-201 chain wired and the beam into the dump in the closed box, never with the interlock
+  loops jumpered;
 - the analog input's range (the preset assumes 1-10 V = 10-100 %);
 - the interlock pinout and loop count;
 - which `STA` bit shows an open interlock (the simulated unit uses bit 11, power supply off);

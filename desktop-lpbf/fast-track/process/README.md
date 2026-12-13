@@ -729,10 +729,15 @@ Sent to the lead as `/tmp/ft-process/cad_changes.md`:
    instead of 2.4 z_R.
 6. **Optional:** a 3° head tilt about X, only if the back-reflection alarm trips.
 
-## 6. Checks on arrival this work adds
+## 6. Checks this work adds
+
+Every burn here fires the main laser, so it runs at S2 or later, in the closed, interlocked box, on a metal plate at
+the powder plane (2026-12-13, [`../day0/safety-equipment.md`](../day0/safety-equipment.md) §2). On arrival, run only
+what needs no beam: the head's status, the mirror positions and the input lens's setting.
 
 - **Telecentricity:** burn a cross at two plate heights 2 mm apart at r = 10 and 50 mm. The shift gives k, which
-  fixes the window-stack centre to ±1 mm.
+  fixes the window-stack centre to ±1 mm. S2's field is Ø62.1 mm, so at S2 burn r = 10 and 30 mm; r = 50 mm needs the
+  T3 plate.
 - **The head's mirror positions relative to the lens datum:** the 52.6 mm and 19.6 mm ghost foci must stay ≥ 3 mm off
   the mirrors.
 - **The 2003 galvos:**

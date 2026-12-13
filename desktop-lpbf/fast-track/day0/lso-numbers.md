@@ -17,8 +17,8 @@ Inputs: 400 W CW at 1070 nm, M² 1.1, 5 mm collimated beam, f = 254 mm. Method a
 | NHZ, diffuse off powder (rho 0.5) | 1.13 m | Lambertian, normal viewing |
 | Eyewear OD, direct 400 W | >= 5.3 | OD = log10(H0/MPE), 7 mm pupil |
 | Eyewear OD, specular 0.9 x 400 W | >= 5.3 | OD = log10(H0/MPE), 7 mm pupil |
-| Eyewear OD, alignment at 40 W (10 %) | >= 4.3 | OD = log10(H0/MPE), 7 mm pupil |
-| Eyewear OD, alignment at 4 W (1 %) | >= 3.3 | OD = log10(H0/MPE), 7 mm pupil |
+| Eyewear OD, 40 W (ftctl's 10 % floor; no step runs it with the box open) | >= 4.3 | OD = log10(H0/MPE), 7 mm pupil |
+| Eyewear OD, 4 W (1 %) | >= 3.3 | OD = log10(H0/MPE), 7 mm pupil |
 | Window or viewing-panel OD for Class 1 behind it, full 400 W | >= 5.3 | derived |
 | Energy on a stationary spot before the beam stops: laser gate (12 µs) and wiring, 1 ms | 0.4 J | P x t |
 | Energy on a stationary spot before the beam stops: safety relay into the laser's interlock loop, 20 ms | 8.0 J | P x t |

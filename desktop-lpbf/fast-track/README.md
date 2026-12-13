@@ -51,8 +51,9 @@ gate, with #412's kit in every bill), then function, then weeks, then price.
   three sub-size E8 bars, and the gas run's 110 L/min recipe. It comes to $89,500 all-in ($99,000 with facility
   work), first E8 bars at 6.7 weeks (4.7–15.1), and a function score of 0.97. Its Ø40 coupons, at about 6.2 weeks,
   run on the drawn nozzle and are a shakedown, not the real part.
-- **Four holds tie at days 20–23:** Facilities' cooling tie-in, EKSMA's dump, the barrier's purchase order and the
-  field evaluation. Pulled in together, with the used laser passing its bench test, they bring the pick to 5.7 weeks.
+- **Three holds tie at days 19.5–23.5:** Facilities' cooling tie-in, EKSMA's dump and the field evaluation. The
+  barrier's purchase order was a fourth until the safety kit was trimmed on 2026-12-13. Pulled in together, with the
+  used laser passing its acceptance test (S2's full-power check), they bring the pick to 5.7 weeks.
   OSH Cut pickup and re-cuts don't move any point.
 - **BYU's card limit holds the T3-first designs back.** Xometry's made parts and its share of the T3 pieces can't
   both go on cards on day 0. Under the order model's own rule, the pieces go a week later, or on a purchase order
@@ -644,32 +645,37 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     chiller, which parts line L10 allows for (up to $1.5k, estimate).
 - **Each of these is under BYU's $3,500 PCard limit** ([finserve.byu.edu](https://finserve.byu.edu/paying-for-goods-and-services)),
   so none waits for a purchase order. Whether a PCard may be used on eBay was not checked.
-- **Check each on arrival, inside its return window:**
+- **Check each inside its return window.** On arrival, only what needs no emission: the label, the interface, the
+  hours and fault log, and the guide laser. Everything that fires the main laser (items 4, 6 and 8) runs at S2, in the
+  closed, interlocked box with the beam into the dump, at day 21 expected, inside the 30-day window
+  ([`day0/safety-equipment.md`](day0/safety-equipment.md) §2, 2026-12-13):
   1. the laser's interface: an EOS unit may carry EOS-specific settings. Find the analog power input (0–10 V), the
      modulation or gate input, the hardware interlock loop and the guide laser, from IPG's YLR user guide;
   2. its hours, fault log and cooling (forced air, or water and a chiller), and its mains supply (probably 200–240 V
      single phase; check the label, and ask for a circuit on day 0 if the room has none);
-  3. whether the fibre ends in a collimator, and its beam diameter. IPG's standard beams are 5 mm (76 µm spot at
+  3. whether the fibre ends in a collimator, and its beam diameter, from the collimator's label or from IPG with the
+     serial number, not by firing the beam with the path open. IPG's standard beams are 5 mm (76 µm spot at
      f = 254 mm) and 7.5 mm (51 µm). A used IPG collimator was listed at $495 on 2026-11-20;
   4. output power against setpoint, with a calorimetric check: a 1 kW water-cooled dump (EKSMA 990-0820, $376, out of
      stock on 2026-11-27, and Standa's 10BDWC01-2 under its maker's name, a second source; round 1's Thorlabs LB2 is
      an 80 W block), a flowmeter (Gems FT-110 173931, #348) and two
      type-T probes (Omega TC-T-NPT-U-72, in Parker 2203P-4 tees) (power = flow ×
      heat capacity × temperature rise). Then the spot: burn a focus ladder of
-     short lines on anodised aluminium at low power, stepping the plate height, and measure the line widths. Edison
+     short lines on anodised aluminium at low power, stepping the plate height, and measure the line widths (at S2,
+     on a metal plate at the powder plane in the closed box). Edison
      found no published acceptance test of ex-EOS IPG lasers, and recommends exactly these checks plus a fibre
      inspection and a scanner field calibration before any powder;
   5. the scan head's mirrors and coatings (it is rated to 1500 W at 1064 nm), its ±15 V supply, its XY2-100 link to the
      RTC4, its water-cooled aperture, and the focal length of its own objective, with the guide laser only;
   6. back reflection (round 2): with the head 30 mm in front of the plate's centre, 50 W on a bead-blasted plate while
-     the supervisor watches the laser's back-reflection status bit; ask IPG, with the serial number, whether this unit
+     the supervisor watches the laser's back-reflection status bit (at S2, in the closed box); ask IPG, with the serial number, whether this unit
      has back-reflection protection;
   7. the country of manufacture on its rating label (2026-12-09: no PRC-made laser, new or used; used purchases are
      fine, PR 266's [`decisions.md`](../decisions.md) item 3). The listing states neither the country nor which IPG
      plant built the unit, so ask the seller for a photo of the label before paying, and read it again on arrival;
   8. the analog power input's step response (2026-12-09, for closed-loop control): whether this unit has the input at
      all, or takes its power only over RS-232 ([`control/`](control/README.md) §5), and how fast its output follows a
-     10–90 % step, timed with a fast photodiode into the dump (NIST measured 50–60 µs on a YLR-1000-SM; the 2007 YLR-SM
+     10–90 % step, timed with a fast photodiode into the dump at S2, in the closed box (NIST measured 50–60 µs on a YLR-1000-SM; the 2007 YLR-SM
      sheet lists the YLR-500-SM at only 0–5 kHz modulation). Without the input, the in-layer mode acts on the gate
      instead ([`control/`](control/README.md) §12).
 - **This laser is FT-1's** (PR 266's [`decisions.md`](../decisions.md) item 2): it is tested inside its return window
@@ -1183,7 +1189,7 @@ spot works.
 
 | Risk | Check | Fallback |
 |---|---|---|
-| The used laser is faulty or EOS-locked | interface, hours, power check on arrival, inside "Free returns" | the YLR-200-SM-EOS backup; the new IPG (12–15 weeks) |
+| The used laser is faulty or EOS-locked | interface and hours on arrival; the power check at S2, in the closed box, inside "Free returns" | the YLR-200-SM-EOS backup; the new IPG (12–15 weeks) |
 | The RTC4 won't run with this head (the 64-bit DLL exists: round 3) | ask the seller for the card's driver package; guide-laser test in week 1; correXion grid | the RTC5 with SCANLAB's XY2-100 converter (quote), or a Teensy XY2-100 controller (OPAL / DTU) |
 | Back reflection damages the used laser | the 30 mm lens offset; 50 W test on a bead-blasted plate watching the status bit; ask IPG about protection | tilt the head 3° (defocuses the edges ±1 mm) |
 | The shop can't give 8–12 hours a working day | book it on day 0 | send the plates and sheet parts out (fab/'s outsourced split) |

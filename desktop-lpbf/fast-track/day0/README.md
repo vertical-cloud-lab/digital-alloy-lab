@@ -48,7 +48,10 @@ network (PR 266's `drafts/pr294-changes.md` §1). Nobody has been contacted.
   - **The eyewear.** Three pairs of LG1 (OD 7+, EN 207 D LB6 at 1070 nm), for two operators and the LSO.
   - **Signs.** Is the NOTICE sign at the strip doors enough, or do they want the lit door sign (S7, S8)? What
     wording, and a sign on CB 154's own door too?
-  - **Interlock proof.** Timing the lid and beam-tube switches with the laser armed and no emission.
+  - **Interlock proof.** Timing the lid and beam-tube switches with the laser's supply on and emission off (EMOFF).
+  - **S1 with the loops open.** At S1 the chain isn't built, so the laser's interlock loops stay open, with no
+    jumpers. If the guide laser needs the loops made, how do they want S1 run? We'd wait for the chain.
+  - **Beam-catch strip.** The screening calculation, or a burn test run in the closed box?
 
 ### 1.1 The laser and the beam path
 

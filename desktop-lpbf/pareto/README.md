@@ -84,7 +84,7 @@ Run of 2026-12-13 01:00 UTC: **380,211 designs where BYU only assembles, 207,361
   were at 6.4 and 6.6 weeks and the nine 0.1 weeks ahead. The trim moves these shop points, not the assemble-only
   ones.) None of the 17 meets R-BYU-ASSEMBLES, so the pick stays.
 - **Three things each hold the pick's first print at days 19.5–23.5, so pulling in any one alone doesn't move it:**
-  Facilities' cooling tie-in, EKSMA's out-of-stock dump and the field evaluation. With all three pulled in and the used laser passing its bench test, the fastest real part reaches **5.3 weeks** and the pick
+  Facilities' cooling tie-in, EKSMA's out-of-stock dump and the field evaluation. With all three pulled in and the used laser passing its acceptance test, the fastest real part reaches **5.3 weeks** and the pick
   **5.7** ([§ Getting under 6 weeks](#getting-under-6-weeks)).
 - **OSH Cut pickup changes no point's weeks,** and neither does a re-cut after fit-up. The flat parts have eight or
   more working days of slack, and the low end's path runs through machined parts, which OSH Cut doesn't make
@@ -237,7 +237,8 @@ moves, and in the expected all-in. A change to facility work is noted separately
   Then come the Class 1 check at full power with the LSO (day 23.5), first tracks (24.5), FT-1's powder layers
   (27.1), first coupons (29.3) and, for the pick, first bars (31.6). L1 also carries a used-laser risk allowance of
   1.9 working days: p = 0.15 of losing 2.5 weeks.
-- **The used laser passing its bench test** is the one single change that moves the pick's expected weeks: 6.7 →
+- **The used laser passing its acceptance test** (the no-emission checks on arrival, then the power check at S2 in
+  the closed box) is the one single change that moves the pick's expected weeks: 6.7 →
   6.3. Three people on the control cabinet instead of two pull in only the high end (−0.6 weeks).
 - **Facilities saying no to the chilled-water loop** puts the TEYU CW-6000DN on its own circuit. That costs about
   $2,000 less and takes the same weeks. The loop's gain is no third circuit and 0.3 kW into the room instead of
@@ -280,15 +281,15 @@ moves, and in the expected all-in. A change to facility work is noted separately
 
 ## Getting under 6 weeks
 
-None of these is in the plan, because each needs an answer from outside the lab, or from the laser on the bench.
+None of these is in the plan, because each needs an answer from outside the lab, or from the laser's acceptance test.
 Each one, and what it would take:
 
 | Hold on the path | What would pull it in | Who decides |
 |---|---|---|
 | Facilities' cooling tie-in (2–8 weeks, #411's estimate) | Ask on day 0. Or use the air-cooled L1c, which needs no building water: it is the fastest front point, 6.1 weeks at $77,500 all-in | BYU Facilities |
-| EKSMA's 1 kW dump, out of stock (10–20 days) | Back in stock (2–4 days). The Ophir dump costs $3,000 more and doesn't move the weeks alone | EKSMA |
+| EKSMA's 1 kW dump, out of stock (10–20 days) | Back in stock (2–4 days). The Ophir dump costs $3,000 more, its stock isn't shown, and it doesn't move the weeks alone | EKSMA |
 | The field evaluation (IFC 319.3.2) | Booked for the day assembly ends (0.5 weeks expected instead of 1.5) | An approved agency |
-| The used laser's risk allowance (0.4 weeks for L1) | The bench test passes on arrival | The laser, on the bench |
+| The used laser's risk allowance (0.4 weeks for L1) | The acceptance test passes: the no-emission checks on arrival, then the power check at S2, in the closed box | The laser itself |
 
 With all four, the fastest real part is at 5.3 weeks, and the pick, which also has the fastest E8 bars with the
 requirements applied, at 5.7. That is

@@ -684,8 +684,10 @@ The model's King number (22.5 of 30) says transition mode with a margin. Both po
   scaled with the same mirror-to-lens distance, an estimate until their pupil data is read. Diffuse powder returns
   and the melt pool's curvature are not in the number. Like the spots and focus, it assumes IPG's collimated 5 mm
   beam reaches the head unchanged (as `ft1t3-optics.md` does). The fast track keeps the hurrySCAN's input stack,
-  whose turret holds "an adjustable focusing input lens" (parts.csv L3, with no focal length given), so measure the
-  beam after it, or take the lens out, and check the focus and spot with the guide laser before the first build.
+  whose turret holds "an adjustable focusing input lens" (parts.csv L3, with no focal length given), so check with
+  the guide laser that the beam leaves it collimated, or take the lens out. The focus and spot at power come from
+  S2's focus ladder, burned in the closed box (2026-12-13: nothing fires above the guide laser with the box open,
+  `../fast-track/day0/safety-equipment.md` §2).
 - **Listings:** eBay refuses this runner and the lab Pi's exit (one screenshot kept, no retry), so eBay prices are
   as read on 2026-12-11 (parts.csv), as Google showed them today, or as PicClick's mirror of the listing showed them
   through the rig (08:39–08:55Z; the Seoul laser and the head, lens, card and intelliSCAN listings again at 10:34Z and

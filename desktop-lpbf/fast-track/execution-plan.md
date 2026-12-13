@@ -111,7 +111,7 @@ Tempest Supply (Minneapolis) at US $495 or Best Offer, delivered Dec 12–14, 30
 with f = 120 mm for more than 10 kW
 ([gophotonics.com](https://www.gophotonics.com/products/collimators/ipg-photonics/50-152-p30-001277), ~02:52), which
 would give a beam of about 15 mm on a single-mode fiber (estimate). **Don't buy it.** M6860's listing photos show the fiber ending in a collimator-type head (`parts.csv` L2's note), and
-IPG's quote says single-mode lasers up to 400 W come with a 5 mm affixed collimator; measure the beam on arrival. If the backup arrives without one, IPG's D25 f = 50 mm is quote-only, 2–6 weeks (estimate).
+IPG's quote says single-mode lasers up to 400 W come with a 5 mm affixed collimator; on arrival, read its label (the beam itself is measured at S2, in the closed box, by the focus ladder). If the backup arrives without one, IPG's D25 f = 50 mm is quote-only, 2–6 weeks (estimate).
 
 **L3, the scan head, SCANLAB hurrySCAN 25 (single point of failure: yes, but three US listings are live).**
 
@@ -454,7 +454,7 @@ block, the T3 plates and the Ø25 set, so the beds' critical path runs through X
 |---|---|---|
 | §4, Purchasing: can eBay go on a BYU card? | the used chain | day 0–1 (otherwise a Workday requisition, turnaround not published) |
 | §4, the laser's seller: hours, cooling, collimator, back-reflection | buying M6860 | day 0 |
-| §1, the LSO: registration, SOP, eyewear, training, a temporary controlled area | the laser's emission check | end of week 2 |
+| §1, the LSO: registration, SOP, eyewear, training, and agreement that every step above the guide laser runs in the closed box (no controlled area for service; `day0/safety-equipment.md`) | S2's first light, the laser's first emission (in the closed box) | end of week 2 |
 | §3, Physical Facilities: 208/240 V 15 A two-pole circuit (and a chiller circuit if water-cooled) | the laser's emission check | end of week 2 |
 | §2, EHS and the Fire Marshal: O₂ alarm, argon storage, cylinders | first argon flow | week 3 |
 | §2, EHS and the Fire Marshal: DHA, SOPs, the AM permit, UL 2011 or field evaluation, Class D, respirators | first powder | week 4 |
