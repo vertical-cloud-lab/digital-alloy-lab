@@ -773,7 +773,11 @@ cylinder gives 16.1 %, so **cylinders stay outside the containment enclosure**.
   - eyewear is checked for its OD, not its damage rating. PR 419 found that FT-1's LG1 glasses (EN 207 D LB6) hold the
     collimated 300 W beam only up to 98 W, and that no 1 µm eyewear it read is rated higher, so its rule is to keep
     the laser at 30 W or less with the beam path open. The gate can't check a procedure; `day0/requests.md` asks the
-    LSO whether that cap must be in hardware;
+    LSO whether that cap must be in hardware. Since 2026-12-13 the fast track's plan is stricter: with the box open or
+    the beam tube off, the guide laser only, and every step above it in the closed, interlocked box
+    ([`../../fast-track/day0/safety-equipment.md`](../../fast-track/day0/safety-equipment.md) §1–2). `ft1_as_drawn()`
+    still sets `alignment_power_w` to 30 W. That only feeds the reported alignment OD: LAS-14 checks the eyewear
+    against the full beam unless a hardware cap is set, so no pass or fail changes;
   - the plate envelopes are conservative for a known alloy (FT-1's 6061 bar holds to ~2.2 kW, the envelope says
     ~1.3 kW), and the screening assumes conduction; nhz.py §B2 checks that for FT-1's geometry (a steel catch above
     ~425 W at deck level would be past the keyhole threshold), but the gate doesn't know a plate's distance from the
