@@ -524,7 +524,8 @@ Both options fail these three items as documented and pass once documented, as t
   [regulatory 60, 61]. So the chiller, vacuum pump, fans and powder-handling motors must be ordered for 60 Hz.
 - **In CB 154.** A 220 V machine needs a two-pole circuit, 1PA-3,5 if it is free. On a 208Y/120 panel, the
   utilization range is 187–218 V, the low edge for a "220 V" nameplate, so it may need a buck-boost transformer
-  [regulatory 65]. Section 3.4 costs both.
+  [regulatory 65]. Section 3.4 costs both. The 2026 brochure's draw of under 3 kW [limn 12] is under 14 A at 220 V,
+  so a 20 A two-pole circuit would likely do, if the chiller is included in that figure; the brochure doesn't say.
 
 ### 4.5 Warranty, spares and service
 
@@ -1062,7 +1063,8 @@ These also failed, without a screenshot:
 - an FDA accession number or CDRH acknowledgement for the maker or Mastrex;
 - a Class 1 statement, the window's OD or material, or the interlock's PL, for the LM-M100D Lite or the MX100;
 - a CE declaration or certificate, or a UL, ETL, CSA or TÜV listing, for any Tianhong or LiMN machine;
-- a 120 V or 60 Hz version from the maker, and the machine's current draw;
+- a 120 V or 60 Hz version from the maker, and the machine's current draw (a 2026 brochure gives only a draw under
+  3 kW);
 - the laser, scan head, scanner card, PLC and PC brands;
 - a photo of the LM-M100D Lite's own control screen, a manual, or any statement of the languages its software offers;
 - a document saying which parameters an LM-M100D Lite buyer may edit (the booth slide in section 4.6 names no
