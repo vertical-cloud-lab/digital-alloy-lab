@@ -31,7 +31,7 @@ SCEN = {
     "osh_shipped": ({"FRONT_OSH_PICKUP": "0"}, {}, "OSH Cut's parts shipped instead of picked up in Spanish Fork"),
     "curtain": ({"FRONT_BARRIER": "curtain"}, {},
                 "the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, "
-                "in stock) before first full power"),
+                "one maker's read in stock) before first full power"),
     "newport": ({"FRONT_BARRIER": "newport"}, {},
                 "the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first "
                 "full power"),

@@ -11,11 +11,12 @@ needs:
 | Lit door sign (S7, S8) and eyewear dispenser (S12) | in the kit | **options** (§4), at zero quantity |
 | Interlocks, enclosure, windows, NOTICE sign, labels, powder and argon gear | in the kit | unchanged |
 
-**Why the barrier can go.** The audit in §2 lists every step that fires the laser above the guide laser. Once three
-steps move into the closed box, none runs with the box or the beam tube open:
-- S1's "first low-power marks";
-- an alignment burn if the guide spot is faint;
-- the emission check on arrival.
+**Why the barrier can go.** The audit in §2 lists every step that fires the laser above the guide laser. Five were
+written with the box or the beam tube open, or didn't say. With these changes, none runs open:
+- three move into the closed box at S2: S1's "first low-power marks", an alignment burn if the guide spot is faint,
+  and the emission check on arrival;
+- the open-path alignment at 30 W is dropped, because nothing in the plan needs it;
+- the interlock drop timing of the lid and the beam tube is done with the laser armed and no emission.
 
 So service with the box open is guide laser only, and a Class 1 machine with no open-beam service needs no barrier.
 
@@ -65,7 +66,7 @@ and S2, [`../control/`](../control/README.md), the schedule and the Pareto's gat
 | 3 | **Alignment by a low-power burn if the guide spot is faint** (the gold-looking X mirror may reflect the red guide poorly) | "low power" | not stated; at S1, open | not stated | `../process/README.md` §6 | **Burned in the closed box at S2 on the burn plate (#7). At S1, a camera or a sensitive card finds the faint spot** |
 | 4 | **Open-path alignment and service at 30 W or less** (40 W on L1) | 30 W, "the lowest stable power" | open (the box or the beam tube) | a beam block | `../README.md` §3.7; `README.md` §3; #412's version of this page | **Dropped.** Nothing in the plan needs it: the fiber ends in a collimator bolted to the head, so there is no free-space path to align at power, and the head and field are set with the guide laser and the marks of #7 and #9. `ftctl` has no mode that could do it |
 | 5 | **Emission check on arrival**, at low power into a water-cooled dump | low | not stated; written as needing "a temporary controlled area" | the dump | `../execution-plan.md` §1.2 (the laser) and §4.2 (week 3) | **Becomes S2's first step, into L9 in the closed box.** The no-emission check on arrival (status, hours, the guide laser through the collimator) stays. S2 comes at day 21 expected, inside the 30-day window for a laser delivered in week 2 |
-| 6 | **Interlock drop timing**: "open each device in turn and time the drop (< 500 ms)" | the beam into the dump | closed, then each device opened in turn, including the lid and the beam tube | the dump | `../control/README.md` §5, order of work 4 | **Time the lid and the beam tube with the laser armed and no emission.** PS Active is the laser's power-supply status, a separate output from Emission ON (§5's status outputs), so its drop should time the chain without a beam; confirm that on the unit at the no-emission check. The other devices (E-stop, key, thermostats, the room-O₂ relay) are timed with the beam in the dump and the box closed |
+| 6 | **Interlock drop timing**: "open each device in turn and time the drop (< 500 ms)" | the beam into the dump | closed, then each device opened in turn, including the lid and the beam tube | the dump | `../control/README.md` §5, order of work 4 | **Time the lid and the beam tube with the laser armed and no emission.** PS Active is the laser's power-supply status, a separate output from Emission ON (§5's status outputs), so its drop should time the chain without a beam; confirm that on the unit at the no-emission check. If it doesn't drop, time the G9SE-201's safety outputs opening on a scope instead (the chain's share of the 500 ms), and take the laser's own interlock-to-off time from IPG's manual: neither needs the beam. The other devices (E-stop, key, thermostats, the room-O₂ relay) are timed with the beam in the dump and the box closed |
 | 7 | S2 full power into the dump: the calorimetric check, the power ladder and the focus ladder; first light (`commission.focus_ladder`, 50 W, 5 mm lines); the back-reflection test (50 W, head 30 mm in front of the plate's center) | 50 W, then up to full power | closed ("inside a closed Class 1 box"; "still in the closed box") | L9 under the window at the focus; **for the ladders, a burn plate at the powder plane** | `../cad/README.md` S2 row; `../control/README.md` §5 (order of work 6) and §8; `../README.md` §3.2 items 4 and 6; `../process/README.md` §1.5 | closed: no change. **S2 needs a plate for its focus ladder.** The target stand MK-18 and its anodized target leave at S1 → S2 (`../cad/out/progression.md`), and the ladder routine steps FT-1's piston. Put MK-18 back in the box beside the dump, with shims for the plate heights, or run the ladder at FT-0 on the plate |
 | 8 | Step responses: the L9b photodiode fixture (DET10A2 aimed at the dump's mouth, "while S2 runs full power into the dump") and the gate's response at 1, 10 and 50 kHz | up to full power | closed (S2); the BNC cable leaves along the dump's water lines | the dump | `../cad/README.md` (L9b); `../control/README.md` §5 | closed: no change |
 | 9 | Scanner field calibration: the correXion grid, burned "through the window and slide"; the telecentricity crosses at two plate heights; the galvos' delay test pattern | low (not stated) | closed (through the window) | an anodized plate at the powder plane | `../process/README.md` §1.2 and §6; `../README.md` §3.2 | closed: no change. The grid needs a plate covering the field used: MK-18's 80 × 80 mm target in the box (#7), or the build plate |
@@ -194,7 +195,9 @@ Two other changes come with the trim:
   - **The schedule.** `fast_track.py` now allows 2–5 working days for the safety parts, against 3–10 days for #412's
     requisition. The milestones don't move.
 - **The Pareto's all-in totals** (tax, shipping, a 10 % contingency and labor added) fall by $10,500 low, $14,000
-  expected and $17,500 high for every front point, with no change in weeks ([`../../pareto/README.md`](../../pareto/README.md)).
+  expected and $17,500 high for every front point ([`../../pareto/README.md`](../../pareto/README.md)). No front
+  point's expected weeks change by more than 0.02. With BYU's shop allowed, the shop points come 0.1–0.3 weeks sooner
+  (the picks don't use the shop).
 
 ## 4. Options for the LSO: the fallback barriers and the lit sign
 
@@ -207,11 +210,15 @@ These are separate lines in parts.csv at zero quantity. The LSO picks one if it 
 | **Lit door sign** | Thorlabs LSS10 lightbox and LSS10D4 Class 4 DANGER sign outside the strip doors, lettered "LASER IN USE – DO NOT ENTER", switched by K5 on the G9SE's X1; its contact goes to the Pi's SIGN_LIT input | S7, S8 | $500 | LSS10 and LSS10D4 "Today" at Thorlabs (2026-12-12) | if the LSO wants a lit sign at doors that can't be locked. Set `Config.door_sign = True` in `ftctl`: the supervisor then won't arm with the sign dark (fault DOOR_SIGN_DARK). Without it, SIGN_LIT isn't read (`../control/README.md` §2.1) |
 | **Eyewear dispenser** | Uline H-4157 clear wall dispenser inside the doors | S12 | under $500 ($88) | "In stock, ships today" (2026-12-12) | the LSO's choice |
 
-How the fallbacks affect the schedule ([`../../pareto/front/sensitivities.md`](../../pareto/front/sensitivities.md)):
-- **The curtain** is a card order shipped in days. Bought before first full power, it costs no time.
+How the fallbacks affect the pick's schedule and all-in price, with tax, shipping and contingency
+([`../../pareto/front/sensitivities.md`](../../pareto/front/sensitivities.md); the same on every pick):
+- **The curtain** is a card order shipped in days. Bought before first full power, it costs no time: +$3,000 all-in
+  (+$2,500 to +$3,500 across low to high).
 - **The PLSP-02** waits for the requisition and then 5 weeks. If the LSO wanted it before first full power, it
-  would hold S2.
-- **Either one bought for service only**, after first full power, holds nothing.
+  would hold S2: +4.6 weeks expected (first bars at 11.3 weeks instead of 6.7) and +$4,500.
+- **Either one bought for service only**, after first full power, holds nothing: the PLSP-02 is then +$4,500 and no
+  weeks.
+- **The lit door sign** is +$500 (S7 on the Thorlabs order, S8's relay box from Digi-Key) and no weeks.
 
 **#412's barrier analysis still applies to the fallbacks.** It compared a curtain at the doors, a ring around the
 bench and film on the strips, and the ratings against our beam sizes. Clear PVC passes 1070 nm, and film has no damage

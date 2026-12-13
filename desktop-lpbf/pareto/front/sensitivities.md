@@ -9,7 +9,7 @@ Plan: 4.7 / 6.7 / 15.1 weeks, $75,000 all-in expected ($84,500 with facility wor
 | Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
 |---|---|---:|---:|---:|---:|---:|---|
 | OSH Cut's parts shipped instead of picked up in Spanish Fork | 4.7 / 6.7 / 15.1 | +0.00 | $75,000 | +$0 | $84,500 | +$0 | pass |
-| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, in stock) before first full power | 4.7 / 6.7 / 15.1 | +0.00 | $78,000 | +$3,000 | $87,500 | +$3,000 | pass |
+| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, one maker's read in stock) before first full power | 4.7 / 6.7 / 15.1 | +0.00 | $78,000 | +$3,000 | $87,500 | +$3,000 | pass |
 | the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first full power | 8.8 / 11.3 / 15.8 | +4.60 | $79,500 | +$4,500 | $89,000 | +$4,500 | pass |
 | the same PLSP-02 bought for service only, after first full power (holds no task) | 4.7 / 6.7 / 15.1 | +0.00 | $79,500 | +$4,500 | $89,000 | +$4,500 | pass |
 | the LSO asks for the lit door sign (parts.csv S7, S8) | 4.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$500 | $85,000 | +$500 | pass |
@@ -32,7 +32,7 @@ Plan: 5.3 / 8.1 / 16.4 weeks, $75,000 all-in expected ($84,500 with facility wor
 | Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
 |---|---|---:|---:|---:|---:|---:|---|
 | OSH Cut's parts shipped instead of picked up in Spanish Fork | 5.3 / 8.1 / 16.4 | +0.00 | $75,000 | +$0 | $84,500 | +$0 | pass |
-| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, in stock) before first full power | 5.3 / 8.1 / 16.4 | +0.00 | $78,000 | +$3,000 | $87,500 | +$3,000 | pass |
+| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, one maker's read in stock) before first full power | 5.3 / 8.1 / 16.4 | +0.00 | $78,000 | +$3,000 | $87,500 | +$3,000 | pass |
 | the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first full power | 9.4 / 12.3 / 17.1 | +4.20 | $79,500 | +$4,500 | $89,000 | +$4,500 | pass |
 | the same PLSP-02 bought for service only, after first full power (holds no task) | 5.3 / 8.1 / 16.4 | +0.00 | $79,500 | +$4,500 | $89,000 | +$4,500 | pass |
 | the LSO asks for the lit door sign (parts.csv S7, S8) | 5.3 / 8.1 / 16.4 | +0.00 | $76,000 | +$500 | $85,500 | +$500 | pass |
@@ -55,7 +55,7 @@ Plan: 4.7 / 6.7 / 15.1 weeks, $75,500 all-in expected ($85,000 with facility wor
 | Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
 |---|---|---:|---:|---:|---:|---:|---|
 | OSH Cut's parts shipped instead of picked up in Spanish Fork | 4.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$0 | $85,000 | +$0 | pass |
-| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, in stock) before first full power | 4.7 / 6.7 / 15.1 | +0.00 | $78,500 | +$3,000 | $88,000 | +$3,000 | pass |
+| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, one maker's read in stock) before first full power | 4.7 / 6.7 / 15.1 | +0.00 | $78,500 | +$3,000 | $88,000 | +$3,000 | pass |
 | the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first full power | 8.8 / 11.3 / 15.8 | +4.60 | $80,000 | +$4,500 | $89,500 | +$4,500 | pass |
 | the same PLSP-02 bought for service only, after first full power (holds no task) | 4.7 / 6.7 / 15.1 | +0.00 | $80,000 | +$4,500 | $89,500 | +$4,500 | pass |
 | the LSO asks for the lit door sign (parts.csv S7, S8) | 4.7 / 6.7 / 15.1 | +0.00 | $76,500 | +$500 | $86,000 | +$500 | pass |
@@ -78,7 +78,7 @@ Plan: 4.2 / 6.2 / 14.4 weeks, $66,500 all-in expected ($76,000 with facility wor
 | Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
 |---|---|---:|---:|---:|---:|---:|---|
 | OSH Cut's parts shipped instead of picked up in Spanish Fork | 4.2 / 6.2 / 14.4 | +0.00 | $66,500 | +$0 | $76,000 | +$0 | pass |
-| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, in stock) before first full power | 4.2 / 6.2 / 14.4 | +0.00 | $69,500 | +$3,000 | $79,000 | +$3,000 | pass |
+| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, one maker's read in stock) before first full power | 4.2 / 6.2 / 14.4 | +0.00 | $69,500 | +$3,000 | $79,000 | +$3,000 | pass |
 | the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first full power | 8.5 / 10.8 / 15.1 | +4.60 | $71,000 | +$4,500 | $80,500 | +$4,500 | pass |
 | the same PLSP-02 bought for service only, after first full power (holds no task) | 4.2 / 6.2 / 14.4 | +0.00 | $71,000 | +$4,500 | $80,500 | +$4,500 | pass |
 | the LSO asks for the lit door sign (parts.csv S7, S8) | 4.2 / 6.2 / 14.4 | +0.00 | $67,500 | +$500 | $77,000 | +$500 | pass |
@@ -101,7 +101,7 @@ Plan: 4.7 / 6.7 / 15.1 weeks, $75,500 all-in expected ($85,000 with facility wor
 | Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
 |---|---|---:|---:|---:|---:|---:|---|
 | OSH Cut's parts shipped instead of picked up in Spanish Fork | 4.7 / 6.7 / 15.1 | +0.00 | $75,500 | +$0 | $85,000 | +$0 | pass |
-| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, in stock) before first full power | 4.7 / 6.7 / 15.1 | +0.00 | $78,500 | +$3,000 | $88,000 | +$3,000 | pass |
+| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, one maker's read in stock) before first full power | 4.7 / 6.7 / 15.1 | +0.00 | $78,500 | +$3,000 | $88,000 | +$3,000 | pass |
 | the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first full power | 8.8 / 11.3 / 15.8 | +4.60 | $80,000 | +$4,500 | $89,500 | +$4,500 | pass |
 | the same PLSP-02 bought for service only, after first full power (holds no task) | 4.7 / 6.7 / 15.1 | +0.00 | $80,000 | +$4,500 | $89,500 | +$4,500 | pass |
 | the LSO asks for the lit door sign (parts.csv S7, S8) | 4.7 / 6.7 / 15.1 | +0.00 | $76,500 | +$500 | $86,000 | +$500 | pass |
@@ -124,7 +124,7 @@ Plan: 4.9 / 7.4 / 15.4 weeks, $64,500 all-in expected ($74,000 with facility wor
 | Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
 |---|---|---:|---:|---:|---:|---:|---|
 | OSH Cut's parts shipped instead of picked up in Spanish Fork | 4.9 / 7.4 / 15.4 | +0.00 | $64,500 | +$0 | $74,000 | +$0 | pass |
-| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, in stock) before first full power | 4.9 / 7.4 / 15.4 | +0.00 | $67,500 | +$3,000 | $77,000 | +$3,000 | pass |
+| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, one maker's read in stock) before first full power | 4.9 / 7.4 / 15.4 | +0.00 | $67,500 | +$3,000 | $77,000 | +$3,000 | pass |
 | the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first full power | 9.0 / 11.6 / 16.1 | +4.20 | $69,000 | +$4,500 | $78,500 | +$4,500 | pass |
 | the same PLSP-02 bought for service only, after first full power (holds no task) | 4.9 / 7.4 / 15.4 | +0.00 | $69,000 | +$4,500 | $78,500 | +$4,500 | pass |
 | the LSO asks for the lit door sign (parts.csv S7, S8) | 4.9 / 7.4 / 15.4 | +0.00 | $65,500 | +$500 | $75,000 | +$500 | pass |
@@ -147,7 +147,7 @@ Plan: 5.2 / 8.9 / 15.4 weeks, $63,500 all-in expected ($71,500 with facility wor
 | Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
 |---|---|---:|---:|---:|---:|---:|---|
 | OSH Cut's parts shipped instead of picked up in Spanish Fork | 5.2 / 8.9 / 15.4 | +0.00 | $63,500 | +$0 | $71,500 | +$0 | pass |
-| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, in stock) before first full power | 5.2 / 8.9 / 15.4 | +0.00 | $66,500 | +$3,000 | $74,500 | +$3,000 | pass |
+| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, one maker's read in stock) before first full power | 5.2 / 8.9 / 15.4 | +0.00 | $66,500 | +$3,000 | $74,500 | +$3,000 | pass |
 | the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first full power | 9.0 / 11.8 / 16.1 | +2.90 | $68,000 | +$4,500 | $76,000 | +$4,500 | pass |
 | the same PLSP-02 bought for service only, after first full power (holds no task) | 5.2 / 8.9 / 15.4 | +0.00 | $68,000 | +$4,500 | $76,000 | +$4,500 | pass |
 | the LSO asks for the lit door sign (parts.csv S7, S8) | 5.2 / 8.9 / 15.4 | +0.00 | $64,500 | +$500 | $72,500 | +$500 | pass |
@@ -170,7 +170,7 @@ Plan: 4.2 / 6.1 / 14.4 weeks, $77,500 all-in expected ($85,500 with facility wor
 | Scenario | Weeks (low / exp / high) | Change, expected weeks | All-in, expected | Change | With facility work | Change | Safety |
 |---|---|---:|---:|---:|---:|---:|---|
 | OSH Cut's parts shipped instead of picked up in Spanish Fork | 4.2 / 6.1 / 14.4 | +0.00 | $77,500 | +$0 | $85,500 | +$0 | pass |
-| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, in stock) before first full power | 4.2 / 6.1 / 14.4 | +0.00 | $80,500 | +$3,000 | $88,500 | +$3,000 | pass |
+| the LSO asks for the fallback curtain at the strip doors (parts.csv S9a, $2,000-3,000, a card order, one maker's read in stock) before first full power | 4.2 / 6.1 / 14.4 | +0.00 | $80,500 | +$3,000 | $88,500 | +$3,000 | pass |
 | the LSO asks for the fallback Newport PLSP-02 (parts.csv S9b, $3,720: a PO, and '5 Weeks') before first full power | 8.5 / 10.7 / 15.1 | +4.58 | $82,000 | +$4,500 | $90,000 | +$4,500 | pass |
 | the same PLSP-02 bought for service only, after first full power (holds no task) | 4.2 / 6.1 / 14.4 | +0.00 | $82,000 | +$4,500 | $90,000 | +$4,500 | pass |
 | the LSO asks for the lit door sign (parts.csv S7, S8) | 4.2 / 6.1 / 14.4 | +0.00 | $78,000 | +$500 | $86,000 | +$500 | pass |
