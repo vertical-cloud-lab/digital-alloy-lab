@@ -103,7 +103,17 @@ def main():
     rows = [json.loads(l) for l in (HERE / "catalog_source.jsonl").read_text().splitlines() if l.strip()]
     recons = load_recons()
     order = {k: i for i, k in enumerate(SYSTEM_ORDER)}
-    rows.sort(key=lambda r: (order.get(r.get("system_category"), 99), r.get("oem", ""), r["slug"]))
+    # within each system: best geometry first (grade A..D), then strongest qualification (flown, production,
+    # tested, development, not stated), then maker
+    g_rank = {"A": 0, "B": 1, "C": 2, "D": 3}
+    s_rank = {"flown": 0, "production": 1, "tested": 2, "development": 3, "not stated": 4}
+
+    def best_grade(r):
+        rc = recons.get(r["slug"], [])
+        return min((g_rank.get(d["fidelity"]["grade"], 4) for _, d in rc), default=5)
+
+    rows.sort(key=lambda r: (order.get(r.get("system_category"), 99), best_grade(r),
+                             s_rank.get(status_class(r.get("status")), 4), r.get("oem", ""), r["slug"]))
     out_rows = []
     for i, r in enumerate(rows, 1):
         rid = f"P{i:03d}"

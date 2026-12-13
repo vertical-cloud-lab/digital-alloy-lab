@@ -31,7 +31,18 @@ def main():
         r = rows.get(slug, {})
         parts.append((r.get("system_category", "other"), y.parent.name, d, r))
     order = {k: i for i, k in enumerate(SYSTEM_ORDER)}
-    parts.sort(key=lambda p: (order.get(p[0], 99), p[1]))
+    g_rank = {"A": 0, "B": 1, "C": 2, "D": 3}
+
+    def s_rank(st):
+        st = (st or "").lower()
+        for i, k in enumerate(("flown", "production", "certified", "tested", "development")):
+            if k in st:
+                return i
+        return 9
+
+    # within each system: best geometry first, then strongest qualification
+    parts.sort(key=lambda p: (order.get(p[0], 99), g_rank.get(p[2]["fidelity"]["grade"], 4), s_rank(p[3].get("status")),
+                              p[1]))
     grades = Counter(p[2]["fidelity"]["grade"] for p in parts)
     full = sum(1 for p in parts if p[2]["ft1"].get("fits_full_size_on"))
     L = ["# Gallery: CAD reconstructions of real aerospace metal-AM parts", "",

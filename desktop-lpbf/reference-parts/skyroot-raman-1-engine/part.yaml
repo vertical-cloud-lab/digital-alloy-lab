@@ -1,7 +1,7 @@
 slug: skyroot-raman-1-engine
 part: Skyroot Raman-1 restartable hypergolic vacuum engine (~0.9 kN), printed (envelope reconstruction)
 catalog_id: skyroot-raman-1-engine
-generated_utc: '2026-12-13T06:08:09Z'
+generated_utc: '2026-12-13T07:23:54Z'
 fidelity:
   grade: D
   reason: no figure or dimension found; the envelope is sized from the stated 890 N with an estimated 8.5 bar chamber
@@ -120,9 +120,9 @@ still_guessed:
 - which parts are printed (S2 names the injector plate; S1 says fully printed)
 model:
   bbox_mm:
-  - 185.362
-  - 185.447
-  - 399.823
+  - 178.437
+  - 178.522
+  - 394.966
   volume_mm3: 462288.7
   valid_solid: true
   mass_g_in_original_material: 3786.1

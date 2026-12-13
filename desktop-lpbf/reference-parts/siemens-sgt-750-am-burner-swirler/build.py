@@ -40,7 +40,7 @@ S = [
            "copyrighted, cited only", "Table 1: SGT-750, 37 MW, 4th Generation DLE"),
     Source("S6", "Siemens: 3D printing for turbine repair (burner)", "EOS customer case study", "n.d.",
            "https://www.eos.info/industries/customer-success-stories/energy/siemens-3d-printing-turbine-repair-burner",
-           "copyrighted, cited only", "Siemens Finspong's LPBF machine class (customized EOSINT M 280), used for the "
+           "copyrighted, cited only", "the LPBF machine EOS customized for Siemens' burner repair (EOSINT M 280), used for the "
            "plate-size argument"),
 ]
 d = {
@@ -104,7 +104,8 @@ for i in range(7):                  # trailing-edge nose, radius 1.25
 vane = cq.Workplane("XY").workplane(offset=-0.5).polyline(pts).close().extrude(Hv + 1.0)
 v0 = vane.val()
 a_mid = math.degrees(math.atan2(L[1], L[0])) + 180.0 / N   # slot center angle of the unrotated vane
-# rotate the vane row so one rod pair sits on +x (and one on -x): the y section then cuts four rods
+# rotate the vane row so one rod pair sits on +x and one on -x (a section plane through the rod bores made
+# the OCC cut fail, so the y section sits at -20 mm, between rods)
 body = body.union(cq.Workplane().add([v0.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), 360.0 * k / N - a_mid)
                                       for k in range(N)]))
 
@@ -163,7 +164,7 @@ part = Part(
     min_wall=1.5,
     min_hole=d["injection_hole_dia"].value,
     section_axis="y",
-    section_at=0.3,
+    section_at=-20.0,
     view=(1.0, -1.3, 0.6),
     role="Swirler of the 4th-generation DLE burner of the SGT-750 industrial gas turbine (S5). Compressor air flows "
          "radially inward through the main swirler's guide vanes and picks up natural gas from injection rods in "

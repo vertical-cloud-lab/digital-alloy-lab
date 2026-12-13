@@ -1,7 +1,7 @@
 slug: northrop-smart-demo-am-nozzle
 part: 'Northrop Grumman SMART Demo solid rocket motor: additively manufactured titanium nozzle structure (housing)'
 catalog_id: northrop-smart-demo-am-nozzle
-generated_utc: '2026-12-13T06:05:21Z'
+generated_utc: '2026-12-13T07:24:12Z'
 fidelity:
   grade: D
   reason: the sources say only that a titanium nozzle structure (2023) and a primary nozzle (2025) were made by
@@ -150,9 +150,9 @@ still_guessed:
 - the liner, throat insert and any flex seal are not drawn
 model:
   bbox_mm:
-  - 550.189
   - 548.655
-  - 807.295
+  - 547.121
+  - 777.753
   volume_mm3: 4580201.1
   valid_solid: true
   mass_g_in_original_material: 20290.3

@@ -14,7 +14,9 @@ S = [
     Source("S1", "Design for additive manufacturing with case studies on aircrafts and propulsion systems (O. Poyraz, "
            "M. C. Kushan)", "Scientific Research and Education in the Air Force (AFASES)", "2019",
            "https://doi.org/10.19062/2247-3173.2019.21.23", "copyrighted, cited only",
-           "the catalog row (EBM Ti-6Al-4V hinge fitting); the PDF could not be fetched from the runner"),
+           "the catalog row (EBM Ti-6Al-4V hinge fitting, topology-optimized, milled-and-drilled baseline); its "
+           "Table 2 shows the original and the AM fitting without dimensions (read through the lab network for the "
+           "catalog; not used for geometry here)"),
     Source("S2", "EWIRA: External Wing for Regional Aircraft demonstrator", "Manufacturing Technology Centre (MTC)",
            "c. 2022", "https://www.the-mtc.org/insights/ewira-external-wing-regional-aircraft-demonstrator",
            "copyrighted, cited only",

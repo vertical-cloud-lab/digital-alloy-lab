@@ -1,7 +1,7 @@
 slug: airbus-a350-cargo-door-surround-wded-titanium
 part: A350 cargo door surround structural titanium frame section (near-net preform, envelope)
 catalog_id: airbus-a350-cargo-door-surround-wded-titanium
-generated_utc: '2026-12-13T03:53:58Z'
+generated_utc: '2026-12-13T07:23:05Z'
 fidelity:
   grade: D
   reason: Airbus says wire-DED parts up to 7 m long are possible and that parts in the cargo door surround replace
@@ -68,9 +68,9 @@ still_guessed:
 - alloy, true part size and section, machining stock
 model:
   bbox_mm:
-  - 205.834
-  - 1273.833
-  - 87.659
+  - 198.205
+  - 1266.0
+  - 80.0
   volume_mm3: 3220691.5
   valid_solid: true
   mass_g_in_original_material: 14267.7

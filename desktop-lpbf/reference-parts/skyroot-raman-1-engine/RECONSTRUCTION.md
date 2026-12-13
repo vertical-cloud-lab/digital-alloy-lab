@@ -60,7 +60,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## Model and FT-1
 
-- Bounding box 185.4 × 185.4 × 399.8 mm, volume 462.3 cm³ (3786.1 g in IN718 by handbook density; 1234.3 g in AlSi10Mg), valid solid: True.
+- Bounding box 178.4 × 178.5 × 395.0 mm, volume 462.3 cm³ (3786.1 g in IN718 by handbook density; 1234.3 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0841x on D40 (39.8 mm, 15 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0616 (up axis x, height 178.44 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0841 (up axis x, height 178.44 mm)

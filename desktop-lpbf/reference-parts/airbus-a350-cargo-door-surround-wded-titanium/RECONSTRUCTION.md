@@ -44,7 +44,7 @@ A 1.2 m curved L-section (110 mm web, 80 mm flange, 14 and 16 mm thick preform w
 
 ## Model and FT-1
 
-- Bounding box 205.8 × 1273.8 × 87.7 mm, volume 3220.7 cm³ (14267.7 g in Ti-6Al-4V by handbook density; 8599.2 g in AlSi10Mg), valid solid: True.
+- Bounding box 198.2 × 1266.0 × 80.0 mm, volume 3220.7 cm³ (14267.7 g in Ti-6Al-4V by handbook density; 8599.2 g in AlSi10Mg), valid solid: True.
 - **FT-1:** does not fit full size; best is 0.0903x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section).
   - T3 (112 x 51 mm, 11 mm tall): largest scale 0.0903 (up axis z, height 80.0 mm)
   - D40 (39.8 mm, 15 mm tall): largest scale 0.0283 (up axis z, height 80.0 mm)

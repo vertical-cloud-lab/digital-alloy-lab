@@ -2,7 +2,7 @@ slug: boeing-additively-manufactured-satellite-panels
 part: 'Boeing additively manufactured satellite (US 11,827,389): printed base panel with tank interface ring and
   four thruster-bracket rings'
 catalog_id: boeing-additively-manufactured-satellite-panels
-generated_utc: '2026-12-13T06:44:14Z'
+generated_utc: '2026-12-13T07:23:01Z'
 fidelity:
   grade: C
   reason: skin, wall, rib and ring thicknesses, the cavity depth range and the body width range are stated in S1
@@ -121,7 +121,7 @@ model:
   bbox_mm:
   - 450.0
   - 450.0
-  - 56.893
+  - 49.75
   volume_mm3: 1387423.4
   valid_solid: true
   mass_g_in_original_material: 3704.4

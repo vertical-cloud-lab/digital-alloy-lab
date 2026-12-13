@@ -1,7 +1,7 @@
 slug: siemens-sgt-750-am-burner-swirler
 part: Siemens SGT-750 burner swirler (4th-generation DLE burner), made by LPBF
 catalog_id: siemens-sgt-750-am-burner-swirler
-generated_utc: '2026-12-13T07:20:56Z'
+generated_utc: '2026-12-13T07:23:30Z'
 fidelity:
   grade: D
   reason: Siemens publishes no swirler geometry or dimensions; the burner architecture comes from S3 and S4 (radial
@@ -58,7 +58,8 @@ sources:
     date: n.d.
     url: https://www.eos.info/industries/customer-success-stories/energy/siemens-3d-printing-turbine-repair-burner
     license: copyrighted, cited only
-    used_for: Siemens Finspong's LPBF machine class (customized EOSINT M 280), used for the plate-size argument
+    used_for: the LPBF machine EOS customized for Siemens' burner repair (EOSINT M 280), used for the plate-size
+      argument
 dimensions:
   swirler_od:
     value: 230.0

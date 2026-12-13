@@ -1,0 +1,161 @@
+slug: spacex-raptor-3-integrated-am-hardware
+part: SpaceX Raptor 3 engine envelope (integrated cooling and secondary flow circuits; LPBF parts on Velo3D machines)
+catalog_id: spacex-raptor-3-integrated-am-hardware
+generated_utc: '2026-12-13T07:21:59Z'
+fidelity:
+  grade: D
+  reason: no Raptor dimension is in the sources read and SpaceX does not say which parts are printed; the chamber
+    is sized from the published thrust at an assumed chamber pressure, and the rest is a coarse envelope.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (reported; parts not named)
+material: IN718
+sources:
+  S1:
+    title: SpaceX Optimizes Raptor 3 Engine With the Help of DfAM and 3D Printing
+    org: 3Dnatives
+    date: '2024-08-12'
+    url: https://www.3dnatives.com/en/spacex-optimizes-raptor-3-dfam-3d-printing-120820244/
+    license: copyrighted, cited only
+    used_for: integrated cooling and secondary flow circuits; no bolted connections or heat shields
+  S2:
+    title: SpaceX secures Velo3D licensing and service agreement in $8 million deal
+    org: Metal AM magazine
+    date: '2025'
+    url: https://www.metal-am.com/spacex-secures-velo3d-licensing-and-service-agreement-in-8-million-deal/
+    license: copyrighted, cited only
+    used_for: Velo3D Sapphire machines for Raptor 3 parts
+  S3:
+    title: SpaceX Raptor
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/SpaceX_Raptor
+    license: CC BY-SA 4.0 (text; no image used)
+    used_for: 'Raptor 3: 280 tf, 1,525 kg (SpaceX card, August 2024)'
+dimensions:
+  thrust:
+    value: 2746.0
+    unit: kN
+    source: 'S3: 280 tf sea level (stated)'
+    uncertainty: +-10 % (sources disagree, 250-280 tf)
+  pc:
+    value: 35.0
+    unit: MPa
+    source: 'est.: about 350 bar, widely reported for Raptor but not in the sources read'
+    uncertainty: +-15 %
+  cf:
+    value: 1.6
+    unit: '-'
+    source: 'est.: sea-level thrust coefficient'
+    uncertainty: +-5 %
+  throat_dia:
+    value: 250
+    unit: mm
+    source: 'derived: At = F / (Cf x Pc)'
+    uncertainty: +-15 %
+  chamber_dia:
+    value: 375
+    unit: mm
+    source: 'est.: contraction ratio about 2.3'
+    uncertainty: +-15 %
+  chamber_len:
+    value: 320.0
+    unit: mm
+    source: est.
+    uncertainty: +-100 mm
+  conv_len:
+    value: 140.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 mm
+  exit_dia:
+    value: 1300.0
+    unit: mm
+    source: 'est.: sea-level nozzle exit of about 1.3 m'
+    uncertainty: +-15 %
+  nozzle_len:
+    value: 1400.0
+    unit: mm
+    source: est.
+    uncertainty: +-300 mm
+  liner:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5 mm
+  gap:
+    value: 3.0
+    unit: mm
+    source: 'est.: coolant passage (continuous annulus)'
+    uncertainty: +-1 mm
+  jacket:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-2 mm
+  pump_dia:
+    value: 380.0
+    unit: mm
+    source: 'est.: oxygen and methane turbopump envelopes'
+    uncertainty: +-100 mm
+  pump_h:
+    value: 700.0
+    unit: mm
+    source: est.
+    uncertainty: +-200 mm
+plausible_features:
+- 'everything except the thrust: chamber pressure, contour, nozzle exit, manifold ring, pump envelopes'
+- which parts are printed (not published)
+- 'IN718: SpaceX uses its own alloys'
+pins_down:
+- thrust class 280 tf and engine mass 1,525 kg (S3)
+- integrated cooling and secondary flow circuits (S1)
+- LPBF on Velo3D machines for Raptor 3 parts (S2)
+still_guessed:
+- all geometry
+- the printed part list
+model:
+  bbox_mm:
+  - 1376.0
+  - 1317.306
+  - 2175.0
+  volume_mm3: 214876712.5
+  valid_solid: true
+  mass_g_in_original_material: 1759840.3
+  mass_g_in_AlSi10Mg: 573720.8
+  stl_triangles: 13876
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0084
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 1376.0
+      - 2175.0
+      height_mm: 1317.31
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0114
+      up_axis: y
+      footprint_dia_mm: 2559.32
+      height_mm: 1317.31
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0087
+      up_axis: x
+      footprint_dia_mm: 2388.21
+      height_mm: 1376.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0114
+  fine_features:
+  - 'smallest wall 0.0171 mm at 0.0114 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0114x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: spacex-raptor-3-integrated-am-hardware.step
+  stl: spacex-raptor-3-integrated-am-hardware.stl
+  render: render.png
+section_suggestion: a full-size 11 mm segment of the chamber wall at the throat on the T3 plate

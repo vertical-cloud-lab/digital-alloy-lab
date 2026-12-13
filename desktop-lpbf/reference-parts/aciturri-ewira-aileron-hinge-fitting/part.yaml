@@ -1,7 +1,7 @@
 slug: aciturri-ewira-aileron-hinge-fitting
 part: EWIRA aileron hinge fitting, strut-based EBM Ti-6Al-4V (Aciturri / MTC, Clean Sky 2)
 catalog_id: aciturri-ewira-aileron-hinge-fitting
-generated_utc: '2026-12-13T07:05:30Z'
+generated_utc: '2026-12-13T07:21:06Z'
 fidelity:
   grade: C
   reason: 'topology from the MTC photo of four printed fittings (S2): four foot pads, A-frame strut legs, two top
@@ -19,7 +19,9 @@ sources:
     date: '2019'
     url: https://doi.org/10.19062/2247-3173.2019.21.23
     license: copyrighted, cited only
-    used_for: the catalog row (EBM Ti-6Al-4V hinge fitting); the PDF could not be fetched from the runner
+    used_for: the catalog row (EBM Ti-6Al-4V hinge fitting, topology-optimized, milled-and-drilled baseline); its
+      Table 2 shows the original and the AM fitting without dimensions (read through the lab network for the catalog;
+      not used for geometry here)
   S2:
     title: 'EWIRA: External Wing for Regional Aircraft demonstrator'
     org: Manufacturing Technology Centre (MTC)
