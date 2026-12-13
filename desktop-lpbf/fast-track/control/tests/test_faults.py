@@ -170,10 +170,17 @@ def test_scan_head_water_lost(rig):
 
 
 def test_door_sign_goes_dark(rig):
-    """#412: the lit sign outside the strip doors fails (lamp, fuse or K5) during a build."""
-    r = run_with(rig, 2, lambda w: setattr(w, "sign_ok", False))
+    """#412: the lit sign outside the strip doors fails (lamp, fuse or K5) during a build, with the optional sign
+    fitted (Config.door_sign)."""
+    r = run_with(rig, 2, lambda w: setattr(w, "sign_ok", False), cfg=Config(door_sign=True))
     r.assert_safe()
     assert r.summary["fault"]["code"] == "DOOR_SIGN_DARK"
+
+
+def test_no_door_sign_fitted(rig):
+    """2026-12-13: the lit sign is optional. Without it (the default), SIGN_LIT isn't read and the build completes."""
+    r = run_with(rig, 2, lambda w: setattr(w, "sign_ok", False), n=4, finish=True)
+    assert r.summary["result"] == "complete"
 
 
 def test_cn708_limit_trip_seen_by_the_supervisor(rig):
