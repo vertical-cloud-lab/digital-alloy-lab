@@ -17,6 +17,7 @@ The API key is read from EDISON_PLATFORM_API_KEY and never printed.
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -51,6 +52,19 @@ def status(c, task_id):
     return str(c.get_task(task_id=task_id).status)
 
 
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def redact(path):
+    """Papers quoted in a trajectory can carry authors' e-mail addresses; this repo is public."""
+    for f in path.iterdir():
+        if f.is_file() and f.suffix in (".json", ".md", ".txt"):
+            s = f.read_text()
+            t = EMAIL.sub("[email redacted]", s)
+            if t != s:
+                f.write_text(t)
+
+
 def fetch(name, c=None):
     c = c or client()
     path = folder(name)
@@ -64,6 +78,7 @@ def fetch(name, c=None):
     (path / "references.txt").write_text((answer.get("references") or "") + "\n")
     for key, text in sorted((answer.get("artifacts") or {}).items()):
         (path / f"{key}.md").write_text(str(text) + "\n")
+    redact(path)
     print(name, "fetched:", data.get("status"), len(answer.get("formatted_answer") or ""), "chars")
 
 

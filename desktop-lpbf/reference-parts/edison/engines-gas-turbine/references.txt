@@ -1,0 +1,37 @@
+1. (tepylo2019laser‐basedadditivemanufacturing pages 27-31): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+2. (wegrzyn2022theuseof pages 6-9): N Węgrzyn. The use of additive manufacturing for production of commercial airplane power plants components: a review. Unknown journal, 2022.
+
+3. (srinivasan2022recentadvancesin pages 3-4): Dheepa Srinivasan and Kiruthika Ananth. Recent advances in alloy development for metal additive manufacturing in gas turbine/aerospace applications: a review. Journal of the Indian Institute of Science, 102:311-349, Jan 2022. URL: https://doi.org/10.1007/s41745-022-00290-4, doi:10.1007/s41745-022-00290-4. This article has 99 citations.
+
+4. (marcano2019additivemanufacturingfor pages 15-19): CLF Marcano. Additive manufacturing for aerospace applications. Unknown journal, 2019.
+
+5. (subeshan2024metaladditivemanufacturing pages 11-13): Balakrishnan Subeshan, Zaara Ali, and Eylem Asmatulu. Metal additive manufacturing in space and aerospace exploration: current processes, material selection and challenges. Journal of Engineering and Applied Sciences, 11:35, Jan 2024. URL: https://doi.org/10.5455/jeas.2024021104, doi:10.5455/jeas.2024021104. This article has 30 citations.
+
+6. (fu2022actualstateoftheartof pages 29-31): Zongwen Fu and Carolin Körner. Actual state-of-the-art of electron beam powder bed fusion. European Journal of Materials, 2:54-116, Apr 2022. URL: https://doi.org/10.1080/26889277.2022.2040342, doi:10.1080/26889277.2022.2040342. This article has 186 citations.
+
+7. (sinha2022areviewon pages 14-17): Ayush Sinha, Biswajit Swain, Asit Behera, Priyabrata Mallick, Saswat Kumar Samal, H. M. Vishwanatha, and Ajit Behera. A review on the processing of aero-turbine blade using 3d print techniques. Journal of Manufacturing and Materials Processing, 6:16, Jan 2022. URL: https://doi.org/10.3390/jmmp6010016, doi:10.3390/jmmp6010016. This article has 142 citations.
+
+8. (baudana2018γtitaniumaluminidealloys pages 64-70): G Baudana. Γ-titanium aluminide alloys for aircraft and automotive engine components applications processed by electron beam melting. Unknown journal, 2018.
+
+9. (boretti2026metaladditivemanufacturing pages 10-11): Alberto Boretti. Metal additive manufacturing for unmanned aerial vehicle propulsion: a narrative review of recent advances in gas turbine systems. Frontiers in Materials, Aug 2026. URL: https://doi.org/10.3389/fmats.2026.1910551, doi:10.3389/fmats.2026.1910551. This article has 1 citations.
+
+10. (bihlman2020amethodologyto pages 42-47): William Bihlman. A methodology to predict the impact of additive manufacturing on the aerospace supply chain. ArXiv, Apr 2020. URL: https://doi.org/10.25394/pgs.12168255.v1, doi:10.25394/pgs.12168255.v1. This article has 3 citations.
+
+11. (grilli2021criticalrawmaterials pages 14-16): Maria Luisa Grilli, Daniele Valerini, Anca Elena Slobozeanu, Bogdan O. Postolnyi, Sebastian Balos, Antonella Rizzo, and Radu Robert Piticescu. Critical raw materials saving by protective coatings under extreme conditions: a review of last trends in alloys and coatings for aerospace engine applications. Materials, 14:1656, Mar 2021. URL: https://doi.org/10.3390/ma14071656, doi:10.3390/ma14071656. This article has 129 citations.
+
+12. (tepylo2019laser‐basedadditivemanufacturing pages 31-35): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+13. (li2020recentadvancesin pages 1-4): Dongjian(Don) Li and Vasisht Venkatesh. Recent advances in titanium technology in the united states. MATEC Web of Conferences, 321:01007, Jan 2020. URL: https://doi.org/10.1051/matecconf/202032101007, doi:10.1051/matecconf/202032101007. This article has 1 citations.
+
+14. (zhang2019metaladditivemanufacturing pages 1-4): Xi Zhang and Enquan Liang. Metal additive manufacturing in aircraft: current application, opportunities and challenges. IOP Conference Series: Materials Science and Engineering, 493:012032, Mar 2019. URL: https://doi.org/10.1088/1757-899x/493/1/012032, doi:10.1088/1757-899x/493/1/012032. This article has 64 citations.
+
+15. (yusuf2019reviewtheimpact pages 8-10): Shahir Mohd Yusuf, Samuel Cutler, and Nong Gao. Review: the impact of metal additive manufacturing on the aerospace industry. Metals, 9:1286, Nov 2019. URL: https://doi.org/10.3390/met9121286, doi:10.3390/met9121286. This article has 450 citations.
+
+16. (ahmed2026additivemanufacturingin pages 21-23): Juraij Ahmed. Additive manufacturing in rocket propulsion systems: a literature review. The Aeronautical Journal, pages 1-30, Sep 2026. URL: https://doi.org/10.1017/aer.2026.10229, doi:10.1017/aer.2026.10229. This article has 1 citations.
+
+17. (ribeiro2022thermoelasticmodellingof pages 11-15): M dos Santos Ribeiro. Thermoelastic modelling of additive manufacturing by selective laser melting. Unknown journal, 2022.
+
+18. (bunck2023resourceefficientmanufacturingtechnology pages 2-4): Matthias Bünck, Roland Salber, and Todor Stoyanov. Resource-efficient manufacturing technology for titanium aluminide aerospace components. Transactions of the Indian National Academy of Engineering, 9:141-154, Nov 2023. URL: https://doi.org/10.1007/s41403-023-00436-5, doi:10.1007/s41403-023-00436-5. This article has 11 citations.
+
+19. (levine2024providingarigorous pages 2-4): Lyle Levine, Brandon Lane, Edward Glaessgen, and Michael Gorelik. Providing a rigorous benchmark measurement foundation for modeling-informed qualification and certification of metal additive manufactured components. JOM, 76:1897-1904, Feb 2024. URL: https://doi.org/10.1007/s11837-024-06388-7, doi:10.1007/s11837-024-06388-7. This article has 11 citations and is from a peer-reviewed journal.
