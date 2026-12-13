@@ -1,11 +1,12 @@
 slug: mtu-pw1100g-lpt-borescope-boss
-part: MTU PW1100G LPT borescope boss (envelope reconstruction)
+part: MTU PW1100G-JM LPT borescope boss, SLM nickel alloy (shape from the published photo, size assumed)
 catalog_id: mtu-pw1100g-lpt-borescope-boss
-generated_utc: '2026-12-13T03:47:13Z'
+generated_utc: '2026-12-13T08:55:19Z'
 fidelity:
   grade: D
-  reason: the press article names only the part, its alloy family and that it sits on the PW1100G LPT; no dimensions
-    or photos with scale are public. A plausible boss on a curved case patch.
+  reason: the topology follows the photo of the printed boss in S2 (threaded bore in a round collar with a notch,
+    faceted body, rear spigot, two flat arms with slotted holes), but no size is published and the photo has no
+    scale object; it is scaled from an assumed 7/8 in borescope-plug thread, so every size is an estimate.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -17,111 +18,155 @@ sources:
     date: '2016'
     url: https://www.metal-am.com/articles/mtu-produces-airbus-a320neo-borescope-bosses-with-3d-printing/
     license: copyrighted, cited only
-    used_for: first turbine with AM borescope bosses; nickel-based alloy
+    used_for: first turbine with AM borescope bosses; nickel-based alloy; EOS machines (page refuses the runner)
+  S2:
+    title: P&W to deliver first entry-into-service jet engine parts produced by AM
+    org: 3DPrint.com
+    date: 2015-04
+    url: https://3dprint.com/55492/pratt-whitney-jet-engine-parts/
+    license: copyrighted, cited only
+    used_for: 'photo of the printed PW1100G-JM borescope boss (file AM_MTU_Borescope_Boss_PW1100G-JM.jpg): the shape;
+      the LPT case gets borescope bosses for inspecting the case and blading; made by SLM (private copy, not committed)'
 dimensions:
-  case_radius:
-    value: 450.0
+  thread:
+    value: 22.2
     unit: mm
-    source: 'est.: LPT case of a PW1100G-class geared turbofan, about 0.9 m diameter'
-    uncertainty: +-100 mm
-  case_wall:
-    value: 3.0
+    source: 'est.: assumed 7/8 in UNJ borescope-plug thread (the scale reference; not published)'
+    uncertainty: unknown (+-30 %)
+  collar_dia:
+    value: 38.5
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-1 mm
-  patch_arc:
-    value: 70.0
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): front collar
+      about 170 px across'
+    uncertainty: +-30 %
+  collar_len:
+    value: 8.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-    note: the boss sits on a short arc of the case
-  patch_len:
-    value: 60.0
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): machined
+      front ring'
+    uncertainty: +-3 mm
+  notch_w:
+    value: 6.8
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  boss_dia:
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): anti-rotation
+      notch in the collar''s right lobe'
+    uncertainty: +-40 %
+  body_af:
     value: 34.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-8 mm
-  boss_h:
-    value: 20.0
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): faceted
+      body across flats'
+    uncertainty: +-30 %
+  body_len:
+    value: 30.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: +-6 mm
-  port_dia:
-    value: 11.0
+    source: 'est.: collar face to arm plane along the axis (foreshortened in S2''s photo)'
+    uncertainty: +-10 mm
+  thread_depth:
+    value: 16.0
     unit: mm
-    source: 'est.: borescope ports are commonly 8-12 mm'
-    uncertainty: +-3 mm
-  thread_relief:
+    source: 'est.: threaded length'
+    uncertainty: +-5 mm
+  port:
     value: 14.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  rib_count:
-    value: 4
-    unit: count
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
-  rib_t:
-    value: 1.5
+    source: 'est.: through port for the borescope behind the thread'
+    uncertainty: +-4 mm
+  spigot_dia:
+    value: 20.4
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): rear spigot
+      about 90 px across'
+    uncertainty: +-30 %
+  spigot_len:
+    value: 8.0
+    unit: mm
+    source: 'est.: spigot into the case hole'
+    uncertainty: +-4 mm
+  arm_t:
+    value: 2.7
+    unit: mm
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): flat arms
+      about 12 px thick'
+    uncertainty: +-1 mm
+  arm_w:
+    value: 13.6
+    unit: mm
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): arm end
+      lobes about 60 px tall'
+    uncertainty: +-30 %
+  span:
+    value: 106
+    unit: mm
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): arm end
+      to arm end about 470 px'
+    uncertainty: +-30 %
+  slot_l:
+    value: 19.3
+    unit: mm
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): obround
+      bolt slots about 85 px long'
+    uncertainty: +-30 %
+  slot_w:
+    value: 8.6
+    unit: mm
+    source: 'est.: S2 photo scaled from an assumed 7/8 in (22.2 mm) borescope-plug thread (0.23 mm/px): and 38 px
+      wide'
+    uncertainty: +-30 %
 plausible_features:
-- boss diameter and height, port size, stiffening ribs, case radius and wall
-- plug-thread relief
+- the scale (the thread size is assumed)
+- body length along the axis and the arm plane position (foreshortened in the photo)
+- the hidden back and underside; the thread drawn as a plain minor-diameter bore
+- the right arm's dog-leg drawn in plane (it may also step along the axis)
 pins_down:
-- a boss that carries a borescope port on the LPT case; AM nickel alloy
+- 'a separate bolt-on boss, not part of the case: threaded borescope bore in a round collar with an anti-rotation
+  notch, faceted body, rear spigot into the case hole, two thin arms with slotted bolt holes (S2 photo)'
+- SLM nickel alloy on EOS machines for the PW1100G-JM LPT case (S1, S2)
 still_guessed:
-- all dimensions
-- alloy grade
-- how the boss attaches to the case (welded or printed on)
+- all dimensions (scaled from an assumed thread)
+- arm angles and the bolt pattern on the case
 model:
   bbox_mm:
-  - 24.658
-  - 70.502
-  - 60.502
-  volume_mm3: 18552.1
+  - 119.598
+  - 39.3
+  - 38.0
+  volume_mm3: 28492.7
   valid_solid: true
   mass_g_in_original_material: null
-  mass_g_in_AlSi10Mg: 49.5
-  stl_triangles: 1152
+  mass_g_in_AlSi10Mg: 76.1
+  stl_triangles: 1906
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.4515
-      up_axis: x
+      scale: 0.2895
+      up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 70.0
-      - 60.0
-      height_mm: 24.36
+      - 119.6
+      - 39.3
+      height_mm: 38.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.3883
-      up_axis: x
-      footprint_dia_mm: 92.2
-      height_mm: 24.36
+      scale: 0.2993
+      up_axis: y
+      footprint_dia_mm: 119.63
+      height_mm: 39.3
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.25
-      up_axis: z
-      footprint_dia_mm: 70.01
-      height_mm: 60.0
+      scale: 0.1739
+      up_axis: y
+      footprint_dia_mm: 119.63
+      height_mm: 39.3
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
-  best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.4515
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2993
   fine_features:
   - none flagged
-  verdict: does not fit full size; best is 0.452x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  verdict: does not fit full size; best is 0.299x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: mtu-pw1100g-lpt-borescope-boss.step
   stl: mtu-pw1100g-lpt-borescope-boss.stl
   render: render.png
-section_suggestion: the whole boss and case patch fits the T3 plate at full size (about 70 x 60 mm, 23 mm tall;
-  lay on its side or scale to 0.45)
+section_suggestion: the collar with 10 mm of the faceted body (the thread bore and notch) at full size on D40

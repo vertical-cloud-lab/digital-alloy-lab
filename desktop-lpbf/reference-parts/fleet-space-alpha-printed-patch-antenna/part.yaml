@@ -1,11 +1,13 @@
 slug: fleet-space-alpha-printed-patch-antenna
 part: Fleet Space Alpha satellite RF patch antenna (LPBF AlSi10Mg / Al6061-RAM2, DMP Flex 350, 2022)
 catalog_id: fleet-space-alpha-printed-patch-antenna
-generated_utc: '2026-12-13T07:27:01Z'
+generated_utc: '2026-12-13T08:51:24Z'
 fidelity:
   grade: D
-  reason: S1 gives the alloys, machine, batch size and count per satellite but no dimension or band; the size comes
-    from fitting 55 parts on the build plate and the shape is a plausible one-piece air patch.
+  reason: The face (a square tile with a four-tier stepped cavity and a center feed hole) and its proportions come
+    from 3D Systems' photo, and the 8 x 8 panel from Fleet's mock-up photo (S1); the size is scaled from a person
+    beside the mock-up (about +-20 %) and the cavity depth from an assumed wall angle, so the absolute size is still
+    an estimate. No dimension or band is published.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -16,8 +18,10 @@ sources:
     org: 3D Printing Industry
     date: '2022-07-22'
     url: https://3dprintingindustry.com/news/3d-systems-and-fleet-space-partner-to-3d-print-patch-antennas-for-satellites-212708/
-    license: copyrighted, cited only
-    used_for: alloys, DMP Flex 350, 55 per build, up to 64 per satellite; geometry only possible by AM
+    license: copyrighted, cited only (photos used for proportions, copies in the private cache)
+    used_for: alloys, DMP Flex 350, 55 per build, up to 64 per satellite; geometry only possible by AM; 3D Systems'
+      photo of one antenna's face (stepped square cavity, center hole) and Fleet Space's photo of the Alpha mock-up
+      (8 x 8 panel of these tiles, two people beside it)
   S2:
     title: Constellation of world's first fully 3D printed smallsats to be developed and launched by Fleet Space
     org: SatNews
@@ -26,115 +30,112 @@ sources:
     license: copyrighted, cited only
     used_for: Alpha program context
 dimensions:
-  plate:
-    value: 275.0
+  side:
+    value: 50.0
     unit: mm
-    source: DMP Flex 350 build plate, 275 x 275 mm (machine spec, est. that S1's batch used the full plate)
-    uncertainty: +-0 / plate size
-  pitch:
-    value: 34.4
+    source: 'est.: S1 mock-up photo, 8 x 8 tiles on a panel about 230 px across, scaled by the man beside it (head
+      about 85 px for 15 cm, shoulders 255 px for 46 cm: about 1.8 mm/px), so about 52 mm a tile; also fits 55 per
+      build standing on edge, 11 x 5 on the 275 mm plate'
+    uncertainty: +-10 mm
+  aperture:
+    value: 47.5
     unit: mm
-    source: 'derived: 55 parts per plate (S1) on an 8 x 8 grid with spacing'
-    uncertainty: +-20 %
-  ground:
-    value: 34.0
+    source: 'S1 3D Systems photo: cavity opening 616 px of the 648 px face (ratio), scaled to the estimated side'
+    uncertainty: +-3 %
+  tier2:
+    value: 30.5
     unit: mm
-    source: 'est.: ground plate side, pitch minus clearance for supports'
-    uncertainty: +-6 mm
-  ground_t:
-    value: 1.5
+    source: 'S1 3D Systems photo: second square 395 px (ratio)'
+    uncertainty: +-3 %
+  tier3:
+    value: 20.1
     unit: mm
-    source: est.
-    uncertainty: +-0.5 mm
-  patch:
-    value: 24.0
+    source: 'S1 3D Systems photo: third square 260 px (ratio)'
+    uncertainty: +-3 %
+  tier4:
+    value: 9.9
     unit: mm
-    source: 'est.: radiating patch side (about half a wavelength near 6 GHz in air; band not published)'
-    uncertainty: +-8 mm
-  patch_t:
-    value: 1.0
-    unit: mm
-    source: est.
-    uncertainty: +-0.4 mm
-  gap:
-    value: 4.0
-    unit: mm
-    source: 'est.: air gap between patch and ground'
-    uncertainty: +-2 mm
-  post:
-    value: 3.0
-    unit: mm
-    source: 'est.: center grounding post'
-    uncertainty: +-1 mm
-  feed_pin:
-    value: 1.3
-    unit: mm
-    source: 'est.: probe feed pin (SMA center-conductor class)'
-    uncertainty: +-0.3 mm
+    source: 'S1 3D Systems photo: innermost square 128 px (ratio)'
+    uncertainty: +-5 %
   feed_hole:
-    value: 4.1
+    value: 1.8
     unit: mm
-    source: 'est.: clearance hole in the ground for the floating feed pin (SMA dielectric bore class)'
-    uncertainty: +-0.5 mm
-  mount_hole:
-    value: 2.2
+    source: 'S1 3D Systems photo: center hole 23 px (ratio); probe feed from the back'
+    uncertainty: +-0.4 mm
+  walls:
+    value: 3.2
     unit: mm
-    source: 'est.: four M2 clearance holes'
-    uncertainty: +-0.3 mm
+    source: 'S1 3D Systems photo: steep (layer-striated) strip of the outer tier, 33 px on the left side and 50
+      px on the top side (the tilt of the camera), mean 41 px; inner tiers 20, 13 and 23 px'
+    uncertainty: +-30 %
+  wall_angle:
+    value: 60.0
+    unit: deg
+    source: 'est.: steep walls drawn at 60 deg from the face; sets the depth, which the photo does not show'
+    uncertainty: +-15
+  floor:
+    value: 2.0
+    unit: mm
+    source: 'est.: floor under the innermost recess'
+    uncertainty: +-1 mm
 plausible_features:
-- 'the whole shape: ground plate, center post, air-gap patch and a floating probe pin through a clearance hole'
-- every dimension (sized from 55 per plate)
-- operating band (about 6 GHz assumed)
+- the size (about 50 mm square, from a person in the mock-up photo)
+- the cavity depth (steep walls drawn at 60 deg; one top-down photo cannot show depth)
+- a recessed cavity rather than a raised pyramid (read from the parallax of the walls in the photo)
+- the back face (not shown; drawn flat)
+- operating band (not published)
 pins_down:
 - printed in AlSi10Mg or Al6061-RAM2 on a DMP Flex 350, 55 per build, up to 64 per satellite (S1)
+- 'the face: square tile, narrow rim, four nested square tiers with a center feed hole (S1 3D Systems photo, proportions
+  within a few percent)'
+- an 8 x 8 panel of these tiles on the Alpha mock-up (S1)
 - a geometry that only AM can make (S1)
 still_guessed:
-- size and band
-- feed arrangement
-- mounting
+- absolute size and depth
+- band
+- back face, connector and mounting
 model:
   bbox_mm:
-  - 34.0
-  - 34.0
-  - 8.5
-  volume_mm3: 2305.6
+  - 50.0
+  - 50.0
+  - 14.96
+  volume_mm3: 23526.3
   valid_solid: true
-  mass_g_in_original_material: 6.2
-  mass_g_in_AlSi10Mg: 6.2
-  stl_triangles: 2400
+  mass_g_in_original_material: 62.8
+  mass_g_in_AlSi10Mg: 62.8
+  stl_triangles: 440
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 1.2941
+      scale: 0.7353
       up_axis: z
       turn_deg: 0.0
       footprint_mm:
-      - 34.0
-      - 34.0
-      height_mm: 8.5
-      fits_full_size: true
+      - 50.0
+      - 50.0
+      height_mm: 14.96
+      fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.7445
+      scale: 0.5063
       up_axis: z
-      footprint_dia_mm: 48.08
-      height_mm: 8.5
+      footprint_dia_mm: 70.71
+      height_mm: 14.96
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.4412
+      scale: 0.3
       up_axis: x
-      footprint_dia_mm: 34.03
-      height_mm: 34.0
+      footprint_dia_mm: 52.19
+      height_mm: 50.0
       fits_full_size: false
   margin_mm: 2.0
-  fits_full_size_on:
-  - T3 (112 x 51 mm, 11 mm tall)
+  fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 1.0
+  best_scale: 0.7353
   fine_features:
   - none flagged
-  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall)
+  verdict: does not fit full size; best is 0.735x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: fleet-space-alpha-printed-patch-antenna.step
   stl: fleet-space-alpha-printed-patch-antenna.stl
   render: render.png
-section_suggestion: the whole antenna full size (34 x 34 x 8.5 mm) on the T3 plate
+section_suggestion: a 25 mm strip through the center (50 x 25 mm), the face side 11 mm deep, on the T3 plate

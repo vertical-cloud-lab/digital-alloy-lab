@@ -42,10 +42,11 @@ zl = v('curve_low') * H
 top_x = -v('top_w') * W
 
 
-def outline(wp):
-    """Aisle edge at x = 0, outboard edge at x = -W, floor at z = 0 (XZ workplane: local y is global z)."""
-    return (wp.moveTo(0, 0).lineTo(0, H).lineTo(top_x, H)
-            .threePointArc((-cm[0] * W, cm[1] * H), (-W, zl)).lineTo(-W, 0).close())
+def outline(wp, e=0.0):
+    """Aisle edge at x = 0, outboard edge at x = -W, floor at z = 0 (XZ workplane: local y is global z);
+    e > 0 gives the same outline inset by about e (the rim's inner edge)."""
+    return (wp.moveTo(-e, e).lineTo(-e, H - e).lineTo(top_x + 0.4 * e, H - e)
+            .threePointArc((-cm[0] * W + e, cm[1] * H), (-W + e, zl)).lineTo(-W + e, e).close())
 
 
 def xz(y0):
@@ -53,7 +54,7 @@ def xz(y0):
 
 
 outer = outline(xz(Dp / 2)).extrude(Dp)                    # y from -Dp/2 to +Dp/2
-inner = outline(xz(Dp / 2 + 1)).offset2D(-rw).extrude(Dp + 2)
+inner = outline(xz(Dp / 2 + 1), rw).extrude(Dp + 2)
 frame = outer.cut(inner)
 zb = v('seat_beam_z') * H
 beam = cq.Workplane("XY").box(W + 10, Dp, float(v('beam_h'))).translate((-W / 2, 0, zb)).intersect(outer)

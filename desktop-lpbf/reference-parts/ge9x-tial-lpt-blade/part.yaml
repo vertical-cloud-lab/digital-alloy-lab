@@ -1,11 +1,13 @@
 slug: ge9x-tial-lpt-blade
 part: GE9X titanium-aluminide LPT blade (stated length, plausible airfoil)
 catalog_id: ge9x-tial-lpt-blade
-generated_utc: '2026-12-13T03:51:28Z'
+generated_utc: '2026-12-13T08:58:11Z'
 fidelity:
   grade: D
-  reason: only the length (about 40 cm, secondary) and the process and material are public; airfoil sections, twist,
-    root and shroud are plausible (C for the length, D for the rest).
+  reason: the 40 cm length is stated by GE (S5); the chord, platform and tip-shroud lengths are scaled to it from
+    a GE photo of Avio's printed blades for four engines (S2), but which blade is the GE9X's is not stated and the
+    phone in the photo would make the two largest 413-455 mm, so only proportions are used; airfoil sections, twist,
+    root and platform width are plausible.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: EBM
@@ -21,34 +23,44 @@ sources:
   S2:
     title: This electron gun builds jet engines
     org: GE Reports
-    date: '2018'
+    date: '2014'
     url: https://www.ge.com/news/reports/this-electron-gun-builds-jet-engines
     license: copyrighted, cited only
-    used_for: TiAl LPT blades by EBM (text only)
+    used_for: TiAl LPT blades by EBM; photo 'Avio 3D-printed LPT blades for the LEAP, GEnx, GE90 and GE9X jet engines'
+      (four blades and a BlackBerry Curve-type phone), read for the chord, platform and shroud proportions
   S3:
     title: Secondary press reports of blade length
     org: press (per catalog)
     date: '2018'
     url: see catalog row
     license: copyrighted, cited only
-    used_for: blades about 40 cm long
+    used_for: blades about 40 cm long (superseded by S5)
+  S5:
+    title: 'Adding it up: this factory is 3D printing arm-sized metal parts for the world''s largest jet engine'
+    org: GE Reports
+    date: '2019'
+    url: https://www.ge.com/news/reports/adding-it-up-this-factory-is-3d-printing-arm-sized-metal-parts-for-the-worlds-largest-jet-engine/
+    license: copyrighted, cited only
+    used_for: Cameri's Arcam printers each build 'several of the 40-centimeter-long blades at once'; 'arm-sized'
+      GE9X blades (read directly 2026-12-13)
 dimensions:
   length:
     value: 400.0
     unit: mm
-    source: S3 (about 40 cm, secondary press), taken as root platform to tip
-    uncertainty: +-50 mm
-  root_chord:
-    value: 55.0
-    unit: mm
-    source: 'est.: scaled for a late-stage LPT blade of that length'
-    uncertainty: +-15 mm
-  tip_chord:
-    value: 80.0
-    unit: mm
-    source: 'est.: plausible for this part type, not published'
+    source: 'S5 (stated: ''40-centimeter-long blades''), taken as root to tip-shroud top'
     uncertainty: +-20 mm
-    note: late-stage LPT blades widen with radius
+  root_chord:
+    value: 82.0
+    unit: mm
+    source: 'S2 photo: projected airfoil width just above the platform, 0.19-0.22 of the length on the two largest
+      blades, at S5''s 40 cm (a projected width, so a lower bound)'
+    uncertainty: +-15 %
+  tip_chord:
+    value: 90.0
+    unit: mm
+    source: 'S2 photo: projected width below the tip shroud, 0.21-0.24 of the length, at 40 cm'
+    uncertainty: +-15 %
+    note: the photo shows the airfoil nearly parallel-sided, slightly wider at the tip
   root_t_ratio:
     value: 0.14
     unit: '-'
@@ -76,10 +88,10 @@ dimensions:
     uncertainty: +-10 deg
     note: stagger relative to the axial direction, root to tip
   platform_l:
-    value: 60.0
+    value: 130.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
+    source: 'S2 photo: the largest blade''s platform is 107 px of 325 px, at 40 cm'
+    uncertainty: +-25 %
   platform_w:
     value: 50.0
     unit: mm
@@ -106,10 +118,10 @@ dimensions:
     source: 'est.: plausible for this part type, not published'
     uncertainty: unknown
   shroud_l:
-    value: 40.0
+    value: 130.0
     unit: mm
-    source: 'est.: plausible for this part type, not published'
-    uncertainty: unknown
+    source: 'S2 photo: the largest blade''s tip shroud (with two seal fins) is 106 px of 325 px, at 40 cm'
+    uncertainty: +-25 %
   shroud_t:
     value: 3.5
     unit: mm
@@ -121,12 +133,15 @@ dimensions:
     source: plausible loft sections
     uncertainty: '-'
 plausible_features:
-- six lofted cambered sections with chord 55 to 80 mm, thickness ratio 14 to 7 %, stagger 20 to 48 deg
+- six lofted cambered sections (chord 82 to 90 mm from the photo; thickness ratio 14 to 7 %, stagger 20 to 48 deg
+  assumed)
 - fir-tree root, platform and tip shroud (sizes and the 3 serrations)
 - the blade is solid (real LPT blades may be hollow)
 pins_down:
-- about 40 cm overall length
+- 40 cm length (S5)
 - TiAl by EBM, GE9X low-pressure turbine
+- a nearly parallel-sided airfoil about 0.2 of the length wide, with a platform and a two-fin tip shroud each about
+  a third of the length long (S2 photo)
 still_guessed:
 - airfoil family, chord, twist and stagger
 - root form
@@ -134,46 +149,46 @@ still_guessed:
 - which of the LPT stages this is
 model:
   bbox_mm:
-  - 60.881
-  - 59.576
-  - 400.013
-  volume_mm3: 172092.0
+  - 130.0
+  - 66.883
+  - 400.0
+  volume_mm3: 264985.2
   valid_solid: true
-  mass_g_in_original_material: 671.2
-  mass_g_in_AlSi10Mg: 459.5
-  stl_triangles: 786
+  mass_g_in_original_material: 1033.4
+  mass_g_in_AlSi10Mg: 707.5
+  stl_triangles: 788
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.185
+      scale: 0.1645
       up_axis: y
-      turn_deg: 57.0
+      turn_deg: 63.0
       footprint_mm:
-      - 353.99
-      - 252.38
-      height_mm: 59.45
+      - 392.27
+      - 281.54
+      height_mm: 66.88
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.0892
-      up_axis: y
-      footprint_dia_mm: 401.49
-      height_mm: 59.45
+      scale: 0.089
+      up_axis: x
+      footprint_dia_mm: 402.05
+      height_mm: 130.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.0518
-      up_axis: y
-      footprint_dia_mm: 401.49
-      height_mm: 59.45
+      scale: 0.0517
+      up_axis: x
+      footprint_dia_mm: 402.05
+      height_mm: 130.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: T3 (112 x 51 mm, 11 mm tall)
-  best_scale: 0.185
+  best_scale: 0.1645
   fine_features:
-  - 'smallest wall 0.185 mm at 0.185 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
-  verdict: does not fit full size; best is 0.185x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+  - 'smallest wall 0.165 mm at 0.165 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.165x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
 files:
   step: ge9x-tial-lpt-blade.step
   stl: ge9x-tial-lpt-blade.stl
   render: render.png
-section_suggestion: a 10 mm-tall mid-span slice of the airfoil (about 70 x 10 mm) at full size on the T3 plate
+section_suggestion: a 10 mm-tall mid-span slice of the airfoil (about 86 x 10 mm) at full size on the T3 plate
