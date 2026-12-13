@@ -44,6 +44,24 @@ T3_FIRST_EXTRA = {"FT-1 re-commission": (2, 4), "FT-1 FIRST COUPONS": (3, 6)}   
 T3_AFTER_TASKS = ["FT-1T3 bed in, 86 L/min commissioning", "FT-1 FIRST BARS"]
 CUBE_TASKS = ["FT-1 -> FT-1V transfer", "FT-1V leak check and pump-purge", "FT-1V FIRST COUPONS (< 100 ppm)"]
 RUSH_ARRIVE = (3, 4)       # OSH Cut Priority Rush ships Dec 15 against Standard's Dec 17 (lean/oshcut/lean_carts.csv)
+if ftlib.OSH_PICKUP:       # picked up in Spanish Fork on the ship day (the synthesis): Tue Dec 15, or the next morning
+    RUSH_ARRIVE = (LC.wd(__import__("datetime").date(2026, 12, 15)), LC.wd(__import__("datetime").date(2026, 12, 15)) + 1)
+if ftlib.RECUT:
+    RUSH_ARRIVE = (RUSH_ARRIVE[0] + ftlib.RECUT_ADD[0], RUSH_ARRIVE[1] + ftlib.RECUT_ADD[1])
+
+# The control cabinet's build (controls run, issue 392: hours.py, staged build; schedule.py at 2 people, 6 h a day).
+# Neither the fast track's network nor lean_cost has a task for it; "S2 interlocks wired and proven" covers only the
+# safety chain. FT-0's part (heaters, O2, gas, 30 % of the I/O) holds FT-0's purge and heat; the rest holds FT-1's
+# re-commission. Hours low / expected / high (estimates).
+CAB_H = dict(ft0=(25.0, 38.0, 63.8), rest=(24.8, 44.2, 74.8))
+CAB_PEOPLE, CAB_H_PER_DAY = int(__import__("os").environ.get("FRONT_CAB_PEOPLE", "2")), 6.0
+FAC_COOL = "Facilities: the water-cooled laser's cooling (loop tie-in or chiller circuit)"
+CAB_T0 = "cabinet wired: heaters, O2, gas (controls run)"
+CAB_T1 = "the rest of the cabinet (controls run)"
+CAB_SRC = ("desktop-lpbf/pareto/controls/hours.py and schedule.py (staged build, 2 people at 6 h a day; "
+           "out/controls-schedule.json crew_sensitivity)")
+CAB_LINES = {"C6": CAB_T0, "C6b": CAB_T0, "C2": CAB_T0, "C3": CAB_T0, "H2b": CAB_T0,     # the build starts when its
+             "C5a": CAB_T1, "C5b": CAB_T1, "H5": CAB_T1}                                 # parts are in
 RUSH_USD = {"v1": 1491.84 - 1028.84, "v2": 1646.60 - 1135.59}
 
 
@@ -75,8 +93,11 @@ def lv(d, var):
 # ---- lines --------------------------------------------------------------------------------------------------------
 def lines_for(d):
     L = copy.deepcopy(BASE["bought"])
+    air = lv(d, "laser").meta["cooling"] == "air"
     for var in S.ORDER:
         if var == "family" or d.get(var) in (None, "na"):
+            continue
+        if var == "cooling" and air:            # an air-cooled laser's recirculator comes with its laser level
             continue
         x = lv(d, var)
         if x.remove:
@@ -91,6 +112,8 @@ def lines_for(d):
         ln.setdefault("freight", tuple(LC.FREIGHT.get(ln["id"], (0.0, 0.0))))
     # the powder-handling line holds FT-1's powder layers (the glove bag or box is needed before any powder goes in)
     for ln in L:
+        if ln["id"] in CAB_LINES and ln["stage"] != "FT-1T3":
+            ln["gate"] = CAB_LINES[ln["id"]]
         if ln["id"] in ("GB1", "GBX"):
             ln["gate"] = "FT-1 powder layers: dose, spread, pads"
         if d.get("bed") == "t3" and (ln["gate"] in T3_AFTER_TASKS or ln["stage"] == "FT-1T3"):
@@ -175,15 +198,34 @@ def task_patch(d, t3pieces_wd=None, cube_wd=None):
         if cube:
             n = "cube frame and plates arrive (PO)"
             t[n] = (t[n][0], [], "ordered on day 0 (this design)", t[n][3])
+            # an outside vendor's arrival from day 0, alongside the frame's. Xometry's quote prices the top and bottom
+            # plates (MK-13, MK-14) in its own 6061; if they must be cut from Ideal Vacuum's P108171 blanks, as their
+            # drawing says, they wait on E2 instead (no cube design is on the front; review of 2026-12-12)
             if cube_wd is not None:
-                t["cube plates machined"] = (tuple(cube_wd), ["cube frame and plates arrive (PO)"],
-                                             "cube pieces outside (Xometry), fitted", "FT-1V")
+                t["cube plates machined"] = (tuple(cube_wd), [], "cube pieces outside (Xometry), in hand", "FT-1V")
+                tr = "FT-1 -> FT-1V transfer"
+                t[tr] = (t[tr][0], t[tr][1] + ["cube frame and plates arrive (PO)"], t[tr][2], t[tr][3])
         for n in list(t):
             if n in scale and n in t:
                 (a, b), deps, bb, st = t[n]
                 t[n] = ((a * k, b * k), deps, bb, st)
+        if lv(d, "laser").meta["cooling"] == "water" and d.get("cooling") in S.LEVELS["cooling"]:
+            cm = lv(d, "cooling").meta
+            t[FAC_COOL] = ((cm["fac_wd"][0], cm["fac_wd"][2]), [], cm["fac_text"], "approvals")
+            dur, deps, b, st = t["S2 FULL POWER INTO THE DUMP"]
+            t["S2 FULL POWER INTO THE DUMP"] = (dur, deps + [FAC_COOL], b, st)
+        per_day = CAB_PEOPLE * CAB_H_PER_DAY
+        t[CAB_T0] = ((CAB_H["ft0"][0] / per_day, CAB_H["ft0"][2] / per_day), [], CAB_SRC, "FT-0")
+        t[CAB_T1] = ((CAB_H["rest"][0] / per_day, CAB_H["rest"][2] / per_day), [CAB_T0], CAB_SRC, "FT-1")
+        for n, c in (("FT-0 purge and heat (O2 log)", CAB_T0), ("FT-1 re-commission", CAB_T1)):
+            dur, deps, b, st = t[n]
+            t[n] = (dur, deps + [c], b, st)
         return t
     tasks_for.exp = {k: v[1] for k, v in gt.items()}
+    if lv(d, "laser").meta["cooling"] == "water" and d.get("cooling") in S.LEVELS["cooling"]:
+        tasks_for.exp[FAC_COOL] = lv(d, "cooling").meta["fac_wd"][1]
+    tasks_for.exp[CAB_T0] = CAB_H["ft0"][1] / (CAB_PEOPLE * CAB_H_PER_DAY)
+    tasks_for.exp[CAB_T1] = CAB_H["rest"][1] / (CAB_PEOPLE * CAB_H_PER_DAY)
     return tasks_for
 
 
@@ -224,8 +266,12 @@ def argon_powder(d, sched, lines):
     ap = LC.argon_powder()                               # the Ø40 bed: lean_cost's
     bed = lv(d, "bed").meta
     if d["bed"] not in ("t3", "d40_then_t3"):
-        return dict(argon=tri(*ap["argon_usd"]), powder=tri(*ap["powder_usd"]), m3=ap["total_m3"], g=ap["powder_g"],
-                    note=f"lean_cost.argon_powder(): {ap['total_m3'][0]:.0f}-{ap['total_m3'][1]:.0f} std m3")
+        dl = S.LEVELS.get("d40_gas", {}).get(d.get("d40_gas", "na"))
+        k = (dl.meta.get("lpm", 27.0) / 27.0) if dl is not None and dl.meta else 1.0   # lean_cost's 27 L/min
+        return dict(argon=tri(*[x * k for x in ap["argon_usd"]]), powder=tri(*ap["powder_usd"]),
+                    m3=tuple(x * k for x in ap["total_m3"]), g=ap["powder_g"],
+                    note=f"lean_cost.argon_powder() at 27 L/min, x {k:.2f} for the nozzle's flow: "
+                         f"{ap['total_m3'][0] * k:.0f}-{ap['total_m3'][1] * k:.0f} std m3")
     p = F.purge()[-1]
     gl = S.LEVELS.get("t3_gas", {}).get(d.get("t3_gas", "na"))
     lpm = gl.meta.get("lpm", 86.0) if gl is not None else 86.0
@@ -282,8 +328,11 @@ def subscores(d):
     basis["process"] = (f"{las['power_W']:.0f} W: {las['build_rate']:.2f} cm3/h AlSi10Mg at the 76 um spot against the "
                         f"13.65 cm3/h the head's speed allows (configurations.csv, simulated process window)")
     gl = S.LEVELS.get("t3_gas", {}).get(d.get("t3_gas", "na"))
-    if gl is not None and gl.meta.get("gas"):            # this run's SAASBO pick (bo_t3gas.py): coarse, scaled
+    if gl is not None and gl.meta.get("gas"):            # the T3 nozzle setting (gas run, or this run's SAASBO pick)
         g = gl.meta["gas"]
+    dl = S.LEVELS.get("d40_gas", {}).get(d.get("d40_gas", "na"))
+    if dl is not None and dl.meta.get("gas"):            # the Ø40 nozzle setting (gas run, mesh-checked)
+        g = dl.meta["gas"]
     ratio = g["shear_Pa"] / LIFT_PA
     if g.get("shear_hi_Pa"):
         hi_ratio = g["shear_hi_Pa"] / LIFT_PA
@@ -405,8 +454,17 @@ def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac, ext
     if rkey.endswith("_rush"):
         made = [m + RUSH_USD["v1" if var == 1 else "v2"] for m in made]
     made = [made[i] + made_extra[i] for i in range(3)]
-    rows.append(("Made parts (outside vendors)", *made, True, "lean/out/made-parts.csv; T3, Ø25 and cube pieces: "
-                 "fab/out/xometry-quotes.csv lowest tier"))
+    src = ["lean/out/made-parts.csv"]
+    if d["bed"] in ("t3", "d40_then_t3"):
+        src.append({"mix_cheap": "T3 pieces: the outsourced-parts run's cheapest quote for each piece "
+                                 "(desktop-lpbf/pareto/outsourced-parts/out/best.csv)",
+                    "mix_fast": "T3 pieces: the outsourced-parts run's fastest quote for each piece "
+                                "(desktop-lpbf/pareto/outsourced-parts/out/best.csv)",
+                    "xometry": "T3 pieces: fab/out/xometry-quotes.csv lowest tier"}.get(d.get("t3_route"),
+                                                                                      "T3 pieces in BYU's shop"))
+    if var == 1 and (d["bed"] == "d25" or d["chamber"] == "cube"):
+        src.append("Ø25 and cube pieces: fab/out/xometry-quotes.csv lowest tier")
+    rows.append(("Made parts (outside vendors)", *made, True, "; ".join(src)))
     pc, petg = LC.price("filament_pc"), LC.price("filament_petg")
     rows.append(("Filament: 1 kg PC, 1 kg PETG", pc[0] + petg[0], (pc[0] + pc[1]) / 2 + petg[0], pc[1] + petg[1], True,
                  "lean/prices.csv"))
@@ -434,7 +492,7 @@ def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac, ext
     rows.append((f"BYU shop time at ${SHOP_RATE:.0f}/h", *[h * SHOP_RATE for h in shop_h], False,
                  f"{shop_h[0]:.1f} / {shop_h[1]:.1f} / {shop_h[2]:.1f} h"))
     if INCLUDE_FACILITY:
-        rows.append(("CB 154 circuits and cabinet supplies, estimate", *fac, False, fac_note))
+        rows.append(("CB 154 circuits, estimate", *fac, False, fac_note))
     rows.extend(extra_rows)
     sub = [sum(r[i + 1] for r in rows) for i in range(3)]
     rows.append((f"Contingency, {CONTINGENCY * 100:.0f} %", *[CONTINGENCY * s_ for s_ in sub], False, "not on labor"))
@@ -447,7 +505,8 @@ def allin(d, L, sched, rkey, made_extra, shop_h, hand_h, changes_h, ap, fac, ext
            asm[1] * HOURS_A_DAY * crew + changes_h[1] + n_orders * per[1] + hand_h + extra_h]
     rows.append((f"Assembly and commissioning labor at ${LABOR_RATE:.0f}/h", *[h * LABOR_RATE for h in hrs], False,
                  f"{asm[0]:.1f}-{asm[1]:.1f} days x {HOURS_A_DAY:g} h x {crew}, {hand_h:.0f} h hand work, "
-                 f"{changes_h[0]:.0f}-{changes_h[1]:.0f} h changes, {n_orders} orders, {extra_h:.0f} h for the "
+                 f"{changes_h[0]:.0f}-{changes_h[1]:.0f} h changes, {n_orders} orders at {per[0]:g}-{per[1]:g} h "
+                 f"(lean_cost.py's allowance), {extra_h:.0f} h for the "
                  f"safety and circuit rows"))
     total = [sum(r[i + 1] for r in rows) for i in range(3)]
     return rows, total, hrs, n_orders
@@ -463,33 +522,143 @@ def _labor_tasks(d):
 
 
 
+STAGGER_WD = int(__import__("os").environ.get("FRONT_STAGGER_WD", "5"))   # a vendor's second card order goes a week
+# after its first (the week mock_orders.py puts between a vendor's stage orders; its STAGGER puts FT-1T3's own order
+# on day 10, two weeks: FRONT_STAGGER_WD=10 is that reading, a sensitivity)
+
+
+def card_rule(v, extra_usd, arr_wd):
+    """Arrival (working days) of a second set of made pieces under the order model's card rule (lean_cost: an order's
+    goods at the high price under $3,201, i.e. $3,500 with tax and $60 of shipping, go on a card; else a PO of 10-14
+    working days). A vendor that also has the route's made-part order on day 0 takes the pieces in the same order
+    if the two still fit a card; if not, the pieces go a week later as their own order (STAGGER_WD),
+    or on a PO requested on day 0 if they alone are over. Reviewer finding of 2026-12-12: the model had placed two
+    card orders with Xometry on day 0."""
+    if arr_wd is None:
+        return None
+    made = {vk: o["hi"] for vk, o in (v.get("orders") or {}).items()}
+    late = (0, 0)
+    for vk, usd in extra_usd.items():
+        if usd >= F.PO_LIMIT:
+            late = max(late, MO.PO_DAYS)
+        elif made.get(vk, 0.0) + usd >= F.PO_LIMIT:
+            late = max(late, (STAGGER_WD, STAGGER_WD))
+    return (arr_wd[0] + late[0], arr_wd[1] + late[1])
+
+
+def card_rule_text(v, extra_usd):
+    """The card rule's verdict for the BOM, per vendor: 'one order', 'a week later' or 'a PO'."""
+    made = {vk: o["hi"] for vk, o in (v.get("orders") or {}).items()}
+    out = {}
+    for vk, usd in extra_usd.items():
+        if usd >= F.PO_LIMIT:
+            out[vk] = "a PO (10-14 working days)"
+        elif vk in made and made[vk] + usd >= F.PO_LIMIT:
+            out[vk] = "its own card order a week after the made-part order"
+        elif vk in made:
+            out[vk] = "with the made-part order (one card order)"
+        else:
+            out[vk] = "card"
+    return out
+
+
 # ---- the siblings' lines (gatelink.py) ---------------------------------------------------------------------------
 def circuit_cost(d, las):
-    """(low, exp, high) USD, BYU hours and a note for the design's circuit plan plus right-sized cabinet supplies
-    (controls run's options.csv). Falls back to space.CIRCUITS if the controls rows aren't there."""
+    """(low, exp, high) USD, BYU hours and a note for the design's circuit plan (controls run's options.csv). Falls
+    back to space.CIRCUITS if the controls rows aren't there. The right-sized cabinet supplies are machine parts, a
+    row of their own (psu_row): reviewer finding of 2026-12-12, they had been counted with the facility work."""
     plan = GLK.CIRCUIT_PLANS[d.get("circuits", "A")]
     oid = plan["opt"]["120" if las["circuit"].startswith("120") else "208"]
-    usd, h, found = GLK.opt_cost("controls", [oid, GLK.PSU_RIGHT])
+    usd, h, found = GLK.opt_cost("controls", [oid])
     if oid not in found:
         c = S.CIRCUITS[las["circuit"]]["usd"]
         return list(tri(*c)), 0.0, "space.CIRCUITS (controls rows not found)"
-    if las["cooling"] == "water":                       # the chiller on a counter circuit Facilities confirms
-        usd = [usd[0], usd[1] + 250.0, usd[2] + 750.0]
-    return usd, h, (f"plan {d.get('circuits', 'A')}: {', '.join(found)} ({GLK.options('controls')[1]})"
-                    + ("; chiller receptacle, estimate" if las["cooling"] == "water" else ""))
+    # a water-cooled laser's cooling (loop or chiller with its circuit) is a line of the cooling level (#411)
+    return usd, h, f"plan {d.get('circuits', 'A')}: {', '.join(found)} ({GLK.options('controls')[1]})"
+
+
+def psu_row():
+    """The right-sized cabinet supplies (controls run's EL-PSU-RIGHT), with tax: a machine row, and its BYU hours."""
+    usd, h, found = GLK.opt_cost("controls", [GLK.PSU_RIGHT])
+    if not found:
+        return None, 0.0
+    return ((f"Cabinet power supplies, right-sized ({GLK.PSU_RIGHT}), with tax", *[u * (1 + TAX) for u in usd],
+             False, f"{GLK.options('controls')[1]} {GLK.PSU_RIGHT}"), h)
+
+
+# R-FACILITY-APART (Sterling, 2026-12-12: "CB 154 work (circuit, exhaust, argon plumbing, LSO, EHS) is a separate
+# list, outside the all-in total"): the rows that are facility or approval work, so the $35,000 test can leave them out.
+# The field evaluation is an approval of the assembled machine, counted with them (an interpretation).
+FACILITY_ROW_KEYS = ("CB 154 circuits", "CB 154 cooling work", "SAF-EXHAUST-RUN", "Field evaluation")
+
+
+def price_split(rows):
+    """(low, exp, high) of the facility and approval rows with their 10 % contingency, of the labor rows, and of the
+    sales tax, out of a design's all-in rows."""
+    fac, lab, tax = [0.0] * 3, [0.0] * 3, [0.0] * 3
+    for r in rows:
+        name = r[0]
+        if any(k in name for k in FACILITY_ROW_KEYS):
+            fac = [fac[i] + r[i + 1] * (1 + CONTINGENCY) for i in range(3)]
+        elif "labor" in name or "cabinet build" in name or "shop time" in name:
+            lab = [lab[i] + r[i + 1] for i in range(3)]
+        elif name.startswith("Sales tax"):
+            tax = [tax[i] + r[i + 1] for i in range(3)]
+    return dict(facility=tuple(fac), labor=tuple(lab), tax=tuple(tax))
+
+
+def card_orders(Lb):
+    """R-CARDS-POS: the card orders' total at the high prices with tax (for the $10,000 a card a month), and the
+    vendors on a purchase order."""
+    card, po = 0.0, set()
+    for x in Lb:
+        if x.get("later"):
+            continue
+        if x.get("channel") == "PO":
+            po.add(x["vendor"])
+        elif x.get("channel") in ("PCard", "card"):
+            card += x["hi"] * (1 + TAX)
+    return dict(card_usd=card, po_vendors=tuple(sorted(po)))
+
+
+def kit_usd(extra_s2_pairs=0):
+    """The safety kit's lines (#412, parts.csv S7-S28, and S2's extra pairs) with tax and an allowance for shipping:
+    (low, exp, high), for a bought machine, whose bill has no kit lines of its own."""
+    lo = hi = 0.0
+    for i in ftlib.KIT:
+        if not i.startswith("S"):
+            continue
+        r = S.PARTS[i]
+        q = float(r["FT1"] or 0)
+        lo, hi = lo + q * float(r["unit_low"]), hi + q * float(r["unit_high"])
+    r = S.PARTS["S2"]
+    lo, hi = lo + extra_s2_pairs * float(r["unit_low"]), hi + extra_s2_pairs * float(r["unit_high"])
+    ship = (sum(v[0] for k, v in ftlib.NEW_SHIP.items() if "OSH" not in k),
+            sum(v[1] for k, v in ftlib.NEW_SHIP.items() if "OSH" not in k))
+    t = tri(lo * (1 + TAX) + ship[0], hi * (1 + TAX) + ship[1])
+    return t
 
 
 def safety_rows(d, commercial=False):
-    """Rows for the gate's fixes, the gate baseline's items the lean FT-1 lacks, and the field evaluation."""
+    """Rows for the gate's fixes, the gate baseline's items the lean FT-1 lacks, and the field evaluation. The safety
+    kit (#412) is in an assembled design's bill (ftlib.KIT); a bought machine gets it here as one row."""
     rows, hours = [], 0.0
     src = GLK.options("safety")[1]
-    fix_ids = GLK.SAFETY_FIX_IDS if not commercial else ["SAF-SIGNS", "SAF-O2-STROBE"]
+    fix_ids = GLK.SAFETY_FIX_IDS if not commercial else ["SAF-O2-STROBE"]
+    extra_ids = [i for i in GLK.SAFETY_EXTRA_IDS if i != "SAF-BAGOUT"]
     for label, ids in (("Safety gate's fixes", fix_ids),
-                       ("Safety gate's baseline items the lean FT-1 doesn't list", GLK.SAFETY_EXTRA_IDS)):
+                       ("Safety gate's baseline items the lean FT-1 doesn't list", extra_ids)):
         usd, h, found = GLK.opt_cost("safety", ids)
         if found:
             rows.append((f"{label} ({', '.join(found)}), with tax and shipping", *usd, False, src))
             hours += h
+    if "SAF-BAGOUT" in GLK.SAFETY_EXTRA_IDS:
+        rows.append(("Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the "
+                     "scoop), estimate", *GLK.BAGOUT_LESS_SCOOP, False, src))
+        hours += GLK.options("safety")[0]["SAF-BAGOUT"]["hours"]
+    if commercial:
+        rows.append(("Safety kit (#412: parts.csv S7-S28 and four more pairs of S2), with tax and shipping",
+                     *kit_usd(extra_s2_pairs=4), False, "desktop-lpbf/fast-track/parts.csv; day0/safety-equipment.md"))
     usd, h, found = GLK.opt_cost("safety", [GLK.FIELD_EVAL_ID])
     if found:
         rows.append(("Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate", *usd, False,
@@ -512,6 +681,8 @@ def evaluate(d, detail=False):
     if d["family"] != "diy":
         return evaluate_commercial(d, detail)
     L = lines_for(d)
+    d0 = d
+    d = dict(d, _kit_missing=GLK.kit_missing([x["id"] for x in L]))      # the gate reads the kit from the bill
     rkey, rmeta = route_of(d)
     v = ROUTES[rkey]
     done = dict(v["done"])
@@ -529,7 +700,7 @@ def evaluate(d, detail=False):
         if d["t3_route"] in ("xometry", "mix_cheap", "mix_fast"):
             u = (tr["usd"][0], (tr["usd"][0] + tr["usd"][1]) / 2, tr["usd"][1])
             made_extra = [made_extra[i] + u[i] for i in range(3)]
-            t3pieces_wd = tr["arr_wd"]
+            t3pieces_wd = card_rule(v, S.T3_VENDOR_USD[d["t3_route"]], tr["arr_wd"])
         else:
             shop = [shop[i] + tr["shop_h"][i] for i in range(3)]
         hand += tr["hand_h"]
@@ -537,19 +708,20 @@ def evaluate(d, detail=False):
         usd, arr, h = S.D25_X
         if rkey.startswith("v1"):
             made_extra = [m + usd for m in made_extra]
-            done["FT-1"] = (max(done["FT-1"][0], arr), max(done["FT-1"][1], arr + 1))
+            a = card_rule(v, {"Xometry": usd}, (arr, arr + 1))
+            done["FT-1"] = (max(done["FT-1"][0], a[0]), max(done["FT-1"][1], a[1]))
         else:
             shop = [shop[i] + h[i] for i in range(3)]
     if d["chamber"] == "cube":
         usd, arr, h = S.CUBE_X
         if rkey.startswith("v1"):
             made_extra = [m + usd for m in made_extra]
-            cube_wd = (arr, arr + 1)
+            cube_wd = card_rule(v, {"Xometry": usd}, (arr, arr + 1))
         else:
             shop = [shop[i] + h[i] for i in range(3)]
     las = lv(d, "laser").meta
     for var, key in (("piston", "changes_h"), ("powder", "redraw_h"), ("window", "redraw_h"), ("frame", "hours"),
-                     ("monitoring", "hours"), ("t3_gas", "redraw_h")):
+                     ("monitoring", "hours"), ("t3_gas", "redraw_h"), ("d40_gas", "redraw_h")):
         x = S.LEVELS[var].get(d.get(var, "na"))
         h = x.meta.get(key, (0.0, 0.0)) if x is not None else (0.0, 0.0)
         changes = [changes[0] + h[0], changes[1] + h[1]]
@@ -560,9 +732,18 @@ def evaluate(d, detail=False):
     made_extra[1] = (made_extra[0] + made_extra[2]) / 2 if made_extra[1] == 0 else made_extra[1]
     sched = schedule(d, L, done, t3pieces_wd, cube_wd)
     fac, fac_h, fac_note = circuit_cost(d, las)
+    prow, p_h = psu_row()
     if d["chamber"] == "cube":
         fac = [fac[0], fac[1] + 750.0, fac[2] + 1500.0]
     srows, s_h = safety_rows(d)
+    if prow is not None:
+        srows, s_h = list(srows) + [prow], s_h + p_h
+    if INCLUDE_FACILITY and las["cooling"] == "water" and d.get("cooling") in S.LEVELS["cooling"]:
+        cm = lv(d, "cooling").meta            # #411's allowance for Facilities' side: the tie-in or the new circuit
+        if cm.get("fac_usd"):
+            a_, b_ = cm["fac_usd"]
+            srows = list(srows) + [(f"{cm['fac_row']}, estimate", a_, (a_ + b_) / 2, b_, False,
+                                    "desktop-lpbf/fast-track/cooling/README.md §4 (#411): an allowance")]
     ap = argon_powder(d, sched, L)
     shop_t = (shop[0], shop[1], shop[2])
     rows, total, hrs, n_orders = allin(d, L, sched, rkey, made_extra, shop_t, hand, changes, ap, fac,
@@ -572,15 +753,25 @@ def evaluate(d, detail=False):
     rows.insert(len(rows) - 1, (f"Used-laser risk allowance: {las['risk_text']} (p = {las['risk_p']:.2f}), estimate",
                                 *risk_usd, False, "expected value p x loss; the high end has the loss in full"))
     total = [total[i] + risk_usd[i] for i in range(3)]
+    cab = CAB_H["ft0"][0] + CAB_H["rest"][0], CAB_H["ft0"][1] + CAB_H["rest"][1], CAB_H["ft0"][2] + CAB_H["rest"][2]
+    rows.append((f"Control cabinet build at ${LABOR_RATE:.0f}/h: {cab[0]:.0f} / {cab[1]:.0f} / {cab[2]:.0f} h "
+                 "(controls run, estimate)", *[h * LABOR_RATE for h in cab], False, CAB_SRC))
+    total = [total[i] + cab[i] * LABOR_RATE for i in range(3)]
+    hrs = [hrs[i] + cab[i] for i in range(3)]
     s, basis = subscores(d)
     fs = function_score(s)
     strict, if_conf, fails, conds = gate_safety(d, las)
+    split = price_split(rows)
+    cards = card_orders(sched["Lb"])
     rw = S.RISK_WEEKS * 5
     wd = (sched["wd"][0], sched["wd"][1] + las["risk_p"] * rw, sched["wd"][2] + (rw if las["risk_p"] >= 0.1 else 0.0))
-    out = dict(design=d, safety=strict, safety_if_confirmed=if_conf, safety_fails=fails, safety_conditions=conds,
+    out = dict(design=d0, safety=strict, safety_if_confirmed=if_conf, safety_fails=fails, safety_conditions=conds,
                function=fs, sub=s, weeks=(wd[0] / 5, wd[1] / 5, wd[2] / 5), price=tuple(total),
                shop_h=shop_t, labor_h=tuple(hrs), milestone=sched["ms"],
-               date=(str(ftlib.date_of_wd(wd[0])), str(ftlib.date_of_wd(wd[1])), str(ftlib.date_of_wd(wd[2]))))
+               date=(str(ftlib.date_of_wd(wd[0])), str(ftlib.date_of_wd(wd[1])), str(ftlib.date_of_wd(wd[2]))),
+               price_facility=split["facility"], price_labor=split["labor"], price_tax=split["tax"],
+               card_usd=cards["card_usd"], po_vendors=cards["po_vendors"],
+               cylinders=2 if any(x["id"] == "G2b" for x in L) else 1)
     if detail:
         out.update(lines=L, rows=rows, sched=sched, basis=basis, ap=ap, n_orders=n_orders,
                    chain_early=chain_of(sched["tasks"], sched["f"], sched["ms"], 0),

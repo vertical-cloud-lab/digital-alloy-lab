@@ -1,0 +1,96 @@
+{
+ "n": 42,
+ "counts": {
+  "R-SAFE-GATE": {
+   "pass": 42
+  },
+  "R-SAFETY-KIT": {
+   "pass": 42
+  },
+  "A-INERT-CYL": {
+   "pass": 24,
+   "task": 18
+  },
+  "R-WEEKS-6": {
+   "fail": 42
+  },
+  "R-PRICE-35K": {
+   "fail": 42
+  },
+  "R-BYU-ASSEMBLES": {
+   "pass": 42
+  },
+  "R-D40-OVERDOSE-FIX": {
+   "pass": 42
+  },
+  "R-CLOSED-LOOP": {
+   "partly": 42
+  },
+  "R-CARDS-POS": {
+   "edge": 36,
+   "fail": 6
+  },
+  "R-SIEVE": {
+   "pass": 42
+  },
+  "FM-NO-INHOUSE-LASER": {
+   "pass": 42
+  },
+  "R-WEEKS-3": {
+   "miss": 42
+  },
+  "R-PART-POWER": {
+   "pass": 42
+  },
+  "R-PART-GAS": {
+   "miss": 20,
+   "pass": 22
+  },
+  "R-PART-SPREAD": {
+   "pass": 42
+  },
+  "R-FRAME-60HZ": {
+   "miss": 42
+  },
+  "R-SPECIMEN": {
+   "allowed": 24,
+   "pass": 18
+  },
+  "R-E8-3BARS": {
+   "miss": 24,
+   "pass": 18
+  },
+  "R-LASER-DEFAULT": {
+   "reason": 33,
+   "pass": 9
+  },
+  "R-COOLING": {
+   "pass": 24,
+   "miss": 18
+  },
+  "R-USED-OK": {
+   "miss": 24,
+   "pass": 18
+  }
+ },
+ "picks": {
+  "set": [
+   "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2",
+   "L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2",
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
+   "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1",
+   "L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1",
+   "L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1",
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1",
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1"
+  ],
+  "picks": {
+   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  }
+ }
+}

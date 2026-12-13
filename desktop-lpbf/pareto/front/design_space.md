@@ -28,13 +28,15 @@ and the site's safety items (eyewear, Class D, room O₂ monitor, glove bag, arg
 |---|---|---|---|
 | `family` | `diy`, `mx100`, `mx120` | a DIY build, or a Mastrex MX100 / MX120 (120 V, 300 W; catalog prices $39,000 / $49,000) | catalog; lead time and safety features not published |
 | `laser` | `L1` (used YLR-400-SM-EOS, OCO, 30-day guarantee), `L1b` (YLR-200-SM-EOS refurbished), `L1d` (second YLR-400, Houston), `L1g` (YLR-500-WC, no returns), `L1h` (YLR-400, no returns), `L1c` (YLR-500 air, $14,000), `L1p3` (PRC 500 W), `L1v1` (**new YLR-300-AC, 120 V**, by quote), `L1v2` (used YLR-300-AC, as-is, import), `L1v3` (used YLR-200-AC, listing unverified), `L1v9` (Raycus 350 W, 48 V) | the laser line (price, freight, vendor lead), the chiller (water-cooled only), the circuit (120 V 20 A, 208/240 V two-pole, 120 V 30 A), the process sub-score, the risk allowance | parts.csv reads (quote) + configurations.csv (simulation); L1v1's price and the lead times are estimates |
+| `cooling` | `loop` (the building's chilled water through a loop of its own, $4,000–5,500 with the tie-in), `chiller` (TEYU CW-6000DN on its own 20 A circuit, $2,000–4,500; the fallback if Facilities says no) | a water-cooled laser's cooling line, a Facilities task (2/4/8 weeks, estimate) before first full power, and the chiller's circuit in the gate. Ignored for an air-cooled laser, which carries a CW-5000DI ($450–600) for the head and dump. Held at `loop` in the default run; `sensitivities.py` gives the fallback | #411's `cooling/README.md` (estimates) |
 | `chamber` | `box` (stock 304 NEMA 4X, argon flow purge, 100–1000 ppm), `cube` (12 in. vacuum cube, pump-purge, < 100 ppm, after the box) | cube adds E2, E3, E5, L8, M1c and 13 cube pieces (Xometry or BYU shop), a pump circuit, and the FT-1V milestone | parts.csv (quote), Xometry (quote) |
 | `bed` | `d40` (the lean FT-1), `d25` (Ø25 sleeve), `t3` (the 112 × 51 mm three-bar bed **first**), `d40_then_t3` (FT-1T3 as planned: Ø40 coupons, then bars) | the coupon type, the gas case, T3's 14 pieces and its lines (G1b, G2b, G3b, G10c, H4b, F1e, 8 cartridges), argon and powder | configurations.csv (simulation), Xometry (quote) |
 | `t3_route` | `xometry` (lowest tier, $2,783, in hand by working day 13), `byu_shop` (29.5 / 63.7 / 97.3 h), `mix_cheap` (the outsourced-parts run's cheapest safe route per piece, $1,631-1,773, working day 17), `mix_fast` (its fastest, $3,925-4,271, working day 10-12), `na` | T3 pieces' price and date, or BYU shop hours | Xometry quotes; shop hours from FreeCAD CAM + PR 266 allowances; the outsourced-parts run's options.csv |
-| `t3_gas` | `drawn` (the MK-27 nozzle at 86 L/min: 0.106-0.142 Pa by mesh, 82 % of the bed at 2.5 m/s, 93 % fume), `bo` (the SAASBO's best case `bo06-1`: 90.4 L/min, 5 mm slot, 7.92 mm collector opening, 4 screens; on its fine mesh 0.070-0.093 Pa over the two finest meshes, 91 % of the bars at 2.5 m/s, 94 % fume), `na` | the shear, sheet and fume sub-scores; argon per build (scaled by the flow); 1-3 h of drawing changes for `bo` | OpenFOAM: configurations results (drawn), this run's [`bo_t3gas/`](bo_t3gas/) (bo) |
+| `t3_gas` | `drawn` (the MK-27 nozzle with fix 2 at 86 L/min, the gas run's GCI numbers: 0.132 Pa on the bed, 0.140 at the side margins, 75 % of the bed at 2.5 m/s, 99 % fume), `recipe110` (the gas run's recipe: 128 × 5 mm slot with the deck as its floor, laser-cut stack, 110 L/min: 0.094 Pa, all of the bed at 2.5 m/s, all the fume; $279–477 and 2–4 h of drawing), `bo` (the SAASBO's best case `bo06-1`: 90.4 L/min, 5 mm slot, 7.92 mm collector opening, 4 screens; on its fine mesh 0.070-0.093 Pa over the two finest meshes, 91 % of the bars at 2.5 m/s, 94 % fume), `na` | the shear, sheet and fume sub-scores; argon per build (scaled by the flow); 1-3 h of drawing changes for `bo` | OpenFOAM: configurations results (drawn), this run's [`bo_t3gas/`](bo_t3gas/) (bo) |
+| `d40_gas` | `drawn32` (MK-11 flat at 32.4 L/min: 93 % of the bed at 2.5 m/s, the rim at 0.119–0.124 Pa against the 0.118 Pa lift line), `recipe47` (the gas run's Ø40 recipe: 55 × 5 mm slot with the deck as its floor, 47.3 L/min: 0.095 Pa, all of the bed at 2.5 m/s, all the fume; +$35–152 over MK-11a), `na` (T3 beds) | the shear, sheet and fume sub-scores of the Ø40 and Ø25 beds; argon scaled by the flow. The drawn nozzle at 27 L/min puts none of the bed at 2.5 m/s on the gas run's meshes, so it isn't a level | the gas run's `options.csv` (OpenFOAM, GCI on the finest three meshes) |
 | `piston` | `thorlabs` (KMTS50E/M, 44 N, one O-ring), `zaber_vsr20a` (X-VSR20A, 100 N) | the stage lines; Thorlabs adds 8–24 h of drawings and a ftctl backend; Zaber puts both stages on one purchase order | quote |
-| `powder` | `slot3_as_drawn` (the Ø40 hopper floods: 90 layers a stroke), `slit15` (Ø40 hopper redrawn with the T3 hopper's 1.5 mm slit), `shutter` (M3s outlet shutter), `t3_hopper` (1.96 layers a stroke) | the layer sub-score; redraw hours | DEM (PR 355) for `slot3` and `t3_hopper`; `slit15` and `shutter` are estimates |
-| `frame` | `g3` (as drawn, 43.1 Hz with the full head, bolted), `g4b` (braced, 55.4 Hz) | the frame sub-score; braces $150–400 and 3–6 h | CalculiX (simulation); brace price estimate |
+| `powder` | `slot3_as_drawn` (the Ø40 hopper before #413: 90 layers a stroke), `slit15` (the Ø40 hopper as re-cut in #413: 1.5 mm slit, 1.0 mm lips, 2.0 layers a stroke; now the drawing), `shutter` (M3s outlet shutter), `t3_hopper` (1.96 layers a stroke) | the layer sub-score; redraw hours | DEM (PR 355, #413, issue 388) for all but `shutter` (estimate) |
+| `frame` | `g3` (as drawn, 43.1 Hz with the full head, bolted), `g4b` (braced, 55.4 Hz), `welded` (CH-03, 74.7 Hz, an upper bound), `portal` (CH-16: aluminum plate portal with the head's welded flange and the Wiegmann box, 89.2 Hz; 58.4 if both legs of every angle are joints), `portal_steel` (CH-18, 89.7 Hz; 55.4) | the frame sub-score; the frame's cost and hours | CalculiX (simulation); SendCutSend instant quotes for the portals' plates, the weld an estimate |
 | `route` | `outside` (lean variant 1), `outside_rush` (OSH Cut Priority Rush), `byu_shop` (lean variant 2: 28.7–71.5 shop h), `byu_shop_rush` | made-parts price and in-hand days per state, BYU shop hours | OSH Cut, SendCutSend, Xometry, JLC quotes; shop hours estimate |
 | `dump` | `eksma` (EKSMA 1 kW, out of stock), `ophir` (Ophir/MKS 5 kW, in stock in a search snapshot, $3,162) | price and the S2 date | parts.csv L9 note |
 | `window` | `d100` (as drawn), `d508` (Ø50.8, stack redrawn; Ø40 bed only) | L8b → L8, 4–8 h redraw | quote; redraw estimate |
@@ -46,7 +48,7 @@ and the site's safety items (eyewear, Class D, room O₂ monitor, glove bag, arg
 | `controls` | `rtc4_refurb_pc`, `rtc4_lab_pc` | C1, or a lab PC assumed free | quote / assumption |
 | `monitoring` | `deferred`, `full` | the monitoring lines and pieces, 16–40 h | quote |
 
-**Held in the default run** (`run_front.HELD`): `site=buy`, `handling=glove_bag`, `cylinder=wall`, `pump=yes`,
+**Held in the default run** (`run_front.HELD`): `cooling=loop`, `site=buy`, `handling=glove_bag`, `cylinder=wall`, `pump=yes`,
 `controls=rtc4_refurb_pc`, `monitoring=deferred`. Each other level of these either fails the strict safety gate
 (it needs a confirmation that hasn't come), assumes something that isn't known (a free lab PC), or only adds cost
 (monitoring, the glovebox, the stand). `python run_front.py --all-toggles` enumerates them too.
@@ -104,7 +106,7 @@ F = Π sᵢ^wᵢ, with Σ wᵢ = 1
 | shear | 0.15 | peak shear on the bed / 0.118 Pa (the lift threshold's top): 1 at ≤ 80 %, 0 at ≥ 120 %, averaged over the mesh range (T3: 0.106–0.142 Pa, not settled) | OpenFOAM (simulation) |
 | sheet | 0.05 | share of the bed at ≥ 2.5 m/s, 1 at ≥ 80 % | OpenFOAM (simulation) |
 | fume | 0.05 | fume caught at the outlet: 0 at 80 %, 1 at 100 % | OpenFOAM (simulation) |
-| layer | 0.15 | dose control: 0.10 for the Ø40 hopper as drawn (90 layers a stroke), 0.90 for the T3 hopper (1.96), 0.85 for the Ø40 hopper with the T3 slit (estimate), 0.75 with a shutter (estimate) | DEM, PR 355 (simulation) where simulated |
+| layer | 0.15 | dose control: 0.10 for the Ø40 hopper before #413 (90 layers a stroke), 0.90 for the T3 hopper (1.96) and for the Ø40 hopper as re-cut in #413 (2.0), 0.75 with a shutter (estimate) | DEM, PR 355 and #413 (simulation) where simulated |
 | frame | 0.10 | first mode with the full head, bolted: 0.5 at 40 Hz, 1 at 60 Hz | CalculiX (simulation) |
 | o2 | 0.05 | 1.0 under 100 ppm, 0.9 at 100–1000 ppm | purge CFD / pump-purge |
 
@@ -301,3 +303,18 @@ them), with p = 0.02 new, 0.10 shown running, 0.15 with returns or a guarantee, 
   designs, 172,801 strict passes (unchanged), the same 42 front points and the same knee.
 - **11:57-12:01 UTC: sibling check 10, the last.** Gate 1.14 merged (safety `f2639603`, its 22 tests pass, 48
   rules). The run at 12:00 is unchanged: 316,851 designs, 172,801 strict passes, the same 42 front points and knee.
+- **19:00-19:30 UTC: the synthesis (PR 294 comment 7657753724).** Branch `claude/pareto-synthesis-20261212`.
+  - The optimizer had stopped running on the fast-track branch: `lean_cost.py` refuses to run while `parts.csv` has
+    FT-0 or FT-1 lines it doesn't place, and #408, #409 and #412 added 24. `ftlib.py` now places them in every
+    assembled design, each on the build task that first needs it: the safety kit (S7-S28, S2 six pairs), the
+    cabinet table (C6b; H2c is FT-0's shelf and goes with H2) and #409's bench and fixturing (B1-B10, read from its
+    branch at `79ef30dc`, where B9 became four base plates). The dust vacuum (S20) is its own order, so McMaster's day-0 order stays on a card; the
+    barrier (S9) is a Workday requisition.
+  - The gate reads the kit from the bill (`gatelink.KIT_FIELDS`). SAF-SIGNS, SAF-RESP, SAF-FR, SAF-BOND and SAF-SAND
+    are no longer added (the kit has them); SAF-BAGOUT is counted without its scoop. A bought machine gets the kit
+    as one row.
+  - OSH Cut is picked up in Spanish Fork on the ship day (Standard Dec 17, Priority Rush Dec 15): no transit.
+  - The controls run's cabinet build (50 / 82 / 139 h, staged, two people at 6 h a day) is two tasks in the network,
+    started when the cabinet's parts are in, with its hours as labor.
+  - New variables `cooling` (#411) and `d40_gas` (the gas run's mesh-checked numbers); `t3_gas` gains the gas run's
+    recipe and the drawn nozzle's GCI numbers; `frame` gains the chamber run's portals; `slit15` is the drawing.

@@ -1,0 +1,211 @@
+{
+ "source": "desktop-lpbf/fast-track/analysis/out/fea/fixturing.md (PR 421, merged 2026-12-12 20:48 UTC)",
+ "f_bench_Hz": 48.9,
+ "frames": {
+  "g4b": {
+   "rigid_Hz": 46.5,
+   "rigid_basis": "fixturing's rigid-base run of the design as drawn",
+   "bench_Hz": 33.7,
+   "s_frame_plan": 0.886,
+   "s_frame_bench": 0.343
+  },
+  "welded": {
+   "rigid_Hz": 70.1,
+   "rigid_basis": "fixturing's welded steel frame on a rigid base",
+   "bench_Hz": 40.1,
+   "s_frame_plan": 1.0,
+   "s_frame_bench": 0.503
+  },
+  "g3": {
+   "rigid_Hz": 36.2,
+   "rigid_basis": "the level's 43.1 Hz times 0.839",
+   "bench_Hz": 29.1,
+   "s_frame_plan": 0.578,
+   "s_frame_bench": 0.227
+  },
+  "portal": {
+   "rigid_Hz": 74.8,
+   "rigid_basis": "the level's 89.2 Hz times 0.839",
+   "bench_Hz": 40.9,
+   "s_frame_plan": 1.0,
+   "s_frame_bench": 0.523
+  },
+  "portal_steel": {
+   "rigid_Hz": 75.2,
+   "rigid_basis": "the level's 89.7 Hz times 0.839",
+   "bench_Hz": 41.0,
+   "s_frame_plan": 1.0,
+   "s_frame_bench": 0.525
+  }
+ },
+ "plan": {
+  "front": 42,
+  "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "picks": {
+   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  }
+ },
+ "bench": {
+  "front": 58,
+  "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "picks": {
+   "knee, requirements applied": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  },
+  "frames": {
+   "g3": 18,
+   "g4b": 16,
+   "portal_steel": 12,
+   "welded": 12
+  }
+ },
+ "front_drop": {
+  "min": 0.052,
+  "max": 0.088,
+  "by_frame": {
+   "g3": [
+    0.054,
+    0.081
+   ],
+   "g4b": [
+    0.062,
+    0.088
+   ],
+   "welded": [
+    0.052,
+    0.065
+   ]
+  }
+ },
+ "left_front": [],
+ "joined_front": [
+  "L1-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c1",
+  "L1-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c2",
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+  "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
+  "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+  "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1c-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c2",
+  "L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
+  "L1c-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+  "L1v2-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c1",
+  "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+  "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+  "L1v2-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1"
+ ],
+ "fine_mesh": {
+  "f_bench_Hz": 66.4,
+  "rigid_as_drawn_Hz": 47.8,
+  "bench_as_drawn_Hz": 38.8,
+  "frames": {
+   "g4b": {
+    "rigid_Hz": 47.8,
+    "bench_Hz": 38.8,
+    "s_frame_bench": 0.47
+   },
+   "welded": {
+    "rigid_Hz": 70.1,
+    "bench_Hz": 48.2,
+    "s_frame_bench": 0.705
+   },
+   "g3": {
+    "rigid_Hz": 37.2,
+    "bench_Hz": 32.4,
+    "s_frame_bench": 0.311
+   },
+   "portal": {
+    "rigid_Hz": 76.9,
+    "bench_Hz": 50.3,
+    "s_frame_bench": 0.757
+   },
+   "portal_steel": {
+    "rigid_Hz": 77.4,
+    "bench_Hz": 50.4,
+    "s_frame_bench": 0.76
+   }
+  },
+  "front": 58,
+  "knee": "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+  "picks": {
+   "knee, requirements applied": "L1-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c2",
+   "fastest real part": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2",
+   "fastest E8 bars": "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2",
+   "cheapest, requirements applied": "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1"
+  },
+  "front_drop": {
+   "min": 0.027,
+   "max": 0.059
+  },
+  "left_front": [],
+  "joined_front": [
+   "L1-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c1",
+   "L1-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c2",
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+   "L1c-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c2",
+   "L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+   "L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2",
+   "L1c-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c2",
+   "L1v2-box-d40-gasr47-thor-slit15-portal_steel-outside-eksma-d508-circC-fepre-c1",
+   "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1",
+   "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1",
+   "L1v2-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-portal_steel-outside-eksma-d100-circC-fepre-c1"
+  ],
+  "pick_function": {
+   "L1-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": 0.62,
+   "L1-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": 0.62,
+   "L1-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1": 0.646,
+   "L1-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2": 0.646,
+   "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": 0.706,
+   "L1-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": 0.706,
+   "L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1": 0.736,
+   "L1-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2": 0.736,
+   "L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1": 0.766,
+   "L1-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2": 0.766,
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1": 0.908,
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": 0.908,
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": 0.946,
+   "L1-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2": 0.946,
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1": 0.857,
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2": 0.857,
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1": 0.893,
+   "L1-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": 0.893,
+   "L1v2-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": 0.617,
+   "L1v2-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1": 0.643,
+   "L1v2-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": 0.702,
+   "L1v2-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c1": 0.732,
+   "L1v2-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c1": 0.762,
+   "L1v2-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1": 0.903,
+   "L1v2-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c1": 0.941,
+   "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1": 0.853,
+   "L1v2-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c1": 0.888,
+   "L1v3-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": 0.574,
+   "L1v3-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": 0.574,
+   "L1v3-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c1": 0.653,
+   "L1v3-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": 0.653,
+   "L1v3-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c1": 0.793,
+   "L1v3-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2": 0.793,
+   "L1c-box-d40-gas32-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": 0.62,
+   "L1c-box-d40-gas32-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2": 0.646,
+   "L1c-box-d40-gasr47-thor-slit15-g3-outside-eksma-d508-circC-fepre-c2": 0.706,
+   "L1c-box-d40-gasr47-thor-slit15-g4b-outside-eksma-d508-circC-fepre-c2": 0.736,
+   "L1c-box-d40-gasr47-thor-slit15-welded-outside-eksma-d508-circC-fepre-c2": 0.766,
+   "L1c-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": 0.908,
+   "L1c-box-d40_then_t3-mix_cheap-gasr110-thor-slit15-welded-outside-eksma-d100-circC-fepre-c2": 0.946,
+   "L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g3-outside-eksma-d100-circC-fepre-c2": 0.857,
+   "L1c-box-d40_then_t3-mix_cheap-gasbo-thor-slit15-g4b-outside-eksma-d100-circC-fepre-c2": 0.893
+  }
+ }
+}
