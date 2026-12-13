@@ -1,13 +1,15 @@
 slug: a380-liebherr-spoiler-actuator-valve-block
 part: A380 spoiler actuator valve block (Liebherr, titanium LPBF; valve bores and curved tubes, size estimated)
 catalog_id: a380-liebherr-spoiler-actuator-valve-block
-generated_utc: '2026-12-13T07:46:34Z'
+generated_utc: '2026-12-13T09:54:41Z'
 fidelity:
   grade: D
-  reason: 'topology from Liebherr''s photos of the printed block alone and on the actuator (S6): cylindrical valve
-    bores with capped ends, joined by curved external tubes, with a connector boss and screwed cover pads. No dimension
-    or scale object is published; the 140 mm length is estimated from the block''s size relative to the actuator
-    cylinder (+-40 %) and every other size is a photo proportion times that estimate. Bores and tube walls are estimates.'
+  reason: 'topology from Liebherr''s photos of the printed block alone and on the actuator (S6), confirmed on the
+    whole flight-test actuator by an openly licensed ILA 2018 photo (S8): cylindrical valve bores with capped ends,
+    joined by curved external tubes, with a connector boss and screwed cover pads. No dimension or scale object
+    is published (S8 has none either: only the placard and the actuator); the 140 mm length is estimated from the
+    block''s size relative to the actuator cylinder (+-40 %) and every other size is a photo proportion times that
+    estimate. Bores and tube walls are estimates.'
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -39,6 +41,15 @@ sources:
     used_for: 'photo 7973-1: the printed valve block alone (cylindrical valve bores with capped ends, curved external
       tubes, an electrical connector boss, screwed cover pads); photo 7973-0: the block mounted under the actuator
       cylinder; proportions and the size estimate'
+  S8:
+    title: 'ILA 2018, Schönefeld (1X7A5261): Spoiler actuator with 3D printed valve block'
+    org: Matti Blume, via Wikimedia Commons (photo taken on Liebherr-Aerospace's stand, ILA Berlin 2018)
+    date: '2018-04-25'
+    url: https://commons.wikimedia.org/wiki/File:ILA_2018,_Sch%C3%B6nefeld_(1X7A5261).jpg
+    license: CC BY-SA 4.0 (author's own work)
+    used_for: the complete spoiler actuator (rear eye, cylinder, rod-end clevis) with the printed valve block, its
+      curved external tubes, capped valve ends, cover plate and yellow port cap, on a placard 'Spoiler Actuator
+      with 3D Printed Valve Block' and 'Flying on A380 Test Aircraft'; topology check only (no scale object)
 dimensions:
   length:
     value: 140.0
@@ -107,7 +118,7 @@ plausible_features:
 - the mounting tabs and hole size
 pins_down:
 - 'the topology: a near-net manifold of cylindrical valve bores (two parallel, two crossing) tied together by curved
-  external tubes, with an electrical connector boss, rather than a drilled block (S6)'
+  external tubes, with an electrical connector boss, rather than a drilled block (S6, S8)'
 - proportions of the valve cylinders to the block (+-15 %)
 still_guessed:
 - the absolute size (no scale object; 140 mm from the actuator proportion and an assumed 60 mm cylinder)
@@ -159,3 +170,9 @@ files:
   render: render.png
 section_suggestion: 'one valve cylinder with a curved tube root: an 11 mm slice, about 100 x 50 mm, at full size
   on T3'
+committed_images:
+- file: ref-ila2018-spoiler-actuator.jpg
+  source: S8
+  license: CC BY-SA 4.0 (Matti Blume, Wikimedia Commons)
+  shows: the A380 flight-test spoiler actuator with the printed valve block on Liebherr's ILA 2018 stand (960 px
+    copy of the Commons file)

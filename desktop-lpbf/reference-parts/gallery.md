@@ -2,7 +2,7 @@
 
 174 reconstructions of the 174 parts in [`catalog.md`](catalog.md) (issue 430). Each render is our own CadQuery model (isometric view and half section, cut faces orange), not a photo of the part. Click a render for the part's `RECONSTRUCTION.md`: sources, method, every dimension with its source and uncertainty, and how to print it on FT-1.
 
-**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 68, D 104.
+**Fidelity grades:** A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known dimension; D envelope or plausible shape. Counts: A 0, B 2, C 69, D 103.
 
 **FT-1:** 4 fit a bed at full size; the rest list the largest scale that fits and a full-size section that does (beds: T3 plate 112 × 51 mm with 11 mm builds, Ø40 plate with 15 mm builds, Ø25 sleeve; 2 mm margin assumed).
 
@@ -840,6 +840,14 @@ Sources: [S1](https://www.jpl.nasa.gov/site/research/media/posters/2021/R19039p.
 
 Sources: [S1](https://www.nlr.org/newsroom/case/development-of-am-propellant-tanks-for-use-in-satellites) R&D case: Development of AM-propellant tanks for use in satellites
 
+### Southampton / SSTL STAR BB-02 high-temperature resistojet engineering model (case, heater and nozzle)
+
+[<img src="southampton-sstl-printed-resistojet/render.png" width="640" alt="render of southampton-sstl-printed-resistojet">](southampton-sstl-printed-resistojet/RECONSTRUCTION.md)
+
+**Grade C** · LPBF: In625 at 60 um layers and 2.86 J/mm2; Ta and Ta-10W at · IN625 · 51 × 51 × 107 mm · FT-1: 0.29x on D40 · status: tested (2022) · [`southampton-sstl-printed-resistojet/`](southampton-sstl-printed-resistojet/RECONSTRUCTION.md)
+
+Sources: [S1](https://web.archive.org/web/20250712222032/https://eprints.soton.ac.uk/477282/1/1_s2.0_S0264127522007213_main.pdf) Endurance testing of engineering model additive-manufactured high temperature resistojets  · [S2](https://www.eucass.eu/doi/EUCASS2017-378.pdf) Multiphysics Model Validation of Resistojets with Concentric Tubular Heat Exchanger (EUCAS · [S3](https://eprints.soton.ac.uk/417912/) Endurance testing of the additively manufactured STAR resistojet (search summaries of the 
+
 ### Boeing additively manufactured satellite (US 11,827,389): printed base panel with tank interface ring and four thruster-bracket rings
 
 [<img src="boeing-additively-manufactured-satellite-panels/render.png" width="640" alt="render of boeing-additively-manufactured-satellite-panels">](boeing-additively-manufactured-satellite-panels/RECONSTRUCTION.md)
@@ -967,14 +975,6 @@ Sources: [S1](https://doi.org/10.1109/JMW.2023.3250343) How 3D-Printing Is Chang
 **Grade D** · LPBF · C103 · 74 × 34 × 80 mm · FT-1: 0.36x on D40 · status: tested (hot-fire campaign, TRL 3 to 5) [S1] · [`nasa-msfc-c103-green-propulsion-thruster/`](nasa-msfc-c103-green-propulsion-thruster/RECONSTRUCTION.md)
 
 Sources: [S1](https://ntrs.nasa.gov/citations/20205003679) Additive Manufacture of Refractory Alloy C103 for Propulsion Applications (AIAA 2020-3500) · [S2](https://ntrs.nasa.gov/citations/20205011825) Additive Manufacture of Refractory Metal Green Propulsion Thrusters (abstract)
-
-### Southampton / SSTL additively manufactured high-temperature resistojet (concentric-tube heater, plausible)
-
-[<img src="southampton-sstl-printed-resistojet/render.png" width="640" alt="render of southampton-sstl-printed-resistojet">](southampton-sstl-printed-resistojet/RECONSTRUCTION.md)
-
-**Grade D** · LPBF · IN625 · 22 × 22 × 34 mm · FT-1: 0.68x on D40 · status: tested (2022) · [`southampton-sstl-printed-resistojet/`](southampton-sstl-printed-resistojet/RECONSTRUCTION.md)
-
-Sources: [S1](https://eprints.soton.ac.uk/477282/) Endurance testing of engineering model additive-manufactured high temperature resistojets  · [S2](https://www.eucass.eu/doi/EUCASS2017-378.pdf) Multiphysics Model Validation of Resistojets with Concentric Tubular Heat Exchanger (EUCAS · [S3](https://eprints.soton.ac.uk/417912/) Endurance testing of the additively manufactured STAR resistojet (search summaries of the 
 
 ### Aerojet MR-143 (MPS-130 CubeSat, AF-M315E) iridium/rhenium chamber and nozzle by EL-Form (sized for 1 N, est.)
 
@@ -1147,7 +1147,7 @@ Sources: [S1](https://doi.org/10.1002/adem.201900617) Laser-based additive manuf
 
 **Grade D** · LPBF · Ti-6Al-4V · 140 × 93 × 48 mm · FT-1: 0.23x on T3 · status: flown (2017-03-30) · [`a380-liebherr-spoiler-actuator-valve-block/`](a380-liebherr-spoiler-actuator-valve-block/RECONSTRUCTION.md)
 
-Sources: [S1](https://3dprint.com/171292/3d-print-hydraulic-aircraft-part/) World premiere: first 3D printed primary flight control component flown on an Airbus aircr · [S5](https://www-assets.liebherr.com/media/bu-media/lhbu-corp/news/corp_news_2017/corp_f_2017_04/corp_13_17/corp_aer_9/liebherr-airbus-first-flight-3d-flight-control-actuator-april2017.pdf) World Premier: First Ever 3D Printed Primary Flight Control Component from Liebherr-Aerosp · [S6](https://www.tu-chemnitz.de/tu/pressestelle/aktuell/7973/en) Lift off: 3D Printing for Airbus A380 Systems
+Sources: [S1](https://3dprint.com/171292/3d-print-hydraulic-aircraft-part/) World premiere: first 3D printed primary flight control component flown on an Airbus aircr · [S5](https://www-assets.liebherr.com/media/bu-media/lhbu-corp/news/corp_news_2017/corp_f_2017_04/corp_13_17/corp_aer_9/liebherr-airbus-first-flight-3d-flight-control-actuator-april2017.pdf) World Premier: First Ever 3D Printed Primary Flight Control Component from Liebherr-Aerosp · [S6](https://www.tu-chemnitz.de/tu/pressestelle/aktuell/7973/en) Lift off: 3D Printing for Airbus A380 Systems · [S8](https://commons.wikimedia.org/wiki/File:ILA_2018,_Sch%C3%B6nefeld_(1X7A5261).jpg) ILA 2018, Schönefeld (1X7A5261): Spoiler actuator with 3D printed valve block
 
 ### B-1 cold-spray repairs: hydraulic tube sleeve and FEB panel fastener-hole repair coupon
 

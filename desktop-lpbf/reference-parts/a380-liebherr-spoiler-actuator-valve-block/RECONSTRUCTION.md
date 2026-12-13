@@ -2,7 +2,7 @@
 
 Hydraulic valve block of the A380 spoiler actuator (primary flight control): it carries the actuator's control valves and routes hydraulic fluid between them and the cylinder it is mounted under. Liebherr printed it in titanium with TU Chemnitz and Airbus; it performs like the forged block, is 35 % lighter with fewer parts (S1, S5) and flew on an A380 on 30 March 2017.
 
-Catalog row `a380-liebherr-spoiler-actuator-valve-block` in [`../catalog.md`](../catalog.md). Process LPBF, material Ti-6Al-4V. **Fidelity D**: topology from Liebherr's photos of the printed block alone and on the actuator (S6): cylindrical valve bores with capped ends, joined by curved external tubes, with a connector boss and screwed cover pads. No dimension or scale object is published; the 140 mm length is estimated from the block's size relative to the actuator cylinder (+-40 %) and every other size is a photo proportion times that estimate. Bores and tube walls are estimates.
+Catalog row `a380-liebherr-spoiler-actuator-valve-block` in [`../catalog.md`](../catalog.md). Process LPBF, material Ti-6Al-4V. **Fidelity D**: topology from Liebherr's photos of the printed block alone and on the actuator (S6), confirmed on the whole flight-test actuator by an openly licensed ILA 2018 photo (S8): cylindrical valve bores with capped ends, joined by curved external tubes, with a connector boss and screwed cover pads. No dimension or scale object is published (S8 has none either: only the placard and the actuator); the 140 mm length is estimated from the block's size relative to the actuator cylinder (+-40 %) and every other size is a photo proportion times that estimate. Bores and tube walls are estimates.
 
 Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its source), [`a380-liebherr-spoiler-actuator-valve-block.step`](a380-liebherr-spoiler-actuator-valve-block.step), [`a380-liebherr-spoiler-actuator-valve-block.stl`](a380-liebherr-spoiler-actuator-valve-block.stl), [`part.yaml`](part.yaml), [`render.png`](render.png). Rebuild with `python build.py` in the CadQuery environment.
 
@@ -15,6 +15,11 @@ Files: [`build.py`](build.py) (CadQuery; every number is a named `Dim` with its 
 | S1 | [World premiere: first 3D printed primary flight control component flown on an Airbus aircraft](https://3dprint.com/171292/3d-print-hydraulic-aircraft-part/) (Liebherr / 3DPrint.com coverage, 2017-04-14) | copyrighted, cited only | stated facts: titanium powder, laser melted, 35 % lighter than the forged block, fewer parts, flown on an A380 on 30 March 2017 |
 | S5 | [World Premier: First Ever 3D Printed Primary Flight Control Component from Liebherr-Aerospace Flown on an Airbus Aircraft (press information)](https://www-assets.liebherr.com/media/bu-media/lhbu-corp/news/corp_news_2017/corp_f_2017_04/corp_13_17/corp_aer_9/liebherr-airbus-first-flight-3d-flight-control-actuator-april2017.pdf) (Liebherr-Aerospace, 2017-04) | copyrighted, cited only | same performance as the titanium-forged block, 35 % lighter, fewer parts; developed with Airbus and Chemnitz University of Technology |
 | S6 | [Lift off: 3D Printing for Airbus A380 Systems](https://www.tu-chemnitz.de/tu/pressestelle/aktuell/7973/en) (TU Chemnitz (photos credited to Liebherr-Aerospace), 2017-04-27) | copyrighted, cited only (photo copies in the private vendor cache, not committed) | photo 7973-1: the printed valve block alone (cylindrical valve bores with capped ends, curved external tubes, an electrical connector boss, screwed cover pads); photo 7973-0: the block mounted under the actuator cylinder; proportions and the size estimate |
+| S8 | [ILA 2018, Schönefeld (1X7A5261): Spoiler actuator with 3D printed valve block](https://commons.wikimedia.org/wiki/File:ILA_2018,_Sch%C3%B6nefeld_(1X7A5261).jpg) (Matti Blume, via Wikimedia Commons (photo taken on Liebherr-Aerospace's stand, ILA Berlin 2018), 2018-04-25) | CC BY-SA 4.0 (author's own work) | the complete spoiler actuator (rear eye, cylinder, rod-end clevis) with the printed valve block, its curved external tubes, capped valve ends, cover plate and yellow port cap, on a placard 'Spoiler Actuator with 3D Printed Valve Block' and 'Flying on A380 Test Aircraft'; topology check only (no scale object) |
+
+Committed reference images (public domain or openly licensed only):
+
+- [`ref-ila2018-spoiler-actuator.jpg`](ref-ila2018-spoiler-actuator.jpg): the A380 flight-test spoiler actuator with the printed valve block on Liebherr's ILA 2018 stand (960 px copy of the Commons file) (S8; CC BY-SA 4.0 (Matti Blume, Wikimedia Commons))
 
 No third-party image that is not public domain or openly licensed is committed; such sources are cited above by link and figure.
 
@@ -28,6 +33,11 @@ No third-party image that is not public domain or openly licensed is committed; 
    long; with an assumed 60 mm cylinder that gives 140 mm (+-40 %).
 3. Valve, boss and tube diameters are proportions read off the block photo times that length. Three representative
    tube arcs are drawn; bores, depths and walls are estimates.
+4. Upgrade pass (2026-12-13): an openly licensed photo of the same flight-test actuator on Liebherr's ILA 2018 stand
+   (S8, CC BY-SA 4.0, committed as ref-ila2018-spoiler-actuator.jpg) shows the printed block in place between the
+   rear eye and the rod-end clevis, with its curved tubes, capped valve ends, cover plate and yellow port cap. It
+   confirms the S6 topology, but it has no scale object (only the placard and the 3D printed stand), and no
+   dimension of the actuator is published, so the size stays an estimate and the grade stays D.
 
 ## Dimensions
 
@@ -48,7 +58,7 @@ No third-party image that is not public domain or openly licensed is committed; 
 
 ## What the evidence pins down
 
-- the topology: a near-net manifold of cylindrical valve bores (two parallel, two crossing) tied together by curved external tubes, with an electrical connector boss, rather than a drilled block (S6)
+- the topology: a near-net manifold of cylindrical valve bores (two parallel, two crossing) tied together by curved external tubes, with an electrical connector boss, rather than a drilled block (S6, S8)
 - proportions of the valve cylinders to the block (+-15 %)
 
 ## Still guessed

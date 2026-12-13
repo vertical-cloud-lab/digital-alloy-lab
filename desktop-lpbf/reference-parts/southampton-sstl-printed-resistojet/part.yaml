@@ -1,12 +1,14 @@
 slug: southampton-sstl-printed-resistojet
-part: Southampton / SSTL additively manufactured high-temperature resistojet (concentric-tube heater, plausible)
+part: Southampton / SSTL STAR BB-02 high-temperature resistojet engineering model (case, heater and nozzle)
 catalog_id: southampton-sstl-printed-resistojet
-generated_utc: '2026-12-13T03:58:56Z'
+generated_utc: '2026-12-13T09:51:18Z'
 fidelity:
-  grade: D
-  reason: the architecture (monolithic concentric thin-walled tubes acting as heater and regenerative heat exchanger
-    ending in a nozzle) is published (S1, S2); dimensions are taken from the analogous J3 resistojet (S2) and an
-    unverified 16.5 mm maximum diameter (S3).
+  grade: C
+  reason: the outline is scaled from the photograph in S1 Fig. 2, whose 82 mm height and 51 mm width are dimensioned
+    on the figure (stated); the case diameter, cone and skirt heights, struts and mounting flange are scaled from
+    it (about +-5 %); the heater's tube count is counted from the Fig. 2 cutaway, and its radii and walls are estimates
+    consistent with the 28.5 g In625 heater mass in S1 Table 1 (the drawn tubes alone weigh about 23 g); throat
+    and exit are estimated.
   scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
     dimension; D envelope or plausible shape
 process: LPBF
@@ -14,136 +16,179 @@ material: IN625
 sources:
   S1:
     title: Endurance testing of engineering model additive-manufactured high temperature resistojets made from Inconel
-      625 and tantalum (Materials & Design 2022)
+      625 and tantalum (Robinson, Romei, Ogunlesi et al., Materials & Design 222, 111099, 2022)
     org: University of Southampton and SSTL
     date: 2022-10
-    url: https://eprints.soton.ac.uk/477282/
-    license: 'CC BY 4.0 per the eprint page (full text not retrievable here: bot check)'
-    used_for: 'abstract: eight engineering-model thrusters, five Inconel 625 at 30 W, three tantalum at 60 W; 6000
-      and 10000 heating cycles (4000 required)'
+    url: https://web.archive.org/web/20250712222032/https://eprints.soton.ac.uk/477282/1/1_s2.0_S0264127522007213_main.pdf
+    license: CC BY 4.0 (stated on the article); read from the archived eprint copy
+    used_for: 'Fig. 2 (BB-02 cutaway CAD and photograph, 82 mm tall and 51 mm wide as dimensioned on the photo);
+      Fig. 1 (STAR-0 on a 58 x 58 mm plate, 107 mm tall); Table 1 (heater masses and resistances); text: HiEta,
+      Renishaw AM250, layers, test record'
   S2:
     title: Multiphysics Model Validation of Resistojets with Concentric Tubular Heat Exchanger (EUCASS 2017)
     org: University of Southampton and SSTL
     date: '2017'
     url: https://www.eucass.eu/doi/EUCASS2017-378.pdf
     license: copyrighted by the authors, published by EUCASS (cited only)
-    used_for: concentric tubular heat exchanger resistojet concept; the J3 resistojet's nozzle (throat 1.31 mm,
-      inlet tube 2.10 mm, 18 deg half angle, area ratio 100) and tube thicknesses (0.70, 0.165, 0.125, 0.40 mm;
-      struts 1 mm; nozzle skirt 0.7 mm) - used as scale analogs only
+    used_for: concentric tubular heat exchanger resistojet concept; the J3 resistojet's conical nozzle (18 deg half
+      angle) and tube walls (0.125-0.70 mm), used as analogs only
   S3:
     title: Endurance testing of the additively manufactured STAR resistojet (search summaries of the prototype)
     org: University of Southampton
     date: '2019'
     url: https://eprints.soton.ac.uk/417912/
     license: cited only; page returned 403
-    used_for: a prototype with maximum diameter 16.5 mm (a figure quoted in a search summary, not verified)
+    used_for: 'a 16.5 mm maximum diameter quoted in a search summary (no longer used: S1 Fig. 2 shows a 26 mm case)'
 dimensions:
-  od_max:
-    value: 16.5
+  h_body:
+    value: 82.0
     unit: mm
-    source: S3 search summary (maximum diameter 16.5 mm); unverified
+    source: 'S1 Fig. 2 (stated on the photo: top of the case to the bottom of the skirt)'
+    uncertainty: +-1
+  w_skirt:
+    value: 51.0
+    unit: mm
+    source: 'S1 Fig. 2 (stated on the photo: width of the octagonal skirt), drawn across corners'
     uncertainty: +-2
+  d_case:
+    value: 26.4
+    unit: mm
+    source: S1 Fig. 2 photo, scaled (188 px at 7.12 px/mm)
+    uncertainty: +-1.5
+  l_cone:
+    value: 20.2
+    unit: mm
+    source: S1 Fig. 2 photo, scaled (140 px at 6.93 px/mm)
+    uncertainty: +-2
+  h_skirt:
+    value: 18.5
+    unit: mm
+    source: S1 Fig. 2 photo, scaled (128 px at 6.93 px/mm, including the dark insulation layer)
+    uncertainty: +-2
+  h_legs:
+    value: 21.0
+    unit: mm
+    source: S1 Fig. 2 photo, scaled (skirt bottom to the mounting flange, 147 px)
+    uncertainty: +-3
+  flange_span:
+    value: 33.7
+    unit: mm
+    source: S1 Fig. 2 photo, scaled (mounting flange across its two ears, 240 px)
+    uncertainty: +-3
+  flange_t:
+    value: 4.0
+    unit: mm
+    source: S1 Fig. 2 photo, scaled (about 28 px)
+    uncertainty: +-1.5
+  hub_d:
+    value: 8.5
+    unit: mm
+    source: S1 Fig. 2 photo, scaled (inlet hub below the struts, about 60 px)
+    uncertainty: +-2
+  case_wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: printed In625 pressure case (S1: ''all other AM components were made from Inconel 625'')'
+    uncertainty: +-0.5
   n_tubes:
-    value: 5
+    value: 4
     unit: count
-    source: 'S1 context: concentric thin-walled cylinders (five in a Robinson et al. table, via search summary)'
+    source: S1 Fig. 2 cutaway shows about four nested tubes (counted, approximate)
     uncertainty: +-1
   tube_wall:
     value: 0.4
     unit: mm
-    source: S2 analog (J3 outer heater tube 0.40 mm); LPBF minimum thin wall
+    source: 'est.: thin heater walls (S2 analog 0.125-0.70 mm); checked against the S1 Table 1 heater mass'
     uncertainty: +-0.15
-  gap:
-    value: 1.0
+  tube_pitch:
+    value: 2.5
     unit: mm
-    source: plausible radial flow gap (S2's J3 uses 2 mm cold-flow tubes)
-    uncertainty: +-0.4
-  hx_len:
-    value: 20.0
-    unit: mm
-    source: plausible; a quoted 8 mm 'length' in a search summary is not reconciled
-    uncertainty: +-10
-  base_od:
-    value: 22.0
-    unit: mm
-    source: plausible mounting flange
-    uncertainty: +-4
-  base_thk:
-    value: 3.0
-    unit: mm
-    source: plausible
-    uncertainty: +-1
+    source: 'est.: radial pitch filling the 26.4 mm case, from the S1 Fig. 2 cutaway'
+    uncertainty: +-0.7
+  heater_mass:
+    value: 28.5
+    unit: g
+    source: S1 Table 1 (In625 heaters 28.41-28.61 g; Ta heaters 58.1-59.4 g)
+    uncertainty: +-0.1
   throat_d:
     value: 0.6
     unit: mm
-    source: plausible for 30 W argon (J3's 1.31 mm is for 3 kW hydrogen)
+    source: 'est.: plausible for 30-60 W xenon at 3 bar supply (S1 operating point)'
     uncertainty: +-0.3
+  exit_d:
+    value: 5.0
+    unit: mm
+    source: S1 Fig. 2 cutaway, scaled (conical exit at the top, about 1/5 of the case)
+    uncertainty: +-1.5
   exit_half:
     value: 18.0
     unit: deg
     source: S2 (J3 conical nozzle, 18 deg half angle) as analog
-    uncertainty: +-4
-  area_ratio:
-    value: 100.0
-    unit: '-'
-    source: S2 (J3 area ratio 100) as analog
-    uncertainty: +-40
-  strut:
-    value: 1.0
-    unit: mm
-    source: S2 (J3 struts 1 mm) as analog
-    uncertainty: +-0.3
+    uncertainty: +-5
 plausible_features:
-- tube count, radii, gaps, length, strut layout, base flange, throat size, nozzle, flow routing (alternating tube
-  ends)
+- heater tube radii, walls and end joints (the real heater has a central coil and an outer mesh with flexible elements,
+  S1 Fig. 2 and Fig. 17, not drawn); nozzle throat; internal skirt insulation; the inlet drawn horizontal (inclined
+  in the photo); strut angles
+- the heater and nozzle are separate screwed parts in BB-02 (S1); they are merged with the case here so the model
+  is one solid
 pins_down:
-- monolithic concentric-tube heat exchanger with integrated nozzle, Inconel 625 and tantalum, 30 W / 60 W (S1, S2)
+- overall height 82 mm and skirt width 51 mm (stated, S1 Fig. 2)
+- case, cone, octagonal skirt, three struts and a two-ear mounting flange below (S1 Fig. 2)
+- heater mass 28.4-28.6 g In625 and 58.1-59.4 g Ta (S1 Table 1); heater built by HiEta on a Renishaw AM250, In625
+  at 60 um layers and Ta at 30 um (S1)
 still_guessed:
-- every dimension of the actual STAR/HTR thruster; electrical interface; support part added after the retrofit
+- heater internals (coil, mesh, flexible elements), tube radii and wall thickness, nozzle throat and contour, wall
+  thickness of the case, the screw joints between heater, nozzle and case
 model:
   bbox_mm:
-  - 22.014
-  - 22.021
-  - 34.342
-  volume_mm3: 2731.8
+  - 51.0
+  - 51.0
+  - 107.0
+  volume_mm3: 17477.1
   valid_solid: true
-  mass_g_in_original_material: 23.1
-  mass_g_in_AlSi10Mg: 7.3
-  stl_triangles: 6172
+  mass_g_in_original_material: 147.5
+  mass_g_in_AlSi10Mg: 46.7
+  stl_triangles: 7550
 ft1:
   beds:
     T3 (112 x 51 mm, 11 mm tall):
-      scale: 0.5003
+      scale: 0.2157
       up_axis: x
       turn_deg: 0.0
       footprint_mm:
-      - 21.99
-      - 34.31
-      height_mm: 21.99
+      - 51.0
+      - 107.0
+      height_mm: 51.0
       fits_full_size: false
     D40 (39.8 mm, 15 mm tall):
-      scale: 0.6822
+      scale: 0.2941
       up_axis: x
-      footprint_dia_mm: 38.16
-      height_mm: 21.99
+      footprint_dia_mm: 108.93
+      height_mm: 51.0
       fits_full_size: false
     D25 (24.8 mm, 15 mm tall):
-      scale: 0.5451
-      up_axis: y
-      footprint_dia_mm: 38.16
-      height_mm: 21.99
+      scale: 0.191
+      up_axis: x
+      footprint_dia_mm: 108.93
+      height_mm: 51.0
       fits_full_size: false
   margin_mm: 2.0
   fits_full_size_on: []
   best_bed: D40 (39.8 mm, 15 mm tall)
-  best_scale: 0.6822
+  best_scale: 0.2941
   fine_features:
-  - 'smallest wall 0.273 mm at 0.682 scale: near FT-1''s resolution (< 0.4 mm, est.)'
-  - 'smallest channel/hole 0.682 mm at 0.682 scale: near FT-1''s resolution (< 0.8 mm, est.)'
-  verdict: does not fit full size; best is 0.682x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+  - 'smallest wall 0.118 mm at 0.294 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.6 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.176 mm at 0.294 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.294x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
 files:
   step: southampton-sstl-printed-resistojet.step
   stl: southampton-sstl-printed-resistojet.stl
   render: render.png
-section_suggestion: 'the whole heat exchanger and flange (22 mm across, about 36 mm tall) as a 15 mm tall half:
-  the lower 15 mm at full size on the D25 sleeve'
+section_suggestion: the heater alone (about 24 mm across, 40 mm long) as a 15 mm long full-diameter slice on the
+  D25 sleeve, or the mounting flange and struts (34 mm) on the D40 plate
+committed_images:
+- file: ref-s1-fig2-bb02-assembly.jpg
+  source: S1
+  license: CC BY 4.0 (Robinson et al., Materials & Design 222, 111099, 2022)
+  shows: 'Fig. 2: BB-02 cutaway CAD (left) and photograph dimensioned 82 mm tall and 51 mm wide (right)'

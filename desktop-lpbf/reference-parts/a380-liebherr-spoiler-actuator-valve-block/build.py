@@ -1,8 +1,10 @@
 """A380 spoiler-actuator hydraulic valve block (Liebherr-Aerospace with TU Chemnitz and Airbus; titanium LPBF; first
 3D printed primary flight control hydraulic component flown on an Airbus, 30 March 2017). Reconstruction for issue 430,
 redrawn from Liebherr's photos of the printed block alone and mounted on the actuator (published by TU Chemnitz): a
-cluster of cylindrical valve bores joined by curved external tubes, not a drilled rectangular block. No dimension is
-published, so the size is an estimate (grade D).
+cluster of cylindrical valve bores joined by curved external tubes, not a drilled rectangular block. A CC BY-SA 4.0
+photo of the flight-test actuator with the printed block on Liebherr's ILA 2018 stand (Matti Blume, Wikimedia Commons,
+S8, committed as ref-ila2018-spoiler-actuator.jpg) confirms that layout on the whole actuator. No dimension or scale
+object is published in any of them, so the size is still an estimate (grade D).
 Run with the CadQuery env: python build.py
 """
 import math
@@ -30,6 +32,13 @@ S = [
            "photo 7973-1: the printed valve block alone (cylindrical valve bores with capped ends, curved external tubes, "
            "an electrical connector boss, screwed cover pads); photo 7973-0: the block mounted under the actuator "
            "cylinder; proportions and the size estimate"),
+    Source("S8", "ILA 2018, Schönefeld (1X7A5261): Spoiler actuator with 3D printed valve block", "Matti Blume, via "
+           "Wikimedia Commons (photo taken on Liebherr-Aerospace's stand, ILA Berlin 2018)", "2018-04-25",
+           "https://commons.wikimedia.org/wiki/File:ILA_2018,_Sch%C3%B6nefeld_(1X7A5261).jpg",
+           "CC BY-SA 4.0 (author's own work)", "the complete spoiler actuator (rear eye, cylinder, rod-end clevis) "
+           "with the printed valve block, its curved external tubes, capped valve ends, cover plate and yellow port "
+           "cap, on a placard 'Spoiler Actuator with 3D Printed Valve Block' and 'Flying on A380 Test Aircraft'; "
+           "topology check only (no scale object)"),
 ]
 EST = "est.: no published value"
 d = {
@@ -108,21 +117,25 @@ part = Part(
     name="A380 spoiler actuator valve block (Liebherr, titanium LPBF; valve bores and curved tubes, size estimated)",
     catalog_id="a380-liebherr-spoiler-actuator-valve-block", material="Ti-6Al-4V", process="LPBF",
     grade="D",
-    grade_reason="topology from Liebherr's photos of the printed block alone and on the actuator (S6): cylindrical valve "
+    grade_reason="topology from Liebherr's photos of the printed block alone and on the actuator (S6), confirmed on the "
+                 "whole flight-test actuator by an openly licensed ILA 2018 photo (S8): cylindrical valve "
                  "bores with capped ends, joined by curved external tubes, with a connector boss and screwed cover pads. "
-                 "No dimension or scale object is published; the 140 mm length is estimated from the block's size "
+                 "No dimension or scale object is published (S8 has none either: only the placard and the actuator); the 140 mm length is estimated from the block's size "
                  "relative to the actuator cylinder (+-40 %) and every other size is a photo proportion times that "
                  "estimate. Bores and tube walls are estimates.",
     sources=S, dims=d,
     plausible=["the internal bores, their depths and the tube bores (none visible)", "the routing of the three tubes "
                "(S6 shows several; three representative arcs are drawn)", "the mounting tabs and hole size"],
     pins_down=["the topology: a near-net manifold of cylindrical valve bores (two parallel, two crossing) tied together "
-               "by curved external tubes, with an electrical connector boss, rather than a drilled block (S6)",
+               "by curved external tubes, with an electrical connector boss, rather than a drilled block (S6, S8)",
                "proportions of the valve cylinders to the block (+-15 %)"],
     still_guessed=["the absolute size (no scale object; 140 mm from the actuator proportion and an assumed 60 mm "
                    "cylinder)", "bores, wall and tube thickness, port sizes, the exact valve layout and tube count",
                    "Ti-6Al-4V (S1 says titanium powder)"],
     min_wall=(v("tube_od") - v("tube_bore")) / 2, min_hole=v("tube_bore"), section_axis="y", view=(1, -1.3, 1.0),
+    images=[("ref-ila2018-spoiler-actuator.jpg", "S8", "CC BY-SA 4.0 (Matti Blume, Wikimedia Commons)",
+             "the A380 flight-test spoiler actuator with the printed valve block on Liebherr's ILA 2018 stand "
+             "(960 px copy of the Commons file)")],
     role="Hydraulic valve block of the A380 spoiler actuator (primary flight control): it carries the actuator's control "
          "valves and routes hydraulic fluid between them and the cylinder it is mounted under. Liebherr printed it in "
          "titanium with TU Chemnitz and Airbus; it performs like the forged block, is 35 % lighter with fewer parts "
@@ -136,6 +149,11 @@ part = Part(
    long; with an assumed 60 mm cylinder that gives 140 mm (+-40 %).
 3. Valve, boss and tube diameters are proportions read off the block photo times that length. Three representative
    tube arcs are drawn; bores, depths and walls are estimates.
+4. Upgrade pass (2026-12-13): an openly licensed photo of the same flight-test actuator on Liebherr's ILA 2018 stand
+   (S8, CC BY-SA 4.0, committed as ref-ila2018-spoiler-actuator.jpg) shows the printed block in place between the
+   rear eye and the rod-end clevis, with its curved tubes, capped valve ends, cover plate and yellow port cap. It
+   confirms the S6 topology, but it has no scale object (only the placard and the 3D printed stand), and no
+   dimension of the actuator is published, so the size stays an estimate and the grade stays D.
 """,
     section_suggestion="one valve cylinder with a curved tube root: an 11 mm slice, about 100 x 50 mm, at full size on T3",
     print_note="""
