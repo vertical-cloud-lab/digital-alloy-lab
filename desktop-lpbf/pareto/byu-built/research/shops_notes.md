@@ -49,6 +49,6 @@ Links: [issue 344](https://github.com/vertical-cloud-lab/digital-alloy-lab/issue
 
 ## Still open
 - **PF.** Its 2026 rate and queue, whether it routinely holds ±0.05 mm and H7, and whether it TIG-welds 316L with back-purge.
-- **EB 117.** Whether its TAs will take a 30-70 h research batch; training session lengths; waterjet fees.
+- **EB 117.** Whether its TAs will take a research batch (4 pieces and about 24 h of CNC time for B or K, 9 pieces and about 56 h for C); training session lengths; waterjet fees.
 - **Other shops.** Whether the Physics and Chemistry shops serve other departments; the MFGEN weld lab's room; any BYU honing or lapping.
 - **Purchasing.** The capstone pages require two quotes and a BYU vendor number for off-campus shops. Check whether the lab's ME Orders route asks the same.

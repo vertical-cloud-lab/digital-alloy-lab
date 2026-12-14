@@ -9,10 +9,10 @@ Rows are in `stage_parts.csv` (97 rows: 44 page, 42 snippet, 11 estimate). For A
 | A1 belt recoater | Zaber X-LSM150B-E03 ($3,004) | $209 | $235 | SKR Mini E3 V3 (TMC2209) + 17HS19 / Teensy 4.1 + closed-loop CL42T kit |
 | A2 screw recoater | same | $218 | $282 | T8 x 4 anti-backlash + coupler / SFU1204 C7 kit (ships Jan 8) |
 | A_LX Misumi LX | same | $579 floor | not read | $447.60 is the series' starting price; the configured LX26 price could not be read |
-| B build piston | Thorlabs KMTS50E/M ($2,395-2,480) | $290 | $298 | 5.18:1 geared NEMA 17 + SKR / closed-loop kit + Teensy |
+| B build piston | Thorlabs KMTS50E/M bundle, TH1 ($1,986; TH2 adds up to $75 of cable) | $290 | $298 | 5.18:1 geared NEMA 17 + SKR / closed-loop kit + Teensy |
 | B extras | | | | C5 ground screw +$151 (plus end machining and BK/BF10, not priced); check indicator +$100-322 |
 | A1 + B, one controller | | $455 | $501 | the board or Teensy counted once |
-| C frame extrusion | bill: cut to length $263 ($278 with 4 end taps) | $206 | $486 | uncut bars before freight / plus $75-140 oversize freight a bar |
+| C frame extrusion | the extrusion in E4, cut to length by 80/20 (the bill's route): $263, $278 with 4 end taps | $206 | $486 | uncut bars before freight / plus $75-140 oversize freight a bar |
 | D heater, each | LulzBot $20.00 (in stock; bill $20-30 holds) | $4-5 | $25 | generic 24 V 50 W (Amazon) / Slice Industrial 50 W; for FT-1's 15 heaters, $60-75 against $300 |
 | D thermocouple, each | LulzBot sells none (thermistors $20-25) | $7.59 | $29.99 | generic Ø6 probe / Slice; E3D Ø3 x 15 cartridge $8.99 |
 | E stock | | see below | | Speedy Metals pages; Midwest is an estimate (price tiers), Online Metals a snippet |
