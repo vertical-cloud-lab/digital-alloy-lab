@@ -195,9 +195,10 @@ add(key="nasa-enable01", agency="NASA", component="Marshall Space Flight Center 
     status="open", pi=NASA_PI, sb_min="2/3 in Phase I, 1/2 in Phase II",
     ri_min="None required; university subcontract up to 1/3 in Phase I, 1/2 in Phase II", own=NASA_OWN,
     sec=NASA_SEC, areas="1, 2", repo=links("monitoring", "refparts", "printfirst"),
-    fit=2, why=("Wants LPBF seed parts extended by laser-powder DED to parts over 1 m, with in-situ monitoring and a "
-                "qualification path; the lab could supply interface coupons, monitoring and the reference-part "
-                "catalog, but the work needs a large DED partner and alloy development is not the point."),
+    fit=3, why=("Wants LPBF seed parts extended by laser-powder DED to parts over 1 m, with in-situ monitoring and a "
+                "qualification path for fracture-critical parts; the lab can supply LPBF interface coupons, "
+                "monitoring and the reference-part catalog (rocket-engine and structural parts), but a partner with "
+                "large DED has to prime, and alloy development is not the point."),
     sources=NASA_SRC + " ; https://www.bwcoconsulting.com/fod/enable-01-27a")
 
 for key, topic, title, areas, repo, fit, why in [
@@ -235,7 +236,7 @@ for key, topic, title, areas, repo, fit, why in [
         d2p2="Fast-Track yes (needs an NSF research award active in the past 5 years and customer-discovery training); no Direct to Phase II",
         open=NSF_OPEN, close=NSF_CLOSE, status="open (standing)", pi=NSF_PI,
         sb_min="SBIR: 2/3 in Phase I, 1/2 in Phase II. STTR: 40%", ri_min="STTR: 30%", own=NSF_OWN, sec=NSF_SEC,
-        areas=areas, repo=repo, fit=fit, why=why, sources=NSF_SRC)
+        areas=areas, repo=repo, fit=fit, why=why, sources=NSF_SRC, group="nsf")
 
 add(key="dod-n27tz02-nv013", agency="DoD (Department of War)", component="Navy, Office of Naval Research",
     solicitation="DoW 2027 STTR BAA (27.TZ), Release 2",
@@ -389,21 +390,62 @@ add(key="doe-genesis-t3t4", agency="DOE", component="OTC, through ConnectWerx (G
                 "work exactly; closed, and no second Genesis SBIR round is announced."),
     sources="https://sbir-sttr.connectwerx.org/portfolio-items/fy26genesismission/")
 
+# ---- watch rows that are not single topics (README tables only, not topics.csv) ----------------------
+WATCH = [
+    dict(key="dod-sttr-next", agency="DoD (Department of War)", topic="FY2027 STTR BAA Releases 4-9",
+         title="new topics pre-release on the first Wednesday of each month",
+         url="https://www.dodsbirsttr.mil/topics-app/", route="STTR only", status="upcoming", fit=None,
+         close="2027-02-24 to 2027-07-21", open="2027-01-06 (Release 4 pre-release)", faculty_pi=True,
+         why=("Releases 4-9 pre-release 2027-01-06, 02-03, 03-03, 04-07, 05-05 and 06-02 and close four to seven "
+              "weeks after opening; Navy AI/ML-for-AM and AM-alloy topics have appeared in past releases.")),
+    dict(key="nasa-sttr-next", agency="NASA", topic="2027 STTR appendix (not announced)",
+         title="NASA expects 2-3 appendices a fiscal year; its only 2026 STTR call ran 2026-04-21 to 05-21",
+         url="https://www.nasa.gov/sbir_sttr/", route="STTR only", status="upcoming", fit=None,
+         close="unknown", open="unknown", faculty_pi=True,
+         why=("By analogy with 2026, a spring 2027 STTR appendix is plausible but unannounced; NASA STTR lets the "
+              "research institution employ the PI.")),
+    dict(key="dod-sbir-next", agency="DoD (Department of War)", topic="FY2027 SBIR BAA and CSO Releases 4-9",
+         title="new topics pre-release on the first Wednesday of each month",
+         url="https://www.dodsbirsttr.mil/topics-app/", route="SBIR only", status="upcoming", fit=None,
+         close="2027-02-24 to 2027-07-21", open="2027-01-06 (Release 4 pre-release)",
+         why="Same monthly schedule as the STTR BAA; watch for AM, alloy and in-situ-monitoring topics."),
+]
+
 # ---- ranking -----------------------------------------------------------------------------------------
-STATUS_ORDER = {"open (pitch)": 0, "open": 0, "open (standing)": 0, "pre-release": 1, "upcoming": 2, "closed (watch)": 3}
+ACTIONABLE = {"open (pitch)", "open", "open (standing)", "pre-release", "upcoming"}
+STTR_FACULTY_PI = {"DOE", "DoD (Department of War)", "NASA"}   # NSF requires a company-employed PI
 
 
-def sortkey(r):
-    # higher fit first; then actionable before watch; then the earlier deadline first
-    return (-r["fit"], STATUS_ORDER.get(r["status"], 4), r["close"] or "9999")
+def faculty_pi(r):
+    return r.get("faculty_pi", r["agency"] in STTR_FACULTY_PI)
 
 
-sttr = sorted([r for r in R if r["route"] in ("STTR only", "SBIR or STTR")], key=sortkey)
-sbir = sorted([r for r in R if r["route"] in ("SBIR only", "SBIR or STTR")], key=sortkey)
-for i, r in enumerate(sttr, 1):
-    r["rank_sttr"] = i
-for i, r in enumerate(sbir, 1):
-    r["rank_sbir"] = i
+def sortkey(r, sttr_list):
+    watch = r["status"] not in ACTIONABLE
+    unknown = r.get("fit") is None
+    return (watch, unknown, -(r.get("fit") or 0), (not faculty_pi(r)) if sttr_list else False,
+            r.get("close") or "9999")
+
+
+def ranked(route_ok, sttr_list, rank_field):
+    """Sort, collapse each group (NSF) into its best row, and write the rank onto every member."""
+    rows = [r for r in R + WATCH if r["route"] in route_ok]
+    rows.sort(key=lambda r: sortkey(r, sttr_list))
+    out, leaders = [], {}
+    for r in rows:
+        g = r.get("group")
+        if g and g in leaders:
+            r[rank_field] = leaders[g][rank_field]
+            continue
+        out.append(r)
+        r[rank_field] = len(out)
+        if g:
+            leaders[g] = r
+    return out
+
+
+sttr = ranked(("STTR only", "SBIR or STTR"), True, "rank_sttr")
+sbir = ranked(("SBIR only", "SBIR or STTR"), False, "rank_sbir")
 
 COLS = [
     ("rank_sttr", "STTR rank"), ("rank_sbir", "SBIR rank"), ("route", "route"), ("agency", "agency"),
@@ -443,10 +485,20 @@ def table(rows, n=10):
         elif r["status"] == "open (standing)":
             close = "pitch any time; next full proposals 2027-03-04"
         elif r["status"] == "pre-release":
-            close = short_close(r) + " (opens " + r["open"].split(" ")[0] + ")"
+            o = r["open"].split(" ")[0]
+            close = short_close(r) + " (opens " + o + ")" if o[:1].isdigit() else r["close"]
+        elif r["status"] == "upcoming":
+            close = r["close"]
         title = f"[{r['topic']}: {r['title']}]({r['url']})"
-        out.append(f"| {i} | {r['agency'].replace(' (Department of War)', '')} | {title} | {r['route']} | {close} | "
-                   f"{r['fit']} | {r['why']} |")
+        if r.get("group") == "nsf":
+            others = [m for m in R if m.get("group") == "nsf" and m is not r]
+            title = (f"[NSF 26-510 / 26-511, {r['topic']}]({r['url']}); also "
+                     + ", ".join(m["topic"].split(" (")[0] for m in others))
+        fit = "watch" if r.get("fit") is None else str(r["fit"])
+        if r["status"].startswith("closed"):
+            fit += " (closed)"
+        cells = [str(i), r["agency"].replace(" (Department of War)", ""), title, r["route"], close, fit, r["why"]]
+        out.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
     return "\n".join(out)
 
 
