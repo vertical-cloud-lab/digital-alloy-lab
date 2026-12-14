@@ -70,6 +70,61 @@ Pages without a date were read on 2026-12-14. Just below the top 10, at about 1 
 `parts.csv` ranks 38 one-piece parts. For each one it gives the lasers, layer thickness, post-processing, whether the
 part is one piece or joined, and the source and its date, where these were published.
 
+## Record claims and whether they hold
+
+None of these claims has been measured or certified by an independent party. The last column says what backs
+each one. Sources are in `parts.csv` (`record_claim`, `verification`).
+
+| Claim | Who, year | What backs it |
+|---|---|---|
+| "world's largest single piece 3D printed rocket thruster" (1.3 m) | LEAP 71 and Eplus3D, 2024 | maker and customer; the part was shown at Formnext |
+| "one of the tallest metal powder bed fusion parts ever" (1.5 m precooler) | LEAP 71 and Farsoon, 2025 | maker and customer |
+| "the largest 3D printed aerospike engine built to date" (1 m) | LEAP 71 and HBD, 2026 | maker and customer; it overtakes AMCM and Hyperganic's 800 mm "world's largest" aerospike (2022) |
+| "the world's largest, single-part 3D printed combustion chamber" (860 mm) | Launcher and AMCM, 2020 | maker and customer; since overtaken by larger chambers |
+| "world's biggest single-piece 3D-printed inconel engine" (about 1 m) | Agnikul, 2025 | maker only |
+| "the first-ever metal 3D-printed TCF casing", "one of the largest-ever metal 3D-printed aerospace parts" | GE, 2022 | a peer-reviewed paper (AIAA 2024), which gives the size only as "nearly one meter" |
+| "one of the most challenging builds ever created using the LPBF process" (174 kg) | SLM Solutions for Sintavia, 2022 | maker and customer; no dimensions published |
+| "likely the largest, most complex powder bed fusion part ever produced in series production" (180 kg) | Additive Industries, 2019 | maker only; the 180 kg may be a whole build plate |
+| "the largest single-piece, non-welded powder bed laser components in the world" | Mears Machine, 2025 | no part named; the claimed 2 m diameter is larger than the 600 mm machines it names |
+| "the largest complex part of titanium alloy formed by selective laser melting" (21 kg) | Kunming University of Science and Technology, 2021 | the university's own claim, with supports counted in the mass; not credible as a world record |
+| "amongst the largest ever laser powder bed fusion structures to undergo powered flight" (4.5 m) | Divergent and Saab, 2025 | maker and customer; joined from 26 parts |
+
+## Maker by maker
+
+The issue named these makers. The largest part each has shown, with sources in `parts.csv` unless linked here:
+
+- **Nikon SLM, NXG XII 600 (600 x 600 x 600 mm) and 600E (600 x 600 x 1500 mm), 12 lasers:**
+  - the 174 kg impeller for Sintavia, built in under a week (2022);
+  - Porsche's 590 mm e-drive housing, in 21 h (2021);
+  - LEAP 71's 600 mm injector head, in 96 h or less on the 600E (2025).
+
+  ArianeGroup plans PBF parts "over 1m³" with Nikon SLM, and none has been shown yet
+  ([3D Printing Industry, 2025-06-24](https://3dprintingindustry.com/news/arianegroup-to-build-large-propulsion-system-parts-with-metal-am-241130/)).
+- **Colibrium (Concept Laser):** the X Line 2000R (800 x 400 x 500 mm, 2 lasers) makes Thales Alenia Space's 466 mm
+  satellite brackets in series (2019). No large M Line part was found.
+- **BLT:** the 1,350 mm titanium case (BLT-S1500, 2023), the 1.3 m array panel (BLT-S1000), and an 800 mm, 27 kg
+  engine part built in 175 h (BLT-S800).
+- **Farsoon:** the 1.5 m precooler (FS811M-U-8, 2025), the 1,035 mm TA15 fin (FS812M-U) and Deep Blue Aerospace's
+  780 mm combustion chamber, built in 96.5 h (2024).
+- **Eplus3D:** the 2.8 m casing (EP-M3050, 2026), the 1,940 mm section (EP-M2050, 2024) and LEAP 71's 1.3 m thruster
+  (EP-M650-1600, 2024).
+- **Velo3D, Sapphire XC 1MZ (600 mm diameter x 1000 mm, 8 x 1 kW,
+  [3D Printing Industry, 2022-06-17](https://3dprintingindustry.com/news/velo3d-launches-sapphire-xc-1mz-largest-3d-printer-yet-technical-specifications-and-pricing-210973/)):**
+  no named XC 1MZ part was found. Lockheed Martin's 751 mm ramjet was built on a Sapphire 1MZ in 192 h. Mears
+  Machine claims "the largest single-piece, non-welded powder bed laser components in the world" on Sapphire XC
+  machines, but names no part (2025).
+- **AddUp:** the FormUp 350 Evolution is 350 x 350 x 1000 mm with up to 4 x 500 W, and the FormUp 750 is "coming
+  soon" ([AddUp](https://addupsolutions.com/machines/pbf/formup-350-evolution/)). No part with a size was found.
+- **Adira:** a tiled laser melting concept for large parts
+  ([TCT, 2016-11-30](https://www.tctmagazine.com/adira-combines-both-laser-based-additive-manufacturing-techn/)).
+  No part with a size was found.
+- **GE, Project ATLAS:** the 1 m IN718 turbine center frame (MOnACO, 2022). Its design consolidates over 150 parts
+  into one, and it is about 30 % lighter
+  ([GE Aerospace, 2022-12-13](https://www.geaerospace.com/news/articles/manufacturing-product/turn-larger-lighter-additive-parts)).
+  GE also printed a combustor liner sized for the LEAP on the ATLAS beta (2017), but published no data for it.
+- **AMCM**, not on the issue's list, also belongs here: the 1.2 m copper chamber (M 8K), a 1 m aluminum part
+  (M 4K), and Launcher's 860 mm CuCrZr E-2 chamber, built in about 240 h on one laser (M 4K, 2020).
+
 ## How build time scales
 
 ![Build time against melted volume](build-time-vs-volume.png)
@@ -213,7 +268,7 @@ Naval Group's 300 kg hollow blade, its 2.5 m, 1 t five-blade propeller and a Tit
 
 | File | What it is |
 |---|---|
-| `parts.csv` | 66 LPBF rows: the size leaders, build-time and rate points, long builds, record claims, joined parts and LPBF-XXL builds. `rank_size` ranks one-piece LPBF parts by largest dimension. In `fit_use`, `yes` means the row is in the fit and `macro` means LPBF-XXL, which is plotted but not fitted. |
+| `parts.csv` | 66 LPBF rows (a blank cell means the source doesn't give the value): the size leaders, build-time and rate points, long builds, record claims, joined parts and LPBF-XXL builds. `rank_size` ranks one-piece LPBF parts by largest dimension. In `fit_use`, `yes` means the row is in the fit and `macro` means LPBF-XXL, which is plotted but not fitted. |
 | `comparators.csv` | 16 DED, wire-arc and cold-spray parts of similar size |
 | `fit_and_plot.py` | the fit and the plot: `python desktop-lpbf/large-format/largest-lpbf-parts/fit_and_plot.py` |
 | `fit.json` | fit coefficients, rates and the points used |
