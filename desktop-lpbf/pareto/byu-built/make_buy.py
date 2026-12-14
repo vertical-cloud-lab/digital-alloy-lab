@@ -165,11 +165,17 @@ BOUGHT = [
     ("C6", "Control cabinet (as drawn, built at BYU)", (1000, 1500), "already built at BYU (CTL-PANEL-DIY)",
      "controls/options.csv", (0, 0, 0), "make at BYU (as the front)", "a UL 508A panel shop costs $4,000-10,000"),
     ("L3, L4, L5b, L8b, L9, G5, G6", "Scan head, lens, scan card, window, beam dump, O2 analyzers", (0, 0),
-     "none", "", (0, 0, 0), "buy", "optics and sensors; a used hurrySCAN 25 at about $1,300 costs less than a galvo set "
+     "none", "", (0, 0, 0), "buy", "optics and sensors; a used hurrySCAN 25 at $1,286-1,360 costs less than a galvo set "
      "rated for 300 W, and building one means coated mirrors and servo tuning; the cheaper scan controllers (OPAL, "
      "JCZ) fail the process run's needs (pre-alpha firmware; a marking board's laser port)"),
     ("S2, S15, S18, S19, S21, S23, S26", "Safety kit (eyewear, FR coats, tools, spill kit, storage, bump test, LOTO)",
      (0, 0), "none", "", (0, 0, 0), "buy", "safety is never traded; owned items are in inventory.csv"),
+    ("S3, S20, S13, S14, G1", "Owned: Class D extinguisher (Amerex B570), explosion-proof vacuum (Nilfisk CFM 118EXP), "
+     "the atomizer's respirators and filters, a spare argon regulator", (4575, 4575), "none: the lab owns them",
+     "inventory.csv", (0, 0, 0), "owned (counted at $0 after its check)",
+     "counted at $0 once each passes its check in inventory.csv (the vacuum's nameplate and Nilfisk's approval for "
+     "AlSi10Mg, the masks' fit tests, the regulator's fitting and range; the extinguisher counts now); a failed check "
+     "means buying it, which is in each design's high end; safety items are never made"),
 ]
 
 

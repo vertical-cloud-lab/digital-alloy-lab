@@ -87,9 +87,9 @@ pump, gloves, and 250 g of AlSi10Mg. No oscilloscope, glovebox or spare PC was f
 
 ## The main make, buy or outsource calls ([`make_buy.csv`](make_buy.csv))
 
-The table covers 79 made pieces and 15 bought lines. Each has CAM, setup, machine and deburr hours, a learning
-penalty, stock, the best outside quote (PR 404) and a reason. The counts below are C's, with both beds; B and
-K skip the T3 bed's 15 pieces.
+The table covers 79 made pieces and 16 rows of bought lines (some rows group several, and one row is the owned items).
+Each made piece has CAM, setup, machine and deburr hours, a learning penalty, stock and the best outside quote
+(PR 404), and every row has a reason. The counts below are C's, with both beds; B and K skip the T3 bed's 15 pieces.
 
 - **Students, on the ME Prototyping Lab's manual mill and lathe** (no fee, stock only): 9 pieces, about 72 h.
 - **The Prototyping Lab's assistants, on its Haas CNC:** 9 pieces held to ±0.0005 in., about 56 h of their time. The

@@ -234,7 +234,8 @@ Ordered: the argon cylinder racks from the renovation (work order R4939), a mult
 
 ## Make, buy or outsource ([`make_buy.csv`](make_buy.csv))
 
-The table has 79 made pieces and 15 bought lines. Each row carries:
+The table has 79 made pieces and 16 rows of bought lines (some rows group several, and one row is the owned items).
+Each row carries:
 
 - the BYU route and its CAM, setup, machine and deburr hours;
 - a learning penalty: 1.4-2.8 times for students in a shop;
