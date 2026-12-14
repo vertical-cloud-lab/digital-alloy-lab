@@ -86,6 +86,10 @@ def main():
                     row[f"{mid}_walls{w}_h"] = round(r["hours"], 2)
             for w in WALLS[1:]:
                 row[f"wall_share{w}"] = round(wall_share(kind, D, w), 3)
+            vol_cm3 = tm.Part(kind, D).solid_volume_mm3() / 1e3
+            row["part_cm3"] = round(vol_cm3)
+            for w in WALLS:  # the part's own metal per hour (walls not counted)
+                row[f"gantry8_walls{w}_part_cm3_h"] = round(vol_cm3 / row[f"gantry8_walls{w}_h"], 1)
             rows.append(row)
             print(row)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -94,13 +98,15 @@ def main():
          f"Walls {GAP:.0f} mm off the part on each side (outside, and inside where the bore leaves room), lased every "
          "layer like the part. 0 mm = no walls (a full bed or powder heaps).", "",
          "| part | fixed array (lasers) | rotary bed, 8 | gantry, 8 heads: no walls / 0.5 mm / 1.5 mm walls | "
-         "roaming heads, 4: no walls / 0.5 mm / 1.5 mm walls | wall metal over part metal, 0.5 / 1.5 mm |",
-         "|---|---|---|---|---|---|"]
+         "roaming heads, 4: no walls / 0.5 mm / 1.5 mm walls | wall metal over part metal, 0.5 / 1.5 mm | "
+         "gantry, part metal per hour: no walls / 0.5 / 1.5 mm |",
+         "|---|---|---|---|---|---|---|"]
     for r in rows:
         L.append(f"| {r['part']}, {r['D_mm'] / 1000:g} m | {r['array_h']:.0f} h ({r['array_lasers']}) | {r['rotary8_h']:.0f} h | "
                  + " / ".join(f"{r[f'gantry8_walls{w}_h']:.0f}" for w in WALLS) + " h | "
                  + " / ".join(f"{r[f'headxy4_walls{w}_h']:.0f}" for w in WALLS) + " h | "
-                 + " / ".join(f"{100 * r[f'wall_share{w}']:.0f}" for w in WALLS[1:]) + " % |")
+                 + " / ".join(f"{100 * r[f'wall_share{w}']:.0f}" for w in WALLS[1:]) + " % | "
+                 + " / ".join(f"{r[f'gantry8_walls{w}_part_cm3_h']:.0f}" for w in WALLS) + " cm³/h |")
     (OUT / "walls.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

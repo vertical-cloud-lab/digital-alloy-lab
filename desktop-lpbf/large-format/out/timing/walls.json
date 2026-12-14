@@ -20,7 +20,11 @@
    "headxy4_walls0.5_h": 155.4,
    "headxy4_walls1.5_h": 173.83,
    "wall_share0.5": 0.096,
-   "wall_share1.5": 0.287
+   "wall_share1.5": 0.287,
+   "part_cm3": 9762,
+   "gantry8_walls0.0_part_cm3_h": 137.1,
+   "gantry8_walls0.5_part_cm3_h": 118.7,
+   "gantry8_walls1.5_part_cm3_h": 106.7
   },
   {
    "part": "ring",
@@ -36,7 +40,11 @@
    "headxy4_walls0.5_h": 467.54,
    "headxy4_walls1.5_h": 536.38,
    "wall_share0.5": 0.108,
-   "wall_share1.5": 0.325
+   "wall_share1.5": 0.325,
+   "part_cm3": 34689,
+   "gantry8_walls0.0_part_cm3_h": 180.5,
+   "gantry8_walls0.5_part_cm3_h": 147.2,
+   "gantry8_walls1.5_part_cm3_h": 128.3
   },
   {
    "part": "nozzle",
@@ -52,7 +60,11 @@
    "headxy4_walls0.5_h": 168.99,
    "headxy4_walls1.5_h": 209.6,
    "wall_share0.5": 0.286,
-   "wall_share1.5": 0.857
+   "wall_share1.5": 0.857,
+   "part_cm3": 7658,
+   "gantry8_walls0.0_part_cm3_h": 93.0,
+   "gantry8_walls0.5_part_cm3_h": 70.3,
+   "gantry8_walls1.5_part_cm3_h": 59.1
   },
   {
    "part": "nozzle",
@@ -68,7 +80,11 @@
    "headxy4_walls0.5_h": 681.28,
    "headxy4_walls1.5_h": 851.26,
    "wall_share0.5": 0.286,
-   "wall_share1.5": 0.857
+   "wall_share1.5": 0.857,
+   "part_cm3": 30711,
+   "gantry8_walls0.0_part_cm3_h": 102.2,
+   "gantry8_walls0.5_part_cm3_h": 75.4,
+   "gantry8_walls1.5_part_cm3_h": 62.3
   }
  ]
 }
