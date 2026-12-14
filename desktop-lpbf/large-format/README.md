@@ -355,6 +355,11 @@ vendors below publishes LPBF data at meter scale:
   500 mm with "a synchronized movement of the galvanometer scanners and the linear axis system"
   ([futureAM, 2019](https://www.futuream.fraunhofer.de/en/news_and_media/video-multi-scanner-on-the-fly-processing-LPBF.html)),
   and GE's ATLAS was "gantry-based" (section 8). Neither published a stitch accuracy.
+- **Measured, outside LPBF:** laser processing of wafers on a moving conveyor, with optical tracking feeding the
+  galvo, reached 13.2 µm (1σ) after compensation against 82.2 µm without, limited by a 10.2 ms sensor delay
+  ([Hoppe et al. 2025](https://doi.org/10.1109/tase.2025.3589129)); stitching galvo fields in micromachining reached
+  8.1 µm RMS ([Delgado 2016](https://doi.org/10.2961/jlmn.2016.02.0008)). Both via Edison
+  ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)).
 
 **Why SCANLAB's 25 µm warning does not bite here.** That error comes from latency multiplied by a fast move shared
 between stage and scanner. In this concept the galvo makes every fast move, and the gantry crawls at a near-constant
