@@ -1,6 +1,7 @@
 # Knee under $35,000: `byu-L1b-chiller-box-d40-recipe47-g3-d508-byu_belt-byu_screw-pinode-byu_shop-C`
 
 - **Purchases $27,328 / $33,990 / $44,446** (low / expected / high), with CB 154's facility work apart: $3,960 / $9,515 / $27,720.
+- Chance the purchases come in at or under $35,000: 87% with every price independent, 64% with half of each price's spread shared (Monte Carlo, each price uniform over its range; median $34,062).
 - Function score 0.695; prints E8 bars: no (Ø40 coupons only).
 - **Student hours 381 / 669 / 1194; weeks to first print 7.9 / 18.5 / 45.9** (first print 2027-02-15 / 2027-04-29 / 2027-11-08, at FT-1 FIRST COUPONS).
 - Safety gate: pass (strict), pass (optimistic).

@@ -1,6 +1,7 @@
 # Best design under $35,000: `byu-L1v2-loop-box-d40-recipe47-g4b-d508-byu_belt-byu_screw-pinode-byu_shop-C`
 
 - **Purchases $28,078 / $34,804 / $45,324** (low / expected / high), with CB 154's facility work apart: $3,410 / $8,140 / $25,520.
+- Chance the purchases come in at or under $35,000: 56% with every price independent, 52% with half of each price's spread shared (Monte Carlo, each price uniform over its range; median $34,877).
 - Function score 0.780; prints E8 bars: no (Ø40 coupons only).
 - **Student hours 385 / 675 / 1204; weeks to first print 7.9 / 18.8 / 45.9** (first print 2027-02-15 / 2027-04-30 / 2027-11-08, at FT-1 FIRST COUPONS).
 - Safety gate: pass (strict), pass (optimistic).

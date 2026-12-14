@@ -50,15 +50,15 @@
    25520.0
   ],
   "hours": [
-   384.5425,
+   384.5424999999999,
    674.6537500000001,
    1203.7
   ],
   "split": {
-   "orders, redraws, paperwork": 58.893750000000004,
    "assembly": 331.29,
-   "machining": 106.0,
    "cabinet": 110.97000000000001,
+   "orders, redraws, paperwork": 58.893750000000004,
+   "machining": 106.0,
    "BYU builds": 67.5
   },
   "weeks": [
@@ -285,6 +285,20 @@
     "the front's risk row, the loss in full ($4,516): used, as-is or no returns: time and the price lost (p = 0.25), estimate"
    ]
   ],
+  "mc": {
+   "independent": {
+    "p_under": 0.556825,
+    "p10": 33807.17312728451,
+    "p50": 34877.19932684588,
+    "p90": 35938.57394769067
+   },
+   "half shared": {
+    "p_under": 0.5181,
+    "p10": 32147.803539496646,
+    "p50": 34875.82729591115,
+    "p90": 37610.66067241935
+   }
+  },
   "chain": [
    [
     "shop booked",
@@ -375,15 +389,15 @@
    27720.0
   ],
   "hours": [
-   442.5875,
+   442.5874999999999,
    781.25125,
    1404.8000000000002
   ],
   "split": {
-   "orders, redraws, paperwork": 46.40625,
    "assembly": 380.43,
-   "machining": 150.7,
    "cabinet": 136.21500000000003,
+   "orders, redraws, paperwork": 46.40625,
+   "machining": 150.7,
    "BYU builds": 67.5
   },
   "weeks": [
@@ -628,6 +642,20 @@
     "the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate"
    ]
   ],
+  "mc": {
+   "independent": {
+    "p_under": 0.0057,
+    "p10": 35914.67582226994,
+    "p50": 36943.69093922347,
+    "p90": 37959.63370331051
+   },
+   "half shared": {
+    "p_under": 0.2335,
+    "p10": 34004.632854246636,
+    "p50": 36921.54477272118,
+    "p90": 39872.08450308029
+   }
+  },
   "chain": [
    [
     "shop booked",
@@ -730,15 +758,15 @@
    27720.0
   ],
   "hours": [
-   381.09250000000003,
+   381.0924999999999,
    668.57875,
    1193.5
   ],
   "split": {
-   "orders, redraws, paperwork": 52.81875,
    "assembly": 331.29,
-   "machining": 106.0,
    "cabinet": 110.97000000000001,
+   "orders, redraws, paperwork": 52.81875,
+   "machining": 106.0,
    "BYU builds": 67.5
   },
   "weeks": [
@@ -965,6 +993,20 @@
     "the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate"
    ]
   ],
+  "mc": {
+   "independent": {
+    "p_under": 0.8682,
+    "p10": 32982.76337796299,
+    "p50": 34061.81613939161,
+    "p90": 35125.52187414368
+   },
+   "half shared": {
+    "p_under": 0.6405,
+    "p10": 31360.79929308743,
+    "p50": 34046.02632290263,
+    "p90": 36750.23246601018
+   }
+  },
   "chain": [
    [
     "shop booked",
@@ -1003,5 +1045,328 @@
     90.8
    ]
   ]
- }
+ },
+ "_waterfall": [
+  {
+   "step": "the front's knee, priced as purchases only (tax paid, nothing owned, everything bought or outsourced)",
+   "change": {},
+   "purchases": [
+    44771.71880499999,
+    53958.37518249999,
+    63241.57464999997
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    6.95,
+    16.825,
+    40.975
+   ],
+   "hours": [
+    352.1415,
+    613.1835,
+    1071.357
+   ],
+   "safety": true
+  },
+  {
+   "step": "owned equipment at $0 (inventory.csv, with its checks)",
+   "change": {
+    "owned": "checked"
+   },
+   "purchases": [
+    43283.299915,
+    50736.246987499995,
+    61940.51714999999
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    6.95,
+    16.825,
+    40.975
+   ],
+   "hours": [
+    352.1415,
+    613.1835,
+    1071.357
+   ],
+   "safety": true
+  },
+  {
+   "step": "BYU's sales-tax exemption on orders of $1,000 or more and on purchase orders",
+   "change": {
+    "tax": "byu"
+   },
+   "purchases": [
+    40987.44161000001,
+    48158.3756375,
+    59080.63275499999
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    6.95,
+    16.825,
+    40.975
+   ],
+   "hours": [
+    352.1415,
+    613.1835,
+    1071.357
+   ],
+   "safety": true
+  },
+  {
+   "step": "recoater stage built at BYU (belt on an MGN12 rail)",
+   "change": {
+    "recoater": "byu_belt"
+   },
+   "purchases": [
+    37979.24202500001,
+    45160.55755999999,
+    56093.19618499999
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    7.1,
+    17.7,
+    43.225
+   ],
+   "hours": [
+    370.254,
+    647.77725,
+    1138.507
+   ],
+   "safety": true
+  },
+  {
+   "step": "piston stage built at BYU (ball screw)",
+   "change": {
+    "piston": "byu_screw"
+   },
+   "purchases": [
+    36462.941355,
+    43730.15246999999,
+    54748.686675
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    7.125,
+    17.975,
+    43.95
+   ],
+   "hours": [
+    377.154,
+    658.57725,
+    1160.607
+   ],
+   "safety": true
+  },
+  {
+   "step": "made parts at BYU by students and the Prototyping Lab",
+   "change": {
+    "route": "byu_shop"
+   },
+   "purchases": [
+    34323.979005,
+    41811.19011999999,
+    53119.724324999996
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    8.625,
+    20.55,
+    49.525
+   ],
+   "hours": [
+    417.43249999999995,
+    740.39875,
+    1326.6100000000001
+   ],
+   "safety": true
+  },
+  {
+   "step": "the T3 pieces at BYU too",
+   "change": {
+    "t3_route": "byu_shop"
+   },
+   "purchases": [
+    33338.93673,
+    40866.44990749999,
+    52215.286174999994
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    8.85,
+    21.025,
+    52.15
+   ],
+   "hours": [
+    438.42499999999995,
+    779.6500000000001,
+    1405.8500000000001
+   ],
+   "safety": true
+  },
+  {
+   "step": "lean listed controls (the controls run's cheaper picks)",
+   "change": {
+    "cab": "lean"
+   },
+   "purchases": [
+    32597.755220000003,
+    40070.43331749999,
+    51337.311415
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    8.85,
+    21.025,
+    52.15
+   ],
+   "hours": [
+    438.42499999999995,
+    779.6500000000001,
+    1405.8500000000001
+   ],
+   "safety": true
+  },
+  {
+   "step": "generic heater cartridges",
+   "change": {
+    "heater": "generic"
+   },
+   "purchases": [
+    32382.153220000004,
+    39790.89856749999,
+    50993.843915
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    8.85,
+    21.025,
+    52.15
+   ],
+   "hours": [
+    438.42499999999995,
+    779.6500000000001,
+    1405.8500000000001
+   ],
+   "safety": true
+  },
+  {
+   "step": "Arduino Opta as the I/O node",
+   "change": {
+    "io": "opta"
+   },
+   "purchases": [
+    31779.985720000004,
+    39251.65356749999,
+    50517.521414999996
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    8.85,
+    21.625,
+    53.675
+   ],
+   "hours": [
+    453.94999999999993,
+    803.8825,
+    1451.7500000000002
+   ],
+   "safety": true
+  },
+  {
+   "step": "one heater zone (the well left unheated)",
+   "change": {
+    "well": "cold"
+   },
+   "purchases": [
+    31504.5269,
+    38957.9497475,
+    50205.572595
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    8.875,
+    21.675,
+    53.825
+   ],
+   "hours": [
+    455.2374999999999,
+    806.22625,
+    1455.8000000000002
+   ],
+   "safety": true
+  },
+  {
+   "step": "the T3 bore on PF's wire EDM",
+   "change": {
+    "edm": "pf"
+   },
+   "purchases": [
+    31525.0269,
+    38661.6997475,
+    49592.572595
+   ],
+   "function": 0.9516763676411589,
+   "weeks": [
+    8.875,
+    21.675,
+    53.825
+   ],
+   "hours": [
+    455.2374999999999,
+    806.22625,
+    1455.8000000000002
+   ],
+   "safety": true
+  },
+  {
+   "step": "the refurbished YLR-200-SM-EOS with a chiller in place of the used YLR-400 and its loop (the YLR-400 listing has ended)",
+   "change": {
+    "laser": "L1b",
+    "cooling": "chiller"
+   },
+   "purchases": [
+    29775.036900000003,
+    37153.209747500005,
+    48325.58259499999
+   ],
+   "function": 0.8807508084237297,
+   "weeks": [
+    8.675,
+    21.225,
+    52.475
+   ],
+   "hours": [
+    446.0374999999999,
+    787.3262500000001,
+    1415.0000000000002
+   ],
+   "safety": true
+  },
+  {
+   "step": "the unbraced gantry (g3)",
+   "change": {
+    "frame": "g3"
+   },
+   "purchases": [
+    29625.036900000003,
+    36878.209747500005,
+    47925.58259499999
+   ],
+   "function": 0.8439461148511174,
+   "weeks": [
+    8.675,
+    21.075,
+    52.125
+   ],
+   "hours": [
+    442.5874999999999,
+    781.25125,
+    1404.8000000000002
+   ],
+   "safety": true
+  }
+ ]
 }

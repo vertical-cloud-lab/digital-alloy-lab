@@ -126,6 +126,62 @@ def over_budget(d, o):
     return out
 
 
+# ---- the chance of coming in under $35,000 ------------------------------------------------------------------------
+def mc(o, n=40000, seed=435):
+    """Monte Carlo of the expected-case purchases: each bought line (its freight included) and each other purchase row
+    uniform between its low and high; the owned items' checks taken as passing (their failure is listed apart).
+    Two cases: every item independent, and half of each item's spread shared by all (prices that move together:
+    a busy season, freight, one person's estimates). Returns P(purchases <= $35,000) and the 10/50/90 % points."""
+    rng = np.random.default_rng(seed)
+    L = [x for x in o["lines"] if x["hi"] > 0 or x["lo"] > 0]
+    lo = [x["lo"] for x in L]
+    hi = [x["hi"] for x in L]
+    for r in o["rows"]:
+        if r[0].startswith(("Bought parts", "Freight inside", "Owned items bought")):
+            continue
+        lo.append(r[1])
+        hi.append(r[3])
+    lo, hi = np.array(lo), np.array(hi)
+    out = {}
+    for name, w in (("independent", 0.0), ("half shared", 0.5)):
+        u = (1 - w) * rng.random((n, len(lo))) + w * rng.random((n, 1))
+        tot = (lo + (hi - lo) * u).sum(1)
+        q = np.percentile(tot, [10, 50, 90])
+        out[name] = dict(p_under=float((tot <= BUDGET).mean()), p10=float(q[0]), p50=float(q[1]), p90=float(q[2]))
+    return out
+
+
+# ---- where the savings come from ------------------------------------------------------------------------------------
+STEPS = [("the front's knee, priced as purchases only (tax paid, nothing owned, everything bought or outsourced)", {}),
+         ("owned equipment at $0 (inventory.csv, with its checks)", dict(owned="checked")),
+         ("BYU's sales-tax exemption on orders of $1,000 or more and on purchase orders", dict(tax="byu")),
+         ("recoater stage built at BYU (belt on an MGN12 rail)", dict(recoater="byu_belt")),
+         ("piston stage built at BYU (ball screw)", dict(piston="byu_screw")),
+         ("made parts at BYU by students and the Prototyping Lab", dict(route="byu_shop")),
+         ("the T3 pieces at BYU too", dict(t3_route="byu_shop")),
+         ("lean listed controls (the controls run's cheaper picks)", dict(cab="lean")),
+         ("generic heater cartridges", dict(heater="generic")),
+         ("Arduino Opta as the I/O node", dict(io="opta")),
+         ("one heater zone (the well left unheated)", dict(well="cold")),
+         ("the T3 bore on PF's wire EDM", dict(edm="pf")),
+         ("the refurbished YLR-200-SM-EOS with a chiller in place of the used YLR-400 and its loop "
+          "(the YLR-400 listing has ended)", dict(laser="L1b", cooling="chiller")),
+         ("the unbraced gantry (g3)", dict(frame="g3"))]
+
+
+def waterfall():
+    d = dict(B.KNEE)
+    out = []
+    for what, ch in STEPS:
+        d = dict(d, **ch)
+        ok, why = S.feasible(d)
+        assert ok, (what, why)
+        o = B.evaluate(d, detail=False, schedule=True)
+        out.append(dict(step=what, change=ch, purchases=o["purchases"], function=o["function"], weeks=o["weeks"],
+                        hours=o["hours"], safety=o["safety"]))
+    return out
+
+
 # ---- BOM pages ----------------------------------------------------------------------------------------------------
 def bom(name, d, o, sens, over):
     BOM.mkdir(exist_ok=True)
@@ -156,6 +212,9 @@ def bom(name, d, o, sens, over):
     md = [f"# {NAMES[name]}: `{sl}`", "",
           f"- **Purchases {money(p[0])} / {money(p[1])} / {money(p[2])}** (low / expected / high), with CB 154's "
           f"facility work apart: {money(fac[0])} / {money(fac[1])} / {money(fac[2])}.",
+          f"- Chance the purchases come in at or under $35,000: {o['mc']['independent']['p_under']:.0%} with every "
+          f"price independent, {o['mc']['half shared']['p_under']:.0%} with half of each price's spread shared "
+          f"(Monte Carlo, each price uniform over its range; median {money(o['mc']['independent']['p50'])}).",
           f"- Function score {o['function']:.3f}; prints E8 bars: "
           f"{'yes' if d['bed'] in ('t3', 'd40_then_t3') else 'no (Ø40 coupons only)'}.",
           f"- **Student hours {h[0]:.0f} / {h[1]:.0f} / {h[2]:.0f}; weeks to first print {wk[0]:.1f} / {wk[1]:.1f} / "
@@ -274,6 +333,7 @@ def main():
     for k, p in picks.items():
         d = p["design"]
         o = full(d)
+        o["mc"] = mc(o)
         sens = sensitivities(d, o)
         over = over_budget(d, o)
         sl = bom(k, d, o, sens, over)
@@ -281,12 +341,16 @@ def main():
                       safety_if_confirmed=o["safety_if_confirmed"], purchases=o["purchases"],
                       facility=o["price_facility"], hours=o["hours"], split=o["hours_split"], weeks=o["weeks"],
                       date=o["date"], milestone=o["milestone"], owned_checks=o["owned_checks"],
-                      rows=[list(r) for r in o["rows"]], sens=sens, over=over,
+                      rows=[list(r) for r in o["rows"]], sens=sens, over=over, mc=o["mc"],
                       chain=o["sched"]["chain"] if o.get("sched") else None)
         print(k, sl, [round(x) for x in o["purchases"]], round(o["function"], 3), [round(w, 1) for w in o["weeks"]],
-              [round(x) for x in o["hours"]], flush=True)
+              [round(x) for x in o["hours"]], {c: round(v["p_under"], 2) for c, v in o["mc"].items()}, flush=True)
+    res["_waterfall"] = waterfall()
+    for w in res["_waterfall"]:
+        print(f"{w['purchases'][1]:9.0f} {w['function']:.3f} {w['weeks'][1]:5.1f} {w['hours'][1]:5.0f} "
+              f"{w['safety']} {w['step'][:70]}", flush=True)
     json.dump(res, open(OUT / "report.json", "w"), indent=1, default=str)
-    plot(picks, res)
+    plot(picks, {k: v for k, v in res.items() if not k.startswith("_")})
 
 
 if __name__ == "__main__":

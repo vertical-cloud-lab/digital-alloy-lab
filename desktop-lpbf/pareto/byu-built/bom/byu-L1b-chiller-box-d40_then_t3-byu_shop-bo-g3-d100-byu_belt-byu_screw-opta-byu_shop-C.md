@@ -1,6 +1,7 @@
 # Cheapest safe design that prints E8 bars: `byu-L1b-chiller-box-d40_then_t3-byu_shop-bo-g3-d100-byu_belt-byu_screw-opta-byu_shop-C`
 
 - **Purchases $29,625 / $36,878 / $47,926** (low / expected / high), with CB 154's facility work apart: $3,960 / $9,515 / $27,720.
+- Chance the purchases come in at or under $35,000: 1% with every price independent, 23% with half of each price's spread shared (Monte Carlo, each price uniform over its range; median $36,944).
 - Function score 0.844; prints E8 bars: yes.
 - **Student hours 443 / 781 / 1405; weeks to first print 8.7 / 21.1 / 52.1** (first print 2027-02-19 / 2027-05-18 / 2027-12-21, at FT-1 FIRST BARS).
 - Safety gate: pass (strict), pass (optimistic).
