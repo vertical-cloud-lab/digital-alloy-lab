@@ -37,8 +37,9 @@ real builds only for scale.
     powder in the machine 24-34 times. It is 1.4-1.6 times slower on rings, and on dense blocks every machine is
     limited by its laser count.
 - **Best alternative: a rotary bed for rings and nozzles.** It matches the gantry's times (77 and 308 h for 1 and 2 m
-  nozzles) with fixed heads and no traveling bridge, but it only builds annular parts and it is still research
-  (ORNL). The fixed array stays the low-risk benchmark: shipped to 3 m, fastest on rings and blocks, but heavy on
+  nozzles). Its heads stay still on fixed arms, so with fiducials it holds the stitch to 12-13 µm on a quiet floor,
+  and to 12 µm on an office floor if the arms also rest on outer columns (FEA and budget, section 4). But it only
+  builds annular parts, and it is still research (ORNL). The fixed array stays the low-risk benchmark: shipped to 3 m, fastest on rings and blocks, but heavy on
   lasers and powder. For ENABLE, the best route is the gantry bay plus an LP-DED head in the same cell (section 9).
 - **Timing: LPBF is not too slow for meter-scale shells, but it is for solid parts of hundreds of kilograms.**
   - Today's machines take 1-3 weeks for 10-20 L of metal (PR 444's fit to 19 real builds); the 8-head gantry or
