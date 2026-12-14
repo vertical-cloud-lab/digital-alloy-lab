@@ -38,6 +38,7 @@ Labor counts in hours and weeks, not dollars.
    | Frame, window | braced gantry (g4b), Ø50.8 window | gantry as drawn (g3), Ø50.8 window | gantry as drawn (g3), Ø100 window |
    | **Purchases** | **about $35,000** ($150 under; $28,000 to $45,500) | **about $34,000** ($27,500 to $44,500) | **about $37,000** ($30,000 to $48,000) |
    | Chance of $35,000 or less | 53-57 % | 65-88 % | under 1 % to 23 % |
+   | Budget for a 90 % chance | $36,000-37,500 | $35,000-36,500 | $38,000-40,000 |
    | Facility work, apart | about $8,000 ($3,500 to $25,500) | about $9,500 ($4,000 to $27,500) | about $9,500 ($4,000 to $27,500) |
    | Function score (the front's) | 0.780 | 0.695 | 0.844 |
    | Student hours | 632 (365 to 1,129) | 626 (361 to 1,116) | 736 (420 to 1,314) |
@@ -55,18 +56,26 @@ Labor counts in hours and weeks, not dollars.
    - **K** is the front's knee rule applied under $35,000: nearest the ideal on function, weeks and purchases after
      scaling. Its laser comes with returns.
    - **C** prints E8 bars, but its expected purchases are about $2,000 over. It fits only if prices land near
-     their low end. With no sales tax at all it is still about $36,000.
+     their low end. With no sales tax at all it is still about $36,000. It reaches about $34,500 only if the lab
+     also frees up a workbench and a PC for the RTC4, so B1 ($769) and C1 ($507) aren't bought. The inventory found
+     neither spare. The levers outside the model don't close it:
+     - the chiller can't get cheaper: PR 417's cooling study found these lasers need 1.1-1.8 kW at IPG's 1.5 bar
+       minimum, which rules out TEYU's smaller units;
+     - the T3 bed needs the Ø100 window and its own hopper, so it can't drop the Ø40 stage or the window;
+     - its other large lines are either safety items, which are never traded, or the scan head, cabinet, frame
+       and box, kept as bought for the reasons under "Make, buy or outsource" below.
 
    The chances come from a Monte Carlo that draws each price over its range, with its mean on the expected price
    (a split uniform: some expected prices aren't their range's midpoint). The first figure treats every price as
-   independent; the second lets half of each price move together.
+   independent; the second lets half of each price move together. The 90 % budget is the 90th percentile of the
+   same draws, in the same two cases.
 
    **Designs that fit with 80 % confidence** (`robust.py`, over the 256 safe designs whose expected purchases are
    under $36,000):
    - with every price independent: B's machine with the gantry as drawn (g3) and the Opta, function 0.747, about
      $34,000 expected, 18.3 weeks, 88 % under $35,000;
-   - with half of each price shared: K's laser and chiller with the drawn 32 L/min gas case and the Opta, function
-     0.611, about $33,000 expected, 18.0 weeks, 85 % under.
+   - with half of each price shared: K's laser and chiller with the drawn MK-11 nozzle at 32 L/min and the Opta,
+     function 0.611, about $33,000 expected, 18.0 weeks, 85 % under.
 
    Neither prints E8 bars.
 
@@ -112,13 +121,18 @@ Labor counts in hours and weeks, not dollars.
 
    **The students' hours set the pace, not any one part.** Until first print the two students are busy for 98-100 %
    of their hours, so the weeks follow the total hours. In the semester the pair works about 40 h a week, so every
-   40 h that BYU's choices add costs about a week. Changing the crew:
+   40 h that BYU's choices add costs about a week. Weeks to first print (expected) by crew and each student's hours
+   a week in the semester:
 
-   | Crew | B | C |
-   |---|---:|---:|
-   | Two students (as picked) | 17.7 weeks | 19.7 weeks |
-   | Three students | 14.6 weeks | 15.8 weeks |
-   | Two people full time | 10.5 weeks | 11.2 weeks |
+   | Crew | 10 h | 15 h | 20 h (as picked) | 28 h |
+   |---|---:|---:|---:|---:|
+   | B, two students | 31.3 | 22.2 | 17.7 | 13.8 |
+   | B, three students | 24.4 | 17.5 | 14.6 | 12.0 |
+   | C, two students | 36.0 | 25.1 | 19.7 | 15.1 |
+   | C, three students | 27.3 | 19.8 | 15.8 | 13.2 |
+
+   Two people full time from the start take B to 10.5 weeks and C to 11.2. Below 15 h a week the build runs into
+   the summer, which the model treats as more semester.
 
    Sending the made parts outside saves 2-2.5 weeks for about $2,000.
 

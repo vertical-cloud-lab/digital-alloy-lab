@@ -231,8 +231,9 @@ def bom(name, d, o, sens, over):
           f"- **Purchases {money(p[0])} / {money(p[1])} / {money(p[2])}** (low / expected / high), with CB 154's "
           f"facility work apart: {money(fac[0])} / {money(fac[1])} / {money(fac[2])}.",
           f"- Chance the purchases come in at or under $35,000: {o['mc']['independent']['p_under']:.0%} with every "
-          f"price independent, {o['mc']['half shared']['p_under']:.0%} with half of each price's spread shared "
-          f"(Monte Carlo, each price uniform over its range; median {money(o['mc']['independent']['p50'])}).",
+          f"price independent, {o['mc']['half shared']['p_under']:.0%} with half of each price's draw shared "
+          f"(Monte Carlo, each price drawn over its range with its mean on the expected price; median "
+          f"{money(o['mc']['independent']['p50'])}).",
           f"- Function score {o['function']:.3f}; prints E8 bars: "
           f"{'yes' if d['bed'] in ('t3', 'd40_then_t3') else 'no (Ø40 coupons only)'}.",
           f"- **Student hours {h[0]:.0f} / {h[1]:.0f} / {h[2]:.0f}; weeks to first print {wk[0]:.1f} / {wk[1]:.1f} / "

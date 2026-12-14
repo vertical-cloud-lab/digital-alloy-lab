@@ -1,9 +1,10 @@
 """Which designs fit $35,000 with confidence, not just at their expected price (issue 435).
 
 A capital budget can't be overrun, so the expected purchases are not the whole story: a design $200 under the line
-fits about half the time. This runs report.mc() (each price uniform over its range; every price independent, or half
-of each range shared) on every safe phase-2 design whose expected purchases are under $36,000, and picks the
-highest-function design whose chance of coming in at or under $35,000 is at least 80 % in each case.
+fits about half the time. This runs report.mc() (each price drawn over its range with its mean on the expected
+price; every price independent, or half of each price's draw shared) on every safe phase-2 design whose expected
+purchases are under $36,000, and picks the highest-function design whose chance of coming in at or under $35,000
+is at least 80 % in each case.
 
     python robust.py      # after run_byu.py: writes out/robust.csv and out/robust.json
 """
