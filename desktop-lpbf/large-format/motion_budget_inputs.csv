@@ -11,9 +11,9 @@ floor_workshop_um_s,800,um/s,"ISO workshop curve, 812.8 um/s (same page)"
 # Gantry drive and structure,,,
 ripple_n,20,N,"estimate: force ripple and cogging of the X drive, about 2 % of a 1 kN linear motor's peak force"
 drag_spot_um,1.0,um,"out/motion/gantry_modal.json: the leveler's drag moves the spot 0.6-1.0 um on a 2 m bridge (5 N/m, a margin over the repo's DEM)"
-v_lase_mm_s,10,mm/s,"estimate from timing_model.py: lase-limited gantry speeds are about 1-10 mm/s; 100 mm/s only on sparse layers where the leveler sets the pace"
+v_lase_mm_s,100,mm/s,"timing_model.py: the bridge runs each layer in one pass at up to the leveler's 100 mm/s and slows only where lasing is dense (2 m IN718 nozzles and rings average 20-50 mm/s a pass; blocks crawl at a few mm/s); the worst case for timing error is 100 mm/s"
 v_max_mm_s,100,mm/s,timing_inputs / machines.csv: the leveler's speed (v_level)
-a_slow_m_s2,0.001,m/s2,"estimate: speed changes between x-slices while lasing (1 to 10 mm/s over a 400 mm field is 0.1 mm/s^2; 1 mm/s^2 is a margin)"
+a_slow_m_s2,0.0125,m/s2,"estimate: speed changes between x-slices while lasing (100 to 10 mm/s over a 400 mm field is dv^2 / 2d, about 12.5 mm/s^2)"
 a_turn_m_s2,0.2,m/s2,estimate: deceleration at the end of a pass (lasing paused)
 zeta,0.02,-,gantry_modal.py: modal damping of a bolted steel frame (estimate there)
 turn_s,2.0,s,machines.csv: turn time at the end of each pass
@@ -52,5 +52,5 @@ dT_plate_K,1.0,K,estimate: plate temperature change between two neighboring expo
 plate_scale_fit,0.2,-,estimate: share of plate growth left after fitting a scale factor to plate fiducials
 # Fiducials,,,
 fid_um,3.0,um,"estimate, a design target: camera fix on a printed or etched mark through 0.5 m of warm argon (sub-pixel centroid, about 10 um pixels). Published camera calibrations of LPBF scan fields reach 7.9 um mean (NIST, one scanner), 17 +- 9 um between two lasers (Searle et al. 2024) and 95 % under 20 um (an industrial machine); heat haze can bias a camera by tens of um (edison/fiducial-registration/answer.md). The script reports the budget for 1-10 um."
-fid_interval_s,300,s,estimate: one update per bridge pass (a 2 m pass at 5-10 mm/s takes 200-400 s)
+fid_interval_s,300,s,"estimate: at least one update every 300 s; timing_model.py's 2 m passes take about 45-90 s for nozzles and rings and up to about 860 s for a 2 m block, which reads rail targets during the pass"
 free_interval_s,28800,s,estimate: one calibration per 8 h without fiducials

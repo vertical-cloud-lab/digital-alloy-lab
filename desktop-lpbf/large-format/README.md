@@ -25,29 +25,29 @@ real builds only for scale.
     at 15 Hz. On an office-class floor, neighboring fields then miss each other by 77-92 µm at 95 %, mostly from floor
     vibration, which fiducials cannot remove; flaws start at 60 µm. Lower the bed modules instead and keep the bridge
     0.6 m up (39 Hz). With a fiducial fix good to 3 µm the stitch is then 11-15 µm, near the 10 µm where no flaws
-    were found; with the 6-10 µm (1σ) that published camera calibrations reach, it is 18-31 µm, still under 60 µm. A
+    were found; with the 6-10 µm (1σ) that published scan-field calibrations reach, it is 18-31 µm, still under 60 µm. A
     fixed array registered the same way does no better (section 4).
   - **Change 2, register every pass.** Each head reads fiducials once per pass, in a conditioned enclosure. Fixed
     arrays need the same: SCANLAB's 8 h drift spec alone allows about 11 µm at a 0.55 m throw, the whole 10 µm
     tolerance.
   - **Change 3, rework the powder tools.** Put a slot or fluted-roller doser and a profilometer row on both sides of
     the bridge: the lab's doser tubes would need one every 5 mm (section 5).
-  - **What already works:** steering the galvos from the gantry's encoder is sold today, and at 1-10 mm/s its timing
-    error is under 0.1 µm. Measuring each strip before lasing adds 1-2 % when the profilometer runs ahead of the heads.
-    A light enclosure with recirculating shrouds holds the argon at about $8,000 a build (estimate).
+  - **What already works:** steering the galvos from the gantry's encoder is sold today, and its timing error
+    is under 1 µm even at the leveler's 100 mm/s. Measuring each strip before lasing adds 1-2 % when the profilometer runs ahead of the heads.
+    A light enclosure with recirculating shrouds holds the argon at about $8,000 per 100 h of build (estimate).
   - **Against a fixed array:** with a full bed and 8 heads, the gantry builds 1-2 m nozzles in about the time a 16-36
     laser array takes (82 against 87 h, 301 against 279 h), with 2-4.5 times fewer lasers, and it is 1.5-1.6 times
     slower on rings. Dosing inside printed walls cuts the powder in the machine 13-34 times, but the walls are lased
-    too: 0.5-1.5 mm walls add 16-64 % and put the gantry at 1.3-2.3 times the array's time (109-130 h and 407-493 h
-    for the nozzles, section 5). So local dosing trades time for powder. On dense blocks every machine is limited by
+    too: 0.5-1.5 mm walls add 16-64 % and put the gantry at 1.3-2.2 times the array's time (1.3-1.8 times for the
+    nozzles: 109-130 h and 407-493 h, section 5). So local dosing trades time for powder. On dense blocks every machine is limited by
     its laser count.
 - **Best alternative: a rotary bed for rings and nozzles.** It matches the gantry's full-bed times (77 and 308 h for
   1 and 2 m nozzles) and needs no printed walls, since its powder lies in the machine's own annulus. Its heads stay
   still on fixed arms, so with a 3 µm fiducial fix it holds the stitch to 12-13 µm on a quiet floor, and to 12 µm on
   an office floor if the arms also rest on outer columns (FEA and budget, section 4); with today's 6-10 µm, 19-30 µm,
   like the others. But it only builds annular parts, and it is still research (ORNL). The fixed array stays the
-  low-risk benchmark: products to about 2 m and a 3 m machine shown in 2026, fastest on rings, trusses and the 2 m
-  block, but heavy on lasers and powder. For ENABLE, the best route is the gantry bay plus an LP-DED head in the same
+  low-risk benchmark: products to about 2 m and a 3 m machine shown in 2026, fastest on rings, trusses, the 2 m nozzle
+  and the 2 m block, but heavy on lasers and powder. For ENABLE, the best route is the gantry bay plus an LP-DED head in the same
   cell (section 9).
 - **Timing: LPBF is not too slow for meter-scale shells, but it is for solid parts of hundreds of kilograms.**
   - Today's machines take 1-3 weeks for 10-20 L of metal (PR 444's fit to 19 real builds); the 8-head gantry or
@@ -56,8 +56,8 @@ real builds only for scale.
   - A 2 m IN718 block takes 840 h on a 24-laser array and 2,400 h on the gantry (model). Solid parts that size are
     DED's job.
   - **Spreading:** Sterling's guess holds for one laser and fails for many. Recoating is 4-10 % of the time with one
-    laser, but 32-62 % on fixed arrays that cover 1-2 m beds. Doubling the spreading speed shortens the arrays' builds
-    by 12-26 %; laying powder ahead of the lasers hides most of it: the gantry spends 3-29 % on powder (section 3).
+    laser, but 32-62 % on fixed arrays that cover 1-2 m beds for rings and nozzles. Doubling the spreading speed
+    shortens those builds by 12-26 %; laying powder ahead of the lasers hides most of it: the gantry spends 3-29 % on powder (section 3).
 - **ENABLE.01.27A: large-format LPBF alone does not fit; LPBF and DED in one cell fits well.** The call wants
   structures larger than "a single additive method" can make, so a bigger powder bed alone misses its focus. The
   gantry bay as host for LPBF seeds, with LP-DED printing extensions directly onto them, answers the scale gap and its
@@ -243,7 +243,8 @@ in the lasing time; as lasers are added, lasing shrinks but the recoat stays.
 
 - **In the model:** with a 15 s recoat on a 1.1 m bed, recoating is 4 % of a 1 m ring's build with 1 laser, 24 % with
   8 and 71 % with 64; for the 1 m nozzle it is 10 %, 48 % and 88 % ([`fig_recoat_share_vs_lasers.csv`](out/timing/fig_recoat_share_vs_lasers.csv)).
-  Fixed arrays sized to cover 1-2 m beds (16-36 lasers) spend **32-62 % of the build recoating** at 100 mm/s.
+  Fixed arrays sized to cover 1-2 m beds (16-36 lasers) spend **32-62 % of the build recoating** at 100 mm/s on rings
+  and nozzles (21-22 % on trusses, 5-6 % on blocks).
 - **Measured:** coating averaged **36 % of build time, and up to 60 %**, over 25 production jobs
   ([Rudolph and Emmelmann 2018](https://doi.org/10.1016/j.procir.2017.12.197)). Four lasers built the same plate
   only 2.74 times faster than one ([Wong et al. 2019](https://doi.org/10.1007/s00170-019-04417-3), via PR 444).
@@ -252,7 +253,7 @@ in the lasing time; as lasers are added, lasing shrinks but the recoat stays.
   ([Renishaw brochure, 2024](https://www.renishaw.com/media/pdf/en/96341de974c64706b0b6700b7c138e0a.pdf)), which implies
   that recoating took up to half of those builds (inference).
 - **Overlap helps more than speed.** Doubling the spreading speed from 100 to 200 mm/s cuts the arrays' powder share
-  only from 32-62 % to 23-49 %, and their build times by 12-26 %. Laying powder ahead of the lasers hides most of it:
+  only from 32-62 % to 23-49 %, and their build times by 12-26 % (rings and nozzles; 2-9 % for trusses and blocks). Laying powder ahead of the lasers hides most of it:
   the gantry spends 3-29 %, the roaming heads 0-2 %, and the rotary bed 10-25 %:
 
 | IN718 part | set-up | lasers | powder share at 50 / 100 / 200 mm/s | build time at 50 / 100 / 200 mm/s |
@@ -376,8 +377,9 @@ vendors below publishes LPBF data at meter scale:
   ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)).
 
 **Why SCANLAB's 25 µm warning does not bite here.** That error comes from latency multiplied by a fast move shared
-between stage and scanner. In this concept the galvo makes every fast move, and the gantry crawls at a near-constant
-1-10 mm/s while lasing, so a 10 µs timing error is 0.01-0.1 µm (`motion_budget.py`). The gantry does not lase while it
+between stage and scanner. In this concept the galvo makes every fast move, and the gantry moves at 1-100 mm/s while
+lasing, slowest where the lasing is dense, so a 10 µs timing error is 0.01-1 µm (0.6 µm 1σ at 100 mm/s,
+`motion_budget.py`). The gantry does not lase while it
 brakes or turns at the end of a pass.
 
 ### 4.4 The error budget
@@ -394,9 +396,9 @@ is 2√2 times the root sum of squares. Inputs and their sources are in
 | set-up | first mode | mismatch at 95 %, office floor (400 µm/s) | quiet floor (100 µm/s) | largest terms |
 |---|---|---|---|---|
 | G0: as first drawn: steel bridge 1.4 m up, calibrated once per 8 h, no temperature control | 15 Hz | 92 µm | 55 µm | floor vibration, bridge bow, galvo drift, plate growth |
-| G1: G0 with a fiducial fix every pass, a mapped scale and a conditioned enclosure | 15 Hz | 77 µm | 22 µm | floor vibration |
+| G1: G0 with a fiducial fix every pass, a mapped scale and a conditioned enclosure | 15 Hz | 77 µm | 23 µm | floor vibration |
 | **G2: G1 with the bridge 0.6 m up (Z in the bed modules)** | 39 Hz | **15 µm** | **11 µm** | floor vibration, the fiducial fix |
-| G3: G1 with active galvo correction of the measured vibration | 15 Hz | 12 µm | 12 µm | the fiducial fix |
+| G3: G1 with active galvo correction of the measured vibration | 15 Hz | 13 µm | 13 µm | the fiducial fix |
 | G4: CFRP bridge 0.6 m up, conditioned, no fiducials | 48 Hz | 43 µm | 34 µm | floor vibration, galvo long-term drift, plate growth |
 | F0: fixed galvo array on an 80 Hz frame (estimate), calibrated once per build | 80 Hz | 44 µm | 34 µm | floor vibration, galvo long-term drift, plate growth |
 | F1: F0 with a fiducial fix every 5 minutes | 80 Hz | 30 µm | 12 µm | floor vibration |
@@ -425,7 +427,7 @@ vibration for a 2 m steel bridge at three heights, with a fiducial fix every pas
   all via Edison ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)). Read as a
   1σ per axis for one head, with the radial errors taken as Rayleigh-distributed, the three LPBF results are about
   6.3, 9.6 and 8.2 µm (estimate). A fix good to 1, 3, 6, 8 or 10 µm (1σ) gives G2 13, 15, 21, 26 or 31 µm on an
-  office floor and 7, 11, 18, 24 or 29 µm on a quiet one; the fixed array registered the same way (F1) gets 29, 30,
+  office floor and 8, 11, 18, 24 or 29 µm on a quiet one; the fixed array registered the same way (F1) gets 29, 30,
   34, 37 or 41 µm and 9, 12, 19, 24 or 30 µm. So at today's 6-10 µm both land at 18-41 µm: under the 60 µm where
   flaws start, above the 10 µm with none.
 - **A fixed array is not exempt.** If it is calibrated only once a build, SCANLAB's 8 h drift (under 20 µrad of
@@ -460,9 +462,12 @@ vibration for a 2 m steel bridge at three heights, with a fiducial fix every pas
 - **Reading them:** each head carries a camera (in the render, beside the scan head) that reads the rail targets as
   the gantry passes. A coaxial camera that looks through the scan lens, or a low-power mark on a witness strip that
   the camera then measures, ties the reading to where the beam actually lands (estimate).
-- **Updating:** once per pass, each head's offset, scale and rotation are refitted. A 2 m pass at 5-10 mm/s takes
-  200-400 s. Over that time the drifts that ramp (galvos, bridge) move under 1 µm in all, while the plate's growth
-  between neighboring exposures stays at about 1.5 µm (1σ) (`motion_budget.py`, `fid_interval_s`, `dT_plate_K`).
+- **Updating:** each head's offset, scale and rotation are refitted at least every 300 s in the budget. In the
+  timing model a 2 m pass takes about 45-90 s for nozzles and rings (the bridge runs at up to the leveler's 100 mm/s
+  and slows where the lasing is dense) and up to about 860 s for a 2 m block, which the rail targets every 250 mm can
+  serve with fixes during the pass. Over 300 s the drifts that ramp (galvos, bridge) move under 1 µm in all, while
+  the plate's growth between neighboring exposures stays at about 1.5 µm (1σ) (`motion_budget.py`,
+  `fid_interval_s`, `dT_plate_K`).
 - **Unknown until tested:** whether a 3 µm fix holds through 0.5 m of warm, flowing argon over hot powder. Heat haze
   is predicted to bias static targets by 58-69 µm through hot air in stereo image correlation ([Dastidar et al.
   2023](https://doi.org/10.1051/meca/2023034)), and no published mark-location accuracy through an LPBF chamber's gas
@@ -479,9 +484,9 @@ AlSi10Mg; the repo's DEM gives 0.10-0.24 for one thin pass and reads low; both i
 
 - **Dosing inside printed walls pays off when the part is a thin shell in a big box.** A full bed for a 2 m IN718 ring
   holds about 11,900 kg of powder; dosing only inside 1.5 mm printed walls 15 mm off the part needs about 500 kg, 24
-  times less, plus 92 kg of walls. A 2 m nozzle drops from about 39,700 kg to 1,200 kg (34x); at 1 m the ring and nozzle
-  save 13x and 18x. For trusses and blocks
-  the saving is small (1.1-1.5x), because their bounding box is mostly part or lattice.
+  times less, plus 92 kg of walls. A 2 m nozzle drops from about 39,700 kg to 1,200 kg (34x); at 1 m the ring and
+  nozzle save 13x and 18x. For trusses and blocks the saving is small (1.1-1.5x), because their bounding box is mostly
+  part or lattice.
 - **Less powder in the machine matters beyond cost:** a 12 t bed is a structural load on the Z axis, a long sieve and
   a large inventory of IN718 at risk from one oxygen excursion.
 - **The lab's doser tubes are too slow for a bridge.** One line tube delivers 0.27 g/s (`../doser-line.md` section
@@ -503,7 +508,7 @@ AlSi10Mg; the repo's DEM gives 0.10-0.24 for one thin pass and reads low; both i
 | nozzle, 1 m | 87 h (16) | 77 h | 82 / 109 / 130 h | 117 / 169 / 210 h |
 | nozzle, 2 m | 279 h (36) | 308 h | 301 / 407 / 493 h | 470 / 681 / 851 h |
 
-- **So local dosing trades build time for powder.** On the gantry the walls add 16-64 % and put it at 1.3-2.3 times
+- **So local dosing trades build time for powder.** On the gantry the walls add 16-64 % and put it at 1.3-2.2 times
   the fixed array's time, against 13-34 times less powder in the machine. Thinner walls cut the cost (0.5 mm walls
   add 16-36 %), but whether 0.5 mm walls stay up beside 1-2 m of powder is untested (estimate). Where powder is
   cheap and the floor can carry it, a full bed is faster.
@@ -571,7 +576,7 @@ each maker has shown.
 |---|---|---|---|---|
 | **GE Additive, Project ATLAS** BETA machine, 2017 | "Gantry-based architecture"; the "3D scanner translates with laser"; "Discrete dosing"; "Optimal air flow over the print area" | 1.1 x 1.1 x 0.3 m, Z to "1.0M and beyond"; one 1 kW laser | BETA machines with "a small group of customers", "more are available for delivery in 2018"; dosing cut powder use by "69 percent". It later printed the 1 m IN718 turbine center frame for the EU MOnACO project ([GE Aerospace, 2022-12-13](https://www.geaerospace.com/news/articles/manufacturing-product/turn-larger-lighter-additive-parts); [AIAA SciTech 2024](https://doi.org/10.2514/6.2024-1994); via PR 444), but no ATLAS product was announced | the closest precedent: a gantry, moving optics, local dosing and local gas at 1.1 m were built in "nine months". One laser, though ([GE, 2017-11-14](https://www.ge.com/news/press-releases/ge-additive-unveils-first-beta-machine-its-project-atlas-program); [GE Reports](https://www.ge.com/news/reports/an-engineers-dream-ge-unveils-a-huge-3d-printer-for-metals)) |
 | **Fraunhofer ILT, futureAM**, 2017-2021 | a processing head with "five laser-scanner-systems" on linear axes, "synchronized movement of the galvanometer scanners and the linear axis system", and a "local inert gas system" | 1000 x 800 x 500 mm (later 1000 x 800 x 350 mm) | a research machine; "a factor of 10" productivity claimed against conventional LPBF ([futureAM, 2019](https://www.futuream.fraunhofer.de/en/news_and_media/scalable-machine-concept-for-LPBF.html)); a paper on laser-plume interaction in multi-scanner LPBF ([Tenbrock et al. 2021](https://doi.org/10.1016/j.addma.2020.101810)) | on-the-fly multi-scanner heads and local shielding work at 1 m. No stitch accuracy published ([ILT, 2017](https://ilt.fraunhofer.de/en/press/press-releases/press-release-2017/press-release-2017-11-8.html); [futureAM, 2019](https://www.futuream.fraunhofer.de/en/news_and_media/video-multi-scanner-on-the-fly-processing-LPBF.html); [2020](https://www.futuream.fraunhofer.de/en/news_and_media/video-lpbf-scalable-machine-concept.html)) |
-| **Adira AddCreator** ("tiled laser melting"), 2016-2023 | a chamber with its own optics that "moves around the powder bed", lasing 250 x 250 mm tiles; "scan fields are overlapped" | 1000 x 1000 x 500 mm; 400 W lasers, four then five ([3DPrint.com, 2023](https://3dprint.com/302379/slm-solutions-acquires-addcreative-tech-to-enhance-large-scale-metal-3d-printing/)) | Nikon SLM bought the technology and team in 2023: "up to 12 lasers", "1m by 1m", "based on the Fraunhofer ILT moveable process head technology" | tiles stitch in X and Y; the "100 micron accuracy" quoted is "of the laser system", and no stitch accuracy was published ([3D Printing Industry, 2017](https://3dprintingindustry.com/?p=125455); [Siemens blog, 2021](https://blogs.sw.siemens.com/solidedge/adira-introduces-new-additive-manufacturing-process-for-large-scale-parts/); [Nikon SLM, 2023-08-08](https://nikon-slm-solutions.com/?p=4897)) |
+| **Adira AddCreator** ("tiled laser melting"), 2016-2023 | a chamber with its own optics that "moves around the powder bed", lasing 250 x 250 mm tiles; "scan fields are overlapped" | 1000 x 1000 x 500 mm; 400 W lasers ([3D Printing Industry, 2017](https://3dprintingindustry.com/?p=125455)), four then five ([3DPrint.com, 2023](https://3dprint.com/302379/slm-solutions-acquires-addcreative-tech-to-enhance-large-scale-metal-3d-printing/)) | Nikon SLM bought the technology and team in 2023: "up to 12 lasers", "1m by 1m", "based on the Fraunhofer ILT moveable process head technology" | tiles stitch in X and Y; the "100 micron accuracy" quoted is "of the laser system", and no stitch accuracy was published ([3D Printing Industry, 2017](https://3dprintingindustry.com/?p=125455); [Siemens blog, 2021](https://blogs.sw.siemens.com/solidedge/adira-introduces-new-additive-manufacturing-process-for-large-scale-parts/); [Nikon SLM, 2023-08-08](https://nikon-slm-solutions.com/?p=4897)) |
 | **Fixed galvo arrays** (Eplus3D, BLT, Farsoon, Nikon SLM, Velo3D, Colibrium) | many fixed scanners with overlapping fields over a fixed bed | Eplus3D EP-M2050 (2058 x 2058 x 1100 mm, Z to 2000 mm as an option; 36 lasers, 49 or 64 optional) and EP-M3050 (3050 x 3050 x 1200 mm, 100); BLT-S1500 (1500 x 1500 x 1200 mm, 26); Farsoon FS1521M (Ø1530 x 1650 mm, 16); Nikon SLM NXG XII 600E (600 x 600 x 1500 mm, 12); Velo3D Sapphire XC 1MZ (Ø600 x 1000 mm, 8 x 1 kW) | the industry's choice: products to about 2 m and a 3 m machine shown in 2026, with show parts to 2.8 m (PR 444) | proven, and fast per hour when the part fills the bed, but most lasers idle on shells and recoating takes 32-62 % of the time (section 3.4). Specs from PR 444's README and Edison's [`edison/moving-optics-lpbf/answer.md`](edison/moving-optics-lpbf/answer.md) |
 | **ORNL rotary powder bed** (Wang et al. 2024) | a toroidal bed turns under fixed scanner stations that mark on the fly, so spreading and lasing never stop | a 1 m rotating table; 2 lasers in the baseline | modeled: 18-50 cm³/h per laser at 1,000-4,000 mm/s, and a 20-laser retrofit raising output from 27 to 294 parts a quarter | recoating disappears into the rotation; the annulus suits rings and nozzles only ([Wang et al. 2024](https://doi.org/10.1089/3dp.2022.0288), via Edison) |
 | **Sheffield Diode Area Melting** (Zavala-Arredondo, Mumtaz) | an array of low-power diode lasers on an XY gantry, like an inkjet head | research rigs, 9 to 100 diodes | slow scanning gave heat-affected zones up to about 1 mm; the chamber held about 0.2 % O₂ | a gantry of many small beams is cheap but slow, and fine features suffer (via Edison) |
@@ -582,14 +587,14 @@ each maker has shown.
 **Why the industry chose fixed arrays.** Galvos are fast and mature, nothing heavy moves above the powder, and a fixed
 array scales by adding lasers to a frame, which customers buy as productivity. The moving-optics programs that reached
 about 1 m (GE's ATLAS, Fraunhofer ILT, Adira) did not become catalog machines that this study found: ATLAS printed
-MOnACO's 1 m frame (2022) but was not sold, and Adira's technology went to Nikon SLM in 2023 with no product
+MOnACO's 1 m frame (2022), but no ATLAS product was announced, and Adira's technology went to Nikon SLM in 2023 with no product
 announced. None of them published a stitch accuracy, and none had what this study adds: a budget for the stitch,
 inline checks of each strip, and a bed that moves in Z under a low bridge.
 
 ## 9. Alternatives and the comparison table
 
-Every alternative below runs through the same timing model (section 3), and the motion budget covers the gantry and
-the fixed array (section 4). Sizes, costs and maturity levels are estimates unless a source is given.
+Every alternative below runs through the same timing model (section 3), and the motion budget covers the gantry, the
+fixed array and the rotary bed (section 4). Sizes, costs and maturity levels are estimates unless a source is given.
 
 - **A. The gantry bay** (Sterling's concept, changed as in section 2: Z in the bed modules, fiducials every pass, a
   tool row on both sides of the bridge). A variant with two bridges of 4 heads ("gantry train, 2 x 4") times about
@@ -609,7 +614,7 @@ the fixed array (section 4). Sizes, costs and maturity levels are estimates unle
 
 | | A. gantry bay, 8 heads | B. fixed array | C. rotary bed, 8 heads | D. roaming heads, 4 | E. hybrid: gantry seed + LP-DED | F. DED alone |
 |---|---|---|---|---|---|---|
-| **build time, IN718 nozzle 1 m / 2 m** (model) | 82 / 301 h with a full bed; 109-130 / 407-493 h dosing inside 0.5-1.5 mm lased walls (section 5) | 87 / 279 h (16 / 36 lasers) | 77 / 308 h | 117 / 470 h with a full bed; 169-210 / 681-851 h with lased walls (half the lasers of A; per laser as good or better, about 16 against 12-13 cm³/h) | 2 m with a 1.4 m seed: 488 h with DED at 80 cm³/h, 1,955 h at 16 cm³/h | LP-DED 151 / 604 h; wire arc cannot make channel walls |
+| **build time, IN718 nozzle 1 m / 2 m** (model) | 82 / 301 h with a full bed; 109-130 / 407-493 h dosing inside 0.5-1.5 mm lased walls (section 5) | 87 / 279 h (16 / 36 lasers) | 77 / 308 h | 117 / 470 h with a full bed; 169-210 / 681-851 h with lased walls (half the lasers of A; per laser as good or better, about 16 against 12-13 cm³/h) | 2 m with a 1.4 m seed (full bed): 488 h with DED at 80 cm³/h, 1,955 h at 16 cm³/h | LP-DED 151 / 604 h; wire arc cannot make channel walls |
 | **build rate, 2 m IN718 nozzle** (model, an upper bound: PR 444's real builds over 1 L ran at a median 26 cm³/h; [`summary.md`](out/timing/summary.md), [`walls.md`](out/timing/walls.md)) | 102 cm³/h with a full bed (13 per head); 62-75 cm³/h of part with lased walls | 110 cm³/h (3.1 per laser) | 100 cm³/h (12.5 per laser) | 65 cm³/h (16 per head) | 63 cm³/h with DED at 80 cm³/h; 16 cm³/h with DED at 16 | LP-DED 51 cm³/h; wire arc 148 cm³/h on the 2 m ring, but no channel walls |
 | **2 m ring / 2 m block** (model) | 192 / 2,386 h | 120 / 839 h (36 / 24 lasers) | 204 h / annulus only | 368 / 4,752 h | as A for the seed; flanges and bosses by DED | LP-DED 528 / 6,300 h; wire arc 235 / 2,260 h |
 | **share of time spent on powder** (section 3.4) | 3-29 % | 32-62 % | 10-25 % | 0-2 % | as A | none |
@@ -625,7 +630,8 @@ the fixed array (section 4). Sizes, costs and maturity levels are estimates unle
 [`hybrid_estimate.py`](hybrid_estimate.py) cuts the nozzle where its diameter equals the largest seed an LPBF
 machine holds. LPBF builds the narrow end (where the channels are finest), and LP-DED adds the wide end. Results are
 in [`out/hybrid/hybrid.md`](out/hybrid/hybrid.md) (estimate; changeover 8 h; DED rates from NASA's numbers in
-[`ded.csv`](ded.csv)):
+[`ded.csv`](ded.csv); seed times are for a full bed: dosing inside lased walls, which the one-cell hybrid relies on
+(section 1), would add about 32-64 % to them, section 5):
 
 | IN718 nozzle | seed up to | seed's share of the metal | seed on the 8-head gantry | extension by LP-DED: 1 head at 80 cm³/h / 2 heads / 1 head at 16 cm³/h | total with 1 head at 80 / at 16 cm³/h |
 |---|---|---|---|---|---|
@@ -672,9 +678,9 @@ head instead.
 
 | test | what it answers | pass mark (from this study) |
 |---|---|---|
-| Mark crosses on a coated plate at 0, 1, 5, 10 and 50 mm/s, measure them under a microscope | on-the-fly placement error against speed | under 5 µm, flat with speed (budget: timing jitter under 0.1 µm at 10 mm/s) |
+| Mark crosses on a coated plate at 0, 1, 5, 10 and 50 mm/s, measure them under a microscope | on-the-fly placement error against speed | under 5 µm, flat with speed (budget: timing error 0.1 µm at 10 mm/s, 1 µm at 100 mm/s) |
 | Build AlSi10Mg (FT-1's alloy) coupons across a seam lased from two plate positions, with designed offsets of 0, ±10, ±30, ±60 and ±150 µm; section them, or CT them | the stitch tolerance on our own process, to replace Rindler's and Marquez's numbers | no flaws at the offsets the budget predicts: 11-15 µm at 95 % with a 3 µm fix, 18-31 µm with today's 6-10 µm |
-| Run 8 h with a fiducial fix every few minutes, logging scan-head and frame temperatures | the drift the fiducials must remove, against the budget's galvo and thermal terms | residuals after each fix near the 3 µm target (estimate; published camera calibrations reach about 6-10 µm, 1σ) |
+| Run 8 h with a fiducial fix every few minutes, logging scan-head and frame temperatures | the drift the fiducials must remove, against the budget's galvo and thermal terms | residuals after each fix near the 3 µm target (estimate; published scan-field calibrations reach about 6-10 µm, 1σ) |
 | Dose and level strips inside printed walls, weighing every dose and mapping every layer | packing and layer height from the dose and the height map, against the doser-line DEM | packing to ±0.02, height to ±5 µm (estimates) |
 | Seed defects (a short feed, a streak, a raised particle) and run the check-before-lase step | whether the check catches what matters before the laser does | all seeded defects found, under 2 % false alarms (estimate) |
 | Move the shroud, or the plate under it, at working speed | O₂ at the melt and spatter cleared under a moving local hood | at or under the box's own O₂ reading |
@@ -717,7 +723,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 - **No thermal or residual-stress model** of meter-scale parts, of the containment walls, or of a large seed
   distorting before DED.
 - **Costs are classes, not quotes.** No vendor was asked.
-- **The fiducial fix of 3 µm is a target,** and it sets the floor of the budget. Published camera calibrations reach
+- **The fiducial fix of 3 µm is a target,** and it sets the floor of the budget. Published scan-field calibrations reach
   about 6-10 µm (1σ per head), and none through an LPBF chamber's gas was found. It is the first thing to test.
 - **Some sources were read only second-hand:** Rindler's 2022 thesis and Pfalz et al. 2023 via Edison; Tenbrock et
   al. 2021 not at all (closed access). Whether FT-1's RTC4 takes an encoder for on-the-fly work is not checked.
