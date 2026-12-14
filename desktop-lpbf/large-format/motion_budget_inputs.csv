@@ -19,7 +19,7 @@ zeta,0.02,-,gantry_modal.py: modal damping of a bolted steel frame (estimate the
 turn_s,2.0,s,machines.csv: turn time at the end of each pass
 fixed_f1_hz,80,Hz,estimate: first mode of a fixed scanner frame bolted to the machine base
 # On-the-fly correction,,,
-otf_jitter_us,10,us,"PENDING: one RTC6 clock period (SCANLAB)"
+otf_jitter_us,10,us,"RTC6: '10 µs output period', 'two encoder inputs with 32-bit counter' (SCANLAB RTC6 brochure 07/2021, https://web.archive.org/web/2022/https://www.scanlab.de/sites/default/files/2020-08/12_RTC6%20control%20boards.pdf); taken as the timing uncertainty of the encoder offset"
 active_delay_ms,0.5,ms,"estimate: sensor, filter and galvo small-step delay of an active vibration correction loop"
 # Gantry metrology,,,
 enc_uncal_um,5,um,"HEIDENHAIN LIC 4100 accuracy grades +-3 um (to 1,040 mm) and +-5 um (1,240 mm and longer), each over any 1 m section (https://www.heidenhain.com/fileadmin/pdf/en/01_Products/Prospekte/PR_Exposed_Linear_Encoders_ID208960_en.pdf); taken as a +-5 um uniform spread"
@@ -27,13 +27,14 @@ enc_mapped_um,1.0,um,estimate: residual after mapping the scale against fiducial
 abbe_urad,10,urad,estimate: pitch and yaw of precision profile-rail carriages over meters of travel
 abbe_arm_m,0.5,m,estimate: offset between the X scale and the focal plane
 abbe_mapped_um,1.0,um,estimate: the non-repeatable part left after mapping
-# Galvo scanner (all PENDING until sourced),,,
+# Galvo scanner,,,
 throw_m,0.55,m,"estimate: scanner-to-bed distance for a 400 mm field (gantry_modal.py uses 0.50 m)"
 half_field_mm,200,mm,machines.csv: 400 mm field
-galvo_offset_urad_K,15,urad/K,PENDING
-galvo_gain_ppm_K,25,ppm/K,PENDING
-galvo_longterm_urad_8h,60,urad,PENDING
-galvo_repeat_urad,2,urad,PENDING
+galvo_offset_urad_K,10,urad/K,"SCANLAB excelliSCAN 14/20/30, water-cooled: offset drift < 10 urad/K (data sheet 11/2026, https://www.scanlab.de/sites/default/files/2025-06/SCANLAB-excelliSCAN-Series-EN.pdf)"
+galvo_gain_ppm_K,5,ppm/K,"same data sheet: gain drift < 5 ppm/K"
+galvo_longterm_urad_8h,20,urad,"same data sheet: long-term drift over 8 h after 30 min warm-up, offset < 20 urad (intelliSCAN IV, preliminary: < 40 urad; https://www.scanlab.de/sites/default/files/2022-12/intelliscanIV_flyer_en.pdf)"
+galvo_longterm_ppm_8h,20,ppm,"same data sheet: long-term gain drift over 8 h < 20 ppm"
+galvo_repeat_urad,0.4,urad,"same data sheet: repeatability (RMS) < 0.4 urad"
 dT_head_free_K,2.0,K,estimate: scan-head temperature swing with no fiducial update (warm-up and duty changes)
 dT_head_ctrl_K,0.5,K,estimate: water-cooled scan head
 # Bridge and bed thermal,,,

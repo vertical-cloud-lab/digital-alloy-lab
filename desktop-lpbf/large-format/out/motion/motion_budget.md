@@ -15,21 +15,21 @@ Set-ups:
 | leveler drag | fast | 0.50 | 0.50 | 0.50 | 0.50 | 0.50 | - | - |
 | on-the-fly timing | fast | 0.06 | 0.06 | 0.06 | 0.06 | 0.06 | - | - |
 | speed changes | fast | 0.11 | 0.11 | 0.02 | 0.11 | 0.01 | - | - |
-| galvo repeatability | fast | 1.10 | 1.10 | 1.10 | 1.10 | 1.10 | 1.10 | 1.10 |
-| galvo thermal drift | slow | 15.30 | 0.32 | 0.32 | 0.32 | 3.82 | 3.82 | 0.32 |
-| galvo long-term drift | slow | 19.05 | 0.20 | 0.20 | 0.20 | 19.05 | 19.05 | 0.20 |
+| galvo repeatability | fast | 0.22 | 0.22 | 0.22 | 0.22 | 0.22 | 0.22 | 0.22 |
+| galvo thermal drift | slow | 7.51 | 0.16 | 0.16 | 0.16 | 1.88 | 1.88 | 0.16 |
+| galvo long-term drift | slow | 8.66 | 0.09 | 0.09 | 0.09 | 8.66 | 8.66 | 0.09 |
 | bridge bow (gradient) | slow | 9.64 | 0.16 | 0.16 | 0.16 | 0.08 | - | - |
 | bridge growth vs bed | slow | 6.75 | 0.11 | 0.11 | 0.11 | 0.06 | - | - |
 | X scale | static | 1.15 | 1.00 | 1.00 | 1.00 | 1.00 | - | - |
 | Abbe (pitch, yaw) | static | 1.15 | 1.00 | 1.00 | 1.00 | 1.00 | - | - |
 | plate growth | slow | 7.51 | 1.50 | 1.50 | 1.50 | 7.51 | 7.51 | 1.50 |
 | fiducial fix | fiducial | - | 3.00 | 3.00 | 3.00 | - | - | 3.00 |
-| **1 sigma per exposure** | | **39.0** | **27.2** | **5.5** | **4.5** | **23.1** | **23.2** | **10.8** |
-| **stitch mismatch, 2 sigma, office floor (400 um/s)** | | **110** | **77** | **16** | **13** | **65** | **66** | **30** |
-| **stitch mismatch, 2 sigma, quiet floor (100 um/s)** | | **82** | **23** | **11** | **12** | **60** | **59** | **12** |
+| **1 sigma per exposure** | | **32.5** | **27.2** | **5.4** | **4.4** | **15.2** | **15.4** | **10.7** |
+| **stitch mismatch, 2 sigma, office floor (400 um/s)** | | **92** | **77** | **15** | **12** | **43** | **44** | **30** |
+| **stitch mismatch, 2 sigma, quiet floor (100 um/s)** | | **55** | **22** | **11** | **12** | **34** | **34** | **12** |
 | first mode (Hz) | | 15 | 15 | 39 | 15 | 48 | 80 | 80 |
 | turn deflection / settle to 1 um (um / s) | | 22 / 1.6 | 22 / 1.6 | 3 / 0.2 | 22 / 1.6 | 2 / 0.1 | - | - |
 
-G2's 2 sigma mismatch (office floor) against the fiducial fix (1 sigma): 1 um: 14 um, 3 um: 16 um, 5 um: 19 um, 10 um: 31 um.
+G2's 2 sigma mismatch (office floor) against the fiducial fix (1 sigma): 1 um: 13 um, 3 um: 15 um, 5 um: 19 um, 10 um: 31 um.
 
 Tolerances: 10 um (no flaws), 60 um (flaws start), 150 um gap (porosity up tenfold in angled IN718 walls). Active-correction residual 2 sin(pi f tau) at tau = 0.5 ms: 15 Hz: 0.047, 40 Hz: 0.126, 80 Hz: 0.251.

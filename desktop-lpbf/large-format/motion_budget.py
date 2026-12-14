@@ -103,7 +103,8 @@ def budget(V, fea, cfg):
     dTh = V["dT_head_ctrl_K"] if ctrl else V["dT_head_free_K"]
     g_th = V["galvo_offset_urad_K"] * V["throw_m"] + V["galvo_gain_ppm_K"] * 1e-6 * V["half_field_mm"] * 1e3
     terms["galvo thermal drift"] = ("slow", ramp(g_th * dTh, t_upd, T_SWING_THERMAL))
-    terms["galvo long-term drift"] = ("slow", ramp(V["galvo_longterm_urad_8h"] * V["throw_m"], t_upd, T_SWING_LONGTERM))
+    g_lt = V["galvo_longterm_urad_8h"] * V["throw_m"] + V["galvo_longterm_ppm_8h"] * 1e-6 * V["half_field_mm"] * 1e3
+    terms["galvo long-term drift"] = ("slow", ramp(g_lt, t_upd, T_SWING_LONGTERM))
     if cfg["kind"] == "gantry":
         mat = cfg["mat"]
         bow = V["bow_cfrp_um_K"] if mat == "cfrp" else V["bow_steel_um_K"]
