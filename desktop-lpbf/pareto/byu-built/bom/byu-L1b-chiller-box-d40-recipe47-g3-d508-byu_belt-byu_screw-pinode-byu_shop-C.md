@@ -1,7 +1,7 @@
 # Knee under $35,000: `byu-L1b-chiller-box-d40-recipe47-g3-d508-byu_belt-byu_screw-pinode-byu_shop-C`
 
 - **Purchases $27,417 / $34,034 / $44,510** (low / expected / high), with CB 154's facility work apart: $3,960 / $9,515 / $27,720.
-- Chance the purchases come in at or under $35,000: 88% with every price independent, 65% with half of each price's spread shared (Monte Carlo, each price uniform over its range; median $34,035).
+- Chance the purchases come in at or under $35,000: 88% with every price independent, 65% with half of each price's draw shared (Monte Carlo, each price drawn over its range with its mean on the expected price; median $34,035).
 - Function score 0.695; prints E8 bars: no (Ø40 coupons only).
 - **Student hours 361 / 626 / 1116; weeks to first print 7.4 / 17.4 / 43.3** (first print 2027-02-11 / 2027-04-22 / 2027-10-20, at FT-1 FIRST COUPONS).
 - Safety gate: pass (strict), pass (optimistic).
@@ -12,7 +12,7 @@ Owned items counted at $0 that need a check first (inventory.csv):
 - G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).
 - S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).
 - S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).
-- S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end).
+- S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end).
 
 ## The levels
 
@@ -90,7 +90,7 @@ Labor rows are the front's dollars at $30/h, shown for comparison only. This stu
 |---|---:|---:|---|
 | as picked | $34,034 | 17.4 |  |
 | tax paid on everything (as the front) | $35,402 | 17.4 |  |
-| no tax at all (every seller has BYU's certificate) | $33,046 | 17.4 |  |
+| no tax at all (every seller has BYU's certificate) | $33,014 | 17.4 |  |
 | owned items that need a check counted as bought (owned=fits) | $36,113 | 17.4 |  |
 | nothing owned counted (owned=none) | $37,034 | 17.4 |  |
 | the well heated as drawn (H5 back) | $34,327 | 17.4 |  |

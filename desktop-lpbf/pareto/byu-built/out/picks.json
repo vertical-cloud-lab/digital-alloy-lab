@@ -53,16 +53,16 @@
    43.32533333333334
   ],
   "hours": [
-   364.6830538461538,
+   364.68305384615377,
    632.375875,
    1129.006
   ],
   "split": {
-   "assembly": 284.31,
-   "cabinet": 110.97000000000003,
-   "machining": 105.99999999999999,
+   "assembly": 284.30999999999995,
    "BYU builds": 67.5,
-   "orders, redraws, paperwork": 63.595874999999985
+   "orders, redraws, paperwork": 63.595874999999985,
+   "cabinet": 110.97000000000003,
+   "machining": 105.99999999999999
   },
   "date": [
    "2027-02-11",
@@ -73,7 +73,7 @@
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
    "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
    "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ]
  },
  "cheapest_e8": {
@@ -115,9 +115,9 @@
   "function": 0.8439461148511174,
   "safety": true,
   "purchases": [
-   29798.537715000006,
-   36972.2063975,
-   47989.065534999994
+   29788.537715000006,
+   36947.2063975,
+   47949.065534999994
   ],
   "facility": [
    3960.0,
@@ -125,21 +125,21 @@
    27720.0
   ],
   "weeks": [
-   8.083616666666668,
-   19.671035336538466,
-   48.891000000000005
+   8.083616666666666,
+   19.662175961538463,
+   48.87116666666667
   ],
   "hours": [
-   420.14802307692304,
-   735.8414134615384,
-   1313.73
+   419.860523076923,
+   735.4870384615384,
+   1313.135
   ],
   "split": {
-   "assembly": 327.3893942307692,
-   "cabinet": 136.21500000000003,
-   "machining": 154.8,
+   "assembly": 327.54126923076916,
    "BYU builds": 67.5,
-   "orders, redraws, paperwork": 49.937019230769224
+   "orders, redraws, paperwork": 49.43076923076923,
+   "cabinet": 136.21500000000003,
+   "machining": 154.8
   },
   "date": [
    "2027-02-16",
@@ -150,7 +150,7 @@
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
    "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
    "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ]
  },
  "knee": {
@@ -207,16 +207,16 @@
    43.30713333333334
   ],
   "hours": [
-   361.23305384615384,
-   625.7806634615386,
+   361.2330538461538,
+   625.7806634615384,
    1116.214
   ],
   "split": {
-   "assembly": 284.96114423076926,
-   "cabinet": 110.97000000000003,
-   "machining": 105.99999999999999,
+   "assembly": 284.9611442307692,
    "BYU builds": 67.5,
-   "orders, redraws, paperwork": 56.34951923076922
+   "orders, redraws, paperwork": 56.34951923076922,
+   "cabinet": 110.97000000000003,
+   "machining": 105.99999999999999
   },
   "date": [
    "2027-02-11",
@@ -227,7 +227,7 @@
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
    "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
    "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ]
  }
 }

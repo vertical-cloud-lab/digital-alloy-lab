@@ -19,7 +19,7 @@ Prices in prose are rounded to the nearest $500. Purchases are expected values, 
 CB 154's facility work is kept apart: circuits, the exhaust run, the field evaluation and the chiller's circuit.
 Labor counts in hours and weeks, not dollars.
 
-1. **The front's knee machine, built this way, drops from about $54,000 to about $39,000 of purchases.** The front
+1. **The front's knee machine, built this way, drops from about $54,000 to about $38,500 of purchases.** The front
    priced it at $75,000 all-in; as purchases only that is $54,000. Five things save the most (table below):
    - the lab's owned equipment;
    - BYU's sales-tax exemption;
@@ -41,7 +41,7 @@ Labor counts in hours and weeks, not dollars.
    | Budget for a 90 % chance | $36,000-37,500 | $35,000-36,500 | $38,000-40,000 |
    | Facility work, apart | about $8,000 ($3,500 to $25,500) | about $9,500 ($4,000 to $27,500) | about $9,500 ($4,000 to $27,500) |
    | Function score (the front's) | 0.780 | 0.695 | 0.844 |
-   | Student hours | 632 (365 to 1,129) | 626 (361 to 1,116) | 736 (420 to 1,314) |
+   | Student hours | 632 (365 to 1,129) | 626 (361 to 1,116) | 735 (420 to 1,313) |
    | **Weeks to first print**, two students | **17.7** (7.4 to 43.3) | **17.4** (7.4 to 43.3) | **19.7** (8.1 to 48.9) |
    | First print, expected | first coupons, 2027-04-23 | first coupons, 2027-04-22 | first E8 bars, 2027-05-07 |
    | Safety gate | pass (strict and optimistic) | pass | pass |
@@ -84,16 +84,17 @@ Labor counts in hours and weeks, not dollars.
 
    | If | B | K | C |
    |---|---:|---:|---:|
-   | As picked | $34,847 | $34,034 | $36,972 |
-   | Sales tax paid on everything (the front's rule) | $36,121 | $35,402 | $38,541 |
-   | An owned item fails its check (the vacuum's nameplate or Nilfisk's approval for AlSi10Mg, the masks' fit test, the spare regulator) | $38,502 | $37,688 | $40,627 |
-   | The Prototyping Lab won't take the CNC batch, so the made parts go outside | $36,610 | $35,796 | $39,106 |
-   | PF's machinists make the pieces at $65/h | $37,147 | $36,334 | $43,350 |
-   | A 10 % contingency held inside the $35,000 | $38,332 | $37,437 | $40,669 |
-   | The field evaluation ($2,500 / $6,000 / $20,000, gate POW-11) paid from the $35,000 | $40,847 | $40,034 | $42,972 |
-   | All of CB 154's facility work paid from the $35,000 | $42,987 | $43,549 | $46,487 |
-   | The used laser is dead on arrival (B: price lost, p = 0.25; K and C: refunded, time lost, p = 0.15) | $39,363 | $34,434 | $37,372 |
-   | Every price at the high end of its range | $45,387 | $44,510 | $47,989 |
+   | As picked | $34,847 | $34,034 | $36,947 |
+   | Sales tax paid on everything (the front's rule) | $36,121 | $35,402 | $38,516 |
+   | An owned item fails its check (the vacuum's nameplate or Nilfisk's approval for AlSi10Mg, the masks' fit test, the spare regulator) | $38,502 | $37,688 | $40,602 |
+   | The Prototyping Lab won't take the CNC batch, so the made parts go outside | $36,610 | $35,796 | $39,081 |
+   | PF's machinists make the pieces at $65/h | $37,147 | $36,334 | $43,325 |
+   | A 10 % contingency held inside the $35,000 | $38,332 | $37,437 | $40,642 |
+   | The field evaluation ($2,500 / $6,000 / $20,000, gate POW-11) paid from the $35,000 | $40,847 | $40,034 | $42,947 |
+   | All of CB 154's facility work paid from the $35,000 | $42,987 | $43,549 | $46,462 |
+   | The used laser is dead on arrival (B: price lost, p = 0.25; K and C: refunded, time lost, p = 0.15) | $39,363 | $34,434 | $37,347 |
+   | Every price at the high end of its range | $45,387 | $44,510 | $47,949 |
+   | A budget bench set bought for the laser's arrival checks (scope, generator, ±15 V supply, clamp meter: about $3,500, [PR 345](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/345); in no bill here) | $38,347 | $37,534 | $40,447 |
 
    Each pick's bill lists all of its changes, one at a time.
 
@@ -128,8 +129,8 @@ Labor counts in hours and weeks, not dollars.
    |---|---:|---:|---:|---:|
    | B, two students | 31.3 | 22.2 | 17.7 | 13.8 |
    | B, three students | 24.4 | 17.5 | 14.6 | 12.0 |
-   | C, two students | 36.0 | 25.1 | 19.7 | 15.1 |
-   | C, three students | 27.3 | 19.8 | 15.8 | 13.2 |
+   | C, two students | 35.9 | 25.1 | 19.7 | 15.1 |
+   | C, three students | 27.3 | 19.8 | 15.8 | 13.1 |
 
    Two people full time from the start take B to 10.5 weeks and C to 11.2. The model has no April finals and no
    spring or summer term: every working day after January 6 counts as semester. A finals week at half hours would
@@ -154,9 +155,9 @@ Labor counts in hours and weeks, not dollars.
    | Generic heater cartridges | $39,944 | $280 | 0.952 | 19.5 | 728 |
    | Arduino Opta as the I/O node | $39,405 | $539 | 0.952 | 20.1 | 752 |
    | One heater zone (the well left unheated) | $39,112 | $294 | 0.952 | 20.1 | 753 |
-   | The T3 bore on PF's wire EDM | $38,756 | $356 | 0.952 | 20.1 | 753 |
-   | Refurbished YLR-200-SM-EOS with a chiller (the YLR-400 listing has ended) | $37,247 | $1,508 | 0.881 | 19.8 | 740 |
-   | The gantry as drawn (g3) | $36,972 | $275 | 0.844 | 19.7 | 736 |
+   | The T3 bore on PF's wire EDM | $38,731 | $381 | 0.952 | 20.1 | 753 |
+   | Refurbished YLR-200-SM-EOS with a chiller (the YLR-400 listing has ended) | $37,222 | $1,508 | 0.881 | 19.8 | 740 |
+   | The gantry as drawn (g3) | $36,947 | $275 | 0.844 | 19.7 | 735 |
 
 6. **Of the lasers now planned, only the two cheap used ones fit.**
    - A new YLR-300-AC adds about $13,000; the cheapest design with one is about $46,500.
@@ -253,7 +254,8 @@ The main calls, for the knee's pieces:
 - **Built at BYU in place of bought:**
   - the recoater stage, in place of the Zaber X-LSM150B: about $3,000 saved for 16-40 h;
   - the piston stage, in place of the Thorlabs KMTS50E/M: about $1,500 saved for 18-45 h;
-  - the T3 bore on PF's wire EDM, in place of an outside shop: about $350 with the tax the outside order carries.
+  - the T3 bore on PF's wire EDM, in place of an outside shop: about $400 with the outside order's tax and
+    shipping.
 - **Dropped:** H5, the second heater zone. The well is left unheated, as the bed-recoater run's cheaper picks do.
 - **Bought cheaper:**
   - generic heater cartridges with half again as spares;
@@ -334,6 +336,26 @@ The answer leans on these, and each moves a design across the line:
 5. **Whether the field evaluation and Facilities' work come out of the $35,000.** They are kept apart here. The
    field evaluation alone is $2,500-20,000, with $6,000 expected, and gate POW-11 requires it.
 
+## Related work
+
+- **Fabrication gaps** ([issue 344](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/344),
+  [PR 345](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/345), `desktop-lpbf/fabrication-gaps.md` on
+  that PR's branch). It agrees with the calls here:
+  - a desktop CNC doesn't pay;
+  - sheet parts stay at SendCutSend, because BYU's laser cutters are for acrylic;
+  - EB 117's or CTB 108's waterjet is the in-house fallback.
+
+  One of its gaps isn't in any bill here: "FT-1's own arrival checks already assume a scope, a function generator,
+  a ±15 V bench supply and a peak-hold clamp meter, and the lab owns none of them". The inventory agrees: no
+  oscilloscope was found. PR 345 puts a budget set at about $3,500, on FT-1's day-0 order, so the used laser's step
+  response can be measured inside its return window. Bought from the $35,000, it pushes B and K over (table in
+  point 3). Borrowing a set from a BYU teaching lab would keep it out.
+- **120 V lasers** ([`fast-track/sourcing/2026-12-11-120v-lasers.md`](../../fast-track/sourcing/2026-12-11-120v-lasers.md)).
+  The source of the YLR-300-AC rows, new (L1v1) and used (L1v2); IPG lists the model for 100-240 V.
+- **Outsourced parts** ([PR 404](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/404),
+  [`../outsourced-parts/`](../outsourced-parts/)). Every made piece's best outside quote, which `make_buy.csv`
+  weighs against BYU's hours.
+
 ## Method
 
 - **Purchases.** Counted:
@@ -412,6 +434,21 @@ The answer leans on these, and each moves a design across the line:
 
   None changed a pick or the gate. The weeks fell by about 1-1.5 and the hours by about 45; the purchases rose by
   $40-100.
+
+  A second review, of the fixes themselves, found no material bugs. Its minor points are fixed too:
+  - PF's on-campus EDM no longer carries a shipping allowance (C $25 less);
+  - a rush premium no longer stays behind when the students make the pieces;
+  - "no tax at all" takes the tax out of the gate's fixes row too;
+  - outside-route orders are priced and tax-tested at the front's F1 price, at each end;
+  - the Monte Carlo keeps a tax row's expected value inside its range;
+  - the cube's pieces replace the front's cube task and wait on its purchase order.
+
+  The same pass added three things neither review asked for:
+  - the outside pieces' arrival dates, as dependencies of whatever waits on a stage's parts;
+  - the stock each made-parts task waited on in the front;
+  - the T3 block's CNC before its wire EDM.
+
+  None moved B or K.
 - **Left out, with the reason:**
   - the used YLR-400 (its listing ended), the new YLR-400 and the other lasers outside the four now planned;
   - the room's own O2 monitor (`site=cb154`): there isn't one;
@@ -456,7 +493,8 @@ Done:
 - the search over the planned lasers on purchases, function, safety and student-hour weeks;
 - the three designs with bills, what pushes each over $35,000, the waterfall and the plot;
 - the chance each design fits, and the designs that fit with 80 % confidence;
-- an independent review of the model, with its eight findings fixed and everything rerun.
+- two independent reviews of the model: eight findings in the first and minor points in the second, all fixed,
+  and everything rerun.
 
 Not done:
 

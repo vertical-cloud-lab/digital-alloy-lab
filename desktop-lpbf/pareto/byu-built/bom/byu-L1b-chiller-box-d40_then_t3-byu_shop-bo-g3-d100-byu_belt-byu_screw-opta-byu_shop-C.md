@@ -1,18 +1,18 @@
 # Cheapest safe design that prints E8 bars: `byu-L1b-chiller-box-d40_then_t3-byu_shop-bo-g3-d100-byu_belt-byu_screw-opta-byu_shop-C`
 
-- **Purchases $29,799 / $36,972 / $47,989** (low / expected / high), with CB 154's facility work apart: $3,960 / $9,515 / $27,720.
-- Chance the purchases come in at or under $35,000: 0% with every price independent, 23% with half of each price's spread shared (Monte Carlo, each price uniform over its range; median $36,969).
+- **Purchases $29,789 / $36,947 / $47,949** (low / expected / high), with CB 154's facility work apart: $3,960 / $9,515 / $27,720.
+- Chance the purchases come in at or under $35,000: 1% with every price independent, 23% with half of each price's draw shared (Monte Carlo, each price drawn over its range with its mean on the expected price; median $36,944).
 - Function score 0.844; prints E8 bars: yes.
-- **Student hours 420 / 736 / 1314; weeks to first print 8.1 / 19.7 / 48.9** (first print 2027-02-16 / 2027-05-07 / 2027-11-29, at FT-1 FIRST BARS).
+- **Student hours 420 / 735 / 1313; weeks to first print 8.1 / 19.7 / 48.9** (first print 2027-02-16 / 2027-05-07 / 2027-11-29, at FT-1 FIRST BARS).
 - Safety gate: pass (strict), pass (optimistic).
-- Hours by kind (expected): assembly 327 h, machining 155 h, cabinet 136 h, BYU builds 68 h, orders, redraws, paperwork 50 h.
+- Hours by kind (expected): assembly 328 h, machining 155 h, cabinet 136 h, BYU builds 68 h, orders, redraws, paperwork 49 h.
 
 Owned items counted at $0 that need a check first (inventory.csv):
 
 - G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).
 - S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).
 - S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).
-- S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end).
+- S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end).
 
 ## The levels
 
@@ -61,14 +61,14 @@ Owned items counted at $0 that need a check first (inventory.csv):
 | AlSi10Mg powder | $70 | $132 | $194 | 451-896 g for commissioning and 1 builds |
 | Powder's hazmat freight (not taxed) | $50 | $100 | $150 | estimate |
 | Consumables | $100 | $200 | $300 | estimate |
-| Shipping not in the listings (allowance) | $291 | $664 | $1,036 | lean_cost.SHIP_EST a vendor order |
+| Shipping not in the listings (allowance) | $281 | $639 | $996 | lean_cost.SHIP_EST a vendor order |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping | $448 | $462 | $490 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate | $84 | $116 | $149 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN), with tax | $287 | $303 | $378 | [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) EL-PSU-RIGHT-DIN |
 | Tooling for BYU's machining: end mills, taps, inserts, saw blades (estimate) | $150 | $300 | $500 | the shops' own tools for the rest; stock is in F1 and F1t |
 | Owned items bought after all (a check fails): high end only | $0 | $0 | $3,655 | G1; S13; S14; S20 |
 | Sales tax (as BYU pays it) | $822 | $944 | $1,111 | 7.45 % on card orders under $1,000 (tested at each end), on tooling and on argon, powder, filament and consumables; none on purchase orders or orders of $1,000 or more (BYU's certificate) |
-| **Total** | **$29,799** | **$36,972** | **$47,989** | |
+| **Total** | **$29,789** | **$36,947** | **$47,949** | |
 
 ## Kept apart (not purchases)
 
@@ -78,9 +78,9 @@ Owned items counted at $0 that need a check first (inventory.csv):
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-EXHAUST-RUN), with tax and shipping | $300 | $800 | $2,000 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged); IFC 2024 319.3.2 |
 | CB 154 cooling work: a dedicated 20 A circuit for the chiller, estimate | $500 | $1,250 | $2,000 | [desktop-lpbf/fast-track/cooling/README.md](../../../../desktop-lpbf/fast-track/cooling/README.md) §4 ([#411](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/411)): an allowance |
-| Contingency, 10 % | $3,832 | $5,381 | $8,189 | not on labor |
+| Contingency, 10 % | $3,831 | $5,378 | $8,185 | not on labor |
 | Used-laser risk allowance: used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate | $0 | $60 | $400 | expected value p x loss; the high end has the loss in full |
-| Assembly and commissioning labor at $30/h | $7,447 | $10,736 | $14,024 | 13.0-26.0 days x 8 h x 2, 11 h hand work, 1-3 h changes, 37 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows |
+| Assembly and commissioning labor at $30/h | $7,439 | $10,724 | $14,009 | 13.0-26.0 days x 8 h x 2, 11 h hand work, 1-3 h changes, 36 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | [desktop-lpbf/pareto/controls/hours.py](../../../../desktop-lpbf/pareto/controls/hours.py) and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
 
 Labor rows are the front's dollars at $30/h, shown for comparison only. This study counts labor in hours (above) and weeks.
@@ -89,31 +89,31 @@ Labor rows are the front's dollars at $30/h, shown for comparison only. This stu
 
 | Change | Purchases (expected) | Weeks (expected) | Note |
 |---|---:|---:|---|
-| as picked | $36,972 | 19.7 |  |
-| tax paid on everything (as the front) | $38,541 | 19.7 |  |
-| no tax at all (every seller has BYU's certificate) | $36,007 | 19.7 |  |
-| owned items that need a check counted as bought (owned=fits) | $39,052 | 19.7 |  |
-| nothing owned counted (owned=none) | $39,972 | 19.7 |  |
-| the well heated as drawn (H5 back) | $37,266 | 19.6 |  |
+| as picked | $36,947 | 19.7 |  |
+| tax paid on everything (as the front) | $38,516 | 19.7 |  |
+| no tax at all (every seller has BYU's certificate) | $35,950 | 19.7 |  |
+| owned items that need a check counted as bought (owned=fits) | $39,027 | 19.7 |  |
+| nothing owned counted (owned=none) | $39,947 | 19.7 |  |
+| the well heated as drawn (H5 back) | $37,241 | 19.6 |  |
 | the T3 bore EDMed outside (F1e) | $37,328 | 19.7 |  |
-| the Prototyping Lab won't take the CNC batch: made parts outside | $39,106 | 17.7 |  |
-| ... and the T3 pieces outside too (cheapest mix) | $39,814 | 17.0 |  |
-| PF's machinists make the pieces ($65/h) | $43,350 | 16.9 |  |
-| Zaber and Thorlabs stages (as the front) | $41,400 | 18.7 |  |
-| the Pi I/O node as drawn | $37,511 | 19.1 |  |
-| three students in place of two | $36,972 | 15.8 | 751 h |
-| two people full time (8 h a working day) | $36,972 | 11.2 | 761 h |
+| the Prototyping Lab won't take the CNC batch: made parts outside | $39,081 | 17.7 |  |
+| ... and the T3 pieces outside too (cheapest mix) | $39,789 | 17.0 |  |
+| PF's machinists make the pieces ($65/h) | $43,325 | 16.9 |  |
+| Zaber and Thorlabs stages (as the front) | $41,375 | 18.7 |  |
+| the Pi I/O node as drawn | $37,486 | 19.0 |  |
+| three students in place of two | $36,947 | 15.8 | 750 h |
+| two people full time (8 h a working day) | $36,947 | 11.2 | 760 h |
 
 ## What would push it over $35,000
 
 | If | Purchases (expected) | Basis |
 |---|---:|---|
-| prices at the high end of every range | $47,989 (over) | each line's high price, as quoted or estimated |
-| an owned item fails its check (G1; S13; S14; S20) | $40,627 (over) | the high price of each, from inventory.csv's checks |
-| a 10 % contingency held inside the $35,000 | $40,669 (over) | the front keeps 10 % apart, on everything |
-| the field evaluation paid from the $35,000 | $42,972 (over) | $2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11) |
-| all of CB 154's facility work paid from the $35,000 | $46,487 (over) | circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720 |
-| the used laser fails on arrival (p = 0.15) | $37,372 (over) | the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate |
+| prices at the high end of every range | $47,949 (over) | each line's high price, as quoted or estimated |
+| an owned item fails its check (G1; S13; S14; S20) | $40,602 (over) | the high price of each, from inventory.csv's checks |
+| a 10 % contingency held inside the $35,000 | $40,642 (over) | the front keeps 10 % apart, on everything |
+| the field evaluation paid from the $35,000 | $42,947 (over) | $2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11) |
+| all of CB 154's facility work paid from the $35,000 | $46,462 (over) | circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720 |
+| the used laser fails on arrival (p = 0.15) | $37,347 (over) | the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate |
 
 ## Lines
 

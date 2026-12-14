@@ -50,16 +50,16 @@
    25520.0
   ],
   "hours": [
-   364.6830538461539,
+   364.6830538461538,
    632.3758750000001,
    1129.006
   ],
   "split": {
-   "assembly": 284.31000000000006,
-   "machining": 106.00000000000001,
+   "assembly": 284.31,
+   "machining": 106.0,
    "orders, redraws, paperwork": 63.595874999999985,
-   "cabinet": 110.97000000000003,
-   "BYU builds": 67.5
+   "BYU builds": 67.5,
+   "cabinet": 110.97000000000003
   },
   "weeks": [
    7.410525641025643,
@@ -76,7 +76,7 @@
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
    "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
    "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ],
   "rows": [
    [
@@ -200,7 +200,7 @@
    ],
    [
     "no tax at all (every seller has BYU's certificate)",
-    33820.68396296296,
+    33788.621575806144,
     17.707500000000003,
     ""
    ],
@@ -385,9 +385,9 @@
   "safety": true,
   "safety_if_confirmed": true,
   "purchases": [
-   29798.537715000006,
-   36972.2063975,
-   47989.065534999994
+   29788.537715000006,
+   36947.2063975,
+   47949.065534999994
   ],
   "facility": [
    3960.0,
@@ -395,21 +395,21 @@
    27720.0
   ],
   "hours": [
-   420.14802307692304,
-   735.8414134615385,
-   1313.7300000000002
+   419.860523076923,
+   735.4870384615384,
+   1313.1350000000002
   ],
   "split": {
-   "assembly": 327.3893942307693,
-   "machining": 154.8,
-   "orders, redraws, paperwork": 49.937019230769224,
-   "cabinet": 136.21500000000003,
-   "BYU builds": 67.5
+   "assembly": 327.5412692307692,
+   "machining": 154.79999999999998,
+   "orders, redraws, paperwork": 49.43076923076923,
+   "BYU builds": 67.5,
+   "cabinet": 136.21500000000003
   },
   "weeks": [
-   8.083616666666668,
-   19.671035336538466,
-   48.891000000000005
+   8.083616666666666,
+   19.662175961538463,
+   48.87116666666667
   ],
   "date": [
    "2027-02-16",
@@ -421,7 +421,7 @@
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
    "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
    "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ],
   "rows": [
    [
@@ -482,9 +482,9 @@
    ],
    [
     "Shipping not in the listings (allowance)",
-    291.45,
-    663.95,
-    1036.45,
+    281.45,
+    638.95,
+    996.45,
     "lean_cost.SHIP_EST a vendor order"
    ],
    [
@@ -533,38 +533,38 @@
   "sens": [
    [
     "as picked",
-    36972.2063975,
-    19.671035336538466,
+    36947.2063975,
+    19.662175961538463,
     ""
    ],
    [
     "tax paid on everything (as the front)",
-    38540.5215425,
-    19.671035336538466,
+    38515.5215425,
+    19.662175961538463,
     ""
    ],
    [
     "no tax at all (every seller has BYU's certificate)",
-    36007.025,
-    19.671035336538466,
+    35949.962612843185,
+    19.662175961538463,
     ""
    ],
    [
     "owned items that need a check counted as bought (owned=fits)",
-    39052.09639749999,
-    19.679894711538463,
-    ""
-   ],
-   [
-    "nothing owned counted (owned=none)",
-    39972.31639749999,
+    39027.09639749999,
     19.671035336538466,
     ""
    ],
    [
+    "nothing owned counted (owned=none)",
+    39947.31639749999,
+    19.662175961538463,
+    ""
+   ],
+   [
     "the well heated as drawn (H5 back)",
-    37265.9102175,
-    19.64092355769231,
+    37240.9102175,
+    19.63206418269231,
     ""
    ],
    [
@@ -575,93 +575,93 @@
    ],
    [
     "the Prototyping Lab won't take the CNC batch: made parts outside",
-    39106.0866525,
-    17.721159086538467,
+    39081.0866525,
+    17.712299711538463,
     ""
    ],
    [
     "... and the T3 pieces outside too (cheapest mix)",
-    39813.55896,
+    39788.55896,
     17.007500000000004,
     ""
    ],
    [
     "PF's machinists make the pieces ($65/h)",
-    43350.3939175,
-    16.890250336538465,
+    43325.3939175,
+    16.881390961538465,
     ""
    ],
    [
     "Zaber and Thorlabs stages (as the front)",
-    41400.429564999984,
-    18.67767548076924,
+    41375.429564999984,
+    18.668816105769235,
     ""
    ],
    [
     "the Pi I/O node as drawn",
-    37511.4513975,
-    19.057516586538462,
+    37486.4513975,
+    19.048657211538462,
     ""
    ],
    [
     "three students in place of two",
-    36972.2063975,
+    36947.2063975,
     15.796000000000003,
-    "751 h"
+    "750 h"
    ],
    [
     "two people full time (8 h a working day)",
-    36972.2063975,
+    36947.2063975,
     11.241000000000001,
-    "761 h"
+    "760 h"
    ]
   ],
   "over": [
    [
     "prices at the high end of every range",
-    47989.065534999994,
+    47949.065534999994,
     "each line's high price, as quoted or estimated"
    ],
    [
     "an owned item fails its check (G1; S13; S14; S20)",
-    40626.9863975,
+    40601.9863975,
     "the high price of each, from inventory.csv's checks"
    ],
    [
     "a 10 % contingency held inside the $35,000",
-    40669.42703725,
+    40641.92703725,
     "the front keeps 10 % apart, on everything"
    ],
    [
     "the field evaluation paid from the $35,000",
-    42972.2063975,
+    42947.2063975,
     "$2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11)"
    ],
    [
     "all of CB 154's facility work paid from the $35,000",
-    46487.2063975,
+    46462.2063975,
     "circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720"
    ],
    [
     "the used laser fails on arrival (p = 0.15)",
-    37372.2063975,
+    37347.2063975,
     "the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate"
    ]
   ],
   "mc": {
    "independent": {
-    "p_under": 0.00465,
-    "p10": 35945.18847602036,
-    "p50": 36969.10178402199,
-    "p90": 37981.430848432654,
-    "mean": 36969.112641584754
+    "p_under": 0.00515,
+    "p10": 35924.38656006094,
+    "p50": 36944.171239813615,
+    "p90": 37952.61888293151,
+    "mean": 36944.14530474608
    },
    "half shared": {
-    "p_under": 0.226575,
-    "p10": 34084.522315782546,
-    "p50": 36922.57283659045,
-    "p90": 39885.946747689195,
-    "mean": 36963.25435977962
+    "p_under": 0.229725,
+    "p10": 34066.78457207083,
+    "p50": 36897.3493158245,
+    "p90": 39855.7693726265,
+    "mean": 36938.26606693753
    }
   },
   "chain": [
@@ -711,7 +711,7 @@
    ],
    [
     "FT-1 FIRST BARS",
-    96.5
+    96.4
    ]
   ]
  },
@@ -766,16 +766,16 @@
    27720.0
   ],
   "hours": [
-   361.2330538461539,
+   361.23305384615384,
    625.7806634615386,
-   1116.2140000000002
+   1116.214
   ],
   "split": {
-   "assembly": 284.96114423076926,
-   "machining": 106.00000000000001,
+   "assembly": 284.9611442307693,
+   "machining": 106.0,
    "orders, redraws, paperwork": 56.34951923076922,
-   "cabinet": 110.97000000000003,
-   "BYU builds": 67.5
+   "BYU builds": 67.5,
+   "cabinet": 110.97000000000003
   },
   "weeks": [
    7.410525641025641,
@@ -792,7 +792,7 @@
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
    "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
    "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ],
   "rows": [
    [
@@ -916,7 +916,7 @@
    ],
    [
     "no tax at all (every seller has BYU's certificate)",
-    33046.48396296296,
+    33014.42157580614,
     17.41951658653846,
     ""
    ],
@@ -1111,7 +1111,7 @@
     "tax": "byu"
    },
    "purchases": [
-    41155.973275000004,
+    41137.348275000004,
     48268.635637499996,
     59080.63275499999
    ],
@@ -1134,7 +1134,7 @@
     "recoater": "byu_belt"
    },
    "purchases": [
-    38147.77369000001,
+    38129.14869000001,
     45270.81755999999,
     56093.19618499999
    ],
@@ -1146,7 +1146,7 @@
    ],
    "hours": [
     346.8642000000001,
-    596.0465365384616,
+    596.0465365384615,
     1051.6585923076923
    ],
    "safety": true
@@ -1157,7 +1157,7 @@
     "piston": "byu_screw"
    },
    "purchases": [
-    36631.473020000005,
+    36612.848020000005,
     43840.41246999999,
     54748.686675
    ],
@@ -1168,9 +1168,9 @@
     40.80916846153847
    ],
    "hours": [
-    355.0891846153847,
-    613.4885365384615,
-    1071.2750538461537
+    355.0891846153846,
+    613.4885365384614,
+    1071.275053846154
    ],
    "safety": true
   },
@@ -1193,7 +1193,7 @@
    "hours": [
     396.34120769230765,
     700.6015865384616,
-    1249.289153846154
+    1249.2891538461538
    ],
    "safety": true
   },
@@ -1215,7 +1215,7 @@
    ],
    "hours": [
     415.10370769230764,
-    727.7166923076924,
+    727.7166923076923,
     1306.701
    ],
    "safety": true
@@ -1238,7 +1238,7 @@
    ],
    "hours": [
     415.10370769230764,
-    727.7166923076924,
+    727.7166923076923,
     1306.701
    ],
    "safety": true
@@ -1261,7 +1261,7 @@
    ],
    "hours": [
     415.10370769230764,
-    727.7166923076924,
+    727.7166923076923,
     1306.701
    ],
    "safety": true
@@ -1301,13 +1301,13 @@
    ],
    "function": 0.9516763676411589,
    "weeks": [
-    8.245133333333333,
+    8.245133333333332,
     20.111322836538466,
     50.32700000000001
    ],
    "hours": [
     431.350823076923,
-    753.4529134615385,
+    753.4529134615384,
     1356.8100000000002
    ],
    "safety": true
@@ -1318,20 +1318,20 @@
     "edm": "pf"
    },
    "purchases": [
-    31698.527715000004,
-    38755.6963975,
-    49656.055535
+    31688.527715000004,
+    38730.6963975,
+    49616.055535
    ],
    "function": 0.9516763676411589,
    "weeks": [
-    8.245133333333333,
-    20.111322836538466,
-    50.32700000000001
+    8.245133333333332,
+    20.102463461538463,
+    50.307166666666674
    ],
    "hours": [
-    431.350823076923,
-    753.4529134615385,
-    1356.8100000000002
+    431.06332307692304,
+    753.0985384615385,
+    1356.2150000000001
    ],
    "safety": true
   },
@@ -1342,20 +1342,20 @@
     "cooling": "chiller"
    },
    "purchases": [
-    29948.537715000006,
-    37247.2063975,
-    48389.065534999994
+    29938.537715000006,
+    37222.2063975,
+    48349.065534999994
    ],
    "function": 0.8807508084237297,
    "weeks": [
-    8.083616666666668,
-    19.777347836538464,
-    49.129000000000005
+    8.083616666666666,
+    19.768488461538464,
+    49.109166666666674
    ],
    "hours": [
-    423.598023076923,
-    740.0939134615386,
-    1320.8700000000001
+    423.310523076923,
+    739.7395384615385,
+    1320.275
    ],
    "safety": true
   },
@@ -1365,20 +1365,20 @@
     "frame": "g3"
    },
    "purchases": [
-    29798.537715000006,
-    36972.2063975,
-    47989.065534999994
+    29788.537715000006,
+    36947.2063975,
+    47949.065534999994
    ],
    "function": 0.8439461148511174,
    "weeks": [
-    8.083616666666668,
-    19.671035336538466,
-    48.891000000000005
+    8.083616666666666,
+    19.662175961538463,
+    48.87116666666667
    ],
    "hours": [
-    420.14802307692304,
-    735.8414134615385,
-    1313.7300000000002
+    419.860523076923,
+    735.4870384615384,
+    1313.1350000000002
    ],
    "safety": true
   }

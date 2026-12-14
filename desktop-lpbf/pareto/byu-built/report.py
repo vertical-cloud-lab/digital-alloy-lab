@@ -158,6 +158,9 @@ def mc(o, n=40000, seed=435):
         ex.append(r[2])
         hi.append(r[3])
     lo, ex, hi = np.array(lo), np.array(ex), np.array(hi)
+    # the $1,000 test can leave a tax row's expected value outside its low-high (an order taxed at the low end but not
+    # at the expected one): widen the range to hold it, so the mean stays on the expected value
+    lo, hi = np.minimum(lo, ex), np.maximum(hi, ex)
     out = {}
     for name, w in (("independent", 0.0), ("half shared", 0.5)):
         x_own = _split_uniform(lo, ex, hi, rng.random((n, len(lo))))

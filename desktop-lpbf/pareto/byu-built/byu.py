@@ -365,6 +365,10 @@ _REAL_LINES_FOR = E.lines_for
 
 def lines_for(d):
     L = _REAL_LINES_FOR(d)
+    if E.route_of(d)[0].startswith("v1"):            # the front prices F1 at $100-250 when vendors supply the stock
+        for x in L:                                   # (evaluate.allin); the lines say so too, for the order boxes'
+            if x["id"] == "F1":                       # $1,000 test and the Monte Carlo
+                x.update(lo=100.0, hi=250.0)
     # a level that replaces lines keeps their ids (the front's own safety rules look for S1 and S5 by id)
     cab = S.LEVELS["cab"][d.get("cab", "as_drawn")].meta.get("replace", {})
     for x in L:
@@ -382,7 +386,8 @@ def lines_for(d):
         lo, ex, hi = S.LEVELS["edm"]["pf"].meta["usd"]
         for x in L:
             if x["id"] == "F1e":
-                x.update(lo=lo, hi=hi, exp=ex, taxable=False, internal=True, status="estimate", source=PF_EDM_SRC,
+                x.update(lo=lo, hi=hi, exp=ex, taxable=False, internal=True, ship_in_price=True, status="estimate",
+                         source=PF_EDM_SRC,
                          item="Wire EDM of the T3 block's bore and overflow slot on PF Manufacturing Shop's wire EDM "
                               f"({PF_EDM_H[0]:.1f}-{PF_EDM_H[2]:.1f} h at ${PF_RATE:.0f}/h, an internal charge)")
     zaber_left = d.get("recoater", "zaber") == "zaber" or d.get("piston") == "zaber_vsr20a"
@@ -422,17 +427,23 @@ def _row(rows, key):
     return None
 
 
-def base_orders(d):
-    """The route's own outside orders for the made parts, as (vendor, usd), before the T3 pieces'."""
+def base_orders_ends(d):
+    """The route's own outside orders for the made parts, as (vendor, (low, expected, high)), before the T3 pieces'.
+    Route 1's vendor orders carry a range; route 2's are fixed quotes."""
     rkey, _ = E.route_of(d)
     v = E.ROUTES[rkey]
     if rkey.startswith("v1"):
-        return [(vk, (o["lo"] + o["hi"]) / 2) for vk, o in (v.get("orders") or {}).items()]
+        return [(vk, (o["lo"], (o["lo"] + o["hi"]) / 2, o["hi"])) for vk, o in (v.get("orders") or {}).items()]
     B = E.BASE["M"]
     osh = B["fresh"][2][0] if B["fresh"] else v["osh"]
-    return [("OSH Cut", osh), ("SendCutSend", sum(B["scs"].values())),
-            ("JLCCNC/JLC3DP (nozzle, collector)", sum(x["price"] for x in v["v1rows"] if x["kind"] == "nozzle"
-                                                      and not x["route"].startswith("flat")))]
+    noz = sum(x["price"] for x in v["v1rows"] if x["kind"] == "nozzle" and not x["route"].startswith("flat"))
+    scs = sum(B["scs"].values())
+    return [("OSH Cut", (osh,) * 3), ("SendCutSend", (scs,) * 3), ("JLCCNC/JLC3DP (nozzle, collector)", (noz,) * 3)]
+
+
+def base_orders(d):
+    """base_orders_ends at the expected end: (vendor, usd)."""
+    return [(vk, e[1]) for vk, e in base_orders_ends(d)]
 
 
 def t3_orders(d):
@@ -456,19 +467,28 @@ def made_orders(d, r):
     return _merge(base_orders(d), t3_orders(d))
 
 
-def made_vendor_orders(d, r):
-    """The made parts' outside orders (vendor, usd) under the design's route: the pieces the students' route still
-    sends out (make_buy.csv's best quotes), the front's T3 orders when a vendor makes the T3 pieces, and the route's
-    own orders when the students don't make the base pieces."""
+def made_vendor_orders_ends(d, r):
+    """The made parts' outside orders (vendor, (low, expected, high)) under the design's route: the pieces the
+    students' route still sends out (make_buy.csv's best quotes), the front's T3 orders when a vendor makes the T3
+    pieces, and the route's own orders when the students don't make the base pieces."""
     gs = student_groups(d)
-    if not gs:
-        return made_orders(d, r)
-    out = [] if BASE_GROUP in gs else list(base_orders(d))
-    out += t3_orders(d)
+    out = [] if BASE_GROUP in gs else list(base_orders_ends(d))
+    out += [(vk, (u, u, u)) for vk, u in t3_orders(d)]
     for p in student_pieces(d):
         if p["decision"] in OUT_DECISIONS and p["outside_usd"]:
-            out.append((S.vendor_of_route(p["outside_best"]), float(p["outside_usd"])))
-    return _merge(out)
+            u = float(p["outside_usd"])
+            out.append((S.vendor_of_route(p["outside_best"]), (u, u, u)))
+    m = {}
+    for vk, e in out:
+        a = m.setdefault(vk, [0.0, 0.0, 0.0])
+        for i in range(3):
+            a[i] += e[i]
+    return [(vk, tuple(a)) for vk, a in m.items()]
+
+
+def made_vendor_orders(d, r):
+    """made_vendor_orders_ends at the expected end: (vendor, usd)."""
+    return [(vk, e[1]) for vk, e in made_vendor_orders_ends(d, r)]
 
 
 def _untaxed_internal(L):
@@ -504,9 +524,10 @@ def tax_of(d, r, extra=(0.0, 0.0, 0.0)):
         for i in range(3):                       # the $1,000 test on the order as it ends up at each end
             if sum(e[i] for e in ends) < BYU_TAX_LIMIT:
                 taxed[i] += sum(e[i] for x, e in zip(xs, ends) if x.get("taxable", True))
-    for vk, usd in made_vendor_orders(d, r):
-        if usd < BYU_TAX_LIMIT:
-            taxed = [t + usd for t in taxed]
+    for vk, e in made_vendor_orders_ends(d, r):      # the same test, at each end
+        for i in range(3):
+            if e[i] < BYU_TAX_LIMIT:
+                taxed[i] += e[i]
     for key in ("Filament", "Argon", "AlSi10Mg powder", "Consumables"):
         row = _row(rows, key)
         if row:
@@ -592,6 +613,17 @@ def student_jobs(d):
     return {k: (tuple(v[0]), tuple(v[1])) for k, v in out.items()}
 
 
+def student_outside_lead(d):
+    """{state: latest calendar lead (days from the Dec 14 order) of the pieces the students' route sends out or buys}
+    (make_buy.csv outside_lead_days, from the outsourced-parts run's best quotes)."""
+    out = {}
+    for r in student_pieces(d):
+        if r["decision"] in OUT_DECISIONS and r["outside_lead_days"]:
+            st = GROUP_STATE.get(r["used_by"], r["state"])
+            out[st] = max(out.get(st, 0.0), float(r["outside_lead_days"]))
+    return out
+
+
 def byu_route(d):
     return d.get("route", "outside").startswith("byu") or d.get("t3_route") == "byu_shop"
 
@@ -610,7 +642,11 @@ def purchases(d, r):
         if name.startswith("Made parts") and gs:
             # the front's row less the route's own orders (the students make those pieces) plus what they still send
             # out; the T3 vendors' share stays in the row when a vendor route makes the T3 pieces
-            base_front = sum(u for _, u in base_orders(d)) if BASE_GROUP in gs else 0.0
+            rkey, _ = E.route_of(d)
+            base_front = 0.0
+            if BASE_GROUP in gs:                        # with the rush premium, which was for those orders
+                base_front = sum(u for _, u in base_orders(d)) + \
+                    (E.RUSH_USD["v1" if rkey.startswith("v1") else "v2"] if rkey.endswith("_rush") else 0.0)
             usd, vend = student_outside(d)
             new = [row[i] - base_front + usd + stock + MADE_SHIP[i - 1] * len(vend) for i in (1, 2, 3)]
             out.append((f"Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; "
@@ -634,6 +670,12 @@ def purchases(d, r):
                 out.append((name.replace(", with tax", ""), *[u / (1.0 + TAX) for u in row[1:4]], row[5]))
             else:
                 out.append((name, row[1], row[2], row[3], row[5]))
+            continue
+        if name.startswith("Safety gate's fixes") and ", with tax" in name and lev == "exempt":
+            # the safety run's prices carry tax and shipping; taking 7.45 % off the whole row also takes it off the
+            # shipping (an approximation, a few dollars)
+            out.append((name.replace(", with tax and shipping", ", with shipping, no tax"),
+                        *[u / (1.0 + TAX) for u in row[1:4]], row[5]))
             continue
         if any(name.startswith(k) for k in PURCHASE_KEYS):
             out.append((name, row[1], row[2], row[3], row[5]))
@@ -719,7 +761,8 @@ def shop_open(wd):
 
 SHOP_TASK = {"S1": "deck plate and target stand made", "S2": "window stack and beam tube made",
              "FT-0": "FT-0 parts made", "FT-1": "FT-1 parts made", "FT-1T3": "FT-1T3 pieces made",
-             "FT-1V": "cube pieces made"}
+             "FT-1V": "cube plates machined"}        # the fast track's own names (fast-track/fab/plan.py)
+OUT_SLACK_WD = (0.0, 0.0, 2.0)                       # the outsourced-parts run's high end: two business days late
 BASE_TASKS = ("S1", "S2", "FT-0", "FT-1")
 # Two people on one task: the front's CREW_FACTOR (two people take 0.65 of one person's days) as a rate, so a pair
 # works 1/0.65 = 1.54 times as fast as one person and spends 1.3 times the person-hours. Machining, training and the
@@ -793,27 +836,42 @@ def student_schedule(d, r, crew=None, person_h=None):
                 else:                                   # one person's hours: the front's days are a crew's
                     h, pr = dur / k_front * E.HOURS_A_DAY, PAIR
                 T[k].update(kind="labor", hours=h * LEARN[end], dur=0.0, pair=pr)
+        shop_names = set(SHOP_TASK.values())
         for st, (h, ta) in sj.items():                  # the students' route (make_buy.csv)
             name = SHOP_TASK.get(st)
-            if st == "FT-1V":                           # no such task in the front's network: the cube's pieces
-                tr = "FT-1 -> FT-1V transfer"           # come before the transfer
-                if tr not in T:
-                    continue
-                T[name] = dict(deps=[], dur=0.0, hours=0.0, kind="labor", shop=True, pair=PAIR_SPLIT)
-                T[tr]["deps"].append(name)
             if name not in T:
                 continue
+            # the front's task becomes the students' work; it keeps what it waited on (its stock's arrival, the
+            # cube's purchase order) but not the shop's own order of jobs
+            kept = [x for x in T[name]["deps"] if x not in shop_names]
             T["shop booked"] = dict(deps=[], dur=SHOP_BOOK_WD[end], hours=0.0, kind="calendar", shop=False, pair=PAIR)
             T["shop training and sign-off"] = dict(deps=["shop booked"], dur=0.0, hours=SHOP_TRAIN_H[end],
                                                    kind="labor", shop=True, pair=PAIR_SPLIT)
-            deps = ["shop training and sign-off", "McMaster stock and hardware"] + \
+            deps = ["shop training and sign-off", "McMaster stock and hardware"] + kept + \
                 (["FT-1T3's bought parts in"] if st == "FT-1T3" and "FT-1T3's bought parts in" in T else [])
-            T[name] = dict(deps=list(deps), dur=0.0, hours=h[end], kind="labor", shop=True, pair=PAIR_SPLIT)
+            T[name] = dict(deps=list(dict.fromkeys(deps)), dur=0.0, hours=h[end], kind="labor", shop=True,
+                           pair=PAIR_SPLIT)
             if ta[end] > 0:
                 tn = f"{name}: the assistants' CNC"
-                T[tn] = dict(deps=["shop booked", "McMaster stock and hardware"], kind="calendar", shop=True,
+                T[tn] = dict(deps=["shop booked", "McMaster stock and hardware"] + kept, kind="calendar", shop=True,
                              dur=TA_LEAD_WD[end] + ta[end] / TA_H_PER_DAY[end], hours=0.0, pair=PAIR)
                 T[name]["deps"].append(tn)
+        # the pieces the students' route sends out arrive on their quotes' dates (ordered Dec 14): whatever waits on
+        # a stage's made parts waits on them too (the students' own work doesn't)
+        for st, lead in student_outside_lead(d).items():
+            name = SHOP_TASK.get(st)
+            if name not in T or st not in sj:
+                continue
+            an = f"{name}: outside pieces in hand"
+            T[an] = dict(deps=[], dur=ftlib.wd_from_calendar(lead) + OUT_SLACK_WD[end], hours=0.0, kind="calendar",
+                         shop=False, pair=PAIR)
+            for k2, t2 in T.items():
+                if name in t2["deps"] and k2 != an:
+                    t2["deps"].append(an)
+        # the T3 block is cut on the Prototyping Lab's CNC before its bore goes to the wire EDM
+        tb = "FT-1T3 pieces made: the assistants' CNC"
+        if T3_GROUP in student_groups(d) and tb in T and "T3 bore, wire EDM (outside)" in T:
+            T["T3 bore, wire EDM (outside)"]["deps"].append(tb)
         if pf:                                          # PF's machinists: the front's shop days, after PF's queue,
             T["PF work order and queue"] = dict(deps=[], dur=PF_QUEUE_WD[end], hours=0.0, kind="calendar",
                                                 shop=False, pair=PAIR)   # on the pieces PF makes, not on arrivals
@@ -859,7 +917,7 @@ def _simulate(T, ms, end, crew=None, person_h=None):
         todo.extend(T[k]["deps"])
     after = sum(t["hours"] for k, t in T.items() if t["kind"] == "labor" and k not in anc)
     T = {k: dict(T[k], deps=[x for x in T[k]["deps"] if x in anc]) for k in anc}
-    pace = crew * person_h["semester"][1]
+    pace = max(crew * person_h["semester"][1], 1e-6)   # for the priorities only
     succ = {k: [] for k in T}
     for k, t in T.items():
         for dd in t["deps"]:
