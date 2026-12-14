@@ -1,0 +1,160 @@
+slug: aciturri-ewira-aileron-hinge-fitting
+part: EWIRA aileron hinge fitting, strut-based EBM Ti-6Al-4V (Aciturri / MTC, Clean Sky 2)
+catalog_id: aciturri-ewira-aileron-hinge-fitting
+generated_utc: '2026-12-13T07:21:06Z'
+fidelity:
+  grade: C
+  reason: 'topology from the MTC photo of four printed fittings (S2): four foot pads, A-frame strut legs, two top
+    pads and a central hub with a bore; the scale rests on assuming the foot-pad holes are 1/4 in (about 10 px),
+    so sizes are +-40 %.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Design for additive manufacturing with case studies on aircrafts and propulsion systems (O. Poyraz, M.
+      C. Kushan)
+    org: Scientific Research and Education in the Air Force (AFASES)
+    date: '2019'
+    url: https://doi.org/10.19062/2247-3173.2019.21.23
+    license: copyrighted, cited only
+    used_for: the catalog row (EBM Ti-6Al-4V hinge fitting, topology-optimized, milled-and-drilled baseline); its
+      Table 2 shows the original and the AM fitting without dimensions (read through the lab network for the catalog;
+      not used for geometry here)
+  S2:
+    title: 'EWIRA: External Wing for Regional Aircraft demonstrator'
+    org: Manufacturing Technology Centre (MTC)
+    date: c. 2022
+    url: https://www.the-mtc.org/insights/ewira-external-wing-regional-aircraft-demonstrator
+    license: copyrighted, cited only
+    used_for: 'the photo of four printed fittings (topology: four foot pads, A-frame legs, two top pads, a central
+      hub with a bore); EBM Ti-6Al-4V, topology optimization, strut-based design, 15 % weight reduction, design
+      allowables test program, surface finishing for fatigue, flight-test demonstration planned'
+  S3:
+    title: EWIRA project page
+    org: MTC / National Centre for Additive Manufacturing
+    date: c. 2022
+    url: https://web.archive.org/web/20240226095400/https://ncam.the-mtc.org/resources/publicly-funded-collaborative-projects/ewira/
+    license: copyrighted, cited only
+    used_for: project facts (April 2016 to March 2022, Clean Sky 2, Aciturri, MTC, Caetano Aeronautic, Airbus D&S
+      topic manager); 15 % weight and 90 % waste reduction for the redesigned hinge fitting (search summary)
+dimensions:
+  pad_hole:
+    value: 6.35
+    unit: mm
+    source: 'est.: 1/4 in fastener; about 10 px in S2'
+    uncertainty: +-40 %
+    note: sets the photo scale
+  foot_span_x:
+    value: 101.6
+    unit: mm
+    source: S2 photo (front fitting), scaled at 0.635 mm/px from the assumed 1/4 in foot-pad hole; 160 px between
+      foot centers along the hinge line
+    uncertainty: +-40 %
+  foot_span_y:
+    value: 73.025
+    unit: mm
+    source: S2 photo (front fitting), scaled at 0.635 mm/px from the assumed 1/4 in foot-pad hole; 115 px across
+      (foreshortened, est.)
+    uncertainty: +-45 %
+  height:
+    value: 69.85
+    unit: mm
+    source: S2 photo (front fitting), scaled at 0.635 mm/px from the assumed 1/4 in foot-pad hole; 110 px from feet
+      to top pads
+    uncertainty: +-40 %
+  foot_pad_dia:
+    value: 24.13
+    unit: mm
+    source: S2 photo (front fitting), scaled at 0.635 mm/px from the assumed 1/4 in foot-pad hole
+    uncertainty: +-40 %
+  foot_pad_t:
+    value: 4.0
+    unit: mm
+    source: 'est.: machined foot pads'
+    uncertainty: +-1.5
+  hub_od:
+    value: 29.21
+    unit: mm
+    source: S2 photo (front fitting), scaled at 0.635 mm/px from the assumed 1/4 in foot-pad hole; the round boss
+      on the hinge axis
+    uncertainty: +-40 %
+  hub_len:
+    value: 53.975
+    unit: mm
+    source: S2 photo (front fitting), scaled at 0.635 mm/px from the assumed 1/4 in foot-pad hole
+    uncertainty: +-40 %
+  hub_bore:
+    value: 12.0
+    unit: mm
+    source: 'est.: hinge pin / bushing bore; S2 shows a small central hole'
+    uncertainty: +-50 %
+  strut_dia:
+    value: 6.985
+    unit: mm
+    source: S2 photo (front fitting), scaled at 0.635 mm/px from the assumed 1/4 in foot-pad hole; struts about
+      11 px
+    uncertainty: +-40 %
+  top_pad:
+    value: 19.05
+    unit: mm
+    source: S2 photo (front fitting), scaled at 0.635 mm/px from the assumed 1/4 in foot-pad hole; diamond top pads
+      about 30 px
+    uncertainty: +-40 %
+plausible_features:
+- the exact strut layout (the photo shows about 16 struts and curved webs, drawn here as 17 straight struts)
+- the hinge bore (12 mm) and which features carry the hinge pin
+- the y spacing of the feet (foreshortened in the photo)
+pins_down:
+- EBM Ti-6Al-4V, topology-optimized strut design, 15 % lighter than the conventional fitting (S2)
+- 'the topology: a four-footed strut node with two top pads and a central hub (S2 photo)'
+still_guessed:
+- absolute scale (+-40 %)
+- what bolts to the feet and what pins through the hub
+- strut diameters
+model:
+  bbox_mm:
+  - 125.708
+  - 97.143
+  - 70.819
+  volume_mm3: 62532.0
+  valid_solid: true
+  mass_g_in_original_material: 277.0
+  mass_g_in_AlSi10Mg: 167.0
+  stl_triangles: 7530
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1553
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 125.71
+      - 97.14
+      height_mm: 70.82
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2118
+      up_axis: z
+      footprint_dia_mm: 149.25
+      height_mm: 70.82
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1544
+      up_axis: y
+      footprint_dia_mm: 131.15
+      height_mm: 97.14
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2118
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.212x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aciturri-ewira-aileron-hinge-fitting.step
+  stl: aciturri-ewira-aileron-hinge-fitting.stl
+  render: render.png
+section_suggestion: one foot pad with the roots of its two legs, full size (about 30 x 25 x 11 mm), on the T3 plate

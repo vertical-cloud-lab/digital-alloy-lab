@@ -1,0 +1,149 @@
+slug: airbus-a350-cabin-bracket-connector
+part: Airbus A350 XWB titanium cabin bracket connector (Concept Laser M2 cusing, Ti-6Al-4V ELI, 2014)
+catalog_id: airbus-a350-cabin-bracket-connector
+generated_utc: '2026-12-13T06:57:19Z'
+fidelity:
+  grade: D
+  reason: 'no dimension, drawing or usable photo is public: the topology (a bolted pad, an upright attachment tab
+    and bionic struts) and the size are plausible estimates for a small cabin / flight-test bracket; only the material,
+    process and the 30 % mass saving are stated (S1, S2, S4).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Review: the impact of metal additive manufacturing on the aerospace industry'
+    org: Metals 9:1286
+    date: '2019'
+    url: https://doi.org/10.3390/met9121286
+    license: CC BY 4.0 (text only used)
+    used_for: 'the row: Ti-6Al-4V, 30 % lighter, waste down from about 95 % to 5 %, installed 2014'
+  S2:
+    title: 'A world first: additively manufactured titanium components now onboard the Airbus A350 XWB'
+    org: ETMM (Concept Laser announcement)
+    date: '2014-10-24'
+    url: https://www.etmm-online.com/a-world-first-additively-manufactured-titanium-componentsnow-onboard-the-airbus-a350-xwb-a-486310/
+    license: copyrighted, cited only
+    used_for: a titanium 'bracket connector' replacing a milled aluminum part, >30 % lighter; one of 'thousands
+      of flight test installation brackets' a new design needs; development time about 6 months to about 1 month;
+      finalist, 2014 German Industry Innovation Award
+  S3:
+    title: Pioneering bionic 3D printing
+    org: Airbus
+    date: '2016-03-03'
+    url: https://www.airbus.com/en/newsroom/news/2016-03-pioneering-bionic-3d-printing
+    license: copyrighted, cited only
+    used_for: photo captioned 'Airbus' titanium cabin bracket ... weighs 30 percent less than the traditionally
+      milled piece' (the image itself did not download; shape not used)
+  S4:
+    title: Concept Laser material data sheet CL 41TI ELI (search summary)
+    org: Concept Laser
+    date: c. 2016
+    url: https://www.tctmagazine.com/tct-show-exhibitors-concept-laser/
+    license: copyrighted, cited only
+    used_for: '''bionic cabin bracket in Airbus A350 XWB built on M2 cusing'', material CL 41TI ELI (Ti-6Al-4V ELI)'
+dimensions:
+  base_len:
+    value: 56.0
+    unit: mm
+    source: 'est.: plausible for a small cabin / flight-test-installation bracket; no published value'
+    uncertainty: +-50 %
+  base_wid:
+    value: 26.0
+    unit: mm
+    source: 'est.: plausible for a small cabin / flight-test-installation bracket; no published value'
+    uncertainty: +-50 %
+  base_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: plausible for a small cabin / flight-test-installation bracket; no published value'
+    uncertainty: +-1.5
+  tab_h:
+    value: 34.0
+    unit: mm
+    source: 'est.: plausible for a small cabin / flight-test-installation bracket; no published value'
+    uncertainty: +-50 %
+  tab_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: plausible for a small cabin / flight-test-installation bracket; no published value'
+    uncertainty: +-1.5
+  base_hole:
+    value: 4.2
+    unit: mm
+    source: 'est.: M4 / #8 clearance, common for cabin brackets'
+    uncertainty: +-1
+  tab_hole:
+    value: 6.4
+    unit: mm
+    source: 'est.: 1/4 in or M6 attachment'
+    uncertainty: +-1.5
+  strut_dia:
+    value: 4.0
+    unit: mm
+    source: 'est.: bionic struts like those in S3''s photo caption (''bionic component'')'
+    uncertainty: +-1.5
+  mass_ratio:
+    value: 0.7
+    unit: '-'
+    source: 'S1, S2, S3 (stated): titanium part 30 % lighter than the milled aluminum original'
+    uncertainty: ''
+plausible_features:
+- 'the whole shape: a pad with two fastener holes, an upright tab with one attachment hole, two pairs of struts
+  and a thin central web'
+- all sizes (about 56 x 26 x 34 mm)
+pins_down:
+- material Ti-6Al-4V ELI (CL 41TI ELI), LaserCUSING on an M2 cusing (S4)
+- replaces a milled aluminum bracket and is more than 30 % lighter (S2); 'thousands' of flight-test installation
+  brackets per new aircraft design (S2)
+still_guessed:
+- what the bracket connects in the cabin
+- every dimension
+- the bionic layout
+model:
+  bbox_mm:
+  - 56.0
+  - 26.0
+  - 34.0
+  volume_mm3: 7470.5
+  valid_solid: true
+  mass_g_in_original_material: 33.1
+  mass_g_in_AlSi10Mg: 19.9
+  stl_triangles: 2512
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4231
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 56.0
+      - 34.0
+      height_mm: 26.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5465
+      up_axis: y
+      footprint_dia_mm: 65.51
+      height_mm: 26.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3452
+      up_axis: z
+      footprint_dia_mm: 60.25
+      height_mm: 34.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5465
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.546x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: airbus-a350-cabin-bracket-connector.step
+  stl: airbus-a350-cabin-bracket-connector.stl
+  render: render.png
+section_suggestion: the whole bracket fits the T3 plate's footprint lying on its side but is 26 mm tall; print it
+  at about 0.4x, or the pad with the strut feet as a full-size 11 mm slice

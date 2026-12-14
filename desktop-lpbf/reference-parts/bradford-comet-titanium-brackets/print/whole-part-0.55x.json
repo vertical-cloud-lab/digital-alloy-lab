@@ -1,0 +1,24 @@
+{
+ "slug": "bradford-comet-titanium-brackets",
+ "piece": "whole-part-0.55x",
+ "scale": 0.55,
+ "tests": "the whole flown bracket at 0.55x",
+ "extent_mm": [
+  54.7,
+  10.9,
+  12.5
+ ],
+ "volume_mm3": 1219.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

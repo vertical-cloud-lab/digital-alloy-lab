@@ -1,0 +1,192 @@
+slug: nasa-20k-lox-gh2-subscale-injectors
+part: NASA MSFC 20K lbf-class subscale LOX/GH2 swirl-coax injector PD114 (28 elements; PE040 has 40)
+catalog_id: nasa-20k-lox-gh2-subscale-injectors
+generated_utc: '2026-12-13T05:22:41Z'
+fidelity:
+  grade: C
+  reason: face diameter (5.66 in) and element count are stated in S1 Table 1; the ring pattern, element holes and
+    spool body are scaled from the S1 Fig. 7 photo using the face; internals are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN625
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA Marshall Space Flight Center
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US government work, NTRS determination PUBLIC_USE_PERMITTED
+    used_for: 'Table 1 (PD114: 28 swirl-coax elements, Dc 5.66 in, 1,250 psia; PE040: 40 elements, 5.66 in, 1,540
+      psia); p. 10 text (elements kept the conventional critical dimensions; faceplates welded on instead of facenuts);
+      Fig. 7 photo of the 28-element unit beside a triangular scale'
+  S2:
+    title: Summary of Liquid Oxygen/Hydrogen, Direct Metal Laser Sintering Injector Testing and Evaluation Effort
+      at Marshall Space Flight Center (JANNAF)
+    org: NASA Marshall Space Flight Center
+    date: '2015'
+    url: https://ntrs.nasa.gov/citations/20150016262
+    license: US government work (abstract only on NTRS)
+    used_for: 28- and 40-element designs; the two 40-element units printed by two vendors
+dimensions:
+  face_dia:
+    value: 143.76399999999998
+    unit: mm
+    source: S1 Table 1, Dc (stated 5.66 in), taken as the raised element face
+    uncertainty: +-0.05 in
+  elements:
+    value: 28
+    unit: count
+    source: S1 Table 1 (stated, PD114)
+    uncertainty: exact
+  ring_counts:
+    value: 3, 9, 16
+    unit: count
+    source: S1 Fig. 7 photo, counted (sum 28 matches Table 1)
+    uncertainty: exact
+  ring_r:
+    value: 0.52, 1.44, 2.31 in
+    unit: mm
+    source: S1 Fig. 7, 0.18, 0.51 and 0.82 of the face radius (vertical, unforeshortened axis)
+    uncertainty: +-0.08 in
+  elem_hole:
+    value: 9.906
+    unit: mm
+    source: S1 Fig. 7, element rings 45 of 650 px across the face
+    uncertainty: +-0.06 in
+  body_od:
+    value: 228.6
+    unit: mm
+    source: S1 Fig. 7, body 350 px tall vs 222 px for the face
+    uncertainty: +-0.8 in
+    note: the triangular scale in the photo agrees within its slant (+-25 %)
+  face_ring_od:
+    value: 177.79999999999998
+    unit: mm
+    source: S1 Fig. 7, stepped land round the face (est.)
+    uncertainty: +-0.5 in
+  face_boss:
+    value: 3.8099999999999996
+    unit: mm
+    source: S1 Fig. 7, the welded faceplate stands proud of the land (est.)
+    uncertainty: +-0.1 in
+  length:
+    value: 95.25
+    unit: mm
+    source: S1 Fig. 7, spool length from the oblique view (est.)
+    uncertainty: +-0.8 in
+  band_od:
+    value: 213.35999999999999
+    unit: mm
+    source: S1 Fig. 7, recessed weld band between the two rims (est.)
+    uncertainty: +-0.5 in
+  post_od:
+    value: 7.619999999999999
+    unit: mm
+    source: 'est.: plausible LOX post OD'
+    uncertainty: +-0.05 in
+  lox_bore:
+    value: 5.08
+    unit: mm
+    source: S1 Fig. 7, dark centers 25 of 650 px (about 0.22 in); est.
+    uncertainty: +-0.04 in
+  recess:
+    value: 2.54
+    unit: mm
+    source: 'est.: typical swirl-coax post recess'
+    uncertainty: +-0.05 in
+  faceplate_t:
+    value: 6.35
+    unit: mm
+    source: 'est.: welded faceplate'
+    uncertainty: +-0.1 in
+  fuel_cavity_h:
+    value: 11.43
+    unit: mm
+    source: 'est.: fuel plenum'
+    uncertainty: +-0.2 in
+  ipp_t:
+    value: 17.779999999999998
+    unit: mm
+    source: 'est.: inter-propellant plate'
+    uncertainty: +-0.25 in
+  dome_h:
+    value: 38.099999999999994
+    unit: mm
+    source: 'est.: LOX dome cavity height'
+    uncertainty: +-0.5 in
+  lox_inlet:
+    value: 25.4
+    unit: mm
+    source: 'est.: axial LOX inlet bore'
+    uncertainty: +-0.25 in
+  fuel_inlet:
+    value: 19.049999999999997
+    unit: mm
+    source: 'est.: radial GH2 inlet bore on the weld band'
+    uncertainty: +-0.25 in
+plausible_features:
+- internal stack (welded faceplate, fuel plenum, inter-propellant plate, LOX dome) and the fuel manifold ring with
+  its GH2 inlet; the axial LOX inlet
+- LOX post OD and recess
+- the back of the injector (dome and inlet) is not in the photo
+pins_down:
+- 28 swirl-coax elements on a 5.66 in face, in rings of 3, 9 and 16 (S1 Table 1, Fig. 7)
+- a raised welded faceplate inside a stepped land, on a spool-shaped body about 1.6 x the face (S1 Fig. 7)
+still_guessed:
+- body length and the weld band
+- everything behind the face
+- PE040's 40-element pattern (not drawn)
+model:
+  bbox_mm:
+  - 236.616
+  - 229.209
+  - 156.482
+  volume_mm3: 2257893.4
+  valid_solid: true
+  mass_g_in_original_material: 19056.6
+  mass_g_in_AlSi10Mg: 6028.6
+  stl_triangles: 20082
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0704
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 236.22
+      - 228.58
+      height_mm: 156.21
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.096
+      up_axis: z
+      footprint_dia_mm: 237.2
+      height_mm: 156.21
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0877
+      up_axis: z
+      footprint_dia_mm: 237.2
+      height_mm: 156.21
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.096
+  fine_features:
+  - 'smallest wall 0.122 mm at 0.096 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.11 mm at 0.096 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.096x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-20k-lox-gh2-subscale-injectors.step
+  stl: nasa-20k-lox-gh2-subscale-injectors.stl
+  render: render.png
+section_suggestion: a 15 mm-tall, 35 mm-wide segment of the face holding 3 elements with posts and plenum, on the
+  D40 plate
+committed_images:
+- file: ref-ntrs-20180006344-fig7-20k.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS)
+  shows: S1 Fig. 7, the 28-element 20K subscale injector (PD114) beside a triangular scale

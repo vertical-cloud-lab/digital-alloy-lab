@@ -1,0 +1,30 @@
+{
+ "slug": "optisys-ka-band-4x4-monopulse-array",
+ "piece": "tube-mouths-3x3-11mm",
+ "scale": 1.0,
+ "tests": "nine of the sixteen horn tubes at full size, their top 11 mm: 0.8 mm walls with 0.6 mm slots between neighbors (near FT-1's limits; the 11 mm deep slots must be cleared of powder), built mouths-up like the original",
+ "extent_mm": [
+  36.3,
+  36.3,
+  11.0
+ ],
+ "volume_mm3": 3453.1,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.6 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -24.6,
+  "x1": 12.32,
+  "y0": -24.6,
+  "y1": 12.32,
+  "z0": 17.4,
+  "z1": 28.5
+ }
+}

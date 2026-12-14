@@ -1,0 +1,182 @@
+slug: perseverance-pixl-titanium-shell-frame-struts
+part: Perseverance PIXL printed titanium shell (two halves), mounting frame and two struts (JPL, Carpenter Additive)
+catalog_id: perseverance-pixl-titanium-shell-frame-struts
+generated_utc: '2026-12-13T07:33:14Z'
+fidelity:
+  grade: C
+  reason: 'stated: the sensor head''s size, 8.5 x 10.5 x 9 in (S4). Scaled: the shell''s front outline, X-ray aperture
+    ring, window and upper boss, read off a JPL photo (S3) with the 9 in side as the face width (the photo''s aspect
+    ratio picks this pairing; +-5 %). Estimated: the shell''s depth and split, its wall, and the mounting frame
+    and two struts, which no public picture shows; together they fill the stated 10.5 in depth.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Carpenter Additive)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: NASA's Perseverance Rover Bringing 3D-Printed Metal Parts to Mars
+    org: NASA JPL
+    date: 2020-10
+    url: https://www.jpl.nasa.gov/news/nasas-perseverance-rover-bringing-3d-printed-metal-parts-to-mars/
+    license: Caltech/JPL web text (cited only)
+    used_for: 'five of the rover''s 11 printed parts are in PIXL: a two-piece titanium shell, a mounting frame and
+      two support struts, designed hollow and extremely thin; printed by Carpenter Additive; 3-4x less mass than
+      conventional; PIXL is lunchbox-size, in the 40 kg turret on the 2 m arm'
+  S3:
+    title: 'PIXL sensor head with the 3D-printed titanium shell; inset: front half of the shell'
+    org: NASA/JPL-Caltech
+    date: 2020-10
+    url: https://d2pn8kiwq2w21t.cloudfront.net/original_images/imagesmars2020202010172-PIXL-3D-print-front-cover-16.jpg
+    license: NASA/JPL-Caltech image (cited only)
+    used_for: front face outline, aperture ring, upper boss, flange screws and hexapod legs (outline and features
+      read in px; scale from S4)
+  S4:
+    title: 'Mars 2020 Perseverance science instruments: PIXL tech specs'
+    org: NASA Science
+    date: '2024'
+    url: https://science.nasa.gov/mission/mars-2020-perseverance/science-instruments/
+    license: US-gov public domain (text)
+    used_for: arm-mounted sensor head approximately 8.5 by 10.5 by 9 inches (21.5 by 27 by 23 cm), nearly 4.3 kg;
+      body electronics 2.6 kg; about 25 W
+  S5:
+    title: The PIXL instrument on the Mars 2020 Perseverance rover (Allwood et al., LPSC 52 abstract)
+    org: arXiv:2103.07001
+    date: '2021'
+    url: https://arxiv.org/abs/2103.07001
+    license: arXiv preprint (cited only)
+    used_for: the sensor assembly is connected to the arm turret by six actuated struts in three pairs (hexapod)
+dimensions:
+  face_w:
+    value: 228.6
+    unit: mm
+    source: S4 (stated 9 in side of the sensor head; assigned to the face width from the S3 photo's aspect ratio)
+    uncertainty: +-5 %
+  face_h:
+    value: 218.47409395973153
+    unit: mm
+    source: S3, front face 712 px tall, scaled from S4 (S4 states 8.5 in = 216 mm for this side)
+    uncertainty: +-5 %
+  head_depth:
+    value: 266.7
+    unit: mm
+    source: S4 (stated 10.5 in sensor-head depth, taken as shell + frame + struts)
+    uncertainty: +-5 %
+  depth:
+    value: 140.0
+    unit: mm
+    source: 'est.: shell depth within the stated 267 mm head depth; the inset''s front half is a shallow dish about
+      0.15 x its width'
+    uncertainty: +-30 mm
+  front_depth:
+    value: 35.0
+    unit: mm
+    source: S3 inset, front half about 0.15 x its width deep (est.)
+    uncertainty: +-10 mm
+  corner_r:
+    value: 18.165261744966443
+    unit: mm
+    source: S3, corner radius about 37 px in the 1000 px preview
+    uncertainty: +-25 %
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'plausible: S1 says ''hollow and extremely thin''; thickness not published'
+    uncertainty: unknown
+  flange_w:
+    value: 7.0
+    unit: mm
+    source: S3 inset, a flange lip with screw holes round the split line (est.)
+    uncertainty: +-3 mm
+  aperture_ring_od:
+    value: 78.5524832214765
+    unit: mm
+    source: S3, ring of lamps round the X-ray aperture, 256 px, scaled from S4
+    uncertainty: +-8 %
+  aperture_dia:
+    value: 24.54765100671141
+    unit: mm
+    source: S3, central window about 80 px, scaled from S4
+    uncertainty: +-15 %
+  upper_boss_dia:
+    value: 36.821476510067114
+    unit: mm
+    source: S3, round boss above the aperture, 120 px, scaled from S4
+    uncertainty: +-15 %
+  frame_t:
+    value: 6.0
+    unit: mm
+    source: 'plausible: mounting-frame ring thickness'
+    uncertainty: unknown
+  strut_dia:
+    value: 22.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  strut_len:
+    value: 114.69999999999999
+    unit: mm
+    source: 'derived: stated head depth (S4) minus shell depth, frame and the 6 mm aperture ring (est.)'
+    uncertainty: +-30 mm
+plausible_features:
+- shell depth (140 mm) and the split position (35 mm front half)
+- a uniform 1.0 mm wall
+- 'the mounting frame (rectangular ring) and two tubular struts: S1 names them but no picture shows them'
+- Ti-6Al-4V (S1 says titanium)
+pins_down:
+- 'the parts: a two-piece hollow, very thin titanium shell, a mounting frame and two support struts (S1)'
+- sensor head about 8.5 x 10.5 x 9 in (21.5 x 27 x 23 cm), 4.3 kg (S4)
+- front face about 229 x 218 mm with a lamp ring round the X-ray aperture and a round boss above it (S3 scaled from
+  S4, +-5 %)
+- the sensor assembly hangs from the arm turret on six actuated struts in three pairs (S5); these hexapod legs are
+  not among the printed parts
+still_guessed:
+- depth, wall and internal ribs of the shell
+- frame and strut geometry
+- which of NASA's three sizes is which (inferred from the photo's aspect ratio)
+model:
+  bbox_mm:
+  - 228.6
+  - 266.7
+  - 218.474
+  volume_mm3: 311612.9
+  valid_solid: true
+  mass_g_in_original_material: 1380.4
+  mass_g_in_AlSi10Mg: 832.0
+  stl_triangles: 7356
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0503
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 228.6
+      - 266.7
+      height_mm: 218.47
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0687
+      up_axis: z
+      footprint_dia_mm: 322.57
+      height_mm: 218.47
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0656
+      up_axis: x
+      footprint_dia_mm: 301.13
+      height_mm: 228.6
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0687
+  fine_features:
+  - 'smallest wall 0.0687 mm at 0.0687 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.22 mm at 0.0687 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0687x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: perseverance-pixl-titanium-shell-frame-struts.step
+  stl: perseverance-pixl-titanium-shell-frame-struts.stl
+  render: render.png
+section_suggestion: a full-size 11 mm-tall corner of the shell (1 mm wall, flange lip with screw holes), about 100
+  x 45 mm, on the T3 plate

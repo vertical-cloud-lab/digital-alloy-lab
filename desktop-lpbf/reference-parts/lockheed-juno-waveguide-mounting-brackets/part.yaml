@@ -1,0 +1,230 @@
+slug: lockheed-juno-waveguide-mounting-brackets
+part: Juno waveguide bracket (EBM titanium, redrawn from Lockheed Martin's photo; scale estimated, palm size)
+catalog_id: lockheed-juno-waveguide-mounting-brackets
+generated_utc: '2026-12-13T08:17:11Z'
+fidelity:
+  grade: D
+  reason: 'the shape and every proportion now come from Lockheed Martin''s photo of one bracket as built and as
+    machined (S7, S8): stadium top block with two tapped holes, cross-shaped column with a pocket on each side of
+    the web, stadium base flange with two holes. Nothing in the photo or the text has a known size, so the absolute
+    scale (0.225 mm/px, base 76 mm) is an estimate from ''palm size'' (S3) cross-checked by the base holes coming
+    out at a #10 clearance; the grade stays D until a stated size or thread turns up.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: EBM in the original (Arcam); LPBF here
+material: Ti-6Al-4V
+sources:
+  S2:
+    title: Juno launches with 3D-printed parts
+    org: Digital Engineering 24/7 (trade press)
+    date: '2011'
+    url: https://www.digitalengineering247.com/article/juno-launches-with-3d-printed-parts
+    license: copyrighted, cited only
+    used_for: 'Lockheed Martin quoted: ''a set of eight titanium waveguide brackets'' used ''to attach the waveguide'';
+      flown 1.7 billion miles; the article does not name the process'
+  S3:
+    title: Juno spacecraft page
+    org: Lockheed Martin
+    date: n/a
+    url: https://www.lockheedmartin.com/en-us/products/juno.html
+    license: copyrighted, cited only
+    used_for: states a dozen printed waveguide brackets in titanium alloy; 'small enough to fit in the palm of your
+      hand' (via search summaries)
+  S4:
+    title: 'Juno host catalog: telecommunications subsystem'
+    org: NASA Planetary Data System
+    date: '2024'
+    url: https://pds.nasa.gov/data/pds3/releases/latest/2024/202402-juno/zzold/HOST.CAT
+    license: US-gov public domain
+    used_for: 'X-band uplink and downlink (Ka-band carrier only) through a 2.5 m HGA and other antennas; two 25
+      W X-band TWTAs, five waveguide transfer switches and two X-band diplexers: the waveguide plumbing is X band'
+  S5:
+    title: 'WR-112 rectangular waveguide (7.05-10 GHz): inner 28.50 x 12.62 mm, wall 1.63 mm (0.064 in)'
+    org: industry standard (EIA WR-112 / WG15)
+    date: n/a
+    url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
+    license: standard dimensions (cited only)
+    used_for: 'context only: the X-band guide the brackets carry (not used for the bracket''s shape any more)'
+  S6:
+    title: Juno's 3D printed parts survive trip to Jupiter
+    org: Fabbaloo
+    date: 2016-07
+    url: https://www.fabbaloo.com/2016/07/junos-3d-printed-parts-survive-trip-to-jupiter
+    license: copyrighted, cited only
+    used_for: the brackets were made on an Arcam electron beam melting machine (search summary)
+  S7:
+    title: 'Additive Manufactured Components Reach Jupiter (photo: one bracket as built and as machined, side by
+      side)'
+    org: Additive Manufacturing magazine (Gardner Business Media); photo Lockheed Martin
+    date: '2016-07-05'
+    url: https://additivemanufacturing.media/articles/additive-manufactured-components-reach-jupiter
+    license: copyrighted, cited only (photo kept in the lab's private cache; the page refuses the runner, 403)
+    used_for: 'the topology and every proportion: top block, cross-shaped column with side pockets, base flange,
+      the two tapped holes on top and the two base holes; read in pixels and scaled with the estimated 0.225 mm/px'
+  S8:
+    title: Juno's 3D-printed parts survive trip to Jupiter
+    org: engineering.com
+    date: 2016-07
+    url: https://www.engineering.com/?p=17361
+    license: copyrighted, cited only
+    used_for: the same photo captioned '3D-printed waveguide bracket before and after post-processing (Image courtesy
+      of Lockheed Martin)'; Arcam EBM machine with an 8 x 8 x 14 in build envelope, brackets stacked in it for batch
+      builds; about 50 % cost and time savings
+dimensions:
+  base_l:
+    value: 76.0
+    unit: mm
+    source: 'S7 photo, machined bracket''s base flange 338 px tip to tip; sets the scale (est.: ''small enough to
+      fit in the palm of your hand'' (S3), and the base holes then come out at a #10 screw clearance)'
+    uncertainty: +-20 %
+  base_w:
+    value: 20.0
+    unit: mm
+    source: 'S7 photo, flange depth read at its ends (74 px) and next to the column (100 px, through the 30 deg
+      foreshortening): 17-22 mm, mid value'
+    uncertainty: +-25 %
+  base_t:
+    value: 2.6
+    unit: mm
+    source: S7 photo, 9-10 px at the flange's front edge (machined; the as-built flange is about three times thicker,
+      machining stock)
+    uncertainty: +-30 %
+  base_hole:
+    value: 5.2
+    unit: mm
+    source: 'S7 photo, base holes 22-24 px across (a #10 clearance at this scale)'
+    uncertainty: +-25 %
+  base_hole_pitch:
+    value: 59.4
+    unit: mm
+    source: S7 photo, 264 px between the base hole centers
+    uncertainty: +-20 %
+  col_l:
+    value: 42.8
+    unit: mm
+    source: S7 photo, column 190 px long, flush with the top block's left end in the machined view and with its
+      right end in the as-built view (photographed from the other side)
+    uncertainty: +-20 %
+  col_h:
+    value: 22.1
+    unit: mm
+    source: S7 photo, column face 85 px tall below the top block
+    uncertainty: +-25 %
+  web_t:
+    value: 3.6
+    unit: mm
+    source: 'est.: the central web behind the pockets; the photo shows deep pockets on both faces but not their
+      depth'
+    uncertainty: +-1.5
+  rib_t:
+    value: 3.4
+    unit: mm
+    source: S7 photo, transverse rib about 15 px wide in the machined view
+    uncertainty: +-40 %
+  pocket_r:
+    value: 3.1
+    unit: mm
+    source: S7 photo, the pocket's rounded corner next to the rib (about 14 px)
+    uncertainty: +-40 %
+  top_l:
+    value: 49.5
+    unit: mm
+    source: S7 photo, top block 220 px end to end (stadium in plan)
+    uncertainty: +-20 %
+  top_w:
+    value: 11.2
+    unit: mm
+    source: S7 photo, top face 25 px deep, foreshortened by sin 30 deg
+    uncertainty: +-30 %
+  top_h:
+    value: 17.1
+    unit: mm
+    source: S7 photo, top block's front face 66 px tall
+    uncertainty: +-25 %
+  top_offset:
+    value: 6.3
+    unit: mm
+    source: S7 photo, the top block's center sits 28 px off the base's center toward the end where it overhangs
+      the column (29 px the other way in the as-built view, taken from the other side)
+    uncertainty: +-40 %
+  tap_pitch:
+    value: 28.6
+    unit: mm
+    source: S7 photo, 127 px between the two tapped holes, centered on the block
+    uncertainty: +-20 %
+  tap_drill:
+    value: 3.45
+    unit: mm
+    source: 'est.: #8-32 tap drill (the tapped holes image about 20 px across inside their chamfers, 4.5 mm at this
+      scale; thread not stated)'
+    uncertainty: +-0.8
+  tap_depth:
+    value: 9.0
+    unit: mm
+    source: 'est.: blind tapped holes about 2 diameters deep'
+    uncertainty: +-3
+plausible_features:
+- the absolute scale (every length scales with it, +-20 %)
+- the web thickness and pocket depth
+- the tapped holes' thread (#8-32 tap drill drawn) and depth
+- the fillets between the web, the flange and the top block, and the spot faces around the base holes (seen in the
+  photo, not drawn)
+pins_down:
+- 'topology from the photo (S7): stadium top block with two tapped holes on its top face, a column whose central
+  web has a pocket on each face split by a transverse rib, a stadium base flange with one hole at each end; the
+  top block overhangs the column at one end'
+- proportions to about +-10 % (length of base, column and top block, heights, hole pitches), read from the machined
+  part with a 30 deg camera elevation from the base holes' ellipses
+- titanium alloy, Arcam EBM, eight brackets that attach the X-band waveguide (S2, S4, S6, S8)
+- the flown part is machined all over from a near-net EBM blank (as-built vs machined in S7)
+still_guessed:
+- the absolute size (no scale in the photo; 'palm size' only)
+- the alloy grade (Ti-6Al-4V is Arcam's standard titanium)
+- how the waveguide fixes to the top block (a strap or clamp on the two tapped holes is likely; not shown)
+- the faces hidden in the photo
+model:
+  bbox_mm:
+  - 76.0
+  - 20.0
+  - 41.8
+  volume_mm3: 16509.0
+  valid_solid: true
+  mass_g_in_original_material: 73.1
+  mass_g_in_AlSi10Mg: 44.1
+  stl_triangles: 2100
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.55
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 76.0
+      - 41.8
+      height_mm: 20.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4375
+      up_axis: y
+      footprint_dia_mm: 81.82
+      height_mm: 20.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2737
+      up_axis: z
+      footprint_dia_mm: 76.0
+      height_mm: 41.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.55
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.55x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: lockheed-juno-waveguide-mounting-brackets.step
+  stl: lockheed-juno-waveguide-mounting-brackets.stl
+  render: render.png
+section_suggestion: the base flange, the column and the rib cut at 11 mm height (about 76 x 20 x 11 mm, holes and
+  pockets included), full size on the T3 plate

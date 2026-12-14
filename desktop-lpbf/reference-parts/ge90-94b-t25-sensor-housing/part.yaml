@@ -1,0 +1,206 @@
+slug: ge90-94b-t25-sensor-housing
+part: GE90-94B T25 sensor housing (four-lobe flange, connector boss, racetrack body, blade, shield and tip duct)
+catalog_id: ge90-94b-t25-sensor-housing
+generated_utc: '2026-12-13T07:40:26Z'
+fidelity:
+  grade: C
+  reason: 'shape and proportions from GE''s two published photos of the part (S1 photos A and B), scaled from the
+    flange bolt holes taken as 1/4 in bolt clearance and cross-checked against the electrical connector (a MIL-DTL-38999
+    size 9 shell would make it 17 % larger): +-25 %. Stated: cobalt-chrome, fist-sized, function and location. Scaled
+    from the photos: hole size and pitch, flange, boss, body, blade and overall length. Estimated: the body and
+    blade thickness, the tip duct and shield details, every internal bore and wall (the inside is not visible).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: cobalt-chrome
+sources:
+  S1:
+    title: The FAA cleared the first 3D printed part to fly in GE jet engines
+    org: GE Reports
+    date: '2015-04-14'
+    url: https://www.ge.com/news/reports/the-faa-cleared-the-first-3d-printed-part-to-fly-2
+    license: copyrighted, cited only (photo copies in the private vendor cache, not committed)
+    used_for: 'text: fist-sized, cobalt-chrome, houses the T25 sensor at the high-pressure compressor inlet, shields
+      its electronics from icing and airflow. Photo A (tumblr_inline_nmtag9spfU1qzgziy_540.jpg): the whole sensor
+      assembly, 3/4 view, with the four-hole flange, connector boss with two connectors, strut, shield and tip duct.
+      Photo B (header, tumblr_inline_nmtaf2ahkG1qzgziy_540.jpg): front view of the strut and its marking ''SENSOR,
+      T25 / RMTAERO 60678 / 350-719-502-0'''
+  S5:
+    title: GE Begins Retrofitting 400 GE90 Jet Engines With First Ever 3D Printed Component, A Sensor Housing
+    org: 3DPrint.com
+    date: '2015'
+    url: https://3dprint.com/58327/ge90-3d-print-sensor-housing/
+    license: copyrighted, cited only
+    used_for: 'function: shields the T25 sensor electronics from icing and airflow (was S2 in the first version
+      of this file)'
+dimensions:
+  hole_dia:
+    value: 7.175
+    unit: mm
+    source: S1 photo A, 20.5 px; scale from the assumed 1/4 in bolt clearance and the connector
+    uncertainty: +-25 %
+    note: 'sets the scale with the connector: 0.35 mm/px'
+  hole_pitch:
+    value: 51.099999999999994
+    unit: mm
+    source: S1 photo A, 146 px between holes on the in-plane side; pattern taken as square
+    uncertainty: +-25 %
+  lobe_r:
+    value: 7.5
+    unit: mm
+    source: S1 photo A, each lobe about twice the hole diameter across
+    uncertainty: +-2 mm
+  flange_core:
+    value: 50.0
+    unit: mm
+    source: S1 photo A, the scallops between lobes reach about 8 mm inside the lobe tips (core about 50 mm)
+    uncertainty: +-25 %
+  flange_t:
+    value: 6.0
+    unit: mm
+    source: S1 photo A, flange edge about 17 px
+    uncertainty: +-2 mm
+  boss_dia:
+    value: 26.95
+    unit: mm
+    source: S1 photo A, round connector boss 77 px across
+    uncertainty: +-25 %
+  boss_h:
+    value: 16.0
+    unit: mm
+    source: S1 photo A, boss height above the flange (est. from the shading)
+    uncertainty: +-5 mm
+  conn_bore:
+    value: 11.0
+    unit: mm
+    source: 'est.: seat for the 42 px (about 14.7 mm) connector; the connector itself is not part of the housing'
+    uncertainty: +-3 mm
+  conn2_dia:
+    value: 15.049999999999999
+    unit: mm
+    source: S1 photo A, side boss for the second connector, 43 px
+    uncertainty: +-25 %
+  conn2_ang:
+    value: 50.0
+    unit: deg
+    source: S1 photo A, second connector axis about 50 deg off the housing axis
+    uncertainty: +-10 deg
+  body_w:
+    value: 39.55
+    unit: mm
+    source: S1 photo A, racetrack body 113 px long behind the flange
+    uncertainty: +-25 %
+  body_t:
+    value: 22.0
+    unit: mm
+    source: 'est.: racetrack body thickness about half its length (photo A shading)'
+    uncertainty: +-5 mm
+  body_len:
+    value: 18.5885
+    unit: mm
+    source: S1 photo B, body 0.47 of its width (230 of 490 px), times body_w
+    uncertainty: +-25 %
+  blade_w:
+    value: 28.871499999999997
+    unit: mm
+    source: S1 photo B, blade 0.73 of the body width (360 of 490 px)
+    uncertainty: +-25 %
+  blade_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: blade thickness (edge-on face not measurable)'
+    uncertainty: +-4 mm
+  overall_flow_len:
+    value: 119.35
+    unit: mm
+    source: S1 photo A, flange center to tip 300 px, divided by cos 28 deg
+    uncertainty: +-25 %
+  tip_len:
+    value: 52.0
+    unit: mm
+    source: S1 photo A, shield and tip duct about 150 px along the axis (foreshortened)
+    uncertainty: +-30 %
+  duct_w:
+    value: 24.0
+    unit: mm
+    source: S1 photo A, rectangular tip duct (est. from 70 px, foreshortened)
+    uncertainty: +-30 %
+  duct_h:
+    value: 16.0
+    unit: mm
+    source: S1 photo A, tip duct depth (est.)
+    uncertainty: +-30 %
+  wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: thinnest wall of the tip duct and shield'
+    uncertainty: +-0.5 mm
+  core_bore:
+    value: 8.0
+    unit: mm
+    source: 'est.: wire and sensor-element bore from the connector boss to the tip'
+    uncertainty: +-3 mm
+  shield_ang:
+    value: 35.0
+    unit: deg
+    source: S1 photo A, the swept shield crosses the strut at about 35 deg
+    uncertainty: +-10 deg
+plausible_features:
+- the internal bores (connector seats, the 8 mm wire and element bore to the tip)
+- the tip duct's exact form and the shield's curvature (drawn as a straight 2 mm plate at 35 deg)
+- body and blade thickness
+pins_down:
+- 'the topology: a four-lobe bolted flange with a round connector boss carrying two angled connectors on the outer
+  side, and on the flow side a racetrack body, a flat blade, a swept shield and an open tip duct (S1 photos)'
+- proportions of flange, boss, body, blade and length (+-10-15 % on the ratios)
+- absolute size, about 66 x 66 mm flange and about 140 mm long, to +-25 % (rests on the assumed bolt size)
+still_guessed:
+- the absolute scale (the bolt and connector sizes are assumed, not stated)
+- the internal sensor cavity, anti-icing features and wall thicknesses
+- the exact twist of the shield and the tip duct's openings
+model:
+  bbox_mm:
+  - 66.089
+  - 66.089
+  - 142.397
+  volume_mm3: 61739.6
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 164.8
+  stl_triangles: 4214
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1664
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 66.09
+      - 142.4
+      height_mm: 66.09
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.227
+      up_axis: x
+      footprint_dia_mm: 144.73
+      height_mm: 66.09
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1446
+      up_axis: y
+      footprint_dia_mm: 143.83
+      height_mm: 66.09
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.227
+  fine_features:
+  - 'smallest wall 0.341 mm at 0.227 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.227x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ge90-94b-t25-sensor-housing.step
+  stl: ge90-94b-t25-sensor-housing.stl
+  render: render.png
+section_suggestion: 'the four-lobe flange with the connector-boss root, an 11 mm slice at full size on the T3 plate
+  (about 66 x 66 mm, too deep for T3''s 51 mm: rotate 45 deg or use a 0.7x scale)'

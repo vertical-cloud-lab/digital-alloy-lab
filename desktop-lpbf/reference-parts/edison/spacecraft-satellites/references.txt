@@ -1,0 +1,63 @@
+1. (park2022nasasapproachto pages 101-106): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+2. (gradl2022advancementofmetal pages 1-16): P Gradl, C Protz, A Park, and C Katsarelis. Advancement of metal additive manufacturing processes and alloys for rocket propulsion applications. Unknown journal, 2022.
+
+3. (waller2014nondestructiveevaluationof pages 5-9): Jess M. Waller, Bradford H. Parker, Kenneth L. Hodges, James L. Walker, and Eric R. Burke. Nondestructive evaluation of additive manufacturing state-of-the-discipline report. Unknown, Jan 2014. URL: https://doi.org/10.13140/rg.2.1.1227.9844, doi:10.13140/rg.2.1.1227.9844. This article has 208 citations.
+
+4. (tepylo2019laser‐basedadditivemanufacturing pages 31-35): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+5. (mouzakis2018advancedtechnologiesin pages 15-19): Dionysios E. Mouzakis. Advanced technologies in manufacturing 3d-layered structures for defense and aerospace. ArXiv, Mar 2018. URL: https://doi.org/10.5772/intechopen.74331, doi:10.5772/intechopen.74331. This article has 61 citations.
+
+6. (samal20223dprintedsatellitebrackets pages 12-14): Saswat Kumar Samal, H. M. Vishwanatha, Kuldeep K. Saxena, Asit Behera, Tuan Anh Nguyen, Ajit Behera, Chander Prakash, Saurav Dixit, and Kahtan A. Mohammed. 3d-printed satellite brackets: materials, manufacturing and applications. Crystals, 12:1148, Aug 2022. URL: https://doi.org/10.3390/cryst12081148, doi:10.3390/cryst12081148. This article has 118 citations.
+
+7. (samal20223dprintedsatellitebrackets pages 14-16): Saswat Kumar Samal, H. M. Vishwanatha, Kuldeep K. Saxena, Asit Behera, Tuan Anh Nguyen, Ajit Behera, Chander Prakash, Saurav Dixit, and Kahtan A. Mohammed. 3d-printed satellite brackets: materials, manufacturing and applications. Crystals, 12:1148, Aug 2022. URL: https://doi.org/10.3390/cryst12081148, doi:10.3390/cryst12081148. This article has 118 citations.
+
+8. (gradl2019grcop42developmentand pages 23-25): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+9. (gradl2019grcop42developmentand pages 1-3): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+10. (gradl2018additivemanufacturingof pages 16-19): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+11. (gradl2020lightweightthrustchamber pages 16-19): Paul R. Gradl, Chris Protz, John Fikes, David Ellis, Laura Evans, Allison Clark, Sandi Miller, and Tyler Hudson. Lightweight thrust chamber assemblies using multi-alloy additive manufacturing and composite overwrap. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3787, doi:10.2514/6.2020-3787. This article has 80 citations.
+
+12. (gradl2019progressinadditively pages 1-2): PR Gradl, CS Protz, and DL Ellis. Progress in additively manufactured copper-alloy grcop-84, grcop-42, and bimetallic combustion chambers for liquid rocket engines. Unknown journal, 2019.
+
+13. (additive2018additivemanufacturing(am) pages 4-10): M Additive, S Laser, PPWF Powder, E Beam, and L Wire. Additive manufacturing (am) overview. Unknown journal, 2018.
+
+14. (gradl2018additivemanufacturingof pages 10-12): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+15. (waller2015summaryofnde pages 12-20): Jess M. Waller, Regor L. Saulsberry, Bradford H. Parker, Kenneth L. Hodges, Eric R. Burke, and Karen M. Taminger. Summary of nde of additive manufacturing efforts in nasa. ArXiv, 1650:51-62, Apr 2015. URL: https://doi.org/10.1063/1.4914594, doi:10.1063/1.4914594. This article has 67 citations.
+
+16. (zhao2023directedenergydeposition pages 55-58): Zhao Zhao. Directed energy deposition of tool steel/copper alloy multi-material structures. Other, Jul 2023. URL: https://doi.org/10.15168/11572\_384569, doi:10.15168/11572\_384569. This article has 0 citations.
+
+17. (schmuland2013newinsightsinto pages 2-4): D Schmuland, C Carpenter, R Masse, and J Overly. New insights into additive manufacturing processes: enabling low-cost, high-impulse propulsion systems. Unknown journal, 2013.
+
+18. (schmuland2013newinsightsinto pages 4-6): D Schmuland, C Carpenter, R Masse, and J Overly. New insights into additive manufacturing processes: enabling low-cost, high-impulse propulsion systems. Unknown journal, 2013.
+
+19. (schmuland2013newinsightsinto pages 1-2): D Schmuland, C Carpenter, R Masse, and J Overly. New insights into additive manufacturing processes: enabling low-cost, high-impulse propulsion systems. Unknown journal, 2013.
+
+20. (horton2022additivelymanufacturedrcs pages 6-7): JF Horton, JA Helali, MH Fung, BM Webb, and SA Yows. Additively manufactured rcs for small satellites and landers. Unknown journal, 2022.
+
+21. (horton2022additivelymanufacturedrcs pages 4-6): JF Horton, JA Helali, MH Fung, BM Webb, and SA Yows. Additively manufactured rcs for small satellites and landers. Unknown journal, 2022.
+
+22. (subeshan2024metaladditivemanufacturing pages 11-13): Balakrishnan Subeshan, Zaara Ali, and Eylem Asmatulu. Metal additive manufacturing in space and aerospace exploration: current processes, material selection and challenges. Journal of Engineering and Applied Sciences, 11:35, Jan 2024. URL: https://doi.org/10.5455/jeas.2024021104, doi:10.5455/jeas.2024021104. This article has 30 citations.
+
+23. (qian2022anarrowband3d pages 2-3): Lu Qian, Yi Wang, Sheng Li, Abd El-Moez A. Mohamed, Moataz M. Attallah, Talal Skaik, Paul Booth, Laurent Pambaguian, Cesar Miquel Espana, and Petronilo Martin-Iglesias. A narrowband 3-d printed invar spherical dual-mode filter with high thermal stability for omuxs. IEEE Transactions on Microwave Theory and Techniques, 70:2165-2173, Apr 2022. URL: https://doi.org/10.1109/tmtt.2022.3152795, doi:10.1109/tmtt.2022.3152795. This article has 33 citations and is from a domain leading peer-reviewed journal.
+
+24. (qian2022anarrowband3d pages 1-2): Lu Qian, Yi Wang, Sheng Li, Abd El-Moez A. Mohamed, Moataz M. Attallah, Talal Skaik, Paul Booth, Laurent Pambaguian, Cesar Miquel Espana, and Petronilo Martin-Iglesias. A narrowband 3-d printed invar spherical dual-mode filter with high thermal stability for omuxs. IEEE Transactions on Microwave Theory and Techniques, 70:2165-2173, Apr 2022. URL: https://doi.org/10.1109/tmtt.2022.3152795, doi:10.1109/tmtt.2022.3152795. This article has 33 citations and is from a domain leading peer-reviewed journal.
+
+25. (qian2022anarrowband3d pages 4-7): Lu Qian, Yi Wang, Sheng Li, Abd El-Moez A. Mohamed, Moataz M. Attallah, Talal Skaik, Paul Booth, Laurent Pambaguian, Cesar Miquel Espana, and Petronilo Martin-Iglesias. A narrowband 3-d printed invar spherical dual-mode filter with high thermal stability for omuxs. IEEE Transactions on Microwave Theory and Techniques, 70:2165-2173, Apr 2022. URL: https://doi.org/10.1109/tmtt.2022.3152795, doi:10.1109/tmtt.2022.3152795. This article has 33 citations and is from a domain leading peer-reviewed journal.
+
+26. (qian2022anarrowband3d pages 3-4): Lu Qian, Yi Wang, Sheng Li, Abd El-Moez A. Mohamed, Moataz M. Attallah, Talal Skaik, Paul Booth, Laurent Pambaguian, Cesar Miquel Espana, and Petronilo Martin-Iglesias. A narrowband 3-d printed invar spherical dual-mode filter with high thermal stability for omuxs. IEEE Transactions on Microwave Theory and Techniques, 70:2165-2173, Apr 2022. URL: https://doi.org/10.1109/tmtt.2022.3152795, doi:10.1109/tmtt.2022.3152795. This article has 33 citations and is from a domain leading peer-reviewed journal.
+
+27. (peverini2023how3dprintingis pages 12-13): Oscar A. Peverini, Mauro Lumia, Giuseppe Addamo, Giuseppe Virone, and Nelson J. G. Fonseca. How 3d-printing is changing rf front-end design for space applications. IEEE Journal of Microwaves, 3:800-814, Apr 2023. URL: https://doi.org/10.1109/jmw.2023.3250343, doi:10.1109/jmw.2023.3250343. This article has 65 citations and is from a peer-reviewed journal.
+
+28. (olabisi2025aminireview pages 5-7): Samuel Adebayo Olabisi, C.I. Madueke, A.A. Adediran, Joshua Boluwatife Ajewole, and Adedotun Adetunla. A mini review on additive manufacturing in aerospace: challenges and opportunities. NIPES Journal of Science and Technology Research, 7:126-138, Oct 2025. URL: https://doi.org/10.37933/nipes/7.4.2025.si16, doi:10.37933/nipes/7.4.2025.si16. This article has 3 citations.
+
+29. (ahmed2026additivemanufacturingin pages 21-23): Juraij Ahmed. Additive manufacturing in rocket propulsion systems: a literature review. The Aeronautical Journal, pages 1-30, Sep 2026. URL: https://doi.org/10.1017/aer.2026.10229, doi:10.1017/aer.2026.10229. This article has 1 citations.
+
+30. (horton2022additivelymanufacturedrcs pages 2-4): JF Horton, JA Helali, MH Fung, BM Webb, and SA Yows. Additively manufactured rcs for small satellites and landers. Unknown journal, 2022.
+
+31. (qian2022anarrowband3d pages 7-8): Lu Qian, Yi Wang, Sheng Li, Abd El-Moez A. Mohamed, Moataz M. Attallah, Talal Skaik, Paul Booth, Laurent Pambaguian, Cesar Miquel Espana, and Petronilo Martin-Iglesias. A narrowband 3-d printed invar spherical dual-mode filter with high thermal stability for omuxs. IEEE Transactions on Microwave Theory and Techniques, 70:2165-2173, Apr 2022. URL: https://doi.org/10.1109/tmtt.2022.3152795, doi:10.1109/tmtt.2022.3152795. This article has 33 citations and is from a domain leading peer-reviewed journal.
+
+32. (teasley2021extremeenvironmenthot pages 3-5): Thomas W. Teasley, Paul R. Gradl, Marissa B. Garcia, Benjamin B. Williams, and Christopher S. Protz. Extreme environment hot fire durability of post processed additively manufactured grcop-alloy combustion chambers. AIAA Propulsion and Energy 2021 Forum, Aug 2021. URL: https://doi.org/10.2514/6.2021-3233, doi:10.2514/6.2021-3233. This article has 26 citations.

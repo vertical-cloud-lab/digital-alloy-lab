@@ -1,0 +1,178 @@
+slug: a350-xwb-pylon-bracket-arconic
+part: Airbus A350 XWB pylon bracket (Arconic, Ti-6Al-4V LPBF; pocketed foot and triangular leg)
+catalog_id: a350-xwb-pylon-bracket-arconic
+generated_utc: '2026-12-13T07:56:34Z'
+fidelity:
+  grade: C
+  reason: 'shape from Airbus''s two installation photos (S9), which S10 captions as the printed bracket; scale from
+    the installer''s gloved hand and the socket on the bolt, which agree within 10 % (0.32 and 0.29 mm/px; a collar
+    fastener suggests 0.21), so +-30 %. Stated: Ti-6Al-4V, laser powder bed then machined, non-load-bearing, in
+    the pylon (S10, S1). Scaled: foot length and width, pocket split, rim and leg thickness, leg height and hole
+    positions. Estimated: foot height, pocket floor and fastener hole sizes. That the triangular leg in photo 2
+    belongs to the bracket in photo 1 is our reading of the two photos.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: First titanium 3D-printed part installed into serial production aircraft
+    org: Airbus
+    date: '2017-09-13'
+    url: https://airbus.com/en/newsroom/press-releases/2017-09-first-titanium-3d-printed-part-installed-into-serial-production
+    license: copyrighted, cited only
+    used_for: the bracket is part of the A350 XWB pylon (the wing-to-engine junction); first titanium printed part
+      on a series-production Airbus
+  S2:
+    title: Arconic and Airbus achieve 3D printing first (via search summary)
+    org: Arconic
+    date: 2017-09
+    url: https://arconic.com/-/arconic-and-airbus-achieve-3d-printing-first
+    license: copyrighted, cited only
+    used_for: context and stated facts only
+  S3:
+    title: Pioneering bionic 3D printing
+    org: Airbus
+    date: '2016-03-03'
+    url: https://www.airbus.com/en/newsroom/news/2016-03-pioneering-bionic-3d-printing
+    license: copyrighted, cited only
+    used_for: context only
+  S9:
+    title: ALM Bracket Assembly 1 and 2 (Airbus press photos, F. Lancelot / master films), as reproduced by 3D Printing
+      Industry
+    org: Airbus
+    date: 2017-09
+    url: https://3dprintingindustry.com/news/airbus-installs-first-3d-printed-titanium-bracket-production-a350-aircraft-121212/
+    license: copyrighted, cited only (copies in the private vendor cache, not committed)
+    used_for: 'photo 1: an installer tightens the bracket''s bolt with a socket wrench (pocketed foot, bolt and
+      collar fastener, upright leg along one edge seen edge-on); photo 2: the triangular upright leg with three
+      small holes, standing on the pylon flange beside the pocket with the nut'
+  S10:
+    title: Arconic 3D prints part for Airbus production aircraft
+    org: Aerospace Manufacturing and Design
+    date: 2017-09
+    url: https://aerospacemanufacturinganddesign.com/article/arconic-3d-prints-part-for-airbus-production-aircraft
+    license: copyrighted, cited only
+    used_for: a non-load-bearing component in the engine pylon; Ti-6Al-4V by laser powder bed, then machined; printed
+      at Arconic's Austin, Texas facility; its photo 1 is the installation photo
+dimensions:
+  foot_len:
+    value: 113.4
+    unit: mm
+    source: S9 photo 1, foot about 420 px long; scale from the glove and the socket
+    uncertainty: +-30 %
+    note: sets the scale
+  foot_w:
+    value: 51.300000000000004
+    unit: mm
+    source: S9 photo 1, foot 150-230 px wide (tapered; mean used)
+    uncertainty: +-30 %
+  foot_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: rim height of the pocketed foot (the rims read 3-4 mm wide in photo 1)'
+    uncertainty: +-3 mm
+  floor_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: pocket floor under the fasteners'
+    uncertainty: +-1 mm
+  rim_t:
+    value: 3.24
+    unit: mm
+    source: S9 photo 1, pocket rims about 12 px
+    uncertainty: +-1 mm
+  pocket1_frac:
+    value: 0.56
+    unit: ratio
+    source: S9 photo 1, bolt pocket 235 of 420 px
+    uncertainty: +-0.05
+  bolt_hole:
+    value: 9.7
+    unit: mm
+    source: 'est.: 3/8 in bolt clearance (the socket hides the bolt)'
+    uncertainty: +-2 mm
+  collar_hole:
+    value: 9.7
+    unit: mm
+    source: 'est.: same size for the collar fastener'
+    uncertainty: +-2 mm
+  web_t:
+    value: 2.7
+    unit: mm
+    source: S9 photo 1, the upright leg's edge about 10 px
+    uncertainty: +-1 mm
+  web_h:
+    value: 48.762
+    unit: mm
+    source: S9 photo 2, leg height 0.43 of its length (270 of 630 px)
+    uncertainty: +-30 %
+  web_land:
+    value: 8.968253968253968
+    unit: mm
+    source: S9 photo 2, the leg's low end about 50 px tall
+    uncertainty: +-30 %
+  web_hole:
+    value: 4.484126984126984
+    unit: mm
+    source: S9 photo 2, three holes about 25 px across
+    uncertainty: +-1 mm
+plausible_features:
+- the foot height (8 mm) and the 3 mm pocket floors
+- the 9.7 mm fastener holes (hidden by the socket and collar)
+- the leg standing along the full foot length
+pins_down:
+- 'the topology: an angle bracket with a two-pocket foot (one bolt, one collar fastener) and a thin triangular upright
+  leg with three small holes near its tall end (S9)'
+- size about 113 x 51 mm foot and a 49 mm leg (+-30 %)
+still_guessed:
+- absolute scale (+-30 %)
+- foot height, pocket depth, fastener sizes
+- what attaches to the leg's three holes (a harness or pipe clamp, est.)
+- whether the leg and the foot in the two photos are one part
+model:
+  bbox_mm:
+  - 113.4
+  - 51.3
+  - 56.762
+  volume_mm3: 31421.8
+  valid_solid: true
+  mass_g_in_original_material: 139.2
+  mass_g_in_AlSi10Mg: 83.9
+  stl_triangles: 2104
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2144
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 113.4
+      - 56.76
+      height_mm: 51.3
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2924
+      up_axis: y
+      footprint_dia_mm: 120.9
+      height_mm: 51.3
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1739
+      up_axis: z
+      footprint_dia_mm: 119.59
+      height_mm: 56.76
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2924
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.292x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: a350-xwb-pylon-bracket-arconic.step
+  stl: a350-xwb-pylon-bracket-arconic.stl
+  render: render.png
+section_suggestion: the foot's bolt pocket with the leg root, an 11 mm-tall slice about 63 x 51 mm, at full size
+  on T3

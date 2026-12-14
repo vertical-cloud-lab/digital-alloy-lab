@@ -1,0 +1,245 @@
+slug: ursa-major-hadley-ripley-copper-chambers
+part: 'Ursa Major Hadley 5,000 lbf ORSC engine: printed GRCop-42 regeneratively cooled thrust chamber with injector
+  head (Ripley is the 35-50k lbf scale-up)'
+catalog_id: ursa-major-hadley-ripley-copper-chambers
+generated_utc: '2026-12-13T05:50:56Z'
+fidelity:
+  grade: D
+  reason: only thrust, propellants, cycle and alloy are public (S1, S2); chamber pressure, area ratios, contraction
+    ratio and L* are typical estimates, so this is an envelope with the right topology.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-42
+sources:
+  S1:
+    title: Ursa Major delivers its first copper-based 3D printed engine
+    org: TCT Magazine
+    date: '2023'
+    url: https://www.tctmagazine.com/additive-manufacturing-3d-printing-news/ursa-major-delivers-its-first-copper-based-3d-printed-engine/
+    license: copyrighted, cited only
+    used_for: GRCop-42 (Cu-Cr-Nb) printed thrust chambers; Ripley hot fire at 35,000 lbf raised to 50,000 lbf; EOS
+      partnership
+  S2:
+    title: Ursa Major Technologies (company and engine pages)
+    org: Ursa Major / Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Ursa_Major_Technologies
+    license: CC BY-SA (text, cited)
+    used_for: 'Hadley: 5,000 lbf LOX/kerosene oxygen-rich staged combustion engine'
+dimensions:
+  thrust:
+    value: 22241.1
+    unit: N
+    source: 'S2: 5,000 lbf (Hadley), taken at sea level'
+    uncertainty: nominal
+  pc:
+    value: 8.3
+    unit: MPa
+    source: 'est.: 1,200 psi, plausible for a small oxygen-rich staged-combustion engine; not published'
+    uncertainty: +-30 %
+  eps_sl:
+    value: 14.0
+    unit: '-'
+    source: 'est.: sea-level nozzle area ratio at 8 MPa'
+    uncertainty: +-4
+  gamma:
+    value: 1.2
+    unit: '-'
+    source: 'est.: LOX/RP-1 products'
+    uncertainty: +-0.02
+  nozzle_eff:
+    value: 0.96
+    unit: '-'
+    source: est.
+    uncertainty: +-0.02
+  Dt:
+    value: 47.0
+    unit: mm
+    source: 'derived: At = F / (Cf Pc), Cf at the sea-level area ratio above'
+    uncertainty: +-15 % (Pc)
+  eps_cu:
+    value: 5.0
+    unit: '-'
+    source: 'est.: copper chamber drawn to area ratio 5 at a flange for a nozzle extension'
+    uncertainty: +-2
+  CR:
+    value: 4.0
+    unit: '-'
+    source: 'est.: typical contraction ratio for a 40 mm-class throat'
+    uncertainty: 3-6
+  Lstar:
+    value: 1000.0
+    unit: mm
+    source: 'est.: typical LOX/kerosene L* (1.0-1.3 m)'
+    uncertainty: +-200
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: est.
+    uncertainty: +-5 deg
+  R1_over_Rt:
+    value: 1.0
+    unit: '-'
+    source: est.
+    uncertainty: ''
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  div_half_angle:
+    value: 28.0
+    unit: deg
+    source: 'est.: initial expansion angle up to the copper chamber''s exit'
+    uncertainty: +-5 deg
+  hot_wall:
+    value: 0.8
+    unit: mm
+    source: plausible (NASA GRCop-42 chambers use about 0.8-1.0 mm), not published
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  outer_wall:
+    value: 1.5
+    unit: mm
+    source: plausible, not published
+    uncertainty: +-0.5
+  chan_count:
+    value: 48
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  chan_w_barrel:
+    value: 1.8
+    unit: mm
+    source: plausible, not published; about 1.0 mm at the throat
+    uncertainty: unknown
+  manifold_w:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  manifold_h:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  inj_flange_t:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  aft_flange_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: bolted flange for the nozzle extension'
+    uncertainty: +-3
+  aft_flange_w:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  bolts:
+    value: 16
+    unit: count
+    source: est.
+    uncertainty: +-4
+  bolt_hole:
+    value: 5.5
+    unit: mm
+    source: 'est.: M5 clearance'
+    uncertainty: +-1
+  inj_dome_h:
+    value: 40.0
+    unit: mm
+    source: 'est.: injector head; in an ORSC engine the oxygen-rich turbine exhaust enters here'
+    uncertainty: +-15
+  port_od:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  port_bore:
+    value: 7.0
+    unit: mm
+    source: est.
+    uncertainty: +-2
+  lox_inlet_od:
+    value: 34.0
+    unit: mm
+    source: 'est.: hot oxidizer-rich gas inlet on the injector head'
+    uncertainty: +-10
+  L_cyl:
+    value: 217.6
+    unit: mm
+    source: derived from L* on this contour
+    uncertainty: follows L*
+plausible_features:
+- 48 axial channels (1.8 mm wide in the barrel, about 1.0 mm at the throat, 2 mm tall) under a 0.8 mm hot wall
+- the copper chamber ending at area ratio 5 with a bolted flange for a nozzle extension
+- manifolds, ports and the injector head (element pattern not drawn)
+pins_down:
+- '5,000 lbf at an estimated 8.3 MPa and area ratio 14: throat 47 mm, sea-level exit 176 mm'
+- 'Ripley at 50,000 lbf with the same assumptions: throat about 149 mm'
+- printed GRCop-42 thrust chambers (S1)
+still_guessed:
+- chamber pressure (so the throat, +-15 %)
+- all lengths
+- every wall and channel
+- the preburner, turbopump and valves are not drawn
+model:
+  bbox_mm:
+  - 142.008
+  - 141.612
+  - 383.826
+  volume_mm3: 677995.0
+  valid_solid: true
+  mass_g_in_original_material: 5966.4
+  mass_g_in_AlSi10Mg: 1810.2
+  stl_triangles: 23380
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0779
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 141.61
+      - 382.82
+      height_mm: 141.22
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0903
+      up_axis: x
+      footprint_dia_mm: 396.54
+      height_mm: 141.61
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0525
+      up_axis: x
+      footprint_dia_mm: 396.54
+      height_mm: 141.61
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0903
+  fine_features:
+  - 'smallest wall 0.0722 mm at 0.0903 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.084 mm at 0.0903 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0903x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ursa-major-hadley-ripley-copper-chambers.step
+  stl: ursa-major-hadley-ripley-copper-chambers.stl
+  render: render.png
+section_suggestion: the throat region (about 60 mm outside) as a 10 mm-tall ring on the T3 plate is too wide; a
+  half ring (about 60 x 30 mm) with 1.0 mm channels fits

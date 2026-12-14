@@ -1,0 +1,156 @@
+slug: divergent-coaspire-raacm-airframe
+part: CoAspire RAACM cruise missile airframe (printed fuselages, wings and fins by Divergent DAPS; USAF; flight-tested
+  2025)
+catalog_id: divergent-coaspire-raacm-airframe
+generated_utc: '2026-12-13T07:20:41Z'
+fidelity:
+  grade: D
+  reason: S1 gives only the size class (MK-82 / GBU-38) and that the fuselages, wings and fins are printed; every
+    dimension and the layout are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; source says industrial 3D printing)
+material: AlSi10Mg
+sources:
+  S1:
+    title: CoAspire and Divergent Technologies achieve rapid development and successful flight test for RAACM
+    org: 3D Printing Industry
+    date: '2025-05-12'
+    url: https://3dprintingindustry.com/news/coaspire-and-divergent-technologies-achieve-rapid-development-and-successful-flight-test-for-raacm-239410/
+    license: copyrighted, cited only
+    used_for: fuselages, wings and fins in 10 weeks; flight test in 14 weeks; MK-82 / GBU-38 size class; DAPS
+  S2:
+    title: 'America''s arsenal of tomorrow: Divergent 3D-prints cruise missiles'
+    org: Axios
+    date: '2026-03-23'
+    url: https://www.axios.com/2026/03/23/divergent-3d-printing-missiles-pentagon
+    license: copyrighted, cited only
+    used_for: cost context
+dimensions:
+  body_dia:
+    value: 273.0
+    unit: mm
+    source: 'est.: MK-82 body diameter (10.75 in), the size class S1 names'
+    uncertainty: +-40 mm
+  length:
+    value: 2200.0
+    unit: mm
+    source: 'est.: MK-82 / GBU-38 length class (S1 names the class)'
+    uncertainty: +-300 mm
+  skin:
+    value: 3.0
+    unit: mm
+    source: 'est.: printed aluminum skin'
+    uncertainty: +-1.5 mm
+  nose_len:
+    value: 380.0
+    unit: mm
+    source: 'est.: ogive nose'
+    uncertainty: +-100 mm
+  tail_len:
+    value: 250.0
+    unit: mm
+    source: 'est.: boat tail'
+    uncertainty: +-80 mm
+  frame_pitch:
+    value: 300.0
+    unit: mm
+    source: 'est.: internal ring frames'
+    uncertainty: +-100 mm
+  frame_depth:
+    value: 15.0
+    unit: mm
+    source: est.
+    uncertainty: +-5 mm
+  wing_span:
+    value: 1500.0
+    unit: mm
+    source: 'est.: deployed span of pop-out wings'
+    uncertainty: +-400 mm
+  wing_chord:
+    value: 200.0
+    unit: mm
+    source: est.
+    uncertainty: +-60 mm
+  wing_t:
+    value: 20.0
+    unit: mm
+    source: 'est.: about 10 % thick'
+    uncertainty: +-6 mm
+  fin_span:
+    value: 200.0
+    unit: mm
+    source: 'est.: four tail fins in an X'
+    uncertainty: +-60 mm
+  fin_root:
+    value: 250.0
+    unit: mm
+    source: est.
+    uncertainty: +-60 mm
+  fin_tip:
+    value: 140.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 mm
+  fin_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3 mm
+plausible_features:
+- every dimension (MK-82 class)
+- a single pop-out wing on top and four X tail fins
+- a thin skin with ring frames (the real structure is likely a printed node-and-panel assembly)
+- 'AlSi10Mg: the material is not public'
+pins_down:
+- printed fuselage, wing and fin structures by Divergent (S1)
+- MK-82 / GBU-38 size class (S1)
+still_guessed:
+- all geometry
+- how the fuselage is split into printed segments and joined
+- material
+model:
+  bbox_mm:
+  - 1500.0
+  - 481.54
+  - 2200.0
+  volume_mm3: 11651472.7
+  valid_solid: true
+  mass_g_in_original_material: 31109.4
+  mass_g_in_AlSi10Mg: 31109.4
+  stl_triangles: 11942
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0228
+      up_axis: y
+      turn_deg: 24.0
+      footprint_mm:
+      - 1451.67
+      - 2049.77
+      height_mm: 481.54
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0162
+      up_axis: y
+      footprint_dia_mm: 2204.39
+      height_mm: 481.54
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0094
+      up_axis: x
+      footprint_dia_mm: 2204.37
+      height_mm: 1500.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0228
+  fine_features:
+  - 'smallest wall 0.0684 mm at 0.0228 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0228x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: divergent-coaspire-raacm-airframe.step
+  stl: divergent-coaspire-raacm-airframe.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slice of the skin and one ring frame (a 100 mm arc) on the T3 plate

@@ -1,0 +1,179 @@
+slug: liebherr-a350-nlg-proximity-sensor-bracket
+part: A350 NLG proximity sensor bracket (inverted-U AM design, sized by estimate)
+catalog_id: liebherr-a350-nlg-proximity-sensor-bracket
+generated_utc: '2026-12-13T08:04:56Z'
+fidelity:
+  grade: D
+  reason: 'topology from Liebherr''s own render of the AM design (S2): an inverted U with a top strap carrying three
+    holes, two curved sculpted legs and feet with one and two bolt lugs. Nothing is stated: the image has no scale
+    object, so the proportions are read off the render and the size (height 70 mm, +-50 %) is estimated by reading
+    the feet''s 5 to 8 px holes as #10 clearance holes. Web and lip thicknesses, hole sizes and the foot orientation
+    are estimates.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Liebherr-Aerospace starts serial production of 3D printed components
+    org: Liebherr
+    date: '2019-01-17'
+    url: https://www.aviationpros.com/aircraft-maintenance-technology/aircraft-technology/maintenance-providers/accessory-maintenance/press-release/12440689/liebherr-aerospace-transportation-sas-liebherr-aerospace-starts-serial-production-of-3d-printed-components
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+  S2:
+    title: Liebherr-Aerospace Starts Serial Production of 3D Printed Components (press information, with the image
+      liebherr-aerospace-sensor-bracket-nose-landing-gear.jpg)
+    org: Liebherr-Aerospace & Transportation SAS
+    date: 2019-01
+    url: https://www-assets.liebherr.com/media/bu-media/lhbu-corp/news/corp_news_2019/corp_01_23/corp_f_2019_01_17/liebherr-press-information-liebherr-start-3d-printed-series-production-jan2019.pdf
+    license: copyrighted, cited only (image kept in the private cache)
+    used_for: topology (inverted U, top strap with three holes, curved sculpted legs, feet with one and two bolt
+      lugs) and proportions; stated weight reduction -29 % and stiffness increase 100 % versus the conventional
+      design
+dimensions:
+  height:
+    value: 70
+    unit: mm
+    source: 'est.: Liebherr''s render (S2) has no scale object; reading the feet''s bolt holes (5 to 8 px) as #10
+      clearance holes gives about 0.85 mm/px and a height near 70 mm; the hole size itself is assumed'
+    uncertainty: +-50 %
+  strap_l:
+    value: 56
+    unit: mm
+    source: 'est.: proportion read off Liebherr''s render of the AM design (S2, 425 x 195 px image, no scale object),
+      scaled to the estimated height; strap about 0.8 of the height'
+    uncertainty: +-50 %
+  strap_d:
+    value: 14
+    unit: mm
+    source: 'est.: proportion read off Liebherr''s render of the AM design (S2, 425 x 195 px image, no scale object),
+      scaled to the estimated height'
+    uncertainty: +-50 %
+  strap_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  strap_hole:
+    value: 4.2
+    unit: mm
+    source: 'est.: plausible, no published value; three equal holes in a row as in S2 (#8 clearance assumed)'
+    uncertainty: +-30 %
+  strap_pitch:
+    value: 13
+    unit: mm
+    source: 'est.: proportion read off Liebherr''s render of the AM design (S2, 425 x 195 px image, no scale object),
+      scaled to the estimated height'
+    uncertainty: +-50 %
+  foot_span:
+    value: 84
+    unit: mm
+    source: 'est.: proportion read off Liebherr''s render of the AM design (S2, 425 x 195 px image, no scale object),
+      scaled to the estimated height; left foot hole to right foot holes about 1.2 times the height'
+    uncertainty: +-50 %
+  leg_bow:
+    value: 5
+    unit: mm
+    source: 'est.: proportion read off Liebherr''s render of the AM design (S2, 425 x 195 px image, no scale object),
+      scaled to the estimated height; legs bow outward'
+    uncertainty: +-60 %
+  leg_web:
+    value: 2.5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  lip_h:
+    value: 4.5
+    unit: mm
+    source: 'est.: plausible, no published value; S2 shows raised edges on the legs, read as stiffening lips'
+    uncertainty: +-60 %
+  lip_t:
+    value: 2.0
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  foot_d:
+    value: 24
+    unit: mm
+    source: 'est.: proportion read off Liebherr''s render of the AM design (S2, 425 x 195 px image, no scale object),
+      scaled to the estimated height; the legs widen toward the feet'
+    uncertainty: +-50 %
+  foot_t:
+    value: 4
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-50 %
+  bolt_dia:
+    value: 5.0
+    unit: mm
+    source: 'est.: #10 clearance assumed for the feet (S2 shows one hole on the left foot, two on the right)'
+    uncertainty: +-30 %
+  lug_r:
+    value: 6.5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  lug_dy:
+    value: 8
+    unit: mm
+    source: 'est.: proportion read off Liebherr''s render of the AM design (S2, 425 x 195 px image, no scale object),
+      scaled to the estimated height; the right foot holes sit one behind the other'
+    uncertainty: +-50 %
+plausible_features:
+- inverted-U bracket with a three-hole top strap, curved channel legs (2.5 mm web, 2 mm lips) and two bolted feet,
+  in the proportions of the S2 render
+pins_down:
+- Liebherr shows the AM design next to the conventional machined bracket and states -29 % weight and 100 % more
+  stiffness (S2); the A350 XWB nose landing gear brackets were the first Airbus system parts qualified for printed
+  titanium, in serial production from January 2019 (S1, S2)
+still_guessed:
+- all dimensions (no scale object in S2); the leg cross-section (read as a web with edge lips); the feet are drawn
+  flat with vertical bolts, though S2 may show them inclined; the use of the three strap holes (sensor and its screws
+  assumed)
+model:
+  bbox_mm:
+  - 96.982
+  - 28.97
+  - 70.0
+  volume_mm3: 15303.3
+  valid_solid: true
+  mass_g_in_original_material: 67.8
+  mass_g_in_AlSi10Mg: 40.9
+  stl_triangles: 1532
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3797
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 96.98
+      - 70.0
+      height_mm: 28.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3314
+      up_axis: y
+      footprint_dia_mm: 108.04
+      height_mm: 28.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2128
+      up_axis: z
+      footprint_dia_mm: 97.74
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3797
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.38x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: liebherr-a350-nlg-proximity-sensor-bracket.step
+  stl: liebherr-a350-nlg-proximity-sensor-bracket.stl
+  render: render.png
+section_suggestion: the top strap (56 x 14 x 3.5 mm) with its three holes and the first 6 mm of each leg (under
+  11 mm tall), full size on T3

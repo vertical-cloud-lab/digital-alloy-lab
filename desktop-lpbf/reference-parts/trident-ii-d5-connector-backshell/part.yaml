@@ -1,0 +1,158 @@
+slug: trident-ii-d5-connector-backshell
+part: Trident II D5 connector backshell (rectangular hood with cable spout, from Lockheed Martin's press photo)
+catalog_id: trident-ii-d5-connector-backshell
+generated_utc: '2026-12-13T07:33:46Z'
+fidelity:
+  grade: C
+  reason: 'shape and proportions read from Lockheed Martin''s press photo of the printed part (S3), scaled from
+    the stated ''about an inch across'' (S1), taken as the ear-to-ear length (+-20 %). Stated: the 1 in size and
+    the aluminum alloy. Scaled from S3: hood length, hole pitch and size, hood height, spout size and height (+-25-30
+    %). Estimated: the depth (read from a foreshortened top face, +-35 %), the 1 mm wall and the open underside
+    (the inside is not visible).'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Metal powder-bed AM
+material: Aluminum alloy (AlSi10Mg stand-in)
+sources:
+  S1:
+    title: 'Big Time Savings on Small Part: First 3-D printed component flies on U.S. Navy''s Trident II D5 missile'
+    org: Lockheed Martin
+    date: '2016-03-18'
+    url: https://news.lockheedmartin.com/2016-03-18-Big-Time-Savings-on-Small-Part-First-3-D-printed-Component-Flies-on-U-S-Navys-Trident-II-D5-Missile
+    license: copyrighted, cited only
+    used_for: 'text: ''measures about an inch across'', aluminum alloy, protects cable connectors in the missile,
+      flew on three test flights in March 2016'
+  S3:
+    title: Press photo FBM-3D-Backshell-Composite-pr-large.jpg (printed backshell beside the connector it covers)
+    org: Lockheed Martin
+    date: '2016-03-18'
+    url: https://filecache.mediaroom.com/mr5mr_lockheedmartin/177494/FBM-3D-Backshell-Composite-pr-large.jpg
+    license: copyrighted, cited only (copy in the private vendor cache, not committed)
+    used_for: 'the shape: a rectangular hood on a flat base with one mounting ear and hole at each end, and a round
+      cable spout centered on top; the connector beside it is a rectangular two-row connector with a colored-wire
+      pigtail. All proportions are read from this photo'
+dimensions:
+  overall_len:
+    value: 25.4
+    unit: mm
+    source: S1 'about an inch across' (stated), taken as the ear-to-ear length
+    uncertainty: +-20 %
+    note: 'sets the scale: 142 px in S3, so about 0.18 mm/px'
+  hood_len:
+    value: 18.923
+    unit: mm
+    source: S3, hood 0.745 of the ear-to-ear length (106 of 142 px)
+    uncertainty: +-25 %
+  hole_pitch:
+    value: 21.209
+    unit: mm
+    source: S3, mounting-hole centers 0.835 of the overall length (118 of 142 px)
+    uncertainty: +-25 %
+  hole_dia:
+    value: 1.7272
+    unit: mm
+    source: S3, hole about 9-10 px across (0.068 of the overall length)
+    uncertainty: +-0.5 mm
+  depth:
+    value: 7.874
+    unit: mm
+    source: S3, hood and base depth read from the top face (foreshortened)
+    uncertainty: +-35 %
+  base_t:
+    value: 2.4638
+    unit: mm
+    source: S3, ear front face 12.5 px tall, corrected for the camera elevation
+    uncertainty: +-30 %
+  hood_h:
+    value: 7.619999999999999
+    unit: mm
+    source: S3, hood front face 39 px tall at the ends, corrected for the camera elevation
+    uncertainty: +-25 %
+  spout_od:
+    value: 5.5371999999999995
+    unit: mm
+    source: S3, spout rim ellipse 31 px wide
+    uncertainty: +-25 %
+  spout_h:
+    value: 4.571999999999999
+    unit: mm
+    source: S3, spout 23 px above the hood top, corrected for the camera elevation
+    uncertainty: +-30 %
+  spout_bore:
+    value: 3.8099999999999996
+    unit: mm
+    source: S3, inner rim ellipse 21-22 px wide
+    uncertainty: +-30 %
+  wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: plausible hood wall for a small printed aluminum backshell, not visible in S3'
+    uncertainty: +-0.4 mm
+  edge_r:
+    value: 1.0
+    unit: mm
+    source: S3, the hood's top edges and corners are visibly rounded (radius est.)
+    uncertainty: +-0.5 mm
+plausible_features:
+- 'the hollow interior: a 1 mm wall and an underside open to the connector''s rear (not visible in S3)'
+- the spout bore running straight into the hood cavity
+- edge radii
+pins_down:
+- 'the topology: a rectangular hood on a flat two-ear base with a through hole in each ear and one round cable spout
+  centered on top, i.e. a hood for a rectangular (D-style) connector, not a circular-connector backshell as the
+  earlier version assumed'
+- length to height to spout proportions (S3, +-10 % on the ratios)
+- 'absolute size: about 25 x 8 x 12 mm (S1 plus S3)'
+still_guessed:
+- which dimension 'about an inch across' refers to (if it is the hood alone, the part is about 34 mm long)
+- the depth, wall thickness, interior, thread or potting features
+- the connector size and series (the photo shows a two-row rectangular connector with a colored-wire pigtail, consistent
+  with a micro-D, but S1 does not name it)
+model:
+  bbox_mm:
+  - 25.4
+  - 7.874
+  - 12.192
+  volume_mm3: 624.2
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 1.7
+  stl_triangles: 2500
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 1.397
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 25.4
+      - 12.19
+      height_mm: 7.87
+      fits_full_size: true
+    D40 (39.8 mm, 15 mm tall):
+      scale: 1.4029
+      up_axis: y
+      footprint_dia_mm: 25.52
+      height_mm: 7.87
+      fits_full_size: true
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.8151
+      up_axis: y
+      footprint_dia_mm: 25.52
+      height_mm: 7.87
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on:
+  - T3 (112 x 51 mm, 11 mm tall)
+  - D40 (39.8 mm, 15 mm tall)
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 1.0
+  fine_features:
+  - none flagged
+  verdict: fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)
+files:
+  step: trident-ii-d5-connector-backshell.step
+  stl: trident-ii-d5-connector-backshell.stl
+  render: render.png
+section_suggestion: 'the whole backshell at full size: about 25 x 8 x 12 mm, upright on the D40 plate or on its
+  back on T3'

@@ -1,0 +1,132 @@
+slug: ge-catalyst-additive-parts
+part: GE Catalyst additive parts family (12 stand-in solids, no part-specific geometry)
+catalog_id: ge-catalyst-additive-parts
+generated_utc: '2026-12-13T03:56:08Z'
+fidelity:
+  grade: D
+  reason: the row is a family of 12 parts and nothing about their geometry is public here; four housings, four brackets
+    and four tubes stand in. See the fuel heater / exhaust case / C-sump row for named parts.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: titanium and steel
+sources:
+  S1:
+    title: Catalyst engine certification testing about to begin
+    org: GE Aerospace
+    date: '2018-05-28'
+    url: https://www.geaerospace.com/press-release/business-general-aviation/catalysttm-engine-certification-testing-about-begin
+    license: copyrighted, cited only
+    used_for: 12 additive parts replace 855 conventionally manufactured parts
+  S2:
+    title: GE Catalyst turboprop with 3D printed parts gets FAA certification
+    org: All3DP
+    date: '2023'
+    url: https://all3dp.com/4/ge-catalyst-turboprop-engine-with-3d-printed-parts-gets-faa-certification/
+    license: copyrighted, cited only
+    used_for: titanium and steel printed parts
+  S3:
+    title: GE Aerospace's 3D printed Catalyst engine receives new FAA certification
+    org: 3D Printing Industry
+    date: '2025-03-05'
+    url: https://3dprintingindustry.com/news/ge-aerospaces-3d-printed-catalyst-engine-receives-new-faa-certification-237011/
+    license: copyrighted, cited only
+    used_for: titanium, 12 printed parts
+dimensions:
+  n_parts:
+    value: 12
+    unit: count
+    source: S1 (stated 12 additive parts)
+    uncertainty: exact
+  pitch:
+    value: 130.0
+    unit: mm
+    source: 'layout only: spacing of the display grid'
+    uncertainty: '-'
+  ring_od:
+    value: 110.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  ring_len:
+    value: 30.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  ring_wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  bracket:
+    value: 60.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  tube_od:
+    value: 24.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  tube_len:
+    value: 80.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  tube_wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+plausible_features:
+- 'every solid: 4 ring housings, 4 brackets, 4 tubes laid out on a 4 x 3 grid'
+pins_down:
+- 12 additive parts replace 855 conventional parts (S1)
+still_guessed:
+- which 12 parts they are beyond the three named in the sibling row
+- all geometry
+model:
+  bbox_mm:
+  - 500.187
+  - 370.187
+  - 80.184
+  volume_mm3: 252033.6
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 672.9
+  stl_triangles: 4432
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.127
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 500.0
+      - 370.0
+      height_mm: 80.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0663
+      up_axis: z
+      footprint_dia_mm: 540.18
+      height_mm: 80.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0405
+      up_axis: y
+      footprint_dia_mm: 500.9
+      height_mm: 370.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.127
+  fine_features:
+  - 'smallest wall 0.191 mm at 0.127 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.127x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ge-catalyst-additive-parts.step
+  stl: ge-catalyst-additive-parts.stl
+  render: render.png
+section_suggestion: a bracket stand-in's 60 x 30 x 3 mm base plate at full size on T3 (placeholder only)

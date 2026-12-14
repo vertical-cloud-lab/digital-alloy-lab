@@ -1,0 +1,164 @@
+slug: aerojet-rl10-printed-core-injector
+part: 'Aerojet Rocketdyne RL10 core main injector, SLM (XR708, 2016): RL10-style 216-element envelope'
+catalog_id: aerojet-rl10-printed-core-injector
+generated_utc: '2026-12-13T05:24:14Z'
+fidelity:
+  grade: D
+  reason: nothing about the printed unit's geometry is public; the envelope and element count follow NASA's description
+    of the RL10A-3-3A injector (S3), with the ring layout, element sizes, dome and manifold estimated.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN625
+sources:
+  S1:
+    title: Aerojet Rocketdyne tests 3D printed injector in upper stage engine
+    org: SpaceDaily
+    date: '2016-03-11'
+    url: https://www.spacedaily.com/reports/Aerojet_Rocketdyne_tests_3D_printed_injector_in_upper_stage_engine_999.html
+    license: copyrighted, cited only
+    used_for: 'the event: SLM core main injector on the XR708 RL10 development engine'
+  S3:
+    title: RL10A-3-3A Rocket Engine Modeling Project (NASA TM-107318)
+    org: NASA Lewis (Glenn) Research Center
+    date: 1997-01
+    url: https://ntrs.nasa.gov/citations/19970010379
+    license: US government work (public domain)
+    used_for: 'section 2.5 and appendix E: 216 coaxial elements (outer row hydrogen only, 162 with LOX ribbon swirlers,
+      inner row plain), central augmented spark igniter, transpiration-cooled Rigimesh face; Table 2.5.1 chamber
+      5.13 and throat 2.47 (inches, read as radii, see method)'
+  S4:
+    title: Rocket engine's core main injector built using additive manufacturing completes tests
+    org: Laser Focus World
+    date: '2016-03-16'
+    url: https://www.laserfocusworld.com/industrial-laser-solutions/article/14217026/rocket-engines-core-main-injector-built-using-additive-manufacturing-completes-tests
+    license: copyrighted, cited only
+    used_for: 'same event: SLM core main injector, XR708, RAMS program with the US Air Force and NASA Glenn'
+dimensions:
+  chamber_dia:
+    value: 260.604
+    unit: mm
+    source: S3 Table 2.5.1 lists 'chamber diameter 5.13 in, throat diameter 2.47 in'; taken as radii (see method)
+    uncertainty: +-0.1 in
+    note: with radii the throat area is 19.2 in2 and Cf 1.85 x 482 psia x 19.2 in2 = 17 klbf, the RL10A-3-3A's thrust;
+      with diameters it would be 4.3 klbf
+  elements:
+    value: 216
+    unit: count
+    source: S3 section 2.5 (stated)
+    uncertainty: exact
+  h2_only_row:
+    value: 48
+    unit: count
+    source: 'est.: S3 says the outer row injects hydrogen only; 216 - 162 swirled - inner row 6 leaves 48 for it'
+    uncertainty: +-6
+  ring_layout:
+    value: rings of 6k at r = 0.6k in, k = 1..8
+    unit: mm
+    source: 'est.: equal spacing (about 0.63 in) that reproduces 216 = 6 + 162 + 48'
+    uncertainty: unknown
+  lox_bore:
+    value: 2.4
+    unit: mm
+    source: 'est.: 168 LOX elements share about 30 lbm/s (S3) at about 50 psi drop'
+    uncertainty: +-0.6
+  post_od:
+    value: 4.1
+    unit: mm
+    source: est.
+    uncertainty: +-0.8
+  fuel_gap:
+    value: 0.75
+    unit: mm
+    source: 'est.: hydrogen annulus'
+    uncertainty: +-0.3
+  h2_hole:
+    value: 3.0
+    unit: mm
+    source: 'est.: outer-row hydrogen holes'
+    uncertainty: +-1
+  asi_port:
+    value: 19.049999999999997
+    unit: mm
+    source: 'est.: center augmented spark igniter port (S3 places it at the face center)'
+    uncertainty: +-0.25 in
+  faceplate_t:
+    value: 6.35
+    unit: mm
+    source: 'est.: drawn solid; the real face is porous Rigimesh (S3)'
+    uncertainty: +-0.1 in
+  flange_od:
+    value: 330.2
+    unit: mm
+    source: 'est.: bolt flange to the tube-bundle chamber'
+    uncertainty: +-1 in
+  dome_h:
+    value: 76.19999999999999
+    unit: mm
+    source: 'est.: LOX dome height'
+    uncertainty: +-1 in
+  lox_inlet:
+    value: 50.8
+    unit: mm
+    source: 'est.: LOX inlet bore'
+    uncertainty: +-0.5 in
+plausible_features:
+- 'everything specific to the printed core (S1 and S4 give no geometry): element ring layout, element sizes, plenums,
+  LOX dome, inlet manifold, flange and bolts'
+- 'material: the catalog row''s Inconel is unconfirmed for the XR708 unit; IN625 is used for the mass estimate'
+- the porous Rigimesh face drawn as a solid plate
+pins_down:
+- '216 coaxial elements: an outer hydrogen-only row, 162 swirled LOX elements and a plain inner row, round a central
+  augmented spark igniter (S3)'
+- chamber diameter about 10.3 in (S3, read as radius 5.13 in)
+still_guessed:
+- which parts the printed 'core' covers (elements and manifolds are the likely scope)
+- all sizes except the chamber diameter
+model:
+  bbox_mm:
+  - 331.402
+  - 331.033
+  - 151.221
+  volume_mm3: 2339177.3
+  valid_solid: true
+  mass_g_in_original_material: 19742.7
+  mass_g_in_AlSi10Mg: 6245.6
+  stl_triangles: 108722
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0731
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 330.2
+      - 329.83
+      height_mm: 150.55
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0996
+      up_axis: z
+      footprint_dia_mm: 330.2
+      height_mm: 150.55
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.063
+      up_axis: z
+      footprint_dia_mm: 330.2
+      height_mm: 150.55
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0996
+  fine_features:
+  - 'smallest wall 0.0847 mm at 0.0996 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.75 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.0747 mm at 0.0996 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0996x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aerojet-rl10-printed-core-injector.step
+  stl: aerojet-rl10-printed-core-injector.stl
+  render: render.png
+section_suggestion: a 35 mm-wide, 15 mm-tall face segment with 7-9 coaxial elements and the hydrogen plenum, on
+  the D40 plate

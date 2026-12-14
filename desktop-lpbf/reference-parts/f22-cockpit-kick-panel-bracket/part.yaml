@@ -1,0 +1,140 @@
+slug: f22-cockpit-kick-panel-bracket
+part: F-22 Raptor cockpit kick-panel bracket (LPBF titanium, Hill AFB, 2018)
+catalog_id: f22-cockpit-kick-panel-bracket
+generated_utc: '2026-12-13T03:56:42Z'
+fidelity:
+  grade: C
+  reason: plan-view shape and proportions from a public-domain U.S. Air Force photo of the installed part (S2),
+    scaled from an assumed 1/4 in hole (+-25 %); the height and the wing curvature are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: First metallic 3D printed part installed on F-22
+    org: U.S. Air Force, 75th Air Base Wing Public Affairs
+    date: '2019-01-17'
+    url: https://www.af.mil/News/Article-Display/Article/1734558/first-metallic-3d-printed-part-installed-on-f-22/
+    license: U.S. government work (public domain); read through the lab network 2026-12-13
+    used_for: the part (a bracket in the cockpit kick panel assembly, replacing a corrosion-prone aluminum part),
+      process (laser powder bed fusion, titanium), installation (December 2018), validation plan
+  S2:
+    title: 'Photo 190116-F-OD616-0001: the printed part beside the aluminum part it replaces'
+    org: U.S. Air Force
+    date: '2019-01-16'
+    url: https://media.defense.gov/2019/Jan/17/2002080684/2000/2000/0/190116-F-OD616-0001.JPG
+    license: U.S. Air Force photo, public domain (committed, downsized to 1200 px)
+    used_for: 'plan-view shape: flat top pad with a through hole, concave sloped wings, chamfered front; all sizes
+      scaled from the hole'
+  S3:
+    title: F-22 Raptor fitted with 3D printed titanium part
+    org: 3D Printing Industry
+    date: '2019-01-18'
+    url: https://3dprintingindustry.com/news/f-22-raptor-fitted-with-3d-printed-titanium-part-147384/
+    license: copyrighted, cited only
+    used_for: names the part as a cockpit kick panel bracket
+dimensions:
+  hole_dia:
+    value: 6.35
+    unit: mm
+    source: assumed 1/4 in fastener clearance; 62 px in S2
+    uncertainty: +-1.5 mm
+    note: sets the photo scale (0.102 mm/px)
+  length:
+    value: 77.52
+    unit: mm
+    source: S2, 760 px end to end (plan view)
+    uncertainty: +-25 %
+  width:
+    value: 38.25
+    unit: mm
+    source: S2, 375 px from the back face to the front edge
+    uncertainty: +-25 %
+  pad_len:
+    value: 28.049999999999997
+    unit: mm
+    source: S2, flat top pad 275 px long
+    uncertainty: +-25 %
+  pad_wid:
+    value: 22.95
+    unit: mm
+    source: S2, flat top pad 225 px deep
+    uncertainty: +-25 %
+  height:
+    value: 18.0
+    unit: mm
+    source: 'est.: the 150 px front chamfer read as 45 deg, plus a 3 mm vertical land'
+    uncertainty: +-6 mm
+  end_height:
+    value: 4.0
+    unit: mm
+    source: 'est.: the wings run down to a low land at each end'
+    uncertainty: +-2 mm
+  wing_radius:
+    value: 30.0
+    unit: mm
+    source: S2, the concave shading of each wing (est. radius)
+    uncertainty: +-10 mm
+plausible_features:
+- 'the height (18 mm) and the 3 mm front land: the photo is a near plan view and does not show them'
+- 'Ti-6Al-4V: S1 says titanium powder, not the grade'
+pins_down:
+- 'the topology: a flat pad with one through hole between two concave sloped wings, a chamfered front, a flat back
+  face against the kick-panel structure'
+- length to width to pad proportions (S2, +-3 %)
+still_guessed:
+- absolute scale (hinges on the hole being 1/4 in)
+- height and any features on the hidden back and bottom faces
+- whether the hole is countersunk
+model:
+  bbox_mm:
+  - 77.609
+  - 38.301
+  - 18.055
+  volume_mm3: 31435.9
+  valid_solid: true
+  mass_g_in_original_material: 139.3
+  mass_g_in_AlSi10Mg: 83.9
+  stl_triangles: 342
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6111
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 77.52
+      - 38.25
+      height_mm: 18.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4141
+      up_axis: z
+      footprint_dia_mm: 86.44
+      height_mm: 18.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.268
+      up_axis: y
+      footprint_dia_mm: 77.62
+      height_mm: 38.25
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6111
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.611x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: f22-cockpit-kick-panel-bracket.step
+  stl: f22-cockpit-kick-panel-bracket.stl
+  render: render.png
+section_suggestion: the whole bracket at 0.6x on the T3 plate, or a full-size 11 mm-tall slice of the pad and one
+  wing
+committed_images:
+- file: ref-usaf-190116-F-OD616-0001.jpg
+  source: S2
+  license: U.S. Air Force photo, public domain
+  shows: the printed bracket installed in the kick panel (plan view), downsized to 1200 px

@@ -1,0 +1,27 @@
+{
+ "slug": "nasa-lox-ch4-gas-generator-injector-pg056",
+ "piece": "face-core-36mm",
+ "scale": 1.0,
+ "tests": "the triplet elements and igniter recess of the face",
+ "extent_mm": [
+  35.8,
+  35.8,
+  15.0
+ ],
+ "volume_mm3": 9819.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "cyl",
+  "r": 17.9,
+  "z0": -0.5,
+  "z1": 15.0
+ }
+}

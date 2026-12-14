@@ -1,0 +1,108 @@
+slug: frce-c130-blanking-plate
+part: C-130 Hercules blanking plate (FRCE)
+catalog_id: frce-c130-blanking-plate
+generated_utc: '2026-12-13T03:48:25Z'
+fidelity:
+  grade: D
+  reason: S1 names the part and material only; the shape is a plausible blanking (cover) plate.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Aluminum powder (alloy not stated); AlSi10Mg stand-in
+sources:
+  S1:
+    title: FRCE delivers first metal 3D printed parts to fleet
+    org: US Navy Fleet Readiness Center East (via DVIDS)
+    date: '2026-04-27'
+    url: https://www.dvidshub.net/news/563693/frce-delivers-first-metal-3d-printed-parts-fleet
+    license: US-gov public domain
+    used_for: names the part (blanking plate for the C-130 Hercules), aluminum; no dimensions or photo
+dimensions:
+  plate_l:
+    value: 110.0
+    unit: mm
+    source: 'est.: access-opening cover'
+    uncertainty: +-50 mm
+  plate_w:
+    value: 70.0
+    unit: mm
+    source: est.
+    uncertainty: +-30 mm
+  plate_t:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: +-1 mm
+  rim_w:
+    value: 8.0
+    unit: mm
+    source: 'est.: bolt flange width'
+    uncertainty: +-3 mm
+  rim_h:
+    value: 6.0
+    unit: mm
+    source: 'est.: stiffening rim height'
+    uncertainty: +-3 mm
+  bolt:
+    value: 4.5
+    unit: mm
+    source: 'est.: #8 clearance'
+    uncertainty: +-1 mm
+  nbolt:
+    value: 10
+    unit: mm
+    source: est.
+    uncertainty: +-4
+plausible_features:
+- 110 x 70 mm outline, 2.5 mm plate, stiffening rim, 12 bolt holes
+- all dimensions
+pins_down:
+- aluminum blanking plate for the C-130, delivered 2025
+still_guessed:
+- everything geometric
+model:
+  bbox_mm:
+  - 110.024
+  - 70.024
+  - 8.512
+  volume_mm3: 21168.3
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 56.5
+  stl_triangles: 3372
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6714
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 110.0
+      - 70.0
+      height_mm: 8.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2912
+      up_axis: z
+      footprint_dia_mm: 122.95
+      height_mm: 8.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.189
+      up_axis: y
+      footprint_dia_mm: 110.03
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6714
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.671x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: frce-c130-blanking-plate.step
+  stl: frce-c130-blanking-plate.stl
+  render: render.png
+section_suggestion: the whole plate at full size (110 x 70 mm) is too wide for T3's 51 mm; print the 100 x 45 mm
+  half

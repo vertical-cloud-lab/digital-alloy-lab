@@ -1,0 +1,124 @@
+slug: satair-a320ceo-wingtip-fence
+part: A320ceo wingtip fence tip, titanium AM spare (Satair; forked wedge, size estimated)
+catalog_id: satair-a320ceo-wingtip-fence
+generated_utc: '2026-12-13T07:42:43Z'
+fidelity:
+  grade: D
+  reason: 'the shape comes from Satair''s press photo of the printed part (S2): a forked wedge, the fence''s tip
+    piece, not the whole fence as the first version assumed. No dimension or scale object is published, so the 220
+    mm length is an estimate bounded by S1''s four parts per 26-hour build (+-40 %); the planform proportions are
+    read from S2 (+-10 %), the thickness and lap depth are estimates.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Satair provided metal printed flying spare part
+    org: Airbus / Satair
+    date: '2020-10-27'
+    url: https://aircraft.airbus.com/en/newsroom/press-releases/2020-10-satair-provided-metal-printed-flying-spare-part
+    license: copyrighted, cited only
+    used_for: 'stated facts: a cast A320ceo wingtip fence part no longer procurable, re-certified in titanium AM
+      within five weeks; four versions (starboard, port, upper, lower); four parts (one shipset) printed together
+      in a 26-hour build at Airbus Filton; EASA Form 1'
+  S2:
+    title: The first certified metal printed flying spare part for A320ceo by Satair (press photo, image via Airbus)
+    org: Satair / Airbus (reproduced by 3D Printing Industry)
+    date: 2020-10
+    url: https://3dprintingindustry.com/app/uploads/2020/10/Satair-First-3D-Printed-Metal-Spare-Part-1536x1024.jpg
+    license: copyrighted, cited only (copy in the private vendor cache, not committed)
+    used_for: 'the part''s shape: a flat wedge with a pointed end, forked at the wide end by a slot with as-built
+      walls, a recessed lap strip along one edge and a stepped (thinned) end on the upper prong; no scale object'
+dimensions:
+  length:
+    value: 220.0
+    unit: mm
+    source: 'est.: four parts (a full shipset) fit one 26-hour titanium LPBF build (S1); 26 h at 30-60 um layers
+      and 10-40 s a layer allows about 100-300 mm of build height'
+    uncertainty: +-40 %
+    note: 'sets the scale: 879 px in S2, so 0.25 mm/px'
+  thickness:
+    value: 13.2
+    unit: mm
+    source: S2, the upper prong's edge face about 45 px wide, about 0.05-0.06 of the length
+    uncertainty: +-40 %
+  lap_depth:
+    value: 2.0
+    unit: mm
+    source: 'est.: recess for a fence skin of about 2 mm along the lap strip (S2 shows the step, not its depth)'
+    uncertainty: +-1 mm
+  lap_width:
+    value: 13.75
+    unit: mm
+    source: S2, lap strip about 55 px wide along the long edge
+    uncertainty: +-40 %
+  slot_w:
+    value: 26.4
+    unit: mm
+    source: S2, slot about 105-130 px wide between the prongs
+    uncertainty: +-40 %
+  slot_len:
+    value: 99.0
+    unit: mm
+    source: S2, slot apex about 0.45 of the length from the base
+    uncertainty: +-40 %
+plausible_features:
+- the slot running through the full thickness (S2 shows as-built walls inside it; its floor is not visible)
+- a flat (untwisted, uncambered) wedge of constant thickness
+- the 2 mm lap recess depth
+pins_down:
+- 'the topology: a flat titanium wedge with a pointed end, forked at the wide end by a slot, with a recessed lap
+  strip along the long edge and a stepped end on one prong (S2)'
+- the part is the tip piece of each of the four fences (upper and lower, left and right), small enough that a shipset
+  of four prints in one 26-hour build (S1)
+still_guessed:
+- the absolute size (no scale in S2)
+- thickness, the slot's depth and floor, fastener holes and how the fence structure seats in the fork
+- Ti-6Al-4V (S1 says titanium)
+model:
+  bbox_mm:
+  - 197.725
+  - 158.931
+  - 13.2
+  volume_mm3: 139472.5
+  valid_solid: true
+  mass_g_in_original_material: 617.9
+  mass_g_in_AlSi10Mg: 372.4
+  stl_triangles: 90
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4507
+      up_axis: z
+      turn_deg: 131.0
+      footprint_mm:
+      - 229.63
+      - 104.29
+      height_mm: 13.2
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.152
+      up_axis: z
+      footprint_dia_mm: 235.54
+      height_mm: 13.2
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0944
+      up_axis: y
+      footprint_dia_mm: 198.16
+      height_mm: 158.93
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4507
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.451x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: satair-a320ceo-wingtip-fence.step
+  stl: satair-a320ceo-wingtip-fence.stl
+  render: render.png
+section_suggestion: 'the pointed tip, the first 100 mm of the wedge with the lap strip, laid flat on T3 at full
+  size (13 mm thick: 11 mm builds need a 0.85x scale or a face-down slice)'

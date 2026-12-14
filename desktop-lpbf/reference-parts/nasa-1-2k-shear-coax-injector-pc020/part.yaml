@@ -1,0 +1,213 @@
+slug: nasa-1-2k-shear-coax-injector-pc020
+part: NASA MSFC 1.2K lbf LOX/GH2 shear-coax workhorse injector, AM (PC020B/C), 32 elements
+catalog_id: nasa-1-2k-shear-coax-injector-pc020
+generated_utc: '2026-12-13T07:32:03Z'
+fidelity:
+  grade: C
+  reason: face diameter (2.25 in) and element count are stated in S1 Table 1; the outline, ring pattern, posts and
+    rim holes are scaled from NASA photos of the part (S3, S1 Fig. 7) using the face; the internal passages follow
+    the topology of NASA's CT section (S3) with guessed sizes.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN625
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA Marshall Space Flight Center
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US government work, NTRS determination PUBLIC_USE_PERMITTED
+    used_for: 'Table 1 (PC020B/C: shear coax, 32 elements, Dc 2.25 in, 720 psia, Inco 625); p. 10 text (AM copy
+      of the heritage 1,200 lbf workhorse injector, over 7,000 s of hot fire); Fig. 7 face photo; Fig. 10 four-thruster
+      cluster'
+  S3:
+    title: Hot-Fire Tests Show 3-D Printed Rocket Parts Rival Traditionally Manufactured Parts
+    org: NASA Marshall Space Flight Center
+    date: '2013-07-24'
+    url: https://www.nasa.gov/technology/manufacturing-materials-3-d-printing/hot-fire-tests-show-3-d-printed-rocket-parts-rival-traditionally-manufactured-parts/
+    license: US government work (public domain)
+    used_for: 'photos of the same 32-element injector as printed and polished, and a CT section: overall shape,
+      ring pattern, protruding posts, rim film holes, internal passages (all scaled from Dc)'
+dimensions:
+  face_dia:
+    value: 57.15
+    unit: mm
+    source: S1 Table 1, Dc (stated 2.25 in), taken as the face OD
+    uncertainty: +-0.02 in
+  elements:
+    value: 32
+    unit: count
+    source: S1 Table 1 (stated)
+    uncertainty: exact
+  ring_counts:
+    value: 12, 20
+    unit: count
+    source: S3 photo of the polished injector, counted (sum 32)
+    uncertainty: +-2 per ring
+  ring_r_inner:
+    value: 14.5
+    unit: mm
+    source: S3 photo, 0.52 of the face radius (vertical axis)
+    uncertainty: +-1.5
+  ring_r_outer:
+    value: 21.0
+    unit: mm
+    source: S3 photo, 0.72-0.74 of the face radius
+    uncertainty: +-1.5
+  post_od:
+    value: 2.2
+    unit: mm
+    source: S3 photo, posts about 25 of 650 px across the face
+    uncertainty: +-0.4
+  post_protrusion:
+    value: 1.8
+    unit: mm
+    source: S3 photo, posts stand proud of the face (est. from the side view)
+    uncertainty: +-0.6
+  lox_bore:
+    value: 1.0
+    unit: mm
+    source: 'est.: plausible shear-coax LOX bore in a 2.2 mm post'
+    uncertainty: +-0.3
+  fuel_gap:
+    value: 0.35
+    unit: mm
+    source: 'est.: annular gap round each post (shear coax)'
+    uncertainty: +-0.15
+  film_holes:
+    value: 40
+    unit: count
+    source: S3 photo, ring of small holes at the face rim (about 20 visible)
+    uncertainty: +-8
+  film_hole_d:
+    value: 0.5
+    unit: mm
+    source: 'est.: as-printed film-cooling orifices'
+    uncertainty: +-0.2
+  center_recess_d:
+    value: 18.5
+    unit: mm
+    source: S3 photo, central dimple 0.33 of the face
+    uncertainty: +-2
+  center_recess_depth:
+    value: 7.0
+    unit: mm
+    source: 'est.: conical dimple depth (shading in the photo)'
+    uncertainty: +-3
+  main_len:
+    value: 31.0
+    unit: mm
+    source: S3 photo, cylinder 355 px (corrected for a 64 deg view) vs 650 px face
+    uncertainty: +-4
+  flange_od:
+    value: 66.0
+    unit: mm
+    source: S3 photo, rear flange slightly larger than the face
+    uncertainty: +-4
+  flange_zone_len:
+    value: 18.5
+    unit: mm
+    source: S3 photo, grooved flange zone
+    uncertainty: +-3
+  rear_len:
+    value: 20.5
+    unit: mm
+    source: S3 photo, stepped cone and inlet boss
+    uncertainty: +-4
+  side_port:
+    value: 8.0
+    unit: mm
+    source: S3 photo, side port bore on the cone (est. 5/16-7/16 in tube port)
+    uncertainty: +-2
+  back_boss_od:
+    value: 22.0
+    unit: mm
+    source: S3 photo, rear boss
+    uncertainty: +-3
+  igniter_bore:
+    value: 6.0
+    unit: mm
+    source: 'S3 CT image: a central tube runs the full length (est. size)'
+    uncertainty: +-2
+  faceplate_t:
+    value: 4.0
+    unit: mm
+    source: S3 CT image, est.
+    uncertainty: +-1.5
+  outer_wall:
+    value: 1.6
+    unit: mm
+    source: 'S3 CT image: thin outer wall round an annular fuel passage (est.)'
+    uncertainty: +-0.6
+plausible_features:
+- 'sizes of the internal passages (the CT image shows the topology: central tube, LOX cavity, outer annular fuel
+  passage, plenum behind the face)'
+- which side port carries which propellant
+- LOX bore, fuel gap and the dimple's small holes (not drawn)
+pins_down:
+- 32 shear-coax elements on a 2.25 in face, in rings of about 12 and 20 (S1, S3)
+- posts protruding from the face, a central conical dimple, a ring of film holes at the rim (S3)
+- 'the outline: face cylinder, grooved flange zone, stepped cone with a side port, rear boss (S3)'
+still_guessed:
+- axial lengths (+-15 %)
+- internal wall thicknesses
+- port sizes
+model:
+  bbox_mm:
+  - 66.0
+  - 65.975
+  - 71.8
+  volume_mm3: 66152.1
+  valid_solid: true
+  mass_g_in_original_material: 558.3
+  mass_g_in_AlSi10Mg: 176.6
+  stl_triangles: 32766
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1667
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 66.0
+      - 71.8
+      height_mm: 65.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2274
+      up_axis: y
+      footprint_dia_mm: 83.63
+      height_mm: 65.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2274
+      up_axis: y
+      footprint_dia_mm: 83.63
+      height_mm: 65.97
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.2274
+  fine_features:
+  - 'smallest wall 0.136 mm at 0.227 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.35 mm full size: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.0796 mm at 0.227 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.227x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-1-2k-shear-coax-injector-pc020.step
+  stl: nasa-1-2k-shear-coax-injector-pc020.stl
+  render: render.png
+section_suggestion: a 35.8 mm-diameter, 15 mm-tall face core holding the 12-element inner ring (14.5 mm radius)
+  with posts and plenum, on the D40 plate (print/face-core-36mm.stl)
+committed_images:
+- file: ref-nasa-2013-printed-injector.jpg
+  source: S3
+  license: US government work (public domain)
+  shows: 'S3 photo: the injector as removed from the printer (left) and after polishing (right)'
+- file: ref-nasa-2013-injector-ct.jpg
+  source: S3
+  license: US government work (public domain)
+  shows: S3 CT section of the injector before testing

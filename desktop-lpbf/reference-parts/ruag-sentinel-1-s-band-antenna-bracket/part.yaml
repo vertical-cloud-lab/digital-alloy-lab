@@ -1,0 +1,206 @@
+slug: ruag-sentinel-1-s-band-antenna-bracket
+part: Sentinel-1 upper S-band antenna support bracket (RUAG Space / Altair / EOS, LPBF AlSi10Mg, 2014)
+catalog_id: ruag-sentinel-1-s-band-antenna-bracket
+generated_utc: '2026-12-13T05:53:14Z'
+fidelity:
+  grade: C
+  reason: topology (box base on a bolted frame, rails leaning out to a square antenna interface) and proportions
+    read off the maker's photo (S1) and Altair's design figure (S4), scaled from the stated ~40 cm length (+-15
+    %); strut sizes are estimates set so the volume matches the stated 940 g; no drawing or CAD is public.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (EOS M 400, 60 um layers)
+material: AlSi10Mg
+sources:
+  S1:
+    title: 'RUAG 3D printed satellite parts: antenna bracket for RUAG''s Sentinel satellite (success story, web
+      page and PDF CS_M_Aerospace_RUAG_en.pdf)'
+    org: EOS GmbH
+    date: 2018-04 (PDF)
+    url: https://www.eos.info/industries/customer-success-stories/space/ruag-aerospace-3d-printed-satellite-components
+    license: copyrighted, cited only (photo kept in the private cache)
+    used_for: length (approximately 40 cm), mass (940 g from 1.6 kg), EOS M 400, AlSi10Mg, 60 um layers, about 80
+      h for two brackets plus 30 tensile bars, CT and overload tests; page-1 photo of the bracket lying on its side
+      (proportions of box, arm and tip)
+  S2:
+    title: 3D printed antenna support (ESA image page)
+    org: ESA
+    date: 2014-11
+    url: https://web.archive.org/web/20251107023321/https://www.esa.int/ESA_Multimedia/Images/2014/11/3D-printed_antenna_support
+    license: copyrighted, cited only; returns 404 (moved) on 2026-12-13
+    used_for: 0.94 kg vs 1.4 kg (catalog row, earlier fetch)
+  S4:
+    title: 3D-printed aluminum antenna support may be space-bound (with the Altair design-evolution figure)
+    org: Microwaves & RF
+    date: '2014-12-02'
+    url: https://www.mwrf.com/technologies/components/passive-components/article/21845990/3d-printed-aluminum-antenna-support-may-be-space-bound
+    license: copyrighted, cited only (figure kept in the private cache)
+    used_for: 'the figure (image courtesy of Altair): design space, topology iterations, final CAD and the printed
+      bracket mounted on a base plate with a dummy antenna: box base on the mounting face, arm leaning about 20-30
+      deg off the mounting normal, antenna on the arm''s tip, antenna about 0.3 x the bracket length across'
+  S5:
+    title: 3D printing and optimized design are pushing space systems further (Altair announcement)
+    org: engineering.com (Altair release)
+    date: '2014-10-29'
+    url: https://mobile.engineering.com/amp/8805.html
+    license: copyrighted, cited only
+    used_for: OptiStruct topology optimization, solidThinking Evolve design, design freeze in four weeks, 'some
+      40 centimeters long', aim to fly on a future Sentinel-1
+dimensions:
+  overall_length:
+    value: 400.0
+    unit: mm
+    source: S1, S5 (stated 'approximately 40 cm long'); taken as the box-bottom to tip diagonal
+    uncertainty: +-10 %
+  mount_x:
+    value: 115.8
+    unit: mm
+    source: S1 photo, mounting face 117 px along the lean direction, scaled
+    uncertainty: +-15 %
+  mount_y:
+    value: 90.0
+    unit: mm
+    source: 'est.: S4 final CAD shows a near-square box, about 0.8 x as wide as long'
+    uncertainty: +-25 %
+  box_h:
+    value: 109.9
+    unit: mm
+    source: S1 photo, box lattice face 111 px tall above the mounting frame
+    uncertainty: +-15 %
+  tip_x:
+    value: 178.2
+    unit: mm
+    source: S1 photo, tip center 180 px from the box's X=0 edge (lean direction)
+    uncertainty: +-15 %
+  tip_z:
+    value: 316.8
+    unit: mm
+    source: S1 photo, tip center 320 px above the mounting face
+    uncertainty: +-15 %
+  tip_side:
+    value: 45.0
+    unit: mm
+    source: S1 photo, square tip frame about 46 x 40 px; S4 antenna about 37 mm across
+    uncertainty: +-8 mm
+  tip_len:
+    value: 22.0
+    unit: mm
+    source: 'est.: S1 photo, tip frame depth'
+    uncertainty: +-6 mm
+  tip_bore:
+    value: 30.0
+    unit: mm
+    source: 'est.: spigot bore for the antenna foot inside the 45 mm frame'
+    uncertainty: +-8 mm
+  lower_bend_z:
+    value: 148.5
+    unit: mm
+    source: S1 photo, the lower rail runs straight up the X=0 side to about 150 px, then bends toward the tip
+    uncertainty: +-20 %
+  frame_bar:
+    value: 14.0
+    unit: mm
+    source: 'est.: mounting-frame bar width carrying the bolt pads'
+    uncertainty: +-4 mm
+  frame_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: mounting-frame thickness'
+    uncertainty: +-3 mm
+  rail_r0:
+    value: 7.5
+    unit: mm
+    source: 'est.: rail radius at the box, sized with the others to the stated 940 g'
+    uncertainty: +-2 mm
+  rail_r1:
+    value: 5.3
+    unit: mm
+    source: 'est.: rail radius at the tip'
+    uncertainty: +-2 mm
+  post_r:
+    value: 6.4
+    unit: mm
+    source: 'est.: box corner post radius'
+    uncertainty: +-2 mm
+  brace_r:
+    value: 4.25
+    unit: mm
+    source: 'est.: cross-strut radius (S1 photo: struts about half the rail width)'
+    uncertainty: +-1.5 mm
+  bolt_hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance in the mounting frame (6 holes)'
+    uncertainty: +-1 mm
+  tip_bolt:
+    value: 4.5
+    unit: mm
+    source: 'est.: M4 clearance at the antenna interface (4 holes)'
+    uncertainty: +-1 mm
+  mass_check:
+    value: 940.0
+    unit: g
+    source: S1 (stated 940 g; S2 gives 0.94 kg)
+    uncertainty: +-1 %
+    note: model volume x 2.67 g/cm3 should land near this
+plausible_features:
+- 'the exact strut pattern: the real part is a freeform topology-optimized lattice with a few dozen members of varying
+  section; this model keeps the load paths (4 rails, box frame, side braces)'
+- six M6 holes in the mounting frame and four M4 holes in the tip (counts and sizes are not public)
+- the 30 mm antenna bore in the tip block
+- round struts of constant or linearly tapering radius (real members are blended, oval and variable)
+pins_down:
+- 'envelope: about 40 cm long (S1, S5); mass 940 g in AlSi10Mg (S1), which this model matches to within a few percent'
+- 'topology: box base on the mounting face, arm leaning about 30 deg off the mounting normal, antenna carried on
+  the arm''s end face (S1 photo, S4 figure)'
+- a long lower rail that runs up the box's near side and sweeps to the tip (S1 photo)
+still_guessed:
+- the mounting-face width across the lean (90 mm) and every member section
+- bolt pattern and fastener sizes at both interfaces
+- the tip's interface details
+model:
+  bbox_mm:
+  - 214.731
+  - 91.018
+  - 337.632
+  volume_mm3: 353325.6
+  valid_solid: true
+  mass_g_in_original_material: 943.4
+  mass_g_in_AlSi10Mg: 943.4
+  stl_triangles: 14480
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1209
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 214.65
+      - 337.62
+      height_mm: 90.97
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0952
+      up_axis: y
+      footprint_dia_mm: 375.87
+      height_mm: 90.97
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0603
+      up_axis: x
+      footprint_dia_mm: 345.06
+      height_mm: 214.65
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1209
+  fine_features:
+  - 'smallest channel/hole 0.544 mm at 0.121 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.121x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ruag-sentinel-1-s-band-antenna-bracket.step
+  stl: ruag-sentinel-1-s-band-antenna-bracket.stl
+  render: render.png
+section_suggestion: the tip block with 25 mm rail stubs (about 50 x 45 x 11 mm slice) on the T3 plate, or one mounting-frame
+  corner with its bolt pad and strut roots (40 x 40 x 11 mm)

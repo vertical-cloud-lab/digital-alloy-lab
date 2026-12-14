@@ -1,0 +1,107 @@
+slug: h60-magnesium-gearbox-cold-spray-repair
+part: H-60 magnesium gearbox housing, cold-spray repair region (coupon envelope)
+catalog_id: h60-magnesium-gearbox-cold-spray-repair
+generated_utc: '2026-12-13T03:54:19Z'
+fidelity:
+  grade: D
+  reason: no geometry is published (S1 not opened); the coupon is an envelope for a patched housing wall.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray (repair, not printed); the coupon could be LPBF-printed as a test substrate
+material: Magnesium casting alloy (ZE41A assumed for H-60 transmission housings; not verified)
+sources:
+  S1:
+    title: MP-AVT-373-19 cold spray
+    org: NATO STO
+    date: unknown
+    url: https://www.sto.nato.int/publications/STO Meeting Proceedings/STO-MP-AVT-373/MP-AVT-373-19.pdf
+    license: unknown, not opened (cited only)
+    used_for: reported (via search summary) cold-spray repair approvals for magnesium gearbox housings; no geometry
+dimensions:
+  housing_radius:
+    value: 140.0
+    unit: mm
+    source: 'est.: curved gearbox housing wall region'
+    uncertainty: +-100 %
+  arc_len:
+    value: 60.0
+    unit: mm
+    source: 'est.: width of the coupon along the arc'
+    uncertainty: +-50 %
+  height:
+    value: 80.0
+    unit: mm
+    source: 'est.: axial height of the coupon'
+    uncertainty: +-50 %
+  wall:
+    value: 6.0
+    unit: mm
+    source: 'est.: housing wall thickness'
+    uncertainty: +-50 %
+  pocket_dia:
+    value: 26.0
+    unit: mm
+    source: 'est.: the corroded or worn area blended out before spraying'
+    uncertainty: +-60 %
+  pocket_depth:
+    value: 1.5
+    unit: mm
+    source: 'est.: depth of blended-out damage (cold spray repairs are typically about 1-2 mm deep)'
+    uncertainty: +-60 %
+  clear:
+    value: 0.2
+    unit: mm
+    source: 'est.: gap drawn between substrate and deposit so they print as separate solids'
+    uncertainty: n/a
+plausible_features:
+- curved wall coupon with one circular repair pocket and its deposit (drawn as a separate solid)
+- all dimensions
+pins_down:
+- it is a cold-spray repair of a gearbox housing, not a new part
+still_guessed:
+- housing geometry, damage shape and depth, deposit material
+model:
+  bbox_mm:
+  - 9.646
+  - 62.671
+  - 80.578
+  volume_mm3: 29521.2
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 78.8
+  stl_triangles: 590
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.7569
+      up_axis: x
+      turn_deg: 90.0
+      footprint_mm:
+      - 80.0
+      - 62.09
+      height_mm: 9.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3535
+      up_axis: x
+      footprint_dia_mm: 101.27
+      height_mm: 9.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2416
+      up_axis: y
+      footprint_dia_mm: 80.51
+      height_mm: 62.09
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.7569
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.757x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: h60-magnesium-gearbox-cold-spray-repair.step
+  stl: h60-magnesium-gearbox-cold-spray-repair.stl
+  render: render.png
+section_suggestion: a 50 mm tall slice of the coupon through the repair patch at full size on the T3 plate

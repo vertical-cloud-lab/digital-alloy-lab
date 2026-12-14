@@ -1,0 +1,175 @@
+slug: spacex-merlin-1d-main-oxidizer-valve-body
+part: SpaceX Merlin 1D main oxidizer valve (MOV) body, printed (flown on Falcon 9, January 2014)
+catalog_id: spacex-merlin-1d-main-oxidizer-valve-body
+generated_utc: '2026-12-13T05:49:57Z'
+fidelity:
+  grade: D
+  reason: no dimensions, drawing or openly licensed photo is public; the bore is sized from the Merlin 1D's LOX
+    flow (S3) at a typical line velocity and the rest is a generic flanged ball-valve envelope.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: SpaceX 3D prints oxidizer valve (Falcon 9 / Thaicom 6)
+    org: 3DPrint.com (from SpaceX's 2014-07-31 release)
+    date: '2014'
+    url: https://3dprint.com/10830/spacex-3d-print-oxidizer-valve/
+    license: copyrighted, cited only
+    used_for: 'the part: MOV body of one of nine Merlin 1D engines, printed, flown 2014-01-06, qualified to fly
+      interchangeably with cast parts; photo of the valve body (not reused)'
+  S4:
+    title: SpaceX launches 3D-printed part to space, creates printed engine chamber for crewed spaceflight
+    org: SpaceX
+    date: '2014-07-31'
+    url: https://www.spacex.com/news/2014/07/31/spacex-launches-3d-printed-part-space-creates-printed-engine-chamber-crewed
+    license: copyrighted, cited only (page did not render for the runner)
+    used_for: the MOV body flew on Thaicom 6; printed in under two days against months for a casting; better strength,
+      ductility and fracture resistance than the cast part (as quoted by S1 and Wikipedia)
+  S3:
+    title: Merlin (rocket engine family)
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/SpaceX_Merlin
+    license: CC BY-SA (text, cited)
+    used_for: Merlin 1D sea-level thrust about 845 kN, Isp about 282 s, LOX/RP-1, O/F about 2.36
+dimensions:
+  lox_flow:
+    value: 214.0
+    unit: kg/s
+    source: 'derived: 845 kN / (282 s x 9.81) = 305 kg/s total (S3), times 2.36 / 3.36 for LOX'
+    uncertainty: +-10 %
+  line_velocity:
+    value: 25.0
+    unit: m/s
+    source: 'est.: typical LOX velocity downstream of a pump discharge'
+    uncertainty: 15-30 m/s
+  bore:
+    value: 97.7
+    unit: mm
+    source: 'derived: area = flow / (rho_LOX 1141 kg/m3 x velocity)'
+    uncertainty: +-20 %
+  face_to_face:
+    value: 215.0
+    unit: mm
+    source: 'est.: 2.2 x bore, typical of a flanged ball valve'
+    uncertainty: +-20 %
+  body_od:
+    value: 156.4
+    unit: mm
+    source: 'est.: 1.6 x bore (ball housing, about 13 mm wall over the ball)'
+    uncertainty: +-15 %
+  ball_cavity:
+    value: 131.9
+    unit: mm
+    source: 'est.: 1.35 x bore'
+    uncertainty: +-15 %
+  flange_od:
+    value: 177.7
+    unit: mm
+    source: 'est.: bore + 80 mm'
+    uncertainty: +-15 %
+  flange_t:
+    value: 18.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  flange_bolts:
+    value: 8
+    unit: count
+    source: est.
+    uncertainty: +-4
+  bolt_hole:
+    value: 13.0
+    unit: mm
+    source: 'est.: M12 clearance'
+    uncertainty: +-2
+  actuator_boss_od:
+    value: 72.0
+    unit: mm
+    source: 'est.: shaft boss for the actuator'
+    uncertainty: +-15
+  actuator_boss_h:
+    value: 55.0
+    unit: mm
+    source: 'est.: above the body'
+    uncertainty: +-15
+  shaft_bore:
+    value: 26.0
+    unit: mm
+    source: est.
+    uncertainty: +-6
+  lug_w:
+    value: 30.0
+    unit: mm
+    source: 'est.: mounting lugs to the engine structure'
+    uncertainty: +-10
+  lug_t:
+    value: 14.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  wall_min:
+    value: 6.0
+    unit: mm
+    source: 'est.: minimum wall of the body at the ball cavity'
+    uncertainty: +-2
+plausible_features:
+- 'a ball valve: the MOV''s valve type is not stated in the sources read'
+- all proportions (face to face 2.2 bores, housing 1.6 bores, ball cavity 1.35 bores)
+- flanges, 8 M12 bolts, actuator boss and one mounting lug
+- 'IN718: SpaceX did not name the alloy in the sources read'
+pins_down:
+- LOX flow about 214 kg/s per engine (S3) gives a 98 mm bore at 25 m/s
+- the MOV body is a single printed piece replacing a casting, flown in one of nine Merlin 1D engines on 6 January
+  2014 and qualified to fly interchangeably with cast bodies (S1, S4)
+still_guessed:
+- valve type, bore, every outside dimension
+- the alloy
+model:
+  bbox_mm:
+  - 215.221
+  - 177.81
+  - 222.169
+  volume_mm3: 1938798.4
+  valid_solid: true
+  mass_g_in_original_material: 15878.8
+  mass_g_in_AlSi10Mg: 5176.6
+  stl_triangles: 8009
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0619
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 215.0
+      - 222.02
+      height_mm: 177.59
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0845
+      up_axis: y
+      footprint_dia_mm: 278.9
+      height_mm: 177.59
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0746
+      up_axis: y
+      footprint_dia_mm: 278.9
+      height_mm: 177.59
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0845
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0845x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: spacex-merlin-1d-main-oxidizer-valve-body.step
+  stl: spacex-merlin-1d-main-oxidizer-valve-body.stl
+  render: render.png
+section_suggestion: the flange and neck as a 10 mm-tall slice (about 200 mm across) do not fit; a 0.2x whole body
+  on the T3 plate is the practical print

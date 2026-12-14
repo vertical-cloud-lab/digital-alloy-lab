@@ -1,0 +1,164 @@
+slug: esa-tropomi-mirror-titanium-redesign
+part: ESA / TNO Tropomi mirror redesigned for SLM in Ti-6Al-4V (hollow, lattice windows, three lugs)
+catalog_id: esa-tropomi-mirror-titanium-redesign
+generated_utc: '2026-12-13T06:47:58Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; the envelope is scaled from the stated mass of the solid aluminum original
+    (S1) and the proportions in S1's images, and the wall chosen so the model weighs near the stated 127.7 g; the
+    layout (hollow body, four lattice windows per side, three lugs) follows the photos.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Mirror, mirror: testing 3D printing for space'
+    org: ESA
+    date: '2014-10-07'
+    url: https://www.esa.int/articles/mirror-mirror-testing-3d-printing-for-space
+    license: copyrighted, cited only
+    used_for: 'text: ESA with TNO redesigned a Tropomi mirror for SLM in titanium; original aluminum 284.6 g with
+      NiP coating; printed 127.7 g, 54 % lighter, no loss of optical performance; images ''Tropomi mirror test redesign
+      using AM'' and ''Reworking Tropomi mirror'' (Al 6061 original 284.6 g, CAD 129.7 g, SLM Ti6Al4V 127.7 g, first
+      eigenfrequency about 2100 Hz for both)'
+dimensions:
+  mass_original:
+    value: 284.6
+    unit: g
+    source: S1 (stated, Al 6061)
+    uncertainty: +-0
+  mass_am:
+    value: 127.7
+    unit: g
+    source: S1 (stated, SLM Ti-6Al-4V)
+    uncertainty: +-0
+  length:
+    value: 126.0
+    unit: mm
+    source: 'est.: original Al block about 3 x 0.55 x 1 of its width (S1 image) at about 85 % fill holds 284.6 g
+      / 2.70 g/cm3 = 105 cm3, giving a width of 42 mm'
+    uncertainty: +-15 %
+  width:
+    value: 42.0
+    unit: mm
+    source: 'est.: as above'
+    uncertainty: +-15 %
+  height:
+    value: 23.0
+    unit: mm
+    source: 'est.: as above'
+    uncertainty: +-15 %
+  corner_r:
+    value: 12.0
+    unit: mm
+    source: 'S1 photos: well-rounded plan corners (scaled)'
+    uncertainty: +-5
+  wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: shell wall that brings the model near the stated 127.7 g'
+    uncertainty: +-0.4
+  face_t:
+    value: 3.5
+    unit: mm
+    source: 'est.: thicker optical facesheet under the NiP coating (1.4 mm left at the center of the concave face)'
+    uncertainty: +-1
+  face_radius:
+    value: 1000.0
+    unit: mm
+    source: 'plausible: S1 calls the mirrors ''precisely distorted''; drawn as a concave cylinder'
+    uncertainty: unknown
+  windows_per_side:
+    value: 4
+    unit: count
+    source: 'S1 photos: four elliptical lattice windows on each long side'
+    uncertainty: +-0
+  window_a:
+    value: 24.0
+    unit: mm
+    source: 'S1 photos: window length about 0.19 of the body length (scaled)'
+    uncertainty: +-5
+  window_b:
+    value: 11.0
+    unit: mm
+    source: 'S1 photos: window height about half the side height (scaled)'
+    uncertainty: +-3
+  strut:
+    value: 1.0
+    unit: mm
+    source: 'S1 photos: lattice struts (scaled; drawn as a few bars per window)'
+    uncertainty: +-0.4
+  lug_w:
+    value: 12.0
+    unit: mm
+    source: 'S1 photos: three lugs, one at each end and one on a long side (scaled)'
+    uncertainty: +-4
+  lug_t:
+    value: 4.0
+    unit: mm
+    source: S1 photos (scaled)
+    uncertainty: +-2
+  lug_hole:
+    value: 4.5
+    unit: mm
+    source: 'est.: M4 clearance'
+    uncertainty: +-1
+plausible_features:
+- concave cylindrical face R 1000 mm (the real figure is a precise freeform)
+- lattice drawn as three bars per window
+- lug shape
+pins_down:
+- 'masses: original Al 6061 284.6 g, CAD redesign 129.7 g, SLM Ti-6Al-4V 127.7 g (54 % lighter); first eigenfrequency
+  about 2100 Hz for both; NiP coating; same optical performance (S1)'
+- hollow body with four lattice-filled elliptical windows on each long side and three mounting lugs (S1 images)
+still_guessed:
+- all dimensions (scaled from mass, +-15 %)
+- optical surface shape
+- internal ribs, if any
+model:
+  bbox_mm:
+  - 159.608
+  - 62.169
+  - 23.173
+  volume_mm3: 27143.0
+  valid_solid: true
+  mass_g_in_original_material: 120.2
+  mass_g_in_AlSi10Mg: 72.5
+  stl_triangles: 7280
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4803
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 159.6
+      - 61.9
+      height_mm: 22.9
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2243
+      up_axis: z
+      footprint_dia_mm: 159.6
+      height_mm: 22.9
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1303
+      up_axis: z
+      footprint_dia_mm: 159.6
+      height_mm: 22.9
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4803
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.48x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: esa-tropomi-mirror-titanium-redesign.step
+  stl: esa-tropomi-mirror-titanium-redesign.stl
+  render: render.png
+section_suggestion: a 40 mm long slice of the mirror (one lattice window each side, 42 x 23 mm section) standing
+  on end on the D40 plate, cut to 15 mm

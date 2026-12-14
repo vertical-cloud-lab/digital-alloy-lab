@@ -1,0 +1,181 @@
+slug: nasa-3d-printed-lh2-turbopump
+part: NASA MSFC 3-D printed liquid hydrogen turbopump (AMDE fuel pump, 2015)
+catalog_id: nasa-3d-printed-lh2-turbopump
+generated_utc: '2026-12-13T05:06:45Z'
+fidelity:
+  grade: D
+  reason: 'envelope and topology only: the housing stack''s proportions come from a NASA test-stand photo (S3) and
+    render (S2), scaled from an assumed 4.5 in inlet line (+-25 %); the rotor is plausible.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (selective laser melting at four suppliers)
+material: IN718
+sources:
+  S1:
+    title: Successful NASA Rocket Fuel Pump Tests Pave Way for 3-D Printed Demonstrator Engine
+    org: NASA MSFC
+    date: '2015-08-26'
+    url: https://www.nasa.gov/technology/manufacturing-materials-3-d-printing/successful-nasa-rocket-fuel-pump-tests-pave-way-for-3-d-printed-demonstrator-engine/
+    license: US-gov public domain
+    used_for: 90,000 rpm, more than 2,000 hp, 1,200 gal/min LH2, 15 tests, 45 % fewer parts, selective laser melting
+      at four suppliers
+  S2:
+    title: 3-D Printed Turbopump, Heart of An Engine (infographic, pump-infographic3.jpg)
+    org: NASA MSFC
+    date: '2015'
+    url: https://www.nasa.gov/wp-content/uploads/2015/08/pump-infographic3.jpg
+    license: US-gov public domain (committed, downsized)
+    used_for: 'CAD render of the housing stack: axial inlet with flange, bolted drum sections, square turbine manifold
+      flange; maximum 95,000 rpm'
+  S3:
+    title: Engineers prepare a 3-D printed turbopump for a test (photo 06192015-027)
+    org: NASA MSFC (David Olive)
+    date: '2015-06-19'
+    url: https://www.nasa.gov/wp-content/uploads/2015/09/06192015-027.jpg
+    license: US-gov public domain (committed, cropped and downsized)
+    used_for: 'the pump on the stand: drum, end flanges, two bolt rows, a small down pipe and the large line at
+      one end; all sizes scaled from that line, taken as 4.5 in'
+  S4:
+    title: Application of Additively Manufactured Components in Rocket Engine Turbopumps (JANNAF abstract)
+    org: NASA MSFC (Calvert, Hanks, Schmauch, Delessio)
+    date: 2015-06
+    url: https://ntrs.nasa.gov/citations/20150016257
+    license: US-gov public domain
+    used_for: 90,000 rpm LH2 turbopump with 90 % of its parts additively made
+  S5:
+    title: Testing of Selective Laser Melting Turbomachinery Applicable to Exploration Upper Stage
+    org: NASA MSFC
+    date: '2015'
+    url: https://ntrs.nasa.gov/citations/20160008006
+    license: US-gov public domain
+    used_for: an SLM Ti-6Al-4V hydrogen-pump impeller sized for upper-stage needs, spin-tested to 147,600 rpm without
+      failing
+dimensions:
+  inlet_line_od:
+    value: 114.3
+    unit: mm
+    source: 'est.: the large line at the pump''s end in S3 read as 4.5 in; 1,200 gal/min (S1) at about 10 m/s needs
+      about a 100 mm bore'
+    uncertainty: +-25 %
+    note: sets the S3 photo scale (0.367 mm/px)
+  drum_od:
+    value: 217.20675241157556
+    unit: mm
+    source: S3, foil-wrapped drum 591 px tall
+    uncertainty: +-25 %
+  stack_len:
+    value: 284.0961414790997
+    unit: mm
+    source: S3, end flange to end flange 773 px
+    uncertainty: +-25 %
+  end_flange_od:
+    value: 184.6257395498392
+    unit: mm
+    source: S3, the near end flange about 0.85 x the drum
+    uncertainty: +-25 %
+  discharge_od:
+    value: 57.15
+    unit: mm
+    source: S3, the small down pipe about half the large line
+    uncertainty: +-30 %
+  inlet_bore:
+    value: 100.0
+    unit: mm
+    source: 'est.: 1,200 gal/min (S1) at about 10 m/s'
+    uncertainty: +-15 mm
+  impeller_tip:
+    value: 110.0
+    unit: mm
+    source: 'est.: 90,000 rpm (S1) at a 520 m/s tip speed typical of titanium LH2 impellers'
+    uncertainty: +-20 mm
+  turbine_dia:
+    value: 150.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  flange_bolts:
+    value: 16
+    unit: count
+    source: S3, about 8 bolts visible per half ring
+    uncertainty: +-4
+  bolt_hole:
+    value: 10.325
+    unit: mm
+    source: S3, bolt heads about 14 mm across (3/8 in bolts, est.)
+    uncertainty: +-2 mm
+  blade_thk:
+    value: 1.5
+    unit: mm
+    source: plausible impeller/inducer blade, not published
+    uncertainty: unknown
+plausible_features:
+- the split of the stack into pump, bearing and turbine sections and their diameters
+- 'the rotor: inducer with three straight blades, an 8-blade shrouded impeller of 110 mm tip, a 150 mm turbine disk
+  with 24 blades (no published geometry)'
+- the square turbine-manifold flange and the down-pointing discharge (S2 and S3 show them, positions simplified)
+- IN718 for the housings (S1 names SLM, not the alloys)
+pins_down:
+- 'operating point: above 90,000 rpm (95,000 maximum in S2), more than 2,000 hp, 1,200 gal/min of LH2 (S1, S2)'
+- 'topology: a single-shaft pump with an axial inlet, a radial discharge, a bolted bearing section and a turbine
+  with a radial manifold (S2, S3)'
+- 'size class: a drum about 220 mm across and about 285 mm long between end flanges (S3, +-25 %)'
+still_guessed:
+- absolute scale (hinges on the inlet line being 4.5 in)
+- all internal geometry
+- which printed parts are in which alloy (S5's development impeller was Ti-6Al-4V)
+model:
+  bbox_mm:
+  - 284.609
+  - 241.883
+  - 254.286
+  volume_mm3: 7371294.6
+  valid_solid: true
+  mass_g_in_original_material: 60370.9
+  mass_g_in_AlSi10Mg: 19681.4
+  stl_triangles: 11100
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0456
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 284.1
+      - 254.08
+      height_mm: 241.21
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0622
+      up_axis: y
+      footprint_dia_mm: 347.73
+      height_mm: 241.21
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0598
+      up_axis: y
+      footprint_dia_mm: 347.73
+      height_mm: 241.21
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0622
+  fine_features:
+  - 'smallest wall 0.0933 mm at 0.0622 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.373 mm at 0.0622 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0622x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-3d-printed-lh2-turbopump.step
+  stl: nasa-3d-printed-lh2-turbopump.stl
+  render: render.png
+section_suggestion: the shrouded impeller alone (110 mm tip) at 0.33x on the D40 plate, or a full-size 11 mm slice
+  of an impeller passage sector on the T3 plate
+committed_images:
+- file: ref-nasa-msfc-06192015-027-crop.jpg
+  source: S3
+  license: NASA photo, public domain
+  shows: the printed turbopump on the MSFC test stand (cropped from photo 06192015-027)
+- file: ref-nasa-msfc-pump-infographic.jpg
+  source: S2
+  license: NASA infographic, public domain
+  shows: NASA MSFC infographic with a CAD render of the turbopump and its operating numbers
