@@ -2,7 +2,7 @@ key,value,unit,source
 # Stitch tolerance (what the budget is judged against),,,
 tol_target_um,10,um,"Rindler 2022 (Alloy 718 stitch zones; thesis, via edison/moving-optics-lpbf/answer.md section 5): no flaws at 10 um of added contour-hatch offset, and keeping lasers aligned to about 10 um is 'difficult and costly'"
 tol_onset_um,60,um,"Rindler 2022 (same): about 5 flaws at 60 um of added offset, then a rapid rise"
-tol_gap_um,150,um,"Marquez et al. 2024, SFF (https://utw10945.utweb.utexas.edu/sites/default/files/2024/108%20The%20Effects%20of%20Laser%20Misalignments%20in%20Multi-La.pdf): a 150 um gap between two lasers on a Concept Laser M2 raised IN718 porosity to 0.236 %; 150-200 um of shear or overlap gave 'insignificant differences in porosity'"
+tol_gap_um,150,um,"Marquez et al. 2024, SFF (https://utw10945.utweb.utexas.edu/sites/default/files/2024/108%20The%20Effects%20of%20Laser%20Misalignments%20in%20Multi-La.pdf): on a two-laser Concept Laser M2, a 150 um gap raised the porosity of angled IN718 walls from 0.023 % (one laser) to 0.236 %; 150-200 um of shear or overlap gave 0.07-0.10 % in angled walls and 0.01-0.06 % in vertical ones (0.049 % with one laser)"
 # Floor vibration (rms velocity per 1/3-octave band; the FEA used 100 um/s),,,
 floor_fea_um_s,100,um/s,gantry_modal.py (floor_response): the level the FEA results are given for
 floor_quiet_um_s,100,um/s,"ISO operating-theater curve, 101.6 um/s (Newport, https://www.newport.com/t/environmental-vibration-criteria)"

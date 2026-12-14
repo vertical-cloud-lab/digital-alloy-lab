@@ -137,26 +137,22 @@ def budget(V, fea, cfg):
 
 
 CONFIGS = [
-    dict(id="G0", label="Gantry as first drawn: 2 m steel bridge 1.4 m up, 8 heads, office floor, calibrated once per 8 h, "
-         "scale not mapped, no temperature control", kind="gantry", span=2.0, z=1.4, mat="steel", heads=8,
-         floor="floor_office_um_s", fiducials=False, controlled=False, mapped=False),
+    dict(id="G0", label="Gantry as first drawn: 2 m steel bridge 1.4 m above the carriages (Z on the gantry), 8 heads, "
+         "calibrated once per 8 h, scale not mapped, no temperature control", kind="gantry", span=2.0, z=1.4,
+         mat="steel", heads=8, fiducials=False, controlled=False, mapped=False),
     dict(id="G1", label="G0 with a fiducial fix every pass, a mapped scale and a conditioned enclosure",
-         kind="gantry", span=2.0, z=1.4, mat="steel", heads=8, floor="floor_office_um_s", fiducials=True,
-         controlled=True, mapped=True),
-    dict(id="G2", label="G1 with the bridge 0.6 m up, on a quiet floor (an isolated slab)",
-         kind="gantry", span=2.0, z=0.6, mat="steel", heads=8, floor="floor_quiet_um_s", fiducials=True,
-         controlled=True, mapped=True),
-    dict(id="G3", label="G1 (tall bridge, office floor) with active galvo correction of measured head-to-bed vibration",
-         kind="gantry", span=2.0, z=1.4, mat="steel", heads=8, floor="floor_office_um_s", fiducials=True,
-         controlled=True, mapped=True, active=True),
-    dict(id="G4", label="CFRP bridge 0.6 m up on a quiet floor, conditioned, but no fiducials (calibrated once per 8 h)",
-         kind="gantry", span=2.0, z=0.6, mat="cfrp", heads=8, floor="floor_quiet_um_s", fiducials=False,
-         controlled=True, mapped=True),
-    dict(id="F0", label="Fixed galvo array on a stiff frame, office floor, water-cooled scanners, calibrated once per build",
-         kind="fixed", floor="floor_office_um_s", fiducials=False, controlled=True, mapped=True),
-    dict(id="F1", label="F0 with a fiducial fix every 5 min",
-         kind="fixed", floor="floor_office_um_s", fiducials=True, controlled=True, mapped=True),
+         kind="gantry", span=2.0, z=1.4, mat="steel", heads=8, fiducials=True, controlled=True, mapped=True),
+    dict(id="G2", label="G1 with the bridge 0.6 m above the carriages (Z moved to the bed)",
+         kind="gantry", span=2.0, z=0.6, mat="steel", heads=8, fiducials=True, controlled=True, mapped=True),
+    dict(id="G3", label="G1 (tall bridge) with active galvo correction of measured head-to-bed vibration",
+         kind="gantry", span=2.0, z=1.4, mat="steel", heads=8, fiducials=True, controlled=True, mapped=True, active=True),
+    dict(id="G4", label="CFRP bridge 0.6 m up, conditioned, but no fiducials (calibrated once per 8 h)",
+         kind="gantry", span=2.0, z=0.6, mat="cfrp", heads=8, fiducials=False, controlled=True, mapped=True),
+    dict(id="F0", label="Fixed galvo array on a stiff frame (one mode at 80 Hz), water-cooled scanners, calibrated once per build",
+         kind="fixed", fiducials=False, controlled=True, mapped=True),
+    dict(id="F1", label="F0 with a fiducial fix every 5 min", kind="fixed", fiducials=True, controlled=True, mapped=True),
 ]
+FLOORS = (("office", "floor_office_um_s"), ("quiet", "floor_quiet_um_s"))
 
 
 def floor_sweep(V, fea):
@@ -176,57 +172,72 @@ def floor_sweep(V, fea):
 
 
 def figure(V, results, levels, sweep, path):
+    """Two panels. Colors: the dataviz skill's validated categorical palette (light), slots 1-4 in order; text in
+    text inks; thresholds as neutral dashed lines, labeled directly. The data are in motion_budget.md."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    groups = [("fast", ["floor vibration", "X drive ripple", "leveler drag", "on-the-fly timing", "speed changes",
-                        "galvo repeatability"], "#3b6ea8"),
-              ("slow", ["galvo thermal drift", "galvo long-term drift", "bridge bow (gradient)", "bridge growth vs bed",
-                        "plate growth"], "#d08c2e"),
-              ("static", ["X scale", "Abbe (pitch, yaw)"], "#7a7a7a"),
-              ("fiducial", ["fiducial fix"], "#5a9e5a")]
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8), gridspec_kw=dict(width_ratios=[1.25, 1]))
+    TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
+    groups = [("fast (vibration, ripple, drag, timing, galvo noise)",
+               ["floor vibration", "X drive ripple", "leveler drag", "on-the-fly timing", "speed changes",
+                "galvo repeatability"], "#257de0"),
+              ("slow (galvo drift, bridge and plate heat)",
+               ["galvo thermal drift", "galvo long-term drift", "bridge bow (gradient)", "bridge growth vs bed",
+                "plate growth"], "#f47230"),
+              ("static (scale, Abbe)", ["X scale", "Abbe (pitch, yaw)"], "#00b894"),
+              ("fiducial fix", ["fiducial fix"], "#f2a600")]
+    plt.rcParams.update({"font.size": 9, "text.color": TEXT, "axes.labelcolor": TEXT, "xtick.color": TEXT2,
+                         "ytick.color": TEXT2, "axes.edgecolor": TEXT2})
+    fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.6), gridspec_kw=dict(width_ratios=[1.3, 1]))
     ax = axes[0]
     ids = [r["id"] for r in results]
     for i, r in enumerate(results):
-        left = 0.0
-        # contributions to the 2 sigma mismatch, split in proportion to each group's share of the variance
         var = {g: sum(r["terms"].get(k, 0.0) ** 2 for k in keys) for g, keys, _ in groups}
         tot = sum(var.values())
+        left = 0.0
         for g, _, col in groups:
             w = r["mismatch_2sigma_um"] * var[g] / tot if tot else 0
-            ax.barh(i, w, left=left, color=col, edgecolor="white", linewidth=0.6,
+            ax.barh(i, w, left=left, height=0.62, color=col, edgecolor="white", linewidth=1.5,
                     label=g if i == 0 else None)
             left += w
-        ax.text(left + 1.5, i, f"{r['mismatch_2sigma_um']:.0f} um", va="center", fontsize=9)
-    ax.axvline(V["tol_target_um"], color="#2b2b2b", lw=1, ls="--")
-    ax.axvline(V["tol_onset_um"], color="#b03030", lw=1, ls="--")
-    ax.text(V["tol_target_um"], len(ids) - 0.35, " 10 um: no flaws", fontsize=8, va="bottom")
-    ax.text(V["tol_onset_um"], len(ids) - 0.35, " 60 um: flaws start", fontsize=8, va="bottom", color="#b03030")
+        q = r["quiet"]["mismatch_2sigma_um"]
+        ax.plot([q], [i], marker="D", color=TEXT, ms=5, ls="none", label="total on a quiet floor" if i == 0 else None)
+        ax.text(max(left, q) + 2, i, f"{r['mismatch_2sigma_um']:.0f} um (quiet floor {q:.0f})", va="center",
+                fontsize=8.5, color=TEXT)
+    for x, txt, ls in ((V["tol_target_um"], "10 um: no flaws", "--"), (V["tol_onset_um"], "60 um: flaws start", ":")):
+        ax.axvline(x, color=TEXT, lw=1, ls=ls)
+        ax.text(x + 1, -0.75, txt, fontsize=8, color=TEXT, va="bottom")
     ax.set_yticks(range(len(ids)), ids)
-    ax.invert_yaxis()
-    ax.set_xlabel("stitch mismatch, 95 % (um); bar split by each group's share of the variance")
-    ax.set_title("Stitch error budget by set-up", fontsize=11, loc="left")
-    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.set_ylim(len(ids) - 0.4, -1.1)
+    ax.set_xlim(0, max(r["mismatch_2sigma_um"] for r in results) * 1.45)
+    ax.set_xlabel("stitch mismatch, 95 % (um), office floor; each bar split by share of variance")
+    ax.set_title("Stitch error budget by set-up (motion_budget.md has the terms)", fontsize=10, loc="left", color=TEXT)
+    ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0.0, -0.13), ncol=3)
+    ax.grid(axis="x", color=GRID, lw=0.8)
+    ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
     ax = axes[1]
-    cols = {0.3: "#5a9e5a", 0.6: "#3b6ea8", 1.4: "#b03030"}
+    cols = {0.3: "#257de0", 0.6: "#f47230", 1.4: "#00b894"}
     for z, vals in sweep.items():
-        ax.plot(levels, vals, color=cols[z], lw=1.8)
-        ax.text(levels[-1] * 1.03, vals[-1], f"bridge {z} m up", color=cols[z], fontsize=8, va="center")
-    for key, name in (("floor_quiet_um_s", "operating\ntheater"), ("floor_office_um_s", "office"),
-                      ("floor_workshop_um_s", "workshop")):
-        ax.axvline(V[key], color="#c8c8c8", lw=0.8)
-        ax.text(V[key], ax.get_ylim()[1] if False else 1.5, name, fontsize=7, ha="center", color="#6b6b6b")
-    ax.axhline(V["tol_target_um"], color="#2b2b2b", lw=1, ls="--")
-    ax.axhline(V["tol_onset_um"], color="#b03030", lw=1, ls="--")
+        ax.plot(levels, vals, color=cols[z], lw=2)
+        ax.text(levels[-1] * 1.05, vals[-1], f"bridge {z} m up", color=TEXT, fontsize=8.5, va="center")
+    for key, name in (("floor_quiet_um_s", "ISO operating\ntheater"), ("floor_office_um_s", "ISO office"),
+                      ("floor_workshop_um_s", "ISO workshop")):
+        ax.axvline(V[key], color=GRID, lw=1.2)
+        ax.text(V[key], 3.2, name, fontsize=7.5, ha="center", color=TEXT2)
+    for y, txt, ls, k in ((V["tol_target_um"], "10 um: no flaws", "--", 0.86), (V["tol_onset_um"], "60 um: flaws start", ":", 1.06)):
+        ax.axhline(y, color=TEXT, lw=1, ls=ls)
+        ax.text(levels[0] * 1.05, y * k, txt, fontsize=8, color=TEXT)
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlim(levels[0], levels[-1] * 2.2)
-    ax.set_xlabel("floor vibration, rms per 1/3-octave band (um/s)")
+    ax.set_xlim(levels[0], levels[-1] * 2.6)
+    ax.set_ylim(3, 300)
+    ax.set_xlabel("floor vibration, rms velocity per 1/3-octave band (um/s)")
     ax.set_ylabel("stitch mismatch, 95 % (um)")
-    ax.set_title("Steel bridge, fiducials every pass: floor and height", fontsize=11, loc="left")
+    ax.set_title("2 m steel bridge, fiducial fix every pass", fontsize=10, loc="left", color=TEXT)
+    ax.grid(color=GRID, lw=0.6, which="major")
+    ax.set_axisbelow(True)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(path, dpi=110)
@@ -239,10 +250,13 @@ def main():
     fea = json.load(open(OUT / "gantry_modal.json"))
     results = []
     for cfg in CONFIGS:
-        b = budget(V, fea, cfg)
-        b.update(id=cfg["id"], label=cfg["label"], config={k: v for k, v in cfg.items() if k not in ("id", "label")})
+        b = budget(V, fea, dict(cfg, floor="floor_office_um_s"))
+        q = budget(V, fea, dict(cfg, floor="floor_quiet_um_s"))
+        b.update(id=cfg["id"], label=cfg["label"], config={k: v for k, v in cfg.items() if k not in ("id", "label")},
+                 quiet=q)
         results.append(b)
-        print(f"{cfg['id']}: 2 sigma mismatch {b['mismatch_2sigma_um']:6.1f} um  (1 sigma per exposure {b['one_sigma_um']} um)")
+        print(f"{cfg['id']}: 2 sigma mismatch, office floor {b['mismatch_2sigma_um']:6.1f} um, quiet floor "
+              f"{q['mismatch_2sigma_um']:6.1f} um")
     levels, sweep = floor_sweep(V, fea)
     active = {f: round(2 * math.sin(math.pi * f * V["active_delay_ms"] * 1e-3), 3) for f in (15, 40, 80)}
     json.dump({"inputs": V, "sources": S, "results": results,
@@ -253,7 +267,7 @@ def main():
     figure(V, results, levels, sweep, OUT / "fig_motion_budget.png")
     # markdown
     keys = list(dict.fromkeys(k for r in results for k in r["terms"]))
-    hdr = "| term (1 sigma per exposure, um) | kind | " + " | ".join(r["id"] for r in results) + " |"
+    hdr = "| term (1 sigma per exposure, um; office floor) | kind | " + " | ".join(r["id"] for r in results) + " |"
     lines = ["Set-ups:", ""] + [f"- **{r['id']}**: {r['label']}" for r in results] + ["", hdr,
              "|---|---|" + "---|" * len(results)]
     for k in keys:
@@ -261,7 +275,8 @@ def main():
         lines.append(f"| {k} | {kind} | " + " | ".join(
             (f"{r['terms'][k]:.2f}" if k in r["terms"] else "-") for r in results) + " |")
     lines.append("| **1 sigma per exposure** | | " + " | ".join(f"**{r['one_sigma_um']:.1f}**" for r in results) + " |")
-    lines.append("| **stitch mismatch, 2 sigma** | | " + " | ".join(f"**{r['mismatch_2sigma_um']:.0f}**" for r in results) + " |")
+    lines.append("| **stitch mismatch, 2 sigma, office floor (400 um/s)** | | " + " | ".join(f"**{r['mismatch_2sigma_um']:.0f}**" for r in results) + " |")
+    lines.append("| **stitch mismatch, 2 sigma, quiet floor (100 um/s)** | | " + " | ".join(f"**{r['quiet']['mismatch_2sigma_um']:.0f}**" for r in results) + " |")
     lines.append("| first mode (Hz) | | " + " | ".join(f"{r['f1_hz']:.0f}" for r in results) + " |")
     lines.append("| turn deflection / settle to 1 um (um / s) | | " + " | ".join(
         (f"{r['turn_deflection_um']:.0f} / {r['settle_s']:.1f}" if r["turn_deflection_um"] is not None else "-")
@@ -271,10 +286,10 @@ def main():
     for fu in (1.0, 3.0, 5.0, 10.0):
         V2 = dict(V)
         V2["fid_um"] = fu
-        sens.append(f"{fu:.0f} um: {budget(V2, fea, CONFIGS[2])['mismatch_2sigma_um']:.0f} um")
-    lines += ["", "G2's 2 sigma mismatch against the fiducial fix (1 sigma): " + ", ".join(sens) + "."]
+        sens.append(f"{fu:.0f} um: {budget(V2, fea, dict(CONFIGS[2], floor='floor_office_um_s'))['mismatch_2sigma_um']:.0f} um")
+    lines += ["", "G2's 2 sigma mismatch (office floor) against the fiducial fix (1 sigma): " + ", ".join(sens) + "."]
     lines += ["", f"Tolerances: {V['tol_target_um']:.0f} um (no flaws), {V['tol_onset_um']:.0f} um (flaws start), "
-              f"{V['tol_gap_um']:.0f} um gap (porosity up 5x). Active-correction residual 2 sin(pi f tau) at "
+              f"{V['tol_gap_um']:.0f} um gap (porosity up tenfold in angled IN718 walls). Active-correction residual 2 sin(pi f tau) at "
               f"tau = {V['active_delay_ms']} ms: " + ", ".join(f"{f} Hz: {v}" for f, v in active.items()) + "."]
     (OUT / "motion_budget.md").write_text("\n".join(lines) + "\n")
     print("wrote", OUT / "motion_budget.md")

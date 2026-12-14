@@ -272,7 +272,45 @@ grade, $24 UHP).
 
 <!-- ALTERNATIVES -->
 
-<!-- DEMO -->
+## 10. A one-module demonstration at FT-1 scale
+
+FT-1 ([`../fast-track/`](../fast-track/README.md)) has the parts that matter: a CW single-mode 1070 nm fiber laser
+(the pick is a used 400 W unit), a galvo and f-theta with a 76 µm spot, an argon box, a 200 °C plate, the lab's
+powder doser and Python control (`ftctl`). Its bed is small (a 112 x 51 mm plate, or Ø40 mm). The cheapest test of
+this concept keeps FT-1's optics and moves the plate under them on one linear axis, which is the same on-the-fly
+problem with the motion on the other side, and needs no moving optics or moving shroud. A second step moves the scan
+head instead.
+
+**What to add** (all estimates until quoted):
+
+1. **One linear axis with a linear encoder** under the scan head, 300-500 mm of travel, moving the plate at 1-50 mm/s.
+   A slot or longer box keeps the argon over it.
+2. **A scan controller that adds the encoder to every command.** FT-1's RTC4 is chosen for its 2003 XY2-100 head;
+   whether its on-the-fly mode takes this axis's encoder has to be checked against SCANLAB's RTC4 manual (section 4.3
+   lists what the current cards do).
+3. **A long plate**, about 300 x 60 mm, with fiducial targets along both edges every 25 mm, and a camera that sees
+   them through or beside the scan lens (FT-1's monitoring camera has 39.5 µm pixels over 160 x 120 mm).
+4. **Local powder:** the lab's line-tube doser ahead of the field, a small leveling roller, and printed containment
+   walls; weigh each dose.
+5. **A line profilometer** (or the camera with raking light) between the leveler and the field.
+6. **A small recirculating shroud** over the field, with an O₂ sensor at the plate.
+
+**What to measure, in order:**
+
+| test | what it answers | pass mark (from this study) |
+|---|---|---|
+| Mark crosses on a coated plate at 0, 1, 5, 10 and 50 mm/s, measure them under a microscope | on-the-fly placement error against speed | under 5 µm, flat with speed (budget: timing jitter under 0.1 µm at 10 mm/s) |
+| Build AlSi10Mg (FT-1's alloy) coupons across a seam lased from two plate positions, with designed offsets of 0, ±10, ±30, ±60 and ±150 µm; section them, or CT them | the stitch tolerance on our own process, to replace Rindler's and Marquez's numbers | no flaws at the offsets the budget predicts (11-16 µm at 95 %) |
+| Run 8 h with a fiducial fix every few minutes, logging scan-head and frame temperatures | the drift the fiducials must remove, against the budget's galvo and thermal terms | residuals after each fix under the fix's own 3 µm (estimate) |
+| Dose and level strips inside printed walls, weighing every dose and mapping every layer | packing and layer height from the dose and the height map, against the doser-line DEM | packing to ±0.02, height to ±5 µm (estimates) |
+| Seed defects (a short feed, a streak, a raised particle) and run the check-before-lase step | whether the check catches what matters before the laser does | all seeded defects found, under 2 % false alarms (estimate) |
+| Move the shroud, or the plate under it, at working speed | O₂ at the melt and spatter cleared under a moving local hood | at or under the box's own O₂ reading |
+
+**What it costs and how long:** one precision axis, one line profilometer and a scan-controller upgrade are the main
+purchases. The rest is FT-1's. That is a small fraction of FT-1's own budget (estimate), and the six tests above are
+a few weeks of machine time once FT-1 prints (estimate). The results are also ENABLE.01.27A's Phase I item 5
+(metrology, microstructure and properties on an exemplar section) at coupon scale.
+
 
 <!-- DONE -->
 

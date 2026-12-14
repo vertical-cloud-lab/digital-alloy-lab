@@ -50,7 +50,7 @@
  "sources": {
   "tol_target_um": "Rindler 2022 (Alloy 718 stitch zones; thesis, via edison/moving-optics-lpbf/answer.md section 5): no flaws at 10 um of added contour-hatch offset, and keeping lasers aligned to about 10 um is 'difficult and costly'",
   "tol_onset_um": "Rindler 2022 (same): about 5 flaws at 60 um of added offset, then a rapid rise",
-  "tol_gap_um": "Marquez et al. 2024, SFF (https://utw10945.utweb.utexas.edu/sites/default/files/2024/108%20The%20Effects%20of%20Laser%20Misalignments%20in%20Multi-La.pdf): a 150 um gap between two lasers on a Concept Laser M2 raised IN718 porosity to 0.236 %; 150-200 um of shear or overlap gave 'insignificant differences in porosity'",
+  "tol_gap_um": "Marquez et al. 2024, SFF (https://utw10945.utweb.utexas.edu/sites/default/files/2024/108%20The%20Effects%20of%20Laser%20Misalignments%20in%20Multi-La.pdf): on a two-laser Concept Laser M2, a 150 um gap raised the porosity of angled IN718 walls from 0.023 % (one laser) to 0.236 %; 150-200 um of shear or overlap gave 0.07-0.10 % in angled walls and 0.01-0.06 % in vertical ones (0.049 % with one laser)",
   "floor_fea_um_s": "gantry_modal.py (floor_response): the level the FEA results are given for",
   "floor_quiet_um_s": "ISO operating-theater curve, 101.6 um/s (Newport, https://www.newport.com/t/environmental-vibration-criteria)",
   "floor_office_um_s": "ISO office curve, 406.4 um/s (same page)",
@@ -133,17 +133,53 @@
    "turn_deflection_um": 21.7,
    "settle_s": 1.6,
    "id": "G0",
-   "label": "Gantry as first drawn: 2 m steel bridge 1.4 m up, 8 heads, office floor, calibrated once per 8 h, scale not mapped, no temperature control",
+   "label": "Gantry as first drawn: 2 m steel bridge 1.4 m above the carriages (Z on the gantry), 8 heads, calibrated once per 8 h, scale not mapped, no temperature control",
    "config": {
     "kind": "gantry",
     "span": 2.0,
     "z": 1.4,
     "mat": "steel",
     "heads": 8,
-    "floor": "floor_office_um_s",
     "fiducials": false,
     "controlled": false,
     "mapped": false
+   },
+   "quiet": {
+    "terms": {
+     "floor vibration": 6.72,
+     "X drive ripple": 1.99,
+     "leveler drag": 0.5,
+     "on-the-fly timing": 0.06,
+     "speed changes": 0.11,
+     "galvo repeatability": 1.1,
+     "galvo thermal drift": 15.3,
+     "galvo long-term drift": 19.05,
+     "bridge bow (gradient)": 9.64,
+     "bridge growth vs bed": 6.75,
+     "X scale": 1.15,
+     "Abbe (pitch, yaw)": 1.15,
+     "plate growth": 7.51
+    },
+    "kinds": {
+     "floor vibration": "fast",
+     "X drive ripple": "fast",
+     "leveler drag": "fast",
+     "on-the-fly timing": "fast",
+     "speed changes": "fast",
+     "galvo repeatability": "fast",
+     "galvo thermal drift": "slow",
+     "galvo long-term drift": "slow",
+     "bridge bow (gradient)": "slow",
+     "bridge growth vs bed": "slow",
+     "X scale": "static",
+     "Abbe (pitch, yaw)": "static",
+     "plate growth": "slow"
+    },
+    "one_sigma_um": 29.07,
+    "mismatch_2sigma_um": 82.2,
+    "f1_hz": 15.28,
+    "turn_deflection_um": 21.7,
+    "settle_s": 1.6
    }
   },
   {
@@ -192,15 +228,53 @@
     "z": 1.4,
     "mat": "steel",
     "heads": 8,
-    "floor": "floor_office_um_s",
     "fiducials": true,
     "controlled": true,
     "mapped": true
+   },
+   "quiet": {
+    "terms": {
+     "floor vibration": 6.72,
+     "X drive ripple": 1.99,
+     "leveler drag": 0.5,
+     "on-the-fly timing": 0.06,
+     "speed changes": 0.11,
+     "galvo repeatability": 1.1,
+     "galvo thermal drift": 0.32,
+     "galvo long-term drift": 0.2,
+     "bridge bow (gradient)": 0.16,
+     "bridge growth vs bed": 0.11,
+     "X scale": 1.0,
+     "Abbe (pitch, yaw)": 1.0,
+     "plate growth": 1.5,
+     "fiducial fix": 3.0
+    },
+    "kinds": {
+     "floor vibration": "fast",
+     "X drive ripple": "fast",
+     "leveler drag": "fast",
+     "on-the-fly timing": "fast",
+     "speed changes": "fast",
+     "galvo repeatability": "fast",
+     "galvo thermal drift": "slow",
+     "galvo long-term drift": "slow",
+     "bridge bow (gradient)": "slow",
+     "bridge growth vs bed": "slow",
+     "X scale": "static",
+     "Abbe (pitch, yaw)": "static",
+     "plate growth": "slow",
+     "fiducial fix": "fiducial"
+    },
+    "one_sigma_um": 8.0,
+    "mismatch_2sigma_um": 22.6,
+    "f1_hz": 15.28,
+    "turn_deflection_um": 21.7,
+    "settle_s": 1.6
    }
   },
   {
    "terms": {
-    "floor vibration": 0.99,
+    "floor vibration": 3.96,
     "X drive ripple": 0.37,
     "leveler drag": 0.5,
     "on-the-fly timing": 0.06,
@@ -231,23 +305,61 @@
     "plate growth": "slow",
     "fiducial fix": "fiducial"
    },
-   "one_sigma_um": 4.0,
-   "mismatch_2sigma_um": 11.3,
+   "one_sigma_um": 5.54,
+   "mismatch_2sigma_um": 15.7,
    "f1_hz": 39.23,
    "turn_deflection_um": 3.3,
    "settle_s": 0.24,
    "id": "G2",
-   "label": "G1 with the bridge 0.6 m up, on a quiet floor (an isolated slab)",
+   "label": "G1 with the bridge 0.6 m above the carriages (Z moved to the bed)",
    "config": {
     "kind": "gantry",
     "span": 2.0,
     "z": 0.6,
     "mat": "steel",
     "heads": 8,
-    "floor": "floor_quiet_um_s",
     "fiducials": true,
     "controlled": true,
     "mapped": true
+   },
+   "quiet": {
+    "terms": {
+     "floor vibration": 0.99,
+     "X drive ripple": 0.37,
+     "leveler drag": 0.5,
+     "on-the-fly timing": 0.06,
+     "speed changes": 0.02,
+     "galvo repeatability": 1.1,
+     "galvo thermal drift": 0.32,
+     "galvo long-term drift": 0.2,
+     "bridge bow (gradient)": 0.16,
+     "bridge growth vs bed": 0.11,
+     "X scale": 1.0,
+     "Abbe (pitch, yaw)": 1.0,
+     "plate growth": 1.5,
+     "fiducial fix": 3.0
+    },
+    "kinds": {
+     "floor vibration": "fast",
+     "X drive ripple": "fast",
+     "leveler drag": "fast",
+     "on-the-fly timing": "fast",
+     "speed changes": "fast",
+     "galvo repeatability": "fast",
+     "galvo thermal drift": "slow",
+     "galvo long-term drift": "slow",
+     "bridge bow (gradient)": "slow",
+     "bridge growth vs bed": "slow",
+     "X scale": "static",
+     "Abbe (pitch, yaw)": "static",
+     "plate growth": "slow",
+     "fiducial fix": "fiducial"
+    },
+    "one_sigma_um": 4.0,
+    "mismatch_2sigma_um": 11.3,
+    "f1_hz": 39.23,
+    "turn_deflection_um": 3.3,
+    "settle_s": 0.24
    }
   },
   {
@@ -289,23 +401,61 @@
    "turn_deflection_um": 21.7,
    "settle_s": 1.6,
    "id": "G3",
-   "label": "G1 (tall bridge, office floor) with active galvo correction of measured head-to-bed vibration",
+   "label": "G1 (tall bridge) with active galvo correction of measured head-to-bed vibration",
    "config": {
     "kind": "gantry",
     "span": 2.0,
     "z": 1.4,
     "mat": "steel",
     "heads": 8,
-    "floor": "floor_office_um_s",
     "fiducials": true,
     "controlled": true,
     "mapped": true,
     "active": true
+   },
+   "quiet": {
+    "terms": {
+     "floor vibration": 0.32,
+     "X drive ripple": 1.99,
+     "leveler drag": 0.5,
+     "on-the-fly timing": 0.06,
+     "speed changes": 0.11,
+     "galvo repeatability": 1.1,
+     "galvo thermal drift": 0.32,
+     "galvo long-term drift": 0.2,
+     "bridge bow (gradient)": 0.16,
+     "bridge growth vs bed": 0.11,
+     "X scale": 1.0,
+     "Abbe (pitch, yaw)": 1.0,
+     "plate growth": 1.5,
+     "fiducial fix": 3.0
+    },
+    "kinds": {
+     "floor vibration": "fast",
+     "X drive ripple": "fast",
+     "leveler drag": "fast",
+     "on-the-fly timing": "fast",
+     "speed changes": "fast",
+     "galvo repeatability": "fast",
+     "galvo thermal drift": "slow",
+     "galvo long-term drift": "slow",
+     "bridge bow (gradient)": "slow",
+     "bridge growth vs bed": "slow",
+     "X scale": "static",
+     "Abbe (pitch, yaw)": "static",
+     "plate growth": "slow",
+     "fiducial fix": "fiducial"
+    },
+    "one_sigma_um": 4.36,
+    "mismatch_2sigma_um": 12.3,
+    "f1_hz": 15.28,
+    "turn_deflection_um": 21.7,
+    "settle_s": 1.6
    }
   },
   {
    "terms": {
-    "floor vibration": 2.44,
+    "floor vibration": 9.76,
     "X drive ripple": 0.32,
     "leveler drag": 0.5,
     "on-the-fly timing": 0.06,
@@ -334,23 +484,59 @@
     "Abbe (pitch, yaw)": "static",
     "plate growth": "slow"
    },
-   "one_sigma_um": 21.06,
-   "mismatch_2sigma_um": 59.6,
+   "one_sigma_um": 23.08,
+   "mismatch_2sigma_um": 65.3,
    "f1_hz": 48.06,
    "turn_deflection_um": 2.2,
    "settle_s": 0.13,
    "id": "G4",
-   "label": "CFRP bridge 0.6 m up on a quiet floor, conditioned, but no fiducials (calibrated once per 8 h)",
+   "label": "CFRP bridge 0.6 m up, conditioned, but no fiducials (calibrated once per 8 h)",
    "config": {
     "kind": "gantry",
     "span": 2.0,
     "z": 0.6,
     "mat": "cfrp",
     "heads": 8,
-    "floor": "floor_quiet_um_s",
     "fiducials": false,
     "controlled": true,
     "mapped": true
+   },
+   "quiet": {
+    "terms": {
+     "floor vibration": 2.44,
+     "X drive ripple": 0.32,
+     "leveler drag": 0.5,
+     "on-the-fly timing": 0.06,
+     "speed changes": 0.01,
+     "galvo repeatability": 1.1,
+     "galvo thermal drift": 3.82,
+     "galvo long-term drift": 19.05,
+     "bridge bow (gradient)": 0.08,
+     "bridge growth vs bed": 0.06,
+     "X scale": 1.0,
+     "Abbe (pitch, yaw)": 1.0,
+     "plate growth": 7.51
+    },
+    "kinds": {
+     "floor vibration": "fast",
+     "X drive ripple": "fast",
+     "leveler drag": "fast",
+     "on-the-fly timing": "fast",
+     "speed changes": "fast",
+     "galvo repeatability": "fast",
+     "galvo thermal drift": "slow",
+     "galvo long-term drift": "slow",
+     "bridge bow (gradient)": "slow",
+     "bridge growth vs bed": "slow",
+     "X scale": "static",
+     "Abbe (pitch, yaw)": "static",
+     "plate growth": "slow"
+    },
+    "one_sigma_um": 21.06,
+    "mismatch_2sigma_um": 59.6,
+    "f1_hz": 48.06,
+    "turn_deflection_um": 2.2,
+    "settle_s": 0.13
    }
   },
   {
@@ -374,13 +560,33 @@
    "turn_deflection_um": null,
    "settle_s": null,
    "id": "F0",
-   "label": "Fixed galvo array on a stiff frame, office floor, water-cooled scanners, calibrated once per build",
+   "label": "Fixed galvo array on a stiff frame (one mode at 80 Hz), water-cooled scanners, calibrated once per build",
    "config": {
     "kind": "fixed",
-    "floor": "floor_office_um_s",
     "fiducials": false,
     "controlled": true,
     "mapped": true
+   },
+   "quiet": {
+    "terms": {
+     "floor vibration": 2.54,
+     "galvo repeatability": 1.1,
+     "galvo thermal drift": 3.82,
+     "galvo long-term drift": 19.05,
+     "plate growth": 7.51
+    },
+    "kinds": {
+     "floor vibration": "fast",
+     "galvo repeatability": "fast",
+     "galvo thermal drift": "slow",
+     "galvo long-term drift": "slow",
+     "plate growth": "slow"
+    },
+    "one_sigma_um": 21.02,
+    "mismatch_2sigma_um": 59.4,
+    "f1_hz": 80.0,
+    "turn_deflection_um": null,
+    "settle_s": null
    }
   },
   {
@@ -409,10 +615,32 @@
    "label": "F0 with a fiducial fix every 5 min",
    "config": {
     "kind": "fixed",
-    "floor": "floor_office_um_s",
     "fiducials": true,
     "controlled": true,
     "mapped": true
+   },
+   "quiet": {
+    "terms": {
+     "floor vibration": 2.54,
+     "galvo repeatability": 1.1,
+     "galvo thermal drift": 0.32,
+     "galvo long-term drift": 0.2,
+     "plate growth": 1.5,
+     "fiducial fix": 3.0
+    },
+    "kinds": {
+     "floor vibration": "fast",
+     "galvo repeatability": "fast",
+     "galvo thermal drift": "slow",
+     "galvo long-term drift": "slow",
+     "plate growth": "slow",
+     "fiducial fix": "fiducial"
+    },
+    "one_sigma_um": 4.37,
+    "mismatch_2sigma_um": 12.4,
+    "f1_hz": 80.0,
+    "turn_deflection_um": null,
+    "settle_s": null
    }
   }
  ],
