@@ -188,13 +188,13 @@
  },
  "cap_mass": {
   "cap_body_petg_g": 8.52,
-  "carrier_petg_g": 0.17,
+  "carrier_petg_g": 0.23,
   "steel_disc_g": 3.95,
   "reference_g_assumed": 0.3,
   "pt_coil_g": 0.1,
   "pogo_pins_g_assumed": 0.2,
   "hold_steel_g": 0.22,
-  "total_g": 13.46,
+  "total_g": 13.51,
   "oring_cap_body_petg_g": 8.25
  },
  "oring_cap_pull_margin_available_over_needed": {
@@ -216,7 +216,7 @@
   "disc_1.0mm_gap_0.00mm": {
    "nominal_mu0.4_breakaway1.5": 1.03,
    "worst_mu0.6_breakaway2_max_squeeze": 0.27,
-   "best_mu0.2_min_squeeze": 9.5
+   "best_mu0.2_min_squeeze": 9.49
   },
   "disc_1.0mm_gap_0.09mm": {
    "nominal_mu0.4_breakaway1.5": 0.77,
@@ -231,7 +231,7 @@
   "disc_1.5mm_gap_0.00mm": {
    "nominal_mu0.4_breakaway1.5": 2.25,
    "worst_mu0.6_breakaway2_max_squeeze": 0.59,
-   "best_mu0.2_min_squeeze": 20.81
+   "best_mu0.2_min_squeeze": 20.8
   },
   "disc_1.5mm_gap_0.09mm": {
    "nominal_mu0.4_breakaway1.5": 0.77,
@@ -277,7 +277,7 @@
     1.62,
     2.31
    ],
-   "cap_weight_N": 0.132,
+   "cap_weight_N": 0.133,
    "pin_force_total_N_max_half_the_weakest_hold_down": 0.81,
    "rule": "pick spring pins of at most 0.4 N each at the seated stroke (0.93 mm), so the magnets hold the cap down with a factor of 2; P75-class pins can be 1 N or more, so measure before use",
    "electromagnet_must_lift_N": 2.44,

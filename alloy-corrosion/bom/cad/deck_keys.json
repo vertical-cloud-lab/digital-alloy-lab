@@ -6,6 +6,7 @@
   "slot_pitch_y": 45.0,
   "slot_w": 10.0,
   "slot_l": 25.0,
+  "slot_w_measured": 10.5,
   "plate_t_in_step": 10.0,
   "slot_centres": "X = 12.5 + 25.0 n, Y = 0.0 + 45.0 m (CubOS frame of Ben's 2026-10-02 calibration; best estimate, about +/-1 mm in X and +/-2 mm in Y)",
   "evidence": [
@@ -30,60 +31,60 @@
   ]
  },
  "key": {
+  "source": "byu-vcl modules/electromagnetic-capper/v2/cad/build.py at 00b9825, build_key(top='tri', pill_w=10.4, marks=3): the clip-in key of vertical-cloud-lab/byu-vcl#354",
   "pill_mm": [
-   9.8,
-   24.8,
-   10.0
+   10.4,
+   24.8
   ],
+  "pill_depth_below_deck_top_mm": 6.0,
+  "pill_clearance_in_measured_slot_mm": 0.1,
+  "latch": {
+   "arm_t_mm": 1.3,
+   "barb_ramps_deg_from_vertical": 30.0,
+   "barbs_across_mm": 11.5,
+   "barb_reach_past_measured_slot_edge_mm": 0.5,
+   "deck_thickness_held_mm": [
+    9.0,
+    10.45
+   ],
+   "reaches_below_deck_top_mm": 15.0
+  },
   "nub_h_mm": 2.0,
   "nub_lead_in_mm": 0.3,
   "triangle_circumradius_mm": 3.1,
-  "print": "pill on the bed, nub up, as the STLs are",
+  "key_height_mm": 17.0,
+  "dimples": "3 at the arm-root end (the 10.4 mm width) and one per 0.05 mm of press at the barb end",
+  "print": "latch end on the bed, nub up, as the STLs are",
   "files": {
-   "deck_key": {
-    "step": "deck_key.step",
-    "stl": "deck_key.stl",
+   "deck_clip_key": {
+    "step": "deck_clip_key.step",
+    "stl": "deck_clip_key.stl",
     "press_each_side_mm": 0.05,
     "corner_radius_mm": 1.15,
     "A_corner_to_flat_mm": 6.95,
     "B_across_corners_mm": 7.669,
-    "dimples": 1,
+    "press_dimples": 1,
     "bbox_mm": [
-     9.8,
-     24.8,
-     12.01
+     11.5,
+     24.81,
+     17.01
     ],
-    "volume_mm3": 2293.1
+    "volume_mm3": 2938.6
    },
-   "deck_key_fit_0.10": {
-    "step": "deck_key_fit_0.10.step",
-    "stl": "deck_key_fit_0.10.stl",
-    "press_each_side_mm": 0.1,
-    "corner_radius_mm": 1.2,
-    "A_corner_to_flat_mm": 7.05,
-    "B_across_corners_mm": 7.769,
-    "dimples": 2,
+   "deck_clip_key_0.00": {
+    "step": "deck_clip_key_0.00.step",
+    "stl": "deck_clip_key_0.00.stl",
+    "press_each_side_mm": 0.0,
+    "corner_radius_mm": 1.1,
+    "A_corner_to_flat_mm": 6.85,
+    "B_across_corners_mm": 7.569,
+    "press_dimples": 0,
     "bbox_mm": [
-     9.8,
-     24.8,
-     12.01
+     11.5,
+     24.81,
+     17.01
     ],
-    "volume_mm3": 2295.0
-   },
-   "deck_key_fit_0.15": {
-    "step": "deck_key_fit_0.15.step",
-    "stl": "deck_key_fit_0.15.stl",
-    "press_each_side_mm": 0.15,
-    "corner_radius_mm": 1.25,
-    "A_corner_to_flat_mm": 7.15,
-    "B_across_corners_mm": 7.869,
-    "dimples": 3,
-    "bbox_mm": [
-     9.8,
-     24.8,
-     12.01
-    ],
-    "volume_mm3": 2296.9
+    "volume_mm3": 2936.7
    }
   }
  },
@@ -120,6 +121,156 @@
      "part_inside_pocket_mm3": 0.0,
      "wall_and_ceiling_solid_pct": 100.0,
      "underside_on_deck_pct": 100.0
+    },
+    {
+     "x": 187.5,
+     "y": 270.0,
+     "corner_deg": -90.0,
+     "underside_z": 0.0,
+     "pocket_volume_mm3": 71.41,
+     "part_inside_pocket_mm3": 0.0,
+     "wall_and_ceiling_solid_pct": 100.0,
+     "underside_on_deck_pct": 100.0
+    },
+    {
+     "x": 262.5,
+     "y": 270.0,
+     "corner_deg": -90.0,
+     "underside_z": 0.0,
+     "pocket_volume_mm3": 71.41,
+     "part_inside_pocket_mm3": 0.0,
+     "wall_and_ceiling_solid_pct": 100.0,
+     "underside_on_deck_pct": 100.0
+    }
+   ],
+   "keys_in_the_model": [
+    {
+     "x": 187.5,
+     "y": 225.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.85,
+      "B_across_corners_mm": 7.563,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.05,
+       "B": 0.053
+      },
+      "0.00": {
+       "A": 0.0,
+       "B": 0.003
+      }
+     }
+    },
+    {
+     "x": 262.5,
+     "y": 225.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.85,
+      "B_across_corners_mm": 7.563,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.05,
+       "B": 0.053
+      },
+      "0.00": {
+       "A": 0.0,
+       "B": 0.003
+      }
+     }
+    },
+    {
+     "x": 187.5,
+     "y": 270.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.85,
+      "B_across_corners_mm": 7.563,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.05,
+       "B": 0.053
+      },
+      "0.00": {
+       "A": 0.0,
+       "B": 0.003
+      }
+     }
+    },
+    {
+     "x": 262.5,
+     "y": 270.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.85,
+      "B_across_corners_mm": 7.563,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.05,
+       "B": 0.053
+      },
+      "0.00": {
+       "A": 0.0,
+       "B": 0.003
+      }
+     }
     }
    ]
   },
@@ -145,6 +296,156 @@
      "part_inside_pocket_mm3": 0.0,
      "wall_and_ceiling_solid_pct": 100.0,
      "underside_on_deck_pct": 100.0
+    },
+    {
+     "x": 37.5,
+     "y": 270.0,
+     "corner_deg": -90.0,
+     "underside_z": 0.0,
+     "pocket_volume_mm3": 71.41,
+     "part_inside_pocket_mm3": 0.0,
+     "wall_and_ceiling_solid_pct": 100.0,
+     "underside_on_deck_pct": 100.0
+    },
+    {
+     "x": 87.5,
+     "y": 270.0,
+     "corner_deg": -90.0,
+     "underside_z": 0.0,
+     "pocket_volume_mm3": 71.41,
+     "part_inside_pocket_mm3": 0.0,
+     "wall_and_ceiling_solid_pct": 100.0,
+     "underside_on_deck_pct": 100.0
+    }
+   ],
+   "keys_in_the_model": [
+    {
+     "x": 37.5,
+     "y": 225.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "x": 87.5,
+     "y": 225.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "x": 37.5,
+     "y": 270.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "x": 87.5,
+     "y": 270.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
     }
    ]
   },
@@ -171,6 +472,72 @@
      "wall_and_ceiling_solid_pct": 100.0,
      "underside_on_deck_pct": 100.0
     }
+   ],
+   "keys_in_the_model": [
+    {
+     "x": 187.5,
+     "y": 45.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "x": 237.5,
+     "y": 45.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
+    }
    ]
   },
   "tip_waste_cup": {
@@ -185,6 +552,40 @@
      "part_inside_pocket_mm3": 0.0,
      "wall_and_ceiling_solid_pct": 100.0,
      "underside_on_deck_pct": 100.0
+    }
+   ],
+   "keys_in_the_model": [
+    {
+     "x": 387.5,
+     "y": 135.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
     }
    ]
   },
@@ -211,12 +612,78 @@
      "wall_and_ceiling_solid_pct": 100.0,
      "underside_on_deck_pct": 100.0
     }
+   ],
+   "keys_in_the_model": [
+    {
+     "x": 262.5,
+     "y": 90.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "x": 262.5,
+     "y": 180.0,
+     "measured": {
+      "A_corner_to_flat_mm": 6.848,
+      "B_across_corners_mm": 7.568,
+      "depth_mm": 2.1
+     },
+     "key_0.05": {
+      "overlap_mm3": 1.999,
+      "overlap_z_above_deck_mm": [
+       -0.0,
+       1.75
+      ],
+      "press_band_mm3": 2.318,
+      "room_over_nub_mm": 0.1
+     },
+     "key_0.00": {
+      "overlap_mm3": 0.0,
+      "room_over_nub_mm": 0.1
+     },
+     "press_each_side_mm": {
+      "0.05": {
+       "A": 0.051,
+       "B": 0.05
+      },
+      "0.00": {
+       "A": 0.001,
+       "B": 0.001
+      }
+     }
+    }
    ]
   }
  },
  "keys_needed": {
-  "coupon_tray": 2,
-  "cup_block_3": 2,
+  "coupon_tray": 4,
+  "cup_block_3": 4,
   "tube_rack_2x8": 2,
   "tip_waste_cup": 1,
   "tip_rack_2x15": 2
@@ -228,32 +695,32 @@
   ],
   "assumptions": {
    "pins_push_down_N": 0.59,
-   "pla_g_cm3": 1.24,
+   "petg_g_cm3": 1.27,
    "shell_mm": 0.8
   },
   "coupon_tray": {
    "loads_g": {
-    "tray (15 % infill)": 30.9,
-    "4 lids, 100 %, with magnets and pins": 26.9,
+    "tray (15 % infill)": 41.5,
+    "4 lids, 100 %, with magnets and pins": 27.5,
     "3 Cu-Ni coupons, 6 mm": 62.9,
     "PTFE blank": 3.8,
     "8 M3 x 8 screws and 8 inserts": 9.6,
     "12 P75 pins and the wires": 3.2
    },
-   "weight_N": 1.35,
-   "tips_at_x_185_above_N": 0.79,
-   "tips_at_x_210_above_N": 1.09,
+   "weight_N": 1.46,
+   "tips_at_x_185_above_N": 0.85,
+   "tips_at_x_210_above_N": 1.18,
    "holds_without_help": false
   },
   "cup_block_3": {
    "loads_g": {
-    "cup block (100 %)": 92.9,
+    "cup block (100 %)": 101.0,
     "six magnets": 1.1,
     "two rinse cups filled": 3.9
    },
-   "weight_N": 0.96,
-   "tips_at_x_90_above_N": 0.58,
-   "tips_at_x_60_above_N": 0.96,
+   "weight_N": 1.04,
+   "tips_at_x_90_above_N": 0.63,
+   "tips_at_x_60_above_N": 1.04,
    "holds_without_help": false
   }
  }

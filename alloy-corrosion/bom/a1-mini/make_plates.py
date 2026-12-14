@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Plates for the Bambu Lab A1 mini, in PLA, holding every printed part of the CubXL corrosion setup.
+"""Plates for the Bambu Lab A1 mini, in PETG, holding every printed part of the CubXL corrosion setup.
+PLA until 2026-12-01, when Ben said on #264 that the lab will print it all in PETG.
 
 Ben asked on #180 (2026-11-06) for all the setup's printed parts on the A1 mini's 180 x 180 mm plate,
 in PLA, in batches if they don't fit. They don't fit on one plate, so this script lays them out on
@@ -46,7 +47,8 @@ LAYER, FIRST_LAYER = 0.2, 0.2  # 0.20mm Standard @BBL A1M
 
 MACHINE = "Bambu Lab A1 mini 0.4 nozzle"
 PROCESS = "0.20mm Standard @BBL A1M"
-FILAMENT = "Bambu PLA Basic @BBL A1M"
+FILAMENT = "Bambu PETG HF @BBL A1M"  # PETG since 2026-12-01 (Ben on #264); it was "Bambu PLA Basic @BBL A1M"
+FILAMENT_TYPE = "PETG"
 MODEL_ID = "N1"  # the A1 mini's model_id in Bambu Studio's BBL profiles
 
 FLIP = trimesh.transformations.rotation_matrix(math.pi, [1, 0, 0])  # upside down
@@ -87,14 +89,13 @@ PARTS = {
                    "counterbored face down"),
     "cell_cover": ("P17", "Bench cell cover", "bom/cad/bench_cell_cover.stl", FLIP, None,
                    "turned over: flat top on the bed, lip up"),
-    # Deck keys (2026-11-09, ../cad/deck_keys.py): the stir module's key, solid so the nub prints like the
-    # four-wall keys of byu-vcl's 2026-10-22 fit test. Dimples on the pill's top: one per 0.05 mm of press.
-    "deck_key": ("P19", "Deck key, 0.05 mm press", "bom/cad/deck_key.stl", None, "100%",
-                 "pill on the bed, nub up; one dimple"),
-    "deck_key_010": ("P19", "Deck key, 0.10 mm press (fit test)", "bom/cad/deck_key_fit_0.10.stl", None, "100%",
-                     "pill on the bed, nub up; two dimples"),
-    "deck_key_015": ("P19", "Deck key, 0.15 mm press (fit test)", "bom/cad/deck_key_fit_0.15.stl", None, "100%",
-                     "pill on the bed, nub up; three dimples"),
+    # Deck keys (2026-11-30, ../cad/deck_keys.py): byu-vcl's clip-in key from #354 at the 3-dot width (10.4 mm
+    # pill), with the nub 0.05 mm a side over these parts' pockets; and a line-to-line spare. Printed latch end
+    # down, at 20 % infill with three walls (set by ../h2d/make_h2d_plate.py), as Ben's tested keys were.
+    "clip_key": ("P19", "Deck key, clip-in, 0.05 mm press", "bom/cad/deck_clip_key.stl", None, "20%",
+                 "latch end on the bed, nub up; three dimples at one end, one at the other"),
+    "clip_key_000": ("P19", "Deck key, clip-in, line to line (spare)", "bom/cad/deck_clip_key_0.00.stl", None, "20%",
+                     "latch end on the bed, nub up; three dimples only"),
 }
 
 # The holder is 297.4 mm long, more than the bed's 254.6 mm diagonal. Cut it through the web
@@ -119,13 +120,14 @@ PLATES = [
         "name": "2 Cell parts",  # plate name in Bambu Studio (no colons: it drops those)
         "when": "After plate 1 shows the cap slides over the boss",
         "pauses": [(5.6, "twelve 4 x 2 mm magnets, two per lid, same pole up")],
-        "items": [("tray", 90, 30, 0),
-                  ("lid_006", 25, 75.5, 0), ("lid_006", 55, 75.5, 0), ("lid_006", 85, 75.5, 0),
-                  ("lid_006", 25, 116.5, 0), ("lid_008", 55, 116.5, 0), ("lid_010", 85, 116.5, 0),
-                  ("cap", 120, 75.5, 0), ("carrier", 147, 75.5, 0), ("carrier", 162, 75.5, 0),
-                  ("shim_1", 120, 116.5, 0), ("shim_1", 146.4, 116.5, 0),
-                  ("shim_3", 24, 150.2, 0), ("shim_3", 50.4, 150.2, 0), ("shim_3", 76.8, 150.2, 0),
-                  ("shim_3", 103.2, 150.2, 0), ("shim_1", 129.6, 150.2, 0), ("shim_1", 156, 150.2, 0)],
+        # re-laid out 2026-12-01: the tray is 55 mm deep (was 40), for its second pair of deck keys
+        "items": [("tray", 90, 35, 0),
+                  ("lid_006", 25, 85, 0), ("lid_006", 55, 85, 0), ("lid_006", 85, 85, 0),
+                  ("lid_006", 25, 125, 0), ("lid_008", 55, 125, 0), ("lid_010", 85, 125, 0),
+                  ("cap", 120, 85, 0), ("carrier", 147, 85, 0), ("carrier", 162, 85, 0),
+                  ("shim_1", 120, 125, 0), ("shim_1", 146.4, 125, 0),
+                  ("shim_3", 24, 157.7, 0), ("shim_3", 50.4, 157.7, 0), ("shim_3", 76.8, 157.7, 0),
+                  ("shim_3", 103.2, 157.7, 0), ("shim_1", 129.6, 157.7, 0), ("shim_1", 156, 157.7, 0)],
     },
     {
         "slug": "plate3-deck",
@@ -133,19 +135,20 @@ PLATES = [
         "name": "3 Deck parts and vial caps",  # plate name in Bambu Studio (no colons: it drops those)
         "when": "After the fit strips from plate 1 have picked the rack holes (rerun cad_build_parts.py if they changed)",
         "pauses": [(44.6, "six 4 x 2 mm magnets in the cup block, same pole up as the lids")],
-        "items": [("tube_rack", 60, 25, 0), ("cup_block", 58, 62, 0), ("tip_waste", 34, 104, 0),
+        # re-laid out 2026-12-01: the cup block is 59 mm deep (was 43), so three vial caps moved to plate 4
+        "items": [("tube_rack", 60, 25, 0), ("cup_block", 58, 76.5, 0), ("tip_waste", 34, 133, 0),
                   ("tip_rack", 124, 77, 0),
                   ("vial_cap", 154, 22, 0), ("vial_cap", 154, 56, 0), ("vial_cap", 154, 90, 0),
-                  ("vial_cap", 154, 124, 0), ("vial_cap", 154, 158, 0),
-                  ("vial_cap", 26, 146, 0), ("vial_cap", 60, 146, 0), ("vial_cap", 94, 96, 0)],
+                  ("vial_cap", 154, 124, 0), ("vial_cap", 154, 158, 0)],
     },
     {
         "slug": "plate4-bench-cell",
-        "title": "4  Bench cell (copper calibration)",
-        "name": "4 Bench cell",  # plate name in Bambu Studio (no colons: it drops those)
+        "title": "4  Bench cell (copper calibration), three vial caps",
+        "name": "4 Bench cell and vial caps",  # plate name in Bambu Studio (no colons: it drops those)
         "when": "Any time; nothing on it depends on the fit check",
         "pauses": [],
-        "items": [("cell_body", 45, 55, 0), ("cell_cover", 127, 55, 0), ("cell_clamp", 90, 130, 0)],
+        "items": [("cell_body", 45, 55, 0), ("cell_cover", 127, 55, 0), ("cell_clamp", 90, 130, 0),
+                  ("vial_cap", 30, 115, 0), ("vial_cap", 30, 150, 0), ("vial_cap", 150, 130, 0)],
     },
     {
         "slug": "plate5-vial-holder-optional",
@@ -305,7 +308,7 @@ def draw(plates, results, path):
         s = results[plate["slug"]].get("slice")
         sub = f"{len(items)} pieces"
         if s:
-            sub += f", {s['time_h']:.1f} h, {s['filament_g']:.0f} g PLA"
+            sub += f", {s['time_h']:.1f} h, {s['filament_g']:.0f} g {FILAMENT_TYPE}"
         if plate["pauses"]:
             sub += f"; pause at z {', '.join(str(z) for z in plate['pause_layers'])}"
         ax.set_title(f"{plate['title']}\n{sub}", fontsize=10, loc="left")
@@ -323,7 +326,7 @@ def draw(plates, results, path):
     ax.text(0.13, 0.73, "profile infill (15 %)", transform=ax.transAxes, va="center", fontsize=9)
     ax.text(0.02, 0.62, "A1 mini bed, 180 x 180 mm, seen from above;\n"
             "dashed line: 5 mm margin. Labels are BOM IDs.\n\n"
-            "PLA (Bambu PLA Basic profile), 0.20 mm layers,\n"
+            f"{FILAMENT_TYPE} ({FILAMENT.split(' @')[0]} profile), 0.20 mm layers,\n"
             "0.4 mm nozzle, textured PEI plate.\n"
             "Times and grams are Bambu Studio's estimates.",
             transform=ax.transAxes, va="top", fontsize=9)

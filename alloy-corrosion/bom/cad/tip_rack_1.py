@@ -200,7 +200,8 @@ def deck_check(x0, y0):
     """The stirrer deck (../../stirrers/deck_stir.py, the current plan) with every keyed part on the slot grid
     rack 1's pockets set, and both tip racks drawn at their real outline (21 x 138, from 14 mm in front of
     row A). Rack 1 and the 9-position holder stay where Ben taught them; rack 2 is a second print of rack 1,
-    keyed one slot column left. Reruns the rigid-head check and the 24 staged well fills."""
+    keyed one slot column left. The stir modules are the under-deck ones (since 2026-12-01), so their vials
+    sit midway between two slot columns and two slot rows of the same grid. Reruns deck_stir.py's five checks."""
     import importlib.util
     import sys
 
@@ -213,46 +214,48 @@ def deck_check(x0, y0):
     dx, dy = x0 - keys.GRID_X0, (y0 - keys.PITCH_Y if y0 > keys.PITCH_Y / 2 else y0) - keys.GRID_Y0
     planned = {"stations": [[x, base.STATION_Y] for x in base.STATION_X], "cups": {k: list(v) for k, v in cu.CUPS.items()},
                "tubes_x": list(base.TUBE_X), "tubes_y": list(base.TUBE_Y), "tip_waste": list(cu.TIP_WASTE["c"]),
-               "stirred_vials": {k: list(v) for k, v in st.stirred().items()}, "tip_rack_2": dict(st.TIP_RACK_2)}
+               "stirred_vials": {k: list(v) for k, v in st.FOUR.items()}, "tip_rack_2": dict(st.TIP_RACK_2)}
 
     st.TIP_RACK_2 = {"a1": (A1[0] - keys.PITCH_X, A1[1]), "a2": (A2[0] - keys.PITCH_X, A2[1]), "pickup_z": PICKUP_Z}
-    st.apply_layout()
+    st.GRID_X0, st.GRID_Y0 = keys.GRID_X0 + dx, keys.GRID_Y0 + dy
+    st.KEY_SHIFT = (dx, dy)
+    c = st.CUP_BLOCK
+    st.CUP_BLOCK = (c[0] + dx, c[1] + dy, c[2] + dx, c[3] + dy)
     sh = lambda p: (p[0] + dx, p[1] + dy)  # noqa: E731
-    r = base.TRAY["rect"]
-    base.TRAY = {**base.TRAY, "rect": (r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy)}
-    base.STATION_X = [x + dx for x in base.STATION_X]
-    base.STATION_Y = base.STATION_Y + dy
-    base.CUPS = {k: sh(v) for k, v in base.CUPS.items()}
-    r = base.TUBE_RACK["rect"]
-    base.TUBE_RACK = {**base.TUBE_RACK, "rect": (r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy)}
-    base.TUBE_X = [x + dx for x in base.TUBE_X]
-    base.TUBE_Y = [y + dy for y in base.TUBE_Y]
-    base.TIP_WASTE = {**base.TIP_WASTE, "c": sh(base.TIP_WASTE["c"])}
-    # stir modules: vial midway between two slot columns, on a slot row
-    st.STIR_X = x0 + 2.5 * keys.PITCH_X
-    st.STIR_Y = [(y0 % keys.PITCH_Y) + keys.PITCH_Y * k for k in range(4)]
-    st.WELLS = {f"S{i}": (x, base.STATION_Y) for i, x in enumerate(base.STATION_X[:3], start=1)}
-    st.TUBE = (base.TUBE_X[0], base.TUBE_Y[0])
-    st.TIP_WASTE = base.TIP_WASTE["c"]
-    base.rack_rect = lambda rk: (rk["a1"][0] - COL_X["1"], rk["a1"][1] - ROW_Y0, rk["a1"][0] - COL_X["1"] + W, rk["a1"][1] - ROW_Y0 + L)
+    # stir modules: the under-deck vial sits midway between two slot columns and two slot rows
+    mods = {n: (x0 + 2.5 * keys.PITCH_X, st.GRID_Y0 + keys.PITCH_Y * (k + 0.5)) for k, n in enumerate(st.FOUR)}
 
-    summary = base.check()
-    moves, _ = st.move_check()
+    def shift():  # after deck_cu.apply(), which resets the cups and the tip waste
+        r = base.TRAY["rect"]
+        base.TRAY = {**base.TRAY, "rect": (r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy)}
+        base.STATION_X = [x + dx for x in base.STATION_X]
+        base.STATION_Y = base.STATION_Y + dy
+        base.CUPS = {k: sh(v) for k, v in base.CUPS.items()}
+        r = base.TUBE_RACK["rect"]
+        base.TUBE_RACK = {**base.TUBE_RACK, "rect": (r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy)}
+        base.TUBE_X = [x + dx for x in base.TUBE_X]
+        base.TUBE_Y = [y + dy for y in base.TUBE_Y]
+        base.TIP_WASTE = {**base.TIP_WASTE, "c": sh(base.TIP_WASTE["c"])}
+        base.rack_rect = lambda rk: (rk["a1"][0] - COL_X["1"], rk["a1"][1] - ROW_Y0, rk["a1"][0] - COL_X["1"] + W, rk["a1"][1] - ROW_Y0 + L)
+
+    res = st.run(mods, after_layout=shift)
+    summary = res["rigid_head_check"]
     r2 = lambda p: [round(p[0], 2), round(p[1], 2)]  # noqa: E731
     return {
         "shift_of_keyed_parts_mm": [round(dx, 3), round(dy, 3)],
         "planned": planned,
         "lands_at": {"stations": [r2((x, base.STATION_Y)) for x in base.STATION_X], "cups": {k: r2(v) for k, v in base.CUPS.items()},
                      "tubes_x": [round(x, 2) for x in base.TUBE_X], "tubes_y": [round(y, 2) for y in base.TUBE_Y],
-                     "tip_waste": r2(base.TIP_WASTE["c"]), "stirred_vials": {k: r2(v) for k, v in st.stirred().items()},
+                     "tip_waste": r2(base.TIP_WASTE["c"]), "stirred_vials": {k: r2(v) for k, v in mods.items()},
                      "tip_rack_2": {"a1": r2(st.TIP_RACK_2["a1"]), "a2": r2(st.TIP_RACK_2["a2"])},
                      "tip_rack_outlines": {"rack 1": [round(v, 2) for v in base.rack_rect(base.TIP_RACK_1)],
                                            "rack 2": [round(v, 2) for v in base.rack_rect(st.TIP_RACK_2)]}},
         "not_moved": "tip rack 1 and the 9-position holder (taught); the potentiostat box (off the deck)",
         "rigid_head": {k: summary[k] for k in ("events_checked", "events_with_problems", "tightest_pass_mm")},
-        "rigid_head_problems": [(e["event"], e["problems"]) for e in summary["events"] if e["problems"]],
-        "staged_fills": {k: moves["staged"][k] for k in ("fills", "fills_passing", "worst_tip", "worst_carried_cap")},
-        "unstaged_fills": {k: moves["unstaged"][k] for k in ("fills", "fills_passing")},
+        "rigid_head_problems": [(e["event"], e["problems"]) for e in res["rigid_head_problems"]],
+        "stirrer_checks": {"problems": res["problems"], "slots": res["slot_check"]["problems"],
+                           "footprints": res["footprint_problems"], "low_head": res["low_head_problems"],
+                           "travel": st.travel_check()},
     }
 
 

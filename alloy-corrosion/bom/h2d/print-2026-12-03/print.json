@@ -1,0 +1,469 @@
+{
+  "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394126961",
+  "request_text": "reprint the following parts with a 0.2 nozzle with White PETG on the H2D with supports. Show me the build plate and sliced plate so I can verify before continuing. Parts: Electrode Caps, Electrode Carriers, Coupon tray, Tube rack, coupon tray lids (B03)",
+  "requested_by": "benwhitney5463",
+  "approved_by": "benwhitney5463 (bambu-print environment, own request)",
+  "run": "https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/47216720857",
+  "tracking_comment": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394143104",
+  "printer": "BYU VCL H2D - Théoden (Bambu Lab H2D), through Bambu Studio 02.09.01.70 logged in to the lab account",
+  "before_send": {
+    "state": "idle; last job h2d-corrosion-all-petg finished (layer 450/450); heaters off (nozzles 28 and 26 °C, bed 25 °C)",
+    "nozzles_read_from_printer": {
+      "left": "0.2 mm, stainless steel, standard flow (prints this file)",
+      "right": "0.6 mm, hardened steel, TPU high flow (unused)",
+      "source": "Device page, Printer Parts, at 22:40 and again at 23:21:02; Studio's Sync info and 'Switch diameter' prompt read the same (left 0.2, right 0.6); Ben confirmed the 0.2 mm is on the left (https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7395250428)"
+    },
+    "filament": {
+      "slot": "AMS A3, left nozzle's AMS",
+      "type": "PETG (Device page AMS panel); sliced with the Bambu PETG Basic profile, the type the 2026-12-01 run read from this slot's RFID tag",
+      "colour": "White"
+    },
+    "plate": "textured PEI (sliced for it; Studio's Send dialog showed Textured PEI Plate)",
+    "hms": [
+      "Please clean and lubricate the X-axis linear rail, YZ-axis linear rods, and the extruder lift linear rail. (notice, since 1 Dec)",
+      "Threaded rods need lubrication now. (notice, since 1 Dec)"
+    ],
+    "working_hours": "Wednesday 16:25 in Provo (MST, UTC-7)"
+  },
+  "go": {
+    "frame_1": {
+      "file": "frame1-224041Z.jpg",
+      "utc": "2026-12-03T22:40:41Z",
+      "kind": "Studio Device page camera"
+    },
+    "frame_1_posted": "2026-12-03T22:42:19Z",
+    "plate_read": "clear: no parts or objects. The four thin rectangular outlines in the front centre are marks in the plate's surface, the same as in the 2026-12-01 frames",
+    "layout_posted": "2026-12-03T22:54:30Z (plate and sliced preview, for Ben to check, as he asked)",
+    "replies_before_send": [
+      {
+        "utc": "2026-12-03T23:12:22Z",
+        "by": "benwhitney5463",
+        "comment": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7395250428",
+        "text": "0.2mm nozzle is on the left side. Remove the tube rack from the print (The original print is pretty messy, but the essential parts are good). I want all 7 lids.",
+        "action": "re-sliced without the tube rack and with all seven lids (five -006, one -008, one -010); posted at 23:17:55"
+      },
+      {
+        "utc": "2026-12-03T23:19:38Z",
+        "by": "benwhitney5463 (member)",
+        "comment": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7395400803",
+        "text": "go"
+      }
+    ],
+    "wait_ended": "2026-12-03T23:19:38Z, Ben's go; 37 min after frame 1 was posted",
+    "frame_2": {
+      "file": "frame2-232049Z.jpg",
+      "utc": "2026-12-03T23:20:49Z",
+      "kind": "live",
+      "plate_change": "none seen; blurred, exposure-matched mean difference over the plate 4.9/255 from frame 1"
+    },
+    "frame_3": {
+      "file": "frame3-232452Z.jpg",
+      "utc": "2026-12-03T23:24:52Z",
+      "kind": "live",
+      "why": "the Send dialog had been open 3 min, so it was closed for a newer frame and opened again",
+      "plate_change": "none seen; 0.5/255 from frame 2, 4.8/255 from frame 1"
+    },
+    "thread_checked_before_send": [
+      "2026-12-03T23:23:49Z",
+      "2026-12-03T23:25:31Z: no comments after the go"
+    ]
+  },
+  "source": {
+    "project": "alloy-corrosion/bom/h2d/make_h2d_reprint.py",
+    "commit": "14a86a2",
+    "sliced_file": "alloy-corrosion/bom/h2d/reprint-0.2/h2d-reprint-0.2.gcode.3mf",
+    "slicer": "Bambu Studio 02.09.01.70 command line (make_h2d_reprint.py)",
+    "profiles": {
+      "machine": "Bambu Lab H2D 0.2 nozzle",
+      "process": "0.10mm Standard @BBL H2D 0.2 nozzle",
+      "filament": "Bambu PETG Basic @BBL H2D 0.2 nozzle",
+      "nozzle": "left (Manual filament map)",
+      "supports": "tree(auto), 30 deg, everywhere, 0.2 mm top and bottom gaps; blockers painted on the magnet and key pockets' roofs"
+    },
+    "pieces": "13: five P03 lids (-006), one P04 (-008), one P05 (-010), the P06 coupon tray, two P01 electrode caps, three P02 carriers",
+    "plate_gcode_md5": "d195f86990b25f188bd9bed9b1165057"
+  },
+  "sent_file": {
+    "file": "not committed: rebuild it with `python alloy-corrosion/bom/h2d/gcode_only_3mf.py alloy-corrosion/bom/h2d/reprint-0.2/h2d-reprint-0.2.gcode.3mf <out>` at 14a86a2",
+    "sha256": "4bae28ed491fd91564bd94a71895bc03d19213736e17a1a7023a5e77ad5ae4c6",
+    "made_by": "alloy-corrosion/bom/h2d/gcode_only_3mf.py from the sliced file: the same plate G-code and metadata, no meshes. Rebuilt in this run after the send: same sha256",
+    "settings_changed_in_gui": "none; nothing was sliced in the GUI"
+  },
+  "send": {
+    "clicked_utc": "2026-12-03T23:25:32Z",
+    "job_name": "h2d-reprint-0.2-petg",
+    "filament_mapping": "filament 1 (PETG, left nozzle) -> AMS A3",
+    "timelapse": "off",
+    "auto_bed_leveling": "on",
+    "flow_dynamics_calibration": "on",
+    "nozzle_offset_calibration": "off",
+    "upload": "'Sending print job with LAN acceleration', 23 % at 23:25:40; the printer was running the job by 23:26:48"
+  },
+  "estimates": {
+    "studio_total": "1 d 2 h 42 min (96091 s), including 8 min 45 s of preparation",
+    "filament": "97.48 g, 32.42 m",
+    "layers": 215,
+    "pause_1": {
+      "before_layer": 57,
+      "z_mm": 5.7,
+      "pocket_top_z_mm": 5.6,
+      "gcode_minutes_after_layer_1_starts": 851,
+      "slice_elapsed_h": 14.31,
+      "insert": "14 magnets, 4 x 2 mm (B08), two per lid, same pole up",
+      "due_at_observed_pace_utc": "about 14:10 on 2026-12-04 (07:10 in Provo): 851 min x 1.019 after layer 1"
+    },
+    "after_pause_1_min": 743,
+    "studio_estimated_finish_utc": "02:07-02:13 on 2026-12-05 (Studio's Device page), not counting the time spent paused"
+  },
+  "timeline_utc": [
+    [
+      "22:22:44",
+      "request"
+    ],
+    [
+      "22:22:48",
+      "run created; approved by benwhitney5463; job started 22:23:09"
+    ],
+    [
+      "22:23:24",
+      "tracking comment"
+    ],
+    [
+      "22:36:31",
+      "Studio started on the runner"
+    ],
+    [
+      "22:39:04",
+      "screen recording started (2 fps)"
+    ],
+    [
+      "22:39:20",
+      "Log In; the authenticator code typed at 22:39:40"
+    ],
+    [
+      "22:40:41",
+      "Device page, H2D: frame 1; nozzles read"
+    ],
+    [
+      "22:42:19",
+      "frame 1 posted"
+    ],
+    [
+      "22:50",
+      "reprint sliced (make_h2d_reprint.py)"
+    ],
+    [
+      "22:54:30",
+      "plate and sliced preview posted for Ben to check"
+    ],
+    [
+      "22:54:36",
+      "clicked the Device page's extruder Left/Right switch, taking it for a display toggle; Studio showed 'Switching...'. Printer idle and cold; nothing else touched"
+    ],
+    [
+      "22:55:44",
+      "Studio's Sync info: left 0.2 mm, right 0.6 mm"
+    ],
+    [
+      "23:12:22",
+      "Ben: 0.2 mm on the left; no tube rack; all 7 lids"
+    ],
+    [
+      "23:15:37",
+      "re-sliced: 7 lids, tray, 2 caps, 3 carriers"
+    ],
+    [
+      "23:17:55",
+      "new plate posted"
+    ],
+    [
+      "23:18:27",
+      "G-code-only copy opened in Studio (preview-only mode)"
+    ],
+    [
+      "23:19:38",
+      "Ben: go"
+    ],
+    [
+      "23:20:49",
+      "frame 2"
+    ],
+    [
+      "23:21:02",
+      "nozzles read again: left 0.2 stainless standard, right 0.6 hardened TPU high flow"
+    ],
+    [
+      "23:21:23",
+      "Print plate: Send dialog"
+    ],
+    [
+      "23:24:17",
+      "Send dialog closed for a newer frame"
+    ],
+    [
+      "23:24:52",
+      "frame 3"
+    ],
+    [
+      "23:25:24",
+      "Send dialog opened again, options set"
+    ],
+    [
+      "23:25:32",
+      "Send"
+    ],
+    [
+      "23:26:48",
+      "heatbed surface foreign object detection (left nozzle 144/140 °C, bed 42/70 °C)"
+    ],
+    [
+      "23:28:41",
+      "tracking comment: sent"
+    ],
+    [
+      "23:28:48",
+      "changing filament (left nozzle 266/270 °C)"
+    ],
+    [
+      "23:31:36",
+      "calibrating dynamic flow (left nozzle 250 °C)"
+    ],
+    [
+      "23:33:46",
+      "cleaning nozzle"
+    ],
+    [
+      "23:35:02",
+      "auto bed levelling"
+    ],
+    [
+      "23:42:03",
+      "vibration compensation"
+    ],
+    [
+      "23:42:14",
+      "printing (layer counter still 0)"
+    ],
+    [
+      "23:44:24",
+      "layer 1"
+    ],
+    [
+      "23:44:42",
+      "layer 1 frame"
+    ],
+    [
+      "00:14:16",
+      "layer 2 (the G-code: 00:13, 3.0 % behind)"
+    ],
+    [
+      "00:14:29",
+      "layer 2 frame"
+    ],
+    [
+      "00:34:03",
+      "layer 3 (the G-code: 00:33, 1.3 % behind)"
+    ],
+    [
+      "00:53:58",
+      "layer 4 (the G-code: 00:52, 2.3 % behind)"
+    ],
+    [
+      "01:13:56",
+      "layer 5 (the G-code: 01:12, 1.7 % behind)"
+    ],
+    [
+      "01:14:14",
+      "layer 5 frame"
+    ],
+    [
+      "01:33:55",
+      "layer 6 (the G-code: 01:32, 1.4 % behind)"
+    ],
+    [
+      "01:48:51",
+      "layer 7 (the G-code: 01:47, 1.2 % behind)"
+    ],
+    [
+      "02:03:56",
+      "layer 8 (the G-code: 02:01, 1.8 % behind)"
+    ],
+    [
+      "02:04:20",
+      "layer 8 frame"
+    ],
+    [
+      "02:19:17",
+      "layer 9 (the G-code: 02:16, 1.9 % behind)"
+    ],
+    [
+      "02:34:37",
+      "layer 10 (the G-code: 02:31, 1.9 % behind)"
+    ],
+    [
+      "02:49:56",
+      "layer 11 (the G-code: 02:46, 1.9 % behind)"
+    ],
+    [
+      "03:05:03",
+      "layer 12 (the G-code: 03:01, 1.9 % behind)"
+    ],
+    [
+      "03:05:17",
+      "layer 12 frame"
+    ],
+    [
+      "03:20:11",
+      "layer 13 (the G-code: 03:16, 1.8 % behind)"
+    ],
+    [
+      "03:35:16",
+      "layer 14 (the G-code: 03:31, 1.7 % behind)"
+    ],
+    [
+      "03:44:14",
+      "layer 14 frame; the watch ends"
+    ],
+    [
+      "03:45:00",
+      "screen recording stopped"
+    ],
+    [
+      "03:45:18",
+      "Studio logged out"
+    ],
+    [
+      "03:45:34",
+      "Studio closed; its config, caches and the raw recording deleted"
+    ]
+  ],
+  "notes": [
+    "At 22:54:36, while finding which side the 0.2 mm nozzle was on, the run clicked the Left/Right switch in the Device page's extruder panel, taking it for a display toggle. It is a printer control: Studio showed 'Switching...', so the printer may have changed which nozzle was lowered. The printer was idle and cold, and nothing else was touched. The job's start G-code selects the left nozzle itself, and the job heated only the left nozzle.",
+    "Bambu's PETG profiles for the 0.2 mm nozzle cap the flow at 1 mm3/s, which is why 97 g takes 26.7 h; the five extra -006 lids are solid."
+  ],
+  "layer_1": {
+    "utc": "2026-12-03T23:44:24Z",
+    "after_send_min": 18.9,
+    "frame": "layer1-234442Z.jpg",
+    "plate_label_seen": "PLA/ABS/PETG, the textured PEI plate's label, at the right edge of the frame",
+    "pause_due_utc": "about 13:55-14:55 on 2026-12-04 (06:55-07:55 in Provo): 851 min after layer 1 by the G-code, up to 7 % more if it runs as behind as on 2026-12-01",
+    "studio_estimated_finish_utc": "02:16 on 2026-12-05, not counting the pause"
+  },
+  "watching": {
+    "how": "Studio's Device page, live view; screen OCR every 10 s (tesseract), a camera frame at each stage or layer change and every 5 min; the thread polled every 60 s",
+    "from_utc": "2026-12-03T23:25:32Z",
+    "until_utc": "2026-12-04T03:44:14Z",
+    "seen": "every piece flat and clean through layer 14 (z 1.4): no lifting, stringing or blobs, no new dialog or HMS alert; left nozzle 250 °C and bed 70 °C throughout after the start",
+    "pace": "layer 1 took 29.9 min (the G-code: 29); layers 2-14 took 15-20 min each, as the G-code says; 1.7-1.9 % behind the G-code from layer 7 on",
+    "frames": [
+      "layer1-234442Z.jpg",
+      "layer2-001429Z.jpg",
+      "layer5-011414Z.jpg",
+      "layer8-020420Z.jpg",
+      "layer12-030517Z.jpg",
+      "layer14-034414Z.jpg"
+    ],
+    "replies_during_print": []
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "z_mm": 0.1,
+      "start_utc": "23:44:24",
+      "gcode_utc": "23:44",
+      "behind_pct": null
+    },
+    {
+      "layer": 2,
+      "z_mm": 0.2,
+      "start_utc": "00:14:16",
+      "gcode_utc": "00:13",
+      "behind_pct": 3.0
+    },
+    {
+      "layer": 3,
+      "z_mm": 0.3,
+      "start_utc": "00:34:03",
+      "gcode_utc": "00:33",
+      "behind_pct": 1.3
+    },
+    {
+      "layer": 4,
+      "z_mm": 0.4,
+      "start_utc": "00:53:58",
+      "gcode_utc": "00:52",
+      "behind_pct": 2.3
+    },
+    {
+      "layer": 5,
+      "z_mm": 0.5,
+      "start_utc": "01:13:56",
+      "gcode_utc": "01:12",
+      "behind_pct": 1.7
+    },
+    {
+      "layer": 6,
+      "z_mm": 0.6,
+      "start_utc": "01:33:55",
+      "gcode_utc": "01:32",
+      "behind_pct": 1.4
+    },
+    {
+      "layer": 7,
+      "z_mm": 0.7,
+      "start_utc": "01:48:51",
+      "gcode_utc": "01:47",
+      "behind_pct": 1.2
+    },
+    {
+      "layer": 8,
+      "z_mm": 0.8,
+      "start_utc": "02:03:56",
+      "gcode_utc": "02:01",
+      "behind_pct": 1.8
+    },
+    {
+      "layer": 9,
+      "z_mm": 0.9,
+      "start_utc": "02:19:17",
+      "gcode_utc": "02:16",
+      "behind_pct": 1.9
+    },
+    {
+      "layer": 10,
+      "z_mm": 1.0,
+      "start_utc": "02:34:37",
+      "gcode_utc": "02:31",
+      "behind_pct": 1.9
+    },
+    {
+      "layer": 11,
+      "z_mm": 1.1,
+      "start_utc": "02:49:56",
+      "gcode_utc": "02:46",
+      "behind_pct": 1.9
+    },
+    {
+      "layer": 12,
+      "z_mm": 1.2,
+      "start_utc": "03:05:03",
+      "gcode_utc": "03:01",
+      "behind_pct": 1.9
+    },
+    {
+      "layer": 13,
+      "z_mm": 1.3,
+      "start_utc": "03:20:11",
+      "gcode_utc": "03:16",
+      "behind_pct": 1.8
+    },
+    {
+      "layer": 14,
+      "z_mm": 1.4,
+      "start_utc": "03:35:16",
+      "gcode_utc": "03:31",
+      "behind_pct": 1.7
+    }
+  ],
+  "after_this_run": "Nobody watches the print after 03:44 UTC. At 03:45 the run logged Studio out (Home, account menu, Log out), closed it, and deleted its config folder (~/.config/BambuStudio, which holds the printers' LAN access codes) and its web-view cache and storage. The screen recording (2 fps, 22:39:04 to 03:45:00) was deleted unpublished, because its login stretch shows the account's e-mail and this run had no tool to cut that out and no token to upload a video."
+}

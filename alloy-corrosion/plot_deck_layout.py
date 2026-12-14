@@ -52,8 +52,10 @@ RADIUS = {"capper": 10.0, "capper+cap": 11.0, "pipette": 6.0, "pipette_bare": 6.
 # point in deck z that a tool can hit.
 # The tray grew 2 mm on 2026-11-09 (coupon face 20 -> 22) for the 16 mm P75 pins, and every deck part got
 # deck-key pockets at slot centres (bom/cad/deck_keys.py); the tube rack moved 8 mm back and the aluminium
-# tip waste 20 mm back to make room for them.
-TRAY = {"rect": (170.0, 220.0, 275.0, 260.0), "top": 28.0, "face_z": 22.0}
+# tip waste 20 mm back to make room for them. On 2026-12-01 (Ben on #264) the tray grew 15 mm back, to y 275, for a
+# second pair of keys on the y 270 slot row, and the tip waste cup was centred on its key: here at (337.5, 45).
+# The tray's whole rect keeps the lids' top (28) as its height, though behind the lids (y 257.5-275) it is 21.5.
+TRAY = {"rect": (170.0, 220.0, 275.0, 275.0), "top": 28.0, "face_z": 22.0}
 STATION_X = [185.0, 210.0, 235.0, 260.0]
 STATION_Y = 240.0
 WELL_DY = 4.5  # two 3 mm wells per station, 9 mm apart, for pieces >= 15 mm
@@ -91,7 +93,7 @@ TUBE_RACK = {"rect": (170.0, 28.0, 266.0, 62.0), "top": 32.0}  # 2 x 8 open 0.5 
 TUBE_X = [176.0 + 12.0 * k for k in range(8)]
 TUBE_Y = [36.0, 54.0]
 
-TIP_WASTE = {"c": (335.0, 60.0), "r": 15.0, "top": 50.0}  # its key pocket at (337.5, 45); was (335, 40)
+TIP_WASTE = {"c": (337.5, 45.0), "r": 15.0, "top": 50.0}  # centred on its key since 2026-12-01; was (335, 60), and (335, 40)
 PSTAT_BOX = {"rect": (0.0, 290.0, 80.0, 330.0), "top": 40.0}  # behind the working volume
 
 
