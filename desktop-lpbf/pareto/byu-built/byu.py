@@ -6,8 +6,9 @@ The front's evaluator (../front/evaluate.py; PR 396, synthesis PR 423) with four
   cartridges, lean controls from the controls run's own options, and the made parts and T3 pieces machined in BYU's
   shops (the front's own ``byu_shop`` routes);
 - the lab's owned equipment (``inventory.csv``) at $0. An owned line stays in the bill, priced at $0, so the safety
-  gate still sees it; an owned item whose fitness for this machine still needs a check (a nameplate, EHS) counts at
-  $0 only in the "if confirmed" scenario, where the strict gate fails it until the check is made;
+  gate still sees it. An owned item that still needs a check (a nameplate, a fit test) also counts at $0 in the
+  "checked" level, and its bought price moves to the high end: the design keeps the item either way (owned if the
+  check passes, bought if not), so the gate's result does not depend on the check, only the price does;
 - a purchases-only price: parts, material, outsourced work, shop charges, argon and powder for commissioning and the
   first print, sales tax where BYU pays it, and shipping. Labor is counted in hours, and weeks come from a schedule
   that runs on student hours (``student_schedule``);
@@ -181,9 +182,10 @@ def cab_levels():
 
 def owned_levels():
     return [Level("owned", "none", "buy everything (as the front)", (), (), {}, "quote", ""),
-            Level("owned", "strict", "owned equipment that fits counts at $0", (), (), {}, "quote", "inventory.csv"),
-            Level("owned", "confirm", "also owned equipment that needs a check (nameplate, EHS) at $0", (), (), {},
-                  "estimate", "inventory.csv")]
+            Level("owned", "fits", "owned equipment that fits as it is counts at $0", (), (), {}, "quote",
+                  "inventory.csv"),
+            Level("owned", "checked", "also owned equipment that needs a check (nameplate, fit test) at $0; its "
+                  "bought price in the high end", (), (), {}, "estimate", "inventory.csv")]
 
 
 def tax_levels():
@@ -215,8 +217,8 @@ def install():
 # The lab's owned equipment
 # ---------------------------------------------------------------------------------------------------------------
 def load_owned():
-    """{line id: (scenario, item, source, check)} from inventory.csv: scenario "strict" if it is owned and fits as it
-    is, "confirm" if it is owned but its fitness for this machine still needs a check (the check is given)."""
+    """{line id: (counts_as, item, source, check)} from inventory.csv: "fits" if it is owned and fits as it is,
+    "check" if it is owned but still needs a check before it counts (the check is given)."""
     p = HERE / "inventory.csv"
     out = {}
     if not p.exists():
@@ -225,8 +227,8 @@ def load_owned():
         if r.get("status") != "owned":
             continue
         ids = [x.strip() for x in (r.get("bom_lines") or "").replace(";", ",").split(",") if x.strip()]
-        scen = r.get("counts_as", "").strip() or ("strict" if r.get("meets_spec", "").startswith("yes") else "confirm")
-        if scen not in ("strict", "confirm"):
+        scen = r.get("counts_as", "").strip()
+        if scen not in ("fits", "check"):
             continue
         for i in ids:
             out[i] = (scen, r.get("item", ""), r.get("source", ""), r.get("check", ""))
@@ -263,21 +265,19 @@ def lines_for(d):
     scen = d.get("owned", "none")
     for x in L:
         o = OWNED.get(x["id"])
-        if o and (scen == "confirm" or (scen == "strict" and o[0] == "strict")):
-            x.update(lo=0.0, hi=0.0, exp=0.0, vendor=OWNED_VENDOR, freight=(0.0, 0.0), owned=o[0],
-                     source=f"owned: {o[2]}", status="owned")
+        if o and (scen == "checked" or (scen == "fits" and o[0] == "fits")):
+            x.update(bought=(x["lo"], x["hi"]), lo=0.0, hi=0.0, exp=0.0, vendor=OWNED_VENDOR, freight=(0.0, 0.0),
+                     owned=o[0], source=f"owned: {o[2]}", status="owned")
     return L
 
 
 E.lines_for = lines_for
 
 
-def owned_conditions(d, L):
-    """The checks the "if confirmed" scenario rests on (each fails the strict gate until it is made)."""
-    if d.get("owned") != "confirm":
-        return []
-    return [f"{x['id']}: {OWNED[x['id']][3] or 'confirm it fits this machine'}" for x in L
-            if x.get("owned") == "confirm"]
+def owned_checks(d, L):
+    """The checks the "checked" level rests on, and the bought price (high) if they fail."""
+    xs = [x for x in L if x.get("owned") == "check"]
+    return [f"{x['id']}: {OWNED[x['id']][3]}" for x in xs], sum(x["bought"][1] for x in xs)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -367,6 +367,10 @@ def purchases(d, r):
     if byu_route(d):
         out.append(("Tooling for BYU's machining: end mills, taps, inserts, saw blades (estimate)", *TOOLING,
                     "the shops' own tools for the rest; stock is in F1 and F1t"))
+    checks, at_risk = owned_checks(d, r["lines"])
+    if at_risk:
+        out.append(("Owned items bought after all (a check fails): high end only", 0.0, 0.0, at_risk,
+                    "; ".join(c.split(":")[0] for c in checks)))
     t, note = tax_of(d, r)
     out.append((f"Sales tax ({ {'paid': 'paid on all', 'byu': 'as BYU pays it', 'exempt': 'none'}[d.get('tax', 'paid')] })",
                 *t, note))
@@ -387,10 +391,10 @@ def evaluate(d, detail=False):
     finally:
         E.BUILDS, LC.BUILDS = real_b, real_lb
     rows, apart, tot = purchases(d, r)
-    conds = owned_conditions(d, r["lines"])
-    strict = r["safety"] and not conds
-    out = dict(design=d, function=r["function"], sub=r["sub"], safety=strict, safety_if_confirmed=r["safety_if_confirmed"],
-               safety_fails=r["safety_fails"], safety_conditions=list(r["safety_conditions"]) + conds,
+    checks, _ = owned_checks(d, r["lines"])
+    out = dict(design=d, function=r["function"], sub=r["sub"], safety=r["safety"],
+               safety_if_confirmed=r["safety_if_confirmed"], safety_fails=r["safety_fails"],
+               safety_conditions=list(r["safety_conditions"]), owned_checks=checks,
                purchases=tot, front_weeks=r["weeks"], price_facility=r["price_facility"],
                milestone=r["milestone"])
     sched = student_schedule(d, r)
@@ -405,11 +409,16 @@ def evaluate(d, detail=False):
 # ---------------------------------------------------------------------------------------------------------------
 # Who builds it: two students. Per person, hours a working day (low = the optimistic end, high = the slow end):
 #   finals week (Dec 14-18), the break between semesters (Dec 21 - Jan 5), the semester (from Jan 6).
+# BYU caps student employees at 20 h a week in the semester (graduate students 28 h; more is allowed in breaks with
+# a supervisor's approval; international students 20 h, strictly): low = one graduate student at 28 h and one
+# undergraduate at 20 h (4.8 h a day each on average), expected = 20 h each, high = 15 h each (exams, classes).
+# In the break, low = full days, expected = 3 h a day (travel, holidays), high = nothing.
 CREW = 2
-PERSON_H = {"finals": (4.0, 2.0, 0.0), "break": (8.0, 3.0, 0.0), "semester": (5.0, 4.0, 3.0)}
+PERSON_H = {"finals": (4.0, 2.0, 0.0), "break": (8.0, 3.0, 0.0), "semester": (4.8, 4.0, 3.0)}
+SHOP_BOOK_WD = (2.0, 5.0, 10.0)      # from asking to the first training slot (estimate; see shops.md)
+SHOP_TRAIN_H = (6.0, 10.0, 16.0)     # the two students' shop trainings: mill, lathe, saw (person-hours, estimate)
 LEARN = (1.15, 1.35, 1.7)            # a first-time student's hours over a trained person's: assembly and wiring
 LEARN_SHOP = (1.3, 1.6, 2.2)         # the same for machining (CAM, setups, first-article checks)
-SHOP_ACCESS_WD = (2.0, 5.0, 10.0)    # shop training and sign-off before the first machining (estimate; see shops.md)
 SEMESTER_START = datetime.date(2027, 1, 6)
 FINALS_END = datetime.date(2026, 12, 18)
 SHOP_CLOSED = (datetime.date(2026, 12, 19), datetime.date(2027, 1, 5))   # student shops between semesters (estimate)
@@ -473,7 +482,7 @@ def build_jobs(d):
     return out
 
 
-def student_schedule(d, r):
+def student_schedule(d, r, crew=None, person_h=None):
     """Weeks to first print with student hours: the front's network, with every task that needs hands done by a crew
     of CREW students at PERSON_H hours a working day (LEARN penalty), machining only while the shops are open, and the
     rest (orders, approvals, Facilities, the field evaluation) on the calendar as the front times them."""
@@ -485,6 +494,12 @@ def student_schedule(d, r):
     crew_front = int(d["crew"])
     jobs = shop_jobs(d)
     bjobs = build_jobs(d)
+    # the front's other hours (redraws, orders, hand work, the safety and circuit rows): its labor total less the
+    # network's assembly days and the cabinet build
+    asm = [sum(tasks[t][0][j] for t in E._labor_tasks(d) if t in tasks) for j in (0, 1)]
+    asm_h = (asm[0], (asm[0] + asm[1]) / 2, asm[1])
+    cab_h = tuple(E.CAB_H["ft0"][i] + E.CAB_H["rest"][i] for i in range(3))
+    extras = tuple(max(0.0, r["labor_h"][i] - asm_h[i] * E.HOURS_A_DAY * crew_front - cab_h[i]) for i in range(3))
     res = []
     for end in range(3):                               # 0 low, 1 expected, 2 high
         T = {}
@@ -503,9 +518,10 @@ def student_schedule(d, r):
             name = SHOP_TASK[st]
             if name not in T:
                 continue
-            T["shop access: training and sign-off"] = dict(deps=[], dur=SHOP_ACCESS_WD[end], hours=0.0,
-                                                           kind="calendar", shop=False)
-            T[name] = dict(deps=["shop access: training and sign-off", "McMaster stock and hardware"]
+            T["shop booked"] = dict(deps=[], dur=SHOP_BOOK_WD[end], hours=0.0, kind="calendar", shop=False)
+            T["shop training and sign-off"] = dict(deps=["shop booked"], dur=0.0, hours=SHOP_TRAIN_H[end],
+                                                   kind="labor", shop=True)
+            T[name] = dict(deps=["shop training and sign-off", "McMaster stock and hardware"]
                            + (["FT-1T3's bought parts in"] if st == "FT-1T3" and "FT-1T3's bought parts in" in T else []),
                            dur=0.0, hours=h[end] * LEARN_SHOP[end], kind="labor", shop=True)
         for name, h, deps, holds in bjobs:
@@ -513,26 +529,42 @@ def student_schedule(d, r):
                            shop=False)
             if holds in T:
                 T[holds]["deps"].append(name)
-        res.append(_simulate(T, ms, end))
+        if extras[end] > 0:
+            T["orders, redraws, hand work, safety paperwork"] = dict(deps=[], dur=0.0, hours=extras[end] * LEARN[end],
+                                                                    kind="labor", shop=False)
+            T[ms]["deps"].append("orders, redraws, hand work, safety paperwork")
+        res.append(_simulate(T, ms, end, crew=crew, person_h=person_h))
     las = E.lv(d, "laser").meta
     rw = S.RISK_WEEKS * 5
     wd = (res[0]["finish"], res[1]["finish"] + las["risk_p"] * rw, res[2]["finish"] + (rw if las["risk_p"] >= 0.1 else 0))
     hours = tuple(res[i]["hours_total"] for i in range(3))
     split = res[1]["split"]
     return dict(weeks=tuple(x / 5 for x in wd), hours=hours, split=split,
+                hours_after=tuple(res[i]["hours_after"] for i in range(3)),
                 date=tuple(str(ftlib.date_of_wd(x)) for x in wd), chain=res[1]["chain"], tasks=res[1]["T"])
 
 
-def _simulate(T, ms, end, step=0.125):
-    """List scheduling in steps of `step` working days. Labor tasks take person-hours; each person works on one task
-    at a time (at most two people on a task); calendar tasks just take their time once their inputs are done."""
-    # priority: the longest remaining path to the milestone (in days at the expected pace)
-    pace = CREW * PERSON_H["semester"][1]
+def _simulate(T, ms, end, step=0.125, crew=None, person_h=None):
+    """List scheduling in steps of `step` working days over the tasks the milestone waits on. Labor tasks take
+    person-hours: each ready task gets one person first (most remaining path first), then any free person joins the
+    top tasks (at most two on a task); machining only while the shops are open. Calendar tasks just take their time
+    once their inputs are done."""
+    crew = crew or CREW
+    person_h = person_h or PERSON_H
+    anc, todo = set(), [ms]
+    while todo:
+        k = todo.pop()
+        if k in anc or k not in T:
+            continue
+        anc.add(k)
+        todo.extend(T[k]["deps"])
+    after = sum(t["hours"] for k, t in T.items() if t["kind"] == "labor" and k not in anc)
+    T = {k: dict(T[k], deps=[x for x in T[k]["deps"] if x in anc]) for k in anc}
+    pace = crew * person_h["semester"][1]
     succ = {k: [] for k in T}
     for k, t in T.items():
         for dd in t["deps"]:
-            if dd in succ:
-                succ[dd].append(k)
+            succ[dd].append(k)
     memo = {}
 
     def tail(k):
@@ -540,43 +572,47 @@ def _simulate(T, ms, end, step=0.125):
             return memo[k]
         t = T[k]
         own = t["dur"] + (t["hours"] / pace if t["kind"] == "labor" else 0.0)
-        memo[k] = own + max([tail(s) for s in succ[k]] or [0.0])
+        memo[k] = own + max([tail(x) for x in succ[k]] or [0.0])
         return memo[k]
     for k in T:
         tail(k)
     start, finish = {}, {}
     left = {k: t["hours"] for k, t in T.items()}
-    time = 0.0
-    done_set = set()
-    n = 0
-    while ms not in done_set and n < 40000:
+    time, done_set, n = 0.0, set(), 0
+    while ms not in done_set and n < 60000:
         n += 1
-        ready = [k for k in T if k not in done_set and all((dd in done_set) or dd not in T for dd in T[k]["deps"])]
+        ready = [k for k in T if k not in done_set and all(dd in done_set for dd in T[k]["deps"])]
         for k in ready:
             start.setdefault(k, time)
-        # calendar tasks
-        for k in ready:
             t = T[k]
             if t["kind"] == "calendar" and time >= start[k] + t["dur"] - 1e-9:
                 finish[k] = start[k] + t["dur"]
                 done_set.add(k)
-        # labor tasks
-        lab = sorted([k for k in ready if T[k]["kind"] == "labor" and k not in done_set], key=lambda k: -memo[k])
-        per = PERSON_H[period_of(time)][end] * step
-        people = CREW
-        for k in lab:
-            if people <= 0:
-                break
-            if T[k]["shop"] and not shop_open(time):
-                continue
-            use = min(2, people)
-            left[k] -= use * per
-            people -= use
-            if left[k] <= 1e-9:
-                finish[k] = time + step
-                done_set.add(k)
+        lab = sorted([k for k in ready if T[k]["kind"] == "labor" and k not in done_set
+                      and not (T[k]["shop"] and not shop_open(time))], key=lambda k: -memo[k])
+        per = person_h[period_of(time)][end] * step
+        if per > 0 and lab:
+            give, free = {}, crew
+            for k in lab:
+                if free <= 0:
+                    break
+                give[k], free = 1, free - 1
+            for k in lab:
+                if free <= 0:
+                    break
+                if give.get(k) == 1:
+                    give[k], free = 2, free - 1
+            for k, g in give.items():
+                left[k] -= g * per
+                if left[k] <= 1e-9:
+                    finish[k] = time + step
+                    done_set.add(k)
+        if not lab:
+            for k in ready:
+                if T[k]["kind"] == "labor" and T[k]["hours"] <= 0 and k not in done_set:
+                    finish[k] = time
+                    done_set.add(k)
         time += step
-        # calendar tasks that finished within the step
         for k in [k for k in ready if T[k]["kind"] == "calendar" and k not in done_set]:
             if time >= start[k] + T[k]["dur"] - 1e-9:
                 finish[k] = start[k] + T[k]["dur"]
@@ -584,10 +620,10 @@ def _simulate(T, ms, end, step=0.125):
     split = {}
     for k, t in T.items():
         if t["kind"] == "labor":
-            grp = "machining" if t["shop"] else ("BYU builds" if "BYU" in k else
-                                                 ("cabinet" if k in (E.CAB_T0, E.CAB_T1) else "assembly"))
+            grp = ("machining" if t["shop"] else "BYU builds" if "BYU" in k else
+                   "cabinet" if k in (E.CAB_T0, E.CAB_T1) else
+                   "orders, redraws, paperwork" if k.startswith("orders, redraws") else "assembly")
             split[grp] = split.get(grp, 0.0) + t["hours"]
-    # the chain: from the milestone back through the latest-finishing input
     chain, k = [], ms
     while k in T:
         chain.append((k, round(finish.get(k, float("nan")), 1)))
@@ -596,7 +632,8 @@ def _simulate(T, ms, end, step=0.125):
             break
         k = max(deps, key=lambda x: finish[x])
     return dict(finish=finish.get(ms, float("inf")), hours_total=sum(split.values()), split=split,
-                chain=chain[::-1], T={k: (start.get(k), finish.get(k), T[k]["kind"], T[k]["hours"]) for k in T})
+                hours_after=after, chain=chain[::-1],
+                T={k: (start.get(k), finish.get(k), T[k]["kind"], T[k]["hours"]) for k in T})
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -617,13 +654,14 @@ if __name__ == "__main__":
                      ("the same machine with BYU's machining and builds", dict(KNEE, route="byu_shop", t3_route="byu_shop",
                                                                                recoater="byu_belt", piston="byu_screw",
                                                                                frame_src="cut_byu", cab="lean",
-                                                                               owned="strict", tax="byu"))):
+                                                                               owned="fits", tax="byu"))):
         o = evaluate(dd, detail=True)
         print(f"== {name}")
         for row in o["rows"]:
             print(f"   {row[0][:95]:95s} {row[1]:9.0f} {row[2]:9.0f} {row[3]:9.0f}")
         print(f"   purchases {o['purchases'][0]:,.0f} / {o['purchases'][1]:,.0f} / {o['purchases'][2]:,.0f}; "
               f"weeks {o['weeks'][0]:.1f} / {o['weeks'][1]:.1f} / {o['weeks'][2]:.1f} (front, full-time: "
-              f"{o['front_weeks'][1]:.1f}); hours {o['hours'][1]:.0f} {o['hours_split']}; safety {o['safety']}; "
+              f"{o['front_weeks'][1]:.1f}); hours {o['hours'][1]:.0f} {o['hours_split']} (+{o['sched']['hours_after'][1]:.0f} "
+              f"after first print); safety {o['safety']}; "
               f"function {o['function']:.3f}")
         print("   chain:", o["sched"]["chain"])
