@@ -195,7 +195,7 @@
  "comparator_points": [
   {
    "id": "nwpu-blt-c919-wing-spar-flange",
-   "process": "LP-DED (laser solid forming, blown powder)",
+   "process": "LP-DED (NPU's in-house laser additive manufacturing systems)",
    "volume_cm3": 44244.0,
    "build_time_h": 120.0,
    "rate_cm3_h": 368.7

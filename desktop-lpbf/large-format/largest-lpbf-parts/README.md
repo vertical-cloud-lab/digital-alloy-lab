@@ -40,7 +40,8 @@ parts?". Every number below has a source link, is computed from `parts.csv` (mar
   ([AIAA SciTech 2024](https://doi.org/10.2514/6.2024-1994)).
 - **Joined parts go further:** Saab and Divergent's 4.5 m fuselage is 26 LPBF parts joined and bonded by robots
   ([Aerospace Testing International, 2025-12-15](https://www.aerospacetestinginternational.com/news/saab-and-divergent-3d-print-large-fuselage.html)).
-  AVIC's fuselage part, longer than 5 m, was printed in segments and joined, by a process AVIC doesn't name
+  AVIC reports a 3D-printed load-bearing fuselage component longer than 5 m. It describes "segmented component
+  printing and additive fusion joining" for large parts, but names neither the process nor the alloy
   ([Global Times, 2026-11-14](https://www.globaltimes.cn/page/202611/1374287.shtml)).
 
 ## Top 10 by largest dimension (one-piece LPBF)
@@ -51,7 +52,7 @@ parts?". Every number below has a source link, is computed from `parts.csv` (mar
 | 2 | Aerospace expansion section (show part) | Eplus3D, EP-M2050 (36) | not stated | 2024 | Ø1,940 x 240 | not published | maker | [Shifair](https://www.shifair.com/informationDetails/255331.html), [3DPrint](https://3dprint.com/309405/laser-wars-eplus3d-unveils-metal-3d-printer-with-up-to-64-lasers/) |
 | 3 | Hypersonic precooler for LEAP 71 | Farsoon, FS811M-U-8 (8, from the model name) | not stated | 2025 | 1,500 tall | not published | maker and customer | [TCT](https://tctmagazine.com/additive-manufacturing-3d-printing-news/leap-71-farsoon-unveil-1-5-metre-hypersonic-precooler-concept/) |
 | 4 | Intermediate compressor case, 2 mm wall | BLT, BLT-S1500 (26) | titanium alloy | 2023 | Ø1,350 x 205 | not published | maker | [TCT](https://www.tctmagazine.com/blt-goes-big-additive-manufacturing-at-tct-asia-2023/) |
-| 5 | 200 kN rocket thruster for LEAP 71 | Eplus3D, EP-M650-1600 (6 x 500 W), 60 µm layers | AlSi10Mg | 2024 | over 1,300 tall | 43.5 kg, 354 h, no post-processing | maker and customer | [3DPI](https://3dprintingindustry.com/news/worlds-largest-single-piece-3d-printed-rocket-thruster-by-leap-71-and-eplus3d-at-formnext-2024-234491/), [TCT](https://www.tctmagazine.com/leap-71-presents-two-large-scale-single-piece-rocket-engines-computational-engineering/) |
+| 5 | 200 kN rocket thruster for LEAP 71 | Eplus3D, EP-M650-1600 (6 x 500 W), 60 µm layers | AlSi10Mg | 2024 | 1,300 tall | 43.5 kg, 354 h, no post-processing | maker and customer | [3DPI](https://3dprintingindustry.com/news/worlds-largest-single-piece-3d-printed-rocket-thruster-by-leap-71-and-eplus3d-at-formnext-2024-234491/), [TCT](https://www.tctmagazine.com/leap-71-presents-two-large-scale-single-piece-rocket-engines-computational-engineering/) |
 | 5= | Array panel | BLT, BLT-S1000 (8 to 12) | aluminum alloy | not stated | 1,125 x 1,300 x 20 | 3.5 kg, 50 h | maker | [BLT](https://www.xa-blt.com/en/product/blt-s1000/?category=8) |
 | 7 | Copper combustion chamber | AMCM, M 8K (8) | copper alloy | not stated | 1,200 | not published | photo caption only | [AMCM](https://amcm.com/) |
 | 8 | Rocket compartment (show part) | Eplus3D, EP-M1250 (9) | IN718 | 2022 | 630 x 630 x 1,100 | not published | maker | [TCT](https://www.tctmagazine.com/eplus-3d-launches-nine-laser-metal-3d-printer/) |
@@ -146,7 +147,7 @@ The issue named these makers. The largest part each has shown, with sources in `
   - Renishaw RenAM 500Q: 150 cm³/h on 4 lasers ([data sheet](https://www.renishaw.com/media/pdf/en/af0f3a26f6cf407daa6865947339ab93.pdf)).
   - NXG XII 600: 1,000 cm³/h on 12 ([SLM Solutions, 2022](https://nikon-slm-solutions.com/newsroom/sintavia-places-an-industry-advancing-order-of-two-nxg-xii-600s-from-slm-solutions/)).
   - Velo3D Sapphire XC: 800 cm³/h on 8 ([Velo3D](https://www.velo3d.com/sapphire-xc)).
-  - BLT-S1500: 900 cm³/h on 26 ([BLT deck, 2026](https://cdn.goengineer.com/blt-presentation-1c.pdf)).
+  - BLT-S1500: 900 cm³/h on 26 ([BLT deck, © 2023](https://cdn.goengineer.com/blt-presentation-1c.pdf)).
 
   Colibrium's own X Line 2000R data sheets give 29-68 % of the theoretical rate once recoating is counted
   ([IN718, 2024-11-14](https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf);
@@ -155,7 +156,8 @@ The issue named these makers. The largest part each has shown, with sources in `
   faster than one did (19 h against 52 h), not 4 times, because recoating time does not shrink
   ([Wong et al. 2019](https://doi.org/10.1007/s00170-019-04417-3)).
 - **Recoating sets a floor that grows with height.** It takes about 9 s per layer on a 250 mm Renishaw bed
-  ([Renishaw TEMPUS white paper](https://renishaw.com/resourcecentre/en/download/white-paper-the-impact-of-tempus-technology--137418))
+  (TEMPUS removes "up to nine seconds of build time from every layer";
+  [Renishaw brochure](https://www.renishaw.com/media/pdf/en/96341de974c64706b0b6700b7c138e0a.pdf))
   and 12 s on a Prima Print Sharp 250 ([PoliTo thesis, 2025](https://webthesis.biblio.polito.it/35024/1/tesi.pdf)).
   At about 10 s per layer on a 1.5 m bed (estimate, at the usual 150 mm/s;
   [Chalmers, 2022](https://research.chalmers.se/publication/534021/file/534021_Fulltext.pdf)), a 1.5 m tall build
@@ -181,8 +183,9 @@ The issue named these makers. The largest part each has shown, with sources in `
    stress-relieved and often HIPed: GE's frame and Launcher's chamber were, while LEAP 71's demonstration thruster got
    no post-processing. So furnace and HIP-vessel size cap part size too. Those sizes were not checked here.
 3. **Build time, and the risk of losing a multi-week build.** Meter-scale parts take 10-20 days and 17,000-25,000
-   layers at 60 µm (estimate). LEAP 71, Eplus3D and HBD all stress that their builds ran uninterrupted. NIST changed
-   filters twice in about 270 h on a single-laser machine
+   layers at 60 µm (estimate). LEAP 71, Eplus3D and HBD all stress that their builds ran uninterrupted. NIST notes that
+   "builds of 200 h to 300 h are frequent in industry and builds lasting longer than 400 hours are not uncommon",
+   and it needed two filter changes in about 270 h of use on a single-laser EOS M270
    ([NIST TN 1801, 2013](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1801.pdf)).
 4. **Gas flow and spatter over a big bed.** Fraunhofer: "the challenge is to realize a homogeneous shielding gas flow
    over the entire powder bed"
@@ -193,11 +196,11 @@ The issue named these makers. The largest part each has shown, with sources in `
    The AMRC found that multi-laser builds make more spatter, and that weaker gas flow caused lack of fusion and
    shorter fatigue life ([Metals, 2025](https://eprints.whiterose.ac.uk/id/eprint/230301/1/metals-15-00807.pdf)).
 5. **Powder.** AMCM's M 8K "moves up to four tons of powder along the Z-axis" (AMCM, 2026-03-09). At 55 % packing, a
-   1.5 x 1.5 x 1.2 m bed holds about 6.6 t of Ti-6Al-4V, 12 t of IN718 or 4 t of AlSi10Mg (estimate). Penn State
-   loaded 61 kg of Ti-6Al-4V for one 172 mm tall build on a 250 mm machine
+   1.5 x 1.5 x 1.2 m bed holds about 6.6 t of Ti-6Al-4V, 12 t of IN718 or 4 t of AlSi10Mg (estimate). Penn State's
+   cost model puts the powder for one 172 mm tall build on a 250 mm EOS M280 at 61 kg of Ti-6Al-4V
    ([Barclift et al., 2016](https://utw10945.utweb.utexas.edu/sites/default/files/2016/162-Barclift.pdf)).
 6. **Inert gas.** BLT quotes 10-15 L/min of argon for its 1-1.5 m machines, against 0-2 L/min for small ones
-   ([BLT deck, 2026](https://cdn.goengineer.com/blt-presentation-1c.pdf)). Colibrium's X Line uses 17-34 L/min
+   ([BLT deck, © 2023](https://cdn.goengineer.com/blt-presentation-1c.pdf)). Colibrium's X Line uses 17-34 L/min
    ([brochure](https://www.colibriumadditive.com/sites/default/files/41222_DMLM_X%20Line_Bro_A4_EN_v1.pdf)).
    At 15 L/min, a 354 h build uses about 320 m³ of argon (estimate). That is a running cost rather than a hard limit.
 
@@ -208,13 +211,13 @@ cracking decide which alloys work at size. Time, powder and gas decide the cost.
 
 | Part | Process | Size | Mass | Time | Average rate | Source |
 |---|---|---|---|---|---|---|
-| MX3D bridge, Amsterdam | WAAM, two printed parts | 12.2 m | 4,500 kg | about 6 months, calendar time | not computed | [Univ. Twente, 2021](https://www.utwente.nl/en/about-us/news-events-ceremonies/news/2021/7/1125464/world-premiere-queen-maxima-opens-first-3d-printed-steel-bridge) |
+| MX3D bridge, Amsterdam | WAAM, two printed parts | 12.2 m | 4,500 kg of stainless steel | about 6 months, calendar time | not computed | [Dezeen, 2021](https://www.dezeen.com/2021/07/19/mx3d-3d-printed-bridge-stainless-steel-amsterdam/), [Univ. Twente, 2021](https://www.utwente.nl/en/about-us/news-events-ceremonies/news/2021/7/1125464/world-premiere-queen-maxima-opens-first-3d-printed-steel-bridge) |
 | Aluminum spar, Cranfield | WAAM | 6 m | 300 kg | not stated | | [TCT, 2016](https://www.tctmagazine.com/cranfield-university-believe-they-have-3d-printed-the-bigges/) |
-| Soo Locks lever arm, Lincoln Electric | WAAM, 2 sections welded | 4.27 m | 2,722 kg | delivered in about 12 weeks | | [3DPrint.com, 2026](https://3dprint.com/324351/when-castings-take-18-months-how-3d-printing-helped-fix-the-soo-locks/) |
-| C919 wing spar flange | laser DED | 3.07 m | 196 kg | about 5 days | 1.6 kg/h (computed) | [Huanqiu, 2019](https://m.huanqiu.com/article/9CaKrnKhf7P) |
-| RS-25 full-scale nozzle liner, NASA RAMPT | laser DED | 2.82 x 2.44 m | 1,814 kg | "several months" | | [NASA](https://www.nasa.gov/rapid-analysis-and-manufacturing-propulsion-technology) |
-| Excavator arm, ORNL | WAAM | 2.13 m | 181 kg | 5 days | 1.5 kg/h | [OSTI, 2017](https://www.osti.gov/servlets/purl/1412050) |
-| 65 %-scale RS-25 nozzle with channels | laser DED | Ø1.47 x 1.83 m | not stated | about 90 days | under 16 cm³/h for the channel walls | [NTRS, 2021](https://ntrs.nasa.gov/api/citations/20210018424/downloads/AIAA_Process-Dev-Hotfire_NASA%20HR-1_2021.pdf) |
+| Soo Locks arrestor arm, Lincoln Electric | WAAM, 2 sections welded | 12 ft (3.7 m) | about 2,700 kg (6,000 lb) | fabricated in 12 weeks | | [ORNL, 2026](https://www.ornl.gov/news/metal-manufacturing-innovation-inside-mdf-and-lincoln-electrics-partnership), [3DPrint.com, 2026](https://3dprint.com/324351/when-castings-take-18-months-how-3d-printing-helped-fix-the-soo-locks/) |
+| C919 wing spar flange, NPU | laser DED | 3.07 m | 196 kg | 5 days | 1.6 kg/h (computed) | [Huanqiu, 2019](https://m.huanqiu.com/article/9CaKrnKhf7P), [3DPI, 2013](https://3dprintingindustry.com/news/going-large-on-3d-printed-aerospace-parts-4791/) |
+| RS-25 full-scale nozzle liner, NASA RAMPT (DM3D) | laser DED | 2.82 m tall, Ø2.41 m | not stated | not stated | | [NASA AMUG slides, 2023](https://ntrs.nasa.gov/api/citations/20230003675/downloads/AMUG%20-%20Rocket%20Engine%20Successes%20and%20Failures_March%202023.pdf) |
+| Excavator arm, ORNL | WAAM | over 7 ft (2.1 m) | 181 kg (400 lb) | 5 days | 1.5 kg/h (computed) | [OSTI, 2017](https://www.osti.gov/servlets/purl/1412050) |
+| 65 %-scale RS-25 nozzle with channels | laser DED | Ø1.52 x 1.78 m | not stated | 90 days of deposition | under 16 cm³/h for the channel walls | [NASA AMUG slides, 2023](https://ntrs.nasa.gov/api/citations/20230003675/downloads/AMUG%20-%20Rocket%20Engine%20Successes%20and%20Failures_March%202023.pdf), [NTRS, 2021](https://ntrs.nasa.gov/api/citations/20210018424/downloads/AIAA_Process-Dev-Hotfire_NASA%20HR-1_2021.pdf) |
 | Panama chock, AML3D | WAAM | not stated | 1,450 kg | 280 h | 5.2 kg/h (computed) | [InDaily, 2021](https://www.indailysa.com.au/news/business/2021/09/16/worlds-largest-3d-printed-deck-fitting-declared-shipshape) |
 
 `comparators.csv` has 16 rows, including RAMLAB's 400 kg WAAMpeller, Lockheed's 1.17 m electron-beam titanium dome,
@@ -226,9 +229,9 @@ Naval Group's 300 kg hollow blade, its 2.5 m, 1 t five-blade propeller and a Tit
   3-12 m and several tonnes.
 - **The catch is resolution.** LPBF parts carry 2 mm walls, lattices and internal channels. DED and WAAM parts are
   near-net at the millimeter scale and need machining. For thin-walled nozzles with cooling channels, laser DED was
-  not faster: NASA's 40 in and 65 % RS-25 nozzles took 30 and about 90 days of deposition
-  ([NASA, 2020](https://www.nasa.gov/centers/marshall/news/releases/2020/future-rocket-engines-may-include-large-scale-3d-printing.html);
-  NTRS, 2021).
+  not faster: NASA's 40 in nozzle took 30 days to fabricate
+  ([NASA, 2020](https://www.nasa.gov/centers/marshall/news/releases/2020/future-rocket-engines-may-include-large-scale-3d-printing.html)),
+  and its 65 % RS-25 nozzle took 90 days of deposition (NASA AMUG slides, 2023).
 
 ## What this means for issue 441 ("is LPBF too slow for large parts?")
 
@@ -251,6 +254,10 @@ Naval Group's 300 kg hollow blade, its 2.5 m, 1 t five-blade propeller and a Tit
 
   Each row in `parts.csv` and `comparators.csv` gives a source link and date. Derived values are explained in the
   `estimates` column.
+- **Second check:** the top-10 rows and the Sintavia, GE, Falcontech and LPBF-XXL figures were re-read on their
+  pages. So were the sources behind the scaling, limits and comparison sections. That check corrected several
+  comparator figures and the wording of the NIST, Penn State, NASA and AVIC points. Other rows in `parts.csv`
+  rest on the quotes the sweep agents recorded.
 - **Volumes from mass** use nominal alloy densities, so the rates count part volume only, without supports.
 - **Sizes may be overall lengths, diameters or heights.** Makers rarely say which axis a quoted size is, so
   `dims_mm` keeps their wording.
