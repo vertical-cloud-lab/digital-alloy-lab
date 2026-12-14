@@ -277,8 +277,42 @@ def laser_levels():
     return [Level("laser", "L1q", "L1q: SPI redPOWER QUBE AC 300 (new, by quote)", base.remove, (q, col, *l10a), meta,
                   "estimate", f"{PROC_SRC} LO-LAS-05, LO-COL-04; controls/options.csv CTL-SW-SPI-QUBE-AC")]
 
+# Two more build-at-BYU choices, added to close the E8 bars' gap (README):
+# Plate heat. The bed-recoater run's one-zone option (BR-H-STOCK): the well block is left unheated and the plate's own
+# cartridges heat it, so the second heater zone (H5: a SOLO controller, an SSR and a heat sink) goes. The bed-recoater
+# run's two cheaper picks use it; by its thermal scaling the first three E8 bars take 4.1 h against 8.4 h with the
+# block at set point, since the scan, not the plate's heat, then sets the pace. The cost: the plate outgrows its bore
+# by 118 um end to end on the T3, so the bore is drawn 0.12 mm longer before it is cut; and a colder plate edge.
+# Under the students' route the T3 heater plate (MK-25) becomes bar stock cut and drilled by the students (the
+# bed-recoater run's 2 h), in place of the assistants' CNC job. The other routes keep MK-25 as quoted (conservative).
+WELL_PLATE_H = (2.0, 3.0, 4.5)        # sawing, facing and drilling the plate from bar: 2 h trained, x 1.0-2.25
+WELL_SRC = f"{BR_SRC} BR-H-STOCK-D40, BR-H-STOCK-T3; desktop-lpbf/pareto/bed-recoater/README.md answers 1 and 7"
 
-NEW_VARS = ["recoater", "frame_src", "heater", "cab", "io", "shop", "owned", "tax"]
+
+def well_levels():
+    return [Level("well", "heated", "well block heated as a second zone (H5, as drawn)", (), (),
+                  dict(hours=(0.0, 0.0, 0.0)), "quote", "desktop-lpbf/fast-track/parts.csv H5"),
+            Level("well", "cold", "well block left unheated: one heater zone, the bore drawn 0.12 mm longer "
+                  "(bed-recoater BR-H-STOCK)", ("H5",), (), dict(hours=(0.5, 1.0, 2.0)), "estimate", WELL_SRC)]
+
+
+# Wire EDM of the T3 bore (F1e). Outside, by estimate: 4.7-7.8 h of wire time, $350-1,250 (parts.csv F1e). At BYU:
+# PF's Manufacturing Shop runs a wire EDM for campus departments by work order, last published at $65/h (2021);
+# MFGEN 101's TA-run wire EDM is the other route (fee not published). Here PF bills the wire time plus 1-2 h of
+# setup at $65/h, as an internal charge (no sales tax), on the outside shop's 1-3 week timing (its queue: 1-4 weeks).
+PF_EDM_H = (4.7 + 1.0, (4.7 + 7.8) / 2 + 1.5, 7.8 + 2.0)
+PF_EDM_SRC = ("desktop-lpbf/fast-track/parts.csv F1e (wire time); byu-built/research/shops.csv (PF Manufacturing "
+              "Shop: wire EDM, $65/h academic when last published)")
+
+
+def edm_levels():
+    return [Level("edm", "outside", "T3 bore by an outside wire-EDM shop (F1e, as drawn)", (), (), {}, "estimate",
+                  "desktop-lpbf/fast-track/parts.csv F1e"),
+            Level("edm", "pf", "T3 bore on PF Manufacturing Shop's wire EDM at $65/h", (), (),
+                  dict(usd=tuple(PF_RATE * h for h in PF_EDM_H)), "estimate", PF_EDM_SRC)]
+
+
+NEW_VARS = ["recoater", "frame_src", "heater", "cab", "io", "shop", "owned", "tax", "well", "edm"]
 
 
 def install():
@@ -286,7 +320,7 @@ def install():
     if "recoater" in S.LEVELS:
         return
     for lv_ in (recoater_levels() + frame_src_levels() + heater_levels() + cab_levels() + io_levels() + shop_levels()
-                + owned_levels() + tax_levels()):
+                + owned_levels() + tax_levels() + well_levels() + edm_levels()):
         S.LEVELS.setdefault(lv_.var, {})[lv_.id] = lv_
     for lv_ in piston_levels():
         S.LEVELS["piston"][lv_.id] = lv_
@@ -344,6 +378,13 @@ def lines_for(d):
         if d.get("bed") not in ("t3", "d40_then_t3"):
             L = [x for x in L if x["id"] != "H1t3"]
         _ = new
+    if d.get("edm", "outside") == "pf":
+        lo, ex, hi = S.LEVELS["edm"]["pf"].meta["usd"]
+        for x in L:
+            if x["id"] == "F1e":
+                x.update(lo=lo, hi=hi, exp=ex, taxable=False, status="estimate", source=PF_EDM_SRC,
+                         item="Wire EDM of the T3 block's bore and overflow slot on PF Manufacturing Shop's wire EDM "
+                              f"({PF_EDM_H[0]:.1f}-{PF_EDM_H[2]:.1f} h at ${PF_RATE:.0f}/h, an internal charge)")
     zaber_left = d.get("recoater", "zaber") == "zaber" or d.get("piston") == "zaber_vsr20a"
     if not zaber_left:
         L = [x for x in L if x["id"] not in ("C5a", "ZU1")]
@@ -499,9 +540,14 @@ def student_jobs(d):
     """{state: (student hours (lo, exp, hi), assistants' hours (lo, exp, hi))} for the students' route: the students'
     own hours already carry make_buy.csv's learning penalty; the assistants' are a trained person's."""
     out = {}
+    cold = d.get("well", "heated") == "cold"
     for r in student_pieces(d):
         st = r["state"]
         a = out.setdefault(st, [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
+        if cold and r["id"] == "MK-25":             # the plate from bar stock, cut and drilled by the students
+            for i in range(3):
+                a[0][i] += WELL_PLATE_H[i]
+            continue
         for i, k in enumerate(("low", "exp", "high")):
             a[0][i] += float(r[f"student_h_{k}"] or 0.0)
             a[1][i] += float(r[f"assistant_h_{k}"] or 0.0)
@@ -636,6 +682,10 @@ def build_jobs(d):
     fh = S.LEVELS["frame_src"][d.get("frame_src", "cut_8020")].meta.get("hours", (0, 0, 0))
     if any(fh):
         out.append(("frame cut and tapped at BYU", fh, ["S1's bought parts in"], "S1 optics bench assembled"))
+    wh = S.LEVELS["well"][d.get("well", "heated")].meta.get("hours", (0, 0, 0))
+    if any(wh):
+        out.append(("one heater zone: the bore redrawn 0.12 mm longer, the plate's wiring changed", wh, [],
+                    "FT-0 -> FT-1 upgrade"))
     las = E.lv(d, "laser").meta
     if las["cooling"] == "water" and d.get("cooling") == "loop":
         out.append(("chilled-water loop skid plumbed and leak-tested at BYU", (8.0, 14.0, 24.0),
@@ -825,7 +875,7 @@ KNEE = dict(family="diy", laser="L1", cooling="loop", chamber="box", bed="d40_th
             window="d100", circuits="C", field_eval="prebooked", site="buy", handling="glove_bag", cylinder="wall",
             pump="yes", controls="rtc4_refurb_pc", monitoring="deferred", crew="2", recoater="zaber",
             frame_src="cut_8020", heater="lulzbot", cab="as_drawn", io="pinode", shop="students", owned="none",
-            tax="paid")
+            tax="paid", well="heated", edm="outside")
 
 
 def money(x):

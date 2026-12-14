@@ -12,7 +12,8 @@ The rules (README, "Make, buy or outsource"):
     (counterbores, taps) the lean plan gives it;
   - a sealing face (O-ring gland or window seat, Ra 0.4-0.8 um) or an H7 sliding bore: outside. These set the argon
     seal and the bed's fit, a remade one costs weeks, BYU has no honing or lapping, and the outside price is small;
-  - the T3 bore: wire EDM outside (bill line F1e); BYU machines the block around it;
+  - the T3 bore: wire EDM on PF's machine (bill line F1e, byu.py's edm level; outside if PF can't); BYU machines
+    the block around it;
   - other pieces with a +-0.0005 in. (0.013 mm) feature: BYU, on the ME Prototyping Lab's CNC run by its assistants
     from a STEP file (no fee; stock only);
   - the rest: BYU, students on the ME Prototyping Lab's manual mill, lathe and saw after its one-on-one training.
@@ -51,7 +52,8 @@ OUT_SEAL = {
     "MK-21a": "light port: window seat and SM1 thread on a seal face",
     "MK-21c": "cube port: O-ring face",
 }
-EDM = {"MK-24": "the 112.20 x 51.20 bore with R5 corners goes to wire EDM outside (line F1e); BYU machines the block"}
+EDM = {"MK-24": "the 112.20 x 51.20 bore with R5 corners goes to PF's wire EDM (line F1e; outside if PF can't); "
+                 "BYU machines the block"}
 FIT_TO_PART = {"MK-22b": "bore cut to the measured collimator + 0.10: better made at BYU, next to the part it fits"}
 
 
@@ -97,7 +99,7 @@ def decide(pid, p, h, b, flat_disp, v1_route):
         return "outsource (flat)", ("laser-cut plate or bent sheet: the vendor's price is mostly the 6061 itself, and "
                                     "BYU keeps the counterbores and taps")
     if pid in EDM:
-        return "make at BYU + wire EDM outside", EDM[pid]
+        return "make at BYU + wire EDM (PF)", EDM[pid]
     if pid in FIT_TO_PART:
         return "make at BYU: assistants' CNC", FIT_TO_PART[pid]
     if "0.0005" in tol:
@@ -121,8 +123,10 @@ BOUGHT = [
      "the worst load is 33 N (T3, bed-recoater run), a 12 mm ball screw carries hundreds of N; 20 um layers are 1/250 of "
      "a turn of a 5 mm lead, the stage only goes down between layers so backlash is taken up by the load"),
     ("E4", "Scan-head frame, 80/20 cut and tapped by 80/20", (1000, 1500), "uncut 80/20 sticks, cut on the shop's saw and "
-     "end-tapped at BYU", "stage_parts.csv C", (6, 10, 16), "make at BYU",
-     "the same sections, so the frame's FEA holds; square cuts within 0.2 mm on a cold saw with a stop"),
+     "end-tapped at BYU", "stage_parts.csv C", (6, 10, 16), "buy (80/20 cuts it)",
+     "BYU could cut the same sections (square within 0.2 mm on a cold saw with a stop, so the frame's FEA holds), but "
+     "uncut sticks ship oversize: their freight, $206-486 with the bars, cancels the $278 of 80/20's cutting, so the "
+     "search never picks cut_byu"),
     ("H1, H1t3", "Cartridge heaters, LulzBot 24 V 50 W", (20, 30), "the same size from generic 3D-printer stock, 1.5x the "
      "count for spares", "stage_parts.csv D", (0, 0, 0), "buy (cheaper source)",
      "same Ø6 x 20 mm 24 V 50 W part; the cabinet's thermal fuse and over-temperature cut-out stay"),
@@ -138,13 +142,28 @@ BOUGHT = [
     ("L10w", "Chilled-water loop parts (heat exchanger, pump, reservoir, fittings)", (3472, 3500),
      "a small recirculating chiller on 120 V for a laser that sheds under 1 kW", "stage_parts.csv F",
      (0, 0, 0), "option", "the loop needs Facilities' tie-in; a chiller needs its own circuit"),
-    ("F1e", "Wire EDM of the T3 bore (outside shop)", (350, 1250), "BYU's PF Manufacturing Shop or the MFGEN lab's wire EDM",
-     "shops.csv", (0, 0, 0), "outsource (ask PF first)", "no student wire EDM; PF bills staff time ($65/h in 2021)"),
+    ("F1e", "Wire EDM of the T3 bore (outside shop)", (350, 1250), "BYU's PF Manufacturing Shop (or the MFGEN lab's "
+     "TA-run wire EDM, fee not published)", "shops.csv; byu.py edm_levels", (0, 0, 0), "make at BYU: PF's wire EDM",
+     "4.7-7.8 h of wire time plus 1-2 h of setup at PF's $65/h is $370-640, an internal charge with no sales tax, "
+     "against $350-1,250 outside; students can't run a wire EDM. Ask PF its queue and whether it holds the bore's "
+     "+/-0.0005 in. first"),
+    ("H5", "Second heater zone: SOLO SL4848-VR-D, Crydom D1D20 SSR, heat sink", (256.36, 276.36),
+     "none: one heater zone, the well block left unheated (bed-recoater BR-H-STOCK); the T3 bore drawn 0.12 mm longer",
+     "bed-recoater/options.csv BR-H-STOCK-D40, BR-H-STOCK-T3", (0.5, 1, 2), "drop (one heater zone)",
+     "the bed-recoater run's two cheaper picks use it: with the block unheated the plate sheds its laser heat faster, "
+     "so the first three E8 bars take 4.1 h against 8.4 h with the block at set point; the plate outgrows its bore by "
+     "118 um end to end, so the bore is drawn longer"),
+    ("B1", "Workbench 72 x 36 in., 1-3/4 in. maple top, 14 ga steel legs (Global Industrial 606987BL)", (769, 769),
+     "a frame welded or bolted at BYU from steel tube under a bought maple top", "Global Industrial 72 x 36 x 1-3/4 in. "
+     "maple top, square edge: $419.95 (search snippet, 2026-12-14)", (8, 14, 24), "buy",
+     "the maple top alone is $412-560, so a BYU frame saves at most about $200-300 for 8-24 h, and the fixturing FE "
+     "(PR 421) and the anchor clips (B7) were drawn on this bench"),
     ("C6", "Control cabinet (as drawn, built at BYU)", (1000, 1500), "already built at BYU (CTL-PANEL-DIY)",
      "controls/options.csv", (0, 0, 0), "make at BYU (as the front)", "a UL 508A panel shop costs $4,000-10,000"),
     ("L3, L4, L5b, L8b, L9, G5, G6", "Scan head, lens, scan card, window, beam dump, O2 analyzers", (0, 0),
-     "none", "", (0, 0, 0), "buy", "optics and sensors; the cheaper scan controllers (OPAL, JCZ) fail the process run's "
-     "needs (pre-alpha firmware; a marking board's laser port)"),
+     "none", "", (0, 0, 0), "buy", "optics and sensors; a used hurrySCAN 25 at about $1,300 costs less than a galvo set "
+     "rated for 300 W, and building one means coated mirrors and servo tuning; the cheaper scan controllers (OPAL, "
+     "JCZ) fail the process run's needs (pre-alpha firmware; a marking board's laser port)"),
     ("S2, S15, S18, S19, S21, S23, S26", "Safety kit (eyewear, FR coats, tools, spill kit, storage, bump test, LOTO)",
      (0, 0), "none", "", (0, 0, 0), "buy", "safety is never traded; owned items are in inventory.csv"),
 ]

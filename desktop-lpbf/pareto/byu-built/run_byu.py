@@ -62,13 +62,13 @@ P1 = dict(
     monitoring=["deferred"],
     crew=["2"],
     recoater=["byu_belt"], frame_src=["cut_8020"], heater=["generic"], cab=["lean"], io=["opta"],
-    shop=["students"], owned=["checked"], tax=["byu"],
+    shop=["students"], owned=["checked"], tax=["byu"], well=["cold"], edm=["pf"],
 )
 # Phase 2: who makes what
 P2 = dict(recoater=["zaber", "byu_belt", "misumi_lx"], piston=["thorlabs", "byu_screw", "misumi_lx"],
           io=["pinode", "opta"], route=["outside", "byu_shop"], t3_route=["mix_cheap", "byu_shop"])
-NEAR_USD = 2500.0                # phase 2 also takes safe designs within this of the front's price at their function
-P2_MAX_USD = 40000.0             # and only those whose cheapest version is under this (expected purchases)
+N_E8 = 10                        # phase 2 takes the phase-1 front, the N_E8 cheapest E8 designs, and for each laser
+                                 # its best design under the budget and its cheapest E8 design
 
 
 def designs1():
@@ -199,16 +199,18 @@ def main():
     F = np.array([[r["purchases"][1], -r["function"]] for r in safe])
     m = nondominated(F)
     fr = sorted([r for r, ok in zip(safe, m) if ok], key=lambda r: r["purchases"][1])
-    # the price of the front at each function: a safe design within NEAR_USD of it (and its E8 twin) goes on
-    skel = []
-    for r in safe:
-        p, f = r["purchases"][1], r["function"]
-        ref = min([q["purchases"][1] for q in fr if q["function"] >= f - 1e-9] or [p])
-        if p <= ref + NEAR_USD and p <= P2_MAX_USD:
-            skel.append(r)
-    e8f = [r for r in safe if e8(r["design"])]
-    e8f.sort(key=lambda r: r["purchases"][1])
-    skel += e8f[:10]
+    # phase 2's skeletons: the front (its ties included), the cheapest E8 designs, and each laser's best and cheapest
+    skel = list(fr)
+    e8f = sorted([r for r in safe if e8(r["design"])], key=lambda r: r["purchases"][1])
+    skel += e8f[:N_E8]
+    for las in P1["laser"]:
+        mine = [r for r in safe if r["design"]["laser"] == las]
+        und = [r for r in mine if r["purchases"][1] <= BUDGET]
+        if und:
+            skel.append(max(und, key=lambda r: (round(r["function"], 4), -r["purchases"][1])))
+        me8 = [r for r in mine if e8(r["design"])]
+        if me8:
+            skel.append(min(me8, key=lambda r: r["purchases"][1]))
     seen, sk2 = set(), []
     for r in skel:
         k = key(r["design"])
