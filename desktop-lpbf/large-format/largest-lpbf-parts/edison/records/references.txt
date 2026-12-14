@@ -1,0 +1,59 @@
+1. (ahmed2026additivemanufacturingin pages 13-15): Juraij Ahmed. Additive manufacturing in rocket propulsion systems: a literature review. The Aeronautical Journal, pages 1-30, Sep 2026. URL: https://doi.org/10.1017/aer.2026.10229, doi:10.1017/aer.2026.10229. This article has 1 citations.
+
+2. (wang2024areviewon pages 5-7): Xin Wang, Dongyun Zhang, Ang Li, Denghao Yi, and Tianci Li. A review on traditional processes and laser powder bed fusion of aluminum alloy microstructures, mechanical properties, costs, and applications. Materials, 17:2553, May 2024. URL: https://doi.org/10.3390/ma17112553, doi:10.3390/ma17112553. This article has 74 citations.
+
+3. (khorasani2020areviewof pages 8-11): AmirMahyar Khorasani, Ian Gibson, Jithin Kozhuthala Veetil, and Amir Hossein Ghasemi. A review of technological improvements in laser-based powder bed fusion of metal printers. The International Journal of Advanced Manufacturing Technology, 108:191-209, May 2020. URL: https://doi.org/10.1007/s00170-020-05361-3, doi:10.1007/s00170-020-05361-3. This article has 331 citations.
+
+4. (rothfelder2023abriefhistory pages 46-46): Richard Rothfelder, Florian Nahr, Lova Chechik, Dominic Bartels, and Michael Schmidt. A brief history of the progress of laser powder bed fusion of metals in europe. Journal of Manufacturing Science and Engineering, Aug 2023. URL: https://doi.org/10.1115/1.4062788, doi:10.1115/1.4062788. This article has 17 citations.
+
+5. (love2019applicationoflaser pages 1-6): Lonnie Love, Ryan Dehoff, and III Fred List. Application of laser powder bed fusion for transformational challenge reactor core. ArXiv, Nov 2019. URL: https://doi.org/10.2172/1865764, doi:10.2172/1865764. This article has 2 citations.
+
+6. (yuhang2025theapplicationofa pages 3-5): YAO Yuhang and S Yicheng. The application of laser forming technology in additive manufacturing and its quality monitoring. Unknown journal, 2025.
+
+7. (ferreira2024technologicalcapabilitiesand pages 28-30): Bruna Torres Ferreira, António Alves de Campos, Ricardo Casati, Afonso Gonçalves, Marco Leite, and Inês Ribeiro. Technological capabilities and sustainability aspects of metal additive manufacturing. Progress in Additive Manufacturing, 9:1737-1773, Nov 2023. URL: https://doi.org/10.1007/s40964-023-00534-4, doi:10.1007/s40964-023-00534-4. This article has 37 citations and is from a peer-reviewed journal.
+
+8. (rothfelder2023abriefhistory pages 45-46): Richard Rothfelder, Florian Nahr, Lova Chechik, Dominic Bartels, and Michael Schmidt. A brief history of the progress of laser powder bed fusion of metals in europe. Journal of Manufacturing Science and Engineering, Aug 2023. URL: https://doi.org/10.1115/1.4062788, doi:10.1115/1.4062788. This article has 17 citations.
+
+9. (ferreira2024technologicalcapabilitiesand pages 26-28): Bruna Torres Ferreira, António Alves de Campos, Ricardo Casati, Afonso Gonçalves, Marco Leite, and Inês Ribeiro. Technological capabilities and sustainability aspects of metal additive manufacturing. Progress in Additive Manufacturing, 9:1737-1773, Nov 2023. URL: https://doi.org/10.1007/s40964-023-00534-4, doi:10.1007/s40964-023-00534-4. This article has 37 citations and is from a peer-reviewed journal.
+
+10. (asnafi2021applicationoflaserbased pages 4-5): Nader Asnafi. Application of laser-based powder bed fusion for direct metal tooling. ArXiv, 11:458, Mar 2021. URL: https://doi.org/10.3390/met11030458, doi:10.3390/met11030458. This article has 48 citations.
+
+11. (favero2025additivemanufacturingfor pages 31-34): G Favero. Additive manufacturing for advanced heat transfer solutions: from material to thermal management application. Unknown journal, 2025.
+
+12. (love2019applicationoflaser pages 12-18): Lonnie Love, Ryan Dehoff, and III Fred List. Application of laser powder bed fusion for transformational challenge reactor core. ArXiv, Nov 2019. URL: https://doi.org/10.2172/1865764, doi:10.2172/1865764. This article has 2 citations.
+
+13. (rothfelder2023abriefhistory pages 46-47): Richard Rothfelder, Florian Nahr, Lova Chechik, Dominic Bartels, and Michael Schmidt. A brief history of the progress of laser powder bed fusion of metals in europe. Journal of Manufacturing Science and Engineering, Aug 2023. URL: https://doi.org/10.1115/1.4062788, doi:10.1115/1.4062788. This article has 17 citations.
+
+14. (love2019applicationoflaser pages 6-12): Lonnie Love, Ryan Dehoff, and III Fred List. Application of laser powder bed fusion for transformational challenge reactor core. ArXiv, Nov 2019. URL: https://doi.org/10.2172/1865764, doi:10.2172/1865764. This article has 2 citations.
+
+15. (favero2025additivemanufacturingfora pages 31-34): G Favero. Additive manufacturing for advanced heat transfer solutions: from material to thermal management application. Unknown journal, 2025.
+
+16. (yuhang2025theapplicationofa pages 1-3): YAO Yuhang and S Yicheng. The application of laser forming technology in additive manufacturing and its quality monitoring. Unknown journal, 2025.
+
+17. (herzog2024optimizationoflargescale pages 1-4): Dirk Herzog, Maria I. Maiwald, Ashish Sharma, Nick Markovic, Philipp Manger, Ailsa McGugan, Andy Harris, Wieland Uffrecht, Markus Lingner, Malte Becker, and Ingomar Kelbassa. Optimization of large-scale aeroengine parts produced by additive manufacturing. AIAA SCITECH 2024 Forum, Jan 2024. URL: https://doi.org/10.2514/6.2024-1994, doi:10.2514/6.2024-1994. This article has 4 citations.
+
+18. (herzog2024optimizationoflargescale pages 4-6): Dirk Herzog, Maria I. Maiwald, Ashish Sharma, Nick Markovic, Philipp Manger, Ailsa McGugan, Andy Harris, Wieland Uffrecht, Markus Lingner, Malte Becker, and Ingomar Kelbassa. Optimization of large-scale aeroengine parts produced by additive manufacturing. AIAA SCITECH 2024 Forum, Jan 2024. URL: https://doi.org/10.2514/6.2024-1994, doi:10.2514/6.2024-1994. This article has 4 citations.
+
+19. (dizdar2023combinationoflpbf pages 1-6): G Dizdar, A Schwarz, and M Wohlfarth. Combination of lpbf and welding: a practical application manufacturing of the epee for dominique perrault. Unknown journal, 2023.
+
+20. (gradl2020largescaleand pages 9-20): P Gradl, C Protz, J Fikes, and D Ellis. Large scale and multi-alloy rocket engine component development using various metal additive manufacturing techniques. Unknown journal, 2020.
+
+21. (gradl2019grcop42developmentand pages 13-16): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+22. (gradl2019progressinadditively pages 5-6): PR Gradl, CS Protz, and DL Ellis. Progress in additively manufactured copper-alloy grcop-84, grcop-42, and bimetallic combustion chambers for liquid rocket engines. Unknown journal, 2019.
+
+23. (tepylo2019laser‐basedadditivemanufacturing pages 31-35): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+24. (kerstens2021endtoend pages 1-2): Fabio Kerstens, Angelo Cervone, and Paul Gradl. End to end process evaluation for additively manufactured liquid rocket engine thrust chambers. Acta Astronautica, 182:454-465, May 2021. URL: https://doi.org/10.1016/j.actaastro.2021.02.034, doi:10.1016/j.actaastro.2021.02.034. This article has 205 citations and is from a peer-reviewed journal.
+
+25. (gradl2019grcop42developmentand pages 9-11): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+26. (gradl2017developmentandhotfire pages 14-17): Paul R. Gradl, Chris Protz, Sandra E. Greene, David Ellis, Brad Lerch, and Ivan Locci. Development and hot-fire testing of additively manufactured copper combustion chambers for liquid rocket engine applications. ArXiv, Jul 2017. URL: https://doi.org/10.2514/6.2017-4670, doi:10.2514/6.2017-4670. This article has 122 citations.
+
+27. (gradl2020largescaleand pages 1-9): P Gradl, C Protz, J Fikes, and D Ellis. Large scale and multi-alloy rocket engine component development using various metal additive manufacturing techniques. Unknown journal, 2020.
+
+28. (schwarz2021weldingofadditive pages 1-3): Alexander Schwarz, Makus Schleser, Benjamin Gerhards, Patrica Popoola, and Andreas Gebhardt. Welding of additive manufactured alsi10mg: using laser welding in a vacuum for high quality weld seams — a new approach to welding lpbf manufactured alsi10mg. South African Journal of Industrial Engineering, Dec 2021. URL: https://doi.org/10.7166/32-4-2513, doi:10.7166/32-4-2513. This article has 25 citations and is from a peer-reviewed journal.
+
+29. (schwarz2021weldingofadditive pages 3-5): Alexander Schwarz, Makus Schleser, Benjamin Gerhards, Patrica Popoola, and Andreas Gebhardt. Welding of additive manufactured alsi10mg: using laser welding in a vacuum for high quality weld seams — a new approach to welding lpbf manufactured alsi10mg. South African Journal of Industrial Engineering, Dec 2021. URL: https://doi.org/10.7166/32-4-2513, doi:10.7166/32-4-2513. This article has 25 citations and is from a peer-reviewed journal.
+
+30. (schwarz2021weldingofadditive pages 12-14): Alexander Schwarz, Makus Schleser, Benjamin Gerhards, Patrica Popoola, and Andreas Gebhardt. Welding of additive manufactured alsi10mg: using laser welding in a vacuum for high quality weld seams — a new approach to welding lpbf manufactured alsi10mg. South African Journal of Industrial Engineering, Dec 2021. URL: https://doi.org/10.7166/32-4-2513, doi:10.7166/32-4-2513. This article has 25 citations and is from a peer-reviewed journal.
