@@ -1,0 +1,10 @@
+{
+  "task_id": "98201e07-8fd4-45d7-b32e-ec8fbe58afc2",
+  "status": "success",
+  "job_name": "job-futurehouse-paperqa3-high",
+  "created_at": "2026-12-14T18:46:21.970974Z",
+  "query": "Question. The U.S. SBIR and STTR programs' statutory authority expired on September 30, 2025.\nWhat happened after that, up to the most recent information available? Specifically: (a) was the\nauthority extended or reauthorized, by which bill (number and title), on what date was it signed,\nand for how long; (b) what changed in the reauthorization compared with the 2022 SBIR and STTR\nExtension Act, for example foreign-ownership and foreign-ties due diligence, Phase I and Phase II\naward sizes or guidelines, new award types (such as a \"strategic breakthrough\" award), limits on\ncompanies with many awards, the minimum share of STTR work at the research institution, the\ncommercialization benchmarks, and agency allocation percentages; (c) did any agencies pause\nsolicitations or awards during the lapse, and which have since resumed (DoD components, NASA, DOE,\nNSF, NIH, NIST, USDA, DHS, DOT); and (d) what do analysts or practitioners say the changes mean for\na university faculty member partnering with a small business. Cite the SBA (sbir.gov), agency\nnotices, Congress.gov, the Federal Register and reputable news sources, with dates.\n",
+  "has_successful_answer": true,
+  "total_cost": null,
+  "total_queries": null
+}
