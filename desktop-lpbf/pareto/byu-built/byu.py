@@ -18,12 +18,8 @@ The front's evaluator (../front/evaluate.py; PR 396, synthesis PR 423) with four
 """
 from __future__ import annotations
 
-import copy
 import csv
 import datetime
-import json
-import math
-import os
 import pathlib
 import sys
 
@@ -36,7 +32,7 @@ import space as S  # noqa: E402
 import evaluate as E  # noqa: E402
 import gatelink as GLK  # noqa: E402
 from space import Level, line, vendor  # noqa: E402
-from ftlib import LC, MO  # noqa: E402
+from ftlib import LC  # noqa: E402
 
 BUDGET = 35000.0
 FIRST_PRINT_BUILDS = 1          # argon and powder: commissioning and the first print (the request), not five builds
@@ -916,7 +912,8 @@ def _simulate(T, ms, end, crew=None, person_h=None):
         anc.add(k)
         todo.extend(T[k]["deps"])
     after = sum(t["hours"] for k, t in T.items() if t["kind"] == "labor" and k not in anc)
-    T = {k: dict(T[k], deps=[x for x in T[k]["deps"] if x in anc]) for k in anc}
+    # keep the network's own order (not the set's): ties in priority then break the same way in every process
+    T = {k: dict(t, deps=[x for x in t["deps"] if x in anc]) for k, t in T.items() if k in anc}
     pace = max(crew * person_h["semester"][1], 1e-6)   # for the priorities only
     succ = {k: [] for k in T}
     for k, t in T.items():

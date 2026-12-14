@@ -121,7 +121,7 @@ Labor counts in hours and weeks, not dollars.
 
    - **17.4-19.7 weeks expected**, against 6-8 weeks in the front's model with full-time crews and parts made
      outside;
-   - **7.5-8 weeks** at the low end: a graduate student, full days over the break;
+   - **7.4-8.1 weeks** at the low end: a graduate student, full days over the break;
    - **43-49 weeks** at the high end: 15 h a week, nothing in the break, the used laser's risk weeks.
 
    **The students' hours set the pace, not any one part.** Until first print the two students are busy for 98-100 %
@@ -180,7 +180,7 @@ The inventory has 53 rows from DAL and byu-vcl, each with a source link: 25 owne
 | Class D extinguisher, Amerex B570 (30 lb) | S3 | Mount it on the wall within 75 ft of travel; it is shared with the atomizer. Amerex's [Class D sheet](https://amerex-fire.com/upl/downloads/library/class-d-extinguishers.pdf) says its sodium chloride agent controls powdered aluminum fires |
 | The lab's Bambu H2D | MK-17b, MK-18a | Already $0 in the front |
 | Explosion-proof vacuum, Nilfisk CFM 118EXP | S20 ($3,190 if bought) | The nameplate must list Class II, Division 1, Group E, and Nilfisk must approve AlSi10Mg: its [spec sheet](https://www.zoro.com/static/cms/enhanced_pdf/ZKUaRZXMe0smXdeZTPeBmlaUnMFEXghyBgaUZEWnNeQTf.PDF) lists Groups "E \*, F, and G", where "\* Collection of commercial alloys is subject to individual approval by our application engineer" |
-| Full-face respirators with P3 filters | S13, S14 ($310) | Each operator fit-tested on them; a NIOSH P100 label |
+| Full-face respirators with P3 filters | S13, S14 ($131) | Each operator fit-tested on them; a NIOSH P100 label |
 | Spare argon regulator | G1 ($330) | A CGA-580 flowmeter regulator to at least 70 scfh |
 
 The checks are owned=`checked`. If they all fail, the extra purchases (about $3,500 at their high prices) go into
@@ -222,8 +222,8 @@ Ordered: the argon cylinder racks from the renovation (work order R4939), a mult
   - Its assistants program and run the Haas VF-4, DM1 and ST-25Y from a STEP file, at least two appointments a
     part.
   - Students run the manual mill and lathe after a one-on-one training. Open Monday to Friday, 8 to 5.
-  - Not known: whether the assistants will take a research batch of 30-70 h. If they won't, the pieces go outside
-    (table above).
+  - Not known: whether the assistants will take a research batch: 4 pieces and about 24 h for B or K, 9 pieces
+    and about 56 h for C. If they won't, the pieces go outside (table above).
 - **PF Manufacturing Shop (CTB 108).** Staff machinists, wire EDM and TIG, by work order. It last published $65/h
   for academic departments (2021); its current page asks for a work order instead. Its CNC route
   (`shop=pf`) costs more than sending the pieces outside and isn't faster, so the search leaves it out. Its wire EDM
@@ -242,7 +242,7 @@ The table has 79 made pieces and 15 bought lines. Each row carries:
 - the best outside quote (PR 404);
 - the call, and why.
 
-The main calls, for the knee's pieces:
+The main calls, for the pieces of the front's knee and C (both beds; B and K skip the T3 bed's 15 pieces):
 
 - **Made at BYU by students: 9 pieces, about 72 h.** These are the piston rods, beam-tube parts, lens collar, angle
   brackets, the two sets of Macor standoffs and the T3 gas base plates.
@@ -252,7 +252,7 @@ The main calls, for the knee's pieces:
   hold ±0.0005 in.
 - **Outsourced: 3 pieces, about $300.** These are the window seat (MK-02a), the Ø40 H7 well block (MK-03) and the
   rod-seal gland (MK-07). BYU can't hone or lap their sealing faces and sliding fits.
-- **Flat pieces to laser cutters (OSH Cut, SendCutSend): 27 pieces, about $900**, plus about 56 h of student
+- **Flat pieces to laser cutters (OSH Cut, SendCutSend): 27 pieces, about $1,000**, plus about 56 h of student
   tapping and deburring. The price is mostly the plate.
 - **Printed on the lab's H2D: 2 pieces.**
 - **Built at BYU in place of bought:**
@@ -322,7 +322,8 @@ bed-recoater run computed them with CalculiX and the DEM. So each check is that 
 The answer leans on these, and each moves a design across the line:
 
 1. **ME Prototyping Lab.**
-   - Will its assistants program and cut a research lab's batch: 9 pieces, about 56 h of CNC time, with no fee?
+   - Will its assistants program and cut a research lab's batch with no fee: 4 pieces and about 24 h of CNC time
+     for B or K, 9 pieces and about 56 h for C?
    - How long is the queue in January?
    - If they won't, the made pieces go outside: about $2,000 more, 2-2.5 weeks sooner.
 2. **PF Manufacturing Shop.**
@@ -453,6 +454,11 @@ The answer leans on these, and each moves a design across the line:
   - the T3 block's CNC before its wire EDM.
 
   None moved B or K.
+
+  A last rerun found that the schedule broke ties between tasks of equal priority in an order that changed from
+  run to run (a Python set's). It now keeps the network's own order, so every rerun gives the same numbers. The
+  fix moved low-end weeks and hours in 37 of the 3,060 designs, by at most 0.1 week and 2 h, and none of the picks'
+  or robust designs' numbers.
 - **Left out, with the reason:**
   - the used YLR-400 (its listing ended), the new YLR-400 and the other lasers outside the four now planned;
   - the room's own O2 monitor (`site=cb154`): there isn't one;
@@ -506,7 +512,7 @@ Not done:
 - No new FE, CFD or DEM case. Every BYU-built part carries the same load as the part it replaces, so the checks
   are arithmetic on the existing results. A bench check of the recoater's thrust at the set current is still owed.
 - Not confirmed with BYU:
-  - the Prototyping Lab's willingness to take a 50-70 h research batch;
+  - the Prototyping Lab's willingness to take a 24-56 h research batch;
   - PF's current rate and queue;
   - BYU's tax treatment of small card orders.
 - No owned item has been checked yet: the vacuum's nameplate and Nilfisk's approval for AlSi10Mg, the masks' fit

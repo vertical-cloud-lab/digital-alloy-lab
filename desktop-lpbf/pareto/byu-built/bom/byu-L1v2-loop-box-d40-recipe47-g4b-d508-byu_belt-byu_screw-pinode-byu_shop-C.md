@@ -10,8 +10,8 @@
 Owned items counted at $0 that need a check first (inventory.csv):
 
 - G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).
-- S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).
-- S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).
+- S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).
+- S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).
 - S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end).
 
 ## The levels

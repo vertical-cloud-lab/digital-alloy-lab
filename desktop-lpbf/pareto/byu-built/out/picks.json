@@ -53,16 +53,16 @@
    43.32533333333334
   ],
   "hours": [
-   364.68305384615377,
-   632.375875,
+   364.6830538461538,
+   632.3758750000001,
    1129.006
   ],
   "split": {
-   "assembly": 284.30999999999995,
-   "BYU builds": 67.5,
-   "orders, redraws, paperwork": 63.595874999999985,
+   "machining": 105.99999999999999,
+   "assembly": 284.31000000000006,
    "cabinet": 110.97000000000003,
-   "machining": 105.99999999999999
+   "BYU builds": 67.5,
+   "orders, redraws, paperwork": 63.595874999999985
   },
   "date": [
    "2027-02-11",
@@ -71,8 +71,8 @@
   ],
   "owned_checks": [
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
-   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
    "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ]
  },
@@ -130,16 +130,16 @@
    48.87116666666667
   ],
   "hours": [
-   419.860523076923,
-   735.4870384615384,
-   1313.135
+   419.8605230769231,
+   735.4870384615385,
+   1313.1350000000002
   ],
   "split": {
-   "assembly": 327.54126923076916,
-   "BYU builds": 67.5,
-   "orders, redraws, paperwork": 49.43076923076923,
+   "machining": 154.79999999999998,
+   "assembly": 327.5412692307693,
    "cabinet": 136.21500000000003,
-   "machining": 154.8
+   "BYU builds": 67.5,
+   "orders, redraws, paperwork": 49.43076923076923
   },
   "date": [
    "2027-02-16",
@@ -148,8 +148,8 @@
   ],
   "owned_checks": [
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
-   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
    "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ]
  },
@@ -207,16 +207,16 @@
    43.30713333333334
   ],
   "hours": [
-   361.2330538461538,
-   625.7806634615384,
+   361.23305384615384,
+   625.7806634615386,
    1116.214
   ],
   "split": {
-   "assembly": 284.9611442307692,
-   "BYU builds": 67.5,
-   "orders, redraws, paperwork": 56.34951923076922,
+   "machining": 105.99999999999999,
+   "assembly": 284.96114423076926,
    "cabinet": 110.97000000000003,
-   "machining": 105.99999999999999
+   "BYU builds": 67.5,
+   "orders, redraws, paperwork": 56.34951923076922
   },
   "date": [
    "2027-02-11",
@@ -225,8 +225,8 @@
   ],
   "owned_checks": [
    "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
-   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
-   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
    "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
   ]
  }

@@ -22,7 +22,6 @@ import gzip
 import itertools
 import json
 import multiprocessing as mp
-import os
 import pathlib
 import sys
 import time

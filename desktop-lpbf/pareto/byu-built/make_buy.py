@@ -80,7 +80,6 @@ def used_by(pid, state, base, sets):
 
 
 def stock_usd(p):
-    mat = (p.get("material") or "").split()[0] if p.get("material") else ""
     key = next((k for k in USD_KG if k in (p.get("material") or "")), None)
     if key in ("Macor", "PEEK"):
         return 40.0, "bought blank or sheet (estimate)"

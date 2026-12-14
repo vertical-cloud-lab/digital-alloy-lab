@@ -88,7 +88,8 @@ pump, gloves, and 250 g of AlSi10Mg. No oscilloscope, glovebox or spare PC was f
 ## The main make, buy or outsource calls ([`make_buy.csv`](make_buy.csv))
 
 The table covers 79 made pieces and 15 bought lines. Each has CAM, setup, machine and deburr hours, a learning
-penalty, stock, the best outside quote (PR 404) and a reason.
+penalty, stock, the best outside quote (PR 404) and a reason. The counts below are C's, with both beds; B and
+K skip the T3 bed's 15 pieces.
 
 - **Students, on the ME Prototyping Lab's manual mill and lathe** (no fee, stock only): 9 pieces, about 72 h.
 - **The Prototyping Lab's assistants, on its Haas CNC:** 9 pieces held to ±0.0005 in., about 56 h of their time. The
@@ -106,8 +107,9 @@ penalty, stock, the best outside quote (PR 404) and a reason.
 
 ## Before ordering, settle with BYU
 
-1. **ME Prototyping Lab:** will its assistants cut a research batch of 9 pieces, about 56 h of CNC time, with no
-   fee? If not, the pieces go outside: about $2,000 more and 2-2.5 weeks sooner.
+1. **ME Prototyping Lab:** will its assistants cut a research batch with no fee? That is 4 pieces and about 24 h of
+   CNC time for B or K, 9 pieces and about 56 h for C. If not, the pieces go outside: about $2,000 more and 2-2.5
+   weeks sooner.
 2. **PF Manufacturing Shop:** its current rate and queue for the T3 bore's wire EDM.
 3. **Financial Services:** whether small card orders can go tax-free. That is worth about $1,000 here.
 4. **The owned items' checks,** above. Together they are worth about $3,500.
