@@ -14,19 +14,21 @@ what happened, why, the fix, and which file changed. Put photos in `build-photos
 file, and keep people's faces and any screen showing a login out of them, since this repo is
 public. Or comment on the PR with `@claude`, the result and a photo, and ask for it to be logged.
 
-## Where things stand on 2026-12-11
+## Where things stand on 2026-12-14
 
 **Nothing has been assembled or tested yet.** The H2D plate has printed, and most of it came out
 well. The electrode caps, carriers, coupon tray and all seven lids went back on with a 0.2 mm nozzle
 and supports on 2026-12-03. **The printer has trouble with the carrier's legs, so P02 is redrawn as v2**
 (2026-12-07, log below). **Four v2 carriers printed on 2026-12-10,** legs up, with supports under the
-flange; check their legs by hand (log below). **16 of the 22 ordered lines have arrived, and so have the
-tubes (B36), the sodium sulfide (B39) and the 1 µm diamond (B30)** (below, and log, 2026-12-11). Keep the
+flange; check their legs by hand (log below). **21 of the 22 ordered lines have arrived; only the
+graphite rods (B22) are still to come.** The tubes (B36), the sodium sulfide (B39), the 1 µm diamond (B30)
+and the seawater (B38) are in too (below, and log, 2026-12-11 and 2026-12-14). Keep the
 sulfide in a fridge at 2–8 °C, and fill the Ossila reference with 3 M KCl before using it.
-**The reference (B19) is bent, and its legs are about the other way round:** a 9 mm tip leg and a 16 mm
-wire leg, where we asked for 17 and 6 mm. It fits no cap. **Innovative Instruments shipped a replacement
-on 2026-12-10** (Ben); measure it before printing a cap for it. The coil goes on the carrier
-with its bottom end twisted round its lead, so it can't stretch down (both: log, 2026-12-09, later). The stir modules are
+**The replacement reference (B19) came on 2026-12-14, and it is bent again.** Its red-capped tip leg is
+the long one this time, but in the photo the wire leg looks longer than the bent cap's 7 mm slot, so
+**measure both legs before printing a cap for it** (log, 2026-12-14). The first one, with a 9 mm tip leg
+and a 16 mm wire leg, fits no cap. The coil goes on the carrier
+with its bottom end twisted round its lead, so it can't stretch down (log, 2026-12-09, later). The stir modules are
 byu-vcl#348's under-deck ones since 2026-12-01 ([`stirrers/README.md`](stirrers/README.md)).
 
 ### Orders
@@ -39,17 +41,18 @@ this table if the ME orders differ from the list. **Arrived** is from Ben's phot
 [2026-12-03](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394378040),
 2026-12-09 ([1](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566653037),
 [2](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566728711)) and
-[2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7635880321),
+[2026-12-11](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7635880321) and
+[2026-12-14](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7713837645),
 copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 
 | ME order | Line | BOM | Item | Vendor | Qty | Arrived |
 | --- | --- | --- | --- | --- | --- | --- |
 | 13669 | 1 | B21 | Platinum wire, 0.25 mm, 0.2 m (PT543404) | Advent Research Materials | 1 | ✅ 2026-12-02. **Hard temper:** anneal it before winding (log, 2026-12-03) |
 | 13669 | 2 | B20 | Master reference, fritted Ag/AgCl, 6 mm glass body | Ossila | 1 | ✅ by 2026-12-11, C2015B1, in an amber tube labelled "RE" and "PTFE". **It comes without its KCl: fill it with 3 M KCl before use.** Ossila's page describes a glass tube under a white cap, so the PTFE is probably the cap: check it goes through the bench cell cover's 6.5 mm hole (log, 2026-12-11) |
-| 13669 | 3 | B01 | O-rings AS568-006, FDA brown FKM 75 | The O-Ring Store | 100 | |
-| 13669 | 4 | B02 | O-rings AS568-008 | The O-Ring Store | 100 | |
-| 13669 | 5 | B03 | O-rings AS568-010 | The O-Ring Store | 100 | |
-| 13669 | 6 | B04 | O-rings AS568-013 | The O-Ring Store | 100 | |
+| 13669 | 3 | B01 | O-rings AS568-006, FDA brown FKM 75 | The O-Ring Store | 100 | ✅ by 2026-12-14, FDABV75006, "AS568-006 FDA 3A Sanitary Brown Viton FKM 75 Duro", 1/8 in ID × 1/4 in OD × 1/16 in CS, PO ME13669 |
+| 13669 | 4 | B02 | O-rings AS568-008 | The O-Ring Store | 100 | ✅ by 2026-12-14, FDABV75008, the same brown FKM 75, 3/16 × 5/16 × 1/16 in |
+| 13669 | 5 | B03 | O-rings AS568-010 | The O-Ring Store | 100 | ✅ by 2026-12-14, FDABV75010, the same brown FKM 75, 1/4 × 3/8 × 1/16 in |
+| 13669 | 6 | B04 | O-rings AS568-013 | The O-Ring Store | 100 | ✅ by 2026-12-14, FDABV75013, the same brown FKM 75, 7/16 × 9/16 × 1/16 in |
 | 13669 | 7 | B06 | Spring pins CPG-37-TH-TR | Digi-Key | 10 | ✅ by 2026-12-03, 10 on tape. Each looks to sit in a black sleeve (log, 2026-12-03) |
 | 13669 | 8 | B11 | Copper foil tape 3M 1181, 1/4 in | Digi-Key | 1 | ✅ by 2026-12-03, 54 ft (18 yd) |
 | 13669 | 9 | B26 | Resistor, 10 kΩ, 0.1 % (MFP-25BRD52-10K) | Digi-Key | 1 | ✅ by 2026-12-03 |
@@ -63,12 +66,13 @@ copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 | 13669 | 17 | B14 | M3 × 8 socket head screws, 18-8 | McMaster-Carr | 1 pack | ✅ by 2026-12-09, 100, labelled M3X8 912-A2 (DIN 912 socket head, A2 is 18-8) |
 | 13669 | 18 | B46 | PTFE rod, 3/4 in | McMaster-Carr | 1 | ✅ by 2026-12-09, 8546K15, 3/4 in × 1 ft |
 | 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | ✅ by 2026-12-09, K&S 8162, 3 rods. **A second pack of 3 came by 2026-12-11** (Ben), so 6 rods in all; the 14 lid pins, 6 mm each, take about 90 mm of one |
-| 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | AquaPhoenix's shipping is high (Ben, 2026-12-05): the kit ships as hazmat. Selectum's K-9510 is the same kit, $108.93 with free shipping, if Selectum will ship it (log, 2026-12-05) |
+| 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | ✅ by 2026-12-14 (Ben; no photo). Check that the box says K-9510 (0–1 and 1–10 ppm), not the high-range K-9520A, and note its expiry date. Store its activator, which is mostly hydrochloric acid, away from the sodium sulfide (log, 2026-12-14). Ben: from AquaPhoenix or Selectum (log, 2026-12-05)? |
 | 13688 | 21 | B08 | Magnets, 4 × 2 mm N52, 250 | totalElement | 1 | ✅ (Ben, 2026-12-11): the magnets for the printed parts |
-| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one, with the wrong legs:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Tip leg 9 mm, wire leg 16 mm (Ben); we asked for 17.0 ± 0.5 and 6. **It fits no cap: ask the vendor** (below, and log, 2026-12-09, later). **Innovative Instruments shipped a replacement on 2026-12-10** (Ben, [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7599997557)): measure it when it comes |
+| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one, with the wrong legs:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Tip leg 9 mm, wire leg 16 mm (Ben); we asked for 17.0 ± 0.5 and 6. **It fits no cap: ask the vendor** (below, and log, 2026-12-09, later). **Innovative Instruments shipped a replacement on 2026-12-10** (Ben, [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7599997557)). **The replacement came by 2026-12-14, bent again:** labelled *LF-2-22. BENT, 2 mm OD, 22 mm Barrel*, its red-capped tip leg now the long one. Measure both legs before printing its cap (log, 2026-12-14) |
 | ? | | B36 | 0.5 mL Safe-Lock tubes, colorless, 500 | ? | 1 | ✅ by 2026-12-09, Eppendorf 022363611 ("natural"), lot P227810L, use by 2034-06-28. It was under "Not ordered yet" here: Ben, which order was it on? |
 | ? | | B39 | Sodium sulfide nonahydrate, ACS ≥ 98.0 %, 100 g | Sigma-Aldrich | 1 | ✅ by 2026-12-11, 208043-100G, lot MKCZ7109: sulfide, as ordered (Ben's list says "sulfites"). **Its label says store at 2–8 °C,** and that it is sensitive to light and moisture: keep it in a fridge, away from acids (log, 2026-12-11). Ben, which order was it on? |
 | ? | | B30 | DIAMAT 1 µm diamond suspension, water based | PACE Technologies | 1 | ✅ by 2026-12-11, lot G120726, with a spray trigger. Its part number and size are on the side the photo doesn't show (the BOM's WMA-1001 is 250 mL). Ben, which order was it on? |
+| ? | | B38 | Substitute ocean water, ASTM D1141, without heavy metals, 4 L | ? | 1 | ✅ by 2026-12-14, Ricca 8363-1, lot 16111304, expires November 2027: the bottle protocol §3 asks for, with the bicarbonate and boric acid in its ingredient list (log, 2026-12-14). Ben, which vendor, order and price? |
 
 **B19 is the bent one.** Its bag is labelled *LF-2-22-BENT, 2 mm OD, 22 mm Barrel*
 ([photo](build-photos/2026-12-09-b19-reference.jpg)), and the electrode in it is bent 90° with a bare
@@ -99,6 +103,11 @@ Ben did, and **Innovative Instruments shipped a replacement on 2026-12-10**
 ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7599997557)). Measure it when it comes, before printing a cap for it: the straight
 15.5 mm barrel fits the caps already printed, and a bent one needs two `electrode_cap_bent90` and the legs above.
 
+**The replacement came by 2026-12-14, and it is bent too** ([photo](build-photos/2026-12-14-b19-replacement.jpg),
+[zoomed](build-photos/2026-12-14-b19-replacement-zoom.jpg)), with the same label. The red cap is on the long
+leg this time, so the legs are the right way round. But in the photo the wire leg looks about 8–10 mm, longer
+than the slot's 7 mm, so **measure both legs before printing its cap** (log, 2026-12-14).
+
 **O-rings:** B01–B04 stay with The O-Ring Store's 100-packs. Filters4You's quote for its 10-packs
 came to $157 on 2026-11-13, not the $23.96 its pages list.
 
@@ -109,7 +118,6 @@ came to $157 on 2026-11-13, not the $23.96 its pages list.
 | B45 | C95800 bar | A quote, with the mill cert |
 | B43, B44 | C71500 and C70600 bars | Ben's question: does the lab already have Cu–Ni stock? |
 | B41 | Trace-metal nitric acid, 500 mL | **From BYU Chem Stores**, $119.66 (Ben, 2026-11-16), against $193 shipped as hazmat |
-| B38 | Substitute ocean water | **Government Scientific (Ricca 8363-1, 4 L, $135) needs an approved account,** which the ME office is setting up, and quotes 2–3 weeks. Thomas Scientific sells the same bottle at $182 with an instant account, and Zoro lists it at $102.99 (log, 2026-12-05). Sterling to choose. Not quoted by Chem Stores |
 | B34 | Filament | **In use:** the H2D's white Bambu PETG Basic, AMS slot A3 (2026-12-01). The plate takes **372 g** |
 
 **On hand, so not ordered** (Ben, [2026-11-16](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-6930927185)
@@ -130,7 +138,7 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 | --- | --- | --- |
 | Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in Bambu PETG Basic**, 15.2 h, 372 g, left nozzle, 70 °C textured PEI, pauses at 4.9 h (14 magnets) and 12.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | **sent 2026-12-01 04:32 UTC, printing** ([`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md)) |
 | P02 v2, the electrode carrier: four, left nozzle. Without supports: 0.4 mm nozzle 25 min, 0.2 mm nozzle 37 min (log, 2026-12-07). With supports under the flange, 0.2 mm nozzle: 43 min | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **printed 2026-12-10**, all four legs up, with supports ([`bom/h2d/print-2026-12-10b/`](bom/h2d/print-2026-12-10b/README.md)). Standing two on their legs failed: they came off the plate (log, 2026-12-10) |
-| P01 for the bent reference (B19): the cap with a slot for its leg, two | [`copper/cad/electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) | **don't print yet:** B19's legs are 9 and 16 mm, so it fits neither cap (log, 2026-12-09, later). Print two once a replacement with a 17.0 ± 0.5 mm tip leg comes. If the vendor sends the straight 15.5 mm barrel instead, the caps already printed take it |
+| P01 for the bent reference (B19): the cap with a slot for its leg, two | [`copper/cad/electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) | **don't print yet.** The first B19's legs are 9 and 16 mm, so it fits neither cap (log, 2026-12-09, later). The replacement, in on 2026-12-14, is bent too: measure its legs first. Print two if the tip leg is 17.0 ± 0.5 mm and the wire leg 7 mm at most; otherwise the slot is redrawn to the measured legs first (log, 2026-12-14) |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
 The H2D plate was re-sliced for the left nozzle on 2026-11-17, with the clip-in deck keys on
@@ -161,7 +169,7 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
 | A CPG-37 pin (B06) off its tape: does the black sleeve come off? Then its free height above the flange | the bare pin: Ø2.00 flange, 2.20 mm free (datasheet). The cap's Ø2.1 counterbore is for the bare pin, not the Ø2.30 housing the datasheet lists | |
 | B19, the bent reference: the tip leg (under the red cap), tip to the top of the other leg; the other leg, outside of the tip leg to where the wire leaves; the wire's diameter | 17.0 ± 0.5 mm; 6 mm (7 at most, the slot's length); 0.5 mm drawn. If the tip leg is the short one, stop and ask the vendor (log, 2026-12-09) | **tip leg 9 mm, wire leg 16 mm**, each to the other leg's outer edge (Ben, 2026-12-09). Fits no cap: ask the vendor |
-| The replacement B19 (shipped 2026-12-10): straight or bent, then its barrel, or its two legs as in the row above | straight: 15.5 ± 0.5 mm including the top seal, no wider than 2.0 mm anywhere; it fits the caps already printed. Bent: a 17.0 ± 0.5 mm tip leg and a 6 mm wire leg, in two `electrode_cap_bent90` | |
+| The replacement B19 (shipped 2026-12-10): straight or bent, then its barrel, or its two legs as in the row above | straight: 15.5 ± 0.5 mm including the top seal, no wider than 2.0 mm anywhere; it fits the caps already printed. Bent: a 17.0 ± 0.5 mm tip leg and a 6 mm wire leg, in two `electrode_cap_bent90` | **bent**, by its label (2026-12-14). Its legs: to measure, as in the row above |
 | The master reference (B20, Ossila C2015B1): its body's diameter and length below the cap, then through the bench cell cover's 6.5 mm hole | Ø6 glass, 72 mm below a 25 mm cap, in Ossila's drawing; slides through and hangs from its cap. Its tube's label says PTFE: if the body is wider than 6.4 mm, drill the hole out | |
 | Carrier into the cap | presses in and stays | |
 | P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5), sits level on all three 45° seats when pushed up, and stays there with its lead taut. With the cap assembled, the bottom turn is level with the legs' ends; if it hangs below them, the lead has slipped (build guide §2, step 4, since 2026-12-09) | |
@@ -231,6 +239,63 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-14: the O-rings, the replacement reference, the sulfide kit and the seawater arrived
+
+Ben [listed](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7713837645)
+what came, with three photos, copied here shrunk to 1600 px with their metadata removed:
+[the O-rings](build-photos/2026-12-14-b01-b04-o-rings.jpg) (the vendor's customer number pixelated),
+[the replacement reference](build-photos/2026-12-14-b19-replacement.jpg) (and
+[the electrode, zoomed](build-photos/2026-12-14-b19-replacement-zoom.jpg)) and
+[the seawater](build-photos/2026-12-14-b38-seawater.jpg) (cropped to the bottle). The sulfide kit has no photo.
+
+| BOM | What came | Against the BOM |
+| --- | --- | --- |
+| B01–B04 | The O-Ring Store, four bags of 100, "AS568-0xx FDA 3A Sanitary Brown Viton FKM 75 Duro O-Rings": FDABV75006, FDABV75008, FDABV75010 and FDABV75013, all 1/16 in cross-section, on PO ME13669 | ✅ the BOM's rings: FDA brown FKM, 75 durometer, in all four sizes |
+| B19 | Innovative Instruments, *LF-2-22. BENT, 2 mm OD, 22 mm Barrel, Leak-Free Reference Electrode*: the replacement, shipped 2026-12-10 | bent again, so it needs `electrode_cap_bent90`, and only if its legs are right (below) |
+| B40 | the CHEMets sulfide kit (Ben; no photo) | check that the box says K-9510 (0–1 and 1–10 ppm). K-9520A, the high-range kit, can't read our stocks (log, 2026-12-05) |
+| B38 | Ricca 8363-1, *Synthetic Seawater, ASTM D 1141, Substitute Ocean Water without Heavy Metals*, 4 L, lot 16111304, expires November 2027 | ✅ the bottle protocol §3 asks for (log, 2026-12-05). Its label lists sodium bicarbonate and boric acid, seawater's pH buffer, so it isn't the variant without bicarbonate, and gives pH 8.200–8.250 at 25 °C |
+
+**That makes 21 of the 22 ordered lines.** Only the graphite rods (B22) are still to come, and the bench
+cell needs one as its counter for the calibration. The seawater wasn't ordered yet as of 2026-12-11 here:
+Ben, which vendor and order was it on, and at what price? And was the sulfide kit AquaPhoenix's line, or
+Selectum's? **Not ordered yet:** the alloy bars (B43, B44, and B45 by quote) and the nitric acid (B41), about
+$446 plus the C95800 quote (it was $581). With the seawater in, the calibration waits on the C71500 and
+C95800 bars, the nitric acid, B22, and a reference that fits the cap.
+
+**B19's replacement is bent again: measure its legs before printing its cap.**
+- **The legs are the right way round this time.** The red cap, over the tip, is on the long leg, and the
+  silver wire leaves the short one. The first one was the other way round.
+- **But they may not be the lengths we asked for.** Scaled from the photo by the 2 mm barrel, the wire leg,
+  from where the wire leaves to the tip leg's outer edge, looks about 8–10 mm: longer than the bent cap's
+  7 mm slot. The tip leg's white part, from the wire leg's outer edge to the red cap, looks about 12–14 mm,
+  and the photo can't show how much more is under the cap. For a 22 mm barrel that would make the tip leg
+  about 15–16 mm, short of 17. This is read through a bag, at an angle, so only calipers can settle it.
+- **What to measure** (the row under [After the print](#after-the-print-build-guidemd-1)). Hold the body,
+  slide the red cap off without pulling on the wire, and put it back on afterwards:
+  - the tip leg, from the tip to the outer edge of the wire leg: **17.0 ± 0.5 mm** puts the tip 2.5–3.5 mm
+    above the metal. Each mm shorter raises the tip 1 mm, and the liquid's top is 5.2 mm above the metal;
+  - the wire leg, from the outer edge of the tip leg to where the wire leaves: **6 mm, 7 at most,** the
+    slot's length;
+  - the silver wire's diameter (0.5 mm drawn).
+- **If both are in range,** print two `electrode_cap_bent90`. **If not, post the numbers before printing.**
+  The bent cap hasn't been printed, so its slot can be redrawn to the measured legs if the cap has room:
+  the slot's floor has 4.7 mm of plastic under it, to the top of the carrier's socket, and its end is
+  4.2 mm from the −x pin's hole ([`copper/cad/ref_bent90.json`](copper/cad/ref_bent90.json)).
+
+**The sulfide kit (B40).** Check the box says K-9510, and note the expiry date on it. Its activator is
+mostly hydrochloric acid, so store the kit with the acids, away from the sodium sulfide in the fridge
+(log, 2026-12-11). It isn't needed until the first sulfide night.
+
+**The seawater (B38).** Write the date on the label's *Date Opened* line when the bottle is first opened,
+and keep it capped between uses.
+
+**The O-rings (B01–B04)** make two fit checks under [After the print](#after-the-print-build-guidemd-1)
+possible now: a -006 ring in a lid's counterbore, and the -006 cross-section on three rings.
+
+**Files:** this entry; the status, the Orders table (B01–B04, B19, B40 and a new B38 row), "Not ordered
+yet" (B38 off), the bent cap's Printing row, the replacement B19's row under After the print; and the
+three photos, plus a crop of the electrode.
 
 ### 2026-12-11: the drill rod, the Ossila reference, the sulfide, the 1 µm diamond and the magnets arrived
 

@@ -158,7 +158,8 @@ substitutions:
    had trouble with v1's 0.5 × 0.8 mm legs, and its coil had to be tied on.
 5. **Hold this step: the B19 that arrived on 2026-12-09 fits no cap.** It is bent, with a 9 mm tip
    leg and a 16 mm wire leg, where we asked for 17 and 6 mm, so its tip would sit above the liquid
-   ([`build-log.md`](build-log.md), 2026-12-09). The step below is for the straight barrel, which the
+   ([`build-log.md`](build-log.md), 2026-12-09). Its replacement came on 2026-12-14, bent too: measure
+   its two legs before printing a cap for it (build log, 2026-12-14). The step below is for the straight barrel, which the
    printed caps take; the bent cap's steps are in
    [`copper/cad/README.md`](copper/cad/README.md#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11).
    **Fit the reference:** push the leak-free 2 mm Ag/AgCl (B19) in from the top, tip first, until
@@ -329,7 +330,8 @@ z 40 and the top of its disc, the magnet contact, at 44. (All 2 mm higher than b
   driver now ([README §5](README.md#5-which-potentiostat-what-corrosion-needs-input-for-231)).
 - **Reference electrodes:** Dr. Porter's lab has none to lend. The leak-free 2 mm reference (B19)
   was ordered as a 15.5 mm barrel with a bare silver-wire lead. The one that came on 2026-12-09 is
-  bent with the wrong legs, and a replacement shipped on 2026-12-10 ([`build-log.md`](build-log.md#orders)).
+  bent with the wrong legs. Its replacement came on 2026-12-14, bent too, with its legs still to
+  measure ([`build-log.md`](build-log.md#orders)).
   B20, the Ossila master it is checked against, came on 2026-12-11 **without its KCl: fill it with
   3 M KCl** (22.4 g made up to 100 mL) before its first use, always with the same fill, and keep it in
   the dark with its frit wet (build log, 2026-12-11).
