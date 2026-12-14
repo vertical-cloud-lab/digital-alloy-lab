@@ -86,7 +86,7 @@ Labor counts in hours and weeks, not dollars.
    |---|---:|---:|---:|
    | As picked | $34,847 | $34,034 | $36,972 |
    | Sales tax paid on everything (the front's rule) | $36,121 | $35,402 | $38,541 |
-   | An owned item fails its check (the vacuum's nameplate, the masks' fit test, the spare regulator) | $38,502 | $37,688 | $40,627 |
+   | An owned item fails its check (the vacuum's nameplate or Nilfisk's approval for AlSi10Mg, the masks' fit test, the spare regulator) | $38,502 | $37,688 | $40,627 |
    | The Prototyping Lab won't take the CNC batch, so the made parts go outside | $36,610 | $35,796 | $39,106 |
    | PF's machinists make the pieces at $65/h | $37,147 | $36,334 | $43,350 |
    | A 10 % contingency held inside the $35,000 | $38,332 | $37,437 | $40,669 |
@@ -131,8 +131,10 @@ Labor counts in hours and weeks, not dollars.
    | C, two students | 36.0 | 25.1 | 19.7 | 15.1 |
    | C, three students | 27.3 | 19.8 | 15.8 | 13.2 |
 
-   Two people full time from the start take B to 10.5 weeks and C to 11.2. Below 15 h a week the build runs into
-   the summer, which the model treats as more semester.
+   Two people full time from the start take B to 10.5 weeks and C to 11.2. The model has no April finals and no
+   spring or summer term: every working day after January 6 counts as semester. A finals week at half hours would
+   add about half a week to a build that runs through it. Summer hours, if the students work more then, would
+   shorten the slow cases.
 
    Sending the made parts outside saves 2-2.5 weeks for about $2,000.
 
@@ -172,7 +174,7 @@ The inventory has 53 rows from DAL and byu-vcl, each with a source link: 25 owne
 |---|---|---|
 | Class D extinguisher, Amerex B570 (30 lb) | S3 | Mount it on the wall within 75 ft of travel; it is shared with the atomizer |
 | The lab's Bambu H2D | MK-17b, MK-18a | Already $0 in the front |
-| Explosion-proof vacuum, Nilfisk CFM 118EXP | S20 ($3,190 if bought) | The nameplate must list Class II, Division 1, Group E |
+| Explosion-proof vacuum, Nilfisk CFM 118EXP | S20 ($3,190 if bought) | The nameplate must list Class II, Division 1, Group E, and Nilfisk must approve AlSi10Mg: its [spec sheet](https://www.zoro.com/static/cms/enhanced_pdf/ZKUaRZXMe0smXdeZTPeBmlaUnMFEXghyBgaUZEWnNeQTf.PDF) lists Groups "E \*, F, and G", where "\* Collection of commercial alloys is subject to individual approval by our application engineer" |
 | Full-face respirators with P3 filters | S13, S14 ($310) | Each operator fit-tested on them; a NIOSH P100 label |
 | Spare argon regulator | G1 ($330) | A CGA-580 flowmeter regulator to at least 70 scfh |
 
@@ -251,7 +253,7 @@ The main calls, for the knee's pieces:
 - **Built at BYU in place of bought:**
   - the recoater stage, in place of the Zaber X-LSM150B: about $3,000 saved for 16-40 h;
   - the piston stage, in place of the Thorlabs KMTS50E/M: about $1,500 saved for 18-45 h;
-  - the T3 bore on PF's wire EDM, in place of an outside shop: about $300.
+  - the T3 bore on PF's wire EDM, in place of an outside shop: about $350 with the tax the outside order carries.
 - **Dropped:** H5, the second heater zone. The well is left unheated, as the bed-recoater run's cheaper picks do.
 - **Bought cheaper:**
   - generic heater cartridges with half again as spares;
@@ -324,7 +326,8 @@ The answer leans on these, and each moves a design across the line:
 3. **Financial Services.** Whether small card orders can go tax-free. With a seller contract or a purchase order
    they can, and that is about $1,000 on these bills.
 4. **The owned items' checks.**
-   - The Nilfisk vacuum's nameplate (Class II, Division 1, Group E).
+   - The Nilfisk vacuum's nameplate (Class II, Division 1, Group E), and Nilfisk's written approval to collect
+     AlSi10Mg with it. Its spec sheet makes Group E alloys a case-by-case approval by its application engineer.
    - Fit tests on the atomizer's full-face masks.
    - The spare regulator's fitting and range.
    - Together they are worth about $3,500.
@@ -419,7 +422,8 @@ The answer leans on these, and each moves a design across the line:
   - a welded frame made at BYU;
   - a used chiller (none listed);
   - prices that move together beyond the Monte Carlo's half-shared case;
-  - the Prototyping Lab's queue in a busy month.
+  - the Prototyping Lab's queue in a busy month;
+  - BYU's April finals and its spring and summer terms (every day after January 6 counts as semester).
 
 ## Files
 
@@ -462,5 +466,6 @@ Not done:
   - the Prototyping Lab's willingness to take a 50-70 h research batch;
   - PF's current rate and queue;
   - BYU's tax treatment of small card orders.
-- No owned item has been checked yet: the vacuum's nameplate, the masks' fit tests, the spare regulator.
+- No owned item has been checked yet: the vacuum's nameplate and Nilfisk's approval for AlSi10Mg, the masks' fit
+  tests, the spare regulator.
 - No redrawn parts for the BYU stages, and no drawing of the longer T3 bore.
