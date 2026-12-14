@@ -70,8 +70,6 @@ def main():
         print(f"{cfg['id']}: 2 sigma mismatch, office floor {b['mismatch_2sigma_um']:6.1f} um, quiet floor "
               f"{q['mismatch_2sigma_um']:6.1f} um")
     OUT.mkdir(parents=True, exist_ok=True)
-    json.dump({"inputs": R, "sources": RS, "results": results},
-              open(OUT / "rotary_budget.json", "w"), indent=1)
     keys = list(dict.fromkeys(k for r in results for k in r["terms"]))
     L = ["Rotary bed (arms from rotary_modal.py's frame FEA; turntable terms are estimates):", ""]
     L += [f"- **{r['id']}**: {r['label']}" for r in results]
@@ -83,6 +81,21 @@ def main():
     L.append("| **stitch mismatch, 2 sigma, office floor (400 um/s)** | | " + " | ".join(f"**{r['mismatch_2sigma_um']:.0f}**" for r in results) + " |")
     L.append("| **stitch mismatch, 2 sigma, quiet floor (100 um/s)** | | " + " | ".join(f"**{r['quiet']['mismatch_2sigma_um']:.0f}**" for r in results) + " |")
     L.append("| first mode of the arms (Hz) | | " + " | ".join(f"{r['f1_hz']:.0f}" for r in results) + " |")
+    sens = {}
+    for cfg in CONFIGS:
+        if not cfg["fiducials"]:
+            continue
+        row = []
+        for fu in (1.0, 3.0, 6.0, 8.0, 10.0):
+            V2 = dict(V, fid_um=fu)
+            o = budget(V2, R, fea, dict(cfg, floor="floor_office_um_s"))["mismatch_2sigma_um"]
+            q = budget(V2, R, fea, dict(cfg, floor="floor_quiet_um_s"))["mismatch_2sigma_um"]
+            row.append({"fid_um": fu, "office_um": o, "quiet_um": q})
+        sens[cfg["id"]] = row
+        L += ["", f"{cfg['id']}'s 2 sigma mismatch (office / quiet floor) against the fiducial fix (1 sigma): "
+              + ", ".join(f"{x['fid_um']:.0f} um: {x['office_um']:.0f} / {x['quiet_um']:.0f} um" for x in row) + "."]
+    json.dump({"inputs": R, "sources": RS, "results": results, "fiducial_sensitivity": sens},
+              open(OUT / "rotary_budget.json", "w"), indent=1)
     (OUT / "rotary_budget.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

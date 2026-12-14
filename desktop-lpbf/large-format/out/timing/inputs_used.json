@@ -50,7 +50,7 @@
   "eta_jump": "estimate: jumps, skywriting and delays on top of the skin rate",
   "eta_lattice": "estimate: lattices are jump- and contour-bound",
   "n_contours": "estimate",
-  "packing": "estimate: powder bed packing fraction (repo DEM gives 0.23-0.5 for one pass; see ../powder-spreading.md)",
+  "packing": "estimate: powder bed packing fraction, near the 0.52 apparent and 0.56 tapped density of gas-atomized AlSi10Mg (Kraner 2020 via ../powder-spreading.md); the repo DEM gives 0.10-0.24 for one thin pass and reads low",
   "dose_factor": "../doser-line.md section 1.4 (D 1.3 with a line even to 5 %)",
   "check_capture_s": "estimate: fringe-projection or camera capture of one field (12-24 frames)",
   "check_compute_s": "estimate: height map and pass/fail of one field",

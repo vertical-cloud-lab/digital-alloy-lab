@@ -19,3 +19,7 @@ Rotary bed (arms from rotary_modal.py's frame FEA; turntable terms are estimates
 | **stitch mismatch, 2 sigma, office floor (400 um/s)** | | **43** | **26** | **12** |
 | **stitch mismatch, 2 sigma, quiet floor (100 um/s)** | | **36** | **13** | **12** |
 | first mode of the arms (Hz) | | 54 | 54 | 139 |
+
+R1's 2 sigma mismatch (office / quiet floor) against the fiducial fix (1 sigma): 1 um: 25 / 10 um, 3 um: 26 / 13 um, 6 um: 30 / 20 um, 8 um: 34 / 25 um, 10 um: 38 / 30 um.
+
+R2's 2 sigma mismatch (office / quiet floor) against the fiducial fix (1 sigma): 1 um: 9 / 8 um, 3 um: 12 / 12 um, 6 um: 19 / 19 um, 8 um: 24 / 24 um, 10 um: 30 / 29 um.

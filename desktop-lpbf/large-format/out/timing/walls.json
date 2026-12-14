@@ -1,0 +1,74 @@
+{
+ "gap_mm": 15.0,
+ "walls_mm": [
+  0.0,
+  0.5,
+  1.5
+ ],
+ "rows": [
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "array_h": 49.04,
+   "array_lasers": 16,
+   "rotary8_h": 74.26,
+   "rotary8_lasers": 8,
+   "gantry8_walls0.0_h": 71.19,
+   "gantry8_walls0.5_h": 82.24,
+   "gantry8_walls1.5_h": 91.48,
+   "headxy4_walls0.0_h": 133.94,
+   "headxy4_walls0.5_h": 155.4,
+   "headxy4_walls1.5_h": 173.83,
+   "wall_share0.5": 0.096,
+   "wall_share1.5": 0.287
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "array_h": 120.45,
+   "array_lasers": 36,
+   "rotary8_h": 204.06,
+   "rotary8_lasers": 8,
+   "gantry8_walls0.0_h": 192.21,
+   "gantry8_walls0.5_h": 235.71,
+   "gantry8_walls1.5_h": 270.42,
+   "headxy4_walls0.0_h": 368.39,
+   "headxy4_walls0.5_h": 467.54,
+   "headxy4_walls1.5_h": 536.38,
+   "wall_share0.5": 0.108,
+   "wall_share1.5": 0.325
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "array_h": 87.1,
+   "array_lasers": 16,
+   "rotary8_h": 76.54,
+   "rotary8_lasers": 8,
+   "gantry8_walls0.0_h": 82.33,
+   "gantry8_walls0.5_h": 108.88,
+   "gantry8_walls1.5_h": 129.58,
+   "headxy4_walls0.0_h": 117.13,
+   "headxy4_walls0.5_h": 168.99,
+   "headxy4_walls1.5_h": 209.6,
+   "wall_share0.5": 0.286,
+   "wall_share1.5": 0.857
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "array_h": 278.61,
+   "array_lasers": 36,
+   "rotary8_h": 308.13,
+   "rotary8_lasers": 8,
+   "gantry8_walls0.0_h": 300.52,
+   "gantry8_walls0.5_h": 407.37,
+   "gantry8_walls1.5_h": 492.72,
+   "headxy4_walls0.0_h": 469.82,
+   "headxy4_walls0.5_h": 681.28,
+   "headxy4_walls1.5_h": 851.26,
+   "wall_share0.5": 0.286,
+   "wall_share1.5": 0.857
+  }
+ ]
+}

@@ -194,5 +194,61 @@
     "f1_hz": 139.0
    }
   }
- ]
+ ],
+ "fiducial_sensitivity": {
+  "R1": [
+   {
+    "fid_um": 1.0,
+    "office_um": 24.9,
+    "quiet_um": 10.2
+   },
+   {
+    "fid_um": 3.0,
+    "office_um": 26.1,
+    "quiet_um": 12.9
+   },
+   {
+    "fid_um": 6.0,
+    "office_um": 30.0,
+    "quiet_um": 19.6
+   },
+   {
+    "fid_um": 8.0,
+    "office_um": 33.5,
+    "quiet_um": 24.7
+   },
+   {
+    "fid_um": 10.0,
+    "office_um": 37.5,
+    "quiet_um": 29.9
+   }
+  ],
+  "R2": [
+   {
+    "fid_um": 1.0,
+    "office_um": 9.1,
+    "quiet_um": 8.4
+   },
+   {
+    "fid_um": 3.0,
+    "office_um": 12.1,
+    "quiet_um": 11.6
+   },
+   {
+    "fid_um": 6.0,
+    "office_um": 19.1,
+    "quiet_um": 18.7
+   },
+   {
+    "fid_um": 8.0,
+    "office_um": 24.2,
+    "quiet_um": 24.0
+   },
+   {
+    "fid_um": 10.0,
+    "office_um": 29.6,
+    "quiet_um": 29.4
+   }
+  ]
+ }
 }

@@ -285,7 +285,7 @@ def main():
     # sensitivity of the best gantry set-up (G2) and the fixed array with fiducials (F1) to the fiducial fix
     for cid in (2, 6):
         sens = []
-        for fu in (1.0, 3.0, 5.0, 8.0, 10.0):
+        for fu in (1.0, 3.0, 6.0, 8.0, 10.0):
             V2 = dict(V, fid_um=fu)
             o = budget(V2, fea, dict(CONFIGS[cid], floor="floor_office_um_s"))["mismatch_2sigma_um"]
             q = budget(V2, fea, dict(CONFIGS[cid], floor="floor_quiet_um_s"))["mismatch_2sigma_um"]

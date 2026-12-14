@@ -52,5 +52,5 @@ dT_plate_K,1.0,K,estimate: plate temperature change between two neighboring expo
 plate_scale_fit,0.2,-,estimate: share of plate growth left after fitting a scale factor to plate fiducials
 # Fiducials,,,
 fid_um,3.0,um,"estimate, a design target: camera fix on a printed or etched mark through 0.5 m of warm argon (sub-pixel centroid, about 10 um pixels). Published camera calibrations of LPBF scan fields reach 7.9 um mean (NIST, one scanner), 17 +- 9 um between two lasers (Searle et al. 2024) and 95 % under 20 um (an industrial machine); heat haze can bias a camera by tens of um (edison/fiducial-registration/answer.md). The script reports the budget for 1-10 um."
-fid_interval_s,300,s,estimate: one update per bridge pass (a 2 m pass at about 10 mm/s takes 200-400 s)
+fid_interval_s,300,s,estimate: one update per bridge pass (a 2 m pass at 5-10 mm/s takes 200-400 s)
 free_interval_s,28800,s,estimate: one calibration per 8 h without fiducials
