@@ -90,6 +90,9 @@ extra compute for EIFN batches of about 8.
 These are results for one four-node problem (and its 20-input variant) with M = 8 draws per
 node.
 
+For why these results came out as they did and what would settle the questions they leave open, see
+[Discussion](../MCMC_DIMENSION.md#discussion) and [Open questions](../MCMC_DIMENSION.md#open-questions) in `MCMC_DIMENSION.md`.
+
 ## Setup
 
 - **Benchmark.** Manu (`ManufacturingGPNetwork` in

@@ -493,6 +493,52 @@ function.
   needs nothing special: each output has its own chain, so configuration `c` uses draw `c` of every
   output.
 
+## Discussion
+
+**The prior mattered more than how the draws are carried, because they act at different levels.**
+The prior shapes each node GP's fit to little data: on the 20-input Manu, with 8 irrelevant inputs
+per root node, the SAAS prior is built to switch such inputs off and the MAP GP's priors, the same
+for every input, are not; the MAP GP ended 8 (EIFN) and 16 (pKGFN) times higher. (a) and (d) share
+the prior and the NUTS draws; they differ only in whether the draws' spread reaches the acquisition.
+Dropping it made the output 11-13% too narrow on fixed models and moved EI's maximizer in 1 of 3
+fits, but in a loop that refits after every batch and evaluates its picks, it washed out by the
+budget. How the draws are carried mattered less: (b) and (c), better than (d) on every fixed-model
+measure, ended 2.9 and 2 times higher than (a). So fix the prior first and pick (a) or (d) by cost:
+(a) is exact and cheap at `M = 8`; (d) still runs NUTS and saves only acquisition time.
+
+**The optimizer's starting points, not the batch method, made the first ORC session's EIFN gap.**
+Both target the same function in expectation (the tower property), so a lasting gap points to the
+optimizer. BoTorch picks its L-BFGS-B starts among 128 Sobol raw samples (BoTorch paper, appendix
+F.1), so it can only start where one landed, and late in a run the best next points lie near the
+incumbent and the points already picked, where few land. From the same starts L-BFGS-B moved the
+pending candidate about half as far as the fantasy one, so its start mattered more: 8 times the MC
+samples didn't help, local starts did, most for MC pending points (5-15 times lower final regret,
+against 1.8-3). Exact conditioning fixes something else: fitted-noise fantasy networks expected a
+spurious improvement at each pending point (7-14% of `EI(x_p)`), drawing later picks toward it. MC
+pending points tied that version at every q, so the fix changed the picture, and its effect grows
+with q (exact minus fitted noise: +0.11, -0.28 and -0.34 at q = 2, 4 and 8) as more of each batch is
+placed on fantasy networks: one point of two at q = 2, seven of eight at q = 8, each batch a third
+of the budget. The q = 4 and 8 effects are close; only q = 8's interval excludes 0.
+
+**Against BoTorch, Wilson et al. and appendix F.2.** (a) is BoTorch's reduction for one SAAS model
+carried through the network: the draw index becomes a configuration shared by every node, and the
+utility is averaged over configurations and MC samples at the end, with equal weights, which are
+exact for EIFN's per-configuration fantasies but not for pKGFN's mixture fantasies (see the
+caveats). With no `fantasize()` for SAAS, BoTorch's batch route is MC pending points; fantasy models
+needed custom per-draw conditioning (`fantasize_network`), which hit a GPyTorch cache bug. Wilson et
+al. (2018) show that sample-average qEI is submodular, so greedy gets at least `1 - 1/e` of the best
+batch on a finite candidate set; here it found the best in 71 of 72 cases, and its loop shortfalls
+came from the continuous inner search, outside the bound. Their incremental form of qEI, one-point
+EIs summed over fantasy states, is the tower property, and they found it gaining on the joint form
+(MC pending points here) as `q x d` grows; here exact fantasy models pulled ahead only at q = 8.
+Appendix F.2 of the BoTorch paper, which Max Balandat pointed to in meta/Ax issue 778 as BoTorch's
+usual alternative to fantasy models, builds batches by sequential greedy with MC pending points,
+calls per-outcome fantasy models costly, and says greedy may beat joint optimization since each step
+is a smaller, simpler problem. The runs agree on cost (MC pending points took 0.5-0.8 times the
+compute) and on greedy against joint (better in 15 to 23 of 24 seeds), with two qualifications: late
+in a run a step is smaller but not simpler, as its optimum sits where the default starts rarely
+land, and for EIFN batches of 8 the costlier fantasy models paid off.
+
 ## Caveats
 
 - **One benchmark.** Manu has 4 nodes with one or two inputs each (20 inputs in the SAASBO
@@ -548,6 +594,40 @@ function.
   base-sample path of `MultivariateNormalNetwork` (raises at the root, ignores base samples below
   it) is not fixed, since `mcmc_network.propagate` replaces it.
 
+## Open questions
+
+- **Do fantasy models keep gaining past q = 8?** Settled by exact fantasy models against MC pending
+  points, both with local starts, at q = 12 and 24: a lead whose interval excludes 0 at both would
+  make them the EIFN choice for large batches. In the first ORC session, MC pending points'
+  acquisition was already the dearer of the two at those q. Cost: ORC, 48 seeds, an array like
+  `fixed_fantasy.sh` with both arms.
+- **Can BoTorch's `sample_around_best` replace `greedy_batch_local_starts`?** It perturbs only the
+  few best observed points, by much less by default, and not the points already picked, and it also
+  does so for each batch's first point, where local starts left 3 of 48 q = 1 runs stuck
+  ([`initializers.py`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/optim/initializers.py#L1157-L1260)).
+  Settled by the EIFN MC-pending arm with that option, through a small adapter (it reads the
+  observed points from `X_baseline` or `train_inputs`, which `FullyBayesianNetwork` lacks), paired
+  with the local-starts runs at q = 2, 4 and 8: intervals spanning 0 at every q would let it replace
+  the helper. Cost: a hosted check on a few seeds, then ORC, 48 seeds.
+- **Do the results hold on a deeper network with noisy nodes?** Manu has 4 nodes and no observation
+  noise. Settled by repeating (a) against (d) and the MAP GP at q = 1, and MC pending points against
+  exact fantasy models at q = 2, 4 and 8, on a network such as the Alpine2 chain (`K = 6`) of
+  Astudillo and Frazier (2021) with noise added at its nodes (its fantasies then noisy, conditioned
+  with the fitted noise); the same signs as on Manu would carry the recommendations past one
+  problem. Cost: ORC, 48 seeds, with NUTS refits (about 45 s per batch for Manu's 4 nodes) growing
+  with the node count.
+- **Does (d) still tie (a) with more NUTS draws?** The runs used `M = 8` draws per node from short
+  chains, and the spread between draws, all that (d) drops, is better resolved with more. Settled by
+  the q = 1 comparison of (a) and (d) at `M = 32` or 64 on both Manu variants: (a) ahead with an
+  interval excluding 0 would retire (d) as the fallback. Cost: ORC, 24-48 seeds, the costliest item,
+  since NUTS time grows with the draws and (a)'s acquisition with `M` (2.3-15.4 s and 1.5-7.0 GB per
+  pass at `M = 64` for 2-6 nodes).
+- **Does the q = 8 lead survive a correction for multiple comparisons?** It is one of nine paired
+  comparisons in the second session, and the q = 4 lead seen at 15 seeds shrank at 48. Settled by a
+  Holm adjustment of all nine from the committed per-seed results (hosted, minutes, no new runs) or,
+  more firmly, by rerunning only that comparison on 48 new seeds with the test fixed in advance
+  (ORC, two arms at q = 8, plus the new seeds' initial NUTS fits).
+
 ## Reproducing
 
 Everything hosted reruns from the repo root; ORC's jobs, their settings and the data are in
@@ -583,7 +663,7 @@ published as [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879).
 
 ## References
 
-- Balandat et al. (2020), BoTorch, NeurIPS, [arXiv:1910.06403](https://arxiv.org/abs/1910.06403), Appendix F.2.
+- Balandat et al. (2020), BoTorch, NeurIPS, [arXiv:1910.06403](https://arxiv.org/abs/1910.06403), Appendices F.1 and F.2.
 - Max Balandat on sequential greedy and MC pending points, [meta/Ax issue 778](https://github.com/meta/Ax/issues/778#issuecomment-1013954552).
 - Wilson, Hutter and Deisenroth (2018), Maximizing acquisition functions for Bayesian optimization, NeurIPS, [arXiv:1805.10196](https://arxiv.org/abs/1805.10196).
 - Eriksson and Jankowiak (2021), High-dimensional Bayesian optimization with sparse axis-aligned subspaces (SAASBO), UAI, [arXiv:2103.00349](https://arxiv.org/abs/2103.00349).
