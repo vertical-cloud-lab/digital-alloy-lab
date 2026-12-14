@@ -108,7 +108,9 @@ Sterling's idea, as tested here, and what the study changed:
      parts that span modules, and keeps the bridge low.
 2. **Powder.** A slot doser lays a measured dose along the bridge, a roller levels it, and the powder goes only inside
    printed containment walls 15 mm off the part (section 5). The lab's doser tube line is the starting point, but its
-   tubes are too slow at this scale, so the bay uses a slot or fluted-roller feeder.
+   tubes are too slow at this scale, so the bay uses a slot or fluted-roller feeder. The timing model lases in both
+   directions, which needs the doser, roller and profilometers on both sides of the bridge; the render shows the
+   leading side only. With one set, each pass adds a return at 200 mm/s (`machines.csv`).
 3. **Inline checks.** Six line profilometers 50 mm ahead of the fields measure each strip's height before the laser
    reaches it, and the dose's weight gives its packing (section 6). A strip that fails is leveled again or skipped
    and flagged.
@@ -223,8 +225,9 @@ analysis 1.0 s per 400 mm field, 2 % of sections re-leveled, all estimates):
 | fixed array, the lasers wait for a full-bed check each layer | +5.6 % | +2.5 % |
 | roaming heads, each head waits for its own field's check | +30 % (117 to 152 h) | +15 % (368 to 423 h) |
 
-A bridge-wide line profilometer at 100 mm/s with 50 µm pixels makes 48 million points per second across 6 sensors
-([`powder_gas.py`](powder_gas.py), estimate), which a GPU handles in real time (estimate).
+A line profilometer across a 1.2 m strip at 100 mm/s with 50 µm pixels makes 48 million points per second from 6
+sensors ([`powder_gas.py`](powder_gas.py), estimate), which a GPU handles in real time (estimate); section 6 has the
+sensor options.
 
 ## 4. Motion: can a moving gantry hold the stitch?
 
@@ -382,7 +385,32 @@ geometry is estimate, packing 0.55 (estimate; the repo's DEM gives 0.23-0.5 for 
 
 ## 6. Inline checks before lasing
 
-<!-- METROLOGY -->
+The check sits on the bridge between the leveling roller and the scan fields (the tool row in the render), so each
+strip is measured after it is leveled and before the laser reaches it. What it must catch: short feeds and streaks
+from the doser or roller, raised particles or spatter that the roller dragged, and part edges that swelled or warped
+upward and could strike the roller. What it costs in time is in section 3.5: about 1-2 % when it runs ahead of the
+lasers.
+
+| method | lateral resolution | height | coverage and speed | what it finds | fit on a moving bridge | source |
+|---|---|---|---|---|---|---|
+| **Laser line profilometry** (triangulation), Keyence LJ-X8400 class | 3,200 points over about 210 mm (about 65 µm) | 5 µm repeatability (LJ-X8300: 3 µm over 150 mm) | one sensor per 200 mm of bridge; up to 16 kHz profiles (2 kHz needed at 100 mm/s and 50 µm pitch) | layer height, short feeds, streaks, swelled or warped edges, particles and spatter above about 20 µm (estimate) | **the best fit:** direct heights, works while moving, and its height map plus the dose's weight gives packing (section 5) | [Keyence LJ-X8000 specs](https://keyence.com/products/measure/laser-2d/lj-x8000/specs); a blade-mounted laser line scanner (Barrett et al., in [Lu et al. 2022](https://doi.org/10.1016/j.addma.2022.102626), Table 1) |
+| **Contact image sensor** (the line sensor of a flatbed document scanner) on the recoater | about 5 µm per pixel (4,800 dpi) | from blur, "< 50" µm | 210 x 297 mm in one pass, at recoating speed | single powder particles, streaks, spatter; the texture of fused layers predicted the density of 316L parts within 0.66 % (RMSE 0.051 g/cm³, 13 of 16 predictions in agreement) | fits a leveler; but each sensor is about 210 mm wide and rides close above the bed, so a 2 m bridge needs about 10 (estimate) | [Lu et al. 2022](https://doi.org/10.1016/j.addma.2022.102626); Le and Seita 2019, Materials & Design 164 ([DOAJ record](https://doaj.org/article/91408fa322324778a3cc8a48b6487e68)) |
+| **Fringe projection** (projector and camera) | 6.8 µm per pixel over 28 x 15 mm (LPBF); 50 µm over 200 x 200 mm (EB-PBF) | 0.47 µm repeatability (LPBF, small field); under 20 µm (EB-PBF) | several phase-shifted frames per field; 16 s cut to about 4 s per layer (EB-PBF) | whole-field heights of powder and fused metal | needs still frames: suits a fixed array or a stopped head better than a moving bridge (estimate) | [Zhang et al. 2016](https://doi.org/10.1016/j.addma.2016.08.001); [Suresh et al. 2025](https://doi.org/10.3390/jmmp9040133); both via Edison, [`edison/layer-time-budget/answer.md`](edison/layer-time-budget/answer.md) section 3 |
+| **Off-axis visible and NIR imaging with machine learning** (ORNL's Peregrine) | about 100 x 100 µm voxels | none | whole bed, a frame before and after each layer | 18 classes of anomaly | a cheap complement, but no heights | Hyer et al. 2024, via the same Edison answer |
+| **Raking-light imaging** (a low light along the strip and a camera) | camera-limited | none; relief shows as shadow | per field or per strip | streaks, ridges, short feeds | cheap; the profilometer's own laser line does much the same | estimate |
+| **Multispectral imaging** | camera-limited | none | per field | might show oxidation or contamination by color | no LPBF results found in this study: research | estimate |
+
+**Recommendation for the gantry bay:** a row of line profilometers across the bridge, plus a raking-light camera per
+head that looks at its own field. For a 1 m part's 1.2 m strip that is 6 sensors, 2 kHz and 48 million points a
+second; a 2.2 m strip needs 11 sensors and about 88 million points a second
+([`powder_gas.py`](powder_gas.py), estimate). A GPU handles that in real time (estimate). The contact image sensor is
+the cheapest per meter and the sharpest, and worth testing on FT-1's leveler (section 10). Fringe projection suits the
+fixed-array and rotary alternatives, whose fields stand still between layers.
+
+**What the check decides,** section by section, while the strip is still ahead of the fields: lase, level again, add
+powder, or skip the section and flag it. The timing model allows 2 % of sections to be leveled again (estimate). A
+second profilometer behind the heads, on the trailing side, would also measure each fused layer before the next
+dose, which is the measurement Lu et al. tied to density.
 
 ## 7. Gas and atmosphere at large scale
 
