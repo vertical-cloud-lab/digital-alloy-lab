@@ -81,13 +81,13 @@ each one. Sources are in `parts.csv` (`record_claim`, `verification`).
 | "world's largest single piece 3D printed rocket thruster" (1.3 m) | LEAP 71 and Eplus3D, 2024 | maker and customer; the part was shown at Formnext |
 | "one of the tallest metal powder bed fusion parts ever" (1.5 m precooler) | LEAP 71 and Farsoon, 2025 | maker and customer |
 | "the largest 3D printed aerospike engine built to date" (1 m) | LEAP 71 and HBD, 2026 | maker and customer; it overtakes AMCM and Hyperganic's 800 mm "world's largest" aerospike (2022) |
-| "the world's largest, single-part 3D printed combustion chamber" (860 mm) | Launcher and AMCM, 2020 | maker and customer; since overtaken by larger chambers |
-| "world's biggest single-piece 3D-printed inconel engine" (about 1 m) | Agnikul, 2025 | maker only |
+| "the largest 3D printed chamber of its kind" (Launcher, 2019); "the largest copper-alloy combustion chamber" (AMCM, 2020) (850 mm) | Launcher and AMCM | maker and customer; since overtaken by larger chambers |
+| "the world's largest single-piece Inconel 3D printed rocket engine" (about 1 m) | Agnikul, 2025 | maker only |
 | "the first-ever metal 3D-printed TCF casing", "one of the largest-ever metal 3D-printed aerospace parts" | GE, 2022 | a peer-reviewed paper (AIAA 2024), which gives the size only as "nearly one meter" |
 | "one of the most challenging builds ever created using the LPBF process" (174 kg) | SLM Solutions for Sintavia, 2022 | maker and customer; no dimensions published |
 | "likely the largest, most complex powder bed fusion part ever produced in series production" (180 kg) | Additive Industries, 2019 | maker only; the 180 kg may be a whole build plate |
-| "the largest single-piece, non-welded powder bed laser components in the world" | Mears Machine, 2025 | no part named; the claimed 2 m diameter is larger than the 600 mm machines it names |
-| "the largest complex part of titanium alloy formed by selective laser melting" (21 kg) | Kunming University of Science and Technology, 2021 | the university's own claim, with supports counted in the mass; not credible as a world record |
+| "the largest single-piece, non-welded powder bed laser components in the world" | Mears Machine, 2025 | no part or size named; the release's "1mm ... to 2m ... in diameter" is the company's general manufacturing range, not a part |
+| "the largest complex part of titanium alloy formed by selective laser melting" (more than 21 kg) | Kunming University of Science and Technology, 2021 | the university's own claim; not a world record, since Safran's 805 mm titanium fitting (April 2021) is larger |
 | "amongst the largest ever laser powder bed fusion structures to undergo powered flight" (4.5 m) | Divergent and Saab, 2025 | maker and customer; joined from 26 parts |
 
 ## Maker by maker
@@ -111,9 +111,12 @@ The issue named these makers. The largest part each has shown, with sources in `
   (EP-M650-1600, 2024).
 - **Velo3D, Sapphire XC 1MZ (600 mm diameter x 1000 mm, 8 x 1 kW,
   [3D Printing Industry, 2022-06-17](https://3dprintingindustry.com/news/velo3d-launches-sapphire-xc-1mz-largest-3d-printer-yet-technical-specifications-and-pricing-210973/)):**
-  no named XC 1MZ part was found. Lockheed Martin's 751 mm ramjet was built on a Sapphire 1MZ in 192 h. Mears
-  Machine claims "the largest single-piece, non-welded powder bed laser components in the world" on Sapphire XC
-  machines, but names no part (2025).
+  no named XC 1MZ part was found. Velo3D and Lockheed Martin's 751 mm IN718 ramjet was printed in one support-free
+  piece on a Sapphire 1MZ in eight days
+  ([3DPrint.com, 2023-09-07](https://3dprint.com/303146/3d-printed-ramjet-created-by-lockheed-martin-and-velo3d/);
+  [LIFT case study, 2024](https://lift.technology/wp-content/uploads/2025/08/Ramjet-Case-Study-Advancing-Supersonic-Technologies-The-Velo3D-and-Lockheed-Martin-Collaboration.pdf)).
+  Mears Machine runs four Sapphire XC printers. It claims "the largest single-piece, non-welded powder bed laser
+  components in the world" but names no part or size (2025).
 - **AddUp:** the FormUp 350 Evolution is 350 x 350 x 1000 mm with up to 4 x 500 W, and the FormUp 750 is "coming
   soon" ([AddUp](https://addupsolutions.com/machines/pbf/formup-350-evolution/)). No part with a size was found.
 - **Adira:** a tiled laser melting concept for large parts
@@ -123,8 +126,10 @@ The issue named these makers. The largest part each has shown, with sources in `
   into one, and it is about 30 % lighter
   ([GE Aerospace, 2022-12-13](https://www.geaerospace.com/news/articles/manufacturing-product/turn-larger-lighter-additive-parts)).
   GE also printed a combustor liner sized for the LEAP on the ATLAS beta (2017), but published no data for it.
-- **AMCM**, not on the issue's list, also belongs here: the 1.2 m copper chamber (M 8K), a 1 m aluminum part
-  (M 4K), and Launcher's 860 mm CuCrZr E-2 chamber, built in about 240 h on one laser (M 4K, 2020).
+- **AMCM**, not on the issue's list, also belongs here: the 1.2 m copper chamber (M 8K) and a 1 m aluminum part
+  (M 4K). It also made Launcher's E-2 copper-alloy chamber, 850 mm (or "one metre") tall, which took about ten days
+  on one 1 kW laser and was then heat-treated and HIPed
+  ([Metal AM, 2020-12-15](https://www.metal-am.com/articles/metal-additive-manufacturing-and-the-new-space-race-the-inside-track-with-launcher-and-amcm/)).
 
 ## How build time scales
 
@@ -183,7 +188,11 @@ The issue named these makers. The largest part each has shown, with sources in `
    stress-relieved and often HIPed: GE's frame and Launcher's chamber were, while LEAP 71's demonstration thruster got
    no post-processing. So furnace and HIP-vessel size cap part size too. Those sizes were not checked here.
 3. **Build time, and the risk of losing a multi-week build.** Meter-scale parts take 10-20 days and 17,000-25,000
-   layers at 60 µm (estimate). LEAP 71, Eplus3D and HBD all stress that their builds ran uninterrupted. NIST notes that
+   layers at 60 µm (estimate). LEAP 71, Eplus3D and HBD all stress that their builds ran uninterrupted. AMCM: the "worst
+   case would be a job interruption right before the end of the build, after several days of manufacturing", and "a
+   job interruption due to powder short feed would ruin the entire build job"
+   ([Metal AM, 2020](https://www.metal-am.com/articles/metal-additive-manufacturing-and-the-new-space-race-the-inside-track-with-launcher-and-amcm/)).
+   NIST notes that
    "builds of 200 h to 300 h are frequent in industry and builds lasting longer than 400 hours are not uncommon",
    and it needed two filter changes in about 270 h of use on a single-laser EOS M270
    ([NIST TN 1801, 2013](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1801.pdf)).
@@ -254,10 +263,15 @@ Naval Group's 300 kg hollow blade, its 2.5 m, 1 t five-blade propeller and a Tit
 
   Each row in `parts.csv` and `comparators.csv` gives a source link and date. Derived values are explained in the
   `estimates` column.
-- **Second check:** the top-10 rows and the Sintavia, GE, Falcontech and LPBF-XXL figures were re-read on their
-  pages. So were the sources behind the scaling, limits and comparison sections. That check corrected several
-  comparator figures and the wording of the NIST, Penn State, NASA and AVIC points. Other rows in `parts.csv`
-  rest on the quotes the sweep agents recorded.
+- **Second check:** these were re-read on their pages on 2026-12-14:
+  - the top-10 rows;
+  - the Sintavia, GE, Falcontech and LPBF-XXL figures;
+  - every other part named in this README;
+  - the sources behind the scaling, limits and comparison sections.
+
+  That check corrected several figures and some wording, and dropped two numbers it could not find in their
+  sources (the mass and time of NASA's full-scale liner). Two Metal AM pages block the runner, so they were read
+  through the lab Pi tunnel. The other rows in `parts.csv` rest on the quotes the sweep agents recorded.
 - **Volumes from mass** use nominal alloy densities, so the rates count part volume only, without supports.
 - **Sizes may be overall lengths, diameters or heights.** Makers rarely say which axis a quoted size is, so
   `dims_mm` keeps their wording.
