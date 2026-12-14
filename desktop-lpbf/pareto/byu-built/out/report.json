@@ -45,9 +45,9 @@
    45387.15647592593
   ],
   "facility": [
-   3410.0,
-   8140.000000000001,
-   25520.0
+   3100.0,
+   7400.0,
+   23200.0
   ],
   "hours": [
    364.6830538461538,
@@ -276,8 +276,8 @@
    ],
    [
     "all of CB 154's facility work paid from the $35,000",
-    42986.8621582037,
-    "circuits, exhaust run, field evaluation, cooling tie-in: $3,410 / $8,140 / $25,520"
+    42246.8621582037,
+    "circuits, exhaust run, field evaluation, cooling tie-in: $3,100 / $7,400 / $23,200"
    ],
    [
     "the used laser fails on arrival (p = 0.25)",
@@ -390,9 +390,9 @@
    47949.065534999994
   ],
   "facility": [
-   3960.0,
-   9515.0,
-   27720.0
+   3600.0,
+   8650.0,
+   25200.0
   ],
   "hours": [
    419.8605230769231,
@@ -639,8 +639,8 @@
    ],
    [
     "all of CB 154's facility work paid from the $35,000",
-    46462.2063975,
-    "circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720"
+    45597.2063975,
+    "circuits, exhaust run, field evaluation, cooling tie-in: $3,600 / $8,650 / $25,200"
    ],
    [
     "the used laser fails on arrival (p = 0.15)",
@@ -761,9 +761,9 @@
    44509.756475925926
   ],
   "facility": [
-   3960.0,
-   9515.0,
-   27720.0
+   3600.0,
+   8650.0,
+   25200.0
   ],
   "hours": [
    361.23305384615384,
@@ -992,8 +992,8 @@
    ],
    [
     "all of CB 154's facility work paid from the $35,000",
-    43548.5496582037,
-    "circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720"
+    42683.5496582037,
+    "circuits, exhaust run, field evaluation, cooling tie-in: $3,600 / $8,650 / $25,200"
    ],
    [
     "the used laser fails on arrival (p = 0.15)",

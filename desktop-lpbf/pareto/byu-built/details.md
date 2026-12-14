@@ -43,7 +43,7 @@ Labor counts in hours and weeks, not dollars.
    | **Purchases** | **about $35,000** ($150 under; $28,000 to $45,500) | **about $34,000** ($27,500 to $44,500) | **about $37,000** ($30,000 to $48,000) |
    | Chance of $35,000 or less | 53-57 % | 65-88 % | under 1 % to 23 % |
    | Budget for a 90 % chance | $36,000-37,500 | $35,000-36,500 | $38,000-40,000 |
-   | Facility work, apart | about $8,000 ($3,500 to $25,500) | about $9,500 ($4,000 to $27,500) | about $9,500 ($4,000 to $27,500) |
+   | Facility work, apart | about $7,500 ($3,000 to $23,000) | about $8,500 ($3,500 to $25,000) | about $8,500 ($3,500 to $25,000) |
    | Function score (the front's) | 0.780 | 0.695 | 0.844 |
    | Student hours | 632 (365 to 1,129) | 626 (361 to 1,116) | 735 (420 to 1,313) |
    | **Weeks to first print**, two students | **17.7** (7.4 to 43.3) | **17.4** (7.4 to 43.3) | **19.7** (8.1 to 48.9) |
@@ -95,7 +95,7 @@ Labor counts in hours and weeks, not dollars.
    | PF's machinists make the pieces at $65/h | $37,147 | $36,334 | $43,325 |
    | A 10 % contingency held inside the $35,000 | $38,332 | $37,437 | $40,642 |
    | The field evaluation ($2,500 / $6,000 / $20,000, gate POW-11) paid from the $35,000 | $40,847 | $40,034 | $42,947 |
-   | All of CB 154's facility work paid from the $35,000 | $42,987 | $43,549 | $46,462 |
+   | All of CB 154's facility work paid from the $35,000 | $42,247 | $42,684 | $45,597 |
    | The used laser is dead on arrival (B: price lost, p = 0.25; K and C: refunded, time lost, p = 0.15) | $39,363 | $34,434 | $37,347 |
    | Every price at the high end of its range | $45,387 | $44,510 | $47,949 |
    | A budget bench set bought for the laser's arrival checks (scope, generator, ±15 V supply, clamp meter: about $3,500, [PR 345](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/345); in no bill here) | $38,347 | $37,534 | $40,447 |
@@ -371,8 +371,9 @@ The answer leans on these, and each moves a design across the line:
   - sales tax as BYU pays it.
 
   Kept apart:
-  - CB 154's facility work: circuits, the exhaust run, the field evaluation and the chiller's circuit;
-  - the 10 % contingency;
+  - CB 154's facility work: circuits, the exhaust run, the field evaluation and the chiller's circuit. The figures
+    here are those rows as they add up; the front's facility figure also carried its 10 % contingency;
+  - the 10 % contingency, on the purchases and the facility work;
   - the used-laser risk allowance;
   - labor in dollars.
 - **Sales tax.** BYU has a Utah exemption certificate (TC-721; a charitable exemption). Purchases under $1,000 also

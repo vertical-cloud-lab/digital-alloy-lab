@@ -1,6 +1,6 @@
 # Best design under $35,000: `byu-L1v2-loop-box-d40-recipe47-g4b-d508-byu_belt-byu_screw-pinode-byu_shop-C`
 
-- **Purchases $28,166 / $34,847 / $45,387** (low / expected / high), with CB 154's facility work apart: $3,410 / $8,140 / $25,520.
+- **Purchases $28,166 / $34,847 / $45,387** (low / expected / high), with CB 154's facility work apart: $3,100 / $7,400 / $23,200.
 - Chance the purchases come in at or under $35,000: 57% with every price independent, 53% with half of each price's draw shared (Monte Carlo, each price drawn over its range with its mean on the expected price; median $34,851).
 - Function score 0.780; prints E8 bars: no (Ø40 coupons only).
 - **Student hours 365 / 632 / 1129; weeks to first print 7.4 / 17.7 / 43.3** (first print 2027-02-11 / 2027-04-23 / 2027-10-20, at FT-1 FIRST COUPONS).
@@ -76,7 +76,7 @@ Owned items counted at $0 that need a check first (inventory.csv):
 | CB 154 circuits, estimate | $300 | $600 | $1,200 | plan C: EL-CIRC-C ([desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) (merged)) |
 | Safety gate's baseline items the lean FT-1 doesn't list (SAF-EXHAUST-RUN), with tax and shipping | $300 | $800 | $2,000 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Field evaluation by an approved agency (SAF-FIELD-EVAL), estimate | $2,500 | $6,000 | $20,000 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged); IFC 2024 319.3.2 |
-| Contingency, 10 % | $3,412 | $4,602 | $7,056 | not on labor |
+| Contingency, 10 % of the purchases and the facility work | $3,127 | $4,225 | $6,859 | kept apart, not on labor |
 | Used-laser risk allowance: used, as-is or no returns: time and the price lost (p = 0.25), estimate | $0 | $1,129 | $4,516 | expected value p x loss; the high end has the loss in full |
 | Assembly and commissioning labor at $30/h | $6,988 | $9,891 | $12,794 | 11.7-22.8 days x 8 h x 2, 10 h hand work, 8-16 h changes, 35 orders at 0.25-0.5 h (lean_cost.py's allowance), 18 h for the safety and circuit rows |
 | Control cabinet build at $30/h: 50 / 82 / 139 h (controls run, estimate) | $1,494 | $2,466 | $4,158 | [desktop-lpbf/pareto/controls/hours.py](../../../../desktop-lpbf/pareto/controls/hours.py) and schedule.py (staged build, 2 people at 6 h a day; out/controls-schedule.json crew_sensitivity) |
@@ -107,7 +107,7 @@ Labor rows are the front's dollars at $30/h, shown for comparison only. This stu
 | an owned item fails its check (G1; S13; S14; S20) | $38,502 (over) | the high price of each, from inventory.csv's checks |
 | a 10 % contingency held inside the $35,000 | $38,332 (over) | the front keeps 10 % apart, on everything |
 | the field evaluation paid from the $35,000 | $40,847 (over) | $2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11) |
-| all of CB 154's facility work paid from the $35,000 | $42,987 (over) | circuits, exhaust run, field evaluation, cooling tie-in: $3,410 / $8,140 / $25,520 |
+| all of CB 154's facility work paid from the $35,000 | $42,247 (over) | circuits, exhaust run, field evaluation, cooling tie-in: $3,100 / $7,400 / $23,200 |
 | the used laser fails on arrival (p = 0.25) | $39,363 (over) | the front's risk row, the loss in full ($4,516): used, as-is or no returns: time and the price lost (p = 0.25), estimate |
 
 ## Lines

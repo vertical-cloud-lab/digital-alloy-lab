@@ -689,7 +689,19 @@ def purchases(d, r):
     out.append((f"Sales tax ({ {'paid': 'paid on all', 'byu': 'as BYU pays it', 'exempt': 'none'}[lev] })",
                 *t, note))
     tot = tuple(sum(x[i + 1] for x in out) for i in range(3))
+    # the contingency, kept apart: 10 % of this study's purchases and facility work, not on labor (the front's row is
+    # 10 % of its own all-in rows, which price the owned items, the tax and the made parts differently)
+    fac = facility_of(apart)
+    k = E.CONTINGENCY
+    apart = [(f"Contingency, {k * 100:.0f} % of the purchases and the facility work", *[k * (tot[i] + fac[i])
+              for i in range(3)], "kept apart, not on labor") if a[0].startswith("Contingency") else a for a in apart]
     return out, apart, tot
+
+
+def facility_of(apart):
+    """CB 154's facility work as the bill's own rows add up (the front's price_facility also carries its 10 %
+    contingency, which this study keeps apart)."""
+    return tuple(sum(a[i + 1] for a in apart if any(k in a[0] for k in E.FACILITY_ROW_KEYS)) for i in range(3))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -706,10 +718,11 @@ def evaluate(d, detail=False, schedule=True):
         E.BUILDS, LC.BUILDS = real_b, real_lb
     rows, apart, tot = purchases(d, r)
     checks, _ = owned_checks(d, r["lines"])
+    fac = facility_of(apart)
     out = dict(design=d, function=r["function"], sub=r["sub"], safety=r["safety"],
                safety_if_confirmed=r["safety_if_confirmed"], safety_fails=r["safety_fails"],
                safety_conditions=list(r["safety_conditions"]), owned_checks=checks,
-               purchases=tot, front_weeks=r["weeks"], price_facility=r["price_facility"],
+               purchases=tot, front_weeks=r["weeks"], price_facility=fac,
                milestone=r["milestone"])
     if schedule:
         sched = student_schedule(d, r)

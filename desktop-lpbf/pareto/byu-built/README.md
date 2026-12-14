@@ -29,7 +29,7 @@ field evaluation and the chiller's circuit. Prose rounds prices to $500; tables 
 | **Purchases, expected** (low to high) | **$34,847** ($28,166 to $45,387) | **$34,034** ($27,417 to $44,510) | **$36,947** ($29,789 to $47,949) |
 | Chance of $35,000 or less | 53-57 % | 65-88 % | under 1 % to 23 % |
 | Budget for a 90 % chance | $36,000-37,500 | $35,000-36,500 | $38,000-40,000 |
-| Facility work, kept apart (expected) | $8,140 | $9,515 | $9,515 |
+| Facility work, kept apart (expected) | $7,400 | $8,650 | $8,650 |
 | Student hours (low to high) | 632 (365 to 1,129) | 626 (361 to 1,116) | 735 (420 to 1,313) |
 | **Weeks to first print**, two students | **17.7** (7.4 to 43.3) | **17.4** (7.4 to 43.3) | **19.7** (8.1 to 48.9) |
 | First print, expected | coupons, 2027-04-23 | coupons, 2027-04-22 | E8 bars, 2027-05-07 |
