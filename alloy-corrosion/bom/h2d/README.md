@@ -38,6 +38,24 @@ instead ([`print-2026-12-10/`](print-2026-12-10/README.md)). **That worked the s
 legs up, printed in 49.5 min from Send with no alert and no clumping, and all four carriers came out
 standing ([`print-2026-12-10b/`](print-2026-12-10b/README.md)).
 
+**The electrode cap for the bent reference (P01, `electrode_cap_bent90`), 2026-12-14:** B19 came
+bent, with a 16 mm tip leg and a 6.7 mm wire leg (Ben,
+[#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264)), so the caps on the plates
+above don't take it. Print two from [`bent-cap/`](bent-cap/) ([`make_h2d_bentcap.py`](make_h2d_bentcap.py)),
+with the settings the caps had in the 3 Dec reprint: white PETG Basic, skirt down, 100 % infill,
+tree supports, left nozzle.
+
+| Nozzle | File to print | Project | Layers | Time | PETG |
+| --- | --- | --- | --- | --- | --- |
+| 0.2 mm | [`h2d-bent-cap-0.2.gcode.3mf`](bent-cap/h2d-bent-cap-0.2.gcode.3mf) | [`.3mf`](bent-cap/h2d-bent-cap-0.2.3mf) | 0.10 mm | 4 h 52 min | 16.1 g |
+| 0.4 mm | [`h2d-bent-cap-0.4.gcode.3mf`](bent-cap/h2d-bent-cap-0.4.gcode.3mf) | [`.3mf`](bent-cap/h2d-bent-cap-0.4.3mf) | 0.12 mm | 2 h 31 min | 15.5 g |
+
+In both files the slot under the disc comes out empty, with no support in it. Its seat, which sets
+the tip's height, has its top layer at z 11.0 (0.2 mm nozzle) or 10.88 (0.4 mm), against the CAD's
+11.0 ([`bent-cap/sliced.png`](bent-cap/sliced.png), [`bent-cap/plate.json`](bent-cap/plate.json)).
+The cap's design and checks are in
+[`copper/cad/README.md`](../../copper/cad/README.md#the-cap-for-b19s-replacement-2026-12-14).
+
 **Re-sliced 2026-12-01 for Bambu PETG Basic,** in the `@claude-print` run that sent it
 ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300408945)):
 - **The lab's white PETG is Bambu PETG Basic,** read from the spool's RFID tag in the H2D's AMS

@@ -20,7 +20,8 @@ folder are unchanged, so the simulations and the animation still match them.
 | File | What it is |
 | --- | --- |
 | [`cad_cu_cell.py`](cad_cu_cell.py) | Parametric CadQuery 2.8 model of every part. Writes the STEP and STL files, `assembly.step` and [`cad_parts.json`](cad_parts.json) |
-| [`ref_bent90.py`](ref_bent90.py) → [`ref_bent90.json`](ref_bent90.json) | A bent reference in the cap: the cap with a slot for it (`electrode_cap_bent90`), the electrode (`ag_agcl_ref_bent90`), the checks and `ref-bent90.png` ([below](#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11)) |
+| [`ref_b19_cap.py`](ref_b19_cap.py) → [`ref_b19_cap.json`](ref_b19_cap.json) | **The cap for B19's replacement** (bent; tip leg 16 mm, wire leg 6.7 mm): `electrode_cap_bent90`, the electrode as measured (`ag_agcl_ref_bent90`), the checks and `ref-b19-cap.png` ([below](#the-cap-for-b19s-replacement-2026-12-14)) |
+| [`ref_bent90.py`](ref_bent90.py) → [`ref_bent90.json`](ref_bent90.json) | A bent reference in the cap, as first drawn (2026-11-11) for a 17 mm tip leg and a 6 mm wire leg: the checks and `ref-bent90.png` ([below](#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11)). Its cap is kept in memory only since 2026-12-14 |
 | [`ref_received.py`](ref_received.py) → [`ref_received.json`](ref_received.json) | B19 as it arrived (2026-12-09), in the bent cap and with its tip at 3.0 mm, and what holds the Pt coil on the v2 carrier; the figure `ref-received.png` ([below](#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)) |
 | [`ref_stock_concept.py`](ref_stock_concept.py) → [`ref_stock_concept.json`](ref_stock_concept.json) | A concept: the cap for a stock LF-2, with the steel disc on a platform beside it, under the PAW-V2 mount; the checks and `ref-stock-concept.png` ([below](#a-stock-reference-with-the-disc-on-a-side-platform-concept-2026-11-19)) |
 | [`cad_check.py`](cad_check.py) → [`cad_check.json`](cad_check.json) | O-ring loads, friction, magnet pull, vapour loss, press-on pressure, masses, clearances |
@@ -193,6 +194,48 @@ flange. [`carrier_check.py`](carrier_check.py) compares them with v2 and draws t
 - **Print it** from [`../../bom/h2d/carrier-v2/`](../../bom/h2d/carrier-v2/): four on the H2D's left nozzle, no
   supports, 25 min with the 0.4 mm nozzle or 37 min with the 0.2 mm.
 
+## The cap for B19's replacement (2026-12-14)
+
+B19's replacement came on 2026-12-14, bent like the first one. Ben measured its legs, each from its
+end to the other leg's outer edge: **a 16 mm tip leg and a 6.7 mm wire leg**
+([PR 264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264)). The cap of 2026-11-11
+wanted 17.0 ± 0.5 mm and 6 mm (7 at most). The wire leg fits its slot, but the tip leg is 1 mm short,
+so in that cap the tip would sit 4.0 mm above the metal, only 1.2 mm under the liquid.
+[`ref_b19_cap.py`](ref_b19_cap.py) redraws **[`electrode_cap_bent90.step`](electrode_cap_bent90.step)
+/ `.stl`** for the electrode as measured, and draws the electrode seated in it
+(`ag_agcl_ref_bent90`, with a 0.5 mm wire). It writes [`ref_b19_cap.json`](ref_b19_cap.json) and the
+figure below. The print files are in [`../../bom/h2d/bent-cap/`](../../bom/h2d/bent-cap/).
+
+![The cap for B19's replacement: seated, the slot with four bend radii, and the slot from above](ref-b19-cap.png)
+
+- **The seat is 1.0 mm lower,** at C z 11.0, 3.87 mm under the recess floor. The 16 mm tip leg then
+  puts the tip **3.0 mm above the metal, 2.2 mm under the liquid** (150 µL, v2 carrier). A tip leg
+  of 15.5 or 16.5 mm puts it at 3.5 or 2.5 mm.
+- **The slot is 0.7 mm longer.** It runs from x −6.7 to 1.1, so it takes a wire leg up to 7.7 mm.
+  The silver wire runs 4.5 mm along the deepened −x groove to the mouth of the −x pin's hole.
+- **Two changes let the seat, not the bend, set the tip's height:**
+  - **Under the bend,** the slot goes 1.5 mm deeper (to C z 9.5), from x −2.6 to the reference
+    bore. In the model, the leg seats with no overlap for any bend from a sharp inside corner
+    (1.05 mm on the centreline) to 2.5 mm (3.5 mm outside). The vendor's photo shows about 1.2.
+  - **Past the seat** (x −4.0 to the slot's end), the floor drops 0.5 mm, so a leg bent short of
+    90° rests on its root, not its end. Its end stays clear up to 16° short, and each degree short
+    raises the tip about 0.05 mm. A leg bent past 90° has 31° before its end meets the disc.
+- **Checks** ([`ref_b19_cap.json`](ref_b19_cap.json)): no overlap between the electrode or wire and
+  the cap, carrier, coil, disc or lid, at all four bend radii (0.000 mm³ each).
+  - Walls: 1.23 mm to the coil's lead hole and 3.5 mm to the −x pin's hole. The bend relief is
+    2.2 mm above the carrier's socket.
+  - The leg's top is 2.0 mm under the disc. The slot and groove take 4.4 % of the disc's glue area.
+  - The cap is one solid, 72 mm³ less than `electrode_cap` (8.4 g of PETG, solid).
+- **It prints skirt down, as `electrode_cap` does.** Every new cut opens upward into the slot, so
+  nothing in it needs support. In the sliced G-code, nothing is printed in the slot. The seat's top
+  layer is at z 11.0 with the 0.2 mm nozzle, and at 10.88 with the 0.4 mm one (0.12 mm layers),
+  which puts the tip 0.12 mm lower.
+- **Fitting it** is in the [build guide, §2 step 5](../../build-guide.md#the-electrode-cap-p01-and-p02):
+  press the leg onto its seat, check that the tip stands 3.0 mm below the skirt (2.5–3.5), and fill
+  the slot round the leg with RTV silicone, no higher than the recess floor.
+- `ref_bent90.py` keeps the 2026-11-11 cap in memory, for its own record and for `ref_received.py`,
+  and no longer writes the STEP and STL.
+
 ## The reference as it arrived, and what holds the coil (2026-12-09)
 
 B19 arrived on 2026-12-09, labelled *LF-2-22-BENT, 2 mm OD, 22 mm Barrel*. Ben
@@ -280,8 +323,9 @@ reference pin's side. It writes [`ref_bent90.json`](ref_bent90.json) and the fig
     (0.000 mm³ each). The slot leaves 1.23 mm of wall to the coil's lead hole and 4.2 mm to the
     −x pin's hole. The electrode clears the coil by 1.5 mm. The slot takes 3.1 % of the disc's
     glue area.
-- **Not changed:** `electrode_cap.step`, the plates, the BOM and the build guide still assume
-  the straight 15.5 mm barrel. Switch them once the vendor confirms a bent one.
+- *Superseded 2026-12-14:* no electrode was made to these legs. `electrode_cap_bent90` is now drawn
+  for B19's replacement ([above](#the-cap-for-b19s-replacement-2026-12-14)), so the numbers in this
+  section are for a 17 mm tip leg and a 6 mm wire leg.
 
 ## A stock reference with the disc on a side platform (concept, 2026-11-19)
 

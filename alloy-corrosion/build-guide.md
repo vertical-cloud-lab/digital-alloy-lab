@@ -84,7 +84,7 @@ parts come to about 0.48 kg.
 
 | ID | Part | Qty | On the bed | Pause for magnets |
 | --- | --- | --- | --- | --- |
-| P01 | Electrode cap | 2 | skirt down | — |
+| P01 | Electrode cap. **B19 came bent, so print `electrode_cap_bent90`**, redrawn 2026-12-14 for its legs: two from [`bom/h2d/bent-cap/`](bom/h2d/bent-cap/), 4 h 52 min (0.2 mm nozzle) or 2 h 31 min (0.4 mm), with tree supports | 2 | skirt down | — |
 | P02 | Electrode carrier, **v2** since 2026-12-07: print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/), four in 25 min (0.4 mm nozzle) or 37 min (0.2 mm) | 3 | flange down (plug on the bed, legs up), no supports | — |
 | P03 | Well lid v2, AS568-006 | 5 | bottom face down; no seam on the boss, which guides the cap | at z 5.6: two 4 × 2 mm magnets, same pole up |
 | P06 | Coupon tray | 1 | the pocket floors must come out flat: they set the coupon face at deck z 22 | — |
@@ -156,22 +156,34 @@ substitutions:
    *Changed 2026-12-07:* this is the v2 carrier, whose legs are 50° arcs with a seat for the coil
    ([`copper/cad/README.md`](copper/cad/README.md#the-electrode-carrier-v2-2026-12-07)). The printer
    had trouble with v1's 0.5 × 0.8 mm legs, and its coil had to be tied on.
-5. **Hold this step: the B19 that arrived on 2026-12-09 fits no cap.** It is bent, with a 9 mm tip
-   leg and a 16 mm wire leg, where we asked for 17 and 6 mm, so its tip would sit above the liquid
-   ([`build-log.md`](build-log.md), 2026-12-09). Its replacement came on 2026-12-14, bent too: measure
-   its two legs before printing a cap for it (build log, 2026-12-14). The step below is for the straight barrel, which the
-   printed caps take; the bent cap's steps are in
-   [`copper/cad/README.md`](copper/cad/README.md#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11).
-   **Fit the reference:** push the leak-free 2 mm Ag/AgCl (B19) in from the top, tip first, until
-   it stands 3.0 mm below the skirt, which puts its tip 3.0 mm above the metal. Its bare silver
-   wire stands up out of the bore. Bend it 90° where it reaches the groove's floor, about 2 mm
-   above the barrel, and lay it along the −x groove to the −x pin's hole. Seal the barrel's top
-   and the bend with a dab of neutral-cure RTV silicone (H05), no higher than the recess floor.
+5. **Fit the reference (B19) in `electrode_cap_bent90`.** B19 is the replacement that came on
+   2026-12-14: bent, with a **16 mm tip leg and a 6.7 mm wire leg** (Ben, 2026-12-14). Its cap is
+   `electrode_cap_bent90`, redrawn for those legs: the leg lies in a 2.2 mm slot under the steel
+   disc, and the slot's seat sets the tip's height
+   ([`copper/cad/README.md`](copper/cad/README.md#the-cap-for-b19s-replacement-2026-12-14)). The
+   first B19 (9 mm and 16 mm legs, 2026-12-09) fits no cap.
+   - Slide the red cap off the tip, holding the body, not the wire, as the card in its bag says.
+   - Push the tip leg down through the reference bore and the carrier's sleeve, with the wire leg
+     pointing at the −x pin's hole, until the wire leg lies in the slot. **Press it down onto the
+     seat** (the slot's floor nearest the bend).
+   - **Check the tip's height:** with a caliper's depth rod, the tip should stand **3.0 mm below
+     the skirt's underside (2.5–3.5)**. That puts it 3.0 mm above the metal and 2.2 mm under the
+     liquid. If it stands less than 2.5 mm below the skirt, the tip leg is shorter than 15.5 mm:
+     stop and post the number, and the seat can be redrawn lower.
+   - Lay the silver wire along the −x groove to the −x pin's hole: 4.5 mm from the leg's end to the
+     hole's mouth.
+   - **Fill the slot round the leg with neutral-cure RTV silicone** (H05), no higher than the recess
+     floor, so the disc still sits flat. It holds the leg on its seat and seals the bore's top. Let
+     it cure before the disc goes on (step 7).
+
+   *Changed 2026-12-14:* this step was for the straight 15.5 mm barrel, which the caps printed on
+   2026-12-01 and 2026-12-03 take. Neither B19 came straight.
 6. **Fit the two spring pins** (B06) at x ±11 mm, each set 0.2 mm recessed so it sits at
    mid-stroke when the cap is seated. Each pin's 30 AWG wire-wrap (B15) comes up its hole to the
    recess floor.
    - **−x, the reference:** join the wire-wrap to the silver wire at the hole's 1.6 mm mouth,
-     about 13 mm along the silver wire from the barrel, and tuck the joint into the mouth. Solder
+     4.5 mm along the silver wire from the bent leg's end (13 mm from a straight barrel's top), and
+     tuck the joint into the mouth. Solder
      it only if the vendor says the electrode takes the heat at that distance; otherwise use
      silver-filled conductive epoxy. The reference input draws almost no current, so the joint's
      resistance doesn't matter.
@@ -330,8 +342,8 @@ z 40 and the top of its disc, the magnet contact, at 44. (All 2 mm higher than b
   driver now ([README §5](README.md#5-which-potentiostat-what-corrosion-needs-input-for-231)).
 - **Reference electrodes:** Dr. Porter's lab has none to lend. The leak-free 2 mm reference (B19)
   was ordered as a 15.5 mm barrel with a bare silver-wire lead. The one that came on 2026-12-09 is
-  bent with the wrong legs. Its replacement came on 2026-12-14, bent too, with its legs still to
-  measure ([`build-log.md`](build-log.md#orders)).
+  bent with the wrong legs. Its replacement came on 2026-12-14, bent too, with a 16 mm tip leg and a
+  6.7 mm wire leg, and `electrode_cap_bent90` is redrawn for it ([`build-log.md`](build-log.md#orders)).
   B20, the Ossila master it is checked against, came on 2026-12-11 **without its KCl: fill it with
   3 M KCl** (22.4 g made up to 100 mL) before its first use, always with the same fill, and keep it in
   the dark with its frit wet (build log, 2026-12-11).

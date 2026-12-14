@@ -24,9 +24,9 @@ flange; check their legs by hand (log below). **21 of the 22 ordered lines have 
 graphite rods (B22) are still to come.** The tubes (B36), the sodium sulfide (B39), the 1 µm diamond (B30)
 and the seawater (B38) are in too (below, and log, 2026-12-11 and 2026-12-14). Keep the
 sulfide in a fridge at 2–8 °C, and fill the Ossila reference with 3 M KCl before using it.
-**The replacement reference (B19) came on 2026-12-14, and it is bent again.** Its red-capped tip leg is
-the long one this time, but in the photo the wire leg looks longer than the bent cap's 7 mm slot, so
-**measure both legs before printing a cap for it** (log, 2026-12-14). The first one, with a 9 mm tip leg
+**The replacement reference (B19) came on 2026-12-14, bent again, with a 16 mm tip leg and a 6.7 mm
+wire leg** (Ben). **Its cap, `electrode_cap_bent90`, is redrawn for those legs: print two** from
+[`bom/h2d/bent-cap/`](bom/h2d/bent-cap/) (log, 2026-12-14, later). The first one, with a 9 mm tip leg
 and a 16 mm wire leg, fits no cap. The coil goes on the carrier
 with its bottom end twisted round its lead, so it can't stretch down (log, 2026-12-09, later). The stir modules are
 byu-vcl#348's under-deck ones since 2026-12-01 ([`stirrers/README.md`](stirrers/README.md)).
@@ -68,7 +68,7 @@ copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 | 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | ✅ by 2026-12-09, K&S 8162, 3 rods. **A second pack of 3 came by 2026-12-11** (Ben), so 6 rods in all; the 14 lid pins, 6 mm each, take about 90 mm of one |
 | 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | ✅ by 2026-12-14 (Ben; no photo). Check that the box says K-9510 (0–1 and 1–10 ppm), not the high-range K-9520A, and note its expiry date. Store its activator, which is mostly hydrochloric acid, away from the sodium sulfide (log, 2026-12-14). Ben: from AquaPhoenix or Selectum (log, 2026-12-05)? |
 | 13688 | 21 | B08 | Magnets, 4 × 2 mm N52, 250 | totalElement | 1 | ✅ (Ben, 2026-12-11): the magnets for the printed parts |
-| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one, with the wrong legs:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Tip leg 9 mm, wire leg 16 mm (Ben); we asked for 17.0 ± 0.5 and 6. **It fits no cap: ask the vendor** (below, and log, 2026-12-09, later). **Innovative Instruments shipped a replacement on 2026-12-10** (Ben, [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7599997557)). **The replacement came by 2026-12-14, bent again:** labelled *LF-2-22. BENT, 2 mm OD, 22 mm Barrel*, its red-capped tip leg now the long one. Measure both legs before printing its cap (log, 2026-12-14) |
+| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one, with the wrong legs:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Tip leg 9 mm, wire leg 16 mm (Ben); we asked for 17.0 ± 0.5 and 6. **It fits no cap: ask the vendor** (below, and log, 2026-12-09, later). **Innovative Instruments shipped a replacement on 2026-12-10** (Ben, [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7599997557)). **The replacement came by 2026-12-14, bent again:** labelled *LF-2-22. BENT, 2 mm OD, 22 mm Barrel*, its red-capped tip leg now the long one. **Tip leg 16 mm, wire leg 6.7 mm** (Ben). `electrode_cap_bent90` is redrawn for it (log, 2026-12-14, later) |
 | ? | | B36 | 0.5 mL Safe-Lock tubes, colorless, 500 | ? | 1 | ✅ by 2026-12-09, Eppendorf 022363611 ("natural"), lot P227810L, use by 2034-06-28. It was under "Not ordered yet" here: Ben, which order was it on? |
 | ? | | B39 | Sodium sulfide nonahydrate, ACS ≥ 98.0 %, 100 g | Sigma-Aldrich | 1 | ✅ by 2026-12-11, 208043-100G, lot MKCZ7109: sulfide, as ordered (Ben's list says "sulfites"). **Its label says store at 2–8 °C,** and that it is sensitive to light and moisture: keep it in a fridge, away from acids (log, 2026-12-11). Ben, which order was it on? |
 | ? | | B30 | DIAMAT 1 µm diamond suspension, water based | PACE Technologies | 1 | ✅ by 2026-12-11, lot G120726, with a spray trigger. Its part number and size are on the side the photo doesn't show (the BOM's WMA-1001 is 250 mL). Ben, which order was it on? |
@@ -138,7 +138,7 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 | --- | --- | --- |
 | Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in Bambu PETG Basic**, 15.2 h, 372 g, left nozzle, 70 °C textured PEI, pauses at 4.9 h (14 magnets) and 12.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | **sent 2026-12-01 04:32 UTC, printing** ([`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md)) |
 | P02 v2, the electrode carrier: four, left nozzle. Without supports: 0.4 mm nozzle 25 min, 0.2 mm nozzle 37 min (log, 2026-12-07). With supports under the flange, 0.2 mm nozzle: 43 min | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **printed 2026-12-10**, all four legs up, with supports ([`bom/h2d/print-2026-12-10b/`](bom/h2d/print-2026-12-10b/README.md)). Standing two on their legs failed: they came off the plate (log, 2026-12-10) |
-| P01 for the bent reference (B19): the cap with a slot for its leg, two | [`copper/cad/electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) | **don't print yet.** The first B19's legs are 9 and 16 mm, so it fits neither cap (log, 2026-12-09, later). The replacement, in on 2026-12-14, is bent too: measure its legs first. Print two if the tip leg is 17.0 ± 0.5 mm and the wire leg 7 mm at most; otherwise the slot is redrawn to the measured legs first (log, 2026-12-14) |
+| P01 for the bent reference (B19): `electrode_cap_bent90`, **redrawn 2026-12-14 for the replacement's 16 mm tip leg and 6.7 mm wire leg**, two. Left nozzle, tree supports: 0.2 mm nozzle 4 h 52 min, 16.1 g; 0.4 mm nozzle 2 h 31 min, 15.5 g | [`bom/h2d/bent-cap/`](bom/h2d/bent-cap/) ([`h2d-bent-cap-0.2.gcode.3mf`](bom/h2d/bent-cap/h2d-bent-cap-0.2.gcode.3mf), [`h2d-bent-cap-0.4.gcode.3mf`](bom/h2d/bent-cap/h2d-bent-cap-0.4.gcode.3mf)) | **ready to print** (log, 2026-12-14, later). The first B19 (9 and 16 mm legs) fits no cap |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
 The H2D plate was re-sliced for the left nozzle on 2026-11-17, with the clip-in deck keys on
@@ -169,7 +169,8 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
 | A CPG-37 pin (B06) off its tape: does the black sleeve come off? Then its free height above the flange | the bare pin: Ø2.00 flange, 2.20 mm free (datasheet). The cap's Ø2.1 counterbore is for the bare pin, not the Ø2.30 housing the datasheet lists | |
 | B19, the bent reference: the tip leg (under the red cap), tip to the top of the other leg; the other leg, outside of the tip leg to where the wire leaves; the wire's diameter | 17.0 ± 0.5 mm; 6 mm (7 at most, the slot's length); 0.5 mm drawn. If the tip leg is the short one, stop and ask the vendor (log, 2026-12-09) | **tip leg 9 mm, wire leg 16 mm**, each to the other leg's outer edge (Ben, 2026-12-09). Fits no cap: ask the vendor |
-| The replacement B19 (shipped 2026-12-10): straight or bent, then its barrel, or its two legs as in the row above | straight: 15.5 ± 0.5 mm including the top seal, no wider than 2.0 mm anywhere; it fits the caps already printed. Bent: a 17.0 ± 0.5 mm tip leg and a 6 mm wire leg, in two `electrode_cap_bent90` | **bent**, by its label (2026-12-14). Its legs: to measure, as in the row above |
+| The replacement B19 (shipped 2026-12-10): straight or bent, then its barrel, or its two legs as in the row above | straight: 15.5 ± 0.5 mm including the top seal, no wider than 2.0 mm anywhere; it fits the caps already printed. Bent: a 17.0 ± 0.5 mm tip leg and a 6 mm wire leg, in two `electrode_cap_bent90` | **bent**, by its label (2026-12-14). **Tip leg 16 mm, wire leg 6.7 mm** (Ben, 2026-12-14): the wire leg fits the slot; the tip leg is 1 mm short, so `electrode_cap_bent90` is redrawn with its seat 1 mm lower (log, 2026-12-14, later). The wire's diameter: still to measure |
+| B19 fitted in `electrode_cap_bent90`, its leg pressed onto the seat: the tip below the skirt's underside, by a caliper's depth rod | 3.0 mm (2.5–3.5), which puts the tip 3.0 mm above the metal and 2.2 mm under the liquid. Less than 2.5: the tip leg is under 15.5 mm, so post it, and the seat is redrawn lower (build guide §2, step 5) | |
 | The master reference (B20, Ossila C2015B1): its body's diameter and length below the cap, then through the bench cell cover's 6.5 mm hole | Ø6 glass, 72 mm below a 25 mm cap, in Ossila's drawing; slides through and hangs from its cap. Its tube's label says PTFE: if the body is wider than 6.4 mm, drill the hole out | |
 | Carrier into the cap | presses in and stays | |
 | P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5), sits level on all three 45° seats when pushed up, and stays there with its lead taut. With the cap assembled, the bottom turn is level with the legs' ends; if it hangs below them, the lead has slipped (build guide §2, step 4, since 2026-12-09) | |
@@ -239,6 +240,55 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-14, later: B19's legs measured, and its cap redrawn to fit
+
+**Ben measured the replacement B19** ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264)):
+the reference end is **16 mm** and the end the silver wire leaves from is **6.7 mm**, each to the other
+leg's outer edge, as asked. Ben asked for a cap he can print for it.
+
+| Leg | `electrode_cap_bent90` of 2026-11-11 wanted | Measured | In that cap |
+| --- | --- | --- | --- |
+| Tip leg, tip to the wire leg's outer edge | 17.0 ± 0.5 mm | **16 mm** | the tip 4.0 mm above the metal, only 1.2 mm under the liquid |
+| Wire leg, the tip leg's outer edge to where the wire leaves | 6 mm, 7 at most (the slot) | **6.7 mm** | fits |
+
+**So `electrode_cap_bent90` is redrawn for this electrode**
+([`copper/cad/ref_b19_cap.py`](copper/cad/ref_b19_cap.py), [`ref_b19_cap.json`](copper/cad/ref_b19_cap.json);
+[`copper/cad/README.md`](copper/cad/README.md#the-cap-for-b19s-replacement-2026-12-14)):
+
+- **The leg's seat is 1.0 mm lower** (C z 11.0), so the 16 mm tip leg puts the tip **3.0 mm above the
+  metal, 2.2 mm under the liquid.** A tip leg of 15.5 or 16.5 mm would put it at 3.5 or 2.5 mm.
+- **The slot takes a wire leg up to 7.7 mm.** The silver wire runs 4.5 mm along the −x groove to the
+  −x pin's hole.
+- **The slot is 1.5 mm deeper under the bend,** so a bend looser than drawn still seats (checked from a
+  sharp corner to a 2.5 mm centreline radius). **Past the seat its floor drops 0.5 mm,** so a leg bent a
+  few degrees short of 90° rests on its root.
+- **No overlap** with the cap, carrier, coil, disc or lid. Walls: 1.23 mm to the coil's lead hole and
+  3.5 mm to the −x pin's hole.
+
+**The print files, two caps on the left nozzle,** with the 3 Dec reprint's settings for the caps (white
+PETG Basic, skirt down, 100 % infill, tree supports): [`bom/h2d/bent-cap/`](bom/h2d/bent-cap/), by
+[`make_h2d_bentcap.py`](bom/h2d/make_h2d_bentcap.py).
+
+| Nozzle | File to print | Time | PETG | The seat's top layer (CAD: z 11.0) |
+| --- | --- | --- | --- | --- |
+| 0.2 mm | [`h2d-bent-cap-0.2.gcode.3mf`](bom/h2d/bent-cap/h2d-bent-cap-0.2.gcode.3mf) | 4 h 52 min | 16.1 g | z 11.0 |
+| 0.4 mm | [`h2d-bent-cap-0.4.gcode.3mf`](bom/h2d/bent-cap/h2d-bent-cap-0.4.gcode.3mf) | 2 h 31 min | 15.5 g | z 10.88: the tip 0.12 mm lower |
+
+In both, nothing is printed in the slot, supports included.
+
+**Fitting it** ([build guide §2, step 5](build-guide.md#the-electrode-cap-p01-and-p02), rewritten for the
+bent cap): slide the red cap off, push the tip leg down the bore, press the wire leg onto its seat,
+**check that the tip stands 3.0 mm (2.5–3.5) below the skirt's underside**, lay the silver wire to the
+−x pin's hole, and fill the slot round the leg with RTV silicone, no higher than the recess floor.
+
+**Assumed:** the red cap was off when the tip leg was measured. If it was on, the leg is shorter and
+the tip sits higher: the depth check above catches that.
+
+**Changed:** `copper/cad/electrode_cap_bent90.step/.stl` and `ag_agcl_ref_bent90.step/.stl` (redrawn);
+`ref_b19_cap.py` (new) and its JSON and figure; `ref_bent90.py` no longer writes the cap; the build
+guide's print table and §2 steps 5–6; `bom/h2d/README.md`; `copper/cad/README.md`; this log's status,
+Orders, Printing and checks.
 
 ### 2026-12-14: the O-rings, the replacement reference, the sulfide kit and the seawater arrived
 
