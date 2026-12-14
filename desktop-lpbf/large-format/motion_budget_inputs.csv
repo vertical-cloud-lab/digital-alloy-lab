@@ -1,0 +1,55 @@
+key,value,unit,source
+# Stitch tolerance (what the budget is judged against),,,
+tol_target_um,10,um,"Rindler 2022 (Alloy 718 stitch zones; thesis, via edison/moving-optics-lpbf/answer.md section 5): no flaws at 10 um of added contour-hatch offset, and keeping lasers aligned to about 10 um is 'difficult and costly'"
+tol_onset_um,60,um,"Rindler 2022 (same): about 5 flaws at 60 um of added offset, then a rapid rise"
+tol_gap_um,150,um,"Marquez et al. 2024, SFF (https://utw10945.utweb.utexas.edu/sites/default/files/2024/108%20The%20Effects%20of%20Laser%20Misalignments%20in%20Multi-La.pdf): a 150 um gap between two lasers on a Concept Laser M2 raised IN718 porosity to 0.236 %; 150-200 um of shear or overlap gave 'insignificant differences in porosity'"
+# Floor vibration (rms velocity per 1/3-octave band; the FEA used 100 um/s),,,
+floor_fea_um_s,100,um/s,gantry_modal.py (floor_response): the level the FEA results are given for
+floor_quiet_um_s,100,um/s,"ISO operating-theater curve, 101.6 um/s (Newport, https://www.newport.com/t/environmental-vibration-criteria)"
+floor_office_um_s,400,um/s,"ISO office curve, 406.4 um/s (same page)"
+floor_workshop_um_s,800,um/s,"ISO workshop curve, 812.8 um/s (same page)"
+# Gantry drive and structure,,,
+ripple_n,20,N,"estimate: force ripple and cogging of the X drive, about 2 % of a 1 kN linear motor's peak force"
+drag_spot_um,1.0,um,"out/motion/gantry_modal.json: the leveler's drag moves the spot 0.6-1.0 um on a 2 m bridge (5 N/m, a margin over the repo's DEM)"
+v_lase_mm_s,10,mm/s,"estimate from timing_model.py: lase-limited gantry speeds are about 1-10 mm/s; 100 mm/s only on sparse layers where the leveler sets the pace"
+v_max_mm_s,100,mm/s,timing_inputs / machines.csv: the leveler's speed (v_level)
+a_slow_m_s2,0.001,m/s2,"estimate: speed changes between x-slices while lasing (1 to 10 mm/s over a 400 mm field is 0.1 mm/s^2; 1 mm/s^2 is a margin)"
+a_turn_m_s2,0.2,m/s2,estimate: deceleration at the end of a pass (lasing paused)
+zeta,0.02,-,gantry_modal.py: modal damping of a bolted steel frame (estimate there)
+turn_s,2.0,s,machines.csv: turn time at the end of each pass
+fixed_f1_hz,80,Hz,estimate: first mode of a fixed scanner frame bolted to the machine base
+# On-the-fly correction,,,
+otf_jitter_us,10,us,"PENDING: one RTC6 clock period (SCANLAB)"
+active_delay_ms,0.5,ms,"estimate: sensor, filter and galvo small-step delay of an active vibration correction loop"
+# Gantry metrology,,,
+enc_uncal_um,5,um,"HEIDENHAIN LIC 4100 accuracy grades +-3 um (to 1,040 mm) and +-5 um (1,240 mm and longer), each over any 1 m section (https://www.heidenhain.com/fileadmin/pdf/en/01_Products/Prospekte/PR_Exposed_Linear_Encoders_ID208960_en.pdf); taken as a +-5 um uniform spread"
+enc_mapped_um,1.0,um,estimate: residual after mapping the scale against fiducials or a laser interferometer
+abbe_urad,10,urad,estimate: pitch and yaw of precision profile-rail carriages over meters of travel
+abbe_arm_m,0.5,m,estimate: offset between the X scale and the focal plane
+abbe_mapped_um,1.0,um,estimate: the non-repeatable part left after mapping
+# Galvo scanner (all PENDING until sourced),,,
+throw_m,0.55,m,"estimate: scanner-to-bed distance for a 400 mm field (gantry_modal.py uses 0.50 m)"
+half_field_mm,200,mm,machines.csv: 400 mm field
+galvo_offset_urad_K,15,urad/K,PENDING
+galvo_gain_ppm_K,25,ppm/K,PENDING
+galvo_longterm_urad_8h,60,urad,PENDING
+galvo_repeat_urad,2,urad,PENDING
+dT_head_free_K,2.0,K,estimate: scan-head temperature swing with no fiducial update (warm-up and duty changes)
+dT_head_ctrl_K,0.5,K,estimate: water-cooled scan head
+# Bridge and bed thermal,,,
+bow_steel_um_K,16.7,um/K,out/motion/gantry_modal.md: spot shift per kelvin of top-to-bottom gradient on a 2 m steel bridge (f = 0.5 m)
+bow_cfrp_um_K,0.7,um/K,out/motion/gantry_modal.md: the same for CFRP
+growth_steel_um_K,23.4,um/K,out/motion/gantry_modal.md: growth of a 2 m steel bridge per kelvin
+growth_cfrp_um_K,1.0,um/K,out/motion/gantry_modal.md: the same for CFRP
+dG_free_K,1.0,K,estimate: change in the bridge's top-to-bottom gradient over hours in an unconditioned bay
+dG_ctrl_K,0.2,K,estimate: enclosure held to about +-0.2 K
+dTdiff_free_K,1.0,K,estimate: bridge-to-bed temperature change over hours in an unconditioned bay
+dTdiff_ctrl_K,0.2,K,estimate: conditioned enclosure
+plate_cte_um_m_K,13,um/(m K),"IN718 near room temperature, about 13e-6/K (estimate from handbook values)"
+plate_arm_m,1.0,m,estimate: distance from the plate's fixed point to a seam on a 2 m plate
+dT_plate_K,1.0,K,estimate: plate temperature change between two neighboring exposures (heated plate under control)
+plate_scale_fit,0.2,-,estimate: share of plate growth left after fitting a scale factor to plate fiducials
+# Fiducials,,,
+fid_um,3.0,um,"estimate: camera fix on a printed or etched mark through 0.5 m of warm argon (sub-pixel centroid, about 10 um pixels)"
+fid_interval_s,300,s,estimate: one update per bridge pass (a 2 m pass at about 10 mm/s takes 200-400 s)
+free_interval_s,28800,s,estimate: one calibration per 8 h without fiducials
