@@ -170,12 +170,13 @@ Ordered: the argon cylinder racks from the renovation (work order R4939), a mult
 **Not found**, so bought:
 
 - the laser eyewear, the room O2 monitor and its bump-test kit;
-- the gas-train parts;
+- the trace and percent O2 analyzers and the exhaust HEPA housing;
 - a glovebox (never bought);
+- the non-sparking powder tools, lockout/tagout, first aid and eyewash;
 - a lab PC for the RTC4;
-- the cabinet parts and the chamber box;
-- the lasers, optics and stages;
-- any machine tool beyond the H2D and two A1 minis.
+- the cabinet parts, the safety relay and switches, and the chamber box;
+- the lasers, optics, beam dump and stages, and stock;
+- any machine tool beyond the H2D and two A1 minis; the BYU shops stand in for those.
 
 ## BYU's shops ([`research/shops.csv`](research/shops.csv), [`research/shops_notes.md`](research/shops_notes.md))
 
@@ -277,6 +278,28 @@ bed-recoater run computed them with CalculiX and the DEM. So each check is that 
   - Phase 1 gated all 36,000 designs and 18,000 pass. All 18,000 that fail lack the vacuum pump. BYU's choices
     change nothing the gate reads; it reads the laser, cooling, chamber, circuits, field evaluation, site, pump,
     handling and the safety kit. Owned items stay in the bill at $0, so the gate sees the same kit.
+
+## Questions to settle with BYU before ordering
+
+The answer leans on these, and each moves a design across the line:
+
+1. **ME Prototyping Lab.**
+   - Will its assistants program and cut a research lab's batch: 9 pieces, about 56 h of CNC time, with no fee?
+   - How long is the queue in January?
+   - If they won't, the made pieces go outside: about $2,000 more, 2 weeks sooner.
+2. **PF Manufacturing Shop.**
+   - Its current academic rate, and the queue for a wire-EDM job: the T3 bore, 112.2 x 51.2 mm with R5 corners
+     through 40 mm, to ±0.0005 in., with a 5 mm overflow slot beside a 1.9 mm wall.
+   - The MFGEN lab's TA-run wire EDM is the other place to ask.
+3. **Financial Services.** Whether small card orders can go tax-free. With a seller contract or a purchase order
+   they can, and that is about $900 on these bills.
+4. **The owned items' checks.**
+   - The Nilfisk vacuum's nameplate (Class II, Division 1, Group E).
+   - Fit tests on the atomizer's full-face masks.
+   - The spare regulator's fitting and range.
+   - Together they are worth about $3,500.
+5. **Whether the field evaluation and Facilities' work come out of the $35,000.** They are kept apart here. The
+   field evaluation alone is $2,500-20,000, with $6,000 expected, and gate POW-11 requires it.
 
 ## Method
 
