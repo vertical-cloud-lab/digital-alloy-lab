@@ -30,6 +30,8 @@ Set-ups:
 | first mode (Hz) | | 15 | 15 | 39 | 15 | 48 | 80 | 80 |
 | turn deflection / settle to 1 um (um / s) | | 22 / 1.6 | 22 / 1.6 | 3 / 0.2 | 22 / 1.6 | 2 / 0.1 | - | - |
 
-G2's 2 sigma mismatch (office floor) against the fiducial fix (1 sigma): 1 um: 13 um, 3 um: 15 um, 5 um: 19 um, 10 um: 31 um.
+G2's 2 sigma mismatch (office / quiet floor) against the fiducial fix (1 sigma): 1 um: 13 / 7 um, 3 um: 15 / 11 um, 5 um: 19 / 16 um, 8 um: 26 / 24 um, 10 um: 31 / 29 um.
+
+F1's 2 sigma mismatch (office / quiet floor) against the fiducial fix (1 sigma): 1 um: 29 / 9 um, 3 um: 30 / 12 um, 5 um: 32 / 16 um, 8 um: 37 / 24 um, 10 um: 41 / 30 um.
 
 Tolerances: 10 um (no flaws), 60 um (flaws start), 150 um gap (porosity up tenfold in angled IN718 walls). Active-correction residual 2 sin(pi f tau) at tau = 0.5 ms: 15 Hz: 0.047, 40 Hz: 0.126, 80 Hz: 0.251.

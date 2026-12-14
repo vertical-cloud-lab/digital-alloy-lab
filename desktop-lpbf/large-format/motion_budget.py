@@ -282,13 +282,16 @@ def main():
     lines.append("| turn deflection / settle to 1 um (um / s) | | " + " | ".join(
         (f"{r['turn_deflection_um']:.0f} / {r['settle_s']:.1f}" if r["turn_deflection_um"] is not None else "-")
         for r in results) + " |")
-    # sensitivity of the best gantry set-up (G2) to the fiducial fix
-    sens = []
-    for fu in (1.0, 3.0, 5.0, 10.0):
-        V2 = dict(V)
-        V2["fid_um"] = fu
-        sens.append(f"{fu:.0f} um: {budget(V2, fea, dict(CONFIGS[2], floor='floor_office_um_s'))['mismatch_2sigma_um']:.0f} um")
-    lines += ["", "G2's 2 sigma mismatch (office floor) against the fiducial fix (1 sigma): " + ", ".join(sens) + "."]
+    # sensitivity of the best gantry set-up (G2) and the fixed array with fiducials (F1) to the fiducial fix
+    for cid in (2, 6):
+        sens = []
+        for fu in (1.0, 3.0, 5.0, 8.0, 10.0):
+            V2 = dict(V, fid_um=fu)
+            o = budget(V2, fea, dict(CONFIGS[cid], floor="floor_office_um_s"))["mismatch_2sigma_um"]
+            q = budget(V2, fea, dict(CONFIGS[cid], floor="floor_quiet_um_s"))["mismatch_2sigma_um"]
+            sens.append(f"{fu:.0f} um: {o:.0f} / {q:.0f} um")
+        lines += ["", f"{CONFIGS[cid]['id']}'s 2 sigma mismatch (office / quiet floor) against the fiducial fix (1 sigma): "
+                  + ", ".join(sens) + "."]
     lines += ["", f"Tolerances: {V['tol_target_um']:.0f} um (no flaws), {V['tol_onset_um']:.0f} um (flaws start), "
               f"{V['tol_gap_um']:.0f} um gap (porosity up tenfold in angled IN718 walls). Active-correction residual 2 sin(pi f tau) at "
               f"tau = {V['active_delay_ms']} ms: " + ", ".join(f"{f} Hz: {v}" for f, v in active.items()) + "."]

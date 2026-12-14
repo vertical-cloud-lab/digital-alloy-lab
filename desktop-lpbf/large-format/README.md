@@ -24,7 +24,9 @@ real builds only for scale.
   - **Change 1, move Z into the bed.** A bridge that climbs its columns ends up 1.4 m above its carriages and sways
     at 15 Hz. On an office-class floor, neighboring fields then miss each other by 77-92 µm at 95 %, mostly from floor
     vibration, which fiducials cannot remove; flaws start at 60 µm. Lower the bed modules instead and keep the bridge
-    0.6 m up (39 Hz): with fiducials the stitch is 11-15 µm, close to the 10 µm where no flaws were found (section 4).
+    0.6 m up (39 Hz). With a fiducial fix good to 3 µm the stitch is then 11-15 µm, near the 10 µm where no flaws
+    were found; with the 8-10 µm that published camera calibrations reach, it is 24-31 µm, still under 60 µm. A fixed
+    array registered the same way does no better (section 4).
   - **Change 2, register every pass.** Each head reads fiducials once per pass, in a conditioned enclosure. Fixed
     arrays need the same: SCANLAB's 8 h drift spec alone allows about 11 µm at a 0.55 m throw, the whole 10 µm
     tolerance.
@@ -38,8 +40,9 @@ real builds only for scale.
     powder in the machine 24-34 times. It is 1.4-1.6 times slower on rings, and on dense blocks every machine is
     limited by its laser count.
 - **Best alternative: a rotary bed for rings and nozzles.** It matches the gantry's times (77 and 308 h for 1 and 2 m
-  nozzles). Its heads stay still on fixed arms, so with fiducials it holds the stitch to 12-13 µm on a quiet floor,
-  and to 12 µm on an office floor if the arms also rest on outer columns (FEA and budget, section 4). But it only
+  nozzles). Its heads stay still on fixed arms, so with a 3 µm fiducial fix it holds the stitch to 12-13 µm on a
+  quiet floor, and to 12 µm on an office floor if the arms also rest on outer columns (FEA and budget, section 4); at
+  today's 8 µm, 24 µm, like the others. But it only
   builds annular parts, and it is still research (ORNL). The fixed array stays the low-risk benchmark: shipped to
   3 m, fastest on rings and blocks, but heavy on lasers and powder. For ENABLE, the best route is the gantry bay plus
   an LP-DED head in the same cell (section 9).
@@ -285,8 +288,8 @@ sensor options.
 Not as first drawn. With Z on the gantry, the bridge sits 1.4 m above its carriages and sways at 15 Hz. On an
 office-class floor, vibration alone then misaligns neighboring fields by about 76 µm at 95 %, more than the 60 µm
 where flaws start. Moving Z into the bed
-modules lowers the bridge to 0.6 m (39 Hz) and brings the stitch mismatch to 11-15 µm at 95 %, close to the 10 µm
-that showed no flaws. A fixed galvo array needs the same fiducials: over an 8 h build its galvo drift alone is larger
+modules lowers the bridge to 0.6 m (39 Hz) and brings the stitch mismatch to 11-15 µm at 95 % with a 3 µm fiducial
+fix, close to the 10 µm that showed no flaws, or 24-31 µm with the 8-10 µm that published calibrations reach. A fixed galvo array needs the same fiducials: over an 8 h build its galvo drift alone is larger
 than that tolerance.
 
 ### 4.1 How well must neighboring fields line up?
@@ -395,8 +398,14 @@ vibration for a 2 m steel bridge at three heights, with a fiducial fix every pas
 - **Moving Z into the bed is the change that matters.** It costs a lift under each bed module (the screw jacks in the
   render), and it buys a 39 Hz bridge that deflects 3 µm and settles in 0.2 s when it turns at the end of a pass,
   against 22 µm and 1.6 s for the tall one (settling to 1 µm, model).
-- **The fiducial fix sets the floor of the budget.** For G2 on an office floor, a fix good to 1, 3, 5 or 10 µm (1σ)
-  gives 13, 15, 19 or 31 µm. A 3 µm fix is an estimate to be tested (section 10).
+- **The fiducial fix sets the floor of the budget, and 3 µm is a target, not today's practice.** Published camera
+  calibrations of LPBF scan fields reach 7.9 µm mean for one scanner ([NIST, Yeung and Grantham 2022](https://doi.org/10.26153/tsw/44220)),
+  17 ± 9 µm between two lasers ([Searle et al. 2024](https://doi.org/10.1016/j.procir.2024.08.076)) and 95 % under
+  20 µm on an industrial machine (cited by [Le and Quinsat 2020](https://doi.org/10.1007/s00170-020-06189-7)); the
+  best stitching found in laser micromachining is 8.1 µm RMS ([Delgado 2016](https://doi.org/10.2961/jlmn.2016.02.0008)),
+  all via Edison ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)). A fix good to 1, 3, 5, 8 or 10 µm (1σ) gives G2 13, 15, 19, 26 or 31 µm on an office floor
+  and 7, 11, 16, 24 or 29 µm on a quiet one. A fixed array that registers the same way gets 24-41 µm at 8-10 µm.
+  So at today's 8-10 µm both land at 24-41 µm: under the 60 µm where flaws start, above the 10 µm with none.
 - **A fixed array is not exempt.** If it is calibrated only once a build, SCANLAB's 8 h drift (under 20 µrad of
   offset, 11 µm at a 0.55 m throw, and under 20 ppm of gain, 4 µm at a 200 mm half-field) plus 1 K of plate growth
   put it at 34 µm even on a quiet floor (F0). NIST's in-situ calibration and the fiducials here are the same idea,
@@ -429,8 +438,13 @@ vibration for a 2 m steel bridge at three heights, with a fiducial fix every pas
   the camera then measures, ties the reading to where the beam actually lands (estimate).
 - **Updating:** once per pass, each head's offset, scale and rotation are refitted. A 2 m pass at about 10 mm/s takes
   200-400 s, short enough that the slow terms move less than 1 µm in between (`motion_budget.py`, `fid_interval_s`).
-- **Unknown until tested:** whether a 3 µm fix holds through 0.5 m of warm, flowing argon over hot powder. FT-1's
-  monitoring camera, at 39.5 µm per pixel, would need sub-pixel fitting to reach it (estimate).
+- **Unknown until tested:** whether a 3 µm fix holds through 0.5 m of warm, flowing argon over hot powder. Heat haze
+  biased static targets by 58-69 µm through hot air in stereo image correlation
+  ([Dastidar et al. 2023](https://doi.org/10.1051/meca/2023034)), and nobody has published a mark-location accuracy
+  through an LPBF chamber's gas ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)). Reading the rail targets beside the bed, out of the plume, and fitting many
+  marks per fix should help (estimate). Thermal drift is real in today's machines: one dual-laser build ended with
+  the two fields 53 µm apart (Searle et al. 2024). FT-1's monitoring camera, at 39.5 µm per pixel, would need
+  sub-pixel fitting to reach 3 µm (estimate).
 
 ## 5. Powder: local dosing and leveling
 
@@ -506,7 +520,7 @@ grade, $24 UHP).
 
 ## 8. Prior art: what others built, and why
 
-From a research sub-agent's read of the makers' and institutes' own pages (December 2026) and three Edison literature
+From a research sub-agent's read of the makers' and institutes' own pages (December 2026) and the Edison literature
 tasks ([`edison/`](edison/)). PR 444's [`largest-lpbf-parts/`](largest-lpbf-parts/README.md) lists the largest parts
 each maker has shown.
 
@@ -555,7 +569,7 @@ the fixed array (section 4). Sizes, costs and maturity levels are estimates unle
 | **build time, IN718 nozzle 1 m / 2 m** (model) | 82 / 301 h | 87 / 279 h (16 / 36 lasers) | 77 / 308 h | 117 / 470 h (half the lasers of A; per laser, about the same) | 2 m with a 1.4 m seed: 488 h with DED at 80 cm³/h, 1,955 h at 16 cm³/h | LP-DED 151 / 604 h; wire arc cannot make channel walls |
 | **2 m ring / 2 m block** (model) | 192 / 2,386 h | 120 / 839 h (36 / 24 lasers) | 204 h / annulus only | 368 / 4,752 h | as A for the seed; flanges and bosses by DED | LP-DED 528 / 6,300 h; wire arc 235 / 2,260 h |
 | **share of time spent on powder** (section 3.4) | 3-29 % | 32-62 % | 10-25 % | 0-5 % | as A | none |
-| **stitch at 95 %, quiet / office floor** (section 4) | 11 / 15 µm | 12 / 30 µm with fiducials; 34 / 44 µm without | 13 / 26 µm with a fix every revolution and cantilevered arms; 12 / 12 µm with the arms on outer columns | tiles in X and Y; Adira claimed "100 micron accuracy" | as A in the seed; the seed-to-DED interface to be qualified | no seams |
+| **stitch at 95 %, quiet / office floor** (section 4; 3 µm fiducial fix) | 11 / 15 µm (24 / 26 µm with an 8 µm fix) | 12 / 30 µm with fiducials (24 / 37 µm with an 8 µm fix); 34 / 44 µm without | 13 / 26 µm with a fix every revolution and cantilevered arms; 12 / 12 µm with the arms on outer columns (24 / 24 µm with an 8 µm fix) | tiles in X and Y; Adira claimed "100 micron accuracy" | as A in the seed; the seed-to-DED interface to be qualified | no seams |
 | **finest walls** | LPBF: under 0.25 mm ([Gradl](https://doi.org/10.13140/rg.2.2.10504.75527), via Edison) | LPBF | LPBF | LPBF | LPBF in the seed; over 1 mm in the DED | LP-DED: over 1 mm (same source); wire arc: several mm, then machining (estimate) |
 | **powder in the machine, 2 m nozzle** (section 5) | about 1,200 kg, dosed inside printed walls | about 39,700 kg, full bed | the annulus only (between the two) | local | as A for the seed | powder or wire as deposited |
 | **cost class** (estimate) | high: 8 x 1 kW heads, precision axes over several meters, enclosure | highest: 16-36 x 1 kW and a 2 m chamber | high, plus a large precision turntable | medium: 4 heads, but 4 chambers | A plus a DED head on the bridge or a robot | lowest per kg/h |
@@ -615,8 +629,8 @@ head instead.
 | test | what it answers | pass mark (from this study) |
 |---|---|---|
 | Mark crosses on a coated plate at 0, 1, 5, 10 and 50 mm/s, measure them under a microscope | on-the-fly placement error against speed | under 5 µm, flat with speed (budget: timing jitter under 0.1 µm at 10 mm/s) |
-| Build AlSi10Mg (FT-1's alloy) coupons across a seam lased from two plate positions, with designed offsets of 0, ±10, ±30, ±60 and ±150 µm; section them, or CT them | the stitch tolerance on our own process, to replace Rindler's and Marquez's numbers | no flaws at the offsets the budget predicts (11-16 µm at 95 %) |
-| Run 8 h with a fiducial fix every few minutes, logging scan-head and frame temperatures | the drift the fiducials must remove, against the budget's galvo and thermal terms | residuals after each fix under the fix's own 3 µm (estimate) |
+| Build AlSi10Mg (FT-1's alloy) coupons across a seam lased from two plate positions, with designed offsets of 0, ±10, ±30, ±60 and ±150 µm; section them, or CT them | the stitch tolerance on our own process, to replace Rindler's and Marquez's numbers | no flaws at the offsets the budget predicts: 11-15 µm at 95 % with a 3 µm fix, 24-31 µm with today's 8-10 µm |
+| Run 8 h with a fiducial fix every few minutes, logging scan-head and frame temperatures | the drift the fiducials must remove, against the budget's galvo and thermal terms | residuals after each fix near the 3 µm target (estimate; published camera calibrations reach 8 µm) |
 | Dose and level strips inside printed walls, weighing every dose and mapping every layer | packing and layer height from the dose and the height map, against the doser-line DEM | packing to ±0.02, height to ±5 µm (estimates) |
 | Seed defects (a short feed, a streak, a raised particle) and run the check-before-lase step | whether the check catches what matters before the laser does | all seeded defects found, under 2 % false alarms (estimate) |
 | Move the shroud, or the plate under it, at working speed | O₂ at the melt and spatter cleared under a moving local hood | at or under the box's own O₂ reading |
@@ -639,8 +653,9 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
   floor specs for 7 set-ups on 2 floors, plus an FEA and a budget for the rotary bed's arms (section 4).
 - Powder and gas arithmetic: inventory with local dosing, doser throughput, packing from weighed doses, the
   profilometer's data rate, and argon for four gas options (sections 5, 7).
-- Literature: three Edison tasks (moving optics, layer time, hybrid LPBF-DED) and two research sub-agents (galvo-stage
-  synchronization and drift specs; prior art), with the metrology sources added in this run (sections 4, 6, 8).
+- Literature: four Edison tasks (moving optics, layer time, hybrid LPBF-DED, and, in this run, scan-field
+  registration accuracy) and research sub-agents (galvo-stage synchronization and drift specs; prior art), with the
+  metrology sources added in this run (sections 4, 6, 8).
 - Concept CAD of the gantry bay and the rotary bed (CadQuery, STEP files) with four renders (sections 2, 9).
 - A hybrid seed-plus-DED estimate for the channel-wall nozzle (section 9.1).
 - ENABLE.01.27A's full text read and mapped (section 1), and a list for an FT-1-scale demonstration (section 10).
@@ -656,14 +671,15 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 - **No thermal or residual-stress model** of meter-scale parts, of the containment walls, or of a large seed
   distorting before DED.
 - **Costs are classes, not quotes.** No vendor was asked.
-- **The fiducial fix of 3 µm is an estimate,** and it sets the floor of the budget. It is the first thing to test.
+- **The fiducial fix of 3 µm is a target,** and it sets the floor of the budget. Published camera calibrations reach
+  8-20 µm, and no one has published one through an LPBF chamber's gas. It is the first thing to test.
 - **Some sources were read only second-hand:** Rindler's 2022 thesis and Pfalz et al. 2023 via Edison; Tenbrock et
   al. 2021 not at all (closed access). Whether FT-1's RTC4 takes an encoder for on-the-fly work is not checked.
 - **A claim from the first run was dropped:** "Renishaw: recoating 28 % of the time with one laser, 53 % with four"
   could not be traced to a source.
 - **The timing model leaves out** the lasing time of the containment walls (about 0.6-1.0 % more, estimate), support
   structures, and rotary or DED runs of trusses and blocks.
-- **No new Edison task** was run in this resumed run. The floor vibration of any real site was not measured.
+- **The floor vibration of any real site** was not measured.
 
 ## 12. Files and how to rerun
 
@@ -680,7 +696,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 | [`powder_gas.py`](powder_gas.py) | powder inventory, doser, packing, profilometer and argon | `out/powder_gas/` |
 | [`hybrid_estimate.py`](hybrid_estimate.py) | LPBF seed plus LP-DED extension | `out/hybrid/` |
 | [`concept_cad.py`](concept_cad.py), [`concept_render.py`](concept_render.py) | concept CAD (CadQuery) and renders (PyVista) | `out/cad/` |
-| [`edison/`](edison/) | the three Edison tasks, with every artifact | |
+| [`edison/`](edison/) | the four Edison tasks, with every artifact | |
 | [`largest-lpbf-parts/`](largest-lpbf-parts/README.md) | PR 444's study of the largest LPBF parts | |
 
 ```bash
