@@ -107,6 +107,10 @@ def main():
         rates = [p["v"] / p["t"] for p in pts]
         per_laser = [p["v"] / p["t"] / p["lasers"] for p in pts if p["lasers"]]
         out["rate_cm3_h"] = {"median": float(np.median(rates)), "min": min(rates), "max": max(rates)}
+        big = [p["v"] / p["t"] for p in pts if p["v"] >= 1000]
+        if big:
+            out["rate_cm3_h_builds_over_1000_cm3"] = {"median": float(np.median(big)), "min": min(big),
+                                                      "max": max(big), "n": len(big)}
         if per_laser:
             out["rate_per_laser_cm3_h"] = {"median": float(np.median(per_laser)), "min": min(per_laser),
                                            "max": max(per_laser), "n": len(per_laser)}

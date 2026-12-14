@@ -135,10 +135,10 @@ The issue named these makers. The largest part each has shown, with sources in `
   more slowly than volume, so the average rate rises with size: about 6 cm³/h at 100 cm³ and about 36 cm³/h at
   10,000 cm³ (computed). That mostly reflects big parts going onto big multi-laser machines. It is not a law of the
   process.
-- **Large builds ran at 19-126 cm³/h** (0.12-1.0 kg/h, computed):
-  - BLT's 27 kg engine part: 19 cm³/h.
-  - LEAP 71's thruster: 46 cm³/h, or 7.7 per laser.
-  - The Sintavia impeller: at least 126 cm³/h, or 10.5 per laser.
+- **Builds over 1 L ran at a median of 26 cm³/h** (range 4-126, n = 7, computed). The three heaviest:
+  - BLT's 27 kg engine part: 19 cm³/h, or 0.15 kg/h.
+  - LEAP 71's thruster: 46 cm³/h, or 7.7 per laser and 0.12 kg/h.
+  - The Sintavia impeller: at least 126 cm³/h, or 10.5 per laser and 1.0 kg/h.
 
   These volumes come from mass and density, so they are estimates.
 - **Per laser, real builds ran at a median of 5.6 cm³/h** (range 1.4-10.7, n = 10, computed). Makers quote
