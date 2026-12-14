@@ -1,0 +1,1040 @@
+{
+ "builds": [
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "array",
+   "hours": 49.0426,
+   "rate_cm3_h": 199.0529,
+   "n_lasers": 16.0,
+   "powder_share": 0.3186,
+   "check_share": 0.0,
+   "volume_cm3": 9762.0795
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "gantry8",
+   "hours": 71.1914,
+   "rate_cm3_h": 137.1243,
+   "n_lasers": 8.0,
+   "powder_share": 0.0546,
+   "check_share": 0.0066,
+   "volume_cm3": 9762.0795
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "gantry4",
+   "hours": 137.3295,
+   "rate_cm3_h": 71.0851,
+   "n_lasers": 4.0,
+   "powder_share": 0.0232,
+   "check_share": 0.0034,
+   "volume_cm3": 9762.0795
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "gantry2x4",
+   "hours": 68.6648,
+   "rate_cm3_h": 142.1702,
+   "n_lasers": 8.0,
+   "powder_share": 0.0232,
+   "check_share": 0.0034,
+   "volume_cm3": 9762.0795
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "headxy4",
+   "hours": 133.9414,
+   "rate_cm3_h": 72.8832,
+   "n_lasers": 4.0,
+   "powder_share": 0.0,
+   "check_share": 0.002,
+   "volume_cm3": 9762.0795
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "tiles2",
+   "hours": 363.1745,
+   "rate_cm3_h": 26.8799,
+   "n_lasers": 2.0,
+   "powder_share": 0.1377,
+   "check_share": 0.0344,
+   "volume_cm3": 9762.0795
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "rotary8",
+   "hours": 74.2614,
+   "rate_cm3_h": 131.4556,
+   "n_lasers": 8.0,
+   "powder_share": 0.1,
+   "check_share": 0.0,
+   "volume_cm3": 9762.0795
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "lpded",
+   "hours": 145.588,
+   "rate_cm3_h": 67.1,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 9762.08
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "wded",
+   "hours": 63.132,
+   "rate_cm3_h": 154.6,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 9762.08
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "array",
+   "hours": 120.4502,
+   "rate_cm3_h": 287.9983,
+   "n_lasers": 36.0,
+   "powder_share": 0.4324,
+   "check_share": 0.0,
+   "volume_cm3": 34689.456
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "gantry8",
+   "hours": 192.2097,
+   "rate_cm3_h": 180.4771,
+   "n_lasers": 8.0,
+   "powder_share": 0.0348,
+   "check_share": 0.0098,
+   "volume_cm3": 34689.456
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "gantry4",
+   "hours": 388.4922,
+   "rate_cm3_h": 89.2925,
+   "n_lasers": 4.0,
+   "powder_share": 0.0449,
+   "check_share": 0.0097,
+   "volume_cm3": 34689.456
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "gantry2x4",
+   "hours": 194.2461,
+   "rate_cm3_h": 178.5851,
+   "n_lasers": 8.0,
+   "powder_share": 0.0449,
+   "check_share": 0.0097,
+   "volume_cm3": 34689.456
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "headxy4",
+   "hours": 368.3927,
+   "rate_cm3_h": 94.1643,
+   "n_lasers": 4.0,
+   "powder_share": 0.0,
+   "check_share": 0.0029,
+   "volume_cm3": 34689.456
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "tiles2",
+   "hours": 1117.952,
+   "rate_cm3_h": 31.0295,
+   "n_lasers": 2.0,
+   "powder_share": 0.1789,
+   "check_share": 0.0447,
+   "volume_cm3": 34689.456
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "rotary8",
+   "hours": 204.0607,
+   "rate_cm3_h": 169.9957,
+   "n_lasers": 8.0,
+   "powder_share": 0.1,
+   "check_share": 0.0,
+   "volume_cm3": 34689.456
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "lpded",
+   "hours": 527.866,
+   "rate_cm3_h": 65.7,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 34689.46
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "wded",
+   "hours": 234.68,
+   "rate_cm3_h": 147.8,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 34689.46
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "array",
+   "hours": 87.1046,
+   "rate_cm3_h": 87.9221,
+   "n_lasers": 16.0,
+   "powder_share": 0.5979,
+   "check_share": 0.0,
+   "volume_cm3": 7658.4175
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "gantry8",
+   "hours": 82.3327,
+   "rate_cm3_h": 93.0179,
+   "n_lasers": 8.0,
+   "powder_share": 0.288,
+   "check_share": 0.019,
+   "volume_cm3": 7658.4175
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "gantry4",
+   "hours": 137.0409,
+   "rate_cm3_h": 55.8842,
+   "n_lasers": 4.0,
+   "powder_share": 0.1558,
+   "check_share": 0.0114,
+   "volume_cm3": 7658.4175
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "gantry2x4",
+   "hours": 68.5205,
+   "rate_cm3_h": 111.7683,
+   "n_lasers": 8.0,
+   "powder_share": 0.1558,
+   "check_share": 0.0114,
+   "volume_cm3": 7658.4175
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "headxy4",
+   "hours": 117.1263,
+   "rate_cm3_h": 65.386,
+   "n_lasers": 4.0,
+   "powder_share": 0.0193,
+   "check_share": 0.0064,
+   "volume_cm3": 7658.4175
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "tiles2",
+   "hours": 492.7824,
+   "rate_cm3_h": 15.5412,
+   "n_lasers": 2.0,
+   "powder_share": 0.2801,
+   "check_share": 0.07,
+   "volume_cm3": 7658.4175
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "rotary8",
+   "hours": 76.5397,
+   "rate_cm3_h": 100.0581,
+   "n_lasers": 8.0,
+   "powder_share": 0.2545,
+   "check_share": 0.0,
+   "volume_cm3": 7658.4175
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "lpded",
+   "hours": 150.708,
+   "rate_cm3_h": 50.8,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 7658.42
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "wded",
+   "hours": 85.393,
+   "rate_cm3_h": 89.7,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 7658.42
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "array",
+   "hours": 278.609,
+   "rate_cm3_h": 110.2284,
+   "n_lasers": 36.0,
+   "powder_share": 0.6231,
+   "check_share": 0.0,
+   "volume_cm3": 30710.639
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "gantry8",
+   "hours": 300.5217,
+   "rate_cm3_h": 102.1911,
+   "n_lasers": 8.0,
+   "powder_share": 0.2143,
+   "check_share": 0.0208,
+   "volume_cm3": 30710.639
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "gantry4",
+   "hours": 629.6265,
+   "rate_cm3_h": 48.776,
+   "n_lasers": 4.0,
+   "powder_share": 0.25,
+   "check_share": 0.0199,
+   "volume_cm3": 30710.639
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "gantry2x4",
+   "hours": 314.8132,
+   "rate_cm3_h": 97.5519,
+   "n_lasers": 8.0,
+   "powder_share": 0.25,
+   "check_share": 0.0199,
+   "volume_cm3": 30710.639
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "headxy4",
+   "hours": 469.8187,
+   "rate_cm3_h": 65.367,
+   "n_lasers": 4.0,
+   "powder_share": 0.0151,
+   "check_share": 0.0064,
+   "volume_cm3": 30710.639
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "tiles2",
+   "hours": 1977.6478,
+   "rate_cm3_h": 15.5289,
+   "n_lasers": 2.0,
+   "powder_share": 0.2792,
+   "check_share": 0.0698,
+   "volume_cm3": 30710.639
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "rotary8",
+   "hours": 308.1347,
+   "rate_cm3_h": 99.6663,
+   "n_lasers": 8.0,
+   "powder_share": 0.254,
+   "check_share": 0.0,
+   "volume_cm3": 30710.639
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "lpded",
+   "hours": 603.794,
+   "rate_cm3_h": 50.9,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 30710.64
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "wded",
+   "hours": 341.889,
+   "rate_cm3_h": 89.8,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 30710.64
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "machine": "array",
+   "hours": 119.4123,
+   "rate_cm3_h": 125.6151,
+   "n_lasers": 16.0,
+   "powder_share": 0.2181,
+   "check_share": 0.0,
+   "volume_cm3": 15000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "machine": "gantry8",
+   "hours": 193.2689,
+   "rate_cm3_h": 77.6121,
+   "n_lasers": 8.0,
+   "powder_share": 0.0297,
+   "check_share": 0.004,
+   "volume_cm3": 15000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "machine": "gantry4",
+   "hours": 379.6875,
+   "rate_cm3_h": 39.5062,
+   "n_lasers": 4.0,
+   "powder_share": 0.0143,
+   "check_share": 0.0021,
+   "volume_cm3": 15000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "machine": "gantry2x4",
+   "hours": 189.8437,
+   "rate_cm3_h": 79.0123,
+   "n_lasers": 8.0,
+   "powder_share": 0.0143,
+   "check_share": 0.0021,
+   "volume_cm3": 15000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "machine": "headxy4",
+   "hours": 373.9905,
+   "rate_cm3_h": 40.108,
+   "n_lasers": 4.0,
+   "powder_share": 0.0,
+   "check_share": 0.0014,
+   "volume_cm3": 15000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "machine": "tiles2",
+   "hours": 926.653,
+   "rate_cm3_h": 16.1873,
+   "n_lasers": 2.0,
+   "powder_share": 0.1012,
+   "check_share": 0.0253,
+   "volume_cm3": 15000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "machine": "array",
+   "hours": 418.7902,
+   "rate_cm3_h": 286.5397,
+   "n_lasers": 36.0,
+   "powder_share": 0.2073,
+   "check_share": 0.0,
+   "volume_cm3": 120000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "machine": "gantry8",
+   "hours": 1507.7571,
+   "rate_cm3_h": 79.5884,
+   "n_lasers": 8.0,
+   "powder_share": 0.0071,
+   "check_share": 0.0021,
+   "volume_cm3": 120000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "machine": "gantry4",
+   "hours": 3015.6819,
+   "rate_cm3_h": 39.792,
+   "n_lasers": 4.0,
+   "powder_share": 0.0072,
+   "check_share": 0.0021,
+   "volume_cm3": 120000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "machine": "gantry2x4",
+   "hours": 1507.8409,
+   "rate_cm3_h": 79.584,
+   "n_lasers": 8.0,
+   "powder_share": 0.0072,
+   "check_share": 0.0021,
+   "volume_cm3": 120000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "machine": "headxy4",
+   "hours": 2990.683,
+   "rate_cm3_h": 40.1246,
+   "n_lasers": 4.0,
+   "powder_share": 0.0,
+   "check_share": 0.0009,
+   "volume_cm3": 120000.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "machine": "tiles2",
+   "hours": 6973.9875,
+   "rate_cm3_h": 17.2068,
+   "n_lasers": 2.0,
+   "powder_share": 0.0747,
+   "check_share": 0.0187,
+   "volume_cm3": 120000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "machine": "array",
+   "hours": 312.1674,
+   "rate_cm3_h": 192.2046,
+   "n_lasers": 8.0,
+   "powder_share": 0.0489,
+   "check_share": 0.0,
+   "volume_cm3": 60000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "machine": "gantry8",
+   "hours": 301.8545,
+   "rate_cm3_h": 198.7712,
+   "n_lasers": 8.0,
+   "powder_share": 0.0144,
+   "check_share": 0.0021,
+   "volume_cm3": 60000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "machine": "gantry4",
+   "hours": 598.6285,
+   "rate_cm3_h": 100.2291,
+   "n_lasers": 4.0,
+   "powder_share": 0.0071,
+   "check_share": 0.001,
+   "volume_cm3": 60000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "machine": "gantry2x4",
+   "hours": 299.3142,
+   "rate_cm3_h": 200.4582,
+   "n_lasers": 8.0,
+   "powder_share": 0.0071,
+   "check_share": 0.001,
+   "volume_cm3": 60000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "machine": "headxy4",
+   "hours": 594.05,
+   "rate_cm3_h": 101.0016,
+   "n_lasers": 4.0,
+   "powder_share": 0.0,
+   "check_share": 0.0005,
+   "volume_cm3": 60000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "machine": "tiles2",
+   "hours": 1283.3917,
+   "rate_cm3_h": 46.7511,
+   "n_lasers": 2.0,
+   "powder_share": 0.039,
+   "check_share": 0.0097,
+   "volume_cm3": 60000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "machine": "lpded",
+   "hours": 787.5,
+   "rate_cm3_h": 76.2,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 60000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "machine": "wded",
+   "hours": 282.555,
+   "rate_cm3_h": 212.3,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 60000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "machine": "array",
+   "hours": 838.9278,
+   "rate_cm3_h": 572.1589,
+   "n_lasers": 24.0,
+   "powder_share": 0.0563,
+   "check_share": 0.0,
+   "volume_cm3": 480000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "machine": "gantry8",
+   "hours": 2385.95,
+   "rate_cm3_h": 201.1777,
+   "n_lasers": 8.0,
+   "powder_share": 0.0035,
+   "check_share": 0.001,
+   "volume_cm3": 480000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "machine": "gantry4",
+   "hours": 4761.0668,
+   "rate_cm3_h": 100.8177,
+   "n_lasers": 4.0,
+   "powder_share": 0.0018,
+   "check_share": 0.0005,
+   "volume_cm3": 480000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "machine": "gantry2x4",
+   "hours": 2380.5334,
+   "rate_cm3_h": 201.6355,
+   "n_lasers": 8.0,
+   "powder_share": 0.0018,
+   "check_share": 0.0005,
+   "volume_cm3": 480000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "machine": "headxy4",
+   "hours": 4751.5876,
+   "rate_cm3_h": 101.0189,
+   "n_lasers": 4.0,
+   "powder_share": 0.0,
+   "check_share": 0.0003,
+   "volume_cm3": 480000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "machine": "tiles2",
+   "hours": 9979.6335,
+   "rate_cm3_h": 48.098,
+   "n_lasers": 2.0,
+   "powder_share": 0.0251,
+   "check_share": 0.0063,
+   "volume_cm3": 480000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "machine": "lpded",
+   "hours": 6300.0,
+   "rate_cm3_h": 76.2,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 480000.0
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "machine": "wded",
+   "hours": 2260.44,
+   "rate_cm3_h": 212.3,
+   "n_lasers": null,
+   "powder_share": null,
+   "check_share": null,
+   "volume_cm3": 480000.0
+  }
+ ],
+ "spread": [
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "array",
+   "powder_share": [
+    0.4477,
+    0.3186,
+    0.2285
+   ],
+   "hours": [
+    60.501,
+    49.0426,
+    43.3135
+   ]
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "gantry8",
+   "powder_share": [
+    0.079,
+    0.0546,
+    0.0465
+   ],
+   "hours": [
+    73.5269,
+    71.1914,
+    70.3647
+   ]
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "headxy4",
+   "powder_share": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hours": [
+    134.1081,
+    133.9414,
+    133.8581
+   ]
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "machine": "rotary8",
+   "powder_share": [
+    0.2438,
+    0.1,
+    0.1
+   ],
+   "hours": [
+    88.3791,
+    74.2614,
+    74.2614
+   ]
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "array",
+   "powder_share": [
+    0.5836,
+    0.4324,
+    0.3064
+   ],
+   "hours": [
+    164.2002,
+    120.4502,
+    98.5752
+   ]
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "gantry8",
+   "powder_share": [
+    0.0488,
+    0.0348,
+    0.0296
+   ],
+   "hours": [
+    196.802,
+    192.2097,
+    190.3347
+   ]
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "headxy4",
+   "powder_share": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hours": [
+    369.0593,
+    368.3927,
+    368.0593
+   ]
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "machine": "rotary8",
+   "powder_share": [
+    0.3351,
+    0.1,
+    0.1
+   ],
+   "hours": [
+    276.2341,
+    204.0607,
+    204.0607
+   ]
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "array",
+   "powder_share": [
+    0.7205,
+    0.5979,
+    0.485
+   ],
+   "hours": [
+    125.299,
+    87.1046,
+    68.0074
+   ]
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "gantry8",
+   "powder_share": [
+    0.4767,
+    0.288,
+    0.2121
+   ],
+   "hours": [
+    114.6699,
+    82.3327,
+    73.5229
+   ]
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "headxy4",
+   "powder_share": [
+    0.0497,
+    0.0193,
+    0.0093
+   ],
+   "hours": [
+    121.3606,
+    117.1263,
+    115.7155
+   ]
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "machine": "rotary8",
+   "powder_share": [
+    0.6134,
+    0.2545,
+    0.1
+   ],
+   "hours": [
+    147.5894,
+    76.5397,
+    63.4007
+   ]
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "array",
+   "powder_share": [
+    0.7526,
+    0.6231,
+    0.4895
+   ],
+   "hours": [
+    424.4423,
+    278.609,
+    205.6923
+   ]
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "gantry8",
+   "powder_share": [
+    0.3807,
+    0.2143,
+    0.1436
+   ],
+   "hours": [
+    390.2462,
+    300.5217,
+    272.4834
+   ]
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "headxy4",
+   "powder_share": [
+    0.0422,
+    0.0151,
+    0.0078
+   ],
+   "hours": [
+    485.0221,
+    469.8187,
+    465.4263
+   ]
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "machine": "rotary8",
+   "powder_share": [
+    0.6173,
+    0.254,
+    0.1
+   ],
+   "hours": [
+    600.6114,
+    308.1347,
+    255.4134
+   ]
+  }
+ ],
+ "per_laser": [
+  {
+   "machine": "big2m",
+   "part": "nozzle",
+   "D_mm": 1000,
+   "n_lasers": 36.0,
+   "rate_cm3_h": 30.2287,
+   "per_laser": 0.8396861111111111
+  },
+  {
+   "machine": "big2m",
+   "part": "ring",
+   "D_mm": 1000,
+   "n_lasers": 36.0,
+   "rate_cm3_h": 70.9233,
+   "per_laser": 1.9700916666666666
+  },
+  {
+   "machine": "array",
+   "part": "nozzle",
+   "D_mm": 1000,
+   "n_lasers": 16.0,
+   "rate_cm3_h": 87.9221,
+   "per_laser": 5.49513125
+  },
+  {
+   "machine": "array",
+   "part": "ring",
+   "D_mm": 1000,
+   "n_lasers": 16.0,
+   "rate_cm3_h": 199.0529,
+   "per_laser": 12.44080625
+  },
+  {
+   "machine": "array",
+   "part": "nozzle",
+   "D_mm": 2000,
+   "n_lasers": 36.0,
+   "rate_cm3_h": 110.2284,
+   "per_laser": 3.0618999999999996
+  },
+  {
+   "machine": "gantry8",
+   "part": "nozzle",
+   "D_mm": 1000,
+   "n_lasers": 8.0,
+   "rate_cm3_h": 93.0179,
+   "per_laser": 11.6272375
+  },
+  {
+   "machine": "gantry8",
+   "part": "ring",
+   "D_mm": 1000,
+   "n_lasers": 8.0,
+   "rate_cm3_h": 137.1243,
+   "per_laser": 17.1405375
+  },
+  {
+   "machine": "gantry8",
+   "part": "nozzle",
+   "D_mm": 2000,
+   "n_lasers": 8.0,
+   "rate_cm3_h": 102.1911,
+   "per_laser": 12.7738875
+  },
+  {
+   "machine": "rotary8",
+   "part": "nozzle",
+   "D_mm": 1000,
+   "n_lasers": 8.0,
+   "rate_cm3_h": 100.0581,
+   "per_laser": 12.5072625
+  },
+  {
+   "machine": "rotary8",
+   "part": "ring",
+   "D_mm": 1000,
+   "n_lasers": 8.0,
+   "rate_cm3_h": 131.4556,
+   "per_laser": 16.43195
+  },
+  {
+   "machine": "rotary8",
+   "part": "nozzle",
+   "D_mm": 2000,
+   "n_lasers": 8.0,
+   "rate_cm3_h": 99.6663,
+   "per_laser": 12.4582875
+  }
+ ]
+}
