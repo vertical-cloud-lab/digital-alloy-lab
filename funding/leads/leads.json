@@ -67,7 +67,7 @@
   "repo_match": "All four areas. AOI C asks for: AM digital thread and secure TDP transfer; converting 2D legacy drawings into 3D AM-ready TDPs; AI to pick AM candidate parts by printability; deployable forward-edge AM platforms; rapid reverse engineering and qualification for obsolete parts with AM digital twins (areas 1-2, reference-parts catalog); point-of-need material reclamation turning scrap into AM feedstock (area 3, ultrasonic atomizer); remote inspection; AI process control with in-situ defect detection and real-time adaptation, hybrid AM with closed-loop sensing and control (area 1); autonomous/robotic AM processing incl. powder handling and build-plate swapping (area 4).",
   "fit_reason": "Rolling white papers for six more months, not small-business-only, and the revised AOI C text reads like a description of the lab's portfolio (closed-loop LPBF, scrap-to-powder, reverse-engineered AM parts, autonomous AM cell, remote inspection).",
   "confidence": "high for AOI text, dates and ceiling (SAM.gov attachments); university eligibility inferred from the subcontracting-plan clause rather than an explicit eligibility list; per-award sizes unknown",
-  "found_via": "SAM.gov search for active DLA R&D BAAs (found on the way while checking the DLA CSO)",
+  "found_via": "SAM.gov search for active DLA R&D BAAs (found on the way while checking the DLA CSO) | SAM.gov search of active BAAs while scanning agency announcements",
   "list": "sb_univ",
   "fit": 5,
   "short_name": "DLA R&D Emergent IV BAA, Area of Interest C: additive and advanced manufacturing (BAA0001-22)",
@@ -92,12 +92,15 @@
    "https://sam.gov/api/prod/opps/v2/opportunities/c9d4a23fb0f54be6a4cda3f581385bc4",
    "Emergent IV BAA - Amendment 41.pdf (SAM.gov attachment; contains current AOI C text)",
    "Emergent IV BAA Amendment 13 (eligibility revision)",
-   "Emergent IV BAA Final.pdf (base BAA)"
+   "Emergent IV BAA Final.pdf (base BAA)",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5f14bc1e7a31437cb7f288c4391fab73/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/89aff7abb6de486a86186202fb17026b/download"
   ],
   "checked": "2026-12-14",
   "id": "L02",
   "raw_ids": [
-   "B09"
+   "B09",
+   "A35"
   ],
   "in_437": "no"
  },
@@ -403,7 +406,7 @@
   "repo_match": "Areas 1 and 3: the Materials area seeks advanced alloy systems that 'conserve strategic materials' (aluminum, nickel, titanium, steel and others) and 'additively manufactured versions of these materials'; the Manufacturing area encourages 'manufacturing science test beds, including Additive Manufacturing' and qualification and certification practices; it also mentions reverse engineering",
   "fit_reason": "Long-open Army BAA where critical-mineral-lean alloys and AM process/qualification test beds are named interests; armament applications would need to be the framing",
   "confidence": "high (official BAA amendment text read)",
-  "found_via": "BW&CO FOD (page updated to point at the successor BAA)",
+  "found_via": "BW&CO FOD (page updated to point at the successor BAA) | SAM.gov public search ('Armaments Center broad agency announcement')",
   "list": "sb_univ",
   "fit": 3,
   "short_name": "DEVCOM Armaments Center Emerging Technologies BAA",
@@ -419,12 +422,15 @@
   "sources": [
    "https://www.bwcoconsulting.com/fod/army-devcom-arm",
    "https://sam.gov/opp/8d7817dfc40746ab85db15051bf33e04/view",
-   "SAM.gov attachment 'BAA W15QKN-26-S-1AZR AMD 03 Emerging Technologies.docx'"
+   "SAM.gov attachment 'BAA W15QKN-26-S-1AZR AMD 03 Emerging Technologies.docx'",
+   "https://sam.gov/api/prod/opps/v2/opportunities/8d7817dfc40746ab85db15051bf33e04",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ce265aa274094e1f8901c5a571874132/download"
   ],
   "checked": "2026-12-14",
   "id": "L09",
   "raw_ids": [
-   "A11"
+   "A11",
+   "C32"
   ],
   "in_437": "no"
  },
@@ -754,7 +760,7 @@
   "repo_match": "Areas 2 and 1: Focus Area B (advanced-manufacturing-ready technical data packages, digital thread, manufacturability validation) and Focus Area C (reverse engineering, form-fit-function replacements, AM for low-volume urgent parts, qualification pathways, decision models for when AM is preferred) map directly onto the aerospace AM reference-parts catalog with CAD reconstructions and on desktop-LPBF qualification of small parts; Focus Area A (common materials and manufacturing pathways) touches area 3.",
   "fit_reason": "Explicitly asks for reverse engineering, AM TDPs and AM replacement parts with a crawl-walk-run demonstration, open to universities, no small-business restriction; weak points are the one-week deadline, the expectation of naval sustainment experience and a named naval platform or part portfolio, and that it is a sustainment-operations prototype rather than research.",
   "confidence": "high: all facts from the AoI and CSO PDFs attached to the SAM.gov notices; award size not published",
-  "found_via": "SAM.gov keyword search for active commercial solutions openings on manufacturing | SAM.gov public search (keyword Industrial Base Analysis and Sustainment)",
+  "found_via": "SAM.gov keyword search for active commercial solutions openings on manufacturing | SAM.gov public search (keyword Industrial Base Analysis and Sustainment) | SAM.gov search of active CSOs while scanning agency announcements",
   "list": "sb_only",
   "fit": 4,
   "short_name": "Navy Project SPAR: sustainment parts, reverse engineering and AM (AoI-DIB-27-003 under CSO N0002326SDIB1)",
@@ -784,7 +790,8 @@
   "id": "L17",
   "raw_ids": [
    "B02",
-   "C09"
+   "C09",
+   "A37"
   ],
   "in_437": "no"
  },
@@ -1035,7 +1042,7 @@
   "repo_match": "Area 1 and 4 at a stretch: Topic 1 Technology Integration names additive manufacturing and AI-driven process optimization; Topic 2 digital twins and real-time monitoring; Topic 3 workforce training (remote/desktop LPBF as a training platform). Context is Army ammunition plants, not aerospace.",
   "fit_reason": "Open, light first step, AM and digital twins named, but the customer is ammunition production lines; a desktop LPBF/in-situ monitoring pitch would need a credible ammo-plant use (tooling, spares, training).",
   "confidence": "high for process and topics (RFS PDF); funding amounts not published",
-  "found_via": "SAM.gov keyword search",
+  "found_via": "SAM.gov keyword search | BW&CO FOD page army-amip-cso-ammunition-manufacturing (Active, specific topic), then SAM.gov | SAM.gov public search ('Defense Innovation Unit commercial solutions opening manufacturing' results)",
   "list": "sb_only",
   "fit": 2,
   "short_name": "Army Ammunition Manufacturing Innovation Program CSO (AMIP-CSO)",
@@ -1049,12 +1056,15 @@
   "deadlines": [],
   "sources": [
    "https://sam.gov/api/prod/opps/v2/opportunities/8d8564f6cee84436a217bca6f2fd347a",
-   "RFS PDF attachment (AMIP_CSO_Request_for_Solutions_Revision_2_09082026.pdf)"
+   "RFS PDF attachment (AMIP_CSO_Request_for_Solutions_Revision_2_09082026.pdf)",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6b95d783b8b04c92aed57160d61b1bc9/download"
   ],
   "checked": "2026-12-14",
   "id": "L23",
   "raw_ids": [
-   "B05"
+   "B05",
+   "A32",
+   "C36"
   ],
   "in_437": "no"
  },
@@ -1076,7 +1086,7 @@
   "repo_match": "Area 1 and 4 loosely: BAA lists additive manufacturing, robotics, autonomy and AI among 'Fourth Industrial Revolution' technologies and materials science among eligible fields; contested logistics is an AFC priority (point-of-need metal AM).",
   "fit_reason": "University-eligible and open for years, but no dedicated money and AAL's current portfolio is autonomy/EW; worthwhile only as a low-effort white paper on contested-logistics metal AM or a remote/autonomous materials lab, or if a special topic appears.",
   "confidence": "high for eligibility and dates (BAA PDF); no open special topics listed on aal.mil as of 2026-12-14",
-  "found_via": "SAM.gov keyword search ('additive manufacturing' active notices)",
+  "found_via": "SAM.gov keyword search ('additive manufacturing' active notices) | SAM.gov public search ('Army Applications Laboratory') | SAM.gov keyword search while scanning agency announcements (Oct 2026 amendment)",
   "list": "sb_only",
   "fit": 2,
   "short_name": "Army Applications Laboratory BAA for disruptive applications (W911NF-24-S-0008)",
@@ -1093,12 +1103,15 @@
    "https://sam.gov/api/prod/opps/v2/opportunities/c4bc598934f845dfb581ebb73f429159",
    "BAA PDF attachment (AAL_BAA_W911NF_24_S_0008_AMENDED.pdf)",
    "https://www.aal.mil/industry/",
-   "https://aal.mil/"
+   "https://aal.mil/",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/57a1643944a94736972a20bb2214b149/download"
   ],
   "checked": "2026-12-14",
   "id": "L24",
   "raw_ids": [
-   "B06"
+   "B06",
+   "C33",
+   "A34"
   ],
   "in_437": "no"
  },
@@ -2417,7 +2430,7 @@
   "name": "DOE Genesis Mission RFA ('Transforming Science and Energy with AI'), FY27 second competition of Phase I small-team and Phase II large-team applications",
   "sponsor": "DOE Office of Science with the Office of Critical Minerals and Energy Innovation (incl. AMMTO and ITO), EM, NE, OE and HGEO",
   "type": "other",
-  "aggregator_url": "",
+  "aggregator_url": "none (found by grants.gov public search 'additive manufacturing')",
   "official_url": "https://www.grants.gov/search-results-detail/361526",
   "solicitation_number": "DE-FOA-0003612 (FY27 competition to come as an amendment or a new funding opportunity)",
   "prime": "All types of domestic applicants (companies of any size, universities, nonprofits except lobbying 501(c)(4)s); DOE/NNSA labs may lead; other FFRDCs and federal agencies only as team members",
@@ -2431,7 +2444,7 @@
   "repo_match": "Areas 3 and 4: FY26 topic 1 'Reenvisioning Advanced Manufacturing and Industrial Productivity' (with AMMTO, manufacturing digital twins), the critical-materials topic, and topic 11 'Achieving AI-Driven Autonomous Laboratories' (robotics, edge AI, real-time analysis, intelligent feedback) match the self-driving alloy lab, Bayesian optimization and high-throughput CALPHAD",
   "fit_reason": "The lab already wrote a Genesis Phase I proposal, and the RFA states that 'In FY27, DOE plans to amend the RFA or to issue an alternative funding opportunity to update the topic and focus areas to allow a second competition'; either the startup (20% cost share) or BYU (none) can lead. Topics and dates for FY27 are not yet published.",
   "confidence": "high for FY26 terms and the stated FY27 plan (official RFA, Amendment 000003); low on FY27 timing, topics and award sizes",
-  "found_via": "coordinator's grants.gov sweep, confirmed in the RFA PDF",
+  "found_via": "coordinator's grants.gov sweep, confirmed in the RFA PDF | grants.gov public search while scanning agency announcements",
   "list": "sb_univ",
   "fit": 4,
   "short_name": "DOE Genesis Mission RFA (DE-FOA-0003612): second competition planned for FY27",
@@ -2446,12 +2459,14 @@
   "deadlines": [],
   "sources": [
    "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 361526)",
-   "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/350588"
+   "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/350588",
+   "https://apply07.grants.gov/grantsws/rest/opportunity/details (oppId 361526, DE-FOA-0003612 synopsis)"
   ],
   "checked": "2026-12-14",
   "id": "L55",
   "raw_ids": [
-   "D07"
+   "D07",
+   "A39"
   ],
   "in_437": "partial (437 has the closed Genesis SBIR call, not this RFA)"
  },
@@ -2510,11 +2525,11 @@
   "aggregator_url": "https://www.energy.gov/cmei/ammto/articles/funding-notice-over-10-million-available-high-performance-computing-innovation",
   "official_url": "https://hpc4energyinnovation.llnl.gov/",
   "solicitation_number": "HPC4EI-2026SP-RN-SOL (Spring 2026, Round N); next round not yet numbered",
-  "prime": "US manufacturers (incorporated in the US and making products, materials, or hardware/software systems in the US); a national lab PI carries the project under a short-form CRADA",
+  "prime": "US manufacturers (incorporated in the US and making products, materials, or hardware/software systems in the US); DOE's Spring 2026 notice addresses small and medium-sized manufacturers (SMMs); a national lab PI carries the project under a short-form CRADA",
   "university_partner": "allowed as collaborator; funded through the lab (must be less than half of DOE funds) or by the company (counts toward its in-kind share)",
-  "amount": "DOE pays the national lab up to $400,000 per project for HPC time and lab expertise; industry provides at least 20% of total project funding in kind (non-federal)",
+  "amount": "DOE pays the national lab up to $400,000 per project for HPC time and lab expertise ('over $10 million available' in the Spring 2026 round); industry provides at least 20% of total project funding in kind (non-federal)",
   "period": "up to 1 year",
-  "open_date": "Spring 2026 solicitation released April 2026 (document dated 2026-04)",
+  "open_date": "2026-04-28 (Spring 2026 funding notice)",
   "close_date": "Spring 2026: concept papers due 2026-05-27 (5:00 PM PT); full proposals August 2026; currently in review",
   "status": "recurring-closed",
   "membership_or_registration": "proposal account at proposalshpc4.inl.gov; partner with a DOE lab PI after concept paper acceptance",
@@ -2553,7 +2568,7 @@
   "name": "ORNL Manufacturing Demonstration Facility (MDF) Technical Collaboration Program",
   "sponsor": "DOE (AMMTO-supported user facility) at Oak Ridge National Laboratory",
   "type": "other",
-  "aggregator_url": "",
+  "aggregator_url": "none (found by SAM.gov keyword search; Granted AI also lists it, not read)",
   "official_url": "https://www.ornl.gov/mdf-tcp/",
   "solicitation_number": "none (rolling; proposals go to DOE on a rolling cycle every two weeks)",
   "prime": "a company engaging ORNL through MDF (size not restricted on the page; international companies face extra DOE review)",
@@ -2567,7 +2582,7 @@
   "repo_match": "Areas 1-3: MDF's additive manufacturing, materials synthesis, characterization, imaging and computation could validate the desktop LPBF's in-situ monitoring, print and characterize the lab's Al-Zr / Cu-Cr-Zr powders on industrial machines, or benchmark reference parts",
   "fit_reason": "Always open and squarely about AM, and the startup keeps rights to its subject inventions, but it is in-kind only: the company must match ORNL's effort, so it suits a startup with some revenue or other funding.",
   "confidence": "medium: terms from the official MDF page (first half read); dollar ranges, eligibility of startups/universities and whether DOE funds ORNL's half are not stated",
-  "found_via": "task brief (ORNL MDF technical collaborations) and web search",
+  "found_via": "task brief (ORNL MDF technical collaborations) and web search | SAM.gov keyword search ('additive manufacturing', active notices) while checking agency announcements; also listed by Granted AI",
   "list": "sb_only",
   "fit": 3,
   "short_name": "ORNL Manufacturing Demonstration Facility technical collaborations",
@@ -2581,12 +2596,14 @@
   "in_437_short": "no",
   "deadlines": [],
   "sources": [
-   "https://www.ornl.gov/mdf-tcp/"
+   "https://www.ornl.gov/mdf-tcp/",
+   "https://sam.gov/api/prod/opps/v2/opportunities/8f0d94a48b9c4ad0b6ad494f5bd85ab8"
   ],
   "checked": "2026-12-14",
   "id": "L58",
   "raw_ids": [
-   "D11"
+   "D11",
+   "A33"
   ],
   "in_437": "no"
  },
@@ -2750,7 +2767,8 @@
    {
     "date": "2027-03-01",
     "time": "",
-    "what": "America Makes PADAM 3.0 call expected (March 2027, forecast)"
+    "what": "America Makes PADAM 3.0 call expected (forecast, $6M)",
+    "label": "March 2027"
    }
   ],
   "lab_areas": [
@@ -2764,9 +2782,9 @@
    "https://www.americamakes.us/membership/faq/",
    "https://www.asnt.org/me/26/0/america-makes-25-million-defense-am-funding",
    "https://www.metal-am.com/america-makes-announces-8m-funding-calls-for-additive-manufacturing/",
+   "https://www.manufacturingusa.com/opportunities/powder-alloy-development-additive-manufacturing-padam-20",
    "https://www.americamakes.us/membership/member-benefits/",
    "https://www.americamakes.us/membership/current-members/",
-   "https://www.manufacturingusa.com/opportunities/powder-alloy-development-additive-manufacturing-padam-20",
    "https://www.aerospacemanufacturinganddesign.com/news/america-makes-announces-two-project-calls-worth-8-million"
   ],
   "checked": "2026-12-14",
@@ -2806,9 +2824,10 @@
   "when_short": "Forecast for January 2027",
   "deadlines": [
    {
-    "date": "2027-01-04",
+    "date": "2027-01-01",
     "time": "",
-    "what": "America Makes AIM-4AM 2.0 call expected (January 2027, forecast)"
+    "what": "America Makes AIM-4AM 2.0 call expected (forecast, $5.7M)",
+    "label": "January 2027"
    }
   ],
   "lab_areas": [
@@ -2863,9 +2882,10 @@
   "when_short": "Forecast for January 2027",
   "deadlines": [
    {
-    "date": "2027-01-04",
+    "date": "2027-01-01",
     "time": "",
-    "what": "America Makes FACTS call expected (January 2027, forecast)"
+    "what": "America Makes FACTS call expected (forecast, $2.2M)",
+    "label": "January 2027"
    }
   ],
   "lab_areas": [
@@ -2917,9 +2937,10 @@
   "when_short": "Forecast for January 2027",
   "deadlines": [
    {
-    "date": "2027-01-04",
+    "date": "2027-01-01",
     "time": "",
-    "what": "America Makes part-qualification call expected (January 2027, forecast)"
+    "what": "America Makes part-qualification call expected (forecast, $52M)",
+    "label": "January 2027"
    }
   ],
   "lab_areas": [
@@ -3007,7 +3028,7 @@
   "repo_match": "LEAP 2024 topics map closely: 'High Throughput Alloy Synthesis and Test' (areas 3 and 4: gram-scale atomizer, autonomous alloy campaign), 'Digital Augmentation of Manufacturing Processes: Digital Twin, In-situ monitoring, Process modeling (atomizing)' (areas 1, 3, 4), and 'Materials Maturation: displacement/replacement of critical materials' (critical-mineral-lean Al alloys). The 2026 ICME call sought uncertainty-aware ICME for casting and forging (CALPHAD-adjacent). LIFT's 2024 Advanced Materials Challenge (2024-10-15 to 2024-12-13) asked for AI/ICME-designed materials with digital twins.",
   "fit_reason": "The LEAP topic list reads like the lab's own roadmap and awards are small and fast (6 months), suited to a small business with BYU; but LEAP was annual only through 2024 (no 2025 or 2026 edition listed) and LIFT currently has no active calls, so the next cycle is uncertain.",
   "confidence": "high for past terms (official LIFT pages and packets); whether LEAP continues after 2024 is unconfirmed",
-  "found_via": "manufacturingusa.com/opportunities, then lift.technology project calls | Manufacturing USA 'Funding & project opportunities' listing",
+  "found_via": "manufacturingusa.com/opportunities, then lift.technology project calls | Manufacturing USA 'Funding & project opportunities' listing | OSD ManTech Manufacturing Innovation Institute sites (follow-up to the America Makes check)",
   "list": "sb_univ",
   "fit": 3,
   "short_name": "LIFT project calls (LEAP accelerator; 2026 ICME call for casting and forging)",
@@ -3027,13 +3048,16 @@
    "https://lift.technology/project-calls/2024-advanced-materials-challenge-project-call/",
    "https://lift.technology/project-calls/advancing-icme-for-u-s-casting-forging-industries/",
    "https://lift.technology/wp-content/uploads/2026/09/2026-CF-Project-Call-Topic-Area-Information49.pdf",
-   "https://www.manufacturingusa.com/opportunities/advancing-icme-us-casting-forging-industries"
+   "https://www.manufacturingusa.com/opportunities/advancing-icme-us-casting-forging-industries",
+   "https://lift.technology/project-calls/organic-industrial-base-oib-modernization-project-call/",
+   "https://lift.technology/become-a-member/"
   ],
   "checked": "2026-12-14",
   "id": "L67",
   "raw_ids": [
    "E08",
-   "A24"
+   "A24",
+   "C34"
   ],
   "in_437": "no"
  },
@@ -3379,7 +3403,7 @@
   "status": "open",
   "membership_or_registration": "Research.gov or Grants.gov; at least two U.S. senior/key personnel (three without an international partner); PIs on an NSF 25-508 proposal cannot be PI/co-PI again",
   "repo_match": "Areas 3 and 4: closed-loop theory-simulation-experiment materials design with AI/ML, encouraging 'automated high-throughput or autonomous experimentation'; matches Bayesian optimization of alloy compositions and LPBF parameters, high-throughput CALPHAD and the self-driving lab; AFRL/ONR/ARL partnership fits AM alloys",
-  "fit_reason": "BYU can lead directly; the program's closed-loop, AI-plus-autonomous-experimentation model is exactly the lab's alloy campaign; a small business can join via GOALI; deadline in seven weeks",
+  "fit_reason": "Topically the closest program found (closed-loop design with AI and automated or autonomous experimentation, the lab's alloy campaign), but only universities may propose, so it sits outside the brief's two entry routes: BYU would lead and a small business could join only through a companion GOALI proposal; deadline 2027-02-01",
   "confidence": "high (official NSF solicitation page read; it does not name alloys or AM specifically)",
   "found_via": "Grant-news aggregators (Granted AI news, Funding Landscape, CASRAI) surfaced in a web search | grants.gov API sweep of NSF postings",
   "list": "outside",
@@ -3687,15 +3711,15 @@
   "solicitation_number": "NSF 25-541",
   "prime": "IHEs, non-profit research organizations, or U.S. for-profit organizations including small businesses; only existing shared instrument facilities (or labs of similar capability) could lead a node; one lead proposal per institution",
   "university_partner": "allowed",
-  "amount": "Up to $5M per year for 4 years per node (max $20M); 4 to 6 node awards",
+  "amount": "Solicitation: up to $5M per year for 4 years per node (max $20M), up to 6 node awards. Outcome: NSF announced on 2026-07-22 an inaugural investment of $380 million to 20 teams, matched by upwards of $20 million from the Astera Institute (headline: $400M).",
   "period": "4 years",
   "open_date": "2025 (solicitation NSF 25-541)",
   "close_date": "2025-11-20 (full proposals)",
   "status": "closed",
   "membership_or_registration": "n/a now; funded nodes will run Recruitment and On-Boarding Workshops to bring in outside academic and industry users, including SBIR/STTR awardees",
   "repo_match": "Area 4: a remotely accessible, AI-driven materials lab with APIs and shared data standards is what the lab is building; Area 3: materials synthesis and optimization is a named science driver",
-  "fit_reason": "The closest NSF program to the cloud lab, but the only round closed 2025-11-20 and no second round is announced; useful now as a user/partner route to funded nodes and as a signal for a future round.",
-  "confidence": "high (official pages); recurrence unknown",
+  "fit_reason": "The closest NSF program to the cloud lab, but the only round closed 2025-11-20 and was awarded on 2026-07-22 (20 nodes; the initial set covers biology through chemistry, soft and 2D materials, metals, characterization and electronics). No second round is announced. Useful now as a user or partner route: nodes must run user recruitment and on-boarding workshops, and the University of Utah won a node (AURORA, $20 million over four years, 2D quantum materials rather than metals), so a metals node elsewhere is the better user fit. Also a signal for a future round.",
+  "confidence": "high (official NSF pages); the list of 20 nodes is only in an NSF Tableau dashboard that did not render, so which node covers metals was not confirmed; recurrence unknown",
   "found_via": "web search on autonomous-lab funding",
   "list": "sb_univ",
   "fit": 3,
@@ -3710,7 +3734,9 @@
   "deadlines": [],
   "sources": [
    "https://www.nsf.gov/funding/opportunities/pcl-test-bed-test-bed-toward-network-programmable-cloud-laboratories",
-   "https://www.nsf.gov/funding/opportunities/pcl-test-bed-test-bed-toward-network-programmable-cloud-laboratories/nsf25-541/solicitation"
+   "https://www.nsf.gov/funding/opportunities/pcl-test-bed-test-bed-toward-network-programmable-cloud-laboratories/nsf25-541/solicitation",
+   "https://www.nsf.gov/tip/updates/nsf-announces-400m-investment-new-national-network-ai",
+   "https://science.utah.edu/faculty/faculty-research/aurora-project/"
   ],
   "checked": "2026-12-14",
   "id": "L82",
@@ -4104,6 +4130,830 @@
   "id": "L91",
   "raw_ids": [
    "E26"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "AFRL Enterprise Commercial Solutions Opening (umbrella CSO; competitions run as Spirals)",
+  "sponsor": "Air Force Research Laboratory (AFRL) Procurement HQ, Wright-Patterson AFB",
+  "type": "CSO",
+  "aggregator_url": "https://www.bwcoconsulting.com/fod/afrl-enterprise-cso",
+  "official_url": "https://sam.gov/opp/cf03142c80c846d5a5740626c4bdc974/view",
+  "solicitation_number": "FA8652-26-S-C003 (Amendment 03, 2026-10-29); the only Spiral on the tracker, FA8652-26-S-C005 Centralized Open Spiral, is marked CANCELLED",
+  "prime": "Small business can prime; also open to other commercial firms, nontraditional contractors and nonprofit research institutions (per BW&CO). Foreign participation is not authorized (official notice).",
+  "university_partner": "not stated on the official notice; BW&CO lists nonprofit research institutions as eligible, so BYU as teammate or subcontractor is plausible but unconfirmed",
+  "amount": "Not stated in the official notice; set per Spiral",
+  "period": "Set per Spiral; awards are fixed-price FAR Part 12 contracts or 10 USC 4022 Other Transactions for Prototype",
+  "open_date": "2026-04-30",
+  "close_date": "2030-04-30",
+  "status": "rolling",
+  "membership_or_registration": "SAM.gov registration for award; NIST SP 800-171 for covered defense information and an S&T protection risk review for selectable proposals (per BW&CO)",
+  "repo_match": "Areas 1, 3 and 4: the official Areas of Interest (Attachment 1, Amendment 02) list 1.4.8 Advanced Materials Development, 1.4.9 Additive Manufacturing, 1.4.10 Materials Processing and Fabrication, 1.4.11 Materials Characterization and Testing, 1.4.14 digital engineering/digital thread/digital twins, and 1.4.17 Additive Manufacturing Digital Integration (closed-loop optimization, process simulation and in-situ monitoring)",
+  "fit_reason": "The AoI list matches the lab well, but proposals go only to Spirals and none is open: the June 2026 tracker shows the Centralized Open Spiral cancelled and the July 2026 amendment removed it. Worth watching for an AFRL/RX Spiral; BW&CO still describes FA8652-26-S-C005 as open to 2027-04-30, which the official tracker contradicts.",
+  "confidence": "high: umbrella dates, AoIs and the cancelled Spiral confirmed on SAM.gov (notice cf03142c80c846d5a5740626c4bdc974, Attachment 1 Amendment 02 and Spiral Tracker of 2026-06-04); whether new Spirals have been posted as separate notices is not confirmed (SAM search found none)",
+  "found_via": "BW&CO FOD page (Broad Topic, Active)",
+  "list": "sb_only",
+  "fit": 2,
+  "short_name": "AFRL Enterprise commercial solutions opening (umbrella; competitions run as spirals)",
+  "who_short": "Small and other commercial firms, nontraditional contractors, nonprofit research institutions",
+  "amount_short": "Per spiral",
+  "when_short": "Umbrella open to 2030-04-30; watch for an AM spiral",
+  "lab_areas": [
+   1
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://www.bwcoconsulting.com/fod/afrl-enterprise-cso",
+   "https://sam.gov/api/prod/opps/v2/opportunities/e1793c7415d7455eb226e2aaa7ad816a",
+   "https://sam.gov/api/prod/opps/v2/opportunities/33fd343112ac4698a5ce8671e2bcb9b5",
+   "https://sam.gov/api/prod/opps/v3/opportunities/e1793c7415d7455eb226e2aaa7ad816a/resources",
+   "https://sam.gov/api/prod/opps/v2/opportunities/cf03142c80c846d5a5740626c4bdc974",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/82cf94f7cb7f4ed496ae02cc3b4ca248/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/18f2510e066845029b949957d5b7c745/download"
+  ],
+  "checked": "2026-12-14",
+  "id": "L92",
+  "raw_ids": [
+   "A31"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "APEX Arsenal Solutions Marketplace (video-pitch open call for defense industrial base solutions)",
+  "sponsor": "Department of War Office of Industrial Base Growth (IBG: the DoW office for vendor growth and small business programs, which also runs the APEX Accelerators; separate from Industrial Base Policy's MCEIP, which runs DPA Title III and IBAS); marketplace manager Applied Research Institute (ARI); contracting support WHS Acquisition Directorate (ECDP/RPAB)",
+  "type": "CSO",
+  "aggregator_url": "https://www.APEXarsenal.us",
+  "official_url": "https://sam.gov/opp/17f8feb450c74fdf98a1662fcb16d4bd/view",
+  "solicitation_number": "HQ0034-27-S-CAPX (Announcement Version 1.0, effective 2026-12-01)",
+  "prime": "'All US-based companies, traditional and non-traditional, large business and small business, current Defense Industrial Base (DIB) participants and new entrants to the DIB, universities, non-profit companies, and individuals'; foreign universities and entities may also submit if export-compliant.",
+  "university_partner": "allowed (universities may submit directly)",
+  "amount": "Not stated; 'flexible funding ceilings and duration of effort', with possible multiple awards from one video",
+  "period": "Negotiated per award",
+  "open_date": "2026-12-01",
+  "close_date": "2027-11-30",
+  "status": "rolling",
+  "membership_or_registration": "Submission through www.APEXarsenal.us (an account there is needed; no fee mentioned in the announcement). Monthly collection periods closing at 12:00 noon ET on the last day of each month (first one 2026-12-01 to 2026-12-31); results within 30 days of the period's end. Entry is a video pitch of no more than 5:00 (HD .mp4 under 1.0 GB) plus minimal organizational data, assessed by government and outside SMEs. 'Awardable' videos are treated as having completed competition under 10 USC 4021, 4022, 4023, 3458, FAR/DFARS Parts 6 and 35 and DFARS 212.70, so any DoW customer can negotiate and award (research, prototype, experimental procurement, even production) without further competition. Unsuccessful providers may resubmit in later periods and get weekly feedback sessions from ARI.",
+  "repo_match": "Areas 1 and 3: the 'Casting and Forging Solutions' focus area includes 'developing alternative methods for cast and forged parts in specialty metal alloys' (LPBF of qualified small parts and new Al or Cu alloys); 'Commercialization of Research and Development Investment' and 'Scaling Emerging Technology' fit a desktop LPBF spinout; 'Industrial Base Readiness Solutions' is reserved for new entrants, small businesses and nontraditionals; 'Critical Chemical Solutions' covers rare-earth separation and metallization (weaker match).",
+  "fit_reason": "New IBG front door, open for a year with monthly cutoffs, cheap 5-minute video entry open to universities and small firms, and a focus area that names alternatives to castings and forgings in specialty alloys; but being 'awardable' only puts the pitch in a catalog, and money depends on a DoW customer choosing to buy. It is not the DPA Title III or IBAS channel (those run through MCEIP via DIBC and Cornerstone).",
+  "confidence": "high for dates, eligibility, video rules, focus areas and authorities (read the Version 1.0 announcement PDF on SAM.gov); www.APEXarsenal.us itself was not opened, so the account steps and any later announcement versions are unconfirmed. IBG's role (vendor growth, small business programs, APEX Accelerators) is from business.defense.gov search results, not a page read in full.",
+  "found_via": "SAM.gov public search ('Rapid Sustainment Office additive' results)",
+  "list": "sb_only",
+  "fit": 3,
+  "short_name": "APEX Arsenal Solutions Marketplace (5-minute video pitches for the defense industrial base)",
+  "who_short": "Any U.S. company, university or nonprofit",
+  "amount_short": "Not stated; awards depend on a DoW customer picking the pitch",
+  "when_short": "Monthly cutoffs (noon ET, last day of each month) to 2027-11-30; first 2026-12-31",
+  "deadlines": [
+   {
+    "date": "2026-12-31",
+    "time": "12:00 ET",
+    "what": "APEX Arsenal Solutions Marketplace first monthly cutoff (video pitch); then the last day of each month"
+   }
+  ],
+  "lab_areas": [
+   1,
+   3
+  ],
+  "in_437_short": "no",
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/17f8feb450c74fdf98a1662fcb16d4bd",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ef8ade83bfc9446b81ad46b75df1ae85/download",
+   "https://business.defense.gov/About/index.html (search-result summary only)"
+  ],
+  "checked": "2026-12-14",
+  "id": "L93",
+  "raw_ids": [
+   "C29"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NRL Long Range BAA for Basic and Applied Research, Summary Topic 63-24-01 Materials Performance, Processing, and Modeling",
+  "sponsor": "U.S. Naval Research Laboratory (NRL), Materials Science & Technology Division (Code 6300)",
+  "type": "BAA",
+  "aggregator_url": "https://www.grants.gov/search-results-detail/352741",
+  "official_url": "https://sam.gov/opp/3033410ecaf047b39dd3cdd100260402/view",
+  "solicitation_number": "N00173-24-S-BA01 (Amendment 0007; Appendix 1 topics revised in Amendment 0004)",
+  "prime": "Any responsible source; 'NRL encourages Educational Institutions, Small Businesses (SBs), Small Disadvantaged Business Concerns (SDBs) and Historically Black Colleges and Universities (HBCUs) and Minority Institutions (MIs) to submit proposals'. Awards may be contracts, grants, cooperative agreements or OTs.",
+  "university_partner": "allowed (universities encouraged as offerors)",
+  "amount": "Not stated (white paper must include a rough cost estimate)",
+  "period": "Not stated",
+  "open_date": "2024-03-01",
+  "close_date": "2026-12-30",
+  "status": "open",
+  "membership_or_registration": "None to send a white paper: e-mail it to the Code 6300 MSTD BAA mailbox given in the topic (mstdbaa@nrl.navy.mil); formal proposal only by invitation. SAM registration for award.",
+  "repo_match": "Area 3 (and 1): topic 63-24-01 asks for 'Microstructural/continuum modeling ... which could greatly reduce costs of developing new alloys and forming processes as well as permit optimization of properties', explicitly naming high-strength weldable aluminum alloys, and for 'Design of manufacturing processes that achieve desired product attributes at lowest total life cycle cost' with simulation of evolving microstructure, temperature and stress fields. CALPHAD- and Bayesian-optimization-driven design of printable Al-Zr / Al-Mn-Cr-Zr alloys and LPBF process modeling fit.",
+  "fit_reason": "Materials-processing-modeling topic that names new aluminum alloy development, open to universities and small businesses with a white-paper first step; but the white-paper window closes 2026-12-30 (extended seven times so far, so a further extension or a successor BAA is likely but not confirmed), and AM is not named.",
+  "confidence": "high for topic text, contact route and current deadline (read Amendment 0004 Appendix 1 and the SAM notice). NRL has run back-to-back long-range BAAs (N00173-19-S-BA01 2019-09-06 to 2022-09-30, N00173-23-S-BA01 2022-10-03 to 2024-03-01, this one from 2024-03-01), so a successor is likely, but none is posted yet.",
+  "found_via": "Coordinator's grants.gov sweep, then SAM.gov public search | SAM.gov search of active BAAs while scanning agency announcements",
+  "list": "sb_univ",
+  "fit": 3,
+  "short_name": "NRL long-range BAA, topic 63-24-01 (materials performance, processing and modeling; names new aluminum alloys)",
+  "who_short": "Any responsible source; universities and small businesses encouraged",
+  "amount_short": "Not stated",
+  "when_short": "White papers by 2026-12-30 (extended seven times)",
+  "deadlines": [
+   {
+    "date": "2026-12-30",
+    "time": "",
+    "what": "NRL long-range BAA N00173-24-S-BA01 white-paper window closes (unless extended again)"
+   }
+  ],
+  "lab_areas": [
+   3
+  ],
+  "in_437_short": "no",
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/3033410ecaf047b39dd3cdd100260402",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e5c8a596b2c945728a3d3ee70c4eec9a/download",
+   "https://api.grants.gov/v1/api/search2 (keyword N00173-24-S-BA01)",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/50e18533ab87410aa2b809d117f13520/download"
+  ],
+  "checked": "2026-12-14",
+  "id": "L94",
+  "raw_ids": [
+   "C30",
+   "A38"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "DOE INFUSE (Innovation Network for Fusion Energy): fusion companies fund work at a national lab or US university (next cycle, FY2028)",
+  "sponsor": "DOE Office of Science, Fusion Energy Sciences; administered by ORNL with PPPL and LLNL",
+  "type": "voucher",
+  "aggregator_url": "https://www.ans.org/news/article-8553/doe-selects-28-projects-for-infuse-awards/",
+  "official_url": "https://infuse.ornl.gov/",
+  "solicitation_number": "INFUSE Request for Assistance (RFA), annual cycle",
+  "prime": "private-sector company applicant working on fusion energy (awardees are described as 'fusion companies'; whether a fusion supply-chain materials/AM firm qualifies is not stated on the pages read); up to five RFAs per company per cycle; small-business CRADA has separate eligibility",
+  "university_partner": "required partner: funds go to a national laboratory or a US university (BYU could be the funded partner)",
+  "amount": "most awards between $100k and $500k (page wording), typically 12 months, 24 months considered; company provides 20% cost share of full project cost; FY2026 round: $8.5 million across 28 projects",
+  "period": "12 months (24 months possible)",
+  "open_date": "2026-10-14 (FY2027 RFA window)",
+  "close_date": "2026-12-13 (FY2027 window, closed yesterday); next window expected around October-December 2027",
+  "status": "recurring-closed",
+  "membership_or_registration": "RFA submission through infuse.ornl.gov; CRADA with partner lab or agreement with university",
+  "repo_match": "Area 3 (and 1): Cu-Cr-Zr is a fusion heat-sink alloy; LPBF of Be-free Cu alloys, powder production and qualification for plasma-facing or heat-exchanger parts fit the 'materials science' and 'enabling technologies' topics. The structure lets a fusion company pay BYU's lab directly through DOE",
+  "fit_reason": "A natural route for BYU to be funded by DOE on Cu-Cr-Zr AM through a fusion-company partner (or for the startup itself if it counts as a fusion company); but the FY2027 window just closed and the applicant must be a fusion company.",
+  "confidence": "medium: award size, cost share and partner rule from INFUSE's own page (partly read); window dates from an ANS news article; applicant eligibility for non-fusion-developer companies unconfirmed",
+  "found_via": "GAIN voucher document (which points fusion work to INFUSE), then web search",
+  "list": "sb_univ",
+  "fit": 3,
+  "short_name": "DOE INFUSE: fusion companies fund work at a national lab or university",
+  "who_short": "A fusion company applies; the funded partner is a national lab or U.S. university (BYU could be it)",
+  "amount_short": "Mostly $100K-$500K; company pays 20%",
+  "when_short": "FY2027 window closed 2026-12-13; next about October-December 2027",
+  "lab_areas": [
+   3,
+   1
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://infuse.ornl.gov/what-is-infuse/",
+   "https://www.ans.org/news/article-8553/doe-selects-28-projects-for-infuse-awards/",
+   "https://gain.inl.gov/content/uploads/4/2026/01/NEVoucherRequest-2026Jan.pdf"
+  ],
+  "checked": "2026-12-14",
+  "id": "L95",
+  "raw_ids": [
+   "D15"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "AFRL PACER (Pioneering Air Warfare Capabilities, Engineering and Research) Open Two-Step BAA and BAA with Calls",
+  "sponsor": "Air Force Research Laboratory, Air Warfare Directorate (AFRL/RA, formed from the former Aerospace Systems Directorate AFRL/RQ per the 2026-07-15 revision)",
+  "type": "BAA",
+  "aggregator_url": "https://www.grants.gov/search-results-detail/349554",
+  "official_url": "https://sam.gov/opp/51deee00006248a88498fde032ec5a81/view",
+  "solicitation_number": "FA2391-23-S-2403 (revised 30 May 2026, posted 2026-07-15)",
+  "prime": "Unrestricted solicitation; 'Small Businesses are encouraged to propose'; FFRDCs only under RFO 35.402 conditions. Contracts or assistance instruments as the Government selects.",
+  "university_partner": "allowed (assistance instruments and supplemental instructions for them are attached)",
+  "amount": "'$500M ceiling on any individual award resulting from a white paper'; $500M cumulative ceiling per Call; no pre-defined minimum or maximum; no cost share required",
+  "period": "Per award; the BAA itself is a 20-year BAA",
+  "open_date": "2023-07-26",
+  "close_date": "2043-05-10",
+  "status": "rolling",
+  "membership_or_registration": "None for the open two-step track: e-mail a white paper at any time to the PACER central inbox (except during a three-month 'moratorium' on a topic covered by a newly published Call); RFP only if selected. Calls (e.g., HAMWC 2026-03-16, HSAPS 2026-06-17, TAWODI 2026-10-09, all hypersonic or system-level) have their own dates. SAM registration for award.",
+  "repo_match": "Areas 1 and 3: Research Area 2 Airframe Structures ('innovative structural concepts, materials and manufacturing methods that can dramatically reduce airframe weight and/or manufacturing cost'), Research Area 3 Propulsion ('novel architectures, materials ... manufacturability'), and Research Area 6 Thermal Systems (heat exchangers, hypersonic thermal systems) suit LPBF of high-conductivity Be-free Cu-Cr-Zr and lightweight Al-Zr / Al-Mn-Cr-Zr parts, with Research Area 11 (design optimization with uncertainty quantification) a weaker match for the Bayesian optimization work.",
+  "fit_reason": "Always-open white-paper route with no cost share and an unrestricted pool, and the structures, propulsion and thermal areas name materials and manufacturing methods; but it is a weapon-system-oriented directorate whose recent Calls are large hypersonic system programs, so a small alloy or desktop-LPBF effort would need a clear air-vehicle component payoff.",
+  "confidence": "high for dates, ceilings, eligibility and research areas (read the 2026-07-15 BAA PDF); the 2023-07-26 open date is the grants.gov posting date (SAM.gov attachments start 2023-05-11); how often open-track white papers lead to awards is unknown.",
+  "found_via": "Coordinator's grants.gov sweep (no description there), then SAM.gov public search",
+  "list": "sb_univ",
+  "fit": 2,
+  "short_name": "AFRL PACER open two-step BAA (FA2391-23-S-2403)",
+  "who_short": "Unrestricted; small businesses encouraged; assistance instruments for universities",
+  "amount_short": "No set minimum; calls up to $500M; no cost share",
+  "when_short": "White papers any time to 2043-05-10; calls posted as amendments",
+  "lab_areas": [
+   1,
+   3
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/51deee00006248a88498fde032ec5a81",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2eea5951a22f4e41a6b3d822af204bfe/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/afd92d7800f046639e11fe290da855d4/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/167285e5c07c49039c0873db395911ce/download"
+  ],
+  "checked": "2026-12-14",
+  "id": "L96",
+  "raw_ids": [
+   "C31"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "DoD Organic Industrial Base (OIB) Modernization Challenge (America Makes / NCDMM for OSD ManTech), 2026 round",
+  "sponsor": "Office of the Under Secretary of Defense (now War) for Research and Engineering, Manufacturing Technology Office (OSD ManTech); run by America Makes with NCDMM in cooperation with other Manufacturing Innovation Institutes",
+  "type": "other",
+  "aggregator_url": "https://www.manufacturingusa.com/opportunities/2026-dod-oib-modernization-challenge",
+  "official_url": "https://www.americamakes.us/project_calls/2026-dod-oib-challenge/ (now returns 404; call removed after it closed)",
+  "solicitation_number": "not stated (America Makes directed challenge, 2026)",
+  "prime": "not stated on the pages read; the six 2026 winners were all companies",
+  "university_partner": "not stated",
+  "amount": "Typical awards $10M to $15M, larger concepts up to $25M with justification (Manufacturing USA listing); the winners announcement reported up to $15M across six projects",
+  "period": "not stated",
+  "open_date": "2026-03-05",
+  "close_date": "2026-04-02",
+  "status": "recurring-closed",
+  "membership_or_registration": "not stated on the pages read; America Makes project calls usually require America Makes membership to lead (BYU is not a member)",
+  "repo_match": "Areas 1, 2 and 4: the call was about advancing additive manufacturing for defense manufacturing modernization; the 2026 winners covered rapid qualification of AM parts, in-situ monitoring, an AM digital twin and operations simulation, and post-processing of AM parts, all close to the desktop LPBF, reference-parts and digital-twin work.",
+  "fit_reason": "Topic match is good, but awards are sized for large primes ($10M+), the call ran only four weeks, and a 2027 round has not been announced. Worth watching on the America Makes 'Challenges' list; the related America Makes defense calls (MIAMI and INSITE, May 2026, reported at $25.6M combined; CATACS, November 2025) show OSD ManTech routes AM modernization money through America Makes.",
+  "confidence": "medium: dates and award range from the Manufacturing USA program listing; the official America Makes call page is gone (404), so eligibility, membership rules and total funding are unconfirmed; winners and the MIAMI/INSITE/CATACS figures come from a trade article only; America Makes currently lists no active challenges",
+  "found_via": "web search for Navy and DoD AM prize challenges | manufacturingusa.com opportunities listing and America Makes RFP PDF",
+  "list": "sb_only",
+  "fit": 2,
+  "short_name": "DoD Organic Industrial Base Modernization Challenge (America Makes for OSD ManTech)",
+  "who_short": "Companies (all six 2026 winners)",
+  "amount_short": "$10M-$15M typical, up to $25M",
+  "when_short": "2026 round closed 2026-04-02; no 2027 round announced",
+  "lab_areas": [
+   1,
+   2
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://www.manufacturingusa.com/opportunities/2026-dod-oib-modernization-challenge",
+   "https://3dprintingindustry.com/news/america-makes-names-six-winners-of-15m-oib-modernization-challenge-253891/",
+   "https://www.americamakes.us/project_calls/2026-dod-oib-challenge/",
+   "https://www.americamakes.us/wp-content/uploads/2026/03/DODOIB-RFP-2026-Final-Rev1.pdf",
+   "https://www.americamakes.us/our-focus/open-project-calls/"
+  ],
+  "checked": "2026-12-14",
+  "id": "L97",
+  "raw_ids": [
+   "B25",
+   "E34"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "Navy ONR Global Technology Operational Experimentation Event TOEE 27.1 'Advance Manufacturing - Expeditionary Repair Forward' (RFI for the FY27 experimentation series)",
+  "sponsor": "Department of the Navy, Office of Naval Research Global, Experimentation and Analysis (ONRG E&A), with Naval Surface Warfare Center Panama City Division (contracting office N61331)",
+  "type": "other",
+  "aggregator_url": "",
+  "official_url": "https://sam.gov/opp/2b5ac80663074defbce80c4a30af2116/view",
+  "solicitation_number": "N61331-27-SN-Q06",
+  "prime": "any technology provider may respond to the RFI (no set-aside); invitations to the experimentation series follow",
+  "university_partner": "allowed and encouraged: 'Submitters are encouraged to team amongst industry, academia, and government partners'",
+  "amount": "No award amount; 'Funding may be provided to participants for the LOE and ACE to support the travel, labor, and integration costs necessary to participate.' Results inform future Naval S&T investment (further development, transition or divestiture).",
+  "period": "Limited technical assessments Feb-Mar 2027; limited objective experiments Mar-Jul 2027; Advanced Capability Experiment Aug-Dec 2027 (FY27-28)",
+  "open_date": "2026-12-11",
+  "close_date": "2027-01-22 17:00 ET (RFI responses); invitations February 2027; assessments February-March, limited objective experiments March-July, capability experiment August-December 2027",
+  "status": "open",
+  "membership_or_registration": "None to respond; industry day access is limited to DoD U.S. contractors and needs a CAGE code (SAM registration)",
+  "repo_match": "Areas 1, 2 and 3: sub-objective 3.3 asks for 'Local preparation, recovery, and qualification of manufacturing materials and process gases for advanced-metal fabrication' (gram-scale atomizer, argon recirculation, small-part qualification); 3.1 asks for deployable manufacturing and adapted or new technical data packages for supply-constrained replacement parts (desktop LPBF, reference-part CAD reconstructions); 1.3 asks for rapid inspection, testing, monitoring and traceability for qualification and release decisions (in-situ monitoring).",
+  "fit_reason": "Close topical match on expeditionary metal AM, feedstock and process-gas recovery and qualification; the entry cost is a 5-page white paper plus quad chart. Limits: it seeks TRL 5-7 technologies ready for live experimentation in FY27, funding covers only participation costs, and it is an RFI with no guaranteed contract.",
+  "confidence": "high: all facts from the SAM.gov notice, the RFI document and its Key Dates attachment; participation-funding amounts are not stated",
+  "found_via": "SAM.gov search for active Rapid Sustainment Office notices",
+  "list": "sb_only",
+  "fit": 4,
+  "short_name": "ONR Global TOEE 27.1: Advanced Manufacturing, Expeditionary Repair Forward (RFI N61331-27-SN-Q06)",
+  "who_short": "Any technology provider; teaming with academia encouraged; it invites working systems (TRL 5-7) to Navy experiments",
+  "amount_short": "RFI; selected participants may be paid travel, labor and integration costs",
+  "when_short": "Industry day 2027-01-07; white paper and quad chart by 2027-01-22",
+  "deadlines": [
+   {
+    "date": "2027-01-07",
+    "time": "14:00 ET",
+    "what": "ONR Global TOEE 27.1 virtual industry day"
+   },
+   {
+    "date": "2027-01-22",
+    "time": "17:00 ET",
+    "what": "ONR Global TOEE 27.1 RFI responses (white paper and quad chart)"
+   }
+  ],
+  "lab_areas": [
+   1,
+   3,
+   2
+  ],
+  "in_437_short": "no",
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/2b5ac80663074defbce80c4a30af2116",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1495a6ea7c124be8a549adfae0729fb5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b91b9af4f7f94c66821e05bf12294bb2/download"
+  ],
+  "checked": "2026-12-14",
+  "id": "L98",
+  "raw_ids": [
+   "B26"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "DARPA DSO Pitch Day 2027 (Thrust 1 topic 4, M3: Mesoscale Materials Manufacturing)",
+  "sponsor": "DARPA Defense Sciences Office (DSO)",
+  "type": "other",
+  "aggregator_url": "",
+  "official_url": "https://sam.gov/opp/abf3c4b2ab804723a3c40ab2a1ff63c0/view",
+  "solicitation_number": "DARPA-PA-27-03 (Program Announcement, 2026-12-03)",
+  "prime": "Aimed at 'small businesses, educational institutions, and other non-traditional performers' and first-time DARPA proposers; award is a Research Other Transaction (10 U.S.C. 4021). No subawardees or profit permitted. Prime must show current CMMC Level 1 (self) status in SPRS to be eligible for award.",
+  "university_partner": "allowed (educational institutions may be the proposer; subawards are not permitted, so no teaming through subawards)",
+  "amount": "One phase of 9 months at a cost not to exceed $400,000 (labor, materials, equipment and other direct costs only; no travel or publication costs)",
+  "period": "9 months, starting April-May 2027",
+  "open_date": "2026-12-03",
+  "close_date": "2026-12-18 12:00 ET (abstract package); invitations on or around 2027-02-17; pitch package on or around 2027-03-09; Pitch Day 2027-04-05/06",
+  "status": "open",
+  "membership_or_registration": "Abstract Package due 2026-12-18 at 12:00 p.m. ET via DARPA's BAAT portal (Attachment B); questions were due 2026-12-11; invitations around 2027-02-17; Pitch Day Presentation package around 2027-03-09; in-person Pitch Day April 5-6, 2027 in Northern Virginia, with awards within five business days or 30 calendar days. CMMC Level 1 self-assessment and SAM registration needed for award.",
+  "repo_match": "Area 1 (and 3): topic 4 M3 seeks 'new approaches in the understanding of the modelling, manufacture, and metrology of mesoscale architected materials', linking microstructure and local topology to effective properties for component models, with interest in 'the speed and build-volume bottleneck in the manufacture' and in mesoscale metrology; LPBF of architected lattices with in-situ monitoring and process-structure modeling could fit. The other topics (ion transport, precision spheres, light absorption, triboelectricity, quantum, biofilms, science maps) do not match the lab.",
+  "fit_reason": "Quick, small award built for first-time performers and universities, with one topic on manufacturing and metrology of mesoscale architected materials; but the abstract is due in four days (2026-12-18), the PI must present in person, and DSO wants revolutionary rather than incremental approaches.",
+  "confidence": "high for dates, award size, instrument and topic text (read the Program Announcement PDF); the SAM.gov response date field (2027-03-09) is the later presentation-package deadline, not the abstract deadline.",
+  "found_via": "SAM.gov public search ('DARPA materials manufacturing'); coordinator noted DARPA Pitch Days as an entry point",
+  "list": "sb_only",
+  "fit": 3,
+  "short_name": "DARPA DSO Pitch Day 2027 (DARPA-PA-27-03), topic 4 M3: mesoscale materials manufacturing",
+  "who_short": "Small businesses, universities and other first-time or nontraditional performers, each on its own (no subawards)",
+  "amount_short": "Up to $400K for 9 months (research OT)",
+  "when_short": "Abstract package due 2026-12-18 noon ET; in-person pitch 2027-04-05/06",
+  "deadlines": [
+   {
+    "date": "2026-12-18",
+    "time": "12:00 ET",
+    "what": "DARPA DSO Pitch Day 2027 abstract package (4-page abstract plus draft pitch)"
+   },
+   {
+    "date": "2027-03-09",
+    "time": "",
+    "what": "DARPA DSO Pitch Day presentation package, if invited (on or around)"
+   },
+   {
+    "date": "2027-04-05",
+    "time": "",
+    "what": "DARPA DSO Pitch Day, in person, April 5-6 (invited proposers only)"
+   }
+  ],
+  "lab_areas": [
+   1,
+   3
+  ],
+  "in_437_short": "no",
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/abf3c4b2ab804723a3c40ab2a1ff63c0",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/597595606cb34804accd93259583d900/download"
+  ],
+  "checked": "2026-12-14",
+  "id": "L99",
+  "raw_ids": [
+   "C38"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "SERDP Open Topics BAA (Weapons Systems and Platforms: critical and next-generation materials, high-performance materials for additive manufacturing)",
+  "sponsor": "DoD (Department of War) Strategic Environmental Research and Development Program (SERDP); contracting via USACE",
+  "type": "BAA",
+  "aggregator_url": "none (found by SAM.gov search of active broad agency announcements)",
+  "official_url": "https://sam.gov/opp/02d98fba28de4a70b82ebe638954f5d4/view",
+  "solicitation_number": "W912HQ26S0050",
+  "prime": "Private sector organizations (the white paper instructions say 'This BAA is for Private Sector Organizations'); small and large businesses encouraged",
+  "university_partner": "not stated in this BAA; universities usually respond to SERDP's separate Core solicitation, so BYU would most likely be a subcontractor here (unconfirmed)",
+  "amount": "Not stated; contracts (cost or pricing data certificate needed above $2,000,000.00)",
+  "period": "Per proposal; two-page white paper, then invited full proposal, then possible Technical Review Board briefing; awards 3 to 6 months after approval",
+  "open_date": "2026-08-21",
+  "close_date": "2027-08-20",
+  "status": "open",
+  "membership_or_registration": "SERDP-ESTCP Management System (SEMS) account to submit white papers; SAM.gov for award",
+  "repo_match": "Area 3 (and 1): the Weapons Systems and Platforms area seeks access to 'current critical materials, next-generation materials, and manufacturing and repair processes' and lists 'high-performance materials for additive manufacturing'; it also asks to minimize hazardous chemicals, which fits Be-free Cu-Cr-Zr and critical-mineral-lean Al alloys",
+  "fit_reason": "Year-long open window for a small business white paper on AM alloys that cut critical or hazardous materials; the stated priorities lean to coatings, corrosion and joining, so the alloy angle has to be argued",
+  "confidence": "high for scope, dates and process (SAM.gov notice and the CY26 white paper instructions); university eligibility as a lead and typical award size not confirmed; the full program announcement on serdp-estcp.mil/workwithus was not read",
+  "found_via": "SAM.gov search of active BAAs while scanning agency announcements",
+  "list": "sb_only",
+  "fit": 3,
+  "short_name": "SERDP Open Topics BAA (W912HQ26S0050): weapons systems and platforms, critical and hazardous materials",
+  "who_short": "Private-sector organizations; universities use SERDP's separate Core call, so BYU would be a subcontractor here",
+  "amount_short": "Not stated; contracts",
+  "when_short": "White papers to 2027-08-20",
+  "lab_areas": [
+   3,
+   1
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/02d98fba28de4a70b82ebe638954f5d4",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d855a9e3e56e45c49582c330dd3977d7/download"
+  ],
+  "checked": "2026-12-14",
+  "id": "L100",
+  "raw_ids": [
+   "A36"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NUWC Division Newport Science and Technology BAA (subject area 21 AI/ML and leap-ahead technologies: Additive Manufacturing items)",
+  "sponsor": "Naval Undersea Warfare Center Division Newport (NUWCDIVNPT), Code 02 Commercial Acquisition Department",
+  "type": "BAA",
+  "aggregator_url": "",
+  "official_url": "https://sam.gov/opp/dac027606fff4a6e8cd5982512ae09be/view",
+  "solicitation_number": "N66604-25-R-0329",
+  "prime": "Any offeror registered in SAM and meeting FAR Part 9 responsibility criteria; awards are FAR-based contracts or Other Transaction Agreements; 'No grants shall be awarded'.",
+  "university_partner": "not stated (no restriction found; universities could propose for a contract or OT)",
+  "amount": "Not stated; awards subject to availability of funds",
+  "period": "Not stated",
+  "open_date": "2025-03-03",
+  "close_date": "2030-03-03",
+  "status": "rolling",
+  "membership_or_registration": "None to send a white paper or proposal: signed PDF by e-mail to the NUWC Newport BAA proposal mailbox named in the BAA; proposals 'may be submitted at any time' during the roughly five-year period. The Government asks for unlimited data rights with listed exceptions. SAM registration for award.",
+  "repo_match": "Areas 1 and 2: the AM items ask for 'Dynamic material properties of AM parts and shock qualification', 'Finite Element Analysis (FEA) methods for AM parts', 'Relying on AM to reduce spares stored onboard or tenders', 'Post-processing technologies' and 'Corrosion issues with AM components', and another subject area lists 'Digital manufacturing techniques, including additive'; qualification data for small LPBF parts and a catalog of AM replacement parts fit the spares and qualification items.",
+  "fit_reason": "Open to 2030 with a simple e-mail submission and explicit AM qualification, shock-property and onboard-spares items; but it is a warfare-center BAA focused on undersea systems, pays by contract or OT only, and asks for unlimited data rights by default.",
+  "confidence": "high for subject-area text, instruments and the five-year term (read the BAA PDF); funding levels and typical award sizes are not stated.",
+  "found_via": "Coordinator's list, then SAM.gov public search",
+  "list": "sb_univ",
+  "fit": 3,
+  "short_name": "NUWC Division Newport S&T BAA (N66604-25-R-0329), subject area 21: AM qualification and onboard spares",
+  "who_short": "Any responsible offeror; contracts or OTs only (no grants); universities can propose or team",
+  "amount_short": "Not stated",
+  "when_short": "Rolling to 2030-03-03 (white paper by e-mail)",
+  "lab_areas": [
+   1,
+   2
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/dac027606fff4a6e8cd5982512ae09be",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a07a423e591743f2b7791d91ea1a0837/download"
+  ],
+  "checked": "2026-12-14",
+  "id": "L101",
+  "raw_ids": [
+   "C37"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "DARPA ERIS video-pitch marketplace (SAM.gov title 'Expedited Research Innovation System'; the notice text says 'Expedited Research Implementation Series')",
+  "sponsor": "Defense Advanced Research Projects Agency (DARPA); marketplace manager Applied Research Institute (ARI)",
+  "type": "other",
+  "aggregator_url": "https://www.darpaconnect.us/ERIS",
+  "official_url": "https://sam.gov/opp/41adb60c65954ac5be65b6d064ae9c74/view",
+  "solicitation_number": "DARPA-PS-25-05 (Announcement R10, 2026-05-01)",
+  "prime": "Industry, academia and individual developers; 'awardable' videos can be negotiated and awarded by DoD activities under Other Transaction authority (10 USC 4021, 4022, 4023) without further competition.",
+  "university_partner": "allowed (academia may submit)",
+  "amount": "No ceilings stated ('no price ceilings or limits to duration of effort')",
+  "period": "Negotiated per award",
+  "open_date": "2024-12-01",
+  "close_date": "2027-07-31",
+  "status": "rolling",
+  "membership_or_registration": "Submission through the ERIS site (www.darpaconnect.us/ERIS; an account is needed): a video of no more than 7:00 (HD 1280x720 .mp4 under 1 GB) plus submission data; monthly collection periods closing at 12:00 noon ET on the last day of each month; notifications within 30 days; resubmission allowed with feedback office hours.",
+  "repo_match": "Area 1 and 4, weakly: the space-operations topic lists 'microgravity manufacturing', AI/ML for resource optimization and 'manufacturing at speed and scale'; another topic covers AI/ML converging with chemistry and biology including 'foundation models and data factories', which is close to self-driving-lab data generation but aimed at chem/bio. No topic names metal AM, alloys or powder.",
+  "fit_reason": "Cheap, always-open DARPA entry point open to academia, but the current topic list only touches manufacturing in a space context and the lab's alloy and LPBF work would be a stretch; awards depend on a DARPA or DoD customer picking the video.",
+  "confidence": "high for process, topics and close date (read the R10 announcement and the SAM notice); the 2024-12-01 open date is inferred from the earliest attachment date on SAM.gov; the darpaconnect.us site was not opened.",
+  "found_via": "Coordinator's note on DARPA small-business entry points (ERIS marketplace), then SAM.gov public search",
+  "list": "sb_only",
+  "fit": 2,
+  "short_name": "DARPA ERIS video-pitch marketplace (DARPA-PS-25-05)",
+  "who_short": "Industry, academia and individual developers",
+  "amount_short": "No stated ceilings; OT awards if a DoD customer picks the video",
+  "when_short": "Rolling to 2027-07-31",
+  "lab_areas": [
+   1,
+   4
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/41adb60c65954ac5be65b6d064ae9c74",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fbcca04a6a594cd2a2ef47550403cbaf/download"
+  ],
+  "checked": "2026-12-14",
+  "id": "L102",
+  "raw_ids": [
+   "C39"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "U.S. Army ERDC Information Technology Laboratory (ITL) Commercial Solutions Opening (AOIs incl. High-Performance Digital Engineering / digital twins, Advanced Computing / HPC, Autonomy, Sensing and Robotics)",
+  "sponsor": "U.S. Army Engineer Research and Development Center (ERDC), Information Technology Laboratory; submissions through ERDCWERX",
+  "type": "CSO",
+  "aggregator_url": "https://www.erdcwerx.org/information-technology-laboratory-cso/",
+  "official_url": "https://sam.gov/opp/ae337f5d01e3499b980d347fa7567323/view",
+  "solicitation_number": "W912HZ26SC006",
+  "prime": "Full and open (10 U.S.C. 3458 CSO); awards are firm-fixed-price commercial contracts under FAR Parts 12/13/15/35, or prototype OTs if appropriate",
+  "university_partner": "allowed: the SAM.gov notice says 'Applicants from universities and/or non-profit organizations should be aware that commercial clauses will be integrated into the award' and should coordinate with counsel",
+  "amount": "not stated; the AOIs 'generally have no known funding specifically available'; funding profiles come only with individual program requirements (IPRs), none posted on the ERDCWERX page when read",
+  "period": "set per award",
+  "open_date": "2026-05-20 (SAM.gov posting)",
+  "close_date": "2027-10-30 16:00 CT (submissions received by then get full consideration); AOIs open-continuous for one year from posting per the notice",
+  "status": "rolling",
+  "membership_or_registration": "submission through the ERDCWERX online form; SAM.gov registration for award",
+  "repo_match": "Areas 3 and 4: AOI 4 (High-Performance Digital Engineering: digital threads, digital twins, model-based systems engineering) and AOI 6 (Autonomy, Sensing and Robotics) fit the cloud lab and its digital twin; AOI 5 (Advanced Computing Technologies / HPC for physics and engineering problems) fits high-throughput CALPHAD and LPBF process modeling. No materials or manufacturing AOI.",
+  "fit_reason": "Open, broad and cheap to enter, but ITL's needs are military engineering and civil works computing; the lab's digital-twin and HPC work would need a defense-relevant framing, and no funded IPR is posted. Same lab as the ERDC BAA lead (ITL-6, ITL-7), which is the better route for research funding.",
+  "confidence": "high for the notice terms and AOI list; the full solicitation file (ITL-CSO-Solicitation_Final_20May2026) was not read, so the solution-brief format is unconfirmed",
+  "found_via": "SAM.gov search for ERDC CSOs after reviewing ERDCWERX",
+  "list": "sb_only",
+  "fit": 2,
+  "short_name": "Army ERDC Information Technology Laboratory CSO (W912HZ26SC006), incl. high-performance digital engineering",
+  "who_short": "Full and open; commercial contracts or prototype OTs; universities may apply but get commercial clauses",
+  "amount_short": "No funding attached until a specific requirement is posted",
+  "when_short": "Rolling; submissions by 2027-10-30 get full consideration",
+  "lab_areas": [
+   4,
+   3
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/ae337f5d01e3499b980d347fa7567323",
+   "https://www.erdcwerx.org/information-technology-laboratory-cso/"
+  ],
+  "checked": "2026-12-14",
+  "id": "L103",
+  "raw_ids": [
+   "B27"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "ARM Institute (robotics Manufacturing Innovation Institute) technology project calls, e.g. 27-01 Core-Funded Project Call for Defense Manufacturing Needs",
+  "sponsor": "Advanced Robotics for Manufacturing (ARM) Institute, a DoD Manufacturing Innovation Institute funded through OSD ManTech",
+  "type": "other",
+  "aggregator_url": "",
+  "official_url": "https://arminstitute.org/project-calls/",
+  "solicitation_number": "27-01 Core-Funded Technology Project Call (published 2026-08-12; concept papers were due 2026-09-16); calls recur",
+  "prime": "ARM Institute members only ('These project calls are open to the public, but only ARM Institute members can submit proposals'); members include industry, academia and government organizations. Projects are subawards from the institute.",
+  "university_partner": "allowed (academic organizations can be members and team members)",
+  "amount": "Not stated on the pages read",
+  "period": "27-01 call: target start on or before 2027-02-01, period of performance ends 2028-01-31",
+  "open_date": "2026-08-12",
+  "close_date": "2026-09-16",
+  "status": "recurring-closed",
+  "membership_or_registration": "ARM Institute membership (paid tiers; amounts not checked) and submission through the ARM Member Community portal.",
+  "repo_match": "Areas 4 and 1, weakly: technical topics include 'Multi-Modal Inputs for AI Robotics in Manufacturing', 'Rapid Re-Tasking and Robot Agility' and 'Adaptive Real-Time Path Planning and Control', and the defense application areas include 'High-Mix, Low-Volume Castings and Forgings'; robotic powder handling, depowdering or post-processing around the desktop LPBF, or the self-driving lab's robot workflows, could be framed to fit. Calls require TRL 4-7 and a demonstration in a production-relevant environment with a DoW transition plan.",
+  "fit_reason": "Recurring DoD-funded calls with a castings-and-forgings application area and AI-robotics topics, but they fund manufacturing robotics at TRL 4-7 for members, not materials discovery or LPBF machines; the last call closed 2026-09-16.",
+  "confidence": "medium: dates and topics from the institute's own news page; funding amounts and membership cost not read; the next call date is unknown.",
+  "found_via": "OSD ManTech Manufacturing Innovation Institute sites",
+  "list": "sb_univ",
+  "fit": 2,
+  "short_name": "ARM Institute (robotics) technology project calls",
+  "who_short": "ARM Institute members only (industry, academia, government)",
+  "amount_short": "Not stated on the pages read",
+  "when_short": "Last call (27-01) closed 2026-09-16; calls recur",
+  "lab_areas": [
+   4,
+   1
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://arminstitute.org/project-calls/",
+   "https://arminstitute.org/news/27-01-project-call/",
+   "https://arminstitute.org/membership/"
+  ],
+  "checked": "2026-12-14",
+  "id": "L104",
+  "raw_ids": [
+   "C35"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NSF MPS Materials Research Programs (NSF 26-521), Metals and Metallic Nanostructures (MMN) program",
+  "sponsor": "NSF Directorate for Mathematical and Physical Sciences, Division of Materials Research",
+  "type": "grant",
+  "aggregator_url": "",
+  "official_url": "https://www.nsf.gov/funding/opportunities/mps-materials-mps-materials-research-programs/nsf26-521/solicitation",
+  "solicitation_number": "NSF 26-521 (replaces NSF 23-612 and NSF 23-611)",
+  "prime": "University-led only: Who May Submit is IHEs (two- and four-year, accredited, US campus), non-profit non-academic research organizations, and Tribal Nations. No for-profit primes. Limit of one proposal per fiscal year per individual as PI or co-PI across the eight materials programs (also counts GOALI, RUI, CDS&E). No limit per organization.",
+  "university_partner": "required (university is the prime); industry collaboration welcome through the GOALI prefix",
+  "amount": "Anticipated Funding Amount $100,000,000 across all eight programs; Estimated Number of Awards 200 to 300; no per-award cap stated; NSF encourages proposals of up to five years",
+  "period": "up to five years encouraged",
+  "open_date": "2026-08-17 (solicitation posted)",
+  "close_date": "Proposals Accepted Anytime",
+  "status": "rolling",
+  "membership_or_registration": "Research.gov or Grants.gov submission by the university; SAM/UEI through the university",
+  "repo_match": "Area 3: MMN funds alloy development, phase transformations and mechanical behavior of metals and alloys, which fits the critical-mineral-lean Al alloys (Al-Zr, Al-Mn-Cr-Zr) and Be-free Cu-Cr-Zr made by the gram-scale atomizer and LPBF. The solicitation also says NSF wants proposals that use AI, automation and advanced computation where scientifically justified.",
+  "fit_reason": "A BYU-led foundational-science grant on rapidly solidified Al and Cu alloys fits well and can be submitted at any time, but MMN wants experiment-led fundamental materials science with computation and ML only in a supporting role, so the Bayesian-optimization and cloud-lab angle must stay secondary, and the one-proposal-per-PI-per-year limit applies.",
+  "confidence": "high (official NSF solicitation page)",
+  "found_via": "NSF program page for MMN, while checking NSF core programs that fit the alloy work",
+  "list": "outside",
+  "fit": 3,
+  "short_name": "NSF Materials Research programs (NSF 26-521): Metals and Metallic Nanostructures",
+  "who_short": "Universities lead; industry through GOALI",
+  "amount_short": "$100M across eight programs; 200-300 awards; up to five years",
+  "when_short": "Proposals accepted any time",
+  "lab_areas": [
+   3
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://www.nsf.gov/funding/opportunities/mmn-metals-metallic-nanostructures",
+   "https://www.nsf.gov/funding/opportunities/mps-materials-mps-materials-research-programs/nsf26-521/solicitation"
+  ],
+  "checked": "2026-12-14",
+  "id": "L105",
+  "raw_ids": [
+   "E30"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NSF CISE Future Computing Research (Future CoRe, NSF 25-543), Cyber-Physical Systems Foundations and Connected Communities (CPS) program",
+  "sponsor": "NSF Directorate for Computer and Information Science and Engineering",
+  "type": "grant",
+  "aggregator_url": "",
+  "official_url": "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing/nsf25-543/solicitation",
+  "solicitation_number": "NSF 25-543 (replaces NSF 24-589, NSF 24-581 (CPS) and NSF 25-527)",
+  "prime": "University-led only: IHEs, non-profit non-academic research organizations, and Tribal Nations. An individual may be PI, co-PI or senior/key personnel on at most two Future CoRe proposals in any consecutive 12-month period.",
+  "university_partner": "required (university is the prime); companies may join as collaborators or subawardees under standard NSF rules",
+  "amount": "Up to $1,000,000 per project for up to 4 years; typical projects approximately $150,000 to $250,000 per year; Up to $280 million each year will support up to 600 awards (Anticipated Funding Amount $280,000,000; 400 to 600 awards)",
+  "period": "up to 4 years",
+  "open_date": "2025-07-25 (solicitation posted)",
+  "close_date": "Proposals accepted anytime; target dates first Thursday in February (next 2027-02-04, computed) and second Thursday in September (next 2027-09-09, computed) annually",
+  "status": "rolling",
+  "membership_or_registration": "Research.gov or Grants.gov submission by the university",
+  "repo_match": "Areas 1 and 4: CPS-FR covers AI-enabled autonomy, control and dynamics of complex cyber-physical systems, learning and optimization in uncertain real-time settings, and validation by prototyping; CPS-CIR names manufacturing as an area of interest. Closed-loop melt-pool control with in-situ monitoring on the desktop LPBF and the self-driving lab's digital twin fit.",
+  "fit_reason": "Closed-loop LPBF control and an autonomous lab are textbook cyber-physical systems, BYU can lead, and proposals are taken anytime, but CISE reviewers expect a foundational computing or control contribution rather than a manufacturing result, and CPS is one of many programs sharing the Future CoRe budget.",
+  "confidence": "high for terms (official solicitation); the 2027 target dates are computed from the annual rule, not printed",
+  "found_via": "NSF program page for CPS, while checking NSF core programs that fit closed-loop LPBF control",
+  "list": "outside",
+  "fit": 3,
+  "short_name": "NSF CISE Future CoRe (NSF 25-543): cyber-physical systems",
+  "who_short": "Universities lead; companies as collaborators or subawardees",
+  "amount_short": "Up to $1M over 4 years; typical $150K-$250K a year",
+  "when_short": "Any time; target dates first Thursday of February (2027-02-04) and second Thursday of September",
+  "deadlines": [
+   {
+    "date": "2027-02-04",
+    "time": "",
+    "what": "NSF Future CoRe target date (first Thursday in February)",
+    "label": "2027-02-04 (target date)"
+   }
+  ],
+  "lab_areas": [
+   1,
+   4
+  ],
+  "in_437_short": "no",
+  "sources": [
+   "https://www.nsf.gov/funding/opportunities/cps-cyber-physical-system-foundations-connected-communities",
+   "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing/nsf25-543/solicitation"
+  ],
+  "checked": "2026-12-14",
+  "id": "L106",
+  "raw_ids": [
+   "E31"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NSF Dear Colleague Letter: Unleashing a new age of AI-enabled scientific discovery through the Genesis Mission (proposals with the 'Genesis Mission:' title prefix to existing NSF programs)",
+  "sponsor": "U.S. National Science Foundation (all directorates)",
+  "type": "other",
+  "aggregator_url": "",
+  "official_url": "https://www.nsf.gov/funding/opportunities/dcl-unleashing-new-age-ai-enabled-scientific-discovery-through",
+  "solicitation_number": "Dear Colleague Letter dated 2026-07-22 (no solicitation number; proposals go to existing NSF funding opportunities)",
+  "prime": "Whoever the existing NSF funding opportunity allows (for most core programs: IHEs, non-profits, Tribal Nations). The DCL creates no new money or eligibility; it asks PIs to title responsive proposals 'Genesis Mission:' and encourages partners from industry, nonprofits and national laboratories as each program permits.",
+  "university_partner": "allowed (depends on the underlying program)",
+  "amount": "Not stated (funded through existing NSF programs). Awarded projects become eligible to apply for National AI Research Resource and Genesis Mission platform resources.",
+  "period": "per the underlying program",
+  "open_date": "2026-07-22",
+  "close_date": "No closing date stated; use the deadlines of the open NSF programs (for example DMREF 2027-02-01, MRI window to 2027-01-29, MMN and CMMI AMDO anytime, CISE Future CoRe target 2027-02-04)",
+  "status": "open",
+  "membership_or_registration": "none beyond the underlying program",
+  "repo_match": "Area 4 and 3: the DCL's first priority is research that 'leverages AI-driven workflows through autonomous or semi-autonomous laboratories, such as process optimization and intelligent experimentation, from biology to chemistry to materials science'. The lab's self-driving alloy and LPBF work (Bayesian optimization of composition and process) is a direct match.",
+  "fit_reason": "Not a separate pot of money, but it signals NSF priority for exactly the lab's autonomous-materials-lab work and costs nothing to use: titling BYU's DMREF, MRI, MMN, CMMI or CPS proposals 'Genesis Mission:' aligns them with an agency-wide priority. A same-day NSF statement announced it together with the PCL Test Bed investment ($400 million over four years for 20 nodes).",
+  "confidence": "high (official DCL); how NSF programs weigh the prefix in review is not stated",
+  "found_via": "web search for NSF autonomous-laboratory funding",
+  "list": "outside",
+  "fit": 3,
+  "short_name": "NSF Dear Colleague Letter: AI-enabled scientific discovery through the Genesis Mission",
+  "who_short": "Whoever the underlying NSF program allows (mostly universities)",
+  "amount_short": "No new money; awardees can apply for NAIRR and Genesis platform resources",
+  "when_short": "No closing date; use the open NSF programs' deadlines",
+  "lab_areas": [
+   4,
+   3
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://www.nsf.gov/funding/opportunities/dcl-unleashing-new-age-ai-enabled-scientific-discovery-through",
+   "https://www.nsf.gov/news/statement-nsf-chief-staff-brian-stone-performing-duties-nsf-1"
+  ],
+  "checked": "2026-12-14",
+  "id": "L107",
+  "raw_ids": [
+   "E32"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "ASTRO America and FSU InSPIRE national 3D Printing Tech Challenge (annual; 2025 Actionable In-Situ Awareness, 2026 Distortion Prediction & Compensation in LPBF Inconel 718)",
+  "sponsor": "Applied Science & Technology Research Organization of America (ASTRO America, nonprofit) with Florida State University InSPIRE; no federal funder named",
+  "type": "prize",
+  "aggregator_url": "https://www.tctmagazine.com/astro-america-florida-state-university-inspire-launch-second-national-3d-printing-tech-challenge/",
+  "official_url": "https://inspire.fsu.edu/article/astro-america-fsu-inspire-launch-second-additive-manufacturing-tech-challenge",
+  "solicitation_number": "",
+  "prime": "Not stated (the 2026 call invited 'participants'; criteria include business strategy and market potential, which points at companies and software developers)",
+  "university_partner": "not stated",
+  "amount": "Selected participants will be awarded $1,000 to offset participation and travel costs; at least one license purchase of the winning software is anticipated; finalists demonstrate on industrial-scale systems",
+  "period": "2026 cycle: Participant Selection March 13, 2026; Evaluation Period March 16 - June 30, 2026; Tech Showcase & Winner Announcement July/August 2026",
+  "open_date": "2026 cycle announced at the MILAM Summit (early 2026; exact date not on the page read)",
+  "close_date": "2026-03-09 (RFP deadline, per trade press; not shown on the FSU page)",
+  "status": "recurring-closed",
+  "membership_or_registration": "application to the organizers (process not read)",
+  "repo_match": "Area 1: the 2025 topic (actionable in-situ awareness for metal AM quality control) matches the desktop LPBF's in-situ monitoring and closed-loop control; the 2026 topic (LPBF distortion prediction and compensation) matches the LPBF modeling side",
+  "fit_reason": "Topics track the lab's LPBF monitoring and modeling work and give a public benchmark on industrial machines, but the money is token ($1,000 plus a possible software license), eligibility is not stated, and the 2027 topic and dates are not announced.",
+  "confidence": "medium (organizer page and trade press; 2026 RFP deadline from trade press only; 2027 cycle unconfirmed)",
+  "found_via": "web search for additive manufacturing prize competitions",
+  "list": "sb_only",
+  "fit": 2,
+  "short_name": "ASTRO America and FSU InSPIRE 3D Printing Tech Challenge (in-situ monitoring for metal AM)",
+  "who_short": "Not stated; aimed at companies and software developers",
+  "amount_short": "$1,000 per selected participant, plus a likely license purchase of the winning software",
+  "when_short": "2026 call closed 2026-03-09; 2027 topic not announced",
+  "lab_areas": [
+   1
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://inspire.fsu.edu/article/astro-america-fsu-inspire-launch-second-additive-manufacturing-tech-challenge",
+   "https://www.tctmagazine.com/astro-america-florida-state-university-inspire-launch-second-national-3d-printing-tech-challenge/"
+  ],
+  "checked": "2026-12-14",
+  "id": "L108",
+  "raw_ids": [
+   "E33"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NSF Pathways to Enable Secure Open-Source Ecosystems (PESOSE), NSF 26-506 (replaces POSE, NSF 24-606)",
+  "sponsor": "U.S. National Science Foundation (joint: BIO, CISE, EDU, ENG, GEO, MPS, SBE and TIP directorates)",
+  "type": "grant",
+  "aggregator_url": "",
+  "official_url": "https://www.nsf.gov/funding/opportunities/pesose-pathways-enable-secure-open-source-ecosystems/nsf26-506/solicitation",
+  "solicitation_number": "NSF 26-506",
+  "prime": "IHEs, non-profit non-academic organizations, U.S.-based for-profit organizations including small businesses, state and local governments, Tribal Nations, and federal agencies/FFRDCs (with limits). One lead organization, others as subawardees; organizations ineligible to submit may not receive subawards. IHE PIs must be tenured/tenure-track, full-time research or teaching staff, or Open-Source Program Office leaders. No limit per organization or per PI.",
+  "university_partner": "allowed (BYU can lead, or a small business can lead with BYU as subawardee)",
+  "amount": "Track 1 (scoping and planning): maximum $300,000 per award for up to 1 year, approximately 30 awards; Track 2 (establishing and expanding an open-source ecosystem): maximum $1,500,000 for up to 2 years, approximately 10 awards; Track 3 (safety, security and privacy): maximum $1,500,000 for up to 2 years, approximately 10 awards. Anticipated Funding Amount $40,000,000; 40 to 60 awards.",
+  "period": "Track 1 up to 1 year; Tracks 2 and 3 up to 2 years",
+  "open_date": "2026-02-19 (solicitation posted)",
+  "close_date": "2027-03-02 (5 p.m. submitter's local time; first Tuesday in March annually, plus first Tuesday in September annually)",
+  "status": "open",
+  "membership_or_registration": "Research.gov or Grants.gov; SAM/UEI for non-university leads. Track 1 and Track 2 awardees must take part in the mandatory 'I-Corps for PESOSE' experiential activities.",
+  "repo_match": "Areas 1, 2 and 4: open-source tools named in the solicitation include software, hardware, ML models and data platforms. The lab's open desktop LPBF design, its cloud-lab and digital-twin software, and the public aerospace AM reference-parts catalog with CAD reconstructions are candidate open-source ecosystems; Track 1 pays to plan governance, licensing, community and sustainability.",
+  "fit_reason": "Directly funds turning open research products (hardware, software, datasets) into a governed open-source ecosystem, which is how the lab already publishes its LPBF, cloud-lab and reference-parts work; BYU or a small business can lead, Track 1 ($300,000) is a realistic first step, and the 2027-03-02 deadline is reachable. Reviewers will expect evidence of an outside developer and user community.",
+  "confidence": "high (official NSF solicitation and Grants.gov listing)",
+  "found_via": "Grants.gov API keyword sweep ('additive manufacturing'), after the old POSE page showed as archived",
+  "list": "sb_univ",
+  "fit": 4,
+  "short_name": "NSF Pathways to Enable Secure Open-Source Ecosystems (PESOSE, NSF 26-506; successor to POSE)",
+  "who_short": "Universities, nonprofits or U.S. companies including small businesses can lead; the other can be a subawardee",
+  "amount_short": "Track 1 up to $300K for 1 year; Track 2 up to $1.5M for 2 years",
+  "when_short": "2027-03-02, then the first Tuesday of each March and September",
+  "deadlines": [
+   {
+    "date": "2027-03-02",
+    "time": "17:00 local",
+    "what": "NSF PESOSE proposals (Track 1 and Track 2)"
+   }
+  ],
+  "lab_areas": [
+   4,
+   1,
+   2
+  ],
+  "in_437_short": "no",
+  "sources": [
+   "https://www.nsf.gov/funding/opportunities/pesose-pathways-enable-secure-open-source-ecosystems/nsf26-506/solicitation",
+   "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 361333)"
+  ],
+  "checked": "2026-12-14",
+  "id": "L109",
+  "raw_ids": [
+   "E35"
   ],
   "in_437": "no"
  }

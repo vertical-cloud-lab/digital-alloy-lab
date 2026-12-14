@@ -103,11 +103,11 @@ def deadline_table(leads):
             except ValueError:
                 continue
             if TODAY <= day <= HORIZON:
-                items.append((day, d.get("time", ""), lead, d["what"]))
-    items.sort(key=lambda t: (t[0], t[2]["fit"] * -1, t[2]["short_name"]))
+                items.append((day, d.get("time", ""), lead, d["what"], d.get("label", "")))
+    items.sort(key=lambda t: (t[0], -t[2]["fit"], t[2]["short_name"]))
     rows = ["| Date | Time | Lead | What is due | Fit |", "|---|---|---|---|---|"]
-    for day, time, lead, what in items:
-        rows.append(f"| {day.isoformat()} | {md_escape(time)} | {link(md_escape(lead['short_name']), lead['official_url'])} "
+    for day, time, lead, what, label in items:
+        rows.append(f"| {label or day.isoformat()} | {md_escape(time)} | {link(md_escape(lead['short_name']), lead['official_url'])} "
                     f"| {md_escape(what)} | {lead['fit']} |")
     return "\n".join(rows)
 
