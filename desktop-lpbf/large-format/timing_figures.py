@@ -25,16 +25,16 @@ import timing_model as tm  # noqa: E402
 
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 SERIES = [  # (machine id, legend label, color): fixed order, never cycled
-    ("array", "Fixed galvo array, one laser per 400 mm field", "#257de0"),
+    ("array", "Fixed galvo array sized to the part (16 lasers at 1 m, 36 at 2 m)", "#257de0"),
     ("gantry8", "Moving gantry, 8 heads (the concept)", "#f47230"),
     ("headxy4", "Roaming heads with local levelers, 4", "#00b894"),
     ("rotary8x2", "Rotary helical bed, 8 lasers, 2 stations", "#f2a600"),
     ("tiles2", "Step-and-repeat tiles, 2 lasers", "#ee7fac"),
-    ("lpded", "Laser powder DED, one head", "#008a17"),
-    ("wded", "Wire DED, one head", "#6a4ce2"),
+    ("lpded", "Laser powder DED, one 2-3 kW head", "#008a17"),
+    ("wded", "Wire arc DED, one torch", "#6a4ce2"),
 ]
 PARTS = [("ring", "Ring (adapter-ring-like)"), ("nozzle", "Channel-wall nozzle"),
-         ("truss", "Lattice frame, 3 % solid"), ("block", "Dense manifold, 25 % solid")]
+         ("truss", "Lattice frame, 3 % solid (no DED)"), ("block", "Dense manifold, 25 % solid")]
 
 
 def style(ax):
@@ -68,7 +68,8 @@ def fig_build_time(rows, mat="in"):
         style(ax)
         for mid, label, color in SERIES:
             pts = sorted((r["D_mm"], r["hours"]) for r in rows
-                         if r["material"] == mat and r["part"] == kind and r["machine"] == mid)
+                         if r["material"] == mat and r["part"] == kind and r["machine"] == mid
+                         and str(r.get("ded_applicable", "1")) not in ("0", "0.0"))
             if not pts:
                 continue
             x, y = zip(*pts)

@@ -409,7 +409,8 @@ def build(part, mat, m, V, nz, pix):
 
 
 def ded_time(part, mat, ded, V):
-    """DED: deposit the part plus a machining allowance on every surface; rate in kg/h."""
+    """DED: deposit the part plus a machining allowance on every surface; rate in cm3/h or kg/h.
+    Lattices and walls under about 1 mm are outside what DED can deposit, so those rows are flagged."""
     vol = part.solid_volume_mm3()
     if part.kind in ("ring", "nozzle"):
         # surface area ~ two faces of the wall
@@ -420,7 +421,10 @@ def ded_time(part, mat, ded, V):
         surf = vol * part.p_over_a
     extra = surf * ded["allowance_mm"]
     mass = (vol + extra) * V[f"{mat}.rho"] * 1e-6
-    hours = mass / ded[f"rate_{mat}_kg_h"]
+    if ded.get("rate_cm3_h"):
+        hours = (vol + extra) * 1e-3 / ded["rate_cm3_h"]   # a volume rate, the same for every alloy
+    else:
+        hours = mass / ded[f"rate_{mat}_kg_h"]
     return {"hours": hours, "deposited_kg": mass, "part_kg": vol * V[f"{mat}.rho"] * 1e-6,
             "buy_to_fly": (vol + extra) / vol}
 
@@ -464,7 +468,10 @@ def main():
                                  "hours": round(r["hours"], 3), "mass_kg": round(r["part_kg"], 3),
                                  "volume_cm3": round(part.solid_volume_mm3() / 1e3, 2),
                                  "deposited_kg": round(r["deposited_kg"], 3),
-                                 "buy_to_fly": round(r["buy_to_fly"], 3)})
+                                 "buy_to_fly": round(r["buy_to_fly"], 3),
+                                 # DED cannot deposit a fine lattice (walls over about 1 mm only)
+                                 "ded_applicable": int(kind != "truss"),
+                                 "rate_cm3_h": round(part.solid_volume_mm3() / 1e3 / r["hours"], 1)})
     keys = sorted({k for r in rows for k in r}, key=lambda k: (k not in ("material", "part", "D_mm", "machine", "label"), k))
     with open(OUT / f"builds{args.tag}.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=keys)

@@ -1,3 +1,3 @@
-id,label,allowance_mm,rate_al_kg_h,rate_ti_kg_h,rate_in_kg_h,source
-lpded,Laser powder DED (one head),1.0,0.5,0.8,1.5,placeholder estimates
-wded,Wire DED (laser or arc; one head),3.0,1.5,2.5,3.5,placeholder estimates
+id,label,allowance_mm,rate_cm3_h,rate_al_kg_h,rate_ti_kg_h,rate_in_kg_h,source
+lpded,Laser powder DED (one head),1.0,80,,,,"rate: NASA LP-DED 49 cm3/h at 2.0 kW and 82 cm3/h at 2.6 kW for thick walls, under 16 cm3/h for fine channel walls (Gradl and Mireles 2021, NASA; Gradl et al. 2021 https://doi.org/10.2514/6.2021-3236, via edison/hybrid-lpbf-ded); 0.5-1 kg/h of IN718 at 3 kW = 61-122 cm3/h (review https://www.mdpi.com/2075-4701/12/6/952); same volume rate assumed for every alloy (estimate). allowance: LP-DED geometric errors 0.1-0.43 mm, curved surfaces 0.79-1.08 mm (Piscopo 2024 https://doi.org/10.1016/j.precisioneng.2023.10.006)"
+wded,Wire arc DED (one torch),3.0,,1.5,1.0,2.0,"Ti-6Al-4V 0.8-1.1 kg/h in built parts (Williams et al. 2016 https://doi.org/10.1179/1743284715Y.0000000073), up to 2.5 kg/h with CMT; Al and IN718 rates are estimates; steel reaches 4-9 kg/h; electron-beam wire (Sciaky EBAM) claims 18 kg/h of Ti (vendor, https://www.engineering.com/sciakys-ebam-deposits-more-than-40-lb-of-titanium-hour/). allowance: estimate"
