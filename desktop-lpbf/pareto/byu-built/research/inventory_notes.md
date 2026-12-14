@@ -7,21 +7,29 @@ a photo, an arrival note, a count or a delivered order; plans, quotes and wish l
 - **S3, Class D extinguisher: $920 saved.** An Amerex B570 was ME-ordered 2026-01-28, arrived the next day and went
   down to CB 154 on 2026-02-04 (DAL 126); its wall mount is still open. NFPA 10's 75 ft travel distance covers the
   room. `fast-track/day0/safety-equipment.md` §3.4 still says "Unknown, no record seen": update it.
-- **S20, explosion-proof vacuum: $0 if its nameplate lists Group E.** A Nilfisk CFM 118EXP bought used at auction,
-  arrived 2026-04-01 (DAL 128, 139), with a conductive hose, wands, HEPA and main filters fitted by June (byu-vcl PR 80).
-  S20 and `safety-equipment.md` call it "the room's air-powered vacuum", but it is the electric Nilfisk ("Forgot we got
-  the Nilfisk and not the Prestivac"); the air line was requested before anyone noticed it needs none. Its listing
-  reads Class II Groups E*, F, G (extra equipment may be needed for Group E), so read the nameplate before $0.
+- **S20, explosion-proof vacuum: $0 if its nameplate lists Group E and Nilfisk approves AlSi10Mg.** A Nilfisk CFM
+  118EXP bought used at auction, arrived 2026-04-01 (DAL 128, 139), with a conductive hose, wands, HEPA and main
+  filters fitted by June (byu-vcl PR 80). S20 and `safety-equipment.md` call it "the room's air-powered vacuum", but
+  it is the electric Nilfisk ("Forgot we got the Nilfisk and not the Prestivac"); the air line was requested before
+  anyone noticed it needs none. Nilfisk's spec sheet reads Class II Groups "E \*, F, and G", where "\* Collection of
+  commercial alloys is subject to individual approval by our application engineer". So read the nameplate and get that
+  approval in writing before counting it at $0.
 - **MK-17b, MK-18a: the lab's Bambu H2D** (plus two A1 minis), already priced at $0 in the BOM.
 
+## Owned, counted at $0 only after a check (`owned=checked`)
+- G1: a second "very nice" regulator on the shelf is of unknown make (maybe the borrowed unit or an Amazon return).
+  It counts if it is a CGA-580 flowmeter regulator to at least 70 scfh; otherwise G1 is bought ($334).
+- S13/S14: two full-face P3 masks, both in atomizer use. Full-face P3 exceeds the half mask S13 calls for, so they
+  count if each LPBF operator is fit-tested on one and the label shows NIOSH P100; otherwise S13 and S14 are
+  bought ($131).
+
 ## Owned, but off-spec or tied to the atomizer (keep the BOM line)
-- G1/G1b: a Harris two-stage CGA-580 regulator, on the atomizer since late November, with no rotameter. A second
-  "very nice" regulator on the shelf is of unknown make (maybe the borrowed unit or an Amazon return).
+- G1/G1b: the atomizer's Harris two-stage CGA-580 regulator, on it since late November, with no rotameter.
 - G2/G2b: 5N argon cylinders in the room serve the atomizer. The College industrial hygienist ruled (DAL 143,
   2026-10-10) that no O2 monitor is needed with **at most two cylinders, not manifolded**. G2b's manifold, or a third
   cylinder, breaks that, so clear it with EHS before counting S4/S23 at $0.
-- S13/S14: two full-face P3 masks, both in atomizer use. S15: two ESD coats, not flame-resistant. S17: wrist straps and
-  mats, not a bonding cable. S16: boxes of gloves. S24: two pairs of leather heat gloves, rating not stated.
+- S15: two ESD coats, not flame-resistant. S17: wrist straps and mats, not a bonding cable. S16: boxes of gloves. S24:
+  two pairs of leather heat gloves, rating not stated.
 - S19: a 1.5 kg bottle of Class D powder (S19 wants a 50 lb pail), a plain broom and pan, and steel pails. S21: cabinets
   and glass jars, no double-wall sealed cabinet.
 - L10w: the atomizer's heat exchanger is part of its safety system, so the cooling study (PR 417) tees building water
