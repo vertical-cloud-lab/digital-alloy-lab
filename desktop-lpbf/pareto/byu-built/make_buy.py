@@ -122,10 +122,11 @@ BOUGHT = [
      "printed carriage; or a lead-screw stage", "stage_parts.csv A1/A2", (16, 26, 40), "make at BYU",
      "the recoater moves a blade at 10-100 mm/s with 6 um repeatability needed only along its travel; a rail and belt "
      "does it, and its firmware shares the piston's controller"),
-    ("TH1, TH2", "Piston stage, Thorlabs KMTS50E/M bundle", (1986, 1986), "BYU ball-screw stage: SFU1204, two 12 mm rods, "
-     "NEMA 17 with a 5:1 gearbox, a home switch", "stage_parts.csv B", (18, 30, 45), "make at BYU",
-     "the worst load is 33 N (T3, bed-recoater run), a 12 mm ball screw carries hundreds of N; 20 um layers are 1/250 of "
-     "a turn of a 5 mm lead, the stage only goes down between layers so backlash is taken up by the load"),
+    ("TH1, TH2", "Piston stage, Thorlabs KMTS50E/M bundle", (1986, 1986), "BYU ball-screw stage: SFU1204 on two MGN12H "
+     "rails, NEMA 17 with a 5:1 gearbox, a home switch", "stage_parts.csv B", (18, 30, 45), "make at BYU",
+     "the worst load is 33 N (T3, bed-recoater run), a 12 mm ball screw carries hundreds of N; a 30 um layer is 7.8 full "
+     "steps through the gearbox on the 4 mm lead, and the stage only goes down between layers, so the load takes up "
+     "the backlash (checks.md)"),
     ("E4", "Scan-head frame, 80/20 cut and tapped by 80/20", (1000, 1500), "uncut 80/20 sticks, cut on the shop's saw and "
      "end-tapped at BYU", "stage_parts.csv C", (6, 10, 16), "buy (80/20 cuts it)",
      "BYU could cut the same sections (square within 0.2 mm on a cold saw with a stop, so the frame's FEA holds), but "

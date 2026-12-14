@@ -19,7 +19,7 @@ field evaluation and the chiller's circuit. Prose rounds prices to $500; tables 
 - **The front's knee machine, built this way, drops from about $54,000 of purchases to about $38,500**, for about 180
   more student-hours. Owned equipment, BYU's tax exemption, the stages built at BYU and the pieces made at BYU save
   the most.
-- **The students' hours set the date.** Two students at 20 h a week are busy for 98-100 % of their hours until first
+- **The students' hours set the date.** Two students at 20 h a week are busy for 97-100 % of their hours until first
   print, 17.4-19.7 weeks away. A third student saves 3-4 weeks.
 
 | | B: best under $35,000 | K: knee under $35,000 | C: cheapest that prints E8 bars |
@@ -37,8 +37,8 @@ field evaluation and the chiller's circuit. Prose rounds prices to $500; tables 
 | Safety gate | pass, strict and optimistic | pass, strict and optimistic | pass, strict and optimistic |
 | Bill | [`bom/byu-L1v2-…`](bom/byu-L1v2-loop-box-d40-recipe47-g4b-d508-byu_belt-byu_screw-pinode-byu_shop-C.md) | [`bom/byu-L1b-…-d40-…`](bom/byu-L1b-chiller-box-d40-recipe47-g3-d508-byu_belt-byu_screw-pinode-byu_shop-C.md) | [`bom/byu-L1b-…-d40_then_t3-…`](bom/byu-L1b-chiller-box-d40_then_t3-byu_shop-bo-g3-d100-byu_belt-byu_screw-opta-byu_shop-C.md) |
 
-All three build the recoater and piston stages at BYU, have students and the ME Prototyping Lab make most pieces,
-and keep the vacuum pump.
+All three build the recoater and piston stages at BYU, have students and the ME Prototyping Lab make the machined
+pieces (the flat pieces go to laser cutters), and keep the vacuum pump.
 
 - **B** has the most function under $35,000, but rests on an as-is import. The front puts the chance that the laser
   arrives dead at one in four, and its $4,500 would be lost.

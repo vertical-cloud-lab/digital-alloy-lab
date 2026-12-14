@@ -51,8 +51,8 @@ Labor counts in hours and weeks, not dollars.
    | Safety gate | pass (strict and optimistic) | pass | pass |
    | Bill | [`bom/byu-L1v2-…`](bom/byu-L1v2-loop-box-d40-recipe47-g4b-d508-byu_belt-byu_screw-pinode-byu_shop-C.md) | [`bom/byu-L1b-…-d40-…`](bom/byu-L1b-chiller-box-d40-recipe47-g3-d508-byu_belt-byu_screw-pinode-byu_shop-C.md) | [`bom/byu-L1b-…-d40_then_t3-…`](bom/byu-L1b-chiller-box-d40_then_t3-byu_shop-bo-g3-d100-byu_belt-byu_screw-opta-byu_shop-C.md) |
 
-   All three build the recoater and piston stages at BYU, have students and the ME Prototyping Lab make the made
-   pieces, and keep the vacuum pump.
+   All three build the recoater and piston stages at BYU, have students and the ME Prototyping Lab make the machined
+   pieces (18 of C's 21, 9 of B's and K's 12; the flat pieces go to laser cutters), and keep the vacuum pump.
 
    - **B** is the highest function under $35,000. Its twin with the Opta I/O node is $500 cheaper and 0.6 weeks
      slower. The next design up in function (0.789, a steel portal frame) is about $350 over. B rests on the as-is
@@ -127,7 +127,7 @@ Labor counts in hours and weeks, not dollars.
    - **7.4-8.1 weeks** at the low end: a graduate student, full days over the break;
    - **43-49 weeks** at the high end: 15 h a week, nothing in the break, the used laser's risk weeks.
 
-   **The students' hours set the pace, not any one part.** Until first print the two students are busy for 98-100 %
+   **The students' hours set the pace, not any one part.** Until first print the two students are busy for 97-100 %
    of their hours, so the weeks follow the total hours. In the semester the pair works about 40 h a week, so every
    40 h that BYU's choices add costs about a week. Weeks to first print (expected) by crew and each student's hours
    a week in the semester:
@@ -393,7 +393,7 @@ The answer leans on these, and each moves a design across the line:
 
   | Variable | Levels |
   |---|---|
-  | `recoater` | Zaber, BYU belt, BYU screw, MISUMI LX |
+  | `recoater` | Zaber, BYU belt, MISUMI LX; also BYU screw, priced but not searched (it costs more than the belt stage and takes more hours, and the front's score doesn't count its finer steps) |
   | `piston` (added levels) | BYU screw, MISUMI LX |
   | `frame_src` | cut by 80/20, cut at BYU |
   | `heater` | LulzBot, generic |
@@ -413,8 +413,9 @@ The answer leans on these, and each moves a design across the line:
     - the four planned lasers;
     - every bed, gas, powder, frame, window and circuit level;
     - both handling levels, with and without the pump.
-  - Phase 2 takes 55 skeletons and schedules every choice of recoater, piston, I/O node, made-parts route and T3
-    route on student hours: 3,060 designs. The skeletons are the phase-1 front, the 10 cheapest E8 designs, and
+  - Phase 2 takes 55 skeletons and schedules every searched choice of recoater (Zaber, BYU belt, MISUMI LX),
+    piston (Thorlabs, BYU screw, MISUMI LX), I/O node, made-parts route and T3 route on student hours: 3,060
+    designs. The skeletons are the phase-1 front, the 10 cheapest E8 designs, and
     each laser's best and cheapest.
   - The picks:
     - **best**: highest function at or under $35,000, ties to fewer weeks;
@@ -462,7 +463,7 @@ The answer leans on these, and each moves a design across the line:
 
   A last rerun found that the schedule broke ties between tasks of equal priority in an order that changed from
   run to run (a Python set's). It now keeps the network's own order, so every rerun gives the same numbers. The
-  fix moved low-end weeks and hours in 37 of the 3,060 designs, by at most 0.1 week and 2 h, and none of the picks'
+  fix moved low-end weeks or hours in 47 of the 3,060 designs, by at most 0.1 week and 2 h, and none of the picks'
   or robust designs' numbers.
 - **Left out, with the reason:**
   - the used YLR-400 (its listing ended), the new YLR-400 and the other lasers outside the four now planned;
