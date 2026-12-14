@@ -1,7 +1,6 @@
 {
  "inputs": {
   "r_outer_m": 1.2,
-  "arm_f1_hz": 40.0,
   "v_table_mm_s": 100.0,
   "enc_grad_arcsec": 1.0,
   "enc_mapped_um": 1.0,
@@ -11,7 +10,6 @@
  },
  "sources": {
   "r_outer_m": "concept_cad.py: the annulus runs from r = 0.5 to 1.2 m",
-  "arm_f1_hz": "estimate: a steel box arm cantilevered about 1.2 m from the central post, carrying two heads; taken in the same class as the 0.6 m portal (39 Hz in out/motion/gantry_modal.md); not modeled",
   "v_table_mm_s": "machines.csv (rotary8): the doser's 100 mm/s sets the fastest rim speed; lasing-limited layers turn slower",
   "enc_grad_arcsec": "HEIDENHAIN ERA 8000 steel scale tape for outer mounting: accuracy of graduation +-4.7 to +-0.9 arc seconds for diameters of 458.11 mm to 3,000 mm (brochure 'Modular Angle Encoders with Scale Drum or Scale Tape', 2022, https://www.heidenhain.us/wp-content/uploads/2022/08/PR_Modular_Angle_Encoders_Scale_Drum_Tape_ID1371806_en.pdf); +-1 arc second at about 2.4 m is an estimate between those",
   "enc_mapped_um": "estimate: residual at the rim after mapping the encoder against fiducials on the table",
@@ -22,14 +20,14 @@
  "results": [
   {
    "terms": {
-    "floor vibration": 20.57,
+    "floor vibration": 8.28,
     "galvo repeatability": 0.22,
     "galvo thermal drift": 1.88,
     "galvo long-term drift": 8.66,
     "plate growth": 7.51,
     "on-the-fly timing": 0.58,
-    "table angle (encoder)": 1.34,
-    "bearing runout": 1.15,
+    "table angle (encoder)": 3.36,
+    "bearing runout": 3.51,
     "table and arm growth": 0.8
    },
    "kinds": {
@@ -43,21 +41,21 @@
     "bearing runout": "static",
     "table and arm growth": "slow"
    },
-   "one_sigma_um": 23.71,
-   "mismatch_2sigma_um": 67.1,
-   "f1_hz": 40.0,
+   "one_sigma_um": 15.1,
+   "mismatch_2sigma_um": 42.7,
+   "f1_hz": 53.9,
    "id": "R0",
-   "label": "Rotary bed, conditioned, encoder and bearing not mapped, calibrated once per build",
+   "label": "Rotary bed, arms cantilevered from a central post, conditioned, encoder and bearing not mapped, calibrated once per build",
    "quiet": {
     "terms": {
-     "floor vibration": 5.14,
+     "floor vibration": 2.07,
      "galvo repeatability": 0.22,
      "galvo thermal drift": 1.88,
      "galvo long-term drift": 8.66,
      "plate growth": 7.51,
      "on-the-fly timing": 0.58,
-     "table angle (encoder)": 1.34,
-     "bearing runout": 1.15,
+     "table angle (encoder)": 3.36,
+     "bearing runout": 3.51,
      "table and arm growth": 0.8
     },
     "kinds": {
@@ -71,14 +69,14 @@
      "bearing runout": "static",
      "table and arm growth": "slow"
     },
-    "one_sigma_um": 12.86,
-    "mismatch_2sigma_um": 36.4,
-    "f1_hz": 40.0
+    "one_sigma_um": 12.8,
+    "mismatch_2sigma_um": 36.2,
+    "f1_hz": 53.9
    }
   },
   {
    "terms": {
-    "floor vibration": 20.57,
+    "floor vibration": 8.28,
     "galvo repeatability": 0.22,
     "galvo thermal drift": 0.16,
     "galvo long-term drift": 0.09,
@@ -101,14 +99,14 @@
     "bearing runout": "static",
     "table and arm growth": "slow"
    },
-   "one_sigma_um": 20.97,
-   "mismatch_2sigma_um": 59.3,
-   "f1_hz": 40.0,
+   "one_sigma_um": 9.23,
+   "mismatch_2sigma_um": 26.1,
+   "f1_hz": 53.9,
    "id": "R1",
    "label": "R0 with a fiducial fix on table marks every revolution (every 5 min at most), encoder and bearing mapped",
    "quiet": {
     "terms": {
-     "floor vibration": 5.14,
+     "floor vibration": 2.07,
      "galvo repeatability": 0.22,
      "galvo thermal drift": 0.16,
      "galvo long-term drift": 0.09,
@@ -131,27 +129,70 @@
      "bearing runout": "static",
      "table and arm growth": "slow"
     },
-    "one_sigma_um": 6.56,
-    "mismatch_2sigma_um": 18.6,
-    "f1_hz": 40.0
+    "one_sigma_um": 4.58,
+    "mismatch_2sigma_um": 12.9,
+    "f1_hz": 53.9
    }
-  }
- ],
- "arm_mode_sensitivity_R1": [
-  {
-   "arm_f1_hz": 20,
-   "office": 117.0,
-   "quiet": 31.3
   },
   {
-   "arm_f1_hz": 40,
-   "office": 59.3,
-   "quiet": 18.6
-  },
-  {
-   "arm_f1_hz": 80,
-   "office": 31.0,
-   "quiet": 13.6
+   "terms": {
+    "floor vibration": 1.32,
+    "galvo repeatability": 0.22,
+    "galvo thermal drift": 0.16,
+    "galvo long-term drift": 0.09,
+    "plate growth": 1.5,
+    "fiducial fix": 3.0,
+    "on-the-fly timing": 0.58,
+    "table angle (encoder)": 1.0,
+    "bearing runout": 2.0,
+    "table and arm growth": 0.07
+   },
+   "kinds": {
+    "floor vibration": "fast",
+    "galvo repeatability": "fast",
+    "galvo thermal drift": "slow",
+    "galvo long-term drift": "slow",
+    "plate growth": "slow",
+    "fiducial fix": "fiducial",
+    "on-the-fly timing": "fast",
+    "table angle (encoder)": "static",
+    "bearing runout": "static",
+    "table and arm growth": "slow"
+   },
+   "one_sigma_um": 4.29,
+   "mismatch_2sigma_um": 12.1,
+   "f1_hz": 139.0,
+   "id": "R2",
+   "label": "R1 with each arm also resting on a column outside the annulus",
+   "quiet": {
+    "terms": {
+     "floor vibration": 0.33,
+     "galvo repeatability": 0.22,
+     "galvo thermal drift": 0.16,
+     "galvo long-term drift": 0.09,
+     "plate growth": 1.5,
+     "fiducial fix": 3.0,
+     "on-the-fly timing": 0.58,
+     "table angle (encoder)": 1.0,
+     "bearing runout": 2.0,
+     "table and arm growth": 0.07
+    },
+    "kinds": {
+     "floor vibration": "fast",
+     "galvo repeatability": "fast",
+     "galvo thermal drift": "slow",
+     "galvo long-term drift": "slow",
+     "plate growth": "slow",
+     "fiducial fix": "fiducial",
+     "on-the-fly timing": "fast",
+     "table angle (encoder)": "static",
+     "bearing runout": "static",
+     "table and arm growth": "slow"
+    },
+    "one_sigma_um": 4.1,
+    "mismatch_2sigma_um": 11.6,
+    "f1_hz": 139.0
+   }
   }
  ]
 }
