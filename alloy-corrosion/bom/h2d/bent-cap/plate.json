@@ -1,0 +1,240 @@
+{
+ "made_by": "make_h2d_bentcap.py",
+ "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264 (Ben, 2026-12-14)",
+ "part": "copper/cad/electrode_cap_bent90.stl (ref_b19_cap.py)",
+ "measured_legs_mm": {
+  "tip": 16.0,
+  "wire": 6.7
+ },
+ "pieces": 2,
+ "layout": {
+  "min_gap_mm": 7.0,
+  "closest_pair": [
+   "P01_cap_bent90_1",
+   "P01_cap_bent90_2"
+  ],
+  "layout_extent_mm": [
+   146.0,
+   146.0,
+   209.0,
+   174.0
+  ],
+  "footprint_area_cm2": 12.3
+ },
+ "placements": [
+  {
+   "name": "P01_cap_bent90_1",
+   "centre_xy": [
+    160,
+    160
+   ],
+   "footprint_mm": [
+    27.97,
+    27.99
+   ],
+   "height_mm": 15.37
+  },
+  {
+   "name": "P01_cap_bent90_2",
+   "centre_xy": [
+    195,
+    160
+   ],
+   "footprint_mm": [
+    27.97,
+    27.99
+   ],
+   "height_mm": 15.37
+  }
+ ],
+ "slices": {
+  "0.2": {
+   "file": "h2d-bent-cap-0.2.gcode.3mf",
+   "project": "h2d-bent-cap-0.2.3mf",
+   "machine": "Bambu Lab H2D 0.2 nozzle",
+   "process": "0.10mm Standard @BBL H2D 0.2 nozzle",
+   "filament": "Bambu PETG Basic @BBL H2D 0.2 nozzle",
+   "slicer_version": "02.09.01.70",
+   "time_min": 292.1,
+   "filament_g": 16.08,
+   "nozzle": "left",
+   "nozzle_mm": [
+    0.2,
+    0.2
+   ],
+   "layer_height_mm": 0.1,
+   "support": {
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2"
+   },
+   "bed": "Textured PEI Plate",
+   "nozzle_temp_C": 250,
+   "bed_temp_C": 70,
+   "pause_count": 0,
+   "slot": [
+    {
+     "part": "P01_cap_bent90_1",
+     "axis_xy": [
+      160,
+      160
+     ],
+     "floors": {
+      "seat": {
+       "probe_x_in_cap": -3.3,
+       "cad_z": 11.0,
+       "top_layer_z": 11.0,
+       "off_mm": 0.0
+      },
+      "drop": {
+       "probe_x_in_cap": -5.35,
+       "cad_z": 10.5,
+       "top_layer_z": 10.5,
+       "off_mm": 0.0
+      },
+      "bend relief": {
+       "probe_x_in_cap": -1.85,
+       "cad_z": 9.5,
+       "top_layer_z": 9.5,
+       "off_mm": 0.0
+      }
+     },
+     "segments_inside_slot_above_seat": {
+      "model": 0,
+      "support": 0
+     },
+     "supports_max_z": 7.1
+    },
+    {
+     "part": "P01_cap_bent90_2",
+     "axis_xy": [
+      195,
+      160
+     ],
+     "floors": {
+      "seat": {
+       "probe_x_in_cap": -3.3,
+       "cad_z": 11.0,
+       "top_layer_z": 11.0,
+       "off_mm": 0.0
+      },
+      "drop": {
+       "probe_x_in_cap": -5.35,
+       "cad_z": 10.5,
+       "top_layer_z": 10.5,
+       "off_mm": 0.0
+      },
+      "bend relief": {
+       "probe_x_in_cap": -1.85,
+       "cad_z": 9.5,
+       "top_layer_z": 9.5,
+       "off_mm": 0.0
+      }
+     },
+     "segments_inside_slot_above_seat": {
+      "model": 0,
+      "support": 0
+     },
+     "supports_max_z": 7.1
+    }
+   ]
+  },
+  "0.4": {
+   "file": "h2d-bent-cap-0.4.gcode.3mf",
+   "project": "h2d-bent-cap-0.4.3mf",
+   "machine": "Bambu Lab H2D 0.4 nozzle",
+   "process": "0.12mm Fine @BBL H2D",
+   "filament": "Bambu PETG Basic @BBL H2D 0.4 nozzle",
+   "slicer_version": "02.09.01.70",
+   "time_min": 150.9,
+   "filament_g": 15.52,
+   "nozzle": "left",
+   "nozzle_mm": [
+    0.4,
+    0.4
+   ],
+   "layer_height_mm": 0.12,
+   "support": {
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "30",
+    "support_on_build_plate_only": "0",
+    "support_top_z_distance": "0.2",
+    "support_bottom_z_distance": "0.2"
+   },
+   "bed": "Textured PEI Plate",
+   "nozzle_temp_C": 250,
+   "bed_temp_C": 70,
+   "pause_count": 0,
+   "slot": [
+    {
+     "part": "P01_cap_bent90_1",
+     "axis_xy": [
+      160,
+      160
+     ],
+     "floors": {
+      "seat": {
+       "probe_x_in_cap": -3.3,
+       "cad_z": 11.0,
+       "top_layer_z": 10.88,
+       "off_mm": -0.12
+      },
+      "drop": {
+       "probe_x_in_cap": -5.35,
+       "cad_z": 10.5,
+       "top_layer_z": 10.52,
+       "off_mm": 0.02
+      },
+      "bend relief": {
+       "probe_x_in_cap": -1.85,
+       "cad_z": 9.5,
+       "top_layer_z": 9.56,
+       "off_mm": 0.06
+      }
+     },
+     "segments_inside_slot_above_seat": {
+      "model": 0,
+      "support": 0
+     },
+     "supports_max_z": 7.04
+    },
+    {
+     "part": "P01_cap_bent90_2",
+     "axis_xy": [
+      195,
+      160
+     ],
+     "floors": {
+      "seat": {
+       "probe_x_in_cap": -3.3,
+       "cad_z": 11.0,
+       "top_layer_z": 10.88,
+       "off_mm": -0.12
+      },
+      "drop": {
+       "probe_x_in_cap": -5.35,
+       "cad_z": 10.5,
+       "top_layer_z": 10.52,
+       "off_mm": 0.02
+      },
+      "bend relief": {
+       "probe_x_in_cap": -1.85,
+       "cad_z": 9.5,
+       "top_layer_z": 9.56,
+       "off_mm": 0.06
+      }
+     },
+     "segments_inside_slot_above_seat": {
+      "model": 0,
+      "support": 0
+     },
+     "supports_max_z": 7.04
+    }
+   ]
+  }
+ }
+}
