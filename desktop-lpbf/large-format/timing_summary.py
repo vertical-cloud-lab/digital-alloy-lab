@@ -96,6 +96,37 @@ def main():
               "see largest-lpbf-parts/README.md. The model's hours are for 80 um layers at 1 kW with no supports, so "
               "they are a lower bound; compare set-ups with each other, not with the fit."]
     (T / "summary.md").write_text("\n".join(lines) + "\n")
+    # compact tables for the README
+    cols = [("array", "fixed array"), ("gantry8", "gantry, 8 heads"), ("gantry2x4", "gantry train, 2 x 4"),
+            ("headxy4", "roaming heads, 4"), ("rotary8", "rotary bed, 8"), ("lpded", "LP-DED, 1 head"),
+            ("wded", "wire arc DED, 1 torch")]
+    rd = ["| IN718 part | solid (L) | real builds, PR 444 fit | " + " | ".join(c for _, c in cols) + " |",
+          "|---|---|---|" + "---|" * len(cols)]
+    for part in ("ring", "nozzle", "truss", "block"):
+        for D in (1000, 2000):
+            r0 = b100.get(("array", "in", part, D))
+            vol = f(r0, "volume_cm3")
+            t_fit = 10 ** fb["intercept_log10_h"] * vol ** fb["slope"]
+            cells = []
+            for mid, _ in cols:
+                r = b100.get((mid, "in", part, D))
+                if r is None:
+                    cells.append("-")
+                elif mid in ("lpded", "wded") and str(r.get("ded_applicable", "1")).lower() in ("0", "false", "no"):
+                    cells.append("n/a")
+                else:
+                    n = f(r, "n_lasers")
+                    lz = f" ({n:.0f} lasers)" if mid == "array" else ""
+                    cells.append(f"{f(r, 'hours'):,.0f} h{lz}")
+            rd.append(f"| {part}, {D / 1000:g} m | {vol / 1000:,.0f} | {t_fit:,.0f} h | " + " | ".join(cells) + " |")
+    rs = ["| IN718 part | set-up | lasers | powder share at 50 / 100 / 200 mm/s | build time at 50 / 100 / 200 mm/s |",
+          "|---|---|---|---|---|"]
+    for e in data["spread"]:
+        r = b100.get((e["machine"], "in", e["part"], e["D_mm"]))
+        rs.append(f"| {e['part']}, {e['D_mm'] / 1000:g} m | {e['machine']} | {f(r, 'n_lasers'):.0f} | " +
+                  " / ".join(f"{100 * x:.0f} %" for x in e["powder_share"]) + " | " +
+                  " / ".join(f"{h:,.0f} h" for h in e["hours"]) + " |")
+    (T / "summary_readme.md").write_text("\n".join(rd) + "\n\n" + "\n".join(rs) + "\n")
     json.dump(data, open(T / "summary.json", "w"), indent=1)
     print("\n".join(lines))
 
