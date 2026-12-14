@@ -282,6 +282,29 @@ ends as a link that a person clicks, and the PR opens under their name.
   commit, no artifact). If it's unset or the push is denied, say so and stop. It doesn't expire;
   it's revoked by deleting it under the fork's Settings → Deploy keys.
 
+## The aerospace reference-parts repo (`AERO_PARTS_DEPLOY_KEY`)
+
+[`vertical-cloud-lab/aerospace-am-reference-parts`](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts)
+is public. It holds the catalog of real aerospace AM parts and their CAD reconstructions (issue 430). It was split
+out of PR 431 because its meshes are about 600 MB. `AERO_PARTS_DEPLOY_KEY` (job env) is an SSH deploy key with
+write access to that repo and nothing else. Ping PR 431 or issue 430 for work on it.
+
+```
+(umask 077 && printf '%s
+' "$AERO_PARTS_DEPLOY_KEY" > /tmp/aero_key)
+export GIT_SSH_COMMAND="ssh -i /tmp/aero_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+git clone git@github.com:vertical-cloud-lab/aerospace-am-reference-parts.git /tmp/aero
+```
+
+- **Pushing:** push to `main` directly, and pull with rebase first. A ruleset blocks force-pushes and deleting
+  `main`.
+- **Commit messages:** say which DAL issue or PR the work came from.
+- **What the key can't do:** a deploy key only speaks git, so it can't open PRs or post comments. Report in this
+  repo's thread, with links to the new commits.
+- **This repo's rules apply there too:** use only public information, US spelling, and the image-license rule in
+  its README. Keep meshes under 50 MB each.
+- **Never echo the key.** Write it only to a `0600` file under `/tmp`. If the push is denied, say so and stop.
+
 ## YouTube uploads
 
 `YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` (repo secret, job env in `claude.yml`) is a base64
