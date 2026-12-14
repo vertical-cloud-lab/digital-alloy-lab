@@ -229,8 +229,10 @@ cracking decide which alloys work at size. Time, powder and gas decide the cost.
 | 65 %-scale RS-25 nozzle with channels | laser DED | Ø1.52 x 1.78 m | not stated | 90 days of deposition | under 16 cm³/h for the channel walls | [NASA AMUG slides, 2023](https://ntrs.nasa.gov/api/citations/20230003675/downloads/AMUG%20-%20Rocket%20Engine%20Successes%20and%20Failures_March%202023.pdf), [NTRS, 2021](https://ntrs.nasa.gov/api/citations/20210018424/downloads/AIAA_Process-Dev-Hotfire_NASA%20HR-1_2021.pdf) |
 | Panama chock, AML3D | WAAM | not stated | 1,450 kg | 280 h | 5.2 kg/h (computed) | [InDaily, 2021](https://www.indailysa.com.au/news/business/2021/09/16/worlds-largest-3d-printed-deck-fitting-declared-shipshape) |
 
-`comparators.csv` has 16 rows, including RAMLAB's 400 kg WAAMpeller, Lockheed's 1.17 m electron-beam titanium dome,
-Naval Group's 300 kg hollow blade, its 2.5 m, 1 t five-blade propeller and a Titomic cold-spray part.
+`comparators.csv` has 16 rows. They include RAMLAB's 1,350 mm, 400 kg WAAMpeller prototype, Lockheed Martin's
+1.16 m electron-beam titanium tank domes and Naval Group's 300 kg hollow blade, printed in under 100 h. They also
+include Naval Group's 2.5 m propeller of five 200 kg blades and Titomic's 130 kg cold-spray barrel segment, sprayed
+in about 34 h.
 
 - **Rate by mass:** large LPBF builds ran at 0.12-1.0 kg/h. The LPBF-XXL ran at 2.4-5.2 kg/h. Large WAAM and laser
   DED parts ran at 1.5-5.2 kg/h, averaged over the whole build (all computed from the table and `parts.csv`). So
@@ -266,7 +268,8 @@ Naval Group's 300 kg hollow blade, its 2.5 m, 1 t five-blade propeller and a Tit
 - **Second check:** these were re-read on their pages on 2026-12-14:
   - the top-10 rows;
   - the Sintavia, GE, Falcontech and LPBF-XXL figures;
-  - every other part named in this README;
+  - every other part named in this README, except the Saab and Divergent fuselage, whose page blocks both the runner
+    and the Pi tunnel;
   - the sources behind the scaling, limits and comparison sections.
 
   That check corrected several figures and some wording, and dropped two numbers it could not find in their
