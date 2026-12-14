@@ -1,0 +1,233 @@
+{
+ "best": {
+  "design": {
+   "laser": "L1v2",
+   "cooling": "loop",
+   "chamber": "box",
+   "bed": "d40",
+   "t3_route": "na",
+   "t3_gas": "na",
+   "d40_gas": "recipe47",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g4b",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d508",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "pinode",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.7798017555985999,
+  "safety": true,
+  "purchases": [
+   28077.577480481486,
+   34803.525508203704,
+   45323.673535925926
+  ],
+  "facility": [
+   3410.0,
+   8140.000000000001,
+   25520.0
+  ],
+  "weeks": [
+   7.925,
+   18.775,
+   45.875
+  ],
+  "hours": [
+   384.54249999999996,
+   674.6537500000001,
+   1203.7
+  ],
+  "split": {
+   "assembly": 331.29,
+   "cabinet": 110.97000000000001,
+   "machining": 106.0,
+   "orders, redraws, paperwork": 58.893750000000004,
+   "BYU builds": 67.5
+  },
+  "date": [
+   "2027-02-15",
+   "2027-04-30",
+   "2027-11-08"
+  ],
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+  ]
+ },
+ "cheapest_e8": {
+  "design": {
+   "laser": "L1b",
+   "cooling": "chiller",
+   "chamber": "box",
+   "bed": "d40_then_t3",
+   "t3_route": "byu_shop",
+   "t3_gas": "bo",
+   "d40_gas": "na",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g3",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d100",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "opta",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.8439461148511174,
+  "safety": true,
+  "purchases": [
+   29625.036900000003,
+   36878.209747500005,
+   47925.58259499999
+  ],
+  "facility": [
+   3960.0,
+   9515.0,
+   27720.0
+  ],
+  "weeks": [
+   8.675,
+   21.075,
+   52.125
+  ],
+  "hours": [
+   442.5875,
+   781.25125,
+   1404.8
+  ],
+  "split": {
+   "assembly": 380.43,
+   "cabinet": 136.21500000000003,
+   "BYU builds": 67.5,
+   "machining": 150.7,
+   "orders, redraws, paperwork": 46.40625
+  },
+  "date": [
+   "2027-02-19",
+   "2027-05-18",
+   "2027-12-21"
+  ],
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+  ]
+ },
+ "knee": {
+  "design": {
+   "laser": "L1b",
+   "cooling": "chiller",
+   "chamber": "box",
+   "bed": "d40",
+   "t3_route": "na",
+   "t3_gas": "na",
+   "d40_gas": "recipe47",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g3",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d508",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "pinode",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.6952207018098666,
+  "safety": true,
+  "purchases": [
+   27328.352480481488,
+   33990.2130082037,
+   44446.27353592593
+  ],
+  "facility": [
+   3960.0,
+   9515.0,
+   27720.0
+  ],
+  "weeks": [
+   7.925,
+   18.525,
+   45.875
+  ],
+  "hours": [
+   381.0925,
+   668.57875,
+   1193.5
+  ],
+  "split": {
+   "assembly": 331.29,
+   "cabinet": 110.97000000000001,
+   "machining": 106.0,
+   "orders, redraws, paperwork": 52.81875,
+   "BYU builds": 67.5
+  },
+  "date": [
+   "2027-02-15",
+   "2027-04-29",
+   "2027-11-08"
+  ],
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+  ]
+ }
+}

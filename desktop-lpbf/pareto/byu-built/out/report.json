@@ -1,0 +1,1007 @@
+{
+ "best": {
+  "slug": "byu-L1v2-loop-box-d40-recipe47-g4b-d508-byu_belt-byu_screw-pinode-byu_shop-C",
+  "design": {
+   "laser": "L1v2",
+   "cooling": "loop",
+   "chamber": "box",
+   "bed": "d40",
+   "t3_route": "na",
+   "t3_gas": "na",
+   "d40_gas": "recipe47",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g4b",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d508",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "pinode",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.7798017555985999,
+  "safety": true,
+  "safety_if_confirmed": true,
+  "purchases": [
+   28077.577480481486,
+   34803.525508203704,
+   45323.673535925926
+  ],
+  "facility": [
+   3410.0,
+   8140.000000000001,
+   25520.0
+  ],
+  "hours": [
+   384.5425,
+   674.6537500000001,
+   1203.7
+  ],
+  "split": {
+   "orders, redraws, paperwork": 58.893750000000004,
+   "assembly": 331.29,
+   "machining": 106.0,
+   "cabinet": 110.97000000000001,
+   "BYU builds": 67.5
+  },
+  "weeks": [
+   7.925,
+   18.775,
+   45.875
+  ],
+  "date": [
+   "2027-02-15",
+   "2027-04-30",
+   "2027-11-08"
+  ],
+  "milestone": "FT-1 FIRST COUPONS",
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+  ],
+  "rows": [
+   [
+    "Bought parts (listing prices)",
+    22900.050000000007,
+    27345.989999999998,
+    31791.93,
+    "lines below"
+   ],
+   [
+    "Freight inside listing prices (not taxed)",
+    1319.53,
+    1569.53,
+    1819.53,
+    "lasers' and scan head's freight"
+   ],
+   [
+    "Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; 4 vendors)",
+    1228.1399999999999,
+    1268.1399999999999,
+    1328.1399999999999,
+    "outsourced-parts/out/best.csv quotes, shipping allowance"
+   ],
+   [
+    "Filament: 1 kg PC, 1 kg PETG",
+    40.98,
+    48.980000000000004,
+    56.980000000000004,
+    "lean/prices.csv"
+   ],
+   [
+    "Argon refills and cylinder rental",
+    399.38718518518516,
+    1401.4639629629628,
+    2403.5407407407406,
+    "lean_cost.argon_powder() at 27 L/min, x 1.75 for the nozzle's flow: 44-161 std m3"
+   ],
+   [
+    "AlSi10Mg powder",
+    70.0,
+    132.0,
+    194.0,
+    "280-645 g for commissioning and 1 builds"
+   ],
+   [
+    "Powder's hazmat freight (not taxed)",
+    50.0,
+    100.0,
+    150.0,
+    "estimate"
+   ],
+   [
+    "Consumables",
+    100.0,
+    200.0,
+    300.0,
+    "estimate"
+   ],
+   [
+    "Shipping not in the listings (allowance)",
+    271.45,
+    593.95,
+    916.45,
+    "lean_cost.SHIP_EST a vendor order"
+   ],
+   [
+    "Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping",
+    448.42999999999995,
+    462.42999999999995,
+    490.42999999999995,
+    "desktop-lpbf/pareto/safety/options.csv (merged)"
+   ],
+   [
+    "Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate",
+    84.0,
+    116.5,
+    149.0,
+    "desktop-lpbf/pareto/safety/options.csv (merged)"
+   ],
+   [
+    "Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN), with tax",
+    266.7,
+    281.7,
+    352.12,
+    "desktop-lpbf/pareto/controls/options.csv EL-PSU-RIGHT-DIN"
+   ],
+   [
+    "Tooling for BYU's machining: end mills, taps, inserts, saw blades (estimate)",
+    150.0,
+    300.0,
+    500.0,
+    "the shops' own tools for the rest; stock is in F1 and F1t"
+   ],
+   [
+    "Owned items bought after all (a check fails): high end only",
+    0.0,
+    0.0,
+    3654.78,
+    "G1; S13; S14; S20"
+   ],
+   [
+    "Sales tax (as BYU pays it)",
+    748.9102952962962,
+    982.8415452407405,
+    1216.772795185185,
+    "7.45 % on card orders under $1,000 and on argon, powder, filament and consumables; none on purchase orders or orders of $1,000 or more (BYU's certificate)"
+   ]
+  ],
+  "sens": [
+   [
+    "as picked",
+    34803.525508203704,
+    18.775,
+    ""
+   ],
+   [
+    "tax paid on everything (as the front)",
+    36077.7787232037,
+    18.775,
+    ""
+   ],
+   [
+    "no tax at all (every seller has BYU's certificate)",
+    33820.68396296296,
+    18.775,
+    ""
+   ],
+   [
+    "owned items that need a check counted as bought (owned=fits)",
+    36883.4155082037,
+    18.775,
+    ""
+   ],
+   [
+    "nothing owned counted (owned=none)",
+    37803.6355082037,
+    18.775,
+    ""
+   ],
+   [
+    "the well heated as drawn (H5 back)",
+    35097.229328203706,
+    18.775,
+    ""
+   ],
+   [
+    "the Prototyping Lab won't take the CNC batch: made parts outside",
+    36588.7482532037,
+    16.525,
+    ""
+   ],
+   [
+    "PF's machinists make the pieces ($65/h)",
+    37126.1152632037,
+    16.275,
+    ""
+   ],
+   [
+    "Zaber and Thorlabs stages (as the front)",
+    39231.748675703704,
+    17.725,
+    ""
+   ],
+   [
+    "three students in place of two",
+    34803.525508203704,
+    15.275,
+    "675 h"
+   ],
+   [
+    "two people full time (8 h a working day)",
+    34803.525508203704,
+    11.05,
+    "675 h"
+   ]
+  ],
+  "over": [
+   [
+    "prices at the high end of every range",
+    45323.673535925926,
+    "each line's high price, as quoted or estimated"
+   ],
+   [
+    "an owned item fails its check (G1; S13; S14; S20)",
+    38458.3055082037,
+    "the high price of each, from inventory.csv's checks"
+   ],
+   [
+    "a 10 % contingency held inside the $35,000",
+    38283.87805902408,
+    "the front keeps 10 % apart, on everything"
+   ],
+   [
+    "the field evaluation paid from the $35,000",
+    40803.525508203704,
+    "$2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11)"
+   ],
+   [
+    "all of CB 154's facility work paid from the $35,000",
+    42943.525508203704,
+    "circuits, exhaust run, field evaluation, cooling tie-in: $3,410 / $8,140 / $25,520"
+   ],
+   [
+    "the used laser fails on arrival (p = 0.25)",
+    39319.2255082037,
+    "the front's risk row, the loss in full ($4,516): used, as-is or no returns: time and the price lost (p = 0.25), estimate"
+   ]
+  ],
+  "chain": [
+   [
+    "shop booked",
+    5.0
+   ],
+   [
+    "FT-1 parts made: the assistants' CNC",
+    21.4
+   ],
+   [
+    "FT-1 parts made",
+    51.0
+   ],
+   [
+    "FT-0 -> FT-1 upgrade",
+    56.4
+   ],
+   [
+    "FT-1 re-commission",
+    67.1
+   ],
+   [
+    "GATE: field evaluation by an approved agency (IFC 319.3.2)",
+    74.6
+   ],
+   [
+    "FT-0 FIRST TRACKS",
+    77.4
+   ],
+   [
+    "FT-1 powder layers: dose, spread, pads",
+    84.5
+   ],
+   [
+    "FT-1 FIRST COUPONS",
+    90.8
+   ]
+  ]
+ },
+ "cheapest_e8": {
+  "slug": "byu-L1b-chiller-box-d40_then_t3-byu_shop-bo-g3-d100-byu_belt-byu_screw-opta-byu_shop-C",
+  "design": {
+   "laser": "L1b",
+   "cooling": "chiller",
+   "chamber": "box",
+   "bed": "d40_then_t3",
+   "t3_route": "byu_shop",
+   "t3_gas": "bo",
+   "d40_gas": "na",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g3",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d100",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "opta",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.8439461148511174,
+  "safety": true,
+  "safety_if_confirmed": true,
+  "purchases": [
+   29625.036900000003,
+   36878.209747500005,
+   47925.58259499999
+  ],
+  "facility": [
+   3960.0,
+   9515.0,
+   27720.0
+  ],
+  "hours": [
+   442.5875,
+   781.25125,
+   1404.8000000000002
+  ],
+  "split": {
+   "orders, redraws, paperwork": 46.40625,
+   "assembly": 380.43,
+   "machining": 150.7,
+   "cabinet": 136.21500000000003,
+   "BYU builds": 67.5
+  },
+  "weeks": [
+   8.675,
+   21.075,
+   52.125
+  ],
+  "date": [
+   "2027-02-19",
+   "2027-05-18",
+   "2027-12-21"
+  ],
+  "milestone": "FT-1 FIRST BARS",
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+  ],
+  "rows": [
+   [
+    "Bought parts (listing prices)",
+    25766.880000000005,
+    31149.58,
+    36532.27999999999,
+    "lines below"
+   ],
+   [
+    "Freight inside listing prices (not taxed)",
+    53.73,
+    53.73,
+    53.73,
+    "lasers' and scan head's freight"
+   ],
+   [
+    "Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; 4 vendors)",
+    1288.1699999999996,
+    1328.1699999999996,
+    1388.1699999999996,
+    "outsourced-parts/out/best.csv quotes, shipping allowance"
+   ],
+   [
+    "Filament: 1 kg PC, 1 kg PETG",
+    40.98,
+    48.980000000000004,
+    56.980000000000004,
+    "lean/prices.csv"
+   ],
+   [
+    "Argon refills and cylinder rental",
+    345.96999999999997,
+    1169.985,
+    1994.0,
+    "T3 at 90.4 L/min: 1 builds at 15.7-16.1 m3 (configurations.csv argon_per_build_m3 at 86 L/min, scaled by the flow) + commissioning; 43-136 std m3 (estimate)"
+   ],
+   [
+    "AlSi10Mg powder",
+    70.0,
+    132.0,
+    194.0,
+    "451-896 g for commissioning and 1 builds"
+   ],
+   [
+    "Powder's hazmat freight (not taxed)",
+    50.0,
+    100.0,
+    150.0,
+    "estimate"
+   ],
+   [
+    "Consumables",
+    100.0,
+    200.0,
+    300.0,
+    "estimate"
+   ],
+   [
+    "Shipping not in the listings (allowance)",
+    291.45,
+    663.95,
+    1036.45,
+    "lean_cost.SHIP_EST a vendor order"
+   ],
+   [
+    "Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping",
+    448.42999999999995,
+    462.42999999999995,
+    490.42999999999995,
+    "desktop-lpbf/pareto/safety/options.csv (merged)"
+   ],
+   [
+    "Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate",
+    84.0,
+    116.5,
+    149.0,
+    "desktop-lpbf/pareto/safety/options.csv (merged)"
+   ],
+   [
+    "Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN), with tax",
+    266.7,
+    281.7,
+    352.12,
+    "desktop-lpbf/pareto/controls/options.csv EL-PSU-RIGHT-DIN"
+   ],
+   [
+    "Tooling for BYU's machining: end mills, taps, inserts, saw blades (estimate)",
+    150.0,
+    300.0,
+    500.0,
+    "the shops' own tools for the rest; stock is in F1 and F1t"
+   ],
+   [
+    "Owned items bought after all (a check fails): high end only",
+    0.0,
+    0.0,
+    3654.78,
+    "G1; S13; S14; S20"
+   ],
+   [
+    "Sales tax (as BYU pays it)",
+    668.7268999999999,
+    871.1847475,
+    1073.642595,
+    "7.45 % on card orders under $1,000 and on argon, powder, filament and consumables; none on purchase orders or orders of $1,000 or more (BYU's certificate)"
+   ]
+  ],
+  "sens": [
+   [
+    "as picked",
+    36878.209747500005,
+    21.075,
+    ""
+   ],
+   [
+    "tax paid on everything (as the front)",
+    38534.7142675,
+    21.075,
+    ""
+   ],
+   [
+    "no tax at all (every seller has BYU's certificate)",
+    36007.025,
+    21.075,
+    ""
+   ],
+   [
+    "owned items that need a check counted as bought (owned=fits)",
+    38958.0997475,
+    21.075,
+    ""
+   ],
+   [
+    "nothing owned counted (owned=none)",
+    39878.3197475,
+    21.075,
+    ""
+   ],
+   [
+    "the well heated as drawn (H5 back)",
+    37171.9135675,
+    21.0,
+    ""
+   ],
+   [
+    "the T3 bore EDMed outside (F1e)",
+    37174.459747500005,
+    21.075,
+    ""
+   ],
+   [
+    "the Prototyping Lab won't take the CNC batch: made parts outside",
+    39012.0900025,
+    19.25,
+    ""
+   ],
+   [
+    "... and the T3 pieces outside too (cheapest mix)",
+    39741.91231,
+    17.975,
+    ""
+   ],
+   [
+    "PF's machinists make the pieces ($65/h)",
+    43278.7472675,
+    17.85,
+    ""
+   ],
+   [
+    "Zaber and Thorlabs stages (as the front)",
+    41306.43291499998,
+    19.95,
+    ""
+   ],
+   [
+    "the Pi I/O node as drawn",
+    37417.4547475,
+    20.45,
+    ""
+   ],
+   [
+    "three students in place of two",
+    36878.209747500005,
+    17.0,
+    "781 h"
+   ],
+   [
+    "two people full time (8 h a working day)",
+    36878.209747500005,
+    11.925,
+    "781 h"
+   ]
+  ],
+  "over": [
+   [
+    "prices at the high end of every range",
+    47925.58259499999,
+    "each line's high price, as quoted or estimated"
+   ],
+   [
+    "an owned item fails its check (G1; S13; S14; S20)",
+    40532.9897475,
+    "the high price of each, from inventory.csv's checks"
+   ],
+   [
+    "a 10 % contingency held inside the $35,000",
+    40566.030722250005,
+    "the front keeps 10 % apart, on everything"
+   ],
+   [
+    "the field evaluation paid from the $35,000",
+    42878.209747500005,
+    "$2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11)"
+   ],
+   [
+    "all of CB 154's facility work paid from the $35,000",
+    46393.209747500005,
+    "circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720"
+   ],
+   [
+    "the used laser fails on arrival (p = 0.15)",
+    37278.209747500005,
+    "the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate"
+   ]
+  ],
+  "chain": [
+   [
+    "shop booked",
+    5.0
+   ],
+   [
+    "deck plate and target stand made: the assistants' CNC",
+    20.6
+   ],
+   [
+    "deck plate and target stand made",
+    57.0
+   ],
+   [
+    "S1 optics bench assembled",
+    60.6
+   ],
+   [
+    "S1 guide-laser and scanner checks",
+    71.2
+   ],
+   [
+    "S2 FULL POWER INTO THE DUMP",
+    76.6
+   ],
+   [
+    "GATE: Class 1 emission measured at full power with the LSO",
+    79.1
+   ],
+   [
+    "FT-0 FIRST TRACKS",
+    83.8
+   ],
+   [
+    "FT-1 powder layers: dose, spread, pads",
+    90.9
+   ],
+   [
+    "FT-1 FIRST COUPONS",
+    97.1
+   ],
+   [
+    "FT-1T3 bed in, 86 L/min commissioning",
+    100.8
+   ],
+   [
+    "FT-1 FIRST BARS",
+    103.5
+   ]
+  ]
+ },
+ "knee": {
+  "slug": "byu-L1b-chiller-box-d40-recipe47-g3-d508-byu_belt-byu_screw-pinode-byu_shop-C",
+  "design": {
+   "laser": "L1b",
+   "cooling": "chiller",
+   "chamber": "box",
+   "bed": "d40",
+   "t3_route": "na",
+   "t3_gas": "na",
+   "d40_gas": "recipe47",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g3",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d508",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "pinode",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.6952207018098666,
+  "safety": true,
+  "safety_if_confirmed": true,
+  "purchases": [
+   27328.352480481488,
+   33990.2130082037,
+   44446.27353592593
+  ],
+  "facility": [
+   3960.0,
+   9515.0,
+   27720.0
+  ],
+  "hours": [
+   381.09250000000003,
+   668.57875,
+   1193.5
+  ],
+  "split": {
+   "orders, redraws, paperwork": 52.81875,
+   "assembly": 331.29,
+   "machining": 106.0,
+   "cabinet": 110.97000000000001,
+   "BYU builds": 67.5
+  },
+  "weeks": [
+   7.925,
+   18.525,
+   45.875
+  ],
+  "date": [
+   "2027-02-15",
+   "2027-04-29",
+   "2027-11-08"
+  ],
+  "milestone": "FT-1 FIRST COUPONS",
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($310).",
+   "S20: Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). If it does not, buy S20 ($3,190, in the high end)."
+  ],
+  "rows": [
+   [
+    "Bought parts (listing prices)",
+    23450.150000000005,
+    28087.589999999997,
+    32725.030000000002,
+    "lines below"
+   ],
+   [
+    "Freight inside listing prices (not taxed)",
+    53.73,
+    53.73,
+    53.73,
+    "lasers' and scan head's freight"
+   ],
+   [
+    "Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; 4 vendors)",
+    1228.1399999999999,
+    1268.1399999999999,
+    1328.1399999999999,
+    "outsourced-parts/out/best.csv quotes, shipping allowance"
+   ],
+   [
+    "Filament: 1 kg PC, 1 kg PETG",
+    40.98,
+    48.980000000000004,
+    56.980000000000004,
+    "lean/prices.csv"
+   ],
+   [
+    "Argon refills and cylinder rental",
+    399.38718518518516,
+    1401.4639629629628,
+    2403.5407407407406,
+    "lean_cost.argon_powder() at 27 L/min, x 1.75 for the nozzle's flow: 44-161 std m3"
+   ],
+   [
+    "AlSi10Mg powder",
+    70.0,
+    132.0,
+    194.0,
+    "280-645 g for commissioning and 1 builds"
+   ],
+   [
+    "Powder's hazmat freight (not taxed)",
+    50.0,
+    100.0,
+    150.0,
+    "estimate"
+   ],
+   [
+    "Consumables",
+    100.0,
+    200.0,
+    300.0,
+    "estimate"
+   ],
+   [
+    "Shipping not in the listings (allowance)",
+    271.45,
+    593.95,
+    916.45,
+    "lean_cost.SHIP_EST a vendor order"
+   ],
+   [
+    "Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping",
+    448.42999999999995,
+    462.42999999999995,
+    490.42999999999995,
+    "desktop-lpbf/pareto/safety/options.csv (merged)"
+   ],
+   [
+    "Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate",
+    84.0,
+    116.5,
+    149.0,
+    "desktop-lpbf/pareto/safety/options.csv (merged)"
+   ],
+   [
+    "Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN), with tax",
+    266.7,
+    281.7,
+    352.12,
+    "desktop-lpbf/pareto/controls/options.csv EL-PSU-RIGHT-DIN"
+   ],
+   [
+    "Tooling for BYU's machining: end mills, taps, inserts, saw blades (estimate)",
+    150.0,
+    300.0,
+    500.0,
+    "the shops' own tools for the rest; stock is in F1 and F1t"
+   ],
+   [
+    "Owned items bought after all (a check fails): high end only",
+    0.0,
+    0.0,
+    3654.78,
+    "G1; S13; S14; S20"
+   ],
+   [
+    "Sales tax (as BYU pays it)",
+    715.3852952962961,
+    943.7290452407406,
+    1172.072795185185,
+    "7.45 % on card orders under $1,000 and on argon, powder, filament and consumables; none on purchase orders or orders of $1,000 or more (BYU's certificate)"
+   ]
+  ],
+  "sens": [
+   [
+    "as picked",
+    33990.2130082037,
+    18.525,
+    ""
+   ],
+   [
+    "tax paid on everything (as the front)",
+    35358.8279232037,
+    18.525,
+    ""
+   ],
+   [
+    "no tax at all (every seller has BYU's certificate)",
+    33046.48396296296,
+    18.525,
+    ""
+   ],
+   [
+    "owned items that need a check counted as bought (owned=fits)",
+    36070.1030082037,
+    18.525,
+    ""
+   ],
+   [
+    "nothing owned counted (owned=none)",
+    36990.3230082037,
+    18.525,
+    ""
+   ],
+   [
+    "the well heated as drawn (H5 back)",
+    34283.916828203706,
+    18.525,
+    ""
+   ],
+   [
+    "the Prototyping Lab won't take the CNC batch: made parts outside",
+    35775.4357532037,
+    16.125,
+    ""
+   ],
+   [
+    "PF's machinists make the pieces ($65/h)",
+    36312.8027632037,
+    15.875,
+    ""
+   ],
+   [
+    "Zaber and Thorlabs stages (as the front)",
+    38418.4361757037,
+    17.475,
+    ""
+   ],
+   [
+    "three students in place of two",
+    33990.2130082037,
+    14.875,
+    "669 h"
+   ],
+   [
+    "two people full time (8 h a working day)",
+    33990.2130082037,
+    10.65,
+    "669 h"
+   ]
+  ],
+  "over": [
+   [
+    "prices at the high end of every range",
+    44446.27353592593,
+    "each line's high price, as quoted or estimated"
+   ],
+   [
+    "an owned item fails its check (G1; S13; S14; S20)",
+    37644.993008203695,
+    "the high price of each, from inventory.csv's checks"
+   ],
+   [
+    "a 10 % contingency held inside the $35,000",
+    37389.23430902407,
+    "the front keeps 10 % apart, on everything"
+   ],
+   [
+    "the field evaluation paid from the $35,000",
+    39990.2130082037,
+    "$2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11)"
+   ],
+   [
+    "all of CB 154's facility work paid from the $35,000",
+    43505.2130082037,
+    "circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720"
+   ],
+   [
+    "the used laser fails on arrival (p = 0.15)",
+    34390.2130082037,
+    "the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate"
+   ]
+  ],
+  "chain": [
+   [
+    "shop booked",
+    5.0
+   ],
+   [
+    "FT-1 parts made: the assistants' CNC",
+    21.4
+   ],
+   [
+    "FT-1 parts made",
+    51.0
+   ],
+   [
+    "FT-0 -> FT-1 upgrade",
+    56.4
+   ],
+   [
+    "FT-1 re-commission",
+    67.1
+   ],
+   [
+    "GATE: field evaluation by an approved agency (IFC 319.3.2)",
+    74.6
+   ],
+   [
+    "FT-0 FIRST TRACKS",
+    77.4
+   ],
+   [
+    "FT-1 powder layers: dose, spread, pads",
+    84.5
+   ],
+   [
+    "FT-1 FIRST COUPONS",
+    90.8
+   ]
+  ]
+ }
+}

@@ -1,0 +1,442 @@
+{
+ "piston": {
+  "seals": [
+   {
+    "seal": "one O-ring at 10 % (as drawn)",
+    "load_N": 33.1,
+    "thorlabs": 1.33,
+    "zaber": 3.02,
+    "low: NEMA 17 36 N\u00b7cm with a 5.18:1 planetary gearbox": 25.5,
+    "high: closed-loop NEMA 17 52 N\u00b7cm, direct": 8.9
+   },
+   {
+    "seal": "one O-ring at 15 %",
+    "load_N": 41.9,
+    "thorlabs": 1.05,
+    "zaber": 2.39,
+    "low: NEMA 17 36 N\u00b7cm with a 5.18:1 planetary gearbox": 20.1,
+    "high: closed-loop NEMA 17 52 N\u00b7cm, direct": 7.0
+   },
+   {
+    "seal": "one O-ring at 20 %",
+    "load_N": 54.2,
+    "thorlabs": 0.81,
+    "zaber": 1.84,
+    "low: NEMA 17 36 N\u00b7cm with a 5.18:1 planetary gearbox": 15.6,
+    "high: closed-loop NEMA 17 52 N\u00b7cm, direct": 5.4
+   },
+   {
+    "seal": "two O-rings at 15 % (FT-1's gland)",
+    "load_N": 61.8,
+    "thorlabs": 0.71,
+    "zaber": 1.62,
+    "low: NEMA 17 36 N\u00b7cm with a 5.18:1 planetary gearbox": 13.7,
+    "high: closed-loop NEMA 17 52 N\u00b7cm, direct": 4.8
+   }
+  ],
+  "motors": {
+   "low: NEMA 17 36 N\u00b7cm with a 5.18:1 planetary gearbox": {
+    "usable_thrust_N": 844,
+    "full_step_um": 3.86,
+    "micro_um": 0.241,
+    "steps_a_layer": 7.8,
+    "backdrive_Nm_at_motor": 0.0033
+   },
+   "high: closed-loop NEMA 17 52 N\u00b7cm, direct": {
+    "usable_thrust_N": 294,
+    "full_step_um": 20.0,
+    "micro_um": 1.25,
+    "steps_a_layer": 1.5,
+    "backdrive_Nm_at_motor": 0.0169
+   }
+  },
+  "stack_N": 22.0,
+  "lead_err_um_a_layer": 0.005,
+  "lead_err_um_50mm": 8.3,
+  "crash": {
+   "20.0": {
+    "moment_Nm": 2.46,
+    "fs_one_block": 14.7
+   },
+   "25.0": {
+    "moment_Nm": 3.08,
+    "fs_one_block": 11.8
+   }
+  }
+ },
+ "recoater": {
+  "stall_N_at_2A": 92.7,
+  "run_current_A": {
+   "20.0": 0.43,
+   "25.0": 0.54
+  },
+  "thrust_needed_N": 1.9,
+  "margin_at_20N": 10.5,
+  "rpm": 156,
+  "micro_um": 12.5,
+  "blade_lift_um": [
+   1.1,
+   6.8
+  ],
+  "straightness_um": {
+   "C": [
+    15,
+    17
+   ],
+   "H": [
+    9,
+    11
+   ],
+   "P": [
+    4,
+    5
+   ]
+  }
+ },
+ "gate": {
+  "best": {
+   "base": {
+    "strict": {
+     "passed": true,
+     "failed": []
+    },
+    "optimistic": {
+     "passed": true,
+     "failed": []
+    }
+   },
+   "toggles": {
+    "recoater: byu_belt -> zaber": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "piston: byu_screw -> thorlabs": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "heater: generic -> lulzbot": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "cab: lean -> as_drawn": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "owned: checked -> none": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "tax: byu -> paid": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "well: cold -> heated": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "edm: pf -> outside": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "route: byu_shop -> outside": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    }
+   }
+  },
+  "cheapest_e8": {
+   "base": {
+    "strict": {
+     "passed": true,
+     "failed": []
+    },
+    "optimistic": {
+     "passed": true,
+     "failed": []
+    }
+   },
+   "toggles": {
+    "recoater: byu_belt -> zaber": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "piston: byu_screw -> thorlabs": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "heater: generic -> lulzbot": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "cab: lean -> as_drawn": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "io: opta -> pinode": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "owned: checked -> none": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "tax: byu -> paid": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "well: cold -> heated": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "edm: pf -> outside": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "route: byu_shop -> outside": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "t3_route: byu_shop -> mix_cheap": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    }
+   }
+  },
+  "knee": {
+   "base": {
+    "strict": {
+     "passed": true,
+     "failed": []
+    },
+    "optimistic": {
+     "passed": true,
+     "failed": []
+    }
+   },
+   "toggles": {
+    "recoater: byu_belt -> zaber": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "piston: byu_screw -> thorlabs": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "heater: generic -> lulzbot": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "cab: lean -> as_drawn": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "owned: checked -> none": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "tax: byu -> paid": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "well: cold -> heated": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "edm: pf -> outside": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    },
+    "route: byu_shop -> outside": {
+     "strict": {
+      "passed": true,
+      "failed": []
+     },
+     "optimistic": {
+      "passed": true,
+      "failed": []
+     }
+    }
+   }
+  }
+ },
+ "phase1": {
+  "designs": 36000,
+  "safe": 18000,
+  "unsafe_without_pump": 18000,
+  "unsafe_other": 0,
+  "unsafe_by_laser": {
+   "L1v1": 3600,
+   "L1v2": 3600,
+   "L1b": 7200,
+   "L1q": 3600
+  }
+ }
+}

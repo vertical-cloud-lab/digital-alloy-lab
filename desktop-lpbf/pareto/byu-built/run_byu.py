@@ -7,11 +7,13 @@ front and, for each, every choice of who makes the recoater and piston stages, t
 and the T3 pieces' route, and schedules each on student hours (byu.student_schedule). Three designs are picked:
 
   best:     the highest function with expected purchases <= $35,000 (ties: fewer weeks, then lower price);
-  cheapest: the lowest expected purchases that still prints the E8 bars (the T3 bed);
+  cheapest: the lowest expected purchases that still prints the E8 bars (the T3 bed); ties: higher function, then
+            fewer weeks;
   knee:     the front's knee rule (nearest the ideal after scaling) on (-function, weeks, purchases) among the safe
             designs at or under $35,000.
 
     python run_byu.py            # writes out/phase1.csv.gz, out/phase2.csv, out/picks.json
+    python run_byu.py --repick   # the picks again from out/phase2.csv (no new search)
 """
 from __future__ import annotations
 
@@ -173,7 +175,7 @@ def pick(res2):
     under = [r for r in safe if r["purchases"][1] <= BUDGET]
     best = max(under, key=lambda r: (round(r["function"], 4), -r["weeks"][1], -r["purchases"][1])) if under else None
     e8s = [r for r in safe if e8(r["design"])]
-    cheap = min(e8s, key=lambda r: (r["purchases"][1], r["weeks"][1])) if e8s else None
+    cheap = min(e8s, key=lambda r: (round(r["purchases"][1]), -round(r["function"], 4), r["weeks"][1])) if e8s else None
     kn = None
     if under:
         F = np.array([[-r["function"], r["weeks"][1], r["purchases"][1]] for r in under])
@@ -187,7 +189,35 @@ def pick(res2):
     return dict(best=best, cheapest_e8=cheap, knee=kn)
 
 
+def write_picks(picks):
+    js = {}
+    for k, r in picks.items():
+        if r:
+            js[k] = dict(design=r["design"], function=r["function"], safety=r["safety"], purchases=r["purchases"],
+                         facility=r["facility"], weeks=r["weeks"], hours=r["hours"], split=r["split"], date=r["date"],
+                         owned_checks=r["owned_checks"])
+            print(k, round(r["purchases"][1]), round(r["function"], 3), [round(w, 1) for w in r["weeks"]],
+                  round(r["hours"][1]), flush=True)
+    json.dump(js, open(OUT / "picks.json", "w"), indent=1)
+
+
+def repick():
+    """The picks from out/phase2.csv: each row's design rebuilt, the three picked, and the picks evaluated again."""
+    rows = []
+    with open(OUT / "phase2.csv") as f:
+        for r in csv.DictReader(f):
+            d = {k: r[k] for k in P1}
+            d["family"] = "diy"
+            rows.append(dict(design=d, function=float(r["function"]), safety=r["safety"] == "True",
+                             purchases=(float(r["purchases_low"]), float(r["purchases_exp"]), float(r["purchases_high"])),
+                             weeks=(float(r["weeks0"]), float(r["weeks1"]), float(r["weeks2"]))))
+    picks = pick(rows)
+    write_picks({k: (_ev2(r["design"]) if r else None) for k, r in picks.items()})
+
+
 def main():
+    if "--repick" in sys.argv:
+        return repick()
     OUT.mkdir(exist_ok=True)
     t0 = time.time()
     ds = list(designs1())
@@ -224,16 +254,7 @@ def main():
     res2 = [r for r in pmap(_ev2, ds2, chunk=4) if "error" not in r]
     print(f"  scheduled in {time.time() - t1:.0f} s", flush=True)
     write_csv(res2, OUT / "phase2.csv", extra=("weeks0", "weeks1", "weeks2", "hours0", "hours1", "hours2"))
-    picks = pick(res2)
-    js = {}
-    for k, r in picks.items():
-        if r:
-            js[k] = dict(design=r["design"], function=r["function"], safety=r["safety"], purchases=r["purchases"],
-                         facility=r["facility"], weeks=r["weeks"], hours=r["hours"], split=r["split"], date=r["date"],
-                         owned_checks=r["owned_checks"])
-            print(k, round(r["purchases"][1]), round(r["function"], 3), [round(w, 1) for w in r["weeks"]],
-                  round(r["hours"][1]), flush=True)
-    json.dump(js, open(OUT / "picks.json", "w"), indent=1)
+    write_picks(pick(res2))
     # the front of phase 2 (all safe designs) for the plot
     safe2 = [r for r in res2 if r["safety"]]
     F2 = np.array([[-r["function"], r["weeks"][1], r["purchases"][1]] for r in safe2])

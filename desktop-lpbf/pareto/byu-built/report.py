@@ -119,9 +119,9 @@ def over_budget(d, o):
     las = E.lv(d, "laser").meta
     risk = next((r for k, r in apart.items() if k.startswith("Used-laser risk")), None)
     if risk and las.get("risk_p", 0) > 0:
-        loss = risk[3]
-        out.append((f"the laser arrives dead (p = {las['risk_p']:.2f}) and its price is lost", p[1] + loss,
-                    "the front's risk row, the loss in full"))
+        what = risk[0].split(":", 1)[1].strip() if ":" in risk[0] else risk[0]
+        out.append((f"the used laser fails on arrival (p = {las['risk_p']:.2f})", p[1] + risk[3],
+                    f"the front's risk row, the loss in full (${risk[3]:,.0f}): {what}"))
     _ = cont
     return out
 
@@ -166,7 +166,9 @@ def bom(name, d, o, sens, over):
           "- Hours by kind (expected): " + ", ".join(f"{k} {v:.0f} h" for k, v in sorted(
               o["hours_split"].items(), key=lambda kv: -kv[1])) + ".", ""]
     if o["owned_checks"]:
-        md += ["- Owned items counted at $0 that need a check first: " + "; ".join(o["owned_checks"]) + ".", ""]
+        md += ["Owned items counted at $0 that need a check first (inventory.csv):", ""]
+        md += [f"- {c.rstrip('.')}." for c in o["owned_checks"]]
+        md.append("")
     md += ["## The levels", ""]
     for v in S.ORDER:
         if d.get(v) in (None, "na"):
@@ -212,48 +214,56 @@ def plot(picks, res):
     with gzip.open(OUT / "phase1.csv.gz", "rt") as f:
         p1 = [r for r in csv.DictReader(f) if r["safety"] == "True"]
     p2 = json.load(open(OUT / "phase2_safe.json"))
-    fig, axs = plt.subplots(1, 2, figsize=(12.5, 5.4), dpi=150, sharex=True)
+    fig, axs = plt.subplots(1, 2, figsize=(13.0, 6.0), dpi=150, sharex=True)
     x1 = np.array([float(r["purchases_exp"]) for r in p1]) / 1000
     y1 = np.array([float(r["function"]) for r in p1])
     ax = axs[0]
-    ax.scatter(x1, y1, s=6, c=GREY, lw=0, label="phase 1: every safe design (cheapest BYU levels)", zorder=1)
+    ax.scatter(x1, y1, s=6, c=GREY, lw=0, label="phase 1: every safe design, cheapest BYU levels (function only)",
+               zorder=1)
     for e8, col, lab in ((True, BLUE, "phase 2, prints E8 bars"), (False, ORANGE, "phase 2, Ø40 coupons only")):
         q = [r for r in p2 if (r["design"]["bed"] in ("t3", "d40_then_t3")) == e8]
         ax.scatter([r["purchases"][1] / 1000 for r in q], [r["function"] for r in q], s=16, c=col, lw=0.6,
                    edgecolors="white", label=lab, zorder=2)
         axs[1].scatter([r["purchases"][1] / 1000 for r in q], [r["weeks"][1] for r in q], s=16, c=col, lw=0.6,
-                       edgecolors="white", label=lab, zorder=2)
+                       edgecolors="white", zorder=2)
     for a in axs:
         a.axvline(BUDGET / 1000, color=TEXT, lw=1.2, ls=(0, (4, 3)), zorder=3)
         a.grid(True, color=GRID, lw=0.8)
         a.set_axisbelow(True)
-        for s in ("top", "right"):
-            a.spines[s].set_visible(False)
-        for s in ("left", "bottom"):
-            a.spines[s].set_color(TEXT2)
+        for sp in ("top", "right"):
+            a.spines[sp].set_visible(False)
+        for sp in ("left", "bottom"):
+            a.spines[sp].set_color(TEXT2)
         a.tick_params(colors=TEXT2, labelsize=9)
         a.set_xlabel("Expected purchases ($ thousands; labor in hours, facility work apart)", color=TEXT, fontsize=10)
-    axs[0].text(BUDGET / 1000 + 0.15, 0.40, "$35,000", color=TEXT, fontsize=9, va="bottom")
+        a.text(BUDGET / 1000 + 0.2, 1.0, "$35,000", transform=a.get_xaxis_transform(), color=TEXT, fontsize=9,
+               va="top")
     axs[0].set_ylabel("Function score (the front's)", color=TEXT, fontsize=10)
     axs[1].set_ylabel("Weeks to first print, two students (expected)", color=TEXT, fontsize=10)
     marks = {"best": "B", "cheapest_e8": "C", "knee": "K"}
+    off = {"best": ((-1.6, 0.035), (0.5, 0.9)), "cheapest_e8": ((0.9, 0.04), (0.6, 0.6)),
+           "knee": ((-1.6, -0.045), (-1.6, -0.9))}
+    box = dict(boxstyle="round,pad=0.2", fc="white", ec=TEXT2, lw=0.6)
     for k, r in picks.items():
         if not r:
             continue
         x, y, w = r["purchases"][1] / 1000, r["function"], r["weeks"][1]
-        for a, yy in ((axs[0], y), (axs[1], w)):
-            a.scatter([x], [yy], s=90, facecolors="none", edgecolors=TEXT, lw=1.6, zorder=4)
-        lab = {"best": "best under $35k", "cheapest_e8": "cheapest E8", "knee": "knee under $35k"}[k]
-        dy = {"best": 0.035, "cheapest_e8": -0.06, "knee": -0.05}[k]
-        axs[0].annotate(f"{marks[k]}: {lab}", (x, y), (x - 2.2 if k != "cheapest_e8" else x + 0.4, y + dy),
-                        fontsize=9, color=TEXT, arrowprops=dict(arrowstyle="-", color=TEXT2, lw=0.8))
-        axs[1].annotate(marks[k], (x, w), (x + 0.35, w + 0.8), fontsize=9, color=TEXT)
-    axs[0].legend(loc="lower right", fontsize=8.5, frameon=False, labelcolor=TEXT, markerscale=1.6)
+        for i, (a, yy) in enumerate(((axs[0], y), (axs[1], w))):
+            a.scatter([x], [yy], s=110, facecolors="none", edgecolors=TEXT, lw=1.8, zorder=4)
+            dx, dy = off[k][i]
+            a.annotate(marks[k], (x, yy), (x + dx, yy + dy), fontsize=9.5, color=TEXT, fontweight="bold",
+                       bbox=box, zorder=5, ha="center", va="center",
+                       arrowprops=dict(arrowstyle="-", color=TEXT2, lw=0.8, shrinkA=0, shrinkB=5))
     axs[0].set_title("Function against purchases", color=TEXT, fontsize=11, loc="left")
     axs[1].set_title("Weeks to first print against purchases", color=TEXT, fontsize=11, loc="left")
-    lo = min(x1.min(), min(r["purchases"][1] for r in p2) / 1000) - 0.5
-    axs[0].set_xlim(lo, 60)
-    fig.tight_layout()
+    axs[0].set_xlim(30, 60)
+    h, lab = axs[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncol=3, fontsize=9, frameon=False, labelcolor=TEXT, markerscale=1.8,
+               bbox_to_anchor=(0.5, 0.045))
+    fig.text(0.5, 0.012, "Rings: B the best design under \\$35,000, C the cheapest safe design that prints E8 bars, "
+             "K the knee under \\$35,000. Every design shown passes the safety gate.", ha="center", color=TEXT2,
+             fontsize=9)
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
     fig.savefig(HERE / "front.png", facecolor="white")
     plt.close(fig)
 
