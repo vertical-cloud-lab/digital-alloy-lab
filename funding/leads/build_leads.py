@@ -121,10 +121,10 @@ def outside_list(members):
 
 
 def replace_block(text, name, body):
-    pattern = re.compile(rf"(<!-- BEGIN:{name} -->\n).*?(\n<!-- END:{name} -->)", re.S)
+    pattern = re.compile(rf"(<!-- BEGIN:{name} -->\n)(?:.*?\n)?(<!-- END:{name} -->)", re.S)
     if not pattern.search(text):
         raise SystemExit(f"README.md has no BEGIN/END markers for {name}")
-    return pattern.sub(lambda m: m.group(1) + body + m.group(2), text)
+    return pattern.sub(lambda m: m.group(1) + body + "\n" + m.group(2), text)
 
 
 def main():
