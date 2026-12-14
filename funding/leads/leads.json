@@ -1946,7 +1946,7 @@
    "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/355643"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov FY2027 MURI notices (Army, Navy and AFOSR): full proposals due 2027-04-09",
   "id": "L42",
   "raw_ids": [
    "C16"
@@ -2164,7 +2164,7 @@
    "https://api.grants.gov/v1/api/search2"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "NSPIRES JSON: the last notice is FY2025's 80MSFC25M0001 (closed 2025-07-08); none since",
   "id": "L47",
   "raw_ids": [
    "D01"
@@ -2212,7 +2212,7 @@
    "https://www.nasa.gov/space-tech-industry-partnerships/"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "NSPIRES JSON: standing ACO NNH25ZTR002O open; only Appendix A (closed 2025-09-24) so far",
   "id": "L48",
   "raw_ids": [
    "D02"
@@ -2256,7 +2256,7 @@
    "https://www.nasa.gov/directorates/spacetech/solicitations"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "NSPIRES JSON: the last Tipping Point call is 80HQTR22SOA02, released 2022-02-14",
   "id": "L49",
   "raw_ids": [
    "D03"
@@ -3656,7 +3656,7 @@
    "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program/nsf22-586/solicitation"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov NSF 22-586: next deadline 2027-07-28",
   "id": "L78",
   "raw_ids": [
    "E29"
@@ -5072,7 +5072,7 @@
    "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 361333)"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov NSF 26-506: closes 2027-03-02; $40M estimated; U.S. for-profits including small businesses may submit",
   "id": "L109",
   "raw_ids": [
    "E35"
@@ -5383,5 +5383,48 @@
    "F00"
   ],
   "in_437": "no"
+ },
+ {
+  "name": "Tradewinds Solutions Marketplace (DoW Super Intelligence Office open call for SI/ML, digital and data solutions; video pitches)",
+  "sponsor": "Department of War Super Intelligence Office, with the Applied Research Institute as marketplace manager",
+  "type": "CSO",
+  "aggregator_url": "",
+  "official_url": "https://sam.gov/opp/c20f7427a0bf401894871fe247e0fe01/view",
+  "solicitation_number": "W519TC-23-S-CTSM, Revision 11.0 (effective 2026-12-01)",
+  "prime": "Companies of any size and other solution providers; pitches judged 'Awardable' can be bought by DoW customers through rapid acquisition pathways",
+  "university_partner": "not stated in the notice summary (Revision 11.0 PDF not read)",
+  "amount": "None directly; awards come from DoW customers who pick an Awardable solution",
+  "period": "Long-term open call",
+  "open_date": "2026-12-01 (Revision 11.0)",
+  "close_date": "Notice response date 2027-05-31 12:00 ET; the marketplace is a long-term open call",
+  "status": "rolling",
+  "membership_or_registration": "Submission through the Tradewinds portal (account needed; not opened)",
+  "repo_match": "Area 4, and 1 and 3 through software: the cloud lab's autonomy and data stack, digital twins and Bayesian-optimization tools are SI/ML, digital and data solutions in the marketplace's sense.",
+  "fit_reason": "Cheap, always-open route to 'Awardable' status for the cloud lab's AI and data software, which issue 437 found is required before OSD's open SBIR topic for super intelligence and autonomy (OSW27BZ03-DP006); but it carries no money of its own and is aimed at defense AI and data products, not materials or manufacturing.",
+  "confidence": "high for the notice summary (SAM.gov, read 2026-12-14); eligibility details in the Revision 11.0 PDF not read",
+  "found_via": "Lead agent: issue 437's README (it names Tradewinds as the gate for OSD's open topic), then SAM.gov",
+  "list": "sb_only",
+  "fit": 2,
+  "short_name": "Tradewinds Solutions Marketplace (DoW Super Intelligence Office; video pitches for AI, digital and data solutions)",
+  "who_short": "Companies and other solution providers; 'Awardable' pitches can be bought by any DoW customer",
+  "amount_short": "None directly; awards come from DoW buyers",
+  "when_short": "Long-term open call (Revision 11.0 from 2026-12-01)",
+  "lab_areas": [
+   4,
+   1,
+   3
+  ],
+  "in_437_short": "partial (437 notes Awardable status is required for OSD's open SBIR topic OSW27BZ03-DP006)",
+  "deadlines": [],
+  "sources": [
+   "https://sam.gov/api/prod/opps/v2/opportunities/c20f7427a0bf401894871fe247e0fe01"
+  ],
+  "checked": "2026-12-14",
+  "verified": "SAM.gov notice W519TC-23-S-CTSM Revision 11.0, effective 2026-12-01: long-term open call run by the Super Intelligence Office",
+  "id": "L117",
+  "raw_ids": [
+   "F01"
+  ],
+  "in_437": "partial (437 notes Awardable status is required for OSD's open SBIR topic OSW27BZ03-DP006)"
  }
 ]
