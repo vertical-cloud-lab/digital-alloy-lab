@@ -172,7 +172,7 @@ The inventory has 53 rows from DAL and byu-vcl, each with a source link: 25 owne
 
 | Item | Bill line | Check before it counts |
 |---|---|---|
-| Class D extinguisher, Amerex B570 (30 lb) | S3 | Mount it on the wall within 75 ft of travel; it is shared with the atomizer |
+| Class D extinguisher, Amerex B570 (30 lb) | S3 | Mount it on the wall within 75 ft of travel; it is shared with the atomizer. Amerex's [Class D sheet](https://amerex-fire.com/upl/downloads/library/class-d-extinguishers.pdf) says its sodium chloride agent controls powdered aluminum fires |
 | The lab's Bambu H2D | MK-17b, MK-18a | Already $0 in the front |
 | Explosion-proof vacuum, Nilfisk CFM 118EXP | S20 ($3,190 if bought) | The nameplate must list Class II, Division 1, Group E, and Nilfisk must approve AlSi10Mg: its [spec sheet](https://www.zoro.com/static/cms/enhanced_pdf/ZKUaRZXMe0smXdeZTPeBmlaUnMFEXghyBgaUZEWnNeQTf.PDF) lists Groups "E \*, F, and G", where "\* Collection of commercial alloys is subject to individual approval by our application engineer" |
 | Full-face respirators with P3 filters | S13, S14 ($310) | Each operator fit-tested on them; a NIOSH P100 label |
