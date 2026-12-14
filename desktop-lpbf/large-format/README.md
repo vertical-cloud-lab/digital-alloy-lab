@@ -63,9 +63,10 @@ real builds only for scale.
   gantry bay as host for LPBF seeds, with LP-DED printing extensions directly onto them, answers the scale gap and its
   "single manufacturing unit" point on measurement-to-model alignment, and it logs the "real time positioning values"
   the call asks for. The study's own finding for the call: a larger LPBF seed is faster, not slower. For a 2 m
-  channel-wall nozzle, a hybrid takes 2,000-2,700 h when DED builds channel walls at the under-16.4 cm³/h NASA used
-  for fine walls, against 300 h on the gantry alone with a full bed. LPBF should build every channel-wall section, and DED the thick features
-  (section 9.1). The subtopic is SBIR-only, so a small business with large-scale DED would have to prime (section 1).
+  channel-wall nozzle, a hybrid takes 2,000-2,700 h when DED builds the channel walls at NASA's fine-wall rate (kept
+  under 16.4 cm³/h), against 300 h on the gantry alone with a full bed. LPBF should build every channel-wall section,
+  and DED the thick features (section 9.1). The subtopic is SBIR-only, so a small business with large-scale DED would
+  have to prime (section 1).
 - **Next step:** one moving-axis module on FT-1 (section 10).
 
 ## Contents
@@ -128,9 +129,9 @@ the plate is open for DED. Then:
 | 2-3 key challenges, modeled (Phase I item 2) | stitch error at meter scale (`motion_budget.py`), layer time against laser count (`timing_model.py`), gas cover (`powder_gas.py`, PR 397's CFD) | sections 3, 4, 7 |
 | Exemplar section (Phase I item 5) | the FT-1-scale module demonstration | section 10 |
 
-What `funding/sbir-sttr/` already says still holds: the subtopic is SBIR only, so a small business must be prime, and it
-scored 3 for fit, fifth in its ranked list, because "a partner with large DED has to prime". This study adds that a moving-gantry LPBF is a
-natural host for the DED head, which strengthens the lab's half of such a proposal.
+What `funding/sbir-sttr/` already says still holds: the subtopic is SBIR only, so a small business must be prime, and
+it scored 3 for fit, fifth in its ranked list, because "a partner with large DED has to prime". This study adds that a
+moving-gantry LPBF is a natural host for the DED head, which strengthens the lab's half of such a proposal.
 
 ## 2. The concept as studied
 
@@ -227,10 +228,10 @@ Build time for IN718 parts, spreading at 100 mm/s (model). The fixed array has o
   238-586 h (10-24 days) for these parts, and an 8-head gantry or an 8-laser rotary bed would build a 1 m IN718 nozzle
   in about 80 h and a 2 m one in about 300 h with a full bed (model); the gantry takes 109-130 h and 407-493 h when it
   doses inside lased walls (section 5).
-- **Yes for solid parts of hundreds of kilograms.** A 2 m IN718 block (480 L) takes about 840 h on a 24-laser array and
-  2,400 h on the 8-head gantry (model). One wire-arc DED torch takes about 2,300 h (model, at 2 kg/h, an estimate),
-  and torches are cheaper to add than galvo heads (estimate). PR 444 reached the same split: LPBF for thin walls and channels,
-  DED and WAAM for mass.
+- **Yes for solid parts of hundreds of kilograms.** A 2 m IN718 block (480 L) takes about 840 h on a 24-laser array
+  and 2,400 h on the 8-head gantry (model). One wire-arc DED torch takes about 2,300 h (model, at 2 kg/h, an
+  estimate), and torches are cheaper to add than galvo heads (estimate). PR 444 reached the same split: LPBF for thin
+  walls and channels, DED and WAAM for mass.
 - **That split is ENABLE.01.27A's hybrid:** LPBF where the walls are thin, DED where the metal is thick.
 
 ### 3.4 Is powder spreading a significant share of the time?
@@ -293,9 +294,9 @@ sensor options.
 **Short answer:** yes, if the bridge is low, the floor is quiet and every head re-registers on fiducials each pass.
 Not as first drawn. With Z on the gantry, the bridge sits 1.4 m above its carriages and sways at 15 Hz. On an
 office-class floor, vibration alone then misaligns neighboring fields by about 76 µm at 95 %, more than the 60 µm
-where flaws start. Moving Z into the bed modules lowers the bridge to 0.6 m (39 Hz). The stitch mismatch is then
-11-15 µm at 95 % with a 3 µm fiducial fix, close to the 10 µm that showed no flaws, or 18-31 µm with the 6-10 µm
-(1σ) that published calibrations reach. A fixed galvo array needs the same fiducials: over an 8 h build its galvo drift alone
+where flaws start. Moving Z into the bed modules lowers the bridge to 0.6 m (39 Hz). The stitch mismatch is then 11-15
+µm at 95 % with a 3 µm fiducial fix, close to the 10 µm that showed no flaws, or 18-31 µm with the 6-10 µm (1σ) that
+published calibrations reach. A fixed galvo array needs the same fiducials: over an 8 h build its galvo drift alone
 can use up the 10 µm tolerance.
 
 ### 4.1 How well must neighboring fields line up?
@@ -307,8 +308,13 @@ can use up the 10 µm tolerance.
 | IN718, a 0.12 mm overlap exposed twice | porosity up 80 %, the largest pore 90 % larger, tensile strength down 16 MPa: more overlap is not a cure | Pfalz et al. 2023, via Edison ([`edison/moving-optics-lpbf/answer.md`](edison/moving-optics-lpbf/answer.md) section 5) |
 | in-situ multi-laser calibration on a commercial machine | "errors less than 20 micrometers" | [NIST](https://www.nist.gov/publications/development-situ-laser-calibration-method-multi-laser-powder-bed-fusion-additive) |
 
+| this lab's FT-1 process, AlSi10Mg | a 76 µm spot and a 0.10 mm hatch; the melt pool is about 176 µm wide at 255 W (model there) | [`../fast-track/process/README.md`](../fast-track/process/README.md) |
+
 The budget below is judged against 10 µm (no flaws) and 60 µm (flaws start), as the 95 % (2σ) mismatch between two
-neighboring exposures.
+neighboring exposures. **Against the spot and the hatch:** on FT-1's process, 10 µm is a tenth of the hatch and an
+eighth of the spot. A seam offset across the tracks eats into the 76 µm by which neighboring tracks overlap (a 176 µm
+pool on a 0.10 mm hatch), so lack of fusion would start at roughly 60-80 µm, in line with Rindler's 60 µm (estimate).
+Machines with 1 kW lasers run larger spots and hatches (estimate), which loosens these limits in proportion.
 
 ### 4.2 The frame: modes, floor vibration and heat
 
@@ -458,13 +464,12 @@ vibration for a 2 m steel bridge at three heights, with a fiducial fix every pas
   200-400 s. Over that time the drifts that ramp (galvos, bridge) move under 1 µm in all, while the plate's growth
   between neighboring exposures stays at about 1.5 µm (1σ) (`motion_budget.py`, `fid_interval_s`, `dT_plate_K`).
 - **Unknown until tested:** whether a 3 µm fix holds through 0.5 m of warm, flowing argon over hot powder. Heat haze
-  is predicted to bias static targets by 58-69 µm through hot air in stereo image correlation
-  ([Dastidar et al. 2023](https://doi.org/10.1051/meca/2023034)), and no published mark-location accuracy through an
-  LPBF chamber's gas was found
-  ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)). Reading the rail targets
-  beside the bed, out of the plume, and fitting many marks per fix should help (estimate). Thermal drift is real in today's machines: one dual-laser build ended with
-  the two fields 53 µm apart (Searle et al. 2024). FT-1's monitoring camera, at 39.5 µm per pixel, would need
-  sub-pixel fitting to reach 3 µm (estimate).
+  is predicted to bias static targets by 58-69 µm through hot air in stereo image correlation ([Dastidar et al.
+  2023](https://doi.org/10.1051/meca/2023034)), and no published mark-location accuracy through an LPBF chamber's gas
+  was found ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)). Reading the rail
+  targets beside the bed, out of the plume, and fitting many marks per fix should help (estimate). Thermal drift is
+  real in today's machines: one dual-laser build ended with the two fields 53 µm apart (Searle et al. 2024). FT-1's
+  monitoring camera, at 39.5 µm per pixel, would need sub-pixel fitting to reach 3 µm (estimate).
 
 ## 5. Powder: local dosing and leveling
 
@@ -574,12 +579,12 @@ each maker has shown.
 | **Seurat area printing** | a 2D image of the layer projected tile by tile from a pulsed laser and a light valve ([LLNL origin](https://doi.org/10.1364/OE.25.011788)) | 450 x 450 x 450 mm | "3kg/ hr" in 2023, with "1,700kg/hr" the 2030 goal ([TCT, 2023](https://www.tctmagazine.com/new-territories-seurat-technologies-on-the-additive/)) | the most likely route to a large jump in rate; it would still need large beds and stitching |
 | **Aerosint selective powder deposition** | a drum lays two powders, each only where it is needed | recoater-scale | bought by Desktop Metal (2021), sold to Schaeffler (2023) | local dosing is buildable as a recoater ([3dnatives, 2021](https://www.3dnatives.com/en/desktop-metal-aerosint-150720215/); [3DPrint.com, 2023](https://3dprint.com/304568/schaeffler-acquires-multi-material-3d-printing-division-from-desktop-metal/)) |
 
-**Why the industry chose fixed arrays.** Galvos are fast and mature, nothing heavy moves above the powder, and a
-fixed array scales by adding lasers to a frame, which customers buy as productivity. The moving-optics programs that
-reached about 1 m (GE's ATLAS, Fraunhofer ILT, Adira) did not become catalog machines that this study found: ATLAS
-printed MOnACO's 1 m frame (2022) but was not sold, and Adira's technology went to Nikon SLM in 2023 with no product announced. None of them
-published a stitch accuracy, and none had what this study adds: a budget for the stitch, inline checks of each strip,
-and a bed that moves in Z under a low bridge.
+**Why the industry chose fixed arrays.** Galvos are fast and mature, nothing heavy moves above the powder, and a fixed
+array scales by adding lasers to a frame, which customers buy as productivity. The moving-optics programs that reached
+about 1 m (GE's ATLAS, Fraunhofer ILT, Adira) did not become catalog machines that this study found: ATLAS printed
+MOnACO's 1 m frame (2022) but was not sold, and Adira's technology went to Nikon SLM in 2023 with no product
+announced. None of them published a stitch accuracy, and none had what this study adds: a budget for the stitch,
+inline checks of each strip, and a bed that moves in Z under a low bridge.
 
 ## 9. Alternatives and the comparison table
 
