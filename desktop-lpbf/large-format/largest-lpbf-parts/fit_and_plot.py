@@ -9,7 +9,9 @@ Writes, next to this script:
 
 Melted volume per build = part volume x parts per build. Part volume is the stated volume, or mass / density
 (the density column says which alloy value was used; those volumes are estimates and parts.csv labels them).
-Only builds whose time and volume are both known enter the fit, and only one-piece LPBF builds.
+Only LPBF builds marked fit_use = yes, whose time and volume are both known, enter the fit. Builds marked
+fit_use = macro (Hochschule Mittweida's LPBF-XXL: one 8 kW laser, 0.5-2 mm layers) are drawn as open circles
+and kept out of the fit, because their layers are 10-30 times thicker than conventional LPBF.
 """
 
 import csv
@@ -35,7 +37,18 @@ AXIS = "#c2c2c2"
 C_LPBF = "#257de0"   # slot 1, blue
 C_DED = "#f47230"    # slot 2, orange
 C_WAAM = "#00b894"   # slot 3, aqua
-C_OTHER = "#8c8c8c"  # neutral gray for EB-PBF and anything else
+C_OTHER = "#8c8c8c"  # neutral gray for cold spray and anything else
+
+# Label placement, in points from the marker, picked after looking at the render so labels don't collide:
+# id -> (dx, dy, ha, va, draw a leader line)
+LABEL_PLACE = {
+    "leap71-eplus3d-200kn-thruster": (7, 3, "left", "bottom", False),
+    "sintavia-nxg-shrouded-impeller-174kg": (7, -3, "left", "top", False),
+    "ornl-excavator-arm": (-7, 0, "right", "center", False),
+    "nwpu-blt-c919-wing-spar-flange": (7, 0, "left", "center", False),
+    "aml3d-keppel-panama-chock": (-7, 0, "right", "center", False),
+    "liverpool-in625-plate-1-laser": (-20, 40, "right", "bottom", True),
+}
 
 
 def num(x):
@@ -78,12 +91,14 @@ def main():
     parts = read("parts.csv")
     comps = read("comparators.csv")
 
-    pts = []
+    pts, mpts = [], []
     for r in parts:
         t, v = num(r.get("build_time_h")), melted_volume(r)
-        if t and v and r.get("fit_use", "").strip().lower() == "yes":
+        use = r.get("fit_use", "").strip().lower()
+        if t and v and use in ("yes", "macro"):
             lasers = num(r.get("lasers_used")) or num(r.get("lasers_machine"))
-            pts.append({"id": r["id"], "label": r.get("plot_label") or "", "t": t, "v": v, "lasers": lasers})
+            (pts if use == "yes" else mpts).append(
+                {"id": r["id"], "label": r.get("plot_label") or "", "t": t, "v": v, "lasers": lasers})
 
     out = {"n_points": len(pts)}
     if len(pts) >= 3:
@@ -97,6 +112,9 @@ def main():
                                            "max": max(per_laser), "n": len(per_laser)}
         out["points"] = [{"id": p["id"], "volume_cm3": round(p["v"], 1), "build_time_h": p["t"],
                           "rate_cm3_h": round(p["v"] / p["t"], 2), "lasers": p["lasers"]} for p in pts]
+
+    out["macro_points_not_fitted"] = [{"id": p["id"], "volume_cm3": round(p["v"], 1), "build_time_h": p["t"],
+                                       "rate_cm3_h": round(p["v"] / p["t"], 1)} for p in mpts]
 
     cpts = []
     for r in comps:
@@ -117,8 +135,8 @@ def main():
     ax.set_xscale("log")
     ax.set_yscale("log")
 
-    allv = [p["v"] for p in pts + cpts] or [1, 1e6]
-    allt = [p["t"] for p in pts + cpts] or [1, 1e3]
+    allv = [p["v"] for p in pts + mpts + cpts] or [1, 1e6]
+    allt = [p["t"] for p in pts + mpts + cpts] or [1, 1e3]
     xlo, xhi = 10 ** math.floor(math.log10(min(allv)) - 0.3), 10 ** math.ceil(math.log10(max(allv)) + 0.3)
     ylo, yhi = 10 ** math.floor(math.log10(min(allt)) - 0.2), 10 ** math.ceil(math.log10(max(allt)) + 0.2)
     ax.set_xlim(xlo, xhi)
@@ -141,7 +159,7 @@ def main():
 
     def proc_key(p):
         s = p.upper()
-        if "WAAM" in s or "ARC" in s:
+        if "WAAM" in s or "WIRE ARC" in s:
             return "WAAM"
         if "DED" in s or "EBAM" in s or "RPD" in s or "LSF" in s:
             return "DED"
@@ -154,6 +172,9 @@ def main():
                 col, mk = style[key]
                 ax.scatter([p["v"] for p in sel], [p["t"] for p in sel], s=46, marker=mk, facecolor=col,
                            edgecolor=SURFACE, linewidth=1.2, zorder=3)
+    if mpts:
+        ax.scatter([p["v"] for p in mpts], [p["t"] for p in mpts], s=46, marker="o", facecolor=SURFACE,
+                   edgecolor=C_LPBF, linewidth=1.6, zorder=4)
     if pts:
         col, mk = style["LPBF"]
         ax.scatter([p["v"] for p in pts], [p["t"] for p in pts], s=46, marker=mk, facecolor=col,
@@ -163,10 +184,14 @@ def main():
         vv = np.logspace(math.log10(min(p["v"] for p in pts)), math.log10(max(p["v"] for p in pts)), 50)
         ax.plot(vv, 10 ** (f["intercept_log10_h"] + f["slope"] * np.log10(vv)), color=C_LPBF, lw=2, zorder=2)
 
-    for p in pts + cpts:
+    for p in pts + mpts + cpts:
         if p["label"]:
-            ax.annotate(p["label"], (p["v"], p["t"]), xytext=(6, 3), textcoords="offset points", fontsize=7.5,
-                        color=INK, zorder=5)
+            dx, dy, ha, va, lead = LABEL_PLACE.get(p["id"], (6, 3, "left", "bottom", False))
+            ax.annotate(p["label"], (p["v"], p["t"]), xytext=(dx, dy), textcoords="offset points", fontsize=7.5,
+                        color=INK, ha=ha, va=va, zorder=5,
+                        bbox={"boxstyle": "square,pad=0.15", "fc": SURFACE, "ec": "none", "alpha": 0.85},
+                        arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.6, "shrinkA": 0, "shrinkB": 4}
+                        if lead else None)
 
     # legend (identity is also carried by marker shape)
     handles = []
@@ -174,8 +199,11 @@ def main():
     if pts:
         handles.append(plt.Line2D([], [], ls="none", marker="o", mfc=C_LPBF, mec=SURFACE, ms=7))
         labels.append(f"LPBF build (n = {len(pts)})")
-    for key, name in (("DED", "DED: laser powder, laser wire, EB wire, plasma wire"), ("WAAM", "Wire arc (WAAM)"),
-                      ("other", "EB powder bed and other")):
+    if mpts:
+        handles.append(plt.Line2D([], [], ls="none", marker="o", mfc=SURFACE, mec=C_LPBF, mew=1.6, ms=7))
+        labels.append("LPBF-XXL, 8 kW, 0.5-2 mm layers (not in fit)")
+    for key, name in (("DED", "Directed energy deposition (laser, blown powder)"), ("WAAM", "Wire arc (WAAM)"),
+                      ("other", "Cold spray")):
         if any(proc_key(p["process"]) == key for p in cpts):
             col, mk = style[key]
             handles.append(plt.Line2D([], [], ls="none", marker=mk, mfc=col, mec=SURFACE, ms=7))

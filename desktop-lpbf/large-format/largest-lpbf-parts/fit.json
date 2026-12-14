@@ -1,0 +1,226 @@
+{
+ "n_points": 19,
+ "fit_build_time_vs_volume": {
+  "slope": 0.5975930629272438,
+  "intercept_log10_h": 0.05457192432494957,
+  "r2": 0.6943819136278191,
+  "n": 19,
+  "slope_se": 0.09615489823013598,
+  "resid_sd_log10": 0.31829246659377286
+ },
+ "rate_cm3_h": {
+  "median": 13.789473684210526,
+  "min": 2.8865979381443303,
+  "max": 126.45833333333333
+ },
+ "rate_per_laser_cm3_h": {
+  "median": 5.6217741935483865,
+  "min": 1.4432989690721651,
+  "max": 10.672727272727272,
+  "n": 10
+ },
+ "points": [
+  {
+   "id": "leap71-eplus3d-200kn-thruster",
+   "volume_cm3": 16292.0,
+   "build_time_h": 354.0,
+   "rate_cm3_h": 46.02,
+   "lasers": 6.0
+  },
+  {
+   "id": "blt-s1000-array-panel",
+   "volume_cm3": 1306.0,
+   "build_time_h": 50.0,
+   "rate_cm3_h": 26.12,
+   "lasers": null
+  },
+  {
+   "id": "blt-s800-engine-integration-component",
+   "volume_cm3": 3293.0,
+   "build_time_h": 175.0,
+   "rate_cm3_h": 18.82,
+   "lasers": null
+  },
+  {
+   "id": "blt-s600-hydrazine-bottle-adapter",
+   "volume_cm3": 4067.0,
+   "build_time_h": 152.7,
+   "rate_cm3_h": 26.63,
+   "lasers": null
+  },
+  {
+   "id": "bugatti-chiron-brake-caliper",
+   "volume_cm3": 655.0,
+   "build_time_h": 45.0,
+   "rate_cm3_h": 14.56,
+   "lasers": 4.0
+  },
+  {
+   "id": "blt-s500-guide-rail-bracket",
+   "volume_cm3": 1567.0,
+   "build_time_h": 400.0,
+   "rate_cm3_h": 3.92,
+   "lasers": null
+  },
+  {
+   "id": "blt-small-hydrazine-adapter",
+   "volume_cm3": 448.0,
+   "build_time_h": 140.0,
+   "rate_cm3_h": 3.2,
+   "lasers": null
+  },
+  {
+   "id": "blt-s310-ti-antenna-bracket",
+   "volume_cm3": 677.0,
+   "build_time_h": 63.95,
+   "rate_cm3_h": 10.59,
+   "lasers": null
+  },
+  {
+   "id": "kust-ti-complex-part",
+   "volume_cm3": 4740.0,
+   "build_time_h": 200.0,
+   "rate_cm3_h": 23.7,
+   "lasers": null
+  },
+  {
+   "id": "blt-s310-invar-structure",
+   "volume_cm3": 186.0,
+   "build_time_h": 50.0,
+   "rate_cm3_h": 3.72,
+   "lasers": null
+  },
+  {
+   "id": "sintavia-nxg-shrouded-impeller-174kg",
+   "volume_cm3": 21245.0,
+   "build_time_h": 168.0,
+   "rate_cm3_h": 126.46,
+   "lasers": 12.0
+  },
+  {
+   "id": "liverpool-in625-plate-1-laser",
+   "volume_cm3": 262.0,
+   "build_time_h": 52.0,
+   "rate_cm3_h": 5.04,
+   "lasers": 1.0
+  },
+  {
+   "id": "liverpool-in625-plate-4-lasers",
+   "volume_cm3": 262.0,
+   "build_time_h": 19.0,
+   "rate_cm3_h": 13.79,
+   "lasers": 4.0
+  },
+  {
+   "id": "pennstate-g1-ti64",
+   "volume_cm3": 587.0,
+   "build_time_h": 55.0,
+   "rate_cm3_h": 10.67,
+   "lasers": 1.0
+  },
+  {
+   "id": "pennstate-g2-17-4ph",
+   "volume_cm3": 192.0,
+   "build_time_h": 31.0,
+   "rate_cm3_h": 6.19,
+   "lasers": 1.0
+  },
+  {
+   "id": "nist-m270-test-part",
+   "volume_cm3": 101.0,
+   "build_time_h": 20.0,
+   "rate_cm3_h": 5.05,
+   "lasers": 1.0
+  },
+  {
+   "id": "trumpf-turbocharger-wheel",
+   "volume_cm3": 56.0,
+   "build_time_h": 2.58,
+   "rate_cm3_h": 21.71,
+   "lasers": 3.0
+  },
+  {
+   "id": "trumpf-exhaust-diffuser",
+   "volume_cm3": 28.0,
+   "build_time_h": 9.7,
+   "rate_cm3_h": 2.89,
+   "lasers": 2.0
+  },
+  {
+   "id": "trumpf-brake-lever-plate",
+   "volume_cm3": 416.0,
+   "build_time_h": 17.0,
+   "rate_cm3_h": 24.47,
+   "lasers": null
+  }
+ ],
+ "macro_points_not_fitted": [
+  {
+   "id": "lhm-lpbf-xxl-450kg",
+   "volume_cm3": 56962.0,
+   "build_time_h": 190.0,
+   "rate_cm3_h": 299.8
+  },
+  {
+   "id": "lhm-lpbf-xxl-180kg",
+   "volume_cm3": 22785.0,
+   "build_time_h": 60.0,
+   "rate_cm3_h": 379.8
+  },
+  {
+   "id": "lhm-lpbf-xxl-kobra-mold",
+   "volume_cm3": 15287.0,
+   "build_time_h": 43.0,
+   "rate_cm3_h": 355.5
+  },
+  {
+   "id": "lhm-lpbf-xxl-nodes-375kg",
+   "volume_cm3": 47468.0,
+   "build_time_h": 72.0,
+   "rate_cm3_h": 659.3
+  },
+  {
+   "id": "lhm-lpbf-xxl-machine-carrier",
+   "volume_cm3": 3822.0,
+   "build_time_h": 13.0,
+   "rate_cm3_h": 294.0
+  }
+ ],
+ "comparator_points": [
+  {
+   "id": "nwpu-blt-c919-wing-spar-flange",
+   "process": "LP-DED (laser solid forming, blown powder)",
+   "volume_cm3": 44244.0,
+   "build_time_h": 120.0,
+   "rate_cm3_h": 368.7
+  },
+  {
+   "id": "ornl-excavator-arm",
+   "process": "WAAM",
+   "volume_cm3": 23057.0,
+   "build_time_h": 120.0,
+   "rate_cm3_h": 192.1
+  },
+  {
+   "id": "aml3d-keppel-panama-chock",
+   "process": "WAAM",
+   "volume_cm3": 184713.0,
+   "build_time_h": 280.0,
+   "rate_cm3_h": 659.7
+  },
+  {
+   "id": "naval-group-hollow-blade",
+   "process": "WAAM",
+   "volume_cm3": 37975.0,
+   "build_time_h": 100.0,
+   "rate_cm3_h": 379.8
+  },
+  {
+   "id": "titomic-4340-barrel-segment",
+   "process": "cold spray AM",
+   "volume_cm3": 16561.0,
+   "build_time_h": 34.0,
+   "rate_cm3_h": 487.1
+  }
+ ]
+}
