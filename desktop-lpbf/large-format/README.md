@@ -226,7 +226,138 @@ analysis 1.0 s per 400 mm field, 2 % of sections re-leveled, all estimates):
 A bridge-wide line profilometer at 100 mm/s with 50 µm pixels makes 48 million points per second across 6 sensors
 ([`powder_gas.py`](powder_gas.py), estimate), which a GPU handles in real time (estimate).
 
-<!-- MOTION -->
+## 4. Motion: can a moving gantry hold the stitch?
+
+**Short answer:** yes, if the bridge is low, the floor is quiet and every head re-registers on fiducials each pass.
+Not as first drawn. With Z on the gantry, the bridge sits 1.4 m above its carriages and sways at 15 Hz. Floor
+vibration alone then misaligns neighboring fields by more than the 60 µm where flaws start. Moving Z into the bed
+modules lowers the bridge to 0.6 m (39 Hz) and brings the stitch mismatch to 11-15 µm at 95 %, close to the 10 µm
+that showed no flaws. A fixed galvo array needs the same fiducials: over an 8 h build its galvo drift alone is larger
+than that tolerance.
+
+### 4.1 How well must neighboring fields line up?
+
+| measurement | result | source |
+|---|---|---|
+| Alloy 718 stitch zones, contour-hatch offset added on purpose | no flaws at 10 µm of added offset; about 5 flaws at 60 µm, then a rapid rise. Keeping lasers aligned to about 10 µm was called "difficult and costly" | Rindler 2022, thesis (via Edison, [`edison/moving-optics-lpbf/answer.md`](edison/moving-optics-lpbf/answer.md) section 5) |
+| IN718 walls on a two-laser Concept Laser M2 with designed misalignments | a 150 µm gap raised the porosity of angled walls from 0.023 % (one laser) to 0.236 %; 150-200 µm of shear or overlap gave 0.07-0.10 % in angled walls and 0.01-0.06 % in vertical ones (0.049 % with one laser) | [Marquez et al. 2024, SFF](https://utw10945.utweb.utexas.edu/sites/default/files/2024/108%20The%20Effects%20of%20Laser%20Misalignments%20in%20Multi-La.pdf) |
+| in-situ multi-laser calibration on a commercial machine | "errors less than 20 micrometers" | [NIST](https://www.nist.gov/publications/development-situ-laser-calibration-method-multi-laser-powder-bed-fusion-additive) |
+
+The budget below is judged against 10 µm (no flaws) and 60 µm (flaws start), as the 95 % (2σ) mismatch between two
+neighboring exposures.
+
+### 4.2 The frame: modes, floor vibration and heat
+
+[`gantry_modal.py`](gantry_modal.py) models the portal as a 3D frame (columns, a box bridge, the heads as masses and
+the X drive as a 10⁸ N/m servo spring, estimate) and shakes it with floor vibration of 100 µm/s rms in every
+1/3-octave band from 4 to 100 Hz ([`out/motion/gantry_modal.md`](out/motion/gantry_modal.md), 1.5, 2 and 3 m spans,
+three materials). [`ccx_bridge_check.py`](ccx_bridge_check.py) checks the box bridge's walls with CalculiX shells.
+
+| 2 m steel bridge, 8 heads | first mode | spot rms on a 100 µm/s floor, along / across the rails | sag |
+|---|---|---|---|
+| 0.3 m above the carriages | 69 Hz | 2.4 / 0.2 µm | 8 µm |
+| 0.6 m (Z moved into the bed modules) | 39 Hz | 1.0 / 0.3 µm | 10 µm |
+| 1.4 m (as first drawn, Z on the gantry) | 15 Hz | 6.7 / 3.9 µm | 12 µm |
+
+- **The first mode is always the portal swaying along the rails on its drive.** Aluminum and CFRP bridges raise it by
+  only 15-25 %, because the heads carry the mass and the columns and the drive set the stiffness.
+- **Sag is static and repeatable,** so it is mapped once. Moving heads along the bridge changes it by about 2 µm.
+- **Heat matters more than vibration on a steel bridge.** A 2 m steel bridge grows 23 µm per kelvin, and a 1 K
+  top-to-bottom gradient bows it enough to move the spot about 17 µm (at f = 0.5 m). CFRP cuts both by more than 20
+  times (0.7 µm/K of bow). Either the enclosure holds temperature or the fiducials remove the drift, and in practice
+  both.
+- **The box bridge needs internal diaphragms.** Without them, the walls of a 250 x 350 mm box with 10 mm walls ring at
+  270-364 Hz over a 2 m span in CalculiX's shell model, close to the bending modes. With a diaphragm every 250 mm, the
+  first wall-panel mode rises to 613 Hz ([`out/motion/ccx_bridge_check.md`](out/motion/ccx_bridge_check.md)).
+
+### 4.3 Tracking a moving head: what is sold
+
+Steering the galvo to cancel the stage's motion is a product for laser marking and micromachining. None of the
+vendors below publishes LPBF data at meter scale:
+
+- **SCANLAB XL SCAN** (an excelliSCAN or intelliSCAN IV head, SCANmotionControl, formerly syncAXIS, and an ACS stage)
+  plans one path and splits it between the stage and the scanner ahead of time. The data sheet says "no stitching
+  errors will occur", that "maximum system inaccuracy is defined solely by the sum of the scan head's and stage's
+  combined positioning errors", and that one marking job ran 41 % faster than step-and-scan
+  ([XL SCAN data sheet, 11/2026](https://www.scanlab.de/sites/default/files/2025-06/SCANLAB-XLSCAN-EN.pdf)). It also
+  names the weakness of plain on-the-fly mode: "A temporal offset between the stage and scan head reduces accuracy
+  during the stage's acceleration and braking movements." SCANLAB's 2018 release gives the scale: a "10-µs
+  transmission/preview latency, together with a scanner speed of 2.5 m/s, could already cause deviations of 25 µm"
+  ([SCANLAB, 2018](https://www.scanlab.de/sites/default/files/2020-11/PR-SCANLAB-XL-SCAN-Scanning-without-limits-20181206-EN.pdf)).
+- **SCANLAB RTC6 processing on the fly** is the simpler route. It has "two encoder inputs with 32-bit counter" and a
+  "10 µs output period" ([RTC6 brochure, 07/2021, archived](https://web.archive.org/web/2022/https://www.scanlab.de/sites/default/files/2020-08/12_RTC6%20control%20boards.pdf)):
+  the gantry moves at its own speed, and the card adds the encoder count to every command.
+- **Aerotech IFOV** splits one trajectory in real time from encoder feedback, with a 10-500 ms lookahead and a 1 or
+  5 ms update ([setup guide](https://help.aerotech.com/automation1/current/user-guides/PDF/Automation1-IFOV-Setup-User-Guide.pdf)).
+  **RAYLASE's SP-ICE-3** card has "two quadrature decoders" and a "10 μs step period"
+  ([data sheet](https://shop.amstechnologies.com/media/98/e8/44/1720719690/SP-ICE-3-Deflection-Unit-Control-Card-Raylase-Datasheet.pdf)),
+  and Novanta's SyncMaster claims "zero stitching error"
+  ([Laser Focus World, 2020](https://www.laserfocusworld.com/software-accessories/positioning-support-accessories/article/14169043/cambridge-technology-laser-control-method-offers-large-field-laser-processing)).
+- **In LPBF,** Fraunhofer ILT's futureAM machine moved a head with "five laser-scanner-systems" over 1000 x 800 x
+  500 mm with "a synchronized movement of the galvanometer scanners and the linear axis system"
+  ([futureAM, 2019](https://www.futuream.fraunhofer.de/en/news_and_media/video-multi-scanner-on-the-fly-processing-LPBF.html)),
+  and GE's ATLAS was "gantry-based" (section 8). Neither published a stitch accuracy.
+
+**Why SCANLAB's 25 µm warning does not bite here.** That error comes from latency multiplied by a fast move shared
+between stage and scanner. In this concept the galvo makes every fast move, and the gantry crawls at a near-constant
+1-10 mm/s while lasing, so a 10 µs timing error is 0.01-0.1 µm (`motion_budget.py`). The gantry does not lase while it
+brakes or turns at the end of a pass.
+
+### 4.4 The error budget
+
+[`motion_budget.py`](motion_budget.py) adds the 1σ errors of two neighboring exposures, from two heads or from one
+head on two passes. The fast terms are floor vibration, drive ripple, leveler drag, on-the-fly timing and galvo
+repeatability. The slow ones are galvo thermal and long-term drift, bridge bow and growth, and plate growth. The
+static ones are the X scale and Abbe errors. The fiducial fix resets the slow terms and adds its own error. A slow
+term grows as a ramp between updates, so it counts in proportion to the time since the last fix. The mismatch at 95 %
+is 2√2 times the root sum of squares. Inputs and their sources are in
+[`motion_budget_inputs.csv`](motion_budget_inputs.csv), and every term is in
+[`out/motion/motion_budget.md`](out/motion/motion_budget.md).
+
+| set-up | first mode | mismatch at 95 %, office floor (400 µm/s) | quiet floor (100 µm/s) | largest terms |
+|---|---|---|---|---|
+| G0: as first drawn: steel bridge 1.4 m up, calibrated once per 8 h, no temperature control | 15 Hz | 92 µm | 55 µm | floor vibration, bridge bow, galvo drift, plate growth |
+| G1: G0 with a fiducial fix every pass, a mapped scale and a conditioned enclosure | 15 Hz | 77 µm | 22 µm | floor vibration |
+| **G2: G1 with the bridge 0.6 m up (Z in the bed modules)** | 39 Hz | **15 µm** | **11 µm** | floor vibration, the fiducial fix |
+| G3: G1 with active galvo correction of the measured vibration | 15 Hz | 12 µm | 12 µm | the fiducial fix |
+| G4: CFRP bridge 0.6 m up, conditioned, no fiducials | 48 Hz | 43 µm | 34 µm | floor vibration, galvo long-term drift, plate growth |
+| F0: fixed galvo array on an 80 Hz frame (estimate), calibrated once per build | 80 Hz | 44 µm | 34 µm | floor vibration, galvo long-term drift, plate growth |
+| F1: F0 with a fiducial fix every 5 minutes | 80 Hz | 30 µm | 12 µm | floor vibration |
+
+![Stitch error budget by set-up, and against floor vibration](out/motion/fig_motion_budget.png)
+
+*Left: the mismatch at 95 % on an office floor for each set-up, each bar split into fast, slow, static and fiducial
+terms by their share of the variance; the diamond is the total on a quiet floor. Right: the mismatch against floor
+vibration for a 2 m steel bridge at three heights, with a fiducial fix every pass.*
+
+- **The tall bridge fails on vibration, and fiducials cannot fix that.** They remove what drifts over minutes, not a
+  15 Hz sway. Active correction (G3) would rescue it: accelerometers or an interferometer on each head feeding the
+  galvo leave 2 sin(πfτ), about 5 % of a 15 Hz sway at a 0.5 ms loop delay (estimate). That is a research item, not a
+  product.
+- **Moving Z into the bed is the change that matters.** It costs a lift under each bed module (the screw jacks in the
+  render), and it buys a 39 Hz bridge that deflects 3 µm and settles in 0.2 s when it turns at the end of a pass,
+  against 22 µm and 1.6 s for the tall one (settling to 1 µm, model).
+- **The fiducial fix sets the floor of the budget.** For G2 on an office floor, a fix good to 1, 3, 5 or 10 µm (1σ)
+  gives 13, 15, 19 or 31 µm. A 3 µm fix is an estimate to be tested (section 10).
+- **A fixed array is not exempt.** If it is calibrated only once a build, SCANLAB's 8 h drift (under 20 µrad of
+  offset, 11 µm at a 0.55 m throw, and under 20 ppm of gain, 4 µm at a 200 mm half-field) plus 1 K of plate growth
+  put it at 34 µm even on a quiet floor (F0). NIST's in-situ calibration and the fiducials here are the same idea,
+  and with them the gantry (G2, 11-15 µm) is no worse than the fixed array (F1, 12-30 µm).
+- **The floors are worst-case criterion curves,** applied at full level in every band from 4 to 100 Hz. A real floor
+  is usually below its class curve at most frequencies (estimate), so the absolute numbers are conservative and the
+  comparison between set-ups is the point. A machine this size would sit on its own slab: the plinth in the render.
+
+### 4.5 Fiducials
+
+- **Targets:** fixed marks every 250 mm along both rail beams (in the render), marks on the build plate, and, for
+  long builds, small marks printed into the containment walls every few millimeters of height (estimate).
+- **Reading them:** each head carries a camera (in the render, beside the scan head) that reads the rail targets as
+  the gantry passes. A coaxial camera that looks through the scan lens, or a low-power mark on a witness strip that
+  the camera then measures, ties the reading to where the beam actually lands (estimate).
+- **Updating:** once per pass, each head's offset, scale and rotation are refitted. A 2 m pass at about 10 mm/s takes
+  200-400 s, short enough that the slow terms move less than 1 µm in between (`motion_budget.py`, `fid_interval_s`).
+- **Unknown until tested:** whether a 3 µm fix holds through 0.5 m of warm, flowing argon over hot powder. FT-1's
+  monitoring camera, at 39.5 µm per pixel, would need sub-pixel fitting to reach it (estimate).
 
 ## 5. Powder: local dosing and leveling
 
