@@ -372,6 +372,8 @@ is 2√2 times the root sum of squares. Inputs and their sources are in
 | G4: CFRP bridge 0.6 m up, conditioned, no fiducials | 48 Hz | 43 µm | 34 µm | floor vibration, galvo long-term drift, plate growth |
 | F0: fixed galvo array on an 80 Hz frame (estimate), calibrated once per build | 80 Hz | 44 µm | 34 µm | floor vibration, galvo long-term drift, plate growth |
 | F1: F0 with a fiducial fix every 5 minutes | 80 Hz | 30 µm | 12 µm | floor vibration |
+| R0: rotary bed (alternative C), arms as one 40 Hz mode (estimate), calibrated once per build | 40 Hz | 67 µm | 36 µm | floor vibration, galvo long-term drift, plate growth |
+| R1: R0 with a fiducial fix on table marks every revolution, encoder and bearing mapped | 40 Hz | 59 µm | 19 µm | floor vibration |
 
 ![Stitch error budget by set-up, and against floor vibration](out/motion/fig_motion_budget.png)
 
@@ -395,6 +397,17 @@ vibration for a 2 m steel bridge at three heights, with a fiducial fix every pas
 - **The floors are worst-case criterion curves,** applied at full level in every band from 4 to 100 Hz. A real floor
   is usually below its class curve at most frequencies (estimate), so the absolute numbers are conservative and the
   comparison between set-ups is the point. A machine this size would sit on its own slab: the plinth in the render.
+- **The fixed array and the rotary bed use a one-mode stand-in, which is pessimistic.** For the gantry the FEA gives
+  the spot's response; for F0-F1 and R0-R1, [`motion_budget.py`](motion_budget.py) and
+  [`rotary_budget.py`](rotary_budget.py) treat the frame as one mode that moves the spot one for one. At the portal's
+  own frequencies, that stand-in over-predicts the FEA 1.2 times at 69 Hz and 5 times at 39 Hz, so the office-floor
+  numbers of F and R are high next to G's. On a quiet floor the difference matters little (F1 12 µm, G2 11 µm).
+- **The rotary bed needs stiff arms** ([`out/motion/rotary_budget.md`](out/motion/rotary_budget.md), estimate). With
+  a fix every revolution it reaches 19 µm on a quiet floor with arms at 40 Hz, and 14 µm with arms at 80 Hz; on an
+  office floor, 59 and 31 µm. The turntable's own terms are small once mapped: the HEIDENHAIN ERA 8000 tape
+  encoder's graduation is good to ±4.7 to ±0.9 arc seconds over 0.46-3 m diameters
+  ([brochure, 2022](https://www.heidenhain.us/wp-content/uploads/2022/08/PR_Modular_Angle_Encoders_Scale_Drum_Tape_ID1371806_en.pdf)),
+  so about ±1 arc second for a 2.4 m table (estimate), or ±6 µm at its 1.2 m rim before mapping.
 
 ### 4.5 Fiducials
 
@@ -531,7 +544,7 @@ the fixed array (section 4). Sizes, costs and maturity levels are estimates unle
 | **build time, IN718 nozzle 1 m / 2 m** (model) | 82 / 301 h | 87 / 279 h (16 / 36 lasers) | 77 / 308 h | 117 / 470 h (half the lasers of A; per laser, about the same) | 2 m with a 1.4 m seed: 488 h with DED at 80 cm³/h, 1,955 h at 16 cm³/h | LP-DED 151 / 604 h; wire arc cannot make channel walls |
 | **2 m ring / 2 m block** (model) | 192 / 2,386 h | 120 / 839 h (36 / 24 lasers) | 204 h / annulus only | 368 / 4,752 h | as A for the seed; flanges and bosses by DED | LP-DED 528 / 6,300 h; wire arc 235 / 2,260 h |
 | **share of time spent on powder** (section 3.4) | 3-29 % | 32-62 % | 10-25 % | 0-5 % | as A | none |
-| **stitch at 95 %, quiet / office floor** (section 4) | 11 / 15 µm | 12 / 30 µm with fiducials; 34 / 44 µm without | not modeled; marking on the fly at constant speed, like A | tiles in X and Y; Adira claimed "100 micron accuracy" | as A in the seed; the seed-to-DED interface to be qualified | no seams |
+| **stitch at 95 %, quiet / office floor** (section 4) | 11 / 15 µm | 12 / 30 µm with fiducials; 34 / 44 µm without | 19 / 59 µm with a fix every revolution, arms taken as one 40 Hz mode (estimate; 14 / 31 µm at 80 Hz) | tiles in X and Y; Adira claimed "100 micron accuracy" | as A in the seed; the seed-to-DED interface to be qualified | no seams |
 | **finest walls** | LPBF: under 0.25 mm ([Gradl](https://doi.org/10.13140/rg.2.2.10504.75527), via Edison) | LPBF | LPBF | LPBF | LPBF in the seed; over 1 mm in the DED | LP-DED: over 1 mm (same source); wire arc: several mm, then machining (estimate) |
 | **powder in the machine, 2 m nozzle** (section 5) | about 1,200 kg, dosed inside printed walls | about 39,700 kg, full bed | the annulus only (between the two) | local | as A for the seed | powder or wire as deposited |
 | **cost class** (estimate) | high: 8 x 1 kW heads, precision axes over several meters, enclosure | highest: 16-36 x 1 kW and a 2 m chamber | high, plus a large precision turntable | medium: 4 heads, but 4 chambers | A plus a DED head on the bridge or a robot | lowest per kg/h |
@@ -612,7 +625,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
   blocking. Its fixed array runs at 5.5 cm³/h per laser, against PR 444's measured median of 5.6 (section 3).
 - A motion study: a frame FEA of the portal (54 cases of span, height, material and head count; modes, floor
   vibration, sag, heat), a CalculiX shell check of the bridge, and a stitch budget with sourced galvo, encoder and
-  floor specs for 7 set-ups on 2 floors (section 4).
+  floor specs for 7 set-ups on 2 floors, plus 2 for the rotary bed (section 4).
 - Powder and gas arithmetic: inventory with local dosing, doser throughput, packing from weighed doses, the
   profilometer's data rate, and argon for four gas options (sections 5, 7).
 - Literature: three Edison tasks (moving optics, layer time, hybrid LPBF-DED) and two research sub-agents (galvo-stage
@@ -625,7 +638,8 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 
 - **The bed's Z lifts are not modeled.** Neither the screw jacks' stiffness nor how well several modules stay in
   step when lowered together is in the stitch budget.
-- **The rotary bed has no motion budget,** only build times.
+- **The rotary bed's arms are not modeled.** Its budget treats them as one mode of an estimated 40 Hz; an FEA of the
+  arms and the post would replace that.
 - **No CFD of a moving shroud.** PR 397's CFD is of a fixed slot, and the 10-30 % entrainment under the shroud is an
   estimate.
 - **No thermal or residual-stress model** of meter-scale parts, of the containment walls, or of a large seed
@@ -650,6 +664,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 | [`gantry_modal.py`](gantry_modal.py) | frame FEA of the portal | `out/motion/gantry_modal.*` |
 | [`ccx_bridge_check.py`](ccx_bridge_check.py) | CalculiX shell model of the box bridge (needs `ccx`) | `out/motion/ccx_bridge_check.*` |
 | [`motion_budget_inputs.csv`](motion_budget_inputs.csv), [`motion_budget.py`](motion_budget.py) | the stitch error budget | `out/motion/motion_budget.*`, `fig_motion_budget.png` |
+| [`rotary_budget_inputs.csv`](rotary_budget_inputs.csv), [`rotary_budget.py`](rotary_budget.py) | the same budget for the rotary bed (estimate) | `out/motion/rotary_budget.*` |
 | [`powder_gas.py`](powder_gas.py) | powder inventory, doser, packing, profilometer and argon | `out/powder_gas/` |
 | [`hybrid_estimate.py`](hybrid_estimate.py) | LPBF seed plus LP-DED extension | `out/hybrid/` |
 | [`concept_cad.py`](concept_cad.py), [`concept_render.py`](concept_render.py) | concept CAD (CadQuery) and renders (PyVista) | `out/cad/` |
@@ -661,7 +676,7 @@ cd desktop-lpbf/large-format
 pip install numpy scipy matplotlib cadquery pyvista    # CalculiX (ccx) only for ccx_bridge_check.py
 python timing_model.py                                 # then --spread 50 --tag _spread50, and --spread 200 --tag _spread200
 python timing_figures.py && python timing_summary.py
-python gantry_modal.py && python ccx_bridge_check.py && python motion_budget.py
+python gantry_modal.py && python ccx_bridge_check.py && python motion_budget.py && python rotary_budget.py
 python powder_gas.py && python hybrid_estimate.py
 python concept_cad.py && xvfb-run -a -s "-screen 0 1600x1000x24" python concept_render.py
 ```
