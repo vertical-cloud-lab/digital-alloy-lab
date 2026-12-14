@@ -26,7 +26,8 @@ real builds only for scale.
     vibration, which fiducials cannot remove; flaws start at 60 µm. Lower the bed modules instead and keep the bridge
     0.6 m up (39 Hz): with fiducials the stitch is 11-15 µm, close to the 10 µm where no flaws were found (section 4).
   - **Change 2, register every pass.** Each head reads fiducials once per pass, in a conditioned enclosure. Fixed
-    arrays need the same: SCANLAB's own 8 h drift is larger than the tolerance.
+    arrays need the same: SCANLAB's 8 h drift spec alone allows about 11 µm at a 0.55 m throw, the whole 10 µm
+    tolerance.
   - **Change 3, rework the powder tools.** Put a slot or fluted-roller doser and a profilometer row on both sides of
     the bridge: the lab's doser tubes would need one every 5 mm (section 5).
   - **What already works:** steering the galvos from the gantry's encoder is sold today, and at 1-10 mm/s its timing
