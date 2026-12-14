@@ -1,0 +1,233 @@
+{
+ "best": {
+  "design": {
+   "laser": "L1v2",
+   "cooling": "loop",
+   "chamber": "box",
+   "bed": "d40",
+   "t3_route": "na",
+   "t3_gas": "na",
+   "d40_gas": "recipe47",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g4b",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d508",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "pinode",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.7798017555985999,
+  "safety": true,
+  "purchases": [
+   28166.359130481487,
+   34846.8621582037,
+   45387.15647592593
+  ],
+  "facility": [
+   3100.0,
+   7400.0,
+   23200.0
+  ],
+  "weeks": [
+   7.410525641025643,
+   17.707500000000003,
+   43.32533333333334
+  ],
+  "hours": [
+   364.6830538461538,
+   632.3758750000001,
+   1129.006
+  ],
+  "split": {
+   "machining": 105.99999999999999,
+   "assembly": 284.31000000000006,
+   "cabinet": 110.97000000000003,
+   "BYU builds": 67.5,
+   "orders, redraws, paperwork": 63.595874999999985
+  },
+  "date": [
+   "2027-02-11",
+   "2027-04-23",
+   "2027-10-20"
+  ],
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
+  ]
+ },
+ "cheapest_e8": {
+  "design": {
+   "laser": "L1b",
+   "cooling": "chiller",
+   "chamber": "box",
+   "bed": "d40_then_t3",
+   "t3_route": "byu_shop",
+   "t3_gas": "bo",
+   "d40_gas": "na",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g3",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d100",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "opta",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.8439461148511174,
+  "safety": true,
+  "purchases": [
+   29788.537715000006,
+   36947.2063975,
+   47949.065534999994
+  ],
+  "facility": [
+   3600.0,
+   8650.0,
+   25200.0
+  ],
+  "weeks": [
+   8.083616666666666,
+   19.662175961538463,
+   48.87116666666667
+  ],
+  "hours": [
+   419.8605230769231,
+   735.4870384615385,
+   1313.1350000000002
+  ],
+  "split": {
+   "machining": 154.79999999999998,
+   "assembly": 327.5412692307693,
+   "cabinet": 136.21500000000003,
+   "BYU builds": 67.5,
+   "orders, redraws, paperwork": 49.43076923076923
+  },
+  "date": [
+   "2027-02-16",
+   "2027-05-07",
+   "2027-11-29"
+  ],
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
+  ]
+ },
+ "knee": {
+  "design": {
+   "laser": "L1b",
+   "cooling": "chiller",
+   "chamber": "box",
+   "bed": "d40",
+   "t3_route": "na",
+   "t3_gas": "na",
+   "d40_gas": "recipe47",
+   "piston": "byu_screw",
+   "powder": "slit15",
+   "frame": "g3",
+   "route": "byu_shop",
+   "dump": "eksma",
+   "window": "d508",
+   "circuits": "C",
+   "field_eval": "prebooked",
+   "site": "buy",
+   "handling": "glove_bag",
+   "cylinder": "wall",
+   "pump": "yes",
+   "controls": "rtc4_refurb_pc",
+   "monitoring": "deferred",
+   "crew": "2",
+   "recoater": "byu_belt",
+   "frame_src": "cut_8020",
+   "heater": "generic",
+   "cab": "lean",
+   "io": "pinode",
+   "shop": "students",
+   "owned": "checked",
+   "tax": "byu",
+   "well": "cold",
+   "edm": "pf",
+   "family": "diy"
+  },
+  "function": 0.6952207018098666,
+  "safety": true,
+  "purchases": [
+   27417.134130481485,
+   34033.5496582037,
+   44509.756475925926
+  ],
+  "facility": [
+   3600.0,
+   8650.0,
+   25200.0
+  ],
+  "weeks": [
+   7.410525641025641,
+   17.41951658653846,
+   43.30713333333334
+  ],
+  "hours": [
+   361.23305384615384,
+   625.7806634615386,
+   1116.214
+  ],
+  "split": {
+   "machining": 105.99999999999999,
+   "assembly": 284.96114423076926,
+   "cabinet": 110.97000000000003,
+   "BYU builds": 67.5,
+   "orders, redraws, paperwork": 56.34951923076922
+  },
+  "date": [
+   "2027-02-11",
+   "2027-04-22",
+   "2027-10-20"
+  ],
+  "owned_checks": [
+   "G1: Read its make, CGA fitting and range: if it is a CGA-580 flowmeter regulator to at least 70 scfh it is G1; otherwise buy G1 ($330). Not G1b (86 L/min).",
+   "S13: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S14: Each LPBF operator must already be fit-tested on one of these masks (they are the atomizer's), and the label must show NIOSH P100 approval; otherwise buy S13 and S14 ($131: two half masks and three filter packs).",
+   "S20: Two checks. Read the nameplate: it must list Class II, Division 1, Group E (with the hose and wands it is used with). And get Nilfisk's written approval for AlSi10Mg: its spec sheet footnotes Group E with '* Collection of commercial alloys is subject to individual approval by our application engineer'. If either fails, buy S20 ($3,190, in the high end)."
+  ]
+ }
+}
