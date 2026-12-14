@@ -56,7 +56,7 @@ parts?". Every number below has a source link, is computed from `parts.csv` (mar
 | 7 | Copper combustion chamber | AMCM, M 8K (8) | copper alloy | not stated | 1,200 | not published | photo caption only | [AMCM](https://amcm.com/) |
 | 8 | Rocket compartment (show part) | Eplus3D, EP-M1250 (9) | IN718 | 2022 | 630 x 630 x 1,100 | not published | maker | [TCT](https://www.tctmagazine.com/eplus-3d-launches-nine-laser-metal-3d-printer/) |
 | 9 | Nozzle expansion section (show part) | Eplus3D, EP-M1250 (9) | stainless steel | 2022 | Ø1,050 x 160 | about 160 h | maker | [3DPI](https://3dprintingindustry.com/news/new-nine-laser-eplus3d-ep-m1250-3d-printer-to-debut-at-formnext-2022-216512/) |
-| 10 | Rocket stabilizer fin | Farsoon, FS812M-U (10) | TA15 titanium | 2026 | 750 x 195 x 1,035 | not published | maker | [Farsoon](https://www.farsoon-gl.com/products/fs811m/) |
+| 10 | Rocket stabilizer fin | Farsoon, FS812M-U (up to 10) | TA15 titanium | 2026 | 750 x 195 x 1,035 | not published | maker | [Farsoon](https://www.farsoon-gl.com/products/fs811m/) |
 
 Pages without a date were read on 2026-12-14. Just below the top 10, at about 1 m, are five more parts:
 
