@@ -57,6 +57,9 @@ Labor counts in hours and weeks, not dollars.
    - **B** is the highest function under $35,000. Its twin with the Opta I/O node is $500 cheaper and 0.6 weeks
      slower. The next design up in function (0.789, a steel portal frame) is about $350 over. B rests on the as-is
      import, so there is a one-in-four chance (the front's estimate) that the laser is dead and its $4,500 is lost.
+     It probably ships from Seoul, and its import fees are priced at $0-500, $250 expected (the 120 V lasers note).
+     Any duty depends on where the laser was made, which its label will show. Fees above about $400 would push B
+     over by themselves.
    - **K** is the front's knee rule applied under $35,000: nearest the ideal on function, weeks and purchases after
      scaling. Its laser comes with returns.
    - **C** prints E8 bars, but its expected purchases are about $2,000 over. It fits only if prices land near
