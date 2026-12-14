@@ -287,10 +287,10 @@ sensor options.
 **Short answer:** yes, if the bridge is low, the floor is quiet and every head re-registers on fiducials each pass.
 Not as first drawn. With Z on the gantry, the bridge sits 1.4 m above its carriages and sways at 15 Hz. On an
 office-class floor, vibration alone then misaligns neighboring fields by about 76 µm at 95 %, more than the 60 µm
-where flaws start. Moving Z into the bed
-modules lowers the bridge to 0.6 m (39 Hz) and brings the stitch mismatch to 11-15 µm at 95 % with a 3 µm fiducial
-fix, close to the 10 µm that showed no flaws, or 24-31 µm with the 8-10 µm that published calibrations reach. A fixed galvo array needs the same fiducials: over an 8 h build its galvo drift alone is larger
-than that tolerance.
+where flaws start. Moving Z into the bed modules lowers the bridge to 0.6 m (39 Hz). The stitch mismatch is then
+11-15 µm at 95 % with a 3 µm fiducial fix, close to the 10 µm that showed no flaws, or 24-31 µm with the 8-10 µm that
+published calibrations reach. A fixed galvo array needs the same fiducials: over an 8 h build its galvo drift alone
+can use up the 10 µm tolerance.
 
 ### 4.1 How well must neighboring fields line up?
 
@@ -446,8 +446,9 @@ vibration for a 2 m steel bridge at three heights, with a fiducial fix every pas
 - **Unknown until tested:** whether a 3 µm fix holds through 0.5 m of warm, flowing argon over hot powder. Heat haze
   biased static targets by 58-69 µm through hot air in stereo image correlation
   ([Dastidar et al. 2023](https://doi.org/10.1051/meca/2023034)), and nobody has published a mark-location accuracy
-  through an LPBF chamber's gas ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)). Reading the rail targets beside the bed, out of the plume, and fitting many
-  marks per fix should help (estimate). Thermal drift is real in today's machines: one dual-laser build ended with
+  through an LPBF chamber's gas
+  ([`edison/fiducial-registration/answer.md`](edison/fiducial-registration/answer.md)). Reading the rail targets
+  beside the bed, out of the plume, and fitting many marks per fix should help (estimate). Thermal drift is real in today's machines: one dual-laser build ended with
   the two fields 53 µm apart (Searle et al. 2024). FT-1's monitoring camera, at 39.5 µm per pixel, would need
   sub-pixel fitting to reach 3 µm (estimate).
 
