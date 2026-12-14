@@ -14,7 +14,49 @@ pages 8-11; [BW&CO's page](https://www.bwcoconsulting.com/fod/enable-01-27a); th
 
 Every number below has a source link, comes from a script in this folder (named), or is labeled "estimate".
 
-<!-- ANSWER -->
+## Answers in brief
+
+Model hours are lower bounds (80 µm layers at 1 kW, no supports): compare set-ups with each other, and with PR 444's
+real builds only for scale.
+
+- **Verdict on Sterling's concept: it works, with three changes, and its gains are powder, lasers and room for DED
+  rather than raw speed.**
+  - **Change 1, move Z into the bed.** A bridge that climbs its columns ends up 1.4 m above its carriages, sways at
+    15 Hz, and floor vibration alone then misaligns neighboring fields by 55-92 µm at 95 %. Flaws start at 60 µm. Lower
+    the bed modules instead and keep the bridge 0.6 m up (39 Hz): with fiducials the stitch is 11-15 µm, close to the
+    10 µm where no flaws were found (section 4).
+  - **Change 2, register every pass.** Each head reads fiducials once per pass, in a conditioned enclosure. Fixed
+    arrays need the same: SCANLAB's own 8 h drift is larger than the tolerance.
+  - **Change 3, rework the powder tools.** Put a slot or fluted-roller doser and a profilometer row on both sides of
+    the bridge: the lab's doser tubes would need one every 5 mm (section 5).
+  - **What already works:** steering the galvos from the gantry's encoder is sold today, and at 1-10 mm/s its timing
+    error is under 0.1 µm. Measuring each strip before lasing adds 1-2 % when the profilometer runs ahead of the heads.
+    A light enclosure with recirculating shrouds holds the argon at about $8,000 a build (estimate).
+  - **Against a fixed array:** with 8 heads the gantry builds 1-2 m nozzles in about the time a 16-36 laser array
+    takes (82 against 87 h, 301 against 279 h), with 2-4.5 times fewer lasers. Dosing inside printed walls cuts the
+    powder in the machine 24-34 times. It is 1.4-1.6 times slower on rings, and on dense blocks every machine is
+    limited by its laser count.
+- **Best alternative: a rotary bed for rings and nozzles.** It matches the gantry's times (77 and 308 h for 1 and 2 m
+  nozzles) with fixed heads and no traveling bridge, but it only builds annular parts and it is still research
+  (ORNL). The fixed array stays the low-risk benchmark: shipped to 3 m, fastest on rings and blocks, but heavy on
+  lasers and powder. For ENABLE, the best route is the gantry bay plus an LP-DED head in the same cell (section 9).
+- **Timing: LPBF is not too slow for meter-scale shells, but it is for solid parts of hundreds of kilograms.**
+  - Today's machines take 1-3 weeks for 10-20 L of metal (PR 444's fit to 19 real builds); the 8-head gantry or
+    rotary bed would take 3-13 days for 1-2 m IN718 nozzles and rings (model).
+  - A 2 m IN718 block takes 840 h on a 24-laser array and 2,400 h on the gantry (model). Solid parts that size are
+    DED's job.
+  - **Spreading:** Sterling's guess holds for one laser and fails for many. Recoating is 4-10 % of the time with one
+    laser, but 32-62 % on fixed arrays that cover 1-2 m beds. Doubling the spreading speed barely helps; laying powder
+    ahead of the lasers does: 3-29 % on the gantry (section 3).
+- **ENABLE.01.27A: large-format LPBF alone does not fit; LPBF and DED in one cell fits well.** The call wants
+  structures larger than "a single additive method" can make, so a bigger powder bed alone misses its focus. The
+  gantry bay as host for LPBF seeds, with LP-DED printing extensions directly onto them, answers the scale gap and its
+  "single manufacturing unit" point on measurement-to-model alignment, and it logs the "real time positioning values"
+  the call asks for. The study's own finding for the call: a larger LPBF seed is faster, not slower. For a 2 m
+  channel-wall nozzle, a hybrid takes 2,000-2,700 h when DED builds channel walls at NASA's measured fine-wall rate,
+  against 300 h on the gantry alone. LPBF should build every channel-wall section, and DED the thick features
+  (section 9.1). The subtopic is SBIR-only, so a small business with large-scale DED would have to prime (section 1).
+- **Next step:** one moving-axis module on FT-1 (section 10).
 
 ## Contents
 
@@ -57,8 +99,11 @@ What ENABLE.01.27A asks for ([Appendix 27A-I](https://www.nasa.gov/wp-content/up
   support frames, cryogenic tanks, habitat structures, power infrastructure, airlock interfaces, refueling manifolds,
   surface vehicles.
 
-**Large-format LPBF on its own** answers the scale gap, but it is "a single additive method", which the call says it is
-not seeking as the focus. A proposal built only on a bigger powder bed would score as off-topic.
+**Large-format LPBF on its own** answers the scale gap, but the call "primarily seeks" hybrid processing "to create
+larger, more complex structures than what is currently possible with a single additive method". A proposal built
+only on a bigger powder bed would likely be read as off its focus (estimate). The call also notes that today's
+single cells limit "the part dimensions to the build dimensions of a single unit", which a bay that grows by modules
+addresses.
 
 **Large-format LPBF with DED fits well, if both live in one cell.** The gantry studied here can carry an LP-DED head on
 the same bridge as the galvo heads. With local dosing (section 5), powder sits only inside printed walls, so the rest of
@@ -558,6 +603,65 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 (metrology, microstructure and properties on an exemplar section) at coupon scale.
 
 
-<!-- DONE -->
+## 11. Done and not done
 
-<!-- FILES -->
+**Done**
+
+- A timing model that schedules real layer geometry: 4 part archetypes, 8 sizes from 0.25 to 3 m, 3 alloys, 15
+  machine set-ups and 2 kinds of DED, with spreading at 50, 100 and 200 mm/s and the inline check pipelined or
+  blocking. Its fixed array runs at 5.5 cm³/h per laser, against PR 444's measured median of 5.6 (section 3).
+- A motion study: a frame FEA of the portal (54 cases of span, height, material and head count; modes, floor
+  vibration, sag, heat), a CalculiX shell check of the bridge, and a stitch budget with sourced galvo, encoder and
+  floor specs for 7 set-ups on 2 floors (section 4).
+- Powder and gas arithmetic: inventory with local dosing, doser throughput, packing from weighed doses, the
+  profilometer's data rate, and argon for four gas options (sections 5, 7).
+- Literature: three Edison tasks (moving optics, layer time, hybrid LPBF-DED) and two research sub-agents (galvo-stage
+  synchronization and drift specs; prior art), with the metrology sources added in this run (sections 4, 6, 8).
+- Concept CAD of the gantry bay and the rotary bed (CadQuery, STEP files) with four renders (sections 2, 9).
+- A hybrid seed-plus-DED estimate for the channel-wall nozzle (section 9.1).
+- ENABLE.01.27A's full text read and mapped (section 1), and a list for an FT-1-scale demonstration (section 10).
+
+**Not done**
+
+- **The bed's Z lifts are not modeled.** Neither the screw jacks' stiffness nor how well several modules stay in
+  step when lowered together is in the stitch budget.
+- **The rotary bed has no motion budget,** only build times.
+- **No CFD of a moving shroud.** PR 397's CFD is of a fixed slot, and the 10-30 % entrainment under the shroud is an
+  estimate.
+- **No thermal or residual-stress model** of meter-scale parts, of the containment walls, or of a large seed
+  distorting before DED.
+- **Costs are classes, not quotes.** No vendor was asked.
+- **The fiducial fix of 3 µm is an estimate,** and it sets the floor of the budget. It is the first thing to test.
+- **Some sources were read only second-hand:** Rindler's 2022 thesis and Pfalz et al. 2023 via Edison; Tenbrock et
+  al. 2021 not at all (closed access). Whether FT-1's RTC4 takes an encoder for on-the-fly work is not checked.
+- **A claim from the first run was dropped:** "Renishaw: recoating 28 % of the time with one laser, 53 % with four"
+  could not be traced to a source.
+- **The timing model leaves out** the lasing time of the containment walls (about 0.6-1.0 % more, estimate), support
+  structures, and rotary or DED runs of trusses and blocks.
+- **No new Edison task** was run in this resumed run. The floor vibration of any real site was not measured.
+
+## 12. Files and how to rerun
+
+| file | what it does | output |
+|---|---|---|
+| [`timing_inputs.csv`](timing_inputs.csv), [`machines.csv`](machines.csv), [`ded.csv`](ded.csv) | inputs with sources or "estimate" | |
+| [`timing_model.py`](timing_model.py) | build time by layer geometry, for every part, size, alloy and set-up | `out/timing/builds*.csv` |
+| [`timing_figures.py`](timing_figures.py), [`timing_summary.py`](timing_summary.py) | figures and the README's tables | `out/timing/` |
+| [`gantry_modal.py`](gantry_modal.py) | frame FEA of the portal | `out/motion/gantry_modal.*` |
+| [`ccx_bridge_check.py`](ccx_bridge_check.py) | CalculiX shell model of the box bridge (needs `ccx`) | `out/motion/ccx_bridge_check.*` |
+| [`motion_budget_inputs.csv`](motion_budget_inputs.csv), [`motion_budget.py`](motion_budget.py) | the stitch error budget | `out/motion/motion_budget.*`, `fig_motion_budget.png` |
+| [`powder_gas.py`](powder_gas.py) | powder inventory, doser, packing, profilometer and argon | `out/powder_gas/` |
+| [`hybrid_estimate.py`](hybrid_estimate.py) | LPBF seed plus LP-DED extension | `out/hybrid/` |
+| [`concept_cad.py`](concept_cad.py), [`concept_render.py`](concept_render.py) | concept CAD (CadQuery) and renders (PyVista) | `out/cad/` |
+| [`edison/`](edison/) | the three Edison tasks, with every artifact | |
+| [`largest-lpbf-parts/`](largest-lpbf-parts/README.md) | PR 444's study of the largest LPBF parts | |
+
+```bash
+cd desktop-lpbf/large-format
+pip install numpy scipy matplotlib cadquery pyvista    # CalculiX (ccx) only for ccx_bridge_check.py
+python timing_model.py                                 # then --spread 50 --tag _spread50, and --spread 200 --tag _spread200
+python timing_figures.py && python timing_summary.py
+python gantry_modal.py && python ccx_bridge_check.py && python motion_budget.py
+python powder_gas.py && python hybrid_estimate.py
+python concept_cad.py && xvfb-run -a -s "-screen 0 1600x1000x24" python concept_render.py
+```
