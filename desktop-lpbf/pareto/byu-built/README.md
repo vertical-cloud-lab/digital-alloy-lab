@@ -142,7 +142,8 @@ Done:
   checked against the existing FE and DEM loads;
 - a search of 36,000 designs, all gated, then 3,060 on student hours;
 - the three designs with bills, what pushes each over $35,000, a Monte Carlo and the plot;
-- two independent reviews of the model, with every finding fixed.
+- two independent reviews of the model, with every finding fixed, and a third, read-only check of these numbers
+  against the outputs.
 
 Not done:
 

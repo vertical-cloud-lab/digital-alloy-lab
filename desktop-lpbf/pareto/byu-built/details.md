@@ -511,7 +511,9 @@ Done:
 - the three designs with bills, what pushes each over $35,000, the waterfall and the plot;
 - the chance each design fits, and the designs that fit with 80 % confidence;
 - two independent reviews of the model: eight findings in the first and minor points in the second, all fixed,
-  and everything rerun.
+  and everything rerun;
+- a third, read-only check of every number in this file and the README against the outputs. It found no model
+  error, and its wording and count fixes are in.
 
 Not done:
 
