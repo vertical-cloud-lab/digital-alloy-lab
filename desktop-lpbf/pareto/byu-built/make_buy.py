@@ -62,10 +62,15 @@ def piece_sets():
     return dict(t3=set(S.T3_PIECES), d25=set(S.D25_PIECES), cube=set(S.CUBE_PIECES))
 
 
+# pieces the T3 bed needs that aren't in the front's T3 list: the block's Macor standoffs, cut by hand in the front's
+# vendor routes (space.py t3_route_levels: "Macor standoffs MK-24s cut by hand (2.3 h)")
+T3_EXTRA = {"MK-24s"}
+
+
 def used_by(pid, state, base, sets):
     if pid in base:
         return "every design (S1-FT-1)"
-    if pid in sets["t3"]:
+    if pid in sets["t3"] or pid in T3_EXTRA:
         return "T3 bed (E8 bars)"
     if pid in sets["d25"]:
         return "Ø25 sleeve"

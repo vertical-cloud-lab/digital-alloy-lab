@@ -127,27 +127,45 @@ def over_budget(d, o):
 
 
 # ---- the chance of coming in under $35,000 ------------------------------------------------------------------------
+def _split_uniform(lo, ex, hi, u):
+    """Inverse CDF of the split uniform on [lo, hi] whose mean is `ex`: uniform on [lo, ex] with probability
+    q = (hi - ex) / (hi - lo), else uniform on [ex, hi]. Keeps every draw inside the row's range and puts the mean on
+    the row's expected value (some rows' expected values aren't their midpoints)."""
+    ex = np.clip(ex, lo, hi)
+    span = np.where(hi > lo, hi - lo, 1.0)
+    q = np.where(hi > lo, (hi - ex) / span, 1.0)
+    qs = np.where(q > 0, q, 1.0)
+    left = lo + (ex - lo) * u / qs
+    right = ex + (hi - ex) * (u - q) / np.where(q < 1, 1 - q, 1.0)
+    return np.where(u < q, left, right)
+
+
 def mc(o, n=40000, seed=435):
-    """Monte Carlo of the expected-case purchases: each bought line (its freight included) and each other purchase row
-    uniform between its low and high; the owned items' checks taken as passing (their failure is listed apart).
-    Two cases: every item independent, and half of each item's spread shared by all (prices that move together:
-    a busy season, freight, one person's estimates). Returns P(purchases <= $35,000) and the 10/50/90 % points."""
+    """Monte Carlo of the purchases: each bought line (its freight included) and each other purchase row drawn
+    between its low and high, with its mean on its expected value (a split uniform); the owned items' checks taken as
+    passing (their failure is listed apart). Two cases: every item independent, and half of each item's draw shared
+    by all (prices that move together: a busy season, freight, one person's estimates). Returns P(purchases <=
+    $35,000) and the 10/50/90 % points."""
     rng = np.random.default_rng(seed)
     L = [x for x in o["lines"] if x["hi"] > 0 or x["lo"] > 0]
     lo = [x["lo"] for x in L]
     hi = [x["hi"] for x in L]
+    ex = [x.get("exp", (x["lo"] + x["hi"]) / 2) for x in L]
     for r in o["rows"]:
         if r[0].startswith(("Bought parts", "Freight inside", "Owned items bought")):
             continue
         lo.append(r[1])
+        ex.append(r[2])
         hi.append(r[3])
-    lo, hi = np.array(lo), np.array(hi)
+    lo, ex, hi = np.array(lo), np.array(ex), np.array(hi)
     out = {}
     for name, w in (("independent", 0.0), ("half shared", 0.5)):
-        u = (1 - w) * rng.random((n, len(lo))) + w * rng.random((n, 1))
-        tot = (lo + (hi - lo) * u).sum(1)
+        x_own = _split_uniform(lo, ex, hi, rng.random((n, len(lo))))
+        x_all = _split_uniform(lo, ex, hi, np.repeat(rng.random((n, 1)), len(lo), axis=1))
+        tot = ((1 - w) * x_own + w * x_all).sum(1)
         q = np.percentile(tot, [10, 50, 90])
-        out[name] = dict(p_under=float((tot <= BUDGET).mean()), p10=float(q[0]), p50=float(q[1]), p90=float(q[2]))
+        out[name] = dict(p_under=float((tot <= BUDGET).mean()), p10=float(q[0]), p50=float(q[1]), p90=float(q[2]),
+                         mean=float(tot.mean()))
     return out
 
 

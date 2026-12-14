@@ -27,8 +27,8 @@ S, E, GLK = B.S, B.E, B.GLK
 OUT = HERE / "out"
 
 BR = "desktop-lpbf/pareto/bed-recoater/README.md"
-SN = "byu-built/research/stage_notes.md"
-SP = "byu-built/research/stage_parts.csv"
+SN = "desktop-lpbf/pareto/byu-built/research/stage_notes.md"
+SP = "desktop-lpbf/pareto/byu-built/research/stage_parts.csv"
 
 # ---- inputs, each with its source -------------------------------------------------------------------------------
 ORING_CONTACT = {10: 22.2, 15: 39.8, 20: 64.5}   # N of contact, one AS568-112 FKM rod seal (BR answer 6, oring_fe.py)

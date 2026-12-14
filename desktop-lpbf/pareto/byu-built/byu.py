@@ -52,7 +52,7 @@ vendor("MISUMI (LX actuator)", (8, 12), (2, 4), "bed-recoater run: 14 days (esti
 LC.SHIP_EST.update({OWNED_VENDOR: (0, 0), MOTION: (0, 25), "80/20 Inc. (uncut sticks)": (40, 120),
                     "Heater cartridges (generic)": (0, 10), "MISUMI (LX actuator)": (15, 40)})
 
-STAGE_PARTS_SRC = "byu-built/research/stage_parts.csv"
+STAGE_PARTS_SRC = "desktop-lpbf/pareto/byu-built/research/stage_parts.csv"
 BR_SRC = "desktop-lpbf/pareto/bed-recoater/options.csv"
 CTL_SRC = "desktop-lpbf/pareto/controls/options.csv"
 
@@ -193,7 +193,7 @@ LEAN_CTL = {"S1": (867.71, 884.71, "Safety relay (Dold LG5925, manual start) wit
                    "closing the argon supply valve (controls run CTL-O2-ROOM-OX6)", f"{CTL_SRC} CTL-O2-ROOM-OX6"),
             "G5": (465.82, 865.82, "Trace O2 analyzer: Delta F FA31110A, used, as-is (controls run "
                    "CTL-O2-TRACE-DELTAF-USED)", f"{CTL_SRC} CTL-O2-TRACE-DELTAF-USED")}
-# the right-sized supplies all on DIN rail (controls run EL-PSU-RIGHT-DIN) in place of EL-PSU-RIGHT, with tax
+# the right-sized supplies all on DIN rail (controls run EL-PSU-RIGHT-DIN) in place of EL-PSU-RIGHT, before tax
 PSU_DIN = (266.70, 281.70, 352.12)
 
 
@@ -301,7 +301,7 @@ def well_levels():
 # MFGEN 101's TA-run wire EDM is the other route (fee not published). Here PF bills the wire time plus 1-2 h of
 # setup at $65/h, as an internal charge (no sales tax), on the outside shop's 1-3 week timing (its queue: 1-4 weeks).
 PF_EDM_H = (4.7 + 1.0, (4.7 + 7.8) / 2 + 1.5, 7.8 + 2.0)
-PF_EDM_SRC = ("desktop-lpbf/fast-track/parts.csv F1e (wire time); byu-built/research/shops.csv (PF Manufacturing "
+PF_EDM_SRC = ("desktop-lpbf/fast-track/parts.csv F1e (wire time); desktop-lpbf/pareto/byu-built/research/shops.csv (PF Manufacturing "
               "Shop: wire EDM, $65/h academic when last published)")
 
 
@@ -382,7 +382,7 @@ def lines_for(d):
         lo, ex, hi = S.LEVELS["edm"]["pf"].meta["usd"]
         for x in L:
             if x["id"] == "F1e":
-                x.update(lo=lo, hi=hi, exp=ex, taxable=False, status="estimate", source=PF_EDM_SRC,
+                x.update(lo=lo, hi=hi, exp=ex, taxable=False, internal=True, status="estimate", source=PF_EDM_SRC,
                          item="Wire EDM of the T3 block's bore and overflow slot on PF Manufacturing Shop's wire EDM "
                               f"({PF_EDM_H[0]:.1f}-{PF_EDM_H[2]:.1f} h at ${PF_RATE:.0f}/h, an internal charge)")
     zaber_left = d.get("recoater", "zaber") == "zaber" or d.get("piston") == "zaber_vsr20a"
@@ -422,65 +422,88 @@ def _row(rows, key):
     return None
 
 
-def made_orders(d, r):
-    """The made parts' outside orders as (vendor, usd): the route's own, then the T3 pieces'."""
+def base_orders(d):
+    """The route's own outside orders for the made parts, as (vendor, usd), before the T3 pieces'."""
     rkey, _ = E.route_of(d)
     v = E.ROUTES[rkey]
-    out = []
     if rkey.startswith("v1"):
-        for vk, o in (v.get("orders") or {}).items():
-            out.append((vk, (o["lo"] + o["hi"]) / 2))
-    else:
-        B = E.BASE["M"]
-        osh = B["fresh"][2][0] if B["fresh"] else v["osh"]
-        out.append(("OSH Cut", osh))
-        out.append(("SendCutSend", sum(B["scs"].values())))
-        out.append(("JLCCNC/JLC3DP (nozzle, collector)", sum(x["price"] for x in v["v1rows"] if x["kind"] == "nozzle"
-                                                              and not x["route"].startswith("flat"))))
+        return [(vk, (o["lo"] + o["hi"]) / 2) for vk, o in (v.get("orders") or {}).items()]
+    B = E.BASE["M"]
+    osh = B["fresh"][2][0] if B["fresh"] else v["osh"]
+    return [("OSH Cut", osh), ("SendCutSend", sum(B["scs"].values())),
+            ("JLCCNC/JLC3DP (nozzle, collector)", sum(x["price"] for x in v["v1rows"] if x["kind"] == "nozzle"
+                                                      and not x["route"].startswith("flat")))]
+
+
+def t3_orders(d):
+    """The T3 pieces' outside orders (vendor, usd) when a vendor route makes them."""
     if d["bed"] in ("t3", "d40_then_t3") and d.get("t3_route") in S.T3_VENDOR_USD:
-        merged = dict(out)
-        for vk, usd in S.T3_VENDOR_USD[d["t3_route"]].items():
-            merged[vk] = merged.get(vk, 0.0) + usd
-        out = list(merged.items())
-    return out
+        return list(S.T3_VENDOR_USD[d["t3_route"]].items())
+    return []
 
 
-def made_vendor_orders(d, r):
-    """The made parts' outside orders (vendor, usd) under the design's route: the students' route's from make_buy.csv
-    (and the front's for any group it doesn't make), else the front's."""
-    gs = student_groups(d)
-    if not gs:
-        return made_orders(d, r)
+def _merge(*lists):
     out = {}
-    for vk, usd in made_orders(d, r):
-        if BASE_GROUP in gs and (vk in ("OSH Cut", "SendCutSend") or vk.startswith("JLCCNC/JLC3DP")):
-            continue
-        out[vk] = out.get(vk, 0.0) + usd
-    for p in student_pieces(d):
-        if p["decision"] in OUT_DECISIONS and p["outside_usd"]:
-            vk = S.vendor_of_route(p["outside_best"])
-            out[vk] = out.get(vk, 0.0) + float(p["outside_usd"])
+    for xs in lists:
+        for vk, usd in xs:
+            out[vk] = out.get(vk, 0.0) + usd
     return list(out.items())
 
 
-def tax_of(d, r):
-    """Sales tax (low, expected, high) under the design's tax level, from the vendor orders."""
+def made_orders(d, r):
+    """The made parts' outside orders as (vendor, usd) as the front places them: the route's own, then the T3
+    pieces' (a vendor that has both is one order)."""
+    return _merge(base_orders(d), t3_orders(d))
+
+
+def made_vendor_orders(d, r):
+    """The made parts' outside orders (vendor, usd) under the design's route: the pieces the students' route still
+    sends out (make_buy.csv's best quotes), the front's T3 orders when a vendor makes the T3 pieces, and the route's
+    own orders when the students don't make the base pieces."""
+    gs = student_groups(d)
+    if not gs:
+        return made_orders(d, r)
+    out = [] if BASE_GROUP in gs else list(base_orders(d))
+    out += t3_orders(d)
+    for p in student_pieces(d):
+        if p["decision"] in OUT_DECISIONS and p["outside_usd"]:
+            out.append((S.vendor_of_route(p["outside_best"]), float(p["outside_usd"])))
+    return _merge(out)
+
+
+def _untaxed_internal(L):
+    """Lines that are an internal BYU charge (PF's wire EDM): no sales tax on them under any level."""
+    return [x for x in L if x.get("internal")]
+
+
+def tax_of(d, r, extra=(0.0, 0.0, 0.0)):
+    """Sales tax (low, expected, high) under the design's tax level, from the vendor orders. `extra` is the card
+    purchases this model adds outside the front's rows (tooling)."""
     rows = r["rows"]
-    if d.get("tax", "paid") == "paid":
+    lev = d.get("tax", "paid")
+    if lev == "paid":
         t = _row(rows, "Sales tax")
         dm = sum(u for _, u in made_vendor_orders(d, r)) - sum(u for _, u in made_orders(d, r))
-        return (t[1] + TAX * dm, t[2] + TAX * dm, t[3] + TAX * dm), "7.45 % on every taxable line (the front's rule)"
-    if d["tax"] == "exempt":
+        # the front taxes the whole "Bought parts" row: take PF's internal charge back out
+        il = _untaxed_internal(r["lines"])
+        ilo, ihi = sum(x["lo"] for x in il), sum(x["hi"] for x in il)
+        iexp = sum(x.get("exp", (x["lo"] + x["hi"]) / 2) for x in il)
+        inn = (ilo, iexp, ihi)
+        return (tuple(t[i + 1] + TAX * (dm + extra[i] - inn[i]) for i in range(3)),
+                "7.45 % on every taxable line (the front's rule), none on PF's internal charge")
+    if lev == "exempt":
         return (0.0, 0.0, 0.0), "none: every seller has BYU's exemption certificate on file"
-    taxed = [0.0, 0.0, 0.0]
+    taxed = list(extra)
     for (vk, rel, grp), xs in r["sched"]["boxes"].items():
         if vk == OWNED_VENDOR:
             continue
-        hi = sum(x["hi"] for x in xs)
-        ch = xs[0].get("channel")
-        if ch != "PO" and hi < BYU_TAX_LIMIT:
-            for i, k in enumerate(("lo", "exp", "hi")):
-                taxed[i] += sum(x[k] if k != "exp" else (x["lo"] + x["hi"]) / 2 for x in xs if x.get("taxable", True))
+        if xs[0].get("channel") == "PO":
+            continue
+        xs = [x for x in xs if not x.get("internal")]
+        ends = [(x["lo"], x.get("exp", (x["lo"] + x["hi"]) / 2), x["hi"]) for x in xs]
+        for i in range(3):                       # the $1,000 test on the order as it ends up at each end
+            if sum(e[i] for e in ends) < BYU_TAX_LIMIT:
+                taxed[i] += sum(e[i] for x, e in zip(xs, ends) if x.get("taxable", True))
     for vk, usd in made_vendor_orders(d, r):
         if usd < BYU_TAX_LIMIT:
             taxed = [t + usd for t in taxed]
@@ -488,9 +511,9 @@ def tax_of(d, r):
         row = _row(rows, key)
         if row:
             taxed = [taxed[i] + row[i + 1] for i in range(3)]
-    return tuple(TAX * t for t in taxed), (f"{TAX * 100:.2f} % on card orders under ${BYU_TAX_LIMIT:,.0f} and on "
-                                           "argon, powder, filament and consumables; none on purchase orders or orders "
-                                           "of $1,000 or more (BYU's certificate)")
+    return tuple(TAX * t for t in taxed), (f"{TAX * 100:.2f} % on card orders under ${BYU_TAX_LIMIT:,.0f} (tested at "
+                                           "each end), on tooling and on argon, powder, filament and consumables; "
+                                           "none on purchase orders or orders of $1,000 or more (BYU's certificate)")
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -505,6 +528,10 @@ def load_make_buy():
 
 MB = load_make_buy()
 BASE_GROUP, T3_GROUP = "every design (S1-FT-1)", "T3 bed (E8 bars)"
+D25_GROUP, CUBE_GROUP = "Ø25 sleeve", "vacuum cube (FT-1V)"
+# where each group's hours sit in the build: the Ø25 sleeve goes in at FT-1 (the front times its pieces with FT-1's),
+# the cube's pieces before the FT-1 -> FT-1V transfer
+GROUP_STATE = {D25_GROUP: "FT-1", CUBE_GROUP: "FT-1V"}
 MADE_SHIP = (15.0, 25.0, 40.0)        # a made-part vendor's shipping, each vendor once (estimate)
 OUT_DECISIONS = ("outsource", "outsource (flat)", "buy (catalog)")
 
@@ -516,6 +543,10 @@ def student_groups(d):
     g = []
     if d.get("route", "outside").startswith("byu"):
         g.append(BASE_GROUP)
+        if d["bed"] == "d25":                    # the front's route 2 makes these in BYU's shop too
+            g.append(D25_GROUP)
+        if d["chamber"] == "cube":
+            g.append(CUBE_GROUP)
     if d["bed"] in ("t3", "d40_then_t3") and d.get("t3_route") == "byu_shop":
         g.append(T3_GROUP)
     return g
@@ -536,13 +567,20 @@ def student_outside(d):
     return usd, vend
 
 
+def student_stock(d):
+    """Stock for the pieces the students make in the Ø25 and cube groups (make_buy.csv stock_usd; the base and T3
+    pieces' stock is in the F1 and F1t lines)."""
+    return sum(float(r["stock_usd"] or 0.0) for r in student_pieces(d)
+               if r["used_by"] in GROUP_STATE and r["decision"].startswith("make at BYU"))
+
+
 def student_jobs(d):
     """{state: (student hours (lo, exp, hi), assistants' hours (lo, exp, hi))} for the students' route: the students'
     own hours already carry make_buy.csv's learning penalty; the assistants' are a trained person's."""
     out = {}
     cold = d.get("well", "heated") == "cold"
     for r in student_pieces(d):
-        st = r["state"]
+        st = GROUP_STATE.get(r["used_by"], r["state"])
         a = out.setdefault(st, [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
         if cold and r["id"] == "MK-25":             # the plate from bar stock, cut and drilled by the students
             for i in range(3):
@@ -563,31 +601,44 @@ def purchases(d, r):
     rows = r["rows"]
     out, apart = [], []
     gs = student_groups(d)
+    lev = d.get("tax", "paid")
+    stock = student_stock(d)
     for row in rows:
         name = row[0]
         if name.startswith("Sales tax"):
             continue
         if name.startswith("Made parts") and gs:
-            base_front = (sum(u for vk, u in made_orders(d, r) if vk in ("OSH Cut", "SendCutSend")
-                              or vk.startswith("JLCCNC/JLC3DP")) if BASE_GROUP in gs else 0.0)
+            # the front's row less the route's own orders (the students make those pieces) plus what they still send
+            # out; the T3 vendors' share stays in the row when a vendor route makes the T3 pieces
+            base_front = sum(u for _, u in base_orders(d)) if BASE_GROUP in gs else 0.0
             usd, vend = student_outside(d)
-            new = [row[i] - base_front + usd + MADE_SHIP[i - 1] * len(vend) for i in (1, 2, 3)]
+            new = [row[i] - base_front + usd + stock + MADE_SHIP[i - 1] * len(vend) for i in (1, 2, 3)]
             out.append((f"Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; "
-                        f"{len(vend)} vendors)", *new, "outsourced-parts/out/best.csv quotes, shipping allowance"))
+                        f"{len(vend)} vendors)" + (f", and ${stock:,.0f} of stock for the Ø25 or cube pieces" if stock
+                                                   else ""), *new,
+                        "outsourced-parts/out/best.csv quotes, shipping allowance; make_buy.csv stock_usd"))
             continue
         if name.startswith("BYU shop time"):
             if d.get("shop", "students") == "pf" and byu_route(d):
                 out.append((f"PF Manufacturing Shop time (staff machinists, ${PF_RATE:.0f}/h)", row[1], row[2], row[3],
                             row[5]))
             continue                       # the students' route: no labor or machine fee (stock is in F1, F1t)
-        if name.startswith("Cabinet power supplies") and d.get("cab") == "lean":
-            out.append(("Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN), with tax", *PSU_DIN,
-                        f"{CTL_SRC} EL-PSU-RIGHT-DIN"))
+        if name.startswith("Cabinet power supplies"):
+            if d.get("cab") == "lean":
+                k = 1.0 + (TAX if lev in ("paid", "byu") else 0.0)
+                out.append(("Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN)"
+                            + (", with tax" if k > 1 else ""), *[u * k for u in PSU_DIN],
+                            f"{CTL_SRC} EL-PSU-RIGHT-DIN"))
+            elif lev == "exempt":           # the front's row carries the tax
+                out.append((name.replace(", with tax", ""), *[u / (1.0 + TAX) for u in row[1:4]], row[5]))
+            else:
+                out.append((name, row[1], row[2], row[3], row[5]))
             continue
         if any(name.startswith(k) for k in PURCHASE_KEYS):
             out.append((name, row[1], row[2], row[3], row[5]))
         else:
             apart.append((name, row[1], row[2], row[3], row[5]))
+    tool = tuple(TOOLING[i] + stock for i in range(3)) if gs else (0.0, 0.0, 0.0)   # card orders, taxed
     if gs:
         out.append(("Tooling for BYU's machining: end mills, taps, inserts, saw blades (estimate)", *TOOLING,
                     "the shops' own tools for the rest; stock is in F1 and F1t"))
@@ -595,8 +646,8 @@ def purchases(d, r):
     if at_risk:
         out.append(("Owned items bought after all (a check fails): high end only", 0.0, 0.0, at_risk,
                     "; ".join(c.split(":")[0] for c in checks)))
-    t, note = tax_of(d, r)
-    out.append((f"Sales tax ({ {'paid': 'paid on all', 'byu': 'as BYU pays it', 'exempt': 'none'}[d.get('tax', 'paid')] })",
+    t, note = tax_of(d, r, extra=tool)
+    out.append((f"Sales tax ({ {'paid': 'paid on all', 'byu': 'as BYU pays it', 'exempt': 'none'}[lev] })",
                 *t, note))
     tot = tuple(sum(x[i + 1] for x in out) for i in range(3))
     return out, apart, tot
@@ -666,7 +717,15 @@ def shop_open(wd):
 
 
 SHOP_TASK = {"S1": "deck plate and target stand made", "S2": "window stack and beam tube made",
-             "FT-0": "FT-0 parts made", "FT-1": "FT-1 parts made", "FT-1T3": "FT-1T3 pieces made"}
+             "FT-0": "FT-0 parts made", "FT-1": "FT-1 parts made", "FT-1T3": "FT-1T3 pieces made",
+             "FT-1V": "cube pieces made"}
+BASE_TASKS = ("S1", "S2", "FT-0", "FT-1")
+# Two people on one task: the front's CREW_FACTOR (two people take 0.65 of one person's days) as a rate, so a pair
+# works 1/0.65 = 1.54 times as fast as one person and spends 1.3 times the person-hours. Machining, training and the
+# cabinet split into separate pieces, trainings and harnesses, so a pair there works twice as fast (the front times
+# the cabinet the same way: its hours over two people).
+PAIR = 1.0 / E.CREW_FACTOR[2]
+PAIR_SPLIT = 2.0
 
 
 def build_jobs(d):
@@ -703,6 +762,7 @@ def student_schedule(d, r, crew=None, person_h=None):
     ms = r["milestone"]
     labor = set(E._labor_tasks(d)) | {E.CAB_T0, E.CAB_T1}
     crew_front = int(d["crew"])
+    k_front = E.CREW_FACTOR[crew_front]
     sj = student_jobs(d)
     pf = d.get("shop", "students") == "pf" and byu_route(d)
     bjobs = build_jobs(d)
@@ -723,44 +783,52 @@ def student_schedule(d, r, crew=None, person_h=None):
         T = {}
         for k, ((a, b), deps, basis, st) in tasks.items():
             dur = (a, exp_of.get(k, (a + b) / 2), b)[end]
-            T[k] = dict(deps=list(deps), dur=dur, hours=0.0, kind="calendar", shop=False)
+            T[k] = dict(deps=list(deps), dur=dur, hours=0.0, kind="calendar", shop=False, pair=PAIR)
             if k in labor:
                 if k == E.CAB_T0:
-                    h = E.CAB_H["ft0"][end] + io_h[end]
+                    h, pr = E.CAB_H["ft0"][end] + io_h[end], PAIR_SPLIT
                 elif k == E.CAB_T1:
-                    h = E.CAB_H["rest"][end]
-                else:
-                    h = dur * E.HOURS_A_DAY * crew_front
-                T[k].update(kind="labor", hours=h * LEARN[end], dur=0.0)
+                    h, pr = E.CAB_H["rest"][end], PAIR_SPLIT
+                else:                                   # one person's hours: the front's days are a crew's
+                    h, pr = dur / k_front * E.HOURS_A_DAY, PAIR
+                T[k].update(kind="labor", hours=h * LEARN[end], dur=0.0, pair=pr)
         for st, (h, ta) in sj.items():                  # the students' route (make_buy.csv)
             name = SHOP_TASK.get(st)
+            if st == "FT-1V":                           # no such task in the front's network: the cube's pieces
+                tr = "FT-1 -> FT-1V transfer"           # come before the transfer
+                if tr not in T:
+                    continue
+                T[name] = dict(deps=[], dur=0.0, hours=0.0, kind="labor", shop=True, pair=PAIR_SPLIT)
+                T[tr]["deps"].append(name)
             if name not in T:
                 continue
-            T["shop booked"] = dict(deps=[], dur=SHOP_BOOK_WD[end], hours=0.0, kind="calendar", shop=False)
+            T["shop booked"] = dict(deps=[], dur=SHOP_BOOK_WD[end], hours=0.0, kind="calendar", shop=False, pair=PAIR)
             T["shop training and sign-off"] = dict(deps=["shop booked"], dur=0.0, hours=SHOP_TRAIN_H[end],
-                                                   kind="labor", shop=True)
+                                                   kind="labor", shop=True, pair=PAIR_SPLIT)
             deps = ["shop training and sign-off", "McMaster stock and hardware"] + \
                 (["FT-1T3's bought parts in"] if st == "FT-1T3" and "FT-1T3's bought parts in" in T else [])
-            T[name] = dict(deps=list(deps), dur=0.0, hours=h[end], kind="labor", shop=True)
+            T[name] = dict(deps=list(deps), dur=0.0, hours=h[end], kind="labor", shop=True, pair=PAIR_SPLIT)
             if ta[end] > 0:
                 tn = f"{name}: the assistants' CNC"
                 T[tn] = dict(deps=["shop booked", "McMaster stock and hardware"], kind="calendar", shop=True,
-                             dur=TA_LEAD_WD[end] + ta[end] / TA_H_PER_DAY[end], hours=0.0)
+                             dur=TA_LEAD_WD[end] + ta[end] / TA_H_PER_DAY[end], hours=0.0, pair=PAIR)
                 T[name]["deps"].append(tn)
-        if pf:                                          # PF's machinists: the front's shop days, after PF's queue
+        if pf:                                          # PF's machinists: the front's shop days, after PF's queue,
             T["PF work order and queue"] = dict(deps=[], dur=PF_QUEUE_WD[end], hours=0.0, kind="calendar",
-                                                shop=False)
-            for name in SHOP_TASK.values():
-                if name in T and (name != "FT-1T3 pieces made" or d.get("t3_route") == "byu_shop"):
-                    T[name]["deps"].append("PF work order and queue")
+                                                shop=False, pair=PAIR)   # on the pieces PF makes, not on arrivals
+            pf_states = (list(BASE_TASKS) if d.get("route", "outside").startswith("byu") else []) + \
+                (["FT-1T3"] if d["bed"] in ("t3", "d40_then_t3") and d.get("t3_route") == "byu_shop" else [])
+            for st in pf_states:
+                if SHOP_TASK[st] in T:
+                    T[SHOP_TASK[st]]["deps"].append("PF work order and queue")
         for name, h, deps, holds in bjobs:
             T[name] = dict(deps=[x for x in deps if x in T], dur=0.0, hours=h[end] * LEARN[end], kind="labor",
-                           shop=False)
+                           shop=False, pair=PAIR)
             if holds in T:
                 T[holds]["deps"].append(name)
         if extras[end] > 0:
             T["orders, redraws, hand work, safety paperwork"] = dict(deps=[], dur=0.0, hours=extras[end] * LEARN[end],
-                                                                    kind="labor", shop=False)
+                                                                    kind="labor", shop=False, pair=PAIR)
             T[ms]["deps"].append("orders, redraws, hand work, safety paperwork")
         res.append(_simulate(T, ms, end, crew=crew, person_h=person_h))
     las = E.lv(d, "laser").meta
@@ -773,11 +841,12 @@ def student_schedule(d, r, crew=None, person_h=None):
                 date=tuple(str(ftlib.date_of_wd(x)) for x in wd), chain=res[1]["chain"], tasks=res[1]["T"])
 
 
-def _simulate(T, ms, end, step=0.125, crew=None, person_h=None):
-    """List scheduling in steps of `step` working days over the tasks the milestone waits on. Labor tasks take
-    person-hours: each ready task gets one person first (most remaining path first), then any free person joins the
-    top tasks (at most two on a task); machining only while the shops are open. Calendar tasks just take their time
-    once their inputs are done."""
+def _simulate(T, ms, end, crew=None, person_h=None):
+    """Event-driven list scheduling over the tasks the milestone waits on, in working days. Labor tasks take one
+    person's hours: each ready task gets one person first (most remaining path first), then any free person joins the
+    top tasks (at most two on a task, at the task's pair rate); machining only while the shops are open. Calendar
+    tasks just take their time once their inputs are done. Time moves to the next task finishing or the next day,
+    whichever is first, so a task ends when it ends and a chain of zero-length tasks takes no time."""
     crew = crew or CREW
     person_h = person_h or PERSON_H
     anc, todo = set(), [ms]
@@ -806,23 +875,39 @@ def _simulate(T, ms, end, step=0.125, crew=None, person_h=None):
     for k in T:
         tail(k)
     start, finish = {}, {}
-    left = {k: t["hours"] for k, t in T.items()}
-    prog = {k: 0.0 for k in T}
+    left = {k: (t["hours"] if t["kind"] == "labor" else t["dur"]) for k, t in T.items()}
+    used = {k: 0.0 for k in T}
     time, done_set, n = 0.0, set(), 0
-    while ms not in done_set and n < 60000:
+    eps = 1e-9
+    while ms not in done_set and n < 200000:
         n += 1
+        changed = True
+        while changed:                                 # finish whatever is ready with nothing left, at this time
+            changed = False
+            for k in T:
+                if k in done_set or not all(dd in done_set for dd in T[k]["deps"]):
+                    continue
+                start.setdefault(k, time)
+                if left[k] <= eps:
+                    finish[k] = time
+                    done_set.add(k)
+                    changed = True
+        if ms in done_set:
+            break
         ready = [k for k in T if k not in done_set and all(dd in done_set for dd in T[k]["deps"])]
+        day = int(time + eps)
+        is_open = shop_open(day)
+        horizon = (day + 1) - time
+        rate = {}                                      # per working day: days for calendar, one-person hours for labor
         for k in ready:
-            start.setdefault(k, time)
-            t = T[k]
-            if t["kind"] == "calendar" and prog[k] >= t["dur"] - 1e-9:
-                finish[k] = time
-                done_set.add(k)
-        lab = sorted([k for k in ready if T[k]["kind"] == "labor" and k not in done_set
-                      and not (T[k]["shop"] and not shop_open(time))], key=lambda k: -memo[k])
-        per = person_h[period_of(time)][end] * step
-        if per > 0 and lab:
-            give, free = {}, crew
+            if T[k]["kind"] == "calendar" and (not T[k]["shop"] or is_open):
+                rate[k] = 1.0
+        lab = sorted([k for k in ready if T[k]["kind"] == "labor" and not (T[k]["shop"] and not is_open)],
+                     key=lambda k: -memo[k])
+        ph = person_h[period_of(day)][end]
+        give = {}
+        if ph > 0 and lab:
+            free = crew
             for k in lab:
                 if free <= 0:
                     break
@@ -833,30 +918,26 @@ def _simulate(T, ms, end, step=0.125, crew=None, person_h=None):
                 if give.get(k) == 1:
                     give[k], free = 2, free - 1
             for k, g in give.items():
-                left[k] -= g * per
-                if left[k] <= 1e-9:
-                    finish[k] = time + step
-                    done_set.add(k)
-        if not lab:
-            for k in ready:
-                if T[k]["kind"] == "labor" and T[k]["hours"] <= 0 and k not in done_set:
-                    finish[k] = time
-                    done_set.add(k)
-        for k in [k for k in ready if T[k]["kind"] == "calendar" and k not in done_set]:
-            if not T[k]["shop"] or shop_open(time):
-                prog[k] += step
-        time += step
-        for k in [k for k in ready if T[k]["kind"] == "calendar" and k not in done_set]:
-            if prog[k] >= T[k]["dur"] - 1e-9:
-                finish[k] = time
-                done_set.add(k)
+                rate[k] = ph * (1.0 if g == 1 else T[k]["pair"])
+        dt = horizon
+        for k, r_ in rate.items():
+            if r_ > 0:
+                dt = min(dt, left[k] / r_)
+        dt = max(dt, 1e-7)
+        for k, r_ in rate.items():
+            left[k] -= r_ * dt
+            if k in give:
+                used[k] += give[k] * ph * dt
+        time += dt
+        if abs(time - round(time)) < 1e-7:
+            time = float(round(time))
     split = {}
     for k, t in T.items():
         if t["kind"] == "labor":
             grp = ("machining" if t["shop"] else "BYU builds" if "BYU" in k else
                    "cabinet" if k in (E.CAB_T0, E.CAB_T1) else
                    "orders, redraws, paperwork" if k.startswith("orders, redraws") else "assembly")
-            split[grp] = split.get(grp, 0.0) + t["hours"]
+            split[grp] = split.get(grp, 0.0) + used[k]
     chain, k = [], ms
     while k in T:
         chain.append((k, round(finish.get(k, float("nan")), 1)))
@@ -866,7 +947,8 @@ def _simulate(T, ms, end, step=0.125, crew=None, person_h=None):
         k = max(deps, key=lambda x: finish[x])
     return dict(finish=finish.get(ms, float("inf")), hours_total=sum(split.values()), split=split,
                 hours_after=after, chain=chain[::-1],
-                T={k: (start.get(k), finish.get(k), T[k]["kind"], T[k]["hours"]) for k in T})
+                T={k: (start.get(k), finish.get(k), T[k]["kind"], used[k] if T[k]["kind"] == "labor" else 0.0)
+                   for k in T})
 
 
 # ---------------------------------------------------------------------------------------------------------------
