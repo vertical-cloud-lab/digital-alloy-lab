@@ -1,11 +1,11 @@
 # Knee under $35,000: `byu-L1b-chiller-box-d40-recipe47-g3-d508-byu_belt-byu_screw-pinode-byu_shop-C`
 
-- **Purchases $27,328 / $33,990 / $44,446** (low / expected / high), with CB 154's facility work apart: $3,960 / $9,515 / $27,720.
-- Chance the purchases come in at or under $35,000: 87% with every price independent, 64% with half of each price's spread shared (Monte Carlo, each price uniform over its range; median $34,062).
+- **Purchases $27,417 / $34,034 / $44,510** (low / expected / high), with CB 154's facility work apart: $3,960 / $9,515 / $27,720.
+- Chance the purchases come in at or under $35,000: 88% with every price independent, 65% with half of each price's spread shared (Monte Carlo, each price uniform over its range; median $34,035).
 - Function score 0.695; prints E8 bars: no (Ø40 coupons only).
-- **Student hours 381 / 669 / 1194; weeks to first print 7.9 / 18.5 / 45.9** (first print 2027-02-15 / 2027-04-29 / 2027-11-08, at FT-1 FIRST COUPONS).
+- **Student hours 361 / 626 / 1116; weeks to first print 7.4 / 17.4 / 43.3** (first print 2027-02-11 / 2027-04-22 / 2027-10-20, at FT-1 FIRST COUPONS).
 - Safety gate: pass (strict), pass (optimistic).
-- Hours by kind (expected): assembly 331 h, cabinet 111 h, machining 106 h, BYU builds 68 h, orders, redraws, paperwork 53 h.
+- Hours by kind (expected): assembly 285 h, cabinet 111 h, machining 106 h, BYU builds 68 h, orders, redraws, paperwork 56 h.
 
 Owned items counted at $0 that need a check first (inventory.csv):
 
@@ -22,7 +22,7 @@ Owned items counted at $0 that need a check first (inventory.csv):
 - **chamber**: stock 304 NEMA 4X box, argon flow purge (FT-1) (simulation; [desktop-lpbf/fast-track/README.md](../../../../desktop-lpbf/fast-track/README.md); analysis/out/cfd (purge CFD: 1000 ppm in ~3.1 min, 100 ppm in ~5 min))
 - **bed**: Ø40 bed (the lean FT-1) (simulation; [desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv](../../../../desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv) row FT-1-d40)
 - **d40_gas**: the gas run's Ø40 recipe at 47 L/min: 55 x 5 mm slot, deck as floor (OSH Cut) (simulation; [desktop-lpbf/pareto/gas-cfd/options.csv](../../../../desktop-lpbf/pareto/gas-cfd/options.csv) ([issue 389](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/389), [PR 397](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/397); OpenFOAM, GCI on the finest three meshes) GAS-D40-OPT-OSHCUT-47)
-- **piston**: BYU-built ball-screw piston stage (estimate; byu-built/research/stage_parts.csv B; load from [desktop-lpbf/pareto/bed-recoater/options.csv](../../../../desktop-lpbf/pareto/bed-recoater/options.csv) worst_load_N_by_plate (D40 20.3 N, T3 33.1 N))
+- **piston**: BYU-built ball-screw piston stage (estimate; [desktop-lpbf/pareto/byu-built/research/stage_parts.csv](../../../../desktop-lpbf/pareto/byu-built/research/stage_parts.csv) B; load from [desktop-lpbf/pareto/bed-recoater/options.csv](../../../../desktop-lpbf/pareto/bed-recoater/options.csv) worst_load_N_by_plate (D40 20.3 N, T3 33.1 N))
 - **powder**: Ø40 hopper as re-cut in #413 (1.5 mm slit, 1.0 mm lips), pulsed (simulation; [desktop-lpbf/fast-track/README.md](../../../../desktop-lpbf/fast-track/README.md) §3.3 ([#413](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/413), [PR 418](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/418): AlSi10Mg 2.0 layers a stroke in the DEM); [desktop-lpbf/pareto/bed-recoater](../../../../desktop-lpbf/pareto/bed-recoater) ([issue 388](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/388): 2.2 layers at 30 um))
 - **frame**: gantry as drawn (g3) (simulation; [desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv](../../../../desktop-lpbf/fast-track/analysis/out/configurations/configurations.csv) struct_f1_full_head_Hz (CalculiX, bolted joints))
 - **route**: flat parts outside, the rest in BYU's shop (lean variant 2) (estimate; [desktop-lpbf/fast-track/lean/README.md](../../../../desktop-lpbf/fast-track/lean/README.md) variant 2; [flat/out/hours_flat.json](../../../../desktop-lpbf/fast-track/flat/out/hours_flat.json))
@@ -37,16 +37,16 @@ Owned items counted at $0 that need a check first (inventory.csv):
 - **controls**: RTC4 PCIe in a refurbished tower (quote; [lean/prices.csv](../../../../desktop-lpbf/fast-track/lean/prices.csv) refurb_pc)
 - **monitoring**: monitoring deferred (glands and spaces kept) (quote; [desktop-lpbf/fast-track/lean/README.md](../../../../desktop-lpbf/fast-track/lean/README.md))
 - **crew**: two people on each assembly day (estimate; lean README: CREW = 2 adds about $6,400)
-- **recoater**: BYU-built belt stage on an MGN12 rail (estimate; byu-built/research/stage_parts.csv A1; hours: CAD 6-12, brackets 3-6, assembly 3-6, ftctl backend 4-16 (controls run CTL-SW-STAGE-LX: 12 h))
+- **recoater**: BYU-built belt stage on an MGN12 rail (estimate; [desktop-lpbf/pareto/byu-built/research/stage_parts.csv](../../../../desktop-lpbf/pareto/byu-built/research/stage_parts.csv) A1; hours: CAD 6-12, brackets 3-6, assembly 3-6, ftctl backend 4-16 (controls run CTL-SW-STAGE-LX: 12 h))
 - **frame_src**: frame cut and tapped by 80/20 (as drawn) (quote; [desktop-lpbf/fast-track/parts.csv](../../../../desktop-lpbf/fast-track/parts.csv) E4)
-- **heater**: generic 24 V 50 W cartridges with spares (quote; byu-built/research/stage_parts.csv group D)
+- **heater**: generic 24 V 50 W cartridges with spares (quote; [desktop-lpbf/pareto/byu-built/research/stage_parts.csv](../../../../desktop-lpbf/pareto/byu-built/research/stage_parts.csv) group D)
 - **cab**: Dold LG5925 relay and IDEM INCH switches (the safety run's cheaper picks) (quote; [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) CTL-SAFE-LG5925, CTL-ILK-INCH)
 - **io**: Pi I/O node as drawn (C2, C3) (quote; [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) CTL-IO-PINODE)
 - **shop**: students and the ME Prototyping Lab's assistants (no fee; make_buy.csv) (estimate; research/shops.csv: ME Prototyping Lab)
 - **owned**: also owned equipment that needs a check (nameplate, fit test) at $0; its bought price in the high end (estimate; inventory.csv)
 - **tax**: BYU's exemption: no tax on purchase orders and on orders of $1,000 or more; card orders under $1,000 taxed (estimate; BYU Financial Services, sales tax pages)
 - **well**: well block left unheated: one heater zone, the bore drawn 0.12 mm longer (bed-recoater BR-H-STOCK) (estimate; [desktop-lpbf/pareto/bed-recoater/options.csv](../../../../desktop-lpbf/pareto/bed-recoater/options.csv) BR-H-STOCK-D40, BR-H-STOCK-T3; [desktop-lpbf/pareto/bed-recoater/README.md](../../../../desktop-lpbf/pareto/bed-recoater/README.md) answers 1 and 7)
-- **edm**: T3 bore on PF Manufacturing Shop's wire EDM at $65/h (estimate; [desktop-lpbf/fast-track/parts.csv](../../../../desktop-lpbf/fast-track/parts.csv) F1e (wire time); byu-built/research/shops.csv (PF Manufacturing Shop: wire EDM, $65/h academic when last published))
+- **edm**: T3 bore on PF Manufacturing Shop's wire EDM at $65/h (estimate; [desktop-lpbf/fast-track/parts.csv](../../../../desktop-lpbf/fast-track/parts.csv) F1e (wire time); [desktop-lpbf/pareto/byu-built/research/shops.csv](../../../../desktop-lpbf/pareto/byu-built/research/shops.csv) (PF Manufacturing Shop: wire EDM, $65/h academic when last published))
 
 ## Purchases
 
@@ -54,7 +54,7 @@ Owned items counted at $0 that need a check first (inventory.csv):
 |---|---:|---:|---:|---|
 | Bought parts (listing prices) | $23,450 | $28,088 | $32,725 | lines below |
 | Freight inside listing prices (not taxed) | $54 | $54 | $54 | lasers' and scan head's freight |
-| Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; 4 vendors) | $1,228 | $1,268 | $1,328 | outsourced-parts/out/best.csv quotes, shipping allowance |
+| Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; 4 vendors) | $1,228 | $1,268 | $1,328 | [desktop-lpbf/pareto/outsourced-parts/out/best.csv](../../../../desktop-lpbf/pareto/outsourced-parts/out/best.csv) quotes, shipping allowance; [desktop-lpbf/pareto/byu-built/make_buy.csv](../../../../desktop-lpbf/pareto/byu-built/make_buy.csv) stock_usd |
 | Filament: 1 kg PC, 1 kg PETG | $41 | $49 | $57 | [lean/prices.csv](../../../../desktop-lpbf/fast-track/lean/prices.csv) |
 | Argon refills and cylinder rental | $399 | $1,401 | $2,404 | lean_cost.argon_powder() at 27 L/min, x 1.75 for the nozzle's flow: 44-161 std m3 |
 | AlSi10Mg powder | $70 | $132 | $194 | 280-645 g for commissioning and 1 builds |
@@ -63,11 +63,11 @@ Owned items counted at $0 that need a check first (inventory.csv):
 | Shipping not in the listings (allowance) | $271 | $594 | $916 | lean_cost.SHIP_EST a vendor order |
 | Safety gate's fixes (SAF-BEAMCATCH, SAF-WIN-CAM, SAF-O2-STROBE), with tax and shipping | $448 | $462 | $490 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
 | Filter-change bag-out kit less its scoop (SAF-BAGOUT's bags and butyl gloves; S18 has the scoop), estimate | $84 | $116 | $149 | [desktop-lpbf/pareto/safety/options.csv](../../../../desktop-lpbf/pareto/safety/options.csv) (merged) |
-| Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN), with tax | $267 | $282 | $352 | [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) EL-PSU-RIGHT-DIN |
+| Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN), with tax | $287 | $303 | $378 | [desktop-lpbf/pareto/controls/options.csv](../../../../desktop-lpbf/pareto/controls/options.csv) EL-PSU-RIGHT-DIN |
 | Tooling for BYU's machining: end mills, taps, inserts, saw blades (estimate) | $150 | $300 | $500 | the shops' own tools for the rest; stock is in F1 and F1t |
 | Owned items bought after all (a check fails): high end only | $0 | $0 | $3,655 | G1; S13; S14; S20 |
-| Sales tax (as BYU pays it) | $715 | $944 | $1,172 | 7.45 % on card orders under $1,000 and on argon, powder, filament and consumables; none on purchase orders or orders of $1,000 or more (BYU's certificate) |
-| **Total** | **$27,328** | **$33,990** | **$44,446** | |
+| Sales tax (as BYU pays it) | $784 | $966 | $1,209 | 7.45 % on card orders under $1,000 (tested at each end), on tooling and on argon, powder, filament and consumables; none on purchase orders or orders of $1,000 or more (BYU's certificate) |
+| **Total** | **$27,417** | **$34,034** | **$44,510** | |
 
 ## Kept apart (not purchases)
 
@@ -88,28 +88,28 @@ Labor rows are the front's dollars at $30/h, shown for comparison only. This stu
 
 | Change | Purchases (expected) | Weeks (expected) | Note |
 |---|---:|---:|---|
-| as picked | $33,990 | 18.5 |  |
-| tax paid on everything (as the front) | $35,359 | 18.5 |  |
-| no tax at all (every seller has BYU's certificate) | $33,046 | 18.5 |  |
-| owned items that need a check counted as bought (owned=fits) | $36,070 | 18.5 |  |
-| nothing owned counted (owned=none) | $36,990 | 18.5 |  |
-| the well heated as drawn (H5 back) | $34,284 | 18.5 |  |
-| the Prototyping Lab won't take the CNC batch: made parts outside | $35,775 | 16.1 |  |
-| PF's machinists make the pieces ($65/h) | $36,313 | 15.9 |  |
-| Zaber and Thorlabs stages (as the front) | $38,418 | 17.5 |  |
-| three students in place of two | $33,990 | 14.9 | 669 h |
-| two people full time (8 h a working day) | $33,990 | 10.7 | 669 h |
+| as picked | $34,034 | 17.4 |  |
+| tax paid on everything (as the front) | $35,402 | 17.4 |  |
+| no tax at all (every seller has BYU's certificate) | $33,046 | 17.4 |  |
+| owned items that need a check counted as bought (owned=fits) | $36,113 | 17.4 |  |
+| nothing owned counted (owned=none) | $37,034 | 17.4 |  |
+| the well heated as drawn (H5 back) | $34,327 | 17.4 |  |
+| the Prototyping Lab won't take the CNC batch: made parts outside | $35,796 | 15.0 |  |
+| PF's machinists make the pieces ($65/h) | $36,334 | 15.0 |  |
+| Zaber and Thorlabs stages (as the front) | $38,462 | 16.5 |  |
+| three students in place of two | $34,034 | 14.2 | 642 h |
+| two people full time (8 h a working day) | $34,034 | 10.2 | 666 h |
 
 ## What would push it over $35,000
 
 | If | Purchases (expected) | Basis |
 |---|---:|---|
-| prices at the high end of every range | $44,446 (over) | each line's high price, as quoted or estimated |
-| an owned item fails its check (G1; S13; S14; S20) | $37,645 (over) | the high price of each, from inventory.csv's checks |
-| a 10 % contingency held inside the $35,000 | $37,389 (over) | the front keeps 10 % apart, on everything |
-| the field evaluation paid from the $35,000 | $39,990 (over) | $2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11) |
-| all of CB 154's facility work paid from the $35,000 | $43,505 (over) | circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720 |
-| the used laser fails on arrival (p = 0.15) | $34,390 | the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate |
+| prices at the high end of every range | $44,510 (over) | each line's high price, as quoted or estimated |
+| an owned item fails its check (G1; S13; S14; S20) | $37,688 (over) | the high price of each, from inventory.csv's checks |
+| a 10 % contingency held inside the $35,000 | $37,437 (over) | the front keeps 10 % apart, on everything |
+| the field evaluation paid from the $35,000 | $40,034 (over) | $2,500 / $6,000 / $20,000 (SAF-FIELD-EVAL, required by gate POW-11) |
+| all of CB 154's facility work paid from the $35,000 | $43,549 (over) | circuits, exhaust run, field evaluation, cooling tie-in: $3,960 / $9,515 / $27,720 |
+| the used laser fails on arrival (p = 0.15) | $34,434 | the front's risk row, the loss in full ($400): used, with returns or a guarantee: time lost, price refunded (p = 0.15), estimate |
 
 ## Lines
 

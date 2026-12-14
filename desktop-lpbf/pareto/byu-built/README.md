@@ -19,7 +19,7 @@ Prices in prose are rounded to the nearest $500. Purchases are expected values, 
 CB 154's facility work is kept apart: circuits, the exhaust run, the field evaluation and the chiller's circuit.
 Labor counts in hours and weeks, not dollars.
 
-1. **The front's knee machine, built this way, drops from about $54,000 to about $38,500 of purchases.** The front
+1. **The front's knee machine, built this way, drops from about $54,000 to about $39,000 of purchases.** The front
    priced it at $75,000 all-in; as purchases only that is $54,000. Five things save the most (table below):
    - the lab's owned equipment;
    - BYU's sales-tax exemption;
@@ -27,7 +27,7 @@ Labor counts in hours and weeks, not dollars.
    - the made pieces made at BYU;
    - leaner listed controls.
 
-   The cost is about 190 more student-hours. The used YLR-400 that machine was drawn around is no longer listed.
+   The cost is about 180 more student-hours. The used YLR-400 that machine was drawn around is no longer listed.
 
 2. **Under $35,000 there is a machine, but it prints Ø40 coupons, not E8 bars.**
 
@@ -36,45 +36,55 @@ Labor counts in hours and weeks, not dollars.
    | Laser | used YLR-300-AC, imported as-is (air-cooled) | refurbished YLR-200-SM-EOS with a TEYU CW-6000DN chiller | refurbished YLR-200-SM-EOS with a TEYU CW-6000DN chiller |
    | Bed and gas | Ø40 coupons, recipe-47 gas | Ø40 coupons, recipe-47 gas | Ø40 coupons, then the T3 bed (BO gas case) |
    | Frame, window | braced gantry (g4b), Ø50.8 window | gantry as drawn (g3), Ø50.8 window | gantry as drawn (g3), Ø100 window |
-   | **Purchases** | **about $35,000** ($200 under; $28,000 to $45,500) | **about $34,000** ($27,500 to $44,500) | **about $37,000** ($29,500 to $48,000) |
-   | Chance of $35,000 or less | 52-56 % | 64-87 % | 1-23 % |
+   | **Purchases** | **about $35,000** ($150 under; $28,000 to $45,500) | **about $34,000** ($27,500 to $44,500) | **about $37,000** ($30,000 to $48,000) |
+   | Chance of $35,000 or less | 53-57 % | 65-88 % | under 1 % to 23 % |
    | Facility work, apart | about $8,000 ($3,500 to $25,500) | about $9,500 ($4,000 to $27,500) | about $9,500 ($4,000 to $27,500) |
    | Function score (the front's) | 0.780 | 0.695 | 0.844 |
-   | Student hours | 675 (385 to 1,204) | 669 (381 to 1,194) | 781 (443 to 1,405) |
-   | **Weeks to first print**, two students | **18.8** (7.9 to 45.9) | **18.5** (7.9 to 45.9) | **21.1** (8.7 to 52.1) |
-   | First print, expected | first coupons, 2027-04-30 | first coupons, 2027-04-29 | first E8 bars, 2027-05-18 |
+   | Student hours | 632 (365 to 1,129) | 626 (361 to 1,116) | 736 (420 to 1,314) |
+   | **Weeks to first print**, two students | **17.7** (7.4 to 43.3) | **17.4** (7.4 to 43.3) | **19.7** (8.1 to 48.9) |
+   | First print, expected | first coupons, 2027-04-23 | first coupons, 2027-04-22 | first E8 bars, 2027-05-07 |
    | Safety gate | pass (strict and optimistic) | pass | pass |
    | Bill | [`bom/byu-L1v2-…`](bom/byu-L1v2-loop-box-d40-recipe47-g4b-d508-byu_belt-byu_screw-pinode-byu_shop-C.md) | [`bom/byu-L1b-…-d40-…`](bom/byu-L1b-chiller-box-d40-recipe47-g3-d508-byu_belt-byu_screw-pinode-byu_shop-C.md) | [`bom/byu-L1b-…-d40_then_t3-…`](bom/byu-L1b-chiller-box-d40_then_t3-byu_shop-bo-g3-d100-byu_belt-byu_screw-opta-byu_shop-C.md) |
 
    All three build the recoater and piston stages at BYU, have students and the ME Prototyping Lab make the made
    pieces, and keep the vacuum pump.
 
-   - **B** is the highest function under $35,000. Its twin with the Opta I/O node is $500 cheaper and 0.9 weeks
-     slower. B rests on the as-is import, so there is a one-in-four chance (the front's estimate) that the laser is
-     dead and its $4,500 is lost.
+   - **B** is the highest function under $35,000. Its twin with the Opta I/O node is $500 cheaper and 0.6 weeks
+     slower. The next design up in function (0.789, a steel portal frame) is about $350 over. B rests on the as-is
+     import, so there is a one-in-four chance (the front's estimate) that the laser is dead and its $4,500 is lost.
    - **K** is the front's knee rule applied under $35,000: nearest the ideal on function, weeks and purchases after
      scaling. Its laser comes with returns.
    - **C** prints E8 bars, but its expected purchases are about $2,000 over. It fits only if prices land near
      their low end. With no sales tax at all it is still about $36,000.
 
-   The chances come from a Monte Carlo that draws each price uniformly over its range. The first figure treats every
-   price as independent; the second lets half of each range move together.
+   The chances come from a Monte Carlo that draws each price over its range, with its mean on the expected price
+   (a split uniform: some expected prices aren't their range's midpoint). The first figure treats every price as
+   independent; the second lets half of each price move together.
 
-3. **What pushes each over $35,000.** B has $200 of room and K about $1,000. Any one of these pushes them over,
-   except a dead refurbished laser, which is refunded:
+   **Designs that fit with 80 % confidence** (`robust.py`, over the 256 safe designs whose expected purchases are
+   under $36,000):
+   - with every price independent: B's machine with the gantry as drawn (g3) and the Opta, function 0.747, about
+     $34,000 expected, 18.3 weeks, 88 % under $35,000;
+   - with half of each price shared: K's laser and chiller with the drawn 32 L/min gas case and the Opta, function
+     0.611, about $33,000 expected, 18.0 weeks, 85 % under.
+
+   Neither prints E8 bars.
+
+3. **What pushes each over $35,000.** B has about $150 of room and K about $1,000. Any one of these pushes them
+   over, except a dead refurbished laser, which is refunded:
 
    | If | B | K | C |
    |---|---:|---:|---:|
-   | As picked | $34,804 | $33,990 | $36,878 |
-   | Sales tax paid on everything (the front's rule) | $36,078 | $35,359 | $38,535 |
-   | An owned item fails its check (the vacuum's nameplate, the masks' fit test, the spare regulator) | $38,458 | $37,645 | $40,533 |
-   | The Prototyping Lab won't take the CNC batch, so the made parts go outside | $36,589 | $35,775 | $39,012 |
-   | PF's machinists make the pieces at $65/h | $37,126 | $36,313 | $43,279 |
-   | A 10 % contingency held inside the $35,000 | $38,284 | $37,389 | $40,566 |
-   | The field evaluation ($2,500 / $6,000 / $20,000, gate POW-11) paid from the $35,000 | $40,804 | $39,990 | $42,878 |
-   | All of CB 154's facility work paid from the $35,000 | $42,944 | $43,505 | $46,393 |
-   | The used laser is dead on arrival (B: price lost, p = 0.25; K and C: refunded, time lost, p = 0.15) | $39,319 | $34,390 | $37,278 |
-   | Every price at the high end of its range | $45,324 | $44,446 | $47,926 |
+   | As picked | $34,847 | $34,034 | $36,972 |
+   | Sales tax paid on everything (the front's rule) | $36,121 | $35,402 | $38,541 |
+   | An owned item fails its check (the vacuum's nameplate, the masks' fit test, the spare regulator) | $38,502 | $37,688 | $40,627 |
+   | The Prototyping Lab won't take the CNC batch, so the made parts go outside | $36,610 | $35,796 | $39,106 |
+   | PF's machinists make the pieces at $65/h | $37,147 | $36,334 | $43,350 |
+   | A 10 % contingency held inside the $35,000 | $38,332 | $37,437 | $40,669 |
+   | The field evaluation ($2,500 / $6,000 / $20,000, gate POW-11) paid from the $35,000 | $40,847 | $40,034 | $42,972 |
+   | All of CB 154's facility work paid from the $35,000 | $42,987 | $43,549 | $46,487 |
+   | The used laser is dead on arrival (B: price lost, p = 0.25; K and C: refunded, time lost, p = 0.15) | $39,363 | $34,434 | $37,372 |
+   | Every price at the high end of its range | $45,387 | $44,510 | $47,989 |
 
    Each pick's bill lists all of its changes, one at a time.
 
@@ -87,48 +97,54 @@ Labor counts in hours and weeks, not dollars.
    | Break, Dec 19 to Jan 5 (no student shop machining) | 3 h a working day | full days | nothing |
 
    - A first-timer's assembly and wiring take 1.15-1.7 times a trained person's.
+   - Each task's hours are one person's. A second person on an assembly task works at the front's crew rate: two
+     finish in 0.65 of the time and spend 1.3 times the hours. Machining, shop training and the cabinet split
+     between two people with no loss.
    - The Prototyping Lab's assistants run its CNC at about 2 h of the lab's jobs a working day.
 
    Orders, approvals and the field evaluation run on the calendar as the front times them. Expected first prints
-   land in late April to mid-May 2027:
+   land in late April to early May 2027:
 
-   - **18.5-21 weeks expected**, against the front's 6.7 with full-time crews;
-   - **8-9 weeks** at the low end: a graduate student, full days over the break;
-   - **46-52 weeks** at the high end: 15 h a week, nothing in the break, the used laser's risk weeks.
+   - **17.4-19.7 weeks expected**, against 6-8 weeks in the front's model with full-time crews and parts made
+     outside;
+   - **7.5-8 weeks** at the low end: a graduate student, full days over the break;
+   - **43-49 weeks** at the high end: 15 h a week, nothing in the break, the used laser's risk weeks.
 
-   The made pieces set the pace: the parts are done at working days 51-57. Changing the crew:
+   **The students' hours set the pace, not any one part.** Until first print the two students are busy for 98-100 %
+   of their hours, so the weeks follow the total hours. In the semester the pair works about 40 h a week, so every
+   40 h that BYU's choices add costs about a week. Changing the crew:
 
    | Crew | B | C |
    |---|---:|---:|
-   | Two students (as picked) | 18.8 weeks | 21.1 weeks |
-   | Three students | 15.3 weeks | 17.0 weeks |
-   | Two people full time | 11.1 weeks | 11.9 weeks |
+   | Two students (as picked) | 17.7 weeks | 19.7 weeks |
+   | Three students | 14.6 weeks | 15.8 weeks |
+   | Two people full time | 10.5 weeks | 11.2 weeks |
 
-   Sending the made parts outside saves about 2 weeks for about $2,000.
+   Sending the made parts outside saves 2-2.5 weeks for about $2,000.
 
 5. **Where the savings come from**, applied one at a time to the front's knee. The last two rows change the
    design: the laser and the frame. This is `report.py`'s waterfall.
 
    | Step | Purchases (expected) | Saves | Function | Weeks | Student hours |
    |---|---:|---:|---:|---:|---:|
-   | The front's knee, purchases only (tax paid, nothing owned, everything bought or sent out) | $53,958 | | 0.952 | 16.8 | 613 |
-   | Owned equipment at $0 (with its checks) | $50,736 | $3,222 | 0.952 | 16.8 | 613 |
-   | BYU's tax exemption (orders of $1,000 or more and purchase orders) | $48,158 | $2,578 | 0.952 | 16.8 | 613 |
-   | Recoater stage built at BYU (GT2 belt on an MGN12 rail) | $45,161 | $2,997 | 0.952 | 17.7 | 648 |
-   | Piston stage built at BYU (SFU1204 ball screw on two MGN12H) | $43,730 | $1,431 | 0.952 | 18.0 | 659 |
-   | Made pieces by students and the Prototyping Lab | $41,811 | $1,919 | 0.952 | 20.6 | 740 |
-   | The T3 pieces at BYU too | $40,866 | $945 | 0.952 | 21.0 | 780 |
-   | Lean listed controls (the controls run's cheaper picks) | $40,070 | $796 | 0.952 | 21.0 | 780 |
-   | Generic heater cartridges | $39,791 | $279 | 0.952 | 21.0 | 780 |
-   | Arduino Opta as the I/O node | $39,252 | $539 | 0.952 | 21.6 | 804 |
-   | One heater zone (the well left unheated) | $38,958 | $294 | 0.952 | 21.7 | 806 |
-   | The T3 bore on PF's wire EDM | $38,662 | $296 | 0.952 | 21.7 | 806 |
-   | Refurbished YLR-200-SM-EOS with a chiller (the YLR-400 listing has ended) | $37,153 | $1,509 | 0.881 | 21.2 | 787 |
-   | The gantry as drawn (g3) | $36,878 | $275 | 0.844 | 21.1 | 781 |
+   | The front's knee, purchases only (tax paid, nothing owned, everything bought or sent out) | $53,958 | | 0.952 | 15.5 | 570 |
+   | Owned equipment at $0 (with its checks) | $50,736 | $3,222 | 0.952 | 15.5 | 570 |
+   | BYU's tax exemption (orders of $1,000 or more and purchase orders) | $48,269 | $2,468 | 0.952 | 15.5 | 570 |
+   | Recoater stage built at BYU (GT2 belt on an MGN12 rail) | $45,271 | $2,998 | 0.952 | 16.2 | 596 |
+   | Piston stage built at BYU (SFU1204 ball screw on two MGN12H) | $43,840 | $1,430 | 0.952 | 16.6 | 613 |
+   | Made pieces by students and the Prototyping Lab | $42,066 | $1,774 | 0.952 | 18.8 | 701 |
+   | The T3 pieces at BYU too | $40,999 | $1,067 | 0.952 | 19.5 | 728 |
+   | Lean listed controls (the controls run's cheaper picks) | $40,224 | $775 | 0.952 | 19.5 | 728 |
+   | Generic heater cartridges | $39,944 | $280 | 0.952 | 19.5 | 728 |
+   | Arduino Opta as the I/O node | $39,405 | $539 | 0.952 | 20.1 | 752 |
+   | One heater zone (the well left unheated) | $39,112 | $294 | 0.952 | 20.1 | 753 |
+   | The T3 bore on PF's wire EDM | $38,756 | $356 | 0.952 | 20.1 | 753 |
+   | Refurbished YLR-200-SM-EOS with a chiller (the YLR-400 listing has ended) | $37,247 | $1,508 | 0.881 | 19.8 | 740 |
+   | The gantry as drawn (g3) | $36,972 | $275 | 0.844 | 19.7 | 736 |
 
 6. **Of the lasers now planned, only the two cheap used ones fit.**
    - A new YLR-300-AC adds about $13,000; the cheapest design with one is about $46,500.
-   - The SPI QUBE AC 300 adds about $17,000; the cheapest design with one is about $50,000.
+   - The SPI QUBE AC 300 adds about $17,000; the cheapest design with one is about $50,500.
    - The used YLR-300-AC import gives the most function under $35,000, but it is sold as-is.
    - The refurbished YLR-200-SM-EOS has returns, but at 200 W it scores lower (the front's build-rate term).
 
@@ -207,8 +223,8 @@ The table has 79 made pieces and 15 bought lines. Each row carries:
 
 The main calls, for the knee's pieces:
 
-- **Made at BYU by students: 8 pieces, about 68 h.** These are the piston rods, beam-tube parts, lens collar, angle
-  brackets, Macor standoffs and the T3 gas base plates.
+- **Made at BYU by students: 9 pieces, about 72 h.** These are the piston rods, beam-tube parts, lens collar, angle
+  brackets, the two sets of Macor standoffs and the T3 gas base plates.
 - **Made by the Prototyping Lab's assistants on its CNC: 9 pieces.** Students spend about 1.5 h on each and the
   assistants about 56 h in all. The pieces are the heater plates, substrate discs and T3 substrates, rod-end block,
   collimator adapter, T3 nozzle and collector bodies, and the T3 well block, whose bore goes on PF's wire EDM. These
@@ -286,13 +302,13 @@ The answer leans on these, and each moves a design across the line:
 1. **ME Prototyping Lab.**
    - Will its assistants program and cut a research lab's batch: 9 pieces, about 56 h of CNC time, with no fee?
    - How long is the queue in January?
-   - If they won't, the made pieces go outside: about $2,000 more, 2 weeks sooner.
+   - If they won't, the made pieces go outside: about $2,000 more, 2-2.5 weeks sooner.
 2. **PF Manufacturing Shop.**
    - Its current academic rate, and the queue for a wire-EDM job: the T3 bore, 112.2 x 51.2 mm with R5 corners
      through 40 mm, to ±0.0005 in., with a 5 mm overflow slot beside a 1.9 mm wall.
    - The MFGEN lab's TA-run wire EDM is the other place to ask.
 3. **Financial Services.** Whether small card orders can go tax-free. With a seller contract or a purchase order
-   they can, and that is about $900 on these bills.
+   they can, and that is about $1,000 on these bills.
 4. **The owned items' checks.**
    - The Nilfisk vacuum's nameplate (Class II, Division 1, Group E).
    - Fit tests on the atomizer's full-face masks.
@@ -355,6 +371,30 @@ The answer leans on these, and each moves a design across the line:
     - **best**: highest function at or under $35,000, ties to fewer weeks;
     - **cheapest E8**: lowest purchases that prints E8 bars, ties to higher function;
     - **knee**: the front's rule on (function, weeks, purchases) under $35,000.
+- **Schedule** (`byu.py` `student_schedule`). The front's order network, with each task that needs hands given to a
+  crew of two students:
+  - each task's hours are one person's;
+  - a free student joins the ready task with the longest path still behind it, at most two on a task;
+  - machining runs only while the shops are open.
+
+  Time moves from one task's end to the next, or to the next day, so nothing rounds up to a time step.
+- **Monte Carlo** (`report.py` `mc`, `robust.py`). 40,000 draws for each pick and 20,000 for each of the 256 designs
+  in `robust.py`. Each bought line and each purchase row is a split uniform over its range, with its mean on its
+  expected price.
+- **An independent review** of `byu.py` and `report.py` (2026-12-14) found eight errors, all small, and they are
+  fixed in the numbers here:
+  - the T3 pieces' share of two vendor orders was dropped ($123);
+  - the Ø25 sleeve's and the cube's pieces were left out of the students' route;
+  - two-person tasks were counted at 1.3 times one person's hours;
+  - 0.125-day steps added about a quarter week;
+  - three tax slips: the DIN-rail supplies and the tooling went untaxed, one order sat exactly on the $1,000 line,
+    and PF's internal charge was taxed under the front's rule;
+  - the Monte Carlo's mean sat $70 above the expected purchases;
+  - PF's queue was put on outside deliveries;
+  - the T3 block's Macor standoffs (MK-24s) were outside the T3 group.
+
+  None changed a pick or the gate. The weeks fell by about 1-1.5 and the hours by about 45; the purchases rose by
+  $40-100.
 - **Left out, with the reason:**
   - the used YLR-400 (its listing ended), the new YLR-400 and the other lasers outside the four now planned;
   - the room's own O2 monitor (`site=cb154`): there isn't one;
@@ -378,11 +418,12 @@ The answer leans on these, and each moves a design across the line:
 | `run_byu.py`, [`out/`](out/) | The search: `phase1.csv.gz`, `phase2.csv`, `phase2_safe.json`, `picks.json` |
 | `report.py`, [`bom/`](bom/), `front.png`, `out/report.json` | The three bills, their one-at-a-time changes, the Monte Carlo, the waterfall and the plot |
 | `checks.py`, [`checks.md`](checks.md), `out/checks.json` | Checks against the FE and DEM loads, and the gate on each pick |
+| `robust.py`, `out/robust.csv`, `out/robust.json` | The chance of $35,000 or less for every safe design under $36,000, and the best at 80 % |
 
-To rerun (numpy, pandas, matplotlib; about 10 minutes on three workers):
+To rerun (numpy, pandas, matplotlib; about 3 minutes on three workers):
 
 ```bash
-python make_buy.py && python run_byu.py && python checks.py && python report.py
+python make_buy.py && python run_byu.py && python checks.py && python report.py && python robust.py
 ```
 
 ## Done and not done
@@ -395,7 +436,9 @@ Done:
 - build-at-BYU levels for the recoater, piston, frame cutting, heaters, one heater zone, wire EDM, controls and I/O,
   each checked against the bed-recoater FE and DEM loads and gated;
 - the search over the planned lasers on purchases, function, safety and student-hour weeks;
-- the three designs with bills, what pushes each over $35,000, the waterfall and the plot.
+- the three designs with bills, what pushes each over $35,000, the waterfall and the plot;
+- the chance each design fits, and the designs that fit with 80 % confidence;
+- an independent review of the model, with its eight findings fixed and everything rerun.
 
 Not done:
 

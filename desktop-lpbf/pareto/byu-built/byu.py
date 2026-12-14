@@ -301,8 +301,8 @@ def well_levels():
 # MFGEN 101's TA-run wire EDM is the other route (fee not published). Here PF bills the wire time plus 1-2 h of
 # setup at $65/h, as an internal charge (no sales tax), on the outside shop's 1-3 week timing (its queue: 1-4 weeks).
 PF_EDM_H = (4.7 + 1.0, (4.7 + 7.8) / 2 + 1.5, 7.8 + 2.0)
-PF_EDM_SRC = ("desktop-lpbf/fast-track/parts.csv F1e (wire time); desktop-lpbf/pareto/byu-built/research/shops.csv (PF Manufacturing "
-              "Shop: wire EDM, $65/h academic when last published)")
+PF_EDM_SRC = ("desktop-lpbf/fast-track/parts.csv F1e (wire time); desktop-lpbf/pareto/byu-built/research/shops.csv "
+              "(PF Manufacturing Shop: wire EDM, $65/h academic when last published)")
 
 
 def edm_levels():
@@ -616,7 +616,8 @@ def purchases(d, r):
             out.append((f"Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; "
                         f"{len(vend)} vendors)" + (f", and ${stock:,.0f} of stock for the Ø25 or cube pieces" if stock
                                                    else ""), *new,
-                        "outsourced-parts/out/best.csv quotes, shipping allowance; make_buy.csv stock_usd"))
+                        "desktop-lpbf/pareto/outsourced-parts/out/best.csv quotes, shipping allowance; "
+                        "desktop-lpbf/pareto/byu-built/make_buy.csv stock_usd"))
             continue
         if name.startswith("BYU shop time"):
             if d.get("shop", "students") == "pf" and byu_route(d):
