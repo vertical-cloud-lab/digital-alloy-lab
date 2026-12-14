@@ -46,13 +46,14 @@ The lab's work that the topics were matched against:
     either SBIR or STTR. Its Topic 2 (manufacturing scale-up: AM, powder processing, closed-loop control, digital
     twins) is the best fit of everything found, but only about 2 awards are expected.
   - **NASA Appendix 27A-I** (SBIR only), due **2027-01-20**. GO.01.27A, *Permeable Additive Manufacturing*, is
-    coupon-scale LPBF work in alloys the lab works with (AlSi10Mg, Al-Fe-Zr, GRCop-42). ENABLE.01.27A, the
+    coupon-scale LPBF work in alloys the topic names (AlSi10Mg, Al-Fe-Zr and GRCop-42). ENABLE.01.27A, the
     hybrid-AM subtopic Sterling flagged, fits less well: it needs a large-DED partner as prime.
   - **NSF's standing SBIR/STTR solicitations** (NSF 26-510 and 26-511): Project Pitch any time; next full
     proposals 2027-03-04.
   - **DoD's only good open fit is an STTR:** Navy DON27TZ02-NV013, ICME and Bayesian active learning for AM
     alloys (wire DED), due **2027-01-06**. DoD now releases new topics every month.
-- **STTR is the thin list.** Only seven STTR opportunities are open or announced, and only DOE (any topic), DoD
+- **STTR is the thin list.** Only seven fitting STTR opportunities are open or announced (NSF's topics counted as
+  one), and only DOE (any topic), DoD
   (the Navy topic, plus whatever later monthly releases bring) and NASA (no STTR call open) let a BYU faculty
   member be the PI. At NSF an STTR PI must work at least 51% for the company, so faculty can only be co-PI.
 - **SBIR has more, but the PI has to work mainly for the company.** A university can take up to a third of
@@ -65,15 +66,15 @@ The lab's work that the topics were matched against:
 | Date | What happened | Source |
 |---|---|---|
 | 2025-09-15 | The House passed H.R. 5100, a one-year extension, by voice vote. The Senate received it on 2025-09-16, referred it to committee and never acted. | [Congress.gov bill status for H.R. 5100](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr5100.xml) |
-| 2025-09-30 | SBIR and STTR authority expired (15 U.S.C. 638(m) ran to "September 30, 2025"). The lapse began with the 2025-10-01 shutdown; existing awards continued, but no new solicitations or awards were made under the programs. | [P.L. 119-83 §9](https://www.govinfo.gov/content/pkg/PLAW-119publ83/html/PLAW-119publ83.htm); [AIP FYI, 2026-03-24](https://www.aip.org/fyi/congress-passes-small-business-research-reauthorization) |
+| 2025-09-30 | SBIR and STTR authority expired (15 U.S.C. 638(m) ran to "September 30, 2025"), starting what AIP called a "nearly six-month lapse in solicitations and annual funding". | [P.L. 119-83 §9](https://www.govinfo.gov/content/pkg/PLAW-119publ83/html/PLAW-119publ83.htm); [AIP FYI, 2026-03-24](https://www.aip.org/fyi/congress-passes-small-business-research-reauthorization) |
 | 2026-03-03 | S. 3971 was introduced in the Senate and passed by voice vote the same day. | [Bill status for S. 3971](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s3971.xml) |
 | 2026-03-17 | The House passed S. 3971, 345 to 41 (roll call 89), under suspension of the rules. | same |
 | 2026-04-02 | S. 3971 was presented to the President. | same |
 | 2026-04-13 | Signed: **P.L. 119-83**, through **2031-09-30**. | same; [P.L. 119-83](https://www.govinfo.gov/content/pkg/PLAW-119publ83/html/PLAW-119publ83.htm); [SBA news release 26-43](https://legacy.sba.gov/article/2026/04/13/administrator-loeffler-applauds-sbir-sttr-reauthorization) |
 | By 2026-04-16 | DoD (now styled the Department of War) had already resumed solicitations. Most other agencies had not: NSF's Project Pitch was still paused, and NASA, DOE, NIH, USDA, DOT and Commerce had posted nothing new. | [SSTI, 2026-04-22](https://ssti.org/blog/sbir-slowly-relaunching-following-presidents-signature) |
-| 2026-04-21 to 05-21 | NASA's 2026 appendices (26A-I SBIR, 26B-I SBIR, 26B-I STTR) were open. | [NASA SBIR/STTR](https://www.nasa.gov/sbir_sttr/) (civilian notes) |
+| 2026-04-21 to 05-21 | NASA's 2026 appendices (26A-I SBIR, 26B-I SBIR, 26B-I STTR) were open. | [NASA's 2026 program-year hub](https://www.nasa.gov/sbir_sttr/nasa-sbir-sttr-program-program-year-2026-information-hub/) |
 | 2026-05-22 and 05-26 | NSF posted NSF 26-510 and 26-511 and announced a $250M restart. | [NSF news, 2026-05-26](https://www.nsf.gov/news/nsf-deploys-250-million-restart-small-business-innovation) |
-| 2026-07-22 to 09-10 | DOE's first post-lapse call, the Genesis Mission SBIR/STTR Phase I, run by its Office of Technology Commercialization (OTC) through ConnectWerx. | [ConnectWerx](https://sbir-sttr.connectwerx.org/portfolio-items/fy26genesismission/) |
+| 2026-07-22 to 09-10 | DOE's Genesis Mission SBIR/STTR Phase I call, run by its Office of Technology Commercialization (OTC) through ConnectWerx. | [ConnectWerx](https://sbir-sttr.connectwerx.org/portfolio-items/fy26genesismission/) |
 | 2026-10-01 | DoD's FY2027 rule took effect: one proposal per company per topic. | DoW 2027 SBIR and STTR BAA prefaces, on [DSIP](https://www.dodsbirsttr.mil/topics-app/) |
 | 2026-10-07 | DoD's FY2027 SBIR and STTR BAAs began monthly releases (12 in the year). | same |
 | 2026-10-30 | DOE's Fall 2026 Phase I call opened: 25 topics, about 160 awards, up to $50M in all. | [ConnectWerx](https://sbir-sttr.connectwerx.org/portfolio-items/fy26-fall-opportunity/) |
@@ -98,19 +99,19 @@ section:
 - **Strategic breakthrough awards (§3), new.** Agencies with more than $100M a year in SBIR may set aside up to
   0.5% of their extramural R&D budget for Phase II awards of up to $30M over up to 48 months. A company needs at
   least one prior Phase II, a 100% match of new private or non-SBIR federal money, and market research showing
-  the technology works; at DoD it also needs a program-objective-memorandum commitment from a program
+  the technology is an effective solution; at DoD it also needs a program-objective-memorandum commitment from a program
   acquisition executive and at least 20% of the match from new DoD money. Agencies must award within 90 days of
   the proposal.
 - **Proposal limits (§4), from FY2027.** Each agency must cap how many Phase I and Phase II proposals a company
-  may send it, per year, per solicitation or per topic, set at least 90 days before the fiscal year. Waivers
-  are allowed for urgent topics, on at most 5% of an agency's topics. What the agencies chose: DoD, one per
+  may send it, per year, per solicitation or per topic, set at least 90 days before the fiscal year. Agencies
+  may waive the limit for time-sensitive, urgent topics, on at most 5% of their topics. What the agencies chose: DoD, one per
   company per topic; NASA Appendix 27A, two per company; DOE's Fall call, three pitches per company; NSF, two
   pitches per company in 12 months, one at a time.
 - **Phase III (§§5-6).** SBA must train contracting officers on Phase III awards, and agencies must standardize
   Phase I to III procedures and clauses.
 - **Technical and business assistance (§7).** Agencies must let awardees choose TABA: up to $6,500 per Phase I
   project and $50,000 per Phase II project. It may now pay for cybersecurity help, screening for foreign
-  involvement, and hiring or training staff. Agencies with an I-Corps program must offer awardees a place in it.
+  involvement, and hiring or training staff. Agencies with an I-Corps program must give awardees the option of an I-Corps course, which TABA money can pay for.
 - **Data (§8)** on awards, phases and strategic breakthrough awards in FPDS.
 - **Extension (§9)** to 2031-09-30, and agencies may carry unspent FY2026 SBIR and STTR money into FY2027.
 - **Pilots extended to 2031 (§10).** Phase flexibility, which allows Direct to Phase II, now also covers DOE and
@@ -135,7 +136,7 @@ lifetime SBIR awards at $75M, and others
 | **NSF** | Open: NSF 26-510 and 26-511, Project Pitch any time; full proposals 2027-03-04, 07-07 and 11-03. | [NSF 26-510](https://www.nsf.gov/funding/opportunities/small-business-innovation-research-small-business-technology/nsf26-510/solicitation) |
 | NIST | Nothing open. A NIST page names an FY2026 NOFO (2026-NIST-SBIR-01) that grants.gov has no record of. NIST's annual NOFO has come out between October and March. | [NIST SBIR](https://www.nist.gov/tpo/small-business-innovation-research-program-sbir) |
 | DOT and FAA | Nothing open. FY2026 closed 2026-07-07; FY2027 is usually February to April. (DOT's site blocked the runner, so this is from sbir.gov's copies.) | [sbir.gov](https://www.sbir.gov/) |
-| DHS | S&T 27.1 is open to 2027-01-20, but its three topics (deepfake "human digital twins" and two biology topics) don't fit. No CWMD call found. | DHS S&T news releases |
+| DHS | S&T 27.1 is open to 2027-01-20, but its three topics (deepfake "human digital twins" and two biology topics) don't fit. No CWMD call found. | [DHS S&T, 2026-12-11](https://www.dhs.gov/science-and-technology/news/2026/12/11/dhs-opens-solicitation-small-businesses-accelerate-breakthrough-homeland-security-technologies) |
 | USDA | No Phase I since FY2025. Its FY2026 Phase II call, for past awardees only, closed 2026-11-17. The usual Phase I window is June to August, and the topics are agricultural. | [NIFA SBIR](https://www.nifa.usda.gov/grants/programs/small-business-innovation-research-program-sbir) |
 
 ## 2. The two ranked lists
