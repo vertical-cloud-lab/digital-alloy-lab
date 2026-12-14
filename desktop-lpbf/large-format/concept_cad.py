@@ -31,7 +31,7 @@ COL = {  # name -> (rgb hex, opacity)
     "profilometer": ("#2f8f5b", 1.0), "laser_line": ("#d62828", 1.0),
     "part": ("#3a3d41", 1.0), "wall": ("#b7bcc2", 1.0), "powder": ("#d8c9a3", 1.0),
     "fiducial": ("#f2f2f2", 1.0), "fiducial_dot": ("#111111", 1.0),
-    "frame": ("#9aa3ab", 1.0), "panel": ("#cfe3f2", 0.10), "ghost": ("#3d6fa3", 0.18),
+    "frame": ("#9aa3ab", 1.0), "panel": ("#cfe3f2", 0.10), "ghost": ("#3d6fa3", 0.18), "beam": ("#d62828", 0.16),
     "turntable": ("#5e6670", 1.0), "post": ("#3d6fa3", 1.0), "arm": ("#3d6fa3", 1.0),
 }
 
@@ -103,9 +103,9 @@ def gantry_bay():
     drop = 300.0                  # modules 0 and 1 lowered by the build so far
     pit_d = 1500.0
     # floor slab with the pit opening, pit floor and walls
-    slab = box(-1200, n_mod * L + 1200, -1700, 1700, -150, 0).cut(box(-20, n_mod * L + 20, -W / 2 - 40, W / 2 + 40, -160, 10))
-    m.add("floor slab", "floor", slab)
-    m.add("pit floor", "pit", box(-20, n_mod * L + 20, -W / 2 - 40, W / 2 + 40, -pit_d - 100, -pit_d))
+    slab = box(-1200, n_mod * L + 2500, -1700, 1700, -pit_d - 100, 0).cut(
+        box(-20, n_mod * L + 20, -W / 2 - 40, W / 2 + 40, -pit_d, 10))
+    m.add("floor and pit (concrete)", "floor", slab)
     # bed modules: plate on a platform, on four screw jacks; modules 0-1 ganged and lowered
     for i in range(n_mod):
         x0, x1 = i * L + 5, (i + 1) * L - 5
@@ -151,6 +151,10 @@ def gantry_bay():
         m.add("galvo head", "head", box(xh - 110, xg - 175, y - 75, y + 75, 600, 860))
         m.add("scan lens and window", "lens", cyl_z(xh, y, 540, 600, 55))
         m.add("fiducial camera", "camera", cyl_z(xh - 95, y + 50, 560, 600, 14))
+    yk = -875.0 + 250.0 * 5
+    field = (cq.Workplane("XY").workplane(offset=1.0).rect(400, 400).workplane(offset=539.0).rect(20, 20)
+             .loft(combine=True).translate((xh, yk, 0)))
+    m.add("scan field of one head (400 mm)", "beam", field)
     # traveling gas shroud (one long hood under the heads), inlet and outlet manifolds
     fx0, fx1 = xh - 200, xh + 200
     hood = box(fx0 - 40, fx1 + 40, -1080, 1080, 25, 130).cut(box(fx0 - 30, fx1 + 30, -1070, 1070, 20, 120))
@@ -197,9 +201,8 @@ def rotary():
     r_in, r_out = 500.0, 1200.0
     drop = 300.0
     pit_d = 1500.0
-    slab = box(-1900, 1900, -1900, 1900, -150, 0).cut(cyl_z(0, 0, -160, 10, r_out + 60))
-    m.add("floor slab", "floor", slab)
-    m.add("pit floor", "pit", cyl_z(0, 0, -pit_d - 100, -pit_d, r_out + 60))
+    slab = box(-1900, 1900, -1900, 1900, -pit_d - 100, 0).cut(cyl_z(0, 0, -pit_d, 10, r_out + 60))
+    m.add("floor and pit (concrete)", "floor", slab)
     m.add("annular build plate", "plate", ring(0, 0, -drop - 60, -drop, r_in, r_out))
     m.add("turntable (slewing ring)", "turntable", ring(0, 0, -drop - 180, -drop - 60, r_in + 100, r_out - 100))
     for a in range(0, 360, 60):
@@ -225,8 +228,9 @@ def rotary():
         hood = (box(r_in + 20, r_out - 20, -260, 260, 25, 130).cut(box(r_in + 30, r_out - 30, -250, 250, 20, 120))
                 .rotate((0, 0, 0), (0, 0, 1), a))
         m.add("gas shroud", "shroud", hood)
-    # doser + leveler station at 45 deg, profilometer at 30 deg (the bed turns +theta, so 45 -> 30 -> heads at 0)
-    for a, kind in ((45, "doser"), (30, "profilometer")):
+    # doser + leveler station at 225 deg, profilometer at 245 deg; the bed turns +theta, so a point passes the doser,
+    # the profilometer, then the heads at 270, 0, 90 and 180 deg
+    for a, kind in ((225, "doser"), (245, "profilometer")):
         if kind == "doser":
             hop = (cq.Workplane("YZ").polyline([(-25, 140), (25, 140), (85, 420), (-85, 420)]).close()
                    .extrude(r_out - r_in - 40).translate((r_in + 20, 0, 0)).rotate((0, 0, 0), (0, 0, 1), a))

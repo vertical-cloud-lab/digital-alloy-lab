@@ -1,0 +1,27 @@
+{
+ "gantry_bay": {
+  "bed_mm": [
+   3000.0,
+   2000.0
+  ],
+  "bridge_span_mm": 2750,
+  "heads": 8,
+  "field_mm": 400,
+  "head_pitch_mm": 250,
+  "bridge_above_carriage_mm": 600,
+  "working_distance_mm": 540,
+  "enclosure_mm": [
+   5200.0,
+   3200.0,
+   1500.0
+  ]
+ },
+ "rotary_bed": {
+  "annulus_mm": [
+   1000.0,
+   2400.0
+  ],
+  "heads": 8,
+  "field_mm": 400
+ }
+}

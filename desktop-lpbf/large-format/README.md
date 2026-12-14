@@ -88,6 +88,13 @@ right shows how the bay extends. All sizes are concept estimates.*
 
 ![The head row, close up](out/cad/render_gantry_bay_heads.png)
 
+![The row of tools in profile](out/cad/render_gantry_bay_tools.png)
+
+*Close up, and a cutaway from the side with the columns hidden: going against the direction of travel, the slot doser
+lays the dose, the roller levels it, the line profilometer measures it, and then the galvo heads lase it through the
+shroud's window (one head's 400 mm field shown). The shroud's inlet and outlet manifolds run along the bridge.
+`out/cad/gantry_bay.step` and `rotary_bed.step` hold the geometry.*
+
 Sterling's idea, as tested here, and what the study changed:
 
 1. **Motion and optics.** A portal on long X rails moves slowly and continuously while each galvo head scans a 400 mm

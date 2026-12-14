@@ -1,0 +1,1122 @@
+[
+{
+"i": 0,
+"label": "floor and pit (concrete)",
+"kind": "floor",
+"color": "#c9c6bf",
+"opacity": 1.0
+},
+{
+"i": 1,
+"label": "build plate 1",
+"kind": "plate",
+"color": "#8d949b",
+"opacity": 1.0
+},
+{
+"i": 2,
+"label": "module platform 1",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 3,
+"label": "screw jack 1",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 4,
+"label": "screw jack 1",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 5,
+"label": "screw jack 1",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 6,
+"label": "screw jack 1",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 7,
+"label": "build plate 2",
+"kind": "plate",
+"color": "#8d949b",
+"opacity": 1.0
+},
+{
+"i": 8,
+"label": "module platform 2",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 9,
+"label": "screw jack 2",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 10,
+"label": "screw jack 2",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 11,
+"label": "screw jack 2",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 12,
+"label": "screw jack 2",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 13,
+"label": "build plate 3",
+"kind": "plate",
+"color": "#8d949b",
+"opacity": 1.0
+},
+{
+"i": 14,
+"label": "module platform 3",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 15,
+"label": "screw jack 3",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 16,
+"label": "screw jack 3",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 17,
+"label": "screw jack 3",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 18,
+"label": "screw jack 3",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 19,
+"label": "ring part",
+"kind": "part",
+"color": "#3a3d41",
+"opacity": 1.0
+},
+{
+"i": 20,
+"label": "ring flange",
+"kind": "part",
+"color": "#3a3d41",
+"opacity": 1.0
+},
+{
+"i": 21,
+"label": "printed wall, outer",
+"kind": "wall",
+"color": "#b7bcc2",
+"opacity": 1.0
+},
+{
+"i": 22,
+"label": "printed wall, inner",
+"kind": "wall",
+"color": "#b7bcc2",
+"opacity": 1.0
+},
+{
+"i": 23,
+"label": "powder, outer",
+"kind": "powder",
+"color": "#d8c9a3",
+"opacity": 1.0
+},
+{
+"i": 24,
+"label": "powder, inner",
+"kind": "powder",
+"color": "#d8c9a3",
+"opacity": 1.0
+},
+{
+"i": 25,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 26,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 27,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 28,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 29,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 30,
+"label": "X guide rail",
+"kind": "rail",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 31,
+"label": "X linear scale",
+"kind": "scale",
+"color": "#d9b44a",
+"opacity": 1.0
+},
+{
+"i": 32,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 33,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 34,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 35,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 36,
+"label": "rail beam module",
+"kind": "rail_beam",
+"color": "#4f5b66",
+"opacity": 1.0
+},
+{
+"i": 37,
+"label": "X guide rail",
+"kind": "rail",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 38,
+"label": "X linear scale",
+"kind": "scale",
+"color": "#d9b44a",
+"opacity": 1.0
+},
+{
+"i": 39,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 40,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 41,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 42,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 43,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 44,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 45,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 46,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 47,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 48,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 49,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 50,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 51,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 52,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 53,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 54,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 55,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 56,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 57,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 58,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 59,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 60,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 61,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 62,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 63,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 64,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 65,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 66,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 67,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 68,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 69,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 70,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 71,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 72,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 73,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 74,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 75,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 76,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 77,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 78,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 79,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 80,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 81,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 82,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 83,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 84,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 85,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 86,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 87,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 88,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 89,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 90,
+"label": "fiducial dot",
+"kind": "fiducial_dot",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 91,
+"label": "X carriage",
+"kind": "carriage",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 92,
+"label": "column",
+"kind": "column",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 93,
+"label": "X carriage",
+"kind": "carriage",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 94,
+"label": "column",
+"kind": "column",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 95,
+"label": "bridge (steel box 250 x 350)",
+"kind": "bridge",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 96,
+"label": "head guide rail",
+"kind": "rail",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 97,
+"label": "head carriage",
+"kind": "head_carriage",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 98,
+"label": "galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 99,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 100,
+"label": "fiducial camera",
+"kind": "camera",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 101,
+"label": "head carriage",
+"kind": "head_carriage",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 102,
+"label": "galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 103,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 104,
+"label": "fiducial camera",
+"kind": "camera",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 105,
+"label": "head carriage",
+"kind": "head_carriage",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 106,
+"label": "galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 107,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 108,
+"label": "fiducial camera",
+"kind": "camera",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 109,
+"label": "head carriage",
+"kind": "head_carriage",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 110,
+"label": "galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 111,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 112,
+"label": "fiducial camera",
+"kind": "camera",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 113,
+"label": "head carriage",
+"kind": "head_carriage",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 114,
+"label": "galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 115,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 116,
+"label": "fiducial camera",
+"kind": "camera",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 117,
+"label": "head carriage",
+"kind": "head_carriage",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 118,
+"label": "galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 119,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 120,
+"label": "fiducial camera",
+"kind": "camera",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 121,
+"label": "head carriage",
+"kind": "head_carriage",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 122,
+"label": "galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 123,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 124,
+"label": "fiducial camera",
+"kind": "camera",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 125,
+"label": "head carriage",
+"kind": "head_carriage",
+"color": "#2b2f33",
+"opacity": 1.0
+},
+{
+"i": 126,
+"label": "galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 127,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 128,
+"label": "fiducial camera",
+"kind": "camera",
+"color": "#111111",
+"opacity": 1.0
+},
+{
+"i": 129,
+"label": "scan field of one head (400 mm)",
+"kind": "beam",
+"color": "#d62828",
+"opacity": 0.16
+},
+{
+"i": 130,
+"label": "traveling gas shroud",
+"kind": "shroud",
+"color": "#7fb8e6",
+"opacity": 0.28
+},
+{
+"i": 131,
+"label": "argon inlet manifold",
+"kind": "manifold",
+"color": "#5a8fc0",
+"opacity": 1.0
+},
+{
+"i": 132,
+"label": "argon outlet manifold",
+"kind": "manifold",
+"color": "#5a8fc0",
+"opacity": 1.0
+},
+{
+"i": 133,
+"label": "profilometer bar",
+"kind": "profilometer",
+"color": "#2f8f5b",
+"opacity": 1.0
+},
+{
+"i": 134,
+"label": "line profilometer",
+"kind": "profilometer",
+"color": "#2f8f5b",
+"opacity": 1.0
+},
+{
+"i": 135,
+"label": "line profilometer",
+"kind": "profilometer",
+"color": "#2f8f5b",
+"opacity": 1.0
+},
+{
+"i": 136,
+"label": "line profilometer",
+"kind": "profilometer",
+"color": "#2f8f5b",
+"opacity": 1.0
+},
+{
+"i": 137,
+"label": "line profilometer",
+"kind": "profilometer",
+"color": "#2f8f5b",
+"opacity": 1.0
+},
+{
+"i": 138,
+"label": "line profilometer",
+"kind": "profilometer",
+"color": "#2f8f5b",
+"opacity": 1.0
+},
+{
+"i": 139,
+"label": "line profilometer",
+"kind": "profilometer",
+"color": "#2f8f5b",
+"opacity": 1.0
+},
+{
+"i": 140,
+"label": "profilometer laser line",
+"kind": "laser_line",
+"color": "#d62828",
+"opacity": 1.0
+},
+{
+"i": 141,
+"label": "leveling roller",
+"kind": "roller",
+"color": "#7a7f85",
+"opacity": 1.0
+},
+{
+"i": 142,
+"label": "leveler arms",
+"kind": "leveler",
+"color": "#7a7f85",
+"opacity": 1.0
+},
+{
+"i": 143,
+"label": "slot doser hopper",
+"kind": "hopper",
+"color": "#c48a3a",
+"opacity": 1.0
+},
+{
+"i": 144,
+"label": "fluted feed roller",
+"kind": "roller",
+"color": "#7a7f85",
+"opacity": 1.0
+},
+{
+"i": 145,
+"label": "tool bar",
+"kind": "bridge",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 146,
+"label": "enclosure post",
+"kind": "frame",
+"color": "#9aa3ab",
+"opacity": 1.0
+},
+{
+"i": 147,
+"label": "enclosure post",
+"kind": "frame",
+"color": "#9aa3ab",
+"opacity": 1.0
+},
+{
+"i": 148,
+"label": "enclosure post",
+"kind": "frame",
+"color": "#9aa3ab",
+"opacity": 1.0
+},
+{
+"i": 149,
+"label": "enclosure post",
+"kind": "frame",
+"color": "#9aa3ab",
+"opacity": 1.0
+},
+{
+"i": 150,
+"label": "enclosure top rail",
+"kind": "frame",
+"color": "#9aa3ab",
+"opacity": 1.0
+},
+{
+"i": 151,
+"label": "enclosure top rail",
+"kind": "frame",
+"color": "#9aa3ab",
+"opacity": 1.0
+},
+{
+"i": 152,
+"label": "enclosure top rail",
+"kind": "frame",
+"color": "#9aa3ab",
+"opacity": 1.0
+},
+{
+"i": 153,
+"label": "enclosure top rail",
+"kind": "frame",
+"color": "#9aa3ab",
+"opacity": 1.0
+},
+{
+"i": 154,
+"label": "enclosure panel",
+"kind": "panel",
+"color": "#cfe3f2",
+"opacity": 0.1
+},
+{
+"i": 155,
+"label": "enclosure panel",
+"kind": "panel",
+"color": "#cfe3f2",
+"opacity": 0.1
+},
+{
+"i": 156,
+"label": "enclosure roof",
+"kind": "panel",
+"color": "#cfe3f2",
+"opacity": 0.1
+},
+{
+"i": 157,
+"label": "next bed module (ghost)",
+"kind": "ghost",
+"color": "#3d6fa3",
+"opacity": 0.18
+},
+{
+"i": 158,
+"label": "next rail module (ghost)",
+"kind": "ghost",
+"color": "#3d6fa3",
+"opacity": 0.18
+},
+{
+"i": 159,
+"label": "next rail module (ghost)",
+"kind": "ghost",
+"color": "#3d6fa3",
+"opacity": 0.18
+}
+]

@@ -16,25 +16,32 @@ OUT = HERE / "out" / "cad"
 pv.OFF_SCREEN = True
 SIZE = (1500, 950)
 
-LABELS = {
-    "gantry_bay": [
-        ((1060, -900, 870), "8 galvo heads on their own carriages"),
+LABELS = {  # (model, view) -> [(anchor point in mm, text)]
+    ("gantry_bay", "overview"): [
+        ((1060, -875, 860), "8 galvo heads on their own carriages"),
         ((1350, 1375, 1100), "steel box bridge, 0.6 m above the carriages"),
-        ((1060, 1080, 130), "traveling argon shroud"),
-        ((1525, -1100, 360), "line profilometers"),
-        ((1600, 1060, 25), "leveling roller"),
-        ((1690, -1060, 420), "slot doser"),
+        ((1060, -1080, 130), "traveling argon shroud"),
         ((1000, -830, -150), "1.6 m ring in printed walls"),
-        ((2500, 900, 0), "bed modules on screw jacks (Z)"),
+        ((2500, -900, 0), "bed modules lowered on screw jacks (Z)"),
         ((250, -1090, 4), "fiducial targets every 250 mm"),
-        ((4800, 1250, 200), "next module bolts on"),
+        ((4700, 1250, 200), "next module bolts on"),
+        ((1060, 375, 270), "one head's 400 mm field"),
     ],
-    "rotary_bed": [
-        ((1000, 0, 950), "fixed galvo heads (8)"),
-        ((600, 600, 420), "doser and leveler station"),
-        ((900, 520, 360), "profilometer"),
-        ((-1000, -300, -150), "ring in the annular bed"),
-        ((0, -1100, -360), "turntable turns and steps down"),
+    ("gantry_bay", "tools"): [
+        ((1690, -1000, 430), "slot doser, fluted feed roller"),
+        ((1600, -1000, 25), "leveling roller"),
+        ((1525, -900, 200), "line profilometer"),
+        ((1060, -875, 700), "galvo head"),
+        ((900, -1000, 100), "traveling shroud"),
+        ((1350, -1000, 800), "bridge (columns hidden)"),
+    ],
+    ("rotary_bed", "overview"): [
+        ((-1000, 0, 700), "fixed galvo heads (8)"),
+        ((-636, -636, 420), "doser and leveler"),
+        ((-465, -997, 300), "profilometer"),
+        ((-916, -333, 0), "ring in the annular bed"),
+        ((900, -700, 0), "turntable turns and steps down"),
+        ((700, 0, 130), "gas shroud under each arm"),
         ((0, 0, 1150), "central post"),
     ],
 }
@@ -42,9 +49,10 @@ VIEWS = {
     "gantry_bay": {
         "overview": [(-3300, -5600, 4300), (1500, 0, -150), (0, 0, 1)],
         "heads": [(350, -2900, 1250), (1350, -300, 250), (0, 0, 1)],
+        "tools": [(1450, -2700, 750), (1400, 0, 250), (0, 0, 1)],
     },
     "rotary_bed": {
-        "overview": [(-3200, -4200, 3900), (0, 0, -100), (0, 0, 1)],
+        "overview": [(-3600, -4400, 3300), (0, 0, -100), (0, 0, 1)],
     },
 }
 
@@ -64,8 +72,8 @@ def render(name, view, cam, skip_kinds=()):
         mesh = pv.PolyData(v.astype(float), np.c_[np.full(len(f), 3), f].ravel())
         p.add_mesh(mesh, color=m["color"], opacity=m["opacity"], smooth_shading=False,
                    specular=0.15 if m["kind"] in ("part", "head", "bridge") else 0.0)
-    labels = LABELS.get(name, [])
-    if labels and view == "overview":
+    labels = LABELS.get((name, view), [])
+    if labels:
         pts = np.array([q for q, _ in labels], float)
         p.add_point_labels(pts, [t for _, t in labels], font_size=15, point_size=8, point_color="#d62828",
                            text_color="#1b1b1b", shape_color="white", shape_opacity=0.75, always_visible=True)
@@ -81,6 +89,8 @@ def main():
     for name, views in VIEWS.items():
         for view, cam in views.items():
             skip = ("panel", "frame") if view != "overview" else ()
+            if view == "tools":  # a cutaway: columns, carriages and rails hidden so the row of tools shows in profile
+                skip += ("column", "carriage", "rail_beam", "rail", "scale")
             render(name, view, cam, skip)
 
 
