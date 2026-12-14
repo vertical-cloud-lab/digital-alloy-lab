@@ -52,33 +52,44 @@ vendor("MISUMI (LX actuator)", (8, 12), (2, 4), "bed-recoater run: 14 days (esti
 LC.SHIP_EST.update({OWNED_VENDOR: (0, 0), MOTION: (0, 25), "80/20 Inc. (uncut sticks)": (40, 120),
                     "Heater cartridges (generic)": (0, 10), "MISUMI (LX actuator)": (15, 40)})
 
-STAGE_PARTS_SRC = "byu-built/stage_parts.csv"
+STAGE_PARTS_SRC = "byu-built/research/stage_parts.csv"
 BR_SRC = "desktop-lpbf/pareto/bed-recoater/options.csv"
 CTL_SRC = "desktop-lpbf/pareto/controls/options.csv"
 
 
 def _price(group, default):
-    """(low, high) of a subassembly's bought parts from stage_parts.csv (the pricing sub-run), else the default."""
-    p = HERE / "stage_parts.csv"
+    """(low, high) of a subassembly's bought parts from research/stage_parts.csv (the pricing sub-run of
+    2026-12-14): each row's notes start with [both], [low], [high] or [option]; low = [both] + [low], high = [both] +
+    [high], [option] left out. Else the default."""
+    p = HERE / "research" / "stage_parts.csv"
     if not p.exists():
         return default
     lo = hi = 0.0
     found = False
     for r in csv.DictReader(open(p)):
-        if r.get("group") == group and r.get("ext_low_usd") not in (None, ""):
-            lo += float(r["ext_low_usd"])
-            hi += float(r["ext_high_usd"])
-            found = True
-    return (lo, hi) if found else default
+        if r.get("group") != group or r.get("ext_usd") in (None, ""):
+            continue
+        tag = (r.get("notes") or "")[:8]
+        x = float(r["ext_usd"])
+        if tag.startswith("[both]"):
+            lo, hi, found = lo + x, hi + x, True
+        elif tag.startswith("[low]"):
+            lo, found = lo + x, True
+        elif tag.startswith("[high]"):
+            hi, found = hi + x, True
+    return (round(lo, 2), round(hi, 2)) if found else default
 
 
 # ---------------------------------------------------------------------------------------------------------------
 # Make-at-BYU levels
 # ---------------------------------------------------------------------------------------------------------------
 # Hours are a trained person's (low, expected, high); student_schedule() adds the learning penalty.
-RC_BELT = _price("A1", (190.0, 330.0))
-RC_SCREW = _price("A2", (220.0, 360.0))
-PS_SCREW = _price("B", (230.0, 420.0))
+RC_BELT = _price("A1", (209.49, 235.24))
+RC_BELT = (RC_BELT[0], RC_BELT[1] + 100.0)    # high: a HIWIN H-class MGN12 rail (11 um running parallelism) in place
+                                              # of an unrated one (stage_notes.md, rail accuracy; estimate)
+RC_SCREW = _price("A2", (218.44, 281.90))
+PS_SCREW = _price("B", (290.01, 297.69))
+PS_SCREW = (PS_SCREW[0] + 100.0, PS_SCREW[1] + 322.0)   # a dial test indicator and base for the step check (B extras)
 
 
 def recoater_levels():
@@ -133,12 +144,19 @@ def piston_levels():
     ]
 
 
+E4_CUT = 278.0          # the bill's extrusion, cut to length and end-tapped by 80/20 (stage_notes.md, group C)
+E4_UNCUT = (206.0, 486.0)   # the same as uncut distributor bars: before freight / with $75-140 oversize freight a bar
+
+
 def frame_src_levels():
-    lo, hi = _price("C", (560.0, 760.0))
+    e4 = S.PARTS["E4"]
+    lo = float(e4["unit_low"]) - E4_CUT + E4_UNCUT[0]
+    hi = float(e4["unit_high"]) - E4_CUT + E4_UNCUT[1]
     e4b = line("E4b", 1, "S1", "Scan-head frame from 80/20's uncut sticks, cut and end-tapped at BYU: 30-3030 and "
                "45-4545 sticks, 26 x 30-4302 brackets, T-nuts and screws, 2 x 30-2565; the 8 14014 pivots made at BYU "
                "from 1/2 in. 6061 (F1's stock)", "80/20 Inc. (uncut sticks)", lo, hi,
-               "in place of E4 (cut to length by 80/20): the same sections, so the frame FEA holds",
+               "in place of E4 (cut to length by 80/20): the same sections, so the frame FEA holds; E4's price with "
+               "its $278 of cut extrusion replaced by $206-486 of uncut bars (with oversize freight)",
                f"{STAGE_PARTS_SRC} group C; E4's own 80/20 list read 2026-12-10 (parts.csv E4)", gate="S1's bought parts in",
                status="quote")
     return [
@@ -151,7 +169,7 @@ def frame_src_levels():
 
 
 def heater_levels():
-    lo, hi = _price("D", (3.0, 8.0))      # a cartridge
+    lo, hi = 4.0, 5.0      # a generic 24 V 50 W cartridge, Amazon 2- and 3-packs (stage_notes.md, group D)
     out = [Level("heater", "lulzbot", "LulzBot 24 V 50 W cartridges (as drawn)", (), (), {}, "quote",
                  "desktop-lpbf/fast-track/parts.csv H1")]
     gen = []
@@ -170,7 +188,44 @@ def heater_levels():
 LEAN_CTL = {"S1": (867.71, 884.71, "Safety relay (Dold LG5925, manual start) with the IDEC station, E-stop, key, "
                    "reset and stack light (controls run CTL-SAFE-LG5925)", f"{CTL_SRC} CTL-SAFE-LG5925"),
             "S5": (154.44 - 32.0, 184.44 - 32.0, "IDEM INCH-3-223001 tongue switches with keys (2) (controls run "
-                   "CTL-ILK-INCH, less S6's bimetal switches priced apart)", f"{CTL_SRC} CTL-ILK-INCH")}
+                   "CTL-ILK-INCH, less S6's bimetal switches priced apart)", f"{CTL_SRC} CTL-ILK-INCH"),
+            "S4": (481.90, 661.90, "Room O2 monitor: Macurco OX-6 fixed monitor (relays and 4-20 mA), its relay "
+                   "closing the argon supply valve (controls run CTL-O2-ROOM-OX6)", f"{CTL_SRC} CTL-O2-ROOM-OX6"),
+            "G5": (465.82, 865.82, "Trace O2 analyzer: Delta F FA31110A, used, as-is (controls run "
+                   "CTL-O2-TRACE-DELTAF-USED)", f"{CTL_SRC} CTL-O2-TRACE-DELTAF-USED")}
+# the right-sized supplies all on DIN rail (controls run EL-PSU-RIGHT-DIN) in place of EL-PSU-RIGHT, with tax
+PSU_DIN = (266.70, 281.70, 352.12)
+
+
+# The I/O node: as drawn (a Pi 5 with MCC HATs: C2, C3) or an Arduino Opta micro PLC (controls run CTL-IO-OPTA)
+def io_levels():
+    opta = line("C3", 1, "FT-0", "I/O node: Arduino Opta micro PLC with analog (thermocouple and 4-20 mA) and digital "
+                "expansions, in place of the Pi 5 and its MCC HATs (controls run CTL-IO-OPTA)", "Digi-Key", 401.0, 751.0,
+                "the controls run's cheaper I/O node (safety: yes); about 19 h more to set up",
+                f"{CTL_SRC} CTL-IO-OPTA (estimate there)", status="estimate")
+    return [Level("io", "pinode", "Pi I/O node as drawn (C2, C3)", (), (), dict(hours=(0.0, 0.0, 0.0)), "quote",
+                  f"{CTL_SRC} CTL-IO-PINODE"),
+            Level("io", "opta", "Arduino Opta micro PLC as the I/O node", ("C2", "C3"), (opta,),
+                  dict(hours=(14.0, 18.7, 28.0)), "estimate", f"{CTL_SRC} CTL-IO-OPTA: 50.2 h against 31.5 h")]
+
+
+# Who does BYU's machining (a design whose route or T3 route is "byu_shop"):
+#  - students: the lab's students in the ME Prototyping Lab (EB 117): no labor or machine fee, stock only; its
+#    assistants program and run the CNC from a STEP file; the students run the manual machines after training.
+#    Each piece as make_buy.csv decides (sealing faces and H7 bores outside, flat pieces laser-cut outside).
+#  - pf: BYU Physical Facilities' Manufacturing Shop (108 CTB), staff machinists billed by the hour ($65/h for
+#    academic departments when last published, 2021): the front's own byu_shop route, its shop time a purchase.
+PF_RATE = 65.0
+PF_QUEUE_WD = (5.0, 10.0, 20.0)        # from the work order to the shop starting (shops.csv: "1-4 weeks a job")
+TA_H_PER_DAY = (4.0, 2.0, 1.0)         # the Prototyping Lab assistants' hours a day for the lab's CNC jobs (estimate)
+TA_LEAD_WD = (3.0, 5.0, 10.0)          # the toolpathing appointment, then the machine appointment (estimate)
+
+
+def shop_levels():
+    return [Level("shop", "students", "students and the ME Prototyping Lab's assistants (no fee; make_buy.csv)", (),
+                  (), {}, "estimate", "research/shops.csv: ME Prototyping Lab"),
+            Level("shop", "pf", "PF Manufacturing Shop's machinists at $65/h", (), (), {}, "estimate",
+                  "research/shops.csv: PF Manufacturing Shop (2021 rate)")]
 
 
 def cab_levels():
@@ -196,18 +251,48 @@ def tax_levels():
                   "BYU Financial Services, sales tax pages")]
 
 
-NEW_VARS = ["recoater", "frame_src", "heater", "cab", "owned", "tax"]
+# The SPI redPOWER QUBE AC 300, the third laser the lab now plans (issue 435): not a level of the front. Its numbers
+# are the process run's (LO-LAS-05: $14,000 / 19,000 / 26,000 by quote, 63 / 98 / 133 days, air-cooled, 100-240 V,
+# 10 A at 120 V) with its QBH collimator (LO-COL-04: $250 / 900 / 2,500) and a new ftctl backend (CTL-SW-SPI-QUBE-AC,
+# 40.3 h). As the YLR-300-AC (L1v1), it brings the scan head's recirculator (L10a).
+PROC_SRC = "desktop-lpbf/pareto/process/options.csv"
+LASER_GATE_NEW = {"L1q": dict(power_w=300, interlock=True, fiber=True, amps=10.0, why="")}
+
+
+def laser_levels():
+    base = S.LEVELS["laser"]["L1v1"]
+    vendor("SPI Lasers UK (QUBE AC 300, by quote)", (45, 95), (3, 6), f"{PROC_SRC} LO-LAS-05: 63-133 days (estimate)",
+           "GB")
+    vendor("QBH collimator seller", (7, 42), (2, 5), f"{PROC_SRC} LO-COL-04 (estimate)")
+    q = line("L1q", 1, "S1", "300 W single-mode CW fiber laser, 1080 nm, air-cooled, 100-240 V: SPI redPOWER QUBE AC "
+             "300 (TRUMPF TruFiber 300 P compact), new", "SPI Lasers UK (QUBE AC 300, by quote)", 14000.0, 26000.0,
+             "the third laser the lab now plans; by quote", f"{PROC_SRC} LO-LAS-05 (estimate)", status="estimate")
+    col = line("L1qc", 1, "S1", "QBH collimator, f 50-60 mm, 1080 nm AR, for the QUBE's plug (about a 5 mm beam)",
+               "QBH collimator seller", 250.0, 2500.0, "the QUBE has no affixed collimator", f"{PROC_SRC} LO-COL-04",
+               status="estimate")
+    l10a = [a for a in base.add if a["id"] == "L10a"]
+    meta = dict(base.meta, power_W=300.0, backend_h=40.3, risk_p=0.02, price_mid=19000.0,
+                returns="new, warranty", risk_text="new, with SPI's warranty",
+                time_text="63-133 days from the order (process run's estimate)")
+    return [Level("laser", "L1q", "L1q: SPI redPOWER QUBE AC 300 (new, by quote)", base.remove, (q, col, *l10a), meta,
+                  "estimate", f"{PROC_SRC} LO-LAS-05, LO-COL-04; controls/options.csv CTL-SW-SPI-QUBE-AC")]
+
+
+NEW_VARS = ["recoater", "frame_src", "heater", "cab", "io", "shop", "owned", "tax"]
 
 
 def install():
     """Add the make-at-BYU variables and levels to the front's space (idempotent)."""
     if "recoater" in S.LEVELS:
         return
-    for lv_ in (recoater_levels() + frame_src_levels() + heater_levels() + cab_levels() + owned_levels()
-                + tax_levels()):
+    for lv_ in (recoater_levels() + frame_src_levels() + heater_levels() + cab_levels() + io_levels() + shop_levels()
+                + owned_levels() + tax_levels()):
         S.LEVELS.setdefault(lv_.var, {})[lv_.id] = lv_
     for lv_ in piston_levels():
         S.LEVELS["piston"][lv_.id] = lv_
+    for lv_ in laser_levels():
+        S.LEVELS["laser"][lv_.id] = lv_
+    GLK.LASER_GATE.update(LASER_GATE_NEW)
     for v in NEW_VARS:
         if v not in S.ORDER:
             S.ORDER.append(v)
@@ -319,12 +404,31 @@ def made_orders(d, r):
     return out
 
 
+def made_vendor_orders(d, r):
+    """The made parts' outside orders (vendor, usd) under the design's route: the students' route's from make_buy.csv
+    (and the front's for any group it doesn't make), else the front's."""
+    gs = student_groups(d)
+    if not gs:
+        return made_orders(d, r)
+    out = {}
+    for vk, usd in made_orders(d, r):
+        if BASE_GROUP in gs and (vk in ("OSH Cut", "SendCutSend") or vk.startswith("JLCCNC/JLC3DP")):
+            continue
+        out[vk] = out.get(vk, 0.0) + usd
+    for p in student_pieces(d):
+        if p["decision"] in OUT_DECISIONS and p["outside_usd"]:
+            vk = S.vendor_of_route(p["outside_best"])
+            out[vk] = out.get(vk, 0.0) + float(p["outside_usd"])
+    return list(out.items())
+
+
 def tax_of(d, r):
     """Sales tax (low, expected, high) under the design's tax level, from the vendor orders."""
     rows = r["rows"]
     if d.get("tax", "paid") == "paid":
         t = _row(rows, "Sales tax")
-        return (t[1], t[2], t[3]), "7.45 % on every taxable line (the front's rule)"
+        dm = sum(u for _, u in made_vendor_orders(d, r)) - sum(u for _, u in made_orders(d, r))
+        return (t[1] + TAX * dm, t[2] + TAX * dm, t[3] + TAX * dm), "7.45 % on every taxable line (the front's rule)"
     if d["tax"] == "exempt":
         return (0.0, 0.0, 0.0), "none: every seller has BYU's exemption certificate on file"
     taxed = [0.0, 0.0, 0.0]
@@ -336,7 +440,7 @@ def tax_of(d, r):
         if ch != "PO" and hi < BYU_TAX_LIMIT:
             for i, k in enumerate(("lo", "exp", "hi")):
                 taxed[i] += sum(x[k] if k != "exp" else (x["lo"] + x["hi"]) / 2 for x in xs if x.get("taxable", True))
-    for vk, usd in made_orders(d, r):
+    for vk, usd in made_vendor_orders(d, r):
         if usd < BYU_TAX_LIMIT:
             taxed = [t + usd for t in taxed]
     for key in ("Filament", "Argon", "AlSi10Mg powder", "Consumables"):
@@ -348,6 +452,62 @@ def tax_of(d, r):
                                            "of $1,000 or more (BYU's certificate)")
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Made pieces under the students' route (make_buy.csv)
+# ---------------------------------------------------------------------------------------------------------------
+def load_make_buy():
+    p = HERE / "make_buy.csv"
+    if not p.exists():
+        return {}
+    return {r["id"]: r for r in csv.DictReader(open(p)) if r["kind"] == "made piece"}
+
+
+MB = load_make_buy()
+BASE_GROUP, T3_GROUP = "every design (S1-FT-1)", "T3 bed (E8 bars)"
+MADE_SHIP = (15.0, 25.0, 40.0)        # a made-part vendor's shipping, each vendor once (estimate)
+OUT_DECISIONS = ("outsource", "outsource (flat)", "buy (catalog)")
+
+
+def student_groups(d):
+    """The piece groups the students' route makes at BYU in this design."""
+    if d.get("shop", "students") != "students":
+        return []
+    g = []
+    if d.get("route", "outside").startswith("byu"):
+        g.append(BASE_GROUP)
+    if d["bed"] in ("t3", "d40_then_t3") and d.get("t3_route") == "byu_shop":
+        g.append(T3_GROUP)
+    return g
+
+
+def student_pieces(d):
+    gs = student_groups(d)
+    return [r for r in MB.values() if r["used_by"] in gs]
+
+
+def student_outside(d):
+    """(usd, vendors) of the pieces the students' route still buys or sends out (make_buy.csv's best quotes)."""
+    usd, vend = 0.0, set()
+    for r in student_pieces(d):
+        if r["decision"] in OUT_DECISIONS and r["outside_usd"]:
+            usd += float(r["outside_usd"])
+            vend.add(S.vendor_of_route(r["outside_best"]))
+    return usd, vend
+
+
+def student_jobs(d):
+    """{state: (student hours (lo, exp, hi), assistants' hours (lo, exp, hi))} for the students' route: the students'
+    own hours already carry make_buy.csv's learning penalty; the assistants' are a trained person's."""
+    out = {}
+    for r in student_pieces(d):
+        st = r["state"]
+        a = out.setdefault(st, [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
+        for i, k in enumerate(("low", "exp", "high")):
+            a[0][i] += float(r[f"student_h_{k}"] or 0.0)
+            a[1][i] += float(r[f"assistant_h_{k}"] or 0.0)
+    return {k: (tuple(v[0]), tuple(v[1])) for k, v in out.items()}
+
+
 def byu_route(d):
     return d.get("route", "outside").startswith("byu") or d.get("t3_route") == "byu_shop"
 
@@ -356,15 +516,33 @@ def purchases(d, r):
     """Rows (name, low, expected, high, note) of the purchases-only total, and the rows left out of it."""
     rows = r["rows"]
     out, apart = [], []
+    gs = student_groups(d)
     for row in rows:
         name = row[0]
         if name.startswith("Sales tax"):
+            continue
+        if name.startswith("Made parts") and gs:
+            base_front = (sum(u for vk, u in made_orders(d, r) if vk in ("OSH Cut", "SendCutSend")
+                              or vk.startswith("JLCCNC/JLC3DP")) if BASE_GROUP in gs else 0.0)
+            usd, vend = student_outside(d)
+            new = [row[i] - base_front + usd + MADE_SHIP[i - 1] * len(vend) for i in (1, 2, 3)]
+            out.append((f"Made parts outside (make_buy.csv: flat pieces, sealing faces and H7 bores; "
+                        f"{len(vend)} vendors)", *new, "outsourced-parts/out/best.csv quotes, shipping allowance"))
+            continue
+        if name.startswith("BYU shop time"):
+            if d.get("shop", "students") == "pf" and byu_route(d):
+                out.append((f"PF Manufacturing Shop time (staff machinists, ${PF_RATE:.0f}/h)", row[1], row[2], row[3],
+                            row[5]))
+            continue                       # the students' route: no labor or machine fee (stock is in F1, F1t)
+        if name.startswith("Cabinet power supplies") and d.get("cab") == "lean":
+            out.append(("Cabinet power supplies, right-sized, all on DIN rail (EL-PSU-RIGHT-DIN), with tax", *PSU_DIN,
+                        f"{CTL_SRC} EL-PSU-RIGHT-DIN"))
             continue
         if any(name.startswith(k) for k in PURCHASE_KEYS):
             out.append((name, row[1], row[2], row[3], row[5]))
         else:
             apart.append((name, row[1], row[2], row[3], row[5]))
-    if byu_route(d):
+    if gs:
         out.append(("Tooling for BYU's machining: end mills, taps, inserts, saw blades (estimate)", *TOOLING,
                     "the shops' own tools for the rest; stock is in F1 and F1t"))
     checks, at_risk = owned_checks(d, r["lines"])
@@ -381,7 +559,7 @@ def purchases(d, r):
 # ---------------------------------------------------------------------------------------------------------------
 # The evaluation
 # ---------------------------------------------------------------------------------------------------------------
-def evaluate(d, detail=False):
+def evaluate(d, detail=False, schedule=True):
     """The front's evaluation of a BYU-built design, priced as purchases only, with student-hour weeks."""
     install()
     real_b, real_lb = E.BUILDS, LC.BUILDS
@@ -397,8 +575,11 @@ def evaluate(d, detail=False):
                safety_conditions=list(r["safety_conditions"]), owned_checks=checks,
                purchases=tot, front_weeks=r["weeks"], price_facility=r["price_facility"],
                milestone=r["milestone"])
-    sched = student_schedule(d, r)
-    out.update(weeks=sched["weeks"], hours=sched["hours"], hours_split=sched["split"], date=sched["date"])
+    if schedule:
+        sched = student_schedule(d, r)
+        out.update(weeks=sched["weeks"], hours=sched["hours"], hours_split=sched["split"], date=sched["date"])
+    else:
+        sched = None
     if detail:
         out.update(rows=rows, apart=apart, lines=r["lines"], front=r, sched=sched)
     return out
@@ -418,7 +599,7 @@ PERSON_H = {"finals": (4.0, 2.0, 0.0), "break": (8.0, 3.0, 0.0), "semester": (4.
 SHOP_BOOK_WD = (2.0, 5.0, 10.0)      # from asking to the first training slot (estimate; see shops.md)
 SHOP_TRAIN_H = (6.0, 10.0, 16.0)     # the two students' shop trainings: mill, lathe, saw (person-hours, estimate)
 LEARN = (1.15, 1.35, 1.7)            # a first-time student's hours over a trained person's: assembly and wiring
-LEARN_SHOP = (1.3, 1.6, 2.2)         # the same for machining (CAM, setups, first-article checks)
+# machining: make_buy.py's LEARN_SHOP (1.4 / 1.9 / 2.8), already in make_buy.csv's student hours
 SEMESTER_START = datetime.date(2027, 1, 6)
 FINALS_END = datetime.date(2026, 12, 18)
 SHOP_CLOSED = (datetime.date(2026, 12, 19), datetime.date(2027, 1, 5))   # student shops between semesters (estimate)
@@ -440,26 +621,6 @@ def shop_open(wd):
 
 SHOP_TASK = {"S1": "deck plate and target stand made", "S2": "window stack and beam tube made",
              "FT-0": "FT-0 parts made", "FT-1": "FT-1 parts made", "FT-1T3": "FT-1T3 pieces made"}
-
-
-def shop_jobs(d):
-    """BYU's machining, per state, in a trained person's hours (low, expected, high), from the front's own routes:
-    variant 2's per-piece shop hours (lean/out/made-parts.csv) and the T3 pieces' in-house hours."""
-    jobs = {}
-    if d.get("route", "outside").startswith("byu"):
-        for row in csv.DictReader(open(LC.FT / "lean" / "out" / "made-parts.csv")):
-            if row["v2_shop_h_expected"]:
-                h = (float(row["v2_shop_h_low"]), float(row["v2_shop_h_expected"]), float(row["v2_shop_h_high"]))
-                st = row["state"]
-                a = jobs.setdefault(st, [0.0, 0.0, 0.0])
-                for i in range(3):
-                    a[i] += h[i]
-    if d["bed"] in ("t3", "d40_then_t3") and d.get("t3_route") == "byu_shop":
-        h = S.LEVELS["t3_route"]["byu_shop"].meta["shop_h"]
-        a = jobs.setdefault("FT-1T3", [0.0, 0.0, 0.0])
-        for i in range(3):
-            a[i] += h[i]
-    return {k: tuple(v) for k, v in jobs.items()}
 
 
 def build_jobs(d):
@@ -492,14 +653,21 @@ def student_schedule(d, r, crew=None, person_h=None):
     ms = r["milestone"]
     labor = set(E._labor_tasks(d)) | {E.CAB_T0, E.CAB_T1}
     crew_front = int(d["crew"])
-    jobs = shop_jobs(d)
+    sj = student_jobs(d)
+    pf = d.get("shop", "students") == "pf" and byu_route(d)
     bjobs = build_jobs(d)
+    io_h = S.LEVELS["io"][d.get("io", "pinode")].meta.get("hours", (0.0, 0.0, 0.0))
     # the front's other hours (redraws, orders, hand work, the safety and circuit rows): its labor total less the
     # network's assembly days and the cabinet build
     asm = [sum(tasks[t][0][j] for t in E._labor_tasks(d) if t in tasks) for j in (0, 1)]
     asm_h = (asm[0], (asm[0] + asm[1]) / 2, asm[1])
     cab_h = tuple(E.CAB_H["ft0"][i] + E.CAB_H["rest"][i] for i in range(3))
-    extras = tuple(max(0.0, r["labor_h"][i] - asm_h[i] * E.HOURS_A_DAY * crew_front - cab_h[i]) for i in range(3))
+    # the students' route counts the flat pieces' hand work in make_buy.csv: take the front's own out of the extras
+    rkey, _ = E.route_of(d)
+    hand_front = (E.ROUTES[rkey]["lab_h"] if BASE_GROUP in student_groups(d) else 0.0) + \
+        (S.LEVELS["t3_route"]["byu_shop"].meta["hand_h"] if T3_GROUP in student_groups(d) else 0.0)
+    extras = tuple(max(0.0, r["labor_h"][i] - asm_h[i] * E.HOURS_A_DAY * crew_front - cab_h[i] - hand_front)
+                   for i in range(3))
     res = []
     for end in range(3):                               # 0 low, 1 expected, 2 high
         T = {}
@@ -508,22 +676,33 @@ def student_schedule(d, r, crew=None, person_h=None):
             T[k] = dict(deps=list(deps), dur=dur, hours=0.0, kind="calendar", shop=False)
             if k in labor:
                 if k == E.CAB_T0:
-                    h = E.CAB_H["ft0"][end]
+                    h = E.CAB_H["ft0"][end] + io_h[end]
                 elif k == E.CAB_T1:
                     h = E.CAB_H["rest"][end]
                 else:
                     h = dur * E.HOURS_A_DAY * crew_front
                 T[k].update(kind="labor", hours=h * LEARN[end], dur=0.0)
-        for st, h in jobs.items():
-            name = SHOP_TASK[st]
+        for st, (h, ta) in sj.items():                  # the students' route (make_buy.csv)
+            name = SHOP_TASK.get(st)
             if name not in T:
                 continue
             T["shop booked"] = dict(deps=[], dur=SHOP_BOOK_WD[end], hours=0.0, kind="calendar", shop=False)
             T["shop training and sign-off"] = dict(deps=["shop booked"], dur=0.0, hours=SHOP_TRAIN_H[end],
                                                    kind="labor", shop=True)
-            T[name] = dict(deps=["shop training and sign-off", "McMaster stock and hardware"]
-                           + (["FT-1T3's bought parts in"] if st == "FT-1T3" and "FT-1T3's bought parts in" in T else []),
-                           dur=0.0, hours=h[end] * LEARN_SHOP[end], kind="labor", shop=True)
+            deps = ["shop training and sign-off", "McMaster stock and hardware"] + \
+                (["FT-1T3's bought parts in"] if st == "FT-1T3" and "FT-1T3's bought parts in" in T else [])
+            T[name] = dict(deps=list(deps), dur=0.0, hours=h[end], kind="labor", shop=True)
+            if ta[end] > 0:
+                tn = f"{name}: the assistants' CNC"
+                T[tn] = dict(deps=["shop booked", "McMaster stock and hardware"], kind="calendar", shop=True,
+                             dur=TA_LEAD_WD[end] + ta[end] / TA_H_PER_DAY[end], hours=0.0)
+                T[name]["deps"].append(tn)
+        if pf:                                          # PF's machinists: the front's shop days, after PF's queue
+            T["PF work order and queue"] = dict(deps=[], dur=PF_QUEUE_WD[end], hours=0.0, kind="calendar",
+                                                shop=False)
+            for name in SHOP_TASK.values():
+                if name in T and (name != "FT-1T3 pieces made" or d.get("t3_route") == "byu_shop"):
+                    T[name]["deps"].append("PF work order and queue")
         for name, h, deps, holds in bjobs:
             T[name] = dict(deps=[x for x in deps if x in T], dur=0.0, hours=h[end] * LEARN[end], kind="labor",
                            shop=False)
@@ -578,6 +757,7 @@ def _simulate(T, ms, end, step=0.125, crew=None, person_h=None):
         tail(k)
     start, finish = {}, {}
     left = {k: t["hours"] for k, t in T.items()}
+    prog = {k: 0.0 for k in T}
     time, done_set, n = 0.0, set(), 0
     while ms not in done_set and n < 60000:
         n += 1
@@ -585,8 +765,8 @@ def _simulate(T, ms, end, step=0.125, crew=None, person_h=None):
         for k in ready:
             start.setdefault(k, time)
             t = T[k]
-            if t["kind"] == "calendar" and time >= start[k] + t["dur"] - 1e-9:
-                finish[k] = start[k] + t["dur"]
+            if t["kind"] == "calendar" and prog[k] >= t["dur"] - 1e-9:
+                finish[k] = time
                 done_set.add(k)
         lab = sorted([k for k in ready if T[k]["kind"] == "labor" and k not in done_set
                       and not (T[k]["shop"] and not shop_open(time))], key=lambda k: -memo[k])
@@ -612,10 +792,13 @@ def _simulate(T, ms, end, step=0.125, crew=None, person_h=None):
                 if T[k]["kind"] == "labor" and T[k]["hours"] <= 0 and k not in done_set:
                     finish[k] = time
                     done_set.add(k)
+        for k in [k for k in ready if T[k]["kind"] == "calendar" and k not in done_set]:
+            if not T[k]["shop"] or shop_open(time):
+                prog[k] += step
         time += step
         for k in [k for k in ready if T[k]["kind"] == "calendar" and k not in done_set]:
-            if time >= start[k] + T[k]["dur"] - 1e-9:
-                finish[k] = start[k] + T[k]["dur"]
+            if prog[k] >= T[k]["dur"] - 1e-9:
+                finish[k] = time
                 done_set.add(k)
     split = {}
     for k, t in T.items():
@@ -641,7 +824,8 @@ KNEE = dict(family="diy", laser="L1", cooling="loop", chamber="box", bed="d40_th
             t3_gas="bo", d40_gas="na", piston="thorlabs", powder="slit15", frame="g4b", route="outside", dump="eksma",
             window="d100", circuits="C", field_eval="prebooked", site="buy", handling="glove_bag", cylinder="wall",
             pump="yes", controls="rtc4_refurb_pc", monitoring="deferred", crew="2", recoater="zaber",
-            frame_src="cut_8020", heater="lulzbot", cab="as_drawn", owned="none", tax="paid")
+            frame_src="cut_8020", heater="lulzbot", cab="as_drawn", io="pinode", shop="students", owned="none",
+            tax="paid")
 
 
 def money(x):
@@ -654,7 +838,8 @@ if __name__ == "__main__":
                      ("the same machine with BYU's machining and builds", dict(KNEE, route="byu_shop", t3_route="byu_shop",
                                                                                recoater="byu_belt", piston="byu_screw",
                                                                                frame_src="cut_byu", cab="lean",
-                                                                               owned="fits", tax="byu"))):
+                                                                               heater="generic", io="opta",
+                                                                               owned="checked", tax="byu"))):
         o = evaluate(dd, detail=True)
         print(f"== {name}")
         for row in o["rows"]:
