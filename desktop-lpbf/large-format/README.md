@@ -21,10 +21,10 @@ real builds only for scale.
 
 - **Verdict on Sterling's concept: it works, with three changes, and its gains are powder, lasers and room for DED
   rather than raw speed.**
-  - **Change 1, move Z into the bed.** A bridge that climbs its columns ends up 1.4 m above its carriages, sways at
-    15 Hz, and floor vibration alone then misaligns neighboring fields by 55-92 µm at 95 %. Flaws start at 60 µm. Lower
-    the bed modules instead and keep the bridge 0.6 m up (39 Hz): with fiducials the stitch is 11-15 µm, close to the
-    10 µm where no flaws were found (section 4).
+  - **Change 1, move Z into the bed.** A bridge that climbs its columns ends up 1.4 m above its carriages and sways
+    at 15 Hz. On an office-class floor, neighboring fields then miss each other by 77-92 µm at 95 %, mostly from floor
+    vibration, which fiducials cannot remove; flaws start at 60 µm. Lower the bed modules instead and keep the bridge
+    0.6 m up (39 Hz): with fiducials the stitch is 11-15 µm, close to the 10 µm where no flaws were found (section 4).
   - **Change 2, register every pass.** Each head reads fiducials once per pass, in a conditioned enclosure. Fixed
     arrays need the same: SCANLAB's own 8 h drift is larger than the tolerance.
   - **Change 3, rework the powder tools.** Put a slot or fluted-roller doser and a profilometer row on both sides of
@@ -39,8 +39,9 @@ real builds only for scale.
 - **Best alternative: a rotary bed for rings and nozzles.** It matches the gantry's times (77 and 308 h for 1 and 2 m
   nozzles). Its heads stay still on fixed arms, so with fiducials it holds the stitch to 12-13 µm on a quiet floor,
   and to 12 µm on an office floor if the arms also rest on outer columns (FEA and budget, section 4). But it only
-  builds annular parts, and it is still research (ORNL). The fixed array stays the low-risk benchmark: shipped to 3 m, fastest on rings and blocks, but heavy on
-  lasers and powder. For ENABLE, the best route is the gantry bay plus an LP-DED head in the same cell (section 9).
+  builds annular parts, and it is still research (ORNL). The fixed array stays the low-risk benchmark: shipped to
+  3 m, fastest on rings and blocks, but heavy on lasers and powder. For ENABLE, the best route is the gantry bay plus
+  an LP-DED head in the same cell (section 9).
 - **Timing: LPBF is not too slow for meter-scale shells, but it is for solid parts of hundreds of kilograms.**
   - Today's machines take 1-3 weeks for 10-20 L of metal (PR 444's fit to 19 real builds); the 8-head gantry or
     rotary bed would take 3-13 days for 1-2 m IN718 nozzles and rings (model).
@@ -280,8 +281,9 @@ sensor options.
 ## 4. Motion: can a moving gantry hold the stitch?
 
 **Short answer:** yes, if the bridge is low, the floor is quiet and every head re-registers on fiducials each pass.
-Not as first drawn. With Z on the gantry, the bridge sits 1.4 m above its carriages and sways at 15 Hz. Floor
-vibration alone then misaligns neighboring fields by more than the 60 µm where flaws start. Moving Z into the bed
+Not as first drawn. With Z on the gantry, the bridge sits 1.4 m above its carriages and sways at 15 Hz. On an
+office-class floor, vibration alone then misaligns neighboring fields by about 76 µm at 95 %, more than the 60 µm
+where flaws start. Moving Z into the bed
 modules lowers the bridge to 0.6 m (39 Hz) and brings the stitch mismatch to 11-15 µm at 95 %, close to the 10 µm
 that showed no flaws. A fixed galvo array needs the same fiducials: over an 8 h build its galvo drift alone is larger
 than that tolerance.
