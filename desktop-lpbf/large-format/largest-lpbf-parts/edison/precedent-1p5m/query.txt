@@ -1,0 +1,1 @@
+Has anyone made a single-piece metal part by laser powder bed fusion (selective laser melting) with its largest dimension above 1.5 meters, or a single-piece LPBF part heavier than 200 kg? Give the part, its dimensions and mass, the machine, the year and the source.
