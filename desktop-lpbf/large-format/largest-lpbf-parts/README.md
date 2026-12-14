@@ -273,8 +273,9 @@ in about 34 h.
   - the sources behind the scaling, limits and comparison sections.
 
   That check corrected several figures and some wording, and dropped two numbers it could not find in their
-  sources (the mass and time of NASA's full-scale liner). Two Metal AM pages block the runner, so they were read
-  through the lab Pi tunnel. The other rows in `parts.csv` rest on the quotes the sweep agents recorded.
+  sources (the mass and time of NASA's full-scale liner). Three Metal AM pages block the runner, so they were read
+  through the lab Pi tunnel. The other rows in `parts.csv` and `comparators.csv` rest on the quotes the sweep agents
+  recorded.
 - **Volumes from mass** use nominal alloy densities, so the rates count part volume only, without supports.
 - **Sizes may be overall lengths, diameters or heights.** Makers rarely say which axis a quoted size is, so
   `dims_mm` keeps their wording.
