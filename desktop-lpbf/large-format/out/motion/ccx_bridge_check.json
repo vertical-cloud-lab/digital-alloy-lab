@@ -1,0 +1,142 @@
+[
+ {
+  "L_m": 2.0,
+  "diaphragms_m": null,
+  "ccx_kinds": [
+   "bending",
+   "wall panel",
+   "wall panel",
+   "wall panel",
+   "wall panel",
+   "bending",
+   "wall panel",
+   "bending"
+  ],
+  "ccx_shell_hz": [
+   263.3,
+   270.4,
+   289.0,
+   309.1,
+   320.2,
+   347.9,
+   363.8,
+   378.2
+  ],
+  "beam_fe_hz": [
+   342.4,
+   426.9,
+   666.2,
+   764.0
+  ],
+  "theory_horizontal_hz": 459.2,
+  "theory_vertical_hz": 596.5,
+  "timoshenko_horizontal_hz": 339.8,
+  "timoshenko_vertical_hz": 423.5,
+  "shell_elements": 3840
+ },
+ {
+  "L_m": 2.0,
+  "diaphragms_m": 0.25,
+  "ccx_kinds": [
+   "bending",
+   "bending",
+   "bending",
+   "wall panel",
+   "wall panel",
+   "wall panel",
+   "bending",
+   "wall panel"
+  ],
+  "ccx_shell_hz": [
+   283.9,
+   363.2,
+   584.6,
+   613.4,
+   694.9,
+   717.4,
+   749.8,
+   752.2
+  ],
+  "beam_fe_hz": [
+   342.4,
+   426.9,
+   666.2,
+   764.0
+  ],
+  "theory_horizontal_hz": 459.2,
+  "theory_vertical_hz": 596.5,
+  "timoshenko_horizontal_hz": 339.8,
+  "timoshenko_vertical_hz": 423.5,
+  "shell_elements": 4820
+ },
+ {
+  "L_m": 3.0,
+  "diaphragms_m": null,
+  "ccx_kinds": [
+   "bending",
+   "wall panel",
+   "bending",
+   "wall panel",
+   "wall panel",
+   "wall panel",
+   "bending",
+   "wall panel"
+  ],
+  "ccx_shell_hz": [
+   160.9,
+   204.1,
+   213.5,
+   266.8,
+   274.7,
+   287.9,
+   293.4,
+   306.4
+  ],
+  "beam_fe_hz": [
+   175.4,
+   222.4,
+   421.9,
+   444.1
+  ],
+  "theory_horizontal_hz": 204.1,
+  "theory_vertical_hz": 265.1,
+  "timoshenko_horizontal_hz": 174.5,
+  "timoshenko_vertical_hz": 221.1,
+  "shell_elements": 5760
+ },
+ {
+  "L_m": 3.0,
+  "diaphragms_m": 0.25,
+  "ccx_kinds": [
+   "bending",
+   "bending",
+   "bending",
+   "wall panel",
+   "bending",
+   "bending",
+   "wall panel",
+   "wall panel"
+  ],
+  "ccx_shell_hz": [
+   150.0,
+   192.7,
+   346.7,
+   411.1,
+   443.1,
+   561.7,
+   690.6,
+   700.8
+  ],
+  "beam_fe_hz": [
+   175.4,
+   222.4,
+   421.9,
+   444.1
+  ],
+  "theory_horizontal_hz": 204.1,
+  "theory_vertical_hz": 265.1,
+  "timoshenko_horizontal_hz": 174.5,
+  "timoshenko_vertical_hz": 221.1,
+  "shell_elements": 7300
+ }
+]
