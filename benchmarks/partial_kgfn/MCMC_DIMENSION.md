@@ -578,7 +578,8 @@ and 8 (with `REPRO_SEEDS=0-7`, also the two controls; its header has the command
 [`orc/fetch_fixed_fantasy.sh`](orc/fetch_fixed_fantasy.sh) brings the results back into
 [`orc/results_fixed_fantasy/`](orc/results_fixed_fantasy/) with every file's sha256.
 `mcmc_fixed_fantasy.py` then reads both sessions and the hosted rerun. The data of both ORC
-sessions and the hosted batch runs are bundled for Zenodo by [`orc/zenodo/`](orc/zenodo/).
+sessions and the hosted batch runs are bundled for Zenodo by [`orc/zenodo/`](orc/zenodo/) and
+published as [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879).
 
 ## References
 

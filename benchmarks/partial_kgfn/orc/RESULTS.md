@@ -8,7 +8,8 @@
 > see [EIFN fantasy models conditioned exactly](#eifn-fantasy-models-conditioned-exactly-second-session-48-seeds).
 > They end level with MC pending points at q = 2 and 4 and 2.1x lower at q = 8. The same session
 > committed this run's logs and Slurm output, which `.gitignore` had kept off the branch, and
-> prepared the campaign's data for Zenodo ([`zenodo/`](zenodo/)).
+> prepared the campaign's data for Zenodo ([`zenodo/`](zenodo/)), now published as
+> [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879).
 
 This folder holds the compute-heavy part of issue 343's groundwork for PR 381, run on BYU's
 Office of Research Computing (ORC) supercomputer on 2026-12-12. It extends the hosted run's
@@ -693,3 +694,8 @@ description, the creators and links to issue 343 and PR 381. The lab's redaction
 patterns and gitleaks 8.30.1) passed on these exact tars in a local run. The tars themselves are
 not committed: the workflow rebuilds them at the commit it is given and checks them against
 `MANIFEST.csv`.
+
+Published 2026-12-13 as [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879)
+(concept DOI 10.5281/zenodo.25142878), in the lab's Zenodo community, by `orc-data.yml`
+[run 49066786754](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/49066786754)
+at `e06ae55`. The redaction gate passed again in that run.
