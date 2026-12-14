@@ -1,18 +1,221 @@
 # The largest LPBF parts ever made
 
-**Status: in progress (started 2026-12-14 20:45 UTC).** For [issue #442](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/442),
-feeding [issue #441](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/441)'s question "is LPBF too slow for large parts?".
+Answer for [issue #442](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/442) (2026-12-14). It feeds
+[issue #441](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/441)'s question "is LPBF too slow for large
+parts?". Every number below has a source link, is computed from `parts.csv` (marked "computed"), or is marked "estimate".
 
-The question: what are the largest parts made by laser powder bed fusion so far, by size (envelope and height), by
-mass and by build time, with machine, material, maker and year, and how does build time scale with part size?
+## Short answer
 
-This folder will hold:
+- **By size:** the largest one-piece LPBF part found is a **2.8 m 316L casing that Eplus3D printed "in a single build"
+  on its EP-M3050** (100 lasers, 3050 x 3050 x 1200 mm bed), shown in March 2026
+  ([ManufacturingTomorrow, 2026-04-20](https://www.manufacturingtomorrow.com/news/2026/04/20/eplus3d-breaks-the-3-meter-barrier-with-up-to-256-lasers-ep-m3050-redefines-large-format-metal-additive-manufacturing/27421/);
+  [TCT, 2026-03-18](https://www.tctmagazine.com/eplus3d-teases-new-metal-additive-manufacturing-system-with-256-lasers/)).
+  Next come Eplus3D's 1,940 mm diameter aerospace expansion section (EP-M2050, 36 lasers, 2024) and BLT's 1,350 mm
+  titanium compressor case with 2 mm walls (BLT-S1500, 26 lasers, 2023). All three are makers' show parts. None has
+  a published customer, mass or build time.
+- **By height:** the **1.5 m tall hypersonic precooler** that Farsoon printed for LEAP 71 on an FS811M-U-8 (2025;
+  [TCT, 2025-11-12](https://tctmagazine.com/additive-manufacturing-3d-printing-news/leap-71-farsoon-unveil-1-5-metre-hypersonic-precooler-concept/)).
+  Next come LEAP 71's 1.3 m thruster (Eplus3D, 2024), AMCM's 1.2 m copper combustion chamber (photo caption only,
+  if the 1,200 mm is its height) and Eplus3D's 1.1 m IN718 rocket compartment (2022).
+- **By mass:** the **174 kg Inconel shrouded impeller** that SLM Solutions built for Sintavia on an NXG XII 600 "in
+  under a week" (2022; [SLM Solutions, 2022-03-02](https://nikon-slm-solutions.com/newsroom/sintavia-places-an-industry-advancing-order-of-two-nxg-xii-600s-from-slm-solutions/)).
+  Additive Industries' "180 kg" series part
+  ([3DPrint.com, 2019-08-29](https://3dprint.com/252632/aerospace-company-purchases-6-more-metalfab1-from-additive-industries/))
+  may be a full build plate rather than one part. Hochschule Mittweida's LPBF-XXL research machine has melted 450 kg in one 190 h
+  build ([LHM slides, 2026-11-27](https://www.laser.hs-mittweida.de/fileadmin/LHM/Dokumente/englisch/LPBF-XXL_at_LHM.pdf)),
+  but it uses one 8 kW laser and 0.5-2 mm layers, which is a different regime from conventional LPBF.
+- **By build time:** at least 480 h (estimate from "twenty-some days") for a nozzle extension close to 1 m, printed
+  by Falcontech in China (2026;
+  [Securities Times, 2026-07-10](https://www.stcn.com/article/detail/4010216.html)). Next: 400 h for a 4.2 kg BLT
+  aluminum bracket ([BLT](https://www.xa-blt.com/en/aerospace/)), and 354 h without a stop for LEAP 71's 43.5 kg
+  thruster
+  ([3D Printing Industry, 2024-11-19](https://3dprintingindustry.com/news/worlds-largest-single-piece-3d-printed-rocket-thruster-by-leap-71-and-eplus3d-at-formnext-2024-234491/)).
+  Then 336 h for NASA's GRCop-84 chamber ([NTRS, 2017](https://ntrs.nasa.gov/citations/20170008950)) and 289 h
+  for the 1 m HBD and LEAP 71 aerospike
+  ([VoxelMatters, 2026-03-12](https://www.voxelmatters.com/leap-71-and-hbd-show-off-giant-3d-printed-aerospike-rocket-engine-with-200-kn-of-thrust/)).
+- **Record claims:** there are many, and **none has been independently measured or certified as a record**. Every size above is the maker's or
+  the customer's own statement, sometimes backed by trade-show photos. The only large part in peer-reviewed
+  literature is the IN718 turbine center frame that GE printed on its ATLAS machine for the EU MOnACO project, and the
+  paper says only that it is "nearly one meter in diameter"
+  ([AIAA SciTech 2024](https://doi.org/10.2514/6.2024-1994)).
+- **Joined parts go further:** Saab and Divergent's 4.5 m fuselage is 26 LPBF parts joined and bonded by robots
+  ([Aerospace Testing International, 2025-12-15](https://www.aerospacetestinginternational.com/news/saab-and-divergent-3d-print-large-fuselage.html)).
+  AVIC's fuselage part, longer than 5 m, was printed in segments and joined, by a process AVIC doesn't name
+  ([Global Times, 2026-11-14](https://www.globaltimes.cn/page/202611/1374287.shtml)).
+
+## Top 10 by largest dimension (one-piece LPBF)
+
+| # | Part | Maker, machine (lasers) | Material | Year | Size, mm | Mass, build time | Verified? | Source |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Casing (show part) | Eplus3D, EP-M3050 (100) | 316L | 2026 | 2,800 (axis not stated) | not published | maker, show photos | [MT](https://www.manufacturingtomorrow.com/news/2026/04/20/eplus3d-breaks-the-3-meter-barrier-with-up-to-256-lasers-ep-m3050-redefines-large-format-metal-additive-manufacturing/27421/), [TCT](https://www.tctmagazine.com/eplus3d-teases-new-metal-additive-manufacturing-system-with-256-lasers/) |
+| 2 | Aerospace expansion section (show part) | Eplus3D, EP-M2050 (36) | not stated | 2024 | Ø1,940 x 240 | not published | maker | [Shifair](https://www.shifair.com/informationDetails/255331.html), [3DPrint](https://3dprint.com/309405/laser-wars-eplus3d-unveils-metal-3d-printer-with-up-to-64-lasers/) |
+| 3 | Hypersonic precooler for LEAP 71 | Farsoon, FS811M-U-8 (8, from the model name) | not stated | 2025 | 1,500 tall | not published | maker and customer | [TCT](https://tctmagazine.com/additive-manufacturing-3d-printing-news/leap-71-farsoon-unveil-1-5-metre-hypersonic-precooler-concept/) |
+| 4 | Intermediate compressor case, 2 mm wall | BLT, BLT-S1500 (26) | titanium alloy | 2023 | Ø1,350 x 205 | not published | maker | [TCT](https://www.tctmagazine.com/blt-goes-big-additive-manufacturing-at-tct-asia-2023/) |
+| 5 | 200 kN rocket thruster for LEAP 71 | Eplus3D, EP-M650-1600 (6 x 500 W), 60 µm layers | AlSi10Mg | 2024 | over 1,300 tall | 43.5 kg, 354 h, no post-processing | maker and customer | [3DPI](https://3dprintingindustry.com/news/worlds-largest-single-piece-3d-printed-rocket-thruster-by-leap-71-and-eplus3d-at-formnext-2024-234491/), [TCT](https://www.tctmagazine.com/leap-71-presents-two-large-scale-single-piece-rocket-engines-computational-engineering/) |
+| 5= | Array panel | BLT, BLT-S1000 (8 to 12) | aluminum alloy | not stated | 1,125 x 1,300 x 20 | 3.5 kg, 50 h | maker | [BLT](https://www.xa-blt.com/en/product/blt-s1000/?category=8) |
+| 7 | Copper combustion chamber | AMCM, M 8K (8) | copper alloy | not stated | 1,200 | not published | photo caption only | [AMCM](https://amcm.com/) |
+| 8 | Rocket compartment (show part) | Eplus3D, EP-M1250 (9) | IN718 | 2022 | 630 x 630 x 1,100 | not published | maker | [TCT](https://www.tctmagazine.com/eplus-3d-launches-nine-laser-metal-3d-printer/) |
+| 9 | Nozzle expansion section (show part) | Eplus3D, EP-M1250 (9) | stainless steel | 2022 | Ø1,050 x 160 | about 160 h | maker | [3DPI](https://3dprintingindustry.com/news/new-nine-laser-eplus3d-ep-m1250-3d-printer-to-debut-at-formnext-2022-216512/) |
+| 10 | Rocket stabilizer fin | Farsoon, FS812M-U (10) | TA15 titanium | 2026 | 750 x 195 x 1,035 | not published | maker | [Farsoon](https://www.farsoon-gl.com/products/fs811m/) |
+
+Pages without a date were read on 2026-12-14. Just below the top 10, at about 1 m, are five more parts:
+
+- GE's ATLAS turbine center frame: IN718, 60 µm layers, with stress relief and HIP proven on a 90° section. It is the
+  only one in a peer-reviewed paper.
+- HBD and LEAP 71's XRA-2E5 aerospike: IN718, on an HBD 800 with 10 lasers, 289 h.
+- Falcontech's nozzle extension: at least 480 h (estimate).
+- AMCM's 1 m aluminum part, from a photo caption.
+- Agnikul's Inconel engine, about 1 m long, a maker claim.
+
+`parts.csv` ranks 38 one-piece parts. For each one it gives the lasers, layer thickness, post-processing, whether the
+part is one piece or joined, and the source and its date, where these were published.
+
+## How build time scales
+
+![Build time against melted volume](build-time-vs-volume.png)
+
+- **The fit:** 19 LPBF builds have a stated build time and a stated volume, or a volume from mass and density. Over
+  them, **build time ≈ 1.13 h x V^0.60**, where V is the melted volume per build in cm³ (computed; `fit.json`).
+  R² = 0.69, the 95 % interval on the exponent is 0.39-0.80, and points scatter about 2x around the line. Time grows
+  more slowly than volume, so the average rate rises with size: about 6 cm³/h at 100 cm³ and about 36 cm³/h at
+  10,000 cm³ (computed). That mostly reflects big parts going onto big multi-laser machines. It is not a law of the
+  process.
+- **Large builds ran at 19-126 cm³/h** (0.12-1.0 kg/h, computed):
+  - BLT's 27 kg engine part: 19 cm³/h.
+  - LEAP 71's thruster: 46 cm³/h, or 7.7 per laser.
+  - The Sintavia impeller: at least 126 cm³/h, or 10.5 per laser.
+
+  These volumes come from mass and density, so they are estimates.
+- **Per laser, real builds ran at a median of 5.6 cm³/h** (range 1.4-10.7, n = 10, computed). Makers quote
+  25-100 cm³/h per laser as an "up to" figure:
+  - Renishaw RenAM 500Q: 150 cm³/h on 4 lasers ([data sheet](https://www.renishaw.com/media/pdf/en/af0f3a26f6cf407daa6865947339ab93.pdf)).
+  - NXG XII 600: 1,000 cm³/h on 12 ([SLM Solutions, 2022](https://nikon-slm-solutions.com/newsroom/sintavia-places-an-industry-advancing-order-of-two-nxg-xii-600s-from-slm-solutions/)).
+  - Velo3D Sapphire XC: 800 cm³/h on 8 ([Velo3D](https://www.velo3d.com/sapphire-xc)).
+  - BLT-S1500: 900 cm³/h on 26 ([BLT deck, 2026](https://cdn.goengineer.com/blt-presentation-1c.pdf)).
+
+  Colibrium's own X Line 2000R data sheets give 29-68 % of the theoretical rate once recoating is counted
+  ([IN718, 2024-11-14](https://www.colibriumadditive.com/sites/default/files/Xline_Ni718_1kW_CMDS_20241114_RevD.pdf);
+  [AlSi10Mg, 2024-11-12](https://colibriumadditive.com/sites/default/files/Xline_AlSi10MG_1kW_CMDS_20241112_RevA.pdf)).
+- **Adding lasers gives less than a proportional gain.** Four lasers built the same 262 cm³ IN625 plate 2.74 times
+  faster than one did (19 h against 52 h), not 4 times, because recoating time does not shrink
+  ([Wong et al. 2019](https://doi.org/10.1007/s00170-019-04417-3)).
+- **Recoating sets a floor that grows with height.** It takes about 9 s per layer on a 250 mm Renishaw bed
+  ([Renishaw TEMPUS white paper](https://renishaw.com/resourcecentre/en/download/white-paper-the-impact-of-tempus-technology--137418))
+  and 12 s on a Prima Print Sharp 250 ([PoliTo thesis, 2025](https://webthesis.biblio.polito.it/35024/1/tesi.pdf)).
+  At about 10 s per layer on a 1.5 m bed (estimate, at the usual 150 mm/s;
+  [Chalmers, 2022](https://research.chalmers.se/publication/534021/file/534021_Fulltext.pdf)), a 1.5 m tall build
+  has 25,000 layers at 60 µm. That is about 70 h of recoating alone, or 140 h at 30 µm (estimate). For LEAP 71's
+  thruster it would be about 17 % of the 354 h (estimate).
+- **A usable model:** T = V / BR + (H / t) x T_recoat, as in the PoliTo thesis and
+  [Rickenbacher et al. 2013](https://doi.org/10.1108/13552541311312201). Here V is part volume, BR the build rate,
+  H the build height, t the layer thickness and T_recoat the recoat time per layer.
+
+## What limits size today
+
+1. **The machine envelope, now easing.** In 2024 the MOnACO paper still called machines for parts "above 500 mm in one
+   dimension" scarce ([AIAA, 2024](https://doi.org/10.2514/6.2024-1994)). Since 2023, Chinese makers have built
+   1.5-3 m beds: the BLT-S1500 is 1500 x 1500 x 1200 mm, the EP-M2050 2058 x 2058 x 1100 and the EP-M3050
+   3050 x 3050 x 1200 (sources in `parts.csv`). GE's T901 front frame is printed in two pieces because it is taller
+   than the qualified printer's Z travel
+   ([US Army, 2021-07-16](https://www.army.mil/article/248519/additive_manufacturing_and_the_u_s_armys_improved_turbine_engine)).
+2. **Residual stress, cracking and distortion.** Fraunhofer ILT found that H11, H13 and M300 tool steels crack and
+   distort above about 20,000 cm³. It switched to L-40 on a 200 °C plate
+   ([ILT, 2025-09-10](https://www.ilt.fraunhofer.de/en/press/press-releases/2025/9-10-am-die-casting-tool.html)).
+   Residual stresses in SLM are "very large" and grow with part height
+   ([Mercelis and Kruth, 2006](https://doi.org/10.1108/13552540610707013)). Large flight-type parts are
+   stress-relieved and often HIPed: GE's frame and Launcher's chamber were, while LEAP 71's demonstration thruster got
+   no post-processing. So furnace and HIP-vessel size cap part size too. Those sizes were not checked here.
+3. **Build time, and the risk of losing a multi-week build.** Meter-scale parts take 10-20 days and 17,000-25,000
+   layers at 60 µm (estimate). LEAP 71, Eplus3D and HBD all stress that their builds ran uninterrupted. NIST changed
+   filters twice in about 270 h on a single-laser machine
+   ([NIST TN 1801, 2013](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.1801.pdf)).
+4. **Gas flow and spatter over a big bed.** Fraunhofer: "the challenge is to realize a homogeneous shielding gas flow
+   over the entire powder bed"
+   ([futureAM, 2020-11-11](https://www.futuream.fraunhofer.de/en/news_and_media/video-lpbf-scalable-machine-concept.html)).
+   AMCM says that builds of a meter and more struggle "particularly in maintaining consistent gas flow and part
+   quality"
+   ([AMCM, 2026-03-09](https://amcm.com/news/2026-03-09-amcm-m-8k-enables-ultra-large-lpbf-with-eight-lasers-airsword-technology-and-dynamic-scan-fields)).
+   The AMRC found that multi-laser builds make more spatter, and that weaker gas flow caused lack of fusion and
+   shorter fatigue life ([Metals, 2025](https://eprints.whiterose.ac.uk/id/eprint/230301/1/metals-15-00807.pdf)).
+5. **Powder.** AMCM's M 8K "moves up to four tons of powder along the Z-axis" (AMCM, 2026-03-09). At 55 % packing, a
+   1.5 x 1.5 x 1.2 m bed holds about 6.6 t of Ti-6Al-4V, 12 t of IN718 or 4 t of AlSi10Mg (estimate). Penn State
+   loaded 61 kg of Ti-6Al-4V for one 172 mm tall build on a 250 mm machine
+   ([Barclift et al., 2016](https://utw10945.utweb.utexas.edu/sites/default/files/2016/162-Barclift.pdf)).
+6. **Inert gas.** BLT quotes 10-15 L/min of argon for its 1-1.5 m machines, against 0-2 L/min for small ones
+   ([BLT deck, 2026](https://cdn.goengineer.com/blt-presentation-1c.pdf)). Colibrium's X Line uses 17-34 L/min
+   ([brochure](https://www.colibriumadditive.com/sites/default/files/41222_DMLM_X%20Line_Bro_A4_EN_v1.pdf)).
+   At 15 L/min, a 354 h build uses about 320 m³ of argon (estimate). That is a running cost rather than a hard limit.
+
+My judgment of how these rank: the envelope and the gas flow decide whether a part fits and builds well. Stress and
+cracking decide which alloys work at size. Time, powder and gas decide the cost.
+
+## Compared with DED and wire-arc parts
+
+| Part | Process | Size | Mass | Time | Average rate | Source |
+|---|---|---|---|---|---|---|
+| MX3D bridge, Amsterdam | WAAM, two printed parts | 12.2 m | 4,500 kg | about 6 months, calendar time | not computed | [Univ. Twente, 2021](https://www.utwente.nl/en/about-us/news-events-ceremonies/news/2021/7/1125464/world-premiere-queen-maxima-opens-first-3d-printed-steel-bridge) |
+| Aluminum spar, Cranfield | WAAM | 6 m | 300 kg | not stated | | [TCT, 2016](https://www.tctmagazine.com/cranfield-university-believe-they-have-3d-printed-the-bigges/) |
+| Soo Locks lever arm, Lincoln Electric | WAAM, 2 sections welded | 4.27 m | 2,722 kg | delivered in about 12 weeks | | [3DPrint.com, 2026](https://3dprint.com/324351/when-castings-take-18-months-how-3d-printing-helped-fix-the-soo-locks/) |
+| C919 wing spar flange | laser DED | 3.07 m | 196 kg | about 5 days | 1.6 kg/h (computed) | [Huanqiu, 2019](https://m.huanqiu.com/article/9CaKrnKhf7P) |
+| RS-25 full-scale nozzle liner, NASA RAMPT | laser DED | 2.82 x 2.44 m | 1,814 kg | "several months" | | [NASA](https://www.nasa.gov/rapid-analysis-and-manufacturing-propulsion-technology) |
+| Excavator arm, ORNL | WAAM | 2.13 m | 181 kg | 5 days | 1.5 kg/h | [OSTI, 2017](https://www.osti.gov/servlets/purl/1412050) |
+| 65 %-scale RS-25 nozzle with channels | laser DED | Ø1.47 x 1.83 m | not stated | about 90 days | under 16 cm³/h for the channel walls | [NTRS, 2021](https://ntrs.nasa.gov/api/citations/20210018424/downloads/AIAA_Process-Dev-Hotfire_NASA%20HR-1_2021.pdf) |
+| Panama chock, AML3D | WAAM | not stated | 1,450 kg | 280 h | 5.2 kg/h (computed) | [InDaily, 2021](https://www.indailysa.com.au/news/business/2021/09/16/worlds-largest-3d-printed-deck-fitting-declared-shipshape) |
+
+`comparators.csv` has 16 rows, including RAMLAB's 400 kg WAAMpeller, Lockheed's 1.17 m electron-beam titanium dome,
+Naval Group's 300 kg hollow blade, its 2.5 m, 1 t five-blade propeller and a Titomic cold-spray part.
+
+- **Rate by mass:** large LPBF builds ran at 0.12-1.0 kg/h. The LPBF-XXL ran at 2.4-5.2 kg/h. Large WAAM and laser
+  DED parts ran at 1.5-5.2 kg/h, averaged over the whole build (all computed from the table and `parts.csv`). So
+  DED and WAAM build big solid parts about 1.5-40 times faster by mass. They have no powder bed, so they already reach
+  3-12 m and several tonnes.
+- **The catch is resolution.** LPBF parts carry 2 mm walls, lattices and internal channels. DED and WAAM parts are
+  near-net at the millimeter scale and need machining. For thin-walled nozzles with cooling channels, laser DED was
+  not faster: NASA's 40 in and 65 % RS-25 nozzles took 30 and about 90 days of deposition
+  ([NASA, 2020](https://www.nasa.gov/centers/marshall/news/releases/2020/future-rocket-engines-may-include-large-scale-3d-printing.html);
+  NTRS, 2021).
+
+## What this means for issue 441 ("is LPBF too slow for large parts?")
+
+- A one-piece part about a meter across with 10-20 L of solid metal takes 1-3 weeks on today's best LPBF machines.
+  LEAP 71's 16 L thruster took 354 h on 6 lasers, and the fit gives 280-420 h for 10-20 L (computed).
+- More lasers help less than the nameplate suggests. Real builds deliver about 5-10 cm³/h per laser (median 5.6)
+  against "up to" figures of 25-100. Recoating adds 3-6 days at 1.5 m of height (estimate).
+- **So LPBF is not too slow for meter-scale parts of tens of kilograms that need thin walls or channels.** Those
+  builds already finish in 1-3 weeks. **It is too slow, and needs too much powder, for solid parts of hundreds of
+  kilograms.** There WAAM and DED are 1.5-40 times faster by mass. LPBF-XXL's thick layers close the gap by giving up
+  resolution.
+
+## Method and caveats
+
+- **Sources:**
+  - Web sweeps on 2026-12-14 of makers', customers' and agencies' pages and the trade press.
+  - The [aerospace-am-reference-parts](https://github.com/vertical-cloud-lab/aerospace-am-reference-parts) catalog.
+  - Three Edison tasks in `edison/`: the literature on records, on scaling and limits, and a precedent search for a
+    1.5 m part.
+
+  Each row in `parts.csv` and `comparators.csv` gives a source link and date. Derived values are explained in the
+  `estimates` column.
+- **Volumes from mass** use nominal alloy densities, so the rates count part volume only, without supports.
+- **Sizes may be overall lengths, diameters or heights.** Makers rarely say which axis a quoted size is, so
+  `dims_mm` keeps their wording.
+- **Coverage stopped early.** This run's web-search budget ran out at about 21:03 UTC. After that, only pages already
+  found were read. Not covered:
+  - large parts from Velo3D's customers and on Colibrium's M Line, AddUp, Adira and Seurat machines;
+  - parts made on HBD's and ZRapid's largest machines and on Farsoon's FS1521M;
+  - Chinese state-owned aerospace makers (CASC) and LandSpace;
+  - academic records beyond those listed.
+
+  The AIAA page for the MOnACO paper blocks the runner. It was read through Edison's trajectory and GE's and the
+  partners' pages.
+
+## Files
 
 | File | What it is |
 |---|---|
-| `parts.csv` | one row per part: dimensions, mass, lasers, layer thickness, build time and rate, post-processing, one piece or joined, verification, source and date |
-| `README.md` | the answer, the top-10 table, the scaling fit and what limits size |
-| `fit_and_plot.py` | the build time against volume fit and the plot |
-| `edison/` | Edison literature and precedent tasks, with their full results |
-
-Every number carries a source link or the label "estimate".
+| `parts.csv` | 66 LPBF rows: the size leaders, build-time and rate points, long builds, record claims, joined parts and LPBF-XXL builds. `rank_size` ranks one-piece LPBF parts by largest dimension. In `fit_use`, `yes` means the row is in the fit and `macro` means LPBF-XXL, which is plotted but not fitted. |
+| `comparators.csv` | 16 DED, wire-arc and cold-spray parts of similar size |
+| `fit_and_plot.py` | the fit and the plot: `python desktop-lpbf/large-format/largest-lpbf-parts/fit_and_plot.py` |
+| `fit.json` | fit coefficients, rates and the points used |
+| `build-time-vs-volume.png` | the plot |
+| `edison/` | the three Edison tasks with their full results (`answer.md`, `references.txt`, artifacts, trajectory) |
