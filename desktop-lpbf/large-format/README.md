@@ -244,6 +244,7 @@ than that tolerance.
 |---|---|---|
 | Alloy 718 stitch zones, contour-hatch offset added on purpose | no flaws at 10 µm of added offset; about 5 flaws at 60 µm, then a rapid rise. Keeping lasers aligned to about 10 µm was called "difficult and costly" | Rindler 2022, thesis (via Edison, [`edison/moving-optics-lpbf/answer.md`](edison/moving-optics-lpbf/answer.md) section 5) |
 | IN718 walls on a two-laser Concept Laser M2 with designed misalignments | a 150 µm gap raised the porosity of angled walls from 0.023 % (one laser) to 0.236 %; 150-200 µm of shear or overlap gave 0.07-0.10 % in angled walls and 0.01-0.06 % in vertical ones (0.049 % with one laser) | [Marquez et al. 2024, SFF](https://utw10945.utweb.utexas.edu/sites/default/files/2024/108%20The%20Effects%20of%20Laser%20Misalignments%20in%20Multi-La.pdf) |
+| IN718, a 0.12 mm overlap exposed twice | porosity up 80 %, the largest pore 90 % larger, tensile strength down 16 MPa: more overlap is not a cure | Pfalz et al. 2023, via Edison ([`edison/moving-optics-lpbf/answer.md`](edison/moving-optics-lpbf/answer.md) section 5) |
 | in-situ multi-laser calibration on a commercial machine | "errors less than 20 micrometers" | [NIST](https://www.nist.gov/publications/development-situ-laser-calibration-method-multi-laser-powder-bed-fusion-additive) |
 
 The budget below is judged against 10 µm (no flaws) and 60 µm (flaws start), as the 95 % (2σ) mismatch between two
@@ -434,9 +435,88 @@ grade, $24 UHP).
   ([Liu et al. 2026](https://doi.org/10.1016/j.amf.2026.200404), via Edison). A local shroud's short flow path is an
   advantage over a 1.5 m cross-flow (estimate).
 
-<!-- PRIOR_ART -->
+## 8. Prior art: what others built, and why
 
-<!-- ALTERNATIVES -->
+From a research sub-agent's read of the makers' and institutes' own pages (December 2026) and three Edison literature
+tasks ([`edison/`](edison/)). PR 444's [`largest-lpbf-parts/`](largest-lpbf-parts/README.md) lists the largest parts
+each maker has shown.
+
+| system | how it covers a big bed | size and lasers | what came of it | lesson for this concept |
+|---|---|---|---|---|
+| **GE Additive, Project ATLAS** BETA machine, 2017 | "Gantry-based architecture"; the "3D scanner translates with laser"; "Discrete dosing"; "Optimal air flow over the print area" | 1.1 x 1.1 x 0.3 m, Z to "1.0M and beyond"; one 1 kW laser | BETA machines with "a small group of customers", "more are available for delivery in 2018"; dosing cut powder use by "69 percent". No later news of the machine was found | the closest precedent: a gantry, moving optics, local dosing and local gas at 1.1 m were built in "nine months". One laser, though ([GE, 2017-11-14](https://www.ge.com/news/press-releases/ge-additive-unveils-first-beta-machine-its-project-atlas-program); [GE Reports](https://www.ge.com/news/reports/an-engineers-dream-ge-unveils-a-huge-3d-printer-for-metals)) |
+| **Fraunhofer ILT, futureAM**, 2017-2021 | a processing head with "five laser-scanner-systems" on linear axes, "synchronized movement of the galvanometer scanners and the linear axis system", and a "local inert gas system" | 1000 x 800 x 500 mm (later 1000 x 800 x 350 mm) | a research machine; "a factor of 10" productivity claimed against conventional LPBF; a paper on laser-plume interaction in multi-scanner LPBF ([Tenbrock et al. 2021](https://doi.org/10.1016/j.addma.2020.101810)) | on-the-fly multi-scanner heads and local shielding work at 1 m. No stitch accuracy published ([ILT, 2017](https://ilt.fraunhofer.de/en/press/press-releases/press-release-2017/press-release-2017-11-8.html); [futureAM, 2019](https://www.futuream.fraunhofer.de/en/news_and_media/video-multi-scanner-on-the-fly-processing-LPBF.html); [2020](https://www.futuream.fraunhofer.de/en/news_and_media/video-lpbf-scalable-machine-concept.html)) |
+| **Adira AddCreator** ("tiled laser melting"), 2016-2023 | a chamber with its own optics that "moves around the powder bed", lasing 250 x 250 mm tiles; "scan fields are overlapped" | 1000 x 1000 x 500 mm; 400 W lasers, four then five | Nikon SLM bought the technology and team in 2023: "up to 12 lasers", "1m by 1m", "based on the Fraunhofer ILT moveable process head technology" | tiles stitch in X and Y, and the claimed "100 micron accuracy" is ten times the no-flaw tolerance in section 4.1 ([3D Printing Industry, 2017](https://3dprintingindustry.com/?p=125455); [Siemens blog, 2021](https://blogs.sw.siemens.com/solidedge/adira-introduces-new-additive-manufacturing-process-for-large-scale-parts/); [Nikon SLM, 2023-08-08](https://nikon-slm-solutions.com/?p=4897)) |
+| **Fixed galvo arrays** (Eplus3D, BLT, Farsoon, Nikon SLM, Velo3D, Colibrium) | many fixed scanners with overlapping fields over a fixed bed | Eplus3D EP-M2050 (2058 x 2058 x 2000 mm, 36 lasers) and EP-M3050 (3050 x 3050 x 1200 mm, 100); BLT-S1500 (1500 x 1500 x 1200 mm, 26); Farsoon FS1521M (Ø1530 x 1650 mm, 16); Nikon SLM NXG XII 600E (600 x 600 x 1500 mm, 12); Velo3D Sapphire XC 1MZ (Ø600 x 1000 mm, 8 x 1 kW) | the industry's choice: products to 3 m, with show parts to 2.8 m (PR 444) | proven, and fast per hour when the part fills the bed, but most lasers idle on shells and recoating takes 32-62 % of the time (section 3.4). Specs from PR 444's README and Edison's [`edison/moving-optics-lpbf/answer.md`](edison/moving-optics-lpbf/answer.md) |
+| **ORNL rotary powder bed** (Wang et al. 2024) | a toroidal bed turns under fixed scanner stations that mark on the fly, so spreading and lasing never stop | a 1 m rotating table; 2 lasers in the baseline | modeled: 18-50 cm³/h per laser at 1,000-4,000 mm/s, and a 20-laser retrofit raising output from 27 to 294 parts a quarter | recoating disappears into the rotation; the annulus suits rings and nozzles only ([Wang et al. 2024](https://doi.org/10.1089/3dp.2022.0288), via Edison) |
+| **Sheffield Diode Area Melting** (Zavala-Arredondo, Mumtaz) | an array of low-power diode lasers on an XY gantry, like an inkjet head | research rigs, 9 to 100 diodes | slow scanning gave heat-affected zones up to about 1 mm; the chamber held about 0.2 % O₂ | a gantry of many small beams is cheap but slow, and fine features suffer (via Edison) |
+| **RWTH ALPHA 140** (Bernsmann et al. 2023) | a Cartesian XY gantry moves the beam itself, no galvo | one 200 W laser | 150 mm/s at most | without galvos the beam is too slow for LPBF rates (via Edison) |
+| **Seurat area printing** | a 2D image of the layer projected tile by tile from a pulsed laser and a light valve ([LLNL origin](https://doi.org/10.1364/OE.25.011788)) | 450 x 450 x 450 mm | "3kg/ hr" in 2023, with "1,700kg/hr" the 2030 goal ([TCT, 2023](https://www.tctmagazine.com/new-territories-seurat-technologies-on-the-additive/)) | the most likely route to a large jump in rate; it would still need large beds and stitching |
+| **Aerosint selective powder deposition** | a drum lays two powders, each only where it is needed | recoater-scale | bought by Desktop Metal (2021), sold to Schaeffler (2023) | local dosing is buildable as a recoater ([3dnatives, 2021](https://www.3dnatives.com/en/desktop-metal-aerosint-150720215/); [3DPrint.com, 2023](https://3dprint.com/304568/schaeffler-acquires-multi-material-3d-printing-division-from-desktop-metal/)) |
+
+**Why the industry chose fixed arrays.** Galvos are fast and mature, nothing heavy moves above the powder, and a
+fixed array scales by adding lasers to a frame, which customers buy as productivity. The moving-optics programs that
+reached about 1 m (GE's ATLAS, Fraunhofer ILT, Adira) did not become catalog machines that this study found: ATLAS
+has no news after 2018, and Adira's technology went to Nikon SLM in 2023 with no product announced. None of them
+published a stitch accuracy, and none had what this study adds: a budget for the stitch, inline checks of each strip,
+and a bed that moves in Z under a low bridge.
+
+## 9. Alternatives and the comparison table
+
+Every alternative below runs through the same timing model (section 3), and the motion budget covers the gantry and
+the fixed array (section 4). Sizes, costs and maturity levels are estimates unless a source is given.
+
+- **A. The gantry bay** (Sterling's concept, changed as in section 2: Z in the bed modules, fiducials every pass, a
+  tool row on both sides of the bridge). A variant with two bridges of 4 heads ("gantry train, 2 x 4") times about
+  the same as one bridge of 8 (section 3.2).
+- **B. A fixed galvo array over a fixed bed,** the industry's route, sized here with one 1 kW laser per 400 mm field.
+- **C. A rotary bed** (ORNL's architecture, scaled up): an annulus 1.0-2.4 m across turns under four arms with two
+  heads each, plus a doser station and a profilometer station, and descends in a helix so it never stops to recoat.
+
+  ![Rotary bed concept](out/cad/render_rotary_bed_overview.png)
+
+  *The rotary alternative (`concept_cad.py`): a 2 m ring grows on the annulus; the slot doser and the profilometer
+  sit at their own stations between the arms. Sizes are concept estimates.*
+- **D. Roaming heads with local chambers** (Adira's route): four heads, each in its own small chamber with its own
+  leveler, lase 400 mm tiles anywhere on the bed, with no bridge across it.
+- **E. A hybrid cell: an LPBF seed on the gantry bay, then LP-DED extensions** (ENABLE.01.27A's split; below).
+- **F. DED alone,** laser powder (LP-DED) or wire arc, as the reference for rate.
+
+| | A. gantry bay, 8 heads | B. fixed array | C. rotary bed, 8 heads | D. roaming heads, 4 | E. hybrid: gantry seed + LP-DED | F. DED alone |
+|---|---|---|---|---|---|---|
+| **build time, IN718 nozzle 1 m / 2 m** (model) | 82 / 301 h | 87 / 279 h (16 / 36 lasers) | 77 / 308 h | 117 / 470 h (half the lasers of A; per laser, about the same) | 2 m with a 1.4 m seed: 488 h with DED at 80 cm³/h, 1,955 h at 16 cm³/h | LP-DED 151 / 604 h; wire arc cannot make channel walls |
+| **2 m ring / 2 m block** (model) | 192 / 2,386 h | 120 / 839 h (36 / 24 lasers) | 204 h / annulus only | 368 / 4,752 h | as A for the seed; flanges and bosses by DED | LP-DED 528 / 6,300 h; wire arc 235 / 2,260 h |
+| **share of time spent on powder** (section 3.4) | 3-29 % | 32-62 % | 10-25 % | 0-5 % | as A | none |
+| **stitch at 95 %, quiet / office floor** (section 4) | 11 / 15 µm | 12 / 30 µm with fiducials; 34 / 44 µm without | not modeled; marking on the fly at constant speed, like A | tiles in X and Y; Adira claimed "100 micron accuracy" | as A in the seed; the seed-to-DED interface to be qualified | no seams |
+| **finest walls** | LPBF: under 0.25 mm ([Gradl](https://doi.org/10.13140/rg.2.2.10504.75527), via Edison) | LPBF | LPBF | LPBF | LPBF in the seed; over 1 mm in the DED | LP-DED: over 1 mm (same source); wire arc: several mm, then machining (estimate) |
+| **powder in the machine, 2 m nozzle** (section 5) | about 1,200 kg, dosed inside printed walls | about 39,700 kg, full bed | the annulus only (between the two) | local | as A for the seed | powder or wire as deposited |
+| **cost class** (estimate) | high: 8 x 1 kW heads, precision axes over several meters, enclosure | highest: 16-36 x 1 kW and a 2 m chamber | high, plus a large precision turntable | medium: 4 heads, but 4 chambers | A plus a DED head on the bridge or a robot | lowest per kg/h |
+| **main risks** | a 3 µm fiducial fix is unproven; a quiet floor and a low bridge are required; local dosing walls; the moving shroud | idle lasers; recoating share; gas flow across 2 m; 10-40 t of powder | annular parts only; synchronization in polar coordinates; a sealed rotating powder annulus | seams in both directions; four moving chambers to keep inert; checks add 15-30 % if each head waits | two processes to qualify, and their interface; distortion of a large seed | resolution and surface; machining; channels need LPBF |
+| **maturity** (estimate) | parts at TRL 9 elsewhere (on-the-fly galvos in marking); moving-optics LPBF prototypes at 1 m (GE, ILT); the whole bay TRL 3 | products to 3 m (TRL 9) | research (TRL 3-4) | prototype, bought by Nikon SLM in 2023 (TRL 5-6) | NASA builds LPBF seeds and LP-DED jackets in separate machines, at over 2 m (via Edison); one cell for both: TRL 3-4 | LP-DED nozzles over 2 m at NASA; wire arc in production |
+
+### 9.1 The hybrid split, in numbers
+
+[`hybrid_estimate.py`](hybrid_estimate.py) cuts the nozzle where its diameter equals the largest seed an LPBF
+machine holds. LPBF builds the narrow end (where the channels are finest), and LP-DED adds the wide end. Results are
+in [`out/hybrid/hybrid.md`](out/hybrid/hybrid.md) (estimate; changeover 8 h; DED rates from NASA's numbers in
+[`ded.csv`](ded.csv)):
+
+| IN718 nozzle | seed up to | seed's share of the metal | seed on the 8-head gantry | extension by LP-DED: 1 head at 80 cm³/h / 2 heads / 1 head at 16 cm³/h | total with 1 head at 80 / at 16 cm³/h |
+|---|---|---|---|---|---|
+| 1 m | 0.6 m (an NXG XII 600-class seed) | 24 % | 20 h | 115 / 57 / 574 h | 143 / 602 h |
+| 1 m | 1 m (all LPBF) | 100 % | 82 h | - | 82 h |
+| 2 m | 1 m (a 1 m-class seed) | 11 % | 30 h | 539 / 270 / 2,696 h | 577 / 2,734 h |
+| 2 m | 1.4 m | 39 % | 114 h | 367 / 183 / 1,834 h | 488 / 1,955 h |
+| 2 m | 2 m (all LPBF) | 100 % | 300 h | - | 300 h |
+
+- **For a channel-wall nozzle, a bigger LPBF seed is faster, not slower.** LP-DED's 80 cm³/h is its rate on thick
+  walls; on fine channel walls NASA measured under 16 cm³/h. At that rate a hybrid 2 m nozzle takes 2,000-2,700 h,
+  against 300 h for the 8-head gantry alone.
+- **DED earns its place on thick, simple metal:** flanges, bosses, attachment rings and jackets, where its rate holds
+  and the walls are well over 1 mm. That is how NASA uses it: LPBF liners, LP-DED jackets and extensions (via Edison,
+  [`edison/hybrid-lpbf-ded/answer.md`](edison/hybrid-lpbf-ded/answer.md)).
+- **So large-format LPBF changes where the cut goes.** A 0.6 m machine forces DED to build most of a 1-2 m nozzle,
+  channels included. A 1-2 m gantry bay lets LPBF build every channel-wall section, and leaves DED the thick
+  features.
 
 ## 10. A one-module demonstration at FT-1 scale
 
