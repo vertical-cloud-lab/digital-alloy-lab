@@ -10,9 +10,9 @@ LF-2 bent 90 degrees, with the usual strain relief and gold pin. Ben posted it o
   It needs one change to the cap: a 2.2 mm slot under the steel disc for the bent leg, in place of
   the 0.6 mm reference groove. The slot's floor sets the tip height, so the leg seats on it.
 
-Writes electrode_cap_bent90.step/.stl (the cap with the slot), ag_agcl_ref_bent90.step/.stl (the
-custom electrode, drawn seated), ref_bent90.json (dimensions, interference, clearances) and
-ref-bent90.png. CadQuery 2.8, matplotlib.
+Writes ref_bent90.json (dimensions, interference, clearances) and ref-bent90.png. CadQuery 2.8, matplotlib.
+Until 2026-12-14 it also wrote electrode_cap_bent90.step/.stl and ag_agcl_ref_bent90.step/.stl; ref_b19_cap.py now
+writes both, redrawn for B19's replacement as measured (a 16 mm tip leg and a 6.7 mm wire leg).
 
     python ref_bent90.py        # about 30 s
 """
@@ -153,11 +153,9 @@ def main():
     # ---- as photographed, in the unmodified cap (it can only leave through the cap's side)
     ref_p, ex_p, g_p = bent_ref(PHOTO["tip_leg"], PHOTO["leg"], PHOTO["relief"], PHOTO["pin"])
 
-    cq.exporters.export(cq.Workplane().add(cap_c), str(HERE / "electrode_cap_bent90.step"))
-    cq.exporters.export(cq.Workplane().add(cap_c), str(HERE / "electrode_cap_bent90.stl"), tolerance=0.02, angularTolerance=0.25)
-    ref_w = cc.union(ref_c, wire_c)
-    cq.exporters.export(cq.Workplane().add(ref_w), str(HERE / "ag_agcl_ref_bent90.step"))
-    cq.exporters.export(cq.Workplane().add(ref_w), str(HERE / "ag_agcl_ref_bent90.stl"), tolerance=0.01, angularTolerance=0.2)
+    # Since 2026-12-14, electrode_cap_bent90 and ag_agcl_ref_bent90 are written by ref_b19_cap.py, for B19's replacement
+    # as Ben measured it (tip leg 16 mm, wire leg 6.7 mm). No electrode was made to this cap's 17.0 / 6 mm, so this script
+    # keeps its cap only in memory, for the checks and the figure below, and ref_received.py does the same.
 
     # ---- checks
     coil_hole = cyl(0.6, p["ceiling_z"], floor, p["coil_r"], 0.0)
