@@ -26,7 +26,7 @@ LISTS = {
 # Columns of leads.csv, in order.
 COLUMNS = [
     "id", "list", "rank", "name", "sponsor", "type", "aggregator_url", "official_url",
-    "solicitation_number", "prime", "university_partner", "amount", "period", "open_date",
+    "solicitation_number", "prime", "university_rule", "university_partner", "amount", "period", "open_date",
     "close_date", "status", "next_deadline", "membership_or_registration", "lab_areas",
     "repo_match", "fit", "fit_reason", "in_437", "found_via", "sources", "confidence", "checked",
     "verified",
@@ -37,7 +37,8 @@ STATUS_ORDER = {"open": 0, "rolling": 0, "pre-release": 1, "forecast": 2, "recur
 
 
 def next_deadline(lead):
-    """Earliest deadline on or after today, as a date, from the record's deadlines list."""
+    """Earliest deadline on or after today, as a date: from the record's deadlines list, or else from a
+    close_date that starts with an ISO date (for example a rolling BAA's end date)."""
     days = []
     for d in lead.get("deadlines", []):
         try:
@@ -46,7 +47,22 @@ def next_deadline(lead):
             continue
         if day >= TODAY:
             days.append(day)
+    if not days and lead.get("status") in ("open", "rolling"):
+        m = re.match(r"(\d{4}-\d{2}-\d{2})", str(lead.get("close_date", "")))
+        if m and date.fromisoformat(m.group(1)) >= TODAY:
+            days.append(date.fromisoformat(m.group(1)))
     return min(days) if days else None
+
+
+def university_rule(lead):
+    """One word for the brief's question: is a university partner allowed, required or excluded?"""
+    text = str(lead.get("university_partner", "")).strip().lower()
+    for key in ("required", "excluded", "allowed", "encouraged", "not applicable", "not stated"):
+        if text.startswith(key):
+            return "allowed" if key == "encouraged" else key
+    if "cannot receive" in text:
+        return "excluded"
+    return "see university_partner"
 
 
 def sort_key(lead):
@@ -158,6 +174,7 @@ def main():
             for lead in lists[key]:
                 row = dict(lead)
                 row["list"] = LISTS[key]
+                row["university_rule"] = university_rule(lead)
                 nd = next_deadline(lead)
                 row["next_deadline"] = nd.isoformat() if nd else ""
                 row["sources"] = " ; ".join(lead["sources"])

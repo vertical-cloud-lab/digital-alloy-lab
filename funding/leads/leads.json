@@ -242,7 +242,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/efb458d6371a46b688d590c885108a09/download"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov SP4701-25-B-0001: Amendment 0003 raised the ceiling to $700M through 2030-01-14",
   "id": "L05",
   "raw_ids": [
    "C24"
@@ -388,7 +388,7 @@
    "SAM.gov attachment 'Current Research Topics for DEVCOM ARL BAA 9 Dec2024.pdf'"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov and grants.gov W911NF-23-S-0001: response date 2027-11-20",
   "id": "L08",
   "raw_ids": [
    "C13",
@@ -435,7 +435,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ce265aa274094e1f8901c5a571874132/download"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov W15QKN-26-S-1AZR: response date 2031-03-04 10:00 ET",
   "id": "L09",
   "raw_ids": [
    "A11",
@@ -480,7 +480,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d5889ee81291e51a05f511cf8c726328/download"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov FA8650-18-S-5010: response date 2027-09-20",
   "id": "L10",
   "raw_ids": [
    "C05"
@@ -528,7 +528,7 @@
    "SAM.gov attachment 'Open Period Solicitation for Endless Forge.pdf'"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov FA2394-26-R-B003: response date 2028-02-19",
   "id": "L11",
   "raw_ids": [
    "C08",
@@ -574,7 +574,7 @@
    "https://sam.gov/opp/b77f1caefb244d1193ded7f6187ede52/view"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov HR001126S0015: response date 2027-08-27",
   "id": "L12",
   "raw_ids": [
    "C11",
@@ -623,7 +623,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c06495b669c94c158322e3a63436048e/download"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov DARPA-PS-26-115: posted 2026-11-25; response date 2027-06-04 16:00 ET",
   "id": "L13",
   "raw_ids": [
    "C12"
@@ -950,7 +950,7 @@
    "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=N0002326SDIB1"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov N0002326SDIB1: no response date; notice archives 2027-08-16",
   "id": "L20",
   "raw_ids": [
    "B03"
@@ -992,7 +992,7 @@
    "https://sam.gov/api/prod/opps/v2/opportunities/caf5ac5ebe6949508f978e0682bbe889"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov notice: response date 2027-07-10 12:00 ET",
   "id": "L21",
   "raw_ids": [
    "C03"
@@ -1306,7 +1306,7 @@
    "https://sam.gov/opp/4d548140cf504dc3b5aa8cee6439b1e5/view"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov W912CH-24-S-0002: no response date; notice archives 2029-06-04",
   "id": "L28",
   "raw_ids": [
    "A30"
@@ -1349,7 +1349,7 @@
    "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/352688"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov FA955026S0001: posted 2026-06-04, no closing date",
   "id": "L29",
   "raw_ids": [
    "C25"
@@ -1368,7 +1368,7 @@
   "amount": "Per call; awards are expenditure-based or fixed-price prototype OTs (no grants). Examples from the DIBC home page: $29.9 Million (gallium and scandium supply), $27.3M (solid rocket motors).",
   "period": "Per call",
   "open_date": "2026-10-27",
-  "close_date": "2027-01-05",
+  "close_date": "No call open for proposals; the one open item, RFI-27-01 (process chemicals), takes responses to 2027-01-05",
   "status": "recurring-closed",
   "membership_or_registration": "DIBC membership (signed Consortium Membership Agreement, UEI, CAGE, SAM; no cost the first year, then modest annual dues per the DIBC FAQ); DD2345 JCP certification needed for CUI calls; submissions through ATI's AMP/BIDS portal.",
   "repo_match": "Area 3 (castings and forgings, strategic and critical materials and critical-minerals calls fit Sc-free/critical-mineral-lean Al alloys, Be-free Cu alloys and domestic powder); Area 1 (RFS-26-02 Manufacturing; 2026 Tradewinds special topic on advanced manufacturing for supersonic aircraft). The only open item, RFI-27-01, asks about process chemicals including those used in powder processing and AM (market research, no award).",
@@ -1380,7 +1380,7 @@
   "short_name": "Defense Industrial Base Consortium (DIBC): DPA Title III and IBAS prototype calls",
   "who_short": "Members only: companies, universities, nonprofits",
   "amount_short": "Per call (past awards about $27M-$30M)",
-  "when_short": "Members-only calls with 3-5 week windows",
+  "when_short": "Members-only calls with 3-5 week windows; none open now",
   "lab_areas": [
    3
   ],
@@ -1853,7 +1853,7 @@
    "https://xtech.army.mil/competition/xtechlive-at-ces-2027/"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "xtech.army.mil competition page: on-site registration 2027-01-06 to 01-08; up to $500K in prizes",
   "id": "L40",
   "raw_ids": [
    "B13"
@@ -2021,17 +2021,23 @@
   "who_short": "Universities only",
   "amount_short": "Not stated",
   "when_short": "Rolling to 2027-06-01",
+  "deadlines": [
+   {
+    "date": "2027-06-01",
+    "time": "",
+    "what": "DARPA Research Solutions Opening ends (university proposals tied to a program-manager nomination)"
+   }
+  ],
   "lab_areas": [
    3
   ],
   "in_437_short": "no",
-  "deadlines": [],
   "sources": [
    "https://sam.gov/api/prod/opps/v2/opportunities/138bc7e3ca8943819357a27b61d15afc",
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6ba5ffb4556c44229c3de9679344a44e/download"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov DARPA-PA-26-08: posted 2026-11-24; response date 2027-06-01 23:59 ET",
   "id": "L44",
   "raw_ids": [
    "C27"
@@ -2119,7 +2125,7 @@
    "https://www.nasa.gov/wp-content/uploads/2024/01/2024-nasa-sbir-ignite-solicitation-amended-4-14-25.pdf"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "NASA's SBIR Ignite page (updated 2026-11-18): Phase I up to $225K, Phase II up to $1.275M; 2026 shows Catalyst events only, no new solicitation",
   "id": "L46",
   "raw_ids": [
    "D00"
@@ -3227,7 +3233,7 @@
    "https://www.manufacturingusa.com/opportunities/cymanii-2026-rfp-research-development-and-demonstration-rdd"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "cymanii.org RFP page: responses due 2027-01-22 17:00 CT",
   "id": "L69",
   "raw_ids": [
    "E07",
@@ -3312,7 +3318,7 @@
    "https://api.grants.gov/v1/api/search2 (query: Measurement Science and Engineering; DOC-NIST listings)"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov: no MSE funding notice posted or forecast on 2026-12-14 (earlier ones 2010-2013, 2021-2023 and 2025-2026)",
   "id": "L71",
   "raw_ids": [
    "E11"
@@ -3701,7 +3707,7 @@
    "https://apply07.grants.gov/grantsws/rest/opportunity/details (oppId 363614, NSF 26-515 synopsis)"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov NSF 26-515: posted 2026-08-17, proposals accepted any time",
   "id": "L79",
   "raw_ids": [
    "E16",
@@ -3787,7 +3793,7 @@
    "https://www.nsf.gov/funding/opportunities/nsf-national-innovation-corps-teams-nsf-national-i-corps-tm/nsf25-549/solicitation"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov NSF 25-549: proposals accepted any time",
   "id": "L81",
   "raw_ids": [
    "E18"
@@ -4006,7 +4012,7 @@
    "https://www.americamakes.us/our-focus/open-project-calls/"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "America Makes announcement: team registration open through 2027-02-12",
   "id": "L86",
   "raw_ids": [
    "E05",
@@ -4672,7 +4678,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d855a9e3e56e45c49582c330dd3977d7/download"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov W912HQ26S0050: response date 2027-08-20 14:00 ET",
   "id": "L100",
   "raw_ids": [
    "A36"
@@ -4715,7 +4721,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a07a423e591743f2b7791d91ea1a0837/download"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "SAM.gov N66604-25-R-0329: response date 2030-03-03 10:00 ET",
   "id": "L101",
   "raw_ids": [
    "C37"
@@ -4887,7 +4893,7 @@
    "https://www.nsf.gov/funding/opportunities/mps-materials-mps-materials-research-programs/nsf26-521/solicitation"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov NSF 26-521: posted 2026-08-17, proposals accepted any time",
   "id": "L105",
   "raw_ids": [
    "E30"
@@ -4937,7 +4943,7 @@
    "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing/nsf25-543/solicitation"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov NSF 25-543: next date 2027-02-04",
   "id": "L106",
   "raw_ids": [
    "E31"
@@ -5242,7 +5248,7 @@
    "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 363268)"
   ],
   "checked": "2026-12-14",
-  "verified": "",
+  "verified": "grants.gov NSF 26-512: next deadline 2027-11-03",
   "id": "L113",
   "raw_ids": [
    "E38"
