@@ -29,6 +29,7 @@ COLUMNS = [
     "solicitation_number", "prime", "university_partner", "amount", "period", "open_date",
     "close_date", "status", "next_deadline", "membership_or_registration", "lab_areas",
     "repo_match", "fit", "fit_reason", "in_437", "found_via", "sources", "confidence", "checked",
+    "verified",
 ]
 
 # Lower sorts first: things that can be submitted now come before forecasts and past cycles.
@@ -116,8 +117,22 @@ def outside_list(members):
     lines = []
     for lead in members:
         lines.append(f"- **{link(md_escape(lead['short_name']), lead['official_url'])}** ({lead['type']}, fit "
-                     f"{lead['fit']}): {lead['who_short']}. {lead['fit_reason']}")
+                     f"{lead['fit']}): {lead['who_short']}. {lead['fit_reason'].rstrip().rstrip('.')}.")
     return "\n".join(lines)
+
+
+def summary(leads, lists):
+    counts = {k: len(v) for k, v in lists.items()}
+    new = sum(1 for l in leads if l["in_437_short"].lower().startswith("no"))
+    now = sum(1 for l in leads if l["status"] in ("open", "rolling"))
+    soon = sum(1 for l in leads if (nd := next_deadline(l)) and nd <= HORIZON)
+    verified = sum(1 for l in leads if l.get("verified"))
+    top = sum(1 for l in leads if int(l["fit"]) >= 4)
+    return (f"{len(leads)} leads: {counts['sb_only']} for a small business on its own, {counts['sb_univ']} for a small "
+            f"business as prime with a university partner, and {counts['outside']} led by a university, a national lab or "
+            f"an MEP center. {new} of them are not in issue 437's list; the other {len(leads) - new} overlap it in part. "
+            f"{top} score 4 or 5 for fit, {now} take submissions now (open or rolling), {soon} have a date before "
+            f"{HORIZON.isoformat()}, and {verified} were checked by hand on the official notice (the `verified` column).")
 
 
 def replace_block(text, name, body):
@@ -155,6 +170,8 @@ def main():
     text = replace_block(text, "sb_univ", lead_table(lists["sb_univ"]))
     text = replace_block(text, "deadlines", deadline_table(leads))
     text = replace_block(text, "outside", outside_list(lists["outside"]))
+    if "<!-- BEGIN:summary -->" in text:
+        text = replace_block(text, "summary", summary(leads, lists))
     readme.write_text(text)
     counts = {k: len(v) for k, v in lists.items()}
     new = sum(1 for l in leads if l["in_437_short"].lower().startswith("no"))

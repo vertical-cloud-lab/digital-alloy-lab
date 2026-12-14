@@ -42,6 +42,7 @@
    "SAM.gov attachment 'Attachment 1 - SOO.pdf'"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice FA2394-26-R-B004 and its call: $499M ceiling FY26-30, awards up to $50M, unrestricted, open to 2031-06-22",
   "id": "L01",
   "raw_ids": [
    "C07",
@@ -97,6 +98,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/89aff7abb6de486a86186202fb17026b/download"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice BAA0001-22: response date 2027-06-12; ceiling $125M since Amendment 06; Area of Interest C text read in Amendment 41 (2026-11-24)",
   "id": "L02",
   "raw_ids": [
    "B09",
@@ -148,6 +150,7 @@
    "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=N0001426SB002"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice N0001426SB002: response date 2027-07-16",
   "id": "L03",
   "raw_ids": [
    "C00",
@@ -195,6 +198,7 @@
    "BAA PDF attachment (FY26 Basic and Qualification BAA SP800026BBAA0_Amendment 001.pdf)"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice SP8000-26-B-BAA0: white papers to 2028-05-01; up to $10M per award; universities encouraged",
   "id": "L04",
   "raw_ids": [
    "C01",
@@ -238,6 +242,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/efb458d6371a46b688d590c885108a09/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L05",
   "raw_ids": [
    "C24"
@@ -289,6 +294,7 @@
    "https://www.onr.navy.mil/work-with-us/funding-opportunities/announcements"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice N0001425SB001, Amendment 0009 of 2026-12-09: extended to 2027-03-31 23:59 ET",
   "id": "L06",
   "raw_ids": [
    "C10",
@@ -334,6 +340,7 @@
    "https://www.erdcwerx.org/category/event-tech-challenges/current/"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov copy of W912HZ26S0001: ITL-6 (HPC-enabled AM) and ITL-7 (AI/ML materials discovery) text read",
   "id": "L07",
   "raw_ids": [
    "B19"
@@ -381,6 +388,7 @@
    "SAM.gov attachment 'Current Research Topics for DEVCOM ARL BAA 9 Dec2024.pdf'"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L08",
   "raw_ids": [
    "C13",
@@ -427,6 +435,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ce265aa274094e1f8901c5a571874132/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L09",
   "raw_ids": [
    "A11",
@@ -471,6 +480,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d5889ee81291e51a05f511cf8c726328/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L10",
   "raw_ids": [
    "C05"
@@ -518,6 +528,7 @@
    "SAM.gov attachment 'Open Period Solicitation for Endless Forge.pdf'"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L11",
   "raw_ids": [
    "C08",
@@ -563,6 +574,7 @@
    "https://sam.gov/opp/b77f1caefb244d1193ded7f6187ede52/view"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L12",
   "raw_ids": [
    "C11",
@@ -611,6 +623,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c06495b669c94c158322e3a63436048e/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L13",
   "raw_ids": [
    "C12"
@@ -652,6 +665,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/39193e38974e468cb5bc9c8b8de6f1b4/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L14",
   "raw_ids": [
    "C06"
@@ -694,6 +708,7 @@
    "BAA PDF attachment (Advanced Metal Castings R-D Requirements Program BAA.pdf)"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L15",
   "raw_ids": [
    "C04",
@@ -736,6 +751,7 @@
    "https://sam.gov/opp/8ebf6d94691740998f8ca39157c32ee3/view"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L16",
   "raw_ids": [
    "A16"
@@ -787,6 +803,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/574d69185fdd4025aa49f7ce7cb3781e/download"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice for AoI-DIB-27-003 under CSO N0002326SDIB1: posted 2026-12-05, solution briefs due 2026-12-21 12:00 ET",
   "id": "L17",
   "raw_ids": [
    "B02",
@@ -815,7 +832,7 @@
   "confidence": "high: from the CSO PDF on SAM.gov; funding level per award unknown",
   "found_via": "SAM.gov keyword search for active commercial solutions openings on manufacturing | BW&CO FOD | SAM.gov public search ('additive manufacturing commercial solutions opening')",
   "list": "sb_only",
-  "fit": 4,
+  "fit": 5,
   "short_name": "Army Advanced Manufacturing (AdvM) CSO (W9124P26SC001), Active Capability Gap areas",
   "who_short": "Industry, academia and other nontraditional partners; firm fixed price",
   "amount_short": "Offeror proposes; not stated",
@@ -840,6 +857,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e5810821e2e04866a8b0f6a7b9e34150/download"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice W9124P26SC001: posted 2026-08-28, no closing date",
   "id": "L18",
   "raw_ids": [
    "B04",
@@ -887,6 +905,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cb5ca325a99a49549c8723bec94efa21/download"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice HQ003425BOTA1: response date 2027-10-02",
   "id": "L19",
   "raw_ids": [
    "B07",
@@ -931,6 +950,7 @@
    "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=N0002326SDIB1"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L20",
   "raw_ids": [
    "B03"
@@ -972,6 +992,7 @@
    "https://sam.gov/api/prod/opps/v2/opportunities/caf5ac5ebe6949508f978e0682bbe889"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L21",
   "raw_ids": [
    "C03"
@@ -1018,6 +1039,7 @@
    "https://sam.gov/opp/c1d12fe5c0cd41b993f6f268f4926ed3/view"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L22",
   "raw_ids": [
    "A05"
@@ -1060,6 +1082,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6b95d783b8b04c92aed57160d61b1bc9/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L23",
   "raw_ids": [
    "B05",
@@ -1107,6 +1130,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/57a1643944a94736972a20bb2214b149/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L24",
   "raw_ids": [
    "B06",
@@ -1155,6 +1179,7 @@
    "https://afwerx.com/wp-content/uploads/00b-Final-PA-Approved-PY26.3.2-SBT-FAQs.pdf"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L25",
   "raw_ids": [
    "B00"
@@ -1197,6 +1222,7 @@
    "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=%22Rapid%20Sustainment%20Office%22"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L26",
   "raw_ids": [
    "B20"
@@ -1237,6 +1263,7 @@
    "https://www.sbir.gov/topics/12188"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L27",
   "raw_ids": [
    "B01"
@@ -1279,6 +1306,7 @@
    "https://sam.gov/opp/4d548140cf504dc3b5aa8cee6439b1e5/view"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L28",
   "raw_ids": [
    "A30"
@@ -1321,6 +1349,7 @@
    "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/352688"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L29",
   "raw_ids": [
    "C25"
@@ -1366,6 +1395,7 @@
    "https://sam.gov/api/prod/opps/v2/opportunities/8fcfb458db344de1ad0b64ace89b7264"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L30",
   "raw_ids": [
    "C14"
@@ -1417,6 +1447,7 @@
    "https://sam.gov/api/prod/sgs/v1/search/?index=opp&page=0&size=25&mode=search&q=Cornerstone%20Initiative%20Request&qMode=ALL"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L31",
   "raw_ids": [
    "C15",
@@ -1429,7 +1460,7 @@
   "name": "NCMS Commercial Technologies for Maintenance Activities (CTMA): sources sought and project calls for DoW sustainment technology, incl. the multiphase AM and advanced materials initiative (feedstock powder phases)",
   "sponsor": "National Center for Manufacturing Sciences (NCMS) under a cooperative agreement with the DoW Office of the Deputy Assistant Secretary for Materiel Readiness (maintenance)",
   "type": "cooperative agreement",
-  "aggregator_url": "",
+  "aggregator_url": "https://ncms.org/news/ctma-project-announcements/",
   "official_url": "https://www.ncms.org/ctma/",
   "solicitation_number": "Recurring sources sought / project announcements (e.g., 'Additive Manufacturing and Advanced Materials Technology for Sustainment and Environmental Compliance - Phase VI', interest due 2024-09-10)",
   "prime": "NCMS runs the agreement; member companies, universities and nonprofits join project teams as performers",
@@ -1443,7 +1474,7 @@
   "repo_match": "Area 1 and 3: CTMA focus areas include Advanced/Additive Manufacturing and Enhanced Inspection; the AM and advanced materials initiative covers feedstock, advanced materials and processes, automation and controls, and Phase VI built a pilot feedstock-powder line; Area 2 (sustainment parts).",
   "fit_reason": "An established route for small firms into DoW depot-sustainment AM demonstrations, including powder feedstock work, but calls are announced irregularly to members and the latest visible sources sought (Nov 2025) was about shipboard corrosion.",
   "confidence": "medium: structure and membership from NCMS pages; no open AM call found today; project funding levels not public.",
-  "found_via": "web search (Cornerstone/AM powder query surfaced the NCMS announcement), then NCMS pages",
+  "found_via": "web search (Cornerstone/AM powder query surfaced the NCMS announcement), then NCMS pages | NCMS CTMA project-announcements page (followed from a search result about JAMA Phase III)",
   "list": "sb_univ",
   "fit": 3,
   "short_name": "NCMS Commercial Technologies for Maintenance Activities (CTMA)",
@@ -1460,12 +1491,17 @@
    "https://www.ncms.org/ctma/",
    "https://www.ncms.org/membership/",
    "https://www.ncms.org/ctma/sources-sought/",
-   "https://ncms.org/news/project-announcement/project-announcement-additive-manufacturing-and-advanced-materials-technology-for-sustainment-and-environmental-compliance-phase-vi/"
+   "https://ncms.org/news/project-announcement/project-announcement-additive-manufacturing-and-advanced-materials-technology-for-sustainment-and-environmental-compliance-phase-vi/",
+   "https://ncms.org/news/ctma-project-announcements/",
+   "https://ncms.org/news/project-announcement/project-announcement-convergent-manufacturing-for-radar-components-and-aircraft-maintenance-and-sustainment/",
+   "https://ncms.org/news/project-announcement/project-announcement-joint-additive-manufacturing-acceptability-phase-iii/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L32",
   "raw_ids": [
-   "C20"
+   "C20",
+   "A44"
   ],
   "in_437": "no"
  },
@@ -1506,6 +1542,7 @@
    "https://nstic.org/how-to-join/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L33",
   "raw_ids": [
    "C21"
@@ -1550,6 +1587,7 @@
    "https://www.amtcenterprise.org/opportunities/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L34",
   "raw_ids": [
    "C22"
@@ -1592,6 +1630,7 @@
    "https://www.nstxl.org/opportunities/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L35",
   "raw_ids": [
    "C23"
@@ -1636,6 +1675,7 @@
    "https://www.dvidshub.net/news/571674/nuwc-division-keyport-receives-navsea-qualification-metal-additive-manufacturing"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L36",
   "raw_ids": [
    "C19"
@@ -1680,6 +1720,7 @@
    "https://defensewerx.org/innovation-hubs/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L37",
   "raw_ids": [
    "B22"
@@ -1721,6 +1762,7 @@
    "https://api.grants.gov/v1/api/search2 (keyword Defense Production Act Title III)"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L38",
   "raw_ids": [
    "C17"
@@ -1763,6 +1805,7 @@
    "https://events.techconnect.org/DTCFall/Maritime-Readiness-Challenge/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L39",
   "raw_ids": [
    "B12"
@@ -1810,6 +1853,7 @@
    "https://xtech.army.mil/competition/xtechlive-at-ces-2027/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L40",
   "raw_ids": [
    "B13"
@@ -1853,6 +1897,7 @@
    "https://www.diu.mil/work-with-us/open-solicitations"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L41",
   "raw_ids": [
    "B23"
@@ -1901,6 +1946,7 @@
    "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/355643"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L42",
   "raw_ids": [
    "C16"
@@ -1943,6 +1989,7 @@
    "https://api.grants.gov/v1/api/search2 (keyword 'FY27 DURIP', 'FY26 DURIP', 'FY25 DURIP')"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L43",
   "raw_ids": [
    "C26"
@@ -1984,6 +2031,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6ba5ffb4556c44229c3de9679344a44e/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L44",
   "raw_ids": [
    "C27"
@@ -2026,6 +2074,7 @@
    "https://engineering.usu.edu/news/main-feed/2023/hill-air-force-base-and-usu-sign-historic-agreement"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L45",
   "raw_ids": [
    "B21"
@@ -2070,6 +2119,7 @@
    "https://www.nasa.gov/wp-content/uploads/2024/01/2024-nasa-sbir-ignite-solicitation-amended-4-14-25.pdf"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L46",
   "raw_ids": [
    "D00"
@@ -2114,6 +2164,7 @@
    "https://api.grants.gov/v1/api/search2"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L47",
   "raw_ids": [
    "D01"
@@ -2161,6 +2212,7 @@
    "https://www.nasa.gov/space-tech-industry-partnerships/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L48",
   "raw_ids": [
    "D02"
@@ -2204,6 +2256,7 @@
    "https://www.nasa.gov/directorates/spacetech/solicitations"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L49",
   "raw_ids": [
    "D03"
@@ -2246,6 +2299,7 @@
    "https://www.highergov.com/contract-opportunity/lunar-enabling-infrastructure-accelerator-leia-80grc026r0008-o-9c61e/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L50",
   "raw_ids": [
    "D04"
@@ -2288,6 +2342,7 @@
    "https://www.nasa.gov/stmd-flight-opportunities/access-flight-tests/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L51",
   "raw_ids": [
    "D05"
@@ -2312,7 +2367,7 @@
   "repo_match": "Area 3 strongest: DOE areas of interest listed in the NOFO include 'Energy supply chain security (to include critical minerals)', 'Advanced nuclear (to include fusion, fission)' and 'American manufacturing competitiveness'. Critical-mineral-lean Al-Zr / Al-Mn-Cr-Zr alloys (heat-resistant conductor alloys), Be-free Cu-Cr-Zr (fusion heat-sink and high-conductivity uses), gram-scale atomization for fast alloy screening, and Bayesian alloy/process optimization are proof-of-concept projects of the size FASTER funds; area 1/4 (desktop LPBF, self-driving lab) as the enabling platform",
   "fit_reason": "Open now, any topic within ARPA-E's energy mission, up to $500,000 with no cost share for a small business or university team, and explicitly lists critical minerals and manufacturing competitiveness. The project needs a clear energy-technology payoff and 'fundamentally new learning curve' framing, which is the main risk.",
   "confidence": "high (official NOFO PDF from grants.gov: dates, cap, eligibility, cost share and areas of interest read directly)",
-  "found_via": "coordinator's grants.gov sweep, confirmed with the grants.gov API and the NOFO PDF",
+  "found_via": "coordinator's grants.gov sweep, confirmed with the grants.gov API and the NOFO PDF | grants.gov public search and DOE eXCHANGE listing while scanning agency announcements",
   "list": "sb_univ",
   "fit": 3,
   "short_name": "ARPA-E FASTER (DE-FOA-0003642), exploratory topics including critical minerals and manufacturing",
@@ -2332,12 +2387,16 @@
   "in_437_short": "no",
   "sources": [
    "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 364330)",
-   "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/355772"
+   "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/355772",
+   "https://apply07.grants.gov/grantsws/rest/opportunity/details (oppId 364330, DE-FOA-0003642 synopsis)",
+   "https://exchange.energy.gov/Default.aspx"
   ],
   "checked": "2026-12-14",
+  "verified": "grants.gov DE-FOA-0003642: closes 2027-02-02; up to $500K; $10M total",
   "id": "L52",
   "raw_ids": [
-   "D06"
+   "D06",
+   "A40"
   ],
   "in_437": "no"
  },
@@ -2377,6 +2436,7 @@
    "https://exchange.energy.gov/FoaDetails.aspx?FoaId=f2c20094-e37d-48cb-a7cb-508c1d816c5f"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L53",
   "raw_ids": [
    "D13",
@@ -2420,6 +2480,7 @@
    "https://api.grants.gov/v1/api/search2"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L54",
   "raw_ids": [
    "D14"
@@ -2430,7 +2491,7 @@
   "name": "DOE Genesis Mission RFA ('Transforming Science and Energy with AI'), FY27 second competition of Phase I small-team and Phase II large-team applications",
   "sponsor": "DOE Office of Science with the Office of Critical Minerals and Energy Innovation (incl. AMMTO and ITO), EM, NE, OE and HGEO",
   "type": "other",
-  "aggregator_url": "none (found by grants.gov public search 'additive manufacturing')",
+  "aggregator_url": "",
   "official_url": "https://www.grants.gov/search-results-detail/361526",
   "solicitation_number": "DE-FOA-0003612 (FY27 competition to come as an amendment or a new funding opportunity)",
   "prime": "All types of domestic applicants (companies of any size, universities, nonprofits except lobbying 501(c)(4)s); DOE/NNSA labs may lead; other FFRDCs and federal agencies only as team members",
@@ -2463,6 +2524,7 @@
    "https://apply07.grants.gov/grantsws/rest/opportunity/details (oppId 361526, DE-FOA-0003612 synopsis)"
   ],
   "checked": "2026-12-14",
+  "verified": "grants.gov DE-FOA-0003612: current window is FY26 Phase II only (2026-12-17); RFA states an FY27 amendment or new opportunity is planned",
   "id": "L55",
   "raw_ids": [
    "D07",
@@ -2472,10 +2534,10 @@
  },
  {
   "name": "Genesis Mission Platform R&D Partnerships Program (up to $20 million; via TechWerx)",
-  "sponsor": "DOE Office of Science, Advanced Scientific Computing Research (ASCR), through the Genesis Mission Consortium; managed by TechWerx under a Partnership Intermediary Agreement",
+  "sponsor": "DOE Office of Science (ASCR), managed by TechWerx under a partnership intermediary agreement",
   "type": "other",
   "aggregator_url": "https://www.rdworldonline.com/doe-genesis-mission-platform-funding-call/",
-  "official_url": "https://www.energy.gov/node/4861688",
+  "official_url": "https://www.energy.gov/science/articles/energy-department-announces-20-million-funding-advance-genesis-mission-platform",
   "solicitation_number": "Genesis Mission Platform R&D Partnerships Program call (announced 2026-12-02); number not given on DOE's page",
   "prime": "A lead institution plus at least one collaborating institution; organization types not restricted on DOE's page; must become a Genesis Mission Consortium member before award",
   "university_partner": "allowed (multi-institution teams required; types not restricted)",
@@ -2487,7 +2549,7 @@
   "membership_or_registration": "Genesis Mission Consortium membership before award (not needed to apply); 20% cost share per R&D World (not on DOE's page); award contracts are with TechWerx, not DOE",
   "repo_match": "Area 4 (and 3): topic 'Data infrastructure, federation, and stewardship' and 'SI-integrated computational modeling frameworks' could carry the cloud lab's data pipeline, digital twin and high-throughput CALPHAD/Bayesian-optimization workflows into the American Science Cloud; the call wants existing products or tools",
   "fit_reason": "New non-SBIR Genesis call (437 covered only the closed Genesis SBIR); fits if the lab's autonomous-lab software stack is framed as an existing tool for scientific workflows, teamed with a second institution; autonomous labs are not named",
-  "confidence": "high for amounts, topics and deadline (DOE page); cost share and contracting details from R&D World only",
+  "confidence": "high: amounts, topics, team rule, membership rule and deadline checked on DOE's 2026-12-02 announcement on 2026-12-14",
   "found_via": "R&D World news article, then DOE news release",
   "list": "sb_univ",
   "fit": 3,
@@ -2512,6 +2574,7 @@
    "https://www.rdworldonline.com/doe-genesis-mission-platform-funding-call/"
   ],
   "checked": "2026-12-14",
+  "verified": "DOE Office of Science announcement of 2026-12-02: up to $20M, awards up to $2M, lead plus collaborator, due 2027-01-15 17:00 ET",
   "id": "L56",
   "raw_ids": [
    "A29"
@@ -2557,6 +2620,7 @@
    "https://proposalshpc4.inl.gov/Home/Home.aspx"
   ],
   "checked": "2026-12-14",
+  "verified": "HPC4EI program pages: spring 2026 round in review; up to $400K to the lab; industry pays at least 20%",
   "id": "L57",
   "raw_ids": [
    "D08",
@@ -2568,7 +2632,7 @@
   "name": "ORNL Manufacturing Demonstration Facility (MDF) Technical Collaboration Program",
   "sponsor": "DOE (AMMTO-supported user facility) at Oak Ridge National Laboratory",
   "type": "other",
-  "aggregator_url": "none (found by SAM.gov keyword search; Granted AI also lists it, not read)",
+  "aggregator_url": "",
   "official_url": "https://www.ornl.gov/mdf-tcp/",
   "solicitation_number": "none (rolling; proposals go to DOE on a rolling cycle every two weeks)",
   "prime": "a company engaging ORNL through MDF (size not restricted on the page; international companies face extra DOE review)",
@@ -2600,6 +2664,7 @@
    "https://sam.gov/api/prod/opps/v2/opportunities/8f0d94a48b9c4ad0b6ad494f5bd85ab8"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L58",
   "raw_ids": [
    "D11",
@@ -2643,6 +2708,7 @@
    "https://innovationcrossroads.ornl.gov/apply/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L59",
   "raw_ids": [
    "D10"
@@ -2684,6 +2750,7 @@
    "https://gain.inl.gov/category/ne-voucher-date"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L60",
   "raw_ids": [
    "D09"
@@ -2732,6 +2799,7 @@
    "https://www.energy.gov/technologytransitions/initiatives/technology-commercialization-fund"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L61",
   "raw_ids": [
    "D12"
@@ -2754,7 +2822,7 @@
   "status": "forecast",
   "membership_or_registration": "America Makes membership (paid annual tiers Silver/Gold/Platinum published on its membership page; project and program activity earns cost-share credits); membership must usually be in place by an eligibility date a few weeks before the call deadline.",
   "repo_match": "Area 3 (PADAM 3.0 is powder alloy development for AM: atomized Al-Zr / Al-Mn-Cr-Zr and Cu-Cr-Zr powders with Bayesian/CALPHAD design); Area 1 (FACTS is LPBF fatigue vs surface; part performance qualification of varying complexity; AIM-4AM uses AI for allowables); Area 2 (qualification artifacts and reference parts).",
-  "fit_reason": "The forecast topics line up with every lab area, especially PADAM 3.0 (powder alloy development) and LPBF qualification; calls are forecast for January and March 2027, so membership must be arranged now; a small business or BYU can lead if a member.",
+  "fit_reason": "Powder alloy development for AM is the lab's alloy-and-powder work by name, at $6M, forecast for March 2027, so membership must be arranged before the call opens; a member small business or BYU can lead. The forecast does not name an alloy class, and PADAM 2.0 was limited to refractory alloys, so the fit holds only if PADAM 3.0 admits aluminum or copper alloys.",
   "confidence": "high that the forecast is posted (America Makes page updated 2026-10-21, 'information is subject to change'); call rules, cost-share and eligibility dates not yet published. 2026 calls (OIB Modernization Challenge, JAQS-SQ, Delta Qual 2.0, MIAMI/INSITE) are closed.",
   "found_via": "web search, then America Makes' public project-calls page | America Makes 'Project Calls & Challenges' page, reached from trade-press coverage (ASNT, Metal AM, Digital Engineering 24/7) of 2026 calls | following up the 2026 DoD OIB Modernization Challenge (America Makes/NCDMM, OSD ManTech funded) from a Navy AM search | americamakes.us Project Calls page (forecast table)",
   "list": "sb_univ",
@@ -2788,6 +2856,7 @@
    "https://www.aerospacemanufacturinganddesign.com/news/america-makes-announces-two-project-calls-worth-8-million"
   ],
   "checked": "2026-12-14",
+  "verified": "America Makes project-call forecast page (dated 2026-10-21): PADAM 3.0, $6M, March 2027",
   "id": "L62",
   "raw_ids": [
    "C18",
@@ -2847,6 +2916,7 @@
    "https://www.americamakes.us/membership/current-members/"
   ],
   "checked": "2026-12-14",
+  "verified": "America Makes project-call forecast page (dated 2026-10-21): AIM-4AM 2.0, $5.7M, January 2027",
   "id": "L63",
   "raw_ids": [
    "E00",
@@ -2902,6 +2972,7 @@
    "https://www.americamakes.us/membership/current-members/"
   ],
   "checked": "2026-12-14",
+  "verified": "America Makes project-call forecast page (dated 2026-10-21): FACTS, $2.2M, January 2027",
   "id": "L64",
   "raw_ids": [
    "E02",
@@ -2958,6 +3029,7 @@
    "https://www.americamakes.us/membership/current-members/"
   ],
   "checked": "2026-12-14",
+  "verified": "America Makes project-call forecast page (dated 2026-10-21): part performance qualification, $52M, January 2027",
   "id": "L65",
   "raw_ids": [
    "E03",
@@ -3003,6 +3075,7 @@
    "https://www.metal-am.com/america-makes-announces-8m-funding-calls-for-additive-manufacturing/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L66",
   "raw_ids": [
    "E04",
@@ -3053,6 +3126,7 @@
    "https://lift.technology/become-a-member/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L67",
   "raw_ids": [
    "E08",
@@ -3103,6 +3177,7 @@
    "https://www.cesmii.org/notice-of-intent-august-2024"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L68",
   "raw_ids": [
    "E06",
@@ -3152,6 +3227,7 @@
    "https://www.manufacturingusa.com/opportunities/cymanii-2026-rfp-research-development-and-demonstration-rdd"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L69",
   "raw_ids": [
    "E07",
@@ -3193,6 +3269,7 @@
    "https://www.manufacturingusa.com/opportunities/remade-rfp-25-02"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L70",
   "raw_ids": [
    "E09"
@@ -3235,6 +3312,7 @@
    "https://api.grants.gov/v1/api/search2 (query: Measurement Science and Engineering; DOC-NIST listings)"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L71",
   "raw_ids": [
    "E11"
@@ -3283,6 +3361,7 @@
    "https://www.nist.gov/news-events/news/2026/09/nist-awards-more-30-million-mep-centers-11-states-and-puerto-rico"
   ],
   "checked": "2026-12-14",
+  "verified": "NIST MEP notice of intent of 2026-05-20: MEP centers only; aerospace components and critical minerals topics; no NOFO on grants.gov",
   "id": "L72",
   "raw_ids": [
    "A28",
@@ -3326,6 +3405,7 @@
    "https://mep.utah.edu/services/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L73",
   "raw_ids": [
    "E12"
@@ -3380,6 +3460,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/28844caef4c24e49ba605a89470b5961/download"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice: response date 2027-01-07 17:00 ET; OT awards",
   "id": "L74",
   "raw_ids": [
    "A07",
@@ -3431,6 +3512,7 @@
    "https://api.grants.gov/v1/api/search2 (Designing Materials to Revolutionize: 27-504, open 12/04/2026, close 02/01/2027)"
   ],
   "checked": "2026-12-14",
+  "verified": "NSF 27-504: due 2027-02-01; universities only; GOALI for industry",
   "id": "L75",
   "raw_ids": [
    "A27",
@@ -3456,7 +3538,7 @@
   "repo_match": "Area 1: development of a next-generation, shared-use research instrument: an open desktop LPBF with in-situ monitoring, closed-loop control and argon recirculation, for multi-user alloy and process research; Area 3: could integrate the gram-scale ultrasonic atomizer as a powder-to-part alloy-screening instrument; Area 4: remote access via the cloud lab supports the MRI multi-user and external-access expectations",
   "fit_reason": "A development-track MRI fits an instrumented desktop LPBF well, with no cost share and a private-sector partner allowed; the solicitation warns that combining purchased components or developing a product is not 'instrument development', so the case must rest on new measurement capability for multiple users.",
   "confidence": "high (official NSF solicitation text read)",
-  "found_via": "coordinator's grants.gov sweep; confirmed on NSF solicitation page",
+  "found_via": "coordinator's grants.gov sweep; confirmed on NSF solicitation page | grants.gov public search while scanning agency announcements",
   "list": "outside",
   "fit": 4,
   "short_name": "NSF Major Research Instrumentation, instrument development track (NSF 27-500)",
@@ -3477,12 +3559,15 @@
   "in_437_short": "no",
   "sources": [
    "https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf27-500/solicitation",
-   "https://api.grants.gov/v1/api/search2 (Major Research Instrumentation: 27-500, open 11/06/2026, close 01/29/2027)"
+   "https://api.grants.gov/v1/api/search2 (Major Research Instrumentation: 27-500, open 11/06/2026, close 01/29/2027)",
+   "https://apply07.grants.gov/grantsws/rest/opportunity/details (oppId 364243, NSF 27-500 synopsis)"
   ],
   "checked": "2026-12-14",
+  "verified": "grants.gov NSF 27-500: closes 2027-01-29",
   "id": "L76",
   "raw_ids": [
-   "E13"
+   "E13",
+   "A43"
   ],
   "in_437": "no"
  },
@@ -3528,6 +3613,7 @@
    "https://api.grants.gov/v1/api/search2 (Translation to Practice: 25-540, close 05/18/2027)"
   ],
   "checked": "2026-12-14",
+  "verified": "NSF 25-540 solicitation: TTP-T up to $1.2M, TTP-P up to $2M; next deadline 2027-05-18",
   "id": "L77",
   "raw_ids": [
    "E15"
@@ -3570,6 +3656,7 @@
    "https://www.nsf.gov/funding/opportunities/career-faculty-early-career-development-program/nsf22-586/solicitation"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L78",
   "raw_ids": [
    "E29"
@@ -3594,7 +3681,7 @@
   "repo_match": "Area 1: foundational research on LPBF process monitoring and closed-loop control, argon flow; Area 3: new alloys for extreme environments (the solicitation names new alloys and composites for space systems) and AI/automation-enabled manufacturing research; Area 4: autonomous production and embodied AI also fall under CMMI's IIDS program",
   "fit_reason": "Rolling, no deadline, explicitly interested in AI and automation and in new alloys; it is the standard foundational-research route, so the work must be framed as fundamental science rather than machine development.",
   "confidence": "high (official solicitation)",
-  "found_via": "grants.gov API sweep (keyword 'Advanced Manufacturing')",
+  "found_via": "grants.gov API sweep (keyword 'Advanced Manufacturing') | grants.gov public search while scanning agency announcements",
   "list": "outside",
   "fit": 3,
   "short_name": "NSF CMMI Advanced Manufacturing (AMDO) core program",
@@ -3610,12 +3697,15 @@
   "deadlines": [],
   "sources": [
    "https://www.nsf.gov/funding/opportunities/engineering-eng-civil-mechanical-manufacturing-innovation/nsf26-515/solicitation",
-   "https://www.nsf.gov/funding/opportunities/am-advanced-manufacturing/505572/pd19-088y"
+   "https://www.nsf.gov/funding/opportunities/am-advanced-manufacturing/505572/pd19-088y",
+   "https://apply07.grants.gov/grantsws/rest/opportunity/details (oppId 363614, NSF 26-515 synopsis)"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L79",
   "raw_ids": [
-   "E16"
+   "E16",
+   "A41"
   ],
   "in_437": "no"
  },
@@ -3655,6 +3745,7 @@
    "https://www.nsf.gov/funding/opportunities/eri-engineering-research-initiation/nsf24-590/solicitation"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L80",
   "raw_ids": [
    "E17"
@@ -3696,6 +3787,7 @@
    "https://www.nsf.gov/funding/opportunities/nsf-national-innovation-corps-teams-nsf-national-i-corps-tm/nsf25-549/solicitation"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L81",
   "raw_ids": [
    "E18"
@@ -3739,6 +3831,7 @@
    "https://science.utah.edu/faculty/faculty-research/aurora-project/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L82",
   "raw_ids": [
    "E19"
@@ -3780,6 +3873,7 @@
    "https://www.nsf.gov/tip/updates/nsf-announces-winners-us-critical-minerals-challenge-secure"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L83",
   "raw_ids": [
    "E27"
@@ -3822,6 +3916,7 @@
    "https://www.nsf.gov/funding/opportunities/fm-future-manufacturing"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L84",
   "raw_ids": [
    "E20"
@@ -3863,6 +3958,7 @@
    "https://www.nsf.gov/funding/opportunities/art-accelerating-research-translation/nsf25-548/solicitation"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L85",
   "raw_ids": [
    "E21"
@@ -3910,6 +4006,7 @@
    "https://www.americamakes.us/our-focus/open-project-calls/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L86",
   "raw_ids": [
    "E05",
@@ -3954,6 +4051,7 @@
    "https://business.utah.gov/targeted-industries/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L87",
   "raw_ids": [
    "E22"
@@ -3995,6 +4093,7 @@
    "https://business.utah.gov/news/manufacturing-modernization-grant-awardees-announced/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L88",
   "raw_ids": [
    "E23"
@@ -4006,7 +4105,7 @@
   "sponsor": "State of Utah, Governor's Office of Economic Opportunity (rule R357-11)",
   "type": "grant",
   "aggregator_url": "https://grantedai.com/grants/utah-technology-commercialization-and-innovation-program-tcip-utah-state-university-4168fd7c",
-  "official_url": "https://business.utah.gov/tcip/ (returns 404 as of 2026-12-14; rule text: Utah Admin. Code R357-11)",
+  "official_url": "https://business.utah.gov/grants-funding/",
   "solicitation_number": "n/a",
   "prime": "Under the rule: applicants affiliated with a Utah university, or SBA-size small businesses with principal place of business in Utah",
   "university_partner": "allowed (university-affiliated applicants eligible)",
@@ -4038,6 +4137,7 @@
    "https://business.utah.gov/archive/empowering-utahs-entrepreneurs/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L89",
   "raw_ids": [
    "E24"
@@ -4086,6 +4186,7 @@
    "https://apply07.grants.gov/grantsws/rest/opportunity/att/download/355722"
   ],
   "checked": "2026-12-14",
+  "verified": "grants.gov EDA Build to Scale 2027: closes 2027-02-26",
   "id": "L90",
   "raw_ids": [
    "E25"
@@ -4127,6 +4228,7 @@
    "https://www.sba.gov/about-sba/priorities/sba-initiatives/critical-suppliers-prize-competition/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L91",
   "raw_ids": [
    "E26"
@@ -4173,6 +4275,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/18f2510e066845029b949957d5b7c745/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L92",
   "raw_ids": [
    "A31"
@@ -4183,7 +4286,7 @@
   "name": "APEX Arsenal Solutions Marketplace (video-pitch open call for defense industrial base solutions)",
   "sponsor": "Department of War Office of Industrial Base Growth (IBG: the DoW office for vendor growth and small business programs, which also runs the APEX Accelerators; separate from Industrial Base Policy's MCEIP, which runs DPA Title III and IBAS); marketplace manager Applied Research Institute (ARI); contracting support WHS Acquisition Directorate (ECDP/RPAB)",
   "type": "CSO",
-  "aggregator_url": "https://www.APEXarsenal.us",
+  "aggregator_url": "",
   "official_url": "https://sam.gov/opp/17f8feb450c74fdf98a1662fcb16d4bd/view",
   "solicitation_number": "HQ0034-27-S-CAPX (Announcement Version 1.0, effective 2026-12-01)",
   "prime": "'All US-based companies, traditional and non-traditional, large business and small business, current Defense Industrial Base (DIB) participants and new entrants to the DIB, universities, non-profit companies, and individuals'; foreign universities and entities may also submit if export-compliant.",
@@ -4197,7 +4300,7 @@
   "repo_match": "Areas 1 and 3: the 'Casting and Forging Solutions' focus area includes 'developing alternative methods for cast and forged parts in specialty metal alloys' (LPBF of qualified small parts and new Al or Cu alloys); 'Commercialization of Research and Development Investment' and 'Scaling Emerging Technology' fit a desktop LPBF spinout; 'Industrial Base Readiness Solutions' is reserved for new entrants, small businesses and nontraditionals; 'Critical Chemical Solutions' covers rare-earth separation and metallization (weaker match).",
   "fit_reason": "New IBG front door, open for a year with monthly cutoffs, cheap 5-minute video entry open to universities and small firms, and a focus area that names alternatives to castings and forgings in specialty alloys; but being 'awardable' only puts the pitch in a catalog, and money depends on a DoW customer choosing to buy. It is not the DPA Title III or IBAS channel (those run through MCEIP via DIBC and Cornerstone).",
   "confidence": "high for dates, eligibility, video rules, focus areas and authorities (read the Version 1.0 announcement PDF on SAM.gov); www.APEXarsenal.us itself was not opened, so the account steps and any later announcement versions are unconfirmed. IBG's role (vendor growth, small business programs, APEX Accelerators) is from business.defense.gov search results, not a page read in full.",
-  "found_via": "SAM.gov public search ('Rapid Sustainment Office additive' results)",
+  "found_via": "SAM.gov public search ('Rapid Sustainment Office additive' results) | SAM.gov keyword search while scanning agency announcements (posted 2026-11-17)",
   "list": "sb_only",
   "fit": 3,
   "short_name": "APEX Arsenal Solutions Marketplace (5-minute video pitches for the defense industrial base)",
@@ -4222,9 +4325,11 @@
    "https://business.defense.gov/About/index.html (search-result summary only)"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov notice HQ0034-27-S-CAPX: open 2026-12-01 to 2027-11-30 with monthly cutoffs",
   "id": "L93",
   "raw_ids": [
-   "C29"
+   "C29",
+   "A46"
   ],
   "in_437": "no"
  },
@@ -4271,6 +4376,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/50e18533ab87410aa2b809d117f13520/download"
   ],
   "checked": "2026-12-14",
+  "verified": "grants.gov N00173-24-S-BA01: closes 2026-12-30",
   "id": "L94",
   "raw_ids": [
    "C30",
@@ -4315,6 +4421,7 @@
    "https://gain.inl.gov/content/uploads/4/2026/01/NEVoucherRequest-2026Jan.pdf"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L95",
   "raw_ids": [
    "D15"
@@ -4359,6 +4466,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/167285e5c07c49039c0873db395911ce/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L96",
   "raw_ids": [
    "C31"
@@ -4369,8 +4477,8 @@
   "name": "DoD Organic Industrial Base (OIB) Modernization Challenge (America Makes / NCDMM for OSD ManTech), 2026 round",
   "sponsor": "Office of the Under Secretary of Defense (now War) for Research and Engineering, Manufacturing Technology Office (OSD ManTech); run by America Makes with NCDMM in cooperation with other Manufacturing Innovation Institutes",
   "type": "other",
-  "aggregator_url": "https://www.manufacturingusa.com/opportunities/2026-dod-oib-modernization-challenge",
-  "official_url": "https://www.americamakes.us/project_calls/2026-dod-oib-challenge/ (now returns 404; call removed after it closed)",
+  "aggregator_url": "https://3dprintingindustry.com/news/america-makes-names-six-winners-of-15m-oib-modernization-challenge-253891/",
+  "official_url": "https://www.manufacturingusa.com/opportunities/2026-dod-oib-modernization-challenge",
   "solicitation_number": "not stated (America Makes directed challenge, 2026)",
   "prime": "not stated on the pages read; the six 2026 winners were all companies",
   "university_partner": "not stated",
@@ -4404,6 +4512,7 @@
    "https://www.americamakes.us/our-focus/open-project-calls/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L97",
   "raw_ids": [
    "B25",
@@ -4429,7 +4538,7 @@
   "repo_match": "Areas 1, 2 and 3: sub-objective 3.3 asks for 'Local preparation, recovery, and qualification of manufacturing materials and process gases for advanced-metal fabrication' (gram-scale atomizer, argon recirculation, small-part qualification); 3.1 asks for deployable manufacturing and adapted or new technical data packages for supply-constrained replacement parts (desktop LPBF, reference-part CAD reconstructions); 1.3 asks for rapid inspection, testing, monitoring and traceability for qualification and release decisions (in-situ monitoring).",
   "fit_reason": "Close topical match on expeditionary metal AM, feedstock and process-gas recovery and qualification; the entry cost is a 5-page white paper plus quad chart. Limits: it seeks TRL 5-7 technologies ready for live experimentation in FY27, funding covers only participation costs, and it is an RFI with no guaranteed contract.",
   "confidence": "high: all facts from the SAM.gov notice, the RFI document and its Key Dates attachment; participation-funding amounts are not stated",
-  "found_via": "SAM.gov search for active Rapid Sustainment Office notices",
+  "found_via": "SAM.gov search for active Rapid Sustainment Office notices | SAM.gov keyword search while scanning agency announcements (posted 2026-12-11)",
   "list": "sb_only",
   "fit": 4,
   "short_name": "ONR Global TOEE 27.1: Advanced Manufacturing, Expeditionary Repair Forward (RFI N61331-27-SN-Q06)",
@@ -4460,9 +4569,11 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b91b9af4f7f94c66821e05bf12294bb2/download"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov RFI N61331-27-SN-Q06 and its key-dates attachment: posted 2026-12-11; responses due 2027-01-22 17:00 ET; industry day 2027-01-07",
   "id": "L98",
   "raw_ids": [
-   "B26"
+   "B26",
+   "A45"
   ],
   "in_437": "no"
  },
@@ -4518,6 +4629,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/597595606cb34804accd93259583d900/download"
   ],
   "checked": "2026-12-14",
+  "verified": "SAM.gov DARPA-PA-27-03 and its PDF: abstract package due 2026-12-18 12:00 ET; up to $400K for 9 months; research OT; no subawards",
   "id": "L99",
   "raw_ids": [
    "C38"
@@ -4528,7 +4640,7 @@
   "name": "SERDP Open Topics BAA (Weapons Systems and Platforms: critical and next-generation materials, high-performance materials for additive manufacturing)",
   "sponsor": "DoD (Department of War) Strategic Environmental Research and Development Program (SERDP); contracting via USACE",
   "type": "BAA",
-  "aggregator_url": "none (found by SAM.gov search of active broad agency announcements)",
+  "aggregator_url": "",
   "official_url": "https://sam.gov/opp/02d98fba28de4a70b82ebe638954f5d4/view",
   "solicitation_number": "W912HQ26S0050",
   "prime": "Private sector organizations (the white paper instructions say 'This BAA is for Private Sector Organizations'); small and large businesses encouraged",
@@ -4542,7 +4654,7 @@
   "repo_match": "Area 3 (and 1): the Weapons Systems and Platforms area seeks access to 'current critical materials, next-generation materials, and manufacturing and repair processes' and lists 'high-performance materials for additive manufacturing'; it also asks to minimize hazardous chemicals, which fits Be-free Cu-Cr-Zr and critical-mineral-lean Al alloys",
   "fit_reason": "Year-long open window for a small business white paper on AM alloys that cut critical or hazardous materials; the stated priorities lean to coatings, corrosion and joining, so the alloy angle has to be argued",
   "confidence": "high for scope, dates and process (SAM.gov notice and the CY26 white paper instructions); university eligibility as a lead and typical award size not confirmed; the full program announcement on serdp-estcp.mil/workwithus was not read",
-  "found_via": "SAM.gov search of active BAAs while scanning agency announcements",
+  "found_via": "SAM.gov search of active BAAs while scanning agency announcements | found by SAM.gov search of active broad agency announcements",
   "list": "sb_only",
   "fit": 3,
   "short_name": "SERDP Open Topics BAA (W912HQ26S0050): weapons systems and platforms, critical and hazardous materials",
@@ -4560,6 +4672,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d855a9e3e56e45c49582c330dd3977d7/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L100",
   "raw_ids": [
    "A36"
@@ -4602,6 +4715,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a07a423e591743f2b7791d91ea1a0837/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L101",
   "raw_ids": [
    "C37"
@@ -4644,6 +4758,7 @@
    "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fbcca04a6a594cd2a2ef47550403cbaf/download"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L102",
   "raw_ids": [
    "C39"
@@ -4686,6 +4801,7 @@
    "https://www.erdcwerx.org/information-technology-laboratory-cso/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L103",
   "raw_ids": [
    "B27"
@@ -4729,6 +4845,7 @@
    "https://arminstitute.org/membership/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L104",
   "raw_ids": [
    "C35"
@@ -4770,6 +4887,7 @@
    "https://www.nsf.gov/funding/opportunities/mps-materials-mps-materials-research-programs/nsf26-521/solicitation"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L105",
   "raw_ids": [
    "E30"
@@ -4819,6 +4937,7 @@
    "https://www.nsf.gov/funding/opportunities/future-core-computer-information-science-engineering-future-computing/nsf25-543/solicitation"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L106",
   "raw_ids": [
    "E31"
@@ -4861,6 +4980,7 @@
    "https://www.nsf.gov/news/statement-nsf-chief-staff-brian-stone-performing-duties-nsf-1"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L107",
   "raw_ids": [
    "E32"
@@ -4902,6 +5022,7 @@
    "https://www.tctmagazine.com/astro-america-florida-state-university-inspire-launch-second-national-3d-printing-tech-challenge/"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L108",
   "raw_ids": [
    "E33"
@@ -4951,9 +5072,315 @@
    "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 361333)"
   ],
   "checked": "2026-12-14",
+  "verified": "",
   "id": "L109",
   "raw_ids": [
    "E35"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "DOE Office of Science FY2027 open solicitation (Continuation of Solicitation for the SC Financial Assistance Program; BES and ASCR areas)",
+  "sponsor": "DOE Office of Science",
+  "type": "grant",
+  "aggregator_url": "",
+  "official_url": "https://science.osti.gov",
+  "solicitation_number": "DE-FOA-0003665",
+  "prime": "Eligibility per 10 CFR part 605 (not read in detail); SC's open call normally accepts universities, nonprofits and for-profit organizations",
+  "university_partner": "allowed (BYU could apply directly)",
+  "amount": "Award floor $5,000, ceiling $10,000,000; estimated total $400,000,000 across all SC programs (grants.gov)",
+  "period": "Per application",
+  "open_date": "2026-09-30",
+  "close_date": "2027-09-30 23:59 ET (or until succeeded)",
+  "status": "open",
+  "membership_or_registration": "grants.gov; SC strongly prefers contacting the program manager first (standard SC practice, not confirmed here)",
+  "repo_match": "Areas 3 and 4, loosely: Basic Energy Sciences materials programs (synthesis and processing, mechanical behavior) and ASCR (AI and autonomous science workflows) are in scope; any research within SC's mission may be proposed",
+  "fit_reason": "Year-round open door for basic research, but unsolicited SC proposals rarely succeed without program-manager interest, and the lab's work is applied",
+  "confidence": "medium: dates and dollar figures from grants.gov; eligibility under 10 CFR 605 and program-manager expectations not checked",
+  "found_via": "grants.gov public search while scanning agency announcements | found by grants.gov public search 'alloy'",
+  "list": "outside",
+  "fit": 2,
+  "short_name": "DOE Office of Science FY2027 open call for financial assistance (DE-FOA-0003665)",
+  "who_short": "Universities, nonprofits and companies may apply; best after a program manager shows interest",
+  "amount_short": "$400M across all Office of Science programs; awards $5K-$10M",
+  "when_short": "Open to 2027-09-30",
+  "lab_areas": [
+   3,
+   4
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://apply07.grants.gov/grantsws/rest/opportunity/details (oppId 363993, DE-FOA-0003665 synopsis)"
+  ],
+  "checked": "2026-12-14",
+  "verified": "",
+  "id": "L110",
+  "raw_ids": [
+   "A42"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NSF Foundational Research in Robotics (FRR), NSF 27-501",
+  "sponsor": "NSF Directorate for Engineering (with CISE)",
+  "type": "grant",
+  "aggregator_url": "",
+  "official_url": "https://www.nsf.gov/funding/opportunities/frr-foundational-research-robotics/nsf27-501/solicitation",
+  "solicitation_number": "NSF 27-501 (replaces PD 20-144Y)",
+  "prime": "Any proposer category in the NSF PAPPG Chapter I.E (IHEs, non-profits, for-profits including small businesses, and others); unaffiliated individuals not eligible. No limits per organization or per PI.",
+  "university_partner": "allowed",
+  "amount": "Anticipated Funding Amount $20,000,000; Estimated Number of Awards 20 to 30; no per-award cap stated",
+  "period": "not stated on the solicitation page",
+  "open_date": "2026-11-19 (solicitation posted)",
+  "close_date": "Proposals Accepted Anytime",
+  "status": "rolling",
+  "membership_or_registration": "Research.gov or Grants.gov",
+  "repo_match": "Area 4: the self-driving lab's robotic handling (powder, build plates, samples) and autonomous operation; manufacturing is a named application sector",
+  "fit_reason": "Open anytime and open to companies and universities, but FRR funds advances in the science of robotics (manipulation, mobility, autonomy) rather than lab automation that applies existing robots, so the lab would need a genuine robotics research question.",
+  "confidence": "high (official NSF solicitation)",
+  "found_via": "Grants.gov API keyword sweep ('autonomous laboratory')",
+  "list": "sb_univ",
+  "fit": 2,
+  "short_name": "NSF Foundational Research in Robotics (NSF 27-501)",
+  "who_short": "Universities, nonprofits or companies including small businesses",
+  "amount_short": "$20M; 20-30 awards",
+  "when_short": "Proposals accepted any time",
+  "lab_areas": [
+   4
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://www.nsf.gov/funding/opportunities/frr-foundational-research-robotics/nsf27-501/solicitation",
+   "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 364294)"
+  ],
+  "checked": "2026-12-14",
+  "verified": "",
+  "id": "L111",
+  "raw_ids": [
+   "E36"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "FAA Joint Center of Excellence for Advanced Materials (JAMS) research funding (incl. metal additive manufacturing)",
+  "sponsor": "U.S. DOT Federal Aviation Administration (Centers of Excellence program)",
+  "type": "grant",
+  "aggregator_url": "",
+  "official_url": "https://www.grants.gov/search-results-detail/39841",
+  "solicitation_number": "FAA-COE-JAMS",
+  "prime": "Member universities of the COE only (JAMS is led by the University of Washington's AMTAS and Wichita State University's CECAM); BYU's membership status not checked",
+  "university_partner": "required (member universities only)",
+  "amount": "Award ceiling $20,000,000; award floor $0; cost sharing required (COE matching)",
+  "period": "not stated",
+  "open_date": "2023-11-01 (listing posted)",
+  "close_date": "Close Date to be determined by the Agency",
+  "status": "rolling",
+  "membership_or_registration": "COE membership (university); industry joins as cost-sharing partners",
+  "repo_match": "Area 2 and 1: research areas include 'Metal & Non-Metal Based Additive Manufacturing Technologies' and new material systems and production technologies for certification of commercial aircraft structures; fits qualification of small LPBF parts and the aerospace AM reference-parts catalog",
+  "fit_reason": "Standing FAA channel for AM certification research, but only member universities can apply and cost share is required; the realistic route is a subaward or partnership through a member university.",
+  "confidence": "medium (Grants.gov listing only; member list, funding cycle and whether new members are accepted not checked)",
+  "found_via": "Grants.gov API keyword sweep ('additive manufacturing')",
+  "list": "outside",
+  "fit": 2,
+  "short_name": "FAA Joint Center of Excellence for Advanced Materials (JAMS): AM certification research",
+  "who_short": "Member universities only, with cost share; others join through a member",
+  "amount_short": "Ceiling $20M under the COE; per-project size not stated",
+  "when_short": "Standing; no closing date",
+  "lab_areas": [
+   1,
+   2
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 39841)"
+  ],
+  "checked": "2026-12-14",
+  "verified": "",
+  "id": "L112",
+  "raw_ids": [
+   "E37"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NSF Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets), NSF 26-512",
+  "sponsor": "NSF (joint: CISE, BIO, ENG, GEO, MPS and TIP directorates)",
+  "type": "grant",
+  "aggregator_url": "",
+  "official_url": "https://www.nsf.gov/funding/opportunities/ai-datasets-unlocking-dataset-value-ai-enabled-scientific-discovery/nsf26-512/solicitation",
+  "solicitation_number": "NSF 26-512",
+  "prime": "IHEs, non-profit non-academic organizations, U.S.-based for-profit organizations including small businesses, state and local governments, Tribal Nations, and federal agencies/FFRDCs (with limits). No limit per organization or per PI.",
+  "university_partner": "allowed",
+  "amount": "Planning grants maximum $200,000 per award (approximately 10 to 20); Impact awards up to 3 years and a maximum $2,000,000 per award (approximately 10 to 20); Flagship awards up to 3 years and a maximum $5,000,000 per award (approximately 5 to 10). Anticipated Funding Amount $60,000,000 to $100,000,000.",
+  "period": "up to 3 years (Impact and Flagship)",
+  "open_date": "2026-07-21 (solicitation posted)",
+  "close_date": "2027-11-03 (first Wednesday in November, annually; the first deadline, 2026-11-04, has passed)",
+  "status": "open",
+  "membership_or_registration": "Research.gov or Grants.gov; SAM/UEI for non-university leads",
+  "repo_match": "Areas 2, 3 and 1: the program pays to add AI-ready metadata, feature extraction, harmonization and automated pipelines to existing scientific datasets. The lab's public aerospace AM reference-parts catalog with CAD reconstructions, its LPBF in-situ monitoring data and alloy composition and CALPHAD data could be harmonized with other public AM datasets; the solicitation encourages use of the Genesis Mission platform and NAIRR.",
+  "fit_reason": "Good match for turning the lab's open AM datasets and catalog into an AI-ready community resource, with a $200,000 planning grant as a low-risk entry and eligibility for both BYU and a small business; but NSF wants datasets with an established scientific community, which the lab's newer data may not yet have, and the next deadline is almost a year out.",
+  "confidence": "high (official NSF solicitation)",
+  "found_via": "Grants.gov API keyword sweep",
+  "list": "sb_univ",
+  "fit": 3,
+  "short_name": "NSF Unlocking Dataset Value for AI-Enabled Scientific Discovery (AI Datasets, NSF 26-512)",
+  "who_short": "Universities, nonprofits or companies including small businesses can lead",
+  "amount_short": "Planning grants up to $200K; Impact up to $2M; Flagship up to $5M",
+  "when_short": "Next deadline 2027-11-03 (first Wednesday of November each year)",
+  "lab_areas": [
+   2,
+   4,
+   3
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://www.nsf.gov/funding/opportunities/ai-datasets-unlocking-dataset-value-ai-enabled-scientific-discovery/nsf26-512/solicitation",
+   "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 363268)"
+  ],
+  "checked": "2026-12-14",
+  "verified": "",
+  "id": "L113",
+  "raw_ids": [
+   "E38"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "NSF Mid-scale Research Infrastructure-1 (Mid-scale RI-1), successor to NSF 24-598",
+  "sponsor": "U.S. National Science Foundation (Foundation-wide program)",
+  "type": "grant",
+  "aggregator_url": "",
+  "official_url": "https://www.nsf.gov/funding/opportunities/mid-scale-ri-1-mid-scale-research-infrastructure-1",
+  "solicitation_number": "NSF 24-598 (waiting for a new publication)",
+  "prime": "Under NSF 24-598: U.S. institutions of higher education and not-for-profit non-degree-granting U.S. organizations (no for-profit primes)",
+  "university_partner": "required (university or non-profit is the prime)",
+  "amount": "Under NSF 24-598: award floor $4,000,000, ceiling $19,999,999; estimated total $100,000,000 (Grants.gov listing)",
+  "period": "not read",
+  "open_date": "updated solicitation not yet posted",
+  "close_date": "not set (NSF anticipated an updated solicitation later in FY 2026 for proposals in FY 2027; the Grants.gov listing for 24-598 still shows 2027-02-08)",
+  "status": "forecast",
+  "membership_or_registration": "Research.gov",
+  "repo_match": "Areas 1 and 4: research infrastructure (equipment, instrumentation, cyberinfrastructure and staff) in the range between MRI and major facilities, for example a shared, remotely operated network of instrumented LPBF and alloy-synthesis stations",
+  "fit_reason": "The only NSF channel for multi-million-dollar shared research infrastructure above MRI's $4 million cap, but projects of $4 million to $20 million need a national user community and institutional commitment well beyond the lab's present scale, and the new solicitation has not been published.",
+  "confidence": "medium (program page says a new solicitation is expected; terms above are from the old 24-598 listing and may change)",
+  "found_via": "NSF program pages and Grants.gov API keyword sweep",
+  "list": "outside",
+  "fit": 2,
+  "short_name": "NSF Mid-scale Research Infrastructure-1 (successor to NSF 24-598)",
+  "who_short": "Universities and nonprofits only",
+  "amount_short": "$4M-$20M per project (24-598 terms)",
+  "when_short": "New solicitation expected for FY2027; not yet posted",
+  "lab_areas": [
+   4,
+   1
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://www.nsf.gov/funding/opportunities/mid-scale-ri-1-mid-scale-research-infrastructure-1",
+   "https://api.grants.gov/v1/api/fetchOpportunity (opportunityId 356129)"
+  ],
+  "checked": "2026-12-14",
+  "verified": "",
+  "id": "L114",
+  "raw_ids": [
+   "E39"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "Activate Fellowship (two-year fellowship for hard-tech founders; Activate Anywhere community for applicants outside its in-residence cities)",
+  "sponsor": "Activate (nonprofit; federal sponsors not confirmed on the pages read)",
+  "type": "other",
+  "aggregator_url": "",
+  "official_url": "https://activate.org/apply",
+  "solicitation_number": "",
+  "prime": "Individual founders (fellows), not organizations. The project must still be in development and not yet ready for full-scale product sales, and must not have raised more than $2M in debt or equity from non-governmental sources at the application deadline. Applicants must be in the United States; Activate Anywhere is for those at least 70 miles from an in-residence community. Activate takes no equity and claims no IP.",
+  "university_partner": "allowed (fellows may base R&D at a university or company lab that lets them keep IP rights)",
+  "amount": "$100K living stipend per year, $12K in travel and professional development funds per year, and a health insurance stipend, for two years",
+  "period": "two years; cohort programming starts July 1 and ends May 31 of the second year",
+  "open_date": "Cohort 2028 not yet open (the apply page offers notification for Cohort 2028)",
+  "close_date": "Cohort 2027 applications closed 2026-10-30, 12 p.m. PT (per web search results; not shown on the official pages read)",
+  "status": "recurring-closed",
+  "membership_or_registration": "application through activate.org",
+  "repo_match": "Areas 1 and 3: a founder spinning out the desktop LPBF machine or the gram-scale ultrasonic atomizer as a hard-tech startup could hold the fellowship while developing the product",
+  "fit_reason": "Substantial personal support for a full-time founder and no equity taken, but it funds a person rather than the lab, the 2027 cohort deadline has passed, and it only fits if a lab member commits to a spin-out; the next window (Cohort 2028) is expected around October 2027.",
+  "confidence": "medium (official apply and FAQ pages for terms; the 2026-10-30 deadline and the yearly timing come from search results, not an official page)",
+  "found_via": "web search for entrepreneurial fellowships linked to NSF TIP",
+  "list": "sb_only",
+  "fit": 2,
+  "short_name": "Activate Fellowship (two years of support for a hard-tech founder)",
+  "who_short": "An individual founder whose startup has raised under $2M; the work can sit in a university or company lab",
+  "amount_short": "$100K a year living stipend plus travel and health stipends, for two years",
+  "when_short": "Cohort 2027 closed 2026-10-30; next window about October 2027",
+  "lab_areas": [
+   1,
+   3
+  ],
+  "in_437_short": "no",
+  "deadlines": [],
+  "sources": [
+   "https://activate.org/apply",
+   "https://activate.org/faq"
+  ],
+  "checked": "2026-12-14",
+  "verified": "",
+  "id": "L115",
+  "raw_ids": [
+   "E40"
+  ],
+  "in_437": "no"
+ },
+ {
+  "name": "DOE Voucher Program round 3 (EnergyWerx): VO-1 pre-demonstration commercialization support and VO-2 performance validation, modeling and certification support (recipients)",
+  "sponsor": "DOE Office of Technology Commercialization with the Office of Clean Energy Demonstrations, run by EnergyWerx (a DOE partnership intermediary)",
+  "type": "voucher",
+  "aggregator_url": "",
+  "official_url": "https://www.energywerx.org/doe-opportunities/voucher-opportunity-2-performance-validation-modeling-and-certification-support-recipients-round-3",
+  "solicitation_number": "Voucher Opportunities 1 and 2, Round 3 (recipients)",
+  "prime": "For-profit U.S. companies with a product prototype in an eligible technology area that is nearly ready for pilot scale, large demonstration or commercialization; one request per company",
+  "university_partner": "not applicable (the voucher pays a pre-approved provider, which may be a national lab, university or firm)",
+  "amount": "In-kind voucher worth up to $250,000 (paid by EnergyWerx directly to the provider); about 20 VO-2 vouchers expected",
+  "period": "Work starts early 2027",
+  "open_date": "2026-11-05",
+  "close_date": "2026-12-16 15:00 ET",
+  "status": "open",
+  "membership_or_registration": "Online request form; no SAM registration stated for recipients",
+  "repo_match": "Areas 1 and 3, weakly: eligible areas include critical minerals and industrial technologies, and VO-2 capabilities include digital-twin development, certification testing and accelerated lifetime testing; the company would need a prototype close to pilot scale (the desktop LPBF or a critical-mineral-lean alloy powder).",
+  "fit_reason": "Cheap request for up to $250,000 of in-kind validation or certification work, open to any U.S. company, but it is aimed at energy technologies near pilot scale, the lab's machine or alloys would have to be framed as industrial or critical-minerals technology, and requests close 2026-12-16.",
+  "confidence": "high: eligibility, technology areas, value and deadline read on EnergyWerx's VO-2 page on 2026-12-14; VO-1 terms not read",
+  "found_via": "Lead agent: DOE partnership-intermediary sites (EnergyWerx and TechWerx opportunity lists), checked after ConnectWerx turned out to be DOE's intermediary",
+  "list": "sb_only",
+  "fit": 2,
+  "short_name": "DOE Voucher Program round 3 via EnergyWerx (VO-1 commercialization support; VO-2 validation, modeling and certification)",
+  "who_short": "U.S. for-profit companies with a prototype near pilot scale in an eligible area (critical minerals and industrial technologies among them)",
+  "amount_short": "In-kind voucher up to $250K, paid to a pre-approved provider",
+  "when_short": "Requests due 2026-12-16, 3 pm ET",
+  "deadlines": [
+   {
+    "date": "2026-12-16",
+    "time": "15:00 ET",
+    "what": "DOE Voucher Program round 3 recipient requests (VO-1 and VO-2)"
+   }
+  ],
+  "lab_areas": [
+   1,
+   3
+  ],
+  "in_437_short": "no",
+  "sources": [
+   "https://www.energywerx.org/doe-opportunities/voucher-opportunity-2-performance-validation-modeling-and-certification-support-recipients-round-3",
+   "https://www.energywerx.org/opportunities"
+  ],
+  "checked": "2026-12-14",
+  "verified": "EnergyWerx VO-2 page: for-profit recipients, eligible areas, up to $250K in kind, due 2026-12-16 15:00 ET",
+  "id": "L116",
+  "raw_ids": [
+   "F00"
   ],
   "in_437": "no"
  }
