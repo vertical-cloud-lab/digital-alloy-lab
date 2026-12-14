@@ -1,0 +1,11 @@
+| Claim / object | Actual part size and mass | Machine / year | Eligibility |
+|---|---|---|---|
+| Search result | **No verified qualifying single-piece metal LPBF/SLM part found** in the reviewed evidence | Machine and build year: **not applicable** | **No documented “yes.”** Available evidence establishes large machine capacities, but not an actual LPBF part with a dimension **>1.5 m** or mass **>200 kg**. |
+| Eplus3D **EP-M2050** | **No actual part dimensions or mass reported** | Machine envelope: **2058 × 2058 × 2000 mm**; reported in a **2026 publication**, not necessarily built then (pqac-00000025) | **Does not qualify as evidence of a part.** These are build-chamber dimensions; a fabricated part’s size or mass cannot be inferred. |
+| Farsoon **FS1521M** | **No actual part dimensions or mass reported** | Machine envelope: **Ø1530 × 1650 mm**; reported in a **2026 publication**, not necessarily built then (pqac-00000025) | **Does not qualify as evidence of a part.** This is machine capacity only. |
+| Three-bladed NAB **WAAMpeller** | **1.35 m diameter; 400 kg** | Machine model: **not reported**; produced **2017** by RAMLAB, Promarin, Autodesk, and Damen (pqac-00000018, pqac-00000024) | **Does not qualify:** heavy enough, but manufactured by **WAAM**, not LPBF/SLM. |
+| TotalEnergies–Vallourec **waterbushing** | **1.2 m high; 220 kg** | Machine model: **not reported**; field-deployed **February 2021** (pqac-00000016, pqac-00000026) | **Does not qualify:** mass is >200 kg, but it was manufactured by **WAAM**, not LPBF/SLM. |
+| Large marine propeller | **2.5 m assembled diameter; five blades, 200 kg each** | Machine model: **not reported**; produced **2021** by the WAAMpeller consortium (pqac-00000018, pqac-00000024) | **Does not qualify:** the propeller was **assembled from five WAAM blades**, not printed as one piece; each blade was exactly 200 kg, not **>200 kg**. |
+
+
+*Table: Comparison of actual components against machine-envelope claims and the user’s strict size, mass, process, and single-piece criteria. Sources: Liu et al., 2026, DOI 10.1016/j.amf.2026.200404; Tang et al., 2026, DOI 10.3390/met16060596; Jin et al., 2025, DOI 10.3390/ma18143353; publication dates are not treated as build dates.*
