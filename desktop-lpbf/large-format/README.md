@@ -150,7 +150,9 @@ Sterling's idea, as tested here, and what the study changed:
    - **Changed: Z moves to the bed, not the gantry.** If the bridge climbs its columns as the part grows, the portal
      softens: its first mode falls from 39 Hz (bridge 0.6 m above the carriages) to 15 Hz (1.4 m), and its floor-driven
      spot motion grows about sevenfold (section 4). The bay instead lowers its bed modules on screw jacks, ganged for
-     parts that span modules, and keeps the bridge low.
+     parts that span modules, and keeps the bridge low. If each module's lift closes its loop on its own linear scale,
+     neighboring modules step together to a few µm (estimate). A mismatch there changes the layer's thickness at the
+     module seam, not the stitch, and the profilometer sees it before the lasers do.
 2. **Powder.** A slot doser lays a measured dose along the bridge, a roller levels it, and the powder goes only inside
    printed containment walls 15 mm off the part (section 5). The lab's doser tube line is the starting point, but its
    tubes are too slow at this scale, so the bay uses a slot or fluted-roller feeder. The timing model lases in both
