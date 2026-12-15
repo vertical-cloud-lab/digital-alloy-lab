@@ -1,0 +1,4 @@
+  eifn/pending seed 47 batch 1: regret 0.4307 (rec 0.4307), acq 0.9 s, fit 27.3 s
+  eifn/pending seed 47 batch 2: regret 0.3375 (rec 0.3375), acq 0.6 s, fit 29.9 s
+  eifn/pending seed 47 batch 3: regret 0.2728 (rec 0.2728), acq 0.9 s, fit 29.2 s
+  eifn/pending seed 47 batch 4: regret 0.0549 (rec 0.0549), acq 0.8 s, fit 27.5 s

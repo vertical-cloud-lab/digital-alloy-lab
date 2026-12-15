@@ -19,3 +19,30 @@
   eifn/pending seed 32 batch 19: regret 0.0001 (rec 0.0001), acq 10.9 s, fit 66.7 s
   eifn/pending seed 32 batch 20: regret 0.0000 (rec 0.0000), acq 10.9 s, fit 72.6 s
   eifn/pending seed 32 batch 21: regret 0.0000 (rec 0.0000), acq 12.7 s, fit 66.4 s
+  eifn/pending seed 32 batch 22: regret 0.0000 (rec 0.0000), acq 6.5 s, fit 64.8 s
+  eifn/pending seed 32 batch 23: regret 0.0000 (rec 0.0000), acq 13.8 s, fit 62.4 s
+  eifn/pending seed 32 batch 24: regret 0.0000 (rec 0.0000), acq 9.7 s, fit 63.2 s
+wrote eifn/q1/pending_seed32.json in 1938 s (peak RSS 2694 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/d_m32 --family eifn --method pending --q 1 --nodes saas --seed 32 --warmup 256 --samples 256 --thinning 8 --no-wilson"
+	User time (seconds): 1709.57
+	System time (seconds): 213.13
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 32:38.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2758176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 22
+	Minor (reclaiming a frame) page faults: 109253235
+	Voluntary context switches: 6266
+	Involuntary context switches: 2901
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

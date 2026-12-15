@@ -14,3 +14,7 @@
   eifn/pending seed 29 batch 14: regret 0.1651 (rec 0.1651), acq 2.3 s, fit 102.0 s
   eifn/pending seed 29 batch 15: regret 0.1651 (rec 0.1651), acq 1.5 s, fit 121.4 s
   eifn/pending seed 29 batch 16: regret 0.1651 (rec 0.1651), acq 1.5 s, fit 99.6 s
+  eifn/pending seed 29 batch 17: regret 0.1651 (rec 0.1651), acq 1.9 s, fit 108.8 s
+  eifn/pending seed 29 batch 18: regret 0.1651 (rec 0.1651), acq 1.4 s, fit 101.8 s
+  eifn/pending seed 29 batch 19: regret 0.1651 (rec 0.1903), acq 1.6 s, fit 103.4 s
+  eifn/pending seed 29 batch 20: regret 0.1651 (rec 0.1903), acq 1.8 s, fit 99.4 s

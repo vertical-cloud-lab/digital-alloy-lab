@@ -76,6 +76,10 @@ def compute_time(runs: dict) -> float:
     return float(np.median([A.wall_total(r) for r in runs.values()]))
 
 
+def holm(ps: list[float]) -> list[float]:
+    return H.holm(ps) if ps else []
+
+
 def fp(p: float) -> str:
     return "< 0.001" if p < 1e-3 else f"{p:.3f}"
 
@@ -145,7 +149,25 @@ def item_b(lines: list, summary: dict) -> None:
     b12, b24 = summary["B"].get(12, {}), summary["B"].get(24, {})
     both = bool(b12) and bool(b24) and b12["lo"] > 0 and b24["lo"] > 0
     lines.append(f"**Against the criterion** (a lead whose interval excludes 0 at both q = 12 and 24): "
-                 f"{'met' if both else 'not met'}.\n")
+                 f"{'met' if both else 'not met'}.")
+    if b12 and b24:
+        h = holm([b12["p"], b24["p"]])
+        summary["B"]["holm"] = h
+        lines.append(f"Holm's adjustment over the two: p = {fp(h[0])} (q = 12) and {fp(h[1])} (q = 24).\n")
+    # control: MC pending points with 256 MC samples per configuration instead of 64
+    ext = []
+    for q in (12, 24):
+        M = load(f, q, "pending_local_mc256")
+        for other, name in (("pending_local", "MC pending points, 64 samples"), ("fantasy_local", "exact fantasy models")):
+            c = paired(M, load(f, q, other), BUDGET)
+            if c.get("n"):
+                summary.setdefault("B_mc256", {})[f"{q} {other}"] = {**c, "time": compute_time(M)}
+                ext.append(f"| {q} | {name} | {c['n']} | {fmt(c)} | {fp(c['p'])} | {c['a_better']} / {c['b_better']} ({c['ties']}) | {compute_time(M):.0f} |")
+    if ext:
+        lines += ["Control: MC pending points with 256 MC samples per configuration (4 times the runs above), "
+                  "minus the other method (negative favors the 256-sample runs):\n",
+                  "| q | against | seeds | mean d [95% interval] | p | 256 samples better / other better (ties) | compute, 256 samples (median s) |",
+                  "|---|---|---|---|---|---|---|"] + ext + [""]
 
 
 def item_e(lines: list, summary: dict) -> None:
@@ -172,8 +194,36 @@ def item_e(lines: list, summary: dict) -> None:
                      f"{gs[0]:.2e} / {gl[0]:.2e} / {gd[0]:.2e} | {ts:.0f} / {tl:.0f} |")
     lines.append("")
     span = all(v["vs_local"]["lo"] < 0 < v["vs_local"]["hi"] for v in summary["E"].values())
+    worse = [q for q, v in summary["E"].items() if v["vs_local"]["lo"] > 0]
     lines.append(f"**Against the criterion** (intervals spanning 0 at every q would let it replace the helper): "
-                 f"{'met' if span else 'not met'}.\n")
+                 f"{'met' if span else 'not met'}; intervals excluding 0 against `sample_around_best`: "
+                 f"{', '.join(f'q = {q}' for q in worse) if worse else 'none'}.")
+    if summary["E"]:
+        h = holm([v["vs_local"]["p"] for v in summary["E"].values()])
+        summary["E_holm"] = dict(zip(summary["E"], h))
+        lines.append("Holm's adjustment over the three (against local starts): "
+                     + ", ".join(f"p = {fp(x)} at q = {q}" for q, x in zip(summary["E"], h)) + ".\n")
+    # extensions: q = 1, and q = 12 and 24 beside B's arms
+    ext = []
+    S1, D1 = load(f, 1, "pending_sab_s025"), load(OLD, 1, "pending")
+    c1 = paired(S1, D1, BUDGET)
+    if c1.get("n"):
+        summary["E1"] = {"vs_default": c1, "geo": [geo(S1, BUDGET), geo(D1, BUDGET)]}
+        ext.append(f"| 1 | BoTorch's default starts (first session) | {c1['n']} | {fmt(c1)} | {fp(c1['p'])} | "
+                   f"{c1['a_better']} / {c1['b_better']} ({c1['ties']}) |")
+    for q in (12, 24):
+        S = load(RES / "b_qlarge", q, "pending_sab_s025")
+        for other, name in (("pending_local", "local starts (B)"), ("fantasy_local", "exact fantasy models, local starts (B)")):
+            O = load(RES / "b_qlarge", q, other)
+            c = paired(S, O, BUDGET)
+            if c.get("n"):
+                summary.setdefault("E_large", {})[f"{q} {other}"] = c
+                ext.append(f"| {q} | {name} | {c['n']} | {fmt(c)} | {fp(c['p'])} | {c['a_better']} / {c['b_better']} ({c['ties']}) |")
+    if ext:
+        lines += ["Extensions (MC pending points with `sample_around_best`, sigma 0.025, minus the other method; "
+                  "negative favors `sample_around_best`):\n",
+                  "| q | against | seeds | mean d [95% interval] | p | sab better / other better (ties) |",
+                  "|---|---|---|---|---|---|"] + ext + [""]
     # the control: local starts rerun at this commit (seeds 0-7) against the first session's runs
     rows = []
     for q in (2, 4, 8):
@@ -191,16 +241,207 @@ def item_e(lines: list, summary: dict) -> None:
                  "runs): " + "; ".join(rows) + ".\n")
 
 
+HD8 = HERE / "results" / "step3_hd8"
+C_FULL = 1051.0  # bofn_expanded_demo.FULL_PIPELINE_COST
+C_BUDGET = 40 * C_FULL  # 16 initial evaluations and 24 more
+
+
+def item_d(lines: list, summary: dict) -> None:
+    lines += ["## D. (a) against (d) with more NUTS draws\n",
+              "EIFN at q = 1 with BoTorch's default starts, as the M = 8 runs of the first session. M = 32: "
+              "warmup 256, 256 samples, thinning 8; M = 64: warmup 256, 512 samples, thinning 8 (the M = 8 runs: "
+              "warmup 128, 64 samples, thinning 8). New initial NUTS fits for every seed and M, shared by both "
+              "arms. d = log10 regret (a) - log10 regret (d) at cost 2240; negative favors (a), the aligned "
+              "draws, over (d), one GP per node from the median of the same draws.\n",
+              "| problem | M | seeds | mean d [95% interval] | p (sign flip) | (a) better / (d) better (ties) | final regret, (a) / (d) (geometric mean) | compute, (a) / (d) (median s) |",
+              "|---|---|---|---|---|---|---|---|"]
+    summary["D"] = {}
+    specs = [("Manu", 8, OLD), ("Manu", 32, RES / "d_m32"), ("Manu", 64, RES / "d_m64"),
+             ("20-input Manu", 8, HD8), ("20-input Manu", 32, RES / "d_m32_hd8"), ("20-input Manu", 64, RES / "d_m64_hd8")]
+    for prob, M, folder in specs:
+        a, d = load(folder, 1, "pending"), load(folder, 1, "pending_point")
+        c = paired(a, d, BUDGET)
+        if not c.get("n"):
+            lines.append(f"| {prob} | {M} | 0 | (running) | | | | |")
+            continue
+        seeds = c["seeds"]
+        ga = geo({s: a[s] for s in seeds}, BUDGET)
+        gd = geo({s: d[s] for s in seeds}, BUDGET)
+        ta, td = compute_time({s: a[s] for s in seeds}), compute_time({s: d[s] for s in seeds})
+        summary["D"][f"{prob} M={M}"] = {**c, "geo_a": ga, "geo_d": gd, "time_a": ta, "time_d": td}
+        lines.append(f"| {prob} | {M}{' (first session)' if M == 8 else ''} | {c['n']} | {fmt(c)} | {fp(c['p'])} | "
+                     f"{c['a_better']} / {c['b_better']} ({c['ties']}) | {ga[0]:.2e} / {gd[0]:.2e} | {ta:.0f} / {td:.0f} |")
+    lines.append("")
+    new_cells = [k for k in summary["D"] if not k.endswith("M=8")]
+    if new_cells:
+        h = holm([summary["D"][k]["p"] for k in new_cells])
+        summary["D_holm"] = dict(zip(new_cells, h))
+        lines.append("Holm's adjustment over the M > 8 cells: " + ", ".join(
+            f"p = {fp(x)} ({k.replace(' M=', ', M = ')})" for k, x in zip(new_cells, h)) + ".")
+    retire = [k for k, v in summary["D"].items() if not k.endswith("M=8") and v["hi"] < 0]
+    lines.append("**Against the criterion** ((a) ahead with an interval excluding 0 would retire (d) as the "
+                 f"fallback): {'met for ' + ', '.join(retire) if retire else 'not met at any M > 8'}.\n")
+
+
+def item_c(lines: list, summary: dict) -> None:
+    f = RES / "c_lpbf"
+    lines += ["## C. The lab's LPBF network (synthetic node functions, noisy nodes)\n",
+              "`lpbf_problem.py`: 10 single-output SAAS nodes, 13 inputs, Gaussian observation noise of 3% of each "
+              "node's output range; objective: yield strength inside the process window. 16 initial evaluations "
+              "and 24 more (cost 1051 each, so the budget is 42,040). Regret is measured on the noiseless network: "
+              "the best evaluated point (`regret_best_observed`), and the posterior-mean recommendation "
+              "(`regret_recommended`). 48 seeds.\n",
+              "### q = 1: how the node GPs carry their hyperparameters\n",
+              "| comparison | metric | seeds | mean d [95% interval] | p (sign flip) | first better / second better (ties) |",
+              "|---|---|---|---|---|---|"]
+    summary["C"] = {"q1": {}, "batch": {}}
+    a, d, m = load(f, 1, "pending"), load(f, 1, "pending_point"), load(f, 1, "pending_map")
+    for name, x, y in (("(a) - (d)", a, d), ("(a) - MAP", a, m), ("(d) - MAP", d, m)):
+        for key in ("regret_best_observed", "regret_recommended"):
+            c = paired(x, y, C_BUDGET, key)
+            if not c.get("n"):
+                continue
+            summary["C"]["q1"][f"{name} {key}"] = c
+            lines.append(f"| {name} | {key.replace('regret_', '')} | {c['n']} | {fmt(c)} | {fp(c['p'])} | "
+                         f"{c['a_better']} / {c['b_better']} ({c['ties']}) |")
+    lines.append("")
+    if a and d and m:
+        g = [geo(r, C_BUDGET) for r in (a, d, m)]
+        lines.append(f"Final regret of the best evaluated point (geometric mean): (a) {g[0][0]:.2e}, (d) {g[1][0]:.2e}, "
+                     f"MAP {g[2][0]:.2e}; median compute after the initial fit {compute_time(a):.0f}, {compute_time(d):.0f} "
+                     f"and {compute_time(m):.0f} s.\n")
+    lines += ["### q = 2, 4, 8: MC pending points against fantasy models (fitted noise), both with local starts\n",
+              "| q | metric | seeds | mean d [95% interval] | p (sign flip) | fantasy better / pending better (ties) | final regret, pending / fantasy | compute, pending / fantasy (median s) |",
+              "|---|---|---|---|---|---|---|---|"]
+    for q in (2, 4, 8):
+        P, F = load(f, q, "pending_local"), load(f, q, "fantasy_local")
+        for key in ("regret_best_observed", "regret_recommended"):
+            c = paired(P, F, C_BUDGET, key)
+            if not c.get("n"):
+                continue
+            seeds = c["seeds"]
+            gp, gf = geo({s: P[s] for s in seeds}, C_BUDGET, key), geo({s: F[s] for s in seeds}, C_BUDGET, key)
+            tp, tf = compute_time({s: P[s] for s in seeds}), compute_time({s: F[s] for s in seeds})
+            summary["C"]["batch"][f"q{q} {key}"] = {**c, "geo_pending": gp, "geo_fantasy": gf, "time": [tp, tf]}
+            lines.append(f"| {q} | {key.replace('regret_', '')} | {c['n']} | {fmt(c)} | {fp(c['p'])} | "
+                         f"{c['b_better']} / {c['a_better']} ({c['ties']}) | {gp[0]:.2e} / {gf[0]:.2e} | {tp:.0f} / {tf:.0f} |")
+    lines.append("")
+    # the control without the window
+    nw = load(RES / "c_lpbf_nowin", 1, "pending")
+    if nw:
+        r0 = [r["history"][0]["regret_best_observed"] for r in nw.values()]
+        r1 = [r["history"][1]["regret_best_observed"] for r in nw.values()]
+        rf = [r["history"][-1]["regret_best_observed"] for r in nw.values()]
+        summary["C"]["no_window"] = {"n": len(nw), "initial": r0, "after_1": r1, "final": rf}
+        lines.append(f"Control, plain yield strength (no window), (a) at q = 1, {len(nw)} seeds: median regret "
+                     f"{np.median(r0):.1e} after the initial design, {np.median(r1):.1e} after one EI evaluation, "
+                     f"{np.median(rf):.1e} at the end; the noise on yield strength is 5.1e-3.\n")
+
+
+def _forest(ax, rows, title, xlabel, note=None):
+    """Dot-and-interval rows ``(label, stats, highlight)``, top to bottom, with a zero line."""
+    A.style(ax)
+    ys = np.arange(len(rows))[::-1]
+    done = [r[1] for r in rows if r[1] and r[1].get("n")]
+    lo = min([c["lo"] for c in done] + [-0.5])
+    hi = max([c["hi"] for c in done] + [0.5])
+    xt = hi + 0.12  # one column of value labels, right of every interval
+    for y, (lab, c, hl) in zip(ys, rows):
+        if not c or not c.get("n"):
+            ax.text(xt, y, "still running", va="center", fontsize=7, color=A.TEXT2)
+            continue
+        col = A.ORANGE if hl else A.DARK_BLUE
+        ax.plot([c["lo"], c["hi"]], [y, y], color=col, lw=2, solid_capstyle="round")
+        ax.plot([c["mean"]], [y], "o", color=col, ms=6, mec="white", mew=1)
+        ax.text(xt, y, f"{c['mean']:+.2f} [{c['lo']:+.2f}, {c['hi']:+.2f}]   p {fp(c['p'])}   {c['n']} seeds",
+                va="center", fontsize=7, color=A.TEXT)
+    ax.axvline(0, color=A.TEXT2, lw=0.8)
+    ax.set_yticks(ys)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=8, color=A.TEXT)
+    ax.set_xlabel(xlabel, fontsize=8)
+    ax.set_title(title, fontsize=9, color=A.TEXT, loc="left")
+    ax.set_xlim(lo - 0.1, hi + 1.3)
+    ax.set_xticks([t for t in ax.get_xticks() if lo - 0.1 <= t <= hi + 0.05])
+    if note:
+        ax.text(0.0, -0.32, note, transform=ax.transAxes, fontsize=7, color=A.TEXT2, va="top")
+
+
+def figures(summary: dict) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    FIG.mkdir(exist_ok=True)
+    # A, B, D, E: paired differences
+    fig, axes = plt.subplots(3, 1, figsize=(8.6, 9.4), gridspec_kw={"height_ratios": [6, 6, 5]})
+    B = summary.get("B", {})
+    rows = [(f"q = {q}, seeds 0-47{' (second session)' if q <= 8 else ''}", B.get(q), False) for q in (2, 4, 8)]
+    rows.insert(3, ("q = 8, seeds 48-95 (A, the fixed test)", summary.get("A"), True))
+    rows += [(f"q = {q}, seeds 0-47 (B)", B.get(q), False) for q in (12, 24)]
+    _forest(axes[0], rows, "A and B. EIFN with local starts: MC pending points minus exact fantasy models",
+            "paired log10 regret at cost 2240 (positive: fantasy models better)")
+    D = summary.get("D", {})
+    rows = [(f"{p}, M = {M}", D.get(f"{p} M={M}"), False) for p in ("Manu", "20-input Manu") for M in (8, 32, 64)]
+    _forest(axes[1], rows, "D. q = 1: (a) aligned draws minus (d) median of the draws",
+            "paired log10 regret at cost 2240 (negative: (a) better)")
+    E = summary.get("E", {})
+    rows = [(f"q = {q}: vs. local starts", E.get(q, {}).get("vs_local"), False) for q in (2, 4, 8)]
+    if "E1" in summary:
+        rows.insert(0, ("q = 1: vs. default starts", summary["E1"].get("vs_default"), False))
+    _forest(axes[2], rows, "E. MC pending points: sample_around_best (sigma 0.025) minus the other starts",
+            "paired log10 regret at cost 2240 (negative: sample_around_best better)")
+    fig.text(0.01, 0.003, "Mean over seeds with 95% percentile bootstrap intervals; p: two-sided sign-flip test. "
+             "ORC, 2026-12-12 to 2026-12-15.", fontsize=7, color=A.TEXT2)
+    fig.tight_layout(rect=(0, 0.01, 1, 1))
+    fig.savefig(FIG / "followup_paired.png", dpi=160)
+    plt.close(fig)
+
+    # C: the LPBF network
+    f = RES / "c_lpbf"
+    grid = np.arange(16 * C_FULL, C_BUDGET + 1, C_FULL / 2)
+    q1 = [("(a) aligned draws", load(f, 1, "pending"), A.BLUE), ("(d) median of the draws", load(f, 1, "pending_point"), A.AQUA),
+          ("MAP GP", load(f, 1, "pending_map"), A.YELLOW)]
+    panels = [("q = 1", q1)] + [(f"q = {q}, local starts", [("MC pending points", load(f, q, "pending_local"), A.BLUE),
+                                                           ("fantasy models (fitted noise)", load(f, q, "fantasy_local"), A.ORANGE)])
+                                for q in (2, 4, 8)]
+    fig, axes = plt.subplots(2, 4, figsize=(12.5, 6.2), sharey="row", squeeze=False)
+    for j, (title, series) in enumerate(panels):
+        for i, key in enumerate(("regret_best_observed", "regret_recommended")):
+            ax = axes[i, j]
+            A.style(ax)
+            for lab, runs, col in series:
+                if not runs:
+                    continue
+                M = np.array([A.curve(r, "eifn", grid, "cost", key=key) for r in runs.values()])
+                m, lo, hi = A.boot_mean(M, A.boot_idx(M.shape[0]))
+                ax.fill_between(grid / C_FULL, lo, hi, color=col, alpha=0.18, lw=0)
+                ax.plot(grid / C_FULL, m, color=col, lw=2, label=f"{lab} ({len(runs)})")
+            if i == 0:
+                ax.set_title(title, fontsize=9, color=A.TEXT, loc="left")
+                ax.legend(fontsize=7, frameon=False, loc="upper right")
+            if i == 1:
+                ax.set_xlabel("evaluations (cost / 1051)", fontsize=8)
+        axes[0, 0].set_ylabel("log10 regret, best evaluated point\n(mean over seeds, 95% CI)", fontsize=8)
+        axes[1, 0].set_ylabel("log10 regret, recommendation\n(mean over seeds, 95% CI)", fontsize=8)
+    fig.suptitle("C. The lab's LPBF network (10 noisy SAAS nodes, 13 inputs): yield strength inside the process window",
+                 fontsize=10, color=A.TEXT, x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(FIG / "followup_lpbf.png", dpi=160)
+    plt.close(fig)
+
+
 def main() -> None:
     lines = ["# Third ORC session (2026-12-15): tables\n",
              "Written by `orc/followup_analyze.py` from `orc/results_followup/`. Paired log10 regret "
              "differences with 95% percentile bootstrap intervals over seeds (2,000 resamples) and two-sided "
              "sign-flip p-values (10^6 sign vectors).\n"]
     summary: dict = {}
-    for item in (item_a, item_b, item_e):
+    for item in (item_a, item_b, item_c, item_d, item_e):
         item(lines, summary)
     (RES / "tables.md").write_text("\n".join(lines))
     (RES / "summary.json").write_text(json.dumps(summary, indent=1))
+    figures(summary)
     print("\n".join(lines))
 
 

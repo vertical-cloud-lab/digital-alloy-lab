@@ -5,6 +5,10 @@
 #
 #   RUN=~/dal_hpc/runs/<thread>-<run id> bash followup.sh stage SHA      # inputs for A, B, D, E
 #   RUN=... bash followup.sh submit-abde SHA                             # A, B, D and E
+#   RUN=... bash followup.sh submit-e1 SHA                               # E at q = 1 (extension)
+#   RUN=... bash followup.sh submit-e2 SHA                               # E at q = 12, 24 (extension)
+#   RUN=... bash followup.sh submit-b2 SHA                               # B with 256 MC samples (control)
+#   RUN=... bash followup.sh init-provenance -                           # records for the init jobs
 #   RUN=... bash followup.sh submit-c SHA2                               # C (from a later snapshot,
 #                                                                        # which adds the LPBF problem)
 #
@@ -120,6 +124,45 @@ submit-c)
     j=$(OUTNAME=c_lpbf_nowin RUNS="pending:1:saas" TAG=_q1 EXTRA="$X --no-window --no-wilson" \
         TIME=03:00:00 CPUS=1 MEM=6G bash "$ORC" submit step3 "$SHA" eifn 0-11 "$dep" < /dev/null)
     log_job "$j" "C control: eifn q1 (a), LPBF network without the window, seeds 0-11 ($dep)"
+    ;;
+submit-e1)
+    # E at q = 1 (an extension): sample_around_best for the only point of each batch, against
+    # the first session's q = 1 runs with BoTorch's default starts (the hosted check had 10 seeds)
+    j=$(OUTNAME=e_sab RUNS="pending:1:saas" RUNTAG=_sab_s025 TAG=_sab_q1 \
+        EXTRA="--sample-around-best --sab-sigma 0.025 --no-wilson" TIME=02:00:00 CPUS=1 MEM=6G \
+        bash "$ORC" submit step3 "$SHA" eifn 0-47 < /dev/null)
+    log_job "$j" "E extension: eifn q1 pending, sample_around_best sigma 0.025, seeds 0-47"
+    ;;
+submit-e2)
+    # E past q = 8 (an extension): MC pending points with sample_around_best at q = 12 and 24,
+    # to set beside B's two arms on the same seeds and initial fits
+    j=$(OUTNAME=b_qlarge RUNS="pending:12:saas pending:24:saas" RUNTAG=_sab_s025 TAG=_sab \
+        EXTRA="--sample-around-best --sab-sigma 0.025 --no-wilson" TIME=03:00:00 CPUS=2 MEM=24G \
+        bash "$ORC" submit step3 "$SHA" eifn 0-47 < /dev/null)
+    log_job "$j" "E extension: eifn q12+q24 pending, sample_around_best sigma 0.025, seeds 0-47 (in b_qlarge)"
+    ;;
+submit-b2)
+    # B control (an extension): MC pending points at q = 12 and 24 with 4 times the MC samples
+    # (256 per configuration), to see whether their deficit there is noise in the joint qLogEI
+    j=$(OUTNAME=b_qlarge RUNS="pending:12:saas pending:24:saas" RUNTAG=_local_mc256 TAG=_mc256 \
+        EXTRA="--local-starts --no-wilson --n-mc 256" TIME=04:00:00 CPUS=2 MEM=48G \
+        bash "$ORC" submit step3 "$SHA" eifn 0-47 < /dev/null)
+    log_job "$j" "B control: eifn q12+q24 pending, local starts, 256 MC samples, seeds 0-47"
+    ;;
+init-provenance)
+    # PROVENANCE.json for every initial-fit job in out/jobs.txt (they run as sbatch --wrap
+    # without their own record), from sacct, with each seed's fit and log; SHA is unused here
+    # (each item's own snapshot is used: c_lpbf* ran from the LPBF snapshot, the rest from the first)
+    source "$RUN/venv/bin/activate"
+    grep -E " init " "$jobs_txt" | while read -r ts jid _ out _ range extra; do
+        s=${range%-*}; e=${range#*-}
+        case "$out" in c_lpbf*) snap="$(ls -d "$RUN"/code/c0747d50*)";; *) snap="$RUN/code/c690d05fdd45";; esac
+        globs=()
+        for i in $(seq "$s" "$e"); do globs+=("seed$i.json" "fit_seed$i.log"); done
+        python "$snap/benchmarks/partial_kgfn/orc/init_provenance.py" --run "$RUN" --code "$snap" --job "$jid" \
+            --out "$RUN/out/$out/provenance/init_$jid.json" --outputs "$RUN/out/$out/init" --glob "${globs[@]}" \
+            --command "for s in $(seq -s ' ' "$s" "$e"); do python -m benchmarks.partial_kgfn.orc.step3 init --out out/$out --seeds \$s $extra > out/$out/init/fit_seed\$s.log 2>&1 & done; wait"
+    done
     ;;
 *)
     echo "unknown action $ACTION" >&2; exit 1 ;;

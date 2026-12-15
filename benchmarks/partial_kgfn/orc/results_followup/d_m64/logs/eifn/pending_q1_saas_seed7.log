@@ -13,3 +13,6 @@
   eifn/pending seed 7 batch 13: regret 0.0006 (rec 0.0006), acq 10.5 s, fit 83.9 s
   eifn/pending seed 7 batch 14: regret 0.0006 (rec 0.0006), acq 11.1 s, fit 86.6 s
   eifn/pending seed 7 batch 15: regret 0.0002 (rec 0.0002), acq 15.9 s, fit 83.7 s
+  eifn/pending seed 7 batch 16: regret 0.0001 (rec 0.0001), acq 12.1 s, fit 81.0 s
+  eifn/pending seed 7 batch 17: regret 0.0001 (rec 0.0001), acq 15.7 s, fit 81.7 s
+  eifn/pending seed 7 batch 18: regret 0.0001 (rec 0.0001), acq 14.8 s, fit 85.7 s

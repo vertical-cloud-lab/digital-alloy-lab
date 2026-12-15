@@ -30,3 +30,4 @@
 2026-12-15T20:36:57Z 16424332 C eifn q2+q4+q8 pending+fantasy (fitted noise), local starts, LPBF network, seeds 0-47 (afterok:16424326:16424327:16424328:16424329)
 2026-12-15T20:36:57Z 16424333 init c_lpbf_nowin seeds 0-11 --problem lpbf --n-init 16 --no-window
 2026-12-15T20:36:57Z 16424334 C control: eifn q1 (a), LPBF network without the window, seeds 0-11 (afterok:16424333)
+2026-12-15T20:41:30Z 16424684 E extension: eifn q1 pending, sample_around_best sigma 0.025, seeds 0-47

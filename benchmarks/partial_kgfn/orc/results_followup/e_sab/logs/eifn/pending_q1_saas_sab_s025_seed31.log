@@ -1,0 +1,2 @@
+  eifn/pending seed 31 batch 1: regret 0.0030 (rec 0.0030), acq 1.2 s, fit 36.7 s
+  eifn/pending seed 31 batch 2: regret 0.0030 (rec 0.0030), acq 0.6 s, fit 30.1 s

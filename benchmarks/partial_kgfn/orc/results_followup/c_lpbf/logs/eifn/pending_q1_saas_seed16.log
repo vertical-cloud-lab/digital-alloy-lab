@@ -1,0 +1,2 @@
+  lpbf eifn/pending seed 16 batch 1: regret 0.0181 (rec 0.0616), acq 11.6 s, fit 71.8 s
+  lpbf eifn/pending seed 16 batch 2: regret 0.0181 (rec 0.0616), acq 15.1 s, fit 73.4 s
