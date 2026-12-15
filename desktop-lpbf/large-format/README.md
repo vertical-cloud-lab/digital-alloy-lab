@@ -36,10 +36,11 @@ real builds only for scale.
     most 1 µm (0.6 µm, 1σ) even at the leveler's 100 mm/s. Measuring each strip before lasing adds 1-2 % when the
     profilometer runs ahead of the heads. A light enclosure with recirculating shrouds holds the argon at about $8,000
     per 100 h of build (estimate). The enclosure has to hold the oxygen too: in a 2D CFD the shroud's jet draws
-    enclosure gas in under its leading skirt, so 15-37 % of the gas at the powder comes from the enclosure. A 3 mm
-    skirt gap, a 1.5 times faster jet and a clean purge of a tenth of its flow cut that to 0.3-0.6 % and hold PR 397's
-    2.5 m/s cross-flow over 87-88 % of the strip (two mesh levels). That purge needs 40 m³/h of clean gas for 8 heads,
-    from a purifier on the enclosure (not sized) or about $63,500 per 100 h as fresh argon (section 7.1).
+    enclosure gas in under its leading skirt, so 15-37 % of the gas at the powder comes from the enclosure (standard
+    mesh; finer meshes give about a third less). A 3 mm skirt gap, a 1.5 times faster jet and a clean purge of a tenth
+    of its flow cut that to 0.3-0.6 % and hold PR 397's 2.5 m/s cross-flow over 87-88 % of the strip (two mesh
+    levels). That purge needs 40 m³/h of clean gas for 8 heads, from a purifier on the enclosure (not sized) or about
+    $63,500 per 100 h as fresh argon (section 7.1).
   - **Against a fixed array:** with a full bed and 8 heads, the gantry builds 1-2 m nozzles in about the time a 16-36
     laser array takes (82 against 87 h, 301 against 279 h), with 2-4.5 times fewer lasers, and it is 1.5-1.6 times
     slower on rings. Dosing inside printed walls cuts the powder in the machine 13-34 times, but the walls are lased
