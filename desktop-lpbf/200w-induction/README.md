@@ -1542,8 +1542,8 @@ for.
 **Not done**
 - **No experiment.** Nothing was cast, atomized or lased. Every powder yield is a published one moved to 40 kHz, and
   every pool size is a model calibrated on AlSi10Mg.
-- **AMAZEMET wasn't asked** whether the induction module may be run without atomizing, or how to stop a pour. Ask in
-  writing before any casting run (§4, §8).
+- **AMAZEMET wasn't asked** whether the induction module may be run without atomizing, whether its ingot-casting
+  option can be fitted to the lab's unit, or how to stop a pour. Ask in writing before any casting run (§4, §8).
 - **The crucible wasn't measured.** Its bore, wall and rod are scaled from a drawing. The casting model's wall and
   base thicknesses are estimates.
 - **The lab's aluminum yield is unknown,** since no aluminum run has been weighed. Whether the O₂ readings were a leak
@@ -1566,5 +1566,7 @@ for.
   - BYU's ICP-MS wasn't asked about digesting aluminum;
   - access to the polishing lab and micro-hardness indenter wasn't checked;
   - no vendor quotes were taken.
-- **The new trajectories keep published author and inventor lists.** That includes AMAZEMET staff, as earlier
-  trajectories on `main` do. This README names none of them. Say if the trajectories should be redacted too.
+- **The new trajectories keep published author and inventor lists.** `answer.md`, `references.txt` and
+  `task_verbose.json` of both new runs, and `artifact-00.md` of `ua-al-powder-yield`, name the authors of
+  AMAZEMET-authored papers, whose co-authors include AMAZEMET's trainer. Earlier trajectories on `main` name AMAZEMET
+  staff the same way. This README names none of them. Say if the trajectories should be redacted too.

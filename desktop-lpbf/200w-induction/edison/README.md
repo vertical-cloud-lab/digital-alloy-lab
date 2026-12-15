@@ -63,8 +63,10 @@ wall those sites set up against AI crawlers, and others behind Cloudflare checks
 
 **Redaction.** The trajectories quote paper text, including corresponding authors' e-mail addresses. Those were
 replaced with `[email removed]` before commit (inside JSON strings, so the files still parse). They keep the
-papers' and patents' author and inventor lists as Edison returned them, which include AMAZEMET staff, as earlier
-trajectories on `main` do. The main README doesn't name AMAZEMET's staff.
+papers' and patents' author and inventor lists as Edison returned them. In the two runs of this round, `answer.md`,
+`references.txt` and `task_verbose.json` (and `artifact-00.md` of `ua-al-powder-yield`) name the authors of
+AMAZEMET-authored papers, whose co-authors include AMAZEMET's trainer, as earlier trajectories on `main` name AMAZEMET
+staff. The main README doesn't name AMAZEMET's staff.
 
 **Rerun.** From the repo root, with `EDISON_PLATFORM_API_KEY` set:
 
