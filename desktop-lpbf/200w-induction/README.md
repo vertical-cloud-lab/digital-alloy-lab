@@ -828,10 +828,10 @@ Add the hot block, $740–1,500, from week 2.
 **Throughput (estimate).** About two compositions a week for one half-time student once the steps are routine, at
 20–40 g of metal each (two buttons). A cast takes about 45 min to 3 h, mostly pumping, which can run while the student
 polishes: the furnace's anneal logs record pump-downs of 7–20 min before an argon backfill in three runs and 55 min to
-2.6 h in three others (IFrun055–IFrun060;
+2.7 h in three others (IFrun055–IFrun060;
 [IFrun060](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun041-060/IFrun060_Ni4N5_056,057_1200C_12h.txt),
 [IFrun059](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun041-060/IFrun059_Ni4N5_053,054_1200C_12h.txt)).
-The rest is short in the model: 1.5–5 min to reach 750 °C at 600–300 W absorbed, the 3–5 min hold, 9 s to freeze on
+The rest is short in the model: 1.4–4.6 min to reach 750 °C at 600–300 W absorbed, the 3–5 min hold, 9 s to freeze on
 the chill, and at most 11 min to cool to 100 °C ([`out/furnace_casting.json`](out/furnace_casting.json)). Sectioning,
 blasting, lasing at three plate temperatures, calorimetry and metallography add about a day per composition when
 samples are batched. A build on Utah's machine would need about 1 kg of powder per composition instead (§5.6).
@@ -942,7 +942,7 @@ Hyer printed and cracked), the paper's abstract and Edison's extracted text deci
 - A 400 W open-architecture LPBF machine with induction preheat that the lab already plans to use, at the University
   of Utah, as a way to lase buttons before the station exists (§5.6).
 - A throughput estimate for the screen, about two compositions a week for a half-time student, from the furnace's own
-  anneal logs (pump-downs of 7 min to 2.6 h before a backfill) and the casting model (§6).
+  anneal logs (pump-downs of 7 min to 2.7 h before a backfill) and the casting model (§6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
 
 **Not done**
