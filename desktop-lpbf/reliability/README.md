@@ -919,7 +919,9 @@ answer, reference list and full trajectory:
   as in year one, with commissioning counted as up to half a year of growth or none. The first year's design
   faults and learning dominate FT-1's result.
 - **Prices marked "estimate" were not quoted.** The O₂ cell, span gas, transducers, changeover manifold,
-  the safety relay and the made parts need real quotes.
+  the safety relay and the made parts need real quotes. The back-reflection analysis's hardware changes
+  (thermocouples on the collimator and the head entrance, a V-coated slide tilted or wedged 1-2°) are not
+  priced at all.
 - **Some papers were read only through Edison.** Moser et al. 2024, Binder et al. 2020, Redlich et al. 2026,
   Martinez-Marquez et al. 2020, the Stittgen & Schleifenbaum studies, the Additive Industries theses and Owens
   & de Weck 2016 sit behind bot checks or paywalls, which we did not try to get around. The seventh task's
