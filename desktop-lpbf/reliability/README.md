@@ -19,14 +19,14 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
 | [`img/`](img/) | the two plots below |
-| [`edison/`](edison/) | four Edison literature tasks: queries, answers, references, artifacts and trajectories |
+| [`edison/`](edison/) | five Edison literature tasks: queries, answers, references, artifacts and trajectories |
 
 ## Short answer
 
-1. **Nobody publishes how often LPBF machines are down.** Four Edison literature reviews and our own
+1. **Nobody publishes how often LPBF machines are down.** Five Edison literature reviews and our own
    searches found no fleet MTBF, MTTR or measured uptime from any maker, survey, insurer or fleet operator.
    What exists: makers' commitments under premium service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one
-   single-site figure (98.6 % technical availability on one EOS M 290), and cost-model assumptions (57-90 %
+   single-site figure (98.6 % technical availability on one EOS M 290), and cost-model assumptions (57-95 %
    utilization).
 2. **The makers' figures use the maker's clock.** EOS's 95 % counts only the core machine. The clock starts
    when EOS receives the fault report. Planned maintenance comes out of the base, and peripherals,
@@ -102,27 +102,44 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | Uptime ≥ 85 % guaranteed; > 90 % claimed for the installed base | uptime | SLM 280, 280 PS, 500 and NXG under a five-year service and powder contract | [Engineering.com, 2024-11-18](https://www.engineering.com/nikon-slm-solutions-introduces-new-plan-for-new-and-existing-machines/) |
 | 95 % availability, 75-80 % utilization | energy-sector customers, from a consultancy's report | not stated | AMPOWER 2025, via [3D Printing Industry](https://3dprintingindustry.com/news/2025-ampower-report-launched-exclusive-insights-and-discount-code-237388/) |
 | 98.6 % technical availability | one EOS M 290, the capacity in a production-logistics model; not a utilization (Edison's reading of the paper) | | [Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006) |
+| 0.667 productive hours per working hour, over 330 days and 186 builds | throughput of the same EOS M 290 at GKN Additive, from the machine's logs; not availability | the authors place the machine in the "underload area" of its operating curve, where output is lost for want of queued work | [Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006), via [Edison](edison/service-terms/answer.md) |
+| One or two major maintenance procedures a year; EBM machines about 50 % more downtime and preventive maintenance than laser machines | maintenance and extended-warranty agreements at medical-implant makers and university groups | a survey of three firms and three university groups; no absolute downtime | [Martinez-Marquez et al. 2020](https://doi.org/10.1002/eng2.12113), via [Edison](edison/service-terms/answer.md) |
+| Parts for periodic maintenance out of stock in 50 % of cases | Additive Industries' MetalFAB field service | a 2023 TU/e master's thesis at the maker; the downtime that followed wasn't measured | via [Edison](edison/service-terms/answer.md) |
 | Over 75 % of service tickets resolved without a visit | EOS service; mechanical repairs and part swaps still need a technician on site | vendor claim | [EOS, 2026](https://www.eos.info/content/blog/2026/the-power-of-remote-support-in-am) |
 | Remote response as fast as 2 h, on site in 2 business days | Desktop Metal's DM Care targets | vendor claim | [Desktop Metal](https://www.desktopmetal.com/products/dmcare) |
 | Laser calibration every six months, suggested | 3D Systems DMP service | vendor practice | [Metal AM](https://www.metal-am.com/articles/enhancing-quality-and-reliability-in-metal-additive-manufacturing-the-role-of-laser-calibration/) |
 | Service contracts $10,000-50,000 a year | metal AM machines in general | estimate | Caroli 2025, a thesis, via [Edison](edison/availability-numbers/answer.md) |
 | Typical metal AM "system efficiency" 35-45 % | a vendor's own metric (Magnitude Innovations) | vendor claim | [Metal AM](https://www.metal-am.com/articles/facing-obstacles-to-profitability-in-metal-am-3d-printing-an-operational-excellence-perspective/) |
 
+A fifth Edison review looked for the same terms from Renishaw, Trumpf, Colibrium Additive, 3D Systems,
+Additive Industries, Farsoon, BLT, Eplus3D, Velo3D, AddUp, Xact Metal, One Click Metal, Aconity3D, Sisma, DMG Mori
+and Prima Additive and found none published: no uptime guarantee, response time or parts commitment. Velo3D's
+SEC filings give its service revenue and costs, but no failure rates
+([`service-terms/`](edison/service-terms/answer.md)).
+
 EOS puts it plainly: availability "is not a system feature, but a service feature which needs certain
 pre-conditions to be established". The makers' numbers tell you what a machine does with a resident engineer,
 parts within two days and trained staff. They don't tell you what a shared university machine does.
 
-### 1.2 Cost models assume 57-90 %
+### 1.2 Cost models assume 57-95 %
 
 Cost models need an uptime, so they assume one. Hopkinson & Dickens (2003) assumed 90 %, which later reviews
 call too high ([Zinzombe et al. 2025](https://doi.org/10.7166/36-3-3320)). Ruffo et al. (2006) used 57 %
 utilization, and a metal LPBF model by [Parenti et al. (2023)](https://doi.org/10.1007/s40964-023-00442-7)
-used 5,400 hours a year, 62 % of calendar hours. Per build, Crean (2017) allowed 8 hours without printing on
-an EOS M 290 (set-up, heating, cooling and removal). An ORNL study estimated 4 hours of preparation and 7 after
-a build ([ORNL, 2021](https://doi.org/10.2172/1778076)). The only published OEE we found is for polymer
-laser sintering, 16-35 %, and it comes from a simulation ([Basak et al. 2022](https://doi.org/10.1016/j.addma.2022.102904)). All of these are
-assumptions about utilization, not measured downtime
-([`edison/availability-numbers/`](edison/availability-numbers/answer.md)).
+used 5,400 hours a year, 62 % of calendar hours. [Calcedo et al. (2025)](https://doi.org/10.3390/ma18225242)
+assumed 95 % uptime ([Edison](edison/service-terms/answer.md)). Per build, Crean (2017) allowed 8 hours
+without printing on an EOS M 290 (set-up, heating, cooling and removal). An ORNL study estimated 4 hours of
+preparation and 7 after a build, heat treatment included ([ORNL, 2021](https://doi.org/10.2172/1778076)). The only published OEE we
+found is for polymer laser sintering, 16-35 %, and it comes from a simulation ([Basak et al.
+2022](https://doi.org/10.1016/j.addma.2022.102904)). All of these are assumptions about utilization, not
+measured downtime ([`edison/availability-numbers/`](edison/availability-numbers/answer.md)).
+
+The one shop-floor measurement we found is of throughput, not downtime. By its own logs, an EOS M 290 at GKN
+Additive built for 0.667 of every working hour over 330 days and 186 builds, and the authors place it in the
+"underload area", where output is lost for want of queued work. A simulation of four EOS machines there,
+validated against the logs with machine failures left out, lost 15 % of its output when one shift was staffed
+instead of three ([Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006),
+[2021](https://doi.org/10.1007/s11740-020-00998-1), via [Edison](edison/service-terms/answer.md)).
 
 ### 1.3 Failed builds, kept apart
 
@@ -257,7 +274,9 @@ state a duration, and none gives a repair time with its waits. What they show:
 
   Among LPBF makers:
   - Velo3D's customer service "just couldn't keep up" in 2023, before its 2024 crisis
-    ([3DPrint.com](https://3dprint.com/304839/3d-printing-financials-velo3d-navigates-q3-challenges-secures-key-european-manufacturing-partner/));
+    ([3DPrint.com](https://3dprint.com/304839/3d-printing-financials-velo3d-navigates-q3-challenges-secures-key-european-manufacturing-partner/)).
+    That year its support services cost $8.0 million against $6.8 million of revenue
+    ([SEC filings](https://www.sec.gov/edgar/browse/?CIK=1825079), via [Edison](edison/service-terms/answer.md));
   - Trumpf sold its AM business, now ATLIX;
   - Coherent's Creator went out of production;
   - EOS stopped all business with Russian customers in 2022.
@@ -405,6 +424,13 @@ again for a part. EOS's own conditions for 95 % are exactly what removes those w
 resident, parts within 48 h, staff trained by EOS. In the model, a premium contract cuts the waiting from 62
 working days a year to 29 without changing any machine's failure rate. The rest of the gap to the maker's figure is
 definitions: the filter, cleaning, operators and peripherals don't count against the maker.
+
+Makers' engineers count the wait when they work it out for themselves. A TU/e thesis that set up the first
+maintenance program for Additive Industries' MetalFAB1 (2016) defines availability as
+A = MTTF / (MTTF + MTTS + MTTR), where MTTS, the mean time to support, runs from the fault report to the start of
+the repair, and it names waits for parts and technicians as causes of downtime alongside failed components. A
+later thesis there (2023) found the parts needed at periodic-maintenance visits out of stock in half of the
+cases ([`service-terms/`](edison/service-terms/answer.md)).
 
 ## 3. What it means for FT-1
 
@@ -683,6 +709,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | DSS23 | [Dust Safety Science](https://dustsafetyscience.com/?p=16940): the 2023 deflagrations at a Shanghai LPBF machine maker during a dust-collector filter swap |
 | ED-CR | Edison's component-reliability review, [`edison/component-reliability/answer.md`](edison/component-reliability/answer.md): ISO 13849-1 default values, an INL review of repair times ([doi:10.2172/1057703](https://doi.org/10.2172/1057703)), an oxygen-analyzer maker's cell-life figures (vendor claims), SSD field studies ([Schroeder et al. 2017](https://doi.org/10.1109/jproc.2017.2735969)) and a NASA JPL guideline on Raspberry Pi SD cards |
 | ED-FM | Edison's failure-mechanisms review, [`edison/failure-mechanisms/answer.md`](edison/failure-mechanisms/answer.md); its repair times are planning allowances, i.e. estimates |
+| ED-ST | Edison's review of service terms, small machines, insurers and fleets, [`edison/service-terms/answer.md`](edison/service-terms/answer.md): Martinez-Marquez et al. 2020 ([doi:10.1002/eng2.12113](https://doi.org/10.1002/eng2.12113)), a survey; Stittgen & Schleifenbaum 2021 ([doi:10.1007/s11740-020-00998-1](https://doi.org/10.1007/s11740-020-00998-1)), a simulation validated on GKN Additive's logs |
 | EOS-REMOTE | [EOS, The power of remote support in AM (2026)](https://www.eos.info/content/blog/2026/the-power-of-remote-support-in-am) |
 | EOS-WP | [EOS white paper, Operational availability (status 09/2021)](https://www.eos.info/04_consulting_service_software/service/_pdf-service/eos_service_whitepaper_operational-availability_en.pdf) |
 | FT-3.2, FT-3.3, FT-3.4, FT-3.5, FT-3.7, FT-3.11 | [`../fast-track/README.md`](../fast-track/README.md), the section of that number |
@@ -707,7 +734,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | PADT17 | [PADT, Installing a metal 3D printer, part 5: housekeeping (2017)](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/) |
 | PAUZON21 | [Pauzon et al. 2021, Control of residual oxygen during LPBF of Ti-6Al-4V](https://doi.org/10.1016/j.addma.2020.101765) |
 
-The other sources are linked where they are used, and in `causes.csv`. The four Edison tasks, each with its
+The other sources are linked where they are used, and in `causes.csv`. The five Edison tasks, each with its
 answer, reference list and full trajectory:
 
 - [`availability-numbers/`](edison/availability-numbers/answer.md): availability, MTBF, MTTR, OEE and build
@@ -716,7 +743,9 @@ answer, reference list and full trajectory:
 - [`design-for-uptime/`](edison/design-for-uptime/answer.md): what makers changed to cut downtime, small
   machines, and pausing and resuming a build (§3.5);
 - [`component-reliability/`](edison/component-reliability/answer.md): published reliability figures for FT-1's
-  components (§5).
+  components (§5);
+- [`service-terms/`](edison/service-terms/answer.md): other makers' service terms, small machines' downtime,
+  insurer and fleet data (§1.1, §1.2, §2.2).
 
 ## 7. Done and not done
 
@@ -734,7 +763,7 @@ answer, reference list and full trajectory:
 - 38 first-hand reports of outages, failed builds, fires, lab-built machines' design faults and makers that
   failed ([`anecdotes.csv`](anecdotes.csv), §1.5). A sub-agent checked each quote against its page; 13 were
   re-read in the main session (`checked_by_hand`).
-- Four Edison literature tasks, fetched and committed with their trajectories.
+- Five Edison literature tasks, fetched and committed with their trajectories.
 - An independent review of this folder (no errors in the model code; 16 overstated or inconsistent statements,
   all corrected) and a check of all 150 links on 2026-12-15: 135 open, and the rest are publisher bot checks
   or pages already marked blocked in `facilities.csv`.
@@ -742,7 +771,8 @@ answer, reference list and full trajectory:
 **Not done**
 
 - **No measured downtime for any machine.** Every rate in the model is an estimate or a vendor figure. No
-  fleet, survey or insurer data were found; the one insurer claim (HSB Canada) is for a printer with a print
+  fleet, survey or insurer data were found, and a fifth Edison review found no published service terms from 16
+  other makers; the one insurer claim (HSB Canada) is for a printer with a print
   head. Edison's review notes that the America Makes standardization
   roadmap calls for reliability and prognosis standards for AM equipment but gives no data. The Wohlers
   Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up. A LEGO Group talk
@@ -753,7 +783,9 @@ answer, reference list and full trajectory:
   threads, two Additive Manufacturing Media articles, The Plainsman and a CTE article. The rest showed a bot
   check, a 403 or a maintenance page, and we stopped there: a TU/e thesis on condition-based maintenance at an
   AM company, two Australian equipment pages, a DoD Inspector General report and an Air Force thesis. Other
-  pages that blocked the runner are listed as blocked in `facilities.csv`.
+  pages that blocked the runner are listed as blocked in `facilities.csv`. Edison's fifth review later found a
+  TU/e thesis on condition-based maintenance at Additive Industries, but its numbers are made up for
+  confidentiality.
 - **No change made to FT-1's design files.** The changes are proposals in `causes.csv`, for Sterling to
   accept or reject.
 - **No second-year model:** the first year's design faults and learning dominate FT-1's result.
