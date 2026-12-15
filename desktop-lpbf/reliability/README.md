@@ -802,14 +802,14 @@ answer, reference list and full trajectory:
 - **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO).
 - **No makers' service bulletins.** Makers send them to customers, and we didn't search for public ones before
   the search allowance ran out. Safety notices and incident reports (§1.5, §2.1) stand in for them.
-- **Few forum reports.** Reddit couldn't be fetched, and LinkedIn wasn't tried. We read 11 pages that had
+- **Few forum reports.** Reddit couldn't be fetched, and LinkedIn wasn't tried. We tried 14 pages that had
   blocked the runner through an SSH tunnel to a lab Pi. Six of them could be read: two Practical Machinist
   threads, two Additive Manufacturing Media articles, The Plainsman and a CTE article. The rest showed a bot
   check, a 403 or a maintenance page, and we stopped there: a TU/e thesis on condition-based maintenance at an
-  AM company, two Australian equipment pages, a DoD Inspector General report and an Air Force thesis. Other
-  pages that blocked the runner are listed as blocked in `facilities.csv`. Edison's fifth review later found a
-  TU/e thesis on condition-based maintenance at Additive Industries, but its numbers are made up for
-  confidentiality.
+  AM company, two Australian equipment pages, a DoD Inspector General report, an Air Force thesis, and three
+  papers cited here through Edison (at APS, Wiley and Springer). Other pages that blocked the runner are
+  listed as blocked in `facilities.csv`. Edison's fifth review later found a TU/e thesis on condition-based
+  maintenance at Additive Industries, but its numbers are made up for confidentiality.
 - **No change made to FT-1's design files.** The changes are proposals in `causes.csv`, for Sterling to
   accept or reject.
 - **No second-year model:** the first year's design faults and learning dominate FT-1's result.
