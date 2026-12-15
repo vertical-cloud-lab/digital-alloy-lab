@@ -16,7 +16,7 @@ P1,Piston or platform jam,0.6,1.4,A spare plate and well block made with the fir
 C1,Chiller and cooling water,0.6,0.8,"A flow switch and supply and return temperatures logged; Facilities' outage notices go to the operator; a spare pump, or a second used chiller. ftctl holds the build after the stop (argon on, plate hot, the layer recorded) and resumes it once the fault is cleared.",300,2900
 L3,Interlock trips and faults,0.5,2.0,"ftctl reads every contact of the chain before it arms emission and names the open one; a spare tongue switch and safety relay on the shelf. ftctl holds the build after the stop (argon on, plate hot, the layer recorded) and resumes it once the fault is cleared.",311,411
 H1,"Powder handling: sieving, drying, loading",0.5,0.6,"Keep two or three dried, sealed lots ready; log room humidity and each lot's time in air; a spare sieve screen.",150,450
-X3,Planned maintenance and calibration,0.4,0.0,"Script the checks in ftctl's commissioning module so each takes minutes, not hours.",0,0
+X3,Planned maintenance and calibration,0.4,0.0,"Script the checks in ftctl's commissioning module, so a monthly session takes about 2 h (the maintenance plan's times) and logs its results; add the plan's two six-monthly checks.",0,0
 H2,Short feeds and dosing,0.4,3.3,Calibrate the dose for every lot; check each spread for bare patches in the layer camera; a spare hopper.,80,200
 P2,Plate heater or thermocouple,0.4,0.4,Strain relief and a service loop for the leads; spare cartridges and thermocouples.,70,120
 R1,Blade wear,0.2,1.2,Cut the cord from stock and swap it at every turnaround; check each spread in the layer camera.,20,50

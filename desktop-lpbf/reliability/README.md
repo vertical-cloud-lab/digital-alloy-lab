@@ -19,34 +19,34 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
 | [`img/`](img/) | the two plots below |
-| [`edison/`](edison/) | eight Edison literature tasks: queries, answers, references, artifacts and trajectories |
+| [`edison/`](edison/) | eight literature tasks run on Edison, Edison Scientific's AI research service: queries, answers, references, artifacts and trajectories |
 
 ## Short answer
 
-1. **Nobody publishes how often LPBF machines are down.** Literature reviews by Edison, Edison Scientific's AI
-   research service (§6), and our own searches found no fleet MTBF or MTTR (mean time between failures, mean
-   time to repair) and no measured uptime from any maker, survey, insurer or fleet operator. What exists:
-   makers' commitments under premium service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one single-site figure
-   (98.6 % technical availability on one EOS M 290, which by its own logs built for two-thirds of its working
-   hours), and cost-model assumptions (57-95 % utilization).
+1. **Nobody publishes how often LPBF machines are down.** Edison's literature reviews (§6) and our own
+   searches found no fleet MTBF or MTTR (mean time between failures, mean time to repair) and no measured
+   uptime from any maker, survey, insurer or fleet operator. What exists: makers' commitments under premium
+   service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one single-site figure (98.6 % technical availability on
+   one EOS M 290, which by its own logs built for two-thirds of its working hours), and cost-model assumptions
+   (57-95 % utilization).
 2. **The makers' figures use the maker's clock.** EOS's 95 % counts only the core machine. The clock starts
    when EOS receives the fault report. Planned maintenance comes out of the base, and peripherals,
    cleaning, operator errors, the customer's own repairs, late reporting and failed builds are all left
    out. The commitment also needs a premium contract with an on-site or resident technician and parts
    within 48 h. On the user's clock, the model puts a commercial machine in a university lab on a standard
-   contract at **about 70 % available (P10-P90 58-81 %), about 75 working days down a year**. The same
+   contract at **about 69 % available (P10-P90 58-81 %), about 77 working days down a year**. The same
    machine scores 85 % on the maker's measure. With a premium contract it reaches 82 % on the user's clock
    and 95 % on the maker's, which matches EOS's commitment.
 3. **The cause is many small faults, and the waiting that follows each.** No single failure dominates. In the
-   model the largest causes on a commercial machine are filter loading and changes (9 working days a year), no
-   trained operator free (6), O₂ sensing (5), interlock trips (5) and planned maintenance (4), then powder
-   handling, leaks, controls, the scanner and the piston (about 4 each). By subsystem: gas 28 %, people 15 %,
-   laser 12 %, optics 11 %. **Of the 75 days, only 13 are hands-on work; 27 are spent waiting for a service
-   visit and 35 waiting for parts.** That is why a university machine seems always to be down: in the model, a
-   repair of a few hours typically turns into three to six weeks out of service when it needs both the maker's
-   engineer and a part that isn't in the building. Field records of CNC machine tools (1982) point the same
-   way: 63 % of their downtime per failure was non-active time, which the paper associates with waiting for
-   staff and parts (§2.2).
+   model the largest causes on a commercial machine are filter loading and changes (9 working days a year),
+   the maker's planned maintenance (6.5), no trained operator free (6), O₂ sensing (5) and interlock trips
+   (5), then powder handling, leaks, controls, the scanner and the piston (about 4 each). By subsystem: gas 28
+   %, people 17 %, laser 12 %, optics 10 %. **Of the 77 days, only 14 are hands-on work; 28 are spent waiting
+   for a service visit and 35 waiting for parts.** That is why a university machine seems always to be down:
+   in the model, a repair of a few hours typically turns into three to six weeks out of service when it needs
+   both the maker's engineer and a part that isn't in the building. Field records of CNC machine tools (1982)
+   point the same way: 63 % of their downtime per failure was non-active time, which the paper associates with
+   waiting for staff and parts (§2.2).
 4. **Failed builds are a separate number.** 10-20 % of builds fail in early production or R&D (an estimate,
    Caroli 2025), and distortion causes about 70 % of metal AM build failures (an estimate,
    [Metal AM 2019](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/)),
@@ -313,33 +313,33 @@ times are in [`model-inputs.csv`](model-inputs.csv), and mechanisms and sources 
 
 | Rank | Cause | Days a year (hands-on / waiting for service / waiting for parts) | With a premium contract | Fixed by | What fails, and why |
 |---:|---|---|---:|---|---|
-| 1 | Filter loading and changes (G1) | 9.0 (3.4 / 2.3 / 3.4) | 8.5 | trained user | Condensate loads the filter until the flow drops; reactive fines need inert or wet handling and passivation |
-| 2 | No trained operator free (X1) | 5.8 (0 / 5.8 / 0) | 0.8 | - | One or two people know the machine |
-| 3 | O₂ sensor drift or failure (G3) | 5.0 (0.3 / 1.1 / 3.6) | 1.4 | maker | Lambda probes read H₂ and hydrocarbons; electrochemical cells wear out |
-| 4 | Interlock trips and faults (L3) | 4.7 (0.5 / 2.5 / 1.7) | 1.9 | maker | Switch alignment, wear, wiring; every trip stops the build |
-| 5 | Planned maintenance and calibration (X3) | 4.4 (2.5 / 1.9 / 0) | 5.1 | maker | Laser calibration every six months, the maker's visits |
-| 6 | Powder handling (H1) | 4.2 (0.6 / 1.1 / 2.4) | 3.9 | user | Blinded or torn sieves, damp powder, conveyor jams |
+| 1 | Filter loading and changes (G1) | 8.9 (3.3 / 2.2 / 3.4) | 8.4 | trained user | Condensate loads the filter until the flow drops; reactive fines need inert or wet handling and passivation |
+| 2 | Planned maintenance and calibration (X3) | 6.5 (3.6 / 2.9 / 0) | 6.5 | maker | Laser calibration every six months, the maker's visits |
+| 3 | No trained operator free (X1) | 5.7 (0 / 5.7 / 0) | 0.8 | - | One or two people know the machine |
+| 4 | O₂ sensor drift or failure (G3) | 5.0 (0.3 / 1.1 / 3.6) | 1.4 | maker | Lambda probes read H₂ and hydrocarbons; electrochemical cells wear out |
+| 5 | Interlock trips and faults (L3) | 4.7 (0.5 / 2.5 / 1.7) | 1.9 | maker | Switch alignment, wear, wiring; every trip stops the build |
+| 6 | Powder handling (H1) | 4.2 (0.6 / 1.1 / 2.4) | 3.8 | user | Blinded or torn sieves, damp powder, conveyor jams |
 | 7 | Leaks, seals, failed purges (G4) | 4.1 (0.7 / 1.1 / 2.3) | 1.6 | maker | Gaskets take a set, fittings loosen, rod seals wear |
-| 8 | Controls, software, sensors (S1) | 4.1 (0.6 / 1.5 / 2.0) | 2.0 | maker | Software faults, failed sensors, lost links |
-| 9 | Galvo scanner and scan card (O3) | 3.9 (0.2 / 0.9 / 2.8) | 0.8 | maker | Thermal drift (53-68 µm in a build), failed galvos or boards |
-| 10 | Piston or platform jam (P1) | 3.9 (0.6 / 1.2 / 2.1) | 1.4 | maker | Fines get into seals, bearings and screws |
-| 11 | Chiller and cooling water (C1) | 3.3 (0.2 / 1.0 / 2.1) | 2.9 | user, chiller technician | Fouling, leaks, pumps; the laser trips on temperature |
-| 12 | Laser source failure (L1) | 2.9 (0.1 / 0.4 / 2.4) | 0.4 | maker | Pump diodes: early defects, slow degradation, facet damage |
+| 8 | Controls, software, sensors (S1) | 4.0 (0.6 / 1.4 / 2.0) | 2.0 | maker | Software faults, failed sensors, lost links |
+| 9 | Galvo scanner and scan card (O3) | 3.9 (0.2 / 0.8 / 2.8) | 0.8 | maker | Thermal drift (53-68 µm in a build), failed galvos or boards |
+| 10 | Piston or platform jam (P1) | 3.8 (0.6 / 1.2 / 2.1) | 1.4 | maker | Fines get into seals, bearings and screws |
+| 11 | Chiller and cooling water (C1) | 3.2 (0.2 / 1.0 / 2.1) | 2.9 | user, chiller technician | Fouling, leaks, pumps; the laser trips on temperature |
+| 12 | Laser source failure (L1) | 2.9 (0.1 / 0.4 / 2.3) | 0.4 | maker | Pump diodes: early defects, slow degradation, facet damage |
 | 13 | Window or f-theta damage (O2) | 2.2 (0.1 / 0.6 / 1.6) | 0.5 | user or maker | Burned-in deposits, cracking under a parked beam |
-| 14 | Window and cover-slide fouling (O1) | 2.0 (0.5 / 0.4 / 1.0) | 1.9 | user | Condensate film makes a thermal lens and moves the focus |
+| 14 | Window and cover-slide fouling (O1) | 1.9 (0.5 / 0.4 / 1.0) | 1.9 | user | Condensate film makes a thermal lens and moves the focus |
 | 15 | Crash damages the drive (R3) | 1.9 (0.1 / 0.6 / 1.2) | 0.5 | maker | A hard strike bends or jams the recoater |
 | 16 | Plate heater or thermocouple (P2) | 1.9 (0.1 / 0.5 / 1.3) | 0.5 | maker | Burned-out heaters, broken leads |
-| 17 | Licenses, IT and network (S2) | 1.8 (0.2 / 1.6 / 0) | 2.2 | maker, IT | Lapsed licenses, campus IT policy |
+| 17 | Licenses, IT and network (S2) | 1.8 (0.2 / 1.6 / 0) | 2.1 | maker, IT | Lapsed licenses, campus IT policy |
 | 18 | Blower or box fan (G2) | 1.8 (0.1 / 0.5 / 1.2) | 0.4 | maker | Bearings and seals, ingested fines |
-| 19 | Back reflection, fiber damage (L2) | 1.6 (0.1 / 0.3 / 1.2) | 0.2 | maker | Reflected light into the fiber and connectors |
+| 19 | Back reflection, fiber damage (L2) | 1.5 (0.1 / 0.3 / 1.2) | 0.2 | maker | Reflected light into the fiber and connectors |
 | 20 | Blade wear (R1) | 1.4 (0.5 / 0 / 0.9) | 1.7 | user | Nicks on spatter and edges streak each later layer |
-| 21 | Recoater crash, blade only (R2) | 1.4 (0.7 / 0 / 0.6) | 1.6 | user | Curl and swelling above the next layer |
+| 21 | Recoater crash, blade only (R2) | 1.3 (0.7 / 0 / 0.6) | 1.6 | user | Curl and swelling above the next layer |
 | 22 | Argon runs out (G5) | 1.3 (0.1 / 0 / 1.2) | 1.6 | user | A cylinder runs dry mid-build |
 | 23 | Safety lockout after an incident (X2) | 1.0 (0 / 1.0 / 0) | 1.2 | EHS (environmental health and safety), fire service | Filter fires, dust explosions, laser incidents |
 | 24 | Power interruptions (F1) | 0.6 (0.3 / 0.3 / 0) | 0.4 | user, Facilities | A sag or outage scraps the running build |
 | 25 | Room conditions (F2) | 0.5 (0.2 / 0.3 / 0) | 0.6 | Facilities | Temperature, humidity, compressed air |
 | 26 | Short feeds and dosing (H2) | 0.5 (0.3 / 0 / 0.2) | 0.6 | user | Too little powder per stroke |
-| | **All** | **75 (13 / 27 / 35)** | **45** | | |
+| | **All** | **77 (14 / 28 / 35)** | **46** | | |
 
 For people (X1) and safety lockouts (X2), "waiting for service" means waiting for a person or an authority.
 
@@ -434,8 +434,8 @@ the program left, until Auburn placed a graduate student with each
 The maker's service model creates the waits that its availability figure leaves out. A university machine on a
 standard contract reports a fault, waits for remote diagnosis, waits for an engineer's visit, and often waits
 again for a part. EOS's own conditions for 95 % are exactly what removes those waits: a technician on site or
-resident, parts within 48 h, staff trained by EOS. In the model, a premium contract cuts the waiting from 62
-working days a year to 29 without changing any machine's failure rate. The rest of the gap to the maker's
+resident, parts within 48 h, staff trained by EOS. In the model, a premium contract cuts the waiting from 63
+working days a year to 30 without changing any machine's failure rate. The rest of the gap to the maker's
 figure is definitions: the filter, cleaning, operators and peripherals don't count against the maker.
 
 A maker's own maintenance planning counts the wait. A TU/e master's thesis that set up the first maintenance
@@ -489,8 +489,8 @@ first year after commissioning: short coupon builds, 100-150 a year (an estimate
 Days are the model's mean working days down a year, FT-1 as designed → with all the changes. "Gain" is the
 change's effect on its own on FT-1's mean availability, in points. Prices over $1,000 are rounded to $500. The
 full text, with file references, is in [`causes.csv`](causes.csv). Events happen only while the machine runs
-(FT-1's planned checks, X3, follow the calendar instead), so a machine that is up more of the year meets more
-of them: that is why the room (F2) rises a little with the changes.
+(the planned checks and visits, X3, follow the calendar instead), so a machine that is up more of the year
+meets more of them: that is why the room (F2) rises a little with the changes.
 
 | Cause | Exposed? | What FT-1 does now | The change | Cost | Days | Gain |
 |---|---|---|---|---:|---|---:|
@@ -508,7 +508,7 @@ of them: that is why the room (F2) rises a little with the changes.
 | L2 Back reflection | Yes: up to 342 W could return on axis | Head 30 mm off axis; 50 W test; BACK_REFLECTION fault | Ask IPG about protection; a fiber tray; the spare laser | $50-100 | 3.3 → 0.5 | +0.7 |
 | X2 Safety lockout | Yes: Al condensate, a Class 4 laser in a Class 1 box | Safety kit; room O₂ monitor; HEPA as a fire hazard | Dust hazard analysis (NFPA 660), procedures, an incident plan agreed with EHS and the laser safety officer (LSO) | $0-500 | 3.7 → 1.4 | +0.7 |
 | P1 Piston jam | Yes: 0.1 mm gap in a heated well | Rope wiper, greased O-ring gland | A spare plate and well block; stage current logged; vacuum the gap each turnaround | $250-650 | 3.2 → 0.8 | +0.6 |
-| C1 Cooling | Yes: water-cooled laser and scan aperture | COOLING_FAULT | Flow and temperatures logged; Facilities' notices to the operator; a spare pump or chiller; hold and resume | $300-2,900 | 2.9 → 0.9 | +0.6 |
+| C1 Cooling | Yes: water-cooled laser and scan aperture | COOLING_FAULT | Flow and temperatures logged; Facilities' notices to the operator; a spare pump or chiller; hold and resume | $300-3,000 | 2.9 → 0.9 | +0.6 |
 | L3 Interlocks | Yes: new wiring, a sprung lid | Tongue switches, safety relay, thermostats | `ftctl` checks each contact at arm and names the open one; a spare switch and relay; hold and resume | $311-411 | 2.7 → 0.8 | +0.5 |
 | H1 Powder handling | Yes, all by hand | Vacuum-oven drying, glovebox loading | Dried, sealed lots ready; humidity and time in air logged; a spare screen | $150-450 | 2.7 → 1.2 | +0.5 |
 | X3 Planned checks | Yes | The commissioning ladder's checks, repeated by hand (about monthly, an estimate) | Script the checks in `ftctl`; add the plan's two six-monthly checks | software | 5.7 → 3.8 | +0.4 |
@@ -547,8 +547,8 @@ software, and the box is small enough to purge in minutes.
 | With spares on the shelf only | 74 % (66-82 %) | 65 | |
 | With monitoring, procedures and fixes only | 70 % (59-81 %) | 75 | |
 | With all the changes | 84 % (77-91 %) | 39 | 18 / 5 / 16 |
-| *For comparison: a commercial machine in a university lab* | *70 % (58-81 %)* | *75* | *13 / 27 / 35* |
-| *A commercial machine on a premium contract* | *82 % (74-89 %)* | *45* | *15 / 11 / 18* |
+| *For comparison: a commercial machine in a university lab* | *69 % (58-81 %)* | *77* | *14 / 28 / 35* |
+| *A commercial machine on a premium contract* | *82 % (73-89 %)* | *46* | *16 / 12 / 18* |
 
 For FT-1, the wait for service is a wait for a trained operator, EHS after an incident, Facilities (cooling,
 room air) or campus IT; no maker's engineer is involved.
@@ -589,7 +589,7 @@ proven itself, inside their own return windows.
 
 **Advantages**
 
-- **No vendor in the loop.** On a commercial machine in a university lab, 62 of the 75 days down are waiting.
+- **No vendor in the loop.** On a commercial machine in a university lab, 63 of the 77 days down are waiting.
   FT-1 never waits for a maker's engineer. It still waits for parts, a trained operator, EHS or Facilities,
   and spares on the shelf remove most of the wait for parts.
 - **No maker to lose.** Owners of Desktop Metal and ExOne machines went without parts or service while those
@@ -690,8 +690,10 @@ about 12 s. For each cause and scenario:
 - the event rate is lognormal between its P10 and P90 (our uncertainty about the rate), with Poisson events;
 - each event costs hands-on hours, plus a wait for a service visit with probability `p_service`, plus a wait
   for parts with probability `p_parts`, all lognormal;
-- events happen only while the machine runs, so availability is A = U / (U + D) over 250 working days. FT-1's
-  planned checks (X3) follow the calendar instead: with C days of them a year, A = (250 - C) / (250 + D);
+- events happen only while the machine runs, so availability is A = U / (U + D) over 250 working days. The
+  planned checks and the maker's visits (X3) follow the calendar instead: with C days of them a year,
+  A = (250 - C) / (250 + D), where D is the downtime the other causes generate in U = 250 days of running (a
+  check is assumed not to fall inside other downtime);
 - the maker's measure keeps only the causes the maker answers for, after planned maintenance (VDI 3423 as
   EOS uses it).
 
@@ -718,12 +720,13 @@ The change ranking swaps one cause's inputs at a time, with common random number
   structure, such as causes that cluster in time. One structural choice was checked: the model adds an event's
   two waits (the visit diagnoses the fault, then the part is ordered). If they overlapped instead, as when the
   fault is diagnosed in house and the part ordered before the visit, the commercial machine in a university
-  lab would be at 71 % instead of 70 %, and FT-1 would not change (`out/summary.md`). Most of the wait is for
+  lab would be at 71 % instead of 69 %, and FT-1 would not change (`out/summary.md`). Most of the wait is for
   the part, so ordering it early saves little; having it on the shelf is what counts.
 - First-year design faults (X4) are a pure estimate, and they dominate FT-1 with the changes.
-- The commercial scenarios count the maker's visits (X3) but not the user's own routine maintenance. NIST did
-  its M270's monthly items in 1-3 h on one Friday a month (NIST TN 1801). That would add 1.5-4.5 working days
-  a year, up to 2 points of availability. FT-1's monthly checks are counted in X3, by the calendar.
+- The commercial scenarios count the maker's visits (X3, by the calendar) but not the user's own routine
+  maintenance. NIST did its M270's monthly items in 1-3 h on one Friday a month (NIST TN 1801). That would add
+  1.5-4.5 working days a year, up to 2 points of availability. FT-1's monthly checks are counted in X3, by the
+  calendar.
 
 **Checks against component data.** A fourth Edison task looked for published reliability figures for FT-1's
 parts ([`edison/component-reliability/`](edison/component-reliability/answer.md)), and a sixth for first-year
@@ -763,8 +766,8 @@ aluminum condensate. What there is fits the estimates:
 
 | Mean availability | As estimated | Rates × 0.5 | Rates × 2 | Waits × 0.5 | Waits × 2 | Hands-on × 0.5 | Hands-on × 2 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Commercial, university lab | 70 % | 82 % | 54 % | 80 % | 57 % | 72 % | 66 % |
-| Commercial, premium contract | 82 % | 90 % | 70 % | 87 % | 74 % | 85 % | 77 % |
+| Commercial, university lab | 69 % | 82 % | 52 % | 79 % | 56 % | 71 % | 66 % |
+| Commercial, premium contract | 82 % | 90 % | 68 % | 87 % | 73 % | 84 % | 77 % |
 | FT-1 as designed | 59 % | 74 % | 41 % | 69 % | 45 % | 62 % | 53 % |
 | FT-1 with the changes | 84 % | 92 % | 73 % | 88 % | 78 % | 88 % | 79 % |
 
@@ -876,11 +879,11 @@ answer, reference list and full trajectory:
   the Additive Industries thesis (§1.1), and no measured downtime for any university instrument.
 - **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO).
 - **No makers' service bulletins.** Makers send them to customers. An eighth Edison review
-  ([`service-bulletins/`](edison/service-bulletins/answer.md)) searched literature and patent databases,
-  regulatory records, SEC filings and trade-press indices and found none in public: no service bulletin, field
-  notice, retrofit campaign or recall from any LPBF maker, and nothing indexed from component makers. The one
-  regulatory item is OSHA's 2014 workplace citations after the Woburn explosion, which are about the
-  workplace, not a defect in the machine. Safety notices and incident reports (§1.5, §2.1) stand in for them.
+  ([`service-bulletins/`](edison/service-bulletins/answer.md)) searched indexed literature, patents and
+  filings and found none: no service bulletin, field notice, retrofit campaign or recall from any LPBF maker,
+  and nothing indexed from component makers. The one regulatory item is OSHA's 2014 workplace citations after
+  the Woburn explosion, which are about the workplace, not a defect in the machine. Safety notices and
+  incident reports (§1.5, §2.1) stand in for them.
 - **Few forum reports.** Reddit couldn't be fetched, and LinkedIn wasn't tried. We tried 14 pages that had
   blocked the runner through an SSH tunnel to a lab Pi. Six of them could be read: two Practical Machinist
   threads, two Additive Manufacturing Media articles, The Plainsman and a CTE article. The rest showed a bot

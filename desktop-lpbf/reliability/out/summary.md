@@ -4,8 +4,8 @@
 
 | Scenario | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) | Builds lost to machine causes a year (mean) | The same per 250 days of running |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Commercial, university lab | 58 % | 70 % | 81 % | 70 % | 75 | 12.6 | 18.3 |
-| Commercial, premium contract | 74 % | 83 % | 89 % | 82 % | 45 | 14.9 | 18.3 |
+| Commercial, university lab | 58 % | 70 % | 81 % | 69 % | 77 | 12.5 | 18.3 |
+| Commercial, premium contract | 73 % | 83 % | 89 % | 82 % | 46 | 14.8 | 18.3 |
 | FT-1 as designed | 49 % | 59 % | 68 % | 59 % | 103 | 35.4 | 60.9 |
 | FT-1 with the changes | 77 % | 85 % | 91 % | 84 % | 39 | 20.0 | 23.8 |
 
@@ -16,32 +16,32 @@ On the maker's own measure (VDI 3423 as in EOS's white paper: only the causes th
 
 ## Commercial, university lab: downtime by cause
 
-Mean 75 working days a year: hands-on 13, waiting for a service visit 27, waiting for parts 35.
+Mean 77 working days a year: hands-on 14, waiting for a service visit 28, waiting for parts 35.
 
 | Rank | Cause | Events a year | Hands-on | Waiting for service | Waiting for parts | Total days | Share |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | G1 Filter loading and changes | 8.6 | 3.4 | 2.3 | 3.4 | 9.0 | 12 % |
-| 2 | X1 No trained operator free | 1.1 | 0.0 | 5.8 | 0.0 | 5.8 | 8 % |
-| 3 | G3 O2 sensor drift or failure | 1.1 | 0.3 | 1.1 | 3.6 | 5.0 | 7 % |
-| 4 | L3 Interlock trips and faults | 1.6 | 0.5 | 2.5 | 1.7 | 4.7 | 6 % |
-| 5 | X3 Planned maintenance and calibration | 1.3 | 2.5 | 1.9 | 0.0 | 4.4 | 6 % |
-| 6 | H1 Powder handling: sieving, drying, loading | 1.1 | 0.6 | 1.1 | 2.4 | 4.2 | 6 % |
+| 1 | G1 Filter loading and changes | 8.5 | 3.3 | 2.2 | 3.4 | 8.9 | 12 % |
+| 2 | X3 Planned maintenance and calibration | 1.9 | 3.6 | 2.9 | 0.0 | 6.5 | 8 % |
+| 3 | X1 No trained operator free | 1.1 | 0.0 | 5.7 | 0.0 | 5.7 | 7 % |
+| 4 | G3 O2 sensor drift or failure | 1.0 | 0.3 | 1.1 | 3.6 | 5.0 | 7 % |
+| 5 | L3 Interlock trips and faults | 1.6 | 0.5 | 2.5 | 1.7 | 4.7 | 6 % |
+| 6 | H1 Powder handling: sieving, drying, loading | 1.1 | 0.6 | 1.1 | 2.4 | 4.2 | 5 % |
 | 7 | G4 Leaks, seals and failed purges | 0.7 | 0.7 | 1.1 | 2.3 | 4.1 | 5 % |
-| 8 | S1 Controls, software and sensors | 2.2 | 0.6 | 1.5 | 2.0 | 4.1 | 5 % |
-| 9 | O3 Galvo scanner and scan card | 0.2 | 0.2 | 0.9 | 2.8 | 3.9 | 5 % |
-| 10 | P1 Piston or platform jam | 0.4 | 0.6 | 1.2 | 2.1 | 3.9 | 5 % |
-| 11 | C1 Chiller and cooling water | 0.4 | 0.2 | 1.0 | 2.1 | 3.3 | 4 % |
-| 12 | L1 Laser source failure | 0.1 | 0.1 | 0.4 | 2.4 | 2.9 | 4 % |
+| 8 | S1 Controls, software and sensors | 2.1 | 0.6 | 1.4 | 2.0 | 4.0 | 5 % |
+| 9 | O3 Galvo scanner and scan card | 0.2 | 0.2 | 0.8 | 2.8 | 3.9 | 5 % |
+| 10 | P1 Piston or platform jam | 0.4 | 0.6 | 1.2 | 2.1 | 3.8 | 5 % |
+| 11 | C1 Chiller and cooling water | 0.4 | 0.2 | 1.0 | 2.1 | 3.2 | 4 % |
+| 12 | L1 Laser source failure | 0.1 | 0.1 | 0.4 | 2.3 | 2.9 | 4 % |
 | 13 | O2 Window or f-theta lens damage | 0.2 | 0.1 | 0.6 | 1.6 | 2.2 | 3 % |
-| 14 | O1 Window and cover-slide fouling | 3.8 | 0.5 | 0.4 | 1.0 | 2.0 | 3 % |
+| 14 | O1 Window and cover-slide fouling | 3.7 | 0.5 | 0.4 | 1.0 | 1.9 | 3 % |
 | 15 | R3 Crash damages the drive | 0.1 | 0.1 | 0.6 | 1.2 | 1.9 | 3 % |
-| 16 | P2 Plate heater or thermocouple | 0.2 | 0.1 | 0.5 | 1.3 | 1.9 | 3 % |
+| 16 | P2 Plate heater or thermocouple | 0.2 | 0.1 | 0.5 | 1.3 | 1.9 | 2 % |
 | 17 | S2 Licenses, IT and network | 0.7 | 0.2 | 1.6 | 0.0 | 1.8 | 2 % |
 | 18 | G2 Blower or box fan | 0.1 | 0.1 | 0.5 | 1.2 | 1.8 | 2 % |
-| 19 | L2 Back reflection, fiber and collimator damage | 0.0 | 0.1 | 0.3 | 1.2 | 1.6 | 2 % |
-| 20 | R1 Blade wear | 5.7 | 0.5 | 0.0 | 0.9 | 1.4 | 2 % |
-| 21 | R2 Recoater crash (blade only) | 3.8 | 0.7 | 0.0 | 0.6 | 1.4 | 2 % |
-| 22 | G5 Argon runs out | 0.7 | 0.1 | 0.0 | 1.2 | 1.3 | 2 % |
+| 19 | L2 Back reflection, fiber and collimator damage | 0.0 | 0.1 | 0.3 | 1.2 | 1.5 | 2 % |
+| 20 | R1 Blade wear | 5.6 | 0.5 | 0.0 | 0.9 | 1.4 | 2 % |
+| 21 | R2 Recoater crash (blade only) | 3.7 | 0.7 | 0.0 | 0.6 | 1.3 | 2 % |
+| 22 | G5 Argon runs out | 0.6 | 0.1 | 0.0 | 1.2 | 1.3 | 2 % |
 | 23 | X2 Safety lockout after an incident | 0.0 | 0.0 | 1.0 | 0.0 | 1.0 | 1 % |
 | 24 | F1 Power interruptions | 1.1 | 0.3 | 0.3 | 0.0 | 0.6 | 1 % |
 | 25 | F2 Room temperature, humidity, compressed air | 0.4 | 0.2 | 0.3 | 0.0 | 0.5 | 1 % |
@@ -49,22 +49,22 @@ Mean 75 working days a year: hands-on 13, waiting for a service visit 27, waitin
 
 ## Commercial, premium contract: downtime by cause
 
-Mean 45 working days a year: hands-on 15, waiting for a service visit 11, waiting for parts 18.
+Mean 46 working days a year: hands-on 16, waiting for a service visit 12, waiting for parts 18.
 
 | Rank | Cause | Events a year | Hands-on | Waiting for service | Waiting for parts | Total days | Share |
 |---:|---|---:|---:|---:|---:|---:|---:|
-| 1 | G1 Filter loading and changes | 10.1 | 3.9 | 0.6 | 4.0 | 8.5 | 19 % |
-| 2 | X3 Planned maintenance and calibration | 1.5 | 2.9 | 2.2 | 0.0 | 5.1 | 11 % |
-| 3 | H1 Powder handling: sieving, drying, loading | 1.3 | 0.7 | 0.3 | 2.8 | 3.9 | 9 % |
-| 4 | C1 Chiller and cooling water | 0.4 | 0.3 | 0.3 | 2.4 | 2.9 | 7 % |
-| 5 | S2 Licenses, IT and network | 0.8 | 0.2 | 1.9 | 0.0 | 2.2 | 5 % |
-| 6 | S1 Controls, software and sensors | 2.6 | 0.7 | 0.7 | 0.5 | 2.0 | 4 % |
-| 7 | L3 Interlock trips and faults | 1.9 | 0.6 | 0.7 | 0.7 | 1.9 | 4 % |
+| 1 | G1 Filter loading and changes | 10.0 | 3.9 | 0.6 | 3.9 | 8.4 | 18 % |
+| 2 | X3 Planned maintenance and calibration | 1.9 | 3.6 | 2.9 | 0.0 | 6.5 | 14 % |
+| 3 | H1 Powder handling: sieving, drying, loading | 1.3 | 0.7 | 0.3 | 2.8 | 3.8 | 8 % |
+| 4 | C1 Chiller and cooling water | 0.4 | 0.3 | 0.2 | 2.4 | 2.9 | 6 % |
+| 5 | S2 Licenses, IT and network | 0.8 | 0.2 | 1.9 | 0.0 | 2.1 | 5 % |
+| 6 | S1 Controls, software and sensors | 2.5 | 0.7 | 0.7 | 0.5 | 2.0 | 4 % |
+| 7 | L3 Interlock trips and faults | 1.9 | 0.5 | 0.6 | 0.7 | 1.9 | 4 % |
 | 8 | O1 Window and cover-slide fouling | 4.4 | 0.6 | 0.1 | 1.2 | 1.9 | 4 % |
 | 9 | R1 Blade wear | 6.7 | 0.6 | 0.0 | 1.1 | 1.7 | 4 % |
-| 10 | R2 Recoater crash (blade only) | 4.4 | 0.9 | 0.0 | 0.7 | 1.6 | 4 % |
-| 11 | G4 Leaks, seals and failed purges | 0.8 | 0.8 | 0.3 | 0.5 | 1.6 | 4 % |
-| 12 | G5 Argon runs out | 0.8 | 0.1 | 0.0 | 1.5 | 1.6 | 4 % |
+| 10 | R2 Recoater crash (blade only) | 4.4 | 0.9 | 0.0 | 0.7 | 1.6 | 3 % |
+| 11 | G4 Leaks, seals and failed purges | 0.8 | 0.8 | 0.3 | 0.5 | 1.6 | 3 % |
+| 12 | G5 Argon runs out | 0.8 | 0.1 | 0.0 | 1.4 | 1.6 | 3 % |
 | 13 | P1 Piston or platform jam | 0.4 | 0.7 | 0.3 | 0.4 | 1.4 | 3 % |
 | 14 | G3 O2 sensor drift or failure | 1.3 | 0.4 | 0.3 | 0.7 | 1.4 | 3 % |
 | 15 | X2 Safety lockout after an incident | 0.0 | 0.0 | 1.2 | 0.0 | 1.2 | 3 % |
@@ -153,8 +153,8 @@ Mean availability with one kind of input multiplied for every cause at once.
 
 | Scenario | As estimated | rates × 0.5 | rates × 2 | waits × 0.5 | waits × 2 | hands-on × 0.5 | hands-on × 2 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Commercial, university lab | 70 % | 82 % | 54 % | 80 % | 57 % | 72 % | 66 % |
-| Commercial, premium contract | 82 % | 90 % | 70 % | 87 % | 74 % | 85 % | 77 % |
+| Commercial, university lab | 69 % | 82 % | 52 % | 79 % | 56 % | 71 % | 66 % |
+| Commercial, premium contract | 82 % | 90 % | 68 % | 87 % | 73 % | 84 % | 77 % |
 | FT-1 as designed | 59 % | 74 % | 41 % | 69 % | 45 % | 62 % | 53 % |
 | FT-1 with the changes | 84 % | 92 % | 73 % | 88 % | 78 % | 88 % | 79 % |
 
@@ -182,8 +182,8 @@ The model adds an event's two waits: a visit diagnoses the fault, then the part 
 
 | Scenario | Waits add (as modeled) | Waits overlap |
 |---|---:|---:|
-| Commercial, university lab | 70 % (75 d) | 71 % (72 d) |
-| Commercial, premium contract | 82 % (45 d) | 83 % (44 d) |
+| Commercial, university lab | 69 % (77 d) | 71 % (73 d) |
+| Commercial, premium contract | 82 % (46 d) | 82 % (45 d) |
 | FT-1 as designed | 59 % (103 d) | 59 % (103 d) |
 | FT-1 with the changes | 84 % (39 d) | 84 % (39 d) |
 
@@ -219,7 +219,7 @@ Each row applies one cause's changes to FT-1 as designed (mean availability 58.7
 | C1 Chiller and cooling water | +0.6 | +0.8 | A flow switch and supply and return temperatures logged; Facilities' outage notices go to the operator; a spare pump, or a second used chiller. ftctl holds the build after the stop (argon on, plate hot, the layer recorded) and resumes it once the fault is cleared. | $300–$3,000 |
 | L3 Interlock trips and faults | +0.5 | +2.0 | ftctl reads every contact of the chain before it arms emission and names the open one; a spare tongue switch and safety relay on the shelf. ftctl holds the build after the stop (argon on, plate hot, the layer recorded) and resumes it once the fault is cleared. | $311–$411 |
 | H1 Powder handling: sieving, drying, loading | +0.5 | +0.6 | Keep two or three dried, sealed lots ready; log room humidity and each lot's time in air; a spare sieve screen. | $150–$450 |
-| X3 Planned maintenance and calibration | +0.4 | +0.0 | Script the checks in ftctl's commissioning module so each takes minutes, not hours. | $0 |
+| X3 Planned maintenance and calibration | +0.4 | +0.0 | Script the checks in ftctl's commissioning module, so a monthly session takes about 2 h (the maintenance plan's times) and logs its results; add the plan's two six-monthly checks. | $0 |
 | H2 Short feeds and dosing | +0.4 | +3.3 | Calibrate the dose for every lot; check each spread for bare patches in the layer camera; a spare hopper. | $80–$200 |
 | P2 Plate heater or thermocouple | +0.4 | +0.4 | Strain relief and a service loop for the leads; spare cartridges and thermocouples. | $70–$120 |
 | R1 Blade wear | +0.2 | +1.2 | Cut the cord from stock and swap it at every turnaround; check each spread in the layer camera. | $20–$50 |
