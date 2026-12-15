@@ -89,21 +89,23 @@ life, so mark held builds and keep them out of fatigue tests unless the mark is 
 
 ## Filter change (when the pressure drop reaches its limit)
 
-The HEPA holds aluminum condensate: fine, oxide-poor particles that can ignite when they meet air. The
-change needs a written procedure agreed with EHS before the first aluminum build, as the design already
-says ([`analysis/argon/`](../fast-track/analysis/argon/README.md) §3.6 and §8). What the procedure has to
-settle:
+The HEPA holds aluminum condensate: fine, oxide-poor particles that can ignite when they meet air. The change
+needs a written procedure agreed with EHS (environmental health and safety) before the first aluminum build,
+as the design already says ([`analysis/argon/`](../fast-track/analysis/argon/README.md) §3.6 and §8). What the
+procedure has to settle:
 
 - **Two people, PPE, no ignition sources,** a Class D extinguisher or dry sand to hand, the work area
   cleared of other combustibles.
 - **Bag-out under argon:** the element leaves its housing into a bag or sealed can without being opened
   in air (the design plans this; a Velo3D patent, [US20230150204A1](https://patents.google.com/patent/US20230150204A1/en),
   encases each filter in a canister isolated from the outside air).
-- **Passivation or disposal:** slow, controlled oxidation, or immersion. Water on aluminum gives off
-  hydrogen. In 2023, at an LPBF machine maker in Shanghai, water sprayed on aluminum dust in a dust-collector
-  filter made hydrogen, and water poured on the hot filter set off a second deflagration; two people died
-  ([Dust Safety Science](https://dustsafetyscience.com/?p=16940)). EP2992942B1 floods its filter with
-  water, so the procedure must vent the hydrogen. Pick the method with EHS and the waste contractor.
+- **Passivation or disposal:** slow, controlled oxidation, or immersion. Water on aluminum gives off hydrogen.
+  In 2023, at an LPBF machine maker in Shanghai, water sprayed on aluminum dust in a dust-collector filter
+  made hydrogen, and water poured on the hot filter set off a second deflagration; two people died ([Dust
+  Safety Science](https://dustsafetyscience.com/?p=16940)). An SLM Solutions patent
+  ([EP2992942B1](https://patents.google.com/patent/EP2992942B1/en)) gives flooding the filter with water
+  before it is opened as the usual practice with combustible powder, so a procedure that does this must vent
+  the hydrogen. Pick the method with EHS and the waste contractor.
 - **Bonding and grounding** of the housing, the bag or can, and the person.
 
 Time: Edison's planning allowance is 1-4 h for the change, plus passivation from hours to overnight (an
@@ -153,13 +155,13 @@ filter waste.
 
 ## One-time changes that are not spares
 
-These are in `causes.csv` with the spares, at the same prices. With them, all the changes come to $9,000-24,000
-($8,942-23,757 before rounding).
+These are in `causes.csv` with the spares, at the same prices. With them, all the changes come to $9,500-24,000
+($9,642-23,757 before rounding).
 
 | Change | Cost | Causes |
 |---|---:|---|
-| UPS on the PC, Pi, stages, O₂ and heater control (the Eaton 5PX1500RTG2 drawn for PR 266's machine), and hold-and-resume in ftctl for interlock, cooling, argon, power and software stops | $1,138-2,707 | F1, L3, C1, G5, S1 |
-| Pressure transducers on the argon manifold, a pre-build gas check, an automatic changeover | $300-2,500 | G5 |
+| UPS on the PC, Pi, stages, O₂ and heater control (the Eaton 5PX1500RTG2 drawn for [PR 266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266)'s machine), and hold-and-resume in ftctl for interlock, cooling, argon, power and software stops | $1,138-2,707 | F1, L3, C1, G5, S1 |
+| Pressure transducers on the argon manifold, a pre-build gas check, an automatic changeover | $1,000-2,500 | G5 |
 | Pressure-drop gauge across the HEPA and a settling trap ahead of it | $175-400 | G1 |
 | Box-pressure transmitter for the pressure-decay check | $100-250 | G4 |
 | Cooling flow switch and supply and return temperatures; a spare pump or a second used chiller | $200-2,500 | C1 |
@@ -168,7 +170,7 @@ These are in `causes.csv` with the spares, at the same prices. With them, all th
 | Fiber tray holding a 200 mm bend | $50-100 | L2 |
 | Room temperature and humidity logger; sealed jars and desiccant for dried lots | $150-450 | F2, H1 |
 | Dust hazard analysis, procedures and an incident plan, agreed with EHS and the laser safety officer | $0-500, mostly staff time | X2 |
-| Stock and fasteners on hand, and shop time booked ahead, for first-year design faults | $500-1,500 (estimate) | X4 |
+| Spares of the made parts from the first batch, stock and fasteners on hand, and shop time booked ahead, for first-year design faults | $500-1,500 (estimate) | X4 |
 | Three trained operators and checklists in ftctl's arming sequence | 20-40 person-hours | X1 |
 | The checks above scripted in ftctl, and the recoater's stroke log and camera check | software | X3, S1, R2 |
 | The Pi's root file system read-only (an overlay), with logs written to the PC, so the SD card doesn't wear out; a cloned spare card | software, and a spare card in the spares | S1 |

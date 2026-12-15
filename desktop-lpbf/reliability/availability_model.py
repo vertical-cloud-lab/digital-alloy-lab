@@ -430,18 +430,19 @@ def plot(res, means, order, causes):
         ax.text(x + {"left": -0.6, "right": 0.6}[ha], len(rows) - 0.3, lab, va="bottom", ha=ha,
                 fontsize=7.5, color=ink2, linespacing=1.1)
     for i, (a, lab, maker) in enumerate(rows[::-1]):
-        p10, p50, p90 = (100 * q(a, p) for p in (10, 50, 90))
+        p10, p90 = (100 * q(a, p) for p in (10, 90))
+        mean = 100 * float(np.mean(a))
         ax.plot([p10, p90], [i, i], color=col, linewidth=2.2, solid_capstyle="round", zorder=2,
                 linestyle=(0, (3, 2)) if maker else "-")
-        ax.scatter([p50], [i], s=60, color=surface if maker else col, edgecolor=col, linewidth=2, zorder=3)
-        ax.text(min(p90, 99.5) + 1.0, i, f"{p50:.0f} % (P10–P90 {p10:.0f}–{p90:.0f} %)", va="center", fontsize=8,
+        ax.scatter([mean], [i], s=60, color=surface if maker else col, edgecolor=col, linewidth=2, zorder=3)
+        ax.text(min(p90, 99.5) + 1.0, i, f"{mean:.0f} % (P10–P90 {p10:.0f}–{p90:.0f} %)", va="center", fontsize=8,
                 color=ink, zorder=4, bbox=dict(facecolor=surface, edgecolor="none", pad=1.5))
     ax.set_yticks(range(len(rows)))
     ax.set_yticklabels([r[1] for r in rows[::-1]], fontsize=8.5)
     ax.set_xlim(30, 118)
     ax.set_ylim(-0.6, len(rows) + 0.75)
     ax.set_xticks(range(30, 101, 10))
-    ax.set_xlabel("Availability over the year, % of working days (dot: median; line: P10–P90)")
+    ax.set_xlabel("Availability over the year, % of working days (dot: mean; line: P10–P90)")
     ax.grid(axis="x", color=grid, linewidth=0.8)
     ax.set_axisbelow(True)
     for sp in ("top", "right", "left"):

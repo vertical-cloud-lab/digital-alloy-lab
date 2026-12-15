@@ -13,21 +13,22 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 |---|---|
 | `README.md` | this answer |
 | [`causes.csv`](causes.csv) | 27 causes, one per row: what fails and why, how often, the time to fix it, who fixes it, sources, FT-1's exposure, what FT-1 does now, the change and its cost |
-| [`facilities.csv`](facilities.csv) | 73 equipment and status pages from 53 universities and labs, read 2026-12-15 |
+| [`facilities.csv`](facilities.csv) | 73 equipment and status pages from 53 universities and labs, checked 2026-12-15; 64 could be read |
 | [`anecdotes.csv`](anecdotes.csv) | 38 first-hand reports: outages, failed builds, fires, lab-built machines' design faults, and makers that failed or ended support |
 | [`availability_model.py`](availability_model.py), [`model-inputs.csv`](model-inputs.csv) | the availability model and its inputs |
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
 | [`img/`](img/) | the two plots below |
-| [`edison/`](edison/) | seven Edison literature tasks: queries, answers, references, artifacts and trajectories |
+| [`edison/`](edison/) | eight Edison literature tasks: queries, answers, references, artifacts and trajectories |
 
 ## Short answer
 
 1. **Nobody publishes how often LPBF machines are down.** Edison's literature reviews (§6) and our own
-   searches found no fleet MTBF, MTTR or measured uptime from any maker, survey, insurer or fleet operator.
-   What exists: makers' commitments under premium service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one
-   single-site figure (98.6 % technical availability on one EOS M 290, which by its own logs built for
-   two-thirds of its working hours), and cost-model assumptions (57-95 % utilization).
+   searches found no fleet MTBF or MTTR (mean time between failures, mean time to repair) and no measured
+   uptime from any maker, survey, insurer or fleet operator. What exists: makers' commitments under premium
+   service contracts (EOS ≥ 95 %, Nikon SLM ≥ 85 %), one single-site figure (98.6 % technical availability on
+   one EOS M 290, which by its own logs built for two-thirds of its working hours), and cost-model assumptions
+   (57-95 % utilization).
 2. **The makers' figures use the maker's clock.** EOS's 95 % counts only the core machine. The clock starts
    when EOS receives the fault report. Planned maintenance comes out of the base, and peripherals,
    cleaning, operator errors, the customer's own repairs, late reporting and failed builds are all left
@@ -50,34 +51,36 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    [Metal AM 2019](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/)),
    often by curling into the recoater. On top of those, in the model, machine faults alone scrap about 18
    builds per 250 days of running.
-5. **University web pages can't measure this.** Of 73 equipment pages at 53 institutions, 62 show no status,
-   and the one live status page (Michigan Tech) says the machine is up. What is visible comes from news
-   items, student reports and a rate sheet:
+5. **University web pages can't measure this.** We found 73 equipment pages at 53 institutions and could read
+   64 of them. Of those 64, 54 show no status, and the one live status page (Michigan Tech) says the machine
+   is up. What is visible comes from news items, student reports, an equipment page and a rate sheet:
    - Northern Arizona: a donated Concept Laser Mlab whose plate alignment and condensate leak "were never
      resolved";
    - Florida: a "long-awaited" Renishaw AM-400 back after "required maintenance";
    - Texas A&M: a maintenance notice left up for seven years;
    - York College: four months from delivery to running while safety equipment was gathered;
    - Pitt: a $4,000 surcharge for each filter change.
-6. **FT-1 as designed would spend more of its first year down than a commercial machine: about 59 %
-   available (49-69 %), 101 working days down.** It would also stop more often (about 92 events a year in
-   the model, against 37), and nothing is on the shelf. The used laser, the 2003 scan head, the used scan card
-   and the used lens each have no spare, so a failure means finding, buying and shipping another one.
-   First-year design faults add about 15 days.
-7. **With the changes in `causes.csv`, FT-1 reaches about 85 % (77-91 %), 38 working days down,** better
-   than the commercial machine in a university lab. Spares on the shelf alone give 75 %; monitoring,
-   procedures and fixes alone give 71 %. All the changes cost $9,000-24,000. The spares are $6,000-12,000
-   of that, or $3,000-5,500 without a second laser, scan head and card.
-8. **The changes that raise availability most, each on its own:** a fresh cover slide every build (+1.7
-   points), a second used laser (+1.5), a second scan head and card (+1.4), spare made parts (+1.3), three
-   trained operators (+1.3), a spare O₂ cell with a sensor cross-check (+1.3), and a pressure-decay check at
-   every purge (+1.2). No one change does much on its own; together they add about 25 points.
-9. **A home-built machine's advantage is that nobody else is in the loop:** no wait for the maker's
-   engineer, no license, generic parts, no maker that can fail, and a small box that purges in 3-5 minutes,
-   so the window can be cleaned every build. Owners of Desktop Metal and ExOne machines went without parts
-   while those makers changed hands in 2025-26, and a Realizer 250 was written off when its DOS control PC
-   crashed (§1.5). **Its disadvantages:** first-year design faults, used parts of unknown history, no one to
-   call, and the lab carries the whole safety case for the filter, the laser and the dust.
+6. **FT-1 as designed would spend more of its first year down than a commercial machine: about 59 % available
+   (49-68 %), 103 working days down.** It would also stop more often (about 97 events a year in the model,
+   against 37), and nothing is on the shelf. The used laser, the 2003 scan head, the used scan card and the
+   used lens each have no spare, so a failure means finding, buying and shipping another one. First-year
+   design faults add about 15 days.
+7. **With the changes in `causes.csv`, FT-1 reaches about 84 % (77-91 %), 39 working days down,** better than
+   the commercial machine in a university lab. Spares on the shelf alone give 74 %, and monitoring, procedures
+   and fixes alone 70 %. All the changes cost $9,500-24,000. The plan's spares list is $6,000-12,000 of that,
+   or $3,000-5,500 without a second laser, scan head and card; the spares-only figure also counts a few
+   one-time items that shorten parts waits, such as made-part spares and a spare pump.
+8. **The changes that raise availability most, each on its own:** a fresh cover slide every build (+1.6
+   points), a second used laser (+1.4), a second scan head and card (+1.4), spare made parts and shop time
+   (+1.3), three trained operators (+1.3), a spare O₂ cell with a sensor cross-check (+1.2), and a
+   pressure-decay check at every purge (+1.2). No one change does much on its own; together they add about 25
+   points.
+9. **A home-built machine's advantage is that nobody else is in the loop:** no wait for the maker's engineer,
+   no license, generic parts, no maker that can fail, and a small box that purges in 3-5 minutes, so the
+   window's cover slide can be swapped every build. Owners of Desktop Metal and ExOne machines went without
+   parts while those makers changed hands in 2025-26, and a Realizer 250 was written off when its DOS control
+   PC crashed (§1.5). **Its disadvantages:** first-year design faults, used parts of unknown history, no one
+   to call, and the lab carries the whole safety case for the filter, the laser and the dust.
 10. **What the makers changed to cut downtime is mostly in patents and service contracts, and no one has
     published its effect on availability.** It includes:
     - filters that can be changed during a build (EOS) and a cyclone ahead of the filter (Renishaw);
@@ -128,11 +131,12 @@ Cost models need an uptime, so they assume one. Hopkinson & Dickens (2003) assum
 call too high ([Zinzombe et al. 2025](https://doi.org/10.7166/36-3-3320)). Ruffo et al. (2006) used 57 %
 utilization, and a metal LPBF model by [Parenti et al. (2023)](https://doi.org/10.1007/s40964-023-00442-7)
 used 5,400 hours a year, 62 % of calendar hours. [A CNR cost model (2025)](https://doi.org/10.3390/ma18225242)
-assumed 95 % uptime, following Yim et al. Per build, Crean (2017) allowed 8 hours
-without printing on an EOS M 290 (set-up, heating, cooling and removal). An ORNL study estimated 4 hours of
-preparation and 7 after a build, heat treatment included ([ORNL, 2021](https://doi.org/10.2172/1778076)). The
-only published OEE we found is for polymer laser sintering, 16-35 %, and it comes from a simulation ([Basak et
-al. 2022](https://doi.org/10.1016/j.addma.2022.102904)). All of these are assumptions about utilization, not
+assumed 95 % uptime, following Yim et al. Per build, Crean (2017) allowed 8 hours without printing on an EOS M
+290 (set-up, heating, cooling and removal). An ORNL study estimated 4 hours of preparation and 7 after a
+build, heat treatment included ([ORNL, 2021](https://doi.org/10.2172/1778076)). The only published OEE
+(overall equipment effectiveness: availability times performance times quality) we found is for polymer laser
+sintering, 16-35 %, and it comes from a simulation ([Basak et al.
+2022](https://doi.org/10.1016/j.addma.2022.102904)). All of these are assumptions about utilization, not
 measured downtime ([`edison/availability-numbers/`](edison/availability-numbers/answer.md)).
 
 The one shop-floor measurement we found is of throughput, not downtime. By its own logs, an EOS M 290 at GKN
@@ -164,7 +168,7 @@ The figures:
 
 The two meet in three places, all in the model:
 
-- a part that curls up can wreck the recoater, which counts as downtime (R2, R3);
+- a part that curls up can wreck the recoater, which counts as downtime (causes R2 and R3 in §2);
 - a machine fault scraps the build that was running;
 - on most machines a pause of more than about 5 minutes often spoils the part (Metal AM 2019), so a fault
   during a build counts as a lost build as well as downtime (`kills_build` in `model-inputs.csv`).
@@ -191,16 +195,19 @@ designed and 24 with the changes. FT-1's builds are short, so each one lost cost
 
 [`facilities.csv`](facilities.csv) holds 73 pages from 53 universities and labs in nine countries (43 pages in
 the US, 11 in the UK, 8 in Germany) for 14 LPBF makers (EOS 17 pages, Aconity 9, Renishaw 8, 3D Systems 7,
-Nikon SLM 6, Trumpf 5, Concept Laser or GE 5, and others). A sub-agent read each page on 2026-12-15; the Pitt
-and York College rows were rechecked by hand, and the others are as it read them.
+Nikon SLM 6, Trumpf 5, Concept Laser or GE 5, and others). A sub-agent read the pages on 2026-12-15; the Pitt,
+York College and Georgia Tech rows were rechecked by hand, and the others are as it read them. Eight pages
+blocked the runner and are known only from search-result snippets. Princeton's record sits behind a bot check,
+so its row comes from the thesis abstract.
 
 | What the page shows | Pages |
 |---|---:|
-| No status at all | 62 |
+| No status at all | 54 |
 | Up (a live status, two hand-edited "In Service" fields, one asset record last updated in 2019) | 4 |
 | Limited (a machine still in testing, a holiday closure, and one bound-metal printer's note on long queues, kept for contrast) | 3 |
-| Under maintenance | 2 |
-| Down | 2 |
+| Under maintenance, or just back from it | 2 |
+| Down (one of them Princeton's, from the abstract) | 2 |
+| Could not be read: known only from a search snippet | 8 |
 
 The pages that do say something:
 
@@ -226,12 +233,12 @@ The pages that do say something:
   ([page](https://www.engineering.pitt.edu/amrl/)).
 
 **How representative is it?** For uptime, not at all. The pages are equipment descriptions, not status boards:
-85 % of them say nothing about status, and the few fields that do are edited by hand and undated or years
-stale. A machine that is down for good tends to lose its page, so the sample leans toward machines that work,
-at well-funded US and UK facilities. No public booking system (iLab, FOM, PPMS, NEMO) or national-lab status
-page turned up. Every piece of downtime evidence above comes from news items and student reports. That is
-still useful: in most cases the cause was waiting (for maintenance, a technician, safety equipment), not the
-repair itself.
+54 of the 64 we could read say nothing about status, and the few fields that do are edited by hand and undated
+or years stale. A machine that is down for good tends to lose its page, so the sample leans toward machines
+that work, at well-funded US and UK facilities. No public booking system (iLab, FOM, PPMS, NEMO) or
+national-lab status page turned up. Every piece of downtime evidence above comes from news items, student
+reports and one stale equipment page. That is still useful: in most cases the cause was waiting (for
+maintenance, a technician, safety equipment), not the repair itself.
 
 ### 1.5 First-hand reports
 
@@ -305,7 +312,7 @@ times are in [`model-inputs.csv`](model-inputs.csv), and mechanisms and sources 
 
 | Rank | Cause | Days a year (hands-on / waiting for service / waiting for parts) | With a premium contract | Fixed by | What fails, and why |
 |---:|---|---|---:|---|---|
-| 1 | Filter loading and changes (G1) | 9.0 (3.4 / 2.2 / 3.4) | 8.5 | trained user | Condensate loads the filter until the flow drops; reactive fines need inert or wet handling and passivation |
+| 1 | Filter loading and changes (G1) | 9.0 (3.4 / 2.3 / 3.4) | 8.5 | trained user | Condensate loads the filter until the flow drops; reactive fines need inert or wet handling and passivation |
 | 2 | No trained operator free (X1) | 5.8 (0 / 5.8 / 0) | 0.8 | - | One or two people know the machine |
 | 3 | O₂ sensor drift or failure (G3) | 5.0 (0.3 / 1.1 / 3.6) | 1.4 | maker | Lambda probes read H₂ and hydrocarbons; electrochemical cells wear out |
 | 4 | Interlock trips and faults (L3) | 4.7 (0.5 / 2.5 / 1.7) | 1.9 | maker | Switch alignment, wear, wiring; every trip stops the build |
@@ -315,20 +322,20 @@ times are in [`model-inputs.csv`](model-inputs.csv), and mechanisms and sources 
 | 8 | Controls, software, sensors (S1) | 4.1 (0.6 / 1.5 / 2.0) | 2.0 | maker | Software faults, failed sensors, lost links |
 | 9 | Galvo scanner and scan card (O3) | 3.9 (0.2 / 0.9 / 2.8) | 0.8 | maker | Thermal drift (53-68 µm in a build), failed galvos or boards |
 | 10 | Piston or platform jam (P1) | 3.9 (0.6 / 1.2 / 2.1) | 1.4 | maker | Fines get into seals, bearings and screws |
-| 11 | Chiller and cooling water (C1) | 3.3 (0.2 / 1.0 / 2.1) | 3.0 | user, chiller technician | Fouling, leaks, pumps; the laser trips on temperature |
+| 11 | Chiller and cooling water (C1) | 3.3 (0.2 / 1.0 / 2.1) | 2.9 | user, chiller technician | Fouling, leaks, pumps; the laser trips on temperature |
 | 12 | Laser source failure (L1) | 2.9 (0.1 / 0.4 / 2.4) | 0.4 | maker | Pump diodes: early defects, slow degradation, facet damage |
 | 13 | Window or f-theta damage (O2) | 2.2 (0.1 / 0.6 / 1.6) | 0.5 | user or maker | Burned-in deposits, cracking under a parked beam |
-| 14 | Window and cover-slide fouling (O1) | 1.9 (0.6 / 0.4 / 1.0) | 1.9 | user | Condensate film makes a thermal lens and moves the focus |
+| 14 | Window and cover-slide fouling (O1) | 2.0 (0.5 / 0.4 / 1.0) | 1.9 | user | Condensate film makes a thermal lens and moves the focus |
 | 15 | Crash damages the drive (R3) | 1.9 (0.1 / 0.6 / 1.2) | 0.5 | maker | A hard strike bends or jams the recoater |
 | 16 | Plate heater or thermocouple (P2) | 1.9 (0.1 / 0.5 / 1.3) | 0.5 | maker | Burned-out heaters, broken leads |
-| 17 | Blower or box fan (G2) | 1.8 (0.1 / 0.5 / 1.2) | 0.4 | maker | Bearings and seals, ingested fines |
-| 18 | Licenses, IT and network (S2) | 1.8 (0.2 / 1.6 / 0) | 2.2 | maker, IT | Lapsed licenses, campus IT policy |
-| 19 | Back reflection, fiber damage (L2) | 1.6 (0.1 / 0.2 / 1.2) | 0.2 | maker | Reflected light into the fiber and connectors |
+| 17 | Licenses, IT and network (S2) | 1.8 (0.2 / 1.6 / 0) | 2.2 | maker, IT | Lapsed licenses, campus IT policy |
+| 18 | Blower or box fan (G2) | 1.8 (0.1 / 0.5 / 1.2) | 0.4 | maker | Bearings and seals, ingested fines |
+| 19 | Back reflection, fiber damage (L2) | 1.6 (0.1 / 0.3 / 1.2) | 0.2 | maker | Reflected light into the fiber and connectors |
 | 20 | Blade wear (R1) | 1.4 (0.5 / 0 / 0.9) | 1.7 | user | Nicks on spatter and edges streak each later layer |
 | 21 | Recoater crash, blade only (R2) | 1.4 (0.7 / 0 / 0.6) | 1.6 | user | Curl and swelling above the next layer |
 | 22 | Argon runs out (G5) | 1.3 (0.1 / 0 / 1.2) | 1.6 | user | A cylinder runs dry mid-build |
-| 23 | Safety lockout after an incident (X2) | 1.0 (0 / 1.0 / 0) | 1.2 | EHS, fire service | Filter fires, dust explosions, laser incidents |
-| 24 | Power interruptions (F1) | 0.6 (0.3 / 0.3 / 0) | 0.5 | user, Facilities | A sag or outage scraps the running build |
+| 23 | Safety lockout after an incident (X2) | 1.0 (0 / 1.0 / 0) | 1.2 | EHS (environmental health and safety), fire service | Filter fires, dust explosions, laser incidents |
+| 24 | Power interruptions (F1) | 0.6 (0.3 / 0.3 / 0) | 0.4 | user, Facilities | A sag or outage scraps the running build |
 | 25 | Room conditions (F2) | 0.5 (0.2 / 0.3 / 0) | 0.6 | Facilities | Temperature, humidity, compressed air |
 | 26 | Short feeds and dosing (H2) | 0.5 (0.3 / 0 / 0.2) | 0.6 | user | Too little powder per stroke |
 | | **All** | **75 (13 / 27 / 35)** | **45** | | |
@@ -360,11 +367,11 @@ by the end of a build as the scan box passed 36 °C, and by 68 µm on a 40 mm pr
 recalibration, usually the maker's.
 
 **Lasers.** Pump diodes fail early from built-in defects (mostly in the first ~100 h), degrade slowly, or die
-suddenly when the facet melts ([Song et al. 2022](https://doi.org/10.3390/cryst12060765)). IPG says it runs its
-diodes where the predicted MTBF exceeds 100,000 h
-([IPG](https://lasersystems.ipgphotonics.com/technology/Diodes-and-Side-pumping), vendor claim). nLIGHT reports
-chip MTTF over 1,000,000 h from about a million chip-hours, and lasers tested with 1 kW reflected back
-([Rivera et al. 2018](https://doi.org/10.1117/12.2292271)). Lasers rarely fail, then, but when one does the
+suddenly when the facet melts ([Song et al. 2022](https://doi.org/10.3390/cryst12060765)). IPG says it runs
+its diodes where the predicted MTBF exceeds 100,000 h
+([IPG](https://lasersystems.ipgphotonics.com/technology/Diodes-and-Side-pumping), vendor claim). nLIGHT
+reports chip MTTF over 1,000,000 h from about a million chip-hours, and lasers tested with 1 kW reflected back
+([nLIGHT, SPIE 2018](https://doi.org/10.1117/12.2292271)). Lasers rarely fail, then, but when one does the
 replacement takes weeks: the model's 2.9 days a year for L1 is 2.4 days of waiting for parts.
 
 **Gas.** The filter catches the condensate. Its pressure drop rises until the flow can no longer clear the
@@ -468,47 +475,47 @@ having the part on hand.
 
 FT-1 is the machine drawn on PR 294's branch ([`../fast-track/`](../fast-track/README.md)): a 304 stainless
 NEMA box on its back with the lid as the door, flow-purged with argon (no vacuum). It has a used 400 W
-single-mode IPG laser, a used 2003 SCANLAB hurrySCAN 25 head with a used RTC4 card and an f = 254 mm lens,
-and a Ø100 mm window with a cover slide in the lid. Inside are a heated plate in a well with a rope wiper and
-a Zaber piston stage under the box, and a moving gravity hopper whose silicone-cord blade rides a Zaber stage
-in the box. The argon crosses the bed once and leaves through a HEPA filter. A Python supervisor (`ftctl`) on
-Windows runs it, with Pi I/O, a trace O₂ analyzer and two percent-range O₂ monitors. Its first year is
-commissioning and short coupon builds, 100-150 a year (an estimate).
+single-mode IPG laser, a used 2003 SCANLAB hurrySCAN 25 head with a used RTC4 card and an f = 254 mm lens, and
+a Ø100 mm window with a cover slide in the lid. Inside are a heated plate in a well with a rope wiper and a
+Zaber piston stage under the box, and a moving gravity hopper whose silicone-cord blade rides a Zaber stage in
+the box. The argon crosses the bed once and leaves through a HEPA filter. A Python supervisor (`ftctl`) on
+Windows runs it, with Pi I/O, a trace O₂ analyzer and two percent-range O₂ monitors. The model covers its
+first year after commissioning: short coupon builds, 100-150 a year (an estimate).
 
 ### 3.1 Cause by cause
 
 Days are the model's mean working days down a year, FT-1 as designed → with all the changes. "Gain" is the change's
 effect on its own on FT-1's mean availability, in points. Prices over $1,000 are rounded to $500. The full
 text, with file references, is in [`causes.csv`](causes.csv). Events happen only while the machine runs, so a
-machine that is up more of the year meets more of them: that is why the planned checks (X3) and the room (F2)
-rise a little with the changes.
+machine that is up more of the year meets more of them: that is why the room (F2) rises a little with the
+changes.
 
 | Cause | Exposed? | What FT-1 does now | The change | Cost | Days | Gain |
 |---|---|---|---|---:|---|---:|
-| O1 Window fouling | More than most: the plume reaches the lid at 200 °C; a sooted slide moves the focus 1.2-2.3 mm | Cover slide under the window; WINDOW_HOT at 55/65 °C; a window-ring thermocouple | A fresh slide at every turnaround from a stock of 20 (the lid is open anyway, and the purge takes 3-5 min); trend the ring temperature per layer | $490-600 | 7.5 → 1.0 | +1.7 |
-| L1 Laser | Yes: used, hours unknown | Power check into a calorimetric dump; backup listings | A second used single-mode laser, tested inside its own return window | $1,500-5,000 | 7.2 → 1.9 | +1.5 |
-| O3 Scanner and card | Yes: a 2003 head and a used card, untested | Guide-laser test, correXion grid, a Teensy fallback | A second used head and RTC4, a spare cable and supply; a monthly grid on a witness plate | $1,500-2,000 | 6.9 → 1.5 | +1.4 |
-| X4 First-year design faults | Yes (home-built only) | Commissioning ladder, CAD checks, Edison reviews | Spares of the made parts from the first batch; stock and shop time booked | $500-1,500 | 15.5 → 14.2 | +1.3 |
-| X1 No trained operator | Yes | - | Three trained operators; checklists in `ftctl` | 20-40 person-hours | 7.3 → 2.9 | +1.3 |
-| G3 O₂ sensing | Yes: a used trace analyzer, cell age unknown | Purge ends only when the trace cell sees the box; O2_HIGH at 1500 ppm | A spare cell, a span check, and `ftctl` comparing the two sensors at every purge | $450-900 | 5.7 → 0.8 | +1.3 |
+| O1 Window fouling | More than most: the plume reaches the lid at 200 °C; a sooted slide moves the focus 1.2-2.3 mm | Cover slide under the window; WINDOW_HOT at 55/65 °C; a window-ring thermocouple | A fresh slide at every turnaround from a stock of 20 (the lid is open anyway, and the purge takes 3-5 min); trend the ring temperature per layer | $490-600 | 7.4 → 1.0 | +1.6 |
+| L1 Laser | Yes: used, hours unknown | Power check into a calorimetric dump; backup listings | A second used single-mode laser, tested inside its own return window | $1,500-5,000 | 7.2 → 1.9 | +1.4 |
+| O3 Scanner and card | Yes: a 2003 head and a used card, untested | Guide-laser test, correXion grid, a Teensy fallback | A second used head and RTC4, a spare cable and supply; a monthly grid on a witness plate | $1,500-2,000 | 6.8 → 1.5 | +1.4 |
+| X4 First-year design faults | Yes (home-built only) | Commissioning ladder, CAD checks, Edison reviews | Spares of the made parts from the first batch; stock and shop time booked | $500-1,500 | 15.3 → 14.1 | +1.3 |
+| X1 No trained operator | Yes | - | Three trained operators; checklists in `ftctl` | 20-40 person-hours | 7.2 → 2.9 | +1.3 |
+| G3 O₂ sensing | Yes: a used trace analyzer, cell age unknown | Purge ends only when the trace cell sees the box; O2_HIGH at 1500 ppm | A spare cell, a span check, and `ftctl` comparing the two sensors at every purge | $450-900 | 5.6 → 0.8 | +1.2 |
 | G4 Leaks and purges | Yes: the door lifts above +22 mbar; gaskets permeate; a rod gland | +5-10 mbar box, check valve, toggle clamps | A pressure-decay check at every purge; a spare gasket and O-rings; a box-pressure transmitter | $150-400 | 5.7 → 1.1 | +1.2 |
-| S1 Controls | Yes: new supervisor, about 20 sensors | 54 tests, a simulated backend; heater safe if the PC crashes | Dry-run every recipe in simulation; disk and SD images; a spare Pi; a watchdog; hold and resume | $253-339 | 5.2 → 2.0 | +0.9 |
-| G5 Argon runs out | Yes: 15-24 std m³ a three-bar build, once-through | Two cylinders on a manifold, a third standing by; no level alarm | Transducers on the manifold, a pre-build gas check, auto-changeover, hold and resume; later the recirculating loop (issue 426) | $300-2,500 | 3.9 → 0.3 | +0.9 |
-| G1 Filter | Yes, every build | HEPA then a check valve; "treat as a fire hazard"; procedure not written | A pressure-drop gauge, a settling trap, two spare elements, a written bag-out procedure | $275-700 | 4.0 → 0.8 | +0.9 |
-| O2 Window or lens damage | Yes: no spare window or lens | Cover slide | A spare window ($905) and lens; no emission with the scanner parked | $905-1,500 | 3.7 → 0.6 | +0.8 |
-| L2 Back reflection | Yes: up to 342 W could return on axis | Head 30 mm off axis; 50 W test; BACK_REFLECTION fault | Ask IPG about protection; a fiber tray; the spare laser | $50-100 | 3.4 → 0.5 | +0.7 |
-| X2 Safety lockout | Yes: Al condensate, a Class 4 laser in a Class 1 box | Safety kit; room O₂ monitor; HEPA as a fire hazard | Dust hazard analysis (NFPA 660), procedures, an incident plan agreed with EHS and the LSO | $0-500 | 3.8 → 1.4 | +0.7 |
+| S1 Controls | Yes: new supervisor, about 20 sensors | 54 tests, a simulated backend; heater safe if the PC crashes | Dry-run every recipe in simulation; disk and SD images; a spare Pi; a watchdog; hold and resume | $253-339 | 5.2 → 1.9 | +0.9 |
+| G5 Argon runs out | Yes: 15-24 std m³ a three-bar build, once-through | Two cylinders on a manifold, a third standing by; no level alarm | Transducers on the manifold, a pre-build gas check, auto-changeover, hold and resume; later the recirculating loop (issue 426) | $1,000-2,500 | 3.9 → 0.3 | +0.9 |
+| G1 Filter | Yes, every build | HEPA then a check valve; "treat as a fire hazard"; procedure not written | A pressure-drop gauge, a settling trap, two spare elements, a written bag-out procedure | $275-700 | 4.0 → 0.8 | +0.8 |
+| O2 Window or lens damage | Yes: no spare window or lens | Cover slide | A spare window ($905) and lens; no emission with the scanner parked | $905-1,500 | 3.6 → 0.5 | +0.8 |
+| L2 Back reflection | Yes: up to 342 W could return on axis | Head 30 mm off axis; 50 W test; BACK_REFLECTION fault | Ask IPG about protection; a fiber tray; the spare laser | $50-100 | 3.3 → 0.5 | +0.7 |
+| X3 Planned checks | Yes | Commissioning ladder | Script the checks in `ftctl` | software | 5.5 → 3.7 | +0.7 |
+| X2 Safety lockout | Yes: Al condensate, a Class 4 laser in a Class 1 box | Safety kit; room O₂ monitor; HEPA as a fire hazard | Dust hazard analysis (NFPA 660), procedures, an incident plan agreed with EHS and the laser safety officer (LSO) | $0-500 | 3.7 → 1.4 | +0.6 |
 | P1 Piston jam | Yes: 0.1 mm gap in a heated well | Rope wiper, greased O-ring gland | A spare plate and well block; stage current logged; vacuum the gap each turnaround | $250-650 | 3.2 → 0.8 | +0.6 |
 | C1 Cooling | Yes: water-cooled laser and scan aperture | COOLING_FAULT | Flow and temperatures logged; Facilities' notices to the operator; a spare pump or chiller; hold and resume | $200-2,500 | 2.9 → 0.9 | +0.6 |
-| L3 Interlocks | Yes: new wiring, a sprung lid | Tongue switches, safety relay, thermostats | `ftctl` checks each contact at arm and names the open one; a spare switch and relay; hold and resume | $311-411 | 2.8 → 0.8 | +0.5 |
+| L3 Interlocks | Yes: new wiring, a sprung lid | Tongue switches, safety relay, thermostats | `ftctl` checks each contact at arm and names the open one; a spare switch and relay; hold and resume | $311-411 | 2.7 → 0.8 | +0.5 |
 | H1 Powder handling | Yes, all by hand | Vacuum-oven drying, glovebox loading | Dried, sealed lots ready; humidity and time in air logged; a spare screen | $150-450 | 2.7 → 1.2 | +0.5 |
 | H2 Short feeds | Yes: a 1.5 mm slit hopper | Per-lot dose calibration, a backup shutter | The layer camera checks each spread; a spare hopper | $80-200 | 2.0 → 0.8 | +0.4 |
-| P2 Heater, thermocouple | Yes: leads in a moving rod | PID plus a separate limit at 240 °C | Strain relief; spare cartridges and thermocouples | $70-120 | 1.7 → 0.3 | +0.4 |
+| P2 Heater, thermocouple | Yes: leads in a moving rod | PID plus a separate limit at 240 °C | Strain relief; spare cartridges and thermocouples | $70-120 | 1.6 → 0.3 | +0.3 |
 | R1 Blade wear | Yes | Silicone cord in a clamp | A new cord every turnaround | $20-50 | 1.5 → 0.7 | +0.2 |
 | R2 Recoater crash | Partly: small coupons, a compliant cord | Stall detection; a layer camera | Stop on a jump in the stage's position error or current; check the frame for bumps | software | 0.9 → 0.3 | +0.2 |
 | R3 Drive damaged | Yes: the stage sits in the box | Box fan; stall detection | A breakaway blade mount, a cover over the stage, a low stall current | $150-450 | 0.7 → 0.3 | +0.1 |
-| X3 Planned checks | Yes | Commissioning ladder | Script the checks in `ftctl` | software | 2.5 → 2.7 | +0.1 |
-| F1 Power cut | Yes, but builds are short | No UPS, no resume | A UPS on the controls (PR 266's Eaton), hold and resume | $1,000-2,500 | 0.1 → 0.1 | 0 (saves a build a year) |
+| F1 Power cut | Yes, but builds are short | No UPS, no resume | A UPS on the controls (the Eaton drawn for [PR 266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266), the full design FT-1 builds on), hold and resume | $1,000-2,500 | 0.1 → 0.1 | 0 (saves a build a year) |
 | S2 Licenses, IT | Barely | Open-source slicing, a free DLL | PC off the network, a disk image | $50-100 | 0.3 → 0.1 | 0 |
 | G2 Blower, box fan | Partly: no blower | A box fan | A spare fan | $54-75 | 0.2 → 0 | 0 |
 | F2 Room | Partly | Box fan, BOX_AIR_HOT | A temperature and humidity logger | $50-150 | 0.3 → 0.4 | 0 |
@@ -532,40 +539,40 @@ software, and the box is small enough to purge in minutes.
 
 | FT-1 | Availability, mean (P10-P90) | Working days down a year | Of which hands-on / waiting for service / waiting for parts |
 |---|---:|---:|---|
-| As designed | 59 % (49-69 %) | 101 | 23 / 12 / 67 |
-| With spares on the shelf only | 75 % (66-83 %) | 63 | |
-| With monitoring, procedures and fixes only | 71 % (59-81 %) | 74 | |
-| With all the changes | 85 % (77-91 %) | 38 | 17 / 5 / 16 |
+| As designed | 59 % (49-68 %) | 103 | 25 / 12 / 66 |
+| With spares on the shelf only | 74 % (65-81 %) | 66 | |
+| With monitoring, procedures and fixes only | 70 % (59-81 %) | 74 | |
+| With all the changes | 84 % (77-91 %) | 39 | 18 / 5 / 16 |
 | *For comparison: a commercial machine in a university lab* | *70 % (58-81 %)* | *75* | *13 / 27 / 35* |
 | *A commercial machine on a premium contract* | *82 % (74-89 %)* | *45* | *15 / 11 / 18* |
 
 For FT-1, the wait for service is a wait for a trained operator, EHS after an incident, Facilities (cooling,
 room air) or campus IT; no maker's engineer is involved.
 
-With the changes, the largest cause left is first-year design faults (14 days), then waiting for a trained
-operator (3) and the planned checks (3). Design faults should fall off in the second year. If they fall as
+With the changes, the largest cause left is first-year design faults (14 days), then the planned checks (4)
+and waiting for a trained operator (3). Design faults should fall off in the second year. If they fall as
 faults did in the development programs compiled in MIL-HDBK-189C, year two has 39-71 % of year one's, and FT-1
-with the changes reaches 86-88 % (31-35 working days down) with everything else as in year one. That leaves
+with the changes reaches 86-87 % (31-35 working days down) with everything else as in year one. That leaves
 out both the other causes' improvement and the aging of the used parts. Design faults are also the least
 certain input: with their rate halved or doubled and everything else as estimated, FT-1 with the changes comes
-to 87 % or 80 % (32 or 49 working days down), and as designed to 61 % or 56 % (`out/summary.md`).
+to 87 % or 80 % (33 or 50 working days down), and as designed to 61 % or 55 % (`out/summary.md`).
 
 ### 3.3 The changes that raise it most
 
 Ranked by points of availability, each on its own (`out/changes_ranked.csv`):
 
-1. A fresh cover slide every build, with the window-ring temperature trended: +1.7 points, $490-600.
-2. A second used laser on the shelf: +1.5, $1,500-5,000.
+1. A fresh cover slide every build, with the window-ring temperature trended: +1.6 points, $490-600.
+2. A second used laser on the shelf: +1.4, $1,500-5,000.
 3. A second scan head and RTC4 on the shelf: +1.4, $1,500-2,000.
-4. Spares of the made parts, made with the first batch: +1.3, $500-1,500.
+4. Spares of the made parts from the first batch, with stock on hand and shop time booked: +1.3, $500-1,500.
 5. Three trained operators and checklists in `ftctl`: +1.3, staff time.
-6. A spare O₂ cell, a span check and the sensor cross-check: +1.3, $450-900.
+6. A spare O₂ cell, a span check and the sensor cross-check: +1.2, $450-900.
 7. A pressure-decay check at every purge, with a spare gasket: +1.2, $150-400.
 
-The next five are worth about 1 point each: the control changes, the argon check, the filter's gauge and
-procedure, a spare window and lens, and back-reflection protection.
+The next six are worth 0.7-0.9 points each: the control changes, the argon check, the filter's gauge and
+procedure, a spare window and lens, back-reflection protection, and the planned checks scripted in `ftctl`.
 
-No change on its own is worth much more than a point and a half, but together they add about 25. The cheap ones
+No change on its own is worth more than about a point and a half, but together they add about 25. The cheap ones
 first: the cover slides, the pressure-decay and sensor checks, the operators and the spare made parts cost
 about $1,500-3,500 together. The used laser and scan head are the big-ticket spares. They are worth buying once
 the first set has proven itself, inside their own return windows.
@@ -575,19 +582,21 @@ the first set has proven itself, inside their own return windows.
 **Advantages**
 
 - **No vendor in the loop.** On a commercial machine in a university lab, 62 of the 75 days down are waiting.
-  FT-1 waits only for parts, and spares on the shelf remove most of that.
+  FT-1 never waits for a maker's engineer. It still waits for parts, a trained operator, EHS or Facilities,
+  and spares on the shelf remove most of the wait for parts.
 - **No maker to lose.** Owners of Desktop Metal and ExOne machines went without parts or service while those
   makers changed hands, and Velo3D's service fell behind its customers (§1.5). FT-1 is built from parts that
   other makers and a used market can replace (a single-mode fiber laser, a galvo head on the common XY2-100
   interface, Zaber stages), and its design files are in this repo. Its control code is its own: a Realizer 250
   in Denmark was written off when its DOS control PC crashed, with the laser, scanner and motors still working
   (§1.5).
-- **No licenses, no lockouts.** The scanner DLL is free, slicing is open source, and the PC can stay off the
-  network.
+- **No licenses to lapse.** No license can expire or lock the machine: the scanner DLL is free, slicing is
+  open source, and the PC can stay off the network.
 - **Generic, cheap parts.** A complete spare optical chain (laser, head, card, cable and supply, lens, window)
   costs about $4,000-8,500, used. Zaber lists a lead time of 1-5 days for the recoater stage, longer over the
   holidays ([`parts.csv`](../fast-track/parts.csv) M1d).
-- **A small box.** A 23 L box purges in 3-5 minutes (round 3's CFD), so opening it to change a cover slide
+- **A small box.** A 23 L box purges in 3-5 minutes (the CFD in the fast-track design's third round,
+[`../fast-track/README.md`](../fast-track/README.md) §0 and §3.4), so opening it to change a cover slide
   costs minutes and 0.1-0.9 m³ of argon (the design's purge table). Edison's review puts a purge at minutes
   to hours, depending on the machine. Small machines clean faster too: a thesis puts an alloy change on an
   Aconity Mini at about an hour, against five or more on a larger Renishaw machine (Maddison 2022, via
@@ -737,7 +746,8 @@ aluminum condensate. What there is fits the estimates:
   commercial machine's. Commissioning reports from custom-built facilities name design flaws but don't count a
   year's worth. PSI's SwissFEL injector test facility had at least two: a chicane mover that had to come out
   and be redesigned, and a cathode load-lock that made cathode exchange hard (via Edison). So X4 stays an
-  estimate. The same source's Duane growth slopes (0.23-0.53) give the rough second year in §3.2.
+  estimate. MIL-HDBK-189C's Duane growth slopes (0.23-0.53, via Owens & de Weck 2016) give the rough second
+  year in §3.2.
 
 **How much the estimates matter.** Multiplying one kind of input by 0.5 or 2 for every cause at once
 (`out/summary.md`):
@@ -746,8 +756,8 @@ aluminum condensate. What there is fits the estimates:
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Commercial, university lab | 70 % | 82 % | 54 % | 80 % | 57 % | 72 % | 66 % |
 | Commercial, premium contract | 82 % | 90 % | 70 % | 87 % | 74 % | 85 % | 77 % |
-| FT-1 as designed | 59 % | 75 % | 42 % | 70 % | 46 % | 62 % | 54 % |
-| FT-1 with the changes | 85 % | 92 % | 74 % | 88 % | 78 % | 88 % | 79 % |
+| FT-1 as designed | 59 % | 74 % | 41 % | 69 % | 45 % | 62 % | 53 % |
+| FT-1 with the changes | 84 % | 92 % | 73 % | 88 % | 78 % | 88 % | 79 % |
 
 The absolute numbers move a lot with the rates and the waits, and little with the hands-on times, which is
 the point of §2.2. The comparisons hold in every column. FT-1 as designed stays below the commercial machine in
@@ -795,7 +805,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | PADT17 | [PADT, Installing a metal 3D printer, part 5: housekeeping (2017)](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/) |
 | PAUZON21 | [Pauzon et al. 2021, Control of residual oxygen during LPBF of Ti-6Al-4V](https://doi.org/10.1016/j.addma.2020.101765) |
 
-The other sources are linked where they are used, and in `causes.csv`. The seven Edison tasks, each with its
+The other sources are linked where they are used, and in `causes.csv`. The eight Edison tasks, each with its
 answer, reference list and full trajectory:
 
 - [`availability-numbers/`](edison/availability-numbers/answer.md): availability, MTBF, MTTR, OEE and build
@@ -810,7 +820,9 @@ answer, reference list and full trajectory:
 - [`first-year-faults/`](edison/first-year-faults/answer.md): reliability growth and first-year faults of new
   and custom-built equipment (§5);
 - [`service-waits/`](edison/service-waits/answer.md): service response times, parts lead times and stock-outs
-  for comparable equipment (§2.2).
+  for comparable equipment (§2.2);
+- [`service-bulletins/`](edison/service-bulletins/answer.md): public service bulletins, field notices,
+  recalls and regulators' notices (§7).
 
 ## 7. Done and not done
 
@@ -818,8 +830,8 @@ answer, reference list and full trajectory:
 
 - Availability figures from makers, a consultancy, a production-logistics paper and cost models, with each
   one's definition and conditions (§1.1-1.2); failed builds kept apart (§1.3).
-- A sample of 73 equipment pages from 53 universities and labs ([`facilities.csv`](facilities.csv)), with what
-  each shows and how representative it is (§1.4).
+- A sample of 73 equipment pages from 53 universities and labs ([`facilities.csv`](facilities.csv)), 64 of them
+  read, with what each shows and how representative it is (§1.4).
 - 27 causes with mechanisms, evidence, times to fix and who fixes them ([`causes.csv`](causes.csv)), ranked by
   modeled downtime (§2).
 - Each cause against FT-1's design, with a change and its cost (§3.1), and what the makers changed (§3.5).
@@ -830,7 +842,7 @@ answer, reference list and full trajectory:
   were re-read in the main session (`checked_by_hand`). On 2026-12-15 a script found 33 of the 36 quotes word
   for word on their live pages; the other three are in PDFs read by hand. The two reports through Edison carry
   no quote.
-- Seven Edison literature tasks, fetched and committed with their trajectories.
+- Eight Edison literature tasks, fetched and committed with their trajectories.
 - Three independent reviews of this folder: no errors in the model code or its numbers; 16 overstated or
   inconsistent statements in the first, 8 in the second and 8 in the third, all corrected. A later check found
   two rows of `model-inputs.csv` split by unquoted commas in their text (the numbers were unaffected); the
@@ -841,17 +853,20 @@ answer, reference list and full trajectory:
 
 - **No measured downtime for any fleet or machine.** The one single-machine figure, 98.6 % (§1.1), comes from
   the machine's documentation, with no period or exclusions. Every rate in the model is an estimate or a
-  vendor figure. No fleet, survey or insurer data were found, and a fifth Edison review found no published
-  uptime, response-time or parts commitments from 16 other makers; the one insurer claim (HSB Canada) is for a
-  printer with a print head. Edison's review notes that the America Makes standardization roadmap calls for
-  reliability and prognosis standards for AM equipment but gives no data. The Wohlers Report is paywalled and
-  wasn't read, and nothing from AMUG or the MTC turned up. A LEGO Group talk benchmarking LPBF machines at a
-  Fraunhofer IAPT event (2023) now returns 404. A seventh review found no published service-response or parts
-  lead-time figures for LPBF, no stock-out figure beyond the Additive Industries thesis (§1.1), and no
-  measured downtime for any university instrument.
+  vendor figure. No fleet or insurer downtime data were found, no survey gives downtime in days or hours, and
+  a fifth Edison review found no published uptime, response-time or parts commitments from 16 other makers;
+  the one insurer claim (HSB Canada) is for a printer with a print head. Edison's review notes that the
+  America Makes standardization roadmap calls for reliability and prognosis standards for AM equipment but
+  gives no data. The Wohlers Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up.
+  A LEGO Group talk benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404. A seventh
+  review found no published service-response or parts lead-time figures for LPBF, no stock-out figure beyond
+  the Additive Industries thesis (§1.1), and no measured downtime for any university instrument.
 - **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO).
-- **No makers' service bulletins.** Makers send them to customers, and we didn't search for public ones before
-  the search allowance ran out. Safety notices and incident reports (§1.5, §2.1) stand in for them.
+- **No makers' service bulletins.** Makers send them to customers, and none are public. An eighth Edison
+  review ([`service-bulletins/`](edison/service-bulletins/answer.md)) found no service bulletin, field notice,
+  retrofit campaign or recall from any LPBF maker or component maker, and no regulator's notice about a
+  machine beyond OSHA's 2014 citations after the Woburn explosion. Safety notices and incident reports (§1.5,
+  §2.1) stand in for them.
 - **Few forum reports.** Reddit couldn't be fetched, and LinkedIn wasn't tried. We tried 14 pages that had
   blocked the runner through an SSH tunnel to a lab Pi. Six of them could be read: two Practical Machinist
   threads, two Additive Manufacturing Media articles, The Plainsman and a CTE article. The rest showed a bot
