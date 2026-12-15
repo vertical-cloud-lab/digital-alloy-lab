@@ -21,46 +21,48 @@ real builds only for scale.
 
 - **Verdict on Sterling's concept: it works, with three changes, and its gains are powder, lasers and room for DED
   rather than raw speed.**
-  - **Change 1, move Z into the bed.** A bridge that climbs its columns ends up 1.4 m above its carriages and sways
-    at 15 Hz. On an office-class floor, neighboring fields then miss each other by 77-92 µm at 95 %, mostly from floor
+  - **Change 1, move Z into the bed.** A bridge that climbs its columns ends up 1.4 m above its carriages and sways at
+    15 Hz. On an office-class floor, neighboring fields then miss each other by 77-92 µm at 95 %, mostly from floor
     vibration, which fiducials cannot remove; flaws start at 60 µm. Lower the bed modules instead and keep the bridge
-    0.6 m up (39 Hz). With a fiducial fix good to 3 µm the stitch is then 11-15 µm, near the 10 µm where no flaws
-    were found; with the 6-10 µm (1σ) that published scan-field calibrations reach, it is 18-31 µm, still under 60 µm. A
+    0.6 m up (39 Hz). With a fiducial fix good to 3 µm the stitch is then 11-15 µm, near the 10 µm where no flaws were
+    found; with the 6-10 µm (1σ) that published scan-field calibrations reach, it is 18-31 µm, still under 60 µm. A
     fixed array registered the same way does no better (section 4).
   - **Change 2, register every pass.** Each head reads fiducials once per pass, in a conditioned enclosure. Fixed
     arrays need the same: SCANLAB's 8 h drift spec alone allows about 11 µm at a 0.55 m throw, the whole 10 µm
     tolerance.
   - **Change 3, rework the powder tools.** Put a slot or fluted-roller doser and a profilometer row on both sides of
     the bridge: the lab's doser tubes would need one every 5 mm (section 5).
-  - **What already works:** steering the galvos from the gantry's encoder is sold today, and its timing error
-    is under 1 µm even at the leveler's 100 mm/s. Measuring each strip before lasing adds 1-2 % when the profilometer runs ahead of the heads.
-    A light enclosure with recirculating shrouds holds the argon at about $8,000 per 100 h of build (estimate). The
-    enclosure has to hold the oxygen too: in a 2D CFD the shroud's jet draws enclosure gas in under its leading skirt,
-    so 15-37 % of the gas at the powder comes from the enclosure, or 0.5-7 % when a small clean purge seals that
-    skirt (section 7.1).
+  - **What already works:** steering the galvos from the gantry's encoder is sold today, and its timing error is under
+    1 µm even at the leveler's 100 mm/s. Measuring each strip before lasing adds 1-2 % when the profilometer runs
+    ahead of the heads. A light enclosure with recirculating shrouds holds the argon at about $8,000 per 100 h of
+    build (estimate). The enclosure has to hold the oxygen too: in a 2D CFD the shroud's jet draws enclosure gas in
+    under its leading skirt, so 15-37 % of the gas at the powder comes from the enclosure. A 3 mm skirt gap, a 1.5
+    times faster jet and a clean purge of a tenth of its flow cut that to 0.3 % and hold PR 397's 2.5 m/s cross-flow
+    over 88 % of the strip (section 7.1).
   - **Against a fixed array:** with a full bed and 8 heads, the gantry builds 1-2 m nozzles in about the time a 16-36
     laser array takes (82 against 87 h, 301 against 279 h), with 2-4.5 times fewer lasers, and it is 1.5-1.6 times
     slower on rings. Dosing inside printed walls cuts the powder in the machine 13-34 times, but the walls are lased
     too: 0.5-1.5 mm walls add 16-64 % and put the gantry at 1.3-2.2 times the array's time (1.3-1.8 times for the
-    nozzles: 109-130 h and 407-493 h, section 5). So local dosing trades time for powder. On dense blocks every machine is limited by
-    its laser count.
-- **Best alternative: a rotary bed for rings and nozzles.** It matches the gantry's full-bed times (77 and 308 h for
-  1 and 2 m nozzles) and needs no printed walls, since its powder lies in the machine's own annulus. Its heads stay
+    nozzles: 109-130 h and 407-493 h, section 5). So local dosing trades time for powder. On dense blocks every
+    machine is limited by its laser count.
+- **Best alternative: a rotary bed for rings and nozzles.** It matches the gantry's full-bed times (77 and 308 h for 1
+  and 2 m nozzles) and needs no printed walls, since its powder lies in the machine's own annulus. Its heads stay
   still on fixed arms, so with a 3 µm fiducial fix it holds the stitch to 12-13 µm on a quiet floor, and to 12 µm on
   an office floor if the arms also rest on outer columns (FEA and budget, section 4); with today's 6-10 µm, 19-30 µm,
   like the others. But it only builds annular parts, and it is still research (ORNL). The fixed array stays the
   low-risk benchmark: products to about 2 m and a 3 m machine shown in 2026, fastest on rings, trusses, the 2 m nozzle
-  and the 2 m block, but heavy on lasers and powder. For ENABLE, the best route is the gantry bay plus an LP-DED head in the same
-  cell (section 9).
+  and the 2 m block, but heavy on lasers and powder. For ENABLE, the best route is the gantry bay plus an LP-DED head
+  in the same cell (section 9).
 - **Timing: LPBF is not too slow for meter-scale shells, but it is for solid parts of hundreds of kilograms.**
-  - Today's machines take 1-3 weeks for 10-20 L of metal (PR 444's fit to 19 real builds); the 8-head gantry or
-    rotary bed would take 3-13 days for 1-2 m IN718 nozzles and rings with a full bed, and the gantry up to about
-    3 weeks when it doses inside lased walls (model, section 5).
+  - Today's machines take 1-3 weeks for 10-20 L of metal (PR 444's fit to 19 real builds); the 8-head gantry or rotary
+    bed would take 3-13 days for 1-2 m IN718 nozzles and rings with a full bed, and the gantry up to about 3 weeks
+    when it doses inside lased walls (model, section 5).
   - A 2 m IN718 block takes 840 h on a 24-laser array and 2,400 h on the gantry (model). Solid parts that size are
     DED's job.
   - **Spreading:** Sterling's guess holds for one laser and fails for many. Recoating is 4-10 % of the time with one
     laser, but 32-62 % on fixed arrays that cover 1-2 m beds for rings and nozzles. Doubling the spreading speed
-    shortens those builds by 12-26 %; laying powder ahead of the lasers hides most of it: the gantry spends 3-29 % on powder (section 3).
+    shortens those builds by 12-26 %; laying powder ahead of the lasers hides most of it: the gantry spends 3-29 % on
+    powder (section 3).
 - **ENABLE.01.27A: large-format LPBF alone does not fit; LPBF and DED in one cell fits well.** The call wants
   structures larger than "a single additive method" can make, so a bigger powder bed alone misses its focus. The
   gantry bay as host for LPBF seeds, with LP-DED printing extensions directly onto them, answers the scale gap and its
@@ -556,7 +558,7 @@ grade, $24 UHP).
 |---|---|---|---|---|
 | Sealed chamber over the whole bay | 43 m³ purge, then leaks of about 4.5 m³/h (14 m³ enclosure) | about $8,000 with recirculating shrouds (estimate) | set by the enclosure's purge and leaks (estimate) | the simplest route; the enclosure need not hold vacuum |
 | Traveling shroud, once-through | 43 m³/h a head (scaled from PR 397, estimate) | about $5,500 an hour for 8 heads, or about $548,500 a build | as section 7.1's CFD, which assumes a fresh supply | not affordable |
-| Light enclosure plus recirculating shrouds (the bay's choice) | purge plus leaks, as the sealed chamber | about $8,000 (estimate) | the enclosure's, unless the shroud's loop has a purifier; with a 5 ppm supply, 6-40 ppm at the powder if the enclosure holds 100 ppm; at 1,000 ppm, 10-73 ppm with the skirt sealed and 153-373 ppm without (CFD, section 7.1) | the shroud controls flow; the enclosure controls oxygen |
+| Light enclosure plus recirculating shrouds (the bay's choice) | purge plus leaks, as the sealed chamber | about $8,000 (estimate) | the enclosure's, unless the shroud's loop has a purifier; with a 5 ppm supply, 5-40 ppm at the powder if the enclosure holds 100 ppm; at 1,000 ppm, 8-73 ppm with the skirt sealed and 153-373 ppm without (CFD, section 7.1) | the shroud controls flow; the enclosure controls oxygen |
 | Modular chambers, one per bed module | as the sealed chamber, per module | similar | as sealed | seals between modules and a moving gantry are hard |
 
 - No peer-reviewed study of a traveling inert-gas shroud for LPBF was found (Edison,
@@ -589,6 +591,7 @@ powder is 5 ppm plus that share of the enclosure's excess ([`out/gas/shroud_cfd.
 | g5_purge10 | 5 mm | 1.0 | 0.1 | 2.9 m/s | 6.9 % (31 %) | 12 / 73 ppm | 9 % of the supply | 1.8 m/s; 0 % | 27 m³/h |
 | g3_spill10 | 3 mm | 0.9 | 0.0 | 2.9 m/s | 6.0 % (21 %) | 11 / 65 ppm | 3 % of the supply | 2.0 m/s; 14 % | 27 m³/h |
 | g3_jet15 | 3 mm | 1.0 | 0.0 | 4.3 m/s | 16 % (63 %) | 20 / 160 ppm | 8 % of the supply | 3.1 m/s; 88 % | none |
+| g3_jet15_purge10 | 3 mm | 1.0 | 0.1 | 4.3 m/s | 0.3 % (0.9 %) | 5 / 8 ppm | 3 % of the supply | 3.1 m/s; 88 % | 40 m³/h |
 | g5_v100 (gantry at 100 mm/s) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 33 % (99 %) | 37 / 338 ppm | 19 % of the supply | 1.2 m/s; 0 % | none |
 | g5_fine (1.5 times finer mesh) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 23 % (98 %) | 27 / 238 ppm | 14 % of the supply | 0.8 m/s; 10 % | none |
 | g5_spill20_fine (1.5 times finer mesh) | 5 mm | 0.8 | 0.0 | 2.9 m/s | 0.5 % (1.0 %) | 6 / 10 ppm | 0 % of the supply | 0.8 m/s; 23 % | 53 m³/h |
@@ -616,17 +619,20 @@ strip are in [`out/gas/fig_shroud_cfd.png`](out/gas/fig_shroud_cfd.png).*
   recirculating shroud returns the enclosure gas it draws in, so without a purifier its supply drifts to the
   enclosure's oxygen, and so does the powder's.
 - **So the enclosure holds the oxygen.** With the enclosure at 100 ppm, the powder sees 100 ppm or less in every case
-  (6-40 ppm with a clean supply), inside the lab's target of operating below 100-200 ppm, with an interlock at
-  1,000 ppm ([`../vacuum-and-purge.md`](../vacuum-and-purge.md)). At 1,000 ppm the sealed shrouds give 10-73 ppm and the
+  (5-40 ppm with a clean supply), inside the lab's target of operating below 100-200 ppm, with an interlock at
+  1,000 ppm ([`../vacuum-and-purge.md`](../vacuum-and-purge.md)). At 1,000 ppm the sealed shrouds give 8-73 ppm and the
   unsealed ones 153-373 ppm. Keeping the enclosure low in oxygen costs about $8,000 per 100 h (section 7, estimate); a
   narrow gap, a small purge and a purified supply then add margin.
 - **PR 397's 2.5 m/s cross-flow, for fume and spatter, needs a stronger jet.** At 552 L/min a head, the cross-flow
   3 mm above the powder averages 0.8-2.0 m/s and reaches PR 397's 2.5 m/s over at most 23 % of the strip. A 1.5 times
   faster jet (4.3 m/s, about 830 L/min a head) at a 3 mm gap averages 3.1 m/s, with 88 % of the strip at 2.5 m/s or
-  more, and leaves the enclosure gas at 16 %. The faster jet and the purge were not run together.
+  more, and leaves the enclosure gas at 16 %. Run together at a 3 mm gap, the faster jet and a purge of 10 % of its
+  flow give both: 0.3 % enclosure gas (5 / 8 ppm) and 88 % of the strip at 2.5 m/s, for 40 m³/h of clean make-up for 8
+  heads (about $63,500 per 100 h as fresh argon, estimate). That is the shroud this study would build first.
 - **How far to trust it.** The model is 2D, isothermal and steady. A 1.5 times finer mesh moved the 5 mm balanced case
   from 34 % to 23 % and the 20 % spill from 2.2 % to 0.5 %: read the large shares as good to about a third, and the
   small ones only as small. The designs kept their order.
+
 ## 8. Prior art: what others built, and why
 
 From a research sub-agent's read of the makers' and institutes' own pages (December 2026) and the Edison literature
@@ -725,9 +731,14 @@ head instead.
 
 1. **One linear axis with a linear encoder** under the scan head, 300-500 mm of travel, moving the plate at 1-50 mm/s.
    A slot or longer box keeps the argon over it.
-2. **A scan controller that adds the encoder to every command.** FT-1's RTC4 is chosen for its 2003 XY2-100 head;
-   whether its on-the-fly mode takes this axis's encoder has to be checked against SCANLAB's RTC4 manual (section 4.3
-   lists what the current cards do).
+2. **A scan controller that adds the encoder to every command.** FT-1's RTC4 is chosen for its 2003 XY2-100 head. On
+   the RTC4, processing on the fly is an option: the manual lists the "MARKING ON THE FLY" connector as a "Connector
+   for Processing-on-the-fly applications (optional)" and covers it in a separate supplement ([RTC4 manual, Rev. 1.3
+   e](https://www.manualslib.com/manual/1581336/Scanlab-Rtc-4.html?page=8)). So check that the used card has that
+   connector, and which encoder signals the supplement allows; if not, FT-1's own fallback, an RTC5 with SCANLAB's
+   XY2-100 converter, also lists processing on the fly ([SCANLAB's RTC
+   comparison](https://www.scanlab.de/sites/default/files/2020-08/14_RTC4_control%20boards.pdf)); section 4.3 lists
+   what the current cards do.
 3. **A long plate**, about 300 x 60 mm, with fiducial targets along both edges every 25 mm, and a camera that sees
    them through or beside the scan lens (FT-1's monitoring camera has 39.5 µm pixels over 160 x 120 mm).
 4. **Local powder:** the lab's line-tube doser ahead of the field, a small leveling roller, and printed containment
@@ -744,7 +755,7 @@ head instead.
 | Run 8 h with a fiducial fix every few minutes, logging scan-head and frame temperatures | the drift the fiducials must remove, against the budget's galvo and thermal terms | residuals after each fix near the 3 µm target (estimate; published scan-field calibrations reach about 6-10 µm, 1σ) |
 | Dose and level strips inside printed walls, weighing every dose and mapping every layer | packing and layer height from the dose and the height map, against the doser-line DEM | packing to ±0.02, height to ±5 µm (estimates) |
 | Seed defects (a short feed, a streak, a raised particle) and run the check-before-lase step | whether the check catches what matters before the laser does | all seeded defects found, under 2 % false alarms (estimate) |
-| Move the shroud, or the plate under it, at working speed | O₂ at the melt and spatter cleared under a moving local hood | at or under the box's own O₂ reading; with the box at 1,000 ppm and the hood fed clean argon, about 10-73 ppm at the plate with a 10-20 % purge or spill, 153-373 ppm without (section 7.1) |
+| Move the shroud, or the plate under it, at working speed | O₂ at the melt and spatter cleared under a moving local hood | at or under the box's own O₂ reading; with the box at 1,000 ppm and the hood fed clean argon, about 8-73 ppm at the plate with a 10-20 % purge or spill, 153-373 ppm without (section 7.1) |
 
 **What it costs and how long:** one precision axis, one line profilometer and a scan-controller upgrade are the main
 purchases. The rest is FT-1's. That is a small fraction of FT-1's own budget (estimate), and the six tests above are
@@ -771,7 +782,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 - A hybrid seed-plus-DED estimate for the channel-wall nozzle (section 9.1).
 - A rerun of the timing model with local dosing's containment walls lased, for rings and nozzles (section 5).
 - Two independent reviews of this README against its sources and script outputs, with their corrections applied.
-- A 2D CFD of the traveling shroud (12 cases: skirt gap, suction against supply, a purge, jet speed, gantry speed
+- A 2D CFD of the traveling shroud (13 cases: skirt gap, suction against supply, a purge, jet speed, gantry speed
   and a finer mesh), in place of the assumed entrainment (section 7.1).
 - ENABLE.01.27A's full text read and mapped (section 1), and a list for an FT-1-scale demonstration (section 10).
 
@@ -790,7 +801,8 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 - **The fiducial fix of 3 µm is a target,** and it sets the floor of the budget. Published scan-field calibrations reach
   about 6-10 µm (1σ per head), and none through an LPBF chamber's gas was found. It is the first thing to test.
 - **Some sources were read only second-hand:** Rindler's 2022 thesis and Pfalz et al. 2023 via Edison; Tenbrock et
-  al. 2021 not at all (closed access). Whether FT-1's RTC4 takes an encoder for on-the-fly work is not checked.
+  al. 2021 not at all (closed access). Whether FT-1's used RTC4 has the optional on-the-fly connector, and which
+  encoder signals it takes, is not checked (section 10).
 - **A claim from the first run was dropped:** "Renishaw: recoating 28 % of the time with one laser, 53 % with four"
   could not be traced to a source.
 - **The timing model leaves out** support structures, and rotary or DED runs of trusses and blocks. The containment
