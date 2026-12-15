@@ -52,14 +52,19 @@ def beam(g: Grid, z_um=0.0):
 
 
 def reflect_field(g: Grid, h_um, z_um=0.0, r=1.0):
-    k = 2 * math.pi / LAM_UM
+    # The surface's phase uses the same effective wavelength as the beam (M^2 lam, the first study's convention: the
+    # beam treated as one mode), so that a facet of slope s sends light to 2 s exactly and a curved surface focuses
+    # as the first study's formula has it. With the true wavelength the angles from slopes come out M^2 too large.
+    # The cost: phase-only (sub-wavelength) roughness scatters a little less (exp(-(4 pi sigma / lam)^2) with
+    # lam 1.18 instead of 1.07 um), which only touches the polished plate's haze.
+    k = 2 * math.pi / LAM_EFF_UM
     return beam(g, z_um) * r * np.exp(2j * k * h_um)
 
 
 def core_map(g: Grid, h_um, z_um=0.0):
     """eta(alpha) on the grid of alpha = lam_eff f (rad): |FFT(E_in^2 exp(i 2 k h))|^2, normalized to 1 for a flat
     surface at focus. Returns (alpha axis, eta 2D)."""
-    k = 2 * math.pi / LAM_UM
+    k = 2 * math.pi / LAM_EFF_UM                                   # see reflect_field
     E = beam(g, z_um)
     gg = E ** 2 * np.exp(2j * k * h_um)
     G = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(gg))) * g.dx ** 2
@@ -67,11 +72,12 @@ def core_map(g: Grid, h_um, z_um=0.0):
 
 
 def far_field(g: Grid, h_um, z_um=0.0):
-    """Reflected power per grid cell against direction offset beta = lam f (rad, direction cosines), summing to 1 (r = 1)."""
+    """Reflected power per grid cell against direction offset beta = lam_eff f (rad, direction cosines), summing to 1
+    (r = 1)."""
     Er = reflect_field(g, h_um, z_um)
     A = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(Er)))
     I = np.abs(A) ** 2
-    return LAM_UM * g.f, I / I.sum()
+    return LAM_EFF_UM * g.f, I / I.sum()
 
 
 def eta_at(alpha_axis, eta, ax, ay):
@@ -163,13 +169,15 @@ N_AL_SOLID = 1.37 + 10.2j
 N_AL_LIQUID = 2.6 + 8.0j
 
 
-def keyhole_rays(n, rng, depth_um, radius_um, front_deg, n_c=N_AL_LIQUID, w0_um=W0_UM, th0=None, max_bounce=30):
+def keyhole_rays(n, rng, depth_um, radius_um, front_deg, n_c=N_AL_LIQUID, w0_um=W0_UM, th0=None, max_bounce=30,
+                 wall_slope_rms=0.0):
     """Geometric ray trace into a vapor depression: a paraboloid of revolution (depth, rim radius) sheared so that its
     axis leans front_deg back from the vertical against the scan direction (+x here): the front wall (at +x) is then
     steeper than the rear. Incident rays: the focused Gaussian beam (positions N(0, w0/2), directions N(0, th0/2) about
     the vertical, going down). Each wall hit reflects specularly with liquid Al's Fresnel reflectance; the rest is
     absorbed. Returns the escaping rays' exit points on the rim plane, directions (going up) and powers, plus the
-    absorbed share and the number of bounces."""
+    absorbed share and the number of bounces. wall_slope_rms tilts the wall's normal at random at each hit (ripples
+    on a real, moving keyhole wall; the ideal paraboloid is a perfect cat's eye)."""
     th0 = th0 if th0 is not None else 2.5e3 / 254.4e3
     xy = rng.normal(0, w0_um / 2, (n, 2))
     ang = rng.normal(0, th0 / 2, (n, 2))
@@ -247,6 +255,9 @@ def keyhole_rays(n, rng, depth_um, radius_um, front_deg, n_c=N_AL_LIQUID, w0_um=
                 hi = np.where(Fm > 0, hi, mid)
             hit = qq + lo[:, None] * ee
             nn = -grad(hit)                                           # normal pointing into the cavity
+            if wall_slope_rms > 0:                                    # ripples on the wall: a random tilt at each hit
+                nn = nn + rng.normal(0, wall_slope_rms, nn.shape)
+                nn /= np.linalg.norm(nn, axis=1, keepdims=True)
             cosi = -np.sum(ee * nn, 1)
             Rr = fresnel_metal(cosi, n_c)
             absorbed[iw] += w[iw] * (1 - Rr)
@@ -255,7 +266,7 @@ def keyhole_rays(n, rng, depth_um, radius_um, front_deg, n_c=N_AL_LIQUID, w0_um=
             p[iw] = hit
             nb[iw] += 1
     up = d[:, 2] > 0
-    return dict(p=p, d=d, w=w, absorbed=absorbed, bounces=nb, escaped=up & ~act)
+    return dict(p=p, d=d, w=w, absorbed=absorbed, bounces=nb, escaped=up & ~act, flat=flat)
 
 
 def powder_dirs(n, rng, lobe="lambert"):
