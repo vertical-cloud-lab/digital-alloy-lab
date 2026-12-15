@@ -27,14 +27,15 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   or short rods up to about 25 mm across, frozen in the crucible under argon. It can't make plates. It needs an
   alumina or BN-coated crucible, a thermocouple, a copper chill, and a rule to melt under argon only
   ([§4](#4-can-the-furnace-cast-the-labs-aluminum-alloys)).
-- **First choice: a cast-and-lase screen.** Cast buttons of each composition in the furnace, then grind and
-  bead-blast them. Lase 200 W single tracks and small pads on them at 25 °C, 200 °C and about 400 °C. Measure
-  absorptivity on the same buttons, and age them in the furnace. It uses no powder. A first round could run on the
-  University of Utah's 400 W Aconity MIDI before the station exists, if it takes outside buttons
-  ([§5.6](#56-options-set-aside-and-an-outside-machine)).
+- **First choice: a cast-and-lase screen.** Cast buttons of each composition in the furnace, then grind and bead-blast
+  them. Lase 200 W single tracks (pool size, absorptivity) and small pads (cracking) on them at 25 °C, 200 °C and
+  about 400 °C. Measure absorptivity on the same buttons, and age them in the furnace. It uses no powder. A first
+  round could run on the University of Utah's 400 W Aconity MIDI before the station exists, if it takes outside
+  buttons ([§5.6](#56-options-set-aside-and-an-outside-machine)).
 - **Induction preheat under the laser would work, but a resistive hot block is simpler.** The generator could put
   1.9–2.5 kW into a 50 mm plate, and holding 400 °C under the laser takes about 33 W (models). A $500–1,500 resistive
-  hot block does the same job below 500 °C, with no coil tuning, no EMI, and no extra laser-safety work.
+  hot block does the same job below 500 °C, with no coil to design (a simple 4-turn coil would resonate above the
+  generator's band), no EMI, and no extra laser-safety work.
 - **Buy the 200 W laser chain now as the screening station, and add 400–500 W for LPBF later.** Everything except
   the laser carries over into FT-0 and FT-1, and the 200 W laser stays useful as the screening station
   ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)).
@@ -136,24 +137,24 @@ Depth / width in µm at 200 W, the 76.2 µm spot and 0.5 m/s
 
 ![Melt-pool depth versus plate temperature at 200 W](img/pool-depth-vs-preheat.png)
 
-- **Surface finish matters more than speed.** At A = 0.05, close to an ideal flat surface, 200 W doesn't melt pure
-  Al at 25 °C at all. Trapp's ground 1100 absorbed 0.08 and melted from about 100 W (below). So every button gets
-  the same blasted finish, and its absorptivity is measured. Going 10× slower on bead-blasted 6061 at 25 °C (0.1 instead of
-  1.0 m/s) adds only 7 µm of depth, from 17 to 24 µm. Al conducts heat away faster than a slower beam can add it, so
-  the levers are A·P/(T_liq − T0), the spot, and the layer.
-- **Cooling rates are in LPBF's range** (10⁵–10⁷ K/s for Al-Si, §3.4a and Edison's
-  [absorptivity review](edison/absorptivity-calorimetry/answer.md)). Cooling is 5.9–9.1 × 10⁶ K/s on bead-blasted surfaces at 25 °C, 1.2–3.6 × 10⁶ K/s
-  for powder layers on a 200 °C plate, and 0.5–2.2 × 10⁶ K/s on bead-blasted surfaces at 400 °C (trailing-edge
-  G·v). Rosenthal's formula agrees within about 10 %.
-- **Checks against measurements.** The process README's commissioning ladder on bare 6061 at 200 W and 0.5 m/s
-  gives 20–48 µm deep, 70–117 µm wide for A = 0.10–0.20 ([`process/README.md`](../fast-track/process/README.md)
-  §2). Sonawane (2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)) measured conduction-mode tracks 13–24 µm deep on bulk 6061 with a 70 µm spot over
-  300–1400 J/m (from Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md)). The model gives
-  17–24 µm for bead-blasted 6061 over 200–2000 J/m. Trapp et al. (2017,
-  [doi:10.1016/j.apmt.2017.08.006](https://doi.org/10.1016/j.apmt.2017.08.006)) measured A ≈ 0.08 on ground 1100
-  at 1.5 m/s with a 60 ± 5 µm spot, and saw melting begin at 100 ± 15 W. With that absorptivity and spot, the model
-  puts the onset at 121–145 W. So near the melting onset the model is conservative: it needs 20–45 % more power than
-  the experiment did.
+- **Surface finish matters more than speed.** At A = 0.05, close to an ideal flat surface, 200 W doesn't melt pure Al
+  at 25 °C at all. Trapp's ground 1100 absorbed 0.08 and melted from about 100 W (below). So every button gets the
+  same blasted finish, and its absorptivity is measured. Going 10× slower on bead-blasted 6061 at 25 °C (0.1 instead
+  of 1.0 m/s) adds only 7 µm of depth, from 17 to 24 µm. Al conducts heat away faster than a slower beam can add it,
+  so the levers are A·P/(T_liq − T0), the spot, and the layer.
+- **Cooling rates are in LPBF's range** (10⁵–10⁷ K/s for Al-Si, §3.4a and Edison's [absorptivity
+  review](edison/absorptivity-calorimetry/answer.md)). Cooling is 5.9–9.1 × 10⁶ K/s on bead-blasted surfaces at 25 °C,
+  1.2–3.6 × 10⁶ K/s for powder layers on a 200 °C plate, and 0.5–2.2 × 10⁶ K/s on bead-blasted surfaces at 400 °C
+  (trailing-edge G·v). Rosenthal's formula agrees within about 10 %.
+- **Checks against measurements.** The process README's commissioning ladder on bare 6061 at 200 W and 0.5 m/s gives
+  20–48 µm deep, 70–117 µm wide for A = 0.10–0.20 ([`process/README.md`](../fast-track/process/README.md) §2).
+  Sonawane (2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)) measured conduction-mode
+  tracks 13–24 µm deep on bulk 6061 with a 70 µm spot over 300–1400 J/m (from Edison's [thin-layer
+  review](edison/preplaced-thin-layers/answer.md)). The model gives 17–24 µm for bead-blasted 6061 over 200–2000 J/m.
+  Trapp et al. (2017, [doi:10.1016/j.apmt.2017.08.006](https://doi.org/10.1016/j.apmt.2017.08.006)) measured A ≈ 0.08
+  on ground 1100 at 1.5 m/s with a 60 ± 5 µm spot, and saw melting begin at 100 ± 15 W. With that absorptivity and
+  spot, the model puts the onset at 121–145 W. So near the melting onset the model is conservative: it needs 20–45 %
+  more power than the experiment did.
 
 ### 3.2 LPBF windows at 200 W
 
@@ -335,9 +336,8 @@ What the models say ([`models/furnace_casting.py`](models/furnace_casting.py),
 | LPBF, for comparison | 10⁴–10⁷ K/s | 0.5–2 µm cells | |
 
 Short of melt spinning, no casting route reaches LPBF's cooling rate, and none needs to: the laser remelts the
-surface. The
-casting has to be sound, homogeneous, of the right composition and fine enough that its primary intermetallics
-dissolve in the laser pool. A chill helps with all four.
+surface. The casting has to be sound, homogeneous, of the right composition and fine enough that its primary
+intermetallics dissolve in the laser pool. A chill helps with all four.
 
 **What it would need to do more.**
 - **Rods:** a bottom-pour crucible pushed by argon overpressure into a copper rod mold below the coil, as melt
@@ -354,7 +354,8 @@ Cast 10–30 g buttons of each composition in the furnace. Section, grind and be
 on each button:
 
 - single tracks at 200 W and 0.1–1.0 m/s;
-- 5 × 5 mm pads at 50–80 µm hatch, which add the overlap and restraint a single track lacks;
+- 5 × 5 mm pads at 50–80 µm hatch, which add the overlap and restraint a single track lacks (the crack ranking
+  comes from these);
 - the same at 25 °C and 200 °C, then at the pool-matching preheat on the hot block (rank 2).
 
 Calibrate absorptivity by calorimetry on the same buttons. Then age the tracks in the furnace under argon, with the
@@ -362,9 +363,10 @@ thermocouple.
 
 **What it tells you**
 - **Solidification-crack susceptibility at LPBF cooling rates:** cracks per mm² of pad and per mm of track, ranked
-  against Kou's index |dT/d(f_S^½)| from a Scheil calculation. The index can't see grain refiners (Zr, Sc, Ti,
-  TiB₂), which stop cracking by making the grains equiaxed rather than by changing the freezing path (Edison's
-  [crack-index review](edison/crack-indices/answer.md)). Compositions that rely on a refiner are where an experimental screen adds the most.
+  against Kou's index |dT/d(f_S^½)| from a Scheil calculation. The index can't see grain refiners (Zr, Sc, Ti, TiB₂),
+  which stop cracking by making the grains equiaxed rather than by changing the freezing path (Edison's [crack-index
+  review](edison/crack-indices/answer.md)). Compositions that rely on a refiner are where an experimental screen adds
+  the most.
 - **Melt-pool width, depth and shape** against power, speed and preheat. These calibrate absorptivity and the model
   for each alloy, so later LPBF parameters start from data.
 - **Porosity type:** keyhole pores at low speed, and gas pores carried over from the casting.
@@ -387,22 +389,22 @@ thermocouple.
   [doi:10.1016/j.optlaseng.2011.01.007](https://doi.org/10.1016/j.optlaseng.2011.01.007)) and AlSi10Mg with and
   without Ni (de Moura et al. 2022, [doi:10.1007/s00170-022-09263-4](https://doi.org/10.1007/s00170-022-09263-4)).
 - **Published index values for the reference alloys.** Kou (2021,
-  [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl database
-  and Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2219 1,649 °C. That is the order in
-  which they crack in welds, and all three of the first crack in LPBF. Thermo-Calc's TCAL6 gives 6,504 °C for 7075
-  (Li et al. 2020, [doi:10.1007/s11661-020-06073-9](https://doi.org/10.1007/s11661-020-06073-9)), so values from
-  different databases can't be mixed. Hyer's index for binary Al–Si falls from 5,875 °C at 0.5 % Si through 2,292
-  at 1 %, 945 at 2 % and 449 at 4 % to 95 at 10 % and 0 at the eutectic. No published values were found for AlSi10Mg, Al-Mg-Sc-Zr,
-  Al-Ce, Al-Fe or Al-Mn-Cr-Zr. Across 101 published Al alloys, the index alone called crack or no crack right
-  70–80 % of the time, in an unpublished 2026 validation that Edison read (no public copy found). From Edison's
-  [crack-index review](edison/crack-indices/answer.md).
+  [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl database and
+  Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2219 1,649 °C. That matches the order in
+  which they crack in welds, and the first three all crack in LPBF. Thermo-Calc's TCAL6 gives 6,504 °C for 7075 (Li et
+  al. 2020, [doi:10.1007/s11661-020-06073-9](https://doi.org/10.1007/s11661-020-06073-9)), so values from different
+  databases can't be mixed. Hyer's index for binary Al–Si falls from 5,875 °C at 0.5 % Si through 2,292 at 1 %, 945 at
+  2 % and 449 at 4 % to 95 at 10 % and 0 at the eutectic. No published values were found for AlSi10Mg, Al-Mg-Sc-Zr,
+  Al-Ce, Al-Fe or Al-Mn-Cr-Zr. Across 101 published Al alloys, the index alone called crack or no crack right 70–80 %
+  of the time, in an unpublished 2026 validation that Edison read (no public copy found). From Edison's [crack-index
+  review](edison/crack-indices/answer.md).
 - **Single tracks under-call cracking, so rank on pads.** Del Guercio et al. (2024,
-  [doi:10.1007/s43939-024-00154-x](https://doi.org/10.1007/s43939-024-00154-x)) lased single tracks on 10 mm ×
-  0.5 mm AA2024 discs with a 200 W laser and an 80 µm spot, close to this station's setup. Tracks at the two closest
-  point spacings didn't crack, yet LPBF cubes built at one of those spacings did. They put it down to the many more
+  [doi:10.1007/s43939-024-00154-x](https://doi.org/10.1007/s43939-024-00154-x)) lased single tracks on 10 mm × 0.5 mm
+  AA2024 discs with a 200 W laser and an 80 µm spot, close to this station's setup. Tracks at the two closest point
+  spacings didn't crack, yet LPBF cubes built at one of those spacings did. They put it down to the many more
   overlapping tracks and high-angle grain boundaries in a build. Multi-track pads on bulk 6061 did crack, at 15–37
-  cracks/mm² (Sonawane 2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)). So rank alloys on pads, read a crack-free single track as
-  no evidence either way, and expect builds to crack more than pads.
+  cracks/mm² (Sonawane 2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)). So rank alloys on
+  pads, read a crack-free single track as no evidence either way, and expect builds to crack more than pads.
 - **Melt-pool size: within about 10 %.** Bogdanova et al. (2024,
   [doi:10.3390/jmmp8010007](https://doi.org/10.3390/jmmp8010007)) found AlSi10Mg powder-layer tracks about 10 %
   wider and deeper on LPBF-built substrates than on cast ones. NIST's AM Bench used bare plates (IN625, not Al)
@@ -414,13 +416,13 @@ thermocouple.
 - **What it misses:** lack of fusion between layers, heat build-up and in-situ aging, oxide and moisture from powder,
   and liquation cracking in reheated layers. Wimmer 2023 found that LPBF 7075+Si cracked mostly by liquation or
   segregation, which first-pass tracks can't show. Pads catch some of it; rank 3 and real LPBF catch the rest.
-- **The casting's own intermetallics.** An LPBF pool is liquid for about 1 ms, so coarse primary Al₃Zr, Al₃Ti,
-  Al₆Mn or Al₁₃Fe₄ from a slow casting may not dissolve. Al₃Zr can dissolve at a pool's center and survive or
-  re-form at its edges (Michi et al., [doi:10.1080/09506608.2021.1951580](https://doi.org/10.1080/09506608.2021.1951580)).
-  Laser tracks refined Al₁₁Ce₃ in cast Al-Ce about tenfold. Atomized powder keeps Zr and Sc in solution instead.
-  So a refiner that works in powder may look weaker on a button (from Edison's
-  [casting review](edison/small-melt-casting/answer.md)). Chill the castings, and check at least one composition
-  against powder LPBF.
+- **The casting's own intermetallics.** An LPBF pool is liquid for about 1 ms, so coarse primary Al₃Zr, Al₃Ti, Al₆Mn
+  or Al₁₃Fe₄ from a slow casting may not dissolve. Al₃Zr can dissolve at a pool's center and survive or re-form at its
+  edges (Michi et al., [doi:10.1080/09506608.2021.1951580](https://doi.org/10.1080/09506608.2021.1951580)). Laser
+  tracks refined Al₁₁Ce₃ in cast Al-Ce about tenfold. Atomized powder keeps Zr and Sc in solution instead. So a
+  refiner that works in powder may look weaker on a button (from Edison's [casting
+  review](edison/small-melt-casting/answer.md)). Chill the castings, and check at least one composition against powder
+  LPBF.
 
 **Hardware beyond what the lab owns**
 
@@ -474,11 +476,13 @@ Preheat also overages the material: AlSi10Mg is already overaged as built on a 1
 [doi:10.3390/met8110954](https://doi.org/10.3390/met8110954)). Preheating to 250 °C removed distortion in AlSi10Mg
 (Buchbinder et al., J. Laser Appl. 2014, [doi:10.2351/1.4828755](https://doi.org/10.2351/1.4828755)).
 
-**Hardware.** **$500–1,500**: the H2 controller (PID, SSR and an independent limit, $420–650), H3 thermocouples,
-H4b ceramic standoffs, four 3/8 in. cartridge heaters ($28–101 each in search results: Tempco at Zoro, Omega's CIR
-line; check the sheath rating for 450–500 °C) and a drilled block (estimate). FT-0's own heated plate is
-built for 200 °C and its block cuts out at 240 °C ([`heat.md`](../heat.md)), so 300–450 °C needs this separate
-block. At 450 °C a 60 × 60 × 20 mm block loses about 60 W if it is bare aluminum and about 190 W if it is oxidized steel, by radiation and natural convection. Four alumina standoffs add about 60 W, and steatite ones about 10 W. Even the worst case is well within four cartridges (estimates: ε 0.1 or 0.8, h ≈ 8 W/m²·K).
+**Hardware.** **$500–1,500**: the H2 controller (PID, SSR and an independent limit, $420–650), H3 thermocouples, H4b
+ceramic standoffs, four 3/8 in. cartridge heaters ($28–101 each in search results: Tempco at Zoro, Omega's CIR line;
+check the sheath rating for 450–500 °C) and a drilled block (estimate). FT-0's own heated plate is built for 200 °C
+and its block cuts out at 240 °C ([`heat.md`](../heat.md)), so 300–450 °C needs this separate block. At 450 °C a 60 ×
+60 × 20 mm block loses about 60 W if it is bare aluminum and about 190 W if it is oxidized steel, by radiation and
+natural convection. Four alumina standoffs add about 60 W, and steatite ones about 10 W. Even the worst case is well
+within four cartridges (estimates: ε 0.1 or 0.8, h ≈ 8 W/m²·K).
 
 **Safety.** Hot surfaces (S24 gloves, hot-surface labels), the independent limit controller, argon cover against
 oxidation, and ceramic standoffs to keep heat off the box's seals.
@@ -518,7 +522,8 @@ safety kit's powder items, and the A = 0.20 powder fit.
 **The physics works.** The models ([`induction_em.py`](models/induction_em.py),
 [`plate_thermal.py`](models/plate_thermal.py)):
 - A 4-turn pancake coil 3 mm under a 50 × 6 mm 6061 plate couples at 32 % (25 °C) to 41–42 % (400–500 °C) at
-  45 kHz, with L ≈ 0.30 µH. It could put 1.9–2.5 kW into the plate before the generator hits its 6 kW limit.
+  45 kHz, with L ≈ 0.30 µH. It could put 1.9–2.5 kW into the plate before the generator hits its 6 kW limit, if it
+  could be tuned (problem 2 below).
 - Holding 400 °C takes about 33 W into the plate. Under a laser plan of 80 W absorbed (25 tracks, 9 pads, then 10
   passes over one pad), the thermocouple stays within 398.8–405.7 °C and the generator averages 23–25 W into the
   plate. The center of the top surface peaks at 447 °C during the repeated passes.
@@ -583,12 +588,13 @@ wins.
 - **Lasing buttons on someone else's LPBF machine.** The nearest open-architecture machine found is the University of
   Utah's Aconity MIDI in the Merrill Engineering Building: 400 W, a Ø170 × 200 mm build space, 10 µm minimum layers,
   an induction heater that preheats the platform to 1200 °C, and aluminum allowed ([Utah Aerospace
-  Hub](https://aerospace.research.utah.edu/?p=67)). Its service page posts $120/h depending on material, and puts university students, staff and
-  faculty first ([mep.utah.edu](https://mep.utah.edu/?p=4443)). A day of lasing would be about $1,000 (estimate), against $10,500–15,500 for the
-  station. It would give 400 W tracks on preheated buttons, which is what the screen tries to imitate at 200 W, and
-  it could also print the passing compositions once there is powder. Whether it takes BYU users and lases loose cast
-  buttons, and how much hands-on time comes with the rate, wasn't asked. So it is a possible first round or a check
-  on the 200 W results, not a replacement for a station the lab controls.
+  Hub](https://aerospace.research.utah.edu/?p=67)). Its service page posts $120/h depending on material, and puts
+  university students, staff and faculty first ([mep.utah.edu](https://mep.utah.edu/?p=4443)). A day of lasing would
+  be about $1,000 (estimate), against $10,500–15,500 for the station. It would give 400 W tracks on preheated buttons,
+  which is what the screen tries to imitate at 200 W, and it could also print the passing compositions once there is
+  powder. Whether it takes BYU users and lases loose cast buttons, and how much hands-on time comes with the rate,
+  wasn't asked. So it is a possible first round or a check on the 200 W results, not a replacement for a station the
+  lab controls.
 
 ## 6. One-page plan for the best option: the cast-and-lase screen
 
@@ -599,8 +605,8 @@ wins.
 crack-free, and 6061 and 7075 cracking on a cold plate (Uddin 2018; Velikajne 2026). Hyer's Al–Si binaries make a
 ready calibration series: in LPBF, Al-1Si and Al-2Si cracked, Al-0.5Si showed hairline cracks, and Al-4Si and
 Al-12.6Si didn't (Hyer 2021). They are the easiest alloys to cast (no Mg or Zn), from an Al-20Si master alloy
-diluted with 1100, as Hyer made their powders. If the pads can't reproduce
-these, add thin layers (rank 3) before trusting the screen.
+diluted with 1100, as Hyer made their powders. If the pads can't reproduce these, add thin layers (rank 3) before
+trusting the screen.
 
 | Weeks (estimate) | Furnace | Laser station | Decision |
 |---|---|---|---|
@@ -610,7 +616,8 @@ these, add thin layers (rank 3) before trusting the screen.
 | 8–12 | Cast the next round from what the first one ranks | Matrix on 6–10 new compositions; SEM/EBSD and microhardness at BYU | Pick 2–3 compositions for atomizing and LPBF at 400–500 W |
 
 **Per button:**
-- about 1 g for ICP-MS, sampled at the top and bottom (estimate);
+- ICP samples from the top and bottom halves of a vertical section, 0.1–1 g each (Edison's
+  [Mg and Zn review](edison/mg-zn-recovery/answer.md));
 - a ground and bead-blasted face with 9 single tracks (3 speeds at each of 3 plate temperatures) and 3 pads;
 - a 10 mm disc 0.5–0.6 mm thick for calorimetry, sliced from the button. Use Trapp's method as Edison's
   [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out: a porous alumina holder, two 76 µm
@@ -632,6 +639,7 @@ Add the hot block, $500–1,500, from week 2.
 - Grain refiners don't dissolve in the casting, or their coarse primaries survive the laser: raise the superheat
   within the casting review's windows, chill, and compare one composition with powder LPBF.
 - Liquation cracking is invisible to first-pass tracks: use pads and, later, rank 3.
+- Mg or Zn comes out off target: overcharge as in §4, and correct each charge from the last button's ICP.
 
 ## 7. Models
 
@@ -654,7 +662,8 @@ Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib:
 
 ## 8. Literature
 
-Edison runs (LITERATURE_HIGH) are in [`edison/`](edison/), each with its query, answer, artifacts and references. [`edison/README.md`](edison/README.md) indexes them and lists the corrections:
+Edison runs (LITERATURE_HIGH) are in [`edison/`](edison/), each with its query, answer, artifacts and references.
+[`edison/README.md`](edison/README.md) indexes them and lists the corrections:
 
 | Run | Topic |
 |---|---|
@@ -682,14 +691,21 @@ it.
 
 **Done**
 - Read the furnace repo and preprint, and the laser, optics, process and parts files in this repo (§2).
-- Melt-pool, window and reach-map model at 200 W for eight alloys, three surfaces, three spots and five plate
+- Melt-pool, window and reach-map model at 200 W for eight alloys, three surfaces, three spots and up to five plate
   temperatures (§3).
 - Finite-volume check with temperature-dependent properties and latent heat: the preheat and pool-matching
-  rules hold for pool size within 5 %, but the preheated pool cools 3–3.4× slower (§3.4a).
+  rules hold for pool size within 5 %, but the preheated pool cools 3–3.4× slower (§3.4a, with a figure).
 - Eddy-current model of the furnace coil and a pancake coil; 3D plate thermal model under the laser plan;
   lumped furnace melting, freezing and evaporation model; geometry check for a laser down the tube (§4, §5.4).
+- Coil-tuning check: a simple 4-turn pancake would resonate above the generator's band on the furnace's head, and a
+  two-layer 8-turn one would tune if the furnace coil runs at 30–45 kHz (§5.4).
 - Cost roll-up from parts.csv rows, search-result prices and labeled estimates (§5).
-- Seven Edison literature runs fetched and committed; every cited DOI resolved and its title checked (§8).
+- Seven Edison literature runs fetched and committed, with an index and corrections in
+  [`edison/README.md`](edison/README.md); e-mail addresses quoted from papers removed from the trajectories. Every
+  cited DOI resolved and its title checked (§8).
+- Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
+  screen (§5.1, §6).
+- A nearby 400 W open-architecture LPBF machine with induction preheat, at the University of Utah (§5.6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
 
 **Not done**
@@ -702,3 +718,6 @@ it.
 - No Scheil calculation or Kou index for the lab's candidate compositions. §5.1 uses published values for the
   reference alloys.
 - Not asked: whether the University of Utah's Aconity MIDI (§5.6) takes BYU users and lases cast buttons.
+- BYU's microhardness and ICP access and fees weren't checked (§2.4).
+- The papers behind the Edison numbers weren't re-read in full; only their DOIs, titles and, for Hyer 2021, the
+  abstract were checked.
