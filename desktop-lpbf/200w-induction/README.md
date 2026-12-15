@@ -176,8 +176,13 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   ([`process.md`](../fast-track/analysis/configurations/readme_parts/process.md)). Most windows narrower than about
   30 mm²/s sit on the 50 µm hatch floor at speeds near the bottom of the range, which leaves no room for the
   ±10–20 µm scatter of a hand-spread layer.
-- 20 µm layers help: at 25 °C they open 6061 (45 mm²/s) and Al-Ce (38). The 51 µm spot closes every window at
-  30 µm layers (model).
+- **Layers and spot size.** 20 µm layers help: at 25 °C they open 6061 (45 mm²/s) and Al-Ce (38). A smaller spot
+  doesn't. At 51 µm, King's keyhole margin caps the power below 200 W at every speed the hurrySCAN 25 allows
+  (93–189 W over 0.3–1.25 m/s). On a 25 °C or 200 °C plate, that capped power leaves pools too shallow for a 50 µm
+  hatch at 30 µm layers, so every window closes. On a 300–400 °C plate they reopen, at up to about 80 mm²/s. A
+  110 µm spot does about as well as the 76 µm one. It is a little worse on cooler plates (6061 at 200 °C: 44
+  instead of 50 mm²/s) and better only at 400 °C, for AlSi10Mg (187 against 145 mm²/s). All from the model,
+  [`out/windows_200w.csv`](out/windows_200w.csv).
 - **So 200 W can print AlSi10Mg, and other alloys only on a hot plate with a well-known absorptivity.** For new
   compositions, absorptivity is the unknown, and 200 W leaves no margin for it.
 
@@ -473,7 +478,7 @@ Preheat also overages the material: AlSi10Mg is already overaged as built on a 1
 H4b ceramic standoffs, four 3/8 in. cartridge heaters ($28–101 each in search results: Tempco at Zoro, Omega's CIR
 line; check the sheath rating for 450–500 °C) and a drilled block (estimate). FT-0's own heated plate is
 built for 200 °C and its block cuts out at 240 °C ([`heat.md`](../heat.md)), so 300–450 °C needs this separate
-block. At 450 °C a 60 mm block loses tens of watts (estimate, as in the plate model), well within four cartridges.
+block. At 450 °C a 60 × 60 × 20 mm block loses about 60 W if it is bare aluminum and about 190 W if it is oxidized steel, by radiation and natural convection. Four alumina standoffs add about 60 W, and steatite ones about 10 W. Even the worst case is well within four cartridges (estimates: ε 0.1 or 0.8, h ≈ 8 W/m²·K).
 
 **Safety.** Hot surfaces (S24 gloves, hot-surface labels), the independent limit controller, argon cover against
 oxidation, and ceramic standoffs to keep heat off the box's seals.
@@ -553,6 +558,9 @@ carbon-steel susceptor heated to 800 °C with a 960 W, roughly 100 kHz driver.
 **Hardware:** **$1,500–4,000**: a 2.3 µm pyrometer from about $1,000 (Optris CTlaser 3M at Instrumart), plus
 estimates for the coil, EMI parts, a sleeve and a mount. **Safety:** everything in rank 1, plus RF exposure near the
 coil, stray metal heating near it, and laser light through quartz. **Time:** 4–8 weeks after the station (estimate).
+**Reuses:** the furnace's generator, heating head and chiller; this folder's
+[`induction_em.py`](models/induction_em.py) and [`plate_thermal.py`](models/plate_thermal.py) for the coil and the
+control loop; FT-0's box, interlocks and eyewear.
 
 **Verdict.** Worth it only above 500 °C, which Al doesn't need, or for very fast heating. Otherwise the hot block
 wins.
