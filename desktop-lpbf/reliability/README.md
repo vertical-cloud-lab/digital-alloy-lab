@@ -431,6 +431,8 @@ the first set has proven itself, inside their own return windows.
 
 The plan is in [`maintenance-plan.md`](maintenance-plan.md):
 
+- **daily:** room O₂ monitor, cooling on and flowing before the laser, argon stock, the HEPA's pressure
+  drop and the build log; laser and gas off at the end of the day;
 - **every build:** a fresh cover slide; look at the blade cord; vacuum the piston gap; dried powder with the
   dose set for the lot; argon checked; an interlock self-test; a pressure-decay check and an O₂
   cross-check at the purge; the HEPA's pressure drop logged after;
@@ -560,8 +562,10 @@ answer, reference list and full trajectory:
 **Not done**
 
 - **No measured downtime for any machine.** Every rate in the model is an estimate or a vendor figure. No
-  fleet, survey or insurer data were found. Wohlers, AMUG, America Makes and MTC publish none that we could
-  find.
+  fleet, survey or insurer data were found. Edison's review notes that the America Makes standardization
+  roadmap calls for reliability and prognosis standards for AM equipment but gives no data. The Wohlers
+  Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up. A LEGO Group talk
+  benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404.
 - **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO). The Pi tunnel was not used: the
   pages that blocked the runner were equipment descriptions, and a blocked page is listed as such in
   `facilities.csv`.

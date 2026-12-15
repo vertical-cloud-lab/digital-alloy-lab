@@ -6,6 +6,18 @@ times are estimates for one trained person. Checks marked *ftctl* are meant to r
 so the operator only reads the result. Most of them are changes still to be written
 ([`control/`](../fast-track/control/README.md) has the faults they hook into).
 
+## Daily, on days the machine runs
+
+FT-1's builds take hours, so a day may hold several. These checks are once a day.
+
+| Check | Cause | Time |
+|---|---|---|
+| Start of day: the room O₂ monitor reads about 20.9 % and its self-test passes | X2, G3 | 1 min |
+| Chiller or cooling loop on, at its setpoint, and flowing before the laser is switched on (*ftctl*) | C1 | 2 min, plus warm-up |
+| Count full argon cylinders against the day's builds; order more before the last spare is on the manifold | G5 | 2 min |
+| Read the HEPA's pressure drop and yesterday's build log; act on anything flagged | G1, all | 5 min |
+| End of day: laser off and keyed off, argon closed at the cylinders, powder and waste in closed, labeled metal containers | X2, G5 | 5 min |
+
 ## Every build
 
 **Before**
