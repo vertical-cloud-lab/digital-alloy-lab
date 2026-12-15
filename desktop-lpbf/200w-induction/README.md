@@ -41,8 +41,10 @@ commit and a line. In the text they are called the lab's records, with the file 
   the 8 alloys on a 25 °C plate, 6 at 200 °C and all 8 at 300 °C (6 if the powder absorbs 0.15 instead of 0.20) and
   400 °C (8 either way) (§3.6). So a single-layer screen on a 300–400 °C hot block reaches every alloy the model
   covers. At 400 W (348 W through the optics) a 25 °C plate already opens all eight.
-- **Can the induction module cast without atomizing? Yes, in two ways, but only with AMAZEMET's agreement.** No
-  record shows AMAZEMET allowing or forbidding either.
+- **Can the induction module cast without atomizing? Yes, in two ways, but only with AMAZEMET's agreement.** AMAZEMET
+  has offered "granulating or ingot casting as an option" for this furnace (its 2023 rePOWDER page, §4), but the
+  lab's unit has no casting option fitted, and no record shows AMAZEMET allowing or forbidding a casting run on it.
+  Ask AMAZEMET about that option first.
   - **Freeze the charge in the crucible** (power off, rod down), the state a generator trip leaves. It gives a
     100–500 g ring 57 mm across around the sealing rod, but a slow one: 3–24 min to freeze and a secondary dendrite arm
     spacing (SDAS) of 43–95 µm (model).
@@ -135,9 +137,14 @@ first step without an arc melter.
   A replacement has no date yet. The lab's own 316L cup, B′, is designed and on `main`, but building
   it or buying one was still undecided on 2026-12-12
   ([requirements L72, L168](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ceec512b3139e108b8e3ed058ee78813060e570f/docs/requirements/atomizer.md#L168)).
-- **O₂ before the next run.** The O₂ read about 500–1000 ppm before and 352 ppm during the Nov 13 pour. Whether that
-  was a leak or the sensor is unsettled, and the lab's analysis asks for a rate-of-rise test and a sensor check
-  against cylinder argon first ([Nov 13 analysis](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d2d0d04daf289ed3f77ca9c634dfeeaf5e15c900/atomizer-runs/2026-11-13/README.md#L24-L31)).
+- **O₂ before the next run.** The O₂ read about 500–1000 ppm before and 352 ppm during the Nov 13 pour. The gas wash
+  reaches about 20 ppm
+  ([manual notes L244](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb547ce49e31f58368f2d65255cf56393af78/atomizer-training/manual.md#L244)),
+  and AMAZEMET's 2023 page claimed "below 0.5 ppm" for its AU-series machines
+  ([archived copy](https://web.archive.org/web/20230402090716/https://www.amazemet.com/repowder/)).
+  Whether Nov 13 was a leak or the sensor is unsettled, and the lab's analysis asks for a rate-of-rise test and a
+  sensor check against cylinder argon first
+  ([Nov 13 analysis](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d2d0d04daf289ed3f77ca9c634dfeeaf5e15c900/atomizer-runs/2026-11-13/README.md#L24-L31)).
 
 ### 2.3 What it has made
 
@@ -517,17 +524,30 @@ absorptivity 0.20 (and 0.15), 76 µm spot ([`out/windows_hot_layers.csv`](out/wi
 
 ## 4. Can the induction module cast the lab's aluminum alloys without atomizing?
 
-**Yes, in two ways, both off-label until AMAZEMET agrees in writing.** The furnace head comes from a line built for
-"melting, pouring and vacuum casting ... of copper- or aluminium-alloys" (Indutherm's GU500 manual, §2.1). But the
-rePOWDER uses it to feed a sonotrode, and no record in the lab's notes shows AMAZEMET allowing or forbidding a melt
-that isn't atomized. Nothing in the literature does it either: Edison's
-[rePOWDER casting review](edison/atomizer-melt-casting/answer.md) found "no publication ... that diverts part of a
-single
-rePOWDER induction melt into a cast coupon", and no AMAZEMET instruction approving a pour onto a stopped sonotrode.
-The closest published work, on a rePOWDER at Mintek, made Al-10Cu powder by induction and a separate 50 g rod in the
-machine's arc module (Ukabhai et al. 2025,
-[doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001); from its abstract and Edison's
-extraction, since the publisher's page showed a captcha). The lab's unit has no arc module.
+**Yes, in two ways, both off-label until AMAZEMET agrees in writing. AMAZEMET has also offered an ingot-casting
+option for this furnace, which the lab's unit doesn't have.**
+- **The makers meant the furnace to cast as well.** The furnace head comes from a line built for "melting, pouring
+  and vacuum casting ... of copper- or aluminium-alloys" (Indutherm's GU500 manual, §2.1). Announcing the unit that
+  became the AUS 500, Blue Power and AMAZEMET said "The machine can also be used for granulating and ingot casting"
+  ([Metal AM, 2020-11-12](https://www.metal-am.com/blue-power-and-amazemet-develop-compact-ultrasonic-atomiser/);
+  [2021-09-27](https://www.metal-am.com/blue-power-to-showcase-ultrasonic-atomiser-at-formnext/) gives the name).
+  AMAZEMET's rePOWDER page of 2023 offered the induction version "for granulating or ingot casting as an option"
+  ([archived copy, 2023-04-02](https://web.archive.org/web/20230402090716/https://www.amazemet.com/repowder/)). The current page lists
+  suction casting among the platform's processes and no longer mentions ingot casting
+  ([rePOWDER page](https://www.amazemet.com/repowder), checked 2026-12-15).
+- **The lab's unit has no casting option fitted.** AMAZEMET's manual has a vacuum-casting procedure, which the lab's
+  notes mark as a casting option not fitted on its unit
+  ([manual notes L228](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb547ce49e31f58368f2d65255cf56393af78/atomizer-training/manual.md#L228)).
+  They don't record which module it belongs to. Nothing public says what the ingot-casting option's hardware is or
+  whether it can be added later, so the first question for AMAZEMET is whether the lab's unit can take it.
+- **As the unit stands, the rePOWDER uses the furnace to feed a sonotrode,** and no record in the lab's notes shows
+  AMAZEMET allowing or forbidding a melt that isn't atomized. No publication does it either: Edison's
+  [rePOWDER casting review](edison/atomizer-melt-casting/answer.md) found "no publication ... that diverts part of a
+  single rePOWDER induction melt into a cast coupon", and no AMAZEMET instruction approving a pour onto a stopped
+  sonotrode. The closest published work, on a rePOWDER at Mintek, made Al-10Cu powder by induction and a separate 50 g
+  rod in the machine's arc module (Ukabhai et al. 2025,
+  [doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001); from its abstract and Edison's
+  extraction, since the publisher's page showed a captcha). The lab's unit has no arc module.
 
 The routes, with the casting model ([`models/repowder_casting.py`](models/repowder_casting.py),
 [`out/repowder_casting.json`](out/repowder_casting.json)):
@@ -632,6 +652,8 @@ charge is solid, melt under the 150 mbar argon overpressure, and add Mg and Zn l
 extrapolated under 1 % for Zn and 1–5 % for Mg, mostly as dross, and gave starting overcharges of 3–5 % Mg and 1–2 % Zn.
 
 **So the casting answer is:**
+- **Ask AMAZEMET about its ingot-casting option first:** whether the lab's unit can take it, what mold and charge it
+  uses, and whether it suits aluminum. If it can, it does route B's job with AMAZEMET's own parts.
 - **Route A** for non-Si alloys, as a source of same-melt substrates and as a fallback for a composition that won't
   atomize. It needs AMAZEMET's OK and costs a rod each time.
 - **Route B** only if AMAZEMET agrees to a pour with the stack out and a bigger bore.
@@ -681,6 +703,10 @@ lab's machine (§2.3).
   the powder in 15–63 µm. That is 17–30 g from a 300 g charge (model, `lab_bronze_check` in
   [`out/atomizer_powder.json`](out/atomizer_powder.json)).
 - 10 % of the pooled bronze charge passed 63 µm.
+- The furnace's maker said bronze can reach a d50 of 40–60 µm on the AUS 500, without giving the frequency
+  ([Metal AM, 2021-09-27](https://www.metal-am.com/blue-power-to-showcase-ultrasonic-atomiser-at-formnext/)). At
+  40 or 60 kHz that is 0.9–1.7× Lang, against the lab's 2.2×, so the lab's 104 µm isn't the machine's limit
+  (Lang's 46 µm at 40 kHz from `lab_bronze_check`, and 35 µm at 60 kHz by its f^(−2/3) scaling).
 
 So plan on the Singh rows until a weighed aluminum run says otherwise.
 
@@ -1320,7 +1346,7 @@ from the same melt (rank 2) as the fallback, and measure absorptivity first (ran
 2. **The atomizer runs again:**
    - a collection cup that works (the lab's B′ or AMAZEMET's);
    - the O₂ rate-of-rise and sensor check passed;
-   - AMAZEMET's written answer on non-atomizing runs (§4).
+   - AMAZEMET's written answer on non-atomizing runs and on its ingot-casting option (§4).
 3. **An aluminum recipe whose powder is weighed:** at least about 20 g under 63 µm from a 300 g charge. That covers
    one composition's calorimetry cup, six single-layer slices and three 10-layer pads, at about 0.5 g a spreader
    pass (estimate).
@@ -1340,7 +1366,7 @@ calibration castings.
 
 | Weeks (estimate) | Atomizer | Laser station | Decision |
 |---|---|---|---|
-| 0–3 | Order or build the cup. Run the O₂ check. Ask AMAZEMET about routes A and B and about stopping a pour. Make a plate-height gauge | Phone OCO. Order L1 (with a two-pole 208/240 V circuit) or L1b, the rest of the station, the hot block and the powder-layer kit. Ask IPG to confirm back-reflection protection by serial number (#454). Start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Cup in, O₂ check passed? |
+| 0–3 | Order or build the cup. Run the O₂ check. Ask AMAZEMET about its ingot-casting option, routes A and B, and stopping a pour. Make a plate-height gauge | Phone OCO. Order L1 (with a two-pole 208/240 V circuit) or L1b, the rest of the station, the hot block and the powder-layer kit. Ask IPG to confirm back-reflection protection by serial number (#454). Start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Cup in, O₂ check passed? |
 | 3–10 | 4047 and 6061 runs: weigh the yield, sieve at 250, 63 and 45 µm, keep the bowl's puck; a route B ingot of each if AMAZEMET agrees | First light, 2.4–6.9 weeks after the order (FT-0, §6.1). Power check (L9) and a focus ladder on bead-blasted 6061, tilted as #454 says. Calorimetry on the shelf AlSi10Mg and on 6061 (rank 3). AlSi10Mg single layers at 25–400 °C | 20 g or more under 63 µm a run? Measured A against the model's 0.20? |
 | 8–12 | The first new compositions, two runs each | The hot block in, 1–2 weeks after first light. Calibration: single layers and pads of 4047 and 6061 on same-melt slices at 300 and 400 °C; AlSi10Mg pads for density | Does the screen reproduce the known ranking? |
 | 12–18 | The next round, from what the first one ranks | The matrix on 6–10 new compositions. SEM/EBSD and microhardness at BYU. Rank 2 for any composition that won't atomize | Pick 2–3 compositions for kilogram lots and LPBF at 400 W |
@@ -1433,7 +1459,7 @@ third refused:
 |---|---|---|
 | [`ua-al-powder-yield`](edison/ua-al-powder-yield/answer.md) | Aluminum powder from ultrasonic atomizers: yields, size distributions, sonotrode and crucible materials, and LPBF with that powder | rePOWDER |
 | [`atomizer-melt-casting`](edison/atomizer-melt-casting/answer.md) | Using an ultrasonic atomizer's induction module to cast, pour or catch unatomized melt; risks to crucible, nozzle and sonotrode; contamination between alloys | rePOWDER |
-| [`mini-powder-bed`](edison/mini-powder-bed/NOT_RUN.md) | Screening with grams of powder in small beds | refused: `402 Payment Required` at both tiers |
+| [`mini-powder-bed`](edison/mini-powder-bed/NOT_RUN.md) | Screening with grams of powder in small beds | refused: `402 Payment Required` at both tiers, and again on a retry at 20:03 |
 | [`lsr-surrogate`](edison/lsr-surrogate/answer.md) | Laser surface remelting of cast Al as an LPBF screen, and how well it predicted LPBF | first |
 | [`preheat-induction`](edison/preheat-induction/answer.md) | What preheat does for Al LPBF, induction-heated systems, LPBF of Al at 200 W or less | first |
 | [`preplaced-thin-layers`](edison/preplaced-thin-layers/answer.md) | Pre-placed powder layers and single- and few-layer pads | first |
@@ -1446,7 +1472,10 @@ third refused:
 **Read by hand this round.**
 - The aluminum size distributions and settings of Singh et al. 2025 (arXiv full text), Priyadarshi et al. 2024 (the
   UCL Discovery copy: section 2.3 and Table A3) and Yankin et al. 2025 (its PMC copy).
-- AMAZEMET's public rePOWDER page and FAQ, fetched as HTML for the quotes in §2.1.
+- AMAZEMET's public rePOWDER page and FAQ, fetched as HTML for the quotes in §2.1, and the same page as the Wayback
+  Machine archived it on 2023-04-02, for the ingot-casting option and the O₂ claim (§2.2, §4).
+- Metal AM's news items on the AUS 500 of 2020-11-12 and 2021-09-27, read through the lab Pi because the site blocks
+  the runner (§4, §5).
 - Medapati et al. 2026, in the abstract Edison's trajectory quotes. Its settings are as Edison extracted them.
 - Ukabhai et al. 2025: only its abstract. The publisher's page showed a captcha through the lab Pi, so it wasn't read
   further.
@@ -1480,6 +1509,9 @@ for.
 - **Answered the casting question.** Two routes would work with AMAZEMET's agreement:
   - freezing the charge in the crucible, which isn't for Si alloys;
   - pouring into a chill mold with the stack out.
+
+  AMAZEMET has offered an ingot-casting option for this furnace (its 2023 page, archived), which the lab's unit
+  doesn't have; ask about it first.
 
   One route to avoid: pouring onto a stopped plate. Also covered: what each needs, and the risks to the crucible,
   nozzle, sonotrode and chamber, and from one alloy to the next (§4).
@@ -1517,7 +1549,7 @@ for.
 - **The lab's aluminum yield is unknown,** since no aluminum run has been weighed. Whether the O₂ readings were a leak
   or the sensor is still the lab's open question (§2.2).
 - **The third Edison query wasn't run.** Small-quantity powder-bed screening was refused with `402 Payment Required`
-  at 18:54 UTC. That topic rests on manual searches.
+  at 18:54 UTC, and again at 20:03. That topic rests on manual searches.
 - **Papers not read in full:**
   - Ukabhai 2025 (abstract only; captcha) and Medapati 2026 (abstract only);
   - Jedynak 2024, the AMAZEMET-authored CuSn8 study, and Khajeh 2011 (as Edison extracted them);
