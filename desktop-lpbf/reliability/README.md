@@ -142,7 +142,8 @@ validated against the logs with machine failures left out, found that staffing m
 With one shift staffed, the most the machines could reach was 0.82 productive hours per working hour, against
 0.97 with three shifts. Below about 0.5 production orders released a day, which covers GKN's 0.27-0.40,
 staffing made no difference ([Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006),
-[2021](https://doi.org/10.1007/s11740-020-00998-1), via [Edison](edison/service-terms/answer.md)).
+[2021](https://doi.org/10.1007/s11740-020-00998-1), via [Edison](edison/service-terms/answer.md); the order
+rates are in its [trajectory](edison/service-terms/task_verbose.json)).
 
 ### 1.3 Failed builds, kept apart
 
@@ -436,29 +437,32 @@ waits for parts and technicians as causes of downtime alongside failed component
 found the parts needed at periodic-maintenance visits out of stock in half of the cases
 ([`service-terms/`](edison/service-terms/answer.md)).
 
-Other equipment shows the same pattern, though none of these data are for LPBF or for a university lab (a
-seventh Edison task, [`service-waits/`](edison/service-waits/answer.md)):
+Other equipment shows the same pattern, though none of these data are for LPBF, and none measure a university
+lab's downtime (a seventh Edison task, [`service-waits/`](edison/service-waits/answer.md)):
 
 - **Waiting is most of the downtime.** In field records of CNC machine tools, about 14 of the 23 hours of mean
-  downtime per failure (63 %) went to waiting for service staff and parts, and about 9 to the repair
-  ([Keller et al. 1982](https://doi.org/10.1016/0143-8174(82)90036-1), Edison's reading of a table).
+  downtime per failure (63 %) went to waiting for service staff and parts, and about 9 to the repair ([Keller
+  et al. 1982](https://doi.org/10.1016/0143-8174(82)90036-1), Edison's reading of a table).
 - **Response times are contract terms.** In a cross-industry survey of service contracts, 30 % required a
   response within 24 h, 25 % within two days and 22 % within a week or longer (Vigoroso 2003, via a 2011
   thesis). Philips' imaging contracts guarantee 96-99 % uptime over 12 months, and a Philips thesis assumed
   that customers without a contract see about 90 %.
-- **Parts come fast when the contract pays for it.** A Siemens imaging contract delivers system-down parts the
-  next day if they are ordered by 18:00 (a vendor commitment). In a service-logistics model typical of
-  high-tech equipment, a repaired part comes back through the normal loop in about two months, and in three
-  days as an emergency ([Arts et al. 2018](https://doi.org/10.1007/978-3-319-92447-2_22), an illustrative
-  model).
-- **Without a contract, a university instrument waits its turn.** Two university electron-microscopy core
+- **Parts come fast when the contract pays for it.** Under a Siemens imaging contract, system-down parts
+  typically arrive the next day if they are ordered by 18:00 (a vendor commitment). In a service-logistics
+  model typical of high-tech equipment, a repaired part comes back through the normal loop in about two
+  months, and in three days as an emergency ([Arts et al. 2018](https://doi.org/10.1007/978-3-319-92447-2_22),
+  an illustrative model).
+- **Without a contract, a university instrument may wait its turn.** Two university electron-microscopy core
   facilities warn that dropping a service contract may get an instrument lower priority with the vendor, and
-  longer downtime. Staff who diagnose a fault first let the engineer arrive with the right part
-  ([Miinalainen & Jokitalo 2026](https://doi.org/10.1111/jmi.70088), via Edison). No one has published the
-  downtime or the waits of an instrument at a university core facility.
+  longer downtime. Staff who diagnose a fault first let the engineer arrive with the right part ([Miinalainen
+  & Jokitalo 2026](https://doi.org/10.1111/jmi.70088), via Edison). Edison found no published downtime or
+  waits for any instrument at a university core facility.
 
-The model's waits on a standard contract (2-10 working days for a visit, 5-60 for a part) fall within these
-ranges, toward the slow end, and stay estimates.
+The model's waits stay estimates. On a standard contract, its visit waits (2-10 working days) sit toward the
+slow end of these contract terms. Its parts waits (5-60 working days) run from about a week to past the
+two-month repair loop, which Edison judged broadly consistent with parts sourced from abroad. Ordering the
+part before the visit would gain a commercial machine only about a point (§5): what shortens the wait is
+having the part on hand.
 
 ## 3. What it means for FT-1
 
@@ -676,8 +680,8 @@ The change ranking swaps one cause's inputs at a time, with common random number
 **Scenarios:**
 
 - **Commercial, university lab:** an EOS M 290-class machine, one shift, a standard contract, about 100 builds
-  a year, service visits in 2-10 working days, parts from the maker in 5-60 (estimates, toward the slow end of
-  other equipment's contract terms, §2.2).
+  a year, service visits in 2-10 working days, parts from the maker in 5-60 (estimates; §2.2 compares them
+  with other equipment).
 - **Commercial, premium contract:** the same failure rates with a technician on site the same or the next
   day, the maker's parts within 48 h, and more trained staff.
 - **FT-1 as designed** and **FT-1 with the changes:** their first year after commissioning, 100-150 short
@@ -691,7 +695,11 @@ The change ranking swaps one cause's inputs at a time, with common random number
 - The one calibration point is EOS's 95 % under premium conditions. The model reproduces it, but that does
   not prove the individual rates.
 - The intervals (P10-P90) come from the input ranges and the Poisson noise. They don't cover a wrong model
-  structure: for example, causes that cluster in time, or waits that overlap rather than add.
+  structure, such as causes that cluster in time. One structural choice was checked: the model adds an event's
+  two waits (the visit diagnoses the fault, then the part is ordered). If they overlapped instead, as when the
+  fault is diagnosed in house and the part ordered before the visit, the commercial machine in a university
+  lab would be at 71 % instead of 70 %, and FT-1 would not change (`out/summary.md`). Most of the wait is for
+  the part, so ordering it early saves little; having it on the shelf is what counts.
 - First-year design faults (X4) are a pure estimate, and they dominate FT-1 with the changes.
 - The commercial scenarios count the maker's visits (X3) but not the user's own routine maintenance. NIST
   did its M270's monthly items in 1-3 h on one Friday a month (NIST TN 1801). That would add 1.5-4.5 working
@@ -719,8 +727,8 @@ aluminum condensate. What there is fits the estimates:
   In a field deployment of 100 networked soda dispensers that took 133 updates in 250 days, about a quarter
   had a failed update, all recovered by rolling back ([Radovici et al. 2020](https://doi.org/10.3390/s20164393)),
   which is the case for keeping the last working image.
-- **FT-1's first-year rates are within what new designs show.** In development programs compiled in
-  MIL-HDBK-189C, a new design's initial MTBF was 0.15-0.47 of its mature MTBF (median 0.27), so it failed
+- **FT-1's first-year rates are not out of line with what new designs show.** In development programs compiled
+  in MIL-HDBK-189C, a new design's initial MTBF was 0.15-0.47 of its mature MTBF (median 0.27), so it failed
   about 2-7 times as often at first (Owens & de Weck 2016, via [Edison](edison/first-year-faults/answer.md)).
   In the model, FT-1 as designed has about 2.8 times a commercial machine's unplanned events per year of
   running (mean rates 148 against 52). The comparison is loose, since FT-1's mature rate needn't equal a
@@ -798,7 +806,7 @@ answer, reference list and full trajectory:
 - [`service-terms/`](edison/service-terms/answer.md): other makers' service terms, small machines' downtime,
   insurer and fleet data (§1.1, §1.2, §2.2);
 - [`first-year-faults/`](edison/first-year-faults/answer.md): reliability growth and first-year faults of new
-  and custom-built equipment (§5).
+  and custom-built equipment (§5);
 - [`service-waits/`](edison/service-waits/answer.md): service response times, parts lead times and stock-outs
   for comparable equipment (§2.2).
 
@@ -821,22 +829,23 @@ answer, reference list and full trajectory:
   for word on their live pages; the other three are in PDFs read by hand. The two reports through Edison carry
   no quote.
 - Seven Edison literature tasks, fetched and committed with their trajectories.
-- Two independent reviews of this folder: no errors in the model code or its numbers; 16 overstated or
-  inconsistent statements in the first and 8 in the second, all corrected. All 160 links were checked on
-  2026-12-15: 140 open, and the rest are publisher bot checks or pages already marked blocked in
+- Three independent reviews of this folder: no errors in the model code or its numbers; 16 overstated or
+  inconsistent statements in the first, 8 in the second and 8 in the third, all corrected. All 160 links were
+  checked on 2026-12-15: 140 open, and the rest are publisher bot checks or pages already marked blocked in
   `facilities.csv`.
 
 **Not done**
 
-- **No measured downtime for any fleet,** and for a single machine only the 98.6 % in §1.1, with no period or
-  exclusions. Every rate in the model is an estimate or a vendor figure. No fleet, survey or insurer data were
-  found, and a fifth Edison review found no published uptime, response-time or parts commitments from 16 other
-  makers; the one insurer claim (HSB Canada) is for a printer with a print head. Edison's review notes that
-  the America Makes standardization roadmap calls for reliability and prognosis standards for AM equipment but
-  gives no data. The Wohlers Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up.
-  A LEGO Group talk benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404. A seventh
-  review found no published service-response, parts lead-time or stock-out figures for LPBF, and no measured
-  downtime for any university instrument.
+- **No measured downtime for any fleet or machine.** The one single-machine figure, 98.6 % (§1.1), comes from
+  the machine's documentation, with no period or exclusions. Every rate in the model is an estimate or a
+  vendor figure. No fleet, survey or insurer data were found, and a fifth Edison review found no published
+  uptime, response-time or parts commitments from 16 other makers; the one insurer claim (HSB Canada) is for a
+  printer with a print head. Edison's review notes that the America Makes standardization roadmap calls for
+  reliability and prognosis standards for AM equipment but gives no data. The Wohlers Report is paywalled and
+  wasn't read, and nothing from AMUG or the MTC turned up. A LEGO Group talk benchmarking LPBF machines at a
+  Fraunhofer IAPT event (2023) now returns 404. A seventh review found no published service-response or parts
+  lead-time figures for LPBF, no stock-out figure beyond the Additive Industries thesis (§1.1), and no
+  measured downtime for any university instrument.
 - **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO).
 - **No makers' service bulletins.** Makers send them to customers, and we didn't search for public ones before
   the search allowance ran out. Safety notices and incident reports (§1.5, §2.1) stand in for them.
@@ -854,9 +863,11 @@ answer, reference list and full trajectory:
 - **No second-year model:** the first year's design faults and learning dominate FT-1's result.
 - **Prices marked "estimate" were not quoted.** The O₂ cell, span gas, transducers, changeover manifold,
   the safety relay and the made parts need real quotes.
-- **Some papers were read only through Edison.** Moser et al. 2024, Binder et al. 2020 and Redlich et al. 2026
-  sit behind publisher bot checks, which we did not try to get around. The patents and NASA's slides were
-  checked directly.
+- **Some papers were read only through Edison.** Moser et al. 2024, Binder et al. 2020, Redlich et al. 2026,
+  Martinez-Marquez et al. 2020, the Stittgen & Schleifenbaum studies, the Additive Industries theses and Owens
+  & de Weck 2016 sit behind bot checks or paywalls, which we did not try to get around. The seventh task's
+  Keller et al. 1982, Arts et al. 2018 and Miinalainen & Jokitalo 2026 weren't tried directly. The patents and
+  NASA's slides were checked directly.
 - **The window sweep in §3.5 is not in the model** and has not been run through the CFD.
 - **The session's web-search allowance ran out at about 05:00 UTC.** After that we fetched known pages
   directly; we did not search again.

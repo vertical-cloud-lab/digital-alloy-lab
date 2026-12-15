@@ -167,6 +167,17 @@ FT-1's largest cause and its least certain input. Mean availability, with workin
 | FT-1 as designed | 61 % (97 d) | 59 % (101 d) | 56 % (110 d) |
 | FT-1 with the changes | 87 % (32 d) | 85 % (38 d) | 80 % (49 d) |
 
+## Structure check: waits that overlap instead of adding
+
+The model adds an event's two waits: a visit diagnoses the fault, then the part is ordered. If the part were ordered before the visit, each event would wait only for the longer of the two. Mean availability, with working days down a year:
+
+| Scenario | Waits add (as modeled) | Waits overlap |
+|---|---:|---:|
+| Commercial, university lab | 70 % (75 d) | 71 % (72 d) |
+| Commercial, premium contract | 82 % (45 d) | 83 % (44 d) |
+| FT-1 as designed | 59 % (101 d) | 59 % (101 d) |
+| FT-1 with the changes | 85 % (38 d) | 85 % (38 d) |
+
 ## The changes, split two ways
 
 | FT-1 with | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) |
