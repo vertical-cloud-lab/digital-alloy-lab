@@ -81,6 +81,39 @@ BUNDLES = {
             ("S13", 1), ("S14", 2), ("S15", 1), ("S16", 1), ("S17", 1), ("S18", 1), ("S19", 1), ("S20", 1), ("S21", 1),
         ],
     },
+    "powder_layer_kit": {
+        "title": "Atomizer powder on the hot block: a pocket and shim frames for single layers and few-layer pads, a 45 um sieve, "
+                 "and the powder-safety items (adds to the station and the hot block)",
+        "lines": [
+            ("est", "Pocketed top plate for the hot block (20 x 20 mm and 10 mm pockets, 0.5-1 mm deep, for same-melt "
+             "substrate slices), made in the lab's shop", 50, 150, "estimate; stock only, shop time not priced"),
+            ("est", "Stainless shim frames, 50 and 63 um (0.002 and 0.0025 in.), with 20 x 20 mm windows cut out, "
+             "10 of each, and a straight-edge blade", 50, 150, "estimate"),
+            ("est", "3 in all-stainless sieve, No. 325 (45 um), for a 20-45 um cut alongside the lab's 63 and 250 um "
+             "sieves", 74.50, 74.50,
+             "search result 2026-10-07 in byu-vcl docs/sieve-order.md: Gilson V3SF #325 $74.50 "
+             "(https://www.globalgilson.com/3-inch-sieve-all-stainless-full-height-number-325)"),
+            ("est", "Powder calorimetry cup: a 10 mm alumina or 6061 cup on fine thermocouples, after Boley et al. 2016",
+             50, 150, "estimate"),
+            ("S13", 1), ("S14", 2), ("S15", 1), ("S16", 1), ("S17", 1), ("S18", 1), ("S19", 1), ("S20", 1), ("S21", 1),
+        ],
+    },
+    "repowder_casting_kit": {
+        "title": "Casting in the rePOWDER without atomizing: a blank for the cone while the cup is off, a copper chill mold "
+                 "in the catch bowl's place, BN (AMAZEMET consumables not priced here)",
+        "lines": [
+            ("est", "KF-50 blank flange, centering ring and clamp, to close the cone for a melt that freezes in the "
+             "crucible while the collection cup is off", 40, 100, "estimate"),
+            ("est", "Copper chill mold for a whole 100-150 g charge (30-40 mm cavity), BN-coated, on a stand in the catch "
+             "bowl's place, with a funnel", 150, 400, "estimate; C110 bar stock, shop time not priced"),
+            ("est", "Boron nitride aerosol for the mold and tools (2 cans)", 97.90, 154,
+             "search results 2026-12-15: ZYP BN Lubricoat $48.95 at Bullseye Glass (can size not shown); 12 oz BN aerosol "
+             "$77.00 at Romanoff (https://www.romanoff.com/boron-nitrate-aerosol-spray-12oz.html)"),
+            ("est", "Metallography consumables: mounts, SiC papers, diamond and oxide polishes", 300, 800,
+             "estimate; imaging and hardness go to BYU's shared facilities (fees not priced)"),
+            ("S24", 1),
+        ],
+    },
     "induction_preheat": {
         "title": "Induction preheat under the laser (the furnace's generator; instead of the hot block)",
         "lines": [

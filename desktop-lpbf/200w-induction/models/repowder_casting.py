@@ -149,8 +149,8 @@ EPS_AL_TOP = 0.3
 K_SLEEVE = 0.15
 SLEEVE_MM = 10.0
 T_SURR = 30.0
-T_OPEN = 400.0          # C: the lab waited for about 400 C before opening on Oct 6 (atomizer-training/runs/2026-10-06.md);
-                        # Indutherm's GU500 manual (p. 42) says to open the bell only below 500 C
+T_OPEN = 400.0          # C: "Open the chamber at or below 400 C" (AMAZEMET's trainer, atomizer-training/sop.md L264,
+                        # branch claude/issue-124-20261003-0335); Indutherm's GU500 manual (p. 42) says below 500 C
 
 # A check on the two bounds: on Oct 28 the generator held 858 g of bronze at 1300 C on 3.9 kW (atomizer-runs/
 # 2026-10-28/README.md, claude/issue-219-20261029-0156). With 50-80 % of that reaching the crucible (estimate for a
