@@ -127,7 +127,8 @@ normal. As vectors, τ⃗ points the way the normal leans, and retroreflection h
   The cat's eye exists only near the lens axis, which is why the fast track moved the axis 30 mm in front of the plate.
 - **Tolerance:** the return leaves the core mode within a fraction of the beam's own cone. The cone's half-angle is
   9.8 mrad (0.56°) in image space, so the core sees exp(−(2(u+τ)/9.8 mrad)²).
-  [Figure: what lands where, against plate tilt on the lens axis](img/tilt_on_axis.png).
+
+![Where a polished plate's return lands as the plate tilts on the lens axis](img/tilt_on_axis.png)
 
 | Plate tilt on the lens axis (400 W, 342 W back) | Into the core | Cladding | Collimator housing | On the mirrors |
 |---|---:|---:|---:|---:|
@@ -215,6 +216,8 @@ inside the region the T3 layout already excludes.
   point, 0.16–1.9 W into the core, 0.5–5.8 W into the cladding and 3.9–46 W on the mirrors. On the lens axis the core
   gets 0.16–4.0 W. **The offset does not protect against this, and bead blasting does** (RMS slope ~0.3: 0.04 W core,
   1 W on the mirrors).
+
+![Surface finish at the plate's nearest scanned point: W into the core and onto the mirrors](img/surface_finish_16mm.png)
 
 ### 1.5 Ghosts from the window and slide
 
@@ -360,6 +363,8 @@ allows up to ~2 W.
    General rule, for every scanned point and every k in 0.48–0.86:
    |k·r⃗/F + τ⃗| ≥ 0.035 rad (Δ ≥ 17.5 mm). Here r⃗ is the point's position from the lens axis and τ⃗ the plate
    normal's tilt, pointing the way it leans (§1.2).
+
+   ![A 10° tilted plate over the T3 field: toward the lens axis it brings the retroreflection onto the plate](img/tilted_ladder_plate.png)
 3. **3° head tilt** (fast track, fallback): only in the direction that makes the minimum chief ray 4.4–4.9°, as the
    fast-track text implies. Write the direction into the procedure and check it with the guide beam. The other sign
    puts 302 W into the core at k 0.86 (F1).
@@ -417,7 +422,7 @@ allows up to ~2 W.
 [`return_model.py`](return_model.py) uses Gaussian beams in the fast-track's optics. It imports
 `fast-track/process/optics.py` for the lens, head, spot and Rayleigh length. Run it with
 `python desktop-lpbf/analysis/optics/back-reflection/return_model.py`. It writes [`out/return_model.md`](out/return_model.md),
-[`out/return_model.json`](out/return_model.json) and the two figures in [`img/`](img/). It asserts the closed forms,
+[`out/return_model.json`](out/return_model.json) and the three figures in [`img/`](img/). It asserts the closed forms,
 the fast-track's 342 W, and the curved-pool overlap against a direct 2D integral.
 
 Limits:
@@ -438,6 +443,8 @@ Limits:
 - [`img/tilt_on_axis.png`](img/tilt_on_axis.png): where the return lands against plate tilt on the lens axis.
 - [`img/tilted_ladder_plate.png`](img/tilted_ladder_plate.png): a 10° tilted plate over the T3 field, toward and away
   from the lens axis.
+- [`img/surface_finish_16mm.png`](img/surface_finish_16mm.png): polished, ground, blasted, powder and the melt pool at
+  the plate's nearest scanned point.
 - [`edison/`](edison/): the Edison literature runs. Each holds its query, answer, references and the full trajectory:
   - `physics-failures/`: reflectance, the cat's eye, coupling, documented failures;
   - `protection-mitigations/`: maker protection and mitigations;
@@ -535,9 +542,10 @@ This repo: fast-track [process README §1.5](../../../fast-track/process/README.
 
 - **No returned-power limit from any maker.** None is published, so this needs IPG (serial numbers for L1, L1b, L1d)
   and TRUMPF to answer. No message was sent.
-- **The Pi tunnel was not used.** The blocked pages showed bot checks (an Anubis check on ManualsHive, a Cloudflare
-  check on DirectIndustry), where the instructions say to stop, or no longer exist (the manuals.online SPI manual). So
-  the IPG YLR-200-AC guide was read only through search excerpts, and the SPI PIPA-Q manual section was not read.
+- **Two blocked pages stayed blocked through the Pi tunnel.** ManualsHive (IPG's YLR-200-AC guide) served its Anubis
+  proof-of-work check there too, and DirectIndustry (a TRUMPF data sheet) its Cloudflare check (HTTP 403). Both stopped
+  there, as instructed. The manuals.online SPI QUBE manual no longer exists. So the IPG guide was read only through
+  search excerpts, and the SPI PIPA-Q manual section was not read. The TRUMPF sheet was read from another copy.
 - **Not read:** the SPI redPOWER R4/HS data sheet (the link returns a web page), and the Stellwag thesis itself.
 - **Liquid-aluminum reflectance at 1.07 µm was not found as a measurement.** The README uses a Drude estimate. No CW
   damage data were found for f-theta lenses, windows or collimators, and no measurement of the power returned in

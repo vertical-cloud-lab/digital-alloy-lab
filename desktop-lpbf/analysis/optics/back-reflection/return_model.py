@@ -504,5 +504,46 @@ try:
     cb.set_label("W into the fiber core (polished plate, 400 W, k 0.72)", fontsize=7.5)
     fig.savefig(IMG / "tilted_ladder_plate.png", facecolor=SURF, bbox_inches="tight")
     plt.close(fig)
+
+    # 3. surface finish at the T3 plate's nearest scanned point (16 mm from the axis, k 0.58), 400 W
+    lv16 = next(e for e in level if e["k"] == K_LO and e["r_mm"] == 16.0)
+    rg = {g["rdq_rad"]: g for g in rough if g["where"] == "16 mm off axis, k 0.58"}
+    pw = next(d for d in diff if d["P_W"] == 400.0 and d["surface"].startswith("powder"))
+    mp = next(q for q in pool if q["Rc_mm"] == 0.3)["at_16mm_k058"]
+    cats = [("polished\n(specular)", lv16["core"], lv16["on_mirrors"]),
+            ("ground or\nmachined,\nslope 0.05 rad", rg[0.05]["core_W"], rg[0.05]["on_mirrors_W"]),
+            ("ground,\nslope 0.1 rad", rg[0.1]["core_W"], rg[0.1]["on_mirrors_W"]),
+            ("bead-blasted,\nslope 0.3 rad", rg[0.3]["core_W"], rg[0.3]["on_mirrors_W"]),
+            ("powder\n(diffuse)", pw["core_W"], pw["on_mirrors_W"]),
+            ("melt pool,\nR_c 0.3 mm\n(upper bound)", mp["core"], mp["on_mirrors"])]
+    FLOOR = 1e-4
+    fig, ax = plt.subplots(figsize=(8.2, 4.2), dpi=150)
+    fig.patch.set_facecolor(SURF)
+    ax.set_facecolor(SURF)
+    xi = np.arange(len(cats))
+    bw = 0.36
+    for j, (lab, col, off) in enumerate((("into the fiber core", C1, -bw / 2), ("onto the scan mirrors", C4, bw / 2))):
+        vals = np.array([max(c[1 + j], FLOOR * 1.0001) for c in cats])
+        ax.bar(xi + off, vals - FLOOR, width=bw, bottom=FLOOR, color=col, edgecolor=SURF, linewidth=1.0, label=lab)
+    for i, c in enumerate(cats):
+        core = c[1]
+        txt = "≈0" if core < FLOOR else (f"{core:.2f} W" if core < 1 else f"{core:.1f} W")
+        ax.annotate(txt, (i - bw / 2, max(core, FLOOR) * 1.25), ha="center", fontsize=7, color=INK)
+    ax.annotate("its 342 W return\nlands on the\nslide holder and\nclamp ring", (0.0, 1.2e-3), ha="center", fontsize=6.8,
+                color=INK2)
+    ax.set_yscale("log")
+    ax.set_ylim(FLOOR, 1e3)
+    ax.set_xticks(xi)
+    ax.set_xticklabels([c[0] for c in cats], fontsize=7.2)
+    ax.set_ylabel("watts at 400 W")
+    ax.grid(axis="y", alpha=0.25, lw=0.5)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(fontsize=7.5, frameon=False, loc="upper right")
+    ax.set_title("Surface finish at the plate's nearest scanned point (16 mm from the lens axis, k 0.58): the offset "
+                 "protects\nagainst a polished plate, not against a ground one (slopes are estimates)", fontsize=8.5,
+                 color=INK, loc="left")
+    fig.tight_layout()
+    fig.savefig(IMG / "surface_finish_16mm.png", facecolor=SURF)
+    plt.close(fig)
 except Exception as e:  # figures are optional
     print("figure skipped:", e)
