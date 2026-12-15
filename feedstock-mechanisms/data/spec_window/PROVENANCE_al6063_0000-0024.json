@@ -1,0 +1,152 @@
+{
+ "job_id": "local",
+ "array_task": null,
+ "node_type": "x86_64",
+ "utc_start": "2026-12-15T19:35:47Z",
+ "utc_end": "2026-12-15T19:40:05Z",
+ "commit": "f47c1036e68aa321933959c4d6c81fba6c10fd4d",
+ "worktree_dirty": true,
+ "note": "run from uncommitted edits on top of this commit (added after the run, by hand); the code that ran is spec_window_scheil.py as committed next on this branch",
+ "command": "spec_window_scheil.py run --alloy al6063 --n 24 --start 0 --stop 24 --workers 4",
+ "alloy": "al6063",
+ "n": 24,
+ "start": 0,
+ "stop": 24,
+ "seed": 456,
+ "python": "3.14.4",
+ "packages": {
+  "pycalphad": "0.12.0",
+  "scheil": "0.3.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2"
+ },
+ "inputs": [
+  {
+   "file": "mc_al_v2.032.pycalphad.tdb",
+   "sha256": "54624a7b064106333d541d2a5e81d972d8a83a549f6ecee8ead2aa66900d6d20"
+  }
+ ],
+ "outputs": [
+  {
+   "file": "al6063_0000.json",
+   "bytes": 989,
+   "sha256": "62623b65e6b7caf085fafcffad9f9caf30dcd3f23275275851c71a8fa7503870"
+  },
+  {
+   "file": "al6063_0001.json",
+   "bytes": 988,
+   "sha256": "17bc8b33d5b5e4fabe499c0fc2f166545d7375188ee4d86e05ec4d9e648fa0d6"
+  },
+  {
+   "file": "al6063_0002.json",
+   "bytes": 987,
+   "sha256": "40f6f7061d9c6b0ac59a6d040f51a827f4c9cc90408db69d95bba7bf7b21cdfe"
+  },
+  {
+   "file": "al6063_0003.json",
+   "bytes": 987,
+   "sha256": "215f7027dfda5045b8085e114482de34b1ffefefb834b6e3be0ca9792941e984"
+  },
+  {
+   "file": "al6063_0004.json",
+   "bytes": 882,
+   "sha256": "0a814dd8ea343b49e1617199b4605552e55a3f5400c2b1fa0f44a7c87c354005"
+  },
+  {
+   "file": "al6063_0005.json",
+   "bytes": 805,
+   "sha256": "17b90be3c51cd790095eaa611ab3124ccacce0fd586eec3fd2025e9aea27b4b5"
+  },
+  {
+   "file": "al6063_0006.json",
+   "bytes": 987,
+   "sha256": "b4d3592ff485656a99f43931dd61154f091c287749beab38c9a1654f0d577acd"
+  },
+  {
+   "file": "al6063_0007.json",
+   "bytes": 987,
+   "sha256": "43ec171b778647d5710851c42a22fc089438b9f4f9d81f7ed59d552f4c345994"
+  },
+  {
+   "file": "al6063_0008.json",
+   "bytes": 881,
+   "sha256": "258e5c0a98fae5f34c87691e52dd656399b5da8e88d59c370af72b098c8ef16e"
+  },
+  {
+   "file": "al6063_0009.json",
+   "bytes": 988,
+   "sha256": "59d83f8723f83d8624702baa38287ec4aad2bc2b3c83cc215c8d6d74ae43f51a"
+  },
+  {
+   "file": "al6063_0010.json",
+   "bytes": 994,
+   "sha256": "ec7274af132d2ee7be423b695490023107037abddb63249f5a8f0fb9e5450d22"
+  },
+  {
+   "file": "al6063_0011.json",
+   "bytes": 949,
+   "sha256": "ffb9f7a51d2de493ad7c32a65c1bb72e0e042b20c4dbd426c1e2152346652e77"
+  },
+  {
+   "file": "al6063_0012.json",
+   "bytes": 993,
+   "sha256": "b723c6eb01dcdfac3500498f5c23033102ca4aba2f65008d0d378619b1b5d812"
+  },
+  {
+   "file": "al6063_0013.json",
+   "bytes": 877,
+   "sha256": "ecb91a4413eaee8f400fbaf33940a53ecb7263adfddcd67585c407e46f5e7c21"
+  },
+  {
+   "file": "al6063_0014.json",
+   "bytes": 988,
+   "sha256": "6493b70723b72a73f3fecdfdf5fa3db2b01ddf9337deb2580e06f89982fd05bb"
+  },
+  {
+   "file": "al6063_0015.json",
+   "bytes": 965,
+   "sha256": "a76a498ce165fc6d71ea426f22f0455eac3a0af5a3c62fce00c8eca0214020ad"
+  },
+  {
+   "file": "al6063_0016.json",
+   "bytes": 984,
+   "sha256": "fffef9d05f8521016c7efbb3b1acd1d4cb7d7835b2717e243e0e24e84fbde2a0"
+  },
+  {
+   "file": "al6063_0017.json",
+   "bytes": 947,
+   "sha256": "e974795dc291e92179dfcec8441b2868847abccb80a282ea042066a121d31a8b"
+  },
+  {
+   "file": "al6063_0018.json",
+   "bytes": 928,
+   "sha256": "b836e4ceb3bcaf2b9300f6b2d3e8761ef25940cc71c2f36acf756cd4620aab4b"
+  },
+  {
+   "file": "al6063_0019.json",
+   "bytes": 988,
+   "sha256": "febd9bc6a3d25ae4c80f220223cf99f57b1972f40a169854296d0e09f240cb52"
+  },
+  {
+   "file": "al6063_0020.json",
+   "bytes": 994,
+   "sha256": "6d62d98e1ce99ec221bfb044ef5bf62e29a868970b8616a4095874bcac3bb943"
+  },
+  {
+   "file": "al6063_0021.json",
+   "bytes": 994,
+   "sha256": "ba388f01b34e1091237e8db52f34b89d1536f2f8d492f301eab153362bbb6402"
+  },
+  {
+   "file": "al6063_0022.json",
+   "bytes": 991,
+   "sha256": "7953ad3d8f216b3aef3bd08146e48b2c2316fb3db1453a50187fc6b475aef4ce"
+  },
+  {
+   "file": "al6063_0023.json",
+   "bytes": 990,
+   "sha256": "db9c9b2d4cf495126265cce39df74fc851e95acb25b8ec963c2e0ba702c676df"
+  }
+ ]
+}

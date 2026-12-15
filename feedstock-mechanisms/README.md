@@ -11,12 +11,14 @@ Wherever the data are thin, the figures show the gap.
 steeply with particle size in the nickel-aluminum bronze (NAB) and in 6063, but not in near-eutectic 4047
 (figure A). The droplet model puts every NAB size the lab makes at 4×10⁴–1×10⁵ K/s, far above the rate at which
 NAB keeps β′ martensite instead of forming the α + κ that equilibrium CALPHAD predicts (figure B). So the powder
-should not be the alloy that equilibrium predicts, and the 4047 sizes straddle a published change from cellular to
+should not be the alloy that equilibrium predicts, and the 4047 sizes sit in a published transition from cellular to
 eutectic solidification. The two oxygen sources, a native film and in-flight pickup, scale differently with size,
 and in two of the three runs where chamber O₂ was also read during the pour, it rose 7–10× (figure C). The first NAB run put 91 % of its
 charge below 250 µm, and 89 % of its particles have b/l ≥ 0.9, against 82 % for published ultrasonic and 43 % for
 gas-atomized CuAl9.5Fe (figure D). What is missing is just as clear (figure E). No lot has a measured phase, oxygen
-content or composition by size class, and no part has been printed from the lab's own powder. Edison's precedent
+content or composition by size class, and no part has been printed from the lab's own powder. Composition matters
+as much as size: within C63000's own specification, the Scheil α fraction runs from 0 to 0.3, mostly with Al
+(figure S1), and the lot's EDS Al of 9.2 ± 2.4 wt % spans the whole window. Edison's precedent
 checks found no study that maps phase selection or the oxide skin against size across alloy families in
 ultrasonic powder.
 
@@ -59,7 +61,8 @@ three of SEM.
   XRD). Equilibrium CALPHAD instead predicts α + κ and no β, so the powder should be far from equilibrium.
 - **4047.** Its sizes (55–115 µm) sit between the published microcellular regime (below ~27 µm) and the
   eutectic-dominant one (~100 µm) for Al-12.6Si droplets (Trivedi 2003).
-- **6063.** Its Scheil path spans 95 K, with Mg₂Si and Al-Fe-Si phases in the last 1 % of liquid.
+- **6063.** Its Scheil path spans 95 K. Al-Fe-Si phases start at 89 % solid, Mg₂Si at 97 %, and second phases
+  total 0.9 %.
 
 **Data.**
 - **Simulation:** Scheil and equilibrium calculations with pycalphad 0.12 and scheil 0.3 on MatCalc's open mc_al
@@ -175,6 +178,46 @@ nothing. The measurements are almost all of size, shape and surface. Nothing yet
 or oxygen to its size class, and no part has been printed from the lab's own powder. The cells are in
 `data/evidence_map.csv`.
 
+### S1. Composition within specification (supplementary, simulation only)
+
+![Figure S1](figures/fig_s1_spec_window.png)
+
+**Claim.** Lot-to-lot chemistry inside one specification can move the predicted solidification as much as size
+does, and by how much depends on the alloy.
+- **NAB.** Across 24 compositions within C63000, the Scheil α (fcc) fraction falls from 0.12–0.16 near 9.0–9.3 wt %
+  Al to at most 0.01 above 10.5 wt % Al. Around the lot's own EDS composition, moving one element at a time across
+  its window takes α from 0.30 to 0.01 (Al 9 → 11), 0.24 to 0.11 (Mn 0 → 1.5) and 0.15 to 0.26 (Ni 4 → 5.5).
+  Fe (2 → 4) barely moves it (0.27 to 0.24). The lot itself, at 0.24, sits above the 24-point sweep, mainly because
+  of its low Mn (0.14) and high Ni (5.33). The equilibrium liquidus moves 74 K (1,080–1,154 °C) and the Scheil freezing
+  range 80–148 K.
+- **6063.** Second phases total 0.4–1.4 mol % at the end of Scheil, and the freezing range stays at 92–97 K. Within
+  its specification, 6063's solidification path is set by the alloy, not the lot.
+- **4047.** The specification straddles the Al-Si eutectic, so at equilibrium the first solid is (Al) in 15 of 24
+  compositions, Si in 2 (both at 12.9 % Si), β-AlFeSi plates in 3 (Fe 0.72–0.79 wt %), and two or
+  three phases within 2 K in 4. The liquidus moves 12 K (578–590 °C).
+
+**Data.** `scripts/spec_window_scheil.py`: 24 Latin-hypercube compositions per alloy (seed 456), plus a
+one-at-a-time scan of NAB around lot k7m2q9 (`oat` mode, 5 points per element). The results are in
+`data/spec_window/` (one JSON per composition, a provenance record per run, `spec_window_scheil.csv` and
+`oat_nab.csv`). The 4047 primary phases are equilibrium calculations 2 K below each liquidus
+(`data/spec_window/al4047_primary.csv`).
+
+**Caveats.**
+- **NAB numbers are directions.** mc_ni misses NAB's high-temperature β field and puts the liquidus 26–100 K above
+  the handbook's 1,054 °C.
+- **Mass balance.** Every Scheil run is checked for solute mass balance. 23 of 24 NAB and 24 of 24 6063 runs balance
+  within 5 % for every solute above 0.5 at. %. 4047 with Fe and Mg loses 36–70 % of its Si, so S1d uses
+  equilibrium only.
+- **4047 at droplet rates.** Al-Si's coupled zone is skewed toward Si, so fast-cooled droplets can grow (Al)
+  dendrites even a little above the eutectic. S1d marks where Si or β-AlFeSi could appear, not where they will.
+- **Minor elements are left out:** Si, Zn, Sn and Pb in NAB, and Cu, Mn, Cr, Zn and Ti in the Al alloys.
+
+**Next experiment.** Bulk chemistry of every lot by ICP-OES after acid digestion: Al, Ni, Fe and Mn in NAB, and
+Si, Fe and Mg in the Al alloys, to about ±0.1 wt %. EDS's ±2.4 wt % on Al cannot place the NAB lot within its own
+specification, and figure B's NAB prediction depends on where it sits. That is one sample per lot, at BYU or an
+outside lab, in about a week. Then rerun figure B's NAB column at the measured composition, and run the same job at
+500 compositions per alloy on ORC (`orc/`, about 1 hour of wall clock).
+
 ## Evidence table
 
 Every item is on an unmerged branch; none of it is on `main`. *n* counts the samples behind the number quoted.
@@ -199,7 +242,7 @@ Every item is on an unmerged branch; none of it is on `main`. *n* counts the sam
 | Sieve cut choice | No. 60 scalp and a 20–63 µm LPBF cut; <20 µm is 2.1 % by number, 0.016 % by mass of NAB | — | [PR 175](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175) | branch |
 | Scheil and equilibrium, the lab's powders | Freezing paths of 4047, 6063, AlSi10Mg and NAB (this folder) | 5 compositions | `scripts/scheil_powders.py`, `data/scheil/` | this PR |
 | Droplet model | Cooling rate, time and flight path to solid, oxygen bounds by size (this folder) | 3 alloys × 10 sizes × 3 speeds × 2 O₂ | `scripts/droplet_model.py`, `data/droplet_model.csv` | this PR |
-| Spec-window sweep | How far the freezing path moves within each specification (this folder) | 24 compositions per alloy | `scripts/spec_window_scheil.py`, `data/spec_window/`; ORC job in `orc/` | this PR |
+| Spec-window sweep | How far the freezing path moves within each specification, and which NAB element moves it near the lot (figure S1) | 24 compositions per alloy, plus 20 one-at-a-time NAB runs | `scripts/spec_window_scheil.py`, `data/spec_window/`; ORC job in `orc/` | this PR |
 | Capture, solidification or oxide-skin simulations before this folder | None found besides PR 194's film budget | — | — | — |
 | Edison checks | 2 precedent checks and 3 literature reviews, with full trajectories | 5 tasks | `edison/` | this PR |
 
@@ -221,9 +264,16 @@ All of these are open source, run on the runner, and are labeled SIMULATION in t
    still argon, Ranz-Marshall heat and mass transfer, radiation, and Scheil latent heat. The grid is three alloys,
    ten sizes from 10 to 250 µm, three ejection speeds and two O₂ levels.
 3. **Spec-window sweep** (`scripts/spec_window_scheil.py`, 24 Latin-hypercube compositions per alloy on the runner,
-   with a solute mass-balance check on every Scheil run). The results are in `data/spec_window/` and summarized
-   below once the run finishes. The same job at 500 per alloy is ready for ORC in [`orc/`](orc/) (about 20
-   CPU-hours).
+   about 25–45 s each, with a solute mass-balance check on every Scheil run). It also runs a one-at-a-time scan of
+   NAB around lot k7m2q9. The results are in `data/spec_window/` and figure S1:
+
+   | Alloy | Equilibrium liquidus | Scheil freezing range | What moves within the specification |
+   |---|---|---|---|
+   | NAB | 1,080–1,154 °C | 80–148 K | Scheil α 0–0.16 in the sweep and 0.24 at the lot; Al, Mn and Ni each move it by 0.1–0.3 |
+   | 6063 | 652–658 °C | 92–97 K | second phases 0.4–1.4 mol %; little else |
+   | 4047 | 578–590 °C | not used (Si mass balance off by 36–70 %) | first solid (Al), Si or β-AlFeSi, by Si and Fe |
+
+   The same job at 500 per alloy is ready for ORC in [`orc/`](orc/) (about 20 CPU-hours).
 
 ## Novelty claims and what Edison found
 
@@ -248,19 +298,21 @@ What is *not* new, and should be cited rather than claimed:
 |---|---|---|---|---|---|
 | 1 | C, D | Log chamber O₂ at 1 Hz through every pour, and weigh charge, skull and every sieve cut | every run from the Al restart on | the atomizer's O₂ sensor, a balance, ASTM B214 sieves | no added time |
 | 2 | B | XRD of the three existing NAB sieve fractions (<63, 64–250, >250 µm): β′ against α + κ | 3 | BYU Chemistry XRD | 2 days with Rietveld fits |
+| 2b | B, S1 | Bulk chemistry of each lot by ICP-OES after acid digestion (NAB: Al, Ni, Fe, Mn; Al alloys: Si, Fe, Mg), to about ±0.1 wt % | 1 per lot (4–8) | BYU or an outside lab | about 1 week |
 | 3 | A | Sub-sieve NAB into six classes; ≥1,000 particles imaged and EDS area scans per class | 6 classes, then 4047 and 6063 after the restart | sieve shaker, the lab's SEM (Apreo) | 1 day sieving, 3 days SEM |
 | 4 | C | O, N, H by inert gas fusion on sieve classes, in duplicate | 10–12 | outside lab, first batch planned for January 2027 | 2–3 weeks turnaround |
 | 5 | B | Cross-sections of each sieve class: BSE, then EBSD of β′, α and κ | 3–6 mounts | BYU metallography and SEM; EBSD at BYU or a user facility | 3–5 days |
 | 6 | B | DSC of the NAB fractions: β′ decomposition on heating, and the real liquidus against mc_ni's | 3 | the planned DSC at Utah | 1–2 days |
 | 7 | C | XPS depth profiles of the surface oxide, two size classes per alloy | 4–6 | BYU or a user facility | 1–2 days |
 | 8 | D | Laser diffraction or dynamic image analysis of the cuts; Hall flow and apparent and tap density of the 20–63 µm cut | 3–6 | BYU or an outside lab | 1 day |
-| S1 | B | Spec-window Scheil sweep at 500 compositions per alloy | 1,500 | ORC, job ready in `orc/` | about 1 hour wall clock |
-| S2 | B, A | Add nucleation undercooling and recalescence to the droplet model, using the published Al-12.6Si undercooling by size | — | runner | hours |
-| S3 | B | Phase-field solidification of single droplets (open-source PRISMS-PF or OpenPhase) for the cellular-to-eutectic change in 4047 by size | 5–10 sizes | ORC | weeks to set up |
+| Sim 1 | B, S1 | Spec-window Scheil sweep at 500 compositions per alloy | 1,500 | ORC, job ready in `orc/` | about 1 hour wall clock |
+| Sim 2 | B, A | Add nucleation undercooling and recalescence to the droplet model, using the published Al-12.6Si undercooling by size | — | runner | hours |
+| Sim 3 | B | Phase-field solidification of single droplets (open-source PRISMS-PF or OpenPhase) for the cellular-to-eutectic change in 4047 by size | 5–10 sizes | ORC | weeks to set up |
 
 ## Files
 
-- `figures/`: the five figures (PNG). Each comes from the script of the same name in `scripts/`.
+- `figures/`: the five figures and supplementary figure S1 (PNG). Each comes from the script of the same name in
+  `scripts/`.
 - `scripts/`:
   - `common.py`: style, palette and particle loading;
   - `sem_psd.py`: PR 226's pipeline, unchanged;
@@ -272,5 +324,7 @@ What is *not* new, and should be cited rather than claimed:
 - `orc/`: the ready-to-run sweep for BYU's supercomputer.
 
 To rebuild: `cd scripts && python scheil_powders.py && python droplet_model.py && for f in fig_*.py; do python $f; done`.
+Figure S1 reads `data/spec_window/`; to recompute it, run `spec_window_scheil.py run` for each alloy, then `combine`, then
+`oat --alloy nab` (about 15 minutes on 4 cores).
 The figure scripts read other branches' files with `git show <commit>:<path>`, so fetch PR 226, 286 and 288's heads
 first.

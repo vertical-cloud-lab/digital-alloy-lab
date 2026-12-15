@@ -4,7 +4,7 @@ Ready to run, not yet run on ORC. It repeats [`../scripts/spec_window_scheil.py`
 at 500 compositions per alloy (the runner ran 24 per alloy, in [`../data/spec_window/`](../data/spec_window/)). The
 question is how far each alloy's freezing path and second-phase amounts move within its composition specification,
 next to the size effect in figure B. Every Scheil sample also gets a solute mass balance. Phase amounts are kept only
-where every solute above 0.5 at. % balances within 2 %. Near-eutectic Al-Si with Fe and Mg fails that check, so for
+where every solute above 0.5 at. % balances within 5 %. Near-eutectic Al-Si with Fe and Mg fails that check, so for
 4047 only its temperatures and equilibrium fractions should be used.
 
 **Cost:** 30 array tasks of 50 samples, 25–50 s each, so about 40 min per task and about 20 CPU-hours in all, on one
