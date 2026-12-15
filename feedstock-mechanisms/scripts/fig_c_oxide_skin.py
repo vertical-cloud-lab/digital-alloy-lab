@@ -134,7 +134,7 @@ def panel_runs(ax):
     ax.plot([], [], "o", color=INK2, ms=6, label="logged in the run table")
     ax.plot([], [], "D", mfc="white", mec=INK2, mew=1.6, ms=6, label="read during the pour (notes, video)")
     ax.legend(loc="lower right", fontsize=6.6, bbox_to_anchor=(1.0, 0.1))
-    ax.text(260, n - 2.05, "Read at the pour: Oct 6 and\nOct 27 rose 7–10×, Oct 21 by 15 %", fontsize=6.6, color=INK, va="center")
+    ax.text(230, n - 2.2, "Read at the pour:\nOct 6 and Oct 27 rose 7–10×,\nOct 21 by 15 %", fontsize=6.6, color=INK, va="center")
     ax.text(600, 0.3, "leak or sensor not settled", fontsize=6.2, color=INK2, va="bottom", ha="center")
     ax.set_title("C2. Chamber O₂ by run (MEASURED, run table):\nusually one reading, taken before the pour", loc="left")
 
