@@ -1,0 +1,11 @@
+~/dal_hpc/runs/343-49462606388/code/c0747d50c6ef/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  lpbf eifn/pending seed 45 batch 1: regret 0.0119 (rec 0.0122), acq 211.9 s, fit 116.0 s
+~/dal_hpc/runs/343-49462606388/code/c0747d50c6ef/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  lpbf eifn/pending seed 45 batch 2: regret 0.0119 (rec 0.0330), acq 196.2 s, fit 121.2 s
+~/dal_hpc/runs/343-49462606388/code/c0747d50c6ef/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  lpbf eifn/pending seed 45 batch 3: regret 0.0119 (rec 0.0122), acq 352.4 s, fit 106.3 s
+~/dal_hpc/runs/343-49462606388/code/c0747d50c6ef/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],

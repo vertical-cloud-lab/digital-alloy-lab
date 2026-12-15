@@ -15,3 +15,34 @@
   eifn/pending seed 0 batch 15: regret 0.0011 (rec 0.0025), acq 1.5 s, fit 129.5 s
   eifn/pending seed 0 batch 16: regret 0.0010 (rec 0.0010), acq 1.7 s, fit 129.0 s
   eifn/pending seed 0 batch 17: regret 0.0010 (rec 0.0010), acq 1.3 s, fit 133.3 s
+  eifn/pending seed 0 batch 18: regret 0.0010 (rec 0.0010), acq 1.3 s, fit 140.7 s
+  eifn/pending seed 0 batch 19: regret 0.0010 (rec 0.0010), acq 1.5 s, fit 123.7 s
+  eifn/pending seed 0 batch 20: regret 0.0005 (rec 0.0005), acq 1.5 s, fit 189.0 s
+  eifn/pending seed 0 batch 21: regret 0.0005 (rec 0.0005), acq 5.8 s, fit 218.2 s
+  eifn/pending seed 0 batch 22: regret 0.0005 (rec 0.0005), acq 3.0 s, fit 219.9 s
+  eifn/pending seed 0 batch 23: regret 0.0005 (rec 0.0005), acq 1.9 s, fit 198.2 s
+  eifn/pending seed 0 batch 24: regret 0.0005 (rec 0.0005), acq 2.6 s, fit 144.9 s
+wrote eifn/q1/pending_point_seed0.json in 3239 s (peak RSS 508 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/d_m64_hd8 --family eifn --method pending --q 1 --nodes point --seed 0 --dummies 8 --warmup 256 --samples 512 --thinning 8 --no-wilson"
+	User time (seconds): 3205.36
+	System time (seconds): 4.61
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 54:16.15
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 520588
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 60
+	Minor (reclaiming a frame) page faults: 2008164
+	Voluntary context switches: 6553
+	Involuntary context switches: 5302
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

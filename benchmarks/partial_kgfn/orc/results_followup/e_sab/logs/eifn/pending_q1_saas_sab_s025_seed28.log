@@ -1,2 +1,48 @@
   eifn/pending seed 28 batch 1: regret 0.4071 (rec 0.4071), acq 0.7 s, fit 30.5 s
   eifn/pending seed 28 batch 2: regret 0.3099 (rec 0.3099), acq 0.7 s, fit 29.9 s
+  eifn/pending seed 28 batch 3: regret 0.3099 (rec 0.1936), acq 0.5 s, fit 31.1 s
+  eifn/pending seed 28 batch 4: regret 0.1376 (rec 0.1376), acq 0.8 s, fit 32.4 s
+  eifn/pending seed 28 batch 5: regret 0.0040 (rec 0.0040), acq 1.1 s, fit 32.3 s
+  eifn/pending seed 28 batch 6: regret 0.0025 (rec 0.0025), acq 1.0 s, fit 32.9 s
+  eifn/pending seed 28 batch 7: regret 0.0008 (rec 0.0008), acq 0.9 s, fit 32.9 s
+  eifn/pending seed 28 batch 8: regret 0.0008 (rec 0.0008), acq 0.9 s, fit 34.8 s
+  eifn/pending seed 28 batch 9: regret 0.0002 (rec 0.0002), acq 2.2 s, fit 34.9 s
+  eifn/pending seed 28 batch 10: regret 0.0001 (rec 0.0001), acq 1.5 s, fit 34.6 s
+  eifn/pending seed 28 batch 11: regret 0.0001 (rec 0.0001), acq 1.6 s, fit 36.8 s
+  eifn/pending seed 28 batch 12: regret 0.0001 (rec 0.0001), acq 1.4 s, fit 34.2 s
+  eifn/pending seed 28 batch 13: regret 0.0001 (rec 0.0001), acq 1.6 s, fit 35.4 s
+  eifn/pending seed 28 batch 14: regret 0.0001 (rec 0.0001), acq 2.3 s, fit 33.4 s
+  eifn/pending seed 28 batch 15: regret 0.0001 (rec 0.0001), acq 1.6 s, fit 36.2 s
+  eifn/pending seed 28 batch 16: regret 0.0001 (rec 0.0001), acq 1.8 s, fit 36.2 s
+  eifn/pending seed 28 batch 17: regret 0.0001 (rec 0.0001), acq 2.4 s, fit 34.9 s
+  eifn/pending seed 28 batch 18: regret 0.0001 (rec 0.0001), acq 1.8 s, fit 34.2 s
+  eifn/pending seed 28 batch 19: regret 0.0001 (rec 0.0001), acq 2.9 s, fit 34.6 s
+  eifn/pending seed 28 batch 20: regret 0.0000 (rec 0.0001), acq 2.7 s, fit 34.7 s
+  eifn/pending seed 28 batch 21: regret 0.0000 (rec 0.0001), acq 2.9 s, fit 33.8 s
+  eifn/pending seed 28 batch 22: regret 0.0000 (rec 0.0001), acq 3.4 s, fit 33.7 s
+  eifn/pending seed 28 batch 23: regret 0.0000 (rec 0.0001), acq 3.4 s, fit 34.8 s
+  eifn/pending seed 28 batch 24: regret 0.0000 (rec 0.0000), acq 3.6 s, fit 35.1 s
+wrote eifn/q1/pending_sab_s025_seed28.json in 914 s (peak RSS 1522 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/e_sab --family eifn --method pending --q 1 --nodes saas --seed 28 --tag _sab_s025 --sample-around-best --sab-sigma 0.025 --no-wilson"
+	User time (seconds): 849.86
+	System time (seconds): 55.37
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:29.75
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1558924
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 28999649
+	Voluntary context switches: 7706
+	Involuntary context switches: 3475
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 208
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

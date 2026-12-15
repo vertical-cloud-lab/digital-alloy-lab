@@ -7,10 +7,13 @@ the `M` dimension be carried down the DAG, keeping gradients and fixed base samp
 
 This note is the single summary of PR 381's answer. It combines the hosted runs (the five options
 on fixed models, the knowledge-gradient check, the fantasy-conditioning fix, a first rerun and a
-check of BoTorch's `sample_around_best`) with two sessions on BYU's ORC supercomputer: batches at
-48 seeds, the options inside the BO loop, scaling and the greedy bound (2026-12-12), and the exactly
-conditioned fantasy models at 48 seeds (2026-12-13). [`orc/RESULTS.md`](orc/RESULTS.md) has the
-ORC runs in full: every table, the diagnostics, the Slurm jobs and the data. The BoTorch internals
+check of BoTorch's `sample_around_best`) with three sessions on BYU's ORC supercomputer: batches
+at 48 seeds, the options inside the BO loop, scaling and the greedy bound (2026-12-12); the exactly
+conditioned fantasy models at 48 seeds (2026-12-13); and the open questions those left
+(2026-12-15): the q = 8 lead on new seeds, larger batches, a network like the lab's with noisy
+nodes, more NUTS draws, and `sample_around_best` at 48 seeds
+([below](#the-open-questions-on-orc-third-session-2026-12-15)). [`orc/RESULTS.md`](orc/RESULTS.md)
+has the ORC runs in full: every table, the diagnostics, the Slurm jobs and the data. The BoTorch internals
 behind this note, with line citations at `v0.17.2`, are in
 [`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md).
 
@@ -20,8 +23,9 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
 [`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py) (the exact-fantasy tables and figure),
 [`mcmc_holm.py`](mcmc_holm.py) (their correction for multiple comparisons),
 [`mcmc_sab.py`](mcmc_sab.py) and [`mcmc_sab_state.py`](mcmc_sab_state.py) (BoTorch's
-`sample_around_best` against the local starts), and [`orc/`](orc/) (the ORC jobs and their
-analysis).
+`sample_around_best` against the local starts), [`lpbf_problem.py`](lpbf_problem.py) (the lab's
+LPBF network as a noisy test problem, from `bofn_expanded_demo.py`), and [`orc/`](orc/) (the ORC
+jobs and their analysis).
 
 ## Recommendation
 
@@ -58,21 +62,23 @@ analysis).
    default starts alone, late EIFN batches missed the best region and MC pending points ended 6
    times higher than fantasy models at q = 4. MC pending points need no conditioning and no
    `fantasize()`, which SAAS models lack. BoTorch's own `sample_around_best`, given the observed
-   points as `X_baseline` and σ = 0.025, ended level with the local starts on 12 hosted seeds, so it
-   may replace the helper; 48 seeds on ORC would settle it
-   ([step 3](#botorchs-sample_around_best-instead-of-the-local-starts-github-runner)).
+   points as `X_baseline` and σ = 0.025, can replace the helper: at 48 seeds on ORC it ended 2.0
+   times lower than the local starts at q = 2 and level at q = 4 and 8, never worse, at 1.2 to 1.5
+   times their compute ([E](#e-sample_around_best-at-48-seeds-level-with-the-local-starts-or-better)).
 6. **Condition fantasy models exactly, with `condition_noiseless`.** In GPyTorch 1.15.2,
    `condition_on_observations(X, Y, noise=...)` on a GP with an inferred-noise likelihood (every
    SAAS GP) uses `noise` for the conditioned covariance but each draw's fitted noise for the mean,
    so the model does not pass through the values it was conditioned on (see below).
-   `fantasize_network` now conditions exactly. Conditioned exactly, EIFN fantasy models ended
-   level with MC pending points at q = 2 and 4 and 2.1 times lower at q = 8 (48 seeds on ORC), at
-   1.3 to 1.9 times their compute. The q = 8 lead is not established, though: it is one of nine
-   paired comparisons, and after Holm's correction for them its p = 0.015 becomes 0.13
-   ([below](#correcting-for-the-nine-comparisons)). So fantasy models may be worth their extra
-   compute for EIFN batches of about 8, pending new seeds; for 4 and fewer, MC pending points do as
-   well for less. (A first rerun of 15 seeds had them 3.4 times lower at q = 4; at 48 seeds that
-   shrank to 1.6 times, with an interval spanning no difference.)
+   `fantasize_network` now conditions exactly. Conditioned exactly, EIFN fantasy models end level
+   with MC pending points at q = 2 and 4 and ahead from q = 8 on, by more the larger the batch:
+   2.0 times lower final regret at q = 12 and 2.5 times at q = 24, both intervals excluding 0
+   ([B](#b-past-q--8-fantasy-models-lead-at-q--12-and-24)). At q = 8 the lead is smaller than the
+   second session's 2.1 times: on 48 new seeds, with the test fixed in advance, it was 1.4 times
+   and its interval spanned 0 (p = 0.23; [A](#a-the-q--8-lead-on-new-seeds-not-confirmed)). So use
+   exactly conditioned fantasy models for EIFN batches of 12 or more, where they cost 0.9 to 1.4
+   times as much as MC pending points; for 8 and fewer, MC pending points do about as well for
+   less. (A first rerun of 15 seeds had them 3.4 times lower at q = 4; at 48 seeds that shrank to
+   1.6 times, with an interval spanning no difference.)
 7. **Draw every node's QMC normals from one Sobol sequence** (`draw_base_samples`). Separate
    samplers per node, as `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the
    nodes' draws (see the caveats).

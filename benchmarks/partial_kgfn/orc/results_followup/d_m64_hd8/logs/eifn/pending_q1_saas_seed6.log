@@ -11,3 +11,10 @@
   eifn/pending seed 6 batch 11: regret 0.1300 (rec 0.1307), acq 14.2 s, fit 121.9 s
   eifn/pending seed 6 batch 12: regret 0.1297 (rec 0.1307), acq 20.0 s, fit 129.3 s
   eifn/pending seed 6 batch 13: regret 0.1297 (rec 0.1300), acq 22.9 s, fit 130.6 s
+  eifn/pending seed 6 batch 14: regret 0.1293 (rec 0.1293), acq 21.7 s, fit 141.4 s
+  eifn/pending seed 6 batch 15: regret 0.1293 (rec 0.1293), acq 31.7 s, fit 147.1 s
+  eifn/pending seed 6 batch 16: regret 0.1291 (rec 0.1291), acq 28.4 s, fit 167.9 s
+  eifn/pending seed 6 batch 17: regret 0.1291 (rec 0.1291), acq 33.4 s, fit 138.3 s
+  eifn/pending seed 6 batch 18: regret 0.1291 (rec 0.1291), acq 32.6 s, fit 121.9 s
+  eifn/pending seed 6 batch 19: regret 0.0005 (rec 0.0005), acq 40.0 s, fit 109.9 s
+  eifn/pending seed 6 batch 20: regret 0.0005 (rec 0.0005), acq 40.5 s, fit 122.1 s

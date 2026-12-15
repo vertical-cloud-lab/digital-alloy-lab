@@ -1,0 +1,77 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16424965",
+  "SLURM_ARRAY_JOB_ID": "16424946",
+  "SLURM_ARRAY_TASK_ID": "18",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "2",
+  "SLURM_MEM_PER_NODE": "24576",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-eifn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-15T20:48:24Z",
+ "utc_end": "2026-12-15T21:05:13Z",
+ "commit": "c690d05fdd454a7111d229791008c39356c76af5",
+ "code_snapshot": "code/c690d05fdd45",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/b_qlarge --family eifn --method pending --q 12 --nodes saas --seed 18 --tag _sab_s025 --sample-around-best --sab-sigma 0.025 --no-wilson",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/b_qlarge --family eifn --method pending --q 24 --nodes saas --seed 18 --tag _sab_s025 --sample-around-best --sab-sigma 0.025 --no-wilson"
+ ],
+ "exit_codes": [
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/b_qlarge/init/seed18.json",
+   "bytes": 3345,
+   "sha256": "0358adf1ad84782c5b7a7bdaf25a1235944e3d006344e9446b54fdfe8937a2eb"
+  },
+  {
+   "path": "out/b_qlarge/optimum.json",
+   "bytes": 131,
+   "sha256": "c1d590d3c7951953e60964d31db802c7ba0376e9c4d2c42365020040661a26e2"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/b_qlarge/eifn/q12/pending_sab_s025_seed18.json",
+   "bytes": 3687,
+   "sha256": "430ac0807d337bf828ccb1c791bb9efcdf7069126bb6dcdd7044e87a5ed9c2a6"
+  },
+  {
+   "path": "out/b_qlarge/eifn/q24/pending_sab_s025_seed18.json",
+   "bytes": 3479,
+   "sha256": "604e7d3451da49e47b617a0cd4108fe13f576f36fd10cb5e7f63de680d741747"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/b_qlarge/logs/eifn/pending_q12_saas_sab_s025_seed18.log",
+   "bytes": 1167,
+   "sha256": "55ab6b69c74962b7beeb54b0ffcad2df5b1cf93452e4aefaf41dca76b4b17e29"
+  },
+  {
+   "path": "out/b_qlarge/logs/eifn/pending_q24_saas_sab_s025_seed18.log",
+   "bytes": 1084,
+   "sha256": "136d34d9f0c7a378be279df00b566c64f3e647b1e508fbc4464ca8eb18a4a702"
+  }
+ ]
+}

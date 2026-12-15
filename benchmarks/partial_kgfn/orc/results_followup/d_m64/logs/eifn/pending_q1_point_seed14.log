@@ -21,3 +21,28 @@
   eifn/pending seed 14 batch 21: regret 0.0005 (rec 0.0005), acq 0.3 s, fit 85.5 s
   eifn/pending seed 14 batch 22: regret 0.0005 (rec 0.0005), acq 0.5 s, fit 85.6 s
   eifn/pending seed 14 batch 23: regret 0.0005 (rec 0.0005), acq 2.6 s, fit 91.3 s
+  eifn/pending seed 14 batch 24: regret 0.0005 (rec 0.0005), acq 1.4 s, fit 89.5 s
+wrote eifn/q1/pending_point_seed14.json in 2074 s (peak RSS 558 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/d_m64 --family eifn --method pending --q 1 --nodes point --seed 14 --warmup 256 --samples 512 --thinning 8 --no-wilson"
+	User time (seconds): 2052.44
+	System time (seconds): 3.62
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 35:10.80
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 570984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 1719006
+	Voluntary context switches: 6389
+	Involuntary context switches: 7289
+	Swaps: 0
+	File system inputs: 2352
+	File system outputs: 216
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

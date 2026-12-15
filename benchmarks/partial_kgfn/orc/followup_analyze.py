@@ -361,6 +361,7 @@ def _forest(ax, rows, title, xlabel, note=None):
     ax.set_xlabel(xlabel, fontsize=8)
     ax.set_title(title, fontsize=9, color=A.TEXT, loc="left")
     ax.set_xlim(lo - 0.1, hi + 1.3)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
     ax.set_xticks([t for t in ax.get_xticks() if lo - 0.1 <= t <= hi + 0.05])
     if note:
         ax.text(0.0, -0.32, note, transform=ax.transAxes, fontsize=7, color=A.TEXT2, va="top")
@@ -373,23 +374,32 @@ def figures(summary: dict) -> None:
     import matplotlib.pyplot as plt
 
     FIG.mkdir(exist_ok=True)
-    # A, B, D, E: paired differences
-    fig, axes = plt.subplots(3, 1, figsize=(8.6, 9.4), gridspec_kw={"height_ratios": [6, 6, 5]})
+    # A, B, C, D, E: paired differences
+    fig, axes = plt.subplots(5, 1, figsize=(8.6, 15.2), gridspec_kw={"height_ratios": [6, 2.4, 3.2, 6, 6]})
     B = summary.get("B", {})
     rows = [(f"q = {q}, seeds 0-47{' (second session)' if q <= 8 else ''}", B.get(q), False) for q in (2, 4, 8)]
     rows.insert(3, ("q = 8, seeds 48-95 (A, the fixed test)", summary.get("A"), True))
     rows += [(f"q = {q}, seeds 0-47 (B)", B.get(q), False) for q in (12, 24)]
-    _forest(axes[0], rows, "A and B. EIFN with local starts: MC pending points minus exact fantasy models",
+    _forest(axes[0], rows, "A and B. Manu, EIFN with local starts: MC pending points minus exact fantasy models",
             "paired log10 regret at cost 2240 (positive: fantasy models better)")
+    C = summary.get("C", {})
+    rows = [(lab, C.get("q1", {}).get(f"{k} regret_best_observed"), False)
+            for lab, k in (("(a) minus (d)", "(a) - (d)"), ("(a) minus the MAP GP", "(a) - MAP"))]
+    _forest(axes[1], rows, "C. The LPBF network, q = 1: (a) aligned draws minus (d) and minus a MAP GP",
+            "paired log10 regret of the best evaluated point at 40 evaluations (negative: (a) better)")
+    rows = [(f"q = {q}", C.get("batch", {}).get(f"q{q} regret_best_observed"), False) for q in (2, 4, 8)]
+    _forest(axes[2], rows, "C. The LPBF network, local starts: MC pending points minus fantasy models (fitted noise)",
+            "paired log10 regret of the best evaluated point at 40 evaluations (positive: fantasy models better)")
     D = summary.get("D", {})
     rows = [(f"{p}, M = {M}", D.get(f"{p} M={M}"), False) for p in ("Manu", "20-input Manu") for M in (8, 32, 64)]
-    _forest(axes[1], rows, "D. q = 1: (a) aligned draws minus (d) median of the draws",
+    _forest(axes[3], rows, "D. q = 1: (a) aligned draws minus (d) median of the draws",
             "paired log10 regret at cost 2240 (negative: (a) better)")
     E = summary.get("E", {})
-    rows = [(f"q = {q}: vs. local starts", E.get(q, {}).get("vs_local"), False) for q in (2, 4, 8)]
-    if "E1" in summary:
-        rows.insert(0, ("q = 1: vs. default starts", summary["E1"].get("vs_default"), False))
-    _forest(axes[2], rows, "E. MC pending points: sample_around_best (sigma 0.025) minus the other starts",
+    EL = summary.get("E_large", {})
+    rows = ([("q = 1: vs. default starts", summary.get("E1", {}).get("vs_default"), False)]
+            + [(f"q = {q}: vs. local starts", E.get(q, {}).get("vs_local"), False) for q in (2, 4, 8)]
+            + [(f"q = {q}: vs. local starts (B's runs)", EL.get(f"{q} pending_local"), False) for q in (12, 24)])
+    _forest(axes[4], rows, "E. Manu, MC pending points: sample_around_best (sigma 0.025) minus the other starts",
             "paired log10 regret at cost 2240 (negative: sample_around_best better)")
     fig.text(0.01, 0.003, "Mean over seeds with 95% percentile bootstrap intervals; p: two-sided sign-flip test. "
              "ORC, 2026-12-12 to 2026-12-15.", fontsize=7, color=A.TEXT2)

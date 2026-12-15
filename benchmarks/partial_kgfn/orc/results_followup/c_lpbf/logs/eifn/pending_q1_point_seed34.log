@@ -1,2 +1,18 @@
   lpbf eifn/pending seed 34 batch 1: regret 0.0026 (rec 0.0026), acq 4.8 s, fit 76.6 s
   lpbf eifn/pending seed 34 batch 2: regret 0.0026 (rec 0.0751), acq 5.6 s, fit 80.0 s
+  lpbf eifn/pending seed 34 batch 3: regret 0.0026 (rec 0.0751), acq 8.5 s, fit 73.0 s
+  lpbf eifn/pending seed 34 batch 4: regret 0.0026 (rec 0.0241), acq 2.3 s, fit 72.1 s
+  lpbf eifn/pending seed 34 batch 5: regret 0.0026 (rec 0.0026), acq 6.4 s, fit 73.1 s
+  lpbf eifn/pending seed 34 batch 6: regret 0.0026 (rec 0.0026), acq 6.9 s, fit 70.4 s
+  lpbf eifn/pending seed 34 batch 7: regret 0.0026 (rec 0.0026), acq 3.3 s, fit 73.5 s
+  lpbf eifn/pending seed 34 batch 8: regret 0.0026 (rec 0.0026), acq 12.1 s, fit 72.4 s
+  lpbf eifn/pending seed 34 batch 9: regret 0.0026 (rec 0.0026), acq 4.9 s, fit 74.1 s
+  lpbf eifn/pending seed 34 batch 10: regret 0.0026 (rec 0.0026), acq 5.6 s, fit 74.6 s
+  lpbf eifn/pending seed 34 batch 11: regret 0.0026 (rec 0.0026), acq 2.5 s, fit 81.3 s
+  lpbf eifn/pending seed 34 batch 12: regret 0.0026 (rec 0.0026), acq 3.0 s, fit 77.6 s
+  lpbf eifn/pending seed 34 batch 13: regret 0.0026 (rec 0.0026), acq 7.4 s, fit 80.4 s
+  lpbf eifn/pending seed 34 batch 14: regret 0.0026 (rec 0.0026), acq 8.1 s, fit 77.0 s
+  lpbf eifn/pending seed 34 batch 15: regret 0.0026 (rec 0.0026), acq 4.1 s, fit 81.9 s
+  lpbf eifn/pending seed 34 batch 16: regret 0.0026 (rec 0.0026), acq 5.4 s, fit 81.2 s
+  lpbf eifn/pending seed 34 batch 17: regret 0.0026 (rec 0.0032), acq 4.9 s, fit 80.9 s
+  lpbf eifn/pending seed 34 batch 18: regret 0.0026 (rec 0.0032), acq 4.6 s, fit 78.9 s

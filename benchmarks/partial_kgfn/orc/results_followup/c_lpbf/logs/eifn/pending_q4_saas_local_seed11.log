@@ -1,0 +1,8 @@
+  lpbf eifn/pending seed 11 batch 1: regret 0.0062 (rec 0.0062), acq 140.1 s, fit 130.7 s
+  lpbf eifn/pending seed 11 batch 2: regret 0.0039 (rec 0.0039), acq 159.5 s, fit 106.4 s
+~/dal_hpc/runs/343-49462606388/code/c0747d50c6ef/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  lpbf eifn/pending seed 11 batch 3: regret 0.0039 (rec 0.0039), acq 236.1 s, fit 145.5 s
+~/dal_hpc/runs/343-49462606388/code/c0747d50c6ef/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  lpbf eifn/pending seed 11 batch 4: regret 0.0039 (rec 0.0039), acq 238.3 s, fit 149.1 s

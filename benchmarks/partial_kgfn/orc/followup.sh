@@ -8,6 +8,7 @@
 #   RUN=... bash followup.sh submit-e1 SHA                               # E at q = 1 (extension)
 #   RUN=... bash followup.sh submit-e2 SHA                               # E at q = 12, 24 (extension)
 #   RUN=... bash followup.sh submit-b2 SHA                               # B with 256 MC samples (control)
+#   RUN=... bash followup.sh submit-d64b SHA                             # D at M = 64, seeds 24-47 (extension)
 #   RUN=... bash followup.sh init-provenance -                           # records for the init jobs
 #   RUN=... bash followup.sh submit-c SHA2                               # C (from a later snapshot,
 #                                                                        # which adds the LPBF problem)
@@ -30,7 +31,7 @@
 set -eo pipefail
 ulimit -c 0
 : "${RUN:?set RUN to the session folder}"
-ACTION="${1:?stage|submit-abde|submit-c}"
+ACTION="${1:?stage|submit-abde|submit-c|submit-e1|submit-e2|submit-b2|submit-d64b|init-provenance}"
 SHA="${2:?SHA}"
 d="$RUN/code/${SHA:0:12}"
 P="$d/benchmarks/partial_kgfn"
@@ -148,6 +149,19 @@ submit-b2)
         EXTRA="--local-starts --no-wilson --n-mc 256" TIME=04:00:00 CPUS=2 MEM=48G \
         bash "$ORC" submit step3 "$SHA" eifn 0-47 < /dev/null)
     log_job "$j" "B control: eifn q12+q24 pending, local starts, 256 MC samples, seeds 0-47"
+    ;;
+submit-d64b)
+    # D at M = 64, seeds 24-47 (an extension, since time allowed): new initial fits and both arms,
+    # so that M = 64 has 48 seeds on both problems, as M = 32 does
+    for spec in "d_m64::512:24-47:08:00:00:24G" "d_m64_hd8:--dummies 8:512:24-47:08:00:00:24G"; do
+        IFS=: read -r out dum samp arr th tm ts mem <<< "$spec"
+        x="$dum --warmup 256 --samples $samp --thinning 8"
+        dep=$(init_jobs "$out" "$x" "${arr%-*}" "${arr#*-}")
+        j=$(OUTNAME="$out" RUNS="pending:1:saas pending:1:point" TAG=_d \
+            EXTRA="$x --no-wilson" TIME="$th:$tm:$ts" CPUS=2 MEM="$mem" \
+            bash "$ORC" submit step3 "$SHA" eifn "$arr" "$dep" < /dev/null)
+        log_job "$j" "D $out eifn q1 (a)+(d) $x seeds $arr ($dep)"
+    done
     ;;
 init-provenance)
     # PROVENANCE.json for every initial-fit job in out/jobs.txt (they run as sbatch --wrap

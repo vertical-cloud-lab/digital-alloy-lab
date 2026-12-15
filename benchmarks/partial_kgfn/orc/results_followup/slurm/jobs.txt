@@ -31,3 +31,5 @@
 2026-12-15T20:36:57Z 16424333 init c_lpbf_nowin seeds 0-11 --problem lpbf --n-init 16 --no-window
 2026-12-15T20:36:57Z 16424334 C control: eifn q1 (a), LPBF network without the window, seeds 0-11 (afterok:16424333)
 2026-12-15T20:41:30Z 16424684 E extension: eifn q1 pending, sample_around_best sigma 0.025, seeds 0-47
+2026-12-15T20:48:14Z 16424946 E extension: eifn q12+q24 pending, sample_around_best sigma 0.025, seeds 0-47 (in b_qlarge)
+2026-12-15T20:51:16Z 16425169 B control: eifn q12+q24 pending, local starts, 256 MC samples, seeds 0-47
