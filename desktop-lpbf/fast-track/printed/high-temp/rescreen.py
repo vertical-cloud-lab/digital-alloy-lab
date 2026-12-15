@@ -1,4 +1,4 @@
-"""Rescreen of FT-1's 62 made pieces for printing on the lab's Bambu Lab H2D with high-temperature grades (issue 445).
+"""Rescreen of FT-1's 62 pieces (59 made, 3 bought) for printing on the lab's Bambu Lab H2D with high-temperature grades (issue 445).
 
 Starts from the issue 260 study's verdicts (../out/screen.csv, written by ../screen.py) and asks, piece by piece,
 whether any of the ways around its six reasons changes the answer:

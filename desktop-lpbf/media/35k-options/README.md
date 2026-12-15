@@ -89,8 +89,10 @@ corrections are listed here. [`scenes.py`](scenes.py) keeps the words as spoken.
 **Sound:** the whisper check heard "as-is" as "Aziz" (4:02, 4:25), "PPA" as "PPO" (8:36), and "Trumpf's" as "Trump's"
 (3:14). [`captions.en.srt`](captions.en.srt) spells each one correctly.
 
-A session with the full token could add these to the description or pin them as a comment. The same session could
-upload the captions.
+The live description has slip 4 too ("BYU student and shop time is not counted"). It was made by
+[`describe.py`](describe.py) and is kept as [`description.md`](description.md), and its links point to a commit from
+before these errata. [`description_errata.txt`](description_errata.txt) (about 1,500 characters) is ready to append
+to it. A session with the channel's full token can append it with `videos.update` and upload the captions.
 
 ## What is here
 
@@ -106,6 +108,7 @@ upload the captions.
 | [`captions.py`](captions.py) | writes `captions.en.srt`: the script as captions, timed by whisper's word times and the narration's pauses |
 | [`chapters.txt`](chapters.txt) | the chapter list |
 | [`description.md`](description.md) | the YouTube description as uploaded; the upload helper added one last line linking the request in issue 445 |
+| [`description_errata.txt`](description_errata.txt) | the corrections, ready to append to the description (see Errata) |
 | [`captions.en.srt`](captions.en.srt) | 167 caption cues, two lines of at most 42 characters, acronyms written as on screen |
 | `out/` | `facts.json`, `narration.json` (each passage's length), `narration_check.json` (the whisper check), `timeline.json` |
 
