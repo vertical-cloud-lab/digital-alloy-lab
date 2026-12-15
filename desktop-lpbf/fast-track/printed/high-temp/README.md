@@ -19,9 +19,9 @@ counted. The long tables are in [`details.md`](details.md).
     move 13× as far as the 6061 arm (19 against 1.5 µm per newton of drag). PPS-GF20 is 17×, taped or bare.
   - **The pieces a skin would help are already cheap:** $1–23 of laser-cut or bent sheet, mostly in powder, where
     they must stay conductive and grounded.
-- **Purchase dollars saved: none.** Printing B's laser chocks (line B4) in PC saves $34–76. PPS-CF parts inside the
-  box *add* $81–180 dried on the H2D's bed, or $381–880 annealed in an oven the inventory lacks ($300–700,
-  estimate), which puts B over $35,000.
+- **High-temperature grades save no purchase dollars.** The one saving is outside the box: printing the laser chocks
+  (line B4, in all three bills) in PC saves $34–76. PPS-CF parts inside the box *add* $81–180 dried on the H2D's bed,
+  or $381–880 annealed in an oven the inventory lacks ($300–700, estimate), which puts B over $35,000.
 - **Do now: a coupon test for $235–377** ([below](#coupons-to-print-now)). Charged to the $35,000 it puts B about
   $150 over; K stays under.
 
