@@ -1,0 +1,20 @@
+title: Invincible Materials Research in support of the Sciences of Extreme Materials Competency
+
+office: Army Research Directorate (ARD)
+
+pocs: ['Kris  Behler, PhD']
+
+text: The invincible materials portfolio focuses on the fundamental, basic and applied material science and engineering to identify novel and emerging materials, systems and technologies for use across multiple high valued platforms and systems. The portfolio seeks to expand knowledge of materials and the related science and engineering of all materials classes with respect to synthesis, processing, development of novel materials or feedstocks, methods, advanced manufacturing techniques, experimentation, high through put techniques, machine learning, characterization, and modeling and simulation. The portfolio seeks to enable the discovery, development, design and integration of emerging structural, chemical and biological protection, electronic, laser and energy, materials in traditional and extreme environments such as materials under high rate and dynamic conditions. The portfolio also seeks material science and manufacturing technologies that supports the soldier, combat vehicles, combat support vehicles and other high valued assets to enable improved performance and survivability.
+Goals and Objectives:
+- Provide advances in materials through science and technology to enable improved protection and survivability of soldiers, combat equipment and combat support equipment and other high valued assets.
+- Improve materials performance in extreme and non-traditional environments such as high rate/dynamic or within the electromagnetic spectrum (lasers for example).
+- Decrease weight and improve power, energy and fuel efficiency for the soldier, combat vehicles, combat support vehicles and other high valued assets 
+- Utilize new or improve upon existing capabilities to rapidly discover, design and develop materials and the supporting science to enable solutions for the Army.
+
+published: 2023-07-21
+
+closing: 2027-11-20
+
+disc: Chemistry;Data Sciences and Informatics;Materials Science;Mechanics;Physics
+
+id: a3F830000000BYVEA2
