@@ -1,0 +1,290 @@
+"""Rescreen of FT-1's 62 made pieces for printing on the lab's Bambu Lab H2D with high-temperature grades (issue 445).
+
+Starts from the issue 260 study's verdicts (../out/screen.csv, written by ../screen.py) and asks, piece by piece,
+whether any of the ways around its six reasons changes the answer:
+
+  R1 heat at the 200 C blocks       nothing printable on the H2D survives 200 C under a clamp: unchanged
+  R2 scattered 1070 nm light        a clean aluminum-tape or white skin keeps a printed arm at ~60 C mean, 70 C max
+                                    (fea_coated.py), under PPS-CF's and PPA-CF's Tg; fouled, 78 / 95 C: weakened
+  R3 stiffness at the blade         at 60 C a PPS-CF arm and bracket still let the blade move 13x as far as 6061 and
+                                    the first mode falls from 78 to 23 Hz (fea_coated.py): unchanged
+  R4 the beam enclosure             IEC 60825-4 wants a guard to survive the beam it can see: unchanged
+  R5 aluminum powder                conductive and grounded (NFPA 484); H2D-printable ESD grades exist, but the
+                                    pieces in powder are $1-23 bent sheet: unchanged in practice
+  R6 seals and the argon            PPS-CF takes up 0.05 % water against 1.3-2.6 % for the nylons; FDM still isn't
+                                    gas-tight: weakened for non-sealing pieces, unchanged for seals
+
+Then it prices the bill lines that change for PR 436's designs B, K and C (../../../pareto/byu-built/bom/), in
+purchase dollars only (BYU time is not counted), and writes:
+
+  out/rescreen.csv, out/rescreen.md      the 62 pieces: the issue 260 verdict, the reasons that still stand, the new one
+  out/bill_changes.csv, out/bill_changes.md   the lines that change, low / expected / high, for B, K and C
+
+    python3 desktop-lpbf/fast-track/printed/high-temp/rescreen.py
+"""
+from __future__ import annotations
+
+import csv
+import json
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+PRINTED = HERE.parent
+BYU = PRINTED.parent.parent / "pareto" / "byu-built"
+OUT = HERE / "out"
+
+REASONS = {
+    "R1": "heat at the 200 C blocks",
+    "R2": "scattered 1070 nm light",
+    "R3": "stiffness or precision",
+    "R4": "the beam enclosure (laser guard)",
+    "R5": "aluminum powder (conductive, grounded)",
+    "R6": "seal or gas-tightness",
+}
+# what the rescreen found for each reason: "stands" or "weakened" (with the condition)
+STATUS = {
+    "R1": ("stands", "no H2D grade holds a clamp at 200 C: PPS-CF's Tg is 100 C, and printed grades creep above it"),
+    "R2": ("weakened", "a clean aluminum-tape or white skin keeps a printed arm at about 60 C mean, 70 C max "
+                       "(fea_coated.py); fouled by process condensate, 78 / 95 C"),
+    "R3": ("stands", "at 60 C a PPS-CF arm still lets the blade move 13x as far as 6061 (19 against 1.5 um/N), "
+                     "and f1 falls from 78 to 23 Hz (fea_coated.py)"),
+    "R4": ("stands", "a printed polymer can't be a guard for a 400 W beam (IEC 60825-4)"),
+    "R5": ("stands", "conductive grades exist, but the pieces in powder are $1-23 bent sheet, so nothing to gain"),
+    "R6": ("stands for seals", "PPS-CF's 0.05 % water uptake helps non-sealing pieces; FDM still leaks at a seal"),
+}
+
+# Each piece: (reasons from the issue 260 study, other blockers, new verdict, note). Verdict "unchanged" keeps the
+# issue 260 verdict; anything else replaces it.
+P = {
+    "MK-01": (["R3", "R6"], "306 x 245 deck: flatness under the stage; 0.07 m2 in the argon", "unchanged", ""),
+    "MK-02a": (["R4", "R6"], "window seat", "unchanged", ""),
+    "MK-02b": (["R4"], "", "unchanged", ""),
+    "MK-02c": (["R4"], "takes up to ~340 W of a polished plate's return", "unchanged", ""),
+    "MK-02d": (["R4"], "", "unchanged", ""),
+    "MK-02e": (["R4"], "", "unchanged", ""),
+    "MK-03": (["R1"], "H7 bore", "unchanged", ""),
+    "MK-03s": (["R1", "R3"], "~25 MPa clamp at the hot end", "unchanged", ""),
+    "MK-04": (["R1"], "", "unchanged", ""),
+    "MK-05": (["R1"], "the alloy is melted onto it", "unchanged", ""),
+    "MK-06a": (["R6", "R3"], "sliding O-ring seal", "unchanged", ""),
+    "MK-06c": (["R6", "R3"], "sliding O-ring seal", "unchanged", ""),
+    "MK-06d": (["R6", "R3"], "sliding O-ring seal", "unchanged", ""),
+    "MK-07": (["R6"], "two O-ring glands, rough vacuum later", "unchanged", ""),
+    "MK-08a": (["R5"], "already $3.74 of bent sheet", "unchanged", ""),
+    "MK-08b": (["R5"], "already $2.59 of bent sheet", "unchanged", ""),
+    "MK-08c": (["R2", "R5", "R3"], "holds the blade cord at the brightest scatter", "unchanged", ""),
+    "MK-08d": (["R3", "R2"], "", "unchanged", "R2 lifts with a skin; R3 stands (rerun at 60 C)"),
+    "MK-08e": (["R3", "R2"], "", "unchanged", "as MK-08d"),
+    "MK-09a": (["R3"], "gantry mode 61.6 Hz against 60 Hz", "unchanged", ""),
+    "MK-09c": (["R3"], "", "unchanged", ""),
+    "MK-09d": (["R3"], "", "unchanged", ""),
+    "MK-09e": (["R3"], "", "unchanged", ""),
+    "MK-09f": (["R3"], "", "unchanged", ""),
+    "MK-10a": (["R4"], "the slide's ghosts focus on its wall", "unchanged", ""),
+    "MK-10c": (["R4", "R3"], "clamps the lens", "unchanged", ""),
+    "MK-11a": (["R2", "R6", "R1"], "spatter on the exit face; the 4 mm slot sets the gas sheet", "unchanged",
+               "heat no longer rules out a taped PPS-CF body (nozzle rerun); spatter and the gas sheet do, and in "
+               "B, K and C it is a $9.31 laser-cut piece"),
+    "MK-11b": (["R2", "R6", "R1"], "swallows fume and spatter", "unchanged", "as MK-11a ($7.43)"),
+    "MK-12": (["R5", "R2"], "powder falls on it; $22.68 bent 304", "unchanged", ""),
+    "MK-15a": (["R3"], "", "unchanged", ""),
+    "MK-15b": (["R3"], "7.5-40x softer printed under the rod's O-ring friction", "unchanged", ""),
+    "MK-15c": (["R3"], "the AE sensor needs a metal path", "unchanged", ""),
+    "MK-16": (["R5", "R2"], "$1.23 bent sheet", "unchanged", ""),
+    "MK-17": ([], "bought", "unchanged", ""),
+    "MK-17b": ([], "", "unchanged", "already printed in PC, $0 in B, K and C"),
+    "MK-18a": ([], "", "unchanged", "already printed in PC, $0 in B, K and C"),
+    "MK-18b": (["R4"], "the anodized target itself", "unchanged", ""),
+    "MK-19": (["R4", "R6"], "window seat in the enclosure wall; monitoring, not in B, K or C", "unchanged", ""),
+    "MK-20a": ([], "", "unchanged", "already a print; monitoring, deferred in B, K and C"),
+    "MK-20c": ([], "", "unchanged", "already a print; monitoring, deferred in B, K and C"),
+    "MK-22a": (["R3", "R2"], "photodiode alignment; dichroic leak; monitoring, not in B, K or C", "unchanged", ""),
+    "MK-22b": (["R3"], "holds the 400 W collimator: pointing and heat", "unchanged", ""),
+    "MK-24": (["R1"], "", "unchanged", ""),
+    "MK-24s": (["R1", "R3"], "", "unchanged", ""),
+    "MK-25": (["R1"], "", "unchanged", ""),
+    "MK-26": (["R1"], "the alloy is melted onto them", "unchanged", ""),
+    "MK-27a": (["R2", "R6", "R1"], "spatter; 30 Ø1.5 holes; the slot sets the gas sheet", "unchanged",
+               "heat no longer rules out a taped PPS-CF body (nozzle rerun); print one as the cold-flow copy"),
+    "MK-27b": (["R1"], "197-199 C under the nozzle", "unchanged", ""),
+    "MK-27c": (["R2", "R6", "R1"], "takes the fume and spatter", "unchanged", "as MK-27a"),
+    "MK-27d": (["R1"], "", "unchanged", ""),
+    "MK-27e": ([], "bought", "unchanged", ""),
+    "MK-27f": ([], "bought", "unchanged", ""),
+    "MK-28a": (["R5"], "", "unchanged", ""),
+    "MK-28b": (["R5"], "", "unchanged", ""),
+    "MK-28c": (["R2", "R5", "R3"], "", "unchanged", ""),
+    "MK-28d": (["R3", "R2"], "", "unchanged", "R2 lifts with a skin; R3 stands (rerun at 60 C)"),
+    "MK-28e": (["R3", "R2"], "", "unchanged", "as MK-28d"),
+    "MK-29a": (["R1"], "", "unchanged", ""),
+    "MK-29b": (["R1"], "", "unchanged", ""),
+    "MK-29c": (["R1"], "", "unchanged", ""),
+    "MK-29d": (["R5", "R3"], "sets the 30 mm dose width in the powder", "unchanged", ""),
+    "MK-30": (["R5", "R2"], "$1.39 bent sheet", "unchanged", ""),
+}
+
+# --------------------------------------------------------------------------------------------------------------------
+# Bill lines. Low / high in dollars; "exp" is the midpoint unless a line says otherwise. Negative = saved.
+# Each scenario applies to B, K and C alike: the lines named are in all three bills (checked in main()).
+# --------------------------------------------------------------------------------------------------------------------
+SCENARIOS = {
+    "high-temp inside the box": {
+        "what": "print PPS-CF pieces inside the box with a reflective skin, where R2 was the deciding reason",
+        "lines": [
+            # (bill line, description, low, high, source)
+            ("RC-B", "part of the BYU-built recoater stage's $40 of bracket stock (motor plate, idler block) "
+                     "printed instead (the carriage adapter stays metal: it sets the blade)", -25.0, -10.0,
+             "estimate; ../../../pareto/byu-built/research/stage_parts.csv group A1 prices the brackets at $40"),
+            ("new", "PPS-CF filament, one spool (Bambu Lab)", 0.0, 0.0, "PRICE_PPSCF"),
+            ("new", "aluminum foil tape and a can of high-temperature white paint", 20.0, 45.0, "estimate"),
+            ("new", "M3 heat-set inserts (100)", 8.0, 15.0, "estimate"),
+            ("new", "a small lab oven for drying PPS-CF (100-140 C) and annealing it (130 C, 6 h): none in the "
+                    "inventory", 300.0, 700.0, "estimate; ../../../pareto/byu-built/inventory.csv lists no oven"),
+        ],
+    },
+    "high-temp, oven borrowed": {
+        "what": "as above, with an oven borrowed from another BYU lab",
+        "lines": [
+            ("RC-B", "bracket stock printed instead (as above)", -25.0, -10.0, "estimate"),
+            ("new", "PPS-CF filament, one spool (Bambu Lab)", 0.0, 0.0, "PRICE_PPSCF"),
+            ("new", "aluminum foil tape and a can of high-temperature white paint", 20.0, 45.0, "estimate"),
+            ("new", "M3 heat-set inserts (100)", 8.0, 15.0, "estimate"),
+        ],
+    },
+    "ordinary prints outside the box": {
+        "what": "not high-temperature: PC or PETG on the H2D where nothing is hot, lit or in powder",
+        "lines": [
+            ("B4", "laser chocks printed in PC instead of cut 6061 angle (they only stop the chassis sliding)",
+             -80.0, -40.0, "the bill's B4 line"),
+            ("new", "PC filament for them (~150 g)", 4.0, 8.0, "estimate, at ~$30-50 a kg"),
+        ],
+    },
+    "coupon test now": {
+        "what": "the coupons in the README, so a test decides the close calls before anything is committed",
+        "lines": [
+            ("new", "PPS-CF and PPA-CF, one spool each (PC and PETG are in the lab)", 0.0, 0.0, "PRICE_PPSCF+PPACF"),
+            ("new", "aluminum foil tape, high-temperature white paint, M3 heat-set inserts", 30.0, 60.0, "estimate"),
+            ("new", "a solar power meter (to set a halogen lamp to 1-4 suns, 0.1-0.4 W/cm2) and four type K "
+                    "thermocouples", 40.0, 80.0, "estimate"),
+            ("new", "a 500 W halogen work light", 20.0, 40.0, "estimate"),
+        ],
+    },
+}
+
+
+def load_prices():
+    path = HERE / "sources" / "filaments-h2d.csv"
+    prices = {}
+    if path.exists():
+        for r in csv.DictReader(open(path)):
+            try:
+                prices[r["product"]] = (float(r["price_usd"]), float(r["spool_kg"]), r.get("store", ""),
+                                        r.get("price_date", ""), r.get("product_url", ""))
+            except (KeyError, ValueError):
+                pass
+    return prices
+
+
+def price_line(src, prices):
+    """the filament lines' low / high from the price table"""
+    def one(name):
+        for k, v in prices.items():
+            if k.lower().startswith(name.lower()):
+                return v
+        return None
+    if src == "PRICE_PPSCF":
+        v = one("Bambu PPS-CF")
+        return (v[0], v[0], f"{v[2]} {v[3]}: ${v[0]:.2f} for {v[1]:g} kg ({v[4]})") if v else (60.0, 120.0, "estimate")
+    if src == "PRICE_PPSCF+PPACF":
+        a, b = one("Bambu PPS-CF"), one("Bambu PPA-CF")
+        if a and b:
+            return (a[0] + b[0], a[0] + b[0], f"{a[2]} {a[3]}: PPS-CF ${a[0]:.2f}, PPA-CF ${b[0]:.2f} "
+                                               f"({a[4]}; {b[4]})")
+        return (110.0, 220.0, "estimate")
+    return None
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    old = {r["piece"]: r for r in csv.DictReader(open(PRINTED / "out" / "screen.csv"))}
+    assert set(old) == set(P), sorted(set(old) ^ set(P))
+    rows = []
+    for pid, r in sorted(old.items()):
+        reasons, other, new, note = P[pid]
+        standing = [k for k in reasons if STATUS[k][0] != "weakened"]
+        lifted = [k for k in reasons if STATUS[k][0] == "weakened"]
+        verdict = r["verdict"] if new == "unchanged" else new
+        rows.append(dict(piece=pid, name=r["name"], state=r["state"], verdict_issue260=r["verdict"],
+                         reasons_issue260="; ".join(REASONS[k] for k in reasons) or "-",
+                         reasons_weakened="; ".join(REASONS[k] for k in lifted) or "-",
+                         reasons_standing="; ".join(REASONS[k] for k in standing) or ("-" if reasons else "none"),
+                         other=other, verdict_now=verdict, changed="yes" if verdict != r["verdict"] else "no",
+                         note=note))
+    with open(OUT / "rescreen.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    flips = [x for x in rows if x["changed"] == "yes"]
+    only_r2 = [x for x in rows if x["reasons_weakened"] != "-" and x["reasons_standing"] in ("-", "none")]
+    md = ["# Rescreen of the 62 pieces (issue 445)", "",
+          "Written by [`rescreen.py`](../rescreen.py) from the issue 260 verdicts ([`../../out/screen.csv`]"
+          "(../../out/screen.csv)).", "",
+          f"**Verdicts that change: {len(flips)} of {len(rows)}.** Pieces whose only remaining reason was one the "
+          f"rescreen weakens: {len(only_r2)}.", "",
+          "| Reason (issue 260) | Now | Why |", "|---|---|---|"]
+    for k, v in REASONS.items():
+        md.append(f"| {k} {v} | {STATUS[k][0]} | {STATUS[k][1]} |")
+    md += ["", "| Piece | Issue 260 verdict | Reasons that still stand | Weakened | Other | Verdict now | Note |",
+           "|---|---|---|---|---|---|---|"]
+    for x in rows:
+        md.append(f"| {x['piece']} | {x['verdict_issue260']} | {x['reasons_standing']} | {x['reasons_weakened']} | "
+                  f"{x['other']} | **{x['verdict_now']}** | {x['note']} |")
+    (OUT / "rescreen.md").write_text("\n".join(md) + "\n")
+
+    # ---- bills ----
+    prices = load_prices()
+    bills = {}
+    for f in sorted((BYU / "bom").glob("*.csv")):
+        design = "B" if "L1v2" in f.name else ("C" if "d40_then_t3" in f.name else "K")
+        bills[design] = {r["id"]: r for r in csv.DictReader(open(f))}
+    expected = {"B": 34847.0, "K": 34034.0, "C": 36947.0}          # ../../../pareto/byu-built/README.md
+    out_rows = []
+    summary = {}
+    for scen, d in SCENARIOS.items():
+        lo_t = hi_t = 0.0
+        for (line, desc, lo, hi, src) in d["lines"]:
+            if src.startswith("PRICE_"):
+                lo, hi, src = price_line(src, prices)
+            for design, bill in bills.items():
+                assert line == "new" or line in bill, (line, design)
+            out_rows.append(dict(scenario=scen, line=line, what=desc, low_usd=round(lo, 2), high_usd=round(hi, 2),
+                                 expected_usd=round((lo + hi) / 2, 2), source=src))
+            lo_t += lo
+            hi_t += hi
+        summary[scen] = dict(what=d["what"], low=round(lo_t, 2), high=round(hi_t, 2), exp=round((lo_t + hi_t) / 2, 2),
+                             **{f"{k}_after": round(v + (lo_t + hi_t) / 2, 0) for k, v in expected.items()})
+    with open(OUT / "bill_changes.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out_rows[0]))
+        w.writeheader()
+        w.writerows(out_rows)
+    md = ["# Bill changes for B, K and C (issue 445)", "",
+          "Purchases only, as PR 436 counts them (BYU time is not counted). Each scenario is the same for B, K and C: "
+          "every line named is in all three bills. Negative is saved. Written by [`rescreen.py`](../rescreen.py).", "",
+          "| Scenario | Change, low / expected / high | B after (from $34,847) | K after ($34,034) | C after ($36,947) |",
+          "|---|---|---:|---:|---:|"]
+    for scen, s in summary.items():
+        md.append(f"| {scen}: {s['what']} | ${s['low']:+,.0f} / ${s['exp']:+,.0f} / ${s['high']:+,.0f} | "
+                  f"${s['B_after']:,.0f} | ${s['K_after']:,.0f} | ${s['C_after']:,.0f} |")
+    md += ["", "| Scenario | Line | What | Low | High | Source |", "|---|---|---|---:|---:|---|"]
+    for x in out_rows:
+        md.append(f"| {x['scenario']} | {x['line']} | {x['what']} | {x['low_usd']:+,.2f} | {x['high_usd']:+,.2f} | "
+                  f"{x['source']} |")
+    (OUT / "bill_changes.md").write_text("\n".join(md) + "\n")
+    (OUT / "rescreen.json").write_text(json.dumps(dict(flips=len(flips), pieces=len(rows), summary=summary),
+                                                  indent=1))
+    print("\n".join(md[:12]))
+    print(f"verdict changes: {len(flips)} of {len(rows)}")
+
+
+if __name__ == "__main__":
+    main()

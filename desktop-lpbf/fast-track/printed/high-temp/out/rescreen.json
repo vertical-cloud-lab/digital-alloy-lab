@@ -1,0 +1,42 @@
+{
+ "flips": 0,
+ "pieces": 62,
+ "summary": {
+  "high-temp inside the box": {
+   "what": "print PPS-CF pieces inside the box with a reflective skin, where R2 was the deciding reason",
+   "low": 363.0,
+   "high": 870.0,
+   "exp": 616.5,
+   "B_after": 35464.0,
+   "K_after": 34650.0,
+   "C_after": 37564.0
+  },
+  "high-temp, oven borrowed": {
+   "what": "as above, with an oven borrowed from another BYU lab",
+   "low": 63.0,
+   "high": 170.0,
+   "exp": 116.5,
+   "B_after": 34964.0,
+   "K_after": 34150.0,
+   "C_after": 37064.0
+  },
+  "ordinary prints outside the box": {
+   "what": "not high-temperature: PC or PETG on the H2D where nothing is hot, lit or in powder",
+   "low": -76.0,
+   "high": -32.0,
+   "exp": -54.0,
+   "B_after": 34793.0,
+   "K_after": 33980.0,
+   "C_after": 36893.0
+  },
+  "coupon test now": {
+   "what": "the coupons in the README, so a test decides the close calls before anything is committed",
+   "low": 200.0,
+   "high": 400.0,
+   "exp": 300.0,
+   "B_after": 35147.0,
+   "K_after": 34334.0,
+   "C_after": 37247.0
+  }
+ }
+}

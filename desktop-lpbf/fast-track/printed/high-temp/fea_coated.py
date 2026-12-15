@@ -1,0 +1,313 @@
+"""CalculiX reruns for issue 445: the pieces of the issue 260 study whose answer could flip if the printed part's
+surface is taped with aluminum foil or painted white, so that it reflects most of the bed's scattered 1070 nm light.
+
+It reuses ../fea_printed.py's geometry, mesh, light model and boundary conditions unchanged, and changes only two
+surface properties per material: the absorptivity at 1070 nm (alpha1070) and the thermal emissivity (eps), which
+../fea_printed.py held at 0.9 for every material, bare 6061 included.
+
+Cases (each as in ../fea_printed.py):
+  scatter   T3 hopper arm (MK-28d) + carriage bracket (MK-28e) parked beside the bed: steady temperature
+  recoater  the same pair's blade compliance, sag, creep and first mode, each grade at its arm temperature from
+            `scatter` (A 0.3, no dwell, the hotter case)
+  nozzle    T3 slot nozzle body (MK-27a) on its PEEK plate (MK-27b), bounding case and calibrated case
+
+Surface values (all estimates; the README gives the reasoning and the ranges):
+  aluminum foil tape  alpha1070 0.12 (polished aluminum reflects ~94 % at 1 um, rolled foil less), eps 0.05
+  white paint/coat    alpha1070 0.20 (TiO2 or boron nitride white reflects ~80 % at 1 um), eps 0.90
+  fouled coat         alpha1070 0.50 (after process condensate darkens it; between white and black), eps 0.90
+  bare 6061           alpha1070 0.15, eps 0.10 (the issue 260 run used 0.9)
+
+    /tmp/venv312/bin/python desktop-lpbf/fast-track/printed/high-temp/fea_coated.py [scatter|recoater|nozzle|all]
+
+Writes out/fea_coated.json and out/fea_coated.md. Decks go to $PRINTED_RUN (/tmp/printed-ccx).
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import time
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+PRINTED = HERE.parent
+sys.path.insert(0, str(PRINTED))
+import fea_printed as FP  # noqa: E402
+import materials as MAT  # noqa: E402
+
+OUT = HERE / "out"
+
+SURF = {
+    "Al tape": dict(alpha1070=0.12, eps=0.05),
+    "white coat": dict(alpha1070=0.20, eps=0.90),
+    "fouled coat": dict(alpha1070=0.50, eps=0.90),
+}
+
+
+def add_variant(base, surface):
+    name = f"{base.split(' (')[0]}, {surface} (FDM)"
+    md = dict(MAT.MATS[base])                     # a shallow copy: knock() is a closure, shared on purpose
+    md.update(SURF[surface])
+    md["src"] = md["src"] + f"; surface: {surface} (estimate, issue 445)"
+    MAT.MATS[name] = md
+    return name
+
+
+# the bare-metal row with a realistic emissivity, and the printed grades as issue 260 had them (eps 0.9)
+MAT.MATS["6061-T6, eps 0.1"] = dict(MAT.MATS["6061-T6"], eps=0.10)
+VARIANTS = [add_variant(b, s) for b in ("PPS-CF (FDM)", "PPA-CF (FDM)") for s in ("Al tape", "white coat",
+                                                                                  "fouled coat")]
+VARIANTS += [add_variant("PC (FDM)", "white coat")]
+SCATTER_MATS = ["6061-T6", "6061-T6, eps 0.1", "PPS-CF (FDM)", "PPA-CF (FDM)"] + VARIANTS
+
+
+def eps_of(md):
+    return md.get("eps", FP.EPS)
+
+
+# ../fea_printed.py found the arm's end face against the hopper at y = hy + hw/2 (37.0 at 99c41ed). Since PR 418's
+# hopper fix the arm starts 0.79 mm further out (y 37.79, the wall's thickness), so a rerun as is loses the arm's
+# contact with the hopper: the scatter case drops the 70 C joint and the recoater case leaves the hopper block
+# floating. Restore the contact the issue 260 study had: the hopper block (and the joint) reach the arm's end face.
+_recoater_geometry = FP.recoater_geometry
+
+
+def recoater_geometry_in_contact():
+    g = _recoater_geometry()
+    y_arm = g["arm"].BoundingBox().ymin
+    if y_arm > g["y_end"] + 1e-6:
+        hl, hw, hh, hy = g["hl"], g["hw"], g["hh"], g["hy"]
+        g["hop"] = FP.box(-hl / 2, hl / 2, hy - hw / 2, y_arm, 1.0, hh)
+        g["gap_closed_mm"] = round(y_arm - g["y_end"], 3)
+        g["y_end"] = y_arm
+    return g
+
+
+FP.recoater_geometry = recoater_geometry_in_contact
+
+
+# --------------------------------------------------------------------------------------------------------------------
+def case_scatter(results, mats=SCATTER_MATS):
+    """../fea_printed.py's case_scatter with a per-material emissivity."""
+    import ft_model as M
+    g = FP.recoater_geometry()
+    print("    hopper contact: gap closed", g.get("gap_closed_mm", 0.0), "mm; y_end", g["y_end"], flush=True)
+    park_x = M.T3["park"][1]
+    arm = g["arm"].translate(FP.V(park_x, 0, 0))
+    brk = g["brk"].translate(FP.V(park_x, 0, 0))
+    m = FP.mesh("scatter", [("arm", arm), ("bracket", brk)], hmax=2.5)
+    src = FP.scatter_sources()
+    b = m["bnd"]
+    on_end = (np.abs(b["cen"][:, 1] - g["y_end"]) < 1e-3) & (np.abs(b["n"][:, 1] + 1) < 1e-3)
+    on_foot = (np.abs(b["cen"][:, 2] - g["z_car"]) < 1e-3) & (np.abs(b["n"][:, 2] + 1) < 1e-3)
+    free = ~(on_end | on_foot)
+    assert on_end.sum() > 0 and on_foot.sum() > 0, "joint faces not found"
+    rows = []
+    for mat in mats:
+        md = MAT.MATS[mat]
+        for A, duty_key in ((0.3, "no_dwell"), (0.6, "dwell_10K")):
+            P_r = FP.LASER_W * (1 - A)
+            duty = FP.DUTY[duty_key]
+            E = (FP.lambert_flux(b["cen"], b["n"], P_r, src) + FP.FLOOR_W_M2) * duty
+            q = md["alpha1070"] * E
+            tag = "".join(ch for ch in mat if ch.isalnum())[:24]
+            job = f"hsc_{tag}_{int(A * 10)}"
+            with open(FP.RUN / f"{job}.inp", "w") as f:
+                f.write("*HEADING\nscatter (issue 445)\n")
+                FP.write_mesh(f, m)
+                f.write(FP.nset("NFOOT", np.unique(b["tri"][on_foot].ravel())))
+                f.write("*PHYSICAL CONSTANTS, ABSOLUTE ZERO=-273.15, STEFAN BOLTZMANN=5.669E-11\n")
+                f.write(f"*MATERIAL, NAME=M\n*CONDUCTIVITY\n{md['k']}\n*DENSITY\n{md['rho'] * 1e-12:.4e}\n"
+                        "*SPECIFIC HEAT\n1.0E9\n")
+                f.write("*SOLID SECTION, ELSET=EALL, MATERIAL=M\n")
+                f.write("*INITIAL CONDITIONS, TYPE=TEMPERATURE\nNALL, 40.0\n")
+                f.write("*STEP\n*HEAT TRANSFER, STEADY STATE\n")
+                f.write("*BOUNDARY\nNFOOT, 11, 11, 37.0\n")
+                f.write("*DFLUX\n")
+                for e, k, qq in zip(b["el"][free], b["fc"][free], q[free]):
+                    f.write(f"{e},S{k},{qq * 1e-3:.6g}\n")
+                f.write("*FILM\n")
+                for e, k in zip(b["el"][free], b["fc"][free]):
+                    f.write(f"{e},F{k},{FP.BOX_AIR},{FP.H_CONV * 1e-3:.6g}\n")
+                for e, k in zip(b["el"][on_end], b["fc"][on_end]):
+                    f.write(f"{e},F{k},{FP.T_HOPPER},{FP.H_JOINT * 1e-3:.6g}\n")
+                f.write("*RADIATE\n")
+                for e, k in zip(b["el"][free], b["fc"][free]):
+                    f.write(f"{e},R{k},{FP.BOX_AIR},{eps_of(md)}\n")
+                f.write("*NODE PRINT, NSET=NALL\nNT\n*END STEP\n")
+            FP.run_ccx(job)
+            t, _ = FP.read_dat(job)
+            T = list(t.values())[0][:, 0]
+            Tn = dict(zip(m["ntags"].tolist(), T))
+            Ta = np.array([Tn[n] for n in np.unique(m["tets"][m["body"] == 0].ravel())])
+            Tb = np.array([Tn[n] for n in np.unique(m["tets"][m["body"] == 1].ravel())])
+            rows.append(dict(material=mat, A=A, duty=round(duty, 2), alpha=md["alpha1070"], eps=eps_of(md),
+                             flux_mean_W_m2=round(float(np.average(E[free], weights=b["area"][free])), 0),
+                             arm_mean_C=round(float(Ta.mean()), 1), arm_max_C=round(float(Ta.max()), 1),
+                             bracket_mean_C=round(float(Tb.mean()), 1), bracket_max_C=round(float(Tb.max()), 1),
+                             HDT045=md["HDT045"], Tg=md["Tg"]))
+            print("   ", rows[-1], flush=True)
+    results["scatter"] = dict(rows=rows, park_x=park_x, sources=len(src), floor_W_m2=FP.FLOOR_W_M2, h=FP.H_CONV,
+                              nodes=int(len(m["ntags"])), elements=int(len(m["tets"])))
+
+
+# --------------------------------------------------------------------------------------------------------------------
+def case_recoater(results):
+    """../fea_printed.py's case_recoater, unchanged, at each variant's arm temperature (A 0.3, no dwell)."""
+    temps = {}
+    for r in results.get("scatter", {}).get("rows", []):
+        if r["A"] == 0.3:
+            temps[r["material"]] = max(40.0, r["arm_mean_C"])
+    mats = ["6061-T6", "PPS-CF (FDM)", "PPS-CF, Al tape (FDM)", "PPS-CF, white coat (FDM)", "PPA-CF (FDM)",
+            "PPA-CF, Al tape (FDM)", "PC, white coat (FDM)"]
+    sub = {}
+    FP.case_recoater(sub, mats=mats, temps=temps)
+    results["recoater"] = sub["recoater"]
+
+
+# --------------------------------------------------------------------------------------------------------------------
+def case_nozzle(results):
+    """../fea_printed.py's case_nozzle with a per-material emissivity on the outer faces. Two variants of the printed
+    body: whole outside taped, and whole outside painted white; both at A 0.3 (more reflected light), bounding and
+    calibrated conditions."""
+    import ft_model as M
+    gas = M.t3_gas()
+    nz = gas["noz"]
+    m = FP.mesh("nozzle", [("body", FP.fab_piece("MK-27a").solid), ("base", FP.fab_piece("MK-27b").solid)], hmax=2.0)
+    b = m["bnd"]
+    y_exit = nz["y"][1]
+    on_bottom = (np.abs(b["cen"][:, 2] - 0.0) < 1e-3) & (b["n"][:, 2] < -0.99)
+    x0, x1 = nz["x"]
+    y0, y1 = nz["y"]
+    inner = ((b["cen"][:, 0] > x0 + 0.5) & (b["cen"][:, 0] < x1 - 0.5) & (b["cen"][:, 1] > y0 + 0.5) &
+             (b["cen"][:, 1] < y1 - 0.05) & (b["cen"][:, 2] > 0.05) & (b["cen"][:, 2] < nz["z"][1] - 0.05))
+    slot_ch = inner & (b["cen"][:, 1] > nz["slot"]["y"][0] - 0.1)
+    inner_up = inner & ~slot_ch
+    exit_face = (np.abs(b["cen"][:, 1] - y_exit) < 1e-3) & (b["n"][:, 1] > 0.99)
+    outer = ~(on_bottom | inner)
+    src = FP.scatter_sources()
+    rows = []
+    conds = [("bounding", FP.H_INT, FP.T_BED), ("calibrated", 120.0, FP.T_SINK_EXIT_VF)]
+    mats = ["6061-T6, eps 0.1", "PPS-CF (FDM)", "PPS-CF, Al tape (FDM)", "PPS-CF, white coat (FDM)",
+            "PPS-CF, fouled coat (FDM)"]
+    for cond, h_int, t_sink_exit in conds:
+        for mat in mats:
+            md = MAT.MATS[mat]
+            A = 0.3
+            P_r = FP.LASER_W * (1 - A)
+            E = (FP.lambert_flux(b["cen"], b["n"], P_r, src) + FP.FLOOR_W_M2) * FP.DUTY["no_dwell"]
+            q = md["alpha1070"] * E
+            tag = "".join(ch for ch in mat if ch.isalnum())[:24]
+            job = f"hnz_{cond[:3]}_{tag}"
+            with open(FP.RUN / f"{job}.inp", "w") as f:
+                f.write("*HEADING\nnozzle (issue 445)\n")
+                FP.write_mesh(f, m)
+                f.write(FP.nset("NBOT", np.unique(b["tri"][on_bottom].ravel())))
+                f.write("*PHYSICAL CONSTANTS, ABSOLUTE ZERO=-273.15, STEFAN BOLTZMANN=5.669E-11\n")
+                f.write(f"*MATERIAL, NAME=MB\n*CONDUCTIVITY\n{md['k']}\n*DENSITY\n{md['rho'] * 1e-12:.4e}\n"
+                        "*SPECIFIC HEAT\n1.0E9\n")
+                f.write("*MATERIAL, NAME=MP\n*CONDUCTIVITY\n0.25\n*DENSITY\n1.3e-9\n*SPECIFIC HEAT\n1.0E9\n")
+                f.write("*SOLID SECTION, ELSET=B0, MATERIAL=MB\n*SOLID SECTION, ELSET=B1, MATERIAL=MP\n")
+                f.write("*INITIAL CONDITIONS, TYPE=TEMPERATURE\nNALL, 100.0\n")
+                f.write("*STEP\n*HEAT TRANSFER, STEADY STATE\n*FILM\n")
+                for e, k in zip(b["el"][on_bottom], b["fc"][on_bottom]):
+                    f.write(f"{e},F{k},{FP.T_BLOCK_FRONT},{2000.0 * 1e-3:.6g}\n")
+                for e, k in zip(b["el"][inner_up], b["fc"][inner_up]):
+                    f.write(f"{e},F{k},{FP.T_ARGON[0]},{h_int * 1e-3:.6g}\n")
+                for e, k, c in zip(b["el"][slot_ch], b["fc"][slot_ch], b["cen"][slot_ch]):
+                    tg = FP.T_ARGON[0] + (FP.T_ARGON[1] - FP.T_ARGON[0]) * np.clip(
+                        (c[1] - nz["slot"]["y"][0]) / (nz["slot"]["y"][1] - nz["slot"]["y"][0]), 0, 1)
+                    f.write(f"{e},F{k},{tg:.2f},{h_int * 1e-3:.6g}\n")
+                for e, k in zip(b["el"][outer], b["fc"][outer]):
+                    f.write(f"{e},F{k},{FP.BOX_AIR},{FP.H_CONV * 1e-3:.6g}\n")
+                f.write("*RADIATE\n")
+                for e, k, n_ in zip(b["el"][outer], b["fc"][outer], b["n"][outer]):
+                    Ts = t_sink_exit if (n_[1] > 0.7) else FP.BOX_AIR
+                    f.write(f"{e},R{k},{Ts},{eps_of(md)}\n")
+                f.write("*DFLUX\n")
+                for e, k, qq in zip(b["el"][outer], b["fc"][outer], q[outer]):
+                    f.write(f"{e},S{k},{qq * 1e-3:.6g}\n")
+                f.write("*NODE PRINT, NSET=NALL\nNT\n*END STEP\n")
+            FP.run_ccx(job)
+            t, _ = FP.read_dat(job)
+            T = list(t.values())[0][:, 0]
+            Tn = dict(zip(m["ntags"].tolist(), T))
+            bn = np.unique(m["tets"][m["body"] == 0].ravel())
+            Tb = np.array([Tn[n] for n in bn])
+            zb = m["xyz"][m["idx"][bn], 2]
+            ex_nodes = np.unique(b["tri"][exit_face & (b["body"] == 0)].ravel())
+            Tex = np.array([Tn[n] for n in ex_nodes]) if len(ex_nodes) else np.array([np.nan])
+            rows.append(dict(material=mat, condition=cond, A=A, alpha=md["alpha1070"], eps=eps_of(md),
+                             body_mean_C=round(float(Tb.mean()), 1), body_max_C=round(float(Tb.max()), 1),
+                             body_lowest_2mm_mean_C=round(float(Tb[zb < 4.0].mean()), 1),
+                             exit_face_max_C=round(float(Tex.max()), 1), HDT045=md["HDT045"], Tg=md["Tg"]))
+            print("   ", rows[-1], flush=True)
+    results["nozzle"] = dict(rows=rows, nodes=int(len(m["ntags"])), elements=int(len(m["tets"])))
+
+
+# --------------------------------------------------------------------------------------------------------------------
+def report(results):
+    md = ["# CalculiX reruns, issue 445: taped and painted printed parts", "",
+          f"Made {results.get('made', '')} by [`fea_coated.py`](../fea_coated.py), with "
+          "[`../../fea_printed.py`](../../fea_printed.py)'s geometry, mesh, light model and boundary conditions. "
+          "Surface values are estimates (the README gives them).", ""]
+    sc = results.get("scatter")
+    if sc:
+        md += ["## Recoater arm and bracket parked beside the bed (MK-28d/e)", "",
+               "| Material and surface | α 1070 | ε | Arm mean / max (°C), A 0.3, no dwell | Arm mean (°C), A 0.6, "
+               "+10 K dwell | Bracket max (°C), A 0.3 | Tg (°C) |", "|---|---:|---:|---|---:|---:|---:|"]
+        by = {}
+        for r in sc["rows"]:
+            by.setdefault(r["material"], {})[r["A"]] = r
+        for mat, d in by.items():
+            a, c = d.get(0.3), d.get(0.6)
+            md.append(f"| {mat} | {a['alpha']:.2f} | {a['eps']:.2f} | {a['arm_mean_C']:.1f} / {a['arm_max_C']:.1f} | "
+                      f"{c['arm_mean_C']:.1f} | {a['bracket_max_C']:.1f} | {a['Tg'] if a['Tg'] else '–'} |")
+        md.append("")
+    rc = results.get("recoater")
+    if rc:
+        base = [r for r in rc["rows"] if r["material"] == "6061-T6"][0]
+        md += ["## Recoater stiffness at those temperatures", "",
+               "| Material and surface | T (°C) | Blade sag, full (µm) | Rise as the powder runs out (µm) | "
+               "Creep in 10 h (µm, est.) | Drag z (µm/N) | Lift (µm/N) | f1 (Hz) | Drag z vs 6061 |",
+               "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for r in rc["rows"]:
+            md.append(f"| {r['material']} | {r['T_C']:.0f} | {abs(r['sag_full_um']):,.0f} | "
+                      f"{abs(r['rise_as_hopper_empties_um']):,.0f} | {abs(r['creep_drift_10h_um']):,.0f} | "
+                      f"{abs(r['drag_z_um_per_N']):.1f} | {abs(r['lift_z_um_per_N']):.0f} | {r['f1_Hz']:.0f} | "
+                      f"{abs(r['drag_z_um_per_N']) / abs(base['drag_z_um_per_N']):.0f}x |")
+        md.append("")
+    nzr = results.get("nozzle")
+    if nzr:
+        md += ["## T3 slot nozzle body on the block (MK-27a on MK-27b), A 0.3", "",
+               "| Body and surface | Condition | α 1070 | ε | Mean (°C) | Lowest 2 mm (°C) | Exit face max (°C) | "
+               "HDT 0.45 MPa (°C) | Tg (°C) |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for r in nzr["rows"]:
+            md.append(f"| {r['material']} | {r['condition']} | {r['alpha']:.2f} | {r['eps']:.2f} | "
+                      f"{r['body_mean_C']:.1f} | {r['body_lowest_2mm_mean_C']:.1f} | {r['exit_face_max_C']:.1f} | "
+                      f"{r['HDT045'] or '–'} | {r['Tg'] or '–'} |")
+        md.append("")
+    (OUT / "fea_coated.md").write_text("\n".join(md) + "\n")
+
+
+def main():
+    which = sys.argv[1] if len(sys.argv) > 1 else "all"
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / "fea_coated.json"
+    results = json.loads(path.read_text()) if path.exists() else {}
+    t0 = time.time()
+    if which in ("scatter", "all"):
+        case_scatter(results)
+    if which in ("recoater", "all"):
+        case_recoater(results)
+    if which in ("nozzle", "all"):
+        case_nozzle(results)
+    results["made"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+    path.write_text(json.dumps(results, indent=1, default=float))
+    report(results)
+    print(f"done in {time.time() - t0:.0f} s")
+
+
+if __name__ == "__main__":
+    main()

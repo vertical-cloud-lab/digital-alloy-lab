@@ -1,0 +1,63 @@
+piece,name,state,verdict_issue260,reasons_issue260,reasons_weakened,reasons_standing,other,verdict_now,changed,note
+MK-01,"Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs)",S1,flat (metal),stiffness or precision; seal or gas-tightness,-,stiffness or precision; seal or gas-tightness,306 x 245 deck: flatness under the stage; 0.07 m2 in the argon,flat (metal),no,
+MK-02a,"Window ring Ø120, Ø100.5 seat (box)",S2,keep metal,the beam enclosure (laser guard); seal or gas-tightness,-,the beam enclosure (laser guard); seal or gas-tightness,window seat,keep metal,no,
+MK-02b,Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the beam tube),S2,keep metal,the beam enclosure (laser guard),-,the beam enclosure (laser guard),,keep metal,no,
+MK-02c,Inner clamp ring Ø120 (box),S2,keep metal,the beam enclosure (laser guard),-,the beam enclosure (laser guard),takes up to ~340 W of a polished plate's return,keep metal,no,
+MK-02d,"Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2)",S2,keep metal,the beam enclosure (laser guard),-,the beam enclosure (laser guard),,keep metal,no,
+MK-02e,"Cover-slide holder cover Ø120 (box, 10.8 tall)",S2,keep metal,the beam enclosure (laser guard),-,the beam enclosure (laser guard),,keep metal,no,
+MK-03,"Well block, 40.00 H7 bore",FT-0,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,H7 bore,keep metal,no,
+MK-03s,Macor standoffs (4),FT-0,keep metal,heat at the 200 C blocks; stiffness or precision,-,heat at the 200 C blocks; stiffness or precision,~25 MPa clamp at the hot end,keep metal,no,
+MK-04,Heater plate,FT-0,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,,keep metal,no,
+MK-05,Substrate discs (10),FT-0,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,the alloy is melted onto it,keep metal,no,
+MK-06a,"Piston rod, box (84.6 long)",FT-0,keep metal,seal or gas-tightness; stiffness or precision,-,seal or gas-tightness; stiffness or precision,sliding O-ring seal,keep metal,no,
+MK-06c,"Piston rod, box, T3 bed (84.6 long)",FT-1T3,keep metal,seal or gas-tightness; stiffness or precision,-,seal or gas-tightness; stiffness or precision,sliding O-ring seal,keep metal,no,
+MK-06d,"Piston rod, box, Ø25 bed (84.6 long)",FT-1T3,keep metal,seal or gas-tightness; stiffness or precision,-,seal or gas-tightness; stiffness or precision,sliding O-ring seal,keep metal,no,
+MK-07,"Rod gland plate, 2 x AS568-112 rod seals",FT-0,keep metal,seal or gas-tightness,-,seal or gas-tightness,"two O-ring glands, rough vacuum later",keep metal,no,
+MK-08a,Hopper wall A (with both end walls),FT-1,flat (metal),"aluminum powder (conductive, grounded)",-,"aluminum powder (conductive, grounded)",already $3.74 of bent sheet,flat (metal),no,
+MK-08b,Hopper wall B (with rivet flanges),FT-1,flat (metal),"aluminum powder (conductive, grounded)",-,"aluminum powder (conductive, grounded)",already $2.59 of bent sheet,flat (metal),no,
+MK-08c,Cord clamp,FT-1,keep metal,"scattered 1070 nm light; aluminum powder (conductive, grounded); stiffness or precision",scattered 1070 nm light,"aluminum powder (conductive, grounded); stiffness or precision",holds the blade cord at the brightest scatter,keep metal,no,
+MK-08d,"Hopper arm, Ø40 (X-LSM150B, 69 long)",FT-1,flat (metal),stiffness or precision; scattered 1070 nm light,scattered 1070 nm light,stiffness or precision,,flat (metal),no,R2 lifts with a skin; R3 stands (rerun at 60 C)
+MK-08e,"Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright)",FT-1,flat (metal),stiffness or precision; scattered 1070 nm light,scattered 1070 nm light,stiffness or precision,,flat (metal),no,as MK-08d
+MK-09a,"Scan-head flange plate (on the head's entrance face, between the cross-beams)",S1,flat (metal),stiffness or precision,-,stiffness or precision,gantry mode 61.6 Hz against 60 Hz,flat (metal),no,
+MK-09c,"Angle brackets, plates to the cross-beams (4: 2 flange plate, 2 far-side plate)",S1,keep metal,stiffness or precision,-,stiffness or precision,,keep metal,no,
+MK-09d,Head-plate top flange on both cross-beams,S1,flat (metal),stiffness or precision,-,stiffness or precision,,flat (metal),no,
+MK-09e,Head-plate gussets (3),S1,flat (metal),stiffness or precision,-,stiffness or precision,,flat (metal),no,
+MK-09f,"Head far-side support plate, between both cross-beams (g3)",S1,flat (metal),stiffness or precision,-,stiffness or precision,,flat (metal),no,
+MK-10a,"Beam tube center section, long (box), Ø95 (124.6 long), split in two half-shells",S2,keep metal,the beam enclosure (laser guard),-,the beam enclosure (laser guard),the slide's ghosts focus on its wall,keep metal,no,
+MK-10c,Lens collar with the tube's upper spigot Ø87 (box),S2,keep metal,the beam enclosure (laser guard); stiffness or precision,-,the beam enclosure (laser guard); stiffness or precision,clamps the lens,keep metal,no,
+MK-11a,Slot nozzle 45 x 4,FT-0,keep metal,scattered 1070 nm light; seal or gas-tightness; heat at the 200 C blocks,scattered 1070 nm light,seal or gas-tightness; heat at the 200 C blocks,spatter on the exit face; the 4 mm slot sets the gas sheet,keep metal,no,"heat no longer rules out a taped PPS-CF body (nozzle rerun); spatter and the gas sheet do, and in B, K and C it is a $9.31 laser-cut piece"
+MK-11b,Exhaust collector,FT-0,keep metal,scattered 1070 nm light; seal or gas-tightness; heat at the 200 C blocks,scattered 1070 nm light,seal or gas-tightness; heat at the 200 C blocks,swallows fume and spatter,keep metal,no,as MK-11a ($7.43)
+MK-12,"Stage shield, X-LSM150B (box) (217 long)",FT-1,flat (metal),"aluminum powder (conductive, grounded); scattered 1070 nm light",scattered 1070 nm light,"aluminum powder (conductive, grounded)",powder falls on it; $22.68 bent 304,flat (metal),no,
+MK-15a,Piston-stage bracket plate,FT-1,flat (metal),stiffness or precision,-,stiffness or precision,,flat (metal),no,
+MK-15b,Piston-stage riser,FT-1,keep metal,stiffness or precision,-,stiffness or precision,7.5-40x softer printed under the rod's O-ring friction,keep metal,no,
+MK-15c,"Rod-end block: rod clamp, lead pocket, AE face",FT-1,keep metal,stiffness or precision,-,stiffness or precision,the AE sensor needs a metal path,keep metal,no,
+MK-16,Overflow cup,FT-0,flat (metal),"aluminum powder (conductive, grounded); scattered 1070 nm light",scattered 1070 nm light,"aluminum powder (conductive, grounded)",$1.23 bent sheet,flat (metal),no,
+MK-17,FT-0 rod collar (buy),FT-0,buy,-,-,none,bought,buy,no,
+MK-17b,FT-0 lead terminal bracket under the gland (bent sheet),FT-0,print,-,-,none,,print,no,"already printed in PC, $0 in B, K and C"
+MK-18a,Guide-laser target stand,S1,print,-,-,none,,print,no,"already printed in PC, $0 in B, K and C"
+MK-18b,"Target plate 80 x 80 x 1/8 in., black anodised",S1,keep metal,the beam enclosure (laser guard),-,the beam enclosure (laser guard),the anodized target itself,keep metal,no,
+MK-19,"Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3)",FT-0,flat (metal),the beam enclosure (laser guard); seal or gas-tightness,-,the beam enclosure (laser guard); seal or gas-tightness,"window seat in the enclosure wall; monitoring, not in B, K or C",flat (metal),no,
+MK-20a,Camera post foot (bonded to the door or the top plate),FT-0,print,-,-,none,,print,no,"already a print; monitoring, deferred in B, K and C"
+MK-20c,"Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube)",FT-0,print,-,-,none,,print,no,"already a print; monitoring, deferred in B, K and C"
+MK-22a,Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face,S1,keep metal,stiffness or precision; scattered 1070 nm light,scattered 1070 nm light,stiffness or precision,"photodiode alignment; dichroic leak; monitoring, not in B, K or C",keep metal,no,
+MK-22b,"Collimator clamp block, hung under the front cross-beam",S1,keep metal,stiffness or precision,-,stiffness or precision,holds the 400 W collimator: pointing and heat,keep metal,no,
+MK-24,T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM),FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,,keep metal,no,
+MK-24s,Macor standoffs for the T3 block (4),FT-1T3,keep metal,heat at the 200 C blocks; stiffness or precision,-,heat at the 200 C blocks; stiffness or precision,,keep metal,no,
+MK-25,T3 heater plate 112 x 51 x 24,FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,,keep metal,no,
+MK-26,T3 substrates 112 x 51 x 6 (4),FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,the alloy is melted onto them,keep metal,no,
+MK-27a,"T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor)",FT-1T3,keep metal,scattered 1070 nm light; seal or gas-tightness; heat at the 200 C blocks,scattered 1070 nm light,seal or gas-tightness; heat at the 200 C blocks,spatter; 30 Ø1.5 holes; the slot sets the gas sheet,keep metal,no,heat no longer rules out a taped PPS-CF body (nozzle rerun); print one as the cold-flow copy
+MK-27b,"Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28)",FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,197-199 C under the nozzle,keep metal,no,
+MK-27c,"T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports)",FT-1T3,keep metal,scattered 1070 nm light; seal or gas-tightness; heat at the 200 C blocks,scattered 1070 nm light,seal or gas-tightness; heat at the 200 C blocks,takes the fume and spatter,keep metal,no,as MK-27a
+MK-27d,"Base plate for the T3 collector, 2.0 mm PEEK (135 x 20)",FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,,keep metal,no,
+MK-27e,"T3 slot screen pack: 3 x 100 mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x 5.0",FT-1T3,buy,-,-,none,bought,buy,no,
+MK-27f,"Deflector pin, Ø4 x 12 dowel (m6) in the plenum on the feed's axis",FT-1T3,buy,-,-,none,bought,buy,no,
+MK-28a,T3 hopper wall A (with both end walls),FT-1T3,flat (metal),"aluminum powder (conductive, grounded)",-,"aluminum powder (conductive, grounded)",,flat (metal),no,
+MK-28b,T3 hopper wall B (with rivet flanges),FT-1T3,flat (metal),"aluminum powder (conductive, grounded)",-,"aluminum powder (conductive, grounded)",,flat (metal),no,
+MK-28c,"T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V)",FT-1T3,keep metal,"scattered 1070 nm light; aluminum powder (conductive, grounded); stiffness or precision",scattered 1070 nm light,"aluminum powder (conductive, grounded); stiffness or precision",,keep metal,no,
+MK-28d,T3 hopper arm (55 long),FT-1T3,flat (metal),stiffness or precision; scattered 1070 nm light,scattered 1070 nm light,stiffness or precision,,flat (metal),no,R2 lifts with a skin; R3 stands (rerun at 60 C)
+MK-28e,"T3 carriage bracket (L: 6 mm foot on the X-LSM150B carriage, 8 mm upright 127 tall)",FT-1T3,flat (metal),stiffness or precision; scattered 1070 nm light,scattered 1070 nm light,stiffness or precision,,flat (metal),no,as MK-28d
+MK-29a,"Ø25 sleeve in the Ø40 well (Ø39.8 x Ø25.00 H7 x 40, Ø60 flange with a flat)",FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,,keep metal,no,
+MK-29b,Ø25 substrate discs (10),FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,,keep metal,no,
+MK-29c,"Ø25 heater plate (Ø24.8 x 24, one heater on the axis)",FT-1T3,keep metal,heat at the 200 C blocks,-,heat at the 200 C blocks,,keep metal,no,
+MK-29d,"Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper)",FT-1T3,keep metal,"aluminum powder (conductive, grounded); stiffness or precision",-,"aluminum powder (conductive, grounded); stiffness or precision",sets the 30 mm dose width in the powder,keep metal,no,
+MK-30,T3 overflow cup (inside 7.4 x 58 x 20.7),FT-1T3,flat (metal),"aluminum powder (conductive, grounded); scattered 1070 nm light",scattered 1070 nm light,"aluminum powder (conductive, grounded)",$1.39 bent sheet,flat (metal),no,

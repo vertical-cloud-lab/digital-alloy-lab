@@ -1,0 +1,16 @@
+scenario,line,what,low_usd,high_usd,expected_usd,source
+high-temp inside the box,RC-B,"part of the BYU-built recoater stage's $40 of bracket stock (motor plate, idler block) printed instead (the carriage adapter stays metal: it sets the blade)",-25.0,-10.0,-17.5,estimate; ../../../pareto/byu-built/research/stage_parts.csv group A1 prices the brackets at $40
+high-temp inside the box,new,"PPS-CF filament, one spool (Bambu Lab)",60.0,120.0,90.0,estimate
+high-temp inside the box,new,aluminum foil tape and a can of high-temperature white paint,20.0,45.0,32.5,estimate
+high-temp inside the box,new,M3 heat-set inserts (100),8.0,15.0,11.5,estimate
+high-temp inside the box,new,"a small lab oven for drying PPS-CF (100-140 C) and annealing it (130 C, 6 h): none in the inventory",300.0,700.0,500.0,estimate; ../../../pareto/byu-built/inventory.csv lists no oven
+"high-temp, oven borrowed",RC-B,bracket stock printed instead (as above),-25.0,-10.0,-17.5,estimate
+"high-temp, oven borrowed",new,"PPS-CF filament, one spool (Bambu Lab)",60.0,120.0,90.0,estimate
+"high-temp, oven borrowed",new,aluminum foil tape and a can of high-temperature white paint,20.0,45.0,32.5,estimate
+"high-temp, oven borrowed",new,M3 heat-set inserts (100),8.0,15.0,11.5,estimate
+ordinary prints outside the box,B4,laser chocks printed in PC instead of cut 6061 angle (they only stop the chassis sliding),-80.0,-40.0,-60.0,the bill's B4 line
+ordinary prints outside the box,new,PC filament for them (~150 g),4.0,8.0,6.0,"estimate, at ~$30-50 a kg"
+coupon test now,new,"PPS-CF and PPA-CF, one spool each (PC and PETG are in the lab)",110.0,220.0,165.0,estimate
+coupon test now,new,"aluminum foil tape, high-temperature white paint, M3 heat-set inserts",30.0,60.0,45.0,estimate
+coupon test now,new,"a solar power meter (to set a halogen lamp to 1-4 suns, 0.1-0.4 W/cm2) and four type K thermocouples",40.0,80.0,60.0,estimate
+coupon test now,new,a 500 W halogen work light,20.0,40.0,30.0,estimate
