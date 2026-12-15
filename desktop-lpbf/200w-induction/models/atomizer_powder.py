@@ -239,6 +239,10 @@ SOLYAEV_A = (
     (63.4, 0.11, 0.12, 0.16),   # P5, over 50 um
 )
 SIEVE_CUTS_FOR_A = {"15-63": (15.0, 63.0), "15-45": (15.0, 45.0)}
+# Measured size over sieve opening. Solyaev's sieved fractions measured larger than their sieves (Table 1, layer
+# samples, d10-d90): 35.5-48.3 um between the 32 and 40 um sieves, 43.7-60.6 um between 40 and 50 um, so about
+# 1.1-1.2x. The size distributions here are measured sizes, so a real sieve cut sits that much coarser.
+SIEVE_SIZE_FACTORS = (1.1, 1.2)
 
 
 def solyaev_band(d50):
@@ -292,13 +296,21 @@ def sieved_cut_absorptivity():
             a_lo, a_hi = solyaev_band(m)
             row[cut] = dict(cut_d50_um=round(m, 1), A_band=[round(a_lo, 2), round(a_hi, 2)],
                             fraction_of_powder=round(s.frac(lo, hi), 3))
+            for k in SIEVE_SIZE_FACTORS:
+                mk = cut_median_um(s, lo * k, hi * k)
+                ak_lo, ak_hi = solyaev_band(mk)
+                row[cut][f"measured_size_{k:.1f}x_opening"] = dict(cut_d50_um=round(mk, 1),
+                                                                    A_band=[round(ak_lo, 2), round(ak_hi, 2)])
         rows.append(row)
     return dict(source="Solyaev et al. 2025, arXiv:2507.23422v1, Table 3 (preprint): sieved AlSi10Mg, 60 um layers, "
                        "80 um spot",
                 solyaev_table3=[dict(d50_um=r[0], A_scaling_pe_lt_2=r[1], A_scaling_pe_gt_2=r[2], A_fem=r[3])
                                 for r in SOLYAEV_A],
                 rows=rows,
-                note="estimate: a sieve cut is treated like a sieved gas-atomized fraction of the same d50")
+                sieve_size_factors=list(SIEVE_SIZE_FACTORS),
+                note="estimate: a sieve cut is treated like a sieved gas-atomized fraction of the same d50. The "
+                     "plain rows cut the measured size distribution at the sieve openings; the measured_size rows "
+                     "cut it at 1.1x and 1.2x the openings, as Solyaev's own sieved fractions measured (Table 1)")
 
 
 def table_per_run(charges=None, cut="15-63"):

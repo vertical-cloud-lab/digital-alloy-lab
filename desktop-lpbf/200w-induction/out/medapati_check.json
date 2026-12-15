@@ -83,5 +83,55 @@
    "within_king_margin": false
   }
  ],
+ "by_powder": [
+  {
+   "powder": "UA-1 (ultrasonic)",
+   "d50_um": 52.3,
+   "A_band_from_solyaev": [
+    0.147,
+    0.216
+   ],
+   "tang_sum_25C_at_band": [
+    1.56,
+    0.964
+   ],
+   "tang_sum_200C_at_band": [
+    0.964,
+    0.601
+   ]
+  },
+  {
+   "powder": "UA-2 (ultrasonic)",
+   "d50_um": 48.66,
+   "A_band_from_solyaev": [
+    0.169,
+    0.236
+   ],
+   "tang_sum_25C_at_band": [
+    1.303,
+    0.865
+   ],
+   "tang_sum_200C_at_band": [
+    0.811,
+    0.54
+   ]
+  },
+  {
+   "powder": "NP (virgin, gas-atomized)",
+   "d50_um": 44.07,
+   "A_band_from_solyaev": [
+    0.201,
+    0.26
+   ],
+   "tang_sum_25C_at_band": [
+    1.054,
+    0.764
+   ],
+   "tang_sum_200C_at_band": [
+    0.657,
+    0.478
+   ]
+  }
+ ],
  "source": "Medapati et al. 2026, doi:10.2351/7.0001913 (settings as Edison extracted them); absorptivities 0.20 (model), 0.26 and 0.30 (Solyaev et al. 2025, arXiv:2507.23422, Table 3)"
 }

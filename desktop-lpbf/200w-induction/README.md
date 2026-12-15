@@ -40,9 +40,10 @@ commit and a line. In the text they are called the lab's records, with the file 
   reaches the powder. In the window model, with 30 µm consolidated layers (about 60 µm as spread), that opens 2 of
   the 8 alloys on a 25 °C plate, 6 at 200 °C and all 8 at 300 °C (6 if the powder absorbs 0.15 instead of 0.20) and
   400 °C (8 either way) (§3.6). So a single-layer screen on a 300–400 °C hot block reaches every alloy the model
-  covers. Coarse powder absorbs less: a 15–63 µm cut of a coarse run may absorb only 0.14–0.23 (from Solyaev 2025),
-  and a 400 °C block keeps all eight open down to 0.13, so plan on 400 °C (§3.6). At 400 W (348 W through the
-  optics) a 25 °C plate already opens all eight.
+  covers. Coarse powder absorbs less, though: a 15–63 µm cut of a coarse run may absorb only about 0.11–0.23
+  (estimate, from Solyaev 2025). A 400 °C block keeps all eight open down to 0.13, so plan on 400 °C, with a finer cut
+  for pure Al and Al-Fe if theirs absorbs less (§3.6). At 400 W (348 W through the optics) a 25 °C plate already
+  opens all eight at A = 0.20, and six at 0.15.
 - **Can the induction module cast without atomizing? Yes, in two ways, but only with AMAZEMET's agreement.** AMAZEMET
   has offered "granulating or ingot casting as an option" for this furnace (its 2023 rePOWDER page, §4), but the
   lab's notes infer that its unit has no casting option fitted, and no record shows AMAZEMET allowing or forbidding a
@@ -79,7 +80,8 @@ commit and a line. In the text they are called the lab's records, with the file 
   is being asked whether the room has a free one ([`cb154-facility.md`](../fast-track/day0/cb154-facility.md),
   [used-laser search](../pareto/process/used-lasers/README.md)). In the window model, 400 W opens all eight alloys on
   a 25 °C plate even through the optics, and 200 W needs a hotter block or thinner layers for the same reach (§3.2,
-  §3.6). For this screen 200 W is enough with a 300–400 °C block. For LPBF builds 400 W has the margin.
+  §3.6). For this screen 200 W is enough with a 400 °C block (300 °C if the powder absorbs about 0.20). For LPBF
+  builds 400 W has the margin.
 - **What has to happen first:** a working collection cup (the lab's B′ steel cup is designed but not ordered), an O₂
   leak-or-sensor check, and an aluminum recipe whose powder is weighed (§2.2, §8). Absorptivity mapping and the
   method itself can start on the lab's 250 g of commercial AlSi10Mg powder as soon as the laser station is up.
@@ -88,9 +90,9 @@ commit and a line. In the text they are called the lab's records, with the file 
 
 | Rank | Option | What it tells you | How well it predicts LPBF | Hardware beyond what the lab owns | First result |
 |---:|---|---|---|---|---|
-| **1** | **Atomizer powder on the hot block.** Sieve under 63 µm (45 µm for thinner layers); single layers in a 50–63 µm shim frame on a 300–400 °C block, then 3–10-layer pads, on a slice cast from the same melt (issue options 2, 3 and the heated cup) | Whether the real feedstock consolidates at 200 W: powder absorptivity, balling, lack of fusion, spatter, and cracking in layers made from powder; the powder's size, shape and oxide | The closest of the options: it uses the powder LPBF will use, at LPBF's layer thickness and scan speeds. One layer misses interlayer lack of fusion, heat build-up and residual stress, and pads catch only part of them. On a foreign substrate the first layer is 67–86 % substrate (Böhm 2020), hence the same-melt slice. A 300 °C block cools pools about 1.7× slower than a 200 °C LPBF plate, so cells come out about 20 % coarser (estimate, §6.1) | Laser station **$10,500–15,500** and hot block **$740–1,500** (parts.csv rows, search results, estimates). Powder-layer kit **$2,500–6,000**, most of it the powder-safety rows S13–S21; the top end is the S20 vacuum if the room's isn't listed for metal dust. About **$14,000–23,000** in all; the atomizer's cup isn't priced here | On AlSi10Mg from the shelf: at first light, 2.4–6.9 weeks for the station (estimate, as FT-0). On new compositions: once the atomizer makes weighed Al powder; no date (§8) |
+| **1** | **Atomizer powder on the hot block.** Sieve under 63 µm (45 µm for thinner layers); single layers in a 50–63 µm shim frame on a 400 °C block (300 °C once calorimetry shows the cut absorbs about 0.20), then 3–10-layer pads, on a slice cast from the same melt (issue options 2, 3 and the heated cup) | Whether the real feedstock consolidates at 200 W: powder absorptivity, balling, lack of fusion, spatter, and cracking in layers made from powder; the powder's size, shape and oxide | The closest of the options: it uses the powder LPBF will use, at LPBF's layer thickness and scan speeds. One layer misses interlayer lack of fusion, heat build-up and residual stress, and pads catch only part of them. On a foreign substrate the first layer is 67–86 % substrate (Böhm 2020), hence the same-melt slice. A 400 °C block cools pools about 3.4× slower than a 200 °C LPBF plate, so cells come out about 50 % coarser (1.7× and 20 % at 300 °C; estimate, §6.1) | Laser station **$10,500–15,500** and hot block **$740–1,500** (parts.csv rows, search results, estimates). Powder-layer kit **$2,500–6,000**, most of it the powder-safety rows S13–S21; the top end is the S20 vacuum if the room's isn't listed for metal dust. About **$14,000–23,000** in all; the atomizer's cup isn't priced here | On AlSi10Mg from the shelf: at first light, 2.4–6.9 weeks for the station (estimate, as FT-0). On new compositions: once the atomizer makes weighed Al powder; no date (§8) |
 | **2** | **Cast-and-lase from the same melt.** A slice of the charge frozen in the crucible (no Si), a chill ingot poured with the ultrasound off and the stack out, or the catch bowl's puck from a powder run; tracks and pads at 25 °C, 200 °C and T0* (issue options 1 and 4) | Crack ranking on pads at LPBF cooling rates, pool shape, keyhole onset, cast-surface absorptivity, aging response; works for a composition that won't atomize | Good for ranking solidification cracking within an alloy family, on pads; single tracks under-call it. Hardness reads about 20 % below LPBF's (Ge 2026). A slow rePOWDER casting (SDAS 43–95 µm in the crucible) leaves coarse Al₃Zr-type primaries that a laser pool may not dissolve, so Zr, Sc and Ti refiners look weaker than in powder (§6.2) | Station and hot block as above. rePOWDER casting kit **$640–1,500** (a KF-50 blank, a copper chill mold and metallography consumables, all estimates; BN and S24 gloves at listed prices). About **$12,000–18,500** in all; AMAZEMET consumables (crucible, rod, nozzles) aren't priced here | Castings once AMAZEMET agrees and the O₂ check passes (route A doesn't need the cup); tracks as rank 1 |
-| **3** | **Absorptivity and window mapping.** Calorimetry on a 10 mm cup of each powder and on bead-blasted cast disks; track widths and depths over 0.1–1.0 m/s and 25–400 °C (issue option 4) | The absorptivity every window in §3 depends on, measured on the lab's own powders and surfaces; a fitted pool model per alloy | Predicts the process window, not cracking or density. The model's bare-surface value of 0.10 sits in a measured spread of 0.08–0.20, and its powder value of 0.20 is a fit to 15 AlSi10Mg tracks (§3.2a). Shifts that size open or close the thin windows, and a coarse sieve cut of atomizer powder may absorb anywhere in 0.14–0.23 (§3.6) | A calorimetry cup and thermocouples ($50–150, estimate) on the station | First week after first light, on AlSi10Mg powder and 6061 plate |
+| **3** | **Absorptivity and window mapping.** Calorimetry on a 10 mm cup of each powder and on bead-blasted cast disks; track widths and depths over 0.1–1.0 m/s and 25–400 °C (issue option 4) | The absorptivity every window in §3 depends on, measured on the lab's own powders and surfaces; a fitted pool model per alloy | Predicts the process window, not cracking or density. The model's bare-surface value of 0.10 sits in a measured spread of 0.08–0.20, and its powder value of 0.20 is a fit to 15 AlSi10Mg tracks (§3.2a). Shifts that size open or close the thin windows, and a coarse sieve cut of atomizer powder may absorb anywhere in about 0.11–0.23 (§3.6) | A calorimetry cup and thermocouples ($50–150, estimate) on the station | First week after first light, on AlSi10Mg powder and 6061 plate |
 | — | **200 W now, 400 W later** (issue option 5) | With L1 one laser screens at 200 W and runs LPBF at 400 W | 400 W opens all eight alloys on a 25 °C plate in the window model, with 30 µm layers, in single layers or builds (§3.2, §3.6) | L1 at about $2,500, if OCO still has it, plus a two-pole 208/240 V circuit (Facilities); else $4,000–4,500 (L1d) | As rank 1: only the laser changes |
 
 ## 2. What the lab has, and what it doesn't
@@ -190,7 +192,7 @@ From [`lasers.py`](../fast-track/analysis/configurations/lasers.py) and
   The laser enclosure, the interlocks, the eyewear and the LSO's approval are all still to come
   ([`../fast-track/day0/`](../fast-track/day0/README.md)).
 - **No working collection cup** (§2.2), and no arc melter for master alloys with Zr, Ti or Hf, though bought
-  foundry master alloys can stand in (§2.1).
+  foundry master alloys of Ti, Zr or Sc can stand in (estimate, §2.1).
 - **No microscope and no machine tools.** Powder imaging already goes to BYU's electron microscopy facility (SEM/EDS),
   and made parts to BYU's shops (EB 117 and the CTB shop) ([`inventory.csv`](../pareto/byu-built/inventory.csv)).
   Sectioned tracks would go the same way. For composition, BYU's Spectroscopic Facility runs an Agilent 8900
@@ -525,15 +527,21 @@ absorptivity 0.20 (and 0.15), 76 µm spot ([`out/windows_hot_layers.csv`](out/wi
 - **Coarse powder absorbs less.** Solyaev et al. (2025, [arXiv:2507.23422](https://arxiv.org/abs/2507.23422), a preprint) fused single tracks on 60 µm
   layers of sieved AlSi10Mg fractions with an 80 µm spot, close to this setup. The absorptivity they fitted fell from
   0.35–0.38 at a d50 of 28 µm to 0.20–0.26 for ordinary LPBF powder (d50 44 µm) and 0.11–0.16 at 63 µm.
-  - **The 15–63 µm cut** of a run like Singh's, or like the lab's bronze, has a d50 of 50–54 µm, so about 0.14–0.23.
-    The model's 0.20 sits in that band, and 0.15 is as likely.
-  - **The 15–45 µm cut** has a d50 of 37–40 µm, so about 0.23–0.30, but a 300 g charge gives only about 1–11 g of it.
+  - **The 15–63 µm cut** of a run like Singh's, or like the lab's bronze, has a d50 of 50–54 µm if the sieve cuts
+    the measured sizes at its openings, so about 0.14–0.23. Sieved powder measures larger than its sieve, though:
+    Solyaev's fractions between the 32 and 40 µm sieves and between 40 and 50 µm measured 35.5–48.3 µm and
+    43.7–60.6 µm from d10 to d90 (its Table 1). At 1.1–1.2× the openings the cut's d50 is 54–64 µm and its band
+    about 0.11–0.21. The model's 0.20 is inside the band, and so is 0.15.
+  - **The 15–45 µm cut** has a d50 of 37–40 µm at the openings and 44–47 µm at 1.2×, so about 0.18–0.30, but a
+    300 g charge gives only about 1–11 g of it (at 50–90 % of the charge made into powder).
   - Both from `sieved_cut_absorptivity` in [`out/atomizer_powder.json`](out/atomizer_powder.json). It is an estimate
-    that treats a sieve cut like a sieved gas-atomized fraction of the same d50.
-  - So plan on the 400 °C block. In the model it keeps all eight alloys open down to A = 0.13, at 18–119 mm²/s; pure
-    Al closes at 0.12 and Al-Fe at 0.11. On a 300 °C block pure Al and Al-Fe are already closed at 0.15, and 6061 and
-    Al-Ce close at 0.13 ([`out/low_absorptivity_check.json`](out/low_absorptivity_check.json);
-    `python models/low_absorptivity_check.py`). Measure each cut's absorptivity (rank 3).
+    that treats a sieve cut like a sieved gas-atomized fraction of the same d50. Read against the model's own fit
+    instead, which is 0.20 for ordinary powder where Solyaev fitted 0.20–0.26, the cut sits lower still.
+  - So plan on the 400 °C block. In the model it keeps all eight alloys open down to A = 0.13, at 18–119 mm²/s,
+    which covers most of that range. Pure Al closes at 0.12 and Al-Fe at 0.11, so at the low end those two need the
+    15–45 µm cut. On a 300 °C block pure Al and Al-Fe are already closed at 0.15, and 6061 and Al-Ce close at 0.13
+    ([`out/low_absorptivity_check.json`](out/low_absorptivity_check.json); `python models/low_absorptivity_check.py`).
+    Measure each cut's absorptivity (rank 3) before moving to 300 °C.
 - **Hold times are short.** A single layer on a 20 × 20 mm face at 33–145 mm²/s takes 3–12 s of scanning (model). The
   block's soak, not the scan, sets how long the alloy sits at 300–400 °C. That is minutes, against hours in an LPBF
   build on a heated plate, though Velikajne 2026 saw 7075 lose about 1 wt% Zn and 0.3 wt% Mg at every preheat up to
@@ -712,7 +720,7 @@ come from Edison's [powder review](edison/ua-al-powder-yield/answer.md) and were
   bronze, not aluminum.
 
 Two 2026 reports on ultrasonic aluminum powder give no yield, so neither enters the model:
-- Induction-fed ultrasonic runs of 7075, and of 7075 with CoCrMo from recycled AM residue, gave very spherical,
+- Induction-based ultrasonic runs of 7075, and of 7075 with CoCrMo from recycled AM residue, gave very spherical,
   free-flowing powder (mean sphericity 0.97, Hausner ratio 1.07). The abstract names no machine, yield or size
   distribution (Powder Technology 2026,
   [doi:10.1016/j.powtec.2025.121985](https://doi.org/10.1016/j.powtec.2025.121985); abstract only, from
@@ -720,8 +728,8 @@ Two 2026 reports on ultrasonic aluminum powder give no yield, so neither enters 
 - 3D Lab, which makes the ATO atomizers, reported a sieved fine fraction with D10/D50/D90 of 29.9/41.4/55.4 µm from
   the "final high-frequency" trials of its aluminum project, without the yield or the frequency
   ([Metal AM, 2026-11-26](https://www.metal-am.com/3d-lab-completes-ultrasonic-atomisation-research-into-advanced-aluminium-alloys-for-am/),
-  read through the lab Pi). That D50 matches Solyaev's 41 µm AlSi10Mg fraction, which absorbed 0.22–0.27 (its Table 3;
-  §3.6).
+  read through the lab Pi). That D50 matches Solyaev's 41 µm AlSi10Mg fraction, whose fitted absorptivity
+  was 0.22–0.27 (its Table 3; §3.6).
 
 **At the lab's 40 kHz.** Lang's capillary-wave relation puts the median droplet at 0.34 times the wavelength (Lang
 1962, [doi:10.1121/1.1909020](https://doi.org/10.1121/1.1909020)), so size scales as f^(−2/3). Moving a 60 kHz distribution to 40 kHz makes it 1.31× coarser, which matches AMAZEMET's own d50
@@ -827,8 +835,9 @@ the Priyadarshi rows dozens of pads. Four things to keep in mind:
 
    Slice it 1–2 mm thick, grind it flat and bead-blast it (estimate).
 3. Sieve the powder under 63 µm, the cut the lab already makes, and under 45 µm for thinner layers.
-4. Set the slice flush in a pocket of the same depth in a top plate on the hot block, hold it at 300–400 °C under argon
-   cover, and spread one layer with a straight-edge blade over a 50–63 µm shim frame. That spread layer melts down to
+4. Set the slice flush in a pocket of the same depth in a top plate on the hot block. Hold it at 400 °C under argon
+   cover, or at 300 °C once calorimetry shows the powder absorbs about 0.20 (§3.6), and spread one layer with a
+   straight-edge blade over a 50–63 µm shim frame. That spread layer melts down to
    about 25–30 µm (§3.6).
 5. Lase single tracks, then hatched single layers, at the powers and speeds the window search opens for that alloy
    (§3.6).
@@ -857,10 +866,14 @@ powder only tells you absorptivity (§6.5).
   it shows the powder route and the power class work together for the reference alloy. Their set comes to about
   132 mm²/s (1.2 m/s × 0.11 mm), past the windows' margin: at 20 µm and 200 W they allow AlSi10Mg 85 mm²/s on a
   25 °C plate, with the hatch held to 68 µm ([`out/windows_200w.csv`](out/windows_200w.csv)). With the lab's 76 µm
-  spot (Edison's extract gives none for theirs), the model gives the set a Tang sum of 1.06 at A = 0.20 on a 25 °C
-  plate and 0.77 at 0.26, the top of Solyaev's range for ordinary powder (§3.6;
-  [`out/medapati_check.json`](out/medapati_check.json)). So, like Kempen's dense sets (1.01 and 1.11, §3.2), it sits
-  at about Tang's own limit of 1, well past the 0.45 margin the windows keep for an unknown absorptivity.
+  spot (Edison's extract gives none for theirs), the model gives the set Tang sums of 1.06 at A = 0.20 and 0.77 at
+  0.26 on a 25 °C plate, and 0.66 at 0.20 on a 200 °C one. Their ultrasonic powders had D50s of 49 and 52 µm and
+  their gas-atomized powder 44 µm (Edison's extract), for which Solyaev's fits give about 0.15–0.24 and 0.20–0.26
+  (§3.6). Over those bands the sum runs 0.76–1.56 on a 25 °C plate and 0.48–0.96 on a 200 °C one
+  ([`out/medapati_check.json`](out/medapati_check.json)). On a cold plate that spans Tang's own limit of 1, as
+  Kempen's dense sets did (1.01 and 1.11, §3.2), and on either plate it is past the 0.45 margin the windows keep.
+  Yet every cube was dense. So either the model is conservative for AlSi10Mg builds, the plate was heated (Edison's
+  extract gives no plate temperature), or the settings as extracted are off. Rank 3's calibration tells which.
 - **One layer misses what stacking does:** lack of fusion between layers, heat build-up, in-situ aging, residual
   stress and liquation in reheated layers. Pads of 3–10 layers catch part of it. Rank crack resistance on pads, not
   on single tracks: Del Guercio et al. (2024, §6.2) saw single tracks stay crack-free at settings where LPBF cubes
@@ -1034,10 +1047,11 @@ powder only tells you absorptivity (§6.5).
     lased with tracks and pads
     ([CMU news](https://engineering.cmu.edu/news-events/news/2017/08/10-webler-industrial-heating.html)). No
     comparison against printed parts was reported.
-  - A DLR group used castings as the first filter for aluminum alloys made from scrap mixtures. It cast and remelted
-    the candidates that its CALPHAD and machine-learning screen picked and ran laser line scans on them at different
-    solidification rates. Only then did it make powder, of one composition, for in-situ LPBF under synchrotron
-    microtomography (Euromat 2025 talk, [abstract](https://elib.dlr.de/215298/); not peer-reviewed, no full text).
+  - A DLR group used castings as the first experimental filter for aluminum alloys made from scrap mixtures. It cast
+    and remelted the candidates that its CALPHAD and machine-learning screen picked and ran laser line scans on them
+    at different solidification rates. Only then did it make powder, of one composition, for in-situ LPBF under
+    synchrotron microtomography (Euromat 2025 talk, [abstract](https://elib.dlr.de/215298/); not peer-reviewed, no full
+    text).
 - **A patent claims a similar coupon screen as a step in making powder.** US 12,422,424 B1 (Tailored Alloys LLC,
   granted 2025-09-23, [USPTO copy](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12422424)) claims
   methods of producing feedstock powder for melt-based AM (read from the patent's claims and examples).
@@ -1211,7 +1225,7 @@ surfaces. It also gives a fitted pool model for each alloy, and where keyholing 
 - **One number swings the thin windows.** The model's bare-surface value of 0.10 sits in a measured spread of
   0.08–0.20, and its powder value of 0.20 is a fit to 15 AlSi10Mg tracks (§3.2a). On a 300 °C block, a powder at 0.15
   instead of 0.20 closes two of the eight alloys (§3.6). A coarse 15–63 µm cut of atomizer powder may sit anywhere in
-  0.14–0.23 (§3.6).
+  about 0.11–0.23 (§3.6).
 - **Cast plates will do for pool size.** Pools on cast plates came within about 10 % of those on LPBF-built plates
   (Bogdanova 2024, §6.2).
 
@@ -1389,8 +1403,9 @@ and in [`furnace_casting.py`](models/furnace_casting.py), [`induction_em.py`](mo
 ## 8. One-page plan for the best option: atomizer powder on the hot block
 
 **Goal.** Rank new aluminum compositions for LPBF before the lab has an LPBF machine. Make each composition's own
-powder in the rePOWDER and lase it at 174 W (200 W through the optics) on a 300–400 °C hot block, in single layers and
-3–10-layer pads on a slice of the same melt. Rank by consolidation, cracking, pores, cells and hardness. Lase castings
+powder in the rePOWDER and lase it at 174 W (200 W through the optics) on a 400 °C hot block, or 300 °C once
+calorimetry shows the powder absorbs about 0.20 (§3.6), in single layers and 3–10-layer pads on a slice of the same
+melt. Rank by consolidation, cracking, pores, cells and hardness. Lase castings
 from the same melt (rank 2) as the fallback, and measure absorptivity first (rank 3).
 
 **Gates before the first new composition**
@@ -1474,9 +1489,9 @@ time (EB 117) for the top plate, the frames and the hot block.
 
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
-| [`models/atomizer_powder.py`](models/atomizer_powder.py) | Grams of powder per rePOWDER run in LPBF and other size cuts, from published aluminum distributions moved to the lab's 40 kHz; Lang's droplet size; how much powder each test needs | `out/atomizer_powder.json` | The split lognormal passes through each source's D10, D50 and D90 exactly. Lang's 60 to 40 kHz factor of 1.31 against AMAZEMET's own d50 ranges, 1.29–1.33. The lab's own bronze D50 is 2.2× Lang's, inside Singh's 1.5–2.8× (`lab_bronze_check`). Each sieve cut's d50 is mapped onto Solyaev 2025's absorptivity by d50 (`sieved_cut_absorptivity`, an estimate) |
+| [`models/atomizer_powder.py`](models/atomizer_powder.py) | Grams of powder per rePOWDER run in LPBF and other size cuts, from published aluminum distributions moved to the lab's 40 kHz; Lang's droplet size; how much powder each test needs | `out/atomizer_powder.json` | The split lognormal passes through each source's D10, D50 and D90 exactly. Lang's 60 to 40 kHz factor of 1.31 against AMAZEMET's own d50 ranges, 1.29–1.33. The lab's own bronze D50 is 2.2× Lang's, inside Singh's 1.5–2.8× (`lab_bronze_check`). Each sieve cut's d50 is mapped onto Solyaev 2025's absorptivity by d50, with the sieve cutting at 1.0, 1.1 and 1.2× its openings (`sieved_cut_absorptivity`, an estimate) |
 | [`models/low_absorptivity_check.py`](models/low_absorptivity_check.py) | The hot-layer search (174 W, 30 µm layers) on 300 and 400 °C blocks at A = 0.20 down to 0.10, for coarse sieve cuts | `out/low_absorptivity_check.json` | All eight open on a 400 °C block down to A = 0.13; six of eight on a 300 °C block at 0.14–0.15 (§3.6) |
-| [`models/medapati_check.py`](models/medapati_check.py) | Medapati 2026's dense AlSi10Mg set (180 W, 1.2 m/s, 20 µm, 0.11 mm hatch) run through the window model at A = 0.20–0.30 on 25 and 200 °C plates | `out/medapati_check.json` | Tang sum 1.06 at A = 0.20 and 0.77 at 0.26 (25 °C), alongside Kempen's 1.01–1.11 (§3.2, §6.1) |
+| [`models/medapati_check.py`](models/medapati_check.py) | Medapati 2026's dense AlSi10Mg set (180 W, 1.2 m/s, 20 µm, 0.11 mm hatch) run through the window model at A = 0.20–0.30, and over the absorptivity bands Solyaev's fits give for the three powders they printed, on 25 and 200 °C plates | `out/medapati_check.json` | Tang sums of 0.76–1.56 (25 °C) and 0.48–0.96 (200 °C) over those bands, for cubes all over 99.3 % dense; Kempen's sets come to 1.01–1.11 (§3.2, §6.1) |
 | [`models/repowder_casting.py`](models/repowder_casting.py) | Freezing a charge in the rePOWDER's crucible (route A), pouring into a chill mold (route B), pour rates through each nozzle, and the heat a run puts into the chamber | `out/repowder_casting.json` | Heat loss bracketed against the 3.9 kW the generator held at 1300 °C; a 19 mm chill rod against Khajeh 2011's castings; the orifice against the measured pours of Al (0.8 g/s or more) and bronze (5.1 g/s) (§4) |
 | [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`. By mode: `compare400` gives `windows_200_vs_400.csv`; `trapp` gives `trapp_onset.json`; `delivered` gives `windows_delivered.csv`; `margins` gives `windows_margins.csv`, `kempen_check.json` and `martucci_check.json`; `hotlayer` gives `windows_hot_layers.csv` (single powder layers on a 25–400 °C block, §3.6) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit, and Martucci 2022's dense 95 W sets past it (§3.2) |
 | [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json`; `out/fd_sections.npz` (`sections` mode) | Constant-property runs match Eagar–Tsai's depth and width within 0.5 % (length 1.2 %); a 1.5× grid moves depth and width by under 1 % (length 1.1 %); every case converged to 0.05 K |
@@ -1487,7 +1502,7 @@ time (EB 117) for the top plate, the frames and the hot block.
 
 **How to run them.** Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib.
 - `python models/atomizer_powder.py`, `python models/repowder_casting.py` and `python models/medapati_check.py` take
-  a few seconds each, and `python models/low_absorptivity_check.py` about 12 s.
+  a few seconds each, and `python models/low_absorptivity_check.py` about 10–25 s from an empty cache.
 - `python models/meltpool_200w.py` takes about 100 s from an empty cache. Its modes then reuse that cache:
   `hotlayer` takes about 12 s, and `compare400`, `delivered`, `margins` and `trapp` 1–3 s each.
 - `python models/fd_check.py` takes about 4 min, and `python models/fd_check.py sections` about 30 s.
@@ -1496,10 +1511,10 @@ time (EB 117) for the top plate, the frames and the hot block.
   and `python models/furnace_casting.py` about 10 s.
 - Finally `python models/plots.py`, a few seconds.
 
-**The rerun.** Every model was rerun on 2026-12-15 after the last change to the models, the melt-pool model from an
-empty cache.
-- **Byte-identical:** the melt-pool, casting, powder, cost, Kou-index and furnace outputs, and the six figures
-  carried over from the first answer.
+**The rerun.** Every model was rerun on 2026-12-15 at 21:01–21:08 UTC from an empty cache, in a clean checkout of
+the branch. The powder model and the Medapati check were rerun again after their last change.
+- **Byte-identical:** the melt-pool, casting, powder, cost, Kou-index and furnace outputs, the Medapati and
+  low-absorptivity checks, and all eight figures.
 - **Not byte-identical:** the induction, plate and finite-volume outputs. They differ only in their recorded run
   times and by at most 5 parts in 10⁹ (solver rounding). The committed files were kept, and no number here
   changes.
@@ -1532,8 +1547,8 @@ third refused:
 - Metal AM's news items on the AUS 500 of 2020-11-12 and 2021-09-27, and on 3D Lab's aluminum project of 2026-11-26,
   read through the lab Pi because the site blocks the runner (§4, §5).
 - The abstract of the 2026 study of ultrasonically atomized 7075, from Gazi University's repository (§5).
-- Solyaev et al. 2025 (arXiv full text, a preprint): Table 3's absorptivity of sieved AlSi10Mg fractions, and its
-  setup, for §3.6 and §6.3.
+- Solyaev et al. 2025 (arXiv full text, a preprint): Table 3's absorptivity of sieved AlSi10Mg fractions, Table 1's
+  measured sizes of those fractions, and its setup, for §3.6, §5, §6.1 and §6.3.
 - Medapati et al. 2026, in the abstract Edison's trajectory quotes. Its settings are as Edison extracted them.
 - A DLR group's Euromat 2025 abstract, from DLR's own repository, for the cast-then-powder funnel in §6.2.
 - Ukabhai et al. 2025: only its abstract. The publisher's page showed a captcha through the lab Pi, so it wasn't read
@@ -1582,9 +1597,11 @@ for.
   runs (§5). It also estimates each sieve cut's absorptivity from a published size effect (§3.6).
 - **Searched windows for single powder layers on a hot block.** At 174 W, 30 µm layers on a 300–400 °C block open
   every alloy the model covers. A 400 °C block keeps all eight open down to an absorptivity of 0.13, which covers
-  the 0.14–0.23 estimated for a coarse 15–63 µm cut (§3.6).
-- **Checked a dense 200 W build from ultrasonic powder against the model.** Medapati's AlSi10Mg settings sit at
-  Tang's own limit of 1, as Kempen's do, past the 0.45 margin the windows keep (§6.1).
+  most of the 0.11–0.23 estimated for a coarse 15–63 µm cut (§3.6).
+- **Checked a dense 200 W build from ultrasonic powder against the model.** Medapati's AlSi10Mg settings printed
+  cubes over 99.3 % dense. At the absorptivities their powders likely had, the model puts them at Tang sums of
+  0.76–1.56 on a 25 °C plate, around Tang's own limit of 1, as it does Kempen's sets. So the model may be
+  conservative for AlSi10Mg builds, or their plate was heated (§6.1).
 - **Re-ranked the options.** For each: what it tells you, how well it predicts LPBF, hardware and prices, safety,
   time and reuse. New cost bundles for the powder-layer kit and the rePOWDER casting kit (§1, §6).
 - **Wrote the plan** for the best option, with gates and a calibration on the shelf AlSi10Mg, the 4047 the lab
