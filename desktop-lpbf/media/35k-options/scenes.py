@@ -21,7 +21,7 @@ LASERS = "desktop-lpbf/pareto/process/README.md"
 HT = "desktop-lpbf/fast-track/printed/high-temp/README.md"
 
 SCENES = [
-    dict(id="intro", chapter="What this video counts", title="Desktop LPBF on $35,000 of purchases",
+    dict(id="intro", chapter="What the $35,000 counts", title="Desktop LPBF on $35,000 of purchases",
          visual="render_ft1",
          narration=(
              "Our lab is building a small laser powder-bed fusion machine at BYU, to print test pieces in an "
@@ -31,11 +31,11 @@ SCENES = [
              "numbered questions. If you know lasers, powder-bed fusion, machining or high-temperature plastics, "
              "please answer in a comment that starts with the question's number."),
          sources=[BYU, "desktop-lpbf/fast-track/img/cad-ft-1.png"]),
-    dict(id="money", chapter="What counts", title="Where the money goes",
+    dict(id="money", chapter="What the $35,000 counts", title="Where the money goes",
          visual="bars_purchases",
          narration=(
-             "Here is where the money goes in each design. The laser and its cooling, the scan head and controls, "
-             "and the chamber, gas and bed are the big blocks. Safety equipment is a fixed block that we never trade "
+             "Here is where the money goes in design K. B and C split it much the same way. The chamber, gas and bed, "
+             "the scan head and controls, and the laser and its cooling are the big blocks. Safety equipment is a fixed block that we never trade "
              "away. Made parts are a thin slice, because students and the prototyping lab make most of them, so only "
              "the stock and the outside work count. Facility work, like circuits, the exhaust run and the field "
              "evaluation, is kept out of these totals."),
@@ -104,8 +104,9 @@ SCENES = [
          visual="beds",
          narration=(
              "The forty-millimeter bed prints small coupons, for density and microstructure. The T3 bed prints three "
-             "sub-size E8 tensile bars at once, which is what tensile data needs. Adding it costs about two thousand "
-             "dollars: a bore cut by wire E D M, a hundred-millimeter window, its own hopper and more gas plumbing."),
+             "sub-size E8 tensile bars at once, which is what tensile data needs. Design C, which adds it, expects "
+             "about three thousand dollars more than K. The T3 bed needs a bore cut by wire E D M, a "
+             "hundred-millimeter window and its own hopper."),
          sources=[BYU, DETAILS, "desktop-lpbf/fast-track/cad/vendor/motion-powder/img/"]),
     dict(id="q3", chapter="Coupons first, or E8 bars", title="Q3", visual="qcard",
          q="Coupons first, or build for E8 bars from the start?",
@@ -138,9 +139,12 @@ SCENES = [
     dict(id="kpicture", chapter="Make, buy or send out", title="Design K, inside the box",
          visual="k_picture",
          narration=(
-             "Here is the inside of the box, as K would build it: a belt-driven recoater on a small linear rail, a "
-             "ball-screw piston stage under the box, and the forty-millimeter bed. Each part built at BYU was checked "
-             "against the loads from our earlier simulations, but none of them has been built yet."),
+             "Here is a section through the fast-track design that all three build on, drawn with the T3 bed and "
+             "with bought stages. The beam comes down through the window, the blade spreads powder from the "
+             "hopper, and the piston stage sits under the box. K keeps the box and the hopper, takes the "
+             "forty-millimeter bed, and swaps both bought stages for ones built at BYU: a belt-driven recoater on "
+             "a small linear rail, and a ball-screw piston stage. They were checked against the loads from our "
+             "earlier simulations, but neither has been drawn in CAD or built yet."),
          sources=[DETAILS, "desktop-lpbf/pareto/byu-built/checks.md", "desktop-lpbf/fast-track/img/"]),
     dict(id="q5", chapter="Make, buy or send out", title="Q5", visual="qcard",
          q="What would go wrong first in design K?",
@@ -161,7 +165,7 @@ SCENES = [
          narration=(
              "But even when it's cool, the printed arm lets the blade move thirteen times as far as aluminum does, "
              "so the recoater stays metal. None of the sixty-two made pieces changes. The ones a reflective skin "
-             "could free up are bent-sheet parts that cost one to twenty-three dollars, and drying and annealing "
+             "helps are laser-cut or bent sheet that costs one to twenty-three dollars, and drying and annealing "
              "the filament needs an oven the lab doesn't list. So we'd rather print a few cheap test coupons first."),
          sources=[HT, "desktop-lpbf/fast-track/printed/high-temp/out/rescreen.md",
                   "desktop-lpbf/fast-track/printed/high-temp/out/bill_changes.md"]),
@@ -235,7 +239,7 @@ def write_script():
 
 VISUAL_NOTES = {
     "render_ft1": "the FT-1 CAD render (labeled as a render) under the title.",
-    "bars_purchases": "B, K and C as stacked bars of expected purchases by block, with the $35,000 line.",
+    "bars_purchases": "design K's expected purchases by block, as sorted bars; the total beside them.",
     "front": "PR 436's front: function against expected purchases, B, K and C ringed, the $35,000 line.",
     "range_B": "low, expected and high purchases for B, K and C on one axis with the $35,000 line; B highlighted, "
                "its chance of fitting beside it.",
@@ -246,7 +250,7 @@ VISUAL_NOTES = {
     "beds": "renders of the Ø40 bed and the T3 bed, sectioned, side by side (labeled as renders).",
     "owned": "the five owned items as a short table: item, what it saves, the check it needs.",
     "makebuy": "the made pieces by route (students, the Prototyping Lab's CNC, outside, laser cutters) as bars.",
-    "k_picture": "the FT-1 section render with the Ø40 bed, labeled as a render.",
+    "k_picture": "the FT-1 section render (T3 bed, bought stages), labeled as a render, with what K changes.",
     "printed_fea": "CalculiX: the parked arm's mean and peak temperature for each surface, with each grade's Tg.",
     "printed_stiff": "CalculiX: blade movement per newton of drag, 6061 against printed grades at their temperature.",
     "pushover": "B's expected purchases under each single change, against the $35,000 line.",

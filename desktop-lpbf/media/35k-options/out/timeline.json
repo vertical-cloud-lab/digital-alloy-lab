@@ -1,0 +1,296 @@
+{
+ "seconds": 553.1,
+ "scenes": [
+  {
+   "id": "intro",
+   "chapter": "What the $35,000 counts",
+   "title": "Desktop LPBF on $35,000 of purchases",
+   "q": null,
+   "start": 0.0,
+   "seconds": 36.594,
+   "slide": "/tmp/35k/slides/intro.png"
+  },
+  {
+   "id": "money",
+   "chapter": "What the $35,000 counts",
+   "title": "Where the money goes",
+   "q": null,
+   "start": 36.594,
+   "seconds": 31.559,
+   "slide": "/tmp/35k/slides/money.png"
+  },
+  {
+   "id": "front",
+   "chapter": "Three designs: B, K and C",
+   "title": "Function against purchases",
+   "q": null,
+   "start": 68.153,
+   "seconds": 26.061,
+   "slide": "/tmp/35k/slides/front.png"
+  },
+  {
+   "id": "designB",
+   "chapter": "Three designs: B, K and C",
+   "title": "B: the most machine under the line",
+   "q": null,
+   "start": 94.215,
+   "seconds": 25.827,
+   "slide": "/tmp/35k/slides/designB.png"
+  },
+  {
+   "id": "designK",
+   "chapter": "Three designs: B, K and C",
+   "title": "K: the balance, with returns",
+   "q": null,
+   "start": 120.041,
+   "seconds": 22.349,
+   "slide": "/tmp/35k/slides/designK.png"
+  },
+  {
+   "id": "designC",
+   "chapter": "Three designs: B, K and C",
+   "title": "C: the cheapest that prints E8 bars",
+   "q": null,
+   "start": 142.391,
+   "seconds": 26.552,
+   "slide": "/tmp/35k/slides/designC.png"
+  },
+  {
+   "id": "lasers",
+   "chapter": "The laser",
+   "title": "The laser sets the price",
+   "q": null,
+   "start": 168.943,
+   "seconds": 40.199,
+   "slide": "/tmp/35k/slides/lasers.png"
+  },
+  {
+   "id": "q1",
+   "chapter": "The laser",
+   "title": "Q1",
+   "q": "Which laser would you pick, and why?",
+   "start": 209.142,
+   "seconds": 9.148,
+   "slide": "/tmp/35k/slides/q1.png"
+  },
+  {
+   "id": "asis",
+   "chapter": "The laser",
+   "title": "The as-is import",
+   "q": null,
+   "start": 218.29,
+   "seconds": 23.757,
+   "slide": "/tmp/35k/slides/asis.png"
+  },
+  {
+   "id": "q2",
+   "chapter": "The laser",
+   "title": "Q2",
+   "q": "Would you risk the as-is import? What would you check first?",
+   "start": 242.047,
+   "seconds": 10.897,
+   "slide": "/tmp/35k/slides/q2.png"
+  },
+  {
+   "id": "beds",
+   "chapter": "Coupons first, or E8 bars",
+   "title": "\u00d840 coupons, or E8 bars on the T3 bed",
+   "q": null,
+   "start": 252.945,
+   "seconds": 23.864,
+   "slide": "/tmp/35k/slides/beds.png"
+  },
+  {
+   "id": "q3",
+   "chapter": "Coupons first, or E8 bars",
+   "title": "Q3",
+   "q": "Coupons first, or build for E8 bars from the start?",
+   "start": 276.809,
+   "seconds": 11.879,
+   "slide": "/tmp/35k/slides/q3.png"
+  },
+  {
+   "id": "owned",
+   "chapter": "What the lab already owns",
+   "title": "Owned, counted at $0",
+   "q": null,
+   "start": 288.687,
+   "seconds": 30.941,
+   "slide": "/tmp/35k/slides/owned.png"
+  },
+  {
+   "id": "makebuy",
+   "chapter": "Make, buy or send out",
+   "title": "Who makes the made parts",
+   "q": null,
+   "start": 319.628,
+   "seconds": 34.546,
+   "slide": "/tmp/35k/slides/makebuy.png"
+  },
+  {
+   "id": "q4",
+   "chapter": "Make, buy or send out",
+   "title": "Q4",
+   "q": "What would you make, buy or send out differently?",
+   "start": 354.174,
+   "seconds": 11.239,
+   "slide": "/tmp/35k/slides/q4.png"
+  },
+  {
+   "id": "kpicture",
+   "chapter": "Make, buy or send out",
+   "title": "Design K, inside the box",
+   "q": null,
+   "start": 365.413,
+   "seconds": 35.463,
+   "slide": "/tmp/35k/slides/kpicture.png"
+  },
+  {
+   "id": "q5",
+   "chapter": "Make, buy or send out",
+   "title": "Q5",
+   "q": "What would go wrong first in design K?",
+   "start": 400.876,
+   "seconds": 7.42,
+   "slide": "/tmp/35k/slides/q5.png"
+  },
+  {
+   "id": "printed",
+   "chapter": "Printed high-temperature parts",
+   "title": "Printed parts near the bed",
+   "q": null,
+   "start": 408.296,
+   "seconds": 37.831,
+   "slide": "/tmp/35k/slides/printed.png"
+  },
+  {
+   "id": "printed2",
+   "chapter": "Printed high-temperature parts",
+   "title": "Cool is not stiff",
+   "q": null,
+   "start": 446.127,
+   "seconds": 24.931,
+   "slide": "/tmp/35k/slides/printed2.png"
+  },
+  {
+   "id": "q6",
+   "chapter": "Printed high-temperature parts",
+   "title": "Q6",
+   "q": "Seen PPS-CF, PPA-CF or PEI hold up near a 1070 nm bed?",
+   "start": 471.058,
+   "seconds": 16.764,
+   "slide": "/tmp/35k/slides/q6.png"
+  },
+  {
+   "id": "pushover",
+   "chapter": "What pushes it over, and what we need from BYU",
+   "title": "What pushes B over",
+   "q": null,
+   "start": 487.822,
+   "seconds": 22.627,
+   "slide": "/tmp/35k/slides/pushover.png"
+  },
+  {
+   "id": "byu",
+   "chapter": "What pushes it over, and what we need from BYU",
+   "title": "Before ordering, we need from BYU",
+   "q": null,
+   "start": 510.449,
+   "seconds": 15.096,
+   "slide": "/tmp/35k/slides/byu.png"
+  },
+  {
+   "id": "q7",
+   "chapter": "What pushes it over, and what we need from BYU",
+   "title": "Q7",
+   "q": "Had a field evaluation of a lab-built machine? Cost and time?",
+   "start": 525.545,
+   "seconds": 12.199,
+   "slide": "/tmp/35k/slides/q7.png"
+  },
+  {
+   "id": "close",
+   "chapter": "Your answers",
+   "title": "Seven questions",
+   "q": null,
+   "start": 537.743,
+   "seconds": 15.352,
+   "slide": "/tmp/35k/slides/close.png"
+  }
+ ],
+ "chapters": [
+  [
+   0.0,
+   "What the $35,000 counts"
+  ],
+  [
+   68.153,
+   "Three designs: B, K and C"
+  ],
+  [
+   168.943,
+   "The laser"
+  ],
+  [
+   252.945,
+   "Coupons first, or E8 bars"
+  ],
+  [
+   288.687,
+   "What the lab already owns"
+  ],
+  [
+   319.628,
+   "Make, buy or send out"
+  ],
+  [
+   408.296,
+   "Printed high-temperature parts"
+  ],
+  [
+   487.822,
+   "What pushes it over, and what we need from BYU"
+  ],
+  [
+   537.743,
+   "Your answers"
+  ]
+ ],
+ "questions": [
+  [
+   209.142,
+   "Q1",
+   "Which laser would you pick, and why?"
+  ],
+  [
+   242.047,
+   "Q2",
+   "Would you risk the as-is import? What would you check first?"
+  ],
+  [
+   276.809,
+   "Q3",
+   "Coupons first, or build for E8 bars from the start?"
+  ],
+  [
+   354.174,
+   "Q4",
+   "What would you make, buy or send out differently?"
+  ],
+  [
+   400.876,
+   "Q5",
+   "What would go wrong first in design K?"
+  ],
+  [
+   471.058,
+   "Q6",
+   "Seen PPS-CF, PPA-CF or PEI hold up near a 1070 nm bed?"
+  ],
+  [
+   525.545,
+   "Q7",
+   "Had a field evaluation of a lab-built machine? Cost and time?"
+  ]
+ ]
+}

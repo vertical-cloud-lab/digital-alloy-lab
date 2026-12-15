@@ -1,8 +1,8 @@
 # Script: Desktop LPBF on a $35,000 equipment budget: designs, options and open questions
 
-Issue 445. 24 scenes, 7 questions, 1354 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
+Issue 445. 24 scenes, 7 questions, 1415 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
 
-## What this video counts
+## What the $35,000 counts
 
 **Desktop LPBF on $35,000 of purchases**
 
@@ -11,13 +11,11 @@ Our lab is building a small laser powder-bed fusion machine at BYU, to print tes
 *On screen:* the FT-1 CAD render (labeled as a render) under the title.
 *Sources:* `desktop-lpbf/pareto/byu-built/README.md`, `desktop-lpbf/fast-track/img/cad-ft-1.png`
 
-## What counts
-
 **Where the money goes**
 
-Here is where the money goes in each design. The laser and its cooling, the scan head and controls, and the chamber, gas and bed are the big blocks. Safety equipment is a fixed block that we never trade away. Made parts are a thin slice, because students and the prototyping lab make most of them, so only the stock and the outside work count. Facility work, like circuits, the exhaust run and the field evaluation, is kept out of these totals.
+Here is where the money goes in design K. B and C split it much the same way. The chamber, gas and bed, the scan head and controls, and the laser and its cooling are the big blocks. Safety equipment is a fixed block that we never trade away. Made parts are a thin slice, because students and the prototyping lab make most of them, so only the stock and the outside work count. Facility work, like circuits, the exhaust run and the field evaluation, is kept out of these totals.
 
-*On screen:* B, K and C as stacked bars of expected purchases by block, with the $35,000 line.
+*On screen:* design K's expected purchases by block, as sorted bars; the total beside them.
 *Sources:* `desktop-lpbf/pareto/byu-built/bom/`
 
 ## Three designs: B, K and C
@@ -82,7 +80,7 @@ Question two. Would you risk the as-is import? What would you ask the seller, or
 
 **Ø40 coupons, or E8 bars on the T3 bed**
 
-The forty-millimeter bed prints small coupons, for density and microstructure. The T3 bed prints three sub-size E8 tensile bars at once, which is what tensile data needs. Adding it costs about two thousand dollars: a bore cut by wire E D M, a hundred-millimeter window, its own hopper and more gas plumbing.
+The forty-millimeter bed prints small coupons, for density and microstructure. The T3 bed prints three sub-size E8 tensile bars at once, which is what tensile data needs. Design C, which adds it, expects about three thousand dollars more than K. The T3 bed needs a bore cut by wire E D M, a hundred-millimeter window and its own hopper.
 
 *On screen:* renders of the Ø40 bed and the T3 bed, sectioned, side by side (labeled as renders).
 *Sources:* `desktop-lpbf/pareto/byu-built/README.md`, `desktop-lpbf/pareto/byu-built/details.md`, `desktop-lpbf/fast-track/cad/vendor/motion-powder/img/`
@@ -119,9 +117,9 @@ Question four. Which of these would you make, buy or send out differently? Is th
 
 **Design K, inside the box**
 
-Here is the inside of the box, as K would build it: a belt-driven recoater on a small linear rail, a ball-screw piston stage under the box, and the forty-millimeter bed. Each part built at BYU was checked against the loads from our earlier simulations, but none of them has been built yet.
+Here is a section through the fast-track design that all three build on, drawn with the T3 bed and with bought stages. The beam comes down through the window, the blade spreads powder from the hopper, and the piston stage sits under the box. K keeps the box and the hopper, takes the forty-millimeter bed, and swaps both bought stages for ones built at BYU: a belt-driven recoater on a small linear rail, and a ball-screw piston stage. They were checked against the loads from our earlier simulations, but neither has been drawn in CAD or built yet.
 
-*On screen:* the FT-1 section render with the Ø40 bed, labeled as a render.
+*On screen:* the FT-1 section render (T3 bed, bought stages), labeled as a render, with what K changes.
 *Sources:* `desktop-lpbf/pareto/byu-built/details.md`, `desktop-lpbf/pareto/byu-built/checks.md`, `desktop-lpbf/fast-track/img/`
 
 **Q5** — card: “What would go wrong first in design K?”
@@ -141,7 +139,7 @@ We looked again at printing parts for inside the box on the lab's Bambu H2D, whi
 
 **Cool is not stiff**
 
-But even when it's cool, the printed arm lets the blade move thirteen times as far as aluminum does, so the recoater stays metal. None of the sixty-two made pieces changes. The ones a reflective skin could free up are bent-sheet parts that cost one to twenty-three dollars, and drying and annealing the filament needs an oven the lab doesn't list. So we'd rather print a few cheap test coupons first.
+But even when it's cool, the printed arm lets the blade move thirteen times as far as aluminum does, so the recoater stays metal. None of the sixty-two made pieces changes. The ones a reflective skin helps are laser-cut or bent sheet that costs one to twenty-three dollars, and drying and annealing the filament needs an oven the lab doesn't list. So we'd rather print a few cheap test coupons first.
 
 *On screen:* CalculiX: blade movement per newton of drag, 6061 against printed grades at their temperature.
 *Sources:* `desktop-lpbf/fast-track/printed/high-temp/README.md`, `desktop-lpbf/fast-track/printed/high-temp/out/rescreen.md`, `desktop-lpbf/fast-track/printed/high-temp/out/bill_changes.md`
