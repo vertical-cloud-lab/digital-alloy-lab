@@ -38,6 +38,10 @@ re-read, so their numbers are as Edison extracted them.
   called them integrating-sphere reflectometry. The paper measured them by calorimetry, heating a 1 cm cup of powder
   slowly with 970 nm diode lasers ([OSTI 1342030](https://www.osti.gov/biblio/1342030), the accepted manuscript). The
   main README now says so.
+- `low-power-thin-layers` closes by listing 6061 among the alloys that need more than 200 W, and says it needs both a
+  500 °C plate and grain refiners and that 7075 typically needs more than 300 W. The sources in `preheat-induction`
+  show that either remedy worked for 6061 (Uddin et al. 2018's unmodified 6061 on a 500 °C plate; Rosito et al. 2023's
+  refined 6061 at 80–95 W), and the 300 W figure has no source. The main README uses none of these.
 
 **Checked against the papers.** Ten sources behind numbers the main README uses were read in their open-access
 versions: Kou 2021 (Figure 7), Del Guercio et al. 2024 (text and Table 1), Bogdanova et al. 2024, Pourkhorshid et al.
