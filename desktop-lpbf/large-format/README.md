@@ -598,10 +598,12 @@ powder is 5 ppm plus that share of the enclosure's excess ([`out/gas/shroud_cfd.
 
 ![Enclosure gas over the shroud's section](out/gas/fig_shroud_cfd_field.png)
 
-*Enclosure gas (dark) across the shroud's section, from `shroud_cfd.py`. Top: suction equal to the supply; the jet
-(white) mixes fast, and enclosure gas slides in under the supply skirt along the powder. Bottom: suction at 0.8 times
-the supply, so the excess spills out under both skirts and the powder sees almost only supply gas. Profiles along the
-strip are in [`out/gas/fig_shroud_cfd.png`](out/gas/fig_shroud_cfd.png).*
+*Enclosure gas (dark) across the shroud's section, from `shroud_cfd.py` (log scale). Top: suction equal to the supply;
+the jet (white) mixes fast, and enclosure gas slides in under the supply skirt along the powder. Middle: suction at
+0.8 times the supply, so the excess spills out under both skirts and the powder sees almost only supply gas. Bottom:
+the shroud to build first, with a 3 mm gap, a 1.5 times faster jet and a purge of a tenth of its flow out of the
+supply skirt's underside; a layer of clean gas lies along the powder across the strip. Profiles along the strip, for
+more cases, are in [`out/gas/fig_shroud_cfd.png`](out/gas/fig_shroud_cfd.png).*
 
 - **The supply jet pulls enclosure gas in under its own skirt.** A jet entrains the gas around it, and the nearest is
   the enclosure's, through the gap under the supply skirt. With the suction equal to the supply, 8-23 % of the

@@ -391,7 +391,7 @@ def post():
     print("\n".join(L))
     try:
         figure(rows)
-        field_figure(["g5", "g5_spill20"])
+        field_figure(["g5", "g5_spill20", "g3_jet15_purge10"])
     except Exception as e:
         print("figure skipped:", e)
     return rows
@@ -409,10 +409,13 @@ def figure(rows):
                 ("g5_fine", "gap 5 mm, finer mesh", ORANGE, "--")]),
               ("Outlet flow and speed (gap 5 mm)",
                [("g5_spill20", "outlet 0.8 x supply", BLUE, "-"), ("g5", "outlet = supply", ORANGE, "-"),
-                ("g5_draw20", "outlet 1.2 x supply", GREEN, "-"), ("g5_v100", "outlet = supply, 100 mm/s", YELLOW, "-")])]
+                ("g5_draw20", "outlet 1.2 x supply", GREEN, "-"), ("g5_v100", "outlet = supply, 100 mm/s", YELLOW, "-")]),
+              ("Sealing the gap, and a faster jet",
+               [("g5_spill10", "gap 5 mm, outlet 0.9 x supply", BLUE, "-"), ("g5_purge10", "gap 5 mm, purge 0.1 x supply", ORANGE, "-"),
+                ("g3_jet15", "gap 3 mm, jet 1.5 x", GREEN, "-"), ("g3_jet15_purge10", "gap 3 mm, jet 1.5 x, purge 0.1", YELLOW, "-")])]
     vals = [v for r in rows for v in r["profile_s_0_3mm"] if v == v and v > 0]
     logy = bool(vals) and max(vals) / max(min(vals), 1e-9) > 50
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), dpi=150, sharey=True)
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.6 * len(panels), 4.2), dpi=150, sharey=True)
     for ax, (title, series) in zip(axes, panels):
         for cid, label, col, ls in series:
             if cid not in by:
@@ -471,8 +474,10 @@ def field_figure(cids, name="fig_shroud_cfd_field.png"):
         ax.set_xlim(-330, 330)
         ax.set_ylim(0, 175)
         ax.set_aspect("equal")
-        ax.set_title(f"{cid}: gap {g:g} mm, outlet {1 + meta['beta']:.1f} x supply, powder moving {meta['vg_m_s'] * 1e3:.0f} mm/s"
-                     " left to right (model)", fontsize=8, color=TEXT)
+        extra = (f", purge {meta.get('purge_share', 0.0):.1f} x supply" if meta.get("purge_share", 0.0) else "") + \
+                (f", jet {meta.get('jet_factor', 1.0):.1f} x" if meta.get("jet_factor", 1.0) != 1.0 else "")
+        ax.set_title(f"{cid}: gap {g:g} mm, outlet {1 + meta['beta']:.1f} x supply{extra}, powder moving "
+                     f"{meta['vg_m_s'] * 1e3:.0f} mm/s left to right (model)", fontsize=8, color=TEXT)
         ax.tick_params(colors=TEXT2, labelsize=7)
         ax.set_ylabel("height (mm)", fontsize=7, color=TEXT2)
         cb = fig.colorbar(cs, ax=ax, pad=0.01, fraction=0.03)
