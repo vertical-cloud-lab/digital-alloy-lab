@@ -512,7 +512,9 @@ room air) or campus IT; no maker's engineer is involved.
 
 With the changes, the largest cause left is first-year design faults (14 days), then waiting for a trained
 operator (3) and the planned checks (3). Design faults should fall off in the second year, which this model
-doesn't cover.
+doesn't cover. They are also the least certain input: with their rate halved or doubled and everything else as
+estimated, FT-1 with the changes comes to 87 % or 80 % (32 or 49 working days down), and as designed to 61 % or
+56 % (`out/summary.md`).
 
 ### 3.3 The changes that raise it most
 
@@ -710,7 +712,8 @@ aluminum condensate. What there is fits the estimates:
 
 The absolute numbers move a lot with the rates and the waits, and little with the hands-on times, which is
 the point of §2.2. The comparisons hold in every column. FT-1 as designed stays below the commercial machine in
-a university lab, and FT-1 with the changes stays above it.
+a university lab, and FT-1 with the changes stays above it. That holds too when only the first-year design
+faults, the least certain input, are doubled: FT-1 with the changes still reaches 80 % (§3.2).
 
 To make the model better, log every stop on FT-1 (cause, hands-on time, waits) and replace the estimates
 after a year.

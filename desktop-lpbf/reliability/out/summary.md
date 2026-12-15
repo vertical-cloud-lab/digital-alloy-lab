@@ -158,6 +158,15 @@ Mean availability with one kind of input multiplied for every cause at once.
 | FT-1 as designed | 59 % | 75 % | 42 % | 70 % | 46 % | 62 % | 54 % |
 | FT-1 with the changes | 85 % | 92 % | 74 % | 88 % | 78 % | 88 % | 79 % |
 
+## Sensitivity: first-year design faults (X4) alone
+
+FT-1's largest cause and its least certain input. Mean availability, with working days down a year, when only X4's event rate is multiplied.
+
+| Scenario | X4 rate × 0.5 | As estimated | X4 rate × 2 |
+|---|---:|---:|---:|
+| FT-1 as designed | 61 % (97 d) | 59 % (101 d) | 56 % (110 d) |
+| FT-1 with the changes | 87 % (32 d) | 85 % (38 d) | 80 % (49 d) |
+
 ## The changes, split two ways
 
 | FT-1 with | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) |

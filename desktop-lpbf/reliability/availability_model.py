@@ -219,6 +219,12 @@ def main():
     sens = {s: [float(np.mean(run(scaled(by[s], **kw), args.years, args.seed, order)["avail"])) for _, kw in sens_cols]
             for s in SCENARIOS}
 
+    # FT-1's largest cause, first-year design faults (X4), is its least certain input: halve and double its rate alone
+    def x4_rate(rows, f):
+        return [dict(r, rate_lo=r["rate_lo"] * f, rate_hi=r["rate_hi"] * f) if r["cause_id"] == "X4" else r for r in rows]
+    x4 = {s: {f: float(np.mean(run(x4_rate(by[s], f), args.years, args.seed, order)["avail"])) for f in (0.5, 2.0)}
+          for s in ("ours", "ours_changed")}
+
     out = HERE / "out"
     out.mkdir(exist_ok=True)
     with open(out / "downtime_by_cause.csv", "w", newline="") as f:
@@ -278,6 +284,14 @@ def main():
     for s in SCENARIOS:
         lines.append(f"| {LABELS[s]} | {100*np.mean(res[s]['avail']):.0f} % | "
                      + " | ".join(f"{100*v:.0f} %" for v in sens[s]) + " |")
+    lines.append("")
+    lines += ["## Sensitivity: first-year design faults (X4) alone", "",
+              "FT-1's largest cause and its least certain input. Mean availability, with working days down a year, when "
+              "only X4's event rate is multiplied.", "",
+              "| Scenario | X4 rate × 0.5 | As estimated | X4 rate × 2 |", "|---|---:|---:|---:|"]
+    for s in ("ours", "ours_changed"):
+        cells = [x4[s][0.5], float(np.mean(res[s]["avail"])), x4[s][2.0]]
+        lines.append(f"| {LABELS[s]} | " + " | ".join(f"{100*v:.0f} % ({UP_DAYS*(1-v):.0f} d)" for v in cells) + " |")
     lines.append("")
     lines += ["## The changes, split two ways", "",
               "| FT-1 with | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) |",
