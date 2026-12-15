@@ -14,6 +14,7 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | `README.md` | this answer |
 | [`causes.csv`](causes.csv) | 27 causes, one per row: what fails and why, how often, the time to fix it, who fixes it, sources, FT-1's exposure, what FT-1 does now, the change and its cost |
 | [`facilities.csv`](facilities.csv) | 73 equipment and status pages from 53 universities and labs, read 2026-12-15 |
+| [`anecdotes.csv`](anecdotes.csv) | 34 first-hand reports: outages, failed builds, fires and makers that failed or ended support |
 | [`availability_model.py`](availability_model.py), [`model-inputs.csv`](model-inputs.csv) | the availability model and its inputs |
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
@@ -70,8 +71,9 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    trained operators (+1.3), a spare O₂ cell with a sensor cross-check (+1.3), and a pressure-decay check at
    every purge (+1.2). No one change does much on its own; together they add 26 points.
 9. **A home-built machine's advantage is that nobody else is in the loop:** no wait for the maker's
-   engineer, no license, generic parts, and a small box that purges in 3-5 minutes, so the window can be
-   cleaned every build. **Its disadvantages:** first-year design faults, used parts of unknown history, no
+   engineer, no license, generic parts, no maker that can fail, and a small box that purges in 3-5 minutes,
+   so the window can be cleaned every build. Owners of Desktop Metal and ExOne machines went without parts
+   while those makers changed hands in 2025-26 (§1.5). **Its disadvantages:** first-year design faults, used parts of unknown history, no
    one to call, and the lab carries the whole safety case for the filter, the laser and the dust.
 10. **What the makers changed to cut downtime is mostly in patents and service contracts, and no one has
     published its effect on availability.** It includes:
@@ -208,6 +210,52 @@ page turned up. Every piece of downtime evidence above comes from news items and
 still useful: in each case the cause was waiting (for maintenance, a technician, safety equipment), not the
 repair itself.
 
+### 1.5 First-hand reports
+
+[`anecdotes.csv`](anecdotes.csv) holds 34 reports from news, blogs, the trade press, accident databases and
+theses. Sixteen are about machines; 18 are about makers that failed, were sold or ended support. Only a few
+state a duration, and none gives a repair time with its waits. What they show:
+
+- **Stops are routine.** The head of a Japanese contract shop says the machines "stop frequently", for example
+  when the recoater catches on a part, and staff sometimes stay with them all night
+  ([MONOist, 2018](https://monoist.itmedia.co.jp/mn/articles/1812/05/news022_2.html)). Short voltage dips at
+  peak summer demand stopped several machines at a shop in Kunshan, China
+  ([2026](https://www.163.com/dy/article/L3J51GLN055658HB.html)). In SLM Solutions' own application center, a
+  nine-day build failed seven days in, though "getting it fixed" took hours
+  ([SME, 2017](https://www.sme.org/multiple-lasers-metal-blessing-bane)).
+- **Faults hide.** A Swiss center's fiber laser gave 150 W while showing 200 W. Poor down-skin surfaces gave it
+  away, and the laser was replaced ([Swiss M4M, 2023](https://www.swissm4m.ch/post/kopie-von-welcome-to-the-am-family)).
+- **Faults that nobody owns stay unfixed.** The Northern Arizona Mlab in §1.4 is one. In Huntsville, two EOS
+  M290s bought by the city's schools sat idle after the superintendent who started the program left, until
+  Auburn placed a graduate student with each
+  ([The Plainsman, 2018](https://www.theplainsman.com/article/2018/11/auburn-university-partnerships-expand-additive-manufacturing-education-in-alabama)).
+- **Cleaning and filter changes are when the fires happen:** France in 2017 (the machine was left "damaged and
+  unusable"), Shanghai in 2023 and Woburn in 2013 (§2.1). In July 2026 a titanium explosion in a 3D printing
+  machine in New Hampshire set fires in the hoppers of two printers
+  ([WZID](https://wzid.com/news/042240-one-person-hospitalized-following-explosion-at-sig-sauer-facility-in-exeter/)).
+- **Makers fail, and owners wait.** Most recent failures were binder-jet and bound-metal makers:
+  - in the first weeks of Desktop Metal's July 2025 bankruptcy, owners were left "with no support, no spare
+    parts, and no official explanation" ([3D Printing Journal](https://www.3dprintingjournal.com/p/all-those-left-behind));
+  - ExOne's American customers waited until voxeljet took over its service: "We can start spare parts once
+    again" ([3DPrint.com, 2026](https://3dprint.com/323562/exone-voxeljet-are-trying-to-do-the-one-thing-customers-need-right-now-keep-machines-running-and-rebuild-confidence/)).
+
+  Among LPBF makers:
+  - Velo3D's customer service "just couldn't keep up" in 2023, before its 2024 crisis
+    ([3DPrint.com](https://3dprint.com/304839/3d-printing-financials-velo3d-navigates-q3-challenges-secures-key-european-manufacturing-partner/));
+  - Trumpf sold its AM business, now ATLIX;
+  - Coherent's Creator went out of production;
+  - EOS stopped all business with Russian customers in 2022.
+
+  A UK service firm says one large maker "has pulled its support network from the UK almost entirely"
+  ([3D Printing Industry, 2025](https://3dprintingindustry.com/news/fig3d-myth-busting-additive-manufacturing-with-mark-pinder-and-andrew-allshorn-238775/)).
+  A new owner or a reseller usually took over support within weeks to months, but no source measures the gap
+  for any machine.
+
+**How representative is it?** Not at all, for rates. The reports lean toward what makes the news (fires,
+bankruptcies) and toward makers and the trade press. Forums, where everyday outages get discussed, were
+mostly out of reach. Reddit couldn't be fetched. Two Practical Machinist threads, read through the lab's
+network, held opinions about metal printing but no outages.
+
 ## 2. Why: the causes, ranked by the downtime they cost
 
 ![Working days down a year by cause](img/downtime-by-cause.png)
@@ -291,7 +339,11 @@ people and a sand tub ([Fabbaloo 2020](https://www.fabbaloo.com/2020/05/eos-focu
 the page is now behind a bot check, so this is from a search summary). On NIST's EOS M270, running stainless steel and CoCr, the filter needed
 changing twice in about 270 hours of use, and each change took about 60 minutes with two people and nobody
 else in the room ([NIST TN 1801](https://doi.org/10.6028/NIST.TN.1801)). Edison's planning allowance is 1-4 h
-for the change plus hours to overnight for passivation, an estimate. Pitt charges $4,000 per change. Gone wrong, it is the worst event on the list:
+for the change plus hours to overnight for passivation, an estimate. University of Louisville's AM training
+center changes filters after a set number of service hours or whenever the material changes; a machine's
+filters can cost several thousand dollars, and the old ones go out as hazardous waste
+([Additive Manufacturing Media, 2019](https://additivemanufacturing.media/articles/6-things-i-learned-about-metal-3d-printing-at-the-amist)).
+Pitt charges $4,000 per change. Gone wrong, it is the worst event on the list:
 
 - in Shanghai in 2023, at an LPBF machine maker, a deflagration while swapping a dust-collector filter killed
   two people and badly burned two more. Water sprayed on the aluminum dust made hydrogen, and water poured on
@@ -324,7 +376,10 @@ often save it.
 
 **People.** A machine needs warm-up, purge, cool-down, recovery and cleaning around every build (4 h before
 and 7 h after in the ORNL estimate). Several jobs need two trained people. With one or two trained operators,
-every absence holds the machine.
+every absence holds the machine. When the people go, the machine goes with them: two EOS M290s that
+Huntsville City Schools bought sat idle after the superintendent who started the program left, until
+Auburn placed a graduate student with each
+([The Plainsman, 2018](https://www.theplainsman.com/article/2018/11/auburn-university-partnerships-expand-additive-manufacturing-education-in-alabama)).
 
 ### 2.2 Why the waiting dominates
 
@@ -438,6 +493,10 @@ the first set has proven itself, inside their own return windows.
 
 - **No vendor in the loop.** On a commercial machine in a university lab, 62 of the 75 days down are waiting.
   FT-1 waits only for parts, and spares on the shelf remove most of that.
+- **No maker to lose.** Owners of Desktop Metal and ExOne machines went without parts or service while those
+  makers changed hands, and Velo3D's service fell behind its customers (§1.5). FT-1 is built from parts that
+  other makers and a used market can replace (a single-mode fiber laser, a galvo head on the common XY2-100
+  interface, Zaber stages), and its design files are in this repo.
 - **No licenses, no lockouts.** The scanner DLL is free, slicing is open source, and the PC can stay off the
   network.
 - **Generic, cheap parts.** A complete spare optical chain (laser, head, card, lens, window) costs about
@@ -578,6 +637,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 
 | Key | Source |
 |---|---|
+| AUBURN18 | [The Plainsman, 2018-11-25](https://www.theplainsman.com/article/2018/11/auburn-university-partnerships-expand-additive-manufacturing-education-in-alabama): Huntsville City Schools' two idle EOS M290s |
 | ARIA | [ARIA 50745](https://www.aria.developpement-durable.gouv.fr/accident/50745_en/?lang=en): titanium soot ignited while a machine was cleaned during servicing at a metal 3D printing plant, 2017; 54 evacuated |
 | DMG25 | DMG MORI Additive, TH-OWL rapid-prototyping symposium, 7 November 2025: [slides](https://www.th-owl.de/files/subwebs/rapidprototyping/2025/Vortraege/Steigerung_der_Maschinenverfuegbarkeit_von_SLM-Maschinen_durch_Konstruktionsprinzipien_des_Werkzeugmaschinenbaus_Adam.pdf) |
 | DSS23 | [Dust Safety Science](https://dustsafetyscience.com/?p=16940): the 2023 deflagrations at a Shanghai LPBF machine maker during a dust-collector filter swap |
@@ -627,18 +687,26 @@ answer, reference list and full trajectory:
 - Each cause against FT-1's design, with a change and its cost (§3.1), and what the makers changed (§3.5).
 - A Monte Carlo availability model with four scenarios, its outputs and two plots (§3.2, §5).
 - A maintenance plan and a spares list with prices ([`maintenance-plan.md`](maintenance-plan.md)).
+- 34 first-hand reports of outages, failed builds, fires and makers that failed ([`anecdotes.csv`](anecdotes.csv),
+  §1.5). A sub-agent checked each quote against its page; 11 were re-read in the main session
+  (`checked_by_hand`).
 - Three Edison literature tasks, fetched and committed with their trajectories.
 
 **Not done**
 
 - **No measured downtime for any machine.** Every rate in the model is an estimate or a vendor figure. No
-  fleet, survey or insurer data were found. Edison's review notes that the America Makes standardization
+  fleet, survey or insurer data were found; the one insurer claim (HSB Canada) is for a printer with a print
+  head. Edison's review notes that the America Makes standardization
   roadmap calls for reliability and prognosis standards for AM equipment but gives no data. The Wohlers
   Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up. A LEGO Group talk
   benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404.
-- **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO). The Pi tunnel was not used: the
-  pages that blocked the runner were equipment descriptions, and a blocked page is listed as such in
-  `facilities.csv`.
+- **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO).
+- **Few forum reports.** Reddit couldn't be fetched, and LinkedIn wasn't tried. We read 11 pages that had
+  blocked the runner through an SSH tunnel to a lab Pi. Six of them could be read: two Practical Machinist
+  threads, two Additive Manufacturing Media articles, The Plainsman and a CTE article. The rest showed a bot
+  check, a 403 or a maintenance page, and we stopped there: a TU/e thesis on condition-based maintenance at an
+  AM company, two Australian equipment pages, a DoD Inspector General report and an Air Force thesis. Other
+  pages that blocked the runner are listed as blocked in `facilities.csv`.
 - **No change made to FT-1's design files.** The changes are proposals in `causes.csv`, for Sterling to
   accept or reject.
 - **No second-year model:** the first year's design faults and learning dominate FT-1's result.
