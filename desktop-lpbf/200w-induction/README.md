@@ -1,5 +1,11 @@
 # What a 200 W fiber laser and the induction furnace can do for new aluminum alloys
 
+> **Being redone (2026-12-15, second request in issue 450).** By "induction furnace" Sterling meant the induction
+> module of the lab's AMAZEMET rePOWDER ultrasonic atomizer in CB 154, not the custom induction furnace this page
+> answers for. The rework is in progress on `claude/200w-atomizer-20261215`; until it lands, sections 1, 4, 5 and 6
+> below still describe the custom furnace, and the University of Utah's Aconity MIDI and BYU's Concept Laser M2 are
+> no longer routes (one is down, the other broken and set up for industrial work).
+
 For [issue 450](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/450). Sterling expected that a 200 W
 laser alone leaves too little margin for laser powder bed fusion (LPBF) of the lab's aluminum alloys, especially new
 compositions. This folder checks that with small models, reviews the literature (Edison runs plus manual checks), and
