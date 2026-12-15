@@ -499,9 +499,13 @@ thermocouple.
   or Al₁₃Fe₄ from a slow casting may not dissolve. Al₃Zr can dissolve at a pool's center and survive or re-form at its
   edges (Michi et al., [doi:10.1080/09506608.2021.1951580](https://doi.org/10.1080/09506608.2021.1951580)). Laser
   tracks refined Al₁₁Ce₃ in cast Al-Ce about tenfold. Atomized powder keeps Zr and Sc in solution instead. So a
-  refiner that works in powder may look weaker on a button (from Edison's [casting
-  review](edison/small-melt-casting/answer.md)). Chill the castings, and check at least one composition against powder
-  LPBF.
+  refiner that works in powder may look weaker on a button (from Edison's
+  [casting review](edison/small-melt-casting/answer.md)). Coarse intermetallics also make pores: Guo et al. (2026,
+  [doi:10.1016/j.addma.2026.105229](https://doi.org/10.1016/j.addma.2026.105229)) watched single tracks on an as-cast
+  Al-Ni-Ce-Mn-Fe alloy and on rolled 6061 with synchrotron X-rays. Where the keyhole met the casting's large columnar
+  intermetallics it made a new kind of pore, and the effect faded over the first layers as the structure homogenized
+  (from the abstract). Chill the castings, keep the screen's tracks out of keyhole mode, count pores at intermetallics
+  apart from the rest, and check at least one composition against powder LPBF.
 
 **Hardware beyond what the lab owns**
 
@@ -804,20 +808,21 @@ Edison runs (LITERATURE_HIGH) are in [`edison/`](edison/), each with its query, 
 batches. It owns no laser yet, and its atomizer is the AMAZEMET rePOWDER ultrasonic unit. Neither error changes what
 the answers found in the literature.
 
-**Checks:** all 28 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
+**Checks:** all 29 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
 check found that Caprio 2020 is about TiAl, Lane 2020 about IN625, and Hoseinpur 2020 about Si-Al melts at 1500 °C,
 and this README says so. Most of the papers' own numbers are as Edison extracted them. Nine were checked against the
 open-access papers: Kou 2021's index values (his Figure 7), Del Guercio 2024's setup and crack results (its text and
 Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, Pourkhorshid 2025's remelting screen, Hu 2022's
 Li losses, Velikajne 2026's 7075 preheat results, Casati 2018's overaging on a hot platform, Wimmer 2023's 7075+Si
 builds and Boley 2016's powder absorptivity (its accepted manuscript). They held, with four corrections. A manual
-search added Ge 2026, read in its arXiv version. Two were slips in this README: Del Guercio's beam was pulsed, which
-Edison had right, and Wimmer's builds were 0.5 mm cuboids from blended powder, not full parts. Two were Edison's:
-Bogdanova's tracks were on bare plates, not under powder, and Boley's powder values came from calorimetry at 970 nm,
-not reflectometry at 1070 nm. Hyer 2021 was checked against its abstract. The first casting review's range for Mg and
-Zn losses under argon had no source. The third round looked for measurements at this scale, found none, and
-extrapolated much smaller losses, which §4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and
-cracked), the paper's abstract and Edison's extracted text decided it.
+search added Ge 2026, read in its arXiv version, and Guo 2026, read in its abstract (the open copy's server refused
+connections). Two were slips in this README: Del Guercio's beam was pulsed, which Edison had right, and Wimmer's
+builds were 0.5 mm cuboids from blended powder, not full parts. Two were Edison's: Bogdanova's tracks were on bare
+plates, not under powder, and Boley's powder values came from calorimetry at 970 nm, not reflectometry at 1070 nm.
+Hyer 2021 was checked against its abstract. The first casting review's range for Mg and Zn losses under argon had no
+source. The third round looked for measurements at this scale, found none, and extrapolated much smaller losses, which
+§4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the paper's abstract and
+Edison's extracted text decided it.
 
 ## 9. Done and not done
 
@@ -844,7 +849,8 @@ cracked), the paper's abstract and Edison's extracted text decided it.
 - Nine of the papers behind key numbers checked against their open-access text. One of them, Pourkhorshid 2025, is a
   close published precedent for the screen; four descriptions were corrected (§3.2a, §5.1, §8).
 - A manual search found the closest validation of the screen: laser-scanned, induction-melted Al-Ni-Zr-Er matched
-  LPBF's microstructure but read about 20 % softer (Ge 2026, §5.1).
+  LPBF's microstructure but read about 20 % softer (Ge 2026). It also found that a casting's coarse intermetallics
+  make their own pores where a keyhole meets them (Guo 2026), which the plan now counts separately (§5.1).
 - Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
   screen (§5.1, §6).
 - A Kou-index tool for Scheil curves, within −4 % to +20 % of Hyer's Pandat values for Al–Si. It shows that the
