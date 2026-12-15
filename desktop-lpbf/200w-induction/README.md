@@ -55,7 +55,7 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 | Rank | Option | What it tells you | How well it predicts LPBF | Hardware beyond what the lab owns | First result |
 |---:|---|---|---|---|---|
 | **1** | **Cast-and-lase screen.** Furnace-cast buttons; 200 W single tracks and pads; absorptivity on the same buttons; aging in the furnace. Combines the issue's options 1, 4 and 5 | Crack susceptibility, pool shape, porosity, cell size and hardness at LPBF cooling rates; the aging response; the absorptivity behind every later LPBF window | Good for ranking solidification cracking and grain refinement within an alloy family, on pads: single tracks under-call cracking. Misses multilayer effects, powder oxide, and liquation in reheated layers | Laser station **$10,500–15,500** (parts.csv rows; the laser is $2,450–2,600 of it). Furnace casting kit **$1,500–3,000** (search-result prices and estimates) | Buttons in 1–2 weeks (estimate). First tracks in 2.5–7 weeks, on the same laser, approval and setup path as FT-0 (2.4–6.9 weeks) |
-| **2** | **Hot-block preheat to 300–450 °C** under the laser (issue option 2, resistive) | Matches a bare-surface 200 W pool to a powder-layer LPBF pool; tests preheat as a remedy for cracking and stress | Good for pool size (within 5 % in the check, §3.4a), and for how cracking changes with preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells are 20–50 % coarser | **$500–1,500** (parts.csv H2, H3, H4b, plus estimates) | 1–2 weeks after the station (estimate) |
+| **2** | **Hot-block preheat to 300–450 °C** under the laser (issue option 2, resistive) | Matches a bare-surface 200 W pool to a powder-layer LPBF pool; tests preheat as a remedy for cracking and stress | Good for pool size (within 5 % in the check, §3.4a), and for how cracking changes with preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells are 43–49 % coarser | **$500–1,500** (parts.csv H2, H3, H4b, plus estimates) | 1–2 weeks after the station (estimate) |
 | **3** | **Thin powder layers** on hot buttons of the same composition (issue option 3) | Powder absorptivity, single-layer consolidation, balling, spatter, and cracking in a layer made from powder | One layer only. On a substrate of another composition, the substrate dilutes the layer | **$2,500** powder kit (parts.csv S13–S21), plus a powder source | 2–4 weeks after the station (estimate); powder sets the date |
 | **4** | **Induction preheat under the laser** (issue option 2, induction): a pancake coil under a plate, or the laser down the furnace's tube | As rank 2, plus fast heating above 500 °C | As rank 2 | **$1,500–4,000** (a pyrometer from about $1,000, plus estimates) | 4–8 weeks after the station (estimate) |
 | — | **Procurement path** (issue option 5): 400 W now if OCO still has L1; else 200 W now, 400–500 W later | With L1, one station screens at 200 W and runs LPBF at 400 W. With L1b, screening starts months before LPBF does | 400 W opens all eight alloys on a 25 °C plate in the window model; 200 W opens four (§5.5) | L1 at 400 W: $2,400–2,700, in stock at OCO on 2026-12-15, the price of L1b. Else 400 W: $4,000–4,500 (L1d); 500 W: $1,500–7,500 (L1g, L1e) | As rank 1: only the laser changes |
@@ -159,19 +159,25 @@ Depth / width in µm at 200 W, the 76.2 µm spot and 0.5 m/s
   same blasted finish, and its absorptivity is measured. Going 10× slower on bead-blasted 6061 at 25 °C (0.1 instead
   of 1.0 m/s) adds only 7 µm of depth, from 17 to 24 µm. Al conducts heat away faster than a slower beam can add it,
   so the levers are A·P/(T_liq − T0), the spot, and the layer.
-- **Cooling rates are in LPBF's range** (10⁵–10⁷ K/s for Al-Si, §3.4a and Edison's [absorptivity
-  review](edison/absorptivity-calorimetry/answer.md)). Cooling is 5.9–9.1 × 10⁶ K/s on bead-blasted surfaces at 25 °C,
-  1.2–3.6 × 10⁶ K/s for powder layers on a 200 °C plate, and 0.5–2.2 × 10⁶ K/s on bead-blasted surfaces at 400 °C
-  (trailing-edge G·v). Rosenthal's formula agrees within about 10 %.
-- **Checks against measurements.** The process README's commissioning ladder on bare 6061 at 200 W and 0.5 m/s gives
-  20–48 µm deep, 70–117 µm wide for A = 0.10–0.20 ([`process/README.md`](../fast-track/process/README.md) §2).
-  Sonawane (2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)) measured conduction-mode
-  tracks 13–24 µm deep on bulk 6061 with a 70 µm spot over 300–1400 J/m (from Edison's [thin-layer
-  review](edison/preplaced-thin-layers/answer.md)). The model gives 17–24 µm for bead-blasted 6061 over 200–2000 J/m.
-  Trapp et al. (2017, [doi:10.1016/j.apmt.2017.08.006](https://doi.org/10.1016/j.apmt.2017.08.006)) measured A ≈ 0.08
-  on ground 1100 at 1.5 m/s with a 60 ± 5 µm spot, and saw melting begin at 100 ± 15 W. With that absorptivity and
-  spot, the model puts the onset at 121–145 W. So near the melting onset the model is conservative: it needs 20–45 %
-  more power than the experiment did.
+- **Cooling rates are in LPBF's range** (10⁵–10⁷ K/s for Al-Si, §3.4a and Edison's
+  [absorptivity review](edison/absorptivity-calorimetry/answer.md)). Cooling is 5.9–9.1 × 10⁶ K/s on bead-blasted
+  surfaces at 25 °C, 1.2–3.6 × 10⁶ K/s for powder layers on a 200 °C plate, and 0.5–2.2 × 10⁶ K/s on bead-blasted
+  surfaces at 400 °C (trailing-edge G·v). Rosenthal's formula agrees within about 10 % where the pool is at least
+  three spot radii long (226 of the 304 bead-blasted and powder cases); in the short pools of 1100 and Al-Fe on
+  bead-blasted surfaces it gives up to 1.45× the cooling rate ([`out/tracks_200w.csv`](out/tracks_200w.csv)).
+- **Checks against measurements.** The fast-track process README predicts 20–48 µm deep and 70–117 µm wide for bare
+  6061 at 200 W and 0.5 m/s (A = 0.10–0.20), for rung 1 of its commissioning ladder
+  ([`process/README.md`](../fast-track/process/README.md) §2.2). That is the same Eagar–Tsai code, so it agrees by
+  construction; rung 1 will be the first measurement. Sonawane (2021, PhD thesis,
+  [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)) measured conduction-mode tracks 13–24 µm deep on bulk 6061
+  with a 70 µm spot over 300–1400 J/m (from Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md),
+  which describes them as tracks of pre-alloyed powder on the plate; the thesis wasn't checked, §8). The model gives
+  17–24 µm for bead-blasted 6061 over 200–2000 J/m and 41–59 µm for a powder surface (A = 0.20). If the measured
+  depths leave out the powder layer, as single-track studies often do, the check is loose. Trapp et al. (2017,
+  [doi:10.1016/j.apmt.2017.08.006](https://doi.org/10.1016/j.apmt.2017.08.006)) measured A ≈ 0.08 on ground 1100 at
+  1.5 m/s with a 60 ± 5 µm spot, and saw melting begin at 100 ± 15 W. With that absorptivity and spot, the model puts
+  the onset at 121–145 W. So near the melting onset the model is conservative: it needs 20–45 % more power than the
+  experiment did.
 
 ### 3.2 LPBF windows at 200 W
 
@@ -263,10 +269,10 @@ layer (A = 0.20) on a 200 °C plate when T0* = (T_liq + 200 °C)/2. With A = 0.1
 | Al-Fe (estimate) | 428 °C | 314 °C | 652 °C | 224 K |
 
 At T0* the pool matches but cools more slowly. In this model Ṫ ∝ (T_liq − T0)²/(A·P), so halving both halves the
-cooling rate. The check in §3.4a, with temperature-dependent properties, finds 3–3.4× slower. Cells then come out
-20–50 % coarser, from λ = 43.2·Ṫ^(−0.324) µm for LPBF Al-Si (Matyja's relation as used by Hyer et al. 2021, from
-Edison's [absorptivity review](edison/absorptivity-calorimetry/answer.md)). 7075 and 2024 come within 60–83 K of
-their solidus at A = 0.10, so screen them on A ≈ 0.15 surfaces near 310 °C.
+cooling rate. The check in §3.4a, with temperature-dependent properties, finds 3.0–3.4× slower. Cells then come out
+43–49 % coarser (21 % at the constant-property 1.8×), from λ = 43.2·Ṫ^(−0.324) µm for LPBF Al-Si (Matyja's relation as
+used by Hyer et al. 2021, from Edison's [absorptivity review](edison/absorptivity-calorimetry/answer.md)). 7075 and
+2024 come within 60–83 K of their solidus at A = 0.10, so screen them on A ≈ 0.15 surfaces near 310 °C.
 
 ### 3.4a A check with temperature-dependent properties and latent heat
 
@@ -289,9 +295,9 @@ both). Refining the grid 1.5× moves the reference pool by under 1 %. Results at
 - **Preheat still counts as power for pool size.** The pools agree within 4 % in depth for 6061 and within 1.5 % for
   1100.
 - **The pool-matching preheat still matches the pool,** within 5 % (6061) and 3 % (1100).
-- **It doesn't match the cooling rate.** At T0* the pool cools 3.0–3.4× slower than the LPBF reference, against
-  1.8× slower with constant properties. By λ ∝ Ṫ^(−0.324), cells come out 20–50 % coarser. A preheated remelt
-  screens pool size and cracking trends at LPBF scale, but its cells are coarser than LPBF's.
+- **It doesn't match the cooling rate.** At T0* the pool cools 3.0–3.4× slower than the LPBF reference, against 1.8×
+  slower with constant properties. By λ ∝ Ṫ^(−0.324), cells come out 43–49 % coarser (21 % at 1.8×). A preheated
+  remelt screens pool size and cracking trends at LPBF scale, but its cells are coarser than LPBF's.
 - **Absolute pools are 5–25 % smaller** than the constant-property model's, because solid 6061 conducts better than
   the model's effective 150 W/m·K and melting absorbs latent heat. So the windows in §3.2 lean optimistic, which is
   one more reason to calibrate absorptivity on the lab's own tracks.
@@ -422,9 +428,10 @@ thermocouple.
   [doi:10.1007/s11661-020-06073-9](https://doi.org/10.1007/s11661-020-06073-9)), so values from different databases
   can't be mixed. Hyer's index for binary Al–Si falls from 5,875 °C at 0.5 % Si through 2,292 at 1 %, 945 at 2 % and
   449 at 4 % to 95 at 10 % and 0 at the eutectic. No published values were found for AlSi10Mg, Al-Mg-Sc-Zr, Al-Ce,
-  Al-Fe or Al-Mn-Cr-Zr. Across 101 published Al alloys, the index alone called crack or no crack right 70–80 % of the
-  time, in an unpublished 2026 validation that Edison read (no public copy found). From Edison's
-  [crack-index review](edison/crack-indices/answer.md).
+  Al-Fe or Al-Mn-Cr-Zr. Across 101 published Al alloys, an unpublished 2026 validation that Edison read (no public
+  copy found) scored crack or no crack at 70 % balanced accuracy with classic Scheil (thresholds 1,468–1,664 °C,
+  TCAL9) and 80 % with a solute-trapping Scheil (threshold 2,212 °C). `models/kou_index.py` uses classic Scheil, so
+  expect the lower figure. From Edison's [crack-index review](edison/crack-indices/answer.md).
 - **A free check on the index, and why Hyer's peaked at 0.5 % Si.** [`models/kou_index.py`](models/kou_index.py)
   computes Kou's index from any tabulated Scheil curve, such as a Thermo-Calc export (the lab already runs Thermo-Calc
   on BYU's HPC, [`alloy-databases.md`](../../alloy-databases.md)). For binary Al–Si, a closed-form Scheil with a
@@ -516,7 +523,7 @@ a powder layer on a 200 °C plate. Preheat itself is also a crack remedy worth s
   It lost about 1 wt% Zn and 0.3 wt% Mg at every preheat (checked against the paper).
 
 **How well it predicts LPBF.** Good for pool size (within 5 % in §3.4a), and for how cracking changes with
-preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells come out 20–50 % coarser (§3.4a).
+preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells come out 43–49 % coarser (§3.4a).
 Preheat also overages the material: AlSi10Mg is already overaged as built on a 160 °C platform (Casati et al. 2018,
 [doi:10.3390/met8110954](https://doi.org/10.3390/met8110954)). Preheating to 250 °C removed distortion in AlSi10Mg
 (Buchbinder et al., J. Laser Appl. 2014, [doi:10.2351/1.4828755](https://doi.org/10.2351/1.4828755)).
@@ -689,10 +696,10 @@ trusting the screen.
   the tracks already made on it at 25 °C;
 - a 10 mm disc 0.5–0.6 mm thick for calorimetry, sliced from the button. Use Trapp's method as Edison's
   [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out: a porous alumina holder, two 76 µm
-  type K thermocouples on the back, a 5–6 mm track, and A = m∫c_p dT/(P·L/v) with a back-extrapolated temperature.
-  It had about 8 % uncertainty (Gargalis et al. 2021,
-  [doi:10.1016/j.jmatprotec.2021.117130](https://doi.org/10.1016/j.jmatprotec.2021.117130)). At 200 W, 0.5 m/s and
-  A = 0.10, one track puts in A·P·L/v ≈ 0.22 J and warms a 0.12 g disc by about 2 K (calculation);
+  type K thermocouples on the back, a 5–6 mm track, and A = m∫c_p dT/(P·L/v) with a back-extrapolated temperature. It
+  had about 8 % uncertainty, measured on pure copper rather than aluminum (Gargalis et al. 2021,
+  [doi:10.1016/j.jmatprotec.2021.117130](https://doi.org/10.1016/j.jmatprotec.2021.117130)). At 200 W, 0.5 m/s and A =
+  0.10, one track puts in A·P·L/v ≈ 0.22 J and warms a 0.12 g disc by about 2 K (calculation);
 - then section across the tracks and pads: width, depth, cracks per mm of track and per mm² of pad (five sections
   with five 1 mm lines each, as Hyer et al. 2021 counted), pores, cell size, and HV0.05 as lased and aged;
 - its Kou index, from a Thermo-Calc Scheil curve run through [`models/kou_index.py`](models/kou_index.py) at cutoffs
@@ -715,7 +722,7 @@ Add the hot block, $500–1,500, from week 2.
 
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
-| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate; bare 6061 against the commissioning ladder and Sonawane 2021 (§3.1) |
+| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021 (§3.1) |
 | [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a crucible; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
 | [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze and evaporation; whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
