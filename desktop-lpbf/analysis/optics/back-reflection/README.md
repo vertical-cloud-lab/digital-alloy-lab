@@ -24,12 +24,13 @@ A ray trace of the whole beam path, the melt pool, the keyhole, stray light in t
     default, ladders marked toward the axis, and no arming with STA bit 3 set;
   - glass-bead-blasted substrates with a slope criterion;
   - a bare beam tube;
-  - the focus-ladder and head-tilt rules in the fast-track README.
+  - the focus-ladder and head-tilt rules in the fast-track README;
+  - the box's heat budget now counts the reflected light (another 54–95 W averaged over a layer). If all of it
+    heats the box air, the air reaches 44 °C with the fan, 1 K under `ftctl`'s 45 °C hold (an upper bound).
 - **Proposed:**
   - the head tilt, once its sign is checked;
   - thermocouples and a return photodiode;
-  - asking IPG for its core and cladding return limits;
-  - adding the reflected light (another 55–96 W) to the box's heat budget.
+  - asking IPG for its core and cladding return limits.
 - **It corrects §1–§9 in six places:**
   - the melt pool returns up to 29 W into the core when scanned outward, not 0.2–2 W;
   - tilting the slide doesn't help, while the V-coat does;
@@ -833,11 +834,16 @@ Mean watts on each part over the T3 blanks, k 0.58 ([`out/stray.json`](out/stray
   [`optics_bom.py`](../optics_bom.py)). Keep the filter in. The only damage figure found for a silicon camera at 1,070 nm is 0.4 W/cm² for
   0.5 ms ([Westgate 2022](https://doi.org/10.3390/s22072526), a secondary report). No CW figure exists for the
   IMX477.
-- **The box's heat budget leaves out the reflected light.** The fast-track README counts the laser heat the plate
+- **The box's heat budget left out the reflected light.** The fast-track README counted the laser heat the plate
   absorbs: 46–91 W averaged over a layer. The light the plate reflects is absorbed in the box too, about 90 % of it
   from a blasted plate or powder. That adds another **55–96 W averaged over a layer**, most of it on the door, where
-  it warms the door 9–33 K (painted steel sheet, natural convection on both faces, *estimate*). The box's thermal
-  model should take this load before the fan is sized for good.
+  it warms the door 9–33 K (painted steel sheet, natural convection on both faces, *estimate*).
+  [`fast_track.py`](../../../fast-track/fast_track.py) `heat()` now adds it (54–95 W with its unrounded duty). If
+  all of it heated the box air, the air would rise 18–19 K with the fan, to 44 °C: 1 K under `ftctl`'s 45 °C hold
+  between layers and 6 K under the stages' 50 °C rating (61–63 K in still air). That is an upper bound: the door and
+  walls shed part of what they absorb straight to the room, so the real rise lies between it and the 9–14 K
+  (39 °C) without the reflected light. The thermal FEA, the purge CFD and the doser-line budget used 39 °C and were
+  not re-run. Log the box thermocouple in the first builds.
 
 ### 10.6 Ghosts of the window stack
 
@@ -924,7 +930,7 @@ doesn't change the order.
 | 13 | **Ask IPG for the core and cladding return limits,** with the serial number | turns the 1–4 W into a known margin | a message | None | **Proposed** (not sent) |
 | 14 | **A dump or baffle beside the Y mirror** | the pool's 258 W at one point inside the head | unknown (the head's interior isn't drawn) | Needs SCANLAB's interior; the head tilt is cheaper | **Proposed**, after 9 |
 | 15 | **More offset** (lens axis further from the plate) | beyond 30 mm the pool gives under 1 W with rule 2 | a new window stack and tube | Larger scan angles; redesign | **Proposed** only if 9 is ruled out |
-| 16 | **Re-run the box's heat budget** with the reflected light | §10.5: +55–96 W averaged, most on the door | analysis only | None | **Proposed** |
+| 16 | **Re-run the box's heat budget** with the reflected light | §10.5: +54–95 W averaged, most on the door; box air up to 44 °C with the fan, 1 K under `ftctl`'s hold (upper bound) | analysis only | None | **Made** (`fast_track.py` `heat()`; the FEA, CFD and doser line not re-run) |
 
 ### 10.9 Worst cases left (400 W, watts)
 
@@ -1028,7 +1034,8 @@ Also:
   - blasted substrates with a slope criterion;
   - a bare beam tube;
   - the fast-track README's procedure (ladder tilt, head-tilt sign, commissioning), and the same ladder rule in
-    the reliability README and maintenance plan.
+    the reliability README and maintenance plan;
+  - the box's heat budget in `fast_track.py`, with the reflected light added (§10.5).
 - Three Edison runs, fetched and committed.
 
 **Not done**
@@ -1044,7 +1051,8 @@ Also:
   are not published, and nobody has asked IPG yet. CW damage thresholds for the windows, the slide and the f-theta
   lens are not published either.
 - **The head tilt (rank 9), the thermocouples, the photodiode and a head-interior dump were not drawn** into the
-  CAD. They stay proposals, as do the IPG question and the box's heat budget.
+  CAD. They stay proposals, as does the IPG question. The thermal FEA, the purge CFD and the doser-line budget
+  were not re-run with the reflected light's heat (§10.5).
 - **Model limits:**
   - the lens is an ideal f-theta (LINOS's prescription isn't public);
   - the light that misses the mirrors is binned, not traced further inside the head;

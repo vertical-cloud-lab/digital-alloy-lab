@@ -211,6 +211,9 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
     returns up to 150 W, and a melt pool scanned outward returns up to 29 W into the core and 32 W into the
     cladding;
   - the beam tube (MK-10) stays bare inside, because the cover slide's ghost focuses on it;
+  - the light the plate reflects heats the box too: another 54–95 W averaged over a layer, most of it on the door.
+    If all of it heated the box air, the air would reach 44 °C with the fan, 1 K under `ftctl`'s 45 °C hold
+    (`fast_track.py` `heat()`, an upper bound; [§3.5](#35-heat));
   - **worst left** (with the V-coated slide): the melt pool, at 4.65 W into the core and 18 W into the cladding. If
     the pool's surface ripples, the core stays the same within the noise and the cladding can reach 23 W (an
     estimate). Tilting the head 3° the right way, a proposal, brings that to 1.4 W and 6.7 W (1.6 W and 15 W
@@ -421,6 +424,9 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 - **Choose the dwell before the build:** 5.5–11.0 h holding the layers' mean within +10 K with the block at the set
   point, or 4.1–6.2 h with the block 20 K under the plate and the plate's heater off.
 - **Keep the box fan on:** the X-LSM150B runs at 39 °C with it and 71 °C without it, past its 0–50 °C rating.
+  Counting the light the plate reflects (issue 451), the study's lumped box reaches up to 44 °C with the fan (an
+  upper bound, [§3.5](#35-heat)), so log the box thermocouple in the first builds: `ftctl` holds between layers
+  above 45 °C.
 - **Seat the screen pack (MK-27e) fully** when the nozzle is assembled: a 0.2 mm gap over it would pass about a fifth
   of the flow.
 - **Check the gas sheet over the plate at 86 L/min** with an anemometer before the first T3 build. The CFD sets the
@@ -884,6 +890,8 @@ sit on 2 mm PEEK base plates. Its 4 + 4 cartridges need a Mean Well HRP-600-24, 
 | Laser heat absorbed, averaged over a layer (400 W, 30 % of the plate scanned, absorptivity 0.3–0.6) | 46–91 W |
 | Box air rise, still air | 32–46 K, so ~71 °C: **over the stages' 50 °C rating** |
 | Box air rise with a fan blowing on the box | 9–14 K, ~39 °C |
+| The light the plate reflects and the box absorbs, averaged over a layer (issue 451: 89 % of it from a blasted plate, most on the door) | 54–95 W |
+| Box air rise with the fan, if all of that light heats the box air too (upper bound) | 18–19 K, ~44 °C: 1 K under `ftctl`'s 45 °C hold (61–63 K in still air) |
 
 - **Put a fan on the box.** A 120 mm fan on the outside of the box (or a water-cooled deck) keeps the stages in their
   rating. The thermal FEA ([`analysis/out/fea/thermal.md`](analysis/out/fea/thermal.md), CalculiX-checked FE of the
