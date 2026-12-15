@@ -1,0 +1,781 @@
+{
+ "B": {
+  "blocks": {
+   "Laser and cooling": 5041.0,
+   "Scan head, optics, controls": 6992.0,
+   "Chamber, gas, bed, stages": 10465.0,
+   "Safety": 6824.0,
+   "Made parts, stock, tooling": 2092.0,
+   "Argon, powder, shipping, tax": 3432.0
+  },
+  "total": 34847.0,
+  "low": 28166.0,
+  "high": 45387.0,
+  "residual": 1.0
+ },
+ "K": {
+  "blocks": {
+   "Laser and cooling": 4542.0,
+   "Scan head, optics, controls": 6992.0,
+   "Chamber, gas, bed, stages": 10190.0,
+   "Safety": 6824.0,
+   "Made parts, stock, tooling": 2092.0,
+   "Argon, powder, shipping, tax": 3393.0
+  },
+  "total": 34034.0,
+  "low": 27417.0,
+  "high": 44510.0,
+  "residual": 2.0
+ },
+ "C": {
+  "blocks": {
+   "Laser and cooling": 4542.0,
+   "Scan head, optics, controls": 7259.0,
+   "Chamber, gas, bed, stages": 11971.0,
+   "Safety": 6824.0,
+   "Made parts, stock, tooling": 3166.0,
+   "Argon, powder, shipping, tax": 3185.0
+  },
+  "total": 36947.0,
+  "low": 29789.0,
+  "high": 47949.0,
+  "residual": 1.0
+ },
+ "chance": {
+  "B": "53-57 %",
+  "K": "65-88 %",
+  "C": "<1-23 %"
+ },
+ "pushover_B": [
+  [
+   "As picked",
+   34847
+  ],
+  [
+   "Sales tax on everything",
+   36121
+  ],
+  [
+   "Prototyping Lab won't take the CNC batch",
+   36610
+  ],
+  [
+   "Bench test set for the laser's arrival",
+   38347
+  ],
+  [
+   "10 % contingency inside",
+   38332
+  ],
+  [
+   "An owned item fails its check",
+   38502
+  ],
+  [
+   "The used laser is dead on arrival",
+   39363
+  ],
+  [
+   "Field evaluation from the $35,000",
+   40847
+  ],
+  [
+   "Every price at its high end",
+   45387
+  ]
+ ],
+ "lasers": [
+  {
+   "name": "Used YLR-300-AC, as-is",
+   "power": "300 W",
+   "design": 34847,
+   "note": "B; sold as-is"
+  },
+  {
+   "name": "Refurbished YLR-200-SM-EOS + chiller",
+   "power": "200 W",
+   "design": 34034,
+   "note": "K; returns"
+  },
+  {
+   "name": "New YLR-300-AC (estimate)",
+   "power": "300 W",
+   "design": 46500,
+   "note": "11-15 weeks"
+  },
+  {
+   "name": "New SPI QUBE AC 300 (estimate)",
+   "power": "300 W",
+   "design": 50500,
+   "note": "TRUMPF: no price"
+  }
+ ],
+ "K_lines": [
+  {
+   "id": "L1b",
+   "item": "200 W single-mode CW fiber laser (backup to L1)",
+   "mid": 2525.0
+  },
+  {
+   "id": "L10c",
+   "item": "TEYU CW-6000DN chiller for a dedicated 20 A circuit (the circuit is listed apart)",
+   "mid": 2016.5
+  },
+  {
+   "id": "L3",
+   "item": "2-axis scan head, 25 mm aperture, 1064 nm, rated to 1500 W, with optics",
+   "mid": 1323.14
+  },
+  {
+   "id": "C6",
+   "item": "Control cabinet: 24 x 24 x 8 in steel wall-mount enclosure with its back panel, DIN rails, wiring duct, end brackets, feed-through and PE te",
+   "mid": 1250.0
+  },
+  {
+   "id": "E4",
+   "item": "Scan-head frame, 80/20: 30-3030 5.34 m in 16 pieces (rails, cross members, support posts, cross-beams, diagonals, back knee braces), 45-4545",
+   "mid": 1250.0
+  },
+  {
+   "id": "C3",
+   "item": "Pi I/O node: MCC 134 thermocouple HAT, MCC 128 analog HAT, 8 Weidm\u00fcller MOS 5VTTL/24VDC output modules, 8 DIN relays, 16-ch opto input board",
+   "mid": 890.0
+  },
+  {
+   "id": "S1",
+   "item": "Safety relay (Dold LG5925, manual start) with the IDEC station, E-stop, key, reset and stack light (controls run CTL-SAFE-LG5925)",
+   "mid": 876.21
+  },
+  {
+   "id": "E1",
+   "item": "304 stainless NEMA 4X box, 16 x 12 x 8 in, 0.075 in, quarter-turn latch (one more bought: two, moved to the door's front corners), concealed",
+   "mid": 847.12
+  },
+  {
+   "id": "S21",
+   "item": "Sealed powder storage: steel cabinet (double wall, 17 x 17 x 22 in.) and a carton of 34 unlined 1 gal steel cans with lids",
+   "mid": 821.0
+  },
+  {
+   "id": "S19",
+   "item": "Powder spill kit: Class D agent (Met-L-X, 50 lb pail), its sign, a bronze dustpan, two horsehair brushes, three 5 gal steel pails (dry sand,",
+   "mid": 795.91
+  },
+  {
+   "id": "B1",
+   "item": "Workbench: 72 x 36 in., 1-3/4 in. maple butcher-block top, 2 in. square 14 ga bolted legs adjustable 30 to 42 in. in 2 in. steps (set at 36 ",
+   "mid": 769.0
+  },
+  {
+   "id": "S23",
+   "item": "O2 monitor bump-test kit: 17.0 % O2 cylinder, regulator and test hood (for S4)",
+   "mid": 670.0
+  },
+  {
+   "id": "G5",
+   "item": "Trace O2 analyzer: Delta F FA31110A, used, as-is (controls run CTL-O2-TRACE-DELTAF-USED)",
+   "mid": 665.82
+  },
+  {
+   "id": "H2b",
+   "item": "Heater control for FT-1 and FT-1V: as H2, with a 600 W 24 V supply (Mean Well HRP-600-24, 27 A, PFC) for the T3 bed's 8 cartridges or the \u00d84",
+   "mid": 653.38
+  },
+  {
+   "id": "S2",
+   "item": "Laser safety glasses, Universal frame (fits over prescription glasses): OD 7+ and EN 207 D LB6 at >950-1080 nm, 59 % VLT",
+   "mid": 652.41
+  },
+  {
+   "id": "G6",
+   "item": "Percent-range O2 transmitter on the exhaust (4-20 mA): the trace analyzer stops at 10,000 ppm",
+   "mid": 608.25
+  },
+  {
+   "id": "L9",
+   "item": "Calorimetric power check: 1 kW water-cooled beam dump, flowmeter, a thermocouple tee in each line, 2 banjos on 3 mm spacers and M8 x 1.25 x ",
+   "mid": 601.0
+  },
+  {
+   "id": "G10",
+   "item": "Gas panel hardware: 1/4 in. 6061 plate on two angles and valve brackets (made), three SS-600-3 tees, male connectors and an SS-400-R-6 on th",
+   "mid": 600.0
+  },
+  {
+   "id": "S4",
+   "item": "Room O2 monitor: Macurco OX-6 fixed monitor (relays and 4-20 mA), its relay closing the argon supply valve (controls run CTL-O2-ROOM-OX6)",
+   "mid": 571.9
+  },
+  {
+   "id": "G7",
+   "item": "3 x 24 VDC NC solenoid valves (argon low flow in dwells, slow vent, trace-cell isolation) + a needle valve",
+   "mid": 552.0
+  },
+  {
+   "id": "C1",
+   "item": "Refurbished tower PC with a free full-height PCIe slot (Dell OptiPlex 7060 Tower, two x16 slots); high end with Windows 11 Pro",
+   "mid": 507.5
+  },
+  {
+   "id": "PS-S",
+   "item": "BYU-built piston stage: SFU1204 ball screw with BK10/BF10 supports, two MGN12H rails, NEMA 17 with a 5:1 gearbox, coupler, Trinamic driver w",
+   "mid": 504.85
+  },
+  {
+   "id": "F1",
+   "item": "6061 deck plate, well block, plates, rod tube, seals, fasteners",
+   "mid": 475.0
+  },
+  {
+   "id": "G3",
+   "item": "Solenoid valve, bulkheads, 1/4 in. tube and fittings, slot nozzle, exhaust check valve",
+   "mid": 405.0
+  },
+  {
+   "id": "L5b",
+   "item": "Scan controller card, RTC4 PCIe (drives XY2-100 heads natively)",
+   "mid": 400.0
+  },
+  {
+   "id": "G8",
+   "item": "Sample pump for the trace analyzer, if the box's +5-10 mbar can't push 0.1-1.5 psig through it",
+   "mid": 395.5
+  },
+  {
+   "id": "L8",
+   "item": "Chamber window: 50.8 mm fused silica, 1064 nm V-coat, plus two cover slides",
+   "mid": 395.0
+  },
+  {
+   "id": "S18",
+   "item": "Non-sparking powder tools: scoop 3 x 8 in. and stiff spatula, aluminum bronze",
+   "mid": 387.35
+  },
+  {
+   "id": "RC-B",
+   "item": "BYU-built recoater stage, belt drive: MGN12H rail and block, NEMA 17 stepper, GT2 belt, pulleys and idler, Trinamic driver with stall detect",
+   "mid": 272.37
+  },
+  {
+   "id": "B9",
+   "item": "Cabinet stand and table base plates: 4 x 1/2 in. 6061-T651, 129 x 90 (cut, countersunk, tapped; the back upright's corner chamfered 25 mm, t",
+   "mid": 270.0
+  },
+  {
+   "id": "L4",
+   "item": "f-theta lens, f = 254 mm, 1064 nm",
+   "mid": 270.0
+  },
+  {
+   "id": "S15",
+   "item": "Flame-resistant lab coat, Bulwark KNL2 (Nomex IIIA, NFPA 2112, EN 1149-5 antistatic)",
+   "mid": 259.9
+  },
+  {
+   "id": "S26",
+   "item": "Lockout/tagout: electrical kit (3 keyed-alike padlocks, hasps, 12 tags, breaker lockouts) and two plug lockouts (the laser's and the machine",
+   "mid": 255.0
+  },
+  {
+   "id": "C6b",
+   "item": "Cabinet fixes (#408): a braced table under the cabinet (two 30 mm T-slot front legs, a cross-bar the cabinet's bottom bolts to, two side rai",
+   "mid": 250.0
+  },
+  {
+   "id": "S17",
+   "item": "Grounding and bonding: a retracting 10 ft cable with two FM-approved clamps (powder container to frame) and two 10 ft grounding wires (frame",
+   "mid": 222.12
+  },
+  {
+   "id": "B10",
+   "item": "Base-frame knee braces: 8 x 80/20 30-2565 45 degree supports, two at each support post, each with 2 M8 x 16 SHCS, washers and 13025 T-nuts",
+   "mid": 217.84
+  },
+  {
+   "id": "L12",
+   "item": "Process fiber supports: 80/20 30-3030 mast, boom and drop on the bench right of the laser, cushioned loop clamps on the riser (3) and the hi",
+   "mid": 200.0
+  },
+  {
+   "id": "G2",
+   "item": "Argon cylinder rental and first fill (UHP, size 300)",
+   "mid": 200.0
+  },
+  {
+   "id": "GZD40",
+   "item": "\u00d840 slot nozzle to the gas run's recipe: laser-cut 5052 stack (MK-11a redrawn), 55 x 5 mm slot with the deck as its floor, exit 15 mm before",
+   "mid": 190.22
+  },
+  {
+   "id": "B5",
+   "item": "Fiber mast base and wall tie: a 1/2 in. 6061-T651 plate 152 x 145 (cut and tapped) through-bolted to the bench top (4 x M8 x 80), 2 more 30-",
+   "mid": 190.0
+  },
+  {
+   "id": "G4",
+   "item": "Exhaust HEPA housing and element",
+   "mid": 180.94
+  },
+  {
+   "id": "B2",
+   "item": "Front-post foot plates: 2 x 5/8 in. 6061-T651, 150 x 130 (cut, countersunk for the M12 flat head, 4 x M6 tapped), 8 x M8 x 80 class 8.8 hex ",
+   "mid": 145.0
+  },
+  {
+   "id": "S5",
+   "item": "IDEM INCH-3-223001 tongue switches with keys (2) (controls run CTL-ILK-INCH, less S6's bimetal switches priced apart)",
+   "mid": 137.44
+  },
+  {
+   "id": "G9",
+   "item": "Purge diffuser low on one wall and a vent with a ball valve through the top of the door (2 bulkheads)",
+   "mid": 135.0
+  },
+  {
+   "id": "S22",
+   "item": "Argon cylinder restraint: two-cylinder wall brackets with a strap per cylinder (two, at 1/3 and 2/3 height)",
+   "mid": 134.0
+  },
+  {
+   "id": "E6",
+   "item": "Door hold-down and relief: two toggle clamps on the box's front wall near the door's front corners (if the delivered door's return is under ",
+   "mid": 130.0
+  },
+  {
+   "id": "H3",
+   "item": "Thermocouples (type K, 3), IP68 cable glands (6), high-temperature wire",
+   "mid": 125.0
+  },
+  {
+   "id": "S28",
+   "item": "Eyewash: self-contained gravity station, 15 min flow, ANSI Z358.1, outside the powder enclosure",
+   "mid": 125.0
+  },
+  {
+   "id": "GB1",
+   "item": "Glove bag, 2 hands: Sigma-Aldrich AtmosBag Z530212 (39 x 48 x 15 in, 280 L, zipper lock); high: Z106089 (520 L, tape seal)",
+   "mid": 123.5
+  },
+  {
+   "id": "C5b",
+   "item": "Mean Well SDR-240-24 (24 V 10 A DIN) and a DDR-30G-12 converter",
+   "mid": 121.7
+  },
+  {
+   "id": "C2",
+   "item": "Raspberry Pi 5, SD card, Winford DIN plate and a DIN 5 V supply (the Pi I/O node's computer)",
+   "mid": 120.0
+  },
+  {
+   "id": "B6",
+   "item": "Argon stand anchoring: 4 x Simpson Titen HD THD37400H (3/8 x 4 in., 3-1/4 in. embedment; the stand's 0.406 in. base holes drilled out to 1/2",
+   "mid": 120.0
+  },
+  {
+   "id": "B7",
+   "item": "Bench floor anchors: 4 anchor clips (3 x 3 x 3/8 in. A36 angle, 2-1/2 in. wide, a 1/2 in. hole and a 13/32 x 1 in. slot), 4 x 3/8-16 x 4 in.",
+   "mid": 115.0
+  },
+  {
+   "id": "S27",
+   "item": "First aid: ANSI Z308.1 Class B kit (metal case) and a burn kit",
+   "mid": 105.5
+  },
+  {
+   "id": "L6",
+   "item": "+-15 V supply for the scan head",
+   "mid": 105.0
+  },
+  {
+   "id": "L7",
+   "item": "XY2-100 cable, RTC4 laser-connector breakout and DB25 cable to the laser",
+   "mid": 100.0
+  },
+  {
+   "id": "H4",
+   "item": "Thermal break and wiper: Macor standoffs, radiation shield, fibreglass rope for the plate edge",
+   "mid": 100.0
+  },
+  {
+   "id": "CYLW",
+   "item": "Cylinder wall bracket and chain (one cylinder)",
+   "mid": 65.0
+  },
+  {
+   "id": "E7",
+   "item": "120 mm box fan: ebm-papst 4414 F (24 VDC, 7.4 W, 170 m3/h) with an LZ30-4 finger guard and a bent 2 mm 5052 bracket (this model)",
+   "mid": 64.35
+  },
+  {
+   "id": "L11",
+   "item": "Water-flow switch for the scan head's aperture cooling (COOLING_FAULT input)",
+   "mid": 60.0
+  },
+  {
+   "id": "B4",
+   "item": "Laser chocks: 6061 angle, 80 long, 2 mm off the chassis: 4 x 2 x 2 x 1/4 in. and 2 x 1 x 1 x 1/8 in., with 8 x 1/4-20 x 3/4 and 4 x #10-24 x",
+   "mid": 60.0
+  },
+  {
+   "id": "S24",
+   "item": "Heat: heat-resistant gloves (Showa 8814, to 500 F; 2 pairs) and WARNING HOT SURFACE labels (pack of 5)",
+   "mid": 56.03
+  },
+  {
+   "id": "M4",
+   "item": "FT-0 spreader bar: 48 x 12 x 30 mm, ground edge, cut from 1/2 x 1-1/4 in. ground flat stock, with shims",
+   "mid": 55.0
+  },
+  {
+   "id": "M3",
+   "item": "Moving hopper's bought parts: QFF-130DHVZ-12290 vibration motor, 4 x 3/32 in. blind rivets, silicone cord for the blade, two 304 ties, the h",
+   "mid": 55.0
+  },
+  {
+   "id": "H1",
+   "item": "Generic 24 V 50 W \u00d86 x 20 mm cartridge heaters (6), bought with spares",
+   "mid": 40.5
+  },
+  {
+   "id": "S11",
+   "item": "Posted procedures and authorized-user list: two-pocket acrylic wall holder for letter sheets, by the NOTICE sign",
+   "mid": 40.0
+  },
+  {
+   "id": "S25",
+   "item": "Laser warning labels for the machine: Class 4 DANGER label and 'when open' labels on the lid and beam tube (ANSI Z535.4)",
+   "mid": 40.0
+  },
+  {
+   "id": "JB1",
+   "item": "Junction box outside the enclosure for the recoater's M8 cordset: an M8 male socket for the X-USBDC, 48 V onto the cordset's pins (in place ",
+   "mid": 35.0
+  },
+  {
+   "id": "S16",
+   "item": "Nitrile gloves, powder-free, 6 mil, blue (carton)",
+   "mid": 34.0
+  },
+  {
+   "id": "C4",
+   "item": "K3, K4: 24 VDC signal relays (RTC /STOP from the safety chain; argon cut by the room monitor)",
+   "mid": 33.22
+  },
+  {
+   "id": "S6",
+   "item": "Bimetal NC temperature switches, ~75 C (4): stray-beam backstop on the beam tube and window ring",
+   "mid": 32.44
+  },
+  {
+   "id": "S10",
+   "item": "NOTICE sign (ANSI Z535, 10 x 14 in.) at the strip doors: a Class 1 laser system with an embedded Class 4 laser; service by authorized users ",
+   "mid": 29.92
+  },
+  {
+   "id": "E8",
+   "item": "Dump water-line glands: 2 x M25 x 1.5 IP68 nylon cable glands (13-18 mm clamping) in the box's right wall, and 2 M25 blanking plugs for FT-0",
+   "mid": 27.5
+  },
+  {
+   "id": "FIT1",
+   "item": "Monitoring, fit now: three spare M16/M20 IP68 cable glands with blanking plugs in the box wall (AE, photodiode, MON6 thermocouples)",
+   "mid": 27.5
+  },
+  {
+   "id": "B8",
+   "item": "Threaded inserts for the maple top: E-Z Lok E-Z Knife 400-4 (1/4-20, brass, 25-pack), and a pack for #10-24",
+   "mid": 25.0
+  },
+  {
+   "id": "B3",
+   "item": "Base-frame hold-downs: 6 x M6 x 60 SHCS up through the bench top, fender washers, into 6 x 80/20 13117 T-nuts in the base rails' bottom slot",
+   "mid": 22.5
+  },
+  {
+   "id": "G10d",
+   "item": "FT-0's and FT-1V's panel inlet adapter: CGA 032 (5/8-18 female) x 1/4 FNPT, for the 10 ft hose that ships with the 78595A5 (G1; its nuts are",
+   "mid": 9.0
+  },
+  {
+   "id": "G1",
+   "item": "Argon regulator / flowmeter (0-70 scfh)",
+   "mid": 0.0
+  },
+  {
+   "id": "S3",
+   "item": "Class D extinguisher",
+   "mid": 0.0
+  },
+  {
+   "id": "S13",
+   "item": "Half-facepiece respirator, 3M 6502QL (medium; size at the fit test)",
+   "mid": 0.0
+  },
+  {
+   "id": "S14",
+   "item": "P100 particulate filters, 3M 2091, 2 per pack",
+   "mid": 0.0
+  },
+  {
+   "id": "S20",
+   "item": "Vacuum listed for combustible metal dust (Class II Div 1 Group E, NFPA 484): the room's air-powered vacuum, if its nameplate says so",
+   "mid": 0.0
+  }
+ ],
+ "K_lines_stats": {
+  "bought": 77,
+  "owned": 5,
+  "top10": 12595,
+  "top10_share": 0.37,
+  "under500": 55
+ },
+ "fea_scatter": [
+  {
+   "material": "6061-T6",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.15,
+   "eps": 0.9,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 45.1,
+   "arm_max_C": 46.6,
+   "bracket_mean_C": 39.7,
+   "bracket_max_C": 43.0,
+   "HDT045": null,
+   "Tg": null
+  },
+  {
+   "material": "6061-T6, eps 0.1",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.15,
+   "eps": 0.1,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 45.5,
+   "arm_max_C": 47.0,
+   "bracket_mean_C": 39.8,
+   "bracket_max_C": 43.3,
+   "HDT045": null,
+   "Tg": null
+  },
+  {
+   "material": "PPS-CF (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.9,
+   "eps": 0.9,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 99.5,
+   "arm_max_C": 132.6,
+   "bracket_mean_C": 75.6,
+   "bracket_max_C": 121.0,
+   "HDT045": 264,
+   "Tg": 100
+  },
+  {
+   "material": "PPA-CF (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.9,
+   "eps": 0.9,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 99.5,
+   "arm_max_C": 132.6,
+   "bracket_mean_C": 75.6,
+   "bracket_max_C": 121.0,
+   "HDT045": 227,
+   "Tg": 85
+  },
+  {
+   "material": "PPS-CF, Al tape (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.12,
+   "eps": 0.05,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 59.8,
+   "arm_max_C": 69.8,
+   "bracket_mean_C": 46.9,
+   "bracket_max_C": 57.2,
+   "HDT045": 264,
+   "Tg": 100
+  },
+  {
+   "material": "PPS-CF, white coat (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.2,
+   "eps": 0.9,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 59.7,
+   "arm_max_C": 70.1,
+   "bracket_mean_C": 47.4,
+   "bracket_max_C": 59.1,
+   "HDT045": 264,
+   "Tg": 100
+  },
+  {
+   "material": "PPS-CF, fouled coat (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.5,
+   "eps": 0.9,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 77.6,
+   "arm_max_C": 95.3,
+   "bracket_mean_C": 60.0,
+   "bracket_max_C": 87.1,
+   "HDT045": 264,
+   "Tg": 100
+  },
+  {
+   "material": "PPA-CF, Al tape (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.12,
+   "eps": 0.05,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 59.8,
+   "arm_max_C": 69.8,
+   "bracket_mean_C": 46.9,
+   "bracket_max_C": 57.2,
+   "HDT045": 227,
+   "Tg": 85
+  },
+  {
+   "material": "PPA-CF, white coat (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.2,
+   "eps": 0.9,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 59.7,
+   "arm_max_C": 70.1,
+   "bracket_mean_C": 47.4,
+   "bracket_max_C": 59.1,
+   "HDT045": 227,
+   "Tg": 85
+  },
+  {
+   "material": "PPA-CF, fouled coat (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.5,
+   "eps": 0.9,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 77.6,
+   "arm_max_C": 95.3,
+   "bracket_mean_C": 60.0,
+   "bracket_max_C": 87.1,
+   "HDT045": 227,
+   "Tg": 85
+  },
+  {
+   "material": "PC, white coat (FDM)",
+   "A": 0.3,
+   "duty": 0.83,
+   "alpha": 0.2,
+   "eps": 0.9,
+   "flux_mean_W_m2": 983.0,
+   "arm_mean_C": 59.4,
+   "arm_max_C": 70.3,
+   "bracket_mean_C": 47.5,
+   "bracket_max_C": 60.1,
+   "HDT045": 112,
+   "Tg": 145
+  }
+ ],
+ "fea_recoater": [
+  {
+   "material": "6061-T6",
+   "T_C": 45.1,
+   "E_xy_at_T_MPa": 68251.0,
+   "sag_full_um": -32.91,
+   "rise_as_hopper_empties_um": 19.15,
+   "creep_drift_10h_um": 0.0,
+   "drag_x_um_per_N": 14.99,
+   "drag_z_um_per_N": -1.513,
+   "lift_z_um_per_N": 10.39,
+   "f1_Hz": 78.0,
+   "f2_Hz": 95.0
+  },
+  {
+   "material": "PPS-CF (FDM)",
+   "T_C": 99.5,
+   "E_xy_at_T_MPa": 5004.0,
+   "sag_full_um": -505.99,
+   "rise_as_hopper_empties_um": 296.58,
+   "creep_drift_10h_um": -126.5,
+   "drag_x_um_per_N": 359.34,
+   "drag_z_um_per_N": -29.627,
+   "lift_z_um_per_N": 161.81,
+   "f1_Hz": 18.0,
+   "f2_Hz": 20.0
+  },
+  {
+   "material": "PPS-CF, Al tape (FDM)",
+   "T_C": 59.8,
+   "E_xy_at_T_MPa": 7793.0,
+   "sag_full_um": -324.96,
+   "rise_as_hopper_empties_um": 190.47,
+   "creep_drift_10h_um": -81.24,
+   "drag_x_um_per_N": 230.89,
+   "drag_z_um_per_N": -19.05,
+   "lift_z_um_per_N": 103.92,
+   "f1_Hz": 23.0,
+   "f2_Hz": 25.0
+  },
+  {
+   "material": "PPS-CF, white coat (FDM)",
+   "T_C": 59.7,
+   "E_xy_at_T_MPa": 7794.0,
+   "sag_full_um": -324.91,
+   "rise_as_hopper_empties_um": 190.44,
+   "creep_drift_10h_um": -81.23,
+   "drag_x_um_per_N": 230.85,
+   "drag_z_um_per_N": -19.047,
+   "lift_z_um_per_N": 103.91,
+   "f1_Hz": 23.0,
+   "f2_Hz": 25.0
+  },
+  {
+   "material": "PPA-CF (FDM)",
+   "T_C": 99.5,
+   "E_xy_at_T_MPa": 5369.0,
+   "sag_full_um": -467.42,
+   "rise_as_hopper_empties_um": 273.99,
+   "creep_drift_10h_um": -155.81,
+   "drag_x_um_per_N": 324.58,
+   "drag_z_um_per_N": -26.992,
+   "lift_z_um_per_N": 149.42,
+   "f1_Hz": 19.0,
+   "f2_Hz": 21.0
+  },
+  {
+   "material": "PPA-CF, Al tape (FDM)",
+   "T_C": 59.8,
+   "E_xy_at_T_MPa": 10626.0,
+   "sag_full_um": -236.28,
+   "rise_as_hopper_empties_um": 138.5,
+   "creep_drift_10h_um": -78.76,
+   "drag_x_um_per_N": 164.21,
+   "drag_z_um_per_N": -13.675,
+   "lift_z_um_per_N": 75.54,
+   "f1_Hz": 27.0,
+   "f2_Hz": 29.0
+  },
+  {
+   "material": "PC, white coat (FDM)",
+   "T_C": 59.4,
+   "E_xy_at_T_MPa": 2006.0,
+   "sag_full_um": -1144.25,
+   "rise_as_hopper_empties_um": 670.94,
+   "creep_drift_10h_um": -201.93,
+   "drag_x_um_per_N": 612.17,
+   "drag_z_um_per_N": -56.815,
+   "lift_z_um_per_N": 364.35,
+   "f1_Hz": 13.0,
+   "f2_Hz": 15.0
+  }
+ ]
+}

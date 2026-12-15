@@ -1,0 +1,783 @@
+1
+00:00:00,500 --> 00:00:04,090
+Our lab is building a small laser
+powder-bed fusion machine at BYU,
+
+2
+00:00:04,140 --> 00:00:07,820
+to print test pieces in an aluminum alloy.
+
+3
+00:00:07,870 --> 00:00:10,410
+The budget is thirty-five
+thousand dollars,
+
+4
+00:00:10,460 --> 00:00:12,470
+and here we count only what we buy:
+
+5
+00:00:12,520 --> 00:00:16,470
+parts, materials, outside
+work, tax and shipping.
+
+6
+00:00:16,520 --> 00:00:19,170
+Student time and shop time aren't counted.
+
+7
+00:00:19,220 --> 00:00:24,250
+We'll go through three designs, the laser
+choices and the calls that are still open.
+
+8
+00:00:24,300 --> 00:00:26,390
+Along the way we'll ask
+seven numbered questions.
+
+9
+00:00:26,440 --> 00:00:32,430
+If you know lasers, powder-bed fusion,
+machining or high-temperature plastics,
+
+10
+00:00:32,480 --> 00:00:36,244
+please answer in a comment that
+starts with the question's number.
+
+11
+00:00:36,794 --> 00:00:39,434
+Here is where the money goes in design K.
+
+12
+00:00:39,484 --> 00:00:42,124
+B and C split it much the same way.
+
+13
+00:00:42,174 --> 00:00:45,764
+The chamber, gas and bed,
+the scan head and controls,
+
+14
+00:00:45,814 --> 00:00:48,864
+and the laser and its
+cooling are the big blocks.
+
+15
+00:00:48,914 --> 00:00:52,204
+Safety equipment is a fixed
+block that we never trade away.
+
+16
+00:00:52,254 --> 00:00:53,564
+Made parts are a thin slice,
+
+17
+00:00:53,614 --> 00:00:57,394
+because students and the
+prototyping lab make most of them,
+
+18
+00:00:57,444 --> 00:01:00,574
+so only the stock and
+the outside work count.
+
+19
+00:01:00,624 --> 00:01:02,624
+Facility work, like circuits,
+
+20
+00:01:02,674 --> 00:01:07,503
+the exhaust run and the field
+evaluation, is kept out of these totals.
+
+21
+00:01:08,053 --> 00:01:10,613
+And here is K's bill, line by line:
+
+22
+00:01:10,663 --> 00:01:14,823
+seventy-seven things to buy, plus
+the five the lab already owns.
+
+23
+00:01:14,873 --> 00:01:19,283
+The refurbished laser is the largest line,
+at about twenty-five hundred dollars,
+
+24
+00:01:19,333 --> 00:01:21,043
+then the chiller, the scan head,
+
+25
+00:01:21,093 --> 00:01:24,473
+the control cabinet and the
+frame that holds the scan head.
+
+26
+00:01:24,523 --> 00:01:26,853
+No single line decides the budget.
+
+27
+00:01:26,903 --> 00:01:29,643
+The ten largest add up to
+just over a third of it,
+
+28
+00:01:29,693 --> 00:01:33,414
+and fifty-five lines cost under
+five hundred dollars each.
+
+29
+00:01:33,964 --> 00:01:36,984
+Each dot is a design that
+passes our safety gate.
+
+30
+00:01:37,034 --> 00:01:40,514
+Higher means more function, and
+further right means more money.
+
+31
+00:01:40,564 --> 00:01:42,294
+Under thirty-five thousand dollars,
+
+32
+00:01:42,344 --> 00:01:45,214
+nothing prints the
+standard E8 tensile bars.
+
+33
+00:01:45,264 --> 00:01:49,614
+The best design under the line, B,
+prints forty-millimeter coupons.
+
+34
+00:01:49,664 --> 00:01:52,684
+K is the knee, the best
+balance under the line.
+
+35
+00:01:52,734 --> 00:01:56,274
+C is the cheapest design
+that also prints E8 bars,
+
+36
+00:01:56,324 --> 00:01:59,175
+and it sits about two
+thousand dollars over.
+
+37
+00:01:59,725 --> 00:02:02,125
+Design B expects about
+thirty-five thousand dollars,
+
+38
+00:02:02,175 --> 00:02:07,385
+a hundred and fifty under the line, so
+its odds of staying under are about even.
+
+39
+00:02:07,435 --> 00:02:11,375
+Its big saving is a used
+three-hundred-watt IPG laser,
+
+40
+00:02:11,425 --> 00:02:14,775
+imported as-is for about
+forty-five hundred dollars.
+
+41
+00:02:14,825 --> 00:02:18,935
+If the import fees pass about
+four hundred dollars, B is over.
+
+42
+00:02:18,985 --> 00:02:22,605
+And we estimate a one-in-four
+chance that the laser arrives dead,
+
+43
+00:02:22,655 --> 00:02:24,702
+which would lose its whole price.
+
+44
+00:02:25,252 --> 00:02:28,642
+Design K expects about
+thirty-four thousand dollars,
+
+45
+00:02:28,692 --> 00:02:32,112
+with a sixty-five to eighty-eight
+percent chance of fitting.
+
+46
+00:02:32,162 --> 00:02:37,092
+It uses a refurbished two-hundred-watt
+IPG laser that needs a water chiller,
+
+47
+00:02:37,142 --> 00:02:39,312
+and its seller takes returns.
+
+48
+00:02:39,362 --> 00:02:42,442
+Two hundred watts builds more
+slowly than three hundred,
+
+49
+00:02:42,492 --> 00:02:46,751
+but if this laser arrives
+dead, we lose time, not money.
+
+50
+00:02:47,301 --> 00:02:51,101
+Design C builds both beds:
+forty-millimeter coupons first,
+
+51
+00:02:51,151 --> 00:02:53,861
+then the T3 bed with three E8 bars.
+
+52
+00:02:53,911 --> 00:02:56,341
+It expects about thirty-seven
+thousand dollars,
+
+53
+00:02:56,391 --> 00:02:58,881
+and its chance of fitting
+is under one in four.
+
+54
+00:02:58,931 --> 00:03:02,931
+With no sales tax at all, it's
+still about thirty-six thousand.
+
+55
+00:03:02,981 --> 00:03:04,831
+It gets to about thirty-four
+and a half thousand
+
+56
+00:03:04,881 --> 00:03:08,831
+only if the lab also frees up
+a workbench and a computer.
+
+57
+00:03:08,881 --> 00:03:13,515
+Its chiller, its larger window and
+its forty-millimeter stage can't go.
+
+58
+00:03:14,065 --> 00:03:18,725
+These are the laser options, as the
+cheapest whole design with each one.
+
+59
+00:03:18,775 --> 00:03:22,695
+The used three-hundred-watt unit
+is the cheapest way to full power,
+
+60
+00:03:22,745 --> 00:03:24,505
+but it's sold as-is.
+
+61
+00:03:24,555 --> 00:03:27,235
+The refurbished two-hundred-watt
+unit comes with returns
+
+62
+00:03:27,285 --> 00:03:30,695
+and needs a chiller of
+about two thousand dollars.
+
+63
+00:03:30,745 --> 00:03:36,295
+A new IPG YLR three hundred is about
+sixteen thousand dollars by our estimate,
+
+64
+00:03:36,345 --> 00:03:38,545
+and eleven to fifteen weeks away.
+
+65
+00:03:38,595 --> 00:03:42,015
+With it, the cheapest design is
+about forty-six and a half thousand.
+
+66
+00:03:42,065 --> 00:03:48,305
+A new SPI three-hundred-watt laser, at
+about nineteen thousand by our estimate,
+
+67
+00:03:48,355 --> 00:03:50,715
+puts it near fifty and a half thousand.
+
+68
+00:03:50,765 --> 00:03:53,414
+Trumpf's equivalent lists no price.
+
+69
+00:03:53,965 --> 00:03:55,145
+Question one.
+
+70
+00:03:55,195 --> 00:03:59,345
+Which of these lasers would you pick for
+a first machine on this budget, and why?
+
+71
+00:04:02,313 --> 00:04:06,003
+The as-is unit was made in 2020
+and is listed as power-on tested,
+
+72
+00:04:06,053 --> 00:04:08,693
+but not functionally tested.
+
+73
+00:04:08,743 --> 00:04:11,563
+Its photos show a fiber
+interlock error on the display,
+
+74
+00:04:11,613 --> 00:04:15,203
+and a mains cord with
+bare wires and no plug.
+
+75
+00:04:15,253 --> 00:04:19,613
+Those may be harmless, or the interlock
+may mean a damaged delivery fiber.
+
+76
+00:04:19,663 --> 00:04:25,220
+If it fails, B's purchases rise to about
+thirty-nine and a half thousand dollars.
+
+77
+00:04:25,770 --> 00:04:26,830
+Question two.
+
+78
+00:04:26,880 --> 00:04:29,100
+Would you risk the as-is import?
+
+79
+00:04:29,150 --> 00:04:32,990
+What would you ask the seller, or test
+when it arrives, before you trusted it?
+
+80
+00:04:35,867 --> 00:04:40,877
+The forty-millimeter bed prints small
+coupons, for density and microstructure.
+
+81
+00:04:40,927 --> 00:04:44,957
+The T3 bed prints three sub-size
+E8 tensile bars at once,
+
+82
+00:04:45,007 --> 00:04:47,087
+which is what tensile data needs.
+
+83
+00:04:47,137 --> 00:04:52,207
+Design C, which adds it, expects about
+three thousand dollars more than K.
+
+84
+00:04:52,257 --> 00:04:55,877
+The T3 bed needs a bore cut by wire EDM,
+
+85
+00:04:55,927 --> 00:04:58,881
+a hundred-millimeter
+window and its own hopper.
+
+86
+00:04:59,431 --> 00:05:00,671
+Question three.
+
+87
+00:05:00,721 --> 00:05:04,461
+Would you print forty-millimeter
+coupons first and add E8 bars later,
+
+88
+00:05:04,511 --> 00:05:07,491
+or build for E8 bars from the start?
+
+89
+00:05:10,510 --> 00:05:14,090
+Five things the lab already
+owns count at zero dollars,
+
+90
+00:05:14,140 --> 00:05:16,330
+and three of them need a check first.
+
+91
+00:05:16,380 --> 00:05:20,230
+The explosion-proof vacuum saves
+about three thousand dollars,
+
+92
+00:05:20,280 --> 00:05:22,770
+but only if its nameplate shows Class two,
+
+93
+00:05:22,820 --> 00:05:28,150
+Division one, Group E, and the maker
+approves aluminum alloy powder in writing.
+
+94
+00:05:28,200 --> 00:05:31,390
+Each operator needs a fit
+test on the respirators,
+
+95
+00:05:31,440 --> 00:05:35,420
+and the spare argon regulator
+needs the right fitting and range.
+
+96
+00:05:35,470 --> 00:05:40,601
+If one check fails, B rises to about
+thirty-eight and a half thousand dollars.
+
+97
+00:05:41,151 --> 00:05:45,741
+Most made pieces are cut at BYU,
+so only their stock counts.
+
+98
+00:05:45,791 --> 00:05:50,981
+For design C, students make nine on the
+prototyping lab's manual mill and lathe,
+
+99
+00:05:51,031 --> 00:05:54,171
+and the lab's assistants
+cut nine on its CNC.
+
+100
+00:05:54,221 --> 00:05:58,721
+Three go outside, because no BYU
+shop does honing or lapping:
+
+101
+00:05:58,771 --> 00:06:03,301
+the window seat, the forty-millimeter
+well block and the rod-seal gland.
+
+102
+00:06:03,351 --> 00:06:08,071
+Twenty-seven flat pieces go to laser
+cutters, for about a thousand dollars.
+
+103
+00:06:08,121 --> 00:06:11,301
+And building the recoater
+and piston stages at BYU,
+
+104
+00:06:11,351 --> 00:06:15,487
+instead of buying them, saves
+about four and a half thousand.
+
+105
+00:06:16,037 --> 00:06:17,217
+Question four.
+
+106
+00:06:17,267 --> 00:06:20,597
+Which of these would you make,
+buy or send out differently?
+
+107
+00:06:20,647 --> 00:06:23,377
+Is there a cheaper way to get
+the honed and lapped parts?
+
+108
+00:06:26,475 --> 00:06:30,435
+Here is a section through the fast-track
+design that all three build on,
+
+109
+00:06:30,485 --> 00:06:34,065
+drawn with the T3 bed
+and with bought stages.
+
+110
+00:06:34,115 --> 00:06:36,235
+The beam comes down through the window,
+
+111
+00:06:36,285 --> 00:06:40,995
+the blade spreads powder from the hopper,
+and the piston stage sits under the box.
+
+112
+00:06:41,045 --> 00:06:44,955
+K keeps the box and the hopper,
+takes the forty-millimeter bed,
+
+113
+00:06:45,005 --> 00:06:48,795
+and swaps both bought stages
+for ones built at BYU:
+
+114
+00:06:48,845 --> 00:06:53,745
+a belt-driven recoater on a small linear
+rail, and a ball-screw piston stage.
+
+115
+00:06:53,795 --> 00:06:57,305
+They were checked against the loads
+from our earlier simulations,
+
+116
+00:06:57,355 --> 00:07:01,088
+but neither has been drawn
+in CAD or built yet.
+
+117
+00:07:01,639 --> 00:07:02,849
+Question five.
+
+118
+00:07:02,899 --> 00:07:05,299
+What do you think would go
+wrong first in design K?
+
+119
+00:07:08,259 --> 00:07:13,329
+We looked again at printing parts for
+inside the box on the lab's Bambu H2D.
+
+120
+00:07:13,379 --> 00:07:18,399
+It reaches three hundred fifty degrees at
+the nozzle and sixty-five in its chamber.
+
+121
+00:07:18,449 --> 00:07:22,959
+That covers polycarbonate
+and the PPA and PPS grades,
+
+122
+00:07:23,009 --> 00:07:26,909
+though Bambu's PPS carbon fiber
+would like a warmer chamber.
+
+123
+00:07:26,959 --> 00:07:31,989
+The PEI, PEKK and PPSU grades
+we found want a hotter nozzle
+
+124
+00:07:32,039 --> 00:07:34,139
+or a much hotter chamber.
+
+125
+00:07:34,189 --> 00:07:35,949
+At best a couple sit right at its limits,
+
+126
+00:07:35,999 --> 00:07:40,649
+and we found no report of
+anyone printing them on an H2D.
+
+127
+00:07:40,699 --> 00:07:43,759
+One glass-filled PPS, once annealed,
+
+128
+00:07:43,809 --> 00:07:46,229
+holds a light load past
+two hundred degrees,
+
+129
+00:07:46,279 --> 00:07:48,611
+so it's on our list of test coupons.
+
+130
+00:07:49,161 --> 00:07:53,351
+In our simulation, a black
+PPS carbon fiber recoater arm
+
+131
+00:07:53,401 --> 00:07:56,631
+parked beside the bed averages
+about a hundred degrees,
+
+132
+00:07:56,681 --> 00:07:59,011
+right at its glass transition.
+
+133
+00:07:59,061 --> 00:08:01,781
+Wrapped in aluminum tape or painted white,
+
+134
+00:08:01,831 --> 00:08:05,903
+it stays near sixty, until
+fumes from the melt darken it.
+
+135
+00:08:06,453 --> 00:08:07,843
+But even when it's cool,
+
+136
+00:08:07,893 --> 00:08:12,283
+the printed arm lets the blade move
+thirteen times as far as aluminum does,
+
+137
+00:08:12,333 --> 00:08:14,333
+so the recoater stays metal.
+
+138
+00:08:14,383 --> 00:08:17,093
+None of the sixty-two made pieces changes.
+
+139
+00:08:17,143 --> 00:08:20,983
+The pieces where scattered light was
+the main worry are mostly laser-cut
+
+140
+00:08:21,033 --> 00:08:23,853
+or bent sheet at one to
+twenty-three dollars each,
+
+141
+00:08:23,903 --> 00:08:26,553
+so printing them would
+save almost nothing.
+
+142
+00:08:26,603 --> 00:08:30,753
+We'd rather spend a few hundred dollars
+on test coupons first, for creep,
+
+143
+00:08:30,803 --> 00:08:33,183
+shrinkage when annealed, mass loss,
+
+144
+00:08:33,233 --> 00:08:36,266
+and whether the carbon
+fiber carries static away.
+
+145
+00:08:36,816 --> 00:08:38,066
+Question six.
+
+146
+00:08:38,116 --> 00:08:39,666
+Have you seen a PPS,
+
+147
+00:08:39,716 --> 00:08:44,086
+PPA or PEI part hold up near a
+ten-seventy nanometer powder bed,
+
+148
+00:08:44,136 --> 00:08:46,656
+or inside any laser machine?
+
+149
+00:08:46,706 --> 00:08:47,796
+What failed first?
+
+150
+00:08:50,881 --> 00:08:54,801
+Any one of these pushes B
+over: sales tax on everything,
+
+151
+00:08:54,851 --> 00:08:58,121
+the prototyping lab
+declining the CNC batch,
+
+152
+00:08:58,171 --> 00:09:01,211
+a ten percent contingency
+held inside the budget,
+
+153
+00:09:01,261 --> 00:09:04,081
+or an owned item failing its check.
+
+154
+00:09:04,131 --> 00:09:08,531
+The biggest unknown is the field
+evaluation by an approved agency,
+
+155
+00:09:08,581 --> 00:09:12,658
+which we estimate at twenty-five
+hundred to twenty thousand dollars.
+
+156
+00:09:13,208 --> 00:09:17,228
+So before ordering, we need
+three answers from BYU.
+
+157
+00:09:17,278 --> 00:09:20,808
+Will the prototyping lab cut
+a research batch with no fee?
+
+158
+00:09:20,858 --> 00:09:23,338
+Can small card orders go tax-free?
+
+159
+00:09:23,388 --> 00:09:27,454
+And does the field evaluation come
+out of the thirty-five thousand?
+
+160
+00:09:28,004 --> 00:09:29,274
+Question seven.
+
+161
+00:09:29,324 --> 00:09:33,924
+If you've been through a field evaluation
+of a lab-built laser or powder machine,
+
+162
+00:09:33,974 --> 00:09:36,424
+what did it cost, and
+how long did it take?
+
+163
+00:09:39,403 --> 00:09:41,273
+That's the plan as it stands.
+
+164
+00:09:41,323 --> 00:09:46,033
+The designs, the bills and the
+simulations are in our public repository,
+
+165
+00:09:46,083 --> 00:09:47,933
+linked in the description.
+
+166
+00:09:47,983 --> 00:09:52,643
+Please answer any of the seven questions
+in a comment that starts with its number.
+
+167
+00:09:52,693 --> 00:09:53,905
+Thank you.

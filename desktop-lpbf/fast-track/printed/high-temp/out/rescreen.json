@@ -1,0 +1,42 @@
+{
+ "flips": 0,
+ "pieces": 62,
+ "summary": {
+  "high-temp inside the box": {
+   "what": "print PPS-CF pieces inside the box with a reflective skin, where R2 was the deciding reason; the filament dried on the H2D's own bed (Bambu's drying guide), not annealed",
+   "low": 80.99,
+   "high": 179.99,
+   "exp": 130.49,
+   "B_after": 34977.0,
+   "K_after": 34164.0,
+   "C_after": 37077.0
+  },
+  "high-temp, annealed in a bought oven": {
+   "what": "as above, and annealed (Bambu's TDS: PPS-CF 180-220 C for 6-12 h), in an oven bought for it",
+   "low": 380.99,
+   "high": 879.99,
+   "exp": 630.49,
+   "B_after": 35477.0,
+   "K_after": 34664.0,
+   "C_after": 37577.0
+  },
+  "ordinary prints outside the box": {
+   "what": "not high-temperature: PC or PETG on the H2D where nothing is hot, lit or in powder",
+   "low": -76.4,
+   "high": -34.0,
+   "exp": -55.2,
+   "B_after": 34792.0,
+   "K_after": 33979.0,
+   "C_after": 36892.0
+  },
+  "coupon test now": {
+   "what": "the coupons in the README, so a test decides the close calls before anything is committed",
+   "low": 235.49,
+   "high": 377.49,
+   "exp": 306.49,
+   "B_after": 35153.0,
+   "K_after": 34340.0,
+   "C_after": 37253.0
+  }
+ }
+}
