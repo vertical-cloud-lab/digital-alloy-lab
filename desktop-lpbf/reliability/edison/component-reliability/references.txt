@@ -1,0 +1,53 @@
+1. (anklam2015inertialfusionpower pages 10-13): T. Anklam, B. Knutson, A. Dunne, J. Kasper, T. Sheehan, D. Lang, V. Roberts, and D. Mau. Inertial fusion power plant concept of operations and maintenance. Unknown journal, Jan 2015. URL: https://doi.org/10.2172/1179431, doi:10.2172/1179431.
+
+2. (analyzer1992ownersmanual pages 1-9): HF Analyzer. Owner's manual. Unknown journal, 1992.
+
+3. (analyzer1992ownersmanual pages 9-11): HF Analyzer. Owner's manual. Unknown journal, 1992.
+
+4. (annex2009safetyrelatedblockdiagram pages 325-328): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+5. (annex2009safetyrelatedblockdiagram pages 106-109): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+6. (misuraca2019designevaluationand pages 28-32): A Misuraca. Design, evaluation and possible alternatives to agv safety systems. Unknown journal, 2019.
+
+7. (cadwallader2012reviewofmaintenance pages 32-34): L. C. Cadwallader. Review of maintenance and repair times for components in technological facilities. ArXiv, Nov 2012. URL: https://doi.org/10.2172/1057703, doi:10.2172/1057703. This article has 21 citations.
+
+8. (cadwallader2012reviewofmaintenance pages 29-32): L. C. Cadwallader. Review of maintenance and repair times for components in technological facilities. ArXiv, Nov 2012. URL: https://doi.org/10.2172/1057703, doi:10.2172/1057703. This article has 21 citations.
+
+9. (winegardner1993agingassessmentof pages 16-18): WK Winegardner and Nuclear Regulatory Commission. Aging assessment of nuclear air-treatment system hepa filters and adsorbers. Unknown journal, 1993.
+
+10. (rubow2004sinteredporousmetal pages 1-4): KL Rubow. Sintered porous metal hepa filter. Unknown journal, 2004.
+
+11. (fuller1972newexhaustsystem pages 14-17): A. B. Fuller. New exhaust system for existing facility. ArXiv, Oct 1972. URL: https://doi.org/10.2172/4626713, doi:10.2172/4626713. This article has 0 citations.
+
+12. (lee2019contaminationofcoupling pages 10-13): Yongki Lee, Jason Cheon, Byung-Kwon Min, and Cheolhee Kim. Contamination of coupling glass and performance evaluation of protective system in vacuum laser beam welding. Applied Sciences, 9:5082, Nov 2019. URL: https://doi.org/10.3390/app9235082, doi:10.3390/app9235082. This article has 14 citations.
+
+13. (lee2019contaminationofcoupling pages 3-6): Yongki Lee, Jason Cheon, Byung-Kwon Min, and Cheolhee Kim. Contamination of coupling glass and performance evaluation of protective system in vacuum laser beam welding. Applied Sciences, 9:5082, Nov 2019. URL: https://doi.org/10.3390/app9235082, doi:10.3390/app9235082. This article has 14 citations.
+
+14. (lee2019contaminationofcoupling pages 6-10): Yongki Lee, Jason Cheon, Byung-Kwon Min, and Cheolhee Kim. Contamination of coupling glass and performance evaluation of protective system in vacuum laser beam welding. Applied Sciences, 9:5082, Nov 2019. URL: https://doi.org/10.3390/app9235082, doi:10.3390/app9235082. This article has 14 citations.
+
+15. (tonshoff1996processandquality pages 4-7): H. K. Tönshoff, L. Overmeyer, and J. Schumacher. Process and quality control for automotive laser welding applications. ArXiv, 1996:45, Dec 1996. URL: https://doi.org/10.2351/1.5059105, doi:10.2351/1.5059105. This article has 9 citations.
+
+16. (schroeder2017reliabilityofnandbased pages 3-5): Bianca Schroeder, Arif Merchant, and Raghav Lagisetty. Reliability of nand-based ssds: what field studies tell us. Proceedings of the IEEE, 105:1751-1769, Sep 2017. URL: https://doi.org/10.1109/jproc.2017.2735969, doi:10.1109/jproc.2017.2735969. This article has 70 citations and is from a highest quality peer-reviewed journal.
+
+17. (schroeder2017reliabilityofnandbased pages 2-3): Bianca Schroeder, Arif Merchant, and Raghav Lagisetty. Reliability of nand-based ssds: what field studies tell us. Proceedings of the IEEE, 105:1751-1769, Sep 2017. URL: https://doi.org/10.1109/jproc.2017.2735969, doi:10.1109/jproc.2017.2735969. This article has 70 citations and is from a highest quality peer-reviewed journal.
+
+18. (narayanan2016ssdfailuresin pages 3-4): Iyswarya Narayanan, Di Wang, Myeongjae Jeon, Bikash Sharma, Laura Caulfield, Anand Sivasubramaniam, Ben Cutler, Jie Liu, Badriddine Khessib, and Kushagra Vaid. Ssd failures in datacenters: what? when? and why? Proceedings of the 9th ACM International on Systems and Storage Conference, pages 1-11, Jun 2016. URL: https://doi.org/10.1145/2928275.2928278, doi:10.1145/2928275.2928278. This article has 205 citations.
+
+19. (narayanan2016ssdfailuresin pages 2-3): Iyswarya Narayanan, Di Wang, Myeongjae Jeon, Bikash Sharma, Laura Caulfield, Anand Sivasubramaniam, Ben Cutler, Jie Liu, Badriddine Khessib, and Kushagra Vaid. Ssd failures in datacenters: what? when? and why? Proceedings of the 9th ACM International on Systems and Storage Conference, pages 1-11, Jun 2016. URL: https://doi.org/10.1145/2928275.2928278, doi:10.1145/2928275.2928278. This article has 205 citations.
+
+20. (guertin2022raspberrypisfor pages 13-15): SM Guertin. Raspberry pis for space guideline. Unknown journal, 2022.
+
+21. (guertin2022raspberrypisfor pages 15-18): SM Guertin. Raspberry pis for space guideline. Unknown journal, 2022.
+
+22. (cai2018reliabilityissuesin pages 1-2): Yu Cai, Saugata Ghose, Erich F. Haratsch, Yixin Luo, and Onur Mutlu. Reliability issues in flash-memory-based solid-state drives: experimental analysis, mitigation, recovery. ArXiv, 37:233-341, Jan 2018. URL: https://doi.org/10.1007/978-981-13-0599-3\_9, doi:10.1007/978-981-13-0599-3\_9. This article has 67 citations.
+
+23. (kare2004modularlaserlauncha pages 32-35): JT Kare. Modular laser launch architecture: analysis and beam module design. Unknown journal, 2004.
+
+24. (annex2009safetyrelatedblockdiagram pages 322-325): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+25. (annex2009safetyrelatedblockdiagram pages 328-330): B Annex. Safety-related block diagram and fmea. Unknown journal, 2009.
+
+26. (lee2019contaminationofcoupling pages 1-3): Yongki Lee, Jason Cheon, Byung-Kwon Min, and Cheolhee Kim. Contamination of coupling glass and performance evaluation of protective system in vacuum laser beam welding. Applied Sciences, 9:5082, Nov 2019. URL: https://doi.org/10.3390/app9235082, doi:10.3390/app9235082. This article has 14 citations.
+
+27. (cai2018reliabilityissuesin pages 26-28): Yu Cai, Saugata Ghose, Erich F. Haratsch, Yixin Luo, and Onur Mutlu. Reliability issues in flash-memory-based solid-state drives: experimental analysis, mitigation, recovery. ArXiv, 37:233-341, Jan 2018. URL: https://doi.org/10.1007/978-981-13-0599-3\_9, doi:10.1007/978-981-13-0599-3\_9. This article has 67 citations.
