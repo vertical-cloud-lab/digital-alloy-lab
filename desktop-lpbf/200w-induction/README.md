@@ -1,150 +1,197 @@
-# What a 200 W fiber laser and the induction furnace can do for new aluminum alloys
-
-> **Being redone (2026-12-15, second request in issue 450).** By "induction furnace" Sterling meant the induction
-> module of the lab's AMAZEMET rePOWDER ultrasonic atomizer in CB 154, not the custom induction furnace this page
-> answers for. The rework is in progress on `claude/200w-atomizer-20261215`; until it lands, sections 1, 4, 5 and 6
-> below still describe the custom furnace, and the University of Utah's Aconity MIDI and BYU's Concept Laser M2 are
-> no longer routes (one is down, the other broken and set up for industrial work).
+# What a 200 W fiber laser and the rePOWDER's induction module can do for new aluminum alloys
 
 For [issue 450](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/450). Sterling expected that a 200 W
 laser alone leaves too little margin for laser powder bed fusion (LPBF) of the lab's aluminum alloys, especially new
 compositions. This folder checks that with small models, reviews the literature (Edison runs plus manual checks), and
-ranks what the laser and the lab's induction furnace can do together before or without a full LPBF machine. It ends
-with a plan for the best option and lists of what was done and what wasn't.
+ranks what the laser and the lab's AMAZEMET rePOWDER ultrasonic atomizer, with its induction module, can do together
+before or without a full LPBF machine. It ends with a plan for the best option and lists of what was done and what
+wasn't.
+
+**This is the second answer.** The first one ([PR 452](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/452),
+[as merged](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/84b4ef03de1db47f0812ca1bd5999f7486218d72/desktop-lpbf/200w-induction/README.md))
+answered for the lab's custom induction furnace. By "induction furnace" Sterling meant the rePOWDER's induction module
+in CB 154. The parts that don't depend on the furnace are kept: the 200 W melt-pool and window models (§3), the
+absorptivity review (§3.2a), the hot block (§6.4) and the back-reflection rules (§6.1). The rest is redone around the
+atomizer. The custom furnace is now a backup (§7). The University of Utah's Aconity MIDI is down, and BYU's Concept
+Laser M2 is broken and set up for industrial work, so neither is a route any more: the lab's own laser is the only one.
 
 Every number has a source link, a model in [`models/`](models/), or the label "estimate". Prices over $1,000 are
 rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has the line items. Each is a row of
 [`../fast-track/parts.csv`](../fast-track/parts.csv), a search-result price with its link, or a labeled estimate.
+AMAZEMET's own prices and quotes are left out.
+
+The lab's atomizer records are spread over several analysis branches of this repo. Links to them are pinned to a
+commit and a line. In the text they are called the lab's records, with the file named where it matters.
 
 ## 1. The short answer
 
-- **Sterling is right that 200 W leaves too little margin for LPBF.** The model keeps a margin against lack of fusion
-  that covers an absorptivity as low as 0.12–0.13 where 0.20 is assumed. With it, 200 W with the 76 µm spot and 30 µm
-  layers on a 25 °C plate opens a process window for only four of the eight alloys it covers (AlSi10Mg, 7075, 2024 and
-  Al-Mg), and only AlSi10Mg's reaches 50 mm²/s. A 200 °C plate opens all eight, but pure Al, Al-Fe and Al-Ce stay thin
-  (18–46 mm²/s) and close if the powder absorbs 15 % instead of 20 %, and 6061's 50 mm²/s falls to 15. Through the
-  fast-track optics as drawn only about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg. Without
-  the margin, 200 W opens all eight on a 25 °C plate (174 W opens seven), and that edge is where a 200 W Concept Laser
-  M1 made 99 % dense AlSi10Mg (Kempen 2011). So 200 W fuses these alloys' layers only by spending the margin that a
-  new composition's unknown absorptivity needs. Thinner layers win much of it back (at 174 W, 20 µm layers open six
-  alloys on a 25 °C plate and 15 µm ones seven, and both open all eight on a 200 °C plate), but a hand-spread layer
-  can vary by ±10–20 µm or more (an uncited estimate in Edison's
-  [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as the layer itself, so they need the recoater
-  of FT-1, the fast-track plan's small LPBF machine, rather than the hand spreader bar of FT-0, its first half
-  (estimate; [§3.2](#32-lpbf-windows-at-200-w)). A 100 W lab machine run at 95 W made Scalmalloy over 99 % dense with
-  15 µm layers and slow scans, at 1.1–2.0 cm³/h, in sets this model calls lack of fusion, so for slow scans the model
-  may be pessimistic, at least for this Al-Mg alloy (Martucci 2022, §3.2).
-- **But the 400 W laser the fast-track plan was drawn around is still for sale, at the 200 W unit's price.** L1 (IPG
-  YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
-  still listed the same unit at about $2,000, "1 in stock · ready to ship", on 2026-12-11
-  ([sourcing note](../fast-track/sourcing/2026-12-11-laser-and-used-parts.md)) and at 06:11 UTC on 2026-12-15
-  ([read through a lab Pi](sourcing/2026-12-15-oco-l1-store.md)). OCO had also relisted it on eBay with 30-day
-  returns, which the [used-laser search](../pareto/process/used-lasers/README.md) (#449) read at 04:12 UTC the same
-  day. With freight it comes to about $2,500, the same as L1b ([`parts.csv`](../fast-track/parts.csv)). In the same
-  window model (30 µm layers, with its margin), 400 W opens all eight alloys on a 25 °C plate at powder absorptivity
-  0.20, at 73–85 mm²/s, and seven at 0.15; 200 W opens four and one. After the optics' losses, 400 W still opens all
-  eight at 0.20 (52–85 mm²/s) and six at 0.15, and 200 W opens two and none
-  ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)). **Phone OCO before buying L1b.** Everything below also
-  runs on L1 turned down, and the 200 W plan is the fallback if L1 is gone.
-- **Absorptivity decides it, and nobody has measured it on the lab's alloys.** Measured values for Al surfaces near 1
-  µm run from 0.08 to about 0.20 ([§3.2a](#32a-what-absorptivity-has-been-measured-near-the-lasers-wavelength)). That
-  spread alone opens or closes the thin windows, so any 200 W plan starts by measuring it.
-- **Remelting a cast surface doesn't need that margin.** On a bead-blasted surface at 0.5 m/s, 200 W makes pools 20–60
-  µm deep in 6061 that cool at 1.5–9 × 10⁶ K/s from plate temperatures of 25–400 °C (model; 15–49 µm and 1.4–15 × 10⁶
-  K/s with temperature-dependent properties, §3.4a). That is the LPBF cooling range, and it is all a crack and
-  microstructure screen needs.
-- **The furnace can melt and cast small charges of new compositions, but it can't pour.** It makes 10–20 g buttons
-  about 20 mm across, frozen in the crucible under argon. It can't make plates. It needs a new graphite cup with a
-  boron nitride (BN) wash (its own holds about 2 g), a thermocouple, a copper chill, and a rule to melt under argon
-  only. MTI rates its alumina crucibles for heating and cooling at only 5 °C/min, too slow for a fast cast
-  ([§4](#4-can-the-furnace-cast-the-labs-aluminum-alloys)).
-- **First choice: a cast-and-lase screen.** Cast buttons of each composition in the furnace, then grind and bead-blast
-  them. Lase 200 W single tracks (pool size, absorptivity) and small pads (cracking) on them at 25 °C, 200 °C and
-  about 400 °C. Measure absorptivity on the same buttons, and age them in the furnace. It uses no powder. The closest
-  published check found that laser-scanned, induction-melted Al matches LPBF's microstructure, though its hardness
-  reads about 20 % low. A 2025 US patent claims a coupon screen like this one as a step in making AM powder, so ask
-  BYU's technology transfer office about it before the screen feeds the atomizer
-  ([§5.1](#51-rank-1-cast-and-lase-screen-issue-options-1-4-and-5)). A first round could run before the station exists
-  on the University of Utah's 400 W Aconity MIDI, where the lab already plans LPBF work with Utah collaborators.
-  Buttons skip its 1 kg powder fill, if the group will lase them. BYU's own Concept Laser M2, which runs aluminum, is
-  nearer still, if its lab agrees ([§5.6](#56-options-set-aside-and-an-outside-machine)).
-- **Induction preheat under the laser would work, but a resistive hot block is simpler.** The generator could put
-  1.9–2.5 kW into a 50 mm plate, and holding 400 °C takes 33–35 W, or 23–25 W on average under the laser plan
-  (models). A $740–1,500 resistive hot block does the same job below 500 °C, with no coil to design (a simple 4-turn
-  coil would resonate above the generator's band), no EMI, and no extra laser-safety work.
-- **If L1 is gone, buy the 200 W laser chain now as the screening station, and add 400–500 W for LPBF later.**
-  Everything except the laser carries over into FT-0 and FT-1, and the 200 W laser stays useful as the screening
-  station ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)).
+- **The atomizer changes the ranking: powder, not castings, comes first.** One aluminum run takes 250–300 g in the
+  rePOWDER's 225 cm³ graphite crucible (AMAZEMET's trainer, in the lab's
+  [SOP](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L173)).
+  Published ultrasonic runs on aluminum, moved to the lab's 40 kHz, put about 5–50 g of a 300 g charge in the LPBF
+  cut of 15–63 µm if the lab's runs behave like the JHU alloys (Singh 2025), and 90–210 g if they behave like
+  Priyadarshi 2024's slow pour of pure Al (model, at 50–90 % of the charge made into powder; §5). The one size
+  distribution measured on the lab's machine, of bronze, points to the first case. One 60 µm spread layer on a
+  20 × 20 mm face takes about 0.03 g, and a 10-layer pad about 5 g with what the spreader pushes off (estimate). So
+  quantity isn't the limit. **The lab's own yield is.** None of the lab's five aluminum runs after training made a
+  weighed amount of powder ("little" to "more powder than Oct 21, still below target"), and no run is recorded since
+  Nov 13, when the collection cup was damaged (§2.2).
+- **200 W fuses single layers of that powder if the block is hot.** Through the fast-track optics as drawn, 174 W
+  reaches the powder. In the window model, with 30 µm consolidated layers (about 60 µm as spread), that opens 2 of
+  the 8 alloys on a 25 °C plate, 6 at 200 °C and all 8 at 300 °C (6 if the powder absorbs 0.15 instead of 0.20) and
+  400 °C (8 either way) (§3.6). So a single-layer screen on a 300–400 °C hot block reaches every alloy the model
+  covers. At 400 W (348 W through the optics) a 25 °C plate already opens all eight.
+- **Can the induction module cast without atomizing? Yes, in two ways, but only with AMAZEMET's agreement.** No
+  record shows AMAZEMET allowing or forbidding either.
+  - **Freeze the charge in the crucible** (power off, rod down), the state a generator trip leaves. It gives a
+    100–500 g ring 57 mm across around the sealing rod, but a slow one: 3–24 min to freeze and a dendrite arm spacing
+    (SDAS) of 43–95 µm (model).
+    - AMAZEMET's trainer warned that "unpoured silicon cracks the crucible on cooling", so this route is not for Al-Si
+      alloys
+      ([SOP](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L295)).
+    - The rod freezes into the casting.
+    - It needs no collection cup: a KF-50 blank can close the cone (estimate).
+  - **Pour into a copper chill mold in the catch bowl's place, with the ultrasound off and the stack out.** AMAZEMET
+    has a door cap for running without the ultrasonic system. A 100–150 g ingot would freeze in 5–61 s, with an SDAS
+    of 17–39 µm or coarser (model, a lower bound), if the pour is fast. That means a 1–2 mm bore with the turbo, not
+    the 0.5–0.7 mm atomizing nozzle, which takes 1–2 min to pass 150 g at the 0.19 bar graining pressure (model).
+  - **Don't pour onto a stopped plate.** In the Oct 6 aluminum run, when the ultrasonic system wasn't switched on,
+    most of the charge ended up as unatomized metal or frozen on the sonotrode, the plate and the bowl (the lab's
+    estimate from a photo). In the Nov 13 bronze run, a plate that vibrated without atomizing threw liquid shot into
+    the collection cup and wrecked it (§4).
+- **Ranked options** (table below):
+  1. lase atomizer powder on the hot block, first single layers, then few-layer pads in shim frames, on a substrate
+     cast from the same melt;
+  2. cast-and-lase on castings from the same melt;
+  3. absorptivity and window mapping, which runs first and feeds both.
+
+  Single layers on a cold plate or a foreign substrate, induction preheat, and LPBF of new compositions at 200 W on a
+  25 °C plate are set aside (§6.5).
+- **200 W against 400 W.** The 400 W IPG laser the fast-track plan was drawn around (`parts.csv` L1, OCO
+  Industrial) was still listed at about the 200 W unit's price on 2026-12-15, about $2,500 with freight (§6.6). Its
+  label reads 200–240 V, so it needs a two-pole 208/240 V circuit that CB 154 doesn't have yet. The two-pole circuit
+  the room does have may already be taken by the atomizer's heat exchanger
+  ([`cb154-facility.md`](../fast-track/day0/cb154-facility.md)). In the window model, 400 W opens all eight alloys on
+  a 25 °C plate even through the optics, and 200 W needs a hotter block or thinner layers for the same reach (§3.2,
+  §3.6). For this screen 200 W is enough with a 300–400 °C block. For LPBF builds 400 W has the margin.
+- **What has to happen first:** a working collection cup (the lab's B′ steel cup is designed but not ordered), an O₂
+  leak-or-sensor check, and an aluminum recipe whose powder is weighed (§2.2, §8). Absorptivity mapping and the
+  method itself can start on the lab's 250 g of commercial AlSi10Mg powder as soon as the laser station is up.
 
 ### Ranked options
 
 | Rank | Option | What it tells you | How well it predicts LPBF | Hardware beyond what the lab owns | First result |
 |---:|---|---|---|---|---|
-| **1** | **Cast-and-lase screen.** Furnace-cast buttons; 200 W single tracks and pads; absorptivity on the same buttons; aging in the furnace. Combines the issue's options 1, 4 and 5 | Crack susceptibility, pool shape, porosity, cell size and hardness at LPBF cooling rates; the aging response; the absorptivity behind every later LPBF window | Good for ranking solidification cracking and grain refinement within an alloy family, on pads: single tracks under-call cracking. Misses multilayer effects, powder oxide, and liquation in reheated layers. Hardness reads about 20 % below LPBF's (Ge 2026) | Laser station **$10,500–15,500** (parts.csv rows; the laser is about $2,500 of it). Furnace casting kit **$2,000–4,000** (search-result prices and estimates, with its safety items). The 200 °C and T0* runs also need the hot block (rank 2, $740–1,500), as §6's budget adds | Buttons in 1–2 weeks (estimate). First tracks in about 2.4–6.9 weeks (estimate), on the same laser, approval and setup path as FT-0 |
-| **2** | **Hot-block preheat to 300–450 °C** under the laser (issue option 2, resistive) | Matches a bare-surface 200 W pool to a powder-layer LPBF pool; tests preheat as a remedy for cracking and stress | Good for pool size (within 5 % in the check, §3.4a), and for how cracking changes with preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells are 43–49 % coarser | **$740–1,500** (parts.csv H2, H3, H4b, plus estimates) | 1–2 weeks after the station (estimate) |
-| **3** | **Thin powder layers** on hot buttons of the same composition (issue option 3) | Powder absorptivity, single-layer consolidation, balling, spatter, and cracking in a layer made from powder | One layer only. On a substrate of another composition, the substrate dilutes the layer | **$2,500–6,000** powder kit (parts.csv S13–S21; the top end is S20, a vacuum listed for metal dust, if the room's doesn't qualify), plus a powder source | 2–4 weeks after the station (estimate); powder sets the date |
-| **4** | **Induction preheat under the laser** (issue option 2, induction): a pancake coil under a plate, or the laser down the furnace's tube | As rank 2, plus fast heating above 500 °C | As rank 2 | **$1,500–4,000** (a pyrometer from about $1,000, plus estimates) | 4–8 weeks after the station (estimate) |
-| — | **Procurement path** (issue option 5): 400 W now if OCO still has L1; else 200 W now, 400–500 W later | With L1, one station screens at 200 W and runs LPBF at 400 W. With L1b, screening starts months before LPBF does | 400 W opens all eight alloys on a 25 °C plate in the window model at 30 µm layers, even after the optics' losses; 200 W opens four, or two after the losses (six at 20 µm layers, with a recoater) (§3.2, §5.5) | L1 at 400 W: about $2,500, in stock at OCO on 2026-12-15, the price of L1b. Else 400 W: $4,000–4,500 (L1d); 500 W: $1,500–7,500 (L1g, L1e) | As rank 1: only the laser changes |
+| **1** | **Atomizer powder on the hot block.** Sieve to 20–63 µm; single layers in a 50–63 µm shim frame on a 300–400 °C block, then 3–10-layer pads, on a slice cast from the same melt (issue options 2, 3 and the heated cup) | Whether the real feedstock consolidates at 200 W: powder absorptivity, balling, lack of fusion, spatter, and cracking in layers made from powder; the powder's size, shape and oxide | The closest of the options: it uses the powder LPBF will use, at LPBF's layer and cooling rates. One layer misses interlayer lack of fusion, heat build-up and residual stress, and pads catch only part of them. On a foreign substrate the first layer is 67–86 % substrate (Böhm 2020), hence the same-melt slice. A 300 °C block cools pools about 1.7× slower than a 200 °C LPBF plate, so cells come out about 20 % coarser (estimate, §6.1) | Laser station **$10,500–15,500** and hot block **$740–1,500** (parts.csv rows, search results, estimates). Powder-layer kit **$2,500–6,000**, most of it the powder-safety rows S13–S21; the top end is the S20 vacuum if the room's isn't listed for metal dust. About **$14,000–23,000** in all; the atomizer's cup isn't priced here | On AlSi10Mg from the shelf: at first light, 2.4–6.9 weeks for the station (estimate, as FT-0). On new compositions: once the atomizer makes weighed Al powder; no date (§8) |
+| **2** | **Cast-and-lase from the same melt.** A slice of the charge frozen in the crucible (no Si), a chill ingot poured with the ultrasound off and the stack out, or the catch bowl's puck from a powder run; tracks and pads at 25 °C, 200 °C and T0* (issue options 1 and 4) | Crack ranking on pads at LPBF cooling rates, pool shape, keyhole onset, cast-surface absorptivity, aging response; works for a composition that won't atomize | Good for ranking solidification cracking within an alloy family, on pads; single tracks under-call it. Hardness reads about 20 % below LPBF's (Ge 2026). A slow rePOWDER casting (SDAS 43–95 µm in the crucible) leaves coarse Al₃Zr-type primaries that a laser pool may not dissolve, so Zr, Sc and Ti refiners look weaker than in powder (§6.2) | Station and hot block as above. rePOWDER casting kit **$640–1,500** (estimates: KF-50 blank, copper chill mold, BN). About **$12,000–18,500** in all; AMAZEMET consumables (crucible, rod, nozzles) aren't priced here | Castings once AMAZEMET agrees and the O₂ check passes (route A doesn't need the cup); tracks as rank 1 |
+| **3** | **Absorptivity and window mapping.** Calorimetry on a 10 mm cup of each powder and on bead-blasted cast disks; track widths and depths over 0.1–1.0 m/s and 25–400 °C (issue option 4) | The absorptivity every window in §3 depends on, measured on the lab's own powders and surfaces; a fitted pool model per alloy | Predicts the process window, not cracking or density. The model's 0.20 sits in a measured spread of 0.08–0.20 for bulk surfaces (§3.2a), which alone opens or closes the thin windows | A calorimetry cup and thermocouples ($50–150, estimate) on the station | First week after first light, on AlSi10Mg powder and 6061 plate |
+| — | **200 W now, 400 W later** (issue option 5) | With L1 one laser screens at 200 W and runs LPBF at 400 W | 400 W opens all eight alloys on a 25 °C plate in the window model, with single layers or builds (§3.2, §3.6) | L1 at about $2,500, if OCO still has it, plus a two-pole 208/240 V circuit (Facilities); else $4,000–4,500 (L1d) | As rank 1: only the laser changes |
 
 ## 2. What the lab has, and what it doesn't
 
-### 2.1 The induction furnace
+### 2.1 The rePOWDER and its induction module
 
-The retrofitted RF induction system in
-[vertical-cloud-lab/custom-induction-furnace](https://github.com/vertical-cloud-lab/custom-induction-furnace)
-(preprint [arXiv 2609.22118](https://arxiv.org/abs/2609.22118)). The line links are to the repo at commit `7b43a1c`.
+The lab's unit is induction-only. Its equipment list marks the plasma module's tools "not needed"
+([equipment.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb547ce49e31f58368f2d65255cf56393af78/atomizer-training/equipment.md#L64-L65)),
+so AMAZEMET's arc melting, plasma melting and suction casting are not available to it. In the table, "charge notes"
+and "reference" are the lab's [`atomizer-charge/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/README.md)
+and [`repowder-reference/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md).
+They restate AMAZEMET's and Indutherm's documents, which aren't in this public repo. "SOP" is the training
+[`sop.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md),
+written from AMAZEMET's training videos.
 
 | Item | Value | Source |
 |---|---|---|
-| Generator | CEIA Power Cube 90/50 (PW3-90/50), solid state, with its power controller and an HH13 heating head that drives the work coil. The head's order code, PWH-13-12-30/50, reads as head HH13, option 12, a 3.0 m cable, series 50; CEIA's [Power Cube System brochure](https://res.cloudinary.com/expometals/raw/upload/v1670643599/companies/ceia-spa/docs/ceia_powercubesystemeng.pdf) gives the code format but not what the option field sets | [BOM GEN-1, GEN-2, GEN-4](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md); [CEIA series 50](https://induction.ceia.net/en/product/power-cube-series-50-generators) lists the HH13 head |
-| Power and frequency | 6.0 kW maximum absorbed power, 90 kvar at the inductor, 30–60 kHz. The 200–450 kHz in the furnace repo's older notes belongs to the first prototype's LEPEL tube generator | [CEIA Power Cube 50 series](https://induction.ceia.net/en/product/power-cube-series-50-generators); [PLAN.md L123](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/PLAN.md?plain=1#L123) |
-| Coil | about 6.5 turns, 2.5 in ID, about 3 in tall | [paper.tex L191](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L191) |
-| Chamber | fused quartz tube, 35 mm ID, KF40 flanges, pyrometer housing above | [BOM CONS-1](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md); [paper.tex L172](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L172) |
-| Top window | quartz disk, 55 mm × 1.5 mm | [BOM RETRO-10](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md) |
-| Vacuum and gas | turbo pump to about 10⁻⁶–10⁻⁸ Torr; argon vent and flow at about 20 sccm; 0.5 psi relief valve | [paper.tex L199–L204](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L199), [L287](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L287) |
-| Crucible | two-piece graphite cup and lid machined from 3000 °C stock, which acts as the susceptor; its cavity is 14.55 mm across and 4.5 mm deep, about 2 g of Al ([SI](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/SI.tex#L84-L89)); alumina disks; sapphire window; alumina support rod. Alumina and zirconia castables are also in the BOM | [paper.tex L245–L258](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L245); [BOM CONS-2, -4, -5](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md) |
-| Temperature control | ratio pyrometer, 800–2500 °C range with a floor near 700 °C, in a PID loop on the generator's power set point; open-loop ramps below the floor | [paper.tex L213–L223](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L213) |
-| Shown | anneals at about 900–1400 °C with soaks up to about 40 h; Ni and Fe charges at 1400–1500 °C; 2500 °C with a tantalum susceptor | [paper.tex L99–L103](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L99), [L232–L235](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L232), [L312](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L312) |
+| Furnace | A Blue Power/Indutherm furnace head, "aus500 powered by AMAZEMET". Its crucible chamber matches Indutherm's GU500 granulator, whose manual gives the intended use as "melting, pouring and vacuum casting of commercially available precious metals and of copper- or aluminium-alloys". The furnace head isn't identical to the GU500, so not every GU500 figure applies | reference [L25](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L25), [L205](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L205) |
+| Power and frequency | 10 kW at 7 kHz, F-type generator. The coil heats the graphite, which heats the charge. Logged on Oct 28: 10 kW melting 858 g of bronze, 3.9 kW holding at 1300 °C, 3.2 kW while pouring. The whole module runs on a 32 A supply, 13.9 kW at most | reference [L62](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L62), [L68](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L68); [Oct 28 log](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/413e717e0a4ba7ea37b6a42df13e95e6af6a483d/atomizer-runs/2026-10-28/README.md#L124-L129) |
+| Crucible | Graphite with a sealing rod, 225 cm³ by AMAZEMET's figure; Indutherm rates the same furnace's standard crucible at 245 cm³. Never measured; scaled from Indutherm's drawing, it has a 57 mm bore, a 12.6 mm rod, 22 mm from rod to wall, 81 mm of straight bore and 102 mm from the rim to the floor's apex. It holds about 0.5 kg of Al to the rim. The lab sprays it with boron nitride (BN), which published rePOWDER work does and the vendor documents don't mention. A 400 cm³ crucible is an upgrade the lab doesn't have | charge notes [L39–L52](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/README.md#L39-L52); reference [L37](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L37) |
+| Charge for Al | 250–300 g a round: "a small sample is gone before you can tune, a full crucible can kill the plate". Each alloy family keeps its own crucible, rod, nozzle and plates | SOP [L173](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L173), [L177](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L177) |
+| Maximum melt temperature | 1300 °C, the Type N thermocouple's limit; higher only in a special configuration that AMAZEMET enables. AMAZEMET's page: induction "is usually used to process alloys with melting points up to 1300 °C", with magnetic stirring | reference [L61](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L61); [requirements L24](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ceec512b3139e108b8e3ed058ee78813060e570f/docs/requirements/atomizer.md#L24); [amazemet.com/repowder](https://www.amazemet.com/repowder/) |
+| Temperature and program | Type N thermocouple in a hole in the crucible wall; the melt lags it by about 2 min ("Two minutes is how much it takes..."). A thermocouple in the rod's center is an option. The furnace's program sets 10–1300 °C, a ramp of 1–200 °C/min, 0–5 gas washes and the melting, graining and turbo pressures | reference [L63–L64](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L63-L64); [Oct 28 log L199](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/413e717e0a4ba7ea37b6a42df13e95e6af6a483d/atomizer-runs/2026-10-28/README.md#L199-L200) |
+| Atmosphere | Pumped to about −850 mbar on the gauge (about 16 mbar absolute at BYU's altitude, an estimate), then 5N argon at 8 bar; the chamber is held at 150 mbar over atmospheric, with a safety valve at 0.8 bar. O₂ sensor 0–1000 ppm on the induction chamber; the lab's SOP purges again above 29 ppm, and the machine doesn't stop a run on high O₂ | [lab SOP L123](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/863a73d37526aa1a715fd4ff433a49df103b0782/SOP/atomizer-sop.md#L123), [L146–L147](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/863a73d37526aa1a715fd4ff433a49df103b0782/SOP/atomizer-sop.md#L146-L147), [L257](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/863a73d37526aa1a715fd4ff433a49df103b0782/SOP/atomizer-sop.md#L257); SOP [L19](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L19), [L71](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L71), [L215](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L215), [L220](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L220); reference [L72](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L72) |
+| How the melt reaches the sonotrode | The rod is lifted, and an argon pressure difference pushes the melt through a graphite nozzle in the floor: 0.5 mm standard, 0.7 mm for Al-Si-Mg, 1 mm the largest. Graining (pour) pressure 0.19 bar, turbo 1.5 bar. Aluminum ran at about 1 g/s (Oct 21). The stream falls onto a plate held at 45° on a Ti sonotrode with a W-Ni-Fe upper sonotrode. The fall is "the biggest unknown" | charge notes [L40](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/README.md#L40); SOP [L164](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L164); [lab SOP L111–L112](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/863a73d37526aa1a715fd4ff433a49df103b0782/SOP/atomizer-sop.md#L111-L112); [Oct 21 log L43–L44](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5d1cf0c7fec34babb471c8691f7f4694b4132c10/atomizer-runs/2026-10-21/README.md#L43-L44); [stack model](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/stack-model/README.md) |
+| Ultrasonics | One 40 kHz generator (0.5 kW) and a 1 kW 40 kHz transducer, so 40 kHz only. Boosters 1:1.5 (carbon-fiber plates only), 1:1 and 1.5:1 (finest powder). Molybdenum is AMAZEMET's "gold standard" for Al but "reacts with Al in long runs (~0.5 kg)"; on bare carbon fiber "Al wets and penetrates it; coarse powder" | reference [L65–L66](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L65-L66); SOP [L130–L132](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L130-L132), [L150](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L150), [L156](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L156) |
+| Controls | A Weintek cMT2166X HMI and a PLC for the chamber and ultrasonics. The furnace's own controller is a separate, locked unit, so its washes can't be automated from the HMI. The machine keeps no parameter log, so everything is written down by hand. The lab may use the data ports only "with their OK" (AMAZEMET's) | [HMI notes](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/6126fb950c2b4ce33452105d55a9b62d0ebe94aa/docs/repowder-hmi-and-generator.md); SOP [L211](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L211), [L279](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L279); [requirements L17](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ceec512b3139e108b8e3ed058ee78813060e570f/docs/requirements/atomizer.md#L17) |
+| Chamber and collection | A water-cooled 57 L chamber under the furnace, with the ultrasonic unit in its door and a cone down to the collection cup. The cup has a glass cylinder, EPDM seals and a bottom valve, on a KF-50 flange 240 mm above the floor. A catch bowl "catches un-atomized melt for reuse and protects the chamber if a plate breaks". Open the chamber "at or below 400 °C" | reference [L306](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L306); SOP [L185](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L185), [L264](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L264); [cup README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/eb6ebcaca82ba92e0f82489074e45fd3322b2da8/atomizer-collection-cup/README.md#L10-L11) |
+| Utilities in CB 154 | 400 V three-phase, 32 A, through a 30 kVA transformer; cooling water at 4–5 bar and about 15 L/min, 10 kW for the induction module; argon at 8 bar, about 15 L/min on average | [`cb154-facility.md`](../fast-track/day0/cb154-facility.md) |
+| Throughput (AMAZEMET) | "from a few grams ... up to several kg per day (when processing wire material or using induction module)"; about 10 L/min of gas; d50 of 80–100 µm at 20 kHz, 45–60 µm at 40 kHz and 35–45 µm at 60 kHz; "up to 80%" usable; sonotrode change 20–30 min; "2–4 hours for full material change, including purging and cleaning" | [amazemet.com/repowder](https://www.amazemet.com/repowder/), [FAQ](https://www.amazemet.com/faq/) (read 2026-12-15) |
 
-It was built to anneal metals and ceramics in a closed, sapphire-windowed graphite crucible. Aluminum adds three
-needs: a lower temperature range, a crucible that molten Al doesn't attack, and an atmosphere rule (section 4).
+AMAZEMET's FAQ adds that its crucibles "often need to be changed depending on the alloy ... and can introduce
+inclusions". For aluminum with Zr, Ti or Hf it suggests "a two step approach": a master alloy arc-melted in a
+water-cooled copper crucible, then charged with the base metal into the induction crucible. The lab can't do the
+first step without an arc melter.
 
-### 2.2 The laser options
+### 2.2 Where it stands now
+
+- **Installed, powered and commissioned.** The crate arrived on 2026-06-15. AMAZEMET installed and commissioned the
+  machine on 2026-09-28 and trained the team on Sep 29–30
+  ([manual notes](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/93fdb547ce49e31f58368f2d65255cf56393af78/atomizer-training/manual.md#L165-L167)).
+- **Not making powder now.** No run is recorded after Nov 13 ([runs table](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13623c7961fcce12ee4d5d2033f4d8c9936/atomizer-runs/runs.csv)).
+  That day a C63000 bronze run on a reused plate made 1–3 mm shot instead of powder. The shot landed in the cone
+  still liquid, slid into the collection cup, burned its EPDM valve seat and cracked its borosilicate tube
+  ([cup README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/eb6ebcaca82ba92e0f82489074e45fd3322b2da8/atomizer-collection-cup/README.md#L3-L5),
+  [Nov 13 analysis](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d2d0d04daf289ed3f77ca9c634dfeeaf5e15c900/atomizer-runs/2026-11-13/README.md#L14-L23)).
+  AMAZEMET can't give a date for a replacement. The lab's own 316L cup, B′, is designed and on `main`, but building
+  it or buying one was still undecided on 2026-12-12
+  ([requirements L72, L168](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ceec512b3139e108b8e3ed058ee78813060e570f/docs/requirements/atomizer.md#L168)).
+- **O₂ before the next run.** The O₂ read about 500–1000 ppm before and 352 ppm during the Nov 13 pour. Whether that
+  was a leak or the sensor is unsettled, and the lab's analysis asks for a rate-of-rise test and a sensor check
+  against cylinder argon first ([Nov 13 analysis](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d2d0d04daf289ed3f77ca9c634dfeeaf5e15c900/atomizer-runs/2026-11-13/README.md#L24-L31)).
+
+### 2.3 What it has made
+
+The lab's records hold four training runs (Sep 29–30) and ten logged runs
+([runs table](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13623c7961fcce12ee4d5d2033f4d8c9936/atomizer-runs/runs.csv)):
+
+| Runs | Alloy and charge | Outcome |
+|---|---|---|
+| Oct 2, 6, 8, 21, 22 | Al 4047 and 6063, 169–180 g where recorded; carbon-fiber or Mo plates; 810–850 °C | "most of the charge not atomized", "little powder", "a little fine powder", "very little powder", "more powder than Oct 21, still below target". None weighed |
+| Oct 27 | C63000 bronze, 1,080 g, new W-dipped carbon-fiber plate, 1300 °C | about 91 % of the charge as sieved powder under 250 µm (pooled with Oct 28's and split by estimate) |
+| Oct 28, Nov 5, 10, 13 | C63000, 816–952 g | about 3 % (most ran into the catch bowl as one puck); good until the generator tripped and the nozzle froze; about 75 %; "barely any powder; mostly pellets" |
+
+The only size distribution measured is of the Oct 27 bronze. By SEM image analysis it was D10/D50/D90 = 45.8 / 103.7
+/ 208.5 µm by volume ([PSD summary](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/80f3fa5da412337820a02751113275d5b68aa1d7/atomizer-runs/2026-10-27-nab-k7m2q9/psd/results/summary.md#L10-L12)). Sieved together with Oct 28's powder, 188 g of the pooled 1,938 g charge passed 63 µm
+([provenance](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13623c7961fcce12ee4d5d2033f4d8c9936/atomizer-runs/2026-10-27-nab-k7m2q9/provenance.md#L27)).
+The aluminum lots were only imaged: "groups at about 40-60 µm and 90-110 µm, a few above 150 µm, and few below 30 µm"
+([SEM notes](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9ae2c3486b67460fde43d0ec637b87d66ae1f26e/preliminary-data/sem-eds-atomized-powders/README.md#L29-L31)).
+No powder has had its oxygen measured. The lab's one-line lesson from the aluminum runs is that "no 1.5:1 run has
+atomized most of its melt yet"
+([Oct 8 notes](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/308f3c2df548478ce6547c166cbc486820f6fba6/atomizer-runs/2026-10-08/README.md#L259)),
+and the open questions in its notes are the plate's position, the pour rate and the plate material, not the
+furnace ([requirements L76](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ceec512b3139e108b8e3ed058ee78813060e570f/docs/requirements/atomizer.md#L76);
+SOP [L164](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L164)).
+
+### 2.4 The laser options
 
 From [`lasers.py`](../fast-track/analysis/configurations/lasers.py) and
 [`parts.csv`](../fast-track/parts.csv):
 
 | Unit | Price | Notes |
 |---|---|---|
-| IPG YLR-400-SM-EOS (L1), used, OCO Industrial | about $2,500 | the laser FT-0 and FT-1 were drawn around; its first eBay listing ended on 2026-12-06, but OCO relisted it with 30-day returns and its own store listed it at about $2,000, "1 in stock", on 2026-12-11 and 2026-12-15 (§5.5); water-cooled and 200–240 V by its label (#449), 5 mm beam, so the same 76 µm spot |
+| IPG YLR-400-SM-EOS (L1), used, OCO Industrial | about $2,500 | the laser FT-0 and FT-1 were drawn around. Its first eBay listing ended on 2026-12-06, but OCO relisted it with 30-day returns, and its own store listed it at about $2,000, "1 in stock", on 2026-12-11 and 2026-12-15 (§6.6). Water-cooled and 200–240 V by its label (#449), so it needs a two-pole 208/240 V circuit. 5 mm beam, so the same 76 µm spot |
 | IPG YLR-200-SM-EOS (L1b), seller-refurbished | about $2,500 | water-cooled, so it needs a chiller (L10, $1,000–2,500, estimate); 76.2 µm spot at f = 254.4 mm; the plan's laser since L1's eBay listing ended (2026-12-06, #348); the same 6U water-cooled chassis as L1 |
 | IPG YLR-200-AC (L1v3), used | $2,500–6,000 | air-cooled; search-result prices, listing not opened |
 
-### 2.3 The atomizer
-
-The AMAZEMET rePOWDER ultrasonic atomizer in CB 154 makes powder from the lab's 15-element palette
-([TMS 2027 abstract](../../tms-2027-ultrasonic-atomization-abstract.md)). Here it is a later powder source for
-rank 3 (thin layers) and for LPBF once a composition passes the screen.
-
-### 2.4 What the lab doesn't own yet
+### 2.5 What the lab doesn't own yet
 
 - **No laser chain.** The fast-track plan prices one but hasn't bought it ([`parts.csv`](../fast-track/parts.csv)).
   The laser enclosure, the interlocks, the eyewear and the LSO's approval are all still to come
   ([`../fast-track/day0/`](../fast-track/day0/README.md)).
+- **No working collection cup** (§2.2), and no arc melter for master alloys with Zr, Ti or Hf (§2.1).
 - **No microscope and no machine tools.** Powder imaging already goes to BYU's electron microscopy facility (SEM/EDS),
   and made parts to BYU's shops (EB 117 and the CTB shop) ([`inventory.csv`](../pareto/byu-built/inventory.csv)).
   Sectioned tracks would go the same way. For composition, BYU's Spectroscopic Facility runs an Agilent 8900
   triple-quadrupole ICP-MS at $35/h for BYU users
   ([atomic analysis](https://labs.chem.byu.edu/byu-spectroscopic-facility/atomic-analysis)). At the wt% levels of Mg,
   Si, Cu and Zn it needs large dilutions, so ICP-OES may suit the major elements better (estimate). The lab's Genesis
-  proposal lists a BYU metallographic polishing lab (an automatic and two manual polishers, vibratory polishers, an
-  etching hood and an electropolisher) and a BYU micro-hardness indenter
-  ([Appendix 2](../../genesis-mission-proposal/flaime-genesis-proposal.tex)), which covers sectioning, etching and
-  HV0.05.
-- **Powder safety and powder:** CB 154 has a Class D extinguisher and an explosion-proof vacuum (its nameplate still
-  needs checking for Class II, Division 1, Group E). The 2026-12-04 count found about 250 g of AlSi10Mg powder
-  ([`inventory.csv`](../pareto/byu-built/inventory.csv), [`details.md`](../pareto/byu-built/details.md)). That is
-  enough for rank 3's reference runs, not for new compositions.
+  proposal lists a BYU metallographic polishing lab and a BYU micro-hardness indenter
+  ([Appendix 2](../../genesis-mission-proposal/flaime-genesis-proposal.tex)).
+- **Powder handling: partly.** CB 154 has a glovebox, a particle sizer, a dehumidifier, a Class D extinguisher and an
+  explosion-proof vacuum whose nameplate still needs checking for Class II, Division 1, Group E
+  ([`cb154-facility.md`](../fast-track/day0/cb154-facility.md), [`inventory.csv`](../pareto/byu-built/inventory.csv)).
+  The lab already sieves at 250 and 63 µm (the Oct 27 bronze). The 2026-12-04 count found about 250 g of commercial
+  AlSi10Mg powder ([`details.md`](../pareto/byu-built/details.md)), enough to commission rank 1's method and rank 3's
+  calorimetry, not for new compositions.
 
 ## 3. How far 200 W reaches (models)
 
@@ -181,8 +228,8 @@ Depth / width in µm at 200 W, the 76.2 µm spot and 0.5 m/s
 ![Melt-pool depth versus plate temperature at 200 W](img/pool-depth-vs-preheat.png)
 
 - **Surface finish matters more than speed.** At A = 0.05, close to an ideal flat surface, 200 W doesn't melt pure Al
-  at 25 °C at all. Trapp's ground 1100 absorbed 0.08 and melted from about 100 W (below). So every button gets the
-  same blasted finish, and its absorptivity is measured. Going 10× slower on bead-blasted 6061 at 25 °C (0.1 instead
+  at 25 °C at all. Trapp's ground 1100 absorbed 0.08 and melted from about 100 W (below). So every cast sample gets
+  the same blasted finish, and its absorptivity is measured. Going 10× slower on bead-blasted 6061 at 25 °C (0.1 instead
   of 1.0 m/s) adds only 7 µm of depth, from 17 to 24 µm, though at 0.1 m/s 6061 is past King's keyhole margin (23.1),
   where this conduction model underestimates depth. Al conducts heat away faster than a slower beam can add it, so the
   levers are A·P/(T_liq − T0), the spot, and the layer.
@@ -199,7 +246,7 @@ Depth / width in µm at 200 W, the 76.2 µm spot and 0.5 m/s
   construction; rung 1 will be the first measurement. Sonawane (2021, PhD thesis,
   [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)) measured conduction-mode tracks 13–24 µm deep on bulk 6061
   with a 70 µm spot over 300–1400 J/m (from Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md),
-  which describes them as tracks of pre-alloyed powder on the plate; the thesis wasn't checked, §9). The model gives
+  which describes them as tracks of pre-alloyed powder on the plate; the thesis wasn't checked, §11). The model gives
   17–24 µm for bead-blasted 6061 over 200–2000 J/m and 41–59 µm for a powder surface (A = 0.20). If the measured
   depths leave out the powder layer, as single-track studies often do, the check is loose. Trapp et al. (2017,
   [doi:10.1016/j.apmt.2017.08.006](https://doi.org/10.1016/j.apmt.2017.08.006)) measured A ≈ 0.08 on ground 1100 at
@@ -252,16 +299,16 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   Tang sums of 1.01 and 1.11, and its own best AlSi10Mg set with no margin comes to 126 mm²/s
   ([`out/kempen_check.json`](out/kempen_check.json)). Kempen's track width is one of the 15 the model's absorptivity
   was fitted to, so this is a consistency check, not an independent test. So 200 W can fuse layers of all eight
-  (whether they crack is a separate question, §5.1), but only by spending the margin that a new composition's unknown
+  (whether they crack is a separate question, §6.2), but only by spending the margin that a new composition's unknown
   absorptivity needs. Edison's [preheat review](edison/preheat-induction/answer.md) lists more low-power builds:
   AlSi10Mg also on a Renishaw AM250 (Edison's [low-power review](edison/low-power-thin-layers/answer.md) says
   Renishaw's lasers expose point by point rather than scanning continuously, from an AM400 study); early SLM work in
   which AlMg3, AlMgSi0.5, AlSi12 and AlSi10Mg reached about 100 % density, and which needed at least 150 W at a slow
   50 mm/s for 50 µm layers (as Buchbinder et al. 2011 summarize it, in the text Edison extracted); and a 6061 refined
   with Ti and B₄C, crack-free at 80–95 W with 15 µm layers. In the builds these sources describe, unmodified 6061 and
-  7075 cracked (Rosito 2023 in the preheat review; Velikajne 2026 for 7075 on plates up to 400 °C, §5.2), and 2024
-  cracked at all but the closest point spacing (Del Guercio 2024, §5.1). Changing the parameters reduced 6061's cracks
-  without removing them (as Rosito 2023 summarizes earlier work), and a 500 °C plate stopped them (Uddin 2018, §5.2).
+  7075 cracked (Rosito 2023 in the preheat review; Velikajne 2026 for 7075 on plates up to 400 °C, §6.4), and 2024
+  cracked at all but the closest point spacing (Del Guercio 2024, §6.2). Changing the parameters reduced 6061's cracks
+  without removing them (as Rosito 2023 summarizes earlier work), and a 500 °C plate stopped them (Uddin 2018, §6.4).
 - **A 95 W Scalmalloy build suggests the model's pools are too narrow at slow scans.** Edison's
   [low-power review](edison/low-power-thin-layers/answer.md) found one complete dense recipe well below 200 W.
   Martucci et al. built Scalmalloy (Al-Mg-Sc-Zr) over 99 % dense, by polished sections, at 95 W on a Concept Laser
@@ -298,8 +345,8 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   ([`fast-track/README.md`](../fast-track/README.md); estimate). Martucci's 15 µm layers (above) were spread from
   powder sieved to 20–50 µm and dried at 90 °C for 2 h, and Edison's
   [low-power review](edison/low-power-thin-layers/answer.md) found almost no measurements of how evenly a recoater
-  lays 15–25 µm Al layers (its one thin-layer packing study is on 316L). The remelting screen cares less: its
-  calorimetry measures absorbed energy against the power taken as incident, so the loss folds into the measured
+  lays 15–25 µm Al layers (its one thin-layer packing study is on 316L). The screens care less: their
+  calorimetry (§6.3) measures absorbed energy against the power taken as incident, so the loss folds into the measured
   absorptivity (estimate).
 
 **Alloys with a window, of eight**, at powder absorptivity 0.20 (and 0.15), with the 76 µm spot
@@ -334,7 +381,7 @@ powder values at 1070 nm and called them reflectometry, but they were calorimetr
 the same. Absorptivity falls when a powder layer melts into a mirror-like pool and rises sharply once a keyhole forms,
 so it should always be reported with its melting regime. The repo's bare value of 0.10 sits inside a measured spread
 of 0.08–0.20 that depends on the surface. That spread alone moves the windows in §3.2 between open and closed, which
-is why the first step of the cast-and-lase screen is calorimetry on the lab's own surfaces.
+is why calorimetry on the lab's own powders and surfaces comes first (§6.3, §8).
 
 ### 3.3 Reach map: absorptivity and conductivity
 
@@ -422,665 +469,1035 @@ liquidus):
 
 The window and reach-map model uses constant properties and no latent heat (the repo's convention); §3.4a bounds what
 that costs. Both models leave out Marangoni flow, evaporation and keyhole dynamics, and both treat a powder layer as a
-solid surface with A = 0.20. Absorptivity is the largest unknown, and the cast-and-lase screen measures it.
+solid surface with A = 0.20. Absorptivity is the largest unknown, and the absorptivity mapping (§6.3) measures it.
 
-## 4. Can the furnace cast the lab's aluminum alloys?
+### 3.6 Single layers of atomizer powder on a hot block
 
-**Yes, as small charges frozen in place:** 10–20 g buttons about 20 mm across, melted under argon in a new graphite
-cup that acts as the susceptor. The furnace's own cup has a cavity 14.55 mm across and 4.5 mm deep
-([its SI](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/SI.tex#L84-L89)), which
-holds about 2 g of Al. **No pouring and no plates:** the 35 mm tube has no room for a mold. As it stands it can only
-heat and anneal aluminum. These additions let it cast:
+A spread powder layer packs at about half the metal's density, so a layer spread 60 µm deep melts down to about 30
+µm (estimate; LPBF beds run at about 0.4–0.6). The window search of §3.2 applies to one such layer on a substrate of
+the same alloy held at the block's temperature. That is the LPBF rule set (Tang's overlap with the 0.45 margin, King's
+margin, Ke ≤ 12, hatch ≥ 50 µm), with the plate replaced by the hot block. Alloys with a window, of eight, at powder
+absorptivity 0.20 (and 0.15), 76 µm spot ([`out/windows_hot_layers.csv`](out/windows_hot_layers.csv);
+`python models/meltpool_200w.py hotlayer`):
 
-| Need | Why | Fix | Cost |
-|---|---|---|---|
-| A bigger cup | The furnace's cup holds about 2 g | machine a new graphite cup from 1.25–1.5 in. rod: OD 30, ID 22 and 32 mm tall for up to 20 g of melt with a BN wash, or OD 31, ID 26 around a 25 mm alumina crucible, which holds up to 15 g with 3 mm to spare (models) | $19–30 of rod; shop time not priced |
-| A crucible that molten Al doesn't attack | Al forms Al₄C₃ where it touches bare graphite (Hoseinpur et al. 2020 studied it in Si-Al melts, [doi:10.1016/j.vacuum.2019.108993](https://doi.org/10.1016/j.vacuum.2019.108993)). Molten Al reduces fused silica as soon as it melts (Marumo et al. 1977, [doi:10.1007/BF00566262](https://doi.org/10.1007/BF00566262)), so a failed crucible could crack the quartz tube | the bare cup with a dried BN wash that is recoated between melts. MTI's 25 mm, 8 ml alumina crucible inside the new cup suits slow melts only, since MTI rates it for 5 °C/min (below); a liner cast from the RTC-60 castable the furnace project already has (BOM CONS-4) wasn't checked: a web search found no datasheet for it. An alumina catch dish under the cup; a polycarbonate blast shield outside the tube | in the kit ($10.95 crucible, $182–549 shield; the dish is an estimate) |
-| A thermocouple | The pyrometer starts reading near 700 °C, so it can't see Al's 477–657 °C freezing range or aging at 150–400 °C. A thermocouple's cooling curve also gives each new composition's liquidus and solidus for free. Aim the pyrometer at graphite (ε ≈ 0.8–0.9), not at the Al meniscus (ε ≈ 0.05–0.15; typical values from Edison's [casting review](edison/small-melt-casting/answer.md)) | mineral-insulated, sheathed type K or N against the crucible wall below the coil, through a KF40 feedthrough; shielded twisted-pair lead; a low-pass filter against 30–60 kHz | in the kit ($79–99 probe, $377–426 feedthrough; the filter is an estimate) |
-| Melt under argon only | Model at 750 °C: in vacuum, 10 % of the Zn leaves in under 1 s and 10 % of the Mg in about 10 s (Hertz–Knudsen upper bounds). Measured: a vacuum induction furnace removed 6 % of the Zn from Al-6.3Zn at 1000 Pa and 50 % at 10 Pa at 953 K (Smalcerz et al. 2021, [doi:10.3390/ma14216641](https://doi.org/10.3390/ma14216641)). Under 1 atm argon the model's evaporation is small (about 1.3 % of the Zn and 0.05 % of the Mg per 10 min). Edison's [Mg and Zn review](edison/mg-zn-recovery/answer.md) found no measured losses for small melts under argon. It extrapolates under 1 % for Zn and 1–5 % for Mg, mostly as oxide dross, so the first casting review's 5–20 % Mg and 10–50 % Zn (unsourced) looks too high. Li does lose 15–18 % under argon at kilogram scale (Gupta et al. 2006, [doi:10.1016/j.msea.2006.01.045](https://doi.org/10.1016/j.msea.2006.01.045); Hu et al. 2022, [doi:10.3390/ma15031081](https://doi.org/10.3390/ma15031081)). Hu's 7 kg melts lost 18 % of their Li under 1 atm of argon and 56 % at 10 Pa, which is why the melt stays at 1 atm (checked against the paper) | pump and backfill while the charge is solid, then melt under gently flowing argon; never pump on a melt; add Mg and Zn last, as master alloys or wrapped in Al foil; start by overcharging Mg 3–5 %, Zn 1–2 % and Li 15–20 % of the target (that review's starting values); section buttons vertically and run ICP on the top and bottom halves, then adjust the next charge | none |
-| A chill | The model's freeze in the crucible takes 53 s, a secondary dendrite arm spacing (SDAS) of about 38 µm (estimate). A copper block under the BN-washed cup freezes it in 9 s (about 21 µm), which shrinks pores, segregation and primary intermetallics. An alumina crucible insulates the charge from the block: 27 s (about 30 µm), far faster than its rated cooling | lower the BN-washed cup onto a copper block | in the kit |
-| Superheat and time for master alloys | Al-Cu, Al-Si and Al-Mg dissolve at 700–750 °C; Al-10Zr, Al-Cr and Al-Fe need about 800–850 °C for 3–5 min (starting windows from Edison's casting review). Keep the liquid hold to 3–5 min and stay under about 800 °C otherwise, to limit carbide on graphite | add slow-dissolving master alloys first and Mg and Zn last; check for undissolved residue in the sections | none |
+| Power at the powder | Layer as melted (as spread) | 25 °C | 200 °C | 300 °C | 400 °C |
+|---|---|---:|---:|---:|---:|
+| 174 W (200 W through the optics as drawn) | 30 µm (60 µm) | 2 (0) | 6 (4) | 8 (6) | 8 (8) |
+| 174 W | 40 µm (80 µm) | 0 (0) | 4 (1) | 6 (4) | 8 (7) |
+| 200 W (all of it at the surface) | 30 µm (60 µm) | 4 (1) | 8 (5) | 8 (7) | 8 (8) |
+| 200 W | 40 µm (80 µm) | 0 (0) | 4 (3) | 8 (5) | 8 (8) |
+| 348 W (400 W through the optics) | 30 µm (60 µm) | 8 (6) | 8 (8) | 8 (8) | 8 (8) |
+| 348 W | 40 µm (80 µm) | 0 (0) | 8 (7) | 8 (8) | 8 (8) |
+| 400 W | 30 µm (60 µm) | 8 (7) | 8 (8) | 8 (8) | 8 (8) |
 
-The kit comes to **$2,000–4,000**, with its safety items. From search results on 2026-12-15: fine-grain graphite rod
-for the cups at $19–30, alumina crucibles for slow melts at $10.95 each (MTI), BN aerosol at $49–77 a can, an Omega
-KMQXL-062U-12 thermocouple at $79–99, a KF40 thermocouple feedthrough at $377–426 (AccuGlass), a polycarbonate bench
-shield at $182–549 (Ward's, Flinn) and a face shield with headgear at $64 (Uline). The FR coat (S15) and heat gloves
-(S24) are parts.csv rows. The thermocouple filter, catch dish, copper chill, master alloys (quoted on request only)
-and metallography consumables are estimates ([`out/costs.json`](out/costs.json)).
+![Which alloys one 30 µm powder layer fuses at 174 W on a 25–400 °C block, and at what scan rate](img/single-layer-windows-174w.png)
 
-Commission the alloys easiest first (Edison's [casting review](edison/small-melt-casting/answer.md)): Al-Si and
-hypoeutectic Al-Ce, which have no added Mg or Zn, then Al-Cu and Al-Mn-Cr-Zr, then Al-Mg-Sc-Zr, with Al-Zn-Mg-Cu
-last.
+- **At 174 W, 30 µm layers on a 300 °C block open every alloy at A = 0.20**, at 33–117 mm²/s, and all but pure Al and
+  Al-Fe at 0.15. A 400 °C block opens all eight at either absorptivity, at 82–145 mm²/s (38–135 at 0.15). On a 200 °C
+  plate, 1100 and Al-Fe stay closed. On a 25 °C plate only AlSi10Mg and Al-Mg open (23–38 mm²/s).
+- **The 40 µm row is why the powder has to be sieved.** Ultrasonically atomized Al runs coarse (§5), and a layer
+  must be spread deeper than its largest particles. A 60 µm spread wants powder under about 63 µm, and an 80 µm one
+  melts down to 40 µm, which 174 W reaches only on a 400 °C block. A 63 µm sieve and a 50–63 µm shim frame keep the
+  layer at 30 µm (estimate).
+- **At no layer thickness does a 25 °C plate open every alloy, and at 40 µm it opens none, even at 400 W.** King's
+  margin caps how deep the 76 µm spot can melt without keyholing. A 40 µm layer needs a pool at least
+  40/√0.45 ≈ 60 µm deep by Tang's rule before the hatch term is counted, and on a cold plate the capped pools don't
+  get there (model). A hot block, or 400 W with a 200 °C plate, is what opens the thicker layers.
+- **Hold times are short.** A single layer on a 20 × 20 mm face at 33–145 mm²/s takes 3–12 s of scanning (model). The
+  block's soak, not the scan, sets how long the alloy sits at 300–400 °C. That is minutes, against hours in an LPBF
+  build on a heated plate, though Velikajne 2026 saw 7075 lose about 1 wt% Zn and 0.3 wt% Mg at every preheat up to
+  400 °C in builds (§6.4).
+- **A hot block slows the cooling.** By §3.4's scaling at the same power, a 300 °C block cools a powder pool about
+  (640 − 200)² / (640 − 300)² ≈ 1.7× slower than a 200 °C LPBF plate, and a 400 °C block about 3.4× slower (constant
+  properties; §3.4a found the temperature-dependent case slower still). By λ ∝ Ṫ^(−0.324), cells come out about 20 %
+  and 50 % coarser (estimate).
 
-**Safety.** Molten Al and water can explode as steam, even with a trace of moisture, so dry every charge, master
-alloy, coating, tool and crucible in an oven first. Keep the coil's cooling-water fittings out of any spill path,
-with RF power interlocked to water flow, and never use water on molten Al. Exhaust the Mg and Zn oxide fume, and
-expect metal condensate in the vacuum foreline, where it can be pyrophoric. (All from the casting review.)
+## 4. Can the induction module cast the lab's aluminum alloys without atomizing?
 
-What the models say ([`models/furnace_casting.py`](models/furnace_casting.py),
-[`models/induction_em.py`](models/induction_em.py)):
+**Yes, in two ways, both off-label until AMAZEMET agrees in writing.** The furnace head comes from a line built for
+"melting, pouring and vacuum casting ... of copper- or aluminium-alloys" (Indutherm's GU500 manual, §2.1). But the
+rePOWDER uses it to feed a sonotrode, and no record in the lab's notes shows AMAZEMET allowing or forbidding a melt
+that isn't atomized. Nothing in the literature does it either: Edison's
+[casting review](edison/atomizer-melt-casting/answer.md) found "no publication ... that diverts part of a single
+rePOWDER induction melt into a cast coupon", and no AMAZEMET instruction approving a pour onto a stopped sonotrode.
+The closest published work, on a rePOWDER at Mintek, made Al-10Cu powder by induction and a separate 50 g rod in the
+machine's arc module (Ukabhai et al. 2025,
+[doi:10.1051/matecconf/202541703001](https://doi.org/10.1051/matecconf/202541703001); from its abstract and Edison's
+extraction, since the publisher's page showed a captcha). The lab's unit has no arc module.
 
-- **Coupling.** At 30–60 kHz the BN-washed cup with a 20 × 20 mm (17 g) charge couples at 31–52 % efficiency in the
-  furnace's coil, and the alumina-crucible cup with 15 g at 34–56 % (42–49 % at 45 kHz for both). The graphite takes
-  75–95 % of the load's power, and the generator could put 1.2–2.4 kW into the load before its 90 kvar limit. A bare
-  25 mm Al disk in the same coil couples at only 10 % (200–290 W at most), so the susceptor does the heating. That is
-  how the furnace already works.
-- **Heat.** The BN-washed cup loses 63 W at 400 °C and 273 W at 750 °C. With 600 W absorbed, a 17 g charge starts to
-  melt at 51 s, is fully molten at 68 s and reaches 750 °C at 81 s. At 300 W it reaches 750 °C at 276 s. The alumina
-  crucible adds 20 g to heat: 15 g in it reaches 750 °C at 98 s on 600 W and at 363 s on 300 W.
-- **The alumina crucible's rate limit.** MTI rates its crucibles (Al₂O₃ over 99.5 %) for heating and cooling at no
-  more than 5 °C/min
-  ([listing](https://mtixtl.com/products/cylindrical-high-purity-alumina-crucible-for-thermal-analysis), 2026-12-15).
-  The model heats the crucible at 120–440 °C/min, and freezing with the power off cools it at about 60 °C/min. The
-  cool-down after that runs at 70 °C/min at 400 °C and is still 9 °C/min at 100 °C, nearly twice the rating (model,
-  `cool_down` in [`out/furnace_casting.json`](out/furnace_casting.json)). Held to 5 °C/min, a cast would take about 5
-  h, 2.4 h each way, and would freeze through a 50 °C range in 10 min (calculation), for an SDAS near 85 µm (estimate,
-  from the model's SDAS rule), at the coarse end of the casting review's range for freezing in a crucible (table
-  below). So the BN-washed cup is the casting route, and the alumina crucible is for slow melts. Whether a crucible
-  this thin survives faster rates is untested.
-- **Skin depth** at 45 kHz is 0.47 mm in 6061 at 25 °C, 0.70 mm at 400 °C, 1.2 mm in liquid Al and 7.5 mm in graphite.
+The routes, with the casting model ([`models/repowder_casting.py`](models/repowder_casting.py),
+[`out/repowder_casting.json`](out/repowder_casting.json)):
 
-**How the routes compare** (cooling rate and SDAS ranges from Edison's casting review; they depend on geometry):
+| Route | What it gives | Cooling (model) | What it needs | Risks to the machine |
+|---|---|---|---|---|
+| **A. Freeze in the crucible.** Melt, hold, power off with the rod down; the charge freezes where it is, as after a generator trip | A ring 57 mm across around the 12.6 mm rod: 100 g is 15 mm tall, 300 g 46 mm, 499 g 76 mm. Enough to slice many substrates | Starts to freeze 1.5–10 min after power-off and finishes at 3–24 min; local freezing 78–850 s; SDAS 43–95 µm. Reaches the 400 °C opening limit after 7–40 min and 100 °C after 46–93 min | AMAZEMET's agreement. A KF-50 blank to close the cone while the cup is off (estimate). Cooling water on throughout, as the trainer says for "a large unpoured chunk". No Si-bearing alloys | "Unpoured silicon cracks the crucible on cooling" (trainer). A skull left in the crucible pulled the BN coat off on Oct 28. The rod freezes into the ring: aluminum shrinks onto graphite, so the ring has to be cut or pressed off it (estimate), which costs a rod per casting. The crucible stays tied up for the cool-down |
+| **B. Pour into a chill mold.** Ultrasonic stack out (AMAZEMET has a door cap for that), a BN-coated copper mold where the catch bowl sits, the rod lifted | A 100–150 g ingot 30–40 mm across from the whole charge. The lab's rule for stopping a pour partway is still waiting on AMAZEMET, so the mold must take the whole charge | Freezes in 5–61 s; SDAS 17–39 µm. Smaller 5–25 g buttons, if a pour could be split: 2–32 s, 12–32 µm | AMAZEMET's agreement; a 1–2 mm bore and the turbo, so the ingot fills in seconds (a 2 mm bore passes 150 g in 3–8 s; the 0.5–0.7 mm atomizing bores take 68–134 s at the graining pressure, and a slow fill builds a layered, cold-lapped casting, estimate); the mold kit (§6.2) | The melt falls 130–230 mm onto copper and can splash (estimate). With the stack out nothing sits in the stream. A mold that can't take the whole charge would overflow into the cone and down to the cup, which is how the cup was lost on Nov 13 |
+| **C. Keep the catch bowl's puck from a powder run.** What the bowl already does | Whatever didn't atomize: on Oct 28 most of an 858 g bronze charge ran off the plate into the bowl as one puck | Uncontrolled; the bowl is a jewelry melting dish (its material isn't recorded) | Nothing new. Weigh it and section it | None beyond the run's. AMAZEMET's engineer said bowl metal can be reused "without an issue"; the lab's position is only after cleaning, since its O, C and B pickup is unknown |
+| **Not: pour onto a stopped plate** | | | | On Oct 6, with the ultrasonic system not switched on, most of a 180 g Al charge ended up frozen on the sonotrode, the plate and the bowl, or as unatomized metal (the lab's estimate from a photo). On Oct 8 the drips froze on the plate's tip. On bare carbon fiber Al "wets and penetrates". Worse, a plate that vibrates without atomizing throws liquid shot into the cone: that wrecked the cup on Nov 13 |
 
-| Route | Cooling rate | SDAS | Notes |
-|---|---:|---:|---|
-| Freezing in the crucible, as this furnace would | 1–10 K/s | 30–100 µm | the model gives 0.9 K/s in the crucible and 5.5 K/s on the copper chill |
-| Pouring into a copper chill or wedge mold | 100–500 K/s | 5–15 µm | needs a pour, which the tube can't take; a wedge gives a range of cooling rates in one casting |
-| Arc melting on a water-cooled copper hearth | 10–100 K/s | 10–50 µm | no crucible, but heavy Mg and Zn loss; flip and remelt 3–5 times; the lab has no arc melter |
-| Suction casting after arc melting | 60–250 K/s | 1–5 µm | 2–4 mm rods. The 1–5 µm is the arm spacing of Al₆Mn crystals in Al-Mn castings, and the cooling rates were measured on metallic glasses, so this row doesn't compare directly with the α-Al SDAS in the others |
-| Melt spinning | 10⁵–10⁷ K/s | submicron | ribbons; brackets LPBF solute trapping, but they are too thin to lase |
-| LPBF, for comparison | 10⁵–10⁷ K/s | 0.5–2 µm cells | Edison's casting review gives 10⁴–10⁷; its absorptivity and crack-index reviews give 10⁵–10⁷ for Al |
+Sources for the table: freezing a large unpoured chunk
+([trainer, notes L236](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/notes/groupA.md#L236);
+SOP [L264–L267](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L264-L267),
+[L293–L295](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L293-L295));
+the BN coat and the Oct 28 puck
+([Oct 28 log](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/413e717e0a4ba7ea37b6a42df13e95e6af6a483d/atomizer-runs/2026-10-28/README.md#L230));
+where unatomized metal went on each bronze run
+([Nov 13 analysis](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d2d0d04daf289ed3f77ca9c634dfeeaf5e15c900/atomizer-runs/2026-11-13/README.md#L165-L180));
+the door cap
+([AMAZEMET chat](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1ea7c0e22fcf15501060b6c4a0b2e68f81f962ec/atomizer-runs/2026-11-13/amazemet-chat/transcript.md#L107));
+stopping a pour
+([reference L154](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/14d236c258fa11284420a054c2192d83feb57149/atomizer-charge/repowder-reference/README.md#L154);
+[Nov 13 analysis L228–L231](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d2d0d04daf289ed3f77ca9c634dfeeaf5e15c900/atomizer-runs/2026-11-13/README.md#L228-L231));
+Oct 6 ([run notes](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/runs/2026-10-06.md#L259));
+Oct 8 ([runs table](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13623c7961fcce12ee4d5d2033f4d8c9936/atomizer-runs/runs.csv));
+bowl metal
+([Oct 21 log](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5d1cf0c7fec34babb471c8691f7f4694b4132c10/atomizer-runs/2026-10-21/README.md#L323),
+[Oct 28 log](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/413e717e0a4ba7ea37b6a42df13e95e6af6a483d/atomizer-runs/2026-10-28/README.md#L285)).
 
-Short of melt spinning, no casting route reaches LPBF's cooling rate, and none needs to: the laser remelts the
-surface. The casting has to be sound, homogeneous, of the right composition and fine enough that its primary
-intermetallics dissolve in the laser pool. A chill helps with all four.
+**What the model assumes, and its checks.**
+- **Route A** lumps the charge and a graphite crucible of 392 g (an 8 mm wall and a 15 mm base, estimates around the
+  scaled bore). It brackets the heat loss after power-off between two cases. In one the crucible radiates straight
+  to the water-cooled coil (emissivity 0.8). In the other a 10 mm ceramic sleeve sits in between. Those give 1,224
+  and 334 W at 700 °C. As a check, the 3.9 kW the generator held at 1300 °C on Oct 28 implies 2.0–3.1 kW lost from
+  the crucible, at 50–80 % coil efficiency (an estimate). Scaled to 700 °C that is 283–1,646 W, which the two cases
+  roughly bracket.
+- **Route B** lumps the casting and the mold, with an interface coefficient of 300–3,000 W/m²·K (estimate). Run on a
+  19 mm rod, it gives SDAS of 31 µm at 300 W/m²·K and 15 µm at 3,000. Measured castings in 19 mm copper molds run
+  26–59 µm (Khajeh 2011, [doi:10.14288/1.0072022](https://doi.org/10.14288/1.0072022), as Edison extracted it). The
+  model matches that only at about 50–400 W/m²·K, at and below its slow end. Real molds form air gaps and warm up, so
+  read route B's SDAS as a lower bound.
+- **The SDAS rule** is λ₂ = 10 µm·(t_f/1 s)^⅓, mid-range for Al alloys (estimate). It is the rule the first answer
+  used for the custom furnace, so the two compare.
+- **The pour rates** come from an orifice with a 0.5 mm bore and a discharge coefficient of 0.6. That gives 1.1 g/s
+  for Al at 0.19 bar and 5.6 g/s for bronze at 1.48 bar, against the measured 1 g/s (Oct 21) and 5.1 g/s (Oct 27).
 
-**What it would need to do more.**
-- **Rods:** a bottom-pour crucible pushed by argon overpressure into a copper rod mold below the coil, as melt
-  spinners eject their melt, would fit in the tube and give 100–500 K/s (estimate, untested).
-- **Bigger charges:** a quartz tube and coil about 50–60 mm across would melt 50–100 g, still frozen in place, using
-  the power the generator has to spare (estimate).
-- **Plates:** a bigger chamber with a tilt-pour crucible and a mold.
+**How the routes compare with each other and with LPBF** (the crucible, chill and LPBF rows are models; the rest are
+ranges from Edison's [casting review](edison/small-melt-casting/answer.md) of the first answer):
 
-## 5. The options in detail
+| Route | SDAS | Notes |
+|---|---:|---|
+| rePOWDER crucible, frozen in place (route A) | 43–95 µm | slowest; coarse primary intermetallics |
+| rePOWDER pour into a copper mold (route B) | 17–39 µm | a lower bound; needs a fast pour |
+| Custom furnace, 17 g button in its cup, or on a copper chill (§7) | about 38 and 21 µm | the first answer's model |
+| Arc melting on a water-cooled copper hearth | 10–50 µm | the lab has no arc melter |
+| LPBF, for comparison | 0.5–2 µm cells | 10⁵–10⁷ K/s |
 
-### 5.1 Rank 1: cast-and-lase screen (issue options 1, 4 and 5)
+No casting route reaches LPBF's cooling rate, and none needs to: the laser remelts the surface. The casting has to be
+sound, homogeneous, of the right composition, and fine enough that its primary intermetallics dissolve in the laser
+pool. On that last point the rePOWDER's crucible is the weakest route of all, which matters most for the Zr, Sc, Ti,
+Mn and Fe alloys (§6.2).
 
-Cast 10–20 g buttons of each composition in the furnace. Section, grind and bead-blast them to one finish. Then lase
-on each button:
+**Heat into the machine.** An aluminum charge carries less heat than the bronze runs the chamber and cup have
+survived. Melt at 800 °C holds 1.22 kJ/g above room temperature, so 250 g is 305 kJ, about half the 641 kJ of the
+816 g bronze charge poured at 1300 °C on Nov 13. At 800 °C it radiates 0.22 times as much as melt at 1300 °C (model).
+What wrecked the cup was not the heat but where it went: "Runs that made powder, or that left a puck in the catch
+bowl, put almost no heat into the cup"
+([Nov 13 analysis](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d2d0d04daf289ed3f77ca9c634dfeeaf5e15c900/atomizer-runs/2026-11-13/README.md#L268-L269)).
 
-- single tracks at 200 W and 0.1–1.0 m/s. In the model at 200 W the 0.1 m/s tracks pass King's keyhole margin in five
-  of the eight alloys (King's number 23–31 against the 22.5 margin; the threshold is about 30), and in three at the
-  174 W the optics deliver (§3.2). On the hot block at T0* all eight also pass Gan's keyhole number (Ke 16–28 against
-  the conduction limit of 12), and so does AlSi10Mg at 0.5 m/s (Ke 12.4). So the slow tracks show which alloys keyhole
-  at 0.1 m/s;
-- 5 × 5 mm pads at 50–80 µm hatch, which add the overlap and restraint a single track lacks (the crack ranking
-  comes from these);
-- the same at 25 °C and 200 °C, then at the pool-matching preheat on the hot block (rank 2).
+**Contamination between alloys.** The lab already keeps a crucible, rod, nozzle and plate for each alloy family,
+cleans for about 1 h between alloys, and keeps Cu and Al residues apart because together they make thermite
+([lab SOP L204–L205, L235](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/863a73d37526aa1a715fd4ff433a49df103b0782/SOP/atomizer-sop.md#L235);
+SOP [L177](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L177)).
+AMAZEMET's FAQ gives 2–4 h for a full material change. A casting adds nothing new here. The plate is the bigger
+source of pickup in powder:
+- Mo-enriched swirls in Al-Zr-X powder atomized on a TZM sonotrode (Ekaputra et al. 2026);
+- 5–10 µm carbon fibers shed into aluminum-bronze powder from a woven carbon plate (Müller et al. 2023,
+  [doi:10.1088/1757-899X/1296/1/012036](https://doi.org/10.1088/1757-899X/1296/1/012036)).
 
-Calibrate absorptivity by calorimetry on the same buttons. Then age the tracks in the furnace under argon, with the
-thermocouple.
+Both are as Edison extracted them in the [casting review](edison/atomizer-melt-casting/answer.md). No study measures
+carryover between alloys in a rePOWDER, so section and analyze the first casting or powder of each family by ICP.
+
+**Composition.** The rePOWDER's washes pump the chamber to about 16 mbar absolute, and under vacuum Zn and Mg leave
+fast. A vacuum induction furnace removed 6 % of the Zn from Al-6.3Zn at 1000 Pa and 953 K, and 96 % at 10 Pa and
+1103 K (Smalcerz et al. 2021, [doi:10.3390/ma14216641](https://doi.org/10.3390/ma14216641)). So wash only while the
+charge is solid, melt under the 150 mbar argon overpressure, and add Mg and Zn last. The first answer's Edison
+[Mg and Zn review](edison/mg-zn-recovery/answer.md) found no measured losses for small melts under argon. It
+extrapolated under 1 % for Zn and 1–5 % for Mg, mostly as dross, and gave starting overcharges of 3–5 % Mg and 1–2 % Zn.
+
+**So the casting answer is:**
+- **Route A** for non-Si alloys, as a source of same-melt substrates and as a fallback for a composition that won't
+  atomize. It needs AMAZEMET's OK and costs a rod each time.
+- **Route B** only if AMAZEMET agrees to a pour with the stack out and a bigger bore.
+- **Route C** on every powder run, for free.
+- **The custom furnace** (§7) for Al-Si buttons and for anything the lab doesn't want to risk the atomizer's
+  consumables on.
+
+## 5. Powder: how much one run gives, what size, and how fast
+
+**Published aluminum distributions** ([`models/atomizer_powder.py`](models/atomizer_powder.py),
+[`out/atomizer_powder.json`](out/atomizer_powder.json)). Each was fitted as a split lognormal through its reported
+D10, D50 and D90, and the mass in a size cut read off it:
+
+| Source | Machine and settings | D10 / D50 / D90 (µm) | In 15–63 µm | In 20–63 µm |
+|---|---|---|---:|---:|
+| Singh et al. 2025, [arXiv 2510.06446](https://arxiv.org/abs/2510.06446) (JHU): pure Al | AMAZEMET induction module, BN-coated graphite crucible, stopper and overpressure pour, carbon-fiber-composite plate at 60 kHz; powder under 300 µm, 80–90 % of the charge | 42 / 70 / 159 | 40 % | 40 % |
+| same: Al-13Si | as above | 44 / 80 / 162 | 30 % | 30 % |
+| same: Al-33Cu | as above | 45 / 91 / 194 | 25 % | 25 % |
+| same: Al-33Mg | as above | 66 / 128 / 230 | 9 % | 9 % |
+| Priyadarshi et al. 2024, [doi:10.1016/j.addma.2024.104033](https://doi.org/10.1016/j.addma.2024.104033): pure Al, 60 % power | AMAZEMET co-authors (the paper doesn't name the model): 250 g of granules melted by induction in a graphite crucible at 800 °C under argon, 0.5 mm nozzle, 200 mbar pour (about 50 cm³/min), carbon-fiber plate at 60 kHz; yield "consistently exceeded 80%" | 18.2 / 31.8 / 59.1 | 88 % | 78 % |
+| same, 100 % power | as above | 21.3 / 41.7 / 82.8 | 75 % | 70 % |
+| Yankin et al. 2025, [doi:10.1038/s41598-025-06086-7](https://doi.org/10.1038/s41598-025-06086-7): AlSi12 | ATO Lab+ at 35 kHz, wire melted by arc (not a rePOWDER) | 38.7–44.7 / 52.3–54.7 / 66.4–72.7 | 74–84 % | 74–84 % |
+
+Singh's and Priyadarshi's numbers were read in the papers (arXiv full text; the UCL Discovery copy of Priyadarshi's,
+Table A3 and section 2.3), Yankin's in its PMC copy. Priyadarshi put the fine, narrow powder down to the slow pour,
+about 50 cm³/min: "larger stream of molten metal results in coarser particles". Two more rePOWDER aluminum results
+come from Edison's [powder review](edison/ua-al-powder-yield/answer.md) and weren't checked against the papers:
+- induction runs of an Al-SiC composite gave at best "nearly 50" % powder, and 40 kHz was about twice as efficient as
+  60 kHz (Jedynak et al. 2024, [doi:10.21741/9781644903131-17](https://doi.org/10.21741/9781644903131-17));
+- in an AMAZEMET-authored study of plate coatings (2026,
+  [doi:10.3390/ma19132803](https://doi.org/10.3390/ma19132803)), CuSn8 runs of about 500 g gave 80–90 %. That is
+  bronze, not aluminum.
+
+**At the lab's 40 kHz.** Lang's capillary-wave relation puts the median droplet at 0.34 times the wavelength, so size
+scales as f^(−2/3). Moving a 60 kHz distribution to 40 kHz makes it 1.31× coarser, which matches AMAZEMET's own d50
+ranges (35–45 µm at 60 kHz, 45–60 µm at 40 kHz). For liquid Al, Lang gives d50 = 61 µm at 40 kHz and 47 µm at 60 kHz
+(σ = 0.87 N/m, an estimate within 0.80–0.91; ρ = 2375 kg/m³). Singh's measured D50s are 1.5–2.8× Lang's, as is usual
+when the melt arrives faster than the plate can atomize it (model). The lab's own aluminum looked closer to Singh's
+than to Priyadarshi's: groups at 40–60 and 90–110 µm (§2.3).
+
+**The lab's one measured run points to Singh's rows.** The Oct 27 bronze is the only distribution measured on the
+lab's machine (§2.3).
+- Its D50 of 104 µm is 2.2× what Lang gives for bronze at 40 kHz (46 µm, at an estimated 1.2 N/m and 7,500 kg/m³).
+  That is inside Singh's 1.5–2.8×.
+- By Lang's (σ/ρ)^(1/3), aluminum run the same way would come out 1.32× coarser still: D50 about 137 µm, with 11 % of
+  the powder in 15–63 µm. That is 17–30 g from a 300 g charge (model, `lab_bronze_check` in
+  [`out/atomizer_powder.json`](out/atomizer_powder.json)).
+- 10 % of the pooled bronze charge passed 63 µm.
+
+So plan on the Singh rows until a weighed aluminum run says otherwise.
+
+**Grams of 15–63 µm powder per run** (model, at 40 kHz; each cell spans 50, 80 and 90 % of the charge made into
+powder):
+
+| Distribution, moved to 40 kHz | Its D50 | 169 g (the lab's Oct runs) | 300 g (the trainer's charge) | 499 g (the rim) |
+|---|---:|---:|---:|---:|
+| Singh, pure Al | 92 µm | 15 / 23 / 26 | 26 / 42 / 47 | 43 / 69 / 78 |
+| Singh, Al-13Si | 105 µm | 12 / 19 / 21 | 21 / 33 / 37 | 34 / 55 / 62 |
+| Singh, Al-33Cu | 119 µm | 10 / 17 / 19 | 18 / 29 / 33 | 31 / 49 / 55 |
+| Singh, Al-33Mg | 168 µm | 2 / 4 / 4 | 4 / 7 / 8 | 7 / 12 / 13 |
+| Priyadarshi, 60 % power | 42 µm | 67 / 107 / 121 | 119 / 191 / 214 | 198 / 317 / 356 |
+| Priyadarshi, 100 % power | 55 µm | 51 / 81 / 91 | 90 / 144 / 161 | 149 / 239 / 268 |
+
+At 60 kHz as published, the same 300 g charge gives 13–107 g on Singh's distributions and 113–237 g on Priyadarshi's.
+
+![Grams of 15–63 µm powder from one 300 g charge at 40 kHz for each distribution, against what a pad and one composition need](img/powder-per-run.png)
+
+**What that feeds** (estimates from geometry, at a packing of 0.5 and 2.7 g/cm³):
+- One 60 µm layer on a 20 × 20 mm face: 0.03 g.
+- What a hand spreader pushes across a 25 mm face: about 0.5 g a pass, most of it not reusable.
+- A 10-layer pad: about 5 g.
+- A 10 mm calorimetry cup filled 1 mm deep: 0.1 g.
+- One load of FT-1's 25 mm sleeve: 15 g ([`fast-track/README.md`](../fast-track/README.md)).
+
+So even the worst row, Al-33Mg at 4–8 g from a 300 g charge, covers a calorimetry cup and a pad, and the middle rows
+cover dozens of pads or a few FT-1 loads. Two things the lab's records show:
+- Its runs so far haven't reached even the 50 % column. No aluminum powder has been weighed (§2.3).
+- A 63 µm sieve throws away most of a Singh-like run.
+- The pour rate isn't what holds the lab back. Priyadarshi credited their fine powder to a slow pour, but the lab's
+  Oct 21 pour was slower still: about 1 g/s, or 25 cm³/min of liquid Al, against their 50 cm³/min. Their nozzle and
+  pour pressure (0.5 mm, 200 mbar) match the lab's (0.5 mm, 0.19 bar).
+- What the lab's own run notes blame is placement and timing
+  ([`runs.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13623c7961fcce12ee4d5d2033f4d8c9936/atomizer-runs/runs.csv)):
+  - the plate too far from the stream, or too low;
+  - the stream landing on the upper sonotrode;
+  - the vibration starting after the pour;
+  - too little amplitude for a carbon-fiber plate.
+
+  Oct 22, with the plate nearly in place, "went a lot better", and the next step the notes ask for is a gauge to set
+  the plate height the same way every run.
+- AMAZEMET's 1.5:1 booster gives the finest powder, but it "needs good wetting and a slow controlled pour"
+  (SOP [L132](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L132)).
+
+**How fast.**
+- **The pour.** About 1 g/s (Oct 21), so a 300 g charge atomizes in about 5 min (model).
+- **One run, end to end.** AMAZEMET's trainer: "Full run with cleaning and prep: ~1 h for Al"
+  ([timestamps L304](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/timestamps.md#L304)).
+  The lab's Oct 21 run took 25 min from the cold wash to the pour and "about … 35 minutes to do the whole run", then
+  2 h of clean-up
+  ([Oct 21 log](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5d1cf0c7fec34babb471c8691f7f4694b4132c10/atomizer-runs/2026-10-21/README.md#L196-L222)).
+- **A change of alloy.** About 1 h of cleaning
+  ([lab SOP L235](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/863a73d37526aa1a715fd4ff433a49df103b0782/SOP/atomizer-sop.md#L235)),
+  or 2–4 h with purging by AMAZEMET's FAQ.
+- **Per day.** Two aluminum runs of one alloy, or one new composition with its change (estimate). That makes two to
+  five compositions a week if every run atomizes (estimate). The lab managed three aluminum runs in a day only with
+  the trainer, on Sep 29
+  (SOP [L304–L306](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L304-L306)),
+  and one a day since
+  ([`runs.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13623c7961fcce12ee4d5d2033f4d8c9936/atomizer-runs/runs.csv)).
+- **Argon.** About ten runs per cylinder by the operator's estimate
+  ([Oct 20 notes](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5d1cf0c7fec34babb471c8691f7f4694b4132c10/atomizer-runs/2026-10-20/README.md#L87-L88)),
+  or 11–18 from the cylinder gauge at 100–160 psi a run
+  ([`argon.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/5d1cf0c7fec34babb471c8691f7f4694b4132c10/atomizer-runs/2026-10-20/argon.md#L55)).
+
+## 6. The options in detail
+
+### 6.1 Rank 1: atomizer powder on the hot block (issue options 2 and 3, and the heated cup)
+
+**What you do.**
+1. Atomize one 250–300 g charge of the composition (§5).
+2. Keep a substrate from the same melt:
+   - the catch bowl's puck, if the run leaves one (route C, §4);
+   - otherwise a slug frozen in the crucible (route A, no Si) or a chill ingot (route B) from a casting run of the
+     same charge material.
+
+   Slice it 2–3 mm thick and bead-blast it (estimate).
+3. Sieve the powder under 63 µm, the cut the lab already makes, and under 45 µm for thinner layers.
+4. Set the slice in a 0.5–1 mm pocket in a top plate on the hot block, hold it at 300–400 °C under argon cover, and
+   spread one layer with a straight-edge blade over a 50–63 µm shim frame. That spread layer melts down to about
+   25–30 µm (§3.6).
+5. Lase single tracks, then hatched single layers, at the powers and speeds the window search opens for that alloy
+   (§3.6).
+6. Build 3–10-layer pads by adding a 25 µm shim a layer, so the layers settle at about 25 µm, as LPBF's own layers
+   do (estimate).
+7. Measure the powder's absorptivity in a 10 mm calorimetry cup on its own insulated holder (rank 3).
+
+This covers the issue's "small heated cup": a shallow pocket that holds a slice and a frame. A deep cup of loose
+powder only tells you absorptivity (§6.5).
 
 **What it tells you**
-- **Solidification-crack susceptibility at LPBF cooling rates:** cracks per mm² of pad and per mm of track, ranked
-  against Kou's index |dT/d(f_S^½)| from a Scheil calculation. The index can't see grain refiners (Zr, Sc, Ti, TiB₂),
-  which stop cracking by making the grains equiaxed rather than by changing the freezing path (Edison's [crack-index
-  review](edison/crack-indices/answer.md)). Compositions that rely on a refiner are where an experimental screen adds
-  the most.
+- Whether the real feedstock consolidates at 200 W: balling, lack of fusion within a layer, denudation and spatter.
+- Cracking in layers made from powder, counted per mm² of pad.
+- The powder's own absorptivity, about twice a bare surface's (Trapp 2017).
+- Cell size, primary intermetallics, pore types and hardness.
+- The powder's size, shape, satellites and oxide, which no casting option sees.
+
+**How well it predicts LPBF**
+- **The closest of the options.** It uses the powder LPBF would use, in layers of LPBF thickness, at LPBF scan
+  speeds.
+- **Ultrasonic powder at 200 W has printed dense AlSi10Mg.** Medapati et al. (2026,
+  [doi:10.2351/7.0001913](https://doi.org/10.2351/7.0001913)) atomized recycled AlSi10Mg in two ultrasonic systems
+  and built 10 × 10 × 4 mm cubes on a 200 W One Click Metal machine. The run used 180 W, 1.2 m/s, 20 µm layers and
+  0.11 mm hatch. All the cubes were more than 99.3 % dense (the density is from the abstract; the settings are as
+  Edison extracted them, [powder review](edison/ua-al-powder-yield/answer.md)). That is a build, not a screen, but
+  it shows the powder route and the power class work together for the reference alloy. The thinner layers are what
+  let 200 W do it, as §3.2 found.
+- **One layer misses what stacking does:** lack of fusion between layers, heat build-up, in-situ aging, residual
+  stress and liquation in reheated layers. Pads of 3–10 layers catch part of it. Rank crack resistance on pads, not
+  on single tracks: Del Guercio et al. (2024, §6.2) saw single tracks stay crack-free at settings where LPBF cubes
+  cracked.
+- **The substrate dilutes the first layers.** On a substrate of another composition, the first layer is 67–86 %
+  substrate. It takes 10–30 layers to reach 98 % of the powder's composition (Böhm et al. 2020,
+  [doi:10.3390/met10091222](https://doi.org/10.3390/met10091222)). A same-melt slice removes that. The pool still
+  remelts some of the casting, with its coarse intermetallics, so read cracks and cells from the top of the layer
+  and from the pads.
+- **A hot block cools the pool more slowly than an LPBF plate.** At the same power and speed, a 300 °C block cools a
+  pool about 1.7× slower than a 200 °C LPBF plate, and a 400 °C block about 3.4× slower. Cells come out about 20 %
+  and 50 % coarser (estimate, §3.6).
+- **The block also ages the layer.** The soak lasts minutes, against hours in an LPBF build, so it ages less than a
+  build on a heated plate does (§6.4). Velikajne 2026 saw 7075 lose about 1 wt% Zn and 0.3 wt% Mg in builds at
+  every preheat up to 400 °C.
+- **Powder from these runs may carry more oxide than a commercial lot.** The chamber read 352 ppm O₂ during the Nov 13
+  pour, against the SOP's purge limit of 29 ppm (§2.1, §2.2), and no powder's oxygen has been measured. Measure it
+  before reading porosity as an alloy effect.
+
+**Hardware beyond what the lab owns** ([`out/costs.json`](out/costs.json))
+
+| Item | Cost | Basis |
+|---|---|---|
+| 200 W laser station: L1b laser, L3 scan head, L4 lens, L5b RTC4 card, supplies and cables, L8 window, L9 power check, L10 chiller, PC and Pi I/O, E1 box, S1/S5/S6 interlocks, three pairs of S2 eyewear, labels, G1–G4 argon and HEPA | **$10,500–15,500** | parts.csv rows; $2,500–5,500 of it is the rows' own estimates (chiller, PC, safety relay, argon, cables) |
+| Hot block: H2 controller with an independent limit, H3 thermocouples, H4b standoffs, four cartridge heaters, a drilled block | **$740–1,500** | parts.csv rows, search-result prices for the heaters, an estimate for the block (§6.4) |
+| Powder-layer kit: a pocketed top plate, shim frames and blade, a No. 325 (45 µm) sieve, a powder calorimetry cup, and the powder-safety rows S13–S21 | **$2,500–6,000** | the sieve at $74.50 (a search result in byu-vcl's sieve order); estimates for the plate, frames and cup; parts.csv for S13–S21. The S20 vacuum is $0 if the room's explosion-proof vacuum is listed for Class II, Division 1, Group E dust (§2.5), and about $3,000 if not |
+| The atomizer's collection cup (the B′ 316L cup is designed but not ordered), plates and boosters | not priced here | [`atomizer-collection-cup/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/eb6ebcaca82ba92e0f82489074e45fd3322b2da8/atomizer-collection-cup/README.md); AMAZEMET consumables are left out |
+| **Total** | **about $14,000–23,000** | sum of the rows above |
+
+**Safety**
+- **Laser.** The Class 4 beam stays inside a Class 1 box with an interlocked lid (E1, S1, S5), as in the fast-track
+  [safety kit](../fast-track/day0/safety-equipment.md). Use LG1 eyewear for alignment, and get the LSO's approval
+  first.
+- **Back-reflection.** Aluminum absorbs only 5–20 % of the beam and reflects the rest (§3). Light that comes back up
+  the beam path can damage the fiber laser itself. The lab's
+  [back-reflection study](../analysis/optics/back-reflection/README.md) (#454) found:
+  - at 400 W, a polished plate square to the beam sends 309–357 W back into the lens;
+  - at the nearest scanned point, a ground or as-machined face puts about 0.2–2 W into the fiber's core, and a
+    bead-blasted one about 0.04 W;
+  - even a smooth conduction-mode pool may return up to 0.2–2 W (its upper-bound estimate).
+
+  So:
+  - bead-blast every slice and calorimetry disk, and never lase a ground or polished face;
+  - tilt only in the directions the study gives;
+  - check the laser's back-reflection status bit before arming;
+  - start each test with 50 W lines, and never park the beam.
+
+  A powder layer scatters more than a blasted face, so this rule set covers it (estimate).
+- **Fine aluminum powder** is a combustible metal dust under NFPA 484, 652 and 660
+  ([`safety.md`](../safety.md) §7). AlSi10Mg tested at Kst 151 bar·m/s with an MIE of 80 mJ, pure Al at 4 mJ, and
+  LPBF condensate below 1 mJ. Precautions:
+  - ground and bond everything, and use non-sparking tools;
+  - sieve in the room's glovebox, or in a closed, grounded stack with a lid and pan;
+  - store powder sealed and dry;
+  - keep the room's Class D extinguisher and dry sand at hand;
+  - don't dry-sweep; use a vacuum listed for combustible metal dust (S20);
+  - wear the FR coat (S15) and a respirator.
+
+  The lab's powders have no layer-ignition temperature on record. So spread powder only inside the frame, under
+  argon cover, and keep loose powder off the 300–400 °C block (estimate).
+- **Hot surfaces.** Use S24 gloves, hot-surface labels, the block's independent limit controller, and ceramic
+  standoffs to keep heat off the box's seals.
+- **Molten aluminum in the atomizer.** The rePOWDER's own procedure applies:
+  - dry charges and tools;
+  - argon at overpressure;
+  - open the door at or below 400 °C
+    ([SOP L264](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/7ec59ab1f6dfd0d860261fbe4110d0c4d497ca5c/atomizer-training/sop.md#L264));
+  - face shield and gloves at the bowl.
+
+**Time to a first result**
+- **On the lab's shelf AlSi10Mg (about 250 g).** Single layers at first light on a 25 °C plate: AlSi10Mg is one of
+  the two alloys that opens there at 174 W (§3.6). The station takes 2.4–6.9 weeks, as FT-0
+  ([`fast-track/README.md`](../fast-track/README.md)). On the hot block, 1–2 weeks after that (estimate).
+- **On a new composition.** It waits on the atomizer. First the cup, which is designed but not ordered. Then the O₂
+  check. Then an aluminum recipe whose powder is weighed: two to five runs at one or two a day, so 1–3 weeks
+  (estimate). No date can be given until the cup is ordered.
+
+**Repo results it reuses**
+- [`meltpool_200w.py`](models/meltpool_200w.py)'s `hotlayer` mode (§3.6) and [`atomizer_powder.py`](models/atomizer_powder.py) (§5).
+- The hot block's sizing (§6.4).
+- The fast-track station: [`parts.csv`](../fast-track/parts.csv), the [day-0 safety kit](../fast-track/day0/README.md),
+  the [execution plan](../fast-track/execution-plan.md), and FT-0's hand-spread layer and 48 mm spreader bar.
+- The powder-hazard data in [`safety.md`](../safety.md) §7.
+- The atomizer's training SOP and run records (§2), and the B′ cup design.
+- [`kou_index.py`](models/kou_index.py) and Hyer's Al–Si calibration series (§6.2, §8).
+
+### 6.2 Rank 2: cast-and-lase from the same melt (issue options 1 and 4)
+
+**What you do.**
+1. Cast each composition in the rePOWDER by one of the routes in §4:
+   - a slice of a charge frozen in the crucible (route A, not for Si alloys);
+   - a 100–150 g chill ingot (route B);
+   - the catch bowl's puck from a powder run (route C).
+2. Section, grind and bead-blast the castings to one finish.
+3. Lase on each one:
+   - Single tracks at 174 W and 0.1–1.0 m/s.
+     - At 200 W, the model's 0.1 m/s tracks pass King's keyhole margin in five of the eight alloys (King's number
+       23–31 against the margin of 22.5; the threshold is about 30). At the 174 W the optics deliver, they pass it
+       in three (§3.2).
+     - On the hot block at T0*, all eight also pass Gan's keyhole number (Ke 16–28 against the conduction limit of
+       12), and so does AlSi10Mg at 0.5 m/s (Ke 12.4).
+     - So the slow tracks show which alloys keyhole at 0.1 m/s.
+   - 5 × 5 mm pads at 50–80 µm hatch. These add the overlap and restraint a single track lacks, and the crack
+     ranking comes from them.
+   - The same tracks and pads at 25 °C and 200 °C, then at the pool-matching preheat on the hot block (§6.4).
+4. Calibrate absorptivity by calorimetry on disks cut from the same castings (rank 3).
+5. Age the tracks on the hot block under argon, with its thermocouple.
+
+**What it tells you**
+- **Solidification-crack susceptibility at LPBF cooling rates.** Count cracks per mm² of pad and per mm of track.
+  Rank them against Kou's index |dT/d(f_S^½)| from a Scheil calculation.
+  - The index can't see grain refiners (Zr, Sc, Ti, TiB₂). They stop cracking by making the grains equiaxed, not by
+    changing the freezing path (Edison's [crack-index review](edison/crack-indices/answer.md)).
+  - Compositions that rely on a refiner are where an experimental screen adds the most.
 - **Melt-pool width, depth and shape** against power, speed and preheat. These calibrate absorptivity and the model
   for each alloy, so later LPBF parameters start from data.
 - **Porosity type:** keyhole pores in the slow tracks, pores where a keyhole meets coarse intermetallics (below), and
   gas pores carried over from the casting.
 - **Microstructure:** cell size, columnar or equiaxed grains (Zr, Sc or Ti-B refiners), and primary intermetallics,
   by SEM and EBSD.
-- **Hardness:** as lased, and after direct aging in the furnace. Direct aging is how Al-Zr, Al-Sc and Al-Ce LPBF
-  alloys get their strength.
+- **Hardness:** as lased, and after direct aging. Direct aging is how Al-Zr, Al-Sc and Al-Ce LPBF alloys get their
+  strength.
+- **It works for a composition that won't atomize,** or before the atomizer makes aluminum powder again.
 
 **How well it predicts LPBF**
-- **Crack ranking: good for solidification cracking within an alloy family.** Hyer et al. (2021,
-  [doi:10.1016/j.actamat.2021.116698](https://doi.org/10.1016/j.actamat.2021.116698)) printed six Al–Si binaries (0.5,
-  1, 2, 4, 12.6 and 16 % Si). Al-1Si and Al-2Si cracked, Al-0.5Si showed hairline cracks, and 4 % Si and up didn't.
-  The computed Kou index was large for the first three and small for the rest, though it peaked at 0.5 % rather than
-  at 1–2 %. Wimmer et al. (2023, [doi:10.1007/s40964-023-00523-7](https://doi.org/10.1007/s40964-023-00523-7)) mixed
-  2, 4 and 6 wt% of fine Si powder into 7075 powder and built 5 × 5 × 0.5 mm³ cuboids on a test bench. Cracks fell as
-  Si rose, and 4 wt% Si and up was crack-free. Their Kou index, taken to f_S^½ = 0.97, fell about 65 % at 2 wt% Si and
-  barely moved after that, so it caught the trend but not the line between 2 and 4 % (checked against the paper). Both
-  were LPBF builds, Wimmer's only 0.5 mm tall and from blended powder; neither was a remelting screen. Laser remelting
-  itself has been used to screen Al-Cu 224 with TiB (Pourkhorshid et al. 2025, next bullet), Al-Ce (Roseiro et al.
-  2026, [doi:10.1007/s13632-026-01350-2](https://doi.org/10.1007/s13632-026-01350-2)), Al-1.5Fe (Bertelli et al. 2011,
-  [doi:10.1016/j.optlaseng.2011.01.007](https://doi.org/10.1016/j.optlaseng.2011.01.007)) and AlSi10Mg with and
-  without Ni (de Moura et al. 2022, [doi:10.1007/s00170-022-09263-4](https://doi.org/10.1007/s00170-022-09263-4)).
+- **Crack ranking: good for solidification cracking within an alloy family.**
+  - Hyer et al. (2021, [doi:10.1016/j.actamat.2021.116698](https://doi.org/10.1016/j.actamat.2021.116698)) printed
+    six Al–Si binaries (0.5, 1, 2, 4, 12.6 and 16 % Si). Al-1Si and Al-2Si cracked, Al-0.5Si showed hairline
+    cracks, and 4 % Si and up didn't. The computed Kou index was large for the first three and small for the rest,
+    though it peaked at 0.5 % rather than at 1–2 %.
+  - Wimmer et al. (2023, [doi:10.1007/s40964-023-00523-7](https://doi.org/10.1007/s40964-023-00523-7)) mixed 2, 4
+    and 6 wt% of fine Si powder into 7075 powder and built 5 × 5 × 0.5 mm³ cuboids on a test bench. Cracks fell as
+    Si rose, and 4 wt% Si and up was crack-free. Their Kou index, taken to f_S^½ = 0.97, fell about 65 % at 2 wt% Si
+    and barely moved after that. So it caught the trend but not the line between 2 and 4 % (checked against the
+    paper).
+  - Both were LPBF builds, Wimmer's only 0.5 mm tall and from blended powder. Neither was a remelting screen.
+  - Laser remelting itself has been used to screen:
+    - Al-Cu 224 with TiB (Pourkhorshid et al. 2025, next bullet);
+    - Al-Ce (Roseiro et al. 2026, [doi:10.1007/s13632-026-01350-2](https://doi.org/10.1007/s13632-026-01350-2));
+    - Al-1.5Fe (Bertelli et al. 2011, [doi:10.1016/j.optlaseng.2011.01.007](https://doi.org/10.1016/j.optlaseng.2011.01.007));
+    - AlSi10Mg with and without Ni (de Moura et al. 2022,
+      [doi:10.1007/s00170-022-09263-4](https://doi.org/10.1007/s00170-022-09263-4)).
 - **This screen has a close published precedent.** Pourkhorshid et al. (2025,
-  [doi:10.3390/ma18030516](https://doi.org/10.3390/ma18030516)) cast five Al-4.5Cu (224) alloys, with and without TiB
-  added as Al-5Ti-1B, into 4 mm copper-mold plates. They sand-blasted and ground coupons, set them on the build plate
-  of an SLM 125, and lased single tracks (370 W, 100 µm spot, 0.3–0.7 m/s) and 20-track pads (130 µm hatch). The two
-  alloys without TiB cracked in every pool. In the base alloy, 0.34 % Ti stopped it. The other variant needed 0.65 %
-  Ti: at about 0.3 % its single tracks showed light cracks while its pad cracked badly. Grains fell from 13–15 µm to
-  5.5 and 3.2 µm (checked against the paper). They didn't print the alloys, and they name the missing powder, thermal
-  cycling and layer overlap as the study's limits. It also shows that an LPBF machine will lase cast coupons set on
-  its build plate.
+  [doi:10.3390/ma18030516](https://doi.org/10.3390/ma18030516)) did it on five Al-4.5Cu (224) alloys (checked
+  against the paper).
+  - **Method.** They cast the alloys, with and without TiB added as Al-5Ti-1B, into 4 mm copper-mold plates. They
+    sand-blasted and ground coupons and set them on the build plate of an SLM 125. Then they lased single tracks
+    (370 W, 100 µm spot, 0.3–0.7 m/s) and 20-track pads (130 µm hatch).
+  - **Results.** The two alloys without TiB cracked in every pool. In the base alloy, 0.34 % Ti stopped it. The other
+    variant needed 0.65 % Ti: at about 0.3 % its single tracks showed light cracks while its pad cracked badly.
+    Grains fell from 13–15 µm to 5.5 and 3.2 µm.
+  - **Limits.** They didn't print the alloys. They name the missing powder, thermal cycling and layer overlap as the
+    study's limits.
+  - It also shows that an LPBF machine will lase cast coupons set on its build plate.
 - **Microstructure and hardness carry over, but hardness reads about 20 % low.** Ge, Calderon and Taheri-Mousavi
   (2026, [doi:10.1016/j.matdes.2026.116142](https://doi.org/10.1016/j.matdes.2026.116142); open version
-  [arXiv 2407.06138](https://arxiv.org/abs/2407.06138)) induction-melted an Al-2.73Ni-3.19Zr-2.34Er alloy, rolled it
-  to 2 mm sheet and laser-scanned multi-track areas on room-temperature sheet: 400 W at 0.3 m/s with a 70 µm beam, and
-  350 W at 1.1 m/s with a 100 µm beam on an EOS M290. They compared these with LPBF cubes of the same alloy (350 W,
-  1.1 m/s, 70 µm beam, 200 °C plate), printed from ultrasonically atomized powder, the lab's own powder route. Grain
-  and phase sizes matched within 20 % at SEM and TEM scale, though the pools differed in shape. Both scanned areas
-  measured about 113 HV against 142 HV for the cubes, 20 % softer, which the authors put down to thermal history and
-  phase fractions. A second alloy dropped the same way. So read button hardness as a ranking, tested on two alloys so
-  far, not as an LPBF value (checked against the arXiv text). Carnegie Mellon had described the button format in 2017:
-  arc-melted buttons, up to 16 at a time in a printer, lased with tracks and pads
-  ([CMU news](https://engineering.cmu.edu/news-events/news/2017/08/10-webler-industrial-heating.html)), with no
-  comparison against printed parts reported.
+  [arXiv 2407.06138](https://arxiv.org/abs/2407.06138)) tested this on an Al-2.73Ni-3.19Zr-2.34Er alloy (checked
+  against the arXiv text).
+  - **Scanned sheet.** They induction-melted the alloy, rolled it to 2 mm sheet, and laser-scanned multi-track areas
+    on room-temperature sheet: 400 W at 0.3 m/s with a 70 µm beam, and 350 W at 1.1 m/s with a 100 µm beam on an
+    EOS M290.
+  - **LPBF cubes.** They compared these with cubes of the same alloy (350 W, 1.1 m/s, 70 µm beam, 200 °C plate),
+    printed from ultrasonically atomized powder, the lab's own powder route.
+  - **Results.** Grain and phase sizes matched within 20 % at SEM and TEM scale, though the pools differed in shape.
+    Both scanned areas measured about 113 HV against 142 HV for the cubes, 20 % softer, which the authors put down to
+    thermal history and phase fractions. A second alloy dropped the same way.
+  - So read hardness on a casting as a ranking, tested on two alloys so far, not as an LPBF value.
+  - Carnegie Mellon had described a similar format in 2017: arc-melted buttons, up to 16 at a time in a printer,
+    lased with tracks and pads
+    ([CMU news](https://engineering.cmu.edu/news-events/news/2017/08/10-webler-industrial-heating.html)). No
+    comparison against printed parts was reported.
 - **A patent claims a similar coupon screen as a step in making powder.** US 12,422,424 B1 (Tailored Alloys LLC,
   granted 2025-09-23, [USPTO copy](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12422424)) claims
-  methods of producing feedstock powder for melt-based AM. A region of a coupon of the alloy is laser-melted at one
-  energy and remelted at another (claim 1), or melted over several cycles (claim 5); the melted volumes are checked
-  for defects such as cracks, for changes in grains, precipitates and texture, and for hardness; and the alloy is then
-  rendered into a fine-grained, homogeneous form (claim 1) or into powder (claim 5). Its dependent claims add coupons
-  made by induction or arc melting (claim 7) and a second heat source to preheat the region (claim 2). Its examples
-  lase arc-melted Cu-Nb-Ti and another Cu alloy on an AconityONE, and S7 tool steel, and compare the remelted
-  structure with what LPBF typically gives, not with builds of the same alloys. The S7 example agrees with Del
-  Guercio's lesson: hatched and remelted S7 cracked, while single lines without overlap at the lowest energy didn't.
-  The claims are written as ways of making powder. Whether the lab's work falls within them is a question for BYU's
-  technology transfer office, which wasn't asked (read from the patent's claims and examples).
-- **Published index values for the reference alloys.** Kou (2021,
-  [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl database and
-  Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2014 2,564 °C, 2219 1,649 °C (his Figure 7,
-  checked against the paper). That matches the order in which they crack in welds, and the first three all crack in
-  LPBF. Thermo-Calc's TCAL6 gives 6,504 °C for 7075 (Li et al. 2020,
-  [doi:10.1007/s11661-020-06073-9](https://doi.org/10.1007/s11661-020-06073-9)), so values from different databases
-  can't be mixed. Hyer's index for binary Al–Si falls from 5,875 °C at 0.5 % Si through 2,292 at 1 %, 945 at 2 % and
-  449 at 4 % to 95 at 10 % and 0 at the eutectic. No published values were found for AlSi10Mg, Al-Mg-Sc-Zr, Al-Ce,
-  Al-Fe or Al-Mn-Cr-Zr. Across 101 published Al alloys, an unpublished 2026 validation that Edison read (no public
-  copy found) scored crack or no crack at 70 % balanced accuracy with classic Scheil (thresholds 1,468–1,664 °C,
-  TCAL9) and 80 % with a solute-trapping Scheil (threshold 2,212 °C). `models/kou_index.py` uses classic Scheil, so
-  expect the lower figure. From Edison's [crack-index review](edison/crack-indices/answer.md).
-- **A free check on the index, and why Hyer's peaked at 0.5 % Si.** [`models/kou_index.py`](models/kou_index.py)
-  computes Kou's index from any tabulated Scheil curve, such as a Thermo-Calc export (the lab already runs Thermo-Calc
-  on BYU's HPC, [`alloy-databases.md`](../../alloy-databases.md)). For binary Al–Si, a closed-form Scheil with a
-  straight liquidus, sampled at 1 K, comes within −4 % to +20 % of Hyer's Pandat values: 5,860 against 5,875 at 0.5 %
-  Si, 2,576 against 2,292 at 1 %, 1,128 against 945 at 2 %, 459 against 449 at 4 % and 91 against 95 at 10 % (model;
-  `out/kou_index.json`). It also shows why Hyer's index peaked at 0.5 % while 1 % and 2 % cracked: the index is
-  largest for the composition whose eutectic starts right at the cutoff. At Kou's cutoff, f_S^½ = 0.99, that is 0.42 %
-  Si. At 0.97 it moves to 1.1 % and at 0.95 to 1.7 %, between the two alloys that cracked. Rapid solidification also
-  traps solute, which this Scheil model leaves out. So compute the index at more than one cutoff, and let the Al–Si
-  calibration buttons pick the one that fits pads made at these cooling rates.
+  methods of producing feedstock powder for melt-based AM (read from the patent's claims and examples).
+  - **The claims.** A region of a coupon of the alloy is laser-melted at one energy and remelted at another
+    (claim 1), or melted over several cycles (claim 5). The melted volumes are checked for defects such as cracks,
+    for changes in grains, precipitates and texture, and for hardness. The alloy is then rendered into a
+    fine-grained, homogeneous form (claim 1) or into powder (claim 5). Dependent claims add coupons made by induction
+    or arc melting (claim 7), and a second heat source to preheat the region (claim 2).
+  - **The examples.** They lase arc-melted Cu-Nb-Ti and another Cu alloy on an AconityONE, and S7 tool steel. They
+    compare the remelted structure with what LPBF typically gives, not with builds of the same alloys. The S7 example
+    agrees with Del Guercio's lesson: hatched and remelted S7 cracked, while single lines without overlap at the
+    lowest energy didn't.
+  - **For the lab.** The claims put the coupon screen before the powder. Rank 1 makes the powder first, and this
+    option, followed by atomizing what passes, follows the claimed order. Whether either falls within the claims is
+    a question for BYU's technology transfer office, which wasn't asked.
+- **Published index values for the reference alloys.**
+  - Kou (2021, [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl
+    database and Scheil, up to f_S^½ = 0.99 (his Figure 7, checked against the paper):
+
+    | Alloy | Kou index (°C) |
+    |---|---:|
+    | 6061 | 4,848 |
+    | 7075 | 4,152 |
+    | 2024 | 3,309 |
+    | 2014 | 2,564 |
+    | 2219 | 1,649 |
+
+    That matches the order in which they crack in welds, and the first three all crack in LPBF.
+  - Thermo-Calc's TCAL6 gives 6,504 °C for 7075 (Li et al. 2020,
+    [doi:10.1007/s11661-020-06073-9](https://doi.org/10.1007/s11661-020-06073-9)). So values from different
+    databases can't be mixed.
+  - Hyer's index for binary Al–Si falls from 5,875 °C at 0.5 % Si through 2,292 at 1 %, 945 at 2 % and 449 at 4 %, to
+    95 at 10 % and 0 at the eutectic.
+  - No published values were found for AlSi10Mg, Al-Mg-Sc-Zr, Al-Ce, Al-Fe or Al-Mn-Cr-Zr.
+  - An unpublished 2026 validation that Edison read (no public copy found) scored 101 published Al alloys as crack or
+    no crack. It reached 70 % balanced accuracy with classic Scheil (thresholds 1,468–1,664 °C, TCAL9), and 80 % with
+    a solute-trapping Scheil (threshold 2,212 °C). `models/kou_index.py` uses classic Scheil, so expect the lower
+    figure. From Edison's [crack-index review](edison/crack-indices/answer.md).
+- **A free check on the index, and why Hyer's peaked at 0.5 % Si.**
+  [`models/kou_index.py`](models/kou_index.py) computes Kou's index from any tabulated Scheil curve, such as a
+  Thermo-Calc export. The lab already runs Thermo-Calc on BYU's HPC
+  ([`alloy-databases.md`](../../alloy-databases.md)).
+  - **Against Hyer's values.** For binary Al–Si, a closed-form Scheil with a straight liquidus, sampled at 1 K,
+    comes within −4 % to +20 % of Hyer's Pandat values (model, `out/kou_index.json`):
+
+    | Si (%) | This model (°C) | Hyer (°C) |
+    |---:|---:|---:|
+    | 0.5 | 5,860 | 5,875 |
+    | 1 | 2,576 | 2,292 |
+    | 2 | 1,128 | 945 |
+    | 4 | 459 | 449 |
+    | 10 | 91 | 95 |
+
+  - **Why the peak sits at 0.5 %.** Hyer's index peaked at 0.5 % while 1 % and 2 % cracked. The index is largest for
+    the composition whose eutectic starts right at the cutoff. At Kou's cutoff, f_S^½ = 0.99, that is 0.42 % Si. At
+    0.97 it moves to 1.1 %, and at 0.95 to 1.7 %, between the two alloys that cracked.
+  - Rapid solidification also traps solute, which this Scheil model leaves out. So compute the index at more than one
+    cutoff, and let the Al–Si calibration pads pick the one that fits pads made at these cooling rates.
 
 ![Kou's index for binary Al–Si against composition at three cutoffs, with Hyer's values and LPBF results](img/kou-index-cutoff.png)
 
 - **Single tracks under-call cracking, so rank on pads.** Del Guercio et al. (2024,
   [doi:10.1007/s43939-024-00154-x](https://doi.org/10.1007/s43939-024-00154-x)) lased single tracks on 10 mm × 0.5 mm
-  AA2024 disks with a 200 W laser and an 80 µm spot, close to this station's setup, though their beam was pulsed point
-  by point (120 µs per point, 0.1–0.4 m/s equivalent) rather than continuous. Tracks at the two closest point spacings
-  (15 and 30 µm) didn't crack, yet LPBF cubes built at 30 µm did. The trend carried over (15 µm was crack-free in
-  both), but builds cracked more easily. They put it down to the far larger number of last-to-freeze regions in a
-  build, any of which can crack where it meets a high-angle grain boundary. Multi-track pads on bulk 6061 did crack,
-  at 15–37 cracks/mm² (Sonawane 2021, PhD thesis, [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)). So rank
-  alloys on pads, read a crack-free single track as weak evidence, and expect builds to crack more than pads.
+  AA2024 disks.
+  - **Setup.** A 200 W laser with an 80 µm spot, close to this station's. Their beam was pulsed point by point
+    (120 µs per point, 0.1–0.4 m/s equivalent) rather than continuous.
+  - **Results.** Tracks at the two closest point spacings (15 and 30 µm) didn't crack, yet LPBF cubes built at
+    30 µm did. The trend carried over (15 µm was crack-free in both), but builds cracked more easily. They put it
+    down to the far larger number of last-to-freeze regions in a build, any of which can crack where it meets a
+    high-angle grain boundary.
+  - Multi-track pads on bulk 6061 did crack, at 15–37 cracks/mm² (Sonawane 2021, PhD thesis,
+    [theses.fr/2021GRALI062](https://theses.fr/2021GRALI062)).
+  - So rank alloys on pads, read a crack-free single track as weak evidence, and expect builds to crack more than
+    pads.
 - **Melt-pool size: within about 10 %.** Bogdanova et al. (2024,
   [doi:10.3390/jmmp8010007](https://doi.org/10.3390/jmmp8010007)) lased bare, ground AlSi10Mg plates at 325–375 W and
-  0.3–1.2 m/s with an 80 µm spot. Pools on an LPBF-built plate came out wider and deeper than on a gravity-cast one
-  every time, by 10 % on average, and the authors concluded that cast plates will do for pool size and model checks
-  (checked against the paper). NIST's AM Bench used bare plates (IN625, not Al) because their tracks match
-  single-powder-layer tracks in length and cooling rate without the powder variables (Lane et al. 2020,
-  [doi:10.1007/s40192-020-00169-1](https://doi.org/10.1007/s40192-020-00169-1)).
+  0.3–1.2 m/s with an 80 µm spot (checked against the paper).
+  - Pools on an LPBF-built plate came out wider and deeper than on a gravity-cast one every time, by 10 % on average.
+    The authors concluded that cast plates will do for pool size and model checks.
+  - NIST's AM Bench used bare plates (IN625, not Al) because their tracks match single-powder-layer tracks in length
+    and cooling rate without the powder variables (Lane et al. 2020,
+    [doi:10.1007/s40192-020-00169-1](https://doi.org/10.1007/s40192-020-00169-1)).
 - **The lab's version would sit closer to LPBF than most published remelting.** Published laser remelting of Al cools
   at 10⁴–10⁵ K/s (de Moura 2022: 1.3–5.0 × 10⁴ K/s; Edison's [remelting review](edison/lsr-surrogate/answer.md)),
-  mostly with larger spots and slower scans. The single-mode 76 µm spot at 0.5–1.0 m/s gives 0.5–18 × 10⁶ K/s, the low
-  end on a 400 °C plate (model).
+  mostly with larger spots and slower scans. The single-mode 76 µm spot at 0.5–1.0 m/s gives 0.5–18 × 10⁶ K/s, the
+  low end on a 400 °C plate (model).
 - **What it misses:** lack of fusion between layers, heat build-up and in-situ aging, oxide and moisture from powder,
-  and liquation cracking in reheated layers. Wimmer 2023 saw signs of liquation cracking in LPBF 7075: curved crack
-  flanks, with Cu, Mg, Zn and Si segregated next to them. Liquation needs a layer that the next one partly remelts,
-  which a single track on a casting only roughly imitates, though Wimmer's single 7075 tracks did crack at their
-  centers (checked against the paper). Pads catch some of it; rank 3 and real LPBF catch the rest.
-- **The casting's own intermetallics.** An LPBF pool is liquid for about 1 ms, so coarse primary Al₃Zr, Al₃Ti, Al₆Mn
-  or Al₁₃Fe₄ from a slow casting may not dissolve. Al₃Zr can dissolve at a pool's center and survive or re-form at its
-  edges (Michi et al., [doi:10.1080/09506608.2021.1951580](https://doi.org/10.1080/09506608.2021.1951580)). Laser
-  tracks refined Al₁₁Ce₃ in cast Al-Ce about tenfold. Atomized powder keeps Zr and Sc in solution instead. So a
-  refiner that works in powder may look weaker on a button (from Edison's
-  [casting review](edison/small-melt-casting/answer.md)). Coarse intermetallics also make pores: Guo et al. (2026,
-  [doi:10.1016/j.addma.2026.105229](https://doi.org/10.1016/j.addma.2026.105229)) watched single tracks on an as-cast
-  Al-Ni-Ce-Mn-Fe alloy and on rolled 6061 with synchrotron X-rays. Where the keyhole met the casting's large columnar
-  intermetallics it made a new kind of pore, and the effect faded over the first layers as the structure homogenized
-  (from the abstract). Chill the castings, read cracks and microstructure only from tracks and pads in conduction
-  mode, count pores at intermetallics apart from the rest, and check at least one composition against powder LPBF.
+  and liquation cracking in reheated layers.
+  - Wimmer 2023 saw signs of liquation cracking in LPBF 7075: curved crack flanks, with Cu, Mg, Zn and Si segregated
+    next to them.
+  - Liquation needs a layer that the next one partly remelts, which a single track on a casting only roughly
+    imitates. Wimmer's single 7075 tracks did crack at their centers (checked against the paper).
+  - Pads catch some of it. Rank 1's powder pads and real LPBF catch the rest.
+- **The casting's own intermetallics, a bigger problem in the rePOWDER's slow castings.** An LPBF pool is liquid for
+  about 1 ms, so coarse primary Al₃Zr, Al₃Ti, Al₆Mn or Al₁₃Fe₄ from a slow casting may not dissolve.
+  - Al₃Zr can dissolve at a pool's center and survive or re-form at its edges (Michi et al.,
+    [doi:10.1080/09506608.2021.1951580](https://doi.org/10.1080/09506608.2021.1951580)).
+  - Laser tracks refined Al₁₁Ce₃ in cast Al-Ce about tenfold.
+  - Atomized powder keeps Zr and Sc in solution instead. So a refiner that works in powder may look weaker on a
+    casting (from Edison's [casting review](edison/small-melt-casting/answer.md)).
+  - A slug frozen in the crucible has an SDAS of 43–95 µm, and a 100–150 g chill ingot 17–39 µm, a lower bound
+    (model, §4). That makes route B the casting to lase when a refiner is in play.
+  - Coarse intermetallics also make pores. Guo et al. (2026,
+    [doi:10.1016/j.addma.2026.105229](https://doi.org/10.1016/j.addma.2026.105229)) watched single tracks on an
+    as-cast Al-Ni-Ce-Mn-Fe alloy and on rolled 6061 with synchrotron X-rays. Where the keyhole met the casting's
+    large columnar intermetallics it made a new kind of pore, and the effect faded over the first layers as the
+    structure homogenized (from the abstract).
+  - So read cracks and microstructure only from tracks and pads in conduction mode, count pores at intermetallics
+    apart from the rest, and check at least one composition against rank 1's powder pads.
 
 **Hardware beyond what the lab owns**
 
 | Item | Cost | Basis |
 |---|---|---|
-| 200 W laser station: L1b laser, L3 scan head, L4 lens, L5b RTC4 card, supplies and cables, L8 window, L9 power check, L10 chiller, PC and Pi I/O, E1 box, S1/S5/S6 interlocks, 3 pairs of S2 eyewear, labels, G1–G4 argon and HEPA, a button fixture | **$10,500–15,500** | parts.csv rows; $2,500–5,500 of it is the rows' own estimates (chiller, PC, safety relay, argon, cables) |
-| Furnace casting kit: graphite for new cups, crucibles, BN, thermocouple, feedthrough and filter, Cu chill, catch dish, blast shield, face shield, FR coat (S15), heat gloves (S24), master alloys, metallography consumables | **$2,000–4,000** | search-result prices for the graphite, crucibles, BN, thermocouple, feedthrough, shields; parts.csv for S15 and S24; estimates for the rest (§4) |
-| Characterization: SEM/EBSD, microhardness, ICP-MS | facility fees | BYU shared facilities; ICP-MS $35/h for BYU users; a polishing lab and a micro-hardness indenter listed in the lab's proposal (§2.4); the rest not priced |
+| Laser station and hot block | **$11,500–17,000** | as in §6.1 |
+| rePOWDER casting kit: a KF-50 blank, centering ring and clamp to close the cone with the cup off, a copper chill mold for the catch bowl's place, BN aerosol, metallography consumables, heat gloves (S24) | **$640–1,500** | estimates for the blank, mold and metallography; search-result prices for the BN; parts.csv for S24 ([`out/costs.json`](out/costs.json)) |
+| AMAZEMET consumables: crucibles, sealing rods, a 1–2 mm nozzle for route B | not priced here | AMAZEMET's prices are left out |
+| Characterization: SEM/EBSD, microhardness, ICP-MS | facility fees | BYU shared facilities (§2.5): ICP-MS is $35/h for BYU users, and a polishing lab and a micro-hardness indenter are listed in the lab's proposal; the rest isn't priced |
+| **Total** | **about $12,000–18,500** | station, hot block and casting kit |
 
 **Safety**
-- **Laser:** the Class 4 beam stays inside a Class 1 box with an interlocked lid (E1, S1, S5), as in the fast-track
-  [safety kit](../fast-track/day0/safety-equipment.md), with LG1 eyewear for alignment and the LSO's approval first.
-  Aluminum absorbs only 5–20 % of the beam (§3) and reflects the rest, and light that comes back up the beam path can
-  damage the fiber laser itself. The lab's [back-reflection study](../analysis/optics/back-reflection/README.md)
-  (#454) found that at 400 W a polished plate square to the beam sends 309–357 W back into the lens. At the nearest
-  scanned point, a ground or as-machined face puts about 0.2–2 W into the fiber's core and a bead-blasted one about
-  0.04 W, and even a smooth conduction-mode pool may return up to 0.2–2 W (its upper-bound estimate). So bead-blast
-  every button face and calorimetry disk, never lase a ground or polished face, tilt only in the directions that study
-  gives, check the laser's back-reflection status bit before arming, and start each test with 50 W lines, never
-  parking the beam.
+- **Laser:** as in §6.1. Bead-blast every casting face.
 - **Fume:** remelting Al, Mg and Zn makes a fine condensate. Run argon cover (G1–G3) and exhaust through the HEPA
   (G4).
-- **Molten aluminum (furnace):** molten Al that meets water can explode as steam. Dry and preheat charges, tools and
-  crucibles. Never quench an open melt in water. Melt under argon only. Wear a face shield, the FR coat (S15) and
-  heat gloves (S24). The furnace's 0.5 psi relief valve stays in line.
-- **Powder: none.** Not handling powder is this option's biggest safety advantage.
+- **Molten aluminum in the rePOWDER.** It stays inside the machine's own vessel, interlocks and argon. Specific
+  precautions:
+  - dry the charge;
+  - preheat and dry the chill mold, since molten aluminum that meets water can explode as steam;
+  - open the door only at or below 400 °C (§4);
+  - follow the trainer's warning about Si alloys frozen in the crucible.
+- **Powder:** none on the laser side.
 
 **Time to a first result**
-- Furnace buttons: 1–2 weeks after the kit arrives (estimate).
-- First tracks: when the laser chain is installed and approved. FT-0, which has the same chain plus a heated plate
-  and spreader, lays first tracks at 2.4–6.9 weeks ([`fast-track/README.md`](../fast-track/README.md)). The station
-  should take about as long (estimate).
-- First ranked compositions: 2–4 weeks after first light (estimate).
+- **Castings.** Once AMAZEMET agrees in writing and the O₂ check passes. Route A doesn't need the cup.
+- **First tracks.** At first light (§6.1).
+- **First ranked compositions.** 2–4 weeks after first light (estimate).
 
-**Repo results it reuses:** [`process_model.py`](../fast-track/analysis/configurations/process_model.py) and
-[`meltpool.py`](../fast-track/process/meltpool.py) with the AlSi10Mg absorptivity fit; the commissioning ladder in
-[`process/README.md`](../fast-track/process/README.md) §2 (rung 1 is bare 6061); the spot from
-[`lasers.py`](../fast-track/analysis/configurations/lasers.py) and [`analysis/optics/`](../analysis/optics/);
-[`parts.csv`](../fast-track/parts.csv); the [day-0 safety kit](../fast-track/day0/README.md); the
-[execution plan](../fast-track/execution-plan.md).
+**Repo results it reuses**
+- [`process_model.py`](../fast-track/analysis/configurations/process_model.py) and
+  [`meltpool.py`](../fast-track/process/meltpool.py), with the AlSi10Mg absorptivity fit.
+- The commissioning ladder in [`process/README.md`](../fast-track/process/README.md) §2 (rung 1 is bare 6061).
+- The spot from [`lasers.py`](../fast-track/analysis/configurations/lasers.py) and
+  [`analysis/optics/`](../analysis/optics/).
+- [`repowder_casting.py`](models/repowder_casting.py) (§4) and [`kou_index.py`](models/kou_index.py).
 
-### 5.2 Rank 2: hot-block preheat to 300–450 °C (issue option 2, resistive)
+### 6.3 Rank 3: absorptivity and window mapping (issue option 4)
 
-**What it tells you.** At the pool-matching preheat (§3.4), a 200 W bead-blasted pool is the size of an LPBF pool in
-a powder layer on a 200 °C plate. Preheat itself is also a crack remedy worth screening:
-- Uddin et al. (2018, [doi:10.1016/j.addma.2018.05.047](https://doi.org/10.1016/j.addma.2018.05.047)) printed 6061
-  crack-free at 500 °C, with an induction-heated platform.
-- Riener et al. (2022, [doi:10.1007/s00170-022-08673-8](https://doi.org/10.1007/s00170-022-08673-8)) saw 6182's
-  cracks fall at 400 °C, and the parts were crack-free at 500 °C.
-- Velikajne et al. (2026, [doi:10.3390/ma19050970](https://doi.org/10.3390/ma19050970)) still saw 7075 crack at
-  100–400 °C. 100 and 200 °C didn't lower the crack density, and at 400 °C the cracks turned into columnar networks.
-  It lost about 1 wt% Zn and 0.3 wt% Mg at every preheat (checked against the paper).
+**What you do.**
+1. **Bulk calorimetry.** Cut a 10 mm disk 0.5–0.6 mm thick from each casting and bead-blast it like the casting's
+   face. Use Trapp's method as Edison's [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out:
+   - a porous alumina holder;
+   - two 76 µm type K thermocouples on the back;
+   - a 5–6 mm track;
+   - A = m∫c_p dT/(P·L/v), with a back-extrapolated temperature.
 
-**How well it predicts LPBF.** Good for pool size (within 5 % in §3.4a), and for how cracking changes with
-preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells come out 43–49 % coarser (§3.4a).
-Preheat also overages the material: AlSi10Mg is already overaged as built on a 160 °C platform (Casati et al. 2018,
-[doi:10.3390/met8110954](https://doi.org/10.3390/met8110954)). Preheating to 250 °C removed distortion in AlSi10Mg
-(Buchbinder et al., J. Laser Appl. 2014, [doi:10.2351/1.4828755](https://doi.org/10.2351/1.4828755)).
+   The method had about 8 % uncertainty, measured on pure copper rather than aluminum (Gargalis et al. 2021,
+   [doi:10.1016/j.jmatprotec.2021.117130](https://doi.org/10.1016/j.jmatprotec.2021.117130)). At 200 W, 0.5 m/s and
+   A = 0.10, one track puts in A·P·L/v ≈ 0.22 J and warms a 0.12 g disk by about 2 K (calculation).
+2. **Powder calorimetry.** Do the same with a 10 mm cup holding 0.1 g of each powder, after Boley et al. 2016 (§5).
+3. **Pool sizes.** Section single tracks at 0.1–1.0 m/s and 25–400 °C. Fit each alloy's absorptivity, then rerun the
+   window search of §3.2 and §3.6 with the fitted values.
 
-**Hardware.** **$740–1,500**: the H2 controller (PID, SSR and an independent limit, $420–650), H3 thermocouples, H4b
-ceramic standoffs, four 3/8 in. cartridge heaters ($28–101 each in search results: Tempco at Zoro, Omega's CIR line;
-check the sheath rating for 450–500 °C) and a drilled block (estimate). FT-0's own heated plate is built for 200 °C
-and its block cuts out at 240 °C ([`heat.md`](../heat.md)), so 300–450 °C needs this separate block. At 450 °C a 60 ×
-60 × 20 mm block loses about 60 W with a bright surface and about 190 W oxidized, by radiation and natural convection,
-which brackets the priced stainless or copper block. Four standoffs add about 60 W if they are alumina and about 10 W
-if steatite; the glass-mica rod priced for them (H4b) should conduct less than either (estimate). Even the worst case
-is well within four cartridges (estimates: ε 0.1 or 0.8, h ≈ 8 W/m²·K).
+**What it tells you.** The absorptivity that every window in §3 depends on, measured on the lab's own powders and
+surfaces. It also gives a fitted pool model for each alloy, and where keyholing starts.
 
-**Safety.** Hot surfaces (S24 gloves, hot-surface labels), the independent limit controller, argon cover against
+**How well it predicts LPBF**
+- **It predicts the process window, not cracking or density.**
+- **One number swings the thin windows.** The model's 0.20 sits in a measured spread of 0.08–0.20 for bulk surfaces
+  (§3.2a). On a 300 °C block, a powder at 0.15 instead of 0.20 closes two of the eight alloys (§3.6).
+- **Cast plates will do for pool size.** Pools on cast plates came within about 10 % of those on LPBF-built plates
+  (Bogdanova 2024, §6.2).
+
+**Hardware:** a calorimetry cup and thermocouples ($50–150, estimate, in the powder-layer kit), on the station.
+
+**Safety:** as in §6.1. The powder comes in tenths of a gram.
+
+**Time:** the first week after first light, on the shelf AlSi10Mg powder and 6061 plate.
+
+**Reuses:**
+- [`meltpool_200w.py`](models/meltpool_200w.py) and the fast-track
+  [`meltpool.py`](../fast-track/process/meltpool.py) with its AlSi10Mg absorptivity fit.
+- The commissioning ladder.
+- Edison's absorptivity review.
+
+### 6.4 The hot block (300–450 °C, resistive), which ranks 1 and 2 share
+
+**What it does.**
+- **For powder layers (rank 1),** it opens every alloy in the window model at 174 W (§3.6).
+- **For castings (rank 2),** at the pool-matching preheat T0* (§3.4), a 200 W bead-blasted pool is the size of an
+  LPBF pool in a powder layer on a 200 °C plate.
+- **Preheat is itself a crack remedy worth screening:**
+  - Uddin et al. (2018, [doi:10.1016/j.addma.2018.05.047](https://doi.org/10.1016/j.addma.2018.05.047)) printed 6061
+    crack-free at 500 °C, with an induction-heated platform.
+  - Riener et al. (2022, [doi:10.1007/s00170-022-08673-8](https://doi.org/10.1007/s00170-022-08673-8)) saw 6182's
+    cracks fall at 400 °C, and the parts were crack-free at 500 °C.
+  - Velikajne et al. (2026, [doi:10.3390/ma19050970](https://doi.org/10.3390/ma19050970)) still saw 7075 crack at
+    100–400 °C. Preheats of 100 and 200 °C didn't lower the crack density, and at 400 °C the cracks turned into
+    columnar networks. It lost about 1 wt% Zn and 0.3 wt% Mg at every preheat (checked against the paper).
+
+**How well it predicts LPBF**
+- **Good for pool size,** within 5 % in §3.4a, and for how cracking changes with preheat.
+- **It cools more slowly than LPBF.** At the matching preheat, the pool cools 3–3.4× slower, so cells come out
+  43–49 % coarser (§3.4a).
+- **Preheat overages the material.**
+  - AlSi10Mg is already overaged as built on a 160 °C platform (Casati et al. 2018,
+    [doi:10.3390/met8110954](https://doi.org/10.3390/met8110954)).
+  - Preheating to 250 °C removed distortion in AlSi10Mg (Buchbinder et al., J. Laser Appl. 2014,
+    [doi:10.2351/1.4828755](https://doi.org/10.2351/1.4828755)).
+
+**Hardware: $740–1,500.** The parts:
+- the H2 controller (PID, SSR and an independent limit, $420–650);
+- H3 thermocouples and H4b ceramic standoffs;
+- four 3/8 in. cartridge heaters, $28–101 each in search results (Tempco at Zoro, Omega's CIR line). Check the sheath
+  rating for 450–500 °C;
+- a drilled block (estimate).
+
+FT-0's own heated plate is built for 200 °C, and its block cuts out at 240 °C ([`heat.md`](../heat.md)). So
+300–450 °C needs this separate block.
+
+**Does it hold temperature?** Yes, with a wide margin (estimates: ε 0.1 or 0.8, h ≈ 8 W/m²·K):
+- At 450 °C, a 60 × 60 × 20 mm block loses about 60 W with a bright surface and about 190 W oxidized, by radiation
+  and natural convection. That brackets the priced stainless or copper block.
+- Four standoffs add about 60 W if they are alumina and about 10 W if steatite. The glass-mica rod priced for them
+  (H4b) should conduct less than either.
+- Even the worst case is well within four cartridges.
+
+**Safety:** hot surfaces (S24 gloves, hot-surface labels), the independent limit controller, argon cover against
 oxidation, and ceramic standoffs to keep heat off the box's seals.
 
-**Time.** 1–2 weeks after the station (estimate).
+**Time:** 1–2 weeks after the station (estimate).
 
-**Reuses:** [`heat.md`](../heat.md), parts.csv rows H1–H5, [`preheat_500.py`](../preheat_500.py)'s vapor pressures
-and solidus checks, and this folder's [`plate_thermal.py`](models/plate_thermal.py) for sizing.
+**Reuses:** [`heat.md`](../heat.md); parts.csv rows H1–H5; [`preheat_500.py`](../preheat_500.py)'s vapor pressures
+and solidus checks; and [`plate_thermal.py`](models/plate_thermal.py) for sizing.
 
-### 5.3 Rank 3: thin powder layers on hot buttons of the same composition (issue option 3)
+### 6.5 Options set aside
 
-**What it tells you.** Powder absorptivity (about twice a bare surface's, Trapp 2017), single-layer consolidation,
-balling, denudation and spatter, and cracking in a layer made from powder. Spread a 30–60 µm layer (estimate: one to
-two LPBF layers) of prealloyed atomizer powder on a cast button of the same composition, so the remelted layer keeps
-the intended composition.
+- **Single layers on a 25 °C plate.** At 174 W, only AlSi10Mg and Al-Mg open with 30 µm layers, and none with 40 µm
+  (§3.6). Keep them for commissioning on the shelf AlSi10Mg.
+- **Single layers on a foreign substrate** (6061 plate under a new composition). The first layer is mostly substrate
+  (Böhm 2020), so it says little about the new composition. Use a same-melt slice. Use a foreign plate only for pads
+  of ten or more layers, or for commissioning.
+- **Blends of elemental powders meant to alloy in a single layer.** One pass mixes them less than a build would.
+  Ni formed Al₃Ni lumps, and Zr and Ti particles up to 80 µm stayed unmelted even in builds (Edison's
+  [thin-layer review](edison/preplaced-thin-layers/answer.md)). Si and Cu blends worked in builds (Wimmer 2023), but
+  the atomizer makes prealloyed powder anyway.
+- **A deep cup of loose powder.** A laser track in a bed several millimeters deep makes balls on loose powder, not a
+  layer on a substrate (estimate). It is worth doing only as the calorimetry cup (rank 3).
+- **Induction preheat under the laser.** The rePOWDER's 10 kW, 7 kHz generator drives the coil around its crucible
+  inside the sealed melting head (§2.1). So it can't heat a plate under the laser without rebuilding the head
+  (estimate). The custom furnace's generator could, at some tuning cost (§7). A plate at a given temperature gives the
+  same pool, cooling rate and overaging whatever heats it, so the resistive block does the same job below 500 °C,
+  which aluminum doesn't need to exceed.
+- **LPBF of new compositions at 200 W on a 25 °C plate.** With FT-0's hand-spread 30 µm layers, the windows are
+  closed or thin with the model's margin. Without the margin there is no room for a new composition's unknown
+  absorptivity. Layers of 20 and 15 µm reopen six or seven of the eight at the 174 W the optics deliver, but they
+  need FT-1's recoater (§3.2). Medapati 2026's 20 µm builds at 180 W (§6.1) show what that route can do for
+  AlSi10Mg.
+- **The University of Utah's Aconity MIDI and BYU's Concept Laser M2,** as ways to lase a first round. The MIDI is
+  down. The M2 is broken and set up for industrial work, not research. The lab's own laser is the only route.
 
-**What it can't tell you.** Anything about layer stacking: interlayer lack of fusion, accumulated keyhole porosity,
-residual stress, heat build-up, density of a real part. Hand-spread layers can vary by ±10–20 µm or more (an uncited
-estimate in Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md)). On a substrate of another
-composition, the first layer is 67–86 % substrate, and it takes 10–30 layers to reach 98 % of the powder's composition
-(Böhm et al. 2020, [doi:10.3390/met10091222](https://doi.org/10.3390/met10091222)). Blends have worked in multilayer
-builds, where each layer is remelted several times: fine Si mixed into 7075 gave crack-free cuboids at 4 wt% Si and up
-(Wimmer 2023), and blended Al and Si came within 0.4 percentage points of prealloyed AlSi40's density. Ni, though,
-formed Al₃Ni lumps, and Zr and Ti particles up to 80 µm stayed unmelted (Edison's
-[thin-layer review](edison/preplaced-thin-layers/answer.md)). A single layer gets one melt pass, so a blended pad
-mixes less than a build would (estimate). Use prealloyed atomizer powder for new compositions, and try a blend only
-for Si or Cu, which worked in builds.
+### 6.6 200 W now, 400 W later (issue option 5)
 
-**Hardware.** **$2,500–6,000**: the powder items in parts.csv (S13–S21: respirator, FR coat, grounding, non-sparking
-tools, spill kit, a vacuum listed for combustible metal dust, sealed storage) and a doctor blade with shims ($50–150,
-estimate). The vacuum (S20) is $0 if the room's air-powered vacuum is listed for metal dust and about $3,000 if not.
-The lab's 250 g of AlSi10Mg covers the reference runs. New compositions wait on the atomizer making usable Al powder,
-for which no date was found: the lab's TMS 2027 abstract plans dozens of runs across its 15-element palette
-([abstract](../../tms-2027-ultrasonic-atomization-abstract.md)). A layer on a 20 mm button takes well under 1 g
-(estimate), so quantity isn't the limit; powder quality is.
+- **First, phone OCO.**
+  - **The listing.** The 400 W L1 that FT-0 and FT-1 were drawn around was still listed on OCO Industrial's store at
+    about $2,000, "1 in stock · ready to ship", with a 30-day guarantee, at 06:11 UTC on 2026-12-15
+    ([read through a lab Pi](sourcing/2026-12-15-oco-l1-store.md), as the 2026-12-11
+    [sourcing note](../fast-track/sourcing/2026-12-11-laser-and-used-parts.md) was). With freight that's about
+    $2,500 (parts.csv L1), the price of L1b.
+  - **Its history.** Its first eBay listing ended on 2026-12-06, but OCO relisted the same unit (serial 15012220)
+    with "30-Day Returns". The [used-laser search](../pareto/process/used-lasers/README.md) (#449) read that at
+    04:12 UTC on 2026-12-15.
+  - **Power.** Its label reads 200–240 V, so it needs a two-pole 208/240 V circuit (circuit A in
+    [`control/README.md`](../fast-track/control/README.md)). The used-laser search found that the two-pole breaker it
+    planned on is also planned for the atomizer's heat exchanger. Facilities is being asked whether CB 154 has a free
+    one ([`cb154-facility.md`](../fast-track/day0/cb154-facility.md)).
+  - Confirm by phone, and buy L1b only if L1 is gone.
+- **What 400 W opens.**
+  - **Bare window search** (76 µm spot, 30 µm layers,
+    [`out/windows_200_vs_400.csv`](out/windows_200_vs_400.csv); `python models/meltpool_200w.py compare400`):
 
-**Safety.** Combustible metal powder under NFPA 660 and 484: grounding and bonding, non-sparking tools, a Class D
-agent, sealed storage, no dry sweeping. A laser on powder also throws spatter and condensate.
+    | Plate, powder absorptivity | 400 W | 200 W |
+    |---|---|---|
+    | 25 °C, A = 0.20 | all eight, at 73–85 mm²/s | four (AlSi10Mg, 7075, 2024 and Al-Mg), at 31–54 mm²/s |
+    | 25 °C, A = 0.15 | seven, all but pure Al | AlSi10Mg only |
+    | 200 °C, either | all eight, at 78–126 mm²/s | — |
 
-**Time.** 2–4 weeks after the station (estimate); powder supply sets the date.
-
-**Reuses:** FT-0's hand-spread layer and 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md)), the
-safety kit's powder items, and the A = 0.20 powder fit.
-
-### 5.4 Rank 4: induction preheat under the laser (issue option 2, induction)
-
-**The physics works.** The models ([`induction_em.py`](models/induction_em.py),
-[`plate_thermal.py`](models/plate_thermal.py)):
-- A 4-turn pancake coil 3 mm under a 50 × 6 mm 6061 plate couples at 32 % (25 °C) to 41–42 % (400–500 °C) at
-  45 kHz, with L ≈ 0.30 µH. It could put 1.9–2.5 kW into the plate before the generator hits its 6 kW limit, if it
-  could be tuned (problem 2 below).
-- Holding 400 °C takes 33–35 W into the plate. Under a laser plan of 80 W absorbed (25 tracks, 9 pads, then 10 passes
-  over one pad; 80 W is 0.4 of 200 W, an upper bound, since bare Al absorbs about 0.05–0.20, §3.2a), the thermocouple
-  stays within 398.8–405.8 °C and the generator averages 23–25 W into the plate. The center of the top surface peaks
-  at 447 °C during the repeated passes.
-- Heat concentrates at the plate's rim (the edge effect), as the profile shows.
-
-![Induction-held plate temperature and power under the laser plan](img/induction-plate-hold.png)
-
-![Radial induction power profile in the plate](img/induction-radial-profile.png)
-
-**The practical problems:**
-1. **Too little power.** 23–35 W is 1–2 % of what the generator can put into the plate (model). Whether the Power Cube
-   regulates that low is unknown. Model case B, with a 123 W floor cycled on and off over 1 s, held the plate just as
-   well, so slow on-off cycling is a fallback.
-2. **Tuning.** The head's capacitors set the resonant frequency, f = 1/(2π√(LC)), and the generator follows it within
-   30–60 kHz. The furnace coil models at 2.0 µH and the 4-turn pancake at 0.30 µH, so on the same capacitors the
-   pancake would run 2.6× higher, at 78–156 kHz. That is out of band wherever the furnace coil sits in it. To stay at
-   or under 60 kHz a coil needs 0.5–2.0 µH, depending on where the furnace coil runs. A second layer of 4 turns under
-   the first (8 turns, 1.13 µH) would run at 40 kHz if the furnace coil runs at 30 kHz, and at 60.2 kHz, just past the
-   band's top, if it runs at 45 kHz (staying in band would take 1.14 µH). It couples better too, 46 % at 400 °C, and
-   the 90 kvar limit still allows 2.1 kW into the plate (model, [`out/induction_em.json`](out/induction_em.json)
-   `tuning`). The furnace coil's frequency isn't recorded (the furnace paper's
-   [plan](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/PLAN.md?plain=1#L274)
-   still lists measuring it as a to-do), so read it off the generator with the crucible in before winding a coil.
-3. **EMI** at 30–60 kHz on the galvo drive, the thermocouples and the Pi I/O.
-4. **Laser safety.** The coil and its leads have to sit inside the Class 1 box.
-
-**The variant: lase inside the furnace.** Put the sample on the graphite susceptor in the furnace's own coil and
-scan through the top window. The geometry fits: a ±12.5 mm field clears the 35 mm tube by 5 mm, and the beam is
-4.2 mm in radius at the window ([`furnace_casting.py`](models/furnace_casting.py)). But quartz passes 1070 nm, so
-scattered light leaves the tube sideways. The tube needs a laser-opaque sleeve that doesn't conduct (a metal one
-would heat in the coil), and the furnace needs a scan-head mount and an interlock. A bare Al sample couples poorly in
-the solenoid (10 %), so it would sit on the susceptor.
-
-**How well it predicts LPBF:** as rank 2. A plate at a given temperature gives the same pool, cooling rate and
-overaging whatever heats it, so induction adds only speed, and reach above 500 °C. Utah's Aconity MIDI heats its
-platform by induction (§5.6), so the lab's later builds there would use the same kind of heating.
-
-**Published systems.** Uddin 2018 preheated 6061 to 500 °C with an induction heater (per Edison's
-[preheat review](edison/preheat-induction/answer.md)). Politecnico di Milano's induction-heated LPBF (Caprio et al.
-2020, [doi:10.1088/2515-7647/ab7080](https://doi.org/10.1088/2515-7647/ab7080)) was built for TiAl, not Al: a
-carbon-steel susceptor heated to 800 °C with a 960 W, roughly 100 kHz driver.
-
-**Hardware:** **$1,500–4,000**: a 2.3 µm pyrometer from about $1,000 (Optris CTlaser 3M at Instrumart), plus
-estimates for the coil, EMI parts, a sleeve and a mount. **Safety:** everything in rank 1, plus RF exposure near the
-coil, stray metal heating near it, and laser light through quartz. **Time:** 4–8 weeks after the station (estimate).
-**Reuses:** the furnace's generator, heating head and chiller; this folder's
-[`induction_em.py`](models/induction_em.py) and [`plate_thermal.py`](models/plate_thermal.py) for the coil and the
-control loop; FT-0's box, interlocks and eyewear.
-
-**Verdict.** Worth it only above 500 °C, which Al doesn't need, or for very fast heating. Otherwise the hot block
-wins.
-
-### 5.5 The procurement path: 200 W now, 400–500 W later
-
-- **First, phone OCO.** The 400 W L1 that FT-0 and FT-1 were drawn around was still listed on OCO Industrial's store
-  at about $2,000, "1 in stock · ready to ship", with a 30-day guarantee, at 06:11 UTC on 2026-12-15
-  ([read through a lab Pi](sourcing/2026-12-15-oco-l1-store.md), as the 2026-12-11
-  [sourcing note](../fast-track/sourcing/2026-12-11-laser-and-used-parts.md) was). With freight that's about $2,500
-  (parts.csv L1), the price of L1b. Its first eBay listing ended on 2026-12-06, but OCO relisted the same unit (serial
-  15012220) with "30-Day Returns", as the [used-laser search](../pareto/process/used-lasers/README.md) (#449) read at
-  04:12 UTC on 2026-12-15. Its label reads 200–240 V, so it needs a two-pole 208/240 V circuit (circuit A in
-  [`control/README.md`](../fast-track/control/README.md)). The used-laser search found that the two-pole breaker it
-  planned on is also planned for the atomizer's heat exchanger, and Facilities is being asked whether CB 154 has a
-  free one. Confirm by phone, and buy L1b only if L1 is gone.
-- **What 400 W opens.** The same window search (76 µm spot, 30 µm layers) opens all eight alloys on a 25 °C plate at
-  powder absorptivity 0.20, at 73–85 mm²/s, where 200 W opens four (AlSi10Mg, 7075, 2024 and Al-Mg) at 31–54 mm²/s. At
-  0.15 it opens seven of eight, all but pure Al, where 200 W opens only AlSi10Mg. On a 200 °C plate it opens all eight
-  either way, at 78–126 mm²/s. At 0.20, seven of its eight best points stop at the keyhole margin and the scan head's
-  1.25 m/s, at 260–390 W, so the head, not the laser, sets the rate
-  ([`out/windows_200_vs_400.csv`](out/windows_200_vs_400.csv); `python models/meltpool_200w.py compare400`). After the
-  optics' losses (0.870 as drawn, §3.2), 400 W still opens all eight on a 25 °C plate at 0.20, at 52–85 mm²/s, and six
-  at 0.15, where 200 W opens two (AlSi10Mg and Al-Mg) and none. With 20 µm layers 400 W opens all eight in every case
-  (51–140 mm²/s), and 200 W six and three ([`out/windows_delivered.csv`](out/windows_delivered.csv)). Turned down, it
-  runs every test in this README.
-- **Safety and time.** The same Class 4 controls as at 200 W: the enclosure, window and interlocks in
-  [`day0/`](../fast-track/day0/README.md) were specified for L1's 400 W. A polished plate square to the beam at 400 W
-  sends 309–357 W back into the lens, and the fiber laser is what's at risk, so bead-blast every target and follow the
-  back-reflection study's tilt rules (§5.1). First results come as fast as rank 1's, since only the laser changes.
-- In the model, a 400 W laser on a 200 °C plate makes the same pool as 200 W on a plate at (T_liq + 200 °C)/2, about
-  390–430 °C, and §3.4a confirms it within 5 % with temperature-dependent properties. So what the screen learns
-  about pool size on the hot block carries over to a 400 W machine. Cooling rates don't carry over: the 400 W pool
-  on a 200 °C plate cools about 3× faster.
-- If L1 is gone, the next 400 W unit costs $4,000–4,500 (L1d, the same model). 500 W costs $1,500–2,000 for a
+    At 0.20, seven of 400 W's eight best points stop at the keyhole margin and the scan head's 1.25 m/s, at
+    260–390 W. So the head, not the laser, sets the rate.
+  - **After the optics' losses** (0.870 as drawn, §3.2; [`out/windows_delivered.csv`](out/windows_delivered.csv)):
+    400 W still opens all eight on a 25 °C plate at 0.20, at 52–85 mm²/s, and six at 0.15. 200 W opens two
+    (AlSi10Mg and Al-Mg) and none.
+  - **With 20 µm layers,** 400 W opens all eight in every case (51–140 mm²/s), against six and three for 200 W.
+  - **With single layers** (§3.6), 348 W opens all eight on a 25 °C plate with 30 µm layers.
+  - Turned down, it runs every test in this README.
+- **Safety and time.**
+  - The Class 4 controls are the same as at 200 W. The enclosure, window and interlocks in
+    [`day0/`](../fast-track/day0/README.md) were specified for L1's 400 W.
+  - Back-reflection matters more: a polished plate square to the beam at 400 W sends 309–357 W back into the lens, and
+    the fiber laser is what's at risk. So bead-blast every target and follow the back-reflection study's tilt rules
+    (§6.1).
+  - First results come as fast as rank 1's, since only the laser changes.
+- **Pool size carries over; cooling rate doesn't.** In the model, 400 W on a 200 °C plate makes the same pool as
+  200 W on a plate at (T_liq + 200 °C)/2, about 390–430 °C, and §3.4a confirms it within 5 % with
+  temperature-dependent properties. So what the screen learns about pool size on the hot block carries over to a 400 W
+  machine. Cooling rates don't: the 400 W pool on a 200 °C plate cools about 3× faster.
+- **If L1 is gone.** The next 400 W unit costs $4,000–4,500 (L1d, the same model). 500 W costs $1,500–2,000 for a
   water-cooled unit with no returns (L1g), or $7,000–7,500 air-cooled (L1e) ([`parts.csv`](../fast-track/parts.csv)).
-- Everything in the station except the laser (head, lens, card, box, interlocks, eyewear, chiller) is FT-0's, and
-  the 200 W laser can stay on as the screening station.
+- Everything in the station except the laser is FT-0's: head, lens, card, box, interlocks, eyewear and chiller. The
+  200 W laser can stay on as the screening station.
 
-### 5.6 Options set aside, and an outside machine
+## 7. Backup: the custom induction furnace
 
-- **LPBF of new compositions at 200 W on a 25 °C plate:** with FT-0's hand-spread 30 µm layers the windows are closed
-  or thin with the model's margin, and without it there is no room for a new composition's unknown absorptivity.
-  Layers of 20 and 15 µm reopen six or seven of the eight at the 174 W the optics deliver, but need FT-1's recoater
-  (§3.2).
-- **Blends of elemental powders meant to alloy in a single layer:** one pass mixes them less than a build would, and
-  Ni, Zr and Ti stayed in lumps even in builds. Si and Cu blends are worth a try (§5.3).
-- **Lasing buttons on someone else's LPBF machine.** The nearest open-architecture machine found is the University of
-  Utah's Aconity MIDI in the Merrill Engineering Building: 400 W, a Ø170 × 200 mm build space, 10 µm minimum layers,
-  an induction heater that preheats the platform to 1200 °C, and aluminum allowed
-  ([Utah Aerospace Hub](https://aerospace.research.utah.edu/?p=67)). Its service page posts $120/h depending on
-  material, and puts university students, staff and faculty first ([mep.utah.edu](https://mep.utah.edu/?p=4443)). The
-  lab already has a way in: its TMS 2027 abstract plans a single-track-to-tensile-bar campaign on this machine with
-  University of Utah Mechanical Engineering collaborators
-  ([abstract](../../tms-2027-lpbf-process-parameter-optimization-abstract.md)). A powder build there needs about a 1
-  kg hopper fill ([desktop-lpbf §2.2](../README.md#22-commercial-desktop-and-research-grade-machines), from byu-vcl
-  issue 77), so each new composition would need a kilogram of atomized powder, while a cast button needs 10–20 g. A
-  day of lasing would be about $1,000 at the posted rate (estimate), against $10,500–15,500 for the station. It would
-  give 400 W tracks on preheated buttons, which is what the screen tries to imitate at 200 W, and it could print the
-  passing compositions once there is a kilogram of powder. Whether the collaborators would lase loose cast buttons,
-  and at what rate, wasn't asked. So it is a first round or a check on the 200 W results, not a replacement for a
-  station the lab controls. **Time:** a first day as soon as the collaborators agree and buttons are cast, since
-  nothing has to be built (estimate). **Safety:** Utah's machine, enclosure and rules; the lab sends only solid
-  buttons. **Reuses:** the cast buttons, the Kou index and calibration series (§6), and the 400 W window model
-  (`python models/meltpool_200w.py compare400`) for picking its parameters.
-- **BYU's own Concept Laser M2.** BYU's metal-AM lab runs aluminum on a Concept Laser M2
-  ([`safety.md`](../safety.md)), and the fast-track plan already means to ask it about a reduced-build-volume insert
-  ([`fast-track/README.md`](../fast-track/README.md), route G). The same conversation could ask whether it would lase
-  cast buttons set on its build plate, as Pourkhorshid et al. did on an SLM 125 (§5.1). It is a closed commercial
-  machine, so it would give its own parameters on the lab's buttons, without the station's control or in-situ data.
-  Its laser power and the lab's rules weren't checked.
+The first answer's furnace results still hold. They are in the
+[merged README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/84b4ef03de1db47f0812ca1bd5999f7486218d72/desktop-lpbf/200w-induction/README.md#4-can-the-furnace-cast-the-labs-aluminum-alloys)
+and in [`furnace_casting.py`](models/furnace_casting.py), [`induction_em.py`](models/induction_em.py) and
+[`plate_thermal.py`](models/plate_thermal.py), which stay in this folder.
 
-## 6. One-page plan for the best option: the cast-and-lase screen
+- **It casts 10–20 g buttons about 20 mm across, frozen in place.** That needs a new BN-washed graphite cup, because
+  the furnace's own cup holds about 2 g. There is no pouring, since the 35 mm tube has no room for a mold.
+  - A button freezes in 53 s in the cup, with an SDAS of about 38 µm, or in 9 s on a copper chill, about 21 µm
+    (model). A route B chill ingot in the rePOWDER would come out at 17–39 µm or coarser (§4).
+  - Melt under argon only, and never pump on a melt: in vacuum, Zn and Mg boil off in seconds to minutes (model,
+    and Smalcerz et al. 2021, [doi:10.3390/ma14216641](https://doi.org/10.3390/ma14216641)).
+  - The kit, with its safety items, comes to $2,000–4,000 ([`out/costs.json`](out/costs.json)).
+- **Induction preheat under the laser works physically but isn't worth it below 500 °C.**
+  - A 4-turn pancake coil under a 6061 plate couples at 32–42 %, and holding 400 °C takes only 33–35 W, 1–2 % of
+    what the generator can deliver.
+  - That coil would resonate above the generator's 30–60 kHz band on the furnace's head. A two-layer 8-turn coil
+    would tune only if the furnace coil runs at 30 kHz to just under 45 kHz, which nobody has measured.
+  - The hot block does the same job (§6.4). The first answer's figures of the induction-held plate are kept:
+    [its temperature and power](img/induction-plate-hold.png) and
+    [the radial power profile](img/induction-radial-profile.png).
+- **When to use it instead of the rePOWDER:**
+  - AMAZEMET won't allow runs that don't atomize, or the rePOWDER is down;
+  - a composition is too scarce for a 250–300 g charge (a button uses a fifteenth of the metal);
+  - aging and annealing at 150–400 °C under argon, once its kit's thermocouple is in.
 
-**Goal.** Rank new Al compositions for LPBF by cracking, pool shape, porosity, microstructure and hardness at 0.5–18 ×
-10⁶ K/s (models, tracks at 0.5–1.0 m/s). Use 10–20 g furnace-cast buttons and a 200 W laser, before a full LPBF
-machine exists.
+## 8. One-page plan for the best option: atomizer powder on the hot block
 
-**Prove it first.** Before ranking new alloys, the screen has to reproduce what LPBF is known to do: AlSi10Mg
-crack-free, and 6061 and 7075 cracking on a cold plate (Uddin 2018; Velikajne 2026). Hyer's Al–Si binaries make a
-ready calibration series: in LPBF, Al-1Si and Al-2Si cracked, Al-0.5Si showed hairline cracks, and Al-4Si and
-Al-12.6Si didn't (Hyer 2021). They are the easiest alloys to cast (no Mg or Zn), from an Al-20Si master alloy
-diluted with 1100, as Hyer made their powders. If the pads can't reproduce these, add thin layers (rank 3) before
-trusting the screen.
+**Goal.** Rank new aluminum compositions for LPBF before the lab has an LPBF machine. Make each composition's own
+powder in the rePOWDER and lase it at 174 W (200 W through the optics) on a 300–400 °C hot block, in single layers and
+3–10-layer pads on a slice of the same melt. Rank by consolidation, cracking, pores, cells and hardness. Lase castings
+from the same melt (rank 2) as the fallback, and measure absorptivity first (rank 3).
 
-| Weeks (estimate) | Furnace | Laser station | Decision |
+**Gates before the first new composition**
+1. **The laser station** is built, the LSO has approved it, and the laser has passed its checks.
+2. **The atomizer runs again:**
+   - a collection cup that works (the lab's B′ or AMAZEMET's);
+   - the O₂ rate-of-rise and sensor check passed;
+   - AMAZEMET's written answer on non-atomizing runs (§4).
+3. **An aluminum recipe whose powder is weighed:** at least about 20 g under 63 µm from a 300 g charge. That covers
+   one composition's calorimetry cup, six single-layer slices and three 10-layer pads, at about 0.5 g a spreader
+   pass (estimate).
+
+**Prove it first.** The screen has to reproduce what LPBF is known to do, on alloys the lab has already put through
+the rePOWDER or holds as stock:
+- **AlSi10Mg.** The shelf powder, as pads on bead-blasted 6061. Expect it dense and crack-free (Medapati 2026,
+  §6.1).
+- **4047 (Al-12Si).** Atomize it: the lab ran it on Oct 21 and 22. Like Hyer's Al-12.6Si, it should not crack.
+- **6061.** Atomize it, from stock (estimate). It cracks in LPBF on a cold plate, and less with preheat (Uddin 2018).
+
+If the 6061 pads don't crack where the 4047 pads don't, the screen can't rank, and the next step is rank 2's Al–Si
+calibration castings.
+
+| Weeks (estimate) | Atomizer | Laser station | Decision |
 |---|---|---|---|
-| 0–2 | Buy the casting kit and machine the new graphite cups, as the furnace's own cup was machined in-house. Write the melting procedure (argon only, dry tools, chill). Cast references from bar or ingot, easiest first as §4 orders them: 1100 and Hyer's Al-0.5Si, Al-1Si, Al-2Si, Al-4Si and Al-12.6Si (from an Al-20Si master alloy and 1100), then AlSi10Mg and 6061, with 7075 last. Section them; ICP-MS and porosity | Phone OCO; order L1 (400 W, on a two-pole 208/240 V circuit) or, if it's gone, L1b, and the rest of the station; ask IPG to confirm the laser's back-reflection protection by serial number (#454); start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Compositions within tolerance? Pores under 1 % (target)? |
-| 2–6 | Cast the first new compositions (Al-Zr, Al-Mn-Cr-Zr, Al-Ce, lean Al-Mg-Si), two buttons each. Record a thermocouple cooling curve for each | Laser checks (power with L9, focus ladder on bead-blasted 6061 tilted as the back-reflection study says, rung 1); build the hot block | Laser passes its checks inside the return window? |
-| 4–8 | Age the reference tracks in the furnace: 150–400 °C, thermocouple control | Reference matrix: tracks at 0.1–1.0 m/s and 5 × 5 mm pads at 25 °C, 200 °C and T0*. Calorimetric absorptivity on each button | Does the screen reproduce the known LPBF ranking? Measured A against the model? |
-| 8–12 | Cast the next round from what the first one ranks | Matrix on 6–10 new compositions; SEM/EBSD and microhardness at BYU | Pick 2–3 compositions for atomizing and LPBF at 400–500 W |
+| 0–3 | Order or build the cup. Run the O₂ check. Ask AMAZEMET about routes A and B and about stopping a pour. Make a plate-height gauge | Phone OCO. Order L1 (with a two-pole 208/240 V circuit) or L1b, the rest of the station, the hot block and the powder-layer kit. Ask IPG to confirm back-reflection protection by serial number (#454). Start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Cup in, O₂ check passed? |
+| 3–7 | 4047 and 6061 runs: weigh the yield, sieve at 250, 63 and 45 µm, keep the bowl's puck; a route B ingot of each if AMAZEMET agrees | First light. Power check (L9) and a focus ladder on bead-blasted 6061, tilted as #454 says. Calorimetry on the shelf AlSi10Mg and on 6061 (rank 3). AlSi10Mg single layers at 25–400 °C | 20 g or more under 63 µm a run? Measured A against the model's 0.20? |
+| 7–10 | The first new compositions, two runs each | Calibration: single layers and pads of 4047 and 6061 on same-melt slices at 300 and 400 °C; AlSi10Mg pads for density | Does the screen reproduce the known ranking? |
+| 10–16 | The next round, from what the first one ranks | The matrix on 6–10 new compositions. SEM/EBSD and microhardness at BYU. Rank 2 for any composition that won't atomize | Pick 2–3 compositions for kilogram lots and LPBF at 400 W |
 
-**Per button:**
-- ICP samples from the top and bottom halves of a vertical section, 0.1–1 g each (Edison's
-  [Mg and Zn review](edison/mg-zn-recovery/answer.md));
-- a ground and bead-blasted face with 9 single tracks (0.1, 0.5 and 1.0 m/s at each of 3 plate temperatures; the 0.1
-  m/s ones at T0* (and at 25 and 200 °C in the alloys past King's margin, §5.1), and AlSi10Mg's 0.5 m/s ones at T0*,
-  are past the model's keyhole limits and are read for keyhole pores, not cracks) and 3 pads. Give each plate
-  temperature its own slice of the button, or its own button: heating a face to 200 °C or T0* would age the tracks
-  already made on it at 25 °C;
-- a 10 mm disk 0.5–0.6 mm thick for calorimetry, sliced from the button and bead-blasted like its face. Use Trapp's
-  method as Edison's [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out: a porous alumina
-  holder, two 76 µm type K thermocouples on the back, a 5–6 mm track, and A = m∫c_p dT/(P·L/v) with a
-  back-extrapolated temperature. It had about 8 % uncertainty, measured on pure copper rather than aluminum (Gargalis
-  et al. 2021, [doi:10.1016/j.jmatprotec.2021.117130](https://doi.org/10.1016/j.jmatprotec.2021.117130)). At 200 W,
-  0.5 m/s and A = 0.10, one track puts in A·P·L/v ≈ 0.22 J and warms a 0.12 g disk by about 2 K (calculation);
-- then section across the tracks and pads: width, depth, cracks per mm of track and per mm² of pad (five sections with
-  five 1 mm lines each, as Hyer et al. 2021 counted), pores (keyhole, at intermetallics, and gas, counted apart), cell
-  size, and HV0.05 as lased and aged;
-- its Kou index, from a Thermo-Calc Scheil curve run through [`models/kou_index.py`](models/kou_index.py) at cutoffs
-  of 0.95, 0.97 and 0.99. The Al–Si calibration buttons decide which cutoff to rank by.
+**Per composition**
+- **The atomizer run:** the charge, the weighed yield, sieve weights at 250, 63 and 45 µm, a size distribution by SEM
+  image analysis (as on Oct 27), the O₂ log, and the puck.
+- **ICP samples** of the powder and of the substrate slice, 0.1–1 g each (Edison's
+  [Mg and Zn review](edison/mg-zn-recovery/answer.md)).
+- **Calorimetry** on 0.1 g of powder (§6.3).
+- **Single layers** at 300 and 400 °C, each block temperature on its own slice, since heating a slice ages the tracks
+  already on it.
+- **Pads** of 3–10 layers at the best single-layer settings.
+- **Sections:** layer thickness, density, cracks per mm² (five sections with five 1 mm lines each, as Hyer counted),
+  pores by type, cell size, and HV0.05 as lased and after aging on the block.
+- **Its Kou index,** from a Thermo-Calc Scheil curve run through [`kou_index.py`](models/kou_index.py) at cutoffs of
+  0.95, 0.97 and 0.99.
 
-**Budget.** About $12,500–19,500 (station plus casting kit; parts.csv rows, search-result prices and estimates).
-Add the hot block, $740–1,500, from week 2.
+**Budget.**
+- **About $14,000–23,000** for the station, the hot block and the powder-layer kit. Add the rePOWDER casting kit
+  ($640–1,500) for routes A and B, and the total is about $14,500–24,500. All of it is parts.csv rows, search-result
+  prices and estimates ([`out/costs.json`](out/costs.json)).
+- **Not priced here:** the atomizer's cup and AMAZEMET's consumables. Argon runs at about a cylinder per 10–18 runs
+  (§5).
 
-**Throughput (estimate).** About two compositions a week for one half-time student once the steps are routine, at
-20–40 g of metal each (two buttons). A cast takes about 45 min to 3.5 h, mostly pumping, which can run while the
-student polishes: the furnace's anneal logs record pump-downs of 20 min or less before an argon backfill in three runs
-and 55 min to 2.7 h in three others (IFrun055–IFrun060;
-[IFrun060](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun041-060/IFrun060_Ni4N5_056,057_1200C_12h.txt),
-[IFrun059](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun041-060/IFrun059_Ni4N5_053,054_1200C_12h.txt)).
-The rest is short in the model: 1.4–4.6 min to reach 750 °C at 600–300 W absorbed, the 3–5 min hold, 9 s to freeze on
-the chill, and about 11 min for the model's 17 g charge to cool to 100 °C without the chill
-([`out/furnace_casting.json`](out/furnace_casting.json)). Sectioning, blasting, lasing at three plate temperatures,
-calorimetry and metallography add about a day per composition when samples are batched. A build on Utah's machine
-would need about 1 kg of powder per composition instead (§5.6).
+**Throughput (estimate).** Each composition takes:
+- an atomizer run, about 1 h, plus 1–4 h to change alloy (§5);
+- half a day to sieve and take samples;
+- a day of lasing at two block temperatures, mostly soak time;
+- about a day of sectioning and microscopy, if batched.
 
-**Who.** One student half time, plus BYU shop time (EB 117) for the fixture and the hot block, and time to machine the
-graphite cups (estimate).
+That makes about two compositions a week for one half-time student once it's routine, using one 300 g charge each.
 
-**What could go wrong.**
-- The used laser fails its checks: L1 comes with OCO's 30-day guarantee and L1b with 30-day returns.
-- Absorptivity varies from button to button: fix the blasting recipe and measure A on every button.
-- Grain refiners don't dissolve in the casting, or their coarse primaries survive the laser: raise the superheat
-  within the casting review's windows, chill, and compare one composition with powder LPBF.
-- Liquation cracking is invisible to first-pass tracks: use pads and, later, rank 3.
-- Mg or Zn comes out off target: overcharge as in §4, and correct each charge from the last button's ICP.
-- A patent claims a route from a coupon screen to powder (US 12,422,424 B1, §5.1): ask BYU's technology transfer
-  office before atomizing a composition the screen picked.
+**Who.** One student half time on the laser station, the lab's trained atomizer operator for the runs, and BYU shop
+time (EB 117) for the top plate, the frames and the hot block.
 
-## 7. Models
+**What could go wrong**
+- **The atomizer stays down.** Run rank 2 on route A slugs, which need no cup, or on the custom furnace's buttons
+  (§7), and work out the method on the shelf AlSi10Mg meanwhile.
+- **The aluminum powder stays coarse.** Even the worst published case in §5 leaves 4–8 g under 63 µm a run, enough
+  for single layers. Fix the plate placement and vibration timing first, as the lab's notes ask (§5), and spread
+  45 µm powder if 63 µm layers are too thick.
+- **The same-melt slice brings pores or coarse intermetallics into the first layer.** Read the upper layers of the
+  pads, and use route B ingots, which freeze faster than slugs.
+- **Back-reflection damages the laser.** Bead-blast every slice, follow #454's tilt rules, and check the status bit.
+- **The powder ignites.** Follow the NFPA 484 and 660 items in §6.1, spread only under argon, and keep loose powder
+  off the hot block.
+- **The patent.** US 12,422,424 B1 claims a coupon screen followed by making powder (§6.2). Ask BYU's technology
+  transfer office before atomizing a composition that a coupon screen picked.
+
+## 9. Models
 
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
-| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W); `trapp_onset.json` (`trapp` mode); `windows_delivered.csv` (`delivered` mode, the compare400 search at the power the optics deliver, with 30, 20 and 15 µm layers); `windows_margins.csv`, `kempen_check.json` and `martucci_check.json` (`margins` mode: the windows with and without the margin, Kempen 2011's 200 W sets and Martucci 2022's 95 W ones) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit, and Martucci 2022's dense 95 W sets past it (§3.2) |
-| [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a BN-washed graphite cup or an alumina crucible in a graphite cup, at 30, 45 and 60 kHz; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
-| [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
-| [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze, cool-down and evaporation for the two new cups (the furnace's own holds about 2 g); whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
-| [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json`; `out/fd_sections.npz` (`sections` mode) | Constant-property runs match Eagar–Tsai's depth and width within 0.5 % (length 1.2 %); 1.5× grid moves depth and width by under 1 % (length 1.1 %); every case converged to 0.05 K |
-| [`models/kou_index.py`](models/kou_index.py) | Kou's crack index from any Scheil curve (a Thermo-Calc or Pandat export); a closed-form check on binary Al–Si, and where the index peaks for each cutoff | `out/kou_index.json` | Within −4 % to +20 % of Hyer's Pandat values at seven Al–Si compositions; 1 K sampling within 1.4 % of the closed form; a 1.56 wt% instead of 1.65 wt% solubility moves the index by up to 2 % |
-| [`models/costs.py`](models/costs.py) | Option costs from parts.csv rows, search-result prices and labeled estimates | `out/costs.json` | Every line keeps its basis and URL |
-| [`models/plots.py`](models/plots.py) | The six figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
+| [`models/atomizer_powder.py`](models/atomizer_powder.py) | Grams of powder per rePOWDER run in LPBF and other size cuts, from published aluminum distributions moved to the lab's 40 kHz; Lang's droplet size; how much powder each test needs | `out/atomizer_powder.json` | The split lognormal passes through each source's D10, D50 and D90 exactly. Lang's 60 to 40 kHz factor of 1.31 against AMAZEMET's own d50 ranges, 1.29–1.33. The lab's own bronze D50 is 2.2× Lang's, inside Singh's 1.5–2.8× (`lab_bronze_check`) |
+| [`models/repowder_casting.py`](models/repowder_casting.py) | Freezing a charge in the rePOWDER's crucible (route A), pouring into a chill mold (route B), pour rates through each nozzle, and the heat a run puts into the chamber | `out/repowder_casting.json` | Heat loss bracketed against the 3.9 kW the generator held at 1300 °C; a 19 mm chill rod against Khajeh 2011's castings; the orifice against the measured pours of Al (1 g/s) and bronze (5.1 g/s) (§4) |
+| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`. By mode: `compare400` gives `windows_200_vs_400.csv`; `trapp` gives `trapp_onset.json`; `delivered` gives `windows_delivered.csv`; `margins` gives `windows_margins.csv`, `kempen_check.json` and `martucci_check.json`; `hotlayer` gives `windows_hot_layers.csv` (single powder layers on a 25–400 °C block, §3.6) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit, and Martucci 2022's dense 95 W sets past it (§3.2) |
+| [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json`; `out/fd_sections.npz` (`sections` mode) | Constant-property runs match Eagar–Tsai's depth and width within 0.5 % (length 1.2 %); a 1.5× grid moves depth and width by under 1 % (length 1.1 %); every case converged to 0.05 K |
+| [`models/kou_index.py`](models/kou_index.py) | Kou's crack index from any Scheil curve (a Thermo-Calc or Pandat export); a closed-form check on binary Al–Si, and where the index peaks for each cutoff | `out/kou_index.json` | Within −4 % to +20 % of Hyer's Pandat values at seven Al–Si compositions; 1 K sampling within 1.4 % of the closed form; a solubility of 1.56 instead of 1.65 wt% moves the index by up to 2 % |
+| [`models/costs.py`](models/costs.py) | Option costs from parts.csv rows, search-result prices and labeled estimates; this round adds the powder-layer kit and the rePOWDER casting kit | `out/costs.json` | Every line keeps its basis and URL |
+| [`models/furnace_casting.py`](models/furnace_casting.py), [`models/induction_em.py`](models/induction_em.py), [`models/plate_thermal.py`](models/plate_thermal.py) | The custom furnace, kept as the backup (§7): melting, freezing and cooling 10–20 g buttons; coupling and tuning of its coil and of a pancake coil; holding a plate at 400 °C by induction under the laser | `out/furnace_casting.json`, `induction_em.json`, `induction_em_profiles.npz`, `plate_thermal.json`, `plate_thermal_traces.npz` | As in the first answer: fitted skin depth 0.4717 mm against the formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; hold power against radiation and convection by hand |
+| [`models/plots.py`](models/plots.py) | The eight figures; this round added the single-layer windows (§3.6) and the powder per run (§5) | `img/*.png` | Viewed; palette from the dataviz rules, the three categorical colors checked with its validator |
 
-Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib: `python models/meltpool_200w.py` (about 90
-s cold), and its `compare400` (about 15 s), `delivered` (about 15 s), `margins` (about 17 s) and `trapp` (1 s) modes,
-`python models/induction_em.py` (about 30 s), `python models/plate_thermal.py` (about 4 min), `python
-models/fd_check.py` (about 7 min) and `python models/fd_check.py sections` (40 s), `python models/furnace_casting.py`,
-`python models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`. Every model was rerun at the
-end of the session, the melt-pool model from an empty cache. The melt-pool, casting, cost and Kou-index outputs came
-back byte-identical. The induction, plate and finite-volume outputs differ only in their recorded run times and by at
-most 2 parts in 10⁷ (solver rounding), so no number here changes.
+**How to run them.** Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib.
+- `python models/atomizer_powder.py` and `python models/repowder_casting.py` take a few seconds each.
+- `python models/meltpool_200w.py` takes about 100 s from an empty cache. Its modes then reuse that cache:
+  `hotlayer` takes about 12 s, and `compare400`, `delivered`, `margins` and `trapp` 1–3 s each.
+- `python models/fd_check.py` takes about 4 min, and `python models/fd_check.py sections` about 30 s.
+- `python models/kou_index.py` and `python models/costs.py` take a second each.
+- The backup models: `python models/induction_em.py` takes about 90 s, `python models/plate_thermal.py` about 3 min,
+  and `python models/furnace_casting.py` about 10 s.
+- Finally `python models/plots.py`, a few seconds.
 
-## 8. Literature
+**The rerun.** Every model was rerun on 2026-12-15 after the last change to the models, the melt-pool model from an
+empty cache.
+- **Byte-identical:** the melt-pool, casting, powder, cost, Kou-index and furnace outputs, and the six figures
+  carried over from the first answer.
+- **Not byte-identical:** the induction, plate and finite-volume outputs. They differ only in their recorded run
+  times and by at most 5 parts in 10⁹ (solver rounding). The committed files were kept, and no number here
+  changes.
+
+## 10. Literature
 
 Edison runs (LITERATURE_HIGH) are in [`edison/`](edison/), each with its query, answer, artifacts and references.
-[`edison/README.md`](edison/README.md) indexes them and lists the corrections:
+[`edison/README.md`](edison/README.md) indexes them and lists the corrections. This round added two runs and had a
+third refused:
 
-| Run | Topic |
-|---|---|
-| [`lsr-surrogate`](edison/lsr-surrogate/answer.md) | Laser surface remelting of cast Al as an LPBF screen, and how well it predicted LPBF |
-| [`preheat-induction`](edison/preheat-induction/answer.md) | What preheat does for Al LPBF, induction-heated systems, LPBF of Al at 200 W or less |
-| [`preplaced-thin-layers`](edison/preplaced-thin-layers/answer.md) | Pre-placed powder layers and single- and few-layer pads |
-| [`small-melt-casting`](edison/small-melt-casting/answer.md) | Melting and casting 10–30 g Al buttons in this furnace: crucibles, losses, casting routes, intermetallics, temperature measurement, safety |
-| [`absorptivity-calorimetry`](edison/absorptivity-calorimetry/answer.md) | Al absorptivity at 1070 nm by calorimetry, melt-pool scaling, keyhole thresholds, cell spacing, a calorimetry protocol |
-| [`crack-indices`](edison/crack-indices/answer.md) | Published Kou-index, CSC and freezing-range values for reference Al alloys; how well they ranked LPBF cracking; crack metrics from single tracks and pads; additions that stop cracking |
-| [`mg-zn-recovery`](edison/mg-zn-recovery/answer.md) | Measured Mg, Zn and Li losses in small melts under argon and vacuum, starting overcharges, and composition checks for 10–30 g buttons |
-| [`low-power-thin-layers`](edison/low-power-thin-layers/answer.md) | Al LPBF at 200 W or less with 15–25 µm layers, the minimum power against layer thickness, how evenly recoaters lay thin Al layers, and the same alloy at 200 W and 400 W |
+| Run | Topic | Round |
+|---|---|---|
+| [`ua-al-powder-yield`](edison/ua-al-powder-yield/answer.md) | Aluminum powder from ultrasonic atomizers: yields, size distributions, sonotrode and crucible materials, and LPBF with that powder | rePOWDER |
+| [`atomizer-melt-casting`](edison/atomizer-melt-casting/answer.md) | Using an ultrasonic atomizer's induction module to cast, pour or catch unatomized melt; risks to crucible, nozzle and sonotrode; contamination between alloys | rePOWDER |
+| [`mini-powder-bed`](edison/mini-powder-bed/NOT_RUN.md) | Screening with grams of powder in small beds | refused: `402 Payment Required` at both tiers |
+| [`lsr-surrogate`](edison/lsr-surrogate/answer.md) | Laser surface remelting of cast Al as an LPBF screen, and how well it predicted LPBF | first |
+| [`preheat-induction`](edison/preheat-induction/answer.md) | What preheat does for Al LPBF, induction-heated systems, LPBF of Al at 200 W or less | first |
+| [`preplaced-thin-layers`](edison/preplaced-thin-layers/answer.md) | Pre-placed powder layers and single- and few-layer pads | first |
+| [`small-melt-casting`](edison/small-melt-casting/answer.md) | Melting and casting 10–30 g Al buttons in the custom furnace: crucibles, losses, casting routes, intermetallics, temperature measurement, safety | first |
+| [`absorptivity-calorimetry`](edison/absorptivity-calorimetry/answer.md) | Al absorptivity at 1070 nm by calorimetry, melt-pool scaling, keyhole thresholds, cell spacing, a calorimetry protocol | first |
+| [`crack-indices`](edison/crack-indices/answer.md) | Published Kou-index, CSC and freezing-range values for reference Al alloys; how well they ranked LPBF cracking; crack metrics from single tracks and pads; additions that stop cracking | first |
+| [`mg-zn-recovery`](edison/mg-zn-recovery/answer.md) | Measured Mg, Zn and Li losses in small melts under argon and vacuum, starting overcharges, and composition checks | first |
+| [`low-power-thin-layers`](edison/low-power-thin-layers/answer.md) | Al LPBF at 200 W or less with 15–25 µm layers, the minimum power against layer thickness, how evenly recoaters lay thin Al layers, and the same alloy at 200 W and 400 W | first |
 
-**Corrections to the round-1 queries:** they said the lab "has" a 200 W laser and a gas atomizer that makes 0.5–2 kg
-batches. It owns no laser yet, and its atomizer is the AMAZEMET rePOWDER ultrasonic unit. Neither error changes what
-the answers found in the literature.
+**Read by hand this round.**
+- The aluminum size distributions and settings of Singh et al. 2025 (arXiv full text), Priyadarshi et al. 2024 (the
+  UCL Discovery copy: section 2.3 and Table A3) and Yankin et al. 2025 (its PMC copy).
+- AMAZEMET's public rePOWDER page and FAQ, fetched as HTML for the quotes in §2.1.
+- Medapati et al. 2026, in the abstract Edison's trajectory quotes. Its settings are as Edison extracted them.
+- Ukabhai et al. 2025: only its abstract. The publisher's page showed a captcha through the lab Pi, so it wasn't read
+  further.
+- Jedynak et al. 2024, the AMAZEMET-authored CuSn8 study and Khajeh 2011 are as Edison extracted them.
 
-**Checks:** all 30 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
-check found that Caprio 2020 is about TiAl, Lane 2020 about IN625, and Hoseinpur 2020 about Si-Al melts at 1500 °C,
-and this README says so. Most of the papers' own numbers are as Edison extracted them. Ten were checked against the
-open-access papers: Kou 2021's index values (his Figure 7), Del Guercio 2024's setup and crack results (its text and
-Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, Pourkhorshid 2025's remelting screen, Hu 2022's
-Li losses, Velikajne 2026's 7075 preheat results, Casati 2018's overaging on a hot platform, Wimmer 2023's 7075+Si
-builds, Boley 2016's powder absorptivity (its accepted manuscript) and Martucci 2022's 95 W Scalmalloy builds (its PMC
-copy). They held, with four corrections. Two were slips in this README: Del Guercio's beam was pulsed, which Edison
-had right, and Wimmer's builds were 0.5 mm cuboids from blended powder, not full parts. Two were Edison's: Bogdanova's
-tracks were on bare plates, not under powder, and Boley's powder values came from calorimetry at 970 nm, not
-reflectometry at 1070 nm. A manual search added Ge 2026, read in its arXiv version, and Guo 2026, read in its abstract
-(the open copy's server refused connections), and found US patent 12,422,424 B1, read in the USPTO's copy. Kempen
-2011, the 200 W AlSi10Mg result the repo already cited, was read in its SFF proceedings copy for §3.2's margin check.
-Hyer 2021 was checked against its abstract. The first casting review's range for Mg and Zn losses under argon had no
-source. The third round looked for measurements at this scale, found none, and extrapolated much smaller losses, which
-§4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the paper's abstract and
-Edison's extracted text decided it.
+**The first round's checks still stand.** Ten papers were checked against their open-access text: Kou 2021, Del
+Guercio 2024, Bogdanova 2024, Pourkhorshid 2025, Hu 2022, Velikajne 2026, Casati 2018, Wimmer 2023, Boley 2016 and
+Martucci 2022. Ge 2026 was read in its arXiv version, Guo 2026 in its abstract, and US 12,422,424 B1 in the USPTO's
+copy. All 33 DOIs cited here resolve at doi.org (checked 2026-12-15). The nine new this round have Crossref or
+DataCite titles that match what they are cited for.
 
-## 9. Done and not done
+**Corrections to this round's queries.**
+- The casting query gave the lab's plate as "for example molybdenum" and said the lab "has no separate casting
+  furnace". The lab runs Mo and carbon-fiber plates (§2.3), and it has the custom furnace (§7).
+- Neither error changes what the answer found in the literature. That answer found no publication of a rePOWDER
+  induction module used to cast without atomizing (§4).
+
+## 11. Done and not done
 
 **Done**
-- Re-read OCO's store through a lab Pi: the 400 W L1 the fast-track plan was drawn around is still listed in stock at
-  about $2,000 (2026-12-15, [record](sourcing/2026-12-15-oco-l1-store.md)), close to the 200 W L1b's price. The window
-  model at 400 W opens all eight alloys on a 25 °C plate (§1, §5.5).
-- Read the furnace repo and preprint, and the laser, optics, process and parts files in this repo (§2).
-- Melt-pool, window and reach-map model at 200 W for eight alloys, three surfaces, three spots and up to five plate
-  temperatures (§3), and the window search repeated at the power the fast-track optics deliver, 0.87–0.93 of the
-  laser's, with 30, 20 and 15 µm layers (§3.2).
-- Finite-volume check with temperature-dependent properties and latent heat: the preheat and pool-matching
-  rules hold for pool size within 5 %, but the preheated pool cools 3–3.4× slower (§3.4a, with a figure).
-- Eddy-current model of the furnace coil and a pancake coil; 3D plate thermal model under the laser plan; lumped
-  furnace melting, freezing, cool-down and evaporation model; geometry check for a laser down the tube (§4, §5.4).
-- Found from the furnace's SI that its graphite cup holds about 2 g of Al, so casting needs a new cup. Both models
-  cover two: a BN-washed cup for up to 20 g, and a cup around a 25 mm alumina crucible for up to 15 g. MTI rates that
-  crucible for heating and cooling at 5 °C/min; the modeled casts heat it 24–90 times faster and freeze it at least 12
-  times faster, so the BN-washed cup is the route (§4).
-- Coil-tuning check: a simple 4-turn pancake would resonate above the generator's band on the furnace's head, and a
-  two-layer 8-turn one would tune if the furnace coil runs at 30 kHz to just under 45 kHz (§5.4).
-- Cost roll-up from parts.csv rows, search-result prices and labeled estimates (§5).
-- Eight Edison literature runs fetched and committed, with an index and corrections in
-  [`edison/README.md`](edison/README.md); e-mail addresses quoted from papers removed from the trajectories. Every
-  cited DOI resolved and its title checked (§8).
-- Ten of the papers behind key numbers checked against their open-access text. One of them, Pourkhorshid 2025, is a
-  close published precedent for the screen; four descriptions were corrected (§3.2a, §5.1, §8).
-- A manual search found the closest validation of the screen: laser-scanned, induction-melted Al-Ni-Zr-Er matched
-  LPBF's microstructure but read about 20 % softer (Ge 2026). It also found that a casting's coarse intermetallics
-  make their own pores where a keyhole meets them (Guo 2026), which the plan now counts separately (§5.1).
-- Found a 2025 US patent (US 12,422,424 B1) that claims a coupon screen like this one as a step in making AM powder,
-  and read its claims and examples (§5.1).
-- Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
-  screen (§5.1, §6).
-- A Kou-index tool for Scheil curves, within −4 % to +20 % of Hyer's Pandat values for Al–Si. It shows that the
-  composition with the largest index is set by the cutoff, which explains why Hyer's index peaked at 0.5 % Si (§5.1,
-  with a figure).
-- A 400 W open-architecture LPBF machine with induction preheat that the lab already plans to use, at the University
-  of Utah, as a way to lase buttons before the station exists (§5.6).
-- A margin check: the 200 W windows are thin because the model keeps a margin against lack of fusion. Without it, 200
-  W opens all eight alloys on a 25 °C plate, at the edge where Kempen 2011 made 99 % dense AlSi10Mg on a 200 W
-  machine. Martucci 2022's dense 95 W Scalmalloy, with 15 µm layers and slow scans, sits well past that edge: the
-  model's pools come out narrower than its hatch, so at slow scans the model may be pessimistic (§3.2).
-- A throughput estimate for the screen, about two compositions a week for a half-time student, from the furnace's own
-  anneal logs (pump-downs of 20 min or less, or 55 min to 2.7 h, before a backfill) and the casting model (§6).
-- Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
+- Read the lab's rePOWDER records:
+  - AMAZEMET's training and the lab's SOPs, and the charge and reference notes;
+  - the manual excerpts and the HMI and generator notes;
+  - every run log from Oct 2 to Nov 13, and the runs table;
+  - the Nov 13 analysis, the requirements, the collection-cup design, and CB 154's facility notes.
+
+  Also AMAZEMET's public pages and the papers that used a rePOWDER. Together these give the induction module's
+  crucible, charge, power and frequency, temperature limit, atmosphere, melt path and controls, and where the
+  machine stands: commissioned on 2026-09-28, with no run recorded since the Nov 13 cup failure (§2).
+- **Answered the casting question.** Two routes would work with AMAZEMET's agreement:
+  - freezing the charge in the crucible, which isn't for Si alloys;
+  - pouring into a chill mold with the stack out.
+
+  One route to avoid: pouring onto a stopped plate. Also covered: what each needs, and the risks to the crucible,
+  nozzle, sonotrode and chamber, and from one alloy to the next (§4).
+- **Modeled the castings.** A new model covers freezing in the crucible, the chill mold, pour rates through each
+  nozzle, and the heat a run leaves in the chamber. It was checked against the logged hold power, a published chill
+  casting and two measured pours (§4).
+- **Modeled the powder per run.** A new model covers each published aluminum distribution moved to 40 kHz, and how
+  much powder each test needs. It was checked against the lab's own bronze, which points to the coarser published
+  runs (§5).
+- **Searched windows for single powder layers on a hot block.** At 174 W, 30 µm layers on a 300–400 °C block open
+  every alloy the model covers (§3.6).
+- **Re-ranked the options.** For each: what it tells you, how well it predicts LPBF, hardware and prices, safety,
+  time and reuse. New cost bundles for the powder-layer kit and the rePOWDER casting kit (§1, §6).
+- **Wrote the plan** for the best option, with gates and a calibration on alloys the lab has already atomized (§8).
+- **Dropped the outside machines.** Utah's Aconity MIDI and BYU's Concept Laser M2 are out, and the custom furnace is
+  kept as a backup (§6.5, §7).
+- **Ran two Edison runs** and fetched and committed them, with e-mail addresses removed. A third was refused (§10).
+- **Kept what doesn't depend on the furnace:**
+  - the 200 W and 400 W window models;
+  - the finite-volume check;
+  - the absorptivity review;
+  - the hot block;
+  - the back-reflection rules;
+  - the Kou-index tool;
+  - the literature on cast-and-lase (§3, §6).
 
 **Not done**
-- Almost no measurements were found of how evenly a recoater lays 15–25 µm Al layers (Edison's
-  [low-power review](edison/low-power-thin-layers/answer.md)), and the window search wasn't extended to scans slower
-  than 0.30 m/s, as in Martucci 2022 (§3.2).
-- OCO wasn't phoned, so L1's availability rests on its eBay relisting (04:12 UTC, #449) and its store page (06:11
-  UTC), both on 2026-12-15. The store page now shows the runner a bot check, so it wasn't read again (§5.5).
-- No experiment: nothing was cast or lased. Every pool size here is a model calibrated on AlSi10Mg. Nor was it tested
-  whether a thin alumina crucible survives heating and cooling far faster than its rated 5 °C/min.
-- No vendor quotes. Casting-kit, heater and pyrometer prices are list prices from search results or estimates, and
-  master alloys are sold by quote only.
-- Not checked with CEIA or its US distributor: the Power Cube's lowest stable output, and what the HH13 head's option
-  12 sets. The model says a 1.1 µH two-layer pancake tunes in band if the furnace coil runs at 30 kHz to just under 45
-  kHz, and nobody has read that frequency off the generator yet.
-- No Scheil calculation for the lab's candidate compositions, which are multicomponent and need Thermo-Calc (TCAL) or
-  Pandat. [`models/kou_index.py`](models/kou_index.py) turns such a curve into the index; it was checked only on
-  binary Al–Si.
-- Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
-  what rate, or whether BYU's metal-AM lab would on its Concept Laser M2 (§5.6). Nor was BYU's technology transfer
-  office asked whether US 12,422,424 B1's claims cover the screen, or the screen followed by atomizing (§5.1).
-- BYU's ICP-MS wasn't asked about digesting Al buttons, and the lab's access to the polishing lab and micro-hardness
-  indenter listed in its proposal wasn't checked (§2.4).
-- Most papers behind the Edison numbers weren't re-read. Ten were checked against the papers (Kou 2021, Del Guercio
-  2024, Bogdanova 2024, Pourkhorshid 2025, Hu 2022, Velikajne 2026, Casati 2018, Wimmer 2023, Boley 2016 and Martucci
-  2022), and Hyer 2021 against its abstract (§8). The Sonawane thesis's crack counts weren't checked: its open copy on
-  HAL sits behind a bot wall that HAL put up against AI crawlers, so it wasn't opened. Liu and Kou's 2016 paper on
-  binary alloys wasn't checked either: ScienceDirect showed a captcha, both from the runner and from a lab Pi.
+- **No experiment.** Nothing was cast, atomized or lased. Every powder yield is a published one moved to 40 kHz, and
+  every pool size is a model calibrated on AlSi10Mg.
+- **AMAZEMET wasn't asked** whether the induction module may be run without atomizing, or how to stop a pour. Ask in
+  writing before any casting run (§4, §8).
+- **The crucible wasn't measured.** Its bore, wall and rod are scaled from a drawing. The casting model's wall and
+  base thicknesses are estimates.
+- **The lab's aluminum yield is unknown,** since no aluminum run has been weighed. Whether the O₂ readings were a leak
+  or the sensor is still the lab's open question (§2.2).
+- **The third Edison query wasn't run.** Small-quantity powder-bed screening was refused with `402 Payment Required`
+  at 18:54 UTC. That topic rests on manual searches.
+- **Papers not read in full:**
+  - Ukabhai 2025 (abstract only; captcha) and Medapati 2026 (abstract only);
+  - Jedynak 2024, the AMAZEMET-authored CuSn8 study, and Khajeh 2011 (as Edison extracted them);
+  - from the first round, the Sonawane thesis and Liu and Kou's 2016 paper, which were behind bot walls.
+- **No layer-ignition temperature** was found for the lab's powders. The rule to keep loose powder off the 300–400 °C
+  block is an estimate (§6.1).
+- **The single-layer windows assume** a spread layer packs at 0.5 and melts to a uniform 30 µm. Hand-spread layers
+  can vary by ±10–20 µm or more (Edison's thin-layer review), and the windows haven't been checked against
+  single-layer experiments.
+- **Carried over from the first answer:**
+  - OCO wasn't phoned, so L1's availability rests on its store page and eBay relisting of 2026-12-15;
+  - no Scheil calculation was run for the candidate compositions;
+  - BYU's technology transfer office wasn't asked about US 12,422,424 B1;
+  - BYU's ICP-MS wasn't asked about digesting aluminum;
+  - access to the polishing lab and micro-hardness indenter wasn't checked;
+  - no vendor quotes were taken.
+- **The new trajectories keep published author and inventor lists.** That includes AMAZEMET staff, as earlier
+  trajectories on `main` do. This README names none of them. Say if the trajectories should be redacted too.
