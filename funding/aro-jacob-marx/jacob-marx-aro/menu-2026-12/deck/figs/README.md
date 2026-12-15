@@ -14,7 +14,7 @@ Run facts on slide 6 (k7m2q9, Oct 27, 2026): 1,079.886 g charge (DAL issue 219);
 5,937 particles with number-weighted D50 46.9 µm and median circularity (form factor) 0.987 (DAL
 commit 80f3fa5, `atomizer-runs/2026-10-27-nab-k7m2q9/psd/`; PR 457's [evidence table](../../../../../../feedstock-mechanisms/README.md#evidence-table)). The caption's "~91 % under 250 µm" and
 "89 % with aspect ratio ≥ 0.9" are from DAL issue 456, [figure D](../../../../../../feedstock-mechanisms/README.md#d-yield-and-shape-without-a-parameter-study-against-published-powder) (branch
-`claude/feedstock-prelim-20261215` at f47c103, unchanged by the corrections at 75bf07b; `feedstock-mechanisms/figures/fig_d_yield_sphericity.png`).
+`claude/feedstock-prelim-20261215` at f47c103, unchanged by the corrections at 75bf07b; [`feedstock-mechanisms/figures/fig_d_yield_sphericity.png`](../../../../../../feedstock-mechanisms/figures/fig_d_yield_sphericity.png)).
 The yield is approximate because the Oct 27 and Oct 28 runs were sieved together, and the aspect ratio
 is the minor-to-major axis ratio of fitted ellipses for particles of 32–250 µm.
 

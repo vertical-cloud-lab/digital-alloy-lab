@@ -41,7 +41,10 @@ Run::
 Needs python-pptx; ffmpeg or imageio-ffmpeg only if an MP4 in ``../ods-lpbf-gifs/out/mp4/`` is missing.
 
 DAL copy (Dec 15, 2026): the GIFs and MP4s, the transcripts and the simulation notes cited below are not in this copy,
-so the deck can't be rebuilt here. Source paths in the speaker notes are as they were when the deck was built.
+so the deck can't be rebuilt here. The source paths cited in the speaker notes and on the approach slide are left as
+they were when the deck was built, so that this script matches concept-deck.pptx and its previews. Only those under
+feedstock-challenges/, refined-ideas/ and portfolio/ are in this copy; the rest name folders of the private source
+repo and are not links.
 """
 
 from __future__ import annotations

@@ -15,7 +15,7 @@ Which of figure E's gaps each idea needs closed first, cheapest first (rows of t
 | Menu idea | Figure E gaps to close first |
 |---|---|
 | 1. What the frozen state passes on (ECP) | NAB phases, literature only so far: XRD of the three sieve cuts (row 2). Bulk composition: ICP-OES of the NAB lot, whose EDS Al spans the whole specification, and of 4047, which has none (row 2b). Composition by sieve class, a gap in every lot (row 3). Then cross-sections and EBSD (row 5), and the same steps for 4047 and 6063 after the Al restart |
-| 2. The fate of the powder's skin (SI) | Chamber O₂ during the pour, read only before it for 4047: log at 1 Hz on every run (row 1). Powder oxygen, a gap in every lot: inert gas fusion by sieve class (row 4). Oxide thickness by size class, simulation only: XPS depth profiles (row 7). Then parts from the lab's own powder, a gap in every lot |
+| 2. The fate of the powder's skin (SI) | Chamber O₂ during the pour, read only before it for 4047: log at 1 Hz on every run (row 1). Powder oxygen, a gap in every lot the lab made: inert gas fusion by sieve class (row 4). Oxide thickness by size class, simulation only: XPS depth profiles (row 7). Then parts from the lab's own powder, a gap in every lot |
 | 3. A field that counts atoms in a nucleus (SI) | None of figure E's: it has no Cu–Co or Cu–Fe powder. The idea needs those powders, their supersaturation checked by XRD as in row 2, and access to the 9 T press |
 | 4. Impurity-tolerant feedstock (STIR) | Yield of the Al lots, never weighed (row 1). Bulk composition of 4047 (none) and 6063 (unquantified EDS), which sets their iron baseline: ICP-OES (row 2b). Composition by sieve class and phases of the Al cuts, after the restart (rows 3 and 5) |
 
