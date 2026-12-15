@@ -239,7 +239,9 @@ def write_script():
     md = ["# Script: Desktop LPBF on a $35,000 equipment budget: designs, options and open questions", "",
           f"Issue 445. {len(SCENES)} scenes, {len(qs)} questions, {words} words of narration (Kokoro `af_heart`). "
           "Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each "
-          "paragraph is one scene; the line under it says what is on screen.", ""]
+          "paragraph is one scene; the line under it says what is on screen.", "",
+          "This is the narration as published (youtu.be/OiqsvLdS9lY). Corrections found after the upload are in "
+          "[the README's errata](README.md#errata).", ""]
     chapter = None
     for s in SCENES:
         if s["chapter"] != chapter:

@@ -2,6 +2,8 @@
 
 Issue 445. 26 scenes, 7 questions, 1564 words of narration (Kokoro `af_heart`). Written from [`scenes.py`](scenes.py), which the renderer reads; edit that file, not this one. Each paragraph is one scene; the line under it says what is on screen.
 
+This is the narration as published (youtu.be/OiqsvLdS9lY). Corrections found after the upload are in [the README's errata](README.md#errata).
+
 ## What the $35,000 counts
 
 **Desktop LPBF on $35,000 of purchases**
