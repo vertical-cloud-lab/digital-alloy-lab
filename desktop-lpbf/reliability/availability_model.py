@@ -24,11 +24,14 @@ The model, for each scenario:
 Scenarios:
   - commercial: a mid-size single-laser LPBF (EOS M 290 class) in a university or core facility,
     one staffed shift, a standard (not premium) service contract, about 100 builds a year;
+  - commercial_premium: the same machine and failure rates under a premium contract: a technician on
+    site the same or next working day, the maker's parts within 48 h, several trained operators. EOS's
+    white paper makes these the conditions for its 95 % commitment;
   - ours: FT-1 as designed (desktop-lpbf/fast-track), its first 12 months after commissioning,
     repaired in house, parts from stock suppliers or the used market, 100-150 short builds;
   - ours_changed: FT-1 with every change in causes.csv.
 
-The maker's own measure for the commercial machine follows VDI 3423 as EOS's 2021 white paper uses
+The maker's own measure for the commercial machines follows VDI 3423 as EOS's 2021 white paper uses
 it: technical downtime TT from the causes the maker answers for (`vendor_tech` = 1), over occupied
 time less planned maintenance TW (`planned` = 1): A_maker = 1 - TT / (TB - TW).
 
@@ -52,9 +55,12 @@ HERE = Path(__file__).resolve().parent
 UP_DAYS = 250.0  # working days of operation that the rates refer to, and the working days in a year
 HOURS_PER_DAY = 8.0
 Z90 = 1.2815515655446004  # standard-normal quantile at 0.90
-SCENARIOS = ("commercial", "ours", "ours_changed")
+SCENARIOS = ("commercial", "commercial_premium", "ours", "ours_changed")
+PANELS = ("commercial", "ours", "ours_changed")  # the downtime-by-cause figure
+COMMERCIAL = ("commercial", "commercial_premium")
 LABELS = {
-    "commercial": "Commercial machine, vendor-serviced",
+    "commercial": "Commercial, university lab",
+    "commercial_premium": "Commercial, premium contract",
     "ours": "FT-1 as designed",
     "ours_changed": "FT-1 with the changes",
 }
@@ -124,6 +130,7 @@ def run(rows, n_years, seed, cause_order):
              for c, r in res["rows"].items() if r["planned"] > 0)
     res["avail_maker"] = 1.0 - tt / np.maximum(UP_DAYS - tw, 1e-9)
     res["lost_builds"] = sum(cal[c]["lost_builds"] for c in cal)
+    res["lost_per_run_year"] = sum(g["lost_builds"] for g in gen.values())  # per 250 days of running, any availability
     return res
 
 
@@ -145,7 +152,7 @@ def money(lo, hi):
         return f"${x:,.0f}" if x < 1000 else f"${round(x / 500) * 500:,.0f}"
     if not lo and not hi:
         return "$0"
-    return r(lo) if float(lo) == float(hi) else f"{r(lo)}–{r(hi)}"
+    return r(lo) if r(lo) == r(hi) else f"{r(lo)}–{r(hi)}"
 
 
 def main():
@@ -167,15 +174,31 @@ def main():
 
     # one cause's changes at a time, the rest as designed
     base = float(np.mean(res["ours"]["avail"]))
+    base_lost = float(np.mean(res["ours"]["lost_per_run_year"]))
     ranked = []
     for c in order:
         mixed = [r for r in by["ours"] if r["cause_id"] != c] + [r for r in by["ours_changed"] if r["cause_id"] == c]
-        a = float(np.mean(run(mixed, args.years, args.seed, order)["avail"]))
+        rm = run(mixed, args.years, args.seed, order)
+        a = float(np.mean(rm["avail"]))
         info = causes.get(c, {})
         ranked.append({"cause_id": c, "cause": info.get("cause", c), "gain_pp": 100 * (a - base),
+                       "builds_saved": base_lost - float(np.mean(rm["lost_per_run_year"])),
                        "change": info.get("change", ""), "cost_lo": info.get("change_cost_lo", ""),
                        "cost_hi": info.get("change_cost_hi", "")})
     ranked.sort(key=lambda x: -x["gain_pp"])
+
+    # the changes split two ways: spares on the shelf (the parts waits) against fewer, shorter events
+    def blend(keys):
+        changed = {r["cause_id"]: r for r in by["ours_changed"]}
+        return [{**r, **{k: changed[r["cause_id"]][k] for k in keys}} for r in by["ours"]]
+    split = {
+        "Spares on the shelf only: the parts waits as changed, events as designed":
+            blend(["p_parts", "parts_d_lo", "parts_d_hi"]),
+        "Monitoring, procedures and fixes only: events, repair times and build losses as changed, parts as designed":
+            blend(["rate_lo", "rate_hi", "kills_build", "fix_h_lo", "fix_h_hi", "p_service", "service_d_lo",
+                   "service_d_hi"]),
+    }
+    split_res = {k: run(v, args.years, args.seed, order) for k, v in split.items()}
 
     out = HERE / "out"
     out.mkdir(exist_ok=True)
@@ -190,23 +213,29 @@ def main():
                             f"{m['service']:.2f}", f"{m['parts']:.2f}", f"{m['total']:.2f}", f"{m['lost_builds']:.2f}"])
     with open(out / "changes_ranked.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["cause_id", "cause", "availability_gain_pp", "change", "cost_lo_usd", "cost_hi_usd"])
+        w.writerow(["cause_id", "cause", "availability_gain_pp", "builds_saved_per_250_running_days", "change", "cost_lo_usd",
+                    "cost_hi_usd"])
         for x in ranked:
-            w.writerow([x["cause_id"], x["cause"], f"{x['gain_pp']:.1f}", x["change"], x["cost_lo"], x["cost_hi"]])
+            w.writerow([x["cause_id"], x["cause"], f"{x['gain_pp']:.1f}", f"{x['builds_saved']:.1f}", x["change"],
+                        x["cost_lo"], x["cost_hi"]])
 
     lines = ["# Availability model results", "",
              f"`availability_model.py`, {args.years:,} simulated years a scenario, seed {args.seed}. "
              "Working days: 250 a year. Every input is in `model-inputs.csv` with its basis; most are estimates.", "",
-             "| Scenario | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) | Builds lost to machine causes a year (mean) |",
-             "|---|---:|---:|---:|---:|---:|---:|"]
+             "| Scenario | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) | Builds lost to machine causes a year (mean) | The same per 250 days of running |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for s in SCENARIOS:
         a = res[s]["avail"]
         lines.append(f"| {LABELS[s]} | {100*q(a,10):.0f} % | {100*q(a,50):.0f} % | {100*q(a,90):.0f} % | "
-                     f"{100*np.mean(a):.0f} % | {UP_DAYS*(1-np.mean(a)):.0f} | {np.mean(res[s]['lost_builds']):.1f} |")
-    am = res["commercial"]["avail_maker"]
-    lines += ["", f"The commercial machine on the maker's own measure (VDI 3423 as in EOS's white paper: only the causes "
-              f"the maker answers for, planned maintenance taken out of the base): P10 {100*q(am,10):.0f} %, "
-              f"P50 {100*q(am,50):.0f} %, P90 {100*q(am,90):.0f} %, mean {100*np.mean(am):.0f} %.", ""]
+                     f"{100*np.mean(a):.0f} % | {UP_DAYS*(1-np.mean(a)):.0f} | {np.mean(res[s]['lost_builds']):.1f} | "
+                     f"{np.mean(res[s]['lost_per_run_year']):.1f} |")
+    lines += ["", "On the maker's own measure (VDI 3423 as in EOS's white paper: only the causes the maker answers "
+              "for, planned maintenance taken out of the base):", ""]
+    for s in COMMERCIAL:
+        am = res[s]["avail_maker"]
+        lines.append(f"- {LABELS[s]}: P10 {100*q(am,10):.0f} %, P50 {100*q(am,50):.0f} %, P90 {100*q(am,90):.0f} %, "
+                     f"mean {100*np.mean(am):.0f} %.")
+    lines.append("")
     for s in SCENARIOS:
         tot = sum(m["total"] for m in means[s].values())
         comp = {k: sum(m[k] for m in means[s].values()) for k in ("hands_on", "service", "parts")}
@@ -223,12 +252,21 @@ def main():
             lines.append(f"| {i} | {c} {causes.get(c, {}).get('cause', '')} | {m['events']:.1f} | {m['hands_on']:.1f} | "
                          f"{m['service']:.1f} | {m['parts']:.1f} | {m['total']:.1f} | {100*m['total']/tot:.0f} % |")
         lines.append("")
+    lines += ["## The changes, split two ways", "",
+              "| FT-1 with | Availability P10 | P50 | P90 | Mean | Down, working days a year (mean) |",
+              "|---|---:|---:|---:|---:|---:|"]
+    for k, r in [("As designed", res["ours"])] + list(split_res.items()) + [("All the changes", res["ours_changed"])]:
+        a = r["avail"]
+        lines.append(f"| {k} | {100*q(a,10):.0f} % | {100*q(a,50):.0f} % | {100*q(a,90):.0f} % | {100*np.mean(a):.0f} % | "
+                     f"{UP_DAYS*(1-np.mean(a)):.0f} |")
+    lines.append("")
     lines += ["## The changes, one cause at a time", "",
               f"Each row applies one cause's changes to FT-1 as designed (mean availability {100*base:.1f} %) and "
-              "keeps every other cause as designed.", "",
-              "| Cause | Availability gain, points | Change | Cost |", "|---|---:|---|---:|"]
+              "keeps every other cause as designed. Builds saved are counted per 250 days of running, so that a machine "
+              "that is up more, and so runs more builds, is not charged for it.", "",
+              "| Cause | Availability gain, points | Builds saved a year | Change | Cost |", "|---|---:|---:|---|---:|"]
     for x in ranked:
-        lines.append(f"| {x['cause_id']} {x['cause']} | {x['gain_pp']:+.1f} | {x['change']} | "
+        lines.append(f"| {x['cause_id']} {x['cause']} | {x['gain_pp']:+.1f} | {x['builds_saved']:+.1f} | {x['change']} | "
                      f"{money(x['cost_lo'] or 0, x['cost_hi'] or 0)} |")
     (out / "summary.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:12]))
@@ -254,10 +292,10 @@ def plot(res, means, order, causes):
     # 1. downtime by cause, three panels, one cause order (commercial ranking; home-built-only causes last)
     ordc = sorted(order, key=lambda c: (-means["commercial"][c]["total"], -means["ours"][c]["total"]))
     names = [f"{causes.get(c, {}).get('cause', c)} ({c})" for c in ordc]
-    xmax = max(means[s][c]["total"] for s in SCENARIOS for c in ordc) * 1.18
+    xmax = max(means[s][c]["total"] for s in PANELS for c in ordc) * 1.18
     fig, axes = plt.subplots(1, 3, figsize=(13.5, 8.6), sharey=True)
     y = np.arange(len(ordc))[::-1]
-    for ax, s in zip(axes, SCENARIOS):
+    for ax, s in zip(axes, PANELS):
         left = np.zeros(len(ordc))
         for k in ("hands_on", "service", "parts"):
             v = np.array([means[s][c][k] for c in ordc])
@@ -269,7 +307,7 @@ def plot(res, means, order, causes):
                 ax.text(tot + xmax * 0.012, yi, f"{tot:.1f}", va="center", ha="left", fontsize=7.5, color=ink2)
         tot_all = sum(means[s][c]["total"] for c in ordc)
         a = res[s]["avail"]
-        ax.set_title(f"{LABELS[s]}\n{tot_all:.0f} working days down a year, availability {100*np.mean(a):.0f} % (mean)",
+        ax.set_title(f"{LABELS[s]}\n{tot_all:.0f} working days down, {100*np.mean(a):.0f} % available",
                      fontsize=9.5, loc="left")
         ax.set_xlim(0, xmax)
         ax.grid(axis="x", color=grid, linewidth=0.8)
@@ -283,34 +321,41 @@ def plot(res, means, order, causes):
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0), fontsize=9)
     fig.suptitle("")
-    fig.text(0.01, 0.005, "Model: desktop-lpbf/reliability/availability_model.py; inputs in model-inputs.csv, "
-             "mostly labeled estimates. Causes in the commercial machine's order.", fontsize=7.5, color=ink2)
+    fig.text(0.01, 0.005, "Means of the simulated years. Model: desktop-lpbf/reliability/availability_model.py; inputs in "
+             "model-inputs.csv, mostly labeled estimates. Causes in the commercial machine's order.", fontsize=7.5, color=ink2)
     fig.tight_layout(rect=(0, 0.02, 1, 0.965))
     fig.savefig(img / "downtime-by-cause.png", dpi=150)
     plt.close(fig)
 
-    # 2. availability intervals and the references
-    rows = [("commercial", res["commercial"]["avail"], LABELS["commercial"] + ", all causes"),
-            ("commercial", res["commercial"]["avail_maker"], "Commercial, the maker's measure (VDI 3423)"),
-            ("ours", res["ours"]["avail"], LABELS["ours"]),
-            ("ours_changed", res["ours_changed"]["avail"], LABELS["ours_changed"])]
-    colors = {"commercial": "#257de0", "ours": "#f47230", "ours_changed": "#00b894"}
-    fig, ax = plt.subplots(figsize=(9.5, 4.2))
-    refs = [(95, "EOS commitment, premium contract: 95 %"), (85, "Nikon SLM guarantee: 85 %"),
-            (62, "Cost model, LPBF: 62 %")]
-    for x, lab in refs:
-        ax.axvline(x, color=ink2, linewidth=1.2, linestyle=(0, (6, 4)), zorder=1)
-        ax.text(x + 0.4, len(rows) - 0.35, lab, rotation=90, va="top", ha="left", fontsize=7.5, color=ink2)
-    for i, (s, a, lab) in enumerate(rows[::-1]):
+    # 2. availability intervals and the references. One hue: the row labels carry identity; the maker's
+    # measure is drawn hollow and dashed so it reads as a different yardstick, not a different machine.
+    rows = [(res["commercial_premium"]["avail_maker"], LABELS["commercial_premium"] + ": maker's measure", True),
+            (res["commercial_premium"]["avail"], LABELS["commercial_premium"] + ": all causes", False),
+            (res["commercial"]["avail_maker"], LABELS["commercial"] + ": maker's measure", True),
+            (res["commercial"]["avail"], LABELS["commercial"] + ": all causes", False),
+            (res["ours"]["avail"], LABELS["ours"] + ": all causes", False),
+            (res["ours_changed"]["avail"], LABELS["ours_changed"] + ": all causes", False)]
+    col = "#257de0"
+    fig, ax = plt.subplots(figsize=(10, 5.0))
+    refs = [(95, "EOS commitment,\npremium contract: 95 %", "left"),
+            (85, "Nikon SLM guarantee,\nservice contract: 85 %", "right"),
+            (62, "Cost-model\nassumption: 62 %", "center")]
+    for x, lab, ha in refs:
+        ax.plot([x, x], [-0.6, len(rows) - 0.4], color=ink2, linewidth=1.2, linestyle=(0, (6, 4)), zorder=1)
+        ax.text(x + {"left": -0.6, "right": 0.6, "center": 0}[ha], len(rows) - 0.3, lab, va="bottom", ha=ha,
+                fontsize=7.5, color=ink2, linespacing=1.1)
+    for i, (a, lab, maker) in enumerate(rows[::-1]):
         p10, p50, p90 = (100 * q(a, p) for p in (10, 50, 90))
-        ax.plot([p10, p90], [i, i], color=colors[s], linewidth=2.5, solid_capstyle="round", zorder=2)
-        ax.scatter([p50], [i], s=60, color=colors[s], edgecolor=surface, linewidth=2, zorder=3)
-        ax.text(p90 + 0.8, i, f"{p50:.0f} % (P10–P90 {p10:.0f}–{p90:.0f} %)", va="center", fontsize=8, color=ink)
+        ax.plot([p10, p90], [i, i], color=col, linewidth=2.2, solid_capstyle="round", zorder=2,
+                linestyle=(0, (3, 2)) if maker else "-")
+        ax.scatter([p50], [i], s=60, color=surface if maker else col, edgecolor=col, linewidth=2, zorder=3)
+        ax.text(min(p90, 99.5) + 1.0, i, f"{p50:.0f} % (P10–P90 {p10:.0f}–{p90:.0f} %)", va="center", fontsize=8,
+                color=ink, zorder=4, bbox=dict(facecolor=surface, edgecolor="none", pad=1.5))
     ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([r[2] for r in rows[::-1]], fontsize=8.5)
-    ax.set_xlim(20, 112)
-    ax.set_ylim(-0.6, len(rows) - 0.2)
-    ax.set_xticks(range(20, 101, 10))
+    ax.set_yticklabels([r[1] for r in rows[::-1]], fontsize=8.5)
+    ax.set_xlim(30, 118)
+    ax.set_ylim(-0.6, len(rows) + 0.75)
+    ax.set_xticks(range(30, 101, 10))
     ax.set_xlabel("Availability over the year, % of working days (dot: median; line: P10–P90)")
     ax.grid(axis="x", color=grid, linewidth=0.8)
     ax.set_axisbelow(True)
@@ -318,8 +363,8 @@ def plot(res, means, order, causes):
         ax.spines[sp].set_visible(False)
     ax.tick_params(axis="y", length=0)
     ax.set_title("Expected first-year availability, with the makers' figures for reference", loc="left", fontsize=10)
-    fig.text(0.01, 0.01, "Simulated from labeled estimates (model-inputs.csv). The makers' figures exclude peripherals, "
-             "cleaning, operator time and failed builds.", fontsize=7.2, color=ink2)
+    fig.text(0.01, 0.01, "Simulated from labeled estimates (model-inputs.csv). Hollow, dashed: the maker's measure, which leaves "
+             "out peripherals, planned maintenance, operator time and failed builds.", fontsize=7.2, color=ink2)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(img / "availability.png", dpi=150)
     plt.close(fig)
