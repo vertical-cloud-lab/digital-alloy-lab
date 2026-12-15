@@ -41,9 +41,11 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   them. Lase 200 W single tracks (pool size, absorptivity) and small pads (cracking) on them at 25 °C, 200 °C and
   about 400 °C. Measure absorptivity on the same buttons, and age them in the furnace. It uses no powder. The closest
   published check found that laser-scanned, induction-melted Al matches LPBF's microstructure, though its hardness
-  reads about 20 % low ([§5.1](#51-rank-1-cast-and-lase-screen-issue-options-1-4-and-5)). A first round could run
-  before the station exists on the University of Utah's 400 W Aconity MIDI, where the lab already plans LPBF work with
-  Utah collaborators. Buttons skip its 1 kg powder fill, if the group will lase them
+  reads about 20 % low. A 2025 US patent claims a coupon screen like this one as a step in making AM powder, so ask
+  BYU's technology transfer office about it before the screen feeds the atomizer
+  ([§5.1](#51-rank-1-cast-and-lase-screen-issue-options-1-4-and-5)). A first round could run before the station exists
+  on the University of Utah's 400 W Aconity MIDI, where the lab already plans LPBF work with Utah collaborators.
+  Buttons skip its 1 kg powder fill, if the group will lase them
   ([§5.6](#56-options-set-aside-and-an-outside-machine)).
 - **Induction preheat under the laser would work, but a resistive hot block is simpler.** The generator could put
   1.9–2.5 kW into a 50 mm plate, and holding 400 °C takes 33–35 W, or 23–25 W on average under the laser plan
@@ -462,6 +464,19 @@ thermocouple.
   arc-melted buttons, up to 16 at a time in a printer, lased with tracks and pads
   ([CMU news](https://engineering.cmu.edu/news-events/news/2017/08/10-webler-industrial-heating.html)), with no
   comparison against printed parts reported.
+- **A patent claims this screen as a step in making powder.** US 12,422,424 B1 (Tailored Alloys LLC, granted
+  2025-09-23, [USPTO copy](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12422424)) claims methods
+  of producing feedstock powder for melt-based AM. A region of a coupon of the alloy is laser-melted at one energy and
+  remelted at another (claim 1), or melted over several cycles (claim 5); the melted volumes are checked for cracks,
+  changes in grains, precipitates and texture, and hardness; and the alloy is then rendered into a fine-grained,
+  homogeneous form (claim 1) or into powder (claim 5). Its dependent claims add coupons made by induction or arc
+  melting (claim 7) and a second heat source to preheat the region (claim 2). Its examples lase arc-melted Cu-Nb-Ti
+  and another Cu alloy on an AconityONE, and S7 tool steel, and compare the remelted structure with what LPBF
+  typically gives, not with builds of the same alloys. The S7 example agrees with Del Guercio's lesson: hatched and
+  remelted S7 cracked, while single lines without overlap at the lowest energy didn't. The claims are written as ways
+  of making powder, so this plan's screen followed by atomizing the chosen alloys is the closest fit. Whether the
+  lab's work falls within them is a question for BYU's technology transfer office, which wasn't asked (read from the
+  patent's claims and examples).
 - **Published index values for the reference alloys.** Kou (2021,
   [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl database and
   Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2014 2,564 °C, 2219 1,649 °C (his Figure 7,
@@ -840,11 +855,11 @@ builds and Boley 2016's powder absorptivity (its accepted manuscript). They held
 slips in this README: Del Guercio's beam was pulsed, which Edison had right, and Wimmer's builds were 0.5 mm cuboids
 from blended powder, not full parts. Two were Edison's: Bogdanova's tracks were on bare plates, not under powder, and
 Boley's powder values came from calorimetry at 970 nm, not reflectometry at 1070 nm. A manual search added Ge 2026,
-read in its arXiv version, and Guo 2026, read in its abstract (the open copy's server refused connections). Hyer 2021
-was checked against its abstract. The first casting review's range for Mg and Zn losses under argon had no source. The
-third round looked for measurements at this scale, found none, and extrapolated much smaller losses, which §4 now
-uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the paper's abstract and Edison's
-extracted text decided it.
+read in its arXiv version, and Guo 2026, read in its abstract (the open copy's server refused connections), and found
+US patent 12,422,424 B1, read in the USPTO's copy. Hyer 2021 was checked against its abstract. The first casting
+review's range for Mg and Zn losses under argon had no source. The third round looked for measurements at this scale,
+found none, and extrapolated much smaller losses, which §4 now uses. Where two runs disagreed (which Al–Si binaries
+Hyer printed and cracked), the paper's abstract and Edison's extracted text decided it.
 
 ## 9. Done and not done
 
@@ -874,6 +889,8 @@ extracted text decided it.
 - A manual search found the closest validation of the screen: laser-scanned, induction-melted Al-Ni-Zr-Er matched
   LPBF's microstructure but read about 20 % softer (Ge 2026). It also found that a casting's coarse intermetallics
   make their own pores where a keyhole meets them (Guo 2026), which the plan now counts separately (§5.1).
+- Found a 2025 US patent (US 12,422,424 B1) that claims a coupon screen like this one as a step in making AM powder,
+  and read its claims and examples (§5.1).
 - Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
   screen (§5.1, §6).
 - A Kou-index tool for Scheil curves, within −4 % to +20 % of Hyer's Pandat values for Al–Si. It shows that the
@@ -897,7 +914,8 @@ extracted text decided it.
   Pandat. [`models/kou_index.py`](models/kou_index.py) turns such a curve into the index; it was checked only on
   binary Al–Si.
 - Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
-  what rate (§5.6).
+  what rate (§5.6). Nor was BYU's technology transfer office asked whether US 12,422,424 B1's claims cover the screen,
+  or the screen followed by atomizing (§5.1).
 - BYU's ICP-MS wasn't asked about digesting Al buttons, and the lab's access to the polishing lab and micro-hardness
   indenter listed in its proposal wasn't checked (§2.4).
 - Most papers behind the Edison numbers weren't re-read. Nine were checked against the papers (Kou 2021, Del Guercio
