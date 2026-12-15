@@ -29,7 +29,9 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   ([§4](#4-can-the-furnace-cast-the-labs-aluminum-alloys)).
 - **First choice: a cast-and-lase screen.** Cast buttons of each composition in the furnace, then grind and
   bead-blast them. Lase 200 W single tracks and small pads on them at 25 °C, 200 °C and about 400 °C. Measure
-  absorptivity on the same buttons, and age them in the furnace. It uses no powder.
+  absorptivity on the same buttons, and age them in the furnace. It uses no powder. A first round could run on the
+  University of Utah's 400 W Aconity MIDI before the station exists, if it takes outside buttons
+  ([§5.6](#56-options-set-aside-and-an-outside-machine)).
 - **Induction preheat under the laser would work, but a resistive hot block is simpler.** The generator could put
   1.9–2.5 kW into a 50 mm plate, and holding 400 °C under the laser takes about 33 W (models). A $500–1,500 resistive
   hot block does the same job below 500 °C, with no coil tuning, no EMI, and no extra laser-safety work.
@@ -257,6 +259,8 @@ both). Refining the grid 1.5× moves the reference pool by under 1 %. Results at
 | Bead-blasted (A 0.10) at 400 °C, 200 W | 48.6 / 117.0 | 1.4 × 10⁶ | 42.6 / 107.4 | 1.9 × 10⁶ |
 | Bead-blasted at 200 °C with the equivalent power (359 W for 6061, 356 W for 1100) | 50.5 / 120.7 | 3.8 × 10⁶ | 43.2 / 109.3 | 4.9 × 10⁶ |
 | Pool match: bead-blasted at T0* (426 °C for 6061, 428 °C for 1100), 200 W | 53.2 / 124.7 | 0.9 × 10⁶ | 47.8 / 115.2 | 1.4 × 10⁶ |
+
+![6061 pool cross-sections and centerline surface temperatures from the finite-volume check](img/fd-pool-sections.png)
 
 - **Preheat still counts as power for pool size.** The pools agree within 4 % in depth for 6061 and within 1.5 % for
   1100.
@@ -543,11 +547,19 @@ wins.
 - Everything in the station except the laser (head, lens, card, box, interlocks, eyewear, chiller) is FT-0's, and
   the 200 W laser can stay on as the screening station.
 
-### 5.6 Options set aside
+### 5.6 Options set aside, and an outside machine
 
 - **LPBF of new compositions at 200 W on a 25 °C plate:** the windows are closed or thin (§3.2).
 - **Blends of elemental powders meant to alloy in the pool:** they don't mix in one pass (§5.3).
-- **Lasing buttons on someone else's LPBF machine:** a possible zero-capital first round, not checked.
+- **Lasing buttons on someone else's LPBF machine.** The nearest open-architecture machine found is the University of
+  Utah's Aconity MIDI in the Merrill Engineering Building: 400 W, a Ø170 × 200 mm build space, 10 µm minimum layers,
+  an induction heater that preheats the platform to 1200 °C, and aluminum allowed ([Utah Aerospace
+  Hub](https://aerospace.research.utah.edu/?p=67)). Its service page posts $120/h depending on material, and puts university students, staff and
+  faculty first ([mep.utah.edu](https://mep.utah.edu/?p=4443)). A day of lasing would be about $1,000 (estimate), against $10,500–15,500 for the
+  station. It would give 400 W tracks on preheated buttons, which is what the screen tries to imitate at 200 W, and
+  it could also print the passing compositions once there is powder. Whether it takes BYU users and lases loose cast
+  buttons, and how much hands-on time comes with the rate, wasn't asked. So it is a possible first round or a check
+  on the 200 W results, not a replacement for a station the lab controls.
 
 ## 6. One-page plan for the best option: the cast-and-lase screen
 
@@ -596,13 +608,14 @@ Add the hot block, $500–1,500, from week 2.
 | [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a crucible; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
 | [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze and evaporation; whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
-| [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json` | Constant-property runs match Eagar–Tsai within 0.5 %; 1.5× grid moves the pool by under 1 %; every case converged to 0.05 K |
+| [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json`; `out/fd_sections.npz` (`sections` mode) | Constant-property runs match Eagar–Tsai within 0.5 %; 1.5× grid moves the pool by under 1 %; every case converged to 0.05 K |
 | [`models/costs.py`](models/costs.py) | Option costs from parts.csv rows, search-result prices and labeled estimates | `out/costs.json` | Every line keeps its basis and URL |
-| [`models/plots.py`](models/plots.py) | The four figures | `img/*.png` | Viewed; palette from the dataviz rules |
+| [`models/plots.py`](models/plots.py) | The five figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
 
 Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib:
-`python models/meltpool_200w.py` (about 90 s cold), `python models/induction_em.py` (16 s),
-`python models/plate_thermal.py` (about 4 min), `python models/fd_check.py` (about 7 min),
+`python models/meltpool_200w.py` (about 90 s cold), `python models/induction_em.py` (about 17 s),
+`python models/plate_thermal.py` (about 4 min), `python models/fd_check.py` (about 7 min) and
+`python models/fd_check.py sections` (40 s),
 `python models/furnace_casting.py`, `python models/costs.py`, then
 `python models/plots.py`.
 
@@ -649,4 +662,4 @@ casting review's range for Mg and Zn losses under argon has no source, and the R
   option 12 sets. The model says a 1.1 µH two-layer pancake tunes in band if the furnace coil runs at 30–45 kHz,
   and nobody has read that frequency off the generator yet.
 - No Thermo-Calc Scheil or Kou index for the lab's candidate compositions.
-- No search for an outside LPBF machine to lase buttons on.
+- Not asked: whether the University of Utah's Aconity MIDI (§5.6) takes BYU users and lases cast buttons.

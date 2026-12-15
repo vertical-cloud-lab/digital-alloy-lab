@@ -147,7 +147,68 @@ def radial_profile():
     plt.close(fig)
 
 
+def fd_sections():
+    d = np.load(OUT / "fd_sections.npz")
+    meta = json.loads(str(d["meta_json"]))
+    yc, zc, xc = d["yc_um"], d["zc_um"], d["xc_um"]
+    Tl = float(d["T_liq_C"])
+    short = {"ref": "LPBF reference", "bare200": "bare, 200 °C", "tstar": "bare, T0*"}
+    fig, axs = plt.subplots(1, 2, figsize=(11.2, 4.5), constrained_layout=True,
+                            gridspec_kw=dict(width_ratios=[1, 1.2]))
+    ax = axs[0]
+    yfull = np.concatenate([-yc[::-1], yc])
+    handles = []
+    # direct labels: inside the outline for the two shallower pools, under it for the deepest
+    place = {"ref": 5.0, "bare200": -9.0, "tstar": -9.0}  # µm below (+) or above (-) the pool bottom
+    for i, m in enumerate(meta):
+        T = d[f"{m['key']}_T_yz"]
+        Tfull = np.concatenate([T[::-1, :], T], axis=0)
+        ax.contour(yfull, zc, Tfull.T, levels=[Tl], colors=[SLOTS[i]], linewidths=1.8)
+        handles.append(plt.Line2D([], [], color=SLOTS[i], lw=1.8,
+                                  label=f"{m['label']}: {m['W_um']:.0f} µm wide, {m['D_um']:.0f} µm deep"))
+        ax.text(0, m["D_um"] + place[m["key"]], short[m["key"]], ha="center", va="center", fontsize=7.8,
+                color=INK)
+    ax.set_xlim(-95, 95)
+    ax.set_ylim(72, 0)
+    ax.set_aspect("equal")
+    ax.set_xlabel("distance across the track, µm")
+    ax.set_ylabel("depth below the surface, µm")
+    ax.set_title("Cross-sections: liquidus outline at the deepest point", loc="left")
+    ax.legend(handles=handles, loc="upper center", fontsize=7.6, bbox_to_anchor=(0.5, -0.2))
+    ax = axs[1]
+    sel = (xc > -260) & (xc < 40)
+    for i, m in enumerate(meta):
+        Ts = d[f"{m['key']}_Ts_xy"][:, 0]
+        ax.plot(xc[sel], Ts[sel], color=SLOTS[i], lw=1.8,
+                label=f"{short[m['key']]}: cools at {m['Tdot_K_s'] / 1e6:.1f} × 10⁶ K/s")
+        # the trailing liquidus crossing, where the cooling rate is taken
+        above = np.nonzero(Ts >= Tl)[0]
+        k = above[0]
+        xt = xc[k - 1] + (Tl - Ts[k - 1]) / (Ts[k] - Ts[k - 1]) * (xc[k] - xc[k - 1])
+        ax.plot(xt, Tl, "o", ms=6.5, mfc=SLOTS[i], mec="white", mew=1.6, zorder=5)
+        j = int(np.argmin(np.abs(xc - (-245))))
+        ax.annotate(short[m["key"]], (xc[j], Ts[j]), xytext=(0, 4), textcoords="offset points", ha="left",
+                    va="bottom", fontsize=7.8, color=INK)
+    ax.axhline(Tl, color=INK2, lw=0.9, ls=(0, (4, 3)))
+    ax.text(-255, Tl + 10, f"liquidus {Tl:.0f} °C; dots mark the trailing edge", ha="left", va="bottom",
+            fontsize=7.6, color=INK2)
+    ax.text(-255, 860, "Peaks are off scale: the model has no evaporation, so they run hot.", ha="left",
+            va="top", fontsize=7.4, color=INK2)
+    ax.set_xlim(-260, 40)
+    ax.set_ylim(0, 1100)
+    ax.set_xlabel("distance from the beam center along the track, µm (the beam moves right)")
+    ax.set_ylabel("surface temperature on the centerline, °C")
+    ax.set_title("Behind the beam: a gentler slope at T0* means slower cooling", loc="left")
+    ax.legend(loc="upper left", fontsize=7.8)
+    fig.suptitle("6061 at 200 W, 0.5 m/s and a 76 µm spot, with temperature-dependent properties and latent heat "
+                 "(models/fd_check.py).\nA bead-blasted surface at T0* = 426 °C makes the LPBF reference's pool, "
+                 "but cools 3.4× slower", x=0.01, ha="left", fontsize=9.5)
+    fig.savefig(IMG / "fd-pool-sections.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    fd_sections()
     reach_map()
     depth_vs_preheat()
     plate_hold()

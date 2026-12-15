@@ -14,6 +14,7 @@ conductivity is lagged one iterate (Picard). No Marangoni flow, evaporation or k
 Property curves are estimates built from handbook-type values (stated in PROPS), not fitted data.
 
 Run: python models/fd_check.py [quick]   (writes out/fd_check.json)
+     python models/fd_check.py sections  (writes out/fd_sections.npz for the figure in plots.py)
 """
 import json
 import os
@@ -119,7 +120,8 @@ def build_grid(Lp, Wp, Dp, w, refine=1.0):
     return xf, yf, zf
 
 
-def solve(mat, T0, A, Pw, grid, v=V, spot_um=SPOT_UM, tol=0.05, max_it=80, omega=0.85, verbose=False):
+def solve(mat, T0, A, Pw, grid, v=V, spot_um=SPOT_UM, tol=0.05, max_it=80, omega=0.85, verbose=False,
+          return_field=False):
     xf, yf, zf = grid
     xc, yc, zc = 0.5 * (xf[1:] + xf[:-1]), 0.5 * (yf[1:] + yf[:-1]), 0.5 * (zf[1:] + zf[:-1])
     dx, dy, dz = np.diff(xf), np.diff(yf), np.diff(zf)
@@ -259,8 +261,60 @@ def solve(mat, T0, A, Pw, grid, v=V, spot_um=SPOT_UM, tol=0.05, max_it=80, omega
         if i0 > 0:
             G = (cl[i0] - cl[i0 - 1]) / (xc[i0] - xc[i0 - 1])
             Tdot = float(G * v)
-    return dict(W_um=W * 1e6, D_um=D * 1e6, L_um=L * 1e6, Tdot_K_s=Tdot, Tmax_C=float(T.max()),
-                iterations=it_used, last_max_dT_K=dTmax, cells=N, seconds=round(time.time() - t_start, 1))
+    out = dict(W_um=W * 1e6, D_um=D * 1e6, L_um=L * 1e6, Tdot_K_s=Tdot, Tmax_C=float(T.max()),
+               iterations=it_used, last_max_dT_K=dTmax, cells=N, seconds=round(time.time() - t_start, 1))
+    if return_field:
+        out["field"] = dict(xc=xc, yc=yc, zc=zc, T=T, Ts=Ts)
+    return out
+
+
+def sections():
+    """Sections through three 6061 pools (temperature-dependent properties and latent heat) for the README figure:
+    the LPBF reference (powder layer, A 0.20, 200 C plate), a bare surface (A 0.10) on a 200 C plate, and a bare
+    surface at the pool-matching preheat T0*. All at 200 W on one grid. Writes out/fd_sections.npz."""
+    import pandas as pd
+    name = "6061"
+    Tl = PROPS[name]["T_liq"]
+    Tstar = 0.5 * (Tl + 200.0)
+    tracks = pd.read_csv(os.path.join(HERE, "..", "out", "tracks_200w.csv"))
+    r = tracks[(tracks.alloy == "6061") & (abs(tracks.spot_um - SPOT_UM) < 0.5) & (abs(tracks.v_m_s - V) < 1e-9)
+               & (abs(tracks.T0_C - 200.0) < 1e-6) & (abs(tracks.A - 0.20) < 1e-9)].iloc[0]
+    w = 0.5 * SPOT_UM * 1e-6
+    # one grid for all three, sized on the reference pool with room for a longer tail at T0*
+    grid = build_grid(2.0 * r.L_um * 1e-6, r.W_um * 1e-6, r.D_um * 1e-6, w)
+    cases = [("ref", "powder layer (A 0.20), 200 °C plate", 200.0, 0.20),
+             ("bare200", "bead-blasted (A 0.10), 200 °C plate", 200.0, 0.10),
+             ("tstar", f"bead-blasted (A 0.10), {Tstar:.0f} °C plate", Tstar, 0.10)]
+    store = {}
+    meta = []
+    for key, label, T0, A in cases:
+        res = solve(Material(name, "tdep+latent"), T0, A, P, grid, return_field=True)
+        f = res.pop("field")
+        T = f["T"]
+        # transverse section at the x where the liquidus is deepest on the symmetry plane (interpolated depth)
+        liquid_cols = (T >= Tl).sum(axis=(1, 2))
+        zc_ = f["zc"]
+        depth_i = np.zeros(T.shape[0])
+        for i in range(T.shape[0]):
+            col = T[i, 0, :]
+            if col[0] < Tl:
+                continue
+            kk = np.nonzero(col < Tl)[0]
+            if len(kk):
+                k1 = kk[0]
+                depth_i[i] = zc_[k1 - 1] + (col[k1 - 1] - Tl) / (col[k1 - 1] - col[k1]) * (zc_[k1] - zc_[k1 - 1])
+        i_deep = int(np.argmax(depth_i))
+        store[f"{key}_T_yz"] = T[i_deep, :, :]
+        store[f"{key}_T_xz"] = T[:, 0, :]
+        store[f"{key}_Ts_xy"] = f["Ts"]
+        store[f"{key}_x_section_um"] = np.array(f["xc"][i_deep] * 1e6)
+        meta.append(dict(key=key, label=label, T0_C=T0, A=A, **{k: v for k, v in res.items()}))
+        print(f"{key:8s} W {res['W_um']:.1f} D {res['D_um']:.1f} L {res['L_um']:.1f} Tdot {res['Tdot_K_s']:.2e} "
+              f"it {res['iterations']} {res['seconds']} s (liquid cells {int(liquid_cols.sum())})", flush=True)
+    store["xc_um"], store["yc_um"], store["zc_um"] = f["xc"] * 1e6, f["yc"] * 1e6, f["zc"] * 1e6
+    store["T_liq_C"] = np.array(Tl)
+    store["meta_json"] = np.array(json.dumps(meta))
+    np.savez_compressed(os.path.join(HERE, "..", "out", "fd_sections.npz"), **store)
 
 
 def et_reference(name, T0, A, Pw):
@@ -336,4 +390,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "sections":
+        sections()
+    else:
+        main()
