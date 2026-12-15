@@ -59,6 +59,9 @@ real builds only for scale.
     when it doses inside lased walls (model, section 5).
   - A 2 m IN718 block takes 840 h on a 24-laser array and 2,400 h on the gantry (model). Solid parts that size are
     DED's job.
+  - **Time per layer:** 22-98 s for 1-2 m shells on the gantry, the rotary bed or a fixed array (model, averaged over
+    the build). Of that, a fixed array's recoat is 15-25 s, against 3-11 s of exposed powder time on the gantry and
+    the rotary bed, which lay powder ahead of the lasers (section 3.4).
   - **Spreading:** Sterling's guess holds for one laser and fails for many. Recoating is 4-10 % of the time with one
     laser, but 32-62 % on fixed arrays that cover 1-2 m beds for rings and nozzles. Doubling the spreading speed
     shortens those builds by 12-26 %; laying powder ahead of the lasers hides most of it: the gantry spends 3-29 % on
@@ -240,6 +243,24 @@ Build time for IN718 parts, spreading at 100 mm/s (model). The fixed array has o
 - **That split is ENABLE.01.27A's hybrid:** LPBF where the walls are thin, DED where the metal is thick.
 
 ### 3.4 Is powder spreading a significant share of the time?
+
+**Time per layer.** Averaged over the build, an 80 µm layer of a 1-2 m IN718 shell takes 22-177 s across the set-ups,
+and a block's 217-1,711 s ([`per_layer.py`](per_layer.py), [`out/timing/per_layer.md`](out/timing/per_layer.md);
+model; in brackets, the seconds that are powder):
+
+| IN718 part | layers | fixed array (lasers) | gantry, 8 heads: full bed | gantry: 0.5 / 1.5 mm lased walls | rotary bed, 8 | roaming heads, 4 |
+|---|---|---|---|---|---|---|
+| ring, 1 m | 3,750 | 47 s (15), 16 lasers | 68 s (4) | 79 / 88 s | 71 s (7) | 129 s (0) |
+| ring, 2 m | 7,500 | 58 s (25), 36 lasers | 92 s (3) | 113 / 130 s | 98 s (10) | 177 s (0) |
+| nozzle, 1 m | 12,500 | 25 s (15), 16 lasers | 24 s (7) | 31 / 37 s | 22 s (6) | 34 s (1) |
+| nozzle, 2 m | 25,000 | 40 s (25), 36 lasers | 43 s (9) | 59 / 71 s | 44 s (11) | 68 s (1) |
+| block, 1 m | 5,000 | 225 s (11), 8 lasers | 217 s (3) | - | - | 428 s (0) |
+| block, 2 m | 10,000 | 302 s (17), 24 lasers | 859 s (3) | - | - | 1,711 s (0) |
+
+On a fixed array the recoat is 15-25 s every layer on these 1-2 m beds, 60-62 % of a nozzle's layer. Where powder is
+laid ahead of the lasers, on the gantry, the rotary bed and the roaming heads, it costs 0-11 s a layer. In the model
+the gantry's spreading time is set by the leveler's speed, so local dosing does not change it, but its lased walls add
+7-38 s a layer on these shells (section 5).
 
 **Sterling's guess holds for one laser and fails for many.** With one laser the lasers are busy and the recoat hides
 in the lasing time; as lasers are added, lasing shrinks but the recoat stays.
@@ -826,6 +847,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 | [`powder_gas.py`](powder_gas.py) | powder inventory, doser, packing, profilometer and argon | `out/powder_gas/` |
 | [`hybrid_estimate.py`](hybrid_estimate.py) | LPBF seed plus LP-DED extension | `out/hybrid/` |
 | [`walls_estimate.py`](walls_estimate.py) | the timing model with local dosing's containment walls lased | `out/timing/walls.*` |
+| [`per_layer.py`](per_layer.py) | average time per layer, from the two above | `out/timing/per_layer.*` |
 | [`shroud_cfd.py`](shroud_cfd.py) | 2D OpenFOAM model of the traveling shroud: enclosure gas reaching the powder (needs Docker) | `out/gas/` |
 | [`concept_cad.py`](concept_cad.py), [`concept_render.py`](concept_render.py) | concept CAD (CadQuery) and renders (PyVista) | `out/cad/` |
 | [`edison/`](edison/) | the four Edison tasks, with every artifact | |
@@ -838,7 +860,7 @@ python timing_model.py                                 # then --spread 50 --tag 
 python timing_figures.py && python timing_summary.py
 python gantry_modal.py && python ccx_bridge_check.py && python motion_budget.py
 python rotary_modal.py && python rotary_budget.py
-python powder_gas.py && python hybrid_estimate.py && python walls_estimate.py
+python powder_gas.py && python hybrid_estimate.py && python walls_estimate.py && python per_layer.py
 python shroud_cfd.py run-all                           # OpenFOAM v2406 in Docker, via ../pareto/gas-cfd/grun.sh; about 2 h
 python concept_cad.py && xvfb-run -a -s "-screen 0 1600x1000x24" python concept_render.py
 ```
