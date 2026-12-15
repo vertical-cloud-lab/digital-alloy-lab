@@ -11,6 +11,8 @@ the lab sent him and the menu it plans to send next, tied to the evidence in
   he said what his program funds ([`FEEDBACK.md`](FEEDBACK.md)).
 - **Oct 13.** Sterling sent him pitch A, a two-page STIR white paper, "A Designed Particle Inventory in Every Powder
   Particle" ([`stir-white-papers/`](jacob-marx-aro/stir-white-papers/README.md)).
+- **Oct 24 and Dec 5.** Sterling followed up. The Dec 5 note asked which he preferred: the STIR, an Early Career
+  Program white paper on the same question, or neither for now.
 - **Dec 15.** He replied:
 
   > I've had a chance to review the STIR topic and do not believe it would be a good fit at this time.
@@ -31,6 +33,8 @@ From his Oct 6 talk and conversations, as Sterling's notes give them in [`FEEDBA
   think that's where you can introduce some risk."
 - **A menu before a white paper:** three or four ideas on a few slides, two that fit the program and one or two high
   risk. He also asked for ideas for a 9 T hot press.
+- **Award types, as he gave them:** Single Investigator (SI), about $150k–$175k a year for three years; Short-Term
+  Innovative Research (STIR), $60k for nine months of preliminary data; Early Career Program (ECP), $120k a year.
 
 ## The four-idea menu (December 2026)
 
@@ -39,10 +43,10 @@ matches its final data. Every idea uses the sieve cuts of one atomizer run as sa
 
 | Idea | Question | Fit | Award | Evidence in `feedstock-mechanisms/` |
 |---|---|---|---|---|
-| 1 | Does the state a droplet froze into pick the path it takes on reheating, in more than one alloy family? | Core: phase transformations | ECP | [B](../../feedstock-mechanisms/README.md#b-phase-selection-predicted-for-each-powder-observed-only-at-the-surface-so-far): NAB's D10–D90 (35–72 µm) at 4×10⁴–1×10⁵ K/s, 40–100× the rate that keeps β′ (simulation); [S1](../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only): Scheil α 0–0.3 within C63000 (simulation). No phase measured |
-| 2 | What decides whether a powder's oxide skin dissolves, breaks up, reacts or persists in consolidation, across metals and routes? | Core: his "reactive sintering" | SI | [C](../../feedstock-mechanisms/README.md#c-the-oxide-skin-where-the-oxygen-would-come-from-and-why-it-matters-for-lpbf): chamber O₂ rose 7–10× in two of four pours (measured); film oxygen goes as 1/d, in-flight pickup is flat (simulation). No powder oxygen measured |
-| 3 | Can a magnetic field's effect on a nucleation rate count the atoms in a critical nucleus? | High risk: his 9 T hot press | SI, with the press team | None yet; the menu's figure is a calculation |
-| 4 | How much iron can fast freezing make harmless in scrap-grade aluminum, and can CALPHAD predict the boundary? | High risk: "a material we can't currently print" | STIR | [S1](../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only): β-AlFeSi first in 3 of 24 AA 4047 compositions, at 0.72–0.79 wt % Fe (simulation); 6063 cuts at about 2×10³–2×10⁵ K/s ([droplet model](../../feedstock-mechanisms/data/droplet_model.csv)) |
+| 1 | When does the state a droplet froze into decide the path it takes on reheating, and can one kinetic model predict it across alloy families? | Core: his thrust 1, prior phase → transformed phase | ECP | [B](../../feedstock-mechanisms/README.md#b-phase-selection-predicted-for-each-powder-observed-only-at-the-surface-so-far): NAB's D10–D90 (35–72 µm) at 4×10⁴–1×10⁵ K/s, 40–100× the rate that keeps β′ (simulation); [S1](../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only): Scheil α 0–0.3 within C63000 (simulation). No phase measured |
+| 2 | What decides whether a powder's native oxide film dissolves, breaks up, reacts or persists during consolidation, across metals and routes? | Core: interactions during processing; his "reactive sintering" | SI (or ECP) | [C](../../feedstock-mechanisms/README.md#c-the-oxide-skin-where-the-oxygen-would-come-from-and-why-it-matters-for-lpbf): chamber O₂ rose 7–10× in two of four pours (measured); film oxygen goes as 1/d, in-flight pickup is flat (simulation). No powder oxygen measured |
+| 3 | Can the field dependence of a nucleation rate count the atoms in a critical nucleus? | High risk: field interactions; his 9 T hot press | SI, with the press team | None yet; the menu's figure is a calculation |
+| 4 | How much of a harmful impurity can fast freezing make harmless, and can CALPHAD plus nucleation kinetics predict the boundary across compositions? First case: iron in 6063 aluminum | High risk: his "material we can't currently print ... range of compositions" | STIR | [S1](../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only): β-AlFeSi first in 3 of 24 AA 4047 compositions, at 0.72–0.79 wt % Fe (simulation); 6063 droplets of 20–250 µm at about 2×10³–2×10⁵ K/s ([droplet model](../../feedstock-mechanisms/data/droplet_model.csv), simulation) |
 
 The samples exist: the first NAB run put 91 % of its charge below 250 µm, and 89 % of its particles have b/l ≥ 0.9
 ([figure D](../../feedstock-mechanisms/README.md#d-yield-and-shape-without-a-parameter-study-against-published-powder),
@@ -50,15 +54,15 @@ measured). [Figure E](../../feedstock-mechanisms/README.md#e-evidence-map) maps 
 
 ## Next steps on the lab side
 
-The measurements that would back each idea, cheapest first, from PR 457's
-[next-experiment list](../../feedstock-mechanisms/README.md#next-experiments-fastest-first):
+The measurements that would back each idea, in the order and with the time estimates of PR 457's
+[next-experiment list](../../feedstock-mechanisms/README.md#next-experiments-fastest-first) ("fastest first"):
 
 | Idea | Measurements |
 |---|---|
-| 1 | XRD of the three NAB sieve cuts, β′ against α + κ (2 days); ICP-OES of the lot (about 1 week); cross-sections and EBSD (3–5 days); DSC (1–2 days) |
+| 1 | XRD of the three NAB sieve cuts, β′ against α + κ (2 days); ICP-OES of the lot (about 1 week); SEM and EDS by sieve class (1 day sieving, 3 days SEM); cross-sections and EBSD (3–5 days); DSC (1–2 days) |
 | 2 | Chamber O₂ at 1 Hz through every pour (no added time); O, N and H by inert gas fusion on sieve cuts (2–3 weeks); XPS depth profiles (1–2 days) |
 | 3 | Ask him where the 9 T press is and who runs it; atomize supersaturated Cu–Co and Cu–Fe; XRD of their sieve cuts |
-| 4 | Weigh every run (no added time); ICP-OES of the Al lots (about 1 week); the spec-window sweep at 500 compositions on ORC (about 1 hour); SEM, EDS and XRD of 4047 and 6063 cuts after the Al restart |
+| 4 | Weigh every run (no added time); ICP-OES of the Al lots (about 1 week); SEM and EDS by sieve class, then cross-sections, of the 4047 and 6063 cuts after the Al restart; the spec-window Scheil sweep at 500 compositions per alloy on ORC (about 1 hour) |
 
 ## Also in this folder
 

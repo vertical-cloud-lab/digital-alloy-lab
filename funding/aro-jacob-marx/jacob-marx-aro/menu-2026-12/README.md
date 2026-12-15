@@ -403,6 +403,6 @@ multi-panel README figures, too small to read at slide scale. So the deck carrie
 - The 9 T press: where it is, who runs it, and whether outside users get time. Ask him.
 - Whether he wants an ECP white paper at all, and for which idea.
 - None of the four ideas has measured data yet beyond the NAB run's size, shape, yield, surface and
-  EDS. The DAL prelim run (issue 456) adds simulation and literature for ideas 1 and 2, but no phase
-  or oxygen measurement. XRD of the sieve cuts is the cheapest next measurement for idea 1, and
+  EDS. The DAL prelim run (issue 456) adds simulation and literature for ideas 1 and 2, and a
+  simulation for idea 4 ([figure S1](../../../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only)), but no phase or oxygen measurement. XRD of the sieve cuts is the cheapest next measurement for idea 1, and
   inert-gas fusion oxygen for idea 2 (rows 2 and 4 of the [next-experiment list](../../../../feedstock-mechanisms/README.md#next-experiments-fastest-first)).

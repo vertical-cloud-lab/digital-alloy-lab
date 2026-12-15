@@ -480,7 +480,7 @@ Surprises:
 - Edison flagged: Lupi 2026 full text unchecked; questions A–B are hypotheses; Army payoffs are inference.
 - My flag: Lupi's DOI is absent from the reference list. It is sourced via an "Unknown journal" 2026 Sandoval Vargas document.
 - My flag: "N00014-14-2-002" looks truncated.
-- My flag: Tiberghien infiltrated steel fibres, not powder.
+- My flag: Tiberghien infiltrated steel fibers, not powder.
 
 ---
 
@@ -960,7 +960,7 @@ Settled: B/C- or oxide-aided SiC densifies pressurelessly; pyrolysis makes pores
 Contested: (i) B/C works by oxide removal plus activated solid-state transport, a transient boundary liquid, or altered grain-boundary chemistry; (ii) Si fronts stop from poor initial wetting/connectivity or from reaction products choking pores; (iii) field-assisted gains are Joule heating at true temperature/pressure, or a separable nonthermal field effect.
 
 ### 5. What a solution unlocks
-Complex wear/heat-resistant shapes without hot pressing: lighter tailored **SiC or B₄C armour**, nozzles, wear parts, high-heat-flux structures; ZrB₂/HfB₂ thermal protection (an AFOSR/NASA hypersonics centre cited). Edison: "application motivations", not qualification claims.
+Complex wear/heat-resistant shapes without hot pressing: lighter tailored **SiC or B₄C armor**, nozzles, wear parts, high-heat-flux structures; ZrB₂/HfB₂ thermal protection (an AFOSR/NASA hypersonics center cited). Edison: "application motivations", not qualification claims.
 
 ### 6. Feedstock lever
 Size mixtures, coating continuity, oxide and carbon activity at individual contacts, placed sintering aids, precursor ceramic yield, post-conversion pore topology. Scan speed cannot redistribute boron, unblock an infiltration entrance or feed carbon to an isolated pore. Inference: pitch a transferable rule linking additive *placement* to conversion and pore connectivity, shown first on SiC.
@@ -1204,7 +1204,7 @@ Self-driving labs: "Not a stand-alone research topic; enabling tool".
 - **Inconsistency**: the overarching challenge is "Partly solved" in the table but "Remains open despite alloy-specific partial solutions" in Section 7.
 - **Thin Army evidence**: the ERP and Darling/Hornbuckle claims are unreferenced. The expeditionary need comes from Strieby (USMC-focused) and Sanchez, not from Army documents. The Maruyama DOI is not in the reference list.
 - **Metadata oddities**:
-  - The NASEM survey and the Wang report are labelled "ArXiv" but carry OSTI and DTIC DOIs.
+  - The NASEM survey and the Wang report are labeled "ArXiv" but carry OSTI and DTIC DOIs.
   - America Makes, Huang & Leu, Strieby and Sanchez have no DOI.
   - Li 2026 and Batistão 2026 have 0–1 citations.
 - **Useful findings**:

@@ -41,7 +41,7 @@
 
 | File | Bytes | sha256 | Source | Purpose |
 |---|---|---|---|---|
-| `FEEDBACK.md` | 8,091 | `33e09daac02c75525a7b27e4e03d8016dc2e69574ca93a99fb3e93fa57027e1d` | `sgbaird/byu-finances@e9287a6` with section 1 of `sgbaird/byu-finances@e9287a6` | Jacob Marx's feedback (Oct 6), his Dec 15 reply, and why pitch A probably missed (inference) |
+| `FEEDBACK.md` | 8,091 | `33e09daac02c75525a7b27e4e03d8016dc2e69574ca93a99fb3e93fa57027e1d` | `sgbaird/byu-finances@e9287a6`, one file plus section 1 of a second, both at that commit | Jacob Marx's feedback (Oct 6), his Dec 15 reply, and why pitch A probably missed (inference) |
 | `README.md` | 4,410 | `853f789a345a4fef50c43781e76cf54610b05d2a85dadaafd4fc5b8eb779d416` | `sgbaird/byu-finances@e9287a6` | What this drop is, what was left out or changed, and why |
 | `aro-arl-jacob-marx-stir-ecp-muri.md` | 9,013 | `a7755bde938723f211289a621070d67cafe395e11b22c7e7aba0cc394ed43dbf` | `sgbaird/byu-finances@4c4c698`, without his e-mail address | ARO and ARL funding routes (STIR, ECP, MURI) from the BAA |
 | `jacob-marx-aro/concept-deck/README.md` | 8,331 | `83e47c0240f39cce98f12f148e10e43657ab732581f14e562f0c3f082be9fa20` | `sgbaird/byu-finances@4c4c698`, two lines on how the papers were found reworded | Guide to the October concept deck |
