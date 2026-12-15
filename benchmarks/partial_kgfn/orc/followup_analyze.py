@@ -396,11 +396,13 @@ def figures(summary: dict) -> None:
 
     FIG.mkdir(exist_ok=True)
     # A, B, C, D, E: paired differences
-    fig, axes = plt.subplots(5, 1, figsize=(8.6, 15.2), gridspec_kw={"height_ratios": [6, 2.4, 3.2, 6, 6]})
+    fig, axes = plt.subplots(5, 1, figsize=(8.6, 16.0), gridspec_kw={"height_ratios": [8, 2.4, 3.2, 6, 6]})
     B = summary.get("B", {})
     rows = [(f"q = {q}, seeds 0-47{' (second session)' if q <= 8 else ''}", B.get(q), False) for q in (2, 4, 8)]
     rows.insert(3, ("q = 8, seeds 48-95 (A, the fixed test)", summary.get("A"), True))
     rows += [(f"q = {q}, seeds 0-47 (B)", B.get(q), False) for q in (12, 24)]
+    BC = summary.get("B_mc256", {})
+    rows += [(f"q = {q}, 256 MC samples (B's control)", BC.get(f"{q} fantasy_local"), False) for q in (12, 24)]
     _forest(axes[0], rows, "A and B. Manu, EIFN with local starts: MC pending points minus exact fantasy models",
             "paired log10 regret at cost 2240 (positive: fantasy models better)")
     C = summary.get("C", {})

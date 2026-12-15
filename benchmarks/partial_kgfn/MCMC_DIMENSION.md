@@ -39,13 +39,18 @@ jobs and their analysis).
    is unbiased, keeps fixed base samples and exact gradients, and costs time and memory linear in
    `M` at any depth: one network qLogEI pass takes 0.77 s and 1.2 GB at `M = 8` with 6 nodes, and
    63 s and 28 GB at `M = 256`.
-2. **(d), one GP per node from the median of the same NUTS draws, is a cheap fallback.** On fixed
-   models it understates the final output's spread by 11-13% and ranks candidates differently,
-   but inside the BO loop it ended level with (a) for EIFN and pKGFN, on Manu and on a 20-input
-   version of it. Use it where `M` or the depth makes (a) too slow.
+2. **(d), one GP per node from the median of the same NUTS draws, is a fallback only where (a)'s
+   acquisition is what limits a run.** On fixed models it understates the final output's spread
+   by 11-13% and ranks candidates differently. Inside the BO loop on Manu it ended level with (a)
+   for EIFN and pKGFN at `M = 8`, and for EIFN with 32 and 64 draws too, though each of those
+   cells leaned toward (a) (by up to 1.7 times, no interval excluding 0). On the lab's LPBF
+   network, deeper and noisy, it ended 1.6 times higher than (a), an interval excluding 0
+   ([C](#c-the-lpbf-network-a-ahead-of-d-and-saas-ahead-of-a-map-gp)). And it saves little:
+   NUTS dominates a run, so (d)'s cheaper acquisitions cut 8-17% of its compute.
 3. **Keep the SAAS prior.** On the 20-input Manu, a MAP GP with the usual priors ended 8 times
-   (EIFN) and 16 times (pKGFN) higher than SAAS. On these problems the regret came from the
-   prior's fit, not from how the draws are carried down the DAG.
+   (EIFN) and 16 times (pKGFN) higher than SAAS, and on the LPBF network 4.9 times (EIFN). On these
+   problems the regret came mostly from the prior's fit, not from how the draws are carried down
+   the DAG.
 4. **Don't pass moments down the DAG.** (c), SAASBO's mixture mean and variance at each node,
    hands each child a Gaussian instead of the mixture, so skewed outputs get the wrong tails, and
    it costs as much as (a). It ended 2 times higher than (a) in the loop. (b), one draw per MC

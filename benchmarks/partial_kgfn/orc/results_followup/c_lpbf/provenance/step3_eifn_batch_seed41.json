@@ -1,0 +1,125 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16424572",
+  "SLURM_ARRAY_JOB_ID": "16424332",
+  "SLURM_ARRAY_TASK_ID": "41",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "6",
+  "SLURM_MEM_PER_NODE": "40960",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-eifn"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-15T20:39:28Z",
+ "utc_end": "2026-12-15T22:30:16Z",
+ "commit": "c0747d50c6ef6431494e679405df97712f773acc",
+ "code_snapshot": "code/c0747d50c6ef",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 2 --nodes saas --seed 41 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method fantasy --q 2 --nodes saas --seed 41 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 4 --nodes saas --seed 41 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method fantasy --q 4 --nodes saas --seed 41 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 8 --nodes saas --seed 41 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted",
+  "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method fantasy --q 8 --nodes saas --seed 41 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted"
+ ],
+ "exit_codes": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "2eae4f782fdb9a5b92a95312f7ce9b11c2941f3a19a5852fa8d10f346241118a",
+   "bytes": 501
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "out/c_lpbf/init/seed41.json",
+   "bytes": 11296,
+   "sha256": "23ec686cce966f31d322f1b30801cf66dd157d81b51241e6a9ef77c696b553a5"
+  },
+  {
+   "path": "out/c_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/c_lpbf/eifn/q2/fantasy_local_seed41.json",
+   "bytes": 11235,
+   "sha256": "0be511e82846c115fee815b81ae74a55e8cb1b51ff8b63e981c8a84143d779a1"
+  },
+  {
+   "path": "out/c_lpbf/eifn/q2/pending_local_seed41.json",
+   "bytes": 10656,
+   "sha256": "3e88c4687f721e1b179be335a8316f890ac6f4e9a95af684afe042c2acf5e3b8"
+  },
+  {
+   "path": "out/c_lpbf/eifn/q4/fantasy_local_seed41.json",
+   "bytes": 8942,
+   "sha256": "c0632b794a8607c6ba8b30bb4317b9607f5e4d84ebc42947038d43d9145992ec"
+  },
+  {
+   "path": "out/c_lpbf/eifn/q4/pending_local_seed41.json",
+   "bytes": 8556,
+   "sha256": "68dc06ef0ba796606b128cd1b9b7a0ef9f663cdbd37793117f19a5bd83800cb2"
+  },
+  {
+   "path": "out/c_lpbf/eifn/q8/fantasy_local_seed41.json",
+   "bytes": 7765,
+   "sha256": "1cf7a72a4c2221c05b7e21ea6c42e17be616ed07b178c4e80a7dbf722ceaab4d"
+  },
+  {
+   "path": "out/c_lpbf/eifn/q8/pending_local_seed41.json",
+   "bytes": 7714,
+   "sha256": "efa1fbf6e0eeb99b9cd139d3a6cf6677d02f852481d363738999aa743dd585fd"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/c_lpbf/logs/eifn/fantasy_q2_saas_local_seed41.log",
+   "bytes": 2100,
+   "sha256": "2dc902d0fafa3e57bd3f646c27d114de2e4a32d6dd27816889dbaafcf8555948"
+  },
+  {
+   "path": "out/c_lpbf/logs/eifn/fantasy_q4_saas_local_seed41.log",
+   "bytes": 1558,
+   "sha256": "1908296dde02ec640046c1e5962f348571cfde2765ab2ec5ebfd4e5974a554ff"
+  },
+  {
+   "path": "out/c_lpbf/logs/eifn/fantasy_q8_saas_local_seed41.log",
+   "bytes": 1293,
+   "sha256": "dc27c08c28807f6dab22f33757f063116da62f57ba5268e9d2189d218e5e03b4"
+  },
+  {
+   "path": "out/c_lpbf/logs/eifn/pending_q2_saas_local_seed41.log",
+   "bytes": 2093,
+   "sha256": "511feec54a80c738e14d265105d05cecc4d6a9261c2fc508280bb4e0e54655db"
+  },
+  {
+   "path": "out/c_lpbf/logs/eifn/pending_q4_saas_local_seed41.log",
+   "bytes": 3957,
+   "sha256": "ce7c052d8a66979df8812527fccd4abda55c4cf09dd2493c13d5cb905ac5fcf9"
+  },
+  {
+   "path": "out/c_lpbf/logs/eifn/pending_q8_saas_local_seed41.log",
+   "bytes": 4888,
+   "sha256": "6627d1606ac7e29e0685bf1fdbcbb331ff677c54d6cca5387df34d15b7294419"
+  }
+ ]
+}

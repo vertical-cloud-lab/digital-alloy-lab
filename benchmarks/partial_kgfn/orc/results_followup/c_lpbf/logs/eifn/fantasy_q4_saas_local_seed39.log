@@ -3,3 +3,28 @@
   lpbf eifn/fantasy seed 39 batch 3: regret 0.0099 (rec 0.0099), acq 1019.0 s, fit 78.0 s
   lpbf eifn/fantasy seed 39 batch 4: regret 0.0099 (rec 0.0106), acq 1029.5 s, fit 80.9 s
   lpbf eifn/fantasy seed 39 batch 5: regret 0.0036 (rec 0.0046), acq 1180.6 s, fit 74.6 s
+  lpbf eifn/fantasy seed 39 batch 6: regret 0.0036 (rec 0.0236), acq 1274.2 s, fit 78.5 s
+wrote eifn/q4/fantasy_local_seed39.json in 6514 s (peak RSS 15498 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method fantasy --q 4 --nodes saas --seed 39 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted"
+	User time (seconds): 4146.01
+	System time (seconds): 2278.63
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:49:06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15870228
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 564
+	Minor (reclaiming a frame) page faults: 923067147
+	Voluntary context switches: 11597
+	Involuntary context switches: 26016
+	Swaps: 0
+	File system inputs: 236656
+	File system outputs: 72
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

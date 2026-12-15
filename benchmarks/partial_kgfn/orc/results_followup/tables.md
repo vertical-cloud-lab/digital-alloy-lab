@@ -37,8 +37,8 @@ Control: MC pending points with 256 MC samples per configuration (4 times the ru
 |---|---|---|---|---|---|---|
 | 12 | MC pending points, 64 samples | 48 | -0.38 [-0.58, -0.18] | < 0.001 | 33 / 15 (0) | 2193 |
 | 12 | exact fantasy models | 48 | -0.09 [-0.28, +0.11] | 0.366 | 29 / 19 (0) | 2193 |
-| 24 | MC pending points, 64 samples | 30 | -0.01 [-0.20, +0.18] | 0.938 | 17 / 13 (0) | 3243 |
-| 24 | exact fantasy models | 30 | +0.30 [+0.10, +0.51] | 0.008 | 8 / 22 (0) | 3243 |
+| 24 | MC pending points, 64 samples | 48 | -0.05 [-0.21, +0.11] | 0.594 | 29 / 19 (0) | 3790 |
+| 24 | exact fantasy models | 48 | +0.34 [+0.17, +0.52] | < 0.001 | 11 / 37 (0) | 3790 |
 
 ## C. The lab's LPBF network (synthetic node functions, noisy nodes)
 
@@ -64,15 +64,15 @@ Final regret of the best evaluated point (geometric mean): (a) 1.98e-03, (d) 3.1
 
 | q | metric | seeds | mean d [95% interval] | p (sign flip) | fantasy better / pending better (ties) | final regret, pending / fantasy | compute, pending / fantasy (median s) |
 |---|---|---|---|---|---|---|---|
-| 2 | best_observed | 15 | +0.21 [-0.00, +0.46] | 0.101 | 9 / 6 (0) | 2.11e-03 / 1.30e-03 | 2094 / 4800 |
-| 2 | recommended | 15 | -0.19 [-0.53, +0.18] | 0.304 | 5 / 10 (0) | 4.05e-03 / 6.27e-03 | 2094 / 4800 |
-| 4 | best_observed | 6 | -0.03 [-0.35, +0.37] | 0.937 | 3 / 3 (0) | 1.50e-03 / 1.59e-03 | 1658 / 4791 |
-| 4 | recommended | 6 | +0.09 [-0.18, +0.37] | 0.594 | 4 / 2 (0) | 3.72e-03 / 3.01e-03 | 1658 / 4791 |
-| 8 | best_observed | 2 | -0.25 [-0.79, +0.29] | 1.000 | 1 / 1 (0) | 7.51e-04 / 1.35e-03 | 2092 / 5039 |
-| 8 | recommended | 2 | -0.21 [-0.94, +0.52] | 1.000 | 1 / 1 (0) | 1.04e-03 / 1.68e-03 | 2092 / 5039 |
+| 2 | best_observed | 38 | +0.09 [-0.05, +0.24] | 0.215 | 18 / 19 (1) | 2.25e-03 / 1.82e-03 | 2650 / 5543 |
+| 2 | recommended | 38 | -0.03 [-0.20, +0.15] | 0.757 | 17 / 21 (0) | 5.81e-03 / 6.20e-03 | 2650 / 5543 |
+| 4 | best_observed | 22 | +0.01 [-0.15, +0.18] | 0.884 | 11 / 11 (0) | 2.65e-03 / 2.57e-03 | 2143 / 6063 |
+| 4 | recommended | 22 | -0.01 [-0.20, +0.18] | 0.957 | 11 / 11 (0) | 5.67e-03 / 5.74e-03 | 2143 / 6063 |
+| 8 | best_observed | 12 | +0.01 [-0.37, +0.49] | 0.958 | 5 / 7 (0) | 2.50e-03 / 2.42e-03 | 2292 / 6042 |
+| 8 | recommended | 12 | -0.25 [-0.62, +0.14] | 0.233 | 3 / 9 (0) | 4.54e-03 / 8.13e-03 | 2292 / 6042 |
 
-Holm's adjustment over q = 2, 4 and 8, best_observed: p = 0.304 at q = 2, p = 1.000 at q = 4, p = 1.000 at q = 8.
-Holm's adjustment over q = 2, 4 and 8, recommended: p = 0.913 at q = 2, p = 1.000 at q = 4, p = 1.000 at q = 8.
+Holm's adjustment over q = 2, 4 and 8, best_observed: p = 0.646 at q = 2, p = 1.000 at q = 4, p = 1.000 at q = 8.
+Holm's adjustment over q = 2, 4 and 8, recommended: p = 1.000 at q = 2, p = 1.000 at q = 4, p = 0.699 at q = 8.
 
 Control, plain yield strength (no window), (a) at q = 1, 12 seeds: median regret 7.4e-03 after the initial design, 1.1e-04 after one EI evaluation, 2.3e-05 at the end; the noise on yield strength is 5.1e-3.
 
@@ -87,9 +87,9 @@ EIFN at q = 1 with BoTorch's default starts, as the M = 8 runs of the first sess
 | Manu | 64 | 48 | -0.22 [-0.46, +0.03] | 0.075 | 31 / 17 (0) | 3.53e-05 / 5.91e-05 | 2308 / 2068 |
 | 20-input Manu | 8 (first session) | 24 | +0.01 [-0.46, +0.47] | 0.955 | 10 / 14 (0) | 6.89e-04 / 6.67e-04 | 1035 / 995 |
 | 20-input Manu | 32 | 48 | -0.16 [-0.57, +0.23] | 0.437 | 28 / 20 (0) | 5.95e-04 / 8.63e-04 | 2394 / 2231 |
-| 20-input Manu | 64 | 34 | -0.03 [-0.51, +0.45] | 0.915 | 17 / 17 (0) | 5.04e-04 / 5.36e-04 | 3273 / 2863 |
+| 20-input Manu | 64 | 48 | +0.02 [-0.37, +0.43] | 0.908 | 25 / 23 (0) | 5.25e-04 / 4.96e-04 | 3250 / 2826 |
 
-Holm's adjustment over the M > 8 cells: p = 0.619 (Manu, M = 32), p = 0.298 (Manu, M = 64), p = 0.874 (20-input Manu, M = 32), p = 0.915 (20-input Manu, M = 64).
+Holm's adjustment over the M > 8 cells: p = 0.619 (Manu, M = 32), p = 0.298 (Manu, M = 64), p = 0.874 (20-input Manu, M = 32), p = 0.908 (20-input Manu, M = 64).
 **Against the criterion** ((a) ahead with an interval excluding 0 would retire (d) as the fallback): not met at any M > 8.
 
 ## E. `sample_around_best` (sigma 0.025) against local starts, 48 seeds

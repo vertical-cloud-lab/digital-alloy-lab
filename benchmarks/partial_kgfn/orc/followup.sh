@@ -9,7 +9,7 @@
 #   RUN=... bash followup.sh submit-e2 SHA                               # E at q = 12, 24 (extension)
 #   RUN=... bash followup.sh submit-b2 SHA                               # B with 256 MC samples (control)
 #   RUN=... bash followup.sh submit-d64b SHA                             # D at M = 64, seeds 24-47 (extension)
-#   RUN=... bash followup.sh init-provenance -                           # records for the init jobs
+#   RUN=... bash followup.sh init-provenance SHA                         # records for the init jobs
 #   RUN=... bash followup.sh submit-c SHA2                               # C (from a later snapshot,
 #                                                                        # which adds the LPBF problem)
 #
@@ -169,6 +169,7 @@ init-provenance)
     # (each item's own snapshot is used: c_lpbf* ran from the LPBF snapshot, the rest from the first)
     source "$RUN/venv/bin/activate"
     grep -E " init " "$jobs_txt" | while read -r ts jid _ out _ range extra; do
+        [ -e "$RUN/out/$out/provenance/init_$jid.json" ] && continue   # written by an earlier call
         s=${range%-*}; e=${range#*-}
         case "$out" in c_lpbf*) snap="$(ls -d "$RUN"/code/c0747d50*)";; *) snap="$RUN/code/c690d05fdd45";; esac
         globs=()
