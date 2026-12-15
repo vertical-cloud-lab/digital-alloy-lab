@@ -38,6 +38,16 @@ trended per layer, not only against the 55/65 °C limits; box air; the recoater 
 current on every stroke; the piston's current; cooling flow; and a layer-camera frame after each spread,
 checked for bumps (curl) and bare patches (short feeds).
 
+**If the build is held** (an interlock trip, a cooling fault, an argon changeover, a power cut on the UPS, or a
+software stop; causes L3, C1, G5, F1, S1): keep the argon flowing and the plate at temperature, clear the
+fault, look at the last camera frame, re-home the stages, recoat once by hand if the layer looks short, and
+resume. Note the layer and the length of the pause in the build log. The pause is not what spoils the metal:
+AlSi10Mg kept its tensile properties after 1 h and 24 h pauses
+([NASA MSFC, 2020](https://ntrs.nasa.gov/citations/20205003678)) and after 1-10 h pauses, though not 16 h
+([Moser et al. 2024](https://doi.org/10.1007/s40964-024-00641-w), read through
+[Edison](edison/design-for-uptime/answer.md)). It leaves a mark at that layer, which shortens as-built fatigue
+life, so mark held builds and keep them out of fatigue tests unless the mark is machined away.
+
 **After**
 
 | Check | Cause | Time |
@@ -87,7 +97,8 @@ settle:
 - **Two people, PPE, no ignition sources,** a Class D extinguisher or dry sand to hand, the work area
   cleared of other combustibles.
 - **Bag-out under argon:** the element leaves its housing into a bag or sealed can without being opened
-  in air (the design plans this; US20230150204A1 uses sealed canisters under argon).
+  in air (the design plans this; a Velo3D patent, [US20230150204A1](https://patents.google.com/patent/US20230150204A1/en),
+  encases each filter in a canister isolated from the outside air).
 - **Passivation or disposal:** slow, controlled oxidation, or immersion. Water on aluminum gives off
   hydrogen. In 2023, at an LPBF machine maker in Shanghai, water sprayed on aluminum dust in a dust-collector
   filter made hydrogen, and water poured on the hot filter set off a second deflagration; two people died

@@ -85,12 +85,12 @@ O2,Window or f-theta lens damage,ours_changed,0.45,0.17,0.00,0.38,0.55,0.22
 O3,Galvo scanner and scan card,ours_changed,0.70,0.66,0.00,0.80,1.46,0.35
 L1,Laser source failure,ours_changed,0.35,0.33,0.00,1.53,1.87,0.28
 L2,"Back reflection, fiber and collimator damage",ours_changed,0.08,0.08,0.00,0.38,0.46,0.07
-L3,Interlock trips and faults,ours_changed,3.92,0.57,0.00,0.22,0.79,1.18
+L3,Interlock trips and faults,ours_changed,3.92,0.57,0.00,0.22,0.79,0.39
 G1,Filter loading and changes,ours_changed,3.94,0.57,0.00,0.21,0.78,0.39
 G2,Blower or box fan,ours_changed,0.23,0.02,0.00,0.01,0.03,0.07
 G3,O2 sensor drift or failure,ours_changed,1.30,0.19,0.00,0.62,0.81,0.65
 G4,"Leaks, seals and failed purges",ours_changed,2.66,0.77,0.00,0.37,1.14,0.80
-G5,Argon runs out,ours_changed,0.62,0.06,0.00,0.23,0.29,0.31
+G5,Argon runs out,ours_changed,0.62,0.06,0.00,0.23,0.29,0.18
 R1,Blade wear,ours_changed,9.84,0.42,0.00,0.28,0.70,2.95
 R2,Recoater crash (blade only),ours_changed,3.30,0.25,0.00,0.06,0.32,1.98
 R3,Crash damages the drive,ours_changed,0.13,0.06,0.00,0.24,0.30,0.13
@@ -98,8 +98,8 @@ P1,Piston or platform jam,ours_changed,1.96,0.46,0.00,0.37,0.83,1.17
 P2,Plate heater or thermocouple,ours_changed,1.32,0.19,0.00,0.07,0.27,0.66
 H1,"Powder handling: sieving, drying, loading",ours_changed,2.31,0.67,0.00,0.49,1.16,0.69
 H2,Short feeds and dosing,ours_changed,5.86,0.45,0.00,0.32,0.77,2.93
-C1,Chiller and cooling water,ours_changed,0.85,0.20,0.46,0.20,0.86,0.68
-S1,"Controls, software and sensors",ours_changed,9.77,1.41,0.00,0.54,1.96,4.89
+C1,Chiller and cooling water,ours_changed,0.85,0.20,0.46,0.20,0.86,0.34
+S1,"Controls, software and sensors",ours_changed,9.77,1.41,0.00,0.54,1.96,2.45
 S2,"Licenses, IT and network",ours_changed,0.23,0.04,0.06,0.00,0.10,0.02
 F1,Power interruptions,ours_changed,1.33,0.12,0.00,0.00,0.12,0.40
 F2,"Room temperature, humidity, compressed air",ours_changed,0.46,0.13,0.25,0.00,0.38,0.13

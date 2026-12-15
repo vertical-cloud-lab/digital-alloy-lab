@@ -73,6 +73,18 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    engineer, no license, generic parts, and a small box that purges in 3-5 minutes, so the window can be
    cleaned every build. **Its disadvantages:** first-year design faults, used parts of unknown history, no
    one to call, and the lab carries the whole safety case for the filter, the laser and the dust.
+10. **What the makers changed to cut downtime is mostly in patents and service contracts, and no one has
+    published its effect on availability.** It includes:
+    - filters that can be changed during a build (EOS) and a cyclone ahead of the filter (Renishaw);
+    - a gas purge across the window. In Velo3D's own test, peak intensity at the bed held steady over 10,000
+      layers with the purge and fell to about half after 1,000 layers without it;
+    - soft recoater lips that survive a crash;
+    - resident technicians.
+
+    FT-1 can borrow the cheap ones (§3.5). One finding changes the plan: a paused build isn't necessarily lost.
+    AlSi10Mg kept its tensile properties after a 24 h pause in air (NASA MSFC). So FT-1 should hold a build
+    after any stop it can recover from and then resume it. In the model that saves about 4 more builds per 250
+    days of running.
 
 ![Expected first-year availability](img/availability.png)
 
@@ -129,11 +141,26 @@ The two meet in three places, all in the model:
 
 - a part that curls up can wreck the recoater, which counts as downtime (R2, R3);
 - a machine fault scraps the build that was running;
-- a pause of more than about 5 minutes often spoils the part (Metal AM 2019), so a fault during a build
-  counts as a lost build as well as downtime (`kills_build` in `model-inputs.csv`).
+- on most machines a pause of more than about 5 minutes often spoils the part (Metal AM 2019), so a fault
+  during a build counts as a lost build as well as downtime (`kills_build` in `model-inputs.csv`).
+
+The metal is more forgiving than the machines. Three AlSi10Mg studies:
+
+- on a Concept Laser X Line 1000R, parts paused for 1 h under argon (with the plate heated or not), and for 24 h
+  cooled to room temperature and open to air, showed no statistically significant change in strength, elongation or modulus. The pause left
+  a witness mark on the surface that didn't reach the bulk
+  ([NASA MSFC, 2020](https://ntrs.nasa.gov/citations/20205003678));
+- pauses of 1-10 h changed little, and 16 h lowered strength and elongation. The mark shortened as-built
+  fatigue life, and machining it off removed the difference
+  ([Moser et al. 2024](https://doi.org/10.1007/s40964-024-00641-w), via
+  [Edison](edison/design-for-uptime/answer.md));
+- one condition lost about 10 % in hardness and strength, and another showed no change
+  ([Binder et al. 2020](https://doi.org/10.1016/j.procir.2020.09.035), via Edison).
+
+So FT-1 with the changes holds a build after a recoverable stop and resumes it, instead of scrapping it.
 
 In the model, machine faults scrap 18 builds per 250 days of running on a commercial machine, 61 on FT-1 as
-designed and 28 with the changes. FT-1's builds are short, so each one lost costs hours, not days.
+designed and 24 with the changes. FT-1's builds are short, so each one lost costs hours, not days.
 
 ### 1.4 University and core-facility machines: the status-page sample
 
@@ -289,9 +316,10 @@ bearings and screws until the axis jams. No source gives a rate for either.
 **Powder, cooling, controls, facility.** Sieves blind and tear, and damp powder spreads badly and brings
 hydrogen. Maintenance is also when exposure peaks: 849,000 particles/cm³ when an overflow door opened, 228,000
 at the filter door ([Pernetti et al. 2023](https://doi.org/10.1093/annweh/wxac080)). Chillers foul, leak and
-lose pumps. Software, sensors and licenses fail in ways no one publishes. A build can't be resumed with its
-layers assured, so a short power cut can scrap a multi-day build (Stittgen & Schleifenbaum 2020; Metal AM
-2019).
+lose pumps. Software, sensors and licenses fail in ways no one publishes. On most machines a stop of more
+than a few minutes scraps the build, so a short power cut can scrap a multi-day build (Stittgen &
+Schleifenbaum 2020; Metal AM 2019), though the AlSi10Mg studies in §1.3 suggest that a careful resume would
+often save it.
 
 **People.** A machine needs warm-up, purge, cool-down, recovery and cleaning around every build (4 h before
 and 7 h after in the ORNL estimate). Several jobs need two trained people. With one or two trained operators,
@@ -332,15 +360,15 @@ text, with file references, is in [`causes.csv`](causes.csv).
 | X1 No trained operator | Yes | - | Three trained operators; checklists in `ftctl` | 20-40 person-hours | 7.3 → 2.9 | +1.3 |
 | G3 O₂ sensing | Yes: a used trace analyzer, cell age unknown | Purge ends only when the trace cell sees the box; O2_HIGH at 1500 ppm | A spare cell, a span check, and `ftctl` comparing the two sensors at every purge | $450-900 | 5.7 → 0.8 | +1.3 |
 | G4 Leaks and purges | Yes: the door lifts above +22 mbar; gaskets permeate; a rod gland | +5-10 mbar box, check valve, toggle clamps | A pressure-decay check at every purge; a spare gasket and O-rings; a box-pressure transmitter | $200-450 | 5.7 → 1.1 | +1.2 |
-| S1 Controls | Yes: new supervisor, about 20 sensors | 54 tests, a simulated backend; heater safe if the PC crashes | Dry-run every recipe in simulation; disk and SD images; a spare Pi; a watchdog | $200-1,000 | 5.2 → 2.0 | +0.9 |
-| G5 Argon runs out | Yes: 15-24 std m³ a three-bar build, once-through | Two cylinders on a manifold, a third standing by; no level alarm | Transducers on the manifold, a pre-build gas check, auto-changeover; later the recirculating loop (issue 426) | $300-2,500 | 3.9 → 0.3 | +0.9 |
+| S1 Controls | Yes: new supervisor, about 20 sensors | 54 tests, a simulated backend; heater safe if the PC crashes | Dry-run every recipe in simulation; disk and SD images; a spare Pi; a watchdog; hold and resume | $200-1,000 | 5.2 → 2.0 | +0.9 |
+| G5 Argon runs out | Yes: 15-24 std m³ a three-bar build, once-through | Two cylinders on a manifold, a third standing by; no level alarm | Transducers on the manifold, a pre-build gas check, auto-changeover, hold and resume; later the recirculating loop (issue 426) | $300-2,500 | 3.9 → 0.3 | +0.9 |
 | G1 Filter | Yes, every build | HEPA then a check valve; "treat as a fire hazard"; procedure not written | A pressure-drop gauge, a settling trap, two spare elements, a written bag-out procedure | $400-850 | 4.0 → 0.8 | +0.9 |
 | O2 Window or lens damage | Yes: no spare window or lens | Cover slide | A spare window ($905) and lens; no emission with the scanner parked | $905-1,500 | 3.7 → 0.6 | +0.8 |
 | L2 Back reflection | Yes: up to 342 W could return on axis | Head 30 mm off axis; 50 W test; BACK_REFLECTION fault | Ask IPG about protection; a fiber tray; the spare laser | $0-100 | 3.4 → 0.5 | +0.7 |
 | X2 Safety lockout | Yes: Al condensate, a Class 4 laser in a Class 1 box | Safety kit; room O₂ monitor; HEPA as a fire hazard | Dust hazard analysis (NFPA 660), procedures, an incident plan agreed with EHS and the LSO | $0-500 | 3.8 → 1.4 | +0.7 |
 | P1 Piston jam | Yes: 0.1 mm gap in a heated well | Rope wiper, greased O-ring gland | A spare plate and well block; stage current logged; vacuum the gap each turnaround | $250-650 | 3.2 → 0.8 | +0.6 |
-| C1 Cooling | Yes: water-cooled laser and scan aperture | COOLING_FAULT | Flow and temperatures logged; Facilities' notices to the operator; a spare pump or chiller | $200-2,500 | 2.9 → 0.9 | +0.6 |
-| L3 Interlocks | Yes: new wiring, a sprung lid | Tongue switches, safety relay, thermostats | `ftctl` checks each contact at arm and names the open one; a spare switch and relay | $300-450 | 2.8 → 0.8 | +0.5 |
+| C1 Cooling | Yes: water-cooled laser and scan aperture | COOLING_FAULT | Flow and temperatures logged; Facilities' notices to the operator; a spare pump or chiller; hold and resume | $200-2,500 | 2.9 → 0.9 | +0.6 |
+| L3 Interlocks | Yes: new wiring, a sprung lid | Tongue switches, safety relay, thermostats | `ftctl` checks each contact at arm and names the open one; a spare switch and relay; hold and resume | $300-450 | 2.8 → 0.8 | +0.5 |
 | H1 Powder handling | Yes, all by hand | Vacuum-oven drying, glovebox loading | Dried, sealed lots ready; humidity and time in air logged; a spare screen | $150-450 | 2.7 → 1.2 | +0.5 |
 | H2 Short feeds | Yes: a 1.5 mm slit hopper | Per-lot dose calibration, a backup shutter | The layer camera checks each spread; a spare hopper | $100-300 | 2.0 → 0.8 | +0.4 |
 | P2 Heater, thermocouple | Yes: leads in a moving rod | PID plus a separate limit at 240 °C | Strain relief; spare cartridges and thermocouples | $90-150 | 1.7 → 0.3 | +0.4 |
@@ -348,16 +376,22 @@ text, with file references, is in [`causes.csv`](causes.csv).
 | R2 Recoater crash | Partly: small coupons, a compliant cord | Stall detection; a layer camera | Stop on a jump in the stage's position error or current; check the frame for bumps | $0-100 | 0.9 → 0.3 | +0.2 |
 | R3 Drive damaged | Yes: the stage sits in the box | Box fan; stall detection | A breakaway blade mount, a cover over the stage, a low stall current | $150-450 | 0.7 → 0.3 | +0.1 |
 | X3 Planned checks | Yes | Commissioning ladder | Script the checks in `ftctl` | software | 2.5 → 2.7 | +0.1 |
-| F1 Power cut | Yes, but builds are short | No UPS, no resume | A UPS on the controls (PR 266's Eaton), pause-and-resume | $1,000-2,500 | 0.1 → 0.1 | 0 (saves a build a year) |
+| F1 Power cut | Yes, but builds are short | No UPS, no resume | A UPS on the controls (PR 266's Eaton), hold and resume | $1,000-2,500 | 0.1 → 0.1 | 0 (saves a build a year) |
 | S2 Licenses, IT | Barely | Open-source slicing, a free DLL | PC off the network, a disk image | $0-100 | 0.3 → 0.1 | 0 |
 | G2 Blower, box fan | Partly: no blower | A box fan | A spare fan | $54-75 | 0.2 → 0 | 0 |
 | F2 Room | Partly | Box fan, BOX_AIR_HOT | A temperature and humidity logger | $50-150 | 0.3 → 0.4 | 0 |
 
-Three of these change more than availability:
+Some of these change more than availability. Per 250 days of running (`out/changes_ranked.csv`):
 
-- the cover slide every build saves about 8 builds per 250 running days;
-- the control changes save about 6;
-- the gas check saves about 4.5 (`out/changes_ranked.csv`).
+- the control changes, with hold and resume, save about 9 builds;
+- a fresh cover slide every build saves about 8;
+- the argon check and changeover save about 5;
+- the interlock check saves about 2.
+
+"Hold and resume" means that after an interlock trip, a cooling fault, an argon changeover, a power cut on the
+UPS or a software stop, `ftctl` keeps the argon flowing and the plate hot, records the layer and resumes once
+the fault is cleared (§1.3 has the evidence that the metal tolerates it). It is software, so it adds nothing
+to the costs above.
 
 FT-1 is also free of some commercial causes: there is no blower in the once-through design and no licensed
 software, and the box is small enough to purge in minutes.
@@ -426,6 +460,34 @@ the first set has proven itself, inside their own return windows.
 - **The whole safety case is ours.** The filter's fire risk, the laser and the dust: there is no maker's
   certificate to point to. The dust hazard analysis and the filter procedure are prerequisites, not
   paperwork. A lockout after an incident would cost weeks to months.
+
+### 3.5 What the makers changed, and what FT-1 can borrow
+
+A third Edison task ([`edison/design-for-uptime/`](edison/design-for-uptime/answer.md)) asked what makers
+and operators have changed to cut downtime, and what each change did. There are plenty of designs and almost
+no measured effects. In Edison's words, no published, independently measured data exist "for filter-change
+intervals by alloy, window cleaning intervals, comparative downtime of small vs. production LPBF machines, or
+quantified availability improvements from service programs". We checked the patents below on Google Patents
+and NASA's slides ourselves; the papers marked "via Edison" sit behind bot checks.
+
+| What was changed | Who, and the evidence | For FT-1 |
+|---|---|---|
+| Filters changed during a build: at least three filter chambers in parallel, some cut off from the gas loop for cleaning or a new element while the rest stay in | EOS, [US20260158555A1](https://patents.google.com/patent/US20260158555A1/en) (priority 2022, pending). A patent with no measured gain. It notes that a filter chamber "usually has to be opened" to the air to change the element | Not needed: FT-1's builds are short, and its filter is changed between builds |
+| A cyclone ahead of the filter takes out most particles over about 10 µm, so the filter sees mostly fine condensate | Renishaw, [EP3473360B1](https://patents.google.com/patent/EP3473360B1/en) (granted 2022). No filter-life figure | The settling trap ahead of the HEPA (G1) is the same idea |
+| Each filter sealed in a canister, closed off from the outside air | Velo3D, [US20230150204A1](https://patents.google.com/patent/US20230150204A1/en) (2023, now abandoned) | Bag-out under argon, in the filter procedure |
+| A gas purge across the window | The same Velo3D patent. In its own test (Inconel 718, 500 W), peak intensity at the bed fell without a purge to 82 % of its start after 500 layers, 54 % after 1,000 and about 11 % after 10,000. With the purge it held steady (its Table 1). The patent's text says "about 1%" after 1,000 layers, a slip that Edison repeated | FT-1's slot nozzle sweeps the bed, not the window; it swaps the cover slide every build instead. A small argon sweep across the slide, from the window holder, would cut fouling within a build ($50-200, an estimate). Test it in round 3's CFD first: it uses more argon and could disturb the flow over the bed |
+| Window monitoring: a sensor reads a change in the beam as a dirtier window and starts a cleaning or adjusts the beam; ASTM has a practice for imaging the window | Velo3D, [US20240051231A1](https://patents.google.com/patent/US20240051231A1/en); [ASTM F3615-23](https://store.astm.org/f3615-23.html) | The O1 change trends the window-ring temperature per layer, at no cost |
+| A soft recoater lip that takes a crash instead of the mechanism | [Brenner et al. 2023](https://doi.org/10.1007/s40964-023-00471-2), AlSi10Mg: a deliberately damaged silicone lip let the build go on. The parts kept their strength and hardness and lost elongation | FT-1's blade is already a silicone cord; R3 adds a breakaway mount |
+| Two kinds of O₂ sensor, one checking the other | [Pauzon et al. 2021](https://doi.org/10.1016/j.addma.2020.101765): an electrochemical sensor added to a TruPrint 1000 | The G3 change |
+| A separate computer that watches the optics, recoater, gas flow, window fouling and calibration drift, "no longer than one layer behind" | GE, [US12491563B2](https://patents.google.com/patent/US12491563B2/en) (granted 2025). No published effect on availability | `ftctl` logs every signal already; the trends in the maintenance plan are the cheap version |
+| Remote support and resident technicians | EOS: over 75 % of tickets resolved without a visit (vendor claim). EOS's 95 % needs a resident or on-site technician (§1.1) | The people who build FT-1 are its resident technicians (X1) |
+| Pause and resume | NASA MSFC 2020, Moser et al. 2024, Binder et al. 2020 (§1.3) | Hold and resume in `ftctl` (L3, C1, G5, F1, S1) |
+
+On small machines, Edison found a 2026 benchmark that prices the Trumpf TruPrint 1000 at about €153,000, the
+Xact Metal XM200G at about €109,000 and the One Click Metal MPRINT at about €135,000. The same paper calls the
+open designs (TUM's reAM250 retrofit, DTU's OpenLPBF) easier to service but short on safety validation and
+documentation ([Redlich et al. 2026](https://doi.org/10.1016/j.procir.2026.05.278), via Edison). Edison found
+no downtime figures for any small machine.
 
 ## 4. Maintenance plan and spares
 
@@ -531,6 +593,8 @@ The keys in `model-inputs.csv`'s `basis` column:
 | LU23 | [Lu et al. 2023, Recoater-induced distortions and build failures](https://doi.org/10.3390/jmmp7020064) |
 | MAM-CAL | [Metal AM, The role of laser calibration](https://www.metal-am.com/articles/enhancing-quality-and-reliability-in-metal-additive-manufacturing-the-role-of-laser-calibration/) |
 | MAM19 | [Metal AM, Understanding build failures in laser powder bed fusion (2019)](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/) |
+| MOSER24 | [Moser et al. 2024, Effect of a process interruption on AlSi10Mg in PBF-LB/M](https://doi.org/10.1007/s40964-024-00641-w), read through [Edison](edison/design-for-uptime/answer.md) (the publisher's page is behind a bot check) |
+| NASA20 | NASA MSFC, [Characterizing effects of witness marks in L-PBF (2020)](https://ntrs.nasa.gov/citations/20205003678): AlSi10Mg paused 1 h and 24 h on a Concept Laser X Line 1000R; the paper is [doi:10.2514/6.2020-3507](https://doi.org/10.2514/6.2020-3507) |
 | NASA3717 | [NASA MSFC-SPEC-3717](https://standards.nasa.gov/standard/MSFC/MSFC-SPEC-3717): LPBF equipment calibration and control |
 | OSHA14 | [OSHA, 2014](https://www.dol.gov/newsroom/releases/osha/osha20140520-2): citations after the 2013 Woburn, MA explosion |
 | PADT17 | [PADT, Installing a metal 3D printer, part 5: housekeeping (2017)](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/) |
@@ -542,7 +606,8 @@ answer, reference list and full trajectory:
 - [`availability-numbers/`](edison/availability-numbers/answer.md): availability, MTBF, MTTR, OEE and build
   failures;
 - [`failure-mechanisms/`](edison/failure-mechanisms/answer.md): what fails, why, how often and for how long;
-- [`design-for-uptime/`](edison/design-for-uptime/): what makers changed to cut downtime, and small machines.
+- [`design-for-uptime/`](edison/design-for-uptime/answer.md): what makers changed to cut downtime, small
+  machines, and pausing and resuming a build (§3.5).
 
 ## 7. Done and not done
 
@@ -554,7 +619,7 @@ answer, reference list and full trajectory:
   each shows and how representative it is (§1.4).
 - 27 causes with mechanisms, evidence, times to fix and who fixes them ([`causes.csv`](causes.csv)), ranked by
   modeled downtime (§2).
-- Each cause against FT-1's design, with a change and its cost (§3.1).
+- Each cause against FT-1's design, with a change and its cost (§3.1), and what the makers changed (§3.5).
 - A Monte Carlo availability model with four scenarios, its outputs and two plots (§3.2, §5).
 - A maintenance plan and a spares list with prices ([`maintenance-plan.md`](maintenance-plan.md)).
 - Three Edison literature tasks, fetched and committed with their trajectories.
@@ -574,3 +639,9 @@ answer, reference list and full trajectory:
 - **No second-year model:** the first year's design faults and learning dominate FT-1's result.
 - **Prices marked "estimate" were not quoted.** The O₂ cell, span gas, transducers, changeover manifold,
   the safety relay and the made parts need real quotes.
+- **Some papers were read only through Edison.** Moser et al. 2024, Binder et al. 2020 and Redlich et al. 2026
+  sit behind publisher bot checks, which we did not try to get around. The patents and NASA's slides were
+  checked directly.
+- **The window sweep in §3.5 is not in the model** and has not been run through the CFD.
+- **The session's web-search allowance ran out at about 05:00 UTC.** After that we fetched known pages
+  directly; we did not search again.
