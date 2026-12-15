@@ -1,23 +1,26 @@
 # High-temperature filaments on the H2D: details (issue 445)
 
-The details behind [`README.md`](README.md): the full filament table, the ways around the old limits, the CalculiX reruns, the rescreen, the full coupon table, and what was and wasn't done.
+The details behind [`README.md`](README.md): the full filament table, the ways around the old limits, the CalculiX
+reruns, the rescreen, the full coupon table, and what was and wasn't done.
 
 ## What the H2D can print
 
 The H2D, from Bambu's store spec table ([H2D](https://us.store.bambulab.com/products/h2d)): a hardened-steel 0.4 mm
 nozzle to 350 °C, a bed to 120 °C (full power for at most 3 minutes), and a heated chamber to 65 °C. Hotends come in
-0.2 mm stainless and 0.4, 0.6 and 0.8 mm hardened steel ([hotends](https://us.store.bambulab.com/products/bambu-hotend-h2-p2s)). Bambu's wiki adds
-three rules for PPS-CF and PPA-CF ([H2D filament guide](https://wiki.bambulab.com/en/h2/h2d-filament-printing-guide),
-[CF guide](https://wiki.bambulab.com/en/filament/petcf_ppacf)): they print on the **left hotend only**, no AMS can
-feed them (keep the dried spool sealed in an AMS HT and feed it through the TPU port), and they flow at most 6 and
-8 mm³/s. The 0.2 mm nozzle can't print any carbon- or glass-filled grade, and this repo prints only on 0.2 or 0.4 mm
-nozzles (CLAUDE.md), so every filled grade here means the 0.4 mm hardened nozzle on the left.
+0.2 mm stainless and 0.4, 0.6 and 0.8 mm hardened steel
+([hotends](https://us.store.bambulab.com/products/bambu-hotend-h2-p2s)). Bambu's wiki adds three rules for PPS-CF and
+PPA-CF ([H2D filament guide](https://wiki.bambulab.com/en/h2/h2d-filament-printing-guide), [CF
+guide](https://wiki.bambulab.com/en/filament/petcf_ppacf)): they print on the **left hotend only**, no AMS can feed
+them (keep the dried spool sealed in an AMS HT and feed it through the TPU port), and they flow at most 6 and 8 mm³/s.
+The 0.2 mm nozzle can't print any carbon- or glass-filled grade, and this repo prints only on 0.2 or 0.4 mm nozzles
+(CLAUDE.md), so every filled grade here means the 0.4 mm hardened nozzle on the left.
 
-Every row's source, with more columns (modulus, drying, annealing, nozzle rules, resistivity, prices and store
-dates), is in [`sources/filaments-h2d.csv`](sources/filaments-h2d.csv). Temperatures are the maker's.
-"Outgassing" is ASTM E595 total mass loss / collected volatiles for the base resin, in whatever form the source
-tested (most don't say), unless it says printed. Of the makers, only Stratasys gives E595 numbers for printed
-parts, for Antero PEKK and ULTEM 1010 printed on its own machines ([issue 260's notes](../sources/notes.md)). Prices were read on 2026-12-15; Bambu's are holiday-sale and typical.
+Every row's source, with more columns (modulus, drying, annealing, nozzle rules, resistivity, prices and store dates),
+is in [`sources/filaments-h2d.csv`](sources/filaments-h2d.csv). Temperatures are the maker's. "Outgassing" is ASTM
+E595 total mass loss / collected volatiles for the base resin, in whatever form the source tested (most don't say),
+unless it says printed. Of the makers, only Stratasys gives E595 numbers for printed parts, for Antero PEKK and ULTEM
+1010 printed on its own machines ([issue 260's notes](../sources/notes.md)). Prices were read on 2026-12-15; Bambu's
+are holiday-sale and typical.
 
 | Grade | On the H2D? | Nozzle / bed / chamber (°C) | HDT 0.45 / 1.8 MPa (°C) | Tg (°C) | Water (%) | Outgassing, % (resin) | 1070 nm | Price | Source |
 |---|---|---|---|---:|---:|---|---|---|---|
@@ -52,12 +55,12 @@ What this says:
   sold gray, not black (the 230 °C anneal darkens it, per the TDS), and Polymaker says it feeds through the AMS. Its
   modulus is about half PPS-CF's (4.55 against 8.23 GPa in XY), so it gains nothing at the recoater (CalculiX,
   below). It is on the coupon list for its color: a bare gray tile shows how much less a lighter PPS absorbs.
-- **Carbon-filled PPS isn't static-dissipative by default:** Polymaker gives PPS-CF10 a surface resistance over
-  10^12 Ω. The ESD and conductive grades the H2D prints are PC, PETG, ABS, PA612 and PLA, none of them high-temperature.
-- **1070 nm:** the carbon-filled grades are black (Bambu lists no other color for them); carbon black absorbs
-  strongly at 1 µm (Dave 2021, [doi:10.3390/polym13050675](https://doi.org/10.3390/polym13050675)). We found no
-  1070 nm absorptance for natural or glass-filled PPS; Polymaker sells PPS-GF20 in a neutral gray "for reduced heat absorption", with no
-  number. The CalculiX runs use 0.9 for bare black grades and 0.6 for the gray (both estimates).
+- **Carbon-filled PPS isn't static-dissipative by default:** Polymaker gives PPS-CF10 a surface resistance over 10^12
+  Ω. The ESD and conductive grades the H2D prints are PC, PETG, ABS, PA612 and PLA, none of them high-temperature.
+- **1070 nm:** the carbon-filled grades are black (Bambu lists no other color for them); carbon black absorbs strongly
+  at 1 µm (Dave 2021, [doi:10.3390/polym13050675](https://doi.org/10.3390/polym13050675)). We found no 1070 nm
+  absorptance for natural or glass-filled PPS; Polymaker sells PPS-GF20 in a neutral gray "for reduced heat
+  absorption", with no number. The CalculiX runs use 0.9 for bare black grades and 0.6 for the gray (both estimates).
 - **Drying and annealing:** Bambu dries PPS-CF and PPA-CF at 100–140 °C for 8–12 h in an oven, or on a 110–120 °C
   heatbed for 10–12 h, and says the AMS HT (85 °C) may not dry them fully
   ([drying guide](https://wiki.bambulab.com/en/filament-acc/filament/dry-filament)). So the H2D's own bed can dry
@@ -146,24 +149,24 @@ each piece, whether every reason that kept it metal still holds. Full table: [`o
 | 5. Aluminum powder | stands | the pieces in powder are $1–23 of sheet; a printed one must be measured as dissipative and grounded |
 | 6. Seals and the argon | stands for seals | PPS-CF's 0.05 % water helps pieces that don't seal; FDM still leaks at a seal |
 
-Verdicts that change: **0 of 62**. Fourteen pieces have reason 2 weakened, and each still has another reason
-that stands: stiffness for the hopper arms, carriage brackets and the coaxial plate (MK-08d/e, MK-28d/e, MK-22a);
-gas-tightness for the T3 slot nozzle (MK-27a), where the nozzle rerun weakens heat too and spatter and the gas
-sheet also count against a print; gas-tightness and heat for the Ø40 slot nozzle (MK-11a), which sits on the
-200 °C block, and for the collectors (MK-11b, MK-27c), none of them rerun; and aluminum powder for the cord clamps, the stage shield and the overflow cups (MK-08c, MK-28c, MK-12,
-MK-16, MK-30).
+Verdicts that change: **0 of 62**. Fourteen pieces have reason 2 weakened, and each still has another reason that
+stands: stiffness for the hopper arms, carriage brackets and the coaxial plate (MK-08d/e, MK-28d/e, MK-22a);
+gas-tightness for the T3 slot nozzle (MK-27a), where the nozzle rerun weakens heat too and spatter and the gas sheet
+also count against a print; gas-tightness and heat for the Ø40 slot nozzle (MK-11a), which sits on the 200 °C block,
+and for the collectors (MK-11b, MK-27c), none of them rerun; and aluminum powder for the cord clamps, the stage shield
+and the overflow cups (MK-08c, MK-28c, MK-12, MK-16, MK-30).
 
 ## Coupons to print now
 
 Print these on the H2D now, before anything goes into a bill. Bambu PPS-CF and Polymaker PPS-GF20 go on the left
-hotend with a 0.4 mm hardened nozzle (Bambu allows PPS-CF only on the left; CLAUDE.md allows only 0.2 or 0.4 mm), dried
-on the H2D's bed at 110–120 °C for 10–12 h first; PC and PETG are the controls, assumed on hand (inventory.csv lists
-no filament; a PC spool is $24–40). Purchases
-$235–377 (the "coupon test now" lines in [`out/bill_changes.md`](out/bill_changes.md)): a spool each of Bambu PPS-CF
-($78–130) and PPS-GF20 ($67.50), foil tape, high-temperature white paint, M3 heat-set inserts, a solar power meter,
-four type K thermocouples and a 500 W halogen work light (estimates). Tests 3 and 5 need an oven, borrowed from
-another BYU lab, since the inventory lists none. [`coupons.py`](coupons.py) writes an STL file for each coupon into
-[`coupons/`](coupons/), in its print orientation; its docstring gives the holes and grooves.
+hotend with a 0.4 mm hardened nozzle (Bambu allows PPS-CF only on the left; CLAUDE.md allows only 0.2 or 0.4 mm),
+dried on the H2D's bed at 110–120 °C for 10–12 h first; PC and PETG are the controls, assumed on hand (inventory.csv
+lists no filament; a PC spool is $24–40). Purchases $235–377 (the "coupon test now" lines in
+[`out/bill_changes.md`](out/bill_changes.md)): a spool each of Bambu PPS-CF ($78–130) and PPS-GF20 ($67.50), foil
+tape, high-temperature white paint, M3 heat-set inserts, a solar power meter, four type K thermocouples and a 500 W
+halogen work light (estimates). Tests 3 and 5 need an oven, borrowed from another BYU lab, since the inventory lists
+none. [`coupons.py`](coupons.py) writes an STL file for each coupon into [`coupons/`](coupons/), in its print
+orientation; its docstring gives the holes and grooves.
 
 | # | Coupon | Grades | Test | What it decides |
 |---|---|---|---|---|
@@ -191,7 +194,8 @@ Done:
 - The bill changes for B, K and C with store prices ([`out/bill_changes.md`](out/bill_changes.md)).
 - Two Edison literature answers, with every artifact ([`edison/`](edison/)).
 - The filament table: ten Bambu grades from Bambu's store, wiki and data sheets, and 53 other rows from makers'
-  data sheets and listings, one of them Bambu PPS-CF again at another store ([`sources/filaments-h2d.csv`](sources/filaments-h2d.csv)).
+  data sheets and listings, one of them Bambu PPS-CF again at another store
+  ([`sources/filaments-h2d.csv`](sources/filaments-h2d.csv)).
 - The coupon plan.
 
 Not done:
