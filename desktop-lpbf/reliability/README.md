@@ -667,9 +667,11 @@ The plan is in [`maintenance-plan.md`](maintenance-plan.md):
   laser's back-reflection bit set; a pressure-decay check and an O₂ cross-check at the purge; the HEPA's
   pressure drop logged after;
 - **weekly:** window, gasket, fiber and coolant; the analyzer's zero; the spares count;
-- **monthly:** laser power into the dump; a focus ladder and scanner grid on a bead-blasted plate, never
-  tilted by less than 15° toward the lens axis (a polished plate tilted 10° that way can return up to 320-330 W
-  into the laser's fiber); the room monitor's bump test; interlock and E-stop tests; a slow leak test;
+- **monthly:** laser power into the dump; a focus ladder and scanner grid on a bead-blasted plate, level or
+  with its normal leaning away from the lens axis, never toward it or sideways (a polished plate tilted 10° toward
+  it can return up to 320-330 W into the laser's fiber, and the melt pool on a plate tilted sideways 23 W: issue
+  451, [back reflection §10.3](../analysis/optics/back-reflection/README.md#103-power-into-the-fiber-from-the-plate));
+  the room monitor's bump test; interlock and E-stop tests; a slow leak test;
 - **every six months:** a span check of the trace analyzer;
 - **every stop:** a row in [`downtime-log.csv`](downtime-log.csv): the cause, hands-on hours, days waiting
   and for whom, and whether the build was lost or held;

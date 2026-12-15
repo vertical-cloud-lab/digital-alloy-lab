@@ -28,12 +28,15 @@ A ray trace of the whole beam path, the melt pool, the keyhole, stray light in t
   - thermocouples and a return photodiode;
   - asking IPG for its core and cladding return limits;
   - adding the reflected light (another 55–96 W) to the box's heat budget.
-- **It corrects §1–§9 in three places:**
+- **It corrects §1–§9 in six places:**
   - the melt pool returns up to 29 W into the core when scanned outward, not 0.2–2 W;
   - tilting the slide doesn't help, while the V-coat does;
-  - a parked beam's keyhole is a 150 W cat's eye.
+  - a parked beam's keyhole is a 150 W cat's eye;
+  - a ladder plate tilted sideways still returns 23 W from the melt pool: only leaning away is safe;
+  - the wrong-sign head tilt returns 236–276 W, not 302 W (the rule stands);
+  - putting the offset on galvo 1 costs 5–10 mm more gap, not 2 mm.
 
-  The places are marked below with "(§10: ...)".
+  Each place is marked below with a note in parentheses that starts with §10 (list in §10.10).
 
 ## Short answer
 
@@ -64,7 +67,7 @@ A ray trace of the whole beam path, the melt pool, the keyhole, stray light in t
   2. **The fallback 3° head tilt must lean the chief ray further outward.** Tilted the other way, it puts 302 W into
      the core at the nearest point (k 0.86; F1; §10.3: 236–276 W in the full trace).
   3. **The offset must lie along galvo 2.** Along galvo 1, k may be as low as 0.48. The nearest scanned point would
-     then have to be 18 mm from the lens axis, not 16 (E2).
+     then have to be 18 mm from the lens axis, not 16 (E2; §10.3: the full trace needs 5–10 mm more gap).
   4. **An as-machined or ground plate is worse here than a polished one.** Its gentle slopes scatter the return into a
      lobe a few degrees wide, and the offset does not escape that lobe. At the 16 mm point this gives about 0.2–2 W
      into the core, 0.5–6 W into the cladding and 4–46 W onto the mirrors (G2; the slope is an *estimate*). Bead
@@ -190,7 +193,8 @@ with 18–0.6 µm of sag) give the following (H, specular, R 0.9):
 
 Treat these as an upper bound. They assume the beam is centered on the pool's apex. A beam riding the pool's inclined
 front wall, or a keyhole, sends the light elsewhere ([Zhao 2022](https://doi.org/10.1103/revmodphys.94.045002),
-[Lane 2020](https://doi.org/10.1016/j.addma.2020.101504)).
+[Lane 2020](https://doi.org/10.1016/j.addma.2020.101504)). (§10.4: on this machine the front wall can send it back
+into the fiber. Scanned outward, the pool returns up to 29 W into the core, so these are not an upper bound.)
 
 **Correction to fast-track §1.5.** Its melt-pool row multiplies the flat-plate result by the curvature factor ("multiplies
 the above"). That understates the off-axis case by many orders of magnitude, because curvature also widens the angular
@@ -470,7 +474,8 @@ Limits:
 - **What happens inside the laser is not modeled.** The model stops at the fiber end, because no maker publishes how
   much its stripper, sensor or pump combiner can take.
 - **The melt-pool numbers are an upper bound** with the beam on the pool's apex. Keyhole-mode scattering is described
-  from the literature, not modeled. (§10.4 models both, with the beam on the pool's front wall.)
+  from the literature, not modeled. (§10.4 models both. With the beam on the pool's front wall the pool returns more,
+  up to 29 W, so these are not an upper bound.)
 - **k is not published for the LINOS lens.** The model brackets it with 0.48–0.86, and S2 measures it.
 
 ## 7. Files
@@ -878,7 +883,7 @@ The best combination is blasted plates, both rules and the head tilted the right
 | 7 | **Beam tube bare inside, not black-anodized** (MK-10a/b), baffle strip bare aluminum | a slide ghost's focus, parked: +120 K on bare 6061 against +690 K on anodize | saves the anodize | Bright bore (no stray-light suppression for the camera, which looks through its own port) | **Made** (this PR) |
 | 8 | **V-coated cover slide** (the fast track already calls for one) | ghost 567 → 42 kW/cm² | about $300 | +13.5 % on every return (pool 4.1 → 4.65 W); tilting it doesn't help (§10.6) | Already in the plan; confirmed |
 | 9 | **Head tilted 3° the right way** | pool: core 4.1 → 1.2 W, cladding 16 → 5.9 W, housing 58 → 20 W, inside the head 258 → 32 W | a shim or wedge and an alignment, $0–50 | ±1.05 mm defocus at the field's edges; **the wrong sign returns 166–276 W**: check it with the guide beam before any power | **Proposed** |
-| 10 | **Thermocouples on the collimator and head entrance,** tripping at +10 K | catches the cladding and housing paths in seconds | about $50–100 | Slow; a backup, not a guard | **Proposed** |
+| 10 | **Thermocouples on the collimator and head entrance,** tripping at +10 K (a set point to fix at commissioning) | catches the cladding and housing paths in seconds | about $200: the Pi's MCC 134 has its four channels taken (window ring, beam tube, box air, stage body), so a second one ($149, [`reads.csv`](../../../pareto/controls/reads.csv)) and two type K thermocouples | Slow; a backup, not a guard | **Proposed** |
 | 11 | **Return photodiode** (a pick-off on the MON4 branch) | sees the return directly, in microseconds | about $1,000 | Alignment; needs a threshold from tests | **Proposed** |
 | 12 | **Bare-plate power cap** (`ftctl` `bare_max_W`, off by default) | every return scales with power: 50 W returns an eighth | none | Slows commissioning; set it to 50 W for first light | **Option made, proposed for commissioning** |
 | 13 | **Ask IPG for the core and cladding return limits,** with the serial number | turns the 1–4 W into a known margin | a message | None | **Proposed** (not sent) |
@@ -920,23 +925,35 @@ The best combination is blasted plates, both rules and the head tilted the right
 
 1. **The melt pool returns more than §1.4 and §5.3 said.** The first study put the beam on the pool's apex and
    found 0.2–2 W. With the beam on the front wall, a pool scanned outward returns up to 29 W into the core and
-   32 W into the cladding over the blanks. The hatch rule brings it to 4.1 W and 16 W.
+   32 W into the cladding over the blanks. The hatch rule brings a smooth pool to 4.1 W and 16 W (4.65 W and 18 W
+   with the V-coated slide); a rippled one can return more (§10.4).
 2. **Tilting the slide or window 1–2° doesn't keep the ghosts off the lens nose** (§4, §5.4 (6)). The ghost
    lands elsewhere at the same irradiance. A wedge wasn't simulated but should act the same way (*estimate*). The
    V-coat is what lowers it.
 3. **A parked beam is worse than §5.5 (8) said.** Its keyhole is a cat's eye, so `ftctl` now refuses slow marks at
    every power, not only on bare plates above 50 W.
-4. **The pool's cladding share, not the core, is now the largest return.** Ask IPG about it.
-5. §1.4's "bead blasting cuts it to about 0.04 W" stands (0.05 W), now with a slope criterion (§10.3).
-6. §5.6's geofence and pre-arm check are now in `ftctl`
-   ([control README](../../../fast-track/control/README.md), back-reflection rules), and the substrates are blasted
-   in [`fab/`](../../../fast-track/fab/).
+4. **A ladder plate tilted sideways isn't safe for the melt pool** (the Short answer's item 1, §5.4 (2)). Tilted
+   about the y axis, a polished plate's return still clears the fiber (0.1 W), but the pool returns 23 W into the
+   core. Only leaning the normal away from the axis is safe for both.
+5. **The wrong-sign head tilt returns 236–276 W, not 302 W** (the Short answer's item 2, §5.4 (3)): the full trace,
+   with the mirrors where they are drawn. The rule (tilt it only the right way) stands.
+6. **Putting the offset on galvo 1 costs 5–10 mm more gap, not 2 mm** (the Short answer's item 3, §5.4 (1)). Keeping
+   it on galvo 2 stands.
+
+Also:
+
+- the pool's cladding share, not the core, is now the largest return, so ask IPG about the cladding too;
+- §1.4's "bead blasting cuts it to about 0.04 W" stands (0.05 W), now with a slope criterion (§10.3);
+- §5.6's geofence and pre-arm check are now in `ftctl`
+  ([control README](../../../fast-track/control/README.md), back-reflection rules), and the substrates are blasted
+  in [`fab/`](../../../fast-track/fab/).
 
 ### 10.11 Files
 
 - [`sim/`](sim/README.md): the scripts, and how to run them;
 - [`out/`](out/): their tables:
-  - `returns.json`, `powder.json`, `pool.json`, `pool_direction.json`, `core_maps.npz`, `cladding.json`;
+  - `returns.json`, `powder.json`, `pool.json`, `pool_direction.json`, `pool_ripple.json`, `core_maps.npz`,
+    `cladding.json`;
   - `stray.json`, `stray_map_*.npz`, `thermal.json`;
   - `sensitivity.json`, `design.json`;
 - [`img/`](img/): `core_map.png`, `pool_direction.png`, `stray_parts.png`, `stray_map.png`, `design_steps.png`;
@@ -984,4 +1001,11 @@ The best combination is blasted plates, both rules and the head tilted the right
   - the light that misses the mirrors is binned, not traced further inside the head;
   - the part temperatures are textbook upper bounds, not FE;
   - the melt pool is a smooth dimple, so its numbers are upper bounds.
-- **No new manual web searches.** This study's sources come from the three new Edison runs and the first study's.
+- **Manual source checks (2026-12-15).** LINOS's product page blocks the runner, so it was read through the lab's
+  Pi tunnel: it gives only a pulsed coating threshold and the coating's absorption, no CW rating (§10.7). MatWeb's
+  ASM pages didn't answer, even through the tunnel. 6061-T6's 167 W/m·K and 0.896 J/g·°C match a supplier's copy of
+  the Aluminum Association sheet ("AA; Typical at 77°F",
+  [Aerospace Metals](https://www.aerospacemetals.com/wp-content/uploads/2023/06/Aluminum-6061-T6-6061-T651.pdf)).
+  Other sources give 151–202 W/m·K, which would move the parked rises in §10.5–10.6 by −17 % to +10 %. Thorlabs's
+  FESH1000 page doesn't render on the runner; its OD > 4 at 1,013–1,500 nm is the optics BOM's earlier reading. The
+  rest of the sources come from the three new Edison runs and the first study's.

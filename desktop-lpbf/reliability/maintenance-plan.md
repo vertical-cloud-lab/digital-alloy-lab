@@ -74,7 +74,7 @@ life, so mark held builds and keep them out of fatigue tests unless the mark is 
 | Check | Cause | Time |
 |---|---|---|
 | Laser power into the calorimetric dump (parts.csv L9) at three settings, against the log | L1 | 30 min |
-| Focus ladder and a scanner grid on a bead-blasted witness plate (the correXion check). Tilt a ladder plate about the Y axis, with its normal leaning away from the lens axis, or by 15° or more; never by less than 15° toward the axis. A polished plate tilted 10° toward it can return up to 320-330 W into the laser's fiber ([back-reflection analysis](../analysis/optics/back-reflection/README.md) §5.4-5.5) | O1, O3, L2 | 30 min |
+| Focus ladder and a scanner grid on a bead-blasted witness plate (the correXion check). Keep a ladder plate level, or tilt it with its normal leaning away from the lens axis; never toward the axis or sideways. A polished plate tilted 10° toward it can return up to 320-330 W into the laser's fiber, and the melt pool on a plate tilted sideways 23 W ([back-reflection analysis](../analysis/optics/back-reflection/README.md) §5.4-5.5, [§10.3](../analysis/optics/back-reflection/README.md#103-power-into-the-fiber-from-the-plate)) | O1, O3, L2 | 30 min |
 | Bump-test the room O₂ monitor with its kit (parts.csv S23) | G3, X2 | 10 min |
 | Test each interlock switch and the E-stop with the laser disarmed, guide laser only | L3 | 15 min |
 | A slow leak test: hold the closed box at +10 mbar for 10 min and log the decay | G4 | 15 min, mostly waiting |

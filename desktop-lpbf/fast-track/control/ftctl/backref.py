@@ -16,11 +16,12 @@ hw/rtc5.py's field = machine - offset puts it ((0, -30) in CAD v2).
 - Scan direction (direction, min_angle_deg): a melt pool's front wall leans its normal back against the scan. Scanning
   away from the lens axis turns that normal toward the lens, and at some radius it points straight back up the beam:
   over the T3 blanks up to 29 W into the core, 32 W into the cladding and 212 W onto the collimator's housing;
-  scanning at 90 deg or more from outward keeps the core to 4.1 W, and the rest drops with it (sim/run_pool.py,
-  sim/run_cladding.py). 'inward' (the default) turns the recipe's hatch toward the axis with make_inward() before any
-  check (inward_program: the melted area is the same, the jumps change) and then refuses anything that still breaks
-  the rule; 'enforce' refuses outward hatch without changing it; 'warn' only logs it; 'off' skips the check. Contours
-  (kind 1) are exempt: a closed loop must point outward somewhere.
+  scanning at 90 deg or more from outward keeps a smooth pool to 4.1 W into the core and 16 W into the cladding
+  (sim/run_pool.py, sim/run_cladding.py; a rippled pool can return more, sim/run_pool_ripple.py). 'inward' (the
+  default) turns the recipe's hatch toward the axis with make_inward() before any check (inward_program: the melted
+  area is the same, the jumps change) and then refuses anything that still breaks the rule; 'enforce' refuses
+  outward hatch without changing it; 'warn' only logs it; 'off' skips the check. Contours (kind 1) are exempt: a
+  closed loop must point outward somewhere.
 - Bare-plate power cap (bare_layers, bare_max_W): off by default (None). Every return scales with the power; the
   commissioning ramp (fast-track README) starts at 50 W.
 """

@@ -26,6 +26,7 @@ Each script's docstring gives its inputs, its sources and which values are estim
 | [`run_returns.py`](run_returns.py) | Into the fiber over the T3 field for every surface, against the offset, which galvo carries it, plate tilt and height, and head tilt. Also the tracer's checks against the first study. | `out/returns.json` | 1.5–4 min |
 | [`run_pool.py`](run_pool.py) | The melt pool (40 shapes, 8 scan directions) and the keyhole (parked and moving). With `--direction`, the hatch-direction table by radius, including near the axis. | `out/pool.json`, `out/pool_direction.json` | a few min each |
 | [`run_stray.py`](run_stray.py) | Where the light lands in the box (every part from the CAD), the W/cm² maps on the holder's and door's undersides, and the ghosts of the four glass faces | `out/stray.json`, `out/stray_map_*.npz` | about 30 s |
+| [`run_pool_ripple.py`](run_pool_ripple.py) | How the melt pool's worst case changes when its surface ripples: short waves (Rq 0.05–0.4 µm over 15 µm) and long ones (0.5–2 µm over 60 µm, random tilts of the whole pool), with the head level and tilted 3° the right way. Core over the blanks (by radius, with each worst point's standard error) and the cladding, housing and head interior over the plate's front | `out/pool_ripple.json` | 40–50 min |
 | [`run_cladding.py`](run_cladding.py) | Cladding, collimator housing, head interior and Y mirror over the plate's front, for six finishes, the keyhole and the pool (any direction, the inward rule, and with the head tilted 3°) | `out/cladding.json` | about 5 min |
 | [`run_sensitivity.py`](run_sensitivity.py) | How matte a blasted plate must be (RMS slope 0.025–1.2 rad), and how the estimates scale the answer | `out/sensitivity.json` | a few min |
 | [`run_design.py`](run_design.py) | Ranks 120 design combinations by core, cladding, stray light, ghost and cost. Records the changes added one at a time, the ladder-plate and head-tilt cases, and the pool under each tilt. | `out/design.json` | about 30 s |
@@ -37,7 +38,7 @@ Run them from the repository root with a Python that has numpy (and matplotlib f
 ```bash
 P=desktop-lpbf/analysis/optics/back-reflection/sim
 python $P/run_returns.py && python $P/powder.py && python $P/run_pool.py && python $P/run_pool.py --direction
-python $P/run_stray.py && python $P/run_cladding.py && python $P/run_sensitivity.py
+python $P/run_stray.py && python $P/run_cladding.py && python $P/run_sensitivity.py && python $P/run_pool_ripple.py
 python $P/run_design.py && python $P/run_thermal.py && python $P/figures.py
 ```
 
@@ -53,7 +54,7 @@ check. The Monte Carlo parts are seeded, so a rerun with the same numpy reproduc
 - **Estimates:**
   - the mirrors' outlines, the lens's entrance aperture, and the collimator's focal length and aperture;
   - the blasted, ground and milled surfaces' statistics;
-  - the melt pool's shape;
+  - the melt pool's shape, and its ripple (`run_pool_ripple.py`: no measurement of a pool's surface at this scale);
   - liquid aluminum's reflectance (0.88 Drude, up to 0.96);
   - the absorptances in `run_thermal.py`.
 

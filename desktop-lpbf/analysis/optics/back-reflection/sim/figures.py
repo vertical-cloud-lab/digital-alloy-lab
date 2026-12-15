@@ -332,6 +332,53 @@ def fig_design_steps():
     plt.close(fig)
 
 
+def fig_pool_ripple():
+    d = json.loads((OUT / "pool_ripple.json").read_text())
+    rows = d["rows"]
+    lev, tilt = d["configs"]
+    labels = []
+    for r in rows:
+        if r["Rq_um"] == 0:
+            labels.append("smooth (a mirror)")
+        else:
+            wave = "short waves" if r["lc_um"] < 30 else "long waves"
+            labels.append(f"{wave}: {r['Rq_um']:g} µm over {r['lc_um']:g} µm "
+                          f"(RMS tilt {math.degrees(r['rms_slope_per_axis_rad']):.1f}° an axis)")
+    fig, ax = plt.subplots(figsize=(8.6, 4.6), dpi=150)
+    fig.patch.set_facecolor(SURF)
+    style(ax)
+    yy = np.arange(len(rows))[::-1] * 1.0
+    for cfg, col, dy, name in ((lev, C1, 0.14, "head level"), (tilt, C3, -0.14, "head tilted 3° the right way")):
+        w = np.array([max(r[cfg]["worst_core_W_direction_rule"], 1e-3) for r in rows])
+        se = np.array([r[cfg]["worst_core_W_direction_rule_standard_error"] for r in rows])
+        lo = np.minimum(se, w * 0.95)
+        ax.errorbar(w, yy + dy, xerr=[lo, se], fmt="o", ms=6, color=col, ecolor=col, elinewidth=1.4, capsize=0,
+                    mec=SURF, mew=1.2, label=name, zorder=3)
+        for x, y in zip(w, yy + dy):
+            ax.annotate(f"{x:.2g}", (x, y), xytext=(0, 5.5), textcoords="offset points", fontsize=6.3,
+                        color=INK2, ha="center", va="bottom")
+    smooth = rows[0][lev]["worst_core_W_direction_rule"]
+    ax.axvline(smooth, color=INK2, lw=0.9, ls=(0, (3, 3)), zorder=1)
+    ax.annotate(f"smooth pool, head level: {smooth:.2g} W", (smooth, yy[-1] - 0.42), xytext=(4, 0),
+                textcoords="offset points", fontsize=6.8, color=INK2, va="center")
+    ax.set_yticks(yy)
+    ax.set_yticklabels(labels, fontsize=7.2, color=INK)
+    ax.set_xscale("log")
+    ax.set_xlim(0.005, 40)
+    ax.set_ylim(yy[-1] - 0.6, yy[0] + 0.9)
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color=GRID, lw=0.6)
+    ax.set_xlabel("worst W into the core at 400 W over the T3 blanks, hatch toward the axis\n(uncoated slide; "
+                  "bars: ±1 standard error over the ripple's realizations)", fontsize=7.5, color=INK2)
+    ax.legend(loc="upper right", fontsize=7, frameon=False)
+    ax.set_title("How a rippled melt pool changes the worst case left, head level and tilted 3°.\nThe ripples "
+                 "are estimates: nobody has measured a pool's surface at this scale", fontsize=8.5, color=INK,
+                 loc="left")
+    fig.tight_layout()
+    fig.savefig(IMG / "pool_ripple.png", facecolor=SURF)
+    plt.close(fig)
+
+
 def main():
     only = sys.argv[1:]
     if not only or "core_map" in only:
@@ -344,6 +391,8 @@ def main():
         fig_core_map(xs, ys, maps)
     if not only or "pool_direction" in only:
         fig_pool_direction()
+    if not only or "pool_ripple" in only:
+        fig_pool_ripple()
     if not only or "stray" in only:
         fig_stray_parts()
         fig_stray_map()

@@ -277,8 +277,9 @@ class BackReflection:
     direction: str = "inward"           # hatch scanned away from the axis: 'inward' (turn the recipe's hatch toward
                                         # the axis, then refuse what still breaks the rule), 'enforce' (refuse),
                                         # 'warn' (log), 'off'
-    min_angle_deg: float = 90.0         # hatch at least this far from straight outward: the pool's worst 29 -> 4.1 W
-                                        # into the core, 28 -> 0.2 W into the cladding
+    min_angle_deg: float = 90.0         # hatch at least this far from straight outward: a smooth pool's worst 29 ->
+                                        # 4.1 W into the core, 32 -> 16 W into the cladding (issue 451 §10.4; a
+                                        # rippled pool can return more: sim/run_pool_ripple.py)
     bare_layers: int = 1                # layers that lie on the bare plate (a sparse first layer shows the plate)
     bare_max_W: Optional[float] = None  # power cap on those layers; None: no cap (every return scales with the power)
 
