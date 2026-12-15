@@ -1173,8 +1173,9 @@ Also:
 - A damage table that separates known limits from data gaps (§10.7).
 - A return ring under the collimator, traced through the same pools: a Ø12 bore cuts the worst light on IPG's
   collimator face from 58 to 8.5 W and touches neither the core's nor the cladding's share (§10.8, rank 17), with
-  the Ø10 clear aperture assumed and counting interception only. And a guide-beam check of the head tilt's sign,
-  tilted against level (§10.8).
+  the Ø10 clear aperture assumed and counting interception only. Where a head tilt must turn: about the bed, as
+  traced, since a shim alone (about the head's seat) keeps little of the gain ([`sim/run_pivot.py`](sim/run_pivot.py),
+  §10.4). And guide-beam checks of the head tilt's sign, tilted against level, and of its pivot (§10.8).
 - A search over 200 design combinations, with head tilts of 1° and 3° both ways, ranked as built and by the
   worse of the two tilt signs; a ranked list of 17 changes (§10.8); and the worst cases left (§10.9).
 - **Changes made:**
@@ -1212,7 +1213,9 @@ Also:
   - the rippled rows are means over 6 or 48 samples, with standard errors up to about half the value with the head
     level and 0.8 of it tilted;
   - the wedged window and the return ring were run with smooth pools only, outside the design search, and the
-    ring's own reflection isn't traced.
+    ring's own reflection isn't traced;
+  - a head turned about its seat was traced for the core only, and the head's move toward the nozzle when turned
+    about the bed (5.2 mm at its lens exit at 1°) wasn't checked against the beam tube in the CAD.
 - **Manual source checks (2026-12-15).** LINOS's product page blocks the runner, so it was read through the lab's
   Pi tunnel: it gives only a pulsed coating threshold and the coating's absorption, no CW rating (§10.7). MatWeb's
   ASM pages didn't answer, even through the tunnel. 6061-T6's 167 W/m·K and 0.896 J/g·°C match a supplier's copy of
