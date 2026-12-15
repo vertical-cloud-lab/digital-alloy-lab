@@ -618,6 +618,7 @@ powder is 5 ppm plus that share of the enclosure's excess ([`out/gas/shroud_cfd.
 | g3_jet15_purge10 | 3 mm | 1.0 | 0.1 | 4.3 m/s | 0.3 % (0.9 %) | 5 / 8 ppm | 3 % of the supply, 0 % of it enclosure gas | 3.1 m/s; 88 % | 40 m³/h |
 | g5_v100 (gantry at 100 mm/s) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 33 % (99 %) | 37 / 338 ppm | 19 % of the supply | 1.2 m/s; 0 % | none |
 | g5_fine (1.5 times finer mesh) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 23 % (98 %) | 27 / 238 ppm | 14 % of the supply | 0.8 m/s; 10 % | none |
+| g5_fine2 (2 times finer mesh) | 5 mm | 1.0 | 0.0 | 2.9 m/s | 24 % (97 %) | 28 / 246 ppm | 13 % of the supply | 1.4 m/s; 0 % | none |
 | g5_spill20_fine (1.5 times finer mesh) | 5 mm | 0.8 | 0.0 | 2.9 m/s | 0.5 % (1.0 %) | 6 / 10 ppm | none (1 % flows out) | 0.8 m/s; 23 % | 53 m³/h |
 | g3_jet15_purge10_fine (1.5 times finer mesh) | 3 mm | 1.0 | 0.1 | 4.3 m/s | 0.6 % (1.4 %) | 6 / 11 ppm | 3 % of the supply, 0 % of it enclosure gas | 3.1 m/s; 87 % | 40 m³/h |
 
@@ -662,10 +663,11 @@ along the powder across the strip. Profiles along the strip, for more cases, are
   of clean make-up for 8 heads (about $63,500 per 100 h as fresh argon, estimate). That is the shroud this study would
   build first. On the 1.5 times finer mesh it gives 0.6 % and 87 %.
 - **How far to trust it.** The model is 2D, isothermal and steady. A 1.5 times finer mesh moved the 5 mm balanced case
-  from 34 % to 23 %, the 20 % spill from 2.2 % to 0.5 % and the recommended shroud from 0.3 % to 0.6 %: read the large
-  shares as good to about a third, and the small ones only as small (both sealed designs stay under 1 % on the finer
-  mesh, but swap places). The share of the strip at 2.5 m/s rose on the finer mesh for the slower jets (0 to 10 %, 8
-  to 23 %) and held for the recommended shroud (88 to 87 %).
+  from 34 % to 23 %, and a 2 times finer one left it at 24 %, so the finer meshes agree and the standard mesh reads
+  the large shares high by about a third. The 20 % spill went from 2.2 % to 0.5 % and the recommended shroud from
+  0.3 % to 0.6 %: read the small shares only as small (both sealed designs stay under 1 % on the finer mesh, but swap
+  places). The share of the strip at 2.5 m/s rose on the 1.5 times finer mesh for the slower jets (0 to 10 %, 8 to
+  23 %) and held for the recommended shroud (88 to 87 %).
 
 ## 8. Prior art: what others built, and why
 
@@ -817,8 +819,8 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 - A rerun of the timing model with local dosing's containment walls lased, for rings and nozzles (section 5), and
   the time per layer for each set-up (`per_layer.py`, section 3.4).
 - Three independent reviews of this README against its sources and script outputs, with their corrections applied.
-- A 2D CFD of the traveling shroud (14 cases: skirt gap, suction against supply, a purge, jet speed and the two
-  together, gantry speed, and a finer mesh), in place of `powder_gas.py`'s assumed 10-30 % entrainment (section 7.1).
+- A 2D CFD of the traveling shroud (15 cases: skirt gap, suction against supply, a purge, jet speed and the two
+  together, gantry speed, and finer meshes), in place of `powder_gas.py`'s assumed 10-30 % entrainment (section 7.1).
 - ENABLE.01.27A's full text read and mapped (section 1), and a list for an FT-1-scale demonstration (section 10).
 
 **Not done**
@@ -827,7 +829,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
   step when lowered together is in the stitch budget.
 - **The rotary bed's turntable is not modeled.** Its arms have an FEA, but the table's bearing, drive and runout are
   estimates, and the posts' bases are taken as rigid.
-- **The shroud's CFD is 2D, isothermal and steady, on two mesh levels.** It leaves out the shroud's ends along the bridge, the plume's heat, and
+- **The shroud's CFD is 2D, isothermal and steady, on up to three mesh levels.** It leaves out the shroud's ends along the bridge, the plume's heat, and
   spatter and fume, and its scalar stands in for oxygen without modeling the purifier that would clean the
   make-up gas.
 - **No thermal or residual-stress model** of meter-scale parts, of the containment walls, or of a large seed
@@ -873,6 +875,6 @@ python timing_figures.py && python timing_summary.py
 python gantry_modal.py && python ccx_bridge_check.py && python motion_budget.py
 python rotary_modal.py && python rotary_budget.py
 python powder_gas.py && python hybrid_estimate.py && python walls_estimate.py && python per_layer.py
-python shroud_cfd.py run-all                           # OpenFOAM v2406 in Docker, via ../pareto/gas-cfd/grun.sh; about 2 h
+python shroud_cfd.py run-all                           # OpenFOAM v2406 in Docker, via ../pareto/gas-cfd/grun.sh; about 3.5 h
 python concept_cad.py && xvfb-run -a -s "-screen 0 1600x1000x24" python concept_render.py
 ```
