@@ -1,0 +1,39 @@
+1. (costabile2017costmodelsof pages 6-8): G. Costabile, M. Fera, F. Fruggiero, A. Lambiase, and D. Pham. Cost models of additive manufacturing: a literature review. International Journal of Industrial Engineering Computations, 8:263-283, Jan 2017. URL: https://doi.org/10.5267/j.ijiec.2016.9.001, doi:10.5267/j.ijiec.2016.9.001. This article has 323 citations.
+
+2. (thomas2014costsandcost pages 36-41): Douglas S. Thomas and Stanley W. Gilbert. Costs and cost effectiveness of additive manufacturing. ArXiv, Dec 2014. URL: https://doi.org/10.6028/nist.sp.1176, doi:10.6028/nist.sp.1176. This article has 923 citations.
+
+3. (abattouy2022towardslmcost pages 3-4): M Abattouy, M Ouardouz, and H Azzouzi. Toward slm cost model estimation: stainless steels case study. Unknown journal, 2022.
+
+4. (crean2017benchmarkingdoduse pages 28-34): RC Crean. Benchmarking dod use of additive manufacturing and quantifying costs. Unknown journal, 2017.
+
+5. (abattouy2022towardslmcost pages 4-7): M Abattouy, M Ouardouz, and H Azzouzi. Toward slm cost model estimation: stainless steels case study. Unknown journal, 2022.
+
+6. (gee2022aphysicsbasedmodeling pages 10-12): Kaitlyn Gee, Suh In Kim, Haden Quinlan, and A. John Hart. A physics-based modeling framework to assess the cost scaling of additive manufacturing, with application to laser powder bed fusion. Rapid Prototyping Journal, Dec 2022. URL: https://doi.org/10.1108/rpj-02-2022-0065, doi:10.1108/rpj-02-2022-0065. This article has 10 citations and is from a peer-reviewed journal.
+
+7. (gee2022aphysicsbasedmodeling pages 7-10): Kaitlyn Gee, Suh In Kim, Haden Quinlan, and A. John Hart. A physics-based modeling framework to assess the cost scaling of additive manufacturing, with application to laser powder bed fusion. Rapid Prototyping Journal, Dec 2022. URL: https://doi.org/10.1108/rpj-02-2022-0065, doi:10.1108/rpj-02-2022-0065. This article has 10 citations and is from a peer-reviewed journal.
+
+8. (basak2022reducingproductionlosses pages 5-6): Shreeja Basak, Martin Baumers, Matthias Holweg, Richard Hague, and Chris Tuck. Reducing production losses in additive manufacturing using overall equipment effectiveness. Additive Manufacturing, 56:102904, Aug 2022. URL: https://doi.org/10.1016/j.addma.2022.102904, doi:10.1016/j.addma.2022.102904. This article has 67 citations and is from a highest quality peer-reviewed journal.
+
+9. (basak2022reducingproductionlosses pages 6-7): Shreeja Basak, Martin Baumers, Matthias Holweg, Richard Hague, and Chris Tuck. Reducing production losses in additive manufacturing using overall equipment effectiveness. Additive Manufacturing, 56:102904, Aug 2022. URL: https://doi.org/10.1016/j.addma.2022.102904, doi:10.1016/j.addma.2022.102904. This article has 67 citations and is from a highest quality peer-reviewed journal.
+
+10. (basak2022reducingproductionlosses pages 7-8): Shreeja Basak, Martin Baumers, Matthias Holweg, Richard Hague, and Chris Tuck. Reducing production losses in additive manufacturing using overall equipment effectiveness. Additive Manufacturing, 56:102904, Aug 2022. URL: https://doi.org/10.1016/j.addma.2022.102904, doi:10.1016/j.addma.2022.102904. This article has 67 citations and is from a highest quality peer-reviewed journal.
+
+11. (parenti2024atechnoeconomicapproach pages 9-10): Paolo Parenti, Dario Puccio, Quirico Semeraro, and Bianca Maria Colosimo. A techno-economic approach for decision-making in metal additive manufacturing: metal extrusion versus single and multiple laser powder bed fusion. Progress in Additive Manufacturing, 9:185-210, Apr 2023. URL: https://doi.org/10.1007/s40964-023-00442-7, doi:10.1007/s40964-023-00442-7. This article has 50 citations and is from a peer-reviewed journal.
+
+12. (zinzombe2025criticalanalysesof pages 6-8): T. Zinzombe, N. Sacks, and T. Van Schalkwyk. Critical analyses of cost models used in metal additive manufacturing. South African Journal of Industrial Engineering, 2025. URL: https://doi.org/10.7166/36-3-3320, doi:10.7166/36-3-3320. This article has 2 citations and is from a peer-reviewed journal.
+
+13. (basak2022reducingproductionlosses pages 8-9): Shreeja Basak, Martin Baumers, Matthias Holweg, Richard Hague, and Chris Tuck. Reducing production losses in additive manufacturing using overall equipment effectiveness. Additive Manufacturing, 56:102904, Aug 2022. URL: https://doi.org/10.1016/j.addma.2022.102904, doi:10.1016/j.addma.2022.102904. This article has 67 citations and is from a highest quality peer-reviewed journal.
+
+14. (basak2022reducingproductionlosses pages 9-10): Shreeja Basak, Martin Baumers, Matthias Holweg, Richard Hague, and Chris Tuck. Reducing production losses in additive manufacturing using overall equipment effectiveness. Additive Manufacturing, 56:102904, Aug 2022. URL: https://doi.org/10.1016/j.addma.2022.102904, doi:10.1016/j.addma.2022.102904. This article has 67 citations and is from a highest quality peer-reviewed journal.
+
+15. (caroli2025evaluatingthesustainability pages 41-43): N Caroli. Evaluating the sustainability and economic integration of additive manufacturing in modern production lines: a holistic approach. Unknown journal, 2025.
+
+16. (stittgen2020towardsoperatingcurves pages 3-4): Tobias Stittgen and Johannes Henrich Schleifenbaum. Towards operating curves of additive manufacturing equipment: production logistics and its contribution to increased productivity and reduced throughput time. Procedia CIRP, 93:14-19, Jan 2020. URL: https://doi.org/10.1016/j.procir.2020.06.006, doi:10.1016/j.procir.2020.06.006. This article has 16 citations and is from a peer-reviewed journal.
+
+17. (wilsnacka2023evaluationoffailure pages 3-5): C Wilsnacka, AK Leopolda, L Stepiena, and E Lopeza. Evaluation of failure modes on am-processes. Unknown journal, 2023.
+
+18. (baumers2019ontheeconomics pages 13-16): Martin Baumers and Matthias Holweg. On the economics of additive manufacturing: experimental findings. Journal of Operations Management, 65:794-809, Dec 2019. URL: https://doi.org/10.1002/joom.1053, doi:10.1002/joom.1053. This article has 181 citations and is from a highest quality peer-reviewed journal.
+
+19. (montazeri2019smartadditivemanufacturing pages 15-21): M Montazeri. Smart additive manufacturing: in-process sensing and data analytics for online defect detection in metal additive manufacturing processes. Unknown journal, 2019.
+
+20. (montazeri2019smartadditivemanufacturing pages 21-26): M Montazeri. Smart additive manufacturing: in-process sensing and data analytics for online defect detection in metal additive manufacturing processes. Unknown journal, 2019.
