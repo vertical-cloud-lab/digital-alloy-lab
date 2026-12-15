@@ -15,15 +15,15 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 - **Sterling is right that 200 W leaves too little margin for LPBF.** The model keeps a margin against lack of fusion
   that covers an absorptivity as low as 0.12–0.13 where 0.20 is assumed. With it, 200 W with the 76 µm spot and 30 µm
   layers on a 25 °C plate opens a process window for only four of the eight alloys it covers (AlSi10Mg, 7075, 2024 and
-  Al-Mg), and only AlSi10Mg's reaches 50 mm²/s. A 200 °C plate opens all eight, but pure Al, Al-Fe and Al-Ce stay
-  thin, and they close again if the powder absorbs 15 % instead of 20 %. Through the fast-track optics as drawn only
-  about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg. Without the margin, 200 W opens all eight
-  on a 25 °C plate (174 W opens seven), and that edge is where a 200 W Concept Laser M1 made 99 % dense AlSi10Mg
-  (Kempen 2011). So 200 W fuses these alloys' layers only by spending the margin that a new composition's unknown
-  absorptivity needs. Thinner, 20 µm layers win much of it back (at 174 W, six alloys on a 25 °C plate and all eight
-  on a 200 °C plate), but a hand-spread layer varies by ±10–20 µm (Edison's
-  [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as the layer itself, so they need FT-1's
-  recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)).
+  Al-Mg), and only AlSi10Mg's reaches 50 mm²/s. A 200 °C plate opens all eight, but 6061, pure Al, Al-Fe and Al-Ce
+  stay thin (18–50 mm²/s), and all but 6061 close if the powder absorbs 15 % instead of 20 %. Through the fast-track
+  optics as drawn only about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg. Without the margin,
+  200 W opens all eight on a 25 °C plate (174 W opens seven), and that edge is where a 200 W Concept Laser M1 made 99
+  % dense AlSi10Mg (Kempen 2011). So 200 W fuses these alloys' layers only by spending the margin that a new
+  composition's unknown absorptivity needs. Thinner, 20 µm layers win much of it back (at 174 W, six alloys on a 25 °C
+  plate and all eight on a 200 °C plate), but a hand-spread layer can vary by ±10–20 µm or more (an uncited estimate
+  in Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as the layer itself, so they need
+  FT-1's recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)).
 - **But the 400 W laser the fast-track plan was drawn around is still for sale, at the 200 W unit's price.** L1 (IPG
   YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
   still listed the same unit at about $2,000, "1 in stock · ready to ship", on 2026-12-11
@@ -216,8 +216,9 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
 
 - AlSi10Mg on a 200 °C plate comes to 10.7 cm³/h, the fast-track figure
   ([`process.md`](../fast-track/analysis/configurations/readme_parts/process.md)). Most windows narrower than about 30
-  mm²/s sit on the 50 µm hatch floor at speeds near the bottom of the range, which leaves no room for the ±10–20 µm
-  scatter of a hand-spread layer (Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md)).
+  mm²/s sit on the 50 µm hatch floor at speeds near the bottom of the range, which leaves no room for the ±10–20 µm or
+  more by which a hand-spread layer can vary (an uncited estimate in Edison's
+  [thin-layer review](edison/preplaced-thin-layers/answer.md)).
 - **Layers and spot size.** 20 µm layers help: at 25 °C they open 6061 (45 mm²/s) and Al-Ce (38). A smaller spot
   doesn't. At 51 µm, King's keyhole margin caps the power at 69–225 W over 0.3–1.25 m/s (93–189 W for 6061); only 1100
   and Al-Fe can take the full 200 W, and only near the fastest speed. On a 25 °C or 200 °C plate, that capped power
@@ -225,7 +226,7 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   reopen, at up to about 80 mm²/s. A 110 µm spot does about as well as the 76 µm one. It is a little worse on cooler
   plates (6061 at 200 °C: 44 instead of 50 mm²/s) and better only at 400 °C, for AlSi10Mg (187 against 145 mm²/s). All
   from the model, [`out/windows_200w.csv`](out/windows_200w.csv).
-- **So at 30 µm layers, 200 W can print AlSi10Mg, and other alloys only on a hot plate with a well-known
+- **So at 30 µm layers, 200 W fuses layers of AlSi10Mg, and of other alloys only on a hot plate with a well-known
   absorptivity.** For new compositions, absorptivity is the unknown, and at 30 µm 200 W leaves too little margin for
   it. Layers of 20 µm leave some, if a recoater lays them evenly (the optics-losses bullet below).
 - **The margin is what 200 W lacks.** The windows keep Tang's lack-of-fusion sum at 0.45 rather than 1, so a set
@@ -233,18 +234,21 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   °C plate). Spend that margin and 200 W at 30 µm opens all eight alloys on a 25 °C plate at A = 0.20 (30–126 mm²/s;
   six at 0.15), and the 174 W the optics deliver opens seven ([`out/windows_margins.csv`](out/windows_margins.csv);
   `python models/meltpool_200w.py margins`). Published practice sits at that edge. Kempen et al. made 99 % dense
-  AlSi10Mg on a 200 W Concept Laser M1 with 30 µm layers and a beam about 99 µm across at 1/e² (150 µm at 99 % of the
-  power, taken as Gaussian), at 1.2–1.4 m/s and a 105 µm hatch, 126–147 mm²/s
+  AlSi10Mg on a 200 W Concept Laser M1 with 30 µm layers (from its 4.4 mm³/s at 1.4 m/s) and a beam about 99 µm across
+  at 1/e² (150 µm at 99 % of the power, taken as Gaussian), at 1.2–1.4 m/s and a 105 µm hatch, 126–147 mm²/s
   ([SFF 2011](https://utw10945.utweb.utexas.edu/Manuscripts/2011/2011-37-Kempen.pdf)). This model puts those sets at
   Tang sums of 1.01 and 1.11, and its own best AlSi10Mg set with no margin comes to 126 mm²/s
   ([`out/kempen_check.json`](out/kempen_check.json)). Kempen's track width is one of the 15 the model's absorptivity
   was fitted to, so this is a consistency check, not an independent test. So 200 W can fuse layers of all eight
   (whether they crack is a separate question, §5.1), but only by spending the margin that a new composition's unknown
-  absorptivity needs. Edison's [preheat review](edison/preheat-induction/answer.md) lists more published builds at 200
-  W or less: AlSi10Mg also on a Renishaw AM250; early SLM work in which AlMg3, AlMgSi0.5, AlSi12 and AlSi10Mg reached
-  about 100 % density, and which needed at least 150 W at a slow 50 mm/s for 50 µm layers (as Buchbinder et al. 2011
-  summarize it, in the text Edison extracted); and a 6061 refined with Ti and B₄C, crack-free at 80–95 W with 15 µm
-  layers. Unmodified 6061, 7075 and 2024 crack whatever the power; for 6061 a 500 °C plate stopped it (§5.2).
+  absorptivity needs. Edison's [preheat review](edison/preheat-induction/answer.md) lists more low-power builds:
+  AlSi10Mg also on a Renishaw AM250; early SLM work in which AlMg3, AlMgSi0.5, AlSi12 and AlSi10Mg reached about 100 %
+  density, and which needed at least 150 W at a slow 50 mm/s for 50 µm layers (as Buchbinder et al. 2011 summarize it,
+  in the text Edison extracted); and a 6061 refined with Ti and B₄C, crack-free at 80–95 W with 15 µm layers. In the
+  builds these sources describe, unmodified 6061 and 7075 cracked (Rosito 2023 in the preheat review; Velikajne 2026
+  for 7075 on plates up to 400 °C, §5.2), and 2024 cracked at all but the closest point spacing (Del Guercio 2024,
+  §5.1). For 6061 on a 200 °C plate, changing the parameters shrank the cracks without removing them, and a 500 °C
+  plate stopped them (Uddin 2018, §5.2).
 - **Optics losses make it thinner still, and thinner layers win much of it back.** The windows above take all 200 W to
   the surface, as the fast-track configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's
   power reaches the powder (mirrors, f-theta lens, window and an uncoated cover slide;
@@ -255,12 +259,11 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   plate (35–104 mm²/s; six at 0.15, all but 1100 and Al-Fe) ([`out/windows_delivered.csv`](out/windows_delivered.csv);
   `python models/meltpool_200w.py delivered`). A 20 µm pass builds two-thirds the height of a 30 µm one, so the volume
   rate gains less, and for alloys already open at 30 µm it can fall: AlSi10Mg on a 200 °C plate builds 7.5 cm³/h at 20
-  µm against 9.1 at 30 µm (model). A hand-spread layer varies by ±10–20 µm (Edison's
+  µm against 9.1 at 30 µm (model). A hand-spread layer can vary by ±10–20 µm or more (an uncited estimate in Edison's
   [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as a 20 µm layer itself, so those need FT-1's
-  recoater rather than FT-0's 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate).
-  Low-power machines make the same trade: the refined 6061 above was built at 80–95 W with 15 µm layers on a Concept
-  Laser Mlab (Edison's preheat review). The remelting screen cares less: its calorimetry measures absorbed energy
-  against the power taken as incident, so the loss folds into the measured absorptivity (estimate).
+  recoater rather than FT-0's 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate). The
+  remelting screen cares less: its calorimetry measures absorbed energy against the power taken as incident, so the
+  loss folds into the measured absorptivity (estimate).
 
 **Alloys with a window, of eight**, at powder absorptivity 0.20 (and 0.15), with the 76 µm spot
 ([`windows_200w.csv`](out/windows_200w.csv), [`windows_200_vs_400.csv`](out/windows_200_vs_400.csv),
@@ -684,13 +687,13 @@ two LPBF layers) of prealloyed atomizer powder on a cast button of the same comp
 the intended composition.
 
 **What it can't tell you.** Anything about layer stacking: interlayer lack of fusion, accumulated keyhole porosity,
-residual stress, heat build-up, density of a real part. Hand-spread layers vary by ±10–20 µm (Edison's
-[thin-layer review](edison/preplaced-thin-layers/answer.md)). On a substrate of another composition, the first layer
-is 67–86 % substrate, and it takes 10–30 layers to reach 98 % of the powder's composition (Böhm et al. 2020,
-[doi:10.3390/met10091222](https://doi.org/10.3390/met10091222)). Blends have worked in multilayer builds, where each
-layer is remelted several times: fine Si mixed into 7075 gave crack-free cuboids at 4 wt% Si and up (Wimmer 2023), and
-blended Al and Si came within 0.4 percentage points of prealloyed AlSi40's density. Ni, though, formed Al₃Ni lumps,
-and Zr and Ti particles up to 80 µm stayed unmelted (Edison's
+residual stress, heat build-up, density of a real part. Hand-spread layers can vary by ±10–20 µm or more (an uncited
+estimate in Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md)). On a substrate of another
+composition, the first layer is 67–86 % substrate, and it takes 10–30 layers to reach 98 % of the powder's composition
+(Böhm et al. 2020, [doi:10.3390/met10091222](https://doi.org/10.3390/met10091222)). Blends have worked in multilayer
+builds, where each layer is remelted several times: fine Si mixed into 7075 gave crack-free cuboids at 4 wt% Si and up
+(Wimmer 2023), and blended Al and Si came within 0.4 percentage points of prealloyed AlSi40's density. Ni, though,
+formed Al₃Ni lumps, and Zr and Ti particles up to 80 µm stayed unmelted (Edison's
 [thin-layer review](edison/preplaced-thin-layers/answer.md)). A single layer gets one melt pass, so a blended pad
 mixes less than a build would (estimate). Use prealloyed atomizer powder for new compositions, and try a blend only
 for Si or Cu, which worked in builds.
