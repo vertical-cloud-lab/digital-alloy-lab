@@ -11,3 +11,38 @@
   eifn/pending seed 39 batch 11: regret 0.0074 (rec 0.0108), acq 1.3 s, fit 104.8 s
   eifn/pending seed 39 batch 12: regret 0.0005 (rec 0.0005), acq 1.2 s, fit 106.7 s
   eifn/pending seed 39 batch 13: regret 0.0005 (rec 0.0013), acq 1.2 s, fit 100.8 s
+  eifn/pending seed 39 batch 14: regret 0.0005 (rec 0.0005), acq 1.2 s, fit 102.5 s
+  eifn/pending seed 39 batch 15: regret 0.0005 (rec 0.0005), acq 1.3 s, fit 98.4 s
+  eifn/pending seed 39 batch 16: regret 0.0002 (rec 0.0002), acq 1.2 s, fit 100.0 s
+  eifn/pending seed 39 batch 17: regret 0.0001 (rec 0.0001), acq 1.3 s, fit 99.5 s
+  eifn/pending seed 39 batch 18: regret 0.0001 (rec 0.0001), acq 1.2 s, fit 95.2 s
+  eifn/pending seed 39 batch 19: regret 0.0001 (rec 0.0001), acq 1.5 s, fit 98.1 s
+  eifn/pending seed 39 batch 20: regret 0.0001 (rec 0.0001), acq 1.3 s, fit 98.9 s
+  eifn/pending seed 39 batch 21: regret 0.0001 (rec 0.0001), acq 1.3 s, fit 100.7 s
+  eifn/pending seed 39 batch 22: regret 0.0001 (rec 0.0001), acq 1.4 s, fit 98.1 s
+  eifn/pending seed 39 batch 23: regret 0.0001 (rec 0.0001), acq 1.5 s, fit 106.2 s
+  eifn/pending seed 39 batch 24: regret 0.0000 (rec 0.0000), acq 1.3 s, fit 94.5 s
+wrote eifn/q1/pending_point_seed39.json in 2523 s (peak RSS 492 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/d_m64_hd8 --family eifn --method pending --q 1 --nodes point --seed 39 --dummies 8 --warmup 256 --samples 512 --thinning 8 --no-wilson"
+	User time (seconds): 2501.74
+	System time (seconds): 3.45
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 42:18.87
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 503632
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1753231
+	Voluntary context switches: 6625
+	Involuntary context switches: 3069
+	Swaps: 0
+	File system inputs: 88
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

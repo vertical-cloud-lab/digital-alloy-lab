@@ -4,3 +4,7 @@
   lpbf eifn/fantasy seed 22 batch 4: regret 0.0007 (rec 0.0007), acq 500.9 s, fit 100.8 s
   lpbf eifn/fantasy seed 22 batch 5: regret 0.0007 (rec 0.0132), acq 627.8 s, fit 111.3 s
   lpbf eifn/fantasy seed 22 batch 6: regret 0.0007 (rec 0.0132), acq 552.6 s, fit 88.1 s
+  lpbf eifn/fantasy seed 22 batch 7: regret 0.0007 (rec 0.0132), acq 417.0 s, fit 80.4 s
+  lpbf eifn/fantasy seed 22 batch 8: regret 0.0007 (rec 0.0243), acq 414.6 s, fit 79.2 s
+  lpbf eifn/fantasy seed 22 batch 9: regret 0.0007 (rec 0.0132), acq 458.8 s, fit 86.7 s
+  lpbf eifn/fantasy seed 22 batch 10: regret 0.0007 (rec 0.0159), acq 455.5 s, fit 75.7 s

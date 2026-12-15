@@ -3,3 +3,7 @@
   lpbf eifn/fantasy seed 29 batch 3: regret 0.0036 (rec 0.0047), acq 423.5 s, fit 99.1 s
   lpbf eifn/fantasy seed 29 batch 4: regret 0.0036 (rec 0.0061), acq 513.7 s, fit 105.9 s
   lpbf eifn/fantasy seed 29 batch 5: regret 0.0036 (rec 0.0047), acq 503.4 s, fit 104.4 s
+  lpbf eifn/fantasy seed 29 batch 6: regret 0.0036 (rec 0.0047), acq 654.8 s, fit 90.0 s
+  lpbf eifn/fantasy seed 29 batch 7: regret 0.0036 (rec 0.0047), acq 450.7 s, fit 89.3 s
+  lpbf eifn/fantasy seed 29 batch 8: regret 0.0036 (rec 0.0047), acq 615.8 s, fit 107.4 s
+  lpbf eifn/fantasy seed 29 batch 9: regret 0.0036 (rec 0.0066), acq 537.4 s, fit 90.2 s

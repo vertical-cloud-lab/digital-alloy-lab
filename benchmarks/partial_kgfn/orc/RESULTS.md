@@ -522,19 +522,20 @@ batch, the greedy batch against a joint optimization of all q points.
 
 ## Caveats
 
-- **One benchmark.** Manu has 4 nodes, 4 inputs (20 in the SAASBO variant), noiseless node
-  functions drawn from GPs, and M = 8 NUTS draws per node. The batch results are for this
-  problem and these settings; the scaling cells are the only part that goes deeper or to more
-  draws.
+- **One benchmark in the first two sessions.** Manu has 4 nodes, 4 inputs (20 in the SAASBO
+  variant), noiseless node functions drawn from GPs, and M = 8 NUTS draws per node. The batch
+  results are for this problem and these settings; the scaling cells are the only part that goes
+  deeper or to more draws. The third session added more draws (D) and the lab's LPBF network (C),
+  with the caveats listed [below](#third-session-caveats).
 - **The EIFN fantasy method in the first run's tables** conditions noise-free fantasies with
   each node's fitted noise (PR 381, 7f28d956). The exactly conditioned method ran in the second
   session (above); its q = 8 lead does not survive Holm's correction for the nine paired
-  comparisons there (adjusted p = 0.13), and the q = 4 lead seen at 15 seeds shrank at 48.
+  comparisons there (adjusted p = 0.13) and was not confirmed on new seeds in the third (A), and
+  the q = 4 lead seen at 15 seeds shrank at 48. Past q = 8 the lead is established (B).
 - **The local starts are one untuned heuristic:** 16 Gaussian perturbations (sd 0.05) of each of
   the 4 best observed points and of each point picked so far, added to 128 Sobol raw samples, with
   the best 4 as restarts. BoTorch's `sample_around_best` initializer option, at the same width
-  (σ = 0.025 of the box), matched them within the noise of a hosted check on 12 seeds (PR 381,
-  `MCMC_DIMENSION.md`). The same-state checks are at one late state per seed (after 16
+  (σ = 0.025 of the box), matched or beat them at 48 seeds in the third session (E). The same-state checks are at one late state per seed (after 16
   evaluations).
 - **The first EIFN MC-pending runs used the old qLogEI** (max over q in output units), and so did
   their two controls (tau_max 1e-4; 512 MC samples, seeds 0-23). The corrected runs replace them
@@ -545,8 +546,9 @@ batch, the greedy batch against a joint optimization of all q points.
   They compare methods within a job well, and across jobs approximately. Function evaluations
   cost nothing here, so batches show no wall-clock gain from parallel evaluation; their compute
   advantage comes from refitting NUTS once per batch.
-- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time. Only the
-  second session's nine comparisons are corrected for their number (Holm, above).
+- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time. The second
+  session's nine comparisons are corrected for their number (Holm, above), and the third
+  session's within each item.
 - **The Wilson checks** are on each seed's initial fit (before batch 1) and, in the loop, against
   a joint optimization from 4 random starts and the greedy batch, which is a lower bound on the
   best batch.
@@ -555,6 +557,48 @@ batch, the greedy batch against a joint optimization of all q points.
   output files are kept in [`results/slurm/`](results/slurm/). CLAUDE.md asks to check before
   deleting files on ORC, and I did not. Nothing else was deleted, apart from this run's own
   temporary files (upload tarballs and helper scripts).
+
+### Third session caveats
+
+- **The LPBF network is the demo file's synthetic functions,** smooth sigmoids chosen to look
+  plausible, not fits to lab data. The noise (independent Gaussian, 3% of each node's output
+  range, fixed per evaluated point) and the objective (yield strength inside the file's process
+  window, as an exact L1 penalty of weight 1) are this session's choices; the window was needed
+  because plain yield strength is solved by the first EI step (see C). The file's docstring counts
+  14 inputs, "plus 1 passthrough", which its code doesn't define; its decision vector has 13. Its
+  three dead-end outputs (crack susceptibility, flowability, elongation) feed nothing and are not
+  modeled.
+- **On the noisy network, fantasies are drawn noise-free and conditioned with each node's fitted
+  noise.** That is the right conditioning for noisy observations (and sidesteps the GPyTorch cache
+  bug, which needs a noise level other than the fitted one); drawing the fantasies from the latent
+  posterior instead of the predictive one understates their spread by about 1-2% here. The EI
+  incumbent is the best plug-in posterior mean at the observed points, not the largest noisy
+  observation, which is biased upward.
+- **Two regret metrics on the noisy network.** `regret_best_observed`, the metric of every Manu
+  table, scores the evaluated point that is truly best, which a lab could not identify from noisy
+  data; `regret_recommended` scores the point the model would recommend (the best plug-in mean over
+  a fixed 1024-point Sobol set and the evaluated points), which it could.
+- **Several arms shared a task:** C's q = 1 arms ran side by side on 3 cores and its batch arms on
+  6, D's two arms on 2, each run on its own core, so compute times compare within a task, and
+  across tasks approximately.
+- **Each `M` in D has its own initial NUTS fits,** so the cells at different `M` are not paired
+  with each other; only (a) against (d) within a cell is. At `M = 64` the first 24 seeds ran with
+  the other cells and seeds 24-47 were added later in the session (same settings and snapshot).
+- **E pairs across sessions:** its `sample_around_best` runs ran in this session, its local-start
+  and default-start runs in the first. Eight local-start runs per q, rerun here, reproduced the
+  first session's histories exactly.
+- **At q = 24 the whole budget is one batch,** so B's q = 24 comparison is of batches built from
+  the initial fit alone; at q = 12 there are two.
+- **Holm's adjustment is applied within each item** (B over its two q, D over its `M > 8` cells, E
+  over its three q, C over its comparisons), not across the session. A has one comparison, fixed in
+  advance; its pooled 96-seed figure includes the seeds that prompted the test and is descriptive.
+- **pKGFN was not run on the LPBF network.** The port's pKGFN (`mcmc_batch.pkgfn_batch`) is
+  written for Manu: one output per node, candidate inputs built from Manu's parents, and node
+  costs from Manu. The lab's network needs evaluation groups that return two outputs from one
+  experiment (CALPHAD; single tracks give width and depth), candidates for seven downstream nodes
+  built only from parent outputs actually observed together (one powder, one build), the
+  atomization cost shared by the three powder measurements, and the window inside the knowledge
+  gradient's inner maximum. That is a new implementation, not a setting (see the open questions).
 
 ## Files and reproduction
 

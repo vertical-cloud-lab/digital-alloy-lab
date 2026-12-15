@@ -4,3 +4,7 @@
   lpbf eifn/fantasy seed 35 batch 4: regret 0.0034 (rec 0.0068), acq 479.3 s, fit 98.7 s
   lpbf eifn/fantasy seed 35 batch 5: regret 0.0034 (rec 0.0427), acq 435.8 s, fit 105.3 s
   lpbf eifn/fantasy seed 35 batch 6: regret 0.0034 (rec 0.0365), acq 682.5 s, fit 112.4 s
+  lpbf eifn/fantasy seed 35 batch 7: regret 0.0034 (rec 0.0337), acq 306.1 s, fit 91.3 s
+  lpbf eifn/fantasy seed 35 batch 8: regret 0.0034 (rec 0.0068), acq 346.8 s, fit 95.2 s
+  lpbf eifn/fantasy seed 35 batch 9: regret 0.0034 (rec 0.0068), acq 478.2 s, fit 86.2 s
+  lpbf eifn/fantasy seed 35 batch 10: regret 0.0034 (rec 0.0068), acq 462.5 s, fit 91.1 s

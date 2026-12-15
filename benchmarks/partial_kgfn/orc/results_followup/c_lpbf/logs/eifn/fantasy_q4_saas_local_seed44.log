@@ -1,2 +1,4 @@
   lpbf eifn/fantasy seed 44 batch 1: regret 0.0124 (rec 0.0130), acq 930.2 s, fit 109.0 s
   lpbf eifn/fantasy seed 44 batch 2: regret 0.0124 (rec 0.0130), acq 1138.0 s, fit 109.8 s
+  lpbf eifn/fantasy seed 44 batch 3: regret 0.0124 (rec 0.0321), acq 1103.3 s, fit 78.7 s
+  lpbf eifn/fantasy seed 44 batch 4: regret 0.0124 (rec 0.0130), acq 1069.9 s, fit 81.4 s

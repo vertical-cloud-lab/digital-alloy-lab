@@ -35,10 +35,10 @@ Control: MC pending points with 256 MC samples per configuration (4 times the ru
 
 | q | against | seeds | mean d [95% interval] | p | 256 samples better / other better (ties) | compute, 256 samples (median s) |
 |---|---|---|---|---|---|---|
-| 12 | MC pending points, 64 samples | 32 | -0.38 [-0.64, -0.12] | 0.008 | 21 / 11 (0) | 1697 |
-| 12 | exact fantasy models | 32 | -0.04 [-0.28, +0.23] | 0.784 | 18 / 14 (0) | 1697 |
-| 24 | MC pending points, 64 samples | 8 | -0.06 [-0.21, +0.12] | 0.516 | 6 / 2 (0) | 2293 |
-| 24 | exact fantasy models | 8 | +0.30 [+0.03, +0.62] | 0.141 | 2 / 6 (0) | 2293 |
+| 12 | MC pending points, 64 samples | 48 | -0.38 [-0.58, -0.18] | < 0.001 | 33 / 15 (0) | 2193 |
+| 12 | exact fantasy models | 48 | -0.09 [-0.28, +0.11] | 0.366 | 29 / 19 (0) | 2193 |
+| 24 | MC pending points, 64 samples | 30 | -0.01 [-0.20, +0.18] | 0.938 | 17 / 13 (0) | 3243 |
+| 24 | exact fantasy models | 30 | +0.30 [+0.10, +0.51] | 0.008 | 8 / 22 (0) | 3243 |
 
 ## C. The lab's LPBF network (synthetic node functions, noisy nodes)
 
@@ -64,7 +64,15 @@ Final regret of the best evaluated point (geometric mean): (a) 1.98e-03, (d) 3.1
 
 | q | metric | seeds | mean d [95% interval] | p (sign flip) | fantasy better / pending better (ties) | final regret, pending / fantasy | compute, pending / fantasy (median s) |
 |---|---|---|---|---|---|---|---|
+| 2 | best_observed | 15 | +0.21 [-0.00, +0.46] | 0.101 | 9 / 6 (0) | 2.11e-03 / 1.30e-03 | 2094 / 4800 |
+| 2 | recommended | 15 | -0.19 [-0.53, +0.18] | 0.304 | 5 / 10 (0) | 4.05e-03 / 6.27e-03 | 2094 / 4800 |
+| 4 | best_observed | 6 | -0.03 [-0.35, +0.37] | 0.937 | 3 / 3 (0) | 1.50e-03 / 1.59e-03 | 1658 / 4791 |
+| 4 | recommended | 6 | +0.09 [-0.18, +0.37] | 0.594 | 4 / 2 (0) | 3.72e-03 / 3.01e-03 | 1658 / 4791 |
+| 8 | best_observed | 2 | -0.25 [-0.79, +0.29] | 1.000 | 1 / 1 (0) | 7.51e-04 / 1.35e-03 | 2092 / 5039 |
+| 8 | recommended | 2 | -0.21 [-0.94, +0.52] | 1.000 | 1 / 1 (0) | 1.04e-03 / 1.68e-03 | 2092 / 5039 |
 
+Holm's adjustment over q = 2, 4 and 8, best_observed: p = 0.304 at q = 2, p = 1.000 at q = 4, p = 1.000 at q = 8.
+Holm's adjustment over q = 2, 4 and 8, recommended: p = 0.913 at q = 2, p = 1.000 at q = 4, p = 1.000 at q = 8.
 
 Control, plain yield strength (no window), (a) at q = 1, 12 seeds: median regret 7.4e-03 after the initial design, 1.1e-04 after one EI evaluation, 2.3e-05 at the end; the noise on yield strength is 5.1e-3.
 
@@ -76,13 +84,13 @@ EIFN at q = 1 with BoTorch's default starts, as the M = 8 runs of the first sess
 |---|---|---|---|---|---|---|---|
 | Manu | 8 (first session) | 48 | -0.00 [-0.34, +0.31] | 0.984 | 21 / 27 (0) | 2.85e-05 / 2.88e-05 | 921 / 887 |
 | Manu | 32 | 48 | -0.20 [-0.51, +0.09] | 0.206 | 28 / 20 (0) | 3.08e-05 / 4.82e-05 | 1645 / 1510 |
-| Manu | 64 | 24 | -0.41 [-0.67, -0.13] | 0.008 | 16 / 8 (0) | 2.12e-05 / 5.43e-05 | 2317 / 2097 |
+| Manu | 64 | 48 | -0.22 [-0.46, +0.03] | 0.075 | 31 / 17 (0) | 3.53e-05 / 5.91e-05 | 2308 / 2068 |
 | 20-input Manu | 8 (first session) | 24 | +0.01 [-0.46, +0.47] | 0.955 | 10 / 14 (0) | 6.89e-04 / 6.67e-04 | 1035 / 995 |
 | 20-input Manu | 32 | 48 | -0.16 [-0.57, +0.23] | 0.437 | 28 / 20 (0) | 5.95e-04 / 8.63e-04 | 2394 / 2231 |
-| 20-input Manu | 64 | 24 | +0.00 [-0.59, +0.61] | 0.990 | 13 / 11 (0) | 8.04e-04 / 7.97e-04 | 3390 / 2907 |
+| 20-input Manu | 64 | 34 | -0.03 [-0.51, +0.45] | 0.915 | 17 / 17 (0) | 5.04e-04 / 5.36e-04 | 3273 / 2863 |
 
-Holm's adjustment over the M > 8 cells: p = 0.619 (Manu, M = 32), p = 0.033 (Manu, M = 64), p = 0.874 (20-input Manu, M = 32), p = 0.990 (20-input Manu, M = 64).
-**Against the criterion** ((a) ahead with an interval excluding 0 would retire (d) as the fallback): met for Manu M=64.
+Holm's adjustment over the M > 8 cells: p = 0.619 (Manu, M = 32), p = 0.298 (Manu, M = 64), p = 0.874 (20-input Manu, M = 32), p = 0.915 (20-input Manu, M = 64).
+**Against the criterion** ((a) ahead with an interval excluding 0 would retire (d) as the fallback): not met at any M > 8.
 
 ## E. `sample_around_best` (sigma 0.025) against local starts, 48 seeds
 

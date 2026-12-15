@@ -108,8 +108,8 @@ X_best = X[Y[:, -1].topk(4).indices]       # later steps also start near these a
 X_next = greedy_batch_local_starts(acq_for, bounds, q=4, X_best=X_best, seed=0)
 ```
 
-For fantasy models instead (possibly worth their extra compute for EIFN batches of about 8, a lead
-still to confirm; see step 3), only `acq_for` changes:
+For fantasy models instead (the better choice for EIFN batches of 12 or more; see
+[B](#b-past-q--8-fantasy-models-lead-at-q--12-and-24)), only `acq_for` changes:
 
 ```python
 import torch
@@ -134,8 +134,10 @@ configurations of a node on one fantasized value, and `grid_value` returns the m
 mixture posterior mean. `mcmc_batch.py` (`eifn_batch`, `pkgfn_batch`) shows both batch methods in
 a full loop.
 
-BoTorch's own version of the local starts is its `sample_around_best` initializer option. It needs
-the observed points, which it can't find in the network, so pass them as `X_baseline`:
+BoTorch's own version of the local starts is its `sample_around_best` initializer option, which
+did as well as or better than `greedy_batch_local_starts` at every q from 1 to 24 on 48 seeds
+([E](#e-sample_around_best-at-48-seeds-level-with-the-local-starts-or-better)). It needs the
+observed points, which it can't find in the network, so pass them as `X_baseline`:
 
 ```python
 from botorch.optim import optimize_acqf
@@ -447,7 +449,9 @@ are for) and adjusts the nine with Holm's step-down method
 **None survives, so the q = 8 lead is not established.** Its Holm-adjusted p is 0.13, and its
 99.44% interval (1 - 0.05/9, the Bonferroni level) is [-0.01, +0.70]. The paired t-test and the
 Wilcoxon signed-rank test agree (Holm 0.13 and 0.26). It would pass only if q = 8's three
-comparisons had been the whole question (Holm p 0.044), and they were not chosen in advance.
+comparisons had been the whole question (Holm p 0.044), and they were not chosen in advance. The
+third session tested it alone on 48 new seeds, with the test fixed in advance, and did not confirm
+it ([A](#a-the-q--8-lead-on-new-seeds-not-confirmed)).
 
 ### pKGFN: MC pending points as good or better, at half the compute
 
@@ -640,7 +644,9 @@ pending points tied that version at every q, so the fix changed the picture, and
 with q (exact minus fitted noise: +0.11, -0.28 and -0.34 at q = 2, 4 and 8) as more of each batch is
 placed on fantasy networks: one point of two at q = 2, seven of eight at q = 8, each batch a third
 of the budget. The q = 4 and 8 effects are close; only q = 8's interval excludes 0, and not after
-correcting for the nine comparisons.
+correcting for the nine comparisons. The third session put the q = 8 effect at +0.16 on new seeds
+(A) and found it growing past q = 8: +0.29 at q = 12 and +0.39 at q = 24 (B), the larger the batch,
+the more of it rests on the conditioning.
 
 **Against BoTorch, Wilson et al. and appendix F.2.** (a) is BoTorch's reduction for one SAAS model
 carried through the network: the draw index becomes a configuration shared by every node, and the
@@ -652,33 +658,44 @@ al. (2018) show that sample-average qEI is submodular, so greedy gets at least `
 batch on a finite candidate set; here it found the best in 71 of 72 cases, and its loop shortfalls
 came from the continuous inner search, outside the bound. Their incremental form of qEI, one-point
 EIs summed over fantasy states, is the tower property, and they found it gaining on the joint form
-(MC pending points here) as `q x d` grows; here exact fantasy models pulled ahead only at q = 8,
-and not significantly once corrected for the nine comparisons.
+(MC pending points here) as `q x d` grows; here exact fantasy models pull ahead from q = 8 on,
+significantly at q = 12 and 24 (third session, B).
 Appendix F.2 of the BoTorch paper, which Max Balandat pointed to in meta/Ax issue 778 as BoTorch's
 usual alternative to fantasy models, builds batches by sequential greedy with MC pending points,
 calls per-outcome fantasy models costly, and says greedy may beat joint optimization since each step
 is a smaller, simpler problem. The runs agree on cost (MC pending points took 0.5-0.8 times the
 compute) and on greedy against joint (better in 15 to 23 of 24 seeds), with two qualifications: late
 in a run a step is smaller but not simpler, as its optimum sits where the default starts rarely
-land, and for EIFN batches of 8 the costlier fantasy models may pay off (a lead still to confirm).
+land, and for EIFN batches of 12 or more the fantasy models pay off (at q = 24 they are also the
+cheaper of the two).
 
 ## Caveats
 
-- **One benchmark.** Manu has 4 nodes with one or two inputs each (20 inputs in the SAASBO
-  variant), noiseless node functions, and `M = 8` NUTS draws per node, kept small (128 to 256
-  warmup steps). The batch results are for this problem and these settings; the scaling cells are
-  the only part that goes deeper or to more draws. The bias of (c) and (d) on fixed models depends
-  on how non-Gaussian the outputs are and how spread the hyperparameter draws are; both grow with
-  fewer data (compare `n_init = 8` and `16` in step 2).
+- **Two benchmarks, most results on one.** Manu has 4 nodes with one or two inputs each (20
+  inputs in the SAASBO variant), noiseless node functions, and `M = 8` NUTS draws per node, kept
+  small (128 to 256 warmup steps; D adds 32 and 64). The third session added the lab's LPBF
+  network (10 noisy nodes, 13 inputs, seven levels deep), where only EIFN ran: (a), (d) and a MAP
+  GP at q = 1, and MC pending points against fantasy models at q = 2, 4 and 8. pKGFN, the scaling
+  cells, the Wilson check and items A, B, D and E are on Manu only. The bias of (c) and (d) on
+  fixed models depends on how non-Gaussian the outputs are and how spread the hyperparameter draws
+  are; both grow with fewer data (compare `n_init = 8` and `16` in step 2).
+- **The LPBF network's node functions are synthetic** (the smooth sigmoids of
+  `bofn_expanded_demo.py`, not fits to lab data), and its noise (3% of each node's output range)
+  and objective (yield strength inside the file's process window, an exact penalty) are the third
+  session's choices. Plain yield strength was no test: the first EI step solved it. Its fantasies
+  are noise-free draws conditioned with each node's fitted noise, the right model for noisy
+  observations. Its regret is reported both for the truly best evaluated point (an oracle a lab
+  does not have) and for the model's recommendation.
 - **The local starts are one untuned heuristic** (16 perturbations, sd 2.5% of the range, of the 4
   best observed and the picked points; the best 4 of them and 128 Sobol points as restarts).
-  BoTorch's `sample_around_best` matched them at σ = 0.025, within the noise of 12 hosted seeds
-  paired across machines ([step 3](#botorchs-sample_around_best-instead-of-the-local-starts-github-runner)).
+  BoTorch's `sample_around_best` at σ = 0.025 matched or beat them at 48 seeds on ORC, paired
+  across sessions after a control reproduced the local-start runs exactly
+  ([E](#e-sample_around_best-at-48-seeds-level-with-the-local-starts-or-better)).
 - **The first ORC session's fantasy-model runs used the fitted-noise conditioning;** the exact
   conditioning is the second session (above). Its q = 8 lead does not survive Holm's correction
-  for the nine paired comparisons there (adjusted p = 0.13), and the q = 4 lead seen at 15 seeds
-  shrank at 48. So whether exact fantasy models beat MC pending points at q = 8, or past it, is
-  open.
+  for the nine paired comparisons there (adjusted p = 0.13), was not confirmed on new seeds (A),
+  and the q = 4 lead seen at 15 seeds shrank at 48. Past q = 8 the lead is established (B), on
+  Manu.
 - **Draw every node's QMC normals from one Sobol sequence.** Index-paired draws from separately
   seeded scrambled Sobol sequences are strongly correlated: the first coordinates of two sequences
   with random seeds have |corr| of about 0.65 (median of 200 seed pairs) at 8, 64 and 256 points
@@ -701,13 +718,17 @@ land, and for EIFN batches of 8 the costlier fantasy models may pay off (a lead 
   inner maximum, plug-in means through the network for the inner value, and mixture fantasies
   (BoTorch has no reference implementation, because SAAS models cannot fantasize). In its
   fantasy-model method the 4 pending fantasies use configurations 0 to 3 only, and candidate sets
-  and fantasy normals repeat across batches; neither changes a result within a batch.
+  and fantasy normals repeat across batches; neither changes a result within a batch. It is
+  written for Manu's network, so it did not run on the LPBF network (see the open questions).
 - **Compute times** are one core per run on ORC (AMD EPYC 7763) and 2 threads on a GitHub runner
-  for the hosted runs; compare them within a machine. Function evaluations cost nothing here, so
+  for the hosted runs; compare them within a machine. In the third session two to six runs shared
+  a Slurm task, each on its own core, so its times compare best within a task. Function evaluations cost nothing here, so
   batches gain compute only from refitting NUTS once per batch.
-- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time. Only the
-  second session's nine comparisons are corrected for their number
-  ([Holm](#correcting-for-the-nine-comparisons)).
+- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time. The second
+  session's nine comparisons are corrected for their number
+  ([Holm](#correcting-for-the-nine-comparisons)); the third session's within each item (B over
+  its two q, C over its comparisons, D over its `M > 8` cells, E over its three q), and A's single
+  comparison was fixed in advance.
 - **Superseded hosted runs.** The first step 3 runs on the GitHub runner (12 seeds, q = 3,
   BoTorch's default starts, the old qLogEI and fantasy conditioning) are kept in
   [`results/mcmc_batch/`](results/mcmc_batch/) with their figures (`figures/mcmc_batch_regret.png`,
@@ -786,6 +807,10 @@ python -m benchmarks.partial_kgfn.mcmc_holm          # Holm's adjustment of the 
 ARM="--sample-around-best --sab-sigma 0.025" TAG=_sab_s025 SEEDS="0 1 2" bash benchmarks/partial_kgfn/mcmc_sab_hosted.sh
 MODE=state SEEDS="0 1 2" bash benchmarks/partial_kgfn/mcmc_sab_hosted.sh
 python -m benchmarks.partial_kgfn.mcmc_sab
+# the third ORC session: the LPBF network's tests and optimum, and the analysis of the fetched runs
+python -m pytest benchmarks/partial_kgfn/test_lpbf_problem.py
+python -c "from benchmarks.partial_kgfn.lpbf_problem import lpbf_optimum; print(lpbf_optimum()['f'])"   # 0.7282
+python -m benchmarks.partial_kgfn.orc.followup_analyze
 python -m pytest benchmarks/partial_kgfn/test_mcmc_network.py benchmarks/partial_kgfn/test_gp_network_fixes.py
 ```
 
@@ -794,9 +819,13 @@ python -m pytest benchmarks/partial_kgfn/test_mcmc_network.py benchmarks/partial
 and 8 (with `REPRO_SEEDS=0-7`, also the two controls; its header has the commands), and
 [`orc/fetch_fixed_fantasy.sh`](orc/fetch_fixed_fantasy.sh) brings the results back into
 [`orc/results_fixed_fantasy/`](orc/results_fixed_fantasy/) with every file's sha256.
-`mcmc_fixed_fantasy.py` then reads both sessions and the hosted rerun. The data of both ORC
-sessions and the hosted batch runs are bundled for Zenodo by [`orc/zenodo/`](orc/zenodo/) and
-published as [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879).
+`mcmc_fixed_fantasy.py` then reads both sessions and the hosted rerun. The third session's
+arrays are submitted by [`orc/followup.sh`](orc/followup.sh) (its header has the commands) and
+brought back into [`orc/results_followup/`](orc/results_followup/) by
+[`orc/fetch_followup.sh`](orc/fetch_followup.sh). The data of the first two ORC sessions and the
+hosted batch runs are bundled for Zenodo by [`orc/zenodo/`](orc/zenodo/) and published as
+[10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879); the third session's bundle is
+added there for a new version.
 
 ## References
 
