@@ -156,7 +156,7 @@ filter waste.
 ## One-time changes that are not spares
 
 These are in `causes.csv` with the spares, at the same prices. With them, all the changes come to $9,500-24,000
-($9,642-23,757 before rounding).
+($9,742-24,157 before rounding).
 
 | Change | Cost | Causes |
 |---|---:|---|
@@ -164,7 +164,7 @@ These are in `causes.csv` with the spares, at the same prices. With them, all th
 | Pressure transducers on the argon manifold, a pre-build gas check, an automatic changeover | $1,000-2,500 | G5 |
 | Pressure-drop gauge across the HEPA and a settling trap ahead of it | $175-400 | G1 |
 | Box-pressure transmitter for the pressure-decay check | $100-250 | G4 |
-| Cooling flow switch and supply and return temperatures; a spare pump or a second used chiller | $200-2,500 | C1 |
+| Cooling flow switch and supply and return temperatures; a spare pump or a second used chiller | $300-2,900 | C1 |
 | Breakaway blade mount, a cover over the recoater stage, a low stall-current limit | $150-450 | R3 |
 | Certified low-O₂ span gas | $150-300 | G3 |
 | Fiber tray holding a 200 mm bend | $50-100 | L2 |

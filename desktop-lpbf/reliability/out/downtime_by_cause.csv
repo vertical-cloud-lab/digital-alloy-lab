@@ -53,49 +53,49 @@ X1,No trained operator free,commercial_premium,0.44,0.00,0.83,0.00,0.83,0.00
 X2,Safety lockout after an incident,commercial_premium,0.04,0.00,1.19,0.00,1.19,0.00
 X3,Planned maintenance and calibration,commercial_premium,1.55,2.94,2.19,0.00,5.13,0.00
 X4,First-year design faults (home-built only),commercial_premium,0.00,0.00,0.00,0.00,0.00,0.00
-O1,Window and cover-slide fouling,ours,18.01,1.38,0.00,6.03,7.41,5.40
+O1,Window and cover-slide fouling,ours,17.99,1.38,0.00,6.03,7.40,5.40
 O2,Window or f-theta lens damage,ours,0.47,0.22,0.00,3.40,3.62,0.23
-O3,Galvo scanner and scan card,ours,0.46,0.54,0.00,6.28,6.82,0.23
-L1,Laser source failure,ours,0.23,0.26,0.00,6.91,7.17,0.18
-L2,"Back reflection, fiber and collimator damage",ours,0.11,0.12,0.00,3.20,3.32,0.09
+O3,Galvo scanner and scan card,ours,0.46,0.54,0.00,6.27,6.81,0.23
+L1,Laser source failure,ours,0.23,0.26,0.00,6.89,7.15,0.18
+L2,"Back reflection, fiber and collimator damage",ours,0.11,0.12,0.00,3.19,3.31,0.09
 L3,Interlock trips and faults,ours,4.77,0.93,0.00,1.79,2.72,1.43
 G1,Filter loading and changes,ours,3.65,1.06,0.00,2.93,3.99,0.36
 G2,Blower or box fan,ours,0.16,0.01,0.00,0.15,0.16,0.05
-G3,O2 sensor drift or failure,ours,1.55,0.37,0.00,5.24,5.61,0.77
+G3,O2 sensor drift or failure,ours,1.54,0.37,0.00,5.24,5.60,0.77
 G4,"Leaks, seals and failed purges",ours,4.74,1.85,0.00,3.82,5.67,1.42
 G5,Argon runs out,ours,3.16,0.29,0.00,3.59,3.88,2.84
-R1,Blade wear,ours,9.18,0.70,0.00,0.75,1.46,2.75
-R2,Recoater crash (blade only),ours,3.66,0.53,0.00,0.34,0.87,2.93
+R1,Blade wear,ours,9.18,0.70,0.00,0.75,1.45,2.74
+R2,Recoater crash (blade only),ours,3.66,0.53,0.00,0.34,0.87,2.92
 R3,Crash damages the drive,ours,0.18,0.11,0.00,0.56,0.67,0.18
-P1,Piston or platform jam,ours,2.67,0.77,0.00,2.42,3.19,1.61
-P2,Plate heater or thermocouple,ours,1.35,0.19,0.00,1.44,1.64,0.67
+P1,Piston or platform jam,ours,2.67,0.77,0.00,2.41,3.18,1.61
+P2,Plate heater or thermocouple,ours,1.34,0.19,0.00,1.44,1.64,0.67
 H1,"Powder handling: sieving, drying, loading",ours,2.70,1.57,0.00,1.13,2.69,0.81
-H2,Short feeds and dosing,ours,7.96,1.15,0.00,0.85,2.00,3.98
+H2,Short feeds and dosing,ours,7.95,1.15,0.00,0.85,2.00,3.97
 C1,Chiller and cooling water,ours,0.90,0.26,0.48,2.17,2.91,0.72
-S1,"Controls, software and sensors",ours,13.46,3.31,0.00,1.85,5.16,6.74
+S1,"Controls, software and sensors",ours,13.46,3.31,0.00,1.85,5.16,6.73
 S2,"Licenses, IT and network",ours,0.32,0.09,0.16,0.00,0.26,0.03
 F1,Power interruptions,ours,0.92,0.13,0.00,0.00,0.13,0.83
 F2,"Room temperature, humidity, compressed air",ours,0.32,0.09,0.17,0.00,0.26,0.09
-X1,No trained operator free,ours,1.33,0.00,7.19,0.00,7.19,0.00
-X2,Safety lockout after an incident,ours,0.08,0.00,3.72,0.00,3.72,0.00
-X3,Planned maintenance and calibration,ours,11.58,5.50,0.00,0.00,5.50,0.00
-X4,First-year design faults (home-built only),ours,3.47,4.01,0.00,11.26,15.27,1.04
-O1,Window and cover-slide fouling,ours_changed,13.15,0.55,0.00,0.43,0.99,1.31
-O2,Window or f-theta lens damage,ours_changed,0.45,0.17,0.00,0.38,0.55,0.22
+X1,No trained operator free,ours,1.33,0.00,7.18,0.00,7.18,0.00
+X2,Safety lockout after an incident,ours,0.08,0.00,3.71,0.00,3.71,0.00
+X3,Planned maintenance and calibration,ours,11.97,5.68,0.00,0.00,5.68,0.00
+X4,First-year design faults (home-built only),ours,3.47,4.01,0.00,11.25,15.25,1.04
+O1,Window and cover-slide fouling,ours_changed,13.14,0.55,0.00,0.43,0.99,1.31
+O2,Window or f-theta lens damage,ours_changed,0.45,0.16,0.00,0.38,0.55,0.22
 O3,Galvo scanner and scan card,ours_changed,0.69,0.66,0.00,0.80,1.45,0.34
-L1,Laser source failure,ours_changed,0.35,0.33,0.00,1.53,1.86,0.28
+L1,Laser source failure,ours_changed,0.35,0.33,0.00,1.52,1.86,0.28
 L2,"Back reflection, fiber and collimator damage",ours_changed,0.08,0.08,0.00,0.38,0.46,0.07
-L3,Interlock trips and faults,ours_changed,3.90,0.57,0.00,0.22,0.79,0.39
-G1,Filter loading and changes,ours_changed,3.93,0.57,0.00,0.21,0.78,0.39
+L3,Interlock trips and faults,ours_changed,3.90,0.57,0.00,0.22,0.78,0.39
+G1,Filter loading and changes,ours_changed,3.92,0.57,0.00,0.21,0.78,0.39
 G2,Blower or box fan,ours_changed,0.23,0.02,0.00,0.01,0.03,0.07
 G3,O2 sensor drift or failure,ours_changed,1.30,0.19,0.00,0.62,0.80,0.65
-G4,"Leaks, seals and failed purges",ours_changed,2.65,0.77,0.00,0.37,1.13,0.80
+G4,"Leaks, seals and failed purges",ours_changed,2.65,0.77,0.00,0.36,1.13,0.79
 G5,Argon runs out,ours_changed,0.62,0.06,0.00,0.23,0.29,0.18
-R1,Blade wear,ours_changed,9.81,0.41,0.00,0.28,0.69,2.93
+R1,Blade wear,ours_changed,9.80,0.41,0.00,0.28,0.69,2.93
 R2,Recoater crash (blade only),ours_changed,3.29,0.25,0.00,0.06,0.31,1.98
 R3,Crash damages the drive,ours_changed,0.13,0.06,0.00,0.23,0.30,0.13
 P1,Piston or platform jam,ours_changed,1.95,0.46,0.00,0.37,0.83,1.17
-P2,Plate heater or thermocouple,ours_changed,1.32,0.19,0.00,0.07,0.27,0.66
+P2,Plate heater or thermocouple,ours_changed,1.32,0.19,0.00,0.07,0.26,0.66
 H1,"Powder handling: sieving, drying, loading",ours_changed,2.30,0.67,0.00,0.49,1.15,0.68
 H2,Short feeds and dosing,ours_changed,5.84,0.45,0.00,0.32,0.77,2.92
 C1,Chiller and cooling water,ours_changed,0.84,0.20,0.46,0.20,0.86,0.34
@@ -104,6 +104,6 @@ S2,"Licenses, IT and network",ours_changed,0.23,0.04,0.06,0.00,0.10,0.02
 F1,Power interruptions,ours_changed,1.33,0.12,0.00,0.00,0.12,0.40
 F2,"Room temperature, humidity, compressed air",ours_changed,0.45,0.13,0.25,0.00,0.38,0.13
 X1,No trained operator free,ours_changed,0.68,0.00,2.85,0.00,2.85,0.00
-X2,Safety lockout after an incident,ours_changed,0.06,0.00,1.44,0.00,1.44,0.00
-X3,Planned maintenance and calibration,ours_changed,13.35,3.67,0.00,0.00,3.67,0.00
-X4,First-year design faults (home-built only),ours_changed,5.01,5.78,0.00,8.35,14.13,1.50
+X2,Safety lockout after an incident,ours_changed,0.06,0.00,1.43,0.00,1.43,0.00
+X3,Planned maintenance and calibration,ours_changed,13.95,3.84,0.00,0.00,3.84,0.00
+X4,First-year design faults (home-built only),ours_changed,5.00,5.77,0.00,8.34,14.11,1.50
