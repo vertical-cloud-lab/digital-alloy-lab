@@ -618,13 +618,15 @@ trusting the screen.
 **Per button:**
 - ICP samples from the top and bottom halves of a vertical section, 0.1–1 g each (Edison's
   [Mg and Zn review](edison/mg-zn-recovery/answer.md));
-- a ground and bead-blasted face with 9 single tracks (3 speeds at each of 3 plate temperatures) and 3 pads;
+- a ground and bead-blasted face with 9 single tracks (3 speeds at each of 3 plate temperatures) and 3 pads. Give
+  each plate temperature its own slice of the button, or its own button: heating a face to 200 °C or T0* would age
+  the tracks already made on it at 25 °C;
 - a 10 mm disc 0.5–0.6 mm thick for calorimetry, sliced from the button. Use Trapp's method as Edison's
   [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out: a porous alumina holder, two 76 µm
   type K thermocouples on the back, a 5–6 mm track, and A = m∫c_p dT/(P·L/v) with a back-extrapolated temperature.
   It had about 8 % uncertainty (Gargalis et al. 2021,
   [doi:10.1016/j.jmatprotec.2021.117130](https://doi.org/10.1016/j.jmatprotec.2021.117130)). At 200 W, 0.5 m/s and
-  A = 0.10, one track warms a 0.12 g disc by about 2 K (estimate);
+  A = 0.10, one track puts in A·P·L/v ≈ 0.22 J and warms a 0.12 g disc by about 2 K (calculation);
 - then section across the tracks and pads: width, depth, cracks per mm of track and per mm² of pad (five sections
   with five 1 mm lines each, as Hyer et al. 2021 counted), pores, cell size, and HV0.05 as lased and aged.
 
