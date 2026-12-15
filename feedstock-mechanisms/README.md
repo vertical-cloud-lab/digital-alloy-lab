@@ -4,7 +4,7 @@
 
 Jacob Marx, the Army Research Office (ARO) program manager for Synthesis and Processing of Materials (ARL-BAA-0013),
 told Sterling on Oct 6, 2026 what his program funds: mechanisms, and maps that hold across a range of compositions,
-with AM or the atomizer as "the tool in the pathway, but not the end-all, be-all". A study of one process, or of one
+with AM as "the tool in the pathway, but not the end-all, be-all". A study of one process, or of one
 material system, is not what he funds ("so much broader than just a single material system"). On Dec 15 he declined
 the lab's STIR white paper and asked for other ideas. The four-idea research menu that answers him rests on the figures
 below. His feedback, the menu and the pitches are in [`funding/aro-jacob-marx/`](../funding/aro-jacob-marx/README.md).
