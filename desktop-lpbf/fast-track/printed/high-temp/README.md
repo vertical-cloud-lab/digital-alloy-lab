@@ -1,60 +1,57 @@
 # High-temperature filaments on the lab's H2D, revisited (issue 445)
 
-A second look at [`../`](../README.md) (issue 260), which printed four pieces in PC, all outside FT-1's box, and kept
-everything inside the box metal for six reasons. This checks what the lab's Bambu Lab H2D can actually print, what
-that study missed or got wrong, reruns its CalculiX cases with taped and painted printed parts, rescreens the 62
-pieces in [`../../fab/parts.py`](../../fab/parts.py), and says which bill lines change for designs B, K and C in
-[`../../../pareto/byu-built/`](../../../pareto/byu-built/README.md) (PR 436). Money is purchases only, as PR 436
-counts it; BYU time is not counted. The full tables are in [`details.md`](details.md).
+A second look at the issue 260 study ([`../`](../README.md)), which kept every piece inside FT-1's box metal for six
+reasons. This checks what the lab's Bambu Lab H2D can print, reruns that study's CalculiX cases with taped, painted
+and glass-filled parts, rescreens the 62 pieces in [`../../fab/parts.py`](../../fab/parts.py), and prices the bill
+changes for designs B, K and C ([PR 436](../../../pareto/byu-built/README.md)) in purchase dollars; BYU time is not
+counted. The long tables are in [`details.md`](details.md).
 
 ## The answer
 
-- **None of the 62 verdicts changes.** No grade the H2D can print takes over a piece in B, K or C.
+- **None of the 62 verdicts changes.**
   - **PPS is the only high-temperature family the H2D prints** within its makers' numbers (350 °C nozzle, 65 °C
-    chamber). No PEI, PPSU or PEKK is sold as printable there with any margin (two sit at its limits), and we found
-    no report of anyone printing one on an H2D. Bambu's PPS-CF has the highest HDT (264 °C at 0.45 MPa) and the lowest water uptake (0.05 %); molded PPS
-    has the lowest outgassing we found (ASTM E595 TML 0.13 %, CVCM 0.00 %). Polymaker's PPS-GF20, annealed at
-    230 °C, is the one H2D grade that holds a load past 200 °C (HDT 219.6 °C at 1.8 MPa).
-  - **A clean reflective skin fixes the heat, not the stiffness.** In aluminum tape or white paint, a printed
-    recoater arm parked in the scatter averages about 60 °C, against about 100 °C bare (CalculiX). At 60 °C a PPS-CF
-    arm still lets the blade move 13× as far as the 6061 arm (19 against 1.5 µm per newton of drag), so it stays
-    metal. PPS-GF20, with about half PPS-CF's modulus, is 17× softer, taped or bare.
-  - **The pieces a skin would help are already cheap:** laser-cut or bent sheet at $1–23 a piece, mostly touching
-    powder, where they must stay conductive and grounded.
-- **Purchase dollars saved: none.** The one saving is outside the box: B's laser chocks (line B4) printed in PC
-  instead of cut from 6061 angle, $34–76. PPS-CF parts inside the box *add* $81–180, dried on the H2D's own bed, or
-  $381–880 annealed, because annealing needs an oven the inventory doesn't list ($300–700, estimate). Annealed, B
-  goes over $35,000.
-- **What to do now: a coupon test for $235–377** ([below](#coupons-to-print-now)), to answer what the literature
-  doesn't before anything is committed. Charged to the $35,000 it would put B about $150 over; K stays under.
+    chamber). No PEI, PPSU or PEKK is sold as printable there with any margin, and we found no report of anyone
+    printing one on an H2D. Bambu's PPS-CF has the highest HDT (264 °C at 0.45 MPa) and the lowest water uptake
+    (0.05 %); molded PPS has the lowest outgassing we found (ASTM E595 TML 0.13 %, CVCM 0.00 %). Polymaker's
+    PPS-GF20, annealed at 230 °C, is the one H2D grade that holds a load past 200 °C (HDT 219.6 °C at 1.8 MPa).
+  - **A reflective skin fixes the heat, not the stiffness.** In foil tape or white paint, a printed recoater arm
+    parked in the scatter averages about 60 °C instead of 100 °C (CalculiX), but a PPS-CF arm still lets the blade
+    move 13× as far as the 6061 arm (19 against 1.5 µm per newton of drag). PPS-GF20 is 17×, taped or bare.
+  - **The pieces a skin would help are already cheap:** $1–23 of laser-cut or bent sheet, mostly in powder, where
+    they must stay conductive and grounded.
+- **Purchase dollars saved: none.** Printing B's laser chocks (line B4) in PC saves $34–76. PPS-CF parts inside the
+  box *add* $81–180 dried on the H2D's bed, or $381–880 annealed in an oven the inventory lacks ($300–700,
+  estimate), which puts B over $35,000.
+- **Do now: a coupon test for $235–377** ([below](#coupons-to-print-now)). Charged to the $35,000 it puts B about
+  $150 over; K stays under.
 
 ## What the issue 260 study missed or got wrong
 
-1. **No reflective skin.** It modeled every printed surface as black (α 0.9 at 1070 nm). Tape or white paint takes
-   a parked arm from about 100 to 60 °C, and a nozzle body's exit face from 187–222 to 129–150 °C.
-2. **Nylon's outgassing applied to every print.** Its reason 6 cites carbon-filled nylon losing 3.5–5 % in NASA's
-   test. Molded PPS loses 0.13 %, molded PC 0.14 %, printed PEEK the same as molded, while printing raised ULTEM
-   9085's CVCM from 0.00 to 0.10 % ([Edison](edison/vacuum-optics-esd/answer.md)). Printed PPS has no data either way.
-3. **Its script no longer matches the CAD.** Since PR 418 the recoater arm ends 0.79 mm short of the hopper joint
+1. **No reflective skin:** every printed surface was black (α 0.9 at 1070 nm). Tape or white paint takes a parked
+   arm from about 100 to 60 °C, and a nozzle body's exit face from 187–222 to 129–150 °C.
+2. **Nylon's outgassing for every print:** carbon-filled nylon loses 3.5–5 % in NASA's test, but molded PPS loses
+   0.13 % and molded PC 0.14 %, and printing raised ULTEM 9085's CVCM from 0.00 to 0.10 %
+   ([Edison](edison/vacuum-optics-esd/answer.md)). Printed PPS has no data either way.
+3. **Its script no longer matches the CAD:** since PR 418 the arm ends 0.79 mm short of the hopper joint
    [`../fea_printed.py`](../fea_printed.py) looks for, so the joint is empty (6061 arm 40.9 °C, PPS-CF 110.8 °C).
    [`fea_coated.py`](fea_coated.py) closes the gap and reproduces issue 260: 45.1 and 99.5 °C against 45.2 and 99.6.
-4. **Bare 6061 at ε 0.9.** Machined 6061 is nearer 0.1 (estimate); it changes the arm by 0.4 °C.
-5. **"Carbon-filled" taken as conductive.** Polymaker gives PPS-CF10 over 10^12 Ω, and chopped fiber may not
+4. **Bare 6061 at ε 0.9:** machined 6061 is nearer 0.1 (estimate); it moves the arm 0.4 °C.
+5. **"Carbon-filled" taken as conductive:** Polymaker gives PPS-CF10 over 10^12 Ω, and chopped fiber may not
    percolate ([Edison](edison/vacuum-optics-esd/answer.md)). Near powder, a printed part must be measured and grounded.
-6. **No annealing.** Annealed at 130 °C for 6 h, printed CF/PPS gained 34 % in storage modulus and 8 °C in Tg (Lyu
-   2024, [doi:10.7488/era/4659](https://doi.org/10.7488/era/4659)). It needs an oven, and shrinkage is published
-   only for one 40 mm cube (Polymaker's PPS-GF20: 0.1 % in XY and 0.5 % in Z on a 130 °C anneal).
-7. **How the H2D prints these grades.** PPS-CF wants a 60–90 °C chamber and a 0.6 mm nozzle; the H2D reaches 65 °C
-   and this repo uses 0.2 or 0.4 mm, so the 0.4 mm hardened nozzle it is. PPS-CF and PPA-CF print only on the left
-   hotend, no AMS feeds them, and a CF/PPS study saw degradation at 350 °C (310–340 °C is the window;
-   [Edison](edison/printing-annealing-creep/answer.md)).
-8. **Shop hours, not purchases.** Its biggest prize was 15.1 shop hours on the T3 nozzle and collector. PR 436
+6. **No annealing:** at 130 °C for 6 h, printed CF/PPS gained 34 % in storage modulus and 8 °C in Tg (Lyu 2024,
+   [doi:10.7488/era/4659](https://doi.org/10.7488/era/4659)). It needs an oven, and shrinkage is published only for
+   one 40 mm cube (Polymaker's PPS-GF20: 0.1 % in XY and 0.5 % in Z at 130 °C).
+7. **How the H2D prints them:** PPS-CF and PPA-CF go on the left hotend only, with no AMS, and on the 0.4 mm
+   hardened nozzle (Bambu recommends 0.6 mm; this repo uses 0.2 or 0.4). The chamber's 65 °C is the low end of
+   PPS-CF's 60–90 °C, and a CF/PPS study saw degradation at 350 °C
+   ([Edison](edison/printing-annealing-creep/answer.md)), so 310–340 °C is the window.
+8. **Shop hours, not purchases:** its biggest prize was 15.1 shop hours on the T3 nozzle and collector. PR 436
    counts purchases, and B, K and C make those pieces at BYU from stock or have them cut flat for $1–160.
 
 ## What the H2D can print
 
-From the makers' data sheets and listings, read 2026-12-15; every source, and 63 products, are in
-[`sources/filaments-h2d.csv`](sources/filaments-h2d.csv), and the long table is in
+From the makers' data sheets and listings, read 2026-12-15. All 63 products, with sources, are in
+[`sources/filaments-h2d.csv`](sources/filaments-h2d.csv); the long table is in
 [`details.md`](details.md#what-the-h2d-can-print).
 
 | Grade | On the H2D? | Nozzle / chamber (°C) | HDT 0.45 / 1.8 MPa (°C) | Tg (°C) | Water (%) | Price |
@@ -68,14 +65,13 @@ From the makers' data sheets and listings, read 2026-12-15; every source, and 63
 | PPSU (Kimya PPSU-S) | no | 365–390 / 210–230 | – / 207 | 224 | – | – |
 | LMPAEK (Victrex AM 200) | no | 380–420 / 120–155 | – | 151 | – | about $1,000 per 0.5 kg |
 
-Every carbon-filled grade is sold in black only, and carbon black absorbs strongly at 1 µm. Bambu dries PPS-CF and
-PPA-CF on a 110–120 °C bed for 10–12 h, so drying needs no oven; annealing does (PPS-CF 180–220 °C). No paper or
-maker gives creep for any printed grade above 100 °C; [`details.md`](details.md#creep-grade-by-grade) has what is
-published for each.
+Carbon-filled grades come in black only, and carbon black absorbs strongly at 1 µm. The H2D's bed can dry PPS-CF
+and PPA-CF (110–120 °C for 10–12 h, per Bambu); annealing (PPS-CF 180–220 °C) needs an oven. No paper or maker gives
+creep for a printed grade above 100 °C ([what there is](details.md#creep-grade-by-grade)).
 
 ## Bill changes for B, K and C
 
-From [`out/bill_changes.md`](out/bill_changes.md). Every line named is in all three bills. Negative is saved.
+From [`out/bill_changes.md`](out/bill_changes.md); every line named is in all three bills. Negative is saved.
 
 | Scenario | Change (low / expected / high) | B after ($34,847) | K after ($34,034) | C after ($36,947) |
 |---|---|---:|---:|---:|
@@ -89,8 +85,8 @@ lamp and the oven are estimates.
 
 ## Coupons to print now
 
-Bambu PPS-CF and Polymaker PPS-GF20 on the left hotend with a 0.4 mm hardened nozzle, dried on the H2D's bed first,
-with PC and PETG from the lab's stock as controls. The full table, with sizes and loads, is in
+Bambu PPS-CF and Polymaker PPS-GF20 on the left hotend's 0.4 mm hardened nozzle, dried on the H2D's bed first,
+with PC and PETG from the lab's stock as controls. Sizes and loads are in
 [`details.md`](details.md#coupons-to-print-now).
 
 | # | Coupon | Decides |
