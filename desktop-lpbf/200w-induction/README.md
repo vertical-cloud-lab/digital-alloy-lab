@@ -719,14 +719,14 @@ the answers found in the literature.
 
 **Checks:** all 27 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
 check found that Caprio 2020 is about TiAl, Lane 2020 about IN625, and Hoseinpur 2020 about Si-Al melts at 1500 °C,
-and this README says so. Most of the papers' own numbers are as Edison extracted them. Four were checked against the
+and this README says so. Most of the papers' own numbers are as Edison extracted them. Five were checked against the
 open-access papers: Kou 2021's index values (his Figure 7), Del Guercio 2024's setup and crack results (its text and
-Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, and Pourkhorshid 2025's remelting screen. They
-held, with two corrections: Del Guercio's beam was pulsed, and Bogdanova's tracks were on bare plates, not under
-powder. Hyer 2021 was checked against its abstract. The first casting review's range for Mg and Zn losses under argon
-had no source. The third round looked for measurements at this scale, found none, and extrapolated much smaller
-losses, which §4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the paper's
-abstract and Edison's extracted text decided it.
+Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, Pourkhorshid 2025's remelting screen, and Hu
+2022's Li losses. They held, with two corrections: Del Guercio's beam was pulsed, and Bogdanova's tracks were on bare
+plates, not under powder. Hyer 2021 was checked against its abstract. The first casting review's range for Mg and Zn
+losses under argon had no source. The third round looked for measurements at this scale, found none, and extrapolated
+much smaller losses, which §4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the
+paper's abstract and Edison's extracted text decided it.
 
 ## 9. Done and not done
 
@@ -744,6 +744,8 @@ abstract and Edison's extracted text decided it.
 - Seven Edison literature runs fetched and committed, with an index and corrections in
   [`edison/README.md`](edison/README.md); e-mail addresses quoted from papers removed from the trajectories. Every
   cited DOI resolved and its title checked (§8).
+- Five of the papers behind key numbers checked against their open-access text. One of them, Pourkhorshid 2025, is a
+  close published precedent for the screen; two descriptions were corrected (§5.1, §8).
 - Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
   screen (§5.1, §6).
 - A Kou-index tool for Scheil curves, within −4 % to +20 % of Hyer's Pandat values for Al–Si. It shows that the
@@ -765,7 +767,7 @@ abstract and Edison's extracted text decided it.
 - Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
   what rate (§5.6).
 - No microhardness tester at BYU was found, and BYU's ICP-MS wasn't asked about digesting Al buttons (§2.4).
-- Most papers behind the Edison numbers weren't re-read. Kou 2021, Del Guercio 2024, Bogdanova 2024 and Pourkhorshid
-  2025 were checked against the papers, and Hyer 2021 against its abstract (§8). The Sonawane thesis's crack counts
-  weren't checked: its open copy on HAL sits behind a bot wall that HAL put up against AI crawlers, and Liu and Kou's
-  2016 paper on binary alloys gave a captcha, even through a lab Pi.
+- Most papers behind the Edison numbers weren't re-read. Kou 2021, Del Guercio 2024, Bogdanova 2024, Pourkhorshid 2025
+  and Hu 2022 were checked against the papers, and Hyer 2021 against its abstract (§8). The Sonawane thesis's crack
+  counts weren't checked: its open copy on HAL sits behind a bot wall that HAL put up against AI crawlers, and Liu and
+  Kou's 2016 paper on binary alloys gave a captcha, even through a lab Pi.
