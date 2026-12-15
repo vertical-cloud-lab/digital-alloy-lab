@@ -4,7 +4,7 @@ which galvo carries it (issue 451, second pass). Writes out/returns.json (the ma
 /tmp/returns_maps.npz for a look; figures.py draws the committed img/core_map.png from the same models).
 
 Run: /path/to/python desktop-lpbf/analysis/optics/back-reflection/sim/run_returns.py [--quick]
-(numpy, scipy, matplotlib; about 4 min, < 3 GB).
+(numpy only; about 1.5-4 min, < 3 GB).
 """
 from __future__ import annotations
 

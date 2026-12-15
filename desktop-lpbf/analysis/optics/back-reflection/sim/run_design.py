@@ -152,7 +152,7 @@ def main():
                 "as-machined, marks along x": (plate["milled_x"], burst["milled_x"], 0, stray_part["milled_x"],
                                                cl_plate("milled_x")),
                 "as-machined, marks along y": (plate["milled_y"], burst["milled_y"], 0, stray_part["milled_x"],
-                                               cl_plate("milled_y")),
+                                               cl_plate("milled_y")),     # no stray run for marks along y: x's
                 "surface-ground, lay along x": (plate["ground_x"], burst["ground_x"], 0, stray_part["ground_x"],
                                                 cl_plate("ground_x")),
                 "glass-bead blasted": (plate["blasted"], burst["blasted"], 50, stray_part["blasted"],
@@ -189,8 +189,8 @@ def main():
                          cladding_mechanisms=cmech,
                          slide_ghost_Wcm2=slide_opts[(slide, 0)], window_ghost_Wcm2=win_peak,
                          stray_on_one_part_W=f_stray * (1.0 if slide == "uncoated" else 0.975 / 0.915), cost_usd=cost))
-    # the search: lowest worst-core first (to 0.5 W), then the least on one part near the optics, then the lowest
-    # ghost, then the lowest cost
+    # the search: lowest worst-core first (to 0.5 W), then the lowest worst-cladding (to 1 W), then the least on one
+    # part near the optics, then the lowest ghost, then the lowest cost
     rows.sort(key=lambda r: (round(2 * r["worst_core_W"]) / 2,
                              round(r["worst_cladding_W"]) if r["worst_cladding_W"] is not None else 1e9,
                              round(r["stray_on_one_part_W"], -1), round(r["slide_ghost_Wcm2"], -3), r["cost_usd"]))
