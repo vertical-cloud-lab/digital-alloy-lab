@@ -96,7 +96,7 @@ From [`lasers.py`](../fast-track/analysis/configurations/lasers.py) and
 
 | Unit | Price | Notes |
 |---|---|---|
-| IPG YLR-400-SM-EOS (L1), used, OCO Industrial | about $2,500 | the laser FT-0 and FT-1 were drawn around; ended on eBay on 2026-12-06, but OCO's own store listed it at about $2,000, "1 in stock", on 2026-12-11 and 2026-12-15 (§5.5); water-cooled, 5 mm beam, so the same 76 µm spot |
+| IPG YLR-400-SM-EOS (L1), used, OCO Industrial | about $2,500 | the laser FT-0 and FT-1 were drawn around; its first eBay listing ended on 2026-12-06, but OCO relisted it with 30-day returns and its own store listed it at about $2,000, "1 in stock", on 2026-12-11 and 2026-12-15 (§5.5); water-cooled and 200–240 V by its label (#449), 5 mm beam, so the same 76 µm spot |
 | IPG YLR-200-SM-EOS (L1b), seller-refurbished | about $2,500 | water-cooled, so it needs a chiller (L10, $1,000–2,500, estimate); 76.2 µm spot at f = 254.4 mm; the plan's laser since L1's eBay listing ended (2026-12-06, #348); the same 6U water-cooled chassis as L1 |
 | IPG YLR-200-AC (L1v3), used | $2,500–6,000 | air-cooled; search-result prices, listing not opened |
 
@@ -716,7 +716,10 @@ wins.
   [sourcing note](../fast-track/sourcing/2026-12-11-laser-and-used-parts.md) was). With freight that's about $2,500
   (parts.csv L1), the price of L1b. Its first eBay listing ended on 2026-12-06, but OCO relisted the same unit (serial
   15012220) with "30-Day Returns", as the [used-laser search](../pareto/process/used-lasers/README.md) (#449) read at
-  04:12 UTC on 2026-12-15. Confirm by phone, and buy L1b only if L1 is gone.
+  04:12 UTC on 2026-12-15. Its label reads 200–240 V, so it needs a two-pole 208/240 V circuit (circuit A in
+  [`control/README.md`](../fast-track/control/README.md)). The used-laser search found that the two-pole breaker it
+  planned on is also planned for the atomizer's heat exchanger, and Facilities is being asked whether CB 154 has a
+  free one. Confirm by phone, and buy L1b only if L1 is gone.
 - **What 400 W opens.** The same window search (76 µm spot, 30 µm layers) opens all eight alloys on a 25 °C plate at
   powder absorptivity 0.20, at 73–85 mm²/s, where 200 W opens four (AlSi10Mg, 7075, 2024 and Al-Mg) at 31–54 mm²/s. At
   0.15 it opens seven of eight, all but pure Al, where 200 W opens only AlSi10Mg. On a 200 °C plate it opens all eight
