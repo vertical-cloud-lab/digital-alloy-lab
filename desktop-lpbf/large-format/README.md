@@ -810,10 +810,11 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
   metrology sources added in this run (sections 4, 6, 8).
 - Concept CAD of the gantry bay and the rotary bed (CadQuery, STEP files) with four renders (sections 2, 9).
 - A hybrid seed-plus-DED estimate for the channel-wall nozzle (section 9.1).
-- A rerun of the timing model with local dosing's containment walls lased, for rings and nozzles (section 5).
-- Two independent reviews of this README against its sources and script outputs, with their corrections applied.
-- A 2D CFD of the traveling shroud (13 cases: skirt gap, suction against supply, a purge, jet speed, gantry speed
-  and a finer mesh), in place of `powder_gas.py`'s assumed 10-30 % entrainment (section 7.1).
+- A rerun of the timing model with local dosing's containment walls lased, for rings and nozzles (section 5), and
+  the time per layer for each set-up (`per_layer.py`, section 3.4).
+- Three independent reviews of this README against its sources and script outputs, with their corrections applied.
+- A 2D CFD of the traveling shroud (13 cases: skirt gap, suction against supply, a purge, jet speed and the two
+  together, gantry speed, and a finer mesh), in place of `powder_gas.py`'s assumed 10-30 % entrainment (section 7.1).
 - ENABLE.01.27A's full text read and mapped (section 1), and a list for an FT-1-scale demonstration (section 10).
 
 **Not done**
