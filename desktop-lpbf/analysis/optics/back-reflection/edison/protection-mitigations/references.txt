@@ -1,0 +1,43 @@
+1. (keller2017processingofhighly pages 1-2): Christian Keller. Processing of highly reflective materials. Laser Technik Journal, 14:30-33, Sep 2017. URL: https://doi.org/10.1002/latj.201700024, doi:10.1002/latj.201700024. This article has 16 citations.
+
+2. (naeem2013laserprocessingof pages 3-3): Mohammed Naeem. Laser processing of reflective materials. Laser Technik Journal, 10:18-20, Jan 2013. URL: https://doi.org/10.1002/latj.201390001, doi:10.1002/latj.201390001. This article has 70 citations.
+
+3. (hochheim2022singlefrequency336w pages 2-3): Sven Hochheim, Eike Brockmuller, Peter Wessels, Joona Koponen, Tyson Lowder, Steffen Novotny, Benno Willke, Jorg Neumann, and Dietmar Kracht. Single-frequency 336 w spliceless all-fiber amplifier based on a chirally-coupled-core fiber for the next generation of gravitational wave detectors. Journal of Lightwave Technology, 40:2136-2143, Apr 2022. URL: https://doi.org/10.1109/jlt.2021.3133814, doi:10.1109/jlt.2021.3133814. This article has 41 citations and is from a highest quality peer-reviewed journal.
+
+4. (faucher2008highpowermonolithically pages 1-4): Mathieu Faucher, Eric Villeneuve, Benoit Sevigny, Alexandre Wetter, Roger Perreault, Yannick Keith Lizé, and Nigel Holehouse. High power monolithically integrated all-fiber laser design using single-chip multimode pumps for high reliability operation. SPIE Proceedings, 6873:68731T, Feb 2008. URL: https://doi.org/10.1117/12.775087, doi:10.1117/12.775087. This article has 16 citations.
+
+5. (faucher2008highpowermonolithically pages 4-9): Mathieu Faucher, Eric Villeneuve, Benoit Sevigny, Alexandre Wetter, Roger Perreault, Yannick Keith Lizé, and Nigel Holehouse. High power monolithically integrated all-fiber laser design using single-chip multimode pumps for high reliability operation. SPIE Proceedings, 6873:68731T, Feb 2008. URL: https://doi.org/10.1117/12.775087, doi:10.1117/12.775087. This article has 16 citations.
+
+6. (richmond2018integratedpiercedetection pages 2-2): Mark Richmond. Integrated pierce detection in fiber lasers. Optik & Photonik, 15:33-35, Oct 2018. URL: https://doi.org/10.1002/latj.201800027, doi:10.1002/latj.201800027. This article has 1 citations.
+
+7. (rivera2018nextgenerationfiberlasers pages 5-8): C. Rivera, K. Kennedy, S. Hampton, E. Soukup, A. Brown, D. Dawson, W. Urbanek, M. DeVito, L. DeVito, L. Bao, J. Koponen, K. Gross, Dahv A. Kliner, B. Victor, G. Fanning, D. Balsley, R. L. Farrow, R. Hawke, M. Reynolds, A. Hodges, J. Emery, K. Almonte, M. Nelson, B. Foley, and D. M. Hemenway. Next-generation fiber lasers enabled by high-performance components. Components and Packaging for Laser Systems IV, 10513:27, Feb 2018. URL: https://doi.org/10.1117/12.2292271, doi:10.1117/12.2292271. This article has 8 citations.
+
+8. (eriksson2013guidelinesinthe pages 4-6): I. Eriksson, J. Powell, and A. Kaplan. Guidelines in the choice of parameters for hybrid laser arc welding with fiber lasers. Physics Procedia, 41:119-127, Jan 2013. URL: https://doi.org/10.1016/j.phpro.2013.03.059, doi:10.1016/j.phpro.2013.03.059. This article has 27 citations and is from a peer-reviewed journal.
+
+9. (canacoo2026laseradditivemanufacturing pages 6-8): Sampson Canacoo, Dong Hee Kang, Md Nazmus Sakib, and Jihoon Jeong. Laser additive manufacturing of copper and its alloys: challenges, process innovations, and future perspectives. International Journal of Precision Engineering and Manufacturing-Green Technology, Sep 2026. URL: https://doi.org/10.1007/s40684-026-00928-z, doi:10.1007/s40684-026-00928-z. This article has 1 citations.
+
+10. (nordet2022absorptivitymeasurementsduring pages 1-3): G. Nordet, C. Gorny, Yaasin M., J. Daligault, M. Dal, A. Effernelli, E. Blanchet, F. Coste, and P. Peyre. Absorptivity measurements during laser powder bed fusion of pure copper with a 1 kw cw green laser. Optics &amp; Laser Technology, 147:107612, Mar 2022. URL: https://doi.org/10.1016/j.optlastec.2021.107612, doi:10.1016/j.optlastec.2021.107612. This article has 75 citations and is from a peer-reviewed journal.
+
+11. (sinico2019influenceofpowder pages 2-4): M. Sinico, G. Cogo, M. Benettoni, I. Calliari, and A. Pepato. Influence of powder particle size distribution on the printability of pure copper for selective laser melting. Unknown, Jan 2019. URL: https://doi.org/10.26153/tsw/17303, doi:10.26153/tsw/17303. This article has 36 citations.
+
+12. (gargalis2021determiningprocessingbehaviour pages 7-8): Leonidas Gargalis, Jianchao Ye, Maria Strantza, Alexander Rubenchik, James W. Murray, Adam T. Clare, Ian A. Ashcroft, Richard Hague, and Manyalibo J. Matthews. Determining processing behaviour of pure cu in laser powder bed fusion using direct micro-calorimetry. Journal of Materials Processing Technology, 294:117130, Aug 2021. URL: https://doi.org/10.1016/j.jmatprotec.2021.117130, doi:10.1016/j.jmatprotec.2021.117130. This article has 69 citations and is from a domain leading peer-reviewed journal.
+
+13. (jadhav2020mechanicalandelectrical pages 1-4): Suraj Dinkar Jadhav, Jozef Vleugels, Jean‐Pierre Kruth, Jan Van Humbeeck, and Kim Vanmeensel. Mechanical and electrical properties of selective laser‐melted parts produced from surface‐oxidized copper powder. Material Design & Processing Communications, Apr 2020. URL: https://doi.org/10.1002/mdp2.94, doi:10.1002/mdp2.94. This article has 137 citations and is from a peer-reviewed journal.
+
+14. (colopi2019limitsandsolutions pages 1-7): Matteo Colopi, Ali Gökhan Demir, Leonardo Caprio, and Barbara Previtali. Limits and solutions in processing pure cu via selective laser melting using a high-power single-mode fiber laser. The International Journal of Advanced Manufacturing Technology, 104:2473-2486, Jul 2019. URL: https://doi.org/10.1007/s00170-019-04015-3, doi:10.1007/s00170-019-04015-3. This article has 189 citations.
+
+15. (colopi2019limitsandsolutions pages 7-12): Matteo Colopi, Ali Gökhan Demir, Leonardo Caprio, and Barbara Previtali. Limits and solutions in processing pure cu via selective laser melting using a high-power single-mode fiber laser. The International Journal of Advanced Manufacturing Technology, 104:2473-2486, Jul 2019. URL: https://doi.org/10.1007/s00170-019-04015-3, doi:10.1007/s00170-019-04015-3. This article has 189 citations.
+
+16. (jadhav2021laserbasedpowderbed pages 4-6): Suraj Dinkar Jadhav, Louca Raphaël Goossens, Yannis Kinds, Brecht Van Hooreweder, and Kim Vanmeensel. Laser-based powder bed fusion additive manufacturing of pure copper. Additive Manufacturing, 42:101990, Jun 2021. URL: https://doi.org/10.1016/j.addma.2021.101990, doi:10.1016/j.addma.2021.101990. This article has 302 citations and is from a highest quality peer-reviewed journal.
+
+17. (lindstrom2021defectformationand pages 7-10): Carl Tore Viktor Lindström. Defect formation and mitigation during laser powder bed fusion of copper. ArXiv, Jan 2021. URL: https://doi.org/10.5075/epfl-thesis-9050, doi:10.5075/epfl-thesis-9050. This article has 5 citations.
+
+18. (jadhav2019selectivelasermelting pages 1-12): Suraj Dinkar Jadhav and Kim Vanmeensel. Selective laser melting of copper and copper alloys: issues and remedies. Text, Jan 2019. URL: https://doi.org/10.13140/rg.2.2.23795.55848, doi:10.13140/rg.2.2.23795.55848. This article has 3 citations and is from a peer-reviewed journal.
+
+19. (sinico2019influenceofpowder pages 1-2): M. Sinico, G. Cogo, M. Benettoni, I. Calliari, and A. Pepato. Influence of powder particle size distribution on the printability of pure copper for selective laser melting. Unknown, Jan 2019. URL: https://doi.org/10.26153/tsw/17303, doi:10.26153/tsw/17303. This article has 36 citations.
+
+20. (tu2010lowspeedlaser pages 1-3): Jay Tu and Alexander Paleocrassas. Low speed laser welding of aluminium alloys using single-mode fiber lasers. ArXiv, Aug 2010. URL: https://doi.org/10.5772/9857, doi:10.5772/9857. This article has 21 citations.
+
+21. (lynch2019improvedselectivelaser pages 20-24): D Lynch. Improved selective laser melting processing of aluminium-silicon-magnesium alloys. Text, Jan 2019. URL: https://doi.org/10.17638/03043546, doi:10.17638/03043546. This article has 2 citations and is from a peer-reviewed journal.
+
+22. (jadhav2022microstructurecontroland pages 26-32): Aniket Chandrashekhar Jadhav. Microstructure control and property prediction in inductively coupled selective laser melting. Unknown, Apr 2022. URL: https://doi.org/10.7302/4254, doi:10.7302/4254. This article has 0 citations.
