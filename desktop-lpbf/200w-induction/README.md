@@ -19,7 +19,7 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   thin, and they close again if the powder absorbs 15 % instead of 20 %. Through the fast-track optics as drawn only
   about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg. Without the margin, 200 W opens all eight
   on a 25 °C plate (174 W opens seven), and that edge is where a 200 W Concept Laser M1 made 99 % dense AlSi10Mg
-  (Kempen 2011). So 200 W prints these alloys only by spending the margin that a new composition's unknown
+  (Kempen 2011). So 200 W fuses these alloys' layers only by spending the margin that a new composition's unknown
   absorptivity needs. Thinner, 20 µm layers win much of it back (at 174 W, six alloys on a 25 °C plate and all eight
   on a 200 °C plate), but a hand-spread layer varies by ±10–20 µm, as much as the layer itself, so they need FT-1's
   recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)).
@@ -232,12 +232,13 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   six at 0.15), and the 174 W the optics deliver opens seven ([`out/windows_margins.csv`](out/windows_margins.csv);
   `python models/meltpool_200w.py margins`). Published practice sits at that edge. Kempen et al. made 99 % dense
   AlSi10Mg on a 200 W Concept Laser M1 with 30 µm layers and a beam about 99 µm across at 1/e² (150 µm at 99 % of the
-  power), at 1.2–1.4 m/s and a 105 µm hatch, 126–147 mm²/s
+  power, taken as Gaussian), at 1.2–1.4 m/s and a 105 µm hatch, 126–147 mm²/s
   ([SFF 2011](https://utw10945.utweb.utexas.edu/Manuscripts/2011/2011-37-Kempen.pdf)). This model puts those sets at
   Tang sums of 1.01 and 1.11, and its own best AlSi10Mg set with no margin comes to 126 mm²/s
   ([`out/kempen_check.json`](out/kempen_check.json)). Kempen's track width is one of the 15 the model's absorptivity
-  was fitted to, so this is a consistency check, not an independent test. So 200 W does print these alloys, but only
-  by spending the margin that a new composition's unknown absorptivity needs.
+  was fitted to, so this is a consistency check, not an independent test. So 200 W can fuse layers of all eight
+  (whether they crack is a separate question, §5.1), but only by spending the margin that a new composition's unknown
+  absorptivity needs.
 - **Optics losses make it thinner still, and thinner layers win much of it back.** The windows above take all 200 W to
   the surface, as the fast-track configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's
   power reaches the powder (mirrors, f-theta lens, window and an uncoated cover slide;
