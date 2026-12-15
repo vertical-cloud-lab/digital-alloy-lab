@@ -884,7 +884,7 @@ Mean watts on each part over the T3 blanks, k 0.58 ([`out/stray.json`](out/stray
 | Peak in any 4 mm cell (W/cm²) | 1,930 | 120 | 6 | 3 | 280 |
 
 - **A polished plate's mirror beam walks over the holder, the clamp ring, the tube and the lens nose,** up to 320 W
-  on one part at one point. A blasted plate spreads its light, mostly onto the door, at 6 W/cm² at most.
+  on one part at one point. A blasted plate spreads its light, nearly half of it (116 of 251 W) onto the door, at 6 W/cm² at most.
 - **Part temperatures** ([`out/thermal.json`](out/thermal.json); all *estimates*). Inputs: absorptance 0.05–0.15 for
   bare 6061, 0.85 for black anodize, 0.5–0.9 for the box's paint; textbook steady-state upper bounds.
   - **With a blasted plate**, no aluminum part absorbs more than 3.3 W while the laser is on. A parked hot spot

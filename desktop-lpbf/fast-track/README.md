@@ -211,7 +211,7 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
     returns up to 150 W, and a melt pool scanned outward returns up to 29 W into the core and 32 W into the
     cladding;
   - the beam tube (MK-10) stays bare inside, because the cover slide's ghost focuses on it;
-  - the light the plate reflects heats the box too: another 54–95 W averaged over a layer, most of it on the door.
+  - the light the plate reflects heats the box too: another 54–95 W averaged over a layer, about half of it on the door.
     If all of it heated the box air, the air would reach 44 °C with the fan, 1 K under `ftctl`'s 45 °C hold
     (`fast_track.py` `heat()`, an upper bound; [§3.5](#35-heat));
   - **worst left** (with the V-coated slide): the melt pool, at 4.65 W into the core and 18 W into the cladding. If
