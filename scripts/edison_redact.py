@@ -33,9 +33,11 @@ from pathlib import Path
 EMAIL_MARK = "[email redacted]"
 PHONE_MARK = "[phone redacted]"
 
-# An e-mail address, optionally as a mailto: link, also written "name [at] host" or with a space
+# An e-mail address, optionally as a mailto: link, also written "name [at] host", "{a, b}@host"
+# (the braces may hold text from a neighboring column, which goes too) or with a space
 # around the @ (as PDF text extraction sometimes leaves it). The top-level domain must be all lower
-# or all upper case, so core-shell notation running into a sentence ("Ni@Pt.The") is left alone.
+# or all upper case (and short if upper case), so core-shell notation running into a sentence
+# ("Ni@Pt.The") or a heading run into an address ("...@unlv.edu.EXPERIMENTAL") is left alone.
 # A match may start right after an escaped "\n", "\r" or "\t" in text that holds JSON or a repr.
 _AN = r"(?:[^\W_]|[\ue000-\uf8ff])"  # a letter or digit, or a PDF ligature glyph ("epfl" -> "ep\ue104")
 _ANH = r"(?:[\w-]|[\ue000-\uf8ff])"
@@ -43,18 +45,21 @@ EMAIL = re.compile(
     r"""
     (?:(?<=\\[nrt])|(?<![\w.%+\\\-\ue000-\uf8ff]))
     (?:mailto:)?
-    """ + _AN + r"""(?:[\w.%+-]|[\ue000-\uf8ff])*
+    (?:\{[^{}@]{1,300}\}|""" + _AN + r"""(?:[\w.%+-]|[\ue000-\uf8ff])*)
     (?:\ ?@\ ?|\ ?[\[({]at[\])}]\ ?|\uff20)
     (?:""" + _AN + r"(?:" + _ANH + r"*" + _AN + r""")?\.)+
-    (?:[a-z]{2,24}|[A-Z]{2,24})
+    (?:[a-z]{2,24}|[A-Z]{2,6})
     (?![\w-])
     """,
     re.X,
 )
 
+# A labeled address whose domain was lost in text extraction ("E-mail: j.doe@" at the end of a line).
+EMAIL_STUB = re.compile(r"(?i)(?P<label>\b(?:e-mail|email|mail|e)\s?:\s*)(?P<addr>[\w.%+-]+@)(?=\s|$)")
+
 # Phone numbers: 7 to 15 digits in groups, with an optional +country code and "(0)" trunk prefix.
 _SEP = r"(?:\ |\.|-|/|\ -\ |\ /\ |\.\ )"
-_GROUPS = r"(?:" + _SEP + r"?\(?\d{1,5}\)?){1,6}(?:\ ?(?:ext|x)\.?\ ?\d{1,5})?"
+_GROUPS = r"(?:" + _SEP + r"?(?:\(\d{1,5}\)|\d{1,5})){1,6}(?:\ ?(?:ext|x)\.?\ ?\d{1,5})?"
 # 1) After a contact label: Tel., Telephone, Phone, Fax, Tel/Fax, Mobile, Cell, Telefon, Tél.
 LABELED_PHONE = re.compile(
     r"""
@@ -69,6 +74,12 @@ LABELED_PHONE = re.compile(
     """,
     re.X,
 )
+# 1b) "call +44 (0) 12 ...": only with a leading +.
+CALL_PHONE = re.compile(
+    r"(?i:\bcall\b(?:\s+us)?(?:\s+(?:at|on))?)\s*:?\s*(?P<num>\+\ ?\d{1,3}(?:[\ .\-]?\(\ ?\d{1,4}\ ?\))?"
+    + _GROUPS + r")(?!\d)",
+    re.X,
+)
 # 2) An international number written with a leading +, e.g. +1 801 422 1234 or +49 (0)89 289 12345.
 INTL_PHONE = re.compile(
     r"(?<![\w+])(?P<num>\+\ ?\d{1,3}(?:[\ .\-]?\(\ ?\d{1,4}\ ?\))?" + _GROUPS + r")(?!\d)", re.X
@@ -80,6 +91,9 @@ NANP_PHONE = re.compile(
     re.X,
 )
 
+# 4) A tel: link, or what is left of one in extracted text: "tel://18015550123", "(//1-801-555-0123)".
+TEL_LINK = re.compile(r"(?i)(?:\btel:(?://)?|(?<=\()//)(?P<num>\+?\d[\d\-.]{5,}\d)(?!\d)")
+
 # Digit runs inside links and DOIs are part of the link, not phone numbers.
 _LINK = re.compile(r"(?i)\b(?:https?://|www\.|doi:\s*|10\.\d{4,9}/)[^\s<>\"'\)\]]+")
 
@@ -87,10 +101,12 @@ _LINK = re.compile(r"(?i)\b(?:https?://|www\.|doi:\s*|10\.\d{4,9}/)[^\s<>\"'\)\]
 def _phone_spans(text):
     links = [m.span() for m in _LINK.finditer(text)]
     spans = []
-    for rx, lo in ((LABELED_PHONE, 7), (INTL_PHONE, 8), (NANP_PHONE, 10)):
+    for rx, lo in ((LABELED_PHONE, 7), (CALL_PHONE, 5), (INTL_PHONE, 8), (NANP_PHONE, 10), (TEL_LINK, 7)):
         for m in rx.finditer(text):
             a, b = m.span("num")
             num = m.group("num")
+            if rx is LABELED_PHONE and num.startswith("+"):
+                lo = 6  # a number cut short after its label, "Phone +49 89 80"
             if not lo <= sum(c.isdigit() for c in num) <= 15:
                 continue
             if any(x <= a and b <= y for x, y in links):
@@ -125,6 +141,15 @@ def redact_text(text, counts=None, found=None):
         return EMAIL_MARK
 
     text = EMAIL.sub(email_sub, text)
+
+    def stub_sub(m):
+        if counts is not None:
+            counts["email"] = counts.get("email", 0) + 1
+        if found is not None:
+            found.append(("email", m.group("addr"), text[max(0, m.start("addr") - 40):m.start("addr")]))
+        return m.group("label") + EMAIL_MARK
+
+    text = EMAIL_STUB.sub(stub_sub, text)
     out, last = [], 0
     for a, b in _phone_spans(text):
         if counts is not None:

@@ -12,6 +12,7 @@ REDACTED = [
     ("Corresponding author. E-mail: jane.doe@example.edu (J. Doe).", f"Corresponding author. E-mail: {E} (J. Doe)."),
     ("Tel.: +1 801 555 0123; fax: +1 801 555 0199", f"Tel.: {P}; fax: {P}"),
     ("Phone: (801) 555-0123", f"Phone: {P}"),
+    ("(Tel: +1 801 555 0123)", f"(Tel: {P})"),
     ("Tel: +86-10-6278-5555", f"Tel: {P}"),
     ("Tel.: +49 (0)89 289 12345", f"Tel.: {P}"),
     ("Tel: 010-62785555", f"Tel: {P}"),
@@ -20,7 +21,15 @@ REDACTED = [
     ("mailto:a.b@example.co.uk", E),
     ("E-mail: someone@ep.ch", f"E-mail: {E}"),  # "epfl" with the fl ligature from a PDF
     ("name [at] example.org", E),
+    ("{a.one, b.two}@example.ca This work", f"{E} This work"),
+    ("x: {a.one, b.two,   c. A column\n     d.three}@example.ca A", f"x: {E} A"),
+    ("Contact E: s.smith@\n For further information", f"Contact E: {E}\n For further information"),
+    ("GERMANY Phone +49 89 80\n", f"GERMANY Phone {P}\n"),
+    ("or call +44 (0) 12 between", f"or call {P} between"),
     ("x\\njohn@example.org", f"x\\n{E}"),
+    ("Main Phone (//8015550123), Svc. (//1-801-555-0199)", f"Main Phone (//{P}), Svc. (//{P})"),
+    ("[call](tel:+18015550123)", f"[call](tel:{P})"),
+    ("j.doe@example.edu.EXPERIMENTAL PROCEDURE", f"{E}.EXPERIMENTAL PROCEDURE"),
 ]
 KEPT = [
     "Smith J, Doe J, Lee K. Title. Acta Mater. 2020;185:1-10.",
@@ -28,6 +37,8 @@ KEPT = [
     "https://doi.org/10.1016/j.actamat.2020.01.001 and doi:10.6028/nist.sp.800-171-2020",
     "ISBN 978-0-12-345678-9, ORCID 0000-0002-1825-0097, CAS 7440-50-8, pages 123-456, 2020-01-15",
     "pH 7.0, p 0.05 0.12 0.33 0.44, T: 300 400 500 K, +12.5 MPa, +0.5 V, heated to +1 200 C",
+    "Online Research @\n Cardiff; Scholarship@UNLV. For; IIT@Polito, Torino; VITON@ C-10",
+    "We call 2020 2021 2022 the window; exponents 1.E+05 and E+12; TL +200 1000 K",
     "Ph.D. thesis, Tel Aviv University; https://medium.com/@user/post; @article{smith2020,",
     "grant N00014-20-1-2345 and DE-AC02-05CH11231; arXiv:2301.12345; https://example.com/?id=801-555-0123",
 ]
