@@ -106,9 +106,12 @@ settle:
   water, so the procedure must vent the hydrogen. Pick the method with EHS and the waste contractor.
 - **Bonding and grounding** of the housing, the bag or can, and the person.
 
-Time: 1-4 h for the change, plus passivation from hours to overnight (Edison's planning allowance, an
-estimate). With a settling trap ahead of the HEPA, and the change called by pressure drop rather than by
-the calendar, the model expects 2-8 changes a year (estimate).
+Time: Edison's planning allowance is 1-4 h for the change, plus passivation from hours to overnight (an
+estimate). NIST's filter changes on its EOS M270 took about an hour with two people
+([TN 1801](https://doi.org/10.6028/NIST.TN.1801)). The model assumes 0.5-2 h once the procedure is written
+and practiced, with the bagged element passivated away from the machine while it runs. With a settling trap
+ahead of the HEPA, and the change called by pressure drop rather than by the calendar, the model takes 2-8
+changes per 250 days of running (an estimate).
 
 ## Spares to keep
 
@@ -118,7 +121,7 @@ Prices are from [`parts.csv`](../fast-track/parts.csv) where it has the part, ot
 |---|---:|---:|---:|---|---|
 | Cover slides, Ø100 × 1 mm fused silica, JGS2 (WaferPro) | 20 | $24.50-30.00 | $490-600 | parts.csv L8bp1 | O1 |
 | Chamber window, Ø100 × 5 mm fused silica, NIR II coat (Edmund 29-606) | 1 | $905 | $905 | parts.csv L8b | O2 |
-| f-theta lens, f = 254 mm, used, only if the head's own objective has the wrong focal length | 1 | up to $540 | $0-540 | parts.csv L4 | O2 |
+| f-theta lens, f = 254 mm, used; none needed if the spare scan head comes with an f = 254 mm objective | 1 | up to $540 | $0-540 | parts.csv L4 | O2 |
 | Scan head, used (SCANLAB hurrySCAN 25) | 1 | $1,286-1,360 | $1,286-1,360 | parts.csv L3 | O3 |
 | Scan card, used (SCANLAB RTC4 PCIe) | 1 | $400 | $400 | parts.csv L5b | O3 |
 | XY2-100 cable and ±15 V supply | 1 | $60-150 | $60-150 | estimate | O3 |
