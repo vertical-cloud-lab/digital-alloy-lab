@@ -963,9 +963,10 @@ Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib: `pyt
 s cold), and its `compare400` (about 15 s), `delivered` (about 15 s), `margins` (about 17 s) and `trapp` (1 s) modes,
 `python models/induction_em.py` (about 30 s), `python models/plate_thermal.py` (about 4 min), `python
 models/fd_check.py` (about 7 min) and `python models/fd_check.py sections` (40 s), `python models/furnace_casting.py`,
-`python models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`. Rerun from an empty cache at
-the end of the session, the melt-pool, casting, cost and Kou-index outputs came back byte-identical;
-`out/induction_em.json` differs only in its recorded runtime and in the ninth significant figure (solver rounding).
+`python models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`. Every model was rerun at the
+end of the session, the melt-pool model from an empty cache. The melt-pool, casting, cost and Kou-index outputs came
+back byte-identical. The induction, plate and finite-volume outputs differ only in their recorded run times and by at
+most 2 parts in 10⁷ (solver rounding), so no number here changes.
 
 ## 8. Literature
 
