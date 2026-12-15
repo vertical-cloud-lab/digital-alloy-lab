@@ -1,0 +1,1685 @@
+{
+ "sources": {
+  "lens": "LINOS F-Theta-Ronar 4401-288-000-20, EFL 254.4 mm (datasheet 2021.12-V4), via fast-track/process/optics.py",
+  "head": "SCANLAB hurrySCAN 25: 25 mm aperture (fast-track/process/optics.py HEAD); entrance \u00d818 (CAD est., optics_t3.py) or \u00d835 H7 (as drawn, optics_v2.py)",
+  "beam": "5 mm 1/e2 collimated, M2 1.1, 1,070 nm: spot 76 um, z_R 3.88 mm (fast-track/process/optics.py)",
+  "k": "chief-ray ratio k = 0.58-0.86 (optics_t3.py R3.1); not published for the LINOS lens; measured at S2",
+  "field": "T3 plate 112 x 51 mm at (0, 8.5), lens axis at (0, -30) (cad/ft_model.py)",
+  "collimator": "f_c 35.7 mm from IPG's 130-150 mrad divergence (estimate); clear aperture \u00d810 (estimate)",
+  "R_Al": "polished Al at 1,070 nm: 0.85-0.94 (README sources); 0.90 as fast-track",
+  "T_round": "T3 window + V-coated slide 0.975 a pass (optics_t3.py 4.1) x lens 0.98 a pass (estimate)"
+ },
+ "inputs": {
+  "lam_nm": 1070.0,
+  "M2": 1.1,
+  "F_mm": 254.4,
+  "D_mm": 5.0,
+  "w0_um": 38.124458899259615,
+  "zR_mm": 3.8795449375886593,
+  "theta0_mrad": 9.827044025157232,
+  "k": [
+   0.58,
+   0.72,
+   0.86
+  ],
+  "R_mirror": 12.5,
+  "R_entrance": [
+   9.0,
+   17.5
+  ],
+  "f_c_mm": 35.71428571428571,
+  "R_coll_mm": 5.0,
+  "NA_core": 0.065,
+  "NA_clad": [
+   0.22,
+   0.46
+  ],
+  "R_Al": [
+   0.85,
+   0.9,
+   0.94
+  ],
+  "T_round": [
+   0.91,
+   0.95
+  ]
+ },
+ "on_axis_bound": [
+  {
+   "P_W": 200.0,
+   "back_to_lens_W": [
+    154.70000000000002,
+    178.6
+   ],
+   "fast_track_form_W": 171.0,
+   "share_of_P": [
+    0.7735000000000001,
+    0.893
+   ]
+  },
+  {
+   "P_W": 300.0,
+   "back_to_lens_W": [
+    232.05,
+    267.9
+   ],
+   "fast_track_form_W": 256.5,
+   "share_of_P": [
+    0.7735000000000001,
+    0.8929999999999999
+   ]
+  },
+  {
+   "P_W": 400.0,
+   "back_to_lens_W": [
+    309.40000000000003,
+    357.2
+   ],
+   "fast_track_form_W": 342.0,
+   "share_of_P": [
+    0.7735000000000001,
+    0.893
+   ]
+  },
+  {
+   "P_W": 500.0,
+   "back_to_lens_W": [
+    386.75,
+    446.5
+   ],
+   "fast_track_form_W": 427.5,
+   "share_of_P": [
+    0.7735,
+    0.893
+   ]
+  }
+ ],
+ "tilt_on_axis": [
+  {
+   "tilt_deg": 0.0,
+   "delta_mm": 0.0,
+   "on_mirrors": 342.0,
+   "past_entrance": 342.0,
+   "into_collimator": 341.88527178125736,
+   "collimator_housing": 0.11472821874266059,
+   "core": 341.88527178125736,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.0,
+   "angle_at_fiber": 0.0
+  },
+  {
+   "tilt_deg": 0.05,
+   "delta_mm": 0.44401176170735746,
+   "on_mirrors": 342.0,
+   "past_entrance": 342.0,
+   "into_collimator": 341.82174866489265,
+   "collimator_housing": 0.17825133510736535,
+   "core": 331.3805145659176,
+   "cladding": 10.441234098974995,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.0,
+   "angle_at_fiber": 0.01243232932780601
+  },
+  {
+   "tilt_deg": 0.1,
+   "delta_mm": 0.8880235234147149,
+   "on_mirrors": 342.0,
+   "past_entrance": 342.0,
+   "into_collimator": 341.5569433138361,
+   "collimator_housing": 0.4430566861638954,
+   "core": 301.45990207922415,
+   "cladding": 40.09704123461198,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.0,
+   "angle_at_fiber": 0.02486465865561202
+  },
+  {
+   "tilt_deg": 0.2,
+   "delta_mm": 1.7760470468294298,
+   "on_mirrors": 342.0,
+   "past_entrance": 342.0,
+   "into_collimator": 338.98276382086357,
+   "collimator_housing": 3.017236179136421,
+   "core": 206.461889121135,
+   "cladding": 132.52087469972858,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.0,
+   "angle_at_fiber": 0.04972931731122404
+  },
+  {
+   "tilt_deg": 0.25,
+   "delta_mm": 2.220058808536787,
+   "on_mirrors": 342.0,
+   "past_entrance": 342.0,
+   "into_collimator": 334.883399809978,
+   "collimator_housing": 7.116600190021998,
+   "core": 155.43458360967514,
+   "cladding": 179.44881620030284,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.0,
+   "angle_at_fiber": 0.06216164663903005
+  },
+  {
+   "tilt_deg": 0.3,
+   "delta_mm": 2.6640705702441445,
+   "on_mirrors": 341.9999999999987,
+   "past_entrance": 341.9999999999987,
+   "into_collimator": 326.66470988753304,
+   "collimator_housing": 15.335290112465682,
+   "core": 109.86443718445061,
+   "cladding": 216.8002727030824,
+   "head_walls": 0.0,
+   "misses_mirrors": 1.290967333034132e-12,
+   "angle_at_fiber": 0.07459397596683606
+  },
+  {
+   "tilt_deg": 0.4,
+   "delta_mm": 3.5520940936588596,
+   "on_mirrors": 341.9999999997351,
+   "past_entrance": 341.9999999997351,
+   "into_collimator": 288.44619210892614,
+   "collimator_housing": 53.55380789080896,
+   "core": 45.423570531692235,
+   "cladding": 243.0226215772339,
+   "head_walls": 0.0,
+   "misses_mirrors": 2.6491409066409233e-10,
+   "angle_at_fiber": 0.09945863462244808
+  },
+  {
+   "tilt_deg": 0.5,
+   "delta_mm": 4.440117617073574,
+   "on_mirrors": 341.9999999671068,
+   "past_entrance": 341.9999999671068,
+   "into_collimator": 213.1145818323221,
+   "collimator_housing": 128.8854181347847,
+   "core": 14.59191523793146,
+   "cladding": 198.52266659439067,
+   "head_walls": 0.0,
+   "misses_mirrors": 3.289320216204317e-08,
+   "angle_at_fiber": 0.1243232932780601
+  },
+  {
+   "tilt_deg": 0.75,
+   "delta_mm": 6.660176425610362,
+   "on_mirrors": 341.9992922556267,
+   "past_entrance": 341.9992922556267,
+   "into_collimator": 25.774127178272337,
+   "collimator_housing": 316.22516507735435,
+   "core": 0.28295673689765316,
+   "cladding": 25.49117044137468,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.000707744373329211,
+   "angle_at_fiber": 0.18648493991709017
+  },
+  {
+   "tilt_deg": 1.0,
+   "delta_mm": 8.880235234147149,
+   "on_mirrors": 341.2204066174613,
+   "past_entrance": 341.2204066174613,
+   "into_collimator": 0.2372176584915833,
+   "collimator_housing": 340.9831889589698,
+   "core": 0.0011333678131270045,
+   "cladding": 0.23608429067845632,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.7795933825386505,
+   "angle_at_fiber": 0.2486465865561202
+  },
+  {
+   "tilt_deg": 1.5,
+   "delta_mm": 13.320352851220724,
+   "on_mirrors": 82.24124799595876,
+   "past_entrance": 82.24124799595876,
+   "into_collimator": 2.8971989290304276e-09,
+   "collimator_housing": 82.24124799306156,
+   "core": 1.602514012684253e-10,
+   "cladding": 2.7369475277620017e-09,
+   "head_walls": 0.0,
+   "misses_mirrors": 259.75875200404124,
+   "angle_at_fiber": 0.37296987983418034
+  },
+  {
+   "tilt_deg": 2.0,
+   "delta_mm": 17.760470468294297,
+   "on_mirrors": 0.0036528769612777182,
+   "past_entrance": 0.0036528769612777182,
+   "into_collimator": 1.6338649465774147e-22,
+   "collimator_housing": 0.0036528769612777182,
+   "core": 1.6338649465774147e-22,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 341.99634712303873,
+   "angle_at_fiber": 0.4972931731122404
+  },
+  {
+   "tilt_deg": 2.5,
+   "delta_mm": 22.200588085367873,
+   "on_mirrors": 1.0796636713545005e-12,
+   "past_entrance": 1.0796636713545005e-12,
+   "into_collimator": 3.5499165815963303e-41,
+   "collimator_housing": 1.0796636713545005e-12,
+   "core": 3.5499165815963303e-41,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 341.9999999999989,
+   "angle_at_fiber": 0.6216164663903005
+  },
+  {
+   "tilt_deg": 3.0,
+   "delta_mm": 26.640705702441448,
+   "on_mirrors": 1.3269531640823e-27,
+   "past_entrance": 1.3269531640823e-27,
+   "into_collimator": 2.7855907040712977e-65,
+   "collimator_housing": 1.3269531640823e-27,
+   "core": 2.7855907040712977e-65,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 0.7459397596683607
+  },
+  {
+   "tilt_deg": 4.0,
+   "delta_mm": 35.520940936588595,
+   "on_mirrors": 9.758381891861164e-74,
+   "past_entrance": 9.758381891861164e-74,
+   "into_collimator": 0.0,
+   "collimator_housing": 9.758381891861164e-74,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 0.9945863462244808
+  },
+  {
+   "tilt_deg": 5.0,
+   "delta_mm": 44.401176170735745,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 1.243232932780601
+  }
+ ],
+ "tilt_thresholds_deg": {
+  "core < 100.0 W": 0.3121796769654287,
+  "core < 10.0 W": 0.5291024323470596,
+  "core < 1.0 W": 0.6800313353963259,
+  "core < 0.1 W": 0.8030789813749614,
+  "into_collimator < 100.0 W": 0.6230761085246072,
+  "into_collimator < 10.0 W": 0.8147259313258729,
+  "into_collimator < 1.0 W": 0.9374339752576634,
+  "into_collimator < 0.1 W": 1.034204888916816,
+  "past_entrance < 100.0 W": 1.4776522150603772,
+  "past_entrance < 10.0 W": 1.6674861841527016,
+  "past_entrance < 1.0 W": 1.7893510180925085,
+  "past_entrance < 0.1 W": 1.8855732393148799,
+  "on_mirrors < 100.0 W": 1.4776522150603772,
+  "on_mirrors < 10.0 W": 1.6674861841527016,
+  "on_mirrors < 1.0 W": 1.7893510180925085,
+  "on_mirrors < 0.1 W": 1.8855732393148799
+ },
+ "tilt_thresholds_deg_entr18": {
+  "past_entrance < 10.0 W": 1.2710874529251563,
+  "past_entrance < 1.0 W": 1.3931304558064483,
+  "past_entrance < 0.1 W": 1.4894746102871983
+ },
+ "level_plate": [
+  {
+   "k": 0.58,
+   "r_mm": 0.0,
+   "chief_deg": 0.0,
+   "delta_mm": 0.0,
+   "on_mirrors": 342.0,
+   "past_entrance": 342.0,
+   "into_collimator": 341.88527178125736,
+   "collimator_housing": 0.11472821874266059,
+   "core": 341.88527178125736,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.0,
+   "angle_at_fiber": 0.0
+  },
+  {
+   "k": 0.58,
+   "r_mm": 2.0,
+   "chief_deg": 0.26125434054707347,
+   "delta_mm": 2.32,
+   "on_mirrors": 341.99999999999994,
+   "past_entrance": 341.99999999999994,
+   "into_collimator": 333.47203260914847,
+   "collimator_housing": 8.527967390851444,
+   "core": 144.55018337628243,
+   "cladding": 188.92184923286604,
+   "head_walls": 0.0,
+   "misses_mirrors": 7.593925488436071e-14,
+   "angle_at_fiber": 0.06496
+  },
+  {
+   "k": 0.58,
+   "r_mm": 3.0,
+   "chief_deg": 0.3918815108206102,
+   "delta_mm": 3.4799999999999995,
+   "on_mirrors": 341.9999999998246,
+   "past_entrance": 341.9999999998246,
+   "into_collimator": 292.9251517167832,
+   "collimator_housing": 49.07484828304139,
+   "core": 49.26169183272903,
+   "cladding": 243.66345988405416,
+   "head_walls": 0.0,
+   "misses_mirrors": 1.7541967878287323e-10,
+   "angle_at_fiber": 0.09744
+  },
+  {
+   "k": 0.58,
+   "r_mm": 5.0,
+   "chief_deg": 0.6531358513676837,
+   "delta_mm": 5.8,
+   "on_mirrors": 341.9999788700683,
+   "past_entrance": 341.9999788700683,
+   "into_collimator": 76.78286043220761,
+   "collimator_housing": 265.2171184378607,
+   "core": 1.5720975347090318,
+   "cladding": 75.21076289749858,
+   "head_walls": 0.0,
+   "misses_mirrors": 2.1129931706331817e-05,
+   "angle_at_fiber": 0.16240000000000002
+  },
+  {
+   "k": 0.58,
+   "r_mm": 8.0,
+   "chief_deg": 1.0450173621882939,
+   "delta_mm": 9.28,
+   "on_mirrors": 339.982137416708,
+   "past_entrance": 339.982137416708,
+   "into_collimator": 0.07523859715978869,
+   "collimator_housing": 339.9068988195482,
+   "core": 0.0003547372217756835,
+   "cladding": 0.074883859938013,
+   "head_walls": 0.0,
+   "misses_mirrors": 2.0178625832920263,
+   "angle_at_fiber": 0.25984
+  },
+  {
+   "k": 0.58,
+   "r_mm": 10.0,
+   "chief_deg": 1.3062717027353674,
+   "delta_mm": 11.6,
+   "on_mirrors": 255.79488052061097,
+   "past_entrance": 255.79488052061097,
+   "into_collimator": 1.4224204607028414e-05,
+   "collimator_housing": 255.79486629640638,
+   "core": 1.5270020794462368e-07,
+   "cladding": 1.407150439908379e-05,
+   "head_walls": 0.0,
+   "misses_mirrors": 86.20511947938901,
+   "angle_at_fiber": 0.32480000000000003
+  },
+  {
+   "k": 0.58,
+   "r_mm": 13.0,
+   "chief_deg": 1.6981532135559774,
+   "delta_mm": 15.079999999999998,
+   "on_mirrors": 5.967851120648758,
+   "past_entrance": 5.967851120648758,
+   "into_collimator": 7.178600818513609e-14,
+   "collimator_housing": 5.967851120648687,
+   "core": 5.3977275394981215e-14,
+   "cladding": 1.7808732790154874e-14,
+   "head_walls": 0.0,
+   "misses_mirrors": 336.03214887935127,
+   "angle_at_fiber": 0.42224
+  },
+  {
+   "k": 0.58,
+   "r_mm": 16.0,
+   "chief_deg": 2.0900347243765878,
+   "delta_mm": 18.56,
+   "on_mirrors": 0.00017347031412375544,
+   "past_entrance": 0.00017347031412375544,
+   "into_collimator": 1.7922950974018032e-25,
+   "collimator_housing": 0.00017347031412375544,
+   "core": 1.7922950974018032e-25,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 341.9998265296859,
+   "angle_at_fiber": 0.51968
+  },
+  {
+   "k": 0.58,
+   "r_mm": 20.0,
+   "chief_deg": 2.612543405470735,
+   "delta_mm": 23.2,
+   "on_mirrors": 1.4095474470467407e-15,
+   "past_entrance": 1.4095474470467407e-15,
+   "into_collimator": 3.978069246288574e-46,
+   "collimator_housing": 1.4095474470467407e-15,
+   "core": 3.978069246288574e-46,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 0.6496000000000001
+  },
+  {
+   "k": 0.58,
+   "r_mm": 30.0,
+   "chief_deg": 3.9188151082061022,
+   "delta_mm": 34.8,
+   "on_mirrors": 3.5345771624737347e-69,
+   "past_entrance": 3.5345771624737347e-69,
+   "into_collimator": 0.0,
+   "collimator_housing": 3.5345771624737347e-69,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 0.9744
+  },
+  {
+   "k": 0.58,
+   "r_mm": 50.0,
+   "chief_deg": 6.531358513676836,
+   "delta_mm": 57.99999999999999,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 1.624
+  },
+  {
+   "k": 0.58,
+   "r_mm": 80.2,
+   "chief_deg": 10.476299055937647,
+   "delta_mm": 93.032,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 2.6048960000000005
+  },
+  {
+   "k": 0.72,
+   "r_mm": 0.0,
+   "chief_deg": 0.0,
+   "delta_mm": 0.0,
+   "on_mirrors": 342.0,
+   "past_entrance": 342.0,
+   "into_collimator": 341.88527178125736,
+   "collimator_housing": 0.11472821874266059,
+   "core": 341.88527178125736,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.0,
+   "angle_at_fiber": 0.0
+  },
+  {
+   "k": 0.72,
+   "r_mm": 2.0,
+   "chief_deg": 0.3243157330929188,
+   "delta_mm": 2.88,
+   "on_mirrors": 341.99999999999494,
+   "past_entrance": 341.99999999999494,
+   "into_collimator": 320.47156536954503,
+   "collimator_housing": 21.52843463044994,
+   "core": 90.71354977270224,
+   "cladding": 229.75801559684274,
+   "head_walls": 0.0,
+   "misses_mirrors": 5.049960449809987e-12,
+   "angle_at_fiber": 0.08064000000000002
+  },
+  {
+   "k": 0.72,
+   "r_mm": 3.0,
+   "chief_deg": 0.4864735996393782,
+   "delta_mm": 4.32,
+   "on_mirrors": 341.9999999823877,
+   "past_entrance": 341.9999999823877,
+   "into_collimator": 225.15840908946987,
+   "collimator_housing": 116.8415908929178,
+   "core": 17.26751062092503,
+   "cladding": 207.89089846854486,
+   "head_walls": 0.0,
+   "misses_mirrors": 1.7612325597937684e-08,
+   "angle_at_fiber": 0.12096000000000003
+  },
+  {
+   "k": 0.72,
+   "r_mm": 5.0,
+   "chief_deg": 0.8107893327322969,
+   "delta_mm": 7.199999999999999,
+   "on_mirrors": 341.99489933388134,
+   "past_entrance": 341.99489933388134,
+   "into_collimator": 10.647623670552925,
+   "collimator_housing": 331.34727566332845,
+   "core": 0.08547004947576109,
+   "cladding": 10.562153621077163,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.005100666118665664,
+   "angle_at_fiber": 0.2016
+  },
+  {
+   "k": 0.72,
+   "r_mm": 8.0,
+   "chief_deg": 1.2972629323716751,
+   "delta_mm": 11.52,
+   "on_mirrors": 262.61020302812506,
+   "past_entrance": 262.61020302812506,
+   "into_collimator": 2.0195985375184316e-05,
+   "collimator_housing": 262.6101828321397,
+   "core": 2.0528773368820044e-07,
+   "cladding": 1.9990697641496117e-05,
+   "head_walls": 0.0,
+   "misses_mirrors": 79.38979697187492,
+   "angle_at_fiber": 0.32256000000000007
+  },
+  {
+   "k": 0.72,
+   "r_mm": 10.0,
+   "chief_deg": 1.6215786654645938,
+   "delta_mm": 14.399999999999999,
+   "on_mirrors": 20.04201658979496,
+   "past_entrance": 20.04201658979496,
+   "into_collimator": 5.444593439336604e-12,
+   "collimator_housing": 20.042016589789515,
+   "core": 1.334066575595193e-12,
+   "cladding": 4.110526863741411e-12,
+   "head_walls": 0.0,
+   "misses_mirrors": 321.95798341020503,
+   "angle_at_fiber": 0.4032
+  },
+  {
+   "k": 0.72,
+   "r_mm": 13.0,
+   "chief_deg": 2.1080522651039724,
+   "delta_mm": 18.72,
+   "on_mirrors": 8.992223547650121e-05,
+   "past_entrance": 8.992223547650121e-05,
+   "into_collimator": 4.36503552844391e-26,
+   "collimator_housing": 8.992223547650121e-05,
+   "core": 4.36503552844391e-26,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 341.9999100777645,
+   "angle_at_fiber": 0.5241600000000001
+  },
+  {
+   "k": 0.72,
+   "r_mm": 16.0,
+   "chief_deg": 2.5945258647433502,
+   "delta_mm": 23.04,
+   "on_mirrors": 4.258058588536427e-15,
+   "past_entrance": 4.258058588536427e-15,
+   "into_collimator": 2.574985761911962e-45,
+   "collimator_housing": 4.258058588536427e-15,
+   "core": 2.574985761911962e-45,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 0.6451200000000001
+  },
+  {
+   "k": 0.72,
+   "r_mm": 20.0,
+   "chief_deg": 3.2431573309291877,
+   "delta_mm": 28.799999999999997,
+   "on_mirrors": 8.136129019077366e-37,
+   "past_entrance": 8.136129019077366e-37,
+   "into_collimator": 5.636885407302875e-79,
+   "collimator_housing": 8.136129019077366e-37,
+   "core": 5.636885407302875e-79,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 0.8064
+  },
+  {
+   "k": 0.72,
+   "r_mm": 30.0,
+   "chief_deg": 4.864735996393782,
+   "delta_mm": 43.199999999999996,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 1.2096
+  },
+  {
+   "k": 0.72,
+   "r_mm": 50.0,
+   "chief_deg": 8.10789332732297,
+   "delta_mm": 72.0,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 2.0160000000000005
+  },
+  {
+   "k": 0.72,
+   "r_mm": 80.2,
+   "chief_deg": 13.005060897026043,
+   "delta_mm": 115.488,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 3.2336640000000005
+  },
+  {
+   "k": 0.86,
+   "r_mm": 0.0,
+   "chief_deg": 0.0,
+   "delta_mm": 0.0,
+   "on_mirrors": 342.0,
+   "past_entrance": 342.0,
+   "into_collimator": 341.88527178125736,
+   "collimator_housing": 0.11472821874266059,
+   "core": 341.88527178125736,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.0,
+   "angle_at_fiber": 0.0
+  },
+  {
+   "k": 0.86,
+   "r_mm": 2.0,
+   "chief_deg": 0.3873771256387641,
+   "delta_mm": 3.44,
+   "on_mirrors": 341.99999999986056,
+   "past_entrance": 341.99999999986056,
+   "into_collimator": 295.2965909919343,
+   "collimator_housing": 46.70340900792627,
+   "core": 51.49242642067421,
+   "cladding": 243.8041645712601,
+   "head_walls": 0.0,
+   "misses_mirrors": 1.3942447196768626e-10,
+   "angle_at_fiber": 0.09632000000000002
+  },
+  {
+   "k": 0.86,
+   "r_mm": 3.0,
+   "chief_deg": 0.5810656884581462,
+   "delta_mm": 5.16,
+   "on_mirrors": 341.9999988413633,
+   "past_entrance": 341.9999988413633,
+   "into_collimator": 136.93417883104334,
+   "collimator_housing": 205.06582001032,
+   "core": 4.829363783098477,
+   "cladding": 132.10481504794487,
+   "head_walls": 0.0,
+   "misses_mirrors": 1.1586366506222134e-06,
+   "angle_at_fiber": 0.14448000000000003
+  },
+  {
+   "k": 0.86,
+   "r_mm": 5.0,
+   "chief_deg": 0.9684428140969104,
+   "delta_mm": 8.6,
+   "on_mirrors": 341.62142608378133,
+   "past_entrance": 341.62142608378133,
+   "into_collimator": 0.501388209812816,
+   "collimator_housing": 341.1200378739685,
+   "core": 0.002481755111310966,
+   "cladding": 0.49890645470150496,
+   "head_walls": 0.0,
+   "misses_mirrors": 0.37857391621865943,
+   "angle_at_fiber": 0.24080000000000004
+  },
+  {
+   "k": 0.86,
+   "r_mm": 8.0,
+   "chief_deg": 1.5495085025550563,
+   "delta_mm": 13.76,
+   "on_mirrors": 49.778159933477376,
+   "past_entrance": 49.778159933477376,
+   "into_collimator": 2.4556721729731694e-10,
+   "collimator_housing": 49.778159933231805,
+   "core": 2.3850754522349535e-11,
+   "cladding": 2.217164627749674e-10,
+   "head_walls": 0.0,
+   "misses_mirrors": 292.22184006652265,
+   "angle_at_fiber": 0.38528000000000007
+  },
+  {
+   "k": 0.86,
+   "r_mm": 10.0,
+   "chief_deg": 1.9368856281938207,
+   "delta_mm": 17.2,
+   "on_mirrors": 0.024494822433095753,
+   "past_entrance": 0.024494822433095753,
+   "into_collimator": 1.5251115205165053e-20,
+   "collimator_housing": 0.024494822433095753,
+   "core": 1.5251115205165053e-20,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 341.9755051775669,
+   "angle_at_fiber": 0.4816000000000001
+  },
+  {
+   "k": 0.86,
+   "r_mm": 13.0,
+   "chief_deg": 2.517951316651967,
+   "delta_mm": 22.36,
+   "on_mirrors": 3.90446914606103e-13,
+   "past_entrance": 3.90446914606103e-13,
+   "into_collimator": 6.012690871330481e-42,
+   "collimator_housing": 3.90446914606103e-13,
+   "core": 6.012690871330481e-42,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 341.9999999999996,
+   "angle_at_fiber": 0.6260800000000001
+  },
+  {
+   "k": 0.86,
+   "r_mm": 16.0,
+   "chief_deg": 3.0990170051101127,
+   "delta_mm": 27.52,
+   "on_mirrors": 3.362496874343378e-31,
+   "past_entrance": 3.362496874343378e-31,
+   "into_collimator": 1.05772919023982e-70,
+   "collimator_housing": 3.362496874343378e-31,
+   "core": 1.05772919023982e-70,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 0.7705600000000001
+  },
+  {
+   "k": 0.86,
+   "r_mm": 20.0,
+   "chief_deg": 3.8737712563876414,
+   "delta_mm": 34.4,
+   "on_mirrors": 1.0368211982273299e-66,
+   "past_entrance": 1.0368211982273299e-66,
+   "into_collimator": 0.0,
+   "collimator_housing": 1.0368211982273299e-66,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 0.9632000000000002
+  },
+  {
+   "k": 0.86,
+   "r_mm": 30.0,
+   "chief_deg": 5.810656884581462,
+   "delta_mm": 51.6,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 1.4448000000000003
+  },
+  {
+   "k": 0.86,
+   "r_mm": 50.0,
+   "chief_deg": 9.684428140969104,
+   "delta_mm": 86.0,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 2.4080000000000004
+  },
+  {
+   "k": 0.86,
+   "r_mm": 80.2,
+   "chief_deg": 15.533822738114445,
+   "delta_mm": 137.94400000000002,
+   "on_mirrors": 0.0,
+   "past_entrance": 0.0,
+   "into_collimator": 0.0,
+   "collimator_housing": 0.0,
+   "core": 0.0,
+   "cladding": 0.0,
+   "head_walls": 0.0,
+   "misses_mirrors": 342.0,
+   "angle_at_fiber": 3.862432000000001
+  }
+ ],
+ "nearest_r_mm": {
+  "k 0.58: core < 1 mW": 7.693260983887177,
+  "k 0.58: into the collimator < 0.1 W": 7.917226460246852,
+  "k 0.58: on the mirrors < 1 W": 13.698153411312212,
+  "k 0.58: on the mirrors < 0.01 W": 15.061115522342863,
+  "k 0.72: core < 1 mW": 6.197349125909114,
+  "k 0.72: into the collimator < 0.1 W": 6.377765759643297,
+  "k 0.72: on the mirrors < 1 W": 11.034623581334838,
+  "k 0.72: on the mirrors < 0.01 W": 12.132565281887306,
+  "k 0.86: core < 1 mW": 5.188478337970421,
+  "k 0.86: into the collimator < 0.1 W": 5.339524822026946,
+  "k 0.86: on the mirrors < 1 W": 9.238289509954749,
+  "k 0.86: on the mirrors < 0.01 W": 10.157496515068443
+ },
+ "tilt_cases_r16": [
+  {
+   "k": 0.58,
+   "case": "level",
+   "delta_mm": 18.56,
+   "core_W": 1.7922950974018032e-25,
+   "on_mirrors_W": 0.00017347031412375544,
+   "into_collimator_W": 1.7922950974018032e-25
+  },
+  {
+   "k": 0.58,
+   "case": "leveling error 0.1 deg toward the axis",
+   "delta_mm": 17.671976476585282,
+   "core_W": 3.388551542827925e-22,
+   "on_mirrors_W": 0.00499632884410424,
+   "into_collimator_W": 3.388551542827925e-22
+  },
+  {
+   "k": 0.58,
+   "case": "leveling error 0.5 deg toward the axis",
+   "delta_mm": 14.119882382926427,
+   "core_W": 4.789659348942953e-12,
+   "on_mirrors_W": 30.655944410455426,
+   "into_collimator_W": 2.976510268156111e-11
+  },
+  {
+   "k": 0.58,
+   "case": "3 deg head tilt about X, return pushed outward",
+   "delta_mm": 45.200705702441454,
+   "core_W": 0.0,
+   "on_mirrors_W": 0.0,
+   "into_collimator_W": 0.0
+  },
+  {
+   "k": 0.58,
+   "case": "3 deg head tilt about X, the wrong way",
+   "delta_mm": 8.080705702441449,
+   "core_W": 0.00992361501878893,
+   "on_mirrors_W": 341.912183142474,
+   "into_collimator_W": 1.776404601705052
+  },
+  {
+   "k": 0.86,
+   "case": "level",
+   "delta_mm": 27.52,
+   "core_W": 1.05772919023982e-70,
+   "on_mirrors_W": 3.362496874343378e-31,
+   "into_collimator_W": 1.05772919023982e-70
+  },
+  {
+   "k": 0.86,
+   "case": "leveling error 0.1 deg toward the axis",
+   "delta_mm": 26.631976476585283,
+   "core_W": 3.145264670231154e-65,
+   "on_mirrors_W": 1.4371049487440244e-27,
+   "into_collimator_W": 3.145264670231154e-65
+  },
+  {
+   "k": 0.86,
+   "case": "leveling error 0.5 deg toward the axis",
+   "delta_mm": 23.079882382926424,
+   "core_W": 1.6190386225901098e-45,
+   "on_mirrors_W": 3.237337132335687e-15,
+   "into_collimator_W": 1.6190386225901098e-45
+  },
+  {
+   "k": 0.86,
+   "case": "3 deg head tilt about X, return pushed outward",
+   "delta_mm": 54.16070570244145,
+   "core_W": 0.0,
+   "on_mirrors_W": 0.0,
+   "into_collimator_W": 0.0
+  },
+  {
+   "k": 0.86,
+   "case": "3 deg head tilt about X, the wrong way",
+   "delta_mm": 0.8792942975585495,
+   "core_W": 302.2049359783567,
+   "on_mirrors_W": 342.0,
+   "into_collimator_W": 341.56539206816086
+  }
+ ],
+ "tilted_ladder_plate": [
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal toward the lens axis (-y)",
+   "k": 0.58,
+   "max_core_W": 6.286974989349387e-13,
+   "at_xy": [
+    0.0,
+    64.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    76.55375201850991
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.2382573179033356,
+   "max_on_mirrors_W": 15.363072084353277
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal toward the lens axis (-y)",
+   "k": 0.72,
+   "max_core_W": 329.7408923495076,
+   "at_xy": [
+    0.0,
+    62.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    61.66830023713298
+   ],
+   "retro_on_plate": true,
+   "area_core_over_1W_pct": 0.8679373723621511,
+   "area_into_collimator_over_0p1W_pct": 1.6848196051735875,
+   "area_mirrors_over_1W_pct": 4.2545949625595645,
+   "max_on_mirrors_W": 342.0
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal toward the lens axis (-y)",
+   "k": 0.86,
+   "max_core_W": 320.4594063979328,
+   "at_xy": [
+    0.0,
+    52.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    51.62927461713459
+   ],
+   "retro_on_plate": true,
+   "area_core_over_1W_pct": 0.6637168141592921,
+   "area_into_collimator_over_0p1W_pct": 1.531654186521443,
+   "area_mirrors_over_1W_pct": 4.560925799863853,
+   "max_on_mirrors_W": 342.0
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal away from the axis (+y)",
+   "k": 0.58,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    -76.55375201850991
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal away from the axis (+y)",
+   "k": 0.72,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    -61.66830023713298
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal away from the axis (+y)",
+   "k": 0.86,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    -51.62927461713459
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal along +x",
+   "k": 0.58,
+   "max_core_W": 4.1114458046994383e-75,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -76.55375201850991,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 3.5534138333724827e-34
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal along +x",
+   "k": 0.72,
+   "max_core_W": 4.763817324515729e-33,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -61.66830023713298,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 3.09912127037737e-08
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal along +x",
+   "k": 0.86,
+   "max_core_W": 5.4310536445467026e-42,
+   "at_xy": [
+    -52.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -51.62927461713459,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 3.682679941904516e-13
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal along -x",
+   "k": 0.58,
+   "max_core_W": 4.1114458046994383e-75,
+   "at_xy": [
+    56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    76.55375201850991,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 3.5534138333724827e-34
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal along -x",
+   "k": 0.72,
+   "max_core_W": 4.763817324515729e-33,
+   "at_xy": [
+    56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    61.66830023713298,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 3.09912127037737e-08
+  },
+  {
+   "tilt_deg": 10.0,
+   "orientation": "normal along -x",
+   "k": 0.86,
+   "max_core_W": 5.4310536445467026e-42,
+   "at_xy": [
+    52.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    51.62927461713459,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 3.682679941904516e-13
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal toward the lens axis (-y)",
+   "k": 0.58,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    114.83062802776485
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal toward the lens axis (-y)",
+   "k": 0.72,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    92.50245035569945
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal toward the lens axis (-y)",
+   "k": 0.86,
+   "max_core_W": 9.732368411314445e-46,
+   "at_xy": [
+    0.0,
+    64.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    77.44391192570187
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 2.395699673318818e-15
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal away from the axis (+y)",
+   "k": 0.58,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    -114.83062802776485
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal away from the axis (+y)",
+   "k": 0.72,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    -92.50245035569945
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal away from the axis (+y)",
+   "k": 0.86,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -0.0,
+    -77.44391192570187
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal along +x",
+   "k": 0.58,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -114.83062802776485,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal along +x",
+   "k": 0.72,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -92.50245035569945,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal along +x",
+   "k": 0.86,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    -77.44391192570187,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal along -x",
+   "k": 0.58,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    114.83062802776485,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal along -x",
+   "k": 0.72,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    92.50245035569945,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  },
+  {
+   "tilt_deg": 15.0,
+   "orientation": "normal along -x",
+   "k": 0.86,
+   "max_core_W": 0.0,
+   "at_xy": [
+    -56.0,
+    13.0
+   ],
+   "retro_point_xy": [
+    77.44391192570187,
+    -0.0
+   ],
+   "retro_on_plate": false,
+   "area_core_over_1W_pct": 0.0,
+   "area_into_collimator_over_0p1W_pct": 0.0,
+   "area_mirrors_over_1W_pct": 0.0,
+   "max_on_mirrors_W": 0.0
+  }
+ ],
+ "specular_share_vs_rq": [
+  {
+   "rq_um": 0.01,
+   "specular_share": 0.9863018931805556
+  },
+  {
+   "rq_um": 0.02,
+   "specular_share": 0.9463231555642954
+  },
+  {
+   "rq_um": 0.05,
+   "specular_share": 0.7083479943033614
+  },
+  {
+   "rq_um": 0.1,
+   "specular_share": 0.2517599676645611
+  },
+  {
+   "rq_um": 0.2,
+   "specular_share": 0.004017414997422622
+  },
+  {
+   "rq_um": 0.4,
+   "specular_share": 2.6048743902367507e-10
+  },
+  {
+   "rq_um": 0.8,
+   "specular_share": 4.6041254028862264e-39
+  },
+  {
+   "rq_um": 1.6,
+   "specular_share": 4.493539628792507e-154
+  },
+  {
+   "rq_um": 3.2,
+   "specular_share": 0.0
+  }
+ ],
+ "diffuse": [
+  {
+   "surface": "bead-blasted plate, R_d 0.7 (estimate)",
+   "P_W": 300.0,
+   "core_W": 0.0192658734573395,
+   "into_collimator_W": 0.0770535715633328,
+   "on_mirrors_W": 0.48125935270455916
+  },
+  {
+   "surface": "bead-blasted plate, R_d 0.7 (estimate)",
+   "P_W": 400.0,
+   "core_W": 0.025687831276452668,
+   "into_collimator_W": 0.10273809541777706,
+   "on_mirrors_W": 0.6416791369394123
+  },
+  {
+   "surface": "bead-blasted plate, R_d 0.7 (estimate)",
+   "P_W": 500.0,
+   "core_W": 0.03210978909556583,
+   "into_collimator_W": 0.12842261927222132,
+   "on_mirrors_W": 0.8020989211742653
+  },
+  {
+   "surface": "powder bed, R_d 0.5 (1 - A, A ~ 0.5)",
+   "P_W": 300.0,
+   "core_W": 0.013761338183813927,
+   "into_collimator_W": 0.05503826540238057,
+   "on_mirrors_W": 0.3437566805032566
+  },
+  {
+   "surface": "powder bed, R_d 0.5 (1 - A, A ~ 0.5)",
+   "P_W": 400.0,
+   "core_W": 0.018348450911751905,
+   "into_collimator_W": 0.07338435386984075,
+   "on_mirrors_W": 0.45834224067100876
+  },
+  {
+   "surface": "powder bed, R_d 0.5 (1 - A, A ~ 0.5)",
+   "P_W": 500.0,
+   "core_W": 0.022935563639689883,
+   "into_collimator_W": 0.09173044233730095,
+   "on_mirrors_W": 0.5729278008387609
+  },
+  {
+   "surface": "black-anodized plate, R_d 0.2 (estimate)",
+   "P_W": 300.0,
+   "core_W": 0.005504535273525572,
+   "into_collimator_W": 0.02201530616095223,
+   "on_mirrors_W": 0.13750267220130263
+  },
+  {
+   "surface": "black-anodized plate, R_d 0.2 (estimate)",
+   "P_W": 400.0,
+   "core_W": 0.007339380364700762,
+   "into_collimator_W": 0.029353741547936303,
+   "on_mirrors_W": 0.18333689626840352
+  },
+  {
+   "surface": "black-anodized plate, R_d 0.2 (estimate)",
+   "P_W": 500.0,
+   "core_W": 0.009174225455875953,
+   "into_collimator_W": 0.03669217693492038,
+   "on_mirrors_W": 0.22917112033550438
+  }
+ ],
+ "melt_pool": [
+  {
+   "Rc_mm": 0.1,
+   "core_factor": 0.0006639723146970284,
+   "w_ret_mm": 193.99335634738753,
+   "on_axis": {
+    "delta_mm": 0.0,
+    "on_mirrors": 2.828137475326213,
+    "past_entrance": 2.828137475326213,
+    "into_collimator": 0.4540816220844118,
+    "collimator_housing": 2.374055853241801,
+    "core": 0.22707853162638372,
+    "cladding": 0.22700309045802805,
+    "head_walls": 0.0,
+    "misses_mirrors": 339.1718625246738,
+    "angle_at_fiber": 0.0
+   },
+   "at_16mm_k058": {
+    "delta_mm": 18.56,
+    "on_mirrors": 2.77704515818108,
+    "past_entrance": 2.77704515818108,
+    "into_collimator": 0.44584989347917386,
+    "collimator_housing": 2.331195264701906,
+    "core": 2.628443794191792e-25,
+    "cladding": 0.44584989347917386,
+    "head_walls": 0.0,
+    "misses_mirrors": 339.22295484181893,
+    "angle_at_fiber": 0.51968
+   }
+  },
+  {
+   "Rc_mm": 0.3,
+   "core_factor": 0.005944176682267707,
+   "w_ret_mm": 64.70739465464214,
+   "on_axis": {
+    "delta_mm": 0.0,
+    "on_mirrors": 24.59587758677907,
+    "past_entrance": 24.59587758677907,
+    "into_collimator": 4.059735875299784,
+    "collimator_housing": 20.53614171147929,
+    "core": 2.032908425335556,
+    "cladding": 2.026827449964227,
+    "head_walls": 0.0,
+    "misses_mirrors": 317.40412241322093,
+    "angle_at_fiber": 0.0
+   },
+   "at_16mm_k058": {
+    "delta_mm": 18.56,
+    "on_mirrors": 20.991009790808526,
+    "past_entrance": 20.991009790808526,
+    "into_collimator": 3.4471773716484115,
+    "collimator_housing": 17.543832419160115,
+    "core": 2.353100267322943e-24,
+    "cladding": 3.4471773716484115,
+    "head_walls": 0.0,
+    "misses_mirrors": 321.0089902091915,
+    "angle_at_fiber": 0.51968
+   }
+  },
+  {
+   "Rc_mm": 1.0,
+   "core_factor": 0.06230192301809891,
+   "w_ret_mm": 19.55816256884181,
+   "on_axis": {
+    "delta_mm": 0.0,
+    "on_mirrors": 190.91181554810402,
+    "past_entrance": 190.91181554810402,
+    "into_collimator": 41.9049654791387,
+    "collimator_housing": 149.00685006896532,
+    "core": 21.307257672189827,
+    "cladding": 20.597707806948875,
+    "head_walls": 0.0,
+    "misses_mirrors": 151.08818445189598,
+    "angle_at_fiber": 0.0
+   },
+   "at_16mm_k058": {
+    "delta_mm": 18.56,
+    "on_mirrors": 56.73805634512521,
+    "past_entrance": 56.73805634512521,
+    "into_collimator": 7.747737570527505,
+    "collimator_housing": 48.9903187745977,
+    "core": 2.466324262297886e-23,
+    "cladding": 7.747737570527505,
+    "head_walls": 0.0,
+    "misses_mirrors": 285.2619436548748,
+    "angle_at_fiber": 0.51968
+   }
+  },
+  {
+   "Rc_mm": 3.0,
+   "core_factor": 0.3742068541847728,
+   "w_ret_mm": 6.9323855367338085,
+   "on_axis": {
+    "delta_mm": 0.0,
+    "on_mirrors": 341.48714023497956,
+    "past_entrance": 341.48714023497956,
+    "into_collimator": 221.1680707283598,
+    "collimator_housing": 120.31906950661975,
+    "core": 127.97874413119229,
+    "cladding": 93.18932659716751,
+    "head_walls": 0.0,
+    "misses_mirrors": 0.5128597650204487,
+    "angle_at_fiber": 0.0
+   },
+   "at_16mm_k058": {
+    "delta_mm": 18.56,
+    "on_mirrors": 10.695232161426063,
+    "past_entrance": 10.695232161426063,
+    "into_collimator": 0.007569606997045963,
+    "collimator_housing": 10.687662554429018,
+    "core": 1.4813594811928396e-22,
+    "cladding": 0.007569606997045963,
+    "head_walls": 0.0,
+    "misses_mirrors": 331.3047678385739,
+    "angle_at_fiber": 0.51968
+   }
+  },
+  {
+   "Rc_mm": 10.0,
+   "core_factor": 0.869180745319942,
+   "w_ret_mm": 3.164287792014571,
+   "on_axis": {
+    "delta_mm": 0.0,
+    "on_mirrors": 341.99999999999045,
+    "past_entrance": 341.99999999999045,
+    "into_collimator": 339.6809415187016,
+    "collimator_housing": 2.319058481288876,
+    "core": 297.2598148994202,
+    "cladding": 42.42112661928141,
+    "head_walls": 0.0,
+    "misses_mirrors": 9.530376487987269e-12,
+    "angle_at_fiber": 0.0
+   },
+   "at_16mm_k058": {
+    "delta_mm": 18.56,
+    "on_mirrors": 0.01771989967108763,
+    "past_entrance": 0.01771989967108763,
+    "into_collimator": 8.997690672649145e-16,
+    "collimator_housing": 0.017719899671086732,
+    "core": 3.4407951739820077e-22,
+    "cladding": 8.99768723185397e-16,
+    "head_walls": 0.0,
+    "misses_mirrors": 341.9822801003289,
+    "angle_at_fiber": 0.51968
+   }
+  }
+ ],
+ "fiber_end": {
+  "max_angle_through_collimator_rad": 0.14,
+  "NA_core": 0.065,
+  "NA_clad": [
+   0.22,
+   0.46
+  ],
+  "note": "R_coll / f_c = 0.14 rad: everything that passes a \u00d810 collimator lands on the fiber end inside the cladding's acceptance (0.22-0.46) but, beyond delta ~ 1.5 w, outside the core mode"
+ }
+}
