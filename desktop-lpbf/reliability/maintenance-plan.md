@@ -1,0 +1,143 @@
+# FT-1 maintenance plan and spares (first year)
+
+For FT-1 as drawn in [`../fast-track/`](../fast-track/README.md), with the changes in
+[`causes.csv`](causes.csv). Each check names the cause it guards against (the ids in `causes.csv`). The
+times are estimates for one trained person. Checks marked *ftctl* are meant to run in the supervisor,
+so the operator only reads the result. Most of them are changes still to be written
+([`control/`](../fast-track/control/README.md) has the faults they hook into).
+
+## Every build
+
+**Before**
+
+| Check | Cause | Time |
+|---|---|---|
+| Fit a clean cover slide under the window. The lid is open anyway, and the flow purge takes 3-5 min. Clean the old slide with isopropanol and lens tissue, look at it against a light, and scrap it if it is pitted or has burned-in spots | O1, O2 | 5 min |
+| Look at the blade's silicone cord along its length; cut a new one from stock at any nick | R1, R2 | 2 min |
+| Vacuum the gap around the plate, then run the piston through its full stroke and read the stage's current (*ftctl*) | P1 | 5 min |
+| Powder: a dried lot, sealed until now, with its time in air logged; dose calibrated for this lot (`commission.dose_calibration`) | H1, H2 | 5 min (the drying is overnight, ahead of time) |
+| Argon: the manifold's pressure transducers show the build's argon plus 30 %, with a full cylinder standing by (*ftctl*) | G5 | 1 min |
+| Cooling: flow and supply temperature in range (*ftctl*) | C1 | 1 min |
+| Arm: *ftctl* reads every contact in the interlock chain and names any that is open | L3 | automatic |
+| Purge: close the vent at +10 mbar and watch the box pressure for 60 s (pressure decay); then purge to the O₂ target, and *ftctl* checks that the trace and percent-range sensors agree | G4, G3 | 6-8 min, mostly waiting |
+
+**During** (*ftctl* stops or pauses the build and logs the reason): O₂ in the box; window-ring temperature,
+trended per layer, not only against the 55/65 °C limits; box air; the recoater stage's position error and
+current on every stroke; the piston's current; cooling flow; and a layer-camera frame after each spread,
+checked for bumps (curl) and bare patches (short feeds).
+
+**After**
+
+| Check | Cause | Time |
+|---|---|---|
+| Cool under argon; log the HEPA's pressure drop | G1 | automatic |
+| Recover and sieve the powder in the glovebox or with a respirator and nitrile gloves; ground the containers; never clear powder with compressed air | H1, X2 | 20-40 min |
+| Wipe the box down wet; collected fines go in a labeled, closed metal container | X2 | 15 min |
+| Write anything unusual in the build log, with the time lost and why | all | 2 min |
+
+## Weekly, or every 10 builds
+
+| Check | Cause | Time |
+|---|---|---|
+| Inspect the window's top face, the door gasket and the rod's O-ring gland; clean | O2, G4 | 15 min |
+| Check the fiber's route (no bend tighter than 200 mm), its connector cap, and the coolant level and strainer | L2, C1 | 10 min |
+| Trace analyzer: zero check on dry argon; the room O₂ monitor's self-test | G3 | 10 min |
+| Plot the HEPA's pressure drop against builds; plan the change before it reaches the limit | G1 | 5 min |
+| Count the spares against the list below; reorder anything used | all | 5 min |
+| If software changed: a fresh disk image of the PC and the Pi's SD card | S1, S2 | 15 min |
+
+## Monthly
+
+| Check | Cause | Time |
+|---|---|---|
+| Laser power into the calorimetric dump (parts.csv L9) at three settings, against the log | L1 | 30 min |
+| Focus ladder and a scanner grid on a witness plate (the correXion check) | O1, O3 | 30 min |
+| Bump-test the room O₂ monitor with its kit (parts.csv S23) | G3, X2 | 10 min |
+| Test each interlock switch and the E-stop with the laser disarmed, guide laser only | L3 | 15 min |
+| A slow leak test: hold the closed box at +10 mbar for 10 min and log the decay | G4 | 15 min, mostly waiting |
+| Heater leads: strain relief and insulation; check each thermocouple against a reference | P2 | 15 min |
+
+## Every six months, and at a year
+
+- A span check of the trace analyzer against a certified low-O₂ gas; replace the cell if it is slow or off (G3).
+- The chiller's coolant and filter, to its maker's schedule (C1).
+- At a year: go through the build log and put the real event counts and times into
+  [`model-inputs.csv`](model-inputs.csv) in place of the estimates, then rerun
+  [`availability_model.py`](availability_model.py).
+
+## Filter change (when the pressure drop reaches its limit)
+
+The HEPA holds aluminum condensate: fine, oxide-poor particles that can ignite when they meet air. The
+change needs a written procedure agreed with EHS before the first aluminum build, as the design already
+says ([`analysis/argon/`](../fast-track/analysis/argon/README.md) §3.6 and §8). What the procedure has to
+settle:
+
+- **Two people, PPE, no ignition sources,** a Class D extinguisher or dry sand to hand, the work area
+  cleared of other combustibles.
+- **Bag-out under argon:** the element leaves its housing into a bag or sealed can without being opened
+  in air (the design plans this; US20230150204A1 uses sealed canisters under argon).
+- **Passivation or disposal:** slow, controlled oxidation, or immersion. Water on aluminum gives off
+  hydrogen. In the 2023 Shanghai LPBF explosion, water on aluminum filter residue was followed by a second
+  blast ([Dust Safety Science](https://dustsafetyscience.com/?p=16940)). EP2992942B1 floods its filter with
+  water, so the procedure must vent the hydrogen. Pick the method with EHS and the waste contractor.
+- **Bonding and grounding** of the housing, the bag or can, and the person.
+
+Time: 1-4 h for the change, plus passivation from hours to overnight (Edison's planning allowance, an
+estimate). With a settling trap ahead of the HEPA, and the change called by pressure drop rather than by
+the calendar, the model expects 2-8 changes a year (estimate).
+
+## Spares to keep
+
+Prices are from [`parts.csv`](../fast-track/parts.csv) where it has the part, otherwise estimates.
+
+| Spare | Qty | Each | Total | Source | Causes |
+|---|---:|---:|---:|---|---|
+| Cover slides, Ø100 × 1 mm fused silica, JGS2 (WaferPro) | 20 | $24.50-30.00 | $490-600 | parts.csv L8bp1 | O1 |
+| Chamber window, Ø100 × 5 mm fused silica, NIR II coat (Edmund 29-606) | 1 | $905 | $905 | parts.csv L8b | O2 |
+| f-theta lens, f = 254 mm, used | 1 | up to $540 | $300-540 | parts.csv L4 | O2 |
+| Scan head, used (SCANLAB hurrySCAN 25) | 1 | $1,500 | $1,500 | parts.csv L3 | O3 |
+| Scan card, used (SCANLAB RTC4 PCIe) | 1 | $400 | $400 | parts.csv L5b | O3 |
+| XY2-100 cable and ±15 V supply | 1 | $60-150 | $60-150 | estimate | O3 |
+| Single-mode fiber laser, 200-500 W, used, tested on arrival | 1 | $1,500-5,000 | $1,500-5,000 | parts.csv L1b, L1d, L1g, L1h | L1, L2 |
+| Tongue switch with key (Omron D4NS-2CF + D4DS-K1) | 1 | $111 | $111 | parts.csv S5 | L3 |
+| Safety relay (Omron G9SE-201) | 1 | $200-300 | $200-300 | estimate | L3 |
+| HEPA elements | 2 | $50-150 | $100-300 | estimate (parts.csv G4 is housing and element) | G1 |
+| Box fan (ebm-papst 4414 F) | 1 | $54-75 | $54-75 | parts.csv E7 | G2 |
+| Trace-analyzer cell | 1 | $300-600 | $300-600 | estimate | G3 |
+| Door gasket, O-rings, fittings | 1 set | $50-150 | $50-150 | estimate | G4 |
+| Silicone cord, 3 mm | 1 length | $20-50 | $20-50 | estimate | R1 |
+| Plate and well block, made with the first batch; fiberglass rope | 1 | $220-540 | $220-540 | estimate | P1 |
+| Cartridge heaters, 24 V 50 W (LulzBot KT-CP0013) | 2 | $20-30 | $40-60 | parts.csv H1 | P2 |
+| Thermocouples, type K | 2 | $15-30 | $30-60 | estimate | P2 |
+| Hopper and blade clamp, made | 1 | $80-200 | $80-200 | parts.csv M3 | H2 |
+| Sieve screen | 1 | $50-150 | $50-150 | estimate | H1 |
+| Raspberry Pi 5 with SD card | 1 | $100-140 | $100-140 | parts.csv C2 | S1 |
+| SSD for the PC's disk image | 1 | $50-100 | $50-100 | estimate | S1, S2 |
+| **Total** | | | **$6,000-12,000** | | |
+
+Without the second laser, scan head and card, the spares come to $3,000-5,000. Those three are worth
+buying once the first set is proven, because each is a used part with a long or uncertain replacement time
+(see the ranking in [`README.md`](README.md)).
+
+Consumables, not counted above: argon (two or three size-300 cylinders per three-bar build once-through,
+parts.csv G2b), isopropanol and lens tissue, nitrile gloves, respirator cartridges, and bags or cans for
+filter waste.
+
+## One-time changes that are not spares
+
+These are in `causes.csv` with the spares. With them, all the changes come to $9,000-24,500.
+
+| Change | Cost | Causes |
+|---|---:|---|
+| UPS on the PC, Pi, stages, O₂ and heater control (the Eaton 5PX1500RTG2 drawn for PR 266's machine), and pause-and-resume in ftctl | $1,000-2,500 | F1 |
+| Pressure transducers on the argon manifold, a pre-build gas check, an automatic changeover | $300-2,500 | G5 |
+| Pressure-drop gauge across the HEPA and a settling trap ahead of it | $175-400 | G1 |
+| Box-pressure transmitter for the pressure-decay check | $100-250 | G4 |
+| Cooling flow switch and supply and return temperatures; a spare pump or a second used chiller | $200-2,500 | C1 |
+| Breakaway blade mount, a cover over the recoater stage, a low stall-current limit | $150-450 | R3 |
+| Certified low-O₂ span gas | $150-300 | G3 |
+| Fiber tray holding a 200 mm bend | $50-100 | L2 |
+| Room temperature and humidity logger; sealed jars and desiccant for dried lots | $150-450 | F2, H1 |
+| Dust hazard analysis, procedures and an incident plan, agreed with EHS and the laser safety officer | staff time | X2 |
+| Three trained operators and checklists in ftctl's arming sequence | 20-40 person-hours | X1 |
+| The checks above scripted in ftctl | software | X3, S1 |
