@@ -1,0 +1,15 @@
+We are estimating the first-year availability of a small university-built laser powder bed fusion (LPBF) machine for aluminum alloys. It uses a used 400 W single-mode CW fiber laser (IPG YLR-400-SM class), a used 2003 SCANLAB hurrySCAN 25 galvo head driven by a used RTC4 scan card over XY2-100, an f-theta lens, a fused-silica window with a 1 mm fused-silica cover slide, a trace-oxygen analyzer plus two percent-range O2 monitors, an argon flow-purged stainless box with a HEPA filter on the exhaust, Zaber motorized linear stages for the recoater and the build piston, a small recirculating chiller for the laser, Omron tongue interlock switches with a safety relay, and a Python supervisor on a Windows PC with a Raspberry Pi for I/O.
+
+For each component below, find published reliability numbers with citations: MTBF or failure rate, lifetime, typical failure modes, calibration or replacement intervals, and repair or replacement turnaround. Say for each number whether it is a vendor claim, a standard's default value, or an independent field or test measurement, and say where no data exist.
+
+1. Single-mode and multimode CW fiber lasers (100 W to 1 kW class) in industrial use: field MTBF or annual failure rates, pump-diode lifetime and failure modes, effect of back reflection, repair turnaround at the maker, and any data on used or refurbished lasers.
+2. Galvanometer scanners and scan cards (SCANLAB and others): MTBF, galvo motor, bearing and position-detector failures, thermal drift, recalibration intervals, and end-of-support status of old products such as the RTC4 card.
+3. Trace and percent-range oxygen sensors in inert-gas service: electrochemical or galvanic (micro-fuel) cells, zirconia and paramagnetic sensors; cell life in argon or nitrogen, drift rates, calibration intervals, and failure modes.
+4. Safety interlock switches and safety relays: B10d, MTTFd and PFHd values from ISO 13849 data (for example Omron D4NS and G9SE), and field failure modes such as misalignment or contact wear.
+5. Small recirculating chillers for lasers: MTBF, pump and compressor failures, coolant maintenance intervals.
+6. Motorized linear stages in dusty or powder-laden environments: lifetime ratings, failure modes (lead screw, bearings, encoder), and any data on metal powder ingress.
+7. HEPA and cartridge filters on metal-powder or metal-fume exhaust: pressure-drop rise, loading capacity, and change intervals, ideally for aluminum condensate or welding fume.
+8. Protective windows and cover slides in laser welding and cutting heads, which are routine consumables: typical change intervals, failure modes (spatter pitting, thermal lensing, cracking), and how contamination is detected.
+9. Industrial PCs, SD cards and SSDs in control systems: failure rates, SD-card wear-out in Raspberry Pi controllers, and mitigations.
+
+Give numbers with the machine or component, the year and the source. Prefer peer-reviewed papers, standards, government or lab reports, and manufacturer datasheets; label vendor claims as such.

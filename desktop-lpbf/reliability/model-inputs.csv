@@ -1,0 +1,109 @@
+cause_id,scenario,rate_lo,rate_hi,kills_build,fix_h_lo,fix_h_hi,p_service,service_d_lo,service_d_hi,p_parts,parts_d_lo,parts_d_hi,vendor_tech,planned,calendar,basis
+O1,commercial,2,10,0.2,0.5,2,0.02,2,10,0.05,2,10,0,0,0,estimate; makers ask for a window wipe every build [MAM19]; condensate shifts focus by up to 8.3 mm within 1 s [ILT-SPW]; cleaning 15-60 min [ED-FM]
+O1,ours,10,60,0.3,0.3,1,0,2,10,0.08,2,7,0,0,0,estimate; plume reaches the lid at 200 C and the slide may foul faster [FT-R3]; WINDOW_HOT trips; a sooted slide shifts focus 1.2-2.3 mm [FT-PROC]
+O1,ours_changed,5,30,0.1,0.2,0.5,0,2,10,0.01,2,5,0,0,0,estimate; slide swapped at every turnaround from a stock of 20; window-ring temperature trended per layer
+O2,commercial,0.1,0.5,0.5,2,6,0.6,2,10,0.6,5,30,1,0,0,estimate; burn-in on protective glass is irreversible [DMG25]; worn windows lose up to 5.66 % transmissivity and 56.4 % peak intensity [ILT-SPW]
+O2,ours,0.3,1.5,0.5,2,6,0,2,10,0.9,3,15,0,0,0,"estimate; used lens, sooted slide can crack under a parked beam [FT-PROC]; no spare window or lens"
+O2,ours_changed,0.2,1.0,0.5,2,4,0,2,10,0.1,3,15,0,0,0,estimate; spare window (Edmund 29-606) and a used f-theta on the shelf
+O3,commercial,0.1,0.5,0.5,4,16,0.9,2,10,0.7,10,40,1,0,0,estimate; scanners drift and need field calibration [NASA3717][KCNSC22]; repair by the maker
+O3,ours,0.3,1.5,0.5,4,16,0,2,10,0.9,5,30,0,0,0,estimate; 2003 hurrySCAN 25 and RTC4 bought used and untested [FT-3.2]
+O3,ours_changed,0.3,1.5,0.5,4,12,0,2,10,0.15,3,15,0,0,0,"estimate; spare used head, RTC4 and XY2-100 cable on the shelf; Teensy XY2-100 driver as the last resort"
+L1,commercial,0.04,0.25,0.8,4,16,1.0,2,10,1.0,10,60,1,0,0,"IPG predicts pump-diode MTBF > 100,000 h [IPG] (vendor claim); the rest is an estimate; on NIST's EOS M270, all maintenance of the laser was left to EOS's service technician [NIST-TN1801]"
+L1,ours,0.15,0.8,0.8,4,16,0,2,10,1.0,10,60,0,0,0,"estimate; used laser of unknown hours, no warranty past the return window [FT-3.2]"
+L1,ours_changed,0.15,0.8,0.8,4,12,0,2,10,0.2,10,40,0,0,0,"estimate; a second used laser (L1b-class, $1,300-5,000 in parts.csv) on the shelf"
+L2,commercial,0.02,0.15,0.8,4,16,1.0,2,10,0.9,10,60,1,0,0,estimate
+L2,ours,0.05,0.4,0.8,4,16,0,2,10,1.0,10,60,0,0,0,"estimate; up to 342 W back into the fiber at the plate center, design moves the head 30 mm off axis [FT-PROC]"
+L2,ours_changed,0.03,0.2,0.8,4,12,0,2,10,0.2,10,40,0,0,0,"estimate; ask IPG whether the unit has back-reflection protection, watch STA bit 3, spare laser"
+L3,commercial,1,4,0.3,1,4,0.3,2,10,0.2,2,10,1,0,0,estimate
+L3,ours,3,15,0.3,0.5,3,0,2,10,0.2,1,3,0,0,0,"estimate; new wiring, tongue switches on a sprung lid, four thermostats [FT-3.7]; trips come from alignment and wiring, since switch wear is negligible at a few thousand openings a year (ISO 13849-1 default B10d 2,000,000 cycles) [ED-CR]"
+L3,ours_changed,2,8,0.1,0.5,2,0,2,10,0.03,1,3,0,0,0,"estimate; chain self-test at arm, spare switches and relay; ftctl holds the build (argon on, plate hot) and resumes it once the fault is cleared [NASA20][MOSER24]"
+G1,commercial,4,24,0.1,1,6,0.05,2,10,0.05,3,15,0,0,0,"NIST's EOS M270 (steel and CoCr) needed two filter changes in about 270 h of use, each about 60 min with two people [NIST-TN1801]; PADT recommends a filter change after each reactive-alloy build on its Mlab [PADT17]; clogged filters stop builds [MAM19]; change 1-4 h plus passivation [ED-FM]; the count a year is an estimate"
+G1,ours,2,12,0.1,1,4,0,2,10,0.3,1,5,0,0,0,"estimate; HEPA on the once-through exhaust, no pressure-drop reading, change procedure not written yet [FT-ARGON]"
+G1,ours_changed,2,8,0.1,0.5,2,0,2,10,0.02,1,5,0,0,0,"estimate; pressure-drop gauge sets the change, settling trap ahead, two spare elements, written bag-out"
+G2,commercial,0.05,0.3,0.8,4,12,0.9,2,10,0.8,5,30,1,0,0,estimate
+G2,ours,0.1,0.5,0.3,0.3,1,0,2,10,0.5,1,3,0,0,0,estimate; once-through gas has no blower; the box fan keeps the stages under 50 C [FT-3.5]
+G2,ours_changed,0.1,0.5,0.3,0.3,1,0,2,10,0.02,1,3,0,0,0,estimate; spare fan
+G3,commercial,0.5,3,0.5,1,4,0.2,2,10,0.3,5,20,1,0,0,estimate; a 50 ppm change on a lambda probe matched 700 ppm on an electrochemical cell [PAUZON21]; check 1-4 h [ED-FM]
+G3,ours,1,5,0.5,1,3,0,2,10,0.3,5,20,0,0,0,"estimate; used trace analyzer of unknown cell age plus two OX-6 transmitters [FT-3.4]; an analyzer maker rates its advanced galvanic cells at 24 months in pure O2 and held them within 1 % of full scale over 14 months, and says conventional cells lasted 3-4 months at best (vendor claims) [ED-CR]"
+G3,ours_changed,0.5,3,0.5,0.5,2,0,2,10,0.05,5,15,0,0,0,"estimate; spare cell, span gas, the two sensors cross-checked every purge"
+G4,commercial,0.3,2,0.3,2,16,0.3,2,10,0.3,5,20,1,0,0,estimate
+G4,ours,3,15,0.3,1,6,0,2,10,0.3,1,5,0,0,0,"estimate; door lifts above +22 mbar, gasket permeation, O-ring gland, many bulkheads [FT-R3]"
+G4,ours_changed,1,6,0.3,1,4,0,2,10,0.05,1,5,0,0,0,"estimate; pressure-decay check at every purge, toggle clamps (E6), spare gasket and O-rings"
+G5,commercial,0.2,2,0.9,0.5,2,0,2,10,0.7,1,5,0,0,0,estimate
+G5,ours,2,10,0.9,0.5,1,0,2,10,0.6,1,3,0,0,0,"estimate; a T3 build takes 15-24 std m3, two or three size-300 cylinders, once-through [FT-3.4]"
+G5,ours_changed,0.2,1.5,0.3,0.5,1,0,2,10,0.2,1,3,0,0,0,"estimate; cylinder pressure transducers, a pre-build gas check, auto-changeover, the loop once builds are routine; ftctl holds the build (argon on, plate hot) and resumes it once the fault is cleared [NASA20][MOSER24]"
+R1,commercial,3,15,0.3,0.5,1,0,2,10,0.03,2,10,0,0,0,estimate; a chipped soft blade streaks every later layer [MAM19]
+R1,ours,5,30,0.3,0.3,1,0,2,10,0.03,1,5,0,0,0,estimate; 3 mm silicone cord on a moving hopper [FT-3.3]
+R1,ours_changed,5,20,0.3,0.2,0.5,0,2,10,0.01,1,5,0,0,0,"estimate; cord cut to length from stock, swapped at turnaround"
+R2,commercial,2,10,0.8,0.5,3,0,2,10,0.03,2,10,0,0,0,"estimate; distortion causes about 70 % of metal AM build failures, many through recoater strikes [MAM19]; crashes occur often in hard geometries [LU23]; lip swap 0.5-3 h [ED-FM]"
+R2,ours,2,12,0.8,0.5,2,0,2,10,0.05,1,3,0,0,0,"estimate; small coupons on a 200 C plate, compliant cord, Zaber stall detection [FT-CTL]"
+R2,ours_changed,1,8,0.6,0.3,1,0,2,10,0.01,1,3,0,0,0,"estimate; stage position error and current logged per stroke, layer camera"
+R3,commercial,0.05,0.4,1.0,4,16,0.9,2,10,0.6,5,30,1,0,0,estimate
+R3,ours,0.1,0.6,1.0,2,8,0,2,10,0.9,1,7,0,0,0,"estimate; Zaber X-LSM150B in the box with the powder, 1-5 day lead time [FT-3.3]"
+R3,ours_changed,0.05,0.3,1.0,2,6,0,2,10,0.5,1,7,0,0,0,"estimate; breakaway blade mount, a cover over the stage, low stall current"
+P1,commercial,0.2,1,0.5,4,24,0.6,2,10,0.5,5,20,1,0,0,estimate
+P1,ours,2,8,0.6,1,4,0,2,10,0.15,3,10,0,0,0,"estimate; 0.1 mm gap in a heated well, glass rope wiper, binding flagged by Edison round 2 [FT-ED2]"
+P1,ours_changed,1,4,0.6,1,3,0,2,10,0.03,3,10,0,0,0,"estimate; spare plate and well block made with the first batch, rope stock, stage force logged"
+P2,commercial,0.1,0.5,0.5,2,8,0.5,2,10,0.6,5,20,1,0,0,estimate
+P2,ours,1,4,0.5,0.5,2,0,2,10,0.4,1,5,0,0,0,"estimate; 24 V cartridges at 200 C, thermocouple leads in a hollow rod that moves [FT-3.3]"
+P2,ours_changed,0.5,3,0.5,0.5,2,0,2,10,0.02,1,5,0,0,0,"estimate; strain relief, spare cartridges and thermocouples"
+H1,commercial,0.5,3,0.2,2,8,0.2,2,10,0.2,5,20,0,0,0,estimate; sieve and transfer stations are peripherals outside the maker's availability [EOS-WP]
+H1,ours,2,8,0.3,2,8,0,2,10,0.1,2,7,0,0,0,"estimate; manual sieving, vacuum-oven drying, glovebox loading; water matters more than O2 for Al [FT-3.4]"
+H1,ours_changed,1,5,0.3,1,4,0,2,10,0.05,2,7,0,0,0,"estimate; a buffer of dried, sealed lots and humidity logging"
+H2,commercial,1,5,0.5,0.5,2,0,2,10,0.02,2,10,0,0,0,estimate; short feeds leave bare patches [MAM19]
+H2,ours,5,25,0.5,0.5,2,0,2,10,0.02,2,10,0,0,0,estimate; vibrated gravity hopper with a 1.5 mm slit; dose set per lot (#413) [FT-3.3]
+H2,ours_changed,3,12,0.5,0.3,1,0,2,10,0.01,2,10,0,0,0,"estimate; per-lot dose calibration, a camera short-feed check, spare hopper"
+C1,commercial,0.2,1,0.8,2,8,0.5,2,10,0.5,5,20,0,0,0,estimate; chillers are usually peripherals [EOS-WP]
+C1,ours,0.5,3,0.8,1,4,0.2,1,5,0.5,3,7,0,0,0,"estimate; small recirculator or building chilled water through a closed loop (#411) [FT-COOL]; analogs: accelerator cooling systems MTBF 3,000 h and MTTR 2 h, cooling-water pumps MTBF 120,000 h and MTTR 4 h (INL 2012) [ED-CR]"
+C1,ours_changed,0.3,2,0.4,1,3,0.2,1,5,0.05,3,7,0,0,0,"estimate; flow and temperature logged, Facilities outage notices, spare recirculator; ftctl holds the build (argon on, plate hot) and resumes it once the fault is cleared [NASA20][MOSER24]"
+S1,commercial,1,6,0.5,1,4,0.25,1,5,0.1,5,15,1,0,0,EOS resolves over 75 % of service tickets remotely [EOS-REMOTE]; counts are an estimate
+S1,ours,10,40,0.5,0.5,4,0,2,10,0.05,1,5,0,0,0,"estimate; new Python supervisor, RTC4 DLL on Windows, Pi I/O, about 20 sensors [FT-CTL]; hardware is a small part: SSDs fail at about 1 % a year in the field, and a worn SD card stops a Pi from booting [ED-CR]"
+S1,ours_changed,5,20,0.25,0.5,2,0,2,10,0.02,1,5,0,0,0,"estimate; simulated dry run of every recipe, pinned environment, disk and SD images, spare Pi; ftctl holds the build (argon on, plate hot) and resumes it once the fault is cleared [NASA20][MOSER24]"
+S2,commercial,0.3,2,0.1,1,4,0.5,1,10,0,1,5,0,0,0,"estimate; build-prep licenses, dongles, campus IT policy on the machine PC"
+S2,ours,0.2,1,0.1,1,4,0.2,1,5,0,1,5,0,0,0,estimate; no licensed software except SCANLAB's free DLL; campus IT on the Windows PC
+S2,ours_changed,0.1,0.5,0.1,1,2,0.1,1,5,0,1,5,0,0,0,"estimate; offline PC, updates by hand, disk image"
+F1,commercial,0.5,3,0.9,1,4,0.05,2,10,0,1,5,0,0,0,estimate; a pause of more than about 5 min often scraps the part [MAM19]
+F1,ours,0.5,3,0.9,0.5,2,0,2,10,0,1,5,0,0,0,estimate; same building power
+F1,ours_changed,0.5,3,0.3,0.5,1,0,2,10,0,1,5,0,0,0,"estimate; UPS on the PC, Pi, stages, O2 and heater control, pause and resume in ftctl; AlSi10Mg kept its tensile properties after 1 h and 24 h pauses [NASA20] and 1-10 h pauses, not 16 h [MOSER24]"
+F2,commercial,0.2,1,0.3,1,8,0.3,1,5,0,1,5,0,0,0,estimate
+F2,ours,0.2,1,0.3,1,4,0.2,1,5,0,1,5,0,0,0,estimate; box air must stay under the stages' 50 C [FT-3.5]
+F2,ours_changed,0.2,1,0.3,1,4,0.2,1,5,0,1,5,0,0,0,estimate; room temperature and humidity logged
+X1,commercial,0.5,3,0,0,0,1.0,2,10,0,1,5,0,0,0,"estimate; one or two staff run a shared machine; two school-district EOS M290s sat idle after the superintendent who started the program left [AUBURN18]; in a simulation validated on a service bureau's EOS machines, one staffed shift capped output at 0.82 instead of 0.97 productive hours per working hour, but only above about 0.5 production orders a day [ED-ST]"
+X1,ours,1,4,0,0,0,1.0,2,10,0,1,5,0,0,0,estimate; one or two people know the machine
+X1,ours_changed,0.3,1.5,0,0,0,1.0,2,7,0,1,5,0,0,0,"estimate; three trained operators, written SOPs, checklists in ftctl"
+X2,commercial,0.02,0.1,0,0,0,1.0,10,60,0,1,5,0,0,0,estimate; filter-change fires and explosions are on record [DSS23][OSHA14][ARIA]
+X2,ours,0.05,0.3,0,0,0,1.0,15,90,0,1,5,0,0,0,estimate; a new home-built Class 4 machine on aluminum
+X2,ours_changed,0.03,0.15,0,0,0,1.0,10,40,0,1,5,0,0,0,"estimate; dust hazard analysis, SOPs and an incident plan agreed with EHS and the LSO beforehand"
+X3,commercial,1,3,0,8,24,1.0,0,3,0,1,5,0,1,1,"3D Systems suggests its laser-calibration service every 6 months [MAM-CAL]; maintenance agreements typically include one or two major procedures a year (a survey) [ED-ST]; visit length an estimate; scheduled, so the rate is per calendar year"
+X3,ours,10,14,0,2,6,0,2,10,0,1,5,0,1,1,"estimate; the commissioning ladder's checks [FT-3.11] (power into the dump, a focus ladder, a scanner grid, a leak test) repeated by hand about monthly, about 12 a calendar year; scheduled, so the rate is per calendar year"
+X3,ours_changed,12,16,0,1.5,3,0,2,10,0,1,5,0,1,1,"estimate; the maintenance plan's 12 monthly and 2 six-monthly checks, about 14 a calendar year, about 2 h a session, scripted in ftctl's commissioning module; scheduled, so the rate is per calendar year"
+X4,commercial,0,0,0,0,0,0,2,10,0,1,5,0,0,0,not applicable
+X4,ours,3,10,0.3,4,16,0,2,10,0.6,2,10,0,0,0,"estimate; parts redrawn, remade or re-ordered after commissioning; the fast-track design is unbuilt; lab-built machines needed redesigns after commissioning, with no times stated [LAB-BUILT]; development programs start at 0.15-0.47 of their mature MTBF [ED-FY]"
+X4,ours_changed,3,10,0.3,4,16,0,2,10,0.4,2,7,0,0,0,"estimate; spare made parts and stock on hand, shop time booked ahead"
+O1,commercial_premium,2,10,0.2,0.5,2,0.02,0.5,2,0.05,2,10,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; makers ask for a window wipe every build [MAM19]; condensate shifts focus by up to 8.3 mm within 1 s [ILT-SPW]; cleaning 15-60 min [ED-FM]"
+O2,commercial_premium,0.1,0.5,0.5,2,6,0.6,0.5,2,0.6,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; burn-in on protective glass is irreversible [DMG25]; worn windows lose up to 5.66 % transmissivity and 56.4 % peak intensity [ILT-SPW]"
+O3,commercial_premium,0.1,0.5,0.5,4,16,0.9,0.5,2,0.7,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; scanners drift and need field calibration [NASA3717][KCNSC22]; repair by the maker"
+L1,commercial_premium,0.04,0.25,0.8,4,16,1.0,0.5,2,1.0,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; IPG predicts pump-diode MTBF > 100,000 h [IPG] (vendor claim); the rest is an estimate; on NIST's EOS M270, all maintenance of the laser was left to EOS's service technician [NIST-TN1801]"
+L2,commercial_premium,0.02,0.15,0.8,4,16,1.0,0.5,2,0.9,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+L3,commercial_premium,1,4,0.3,1,4,0.3,0.5,2,0.2,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+G1,commercial_premium,4,24,0.1,1,6,0.05,0.5,2,0.05,3,15,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; NIST's EOS M270 (steel and CoCr) needed two filter changes in about 270 h of use, each about 60 min with two people [NIST-TN1801]; PADT recommends a filter change after each reactive-alloy build on its Mlab [PADT17]; clogged filters stop builds [MAM19]; change 1-4 h plus passivation [ED-FM]; the count a year is an estimate"
+G2,commercial_premium,0.05,0.3,0.8,4,12,0.9,0.5,2,0.8,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+G3,commercial_premium,0.5,3,0.5,1,4,0.2,0.5,2,0.3,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; a 50 ppm change on a lambda probe matched 700 ppm on an electrochemical cell [PAUZON21]; check 1-4 h [ED-FM]"
+G4,commercial_premium,0.3,2,0.3,2,16,0.3,0.5,2,0.3,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+G5,commercial_premium,0.2,2,0.9,0.5,2,0,2,10,0.7,1,5,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+R1,commercial_premium,3,15,0.3,0.5,1,0,2,10,0.03,2,10,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; a chipped soft blade streaks every later layer [MAM19]"
+R2,commercial_premium,2,10,0.8,0.5,3,0,2,10,0.03,2,10,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; distortion causes about 70 % of metal AM build failures, many through recoater strikes [MAM19]; crashes occur often in hard geometries [LU23]; lip swap 0.5-3 h [ED-FM]"
+R3,commercial_premium,0.05,0.4,1.0,4,16,0.9,0.5,2,0.6,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+P1,commercial_premium,0.2,1,0.5,4,24,0.6,0.5,2,0.5,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+P2,commercial_premium,0.1,0.5,0.5,2,8,0.5,0.5,2,0.6,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+H1,commercial_premium,0.5,3,0.2,2,8,0.2,0.5,2,0.2,5,20,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; sieve and transfer stations are peripherals outside the maker's availability [EOS-WP]"
+H2,commercial_premium,1,5,0.5,0.5,2,0,2,10,0.02,2,10,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; short feeds leave bare patches [MAM19]"
+C1,commercial_premium,0.2,1,0.8,2,8,0.5,0.5,2,0.5,5,20,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; chillers are usually peripherals [EOS-WP]"
+S1,commercial_premium,1,6,0.5,1,4,0.25,0.5,2,0.1,1,3,1,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; EOS resolves over 75 % of service tickets remotely [EOS-REMOTE]; counts are an estimate"
+S2,commercial_premium,0.3,2,0.1,1,4,0.5,1,10,0,1,5,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; build-prep licenses, dongles, campus IT policy on the machine PC"
+F1,commercial_premium,0.5,3,0.9,1,4,0.05,0.5,2,0,1,5,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; a pause of more than about 5 min often scraps the part [MAM19]"
+F2,commercial_premium,0.2,1,0.3,1,8,0.3,1,5,0,1,5,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate"
+X1,commercial_premium,0.2,1,0,0,0,1.0,1,3,0,1,5,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; one or two staff run a shared machine; two school-district EOS M290s sat idle after the superintendent who started the program left [AUBURN18]; in a simulation validated on a service bureau's EOS machines, one staffed shift capped output at 0.82 instead of 0.97 productive hours per working hour, but only above about 0.5 production orders a day [ED-ST]"
+X2,commercial_premium,0.02,0.1,0,0,0,1.0,10,60,0,1,5,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; estimate; filter-change fires and explosions are on record [DSS23][OSHA14][ARIA]"
+X3,commercial_premium,1,3,0,8,24,1.0,0,3,0,1,5,0,1,1,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; 3D Systems suggests its laser-calibration service every 6 months [MAM-CAL]; maintenance agreements typically include one or two major procedures a year (a survey) [ED-ST]; visit length an estimate; scheduled, so the rate is per calendar year"
+X4,commercial_premium,0,0,0,0,0,0,2,10,0,1,5,0,0,0,"as commercial, with a premium contract's on-site technician and 48 h parts logistics [EOS-WP]; not applicable"

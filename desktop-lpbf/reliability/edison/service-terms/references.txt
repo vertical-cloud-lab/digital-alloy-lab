@@ -1,0 +1,33 @@
+1. (peeters2016developmentofa pages 11-14): JFW Peeters. Development of a maintenance program for a new industrial additive manufacturing system. Unknown journal, 2016.
+
+2. (peeters2016developmentofa pages 7-9): JFW Peeters. Development of a maintenance program for a new industrial additive manufacturing system. Unknown journal, 2016.
+
+3. (hendriks2019aninvestigationon pages 1-7): JMS Hendriks. An investigation on condition based maintenance at an additive manufacturing system. Unknown journal, 2019.
+
+4. (schellens2023masterthesisproject pages 1-6): VEV Schellens, WLW van Jaarsveld, and RJIR Basten. Master thesis project. Unknown journal, 2023.
+
+5. (krystalUnknownyearregistrationstatementunder pages 7-9): N Krystal, G Counsel, TM Rose, and NA Edmonds. Registration statement under the securities act of 1933. Unknown journal, Unknown year.
+
+6. (priceUnknownyearaboutthisprospectusa pages 23-25): DOFO PRICE and S STOCKHOLDER. About this prospectus 1 cautionary note regarding forward-looking statements 2 prospectus summary 3 the offering 6 …. Unknown journal, Unknown year.
+
+7. (krystalUnknownyearregistrationstatementunder pages 34-36): N Krystal, G Counsel, TM Rose, and NA Edmonds. Registration statement under the securities act of 1933. Unknown journal, Unknown year.
+
+8. (caroli2025evaluatingthesustainability pages 41-43): N Caroli. Evaluating the sustainability and economic integration of additive manufacturing in modern production lines: a holistic approach. Unknown journal, 2025.
+
+9. (martinez‐marquez2020qualitybydesign pages 14-16): Daniel Martinez‐Marquez, Klemens Terhaer, Peter Scheinemann, Ali Mirnajafizadeh, Christopher P. Carty, and Rodney A. Stewart. Quality by design for industry translation: three‐dimensional risk assessment failure mode, effects, and criticality analysis for additively manufactured patient‐specific implants. Engineering Reports, Jan 2020. URL: https://doi.org/10.1002/eng2.12113, doi:10.1002/eng2.12113. This article has 20 citations and is from a peer-reviewed journal.
+
+10. (stittgen2020towardsoperatingcurves pages 3-4): Tobias Stittgen and Johannes Henrich Schleifenbaum. Towards operating curves of additive manufacturing equipment: production logistics and its contribution to increased productivity and reduced throughput time. Procedia CIRP, 93:14-19, Jan 2020. URL: https://doi.org/10.1016/j.procir.2020.06.006, doi:10.1016/j.procir.2020.06.006. This article has 16 citations and is from a peer-reviewed journal.
+
+11. (stittgen2020towardsoperatingcurves pages 4-6): Tobias Stittgen and Johannes Henrich Schleifenbaum. Towards operating curves of additive manufacturing equipment: production logistics and its contribution to increased productivity and reduced throughput time. Procedia CIRP, 93:14-19, Jan 2020. URL: https://doi.org/10.1016/j.procir.2020.06.006, doi:10.1016/j.procir.2020.06.006. This article has 16 citations and is from a peer-reviewed journal.
+
+12. (stittgen2020simulationofutilization pages 10-12): Tobias Stittgen and Johannes Henrich Schleifenbaum. Simulation of utilization for lpbf manufacturing systems. Production Engineering, 15:45-56, Dec 2020. URL: https://doi.org/10.1007/s11740-020-00998-1, doi:10.1007/s11740-020-00998-1. This article has 17 citations and is from a peer-reviewed journal.
+
+13. (stittgen2020simulationofutilization pages 4-7): Tobias Stittgen and Johannes Henrich Schleifenbaum. Simulation of utilization for lpbf manufacturing systems. Production Engineering, 15:45-56, Dec 2020. URL: https://doi.org/10.1007/s11740-020-00998-1, doi:10.1007/s11740-020-00998-1. This article has 17 citations and is from a peer-reviewed journal.
+
+14. (stittgen2020simulationofutilization pages 7-8): Tobias Stittgen and Johannes Henrich Schleifenbaum. Simulation of utilization for lpbf manufacturing systems. Production Engineering, 15:45-56, Dec 2020. URL: https://doi.org/10.1007/s11740-020-00998-1, doi:10.1007/s11740-020-00998-1. This article has 17 citations and is from a peer-reviewed journal.
+
+15. (parenti2024atechnoeconomicapproach pages 9-10): Paolo Parenti, Dario Puccio, Quirico Semeraro, and Bianca Maria Colosimo. A techno-economic approach for decision-making in metal additive manufacturing: metal extrusion versus single and multiple laser powder bed fusion. Progress in Additive Manufacturing, 9:185-210, Apr 2023. URL: https://doi.org/10.1007/s40964-023-00442-7, doi:10.1007/s40964-023-00442-7. This article has 50 citations and is from a peer-reviewed journal.
+
+16. (calcedo2025developmentofan pages 9-11): Alberto Iglesias Calcedo, Chiara Bregoli, Valentina Abbate, Marta Mondellini, Jacopo Fiocchi, Gennaro Rollo, Cristina De Capitani, Marino Lavorgna, Marco Sacco, Andrea Sorrentino, Ausonio Tuissi, Carlo Alberto Biffi, and Alfredo Ronca. Development of an ergonomic additively manufactured modular saddle for rehabilitation cycling. Materials, 18:5242, Nov 2025. URL: https://doi.org/10.3390/ma18225242, doi:10.3390/ma18225242. This article has 1 citations.
+
+17. (parenti2024atechnoeconomicapproach pages 10-12): Paolo Parenti, Dario Puccio, Quirico Semeraro, and Bianca Maria Colosimo. A techno-economic approach for decision-making in metal additive manufacturing: metal extrusion versus single and multiple laser powder bed fusion. Progress in Additive Manufacturing, 9:185-210, Apr 2023. URL: https://doi.org/10.1007/s40964-023-00442-7, doi:10.1007/s40964-023-00442-7. This article has 50 citations and is from a peer-reviewed journal.

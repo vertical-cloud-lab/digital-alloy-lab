@@ -1,0 +1,12 @@
+We are a university lab building a small desktop laser powder bed fusion (LPBF) research machine for aluminum alloys (a 400 W single-mode fiber laser, a galvo scanner, a 23 L stainless purge box with a once-through argon cross-flow and an exhaust HEPA filter, a moving-hopper recoater with a silicone blade, a heated build plate in a well, and a Python supervisor). We want to design it so it is out of service as little as possible.
+
+Please find, with citations, what LPBF machine makers and operators have changed in hardware, software and service to reduce machine downtime, and what is known about the effect of each change. For example:
+1. Filter systems: SLM Solutions / Nikon SLM permanent or self-cleaning filter modules, Renishaw SafeChange filters, EOS filter and wet-separator designs, Additive Industries, Trumpf, Farsoon and others; how a filter change is done (inert, wet, bag-out), how long it takes, how often it is needed for aluminum, titanium and steel, and how filter fires or passivation hazards are handled.
+2. Protective windows: window or cover-slide changers, purge or gas-curtain designs that keep windows clean, window contamination monitoring (for example ASTM F3615-23), and how often windows are cleaned or replaced.
+3. Recoaters: crash detection, compliant or breakaway blades, quick-change blades, and how makers limit damage when a part curls up.
+4. Oxygen measurement: sensor types used in LPBF, drift, cross-checks, calibration intervals.
+5. Service: resident or on-site technician programs, spare-part kits kept at the customer, remote diagnostics and condition monitoring, and any reported effect on availability or time to repair.
+6. Small, desktop and open-architecture LPBF machines (Trumpf TruPrint 1000, EOS M 100, Xact Metal XM200, One Click Metal MPRINT, Sisma MYSINT100, Aconity MINI, Open Additive PANDA, the TUM reAM250 retrofit, and university-built machines): what breaks or needs maintenance on them, how they are serviced, and how their downtime compares with production machines.
+7. Build-interruption recovery: whether any LPBF systems can pause and resume a build after a power cut or a fault, and with what effect on part quality.
+
+For each item give the claim or measurement, the machine, the year and the source, and say where a number is a vendor claim rather than an independent measurement, and where no good data exist.

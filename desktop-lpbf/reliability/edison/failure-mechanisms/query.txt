@@ -1,0 +1,14 @@
+For metal laser powder bed fusion (LPBF) machines, what are the main hardware and operational causes of machine downtime and maintenance, what is the physics or chemistry of each, how often does each occur, and how long does each take to fix (hands-on time plus waiting for parts or a service engineer)? Please give numbers with citations wherever they exist (intervals, frequencies, repair times, part lives, costs), and say which tasks a trained user can do and which need the vendor's service engineer. Cover:
+
+1. Optics: contamination and fogging of the protective laser window or cover slide by process condensate (metal vapor condensate and nanoparticle soot) and spatter; the condensate's composition for common alloys (for example oxides such as Al2O3, MgO and SiO2 from AlSi10Mg, and nanoparticle agglomerates); how deposits absorb laser power and cause thermal lensing, focal shift and lack of fusion; cleaning and replacement intervals; damage to f-theta lenses; galvanometer scanner drift and how often scanners are recalibrated; multi-laser alignment.
+2. Fiber lasers: pump diode failures and lifetimes, damage from back-reflection, damage or contamination of the delivery fiber and its connector (QBH), and interlock faults.
+3. Gas system: loading of the recirculation filter with condensate and spatter (pressure-drop rise and flow loss), filter change intervals by alloy (aluminum, titanium, nickel, steel), the pyrophoric and explosive hazard of filter residue and the passivation procedures for changing filters, documented fires during filter changes, blower failures, oxygen sensor drift and failure (electrochemical versus zirconia sensors), leaks at door and piston seals, purge times, and interruptions of the argon supply.
+4. Recoaters: wear of blades and brushes, recoater crashes caused by part curl, warping, swelling or super-elevated edges, and the damage they do to blades and drives.
+5. Build platform and piston: seal wear, powder getting into bearings and lead screws, jams, and failures of platform heaters and thermocouples.
+6. Powder handling: sieves, conveying systems and moisture uptake.
+7. Chillers and cooling.
+8. Controls, software and sensors, including licensing and IT or network problems.
+9. Facility: power quality, temperature and humidity, compressed air.
+10. People and process: too few trained operators, waiting for vendor service engineers, spare-part lead times, and safety lockouts after fires or other incidents.
+
+Where the literature covers small or desktop LPBF machines (for example EOS M 100, Trumpf TruPrint 1000, Xact Metal XM200, One Click Metal MPRINT, Sisma MYSINT100, Aconity MINI) or lab-built and open-source LPBF machines, say how their maintenance needs and failure modes differ from those of production machines. Include documented incidents (fires, explosions, injuries) linked to LPBF maintenance, such as filter changes and powder handling.

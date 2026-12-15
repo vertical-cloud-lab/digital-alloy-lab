@@ -1,0 +1,79 @@
+1. (US20260158555A1 pages 1-4): Tobias Eberhorn. Filter system having individually separable filter chambers. Patent (WO,EP,US,CN,DE), 2026.
+
+2. (US20260158555A1 pages 4-6): Tobias Eberhorn. Filter system having individually separable filter chambers. Patent (WO,EP,US,CN,DE), 2026.
+
+3. (US20260158555A1 pages 19-21): Tobias Eberhorn. Filter system having individually separable filter chambers. Patent (WO,EP,US,CN,DE), 2026.
+
+4. (EP3473360B1 pages 1-3): David Edward Beeby. Powder bed fusion apparatus. Patent (WO,EP,US,CN,JP), 2022.
+
+5. (EP3473360B1 pages 3-4): David Edward Beeby. Powder bed fusion apparatus. Patent (WO,EP,US,CN,JP), 2022.
+
+6. (US20230150204A1 pages 247-249): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+7. (US20230150204A1 pages 352-354): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+8. (US20230150204A1 pages 357-359): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+9. (US20230150204A1 pages 350-352): Benyamin Buller. Gas flow in three-dimensional printing. Patent (WO,US), 2023.
+
+10. (bonhoff2017experimentalandtheoretical pages 1-4): T Bonhoff, M Schniedenharn, and J Stollenwerk. Experimental and theoretical analysis of thermo-optical effects in protective window for selective laser melting. Unknown journal, 2017.
+
+11. (brenner2023recoatercrashesduring pages 1-2): Stefan Brenner, Martin Moser, Lea Strauß, Vesna Nedeljkovic-Groha, and Günther Löwisch. Recoater crashes during powder bed fusion of metal with laser beam: simulative prediction of interference and experimental evaluation of resulting part quality. Progress in Additive Manufacturing, 8:759-768, Jun 2023. URL: https://doi.org/10.1007/s40964-023-00471-2, doi:10.1007/s40964-023-00471-2. This article has 35 citations and is from a peer-reviewed journal.
+
+12. (pauzon2021controlofresidual pages 8-12): C. Pauzon, K. Dietrich, P. Forêt, S. Dubiez-Le Goff, E. Hryha, and G. Witt. Control of residual oxygen of the process atmosphere during laser-powder bed fusion processing of ti-6al-4v. Additive Manufacturing, 38:101765, Feb 2021. URL: https://doi.org/10.1016/j.addma.2020.101765, doi:10.1016/j.addma.2020.101765. This article has 64 citations and is from a highest quality peer-reviewed journal.
+
+13. (pauzon2021controlofresidual pages 1-3): C. Pauzon, K. Dietrich, P. Forêt, S. Dubiez-Le Goff, E. Hryha, and G. Witt. Control of residual oxygen of the process atmosphere during laser-powder bed fusion processing of ti-6al-4v. Additive Manufacturing, 38:101765, Feb 2021. URL: https://doi.org/10.1016/j.addma.2020.101765, doi:10.1016/j.addma.2020.101765. This article has 64 citations and is from a highest quality peer-reviewed journal.
+
+14. (pauzon2021controlofresidual pages 3-6): C. Pauzon, K. Dietrich, P. Forêt, S. Dubiez-Le Goff, E. Hryha, and G. Witt. Control of residual oxygen of the process atmosphere during laser-powder bed fusion processing of ti-6al-4v. Additive Manufacturing, 38:101765, Feb 2021. URL: https://doi.org/10.1016/j.addma.2020.101765, doi:10.1016/j.addma.2020.101765. This article has 64 citations and is from a highest quality peer-reviewed journal.
+
+15. (US12491563B2 pages 1-4): Megha Navalgund. Apparatus, systems, and methods for monitoring, analyzing, and adjusting …. Patent (EP,US), 2025.
+
+16. (US12491563B2 pages 89-90): Megha Navalgund. Apparatus, systems, and methods for monitoring, analyzing, and adjusting …. Patent (EP,US), 2025.
+
+17. (US12491563B2 pages 20-23): Megha Navalgund. Apparatus, systems, and methods for monitoring, analyzing, and adjusting …. Patent (EP,US), 2025.
+
+18. (US12491563B2 pages 26-29): Megha Navalgund. Apparatus, systems, and methods for monitoring, analyzing, and adjusting …. Patent (EP,US), 2025.
+
+19. (redlich2026towardsanopen pages 6-6): Tobias Redlich, Daniele Ingrassia, Manuel Moritz, and Mohammed Omer. Towards an open source metal 3d printer: a dual-configuration lpbf concept based on benchmarking and design analysis. Procedia CIRP, 142:380-385, Jan 2026. URL: https://doi.org/10.1016/j.procir.2026.05.278, doi:10.1016/j.procir.2026.05.278. This article has 0 citations and is from a peer-reviewed journal.
+
+20. (redlich2026towardsanopen pages 5-6): Tobias Redlich, Daniele Ingrassia, Manuel Moritz, and Mohammed Omer. Towards an open source metal 3d printer: a dual-configuration lpbf concept based on benchmarking and design analysis. Procedia CIRP, 142:380-385, Jan 2026. URL: https://doi.org/10.1016/j.procir.2026.05.278, doi:10.1016/j.procir.2026.05.278. This article has 0 citations and is from a peer-reviewed journal.
+
+21. (redlich2026towardsanopen pages 2-3): Tobias Redlich, Daniele Ingrassia, Manuel Moritz, and Mohammed Omer. Towards an open source metal 3d printer: a dual-configuration lpbf concept based on benchmarking and design analysis. Procedia CIRP, 142:380-385, Jan 2026. URL: https://doi.org/10.1016/j.procir.2026.05.278, doi:10.1016/j.procir.2026.05.278. This article has 0 citations and is from a peer-reviewed journal.
+
+22. (redlich2026towardsanopen pages 1-2): Tobias Redlich, Daniele Ingrassia, Manuel Moritz, and Mohammed Omer. Towards an open source metal 3d printer: a dual-configuration lpbf concept based on benchmarking and design analysis. Procedia CIRP, 142:380-385, Jan 2026. URL: https://doi.org/10.1016/j.procir.2026.05.278, doi:10.1016/j.procir.2026.05.278. This article has 0 citations and is from a peer-reviewed journal.
+
+23. (mireles2020characterizingeffectsof pages 1-4): Omar Mireles, William Tilson, Omar Rodriguez, Jonaaron Jones, and Devon Burkle. Characterizing effects of potential build induced artifacts in l-pbf components. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3507, doi:10.2514/6.2020-3507. This article has 7 citations.
+
+24. (mireles2020characterizingeffectsof pages 4-7): Omar Mireles, William Tilson, Omar Rodriguez, Jonaaron Jones, and Devon Burkle. Characterizing effects of potential build induced artifacts in l-pbf components. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3507, doi:10.2514/6.2020-3507. This article has 7 citations.
+
+25. (mireles2020characterizingeffectsof pages 7-9): Omar Mireles, William Tilson, Omar Rodriguez, Jonaaron Jones, and Devon Burkle. Characterizing effects of potential build induced artifacts in l-pbf components. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3507, doi:10.2514/6.2020-3507. This article has 7 citations.
+
+26. (moser2024effectofa pages 1-2): M. Moser, S. Brenner, L. Strauß, G. Löwisch, and V. Nedeljkovic-Groha. Effect of a process interruption on the mechanical properties of alsi10mg components produced by laser powder bed fusion (pbf-lb/m). Progress in Additive Manufacturing, 9:1393-1406, May 2024. URL: https://doi.org/10.1007/s40964-024-00641-w, doi:10.1007/s40964-024-00641-w. This article has 10 citations and is from a peer-reviewed journal.
+
+27. (moser2024effectofa pages 11-13): M. Moser, S. Brenner, L. Strauß, G. Löwisch, and V. Nedeljkovic-Groha. Effect of a process interruption on the mechanical properties of alsi10mg components produced by laser powder bed fusion (pbf-lb/m). Progress in Additive Manufacturing, 9:1393-1406, May 2024. URL: https://doi.org/10.1007/s40964-024-00641-w, doi:10.1007/s40964-024-00641-w. This article has 10 citations and is from a peer-reviewed journal.
+
+28. (moser2024effectofa pages 13-13): M. Moser, S. Brenner, L. Strauß, G. Löwisch, and V. Nedeljkovic-Groha. Effect of a process interruption on the mechanical properties of alsi10mg components produced by laser powder bed fusion (pbf-lb/m). Progress in Additive Manufacturing, 9:1393-1406, May 2024. URL: https://doi.org/10.1007/s40964-024-00641-w, doi:10.1007/s40964-024-00641-w. This article has 10 citations and is from a peer-reviewed journal.
+
+29. (moser2025influenceandhandling pages 15-16): M. Moser, S. Brenner, G. Löwisch, and V. Nedeljkovic-Groha. Influence and handling of process interruptions in pbf-lb of alsi10mg. Progress in Additive Manufacturing, Feb 2025. URL: https://doi.org/10.1007/s40964-025-01011-w, doi:10.1007/s40964-025-01011-w. This article has 7 citations and is from a peer-reviewed journal.
+
+30. (moser2025influenceandhandling pages 1-2): M. Moser, S. Brenner, G. Löwisch, and V. Nedeljkovic-Groha. Influence and handling of process interruptions in pbf-lb of alsi10mg. Progress in Additive Manufacturing, Feb 2025. URL: https://doi.org/10.1007/s40964-025-01011-w, doi:10.1007/s40964-025-01011-w. This article has 7 citations and is from a peer-reviewed journal.
+
+31. (binder2020effectsofprocess pages 6-6): Maximilian Binder, Cheechau Leong, Christine Anstaett, Georg Schlick, Christian Seidel, and Gunther Reinhart. Effects of process interruptions on the microstructure and tensile properties of alsi10mg parts manufactured by laser-based powder bed fusion. Procedia CIRP, 94:182-187, Jan 2020. URL: https://doi.org/10.1016/j.procir.2020.09.035, doi:10.1016/j.procir.2020.09.035. This article has 23 citations and is from a peer-reviewed journal.
+
+32. (binder2020effectsofprocess pages 1-2): Maximilian Binder, Cheechau Leong, Christine Anstaett, Georg Schlick, Christian Seidel, and Gunther Reinhart. Effects of process interruptions on the microstructure and tensile properties of alsi10mg parts manufactured by laser-based powder bed fusion. Procedia CIRP, 94:182-187, Jan 2020. URL: https://doi.org/10.1016/j.procir.2020.09.035, doi:10.1016/j.procir.2020.09.035. This article has 23 citations and is from a peer-reviewed journal.
+
+33. (US20260158555A1 pages 11-14): Tobias Eberhorn. Filter system having individually separable filter chambers. Patent (WO,EP,US,CN,DE), 2026.
+
+34. (US20260158555A1 pages 31-33): Tobias Eberhorn. Filter system having individually separable filter chambers. Patent (WO,EP,US,CN,DE), 2026.
+
+35. (US20240051231A1 pages 173-175): Benyamin Buller. Control systems for three-dimensional printing. Patent (WO,EP,US), 2024.
+
+36. (griggs2021atestbedfor pages 13-17): David A. Griggs, Jonathan S. Gibbs, Stuart P. Baker, Ryan W. Penny, Martin C. Feldmann, and A. John Hart. A testbed for investigation of selective laser melting at elevated atmospheric pressure. Jan 2021. URL: https://doi.org/10.48550/arxiv.2107.01744, doi:10.48550/arxiv.2107.01744. This article has 1 citations.
+
+37. (anwar2026acloserlook pages 5-7): Tasrif Ul Anwar and Nadia Kouraytem. A closer look at shielding gas in laser powder bed fusion: a review. Journal of Physics: Materials, 9(1):012003, Jan 2026. URL: https://doi.org/10.1088/2515-7639/ae2a70, doi:10.1088/2515-7639/ae2a70. This article has 1 citations.
+
+38. (anwar2026acloserlook pages 7-10): Tasrif Ul Anwar and Nadia Kouraytem. A closer look at shielding gas in laser powder bed fusion: a review. Journal of Physics: Materials, 9(1):012003, Jan 2026. URL: https://doi.org/10.1088/2515-7639/ae2a70, doi:10.1088/2515-7639/ae2a70. This article has 1 citations.
+
+39. (burgman2021understandingprocessatmosphere pages 22-26): O Burgman and C Lundberg. Understanding process atmosphere interactions in electron beam powder bed fusion (eb-pbf) additive manufacturing. Unknown journal, 2021.
+
+40. (bosio2021laserpowderbed pages 53-56): F Bosio. Laser powder bed fusion of alsi10mg+ 4cu and alsi10mg alloys. Unknown journal, 2021.

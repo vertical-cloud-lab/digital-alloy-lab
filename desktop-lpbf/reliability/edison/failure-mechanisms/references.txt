@@ -1,0 +1,97 @@
+1. (bonhoff2017experimentalandtheoretical pages 6-10): T Bonhoff, M Schniedenharn, and J Stollenwerk. Experimental and theoretical analysis of thermo-optical effects in protective window for selective laser melting. Unknown journal, 2017.
+
+2. (bonhoff2017experimentalandtheoretical pages 1-4): T Bonhoff, M Schniedenharn, and J Stollenwerk. Experimental and theoretical analysis of thermo-optical effects in protective window for selective laser melting. Unknown journal, 2017.
+
+3. (bonhoff2018multiphysicalanalysisof pages 2-3): Tobias Bonhoff, Marcus Poppe, Jochen Stollenwerk, Johannes Henrich Schleifenbaum, and Peter Loosen. Multi-physical analysis of thermo-optical effects for different selective laser melting (slm) scanning strategies. Procedia CIRP, 74:97-101, Jan 2018. URL: https://doi.org/10.1016/j.procir.2018.08.048, doi:10.1016/j.procir.2018.08.048. This article has 10 citations and is from a peer-reviewed journal.
+
+4. (santecchia2020materialreusein pages 11-15): Eleonora Santecchia, Stefano Spigarelli, and Marcello Cabibbo. Material reuse in laser powder bed fusion: side effects of the laser—metal powder interaction. Metals, 10:341, Mar 2020. URL: https://doi.org/10.3390/met10030341, doi:10.3390/met10030341. This article has 203 citations.
+
+5. (waddell2023aninvestigationof pages 1-7): SS Waddell. An investigation of the materials science of metal vapor condensate generated during selective laser melting of ti6al4v. Unknown journal, 2023.
+
+6. (waddell2023aninvestigationof pages 28-34): SS Waddell. An investigation of the materials science of metal vapor condensate generated during selective laser melting of ti6al4v. Unknown journal, 2023.
+
+7. (waddell2023aninvestigationof pages 23-28): SS Waddell. An investigation of the materials science of metal vapor condensate generated during selective laser melting of ti6al4v. Unknown journal, 2023.
+
+8. (searle2024parameterpredictionand pages 5-6): S. Searle, M. Vanini, L. Vanmunster, and B. Vrancken. Parameter prediction and laser alignment for synergistic multi-laser powder bed fusion. Procedia CIRP, 124:82-88, Jan 2024. URL: https://doi.org/10.1016/j.procir.2024.08.076, doi:10.1016/j.procir.2024.08.076. This article has 8 citations and is from a peer-reviewed journal.
+
+9. (searle2023evaluatingtheshift pages 1-2): S Searle, M Vanini, and L Vanmunster. Evaluating the shift in laser alignment during multi-laser powder bed fusion. Unknown journal, 2023.
+
+10. (searle2024parameterpredictionand pages 4-5): S. Searle, M. Vanini, L. Vanmunster, and B. Vrancken. Parameter prediction and laser alignment for synergistic multi-laser powder bed fusion. Procedia CIRP, 124:82-88, Jan 2024. URL: https://doi.org/10.1016/j.procir.2024.08.076, doi:10.1016/j.procir.2024.08.076. This article has 8 citations and is from a peer-reviewed journal.
+
+11. (searle2023evaluatingtheshift pages 3-4): S Searle, M Vanini, and L Vanmunster. Evaluating the shift in laser alignment during multi-laser powder bed fusion. Unknown journal, 2023.
+
+12. (rivera2018nextgenerationfiberlasers pages 3-5): C. Rivera, K. Kennedy, S. Hampton, E. Soukup, A. Brown, D. Dawson, W. Urbanek, M. DeVito, L. DeVito, L. Bao, J. Koponen, K. Gross, Dahv A. Kliner, B. Victor, G. Fanning, D. Balsley, R. L. Farrow, R. Hawke, M. Reynolds, A. Hodges, J. Emery, K. Almonte, M. Nelson, B. Foley, and D. M. Hemenway. Next-generation fiber lasers enabled by high-performance components. Components and Packaging for Laser Systems IV, 10513:27, Feb 2018. URL: https://doi.org/10.1117/12.2292271, doi:10.1117/12.2292271. This article has 8 citations.
+
+13. (liu2022eliminationofcatastrophic pages 83-88): Yuxian Liu, Kaveh Ebadi, Ali Kaan Sunnetcioglu, Sinan Gundogdu, Serdar Sengul, Yuliang Zhao, Yu Lan, Yongming Zhao, Guowen Yang, and Abdullah Demir. Elimination of catastrophic optical mirror damage in continuous-wave high-power laser diodes using multi-section waveguides. Optics Express, 30(18):31539, Aug 2022. URL: https://doi.org/10.1364/oe.461866, doi:10.1364/oe.461866. This article has 20 citations and is from a peer-reviewed journal.
+
+14. (hubner2019novelhighpowerhigh pages 7-9): Marko Hübner, Ingo Will, Jörg Körner, Jürgen Reiter, Mathias Lenski, Johannes Tümmler, Joachim Hein, Bernd Eppich, Arnim Ginolas, and Paul Crump. Novel high-power, high repetition rate laser diode pump modules suitable for high-energy class laser facilities. Instruments, 3:34, Jul 2019. URL: https://doi.org/10.3390/instruments3030034, doi:10.3390/instruments3030034. This article has 13 citations.
+
+15. (song2022processesofthe pages 5-7): Yue Song, Zhiyong Lv, Jiaming Bai, Shen Niu, Zibo Wu, Li Qin, Yongyi Chen, Lei Liang, Yuxin Lei, Peng Jia, Xiaonan Shan, and Lijun Wang. Processes of the reliability and degradation mechanism of high-power semiconductor lasers. Crystals, 12:765, May 2022. URL: https://doi.org/10.3390/cryst12060765, doi:10.3390/cryst12060765. This article has 61 citations.
+
+16. (song2022processesofthe pages 4-5): Yue Song, Zhiyong Lv, Jiaming Bai, Shen Niu, Zibo Wu, Li Qin, Yongyi Chen, Lei Liang, Yuxin Lei, Peng Jia, Xiaonan Shan, and Lijun Wang. Processes of the reliability and degradation mechanism of high-power semiconductor lasers. Crystals, 12:765, May 2022. URL: https://doi.org/10.3390/cryst12060765, doi:10.3390/cryst12060765. This article has 61 citations.
+
+17. (song2022processesofthe pages 2-4): Yue Song, Zhiyong Lv, Jiaming Bai, Shen Niu, Zibo Wu, Li Qin, Yongyi Chen, Lei Liang, Yuxin Lei, Peng Jia, Xiaonan Shan, and Lijun Wang. Processes of the reliability and degradation mechanism of high-power semiconductor lasers. Crystals, 12:765, May 2022. URL: https://doi.org/10.3390/cryst12060765, doi:10.3390/cryst12060765. This article has 61 citations.
+
+18. (rivera2018nextgenerationfiberlasers pages 1-3): C. Rivera, K. Kennedy, S. Hampton, E. Soukup, A. Brown, D. Dawson, W. Urbanek, M. DeVito, L. DeVito, L. Bao, J. Koponen, K. Gross, Dahv A. Kliner, B. Victor, G. Fanning, D. Balsley, R. L. Farrow, R. Hawke, M. Reynolds, A. Hodges, J. Emery, K. Almonte, M. Nelson, B. Foley, and D. M. Hemenway. Next-generation fiber lasers enabled by high-performance components. Components and Packaging for Laser Systems IV, 10513:27, Feb 2018. URL: https://doi.org/10.1117/12.2292271, doi:10.1117/12.2292271. This article has 8 citations.
+
+19. (santecchia2020materialreusein pages 15-17): Eleonora Santecchia, Stefano Spigarelli, and Marcello Cabibbo. Material reuse in laser powder bed fusion: side effects of the laser—metal powder interaction. Metals, 10:341, Mar 2020. URL: https://doi.org/10.3390/met10030341, doi:10.3390/met10030341. This article has 203 citations.
+
+20. (waddell2023aninvestigationof pages 18-23): SS Waddell. An investigation of the materials science of metal vapor condensate generated during selective laser melting of ti6al4v. Unknown journal, 2023.
+
+21. (pauzon2021controlofresidual pages 8-12): C. Pauzon, K. Dietrich, P. Forêt, S. Dubiez-Le Goff, E. Hryha, and G. Witt. Control of residual oxygen of the process atmosphere during laser-powder bed fusion processing of ti-6al-4v. Additive Manufacturing, 38:101765, Feb 2021. URL: https://doi.org/10.1016/j.addma.2020.101765, doi:10.1016/j.addma.2020.101765. This article has 64 citations and is from a highest quality peer-reviewed journal.
+
+22. (pauzon2021controlofresidual pages 1-3): C. Pauzon, K. Dietrich, P. Forêt, S. Dubiez-Le Goff, E. Hryha, and G. Witt. Control of residual oxygen of the process atmosphere during laser-powder bed fusion processing of ti-6al-4v. Additive Manufacturing, 38:101765, Feb 2021. URL: https://doi.org/10.1016/j.addma.2020.101765, doi:10.1016/j.addma.2020.101765. This article has 64 citations and is from a highest quality peer-reviewed journal.
+
+23. (pauzon2021controlofresidual pages 3-6): C. Pauzon, K. Dietrich, P. Forêt, S. Dubiez-Le Goff, E. Hryha, and G. Witt. Control of residual oxygen of the process atmosphere during laser-powder bed fusion processing of ti-6al-4v. Additive Manufacturing, 38:101765, Feb 2021. URL: https://doi.org/10.1016/j.addma.2020.101765, doi:10.1016/j.addma.2020.101765. This article has 64 citations and is from a highest quality peer-reviewed journal.
+
+24. (dietrich2021studiesofindium pages 1-2): Stefan Dietrich, Mihails Kusnezoff, and Alexander Michaelis. Studies of indium tin oxide-based sensing electrodes in potentiometric zirconia solid electrolyte gas sensors. Sensors (Basel, Switzerland), 21:2345, Mar 2021. URL: https://doi.org/10.3390/s21072345, doi:10.3390/s21072345. This article has 7 citations.
+
+25. (dietrich2021studiesofindium pages 2-4): Stefan Dietrich, Mihails Kusnezoff, and Alexander Michaelis. Studies of indium tin oxide-based sensing electrodes in potentiometric zirconia solid electrolyte gas sensors. Sensors (Basel, Switzerland), 21:2345, Mar 2021. URL: https://doi.org/10.3390/s21072345, doi:10.3390/s21072345. This article has 7 citations.
+
+26. (brenner2023recoatercrashesduring pages 1-2): Stefan Brenner, Martin Moser, Lea Strauß, Vesna Nedeljkovic-Groha, and Günther Löwisch. Recoater crashes during powder bed fusion of metal with laser beam: simulative prediction of interference and experimental evaluation of resulting part quality. Progress in Additive Manufacturing, 8:759-768, Jun 2023. URL: https://doi.org/10.1007/s40964-023-00471-2, doi:10.1007/s40964-023-00471-2. This article has 35 citations and is from a peer-reviewed journal.
+
+27. (lu2023recoaterinduceddistortionsand pages 2-4): Xufei Lu, Michele Chiumenti, Miguel Cervera, Mehdi Slimani, and Iban Gonzalez. Recoater-induced distortions and build failures in selective laser melting of thin-walled ti6al4v parts. Journal of Manufacturing and Materials Processing, 7:64, Mar 2023. URL: https://doi.org/10.3390/jmmp7020064, doi:10.3390/jmmp7020064. This article has 23 citations.
+
+28. (lu2023recoaterinduceddistortionsand pages 1-2): Xufei Lu, Michele Chiumenti, Miguel Cervera, Mehdi Slimani, and Iban Gonzalez. Recoater-induced distortions and build failures in selective laser melting of thin-walled ti6al4v parts. Journal of Manufacturing and Materials Processing, 7:64, Mar 2023. URL: https://doi.org/10.3390/jmmp7020064, doi:10.3390/jmmp7020064. This article has 23 citations.
+
+29. (kleszczynski2012errordetectionin pages 3-6): S. Kleszczynski, J. Zur Jacobsmühlen, J.T. Sehrt, and G. Witt. Error detection in laser beam melting systems by high resolution imaging. Unknown, Aug 2012. URL: https://doi.org/10.26153/tsw/15404, doi:10.26153/tsw/15404. This article has 250 citations.
+
+30. (hyer2025demonstratingadvancedsensors pages 34-37): Holden Hyer, Luke Scime, Zackary Snow, Chase Joslin, Trevor McDonald, Clay Leach, Josh Kendall, Brandon Schreiber, and Christian Petrie. Demonstrating advanced sensors for in-situ monitoring towards qualification of nuclear relevant components. Unknown journal, Aug 2025. URL: https://doi.org/10.2172/3002257, doi:10.2172/3002257.
+
+31. (pernetti2023characterizingnanoparticlerelease pages 1-5): Roberta Pernetti, Francesco Galbusera, Alberto Cattenone, Enrico Bergamaschi, Barbara Previtali, and Enrico Oddone. Characterizing nanoparticle release patterns of laser powder bed fusion in metal additive manufacturing: first step towards mitigation measures. Annals of work exposures and health, 67:252-265, Nov 2022. URL: https://doi.org/10.1093/annweh/wxac080, doi:10.1093/annweh/wxac080. This article has 12 citations and is from a peer-reviewed journal.
+
+32. (pernetti2023characterizingnanoparticlerelease pages 23-27): Roberta Pernetti, Francesco Galbusera, Alberto Cattenone, Enrico Bergamaschi, Barbara Previtali, and Enrico Oddone. Characterizing nanoparticle release patterns of laser powder bed fusion in metal additive manufacturing: first step towards mitigation measures. Annals of work exposures and health, 67:252-265, Nov 2022. URL: https://doi.org/10.1093/annweh/wxac080, doi:10.1093/annweh/wxac080. This article has 12 citations and is from a peer-reviewed journal.
+
+33. (pernetti2023characterizingnanoparticlerelease pages 14-20): Roberta Pernetti, Francesco Galbusera, Alberto Cattenone, Enrico Bergamaschi, Barbara Previtali, and Enrico Oddone. Characterizing nanoparticle release patterns of laser powder bed fusion in metal additive manufacturing: first step towards mitigation measures. Annals of work exposures and health, 67:252-265, Nov 2022. URL: https://doi.org/10.1093/annweh/wxac080, doi:10.1093/annweh/wxac080. This article has 12 citations and is from a peer-reviewed journal.
+
+34. (pernetti2023characterizingnanoparticlerelease pages 9-14): Roberta Pernetti, Francesco Galbusera, Alberto Cattenone, Enrico Bergamaschi, Barbara Previtali, and Enrico Oddone. Characterizing nanoparticle release patterns of laser powder bed fusion in metal additive manufacturing: first step towards mitigation measures. Annals of work exposures and health, 67:252-265, Nov 2022. URL: https://doi.org/10.1093/annweh/wxac080, doi:10.1093/annweh/wxac080. This article has 12 citations and is from a peer-reviewed journal.
+
+35. (pernetti2023characterizingnanoparticlerelease pages 20-23): Roberta Pernetti, Francesco Galbusera, Alberto Cattenone, Enrico Bergamaschi, Barbara Previtali, and Enrico Oddone. Characterizing nanoparticle release patterns of laser powder bed fusion in metal additive manufacturing: first step towards mitigation measures. Annals of work exposures and health, 67:252-265, Nov 2022. URL: https://doi.org/10.1093/annweh/wxac080, doi:10.1093/annweh/wxac080. This article has 12 citations and is from a peer-reviewed journal.
+
+36. (polsky2021studyofadditive pages 86-89): Yarom Polsky, Kristina Armstrong, Phillip Chesser, Brian Post, Chris Price, Jian-Cherng Su, and Annie Wang. Study of additive manufacturing applications to geothermal technologies final project report. ArXiv, Oct 2021. URL: https://doi.org/10.2172/1778076, doi:10.2172/1778076. This article has 5 citations.
+
+37. (sun2023explosionriskof pages 8-9): Siheng Sun, Chonglin Xing, Jianxu Ding, Yan Cheng, Kai Liu, and Lei Pang. Explosion risk of metal powder used in additive manufacturing. Processes, 11:2943, Oct 2023. URL: https://doi.org/10.3390/pr11102943, doi:10.3390/pr11102943. This article has 6 citations.
+
+38. (sun2023explosionriskof pages 11-12): Siheng Sun, Chonglin Xing, Jianxu Ding, Yan Cheng, Kai Liu, and Lei Pang. Explosion risk of metal powder used in additive manufacturing. Processes, 11:2943, Oct 2023. URL: https://doi.org/10.3390/pr11102943, doi:10.3390/pr11102943. This article has 6 citations.
+
+39. (sun2023explosionriskof pages 9-11): Siheng Sun, Chonglin Xing, Jianxu Ding, Yan Cheng, Kai Liu, and Lei Pang. Explosion risk of metal powder used in additive manufacturing. Processes, 11:2943, Oct 2023. URL: https://doi.org/10.3390/pr11102943, doi:10.3390/pr11102943. This article has 6 citations.
+
+40. (sun2023explosionriskof pages 4-7): Siheng Sun, Chonglin Xing, Jianxu Ding, Yan Cheng, Kai Liu, and Lei Pang. Explosion risk of metal powder used in additive manufacturing. Processes, 11:2943, Oct 2023. URL: https://doi.org/10.3390/pr11102943, doi:10.3390/pr11102943. This article has 6 citations.
+
+41. (sun2023explosionriskof pages 1-2): Siheng Sun, Chonglin Xing, Jianxu Ding, Yan Cheng, Kai Liu, and Lei Pang. Explosion risk of metal powder used in additive manufacturing. Processes, 11:2943, Oct 2023. URL: https://doi.org/10.3390/pr11102943, doi:10.3390/pr11102943. This article has 6 citations.
+
+42. (stittgen2020towardsoperatingcurves pages 2-3): Tobias Stittgen and Johannes Henrich Schleifenbaum. Towards operating curves of additive manufacturing equipment: production logistics and its contribution to increased productivity and reduced throughput time. Procedia CIRP, 93:14-19, Jan 2020. URL: https://doi.org/10.1016/j.procir.2020.06.006, doi:10.1016/j.procir.2020.06.006. This article has 16 citations and is from a peer-reviewed journal.
+
+43. (stittgen2020towardsoperatingcurves pages 4-6): Tobias Stittgen and Johannes Henrich Schleifenbaum. Towards operating curves of additive manufacturing equipment: production logistics and its contribution to increased productivity and reduced throughput time. Procedia CIRP, 93:14-19, Jan 2020. URL: https://doi.org/10.1016/j.procir.2020.06.006, doi:10.1016/j.procir.2020.06.006. This article has 16 citations and is from a peer-reviewed journal.
+
+44. (benson2012safetyconsiderationswhen pages 2-3): JM Benson. Safety considerations when handling metal powders. Unknown journal, 2012.
+
+45. (hossain2025residualstressmitigation pages 12-14): Md. Arman Hossain. Residual stress mitigation and distortion control in laser powder bed fusion components for high-reliability engineering applications. American Journal of Advanced Technology and Engineering Solutions, 01:173-215, May 2025. URL: https://doi.org/10.63125/1b3nyj37, doi:10.63125/1b3nyj37. This article has 10 citations.
+
+46. (stittgen2020towardsoperatingcurves pages 3-4): Tobias Stittgen and Johannes Henrich Schleifenbaum. Towards operating curves of additive manufacturing equipment: production logistics and its contribution to increased productivity and reduced throughput time. Procedia CIRP, 93:14-19, Jan 2020. URL: https://doi.org/10.1016/j.procir.2020.06.006, doi:10.1016/j.procir.2020.06.006. This article has 16 citations and is from a peer-reviewed journal.
+
+47. (kusich2017exposuremonitoringand pages 14-18): Tyler John Kusich. Exposure monitoring and controlling hazards in additive manufacturing processes. ArXiv, 2017. URL: https://doi.org/10.33915/etd.4007, doi:10.33915/etd.4007. This article has 0 citations.
+
+48. (sun2023explosionriskof pages 2-3): Siheng Sun, Chonglin Xing, Jianxu Ding, Yan Cheng, Kai Liu, and Lei Pang. Explosion risk of metal powder used in additive manufacturing. Processes, 11:2943, Oct 2023. URL: https://doi.org/10.3390/pr11102943, doi:10.3390/pr11102943. This article has 6 citations.
+
+49. (kusich2017exposuremonitoringand pages 7-10): Tyler John Kusich. Exposure monitoring and controlling hazards in additive manufacturing processes. ArXiv, 2017. URL: https://doi.org/10.33915/etd.4007, doi:10.33915/etd.4007. This article has 0 citations.

@@ -1,0 +1,57 @@
+1. (keller1982reliabilityanalysisof pages 14-15): A. Z. Keller, A.R.R. Kamath, and U. D. Perera. Reliability analysis of cnc machine tools. Reliability Engineering, 3:449-473, Nov 1982. URL: https://doi.org/10.1016/0143-8174(82)90036-1, doi:10.1016/0143-8174(82)90036-1. This article has 462 citations.
+
+2. (keller1982reliabilityanalysisof pages 15-18): A. Z. Keller, A.R.R. Kamath, and U. D. Perera. Reliability analysis of cnc machine tools. Reliability Engineering, 3:449-473, Nov 1982. URL: https://doi.org/10.1016/0143-8174(82)90036-1, doi:10.1016/0143-8174(82)90036-1. This article has 462 citations.
+
+3. (kiran2026reliabilityimprovementin pages 1-3): G. Shashi Kiran, M. R. Shivakumar, C. G. Ramachandra, K. Rameshbabu, and H. K. Sachidananda. Reliability improvement in cnc manufacturing through lean six sigma dmaic: an empirical study on mean time between failures. Scientific Reports, Nov 2026. URL: https://doi.org/10.1038/s41598-026-78286-8, doi:10.1038/s41598-026-78286-8. This article has 0 citations and is from a peer-reviewed journal.
+
+4. (muhaba2026anintegratedramdfmeca pages 7-8): Aragaw Mulu Muhaba. An integrated ramd-fmeca framework for reliability-centered maintenance and spare parts management: an industrial case study on cnc machining centers. Advances in Mechanical Engineering, Nov 2026. URL: https://doi.org/10.1177/16878132261501061, doi:10.1177/16878132261501061. This article has 0 citations and is from a peer-reviewed journal.
+
+5. (patil2021reliabilitymaintainabilityand pages 19-22): Rajkumar Bhimgonda Patil, Mohamed Arezki Mellal, Anand K. Bewoor, and Sameer Al-Dahidi. Reliability, maintainability, and availability analysis of a computerized numerical control machine tool using markov chains. Acta Polytechnica Hungarica, 18:45-70, Jan 2021. URL: https://doi.org/10.12700/aph.18.6.2021.6.3, doi:10.12700/aph.18.6.2021.6.3. This article has 24 citations and is from a peer-reviewed journal.
+
+6. (arts2018maintenanceservicelogistics pages 7-11): Joachim Arts, Rob Basten, and Geert-Jan van Houtum. Maintenance service logistics. Operations, Logistics and Supply Chain Management, pages 493-517, Aug 2018. URL: https://doi.org/10.1007/978-3-319-92447-2\_22, doi:10.1007/978-3-319-92447-2\_22. This article has 30 citations.
+
+7. (penevUnknownyearserviceengineerminimization pages 13-15): NKN Penev. Service engineer minimization with availability per system and engineer knowledge constraints. Unknown journal, Unknown year.
+
+8. (brunschot2015determiningtheeffect pages 62-65): TJH van Brunschot. Determining the effect of usage on costs and availability of medical scanners for a service contract redesign at philips healthcare. Unknown journal, 2015.
+
+9. (price2014exhibita pages 5-6): A Price. Exhibit a. Unknown journal, 2014.
+
+10. (barretiri2021hospitaloperationsmanagement–a pages 79-81): LG Barretiri. Hospital operations management–a lean healthcare approach to improve medical imaging management processes of a portuguese public hospital. Unknown journal, 2021.
+
+11. (jalil2011customerinformationdriven pages 29-32): M Jalil. Customer information driven after sales service management: lessons from spare parts logistics. Unknown journal, 2011.
+
+12. (straehle2015winninginindustrial pages 7-9): O Straehle, P Roth, and C Herr. Winning in industrial service: the hallmarks of a service champion. Unknown journal, 2015.
+
+13. (renaud2024stayingontrack pages 13-14): Oliver Renaud, Nathalie Aulner, Audrey Salles, Nadia Halidi, Maia Brunstein, Adeline Mallet, Karin Aumayr, Stefan Terjung, Daniel Levy, Saskia Lippens, Jean‐Marc Verbavatz, Thomas Heuser, Rachel Santarella‐Mellwig, Jean‐Yves Tinevez, Tatiana Woller, Alexander Botzki, Christopher Cawthorne, and Sebastian Munck. Staying on track – keeping things running in a high‐end scientific imaging core facility. Journal of Microscopy, 294:276-294, Apr 2024. URL: https://doi.org/10.1111/jmi.13304, doi:10.1111/jmi.13304. This article has 14 citations.
+
+14. (renaud2024stayingontrack pages 13-13): Oliver Renaud, Nathalie Aulner, Audrey Salles, Nadia Halidi, Maia Brunstein, Adeline Mallet, Karin Aumayr, Stefan Terjung, Daniel Levy, Saskia Lippens, Jean‐Marc Verbavatz, Thomas Heuser, Rachel Santarella‐Mellwig, Jean‐Yves Tinevez, Tatiana Woller, Alexander Botzki, Christopher Cawthorne, and Sebastian Munck. Staying on track – keeping things running in a high‐end scientific imaging core facility. Journal of Microscopy, 294:276-294, Apr 2024. URL: https://doi.org/10.1111/jmi.13304, doi:10.1111/jmi.13304. This article has 14 citations.
+
+15. (miinalainen2026runninganelectron pages 8-9): Ilkka Miinalainen and Eija Jokitalo. Running an electron microscopy core facility. Journal of Microscopy, 302:346-357, Apr 2026. URL: https://doi.org/10.1111/jmi.70088, doi:10.1111/jmi.70088. This article has 0 citations.
+
+16. (miinalainen2026runninganelectron pages 8-8): Ilkka Miinalainen and Eija Jokitalo. Running an electron microscopy core facility. Journal of Microscopy, 302:346-357, Apr 2026. URL: https://doi.org/10.1111/jmi.70088, doi:10.1111/jmi.70088. This article has 0 citations.
+
+17. (arts2018maintenanceservicelogistics pages 13-16): Joachim Arts, Rob Basten, and Geert-Jan van Houtum. Maintenance service logistics. Operations, Logistics and Supply Chain Management, pages 493-517, Aug 2018. URL: https://doi.org/10.1007/978-3-319-92447-2\_22, doi:10.1007/978-3-319-92447-2\_22. This article has 30 citations.
+
+18. (asamoah2025thesilentepidemic pages 3-6): Ramseyer Adekorang Asamoah, Celene Dzreke, Evans Dzreke, and David Kanzin. The silent epidemic: equipment maintenance failures and patient outcomes in ghana's healthcare system. Advanced Research Journal, Aug 2025. URL: https://doi.org/10.71350/3062192586, doi:10.71350/3062192586. This article has 5 citations.
+
+19. (stip2020onamethod pages 1-4): J. Stip and G.J. Van Houtum. On a method to improve your service boms within spare parts management. International Journal of Production Economics, 221:107466, Mar 2020. URL: https://doi.org/10.1016/j.ijpe.2019.08.001, doi:10.1016/j.ijpe.2019.08.001. This article has 18 citations and is from a domain leading peer-reviewed journal.
+
+20. (stip2020onamethod pages 19-22): J. Stip and G.J. Van Houtum. On a method to improve your service boms within spare parts management. International Journal of Production Economics, 221:107466, Mar 2020. URL: https://doi.org/10.1016/j.ijpe.2019.08.001, doi:10.1016/j.ijpe.2019.08.001. This article has 18 citations and is from a domain leading peer-reviewed journal.
+
+21. (oni2026strategiesforimproving pages 2-4): Emmanuel Abiodun Oni, Oluwaseun O. Oyelayo, Michael Oluwatobi Adegunlola, Abraham Aremu Adewale, Oluwaseun Olaitan Oloyede, Zaccheaus Bamise James, Victoria Mathew, Olalere Timothy Orodiran, and Paul Shola Ayanlola. Strategies for improving access and effectiveness of ct and mri imaging modalities in low-middle-income countries: a review. Nigerian Journal of Applied Physics, 2:169-180, Jul 2026. URL: https://doi.org/10.62292/njap-v2i1-2026-53, doi:10.62292/njap-v2i1-2026-53. This article has 0 citations.
+
+22. (asamoah2025thesilentepidemic pages 11-14): Ramseyer Adekorang Asamoah, Celene Dzreke, Evans Dzreke, and David Kanzin. The silent epidemic: equipment maintenance failures and patient outcomes in ghana's healthcare system. Advanced Research Journal, Aug 2025. URL: https://doi.org/10.71350/3062192586, doi:10.71350/3062192586. This article has 5 citations.
+
+23. (chambi2026maintenancestrategiesfor pages 2-4): Nelson Chambi, Celso Sanga, and Alejandra Sanga. Maintenance strategies for medical equipment: a systematic review of their effects on reliability, availability, safety, and costs. Technologies, 14(11):709, Nov 2026. URL: https://doi.org/10.3390/technologies14110709, doi:10.3390/technologies14110709. This article has 0 citations.
+
+24. (opokugyamfi2025equipmentdowntimeand pages 9-12): Daniel Opoku-Gyamfi, Akouetevi Aduayom-Ahego, Christian Kwaku Agbewoavi, Cecil Owusu Bempah, Joseph Pitoor Bikala, Deborah Adiki Aniteye, Prince Oduro, Harriet Amakye Ansah, Michael Kuaku Bansah, and Zenith Yamoah. Equipment downtime and the absence of standardized practices in ghanaian prosthetics and orthotics clinics: a narrative report from field observations. MedRxiv, Aug 2025. URL: https://doi.org/10.1101/2025.08.17.25333853, doi:10.1101/2025.08.17.25333853. This article has 1 citations.
+
+25. (ibrahim2025validationofa pages 4-5): Nahimiya Husen Ibrahim, James Wallace, Davide Piaggio, and Leandro Pecchia. Validation of a framework for assessing healthcare facilities in low-resource settings: a field study in selected facilities in ethiopia. Health and Technology, 15:201-209, Jan 2025. URL: https://doi.org/10.1007/s12553-025-00943-1, doi:10.1007/s12553-025-00943-1. This article has 12 citations and is from a peer-reviewed journal.
+
+26. (patil2021reliabilitymaintainabilityand pages 9-12): Rajkumar Bhimgonda Patil, Mohamed Arezki Mellal, Anand K. Bewoor, and Sameer Al-Dahidi. Reliability, maintainability, and availability analysis of a computerized numerical control machine tool using markov chains. Acta Polytechnica Hungarica, 18:45-70, Jan 2021. URL: https://doi.org/10.12700/aph.18.6.2021.6.3, doi:10.12700/aph.18.6.2021.6.3. This article has 24 citations and is from a peer-reviewed journal.
+
+27. (brunschot2015determiningtheeffect pages 19-21): TJH van Brunschot. Determining the effect of usage on costs and availability of medical scanners for a service contract redesign at philips healthcare. Unknown journal, 2015.
+
+28. (price2014exhibita pages 6-7): A Price. Exhibit a. Unknown journal, 2014.
+
+29. (arts2018maintenanceservicelogistics pages 11-13): Joachim Arts, Rob Basten, and Geert-Jan van Houtum. Maintenance service logistics. Operations, Logistics and Supply Chain Management, pages 493-517, Aug 2018. URL: https://doi.org/10.1007/978-3-319-92447-2\_22, doi:10.1007/978-3-319-92447-2\_22. This article has 30 citations.

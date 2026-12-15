@@ -1,0 +1,13 @@
+We are modeling the availability of metal laser powder bed fusion (LPBF) machines in university labs. In our model, most of a commercial machine's downtime is waiting, not repair: after a fault, a wait of 2-10 working days for the maker's service engineer (in 20-100 % of events, depending on the cause), and a wait of 5-60 working days for a part that isn't on hand. These waits are our estimates. We want published evidence to check or replace them, from LPBF if it exists and otherwise from comparable equipment.
+
+Find, with citations and links:
+
+1. Field-service response times (fault report to engineer on site) and times to restore, as measured distributions or averages, for: metal AM machines; industrial laser systems (laser cutting, welding, marking); CNC machine tools; semiconductor process tools; medical imaging equipment (CT, MRI), where uptime is both measured and contracted; and scientific instruments in university core facilities (electron microscopes, NMR, mass spectrometers). Include field-service industry benchmarks (first-time fix rate, the share of visits that need a second visit because a part was missing, mean time to repair) where they come from surveys of real operations.
+
+2. Spare-parts lead times and stock-out rates for the makers' parts of such equipment: how often a needed part is not on hand, and how long it takes to arrive (for example laser sources, galvo scanners, chillers, control boards, sensors). Include makers' published repair or exchange turnaround times (for example for galvo scanners or fiber lasers) and parts-availability commitments.
+
+3. Studies of downtime of shared instruments in universities or core facilities: the fraction of time down, the causes, the time spent waiting for service engineers or parts, and the effect of service contracts (for example ABRF surveys or core-facility reports).
+
+4. Equipment uptime with and without on-site service (for example imaging equipment in low-resource or remote settings), showing how much of the downtime is waiting.
+
+For each figure give the number, the equipment and setting, the sample size and period, whether it is a measurement, a survey, a model or a vendor claim, and the source. Say plainly where nothing was found.
