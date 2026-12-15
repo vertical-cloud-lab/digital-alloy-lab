@@ -1,0 +1,43 @@
+# Edison literature runs for the 200 W + induction study
+
+Seven Edison Scientific `LITERATURE_HIGH` runs behind [`../README.md`](../README.md) (issue 450). Each folder holds the
+query (`query.txt`), the task id and submission time (`_task_id.json`), the formatted answer (`answer.md`), its
+tables (`artifact-NN.md`), the reference list (`references.txt`) and the full trajectory (`task_verbose.json`).
+
+| Folder | Submitted (UTC, 2026-12-15) | Topic | Used in |
+|---|---|---|---|
+| [`lsr-surrogate`](lsr-surrogate/answer.md) | 04:13 | Laser surface remelting of cast Al as an LPBF screen, and how well it predicted LPBF | §5.1 |
+| [`preheat-induction`](preheat-induction/answer.md) | 04:13 | What preheat does for Al LPBF; induction-heated systems; Al LPBF at 200 W or less | §5.2, §5.4 |
+| [`preplaced-thin-layers`](preplaced-thin-layers/answer.md) | 04:13 | Pre-placed powder layers; single- and few-layer pads | §3.1, §5.3 |
+| [`small-melt-casting`](small-melt-casting/answer.md) | 04:40 | Melting and casting 10–30 g Al buttons in this furnace | §4, §5.1 |
+| [`absorptivity-calorimetry`](absorptivity-calorimetry/answer.md) | 04:40 | Al absorptivity at 1070 nm by calorimetry; cooling rates and cell spacing; a calorimetry protocol | §3, §6 |
+| [`crack-indices`](crack-indices/answer.md) | 05:17 | Published Kou-index values for reference Al alloys; how they ranked LPBF cracking; single-track and pad crack metrics | §5.1, §6 |
+| [`mg-zn-recovery`](mg-zn-recovery/answer.md) | 05:18 | Mg, Zn and Li losses in small melts under argon and vacuum; overcharges; composition checks | §4 |
+
+**How the answers were used.** Numbers in the main README that come from these runs say so and link the answer.
+DOIs the README cites were resolved at doi.org and their Crossref titles checked. The papers themselves weren't
+re-read, so their numbers are as Edison extracted them.
+
+**Corrections.**
+- The three 04:13 queries said the lab "has" a 200 W laser and a gas atomizer making 0.5–2 kg batches. It owns no
+  laser yet, and its atomizer is the AMAZEMET rePOWDER ultrasonic unit. Neither error changes what the answers
+  found in the literature.
+- `small-melt-casting` gave 5–20 % Mg and 10–50 % Zn losses under argon without a source. `mg-zn-recovery` looked
+  for measurements at this scale, found none, and extrapolated much smaller losses (Zn under 1 %, Mg 1–5 %). The
+  main README uses the second.
+- `lsr-surrogate` and `crack-indices` described Hyer et al. 2021 differently. The paper's abstract and the text
+  Edison extracted settle it: six binaries (0.5, 1, 2, 4, 12.6 and 16 % Si) were printed; 1 % and 2 % Si cracked,
+  0.5 % showed hairline cracks, and 4 % and up didn't.
+- `crack-indices` leans on a 2026 validation study that Edison read but for which no public copy was found. The main
+  README labels its numbers that way.
+
+**Redaction.** The trajectories quote paper text, including corresponding authors' e-mail addresses. Those were
+replaced with `[email removed]` before commit (inside JSON strings, so the files still parse).
+
+**Rerun.** From the repo root, with `EDISON_PLATFORM_API_KEY` set:
+
+```bash
+python desktop-lpbf/200w-induction/edison/run_edison.py submit <folder> LITERATURE_HIGH
+python desktop-lpbf/200w-induction/edison/run_edison.py wait <folder> [<folder> ...]   # one foreground call
+python desktop-lpbf/200w-induction/edison/run_edison.py fetch <folder>
+```

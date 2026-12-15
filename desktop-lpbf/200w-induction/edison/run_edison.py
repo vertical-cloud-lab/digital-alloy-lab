@@ -16,6 +16,7 @@ The API key is read from EDISON_PLATFORM_API_KEY and never printed.
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -24,6 +25,18 @@ from edison_client import EdisonClient, JobNames
 
 HERE = Path(__file__).resolve().parent
 DONE = {"success", "fail", "failed", "cancelled", "error"}
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}")
+
+
+def redact(o):
+    """Replace e-mail addresses (quoted from papers) in every string; this repo is public."""
+    if isinstance(o, dict):
+        return {k: redact(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [redact(v) for v in o]
+    if isinstance(o, str):
+        return EMAIL.sub("[email removed]", o)
+    return o
 
 
 def client():
@@ -55,7 +68,7 @@ def fetch(name, c=None):
     path = folder(name)
     task_id = json.loads((path / "_task_id.json").read_text())["task_id"]
     task = c.get_task(task_id=task_id, verbose=True)
-    data = task.model_dump(mode="json") if hasattr(task, "model_dump") else dict(task)
+    data = redact(task.model_dump(mode="json") if hasattr(task, "model_dump") else dict(task))
     (path / "task_verbose.json").write_text(json.dumps(data, indent=1) + "\n")
     answer = (((data.get("environment_frame") or {}).get("state") or {}).get("state") or {})
     answer = ((answer.get("response") or {}).get("answer")) or {}

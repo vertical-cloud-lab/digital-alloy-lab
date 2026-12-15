@@ -1,0 +1,59 @@
+1. (smalcerz2021kineticsofzinc pages 4-7): Albert Smalcerz, Bartosz Wecki, Leszek Blacha, Jerzy Labaj, Maciej Jodkowski, and Adrian Smagor. Kinetics of zinc evaporation from aluminium alloys melted using vim and ism technologies. Materials, 14:6641, Nov 2021. URL: https://doi.org/10.3390/ma14216641, doi:10.3390/ma14216641. This article has 10 citations.
+
+2. (smalcerz2021kineticsofzinc pages 7-9): Albert Smalcerz, Bartosz Wecki, Leszek Blacha, Jerzy Labaj, Maciej Jodkowski, and Adrian Smagor. Kinetics of zinc evaporation from aluminium alloys melted using vim and ism technologies. Materials, 14:6641, Nov 2021. URL: https://doi.org/10.3390/ma14216641, doi:10.3390/ma14216641. This article has 10 citations.
+
+3. (smalcerz2022eliminationofzinc pages 1-2): A. Smalcerz, L. Blacha, B. Węcki, D.G. Desisa, J. Łabaj, and M. Jodkowski. Elimination of zinc from aluminum during remelting in an vacuum induction furnace. Archives of Foundry Engineering, pages 11-18, Jan 2022. URL: https://doi.org/10.24425/afe.2022.140231, doi:10.24425/afe.2022.140231. This article has 2 citations.
+
+4. (bartl2022influenceofsurface pages 8-10): Marko Bärtl, Xiao Xiao, Jürgen Brillo, and Frank Palm. Influence of surface tension and evaporation on melt dynamics of aluminum alloys for laser powder bed fusion. Journal of Materials Engineering and Performance, 31:6221-6233, Jan 2022. URL: https://doi.org/10.1007/s11665-022-06592-z, doi:10.1007/s11665-022-06592-z. This article has 34 citations and is from a peer-reviewed journal.
+
+5. (bartl2022influenceofsurface pages 10-11): Marko Bärtl, Xiao Xiao, Jürgen Brillo, and Frank Palm. Influence of surface tension and evaporation on melt dynamics of aluminum alloys for laser powder bed fusion. Journal of Materials Engineering and Performance, 31:6221-6233, Jan 2022. URL: https://doi.org/10.1007/s11665-022-06592-z, doi:10.1007/s11665-022-06592-z. This article has 34 citations and is from a peer-reviewed journal.
+
+6. (osoba2018reviewonoxide pages 2-3): L. Osoba, O. Owolabi, S. I. Talabi, and S. Adeosun. Review on oxide formation and aluminum recovery mechanism during secondary smelting. ArXiv, 2:45-51, Jul 2018. URL: https://doi.org/10.7494/jcme.2018.2.2.45, doi:10.7494/jcme.2018.2.2.45. This article has 23 citations.
+
+7. (gupta2006developmentandcharacterization pages 1-2): R.K. Gupta, Niraj Nayan, G. Nagasireesha, and S.C. Sharma. Development and characterization of al–li alloys. Materials Science and Engineering A-structural Materials Properties Microstructure and Processing, 420:228-234, Mar 2006. URL: https://doi.org/10.1016/j.msea.2006.01.045, doi:10.1016/j.msea.2006.01.045. This article has 284 citations.
+
+8. (gupta2006developmentandcharacterization pages 2-4): R.K. Gupta, Niraj Nayan, G. Nagasireesha, and S.C. Sharma. Development and characterization of al–li alloys. Materials Science and Engineering A-structural Materials Properties Microstructure and Processing, 420:228-234, Mar 2006. URL: https://doi.org/10.1016/j.msea.2006.01.045, doi:10.1016/j.msea.2006.01.045. This article has 284 citations.
+
+9. (hu2022effectofultrasonicassisted pages 10-12): Yuqi Hu, Ripeng Jiang, Xiaoqian Li, and Renjun Hu. Effect of ultrasonic-assisted casting on the hydrogen and lithium content of al-li alloy. Materials, 15:1081, Jan 2022. URL: https://doi.org/10.3390/ma15031081, doi:10.3390/ma15031081. This article has 21 citations.
+
+10. (friedrich2009designofal pages 36-40): Bernd Friedrich, Alexander Arnold, Roger Sauermann, and Tony Noll. Design of al and al–li alloys for thixoforming. ArXiv, pages 105-145, Oct 2009. URL: https://doi.org/10.1002/9783527623969.ch4, doi:10.1002/9783527623969.ch4. This article has 1 citations.
+
+11. (bellot2001evaporationoffe pages 2-3): J. P. Bellot, H. Duval, M. Ritchie, A. Mitchell, and D. Ablitzer. Evaporation of fe and cr from induction-stirred austenitic stainless steel. influence of the inert gas pressure. Isij International, 41:696-705, Jul 2001. URL: https://doi.org/10.2355/isijinternational.41.696, doi:10.2355/isijinternational.41.696. This article has 38 citations and is from a peer-reviewed journal.
+
+12. (bellot2001evaporationoffe pages 1-2): J. P. Bellot, H. Duval, M. Ritchie, A. Mitchell, and D. Ablitzer. Evaporation of fe and cr from induction-stirred austenitic stainless steel. influence of the inert gas pressure. Isij International, 41:696-705, Jul 2001. URL: https://doi.org/10.2355/isijinternational.41.696, doi:10.2355/isijinternational.41.696. This article has 38 citations and is from a peer-reviewed journal.
+
+13. (moser1998newthermodynamicdata pages 3-4): Z. Moser, W. Zakulski, K. Rzyman, W. Gasior, Z. Panek, I. Katayama, T. Matsuda, Y. Fukuda, T. Iida, Z. Zajaczkowski, and J. Botor. New thermodynamic data for liquid aluminum-magnesium alloys from emf, vapor pressures, and calorimetric studies. Feb 1998. URL: https://doi.org/10.1361/105497198770342733, doi:10.1361/105497198770342733. This article has 36 citations.
+
+14. (selvaraj2026alloybotondemandsynthesis pages 13-17): Vignesh Selvaraj, Pakorn Boonpetch, Anagh Dutta, Ming En Pek, and Sebastian Alexander Kube. Alloybot: on-demand synthesis of bulk alloys by automatic arc-melting. Unknown journal, May 2026. URL: https://doi.org/10.21203/rs.3.rs-9761885/v1, doi:10.21203/rs.3.rs-9761885/v1.
+
+15. (boonpetch2026alloybotsynthesisof pages 26-30): P Boonpetch. Alloybot synthesis of bulk alloys by automatic weighing and arc-melting. Unknown journal, 2026.
+
+16. (savov2000evaporationofcu pages 6-7): Luben Savov and Dieter Janke. Evaporation of cu and sn from induction-stirred iron-based melts treated at reduced pressure. Isij International, 40:95-104, Feb 2000. URL: https://doi.org/10.2355/isijinternational.40.95, doi:10.2355/isijinternational.40.95. This article has 100 citations and is from a peer-reviewed journal.
+
+17. (bellot2001evaporationoffe pages 5-5): J. P. Bellot, H. Duval, M. Ritchie, A. Mitchell, and D. Ablitzer. Evaporation of fe and cr from induction-stirred austenitic stainless steel. influence of the inert gas pressure. Isij International, 41:696-705, Jul 2001. URL: https://doi.org/10.2355/isijinternational.41.696, doi:10.2355/isijinternational.41.696. This article has 38 citations and is from a peer-reviewed journal.
+
+18. (bellot2001evaporationoffe pages 5-6): J. P. Bellot, H. Duval, M. Ritchie, A. Mitchell, and D. Ablitzer. Evaporation of fe and cr from induction-stirred austenitic stainless steel. influence of the inert gas pressure. Isij International, 41:696-705, Jul 2001. URL: https://doi.org/10.2355/isijinternational.41.696, doi:10.2355/isijinternational.41.696. This article has 38 citations and is from a peer-reviewed journal.
+
+19. (friedrich2009designofal pages 32-36): Bernd Friedrich, Alexander Arnold, Roger Sauermann, and Tony Noll. Design of al and al–li alloys for thixoforming. ArXiv, pages 105-145, Oct 2009. URL: https://doi.org/10.1002/9783527623969.ch4, doi:10.1002/9783527623969.ch4. This article has 1 citations.
+
+20. (das2006reductionofoxidative pages 9-12): Dr. Subodh K. Das and Shridas Ningileri. Reduction of oxidative melt loss of aluminum and its alloys. ArXiv, Mar 2006. URL: https://doi.org/10.2172/877410, doi:10.2172/877410. This article has 12 citations.
+
+21. (osoba2018reviewonoxide pages 1-2): L. Osoba, O. Owolabi, S. I. Talabi, and S. Adeosun. Review on oxide formation and aluminum recovery mechanism during secondary smelting. ArXiv, 2:45-51, Jul 2018. URL: https://doi.org/10.7494/jcme.2018.2.2.45, doi:10.7494/jcme.2018.2.2.45. This article has 23 citations.
+
+22. (das2006reductionofoxidative pages 23-27): Dr. Subodh K. Das and Shridas Ningileri. Reduction of oxidative melt loss of aluminum and its alloys. ArXiv, Mar 2006. URL: https://doi.org/10.2172/877410, doi:10.2172/877410. This article has 12 citations.
+
+23. (seidel2021comparisonofelemental pages 7-8): Peter Seidel, Doreen Ebert, Robert Schinke, Robert Möckel, Simone Raatz, Madlen Chao, Elke Niederschlag, Thilo Kreschel, Richard Gloaguen, and Axel D. Renno. Comparison of elemental analysis techniques for the characterization of commercial alloys. Metals, 11:736, Apr 2021. URL: https://doi.org/10.3390/met11050736, doi:10.3390/met11050736. This article has 36 citations.
+
+24. (seidel2021comparisonofelemental pages 4-5): Peter Seidel, Doreen Ebert, Robert Schinke, Robert Möckel, Simone Raatz, Madlen Chao, Elke Niederschlag, Thilo Kreschel, Richard Gloaguen, and Axel D. Renno. Comparison of elemental analysis techniques for the characterization of commercial alloys. Metals, 11:736, Apr 2021. URL: https://doi.org/10.3390/met11050736, doi:10.3390/met11050736. This article has 36 citations.
+
+25. (seidel2021comparisonofelemental pages 10-13): Peter Seidel, Doreen Ebert, Robert Schinke, Robert Möckel, Simone Raatz, Madlen Chao, Elke Niederschlag, Thilo Kreschel, Richard Gloaguen, and Axel D. Renno. Comparison of elemental analysis techniques for the characterization of commercial alloys. Metals, 11:736, Apr 2021. URL: https://doi.org/10.3390/met11050736, doi:10.3390/met11050736. This article has 36 citations.
+
+26. (hu2022effectofultrasonicassisted pages 1-2): Yuqi Hu, Ripeng Jiang, Xiaoqian Li, and Renjun Hu. Effect of ultrasonic-assisted casting on the hydrogen and lithium content of al-li alloy. Materials, 15:1081, Jan 2022. URL: https://doi.org/10.3390/ma15031081, doi:10.3390/ma15031081. This article has 21 citations.
+
+27. (hu2022effectofultrasonicassisted pages 2-7): Yuqi Hu, Ripeng Jiang, Xiaoqian Li, and Renjun Hu. Effect of ultrasonic-assisted casting on the hydrogen and lithium content of al-li alloy. Materials, 15:1081, Jan 2022. URL: https://doi.org/10.3390/ma15031081, doi:10.3390/ma15031081. This article has 21 citations.
+
+28. (jenkins2022productionofnbvzr pages 1-7): Mikayla Jenkins. Production of nbvzr refractory multi-principal element alloy for research application. Dissertation, 2022. URL: https://doi.org/10.7936/3n9d-qe39, doi:10.7936/3n9d-qe39. This article has 0 citations.
+
+29. (jenkins2022productionofnbvzr pages 7-12): Mikayla Jenkins. Production of nbvzr refractory multi-principal element alloy for research application. Dissertation, 2022. URL: https://doi.org/10.7936/3n9d-qe39, doi:10.7936/3n9d-qe39. This article has 0 citations.
+
+30. (dalaker2025oxidationofaluminium pages 1-3): Halvor Dalaker and Martin Syvertsen. Oxidation of Aluminium Melts in Dry and Moist Atmospheres, pages 1161-1167. Springer Nature Switzerland, Jan 2025. URL: https://doi.org/10.1007/978-3-031-80676-6\_144, doi:10.1007/978-3-031-80676-6\_144. This article has 0 citations.
