@@ -1029,16 +1029,17 @@ rather than a new run:
 
 - **The head:** its lens exit swings toward the plate (+y) and its top toward the nozzle (−y). A digital angle gauge
   on a face square to the lens axis (the head's mounting face) reads the tilt, falling toward the nozzle.
-- **The guide beam:** hold one galvo command over the plate (its center, say) for the whole check. Mark the red spot
-  on a card with a fine scale lying on the plate, raise the card 50 mm on a block against a fence so it can't shift
-  sideways, and mark the spot again. Do this with the head level, then tilted. The pass test is the difference: the
-  tilted head's shift between the two heights, minus the level head's, must be 50 mm × tan(tilt) toward +y (0.87 mm at
-  1°, 2.6 mm at 3°; up to 4 % more where the field's own lean is large). Toward the nozzle means the sign is wrong.
-  Each shift on its own also holds the field's lean, 36–203 mrad toward +y over the blanks (k 0.58–0.86,
-  `returns.geometry`), or 1.8–10 mm per 50 mm, so neither one alone can tell the sign. Galvo zero, where the lean is
-  the head's tilt alone, lands on the lens axis at (0, −30), over the slot nozzle rather than the plate; a card on the
-  nozzle's top works there, and the level head's shift should then be about zero. The slide is 130 mm up, so a 100 mm
-  block fits and doubles the shift.
+- **The guide beam:** hold one galvo command over the plate (its center, say) for the whole check, and don't re-aim it
+  after tilting the head: the lean belongs to the command, and changes by k/F, 2.3–3.4 mrad per mm along y.
+  Mark the red spot on a card with a fine scale lying on the plate, raise the card 50 mm on a block against a fence so
+  it can't shift sideways, and mark the spot again. Do this with the head level, then tilted. The pass test is the
+  difference: the tilted head's shift between the two heights, minus the level head's, must be 50 mm × tan(tilt)
+  toward +y (0.87 mm at 1°, 2.6 mm at 3°; up to 4 % more where the field's own lean is large). Toward the nozzle means
+  the sign is wrong. Each shift on its own also holds the field's lean, 36–203 mrad toward +y over the blanks (k
+  0.58–0.86, `returns.geometry`), or 1.8–10 mm per 50 mm, so neither one alone can tell the sign. Galvo zero, where
+  the lean is the head's tilt alone, lands on the lens axis at (0, −30), over the slot nozzle rather than the plate; a
+  card on the nozzle's top works there, and the level head's shift should then be about zero. The slide is 130 mm up,
+  so a 100 mm block fits and doubles the shift.
 
 ### 10.9 Worst cases left (400 W, watts)
 
