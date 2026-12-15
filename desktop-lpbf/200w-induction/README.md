@@ -705,6 +705,17 @@ come from Edison's [powder review](edison/ua-al-powder-yield/answer.md) and were
   [doi:10.3390/ma19132803](https://doi.org/10.3390/ma19132803)), CuSn8 runs of about 500 g gave 80–90 %. That is
   bronze, not aluminum.
 
+Two 2026 reports on ultrasonic aluminum powder give no yield, so neither enters the model:
+- Induction-fed ultrasonic runs of 7075, and of 7075 with CoCrMo from recycled AM residue, gave very spherical,
+  free-flowing powder (mean sphericity 0.97, Hausner ratio 1.07). The abstract names no machine, yield or size
+  distribution (Powder Technology 2026,
+  [doi:10.1016/j.powtec.2025.121985](https://doi.org/10.1016/j.powtec.2025.121985); abstract only, from
+  [Gazi University's repository](https://avesis.gazi.edu.tr/yayin/7ae0ccca-92e2-4099-b66b-3b6b71d6f126/toward-novel-am-feedstocks-ultrasonically-atomized-7075-and-alznmgcucocrmo-powders)).
+- 3D Lab, which makes the ATO atomizers, reported a sieved fine fraction with D10/D50/D90 of 29.9/41.4/55.4 µm from
+  the "final high-frequency" trials of its aluminum project, without the yield or the frequency
+  ([Metal AM, 2026-11-26](https://www.metal-am.com/3d-lab-completes-ultrasonic-atomisation-research-into-advanced-aluminium-alloys-for-am/),
+  read through the lab Pi). That D50 matches Solyaev's 41 µm AlSi10Mg fraction, which absorbed 0.22–0.27 (§3.6).
+
 **At the lab's 40 kHz.** Lang's capillary-wave relation puts the median droplet at 0.34 times the wavelength (Lang
 1962, [doi:10.1121/1.1909020](https://doi.org/10.1121/1.1909020)), so size scales as f^(−2/3). Moving a 60 kHz distribution to 40 kHz makes it 1.31× coarser, which matches AMAZEMET's own d50
 ranges (35–45 µm at 60 kHz, 45–60 µm at 40 kHz). For liquid Al, Lang gives d50 = 61 µm at 40 kHz and 47 µm at 60 kHz
@@ -1510,8 +1521,9 @@ third refused:
   UCL Discovery copy: section 2.3 and Table A3) and Yankin et al. 2025 (its PMC copy).
 - AMAZEMET's public rePOWDER page and FAQ, fetched as HTML for the quotes in §2.1, and the same page as the Wayback
   Machine archived it on 2023-04-02, for the ingot-casting option and the O₂ claim (§2.2, §4).
-- Metal AM's news items on the AUS 500 of 2020-11-12 and 2021-09-27, read through the lab Pi because the site blocks
-  the runner (§4, §5).
+- Metal AM's news items on the AUS 500 of 2020-11-12 and 2021-09-27, and on 3D Lab's aluminum project of 2026-11-26,
+  read through the lab Pi because the site blocks the runner (§4, §5).
+- The abstract of the 2026 study of ultrasonically atomized 7075, from Gazi University's repository (§5).
 - Solyaev et al. 2025 (arXiv full text, a preprint): Table 3's absorptivity of sieved AlSi10Mg fractions, and its
   setup, for §3.6 and §6.3.
 - Medapati et al. 2026, in the abstract Edison's trajectory quotes. Its settings are as Edison extracted them.
@@ -1523,8 +1535,8 @@ third refused:
 **The first round's checks still stand.** Ten papers were checked against their open-access text. Nine are cited
 here: Kou 2021, Del Guercio 2024, Bogdanova 2024, Pourkhorshid 2025, Velikajne 2026, Casati 2018, Wimmer 2023, Boley
 2016 and Martucci 2022. The tenth, Hu 2022, is cited only in the first answer. Ge 2026 was read in its arXiv
-version, Guo 2026 in its abstract, and US 12,422,424 B1 in the USPTO's copy. All 35 DOIs cited here resolve at
-doi.org (checked 2026-12-15). The ten new this round have Crossref or DataCite titles that match what they are cited
+version, Guo 2026 in its abstract, and US 12,422,424 B1 in the USPTO's copy. All 36 DOIs cited here resolve at
+doi.org (checked 2026-12-15). The eleven new this round have Crossref or DataCite titles that match what they are cited
 for.
 
 **Corrections to this round's queries.**
