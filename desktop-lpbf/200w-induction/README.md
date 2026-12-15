@@ -38,8 +38,8 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   microstructure screen needs.
 - **The furnace can melt and cast small charges of new compositions, but it can't pour.** It makes 10–20 g buttons
   about 20 mm across, frozen in the crucible under argon. It can't make plates. It needs a new graphite cup with a BN
-  wash (its own holds about 2 g), a thermocouple, a copper chill, and a rule to melt under argon only. An alumina
-  crucible is rated for heating and cooling at only 5 °C/min, too slow for a fast cast
+  wash (its own holds about 2 g), a thermocouple, a copper chill, and a rule to melt under argon only. MTI rates its
+  alumina crucibles for heating and cooling at only 5 °C/min, too slow for a fast cast
   ([§4](#4-can-the-furnace-cast-the-labs-aluminum-alloys)).
 - **First choice: a cast-and-lase screen.** Cast buttons of each composition in the furnace, then grind and bead-blast
   them. Lase 200 W single tracks (pool size, absorptivity) and small pads (cracking) on them at 25 °C, 200 °C and
@@ -166,8 +166,9 @@ Depth / width in µm at 200 W, the 76.2 µm spot and 0.5 m/s
 - **Surface finish matters more than speed.** At A = 0.05, close to an ideal flat surface, 200 W doesn't melt pure Al
   at 25 °C at all. Trapp's ground 1100 absorbed 0.08 and melted from about 100 W (below). So every button gets the
   same blasted finish, and its absorptivity is measured. Going 10× slower on bead-blasted 6061 at 25 °C (0.1 instead
-  of 1.0 m/s) adds only 7 µm of depth, from 17 to 24 µm. Al conducts heat away faster than a slower beam can add it,
-  so the levers are A·P/(T_liq − T0), the spot, and the layer.
+  of 1.0 m/s) adds only 7 µm of depth, from 17 to 24 µm, though at 0.1 m/s 6061 is past King's keyhole margin (23.1),
+  where this conduction model underestimates depth. Al conducts heat away faster than a slower beam can add it, so the
+  levers are A·P/(T_liq − T0), the spot, and the layer.
 - **Cooling rates are in LPBF's range** (10⁵–10⁷ K/s for Al-Si, §3.4a and Edison's
   [absorptivity review](edison/absorptivity-calorimetry/answer.md)). At 0.5 m/s, cooling is 5.9–9.1 × 10⁶ K/s on
   bead-blasted surfaces at 25 °C, 1.2–3.6 × 10⁶ K/s for powder layers on a 200 °C plate, and 0.5–2.2 × 10⁶ K/s on
@@ -344,7 +345,7 @@ heat and anneal aluminum. These additions let it cast:
 | Need | Why | Fix | Cost |
 |---|---|---|---|
 | A bigger cup | The furnace's cup holds about 2 g | machine a new graphite cup from 1.25–1.5 in. rod: OD 30, ID 22 and 32 mm tall for up to 20 g of melt with a BN wash, or OD 31, ID 26 around a 25 mm alumina crucible, which holds up to 15 g with 3 mm to spare (models) | $19–30 of rod; shop time not priced |
-| A crucible that molten Al doesn't attack | Al forms Al₄C₃ where it touches bare graphite (Hoseinpur et al. 2020 studied it in Si-Al melts, [doi:10.1016/j.vacuum.2019.108993](https://doi.org/10.1016/j.vacuum.2019.108993)). Molten Al reduces fused silica as soon as it melts (Marumo et al. 1977, [doi:10.1007/BF00566262](https://doi.org/10.1007/BF00566262)), so a failed crucible could crack the quartz tube | the bare cup with a dried BN wash that is recoated between melts. MTI's 25 mm, 8 ml alumina crucible inside the new cup suits slow melts only, since MTI rates it for 5 °C/min (below); a liner cast from the RTC-60 castable the furnace project already has (BOM CONS-4) has no rate limit that could be found. An alumina catch dish under the cup; a polycarbonate blast shield outside the tube | in the kit ($10.95 crucible, $182–549 shield; the dish is an estimate) |
+| A crucible that molten Al doesn't attack | Al forms Al₄C₃ where it touches bare graphite (Hoseinpur et al. 2020 studied it in Si-Al melts, [doi:10.1016/j.vacuum.2019.108993](https://doi.org/10.1016/j.vacuum.2019.108993)). Molten Al reduces fused silica as soon as it melts (Marumo et al. 1977, [doi:10.1007/BF00566262](https://doi.org/10.1007/BF00566262)), so a failed crucible could crack the quartz tube | the bare cup with a dried BN wash that is recoated between melts. MTI's 25 mm, 8 ml alumina crucible inside the new cup suits slow melts only, since MTI rates it for 5 °C/min (below); a liner cast from the RTC-60 castable the furnace project already has (BOM CONS-4) wasn't checked: a web search found no datasheet for it. An alumina catch dish under the cup; a polycarbonate blast shield outside the tube | in the kit ($10.95 crucible, $182–549 shield; the dish is an estimate) |
 | A thermocouple | The pyrometer starts reading near 700 °C, so it can't see Al's 477–657 °C freezing range or aging at 150–400 °C. A thermocouple's cooling curve also gives each new composition's liquidus and solidus for free. Aim the pyrometer at graphite (ε ≈ 0.8–0.9), not at the Al meniscus (ε ≈ 0.05–0.15; typical values from Edison's [casting review](edison/small-melt-casting/answer.md)) | mineral-insulated, sheathed type K or N against the crucible wall below the coil, through a KF40 feedthrough; shielded twisted-pair lead; a low-pass filter against 30–60 kHz | in the kit ($79–99 probe, $377–426 feedthrough; the filter is an estimate) |
 | Melt under argon only | Model at 750 °C: in vacuum, 10 % of the Zn leaves in under 1 s and 10 % of the Mg in about 10 s (Hertz–Knudsen upper bounds). Measured: a vacuum induction furnace removed 6 % of the Zn from Al-6.3Zn at 1000 Pa and 50 % at 10 Pa at 953 K (Smalcerz et al. 2021, [doi:10.3390/ma14216641](https://doi.org/10.3390/ma14216641)). Under 1 atm argon the model's evaporation is small (about 1.3 % of the Zn and 0.05 % of the Mg per 10 min). Edison's [Mg and Zn review](edison/mg-zn-recovery/answer.md) found no measured losses for small melts under argon. It extrapolates under 1 % for Zn and 1–5 % for Mg, mostly as oxide dross, so the first casting review's 5–20 % Mg and 10–50 % Zn (unsourced) looks too high. Li does lose 15–18 % under argon at kilogram scale (Gupta et al. 2006, [doi:10.1016/j.msea.2006.01.045](https://doi.org/10.1016/j.msea.2006.01.045); Hu et al. 2022, [doi:10.3390/ma15031081](https://doi.org/10.3390/ma15031081)). Hu's 7 kg melts lost 18 % of their Li under 1 atm of argon and 56 % at 10 Pa, which is why the melt stays at 1 atm (checked against the paper) | pump and backfill while the charge is solid, then melt under gently flowing argon; never pump on a melt; add Mg and Zn last, as master alloys or wrapped in Al foil; start by overcharging Mg 3–5 %, Zn 1–2 % and Li 15–20 % of the target (that review's starting values); section buttons vertically and run ICP on the top and bottom halves, then adjust the next charge | none |
 | A chill | The model's freeze in the crucible takes 53 s, a secondary dendrite arm spacing (SDAS) of about 38 µm (estimate). A copper block under the BN-washed cup freezes it in 9 s (about 21 µm), which shrinks pores, segregation and primary intermetallics. An alumina crucible insulates the charge from the block: 27 s (about 30 µm), far faster than its rated cooling | lower the BN-washed cup onto a copper block | in the kit |
@@ -380,11 +381,13 @@ What the models say ([`models/furnace_casting.py`](models/furnace_casting.py),
 - **The alumina crucible's rate limit.** MTI rates its crucibles (Al₂O₃ over 99.5 %) for heating and cooling at no
   more than 5 °C/min
   ([listing](https://mtixtl.com/products/cylindrical-high-purity-alumina-crucible-for-thermal-analysis), 2026-12-15).
-  The model heats the crucible at 120–440 °C/min, and even its slowest step, freezing with the power off, cools it at
-  about 60 °C/min. Held to 5 °C/min, a cast would take about 5 h, 2.4 h each way, and would freeze through a 50 °C
-  range in 10 min, for an SDAS near 85 µm (estimate, from the model's SDAS rule), at the coarse end of the casting
-  review's range for freezing in a crucible (table below). So the BN-washed cup is the casting route, and the alumina
-  crucible is for slow melts. Whether a crucible this thin survives faster rates is untested.
+  The model heats the crucible at 120–440 °C/min, and even its slowest modeled step, freezing with the power off,
+  cools it at about 60 °C/min. The cool-down after that, with the model's losses and heat capacities, still runs at 70
+  °C/min at 400 °C and 9 °C/min at 100 °C. Held to 5 °C/min, a cast would take about 5 h, 2.4 h each way, and would
+  freeze through a 50 °C range in 10 min (calculation), for an SDAS near 85 µm (estimate, from the model's SDAS rule),
+  at the coarse end of the casting review's range for freezing in a crucible (table below). So the BN-washed cup is
+  the casting route, and the alumina crucible is for slow melts. Whether a crucible this thin survives faster rates is
+  untested.
 - **Skin depth** at 45 kHz is 0.47 mm in 6061 at 25 °C, 0.70 mm at 400 °C, 1.2 mm in liquid Al and 7.5 mm in graphite.
 
 **How the routes compare** (cooling rate and SDAS ranges from Edison's casting review; they depend on geometry):
@@ -416,9 +419,11 @@ intermetallics dissolve in the laser pool. A chill helps with all four.
 Cast 10–20 g buttons of each composition in the furnace. Section, grind and bead-blast them to one finish. Then lase
 on each button:
 
-- single tracks at 200 W and 0.1–1.0 m/s. In the model the 0.1 m/s tracks pass the keyhole margin in five of the eight
-  alloys (King's number 23–31, against the 22.5 margin below the threshold of about 30) and the faster ones don't, so
-  the slow tracks find each alloy's keyhole threshold;
+- single tracks at 200 W and 0.1–1.0 m/s. In the model at 200 W the 0.1 m/s tracks pass King's keyhole margin in five
+  of the eight alloys (King's number 23–31 against the 22.5 margin; the threshold is about 30), and in three at the
+  174 W the optics deliver (§3.2). On the hot block at T0* all eight also pass Gan's keyhole number (Ke 16–28 against
+  the conduction limit of 12), and so does AlSi10Mg at 0.5 m/s (Ke 12.4). So the slow tracks show which alloys keyhole
+  at 0.1 m/s;
 - 5 × 5 mm pads at 50–80 µm hatch, which add the overlap and restraint a single track lacks (the crack ranking
   comes from these);
 - the same at 25 °C and 200 °C, then at the pool-matching preheat on the hot block (rank 2).
@@ -477,19 +482,18 @@ thermocouple.
   arc-melted buttons, up to 16 at a time in a printer, lased with tracks and pads
   ([CMU news](https://engineering.cmu.edu/news-events/news/2017/08/10-webler-industrial-heating.html)), with no
   comparison against printed parts reported.
-- **A patent claims this screen as a step in making powder.** US 12,422,424 B1 (Tailored Alloys LLC, granted
-  2025-09-23, [USPTO copy](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12422424)) claims methods
-  of producing feedstock powder for melt-based AM. A region of a coupon of the alloy is laser-melted at one energy and
-  remelted at another (claim 1), or melted over several cycles (claim 5); the melted volumes are checked for cracks,
-  changes in grains, precipitates and texture, and hardness; and the alloy is then rendered into a fine-grained,
-  homogeneous form (claim 1) or into powder (claim 5). Its dependent claims add coupons made by induction or arc
-  melting (claim 7) and a second heat source to preheat the region (claim 2). Its examples lase arc-melted Cu-Nb-Ti
-  and another Cu alloy on an AconityONE, and S7 tool steel, and compare the remelted structure with what LPBF
-  typically gives, not with builds of the same alloys. The S7 example agrees with Del Guercio's lesson: hatched and
-  remelted S7 cracked, while single lines without overlap at the lowest energy didn't. The claims are written as ways
-  of making powder, so this plan's screen followed by atomizing the chosen alloys is the closest fit. Whether the
-  lab's work falls within them is a question for BYU's technology transfer office, which wasn't asked (read from the
-  patent's claims and examples).
+- **A patent claims a similar coupon screen as a step in making powder.** US 12,422,424 B1 (Tailored Alloys LLC,
+  granted 2025-09-23, [USPTO copy](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12422424)) claims
+  methods of producing feedstock powder for melt-based AM. A region of a coupon of the alloy is laser-melted at one
+  energy and remelted at another (claim 1), or melted over several cycles (claim 5); the melted volumes are checked
+  for defects such as cracks, for changes in grains, precipitates and texture, and for hardness; and the alloy is then
+  rendered into a fine-grained, homogeneous form (claim 1) or into powder (claim 5). Its dependent claims add coupons
+  made by induction or arc melting (claim 7) and a second heat source to preheat the region (claim 2). Its examples
+  lase arc-melted Cu-Nb-Ti and another Cu alloy on an AconityONE, and S7 tool steel, and compare the remelted
+  structure with what LPBF typically gives, not with builds of the same alloys. The S7 example agrees with Del
+  Guercio's lesson: hatched and remelted S7 cracked, while single lines without overlap at the lowest energy didn't.
+  The claims are written as ways of making powder. Whether the lab's work falls within them is a question for BYU's
+  technology transfer office, which wasn't asked (read from the patent's claims and examples).
 - **Published index values for the reference alloys.** Kou (2021,
   [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl database and
   Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2014 2,564 °C, 2219 1,649 °C (his Figure 7,
@@ -615,8 +619,8 @@ check the sheath rating for 450–500 °C) and a drilled block (estimate). FT-0'
 and its block cuts out at 240 °C ([`heat.md`](../heat.md)), so 300–450 °C needs this separate block. At 450 °C a 60 ×
 60 × 20 mm block loses about 60 W with a bright surface and about 190 W oxidized, by radiation and natural convection,
 which brackets the priced stainless or copper block. Four standoffs add about 60 W if they are alumina and about 10 W
-if steatite; the glass-mica rod priced for them (H4b) conducts less than either. Even the worst case is well within
-four cartridges (estimates: ε 0.1 or 0.8, h ≈ 8 W/m²·K).
+if steatite; the glass-mica rod priced for them (H4b) should conduct less than either (estimate). Even the worst case
+is well within four cartridges (estimates: ε 0.1 or 0.8, h ≈ 8 W/m²·K).
 
 **Safety.** Hot surfaces (S24 gloves, hot-surface labels), the independent limit controller, argon cover against
 oxidation, and ceramic standoffs to keep heat off the box's seals.
@@ -670,7 +674,7 @@ safety kit's powder items, and the A = 0.20 powder fit.
   could be tuned (problem 2 below).
 - Holding 400 °C takes 33–35 W into the plate. Under a laser plan of 80 W absorbed (25 tracks, 9 pads, then 10 passes
   over one pad; 80 W is 0.4 of 200 W, an upper bound, since bare Al absorbs 0.05–0.20), the thermocouple stays within
-  398.8–405.7 °C and the generator averages 23–25 W into the plate. The center of the top surface peaks at 447 °C
+  398.8–405.8 °C and the generator averages 23–25 W into the plate. The center of the top surface peaks at 447 °C
   during the repeated passes.
 - Heat concentrates at the plate's rim (the edge effect), as the profile shows.
 
@@ -781,8 +785,8 @@ wins.
 ## 6. One-page plan for the best option: the cast-and-lase screen
 
 **Goal.** Rank new Al compositions for LPBF by cracking, pool shape, porosity, microstructure and hardness at 0.5–18 ×
-10⁶ K/s (models, conduction-mode tracks at 0.5–1.0 m/s). Use 10–20 g furnace-cast buttons and a 200 W laser, before a
-full LPBF machine exists.
+10⁶ K/s (models, tracks at 0.5–1.0 m/s). Use 10–20 g furnace-cast buttons and a 200 W laser, before a full LPBF
+machine exists.
 
 **Prove it first.** Before ranking new alloys, the screen has to reproduce what LPBF is known to do: AlSi10Mg
 crack-free, and 6061 and 7075 cracking on a cold plate (Uddin 2018; Velikajne 2026). Hyer's Al–Si binaries make a
@@ -802,9 +806,9 @@ trusting the screen.
 - ICP samples from the top and bottom halves of a vertical section, 0.1–1 g each (Edison's
   [Mg and Zn review](edison/mg-zn-recovery/answer.md));
 - a ground and bead-blasted face with 9 single tracks (0.1, 0.5 and 1.0 m/s at each of 3 plate temperatures; the 0.1
-  m/s ones pass the keyhole margin in most alloys and are read for keyhole pores, not cracks) and 3 pads. Give each
-  plate temperature its own slice of the button, or its own button: heating a face to 200 °C or T0* would age the
-  tracks already made on it at 25 °C;
+  m/s ones, and AlSi10Mg's 0.5 m/s ones at T0*, are past the model's keyhole limits and are read for keyhole pores,
+  not cracks) and 3 pads. Give each plate temperature its own slice of the button, or its own button: heating a face
+  to 200 °C or T0* would age the tracks already made on it at 25 °C;
 - a 10 mm disk 0.5–0.6 mm thick for calorimetry, sliced from the button and bead-blasted like its face. Use Trapp's
   method as Edison's [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out: a porous alumina
   holder, two 76 µm type K thermocouples on the back, a 5–6 mm track, and A = m∫c_p dT/(P·L/v) with a
@@ -903,8 +907,8 @@ Hyer printed and cracked), the paper's abstract and Edison's extracted text deci
   furnace melting, freezing and evaporation model; geometry check for a laser down the tube (§4, §5.4).
 - Found from the furnace's SI that its graphite cup holds about 2 g of Al, so casting needs a new cup. Both models
   cover two: a BN-washed cup for up to 20 g, and a cup around a 25 mm alumina crucible for up to 15 g. MTI rates that
-  crucible for heating and cooling at 5 °C/min, at least 12 times slower than any modeled cast, so the BN-washed cup
-  is the route (§4).
+  crucible for heating and cooling at 5 °C/min; the modeled casts heat it 24–90 times faster and freeze it at least 12
+  times faster, so the BN-washed cup is the route (§4).
 - Coil-tuning check: a simple 4-turn pancake would resonate above the generator's band on the furnace's head, and a
   two-layer 8-turn one would tune if the furnace coil runs at 30 kHz to just under 45 kHz (§5.4).
 - Cost roll-up from parts.csv rows, search-result prices and labeled estimates (§5).

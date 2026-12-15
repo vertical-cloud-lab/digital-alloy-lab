@@ -71,13 +71,15 @@ def h_alumina(T):
 
 # Two new cups, both 32 mm tall with a 4 mm base, for the 35 mm tube.
 #   'bn'      : graphite cup OD 30, ID 22 with a dried BN wash, a 17 g charge in the bore (up to about 20 g of melt)
-#   'alumina' : graphite cup OD 31, ID 26 holding an MTI EQ-CA-D25H25 alumina crucible (OD 25, ID 20, 25 mm tall,
-#               8 ml; a 2 mm base and 3.9 g/cm3 taken), a 15 g charge in the crucible (its limit with 3 mm free).
+#   'alumina' : graphite cup OD 31, ID 26 holding MTI's CA25D25H alumina crucible (was EQ-CA-D25H25; OD 25, ID 20,
+#               25 mm tall, 8 ml; a 2 mm base and 3.9 g/cm3 taken), a 15 g charge in the crucible (its limit with
+#               3 mm free).
 #               MTI rates it for heating and cooling at no more than 5 C/min (listing, 2026-12-15:
 #               https://mtixtl.com/products/cylindrical-high-purity-alumina-crucible-for-thermal-analysis),
-#               and every heating and freezing case below runs at least 12 times faster than that: the 15 g charge
-#               heats at 120-1020 C/min (300-1200 W), and its slowest cooling, through the mushy zone in the
-#               crucible, is about 60 C/min.
+#               and every alumina heating and freezing case below runs at least 12 times faster than that: the
+#               15 g charge heats at 120-1020 C/min (300-1200 W), and its slowest modeled cooling, through the
+#               mushy zone in the crucible, is about 60 C/min. The cool-down after freezing, not modeled here,
+#               still runs at about 70 C/min at 400 C and 9 C/min at 100 C with these losses and heat capacities.
 CRU = dict(od=30e-3, id=22e-3, h=32e-3, base=4e-3, rho_g=1.80, alumina_g=0.0)
 ALU = dict(od=25e-3, id=20e-3, h=25e-3, base=2e-3, rho=3.9)
 ALU_G = (math.pi / 4 * (ALU["od"] ** 2 - ALU["id"] ** 2) * (ALU["h"] - ALU["base"])
