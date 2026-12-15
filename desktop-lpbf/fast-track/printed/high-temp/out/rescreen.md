@@ -6,9 +6,9 @@ Written by [`rescreen.py`](../rescreen.py) from the issue 260 verdicts ([`../../
 
 | Reason (issue 260) | Now | Why |
 |---|---|---|
-| R1 heat at the 200 C blocks | stands | no H2D grade holds a clamp at 200 C: PPS-CF's Tg is 100 C, and printed grades creep above it |
+| R1 heat at the 200 C blocks | stands | no H2D grade holds a clamp at 200 C: PPS-CF's Tg is 100 C, printed grades creep above it, and the best, PPS-GF20 annealed at 230 C, reaches its 1.8 MPa HDT at 219.6 C in a 2 K/min test |
 | R2 scattered 1070 nm light | weakened | a clean aluminum-tape or white skin keeps a printed arm at about 60 C mean, 70 C max (fea_coated.py); fouled by process condensate, 78 / 95 C |
-| R3 stiffness or precision | stands | at 60 C a PPS-CF arm still lets the blade move 13x as far as 6061 (19 against 1.5 um/N), and f1 falls from 78 to 23 Hz (fea_coated.py) |
+| R3 stiffness or precision | stands | at 60 C a PPS-CF arm still lets the blade move 13x as far as 6061 (19 against 1.5 um/N), and f1 falls from 78 to 23 Hz; PPS-GF20 is 17x, taped or bare (fea_coated.py) |
 | R4 the beam enclosure (laser guard) | stands | a printed polymer can't be a guard for a 400 W beam (IEC 60825-4) |
 | R5 aluminum powder (conductive, grounded) | stands | conductive grades exist, but the pieces in powder are $1-23 bent sheet, so nothing to gain |
 | R6 seal or gas-tightness | stands for seals | PPS-CF's 0.05 % water uptake helps non-sealing pieces; FDM still leaks at a seal |

@@ -18,7 +18,7 @@ counts it; BYU time is not counted. The full tables are in [`details.md`](detail
   - **A clean reflective skin fixes the heat, not the stiffness.** In aluminum tape or white paint, a printed
     recoater arm parked in the scatter averages about 60 °C, against about 100 °C bare (CalculiX). At 60 °C a PPS-CF
     arm still lets the blade move 13× as far as the 6061 arm (19 against 1.5 µm per newton of drag), so it stays
-    metal.
+    metal. PPS-GF20, with about half PPS-CF's modulus, is 17× softer, taped or bare.
   - **The pieces a skin would help are already cheap:** laser-cut or bent sheet at $1–23 a piece, mostly touching
     powder, where they must stay conductive and grounded.
 - **Purchase dollars saved: none.** The one saving is outside the box: B's laser chocks (line B4) printed in PC
@@ -59,7 +59,7 @@ From the makers' data sheets and listings, read 2026-12-15; every source, and 63
 | Grade | On the H2D? | Nozzle / chamber (°C) | HDT 0.45 / 1.8 MPa (°C) | Tg (°C) | Water (%) | Price |
 |---|---|---|---|---:|---:|---|
 | Bambu PPS-CF | yes: left hotend, no AMS | 310–340 / 60–90 | 264 / 235 | 100 | 0.05 | $78–130 per 0.75 kg |
-| Polymaker PPS-GF20 | yes, through the AMS (Polymaker) | 310–350 / 25–80 | 236 / 220, annealed 230 °C | – | 0.11 | $67.50 per 0.5 kg |
+| Polymaker PPS-GF20 | yes, through the AMS (Polymaker) | 310–350 / 25–80 | 236 / 126 annealed at 130 °C; 249 / 220 at 230 °C | 95 | 0.11 | $67.50 per 0.5 kg |
 | Bambu PPA-CF | yes: left hotend, no AMS | 280–310 / 50–80 | 227 / 196 | 85 | 1.30 | $90–150 per 0.75 kg |
 | Bambu PC | yes | 260–280 / 45–60 | 112 / 117 | 145 | 0.25 | $24–40 per kg |
 | PEI 9085 (Intamsys) | no: chamber | 330–390 / 80–150 | 158 / – | 186 | – | $196 per 0.5 kg |
@@ -94,7 +94,7 @@ with PC and PETG from the lab's stock as controls. The full table, with sizes an
 |---|---|---|
 | 1 | Cantilever strips with a 50 g tip load on the H2D's bed at 60, 80 and 100 °C, read at 10 min, 1 h and 10 h | creep of printed grades, unpublished above 100 °C |
 | 2 | Tiles under a halogen lamp set to 0.1–0.4 W/cm² with a solar meter: bare, taped, white; grey PPS-GF20 | whether the skins absorb as little as assumed (α 0.12 and 0.20) |
-| 3 | Bars annealed at 130 °C (and PPS-GF20 at 230 °C), measured before and after | annealing shrinkage and warp |
+| 3 | Bars annealed at 130 °C, as in Lyu 2024, and at the makers' higher settings (PPS-CF 200 °C, PPS-GF20 230 °C), measured before and after | annealing shrinkage and warp |
 | 4 | M3 heat-set inserts torqued, held 24 h at 100 °C, then loosened | whether inserts hold in a hot print |
 | 5 | Blocks dried, weighed to 0.1 mg, baked 24 h at 125 °C, weighed again | mass loss, a rough stand-in for E595 |
 | 6 | Strips printed flat and on edge, surface resistance along and across the layers | whether Bambu's PPS-CF is static-dissipative |

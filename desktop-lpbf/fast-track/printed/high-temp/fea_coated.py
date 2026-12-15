@@ -17,7 +17,9 @@ Surface values (all estimates; the README gives the reasoning and the ranges):
   fouled coat         alpha1070 0.50 (after process condensate darkens it; between white and black), eps 0.90
   bare 6061           alpha1070 0.15, eps 0.10 (the issue 260 run used 0.9)
 
-    /tmp/venv312/bin/python desktop-lpbf/fast-track/printed/high-temp/fea_coated.py [scatter|recoater|nozzle|all]
+    /tmp/venv312/bin/python desktop-lpbf/fast-track/printed/high-temp/fea_coated.py [scatter|recoater|nozzle|all|gf20]
+
+`gf20` runs only Polymaker's PPS-GF20 (grey, and aluminum-taped) through all three cases and merges its rows in.
 
 Writes out/fea_coated.json and out/fea_coated.md. Decks go to $PRINTED_RUN (/tmp/printed-ccx).
 """
@@ -60,6 +62,35 @@ VARIANTS = [add_variant(b, s) for b in ("PPS-CF (FDM)", "PPA-CF (FDM)") for s in
                                                                                   "fouled coat")]
 VARIANTS += [add_variant("PC (FDM)", "white coat")]
 SCATTER_MATS = ["6061-T6", "6061-T6, eps 0.1", "PPS-CF (FDM)", "PPA-CF (FDM)"] + VARIANTS
+
+# Polymaker Fiberon PPS-GF20, from its TDS V1.1 (the image on
+# https://wiki.polymaker.com/polymaker-products/polymaker-filaments/fiberon-tm/fiberon-tm-pps-gf20, read 2026-12-15):
+# E 4552 / 2557 MPa XY / Z (ISO 527), bending modulus 4111 MPa XY, density 1.36 g/cm3, Tg 95.0 C (DSC), HDT 236.3 /
+# 125.8 C at 0.45 / 1.8 MPa, all on specimens annealed at 130 C for 10 h (a 230 C anneal gives 248.9 / 219.6 C).
+# knock(T) is read off the TDS's 1.8 MPa HDT curve for the 130 C anneal (ISO 75 flatwise: 0.34 mm = 0.2 % strain, so
+# E(T) = 1.8 / (1.8 / 4111 + 6 s(T) h / L^2) with h 4 mm, L 64 mm; s about 0.01 mm at 90 C, 0.05 at 100, 0.13 at 110,
+# 0.27 at 120) and above 125 C off the 0.45 MPa curve. It is an estimate: a 2 K/min ramp includes some creep. The
+# grey colour's alpha1070 (0.6, between white 0.2 and carbon black 0.9), k and the 10 h creep factor are estimates.
+MAT.MATS["PPS-GF20 (FDM)"] = dict(
+    process="FDM, in-house H2D", E_xy=4552, E_z=2557, nu=0.35, rho=1360, k=0.3, alpha1070=0.6, HDT045=236.3, Tg=95.0,
+    knock=MAT._interp([(20, 1.0), (80, 0.92), (90, 0.88), (100, 0.60), (110, 0.37), (120, 0.22), (126, 0.18),
+                       (150, 0.135), (200, 0.085), (236, 0.05)]),
+    creep10h=0.8, color="grey",
+    src="Polymaker Fiberon PPS-GF20 TDS V1.1 (E 4.55 / 2.56 GPa XY / Z, annealed 130 C 10 h; HDT 236.3 / 125.8 C; "
+        "Tg 95.0 C; 1.36 g/cm3); knock read off its HDT curves (estimate); alpha1070 (grey), k and creep estimates")
+GF20 = ["PPS-GF20 (FDM)", add_variant("PPS-GF20 (FDM)", "Al tape")]
+
+
+def merge_rows(results, case, sub, mats):
+    """Put sub's rows for mats into results[case], replacing any earlier rows for the same materials. Each new row
+    carries its run's time and mesh size: gmsh meshes the same geometry a few tenths of a percent differently from
+    run to run, so rows from a partial run (`gf20`) sit on a slightly different mesh from the rest."""
+    made = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+    new = [dict(r, run=made, mesh_nodes=sub.get("nodes")) for r in sub["rows"]]
+    old = [r for r in results.get(case, {}).get("rows", []) if r["material"] not in mats]
+    top = {k: v for k, v in sub.items() if k != "rows"}
+    results[case] = dict(results.get(case, {}), **top) if not old else dict(results.get(case, {}))
+    results[case]["rows"] = old + new
 
 
 def eps_of(md):
@@ -148,26 +179,26 @@ def case_scatter(results, mats=SCATTER_MATS):
                              bracket_mean_C=round(float(Tb.mean()), 1), bracket_max_C=round(float(Tb.max()), 1),
                              HDT045=md["HDT045"], Tg=md["Tg"]))
             print("   ", rows[-1], flush=True)
-    results["scatter"] = dict(rows=rows, park_x=park_x, sources=len(src), floor_W_m2=FP.FLOOR_W_M2, h=FP.H_CONV,
-                              nodes=int(len(m["ntags"])), elements=int(len(m["tets"])))
+    merge_rows(results, "scatter", dict(rows=rows, park_x=park_x, sources=len(src), floor_W_m2=FP.FLOOR_W_M2,
+                                        h=FP.H_CONV, nodes=int(len(m["ntags"])), elements=int(len(m["tets"]))), mats)
 
 
 # --------------------------------------------------------------------------------------------------------------------
-def case_recoater(results):
+def case_recoater(results, mats=None):
     """../fea_printed.py's case_recoater, unchanged, at each variant's arm temperature (A 0.3, no dwell)."""
     temps = {}
     for r in results.get("scatter", {}).get("rows", []):
         if r["A"] == 0.3:
             temps[r["material"]] = max(40.0, r["arm_mean_C"])
-    mats = ["6061-T6", "PPS-CF (FDM)", "PPS-CF, Al tape (FDM)", "PPS-CF, white coat (FDM)", "PPA-CF (FDM)",
-            "PPA-CF, Al tape (FDM)", "PC, white coat (FDM)"]
+    mats = mats or ["6061-T6", "PPS-CF (FDM)", "PPS-CF, Al tape (FDM)", "PPS-CF, white coat (FDM)", "PPA-CF (FDM)",
+                    "PPA-CF, Al tape (FDM)", "PC, white coat (FDM)"]
     sub = {}
     FP.case_recoater(sub, mats=mats, temps=temps)
-    results["recoater"] = sub["recoater"]
+    merge_rows(results, "recoater", sub["recoater"], mats)
 
 
 # --------------------------------------------------------------------------------------------------------------------
-def case_nozzle(results):
+def case_nozzle(results, mats=None):
     """../fea_printed.py's case_nozzle with a per-material emissivity on the outer faces. Two variants of the printed
     body: whole outside taped, and whole outside painted white; both at A 0.3 (more reflected light), bounding and
     calibrated conditions."""
@@ -189,8 +220,8 @@ def case_nozzle(results):
     src = FP.scatter_sources()
     rows = []
     conds = [("bounding", FP.H_INT, FP.T_BED), ("calibrated", 120.0, FP.T_SINK_EXIT_VF)]
-    mats = ["6061-T6, eps 0.1", "PPS-CF (FDM)", "PPS-CF, Al tape (FDM)", "PPS-CF, white coat (FDM)",
-            "PPS-CF, fouled coat (FDM)"]
+    mats = mats or ["6061-T6, eps 0.1", "PPS-CF (FDM)", "PPS-CF, Al tape (FDM)", "PPS-CF, white coat (FDM)",
+                    "PPS-CF, fouled coat (FDM)"]
     for cond, h_int, t_sink_exit in conds:
         for mat in mats:
             md = MAT.MATS[mat]
@@ -243,10 +274,25 @@ def case_nozzle(results):
                              body_lowest_2mm_mean_C=round(float(Tb[zb < 4.0].mean()), 1),
                              exit_face_max_C=round(float(Tex.max()), 1), HDT045=md["HDT045"], Tg=md["Tg"]))
             print("   ", rows[-1], flush=True)
-    results["nozzle"] = dict(rows=rows, nodes=int(len(m["ntags"])), elements=int(len(m["tets"])))
+    merge_rows(results, "nozzle", dict(rows=rows, nodes=int(len(m["ntags"])), elements=int(len(m["tets"]))), mats)
 
 
 # --------------------------------------------------------------------------------------------------------------------
+def dagger(res, r):
+    """' †' for a row meshed in a separate run (see merge_rows)."""
+    n = r.get("mesh_nodes")
+    return " †" if n and res.get("nodes") and n != res["nodes"] else ""
+
+
+def footnote(res):
+    odd = sorted({(r.get("run"), r.get("mesh_nodes")) for r in res["rows"] if dagger(res, r)})
+    if not odd:
+        return []
+    runs = "; ".join(f"{run}, {n:,} nodes" for run, n in odd)
+    return [f"† From a separate run ({runs}); the other rows used {res['nodes']:,} nodes. Gmsh meshes the same "
+            "geometry slightly differently from run to run.", ""]
+
+
 def report(results):
     md = ["# CalculiX reruns, issue 445: taped and painted printed parts", "",
           f"Made {results.get('made', '')} by [`fea_coated.py`](../fea_coated.py), with "
@@ -262,9 +308,11 @@ def report(results):
             by.setdefault(r["material"], {})[r["A"]] = r
         for mat, d in by.items():
             a, c = d.get(0.3), d.get(0.6)
-            md.append(f"| {mat} | {a['alpha']:.2f} | {a['eps']:.2f} | {a['arm_mean_C']:.1f} / {a['arm_max_C']:.1f} | "
+            md.append(f"| {mat}{dagger(sc, a)} | {a['alpha']:.2f} | {a['eps']:.2f} | "
+                      f"{a['arm_mean_C']:.1f} / {a['arm_max_C']:.1f} | "
                       f"{c['arm_mean_C']:.1f} | {a['bracket_max_C']:.1f} | {a['Tg'] if a['Tg'] else '–'} |")
         md.append("")
+        md += footnote(sc)
     rc = results.get("recoater")
     if rc:
         base = [r for r in rc["rows"] if r["material"] == "6061-T6"][0]
@@ -273,21 +321,23 @@ def report(results):
                "Creep in 10 h (µm, est.) | Drag z (µm/N) | Lift (µm/N) | f1 (Hz) | Drag z vs 6061 |",
                "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for r in rc["rows"]:
-            md.append(f"| {r['material']} | {r['T_C']:.0f} | {abs(r['sag_full_um']):,.0f} | "
+            md.append(f"| {r['material']}{dagger(rc, r)} | {r['T_C']:.0f} | {abs(r['sag_full_um']):,.0f} | "
                       f"{abs(r['rise_as_hopper_empties_um']):,.0f} | {abs(r['creep_drift_10h_um']):,.0f} | "
                       f"{abs(r['drag_z_um_per_N']):.1f} | {abs(r['lift_z_um_per_N']):.0f} | {r['f1_Hz']:.0f} | "
                       f"{abs(r['drag_z_um_per_N']) / abs(base['drag_z_um_per_N']):.0f}x |")
         md.append("")
+        md += footnote(rc)
     nzr = results.get("nozzle")
     if nzr:
         md += ["## T3 slot nozzle body on the block (MK-27a on MK-27b), A 0.3", "",
                "| Body and surface | Condition | α 1070 | ε | Mean (°C) | Lowest 2 mm (°C) | Exit face max (°C) | "
                "HDT 0.45 MPa (°C) | Tg (°C) |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
         for r in nzr["rows"]:
-            md.append(f"| {r['material']} | {r['condition']} | {r['alpha']:.2f} | {r['eps']:.2f} | "
+            md.append(f"| {r['material']}{dagger(nzr, r)} | {r['condition']} | {r['alpha']:.2f} | {r['eps']:.2f} | "
                       f"{r['body_mean_C']:.1f} | {r['body_lowest_2mm_mean_C']:.1f} | {r['exit_face_max_C']:.1f} | "
                       f"{r['HDT045'] or '–'} | {r['Tg'] or '–'} |")
         md.append("")
+        md += footnote(nzr)
     (OUT / "fea_coated.md").write_text("\n".join(md) + "\n")
 
 
@@ -303,6 +353,10 @@ def main():
         case_recoater(results)
     if which in ("nozzle", "all"):
         case_nozzle(results)
+    if which == "gf20":                         # PPS-GF20 bare and taped only, merged into the earlier results
+        case_scatter(results, GF20)
+        case_recoater(results, GF20)
+        case_nozzle(results, GF20)
     results["made"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     path.write_text(json.dumps(results, indent=1, default=float))
     report(results)

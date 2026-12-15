@@ -17,6 +17,10 @@ Made 2026-12-15 03:55 UTC by [`fea_coated.py`](../fea_coated.py), with [`../../f
 | PPA-CF, white coat (FDM) | 0.20 | 0.90 | 59.7 / 70.1 | 53.8 | 59.1 | 85 |
 | PPA-CF, fouled coat (FDM) | 0.50 | 0.90 | 77.6 / 95.3 | 63.7 | 87.1 | 85 |
 | PC, white coat (FDM) | 0.20 | 0.90 | 59.4 / 70.3 | 53.3 | 60.1 | 145 |
+| PPS-GF20 (FDM) † | 0.60 | 0.90 | 83.7 / 108.6 | 66.9 | 98.0 | 95.0 |
+| PPS-GF20, Al tape (FDM) † | 0.12 | 0.05 | 59.6 / 70.0 | 54.0 | 57.9 | 95.0 |
+
+† From a separate run (2026-12-15 05:03 UTC, 43,257 nodes); the other rows used 43,362 nodes. Gmsh meshes the same geometry slightly differently from run to run.
 
 ## Recoater stiffness at those temperatures
 
@@ -29,6 +33,10 @@ Made 2026-12-15 03:55 UTC by [`fea_coated.py`](../fea_coated.py), with [`../../f
 | PPA-CF (FDM) | 100 | 467 | 274 | 156 | 27.0 | 149 | 19 | 18x |
 | PPA-CF, Al tape (FDM) | 60 | 236 | 138 | 79 | 13.7 | 76 | 27 | 9x |
 | PC, white coat (FDM) | 59 | 1,144 | 671 | 202 | 56.8 | 364 | 13 | 38x |
+| PPS-GF20 (FDM) † | 84 | 540 | 316 | 135 | 26.2 | 162 | 19 | 17x |
+| PPS-GF20, Al tape (FDM) † | 60 | 516 | 302 | 129 | 25.1 | 155 | 19 | 17x |
+
+† From a separate run (2026-12-15 05:03 UTC, 47,357 nodes); the other rows used 47,286 nodes. Gmsh meshes the same geometry slightly differently from run to run.
 
 ## T3 slot nozzle body on the block (MK-27a on MK-27b), A 0.3
 
@@ -44,4 +52,10 @@ Made 2026-12-15 03:55 UTC by [`fea_coated.py`](../fea_coated.py), with [`../../f
 | PPS-CF, Al tape (FDM) | calibrated | 0.12 | 0.05 | 49.2 | 74.0 | 129.2 | 264 | 100 |
 | PPS-CF, white coat (FDM) | calibrated | 0.20 | 0.90 | 50.8 | 73.6 | 129.6 | 264 | 100 |
 | PPS-CF, fouled coat (FDM) | calibrated | 0.50 | 0.90 | 55.3 | 74.4 | 134.8 | 264 | 100 |
+| PPS-GF20 (FDM) † | bounding | 0.60 | 0.90 | 80.1 | 105.0 | 191.1 | 236.3 | 95.0 |
+| PPS-GF20, Al tape (FDM) † | bounding | 0.12 | 0.05 | 66.8 | 103.5 | 145.3 | 236.3 | 95.0 |
+| PPS-GF20 (FDM) † | calibrated | 0.60 | 0.90 | 56.4 | 74.5 | 159.3 | 236.3 | 95.0 |
+| PPS-GF20, Al tape (FDM) † | calibrated | 0.12 | 0.05 | 48.6 | 74.2 | 135.8 | 236.3 | 95.0 |
+
+† From a separate run (2026-12-15 05:03 UTC, 87,198 nodes); the other rows used 87,155 nodes. Gmsh meshes the same geometry slightly differently from run to run.
 
