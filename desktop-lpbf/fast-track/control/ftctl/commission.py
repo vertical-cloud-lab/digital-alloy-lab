@@ -27,7 +27,9 @@ from .scanprog import Layer
 
 def ladder_layer(P_W: float = 50.0, v_mm_s: float = 500.0, x0: float = 8.0, y: float = 0.0, length: float = 5.0,
                  index: int = 0) -> Layer:
-    segs = np.array([[x0, y, x0 + length, y]])
+    # marked from x0 + length back to x0: toward the lens axis's side (x = 0), so the melt pool's front wall leans
+    # away from the lens (issue 451, backref.py's direction rule)
+    segs = np.array([[x0 + length, y, x0, y]] if x0 + length / 2 >= 0 else [[x0, y, x0 + length, y]])
     return Layer(index, 0.0, segs, np.array([P_W]), np.array([v_mm_s]), np.zeros(1, np.uint8), np.zeros(1, np.uint8))
 
 

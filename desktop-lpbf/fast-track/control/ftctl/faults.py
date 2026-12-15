@@ -35,6 +35,7 @@ class Code(str, Enum):
     INTERNAL_ERROR = "INTERNAL_ERROR"
     ENVELOPE = "ENVELOPE"
     FIELD_LIMIT = "FIELD_LIMIT"
+    BR_RULE = "BR_RULE"                 # issue 451: a vector breaks a back-reflection rule (backref.py)
     GAS_FLOW_LOST = "GAS_FLOW_LOST"     # #426: the loop's flow over the bed, or the box pressure, lost
 
 
@@ -119,6 +120,12 @@ TABLE = {
                        "nothing is loaded: before the purge the build doesn't start; at a layer, SAFE_STOP before the list",
                        "a beam on an aperture's edge heats it: the window-ring and beam-tube thermocouples (WINDOW_HOT, "
                        "STRAY_BEAM) and the bimetal switches that open the chain at stray_switch_C"),
+    Code.BR_RULE: ("a vector of the recipe (before the purge) or of a layer as released breaks a back-reflection rule "
+                   "(config.BackReflection, backref.py): within r_min_mm of the lens axis, slower than min_speed_mm_s "
+                   "(a parked beam), over bare_max_W on a bare-plate layer, or (direction "
+                   "'enforce') hatch scanned within min_angle_deg of straight away from the axis",
+                   "nothing is loaded: before the purge the build doesn't start; at a layer, SAFE_STOP before the list",
+                   "the laser's own back-reflection protection (STA bit 3, BACK_REFLECTION), if this unit has it"),
     Code.GAS_FLOW_LOST: ("recirculating loop only (Gas.loop, #426), from blower_spinup_s after the blower starts: the "
                          "nozzle's differential-pressure switch (Pi LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, "
                          "+2 mbar) open for flow_lost_s while the laser is armed, or for purge_flow_wait_s in the purge (the "

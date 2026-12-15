@@ -144,7 +144,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 |---|---|---|
 | INTERLOCK_OPEN | G9SE status output low | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low |
 | LASER_FAULT | Error/Ready low; STA bits 1, 6, 19, 24, 25, 29, 30, 31; supply dropped with the chain closed | the laser's own protection |
-| BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning | the laser, if it has the protection |
+| BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning, and read once before arming: the supervisor won't arm on a standing alarm (issue 451) | the laser, if it has the protection |
 | SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`) | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
 | COOLING_FAULT | scan head water flow switch open | - |
 | DOOR_SIGN_DARK | only with the optional lit door sign fitted (`Config.door_sign = True`): its interlock relay (SIGN_LIT) open while SAFETY_OK is high: refuses to arm, or stops the build (#412) | - (the sign warns; the chain doesn't depend on it) |
@@ -165,6 +165,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | ENVELOPE | the recipe, or a layer's list with the accepted closed-loop changes, outside the signed envelope (§12; tested in `tests/test_envelope.py`) | the enable relay's NC contacts give the laser the recipe; the power ceiling clamp |
 | GAS_FLOW_LOST | the loop only (§1.6): the nozzle's flow switch (LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, +2 mbar) open for 1 s while armed, or for 60 s in the purge (the blower feeds the trace O₂ sample, and it can't start until the argon has the box over +2 mbar), from 5 s after the blower starts; a warning otherwise | BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar, or a room O₂ alarm, stops the blower |
 | FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`) | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
+| BR_RULE | a vector of the recipe (before the purge), or of a layer as released, breaking a back-reflection rule: within 15 mm of the lens axis, or marked slower than 100 mm/s (a parked beam); outward hatch too, if `BackReflection.direction` is `"enforce"` (§1.5; tested in `tests/test_backref.py`) | the laser's back-reflection protection, if it has it |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
 bimetal switch, so the hardware tripped first. Now software warns at 55 °C and stops at 65 °C, and the switches open at
@@ -224,6 +225,21 @@ machine y + 30 mm, the lens axis sitting 30 mm toward −Y), which the check doe
 the machine frame with the lens axis where the CAD puts it. At the CAD's pivot alone the fields are a little larger
 (S2 62.2, FT-0 and the Ø40/Ø25 108.3, T3 125.3, FT-1V 54.6). Every field passes its bed. S1 has no field: nothing
 there is meant to be marked. `python -m ftctl simulate --state FT-1 --bed t3` runs a state's field, parks and pulse.
+
+**Back-reflection rules (issue 451).** The second back-reflection study
+([`../../analysis/optics/back-reflection/README.md`](../../analysis/optics/back-reflection/README.md) §10) put numbers on
+what a recipe can do to the fiber, and `backref.py` checks the recipe for them next to the field check: on the whole
+recipe before the purge, and on each layer as released. The lens axis is where `Scan`'s offsets put it, (0, −30).
+
+| Rule (`config.BackReflection`) | Default | Why (watts into the fiber core at 400 W, from the study) |
+|---|---|---|
+| keep-out about the lens axis, along each vector's whole length | `r_min_mm` 15 | near the axis the plate and the melt pool face the lens: 276 W from a polished plate on the axis, up to 166 W from a smooth melt pool, 11–57 W from the pool at 2–12 mm. The T3 blanks start at 16 mm and the Ø40's Ø30 build area at 15 mm, so neither loses anything |
+| no parked beam: marks slower than this are refused | `min_speed_mm_s` 100 | a still beam digs a symmetric keyhole, an ideal cat's eye that returns 40–150 W; a keyhole leaning 5° or more returns 0.1–0.6 W. The floor is an estimate |
+| hatch scanned toward the lens axis: at least 90° from straight outward | `direction` "warn" | a melt pool's front wall leans its normal back against the scan; scanning outward, it can face the lens: up to 26 W over the T3 blanks, 4.4 W at 90° or more. "warn" logs the layers that break it, "enforce" refuses them. Contours are exempt (a closed loop points outward somewhere). `backref.make_inward(layer, axis)` rewrites a layer's hatch to pass: each vector reversed, or split at the point nearest the axis |
+| power cap on the bare-plate layers | `bare_max_W` None (off) | every return scales with the power; the commissioning ramp starts at 50 W (§8) |
+
+`commission.focus_ladder` now marks its lines toward the axis's side (from x0 + 5 back to x0), and `arm()` reads STA
+once before EMON and refuses to arm with bit 3 set.
 
 **The hopper's pulse.** #355's DEM found the hopper lays ~25× a layer with the vibrator on for the whole stroke
 ([`powder-deposit.md`](../../powder-deposit.md) section 8). The supervisor now switches it on at the left park,
@@ -571,7 +587,7 @@ run simulates 67 layers and takes the second half as steady.
 
 | Test | How | Pass (estimate unless noted) |
 |---|---|---|
-| First light | focus ladder: 50 W, 500 mm/s, 5 mm lines at x = 8 mm, plate at -1 … +1 mm | lines on anodised Al; no back-reflection bit; the narrowest line gives the focus |
+| First light | focus ladder: 50 W, 500 mm/s, 5 mm lines at x = 8 mm marked toward x = 0 (issue 451), plate at -1 … +1 mm | lines on anodised Al; no back-reflection bit; the narrowest line gives the focus |
 | Hot piston | 10 full strokes at 200 °C, then the stroke repeated at falling motor current until it stalls (Zaber FS); both directions, because the stage must pull the rod down against the O-rings each layer | in simulation, a 23 N drag (estimate) moves at 25 % current: a 4× margin on the X-VSR20A's 100 N. The FEA worker estimates 8-25 N running and up to 42 N at breakout for the two greased O-rings |
 | Dose calibration (#413) | `dose_calibration`: with the lot to be used, 3 parked doses at each of 0, 0.03, 0.06, 0.11, 0.16 and 0.25 s of pulse, the plate level with the well top, each dose weighed in the overflow cup; repeat for each lot and each bed | the pulse for 2 layers' worth goes in `config.DOSE_S`; the strokes with no pulse let out under half a layer's worth (else fit the shutter, `parts.csv` M3s) |
 | Dose and spread | 20 cycles with the real powder, each dose weighed, at the calibrated pulse | coefficient of variation < 15 % (Edison) |
