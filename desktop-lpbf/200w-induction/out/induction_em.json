@@ -1,7 +1,7 @@
 {
  "source": "desktop-lpbf/200w-induction/models/induction_em.py",
  "generator": {
-  "model": "CEIA Power Cube 90/50 (PW3-90/50) with HH13 heating head",
+  "model": "CEIA Power Cube 90/50 (PW3-90/50) with a PWH-13-12-30/50 heating head",
   "f_range_kHz": [
    30,
    60
@@ -83,8 +83,8 @@
    "efficiency": 0.32337,
    "I_peak_limit_A": 1363.969218,
    "I_limit_by": "6 kW",
-   "P_load_max_W": 1940.222181,
-   "P_coil_at_max_W": 4059.777819,
+   "P_load_max_W": 1940.222182,
+   "P_coil_at_max_W": 4059.777818,
    "V_coil_peak_at_max": 113.926039
   },
   "6061 at 25 C, 60 kHz": {
@@ -98,10 +98,10 @@
    "R_coil_est_ohm": 0.00504,
    "L_uH": 0.293619,
    "efficiency": 0.325231,
-   "I_peak_limit_A": 1267.570099,
+   "I_peak_limit_A": 1267.570098,
    "I_limit_by": "6 kW",
-   "P_load_max_W": 1951.385111,
-   "P_coil_at_max_W": 4048.614889,
+   "P_load_max_W": 1951.385113,
+   "P_coil_at_max_W": 4048.614887,
    "V_coil_peak_at_max": 140.309656
   },
   "6061 at 400 C, 30 kHz": {
@@ -117,8 +117,8 @@
    "efficiency": 0.403606,
    "I_peak_limit_A": 1417.15897,
    "I_limit_by": "6 kW",
-   "P_load_max_W": 2421.634991,
-   "P_coil_at_max_W": 3578.365009,
+   "P_load_max_W": 2421.634989,
+   "P_coil_at_max_W": 3578.365011,
    "V_coil_peak_at_max": 80.841278
   },
   "6061 at 400 C, 45 kHz": {
@@ -151,8 +151,8 @@
    "efficiency": 0.410632,
    "I_peak_limit_A": 1184.643253,
    "I_limit_by": "6 kW",
-   "P_load_max_W": 2463.793106,
-   "P_coil_at_max_W": 3536.206894,
+   "P_load_max_W": 2463.793105,
+   "P_coil_at_max_W": 3536.206895,
    "V_coil_peak_at_max": 133.067301
   },
   "6061 at 500 C, 30 kHz": {
@@ -168,8 +168,8 @@
    "efficiency": 0.417116,
    "I_peak_limit_A": 1401.015778,
    "I_limit_by": "6 kW",
-   "P_load_max_W": 2502.694662,
-   "P_coil_at_max_W": 3497.305338,
+   "P_load_max_W": 2502.694659,
+   "P_coil_at_max_W": 3497.305341,
    "V_coil_peak_at_max": 80.322234
   },
   "6061 at 500 C, 45 kHz": {
@@ -183,10 +183,10 @@
    "R_coil_est_ohm": 0.004364,
    "L_uH": 0.301845,
    "efficiency": 0.422055,
-   "I_peak_limit_A": 1260.585816,
+   "I_peak_limit_A": 1260.585815,
    "I_limit_by": "6 kW",
-   "P_load_max_W": 2532.328412,
-   "P_coil_at_max_W": 3467.671588,
+   "P_load_max_W": 2532.328414,
+   "P_coil_at_max_W": 3467.671586,
    "V_coil_peak_at_max": 107.584382
   },
   "6061 at 500 C, 60 kHz": {
@@ -202,8 +202,8 @@
    "efficiency": 0.424729,
    "I_peak_limit_A": 1170.389901,
    "I_limit_by": "6 kW",
-   "P_load_max_W": 2548.374826,
-   "P_coil_at_max_W": 3451.625174,
+   "P_load_max_W": 2548.374825,
+   "P_coil_at_max_W": 3451.625175,
    "V_coil_peak_at_max": 132.097025
   }
  },
@@ -239,7 +239,7 @@
    "efficiency": 0.310526,
    "I_peak_limit_A": 687.809444,
    "I_limit_by": "90 kvar",
-   "P_load_max_W": 1189.882547,
+   "P_load_max_W": 1189.882548,
    "P_coil_at_max_W": 2641.94407,
    "V_coil_peak_at_max": 261.70039,
    "share_graphite": 0.854907,
@@ -299,7 +299,7 @@
    "efficiency": 0.508837,
    "I_peak_limit_A": 488.031105,
    "I_limit_by": "90 kvar",
-   "P_load_max_W": 1948.724281,
+   "P_load_max_W": 1948.724279,
    "P_coil_at_max_W": 1881.037067,
    "V_coil_peak_at_max": 368.82895,
    "share_graphite": 0.912398,
@@ -319,8 +319,8 @@
    "efficiency": 0.366788,
    "I_peak_limit_A": 687.388841,
    "I_limit_by": "90 kvar",
-   "P_load_max_W": 1528.477551,
-   "P_coil_at_max_W": 2638.713903,
+   "P_load_max_W": 1528.477549,
+   "P_coil_at_max_W": 2638.713904,
    "V_coil_peak_at_max": 261.860521,
    "share_graphite": 0.749283,
    "share_aluminum": 0.250717
@@ -339,8 +339,8 @@
    "efficiency": 0.523712,
    "I_peak_limit_A": 488.097765,
    "I_limit_by": "90 kvar",
-   "P_load_max_W": 2068.897363,
-   "P_coil_at_max_W": 1881.550961,
+   "P_load_max_W": 2068.897362,
+   "P_coil_at_max_W": 1881.550962,
    "V_coil_peak_at_max": 368.778579,
    "share_graphite": 0.883823,
    "share_aluminum": 0.116177
@@ -380,6 +380,49 @@
    "V_coil_peak_at_max": 371.069131
   }
  },
+ "tuning": {
+  "note": "same capacitors; f scales as 1/sqrt(L); the furnace coil's actual frequency is not recorded",
+  "L_furnace_coil_uH": 2.021001,
+  "L_pancake_4turn_uH": 0.300532,
+  "L_pancake_2layer_8turn_uH": 1.130353,
+  "pancake_2layer_8turn_400C_45kHz": {
+   "f_kHz": 45.0,
+   "P_per_A2": {
+    "plate": 0.003747
+   },
+   "P_load_per_A2": 0.003747,
+   "R_reflected_ohm": 0.007493,
+   "R_load_from_volume_ohm": 0.007493,
+   "R_coil_est_ohm": 0.008729,
+   "L_uH": 1.130353,
+   "efficiency": 0.461922,
+   "I_peak_limit_A": 750.469403,
+   "I_limit_by": "90 kvar",
+   "P_load_max_W": 2110.149359,
+   "P_coil_at_max_W": 2458.0409,
+   "V_coil_peak_at_max": 239.849885
+  },
+  "cases": {
+   "furnace coil at 30 kHz": {
+    "tank_C_uF": 13.926158,
+    "f_pancake_4turn_kHz": 77.796269,
+    "f_pancake_2layer_8turn_kHz": 40.114132,
+    "L_min_uH_to_stay_at_or_under_60kHz": 0.50525
+   },
+   "furnace coil at 45 kHz": {
+    "tank_C_uF": 6.189404,
+    "f_pancake_4turn_kHz": 116.694403,
+    "f_pancake_2layer_8turn_kHz": 60.171198,
+    "L_min_uH_to_stay_at_or_under_60kHz": 1.136813
+   },
+   "furnace coil at 60 kHz": {
+    "tank_C_uF": 3.48154,
+    "f_pancake_4turn_kHz": 155.592538,
+    "f_pancake_2layer_8turn_kHz": 80.228264,
+    "L_min_uH_to_stay_at_or_under_60kHz": 2.021001
+   }
+  }
+ },
  "checks": {
   "decay_6061_25C_45kHz": {
    "delta_formula_mm": 0.474508,
@@ -391,5 +434,5 @@
    "R_volume": 0.003004
   }
  },
- "runtime_s": 16.334612
+ "runtime_s": 17.178785
 }

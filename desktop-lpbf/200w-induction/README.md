@@ -57,8 +57,8 @@ The retrofitted RF induction system in
 
 | Item | Value | Source |
 |---|---|---|
-| Generator | CEIA Power Cube PW3-90/50, solid state, with its power controller and a PWH-13-12-30/50 heating head that drives the work coil | [BOM GEN-1, GEN-2, GEN-4](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md) |
-| Power and frequency | 6.0 kW maximum absorbed power, 90 kVA reactive at the inductor, 30–60 kHz | [CEIA Power Cube 50 series](https://induction.ceia.net/en/product/power-cube-series-50-generators) |
+| Generator | CEIA Power Cube 90/50 (PW3-90/50), solid state, with its power controller and an HH13 heating head that drives the work coil. The head's order code, PWH-13-12-30/50, reads as head HH13, option 12, a 3.0 m cable, series 50; CEIA's [Power Cube System brochure](https://res.cloudinary.com/expometals/raw/upload/v1670643599/companies/ceia-spa/docs/ceia_powercubesystemeng.pdf) gives the code format but not what the option field sets | [BOM GEN-1, GEN-2, GEN-4](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md); [CEIA series 50](https://induction.ceia.net/en/product/power-cube-series-50-generators) lists the HH13 head |
+| Power and frequency | 6.0 kW maximum absorbed power, 90 kvar at the inductor, 30–60 kHz. The 200–450 kHz in the furnace repo's older notes belongs to the first prototype's LEPEL tube generator | [CEIA Power Cube 50 series](https://induction.ceia.net/en/product/power-cube-series-50-generators); [PLAN.md L123](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/PLAN.md#L123) |
 | Coil | about 6.5 turns, 2.5 in ID, about 3 in tall | [paper.tex L191](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L191) |
 | Chamber | fused quartz tube, 35 mm ID, KF40 flanges, pyrometer housing above | [BOM CONS-1](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md); [paper.tex L172](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/paper.tex#L172) |
 | Top window | quartz disc, 55 mm × 1.5 mm | [BOM RETRO-10](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/supplementary/bill-of-materials.md) |
@@ -307,7 +307,7 @@ What the models say ([`models/furnace_casting.py`](models/furnace_casting.py),
 
 - **Coupling.** At 45 kHz the graphite cup with a 20 × 20 mm Al charge couples at 31–52 % efficiency in the
   furnace's coil. The graphite takes 75–94 % of the load's power, and the generator could put 1.2–2.1 kW into the load
-  before its 6 kW or 90 kVA limit. A bare 25 mm Al disc in the same coil couples at only 10 % (200–290 W at most),
+  before its 6 kW or 90 kvar limit. A bare 25 mm Al disc in the same coil couples at only 10 % (200–290 W at most),
   so the susceptor does the heating. That is how the furnace already works.
 - **Heat.** The crucible loses 63 W at 400 °C and 273 W at 750 °C. With 600 W absorbed, a 17 g charge starts to
   melt at 51 s, is fully molten at 68 s and reaches 750 °C at 81 s. At 300 W it reaches 750 °C at 276 s.
@@ -502,8 +502,14 @@ safety kit's powder items, and the A = 0.20 powder fit.
 1. **Too little power.** 25–33 W is 1–2 % of what the generator can put into the plate (model). Whether the Power
    Cube regulates that low is unknown. Model case B, with a 123 W floor cycled on and off over 1 s, held the plate
    just as well, so slow on-off cycling is a fallback.
-2. **Tuning.** The model puts the pancake coil near 0.3 µH and the furnace coil near 2 µH. Whether the heating head
-   tunes to the smaller coil is unknown.
+2. **Tuning.** The head's capacitors set the resonant frequency, f = 1/(2π√(LC)), and the generator follows it within
+   30–60 kHz. The furnace coil models at 2.0 µH and the 4-turn pancake at 0.30 µH, so on the same capacitors the
+   pancake would run 2.6× higher, at 78–156 kHz. That is out of band wherever the furnace coil sits in it. To stay at
+   or under 60 kHz a coil needs 0.5–2.0 µH, depending on where the furnace coil runs. A second layer of 4 turns
+   under the first (8 turns, 1.13 µH) would run at 40 kHz if the furnace coil runs at 30 kHz, and at 60 kHz if it
+   runs at 45 kHz. It couples better too, 46 % at 400 °C, and the 90 kvar limit still allows 2.1 kW into the plate
+   (model, [`out/induction_em.json`](out/induction_em.json) `tuning`). The furnace coil's frequency isn't recorded,
+   so read it off the generator with the crucible in before winding a coil.
 3. **EMI** at 30–60 kHz on the galvo drive, the thermocouples and the Pi I/O.
 4. **Laser safety.** The coil and its leads have to sit inside the Class 1 box.
 
@@ -587,7 +593,7 @@ Add the hot block, $500–1,500, from week 2.
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
 | [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json` | Rosenthal within about 10 % of the Eagar–Tsai cooling rate; bare 6061 against the commissioning ladder and Sonawane 2021 (§3.1) |
-| [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a crucible | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
+| [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a crucible; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
 | [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze and evaporation; whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
 | [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json` | Constant-property runs match Eagar–Tsai within 0.5 %; 1.5× grid moves the pool by under 1 %; every case converged to 0.05 K |
@@ -639,7 +645,8 @@ casting review's range for Mg and Zn losses under argon has no source, and the R
 - No experiment: nothing was cast or lased. Every pool size here is a model calibrated on AlSi10Mg.
 - No vendor quotes. Casting-kit, heater and pyrometer prices are list prices from search results or estimates, and
   master alloys are sold by quote only.
-- Not checked with CEIA or its US distributor: the Power Cube's lowest stable output, and whether the
-  PWH-13-12-30/50 heating head tunes to a 0.3 µH coil.
+- Not checked with CEIA or its US distributor: the Power Cube's lowest stable output, and what the HH13 head's
+  option 12 sets. The model says a 1.1 µH two-layer pancake tunes in band if the furnace coil runs at 30–45 kHz,
+  and nobody has read that frequency off the generator yet.
 - No Thermo-Calc Scheil or Kou index for the lab's candidate compositions.
 - No search for an outside LPBF machine to lase buttons on.

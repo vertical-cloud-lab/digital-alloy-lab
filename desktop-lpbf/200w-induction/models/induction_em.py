@@ -182,20 +182,24 @@ class Model:
 # Cases
 # ----------------------------------------------------------------------------------------------------------------
 def pancake_case(f, rho_plate, plate_R=25e-3, plate_t=6e-3, gap=3e-3, tube_d=6.35e-3, turn_r=(9e-3, 16e-3, 23e-3, 30e-3),
-                 fine=None, check=False):
-    """A 4-turn flat coil of 1/4 in copper tube under a plate (plate bottom at z = 0, coil below)."""
+                 fine=None, check=False, layers=1):
+    """A 4-turn flat coil of 1/4 in copper tube under a plate (plate bottom at z = 0, coil below). With layers=2, a
+    second layer of 4 turns at the same radii sits 1 mm below the first (8 turns in series)."""
     a = tube_d / 2
     zc = -(gap + a)
+    pitch_z = tube_d + 1e-3
+    z_low = zc - (layers - 1) * pitch_z
     d = skin_depth(rho_plate, f)
     h_in = fine or min(d / 4, 0.25e-3)
     rmax = 0.16
     r = graded([(0, 0.040, h_in * 1.5, h_in * 1.5), (0.040, rmax, h_in * 1.5, 6e-3)])
-    z = graded([(-0.12, zc - a - 1e-3, 6e-3, 0.5e-3), (zc - a - 1e-3, -1e-4, 0.4e-3, 0.4e-3),
+    z = graded([(-0.12, z_low - a - 1e-3, 6e-3, 0.5e-3), (z_low - a - 1e-3, -1e-4, 0.4e-3, 0.4e-3),
                 (-1e-4, plate_t, h_in, h_in), (plate_t, 0.12, h_in, 6e-3)])
     m = Model(r, z)
     m.add_conductor("plate", 0.0, plate_R, 0.0, plate_t, rho_plate)
-    for rc in turn_r:
-        m.add_turn(rc, zc, a)
+    for k in range(layers):
+        for rc in turn_r:
+            m.add_turn(rc, zc - k * pitch_z, a)
     m.solve(f)
     return m
 
@@ -272,7 +276,7 @@ if __name__ == "__main__":
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     res = dict(source="desktop-lpbf/200w-induction/models/induction_em.py", generator=dict(
-        model="CEIA Power Cube 90/50 (PW3-90/50) with HH13 heating head", f_range_kHz=[30, 60], P_max_W=P_GEN_MAX,
+        model="CEIA Power Cube 90/50 (PW3-90/50) with a PWH-13-12-30/50 heating head", f_range_kHz=[30, 60], P_max_W=P_GEN_MAX,
         Q_max_var=Q_MAX, source="https://induction.ceia.net/en/product/power-cube-series-50-generators"))
     res["skin_depth_mm"] = {name: {f"{f/1e3:.0f} kHz": skin_depth(rho, f) * 1e3 for f in FREQS}
                             for name, rho in RHO.items()}
@@ -318,7 +322,26 @@ if __name__ == "__main__":
                   f"P_max {s['P_load_max_W']:.0f} W, {time.time()-t0:.0f} s", flush=True)
     res["solenoid_existing_coil"] = sol
 
-    # 3. checks
+    # 3. tuning on the same heating head. Its capacitors set the resonance, f = 1 / (2 pi sqrt(L C)), and the
+    # generator follows it within 30-60 kHz. With the capacitors unchanged, a coil of inductance L2 runs at
+    # f1 * sqrt(L1 / L2), where L1 and f1 are the furnace coil's. Lead inductance is left out (it adds to both).
+    m2l = pancake_case(45e3, RHO["6061 at 400 C"], layers=2)
+    s2l = summarize(m2l, 45e3, ["plate"])
+    L1 = sol["graphite crucible + molten Al (700 C), 30 kHz"]["L_uH"]
+    L2 = pan["6061 at 400 C, 45 kHz"]["L_uH"]
+    tune = dict(note="same capacitors; f scales as 1/sqrt(L); the furnace coil's actual frequency is not recorded",
+                L_furnace_coil_uH=L1, L_pancake_4turn_uH=L2, L_pancake_2layer_8turn_uH=s2l["L_uH"],
+                pancake_2layer_8turn_400C_45kHz=s2l, cases={})
+    for f1 in FREQS:
+        tune["cases"][f"furnace coil at {f1/1e3:.0f} kHz"] = dict(
+            tank_C_uF=1e6 / ((2 * math.pi * f1) ** 2 * L1 * 1e-6),
+            f_pancake_4turn_kHz=f1 / 1e3 * math.sqrt(L1 / L2),
+            f_pancake_2layer_8turn_kHz=f1 / 1e3 * math.sqrt(L1 / s2l["L_uH"]),
+            L_min_uH_to_stay_at_or_under_60kHz=L1 * (f1 / 60e3) ** 2)
+    res["tuning"] = tune
+    print("tuning:", json.dumps({k: v for k, v in tune.items() if k != "pancake_2layer_8turn_400C_45kHz"}), flush=True)
+
+    # 4. checks
     chk = {}
     chk["decay_6061_25C_45kHz"] = depth_decay_check(45e3, RHO["6061 at 25 C"])
     m1 = pancake_case(45e3, RHO["6061 at 400 C"])
