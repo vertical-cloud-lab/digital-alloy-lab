@@ -84,6 +84,11 @@ CALL_PHONE = re.compile(
 INTL_PHONE = re.compile(
     r"(?<![\w+])(?P<num>\+\ ?\d{1,3}(?:[\ .\-]?\(\ ?\d{1,4}\ ?\))?" + _GROUPS + r")(?!\d)", re.X
 )
+# 2b) The same written with a 00 prefix, in parentheses: "(0049898001234)". Only there: "0091-3286/2020"
+#     (an SPIE code) and "ArXiv, 2201:00..." are not phone numbers.
+INTL00_PHONE = re.compile(
+    r"(?<=\()(?P<num>00\ ?[1-9]\d{0,2}(?:[\ .\-]?\(\ ?\d{1,4}\ ?\))?" + _GROUPS + r")(?!\d)", re.X
+)
 # 3) A North American number: (801) 422-1234, 801-422-1234 or 801.422.1234, optionally after "1-".
 NANP_PHONE = re.compile(
     r"(?<![\w./=+-])(?P<num>(?:1[-.\ ])?(?:\(\d{3}\)\ ?\d{3}[-.]\d{4}|\d{3}-\d{3}-\d{4}|\d{3}\.\d{3}\.\d{4}))"
@@ -101,7 +106,7 @@ _LINK = re.compile(r"(?i)\b(?:https?://|www\.|doi:\s*|10\.\d{4,9}/)[^\s<>\"'\)\]
 def _phone_spans(text):
     links = [m.span() for m in _LINK.finditer(text)]
     spans = []
-    for rx, lo in ((LABELED_PHONE, 7), (CALL_PHONE, 5), (INTL_PHONE, 8), (NANP_PHONE, 10), (TEL_LINK, 7)):
+    for rx, lo in ((LABELED_PHONE, 7), (CALL_PHONE, 5), (INTL_PHONE, 8), (INTL00_PHONE, 10), (NANP_PHONE, 10), (TEL_LINK, 7)):
         for m in rx.finditer(text):
             a, b = m.span("num")
             num = m.group("num")
