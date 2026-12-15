@@ -532,8 +532,9 @@ batch, the greedy batch against a joint optimization of all q points.
   comparisons there (adjusted p = 0.13), and the q = 4 lead seen at 15 seeds shrank at 48.
 - **The local starts are one untuned heuristic:** 16 Gaussian perturbations (sd 0.05) of each of
   the 4 best observed points and of each point picked so far, added to 128 Sobol raw samples, with
-  the best 4 as restarts. BoTorch's `sample_around_best` initializer option (off by default) is a
-  similar idea and was not tried. The same-state checks are at one late state per seed (after 16
+  the best 4 as restarts. BoTorch's `sample_around_best` initializer option, at the same width
+  (σ = 0.025 of the box), matched them within the noise of a hosted check on 12 seeds (PR 381,
+  `MCMC_DIMENSION.md`). The same-state checks are at one late state per seed (after 16
   evaluations).
 - **The first EIFN MC-pending runs used the old qLogEI** (max over q in output units), and so did
   their two controls (tau_max 1e-4; 512 MC samples, seeds 0-23). The corrected runs replace them

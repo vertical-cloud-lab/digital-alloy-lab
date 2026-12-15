@@ -6,19 +6,22 @@ the `M` dimension be carried down the DAG, keeping gradients and fixed base samp
 `M` dimension at every node? And is SAASBO's built-in mixture mean and variance the right tool?
 
 This note is the single summary of PR 381's answer. It combines the hosted runs (the five options
-on fixed models, the knowledge-gradient check, the fantasy-conditioning fix and a first rerun) with
-two sessions on BYU's ORC supercomputer: batches at 48 seeds, the options inside the BO loop,
-scaling and the greedy bound (2026-12-12), and the exactly conditioned fantasy models at 48 seeds
-(2026-12-13). [`orc/RESULTS.md`](orc/RESULTS.md) has the ORC runs in full: every table, the
-diagnostics, the Slurm jobs and the data. The BoTorch internals behind this note, with line
-citations at `v0.17.2`, are in [`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md).
+on fixed models, the knowledge-gradient check, the fantasy-conditioning fix, a first rerun and a
+check of BoTorch's `sample_around_best`) with two sessions on BYU's ORC supercomputer: batches at
+48 seeds, the options inside the BO loop, scaling and the greedy bound (2026-12-12), and the exactly
+conditioned fantasy models at 48 seeds (2026-12-13). [`orc/RESULTS.md`](orc/RESULTS.md) has the
+ORC runs in full: every table, the diagnostics, the Slurm jobs and the data. The BoTorch internals
+behind this note, with line citations at `v0.17.2`, are in
+[`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERNALS.md).
 
 The code: [`mcmc_network.py`](mcmc_network.py) (the options, fantasy networks, acquisition
 functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
 [`mcmc_batch.py`](mcmc_batch.py) (step 3 and its checks), [`mcmc_plots.py`](mcmc_plots.py) and
 [`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py) (the exact-fantasy tables and figure),
-[`mcmc_holm.py`](mcmc_holm.py) (their correction for multiple comparisons), and [`orc/`](orc/)
-(the ORC jobs and their analysis).
+[`mcmc_holm.py`](mcmc_holm.py) (their correction for multiple comparisons),
+[`mcmc_sab.py`](mcmc_sab.py) and [`mcmc_sab_state.py`](mcmc_sab_state.py) (BoTorch's
+`sample_around_best` against the local starts), and [`orc/`](orc/) (the ORC jobs and their
+analysis).
 
 ## Recommendation
 
@@ -54,7 +57,10 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
    fantasy models (recommendation 6) they also tie for EIFN at q = 2 and 4. With BoTorch's
    default starts alone, late EIFN batches missed the best region and MC pending points ended 6
    times higher than fantasy models at q = 4. MC pending points need no conditioning and no
-   `fantasize()`, which SAAS models lack.
+   `fantasize()`, which SAAS models lack. BoTorch's own `sample_around_best`, given the observed
+   points as `X_baseline` and σ = 0.025, ended level with the local starts on 12 hosted seeds, so it
+   may replace the helper; 48 seeds on ORC would settle it
+   ([step 3](#botorchs-sample_around_best-instead-of-the-local-starts-github-runner)).
 6. **Condition fantasy models exactly, with `condition_noiseless`.** In GPyTorch 1.15.2,
    `condition_on_observations(X, Y, noise=...)` on a GP with an inferred-noise likelihood (every
    SAAS GP) uses `noise` for the conditioned covariance but each draw's fitted noise for the mean,
@@ -121,6 +127,20 @@ method), `fantasize_network` conditions every node of every configuration on joi
 configurations of a node on one fantasized value, and `grid_value` returns the maximum of the
 mixture posterior mean. `mcmc_batch.py` (`eifn_batch`, `pkgfn_batch`) shows both batch methods in
 a full loop.
+
+BoTorch's own version of the local starts is its `sample_around_best` initializer option. It needs
+the observed points, which it can't find in the network, so pass them as `X_baseline`:
+
+```python
+from botorch.optim import optimize_acqf
+
+acq = NetworkQLogEI(net, best_f=best_f, n_mc=64, X_baseline=X)      # X: the observed design points
+X_next, _ = optimize_acqf(acq, bounds, q=4, num_restarts=4, raw_samples=128, sequential=True,
+                          options={"sample_around_best": True, "sample_around_best_sigma": 0.025})
+```
+
+Without `X_baseline` the option silently does nothing, because BoTorch drops its own "Failed to
+extract X_baseline" warning ([step 3](#botorchs-sample_around_best-instead-of-the-local-starts-github-runner)).
 
 ## Why the dimension multiplies, and how one configuration dimension avoids it
 
@@ -281,6 +301,78 @@ columns are the fitted-noise conditioning; the exact conditioning is below.)
   +0.21 [-0.09, +0.53] log10 against sequential q = 1 with local starts, at half and a third of
   its compute (one NUTS refit per batch). q = 8, 3 batches in this budget, ends +1.22
   [+0.86, +1.57].
+
+### BoTorch's `sample_around_best` instead of the local starts (GitHub runner)
+
+BoTorch's initializer has an option much like the local starts. With `sample_around_best`, each
+optimization adds `raw_samples` (here 128) truncated-normal perturbations of the best observed
+points to its Sobol raw samples, with sd σ in units of the box width. The best points are the best
+5% by the model's posterior mean, at least one, so here a single point until there are 30
+([`initializers.py`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/optim/initializers.py#L1157-L1260)).
+Until now the option did nothing for the network. BoTorch looks for `X_baseline` on the
+acquisition function, then for the model's `train_inputs`, and finds neither. Its warning never
+reaches the caller, because `gen_batch_initial_conditions` keeps only `BadInitialCandidatesWarning`
+([L362-L454](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/optim/initializers.py#L362-L454)).
+`NetworkQLogEI(..., X_baseline=X)` now stores the observed points, and
+`FullyBayesianNetwork.posterior` gives their mixture posterior mean
+([462ea23](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/462ea23c), with a test
+that the raw samples include points near the best observed).
+
+A GitHub runner ran the EIFN MC-pending arm with the option in place of the local starts. That is
+BoTorch's sequential greedy with the option at every step, each batch's first point included, and
+4 restarts from 128 raw samples. It used σ = 1e-3 (BoTorch's default) and σ = 0.025 (the local
+starts' sd) at q = 2, 4 and 8 on seeds 0-11, from the same designs and initial NUTS fits as ORC's
+runs ([`mcmc_sab_hosted.sh`](mcmc_sab_hosted.sh) and [`mcmc_sab.py`](mcmc_sab.py); every table is
+in [`results/sab_tables.md`](results/sab_tables.md)). Each run pairs with ORC's local-start and
+default-start runs of its seed.
+
+![EIFN regret with sample_around_best against the local and default starts, q = 2, 4 and 8, 12 seeds](figures/mcmc_sample_around_best.png)
+
+| q | local starts | σ = 1e-3 | σ = 0.025 | σ = 0.025 minus local starts | σ = 1e-3 minus local starts | σ = 0.025 minus σ = 1e-3 | σ = 0.025 minus default starts |
+|---|---|---|---|---|---|---|---|
+| 2 | 1.51e-05 | 2.07e-05 | 6.49e-06 | -0.37 [-0.80, +0.00]; p 0.10 | +0.14 [-0.26, +0.53] | **-0.50 [-0.98, -0.06]** | **-1.05 [-1.59, -0.49]** |
+| 4 | 3.47e-05 | 4.39e-05 | 1.19e-05 | **-0.46 [-0.85, -0.10]**; p 0.04 | +0.10 [-0.31, +0.54] | **-0.57 [-0.98, -0.06]** | **-1.55 [-2.22, -0.89]** |
+| 8 | 2.37e-04 | 3.57e-04 | 4.48e-04 | +0.28 [-0.11, +0.69]; p 0.23 | +0.18 [-0.51, +0.90] | +0.10 [-0.56, +0.76] | **-0.82 [-1.34, -0.32]** |
+
+(Final regret, geometric mean over 12 seeds; paired log10 regret at the budget with 95% bootstrap
+intervals and two-sided sign-flip p-values; bold intervals exclude 0. The default starts end at
+7.28e-05, 4.18e-04 and 2.99e-03.)
+
+- **At σ = 0.025 it ends level with the local starts:** 2.3 and 2.9 times lower at q = 2 and 4
+  (lower in 8 of 12 seeds at each), 1.9 times higher at q = 8 (5 of 12). Corrected with Holm for
+  the six comparisons against the local starts, none survives (p 0.50, 0.23 and 0.90).
+- **BoTorch's default σ = 1e-3 is too narrow.** It is level with the local starts at every q
+  (+0.10 to +0.18), but behind σ = 0.025 at q = 2 and 4 (p 0.06 and 0.05) and level at q = 8. Its
+  perturbations, 0.1% of the range, start the search almost on the best observed point.
+- **Both are far ahead of the default starts** at every q (Holm p 0.01-0.04), as the local starts
+  are on these seeds (-0.68, -1.08 and -1.10).
+- **Within a batch it finds about what the local starts find.** At one late state per seed (after
+  16 evaluations), all four start methods built the next batch on one machine
+  ([`mcmc_sab_state.py`](mcmc_sab_state.py), 18 seeds). σ = 0.025's batches have 1.06
+  [1.00, 1.14], 0.88 [0.83, 0.93] and 0.96 [0.92, 1.02] times the local starts' qEI at q = 2, 4
+  and 8, and σ = 1e-3's have 0.94, 0.93 and 0.96. The default starts' have 0.43, 0.31 and 0.28.
+  These late states are the runner's own: the refit drifts across machines, so the run's own batch
+  scores a median 15% away from ORC's record there, while at the initial fits the scores agree to
+  3e-4.
+- **At q = 1 it did well too** (σ = 0.025, seeds 0-9, added after the planned check; raw
+  p-values). Every point is then a batch's first, so the option shapes every search, as the local
+  starts did when run at every point, which left 3 of 48 runs stuck (10 seeds can't rule out a rare
+  stuck run). It ended at 8.35e-06, against
+  2.49e-05 for those local starts and 3.31e-05 for the default starts: -0.47 [-1.01, +0.01]
+  (p 0.13, lower in 8 of 10 seeds) and -0.60 [-1.19, -0.09] (p 0.06, 7 of 10). Its 128 Sobol raw
+  samples stay beside the perturbations.
+- **Machines.** The `sample_around_best` runs ran on the GitHub runner and the others on ORC. Runs
+  of one method on the two machines drift apart within a few batches (floating-point differences in
+  the optimizer and the NUTS refits), so the pairing is by seed and initial fit, as between any two
+  methods. The hosted reruns of the exact fantasy method ended level with ORC's
+  ([below](#fantasy-models-conditioned-exactly-orc-48-seeds)), and the same-state check has all
+  four start methods on one machine.
+- **So it is worth 48 seeds on ORC, at σ = 0.025** (`--sample-around-best --sab-sigma 0.025`, the
+  rest as in the local-starts arm: three runs per seed, about 17 core-hours). On 12 seeds it matches
+  the local starts within the noise, using a library option in place of a helper. Only many seeds
+  on one machine can say whether the q = 8 deficit is real. If it is, a likely cause is that the
+  option perturbs only the best observed point, while the local starts also perturb the points
+  already picked, which count for more as the batch grows.
 
 ### Fantasy models conditioned exactly (ORC, 48 seeds)
 
@@ -535,7 +627,8 @@ F.1), so it can only start where one landed, and late in a run the best next poi
 incumbent and the points already picked, where few land. From the same starts L-BFGS-B moved the
 pending candidate about half as far as the fantasy one, so its start mattered more: 8 times the MC
 samples didn't help, local starts did, most for MC pending points (5-15 times lower final regret,
-against 1.8-3). Exact conditioning fixes something else: fitted-noise fantasy networks expected a
+against 1.8-3). BoTorch's `sample_around_best` does the same once it can find the observed points.
+Exact conditioning fixes something else: fitted-noise fantasy networks expected a
 spurious improvement at each pending point (7-14% of `EI(x_p)`), drawing later picks toward it. MC
 pending points tied that version at every q, so the fix changed the picture, and its effect grows
 with q (exact minus fitted noise: +0.11, -0.28 and -0.34 at q = 2, 4 and 8) as more of each batch is
@@ -573,7 +666,8 @@ land, and for EIFN batches of 8 the costlier fantasy models may pay off (a lead 
   fewer data (compare `n_init = 8` and `16` in step 2).
 - **The local starts are one untuned heuristic** (16 perturbations, sd 2.5% of the range, of the 4
   best observed and the picked points; the best 4 of them and 128 Sobol points as restarts).
-  BoTorch's `sample_around_best` initializer option is a similar idea and was not tried.
+  BoTorch's `sample_around_best` matched them at σ = 0.025, within the noise of 12 hosted seeds
+  paired across machines ([step 3](#botorchs-sample_around_best-instead-of-the-local-starts-github-runner)).
 - **The first ORC session's fantasy-model runs used the fitted-noise conditioning;** the exact
   conditioning is the second session (above). Its q = 8 lead does not survive Holm's correction
   for the nine paired comparisons there (adjusted p = 0.13), and the q = 4 lead seen at 15 seeds
@@ -627,14 +721,19 @@ land, and for EIFN batches of 8 the costlier fantasy models may pay off (a lead 
   make them the EIFN choice for large batches. In the first ORC session, MC pending points'
   acquisition was already the dearer of the two at those q. Cost: ORC, 48 seeds, an array like
   `fixed_fantasy.sh` with both arms.
-- **Can BoTorch's `sample_around_best` replace `greedy_batch_local_starts`?** It perturbs only the
-  few best observed points, by much less by default, and not the points already picked, and it also
-  does so for each batch's first point, where local starts left 3 of 48 q = 1 runs stuck
-  ([`initializers.py`](https://github.com/meta-pytorch/botorch/blob/v0.17.2/botorch/optim/initializers.py#L1157-L1260)).
-  Settled by the EIFN MC-pending arm with that option, through a small adapter (it reads the
-  observed points from `X_baseline` or `train_inputs`, which `FullyBayesianNetwork` lacks), paired
-  with the local-starts runs at q = 2, 4 and 8: intervals spanning 0 at every q would let it replace
-  the helper. Cost: a hosted check on a few seeds, then ORC, 48 seeds.
+- **Can BoTorch's `sample_around_best` replace `greedy_batch_local_starts`?** Partly answered. The
+  adapter ([462ea23](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/462ea23c)) makes
+  the option work, and the hosted check
+  ([f165415](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/f1654153),
+  [cb6c219](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/cb6c2198),
+  [2bfa615](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/2bfa6155)) found
+  σ = 0.025 level with the local starts on 12 seeds: -0.37, -0.46 and +0.28 log10 at q = 2, 4 and 8,
+  none significant after Holm, with 0.88-1.06 times their qEI at the same state
+  ([above](#botorchs-sample_around_best-instead-of-the-local-starts-github-runner)). BoTorch's
+  default σ = 1e-3 did worse than σ = 0.025 at q = 2 and 4, and at q = 1 σ = 0.025 ended ahead of
+  the default starts (-0.60 [-1.19, -0.09], 10 seeds). Those runs pair across
+  machines, so ORC, 48 seeds at σ = 0.025 against the first session's local-start runs, would settle
+  it: intervals spanning 0 at every q would let it replace the helper.
 - **Do the results hold on a deeper network with noisy nodes?** Manu has 4 nodes and no observation
   noise. Settled by repeating (a) against (d) and the MAP GP at q = 1, and MC pending points against
   exact fantasy models at q = 2, 4 and 8, on a network such as the Alpine2 chain (`K = 6`) of
@@ -676,6 +775,11 @@ cp benchmarks/partial_kgfn/orc/results/step3/optimum.json $R/
 python -m benchmarks.partial_kgfn.orc.step3 run --out $R --family eifn --method fantasy --q 2 --seed 0 \
     --local-starts --no-wilson --tag _local          # each q in 2 4 and seed
 python -m benchmarks.partial_kgfn.mcmc_fixed_fantasy
+python -m benchmarks.partial_kgfn.mcmc_holm          # Holm's adjustment of the nine comparisons
+# sample_around_best: runs paired with ORC's (QS="1" for q = 1), the same-state check, the analysis
+ARM="--sample-around-best --sab-sigma 0.025" TAG=_sab_s025 SEEDS="0 1 2" bash benchmarks/partial_kgfn/mcmc_sab_hosted.sh
+MODE=state SEEDS="0 1 2" bash benchmarks/partial_kgfn/mcmc_sab_hosted.sh
+python -m benchmarks.partial_kgfn.mcmc_sab
 python -m pytest benchmarks/partial_kgfn/test_mcmc_network.py benchmarks/partial_kgfn/test_gp_network_fixes.py
 ```
 
