@@ -38,9 +38,11 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   argon only ([§4](#4-can-the-furnace-cast-the-labs-aluminum-alloys)).
 - **First choice: a cast-and-lase screen.** Cast buttons of each composition in the furnace, then grind and bead-blast
   them. Lase 200 W single tracks (pool size, absorptivity) and small pads (cracking) on them at 25 °C, 200 °C and
-  about 400 °C. Measure absorptivity on the same buttons, and age them in the furnace. It uses no powder. A first
-  round could run before the station exists on the University of Utah's 400 W Aconity MIDI, where the lab already
-  plans LPBF work with Utah collaborators. Buttons skip its 1 kg powder fill, if the group will lase them
+  about 400 °C. Measure absorptivity on the same buttons, and age them in the furnace. It uses no powder. The closest
+  published check found that laser-scanned, induction-melted Al matches LPBF's microstructure, though its hardness
+  reads about 20 % low ([§5.1](#51-rank-1-cast-and-lase-screen-issue-options-1-4-and-5)). A first round could run
+  before the station exists on the University of Utah's 400 W Aconity MIDI, where the lab already plans LPBF work with
+  Utah collaborators. Buttons skip its 1 kg powder fill, if the group will lase them
   ([§5.6](#56-options-set-aside-and-an-outside-machine)).
 - **Induction preheat under the laser would work, but a resistive hot block is simpler.** The generator could put
   1.9–2.5 kW into a 50 mm plate, and holding 400 °C under the laser takes about 33 W (models). A $740–1,500 resistive
