@@ -2,23 +2,23 @@
 
 Written by `mcmc_sab.py`. EIFN with MC pending points on Manu, q = 2, 4 and 8, the budget of 24 evaluations after 8 initial ones (cost 2240), and q = 1 where it ran. `sample_around_best` arms: BoTorch's sequential greedy with the option at every step, on a GitHub runner; the other arms are the first ORC session's runs of the same seeds, from the same initial fits. Compute times are not comparable across machines.
 
-## q = 1, seeds 0-5 (6)
+## q = 1, seeds 0-9 (10)
 
 At q = 1 every point is a batch's first, so ORC's local starts start every point locally (`--local-first`), while `sample_around_best` keeps its 128 Sobol points beside the perturbations.
 
 | method | final regret, geometric mean [95% CI] | median | batches with two points within 0.05 | acquisition s per batch | NUTS s per batch | machine |
 |---|---|---|---|---|---|---|
-| default starts (ORC) | 3.50e-05 [1.31e-05, 1.33e-04] | 1.89e-05 | n/a | 2.7 | 71.4 | ORC, 1 core |
-| local starts (ORC) | 1.71e-05 [6.48e-06, 3.93e-05] | 2.53e-05 | n/a | 1.4 | 37.0 | ORC, 1 core |
-| sample_around_best, σ = 0.025 | 8.63e-06 [4.19e-06, 2.06e-05] | 7.43e-06 | n/a | 1.2 | 28.9 | GitHub runner, 2 threads |
+| default starts (ORC) | 3.31e-05 [1.24e-05, 1.05e-04] | 1.89e-05 | n/a | 2.4 | 60.7 | ORC, 1 core |
+| local starts (ORC) | 2.49e-05 [8.09e-06, 8.11e-05] | 2.53e-05 | n/a | 1.3 | 35.5 | ORC, 1 core |
+| sample_around_best, σ = 0.025 | 8.35e-06 [5.35e-06, 1.46e-05] | 7.43e-06 | n/a | 1.2 | 28.8 | GitHub runner, 2 threads |
 
-Paired log10 regret, first minus second (negative: the first is better), 6 seeds:
+Paired log10 regret, first minus second (negative: the first is better), 10 seeds:
 
 | comparison | cost 1260 | cost 1750 | cost 2240 (budget) | p at the budget | seeds where the first is better (ties) |
 |---|---|---|---|---|---|
-| sample_around_best, σ = 0.025 minus local starts (ORC) | +0.52 [-0.44, +1.35] | -0.45 [-0.74, -0.16] | -0.30 [-0.59, +0.08] | 0.156 | 5 of 6 (0) |
-| sample_around_best, σ = 0.025 minus default starts (ORC) | -0.64 [-1.48, +0.17] | -0.93 [-1.56, -0.30] | -0.61 [-1.24, -0.02] | 0.157 | 5 of 6 (0) |
-| local starts (ORC) minus default starts (ORC) | -1.16 [-2.64, +0.42] | -0.49 [-1.32, +0.40] | -0.31 [-0.81, +0.16] | 0.313 | 4 of 6 (0) |
+| sample_around_best, σ = 0.025 minus local starts (ORC) | +0.16 [-0.50, +0.82] | -0.41 [-0.79, +0.01] | -0.47 [-1.01, +0.01] | 0.128 | 8 of 10 (0) |
+| sample_around_best, σ = 0.025 minus default starts (ORC) | -0.69 [-1.32, -0.07] | -1.13 [-1.69, -0.60] | -0.60 [-1.19, -0.09] | 0.063 | 7 of 10 (0) |
+| local starts (ORC) minus default starts (ORC) | -0.86 [-1.79, -0.02] | -0.72 [-1.34, -0.09] | -0.12 [-0.54, +0.27] | 0.562 | 6 of 10 (0) |
 
 ## q = 2, seeds 0-11 (12)
 
@@ -84,7 +84,7 @@ Paired log10 regret, first minus second (negative: the first is better), 12 seed
 
 | q | seeds | sample_around_best, σ = 1e-3 minus local starts | sample_around_best, σ = 0.025 minus local starts | sample_around_best, σ = 1e-3 minus default starts | sample_around_best, σ = 0.025 minus default starts | local minus default starts |
 |---|---|---|---|---|---|---|
-| 1 | 6 |  | -0.30 [-0.59, +0.08]; p 0.16 |  | -0.61 [-1.24, -0.02]; p 0.16 | -0.31 [-0.81, +0.16]; p 0.31 |
+| 1 | 10 |  | -0.47 [-1.01, +0.01]; p 0.13 |  | -0.60 [-1.19, -0.09]; p 0.06 | -0.12 [-0.54, +0.27]; p 0.56 |
 | 2 | 12 | +0.14 [-0.26, +0.53]; p 0.53, Holm 1.00 | -0.37 [-0.80, +0.00]; p 0.10, Holm 0.50 | -0.55 [-0.94, -0.12]; p 0.04, Holm 0.04 | -1.05 [-1.59, -0.49]; p 0.00, Holm 0.02 | -0.68 [-1.29, -0.14]; p 0.04 |
 | 4 | 12 | +0.10 [-0.31, +0.54]; p 0.67, Holm 1.00 | -0.46 [-0.85, -0.10]; p 0.04, Holm 0.23 | -0.98 [-1.54, -0.48]; p 0.00, Holm 0.01 | -1.55 [-2.22, -0.89]; p 0.00, Holm 0.01 | -1.08 [-1.65, -0.52]; p 0.00 |
 | 8 | 12 | +0.18 [-0.51, +0.90]; p 0.65, Holm 1.00 | +0.28 [-0.11, +0.69]; p 0.23, Holm 0.90 | -0.92 [-1.50, -0.39]; p 0.02, Holm 0.03 | -0.82 [-1.34, -0.32]; p 0.01, Holm 0.03 | -1.10 [-1.72, -0.47]; p 0.01 |
@@ -95,18 +95,18 @@ At one late state per seed (after 16 evaluations of the seed's first MC-pending 
 
 | q | seeds | method | qEI / local starts' | at least as good as local starts | best point's regret, geometric mean | closest pair in the batch, median | s per batch |
 |---|---|---|---|---|---|---|---|
-| 2 | 16 | default starts | 0.40 [0.21, 0.68] | 2 of 16 | 6.60e-03 | 1.55 | 4.9 |
-| 2 | 16 | local starts | 1 |  | 7.75e-04 | 1.00 | 3.0 |
-| 2 | 16 | sample_around_best, σ = 1e-3 | 0.94 [0.84, 1.03] | 5 of 16 | 3.88e-04 | 0.07 | 4.5 |
-| 2 | 16 | sample_around_best, σ = 0.025 | 1.07 [1.00, 1.15] | 8 of 16 | 4.11e-04 | 0.14 | 4.7 |
-| 4 | 16 | default starts | 0.37 [0.23, 0.56] | 2 of 16 | 1.52e-02 | 0.45 | 14.0 |
-| 4 | 16 | local starts | 1 |  | 6.05e-04 | 0.10 | 10.4 |
-| 4 | 16 | sample_around_best, σ = 1e-3 | 0.94 [0.86, 1.01] | 5 of 16 | 6.48e-04 | 0.05 | 15.6 |
-| 4 | 16 | sample_around_best, σ = 0.025 | 0.88 [0.82, 0.93] | 3 of 16 | 6.61e-04 | 0.10 | 17.4 |
-| 8 | 16 | default starts | 0.25 [0.13, 0.44] | 0 of 16 | 4.11e-02 | 0.16 | 52.4 |
-| 8 | 16 | local starts | 1 |  | 1.53e-03 | 0.04 | 36.6 |
-| 8 | 16 | sample_around_best, σ = 1e-3 | 0.97 [0.95, 0.99] | 5 of 16 | 1.33e-03 | 0.07 | 64.4 |
-| 8 | 16 | sample_around_best, σ = 0.025 | 0.97 [0.93, 1.03] | 5 of 16 | 1.58e-03 | 0.06 | 67.1 |
+| 2 | 18 | default starts | 0.43 [0.24, 0.70] | 2 of 18 | 6.23e-03 | 1.55 | 4.9 |
+| 2 | 18 | local starts | 1 |  | 8.09e-04 | 0.58 | 3.0 |
+| 2 | 18 | sample_around_best, σ = 1e-3 | 0.94 [0.85, 1.03] | 5 of 18 | 4.37e-04 | 0.08 | 4.4 |
+| 2 | 18 | sample_around_best, σ = 0.025 | 1.06 [1.00, 1.14] | 8 of 18 | 4.98e-04 | 0.15 | 4.7 |
+| 4 | 18 | default starts | 0.31 [0.19, 0.49] | 2 of 18 | 2.08e-02 | 0.54 | 14.0 |
+| 4 | 18 | local starts | 1 |  | 6.04e-04 | 0.09 | 10.5 |
+| 4 | 18 | sample_around_best, σ = 1e-3 | 0.93 [0.86, 1.00] | 5 of 18 | 6.41e-04 | 0.05 | 15.5 |
+| 4 | 18 | sample_around_best, σ = 0.025 | 0.88 [0.83, 0.93] | 3 of 18 | 6.52e-04 | 0.09 | 17.1 |
+| 8 | 18 | default starts | 0.28 [0.15, 0.49] | 0 of 18 | 2.81e-02 | 0.20 | 52.6 |
+| 8 | 18 | local starts | 1 |  | 1.49e-03 | 0.04 | 36.6 |
+| 8 | 18 | sample_around_best, σ = 1e-3 | 0.96 [0.94, 0.99] | 6 of 18 | 1.28e-03 | 0.07 | 64.4 |
+| 8 | 18 | sample_around_best, σ = 0.025 | 0.96 [0.92, 1.02] | 5 of 18 | 1.55e-03 | 0.05 | 66.9 |
 
-The rebuilt states are this machine's, not ORC's: the NUTS refit at the late state drifts across machines, as the runs do, so the first run's own batch there has a qEI within a relative 0.17 (median; at most 3.40) of what `orc/batch_check.py` recorded on ORC. All four methods share each rebuilt state, so the comparison is within one machine.
-Without a refit the machines agree: at the first state (the committed initial fit) the run's first batch scores within a relative 3e-04 of ORC's record (48 states).
+The rebuilt states are this machine's, not ORC's: the NUTS refit at the late state drifts across machines, as the runs do, so the first run's own batch there has a qEI within a relative 0.15 (median; at most 3.40) of what `orc/batch_check.py` recorded on ORC. All four methods share each rebuilt state, so the comparison is within one machine.
+Without a refit the machines agree: at the first state (the committed initial fit) the run's first batch scores within a relative 3e-04 of ORC's record (54 states).

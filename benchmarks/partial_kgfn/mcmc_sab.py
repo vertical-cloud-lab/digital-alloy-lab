@@ -160,7 +160,8 @@ def figure(runs, res) -> None:
                       labels={K(q, v): label(v) for v in variants})
         ax.axvline(BUDGET, color=A.TEXT2, lw=0.8, ls=":")
         ax.text(BUDGET - 8, ax.get_ylim()[1], "budget", color=A.TEXT2, fontsize=7, ha="right", va="top")
-        txt = ["minus local starts at the budget (log10):"]
+        txt = ["local starts at every point (q = 1)"] if q == 1 else []
+        txt.append("minus local starts at the budget (log10):")
         for r in res[q]["pairs"]:
             if r["second"] == "saas_local" and r["first"] in SAB_ARMS:
                 sig = r["first"].split("_s")[-1]
@@ -168,7 +169,8 @@ def figure(runs, res) -> None:
                            f"[{r['ci95'][0]:+.2f}, {r['ci95'][1]:+.2f}]")
         ax.text(0.03, 0.04, "\n".join(txt), transform=ax.transAxes, color=A.TEXT, fontsize=7.2, ha="left",
                 va="bottom")
-        ax.set_title(f"EIFN, q = {q}, MC pending points ({len(seeds)} seeds)", fontsize=9, color=A.TEXT, loc="left")
+        kind = "sequential" if q == 1 else "MC pending points"
+        ax.set_title(f"EIFN, q = {q}, {kind} ({len(seeds)} seeds)", fontsize=9, color=A.TEXT, loc="left")
         ax.set_xlabel("cumulative cost", fontsize=8)
     for ax in axes[:, 0]:
         ax.set_ylabel("log10 simple regret\n(mean over seeds, 95% CI)", fontsize=8)
