@@ -31,7 +31,7 @@ A ray trace of the whole beam path, the melt pool, the keyhole, stray light in t
   - the box's heat budget now counts the reflected light (another 54–95 W averaged over a layer). If all of it
     heats the box air, the air reaches 44 °C with the fan, 1 K under `ftctl`'s 45 °C hold (an upper bound).
 - **Proposed:**
-  - a 1° head tilt, turned about the bed (a shim, and the head moved back 6 mm), once its sign is checked;
+  - a 1° head tilt, turned about the bed (a shim, and the head moved back 6 mm), once its sign and pivot are checked;
   - thermocouples and a return photodiode;
   - a return ring under the collimator, to take the light that now lands on its housing;
   - asking IPG for its core and cladding return limits.
