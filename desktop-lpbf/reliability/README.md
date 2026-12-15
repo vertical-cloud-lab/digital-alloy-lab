@@ -51,7 +51,7 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    Caroli 2025), and distortion causes about 70 % of metal AM build failures (an estimate,
    [Metal AM 2019](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/)),
    often by curling into the recoater. On top of those, in the model, machine faults alone scrap about 18
-   builds per 250 days of running.
+   builds per 250 days of running on a commercial machine, and 61 on FT-1 as designed.
 5. **University web pages can't measure this.** We found 73 equipment pages at 53 institutions and could read
    65 of them. Of those 65, 55 show no status, and the one live status page (Michigan Tech) says the machine
    is up. What is visible comes from news items, student reports, an equipment page and a rate sheet:
