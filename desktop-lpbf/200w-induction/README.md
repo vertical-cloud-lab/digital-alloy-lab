@@ -1634,3 +1634,9 @@ for.
   `task_verbose.json` of both new runs, and `artifact-00.md` of `ua-al-powder-yield`, name the authors of
   AMAZEMET-authored papers, whose co-authors include AMAZEMET's trainer. Earlier trajectories on `main` name AMAZEMET
   staff the same way. This README names none of them. Say if the trajectories should be redacted too.
+- **Some linked lab records name AMAZEMET staff.** Several of the lab's atomizer files that this README links at
+  pinned commits name AMAZEMET's trainer, and the reference notes also name its service contact. The manual notes link
+  a private Slack thread. They sit on older analysis branches, for example
+  `atomizer-charge/repowder-reference/README.md` on `claude/issue-222-20260925-0343` and `atomizer-training/manual.md`
+  on `claude/issue-126-20261013-2022`. This README repeats none of it. Removing it is the lab's call: editing those branches wouldn't change the pinned commits
+  unless their history is rewritten.
