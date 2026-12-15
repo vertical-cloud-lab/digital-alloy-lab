@@ -46,9 +46,9 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   Utah collaborators. Buttons skip its 1 kg powder fill, if the group will lase them
   ([§5.6](#56-options-set-aside-and-an-outside-machine)).
 - **Induction preheat under the laser would work, but a resistive hot block is simpler.** The generator could put
-  1.9–2.5 kW into a 50 mm plate, and holding 400 °C under the laser takes about 33 W (models). A $740–1,500 resistive
-  hot block does the same job below 500 °C, with no coil to design (a simple 4-turn coil would resonate above the
-  generator's band), no EMI, and no extra laser-safety work.
+  1.9–2.5 kW into a 50 mm plate, and holding 400 °C takes 33–35 W, or 23–25 W on average under the laser plan
+  (models). A $740–1,500 resistive hot block does the same job below 500 °C, with no coil to design (a simple 4-turn
+  coil would resonate above the generator's band), no EMI, and no extra laser-safety work.
 - **If L1 is gone, buy the 200 W laser chain now as the screening station, and add 400–500 W for LPBF later.**
   Everything except the laser carries over into FT-0 and FT-1, and the 200 W laser stays useful as the screening
   station ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)).
@@ -401,8 +401,9 @@ intermetallics dissolve in the laser pool. A chill helps with all four.
 Cast 10–20 g buttons of each composition in the furnace. Section, grind and bead-blast them to one finish. Then lase
 on each button:
 
-- single tracks at 200 W and 0.1–1.0 m/s. In the model the 0.1 m/s tracks keyhole in five of the eight alloys (King's
-  number 23–31 against the 22.5 margin) and the faster ones don't, so the slow tracks find the keyhole threshold;
+- single tracks at 200 W and 0.1–1.0 m/s. In the model the 0.1 m/s tracks pass the keyhole margin in five of the eight
+  alloys (King's number 23–31, against the 22.5 margin below the threshold of about 30) and the faster ones don't, so
+  the slow tracks find each alloy's keyhole threshold;
 - 5 × 5 mm pads at 50–80 µm hatch, which add the overlap and restraint a single track lacks (the crack ranking
   comes from these);
 - the same at 25 °C and 200 °C, then at the pool-matching preheat on the hot block (rank 2).
@@ -762,9 +763,9 @@ trusting the screen.
 - ICP samples from the top and bottom halves of a vertical section, 0.1–1 g each (Edison's
   [Mg and Zn review](edison/mg-zn-recovery/answer.md));
 - a ground and bead-blasted face with 9 single tracks (0.1, 0.5 and 1.0 m/s at each of 3 plate temperatures; the 0.1
-  m/s ones keyhole in most alloys and are read for keyhole pores, not cracks) and 3 pads. Give each plate temperature
-  its own slice of the button, or its own button: heating a face to 200 °C or T0* would age the tracks already made on
-  it at 25 °C;
+  m/s ones pass the keyhole margin in most alloys and are read for keyhole pores, not cracks) and 3 pads. Give each
+  plate temperature its own slice of the button, or its own button: heating a face to 200 °C or T0* would age the
+  tracks already made on it at 25 °C;
 - a 10 mm disk 0.5–0.6 mm thick for calorimetry, sliced from the button. Use Trapp's method as Edison's
   [absorptivity review](edison/absorptivity-calorimetry/answer.md) lays it out: a porous alumina holder, two 76 µm
   type K thermocouples on the back, a 5–6 mm track, and A = m∫c_p dT/(P·L/v) with a back-extrapolated temperature. It
