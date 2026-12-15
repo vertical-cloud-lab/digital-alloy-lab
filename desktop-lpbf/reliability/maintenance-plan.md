@@ -118,11 +118,11 @@ Prices are from [`parts.csv`](../fast-track/parts.csv) where it has the part, ot
 |---|---:|---:|---:|---|---|
 | Cover slides, Ø100 × 1 mm fused silica, JGS2 (WaferPro) | 20 | $24.50-30.00 | $490-600 | parts.csv L8bp1 | O1 |
 | Chamber window, Ø100 × 5 mm fused silica, NIR II coat (Edmund 29-606) | 1 | $905 | $905 | parts.csv L8b | O2 |
-| f-theta lens, f = 254 mm, used | 1 | up to $540 | $300-540 | parts.csv L4 | O2 |
-| Scan head, used (SCANLAB hurrySCAN 25) | 1 | $1,500 | $1,500 | parts.csv L3 | O3 |
+| f-theta lens, f = 254 mm, used, only if the head's own objective has the wrong focal length | 1 | up to $540 | $0-540 | parts.csv L4 | O2 |
+| Scan head, used (SCANLAB hurrySCAN 25) | 1 | $1,286-1,360 | $1,286-1,360 | parts.csv L3 | O3 |
 | Scan card, used (SCANLAB RTC4 PCIe) | 1 | $400 | $400 | parts.csv L5b | O3 |
 | XY2-100 cable and ±15 V supply | 1 | $60-150 | $60-150 | estimate | O3 |
-| Single-mode fiber laser, 200-500 W, used, tested on arrival | 1 | $1,500-5,000 | $1,500-5,000 | parts.csv L1b, L1d, L1g, L1h | L1, L2 |
+| Single-mode fiber laser, 200-500 W, used, tested on arrival | 1 | $1,300-5,000 | $1,300-5,000 | parts.csv L1b, L1d, L1g, L1h | L1, L2 |
 | Tongue switch with key (Omron D4NS-2CF + D4DS-K1) | 1 | $111 | $111 | parts.csv S5 | L3 |
 | Safety relay (Omron G9SE-201) | 1 | $200-300 | $200-300 | estimate | L3 |
 | HEPA elements | 2 | $50-150 | $100-300 | estimate (parts.csv G4 is housing and element) | G1 |
@@ -130,16 +130,17 @@ Prices are from [`parts.csv`](../fast-track/parts.csv) where it has the part, ot
 | Trace-analyzer cell | 1 | $300-600 | $300-600 | estimate | G3 |
 | Door gasket, O-rings, fittings | 1 set | $50-150 | $50-150 | estimate | G4 |
 | Silicone cord, 3 mm | 1 length | $20-50 | $20-50 | estimate | R1 |
-| Plate and well block, made with the first batch; fiberglass rope | 1 | $220-540 | $220-540 | estimate | P1 |
+| Plate and well block, made with the first batch; fiberglass rope | 1 | $250-650 | $250-650 | estimate | P1 |
 | Cartridge heaters, 24 V 50 W (LulzBot KT-CP0013) | 2 | $20-30 | $40-60 | parts.csv H1 | P2 |
 | Thermocouples, type K | 2 | $15-30 | $30-60 | estimate | P2 |
 | Hopper and blade clamp, made | 1 | $80-200 | $80-200 | parts.csv M3 | H2 |
 | Sieve screen | 1 | $50-150 | $50-150 | estimate | H1 |
 | Raspberry Pi 5 with SD card | 1 | $100-140 | $100-140 | parts.csv C2 | S1 |
-| SSD for the PC's disk image | 1 | $50-100 | $50-100 | estimate | S1, S2 |
+| MCC 134 or MCC 128 HAT for the Pi | 1 | $102-199 | $102-199 | parts.csv C3 (note) | S1 |
+| SSD for the PC's disk image | 1 | $50-100 | $50-100 | estimate | S2 |
 | **Total** | | | **$6,000-12,000** | | |
 
-Without the second laser, scan head and card, the spares come to $3,000-5,000. Those three are worth
+Without the second laser, scan head and card, the spares come to $3,000-5,500. Those three are worth
 buying once the first set is proven, because each is a used part with a long or uncertain replacement time
 (see the ranking in [`README.md`](README.md)).
 
@@ -149,7 +150,8 @@ filter waste.
 
 ## One-time changes that are not spares
 
-These are in `causes.csv` with the spares. With them, all the changes come to $9,000-25,000.
+These are in `causes.csv` with the spares, at the same prices. With them, all the changes come to $9,000-24,000
+($8,891-23,757 before rounding).
 
 | Change | Cost | Causes |
 |---|---:|---|
@@ -162,7 +164,8 @@ These are in `causes.csv` with the spares. With them, all the changes come to $9
 | Certified low-O₂ span gas | $150-300 | G3 |
 | Fiber tray holding a 200 mm bend | $50-100 | L2 |
 | Room temperature and humidity logger; sealed jars and desiccant for dried lots | $150-450 | F2, H1 |
-| Dust hazard analysis, procedures and an incident plan, agreed with EHS and the laser safety officer | staff time | X2 |
+| Dust hazard analysis, procedures and an incident plan, agreed with EHS and the laser safety officer | $0-500, mostly staff time | X2 |
+| Stock and fasteners on hand, and shop time booked ahead, for first-year design faults | $500-1,500 (estimate) | X4 |
 | Three trained operators and checklists in ftctl's arming sequence | 20-40 person-hours | X1 |
-| The checks above scripted in ftctl | software | X3, S1 |
+| The checks above scripted in ftctl, and the recoater's stroke log and camera check | software | X3, S1, R2 |
 | The Pi's root file system read-only (an overlay), with logs written to the PC, so the SD card doesn't wear out; a cloned spare card | software, and a spare card in the spares | S1 |
