@@ -885,7 +885,9 @@ answer, reference list and full trajectory:
 - **Some papers were read only through Edison.** Moser et al. 2024, Binder et al. 2020, Redlich et al. 2026,
   Martinez-Marquez et al. 2020, the Stittgen & Schleifenbaum studies, the Additive Industries theses and Owens
   & de Weck 2016 sit behind bot checks or paywalls, which we did not try to get around. The seventh task's
-  Keller et al. 1982, Arts et al. 2018 and Miinalainen & Jokitalo 2026 weren't tried directly. The patents and
+  Keller et al. 1982, Arts et al. 2018 and Miinalainen & Jokitalo 2026 were tried directly on 2026-12-15:
+  Crossref confirms their titles, venues and years, but the figures cited here are in the full texts, which
+  returned a 403 (ScienceDirect), a page without the text (Springer) or a bot check (Wiley). The patents and
   NASA's slides were checked directly.
 - **The window sweep in §3.5 is not in the model** and has not been run through the CFD.
 - **The session's web-search allowance ran out at about 05:00 UTC.** After that we fetched known pages

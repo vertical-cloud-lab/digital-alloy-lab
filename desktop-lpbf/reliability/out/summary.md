@@ -200,7 +200,7 @@ The model adds an event's two waits: a visit diagnoses the fault, then the part 
 
 Each row applies one cause's changes to FT-1 as designed (mean availability 58.7 %) and keeps every other cause as designed. Builds saved are counted per 250 days of running, so that a machine that is up more, and so runs more builds, is not charged for it.
 
-| Cause | Availability gain, points | Builds saved a year | Change | Cost |
+| Cause | Availability gain, points | Builds saved per 250 days of running | Change | Cost |
 |---|---:|---:|---|---:|
 | O1 Window and cover-slide fouling | +1.6 | +7.8 | Swap the cover slide at every build turnaround (the lid is open anyway and the flow purge takes 3-5 min), from a stock of 20; trend the window-ring temperature per layer and run a focus-ladder check after any WINDOW_HOT warning. Optional, after a CFD check and not in the model: a 2 L/min argon sweep across the slide from the window holder (about $50-200, an estimate). In vacuum laser welding, 2 L/min of shielding gas kept the window's contamination under 5.2 %, against 13-43 % without. | $490–$600 |
 | L1 Laser source failure | +1.4 | +0.0 | Once the first laser is proven, buy a second used single-mode laser (200-500 W class) and test it inside its own return window. | $1,500–$5,000 |

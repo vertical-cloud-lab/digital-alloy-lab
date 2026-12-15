@@ -350,7 +350,7 @@ def main():
               f"Each row applies one cause's changes to FT-1 as designed (mean availability {100*base:.1f} %) and "
               "keeps every other cause as designed. Builds saved are counted per 250 days of running, so that a machine "
               "that is up more, and so runs more builds, is not charged for it.", "",
-              "| Cause | Availability gain, points | Builds saved a year | Change | Cost |", "|---|---:|---:|---|---:|"]
+              "| Cause | Availability gain, points | Builds saved per 250 days of running | Change | Cost |", "|---|---:|---:|---|---:|"]
     for x in ranked:
         lines.append(f"| {x['cause_id']} {x['cause']} | {x['gain_pp']:+.1f} | {x['builds_saved']:+.1f} | {x['change']} | "
                      f"{money(x['cost_lo'] or 0, x['cost_hi'] or 0)} |")
