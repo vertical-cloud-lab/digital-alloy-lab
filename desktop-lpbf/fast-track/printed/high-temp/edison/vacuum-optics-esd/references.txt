@@ -1,0 +1,59 @@
+1. (abad2023studyofcommercially pages 42-47): PA Abad and JIV Perero. Study of commercially available fdm 3d printing polymers for their use on small satellites for the horus project. Unknown journal, 2023.
+
+2. (aguilar20153dprintedultem pages 9-11): D Aguilar, S Christensen, and EJ Fox. 3-d printed ultem 9085 testing and analysis. Unknown journal, 2015.
+
+3. (abad2023studyofcommercially pages 47-51): PA Abad and JIV Perero. Study of commercially available fdm 3d printing polymers for their use on small satellites for the horus project. Unknown journal, 2023.
+
+4. (abad2023studyofcommercially pages 57-61): PA Abad and JIV Perero. Study of commercially available fdm 3d printing polymers for their use on small satellites for the horus project. Unknown journal, 2023.
+
+5. (abad2023studyofcommerciallya pages 57-61): PA Abad and JIV Perero. Study of commercially available fdm 3d printing polymers for their use on small satellites for the horus project. Unknown journal, 2023.
+
+6. (henry2025canthinfilms pages 4-7): Théo Henry, Johanna Harpur, Mircea Alexandru Helici, Ricardo Martins, Ugo Lafont, Kaisa Aab, Aivar Tarre, Kaupo Kukli, Maido Merisalu, Orcun Ergincan, and Malgorzata Holynska. Can thin films deposited by ald reduce the outgassing? a case study by dynamic outgassing on 3d-printed polyether ether ketone (peek). IOP Conference Series: Materials Science and Engineering, 1328:012014, Jun 2025. URL: https://doi.org/10.1088/1757-899x/1328/1/012014, doi:10.1088/1757-899x/1328/1/012014. This article has 0 citations.
+
+7. (heikkinen2020atomiclayerdeposited pages 7-8): Ismo T.S. Heikkinen, Giovanni Marin, Nupur Bihari, Craig Ekstrum, Pierce J. Mayville, Yuhuan Fei, Yun Hang Hu, Maarit Karppinen, Hele Savin, and Joshua M. Pearce. Atomic layer deposited aluminum oxide mitigates outgassing from fused filament fabrication–based 3-d printed components. Surface & Coatings Technology, 386:125459, Mar 2020. URL: https://doi.org/10.1016/j.surfcoat.2020.125459, doi:10.1016/j.surfcoat.2020.125459. This article has 19 citations and is from a domain leading peer-reviewed journal.
+
+8. (bihari2020vacuumoutgassingcharacteristics pages 8-11): N. Bihari, Ismo T. S. Heikkinen, Giovanni Marín, Craig Ekstrum, Pierce J. Mayville, S. Oberloier, H. Savin, M. Karppinen, Joshua M. Pearce, and Joshua M. Pearce. Vacuum outgassing characteristics of unpigmented 3d printed polymers coated with atomic layer deposited alumina. Journal of Vacuum Science & Technology A, Aug 2020. URL: https://doi.org/10.1116/6.0000178, doi:10.1116/6.0000178. This article has 14 citations and is from a peer-reviewed journal.
+
+9. (heikkinen2020atomiclayerdeposited pages 1-2): Ismo T.S. Heikkinen, Giovanni Marin, Nupur Bihari, Craig Ekstrum, Pierce J. Mayville, Yuhuan Fei, Yun Hang Hu, Maarit Karppinen, Hele Savin, and Joshua M. Pearce. Atomic layer deposited aluminum oxide mitigates outgassing from fused filament fabrication–based 3-d printed components. Surface & Coatings Technology, 386:125459, Mar 2020. URL: https://doi.org/10.1016/j.surfcoat.2020.125459, doi:10.1016/j.surfcoat.2020.125459. This article has 19 citations and is from a domain leading peer-reviewed journal.
+
+10. (domingues2025evaluationof3dprinted pages 2-3): Artur Domingues, Ana Martínez-Carboneres, and Stefan Carlson. Evaluation of 3d-printed plastics for ultra-high vacuum applications: outgassing, and residual gas analysis. Vacuum, 233:113970, Mar 2025. URL: https://doi.org/10.1016/j.vacuum.2024.113970, doi:10.1016/j.vacuum.2024.113970. This article has 12 citations and is from a peer-reviewed journal.
+
+11. (matusaguirre2024lasertransmissionwelding pages 107-110): Marcela Matus-Aguirre. Laser transmission welding (ltw) of semi-crystalline thermoplastic pekk : prediction of the weld joint crystallinity and mechanical strength of assemblies. Unknown journal, 2024. URL: https://doi.org/10.70675/3af51792za8e7z495ez83e3z4e33af9f3f65, doi:10.70675/3af51792za8e7z495ez83e3z4e33af9f3f65.
+
+12. (matusaguirre2024lasertransmissionwelding pages 110-115): Marcela Matus-Aguirre. Laser transmission welding (ltw) of semi-crystalline thermoplastic pekk : prediction of the weld joint crystallinity and mechanical strength of assemblies. Unknown journal, 2024. URL: https://doi.org/10.70675/3af51792za8e7z495ez83e3z4e33af9f3f65, doi:10.70675/3af51792za8e7z495ez83e3z4e33af9f3f65.
+
+13. (villar2018insituinfraredthermography pages 7-9): M. Villar, C. Garnier, F. Chabert, V. Nassiet, D. Samélor, J.C. Diez, A. Sotelo, and M.A. Madre. In-situ infrared thermography measurements to master transmission laser welding process parameters of pekk. Optics and Lasers in Engineering, 106:94-104, Jul 2018. URL: https://doi.org/10.1016/j.optlaseng.2018.02.016, doi:10.1016/j.optlaseng.2018.02.016. This article has 43 citations and is from a peer-reviewed journal.
+
+14. (villar2018insituinfraredthermography pages 6-7): M. Villar, C. Garnier, F. Chabert, V. Nassiet, D. Samélor, J.C. Diez, A. Sotelo, and M.A. Madre. In-situ infrared thermography measurements to master transmission laser welding process parameters of pekk. Optics and Lasers in Engineering, 106:94-104, Jul 2018. URL: https://doi.org/10.1016/j.optlaseng.2018.02.016, doi:10.1016/j.optlaseng.2018.02.016. This article has 43 citations and is from a peer-reviewed journal.
+
+15. (zhai2025researchonlaser pages 2-4): Kehui Zhai, Fuhao Yang, Qiyan Gu, Yu Lin, Minqiu Liu, Deqin Ouyang, Yewang Chen, Ying Zhang, Qitao Lue, and Shuangchen Ruan. Research on laser direct transmission welding of transparent polystyrene and polycarbonate based on laser surface modification. Feb 2025. URL: https://doi.org/10.3390/polym17030409, doi:10.3390/polym17030409. This article has 9 citations.
+
+16. (amanat2010transmissionlaserwelding pages 2-3): Negin Amanat, Cedric Chaminade, John Grace, David R. McKenzie, and Natalie L. James. Transmission laser welding of amorphous and semi-crystalline poly-ether–ether–ketone for applications in the medical device industry. Materials & Design, 31:4823-4830, Dec 2010. URL: https://doi.org/10.1016/j.matdes.2010.04.051, doi:10.1016/j.matdes.2010.04.051. This article has 147 citations and is from a highest quality peer-reviewed journal.
+
+17. (dave2021lasertransmissionwelding pages 14-16): Foram Dave, Muhammad Mahmood Ali, Richard Sherlock, Asokan Kandasami, and David Tormey. Laser transmission welding of semi-crystalline polymers and their composites: a critical review. Polymers, 13:675, Feb 2021. URL: https://doi.org/10.3390/polym13050675, doi:10.3390/polym13050675. This article has 63 citations.
+
+18. (liu2022studyonmicrostructures pages 3-4): Yuxuan Liu, Wu-Xiang Zhang, Jun-Yan Liu, Ying-Chun Guan, and X. Ding. Study on microstructures and mechanical performance of laser transmission welding of poly-ether-ether-ketone (peek) and carbon fiber reinforced peek (cfr-peek). Journal of Laser Applications, Nov 2022. URL: https://doi.org/10.2351/7.0000823, doi:10.2351/7.0000823. This article has 22 citations and is from a peer-reviewed journal.
+
+19. (petringUnknownyearsafetyandperformance pages 32-33): D Petring, S Ingram, N Calder, A Stewart, and J Gabzdyl. Safety and performance in the limelight. Unknown journal, Unknown year.
+
+20. (petringUnknownyearsafetyandperformancea pages 32-33): D Petring, S Ingram, N Calder, A Stewart, and J Gabzdyl. Safety and performance in the limelight. Unknown journal, Unknown year.
+
+21. (mhike2012surfaceresistivitymechanical pages 33-37): W Mhike. Surface resistivity, mechanical and thermal properties of rotationally moulded polyethylene/graphite composites. Unknown journal, 2012.
+
+22. (zhang2017resistivityandits pages 1-3): Jie Zhang, Bin Yang, Feng Fu, Fusheng You, Xiuzhen Dong, and Meng Dai. Resistivity and its anisotropy characterization of 3d-printed acrylonitrile butadiene styrene copolymer (abs)/carbon black (cb) composites. Applied Sciences, 7:20, Jan 2017. URL: https://doi.org/10.3390/app7010020, doi:10.3390/app7010020. This article has 139 citations.
+
+23. (zhang2017resistivityandits pages 3-5): Jie Zhang, Bin Yang, Feng Fu, Fusheng You, Xiuzhen Dong, and Meng Dai. Resistivity and its anisotropy characterization of 3d-printed acrylonitrile butadiene styrene copolymer (abs)/carbon black (cb) composites. Applied Sciences, 7:20, Jan 2017. URL: https://doi.org/10.3390/app7010020, doi:10.3390/app7010020. This article has 139 citations.
+
+24. (zhang2017resistivityandits pages 5-7): Jie Zhang, Bin Yang, Feng Fu, Fusheng You, Xiuzhen Dong, and Meng Dai. Resistivity and its anisotropy characterization of 3d-printed acrylonitrile butadiene styrene copolymer (abs)/carbon black (cb) composites. Applied Sciences, 7:20, Jan 2017. URL: https://doi.org/10.3390/app7010020, doi:10.3390/app7010020. This article has 139 citations.
+
+25. (zotti2025fuseddepositionmodeling pages 12-14): Aldobenedetto Zotti, Teresa Paduano, Francesco Napolitano, Simona Zuppolini, Mauro Zarrelli, and Anna Borriello. Fused deposition modeling of polymer composites: development, properties and applications. Apr 2025. URL: https://doi.org/10.3390/polym17081054, doi:10.3390/polym17081054. This article has 65 citations.
+
+26. (nowka2023influenceofprocess pages 18-20): Maximilian Nowka, Karl Hilbig, Lukas Schulze, Eggert Jung, and Thomas Vietor. Influence of process parameters in material extrusion on product properties using the example of the electrical resistivity of conductive polymer composites. Polymers, 15:4452, Nov 2023. URL: https://doi.org/10.3390/polym15224452, doi:10.3390/polym15224452. This article has 19 citations.
+
+27. (misiak2026tailoringelectricalanisotropy pages 19-22): Michał Misiak, Paulina Latko-Durałek, Katarzyna Ciporska, Anna Wąsowska, Kamil Dydek, Magdalena Jurczyk-Kowalska, Piotr Mądry, and Anna Boczkowska. Tailoring electrical anisotropy in cfrp laminates via additively manufactured conductive interlayers. Composite Structures, 393:120623, Aug 2026. URL: https://doi.org/10.1016/j.compstruct.2026.120623, doi:10.1016/j.compstruct.2026.120623. This article has 0 citations and is from a domain leading peer-reviewed journal.
+
+28. (rayaprolu2024designandprocess pages 56-61): NVSR Rayaprolu. Design and process optimization for additive manufacturing of high strength functional composites. Unknown journal, 2024.
+
+29. (nowka2024characterizationofthe pages 1-1): Maximilian Nowka, Katja Ruge, Lukas Schulze, Karl Hilbig, and Thomas Vietor. Characterization of the anisotropic electrical properties of additively manufactured structures made from electrically conductive composites by material extrusion. Polymers, 16(20):2891, Oct 2024. URL: https://doi.org/10.3390/polym16202891, doi:10.3390/polym16202891. This article has 29 citations.
+
+30. (mihai2020useofthermal pages 24-26): Mihaela Mihai, Karen Stoeffler, and Edward Norton. Use of thermal black as eco-filler in thermoplastic composites and hybrids for injection molding and 3d printing applications. Molecules, 25:1517, Mar 2020. URL: https://doi.org/10.3390/molecules25071517, doi:10.3390/molecules25071517. This article has 13 citations.
