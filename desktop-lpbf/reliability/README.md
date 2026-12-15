@@ -822,8 +822,8 @@ answer, reference list and full trajectory:
   no quote.
 - Seven Edison literature tasks, fetched and committed with their trajectories.
 - Two independent reviews of this folder: no errors in the model code or its numbers; 16 overstated or
-  inconsistent statements in the first and 8 in the second, all corrected. All 157 links were checked on
-  2026-12-15: 138 open, and the rest are publisher bot checks or pages already marked blocked in
+  inconsistent statements in the first and 8 in the second, all corrected. All 160 links were checked on
+  2026-12-15: 140 open, and the rest are publisher bot checks or pages already marked blocked in
   `facilities.csv`.
 
 **Not done**
