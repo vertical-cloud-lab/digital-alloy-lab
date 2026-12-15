@@ -328,6 +328,128 @@
    "kJ": 669.0,
    "fraction_of_nov13": 1.04
   },
-  "radiant_flux_ratio_800C_vs_1200C": 0.28
- }
+  "radiant_flux_ratio_800C_vs_nov13": 0.22
+ },
+ "pour_rates": {
+  "check": {
+   "al_0p5mm_0p19bar_g_s": 1.12,
+   "measured_oct21_g_s": 1.0,
+   "bronze_0p5mm_1p48bar_g_s": 5.55,
+   "measured_oct27_g_s": 5.1
+  },
+  "aluminum": [
+   {
+    "bore_mm": 0.5,
+    "dp_bar": 0.19,
+    "g_s": 1.1,
+    "s_for_150_g": 134.0,
+    "s_for_300_g": 268.0
+   },
+   {
+    "bore_mm": 0.5,
+    "dp_bar": 1.5,
+    "g_s": 3.1,
+    "s_for_150_g": 48.0,
+    "s_for_300_g": 95.0
+   },
+   {
+    "bore_mm": 0.7,
+    "dp_bar": 0.19,
+    "g_s": 2.2,
+    "s_for_150_g": 68.0,
+    "s_for_300_g": 137.0
+   },
+   {
+    "bore_mm": 0.7,
+    "dp_bar": 1.5,
+    "g_s": 6.2,
+    "s_for_150_g": 24.0,
+    "s_for_300_g": 49.0
+   },
+   {
+    "bore_mm": 1.0,
+    "dp_bar": 0.19,
+    "g_s": 4.5,
+    "s_for_150_g": 34.0,
+    "s_for_300_g": 67.0
+   },
+   {
+    "bore_mm": 1.0,
+    "dp_bar": 1.5,
+    "g_s": 12.6,
+    "s_for_150_g": 12.0,
+    "s_for_300_g": 24.0
+   },
+   {
+    "bore_mm": 2.0,
+    "dp_bar": 0.19,
+    "g_s": 17.9,
+    "s_for_150_g": 8.0,
+    "s_for_300_g": 17.0
+   },
+   {
+    "bore_mm": 2.0,
+    "dp_bar": 1.5,
+    "g_s": 50.3,
+    "s_for_150_g": 3.0,
+    "s_for_300_g": 6.0
+   }
+  ]
+ },
+ "B_ingots_for_a_whole_charge": [
+  {
+   "mass_g": 100.0,
+   "d_mm": 30.0,
+   "height_mm": 52.4,
+   "h_W_m2K": 300.0,
+   "local_freezing_time_s": 49.65,
+   "sdas_um": 36.8,
+   "mold_temp_at_solidus_C": 129.0
+  },
+  {
+   "mass_g": 100.0,
+   "d_mm": 30.0,
+   "height_mm": 52.4,
+   "h_W_m2K": 1000.0,
+   "local_freezing_time_s": 14.9,
+   "sdas_um": 24.6,
+   "mold_temp_at_solidus_C": 129.0
+  },
+  {
+   "mass_g": 100.0,
+   "d_mm": 30.0,
+   "height_mm": 52.4,
+   "h_W_m2K": 3000.0,
+   "local_freezing_time_s": 4.96,
+   "sdas_um": 17.1,
+   "mold_temp_at_solidus_C": 129.0
+  },
+  {
+   "mass_g": 150.0,
+   "d_mm": 40.0,
+   "height_mm": 44.2,
+   "h_W_m2K": 300.0,
+   "local_freezing_time_s": 60.97,
+   "sdas_um": 39.4,
+   "mold_temp_at_solidus_C": 119.0
+  },
+  {
+   "mass_g": 150.0,
+   "d_mm": 40.0,
+   "height_mm": 44.2,
+   "h_W_m2K": 1000.0,
+   "local_freezing_time_s": 18.29,
+   "sdas_um": 26.3,
+   "mold_temp_at_solidus_C": 119.0
+  },
+  {
+   "mass_g": 150.0,
+   "d_mm": 40.0,
+   "height_mm": 44.2,
+   "h_W_m2K": 3000.0,
+   "local_freezing_time_s": 6.1,
+   "sdas_um": 18.3,
+   "mold_temp_at_solidus_C": 120.0
+  }
+ ]
 }

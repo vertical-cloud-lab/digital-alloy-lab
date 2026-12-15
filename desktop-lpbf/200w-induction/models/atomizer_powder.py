@@ -164,14 +164,53 @@ def main(charges):
     return out
 
 
-# Charge masses for aluminum in the rePOWDER's crucible: filled in from the lab's records (README section 2.1).
+# The lab's generator is 40 kHz (atomizer-charge/repowder-reference/README.md section 6, branch
+# claude/issue-222-20260925-0343), while the published aluminum distributions above are at 60 kHz. Lang's relation
+# makes size scale as f^(-2/3), so a 60 kHz distribution moved to 40 kHz is (60/40)^(2/3) = 1.31x coarser at every
+# quantile (estimate: it assumes the same alloy, flow and amplitude; AMAZEMET's own d50 ranges, 35-45 um at 60 kHz and
+# 45-60 um at 40 kHz, differ by 1.29-1.33x).
+F_LAB_KHZ = 40.0
+SCALE_TO_LAB = (60.0 / F_LAB_KHZ) ** (2.0 / 3.0)
+
+# Charge masses for aluminum in the lab's 225 cm3 crucible (README section 2).
 CHARGES = {
-    "placeholder 200 g Al charge": dict(g=200.0, basis="placeholder until the lab's crucible data are read"),
+    "169 g (the lab's Oct 21 and 22 runs of 4047)": dict(
+        g=169.0, basis="atomizer-runs/runs.csv, branch claude/issue-219-20261125-2156"),
+    "300 g (AMAZEMET's trainer: 250-300 g a round for Al)": dict(
+        g=300.0, basis="atomizer-training/sop.md L173, branch claude/issue-124-20261003-0335"),
+    "499 g (to the crucible's rim)": dict(
+        g=499.0, basis="atomizer-charge/README.md, branch claude/issue-222-20260925-0343 (derived)"),
 }
+# Yield of the charge as powder (fraction): the published 0.8-0.9 (Singh 2025, Priyadarshi 2024) and about 0.5, the
+# best a rePOWDER induction run gave for an Al-SiC composite (Jedynak et al. 2024, doi:10.21741/9781644903131-17, as
+# Edison extracted it). The lab's own Al runs have no weighed yield.
+YIELDS = (0.5, 0.8, 0.9)
+
+
+def table_per_run(charges=None, cut="15-63"):
+    """Grams in a size cut per charge, for each published distribution as published (60 kHz) and moved to 40 kHz."""
+    charges = charges or CHARGES
+    rows = []
+    for name, p in PSDS.items():
+        if "Yankin" in name:
+            continue
+        for fk, scale in (("60 kHz as published", 1.0), ("moved to 40 kHz", SCALE_TO_LAB)):
+            d10, d50, d90 = (x * scale for x in p["d"])
+            s = SplitLogNormal(d10, d50, d90)
+            frac = s.frac(*CUTS_UM[cut])
+            row = dict(psd=name, frequency=fk, d50_um=round(d50, 1), fraction_in_cut=round(frac, 3))
+            for cname, c in charges.items():
+                row[cname] = [round(c["g"] * y * frac, 0) for y in YIELDS]
+            rows.append(row)
+    return rows
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     res = main(CHARGES)
+    res["inputs"]["yields"] = YIELDS
+    res["inputs"]["scale_60_to_40_khz"] = round(SCALE_TO_LAB, 3)
+    res["grams_15_63_per_run_by_yield"] = table_per_run()
+    res["grams_20_63_per_run_by_yield"] = table_per_run(cut="20-63")
     (OUT / "atomizer_powder.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: res[k] for k in ("fraction_of_powder_in_cut", "lang_d50_um", "singh_d50_over_lang_60khz",
                                           "test_powder_g")}, indent=1))

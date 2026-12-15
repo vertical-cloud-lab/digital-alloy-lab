@@ -248,6 +248,36 @@ NOV13_BRONZE = dict(charge_g=815.989, T_pour_C=1300.0,
                           "815.989 g, melt 1300 C, 5 min hold")
 
 
+# Pour rate through the crucible's bottom hole: an orifice, Q = Cd A sqrt(2 dp / rho). With a 0.5 mm bore and Cd 0.6
+# it gives 1.1 g/s for Al at the 0.19 bar graining pressure and 5.6 g/s for bronze at 1.48 bar (turbo), against the
+# lab's about 1 g/s (Oct 21, Al 4047) and 5.1 g/s (Oct 27, bronze) (atomizer-runs on branches
+# claude/issue-261-20261020-2328 and claude/issue-219-20261029-0156). The lab's own analysis of Oct 28 fits a 0.7-0.9 mm
+# bore, which would mean a lower Cd; the d^2 scaling below holds either way. Bores: 0.5 mm standard, 0.7 mm for
+# Al-Si-Mg, 1 mm the largest atomizing nozzle; 2 mm is Indutherm's hole for water granulation (repowder-reference
+# section 4.5, atomizer-training/sop.md L164).
+CD = 0.6
+RHO_BRONZE_LIQ = 7500.0   # kg/m3 (estimate for liquid C63000)
+
+
+def orifice_g_s(d_mm, dp_bar, rho=RHO_LIQ * 1000.0, cd=CD):
+    a = math.pi / 4.0 * (d_mm / 1000.0) ** 2
+    return cd * a * math.sqrt(2.0 * dp_bar * 1e5 / rho) * rho * 1000.0
+
+
+def pour_rates():
+    out = dict(check=dict(al_0p5mm_0p19bar_g_s=round(orifice_g_s(0.5, 0.19), 2), measured_oct21_g_s=1.0,
+                          bronze_0p5mm_1p48bar_g_s=round(orifice_g_s(0.5, 1.48, rho=RHO_BRONZE_LIQ), 2),
+                          measured_oct27_g_s=5.1))
+    rows = []
+    for d in (0.5, 0.7, 1.0, 2.0):
+        for dp in (0.19, 1.5):
+            q = orifice_g_s(d, dp)
+            rows.append(dict(bore_mm=d, dp_bar=dp, g_s=round(q, 1), s_for_150_g=round(150.0 / q, 0),
+                             s_for_300_g=round(300.0 / q, 0)))
+    out["aluminum"] = rows
+    return out
+
+
 def pour_heat(charge_g, T_pour):
     return charge_g * h_al(T_pour) / 1000.0     # kJ above 25 C
 
@@ -289,9 +319,13 @@ def main():
         for T in (750.0, 800.0, 900.0):
             kj = pour_heat(g, T)
             c[f"{g:.0f} g Al at {T:.0f} C"] = dict(kJ=round(kj, 0), fraction_of_nov13=round(kj / bronze_kJ, 2))
-    # radiant flux from a puddle on the plate relative to the bronze (T^4 ratio, same emissivity)
-    c["radiant_flux_ratio_800C_vs_1200C"] = round(((800 + 273.15) / (1200 + 273.15)) ** 4, 2)
+    # radiant flux from a melt surface relative to the Nov 13 bronze (T^4 ratio, same emissivity)
+    c["radiant_flux_ratio_800C_vs_nov13"] = round(((800 + 273.15) / (NOV13_BRONZE["T_pour_C"] + 273.15)) ** 4, 2)
     out["C_pour_on_plate"] = c
+    out["pour_rates"] = pour_rates()
+    out["B_ingots_for_a_whole_charge"] = [chill_button(m, d, h=h, mold_g=mg)
+                                          for (m, d, mg) in ((100.0, 30.0, 1500.0), (150.0, 40.0, 2500.0))
+                                          for h in H_CHILL]
     return out
 
 
