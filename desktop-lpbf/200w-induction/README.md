@@ -1016,6 +1016,10 @@ powder only tells you absorptivity (§6.5).
     lased with tracks and pads
     ([CMU news](https://engineering.cmu.edu/news-events/news/2017/08/10-webler-industrial-heating.html)). No
     comparison against printed parts was reported.
+  - A DLR group used the same funnel for aluminum alloys made from scrap mixtures. It cast and remelted the
+    candidates that its CALPHAD and machine-learning screen picked and ran laser line scans on them at different
+    solidification rates. Only then did it make powder, of one composition, for in-situ LPBF under synchrotron
+    microtomography (Euromat 2025 talk, [abstract](https://elib.dlr.de/215298/); not peer-reviewed, no full text).
 - **A patent claims a similar coupon screen as a step in making powder.** US 12,422,424 B1 (Tailored Alloys LLC,
   granted 2025-09-23, [USPTO copy](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12422424)) claims
   methods of producing feedstock powder for melt-based AM (read from the patent's claims and examples).
@@ -1511,6 +1515,7 @@ third refused:
 - Solyaev et al. 2025 (arXiv full text, a preprint): Table 3's absorptivity of sieved AlSi10Mg fractions, and its
   setup, for §3.6 and §6.3.
 - Medapati et al. 2026, in the abstract Edison's trajectory quotes. Its settings are as Edison extracted them.
+- A DLR group's Euromat 2025 abstract, from DLR's own repository, for the cast-then-powder funnel in §6.2.
 - Ukabhai et al. 2025: only its abstract. The publisher's page showed a captcha through the lab Pi, so it wasn't read
   further.
 - Jedynak et al. 2024, the AMAZEMET-authored CuSn8 study and Khajeh 2011 are as Edison extracted them.
