@@ -48,10 +48,12 @@ This was research only: no seller was contacted, no offer was made and nothing w
    - **Both** keep circuit plan C, with the laser on 1PA-3,5 at 208 V.
 4. **It depends on a two-pole circuit.** Plan C needs 1PA-3,5, which is planned for the atomizer's heat exchanger,
    and Facilities is being asked whether CB 154 has a free two-pole circuit. If it doesn't, nothing found here
-   qualifies, and the choice falls back to one of three lasers:
+   qualifies, and the choice falls back to one of four lasers:
    - the Seoul YLR-300-AC as is, once its seller answers about the "Error: Fiber Interlock" photo and the collimator;
    - the Raycus module, with no warranty;
-   - a new YLR-300-AC by quote, at about $16,000 (estimate). That takes B and K well over $35,000.
+   - a new YLR-300-AC by quote, at about $16,000 (estimate). That takes B and K well over $35,000;
+   - a new 48 V module by quote, which runs from 120 V through a 48 V supply: IPG's YLM-300 or YLM-400 (`L1v6`) or
+     JPT's CW-300W single-mode (`L1v8`). The 2026-12-11 notes list both, without a price.
 
 ## Ranking
 
