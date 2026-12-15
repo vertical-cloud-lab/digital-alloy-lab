@@ -540,7 +540,7 @@
   "lines": [
    {
     "id": "estimate",
-    "item": "Pocketed top plate for the hot block (20 x 20 mm and 10 mm pockets, 0.5-1 mm deep, for same-melt substrate slices), made in the lab's shop",
+    "item": "Pocketed top plate for the hot block (20 x 20 mm and 10 mm pockets, 1-2 mm deep to match the same-melt substrate slices), made in the lab's shop",
     "qty": 1,
     "low": 50.0,
     "high": 150.0,

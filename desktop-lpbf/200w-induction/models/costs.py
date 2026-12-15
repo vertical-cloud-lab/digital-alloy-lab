@@ -85,8 +85,8 @@ BUNDLES = {
         "title": "Atomizer powder on the hot block: a pocket and shim frames for single layers and few-layer pads, a 45 um sieve, "
                  "and the powder-safety items (adds to the station and the hot block)",
         "lines": [
-            ("est", "Pocketed top plate for the hot block (20 x 20 mm and 10 mm pockets, 0.5-1 mm deep, for same-melt "
-             "substrate slices), made in the lab's shop", 50, 150, "estimate; stock only, shop time not priced"),
+            ("est", "Pocketed top plate for the hot block (20 x 20 mm and 10 mm pockets, 1-2 mm deep to match the "
+             "same-melt substrate slices), made in the lab's shop", 50, 150, "estimate; stock only, shop time not priced"),
             ("est", "Stainless shim frames with 20 x 20 mm windows cut out: 50 and 63 um (0.002 and 0.0025 in.) for "
              "single layers, and 25 um (0.001 in.) to add one a layer in pads; 10 of each, and a straight-edge blade", 50, 150,
              "estimate"),
