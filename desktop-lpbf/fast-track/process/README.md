@@ -538,7 +538,9 @@ The scanning columns use a 2D thin-plate solve of the element with the first bui
      line is then nearer sideways to the tilt than lead or lag, and none runs along the gas flow.
   3. **Rung 1 starts at 50 W** on a bead-blasted or anodised plate, with the laser's back-reflection status bit
      logged. Then ramp. A 3° head tilt about X (minimum chief ray 4.4–4.9°) is the fallback if the alarm trips; it
-     costs ±1.05 mm of focus at the plate edges. Edison suggests asking IPG, with the serial number, whether the
+     costs ±1.05 mm of focus at the plate edges. (Issue 451's second study: 1° gets the melt pool's core return
+     where 3° does, costs ±0.35 mm, and returns 10 W rather than 166–276 W if its sign is wrong, so tilt 1° first;
+     [back reflection §10.4](../../analysis/optics/back-reflection/README.md#104-the-melt-pool-and-the-keyhole).) Edison suggests asking IPG, with the serial number, whether the
      unit has back-reflection protection.
   4. **Never scan polished bare plates at full power.** With the offset the return misses the laser, but up to
      ~340 W then lands in the head and lens barrel. Powder and bead-blasted surfaces reflect diffusely.
@@ -727,7 +729,8 @@ Sent to the lead as `/tmp/ft-process/cad_changes.md`:
 5. **Cube slide height (recommended):** hang the FT-1V cover slide ~130 mm above the bed on a drop tube from the top
    plate, as in the box, instead of under the top plate at 221 mm. A 2 % sooted slide then defocuses by ≤ 0.6 z_R
    instead of 2.4 z_R.
-6. **Optional:** a 3° head tilt about X, only if the back-reflection alarm trips.
+6. **Optional:** a 1° head tilt about X (3° at most), only if the back-reflection alarm trips (issue 451,
+   [back reflection §10.4](../../analysis/optics/back-reflection/README.md#104-the-melt-pool-and-the-keyhole)).
 
 ## 6. Checks this work adds
 

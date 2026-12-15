@@ -18,6 +18,12 @@
    window wedged both ways, and with the head tilted 0.5, 1 and 3 deg, to compare. The wedge is in
    returns.geometry's forward trace and in the return's trace back up.
 
+3. The design basis. Part 2 runs on run_pool_ripple.py's grid (2 mm, 30 shapes, 400 rays), where the level and
+   3 deg rows come out a little lower than the numbers quoted elsewhere. So the cases that matter are also run on
+   run_design.py's basis for the core (a 1 mm grid over the blanks, 40 shapes, 8 directions) and run_cladding.py's
+   for the cladding, housing and head (its 65 points, 600 rays, k 0.58 and 0.86). Its level and 3 deg rows repeat
+   out/design.json's tilt_pool and out/cladding.json.
+
 The slide isn't wedged here: it is 1.0 mm thick and Ø101.6, and a 1-2 deg wedge changes the thickness by 1.8-3.5 mm
 across it, so a wedged slide would be a thick custom part, not a cheap cover slide.
 
@@ -38,7 +44,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import beamline as B  # noqa: E402
 import returns as RT  # noqa: E402
+import run_cladding as RC  # noqa: E402
+import run_pool as RP  # noqa: E402
 import run_pool_ripple as RPR  # noqa: E402
+import surfaces as S  # noqa: E402
 import run_stray as ST  # noqa: E402
 
 V_R = 0.0025          # the V-coated slide, a face (ft1t3-optics.md §4.4)
@@ -61,6 +70,19 @@ POOL_CASES = {
     "head tilted 3 deg the right way": dict(head_tilt=(0.0, math.radians(3.0))),
     "head tilted 0.5 deg the wrong way": dict(head_tilt=(0.0, -math.radians(0.5))),
     "head tilted 1 deg the wrong way": dict(head_tilt=(0.0, -math.radians(1.0))),
+}
+DESIGN_CORE_CASES = {
+    "level": {},
+    "head tilted 0.5 deg the right way": dict(head_tilt=(0.0, math.radians(0.5))),
+    "head tilted 1 deg the right way": dict(head_tilt=(0.0, math.radians(1.0))),
+    "head tilted 3 deg the right way": dict(head_tilt=(0.0, math.radians(3.0))),
+    "head tilted 1 deg the wrong way": dict(head_tilt=(0.0, -math.radians(1.0))),
+    "window wedged 2 deg (thick edge +y)": dict(win_wedge=math.radians(2)),
+}
+DESIGN_CLAD_CASES = {      # level and 3 deg the right way are in out/cladding.json
+    "head tilted 1 deg the right way": dict(head_tilt=(0.0, math.radians(1.0))),
+    "head tilted 1 deg the wrong way": dict(head_tilt=(0.0, -math.radians(1.0))),
+    "window wedged 2 deg (thick edge +y)": dict(win_wedge=math.radians(2)),
 }
 INTO_LENS = "into the lens (returns.py)"
 
@@ -144,28 +166,75 @@ def ghosts():
     return dict(n_points=int(len(xy)), cases=out)
 
 
+def core_design_basis():
+    """run_design.pool_under_tilt() with DESIGN_CORE_CASES: worst core W from a smooth pool over the T3 blanks on a
+    1 mm grid, 40 shapes, 8 scan directions, k 0.58 and 0.86, with and without the hatch rule."""
+    g = S.Grid(1024, 0.5)
+    _, _, xy = RT.plate_grid(1.0)
+    xy = xy[RT.in_blanks(xy)]
+    Ts = RT.stack_T(B.Config())
+    scale = RT.P_LASER * RT.T_LENS * Ts * RP.R_LIQ * Ts * RT.T_LENS
+    geos = {(c, k): RT.geometry(B.Config(k2=k, **kw), xy)["alpha"] for c, kw in DESIGN_CORE_CASES.items()
+            for k in (0.58, 0.86)}
+    rel = xy - np.array(B.Config().axis)
+    out_dir = np.degrees(np.arctan2(rel[:, 1], rel[:, 0]))
+    worst = {c: 0.0 for c in DESIGN_CORE_CASES}
+    worst_rule = {c: 0.0 for c in DESIGN_CORE_CASES}
+    where = {}
+    shapes = [(d, w, L) for d in (1.0, 2.0, 5.0, 10.0, 20.0) for w in (40.0, 60.0) for L in (0.0, 10.0, 20.0, 40.0)]
+    for d, w, L in shapes:
+        for sd in range(0, 360, 45):
+            a, eta = S.core_map(g, S.pool_surface(g, d, w, L, sd))
+            inward = np.abs((sd - out_dir + 180) % 360 - 180) >= 90.0
+            for (c, k), al in geos.items():
+                W = scale * S.eta_at(a, eta, al[:, 0], al[:, 1])
+                if inward.any() and W[inward].max() > worst_rule[c]:
+                    i = int(np.argmax(np.where(inward, W, 0.0)))
+                    worst_rule[c] = float(W[i])
+                    where[c] = dict(at=xy[i].tolist(), k=k, depth_um=d, width_um=w, lag_um=L, scan_deg=sd)
+                worst[c] = max(worst[c], float(W.max()))
+    print("core, design basis: " + "; ".join(f"{c} {worst_rule[c]:.2f} W ({worst[c]:.1f} any direction)"
+                                             for c in DESIGN_CORE_CASES), flush=True)
+    return {c: dict(worst_W=worst[c], worst_with_direction_rule_W=worst_rule[c], worst_with_rule_at=where.get(c))
+            for c in DESIGN_CORE_CASES}
+
+
+def _task(t):
+    kind, arg = t
+    if kind == "ripple grid":
+        RPR.CONFIGS = {k: POOL_CASES[k] for k in arg}
+        RPR._SETUP.clear()
+        _, row = RPR.run_row((0, 0.0, 15.0, False))
+        return kind, row
+    if kind == "core, design basis":
+        return kind, core_design_basis()
+    res = RC.pool(RC.points(), 600, **DESIGN_CLAD_CASES[arg])
+    print(f"front, design basis, {arg}: " + ", ".join(f"{m} {res['direction rule'][m]['max_W']:.1f}"
+                                                     for m in ("core", "cladding", "coll_housing", "head")) +
+          " W with the rule", flush=True)
+    return arg, res
+
+
 def pool(jobs):
-    RPR.CONFIGS = POOL_CASES                                  # run_pool_ripple's smooth row, with these configurations
-    job = (0, 0.0, 15.0, False)
+    """Parts 2 and 3 as tasks over `jobs` processes."""
+    keys = list(POOL_CASES)
+    tasks = [("core, design basis", None)] + [("front", c) for c in DESIGN_CLAD_CASES] + \
+        [("ripple grid", keys[i::2]) for i in range(2)]
     if jobs > 1:
-        # split the configurations over processes: each runs the whole row for its own subset
         import multiprocessing as mp
-        keys = list(POOL_CASES)
         with mp.get_context("fork").Pool(jobs) as pl:
-            parts = pl.map(_pool_subset, [keys[i::jobs] for i in range(jobs)], chunksize=1)
-        row = {}
-        for r in parts:
-            row.update(r)
-        return row
-    _, row = RPR.run_row(job)
-    return row
-
-
-def _pool_subset(keys):
-    RPR.CONFIGS = {k: POOL_CASES[k] for k in keys}
-    RPR._SETUP.clear()
-    _, row = RPR.run_row((0, 0.0, 15.0, False))
-    return row
+            done = pl.map(_task, tasks, chunksize=1)
+    else:
+        done = [_task(t) for t in tasks]
+    ripple, front, core = {}, {}, None
+    for kind, r in done:
+        if kind == "ripple grid":
+            ripple.update(r)
+        elif kind == "core, design basis":
+            core = r
+        else:
+            front[kind] = r
+    return ripple, dict(core=core, front=front)
 
 
 def main():
@@ -178,7 +247,10 @@ def main():
                ghosts=ghosts())
     print(f"ghosts done [{time.time() - t0:.0f} s]", flush=True)
     if "--ghosts-only" not in sys.argv:
-        res["pool"] = pool(jobs)
+        res["pool"], res["design_basis"] = pool(jobs)
+        res["design_basis"]["note"] = ("core: run_design.py's basis (1 mm grid over the blanks, 40 shapes, 8 "
+                                       "directions, k 0.58/0.86); front: run_cladding.py's (its points, 600 rays, "
+                                       "k 0.58/0.86), as its pool(); uncoated slide")
     (HERE.parent / "out" / "wedge.json").write_text(json.dumps(res, indent=1) + "\n")
     print(f"done in {time.time() - t0:.0f} s")
 

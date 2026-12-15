@@ -891,5 +891,360 @@
     "head": 274.6493827553934
    }
   }
+ },
+ "design_basis": {
+  "core": {
+   "level": {
+    "worst_W": 28.801139944726767,
+    "worst_with_direction_rule_W": 4.09769807396408,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 2.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "head tilted 0.5 deg the right way": {
+    "worst_W": 26.009627659798575,
+    "worst_with_direction_rule_W": 1.4785981585022214,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 60.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "head tilted 1 deg the right way": {
+    "worst_W": 25.85355153571495,
+    "worst_with_direction_rule_W": 1.1080772172381759,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 60.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_W": 9.337326360218642,
+    "worst_with_direction_rule_W": 1.2304991716738582,
+    "worst_with_rule_at": {
+     "at": [
+      17.0,
+      -13.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 40.0,
+     "lag_um": 10.0,
+     "scan_deg": 135
+    }
+   },
+   "head tilted 1 deg the wrong way": {
+    "worst_W": 83.00180896397102,
+    "worst_with_direction_rule_W": 10.277199052509463,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 1.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   },
+   "window wedged 2 deg (thick edge +y)": {
+    "worst_W": 25.753504232144266,
+    "worst_with_direction_rule_W": 1.4286313189771955,
+    "worst_with_rule_at": {
+     "at": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 60.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    }
+   }
+  },
+  "front": {
+   "head tilted 1 deg the right way": {
+    "any direction": {
+     "core": {
+      "max_W": 22.749908511371146,
+      "at": [
+       0.0,
+       -10.0
+      ],
+      "mean_of_worst_W": 8.408953123053317
+     },
+     "cladding": {
+      "max_W": 25.645909316408243,
+      "at": [
+       -20.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 13.528793490171122
+     },
+     "coll_housing": {
+      "max_W": 131.6618175064526,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 79.28023419743377
+     },
+     "head": {
+      "max_W": 248.69454417885814,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 127.50117823160758
+     },
+     "on_Y": {
+      "max_W": 219.43636251075688,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 130.60789375819357
+     }
+    },
+    "direction rule": {
+     "core": {
+      "max_W": 1.1080772172381759,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 0.6578657743581924
+     },
+     "cladding": {
+      "max_W": 8.088592256810431,
+      "at": [
+       16.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 4.258941811335329
+     },
+     "coll_housing": {
+      "max_W": 33.505337071534505,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 18.89984154528108
+     },
+     "head": {
+      "max_W": 85.88692038055324,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 41.00077984833555
+     },
+     "on_Y": {
+      "max_W": 58.5163633362011,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 31.452545293208097
+     }
+    }
+   },
+   "head tilted 1 deg the wrong way": {
+    "any direction": {
+     "core": {
+      "max_W": 77.59985851780112,
+      "at": [
+       -8.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 17.63788788291323
+     },
+     "cladding": {
+      "max_W": 112.83678583156959,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 27.532957428900723
+     },
+     "coll_housing": {
+      "max_W": 261.90791654509763,
+      "at": [
+       -12.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 151.97737751954608
+     },
+     "head": {
+      "max_W": 277.00891353508547,
+      "at": [
+       0.0,
+       -10.0
+      ],
+      "mean_of_worst_W": 219.26333025357968
+     },
+     "on_Y": {
+      "max_W": 281.72797509445667,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 201.2286499941832
+     }
+    },
+    "direction rule": {
+     "core": {
+      "max_W": 10.277199052509463,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 2.458072478721378
+     },
+     "cladding": {
+      "max_W": 33.71469912668047,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 10.931303903648393
+     },
+     "coll_housing": {
+      "max_W": 193.4815239342153,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 53.62426951965321
+     },
+     "head": {
+      "max_W": 277.00891353508547,
+      "at": [
+       0.0,
+       -10.0
+      ],
+      "mean_of_worst_W": 135.27976470197157
+     },
+     "on_Y": {
+      "max_W": 219.908268666694,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 75.78026354090042
+     }
+    }
+   },
+   "window wedged 2 deg (thick edge +y)": {
+    "any direction": {
+     "core": {
+      "max_W": 25.625571688224387,
+      "at": [
+       0.0,
+       -6.0
+      ],
+      "mean_of_worst_W": 10.463725346973108
+     },
+     "cladding": {
+      "max_W": 32.66034778505936,
+      "at": [
+       -20.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 15.785233174594596
+     },
+     "coll_housing": {
+      "max_W": 147.70662680831467,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 88.9228499837486
+     },
+     "head": {
+      "max_W": 275.121288911337,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 148.98077342934542
+     },
+     "on_Y": {
+      "max_W": 215.1892071073228,
+      "at": [
+       0.0,
+       -10.0
+      ],
+      "mean_of_worst_W": 147.28191126797162
+     }
+    },
+    "direction rule": {
+     "core": {
+      "max_W": 1.4286313189771955,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 0.7700549143503413
+     },
+     "cladding": {
+      "max_W": 10.74005084271203,
+      "at": [
+       -8.0,
+       -6.0
+      ],
+      "mean_of_worst_W": 5.054527216863049
+     },
+     "coll_housing": {
+      "max_W": 40.112023254653984,
+      "at": [
+       -4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 21.64476235231525
+     },
+     "head": {
+      "max_W": 150.06615758800027,
+      "at": [
+       0.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 52.53102025839884
+     },
+     "on_Y": {
+      "max_W": 65.12304951932059,
+      "at": [
+       4.0,
+       -14.0
+      ],
+      "mean_of_worst_W": 34.8266743081584
+     }
+    }
+   }
+  },
+  "note": "core: run_design.py's basis (1 mm grid over the blanks, 40 shapes, 8 directions, k 0.58/0.86); front: run_cladding.py's (its points, 600 rays, k 0.58/0.86), as its pool(); uncoated slide"
  }
 }
