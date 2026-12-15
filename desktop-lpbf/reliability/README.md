@@ -127,11 +127,11 @@ Cost models need an uptime, so they assume one. Hopkinson & Dickens (2003) assum
 call too high ([Zinzombe et al. 2025](https://doi.org/10.7166/36-3-3320)). Ruffo et al. (2006) used 57 %
 utilization, and a metal LPBF model by [Parenti et al. (2023)](https://doi.org/10.1007/s40964-023-00442-7)
 used 5,400 hours a year, 62 % of calendar hours. [A CNR cost model (2025)](https://doi.org/10.3390/ma18225242)
-assumed 95 % uptime ([Edison](edison/service-terms/answer.md)). Per build, Crean (2017) allowed 8 hours
+assumed 95 % uptime, following Yim et al. Per build, Crean (2017) allowed 8 hours
 without printing on an EOS M 290 (set-up, heating, cooling and removal). An ORNL study estimated 4 hours of
-preparation and 7 after a build, heat treatment included ([ORNL, 2021](https://doi.org/10.2172/1778076)). The only published OEE we
-found is for polymer laser sintering, 16-35 %, and it comes from a simulation ([Basak et al.
-2022](https://doi.org/10.1016/j.addma.2022.102904)). All of these are assumptions about utilization, not
+preparation and 7 after a build, heat treatment included ([ORNL, 2021](https://doi.org/10.2172/1778076)). The
+only published OEE we found is for polymer laser sintering, 16-35 %, and it comes from a simulation ([Basak et
+al. 2022](https://doi.org/10.1016/j.addma.2022.102904)). All of these are assumptions about utilization, not
 measured downtime ([`edison/availability-numbers/`](edison/availability-numbers/answer.md)).
 
 The one shop-floor measurement we found is of throughput, not downtime. By its own logs, an EOS M 290 at GKN
@@ -235,8 +235,8 @@ repair itself.
 
 [`anecdotes.csv`](anecdotes.csv) holds 38 reports from news, blogs, the trade press, accident databases,
 theses and papers. Twenty are about machines, three of them built by research groups; 18 are about makers that
-failed, were sold or ended support. Only a few
-state a duration, and none gives a repair time with its waits. What they show:
+failed, were sold or ended support. Only a few state a duration, and none gives a repair time with its waits.
+What they show:
 
 - **Stops are routine.** The head of a Japanese contract shop says the machines "stop frequently", for example
   when the recoater catches on a part, and staff sometimes stay with them all night
@@ -340,21 +340,22 @@ pass that check too, so treat the order of the top ten as uncertain, not the fac
 
 ### 2.1 What fails, and why
 
-**Optics.** Metal-vapor condensate, agglomerates of 20-40 nm particles, settles on the protective window
-with spatter. On Ti-6Al-4V it is enriched in aluminum: 18.3 wt% against 6.32 wt% in the powder (Waddell 2023,
-via [Edison](edison/failure-mechanisms/answer.md)). The film absorbs a little of the beam and heats the window
+**Optics.** Metal-vapor condensate, agglomerates of 20-40 nm particles, settles on the protective window with
+spatter. On Ti-6Al-4V it is enriched in aluminum: 18.3 wt% against 6.32 wt% in the powder (Waddell 2023, via
+[Edison](edison/failure-mechanisms/answer.md)). The film absorbs a little of the beam and heats the window
 unevenly, which makes a thermal lens. At 400 W a fouled window moved the focus by 22-30 mm and grew the beam
 waist from 35 to 53 µm (Bonhoff et al. 2017, via [Edison](edison/failure-mechanisms/answer.md)), and 0.5 % of
-added absorptance is enough ([Bonhoff et al. 2018](https://doi.org/10.1016/j.procir.2018.08.048)). Fraunhofer ILT measured worn scanner
-protective windows losing up to 5.66 % transmissivity and 56.4 % peak intensity, and condensate moving the
-focus up to 8.3 mm within 1 s ([ILT](https://publica.fraunhofer.de/entities/publication/e2534c2c-c723-4686-aef5-33c40d5b30f3)).
-ASTM even has a standard practice for imaging the window's condition
-([F3615-23](https://store.astm.org/f3615-23.html)). Cleaning restores a window; burned-in deposits stay
-([DMG MORI Additive, 2025](https://www.th-owl.de/files/subwebs/rapidprototyping/2025/Vortraege/Steigerung_der_Maschinenverfuegbarkeit_von_SLM-Maschinen_durch_Konstruktionsprinzipien_des_Werkzeugmaschinenbaus_Adam.pdf)).
+added absorptance is enough ([Bonhoff et al. 2018](https://doi.org/10.1016/j.procir.2018.08.048)). Fraunhofer
+ILT measured worn scanner protective windows losing up to 5.66 % transmissivity and 56.4 % peak intensity, and
+condensate moving the focus up to 8.3 mm within 1 s
+([ILT](https://publica.fraunhofer.de/entities/publication/e2534c2c-c723-4686-aef5-33c40d5b30f3)). ASTM even
+has a standard practice for imaging the window's condition ([F3615-23](https://store.astm.org/f3615-23.html)).
+Cleaning restores a window; burned-in deposits stay ([DMG MORI Additive,
+2025](https://www.th-owl.de/files/subwebs/rapidprototyping/2025/Vortraege/Steigerung_der_Maschinenverfuegbarkeit_von_SLM-Maschinen_durch_Konstruktionsprinzipien_des_Werkzeugmaschinenbaus_Adam.pdf)).
 Galvo scanners drift as they warm. In a dual-laser machine the two scan fields moved apart by 53 µm on average
-by the end of a build as the scan box passed 36 °C, and by 68 µm on a 40 mm print
-([Searle et al. 2024](https://doi.org/10.1016/j.procir.2024.08.076); Searle et al. 2023, via Edison). Drift is
-fixed by recalibration, usually the maker's.
+by the end of a build as the scan box passed 36 °C, and by 68 µm on a 40 mm print ([Searle et al.
+2024](https://doi.org/10.1016/j.procir.2024.08.076); Searle et al. 2023, via Edison). Drift is fixed by
+recalibration, usually the maker's.
 
 **Lasers.** Pump diodes fail early from built-in defects (mostly in the first ~100 h), degrade slowly, or die
 suddenly when the facet melts ([Song et al. 2022](https://doi.org/10.3390/cryst12060765)). IPG says it runs its
@@ -365,21 +366,21 @@ chip MTTF over 1,000,000 h from about a million chip-hours, and lasers tested wi
 replacement takes weeks: the model's 2.9 days a year for L1 is 2.4 days of waiting for parts.
 
 **Gas.** The filter catches the condensate. Its pressure drop rises until the flow can no longer clear the
-plume, and then the machine stops on low flow
-([Santecchia et al. 2020](https://doi.org/10.3390/met10030341); Metal AM 2019). Aluminum, titanium and
-magnesium fines are pyrophoric, so a change needs the filter kept inert or wet and then passivated. For its
-Concept Laser Mlab, PADT recommends a filter change after each build in a reactive alloy, and keeping the used
-filter in water, "even through disposal", to keep it passivated
-([PADT 2017](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/)). EOS's
-safety guidance, as Fabbaloo reported it, calls for cleaning filters often, letting them cool first, PPE, two
-people and a sand tub ([Fabbaloo 2020](https://www.fabbaloo.com/2020/05/eos-focuses-on-metal-3d-print-safety);
-the page is now behind a bot check, so this is from a search summary). On NIST's EOS M270, running stainless
-steel and CoCr, the filter needed changing twice in about 270 hours of use, and each change took about 60
-minutes with two people and nobody else in the room ([NIST TN 1801](https://doi.org/10.6028/NIST.TN.1801)). Edison's planning allowance is 1-4 h
-for the change plus hours to overnight for passivation, an estimate. University of Louisville's AM training
-center changes filters after a set number of service hours or whenever the material changes; a machine's
-filters can cost several thousand dollars, and the old ones go out as hazardous waste
-([Additive Manufacturing Media, 2019](https://additivemanufacturing.media/articles/6-things-i-learned-about-metal-3d-printing-at-the-amist)).
+plume, and then the machine stops on low flow ([Santecchia et al. 2020](https://doi.org/10.3390/met10030341);
+Metal AM 2019). Aluminum, titanium and magnesium fines are pyrophoric, so a change needs the filter kept inert
+or wet and then passivated. For its Concept Laser Mlab, PADT recommends a filter change after each build in a
+reactive alloy, and keeping the used filter in water, "even through disposal", to keep it passivated ([PADT
+2017](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/)). EOS's safety
+guidance, as Fabbaloo reported it, calls for cleaning filters often, letting them cool first, PPE, two people
+and a sand tub ([Fabbaloo 2020](https://www.fabbaloo.com/2020/05/eos-focuses-on-metal-3d-print-safety); the
+page is now behind a bot check, so this is from a search summary). On NIST's EOS M270, running stainless steel
+and CoCr, the filter needed changing twice in about 270 hours of use, and each change took about 60 minutes
+with two people and nobody else in the room ([NIST TN 1801](https://doi.org/10.6028/NIST.TN.1801)). Edison's
+planning allowance is 1-4 h for the change plus hours to overnight for passivation, an estimate. University of
+Louisville's AM training center changes filters after a set number of service hours or whenever the material
+changes; a machine's filters can cost several thousand dollars, and the old ones go out as hazardous waste
+([Additive Manufacturing Media,
+2019](https://additivemanufacturing.media/articles/6-things-i-learned-about-metal-3d-printing-at-the-amist)).
 Pitt charges $4,000 per change. Gone wrong, it is the worst event on the list:
 
 - in Shanghai in 2023, at an LPBF machine maker, a deflagration while swapping a dust-collector filter killed
@@ -449,7 +450,9 @@ commissioning and short coupon builds, 100-150 a year (an estimate).
 
 Days are the model's mean working days down a year, FT-1 as designed → with all the changes. "Gain" is the change's
 effect on its own on FT-1's mean availability, in points. Prices over $1,000 are rounded to $500. The full
-text, with file references, is in [`causes.csv`](causes.csv).
+text, with file references, is in [`causes.csv`](causes.csv). Events happen only while the machine runs, so a
+machine that is up more of the year meets more of them: that is why the planned checks (X3) and the room (F2)
+rise a little with the changes.
 
 | Cause | Exposed? | What FT-1 does now | The change | Cost | Days | Gain |
 |---|---|---|---|---:|---|---:|
@@ -550,8 +553,8 @@ the first set has proven itself, inside their own return windows.
   (§1.5).
 - **No licenses, no lockouts.** The scanner DLL is free, slicing is open source, and the PC can stay off the
   network.
-- **Generic, cheap parts.** A complete spare optical chain (laser, head, card, cable and supply, lens, window) costs
-  about $4,000-8,500, used. Zaber lists a lead time of 1-5 days for the recoater stage, longer over the
+- **Generic, cheap parts.** A complete spare optical chain (laser, head, card, cable and supply, lens, window)
+  costs about $4,000-8,500, used. Zaber lists a lead time of 1-5 days for the recoater stage, longer over the
   holidays ([`parts.csv`](../fast-track/parts.csv) M1d).
 - **A small box.** A 23 L box purges in 3-5 minutes (round 3's CFD), so opening it to change a cover slide
   costs minutes and 0.1-0.9 m³ of argon (the design's purge table). Edison's review puts a purge at minutes
@@ -795,13 +798,13 @@ answer, reference list and full trajectory:
 
 **Not done**
 
-- **No measured downtime for any machine.** Every rate in the model is an estimate or a vendor figure. No
-  fleet, survey or insurer data were found, and a fifth Edison review found no published uptime, response-time or
-  parts commitments from 16 other makers; the one insurer claim (HSB Canada) is for a printer with a print
-  head. Edison's review notes that the America Makes standardization
-  roadmap calls for reliability and prognosis standards for AM equipment but gives no data. The Wohlers
-  Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up. A LEGO Group talk
-  benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404.
+- **No measured downtime for any fleet,** and for a single machine only the 98.6 % in §1.1, with no period or
+  exclusions. Every rate in the model is an estimate or a vendor figure. No fleet, survey or insurer data were
+  found, and a fifth Edison review found no published uptime, response-time or parts commitments from 16 other
+  makers; the one insurer claim (HSB Canada) is for a printer with a print head. Edison's review notes that
+  the America Makes standardization roadmap calls for reliability and prognosis standards for AM equipment but
+  gives no data. The Wohlers Report is paywalled and wasn't read, and nothing from AMUG or the MTC turned up.
+  A LEGO Group talk benchmarking LPBF machines at a Fraunhofer IAPT event (2023) now returns 404.
 - **No status or booking pages behind logins** (iLab, FOM, PPMS, NEMO).
 - **No makers' service bulletins.** Makers send them to customers, and we didn't search for public ones before
   the search allowance ran out. Safety notices and incident reports (§1.5, §2.1) stand in for them.
@@ -812,7 +815,8 @@ answer, reference list and full trajectory:
   AM company, two Australian equipment pages, a DoD Inspector General report, an Air Force thesis, and three
   papers cited here through Edison (at APS, Wiley and Springer). Other pages that blocked the runner are
   listed as blocked in `facilities.csv`. Edison's fifth review later found a TU/e thesis on condition-based
-  maintenance at Additive Industries, but its numbers are made up for confidentiality.
+  maintenance at Additive Industries, but by its own statement its numbers are fictitious, for
+  confidentiality.
 - **No change made to FT-1's design files.** The changes are proposals in `causes.csv`, for Sterling to
   accept or reject.
 - **No second-year model:** the first year's design faults and learning dominate FT-1's result.
