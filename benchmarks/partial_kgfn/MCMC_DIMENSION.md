@@ -46,7 +46,7 @@ jobs and their analysis).
    cells leaned toward (a) (by up to 1.7 times, no interval excluding 0). On the lab's LPBF
    network, deeper and noisy, it ended 1.6 times higher than (a), an interval excluding 0
    ([C](#c-the-lpbf-network-a-ahead-of-d-and-saas-ahead-of-a-map-gp)). And it saves little:
-   NUTS dominates a run, so (d)'s cheaper acquisitions cut 8-17% of its compute.
+   NUTS dominates a run, so (d)'s cheaper acquisitions cut 7-15% of its compute.
 3. **Keep the SAAS prior.** On the 20-input Manu, a MAP GP with the usual priors ended 8 times
    (EIFN) and 16 times (pKGFN) higher than SAAS, and on the LPBF network 4.9 times (EIFN). On these
    problems the regret came mostly from the prior's fit, not from how the draws are carried down
@@ -63,7 +63,10 @@ jobs and their analysis).
    best observed points and the points already picked. With those starts, MC pending points tie
    ORC's fantasy models (conditioned with the fitted noise) for EIFN at 0.6-0.8 times the
    compute, and match or beat them for pKGFN at 0.5-0.8 times. Against exactly conditioned
-   fantasy models (recommendation 6) they also tie for EIFN at q = 2 and 4. With BoTorch's
+   fantasy models (recommendation 6) they also tie for EIFN at q = 2 and 4. On the lab's LPBF
+   network, with noisy nodes, they matched fantasy models (conditioned with the fitted noise) at
+   q = 2, 4 and 8, at 0.35 to 0.5 times their compute
+   ([C](#c-the-lpbf-network-a-ahead-of-d-and-saas-ahead-of-a-map-gp)). With BoTorch's
    default starts alone, late EIFN batches missed the best region and MC pending points ended 6
    times higher than fantasy models at q = 4. MC pending points need no conditioning and no
    `fantasize()`, which SAAS models lack. BoTorch's own `sample_around_best`, given the observed
@@ -77,7 +80,7 @@ jobs and their analysis).
    `fantasize_network` now conditions exactly. Conditioned exactly, EIFN fantasy models end level
    with MC pending points at q = 2 and 4 and ahead from q = 8 on, by more the larger the batch:
    2.0 times lower final regret at q = 12 and 2.5 times at q = 24, both intervals excluding 0
-   ([B](#b-past-q--8-fantasy-models-lead-at-q--12-and-24)). At q = 8 the lead is smaller than the
+   ([B](#b-past-q--8-fantasy-models-lead-at-q--12-and-24), on Manu). At q = 8 the lead is smaller than the
    second session's 2.1 times: on 48 new seeds, with the test fixed in advance, it was 1.4 times
    and its interval spanned 0 (p = 0.23; [A](#a-the-q--8-lead-on-new-seeds-not-confirmed)). So use
    exactly conditioned fantasy models for EIFN batches of 12 or more, where they cost 0.9 to 1.4
@@ -533,6 +536,103 @@ need configurations. Final regret (geometric mean) and paired log10 regret again
 - The 20-input Manu adds 8 irrelevant inputs to each root node ([`orc/highdim.py`](orc/highdim.py)),
   the usual SAASBO setting. There, the MAP GP is 8 and 16 times worse, while (d) still matches (a).
 
+## The open questions on ORC (third session, 2026-12-15)
+
+A third ORC session took the open questions that this note listed on 2026-12-14, in the order
+Sterling gave them, each against the criterion its question stated. The tables, figures and data
+are in [`orc/RESULTS.md`](orc/RESULTS.md#third-session-2026-12-15-the-open-questions); the
+statistics are as before (paired log10 regret at the budget, 95% bootstrap intervals over seeds,
+sign-flip p-values).
+
+![Paired differences of the third session's comparisons](orc/figures/followup_paired.png)
+
+### A. The q = 8 lead on new seeds: not confirmed
+
+The test, fixed in the issue before any result came in: exact fantasy models against MC pending
+points, both with local starts, EIFN at q = 8, on seeds 48-95 with fresh initial NUTS fits; one
+comparison, confirmed if the 95% interval of the paired log10 difference excludes 0 on the
+positive side. Result: +0.16 [-0.09, +0.41], p = 0.23, the fantasy models better on 25 of 48
+seeds. On new seeds they end 1.4 times lower in geometric mean, not 2.1 times, and the interval
+spans 0. Pooled with the second session's seeds (which prompted the test, so descriptive only),
++0.24 [+0.06, +0.42].
+
+### B. Past q = 8: fantasy models lead at q = 12 and 24
+
+The same two arms at q = 12 and 24, seeds 0-47: +0.29 [+0.08, +0.49] (p = 0.009) and +0.39
+[+0.23, +0.57] (p < 0.001), 2.0 and 2.5 times lower final regret for the fantasy models, both
+significant after Holm's adjustment over the two. The criterion (a lead whose interval excludes 0
+at both) is met. With q = 2, 4 and 8 from the second session, the paired difference rises with q
+(-0.23, +0.21, +0.33, +0.29, +0.39), as Wilson et al. (2018) found for the incremental form of qEI
+against the joint one as the batch grows. The fantasy models' compute is 1.4 times the MC pending
+points' at q = 12 and 0.9 times at q = 24, where the joint qLogEI over 23 pending points becomes
+the dearer acquisition. A control with 4 times the MC samples (256 per configuration) closes
+the gap at q = 12 (level with the fantasy models, -0.09 [-0.28, +0.11]) at 3.3 times their
+compute, but not at q = 24 (+0.34 [+0.17, +0.52]), so the fantasy models are the efficient choice
+for large batches either way.
+
+### C. The LPBF network: (a) ahead of (d), and SAAS ahead of a MAP GP
+
+[`lpbf_problem.py`](lpbf_problem.py) builds the expanded LPBF network of
+[`../bofn_expanded_demo.py`](../bofn_expanded_demo.py), the newest definition of the lab's network in
+the repo, from that file's own synthetic node functions: CALPHAD screening, three powder nodes,
+energy delivery, scan strategy, thermal management, integration and characterization, with 13
+inputs and branching. Its multi-output nodes become lists of single-output SAAS GPs with equal
+`M`, 10 in all, seven levels deep, and every node's observations carry Gaussian noise of 3% of its
+output range. Plain yield strength, the file's objective, was no test (the first EI step reached
+its corner optimum, below the noise), so the objective is yield strength inside the file's own
+process window (keyholing, balling and lack of fusion; 2.2% of the box). 16 initial evaluations
+and 24 more, 48 seeds.
+
+At q = 1, (a) ended 1.6 times lower than (d), -0.20 [-0.32, -0.09] (p = 0.002), and 4.9 times
+lower than a MAP GP, -0.69 [-0.82, -0.56] (p < 0.001), for the best evaluated point, with the same
+signs for the model's recommendation (-0.25 [-0.46, -0.06] and -0.58 [-0.79, -0.39]). On Manu (a)
+and (d) had ended level; on this deeper, noisy network they do not (one reading: the spread
+between draws that (d) drops compounds through more nodes; see the open questions).
+
+In batches, MC pending points ended level with fantasy models (conditioned with the fitted noise)
+or ahead of them: +0.05 [-0.07, +0.18], -0.17 [-0.33, -0.03] and -0.00 [-0.13, +0.14] at q = 2, 4
+and 8 (positive favors the fantasy models; q = 4's interval favors MC pending points, though not
+after Holm's adjustment, p = 0.084), at 0.35 to 0.5 times their compute. Manu's q = 8 lead for the
+fantasy models does not appear. The best noisy observation is a poor pick on this network (6
+times the regret of the truly best evaluated point, for (a)): noise in the melt-pool nodes makes
+points just outside the window look inside it, so report the model's recommendation.
+
+### D. More NUTS draws: (a) and (d) still level on Manu
+
+(a) against (d) at q = 1 with `M = 32` (warmup 256, 256 samples, thinning 8) and `M = 64` (512
+samples), each cell with its own initial fits:
+
+| problem | `M = 8` (first session) | `M = 32` | `M = 64` |
+|---|---|---|---|
+| Manu | -0.00 [-0.34, +0.31] | -0.20 [-0.51, +0.09] | -0.22 [-0.46, +0.03] |
+| 20-input Manu | +0.01 [-0.46, +0.47] (24 seeds) | -0.16 [-0.57, +0.23] | +0.02 [-0.37, +0.43] |
+
+(d = log10 regret (a) - log10 regret (d) at cost 2240, negative favoring (a); 48 seeds unless
+noted; Holm-adjusted p over the four new cells 0.30 or more.)
+
+No interval excludes 0, so the criterion ((a) ahead with an interval excluding 0 would retire
+(d) as the fallback) is not met. Three of the four new cells lean toward (a), and at `M = 64` on
+Manu the first 24 seeds alone gave -0.41 [-0.67, -0.13] before the second 24 brought it back to
+-0.22. With more draws NUTS dominates a run (1,500 s of a 1,650 s run at `M = 32` on Manu), so
+(d) saves 7-13% of the compute.
+
+### E. `sample_around_best` at 48 seeds: level with the local starts or better
+
+MC pending points with `sample_around_best` (σ = 0.025) against the first session's runs with
+local starts, seeds 0-47: -0.31 [-0.62, -0.06] at q = 2 (p = 0.024), -0.27 [-0.54, +0.01] at
+q = 4 (p = 0.064) and +0.01 [-0.23, +0.26] at q = 8 (p = 0.92); after Holm's adjustment over the
+three, p = 0.073, 0.13 and 0.92. Against BoTorch's default starts it ends 4.5 to 16 times lower
+at every q. Eight local-start runs per q, rerun at this session's commit, reproduced the first
+session's regret histories exactly, so the pairing across sessions holds. The criterion as
+written (intervals spanning 0 at every q) is missed only because `sample_around_best` is better
+at q = 2; it is nowhere worse, so it can replace `greedy_batch_local_starts`, at 1.2 to 1.5 times
+its compute.
+
+Extensions, 48 seeds each: at q = 1, where the local starts are the default starts, it ended
+2.1 times lower than them (-0.33 [-0.59, -0.07], p = 0.017); at q = 12 and 24 it ended level with
+the local starts (-0.09 [-0.32, +0.12] and -0.09 [-0.24, +0.06]) and, like them, behind exact
+fantasy models at q = 24.
+
 ## Conditioning on noise-free fantasies: a GPyTorch cache bug
 
 PR 381's first fantasy-model method conditioned each node on noise-free fantasies with the node's
@@ -631,9 +731,11 @@ for every input, are not; the MAP GP ended 8 (EIFN) and 16 (pKGFN) times higher.
 the prior and the NUTS draws; they differ only in whether the draws' spread reaches the acquisition.
 Dropping it made the output 11-13% too narrow on fixed models and moved EI's maximizer in 1 of 3
 fits, but in a loop that refits after every batch and evaluates its picks, it washed out by the
-budget. How the draws are carried mattered less: (b) and (c), better than (d) on every fixed-model
-measure, ended 2.9 and 2 times higher than (a). So fix the prior first and pick (a) or (d) by cost:
-(a) is exact and cheap at `M = 8`; (d) still runs NUTS and saves only acquisition time.
+budget on Manu, with 8, 32 or 64 draws. On the LPBF network, seven noisy levels deep, it did not:
+(a) ended 1.6 times lower (third session, C). How the draws are carried mattered less: (b) and
+(c), better than (d) on every fixed-model measure, ended 2.9 and 2 times higher than (a). So fix
+the prior first, then carry the draws with (a): it is exact and cheap at `M = 8`, while (d) still
+runs NUTS and saves only acquisition time (7-15% of a run in the third session).
 
 **The optimizer's starting points, not the batch method, made the first ORC session's EIFN gap.**
 Both target the same function in expectation (the tower property), so a lasting gap points to the
@@ -748,43 +850,46 @@ cheaper of the two).
 
 ## Open questions
 
-- **Do fantasy models keep gaining past q = 8?** Settled by exact fantasy models against MC pending
-  points, both with local starts, at q = 12 and 24: a lead whose interval excludes 0 at both would
-  make them the EIFN choice for large batches. In the first ORC session, MC pending points'
-  acquisition was already the dearer of the two at those q. Cost: ORC, 48 seeds, an array like
-  `fixed_fantasy.sh` with both arms.
-- **Can BoTorch's `sample_around_best` replace `greedy_batch_local_starts`?** Partly answered. The
-  adapter ([462ea23](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/462ea23c)) makes
-  the option work, and the hosted check
-  ([f165415](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/f1654153),
-  [cb6c219](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/cb6c2198),
-  [2bfa615](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/2bfa6155)) found
-  σ = 0.025 level with the local starts on 12 seeds: -0.37, -0.46 and +0.28 log10 at q = 2, 4 and 8,
-  none significant after Holm, with 0.88-1.06 times their qEI at the same state
-  ([above](#botorchs-sample_around_best-instead-of-the-local-starts-github-runner)). BoTorch's
-  default σ = 1e-3 did worse than σ = 0.025 at q = 2 and 4, and at q = 1 σ = 0.025 ended ahead of
-  the default starts (-0.60 [-1.19, -0.09], 10 seeds). Those runs pair across
-  machines, so ORC, 48 seeds at σ = 0.025 against the first session's local-start runs, would settle
-  it: intervals spanning 0 at every q would let it replace the helper.
-- **Do the results hold on a deeper network with noisy nodes?** Manu has 4 nodes and no observation
-  noise. Settled by repeating (a) against (d) and the MAP GP at q = 1, and MC pending points against
-  exact fantasy models at q = 2, 4 and 8, on a network such as the Alpine2 chain (`K = 6`) of
-  Astudillo and Frazier (2021) with noise added at its nodes (its fantasies then noisy, conditioned
-  with the fitted noise); the same signs as on Manu would carry the recommendations past one
-  problem. Cost: ORC, 48 seeds, with NUTS refits (about 45 s per batch for Manu's 4 nodes) growing
-  with the node count.
-- **Does (d) still tie (a) with more NUTS draws?** The runs used `M = 8` draws per node from short
-  chains, and the spread between draws, all that (d) drops, is better resolved with more. Settled by
-  the q = 1 comparison of (a) and (d) at `M = 32` or 64 on both Manu variants: (a) ahead with an
-  interval excluding 0 would retire (d) as the fallback. Cost: ORC, 24-48 seeds, the costliest item,
-  since NUTS time grows with the draws and (a)'s acquisition with `M` (2.3-15.4 s and 1.5-7.0 GB per
-  pass at `M = 64` for 2-6 nodes).
-- **Does the q = 8 lead survive a correction for multiple comparisons?** Answered in
-  [5fa0d63](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/5fa0d632): no. Holm's
-  adjustment of the second session's nine comparisons gives it p = 0.13 (raw 0.015;
-  [above](#correcting-for-the-nine-comparisons)). A rerun of only that comparison on 48 new seeds,
-  with the test fixed in advance, would still settle whether the lead is real (ORC, two arms at
-  q = 8, plus the new seeds' initial NUTS fits).
+Answered by the third ORC session (2026-12-15; [above](#the-open-questions-on-orc-third-session-2026-12-15)):
+
+- **Does the q = 8 lead of exact fantasy models hold on new seeds?** Not as large as it first
+  looked: +0.16 [-0.09, +0.41] on seeds 48-95 with the test fixed in advance, so not confirmed.
+- **Do fantasy models keep gaining past q = 8?** Yes: 2.0 and 2.5 times lower final regret at
+  q = 12 and 24, both intervals excluding 0, which makes them the EIFN choice for large batches.
+- **Do the results hold on a deeper network with noisy nodes?** Mostly. On the lab's LPBF
+  network (10 noisy nodes, synthetic functions) the SAAS prior beat a MAP GP (4.9 times) and MC
+  pending points matched fantasy models at q = 2, 4 and 8 for less compute, as on Manu; (a) beat
+  (d), which on Manu had tied, so the network's depth and noise strengthen recommendation 1.
+  Batches past 8 and pKGFN were not run there.
+- **Does (d) still tie (a) with more NUTS draws?** No interval excludes 0 at `M = 32` or 64 on either Manu variant
+  (48 seeds each), so D alone does not retire (d). But (a) ended ahead on the LPBF network (C),
+  and (d) saves only 7-15% of a run's compute, so it is now a fallback only where (a)'s
+  acquisition limits a run.
+- **Can `sample_around_best` replace `greedy_batch_local_starts`?** Yes: at 48 seeds it is better
+  at q = 1 and 2 and level at q = 4 to 24, at 1.2 to 1.5 times the compute.
+
+Still open:
+
+- **pKGFN on the lab's network.** The third session ran EIFN only there, since the port's pKGFN
+  is written for Manu. A pKGFN for the LPBF network needs evaluation groups that return several
+  outputs from one experiment (CALPHAD gives phase fraction and solidification range; a single
+  track gives melt-pool width and depth), candidate inputs for the downstream nodes built only
+  from parent outputs observed together (one composition's CALPHAD result, one powder, one build),
+  the atomization cost ($200 a composition in the demo file) shared by the three powder
+  measurements, and the window inside the knowledge gradient's inner maximum. Settled by pKGFN
+  against EIFN at equal cost on the LPBF network (48 seeds, the file's costs): whether partial
+  evaluations pay off when the cheapest node ($1 CALPHAD) is upstream of everything, as the demo
+  file's staged screening assumes. Cost: a new implementation, then an ORC array like C's.
+- **Why does (a) pull ahead of (d) on the LPBF network but not on Manu at `M = 8`?** Depth and
+  noise both differ. Settled by step 2's fixed-model comparison on the LPBF network (how much
+  narrower (d)'s final output is than (a)'s, against 11-13% on Manu), and by (a) against (d) at
+  q = 1 on the same network without noise: a gap that persists without noise would point to
+  depth. Cost: hosted for step 2; ORC, 48 seeds, for the noiseless runs.
+- **Why do MC pending points stay behind at q = 24 with 4 times the samples?** At q = 12 the
+  256-sample runs caught up with the fantasy models; at q = 24 they did not. Settled by the
+  first session's same-state check at q = 24 (the qEI of both methods' first batch under one
+  model, with 64, 256 and 1024 samples). Low priority: the fantasy models are the cheaper choice
+  there anyway.
 
 ## Reproducing
 

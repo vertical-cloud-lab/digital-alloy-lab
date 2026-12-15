@@ -1,5 +1,20 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Update (2026-12-15, the third ORC session).** A third session took the open questions of
+> [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md), each against the criterion its question stated
+> ([Third session](#third-session-2026-12-15-the-open-questions)). (A) The q = 8 lead of exact
+> fantasy models was not confirmed on 48 new seeds with the test fixed in advance (+0.16 [-0.09,
+> +0.41]). (B) Past q = 8 it grows: 2.0 and 2.5 times lower final regret at q = 12 and 24, both
+> intervals excluding 0; at q = 12, MC pending points catch up with 4 times the MC samples, at 3.3
+> times the fantasy models' compute. (C) On the lab's LPBF network (10 noisy SAAS nodes, synthetic
+> functions from `bofn_expanded_demo.py`), (a) ended 1.6 times lower than (d) and 4.9 times lower
+> than a MAP GP at q = 1, and at q = 2, 4 and 8 MC pending points ended level with fantasy models
+> at 0.35-0.5 times their compute. (D) With 32 and 64 NUTS draws, (a) and (d) stay level on Manu
+> (three of four cells leaning toward (a), none significantly). (E) BoTorch's `sample_around_best` did as
+> well as the local starts or better at every q from 1 to 24. This revises two points of
+> [What this means for Xavier](#what-this-means-for-xavier): (d) is a fallback only where (a)'s
+> acquisition limits a run, and exact fantasy models are the choice for EIFN batches of 12 or more.
+
 > **Update (2026-12-13, the second ORC session).** [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md) is
 > the single summary of issue 343 and links here for detail. The EIFN fantasy method compared in
 > the first run's tables conditions noise-free fantasies with each node's fitted noise. That is
@@ -520,6 +535,254 @@ batch, the greedy batch against a joint optimization of all q points.
   comes from the non-convex inner optimization, which the bound does not cover, not from greedy
   selection.
 
+## Third session (2026-12-15): the open questions
+
+The third ORC session took the open questions that `../MCMC_DIMENSION.md` listed on 2026-12-14,
+in the order Sterling gave them: A, confirm the q = 8 lead of exact fantasy models on new seeds
+with the test fixed in advance; B, the same two arms past q = 8; C, a network like the lab's,
+with synthetic functions and noisy nodes; D, (a) against (d) with more NUTS draws; and E,
+BoTorch's `sample_around_best` at 48 seeds. Time allowed four extensions: `sample_around_best`
+at q = 1 and at q = 12 and 24, MC pending points with 4 times the MC samples at q = 12 and 24 (a
+control for B), and 48 seeds instead of 24 at `M = 64` (D). Every job ran from a snapshot of PR
+381's head (`c690d05`; C from `c0747d5`, which adds the LPBF problem) on ORC's `zen3` nodes (AMD
+EPYC 7763), one core per run. The driver is [`followup.sh`](followup.sh), the analysis
+[`followup_analyze.py`](followup_analyze.py), the tables
+[`results_followup/tables.md`](results_followup/tables.md), and the data
+[`results_followup/`](results_followup/) (fetched by [`fetch_followup.sh`](fetch_followup.sh)).
+The statistics are those of the earlier sessions: paired per-seed differences of log10 regret at
+the budget, 95% percentile bootstrap intervals over seeds (2,000 resamples), and two-sided
+sign-flip p-values (10^6 sign vectors, `mcmc_holm.sign_flip_p`). Each item's criterion is the one
+its open question stated.
+
+| item | the open question and its criterion | result (paired log10 regret, 95% interval) | against the criterion |
+|---|---|---|---|
+| A | Does exact fantasy models' q = 8 lead hold on new seeds? Confirmed if the interval excludes 0 on the positive side (test fixed in advance) | +0.16 [-0.09, +0.41], p = 0.23, seeds 48-95 | not confirmed |
+| B | Do fantasy models keep gaining past q = 8? A lead whose interval excludes 0 at both q = 12 and 24 | +0.29 [+0.08, +0.49] at q = 12, +0.39 [+0.23, +0.57] at q = 24 | met |
+| C | Do the results hold on a deeper network with noisy nodes? The same signs as on Manu | q = 1: (a) - (d) -0.20 [-0.32, -0.09], (a) - MAP -0.69 [-0.82, -0.56]; q = 2, 4, 8: MC pending - fantasy +0.05 [-0.07, +0.18], -0.17 [-0.33, -0.03], -0.00 [-0.13, +0.14] | mostly: SAAS and MC pending points as on Manu, (a) now ahead of (d) |
+| D | Does (d) still tie (a) with more NUTS draws? (a) ahead with an interval excluding 0 would retire (d) | -0.20, -0.22 (Manu, `M` = 32, 64); -0.16, +0.02 (20-input Manu); no interval excludes 0 | not met |
+| E | Can `sample_around_best` replace the local starts? Intervals spanning 0 at every q | -0.31 [-0.62, -0.06], -0.27 [-0.54, +0.01], +0.01 [-0.23, +0.26] at q = 2, 4, 8 | missed only by being better at q = 2: it can replace them |
+
+![Paired differences of the third session's comparisons](figures/followup_paired.png)
+
+### A. The q = 8 lead on new seeds: not confirmed
+
+The test was fixed in the issue comment before any result came in: EIFN at q = 8, local starts in
+both arms, seeds 48-95 with fresh initial NUTS fits (`M = 8`); per seed, d = log10 regret (MC
+pending points) - log10 regret (exact fantasy models) of the best observed point at cost 2240,
+floored at 1e-6; a 95% percentile bootstrap interval of the mean and a two-sided sign-flip p-value;
+one comparison, no adjustment; confirmed if the interval excludes 0 on the positive side.
+
+| seeds | mean d [95% interval] | p | median d | fantasy better / pending better | final regret, pending / fantasy (geometric mean) | compute, pending / fantasy (median s) |
+|---|---|---|---|---|---|---|
+| 48-95 (the test) | +0.16 [-0.09, +0.41] | 0.23 | +0.03 | 25 / 23 | 4.6e-4 / 3.2e-4 | 352 / 522 |
+| 0-47 (second session) | +0.33 [+0.08, +0.59] | 0.015 | | 29 / 19 | 4.9e-4 / 2.3e-4 | 295 / 549 |
+| all 96 (descriptive) | +0.24 [+0.06, +0.42] | 0.010 | | 54 / 42 | | |
+
+**Not confirmed.** On new seeds the exact fantasy models end 1.4x lower in geometric mean, not
+2.1x, and the interval spans 0; half the seeds go each way (median +0.03). Pooled with the
+second session's seeds the lead is 1.7x and its interval excludes 0, but that pool includes the
+seeds that prompted the test, so it is descriptive only. A lead at q = 8 smaller than the second
+session suggested, at 1.5x the compute, is what the data support; B shows it growing with q.
+
+### B. Past q = 8: fantasy models lead at q = 12 and 24
+
+The same two arms at q = 12 and 24 on seeds 0-47 (the first session's initial fits), with the same
+budget, so two batches at q = 12 and a single batch of 24 at q = 24.
+
+| q | mean d [95% interval] | p (Holm over the two) | fantasy better / pending better (ties) | final regret, pending / fantasy | compute, pending / fantasy (median s) |
+|---|---|---|---|---|---|
+| 2 (second session) | -0.23 [-0.59, +0.12] | 0.21 | 21 / 27 | 1.8e-5 / 3.1e-5 | 498 / 659 |
+| 4 (second session) | +0.21 [-0.06, +0.51] | 0.14 | 28 / 20 | 4.8e-5 / 3.0e-5 | 340 / 555 |
+| 8 (second session) | +0.33 [+0.08, +0.59] | 0.015 | 29 / 19 | 4.9e-4 / 2.3e-4 | 295 / 549 |
+| 12 | +0.29 [+0.08, +0.49] | 0.009 (0.009) | 27 / 21 | 2.6e-3 / 1.3e-3 | 463 / 668 |
+| 24 | +0.39 [+0.23, +0.57] | < 0.001 (< 0.001) | 37 / 10 (1) | 7.0e-2 / 2.8e-2 | 881 / 807 |
+
+**The criterion is met:** the lead's interval excludes 0 at both q = 12 and 24 (2.0x and 2.5x
+lower final regret), and survives Holm's adjustment over the two. Across q the mean difference
+rises from -0.23 at q = 2 to +0.39 at q = 24, so the larger the batch, the more the fantasy
+models' exact conditioning on the earlier points of the batch is worth. At q = 24 the MC pending
+points' joint qLogEI over 23 pending points becomes the dearer acquisition (1.09x the fantasy
+models' compute, against 0.5-0.8x at q = 2-12).
+
+**Control: four times the MC samples.** The MC pending points again, with 256 MC samples per
+configuration instead of 64 (`pending_local_mc256`), seeds 0-47; d = log10 regret (256 samples) -
+log10 regret (other), negative favoring the 256-sample runs:
+
+| q | against 64 samples | against exact fantasy models | compute, 256 samples / 64 samples / fantasy (median s) |
+|---|---|---|---|
+| 12 | -0.38 [-0.58, -0.18], p < 0.001 | -0.09 [-0.28, +0.11], p = 0.37 | 2193 / 463 / 668 |
+| 24 | -0.05 [-0.21, +0.11], p = 0.59 | +0.34 [+0.17, +0.52], p < 0.001 | 3790 / 881 / 807 |
+
+At q = 12 the extra samples close the gap: the MC pending points end 2.4 times lower than with 64
+samples and level with the fantasy models, so the deficit there was the sample-average error of
+a joint qLogEI over 12 points, which the fantasy models avoid by scoring one point at a time on
+conditioned networks. They get there at 0.3 times the compute. At q = 24 the extra samples change
+nothing and the fantasy models stay 2.2 times ahead, at 0.2 times the compute.
+
+### C. The lab's LPBF network, with synthetic node functions and noisy nodes
+
+**The network.** [`../lpbf_problem.py`](../lpbf_problem.py) builds the expanded LPBF DAG of
+[`../../bofn_expanded_demo.py`](../../bofn_expanded_demo.py) (v2, after Edison review 98edd2c3),
+the newest definition of the lab's network in the repo, from that file's own node functions.
+Its nine nodes become 10 single-output SAAS GPs, each multi-output node a list of single-output
+GPs with the same inputs and the same `M = 8`:
+
+| file's node | inputs (active; parents) | GP nodes here | noise sd (3% of the output range) |
+|---|---|---|---|
+| 0 CALPHAD screening | composition (3) | 0 phase fraction, 1 solidification range | 0.0300, 0.0210 |
+| 1a powder PSD | atomization (2); phase fraction, solidification range | 2 D50 | 0.0087 |
+| 1b powder flowability | atomization (2); phase fraction | none (feeds nothing in v2) | |
+| 1c powder density | atomization (2); phase fraction | 3 apparent density | 0.0130 |
+| 2a energy delivery | power, speed, spot size; D50, apparent density | 4 melt-pool width, 5 depth | 0.0227, 0.0245 |
+| 2b scan strategy | hatch, rotation, contour; width, depth | 6 layer quality | 0.0165 |
+| 2c thermal management | preheat, dwell; layer quality, depth | 7 residual stress | 0.0070 |
+| 2d integration | depth, layer quality, residual stress | 8 part density | 0.0100 |
+| 3 characterization | part density | 9 yield strength (elongation feeds nothing) | 0.0051 |
+
+- **Inputs:** the file's decision vector, 13 entries in `[0, 1]` (composition 3, atomization 2,
+  and 8 LPBF parameters). The file's docstring says d = 14 "plus 1 passthrough", but its vector
+  and functions take 13, and no 14th is defined.
+- **Depth and branching:** seven levels from the inputs to yield strength; phase fraction feeds
+  both powder nodes, melt-pool depth feeds scan, thermal management and integration, and layer
+  quality feeds thermal management and integration.
+- **Noise:** measurement noise at every node, sd 3% of that node's output range over 2^14 Sobol
+  points (table). True values propagate unchanged; each node's observation is its true value plus
+  noise, so a child's training inputs are its parents' noisy observations. The noise of an
+  evaluation is a fixed function of the point, so every method sees the same initial data.
+- **Objective: yield strength inside the file's process window.** With plain yield strength,
+  which the file's visualization labels its objective, every node function is a monotone sigmoid
+  in the LPBF parameters, and the maximum sits at a corner of the box. In a smoke test the first
+  EI step reached it: regret 7.7e-3 after the 16 initial points, 3.4e-5 after one more
+  evaluation, under the 5.1e-3 noise on yield strength, so no two methods could be told apart.
+  That corner keyholes (melt-pool depth / width 1.0), and the file defines the LPBF process
+  window that rules it out: keyholing (depth / width at most 0.8), balling (pi w / l at least 1,
+  with l = 2w + 0.3) and lack of fusion ((h / w)^2 + (l_t / d)^2 at most 1, with l_t = 0.3), which
+  `bofn_expanded_visualize.py` draws over its power-speed map. So the objective is yield strength
+  minus the total violation of the three constraints (an exact L1 penalty, weight 1): yield
+  strength inside the window (2.2% of the box), lower outside. Its maximum, 0.7282, is on the
+  keyholing boundary at an interior power and composition. The optimizer applies the window to
+  the network's samples of the width and depth nodes and the hatch input (`orc/lpbf.py`), since
+  the constraints are known functions of modeled outputs. A 12-seed control keeps plain yield
+  strength.
+- **Runs:** 16 initial Sobol evaluations (for 13 inputs) and 24 more, 48 seeds, every method of a
+  seed from the same initial NUTS fit. The EI incumbent is the best plug-in posterior mean of the
+  objective at the observed points (the largest noisy observation is biased upward). Regret is
+  measured on the noiseless network: the best evaluated point (`regret_best_observed`, the metric
+  of the Manu analyses) and the posterior-mean recommendation over a fixed 1024-point Sobol set
+  and the evaluated points (`regret_recommended`). Fantasy models are conditioned with the fitted
+  noise, the right model for noisy observations, from noise-free fantasies (which understates the
+  fantasies' spread by about 1-2% here).
+
+**q = 1: (a) ahead of (d), and SAAS far ahead of a MAP GP.** d = log10 regret (first) - log10
+regret (second) at 40 evaluations; negative favors the first. Holm's adjustment is over (a) - (d)
+and (a) - MAP, per metric.
+
+| comparison | best evaluated point: mean d [95% interval] | p (Holm) | first better / second better | recommendation: mean d [95% interval] | p (Holm) |
+|---|---|---|---|---|---|
+| (a) - (d) | -0.20 [-0.32, -0.09] | 0.002 (0.002) | 33 / 15 | -0.25 [-0.46, -0.06] | 0.018 (0.018) |
+| (a) - MAP GP | -0.69 [-0.82, -0.56] | < 0.001 (< 0.001) | 44 / 4 | -0.58 [-0.79, -0.39] | < 0.001 (< 0.001) |
+| (d) - MAP GP | -0.50 [-0.61, -0.37] | < 0.001 | 42 / 6 | -0.33 [-0.48, -0.18] | < 0.001 |
+
+Final regret (geometric mean over the 48 seeds): best evaluated point 2.0e-3 for (a), 3.1e-3 for
+(d) and 9.8e-3 for the MAP GP; recommendation 4.7e-3, 8.3e-3 and 1.8e-2. Median compute after the
+initial fit: (a) 1,844 s of NUTS and 538 s of acquisition, (d) 1,883 s and 125 s, the MAP GP 13 s
+and 143 s. Of the 40 evaluated points, a median of 4 lie inside the window for (a), 3 for (d)
+and 1 for the MAP GP (the initial 16 hold 0.35 on average).
+
+Unlike Manu, where (a) and (d) ended level at `M = 8`, here (a) ends 1.6 times lower on both
+metrics, and (d) saves only 15% of a run's compute, since NUTS dominates. The network is deeper
+(seven levels from the inputs to yield strength, against three on Manu) and noisy, so the spread
+between the draws, which (d) drops, has more nodes to compound through; on Manu's fixed models
+(d) already made the final output 11-13% too narrow. The MAP GP's priors suit these nodes less
+well than SAAS, as on the 20-input Manu (8 times higher there, 4.9 times here).
+
+The evaluated point with the largest noisy observation is a poor choice on this network: its true
+regret is 1.2e-2 for (a) (geometric mean), 6 times the best evaluated point's and 2.6 times the
+recommendation's, because noise in the width and depth nodes makes points just outside the window
+look inside it. A lab campaign should report the model's recommendation, not the best
+measurement.
+
+**q = 2, 4 and 8: MC pending points level with fantasy models, at 0.35-0.5 times their
+compute.** Both with local starts; the fantasy models conditioned with each node's fitted noise.
+d = log10 regret (MC pending points) - log10 regret (fantasy models) at 40 evaluations; positive
+favors the fantasy models; Holm's adjustment over the three q, per metric.
+
+| q | best evaluated point: mean d [95% interval] | p (Holm) | fantasy better / pending better (ties) | recommendation: mean d [95% interval] | p (Holm) | final regret (best evaluated), pending / fantasy | compute, pending / fantasy (median s) |
+|---|---|---|---|---|---|---|---|
+| 2 | +0.05 [-0.07, +0.18] | 0.43 (0.85) | 22 / 24 (2) | -0.03 [-0.17, +0.12] | 0.72 (1) | 2.3e-3 / 2.1e-3 | 2808 / 5693 |
+| 4 | -0.17 [-0.33, -0.03] | 0.028 (0.084) | 18 / 28 (2) | -0.18 [-0.35, -0.04] | 0.030 (0.089) | 2.0e-3 / 2.9e-3 | 2519 / 6645 |
+| 8 | -0.00 [-0.13, +0.14] | 0.96 (0.96) | 23 / 24 (1) | -0.01 [-0.19, +0.16] | 0.94 (1) | 2.9e-3 / 2.9e-3 | 2655 / 7308 |
+
+On Manu, exact fantasy models were level with MC pending points at q = 2 and 4 and ahead at
+q = 8 (a lead A did not confirm). Here no q favors the fantasy models, and q = 4 leans the other
+way, though not after Holm's adjustment. They cost 2.0-2.8 times the compute: on this network
+every fantasy conditions all 10 nodes of every configuration. Batching itself costs little here:
+(a) at q = 1 ended at 2.0e-3 (best evaluated point), against 2.0e-3 to 2.9e-3 for the batches.
+
+**Control: plain yield strength** ((a) at q = 1, 12 seeds, the same settings without the window):
+median regret 7.4e-3 after the 16 initial points, 1.1e-4 after one EI evaluation (8 of 12 seeds
+below 2e-4) and 2.3e-5 at the end, all below the 5.1e-3 noise on yield strength. The first EI
+step finds the corner, as the smoke test did, so without the window the network could not tell
+methods apart.
+
+![The LPBF network: regret against evaluations](figures/followup_lpbf.png)
+
+### D. (a) against (d) with more NUTS draws
+
+EIFN at q = 1 with BoTorch's default starts, as the first session's `M = 8` runs, with longer
+chains: warmup 256 and 256 samples (`M = 32`) or 512 (`M = 64`), thinning 8 (the `M = 8` runs:
+warmup 128, 64 samples). Every seed and `M` has its own initial NUTS fit, shared by both arms.
+d = log10 regret (a) - log10 regret (d) at cost 2240; negative favors (a), the aligned draws,
+over (d), one GP per node from the median of the same draws.
+
+| problem | M | seeds | mean d [95% interval] | p (Holm over the four new cells) | (a) better / (d) better | final regret, (a) / (d) (geometric mean) | compute, (a) / (d) (median s) |
+|---|---|---|---|---|---|---|---|
+| Manu | 8 (first session) | 48 | -0.00 [-0.34, +0.31] | 0.98 | 21 / 27 | 2.9e-5 / 2.9e-5 | 921 / 887 |
+| Manu | 32 | 48 | -0.20 [-0.51, +0.09] | 0.21 (0.62) | 28 / 20 | 3.1e-5 / 4.8e-5 | 1645 / 1510 |
+| Manu | 64 | 48 | -0.22 [-0.46, +0.03] | 0.075 (0.30) | 31 / 17 | 3.5e-5 / 5.9e-5 | 2308 / 2068 |
+| 20-input Manu | 8 (first session) | 24 | +0.01 [-0.46, +0.47] | 0.96 | 10 / 14 | 6.9e-4 / 6.7e-4 | 1035 / 995 |
+| 20-input Manu | 32 | 48 | -0.16 [-0.57, +0.23] | 0.44 (0.87) | 28 / 20 | 6.0e-4 / 8.6e-4 | 2394 / 2231 |
+| 20-input Manu | 64 | 48 | +0.02 [-0.37, +0.43] | 0.91 (0.91) | 25 / 23 | 5.3e-4 / 5.0e-4 | 3250 / 2826 |
+
+**Against the criterion** ((a) ahead with an interval excluding 0 would retire (d) as the
+fallback): not met in any cell. Three of the four new cells lean toward (a), by up to 1.7 times
+in geometric mean, and at `M = 64` on Manu the first 24 seeds alone gave -0.41 [-0.67, -0.13]
+(p = 0.008), which seeds 24-47, added because time allowed, brought back to -0.22 [-0.46, +0.03].
+So D does not retire (d); the case against it is C, on a deeper, noisy network.
+
+With more draws the chains dominate the compute: at `M = 32` on Manu a run spends a median 1,500 s
+in NUTS, against 141 s in (a)'s acquisitions and 13 s in (d)'s, so (d) saves 7-13% of a run across
+the four cells (15% on the LPBF network).
+
+### E. `sample_around_best` at 48 seeds: level with the local starts or better
+
+MC pending points with BoTorch's `sample_around_best` at every greedy step (σ = 0.025, the
+setting the hosted check recommended, through `NetworkQLogEI`'s `X_baseline`), on seeds 0-47 and
+the first session's initial fits, paired with that session's runs with local starts
+(`greedy_batch_local_starts`) and with BoTorch's default starts. Eight local-start runs per q,
+rerun at this session's commit, reproduced the first session's regret histories exactly and its
+points to 1e-6, so the pairing across sessions holds. d = log10 regret (`sample_around_best`) -
+log10 regret (other) at cost 2240; negative favors `sample_around_best`.
+
+| q | vs. local starts | p (Holm over q = 2, 4, 8) | sab better / local better | vs. default starts | p | final regret: sab / local / default | compute, sab / local (median s) |
+|---|---|---|---|---|---|---|---|
+| 2 | -0.31 [-0.62, -0.06] | 0.024 (0.073) | 30 / 18 | -1.09 [-1.44, -0.75] | < 0.001 | 8.8e-6 / 1.8e-5 / 1.1e-4 | 590 / 498 |
+| 4 | -0.27 [-0.54, +0.01] | 0.064 (0.13) | 28 / 20 | -1.21 [-1.47, -0.95] | < 0.001 | 2.6e-5 / 4.8e-5 / 4.2e-4 | 449 / 340 |
+| 8 | +0.01 [-0.23, +0.26] | 0.92 (0.92) | 21 / 27 | -0.65 [-0.96, -0.33] | < 0.001 | 5.1e-4 / 4.9e-4 / 2.3e-3 | 457 / 295 |
+
+**Against the criterion** (intervals spanning 0 at every q would let it replace the helper): missed
+as written, but only because `sample_around_best` is better at q = 2; no interval excludes 0
+against it, so it can replace `greedy_batch_local_starts`, at 1.2 to 1.5 times its compute.
+
+**Extensions.** At q = 1, where the local starts are BoTorch's default starts (they only change
+the later greedy steps), `sample_around_best` ended 2.1 times lower than the default starts:
+-0.33 [-0.59, -0.07], p = 0.017, 48 seeds (the hosted check had -0.60 [-1.19, -0.09] on 10). At
+q = 12 and 24, beside B's arms on the same seeds and fits, it ended level with the local starts
+(-0.09 [-0.32, +0.12] and -0.09 [-0.24, +0.06]) and, like them, behind the exact fantasy models
+at q = 24 (+0.30 [+0.15, +0.47], p < 0.001; at q = 12, +0.20 [-0.04, +0.44]). Two different
+ways of starting the optimizer end at the same place there, behind the fantasy models, so at
+large q the gap is not about where the optimizer starts.
+
 ## Caveats
 
 - **One benchmark in the first two sessions.** Manu has 4 nodes, 4 inputs (20 in the SAASBO
@@ -660,10 +923,50 @@ Slurm jobs, all on `m12` (`zen3`), no QOS, each task with its `PROVENANCE.json`:
 | 16340055 | second session (2026-12-13): EIFN fantasy models conditioned exactly, local starts, q = 2, 4, 8, seeds 0-47 (`results_fixed_fantasy/`) | d145a879 |
 | 16340056, 16340057 | second session: reproduction controls, seeds 0-7: MC pending points, and fantasy models with the fitted noise (`--fantasy-noise fitted`), local starts, q = 2, 4, 8 | d145a879 |
 
+Third session (2026-12-15):
+
+| file | what it does |
+|---|---|
+| [`../lpbf_problem.py`](../lpbf_problem.py), [`../test_lpbf_problem.py`](../test_lpbf_problem.py) | the lab's LPBF network (`bofn_expanded_demo.py`, v2) as a noisy BOFN problem, its process-window objective and its optimum; and its tests |
+| [`lpbf.py`](lpbf.py) | installs the LPBF problem in `mcmc_batch` (`step3.py --problem lpbf`): the window inside the acquisitions, the plug-in incumbent and recommendation, and the regret on the noiseless network |
+| [`followup.sh`](followup.sh) | the session's driver on the login node: stages the inputs, submits A-E and the extensions, writes the initial-fit jobs' provenance |
+| [`fetch_followup.sh`](fetch_followup.sh) | brings `out/` and `env/` back into [`results_followup/`](results_followup/), checks every sha256, scrubs and gates, writes `MANIFEST.csv` |
+| [`followup_analyze.py`](followup_analyze.py) | the tables ([`results_followup/tables.md`](results_followup/tables.md), `summary.json`) and the two figures |
+
+```bash
+# on ORC, in the session folder, after orc.sh setup and orc.sh code for both snapshots
+RUN=$PWD bash followup.sh stage c690d05fdd454a7111d229791008c39356c76af5
+RUN=$PWD bash followup.sh submit-abde c690d05fdd454a7111d229791008c39356c76af5   # also submit-e1, -e2, -b2, -d64b
+RUN=$PWD bash followup.sh submit-c c0747d50c6ef6431494e679405df97712f773acc   # C, from the snapshot with the LPBF problem
+RUN=$PWD bash followup.sh init-provenance c690d05fdd454a7111d229791008c39356c76af5
+# on a machine with `ssh orc`, from the repo root
+RUN_REMOTE=dal_hpc/runs/343-49462606388 bash benchmarks/partial_kgfn/orc/fetch_followup.sh
+python -m benchmarks.partial_kgfn.orc.followup_analyze
+python -m pytest benchmarks/partial_kgfn/test_lpbf_problem.py
+```
+
+Slurm jobs of the third session (2026-12-15), all on `m12` (`zen3`), no QOS; the run jobs write a
+`PROVENANCE.json` per task, and `followup.sh init-provenance` wrote one per initial-fit job from
+`sacct`:
+
+| job | what | code |
+|---|---|---|
+| 16423106-16423109 | A: initial designs and NUTS fits, seeds 48-95 | c690d05f |
+| 16423110 | A: EIFN q = 8, MC pending points and exact fantasy models, local starts, seeds 48-95 | c690d05f |
+| 16423111 | B: the same two arms at q = 12 and 24, seeds 0-47 | c690d05f |
+| 16423128, 16423129 | E: `sample_around_best` (σ = 0.025) at q = 2, 4, 8, seeds 0-47; its control, local starts rerun, seeds 0-7 | c690d05f |
+| 16423130-33, 16423135-38, 16423140, 16423161, 16423163-64, 16425609-10, 16425612-13 | D: initial fits at `M = 32` and 64, Manu and the 20-input Manu | c690d05f |
+| 16423134, 16423139, 16423162, 16423165, 16425611, 16425614 | D: (a) and (d) at q = 1 (`M = 64`: seeds 0-23, then 24-47) | c690d05f |
+| 16424326-29, 16424333 | C: initial fits on the LPBF network, with the window (48 seeds) and without (12) | c0747d50 |
+| 16424331, 16424332, 16424334 | C: (a), (d) and MAP at q = 1; MC pending points and fantasy models at q = 2, 4, 8; the control without the window | c0747d50 |
+| 16424684, 16424946 | E extensions: q = 1; q = 12 and 24 | c690d05f |
+| 16425169 | B control: MC pending points with 256 MC samples, q = 12 and 24 | c690d05f |
+
 Every job ran from a snapshot of `benchmarks/` at a pushed commit of this branch
 (`git archive`, unpacked on ORC with the commit in a `COMMIT` file), so later commits never
 changed a queued job. The environment lock (`env/pip_freeze.txt`, `env/module_list.txt`) is in
-[`results/env/`](results/env/); see "Compute" above.
+[`results/env/`](results/env/) (the third session's, identical, in
+[`results_followup/env/`](results_followup/env/)); see "Compute" above.
 
 ## Data
 
@@ -748,15 +1051,49 @@ lock, `env/req_from_first_run.txt`), the code snapshot `code/d145a8798b60/` and 
 `pack.tgz` and `sums.txt` (the transfer), and `run1_missing.txt` and `run1_missing.tgz` (the
 transfer of the first run's 3242 logs and Slurm output files).
 
+### Third session (2026-12-15)
+
+Every file the third session wrote under `out/` and `env/` in its ORC folder has a copy with a
+matching sha256 on this branch: under [`results_followup/`](results_followup/), or, for the
+initial fits that B and E read from the earlier sessions and the `optimum.json` files the jobs
+read, the committed files they were copied from (`MANIFEST.csv` checks them against those). [`fetch_followup.sh`](fetch_followup.sh)
+checked every sum after the transfer, scrubbed the logs of tasks still running when it ran (each
+job scrubs its own at the end), and checked that no file names the ORC user or is dropped by
+`.gitignore`. Per folder ([`data_table.py`](data_table.py) `results_followup`):
+
+| folder on ORC (`~/dal_hpc/runs/343-49462606388/`) | files | size | sha256 digest (first 16 hex) | copies |
+|---|---|---|---|---|
+| `env` | 2 | 0.00 MB | `ae1f03fdaaf36de1` | ORC; repo (this branch) |
+| `out` | 1 | 0.00 MB | `732612159193c5e5` | ORC; repo (this branch) |
+| `out/a_q8` | 341 | 0.93 MB | `17531a7caac88ec5` | ORC; repo (this branch) |
+| `out/b_qlarge` | 961 | 3.21 MB | `e7598df610aea3ac` | ORC; repo (this branch) |
+| `out/c_lpbf` | 1061 | 7.23 MB | `e8ac2d384014ecbe` | ORC; repo (this branch) |
+| `out/c_lpbf_nowin` | 62 | 0.39 MB | `655e329597b839d4` | ORC; repo (this branch) |
+| `out/d_m32` | 341 | 1.83 MB | `5a85da5b743476ab` | ORC; repo (this branch) |
+| `out/d_m32_hd8` | 341 | 2.74 MB | `cd88b1561b69d043` | ORC; repo (this branch) |
+| `out/d_m64` | 341 | 2.42 MB | `41e753cce8c6f5bd` | ORC; repo (this branch) |
+| `out/d_m64_hd8` | 341 | 3.80 MB | `0b00207e351b921c` | ORC; repo (this branch) |
+| `out/e_sab` | 585 | 2.05 MB | `a4459135505f24e0` | ORC; repo (this branch) |
+| `out/slurm` | 621 | 0.02 MB | `ee6c68ad4e4baafd` | ORC; repo (this branch) |
+| **total** | 4998 | 24.6 MB | `MANIFEST.csv` sha256 `799c61c670a4d9ac` (1.28 MB) | 0 files only on ORC |
+
+Only on ORC, and not needed to reuse the results: `venv/` (1.2 GB, built from the first run's
+lock; its `pip freeze` is identical), the code snapshots `code/c690d05fdd45/` and
+`code/c0747d50c6ef/` and their tarballs `code.tar` and `code2.tar` (`git archive` of c690d05 and
+c0747d50), `x/` (`code.tar` unpacked on the login node), `followup.sh` (the committed driver),
+and `pack.tgz` and `sums.txt` (the last transfer).
+
 ### Zenodo
 
 [`zenodo/`](zenodo/) is ready for `.github/workflows/orc-data.yml` (`path:
-benchmarks/partial_kgfn/orc/zenodo`, `mode: publish`). `BUNDLES` lists three tars, each one
+benchmarks/partial_kgfn/orc/zenodo`, `mode: publish`). `BUNDLES` lists four tars, each one
 folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6998 files),
-`results_fixed_fantasy/` (the second session, 518 files) and the hosted runs'
-`../results/mcmc_batch/` (147 files). `MANIFEST.csv` gives each tar's sha256 (built twice, from a
-clean worktree and from a working tree, with identical bytes); `REVIEW.json` is the check against
-byu-vcl `transcripts-archive/REVIEW.md`, tied to that `MANIFEST.csv`; `.zenodo.json` gives the
+`results_fixed_fantasy/` (the second session, 518 files), the hosted runs'
+`../results/mcmc_batch/` (419 files, with the hosted `sample_around_best` check since
+2026-12-15) and `results_followup/` (the third session, 4898 files, added 2026-12-15).
+`MANIFEST.csv` gives each tar's sha256 (built twice, from a clean worktree and from a working
+tree, with identical bytes); `REVIEW.json` is the check against byu-vcl
+`transcripts-archive/REVIEW.md`, tied to that `MANIFEST.csv`; `.zenodo.json` gives the
 description, the creators and links to issue 343 and PR 381. The lab's redaction gate (byu-vcl's
 patterns and gitleaks 8.30.1) passed on these exact tars in a local run. The tars themselves are
 not committed: the workflow rebuilds them at the commit it is given and checks them against
@@ -765,4 +1102,6 @@ not committed: the workflow rebuilds them at the commit it is given and checks t
 Published 2026-12-13 as [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879)
 (concept DOI 10.5281/zenodo.25142878), in the lab's Zenodo community, by `orc-data.yml`
 [run 49066786754](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/49066786754)
-at `e06ae55`. The redaction gate passed again in that run.
+at `e06ae55`. The redaction gate passed again in that run. The third session's bundle, and the
+hosted bundle with its `sample_around_best` check, are for a new version of that record; the
+first two bundles are unchanged (same sha256).

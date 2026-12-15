@@ -64,15 +64,15 @@ Final regret of the best evaluated point (geometric mean): (a) 1.98e-03, (d) 3.1
 
 | q | metric | seeds | mean d [95% interval] | p (sign flip) | fantasy better / pending better (ties) | final regret, pending / fantasy | compute, pending / fantasy (median s) |
 |---|---|---|---|---|---|---|---|
-| 2 | best_observed | 38 | +0.09 [-0.05, +0.24] | 0.215 | 18 / 19 (1) | 2.25e-03 / 1.82e-03 | 2650 / 5543 |
-| 2 | recommended | 38 | -0.03 [-0.20, +0.15] | 0.757 | 17 / 21 (0) | 5.81e-03 / 6.20e-03 | 2650 / 5543 |
-| 4 | best_observed | 22 | +0.01 [-0.15, +0.18] | 0.884 | 11 / 11 (0) | 2.65e-03 / 2.57e-03 | 2143 / 6063 |
-| 4 | recommended | 22 | -0.01 [-0.20, +0.18] | 0.957 | 11 / 11 (0) | 5.67e-03 / 5.74e-03 | 2143 / 6063 |
-| 8 | best_observed | 12 | +0.01 [-0.37, +0.49] | 0.958 | 5 / 7 (0) | 2.50e-03 / 2.42e-03 | 2292 / 6042 |
-| 8 | recommended | 12 | -0.25 [-0.62, +0.14] | 0.233 | 3 / 9 (0) | 4.54e-03 / 8.13e-03 | 2292 / 6042 |
+| 2 | best_observed | 48 | +0.05 [-0.07, +0.18] | 0.427 | 22 / 24 (2) | 2.32e-03 / 2.06e-03 | 2808 / 5693 |
+| 2 | recommended | 48 | -0.03 [-0.17, +0.12] | 0.718 | 22 / 26 (0) | 6.63e-03 / 7.08e-03 | 2808 / 5693 |
+| 4 | best_observed | 48 | -0.17 [-0.33, -0.03] | 0.028 | 18 / 28 (2) | 1.99e-03 / 2.94e-03 | 2519 / 6645 |
+| 4 | recommended | 48 | -0.18 [-0.35, -0.04] | 0.030 | 19 / 29 (0) | 4.23e-03 / 6.45e-03 | 2519 / 6645 |
+| 8 | best_observed | 48 | -0.00 [-0.13, +0.14] | 0.960 | 23 / 24 (1) | 2.89e-03 / 2.92e-03 | 2655 / 7308 |
+| 8 | recommended | 48 | -0.01 [-0.19, +0.16] | 0.944 | 20 / 26 (2) | 5.92e-03 / 6.01e-03 | 2655 / 7308 |
 
-Holm's adjustment over q = 2, 4 and 8, best_observed: p = 0.646 at q = 2, p = 1.000 at q = 4, p = 1.000 at q = 8.
-Holm's adjustment over q = 2, 4 and 8, recommended: p = 1.000 at q = 2, p = 1.000 at q = 4, p = 0.699 at q = 8.
+Holm's adjustment over q = 2, 4 and 8, best_observed: p = 0.853 at q = 2, p = 0.084 at q = 4, p = 0.960 at q = 8.
+Holm's adjustment over q = 2, 4 and 8, recommended: p = 1.000 at q = 2, p = 0.089 at q = 4, p = 1.000 at q = 8.
 
 Control, plain yield strength (no window), (a) at q = 1, 12 seeds: median regret 7.4e-03 after the initial design, 1.1e-04 after one EI evaluation, 2.3e-05 at the end; the noise on yield strength is 5.1e-3.
 

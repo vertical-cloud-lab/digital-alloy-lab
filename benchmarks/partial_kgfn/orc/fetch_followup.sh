@@ -43,7 +43,7 @@ UID_ORC="$(ssh orc 'id -u' 2>/dev/null | tail -1)"
 H_ORC="$(ssh orc 'echo $HOME' 2>/dev/null | tail -1)"
 # step3.sbatch scrubs a task's logs when the task ends, so the logs of tasks still running
 # are scrubbed here the same way (their sha256 then differs from ORC's until a later fetch)
-grep -rlw -e "$U" -e "$UID_ORC" -e "$H_ORC" "$DEST" 2>/dev/null | while read -r f; do
+{ grep -rlw -e "$U" -e "$UID_ORC" -e "$H_ORC" "$DEST" 2>/dev/null || true; } | while read -r f; do
     sed -i -e "s#$H_ORC#~#g" -e "s#\b$U\b#<user>#g" -e "s#\b$UID_ORC\b#<uid>#g" "$f"
 done
 hits=$(grep -rlw -e "$U" -e "$UID_ORC" -e "$H_ORC" "$DEST" 2>/dev/null | wc -l || true)
