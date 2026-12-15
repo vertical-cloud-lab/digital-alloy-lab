@@ -181,8 +181,10 @@ Sterling's idea, as tested here, and what the study changed:
 3. **Inline checks.** Six line profilometers 50 mm ahead of the fields measure each strip's height before the laser
    reaches it, and the dose's weight gives its packing (section 6). A strip that fails is leveled again or skipped
    and flagged.
-4. **Gas.** A light enclosure holds the argon, and a recirculating shroud under the heads keeps the flow over the
-   fields (section 7).
+4. **Gas.** A light enclosure holds the argon and the oxygen, and a recirculating shroud under the heads keeps the
+   flow over the fields (section 7). The CFD of section 7.1 changed the shroud: a 3 mm skirt gap, a jet of about
+   830 L/min a head, and a small clean purge out of the leading skirt's underside, which keeps the enclosure's gas off the
+   powder.
 
 ## 3. Timing: is LPBF too slow, and how much of a build is powder?
 
@@ -712,7 +714,7 @@ fixed array and the rotary bed (section 4). Sizes, costs and maturity levels are
 | **finest walls** | LPBF: under 0.25 mm ([Gradl](https://doi.org/10.13140/rg.2.2.10504.75527), via Edison) | LPBF | LPBF | LPBF | LPBF in the seed; over 1 mm in the DED | LP-DED: over 1 mm (same source); wire arc: several mm, then machining (estimate) |
 | **powder in the machine, 2 m nozzle** (section 5) | about 1,200 kg, dosed inside printed walls | about 39,700 kg, full bed | the annulus only (between the two) | local | as A for the seed | powder or wire as deposited |
 | **cost class** (estimate) | high: 8 x 1 kW heads, precision axes over several meters, enclosure | highest: 16-36 x 1 kW and a 2 m chamber | high, plus a large precision turntable | medium: 4 heads, but 4 chambers | A plus a DED head on the bridge or a robot | lowest per kg/h |
-| **main risks** | a 3 µm fiducial fix is unproven; a quiet floor and a low bridge are required; local dosing walls (16-64 % more time); the moving shroud | idle lasers; recoating share; gas flow across 2 m; 10-40 t of powder | annular parts only; synchronization in polar coordinates; a sealed rotating powder annulus | seams in both directions; four moving chambers to keep inert; checks add 15-30 % if each head waits | two processes to qualify, and their interface; distortion of a large seed | resolution and surface; machining; channels need LPBF |
+| **main risks** | a 3 µm fiducial fix is unproven; a quiet floor and a low bridge are required; local dosing walls (16-64 % more time); the moving shroud, which needs a clean purge and a faster jet (section 7.1) | idle lasers; recoating share; gas flow across 2 m; 10-40 t of powder | annular parts only; synchronization in polar coordinates; a sealed rotating powder annulus | seams in both directions; four moving chambers to keep inert; checks add 15-30 % if each head waits | two processes to qualify, and their interface; distortion of a large seed | resolution and surface; machining; channels need LPBF |
 | **maturity** (estimate) | parts at TRL 9 elsewhere (on-the-fly galvos in marking); moving-optics LPBF prototypes at 1 m (GE, ILT); the whole bay TRL 3 | products to about 2 m (TRL 9), a 3 m machine shown in 2026 | research (TRL 3-4) | prototype, bought by Nikon SLM in 2023 (TRL 5-6) | NASA clad LPBF liners with LP-DED jackets in a separate machine, and printed LP-DED nozzles up to 2.41 m across and 2.82 m tall (via Edison); one cell for both: TRL 3-4 | LP-DED nozzles over 2 m at NASA; wire arc in production |
 
 ### 9.1 The hybrid split, in numbers
