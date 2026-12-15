@@ -5,7 +5,7 @@ A lumped-capacitance droplet (Biot number < 1e-3 for these sizes) leaves the pla
 drag in still argon and falls under gravity. It loses heat by convection (Ranz-Marshall) and radiation,
 and solidifies along its alloy's Scheil curve (../data/scheil/*_scheil.csv, from scheil_powders.py):
 H(T) = cp (T - Tref) + L (1 - fs(T)). No nucleation undercooling is modeled, so the fine droplets,
-which undercool by 80-150 K in the literature (Yang 2021, doi:10.1007/s10853-021-06096-6), solidify
+which undercool by 80-150 K in the literature (Trivedi 2003, doi:10.1016/S1359-6454(02)00226-4), solidify
 faster and differently than shown here.
 
 Oxygen pickup in flight is bounded by gas-phase mass transfer of O2 to the surface (Ranz-Marshall
