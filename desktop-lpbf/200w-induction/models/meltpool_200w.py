@@ -17,6 +17,7 @@ once the pool is several spot radii long.
 
 Run:  OMP_NUM_THREADS=1 /tmp/venv/bin/python desktop-lpbf/200w-induction/models/meltpool_200w.py
 Writes desktop-lpbf/200w-induction/out/{tracks_200w.csv, windows_200w.csv, reach_map_200w.json, meltpool_200w.json}
+With the argument compare400, writes out/windows_200_vs_400.csv instead (the same window search at 200 and 400 W).
 """
 from __future__ import annotations
 
@@ -203,6 +204,35 @@ def clean(o):
     if isinstance(o, np.integer):
         return int(o)
     return o
+
+
+def compare_power(powers=(200.0, 400.0)):
+    """The same LPBF window search at 200 W and at 400 W (L1, the fast-track plan's laser): 76 um spot, 30 um layers,
+    powder absorptivity 0.20 and 0.15, plates at 25 and 200 C. Run: python models/meltpool_200w.py compare400"""
+    rows = []
+    for name, mat in AL.ALLOYS.items():
+        for T0 in (25.0, 200.0):
+            if not safe_preheat(mat, T0):
+                continue
+            for A in (AL.A_POWDER, 0.15):
+                for P in powers:
+                    bp = M.best_point(mat, W0_76, A, T0, P, t_um=30.0)
+                    r = dict(alloy=name, T0_C=T0, A=A, P_cap_W=P, open=bp is not None)
+                    if bp is not None:
+                        r.update(P_W=round(bp["P_W"], 1), v_m_s=round(bp["v_m_s"], 3), hatch_um=round(bp["hatch_um"], 1),
+                                 area_rate_mm2_s=round(bp["area_rate_mm2_s"], 1), limited_by=bp["limited_by"])
+                    rows.append(r)
+        M.flush()
+    return rows
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["compare400"]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    cp = compare_power()
+    write_csv(OUT / "windows_200_vs_400.csv", cp)
+    for r in cp:
+        print(r)
+    sys.exit()
 
 
 if __name__ == "__main__":

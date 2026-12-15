@@ -1,7 +1,7 @@
 # Edison literature runs for the 200 W + induction study
 
-Seven Edison Scientific `LITERATURE_HIGH` runs behind [`../README.md`](../README.md) (issue 450). Each folder holds the
-query (`query.txt`), the task id and submission time (`_task_id.json`), the formatted answer (`answer.md`), its
+Seven Edison Scientific `LITERATURE_HIGH` runs behind [`../README.md`](../README.md) (issue 450). Each folder holds
+the query (`query.txt`), the task id and submission time (`_task_id.json`), the formatted answer (`answer.md`), its
 tables (`artifact-NN.md`), the reference list (`references.txt`) and the full trajectory (`task_verbose.json`).
 
 | Folder | Submitted (UTC, 2026-12-15) | Topic | Used in |

@@ -16,6 +16,15 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   a process window for only four of the eight alloys it covers (AlSi10Mg, 7075, 2024 and Al-Mg), and only
   AlSi10Mg's reaches 50 mm²/s. A 200 °C plate opens all eight, but pure Al, Al-Fe and Al-Ce stay thin, and they close
   again if the powder absorbs 15 % instead of 20 % ([§3.2](#32-lpbf-windows-at-200-w)).
+- **But the 400 W laser the fast-track plan was drawn around is still for sale, at the 200 W unit's price.** L1 (IPG
+  YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
+  still listed the same unit at $2,099.99, "1 in stock · ready to ship", on 2026-12-11
+  ([sourcing note](../fast-track/sourcing/2026-12-11-laser-and-used-parts.md)) and at 06:11 UTC on 2026-12-15 (read
+  through a lab Pi). With freight it comes to $2,400–2,700, against $2,450–2,600 for L1b
+  ([`parts.csv`](../fast-track/parts.csv)). In the same window model, 400 W opens all eight alloys on a 25 °C plate at
+  powder absorptivity 0.20, at 73–85 mm²/s, and seven at 0.15; 200 W opens four and one
+  ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)). **Phone OCO before buying L1b.** Everything below also
+  runs on L1 turned down, and the 200 W plan is the fallback if L1 is gone.
 - **Absorptivity decides it, and nobody has measured it on the lab's alloys.** Measured values for Al surfaces at
   1070 nm run from 0.08 to about 0.20 ([§3.2a](#32a-what-absorptivity-has-been-measured-at-1070-nm)). That spread
   alone opens or closes the thin windows, so any 200 W plan starts by measuring it.
@@ -37,9 +46,9 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   1.9–2.5 kW into a 50 mm plate, and holding 400 °C under the laser takes about 33 W (models). A $500–1,500 resistive
   hot block does the same job below 500 °C, with no coil to design (a simple 4-turn coil would resonate above the
   generator's band), no EMI, and no extra laser-safety work.
-- **Buy the 200 W laser chain now as the screening station, and add 400–500 W for LPBF later.** Everything except
-  the laser carries over into FT-0 and FT-1, and the 200 W laser stays useful as the screening station
-  ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)).
+- **If L1 is gone, buy the 200 W laser chain now as the screening station, and add 400–500 W for LPBF later.**
+  Everything except the laser carries over into FT-0 and FT-1, and the 200 W laser stays useful as the screening
+  station ([§5.5](#55-the-procurement-path-200-w-now-400500-w-later)).
 
 ### Ranked options
 
@@ -49,7 +58,7 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 | **2** | **Hot-block preheat to 300–450 °C** under the laser (issue option 2, resistive) | Matches a bare-surface 200 W pool to a powder-layer LPBF pool; tests preheat as a remedy for cracking and stress | Good for pool size (within 5 % in the check, §3.4a), and for how cracking changes with preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells are 20–50 % coarser | **$500–1,500** (parts.csv H2, H3, H4b, plus estimates) | 1–2 weeks after the station (estimate) |
 | **3** | **Thin powder layers** on hot buttons of the same composition (issue option 3) | Powder absorptivity, single-layer consolidation, balling, spatter, and cracking in a layer made from powder | One layer only. On a substrate of another composition, the substrate dilutes the layer | **$2,500** powder kit (parts.csv S13–S21), plus a powder source | 2–4 weeks after the station (estimate); powder sets the date |
 | **4** | **Induction preheat under the laser** (issue option 2, induction): a pancake coil under a plate, or the laser down the furnace's tube | As rank 2, plus fast heating above 500 °C | As rank 2 | **$1,500–4,000** (a pyrometer from about $1,000, plus estimates) | 4–8 weeks after the station (estimate) |
-| — | **Procurement path** (issue option 5): 200 W now, 400–500 W later | Screening starts months before LPBF does | — | 400 W: $4,000–4,500 (L1d). 500 W: $1,500–7,500 (L1g, L1e) | — |
+| — | **Procurement path** (issue option 5): 400 W now if OCO still has L1; else 200 W now, 400–500 W later | With L1, one station screens at 200 W and runs LPBF at 400 W. With L1b, screening starts months before LPBF does | 400 W opens all eight alloys on a 25 °C plate in the window model; 200 W opens four (§5.5) | L1 at 400 W: $2,400–2,700, in stock at OCO on 2026-12-15, the price of L1b. Else 400 W: $4,000–4,500 (L1d); 500 W: $1,500–7,500 (L1g, L1e) | As rank 1: only the laser changes |
 
 ## 2. What the lab has, and what it doesn't
 
@@ -81,7 +90,8 @@ From [`lasers.py`](../fast-track/analysis/configurations/lasers.py) and
 
 | Unit | Price | Notes |
 |---|---|---|
-| IPG YLR-200-SM-EOS (L1b), seller-refurbished | $2,450–2,600 | water-cooled, so it needs a chiller (L10, $1,000–2,500, estimate); 76.2 µm spot at f = 254.4 mm; the only listed laser since L1's 400 W listing ended (2026-12-06) |
+| IPG YLR-400-SM-EOS (L1), used, OCO Industrial | $2,400–2,700 | the laser FT-0 and FT-1 were drawn around; ended on eBay on 2026-12-06, but OCO's own store listed it at $2,099.99, "1 in stock", on 2026-12-11 and 2026-12-15 (§5.5); water-cooled, 5 mm beam, so the same 76 µm spot |
+| IPG YLR-200-SM-EOS (L1b), seller-refurbished | $2,450–2,600 | water-cooled, so it needs a chiller (L10, $1,000–2,500, estimate); 76.2 µm spot at f = 254.4 mm; the plan's laser since L1's eBay listing ended (2026-12-06, #348); the same 6U water-cooled chassis as L1 |
 | IPG YLR-200-AC (L1v3), used | $2,500–6,000 | air-cooled; search-result prices, listing not opened |
 
 ### 2.3 The atomizer
@@ -100,8 +110,11 @@ rank 3 (thin layers) and for LPBF once a composition passes the screen.
   Sectioned tracks would go the same way. For composition, BYU's Spectroscopic Facility runs an Agilent 8900
   triple-quadrupole ICP-MS at $35/h for BYU users
   ([atomic analysis](https://labs.chem.byu.edu/byu-spectroscopic-facility/atomic-analysis)). At the wt% levels of Mg,
-  Si, Cu and Zn it needs large dilutions, so ICP-OES may suit the major elements better (estimate). No microhardness
-  tester at BYU turned up in a search.
+  Si, Cu and Zn it needs large dilutions, so ICP-OES may suit the major elements better (estimate). The lab's Genesis
+  proposal lists a BYU metallographic polishing lab (an automatic and two manual polishers, vibratory polishers, an
+  etching hood and an electropolisher) and a BYU micro-hardness indenter
+  ([Appendix 2](../../genesis-mission-proposal/flaime-genesis-proposal.tex)), which covers sectioning, etching and
+  HV0.05.
 - **Powder safety and powder:** CB 154 has a Class D extinguisher and an explosion-proof vacuum (its nameplate still
   needs checking for Class II, Division 1, Group E). The 2026-12-04 count found about 250 g of AlSi10Mg powder
   ([`inventory.csv`](../pareto/byu-built/inventory.csv), [`details.md`](../pareto/byu-built/details.md)). That is
@@ -461,7 +474,7 @@ thermocouple.
 |---|---|---|
 | 200 W laser station: L1b laser, L3 scan head, L4 lens, L5b RTC4 card, supplies and cables, L8 window, L9 power check, L10 chiller, PC and Pi I/O, E1 box, S1/S5/S6 interlocks, 3 pairs of S2 eyewear, labels, G1–G4 argon and HEPA, a button fixture | **$10,500–15,500** | parts.csv rows; $2,500–5,500 of it is the rows' own estimates (chiller, PC, safety relay, argon, cables) |
 | Furnace casting kit: crucibles, BN, thermocouple and feedthrough, Cu chill, master alloys, metallography consumables | **$1,500–3,000** | search-result prices for the crucibles, BN, thermocouple and feedthrough; estimates for the rest (§4) |
-| Characterization: SEM/EBSD, microhardness, ICP-MS | facility fees | BYU shared facilities; ICP-MS $35/h for BYU users (§2.4); the rest not priced |
+| Characterization: SEM/EBSD, microhardness, ICP-MS | facility fees | BYU shared facilities; ICP-MS $35/h for BYU users; a polishing lab and a micro-hardness indenter listed in the lab's proposal (§2.4); the rest not priced |
 
 **Safety**
 - **Laser:** the Class 4 beam stays inside a Class 1 box with an interlocked lid (E1, S1, S5), as in the fast-track
@@ -604,12 +617,28 @@ wins.
 
 ### 5.5 The procurement path: 200 W now, 400–500 W later
 
+- **First, phone OCO.** The 400 W L1 that FT-0 and FT-1 were drawn around was still listed on OCO Industrial's store
+  at $2,099.99, "1 in stock · ready to ship", with a 30-day guarantee, at 06:11 UTC on 2026-12-15 (read through a lab
+  Pi, as the 2026-12-11 [sourcing note](../fast-track/sourcing/2026-12-11-laser-and-used-parts.md) was). With freight
+  that's $2,400–2,700 (parts.csv L1), the price of L1b. Its eBay listing ended "because the item is no longer
+  available", so the store page may lag; confirm by phone, and buy L1b only if L1 is gone.
+- **What 400 W opens.** The same window search (76 µm spot, 30 µm layers) opens all eight alloys on a 25 °C plate at
+  powder absorptivity 0.20, at 73–85 mm²/s, where 200 W opens four (AlSi10Mg, 7075, 2024 and Al-Mg) at 31–54 mm²/s. At
+  0.15 it opens seven of eight, all but pure Al, where 200 W opens only AlSi10Mg. On a 200 °C plate it opens all eight
+  either way, at 78–126 mm²/s. At 0.20, seven of its eight best points stop at the keyhole margin and the scan head's
+  1.25 m/s, at 260–390 W, so the head, not the laser, sets the rate
+  ([`out/windows_200_vs_400.csv`](out/windows_200_vs_400.csv); `python models/meltpool_200w.py compare400`). Turned
+  down, it runs every test in this README.
+- **Safety and time.** The same Class 4 controls as at 200 W: the enclosure, window and interlocks in
+  [`day0/`](../fast-track/day0/README.md) were specified for L1's 400 W. A polished plate at 400 W could send up to
+  about 256 W back onto the scan mirrors (§5.1), so tilt or bead-blast every target. First results come as fast as
+  rank 1's, since only the laser changes.
 - In the model, a 400 W laser on a 200 °C plate makes the same pool as 200 W on a plate at (T_liq + 200 °C)/2, about
   390–430 °C, and §3.4a confirms it within 5 % with temperature-dependent properties. So what the screen learns
   about pool size on the hot block carries over to a 400 W machine. Cooling rates don't carry over: the 400 W pool
   on a 200 °C plate cools about 3× faster.
-- 400 W costs $4,000–4,500 (L1d, the same model as L1). 500 W costs $1,500–2,000 for a water-cooled unit with no
-  returns (L1g), or $7,000–7,500 air-cooled (L1e) ([`parts.csv`](../fast-track/parts.csv)).
+- If L1 is gone, the next 400 W unit costs $4,000–4,500 (L1d, the same model). 500 W costs $1,500–2,000 for a
+  water-cooled unit with no returns (L1g), or $7,000–7,500 air-cooled (L1e) ([`parts.csv`](../fast-track/parts.csv)).
 - Everything in the station except the laser (head, lens, card, box, interlocks, eyewear, chiller) is FT-0's, and
   the 200 W laser can stay on as the screening station.
 
@@ -647,7 +676,7 @@ trusting the screen.
 
 | Weeks (estimate) | Furnace | Laser station | Decision |
 |---|---|---|---|
-| 0–2 | Buy the casting kit. Write the melting procedure (argon only, dry tools, chill). Cast references from bar or ingot: AlSi10Mg, 6061, 7075, 1100; and Hyer's Al-0.5Si, Al-1Si, Al-2Si, Al-4Si and Al-12.6Si from an Al-20Si master alloy and 1100. Section them; ICP-MS and porosity | Order L1b and the rest of the station; start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Compositions within tolerance? Pores under 1 % (target)? |
+| 0–2 | Buy the casting kit. Write the melting procedure (argon only, dry tools, chill). Cast references from bar or ingot: AlSi10Mg, 6061, 7075, 1100; and Hyer's Al-0.5Si, Al-1Si, Al-2Si, Al-4Si and Al-12.6Si from an Al-20Si master alloy and 1100. Section them; ICP-MS and porosity | Phone OCO; order L1 (400 W) or, if it's gone, L1b, and the rest of the station; start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Compositions within tolerance? Pores under 1 % (target)? |
 | 2–6 | Cast the first new compositions (Al-Zr, Al-Mn-Cr-Zr, Al-Ce, lean Al-Mg-Si), two buttons each. Record a thermocouple cooling curve for each | Laser checks (power with L9, focus ladder on bare 6061, rung 1); build the hot block | Laser passes its checks inside the return window? |
 | 4–8 | Age the reference tracks in the furnace: 150–400 °C, thermocouple control | Reference matrix: tracks at 0.1–1.0 m/s and 5 × 5 mm pads at 25 °C, 200 °C and T0*. Calorimetric absorptivity on each button | Does the screen reproduce the known LPBF ranking? Measured A against the model? |
 | 8–12 | Cast the next round from what the first one ranks | Matrix on 6–10 new compositions; SEM/EBSD and microhardness at BYU | Pick 2–3 compositions for atomizing and LPBF at 400–500 W |
@@ -675,7 +704,7 @@ Add the hot block, $500–1,500, from week 2.
 **Who.** One student half time, plus BYU shop time (EB 117) for the fixture and the hot block (estimate).
 
 **What could go wrong.**
-- The used laser fails its checks: it has a 30-day return (L1b).
+- The used laser fails its checks: L1 comes with OCO's 30-day guarantee and L1b with 30-day returns.
 - Absorptivity varies from button to button: fix the blasting recipe and measure A on every button.
 - Grain refiners don't dissolve in the casting, or their coarse primaries survive the laser: raise the superheat
   within the casting review's windows, chill, and compare one composition with powder LPBF.
@@ -686,7 +715,7 @@ Add the hot block, $500–1,500, from week 2.
 
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
-| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json` | Rosenthal within about 10 % of the Eagar–Tsai cooling rate; bare 6061 against the commissioning ladder and Sonawane 2021 (§3.1) |
+| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate; bare 6061 against the commissioning ladder and Sonawane 2021 (§3.1) |
 | [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a crucible; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
 | [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze and evaporation; whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
@@ -696,11 +725,10 @@ Add the hot block, $500–1,500, from week 2.
 | [`models/plots.py`](models/plots.py) | The six figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
 
 Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib:
-`python models/meltpool_200w.py` (about 90 s cold), `python models/induction_em.py` (about 17 s),
-`python models/plate_thermal.py` (about 4 min), `python models/fd_check.py` (about 7 min) and
-`python models/fd_check.py sections` (40 s),
-`python models/furnace_casting.py`, `python models/costs.py`, `python models/kou_index.py`, then
-`python models/plots.py`.
+`python models/meltpool_200w.py` (about 90 s cold) and `python models/meltpool_200w.py compare400` (about 15 s),
+`python models/induction_em.py` (about 17 s), `python models/plate_thermal.py` (about 4 min), `python
+models/fd_check.py` (about 7 min) and `python models/fd_check.py sections` (40 s), `python models/furnace_casting.py`,
+`python models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`.
 
 ## 8. Literature
 
@@ -736,6 +764,9 @@ extracted text decided it.
 ## 9. Done and not done
 
 **Done**
+- Re-read OCO's store through a lab Pi: the 400 W L1 the fast-track plan was drawn around is still listed in stock at
+  $2,099.99 (2026-12-15), about the 200 W L1b's price. The window model at 400 W opens all eight alloys on a 25 °C
+  plate (§1, §5.5).
 - Read the furnace repo and preprint, and the laser, optics, process and parts files in this repo (§2).
 - Melt-pool, window and reach-map model at 200 W for eight alloys, three surfaces, three spots and up to five plate
   temperatures (§3).
@@ -761,6 +792,8 @@ extracted text decided it.
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
 
 **Not done**
+- OCO wasn't phoned. L1's eBay listing ended "because the item is no longer available", so its store page may lag
+  (§5.5).
 - No experiment: nothing was cast or lased. Every pool size here is a model calibrated on AlSi10Mg.
 - No vendor quotes. Casting-kit, heater and pyrometer prices are list prices from search results or estimates, and
   master alloys are sold by quote only.
@@ -772,7 +805,8 @@ extracted text decided it.
   binary Al–Si.
 - Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
   what rate (§5.6).
-- No microhardness tester at BYU was found, and BYU's ICP-MS wasn't asked about digesting Al buttons (§2.4).
+- BYU's ICP-MS wasn't asked about digesting Al buttons, and the lab's access to the polishing lab and micro-hardness
+  indenter listed in its proposal wasn't checked (§2.4).
 - Most papers behind the Edison numbers weren't re-read. Seven were checked against the papers (Kou 2021, Del Guercio
   2024, Bogdanova 2024, Pourkhorshid 2025, Hu 2022, Velikajne 2026 and Casati 2018), and Hyer 2021 against its
   abstract (§8). The Sonawane thesis's crack counts weren't checked: its open copy on HAL sits behind a bot wall that
