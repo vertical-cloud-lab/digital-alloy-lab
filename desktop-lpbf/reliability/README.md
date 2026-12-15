@@ -40,13 +40,13 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 3. **The cause is many small faults, and the waiting that follows each.** No single failure dominates. In the
    model the largest causes on a commercial machine are filter loading and changes (9 working days a year),
    the maker's planned maintenance (6.5), no trained operator free (6), O₂ sensing (5) and interlock trips
-   (5), then powder handling, leaks, controls, the scanner and the piston (about 4 each). By subsystem: gas 28
-   %, people 17 %, laser 12 %, optics 10 %. **Of the 77 days, only 14 are hands-on work; 28 are spent waiting
-   for a service visit and 35 waiting for parts.** That is why a university machine seems always to be down:
-   in the model, a repair of a few hours typically turns into three to six weeks out of service when it needs
-   both the maker's engineer and a part that isn't in the building. Field records of CNC machine tools (1982)
-   point the same way: 63 % of their downtime per failure was non-active time, which the paper associates with
-   waiting for staff and parts (§2.2).
+   (5), then powder handling, leaks, controls, the scanner and the piston (about 4 each). By subsystem: gas
+   28 %, people 17 %, laser 12 %, optics 10 %. **Of the 77 days, only 14 are hands-on work; 28 are spent
+   waiting for a service visit and 35 waiting for parts.** That is why a university machine seems always to be
+   down: in the model, a repair of a few hours typically turns into three to six weeks out of service when it
+   needs both the maker's engineer and a part that isn't in the building. Field records of CNC machine tools
+   (1982) point the same way: 63 % of their downtime per failure was non-active time, which the paper
+   associates with waiting for staff and parts (§2.2).
 4. **Failed builds are a separate number.** 10-20 % of builds fail in early production or R&D (an estimate,
    Caroli 2025), and distortion causes about 70 % of metal AM build failures (an estimate,
    [Metal AM 2019](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/)),
