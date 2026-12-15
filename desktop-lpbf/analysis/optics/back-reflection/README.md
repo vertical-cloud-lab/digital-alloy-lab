@@ -13,10 +13,12 @@ results in [`out/return_model.md`](out/return_model.md)), or is labeled *estimat
 **Second study (December 2026, [§10](#10-second-study-december-2026-the-whole-beam-path-the-melt-pool-and-stray-light)).**
 A ray trace of the whole beam path, the melt pool, the keyhole, stray light in the box and the window ghosts:
 
-- **Worst cases left at 400 W, with every change made:** the melt pool gives 4.1 W into the fiber core and 16 W into
-  the cladding at the worst point. A moving keyhole gives 0.55 / 3.4 W, a blasted plate 0.05 / 0.7 W, and powder
-  0.016 / 0.3 W. Before the changes, the worst was a parked keyhole at 150 W. Tilting the head 3° the right way
-  (proposed) brings the pool to 1.2 / 5.9 W.
+- **Worst cases left at 400 W, with every change made** (including the planned V-coated slide, which passes 13.5 %
+  more light each way): the melt pool gives 4.65 W into the fiber core and 18 W into the cladding at the worst
+  point. A rippled pool gives the same core return within the noise, and up to 23 W into the cladding (ripples
+  are estimates). A moving keyhole gives 0.6 / 3.9 W, a blasted plate 0.06 / 0.8 W, and powder 0.02 / 0.35 W.
+  Before the changes, the worst was a parked keyhole at 150 W. Tilting the head 3° the right way (proposed) brings
+  the pool to 1.4 W into the core (1.6 W rippled) and 6.7 W into the cladding (up to 15 W rippled).
 - **Made:**
   - in `ftctl`: a 15 mm keep-out about the lens axis, a 100 mm/s speed floor, hatch turned toward the axis by
     default, ladders marked toward the axis, and no arming with STA bit 3 set;
@@ -750,9 +752,38 @@ the bins over the plate's front, where returns are largest):
   Y mirror at one point (77 W averaged over the plate's front).
 - **With the head tilted 3° the right way**, the same pools return 1.1–1.2 W into the core and 5.9 W into the
   cladding. They put 20 W on the collimator's housing and 32 W inside the head.
-- **These are upper bounds of a smooth-surface model.** A real pool's surface ripples, which spreads the return,
-  as the rippled keyhole shows. No measurement of a pool's reflected pattern exists to check against (Edison,
-  sim-brdf §3).
+- **A rippled pool** ([`sim/run_pool_ripple.py`](sim/run_pool_ripple.py), [`out/pool_ripple.json`](out/pool_ripple.json)).
+  A real pool's surface moves, and nobody has measured its roughness at the 10–60 µm scale that matters here, nor
+  a pool's reflected pattern (Edison, sim-brdf §3). So the ripples are *estimates*: short waves (Rq 0.05–0.4 µm over
+  15 µm) and long ones (0.5–2 µm over 60 µm, which tilt the whole pool at random by 0.7–2.7° RMS an axis). Each value
+  is the mean over 6 ripples (short) or 48 (long) at each bed point, the expected return of a moving pool; worst over
+  the blanks, uncoated slide:
+
+  | Ripple (Rq over correlation length) | Core, any direction | Core, hatch rule (± standard error) | Cladding, hatch rule | Core, rule, head tilted 3° | Cladding, rule, head tilted |
+  |---|---|---|---|---|---|
+  | none (smooth) | 28.8 | 4.1 | 16.6 | 0.97 | 6.9 |
+  | 0.05 µm over 15 µm | 24.7 | 3.6 ± 0.9 | 17.6 | 0.96 ± 0.17 | 6.9 |
+  | 0.1 µm over 15 µm | 22.5 | 3.2 ± 1.1 | 12.9 | 0.88 ± 0.20 | 5.5 |
+  | 0.2 µm over 15 µm | 13.7 | 4.6 ± 2.2 | 11.7 | 0.91 ± 0.28 | 6.1 |
+  | 0.4 µm over 15 µm | 6.9 | 2.9 ± 1.2 | 10.2 | 0.98 ± 0.69 | 4.5 |
+  | 0.5 µm over 60 µm | 15.5 | 2.9 ± 0.4 | 13.3 | 0.67 ± 0.07 | 5.8 |
+  | 1 µm over 60 µm | 5.1 | 3.2 ± 1.7 | 19.9 | 0.42 ± 0.07 | 5.3 |
+  | 2 µm over 60 µm | 2.9 | 1.7 ± 0.8 | 12.9 | 1.4 ± 1.2 | 13.4 |
+
+  ![The worst power into the core with the hatch rule for each ripple, head level and tilted 3°](img/pool_ripple.png)
+
+  - **Ripples don't raise the hatch rule's worst case beyond the noise:** 1.7–4.6 W into the core against the
+    smooth pool's 4.1 W. They lower the outward-scan case (29 → 3–25 W). So the rule doesn't depend on the pool
+    being a mirror.
+  - **The cladding is less forgiving:** up to 20 W with the rule (17 W smooth). With the head tilted 3°, the core
+    stays at 0.4–1.4 W in every case, but a very rough pool (2 µm over 60 µm) still puts 13 W into the cladding
+    (7 W smooth).
+  - **A first pass with 6 samples of the long waves gave about 9 W with the rule. That was sampling noise.** With
+    long waves each sample is one random tilt of the whole pool, and one sample in six can put several watts into
+    the core at whichever bed point it happens to match. With 48 samples it settles. The worst over about 1,500
+    bed points of a noisy mean sits high by a few standard errors, so the rippled rows lean high.
+  - This run's smooth row uses a 2 mm grid and 30 shapes, so it differs a little from the 16 W cladding and
+    1.1–1.2 W head-tilted core above, which use more shapes and a 1 mm grid.
 
 ### 10.5 Where the rest of the light lands
 
@@ -834,15 +865,15 @@ upper bound):
 
 ### 10.7 What the returned and stray light can damage
 
-| Part | What reaches it, after the changes (400 W) | Limit | Known or estimate | Source |
+| Part | What reaches it, after the changes (400 W, V-coated slide; §10.9) | Limit | Known or estimate | Source |
 |---|---|---|---|---|
-| Fiber core and the laser behind it | 4.1 W worst (melt pool); 1.2 W with the head tilt; 0.05 W from a blasted plate | None published for any YLR. IPG's STA bit 3 trips at an unpublished level. | **Data gap** | §3; [Edison sim-damage](edison/sim-damage/answer.md) §2.6 |
+| Fiber core and the laser behind it | 4.65 W worst (the melt pool, smooth or rippled); 1.4–1.6 W with the head tilt; 0.06 W from a blasted plate | None published for any YLR. IPG's STA bit 3 trips at an unpublished level. | **Data gap** | §3; [Edison sim-damage](edison/sim-damage/answer.md) §2.6 |
 | Single-mode fiber, fiber fuse | as above | Propagates from about 1 W at 1.064 µm (1.63 MW/cm²). The delivery fiber already carries 400 W, so a fuse needs a hot spot to start it, not more power. | Measured and modeled | [Shuto 2015](https://doi.org/10.5772/58959) |
-| Cladding and its light stripper | 16 W worst (pool); 5.9 W with the head tilt; 0.7 W from a blasted plate | Strippers demonstrated from 100 W to 2.16 kW; the YLR's own rating isn't published | Measured demos; **data gap** for the YLR | [Bansal 2015](https://doi.org/10.1117/12.2079181) |
+| Cladding and its light stripper | 18 W worst (smooth pool), up to 23 W if it ripples; 6.7–15 W with the head tilt; 0.8 W from a blasted plate | Strippers demonstrated from 100 W to 2.16 kW; the YLR's own rating isn't published | Measured demos; **data gap** for the YLR | [Bansal 2015](https://doi.org/10.1117/12.2079181) |
 | Fiber coating | heat from stripped light | Acrylate pyrolysis 77–177 °C; high-temperature acrylate about 150 °C (unverified) | Modeled range; *estimate* | [Shuto 2016](https://doi.org/10.1155/2016/2781392); Yu 2022 via Edison sim-damage §2.2 |
-| Collimator housing and connector | 58 W worst at one point (pool, 28 W averaged); 20 W with the head tilt; 1.7 W from a blasted plate | None published | **Data gap** | Edison sim-damage §1.4 |
+| Collimator housing and connector | 65–72 W worst at one point (pool, 31 W averaged); 22–35 W with the head tilt; 1.9 W from a blasted plate | None published | **Data gap** | Edison sim-damage §1.4 |
 | Scan mirrors | 3.5 kW/cm² at most (a polished plate on the axis, first study C) | ≥ 10 MW/cm² CW for 60 s at 1,077 nm (good coatings) | Measured lower bound | [Negres 2022](https://doi.org/10.1117/12.2641371) |
-| Inside the scan head, beside the mirrors | 258 W at one point (pool), 77 W averaged; 32 W with the head tilt | None published (SCANLAB) | **Data gap** | |
+| Inside the scan head, beside the mirrors | 293 W at one point (pool), 87 W averaged; 36–65 W with the head tilt | None published (SCANLAB) | **Data gap** | |
 | Window, cover slide, f-theta lens | ghosts and scatter, as §10.6 | No CW LIDT published for these parts, clean or sooted. For the lens LINOS lists only a pulsed coating threshold (up to 40 J/cm² at 1,064 nm, 12 ns, 100 Hz) and absorption ≤ 20 ppm at 1,064 nm | **Data gap** for CW | Edison sim-damage §1.2–1.3; [Excelitas, F-Theta-Ronar](https://www.excelitas.com/product/f-theta-ronar-lenses-1030-1080-and-1064-nm) (read 2026-12-15) |
 | Lens nose, tube, holder, clamp ring (6061) | §10.5–10.6 | Bare 6061: fine at these fluxes. Black anodize: no 1.07 µm data. | *Estimate*; **data gap** | Edison sim-damage §1.5 |
 | FKM O-rings (window) | 1.3–3.8 W into their ring (pool) | 204 °C service; EPDM 149 °C | Published service limits | Grethlein 2004, via Edison sim-damage §3.1 |
@@ -851,8 +882,8 @@ upper bound):
 | Camera (IMX477 behind a FESH1000) | 0.6 W on the port | 0.4 W/cm² for 0.5 ms at 1,070 nm (one report); no CW value | Secondary report; **data gap** | [Westgate 2022](https://doi.org/10.3390/s22072526); Edison sim-damage §3.4 |
 
 **Two points stand out.** The mirrors and bare aluminum have orders of magnitude of margin. The laser itself does
-not publish a limit. So the only way to know the 1–4 W left is safe is to ask IPG, with the serial number, for the
-core and cladding return limits. Until IPG answers, the speed floor, the hatch rule and blasted plates keep the
+not publish a limit. So the only way to know the 1–5 W left in the core and the 7–23 W in the cladding are safe is
+to ask IPG, with the serial number, for the core and cladding return limits. Until IPG answers, the speed floor, the hatch rule and blasted plates keep the
 return as low as this study can make it without the head tilt. Thermocouples and a return photodiode would catch
 anything the models missed.
 
@@ -870,7 +901,11 @@ ghost and cost ([`out/design.json`](out/design.json)). The options are:
 - the slide: uncoated or V-coated.
 
 The best combination is blasted plates, both rules and the head tilted the right way: **1.2 W into the core and
-5.9 W into the cladding**, from the melt pool. Without the head tilt it is 4.1 / 16 W.
+5.9 W into the cladding**, from the melt pool. Without the head tilt it is 4.1 / 16 W. The search ranks the
+uncoated slide first because it returns 13.5 % less, but the plan keeps the V-coated one for its ghost (rank 8):
+with it, 1.4 / 6.7 W with the head tilt and 4.65 / 18 W without. The search uses the smooth pool; a rippled one
+returns the same into the core within the noise and up to twice the cladding with the head tilted (§10.4), which
+doesn't change the order.
 
 | Rank | Change | Effect (400 W, worst over the blanks) | Cost (*estimates*) | Drawbacks | Status |
 |---:|---|---|---|---|---|
@@ -882,7 +917,7 @@ The best combination is blasted plates, both rules and the head tilted the right
 | 6 | **STA bit 3 read before arming** | refuses to start a laser that has already seen a return | none | None | **Made** (ec06d522) |
 | 7 | **Beam tube bare inside, not black-anodized** (MK-10a/b), baffle strip bare aluminum | a slide ghost's focus, parked: +120 K on bare 6061 against +690 K on anodize | saves the anodize | Bright bore (no stray-light suppression for the camera, which looks through its own port) | **Made** (this PR) |
 | 8 | **V-coated cover slide** (the fast track already calls for one) | ghost 567 → 42 kW/cm² | about $300 | +13.5 % on every return (pool 4.1 → 4.65 W); tilting it doesn't help (§10.6) | Already in the plan; confirmed |
-| 9 | **Head tilted 3° the right way** | pool: core 4.1 → 1.2 W, cladding 16 → 5.9 W, housing 58 → 20 W, inside the head 258 → 32 W | a shim or wedge and an alignment, $0–50 | ±1.05 mm defocus at the field's edges; **the wrong sign returns 166–276 W**: check it with the guide beam before any power | **Proposed** |
+| 9 | **Head tilted 3° the right way** | pool: core 4.1 → 1.2 W, cladding 16 → 5.9 W, housing 58 → 20 W, inside the head 258 → 32 W; a rippled pool: core 0.4–1.4 W, cladding up to 13 W | a shim or wedge and an alignment, $0–50 | ±1.05 mm defocus at the field's edges; **the wrong sign returns 166–276 W**: check it with the guide beam before any power | **Proposed** |
 | 10 | **Thermocouples on the collimator and head entrance,** tripping at +10 K (a set point to fix at commissioning) | catches the cladding and housing paths in seconds | about $200: the Pi's MCC 134 has its four channels taken (window ring, beam tube, box air, stage body), so a second one ($149, [`reads.csv`](../../../pareto/controls/reads.csv)) and two type K thermocouples | Slow; a backup, not a guard | **Proposed** |
 | 11 | **Return photodiode** (a pick-off on the MON4 branch) | sees the return directly, in microseconds | about $1,000 | Alignment; needs a threshold from tests | **Proposed** |
 | 12 | **Bare-plate power cap** (`ftctl` `bare_max_W`, off by default) | every return scales with power: 50 W returns an eighth | none | Slows commissioning; set it to 50 W for first light | **Option made, proposed for commissioning** |
@@ -893,14 +928,21 @@ The best combination is blasted plates, both rules and the head tilted the right
 
 ### 10.9 Worst cases left (400 W, watts)
 
+With every change made, including the V-coated slide the plan calls for. It passes 13.5 % more light each way than an
+uncoated slide, so every return here is 13.5 % above the uncoated numbers in §10.3–10.4 (`design.json` `steps`):
+
 | Mechanism | Core | Cladding | Collimator housing | Inside the head |
 |---|---|---|---|---|
-| **Melt pool, hatch toward the axis, r ≥ 15 mm** (with every change made) | **4.1** (1.2 averaged over the front) | **16** (6.8 averaged) | 58 | 258 |
-| The same, with the head tilted 3° the right way (proposed) | 1.1–1.2 | 5.9 | 20 | 32 |
-| Moving keyhole | 0.55 | 3.4 | 15 | 85 |
-| Blasted plate | 0.054 (0.36 in 1 % of spots) | 0.72 | 1.7 | 4.5 |
-| Powder | 0.016 | 0.31 | 0.97 | 1.9 |
+| **Melt pool, smooth, hatch toward the axis, r ≥ 15 mm** | **4.65** (1.35 averaged over the front) | **18** (7.7 averaged) | 65 | 293 |
+| Melt pool, rippled (*estimates*, §10.4) | 1.9–5.2, the same as smooth within the noise | up to 23 | up to 72 | up to 262 |
+| The same pools, head tilted 3° the right way (proposed) | 1.3–1.4 smooth; 0.5–1.6 rippled | 6.7 smooth; up to 15 rippled | 22–35 | 36–65 |
+| Moving keyhole | 0.62 | 3.9 | 17 | 97 |
+| Blasted plate | 0.061 (0.41 in 1 % of spots) | 0.82 | 1.9 | 5.1 |
+| Powder | 0.018 | 0.35 | 1.1 | 2.2 |
 | V-coated slide's ghost | none | none | none | 42 kW/cm² on the tube or nose |
+
+With an uncoated slide, divide by 1.135: the smooth pool's 4.1 W and 16 W, and 1.1–1.2 W and 5.9 W with the head
+tilt.
 
 - **Before the changes,** the worst cases were:
   - a parked keyhole, 150 W into the core;
@@ -912,14 +954,16 @@ The best combination is blasted plates, both rules and the head tilted the right
 - **What can still bring the big numbers back is a procedure error, not the design:**
   - a mark made outside `ftctl` (a parked beam);
   - a head tilted the wrong way;
-  - a ladder plate leaning toward the axis;
+  - a ladder plate leaning toward the axis or sideways;
   - a polished or machined plate.
 
   The startup steps in §5.5 and the fast-track README's commissioning list cover each.
 - **How the estimates move these numbers** ([`out/sensitivity.json`](out/sensitivity.json)):
   - liquid aluminum's reflectance at 0.96 instead of 0.88 raises every pool number by 9 %;
   - a blasted plate's total reflectance at 0.9 instead of 0.7 raises its numbers by 29 %;
-  - a V-coated slide raises every return by 13.5 %.
+  - a rippled pool leaves the core where it is, within the noise, but can raise the cladding from 17 to 20 W with
+    the head level and from 7 to 13 W with it tilted (uncoated; §10.4);
+  - the V-coated slide's 13.5 % is already in the table.
 
 ### 10.10 What the second study corrects in §1–§9
 
@@ -956,7 +1000,8 @@ Also:
     `cladding.json`;
   - `stray.json`, `stray_map_*.npz`, `thermal.json`;
   - `sensitivity.json`, `design.json`;
-- [`img/`](img/): `core_map.png`, `pool_direction.png`, `stray_parts.png`, `stray_map.png`, `design_steps.png`;
+- [`img/`](img/): `core_map.png`, `pool_direction.png`, `pool_ripple.png`, `stray_parts.png`, `stray_map.png`,
+  `design_steps.png`;
 - [`edison/sim-brdf/`](edison/sim-brdf/answer.md), [`edison/sim-damage/`](edison/sim-damage/answer.md),
   [`edison/sim-stray/`](edison/sim-stray/answer.md): the literature runs, with their queries, answers, references
   and trajectories.
@@ -970,6 +1015,9 @@ Also:
   directions) and the keyhole (parked and moving). Each is mapped into the core, the cladding, the collimator
   housing and the head, over the scan field. The maps run against plate tilt, height, the head's offset, which
   galvo carries it, and the head tilt (§10.3, §10.4).
+- The melt pool with its surface rippled, 8 ripples from short capillary waves to random tilts of the whole pool,
+  with the head level and tilted 3° (§10.4).
+- An independent check of §10's numbers against the output tables, and the fixes it called for.
 - Stray light on every part in the box, the ghosts of all four glass faces with their coatings, and part
   temperatures as estimates (§10.5, §10.6).
 - A damage table that separates known limits from data gaps (§10.7).
@@ -979,7 +1027,8 @@ Also:
     toward the axis, and no arming with STA bit 3 set;
   - blasted substrates with a slope criterion;
   - a bare beam tube;
-  - the fast-track README's procedure (ladder tilt, head-tilt sign, commissioning).
+  - the fast-track README's procedure (ladder tilt, head-tilt sign, commissioning), and the same ladder rule in
+    the reliability README and maintenance plan.
 - Three Edison runs, fetched and committed.
 
 **Not done**
@@ -1000,7 +1049,9 @@ Also:
   - the lens is an ideal f-theta (LINOS's prescription isn't public);
   - the light that misses the mirrors is binned, not traced further inside the head;
   - the part temperatures are textbook upper bounds, not FE;
-  - the melt pool is a smooth dimple, so its numbers are upper bounds.
+  - the melt pool is a Gaussian dimple, and its ripple is an estimate (§10.4): the core return held within the
+    noise over every ripple tried, the cladding didn't;
+  - the rippled rows are means over 6 or 48 samples, with standard errors up to half the value.
 - **Manual source checks (2026-12-15).** LINOS's product page blocks the runner, so it was read through the lab's
   Pi tunnel: it gives only a pulsed coating threshold and the coating's absorption, no CW rating (§10.7). MatWeb's
   ASM pages didn't answer, even through the tunnel. 6061-T6's 167 W/m·K and 0.896 J/g·°C match a supplier's copy of

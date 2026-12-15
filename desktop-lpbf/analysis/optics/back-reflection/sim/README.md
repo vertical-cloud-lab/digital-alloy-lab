@@ -31,7 +31,7 @@ Each script's docstring gives its inputs, its sources and which values are estim
 | [`run_sensitivity.py`](run_sensitivity.py) | How matte a blasted plate must be (RMS slope 0.025–1.2 rad), and how the estimates scale the answer | `out/sensitivity.json` | a few min |
 | [`run_design.py`](run_design.py) | Ranks 120 design combinations by core, cladding, stray light, ghost and cost. Records the changes added one at a time, the ladder-plate and head-tilt cases, and the pool under each tilt. | `out/design.json` | about 30 s |
 | [`run_thermal.py`](run_thermal.py) | Part temperatures from the stray table as labeled estimates: absorbed watts, heating rates, parked steady-state upper bounds, the ghosts' focus on bare or anodized aluminum, and the box's extra heat. Uses only the standard library. | `out/thermal.json` | < 1 s |
-| [`figures.py`](figures.py) | The five figures in `../img/`: `core_map`, `pool_direction`, `stray_parts`, `stray_map`, `design_steps`. Pass names to draw only some, and `--recompute` to rebuild `out/core_maps.npz`. | `img/*.png` | about 2 min |
+| [`figures.py`](figures.py) | The six figures in `../img/`: `core_map`, `pool_direction`, `pool_ripple`, `stray_parts`, `stray_map`, `design_steps`. Pass names to draw only some, and `--recompute` to rebuild `out/core_maps.npz`. | `img/*.png` | about 2 min |
 
 Run them from the repository root with a Python that has numpy (and matplotlib for `figures.py`), in this order:
 

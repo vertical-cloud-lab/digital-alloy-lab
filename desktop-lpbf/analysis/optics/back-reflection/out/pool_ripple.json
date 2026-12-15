@@ -1,0 +1,594 @@
+{
+ "note": "worst W at 400 W over the T3 blanks, uncoated slide (a V-coated one adds 13.5 %); the mean over ripple realizations at each bed point (6 for lc 15 um, 48 for lc 60 um; the far-field bins from the first 12); shapes depth 1-20 um, width 40-60 um, lag 0-40 um, 8 directions; k 0.58-0.86; R liquid 0.88. Per head configuration (level, and tilted 3 deg the right way): the core over the blanks on a 2 mm grid from their front edge, with the worst point's standard error and the worst by radius, and worst_front_W_*: the cladding, collimator housing and head interior at run_cladding.py's points (k 0.58 and 0.86), as its pool()",
+ "lam_eff_um": 1.1770000000000003,
+ "configs": [
+  "level",
+  "head tilted 3 deg the right way"
+ ],
+ "rows": [
+  {
+   "Rq_um": 0.0,
+   "lc_um": 15.0,
+   "rms_slope_per_axis_rad": 0.0,
+   "n_real": 1,
+   "coherent_share": 1.0,
+   "level": {
+    "worst_core_W_any_direction": 28.801139944726767,
+    "worst_core_W_direction_rule": 4.09769807396408,
+    "worst_core_W_direction_rule_standard_error": 0.0,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 4.09769807396408,
+     "20-25 mm": 2.15330130160916,
+     "25-30 mm": 1.2222291218211927,
+     "30-40 mm": 0.9394632729876294,
+     "40-90 mm": 0.8870713857792671
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 2.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 31.366894937254198,
+     "coll_housing": 205.27917783263953,
+     "head": 274.6493827553934
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 16.59612646557599,
+     "coll_housing": 53.79730177683004,
+     "head": 260.49219807728036
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_core_W_any_direction": 9.344280506912924,
+    "worst_core_W_direction_rule": 0.9734153978195059,
+    "worst_core_W_direction_rule_standard_error": 0.0,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 0.8776833631989636,
+     "20-25 mm": 0.9051707298521559,
+     "25-30 mm": 0.9734153978195059,
+     "30-40 mm": 0.7947429231463623,
+     "40-90 mm": 0.2730760695169095
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      18.0,
+      -12.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 40.0,
+     "lag_um": 20.0,
+     "scan_deg": 135
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 13.845087514465083,
+     "coll_housing": 60.875894115886624,
+     "head": 138.74040984550834
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 6.933699381260337,
+     "coll_housing": 17.69648084764146,
+     "head": 33.269383993565945
+    }
+   }
+  },
+  {
+   "Rq_um": 0.05,
+   "lc_um": 15.0,
+   "rms_slope_per_axis_rad": 0.0047140452079103175,
+   "n_real": 6,
+   "coherent_share": 0.7520330308793216,
+   "level": {
+    "worst_core_W_any_direction": 24.678623466930343,
+    "worst_core_W_direction_rule": 3.5836486195657797,
+    "worst_core_W_direction_rule_standard_error": 0.8625846487966522,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 3.5836486195657797,
+     "20-25 mm": 2.4311618178004295,
+     "25-30 mm": 1.7060073554435728,
+     "30-40 mm": 1.004930541976768,
+     "40-90 mm": 1.0056389972726032
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      -6.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 2.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 31.593451190519744,
+     "coll_housing": 184.75126004937565,
+     "head": 251.99788727041255
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 17.6056733721871,
+     "coll_housing": 55.920879478547015,
+     "head": 230.76211025324298
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_core_W_any_direction": 8.678477138116618,
+    "worst_core_W_direction_rule": 0.9568857345906109,
+    "worst_core_W_direction_rule_standard_error": 0.16660768365625145,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 0.743396611812753,
+     "20-25 mm": 0.9568857345906109,
+     "25-30 mm": 0.9293030796253426,
+     "30-40 mm": 0.7807081137754169,
+     "40-90 mm": 0.3197722288181778
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      16.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 40.0,
+     "lag_um": 20.0,
+     "scan_deg": 135
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 11.81209425171688,
+     "coll_housing": 60.168034881980965,
+     "head": 135.90897290988582
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 6.932949635318687,
+     "coll_housing": 17.69648084764146,
+     "head": 30.437947057943312
+    }
+   }
+  },
+  {
+   "Rq_um": 0.1,
+   "lc_um": 15.0,
+   "rms_slope_per_axis_rad": 0.009428090415820635,
+   "n_real": 6,
+   "coherent_share": 0.3198509644339246,
+   "level": {
+    "worst_core_W_any_direction": 22.47693426059345,
+    "worst_core_W_direction_rule": 3.156055163075319,
+    "worst_core_W_direction_rule_standard_error": 1.0746400450225748,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 3.156055163075319,
+     "20-25 mm": 2.7465089717597824,
+     "25-30 mm": 1.8773452830032014,
+     "30-40 mm": 1.1249163755394653,
+     "40-90 mm": 0.9844040456663427
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      2.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 2.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 30.328803963522518,
+     "coll_housing": 160.6840460965835,
+     "head": 225.80709561590348
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 12.91188236582908,
+     "coll_housing": 50.965864841207406,
+     "head": 207.40275553435654
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_core_W_any_direction": 8.85846735897231,
+    "worst_core_W_direction_rule": 0.8808004551374314,
+    "worst_core_W_direction_rule_standard_error": 0.1983824378171802,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 0.7079636022524864,
+     "20-25 mm": 0.7643445254424854,
+     "25-30 mm": 0.8596077974185065,
+     "30-40 mm": 0.8808004551374314,
+     "40-90 mm": 0.5257845229328406
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      -26.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 13.174282665136818,
+     "coll_housing": 53.08944254292438,
+     "head": 121.75178823177293
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 5.5107531856341545,
+     "coll_housing": 16.280762379830144,
+     "head": 33.269383993565945
+    }
+   }
+  },
+  {
+   "Rq_um": 0.2,
+   "lc_um": 15.0,
+   "rms_slope_per_axis_rad": 0.01885618083164127,
+   "n_real": 6,
+   "coherent_share": 0.01046623925285366,
+   "level": {
+    "worst_core_W_any_direction": 13.650448438448,
+    "worst_core_W_direction_rule": 4.5595884885688625,
+    "worst_core_W_direction_rule_standard_error": 2.239643523716894,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 4.5595884885688625,
+     "20-25 mm": 4.3486097648508615,
+     "25-30 mm": 3.2688829302925364,
+     "30-40 mm": 1.607231244817111,
+     "40-90 mm": 1.5343234859699713
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      10.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 2.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 25.385853593787544,
+     "coll_housing": 106.17888508584835,
+     "head": 141.57184678113123
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 11.741941420875165,
+     "coll_housing": 63.70733105150926,
+     "head": 137.32469137769726
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_core_W_any_direction": 6.072848287440153,
+    "worst_core_W_direction_rule": 0.9082817549607584,
+    "worst_core_W_direction_rule_standard_error": 0.2781585871357345,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 0.7942669215672878,
+     "20-25 mm": 0.9082817549607584,
+     "25-30 mm": 0.8356224769837034,
+     "30-40 mm": 0.7081912019649614,
+     "40-90 mm": 0.3786094139123642
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      14.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 10.416858983451228,
+     "coll_housing": 59.46017564807531,
+     "head": 104.7631666180373
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 6.093513473178447,
+     "coll_housing": 18.40434008154712,
+     "head": 40.34797633262253
+    }
+   }
+  },
+  {
+   "Rq_um": 0.4,
+   "lc_um": 15.0,
+   "rms_slope_per_axis_rad": 0.03771236166328254,
+   "n_real": 6,
+   "coherent_share": 1.1999485715267628e-08,
+   "level": {
+    "worst_core_W_any_direction": 6.90935695227856,
+    "worst_core_W_direction_rule": 2.9165651832905124,
+    "worst_core_W_direction_rule_standard_error": 1.1725398679223697,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 2.9165651832905124,
+     "20-25 mm": 2.316340394348326,
+     "25-30 mm": 1.4764080968417919,
+     "30-40 mm": 1.4899521562816922,
+     "40-90 mm": 1.1711061073141413
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      0.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 1.0,
+     "width_um": 40.0,
+     "lag_um": 40.0,
+     "scan_deg": 315
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 15.03396367389495,
+     "coll_housing": 55.213020244641356,
+     "head": 107.59460355365987
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 10.152147741614534,
+     "coll_housing": 38.224398630905554,
+     "head": 87.06668577039599
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_core_W_any_direction": 3.708207520551394,
+    "worst_core_W_direction_rule": 0.9802390752900815,
+    "worst_core_W_direction_rule_standard_error": 0.6853032870535034,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 0.6849846407491779,
+     "20-25 mm": 0.9802390752900815,
+     "25-30 mm": 0.6913701971613958,
+     "30-40 mm": 0.4766441668734378,
+     "40-90 mm": 0.5022721141596155
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      -16.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 60.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 8.98379678160055,
+     "coll_housing": 35.39296169528292,
+     "head": 79.9880934313394
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 4.512485993678042,
+     "coll_housing": 16.280762379830144,
+     "head": 31.85366552575463
+    }
+   }
+  },
+  {
+   "Rq_um": 0.5,
+   "lc_um": 60.0,
+   "rms_slope_per_axis_rad": 0.011785113019775794,
+   "n_real": 48,
+   "coherent_share": 4.204279829150327e-13,
+   "level": {
+    "worst_core_W_any_direction": 15.536892024680254,
+    "worst_core_W_direction_rule": 2.8579604776591054,
+    "worst_core_W_direction_rule_standard_error": 0.35586734625909516,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 2.8579604776591054,
+     "20-25 mm": 2.200120916318269,
+     "25-30 mm": 1.2489742773692352,
+     "30-40 mm": 0.8092684252866565,
+     "40-90 mm": 0.6523156205262085
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      -2.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 2.0,
+     "width_um": 40.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 37.81785593506375,
+     "coll_housing": 134.4932544420744,
+     "head": 179.79624541203617
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 13.261522192870533,
+     "coll_housing": 56.62873871245267,
+     "head": 165.63906073392312
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_core_W_any_direction": 5.195475254836725,
+    "worst_core_W_direction_rule": 0.6724006559675645,
+    "worst_core_W_direction_rule_standard_error": 0.0666200153205469,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 0.6428589333309406,
+     "20-25 mm": 0.6724006559675645,
+     "25-30 mm": 0.6545986036983364,
+     "30-40 mm": 0.5633344754219399,
+     "40-90 mm": 0.3236063978335219
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      16.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 40.0,
+     "lag_um": 20.0,
+     "scan_deg": 135
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 11.975717550010078,
+     "coll_housing": 60.168034881980965,
+     "head": 121.75178823177288
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 5.83908336857435,
+     "coll_housing": 19.820058549358436,
+     "head": 36.10082092918858
+    }
+   }
+  },
+  {
+   "Rq_um": 1.0,
+   "lc_um": 60.0,
+   "rms_slope_per_axis_rad": 0.023570226039551587,
+   "n_real": 48,
+   "coherent_share": 3.124398759103725e-50,
+   "level": {
+    "worst_core_W_any_direction": 5.091246153859212,
+    "worst_core_W_direction_rule": 3.2177841254265096,
+    "worst_core_W_direction_rule_standard_error": 1.6911248289999279,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 3.2177841254265096,
+     "20-25 mm": 2.321163327482854,
+     "25-30 mm": 1.5650022149931673,
+     "30-40 mm": 1.0274133970363684,
+     "40-90 mm": 0.5572125194811363
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      -10.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 1.0,
+     "width_um": 60.0,
+     "lag_um": 0.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 27.220591351005467,
+     "coll_housing": 84.94310806867881,
+     "head": 124.58322516739563
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 19.93112133625053,
+     "coll_housing": 62.29161258369794,
+     "head": 109.01032202147125
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_core_W_any_direction": 2.6581806817554003,
+    "worst_core_W_direction_rule": 0.4205600078677945,
+    "worst_core_W_direction_rule_standard_error": 0.0743019468246768,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 0.404074007428618,
+     "20-25 mm": 0.4205600078677945,
+     "25-30 mm": 0.39951758695208994,
+     "30-40 mm": 0.3672751381327677,
+     "40-90 mm": 0.3012125220034146
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      -16.0,
+      -14.0
+     ],
+     "k": 0.58,
+     "depth_um": 5.0,
+     "width_um": 40.0,
+     "lag_um": 20.0,
+     "scan_deg": 45
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 11.700021283450845,
+     "coll_housing": 52.38158330901872,
+     "head": 83.5273896008677
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 5.313528546422878,
+     "coll_housing": 15.572903145924485,
+     "head": 29.022228590131995
+    }
+   }
+  },
+  {
+   "Rq_um": 2.0,
+   "lc_um": 60.0,
+   "rms_slope_per_axis_rad": 0.047140452079103175,
+   "n_real": 48,
+   "coherent_share": 9.529405915490307e-199,
+   "level": {
+    "worst_core_W_any_direction": 2.871200284102793,
+    "worst_core_W_direction_rule": 1.6750150026669182,
+    "worst_core_W_direction_rule_standard_error": 0.8037399107280735,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 1.6750150026669182,
+     "20-25 mm": 1.6408044192773115,
+     "25-30 mm": 1.4711694072932542,
+     "30-40 mm": 1.4187286477327508,
+     "40-90 mm": 1.4176321271385381
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      -2.0,
+      -12.0
+     ],
+     "k": 0.58,
+     "depth_um": 1.0,
+     "width_um": 40.0,
+     "lag_um": 20.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 12.906280950683689,
+     "coll_housing": 44.59513173605648,
+     "head": 86.3588265364903
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 12.906280950683689,
+     "coll_housing": 36.80868016309424,
+     "head": 77.15665649571676
+    }
+   },
+   "head tilted 3 deg the right way": {
+    "worst_core_W_any_direction": 1.8085084179414592,
+    "worst_core_W_direction_rule": 1.4436914545372899,
+    "worst_core_W_direction_rule_standard_error": 1.187155726285704,
+    "worst_core_W_direction_rule_by_radius": {
+     "16-20 mm": 1.4436914545372899,
+     "20-25 mm": 1.4095403742971166,
+     "25-30 mm": 1.425792575541495,
+     "30-40 mm": 1.207916950013676,
+     "40-90 mm": 0.8971852395209153
+    },
+    "worst_direction_rule_at": {
+     "xy": [
+      -6.0,
+      -14.0
+     ],
+     "k": 0.86,
+     "depth_um": 1.0,
+     "width_um": 40.0,
+     "lag_um": 20.0,
+     "scan_deg": 0
+    },
+    "worst_front_W_any_direction": {
+     "cladding": 13.434260490144204,
+     "coll_housing": 31.14580629184897,
+     "head": 69.37020492275452
+    },
+    "worst_front_W_direction_rule": {
+     "cladding": 13.434260490144204,
+     "coll_housing": 30.437947057943312,
+     "head": 56.62873871245267
+    }
+   }
+  }
+ ]
+}

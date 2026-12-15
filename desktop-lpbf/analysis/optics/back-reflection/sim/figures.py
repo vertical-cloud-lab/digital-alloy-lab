@@ -354,26 +354,27 @@ def fig_pool_ripple():
         lo = np.minimum(se, w * 0.95)
         ax.errorbar(w, yy + dy, xerr=[lo, se], fmt="o", ms=6, color=col, ecolor=col, elinewidth=1.4, capsize=0,
                     mec=SURF, mew=1.2, label=name, zorder=3)
+        up = dy > 0                                       # level's values above its dots, the tilt's below
         for x, y in zip(w, yy + dy):
-            ax.annotate(f"{x:.2g}", (x, y), xytext=(0, 5.5), textcoords="offset points", fontsize=6.3,
-                        color=INK2, ha="center", va="bottom")
+            ax.annotate(f"{x:.2g}", (x, y), xytext=(0, 5.5 if up else -5.5), textcoords="offset points",
+                        fontsize=6.3, color=INK2, ha="center", va="bottom" if up else "top")
     smooth = rows[0][lev]["worst_core_W_direction_rule"]
     ax.axvline(smooth, color=INK2, lw=0.9, ls=(0, (3, 3)), zorder=1)
-    ax.annotate(f"smooth pool, head level: {smooth:.2g} W", (smooth, yy[-1] - 0.42), xytext=(4, 0),
+    ax.annotate(f"smooth pool, head level: {smooth:.2g} W", (smooth, yy[-1] - 0.45), xytext=(4, 0),
                 textcoords="offset points", fontsize=6.8, color=INK2, va="center")
     ax.set_yticks(yy)
     ax.set_yticklabels(labels, fontsize=7.2, color=INK)
     ax.set_xscale("log")
-    ax.set_xlim(0.005, 40)
+    ax.set_xlim(0.1, 30)
     ax.set_ylim(yy[-1] - 0.6, yy[0] + 0.9)
     ax.set_axisbelow(True)
     ax.grid(axis="x", color=GRID, lw=0.6)
     ax.set_xlabel("worst W into the core at 400 W over the T3 blanks, hatch toward the axis\n(uncoated slide; "
                   "bars: ±1 standard error over the ripple's realizations)", fontsize=7.5, color=INK2)
-    ax.legend(loc="upper right", fontsize=7, frameon=False)
-    ax.set_title("How a rippled melt pool changes the worst case left, head level and tilted 3°.\nThe ripples "
-                 "are estimates: nobody has measured a pool's surface at this scale", fontsize=8.5, color=INK,
-                 loc="left")
+    ax.legend(loc="upper left", fontsize=7, frameon=False)
+    ax.set_title("With the hatch rule a rippled melt pool returns no more than a smooth one, within the noise,\n"
+                 "and with the head tilted 3° every case stays near 1 W.\nThe ripples are estimates: nobody has "
+                 "measured a pool's surface at this scale", fontsize=8.2, color=INK, loc="left")
     fig.tight_layout()
     fig.savefig(IMG / "pool_ripple.png", facecolor=SURF)
     plt.close(fig)
