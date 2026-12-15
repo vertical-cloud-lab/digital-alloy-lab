@@ -473,3 +473,92 @@ def test_local_starts_find_a_narrow_peak_next_to_a_center():
     X_best = peak.unsqueeze(0) + 0.03  # an observed point near the bump
     batch = greedy_batch_local_starts(lambda Xp: Bump(), bounds, 2, X_best, first=x_sobol, seed=0)
     assert float(Bump()(batch[1:].unsqueeze(0))) > 0.99
+
+
+# ---------------------------------------------------------------------------
+# BoTorch's sample_around_best on a network acquisition
+# ---------------------------------------------------------------------------
+
+
+def _chain_data(K: int = 3, n: int = 12, seed: int = 0) -> tuple[torch.Tensor, torch.Tensor]:
+    """The design points (``n x K``) and node outputs (``n x K``) ``_chain`` fits its nodes on."""
+    X = torch.rand(n, K, generator=torch.Generator().manual_seed(seed))
+    Y = torch.empty(n, K)
+    for k in range(K):
+        Y[:, k] = torch.sin(3 * X[:, k] + (Y[:, k - 1] if k else 0.0)) + 0.1 * k
+    return X, Y
+
+
+@pytest.mark.parametrize("mode", MODES)
+def test_network_posterior_is_the_mc_mixture_mean_per_point(mode):
+    from botorch.posteriors.ensemble import EnsemblePosterior
+
+    dag, aii, models = _chain(K=3, M=4)
+    net = FullyBayesianNetwork(models, dag, aii, mode=mode, n_mc=16)
+    X = torch.rand(2, 5, 3)
+    post = net.posterior(X, n_mc=16, seed=4)
+    assert isinstance(post, EnsemblePosterior)
+    assert post.mean.shape == (2, 5, 1)
+    # the same base samples, one t-batch per point: the mean of the final node's samples
+    z = draw_base_samples(16, 1, 3, seed=4)
+    ref = net.posterior_mean(X.reshape(10, 1, 3), z).reshape(2, 5, 1)
+    assert torch.allclose(post.mean, ref, atol=1e-12)
+    assert net.posterior(X[0], n_mc=16, seed=4).mean.shape == (5, 1)
+
+
+def test_sample_around_best_perturbs_the_best_observed_point():
+    """Without ``X_baseline``, BoTorch's ``sample_points_around_best`` warns that it found no
+    observed points and returns nothing, and ``optimize_acqf(..., sample_around_best=True)``
+    evaluates only the Sobol raw samples (``gen_batch_initial_conditions`` records and drops
+    the warning, so nothing reaches the caller). With it, there is no warning, and the raw
+    samples include ``raw_samples`` points next to the best observed point."""
+    import warnings
+
+    from botorch.exceptions.warnings import BotorchWarning
+    from botorch.optim import optimize_acqf
+    from botorch.optim.initializers import sample_points_around_best
+
+    K, raw, sigma = 3, 32, 1e-3
+    dag, aii, models = _chain(K=K, M=4)
+    X_obs, Y_obs = _chain_data(K=K)
+    net = FullyBayesianNetwork(models, dag, aii, mode="aligned")
+    bounds = torch.stack([torch.zeros(K), torch.ones(K)])
+    # BoTorch ranks the observed points by the network's posterior mean (default n_mc and
+    # seed, as it calls it); the nodes are near noise-free, so that is the observed output
+    m = net.posterior(X_obs).mean.squeeze(-1).detach()
+    assert torch.allclose(m, Y_obs[:, -1], atol=0.01)
+    best = X_obs[m.argmax()]
+    assert Y_obs[m.argmax(), -1] >= Y_obs[:, -1].max() - 0.01  # a best observed point
+
+    def acq_with(X_baseline):
+        acq = NetworkQLogEI(net, best_f=0.5, n_mc=16, seed=0, X_baseline=X_baseline)
+        acq.set_X_pending(X_obs[:1])  # as in a later greedy step; the pending point is not perturbed
+        return acq
+
+    def around_best(acq):
+        with warnings.catch_warnings(record=True) as w:
+            warnings.simplefilter("always")
+            X = sample_points_around_best(acq, n_discrete_points=raw, sigma=sigma, bounds=bounds)
+        return X, [str(x.message) for x in w if issubclass(x.category, BotorchWarning)]
+
+    def raw_samples(acq):
+        seen = []
+        acq.register_forward_pre_hook(lambda mod, inp: seen.append(inp[0].detach().clone()))
+        torch.manual_seed(0)
+        optimize_acqf(acq, bounds=bounds, q=1, num_restarts=2, raw_samples=raw,
+                      options={"sample_around_best": True, "sample_around_best_sigma": sigma,
+                               "maxiter": 5})
+        return seen[0][:, 0]  # the first evaluation is the raw samples, N x d
+
+    X, msgs = around_best(acq_with(None))
+    assert X is None and any("Failed to extract X_baseline" in msg for msg in msgs)
+    assert raw_samples(acq_with(None)).shape == (raw, K)
+
+    X, msgs = around_best(acq_with(X_obs))
+    assert not msgs, msgs
+    assert X.shape == (raw, K)
+    assert ((X - best).abs() <= 5 * sigma).all()  # sigma is in units of the box width (1 here)
+    X_raw = raw_samples(acq_with(X_obs))
+    assert X_raw.shape == (2 * raw, K)
+    near = ((X_raw - best).abs() <= 5 * sigma).all(dim=-1)
+    assert near[raw:].all() and not near[:raw].any()  # appended after the Sobol points

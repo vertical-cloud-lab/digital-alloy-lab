@@ -184,12 +184,21 @@ def recommend(models, prob, X_rec: torch.Tensor) -> torch.Tensor:
 # ---------------------------------------------------------------------------
 
 
-def _opt(acq, prob, q, args, seed, sequential=False):
+def _opt(acq, prob, q, args, seed, sequential=False, options: dict | None = None):
     torch.manual_seed(seed)
     X, _ = optimize_acqf(acq, bounds=prob.bounds, q=q, num_restarts=args.restarts,
                          raw_samples=args.raw, sequential=sequential,
-                         options={"maxiter": args.maxiter})
+                         options={"maxiter": args.maxiter, **(options or {})})
     return X.detach()
+
+
+def sample_around_best_options(args) -> dict:
+    """``optimize_acqf`` options for ``--sample-around-best``: BoTorch's own search plus
+    ``raw_samples`` perturbations of the best observed point(s) (by the network's posterior
+    mean; the best 5%, at least one) with standard deviation ``--sab-sigma`` in units of the
+    box width, at every greedy step including the first. It needs ``X_baseline`` on
+    ``NetworkQLogEI`` (``mcmc_network.py``); without it BoTorch adds nothing, silently."""
+    return {"sample_around_best": True, "sample_around_best_sigma": args.sab_sigma}
 
 
 def fantasy_noise(args) -> float | None:
@@ -223,6 +232,15 @@ def eifn_batch(models, prob, best_f: float, method: str, args, seed: int, diag: 
     dag, aii = prob.dag, prob.active_input_indices
     net = FullyBayesianNetwork(models, dag, aii, mode="aligned")
     acq_for = eifn_acq_for(net, models, prob, best_f, method, args, seed)
+    if getattr(args, "sample_around_best", False):
+        # BoTorch's sequential greedy (as ``pending`` with default starts) with its
+        # sample_around_best option at every step; X_baseline lets it find the observed points
+        if method != "pending" or getattr(args, "local_starts", False) or X_obs is None:
+            raise ValueError("--sample-around-best is for MC pending points, without --local-starts, "
+                             "and needs the observed data")
+        acq = NetworkQLogEI(net, best_f=best_f, n_mc=args.n_mc, seed=seed, X_baseline=X_obs)
+        return _opt(acq, prob, args.q, args, seed, sequential=True,
+                    options=sample_around_best_options(args))
     if getattr(args, "local_starts", False):
         # greedy_batch_local_starts: the first point from BoTorch's default search (unless
         # --local-first), every later one with raw samples near the best observed and the
@@ -784,6 +802,12 @@ def main() -> None:
                              "every greedy step after the first (greedy_batch_local_starts)")
     common.add_argument("--local-first", action="store_true",
                         help="with --local-starts: search each batch's first point locally too")
+    common.add_argument("--sample-around-best", action="store_true",
+                        help="EIFN, MC pending points: BoTorch's sequential greedy with its "
+                             "sample_around_best option at every step (instead of --local-starts)")
+    common.add_argument("--sab-sigma", type=float, default=1e-3,
+                        help="with --sample-around-best: sd of the perturbations, in units of the "
+                             "box width (BoTorch's default 1e-3; local starts use 0.025)")
     common.add_argument("--fantasy-noise", default=str(FANTASY_NOISE),
                         help="EIFN fantasy models: noise variance of the fantasies in standardized "
                              "units, or 'fitted' for the fitted noise (the runs before the fix)")

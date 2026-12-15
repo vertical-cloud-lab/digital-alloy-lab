@@ -47,6 +47,7 @@ from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
 from botorch.models.model import Model
 from botorch.models.transforms.input import Normalize
 from botorch.models.transforms.outcome import Standardize
+from botorch.posteriors.ensemble import EnsemblePosterior
 from botorch.sampling import MCSampler
 from botorch.utils.safe_math import fatmax, log_fatplus, logmeanexp
 from botorch.utils.transforms import concatenate_pending_points, t_batch_mode_transform
@@ -478,6 +479,25 @@ class FullyBayesianNetwork(torch.nn.Module):
         """MC estimate of the mixture posterior mean of the final node, ``batch x q``."""
         return self.final_samples(X, base_samples).mean(dim=0)
 
+    def posterior(self, X: Tensor, n_mc: int = 128, seed: int = 0) -> EnsemblePosterior:
+        """The final node's posterior at each point of ``X`` (``(b) x n x d``), as samples.
+
+        Every point is sampled on its own with ``n_mc`` fixed base samples (shared over
+        points) under every configuration, so the result's ``mean`` (``(b) x n x 1``) is
+        the MC estimate of the mixture posterior mean at each point, with equal weights.
+        The samples are not a joint draw over the ``n`` points. This is what BoTorch's
+        ``sample_points_around_best`` needs to rank ``X_baseline``
+        (``acq_function.model.posterior(X).mean``, ``optim/initializers.py:1185-1196`` at
+        v0.17.2); see ``NetworkQLogEI``'s ``X_baseline``.
+        """
+        shape = X.shape[:-1]  # (b) x n
+        Xf = X.reshape(-1, 1, X.shape[-1])  # N x 1 x d: one t-batch per point
+        n = self.num_configs if self.folded else n_mc
+        z = draw_base_samples(n, 1, self.n_nodes, seed=seed, dtype=X.dtype)
+        f = self.samples(Xf, z)[..., 0, -1]  # n x N x C
+        f = f.movedim(1, -1).reshape(-1, *shape)  # (n * C) x (b) x n
+        return EnsemblePosterior(f.movedim(0, -2).unsqueeze(-1))  # (b) x s x n x 1
+
 
 def draw_base_samples(n_mc: int, q: int, n_nodes: int, seed: int = 0, sobol: bool = True,
                       dtype: torch.dtype = torch.double) -> Tensor:
@@ -508,6 +528,18 @@ class NetworkQLogEI(AcquisitionFunction):
     ``X_pending`` is appended to every candidate batch (``concatenate_pending_points``),
     so pending points are sampled jointly with the candidates: BoTorch's sequential
     greedy batch construction, with no fantasy models.
+
+    ``X_baseline`` (``n x d``, raw inputs: the observed design points) is read only by
+    BoTorch's ``sample_around_best`` (``optimize_acqf(..., options={"sample_around_best":
+    True})``). ``get_X_baseline`` looks for ``X_baseline`` on the acquisition function and
+    then for the model's training inputs (``optim/utils/acquisition_utils.py:129-169`` at
+    v0.17.2), and a ``FullyBayesianNetwork`` has none, so without it BoTorch warns "Failed
+    to extract X_baseline." and adds no points. With it, ``sample_points_around_best``
+    ranks the points by the network's posterior mean (``FullyBayesianNetwork.posterior``)
+    and adds ``raw_samples`` truncated-normal perturbations of the best 5% of them (at
+    least one; ``optim/initializers.py:1157-1260``) to the Sobol raw samples, with the
+    standard deviation ``sample_around_best_sigma`` (default 1e-3) in units of the box
+    width. The pending points are not perturbed.
     """
 
     def __init__(
@@ -520,10 +552,13 @@ class NetworkQLogEI(AcquisitionFunction):
         tau_max: float = 1e-2,
         tau_relu: float = 1e-6,
         log: bool = True,
+        X_baseline: Tensor | None = None,
     ) -> None:
         super().__init__(model=network)  # type: ignore[arg-type]
         self.network = network
         self.register_buffer("best_f", torch.as_tensor(best_f, dtype=torch.double))
+        if X_baseline is not None:
+            self.register_buffer("X_baseline", X_baseline.detach().clone())
         self.n_mc = network.num_configs if network.folded else n_mc
         self.seed = seed
         self.tau_max = tau_max
@@ -703,6 +738,10 @@ class FantasyNetworkLogEI(AcquisitionFunction):
     ``F x C``: the incumbent of each fantasy network, ``max(best_f, fantasized final
     outputs)``. The log-improvement is averaged over MC samples, fantasies and
     configurations with ``logmeanexp``, so it is the log of the mean improvement.
+
+    Not for BoTorch's ``sample_around_best``: this acquisition's ``model`` is the first
+    node's GP, so ``get_X_baseline`` would return that node's inputs. Use
+    ``greedy_batch_local_starts`` for fantasy models.
     """
 
     def __init__(

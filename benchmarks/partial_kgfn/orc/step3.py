@@ -22,8 +22,11 @@ What it adds to ``mcmc_batch.py``:
   NUTS fits as ``saas``);
 - controls for EIFN: ``--tau-max`` (the qLogEI temperature of MC pending points),
   ``--local-starts`` (starting points near the best observed and pending points, through
-  ``mcmc_network.greedy_batch_local_starts``) and ``--fantasy-noise`` (``fitted`` reproduces
-  the fantasy-model runs recorded before the conditioning fix).
+  ``mcmc_network.greedy_batch_local_starts``), ``--sample-around-best`` with ``--sab-sigma``
+  (BoTorch's own option instead, for MC pending points: perturbations of the best observed
+  point at every greedy step, through ``NetworkQLogEI``'s ``X_baseline``) and
+  ``--fantasy-noise`` (``fitted`` reproduces the fantasy-model runs recorded before the
+  conditioning fix).
 
 Run from the repo root::
 
@@ -205,6 +208,8 @@ def stage_run(args: argparse.Namespace) -> None:
         install_tau_max(args.tau_max)
     if args.local_starts and args.family != "eifn":
         raise SystemExit("--local-starts is for EIFN")
+    if args.sample_around_best and (args.family != "eifn" or args.method != "pending" or args.local_starts):
+        raise SystemExit("--sample-around-best is for EIFN with MC pending points, without --local-starts")
     # --local-starts and --local-first reach mcmc_batch.eifn_batch through ``args``: it calls
     # mcmc_network.greedy_batch_local_starts, which draws the same raw samples as the monkeypatch
     # this replaced (commits d45e5cea and c8a7c4a8, which ran the recorded local-start runs)
@@ -286,6 +291,12 @@ def main() -> None:
                    help="EIFN: raw samples near the best observed and pending points for each later greedy step")
     r.add_argument("--local-first", action="store_true",
                    help="with --local-starts: the first point of each batch too (the q = 1 reference)")
+    r.add_argument("--sample-around-best", action="store_true",
+                   help="EIFN, MC pending points: BoTorch's sequential greedy with its sample_around_best "
+                        "option at every step, instead of --local-starts (NetworkQLogEI's X_baseline)")
+    r.add_argument("--sab-sigma", type=float, default=1e-3,
+                   help="with --sample-around-best: sd of the perturbations in units of the box width "
+                        "(BoTorch's default 1e-3; local starts use 0.025)")
     r.add_argument("--fantasy-noise", default=str(mb.FANTASY_NOISE),
                    help="EIFN fantasy models: noise of the fantasies (standardized units), or 'fitted' "
                         "for the fitted noise (every fantasy run recorded before the fix)")

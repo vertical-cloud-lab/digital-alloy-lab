@@ -211,3 +211,7 @@ benchmarks/partial_kgfn/results/mcmc_batch/fixed_fantasy/init/
 benchmarks/partial_kgfn/results/mcmc_batch/fixed_fantasy/optimum.json
 benchmarks/partial_kgfn/results/mcmc_batch/fixed_fantasy/repro/init/
 benchmarks/partial_kgfn/results/mcmc_batch/fixed_fantasy/repro/optimum.json
+# The hosted sample_around_best check reads copies of the same committed initial fits and
+# optimum.json; keep the copies out of the repo.
+benchmarks/partial_kgfn/results/mcmc_batch/sample_around_best/init/
+benchmarks/partial_kgfn/results/mcmc_batch/sample_around_best/optimum.json
