@@ -57,8 +57,12 @@ def reflect_field(g: Grid, h_um, z_um=0.0, r=1.0):
     # as the first study's formula has it. With the true wavelength the angles from slopes come out M^2 too large.
     # The cost: phase-only (sub-wavelength) roughness scatters a little less (exp(-(4 pi sigma / lam)^2) with
     # lam 1.18 instead of 1.07 um), which only touches the polished plate's haze.
+    # Sign: a surface higher by h shortens the round trip by 2 h, so the reflected field carries exp(-2 i k h); a
+    # facet rising toward +y (normal leaning to -y) then sends the light toward -y, as it must (check_signs). Until
+    # 2026-12-15 20:10 UTC this read exp(+2 i k h), which mirrored far_field (beta -> -beta): harmless for the
+    # symmetric surfaces, but it swapped a lagging melt pool's scan direction in run_cladding.py and run_stray.py.
     k = 2 * math.pi / LAM_EFF_UM
-    return beam(g, z_um) * r * np.exp(2j * k * h_um)
+    return beam(g, z_um) * r * np.exp(-2j * k * h_um)
 
 
 def core_map(g: Grid, h_um, z_um=0.0):
@@ -78,6 +82,20 @@ def far_field(g: Grid, h_um, z_um=0.0):
     A = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(Er)))
     I = np.abs(A) ** 2
     return LAM_EFF_UM * g.f, I / I.sum()
+
+
+def check_signs(s=0.02):
+    """A plane rising toward +y with slope s: its reflection leaves toward -y (far_field peaks at beta_y = -2 s), and
+    it returns the light into the core when the level plate's specular ray sits 2 s on the +y side of the retro
+    direction (core_map peaks at alpha_y = +2 s, the convention of returns.geometry's alpha)."""
+    g = Grid(1024, 0.5)
+    h = s * g.Y
+    b, I = far_field(g, h)
+    j, i = np.unravel_index(np.argmax(I), I.shape)
+    a, eta = core_map(g, h)
+    jj, ii = np.unravel_index(np.argmax(eta), eta.shape)
+    ok = abs(b[j] + 2 * s) < 3 * (b[1] - b[0]) and abs(a[jj] - 2 * s) < 3 * (a[1] - a[0]) and abs(b[i]) < 1e-9 + (b[1] - b[0])
+    return dict(far_field_peak_beta_y=float(b[j]), core_map_peak_alpha_y=float(a[jj]), ok=bool(ok))
 
 
 def eta_at(alpha_axis, eta, ax, ay):

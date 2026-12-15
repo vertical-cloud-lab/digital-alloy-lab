@@ -76,6 +76,11 @@ class Supervisor:
         self.m = machine
         self.cfg = cfg
         self.prog = program
+        self._br_turned = None
+        if cfg.backref.direction == "inward":
+            # issue 451: every hatch vector runs toward the lens axis (backref.inward_program); logged in check_recipe
+            self.prog, self._br_turned = backref.inward_program(program, backref.axis_xy(cfg.scan),
+                                                                cfg.backref.min_angle_deg)
         self.log = log
         self.clock = clock
         self.sm = StateMachine(clock, on_change=lambda a, b, r: log.event("state", b.value, r))
@@ -943,6 +948,9 @@ class Supervisor:
                             + "; ".join(bad[:4]), self.clock.now())
             self._field_checked = fkey
         bkey = (repr(self.cfg.backref), backref.axis_xy(self.cfg.scan), tuple(layers))
+        if self._br_checked != bkey and self._br_turned is not None:
+            self.log.event("recipe", "BR_RULE", f"hatch turned toward the lens axis: {self._br_turned} vector(s) "
+                           f"reversed or split (direction 'inward'; the melted area is unchanged)")
         if self._br_checked != bkey:
             bad, warn = backref.check_program(self.cfg.backref, bkey[1], self.prog, bkey[2])
             self.log.event("recipe", "BR_RULE", "; ".join((bad + warn)[:4]) if bad or warn else

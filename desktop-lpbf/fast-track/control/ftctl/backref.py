@@ -15,10 +15,12 @@ hw/rtc5.py's field = machine - offset puts it ((0, -30) in CAD v2).
   estimate: the keyhole leans by atan(v_scan / v_drill), and v_drill isn't measured for this laser.
 - Scan direction (direction, min_angle_deg): a melt pool's front wall leans its normal back against the scan. Scanning
   away from the lens axis turns that normal toward the lens, and at some radius it points straight back up the beam:
-  up to 26 W into the core over the T3 blanks; scanning at 90 deg or more from outward keeps it to 4.4 W, toward the
-  axis 0.2-4.4 W (sim/run_pool.py direction_rule). 'warn' logs the vectors that break it, 'enforce' refuses them,
-  'off' skips the check. Contours (kind 1) are exempt: a closed loop must point outward somewhere. make_inward() turns
-  a layer's hatch into one that passes (reversed vectors, split where the axis's foot falls inside them).
+  over the T3 blanks up to 29 W into the core, 28 W into the cladding and 141 W onto the collimator's housing;
+  scanning at 90 deg or more from outward keeps the core to 4.1 W, and the rest drops with it (sim/run_pool.py,
+  sim/run_cladding.py). 'inward' (the default) turns the recipe's hatch toward the axis with make_inward() before any
+  check (inward_program: the melted area is the same, the jumps change) and then refuses anything that still breaks
+  the rule; 'enforce' refuses outward hatch without changing it; 'warn' only logs it; 'off' skips the check. Contours
+  (kind 1) are exempt: a closed loop must point outward somewhere.
 - Bare-plate power cap (bare_layers, bare_max_W): off by default (None). Every return scales with the power; the
   commissioning ramp (fast-track README) starts at 50 W.
 """
@@ -28,7 +30,7 @@ from typing import Iterable, List, Tuple
 
 import numpy as np
 
-from .scanprog import Layer
+from .scanprog import Layer, ScanProgram
 
 TOL_MM = 1e-6
 
@@ -114,7 +116,7 @@ def violations(rules, axis, segs, P, v, kind, index: int):
             if out.any():
                 msg = line(f"scanned less than {rules.min_angle_deg:g} deg from straight away from the lens axis "
                            "(the melt pool's front wall can face the lens: scan hatch toward the axis)", out)
-                (errors if rules.direction == "enforce" else warnings).append(msg)
+                (errors if rules.direction in ("enforce", "inward") else warnings).append(msg)
     return errors, warnings
 
 
@@ -134,37 +136,64 @@ def check_program(rules, axis, prog, layers: Iterable[int]):
     return errors, warnings
 
 
-def make_inward(layer: Layer, axis, min_angle_deg: float = 90.0) -> Layer:
+def _turn(s, a):
+    """One hatch vector run toward the axis a: (pieces, changed). Reversed if it runs outward; split at the foot of the
+    perpendicular from the axis if the foot falls inside it (both halves then end at the foot, tangential there)."""
+    p0, p1 = s[:2], s[2:]
+    d = p1 - p0
+    L2 = float(d @ d)
+    t = float(-((p0 - a) @ d) / L2) if L2 > 0 else 0.0
+    if 0.0 < t < 1.0:
+        f = p0 + t * d
+        return [q for q in (np.r_[p0, f], np.r_[p1, f]) if np.hypot(q[2] - q[0], q[3] - q[1]) > 0], True
+    if float(d @ (p0 - a)) > 0:                                  # runs outward from p0: reverse it
+        return [np.r_[p1, p0]], True
+    return [s], False
+
+
+def make_inward(layer: Layer, axis, min_angle_deg: float = 90.0, count: bool = False):
     """The layer with every hatch vector (kind 0) turned to run toward the lens axis: reversed where that's enough,
     split at the foot of the perpendicular from the axis where the foot falls inside it (both halves then run toward
     the foot, tangential there). Contours are kept as they are. The melted area is the same; the scan order and the
-    jumps change. With min_angle_deg 90 every hatch vector passes check_layer's direction rule."""
+    jumps change. With min_angle_deg 90 every hatch vector passes check_layer's direction rule. count=True also returns
+    how many hatch vectors were reversed or split."""
     segs, P, v, kind = _layer_arrays(layer)
     a = np.asarray(axis, float)
     rows, Ps, vs, ks, parts = [], [], [], [], []
     part = np.asarray(getattr(layer, "part", np.zeros(len(segs))))
+    n_changed = 0
     for i, s in enumerate(segs):
         if kind[i] != 0:
             pieces = [s]
         else:
-            p0, p1 = s[:2], s[2:]
-            d = p1 - p0
-            L2 = float(d @ d)
-            t = float(-((p0 - a) @ d) / L2) if L2 > 0 else 0.0
-            if 0.0 < t < 1.0:
-                f = p0 + t * d                                    # the foot: both halves end there
-                pieces = [np.r_[p0, f], np.r_[p1, f]]
-            elif float((p1 - p0) @ (p0 - a)) > 0:                 # runs outward from p0: reverse it
-                pieces = [np.r_[p1, p0]]
-            else:
-                pieces = [s]
+            pieces, ch = _turn(s, a)
+            n_changed += int(ch)
         for q in pieces:
-            if np.hypot(q[2] - q[0], q[3] - q[1]) <= 0 and kind[i] == 0 and len(pieces) > 1:
-                continue
             rows.append(q)
             Ps.append(P[i])
             vs.append(v[i])
             ks.append(kind[i])
             parts.append(part[i])
-    return Layer(layer.index, getattr(layer, "z_mm", 0.0), np.array(rows, float).reshape(-1, 4), np.array(Ps),
-                 np.array(vs), np.array(ks, np.uint8), np.array(parts, np.uint8))
+    out = Layer(layer.index, getattr(layer, "z_mm", 0.0), np.array(rows, float).reshape(-1, 4), np.array(Ps),
+                np.array(vs), np.array(ks, np.uint8), np.array(parts, np.uint8))
+    return (out, n_changed) if count else out
+
+
+def inward_program(prog: ScanProgram, axis, min_angle_deg: float = 90.0) -> Tuple[ScanProgram, int]:
+    """The recipe with every layer's hatch turned toward the lens axis (make_inward), and the number of hatch vectors
+    that were reversed or split. The source, parts and parameter sets are kept; P and v follow each vector's part and
+    kind as before."""
+    segs, kinds, parts, ptr = [], [], [], [0]
+    changed = 0
+    for k in range(prog.n_layers):
+        new, n = make_inward(prog.layer(k), axis, min_angle_deg, count=True)
+        changed += n
+        segs.append(new.segs)
+        kinds.append(new.kind)
+        parts.append(new.part)
+        ptr.append(ptr[-1] + len(new.segs))
+    if not segs:
+        return prog, 0
+    out = ScanProgram(np.vstack(segs), np.concatenate(kinds).astype(np.uint8), np.concatenate(parts).astype(np.uint8),
+                      np.array(ptr, np.int64), prog.meta, prog.source)
+    return out, changed

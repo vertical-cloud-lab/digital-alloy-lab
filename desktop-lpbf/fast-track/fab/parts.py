@@ -998,9 +998,12 @@ def mk04():
 
 # issue 451 (analysis/optics/back-reflection, second study): a glass-bead-blasted powder face returns 0.05 W into the
 # fiber core (0.4 W in 1 % of spots) over the T3 plate at 400 W; an as-faced one with its marks along x returns 4 W, and
-# 22 W in 1 % of spots, and a polished one up to 276 W near the lens axis
+# 22 W in 1 % of spots, and a polished one up to 276 W near the lens axis. What counts is the slope: an RMS slope of
+# 0.3 rad or more (0.2 along one profile, Rdq) keeps it under 0.25 W; a light blast at 0.05-0.1 rad gives 3-10 W bursts
+# (sim/run_sensitivity.py)
 SUB_BLAST_TOL = ("top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly "
-                 "matte with no facing marks left: Ra about 1.5-3 um); flatness 0.02 measured after blasting")
+                 "matte with no facing marks left: Ra about 1.5-3 um, and if a profilometer is at hand an RMS slope "
+                 "Rdq of 0.2 (11 deg) or more); flatness 0.02 measured after blasting")
 SUB_BLAST_FINISH = ("6061: deburr, break edges 0.2-0.5 x 45 deg; top face glass-bead blasted after its final facing "
                     "(issue 451), the rest as machined, Ra 3.2 um")
 SUB_BLAST_CHANGE = ("issue 451: top face glass-bead blasted after facing (was as faced Ra 1.6), so it scatters the "

@@ -267,9 +267,11 @@ def main():
     rng = np.random.default_rng(3)
     fam = RT.families(n_real=4 if quick else 12, quick=quick)
     surfs = {k: fam[k] for k in ("polished", "milled_x", "ground_x", "blasted", "powder")}
-    # a melt pool's dimple (liquid Al): run_pool.py's worst conduction case (2 um deep, 40 wide, 20 um lag, scanning +y)
+    # a melt pool's dimple (liquid Al), 2 um deep, 40 wide, 20 um lag, scanning -y: toward the lens axis over the T3
+    # blanks, as ftctl's direction rule has it. (stray.json was computed before surfaces.reflect_field's sign fix with
+    # this pool scanning +y, which the old sign turned into exactly this case: its mirror image.)
     surfs["melt pool (2 um dimple)"] = RT.Surface("melt pool dimple", 0.88,
-                                                  lambda g, r: S.pool_surface(g, 2.0, 40.0, 20.0, 90.0), 1)
+                                                  lambda g, r: S.pool_surface(g, 2.0, 40.0, 20.0, 270.0), 1)
     xs, ys, xy = RT.plate_grid(4.0 if not quick else 8.0)
     xy = xy[RT.in_blanks(xy)]
     out = dict(parts=PARTS, n_points=int(len(xy)), surfaces={})

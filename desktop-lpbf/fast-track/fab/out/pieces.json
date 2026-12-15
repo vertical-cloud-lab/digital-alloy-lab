@@ -1,5 +1,5 @@
 {
- "made": "2026-12-15 19:48 UTC",
+ "made": "2026-12-15 20:03 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -15405,7 +15405,7 @@
    "manual": [],
    "tol": [
     "OD 39.80 0/-0.025; thickness 6.00 +-0.03; top face flatness 0.02 (powder layer reference)",
-    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um); flatness 0.02 measured after blasting"
+    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um, and if a profilometer is at hand an RMS slope Rdq of 0.2 (11 deg) or more); flatness 0.02 measured after blasting"
    ],
    "notes": [],
    "changes": [
@@ -24462,7 +24462,7 @@
    "tol": [
     "outline 112.00 x 51.00 0/-0.03, R4.9 (it runs in the bore with the heater plate)",
     "thickness 6.00 +-0.03; top face flatness 0.02 (powder layer reference)",
-    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um); flatness 0.02 measured after blasting"
+    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um, and if a profilometer is at hand an RMS slope Rdq of 0.2 (11 deg) or more); flatness 0.02 measured after blasting"
    ],
    "notes": [],
    "changes": [
@@ -27397,7 +27397,7 @@
    "manual": [],
    "tol": [
     "OD 24.80 0/-0.021; thickness 6.00 +-0.03; top face flatness 0.02",
-    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um); flatness 0.02 measured after blasting"
+    "top face: glass-bead blast after the final facing (fine beads, about 2-3 bar, until the face is evenly matte with no facing marks left: Ra about 1.5-3 um, and if a profilometer is at hand an RMS slope Rdq of 0.2 (11 deg) or more); flatness 0.02 measured after blasting"
    ],
    "notes": [],
    "changes": [

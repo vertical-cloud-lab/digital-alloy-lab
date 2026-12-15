@@ -274,8 +274,11 @@ class BackReflection:
                                         # area at 15 mm; inside 14 mm a smooth melt pool can return 7-166 W to the core
     min_speed_mm_s: float = 100.0       # no parked (crawling) beam: a still beam's symmetric keyhole returns up to
                                         # 40-150 W (estimate: the keyhole must lean; LPBF marks at 500-2000 mm/s)
-    direction: str = "warn"             # hatch scanned away from the axis: 'warn' (log), 'enforce' (refuse), 'off'
-    min_angle_deg: float = 90.0         # hatch at least this far from straight outward: the pool's worst 26 -> 4.4 W
+    direction: str = "inward"           # hatch scanned away from the axis: 'inward' (turn the recipe's hatch toward
+                                        # the axis, then refuse what still breaks the rule), 'enforce' (refuse),
+                                        # 'warn' (log), 'off'
+    min_angle_deg: float = 90.0         # hatch at least this far from straight outward: the pool's worst 29 -> 4.1 W
+                                        # into the core, 28 -> 0.2 W into the cladding
     bare_layers: int = 1                # layers that lie on the bare plate (a sparse first layer shows the plate)
     bare_max_W: Optional[float] = None  # power cap on those layers; None: no cap (every return scales with the power)
 

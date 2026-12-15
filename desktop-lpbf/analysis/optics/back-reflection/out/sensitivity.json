@@ -1,0 +1,145 @@
+{
+ "blasted": [
+  {
+   "Rq_um": 0.25,
+   "lc_um": 5.0,
+   "rms_slope_rad": 0.09890438416490974,
+   "worst_W": 0.7715618836690762,
+   "worst_p99_W": 3.2544917590248836,
+   "specular_share": 0.006214993989003789
+  },
+  {
+   "Rq_um": 0.25,
+   "lc_um": 10.0,
+   "rms_slope_rad": 0.04993544411491598,
+   "worst_W": 1.7124435272555636,
+   "worst_p99_W": 7.413841792055624,
+   "specular_share": 0.020103607867945676
+  },
+  {
+   "Rq_um": 0.25,
+   "lc_um": 20.0,
+   "rms_slope_rad": 0.025116504521770004,
+   "worst_W": 1.2261734959148918,
+   "worst_p99_W": 8.90894105265907,
+   "specular_share": 0.06411120350087955
+  },
+  {
+   "Rq_um": 0.5,
+   "lc_um": 5.0,
+   "rms_slope_rad": 0.19780876832981947,
+   "worst_W": 0.21007567892444715,
+   "worst_p99_W": 1.2850316031862223,
+   "specular_share": 0.0009769151024320293
+  },
+  {
+   "Rq_um": 0.5,
+   "lc_um": 10.0,
+   "rms_slope_rad": 0.09987088822983196,
+   "worst_W": 0.70945999491398,
+   "worst_p99_W": 3.338120646234791,
+   "specular_share": 0.003638321728796278
+  },
+  {
+   "Rq_um": 0.5,
+   "lc_um": 20.0,
+   "rms_slope_rad": 0.05023300904354001,
+   "worst_W": 1.8143080941894032,
+   "worst_p99_W": 10.533368920566902,
+   "specular_share": 0.015346298578425734
+  },
+  {
+   "Rq_um": 1.0,
+   "lc_um": 5.0,
+   "rms_slope_rad": 0.39561753665963895,
+   "worst_W": 0.053862411944837575,
+   "worst_p99_W": 0.3893977772976383,
+   "specular_share": 0.0002437877919728503
+  },
+  {
+   "Rq_um": 1.0,
+   "lc_um": 10.0,
+   "rms_slope_rad": 0.19974177645966393,
+   "worst_W": 0.21831862876636396,
+   "worst_p99_W": 1.105928035953795,
+   "specular_share": 0.0011056308916619873
+  },
+  {
+   "Rq_um": 1.0,
+   "lc_um": 20.0,
+   "rms_slope_rad": 0.10046601808708001,
+   "worst_W": 0.6281869043625368,
+   "worst_p99_W": 6.201680293880503,
+   "specular_share": 0.0033973155428451305
+  },
+  {
+   "Rq_um": 2.0,
+   "lc_um": 5.0,
+   "rms_slope_rad": 0.7912350733192779,
+   "worst_W": 0.023443222206456584,
+   "worst_p99_W": 0.14599446814399783,
+   "specular_share": 9.390720882207993e-05
+  },
+  {
+   "Rq_um": 2.0,
+   "lc_um": 10.0,
+   "rms_slope_rad": 0.39948355291932786,
+   "worst_W": 0.052249118369784645,
+   "worst_p99_W": 0.36887914252281523,
+   "specular_share": 0.0002668149113883397
+  },
+  {
+   "Rq_um": 2.0,
+   "lc_um": 20.0,
+   "rms_slope_rad": 0.20093203617416003,
+   "worst_W": 0.23278581882146282,
+   "worst_p99_W": 2.6591265220219045,
+   "specular_share": 0.0008427662917304016
+  },
+  {
+   "Rq_um": 3.0,
+   "lc_um": 5.0,
+   "rms_slope_rad": 1.1868526099789167,
+   "worst_W": 0.022682924310379656,
+   "worst_p99_W": 0.10180223512700633,
+   "specular_share": 8.530184821549135e-05
+  },
+  {
+   "Rq_um": 3.0,
+   "lc_um": 10.0,
+   "rms_slope_rad": 0.5992253293789916,
+   "worst_W": 0.026980690382764873,
+   "worst_p99_W": 0.19427545932950313,
+   "specular_share": 0.0001051868852225853
+  },
+  {
+   "Rq_um": 3.0,
+   "lc_um": 20.0,
+   "rms_slope_rad": 0.30139805426124006,
+   "worst_W": 0.12382193374213556,
+   "worst_p99_W": 1.5015027979062094,
+   "specular_share": 0.00027729522674125765
+  }
+ ],
+ "linear": {
+  "liquid_R": {
+   "base": 0.88,
+   "high": 0.96,
+   "factor": 1.0909090909090908,
+   "note": "every melt-pool number scales with it"
+  },
+  "blasted_R": {
+   "base": 0.7,
+   "high": 0.9,
+   "factor": 1.2857142857142858,
+   "note": "the blasted plate's numbers scale with it (estimate)"
+  },
+  "v_coat": {
+   "factor": 1.135447460360118,
+   "note": "a V-coated slide passes more light both ways (ft1t3-optics.md)"
+  },
+  "laser_power": {
+   "note": "every return scales with the power at the plate: 200 W halves them"
+  }
+ }
+}

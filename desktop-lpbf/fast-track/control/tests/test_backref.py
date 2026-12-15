@@ -46,14 +46,16 @@ def test_each_rule_on_its_own():
     ok = layer([[10.0, 5.0, 0.0, 5.0]])                              # 35 mm out, toward the axis's side
     assert BR.check_layer(rules, AXIS, ok) == ([], [])
     e, _ = BR.check_layer(rules, AXIS, layer([[-10.0, -20.0, 10.0, -20.0]]))   # 10 mm from the axis
-    assert len(e) == 1 and "keep-out" in e[0]
+    assert any("keep-out" in x for x in e)                           # (its second half also runs outward)
     assert BR.check_layer(rules, AXIS, layer([[5.02, 5.0, 5.0, 5.0]])) == ([], [])  # a 0.02 mm edge piece is fine
     e, _ = BR.check_layer(rules, AXIS, layer([[10.0, 5.0, 0.0, 5.0]], v=20.0))  # crawling
     assert any("slower" in x for x in e)
-    e, w = BR.check_layer(rules, AXIS, layer([[0.0, 0.0, 0.0, 10.0]]))         # hatch straight outward: a warning
+    warn = dataclasses.replace(rules, direction="warn")
+    e, w = BR.check_layer(warn, AXIS, layer([[0.0, 0.0, 0.0, 10.0]]))          # hatch straight outward: a warning
     assert e == [] and len(w) == 1 and "away from the lens axis" in w[0]
-    e, w = BR.check_layer(dataclasses.replace(rules, direction="enforce"), AXIS, layer([[0.0, 0.0, 0.0, 10.0]]))
-    assert len(e) == 1 and w == []
+    for mode in ("enforce", "inward"):                                # 'inward' turns the recipe first, then refuses
+        e, w = BR.check_layer(dataclasses.replace(rules, direction=mode), AXIS, layer([[0.0, 0.0, 0.0, 10.0]]))
+        assert len(e) == 1 and w == []
     assert BR.check_layer(dataclasses.replace(rules, direction="off"), AXIS, layer([[0.0, 0.0, 0.0, 10.0]])) == ([], [])
     # contours are exempt from the direction rule
     assert BR.check_layer(dataclasses.replace(rules, direction="enforce"), AXIS,
@@ -91,8 +93,33 @@ def test_the_focus_ladder_runs_toward_the_axis():
         assert BR.check_layer(rules, AXIS, ladder_layer(x0=x0)) == ([], [])
 
 
-def test_the_default_recipe_passes_and_warns(rig):
+def test_inward_program_turns_every_layer_and_keeps_the_area():
+    prog = synthetic(4, size=10.0)
+    new, n = BR.inward_program(prog, AXIS)
+    assert n > 0 and new.n_layers == prog.n_layers and new.source == prog.source
+    enforce = dataclasses.replace(BackReflection(), direction="enforce")
+    assert BR.check_program(enforce, AXIS, new, range(new.n_layers)) == ([], [])
+    for k in range(prog.n_layers):
+        a, b = prog.layer(k), new.layer(k)
+        assert abs(np.hypot(*(a.segs[:, 2:] - a.segs[:, :2]).T).sum()
+                   - np.hypot(*(b.segs[:, 2:] - b.segs[:, :2]).T).sum()) < 1e-6
+        assert (b.kind == 1).sum() == (a.kind == 1).sum()
+    again, n2 = BR.inward_program(new, AXIS)
+    assert n2 == 0 and np.array_equal(again.segs, new.segs)             # a turned recipe stays as it is
+
+
+def test_the_default_recipe_is_turned_inward_and_completes(rig):
     r = rig(prog=synthetic(3, size=10.0))
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete", s.get("fault")
+    assert any(e["code"] == "BR_RULE" and "turned toward the lens axis" in e["text"] for e in r.log.events)
+    assert not any(e["kind"] == "warning" and e["code"] == "BR_RULE" for e in r.log.events)
+
+
+def test_warn_mode_runs_outward_hatch_and_logs_it(rig):
+    cfg = Config()
+    cfg = dataclasses.replace(cfg, backref=dataclasses.replace(cfg.backref, direction="warn"))
+    r = rig(cfg, prog=synthetic(3, size=10.0))
     s = r.run(3, finish=False)
     assert s["result"] == "complete", s.get("fault")
     assert any(e["kind"] == "warning" and e["code"] == "BR_RULE" for e in r.log.events)
