@@ -125,7 +125,8 @@ written from AMAZEMET's training videos.
 AMAZEMET's FAQ adds that its crucibles "often need to be changed depending on the alloy ... and can introduce
 inclusions". For aluminum with Zr, Ti or Hf it suggests "a two step approach": a master alloy arc-melted in a
 water-cooled copper crucible, then charged with the base metal into the induction crucible. The lab can't do the
-first step without an arc melter.
+first step without an arc melter, but foundry master alloys such as Al-5Ti-1B (which Pourkhorshid used, §6.2) and
+Al-Zr or Al-Sc are sold to be charged this way (estimate; not priced here).
 
 ### 2.2 Where it stands now
 
@@ -188,7 +189,8 @@ From [`lasers.py`](../fast-track/analysis/configurations/lasers.py) and
 - **No laser chain.** The fast-track plan prices one but hasn't bought it ([`parts.csv`](../fast-track/parts.csv)).
   The laser enclosure, the interlocks, the eyewear and the LSO's approval are all still to come
   ([`../fast-track/day0/`](../fast-track/day0/README.md)).
-- **No working collection cup** (§2.2), and no arc melter for master alloys with Zr, Ti or Hf (§2.1).
+- **No working collection cup** (§2.2), and no arc melter for master alloys with Zr, Ti or Hf, though bought
+  foundry master alloys can stand in (§2.1).
 - **No microscope and no machine tools.** Powder imaging already goes to BYU's electron microscopy facility (SEM/EDS),
   and made parts to BYU's shops (EB 117 and the CTB shop) ([`inventory.csv`](../pareto/byu-built/inventory.csv)).
   Sectioned tracks would go the same way. For composition, BYU's Spectroscopic Facility runs an Agilent 8900
