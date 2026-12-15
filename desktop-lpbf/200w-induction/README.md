@@ -693,8 +693,9 @@ safety kit's powder items, and the A = 0.20 powder fit.
    the first (8 turns, 1.13 µH) would run at 40 kHz if the furnace coil runs at 30 kHz, and at 60.2 kHz, just past the
    band's top, if it runs at 45 kHz (staying in band would take 1.14 µH). It couples better too, 46 % at 400 °C, and
    the 90 kvar limit still allows 2.1 kW into the plate (model, [`out/induction_em.json`](out/induction_em.json)
-   `tuning`). The furnace coil's frequency isn't recorded, so read it off the generator with the crucible in before
-   winding a coil.
+   `tuning`). The furnace coil's frequency isn't recorded (the furnace paper's
+   [plan](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/paper/PLAN.md#L274) still lists
+   measuring it as a to-do), so read it off the generator with the crucible in before winding a coil.
 3. **EMI** at 30–60 kHz on the galvo drive, the thermocouples and the Pi I/O.
 4. **Laser safety.** The coil and its leads have to sit inside the Class 1 box.
 
