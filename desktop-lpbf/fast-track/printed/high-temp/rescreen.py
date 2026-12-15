@@ -175,7 +175,7 @@ SCENARIOS = {
         "lines": [
             ("new", "PPS-CF filament, one 0.75 kg spool (PC and PETG are in the lab)", 0.0, 0.0,
              "PRICE:Bambu PPS-CF"),
-            ("new", "PPS-GF20 filament (grey; the only H2D grade over 200 C HDT at 1.8 MPa, annealed), one 0.5 kg "
+            ("new", "PPS-GF20 filament (gray; the only H2D grade over 200 C HDT at 1.8 MPa, annealed), one 0.5 kg "
                     "spool", 0.0, 0.0, "PRICE:Polymaker Fiberon PPS-GF20"),
             ("new", "aluminum foil tape, high-temperature white paint, M3 heat-set inserts", 30.0, 60.0, "estimate"),
             ("new", "a solar power meter (to set a halogen lamp to 1-4 suns, 0.1-0.4 W/cm2) and four type K "

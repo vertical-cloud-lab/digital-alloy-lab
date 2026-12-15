@@ -19,7 +19,7 @@ Surface values (all estimates; the README gives the reasoning and the ranges):
 
     /tmp/venv312/bin/python desktop-lpbf/fast-track/printed/high-temp/fea_coated.py [scatter|recoater|nozzle|all|gf20]
 
-`gf20` runs only Polymaker's PPS-GF20 (grey, and aluminum-taped) through all three cases and merges its rows in.
+`gf20` runs only Polymaker's PPS-GF20 (gray, and aluminum-taped) through all three cases and merges its rows in.
 
 Writes out/fea_coated.json and out/fea_coated.md. Decks go to $PRINTED_RUN (/tmp/printed-ccx).
 """
@@ -70,14 +70,14 @@ SCATTER_MATS = ["6061-T6", "6061-T6, eps 0.1", "PPS-CF (FDM)", "PPA-CF (FDM)"] +
 # knock(T) is read off the TDS's 1.8 MPa HDT curve for the 130 C anneal (ISO 75 flatwise: 0.34 mm = 0.2 % strain, so
 # E(T) = 1.8 / (1.8 / 4111 + 6 s(T) h / L^2) with h 4 mm, L 64 mm; s about 0.01 mm at 90 C, 0.05 at 100, 0.13 at 110,
 # 0.27 at 120) and above 125 C off the 0.45 MPa curve. It is an estimate: a 2 K/min ramp includes some creep. The
-# grey colour's alpha1070 (0.6, between white 0.2 and carbon black 0.9), k and the 10 h creep factor are estimates.
+# gray color's alpha1070 (0.6, between white 0.2 and carbon black 0.9), k and the 10 h creep factor are estimates.
 MAT.MATS["PPS-GF20 (FDM)"] = dict(
     process="FDM, in-house H2D", E_xy=4552, E_z=2557, nu=0.35, rho=1360, k=0.3, alpha1070=0.6, HDT045=236.3, Tg=95.0,
     knock=MAT._interp([(20, 1.0), (80, 0.92), (90, 0.88), (100, 0.60), (110, 0.37), (120, 0.22), (126, 0.18),
                        (150, 0.135), (200, 0.085), (236, 0.05)]),
-    creep10h=0.8, color="grey",
+    creep10h=0.8, color="gray",
     src="Polymaker Fiberon PPS-GF20 TDS V1.1 (E 4.55 / 2.56 GPa XY / Z, annealed 130 C 10 h; HDT 236.3 / 125.8 C; "
-        "Tg 95.0 C; 1.36 g/cm3); knock read off its HDT curves (estimate); alpha1070 (grey), k and creep estimates")
+        "Tg 95.0 C; 1.36 g/cm3); knock read off its HDT curves (estimate); alpha1070 (gray), k and creep estimates")
 GF20 = ["PPS-GF20 (FDM)", add_variant("PPS-GF20 (FDM)", "Al tape")]
 
 

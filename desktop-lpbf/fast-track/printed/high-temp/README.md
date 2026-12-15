@@ -92,7 +92,7 @@ with PC and PETG from the lab's stock as controls. Sizes and loads are in
 | # | Coupon | Decides |
 |---|---|---|
 | 1 | Cantilever strips with a 50 g tip load on the H2D's bed at 60, 80 and 100 °C, read at 10 min, 1 h and 10 h | creep of printed grades, unpublished above 100 °C |
-| 2 | Tiles under a halogen lamp set to 0.1–0.4 W/cm² with a solar meter: bare, taped, white; grey PPS-GF20 | whether the skins absorb as little as assumed (α 0.12 and 0.20) |
+| 2 | Tiles under a halogen lamp set to 0.1–0.4 W/cm² with a solar meter: bare, taped, white; gray PPS-GF20 | whether the skins absorb as little as assumed (α 0.12 and 0.20) |
 | 3 | Bars annealed at 130 °C, as in Lyu 2024, and at the makers' higher settings (PPS-CF 200 °C, PPS-GF20 230 °C), measured before and after | annealing shrinkage and warp |
 | 4 | M3 heat-set inserts torqued, held 24 h at 100 °C, then loosened | whether inserts hold in a hot print |
 | 5 | Blocks dried, weighed to 0.1 mg, baked 24 h at 125 °C, weighed again | mass loss, a rough stand-in for E595 |
