@@ -788,8 +788,10 @@ answer, reference list and full trajectory:
 - A Monte Carlo availability model with four scenarios, its outputs and two plots (§3.2, §5).
 - A maintenance plan and a spares list with prices ([`maintenance-plan.md`](maintenance-plan.md)).
 - 38 first-hand reports of outages, failed builds, fires, lab-built machines' design faults and makers that
-  failed ([`anecdotes.csv`](anecdotes.csv), §1.5). A sub-agent checked each quote against its page; 13 were
-  re-read in the main session (`checked_by_hand`).
+  failed ([`anecdotes.csv`](anecdotes.csv), §1.5). A sub-agent checked each quote against its page, and 13
+  were re-read in the main session (`checked_by_hand`). On 2026-12-15 a script found 33 of the 36 quotes word
+  for word on their live pages; the other three are in PDFs read by hand. The two reports through Edison carry
+  no quote.
 - Six Edison literature tasks, fetched and committed with their trajectories.
 - Two independent reviews of this folder: no errors in the model code or its numbers; 16 overstated or
   inconsistent statements in the first and 8 in the second, all corrected. All 157 links were checked on
