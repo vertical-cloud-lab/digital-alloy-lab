@@ -257,9 +257,10 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   rate gains less, and for alloys already open at 30 µm it can fall: AlSi10Mg on a 200 °C plate builds 7.5 cm³/h at 20
   µm against 9.1 at 30 µm (model). A hand-spread layer varies by ±10–20 µm (Edison's
   [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as a 20 µm layer itself, so those need FT-1's
-  recoater rather than FT-0's 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate). The
-  remelting screen cares less: its calorimetry measures absorbed energy against the power taken as incident, so the
-  loss folds into the measured absorptivity (estimate).
+  recoater rather than FT-0's 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate).
+  Low-power machines make the same trade: the refined 6061 above was built at 80–95 W with 15 µm layers on a Concept
+  Laser Mlab (Edison's preheat review). The remelting screen cares less: its calorimetry measures absorbed energy
+  against the power taken as incident, so the loss folds into the measured absorptivity (estimate).
 
 **Alloys with a window, of eight**, at powder absorptivity 0.20 (and 0.15), with the 76 µm spot
 ([`windows_200w.csv`](out/windows_200w.csv), [`windows_200_vs_400.csv`](out/windows_200_vs_400.csv),
