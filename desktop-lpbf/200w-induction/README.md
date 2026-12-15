@@ -40,7 +40,9 @@ commit and a line. In the text they are called the lab's records, with the file 
   reaches the powder. In the window model, with 30 µm consolidated layers (about 60 µm as spread), that opens 2 of
   the 8 alloys on a 25 °C plate, 6 at 200 °C and all 8 at 300 °C (6 if the powder absorbs 0.15 instead of 0.20) and
   400 °C (8 either way) (§3.6). So a single-layer screen on a 300–400 °C hot block reaches every alloy the model
-  covers. At 400 W (348 W through the optics) a 25 °C plate already opens all eight.
+  covers. Coarse powder absorbs less: a 15–63 µm cut of a coarse run may absorb only 0.14–0.23 (from Solyaev 2025),
+  and a 400 °C block keeps all eight open down to 0.13, so plan on 400 °C (§3.6). At 400 W (348 W through the
+  optics) a 25 °C plate already opens all eight.
 - **Can the induction module cast without atomizing? Yes, in two ways, but only with AMAZEMET's agreement.** AMAZEMET
   has offered "granulating or ingot casting as an option" for this furnace (its 2023 rePOWDER page, §4), but the
   lab's notes infer that its unit has no casting option fitted, and no record shows AMAZEMET allowing or forbidding a
@@ -716,7 +718,8 @@ Two 2026 reports on ultrasonic aluminum powder give no yield, so neither enters 
 - 3D Lab, which makes the ATO atomizers, reported a sieved fine fraction with D10/D50/D90 of 29.9/41.4/55.4 µm from
   the "final high-frequency" trials of its aluminum project, without the yield or the frequency
   ([Metal AM, 2026-11-26](https://www.metal-am.com/3d-lab-completes-ultrasonic-atomisation-research-into-advanced-aluminium-alloys-for-am/),
-  read through the lab Pi). That D50 matches Solyaev's 41 µm AlSi10Mg fraction, which absorbed 0.22–0.27 (§3.6).
+  read through the lab Pi). That D50 matches Solyaev's 41 µm AlSi10Mg fraction, which absorbed 0.22–0.27 (its Table 3;
+  §3.6).
 
 **At the lab's 40 kHz.** Lang's capillary-wave relation puts the median droplet at 0.34 times the wavelength (Lang
 1962, [doi:10.1121/1.1909020](https://doi.org/10.1121/1.1909020)), so size scales as f^(−2/3). Moving a 60 kHz distribution to 40 kHz makes it 1.31× coarser, which matches AMAZEMET's own d50
@@ -1029,8 +1032,8 @@ powder only tells you absorptivity (§6.5).
     lased with tracks and pads
     ([CMU news](https://engineering.cmu.edu/news-events/news/2017/08/10-webler-industrial-heating.html)). No
     comparison against printed parts was reported.
-  - A DLR group used the same funnel for aluminum alloys made from scrap mixtures. It cast and remelted the
-    candidates that its CALPHAD and machine-learning screen picked and ran laser line scans on them at different
+  - A DLR group used castings as the first filter for aluminum alloys made from scrap mixtures. It cast and remelted
+    the candidates that its CALPHAD and machine-learning screen picked and ran laser line scans on them at different
     solidification rates. Only then did it make powder, of one composition, for in-situ LPBF under synchrotron
     microtomography (Euromat 2025 talk, [abstract](https://elib.dlr.de/215298/); not peer-reviewed, no full text).
 - **A patent claims a similar coupon screen as a step in making powder.** US 12,422,424 B1 (Tailored Alloys LLC,
