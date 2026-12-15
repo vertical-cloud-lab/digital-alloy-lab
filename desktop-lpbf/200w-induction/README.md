@@ -67,7 +67,7 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 | **2** | **Hot-block preheat to 300–450 °C** under the laser (issue option 2, resistive) | Matches a bare-surface 200 W pool to a powder-layer LPBF pool; tests preheat as a remedy for cracking and stress | Good for pool size (within 5 % in the check, §3.4a), and for how cracking changes with preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells are 43–49 % coarser | **$740–1,500** (parts.csv H2, H3, H4b, plus estimates) | 1–2 weeks after the station (estimate) |
 | **3** | **Thin powder layers** on hot buttons of the same composition (issue option 3) | Powder absorptivity, single-layer consolidation, balling, spatter, and cracking in a layer made from powder | One layer only. On a substrate of another composition, the substrate dilutes the layer | **$2,500–6,000** powder kit (parts.csv S13–S21; the top end is S20, a vacuum listed for metal dust, if the room's doesn't qualify), plus a powder source | 2–4 weeks after the station (estimate); powder sets the date |
 | **4** | **Induction preheat under the laser** (issue option 2, induction): a pancake coil under a plate, or the laser down the furnace's tube | As rank 2, plus fast heating above 500 °C | As rank 2 | **$1,500–4,000** (a pyrometer from about $1,000, plus estimates) | 4–8 weeks after the station (estimate) |
-| — | **Procurement path** (issue option 5): 400 W now if OCO still has L1; else 200 W now, 400–500 W later | With L1, one station screens at 200 W and runs LPBF at 400 W. With L1b, screening starts months before LPBF does | 400 W opens all eight alloys on a 25 °C plate in the window model; 200 W opens four (§5.5) | L1 at 400 W: about $2,500, in stock at OCO on 2026-12-15, the price of L1b. Else 400 W: $4,000–4,500 (L1d); 500 W: $1,500–7,500 (L1g, L1e) | As rank 1: only the laser changes |
+| — | **Procurement path** (issue option 5): 400 W now if OCO still has L1; else 200 W now, 400–500 W later | With L1, one station screens at 200 W and runs LPBF at 400 W. With L1b, screening starts months before LPBF does | 400 W opens all eight alloys on a 25 °C plate in the window model, even after the optics' losses; 200 W opens four, or two after the losses (§3.2, §5.5) | L1 at 400 W: about $2,500, in stock at OCO on 2026-12-15, the price of L1b. Else 400 W: $4,000–4,500 (L1d); 500 W: $1,500–7,500 (L1g, L1e) | As rank 1: only the laser changes |
 
 ## 2. What the lab has, and what it doesn't
 
@@ -793,7 +793,7 @@ trusting the screen.
 
 | Weeks (estimate) | Furnace | Laser station | Decision |
 |---|---|---|---|
-| 0–2 | Buy the casting kit and machine the new graphite cups, as the furnace's own cup was machined in-house. Write the melting procedure (argon only, dry tools, chill). Cast references from bar or ingot: AlSi10Mg, 6061, 7075, 1100; and Hyer's Al-0.5Si, Al-1Si, Al-2Si, Al-4Si and Al-12.6Si from an Al-20Si master alloy and 1100. Section them; ICP-MS and porosity | Phone OCO; order L1 (400 W) or, if it's gone, L1b, and the rest of the station; start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Compositions within tolerance? Pores under 1 % (target)? |
+| 0–2 | Buy the casting kit and machine the new graphite cups, as the furnace's own cup was machined in-house. Write the melting procedure (argon only, dry tools, chill). Cast references from bar or ingot: AlSi10Mg, 6061, 7075, 1100; and Hyer's Al-0.5Si, Al-1Si, Al-2Si, Al-4Si and Al-12.6Si from an Al-20Si master alloy and 1100. Section them; ICP-MS and porosity | Phone OCO; order L1 (400 W, on a two-pole 208/240 V circuit) or, if it's gone, L1b, and the rest of the station; ask IPG to confirm the laser's back-reflection protection by serial number (#454); start the LSO steps in [`day0/`](../fast-track/day0/README.md) | Compositions within tolerance? Pores under 1 % (target)? |
 | 2–6 | Cast the first new compositions (Al-Zr, Al-Mn-Cr-Zr, Al-Ce, lean Al-Mg-Si), two buttons each. Record a thermocouple cooling curve for each | Laser checks (power with L9, focus ladder on bead-blasted 6061 tilted as the back-reflection study says, rung 1); build the hot block | Laser passes its checks inside the return window? |
 | 4–8 | Age the reference tracks in the furnace: 150–400 °C, thermocouple control | Reference matrix: tracks at 0.1–1.0 m/s and 5 × 5 mm pads at 25 °C, 200 °C and T0*. Calorimetric absorptivity on each button | Does the screen reproduce the known LPBF ranking? Measured A against the model? |
 | 8–12 | Cast the next round from what the first one ranks | Matrix on 6–10 new compositions; SEM/EBSD and microhardness at BYU | Pick 2–3 compositions for atomizing and LPBF at 400–500 W |
@@ -830,6 +830,8 @@ graphite cups (estimate).
   within the casting review's windows, chill, and compare one composition with powder LPBF.
 - Liquation cracking is invisible to first-pass tracks: use pads and, later, rank 3.
 - Mg or Zn comes out off target: overcharge as in §4, and correct each charge from the last button's ICP.
+- A patent claims a route from a coupon screen to powder (US 12,422,424 B1, §5.1): ask BYU's technology transfer
+  office before atomizing a composition the screen picked.
 
 ## 7. Models
 
