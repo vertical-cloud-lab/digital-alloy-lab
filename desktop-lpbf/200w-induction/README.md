@@ -23,7 +23,9 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   composition's unknown absorptivity needs. Thinner, 20 µm layers win much of it back (at 174 W, six alloys on a 25 °C
   plate and all eight on a 200 °C plate), but a hand-spread layer can vary by ±10–20 µm or more (an uncited estimate
   in Edison's [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as the layer itself, so they need
-  FT-1's recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)).
+  FT-1's recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)). A 95 W machine made
+  Scalmalloy over 99 % dense with 15 µm layers and slow scans, at about 2 cm³/h, in sets this model calls lack of
+  fusion, so for slow scans with thin layers the model may be pessimistic (Martucci 2022, §3.2).
 - **But the 400 W laser the fast-track plan was drawn around is still for sale, at the 200 W unit's price.** L1 (IPG
   YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
   still listed the same unit at about $2,000, "1 in stock · ready to ship", on 2026-12-11
@@ -242,13 +244,27 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   was fitted to, so this is a consistency check, not an independent test. So 200 W can fuse layers of all eight
   (whether they crack is a separate question, §5.1), but only by spending the margin that a new composition's unknown
   absorptivity needs. Edison's [preheat review](edison/preheat-induction/answer.md) lists more low-power builds:
-  AlSi10Mg also on a Renishaw AM250; early SLM work in which AlMg3, AlMgSi0.5, AlSi12 and AlSi10Mg reached about 100 %
-  density, and which needed at least 150 W at a slow 50 mm/s for 50 µm layers (as Buchbinder et al. 2011 summarize it,
-  in the text Edison extracted); and a 6061 refined with Ti and B₄C, crack-free at 80–95 W with 15 µm layers. In the
-  builds these sources describe, unmodified 6061 and 7075 cracked (Rosito 2023 in the preheat review; Velikajne 2026
-  for 7075 on plates up to 400 °C, §5.2), and 2024 cracked at all but the closest point spacing (Del Guercio 2024,
-  §5.1). For 6061 on a 200 °C plate, changing the parameters shrank the cracks without removing them, and a 500 °C
-  plate stopped them (Uddin 2018, §5.2).
+  AlSi10Mg also on a Renishaw AM250, whose laser exposes point by point rather than scanning continuously (Edison's
+  [low-power review](edison/low-power-thin-layers/answer.md)); early SLM work in which AlMg3, AlMgSi0.5, AlSi12 and
+  AlSi10Mg reached about 100 % density, and which needed at least 150 W at a slow 50 mm/s for 50 µm layers (as
+  Buchbinder et al. 2011 summarize it, in the text Edison extracted); and a 6061 refined with Ti and B₄C, crack-free
+  at 80–95 W with 15 µm layers. In the builds these sources describe, unmodified 6061 and 7075 cracked (Rosito 2023 in
+  the preheat review; Velikajne 2026 for 7075 on plates up to 400 °C, §5.2), and 2024 cracked at all but the closest
+  point spacing (Del Guercio 2024, §5.1). For 6061 on a 200 °C plate, changing the parameters shrank the cracks
+  without removing them, and a 500 °C plate stopped them (Uddin 2018, §5.2).
+- **A 95 W build suggests the model is pessimistic for slow scans with thin layers.** Edison's
+  [low-power review](edison/low-power-thin-layers/answer.md) found one complete dense recipe well below 200 W.
+  Martucci et al. built Scalmalloy (Al-Mg-Sc-Zr) over 99 % dense, by polished sections, at 95 W on a Concept Laser
+  Mlab cusing R with a 50 µm spot, 15 µm layers, a 105 µm hatch and 0.2–0.345 m/s, on an Al substrate with no preheat
+  stated (2022, [doi:10.3390/ma15093123](https://doi.org/10.3390/ma15093123); checked against the paper). That is
+  21–36 mm²/s, or 1.1–2.0 cm³/h. This model, with its Al-Mg proxy and A = 0.20, calls those sets lack of fusion, at
+  Tang sums of 1.6–1.8 (1.5–1.6 if the 50 µm is a full width at half maximum, 85 µm at 1/e²). It fuses them only if
+  the powder absorbs 0.25–0.29, though it ranks them the right way: its sum rises to 2.1–2.3 at 0.8 m/s, where the
+  parts were 95.6 % dense ([`out/martucci_check.json`](out/martucci_check.json); `python models/meltpool_200w.py
+  margins`). Kempen's sets sat at the model's edge; these sit well past it. At the 1/e² reading they run at King's
+  numbers of 26–35, past the windows' 22.5 and near a keyhole, where absorptivity rises (§3.2a), so the model may
+  undercount what 200 W can fuse at slow speeds. That regime builds slowly, and how much a new composition absorbs in
+  it is no better known (estimate).
 - **Optics losses make it thinner still, and thinner layers win much of it back.** The windows above take all 200 W to
   the surface, as the fast-track configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's
   power reaches the powder (mirrors, f-theta lens, window and an uncoated cover slide;
@@ -261,9 +277,11 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   rate gains less, and for alloys already open at 30 µm it can fall: AlSi10Mg on a 200 °C plate builds 7.5 cm³/h at 20
   µm against 9.1 at 30 µm (model). A hand-spread layer can vary by ±10–20 µm or more (an uncited estimate in Edison's
   [thin-layer review](edison/preplaced-thin-layers/answer.md)), as much as a 20 µm layer itself, so those need FT-1's
-  recoater rather than FT-0's 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate). The
-  remelting screen cares less: its calorimetry measures absorbed energy against the power taken as incident, so the
-  loss folds into the measured absorptivity (estimate).
+  recoater rather than FT-0's 48 mm spreader bar ([`fast-track/README.md`](../fast-track/README.md); estimate).
+  Martucci's 15 µm layers (above) were spread from powder sieved to 20–50 µm and dried at 90 °C for 2 h, and Edison's
+  [low-power review](edison/low-power-thin-layers/answer.md) found no measurement of how evenly any recoater lays
+  15–25 µm Al layers. The remelting screen cares less: its calorimetry measures absorbed energy against the power
+  taken as incident, so the loss folds into the measured absorptivity (estimate).
 
 **Alloys with a window, of eight**, at powder absorptivity 0.20 (and 0.15), with the 76 µm spot
 ([`windows_200w.csv`](out/windows_200w.csv), [`windows_200_vs_400.csv`](out/windows_200_vs_400.csv),
@@ -911,7 +929,7 @@ graphite cups (estimate).
 
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
-| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W); `trapp_onset.json` (`trapp` mode); `windows_delivered.csv` (`delivered` mode, the compare400 search at the power the optics deliver); `windows_margins.csv` and `kempen_check.json` (`margins` mode: the windows with and without the margin, and Kempen 2011's 200 W sets) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit (§3.2) |
+| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W); `trapp_onset.json` (`trapp` mode); `windows_delivered.csv` (`delivered` mode, the compare400 search at the power the optics deliver); `windows_margins.csv`, `kempen_check.json` and `martucci_check.json` (`margins` mode: the windows with and without the margin, Kempen 2011's 200 W sets and Martucci 2022's 95 W ones) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit, and Martucci 2022's dense 95 W sets past it (§3.2) |
 | [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a BN-washed graphite cup or an alumina crucible in a graphite cup, at 30, 45 and 60 kHz; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
 | [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze, cool-down and evaporation for the two new cups (the furnace's own holds about 2 g); whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
@@ -921,7 +939,7 @@ graphite cups (estimate).
 | [`models/plots.py`](models/plots.py) | The six figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
 
 Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib: `python models/meltpool_200w.py` (about 90
-s cold), and its `compare400` (about 15 s), `delivered` (about 15 s), `margins` (about 16 s) and `trapp` (1 s) modes,
+s cold), and its `compare400` (about 15 s), `delivered` (about 15 s), `margins` (about 17 s) and `trapp` (1 s) modes,
 `python models/induction_em.py` (about 30 s), `python models/plate_thermal.py` (about 4 min), `python
 models/fd_check.py` (about 7 min) and `python models/fd_check.py sections` (40 s), `python models/furnace_casting.py`,
 `python models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`.
@@ -940,27 +958,29 @@ Edison runs (LITERATURE_HIGH) are in [`edison/`](edison/), each with its query, 
 | [`absorptivity-calorimetry`](edison/absorptivity-calorimetry/answer.md) | Al absorptivity at 1070 nm by calorimetry, melt-pool scaling, keyhole thresholds, cell spacing, a calorimetry protocol |
 | [`crack-indices`](edison/crack-indices/answer.md) | Published Kou-index, CSC and freezing-range values for reference Al alloys; how well they ranked LPBF cracking; crack metrics from single tracks and pads; additions that stop cracking |
 | [`mg-zn-recovery`](edison/mg-zn-recovery/answer.md) | Measured Mg, Zn and Li losses in small melts under argon and vacuum, starting overcharges, and composition checks for 10–30 g buttons |
+| [`low-power-thin-layers`](edison/low-power-thin-layers/answer.md) | Al LPBF at 200 W or less with 15–25 µm layers, the minimum power against layer thickness, how evenly recoaters lay thin Al layers, and the same alloy at 200 W and 400 W |
 
 **Corrections to the round-1 queries:** they said the lab "has" a 200 W laser and a gas atomizer that makes 0.5–2 kg
 batches. It owns no laser yet, and its atomizer is the AMAZEMET rePOWDER ultrasonic unit. Neither error changes what
 the answers found in the literature.
 
-**Checks:** all 29 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
+**Checks:** all 30 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
 check found that Caprio 2020 is about TiAl, Lane 2020 about IN625, and Hoseinpur 2020 about Si-Al melts at 1500 °C,
-and this README says so. Most of the papers' own numbers are as Edison extracted them. Nine were checked against the
+and this README says so. Most of the papers' own numbers are as Edison extracted them. Ten were checked against the
 open-access papers: Kou 2021's index values (his Figure 7), Del Guercio 2024's setup and crack results (its text and
 Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, Pourkhorshid 2025's remelting screen, Hu 2022's
 Li losses, Velikajne 2026's 7075 preheat results, Casati 2018's overaging on a hot platform, Wimmer 2023's 7075+Si
-builds and Boley 2016's powder absorptivity (its accepted manuscript). They held, with four corrections. Two were
-slips in this README: Del Guercio's beam was pulsed, which Edison had right, and Wimmer's builds were 0.5 mm cuboids
-from blended powder, not full parts. Two were Edison's: Bogdanova's tracks were on bare plates, not under powder, and
-Boley's powder values came from calorimetry at 970 nm, not reflectometry at 1070 nm. A manual search added Ge 2026,
-read in its arXiv version, and Guo 2026, read in its abstract (the open copy's server refused connections), and found
-US patent 12,422,424 B1, read in the USPTO's copy. Kempen 2011, the 200 W AlSi10Mg result the repo already cited, was
-read in its SFF proceedings copy for §3.2's margin check. Hyer 2021 was checked against its abstract. The first
-casting review's range for Mg and Zn losses under argon had no source. The third round looked for measurements at this
-scale, found none, and extrapolated much smaller losses, which §4 now uses. Where two runs disagreed (which Al–Si
-binaries Hyer printed and cracked), the paper's abstract and Edison's extracted text decided it.
+builds, Boley 2016's powder absorptivity (its accepted manuscript) and Martucci 2022's 95 W Scalmalloy builds (its PMC
+copy). They held, with four corrections. Two were slips in this README: Del Guercio's beam was pulsed, which Edison
+had right, and Wimmer's builds were 0.5 mm cuboids from blended powder, not full parts. Two were Edison's: Bogdanova's
+tracks were on bare plates, not under powder, and Boley's powder values came from calorimetry at 970 nm, not
+reflectometry at 1070 nm. A manual search added Ge 2026, read in its arXiv version, and Guo 2026, read in its abstract
+(the open copy's server refused connections), and found US patent 12,422,424 B1, read in the USPTO's copy. Kempen
+2011, the 200 W AlSi10Mg result the repo already cited, was read in its SFF proceedings copy for §3.2's margin check.
+Hyer 2021 was checked against its abstract. The first casting review's range for Mg and Zn losses under argon had no
+source. The third round looked for measurements at this scale, found none, and extrapolated much smaller losses, which
+§4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and cracked), the paper's abstract and
+Edison's extracted text decided it.
 
 ## 9. Done and not done
 
@@ -983,10 +1003,10 @@ binaries Hyer printed and cracked), the paper's abstract and Edison's extracted 
 - Coil-tuning check: a simple 4-turn pancake would resonate above the generator's band on the furnace's head, and a
   two-layer 8-turn one would tune if the furnace coil runs at 30 kHz to just under 45 kHz (§5.4).
 - Cost roll-up from parts.csv rows, search-result prices and labeled estimates (§5).
-- Seven Edison literature runs fetched and committed, with an index and corrections in
+- Eight Edison literature runs fetched and committed, with an index and corrections in
   [`edison/README.md`](edison/README.md); e-mail addresses quoted from papers removed from the trajectories. Every
   cited DOI resolved and its title checked (§8).
-- Nine of the papers behind key numbers checked against their open-access text. One of them, Pourkhorshid 2025, is a
+- Ten of the papers behind key numbers checked against their open-access text. One of them, Pourkhorshid 2025, is a
   close published precedent for the screen; four descriptions were corrected (§3.2a, §5.1, §8).
 - A manual search found the closest validation of the screen: laser-scanned, induction-melted Al-Ni-Zr-Er matched
   LPBF's microstructure but read about 20 % softer (Ge 2026). It also found that a casting's coarse intermetallics
@@ -1001,13 +1021,17 @@ binaries Hyer printed and cracked), the paper's abstract and Edison's extracted 
 - A 400 W open-architecture LPBF machine with induction preheat that the lab already plans to use, at the University
   of Utah, as a way to lase buttons before the station exists (§5.6).
 - A margin check: the 200 W windows are thin because the model keeps a margin against lack of fusion. Without it, 200
-  W opens all eight alloys on a 25 °C plate, at the edge where Kempen 2011 made 99 % dense AlSi10Mg on a 200 W machine
-  (§3.2).
+  W opens all eight alloys on a 25 °C plate, at the edge where Kempen 2011 made 99 % dense AlSi10Mg on a 200 W
+  machine. Martucci 2022's dense 95 W Scalmalloy, with 15 µm layers and slow scans, sits well past that edge, so the
+  model may be pessimistic there (§3.2).
 - A throughput estimate for the screen, about two compositions a week for a half-time student, from the furnace's own
   anneal logs (pump-downs of 7 min to 2.7 h before a backfill) and the casting model (§6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
 
 **Not done**
+- No measurement was found of how evenly a recoater lays 15–25 µm Al layers (Edison's
+  [low-power review](edison/low-power-thin-layers/answer.md)), and the 20 µm windows weren't extended to 15 µm layers
+  or to the slow, near-keyhole scans Martucci 2022 used (§3.2).
 - OCO wasn't phoned, so L1's availability rests on its eBay relisting (04:12 UTC, #449) and its store page (06:11
   UTC), both on 2026-12-15. The store page now shows the runner a bot check, so it wasn't read again (§5.5).
 - No experiment: nothing was cast or lased. Every pool size here is a model calibrated on AlSi10Mg. Nor was it tested
@@ -1025,8 +1049,8 @@ binaries Hyer printed and cracked), the paper's abstract and Edison's extracted 
   office asked whether US 12,422,424 B1's claims cover the screen, or the screen followed by atomizing (§5.1).
 - BYU's ICP-MS wasn't asked about digesting Al buttons, and the lab's access to the polishing lab and micro-hardness
   indenter listed in its proposal wasn't checked (§2.4).
-- Most papers behind the Edison numbers weren't re-read. Nine were checked against the papers (Kou 2021, Del Guercio
-  2024, Bogdanova 2024, Pourkhorshid 2025, Hu 2022, Velikajne 2026, Casati 2018, Wimmer 2023 and Boley 2016), and Hyer
-  2021 against its abstract (§8). The Sonawane thesis's crack counts weren't checked: its open copy on HAL sits behind
-  a bot wall that HAL put up against AI crawlers, so it wasn't opened. Liu and Kou's 2016 paper on binary alloys
-  wasn't checked either: ScienceDirect showed a captcha, both from the runner and from a lab Pi.
+- Most papers behind the Edison numbers weren't re-read. Ten were checked against the papers (Kou 2021, Del Guercio
+  2024, Bogdanova 2024, Pourkhorshid 2025, Hu 2022, Velikajne 2026, Casati 2018, Wimmer 2023, Boley 2016 and Martucci
+  2022), and Hyer 2021 against its abstract (§8). The Sonawane thesis's crack counts weren't checked: its open copy on
+  HAL sits behind a bot wall that HAL put up against AI crawlers, so it wasn't opened. Liu and Kou's 2016 paper on
+  binary alloys wasn't checked either: ScienceDirect showed a captcha, both from the runner and from a lab Pi.

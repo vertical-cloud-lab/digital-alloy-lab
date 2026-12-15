@@ -1,0 +1,63 @@
+{
+ "source": "https://doi.org/10.3390/ma15093123",
+ "measured": "Scalmalloy over 99 % dense at 95 W, 0.2-0.345 m/s, 105 um hatch, 15 um layers; 95.6 % at about 0.8 m/s (polished sections)",
+ "alloy_in_model": "Al-Mg (5083, for Al-Mg-Sc-Zr)",
+ "A": 0.2,
+ "T0_C": 25.0,
+ "sets_in_model": {
+  "50 um at 1/e2, 95 W, 0.2 m/s": {
+   "W_um": 86.224,
+   "D_um": 37.253,
+   "tang": 1.645,
+   "king": 34.799,
+   "Ke": 10.318,
+   "area_rate_mm2_s": 21.0,
+   "A_at_tang_1": 0.2688
+  },
+  "50 um at 1/e2, 95 W, 0.345 m/s": {
+   "W_um": 82.136,
+   "D_um": 34.931,
+   "tang": 1.819,
+   "king": 26.496,
+   "Ke": 7.856,
+   "area_rate_mm2_s": 36.225,
+   "A_at_tang_1": 0.2913
+  },
+  "50 um at 1/e2, 95 W, 0.8 m/s": {
+   "W_um": 73.249,
+   "D_um": 29.725,
+   "tang": 2.309,
+   "king": 17.4,
+   "Ke": 5.159,
+   "area_rate_mm2_s": 84.0,
+   "A_at_tang_1": 0.3635
+  },
+  "50 um as FWHM (85 um at 1/e2), 95 W, 0.2 m/s": {
+   "W_um": 93.918,
+   "D_um": 31.464,
+   "tang": 1.477,
+   "king": 15.719,
+   "Ke": 4.66,
+   "area_rate_mm2_s": 21.0,
+   "A_at_tang_1": 0.253
+  },
+  "50 um as FWHM (85 um at 1/e2), 95 W, 0.345 m/s": {
+   "W_um": 89.581,
+   "D_um": 28.937,
+   "tang": 1.643,
+   "king": 11.968,
+   "Ke": 3.548,
+   "area_rate_mm2_s": 36.225,
+   "A_at_tang_1": 0.273
+  },
+  "50 um as FWHM (85 um at 1/e2), 95 W, 0.8 m/s": {
+   "W_um": 79.813,
+   "D_um": 23.374,
+   "tang": 2.143,
+   "king": 7.859,
+   "Ke": 2.33,
+   "area_rate_mm2_s": 84.0,
+   "A_at_tang_1": 0.3364
+  }
+ }
+}

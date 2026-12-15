@@ -1,6 +1,6 @@
 # Edison literature runs for the 200 W + induction study
 
-Seven Edison Scientific `LITERATURE_HIGH` runs behind [`../README.md`](../README.md) (issue 450). Each folder holds
+Eight Edison Scientific `LITERATURE_HIGH` runs behind [`../README.md`](../README.md) (issue 450). Each folder holds
 the query (`query.txt`), the task id and submission time (`_task_id.json`), the formatted answer (`answer.md`), its
 tables (`artifact-NN.md`), the reference list (`references.txt`) and the full trajectory (`task_verbose.json`).
 
@@ -13,6 +13,7 @@ tables (`artifact-NN.md`), the reference list (`references.txt`) and the full tr
 | [`absorptivity-calorimetry`](absorptivity-calorimetry/answer.md) | 04:40 | Al absorptivity at 1070 nm by calorimetry; cooling rates and cell spacing; a calorimetry protocol | §3, §6 |
 | [`crack-indices`](crack-indices/answer.md) | 05:17 | Published Kou-index values for reference Al alloys; how they ranked LPBF cracking; single-track and pad crack metrics | §5.1, §6 |
 | [`mg-zn-recovery`](mg-zn-recovery/answer.md) | 05:18 | Mg, Zn and Li losses in small melts under argon and vacuum; overcharges; composition checks | §4 |
+| [`low-power-thin-layers`](low-power-thin-layers/answer.md) | 08:02 | Al LPBF at 200 W or less with 15–25 µm layers; minimum power against layer thickness; how evenly recoaters lay thin Al layers; the same alloy at 200 W and 400 W | §3.2 |
 
 **How the answers were used.** Numbers in the main README that come from these runs say so and link the answer.
 DOIs the README cites were resolved at doi.org and their Crossref titles checked. The papers themselves weren't
@@ -38,12 +39,12 @@ re-read, so their numbers are as Edison extracted them.
   slowly with 970 nm diode lasers ([OSTI 1342030](https://www.osti.gov/biblio/1342030), the accepted manuscript). The
   main README now says so.
 
-**Checked against the papers.** Nine sources behind numbers the main README uses were read in their open-access
+**Checked against the papers.** Ten sources behind numbers the main README uses were read in their open-access
 versions: Kou 2021 (Figure 7), Del Guercio et al. 2024 (text and Table 1), Bogdanova et al. 2024, Pourkhorshid et al.
-2025, Hu et al. 2022, Velikajne et al. 2026, Casati et al. 2018, Wimmer et al. 2023 and Boley et al. 2016. Apart from
-the Bogdanova and Boley entries above, what Edison extracted from them held. Open copies of some other sources (the
-Sonawane thesis on HAL, Riener et al. 2022 on mediaTUM) sit behind Anubis, a bot wall those sites set up against AI
-crawlers, and others behind Cloudflare checks. They weren't read.
+2025, Hu et al. 2022, Velikajne et al. 2026, Casati et al. 2018, Wimmer et al. 2023, Boley et al. 2016 and Martucci et
+al. 2022 (its PMC copy). Apart from the Bogdanova and Boley entries above, what Edison extracted from them held. Open
+copies of some other sources (the Sonawane thesis on HAL, Riener et al. 2022 on mediaTUM) sit behind Anubis, a bot
+wall those sites set up against AI crawlers, and others behind Cloudflare checks. They weren't read.
 
 **Redaction.** The trajectories quote paper text, including corresponding authors' e-mail addresses. Those were
 replaced with `[email removed]` before commit (inside JSON strings, so the files still parse).
