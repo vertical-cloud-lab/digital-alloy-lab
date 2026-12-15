@@ -910,7 +910,10 @@ Mean watts on each part over the T3 blanks, k 0.58 ([`out/stray.json`](out/stray
   between layers and 6 K under the stages' 50 °C rating (61–63 K in still air). That is an upper bound: the door and
   walls shed part of what they absorb straight to the room, so the real rise lies between it and the 9–14 K
   (39 °C) without the reflected light. The thermal FEA, the purge CFD and the doser-line budget used 39 °C and were
-  not re-run. Log the box thermocouple in the first builds.
+  not re-run. In the FEA the recoater stage takes the box air's temperature (37 °C, 39 °C peak, with the fan;
+  [`thermal.md`](../../../fast-track/analysis/out/fea/thermal.md)), so the upper bound's 5 K would put it near 42 °C (44 °C peak), still
+  under its 50 °C rating, and the gland O-rings' 42–77 °C near 47–82 °C (*estimates*: the FEA's results shifted by
+  the box air's rise, not re-run). Log the box thermocouple in the first builds.
 
 ### 10.6 Ghosts of the window stack
 
@@ -1161,7 +1164,8 @@ Also:
   lens are not published either.
 - **The head tilt (rank 9), the thermocouples, the photodiode, a head-interior dump and the return ring were not drawn** into the
   CAD. They stay proposals, as does the IPG question. The thermal FEA, the purge CFD and the doser-line budget
-  were not re-run with the reflected light's heat (§10.5).
+  were not re-run with the reflected light's heat; §10.5 only shifts the FEA's stage and O-ring temperatures by the
+  box air's rise, as an estimate.
 - **Model limits:**
   - the lens is an ideal f-theta (LINOS's prescription isn't public);
   - the light that misses the mirrors is binned, not traced further inside the head;
