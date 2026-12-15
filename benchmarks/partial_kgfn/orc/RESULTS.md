@@ -83,9 +83,10 @@ costs 1.2 decades.
 **Fantasy models, conditioned exactly, pay off for larger EIFN batches.** The fantasy method in
 the first run's tables conditions noise-free fantasies with each node's fitted noise (PR 381,
 7f28d956). Conditioned exactly (the second session, below), it ends level with MC pending points
-at q = 2 and 4 and 2.1x lower at q = 8, at 1.3-1.9x their compute. So MC pending points with
-local starts remain the simple default, and exactly conditioned fantasy models are worth their
-extra compute for EIFN batches of about 8.
+at q = 2 and 4 and 2.1x lower at q = 8, at 1.3-1.9x their compute. The q = 8 lead does not
+survive Holm's correction for the session's nine comparisons (adjusted p = 0.13, below). So MC
+pending points with local starts remain the simple default, and exactly conditioned fantasy models
+may be worth their extra compute for EIFN batches of about 8, pending new seeds.
 
 These are results for one four-node problem (and its 20-input variant) with M = 8 draws per
 node.
@@ -345,6 +346,21 @@ exclude 0. Compute: the time to spend the budget, one core per run.)
   through cost 1260 in every seed (the first different batch ends at cost 1400-1680), then drift
   apart as two methods do: +0.10 [-0.05, +0.25] (q = 2) and +0.06 [-0.20, +0.33] (q = 4) log10
   at the budget.
+- **Corrected for the nine comparisons, none survives** (hosted analysis, PR 381, 5fa0d632). The
+  session made nine paired comparisons (three pairs at three q).
+  [`../mcmc_holm.py`](../mcmc_holm.py) gives each a two-sided sign-flip permutation p-value for the
+  mean paired difference and adjusts the nine with Holm's method
+  ([`../results/holm_tables.md`](../results/holm_tables.md)):
+
+  | q | pending minus exact | exact minus fitted noise | pending minus fitted noise |
+  |---|---|---|---|
+  | 2 | -0.23 [-0.59, +0.12]; p 0.21, Holm 1 | +0.11 [-0.10, +0.33]; p 0.38, Holm 1 | -0.12 [-0.44, +0.20]; p 0.46, Holm 1 |
+  | 4 | +0.21 [-0.06, +0.51]; p 0.14, Holm 0.84 | -0.28 [-0.55, +0.03]; p 0.071, Holm 0.50 | -0.06 [-0.41, +0.29]; p 0.71, Holm 1 |
+  | 8 | +0.33 [+0.08, +0.59]; p 0.015, Holm 0.13 | -0.34 [-0.62, -0.07]; p 0.021, Holm 0.17 | -0.01 [-0.29, +0.26]; p 0.93, Holm 1 |
+
+  The q = 8 lead's 99.44% (Bonferroni) interval is [-0.01, +0.70], and the paired t-test and the
+  Wilcoxon signed-rank test agree. It would pass only if q = 8's three comparisons had been the
+  whole question (Holm p 0.044).
 
 ### pKGFN (48 seeds)
 
@@ -509,8 +525,8 @@ batch, the greedy batch against a joint optimization of all q points.
   draws.
 - **The EIFN fantasy method in the first run's tables** conditions noise-free fantasies with
   each node's fitted noise (PR 381, 7f28d956). The exactly conditioned method ran in the second
-  session (above); its q = 8 lead is one of nine paired comparisons there (three pairs at three q),
-  with no correction for their number, and the q = 4 lead seen at 15 seeds shrank at 48.
+  session (above); its q = 8 lead does not survive Holm's correction for the nine paired
+  comparisons there (adjusted p = 0.13), and the q = 4 lead seen at 15 seeds shrank at 48.
 - **The local starts are one untuned heuristic:** 16 Gaussian perturbations (sd 0.05) of each of
   the 4 best observed points and of each point picked so far, added to 128 Sobol raw samples, with
   the best 4 as restarts. BoTorch's `sample_around_best` initializer option (off by default) is a
@@ -525,8 +541,8 @@ batch, the greedy batch against a joint optimization of all q points.
   They compare methods within a job well, and across jobs approximately. Function evaluations
   cost nothing here, so batches show no wall-clock gain from parallel evaluation; their compute
   advantage comes from refitting NUTS once per batch.
-- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time, with no
-  correction for the number of comparisons.
+- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time. Only the
+  second session's nine comparisons are corrected for their number (Holm, above).
 - **The Wilson checks** are on each seed's initial fit (before batch 1) and, in the loop, against
   a joint optimization from 4 random starts and the greedy batch, which is a lower bound on the
   best batch.

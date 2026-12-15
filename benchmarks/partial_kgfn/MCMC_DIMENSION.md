@@ -16,8 +16,9 @@ citations at `v0.17.2`, are in [`BOTORCH_MCMC_INTERNALS.md`](BOTORCH_MCMC_INTERN
 The code: [`mcmc_network.py`](mcmc_network.py) (the options, fantasy networks, acquisition
 functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
 [`mcmc_batch.py`](mcmc_batch.py) (step 3 and its checks), [`mcmc_plots.py`](mcmc_plots.py) and
-[`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py) (the exact-fantasy tables and figure), and
-[`orc/`](orc/) (the ORC jobs and their analysis).
+[`mcmc_fixed_fantasy.py`](mcmc_fixed_fantasy.py) (the exact-fantasy tables and figure),
+[`mcmc_holm.py`](mcmc_holm.py) (their correction for multiple comparisons), and [`orc/`](orc/)
+(the ORC jobs and their analysis).
 
 ## Recommendation
 
@@ -60,10 +61,12 @@ functions, local starts), [`mcmc_compare.py`](mcmc_compare.py) (step 2),
    so the model does not pass through the values it was conditioned on (see below).
    `fantasize_network` now conditions exactly. Conditioned exactly, EIFN fantasy models ended
    level with MC pending points at q = 2 and 4 and 2.1 times lower at q = 8 (48 seeds on ORC), at
-   1.3 to 1.9 times their compute. So for EIFN batches of about 8 they are worth the extra compute;
-   for 4 and fewer, MC pending points do as well for less. (A first rerun of 15 seeds had them 3.4
-   times lower at q = 4; at 48 seeds that shrank to 1.6 times, with an interval spanning no
-   difference.)
+   1.3 to 1.9 times their compute. The q = 8 lead is not established, though: it is one of nine
+   paired comparisons, and after Holm's correction for them its p = 0.015 becomes 0.13
+   ([below](#correcting-for-the-nine-comparisons)). So fantasy models may be worth their extra
+   compute for EIFN batches of about 8, pending new seeds; for 4 and fewer, MC pending points do as
+   well for less. (A first rerun of 15 seeds had them 3.4 times lower at q = 4; at 48 seeds that
+   shrank to 1.6 times, with an interval spanning no difference.)
 7. **Draw every node's QMC normals from one Sobol sequence** (`draw_base_samples`). Separate
    samplers per node, as `GaussianProcessNetwork.fantasize(X, samplers)` takes them, correlate the
    nodes' draws (see the caveats).
@@ -329,6 +332,25 @@ intervals exclude 0. Compute: the time to spend the budget, one core per run.)
   different pick: +0.10 [-0.05, +0.25] (q = 2) and +0.06 [-0.20, +0.33] (q = 4) log10 at the
   budget.
 
+#### Correcting for the nine comparisons
+
+The session made nine paired comparisons: three pairs of methods at each of three q. With nine,
+one interval excluding 0 by chance is not unlikely. [`mcmc_holm.py`](mcmc_holm.py) gives each a
+two-sided sign-flip permutation p-value for the mean paired difference (the statistic the intervals
+are for) and adjusts the nine with Holm's step-down method
+([`results/holm_tables.md`](results/holm_tables.md)):
+
+| q | pending minus exact | exact minus fitted noise | pending minus fitted noise |
+|---|---|---|---|
+| 2 | -0.23 [-0.59, +0.12]; p 0.21, Holm 1 | +0.11 [-0.10, +0.33]; p 0.38, Holm 1 | -0.12 [-0.44, +0.20]; p 0.46, Holm 1 |
+| 4 | +0.21 [-0.06, +0.51]; p 0.14, Holm 0.84 | -0.28 [-0.55, +0.03]; p 0.071, Holm 0.50 | -0.06 [-0.41, +0.29]; p 0.71, Holm 1 |
+| 8 | +0.33 [+0.08, +0.59]; p 0.015, Holm 0.13 | -0.34 [-0.62, -0.07]; p 0.021, Holm 0.17 | -0.01 [-0.29, +0.26]; p 0.93, Holm 1 |
+
+**None survives, so the q = 8 lead is not established.** Its Holm-adjusted p is 0.13, and its
+99.44% interval (1 - 0.05/9, the Bonferroni level) is [-0.01, +0.70]. The paired t-test and the
+Wilcoxon signed-rank test agree (Holm 0.13 and 0.26). It would pass only if q = 8's three
+comparisons had been the whole question (Holm p 0.044), and they were not chosen in advance.
+
 ### pKGFN: MC pending points as good or better, at half the compute
 
 pKGFN's regret is that of its recommendation, the maximizer of the final node's posterior mean.
@@ -518,7 +540,8 @@ spurious improvement at each pending point (7-14% of `EI(x_p)`), drawing later p
 pending points tied that version at every q, so the fix changed the picture, and its effect grows
 with q (exact minus fitted noise: +0.11, -0.28 and -0.34 at q = 2, 4 and 8) as more of each batch is
 placed on fantasy networks: one point of two at q = 2, seven of eight at q = 8, each batch a third
-of the budget. The q = 4 and 8 effects are close; only q = 8's interval excludes 0.
+of the budget. The q = 4 and 8 effects are close; only q = 8's interval excludes 0, and not after
+correcting for the nine comparisons.
 
 **Against BoTorch, Wilson et al. and appendix F.2.** (a) is BoTorch's reduction for one SAAS model
 carried through the network: the draw index becomes a configuration shared by every node, and the
@@ -530,14 +553,15 @@ al. (2018) show that sample-average qEI is submodular, so greedy gets at least `
 batch on a finite candidate set; here it found the best in 71 of 72 cases, and its loop shortfalls
 came from the continuous inner search, outside the bound. Their incremental form of qEI, one-point
 EIs summed over fantasy states, is the tower property, and they found it gaining on the joint form
-(MC pending points here) as `q x d` grows; here exact fantasy models pulled ahead only at q = 8.
+(MC pending points here) as `q x d` grows; here exact fantasy models pulled ahead only at q = 8,
+and not significantly once corrected for the nine comparisons.
 Appendix F.2 of the BoTorch paper, which Max Balandat pointed to in meta/Ax issue 778 as BoTorch's
 usual alternative to fantasy models, builds batches by sequential greedy with MC pending points,
 calls per-outcome fantasy models costly, and says greedy may beat joint optimization since each step
 is a smaller, simpler problem. The runs agree on cost (MC pending points took 0.5-0.8 times the
 compute) and on greedy against joint (better in 15 to 23 of 24 seeds), with two qualifications: late
 in a run a step is smaller but not simpler, as its optimum sits where the default starts rarely
-land, and for EIFN batches of 8 the costlier fantasy models paid off.
+land, and for EIFN batches of 8 the costlier fantasy models may pay off (a lead still to confirm).
 
 ## Caveats
 
@@ -551,9 +575,10 @@ land, and for EIFN batches of 8 the costlier fantasy models paid off.
   best observed and the picked points; the best 4 of them and 128 Sobol points as restarts).
   BoTorch's `sample_around_best` initializer option is a similar idea and was not tried.
 - **The first ORC session's fantasy-model runs used the fitted-noise conditioning;** the exact
-  conditioning is the second session (above). Its q = 8 lead is one of nine paired comparisons
-  there (three pairs at three q), with no correction for their number, and the q = 4 lead seen at
-  15 seeds shrank at 48, so whether fantasy models keep gaining as batches grow past 8 is open.
+  conditioning is the second session (above). Its q = 8 lead does not survive Holm's correction
+  for the nine paired comparisons there (adjusted p = 0.13), and the q = 4 lead seen at 15 seeds
+  shrank at 48. So whether exact fantasy models beat MC pending points at q = 8, or past it, is
+  open.
 - **Draw every node's QMC normals from one Sobol sequence.** Index-paired draws from separately
   seeded scrambled Sobol sequences are strongly correlated: the first coordinates of two sequences
   with random seeds have |corr| of about 0.65 (median of 200 seed pairs) at 8, 64 and 256 points
@@ -580,8 +605,9 @@ land, and for EIFN batches of 8 the costlier fantasy models paid off.
 - **Compute times** are one core per run on ORC (AMD EPYC 7763) and 2 threads on a GitHub runner
   for the hosted runs; compare them within a machine. Function evaluations cost nothing here, so
   batches gain compute only from refitting NUTS once per batch.
-- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time, with no
-  correction for the number of comparisons.
+- **Intervals** are 95% percentile bootstraps over seeds, one comparison at a time. Only the
+  second session's nine comparisons are corrected for their number
+  ([Holm](#correcting-for-the-nine-comparisons)).
 - **Superseded hosted runs.** The first step 3 runs on the GitHub runner (12 seeds, q = 3,
   BoTorch's default starts, the old qLogEI and fantasy conditioning) are kept in
   [`results/mcmc_batch/`](results/mcmc_batch/) with their figures (`figures/mcmc_batch_regret.png`,
@@ -622,11 +648,12 @@ land, and for EIFN batches of 8 the costlier fantasy models paid off.
   interval excluding 0 would retire (d) as the fallback. Cost: ORC, 24-48 seeds, the costliest item,
   since NUTS time grows with the draws and (a)'s acquisition with `M` (2.3-15.4 s and 1.5-7.0 GB per
   pass at `M = 64` for 2-6 nodes).
-- **Does the q = 8 lead survive a correction for multiple comparisons?** It is one of nine paired
-  comparisons in the second session, and the q = 4 lead seen at 15 seeds shrank at 48. Settled by a
-  Holm adjustment of all nine from the committed per-seed results (hosted, minutes, no new runs) or,
-  more firmly, by rerunning only that comparison on 48 new seeds with the test fixed in advance
-  (ORC, two arms at q = 8, plus the new seeds' initial NUTS fits).
+- **Does the q = 8 lead survive a correction for multiple comparisons?** Answered in
+  [5fa0d63](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/5fa0d632): no. Holm's
+  adjustment of the second session's nine comparisons gives it p = 0.13 (raw 0.015;
+  [above](#correcting-for-the-nine-comparisons)). A rerun of only that comparison on 48 new seeds,
+  with the test fixed in advance, would still settle whether the lead is real (ORC, two arms at
+  q = 8, plus the new seeds' initial NUTS fits).
 
 ## Reproducing
 
