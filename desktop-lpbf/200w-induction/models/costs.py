@@ -36,8 +36,9 @@ BUNDLES = {
              18.99, 30.00,
              "search results 2026-12-15: 1-1/4 x 6 in. fine-grain rod $18.99 (https://www.ebay.com/itm/205222336861); "
              "1.500 x 12 in. fine-grain rod $30.00 (https://www.ebay.de/itm/390050108569); shop time not priced"),
-            ("est", "Alumina crucibles, 25 mm OD x 25 mm with lid, to sit in a new graphite susceptor cup (10)", 109.50, 300,
-             "search result 2026-12-15: MTI EQ-CA-D25H25 $10.95 each (https://mtixtl.com/products/alumina-crucible-high-purity-25-dia-x-25h-mm-8-ml-cylindrical-with-lid-eq-ca-d25h25); "
+            ("est", "Alumina crucibles, 25 mm OD x 25 mm, for slow melts in a new graphite susceptor cup (10)", 109.50, 300,
+             "search result and MTI listing 2026-12-15: variant CA25D25H (formerly EQ-CA-D25H25) $10.95 each, Al2O3 > 99.5 %, heating and cooling "
+             "no faster than 5 C/min (https://mtixtl.com/products/cylindrical-high-purity-alumina-crucible-for-thermal-analysis); "
              "high end allows another size or vendor (estimate); or cast in-house from the RTC-60 castable (furnace BOM CONS-4)"),
             ("est", "Boron nitride aerosol for graphite and tools (2 cans)", 97.90, 154,
              "search results 2026-12-15: ZYP BN Lubricoat $48.95 at Bullseye Glass (can size not shown); 12 oz BN aerosol $77.00 at Romanoff "

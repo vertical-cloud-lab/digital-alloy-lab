@@ -33,9 +33,10 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   K/s with temperature-dependent properties, §3.4a). That is the LPBF cooling range, and it is all a crack and
   microstructure screen needs.
 - **The furnace can melt and cast small charges of new compositions, but it can't pour.** It makes 10–20 g buttons
-  about 20 mm across, frozen in the crucible under argon. It can't make plates. It needs a new graphite cup (its own
-  holds about 2 g), an alumina crucible or a BN coating, a thermocouple, a copper chill, and a rule to melt under
-  argon only ([§4](#4-can-the-furnace-cast-the-labs-aluminum-alloys)).
+  about 20 mm across, frozen in the crucible under argon. It can't make plates. It needs a new graphite cup with a BN
+  wash (its own holds about 2 g), a thermocouple, a copper chill, and a rule to melt under argon only. An alumina
+  crucible is rated for heating and cooling at only 5 °C/min, too slow for a fast cast
+  ([§4](#4-can-the-furnace-cast-the-labs-aluminum-alloys)).
 - **First choice: a cast-and-lase screen.** Cast buttons of each composition in the furnace, then grind and bead-blast
   them. Lase 200 W single tracks (pool size, absorptivity) and small pads (cracking) on them at 25 °C, 200 °C and
   about 400 °C. Measure absorptivity on the same buttons, and age them in the furnace. It uses no powder. The closest
@@ -326,18 +327,18 @@ heat and anneal aluminum. These additions let it cast:
 | Need | Why | Fix | Cost |
 |---|---|---|---|
 | A bigger cup | The furnace's cup holds about 2 g | machine a new graphite cup from 1.25–1.5 in. rod: OD 30, ID 22 and 32 mm tall for up to 20 g of melt with a BN wash, or OD 31, ID 26 around a 25 mm alumina crucible, which holds up to 15 g with 3 mm to spare (models) | $19–30 of rod; shop time not priced |
-| A crucible that molten Al doesn't attack | Al forms Al₄C₃ where it touches bare graphite (Hoseinpur et al. 2020 studied it in Si-Al melts, [doi:10.1016/j.vacuum.2019.108993](https://doi.org/10.1016/j.vacuum.2019.108993)). Molten Al reduces fused silica as soon as it melts (Marumo et al. 1977, [doi:10.1007/BF00566262](https://doi.org/10.1007/BF00566262)), so a failed crucible could crack the quartz tube | MTI's 25 mm, 8 ml alumina crucible inside the new cup (or one cast from the RTC-60 castable the furnace project already has, BOM CONS-4), or the bare cup with a dried BN wash that is recoated between melts; an alumina catch dish under the cup; a polycarbonate blast shield outside the tube | in the kit ($10.95 crucible, $182–549 shield; the dish is an estimate) |
+| A crucible that molten Al doesn't attack | Al forms Al₄C₃ where it touches bare graphite (Hoseinpur et al. 2020 studied it in Si-Al melts, [doi:10.1016/j.vacuum.2019.108993](https://doi.org/10.1016/j.vacuum.2019.108993)). Molten Al reduces fused silica as soon as it melts (Marumo et al. 1977, [doi:10.1007/BF00566262](https://doi.org/10.1007/BF00566262)), so a failed crucible could crack the quartz tube | the bare cup with a dried BN wash that is recoated between melts. MTI's 25 mm, 8 ml alumina crucible inside the new cup suits slow melts only, since MTI rates it for 5 °C/min (below); a liner cast from the RTC-60 castable the furnace project already has (BOM CONS-4) has no rate limit that could be found. An alumina catch dish under the cup; a polycarbonate blast shield outside the tube | in the kit ($10.95 crucible, $182–549 shield; the dish is an estimate) |
 | A thermocouple | The pyrometer starts reading near 700 °C, so it can't see Al's 477–657 °C freezing range or aging at 150–400 °C. A thermocouple's cooling curve also gives each new composition's liquidus and solidus for free. Aim the pyrometer at graphite (ε ≈ 0.8–0.9), not at the Al meniscus (ε ≈ 0.05–0.15; typical values from Edison's [casting review](edison/small-melt-casting/answer.md)) | mineral-insulated, sheathed type K or N against the crucible wall below the coil, through a KF40 feedthrough; shielded twisted-pair lead; a low-pass filter against 30–60 kHz | in the kit ($79–99 probe, $377–426 feedthrough; the filter is an estimate) |
 | Melt under argon only | Model at 750 °C: in vacuum, 10 % of the Zn leaves in under 1 s and 10 % of the Mg in about 10 s (Hertz–Knudsen upper bounds). Measured: a vacuum induction furnace removed 6 % of the Zn from Al-6.3Zn at 1000 Pa and 50 % at 10 Pa at 953 K (Smalcerz et al. 2021, [doi:10.3390/ma14216641](https://doi.org/10.3390/ma14216641)). Under 1 atm argon the model's evaporation is small (about 1.3 % of the Zn and 0.05 % of the Mg per 10 min). Edison's [Mg and Zn review](edison/mg-zn-recovery/answer.md) found no measured losses for small melts under argon. It extrapolates under 1 % for Zn and 1–5 % for Mg, mostly as oxide dross, so the first casting review's 5–20 % Mg and 10–50 % Zn (unsourced) looks too high. Li does lose 15–18 % under argon at kilogram scale (Gupta et al. 2006, [doi:10.1016/j.msea.2006.01.045](https://doi.org/10.1016/j.msea.2006.01.045); Hu et al. 2022, [doi:10.3390/ma15031081](https://doi.org/10.3390/ma15031081)). Hu's 7 kg melts lost 18 % of their Li under 1 atm of argon and 56 % at 10 Pa, which is why the melt stays at 1 atm (checked against the paper) | pump and backfill while the charge is solid, then melt under gently flowing argon; never pump on a melt; add Mg and Zn last, as master alloys or wrapped in Al foil; start by overcharging Mg 3–5 %, Zn 1–2 % and Li 15–20 % of the target (that review's starting values); section buttons vertically and run ICP on the top and bottom halves, then adjust the next charge | none |
-| A chill | The model's freeze in the crucible takes 53 s, a secondary dendrite arm spacing (SDAS) of about 38 µm (estimate). A copper block under the BN-washed cup freezes it in 9 s (about 21 µm), which shrinks pores, segregation and primary intermetallics. An alumina crucible insulates the charge from the block: 27 s (about 30 µm) | lower the cup onto a copper block; use the BN-washed cup when the finer structure matters | in the kit |
+| A chill | The model's freeze in the crucible takes 53 s, a secondary dendrite arm spacing (SDAS) of about 38 µm (estimate). A copper block under the BN-washed cup freezes it in 9 s (about 21 µm), which shrinks pores, segregation and primary intermetallics. An alumina crucible insulates the charge from the block: 27 s (about 30 µm), far faster than its rated cooling | lower the BN-washed cup onto a copper block | in the kit |
 | Superheat and time for master alloys | Al-Cu, Al-Si and Al-Mg dissolve at 700–750 °C; Al-10Zr, Al-Cr and Al-Fe need about 800–850 °C for 3–5 min (starting windows from Edison's casting review). Keep the liquid hold to 3–5 min and stay under about 800 °C otherwise, to limit carbide on graphite | add slow-dissolving master alloys first and Mg and Zn last; check for undissolved residue in the sections | none |
 
 The kit comes to **$2,000–4,000**, with its safety items. From search results on 2026-12-15: fine-grain graphite rod
-for the cups at $19–30, alumina crucibles at $10.95 each (MTI), BN aerosol at $49–77 a can, an Omega KMQXL-062U-12
-thermocouple at $79–99, a KF40 thermocouple feedthrough at $377–426 (AccuGlass), a polycarbonate bench shield at
-$182–549 (Ward's, Flinn) and a face shield with headgear at $64 (Uline). The FR coat (S15) and heat gloves (S24) are
-parts.csv rows. The thermocouple filter, catch dish, copper chill, master alloys (quoted on request only) and
-metallography consumables are estimates ([`out/costs.json`](out/costs.json)).
+for the cups at $19–30, alumina crucibles for slow melts at $10.95 each (MTI), BN aerosol at $49–77 a can, an Omega
+KMQXL-062U-12 thermocouple at $79–99, a KF40 thermocouple feedthrough at $377–426 (AccuGlass), a polycarbonate bench
+shield at $182–549 (Ward's, Flinn) and a face shield with headgear at $64 (Uline). The FR coat (S15) and heat gloves
+(S24) are parts.csv rows. The thermocouple filter, catch dish, copper chill, master alloys (quoted on request only)
+and metallography consumables are estimates ([`out/costs.json`](out/costs.json)).
 
 Commission the alloys easiest first (Edison's [casting review](edison/small-melt-casting/answer.md)): Al-Si and
 hypoeutectic Al-Ce, which have no added Mg or Zn, then Al-Cu and Al-Mn-Cr-Zr, then Al-Mg-Sc-Zr, with Al-Zn-Mg-Cu
@@ -359,6 +360,14 @@ What the models say ([`models/furnace_casting.py`](models/furnace_casting.py),
 - **Heat.** The BN-washed cup loses 63 W at 400 °C and 273 W at 750 °C. With 600 W absorbed, a 17 g charge starts to
   melt at 51 s, is fully molten at 68 s and reaches 750 °C at 81 s. At 300 W it reaches 750 °C at 276 s. The alumina
   crucible adds 20 g to heat: 15 g in it reaches 750 °C at 98 s on 600 W and at 363 s on 300 W.
+- **The alumina crucible's rate limit.** MTI rates its crucibles (Al₂O₃ over 99.5 %) for heating and cooling at no
+  more than 5 °C/min
+  ([listing](https://mtixtl.com/products/cylindrical-high-purity-alumina-crucible-for-thermal-analysis), 2026-12-15).
+  The model heats the crucible at 120–440 °C/min, and even its slowest step, freezing with the power off, cools it at
+  about 60 °C/min. Held to 5 °C/min, a cast would take about 5 h, 2.4 h each way, and would freeze through a 50 °C
+  range in 10 min, for an SDAS near 85 µm (estimate, from the model's SDAS rule), at the coarse end of the casting
+  review's range for freezing in a crucible (table below). So the BN-washed cup is the casting route, and the alumina
+  crucible is for slow melts. Whether a crucible this thin survives faster rates is untested.
 - **Skin depth** at 45 kHz is 0.47 mm in 6061 at 25 °C, 0.70 mm at 400 °C, 1.2 mm in liquid Al and 7.5 mm in graphite.
 
 **How the routes compare** (cooling rate and SDAS ranges from Edison's casting review; they depend on geometry):
@@ -837,11 +846,12 @@ Edison's extracted text decided it.
   temperatures (§3).
 - Finite-volume check with temperature-dependent properties and latent heat: the preheat and pool-matching
   rules hold for pool size within 5 %, but the preheated pool cools 3–3.4× slower (§3.4a, with a figure).
-- Eddy-current model of the furnace coil and a pancake coil; 3D plate thermal model under the laser plan;
-    lumped furnace melting, freezing and evaporation model; geometry check for a laser down the tube (§4, §5.4).
+- Eddy-current model of the furnace coil and a pancake coil; 3D plate thermal model under the laser plan; lumped
+  furnace melting, freezing and evaporation model; geometry check for a laser down the tube (§4, §5.4).
 - Found from the furnace's SI that its graphite cup holds about 2 g of Al, so casting needs a new cup. Both models
-  cover the two that would work: a BN-washed cup for up to 20 g, and a cup around a 25 mm alumina crucible for up to
-  15 g, which freezes on the chill in 27 s instead of 9 s (§4).
+  cover two: a BN-washed cup for up to 20 g, and a cup around a 25 mm alumina crucible for up to 15 g. MTI rates that
+  crucible for heating and cooling at 5 °C/min, at least 12 times slower than any modeled cast, so the BN-washed cup
+  is the route (§4).
 - Coil-tuning check: a simple 4-turn pancake would resonate above the generator's band on the furnace's head, and a
   two-layer 8-turn one would tune if the furnace coil runs at 30–45 kHz (§5.4).
 - Cost roll-up from parts.csv rows, search-result prices and labeled estimates (§5).
@@ -865,8 +875,8 @@ Edison's extracted text decided it.
 **Not done**
 - OCO wasn't phoned. L1's eBay listing ended "because the item is no longer available", so its store page may lag
   (§5.5).
-- No experiment: nothing was cast or lased. Every pool size here is a model calibrated on AlSi10Mg. Nor was it
-  checked whether an alumina crucible survives being lowered onto the copper chill.
+- No experiment: nothing was cast or lased. Every pool size here is a model calibrated on AlSi10Mg. Nor was it tested
+  whether a thin alumina crucible survives heating and cooling far faster than its rated 5 °C/min.
 - No vendor quotes. Casting-kit, heater and pyrometer prices are list prices from search results or estimates, and
   master alloys are sold by quote only.
 - Not checked with CEIA or its US distributor: the Power Cube's lowest stable output, and what the HH13 head's
