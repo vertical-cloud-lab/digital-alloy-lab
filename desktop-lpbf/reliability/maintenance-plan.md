@@ -55,7 +55,7 @@ life, so mark held builds and keep them out of fatigue tests unless the mark is 
 | Cool under argon; log the HEPA's pressure drop | G1 | automatic |
 | Recover and sieve the powder in the glovebox or with a respirator and nitrile gloves; ground the containers; never clear powder with compressed air | H1, X2 | 20-40 min |
 | Wipe the box down wet; collected fines go in a labeled, closed metal container | X2 | 15 min |
-| Write anything unusual in the build log, with the time lost and why | all | 2 min |
+| Log any stop in [`downtime-log.csv`](downtime-log.csv) ([below](#the-downtime-log)), and anything else unusual in the build log | all | 2 min |
 
 ## Weekly, or every 10 builds
 
@@ -83,9 +83,43 @@ life, so mark held builds and keep them out of fatigue tests unless the mark is 
 
 - A span check of the trace analyzer against a certified low-O₂ gas; replace the cell if it is slow or off (G3).
 - The chiller's coolant and filter, to its maker's schedule (C1).
-- At a year: go through the build log and put the real event counts and times into
-  [`model-inputs.csv`](model-inputs.csv) in place of the estimates, then rerun
-  [`availability_model.py`](availability_model.py).
+- At a year: put the logged event counts and times into [`model-inputs.csv`](model-inputs.csv) in place of
+  the estimates, as in the next section, then rerun [`availability_model.py`](availability_model.py).
+
+## The downtime log
+
+Every stop that takes FT-1 out of service gets a row in [`downtime-log.csv`](downtime-log.csv), including the
+scheduled checks (X3) and stops that end with a held build resumed. The columns are the quantities the model
+uses, so a year of rows can replace the estimates.
+
+| Column | What goes in it |
+|---|---|
+| `date` | the day the stop began (YYYY-MM-DD) |
+| `build_id` | the build that was running, or blank |
+| `cause_id` | the cause's id in `causes.csv` (G1, X3 and so on); `NEW`, with a note, if none fits |
+| `during_build` | 1 if a build was running when it stopped, otherwise 0 |
+| `build_lost` | 1 if that build was scrapped; 0 if it was held and resumed, or if none was running |
+| `hands_on_h` | clock hours the machine was out of service for the work itself (diagnosis, repair or the check), not person-hours |
+| `wait_service_d` | working days spent waiting for a person: a trained operator, EHS, Facilities, IT or a maker |
+| `wait_for` | who that wait was for |
+| `wait_parts_d` | working days spent waiting for a part |
+| `part`, `part_cost_usd` | the part replaced, if any, and what it cost |
+| `notes` | anything else, such as the layer a held build resumed at |
+
+At a year, count the days the machine ran (R) from the build log. Then, for each cause with k rows:
+
+- `rate_lo` and `rate_hi`: the 10th and 90th percentiles of a gamma distribution with shape k + 0.5 and scale
+  1 (in a spreadsheet, `GAMMA.INV(0.1, k + 0.5, 1)` and `GAMMA.INV(0.9, k + 0.5, 1)`), times 250 / R. This is
+  the Jeffreys interval for a Poisson rate, per 250 days of running; for a cause not seen at all, the model's
+  lognormal fitted to it errs high. For scheduled checks (`calendar` = 1), leave out the 250 / R, since their
+  rate is per calendar year.
+- `fix_h_lo` and `fix_h_hi`: the 10th and 90th percentiles of `hands_on_h`.
+- `p_service`: the share of the rows that waited for a person; `service_d_lo` and `service_d_hi`: the 10th and
+  90th percentiles of those waits. `p_parts`, `parts_d_lo` and `parts_d_hi` the same way, for parts.
+- `kills_build`: the share of all the cause's rows with `build_lost` = 1 (the model applies it to every
+  event). `during_build` isn't a model input, but it shows how many stops a hold saved.
+
+With fewer than five rows for a cause, keep the estimated time ranges unless the log falls outside them.
 
 ## Filter change (when the pressure drop reaches its limit)
 

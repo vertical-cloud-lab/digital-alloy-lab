@@ -18,6 +18,7 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | [`availability_model.py`](availability_model.py), [`model-inputs.csv`](model-inputs.csv) | the availability model and its inputs |
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
 | [`maintenance-plan.md`](maintenance-plan.md) | per-build, weekly and monthly checks, the filter change, spares with prices |
+| [`downtime-log.csv`](downtime-log.csv) | an empty log for FT-1's stops, with the columns the model needs; the plan says how a year of it replaces the estimates |
 | [`img/`](img/) | the two plots below |
 | [`edison/`](edison/) | eight literature tasks run on Edison, Edison Scientific's AI research service: queries, answers, references, artifacts and trajectories |
 
@@ -612,7 +613,7 @@ proven itself, inside their own return windows.
   [Edison](../edison/followup-lab-built-lessons/answer.md)).
 - **Short builds.** A fault scraps hours of work, not days.
 - **We can see inside.** Every signal is logged, so the failure log that no maker publishes can be kept for
-  FT-1 and put back into this model after a year.
+  FT-1 ([`downtime-log.csv`](downtime-log.csv)) and put back into this model after a year.
 
 **Disadvantages**
 
@@ -668,7 +669,10 @@ The plan is in [`maintenance-plan.md`](maintenance-plan.md):
 - **monthly:** laser power into the dump; a focus ladder and scanner grid; the room monitor's bump test;
   interlock and E-stop tests; a slow leak test;
 - **every six months:** a span check of the trace analyzer;
-- **at a year:** put the logged events and times into the model in place of the estimates.
+- **every stop:** a row in [`downtime-log.csv`](downtime-log.csv): the cause, hands-on hours, days waiting
+  and for whom, and whether the build was lost or held;
+- **at a year:** put the logged events and times into the model in place of the estimates (the plan gives the
+  recipe).
 
 It also lists what the filter-change procedure has to settle (bag-out under argon, how to passivate, hydrogen
 if water is used, bonding).
@@ -849,7 +853,8 @@ answer, reference list and full trajectory:
   modeled downtime (§2).
 - Each cause against FT-1's design, with a change and its cost (§3.1), and what the makers changed (§3.5).
 - A Monte Carlo availability model with four scenarios, its outputs and two plots (§3.2, §5).
-- A maintenance plan and a spares list with prices ([`maintenance-plan.md`](maintenance-plan.md)).
+- A maintenance plan and a spares list with prices ([`maintenance-plan.md`](maintenance-plan.md)), and an
+  empty downtime log ([`downtime-log.csv`](downtime-log.csv)) whose columns map onto the model's inputs.
 - 38 first-hand reports of outages, failed builds, fires, lab-built machines' design faults and makers that
   failed ([`anecdotes.csv`](anecdotes.csv), §1.5). A sub-agent checked each quote against its page, and 13
   were re-read in the main session (`checked_by_hand`). On 2026-12-15 a script found 33 of the 36 quotes word
