@@ -187,6 +187,13 @@ def install_tau_max(tau_max: float) -> None:
 
 
 def install_problem(args: argparse.Namespace) -> None:
+    if getattr(args, "problem", "manu") == "lpbf":
+        if args.dummies:
+            raise SystemExit("--dummies is for Manu")
+        from benchmarks.partial_kgfn.orc.lpbf import install_lpbf
+
+        install_lpbf(window=args.window)
+        return
     if args.dummies:
         from benchmarks.partial_kgfn.orc.highdim import install_highdim
 
@@ -260,6 +267,10 @@ def main() -> None:
     common.add_argument("--thinning", type=int, default=8)
     common.add_argument("--dummies", type=int, default=0,
                         help="irrelevant inputs added to each root node (highdim.ManuHD); 0 is Manu")
+    common.add_argument("--problem", choices=["manu", "lpbf"], default="manu",
+                        help="lpbf: the lab's LPBF network with noisy nodes (lpbf_problem.py, orc/lpbf.py)")
+    common.add_argument("--window", action=argparse.BooleanOptionalAction, default=True,
+                        help="lpbf: yield strength inside the process window (default), or plain yield strength")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="stage", required=True)
     r = sub.add_parser("run", parents=[common])
