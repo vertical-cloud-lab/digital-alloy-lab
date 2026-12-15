@@ -994,8 +994,8 @@ binaries Hyer printed and cracked), the paper's abstract and Edison's extracted 
   Pandat. [`models/kou_index.py`](models/kou_index.py) turns such a curve into the index; it was checked only on
   binary Al–Si.
 - Not asked: whether the lab's Utah collaborators would lase cast buttons (not powder) on the Aconity MIDI, and at
-  what rate (§5.6). Nor was BYU's technology transfer office asked whether US 12,422,424 B1's claims cover the screen,
-  or the screen followed by atomizing (§5.1).
+  what rate, or whether BYU's metal-AM lab would on its Concept Laser M2 (§5.6). Nor was BYU's technology transfer
+  office asked whether US 12,422,424 B1's claims cover the screen, or the screen followed by atomizing (§5.1).
 - BYU's ICP-MS wasn't asked about digesting Al buttons, and the lab's access to the polishing lab and micro-hardness
   indenter listed in its proposal wasn't checked (§2.4).
 - Most papers behind the Edison numbers weren't re-read. Nine were checked against the papers (Kou 2021, Del Guercio
