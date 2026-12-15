@@ -187,11 +187,19 @@ def scatter(cfg, surf, xy, n_rays, rng, chunk=40):
             bx, by = base[:, 0] + off[:, 0], base[:, 1] + off[:, 1]
             ok = bx ** 2 + by ** 2 < 1
             d = np.c_[bx, by, np.sqrt(np.clip(1 - bx ** 2 - by ** 2, 1e-9, 1))]
-            d[~ok] = np.array([0.0, 0.0, 1.0])            # evanescent cells (none in practice)
+            d[~ok] = np.array([0.0, 0.0, 1.0])            # placeholder: these rays carry no weight (below)
         p = np.repeat(np.c_[xy[sl], np.full(m, 1e-3)], n_rays, 0)
         k, q = first_hit(p, B.unit(d))
-        w = np.full(len(k), P_refl / n_rays)
         idx = np.repeat(np.arange(m), n_rays)
+        if surf.diffuse:
+            w = np.full(len(k), P_refl / n_rays)
+        else:
+            # Kirchhoff puts some of a steep surface's light beyond grazing (|beta| >= 1: a fifth of the blasted
+            # plate's, none of the others'). Shadowing and multiple scattering send it back into real directions, so
+            # it is dropped and the rest renormalized to the surface's total reflectance R (until 2026-12-15 these
+            # rays went straight up, a false hot spot above each bed point).
+            n_ok = np.bincount(idx, ok.astype(float), minlength=m)
+            w = np.where(ok, P_refl / np.maximum(n_ok[idx], 1.0), 0.0)
         np.add.at(W, (idx + i0, k), w)
         hits.append((k, q, w, idx + i0))
     return W, hits, P_refl

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Return into the fiber over the T3 scan field, for every surface, against plate tilt, height, the head's offset and
-which galvo carries it (issue 451, second pass). Writes out/returns.json, out/returns.md and img/returns_*.png.
+which galvo carries it (issue 451, second pass). Writes out/returns.json (the maps it draws go to
+/tmp/returns_maps.npz for a look; figures.py draws the committed img/core_map.png from the same models).
 
 Run: /path/to/python desktop-lpbf/analysis/optics/back-reflection/sim/run_returns.py [--quick]
 (numpy, scipy, matplotlib; about 4 min, < 3 GB).

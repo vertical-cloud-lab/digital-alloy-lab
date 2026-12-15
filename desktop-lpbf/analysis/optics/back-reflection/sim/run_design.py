@@ -8,6 +8,9 @@ Mechanisms (watts into the core at 400 W, T3 plate, k 0.58-0.86, worst over the 
   keyhole a parked beam's symmetric keyhole, or a moving one (pool.json keyhole rows);
   tilt    a wrong-sign head tilt or a ladder plate tilted toward the axis: computed here for the plate AND for the melt
           pool, which is a mirror on any finish (Kirchhoff, as run_pool.py).
+Cladding (run_cladding.py, out/cladding.json): the same mechanisms' power into the fiber's cladding (everything
+through the collimator's aperture but the core's share): the plate by finish, the melt pool by direction rule and head
+tilt, the keyhole parked or moving.
 Stray: the slide's ghost on the beam tube and lens nose (stray.json ghosts), the specular beam on the stack.
 Costs are estimates unless the repo has a price (parts.csv). -> out/design.json
 """
@@ -77,6 +80,17 @@ def main():
     pdir = json.loads((OUT / "pool_direction.json").read_text())
     pool = json.loads((OUT / "pool.json").read_text())
     stray = json.loads((OUT / "stray.json").read_text())
+    clad = json.loads((OUT / "cladding.json").read_text())
+
+    def cl_plate(key):
+        return max(v["cladding"]["max_W"] for k_, v in clad["plates"].items() if k_.rsplit(" k ", 1)[0] == key)
+    cl_pool = {("none", False): clad["pool"]["any direction"]["cladding"]["max_W"],
+               ("none", True): clad["pool"]["direction rule"]["cladding"]["max_W"],
+               ("right way", False): clad["pool, head tilted 3 deg the right way"]["any direction"]["cladding"]["max_W"],
+               ("right way", True): clad["pool, head tilted 3 deg the right way"]["direction rule"]["cladding"]["max_W"]}
+    kh = clad["keyhole"]
+    cl_kh_parked = max(e["any direction"]["cladding"]["max_W"] for lab, e in kh.items() if lab.startswith("parked"))
+    cl_kh_moving = max(e["any direction"]["cladding"]["max_W"] for lab, e in kh.items() if lab.startswith("moving"))
 
     # plate: worst over k (galvo y) at the drawn gap, and the 1 % bursts from core_by_surface
     plate = {}
@@ -134,18 +148,26 @@ def main():
     vgain = (0.975 / 0.915) ** 2                     # more light through a V-coated slide, both ways
 
     # the options: (label, values, cost estimate in $, drawback)
-    finishes = {"polished": (plate["polished"], burst["polished"], 0, stray_part["polished"]),
-                "as-machined, marks along x": (plate["milled_x"], burst["milled_x"], 0, stray_part["milled_x"]),
-                "as-machined, marks along y": (plate["milled_y"], burst["milled_y"], 0, stray_part["milled_x"]),
-                "surface-ground, lay along x": (plate["ground_x"], burst["ground_x"], 0, stray_part["ground_x"]),
-                "glass-bead blasted": (plate["blasted"], burst["blasted"], 50, stray_part["blasted"])}
+    finishes = {"polished": (plate["polished"], burst["polished"], 0, stray_part["polished"], cl_plate("polished")),
+                "as-machined, marks along x": (plate["milled_x"], burst["milled_x"], 0, stray_part["milled_x"],
+                                               cl_plate("milled_x")),
+                "as-machined, marks along y": (plate["milled_y"], burst["milled_y"], 0, stray_part["milled_x"],
+                                               cl_plate("milled_y")),
+                "surface-ground, lay along x": (plate["ground_x"], burst["ground_x"], 0, stray_part["ground_x"],
+                                                cl_plate("ground_x")),
+                "glass-bead blasted": (plate["blasted"], burst["blasted"], 50, stray_part["blasted"],
+                                       cl_plate("blasted"))}
     rows = []
     for fin, dirrule, speed, head, slide in itertools.product(
             finishes, (False, True), (False, True), ("none", "right way", "wrong way"), ("uncoated", "V-coated")):
-        f_mean, f_burst, f_cost, f_stray = finishes[fin]
+        f_mean, f_burst, f_cost, f_stray, f_clad = finishes[fin]
         mech = {"plate": f_mean, "plate (1 % of spots)": f_burst,
                 "pool": pool_rule if dirrule else pool_any,
                 "keyhole": kh_moving if speed else kh_parked}
+        # the cladding: the wrong-way head tilt wasn't traced (its core return already rules it out): None
+        cmech = {"plate": f_clad, "keyhole": cl_kh_moving if speed else cl_kh_parked,
+                 "pool": cl_pool.get(("right way" if head == "right way" else "none", dirrule))
+                 if head != "wrong way" else None}
         pk = "worst_with_direction_rule_W" if dirrule else "worst_W"
         if head == "wrong way":
             hp = head_plate.get(("polished", -3.0), 0.0) if fin == "polished" else f_mean
@@ -155,16 +177,23 @@ def main():
             mech["pool"] = tilt_pool["head tilted 3 deg the right way"][pk]
         k = 1.0 if slide == "uncoated" else vgain
         mech = {m: v * k for m, v in mech.items()}
+        cmech = {m: (v * k if v is not None else None) for m, v in cmech.items()}
         worst_core = max(mech.values())
+        cvals = {m: v for m, v in cmech.items() if v is not None}
+        worst_clad = max(cvals.values()) if head != "wrong way" else None
         cost = f_cost + (300 if slide == "V-coated" else 0)
         rows.append(dict(finish=fin, direction_rule=dirrule, min_speed=speed, head_tilt=head, slide=slide,
                          worst_core_W=worst_core, worst_mechanism=max(mech, key=mech.get), mechanisms=mech,
+                         worst_cladding_W=worst_clad,
+                         worst_cladding_mechanism=max(cvals, key=cvals.get) if worst_clad is not None else None,
+                         cladding_mechanisms=cmech,
                          slide_ghost_Wcm2=slide_opts[(slide, 0)], window_ghost_Wcm2=win_peak,
                          stray_on_one_part_W=f_stray * (1.0 if slide == "uncoated" else 0.975 / 0.915), cost_usd=cost))
     # the search: lowest worst-core first (to 0.5 W), then the least on one part near the optics, then the lowest
     # ghost, then the lowest cost
-    rows.sort(key=lambda r: (round(2 * r["worst_core_W"]) / 2, round(r["stray_on_one_part_W"], -1),
-                             round(r["slide_ghost_Wcm2"], -3), r["cost_usd"]))
+    rows.sort(key=lambda r: (round(2 * r["worst_core_W"]) / 2,
+                             round(r["worst_cladding_W"]) if r["worst_cladding_W"] is not None else 1e9,
+                             round(r["stray_on_one_part_W"], -1), round(r["slide_ghost_Wcm2"], -3), r["cost_usd"]))
     best = rows[0]
     baseline = next(r for r in rows if r["finish"] == "as-machined, marks along x" and not r["direction_rule"]
                     and not r["min_speed"] and r["head_tilt"] == "none" and r["slide"] == "uncoated")
@@ -179,8 +208,10 @@ def main():
         cur[key] = val
         r = find(**cur)
         steps.append(dict(change=f"{key} -> {val}", worst_core_W=r["worst_core_W"], worst_mechanism=r["worst_mechanism"],
+                          worst_cladding_W=r["worst_cladding_W"],
+                          worst_cladding_mechanism=r["worst_cladding_mechanism"],
                           slide_ghost_Wcm2=r["slide_ghost_Wcm2"], stray_on_one_part_W=r["stray_on_one_part_W"],
-                          mechanisms=r["mechanisms"]))
+                          mechanisms=r["mechanisms"], cladding_mechanisms=r["cladding_mechanisms"]))
     ladder = {lean: dict(plate_polished_W=ladder_plate.get(("polished", lab), None),
                          pool_W=tilt_pool[f"ladder plate 10 deg, normal {lean}"]["worst_W"])
               for lean, lab in (("toward the axis", "toward the axis (-y)"), ("away from the axis", "away from the axis (+y)"),
@@ -200,15 +231,17 @@ def main():
     print(json.dumps({k: out[k] for k in ("tilt_pool", "pool_any_direction_W", "pool_direction_rule_W",
                                           "keyhole_parked_W", "keyhole_parked_rippled_W", "keyhole_moving_W",
                                           "slide_ghost_Wcm2", "window_ghost_Wcm2")}, indent=1))
-    print("baseline", baseline["worst_core_W"], baseline["worst_mechanism"])
+    print("baseline", baseline["worst_core_W"], baseline["worst_mechanism"], baseline["worst_cladding_W"],
+          baseline["worst_cladding_mechanism"])
     for st in steps:
-        print(st["change"], round(st["worst_core_W"], 2), st["worst_mechanism"], round(st["slide_ghost_Wcm2"]),
-              round(st["stray_on_one_part_W"]))
+        print(st["change"], round(st["worst_core_W"], 2), st["worst_mechanism"], round(st["worst_cladding_W"], 2),
+              st["worst_cladding_mechanism"], round(st["slide_ghost_Wcm2"]), round(st["stray_on_one_part_W"]))
     print("ladder", json.dumps(ladder))
     print("head", json.dumps(head))
     for r in rows[:6]:
-        print(round(r["worst_core_W"], 2), r["worst_mechanism"], r["finish"], r["direction_rule"], r["min_speed"],
-              r["head_tilt"], r["slide"], round(r["slide_ghost_Wcm2"]), round(r["stray_on_one_part_W"]), r["cost_usd"])
+        print(round(r["worst_core_W"], 2), r["worst_mechanism"], round(r["worst_cladding_W"], 2),
+              r["worst_cladding_mechanism"], r["finish"], r["direction_rule"], r["min_speed"], r["head_tilt"],
+              r["slide"], round(r["slide_ghost_Wcm2"]), round(r["stray_on_one_part_W"]), r["cost_usd"])
 
 
 if __name__ == "__main__":

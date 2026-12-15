@@ -291,30 +291,40 @@ def fig_design_steps():
               "direction_rule -> True": "+ hatch toward the axis (direction rule)",
               "finish -> glass-bead blasted": "+ glass-bead blasted plates",
               "slide -> V-coated": "+ V-coated cover slide"}
-    rows = [("as drawn: machined plate, no rules", base["worst_core_W"], base["worst_mechanism"])]
-    for s in d["steps"]:
-        rows.append((labels[s["change"]], s["worst_core_W"], s["worst_mechanism"]))
-    rows.append(("+ head tilted 3° the right way (instead of the slide)", d["best"]["worst_core_W"],
-                 d["best"]["worst_mechanism"]))
-    fig, ax = plt.subplots(figsize=(8.4, 3.6), dpi=150)
+    rows = [("as drawn: machined plate, no rules", base)]
+    for s_ in d["steps"]:
+        rows.append((labels[s_["change"]], s_))
+    rows.append(("+ head tilted 3° the right way (instead of the slide)", d["best"]))
+    fig, ax = plt.subplots(figsize=(8.6, 4.4), dpi=150)
     fig.patch.set_facecolor(SURF)
     style(ax)
-    yy = np.arange(len(rows))[::-1]
-    for y, (lab, w, mech) in zip(yy, rows):
-        ax.barh(y, w, height=0.55, color=C1 if y != yy[0] else INK2, edgecolor=SURF, lw=1.0)
+    yy = np.arange(len(rows))[::-1] * 1.0
+    hb = 0.34
+    for y, (lab, r) in zip(yy, rows):
+        wc, wl = r["worst_core_W"], r["worst_cladding_W"]
+        ax.barh(y + hb / 2, wc, height=hb, color=C1, edgecolor=SURF, lw=1.0)
+        ax.barh(y - hb / 2, wl, height=hb, color=C2, edgecolor=SURF, lw=1.0)
         extra = ""
         if "V-coated" in lab:
             g0, g1 = d["slide_ghost_Wcm2"]["uncoated 0 deg"], d["slide_ghost_Wcm2"]["V-coated 0 deg"]
             extra = f"; its ghost {g0 / 1e3:.0f} → {g1 / 1e3:.0f} kW/cm²"
-        ax.annotate(f"{w:.3g} W: {names.get(mech, mech)}{extra}", (w, y), xytext=(4, 0), textcoords="offset points",
-                    fontsize=7, color=INK, va="center")
+        ax.annotate(f"core {wc:.3g} W: {names.get(r['worst_mechanism'], r['worst_mechanism'])}{extra}",
+                    (wc, y + hb / 2), xytext=(4, 0), textcoords="offset points", fontsize=6.8, color=INK,
+                    va="center")
+        ax.annotate(f"cladding {wl:.3g} W: {names.get(r['worst_cladding_mechanism'], r['worst_cladding_mechanism'])}",
+                    (wl, y - hb / 2), xytext=(4, 0), textcoords="offset points", fontsize=6.8, color=INK2,
+                    va="center")
     ax.set_yticks(yy)
     ax.set_yticklabels([r[0] for r in rows], fontsize=7.2, color=INK)
     ax.set_xscale("log")
-    ax.set_xlim(0.3, 3000)
+    ax.set_xlim(0.3, 2000)
+    ax.set_axisbelow(True)
     ax.grid(axis="x", color=GRID, lw=0.6)
-    ax.set_xlabel("worst W into the fiber core at 400 W over the T3 blanks (and what sets it)", fontsize=7.5,
+    ax.set_xlabel("worst W into the fiber at 400 W over the T3 blanks (and what sets it)", fontsize=7.5,
                   color=INK2)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=C1, label="into the core"), Patch(color=C2, label="into the cladding")],
+              loc="lower right", fontsize=7, frameon=False)
     ax.set_title("Adding the changes one at a time: each row keeps the ones above it,\nexcept the last, which "
                  "swaps the V-coated slide for a 3° head tilt", fontsize=8.5, color=INK, loc="left")
     fig.tight_layout()

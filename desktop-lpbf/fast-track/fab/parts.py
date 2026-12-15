@@ -1886,7 +1886,8 @@ def mk10_tube(which):
         pc.lathe_op("bore the lower end Ø%.0f x %.1f deep for the flange's Ø%.0f spigot (boring bar)"
                     % (2 * cbr, cbd, 2 * W3["spigot_lo"][0]), 10.0)
     pc.manual.append(("slit both seams with a 0.8 mm slitting saw (tube in a fixture), deburr", 25.0 if not box_ else 35.0))
-    pc.manual.append(("bond a 0.5 mm light-baffle strip along the inside of one half's seams", 10.0))
+    pc.manual.append(("bond a 0.5 mm bare-aluminum light-baffle strip along the inside of one half's seams (not "
+                      "black tape or foam: issue 451)", 10.0))
     pc.setup("+" + sa.upper(), label="+%s seam up in V-blocks: 4 x M3 for its toggle clamp" % sa, hold="V-blocks")
     pc.setup("-" + sa.upper(), label="-%s seam up: 4 x M3" % sa, hold="V-blocks")
     pc.tol += ["length %.1f +-0.2; ends square within 0.1 (it butts on the flange and the collar)" % ln,
@@ -1907,7 +1908,11 @@ def mk10_tube(which):
                        "clamps; it seats over the window flange's spigot and the collar's (ft_model). %.1f long: "
                        "ft_model's %.1f less the fab's 2 mm taller window ring" % (ln, ln + 2.0),
                        "FT-1T3: the cube's only (FT-1V)"]
-    pc.finish = "black anodise inside (stray light) or as is"
+    pc.changes += ["issue 451: bare inside, not black-anodized. The tube's bore takes the melt pool's mirror return "
+                   "(about 60 W averaged over the T3 bed, up to 270 W at one point, at 400 W) and, with an uncoated "
+                   "cover slide, its ghost's focus (up to 567 kW/cm2); bare 6061 absorbs about a tenth of it, black "
+                   "anodize most of it (both estimates; no 1070 nm data for either)"]
+    pc.finish = "6061 as is, bare inside: do not black-anodize the bore (issue 451: back reflection)"
     return pc
 
 

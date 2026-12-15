@@ -145,6 +145,7 @@ def bins_watts(cfg: B.Config, surf: Surface, xy, n_rays=800, seed=1, chunk=150):
         m = sl.stop - sl.start
         dr = geo["dr_h"][sl]
         p = geo["p_h"][sl]
+        ok = np.ones(m * n_rays, bool)
         if surf.diffuse:
             # cosine-weighted directions about the plate normal (diffuse powder)
             dd = S.powder_dirs(m * n_rays, rng)
@@ -152,14 +153,19 @@ def bins_watts(cfg: B.Config, surf: Surface, xy, n_rays=800, seed=1, chunk=150):
         else:
             off = surf.sample(m * n_rays, rng)
             base = np.repeat(dr, n_rays, 0)
-            d = B.unit(np.c_[base[:, 0] + off[:, 0], base[:, 1] + off[:, 1],
-                             np.sqrt(np.clip(1 - (base[:, 0] + off[:, 0]) ** 2 - (base[:, 1] + off[:, 1]) ** 2, 1e-9, 1))])
+            bx, by = base[:, 0] + off[:, 0], base[:, 1] + off[:, 1]
+            # beyond grazing (|beta| >= 1; a fifth of the blasted plate's light, none of the others'): dropped and the
+            # rest renormalized to R, as run_stray.scatter (before 2026-12-15 these rays were simply lost)
+            ok = bx ** 2 + by ** 2 < 1
+            d = B.unit(np.c_[bx, by, np.sqrt(np.clip(1 - bx ** 2 - by ** 2, 1e-9, 1))])
         pp = np.repeat(p, n_rays, 0)
         pp[:, 2] = 1e-3
         ph1 = np.repeat(geo["phi1"][sl], n_rays)
         ph2 = np.repeat(geo["phi2"][sl], n_rays)
         res = B.trace_return(cfg.with_(plate_tilt=(0.0, 0.0), head_tilt=(0.0, 0.0)), pp, d, ph1, ph2)
-        w = np.full(len(d), P_refl / n_rays)
+        idx0 = np.repeat(np.arange(m), n_rays)
+        n_ok = np.bincount(idx0, ok.astype(float), minlength=m)
+        w = np.where(ok, P_refl / np.maximum(n_ok[idx0], 1.0), 0.0)
         # glass transmission for rays that passed the stack; the lens's for those that entered it
         passed = res["bin"] >= 2
         w = np.where(passed, w * res["T"], w)

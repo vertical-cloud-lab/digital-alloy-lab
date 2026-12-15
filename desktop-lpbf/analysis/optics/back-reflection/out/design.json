@@ -4,52 +4,80 @@
    "change": "min_speed -> True",
    "worst_core_W": 28.801139944726767,
    "worst_mechanism": "pool",
+   "worst_cladding_W": 32.08044519052707,
+   "worst_cladding_mechanism": "pool",
    "slide_ghost_Wcm2": 566709.8850859418,
-   "stray_on_one_part_W": 173.77857857873832,
+   "stray_on_one_part_W": 169.90407682677608,
    "mechanisms": {
     "plate": 4.1356501849087985,
     "plate (1 % of spots)": 21.886092984470093,
     "pool": 28.801139944726767,
     "keyhole": 0.5524902144408255
+   },
+   "cladding_mechanisms": {
+    "plate": 6.224342027055717,
+    "keyhole": 3.415475936447332,
+    "pool": 32.08044519052707
    }
   },
   {
    "change": "direction_rule -> True",
    "worst_core_W": 21.886092984470093,
    "worst_mechanism": "plate (1 % of spots)",
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
    "slide_ghost_Wcm2": 566709.8850859418,
-   "stray_on_one_part_W": 173.77857857873832,
+   "stray_on_one_part_W": 169.90407682677608,
    "mechanisms": {
     "plate": 4.1356501849087985,
     "plate (1 % of spots)": 21.886092984470093,
     "pool": 4.09769807396408,
     "keyhole": 0.5524902144408255
+   },
+   "cladding_mechanisms": {
+    "plate": 6.224342027055717,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
    }
   },
   {
    "change": "finish -> glass-bead blasted",
    "worst_core_W": 4.09769807396408,
    "worst_mechanism": "pool",
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
    "slide_ghost_Wcm2": 566709.8850859418,
-   "stray_on_one_part_W": 74.83528383881973,
+   "stray_on_one_part_W": 32.37776621281909,
    "mechanisms": {
     "plate": 0.054146779549245766,
     "plate (1 % of spots)": 0.3629674577582906,
     "pool": 4.09769807396408,
     "keyhole": 0.5524902144408255
+   },
+   "cladding_mechanisms": {
+    "plate": 0.7241766502676154,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
    }
   },
   {
    "change": "slide -> V-coated",
    "worst_core_W": 4.6527208714050605,
    "worst_mechanism": "pool",
+   "worst_cladding_W": 18.225196115430208,
+   "worst_cladding_mechanism": "pool",
    "slide_ghost_Wcm2": 42057.02400412638,
-   "stray_on_one_part_W": 79.74251556595544,
+   "stray_on_one_part_W": 34.50089842349575,
    "mechanisms": {
     "plate": 0.06148082332587027,
     "plate (1 % of spots)": 0.4121304781050194,
     "pool": 4.6527208714050605,
     "keyhole": 0.6273236108606522
+   },
+   "cladding_mechanisms": {
+    "plate": 0.8222645383984611,
+    "keyhole": 3.8780934779602183,
+    "pool": 18.225196115430208
    }
   }
  ],
@@ -206,9 +234,16 @@
    "pool": 1.2304991716738582,
    "keyhole": 0.5524902144408255
   },
+  "worst_cladding_W": 5.943557746805955,
+  "worst_cladding_mechanism": "pool",
+  "cladding_mechanisms": {
+   "plate": 0.7241766502676154,
+   "keyhole": 3.415475936447332,
+   "pool": 5.943557746805955
+  },
   "slide_ghost_Wcm2": 566709.8850859418,
   "window_ghost_Wcm2": 49962.37583166377,
-  "stray_on_one_part_W": 74.83528383881973,
+  "stray_on_one_part_W": 32.37776621281909,
   "cost_usd": 50
  },
  "baseline": {
@@ -225,9 +260,16 @@
    "pool": 28.801139944726767,
    "keyhole": 149.90018970445814
   },
+  "worst_cladding_W": 32.08044519052707,
+  "worst_cladding_mechanism": "pool",
+  "cladding_mechanisms": {
+   "plate": 6.224342027055717,
+   "keyhole": 6.579700938083976,
+   "pool": 32.08044519052707
+  },
   "slide_ghost_Wcm2": 566709.8850859418,
   "window_ghost_Wcm2": 49962.37583166377,
-  "stray_on_one_part_W": 173.77857857873832,
+  "stray_on_one_part_W": 169.90407682677608,
   "cost_usd": 0
  },
  "top": [
@@ -245,9 +287,16 @@
     "pool": 1.2304991716738582,
     "keyhole": 0.5524902144408255
    },
+   "worst_cladding_W": 5.943557746805955,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.7241766502676154,
+    "keyhole": 3.415475936447332,
+    "pool": 5.943557746805955
+   },
    "slide_ghost_Wcm2": 566709.8850859418,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 74.83528383881973,
+   "stray_on_one_part_W": 32.37776621281909,
    "cost_usd": 50
   },
   {
@@ -264,9 +313,16 @@
     "pool": 1.2304991716738582,
     "keyhole": 0.5524902144408255
    },
+   "worst_cladding_W": 5.943557746805955,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.5609041822815183,
+    "keyhole": 3.415475936447332,
+    "pool": 5.943557746805955
+   },
    "slide_ghost_Wcm2": 566709.8850859418,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 321.09933269383606,
+   "stray_on_one_part_W": 320.77645754783924,
    "cost_usd": 0
   },
   {
@@ -283,9 +339,16 @@
     "pool": 1.3971671594523112,
     "keyhole": 0.6273236108606522
    },
+   "worst_cladding_W": 6.7485975491145265,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.8222645383984611,
+    "keyhole": 3.8780934779602183,
+    "pool": 6.7485975491145265
+   },
    "slide_ghost_Wcm2": 42057.02400412638,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 79.74251556595544,
+   "stray_on_one_part_W": 34.50089842349575,
    "cost_usd": 350
   },
   {
@@ -302,10 +365,43 @@
     "pool": 1.3971671594523112,
     "keyhole": 0.6273236108606522
    },
+   "worst_cladding_W": 6.7485975491145265,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.6368772292769186,
+    "keyhole": 3.8780934779602183,
+    "pool": 6.7485975491145265
+   },
    "slide_ghost_Wcm2": 42057.02400412638,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 342.1550266409728,
+   "stray_on_one_part_W": 341.81097935425487,
    "cost_usd": 300
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "right way",
+   "slide": "uncoated",
+   "worst_core_W": 4.068982207938287,
+   "worst_mechanism": "plate (1 % of spots)",
+   "mechanisms": {
+    "plate": 0.5849387602983306,
+    "plate (1 % of spots)": 4.068982207938287,
+    "pool": 1.2304991716738582,
+    "keyhole": 0.5524902144408255
+   },
+   "worst_cladding_W": 5.943557746805955,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 1.9805261738131277,
+    "keyhole": 3.415475936447332,
+    "pool": 5.943557746805955
+   },
+   "slide_ghost_Wcm2": 566709.8850859418,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 169.90407682677608,
+   "cost_usd": 0
   },
   {
    "finish": "glass-bead blasted",
@@ -321,9 +417,16 @@
     "pool": 4.09769807396408,
     "keyhole": 0.5524902144408255
    },
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.7241766502676154,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
+   },
    "slide_ghost_Wcm2": 566709.8850859418,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 74.83528383881973,
+   "stray_on_one_part_W": 32.37776621281909,
    "cost_usd": 50
   },
   {
@@ -340,28 +443,16 @@
     "pool": 4.09769807396408,
     "keyhole": 0.5524902144408255
    },
-   "slide_ghost_Wcm2": 566709.8850859418,
-   "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 173.77857857873832,
-   "cost_usd": 0
-  },
-  {
-   "finish": "as-machined, marks along y",
-   "direction_rule": true,
-   "min_speed": true,
-   "head_tilt": "right way",
-   "slide": "uncoated",
-   "worst_core_W": 4.068982207938287,
-   "worst_mechanism": "plate (1 % of spots)",
-   "mechanisms": {
-    "plate": 0.5849387602983306,
-    "plate (1 % of spots)": 4.068982207938287,
-    "pool": 1.2304991716738582,
-    "keyhole": 0.5524902144408255
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 1.9805261738131277,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
    },
    "slide_ghost_Wcm2": 566709.8850859418,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 173.77857857873832,
+   "stray_on_one_part_W": 169.90407682677608,
    "cost_usd": 0
   },
   {
@@ -378,10 +469,43 @@
     "pool": 4.09769807396408,
     "keyhole": 0.5524902144408255
    },
+   "worst_cladding_W": 16.051113549234515,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.5609041822815183,
+    "keyhole": 3.415475936447332,
+    "pool": 16.051113549234515
+   },
    "slide_ghost_Wcm2": 566709.8850859418,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 321.09933269383606,
+   "stray_on_one_part_W": 320.77645754783924,
    "cost_usd": 0
+  },
+  {
+   "finish": "as-machined, marks along y",
+   "direction_rule": true,
+   "min_speed": true,
+   "head_tilt": "right way",
+   "slide": "V-coated",
+   "worst_core_W": 4.620115514254033,
+   "worst_mechanism": "plate (1 % of spots)",
+   "mechanisms": {
+    "plate": 0.6641672298469352,
+    "plate (1 % of spots)": 4.620115514254033,
+    "pool": 1.3971671594523112,
+    "keyhole": 0.6273236108606522
+   },
+   "worst_cladding_W": 6.7485975491145265,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 2.2487834142328573,
+    "keyhole": 3.8780934779602183,
+    "pool": 6.7485975491145265
+   },
+   "slide_ghost_Wcm2": 42057.02400412638,
+   "window_ghost_Wcm2": 49962.37583166377,
+   "stray_on_one_part_W": 181.04532776623677,
+   "cost_usd": 300
   },
   {
    "finish": "glass-bead blasted",
@@ -397,9 +521,16 @@
     "pool": 4.6527208714050605,
     "keyhole": 0.6273236108606522
    },
+   "worst_cladding_W": 18.225196115430208,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.8222645383984611,
+    "keyhole": 3.8780934779602183,
+    "pool": 18.225196115430208
+   },
    "slide_ghost_Wcm2": 42057.02400412638,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 79.74251556595544,
+   "stray_on_one_part_W": 34.50089842349575,
    "cost_usd": 350
   },
   {
@@ -416,28 +547,16 @@
     "pool": 4.6527208714050605,
     "keyhole": 0.6273236108606522
    },
-   "slide_ghost_Wcm2": 42057.02400412638,
-   "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 185.17389520685228,
-   "cost_usd": 300
-  },
-  {
-   "finish": "as-machined, marks along y",
-   "direction_rule": true,
-   "min_speed": true,
-   "head_tilt": "right way",
-   "slide": "V-coated",
-   "worst_core_W": 4.620115514254033,
-   "worst_mechanism": "plate (1 % of spots)",
-   "mechanisms": {
-    "plate": 0.6641672298469352,
-    "plate (1 % of spots)": 4.620115514254033,
-    "pool": 1.3971671594523112,
-    "keyhole": 0.6273236108606522
+   "worst_cladding_W": 18.225196115430208,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 2.2487834142328573,
+    "keyhole": 3.8780934779602183,
+    "pool": 18.225196115430208
    },
    "slide_ghost_Wcm2": 42057.02400412638,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 185.17389520685228,
+   "stray_on_one_part_W": 181.04532776623677,
    "cost_usd": 300
   },
   {
@@ -454,9 +573,16 @@
     "pool": 4.6527208714050605,
     "keyhole": 0.6273236108606522
    },
+   "worst_cladding_W": 18.225196115430208,
+   "worst_cladding_mechanism": "pool",
+   "cladding_mechanisms": {
+    "plate": 0.6368772292769186,
+    "keyhole": 3.8780934779602183,
+    "pool": 18.225196115430208
+   },
    "slide_ghost_Wcm2": 42057.02400412638,
    "window_ghost_Wcm2": 49962.37583166377,
-   "stray_on_one_part_W": 342.1550266409728,
+   "stray_on_one_part_W": 341.81097935425487,
    "cost_usd": 300
   }
  ]

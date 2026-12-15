@@ -1,5 +1,5 @@
 {
- "made": "2026-12-15 20:03 UTC",
+ "made": "2026-12-15 20:17 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -19011,7 +19011,7 @@
      35.0
     ],
     [
-     "bond a 0.5 mm light-baffle strip along the inside of one half's seams",
+     "bond a 0.5 mm bare-aluminum light-baffle strip along the inside of one half's seams (not black tape or foam: issue 451)",
      10.0
     ]
    ],
@@ -19024,9 +19024,10 @@
    "changes": [
     "FT-1T3 (new): the box's center section for the \u00d8100 window stack: ft_model's \u00d895 x \u00d888, from 3-3/4 x 1/8 in. tube as bought (ID 88.9: the collar's \u00d887 spigot sits in it with 0.95 mm a side, ft_model 0.5), 108.9 long",
     "d82410f (ft_model): the lower end counterbored \u00d892 x 3.5 over the flange's \u00d891 x 3 spigot (0.5 mm a side and 0.5 mm over its top); the wall there is 1.62 mm on the 95.25 tube (ft_model 1.75 on \u00d895). Turned before the tube is slit",
-    "split lengthwise in two half-shells held by 2 toggle clamps, as round 3's"
+    "split lengthwise in two half-shells held by 2 toggle clamps, as round 3's",
+    "issue 451: bare inside, not black-anodized. The tube's bore takes the melt pool's mirror return (about 60 W averaged over the T3 bed, up to 270 W at one point, at 400 W) and, with an uncoated cover slide, its ghost's focus (up to 567 kW/cm2); bare 6061 absorbs about a tenth of it, black anodize most of it (both estimates; no 1070 nm data for either)"
    ],
-   "finish": "black anodise inside (stray light) or as is",
+   "finish": "6061 as is, bare inside: do not black-anodize the bore (issue 451: back reflection)",
    "sheet": null,
    "buy": null,
    "outside": null,
@@ -19226,7 +19227,7 @@
      25.0
     ],
     [
-     "bond a 0.5 mm light-baffle strip along the inside of one half's seams",
+     "bond a 0.5 mm bare-aluminum light-baffle strip along the inside of one half's seams (not black tape or foam: issue 451)",
      10.0
     ]
    ],
@@ -19237,9 +19238,10 @@
    "notes": [],
    "changes": [
     "v2: the beam tube's center section, split lengthwise into two half-shells held by 2 toggle clamps; it seats over the window flange's spigot and the collar's (ft_model). 29.4 long: ft_model's 31.4 less the fab's 2 mm taller window ring",
-    "FT-1T3: the cube's only (FT-1V)"
+    "FT-1T3: the cube's only (FT-1V)",
+    "issue 451: bare inside, not black-anodized. The tube's bore takes the melt pool's mirror return (about 60 W averaged over the T3 bed, up to 270 W at one point, at 400 W) and, with an uncoated cover slide, its ghost's focus (up to 567 kW/cm2); bare 6061 absorbs about a tenth of it, black anodize most of it (both estimates; no 1070 nm data for either)"
    ],
-   "finish": "black anodise inside (stray light) or as is",
+   "finish": "6061 as is, bare inside: do not black-anodize the bore (issue 451: back reflection)",
    "sheet": null,
    "buy": null,
    "outside": null,
