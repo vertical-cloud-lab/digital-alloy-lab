@@ -220,8 +220,9 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
   reopen, at up to about 80 mm²/s. A 110 µm spot does about as well as the 76 µm one. It is a little worse on cooler
   plates (6061 at 200 °C: 44 instead of 50 mm²/s) and better only at 400 °C, for AlSi10Mg (187 against 145 mm²/s). All
   from the model, [`out/windows_200w.csv`](out/windows_200w.csv).
-- **So 200 W can print AlSi10Mg, and other alloys only on a hot plate with a well-known absorptivity.** For new
-  compositions, absorptivity is the unknown, and 200 W leaves no margin for it.
+- **So at 30 µm layers, 200 W can print AlSi10Mg, and other alloys only on a hot plate with a well-known
+  absorptivity.** For new compositions, absorptivity is the unknown, and at 30 µm 200 W leaves no margin for it.
+  Layers of 20 µm leave some, if a recoater lays them evenly (next bullet).
 - **Optics losses make it thinner still, and thinner layers win much of it back.** The windows above take all 200 W to
   the surface, as the fast-track configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's
   power reaches the powder (mirrors, f-theta lens, window and an uncoated cover slide;
