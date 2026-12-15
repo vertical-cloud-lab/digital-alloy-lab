@@ -786,14 +786,14 @@ the bins over the plate's front, where returns are largest):
 
   - **The tilt must turn about the bed, not about the head's seat.** The tracer turns the optics about the point where
     the lens axis meets the bed, so each bed point keeps its place in the field and its lean grows by the whole tilt.
-    A shim alone turns the head about its seat, the lens flange about 347 mm above the bed (`beamline.FLANGE_A`). The
-    chief rays fan out from F/k = 296–439 mm above the bed, close to that, so the axis lands 6.05 mm nearer the plate
-    at 1° (18.2 mm at 3°) and each bed point's lean changes by only the tilt × (1 − 347 k/F): +0.21 of it at k 0.58,
-    +0.02 at 0.72, −0.17 at 0.86 (geometry). Traced that way (the core basis below, with the axis moved), the pool
-    returns 3.0 W into the core at 1° and 1.5 W at 3°, against 1.11 and 1.23 W turned about the bed, and 4.3 W at 1°
-    the wrong way, against 10.3 W ([`sim/run_pivot.py`](sim/run_pivot.py), [`out/pivot.json`](out/pivot.json)). So the
-    head must also move back toward −y by 6.05 mm at 1° (18.2 mm at 3°), until its axis meets the bed at (0, −30)
-    again. The guide beam checks that (§10.8).
+    A shim alone turns the head about its seat on datum A, about 347 mm above the bed (`beamline.FLANGE_A`; the
+    process README's §5), so the axis lands 6.05 mm nearer the plate at 1° (18.2 mm at 3°). The chief rays fan out
+    from F/k = 296–439 mm above the bed, close to the seat, so each bed point's lean changes by only the tilt × (1 −
+    347 k/F): +0.21 of it at k 0.58, +0.02 at 0.72, −0.17 at 0.86 (geometry). Traced that way (the core basis below,
+    with the axis moved), the pool returns 3.0 W into the core at 1° and 1.5 W at 3°, against 1.11 and 1.23 W turned
+    about the bed, and 4.3 W at 1° the wrong way, against 10.3 W ([`sim/run_pivot.py`](sim/run_pivot.py),
+    [`out/pivot.json`](out/pivot.json)). So the head must also move back toward −y by 6.05 mm at 1° (18.2 mm at 3°),
+    until its axis meets the bed at (0, −30) again. The guide beam checks that (§10.8).
   - **1° gets the core where 3° does.** On the basis of the numbers elsewhere in §10 (`design_basis`: the core on
     `run_design.py`'s 1 mm grid with 40 shapes, whose level and 3° rows repeat `design.json`; the rest at
     `run_cladding.py`'s points with 600 rays), 1° gives 1.11 W into the core, 8.1 W into the cladding, 34 W on the
