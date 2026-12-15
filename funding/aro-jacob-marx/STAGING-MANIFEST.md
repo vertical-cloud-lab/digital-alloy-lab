@@ -12,8 +12,10 @@
 >
 > - The drop's `README.md` is now [`DROP-README.md`](DROP-README.md), and the folder's new [`README.md`](README.md) is
 >   the entry point. This file was the drop's `MANIFEST.md`.
-> - Links and paths that pointed into the private source repo were rewritten to their paths here, or to plain text
->   where the file wasn't sent, in 16 text files: `README.md` (now `DROP-README.md`), `aro-arl-jacob-marx-stir-ecp-muri.md`, `jacob-marx-aro/concept-deck/README.md`, `jacob-marx-aro/concept-deck/make_concept_deck.py`, `jacob-marx-aro/feedstock-challenges/README.md`, `jacob-marx-aro/feedstock-challenges/edison/build_queries.py`, `jacob-marx-aro/feedstock-challenges/edison/build_queries_wave2.py`, `jacob-marx-aro/feedstock-challenges/edison/digest.md`, `jacob-marx-aro/feedstock-challenges/li-group-slide/make_li_slide.py`, `jacob-marx-aro/menu-2026-12/README.md`, `jacob-marx-aro/portfolio/README.md`, `jacob-marx-aro/refined-ideas/README.md`, `jacob-marx-aro/stir-white-papers/README.md`, `jacob-marx-aro/stir-white-papers/build_white_papers.py`, `jacob-marx-aro/stir-white-papers/make_li_figure.py`, `jacob-marx-aro/ultrasonic-atomization-scope.md`.
+> - Text edits, all in Markdown files and in comments or strings of scripts: links and paths that pointed into the
+>   private source repo now point to their paths here, or are plain text where the file wasn't sent; numbers taken
+>   from PR 457 now link to their figures in `feedstock-mechanisms/`; a few British spellings are now US. 18 files
+>   changed: `README.md` (now `DROP-README.md`), `FEEDBACK.md`, `aro-arl-jacob-marx-stir-ecp-muri.md`, `jacob-marx-aro/concept-deck/README.md`, `jacob-marx-aro/concept-deck/make_concept_deck.py`, `jacob-marx-aro/feedstock-challenges/README.md`, `jacob-marx-aro/feedstock-challenges/edison/build_queries.py`, `jacob-marx-aro/feedstock-challenges/edison/build_queries_wave2.py`, `jacob-marx-aro/feedstock-challenges/edison/digest.md`, `jacob-marx-aro/feedstock-challenges/li-group-slide/make_li_slide.py`, `jacob-marx-aro/menu-2026-12/README.md`, `jacob-marx-aro/menu-2026-12/deck/figs/README.md`, `jacob-marx-aro/portfolio/README.md`, `jacob-marx-aro/refined-ideas/README.md`, `jacob-marx-aro/stir-white-papers/README.md`, `jacob-marx-aro/stir-white-papers/build_white_papers.py`, `jacob-marx-aro/stir-white-papers/make_li_figure.py`, `jacob-marx-aro/ultrasonic-atomization-scope.md`.
 > - In the table, the Source column gives the private source repo and commit only. Paths inside that repo are left
 >   out.
 >

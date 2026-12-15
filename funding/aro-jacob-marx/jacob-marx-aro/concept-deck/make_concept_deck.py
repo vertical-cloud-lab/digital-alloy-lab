@@ -503,7 +503,7 @@ IDEAS = [
                        "calibrated, not assumed from diameter (Edison 05). " + SRC_MARX,
         videos=[("capture_map", "")],
         video_notes="Concept animation on byu-vcl's rePowder CAD, with the lab's doser (powder-doser PR 176 parts) folded "
-                    "into a steel module on the chamber door, its own outlet followed by a 3 mm capillary that ends beside the stream (no taper). Source: ods-lpbf-gifs/capture_gifs.py. Droplet colours "
+                    "into a steel module on the chamber door, its own outlet followed by a 3 mm capillary that ends beside the stream (no taper). Source: ods-lpbf-gifs/capture_gifs.py. Droplet colors "
                     "mark size classes; the particles, cross-sections, map and mass balance are drawn, not data.",
     ),
     # ------------------------------------------------------------------------------------------ idea 2: selection
@@ -606,7 +606,7 @@ IDEAS = [
             "First solid phase per particle: cross-sections, EBSD, XRD per sieve fraction, TEM where needed, read "
             "promptly so later transformations aren't mistaken for selection.",
             "Cooling history and undercooling per class, kept separate: a droplet heat balance validated against "
-            "shadowgraphy and two-colour pyrometry, dendrite-arm spacing against an independent calibration, and fast "
+            "shadowgraphy and two-color pyrometry, dendrite-arm spacing against an independent calibration, and fast "
             "scanning calorimetry of single particles to check undercooling.",
             "In the validation processes: local G, V and thermal history in the LPBF tracks; thermocouples in the wedge.",
         ],
@@ -630,7 +630,7 @@ IDEAS = [
                        "refined-ideas/edison/results/02-phase-selection-from-size-sorted-droplets-and-transfer.md. "
                        + SRC_MARX,
         videos=[("phase_map", "")],
-        video_notes="Concept animation on byu-vcl's rePowder CAD. Source: ods-lpbf-gifs/phase_gifs.py. Droplet colours "
+        video_notes="Concept animation on byu-vcl's rePowder CAD. Source: ods-lpbf-gifs/phase_gifs.py. Droplet colors "
                     "mark size classes; the sieve stack, the map and its boundaries are drawn, not data.",
     ),
     # ------------------------------------------------------------------------------------------ idea 3: inheritance
@@ -1131,7 +1131,7 @@ APPROACH = {
         notes=[
             "Simulation (simulations/shape-dem/): LAMMPS DEM dropped 1000 particles per bed, spheres, 7-sphere flakes and "
             "4-sphere rods with the same volume-equivalent sizes (d50 38 µm), with no blade and no cohesion. Packing "
-            "fraction 0.60, 0.49 and 0.53; neighbours per particle 5.0, 5.4 and 5.8. A vibrated floor packed every shape "
+            "fraction 0.60, 0.49 and 0.53; neighbors per particle 5.0, 5.4 and 5.8. A vibrated floor packed every shape "
             "about 0.03 tighter.",
             "Ray tracing (Monte Carlo, Fresnel, 1064 nm; checked against Boley et al. 2015): absorptance 0.68, 0.70 and "
             "0.68 for 316L (flat 0.34), 0.29, 0.29 and 0.28 for Al (flat 0.05). Shape moves absorptance by 0.02 at most, "

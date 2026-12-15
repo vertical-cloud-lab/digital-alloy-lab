@@ -82,7 +82,7 @@ bed for idea 4) is the instrument, and the alloys are test cases.
   interface-response model predict the first solid phase in held-out compositions and in composition-matched LPBF
   tracks and a wedge casting, without refitting?
 - **Instrument.** Size-sorted droplets from the rePowder, calibrated (a droplet heat balance checked against
-  shadowgraphy and two-colour pyrometry, dendrite arm spacing against an independent calibration, single-particle fast
+  shadowgraphy and two-color pyrometry, dendrite arm spacing against an independent calibration, single-particle fast
   scanning calorimetry for undercooling). A closed loop picks the next composition where the boundary is least
   certain. This is Beese's framework with thermal history as the measured axis, and the autonomy serves a
   phase-selection question, the way he said autonomy should be pitched.
@@ -115,7 +115,7 @@ bed for idea 4) is the instrument, and the alloys are test cases.
   grains. So the field can bias which grains grow; it won't drive densification. At ORNL, 9 T raised a steel's
   austenite start by about 55 to 60 °C while pure Al's melting point moved 1 °C (Kesler 2022).
 - **Powders for the field arm.** Cubic Al as the null (no orientation-selective force), hcp Zn as the positive control,
-  then a Cu-rich Cu–Co powder if a magnetic second phase can be made. The preliminary field-pressure numbers favour Bi
+  then a Cu-rich Cu–Co powder if a magnetic second phase can be made. The preliminary field-pressure numbers favor Bi
   (about 5× Zn's push, melting at 271 °C) as the positive control, compared on texture or on coarsened grains. Mn–Al and Mn–Bi respond strongly but are a
   stretch for the induction module.
 - **Falsified if** the retained state depends only on time at temperature, whatever the powder carried in; for the

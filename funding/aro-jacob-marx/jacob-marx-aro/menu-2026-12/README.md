@@ -1,6 +1,10 @@
 # A research menu for Jacob Marx (ARO 0013), December 2026
 
 > **Public copy for DAL (Dec 15, 2026).** The reply draft and the funding-tracker note are left out, along with the lines that pointed to them.
+>
+> **Numbers from PR 457.** Each number below that comes from DAL's feedstock-mechanisms evidence (issue 456) links to its
+> figure in [`feedstock-mechanisms/`](../../../../feedstock-mechanisms/README.md). All of them were checked against that PR's final data on Dec 15, after the
+> corrections at 75bf07b. They all matched, so none was changed.
 
 Jacob Marx manages ARO's Synthesis and Processing of Materials program (topic ARL-BAA-0013). On
 Dec 15, 2026 he answered Sterling's Dec 5 question ("the STIR, an Early Career Program white paper
@@ -67,7 +71,8 @@ scale, about 30 % of the white papers ARO PMs receive from universities go on to
 
 All four ideas use the lab's ultrasonic atomizer as an instrument, not as the product: the sieve
 cuts of one run are samples that froze at different rates (about 3×10³ to 4×10⁵ K/s for 20 to
-250 µm bronze droplets in the lab's droplet model, a simulation). Each idea is asked across at least
+250 µm bronze droplets in the lab's droplet model, a simulation: [figure B](../../../../feedstock-mechanisms/README.md#b-phase-selection-predicted-for-each-powder-observed-only-at-the-surface-so-far) and
+[`droplet_model.csv`](../../../../feedstock-mechanisms/data/droplet_model.csv)). Each idea is asked across at least
 two alloy families, and each was checked against his 40 awards (section 3).
 
 | No. | Question (material-agnostic) | Where it sits | Award type | Best topic | Fallback topics |
@@ -99,9 +104,9 @@ two alloy families, and each was checked against his 40 awards (section 3).
     (TC-PRISMA; kawin, doi:10.1016/j.actamat.2023.118988), but they can't treat eutectoid or
     martensitic reactions such as β′ → α + κ, which is where the starting state should matter
     most.
-  - The DAL precedent check (issue 456) found no size-resolved phase map across two or more alloy
-    families from one ultrasonic atomizer. The closest is centrifugal Fe–Si–B by sieve class
-    (Cegarra 2025, doi:10.3390/ma18030510).
+  - The DAL [precedent check](../../../../feedstock-mechanisms/README.md#novelty-claims-and-what-edison-found) (issue 456) found no size-resolved phase map across two or more alloy
+    families from one ultrasonic atomizer. The closest by sieve class is centrifugal Fe–Si–B
+    (Cegarra 2025, doi:10.3390/ma18030510); the check lists three other near misses.
 - **Hypothesis.** The starting state matters when reheating offers competing reactions, and a model
   initialized from the measured state (retained solute, phase fractions, κ seeds) predicts the path.
   Where only one reaction is available, the cuts converge. That is the counterexample to beat: M789
@@ -122,26 +127,28 @@ two alloy families, and each was checked against his 40 awards (section 3).
   a heat treatment that works on a casting can fail on a printed part. NAB is a marine and vehicle
   alloy. AM parts are being qualified now.
 - **Lab today.** Oct 27 run k7m2q9 left 187.973 g under 63 µm and 827.063 g at 64–250 µm, together
-  with the Oct 28 run. No cross-sections yet. The 36-run aluminum campaign (DAL 277) includes an
+  with the Oct 28 run ([evidence table](../../../../feedstock-mechanisms/README.md#evidence-table), NAB sieve weights). No cross-sections yet. The 36-run aluminum campaign ([DAL 277](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277)) includes an
   Al–1.9Fe–1.0Mg–1.0Zr seed. The Thermo-Calc license is unsettled, and pycalphad covers NAB
   (simulation).
 - **Preliminary data** (DAL issue 456, Dec 15,
-  [figure B](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/75bf07b/feedstock-mechanisms/figures/fig_b_phase_selection.png); simulation and literature, no phase measured
+  [figure B](../../../../feedstock-mechanisms/README.md#b-phase-selection-predicted-for-each-powder-observed-only-at-the-surface-so-far); simulation and literature, no phase measured
   yet):
   - The lab's droplet model puts the bronze lot's D10–D90 (35–72 µm) at 4×10⁴–1×10⁵ K/s. That is
     40–100× the ~10³ K/s above which NAB keeps β′ martensite (Guerra 2023; Kuprienko 2025), while
     equilibrium CALPHAD predicts α + κ.
   - Taken at face value, even the coarse end by mass (volume D90, 208 µm) cools at about 5×10³ K/s.
-    But a model of this kind overpredicted measured rates by 10–12× over 20–200 µm (Gianoglio 2021).
+    But a model of this kind overpredicted measured rates by 10–12× over 20–200 µm (Gianoglio 2021; figure B's
+    [caveats](../../../../feedstock-mechanisms/README.md#b-phase-selection-predicted-for-each-powder-observed-only-at-the-surface-so-far)).
     At a twelfth of this model's rate, particles above ~130 µm would cool below 10³ K/s, and α + κ
     could appear at the coarse end of the 64–250 µm cut. So the two cuts may differ in how much β′
     they keep, not whether they keep it.
-  - DAL's next step is XRD of the three sieve cuts (about two days). That is also this idea's first
-    measurement.
-  - Composition matters as much as size ([figure S1](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/75bf07b/feedstock-mechanisms/figures/fig_s1_spec_window.png),
+  - DAL's next step is XRD of the three sieve cuts (about two days; row 2 of the
+    [next-experiment list](../../../../feedstock-mechanisms/README.md#next-experiments-fastest-first)). That is also this idea's first measurement.
+  - Composition matters as much as size ([figure S1](../../../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only),
     simulation; directions, not numbers). Within C63000's own specification, the Scheil α fraction
     runs from 0 to 0.3, mostly with Al, and the lot's EDS Al (9.2 ± 2.4 wt %) spans the whole window.
-    So cuts of one melt are the clean comparison, and each lot needs bulk chemistry by ICP. Whether
+    So cuts of one melt are the clean comparison, and each lot needs bulk chemistry by ICP (row 2b of the
+    [next-experiment list](../../../../feedstock-mechanisms/README.md#next-experiments-fastest-first)). Whether
     composition also shifts between sieve cuts is not yet measured.
 
 ### Idea 2. The fate of the powder's skin (core, SI)
@@ -162,7 +169,7 @@ two alloy families, and each was checked against his 40 awards (section 3).
 
   No map spans fates, metals and routes. Nobody has characterized the film on atomized aluminum
   bronze, which likely mixes stable Al₂O₃ with reducible Cu oxides (inference). The DAL precedent
-  check (issue 456) found no size-resolved oxide measurement on ultrasonic powder traced into parts.
+  check (issue 456, [novelty table](../../../../feedstock-mechanisms/README.md#novelty-claims-and-what-edison-found)) found no size-resolved oxide measurement on ultrasonic powder traced into parts.
 - **Hypothesis.** The two ratios place each powder-and-route pair in one of four fates.
   Thermodynamics (CALPHAD) decides dissolve versus react once there is time.
   - Aluminum: Al₂O₃ persists unless strain breaks it; with Mg it can react to spinel, and in N₂ to
@@ -181,15 +188,16 @@ two alloy families, and each was checked against his 40 awards (section 3).
   reactant would make the boundary a strengthening phase: the reactive-sintering direction he
   raised. Keep the framing away from ODS.
 - **Lab today.** NAB and aluminum powders. No oxygen or film measurements yet.
-- **Preliminary data** (DAL issue 456, Dec 15, [figure C](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/75bf07b/feedstock-mechanisms/figures/fig_c_oxide_skin.png)):
-  - The SEM shows a bright, patchy surface layer on the bronze particles (measured). It is not yet
-    identified: oxide or condensate. Slide 3's caption says so.
+- **Preliminary data** (DAL issue 456, Dec 15, [figure C](../../../../feedstock-mechanisms/README.md#c-the-oxide-skin-where-the-oxygen-would-come-from-and-why-it-matters-for-lpbf)):
+  - The SEM shows a bright, patchy surface layer on the bronze particles (measured; [figure B](../../../../feedstock-mechanisms/README.md#b-phase-selection-predicted-for-each-powder-observed-only-at-the-surface-so-far),
+    panel B4). It is not yet identified: oxide or condensate. Slide 3's caption says so.
   - In two of the four runs where chamber O₂ was also read during the pour, it rose 7–10× (6063: 19
     to 140 ppm; NAB: 24 to 240 ppm; measured). So the skin is set in flight, and the run logs
     under-record it.
   - The two oxygen sources scale differently with size (simulation). A native film goes as 1/d, and
     in-flight pickup is flat, so oxygen by sieve cut tells them apart.
-  - No lot's oxygen has been measured. DAL plans inert-gas fusion on the three NAB cuts.
+  - No lot's oxygen has been measured ([figure E](../../../../feedstock-mechanisms/README.md#e-evidence-map)). DAL plans inert-gas fusion on the three NAB cuts
+    (row 4 of the [next-experiment list](../../../../feedstock-mechanisms/README.md#next-experiments-fastest-first)).
 
 ### Idea 3. A field that counts atoms in a nucleus (high risk, SI)
 
@@ -258,7 +266,7 @@ two alloy families, and each was checked against his 40 awards (section 3).
   phases instead of β plates. The threshold rises with iron and falls with manganese, and CALPHAD
   plus a nucleation model predicts it.
 - **Experiment.** 6063 plus 0.2 to 2 wt % Fe, with and without Mn, atomized and sieved (about 2×10³
-  to 2×10⁵ K/s in the lab's droplet model, a simulation). Identify the iron phases by SEM, EBSD and
+  to 2×10⁵ K/s in the lab's droplet model, a simulation; [`droplet_model.csv`](../../../../feedstock-mechanisms/data/droplet_model.csv)). Identify the iron phases by SEM, EBSD and
   XRD, and run DSC. Add a corrosion screen on the lab's robotic cell (CubXL; its validation is due
   Jan 15). Scheil and equilibrium calculations run on the supercomputer, and the lab's Bayesian
   optimization picks the compositions.
@@ -267,7 +275,7 @@ two alloy families, and each was checked against his 40 awards (section 3).
 - **Why STIR.** Everything runs on BYU equipment, within nine months and $60,000.
 - **Risk.** β may still form at high iron even at 10⁵ K/s. Iron held in solution may come out
   harmfully on a later heat treatment, which links this idea to idea 1.
-- **Preliminary data** (DAL issue 456, [figure S1](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/75bf07b/feedstock-mechanisms/figures/fig_s1_spec_window.png), simulation):
+- **Preliminary data** (DAL issue 456, [figure S1](../../../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only), simulation):
   - The question starts inside the specification. For 24 compositions sampled within AA 4047,
     equilibrium CALPHAD puts β-AlFeSi plates first in 3, all at 0.72–0.79 wt % Fe.
   - 6063's path barely moves within its specification: second phases stay at 0.4–1.4 mol %. So iron
@@ -355,7 +363,7 @@ co-manage it rather than send it elsewhere cold.
 
   The account returned "402 Payment Required" after these, so checks 04 (impurity tolerance),
   05 (reactive sintering), 06 (NAB open questions) and 07 (droplet size sets the aging path) were
-  replaced by web searches. The DAL run's own Edison checks (issue 456) cover size-resolved phase
+  replaced by web searches. The DAL run's own Edison checks (issue 456, [novelty table](../../../../feedstock-mechanisms/README.md#novelty-claims-and-what-edison-found)) cover size-resolved phase
   selection and oxide skin.
 - **Web checks:**
   - field aging: Zuo 2016; Fe–Cu at 5 and 10 T; martensitic nucleation in Fe–Co particles in Cu
@@ -366,27 +374,27 @@ co-manage it rather than send it elsewhere cold.
   - scrap and Fe in aluminum: see idea 4;
   - no public record of the 9 T press. ORNL, Argonne and UNT run high-field equipment, but none
     matched.
-- **DAL prelim run** (issue 456, PR 457, figures A to E and S1, numbers as corrected at
-  [75bf07b](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/75bf07b/feedstock-mechanisms/README.md)):
-  - figure A (satellites by size class, measured): the odds that a particle carries satellites
+- **DAL prelim run** (issue 456, PR 457, figures A to E and S1 in [`feedstock-mechanisms/`](../../../../feedstock-mechanisms/README.md), numbers as
+  corrected at 75bf07b):
+  - [figure A](../../../../feedstock-mechanisms/README.md#a-size-dependence-shape-and-satellites-by-size-class-nab-against-aluminum) (satellites by size class, measured): the odds that a particle carries satellites
     rise 5.0× per doubling of size in the NAB lot and 2.7× in 6063, with no rise in near-eutectic
     4047. There is one run per alloy, so alloy and run settings are confounded. None of the four
     ideas rests on it;
-  - figure B (phase selection) and figure C (oxide skin) are summarized under ideas 1 and 2;
-  - figure D gives the numbers in slide 6's caption: about 91 % of the Oct 27 charge came out under
+  - [figure B](../../../../feedstock-mechanisms/README.md#b-phase-selection-predicted-for-each-powder-observed-only-at-the-surface-so-far) (phase selection) and [figure C](../../../../feedstock-mechanisms/README.md#c-the-oxide-skin-where-the-oxygen-would-come-from-and-why-it-matters-for-lpbf) (oxide skin) are summarized under ideas 1 and 2;
+  - [figure D](../../../../feedstock-mechanisms/README.md#d-yield-and-shape-without-a-parameter-study-against-published-powder) gives the numbers in slide 6's caption: about 91 % of the Oct 27 charge came out under
     250 µm. 89 % of the particles have a minor-to-major axis ratio of at least 0.9, against 82 % for
     published ultrasonic and 43 % for gas-atomized CuAl9.5Fe (Müller 2023; different instruments,
     so a ranking);
-  - figure E maps what is measured and what is missing. No lot has a measured phase, oxygen content
+  - [figure E](../../../../feedstock-mechanisms/README.md#e-evidence-map) maps what is measured and what is missing. No lot has a measured phase, oxygen content
     or composition by size class, and no part has been printed from the lab's own powder;
-  - figure S1 (added at 19:52) sweeps each alloy's specification window
+  - [figure S1](../../../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only) (added at 19:52) sweeps each alloy's specification window
     with Scheil. It is summarized under ideas 1 and 4.
 
 ## 6. Figures and their provenance
 
 The deck's drawn figures are schematics or a calculation and say so on the figure. The photographs
 and SEM images are the lab's own, cropped but not otherwise altered; see
-[`deck/figs/README.md`](deck/figs/README.md). The DAL run's figures B to D (issue 456) are dense
+[`deck/figs/README.md`](deck/figs/README.md). The DAL run's [figures B to D](../../../../feedstock-mechanisms/README.md) (issue 456) are dense
 multi-panel README figures, too small to read at slide scale. So the deck carries their numbers
 (slide 6's caption; the notes on slides 2, 3 and 6), not the figures themselves.
 
@@ -397,4 +405,4 @@ multi-panel README figures, too small to read at slide scale. So the deck carrie
 - None of the four ideas has measured data yet beyond the NAB run's size, shape, yield, surface and
   EDS. The DAL prelim run (issue 456) adds simulation and literature for ideas 1 and 2, but no phase
   or oxygen measurement. XRD of the sieve cuts is the cheapest next measurement for idea 1, and
-  inert-gas fusion oxygen for idea 2.
+  inert-gas fusion oxygen for idea 2 (rows 2 and 4 of the [next-experiment list](../../../../feedstock-mechanisms/README.md#next-experiments-fastest-first)).

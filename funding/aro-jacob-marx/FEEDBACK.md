@@ -2,7 +2,7 @@
 
 Jacob C. Marx is the Army Research Office (ARO) program manager for Synthesis and Processing of
 Materials (topic ARL-BAA-0013). The feedback in this file is his. Quoted words are his. The rest
-summarizes Sterling Baird's notes from the recordings, and the last section is inference.
+summarizes Sterling Baird's notes from the recordings. The section on why pitch A probably missed is inference.
 
 ## Timeline
 
@@ -114,3 +114,23 @@ scale, about 30 % of the white papers ARO PMs receive from universities go on to
 (ARO Year in Review FY2025, PDF p. 14).
 
 The four ideas in [`jacob-marx-aro/menu-2026-12/`](jacob-marx-aro/menu-2026-12/README.md) were chosen with these points in mind.
+
+## The evidence behind the menu
+
+No number in this file comes from DAL's feedstock-mechanisms evidence (issue 456, PR 457). The menu's numbers do,
+and each links to its figure in [`feedstock-mechanisms/`](../../feedstock-mechanisms/README.md):
+
+- idea 1 (what the frozen state passes on) rests on
+  [figure B](../../feedstock-mechanisms/README.md#b-phase-selection-predicted-for-each-powder-observed-only-at-the-surface-so-far) (cooling rate by
+  size against the rate that keeps β′) and
+  [figure S1](../../feedstock-mechanisms/README.md#s1-composition-within-specification-supplementary-simulation-only) (phase fractions within
+  the C63000 specification), both simulation;
+- idea 2 (the fate of the powder's skin) on
+  [figure C](../../feedstock-mechanisms/README.md#c-the-oxide-skin-where-the-oxygen-would-come-from-and-why-it-matters-for-lpbf) (chamber O₂
+  during the pour, measured; film against in-flight oxygen, simulation);
+- idea 4 (impurity-tolerant feedstock) on figure S1 (where β-AlFeSi forms first within AA 4047, simulation);
+- idea 3 has no evidence there yet.
+
+[Figure D](../../feedstock-mechanisms/README.md#d-yield-and-shape-without-a-parameter-study-against-published-powder) shows the samples exist,
+[figure E](../../feedstock-mechanisms/README.md#e-evidence-map) what is missing, and the
+[next-experiment list](../../feedstock-mechanisms/README.md#next-experiments-fastest-first) what would close the gaps first.
