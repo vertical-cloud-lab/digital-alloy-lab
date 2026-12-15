@@ -1056,8 +1056,8 @@ rather than a new run:
   doubles the offset's change.
 - **The pivot:** at galvo zero, mark the spot on a card on the nozzle's top with the head level, then tilted. Turned
   about the bed, the tilted head's spot lands within 0.3 mm of the level one (0.8 mm at 3°). About 6 mm nearer the
-  plate (18 mm at 3°) means the head turned about its seat: move it back toward −y until the spot returns (§10.4). The
-  sign check above can't see this, since it measures only the turn.
+  plate (17 mm at 3°; 332.7 mm × tan(tilt)) means the head turned about its seat: move it back toward −y until the
+  spot returns (§10.4). The sign check above can't see this, since it measures only the turn.
 
 ### 10.9 Worst cases left (400 W, watts)
 
