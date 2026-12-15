@@ -30,7 +30,8 @@ FT-1's builds take hours, so a day may hold several. These checks are once a day
 | Powder: a dried lot, sealed until now, with its time in air logged; dose calibrated for this lot (`commission.dose_calibration`) | H1, H2 | 5 min (the drying is overnight, ahead of time) |
 | Argon: the manifold's pressure transducers show the build's argon plus 30 %, with a full cylinder standing by (*ftctl*) | G5 | 1 min |
 | Cooling: flow and supply temperature in range (*ftctl*) | C1 | 1 min |
-| Arm: *ftctl* reads every contact in the interlock chain and names any that is open | L3 | automatic |
+| The plate is bead-blasted (matte, with no mirror image of a lamp), never polished, as-machined or ground; first layers go on powder ([back-reflection analysis](../analysis/optics/back-reflection/README.md) §5.4) | L2 | 1 min |
+| Arm: *ftctl* reads every contact in the interlock chain and names any that is open, and won't arm with the laser's STA bit 3 (high back reflection) set | L3, L2 | automatic |
 | Purge: close the vent at +10 mbar and watch the box pressure for 60 s (pressure decay); then purge to the O₂ target, and *ftctl* checks that the trace and percent-range sensors agree | G4, G3 | 6-8 min, mostly waiting |
 
 **During** (*ftctl* stops or pauses the build and logs the reason): O₂ in the box; window-ring temperature,
@@ -73,7 +74,7 @@ life, so mark held builds and keep them out of fatigue tests unless the mark is 
 | Check | Cause | Time |
 |---|---|---|
 | Laser power into the calorimetric dump (parts.csv L9) at three settings, against the log | L1 | 30 min |
-| Focus ladder and a scanner grid on a witness plate (the correXion check) | O1, O3 | 30 min |
+| Focus ladder and a scanner grid on a bead-blasted witness plate (the correXion check). Tilt a ladder plate about the Y axis, or with its normal leaning away from the lens axis, never 10° toward it, which would send about 320-330 W back into the laser's fiber ([back-reflection analysis](../analysis/optics/back-reflection/README.md) §5.4-5.5) | O1, O3, L2 | 30 min |
 | Bump-test the room O₂ monitor with its kit (parts.csv S23) | G3, X2 | 10 min |
 | Test each interlock switch and the E-stop with the laser disarmed, guide laser only | L3 | 15 min |
 | A slow leak test: hold the closed box at +10 mbar for 10 min and log the decay | G4 | 15 min, mostly waiting |
@@ -169,7 +170,7 @@ Prices are from [`parts.csv`](../fast-track/parts.csv) where it has the part, ot
 | Trace-analyzer cell | 1 | $300-600 | $300-600 | estimate | G3 |
 | Door gasket, O-rings, fittings | 1 set | $50-150 | $50-150 | estimate | G4 |
 | Silicone cord, 3 mm | 1 length | $20-50 | $20-50 | estimate | R1 |
-| Plate and well block, made with the first batch; fiberglass rope | 1 | $250-650 | $250-650 | estimate | P1 |
+| Plate (bead-blasted) and well block, made with the first batch; fiberglass rope | 1 | $250-650 | $250-650 | estimate | P1 |
 | Cartridge heaters, 24 V 50 W (LulzBot KT-CP0013) | 2 | $20-30 | $40-60 | parts.csv H1 | P2 |
 | Thermocouples, type K | 2 | $15-30 | $30-60 | estimate | P2 |
 | Hopper and blade clamp, made | 1 | $80-200 | $80-200 | parts.csv M3 | H2 |
