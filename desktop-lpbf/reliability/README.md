@@ -288,9 +288,10 @@ filter in water, "even through disposal", to keep it passivated
 ([PADT 2017](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/)). EOS's
 safety guidance, as Fabbaloo reported it, calls for cleaning filters often, letting them cool first, PPE, two
 people and a sand tub ([Fabbaloo 2020](https://www.fabbaloo.com/2020/05/eos-focuses-on-metal-3d-print-safety);
-the page is now behind a bot check, so this is from a search summary). Edison's planning
-allowance is 1-4 h for the change plus hours to overnight for passivation, an estimate. Pitt charges $4,000
-per change. Gone wrong, it is the worst event on the list:
+the page is now behind a bot check, so this is from a search summary). On NIST's EOS M270, running stainless steel and CoCr, the filter needed
+changing twice in about 270 hours of use, and each change took about 60 minutes with two people and nobody
+else in the room ([NIST TN 1801](https://doi.org/10.6028/NIST.TN.1801)). Edison's planning allowance is 1-4 h
+for the change plus hours to overnight for passivation, an estimate. Pitt charges $4,000 per change. Gone wrong, it is the worst event on the list:
 
 - in Shanghai in 2023, at an LPBF machine maker, a deflagration while swapping a dust-collector filter killed
   two people and badly burned two more. Water sprayed on the aluminum dust made hydrogen, and water poured on
@@ -550,6 +551,9 @@ The change ranking swaps one cause's inputs at a time, with common random number
 - The intervals (P10-P90) come from the input ranges and the Poisson noise. They don't cover a wrong model
   structure: for example, causes that cluster in time, or waits that overlap rather than add.
 - First-year design faults (X4) are a pure estimate, and they dominate FT-1 with the changes.
+- The commercial scenarios count the maker's visits (X3) but not the user's own routine maintenance. NIST
+  did its M270's monthly items in 1-3 h on one Friday a month (NIST TN 1801). That would add 1.5-4.5 working
+  days a year, up to 2 points of availability. FT-1's monthly checks are counted in X3.
 
 **How much the estimates matter.** Multiplying one kind of input by 0.5 or 2 for every cause at once
 (`out/summary.md`):
@@ -595,6 +599,7 @@ The keys in `model-inputs.csv`'s `basis` column:
 | MAM19 | [Metal AM, Understanding build failures in laser powder bed fusion (2019)](https://www.metal-am.com/articles/understanding-build-failures-in-laser-powder-bed-fusion-an-overview/) |
 | MOSER24 | [Moser et al. 2024, Effect of a process interruption on AlSi10Mg in PBF-LB/M](https://doi.org/10.1007/s40964-024-00641-w), read through [Edison](edison/design-for-uptime/answer.md) (the publisher's page is behind a bot check) |
 | NASA20 | NASA MSFC, [Characterizing effects of witness marks in L-PBF (2020)](https://ntrs.nasa.gov/citations/20205003678): AlSi10Mg paused 1 h and 24 h on a Concept Laser X Line 1000R; the paper is [doi:10.2514/6.2020-3507](https://doi.org/10.2514/6.2020-3507) |
+| NIST-TN1801 | [NIST Technical Note 1801 (2013)](https://doi.org/10.6028/NIST.TN.1801), lessons from NIST's first metal AM lab, an EOS M270 run for research since 2011 |
 | NASA3717 | [NASA MSFC-SPEC-3717](https://standards.nasa.gov/standard/MSFC/MSFC-SPEC-3717): LPBF equipment calibration and control |
 | OSHA14 | [OSHA, 2014](https://www.dol.gov/newsroom/releases/osha/osha20140520-2): citations after the 2013 Woburn, MA explosion |
 | PADT17 | [PADT, Installing a metal 3D printer, part 5: housekeeping (2017)](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/) |
