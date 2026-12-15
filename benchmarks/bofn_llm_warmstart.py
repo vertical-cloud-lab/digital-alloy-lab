@@ -71,6 +71,9 @@ NOISE_STD = 0.01
 CACHE_DIR = Path(__file__).parent
 CACHE_FILE = CACHE_DIR / "llm_warmstart_cache.json"
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from edison_redact import redact_text  # noqa: E402  (e-mails and phone numbers, issue 458)
+
 
 # ---------------------------------------------------------------------------
 # Ground-truth functions (v3: harder benchmark per Edison feedback)
@@ -184,7 +187,7 @@ def query_edison_for_compositions():
             result = client.get_task(task_id=task_id)
             if result.status == "success":
                 print(f"  Completed in {time.time() - start_time:.0f}s")
-                answer = result.formatted_answer or result.answer or ""
+                answer = redact_text(result.formatted_answer or result.answer or "")
                 # Save to cache
                 cache_data = {
                     "task_id": task_id,
@@ -251,7 +254,7 @@ def retrieve_pending_result():
         try:
             result = client.get_task(task_id=task_id)
             if result.status == "success":
-                answer = result.formatted_answer or result.answer or ""
+                answer = redact_text(result.formatted_answer or result.answer or "")
                 cache["answer"] = answer
                 cache["status"] = "success"
                 with open(CACHE_FILE, "w") as f:

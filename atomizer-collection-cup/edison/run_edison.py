@@ -25,11 +25,9 @@ from edison_client import EdisonClient, JobNames, TaskRequest
 HERE = Path(__file__).resolve().parent
 IDS_FILE = HERE / "_task_ids.json"
 TERMINAL = {"success", "fail", "failed", "cancelled", "error"}
-REDACTIONS = [
-    (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[email redacted]"),
-    (re.compile(r"(?i)\b(?:tel|phone|fax)\b\.?:?\s*[\d\s().+-]{7,}\d"), "[phone redacted]"),
-    (re.compile(r"\+\d[\d\s().-]{8,}\d"), "[phone redacted]"),
-]
+sys.path.insert(0, str(next(p / "scripts" for p in HERE.parents if (p / "scripts" / "edison_redact.py").is_file())))
+from edison_redact import scrub as scrub_contacts  # noqa: E402  (e-mails and phone numbers, issue 458)
+REDACTIONS = []  # names of partner-company staff, from EDISON_REDACT_NAMES_FILE
 if os.environ.get("EDISON_REDACT_NAMES_FILE"):
     for name in Path(os.environ["EDISON_REDACT_NAMES_FILE"]).read_text().splitlines():
         if name.strip():
@@ -37,16 +35,22 @@ if os.environ.get("EDISON_REDACT_NAMES_FILE"):
             REDACTIONS.append((re.compile(pattern, re.I), "[name redacted]"))
 
 
-def scrub(obj):
+def _scrub_names(obj):
     if isinstance(obj, str):
         for pattern, repl in REDACTIONS:
             obj = pattern.sub(repl, obj)
         return obj
     if isinstance(obj, list):
-        return [scrub(v) for v in obj]
+        return [_scrub_names(v) for v in obj]
     if isinstance(obj, dict):
-        return {k: scrub(v) for k, v in obj.items()}
+        return {k: _scrub_names(v) for k, v in obj.items()}
     return obj
+
+
+def scrub(obj):
+    """E-mail addresses and phone numbers (scripts/edison_redact.py), then the listed names."""
+    obj = scrub_contacts(obj)
+    return _scrub_names(obj) if REDACTIONS else obj
 
 
 CONTEXT = """\

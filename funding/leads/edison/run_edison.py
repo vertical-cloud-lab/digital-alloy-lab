@@ -10,7 +10,6 @@ numbers are scrubbed from everything saved.
 
 import json
 import os
-import re
 import sys
 import time
 from pathlib import Path
@@ -20,23 +19,8 @@ from edison_client import EdisonClient, JobNames, TaskRequest
 HERE = Path(__file__).resolve().parent
 IDS_FILE = HERE / "_task_ids.json"
 TERMINAL = {"success", "fail", "failed", "cancelled", "error"}
-REDACTIONS = [
-    (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[email redacted]"),
-    (re.compile(r"(?i)\b(?:tel|phone|fax)\b\.?:?\s*[\d\s().+-]{7,}\d"), "[phone redacted]"),
-    (re.compile(r"\+\d[\d\s().-]{8,}\d"), "[phone redacted]"),
-]
-
-
-def scrub(obj):
-    if isinstance(obj, str):
-        for pattern, repl in REDACTIONS:
-            obj = pattern.sub(repl, obj)
-        return obj
-    if isinstance(obj, list):
-        return [scrub(v) for v in obj]
-    if isinstance(obj, dict):
-        return {k: scrub(v) for k, v in obj.items()}
-    return obj
+sys.path.insert(0, str(next(p / "scripts" for p in HERE.parents if (p / "scripts" / "edison_redact.py").is_file())))
+from edison_redact import scrub  # noqa: E402  (e-mails and phone numbers, issue 458)
 
 
 CONTEXT = """\
