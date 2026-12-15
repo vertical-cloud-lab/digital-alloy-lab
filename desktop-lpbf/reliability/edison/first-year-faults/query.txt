@@ -1,0 +1,13 @@
+We are modeling the first-year availability of a small laser powder bed fusion (LPBF) machine that a university lab is building itself (a used 400 W fiber laser, a used galvo scanner, motorized stages, an argon-purged stainless box, a Python supervisor on a PC with a Raspberry Pi for I/O). Its largest modeled cause of downtime is "first-year design faults": parts that must be redesigned, remade or re-ordered after commissioning, and integration problems. We currently assume 3-10 such events in the first year, each costing 4-16 h of work plus, in 40-60 % of cases, 2-10 working days waiting for remade or re-ordered parts. This is an estimate. We want published evidence to check or replace it.
+
+Find, with citations and links:
+
+1. Reliability-growth data for new or prototype complex electromechanical or laser equipment: Duane or Crow-AMSAA growth slopes and initial MTBF values (MIL-HDBK-189 and studies that used it), early-life failure rates of newly installed production equipment, and new-tool MTBF ramps in semiconductor fabs (SEMI E10, SEMATECH or similar). Give the numbers and the kind of equipment.
+
+2. Counts of failures, redesigns or commissioning problems in the first months or first year of custom or lab-built scientific instruments and machines: research LPBF and directed-energy machines, synchrotron or beamline instruments, custom laser systems, open-hardware machines (for example in HardwareX), fusion or accelerator subsystems. How many problems, what kind, how long each took to fix, and how long commissioning took overall.
+
+3. Infant mortality or burn-in data for the component types above (fiber lasers, galvo scanners, linear stages, PCs and single-board computers, sensors), as a fraction of units failing in the first months.
+
+4. How long it takes new commercial metal LPBF installations to reach stable production (installation, acceptance, qualification), and what goes wrong in that period.
+
+For each figure give the number, the equipment and setting, whether it is a measurement, a model or a rule of thumb, and the source. Say plainly where nothing was found.
