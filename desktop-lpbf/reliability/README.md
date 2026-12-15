@@ -543,10 +543,12 @@ For FT-1, the wait for service is a wait for a trained operator, EHS after an in
 room air) or campus IT; no maker's engineer is involved.
 
 With the changes, the largest cause left is first-year design faults (14 days), then waiting for a trained
-operator (3) and the planned checks (3). Design faults should fall off in the second year, which this model
-doesn't cover. They are also the least certain input: with their rate halved or doubled and everything else as
-estimated, FT-1 with the changes comes to 87 % or 80 % (32 or 49 working days down), and as designed to 61 % or
-56 % (`out/summary.md`).
+operator (3) and the planned checks (3). Design faults should fall off in the second year. If they fall as
+faults did in the development programs compiled in MIL-HDBK-189C, year two has 39-71 % of year one's, and FT-1
+with the changes reaches 86-88 % (31-35 working days down) with everything else as in year one. That leaves
+out both the other causes' improvement and the aging of the used parts. Design faults are also the least
+certain input: with their rate halved or doubled and everything else as estimated, FT-1 with the changes comes
+to 87 % or 80 % (32 or 49 working days down), and as designed to 61 % or 56 % (`out/summary.md`).
 
 ### 3.3 The changes that raise it most
 
@@ -735,7 +737,7 @@ aluminum condensate. What there is fits the estimates:
   commercial machine's. Commissioning reports from custom-built facilities name design flaws but don't count a
   year's worth. PSI's SwissFEL injector test facility had at least two: a chicane mover that had to come out
   and be redesigned, and a cathode load-lock that made cathode exchange hard (via Edison). So X4 stays an
-  estimate.
+  estimate. The same source's Duane growth slopes (0.23-0.53) give the rough second year in §3.2.
 
 **How much the estimates matter.** Multiplying one kind of input by 0.5 or 2 for every cause at once
 (`out/summary.md`):
@@ -861,7 +863,8 @@ answer, reference list and full trajectory:
   confidentiality.
 - **No change made to FT-1's design files.** The changes are proposals in `causes.csv`, for Sterling to
   accept or reject.
-- **No second-year model:** the first year's design faults and learning dominate FT-1's result.
+- **Only a rough second year** (§3.2): design faults falling as in development programs, everything else held
+  as in year one. The first year's design faults and learning dominate FT-1's result.
 - **Prices marked "estimate" were not quoted.** The O₂ cell, span gas, transducers, changeover manifold,
   the safety relay and the made parts need real quotes.
 - **Some papers were read only through Edison.** Moser et al. 2024, Binder et al. 2020, Redlich et al. 2026,

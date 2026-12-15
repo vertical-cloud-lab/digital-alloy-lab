@@ -240,6 +240,13 @@ def main():
     x4 = {s: {f: float(np.mean(run(x4_rate(by[s], f), args.years, args.seed, order)["avail"])) for f in (0.5, 2.0)}
           for s in ("ours", "ours_changed")}
 
+    # a rough second year: design faults fall as in the development programs compiled in MIL-HDBK-189C (Duane
+    # slopes a = 0.23-0.53, via Owens & de Weck 2016). Under the power law, year two then has 2**(1 - a) - 1 of
+    # year one's design faults. Everything else is held as in year one.
+    duane = {a: 2 ** (1 - a) - 1 for a in (0.53, 0.23)}
+    year2 = {s: {a: float(np.mean(run(x4_rate(by[s], f), args.years, args.seed, order)["avail"])) for a, f in duane.items()}
+             for s in ("ours", "ours_changed")}
+
     # a structure check: the service and parts waits overlap instead of adding
     ovl = {s: float(np.mean(run(by[s], args.years, args.seed, order, overlap=True)["avail"])) for s in SCENARIOS}
 
@@ -309,6 +316,17 @@ def main():
               "| Scenario | X4 rate × 0.5 | As estimated | X4 rate × 2 |", "|---|---:|---:|---:|"]
     for s in ("ours", "ours_changed"):
         cells = [x4[s][0.5], float(np.mean(res[s]["avail"])), x4[s][2.0]]
+        lines.append(f"| {LABELS[s]} | " + " | ".join(f"{100*v:.0f} % ({UP_DAYS*(1-v):.0f} d)" for v in cells) + " |")
+    lines.append("")
+    lines += ["## A rough second year", "",
+              "If FT-1's design faults (X4) fall as faults did in the development programs compiled in MIL-HDBK-189C "
+              "(Duane growth slopes 0.23-0.53, via Owens & de Weck 2016), year two has "
+              f"{100*duane[0.53]:.0f}-{100*duane[0.23]:.0f} % of year one's. Every other input is held as in year one, "
+              "so neither the other causes' growth nor the aging of used parts is counted. Mean availability, with "
+              "working days down a year:", "",
+              "| Scenario | Year one | Year two, slope 0.53 | Year two, slope 0.23 |", "|---|---:|---:|---:|"]
+    for s in ("ours", "ours_changed"):
+        cells = [float(np.mean(res[s]["avail"])), year2[s][0.53], year2[s][0.23]]
         lines.append(f"| {LABELS[s]} | " + " | ".join(f"{100*v:.0f} % ({UP_DAYS*(1-v):.0f} d)" for v in cells) + " |")
     lines.append("")
     lines += ["## Structure check: waits that overlap instead of adding", "",

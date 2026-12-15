@@ -167,6 +167,15 @@ FT-1's largest cause and its least certain input. Mean availability, with workin
 | FT-1 as designed | 61 % (97 d) | 59 % (101 d) | 56 % (110 d) |
 | FT-1 with the changes | 87 % (32 d) | 85 % (38 d) | 80 % (49 d) |
 
+## A rough second year
+
+If FT-1's design faults (X4) fall as faults did in the development programs compiled in MIL-HDBK-189C (Duane growth slopes 0.23-0.53, via Owens & de Weck 2016), year two has 39-71 % of year one's. Every other input is held as in year one, so neither the other causes' growth nor the aging of used parts is counted. Mean availability, with working days down a year:
+
+| Scenario | Year one | Year two, slope 0.53 | Year two, slope 0.23 |
+|---|---:|---:|---:|
+| FT-1 as designed | 59 % (101 d) | 62 % (96 d) | 61 % (99 d) |
+| FT-1 with the changes | 85 % (38 d) | 88 % (31 d) | 86 % (35 d) |
+
 ## Structure check: waits that overlap instead of adding
 
 The model adds an event's two waits: a visit diagnoses the fault, then the part is ordered. If the part were ordered before the visit, each event would wait only for the longer of the two. Mean availability, with working days down a year:
