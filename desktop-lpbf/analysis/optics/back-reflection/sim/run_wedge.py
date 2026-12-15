@@ -22,7 +22,9 @@
    3 deg rows come out a little lower than the numbers quoted elsewhere. So the cases that matter are also run on
    run_design.py's basis for the core (a 1 mm grid over the blanks, 40 shapes, 8 directions) and run_cladding.py's
    for the cladding, housing and head (its 60 points, 600 rays, k 0.58 and 0.86). Its level and 3 deg rows repeat
-   out/design.json's tilt_pool and out/cladding.json.
+   out/design.json's tilt_pool and out/cladding.json. The window wedged the wrong way round (thick edge -y) is here
+   too, as a wedge's setup error. --design-only re-runs part 3 alone into an existing out/wedge.json, checking that
+   the core rows already there come out the same, and adds the cladding cases it lacks (a few minutes).
 
 4. The field (wedge_field(), --field-only to add it to an existing out/wedge.json in a few seconds). For each wedge
    and k 0.58, 0.72 and 0.86, over the T3 blanks on a 2 mm grid: the chief ray's extra lean on the bed against the
@@ -83,11 +85,13 @@ DESIGN_CORE_CASES = {
     "head tilted 3 deg the right way": dict(head_tilt=(0.0, math.radians(3.0))),
     "head tilted 1 deg the wrong way": dict(head_tilt=(0.0, -math.radians(1.0))),
     "window wedged 2 deg (thick edge +y)": dict(win_wedge=math.radians(2)),
+    "window wedged 2 deg (thick edge -y)": dict(win_wedge=math.radians(-2)),     # installed the wrong way round
 }
 DESIGN_CLAD_CASES = {      # level and 3 deg the right way are in out/cladding.json
     "head tilted 1 deg the right way": dict(head_tilt=(0.0, math.radians(1.0))),
     "head tilted 1 deg the wrong way": dict(head_tilt=(0.0, -math.radians(1.0))),
     "window wedged 2 deg (thick edge +y)": dict(win_wedge=math.radians(2)),
+    "window wedged 2 deg (thick edge -y)": dict(win_wedge=math.radians(-2)),
 }
 INTO_LENS = "into the lens (returns.py)"
 
@@ -286,6 +290,29 @@ def wedge_field():
 def main():
     t0 = time.time()
     path = HERE.parent / "out" / "wedge.json"
+    if "--design-only" in sys.argv:     # part 3 alone, merged into an existing out/wedge.json (checks the old rows)
+        res = json.loads(path.read_text())
+        db = res["design_basis"]
+        new = [c for c in DESIGN_CLAD_CASES if c not in db["front"]]
+        tasks = [("core, design basis", None)] + [("front", c) for c in new]
+        jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 2
+        if jobs > 1:
+            import multiprocessing as mp
+            with mp.get_context("fork").Pool(jobs) as pl:
+                done = pl.map(_task, tasks, chunksize=1)
+        else:
+            done = [_task(t) for t in tasks]
+        for kind, r in done:
+            if kind == "core, design basis":
+                for c, row in db["core"].items():
+                    for key in ("worst_W", "worst_with_direction_rule_W"):
+                        assert abs(r[c][key] - row[key]) <= 1e-9 * max(1.0, abs(row[key])), (c, key)
+                db["core"] = r
+            else:
+                db["front"][kind] = r
+        path.write_text(json.dumps(res, indent=1) + "\n")
+        print(f"design basis updated: {new} [{time.time() - t0:.0f} s]")
+        return
     if "--field-only" in sys.argv:
         res = json.loads(path.read_text())
         res["field"] = wedge_field()

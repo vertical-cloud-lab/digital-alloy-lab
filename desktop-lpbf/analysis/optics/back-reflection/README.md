@@ -799,10 +799,11 @@ the bins over the plate's front, where returns are largest):
     reaches the bed leaning 7.6–10.3 mrad further outward (0.44–0.59°: the means over the blanks at k 0.86–0.58, 9.0
     at k 0.72; [`out/wedge.json`](out/wedge.json) `field`), about what a 0.5° tilt gives. The pool returns 1.4 W,
     against 1.5 W for a 0.5° tilt. Its ghosts don't change (§10.6). Wedged the other way round, it acts as a 0.5° tilt
-    the wrong way. Where the chief rays cross it, its thickness differs from the center's by −0.65 to +0.53 mm (k
-    0.58–0.86, either way round; −0.5 to +0.4 mm at k 0.72; `field`), which moves the focus by −0.20 to +0.16 mm
-    (*estimate*: (1 − 1/n) × that, a plate's focal shift, against a 3.9 mm Rayleigh range), and the field calibration
-    takes out the beam's shift. A Ø100 wedged window would be a custom part; a 1° shim under the head is cheaper.
+    the wrong way: 4.35 W into the core and 24 W into the cladding on the design search's basis (§10.8). Where the
+    chief rays cross it, its thickness differs from the center's by −0.65 to +0.53 mm (k 0.58–0.86, either way round;
+    −0.5 to +0.4 mm at k 0.72; `field`), which moves the focus by −0.20 to +0.16 mm (*estimate*: (1 − 1/n) × that, a
+    plate's focal shift, against a 3.9 mm Rayleigh range), and the field calibration takes out the beam's shift. A
+    Ø100 wedged window would be a custom part; a 1° shim under the head is cheaper.
   - **A rippled pool at 1° holds up** ([`out/pool_ripple_tilt1.json`](out/pool_ripple_tilt1.json); the ripple
     table below): 1.1–2.1 W into the core and 7.0–11 W into the cladding over the seven ripples, against 1.1 W and
     9.9 W for the smooth pool on the same basis. The design search now includes 1° (§10.8).
@@ -995,12 +996,15 @@ returns 12 % less (the V-coated one 13.5 % more), but the plan keeps the V-coate
 it, 1.4 / 6.7 W at 3°, 1.26 / 9.2 W at 1°, and 4.65 / 18 W level.
 
 **A tilt only pays if its sign is right.** Ranked by the worse of each design's two signs (`top_with_sign_error`;
-blasted plates, both rules, uncoated slide, from `head_options`), the level head comes first at 4.1 / 16 W, 1°
-next at 10 / 34 W, and 3° last at 166 W into the core. A sign error at 1° returns 2.5 times the level head's
-core return; at 3°, 40 times. So 1° matches 3° in the core, gives up part of its cladding gain (8.1 W against
-5.9 W), and has far less to lose. The search uses the smooth pool. With a rippled one, the core returns stay where they are within the noise at every tilt
-(1°'s worst, 2.1 W against 1.1 W, is 1.4 standard errors up); the cladding rises to 13 W at 3°, but not beyond the
-noise at 1° (§10.4).
+blasted plates, both rules, uncoated slide, from `head_options`), the level head comes first at 4.1 / 16 W, 1° next at
+10 / 34 W, and 3° last at 166 W into the core. A sign error at 1° returns 2.5 times the level head's core return; at
+3°, 40 times. So 1° matches 3° in the core, gives up part of its cladding gain (8.1 W against 5.9 W), and has far less
+to lose. A window wedged 2° fails more gently still, but not for free: the right way round it gives 1.4 / 10.7 W, and
+installed the wrong way round 4.35 W into the core, about the level head's, but 24 W into the cladding and 122 W onto
+the collimator housing, against 16 and 58 W level ([`out/wedge.json`](out/wedge.json) `design_basis`, uncoated;
+outside the search, and a custom part). The search uses the smooth pool. With a rippled one, the core returns stay
+where they are within the noise at every tilt (1°'s worst, 2.1 W against 1.1 W, is 1.4 standard errors up); the
+cladding rises to 13 W at 3°, but not beyond the noise at 1° (§10.4).
 
 | Rank | Change | Effect (400 W, worst over the blanks) | Cost (*estimates*) | Drawbacks | Status |
 |---:|---|---|---|---|---|
@@ -1138,10 +1142,12 @@ Also:
   galvo carries it, and the head tilt (§10.3, §10.4).
 - The melt pool with its surface rippled, 7 ripples and the smooth pool, from short capillary waves to random tilts
   of the whole pool, with the head level and tilted 1° and 3° (§10.4).
-- An independent check of §10's numbers against the output tables, and the fixes it called for.
+- Independent checks of §10's numbers against the output tables and the code, three in all, and the fixes they
+  called for.
 - Stray light on every part in the box, the ghosts of all four glass faces with their coatings, and part
   temperatures as estimates (§10.5, §10.6).
-- A wedged window: its ghosts traced through the glass, and its lean of the beam (§10.6). Head tilts of 0.5°, 1°
+- A wedged window: its ghosts traced through the glass, its lean of the beam over k (§10.6), and its pool returns
+  both ways round on the design search's basis (§10.8). Head tilts of 0.5°, 1°
   and 3° both ways, against the smooth pool (§10.4).
 - A damage table that separates known limits from data gaps (§10.7).
 - A return ring under the collimator, traced through the same pools: a Ø12 bore cuts the worst light on IPG's
@@ -1183,8 +1189,9 @@ Also:
   - the melt pool is a Gaussian dimple, and its ripple is an estimate (§10.4): the core return held within the
     noise over every ripple tried; the cladding rose, with no standard error to judge it by;
   - the rippled rows are means over 6 or 48 samples, with standard errors up to about half the value with the head
-    level and 0.8 of it tilted.
-  - the wedged window was run with smooth pools only, outside the design search.
+    level and 0.8 of it tilted;
+  - the wedged window and the return ring were run with smooth pools only, outside the design search, and the
+    ring's own reflection isn't traced.
 - **Manual source checks (2026-12-15).** LINOS's product page blocks the runner, so it was read through the lab's
   Pi tunnel: it gives only a pulsed coating threshold and the coating's absorption, no CW rating (§10.7). MatWeb's
   ASM pages didn't answer, even through the tunnel. 6061-T6's 167 W/m·K and 0.896 J/g·°C match a supplier's copy of
