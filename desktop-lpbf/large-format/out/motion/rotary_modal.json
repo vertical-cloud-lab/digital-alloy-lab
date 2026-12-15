@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "id": "cantilever",
+   "support": "post",
+   "arm_box_m": [
+    0.25,
+    0.35,
+    0.01
+   ],
+   "post_box_m": [
+    0.4,
+    0.4,
+    0.015
+   ],
+   "f_hz": [
+    53.9,
+    75.5,
+    75.5,
+    101.2,
+    101.2,
+    107.5
+   ],
+   "floor_100um_s_spot_rms_um_x": 2.07,
+   "floor_100um_s_spot_rms_um_y": 2.07
+  },
+  {
+   "id": "cantilever, stiffer post and arms",
+   "support": "post",
+   "arm_box_m": [
+    0.3,
+    0.45,
+    0.012
+   ],
+   "post_box_m": [
+    0.6,
+    0.6,
+    0.02
+   ],
+   "f_hz": [
+    90.8,
+    114.7,
+    114.7,
+    137.5,
+    146.2,
+    146.2
+   ],
+   "floor_100um_s_spot_rms_um_x": 0.66,
+   "floor_100um_s_spot_rms_um_y": 0.66
+  },
+  {
+   "id": "supported",
+   "support": "post+outer",
+   "arm_box_m": [
+    0.25,
+    0.35,
+    0.01
+   ],
+   "post_box_m": [
+    0.4,
+    0.4,
+    0.015
+   ],
+   "f_hz": [
+    139.0,
+    139.0,
+    146.1,
+    170.8,
+    190.5,
+    190.5
+   ],
+   "floor_100um_s_spot_rms_um_x": 0.33,
+   "floor_100um_s_spot_rms_um_y": 0.33
+  }
+ ],
+ "notes": "steel; heads 30 kg at r 0.7 and 1.0 m, 0.35 m below the arm, 0.5 m throw; floor 100 um/s rms per 1/3-octave band, 4-100 Hz, 2 % damping; table rigid with the floor"
+}

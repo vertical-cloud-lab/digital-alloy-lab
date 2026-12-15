@@ -1,0 +1,361 @@
+{
+ "inventory": [
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "material": "al",
+   "full_bed_kg": 533,
+   "local_kg": 41,
+   "ratio": 13.0,
+   "part_kg": 26.1,
+   "wall_kg": 7.5
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "material": "ti",
+   "full_bed_kg": 884,
+   "local_kg": 68,
+   "ratio": 13.0,
+   "part_kg": 43.2,
+   "wall_kg": 12.4
+  },
+  {
+   "part": "ring",
+   "D_mm": 1000,
+   "material": "in",
+   "full_bed_kg": 1635,
+   "local_kg": 125,
+   "ratio": 13.0,
+   "part_kg": 80.0,
+   "wall_kg": 22.9
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "material": "al",
+   "full_bed_kg": 3886,
+   "local_kg": 165,
+   "ratio": 23.6,
+   "part_kg": 92.6,
+   "wall_kg": 30.1
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "material": "ti",
+   "full_bed_kg": 6447,
+   "local_kg": 273,
+   "ratio": 23.6,
+   "part_kg": 153.7,
+   "wall_kg": 49.9
+  },
+  {
+   "part": "ring",
+   "D_mm": 2000,
+   "material": "in",
+   "full_bed_kg": 11919,
+   "local_kg": 505,
+   "ratio": 23.6,
+   "part_kg": 284.1,
+   "wall_kg": 92.2
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "material": "al",
+   "full_bed_kg": 1777,
+   "local_kg": 96,
+   "ratio": 18.4,
+   "part_kg": 20.4,
+   "wall_kg": 17.5
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "material": "ti",
+   "full_bed_kg": 2948,
+   "local_kg": 160,
+   "ratio": 18.4,
+   "part_kg": 33.9,
+   "wall_kg": 29.1
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 1000,
+   "material": "in",
+   "full_bed_kg": 5450,
+   "local_kg": 296,
+   "ratio": 18.4,
+   "part_kg": 62.7,
+   "wall_kg": 53.8
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "material": "al",
+   "full_bed_kg": 12952,
+   "local_kg": 387,
+   "ratio": 33.5,
+   "part_kg": 82.0,
+   "wall_kg": 70.3
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "material": "ti",
+   "full_bed_kg": 21490,
+   "local_kg": 641,
+   "ratio": 33.5,
+   "part_kg": 136.0,
+   "wall_kg": 116.6
+  },
+  {
+   "part": "nozzle",
+   "D_mm": 2000,
+   "material": "in",
+   "full_bed_kg": 39730,
+   "local_kg": 1186,
+   "ratio": 33.5,
+   "part_kg": 251.5,
+   "wall_kg": 215.6
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "material": "al",
+   "full_bed_kg": 888,
+   "local_kg": 757,
+   "ratio": 1.2,
+   "part_kg": 40.0,
+   "wall_kg": 8.3
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "material": "ti",
+   "full_bed_kg": 1474,
+   "local_kg": 1256,
+   "ratio": 1.2,
+   "part_kg": 66.5,
+   "wall_kg": 13.7
+  },
+  {
+   "part": "truss",
+   "D_mm": 1000,
+   "material": "in",
+   "full_bed_kg": 2725,
+   "local_kg": 2322,
+   "ratio": 1.2,
+   "part_kg": 122.8,
+   "wall_kg": 25.3
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "material": "al",
+   "full_bed_kg": 6476,
+   "local_kg": 5875,
+   "ratio": 1.1,
+   "part_kg": 320.4,
+   "wall_kg": 32.5
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "material": "ti",
+   "full_bed_kg": 10745,
+   "local_kg": 9748,
+   "ratio": 1.1,
+   "part_kg": 531.6,
+   "wall_kg": 54.0
+  },
+  {
+   "part": "truss",
+   "D_mm": 2000,
+   "material": "in",
+   "full_bed_kg": 19865,
+   "local_kg": 18022,
+   "ratio": 1.1,
+   "part_kg": 982.8,
+   "wall_kg": 99.8
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "material": "al",
+   "full_bed_kg": 452,
+   "local_kg": 293,
+   "ratio": 1.5,
+   "part_kg": 160.2,
+   "wall_kg": 5.3
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "material": "ti",
+   "full_bed_kg": 750,
+   "local_kg": 486,
+   "ratio": 1.5,
+   "part_kg": 265.8,
+   "wall_kg": 8.8
+  },
+  {
+   "part": "block",
+   "D_mm": 1000,
+   "material": "in",
+   "full_bed_kg": 1387,
+   "local_kg": 899,
+   "ratio": 1.5,
+   "part_kg": 491.4,
+   "wall_kg": 16.3
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "material": "al",
+   "full_bed_kg": 3207,
+   "local_kg": 2228,
+   "ratio": 1.4,
+   "part_kg": 1281.6,
+   "wall_kg": 20.9
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "material": "ti",
+   "full_bed_kg": 5321,
+   "local_kg": 3697,
+   "ratio": 1.4,
+   "part_kg": 2126.4,
+   "wall_kg": 34.7
+  },
+  {
+   "part": "block",
+   "D_mm": 2000,
+   "material": "in",
+   "full_bed_kg": 9838,
+   "local_kg": 6836,
+   "ratio": 1.4,
+   "part_kg": 3931.2,
+   "wall_kg": 64.1
+  }
+ ],
+ "tubes": [
+  {
+   "material": "al",
+   "t_um": 80.0,
+   "v_mm_s": 25,
+   "g_s_per_m": 4.13,
+   "tubes_per_m": 15.3,
+   "tube_pitch_mm": 65.4
+  },
+  {
+   "material": "al",
+   "t_um": 80.0,
+   "v_mm_s": 50,
+   "g_s_per_m": 8.26,
+   "tubes_per_m": 30.6,
+   "tube_pitch_mm": 32.7
+  },
+  {
+   "material": "al",
+   "t_um": 80.0,
+   "v_mm_s": 100,
+   "g_s_per_m": 16.52,
+   "tubes_per_m": 61.2,
+   "tube_pitch_mm": 16.3
+  },
+  {
+   "material": "ti",
+   "t_um": 80.0,
+   "v_mm_s": 25,
+   "g_s_per_m": 6.85,
+   "tubes_per_m": 25.4,
+   "tube_pitch_mm": 39.4
+  },
+  {
+   "material": "ti",
+   "t_um": 80.0,
+   "v_mm_s": 50,
+   "g_s_per_m": 13.71,
+   "tubes_per_m": 50.8,
+   "tube_pitch_mm": 19.7
+  },
+  {
+   "material": "ti",
+   "t_um": 80.0,
+   "v_mm_s": 100,
+   "g_s_per_m": 27.41,
+   "tubes_per_m": 101.5,
+   "tube_pitch_mm": 9.8
+  },
+  {
+   "material": "in",
+   "t_um": 80.0,
+   "v_mm_s": 25,
+   "g_s_per_m": 12.67,
+   "tubes_per_m": 46.9,
+   "tube_pitch_mm": 21.3
+  },
+  {
+   "material": "in",
+   "t_um": 80.0,
+   "v_mm_s": 50,
+   "g_s_per_m": 25.34,
+   "tubes_per_m": 93.9,
+   "tube_pitch_mm": 10.7
+  },
+  {
+   "material": "in",
+   "t_um": 80.0,
+   "v_mm_s": 100,
+   "g_s_per_m": 50.68,
+   "tubes_per_m": 187.7,
+   "tube_pitch_mm": 5.3
+  }
+ ],
+ "packing": [
+  {
+   "where": "over the part (t/phi)",
+   "powder_height_um": 145,
+   "rel_err": 0.023,
+   "packing_err_abs": 0.013
+  },
+  {
+   "where": "over loose powder (t)",
+   "powder_height_um": 80,
+   "rel_err": 0.039,
+   "packing_err_abs": 0.021
+  }
+ ],
+ "profilometer": {
+  "line_rate_hz": 2000.0,
+  "sensors": 6,
+  "points_per_s": 48000000.0,
+  "look_ahead_mm": 50.0
+ },
+ "gas": {
+  "per_head_cross_flow_L_min": 552.4271728019903,
+  "open_shroud_once_through_per_head_m3_h": 42.86563036811942,
+  "open_shroud_8_heads_usd_h": 5486.800687119286,
+  "enclosure_volume_m3": 14.4,
+  "enclosure_purge_m3": 43.2,
+  "enclosure_leak_m3_h": 4.512,
+  "enclosure_100h_build_m3": 494.3999999999999,
+  "enclosure_100h_build_usd": 7910.399999999999,
+  "local_o2_ppm_enc100_entrain10": 13.636363636363635,
+  "local_o2_ppm_enc100_entrain30": 26.923076923076923,
+  "local_o2_ppm_enc1000_entrain10": 95.45454545454545,
+  "local_o2_ppm_enc1000_entrain30": 234.6153846153846,
+  "local_o2_ppm_enc5000_entrain10": 459.09090909090907,
+  "local_o2_ppm_enc5000_entrain30": 1157.6923076923076
+ },
+ "sources": {
+  "tube_g_s": "../doser-line.md section 1.5 (line tube, 2 starts, 120 rpm)",
+  "dose_weigh": "../doser-line.md: the tube is weighed before and after each line, ~1 % per layer (estimate there)",
+  "slot_flow": "PR 397 (../pareto/gas-cfd/README.md): a 128 x 5 mm slot at 100 L/min holds 2.5 m/s 3 mm up over the T3 plate",
+  "argon_price": "issue 426 (../fast-track/analysis/argon/README.md): $16 / std m^3 industrial, $24 UHP; sourced range $10-30",
+  "loop": "issue 426 option K: a recirculating loop with a gas-tight blower and dryer, 1.1-1.7 std m^3 a build against 15 once-through"
+ }
+}

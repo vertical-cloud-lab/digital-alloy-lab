@@ -1,0 +1,85 @@
+1. (gradl2022principlesofdirected pages 17-34): Paul Gradl. Principles of directed energy deposition for aerospace applications. Text, Jan 2021. URL: https://doi.org/10.13140/rg.2.2.10504.75527, doi:10.13140/rg.2.2.10504.75527. This article has 35 citations and is from a peer-reviewed journal.
+
+2. (gradl2022advancementofmetal pages 1-16): P Gradl, C Protz, A Park, and C Katsarelis. Advancement of metal additive manufacturing processes and alloys for rocket propulsion applications. Unknown journal, 2022.
+
+3. (gradl2021additivemanufacturing(am)a pages 27-39): P Gradl and O Mireles. Additive manufacturing (am) for propulsion component and system applications. Unknown journal, 2021.
+
+4. (gradl2022principlesofdirected pages 12-17): Paul Gradl. Principles of directed energy deposition for aerospace applications. Text, Jan 2021. URL: https://doi.org/10.13140/rg.2.2.10504.75527, doi:10.13140/rg.2.2.10504.75527. This article has 35 citations and is from a peer-reviewed journal.
+
+5. (demeneghi2024grcop42comparisonbetween pages 6-11): Gabriel Demeneghi, Paul Gradl, Jason R. Mayeur, and Kavan Hazeli. Grcop-42: comparison between laser powder bed fusion and laser powder direct energy deposition. Additive Manufacturing Letters, Jul 2024. URL: https://doi.org/10.1016/j.addlet.2024.100224, doi:10.1016/j.addlet.2024.100224. This article has 44 citations and is from a peer-reviewed journal.
+
+6. (demeneghi2024grcop42comparisonbetween pages 11-14): Gabriel Demeneghi, Paul Gradl, Jason R. Mayeur, and Kavan Hazeli. Grcop-42: comparison between laser powder bed fusion and laser powder direct energy deposition. Additive Manufacturing Letters, Jul 2024. URL: https://doi.org/10.1016/j.addlet.2024.100224, doi:10.1016/j.addlet.2024.100224. This article has 44 citations and is from a peer-reviewed journal.
+
+7. (landes2020investigationofadditive pages 5-7): Scott Landes, Trupti Suresh, Anamika Prasad, Todd Letcher, Paul Gradl, and David Ellis. Investigation of additive manufactured grcop-42 alloy developed by directed energy deposition methods. Volume 4: Advances in Aerospace Technology, Nov 2020. URL: https://doi.org/10.1115/imece2020-24400, doi:10.1115/imece2020-24400. This article has 25 citations.
+
+8. (landes2020investigationofadditive pages 2-3): Scott Landes, Trupti Suresh, Anamika Prasad, Todd Letcher, Paul Gradl, and David Ellis. Investigation of additive manufactured grcop-42 alloy developed by directed energy deposition methods. Volume 4: Advances in Aerospace Technology, Nov 2020. URL: https://doi.org/10.1115/imece2020-24400, doi:10.1115/imece2020-24400. This article has 25 citations.
+
+9. (gradl2020largescaleanda pages 9-20): P Gradl, C Protz, J Fikes, and D Ellis. Large scale and multi-alloy rocket engine component development using various metal additive manufacturing techniques. Unknown journal, 2020.
+
+10. (gradl2020largescaleand pages 9-20): P Gradl, C Protz, J Fikes, and D Ellis. Large scale and multi-alloy rocket engine component development using various metal additive manufacturing techniques. Unknown journal, 2020.
+
+11. (martin2023microstructureandmechanical pages 4-9): Noémie Martin, Anis Hor, Etienne Copin, Philippe Lours, and Léon Ratsifandrihana. Microstructure and mechanical properties of hybrid lpbf-ded inconel 625. Lecture Notes in Mechanical Engineering, pages 10-18, Nov 2023. URL: https://doi.org/10.1007/978-3-031-47784-3\_2, doi:10.1007/978-3-031-47784-3\_2. This article has 3 citations and is from a peer-reviewed journal.
+
+12. (martin2023fatiguepropertiesof pages 6-11): Noémie Martin, Anis Hor, Etienne Copin, Philippe Lours, and Léon Ratsifandrihana. Fatigue properties of as-built and heat-treated inconel 625 obtained by the hybridization of two laser-powder based additive processes. International Journal of Fatigue, 172:107650, Jul 2023. URL: https://doi.org/10.1016/j.ijfatigue.2023.107650, doi:10.1016/j.ijfatigue.2023.107650. This article has 16 citations and is from a domain leading peer-reviewed journal.
+
+13. (martin2022correlationbetweenmicrostructure pages 3-3): Noémie Martin, Anis Hor, Etienne Copin, Philippe Lours, and Léon Ratsifandrihana. Correlation between microstructure heterogeneity and multi-scale mechanical behavior of hybrid lpbf-ded inconel 625. Journal of Materials Processing Technology, 303:117542, May 2022. URL: https://doi.org/10.1016/j.jmatprotec.2022.117542, doi:10.1016/j.jmatprotec.2022.117542. This article has 58 citations and is from a domain leading peer-reviewed journal.
+
+14. (martin2023fatiguepropertiesof pages 27-31): Noémie Martin, Anis Hor, Etienne Copin, Philippe Lours, and Léon Ratsifandrihana. Fatigue properties of as-built and heat-treated inconel 625 obtained by the hybridization of two laser-powder based additive processes. International Journal of Fatigue, 172:107650, Jul 2023. URL: https://doi.org/10.1016/j.ijfatigue.2023.107650, doi:10.1016/j.ijfatigue.2023.107650. This article has 16 citations and is from a domain leading peer-reviewed journal.
+
+15. (malej2023hybridadditivemanufacturing pages 1-2): Simon Malej, Matjaž Godec, Črtomir Donik, Matej Balazic, René Zettler, Thomas Lienert, and Laurent Pambaguian. Hybrid additive manufacturing of ti6al4v with powder-bed fusion and direct-energy deposition. Materials Science and Engineering: A, 878:145229, Jun 2023. URL: https://doi.org/10.1016/j.msea.2023.145229, doi:10.1016/j.msea.2023.145229. This article has 27 citations.
+
+16. (kocijan2025comparisonofpowderbed pages 4-6): Aleksandra Kocijan and Simon Malej. Comparison of powder-bed fusion, directed-energy deposition and hybrid additive manufacturing of ti6al4v components: microstructure, corrosion and mechanical properties. Materiali in tehnologije, Mar 2025. URL: https://doi.org/10.17222/mit.2024.1423, doi:10.17222/mit.2024.1423. This article has 3 citations and is from a peer-reviewed journal.
+
+17. (chen2023developmentofdirected pages 53-56): PS Chen, CC Katsarelis, WM Medders, and PR Gradl. Development of directed energy deposited nasa hr-1 to optimize properties for liquid rocket engine applications. Unknown journal, 2023.
+
+18. (gradl2021processdevelopmentand pages 10-13): Paul R. Gradl, Thomas W. Teasley, Christopher S. Protz, Colton Katsarelis, and Po Chen. Process development and hot-fire testing of additively manufactured nasa hr-1 for liquid rocket engine applications. AIAA Propulsion and Energy 2021 Forum, Aug 2021. URL: https://doi.org/10.2514/6.2021-3236, doi:10.2514/6.2021-3236. This article has 72 citations.
+
+19. (chen2023developmentofdirected pages 56-59): PS Chen, CC Katsarelis, WM Medders, and PR Gradl. Development of directed energy deposited nasa hr-1 to optimize properties for liquid rocket engine applications. Unknown journal, 2023.
+
+20. (chen2023developmentofdirected pages 101-105): PS Chen, CC Katsarelis, WM Medders, and PR Gradl. Development of directed energy deposited nasa hr-1 to optimize properties for liquid rocket engine applications. Unknown journal, 2023.
+
+21. (gradl2022advancementofmetal pages 16-28): P Gradl, C Protz, A Park, and C Katsarelis. Advancement of metal additive manufacturing processes and alloys for rocket propulsion applications. Unknown journal, 2022.
+
+22. (tinker2024developmentoflargescale pages 6-9): Darren C. Tinker, Tessa Fedotowsky, Rachel A. Bardsley, and Paul R. Gradl. Development of large-scale thrust chambers using laser powder directed energy deposition. AIAA SCITECH 2024 Forum, Jan 2024. URL: https://doi.org/10.2514/6.2024-0995, doi:10.2514/6.2024-0995. This article has 11 citations.
+
+23. (landes2020investigationofadditive pages 7-7): Scott Landes, Trupti Suresh, Anamika Prasad, Todd Letcher, Paul Gradl, and David Ellis. Investigation of additive manufactured grcop-42 alloy developed by directed energy deposition methods. Volume 4: Advances in Aerospace Technology, Nov 2020. URL: https://doi.org/10.1115/imece2020-24400, doi:10.1115/imece2020-24400. This article has 25 citations.
+
+24. (martin2023microstructureandmechanical pages 1-4): Noémie Martin, Anis Hor, Etienne Copin, Philippe Lours, and Léon Ratsifandrihana. Microstructure and mechanical properties of hybrid lpbf-ded inconel 625. Lecture Notes in Mechanical Engineering, pages 10-18, Nov 2023. URL: https://doi.org/10.1007/978-3-031-47784-3\_2, doi:10.1007/978-3-031-47784-3\_2. This article has 3 citations and is from a peer-reviewed journal.
+
+25. (gradl2021additivemanufacturing(am) pages 27-39): P Gradl and O Mireles. Additive manufacturing (am) for propulsion component and system applications. Unknown journal, 2021.
+
+26. (gradl2021processdevelopmentand pages 13-17): Paul R. Gradl, Thomas W. Teasley, Christopher S. Protz, Colton Katsarelis, and Po Chen. Process development and hot-fire testing of additively manufactured nasa hr-1 for liquid rocket engine applications. AIAA Propulsion and Energy 2021 Forum, Aug 2021. URL: https://doi.org/10.2514/6.2021-3236, doi:10.2514/6.2021-3236. This article has 72 citations.
+
+27. (demeneghi2024grcop42comparisonbetween pages 1-3): Gabriel Demeneghi, Paul Gradl, Jason R. Mayeur, and Kavan Hazeli. Grcop-42: comparison between laser powder bed fusion and laser powder direct energy deposition. Additive Manufacturing Letters, Jul 2024. URL: https://doi.org/10.1016/j.addlet.2024.100224, doi:10.1016/j.addlet.2024.100224. This article has 44 citations and is from a peer-reviewed journal.
+
+28. (gradl2021additivemanufacturing(am) pages 14-21): P Gradl and O Mireles. Additive manufacturing (am) for propulsion component and system applications. Unknown journal, 2021.
+
+29. (lek2024additivemanufacturingof pages 37-41): Yung Zhen Lek. Additive manufacturing of high-strength alloys for marine and offshore applications. ArXiv, 2024. URL: https://doi.org/10.32657/10356/182820, doi:10.32657/10356/182820. This article has 1 citations.
+
+30. (piscopo2022anoverviewof pages 27-29): Gabriele Piscopo, Eleonora Atzeni, Abdollah Saboori, and Alessandro Salmi. An overview of the process mechanisms in the laser powder directed energy deposition. Applied Sciences, 13:117, Dec 2022. URL: https://doi.org/10.3390/app13010117, doi:10.3390/app13010117. This article has 120 citations.
+
+31. (piscopo2024investigationofdimensional pages 3-4): Gabriele Piscopo, Alessandro Salmi, and Eleonora Atzeni. Investigation of dimensional and geometrical tolerances of laser powder directed energy deposition process. Jan 2024. URL: https://doi.org/10.1016/j.precisioneng.2023.10.006, doi:10.1016/j.precisioneng.2023.10.006. This article has 45 citations.
+
+32. (piscopo2024investigationofdimensional pages 1-3): Gabriele Piscopo, Alessandro Salmi, and Eleonora Atzeni. Investigation of dimensional and geometrical tolerances of laser powder directed energy deposition process. Jan 2024. URL: https://doi.org/10.1016/j.precisioneng.2023.10.006, doi:10.1016/j.precisioneng.2023.10.006. This article has 45 citations.
+
+33. (piscopo2024investigationofdimensional pages 6-7): Gabriele Piscopo, Alessandro Salmi, and Eleonora Atzeni. Investigation of dimensional and geometrical tolerances of laser powder directed energy deposition process. Jan 2024. URL: https://doi.org/10.1016/j.precisioneng.2023.10.006, doi:10.1016/j.precisioneng.2023.10.006. This article has 45 citations.
+
+34. (piscopo2024investigationofdimensional pages 7-9): Gabriele Piscopo, Alessandro Salmi, and Eleonora Atzeni. Investigation of dimensional and geometrical tolerances of laser powder directed energy deposition process. Jan 2024. URL: https://doi.org/10.1016/j.precisioneng.2023.10.006, doi:10.1016/j.precisioneng.2023.10.006. This article has 45 citations.
+
+35. (piscopo2024investigationofdimensional pages 5-6): Gabriele Piscopo, Alessandro Salmi, and Eleonora Atzeni. Investigation of dimensional and geometrical tolerances of laser powder directed energy deposition process. Jan 2024. URL: https://doi.org/10.1016/j.precisioneng.2023.10.006, doi:10.1016/j.precisioneng.2023.10.006. This article has 45 citations.
+
+36. (gradl2021additivemanufacturing(am)a pages 14-21): P Gradl and O Mireles. Additive manufacturing (am) for propulsion component and system applications. Unknown journal, 2021.
+
+37. (glendening2020nasasplansfor pages 11-19): A Glendening and R Russell. Nasa's plans for development of standards for additive manufactured components. Unknown journal, 2020.
+
+38. (park2022nasasapproachto pages 12-22): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+39. (park2022nasasapproachto pages 106-111): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+40. (kimbrel2026whitepaperdiscussion pages 7-12): B Kimbrel, M Chytka, J Muhammad, T Poe, and D Andreev. White paper discussion on potential approaches for augmenting nasa-std-6030 framework for in-space manufacturing. Unknown journal, 2026.
+
+41. (park2024additivemanufacturedhardware pages 1-12): A Park. Additive manufactured hardware qualification and certification at nasa. Unknown journal, 2024.
+
+42. (bekbolatov2026recentadvancesand pages 16-17): Sheraly Bekbolatov, Asset Rakishev, and Khairur Rijal Jamaludin. Recent advances and challenges in hybrid additive manufacturing: classification, architectures, and industrial applications. Jun 2026. URL: https://doi.org/10.3390/jmmp10070223, doi:10.3390/jmmp10070223. This article has 4 citations.
+
+43. (davila2020hybridmanufacturinga pages 4-6): José Luis Dávila, Paulo Inforçatti Neto, Pedro Yoshito Noritomi, Reginaldo Teixeira Coelho, and Jorge Vicente Lopes da Silva. Hybrid manufacturing: a review of the synergy between directed energy deposition and subtractive processes. The International Journal of Advanced Manufacturing Technology, 110:3377-3390, Sep 2020. URL: https://doi.org/10.1007/s00170-020-06062-7, doi:10.1007/s00170-020-06062-7. This article has 181 citations.

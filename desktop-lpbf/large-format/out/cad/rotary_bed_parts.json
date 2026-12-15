@@ -1,0 +1,485 @@
+[
+{
+"i": 0,
+"label": "floor and pit (concrete)",
+"kind": "floor",
+"color": "#c9c6bf",
+"opacity": 1.0
+},
+{
+"i": 1,
+"label": "annular build plate",
+"kind": "plate",
+"color": "#8d949b",
+"opacity": 1.0
+},
+{
+"i": 2,
+"label": "turntable (slewing ring)",
+"kind": "turntable",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 3,
+"label": "helical lift",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 4,
+"label": "helical lift",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 5,
+"label": "helical lift",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 6,
+"label": "helical lift",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 7,
+"label": "helical lift",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 8,
+"label": "helical lift",
+"kind": "lift",
+"color": "#5e6670",
+"opacity": 1.0
+},
+{
+"i": 9,
+"label": "inner wall",
+"kind": "wall",
+"color": "#b7bcc2",
+"opacity": 1.0
+},
+{
+"i": 10,
+"label": "outer wall",
+"kind": "wall",
+"color": "#b7bcc2",
+"opacity": 1.0
+},
+{
+"i": 11,
+"label": "ring part",
+"kind": "part",
+"color": "#3a3d41",
+"opacity": 1.0
+},
+{
+"i": 12,
+"label": "powder",
+"kind": "powder",
+"color": "#d8c9a3",
+"opacity": 1.0
+},
+{
+"i": 13,
+"label": "powder",
+"kind": "powder",
+"color": "#d8c9a3",
+"opacity": 1.0
+},
+{
+"i": 14,
+"label": "central post",
+"kind": "post",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 15,
+"label": "arm",
+"kind": "arm",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 16,
+"label": "fixed galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 17,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 18,
+"label": "fixed galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 19,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 20,
+"label": "gas shroud",
+"kind": "shroud",
+"color": "#7fb8e6",
+"opacity": 0.28
+},
+{
+"i": 21,
+"label": "arm",
+"kind": "arm",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 22,
+"label": "fixed galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 23,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 24,
+"label": "fixed galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 25,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 26,
+"label": "gas shroud",
+"kind": "shroud",
+"color": "#7fb8e6",
+"opacity": 0.28
+},
+{
+"i": 27,
+"label": "arm",
+"kind": "arm",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 28,
+"label": "fixed galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 29,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 30,
+"label": "fixed galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 31,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 32,
+"label": "gas shroud",
+"kind": "shroud",
+"color": "#7fb8e6",
+"opacity": 0.28
+},
+{
+"i": 33,
+"label": "arm",
+"kind": "arm",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 34,
+"label": "fixed galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 35,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 36,
+"label": "fixed galvo head",
+"kind": "head",
+"color": "#e0e3e6",
+"opacity": 1.0
+},
+{
+"i": 37,
+"label": "scan lens and window",
+"kind": "lens",
+"color": "#222222",
+"opacity": 1.0
+},
+{
+"i": 38,
+"label": "gas shroud",
+"kind": "shroud",
+"color": "#7fb8e6",
+"opacity": 0.28
+},
+{
+"i": 39,
+"label": "slot doser hopper",
+"kind": "hopper",
+"color": "#c48a3a",
+"opacity": 1.0
+},
+{
+"i": 40,
+"label": "leveling roller (conical)",
+"kind": "roller",
+"color": "#7a7f85",
+"opacity": 1.0
+},
+{
+"i": 41,
+"label": "station arm",
+"kind": "arm",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 42,
+"label": "profilometer bar",
+"kind": "profilometer",
+"color": "#2f8f5b",
+"opacity": 1.0
+},
+{
+"i": 43,
+"label": "profilometer laser line",
+"kind": "laser_line",
+"color": "#d62828",
+"opacity": 1.0
+},
+{
+"i": 44,
+"label": "station arm",
+"kind": "arm",
+"color": "#3d6fa3",
+"opacity": 1.0
+},
+{
+"i": 45,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 46,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 47,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 48,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 49,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 50,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 51,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 52,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 53,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 54,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 55,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 56,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 57,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 58,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 59,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 60,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 61,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 62,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 63,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 64,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 65,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 66,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 67,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+},
+{
+"i": 68,
+"label": "fiducial target",
+"kind": "fiducial",
+"color": "#f2f2f2",
+"opacity": 1.0
+}
+]

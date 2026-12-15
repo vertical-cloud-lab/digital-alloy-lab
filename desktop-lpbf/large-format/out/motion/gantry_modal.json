@@ -1,0 +1,2270 @@
+[
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.3,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 358.8,
+  "modes": [
+   {
+    "f_hz": 86.09,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 128.07,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 174.44,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 224.46,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 225.65,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 86.09,
+  "floor_100um_s_spot_rms_um_x": 1.37,
+  "floor_100um_s_spot_rms_um_y": 0.14,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.84,
+  "sag_mid_vs_end_um": -1.7,
+  "sag_max_um": -2.9,
+  "drag_spot_um": 0.15,
+  "sag_change_dz_um": 0.5,
+  "sag_change_spot_um": 0.6,
+  "thermal_growth_um_per_K": 17.6,
+  "thermal_bow_um_per_K_gradient": 9.4,
+  "thermal_slope_urad_per_K": 25.1,
+  "thermal_slope_spot_um_per_K": 12.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.3,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 527.1,
+  "modes": [
+   {
+    "f_hz": 77.13,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 103.17,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 149.25,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 208.48,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 212.26,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 77.13,
+  "floor_100um_s_spot_rms_um_x": 1.17,
+  "floor_100um_s_spot_rms_um_y": 0.16,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.87,
+  "sag_mid_vs_end_um": -3.3,
+  "sag_max_um": -4.5,
+  "drag_spot_um": 0.13,
+  "sag_change_dz_um": 1.2,
+  "sag_change_spot_um": 1.4,
+  "thermal_growth_um_per_K": 17.6,
+  "thermal_bow_um_per_K_gradient": 9.4,
+  "thermal_slope_urad_per_K": 25.1,
+  "thermal_slope_spot_um_per_K": 12.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.3,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 269.1,
+  "modes": [
+   {
+    "f_hz": 100.59,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 133.2,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 163.67,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 199.45,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 212.38,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 100.59,
+  "floor_100um_s_spot_rms_um_x": 2.09,
+  "floor_100um_s_spot_rms_um_y": 0.15,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.36,
+  "sag_mid_vs_end_um": -3.0,
+  "sag_max_um": -4.6,
+  "drag_spot_um": 0.21,
+  "sag_change_dz_um": 1.4,
+  "sag_change_spot_um": 1.7,
+  "thermal_growth_um_per_K": 34.6,
+  "thermal_bow_um_per_K_gradient": 18.6,
+  "thermal_slope_urad_per_K": 49.5,
+  "thermal_slope_spot_um_per_K": 24.8
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.3,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 437.5,
+  "modes": [
+   {
+    "f_hz": 78.09,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 113.71,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 135.5,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 175.23,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 181.97,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 78.09,
+  "floor_100um_s_spot_rms_um_x": 4.98,
+  "floor_100um_s_spot_rms_um_y": 0.23,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.07,
+  "sag_mid_vs_end_um": -6.6,
+  "sag_max_um": -8.3,
+  "drag_spot_um": 0.19,
+  "sag_change_dz_um": 3.0,
+  "sag_change_spot_um": 3.5,
+  "thermal_growth_um_per_K": 34.6,
+  "thermal_bow_um_per_K_gradient": 18.6,
+  "thermal_slope_urad_per_K": 49.5,
+  "thermal_slope_spot_um_per_K": 24.8
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.3,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 250.0,
+  "modes": [
+   {
+    "f_hz": 100.98,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 143.01,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 163.84,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 194.65,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 214.13,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 100.98,
+  "floor_100um_s_spot_rms_um_x": 2.48,
+  "floor_100um_s_spot_rms_um_y": 0.14,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.68,
+  "sag_mid_vs_end_um": -2.7,
+  "sag_max_um": -4.4,
+  "drag_spot_um": 0.24,
+  "sag_change_dz_um": 1.5,
+  "sag_change_spot_um": 2.0,
+  "thermal_growth_um_per_K": 0.8,
+  "thermal_bow_um_per_K_gradient": 0.4,
+  "thermal_slope_urad_per_K": 1.1,
+  "thermal_slope_spot_um_per_K": 0.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.3,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 418.4,
+  "modes": [
+   {
+    "f_hz": 76.7,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 120.67,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 135.15,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 177.01,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 181.48,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 76.7,
+  "floor_100um_s_spot_rms_um_x": 5.73,
+  "floor_100um_s_spot_rms_um_y": 0.21,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.54,
+  "sag_mid_vs_end_um": -6.4,
+  "sag_max_um": -8.2,
+  "drag_spot_um": 0.21,
+  "sag_change_dz_um": 3.2,
+  "sag_change_spot_um": 4.1,
+  "thermal_growth_um_per_K": 0.8,
+  "thermal_bow_um_per_K_gradient": 0.4,
+  "thermal_slope_urad_per_K": 1.1,
+  "thermal_slope_spot_um_per_K": 0.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.6,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 412.6,
+  "modes": [
+   {
+    "f_hz": 47.98,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 141.38,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 160.53,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 190.73,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 224.36,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 47.98,
+  "floor_100um_s_spot_rms_um_x": 0.82,
+  "floor_100um_s_spot_rms_um_y": 0.2,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.53,
+  "sag_mid_vs_end_um": -1.8,
+  "sag_max_um": -3.3,
+  "drag_spot_um": 0.09,
+  "sag_change_dz_um": 0.6,
+  "sag_change_spot_um": 0.6,
+  "thermal_growth_um_per_K": 17.6,
+  "thermal_bow_um_per_K_gradient": 9.4,
+  "thermal_slope_urad_per_K": 25.1,
+  "thermal_slope_spot_um_per_K": 12.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.6,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 580.9,
+  "modes": [
+   {
+    "f_hz": 42.63,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 123.49,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 134.87,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 163.9,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 209.55,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 42.63,
+  "floor_100um_s_spot_rms_um_x": 0.91,
+  "floor_100um_s_spot_rms_um_y": 0.24,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.6,
+  "sag_mid_vs_end_um": -3.5,
+  "sag_max_um": -5.1,
+  "drag_spot_um": 0.06,
+  "sag_change_dz_um": 1.3,
+  "sag_change_spot_um": 1.4,
+  "thermal_growth_um_per_K": 17.6,
+  "thermal_bow_um_per_K_gradient": 9.4,
+  "thermal_slope_urad_per_K": 25.1,
+  "thermal_slope_spot_um_per_K": 12.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.6,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 323.0,
+  "modes": [
+   {
+    "f_hz": 59.37,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 134.58,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 143.66,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 185.67,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 205.71,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 59.37,
+  "floor_100um_s_spot_rms_um_x": 0.49,
+  "floor_100um_s_spot_rms_um_y": 0.21,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.32,
+  "sag_mid_vs_end_um": -3.1,
+  "sag_max_um": -5.0,
+  "drag_spot_um": 0.15,
+  "sag_change_dz_um": 1.5,
+  "sag_change_spot_um": 1.8,
+  "thermal_growth_um_per_K": 34.6,
+  "thermal_bow_um_per_K_gradient": 18.6,
+  "thermal_slope_urad_per_K": 49.5,
+  "thermal_slope_spot_um_per_K": 24.8
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.6,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 491.3,
+  "modes": [
+   {
+    "f_hz": 49.04,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 113.92,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 118.65,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 155.78,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 169.8,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 49.04,
+  "floor_100um_s_spot_rms_um_x": 1.01,
+  "floor_100um_s_spot_rms_um_y": 0.27,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.64,
+  "sag_mid_vs_end_um": -6.9,
+  "sag_max_um": -9.0,
+  "drag_spot_um": 0.13,
+  "sag_change_dz_um": 3.2,
+  "sag_change_spot_um": 3.7,
+  "thermal_growth_um_per_K": 34.6,
+  "thermal_bow_um_per_K_gradient": 18.6,
+  "thermal_slope_urad_per_K": 49.5,
+  "thermal_slope_spot_um_per_K": 24.8
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.6,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 303.8,
+  "modes": [
+   {
+    "f_hz": 63.07,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 138.43,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 140.94,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 192.81,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 203.44,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 63.07,
+  "floor_100um_s_spot_rms_um_x": 0.9,
+  "floor_100um_s_spot_rms_um_y": 0.19,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.56,
+  "sag_mid_vs_end_um": -2.8,
+  "sag_max_um": -4.8,
+  "drag_spot_um": 0.17,
+  "sag_change_dz_um": 1.6,
+  "sag_change_spot_um": 2.0,
+  "thermal_growth_um_per_K": 0.8,
+  "thermal_bow_um_per_K_gradient": 0.4,
+  "thermal_slope_urad_per_K": 1.1,
+  "thermal_slope_spot_um_per_K": 0.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 0.6,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 472.2,
+  "modes": [
+   {
+    "f_hz": 50.81,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 115.99,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 116.38,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 163.08,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 176.13,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 50.81,
+  "floor_100um_s_spot_rms_um_x": 1.54,
+  "floor_100um_s_spot_rms_um_y": 0.27,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.96,
+  "sag_mid_vs_end_um": -6.6,
+  "sag_max_um": -8.8,
+  "drag_spot_um": 0.15,
+  "sag_change_dz_um": 3.4,
+  "sag_change_spot_um": 4.1,
+  "thermal_growth_um_per_K": 0.8,
+  "thermal_bow_um_per_K_gradient": 0.4,
+  "thermal_slope_urad_per_K": 1.1,
+  "thermal_slope_spot_um_per_K": 0.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 1.4,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 556.0,
+  "modes": [
+   {
+    "f_hz": 18.55,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 76.31,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 85.21,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 181.41,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 211.37,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 18.55,
+  "floor_100um_s_spot_rms_um_x": 5.48,
+  "floor_100um_s_spot_rms_um_y": 3.29,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.43,
+  "sag_mid_vs_end_um": -1.9,
+  "sag_max_um": -4.3,
+  "drag_spot_um": 0.6,
+  "sag_change_dz_um": 0.8,
+  "sag_change_spot_um": 0.7,
+  "thermal_growth_um_per_K": 17.6,
+  "thermal_bow_um_per_K_gradient": 9.4,
+  "thermal_slope_urad_per_K": 25.1,
+  "thermal_slope_spot_um_per_K": 12.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 1.4,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 724.4,
+  "modes": [
+   {
+    "f_hz": 16.11,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 68.4,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 71.51,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 160.31,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 195.9,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 16.11,
+  "floor_100um_s_spot_rms_um_x": 6.4,
+  "floor_100um_s_spot_rms_um_y": 3.65,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.01,
+  "sag_mid_vs_end_um": -3.8,
+  "sag_max_um": -6.6,
+  "drag_spot_um": 0.57,
+  "sag_change_dz_um": 1.8,
+  "sag_change_spot_um": 1.6,
+  "thermal_growth_um_per_K": 17.6,
+  "thermal_bow_um_per_K_gradient": 9.4,
+  "thermal_slope_urad_per_K": 25.1,
+  "thermal_slope_spot_um_per_K": 12.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 1.4,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 466.4,
+  "modes": [
+   {
+    "f_hz": 21.73,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 72.9,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 87.07,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 152.01,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 199.7,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 21.73,
+  "floor_100um_s_spot_rms_um_x": 5.34,
+  "floor_100um_s_spot_rms_um_y": 3.48,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.34,
+  "sag_mid_vs_end_um": -3.3,
+  "sag_max_um": -6.0,
+  "drag_spot_um": 0.67,
+  "sag_change_dz_um": 1.7,
+  "sag_change_spot_um": 1.8,
+  "thermal_growth_um_per_K": 34.6,
+  "thermal_bow_um_per_K_gradient": 18.6,
+  "thermal_slope_urad_per_K": 49.5,
+  "thermal_slope_spot_um_per_K": 24.8
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 1.4,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 634.8,
+  "modes": [
+   {
+    "f_hz": 18.02,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 63.95,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 69.99,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 127.99,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 159.18,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 18.02,
+  "floor_100um_s_spot_rms_um_x": 6.47,
+  "floor_100um_s_spot_rms_um_y": 3.99,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.05,
+  "sag_mid_vs_end_um": -7.3,
+  "sag_max_um": -10.5,
+  "drag_spot_um": 0.64,
+  "sag_change_dz_um": 3.7,
+  "sag_change_spot_um": 4.0,
+  "thermal_growth_um_per_K": 34.6,
+  "thermal_bow_um_per_K_gradient": 18.6,
+  "thermal_slope_urad_per_K": 49.5,
+  "thermal_slope_spot_um_per_K": 24.8
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 1.4,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 447.3,
+  "modes": [
+   {
+    "f_hz": 22.67,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 74.76,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 92.42,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 147.37,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 209.14,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 22.67,
+  "floor_100um_s_spot_rms_um_x": 5.33,
+  "floor_100um_s_spot_rms_um_y": 3.14,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.34,
+  "sag_mid_vs_end_um": -2.9,
+  "sag_max_um": -5.6,
+  "drag_spot_um": 0.68,
+  "sag_change_dz_um": 1.7,
+  "sag_change_spot_um": 2.0,
+  "thermal_growth_um_per_K": 0.8,
+  "thermal_bow_um_per_K_gradient": 0.4,
+  "thermal_slope_urad_per_K": 1.1,
+  "thermal_slope_spot_um_per_K": 0.5
+ },
+ {
+  "span_m": 1.5,
+  "z_bridge_m": 1.4,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 615.7,
+  "modes": [
+   {
+    "f_hz": 18.54,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 65.35,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 73.74,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 123.44,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 165.53,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 18.54,
+  "floor_100um_s_spot_rms_um_x": 6.51,
+  "floor_100um_s_spot_rms_um_y": 3.62,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.07,
+  "sag_mid_vs_end_um": -6.9,
+  "sag_max_um": -10.2,
+  "drag_spot_um": 0.66,
+  "sag_change_dz_um": 3.8,
+  "sag_change_spot_um": 4.2,
+  "thermal_growth_um_per_K": 0.8,
+  "thermal_bow_um_per_K_gradient": 0.4,
+  "thermal_slope_urad_per_K": 1.1,
+  "thermal_slope_spot_um_per_K": 0.5
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 404.3,
+  "modes": [
+   {
+    "f_hz": 75.94,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 120.33,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 155.71,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 211.23,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 213.94,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 75.94,
+  "floor_100um_s_spot_rms_um_x": 1.59,
+  "floor_100um_s_spot_rms_um_y": 0.15,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.03,
+  "sag_mid_vs_end_um": -3.6,
+  "sag_max_um": -5.6,
+  "drag_spot_um": 0.23,
+  "sag_change_dz_um": 0.9,
+  "sag_change_spot_um": 0.8,
+  "thermal_growth_um_per_K": 23.4,
+  "thermal_bow_um_per_K_gradient": 16.7,
+  "thermal_slope_urad_per_K": 33.4,
+  "thermal_slope_spot_um_per_K": 16.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 572.6,
+  "modes": [
+   {
+    "f_hz": 69.07,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 96.72,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 133.82,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 177.75,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 198.17,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 69.07,
+  "floor_100um_s_spot_rms_um_x": 2.42,
+  "floor_100um_s_spot_rms_um_y": 0.17,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.37,
+  "sag_mid_vs_end_um": -6.7,
+  "sag_max_um": -8.5,
+  "drag_spot_um": 0.19,
+  "sag_change_dz_um": 1.7,
+  "sag_change_spot_um": 1.5,
+  "thermal_growth_um_per_K": 23.4,
+  "thermal_bow_um_per_K_gradient": 16.7,
+  "thermal_slope_urad_per_K": 33.4,
+  "thermal_slope_spot_um_per_K": 16.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 284.8,
+  "modes": [
+   {
+    "f_hz": 89.43,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 123.07,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 150.73,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 176.44,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 186.85,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 89.43,
+  "floor_100um_s_spot_rms_um_x": 3.74,
+  "floor_100um_s_spot_rms_um_y": 0.16,
+  "floor_100um_s_spot_rms_um_x_zeta5": 2.23,
+  "sag_mid_vs_end_um": -5.7,
+  "sag_max_um": -8.4,
+  "drag_spot_um": 0.34,
+  "sag_change_dz_um": 2.3,
+  "sag_change_spot_um": 2.1,
+  "thermal_growth_um_per_K": 46.2,
+  "thermal_bow_um_per_K_gradient": 33.0,
+  "thermal_slope_urad_per_K": 66.0,
+  "thermal_slope_spot_um_per_K": 33.0
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 453.2,
+  "modes": [
+   {
+    "f_hz": 69.45,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 106.1,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 123.64,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 136.6,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 167.74,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 69.45,
+  "floor_100um_s_spot_rms_um_x": 5.72,
+  "floor_100um_s_spot_rms_um_y": 0.24,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.58,
+  "sag_mid_vs_end_um": -12.3,
+  "sag_max_um": -14.9,
+  "drag_spot_um": 0.31,
+  "sag_change_dz_um": 4.3,
+  "sag_change_spot_um": 3.8,
+  "thermal_growth_um_per_K": 46.2,
+  "thermal_bow_um_per_K_gradient": 33.0,
+  "thermal_slope_urad_per_K": 66.0,
+  "thermal_slope_spot_um_per_K": 33.0
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 259.3,
+  "modes": [
+   {
+    "f_hz": 91.18,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 133.58,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 152.5,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 183.22,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 189.9,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 91.18,
+  "floor_100um_s_spot_rms_um_x": 4.72,
+  "floor_100um_s_spot_rms_um_y": 0.15,
+  "floor_100um_s_spot_rms_um_x_zeta5": 2.77,
+  "sag_mid_vs_end_um": -4.8,
+  "sag_max_um": -7.4,
+  "drag_spot_um": 0.38,
+  "sag_change_dz_um": 2.3,
+  "sag_change_spot_um": 2.2,
+  "thermal_growth_um_per_K": 1.0,
+  "thermal_bow_um_per_K_gradient": 0.7,
+  "thermal_slope_urad_per_K": 1.4,
+  "thermal_slope_spot_um_per_K": 0.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 427.6,
+  "modes": [
+   {
+    "f_hz": 68.95,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 114.01,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 124.18,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 144.77,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 164.48,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 68.95,
+  "floor_100um_s_spot_rms_um_x": 6.49,
+  "floor_100um_s_spot_rms_um_y": 0.22,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.06,
+  "sag_mid_vs_end_um": -10.9,
+  "sag_max_um": -13.6,
+  "drag_spot_um": 0.34,
+  "sag_change_dz_um": 4.4,
+  "sag_change_spot_um": 4.2,
+  "thermal_growth_um_per_K": 1.0,
+  "thermal_bow_um_per_K_gradient": 0.7,
+  "thermal_slope_urad_per_K": 1.4,
+  "thermal_slope_spot_um_per_K": 0.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 458.1,
+  "modes": [
+   {
+    "f_hz": 43.49,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 120.35,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 147.44,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 182.52,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 203.74,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 43.49,
+  "floor_100um_s_spot_rms_um_x": 0.88,
+  "floor_100um_s_spot_rms_um_y": 0.23,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.58,
+  "sag_mid_vs_end_um": -3.9,
+  "sag_max_um": -6.3,
+  "drag_spot_um": 0.14,
+  "sag_change_dz_um": 1.0,
+  "sag_change_spot_um": 0.9,
+  "thermal_growth_um_per_K": 23.4,
+  "thermal_bow_um_per_K_gradient": 16.7,
+  "thermal_slope_urad_per_K": 33.4,
+  "thermal_slope_spot_um_per_K": 16.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 626.4,
+  "modes": [
+   {
+    "f_hz": 39.23,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 106.54,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 122.3,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 156.75,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 170.0,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 39.23,
+  "floor_100um_s_spot_rms_um_x": 0.99,
+  "floor_100um_s_spot_rms_um_y": 0.26,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.66,
+  "sag_mid_vs_end_um": -7.2,
+  "sag_max_um": -9.5,
+  "drag_spot_um": 0.11,
+  "sag_change_dz_um": 1.9,
+  "sag_change_spot_um": 1.6,
+  "thermal_growth_um_per_K": 23.4,
+  "thermal_bow_um_per_K_gradient": 16.7,
+  "thermal_slope_urad_per_K": 33.4,
+  "thermal_slope_spot_um_per_K": 16.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 338.6,
+  "modes": [
+   {
+    "f_hz": 55.25,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 115.66,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 126.53,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 170.99,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 178.96,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 55.25,
+  "floor_100um_s_spot_rms_um_x": 0.93,
+  "floor_100um_s_spot_rms_um_y": 0.25,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.58,
+  "sag_mid_vs_end_um": -6.0,
+  "sag_max_um": -9.1,
+  "drag_spot_um": 0.26,
+  "sag_change_dz_um": 2.4,
+  "sag_change_spot_um": 2.2,
+  "thermal_growth_um_per_K": 46.2,
+  "thermal_bow_um_per_K_gradient": 33.0,
+  "thermal_slope_urad_per_K": 66.0,
+  "thermal_slope_spot_um_per_K": 33.0
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 507.0,
+  "modes": [
+   {
+    "f_hz": 45.88,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 98.27,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 104.11,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 132.03,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 149.14,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 45.88,
+  "floor_100um_s_spot_rms_um_x": 1.79,
+  "floor_100um_s_spot_rms_um_y": 0.35,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.12,
+  "sag_mid_vs_end_um": -13.0,
+  "sag_max_um": -16.1,
+  "drag_spot_um": 0.23,
+  "sag_change_dz_um": 4.7,
+  "sag_change_spot_um": 4.1,
+  "thermal_growth_um_per_K": 46.2,
+  "thermal_bow_um_per_K_gradient": 33.0,
+  "thermal_slope_urad_per_K": 66.0,
+  "thermal_slope_spot_um_per_K": 33.0
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 313.1,
+  "modes": [
+   {
+    "f_hz": 59.63,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 120.7,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 125.31,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 184.58,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 187.78,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 59.63,
+  "floor_100um_s_spot_rms_um_x": 1.44,
+  "floor_100um_s_spot_rms_um_y": 0.22,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.89,
+  "sag_mid_vs_end_um": -5.0,
+  "sag_max_um": -7.9,
+  "drag_spot_um": 0.3,
+  "sag_change_dz_um": 2.5,
+  "sag_change_spot_um": 2.3,
+  "thermal_growth_um_per_K": 1.0,
+  "thermal_bow_um_per_K_gradient": 0.7,
+  "thermal_slope_urad_per_K": 1.4,
+  "thermal_slope_spot_um_per_K": 0.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 481.4,
+  "modes": [
+   {
+    "f_hz": 48.06,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 101.47,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 103.03,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 140.3,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 157.61,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 48.06,
+  "floor_100um_s_spot_rms_um_x": 2.44,
+  "floor_100um_s_spot_rms_um_y": 0.3,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.52,
+  "sag_mid_vs_end_um": -11.5,
+  "sag_max_um": -14.5,
+  "drag_spot_um": 0.27,
+  "sag_change_dz_um": 4.7,
+  "sag_change_spot_um": 4.3,
+  "thermal_growth_um_per_K": 1.0,
+  "thermal_bow_um_per_K_gradient": 0.7,
+  "thermal_slope_urad_per_K": 1.4,
+  "thermal_slope_spot_um_per_K": 0.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 601.6,
+  "modes": [
+   {
+    "f_hz": 17.33,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 62.06,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 79.71,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 165.48,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 188.43,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 17.33,
+  "floor_100um_s_spot_rms_um_x": 5.79,
+  "floor_100um_s_spot_rms_um_y": 3.56,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.62,
+  "sag_mid_vs_end_um": -4.2,
+  "sag_max_um": -7.8,
+  "drag_spot_um": 0.83,
+  "sag_change_dz_um": 1.2,
+  "sag_change_spot_um": 0.9,
+  "thermal_growth_um_per_K": 23.4,
+  "thermal_bow_um_per_K_gradient": 16.7,
+  "thermal_slope_urad_per_K": 33.4,
+  "thermal_slope_spot_um_per_K": 16.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 769.9,
+  "modes": [
+   {
+    "f_hz": 15.28,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 56.07,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 67.78,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 141.87,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 156.15,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 15.28,
+  "floor_100um_s_spot_rms_um_x": 6.72,
+  "floor_100um_s_spot_rms_um_y": 3.93,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.2,
+  "sag_mid_vs_end_um": -7.9,
+  "sag_max_um": -11.5,
+  "drag_spot_um": 0.79,
+  "sag_change_dz_um": 2.3,
+  "sag_change_spot_um": 1.7,
+  "thermal_growth_um_per_K": 23.4,
+  "thermal_bow_um_per_K_gradient": 16.7,
+  "thermal_slope_urad_per_K": 33.4,
+  "thermal_slope_spot_um_per_K": 16.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 482.1,
+  "modes": [
+   {
+    "f_hz": 20.96,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 58.68,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 82.69,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 127.8,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 162.02,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 20.96,
+  "floor_100um_s_spot_rms_um_x": 5.63,
+  "floor_100um_s_spot_rms_um_y": 3.78,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.53,
+  "sag_mid_vs_end_um": -6.4,
+  "sag_max_um": -10.3,
+  "drag_spot_um": 0.96,
+  "sag_change_dz_um": 2.7,
+  "sag_change_spot_um": 2.3,
+  "thermal_growth_um_per_K": 46.2,
+  "thermal_bow_um_per_K_gradient": 33.0,
+  "thermal_slope_urad_per_K": 66.0,
+  "thermal_slope_spot_um_per_K": 33.0
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 650.5,
+  "modes": [
+   {
+    "f_hz": 17.52,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 51.62,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 66.8,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 106.25,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 125.08,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 17.52,
+  "floor_100um_s_spot_rms_um_x": 6.87,
+  "floor_100um_s_spot_rms_um_y": 4.34,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.3,
+  "sag_mid_vs_end_um": -13.7,
+  "sag_max_um": -18.0,
+  "drag_spot_um": 0.93,
+  "sag_change_dz_um": 5.2,
+  "sag_change_spot_um": 4.3,
+  "thermal_growth_um_per_K": 46.2,
+  "thermal_bow_um_per_K_gradient": 33.0,
+  "thermal_slope_urad_per_K": 66.0,
+  "thermal_slope_spot_um_per_K": 33.0
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 456.6,
+  "modes": [
+   {
+    "f_hz": 22.12,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 60.7,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 89.3,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 126.34,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 174.8,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 22.12,
+  "floor_100um_s_spot_rms_um_x": 5.59,
+  "floor_100um_s_spot_rms_um_y": 3.41,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.5,
+  "sag_mid_vs_end_um": -5.3,
+  "sag_max_um": -9.0,
+  "drag_spot_um": 0.99,
+  "sag_change_dz_um": 2.6,
+  "sag_change_spot_um": 2.4,
+  "thermal_growth_um_per_K": 1.0,
+  "thermal_bow_um_per_K_gradient": 0.7,
+  "thermal_slope_urad_per_K": 1.4,
+  "thermal_slope_spot_um_per_K": 0.7
+ },
+ {
+  "span_m": 2.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 624.9,
+  "modes": [
+   {
+    "f_hz": 18.18,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 53.13,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 71.4,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 104.58,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 132.8,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 18.18,
+  "floor_100um_s_spot_rms_um_x": 6.88,
+  "floor_100um_s_spot_rms_um_y": 3.92,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.31,
+  "sag_mid_vs_end_um": -12.1,
+  "sag_max_um": -16.3,
+  "drag_spot_um": 0.96,
+  "sag_change_dz_um": 5.1,
+  "sag_change_spot_um": 4.5,
+  "thermal_growth_um_per_K": 1.0,
+  "thermal_bow_um_per_K_gradient": 0.7,
+  "thermal_slope_urad_per_K": 1.4,
+  "thermal_slope_spot_um_per_K": 0.7
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 495.3,
+  "modes": [
+   {
+    "f_hz": 60.02,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 104.74,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 127.15,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 130.58,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 188.84,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 60.02,
+  "floor_100um_s_spot_rms_um_x": 1.6,
+  "floor_100um_s_spot_rms_um_y": 0.21,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.11,
+  "sag_mid_vs_end_um": -11.9,
+  "sag_max_um": -17.0,
+  "drag_spot_um": 0.43,
+  "sag_change_dz_um": 2.1,
+  "sag_change_spot_um": 1.3,
+  "thermal_growth_um_per_K": 35.1,
+  "thermal_bow_um_per_K_gradient": 37.6,
+  "thermal_slope_urad_per_K": 50.1,
+  "thermal_slope_spot_um_per_K": 25.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 663.7,
+  "modes": [
+   {
+    "f_hz": 55.03,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 85.32,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 110.62,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 111.82,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 169.91,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 55.03,
+  "floor_100um_s_spot_rms_um_x": 2.43,
+  "floor_100um_s_spot_rms_um_y": 0.24,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.49,
+  "sag_mid_vs_end_um": -20.4,
+  "sag_max_um": -24.3,
+  "drag_spot_um": 0.38,
+  "sag_change_dz_um": 4.7,
+  "sag_change_spot_um": 2.6,
+  "thermal_growth_um_per_K": 35.1,
+  "thermal_bow_um_per_K_gradient": 37.6,
+  "thermal_slope_urad_per_K": 50.1,
+  "thermal_slope_spot_um_per_K": 25.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 316.1,
+  "modes": [
+   {
+    "f_hz": 68.1,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 107.7,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 111.39,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 130.11,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 165.17,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 68.1,
+  "floor_100um_s_spot_rms_um_x": 4.83,
+  "floor_100um_s_spot_rms_um_y": 0.18,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.02,
+  "sag_mid_vs_end_um": -16.6,
+  "sag_max_um": -22.6,
+  "drag_spot_um": 0.74,
+  "sag_change_dz_um": 5.3,
+  "sag_change_spot_um": 2.9,
+  "thermal_growth_um_per_K": 69.3,
+  "thermal_bow_um_per_K_gradient": 74.2,
+  "thermal_slope_urad_per_K": 99.0,
+  "thermal_slope_spot_um_per_K": 49.5
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 484.5,
+  "modes": [
+   {
+    "f_hz": 53.38,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 87.17,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 93.88,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 105.52,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 145.08,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 53.38,
+  "floor_100um_s_spot_rms_um_x": 7.15,
+  "floor_100um_s_spot_rms_um_y": 0.24,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.48,
+  "sag_mid_vs_end_um": -33.4,
+  "sag_max_um": -38.5,
+  "drag_spot_um": 0.69,
+  "sag_change_dz_um": 11.7,
+  "sag_change_spot_um": 6.6,
+  "thermal_growth_um_per_K": 69.3,
+  "thermal_bow_um_per_K_gradient": 74.2,
+  "thermal_slope_urad_per_K": 99.0,
+  "thermal_slope_spot_um_per_K": 49.5
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 277.8,
+  "modes": [
+   {
+    "f_hz": 73.02,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 118.17,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 127.49,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 134.82,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 164.2,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 73.02,
+  "floor_100um_s_spot_rms_um_x": 5.72,
+  "floor_100um_s_spot_rms_um_y": 0.17,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.56,
+  "sag_mid_vs_end_um": -12.2,
+  "sag_max_um": -17.3,
+  "drag_spot_um": 0.79,
+  "sag_change_dz_um": 4.8,
+  "sag_change_spot_um": 2.9,
+  "thermal_growth_um_per_K": 1.5,
+  "thermal_bow_um_per_K_gradient": 1.6,
+  "thermal_slope_urad_per_K": 2.1,
+  "thermal_slope_spot_um_per_K": 1.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.3,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 446.2,
+  "modes": [
+   {
+    "f_hz": 55.22,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 97.14,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 102.33,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 107.58,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 144.64,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 55.22,
+  "floor_100um_s_spot_rms_um_x": 7.84,
+  "floor_100um_s_spot_rms_um_y": 0.22,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.96,
+  "sag_mid_vs_end_um": -26.4,
+  "sag_max_um": -31.2,
+  "drag_spot_um": 0.75,
+  "sag_change_dz_um": 10.6,
+  "sag_change_spot_um": 6.1,
+  "thermal_growth_um_per_K": 1.5,
+  "thermal_bow_um_per_K_gradient": 1.6,
+  "thermal_slope_urad_per_K": 2.1,
+  "thermal_slope_spot_um_per_K": 1.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 549.2,
+  "modes": [
+   {
+    "f_hz": 36.48,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 93.62,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 118.93,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 124.68,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 165.42,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 36.48,
+  "floor_100um_s_spot_rms_um_x": 0.85,
+  "floor_100um_s_spot_rms_um_y": 0.3,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.57,
+  "sag_mid_vs_end_um": -12.8,
+  "sag_max_um": -18.7,
+  "drag_spot_um": 0.32,
+  "sag_change_dz_um": 2.3,
+  "sag_change_spot_um": 1.4,
+  "thermal_growth_um_per_K": 35.1,
+  "thermal_bow_um_per_K_gradient": 37.6,
+  "thermal_slope_urad_per_K": 50.1,
+  "thermal_slope_spot_um_per_K": 25.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 717.5,
+  "modes": [
+   {
+    "f_hz": 33.49,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 84.74,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 98.27,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 105.62,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 142.81,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 33.49,
+  "floor_100um_s_spot_rms_um_x": 1.59,
+  "floor_100um_s_spot_rms_um_y": 0.37,
+  "floor_100um_s_spot_rms_um_x_zeta5": 0.9,
+  "sag_mid_vs_end_um": -21.9,
+  "sag_max_um": -26.7,
+  "drag_spot_um": 0.28,
+  "sag_change_dz_um": 5.2,
+  "sag_change_spot_um": 2.9,
+  "thermal_growth_um_per_K": 35.1,
+  "thermal_bow_um_per_K_gradient": 37.6,
+  "thermal_slope_urad_per_K": 50.1,
+  "thermal_slope_spot_um_per_K": 25.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 369.9,
+  "modes": [
+   {
+    "f_hz": 47.05,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 92.96,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 100.28,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 107.45,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 165.55,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 47.05,
+  "floor_100um_s_spot_rms_um_x": 2.39,
+  "floor_100um_s_spot_rms_um_y": 0.3,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.49,
+  "sag_mid_vs_end_um": -17.7,
+  "sag_max_um": -24.5,
+  "drag_spot_um": 0.65,
+  "sag_change_dz_um": 5.7,
+  "sag_change_spot_um": 3.2,
+  "thermal_growth_um_per_K": 69.3,
+  "thermal_bow_um_per_K_gradient": 74.2,
+  "thermal_slope_urad_per_K": 99.0,
+  "thermal_slope_spot_um_per_K": 49.5
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 538.3,
+  "modes": [
+   {
+    "f_hz": 39.14,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 79.49,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 83.57,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 84.06,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 136.35,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 39.14,
+  "floor_100um_s_spot_rms_um_x": 3.98,
+  "floor_100um_s_spot_rms_um_y": 0.37,
+  "floor_100um_s_spot_rms_um_x_zeta5": 2.49,
+  "sag_mid_vs_end_um": -35.6,
+  "sag_max_um": -41.7,
+  "drag_spot_um": 0.6,
+  "sag_change_dz_um": 12.5,
+  "sag_change_spot_um": 6.9,
+  "thermal_growth_um_per_K": 69.3,
+  "thermal_bow_um_per_K_gradient": 74.2,
+  "thermal_slope_urad_per_K": 99.0,
+  "thermal_slope_spot_um_per_K": 49.5
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 331.7,
+  "modes": [
+   {
+    "f_hz": 52.37,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 99.24,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 102.65,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 123.33,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 170.93,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 52.37,
+  "floor_100um_s_spot_rms_um_x": 2.92,
+  "floor_100um_s_spot_rms_um_y": 0.25,
+  "floor_100um_s_spot_rms_um_x_zeta5": 1.83,
+  "sag_mid_vs_end_um": -12.9,
+  "sag_max_um": -18.6,
+  "drag_spot_um": 0.7,
+  "sag_change_dz_um": 5.1,
+  "sag_change_spot_um": 3.1,
+  "thermal_growth_um_per_K": 1.5,
+  "thermal_bow_um_per_K_gradient": 1.6,
+  "thermal_slope_urad_per_K": 2.1,
+  "thermal_slope_spot_um_per_K": 1.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 0.6,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 500.0,
+  "modes": [
+   {
+    "f_hz": 41.99,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 83.47,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 85.46,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 93.89,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 146.99,
+    "dominant": "y (along the bridge)"
+   }
+  ],
+  "f1_hz": 41.99,
+  "floor_100um_s_spot_rms_um_x": 4.7,
+  "floor_100um_s_spot_rms_um_y": 0.35,
+  "floor_100um_s_spot_rms_um_x_zeta5": 2.94,
+  "sag_mid_vs_end_um": -27.9,
+  "sag_max_um": -33.6,
+  "drag_spot_um": 0.66,
+  "sag_change_dz_um": 11.2,
+  "sag_change_spot_um": 6.4,
+  "thermal_growth_um_per_K": 1.5,
+  "thermal_bow_um_per_K_gradient": 1.6,
+  "thermal_slope_urad_per_K": 2.1,
+  "thermal_slope_spot_um_per_K": 1.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "steel",
+  "heads": 4,
+  "moving_mass_kg": 692.6,
+  "modes": [
+   {
+    "f_hz": 15.4,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 46.49,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 70.34,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 116.15,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 119.46,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 15.4,
+  "floor_100um_s_spot_rms_um_x": 6.57,
+  "floor_100um_s_spot_rms_um_y": 4.04,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.11,
+  "sag_mid_vs_end_um": -14.0,
+  "sag_max_um": -21.7,
+  "drag_spot_um": 1.37,
+  "sag_change_dz_um": 2.7,
+  "sag_change_spot_um": 1.5,
+  "thermal_growth_um_per_K": 35.1,
+  "thermal_bow_um_per_K_gradient": 37.6,
+  "thermal_slope_urad_per_K": 50.1,
+  "thermal_slope_spot_um_per_K": 25.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "steel",
+  "heads": 8,
+  "moving_mass_kg": 861.0,
+  "modes": [
+   {
+    "f_hz": 13.87,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 42.55,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 61.13,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 98.41,
+    "dominant": "z (vertical)"
+   },
+   {
+    "f_hz": 102.44,
+    "dominant": "x (along the rails)"
+   }
+  ],
+  "f1_hz": 13.87,
+  "floor_100um_s_spot_rms_um_x": 7.57,
+  "floor_100um_s_spot_rms_um_y": 4.45,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.73,
+  "sag_mid_vs_end_um": -24.1,
+  "sag_max_um": -30.9,
+  "drag_spot_um": 1.33,
+  "sag_change_dz_um": 5.9,
+  "sag_change_spot_um": 3.2,
+  "thermal_growth_um_per_K": 35.1,
+  "thermal_bow_um_per_K_gradient": 37.6,
+  "thermal_slope_urad_per_K": 50.1,
+  "thermal_slope_spot_um_per_K": 25.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "aluminum",
+  "heads": 4,
+  "moving_mass_kg": 513.4,
+  "modes": [
+   {
+    "f_hz": 19.49,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 43.99,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 75.08,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 90.95,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 103.51,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 19.49,
+  "floor_100um_s_spot_rms_um_x": 6.5,
+  "floor_100um_s_spot_rms_um_y": 4.25,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.07,
+  "sag_mid_vs_end_um": -18.5,
+  "sag_max_um": -26.6,
+  "drag_spot_um": 1.74,
+  "sag_change_dz_um": 6.2,
+  "sag_change_spot_um": 3.5,
+  "thermal_growth_um_per_K": 69.3,
+  "thermal_bow_um_per_K_gradient": 74.2,
+  "thermal_slope_urad_per_K": 99.0,
+  "thermal_slope_spot_um_per_K": 49.5
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "aluminum",
+  "heads": 8,
+  "moving_mass_kg": 681.8,
+  "modes": [
+   {
+    "f_hz": 16.5,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 38.9,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 61.31,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 75.74,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 80.96,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 16.5,
+  "floor_100um_s_spot_rms_um_x": 8.01,
+  "floor_100um_s_spot_rms_um_y": 4.88,
+  "floor_100um_s_spot_rms_um_x_zeta5": 5.02,
+  "sag_mid_vs_end_um": -37.4,
+  "sag_max_um": -45.1,
+  "drag_spot_um": 1.7,
+  "sag_change_dz_um": 13.7,
+  "sag_change_spot_um": 7.4,
+  "thermal_growth_um_per_K": 69.3,
+  "thermal_bow_um_per_K_gradient": 74.2,
+  "thermal_slope_urad_per_K": 99.0,
+  "thermal_slope_spot_um_per_K": 49.5
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "cfrp",
+  "heads": 4,
+  "moving_mass_kg": 475.1,
+  "modes": [
+   {
+    "f_hz": 21.03,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 46.07,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 83.24,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 94.68,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 118.14,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 21.03,
+  "floor_100um_s_spot_rms_um_x": 6.33,
+  "floor_100um_s_spot_rms_um_y": 3.81,
+  "floor_100um_s_spot_rms_um_x_zeta5": 3.96,
+  "sag_mid_vs_end_um": -13.6,
+  "sag_max_um": -20.5,
+  "drag_spot_um": 1.78,
+  "sag_change_dz_um": 5.5,
+  "sag_change_spot_um": 3.4,
+  "thermal_growth_um_per_K": 1.5,
+  "thermal_bow_um_per_K_gradient": 1.6,
+  "thermal_slope_urad_per_K": 2.1,
+  "thermal_slope_spot_um_per_K": 1.1
+ },
+ {
+  "span_m": 3.0,
+  "z_bridge_m": 1.4,
+  "bridge_material": "cfrp",
+  "heads": 8,
+  "moving_mass_kg": 643.5,
+  "modes": [
+   {
+    "f_hz": 17.42,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 40.44,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 66.91,
+    "dominant": "y (along the bridge)"
+   },
+   {
+    "f_hz": 78.0,
+    "dominant": "x (along the rails)"
+   },
+   {
+    "f_hz": 89.93,
+    "dominant": "z (vertical)"
+   }
+  ],
+  "f1_hz": 17.42,
+  "floor_100um_s_spot_rms_um_x": 7.91,
+  "floor_100um_s_spot_rms_um_y": 4.38,
+  "floor_100um_s_spot_rms_um_x_zeta5": 4.95,
+  "sag_mid_vs_end_um": -29.6,
+  "sag_max_um": -36.6,
+  "drag_spot_um": 1.74,
+  "sag_change_dz_um": 12.2,
+  "sag_change_spot_um": 7.0,
+  "thermal_growth_um_per_K": 1.5,
+  "thermal_bow_um_per_K_gradient": 1.6,
+  "thermal_slope_urad_per_K": 2.1,
+  "thermal_slope_spot_um_per_K": 1.1
+ }
+]

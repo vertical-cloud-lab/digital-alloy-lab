@@ -1,0 +1,57 @@
+1. (yeung2022lasercalibrationfor pages 4-8): Ho Yeung and Steven Grantham. Laser calibration for powder bed fusion additive manufacturing process. Jan 2022. URL: https://doi.org/10.26153/tsw/44220, doi:10.26153/tsw/44220. This article has 12 citations.
+
+2. (yeung2022lasercalibrationfor pages 1-4): Ho Yeung and Steven Grantham. Laser calibration for powder bed fusion additive manufacturing process. Jan 2022. URL: https://doi.org/10.26153/tsw/44220, doi:10.26153/tsw/44220. This article has 12 citations.
+
+3. (searle2024parameterpredictionand pages 5-6): S. Searle, M. Vanini, L. Vanmunster, and B. Vrancken. Parameter prediction and laser alignment for synergistic multi-laser powder bed fusion. Procedia CIRP, 124:82-88, Jan 2024. URL: https://doi.org/10.1016/j.procir.2024.08.076, doi:10.1016/j.procir.2024.08.076. This article has 8 citations and is from a peer-reviewed journal.
+
+4. (searle2024parameterpredictionand pages 4-5): S. Searle, M. Vanini, L. Vanmunster, and B. Vrancken. Parameter prediction and laser alignment for synergistic multi-laser powder bed fusion. Procedia CIRP, 124:82-88, Jan 2024. URL: https://doi.org/10.1016/j.procir.2024.08.076, doi:10.1016/j.procir.2024.08.076. This article has 8 citations and is from a peer-reviewed journal.
+
+5. (le2020insitucalibration pages 26-29): Van Thao Le and Yann Quinsat. In situ calibration of galvanometric scanning head for laser powder bed fusion machines based on a vision system. The International Journal of Advanced Manufacturing Technology, 111:1767-1783, Oct 2020. URL: https://doi.org/10.1007/s00170-020-06189-7, doi:10.1007/s00170-020-06189-7. This article has 19 citations.
+
+6. (le2020insitucalibration pages 21-26): Van Thao Le and Yann Quinsat. In situ calibration of galvanometric scanning head for laser powder bed fusion machines based on a vision system. The International Journal of Advanced Manufacturing Technology, 111:1767-1783, Oct 2020. URL: https://doi.org/10.1007/s00170-020-06189-7, doi:10.1007/s00170-020-06189-7. This article has 19 citations.
+
+7. (mikkelstrup2023threedimensionalscanningapplied pages 16-17): Anders Faarbæk Mikkelstrup, Georgi Nikolaev Nikolov, and Morten Kristiansen. Three-dimensional scanning applied for flexible and in situ calibration of galvanometric scanner systems. Sensors, 23:2142, Feb 2023. URL: https://doi.org/10.3390/s23042142, doi:10.3390/s23042142. This article has 9 citations and is from a peer-reviewed journal.
+
+8. (US12128478B2 pages 1-4): Lukas Roesgen. Method and apparatus for calibrating optical elements. Patent (WO,EP,US,CN,JP), 2024.
+
+9. (US12128478B2 pages 14-16): Lukas Roesgen. Method and apparatus for calibrating optical elements. Patent (WO,EP,US,CN,JP), 2024.
+
+10. (US12309327B2 pages 13-16): Scott Alan Gold. Automated beam scan calibration, alignment, and adjustment. Patent (US,DE), 2025.
+
+11. (US12309327B2 pages 10-13): Scott Alan Gold. Automated beam scan calibration, alignment, and adjustment. Patent (US,DE), 2025.
+
+12. (agUnknownyearnewdevelopmentsand pages 4-6): S AG. New developments and applications in scan head technology. Unknown journal, Unknown year.
+
+13. (US12128478B2 pages 22-25): Lukas Roesgen. Method and apparatus for calibrating optical elements. Patent (WO,EP,US,CN,JP), 2024.
+
+14. (US12128478B2 pages 18-20): Lukas Roesgen. Method and apparatus for calibrating optical elements. Patent (WO,EP,US,CN,JP), 2024.
+
+15. (US12309327B2 pages 16-18): Scott Alan Gold. Automated beam scan calibration, alignment, and adjustment. Patent (US,DE), 2025.
+
+16. (searle2024parameterpredictionand pages 6-7): S. Searle, M. Vanini, L. Vanmunster, and B. Vrancken. Parameter prediction and laser alignment for synergistic multi-laser powder bed fusion. Procedia CIRP, 124:82-88, Jan 2024. URL: https://doi.org/10.1016/j.procir.2024.08.076, doi:10.1016/j.procir.2024.08.076. This article has 8 citations and is from a peer-reviewed journal.
+
+17. (jones2017distortionofdigital pages 12-14): E.M.C. Jones and P.L. Reu. Distortion of digital image correlation (dic) displacements and strains from heat waves. Experimental Mechanics, 58:1133-1156, Nov 2017. URL: https://doi.org/10.1007/s11340-017-0354-3, doi:10.1007/s11340-017-0354-3. This article has 107 citations and is from a peer-reviewed journal.
+
+18. (jones2017distortionofdigital pages 14-17): E.M.C. Jones and P.L. Reu. Distortion of digital image correlation (dic) displacements and strains from heat waves. Experimental Mechanics, 58:1133-1156, Nov 2017. URL: https://doi.org/10.1007/s11340-017-0354-3, doi:10.1007/s11340-017-0354-3. This article has 107 citations and is from a peer-reviewed journal.
+
+19. (jones2017distortionofdigital pages 7-12): E.M.C. Jones and P.L. Reu. Distortion of digital image correlation (dic) displacements and strains from heat waves. Experimental Mechanics, 58:1133-1156, Nov 2017. URL: https://doi.org/10.1007/s11340-017-0354-3, doi:10.1007/s11340-017-0354-3. This article has 107 citations and is from a peer-reviewed journal.
+
+20. (dastidar2023experimentalquantificationof pages 9-11): Aniket Ghosh Dastidar, Abderrahmane Ayadi, and Marie-France Lacrampe. Experimental quantification of heat haze errors in stereo-dic displacements: application to thermoplastics thermoforming temperature range. Mechanics &amp; Industry, 24:39, Jan 2023. URL: https://doi.org/10.1051/meca/2023034, doi:10.1051/meca/2023034. This article has 3 citations and is from a peer-reviewed journal.
+
+21. (hoppe2025oscillationcompensationin pages 10-11): Georg Hoppe, Jale Schneider, Jan Frederik Nekarda, Ralf Preu, Fabian Meyer, and Moritz Diehl. Oscillation compensation in on-the-fly laser processing via optical tracking sensors. IEEE Transactions on Automation Science and Engineering, 22:19254-19265, Jan 2025. URL: https://doi.org/10.1109/tase.2025.3589129, doi:10.1109/tase.2025.3589129. This article has 1 citations and is from a domain leading peer-reviewed journal.
+
+22. (hoppe2025oscillationcompensationin pages 1-2): Georg Hoppe, Jale Schneider, Jan Frederik Nekarda, Ralf Preu, Fabian Meyer, and Moritz Diehl. Oscillation compensation in on-the-fly laser processing via optical tracking sensors. IEEE Transactions on Automation Science and Engineering, 22:19254-19265, Jan 2025. URL: https://doi.org/10.1109/tase.2025.3589129, doi:10.1109/tase.2025.3589129. This article has 1 citations and is from a domain leading peer-reviewed journal.
+
+23. (hoppe2025oscillationcompensationin pages 3-4): Georg Hoppe, Jale Schneider, Jan Frederik Nekarda, Ralf Preu, Fabian Meyer, and Moritz Diehl. Oscillation compensation in on-the-fly laser processing via optical tracking sensors. IEEE Transactions on Automation Science and Engineering, 22:19254-19265, Jan 2025. URL: https://doi.org/10.1109/tase.2025.3589129, doi:10.1109/tase.2025.3589129. This article has 1 citations and is from a domain leading peer-reviewed journal.
+
+24. (delgado2016minimizingstitchingerrors pages 5-6): Moises Alberto Ortega Delgado. Minimizing stitching errors for large area laser surface processing. Journal of Laser Micro Nanoengineering, 11:192-198, Jul 2016. URL: https://doi.org/10.2961/jlmn.2016.02.0008, doi:10.2961/jlmn.2016.02.0008. This article has 3 citations and is from a peer-reviewed journal.
+
+25. (agUnknownyearnewdevelopmentsand pages 2-4): S AG. New developments and applications in scan head technology. Unknown journal, Unknown year.
+
+26. (le2020insitucalibration pages 4-8): Van Thao Le and Yann Quinsat. In situ calibration of galvanometric scanning head for laser powder bed fusion machines based on a vision system. The International Journal of Advanced Manufacturing Technology, 111:1767-1783, Oct 2020. URL: https://doi.org/10.1007/s00170-020-06189-7, doi:10.1007/s00170-020-06189-7. This article has 19 citations.
+
+27. (mikkelstrup2023threedimensionalscanningapplied pages 12-14): Anders Faarbæk Mikkelstrup, Georgi Nikolaev Nikolov, and Morten Kristiansen. Three-dimensional scanning applied for flexible and in situ calibration of galvanometric scanner systems. Sensors, 23:2142, Feb 2023. URL: https://doi.org/10.3390/s23042142, doi:10.3390/s23042142. This article has 9 citations and is from a peer-reviewed journal.
+
+28. (hoppe2025oscillationcompensationin pages 7-8): Georg Hoppe, Jale Schneider, Jan Frederik Nekarda, Ralf Preu, Fabian Meyer, and Moritz Diehl. Oscillation compensation in on-the-fly laser processing via optical tracking sensors. IEEE Transactions on Automation Science and Engineering, 22:19254-19265, Jan 2025. URL: https://doi.org/10.1109/tase.2025.3589129, doi:10.1109/tase.2025.3589129. This article has 1 citations and is from a domain leading peer-reviewed journal.
+
+29. (delgado2016minimizingstitchingerrors pages 3-5): Moises Alberto Ortega Delgado. Minimizing stitching errors for large area laser surface processing. Journal of Laser Micro Nanoengineering, 11:192-198, Jul 2016. URL: https://doi.org/10.2961/jlmn.2016.02.0008, doi:10.2961/jlmn.2016.02.0008. This article has 3 citations and is from a peer-reviewed journal.

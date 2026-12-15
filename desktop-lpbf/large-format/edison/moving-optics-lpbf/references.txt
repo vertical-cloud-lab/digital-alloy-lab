@@ -1,0 +1,91 @@
+1. (herzog2024optimizationoflargescale pages 4-6): Dirk Herzog, Maria I. Maiwald, Ashish Sharma, Nick Markovic, Philipp Manger, Ailsa McGugan, Andy Harris, Wieland Uffrecht, Markus Lingner, Malte Becker, and Ingomar Kelbassa. Optimization of large-scale aeroengine parts produced by additive manufacturing. AIAA SCITECH 2024 Forum, Jan 2024. URL: https://doi.org/10.2514/6.2024-1994, doi:10.2514/6.2024-1994. This article has 4 citations.
+
+2. (rothfelder2023abriefhistory pages 46-46): Richard Rothfelder, Florian Nahr, Lova Chechik, Dominic Bartels, and Michael Schmidt. A brief history of the progress of laser powder bed fusion of metals in europe. Journal of Manufacturing Science and Engineering, Aug 2023. URL: https://doi.org/10.1115/1.4062788, doi:10.1115/1.4062788. This article has 17 citations.
+
+3. (herzog2024optimizationoflargescale pages 1-4): Dirk Herzog, Maria I. Maiwald, Ashish Sharma, Nick Markovic, Philipp Manger, Ailsa McGugan, Andy Harris, Wieland Uffrecht, Markus Lingner, Malte Becker, and Ingomar Kelbassa. Optimization of large-scale aeroengine parts produced by additive manufacturing. AIAA SCITECH 2024 Forum, Jan 2024. URL: https://doi.org/10.2514/6.2024-1994, doi:10.2514/6.2024-1994. This article has 4 citations.
+
+4. (khorasani2020areviewof pages 8-11): AmirMahyar Khorasani, Ian Gibson, Jithin Kozhuthala Veetil, and Amir Hossein Ghasemi. A review of technological improvements in laser-based powder bed fusion of metal printers. The International Journal of Advanced Manufacturing Technology, 108:191-209, May 2020. URL: https://doi.org/10.1007/s00170-020-05361-3, doi:10.1007/s00170-020-05361-3. This article has 331 citations.
+
+5. (liu2026suppressingvortexand pages 1-4): Zi-Xin Liu, Zi-Xuan Chen, Wan-Jing Zhao, Jia-Jun Wu, Shi-Tong Peng, Zhengjingxuan Liao, Jia-Nan Guo, Feng-Tao Wang, Ren-Wu Jiang, and Di Wang. Suppressing vortex and residual spatters: optimization of the circulation system of meter-scale laser powder bed fusion based on spatter removal ratio. Additive Manufacturing Frontiers, pages 200404, Sep 2026. URL: https://doi.org/10.1016/j.amf.2026.200404, doi:10.1016/j.amf.2026.200404. This article has 0 citations.
+
+6. (liu2026suppressingvortexand pages 9-12): Zi-Xin Liu, Zi-Xuan Chen, Wan-Jing Zhao, Jia-Jun Wu, Shi-Tong Peng, Zhengjingxuan Liao, Jia-Nan Guo, Feng-Tao Wang, Ren-Wu Jiang, and Di Wang. Suppressing vortex and residual spatters: optimization of the circulation system of meter-scale laser powder bed fusion based on spatter removal ratio. Additive Manufacturing Frontiers, pages 200404, Sep 2026. URL: https://doi.org/10.1016/j.amf.2026.200404, doi:10.1016/j.amf.2026.200404. This article has 0 citations.
+
+7. (liu2026suppressingvortexand pages 25-27): Zi-Xin Liu, Zi-Xuan Chen, Wan-Jing Zhao, Jia-Jun Wu, Shi-Tong Peng, Zhengjingxuan Liao, Jia-Nan Guo, Feng-Tao Wang, Ren-Wu Jiang, and Di Wang. Suppressing vortex and residual spatters: optimization of the circulation system of meter-scale laser powder bed fusion based on spatter removal ratio. Additive Manufacturing Frontiers, pages 200404, Sep 2026. URL: https://doi.org/10.1016/j.amf.2026.200404, doi:10.1016/j.amf.2026.200404. This article has 0 citations.
+
+8. (rothfelder2023abriefhistory pages 15-16): Richard Rothfelder, Florian Nahr, Lova Chechik, Dominic Bartels, and Michael Schmidt. A brief history of the progress of laser powder bed fusion of metals in europe. Journal of Manufacturing Science and Engineering, Aug 2023. URL: https://doi.org/10.1115/1.4062788, doi:10.1115/1.4062788. This article has 17 citations.
+
+9. (zavalaarredondo2017laserdiodearea pages 2-4): Miguel Zavala-Arredondo, Nicholas Boone, Jon Willmott, David T.D. Childs, Pavlo Ivanov, Kristian M. Groom, and Kamran Mumtaz. Laser diode area melting for high speed additive manufacturing of metallic components. Materials & Design, 117:305-315, Mar 2017. URL: https://doi.org/10.1016/j.matdes.2016.12.095, doi:10.1016/j.matdes.2016.12.095. This article has 148 citations and is from a highest quality peer-reviewed journal.
+
+10. (alsaddah2022diodeareamelting pages 2-3): Mohammed Alsaddah, Ashfaq Khan, Kristian Groom, and Kamran Mumtaz. Diode area melting of ti6al4v using 808 nm laser sources and variable multi-beam profiles. Materials &amp; Design, 215:110518, Mar 2022. URL: https://doi.org/10.1016/j.matdes.2022.110518, doi:10.1016/j.matdes.2022.110518. This article has 26 citations and is from a highest quality peer-reviewed journal.
+
+11. (alsaddah2022diodeareamelting pages 1-2): Mohammed Alsaddah, Ashfaq Khan, Kristian Groom, and Kamran Mumtaz. Diode area melting of ti6al4v using 808 nm laser sources and variable multi-beam profiles. Materials &amp; Design, 215:110518, Mar 2022. URL: https://doi.org/10.1016/j.matdes.2022.110518, doi:10.1016/j.matdes.2022.110518. This article has 26 citations and is from a highest quality peer-reviewed journal.
+
+12. (caglar2024hybridmultilaserpowdera pages 43-47): HE CAGLAR. Hybrid multi-laser powder bed fusion. Unknown journal, 2024.
+
+13. (zavalaarredondo2017laserdiodearea pages 1-2): Miguel Zavala-Arredondo, Nicholas Boone, Jon Willmott, David T.D. Childs, Pavlo Ivanov, Kristian M. Groom, and Kamran Mumtaz. Laser diode area melting for high speed additive manufacturing of metallic components. Materials & Design, 117:305-315, Mar 2017. URL: https://doi.org/10.1016/j.matdes.2016.12.095, doi:10.1016/j.matdes.2016.12.095. This article has 148 citations and is from a highest quality peer-reviewed journal.
+
+14. (zavalaarredondo2017laserdiodearea pages 8-10): Miguel Zavala-Arredondo, Nicholas Boone, Jon Willmott, David T.D. Childs, Pavlo Ivanov, Kristian M. Groom, and Kamran Mumtaz. Laser diode area melting for high speed additive manufacturing of metallic components. Materials & Design, 117:305-315, Mar 2017. URL: https://doi.org/10.1016/j.matdes.2016.12.095, doi:10.1016/j.matdes.2016.12.095. This article has 148 citations and is from a highest quality peer-reviewed journal.
+
+15. (caglar2024multilaserpowderbed pages 1-3): Halil Caglar, Anqi Liang, Kristian Groom, and Kamran Mumtaz. Multi-laser powder bed fusion of ti6al4v: diode area melting utilizing low-power 450 nm diode lasers. Journal of Materials Processing Technology, 325:118303, Apr 2024. URL: https://doi.org/10.1016/j.jmatprotec.2024.118303, doi:10.1016/j.jmatprotec.2024.118303. This article has 23 citations and is from a domain leading peer-reviewed journal.
+
+16. (caglar2024hybridmultilaserpowder pages 139-144): HE CAGLAR. Hybrid multi-laser powder bed fusion. Unknown journal, 2024.
+
+17. (veetil2024diodeareamelting pages 85-90): S Alayil Veetil. Diode area melting of ti6al4v: probing the multi-laser interaction and residual stress evolution. Unknown journal, 2024.
+
+18. (alsaddah2023multilaserpowderbed pages 115-120): M Alsaddah. Multi-laser powder bed fusion using 808 nm sources. Unknown journal, 2023.
+
+19. (zavalaarredondo2017laserdiodearea pages 6-7): Miguel Zavala-Arredondo, Nicholas Boone, Jon Willmott, David T.D. Childs, Pavlo Ivanov, Kristian M. Groom, and Kamran Mumtaz. Laser diode area melting for high speed additive manufacturing of metallic components. Materials & Design, 117:305-315, Mar 2017. URL: https://doi.org/10.1016/j.matdes.2016.12.095, doi:10.1016/j.matdes.2016.12.095. This article has 148 citations and is from a highest quality peer-reviewed journal.
+
+20. (bernsmann2023ontheuse pages 2-4): Jan-Simeon Ludger Bernsmann, Simon Hillebrandt, Max Rommerskirchen, Sebastian Johannes Bold, and Johannes Henrich Schleifenbaum. On the use of metal sinter powder in laser powder bed fusion processing (pbf-lb/m). Materials, Aug 2023. URL: https://doi.org/10.3390/ma16165697, doi:10.3390/ma16165697. This article has 8 citations.
+
+21. (bernsmann2023ontheuse pages 1-2): Jan-Simeon Ludger Bernsmann, Simon Hillebrandt, Max Rommerskirchen, Sebastian Johannes Bold, and Johannes Henrich Schleifenbaum. On the use of metal sinter powder in laser powder bed fusion processing (pbf-lb/m). Materials, Aug 2023. URL: https://doi.org/10.3390/ma16165697, doi:10.3390/ma16165697. This article has 8 citations.
+
+22. (wang2024improvedproductivitywith pages 8-9): Peter Wang, Gordon Robertson, Brian T. Gibson, Chris M. Fancher, Jay Reynolds, Michael Borish, Jesus R. Cruz, Phillip Chesser, Benjamin Stump, Amiee Jackson, and Eric MacDonald. Improved productivity with multilaser rotary powder bed fusion additive manufacturing. 3D Printing and Additive Manufacturing, 11:231-241, Feb 2024. URL: https://doi.org/10.1089/3dp.2022.0288, doi:10.1089/3dp.2022.0288. This article has 22 citations and is from a peer-reviewed journal.
+
+23. (wang2024improvedproductivitywith pages 1-2): Peter Wang, Gordon Robertson, Brian T. Gibson, Chris M. Fancher, Jay Reynolds, Michael Borish, Jesus R. Cruz, Phillip Chesser, Benjamin Stump, Amiee Jackson, and Eric MacDonald. Improved productivity with multilaser rotary powder bed fusion additive manufacturing. 3D Printing and Additive Manufacturing, 11:231-241, Feb 2024. URL: https://doi.org/10.1089/3dp.2022.0288, doi:10.1089/3dp.2022.0288. This article has 22 citations and is from a peer-reviewed journal.
+
+24. (wang2024improvedproductivitywith pages 4-6): Peter Wang, Gordon Robertson, Brian T. Gibson, Chris M. Fancher, Jay Reynolds, Michael Borish, Jesus R. Cruz, Phillip Chesser, Benjamin Stump, Amiee Jackson, and Eric MacDonald. Improved productivity with multilaser rotary powder bed fusion additive manufacturing. 3D Printing and Additive Manufacturing, 11:231-241, Feb 2024. URL: https://doi.org/10.1089/3dp.2022.0288, doi:10.1089/3dp.2022.0288. This article has 22 citations and is from a peer-reviewed journal.
+
+25. (wang2024improvedproductivitywith pages 2-4): Peter Wang, Gordon Robertson, Brian T. Gibson, Chris M. Fancher, Jay Reynolds, Michael Borish, Jesus R. Cruz, Phillip Chesser, Benjamin Stump, Amiee Jackson, and Eric MacDonald. Improved productivity with multilaser rotary powder bed fusion additive manufacturing. 3D Printing and Additive Manufacturing, 11:231-241, Feb 2024. URL: https://doi.org/10.1089/3dp.2022.0288, doi:10.1089/3dp.2022.0288. This article has 22 citations and is from a peer-reviewed journal.
+
+26. (wang2024improvedproductivitywith pages 9-10): Peter Wang, Gordon Robertson, Brian T. Gibson, Chris M. Fancher, Jay Reynolds, Michael Borish, Jesus R. Cruz, Phillip Chesser, Benjamin Stump, Amiee Jackson, and Eric MacDonald. Improved productivity with multilaser rotary powder bed fusion additive manufacturing. 3D Printing and Additive Manufacturing, 11:231-241, Feb 2024. URL: https://doi.org/10.1089/3dp.2022.0288, doi:10.1089/3dp.2022.0288. This article has 22 citations and is from a peer-reviewed journal.
+
+27. (zavalaarredondo2017laserdiodearea pages 4-4): Miguel Zavala-Arredondo, Nicholas Boone, Jon Willmott, David T.D. Childs, Pavlo Ivanov, Kristian M. Groom, and Kamran Mumtaz. Laser diode area melting for high speed additive manufacturing of metallic components. Materials & Design, 117:305-315, Mar 2017. URL: https://doi.org/10.1016/j.matdes.2016.12.095, doi:10.1016/j.matdes.2016.12.095. This article has 148 citations and is from a highest quality peer-reviewed journal.
+
+28. (zavalaarredondo2017laserdiodearea pages 4-6): Miguel Zavala-Arredondo, Nicholas Boone, Jon Willmott, David T.D. Childs, Pavlo Ivanov, Kristian M. Groom, and Kamran Mumtaz. Laser diode area melting for high speed additive manufacturing of metallic components. Materials & Design, 117:305-315, Mar 2017. URL: https://doi.org/10.1016/j.matdes.2016.12.095, doi:10.1016/j.matdes.2016.12.095. This article has 148 citations and is from a highest quality peer-reviewed journal.
+
+29. (caglar2024hybridmultilaserpowder pages 36-43): HE CAGLAR. Hybrid multi-laser powder bed fusion. Unknown journal, 2024.
+
+30. (veetil2024diodeareamelting pages 44-47): S Alayil Veetil. Diode area melting of ti6al4v: probing the multi-laser interaction and residual stress evolution. Unknown journal, 2024.
+
+31. (pfalz2023comparisonofdifferent pages 21-25): Tino Pfalz, Astrid Rota, Nazila Saeidnezhad, and Christoph Leyens. Comparison of different multi-laser powder bed fusion exposure strategies and their influence on the part quality of in718. The International Journal of Advanced Manufacturing Technology, 128:4469-4490, Aug 2023. URL: https://doi.org/10.1007/s00170-023-12194-3, doi:10.1007/s00170-023-12194-3. This article has 15 citations.
+
+32. (pfalz2023comparisonofdifferent pages 16-21): Tino Pfalz, Astrid Rota, Nazila Saeidnezhad, and Christoph Leyens. Comparison of different multi-laser powder bed fusion exposure strategies and their influence on the part quality of in718. The International Journal of Advanced Manufacturing Technology, 128:4469-4490, Aug 2023. URL: https://doi.org/10.1007/s00170-023-12194-3, doi:10.1007/s00170-023-12194-3. This article has 15 citations.
+
+33. (pfalz2023comparisonofdifferent pages 25-30): Tino Pfalz, Astrid Rota, Nazila Saeidnezhad, and Christoph Leyens. Comparison of different multi-laser powder bed fusion exposure strategies and their influence on the part quality of in718. The International Journal of Advanced Manufacturing Technology, 128:4469-4490, Aug 2023. URL: https://doi.org/10.1007/s00170-023-12194-3, doi:10.1007/s00170-023-12194-3. This article has 15 citations.
+
+34. (pfalz2023comparisonofdifferent pages 1-6): Tino Pfalz, Astrid Rota, Nazila Saeidnezhad, and Christoph Leyens. Comparison of different multi-laser powder bed fusion exposure strategies and their influence on the part quality of in718. The International Journal of Advanced Manufacturing Technology, 128:4469-4490, Aug 2023. URL: https://doi.org/10.1007/s00170-023-12194-3, doi:10.1007/s00170-023-12194-3. This article has 15 citations.
+
+35. (rindler2022aninvestigationof pages 88-97): JJ Rindler. An investigation of stitch zones in multi-laser powder bed fusion additive manufacturing: tying process to structure to mechanical properties. Unknown journal, 2022.
+
+36. (rindler2022aninvestigationofa pages 78-88): JJ Rindler. An investigation of stitch zones in multi-laser powder bed fusion additive manufacturing: tying process to structure to mechanical properties. Unknown journal, 2022.
+
+37. (rindler2022aninvestigationof pages 97-106): JJ Rindler. An investigation of stitch zones in multi-laser powder bed fusion additive manufacturing: tying process to structure to mechanical properties. Unknown journal, 2022.
+
+38. (rindler2022aninvestigationofa pages 97-106): JJ Rindler. An investigation of stitch zones in multi-laser powder bed fusion additive manufacturing: tying process to structure to mechanical properties. Unknown journal, 2022.
+
+39. (villa2025microstructuralcharacterizationof pages 11-16): Rodolfo Villa, Chris Billings, Zahed Siddique, and Yingtao Liu. Microstructural characterization of stitched zones in ti6al4v printed via multi-laser powder bed fusion and using three stress relief temperatures. Metallography, Microstructure, and Analysis, Feb 2025. URL: https://doi.org/10.1007/s13632-025-01177-3, doi:10.1007/s13632-025-01177-3. This article has 2 citations.
+
+40. (villa2025microstructuralcharacterizationof pages 1-2): Rodolfo Villa, Chris Billings, Zahed Siddique, and Yingtao Liu. Microstructural characterization of stitched zones in ti6al4v printed via multi-laser powder bed fusion and using three stress relief temperatures. Metallography, Microstructure, and Analysis, Feb 2025. URL: https://doi.org/10.1007/s13632-025-01177-3, doi:10.1007/s13632-025-01177-3. This article has 2 citations.
+
+41. (villa2025microstructuralcharacterizationof pages 8-11): Rodolfo Villa, Chris Billings, Zahed Siddique, and Yingtao Liu. Microstructural characterization of stitched zones in ti6al4v printed via multi-laser powder bed fusion and using three stress relief temperatures. Metallography, Microstructure, and Analysis, Feb 2025. URL: https://doi.org/10.1007/s13632-025-01177-3, doi:10.1007/s13632-025-01177-3. This article has 2 citations.
+
+42. (nagalingam2025impactofmultiplelaser pages 12-16): Arun Prasanth Nagalingam, Erkan Bugra Tureyen, Abdul Haque, Adrian Sharman, Ozgur Poyraz, Evren Yasa, and James Hughes. Impact of multiple-laser processing on the low-cycle fatigue behaviour of laser-powder bed fused alsi10mg alloy. Metals, 15:807, Jul 2025. URL: https://doi.org/10.3390/met15070807, doi:10.3390/met15070807. This article has 4 citations.
+
+43. (nagalingam2025impactofmultiplelaser pages 1-2): Arun Prasanth Nagalingam, Erkan Bugra Tureyen, Abdul Haque, Adrian Sharman, Ozgur Poyraz, Evren Yasa, and James Hughes. Impact of multiple-laser processing on the low-cycle fatigue behaviour of laser-powder bed fused alsi10mg alloy. Metals, 15:807, Jul 2025. URL: https://doi.org/10.3390/met15070807, doi:10.3390/met15070807. This article has 4 citations.
+
+44. (nagalingam2025impactofmultiplelaser pages 6-9): Arun Prasanth Nagalingam, Erkan Bugra Tureyen, Abdul Haque, Adrian Sharman, Ozgur Poyraz, Evren Yasa, and James Hughes. Impact of multiple-laser processing on the low-cycle fatigue behaviour of laser-powder bed fused alsi10mg alloy. Metals, 15:807, Jul 2025. URL: https://doi.org/10.3390/met15070807, doi:10.3390/met15070807. This article has 4 citations.
+
+45. (ragampeta2025oxidation–reductionofti6al4v pages 2-4): Bharadwaja Ragampeta, Prashansa Ragampeta, Todd Sparks, and Frank Liou. Oxidation–reduction of ti-6al-4v in direct energy deposition subject to minimum argon consumption. Applied Sciences, 15:2247, Feb 2025. URL: https://doi.org/10.3390/app15042247, doi:10.3390/app15042247. This article has 5 citations.
+
+46. (liu2026suppressingvortexand pages 4-6): Zi-Xin Liu, Zi-Xuan Chen, Wan-Jing Zhao, Jia-Jun Wu, Shi-Tong Peng, Zhengjingxuan Liao, Jia-Nan Guo, Feng-Tao Wang, Ren-Wu Jiang, and Di Wang. Suppressing vortex and residual spatters: optimization of the circulation system of meter-scale laser powder bed fusion based on spatter removal ratio. Additive Manufacturing Frontiers, pages 200404, Sep 2026. URL: https://doi.org/10.1016/j.amf.2026.200404, doi:10.1016/j.amf.2026.200404. This article has 0 citations.

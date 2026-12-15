@@ -1,0 +1,9 @@
+key,value,unit,source
+# Rotary bed (alternative C): terms that differ from the gantry and the fixed array; the rest comes from motion_budget_inputs.csv,,,
+r_outer_m,1.2,m,concept_cad.py: the annulus runs from r = 0.5 to 1.2 m
+v_table_mm_s,100,mm/s,"machines.csv (rotary8): the doser's 100 mm/s sets the fastest rim speed; lasing-limited layers turn slower"
+enc_grad_arcsec,1.0,arcsec,"HEIDENHAIN ERA 8000 steel scale tape for outer mounting: accuracy of graduation +-4.7 to +-0.9 arc seconds for diameters of 458.11 mm to 3,000 mm (brochure 'Modular Angle Encoders with Scale Drum or Scale Tape', 2022, https://www.heidenhain.us/wp-content/uploads/2022/08/PR_Modular_Angle_Encoders_Scale_Drum_Tape_ID1371806_en.pdf); +-1 arc second at about 2.4 m is an estimate between those"
+enc_mapped_um,1.0,um,estimate: residual at the rim after mapping the encoder against fiducials on the table
+runout_um,10,um,estimate: radial runout of a 2.4 m precision slewing bearing
+runout_mapped_um,2.0,um,estimate: the non-repeatable part left after mapping
+steel_cte_um_m_K,11.5,um/(m K),estimate from handbook values for steel

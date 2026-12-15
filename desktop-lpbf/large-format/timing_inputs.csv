@@ -1,0 +1,32 @@
+key,value,unit,source
+# Materials: solid density and per-laser skin volume rate (laser exposure of the skin area only; contours, supports and recoating are extra),,,
+al.rho,2.67,g/cm3,https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-60um
+al.q400,10.5,mm3/s,"EOS AlSi10Mg, M 290 (400 W), 60 um: https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-60um"
+al.t400,0.060,mm,same sheet
+al.q1k,36,mm3/s,"EOS AlSi10Mg, M 290 1 kW, 80 um, 'up to 36 mm3/s': https://www.eos.info/metal-solutions/data-sheets/aluminium/pds-eos-aluminium-alsi10mg-eos-m-290-1kw-80um"
+al.t1k,0.080,mm,same sheet
+al.vcont,800,mm/s,estimate (contour speed)
+ti.rho,4.43,g/cm3,https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ti64-eos-m-290-60um
+ti.q400,9.0,mm3/s,"EOS Ti64 Speed, M 290 (400 W), 60 um: https://www.eos.info/metal-solutions/data-sheets/titanium/pds-eos-titanium-ti64-eos-m-290-60um"
+ti.t400,0.060,mm,same sheet
+ti.q1k,16,mm3/s,estimate (1 kW at 60-80 um; about 1.8x the 400 W rate; EOS publishes no 1 kW Ti64 sheet found here)
+ti.t1k,0.080,mm,estimate
+ti.vcont,600,mm/s,estimate
+in.rho,8.19,g/cm3,https://eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf
+in.q400,4.2,mm3/s,"EOS IN718, M 290 (400 W), 40 um: https://eos.info/05-datasheet-images/Assets_MDS_Metal/EOS_NickelAlloy_IN718/Material_DataSheet_EOS_NickelAlloy_IN718_en.pdf"
+in.t400,0.040,mm,same sheet
+in.q1k,8.4,mm3/s,"estimate (2x the 400 W rate at 80 um). EOS's own M 400 (1 kW) IN718 sheet keeps 4.2 mm3/s at 40 um: https://www.eos.info/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/nickelalloy-inconel/material_datasheet_eos_nickelalloy_in718_m400_06-22_en.pdf"
+in.t1k,0.080,mm,estimate
+in.vcont,600,mm/s,estimate
+# Process overheads,,,
+eta_jump,0.85,-,"estimate: jumps, skywriting and delays on top of the skin rate"
+eta_lattice,0.5,-,estimate: lattices are jump- and contour-bound
+n_contours,2,-,estimate
+packing,0.55,-,"estimate: powder bed packing fraction, near the 0.52 apparent and 0.56 tapped density of gas-atomized AlSi10Mg (Kraner 2020 via ../powder-spreading.md); the repo DEM gives 0.10-0.24 for one thin pass and reads low"
+dose_factor,1.3,-,../doser-line.md section 1.4 (D 1.3 with a line even to 5 %)
+# Inline check,,,
+check_capture_s,0.5,s,estimate: fringe-projection or camera capture of one field (12-24 frames)
+check_compute_s,1.0,s,estimate: height map and pass/fail of one field
+check_fail_rate,0.02,-,estimate: fraction of sections that fail and are re-leveled
+# Local doser (lab powder-doser line tube),,,
+tube_g_s,0.27,g/s,"../doser-line.md section 1.5: line tube, 2 starts, 120 rpm, 133 mg/rev"
