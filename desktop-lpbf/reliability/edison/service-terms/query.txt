@@ -1,0 +1,13 @@
+We are estimating how often metal laser powder bed fusion (LPBF) machines are out of service, why, and for how long, for a public report. We already have: EOS's white paper on operational availability (at least 95 % under a Service Premium Contract, measured as VDI 3423 technical availability); Nikon SLM Solutions' 85 % uptime guarantee under a five-year service and powder contract (2024); Desktop Metal's DM Care response targets; EOS's claim that over 75 % of service tickets are resolved remotely; AMPOWER's 95 % availability for energy-sector users; and Stittgen and Schleifenbaum (2020), 98.6 % technical availability for one EOS M 290. Do not repeat these; find what else exists.
+
+Find, with citations and links:
+
+1. Published service-level terms of other metal LPBF makers: uptime or availability guarantees, response and on-site times, parts-delivery commitments, remote-diagnosis terms, preventive-maintenance intervals, and what each excludes. Makers: Renishaw, Trumpf, Colibrium Additive (GE Additive, Concept Laser), 3D Systems (DMP), Additive Industries, Farsoon, BLT, Eplus3D, Velo3D, AddUp, Xact Metal, One Click Metal, Aconity3D, Sisma, DMG Mori (Lasertec SLM), Prima Additive.
+
+2. Downtime of small-format metal LPBF machines (build plates of 150 mm or less, for example Trumpf TruPrint 1000, Xact Metal XM200, One Click Metal MPRINT, AconityMINI, Sisma MYSINT100, EOS M 100, ORLAS Creator, Concept Laser Mlab), reported by users such as universities, dental labs and jewelers: how often they stop, what fails, and how long repairs take.
+
+3. Insurer, warranty or fleet data on breakdowns of metal AM machines: claim frequency, causes, repair cost and time (for example HSB, Allianz, FM Global, Zurich, AXA XL), and service bureaus or makers that report machine utilization, uptime, warranty costs or service costs in annual reports or filings (for example Materialise, Protolabs, Sintavia, Oerlikon, Velo3D, Desktop Metal, Nano Dimension, Nikon SLM Solutions, 3D Systems).
+
+4. Any measured MTBF, MTTR, uptime, availability or OEE for metal LPBF machines in production (aerospace, medical, dental, tooling), including conference talks, theses and government reports (America Makes, NASA, DoD, NIST, Fraunhofer, MTC, TWI).
+
+For each figure give the number, the machine and setting, the definition used (who measures, what is excluded), whether it is a vendor claim, a contract term, a survey result or a measurement, and the source link. Say plainly where nothing was found.
