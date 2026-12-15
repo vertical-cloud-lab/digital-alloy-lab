@@ -255,8 +255,9 @@ replacement takes weeks: the model's 2.9 days a year for L1 is 2.4 days of waiti
 **Gas.** The filter catches the condensate. Its pressure drop rises until the flow can no longer clear the
 plume, and then the machine stops on low flow
 ([Santecchia et al. 2020](https://doi.org/10.3390/met10030341); Metal AM 2019). Aluminum, titanium and
-magnesium fines are pyrophoric, so a change needs the filter kept inert or wet and then passivated. PADT
-changed its Concept Laser Mlab's filter after every reactive-alloy build and kept filters in water
+magnesium fines are pyrophoric, so a change needs the filter kept inert or wet and then passivated. For its
+Concept Laser Mlab, PADT recommends a filter change after each build in a reactive alloy, and keeping the used
+filter in water, "even through disposal", to keep it passivated
 ([PADT 2017](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/)). EOS's
 safety guidance, as Fabbaloo reported it, calls for cleaning filters often, letting them cool first, PPE, two
 people and a sand tub ([Fabbaloo 2020](https://www.fabbaloo.com/2020/05/eos-focuses-on-metal-3d-print-safety);
