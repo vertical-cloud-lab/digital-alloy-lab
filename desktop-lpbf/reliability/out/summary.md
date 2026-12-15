@@ -163,7 +163,7 @@ Each row applies one cause's changes to FT-1 as designed (mean availability 59.4
 | Cause | Availability gain, points | Builds saved a year | Change | Cost |
 |---|---:|---:|---|---:|
 | O1 Window and cover-slide fouling | +1.7 | +7.8 | Swap the cover slide at every build turnaround (the lid is open anyway and the flow purge takes 3-5 min), from a stock of 20; trend the window-ring temperature per layer and run a focus-ladder check after any WINDOW_HOT warning. | $490–$600 |
-| L1 Laser source failure | +1.5 | +0.0 | Once the first laser is proven, buy a second used single-mode laser (200-500 W class) and test it inside its own return window. | $1,500–$4,500 |
+| L1 Laser source failure | +1.5 | +0.0 | Once the first laser is proven, buy a second used single-mode laser (200-500 W class) and test it inside its own return window. | $1,500–$5,000 |
 | O3 Galvo scanner and scan card | +1.4 | +0.0 | A second used scan head and RTC4 on the shelf with a spare XY2-100 cable and +-15 V supply; burn a grid on a witness plate every month. | $2,000 |
 | X4 First-year design faults (home-built only) | +1.3 | +0.0 | Make spares of the made parts with the first batch; keep stock and fasteners on hand; book shop time ahead. | $500–$1,500 |
 | X1 No trained operator free | +1.3 | +0.0 | Train three operators; written procedures; checklists built into ftctl's arming sequence. | $0 |

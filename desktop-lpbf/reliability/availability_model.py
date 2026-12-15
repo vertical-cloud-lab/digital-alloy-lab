@@ -338,11 +338,10 @@ def plot(res, means, order, causes):
     col = "#257de0"
     fig, ax = plt.subplots(figsize=(10, 5.0))
     refs = [(95, "EOS commitment,\npremium contract: 95 %", "left"),
-            (85, "Nikon SLM guarantee,\nservice contract: 85 %", "right"),
-            (62, "Cost-model\nassumption: 62 %", "center")]
+            (85, "Nikon SLM guarantee,\nservice contract: 85 %", "right")]
     for x, lab, ha in refs:
         ax.plot([x, x], [-0.6, len(rows) - 0.4], color=ink2, linewidth=1.2, linestyle=(0, (6, 4)), zorder=1)
-        ax.text(x + {"left": -0.6, "right": 0.6, "center": 0}[ha], len(rows) - 0.3, lab, va="bottom", ha=ha,
+        ax.text(x + {"left": -0.6, "right": 0.6}[ha], len(rows) - 0.3, lab, va="bottom", ha=ha,
                 fontsize=7.5, color=ink2, linespacing=1.1)
     for i, (a, lab, maker) in enumerate(rows[::-1]):
         p10, p50, p90 = (100 * q(a, p) for p in (10, 50, 90))

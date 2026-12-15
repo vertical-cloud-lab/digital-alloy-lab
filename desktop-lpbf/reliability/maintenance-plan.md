@@ -77,8 +77,9 @@ settle:
 - **Bag-out under argon:** the element leaves its housing into a bag or sealed can without being opened
   in air (the design plans this; US20230150204A1 uses sealed canisters under argon).
 - **Passivation or disposal:** slow, controlled oxidation, or immersion. Water on aluminum gives off
-  hydrogen. In the 2023 Shanghai LPBF explosion, water on aluminum filter residue was followed by a second
-  blast ([Dust Safety Science](https://dustsafetyscience.com/?p=16940)). EP2992942B1 floods its filter with
+  hydrogen. In 2023, at an LPBF machine maker in Shanghai, water sprayed on aluminum dust in a dust-collector
+  filter made hydrogen, and water poured on the hot filter set off a second deflagration; two people died
+  ([Dust Safety Science](https://dustsafetyscience.com/?p=16940)). EP2992942B1 floods its filter with
   water, so the procedure must vent the hydrogen. Pick the method with EHS and the waste contractor.
 - **Bonding and grounding** of the housing, the bag or can, and the person.
 
@@ -125,7 +126,7 @@ filter waste.
 
 ## One-time changes that are not spares
 
-These are in `causes.csv` with the spares. With them, all the changes come to $9,000-24,500.
+These are in `causes.csv` with the spares. With them, all the changes come to $9,000-25,000.
 
 | Change | Cost | Causes |
 |---|---:|---|
