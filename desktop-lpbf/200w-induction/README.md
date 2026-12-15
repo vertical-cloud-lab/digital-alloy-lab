@@ -1517,7 +1517,7 @@ third refused:
 |---|---|---|
 | [`ua-al-powder-yield`](edison/ua-al-powder-yield/answer.md) | Aluminum powder from ultrasonic atomizers: yields, size distributions, sonotrode and crucible materials, and LPBF with that powder | rePOWDER |
 | [`atomizer-melt-casting`](edison/atomizer-melt-casting/answer.md) | Using an ultrasonic atomizer's induction module to cast, pour or catch unatomized melt; risks to crucible, nozzle and sonotrode; contamination between alloys | rePOWDER |
-| [`mini-powder-bed`](edison/mini-powder-bed/NOT_RUN.md) | Screening with grams of powder in small beds | refused: `402 Payment Required` at both tiers, and again on retries at 20:03 and 20:52 |
+| [`mini-powder-bed`](edison/mini-powder-bed/NOT_RUN.md) | Screening with grams of powder in small beds | refused: `402 Payment Required` at both tiers, and again on retries at 20:03, 20:52 and 22:09 |
 | [`lsr-surrogate`](edison/lsr-surrogate/answer.md) | Laser surface remelting of cast Al as an LPBF screen, and how well it predicted LPBF | first |
 | [`preheat-induction`](edison/preheat-induction/answer.md) | What preheat does for Al LPBF, induction-heated systems, LPBF of Al at 200 W or less | first |
 | [`preplaced-thin-layers`](edison/preplaced-thin-layers/answer.md) | Pre-placed powder layers and single- and few-layer pads | first |
@@ -1618,7 +1618,7 @@ for.
 - **The lab's aluminum yield is unknown,** since no aluminum run has been weighed. Whether the O₂ readings were a leak
   or the sensor is still the lab's open question (§2.2).
 - **The third Edison query wasn't run.** Small-quantity powder-bed screening was refused with `402 Payment Required`
-  at 18:54 UTC, and again at 20:03 and 20:52. That topic rests on manual searches.
+  at 18:54 UTC, and again at 20:03, 20:52 and 22:09. That topic rests on manual searches.
 - **Papers not read in full:**
   - Ukabhai 2025 (abstract only; captcha) and Medapati 2026 (abstract only);
   - Jedynak 2024, the AMAZEMET-authored CuSn8 study, and Khajeh 2011 (as Edison extracted them);
