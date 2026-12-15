@@ -265,7 +265,8 @@ def orifice_g_s(d_mm, dp_bar, rho=RHO_LIQ * 1000.0, cd=CD):
 
 
 def pour_rates():
-    out = dict(check=dict(al_0p5mm_0p19bar_g_s=round(orifice_g_s(0.5, 0.19), 2), measured_oct21_g_s=1.0,
+    # Oct 21: 169 g poured in at most 3.5 min, so at least 0.8 g/s.
+    out = dict(check=dict(al_0p5mm_0p19bar_g_s=round(orifice_g_s(0.5, 0.19), 2), measured_oct21_g_s_at_least=0.8,
                           bronze_0p5mm_1p48bar_g_s=round(orifice_g_s(0.5, 1.48, rho=RHO_BRONZE_LIQ), 2),
                           measured_oct27_g_s=5.1))
     rows = []

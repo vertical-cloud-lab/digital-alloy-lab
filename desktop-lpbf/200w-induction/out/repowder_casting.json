@@ -333,7 +333,7 @@
  "pour_rates": {
   "check": {
    "al_0p5mm_0p19bar_g_s": 1.12,
-   "measured_oct21_g_s": 1.0,
+   "measured_oct21_g_s_at_least": 0.8,
    "bronze_0p5mm_1p48bar_g_s": 5.55,
    "measured_oct27_g_s": 5.1
   },
