@@ -24,8 +24,8 @@
   "heard": "Design-K expects about $34,000,  with a 65 to 88% chance of fitting.  It uses a refurbished 200-watt IPG laser  that needs a water chiller, and its cellar takes returns.  200 watts builds more slowly than 300,  but if this laser arrives dead, we lose time, not money."
  },
  "designC": {
-  "ratio": 0.797,
-  "heard": "Design C builds both beds, 40 millimeter coupons first,  then the T3 bed with three E8 bars.  It expects about $37,000,  and its chance of fitting is under one in four.  With no sales tax at all, it's still about $36,000.  It gets to about 34,500,  only if the lab also frees up a workbench and a computer.  It's chiller, it's larger window,  and its second bed can't go."
+  "ratio": 0.774,
+  "heard": "Design C builds both beds, 40 millimeter coupons first,  then the T3 bed with three E8 bars.  It expects about $37,000,  and its chance of fitting is under one in four.  With no sales tax at all, it's still about $36,000.  It gets to about 34,500,  only if the lab also frees up a workbench and a computer.  It's chiller, it's larger window,  and it's 40 millimeter stage can't go."
  },
  "lasers": {
   "ratio": 0.724,
@@ -56,8 +56,8 @@
   "heard": "Five things the lab already owns count at $0,  and three of them need a check first.  The explosion proof vacuum saves about $3,000,  but only if its nameplate shows Class 2, Division 1,  Group E, and the maker approves aluminum alloy powder  in writing.  Each operator needs a fit test on the respirators,  and the spare argon regulator needs the right fitting  and range.  If one check fails, B rises to about $38,500."
  },
  "makebuy": {
-  "ratio": 0.774,
-  "heard": "Most made pieces are cut at BYU, so only their stock counts.  For design C, students make nine on the prototyping labs manual  mill and lathe, and the lab's assistants cut nine on its CNC.  Three go outside because no BYU shop homes or labs.  The window seat, the 40 millimeter well block,  and the rod seal gland.  27 flat pieces go to laser cutters for about $1,000,  and building the recoder and piston stages  at BYU instead of buying them saves about $4,500."
+  "ratio": 0.809,
+  "heard": "Most made pieces are cut at BYU, so only their stock counts.  For design C, students make nine on the prototyping lab's manual mill and lathe,  and the lab's assistants cut nine on its CNC.  Three go outside because no BYU shop does honing or lapping,  the window seat, the 40 millimeter well block, and the rod seal gland.  27 flat pieces go to laser cutters for about $1,000,  and building the recoder and piston stages at BYU instead of buying them  saves about $4,500."
  },
  "q4": {
   "ratio": 0.96,
@@ -72,16 +72,16 @@
   "heard": "Question 5. What do you think would go wrong first in design K?"
  },
  "printable": {
-  "ratio": 0.793,
-  "heard": "We looked again at printing parts for inside the box  on the lab's bamboo H2D.  It reaches 350 degrees at the nozzle and 65 in its chamber.  That covers polycarbonate and the PP and PPS grades,  though bamboo's PP-S carbon fiber  would like a warmer chamber.  The PEI, P-E-K-K and PPSU grades,  we found each want a hotter nozzle or a much hotter chamber,  and we found no report of anyone printing them  on an H2D.  One glass-filled PPS, once annealed,  holds a light load past 200 degrees,  so it's on our list of test coupons."
+  "ratio": 0.774,
+  "heard": "We looked again at printing parts for inside the box  on the lab's Bamboo H2D.  It reaches 350 degrees at the nozzle and 65 in its chamber.  That covers polycarbonate and the PP and PPS grades,  though Bamboo's PP-S carbon fiber  would like a warmer chamber.  The PEI, PEKK, and PPSU grades,  we found one a hotter nozzle or a much hotter chamber.  At best, a couple sit right at its limits,  and we found no report of anyone printing them on an H2D.  One glass-filled PPS, once annealed,  holds a light load past 200 degrees,  so it's on our list of test coupons."
  },
  "printed": {
-  "ratio": 0.85,
-  "heard": "In our simulation, a black PPS carbon fiber recoder arm  parked beside the bed averages about 100 degrees,  right at its glass transition.  Wrapped in aluminum tape or painted white,  it stays near 60 until soot darkens it."
+  "ratio": 0.86,
+  "heard": "In our simulation, a black PPS carbon fiber recoder arm  parked beside the bed averages about 100 degrees,  right at its glass transition.  Wrapped in aluminum tape or painted white,  it stays near 60, until fumes from the melt darken it."
  },
  "printed2": {
-  "ratio": 0.885,
-  "heard": "But even when it's cool, the printed arm  lets the blade move 13 times as far as aluminum does,  so the recoder stays metal.  None of the 62 made pieces changes.  The ones a reflective skin helps our laser cut  or bent sheet that costs $1 to $23 each,  so printing them saves nothing.  We'd rather spend a few hundred dollars  on test coupons first, for creep, shrinkage,  when a kneeled, mass loss, and whether the carbon fiber  carries static away."
+  "ratio": 0.891,
+  "heard": "But even when it's cool, the printed arm  lets the blade move 13 times as far as aluminum does,  so the recoder stays metal.  None of the 62 made pieces changes.  The pieces where scattered light was the main worry  are mostly laser cut or bent sheet at $1 to $23 each,  so printing them would save almost nothing.  We'd rather spend a few hundred dollars  on test coupons first, for creep, shrinkage  when a kneeled, mass loss, and whether the carbon fiber  carry static away."
  },
  "q6": {
   "ratio": 0.721,
