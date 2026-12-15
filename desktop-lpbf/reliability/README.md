@@ -101,8 +101,8 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 | Operational availability ≥ 95 % (EOS's example: an EOS M 290) | VDI 3423 technical availability of the core machine: 100 - A_T, with A_T = TT / (TB - TW), TT the technical downtime, TB the planned occupied time, TW planned maintenance | A production environment; a Service Premium Contract; an on-site or resident technician; repairs only by EOS; parts logistics ≤ 48 h; staff trained by EOS. Not counted: peripherals, cleaning and maintenance by the user, the customer's own repairs, handling and programming shortcomings, late reporting, extra set-up after an interruption, builds of poor quality. TT starts when EOS receives the fault report in working hours | [EOS white paper, status 09/2021](https://www.eos.info/04_consulting_service_software/service/_pdf-service/eos_service_whitepaper_operational-availability_en.pdf) |
 | Uptime ≥ 85 % guaranteed; > 90 % claimed for the installed base | uptime | SLM 280, 280 PS, 500 and NXG under a five-year service and powder contract | [Engineering.com, 2024-11-18](https://www.engineering.com/nikon-slm-solutions-introduces-new-plan-for-new-and-existing-machines/) |
 | 95 % availability, 75-80 % utilization | energy-sector customers, from a consultancy's report | not stated | AMPOWER 2025, via [3D Printing Industry](https://3dprintingindustry.com/news/2025-ampower-report-launched-exclusive-insights-and-discount-code-237388/) |
-| 98.6 % technical availability | one EOS M 290, the capacity in a production-logistics model; not a utilization (Edison's reading of the paper) | | [Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006) |
-| 0.667 productive hours per working hour, over 330 days and 186 builds | throughput of the same EOS M 290 at GKN Additive, from the machine's logs; not availability | the authors place the machine in the "underload area" of its operating curve, where output is lost for want of queued work | [Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006), via [Edison](edison/service-terms/answer.md) |
+| 98.6 % technical availability | one EOS M 290 at GKN Additive, the capacity in a production-logistics model, taken from the machine's documentation; not a utilization, and no period or exclusions given (Edison's reading of the paper) | | [Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006) |
+| 0.667 productive hours per working hour, over 330 days and 186 builds | throughput of the same machine, from its logs; not availability | the authors place the machine in the "underload area" of its operating curve, where output is lost for want of queued work | [Stittgen & Schleifenbaum 2020](https://doi.org/10.1016/j.procir.2020.06.006), via [Edison](edison/service-terms/answer.md) |
 | One or two major maintenance procedures a year; EBM machines about 50 % more downtime and preventive maintenance than laser machines | maintenance and extended-warranty agreements at medical-implant makers and university groups | a survey of three firms and three university groups; no absolute downtime | [Martinez-Marquez et al. 2020](https://doi.org/10.1002/eng2.12113), via [Edison](edison/service-terms/answer.md) |
 | Parts for periodic maintenance out of stock in 50 % of cases | Additive Industries' MetalFAB field service | a 2023 TU/e master's thesis at the maker; the downtime that followed wasn't measured | via [Edison](edison/service-terms/answer.md) |
 | Over 75 % of service tickets resolved without a visit | EOS service; mechanical repairs and part swaps still need a technician on site | vendor claim | [EOS, 2026](https://www.eos.info/content/blog/2026/the-power-of-remote-support-in-am) |
@@ -418,19 +418,19 @@ the program left, until Auburn placed a graduate student with each
 
 ### 2.2 Why the waiting dominates
 
-The maker's service model creates the waits that its availability figure leaves out. A university machine on
-a standard contract reports a fault, waits for remote diagnosis, waits for an engineer's visit, and often waits
+The maker's service model creates the waits that its availability figure leaves out. A university machine on a
+standard contract reports a fault, waits for remote diagnosis, waits for an engineer's visit, and often waits
 again for a part. EOS's own conditions for 95 % are exactly what removes those waits: a technician on site or
 resident, parts within 48 h, staff trained by EOS. In the model, a premium contract cuts the waiting from 62
-working days a year to 29 without changing any machine's failure rate. The rest of the gap to the maker's figure is
-definitions: the filter, cleaning, operators and peripherals don't count against the maker.
+working days a year to 29 without changing any machine's failure rate. The rest of the gap to the maker's
+figure is definitions: the filter, cleaning, operators and peripherals don't count against the maker.
 
-Makers' engineers count the wait when they work it out for themselves. A TU/e thesis that set up the first
-maintenance program for Additive Industries' MetalFAB1 (2016) defines availability as
-A = MTTF / (MTTF + MTTS + MTTR), where MTTS, the mean time to support, runs from the fault report to the start of
-the repair, and it names waits for parts and technicians as causes of downtime alongside failed components. A
-later thesis there (2023) found the parts needed at periodic-maintenance visits out of stock in half of the
-cases ([`service-terms/`](edison/service-terms/answer.md)).
+A maker's own maintenance planning counts the wait. A TU/e master's thesis that set up the first maintenance
+program for Additive Industries' MetalFAB1 (2016) defines availability as A = MTTF / (MTTF + MTTS + MTTR),
+where MTTS, the mean time to support, runs from the fault report to the start of the repair, and it names
+waits for parts and technicians as causes of downtime alongside failed components. A later thesis there (2023)
+found the parts needed at periodic-maintenance visits out of stock in half of the cases
+([`service-terms/`](edison/service-terms/answer.md)).
 
 ## 3. What it means for FT-1
 
