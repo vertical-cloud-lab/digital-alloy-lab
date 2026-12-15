@@ -13,7 +13,7 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 |---|---|
 | `README.md` | this answer |
 | [`causes.csv`](causes.csv) | 27 causes, one per row: what fails and why, how often, the time to fix it, who fixes it, sources, FT-1's exposure, what FT-1 does now, the change and its cost |
-| [`facilities.csv`](facilities.csv) | 73 equipment and status pages from 53 universities and labs, checked 2026-12-15; 64 could be read |
+| [`facilities.csv`](facilities.csv) | 73 equipment and status pages from 53 universities and labs, checked 2026-12-15; 65 could be read |
 | [`anecdotes.csv`](anecdotes.csv) | 38 first-hand reports: outages, failed builds, fires, lab-built machines' design faults, and makers that failed or ended support |
 | [`availability_model.py`](availability_model.py), [`model-inputs.csv`](model-inputs.csv) | the availability model and its inputs |
 | [`out/`](out/summary.md) | the model's results: `summary.md`, `downtime_by_cause.csv`, `changes_ranked.csv` |
@@ -53,7 +53,7 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    often by curling into the recoater. On top of those, in the model, machine faults alone scrap about 18
    builds per 250 days of running.
 5. **University web pages can't measure this.** We found 73 equipment pages at 53 institutions and could read
-   64 of them. Of those 64, 54 show no status, and the one live status page (Michigan Tech) says the machine
+   65 of them. Of those 65, 55 show no status, and the one live status page (Michigan Tech) says the machine
    is up. What is visible comes from news items, student reports, an equipment page and a rate sheet:
    - Northern Arizona: a donated Concept Laser Mlab whose plate alignment and condensate leak "were never
      resolved";
@@ -197,18 +197,19 @@ designed and 24 with the changes. FT-1's builds are short, so each one lost cost
 [`facilities.csv`](facilities.csv) holds 73 pages from 53 universities and labs in nine countries (43 pages in
 the US, 11 in the UK, 8 in Germany) for 14 LPBF makers (EOS 17 pages, Aconity 9, Renishaw 8, 3D Systems 7,
 Nikon SLM 6, Trumpf 5, Concept Laser or GE 5, and others). A sub-agent read the pages on 2026-12-15; the Pitt,
-York College and Georgia Tech rows were rechecked by hand, and the others are as it read them. Eight pages
-blocked the runner and are known only from search-result snippets. Princeton's record sits behind a bot check,
-so its row comes from the thesis abstract.
+York College, Georgia Tech and Sydney rows were rechecked by hand, and the others are as it read them. Seven
+rows are known only from search-result snippets: five sit behind bot checks that the lab's network met too
+(Cardiff, Empa's two machines, Deakin, Argonne), and two pages now return 404 (Birmingham, A*STAR).
+Princeton's record sits behind a bot check, so its row comes from the thesis abstract.
 
 | What the page shows | Pages |
 |---|---:|
-| No status at all | 54 |
+| No status at all | 55 |
 | Up (a live status, two hand-edited "In Service" fields, one asset record last updated in 2019) | 4 |
 | Limited (a machine still in testing, a holiday closure, and one bound-metal printer's note on long queues, kept for contrast) | 3 |
 | Under maintenance, or just back from it | 2 |
 | Down (one of them Princeton's, from the abstract) | 2 |
-| Could not be read: known only from a search snippet | 8 |
+| Could not be read: known only from a search snippet | 7 |
 
 The pages that do say something:
 
@@ -234,7 +235,7 @@ The pages that do say something:
   ([page](https://www.engineering.pitt.edu/amrl/)).
 
 **How representative is it?** For uptime, not at all. The pages are equipment descriptions, not status boards:
-54 of the 64 we could read say nothing about status, and the few fields that do are edited by hand and undated
+55 of the 65 we could read say nothing about status, and the few fields that do are edited by hand and undated
 or years stale. A machine that is down for good tends to lose its page, so the sample leans toward machines
 that work, at well-funded US and UK facilities. No public booking system (iLab, FOM, PPMS, NEMO) or
 national-lab status page turned up. Every piece of downtime evidence above comes from news items, student
@@ -842,8 +843,8 @@ answer, reference list and full trajectory:
 
 - Availability figures from makers, a consultancy, a production-logistics paper and cost models, with each
   one's definition and conditions (§1.1-1.2); failed builds kept apart (§1.3).
-- A sample of 73 equipment pages from 53 universities and labs ([`facilities.csv`](facilities.csv)), 64 of them
-  read, with what each shows and how representative it is (§1.4).
+- A sample of 73 equipment pages from 53 universities and labs ([`facilities.csv`](facilities.csv)), 65 of
+  them read, with what each shows and how representative it is (§1.4).
 - 27 causes with mechanisms, evidence, times to fix and who fixes them ([`causes.csv`](causes.csv)), ranked by
   modeled downtime (§2).
 - Each cause against FT-1's design, with a change and its cost (§3.1), and what the makers changed (§3.5).
@@ -892,9 +893,10 @@ answer, reference list and full trajectory:
   threads, two Additive Manufacturing Media articles, The Plainsman and a CTE article. The rest showed a bot
   check, a 403 or a maintenance page, and we stopped there: a TU/e thesis on condition-based maintenance at an
   AM company, two Australian equipment pages, a DoD Inspector General report, an Air Force thesis, and three
-  papers cited here through Edison (at APS, Wiley and Springer). Other pages that blocked the runner are
-  listed as blocked in `facilities.csv`. Edison's fifth review later found a TU/e thesis on condition-based
-  maintenance at Additive Industries, but by its own statement its numbers are fictitious, for
+  papers cited here through Edison (at APS, Wiley and Springer). Later, four facility pages (Cardiff, Empa,
+  Argonne, and Deakin's again) went through the tunnel and all showed bot checks; they and the other pages
+  that blocked the runner are marked in `facilities.csv`. Edison's fifth review later found a TU/e thesis on
+  condition-based maintenance at Additive Industries, but by its own statement its numbers are fictitious, for
   confidentiality.
 - **No change made to FT-1's design files.** The changes are proposals in `causes.csv`, for Sterling to
   accept or reject.
