@@ -12,14 +12,17 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 
 ## 1. The short answer
 
-- **Sterling is right about LPBF at the plan's 30 µm layers.** At 200 W with the 76 µm spot and 30 µm layers on a 25
-  °C plate, the model finds a process window for only four of the eight alloys it covers (AlSi10Mg, 7075, 2024 and
+- **Sterling is right that 200 W leaves too little margin for LPBF.** The model keeps a margin against lack of fusion
+  that covers an absorptivity as low as 0.12–0.13 where 0.20 is assumed. With it, 200 W with the 76 µm spot and 30 µm
+  layers on a 25 °C plate opens a process window for only four of the eight alloys it covers (AlSi10Mg, 7075, 2024 and
   Al-Mg), and only AlSi10Mg's reaches 50 mm²/s. A 200 °C plate opens all eight, but pure Al, Al-Fe and Al-Ce stay
-  thin, and they close again if the powder absorbs 15 % instead of 20 %. That is with all 200 W at the surface:
-  through the fast-track optics as drawn, about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg.
-  Thinner, 20 µm layers win much of it back in the model: at 174 W they open six alloys on a 25 °C plate and all eight
-  on a 200 °C plate at A = 0.20 (six at 0.15). But a hand-spread layer varies by ±10–20 µm, as much as the layer
-  itself, so they need FT-1's recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)).
+  thin, and they close again if the powder absorbs 15 % instead of 20 %. Through the fast-track optics as drawn only
+  about 174 W arrives, and then a 25 °C plate opens only AlSi10Mg and Al-Mg. Without the margin, 200 W opens all eight
+  on a 25 °C plate (174 W opens seven), and that edge is where a 200 W Concept Laser M1 made 99 % dense AlSi10Mg
+  (Kempen 2011). So 200 W prints these alloys only by spending the margin that a new composition's unknown
+  absorptivity needs. Thinner, 20 µm layers win much of it back (at 174 W, six alloys on a 25 °C plate and all eight
+  on a 200 °C plate), but a hand-spread layer varies by ±10–20 µm, as much as the layer itself, so they need FT-1's
+  recoater rather than FT-0's spreader bar (estimate; [§3.2](#32-lpbf-windows-at-200-w)).
 - **But the 400 W laser the fast-track plan was drawn around is still for sale, at the 200 W unit's price.** L1 (IPG
   YLR-400-SM-EOS) ended on eBay on 2026-12-06, and the plan moved to the 200 W L1b (#348). OCO Industrial's own store
   still listed the same unit at about $2,000, "1 in stock · ready to ship", on 2026-12-11
@@ -51,8 +54,8 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
   BYU's technology transfer office about it before the screen feeds the atomizer
   ([§5.1](#51-rank-1-cast-and-lase-screen-issue-options-1-4-and-5)). A first round could run before the station exists
   on the University of Utah's 400 W Aconity MIDI, where the lab already plans LPBF work with Utah collaborators.
-  Buttons skip its 1 kg powder fill, if the group will lase them
-  ([§5.6](#56-options-set-aside-and-an-outside-machine)).
+  Buttons skip its 1 kg powder fill, if the group will lase them. BYU's own Concept Laser M2, which runs aluminum, is
+  nearer still, if its lab agrees ([§5.6](#56-options-set-aside-and-an-outside-machine)).
 - **Induction preheat under the laser would work, but a resistive hot block is simpler.** The generator could put
   1.9–2.5 kW into a 50 mm plate, and holding 400 °C takes 33–35 W, or 23–25 W on average under the laser plan
   (models). A $740–1,500 resistive hot block does the same job below 500 °C, with no coil to design (a simple 4-turn
@@ -223,6 +226,18 @@ capped at Ke ≤ 12. "closed" means no speed and hatch pass every rule
 - **So at 30 µm layers, 200 W can print AlSi10Mg, and other alloys only on a hot plate with a well-known
   absorptivity.** For new compositions, absorptivity is the unknown, and at 30 µm 200 W leaves no margin for it.
   Layers of 20 µm leave some, if a recoater lays them evenly (next bullet).
+- **The margin is what 200 W lacks.** The windows keep Tang's lack-of-fusion sum at 0.45 rather than 1, so a set
+  chosen at A = 0.20 still fuses if the powder absorbs as little as 0.12–0.13 (the four alloys open at 200 W on a 25
+  °C plate). Spend that margin and 200 W at 30 µm opens all eight alloys on a 25 °C plate at A = 0.20 (30–126 mm²/s;
+  six at 0.15), and the 174 W the optics deliver opens seven ([`out/windows_margins.csv`](out/windows_margins.csv);
+  `python models/meltpool_200w.py margins`). Published practice sits at that edge. Kempen et al. made 99 % dense
+  AlSi10Mg on a 200 W Concept Laser M1 with 30 µm layers and a beam about 99 µm across at 1/e² (150 µm at 99 % of the
+  power), at 1.2–1.4 m/s and a 105 µm hatch, 126–147 mm²/s
+  ([SFF 2011](https://utw10945.utweb.utexas.edu/Manuscripts/2011/2011-37-Kempen.pdf)). This model puts those sets at
+  Tang sums of 1.01 and 1.11, and its own best AlSi10Mg set with no margin comes to 126 mm²/s
+  ([`out/kempen_check.json`](out/kempen_check.json)). Kempen's track width is one of the 15 the model's absorptivity
+  was fitted to, so this is a consistency check, not an independent test. So 200 W does print these alloys, but only
+  by spending the margin that a new composition's unknown absorptivity needs.
 - **Optics losses make it thinner still, and thinner layers win much of it back.** The windows above take all 200 W to
   the surface, as the fast-track configuration runs do. Through the fast-track optics as drawn, 0.870 of the laser's
   power reaches the powder (mirrors, f-theta lens, window and an uncoated cover slide;
@@ -770,7 +785,8 @@ wins.
 
 ### 5.6 Options set aside, and an outside machine
 
-- **LPBF of new compositions at 200 W on a 25 °C plate:** the windows are closed or thin (§3.2).
+- **LPBF of new compositions at 200 W on a 25 °C plate:** with the model's margin the windows are closed or thin, and
+  without it there is no room for a new composition's unknown absorptivity (§3.2).
 - **Blends of elemental powders meant to alloy in a single layer:** one pass mixes them less than a build would, and
   Ni, Zr and Ti stayed in lumps even in builds. Si and Cu blends are worth a try (§5.3).
 - **Lasing buttons on someone else's LPBF machine.** The nearest open-architecture machine found is the University of
@@ -791,6 +807,12 @@ wins.
   nothing has to be built (estimate). **Safety:** Utah's machine, enclosure and rules; the lab sends only solid
   buttons. **Reuses:** the cast buttons, the Kou index and calibration series (§6), and the 400 W window model
   (`python models/meltpool_200w.py compare400`) for picking its parameters.
+- **BYU's own Concept Laser M2.** BYU's metal-AM lab runs aluminum on a Concept Laser M2
+  ([`safety.md`](../safety.md)), and the fast-track plan already means to ask it about a reduced-build-volume insert
+  ([`fast-track/README.md`](../fast-track/README.md), route G). The same conversation could ask whether it would lase
+  cast buttons set on its build plate, as Pourkhorshid et al. did on an SLM 125 (§5.1). It is a closed commercial
+  machine, so it would give its own parameters on the lab's buttons, without the station's control or in-situ data.
+  Its laser power and the lab's rules weren't checked.
 
 ## 6. One-page plan for the best option: the cast-and-lase screen
 
@@ -862,7 +884,7 @@ graphite cups (estimate).
 
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
-| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W); `trapp_onset.json` (`trapp` mode); `windows_delivered.csv` (`delivered` mode, the compare400 search at the power the optics deliver) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1) |
+| [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W); `trapp_onset.json` (`trapp` mode); `windows_delivered.csv` (`delivered` mode, the compare400 search at the power the optics deliver); `windows_margins.csv` and `kempen_check.json` (`margins` mode: the windows with and without the margin, and Kempen 2011's 200 W sets) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit (§3.2) |
 | [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a BN-washed graphite cup or an alumina crucible in a graphite cup, at 30, 45 and 60 kHz; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
 | [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze, cool-down and evaporation for the two new cups (the furnace's own holds about 2 g); whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
@@ -872,10 +894,10 @@ graphite cups (estimate).
 | [`models/plots.py`](models/plots.py) | The six figures | `img/*.png` | Viewed; palette from the dataviz rules (three-slot set validated, with direct labels for the contrast warning) |
 
 Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib: `python models/meltpool_200w.py` (about 90
-s cold), and its `compare400` (about 15 s), `delivered` (about 15 s) and `trapp` (1 s) modes, `python
-models/induction_em.py` (about 30 s), `python models/plate_thermal.py` (about 4 min), `python models/fd_check.py`
-(about 7 min) and `python models/fd_check.py sections` (40 s), `python models/furnace_casting.py`, `python
-models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`.
+s cold), and its `compare400` (about 15 s), `delivered` (about 15 s), `margins` (about 16 s) and `trapp` (1 s) modes,
+`python models/induction_em.py` (about 30 s), `python models/plate_thermal.py` (about 4 min), `python
+models/fd_check.py` (about 7 min) and `python models/fd_check.py sections` (40 s), `python models/furnace_casting.py`,
+`python models/costs.py`, `python models/kou_index.py`, then `python models/plots.py`.
 
 ## 8. Literature
 
@@ -907,10 +929,11 @@ slips in this README: Del Guercio's beam was pulsed, which Edison had right, and
 from blended powder, not full parts. Two were Edison's: Bogdanova's tracks were on bare plates, not under powder, and
 Boley's powder values came from calorimetry at 970 nm, not reflectometry at 1070 nm. A manual search added Ge 2026,
 read in its arXiv version, and Guo 2026, read in its abstract (the open copy's server refused connections), and found
-US patent 12,422,424 B1, read in the USPTO's copy. Hyer 2021 was checked against its abstract. The first casting
-review's range for Mg and Zn losses under argon had no source. The third round looked for measurements at this scale,
-found none, and extrapolated much smaller losses, which §4 now uses. Where two runs disagreed (which Al–Si binaries
-Hyer printed and cracked), the paper's abstract and Edison's extracted text decided it.
+US patent 12,422,424 B1, read in the USPTO's copy. Kempen 2011, the 200 W AlSi10Mg result the repo already cited, was
+read in its SFF proceedings copy for §3.2's margin check. Hyer 2021 was checked against its abstract. The first
+casting review's range for Mg and Zn losses under argon had no source. The third round looked for measurements at this
+scale, found none, and extrapolated much smaller losses, which §4 now uses. Where two runs disagreed (which Al–Si
+binaries Hyer printed and cracked), the paper's abstract and Edison's extracted text decided it.
 
 ## 9. Done and not done
 
@@ -950,6 +973,9 @@ Hyer printed and cracked), the paper's abstract and Edison's extracted text deci
   with a figure).
 - A 400 W open-architecture LPBF machine with induction preheat that the lab already plans to use, at the University
   of Utah, as a way to lase buttons before the station exists (§5.6).
+- A margin check: the 200 W windows are thin because the model keeps a margin against lack of fusion. Without it, 200
+  W opens all eight alloys on a 25 °C plate, at the edge where Kempen 2011 made 99 % dense AlSi10Mg on a 200 W machine
+  (§3.2).
 - A throughput estimate for the screen, about two compositions a week for a half-time student, from the furnace's own
   anneal logs (pump-downs of 7 min to 2.7 h before a backfill) and the casting model (§6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).

@@ -24,6 +24,10 @@ With the argument delivered, writes out/windows_delivered.csv instead: the compa
 reaches the powder through the fast-track optics (0.870 as drawn, 0.927 with a V-coated slide; the T_STACK
 products in desktop-lpbf/pareto/process/process_pareto.py). Everything else here takes the laser's power at
 the surface, as the fast-track configuration runs do.
+With the argument margins, writes out/windows_margins.csv and out/kempen_check.json instead: the 30 um window
+search with Tang's sum capped at 0.45 (the repo's margin), 0.7 and 1.0 (Tang's own limit); the absorptivity at
+which a set chosen at A = 0.20 reaches Tang's limit; and Kempen et al. 2011's 99 % dense AlSi10Mg sets on a
+200 W Concept Laser M1 run through the same model.
 """
 from __future__ import annotations
 
@@ -271,11 +275,78 @@ def delivered_windows():
     return rows
 
 
+# Kempen et al. 2011 (SFF, https://utw10945.utweb.utexas.edu/Manuscripts/2011/2011-37-Kempen.pdf): a 200 W fiber laser
+# on a Concept Laser M1, beam about 150 um across at 99 % of the power, 30 um layers (4.4 mm3/s at 1.4 m/s and 105 um),
+# 99 % dense AlSi10Mg at 200 W and 1.2-1.4 m/s with a 105 um hatch; no plate heating is mentioned, so 25 C is taken.
+KEMPEN_D99_UM = 150.0
+KEMPEN_D_E2_UM = KEMPEN_D99_UM / math.sqrt(math.log(100.0) / 2.0)   # a Gaussian holds 99 % within 1.517 w
+
+
+def margins():
+    """How much of the 200 W answer is the margin. Run: python models/meltpool_200w.py margins"""
+    rows = []
+    for P in (200.0, round(200.0 * T_AS_DRAWN, 1)):
+        for T0 in (25.0, 200.0):
+            for A in (AL.A_POWDER, 0.15):
+                for tang_max in (M.TANG_MARGIN, 0.7, 1.0):
+                    for name, mat in AL.ALLOYS.items():
+                        if not safe_preheat(mat, T0):
+                            continue
+                        bp = M.best_point(mat, W0_76, A, T0, P, t_um=30.0, tang_max=tang_max)
+                        r = dict(alloy=name, P_W=P, T0_C=T0, A=A, tang_max=tang_max, open=bp is not None)
+                        if bp is not None:
+                            r.update(v_m_s=round(bp["v_m_s"], 3), hatch_um=round(bp["hatch_um"], 1),
+                                     area_rate_mm2_s=round(bp["area_rate_mm2_s"], 1), limited_by=bp["limited_by"])
+                        rows.append(r)
+        M.flush()
+    # the absorptivity at which each 200 W, 25 C best set (chosen at A = 0.20, Tang 0.45) reaches Tang's sum of 1
+    a_floor = {}
+    for name, mat in AL.ALLOYS.items():
+        bp = M.best_point(mat, W0_76, AL.A_POWDER, 25.0, 200.0, t_um=30.0)
+        if bp is None:
+            continue
+        lo, hi = 0.01, AL.A_POWDER
+        for _ in range(40):
+            mid = 0.5 * (lo + hi)
+            t = M.point(mat, W0_76, mid, 25.0, bp["P_W"], bp["v_m_s"], 30.0, hatch_um=bp["hatch_um"])["tang"]
+            lo, hi = (mid, hi) if t > 1.0 else (lo, mid)
+        a_floor[name] = dict(P_W=bp["P_W"], v_m_s=bp["v_m_s"], hatch_um=round(bp["hatch_um"], 1),
+                             A_at_tang_1=round(hi, 4))
+    mat = AL.ALLOYS["AlSi10Mg"]
+    w0 = KEMPEN_D_E2_UM * 0.5e-6
+    sets = {}
+    for v in (1.2, 1.4):
+        pt = M.point(mat, w0, AL.A_POWDER, 25.0, 200.0, v, 30.0, hatch_um=105.0)
+        sets[f"200 W, {v} m/s, 105 um"] = {k: round(pt[k], 3) for k in ("W_um", "D_um", "tang", "king", "Ke",
+                                                                        "area_rate_mm2_s")}
+    best = {}
+    for label, ww in (("Kempen's spot", w0), ("76 um spot", W0_76)):
+        for tm in (M.TANG_MARGIN, 1.0):
+            bp = M.best_point(mat, ww, AL.A_POWDER, 25.0, 200.0, t_um=30.0, tang_max=tm)
+            best[f"{label}, Tang <= {tm}"] = {k: round(bp[k], 3) for k in ("v_m_s", "hatch_um", "area_rate_mm2_s")}
+    M.flush()
+    kem = dict(source="https://utw10945.utweb.utexas.edu/Manuscripts/2011/2011-37-Kempen.pdf",
+               measured="99 % dense AlSi10Mg at 200 W, 1.2-1.4 m/s, 105 um hatch, 30 um layers (Archimedes)",
+               spot_d99_um=KEMPEN_D99_UM, spot_1e2_um=round(KEMPEN_D_E2_UM, 1), A=AL.A_POWDER, T0_C=25.0,
+               kempen_sets_in_model=sets, model_best_AlSi10Mg_200W_25C=best,
+               A_at_which_the_200W_25C_best_set_reaches_tang_1=a_floor)
+    return rows, kem
+
 if __name__ == "__main__" and sys.argv[1:] == ["delivered"]:
     OUT.mkdir(parents=True, exist_ok=True)
     dw = delivered_windows()
     write_csv(OUT / "windows_delivered.csv", dw)
     print(f"{len(dw)} rows")
+    sys.exit()
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["margins"]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    mrows, kem = margins()
+    write_csv(OUT / "windows_margins.csv", mrows)
+    (OUT / "kempen_check.json").write_text(json.dumps(clean(kem), indent=1))
+    print(f"{len(mrows)} rows")
+    print(json.dumps(clean(kem), indent=1))
     sys.exit()
 
 
