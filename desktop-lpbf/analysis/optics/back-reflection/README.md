@@ -17,11 +17,12 @@ A ray trace of the whole beam path, the melt pool, the keyhole, stray light in t
   6.6 % more light each way, so 13.5 % more on every return): the melt pool gives 4.65 W into the fiber core and 18 W into the cladding at the worst
   point. A rippled pool gives the same core return within the noise, and up to 23 W into the cladding (ripples
   are estimates). A moving keyhole gives 0.6 / 3.9 W, a blasted plate 0.06 / 0.8 W, and powder 0.02 / 0.35 W.
-  Before the changes, the worst was a parked keyhole at 150 W. Tilting the head 1° the right way (proposed) brings
-  the pool to 1.3 W into the core and 9.2 W into the cladding (up to 2.4 W and 13 W rippled); 3° brings it to 1.4 W
-  (1.6 W rippled) and 6.7 W (up to 15 W rippled). Tilted the wrong way, 1° returns 12 W into the core and 3°
-  188–313 W, so 1° is the proposal (§10.4). The design search, re-run with both tilts, ranks 1° above 3° once a
-  sign error is counted, behind only the level head (§10.8). A window wedged 2° acts like a 0.5° tilt, and its ghosts stay as they are.
+  Before the changes, the worst was a parked keyhole at 150 W. Tilting the head 1° the right way (proposed), turned
+  about the bed rather than its seat, brings the pool to 1.3 W into the core and 9.2 W into the cladding (up to 2.4 W
+  and 13 W rippled); 3° brings it to 1.4 W (1.6 W rippled) and 6.7 W (up to 15 W rippled). Tilted the wrong way, 1°
+  returns 12 W into the core and 3° 188–313 W, so 1° is the proposal (§10.4). The design search, re-run with both
+  tilts, ranks 1° above 3° once a sign error is counted, behind only the level head (§10.8). A window wedged 2° acts
+  like a 0.5° tilt, and its ghosts stay as they are.
 - **Made:**
   - in `ftctl`: a 15 mm keep-out about the lens axis, a 100 mm/s speed floor, hatch turned toward the axis by
     default, ladders marked toward the axis, and no arming with STA bit 3 set;
@@ -413,7 +414,8 @@ allows up to ~2 W. (§10.4: 4.1 W with the hatch run toward the lens axis, 29 W 
 3. **3° head tilt** (fast track, fallback): only in the direction that makes the minimum chief ray 4.4–4.9°, as the
    fast-track text implies. Write the direction into the procedure and check it with the guide beam. The other sign
    puts 302 W into the core at k 0.86 (F1). (§10.3: the full trace gives 236–276 W at k 0.58–0.86. §10.4: 1° gets
-   the pool's core return where 3° does, and its wrong sign costs 10 W.)
+   the pool's core return where 3° does, and its wrong sign costs 10 W; either only if the head turns about the bed,
+   not about its seat.)
 4. **Plates and blanks are bead-blasted** (matte, with no mirror image of a lamp). Polished and as-machined or ground
    faces are both out (G2).
 5. **Collimator:** affixed IPG collimator, or for QBH/HLC-8 units one rated and cooled for returned power, as IPG's
