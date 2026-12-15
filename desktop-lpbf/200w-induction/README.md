@@ -54,7 +54,7 @@ rounded to the nearest $500 in the text. [`out/costs.json`](out/costs.json) has 
 
 | Rank | Option | What it tells you | How well it predicts LPBF | Hardware beyond what the lab owns | First result |
 |---:|---|---|---|---|---|
-| **1** | **Cast-and-lase screen.** Furnace-cast buttons; 200 W single tracks and pads; absorptivity on the same buttons; aging in the furnace. Combines the issue's options 1, 4 and 5 | Crack susceptibility, pool shape, porosity, cell size and hardness at LPBF cooling rates; the aging response; the absorptivity behind every later LPBF window | Good for ranking solidification cracking and grain refinement within an alloy family, on pads: single tracks under-call cracking. Misses multilayer effects, powder oxide, and liquation in reheated layers | Laser station **$10,500–15,500** (parts.csv rows; the laser is $2,450–2,600 of it). Furnace casting kit **$2,000–4,000** (search-result prices and estimates, with its safety items) | Buttons in 1–2 weeks (estimate). First tracks in 2.5–7 weeks, on the same laser, approval and setup path as FT-0 (2.4–6.9 weeks) |
+| **1** | **Cast-and-lase screen.** Furnace-cast buttons; 200 W single tracks and pads; absorptivity on the same buttons; aging in the furnace. Combines the issue's options 1, 4 and 5 | Crack susceptibility, pool shape, porosity, cell size and hardness at LPBF cooling rates; the aging response; the absorptivity behind every later LPBF window | Good for ranking solidification cracking and grain refinement within an alloy family, on pads: single tracks under-call cracking. Misses multilayer effects, powder oxide, and liquation in reheated layers. Hardness reads about 20 % below LPBF's (Ge 2026) | Laser station **$10,500–15,500** (parts.csv rows; the laser is $2,450–2,600 of it). Furnace casting kit **$2,000–4,000** (search-result prices and estimates, with its safety items) | Buttons in 1–2 weeks (estimate). First tracks in 2.5–7 weeks, on the same laser, approval and setup path as FT-0 (2.4–6.9 weeks) |
 | **2** | **Hot-block preheat to 300–450 °C** under the laser (issue option 2, resistive) | Matches a bare-surface 200 W pool to a powder-layer LPBF pool; tests preheat as a remedy for cracking and stress | Good for pool size (within 5 % in the check, §3.4a), and for how cracking changes with preheat. At the matching preheat it cools 3–3.4× slower than LPBF, so cells are 43–49 % coarser | **$740–1,500** (parts.csv H2, H3, H4b, plus estimates) | 1–2 weeks after the station (estimate) |
 | **3** | **Thin powder layers** on hot buttons of the same composition (issue option 3) | Powder absorptivity, single-layer consolidation, balling, spatter, and cracking in a layer made from powder | One layer only. On a substrate of another composition, the substrate dilutes the layer | **$2,500–6,000** powder kit (parts.csv S13–S21; the top end is S20, a vacuum listed for metal dust, if the room's doesn't qualify), plus a powder source | 2–4 weeks after the station (estimate); powder sets the date |
 | **4** | **Induction preheat under the laser** (issue option 2, induction): a pancake coil under a plate, or the laser down the furnace's tube | As rank 2, plus fast heating above 500 °C | As rank 2 | **$1,500–4,000** (a pyrometer from about $1,000, plus estimates) | 4–8 weeks after the station (estimate) |
@@ -433,6 +433,19 @@ thermocouple.
   5.5 and 3.2 µm (checked against the paper). They didn't print the alloys, and they name the missing powder, thermal
   cycling and layer overlap as the study's limits. It also shows that an LPBF machine will lase cast coupons set on
   its build plate.
+- **Microstructure and hardness carry over, but hardness reads about 20 % low.** Ge, Calderon and Taheri-Mousavi
+  (2026, [doi:10.1016/j.matdes.2026.116142](https://doi.org/10.1016/j.matdes.2026.116142); open version
+  [arXiv 2407.06138](https://arxiv.org/abs/2407.06138)) induction-melted an Al-2.73Ni-3.19Zr-2.34Er alloy, rolled it
+  to 2 mm sheet and laser-scanned multi-track areas on room-temperature sheet: 400 W at 0.3 m/s with a 70 µm beam, and
+  350 W at 1.1 m/s with a 100 µm beam on an EOS M290. They compared these with LPBF cubes of the same alloy (350 W,
+  1.1 m/s, 70 µm beam, 200 °C plate), printed from ultrasonically atomized powder, the lab's own powder route. Grain
+  and phase sizes matched within 20 % at SEM and TEM scale, though the pools differed in shape. Both scanned areas
+  measured about 113 HV against 142 HV for the cubes, 20 % softer, which the authors put down to thermal history and
+  phase fractions. A second alloy dropped the same way. So read button hardness as a ranking, tested on two alloys so
+  far, not as an LPBF value (checked against the arXiv text). Carnegie Mellon had described the button format in 2017:
+  arc-melted buttons, up to 16 at a time in a printer, lased with tracks and pads
+  ([CMU news](https://engineering.cmu.edu/news-events/news/2017/08/10-webler-industrial-heating.html)), with no
+  comparison against printed parts reported.
 - **Published index values for the reference alloys.** Kou (2021,
   [doi:10.3390/met11091442](https://doi.org/10.3390/met11091442)) computed his index with Pandat's PanAl database and
   Scheil, up to f_S^½ = 0.99: 6061 4,848 °C, 7075 4,152 °C, 2024 3,309 °C, 2014 2,564 °C, 2219 1,649 °C (his Figure 7,
@@ -791,20 +804,20 @@ Edison runs (LITERATURE_HIGH) are in [`edison/`](edison/), each with its query, 
 batches. It owns no laser yet, and its atomizer is the AMAZEMET rePOWDER ultrasonic unit. Neither error changes what
 the answers found in the literature.
 
-**Checks:** all 27 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
+**Checks:** all 28 DOIs cited here resolve at doi.org, and their Crossref titles match what they are cited for. That
 check found that Caprio 2020 is about TiAl, Lane 2020 about IN625, and Hoseinpur 2020 about Si-Al melts at 1500 °C,
 and this README says so. Most of the papers' own numbers are as Edison extracted them. Nine were checked against the
 open-access papers: Kou 2021's index values (his Figure 7), Del Guercio 2024's setup and crack results (its text and
 Table 1), Bogdanova 2024's comparison of cast and LPBF-built plates, Pourkhorshid 2025's remelting screen, Hu 2022's
 Li losses, Velikajne 2026's 7075 preheat results, Casati 2018's overaging on a hot platform, Wimmer 2023's 7075+Si
-builds and Boley 2016's powder absorptivity (its accepted manuscript). They held, with four corrections. Two were
-slips in this README: Del Guercio's beam was pulsed, which Edison had right, and Wimmer's builds were 0.5 mm cuboids
-from blended powder, not full parts. Two were Edison's: Bogdanova's tracks were on bare plates, not under powder, and
-Boley's powder values came from calorimetry at 970 nm, not reflectometry at 1070 nm. Hyer 2021 was checked against its
-abstract. The first casting review's range for Mg and Zn losses under argon had no source. The third round looked for
-measurements at this scale, found none, and extrapolated much smaller losses, which §4 now uses. Where two runs
-disagreed (which Al–Si binaries Hyer printed and cracked), the paper's abstract and Edison's extracted text decided
-it.
+builds and Boley 2016's powder absorptivity (its accepted manuscript). They held, with four corrections. A manual
+search added Ge 2026, read in its arXiv version. Two were slips in this README: Del Guercio's beam was pulsed, which
+Edison had right, and Wimmer's builds were 0.5 mm cuboids from blended powder, not full parts. Two were Edison's:
+Bogdanova's tracks were on bare plates, not under powder, and Boley's powder values came from calorimetry at 970 nm,
+not reflectometry at 1070 nm. Hyer 2021 was checked against its abstract. The first casting review's range for Mg and
+Zn losses under argon had no source. The third round looked for measurements at this scale, found none, and
+extrapolated much smaller losses, which §4 now uses. Where two runs disagreed (which Al–Si binaries Hyer printed and
+cracked), the paper's abstract and Edison's extracted text decided it.
 
 ## 9. Done and not done
 
@@ -830,6 +843,8 @@ it.
   cited DOI resolved and its title checked (§8).
 - Nine of the papers behind key numbers checked against their open-access text. One of them, Pourkhorshid 2025, is a
   close published precedent for the screen; four descriptions were corrected (§3.2a, §5.1, §8).
+- A manual search found the closest validation of the screen: laser-scanned, induction-melted Al-Ni-Zr-Er matched
+  LPBF's microstructure but read about 20 % softer (Ge 2026, §5.1).
 - Published crack-index values for the reference alloys, and a calibration series (Hyer's Al–Si binaries) for the
   screen (§5.1, §6).
 - A Kou-index tool for Scheil curves, within −4 % to +20 % of Hyer's Pandat values for Al–Si. It shows that the
