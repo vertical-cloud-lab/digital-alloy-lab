@@ -1,0 +1,7 @@
+  eifn/pending seed 5 batch 1: regret 0.1750 (rec 0.1750), acq 6.2 s, fit 26.1 s
+  eifn/pending seed 5 batch 2: regret 0.1743 (rec 0.1750), acq 9.6 s, fit 30.8 s
+  eifn/pending seed 5 batch 3: regret 0.1743 (rec 0.1745), acq 16.2 s, fit 29.6 s
+  eifn/pending seed 5 batch 4: regret 0.0162 (rec 0.0162), acq 16.0 s, fit 27.6 s
+  eifn/pending seed 5 batch 5: regret 0.0004 (rec 0.0004), acq 13.7 s, fit 27.7 s
+  eifn/pending seed 5 batch 6: regret 0.0004 (rec 0.0004), acq 34.0 s, fit 34.0 s
+wrote eifn/q4/pending_sab_s001_seed5.json in 278 s (peak RSS 1707 MB)

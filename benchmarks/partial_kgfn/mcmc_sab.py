@@ -23,7 +23,10 @@ root::
 
     python -m benchmarks.partial_kgfn.mcmc_sab
 
-Writes ``results/sab_tables.md``, ``results/sab.json`` and ``figures/mcmc_sample_around_best.png``.
+It also summarizes the same-state check (``mcmc_sab_state.py``, ``results/mcmc_batch/
+sample_around_best/state/``): the four ways of starting the search at one late state per seed,
+all on one machine. Writes ``results/sab_tables.md``, ``results/sab.json`` and
+``figures/mcmc_sample_around_best.png``.
 """
 
 from __future__ import annotations
@@ -207,14 +210,25 @@ def state_check(lines) -> dict:
             lines.append(f"| {q} | {n} | {name} | {ratio} | {'' if m == 'local' else f'{ge} of {n}'} | "
                          f"{reg:.2e} | {dmin:.2f} | {sec:.1f} |")
         match = [abs(r["old_pending"]["qei"] / r["orc_old_pending_qei"] - 1) for r in recs if r.get("orc_old_pending_qei")]
-        row["state_match_max_rel"] = float(max(match)) if match else None
+        row["state_vs_orc_rel"] = [float(x) for x in match]
+        row["early_vs_orc_rel"] = [float(abs(r["early"]["qei"] / r["early"]["orc_qei"] - 1)) for r in recs
+                                   if r.get("early", {}).get("orc_qei")]
         out[q] = row
     if out:
         lines.append("")
-        m = [r["state_match_max_rel"] for r in out.values() if r["state_match_max_rel"] is not None]
+        m = [x for r in out.values() for x in r["state_vs_orc_rel"]]
+        e = [x for r in out.values() for x in r["early_vs_orc_rel"]]
         if m:
-            lines.append(f"The rebuilt states match ORC's: the first run's own batch at each state has the qEI that "
-                         f"`orc/batch_check.py` recorded on ORC to within a relative {max(m):.1e}.\n")
+            lines.append(f"The rebuilt states are this machine's, not ORC's: the NUTS refit at the late state drifts "
+                         f"across machines, as the runs do, so the first run's own batch there has a qEI within a "
+                         f"relative {np.median(m):.2f} (median; at most {max(m):.2f}) of what `orc/batch_check.py` "
+                         f"recorded on ORC. All four methods share each rebuilt state, so the comparison is within "
+                         f"one machine.")
+            if e:
+                lines.append(f"Without a refit the machines agree: at the first state (the committed initial fit) the "
+                             f"run's first batch scores within a relative {max(e):.0e} of ORC's record ({len(e)} "
+                             f"states).")
+            lines.append("")
     return out
 
 

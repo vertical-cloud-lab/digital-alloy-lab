@@ -1,0 +1,4 @@
+  eifn/pending seed 4 batch 1: regret 0.0078 (rec 0.0078), acq 56.6 s, fit 25.8 s
+  eifn/pending seed 4 batch 2: regret 0.0022 (rec 0.0022), acq 65.5 s, fit 31.9 s
+  eifn/pending seed 4 batch 3: regret 0.0022 (rec 0.0022), acq 47.1 s, fit 34.8 s
+wrote eifn/q8/pending_sab_s025_seed4.json in 266 s (peak RSS 1935 MB)
