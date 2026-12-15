@@ -4,3 +4,33 @@
   lpbf eifn/pending seed 43 batch 4: regret 0.0019 (rec 0.0102), acq 82.7 s, fit 116.3 s
   lpbf eifn/pending seed 43 batch 5: regret 0.0019 (rec 0.0042), acq 117.1 s, fit 115.4 s
   lpbf eifn/pending seed 43 batch 6: regret 0.0019 (rec 0.0501), acq 159.7 s, fit 123.7 s
+  lpbf eifn/pending seed 43 batch 7: regret 0.0019 (rec 0.0042), acq 143.5 s, fit 110.5 s
+  lpbf eifn/pending seed 43 batch 8: regret 0.0019 (rec 0.0042), acq 204.8 s, fit 127.3 s
+  lpbf eifn/pending seed 43 batch 9: regret 0.0019 (rec 0.0058), acq 166.2 s, fit 116.7 s
+  lpbf eifn/pending seed 43 batch 10: regret 0.0019 (rec 0.0058), acq 176.7 s, fit 109.8 s
+  lpbf eifn/pending seed 43 batch 11: regret 0.0019 (rec 0.0058), acq 130.0 s, fit 90.4 s
+  lpbf eifn/pending seed 43 batch 12: regret 0.0019 (rec 0.0042), acq 161.7 s, fit 87.4 s
+wrote eifn/q2/pending_local_seed43.json in 3102 s (peak RSS 2414 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 2 --nodes saas --seed 43 --tag _local --problem lpbf --n-init 16 --local-starts --no-wilson --fantasy-noise fitted"
+	User time (seconds): 2717.52
+	System time (seconds): 345.88
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 52:12.93
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2471960
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 92109676
+	Voluntary context switches: 6550
+	Involuntary context switches: 26015
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

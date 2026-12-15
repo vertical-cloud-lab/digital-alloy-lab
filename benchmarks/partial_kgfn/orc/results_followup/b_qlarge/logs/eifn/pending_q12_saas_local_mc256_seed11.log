@@ -15,3 +15,46 @@
 ~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
   Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
   eifn/pending seed 11 batch 1: regret 0.0008 (rec 0.0008), acq 779.8 s, fit 45.1 s
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+~/dal_hpc/runs/343-49462606388/code/c690d05fdd45/benchmarks/partial_kgfn/mcmc_network.py:916: OptimizationWarning: Optimization failed within `scipy.optimize.minimize` with status 2 and message ABNORMAL: .
+  Xc, val = gen_candidates_scipy(starts, acq, lower_bounds=bounds[0], upper_bounds=bounds[1],
+  eifn/pending seed 11 batch 2: regret 0.0004 (rec 0.0004), acq 852.0 s, fit 52.6 s
+wrote eifn/q12/pending_local_mc256_seed11.json in 1738 s (peak RSS 10993 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/b_qlarge --family eifn --method pending --q 12 --nodes saas --seed 11 --tag _local_mc256 --local-starts --no-wilson --n-mc 256"
+	User time (seconds): 1280.56
+	System time (seconds): 450.36
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 29:18.39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11257296
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 136569752
+	Voluntary context switches: 7793
+	Involuntary context switches: 2555
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 160
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

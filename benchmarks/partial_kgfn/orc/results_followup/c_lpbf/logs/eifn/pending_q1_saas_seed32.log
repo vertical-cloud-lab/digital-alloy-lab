@@ -12,3 +12,37 @@
   lpbf eifn/pending seed 32 batch 12: regret 0.0019 (rec 0.0028), acq 14.4 s, fit 84.9 s
   lpbf eifn/pending seed 32 batch 13: regret 0.0019 (rec 0.0028), acq 24.3 s, fit 85.7 s
   lpbf eifn/pending seed 32 batch 14: regret 0.0019 (rec 0.0023), acq 37.7 s, fit 80.9 s
+  lpbf eifn/pending seed 32 batch 15: regret 0.0019 (rec 0.0027), acq 23.4 s, fit 85.8 s
+  lpbf eifn/pending seed 32 batch 16: regret 0.0019 (rec 0.0137), acq 32.8 s, fit 89.8 s
+  lpbf eifn/pending seed 32 batch 17: regret 0.0019 (rec 0.0027), acq 39.4 s, fit 91.5 s
+  lpbf eifn/pending seed 32 batch 18: regret 0.0019 (rec 0.0023), acq 41.7 s, fit 87.9 s
+  lpbf eifn/pending seed 32 batch 19: regret 0.0019 (rec 0.0023), acq 43.7 s, fit 83.4 s
+  lpbf eifn/pending seed 32 batch 20: regret 0.0019 (rec 0.0020), acq 47.1 s, fit 82.2 s
+  lpbf eifn/pending seed 32 batch 21: regret 0.0019 (rec 0.0020), acq 43.8 s, fit 87.4 s
+  lpbf eifn/pending seed 32 batch 22: regret 0.0019 (rec 0.0065), acq 49.4 s, fit 83.8 s
+  lpbf eifn/pending seed 32 batch 23: regret 0.0019 (rec 0.0020), acq 66.3 s, fit 82.2 s
+  lpbf eifn/pending seed 32 batch 24: regret 0.0019 (rec 0.0023), acq 19.0 s, fit 82.7 s
+wrote eifn/q1/pending_seed32.json in 2829 s (peak RSS 1661 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 1 --nodes saas --seed 32 --problem lpbf --n-init 16 --no-wilson"
+	User time (seconds): 2579.92
+	System time (seconds): 223.06
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 47:43.72
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1700908
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 110575746
+	Voluntary context switches: 7334
+	Involuntary context switches: 14226
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 232
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

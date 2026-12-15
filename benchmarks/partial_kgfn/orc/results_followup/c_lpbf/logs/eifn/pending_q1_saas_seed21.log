@@ -13,3 +13,36 @@
   lpbf eifn/pending seed 21 batch 13: regret 0.0058 (rec 0.0071), acq 20.4 s, fit 74.0 s
   lpbf eifn/pending seed 21 batch 14: regret 0.0058 (rec 0.0071), acq 27.6 s, fit 74.7 s
   lpbf eifn/pending seed 21 batch 15: regret 0.0058 (rec 0.0071), acq 10.6 s, fit 72.5 s
+  lpbf eifn/pending seed 21 batch 16: regret 0.0058 (rec 0.0071), acq 28.9 s, fit 77.1 s
+  lpbf eifn/pending seed 21 batch 17: regret 0.0058 (rec 0.0182), acq 37.8 s, fit 78.1 s
+  lpbf eifn/pending seed 21 batch 18: regret 0.0058 (rec 0.0151), acq 36.5 s, fit 79.4 s
+  lpbf eifn/pending seed 21 batch 19: regret 0.0058 (rec 0.0151), acq 26.4 s, fit 82.3 s
+  lpbf eifn/pending seed 21 batch 20: regret 0.0058 (rec 0.0151), acq 44.5 s, fit 75.6 s
+  lpbf eifn/pending seed 21 batch 21: regret 0.0058 (rec 0.0151), acq 42.4 s, fit 94.9 s
+  lpbf eifn/pending seed 21 batch 22: regret 0.0058 (rec 0.0151), acq 39.2 s, fit 95.7 s
+  lpbf eifn/pending seed 21 batch 23: regret 0.0058 (rec 0.0151), acq 34.9 s, fit 93.4 s
+  lpbf eifn/pending seed 21 batch 24: regret 0.0054 (rec 0.0151), acq 45.7 s, fit 96.4 s
+wrote eifn/q1/pending_seed21.json in 2652 s (peak RSS 1579 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/c_lpbf --family eifn --method pending --q 1 --nodes saas --seed 21 --problem lpbf --n-init 16 --no-wilson"
+	User time (seconds): 2393.02
+	System time (seconds): 235.75
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 44:42.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1616872
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 101519221
+	Voluntary context switches: 7325
+	Involuntary context switches: 3591
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 232
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

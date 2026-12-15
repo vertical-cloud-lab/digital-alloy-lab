@@ -33,3 +33,9 @@
 2026-12-15T20:41:30Z 16424684 E extension: eifn q1 pending, sample_around_best sigma 0.025, seeds 0-47
 2026-12-15T20:48:14Z 16424946 E extension: eifn q12+q24 pending, sample_around_best sigma 0.025, seeds 0-47 (in b_qlarge)
 2026-12-15T20:51:16Z 16425169 B control: eifn q12+q24 pending, local starts, 256 MC samples, seeds 0-47
+2026-12-15T21:08:45Z 16425609 init d_m64 seeds 24-35  --warmup 256 --samples 512 --thinning 8
+2026-12-15T21:08:46Z 16425610 init d_m64 seeds 36-47  --warmup 256 --samples 512 --thinning 8
+2026-12-15T21:08:46Z 16425611 D d_m64 eifn q1 (a)+(d)  --warmup 256 --samples 512 --thinning 8 seeds 24-47 (afterok:16425609:16425610)
+2026-12-15T21:08:46Z 16425612 init d_m64_hd8 seeds 24-35 --dummies 8 --warmup 256 --samples 512 --thinning 8
+2026-12-15T21:08:46Z 16425613 init d_m64_hd8 seeds 36-47 --dummies 8 --warmup 256 --samples 512 --thinning 8
+2026-12-15T21:08:46Z 16425614 D d_m64_hd8 eifn q1 (a)+(d) --dummies 8 --warmup 256 --samples 512 --thinning 8 seeds 24-47 (afterok:16425612:16425613)

@@ -84,6 +84,11 @@ def fp(p: float) -> str:
     return "< 0.001" if p < 1e-3 else f"{p:.3f}"
 
 
+def peq(p: float) -> str:
+    """``p = 0.012`` or ``p < 0.001``."""
+    return "p < 0.001" if p < 1e-3 else f"p = {p:.3f}"
+
+
 def fmt(c: dict) -> str:
     if not c.get("n"):
         return "(no runs)"
@@ -119,7 +124,7 @@ def item_a(lines: list, summary: dict) -> None:
     cp = paired(pooled_P, pooled_F, BUDGET)
     summary["A_old"], summary["A_pooled"] = c0, cp
     lines += ["Descriptive, not part of the test: seeds 0-47 of the second session gave "
-              f"{fmt(c0)} (p = {fp(c0['p'])}); all 96 seeds together give {fmt(cp)} (p = {fp(cp['p'])}).\n"]
+              f"{fmt(c0)} ({peq(c0['p'])}); all 96 seeds together give {fmt(cp)} ({peq(cp['p'])}).\n"]
 
 
 def item_b(lines: list, summary: dict) -> None:
@@ -153,7 +158,7 @@ def item_b(lines: list, summary: dict) -> None:
     if b12 and b24:
         h = holm([b12["p"], b24["p"]])
         summary["B"]["holm"] = h
-        lines.append(f"Holm's adjustment over the two: p = {fp(h[0])} (q = 12) and {fp(h[1])} (q = 24).\n")
+        lines.append(f"Holm's adjustment over the two: {peq(h[0])} (q = 12) and {peq(h[1])} (q = 24).\n")
     # control: MC pending points with 256 MC samples per configuration instead of 64
     ext = []
     for q in (12, 24):
@@ -202,7 +207,7 @@ def item_e(lines: list, summary: dict) -> None:
         h = holm([v["vs_local"]["p"] for v in summary["E"].values()])
         summary["E_holm"] = dict(zip(summary["E"], h))
         lines.append("Holm's adjustment over the three (against local starts): "
-                     + ", ".join(f"p = {fp(x)} at q = {q}" for q, x in zip(summary["E"], h)) + ".\n")
+                     + ", ".join(f"{peq(x)} at q = {q}" for q, x in zip(summary["E"], h)) + ".\n")
     # extensions: q = 1, and q = 12 and 24 beside B's arms
     ext = []
     S1, D1 = load(f, 1, "pending_sab_s025"), load(OLD, 1, "pending")
@@ -277,7 +282,7 @@ def item_d(lines: list, summary: dict) -> None:
         h = holm([summary["D"][k]["p"] for k in new_cells])
         summary["D_holm"] = dict(zip(new_cells, h))
         lines.append("Holm's adjustment over the M > 8 cells: " + ", ".join(
-            f"p = {fp(x)} ({k.replace(' M=', ', M = ')})" for k, x in zip(new_cells, h)) + ".")
+            f"{peq(x)} ({k.replace(' M=', ', M = ')})" for k, x in zip(new_cells, h)) + ".")
     retire = [k for k, v in summary["D"].items() if not k.endswith("M=8") and v["hi"] < 0]
     lines.append("**Against the criterion** ((a) ahead with an interval excluding 0 would retire (d) as the "
                  f"fallback): {'met for ' + ', '.join(retire) if retire else 'not met at any M > 8'}.\n")
@@ -305,6 +310,14 @@ def item_c(lines: list, summary: dict) -> None:
             lines.append(f"| {name} | {key.replace('regret_', '')} | {c['n']} | {fmt(c)} | {fp(c['p'])} | "
                          f"{c['a_better']} / {c['b_better']} ({c['ties']}) |")
     lines.append("")
+    for key in ("regret_best_observed", "regret_recommended"):
+        names = [n for n in ("(a) - (d)", "(a) - MAP") if f"{n} {key}" in summary["C"]["q1"]]
+        if len(names) == 2:
+            h = holm([summary["C"]["q1"][f"{n} {key}"]["p"] for n in names])
+            summary["C"].setdefault("q1_holm", {})[key] = dict(zip(names, h))
+            lines.append(f"Holm's adjustment over (a) - (d) and (a) - MAP, {key.replace('regret_', '')}: "
+                         + ", ".join(f"{peq(x)} ({n})" for n, x in zip(names, h)) + ".")
+    lines.append("")
     if a and d and m:
         g = [geo(r, C_BUDGET) for r in (a, d, m)]
         lines.append(f"Final regret of the best evaluated point (geometric mean): (a) {g[0][0]:.2e}, (d) {g[1][0]:.2e}, "
@@ -325,6 +338,14 @@ def item_c(lines: list, summary: dict) -> None:
             summary["C"]["batch"][f"q{q} {key}"] = {**c, "geo_pending": gp, "geo_fantasy": gf, "time": [tp, tf]}
             lines.append(f"| {q} | {key.replace('regret_', '')} | {c['n']} | {fmt(c)} | {fp(c['p'])} | "
                          f"{c['b_better']} / {c['a_better']} ({c['ties']}) | {gp[0]:.2e} / {gf[0]:.2e} | {tp:.0f} / {tf:.0f} |")
+    lines.append("")
+    for key in ("regret_best_observed", "regret_recommended"):
+        qs = [q for q in (2, 4, 8) if f"q{q} {key}" in summary["C"]["batch"]]
+        if len(qs) == 3:
+            h = holm([summary["C"]["batch"][f"q{q} {key}"]["p"] for q in qs])
+            summary["C"].setdefault("batch_holm", {})[key] = dict(zip(qs, h))
+            lines.append(f"Holm's adjustment over q = 2, 4 and 8, {key.replace('regret_', '')}: "
+                         + ", ".join(f"{peq(x)} at q = {q}" for q, x in zip(qs, h)) + ".")
     lines.append("")
     # the control without the window
     nw = load(RES / "c_lpbf_nowin", 1, "pending")

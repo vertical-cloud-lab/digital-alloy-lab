@@ -2,3 +2,6 @@
   lpbf eifn/pending seed 8 batch 2: regret 0.0031 (rec 0.0031), acq 46.2 s, fit 122.1 s
   lpbf eifn/pending seed 8 batch 3: regret 0.0031 (rec 0.0031), acq 170.1 s, fit 287.4 s
   lpbf eifn/pending seed 8 batch 4: regret 0.0031 (rec 0.0031), acq 214.9 s, fit 321.3 s
+  lpbf eifn/pending seed 8 batch 5: regret 0.0031 (rec 0.0031), acq 177.0 s, fit 228.6 s
+  lpbf eifn/pending seed 8 batch 6: regret 0.0031 (rec 0.0031), acq 275.7 s, fit 293.7 s
+  lpbf eifn/pending seed 8 batch 7: regret 0.0031 (rec 0.0031), acq 236.7 s, fit 273.3 s

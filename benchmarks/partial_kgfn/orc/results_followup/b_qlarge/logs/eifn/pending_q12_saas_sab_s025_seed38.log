@@ -1,1 +1,26 @@
   eifn/pending seed 38 batch 1: regret 0.0306 (rec 0.0306), acq 470.9 s, fit 57.3 s
+  eifn/pending seed 38 batch 2: regret 0.0042 (rec 0.0042), acq 592.7 s, fit 51.8 s
+wrote eifn/q12/pending_sab_s025_seed38.json in 1190 s (peak RSS 2281 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.step3 run --out out/b_qlarge --family eifn --method pending --q 12 --nodes saas --seed 38 --tag _sab_s025 --sample-around-best --sab-sigma 0.025 --no-wilson"
+	User time (seconds): 971.96
+	System time (seconds): 211.09
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:10.21
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2335288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 47045826
+	Voluntary context switches: 5926
+	Involuntary context switches: 9846
+	Swaps: 0
+	File system inputs: 8
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

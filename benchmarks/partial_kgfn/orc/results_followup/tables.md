@@ -29,14 +29,16 @@ EIFN, local starts in both arms, seeds 0-47 (the first session's initial fits), 
 | 24 | +0.39 [+0.23, +0.57] | < 0.001 | 37 / 10 (1) | 6.98e-02 / 2.84e-02 | 881 / 807 (1.09) |
 
 **Against the criterion** (a lead whose interval excludes 0 at both q = 12 and 24): met.
-Holm's adjustment over the two: p = 0.009 (q = 12) and < 0.001 (q = 24).
+Holm's adjustment over the two: p = 0.009 (q = 12) and p < 0.001 (q = 24).
 
 Control: MC pending points with 256 MC samples per configuration (4 times the runs above), minus the other method (negative favors the 256-sample runs):
 
 | q | against | seeds | mean d [95% interval] | p | 256 samples better / other better (ties) | compute, 256 samples (median s) |
 |---|---|---|---|---|---|---|
-| 12 | MC pending points, 64 samples | 1 | +0.56 [+0.56, +0.56] | 1.000 | 0 / 1 (0) | 837 |
-| 12 | exact fantasy models | 1 | +1.36 [+1.36, +1.36] | 1.000 | 0 / 1 (0) | 837 |
+| 12 | MC pending points, 64 samples | 32 | -0.38 [-0.64, -0.12] | 0.008 | 21 / 11 (0) | 1697 |
+| 12 | exact fantasy models | 32 | -0.04 [-0.28, +0.23] | 0.784 | 18 / 14 (0) | 1697 |
+| 24 | MC pending points, 64 samples | 8 | -0.06 [-0.21, +0.12] | 0.516 | 6 / 2 (0) | 2293 |
+| 24 | exact fantasy models | 8 | +0.30 [+0.03, +0.62] | 0.141 | 2 / 6 (0) | 2293 |
 
 ## C. The lab's LPBF network (synthetic node functions, noisy nodes)
 
@@ -46,11 +48,25 @@ Control: MC pending points with 256 MC samples per configuration (4 times the ru
 
 | comparison | metric | seeds | mean d [95% interval] | p (sign flip) | first better / second better (ties) |
 |---|---|---|---|---|---|
+| (a) - (d) | best_observed | 48 | -0.20 [-0.32, -0.09] | 0.002 | 33 / 15 (0) |
+| (a) - (d) | recommended | 48 | -0.25 [-0.46, -0.06] | 0.018 | 29 / 19 (0) |
+| (a) - MAP | best_observed | 48 | -0.69 [-0.82, -0.56] | < 0.001 | 44 / 4 (0) |
+| (a) - MAP | recommended | 48 | -0.58 [-0.79, -0.39] | < 0.001 | 39 / 9 (0) |
+| (d) - MAP | best_observed | 48 | -0.50 [-0.61, -0.37] | < 0.001 | 42 / 6 (0) |
+| (d) - MAP | recommended | 48 | -0.33 [-0.48, -0.18] | < 0.001 | 37 / 11 (0) |
+
+Holm's adjustment over (a) - (d) and (a) - MAP, best_observed: p = 0.002 ((a) - (d)), p < 0.001 ((a) - MAP).
+Holm's adjustment over (a) - (d) and (a) - MAP, recommended: p = 0.018 ((a) - (d)), p < 0.001 ((a) - MAP).
+
+Final regret of the best evaluated point (geometric mean): (a) 1.98e-03, (d) 3.13e-03, MAP 9.80e-03; median compute after the initial fit 2375, 2014 and 156 s.
 
 ### q = 2, 4, 8: MC pending points against fantasy models (fitted noise), both with local starts
 
 | q | metric | seeds | mean d [95% interval] | p (sign flip) | fantasy better / pending better (ties) | final regret, pending / fantasy | compute, pending / fantasy (median s) |
 |---|---|---|---|---|---|---|---|
+
+
+Control, plain yield strength (no window), (a) at q = 1, 12 seeds: median regret 7.4e-03 after the initial design, 1.1e-04 after one EI evaluation, 2.3e-05 at the end; the noise on yield strength is 5.1e-3.
 
 ## D. (a) against (d) with more NUTS draws
 
@@ -60,12 +76,12 @@ EIFN at q = 1 with BoTorch's default starts, as the M = 8 runs of the first sess
 |---|---|---|---|---|---|---|---|
 | Manu | 8 (first session) | 48 | -0.00 [-0.34, +0.31] | 0.984 | 21 / 27 (0) | 2.85e-05 / 2.88e-05 | 921 / 887 |
 | Manu | 32 | 48 | -0.20 [-0.51, +0.09] | 0.206 | 28 / 20 (0) | 3.08e-05 / 4.82e-05 | 1645 / 1510 |
-| Manu | 64 | 22 | -0.38 [-0.66, -0.11] | 0.015 | 15 / 7 (0) | 2.04e-05 / 4.90e-05 | 2313 / 2089 |
+| Manu | 64 | 24 | -0.41 [-0.67, -0.13] | 0.008 | 16 / 8 (0) | 2.12e-05 / 5.43e-05 | 2317 / 2097 |
 | 20-input Manu | 8 (first session) | 24 | +0.01 [-0.46, +0.47] | 0.955 | 10 / 14 (0) | 6.89e-04 / 6.67e-04 | 1035 / 995 |
 | 20-input Manu | 32 | 48 | -0.16 [-0.57, +0.23] | 0.437 | 28 / 20 (0) | 5.95e-04 / 8.63e-04 | 2394 / 2231 |
-| 20-input Manu | 64 | 0 | (running) | | | | |
+| 20-input Manu | 64 | 24 | +0.00 [-0.59, +0.61] | 0.990 | 13 / 11 (0) | 8.04e-04 / 7.97e-04 | 3390 / 2907 |
 
-Holm's adjustment over the M > 8 cells: p = 0.413 (Manu, M = 32), p = 0.046 (Manu, M = 64), p = 0.437 (20-input Manu, M = 32).
+Holm's adjustment over the M > 8 cells: p = 0.619 (Manu, M = 32), p = 0.033 (Manu, M = 64), p = 0.874 (20-input Manu, M = 32), p = 0.990 (20-input Manu, M = 64).
 **Against the criterion** ((a) ahead with an interval excluding 0 would retire (d) as the fallback): met for Manu M=64.
 
 ## E. `sample_around_best` (sigma 0.025) against local starts, 48 seeds
@@ -86,9 +102,9 @@ Extensions (MC pending points with `sample_around_best`, sigma 0.025, minus the 
 | q | against | seeds | mean d [95% interval] | p | sab better / other better (ties) |
 |---|---|---|---|---|---|
 | 1 | BoTorch's default starts (first session) | 48 | -0.33 [-0.59, -0.07] | 0.017 | 27 / 21 (0) |
-| 12 | local starts (B) | 29 | -0.04 [-0.31, +0.23] | 0.775 | 16 / 13 (0) |
-| 12 | exact fantasy models, local starts (B) | 29 | +0.16 [-0.12, +0.43] | 0.254 | 13 / 16 (0) |
-| 24 | local starts (B) | 20 | -0.06 [-0.25, +0.17] | 0.617 | 12 / 8 (0) |
-| 24 | exact fantasy models, local starts (B) | 20 | +0.37 [+0.10, +0.66] | 0.021 | 8 / 12 (0) |
+| 12 | local starts (B) | 48 | -0.09 [-0.32, +0.12] | 0.428 | 24 / 24 (0) |
+| 12 | exact fantasy models, local starts (B) | 48 | +0.20 [-0.04, +0.44] | 0.118 | 19 / 29 (0) |
+| 24 | local starts (B) | 48 | -0.09 [-0.24, +0.06] | 0.254 | 27 / 21 (0) |
+| 24 | exact fantasy models, local starts (B) | 48 | +0.30 [+0.15, +0.47] | < 0.001 | 16 / 32 (0) |
 
 Control (local starts rerun at this session's commit, seeds 0-7, against the first session's runs): q = 2: 8 of 8 reruns have the same regret history exactly, 8 the same points to 1e-6; q = 4: 8 of 8 reruns have the same regret history exactly, 8 the same points to 1e-6; q = 8: 8 of 8 reruns have the same regret history exactly, 8 the same points to 1e-6.
