@@ -25,6 +25,7 @@ REDACTED = [
     ("x: {a.one, b.two,   c. A column\n     d.three}@example.ca A", f"x: {E} A"),
     ("Contact E: s.smith@\n For further information", f"Contact E: {E}\n For further information"),
     ("GERMANY Phone +49 89 80\n", f"GERMANY Phone {P}\n"),
+    ("Phone +49 89 800 1234-0 (0049898001234)", f"Phone {P} ({P})"),
     ("or call +44 (0) 12 between", f"or call {P} between"),
     ("x\\njohn@example.org", f"x\\n{E}"),
     ("Main Phone (//8015550123), Svc. (//1-801-555-0199)", f"Main Phone (//{P}), Svc. (//{P})"),
@@ -38,7 +39,7 @@ KEPT = [
     "ISBN 978-0-12-345678-9, ORCID 0000-0002-1825-0097, CAS 7440-50-8, pages 123-456, 2020-01-15",
     "pH 7.0, p 0.05 0.12 0.33 0.44, T: 300 400 500 K, +12.5 MPa, +0.5 V, heated to +1 200 C",
     "Online Research @\n Cardiff; Scholarship@UNLV. For; IIT@Polito, Torino; VITON@ C-10",
-    "We call 2020 2021 2022 the window; exponents 1.E+05 and E+12; TL +200 1000 K",
+    "We call 2020 2021 2022 the window; sample 0012345 (00:00); 0091-3286/2020/$25.00 SPIE; ArXiv, 2201:001234-567890; exponents 1.E+05 and E+12; TL +200 1000 K",
     "Ph.D. thesis, Tel Aviv University; https://medium.com/@user/post; @article{smith2020,",
     "grant N00014-20-1-2345 and DE-AC02-05CH11231; arXiv:2301.12345; https://example.com/?id=801-555-0123",
 ]
