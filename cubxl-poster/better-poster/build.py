@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Build the CubXL corrosion poster (#betterposter layout): QR code, PDF, preview and checks.
+
+    pip install -r requirements.txt && playwright install chromium
+    python make_images.py        # the crops and the LPR plot (only when a source changes)
+    python build.py              # figures/qr-project-page.svg, poster.pdf, poster.png, checks
+    python build.py --tms        # the same layout at full size: poster-tms-48x36.pdf / .png
+
+Adapted from robot-arms PR 102's build.py (f33242e): same checks, this folder served as the root.
+Text, layout and colours live in poster.html. The page is HIYER's slide, 26.7 x 20 in;
+poster.html lays the poster out at 48.06 x 36 in and shrinks it by 5/9 onto it. --tms renders the
+layout at 1:1 instead (48.06 x 36 in), for TMS 2027 or any 4:3 board.
+The build fails (exit 1) if an image or the font doesn't load, an emoji doesn't draw in colour,
+text spills out of its box or off the page or runs into other text or a picture, any live text is
+under HIYER's 21 pt on the page (37.8 pt in the layout, 31.5 pt on the 40 x 30 in board; no
+exceptions, picture credits included), or a QR code doesn't scan back to its link.
+"""
+from __future__ import annotations
+
+import functools
+import http.server
+import sys
+import threading
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE                             # served over HTTP; fonts/ and images/ sit here
+FIGURES = HERE / "figures"
+PDF = HERE / "poster.pdf"
+PREVIEW = HERE / "poster.png"
+PAGE_W_IN, PAGE_H_IN = 26.7, 20        # HIYER's slide; their board is this at 150 %, 40 x 30 in
+SCALE = 5 / 9                           # poster.html's layout (48.06 x 36 in) -> the page
+BOARD = 1.5                             # the page -> HIYER's 40 x 30 in board
+MIN_PAGE_PT = 21                        # HIYER's template: text "roughly 21 pt font or larger", on this page
+MIN_PT = MIN_PAGE_PT / SCALE            # the same in poster.html's layout: 37.8 pt
+TMS_W_IN, TMS_H_IN = 48.06, 36          # the layout at 1:1 (TMS 2027's size is still to confirm)
+TMS_PDF = HERE / "poster-tms-48x36.pdf"
+
+# QR codes this folder makes: file in figures/ -> link
+QR_CODES = {
+    # The corrosion section of the Digital Alloy Lab project page (docs/index.html#corrosion, added
+    # in this PR). Until it is merged to main the link opens the top of the page.
+    "qr-project-page.svg": "https://vertical-cloud-lab.github.io/digital-alloy-lab/#corrosion",
+}
+# QR codes the poster borrows from ../build.py: path relative to poster.html -> link
+BORROWED_QR: dict[str, str] = {}
+
+
+def qr_codes():
+    import segno
+
+    FIGURES.mkdir(exist_ok=True)
+    for name, url in QR_CODES.items():
+        qr = segno.make(url, error="q", micro=False)
+        qr.save(FIGURES / name, kind="svg", border=0, dark="#111111", light=None, xmldecl=False, omitsize=True)
+        qr.save(FIGURES / Path(name).with_suffix(".png").name, kind="png", border=4, scale=30, dark="black", light="white")
+        print(f"  {name}: version {qr.version}, error level {qr.error} -> {url}")
+
+
+CHECK = r"""
+([W, H, MIN_PT, SCALE]) => {
+  const IN = 96, problems = [], page = document.querySelector('.poster-page');
+  const pr = page.getBoundingClientRect();
+  for (const el of page.querySelectorAll('*')) {
+    const b = el.getBoundingClientRect();
+    if (!b.width && !b.height) continue;
+    if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+    if (b.right > pr.right + 1 || b.bottom > pr.bottom + 1 || b.left < pr.left - 1 || b.top < pr.top - 1)
+      problems.push(`<${el.tagName.toLowerCase()}> "${el.textContent.trim().slice(0, 40)}" runs off the page`);
+    if (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) {
+      const cs = getComputedStyle(el);
+      // captions, labels and prompt bubbles have a fixed box, so text past it is clipped or spills
+      const boxed = el.matches('figcaption, .label, .tag');
+      if (boxed || (cs.overflow !== 'visible' && el.tagName.toLowerCase() !== 'figure'))
+        problems.push(`text overflows its box: "${el.textContent.trim().slice(0, 40)}"`);
+    }
+  }
+  // the absolutely placed text boxes must not spill past their width either
+  for (const el of page.querySelectorAll(':scope > p, :scope > div, :scope > h1')) {
+    const r = el.getBoundingClientRect();
+    for (const c of el.querySelectorAll('*')) {
+      const b = c.getBoundingClientRect();
+      if (b.width && b.right > r.right + 2) { problems.push(`"${c.textContent.trim().slice(0, 40)}" sticks out of its box by ${((b.right - r.right) / IN).toFixed(2)} in`); break; }
+    }
+  }
+  // text must not run into another element's text or picture (cards, the plum column and the
+  // camera lines are drawn under or over things on purpose)
+  const parts = [...page.children].filter(el => !el.matches('.card, .navy, svg.overlay'));
+  const textRects = el => {
+    const out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) {
+      if (!w.currentNode.textContent.trim()) continue;
+      const r = document.createRange(); r.selectNodeContents(w.currentNode);
+      for (const b of r.getClientRects()) if (b.width && b.height) out.push(b);
+    }
+    return out;
+  };
+  const picRects = el => (el.matches('img, figure, svg, .mosaic') ? [el] : [...el.querySelectorAll('img, figure, svg')])
+    .map(e => e.getBoundingClientRect());
+  const meet = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+  const rects = parts.map(el => ({text: textRects(el), pics: picRects(el)}));
+  parts.forEach((el, i) => {
+    const r = el.getBoundingClientRect();
+    if (rects[i].text.some(a => a.left < r.left - 2 || a.right > r.right + 2))
+      problems.push(`a line of "${el.textContent.trim().slice(0, 40)}" runs past its box's sides`);
+  });
+  for (let i = 0; i < parts.length; i++)
+    for (let j = 0; j < parts.length; j++) {
+      if (i === j) continue;
+      const other = (j > i ? rects[j].text : []).concat(rects[j].pics);
+      if (rects[i].text.some(a => other.some(b => meet(a, b))))
+        problems.push(`text runs into another element: "${parts[i].textContent.trim().slice(0, 40)}" and "${(parts[j].textContent.trim() || parts[j].getAttribute('alt') || parts[j].tagName).slice(0, 40)}"`);
+    }
+  let smallest = 999;
+  const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (!n.textContent.trim()) continue;
+    const el = n.parentElement;
+    if (el.closest('svg')) continue;
+    const pt = parseFloat(getComputedStyle(el).fontSize) * 72 / 96;
+    smallest = Math.min(smallest, pt);
+    if (pt < MIN_PT - 0.01)
+      problems.push(`${(pt * SCALE).toFixed(1)} pt on the page (${pt.toFixed(1)} pt in the layout): "${n.textContent.trim().slice(0, 40)}"`);
+  }
+  // emoji come from the system's colour emoji font: draw each one and look for its colour (a face is
+  // yellow), so a missing font fails here instead of printing an empty box
+  for (const el of page.querySelectorAll('.emoji')) {
+    const cs = getComputedStyle(el), c = document.createElement('canvas'), ctx = c.getContext('2d');
+    c.width = c.height = 160;
+    ctx.font = `${cs.fontWeight} 100px ${cs.fontFamily}`;
+    ctx.textBaseline = 'top';
+    ctx.fillText(el.textContent.trim(), 10, 10);
+    const d = ctx.getImageData(0, 0, 160, 160).data;
+    let coloured = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 128 && d[i] - d[i + 2] > 80) coloured++;
+    if (coloured < 200) problems.push(`emoji "${el.textContent.trim()}" did not draw in colour: install a colour emoji font (Noto Color Emoji on Linux)`);
+  }
+  for (const img of document.images)
+    if (!img.complete || !img.naturalWidth) problems.push(`image did not load: ${img.getAttribute('src')}`);
+  const fams = [...document.fonts].filter(f => f.family.replace(/"/g, '') === 'PosterSans');
+  if (!fams.some(f => f.status === 'loaded') || fams.some(f => f.status === 'error')) problems.push('the PosterSans font did not load');
+  const qrs = [...document.querySelectorAll('img.qr')].map(img => {
+    const b = img.getBoundingClientRect();
+    return {src: img.getAttribute('src'), x: b.left / IN, y: b.top / IN, w: b.width / IN, h: b.height / IN};
+  });
+  return {problems, qrs, smallest};
+}
+"""
+
+
+class _Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def render(tms: bool = False):
+    from playwright.sync_api import sync_playwright
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(_Quiet, directory=str(ROOT)))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    errors = []
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            w_in, h_in = (TMS_W_IN, TMS_H_IN) if tms else (PAGE_W_IN, PAGE_H_IN)
+            page = browser.new_page(viewport={"width": round(w_in * 96), "height": round(h_in * 96)})
+            page.on("pageerror", lambda e: errors.append(f"page error: {e}"))
+            page.on("requestfailed", lambda r: errors.append(f"failed to load {r.url}"))
+            page.on("response", lambda r: r.status >= 400 and errors.append(f"HTTP {r.status} for {r.url}"))
+            page.emulate_media(media="print")
+            page.goto(f"http://127.0.0.1:{server.server_port}/poster.html", wait_until="networkidle")
+            if tms:   # the layout at 1:1
+                page.add_style_tag(content=f"@page {{ size: {TMS_W_IN}in {TMS_H_IN}in; margin: 0; }} "
+                                           f"html, body {{ width: {TMS_W_IN}in; height: {TMS_H_IN}in; }} "
+                                           ".poster-page { transform: none; }")
+            page.evaluate("document.fonts.ready.then(() => true)")
+            report = page.evaluate(CHECK, [w_in, h_in, MIN_PT, SCALE])
+            page.pdf(path=str(pdf_path(tms)), width=f"{w_in}in", height=f"{h_in}in", print_background=True,
+                     prefer_css_page_size=True, margin={"top": "0", "right": "0", "bottom": "0", "left": "0"})
+            browser.close()
+    finally:
+        server.shutdown()
+    report["problems"] = errors + report["problems"]
+    return report
+
+
+def pdf_path(tms: bool) -> Path:
+    return TMS_PDF if tms else PDF
+
+
+def finish_pdf(report, tms: bool = False):
+    """Drop Chrome's timestamps (so an unchanged poster rebuilds byte for byte), write the
+    preview, and scan every QR code back out of the PDF."""
+    import cv2
+    import numpy as np
+    import pymupdf
+
+    PDF = pdf_path(tms)                                            # noqa: N806
+    PREVIEW = PDF.with_suffix(".png")                              # noqa: N806
+    page_w, page_h = (TMS_W_IN, TMS_H_IN) if tms else (PAGE_W_IN, PAGE_H_IN)
+    doc = pymupdf.open(PDF)
+    meta = doc.metadata
+    meta.update(creationDate="", modDate="", creator="poster.html, rendered by build.py in headless Chrome")
+    doc.set_metadata(meta)
+    tmp = PDF.with_name(PDF.stem + ".tmp.pdf")
+    doc.save(tmp, garbage=1, deflate=True, no_new_id=True)
+    doc.close()
+    tmp.replace(PDF)
+
+    problems = []
+    doc = pymupdf.open(PDF)
+    page = doc[0]
+    w, h = page.rect.width / 72, page.rect.height / 72
+    if doc.page_count != 1 or abs(w - page_w) > 0.01 or abs(h - page_h) > 0.01:
+        problems.append(f"{PDF.name}: {doc.page_count} page(s), {w:.2f} x {h:.2f} in")
+    zoom = 2400 / page.rect.width                                  # 2400 px wide
+    page.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom)).save(PREVIEW)
+    links = {f"figures/{k}": v for k, v in QR_CODES.items()} | BORROWED_QR
+    for qr in report["qrs"]:
+        pad = 0.3
+        clip = pymupdf.Rect((qr["x"] - pad) * 72, (qr["y"] - pad) * 72, (qr["x"] + qr["w"] + pad) * 72,
+                            (qr["y"] + qr["h"] + pad) * 72)
+        pix = page.get_pixmap(dpi=200, clip=clip)
+        img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
+        text, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.cvtColor(img[:, :, :3], cv2.COLOR_RGB2GRAY))
+        want = links.get(qr["src"])
+        if text != want:
+            problems.append(f"QR code {qr['src']} scans as {text!r}, expected {want!r}")
+        else:
+            print(f"  QR code {qr['src']} ({qr['w'] * 2.54:.1f} cm) scans as {text}")
+    return problems
+
+
+def main():
+    tms = "--tms" in sys.argv[1:]
+    qr_codes()
+    report = render(tms)
+    problems = report["problems"] + finish_pdf(report, tms)
+    s = report["smallest"]
+    if tms:
+        print(f"{TMS_PDF.name} ({TMS_W_IN} x {TMS_H_IN} in) written; smallest live text {s:.1f} pt")
+        if problems:
+            print("PROBLEMS:\n  " + "\n  ".join(problems))
+            sys.exit(1)
+        print("checks passed")
+        return
+    print(f"{PDF.name} ({PAGE_W_IN} x {PAGE_H_IN} in) and {PREVIEW.name} written; smallest live text "
+          f"{s * SCALE:.1f} pt on the page (HIYER's floor: {MIN_PAGE_PT} pt) = {s:.1f} pt in the layout "
+          f"= {s * SCALE * BOARD:.1f} pt at 40 x 30 in")
+    if problems:
+        print("PROBLEMS:\n  " + "\n  ".join(problems))
+        sys.exit(1)
+    print("checks passed")
+
+
+if __name__ == "__main__":
+    main()

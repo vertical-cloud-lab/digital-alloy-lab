@@ -1,0 +1,6 @@
+{
+  "filename": "/workspace/poster_review/glance_first_impression.txt",
+  "content": "The poster proposes automating corrosion screening to help get 3D-printed copper alloys onto Navy ships sooner. My eye landed first on \u201cAutomated corrosion screening,\u201d then on the orange \u201conto Navy ships sooner.\u201d\n",
+  "entry_id": "f4ccf43e-e928-407a-847e-4d9d402fd1d2",
+  "entry_name": "glance_first_impression.txt"
+}

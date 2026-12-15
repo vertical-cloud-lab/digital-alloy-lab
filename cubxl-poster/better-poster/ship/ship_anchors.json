@@ -1,0 +1,42 @@
+{
+  "image_size": [
+    2600,
+    1400
+  ],
+  "propeller": [
+    602,
+    1196
+  ],
+  "propeller_port": [
+    454,
+    1192
+  ],
+  "pipes": [
+    1708,
+    980
+  ],
+  "pipes_box": [
+    1292,
+    917,
+    2066,
+    1168
+  ],
+  "hull_box": [
+    65,
+    103,
+    2535,
+    1297
+  ],
+  "waterline_y": 1045,
+  "waterline_ends": [
+    [
+      305,
+      1037
+    ],
+    [
+      2451,
+      1049
+    ]
+  ],
+  "notes": "pixels in ship.png, origin top-left; boxes are [x0, y0, x1, y1]; propeller = starboard hub center; pipes = fire main, camera-facing side; waterline_y = the design waterline (in the black boot-top band) at mid-length; waterline_ends = that line at the transom and at the stem."
+}
