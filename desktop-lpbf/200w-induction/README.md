@@ -526,8 +526,10 @@ absorptivity 0.20 (and 0.15), 76 µm spot ([`out/windows_hot_layers.csv`](out/wi
   - **The 15–45 µm cut** has a d50 of 37–40 µm, so about 0.23–0.30, but a 300 g charge gives only about 1–11 g of it.
   - Both from `sieved_cut_absorptivity` in [`out/atomizer_powder.json`](out/atomizer_powder.json). It is an estimate
     that treats a sieve cut like a sieved gas-atomized fraction of the same d50.
-  - So plan on the 400 °C block, which opens all eight alloys at 0.15 as well as at 0.20, and measure each cut's
-    absorptivity (rank 3).
+  - So plan on the 400 °C block. In the model it keeps all eight alloys open down to A = 0.13, at 18–119 mm²/s; pure
+    Al closes at 0.12 and Al-Fe at 0.11. On a 300 °C block pure Al and Al-Fe are already closed at 0.15, and 6061 and
+    Al-Ce close at 0.13 ([`out/low_absorptivity_check.json`](out/low_absorptivity_check.json);
+    `python models/low_absorptivity_check.py`). Measure each cut's absorptivity (rank 3).
 - **Hold times are short.** A single layer on a 20 × 20 mm face at 33–145 mm²/s takes 3–12 s of scanning (model). The
   block's soak, not the scan, sets how long the alloy sits at 300–400 °C. That is minutes, against hours in an LPBF
   build on a heated plate, though Velikajne 2026 saw 7075 lose about 1 wt% Zn and 0.3 wt% Mg at every preheat up to
@@ -1468,6 +1470,7 @@ time (EB 117) for the top plate, the frames and the hot block.
 | File | What it settles | Outputs | Checks |
 |---|---|---|---|
 | [`models/atomizer_powder.py`](models/atomizer_powder.py) | Grams of powder per rePOWDER run in LPBF and other size cuts, from published aluminum distributions moved to the lab's 40 kHz; Lang's droplet size; how much powder each test needs | `out/atomizer_powder.json` | The split lognormal passes through each source's D10, D50 and D90 exactly. Lang's 60 to 40 kHz factor of 1.31 against AMAZEMET's own d50 ranges, 1.29–1.33. The lab's own bronze D50 is 2.2× Lang's, inside Singh's 1.5–2.8× (`lab_bronze_check`). Each sieve cut's d50 is mapped onto Solyaev 2025's absorptivity by d50 (`sieved_cut_absorptivity`, an estimate) |
+| [`models/low_absorptivity_check.py`](models/low_absorptivity_check.py) | The hot-layer search (174 W, 30 µm layers) on 300 and 400 °C blocks at A = 0.20 down to 0.10, for coarse sieve cuts | `out/low_absorptivity_check.json` | All eight open on a 400 °C block down to A = 0.13; six of eight on a 300 °C block at 0.14–0.15 (§3.6) |
 | [`models/medapati_check.py`](models/medapati_check.py) | Medapati 2026's dense AlSi10Mg set (180 W, 1.2 m/s, 20 µm, 0.11 mm hatch) run through the window model at A = 0.20–0.30 on 25 and 200 °C plates | `out/medapati_check.json` | Tang sum 1.06 at A = 0.20 and 0.77 at 0.26 (25 °C), alongside Kempen's 1.01–1.11 (§3.2, §6.1) |
 | [`models/repowder_casting.py`](models/repowder_casting.py) | Freezing a charge in the rePOWDER's crucible (route A), pouring into a chill mold (route B), pour rates through each nozzle, and the heat a run puts into the chamber | `out/repowder_casting.json` | Heat loss bracketed against the 3.9 kW the generator held at 1300 °C; a 19 mm chill rod against Khajeh 2011's castings; the orifice against the measured pours of Al (0.8 g/s or more) and bronze (5.1 g/s) (§4) |
 | [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`. By mode: `compare400` gives `windows_200_vs_400.csv`; `trapp` gives `trapp_onset.json`; `delivered` gives `windows_delivered.csv`; `margins` gives `windows_margins.csv`, `kempen_check.json` and `martucci_check.json`; `hotlayer` gives `windows_hot_layers.csv` (single powder layers on a 25–400 °C block, §3.6) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1); Kempen 2011's 99 % dense 200 W sets at Tang's limit, and Martucci 2022's dense 95 W sets past it (§3.2) |
@@ -1479,7 +1482,7 @@ time (EB 117) for the top plate, the frames and the hot block.
 
 **How to run them.** Run from this folder with Python 3 and numpy, scipy, pandas and matplotlib.
 - `python models/atomizer_powder.py`, `python models/repowder_casting.py` and `python models/medapati_check.py` take
-  a few seconds each.
+  a few seconds each, and `python models/low_absorptivity_check.py` about 12 s.
 - `python models/meltpool_200w.py` takes about 100 s from an empty cache. Its modes then reuse that cache:
   `hotlayer` takes about 12 s, and `compare400`, `delivered`, `margins` and `trapp` 1–3 s each.
 - `python models/fd_check.py` takes about 4 min, and `python models/fd_check.py sections` about 30 s.
@@ -1573,7 +1576,10 @@ for.
   much powder each test needs. It was checked against the lab's own bronze, which points to the coarser published
   runs (§5). It also estimates each sieve cut's absorptivity from a published size effect (§3.6).
 - **Searched windows for single powder layers on a hot block.** At 174 W, 30 µm layers on a 300–400 °C block open
-  every alloy the model covers (§3.6).
+  every alloy the model covers. A 400 °C block keeps all eight open down to an absorptivity of 0.13, which covers
+  the 0.14–0.23 estimated for a coarse 15–63 µm cut (§3.6).
+- **Checked a dense 200 W build from ultrasonic powder against the model.** Medapati's AlSi10Mg settings sit at
+  Tang's own limit of 1, as Kempen's do, past the 0.45 margin the windows keep (§6.1).
 - **Re-ranked the options.** For each: what it tells you, how well it predicts LPBF, hardware and prices, safety,
   time and reuse. New cost bundles for the powder-layer kit and the rePOWDER casting kit (§1, §6).
 - **Wrote the plan** for the best option, with gates and a calibration on the shelf AlSi10Mg, the 4047 the lab
@@ -1581,6 +1587,8 @@ for.
 - **Dropped the outside machines.** Utah's Aconity MIDI and BYU's Concept Laser M2 are out, and the custom furnace is
   kept as a backup (§6.5, §7).
 - **Ran two Edison runs** and fetched and committed them, with e-mail addresses removed. A third was refused (§10).
+  Part of its topic was covered by hand: the absorptivity of sieve cuts, a DLR group's cast-then-powder funnel, and
+  two 2026 reports on ultrasonic aluminum powder (§3.6, §5, §6.2).
 - **Kept what doesn't depend on the furnace:**
   - the 200 W and 400 W window models;
   - the finite-volume check;
