@@ -502,7 +502,7 @@ Makers and patents:
 41. nLIGHT, Back-reflection protection. [nlight.net](https://www.nlight.net/back-reflection-protection)
 42. Laser Focus World, Fiber laser allows processing of highly reflective materials (read through search excerpts). [laserfocusworld.com](https://www.laserfocusworld.com/industrial-laser-solutions/article/14216489/fiber-laser-allows-processing-of-highly-reflective-materials)
 43. US 7,839,902, Fibre laser system (SPI, now TRUMPF Laser UK). [Google Patents](https://patents.google.com/patent/US7839902B2/en)
-44. US 8,213,753, cladding-mode stripper and angled capillary (SPI). [Google Patents](https://patents.google.com/patent/US8213753B2/en)
+44. US 8,213,753, System for delivering the output from an optical fibre (SPI): cladding-mode stripper and angled capillary. [Google Patents](https://patents.google.com/patent/US8213753B2/en)
 45. US 7,764,723, High brightness laser module (IPG). [Google Patents](https://patents.google.com/patent/US7764723B2/en)
 46. US 10,310,201, Back-reflection protection and monitoring in fiber and fiber-delivered lasers (nLIGHT). [Google Patents](https://patents.google.com/patent/US10310201)
 
