@@ -69,7 +69,9 @@ From the makers' data sheets and listings, read 2026-12-15; every source, and 63
 | LMPAEK (Victrex AM 200) | no | 380–420 / 120–155 | – | 151 | – | about $1,000 per 0.5 kg |
 
 Every carbon-filled grade is sold in black only, and carbon black absorbs strongly at 1 µm. Bambu dries PPS-CF and
-PPA-CF on a 110–120 °C bed for 10–12 h, so drying needs no oven; annealing does (PPS-CF 180–220 °C).
+PPA-CF on a 110–120 °C bed for 10–12 h, so drying needs no oven; annealing does (PPS-CF 180–220 °C). No paper or
+maker gives creep for any printed grade above 100 °C; [`details.md`](details.md#creep-grade-by-grade) has what is
+published for each.
 
 ## Bill changes for B, K and C
 

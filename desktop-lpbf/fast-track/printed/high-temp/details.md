@@ -61,6 +61,23 @@ What this says:
   ([forum](https://forum.bambulab.com/t/my-first-time-printing-bambulab-pps-cf/168571)). Unfilled PPS stuck poorly
   ([forum](https://forum.bambulab.com/t/my-first-time-using-pps-without-cf/178328)).
 
+### Creep, grade by grade
+
+No paper or maker gives creep for a printed grade at the 60–150 °C these parts would see
+([Edison](edison/printing-annealing-creep/answer.md), question 3). What there is:
+
+| Grade | What's published | What it means here |
+|---|---|---|
+| PPS-CF | Creep of molded woven CF/PPS laminates at 40–80 °C, below Tg, in short tests ([Dias 2016](https://doi.org/10.1007/s11043-016-9294-z), [Pierik 2019](https://doi.org/10.1007/s11043-019-09416-1)); physical aging slows it. Nothing above Tg (about 90–100 °C), where creep speeds up | below about 85 °C a printed part should hold its shape; above Tg only a test will say. Annealing to over 50 % crystallinity is the documented way to improve it at 80–90 °C (Edison) |
+| PPS-GF20 | Nothing on creep. Its HDT curves, a 2 K/min ramp, start to bend under 1.8 MPa near 90 °C after a 130 °C anneal (Polymaker's TDS) | as PPS-CF, from about half the modulus |
+| PPA-CF | Nothing on creep, printed or molded. A printed PPA-CF15's modulus falls from 2.44 GPa at 20 °C to 0.40 GPa at 180 °C ([Cigane 2026](https://doi.org/10.3390/polym18121422)) | Tg 85 °C: expect creep above it |
+| PC | Nothing for printed PC above 100 °C | Tg 145 °C, so glassy to about 130 °C, but about a quarter of PPS-CF's stiffness in XY |
+| PEI 9085 | Nothing for printed PEI | glassy at 100–130 °C (Tg 186 °C), but the H2D can't print it |
+
+The CalculiX runs take a printed grade's 10 h modulus as 0.75–0.85 of its short-term modulus (an estimate, from
+issue 260), so at the arm's temperature the blade sinks a further 79–202 µm in 10 h, against none for 6061
+([`out/fea_coated.md`](out/fea_coated.md)). Coupon 1 measures it.
+
 ## Ways around the old limits, and what each does
 
 | Way around | What it fixes | What it doesn't | Source |
