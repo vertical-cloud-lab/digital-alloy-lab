@@ -78,8 +78,8 @@ def h_alumina(T):
 #               https://mtixtl.com/products/cylindrical-high-purity-alumina-crucible-for-thermal-analysis),
 #               and every alumina heating and freezing case below runs at least 12 times faster than that: the
 #               15 g charge heats at 120-1020 C/min (300-1200 W), and its slowest modeled cooling, through the
-#               mushy zone in the crucible, is about 60 C/min. The cool-down after freezing, not modeled here,
-#               still runs at about 70 C/min at 400 C and 9 C/min at 100 C with these losses and heat capacities.
+#               mushy zone in the crucible, is about 60 C/min. The cool-down after freezing (cool_down() below)
+#               still runs at about 70 C/min at 400 C and 9 C/min at 100 C.
 CRU = dict(od=30e-3, id=22e-3, h=32e-3, base=4e-3, rho_g=1.80, alumina_g=0.0)
 ALU = dict(od=25e-3, id=20e-3, h=25e-3, base=2e-3, rho=3.9)
 ALU_G = (math.pi / 4 * (ALU["od"] ** 2 - ALU["id"] ** 2) * (ALU["h"] - ALU["base"])
@@ -215,6 +215,29 @@ def freeze(m_al, mode, T0=750.0, T_m=660.0, freeze_range=50.0, setup="bn"):
                 t_freeze_s=t_f, mushy_cooling_K_s=freeze_range / t_f, sdas_um_estimate=lam2)
 
 
+def cool_down(setup, T_start=610.0, T_end=60.0, marks=(400.0, 200.0, 100.0, 60.0),
+              rates_at=(400.0, 300.0, 200.0, 100.0)):
+    """After freezing (T_start is the bottom of freeze()'s 50 C range), the power-off cool-down of charge and cup, in
+    the crucible with no chill: minutes to reach each mark and the cooling rate at each temperature in rates_at. With
+    the chill it cools faster, so these times are an upper bound for the chilled cup. Used for the cycle time of a
+    cast and for the alumina crucible's 5 C/min rating."""
+    c = SETUPS[setup]
+    m_al, m_gr, m_ox = CHARGE_G[setup], crucible_mass_g(c), c["alumina_g"]
+
+    def heat_cap(T):
+        return m_al * cp_al(T) + m_gr * cp_graphite(T) + m_ox * cp_alumina(T)
+
+    dt, t, T, out = 0.05, 0.0, T_start, {}
+    while T > T_end:
+        T -= losses(T, c=c) / heat_cap(T) * dt
+        t += dt
+        for Tm in marks:
+            if T <= Tm and f"to {Tm:.0f} C" not in out:
+                out[f"to {Tm:.0f} C"] = t / 60.0
+    rates = {f"{Tr:.0f} C": losses(Tr, c=c) / heat_cap(Tr) * 60.0 for Tr in rates_at}
+    return dict(setup=setup, charge_g=m_al, T_start_C=T_start, minutes=out, rate_C_per_min=rates)
+
+
 def evaporation(T_c=750.0, area=math.pi * 0.010 ** 2):
     """Zn (7075: 5.6 wt%, about 2.4 at%) and Mg (2.5 wt%, about 2.8 at%, activity coefficient 0.3: estimate) leaving a
     20 mm melt surface. Vacuum: Hertz-Knudsen, J = p sqrt(M / (2 pi R T)). Argon at 1 atm: diffusion through a 5 mm
@@ -271,6 +294,7 @@ if __name__ == "__main__":
                       for P in (300.0, 600.0, 1200.0)]
     res["freeze"] = {f"{su}, {m}": freeze(CHARGE_G[su], m, setup=su) for su in SETUPS
                      for m in ("in crucible", "Cu chill", "water drop") if not (su == "alumina" and m == "water drop")}
+    res["cool_down"] = {su: cool_down(su) for su in SETUPS}
     res["evaporation_750C"] = evaporation()
     res["laser_down_the_tube"] = window_geometry()
     (OUT / "furnace_casting.json").write_text(json.dumps(res, indent=1))

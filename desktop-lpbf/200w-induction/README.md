@@ -382,12 +382,12 @@ What the models say ([`models/furnace_casting.py`](models/furnace_casting.py),
   more than 5 °C/min
   ([listing](https://mtixtl.com/products/cylindrical-high-purity-alumina-crucible-for-thermal-analysis), 2026-12-15).
   The model heats the crucible at 120–440 °C/min, and even its slowest modeled step, freezing with the power off,
-  cools it at about 60 °C/min. The cool-down after that, with the model's losses and heat capacities, still runs at 70
-  °C/min at 400 °C and 9 °C/min at 100 °C. Held to 5 °C/min, a cast would take about 5 h, 2.4 h each way, and would
-  freeze through a 50 °C range in 10 min (calculation), for an SDAS near 85 µm (estimate, from the model's SDAS rule),
-  at the coarse end of the casting review's range for freezing in a crucible (table below). So the BN-washed cup is
-  the casting route, and the alumina crucible is for slow melts. Whether a crucible this thin survives faster rates is
-  untested.
+  cools it at about 60 °C/min. The cool-down after that still runs at 70 °C/min at 400 °C and 9 °C/min at 100 °C
+  (model, `cool_down` in [`out/furnace_casting.json`](out/furnace_casting.json)). Held to 5 °C/min, a cast would take
+  about 5 h, 2.4 h each way, and would freeze through a 50 °C range in 10 min (calculation), for an SDAS near 85 µm
+  (estimate, from the model's SDAS rule), at the coarse end of the casting review's range for freezing in a crucible
+  (table below). So the BN-washed cup is the casting route, and the alumina crucible is for slow melts. Whether a
+  crucible this thin survives faster rates is untested.
 - **Skin depth** at 45 kHz is 0.47 mm in 6061 at 25 °C, 0.70 mm at 400 °C, 1.2 mm in liquid Al and 7.5 mm in graphite.
 
 **How the routes compare** (cooling rate and SDAS ranges from Edison's casting review; they depend on geometry):
@@ -825,6 +825,17 @@ trusting the screen.
 **Budget.** About $12,500–19,500 (station plus casting kit; parts.csv rows, search-result prices and estimates).
 Add the hot block, $740–1,500, from week 2.
 
+**Throughput (estimate).** About two compositions a week for one half-time student once the steps are routine, at
+20–40 g of metal each (two buttons). A cast takes about 45 min to 3 h, mostly pumping, which can run while the student
+polishes: the furnace's anneal logs record pump-downs of 7–20 min before an argon backfill in three runs and 55 min to
+2.6 h in three others (IFrun055–IFrun060;
+[IFrun060](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun041-060/IFrun060_Ni4N5_056,057_1200C_12h.txt),
+[IFrun059](https://github.com/vertical-cloud-lab/custom-induction-furnace/blob/7b43a1c/docs/data_log/IFrun041-060/IFrun059_Ni4N5_053,054_1200C_12h.txt)).
+The rest is short in the model: 1.5–5 min to reach 750 °C at 600–300 W absorbed, the 3–5 min hold, 9 s to freeze on
+the chill, and at most 11 min to cool to 100 °C ([`out/furnace_casting.json`](out/furnace_casting.json)). Sectioning,
+blasting, lasing at three plate temperatures, calorimetry and metallography add about a day per composition when
+samples are batched. A build on Utah's machine would need about 1 kg of powder per composition instead (§5.6).
+
 **Who.** One student half time, plus BYU shop time (EB 117) for the fixture and the hot block, and time to machine the
 graphite cups (estimate).
 
@@ -845,7 +856,7 @@ graphite cups (estimate).
 | [`models/meltpool_200w.py`](models/meltpool_200w.py) | Pools, cooling rates, LPBF windows and the reach map at 200 W | `out/tracks_200w.csv`, `windows_200w.csv`, `reach_map_200w.json`, `meltpool_200w.json`; `windows_200_vs_400.csv` (`compare400` mode, the same search at 400 W); `trapp_onset.json` (`trapp` mode); `windows_delivered.csv` (`delivered` mode, the compare400 search at the power the optics deliver) | Rosenthal within about 10 % of the Eagar–Tsai cooling rate where pools are at least three spot radii long; bare 6061 against the commissioning ladder and Sonawane 2021; the melting onset against Trapp 2017 (§3.1) |
 | [`models/induction_em.py`](models/induction_em.py) | Axisymmetric eddy-current model: coupling, coil inductance and generator limits for a pancake coil under a plate and for the furnace coil with a BN-washed graphite cup or an alumina crucible in a graphite cup, at 30, 45 and 60 kHz; whether a pancake coil tunes on the same head | `out/induction_em.json`, `induction_em_profiles.npz` | Fitted decay 0.4717 mm against the skin-depth formula's 0.4745 mm; halving the mesh changes plate power by 0.9 %; reflected and volume resistance agree (0.0030045 against 0.0030041 Ω) |
 | [`models/plate_thermal.py`](models/plate_thermal.py) | 3D implicit plate model with PI control: does induction hold 400 °C under the laser? | `out/plate_thermal.json`, `plate_thermal_traces.npz` | Hold power against radiation and convection losses by hand; time-step and floor cases |
-| [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze and evaporation for the two new cups (the furnace's own holds about 2 g); whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
+| [`models/furnace_casting.py`](models/furnace_casting.py) | Lumped melt, freeze, cool-down and evaporation for the two new cups (the furnace's own holds about 2 g); whether a laser fits down the tube | `out/furnace_casting.json` | Losses against heat-up power; vapor pressures from [`preheat_500.py`](../preheat_500.py) |
 | [`models/fd_check.py`](models/fd_check.py) | Steady 3D finite-volume conduction with temperature-dependent properties and latent heat: do the preheat and pool-matching rules hold? | `out/fd_check.json`; `out/fd_sections.npz` (`sections` mode) | Constant-property runs match Eagar–Tsai's depth and width within 0.5 % (length 1.2 %); 1.5× grid moves depth and width by under 1 % (length 1.1 %); every case converged to 0.05 K |
 | [`models/kou_index.py`](models/kou_index.py) | Kou's crack index from any Scheil curve (a Thermo-Calc or Pandat export); a closed-form check on binary Al–Si, and where the index peaks for each cutoff | `out/kou_index.json` | Within −4 % to +20 % of Hyer's Pandat values at seven Al–Si compositions; 1 K sampling within 1.4 % of the closed form; a 1.56 wt% instead of 1.65 wt% solubility moves the index by up to 2 % |
 | [`models/costs.py`](models/costs.py) | Option costs from parts.csv rows, search-result prices and labeled estimates | `out/costs.json` | Every line keeps its basis and URL |
@@ -905,7 +916,7 @@ Hyer printed and cracked), the paper's abstract and Edison's extracted text deci
 - Finite-volume check with temperature-dependent properties and latent heat: the preheat and pool-matching
   rules hold for pool size within 5 %, but the preheated pool cools 3–3.4× slower (§3.4a, with a figure).
 - Eddy-current model of the furnace coil and a pancake coil; 3D plate thermal model under the laser plan; lumped
-  furnace melting, freezing and evaporation model; geometry check for a laser down the tube (§4, §5.4).
+  furnace melting, freezing, cool-down and evaporation model; geometry check for a laser down the tube (§4, §5.4).
 - Found from the furnace's SI that its graphite cup holds about 2 g of Al, so casting needs a new cup. Both models
   cover two: a BN-washed cup for up to 20 g, and a cup around a 25 mm alumina crucible for up to 15 g. MTI rates that
   crucible for heating and cooling at 5 °C/min; the modeled casts heat it 24–90 times faster and freeze it at least 12
@@ -930,6 +941,8 @@ Hyer printed and cracked), the paper's abstract and Edison's extracted text deci
   with a figure).
 - A 400 W open-architecture LPBF machine with induction preheat that the lab already plans to use, at the University
   of Utah, as a way to lase buttons before the station exists (§5.6).
+- A throughput estimate for the screen, about two compositions a week for a half-time student, from the furnace's own
+  anneal logs (pump-downs of 7 min to 2.6 h before a backfill) and the casting model (§6).
 - Ranked options, the furnace casting answer, and a plan for the best option (§1, §4, §6).
 
 **Not done**
