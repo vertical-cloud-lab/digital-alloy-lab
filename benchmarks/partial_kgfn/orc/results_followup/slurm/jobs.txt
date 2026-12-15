@@ -1,0 +1,32 @@
+2026-12-15T20:06:33Z 16423106 init a_q8 seeds 48-59 
+2026-12-15T20:06:33Z 16423107 init a_q8 seeds 60-71 
+2026-12-15T20:06:34Z 16423108 init a_q8 seeds 72-83 
+2026-12-15T20:06:34Z 16423109 init a_q8 seeds 84-95 
+2026-12-15T20:06:34Z 16423110 A eifn q8 pending+exact fantasy, local starts, seeds 48-95 (afterok:16423106:16423107:16423108:16423109)
+2026-12-15T20:06:34Z 16423111 B eifn q12+q24 pending+exact fantasy, local starts, seeds 0-47
+2026-12-15T20:06:34Z 16423128 E eifn q2+q4+q8 pending, sample_around_best sigma 0.025, seeds 0-47
+2026-12-15T20:06:35Z 16423129 E control: eifn q2+q4+q8 pending, local starts, seeds 0-7 (rerun at this commit)
+2026-12-15T20:06:35Z 16423130 init d_m32 seeds 0-11  --warmup 256 --samples 256 --thinning 8
+2026-12-15T20:06:35Z 16423131 init d_m32 seeds 12-23  --warmup 256 --samples 256 --thinning 8
+2026-12-15T20:06:35Z 16423132 init d_m32 seeds 24-35  --warmup 256 --samples 256 --thinning 8
+2026-12-15T20:06:35Z 16423133 init d_m32 seeds 36-47  --warmup 256 --samples 256 --thinning 8
+2026-12-15T20:06:35Z 16423134 D d_m32 eifn q1 (a)+(d)  --warmup 256 --samples 256 --thinning 8 seeds 0-47 (afterok:16423130:16423131:16423132:16423133)
+2026-12-15T20:06:36Z 16423135 init d_m32_hd8 seeds 0-11 --dummies 8 --warmup 256 --samples 256 --thinning 8
+2026-12-15T20:06:36Z 16423136 init d_m32_hd8 seeds 12-23 --dummies 8 --warmup 256 --samples 256 --thinning 8
+2026-12-15T20:06:36Z 16423137 init d_m32_hd8 seeds 24-35 --dummies 8 --warmup 256 --samples 256 --thinning 8
+2026-12-15T20:06:36Z 16423138 init d_m32_hd8 seeds 36-47 --dummies 8 --warmup 256 --samples 256 --thinning 8
+2026-12-15T20:06:36Z 16423139 D d_m32_hd8 eifn q1 (a)+(d) --dummies 8 --warmup 256 --samples 256 --thinning 8 seeds 0-47 (afterok:16423135:16423136:16423137:16423138)
+2026-12-15T20:06:36Z 16423140 init d_m64 seeds 0-11  --warmup 256 --samples 512 --thinning 8
+2026-12-15T20:06:37Z 16423161 init d_m64 seeds 12-23  --warmup 256 --samples 512 --thinning 8
+2026-12-15T20:06:37Z 16423162 D d_m64 eifn q1 (a)+(d)  --warmup 256 --samples 512 --thinning 8 seeds 0-23 (afterok:16423140:16423161)
+2026-12-15T20:06:37Z 16423163 init d_m64_hd8 seeds 0-11 --dummies 8 --warmup 256 --samples 512 --thinning 8
+2026-12-15T20:06:37Z 16423164 init d_m64_hd8 seeds 12-23 --dummies 8 --warmup 256 --samples 512 --thinning 8
+2026-12-15T20:06:37Z 16423165 D d_m64_hd8 eifn q1 (a)+(d) --dummies 8 --warmup 256 --samples 512 --thinning 8 seeds 0-23 (afterok:16423163:16423164)
+2026-12-15T20:36:56Z 16424326 init c_lpbf seeds 0-11 --problem lpbf --n-init 16
+2026-12-15T20:36:56Z 16424327 init c_lpbf seeds 12-23 --problem lpbf --n-init 16
+2026-12-15T20:36:57Z 16424328 init c_lpbf seeds 24-35 --problem lpbf --n-init 16
+2026-12-15T20:36:57Z 16424329 init c_lpbf seeds 36-47 --problem lpbf --n-init 16
+2026-12-15T20:36:57Z 16424331 C eifn q1 (a)+(d)+MAP, LPBF network, seeds 0-47 (afterok:16424326:16424327:16424328:16424329)
+2026-12-15T20:36:57Z 16424332 C eifn q2+q4+q8 pending+fantasy (fitted noise), local starts, LPBF network, seeds 0-47 (afterok:16424326:16424327:16424328:16424329)
+2026-12-15T20:36:57Z 16424333 init c_lpbf_nowin seeds 0-11 --problem lpbf --n-init 16 --no-window
+2026-12-15T20:36:57Z 16424334 C control: eifn q1 (a), LPBF network without the window, seeds 0-11 (afterok:16424333)

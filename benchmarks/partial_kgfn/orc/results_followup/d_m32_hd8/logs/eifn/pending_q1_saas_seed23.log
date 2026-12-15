@@ -1,0 +1,14 @@
+  eifn/pending seed 23 batch 1: regret 0.4597 (rec 0.4597), acq 3.6 s, fit 78.8 s
+  eifn/pending seed 23 batch 2: regret 0.4564 (rec 0.4564), acq 5.0 s, fit 79.6 s
+  eifn/pending seed 23 batch 3: regret 0.4322 (rec 0.4322), acq 3.5 s, fit 81.0 s
+  eifn/pending seed 23 batch 4: regret 0.4322 (rec 0.4322), acq 3.2 s, fit 81.1 s
+  eifn/pending seed 23 batch 5: regret 0.4213 (rec 0.4213), acq 5.0 s, fit 90.7 s
+  eifn/pending seed 23 batch 6: regret 0.4120 (rec 0.4213), acq 6.5 s, fit 91.1 s
+  eifn/pending seed 23 batch 7: regret 0.4120 (rec 0.4120), acq 6.0 s, fit 102.4 s
+  eifn/pending seed 23 batch 8: regret 0.0030 (rec 0.0030), acq 7.0 s, fit 91.8 s
+  eifn/pending seed 23 batch 9: regret 0.0030 (rec 0.0122), acq 7.4 s, fit 98.7 s
+  eifn/pending seed 23 batch 10: regret 0.0030 (rec 0.0030), acq 7.0 s, fit 103.6 s
+  eifn/pending seed 23 batch 11: regret 0.0030 (rec 0.0030), acq 8.0 s, fit 104.2 s
+  eifn/pending seed 23 batch 12: regret 0.0030 (rec 0.0030), acq 10.8 s, fit 121.1 s
+  eifn/pending seed 23 batch 13: regret 0.0030 (rec 0.0030), acq 8.7 s, fit 96.8 s
+  eifn/pending seed 23 batch 14: regret 0.0030 (rec 0.0030), acq 9.4 s, fit 101.3 s

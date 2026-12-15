@@ -198,12 +198,15 @@ private/
 # ORC environment locks (pip freeze, module list) are provenance, not virtualenvs (issue 343)
 !benchmarks/partial_kgfn/orc/results/env/
 !benchmarks/partial_kgfn/orc/results_fixed_fantasy/env/
+!benchmarks/partial_kgfn/orc/results_followup/env/
 # ...and so are their per-run logs and Slurm output, which *.log and *.out above would drop
 # (they kept 3242 files of the first ORC run off the branch until 2026-12-13)
 !benchmarks/partial_kgfn/orc/results/**/*.log
 !benchmarks/partial_kgfn/orc/results/**/*.out
 !benchmarks/partial_kgfn/orc/results_fixed_fantasy/**/*.log
 !benchmarks/partial_kgfn/orc/results_fixed_fantasy/**/*.out
+!benchmarks/partial_kgfn/orc/results_followup/**/*.log
+!benchmarks/partial_kgfn/orc/results_followup/**/*.out
 # The hosted fixed-fantasy rerun reads copies of committed initial fits
 # (results/mcmc_batch/init/ for seeds 0-11, orc/results/step3/init/ for 12-47) and of
 # orc/results/step3/optimum.json; keep the copies out of the repo.
