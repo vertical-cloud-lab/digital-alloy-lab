@@ -5,10 +5,92 @@ C from [PR 436](../../pareto/byu-built/README.md), the laser options, coupons fi
 owns, make or buy, printed high-temperature parts ([`../../fast-track/printed/high-temp/`](../../fast-track/printed/high-temp/README.md)),
 and the questions BYU has to answer. It asks viewers seven numbered questions to answer in the comments.
 
-**Counted:** parts, materials, outside work, tax and shipping. **Not counted:** student and shop time at BYU, which
-the video never shows as a cost. Prices over $1,000 are rounded to the nearest $500 on screen and in the narration.
+**Counted:** parts, materials, outside work, tax and shipping, and the one BYU shop that bills by the hour (PF's wire
+EDM, in C). **Not counted:** student time and the Prototyping Lab's time, which the video never shows as a cost.
+Prices over $1,000 are rounded to the nearest $500 on screen and in the narration.
 
 **On YouTube:** [youtu.be/OiqsvLdS9lY](https://youtu.be/OiqsvLdS9lY), uploaded 2026-12-15, public without notifying subscribers; 9:54 long, 26 scenes, 9 chapters ([`chapters.txt`](chapters.txt)) and 7 question cards. Playlist placement, and uploading [`captions.en.srt`](captions.en.srt) in place of YouTube's automatic captions, are left to a session with the channel's full token: a plain run's token is upload-only.
+
+## Errata
+
+After the upload, a separate read-only agent checked the narration against the sources, and each slip was then
+checked again by hand. The upload-only token can't edit the video, and replacing it would lose its link, so the
+corrections are listed here. [`scenes.py`](scenes.py) keeps the words as spoken. Each time is where the scene starts.
+
+1. **5:10 and 8:50, owned items.** Said: "If one check fails, B rises to about thirty-eight and a half thousand
+   dollars", and "Any one of these pushes B over: … an owned item failing its check".
+   - About $38,500 is the case where all four checks fail, $3,655 of lines (details.md's "An owned item fails its
+     check" row).
+   - One at a time: the vacuum puts B at about $38,000, the spare regulator ($334) puts it $180 over, and the
+     respirators and filters ($131) leave it $20 under.
+   - Source: B's bill, lines S20, G1, S13 and S14, column `bought_if_not_owned`.
+2. **0:36, where the money goes.** Said: "the laser and its cooling are the big blocks".
+   - In K they come to about $4,500, fourth of six blocks.
+   - The three biggest are the chamber, gas, bed and stages (about $10,000), the scan head, optics and controls (about
+     $7,000), and safety (about $7,000).
+   - Source: [`out/facts.json`](out/facts.json), `blocks`.
+3. **0:36 and 5:41, made parts.** Said: "students and the prototyping lab make most of them", and "Most made pieces
+   are cut at BYU".
+   - That holds for the machined pieces: 18 of C's 21, 9 of B's and K's 12
+     ([details.md](../../pareto/byu-built/details.md), "Answer").
+   - By the scene's own count for C, 18 pieces are cut at BYU and 30 go outside (3 to be honed or lapped, 27 flat ones
+     to laser cutters).
+   - The made-parts slice is thin because the machined pieces count only their stock, and the flat pieces are cheap.
+4. **0:00, intro.** Said: "Student time and shop time aren't counted".
+   - Student time and the Prototyping Lab's time aren't counted.
+   - One BYU shop bills by the hour, and it is counted: C's T3 bore on PF Manufacturing Shop's wire EDM, $370-637
+     (C's bill, line F1e).
+5. **3:14, the laser.** Said: "as the cheapest whole design with each one"; the slide's note says "Cheapest safe
+   design with each laser".
+   - The two new-laser bars are the cheapest safe designs, at about $46,500 and $50,500.
+   - The two used-laser bars are designs B and K. The cheapest safe designs with those lasers are about $33,500 (the
+     used 300 W) and $33,000 (the refurbished 200 W). B and K cost more because they buy more function.
+   - Source: [`out/phase1.csv.gz`](../../pareto/byu-built/out/phase1.csv.gz), the lowest `purchases_exp` with `safety`
+     true for each `laser`.
+6. **2:25, design K.** Said: "if this laser arrives dead, we lose time, not money".
+   - The model refunds the price but still counts $400 as lost (an estimate), so a dead laser leaves K with about $550
+     of room.
+   - Source: details.md's dead-laser row, and [`front/evaluate.py`](../../pareto/front/evaluate.py) line 755.
+7. **8:06, printed parts.** Said: "None of the sixty-two made pieces changes".
+   - Three of the 62 are bought (MK-17, MK-27e and MK-27f). None of the 62 verdicts changes.
+   - Source: [`rescreen.md`](../../fast-track/printed/high-temp/out/rescreen.md).
+8. **8:06, printed parts.** Said: "printing them would save almost nothing", then "a few hundred dollars on test
+   coupons".
+   - Printing those pieces saves $10-25 of stock, but the filament, foil tape and inserts add more, so the net is
+     $81-180 more.
+   - The coupons add $235-377. Paid from B's bill, they would put it about $150 over.
+   - Source: [`bill_changes.md`](../../fast-track/printed/high-temp/out/bill_changes.md).
+9. **1:08 and 5:10, owned items.** Said: "plus the five the lab already owns", and "Five things the lab already owns".
+   - The bill's five are the regulator, extinguisher, respirators, filters and vacuum.
+   - The slide's five put the respirators and filters in one row and add the Bambu H2D, which no bill buys.
+10. **9:13, what we need from BYU.** Said: "we need three answers from BYU".
+    - [The study's README](../../pareto/byu-built/README.md#before-ordering-settle-with-byu) lists five:
+      - the Prototyping Lab's no-fee batch;
+      - PF's rate and queue for C's T3 bore;
+      - tax-free card orders;
+      - the owned items' checks;
+      - whether the field evaluation and Facilities' work come out of the $35,000.
+    - The video asks the first, third and fifth, and leaves out Facilities' work.
+
+**Checked and kept:**
+
+- **1:59, "Its big saving is a used three-hundred-watt IPG laser".** It costs about $13,000 less than a new
+  YLR-300-AC (details.md, answer 6). K's 200 W laser and chiller cost less still.
+- **4:02, "B's purchases rise to about thirty-nine and a half thousand dollars".** This is details.md's dead-laser row,
+  $39,363. It adds the laser's full price to B's expected purchases, which already hold a quarter of that price as an
+  allowance. So it counts a replacement at the same price that carries the same allowance. With a replacement that
+  works, B comes to about $38,000.
+- **7:08, "holds a light load past two hundred degrees".** After a 230 °C anneal, PPS-GF20's HDT is 249 °C at 0.45
+  MPa and 220 °C at 1.8 MPa (Polymaker's data sheet).
+  - HDT is a short test, a loaded bar heated steadily until it bends a set amount. It isn't a long hold.
+  - The creep data stop at 80 °C
+    ([details](../../fast-track/printed/high-temp/details.md#creep-grade-by-grade)).
+
+**Sound:** the whisper check heard "as-is" as "Aziz" (4:02, 4:25), "PPA" as "PPO" (8:36), and "Trumpf's" as "Trump's"
+(3:14). [`captions.en.srt`](captions.en.srt) spells each one correctly.
+
+A session with the full token could add these to the description or pin them as a comment. The same session could
+upload the captions.
 
 ## What is here
 
