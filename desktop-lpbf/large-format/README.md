@@ -153,7 +153,7 @@ shroud's window (one head's 400 mm field shown). The shroud's inlet and outlet m
 
 Sterling's idea, as tested here, and what the study changed:
 
-1. **Motion and optics.** A portal on long X rails moves slowly and continuously while each galvo head scans a 400 mm
+1. **Motion and optics.** A portal on long X rails moves continuously, at 1-100 mm/s, while each galvo head scans a 400 mm
    field. The scan controller adds the gantry's encoder position to every command ("on the fly"), so the field slides
    along X with no seams in that direction. Heads ride their own carriages on the bridge, so the work can be shared
    across the bridge. Fiducial targets every 250 mm along the pit rim, and a camera on each head, re-register the
@@ -709,7 +709,9 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 - Concept CAD of the gantry bay and the rotary bed (CadQuery, STEP files) with four renders (sections 2, 9).
 - A hybrid seed-plus-DED estimate for the channel-wall nozzle (section 9.1).
 - A rerun of the timing model with local dosing's containment walls lased, for rings and nozzles (section 5).
-- An independent review of this README against its sources and script outputs, with its corrections applied.
+- Two independent reviews of this README against its sources and script outputs, with their corrections applied.
+- A 2D CFD of the traveling shroud (11 cases: skirt gap, suction against supply, a purge, jet speed, gantry speed
+  and a finer mesh), in place of the assumed entrainment (section 7.1).
 - ENABLE.01.27A's full text read and mapped (section 1), and a list for an FT-1-scale demonstration (section 10).
 
 **Not done**
@@ -718,8 +720,9 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
   step when lowered together is in the stitch budget.
 - **The rotary bed's turntable is not modeled.** Its arms have an FEA, but the table's bearing, drive and runout are
   estimates, and the posts' bases are taken as rigid.
-- **No CFD of a moving shroud.** PR 397's CFD is of a fixed slot, and the 10-30 % entrainment under the shroud is an
-  estimate.
+- **The shroud's CFD is 2D and isothermal.** It leaves out the shroud's ends along the bridge, the plume's heat, and
+  spatter and fume, and its scalar stands in for oxygen without modeling the purifier that would clean the
+  make-up gas.
 - **No thermal or residual-stress model** of meter-scale parts, of the containment walls, or of a large seed
   distorting before DED.
 - **Costs are classes, not quotes.** No vendor was asked.
@@ -748,6 +751,7 @@ a few weeks of machine time once FT-1 prints (estimate). The results are also EN
 | [`powder_gas.py`](powder_gas.py) | powder inventory, doser, packing, profilometer and argon | `out/powder_gas/` |
 | [`hybrid_estimate.py`](hybrid_estimate.py) | LPBF seed plus LP-DED extension | `out/hybrid/` |
 | [`walls_estimate.py`](walls_estimate.py) | the timing model with local dosing's containment walls lased | `out/timing/walls.*` |
+| [`shroud_cfd.py`](shroud_cfd.py) | 2D OpenFOAM model of the traveling shroud: enclosure gas reaching the powder (needs Docker) | `out/gas/` |
 | [`concept_cad.py`](concept_cad.py), [`concept_render.py`](concept_render.py) | concept CAD (CadQuery) and renders (PyVista) | `out/cad/` |
 | [`edison/`](edison/) | the four Edison tasks, with every artifact | |
 | [`largest-lpbf-parts/`](largest-lpbf-parts/README.md) | PR 444's study of the largest LPBF parts | |
@@ -760,5 +764,6 @@ python timing_figures.py && python timing_summary.py
 python gantry_modal.py && python ccx_bridge_check.py && python motion_budget.py
 python rotary_modal.py && python rotary_budget.py
 python powder_gas.py && python hybrid_estimate.py && python walls_estimate.py
+python shroud_cfd.py run-all                           # OpenFOAM v2406 in Docker, via ../pareto/gas-cfd/grun.sh; about 2 h
 python concept_cad.py && xvfb-run -a -s "-screen 0 1600x1000x24" python concept_render.py
 ```

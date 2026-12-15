@@ -45,6 +45,7 @@ X_FAR, Y_TOP = 700.0, 500.0         # mm: the enclosure region modeled around th
 O2_SUPPLY = 5.0                     # ppm, as powder_gas.py
 O2_ENCLOSURE = (100.0, 1000.0)      # ppm, as powder_gas.py
 ITERS, AVG = 4000, 1500
+ARGON_USD_M3 = 16.0                 # industrial argon per standard m^3 (issue 426, as powder_gas.py)
 
 CASES = [  # id, gap (mm), beta (outlet over supply, minus 1), gantry speed (m/s), mesh factor,
            # purge out of the supply skirt's underside (share of the supply), jet speed factor
@@ -55,8 +56,11 @@ CASES = [  # id, gap (mm), beta (outlet over supply, minus 1), gantry speed (m/s
     ("g5_draw20", 5.0, 0.2, 0.01, 1.0, 0.0, 1.0),
     ("g5_v100", 5.0, 0.0, 0.1, 1.0, 0.0, 1.0),
     ("g5_fine", 5.0, 0.0, 0.01, 1.5, 0.0, 1.0),
-    ("g5_purge30", 5.0, 0.0, 0.01, 1.0, 0.3, 1.0),
-    ("g5_purge30_jet15", 5.0, 0.0, 0.01, 1.0, 0.3, 1.5),
+    ("g5_spill10", 5.0, -0.1, 0.01, 1.0, 0.0, 1.0),
+    ("g5_purge10", 5.0, 0.0, 0.01, 1.0, 0.1, 1.0),
+    ("g3_spill10", 3.0, -0.1, 0.01, 1.0, 0.0, 1.0),
+    ("g3_jet15", 3.0, 0.0, 0.01, 1.0, 0.0, 1.5),
+    ("g5_spill20_fine", 5.0, -0.2, 0.01, 1.5, 0.0, 1.0),
 ]
 
 
@@ -339,6 +343,10 @@ def post_case(case):
     res["profile_x_mm"] = list(0.5 * (bins[:-1] + bins[1:]))
     res["profile_s_0_3mm"] = prof
     res["residuals_last"] = residual_tail(case)
+    # clean gas that a spill or a purge needs, made up for 8 heads of 400 mm (powder_gas.py's head), and its price
+    share = max(-meta["beta"], 0.0) + meta.get("purge_share", 0.0)
+    res["makeup_8_heads_m3_h"] = share * meta["q_in_m3_s_per_m"] * 0.4 * 3600 * 8
+    res["makeup_8_heads_usd_h"] = res["makeup_8_heads_m3_h"] * ARGON_USD_M3
     for c in O2_ENCLOSURE:
         res[f"o2_ppm_0_3mm_enc{int(c)}"] = O2_SUPPLY + res["s_mean_0_3mm"] * (c - O2_SUPPLY)
         res[f"o2_ppm_max_0_3mm_enc{int(c)}"] = O2_SUPPLY + res["s_max_0_3mm"] * (c - O2_SUPPLY)
@@ -363,17 +371,20 @@ def post():
          f"times the supply; skirts {T_SKIRT:.0f} mm thick riding gap g above the powder; strip 400 mm. s = share of "
          f"enclosure gas (0 = supply, 1 = enclosure). O2 = {O2_SUPPLY:.0f} ppm + s x (enclosure - {O2_SUPPLY:.0f} ppm). "
          f"Means over the 400 mm strip; {ITERS} iterations, fields averaged over the last {AVG}.", "",
-         "| case | gap (mm) | beta | gantry (mm/s) | cells | s, 0-1 mm | s, 0-3 mm (max) | s, 3-10 mm | "
-         "O2 at 0-3 mm, enclosure 100 / 1,000 ppm | u at 3 mm, mean (min), m/s | strip at 2.5 m/s or more | "
-         "flow into the shroud under the supply / suction skirt, share of supply | last residuals p / Ux / s |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "| case | gap (mm) | suction / supply | purge / supply | jet (m/s) | gantry (mm/s) | cells | s, 0-1 mm | "
+         "s, 0-3 mm (max) | s, 3-10 mm | O2 at 0-3 mm, enclosure 100 / 1,000 ppm | u at 3 mm, mean (min), m/s | "
+         "strip at 2.5 m/s or more | flow into the shroud under the supply / suction skirt, share of supply | "
+         "clean make-up for 8 heads (m3/h, $/h) | last residuals p / Ux / s |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         rr = r["residuals_last"]
-        L.append(f"| {r['id']} | {r['gap_mm']:g} | {r['beta']:+.1f} | {r['vg_m_s'] * 1e3:.0f} | {r['ncells']:,} | "
+        L.append(f"| {r['id']} | {r['gap_mm']:g} | {1 + r['beta']:.1f} | {r.get('purge_share', 0.0):.1f} | {r['u_in']:.1f} | "
+                 f"{r['vg_m_s'] * 1e3:.0f} | {r['ncells']:,} | "
                  f"{r['s_mean_0_1mm']:.3f} | {r['s_mean_0_3mm']:.3f} ({r['s_max_0_3mm']:.3f}) | {r['s_mean_3_10mm']:.3f} | "
                  f"{r['o2_ppm_0_3mm_enc100']:.0f} / {r['o2_ppm_0_3mm_enc1000']:.0f} ppm | "
                  f"{r['ux_3mm_mean_m_s']:.2f} ({r['ux_3mm_min_m_s']:.2f}) | {100 * r['share_field_ux_3mm_ge_2_5']:.0f} % | "
                  f"{100 * r['inflow_supply_skirt_share']:+.0f} % / {100 * r['inflow_suction_skirt_share']:+.0f} % | "
+                 f"{r['makeup_8_heads_m3_h']:.0f}, {r['makeup_8_heads_usd_h']:.0f} | "
                  f"{rr.get('p', float('nan')):.1e} / {rr.get('Ux', float('nan')):.1e} / {rr.get('s', float('nan')):.1e} |")
     (OUT / "shroud_cfd.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
