@@ -12,8 +12,10 @@ re-derives those numbers as a check and adds what they leave out:
      split into: core, cladding (through the collimator but outside the mode), collimator housing, head, mirrors
   F  tilted plates: a leveling error, a 3 deg head tilt, and the tilted focus-ladder plate (10-15 deg) in each
      orientation, which can put the retroreflection back inside the field
-  G  surface finish: the specular share of polished, machined and blasted plates (scalar scatter theory) and the
-     coupling of the diffuse share (powder, blasted plate) into the core, the collimator and onto the mirrors
+  E2 the same level plate if the offset lay along galvo 1 (lower k)
+  G  surface finish: the specular share of polished, machined and blasted plates (scalar scatter theory), the
+     coupling of the diffuse share (powder, blasted plate) into the core, the collimator and onto the mirrors, and
+     (G2) ground or machined plates, whose gentle slopes scatter into a lobe a few degrees wide (facet model)
   H  a curved melt pool at focus
   I  the fiber end: where a return that passes the collimator lands, against the core and cladding acceptance
 
@@ -219,6 +221,18 @@ for k in (K_LO, K_MID, K_HI):
             lo, hi = (mid, hi) if chain(2 * k * mid / F, 0.0, P_back)[key] > lim else (lo, mid)
         near[f"k {k}: {rule}"] = hi
 R["nearest_r_mm"] = near
+# E2. The offset must stay along galvo 2. Along galvo 1 the LINOS's corner reading gives k 0.483 (as drawn) or 0.502
+# (on an intelliSCAN III 20): pareto/process/out/telecentricity.md. The same rule and the T3 nearest point (16 mm):
+galvo1 = []
+for k in (0.483, 0.502):
+    lo, hi = 0.0, 100.0
+    for _ in range(70):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if chain(2 * k * mid / F, 0.0, P_back)["on_mirrors"] > 0.01 else (lo, mid)
+    c16 = chain(2 * k * 16.0 / F, 0.0, P_back, r_entr=R_ENTR_LO)
+    galvo1.append(dict(k=k, r_min_mirrors_0p01W_mm=hi, at_16mm_on_mirrors_W=c16["on_mirrors"],
+                       at_16mm_past_entrance18_W=c16["past_entrance"], at_16mm_core_W=c16["core"]))
+R["galvo1"] = galvo1
 
 # ---------------------------------------------------------------------------------------------------------------
 # F. Tilted plates
@@ -287,6 +301,39 @@ for label, rd in (("bead-blasted plate, R_d 0.7 (estimate)", 0.7), ("powder bed,
                          on_mirrors_W=rd * P * diffuse_into(R_MIRROR / F) * 0.95))
 R["diffuse"] = diff
 
+
+# G2. Ground, lapped or machined plates: rough by the scalar test (Rq above ~0.2 um, so almost no specular share) but
+# with gentle slopes, so they scatter into a lobe a few degrees wide about the specular direction, not a hemisphere.
+# Geometric-optics (Kirchhoff/Beckmann) facet model: a facet with slope s sends the cat's-eye return off by 2 s, so the
+# core gets the average of exp(-|alpha + 2 s|^2 / theta0^2) over isotropic Gaussian slopes of per-axis RMS s_q:
+#     eta = theta0^2 / (theta0^2 + 8 s_q^2) * exp(-alpha^2 / (theta0^2 + 8 s_q^2))
+# (the flat-plate overlap when s_q -> 0), and the share inside a cone of half-angle a about the reversed chief ray is a
+# noncentral chi-square CDF with sigma 2 s_q. s_q (a profile's Rdq) is an ESTIMATE: 0.03-0.15 rad for ground and
+# machined faces, ~0.3 rad for a blasted face. Total reflectance 0.80 (as-machined 6061, Ra 1.2 um, at 1,064 nm:
+# Sonawane 2021 via Edison), so 400 x 0.80 x 0.95 = 304 W comes back to the lens.
+def slope_core(alpha, sq, th0=TH0):
+    v = th0 ** 2 + 8 * sq ** 2
+    return th0 ** 2 / v * math.exp(-alpha ** 2 / v)
+
+
+def slope_in_cone(alpha, half_angle, sq):
+    s = 2 * sq
+    return float(ncx2.cdf((half_angle / s) ** 2, 2, (alpha / s) ** 2))
+
+
+assert abs(slope_core(0.01, 1e-9) - overlap(0.01)) < 1e-9          # flat limit
+R_ROUGH = 0.80
+P_rough = P_REF * R_ROUGH * 0.95
+rough = []
+for sq in (0.03, 0.05, 0.1, 0.15, 0.3):
+    for where, alpha in (("on the lens axis", 0.0), ("16 mm off axis, k 0.58", 2 * K_LO * 16.0 / F),
+                         ("16 mm off axis, k 0.86", 2 * K_HI * 16.0 / F), ("40 mm off axis, k 0.72", 2 * K_MID * 40.0 / F)):
+        core = P_rough * slope_core(alpha, sq)
+        coll = P_rough * slope_in_cone(alpha, R_COLL / F, sq)
+        rough.append(dict(rdq_rad=sq, where=where, alpha_rad=alpha, core_W=core, cladding_W=max(coll - core, 0.0),
+                          into_collimator_W=coll, on_mirrors_W=P_rough * slope_in_cone(alpha, R_MIRROR / F, sq)))
+R["rough_slope"] = dict(P_back_W=P_rough, R_total=R_ROUGH, rows=rough)
+
 # ---------------------------------------------------------------------------------------------------------------
 # H. A curved melt pool at focus (specular liquid, R ~ 0.9 bound): on the lens axis and at the T3 plate's nearest point
 # ---------------------------------------------------------------------------------------------------------------
@@ -346,6 +393,9 @@ L += ["", "Tilt needed on the lens axis (degrees): " + "; ".join(f"{k}: {v:.2f}"
 L += [f"| {e['k']} | {e['r_mm']:g} | {e['chief_deg']:.2f} | {e['delta_mm']:.1f} | {w(e['core'])} | {w(e['cladding'])} | "
       f"{w(e['collimator_housing'])} | {w(e['on_mirrors'])} |" for e in level]
 L += ["", "Nearest distance from the lens axis for each limit (mm): " + "; ".join(f"{k}: {v:.1f}" for k, v in near.items()), "",
+      "If the offset lay along galvo 1 instead (k from pareto/process/out/telecentricity.md): " + "; ".join(
+          f"k {g['k']}: mirrors < 0.01 W from {g['r_min_mirrors_0p01W_mm']:.1f} mm; at 16 mm {w(g['at_16mm_on_mirrors_W'])} W "
+          f"on the mirrors, {w(g['at_16mm_past_entrance18_W'])} W past a Ø18 entrance" for g in galvo1), "",
       "## F. Tilted plates", "", "At the T3 blanks' nearest point (16 mm from the axis):", "",
       "| k | Case | Δ (mm) | Core (W) | Into the collimator (W) | On the mirrors (W) |", "|---|---|---|---|---|---|"]
 L += [f"| {f['k']} | {f['case']} | {f['delta_mm']:.1f} | {w(f['core_W'])} | {w(f['into_collimator_W'])} | {w(f['on_mirrors_W'])} |" for f in F1]
@@ -361,6 +411,11 @@ L += ["", "## G. Surface finish", "", "Specular share of a randomly rough surfac
       "Diffuse (Lambertian) reflection from the spot, on the lens axis (the worst place):", "",
       "| Surface | Laser (W) | Into the core (W) | Into the collimator (W) | On the mirrors (W) |", "|---|---|---|---|---|"]
 L += [f"| {d['surface']} | {d['P_W']:.0f} | {w(d['core_W'])} | {w(d['into_collimator_W'])} | {w(d['on_mirrors_W'])} |" for d in diff]
+L += ["", f"Ground or machined plate (rough by the scalar test but gently sloped; facet model, total R {R_ROUGH}, "
+      f"{P_rough:.0f} W back at the lens, RMS slope Rdq an estimate):", "",
+      "| Rdq (rad) | Where | Into the core (W) | Cladding (W) | Into the collimator (W) | On the mirrors (W) |", "|---|---|---|---|---|---|"]
+L += [f"| {g['rdq_rad']} | {g['where']} | {w(g['core_W'])} | {w(g['cladding_W'])} | {w(g['into_collimator_W'])} | "
+      f"{w(g['on_mirrors_W'])} |" for g in rough]
 L += ["", "## H. Curved melt pool at focus (specular, 342 W back)", "",
       "| Curvature radius (mm) | Core factor on axis | Tilt tolerance × flat | Return radius at the mirrors (mm) | On axis: core / cladding / on the mirrors (W) | 16 mm off axis, k 0.58: core / cladding / on the mirrors (W) | 80 mm off axis, k 0.86: core / cladding / on the mirrors (W) |",
       "|---|---|---|---|---|---|---|"]

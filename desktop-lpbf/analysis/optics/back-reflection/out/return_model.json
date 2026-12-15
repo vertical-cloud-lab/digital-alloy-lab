@@ -883,6 +883,22 @@
   "k 0.86: on the mirrors < 1 W": 9.238289509954749,
   "k 0.86: on the mirrors < 0.01 W": 10.157496515068443
  },
+ "galvo1": [
+  {
+   "k": 0.483,
+   "r_min_mirrors_0p01W_mm": 18.085811600328903,
+   "at_16mm_on_mirrors_W": 2.7298019378368847,
+   "at_16mm_past_entrance18_W": 3.105243860046476e-05,
+   "at_16mm_core_W": 5.785428616714763e-15
+  },
+  {
+   "k": 0.502,
+   "r_min_mirrors_0p01W_mm": 17.40128885051566,
+   "at_16mm_on_mirrors_W": 0.6478457696030605,
+   "at_16mm_past_entrance18_W": 2.0181882184110717e-06,
+   "at_16mm_core_W": 8.165295062456126e-17
+  }
+ ],
  "tilt_cases_r16": [
   {
    "k": 0.58,
@@ -1526,6 +1542,192 @@
    "on_mirrors_W": 0.22917112033550438
   }
  ],
+ "rough_slope": {
+  "P_back_W": 304.0,
+  "R_total": 0.8,
+  "rows": [
+   {
+    "rdq_rad": 0.03,
+    "where": "on the lens axis",
+    "alpha_rad": 0.0,
+    "core_W": 4.02346832320848,
+    "cladding_W": 11.856474017454442,
+    "into_collimator_W": 15.879942340662922,
+    "on_mirrors_W": 86.60576780008142
+   },
+   {
+    "rdq_rad": 0.03,
+    "where": "16 mm off axis, k 0.58",
+    "alpha_rad": 0.0729559748427673,
+    "core_W": 1.93998815467189,
+    "cladding_W": 5.792263851800515,
+    "into_collimator_W": 7.732252006472405,
+    "on_mirrors_W": 46.38946407448402
+   },
+   {
+    "rdq_rad": 0.03,
+    "where": "16 mm off axis, k 0.86",
+    "alpha_rad": 0.10817610062893081,
+    "core_W": 0.8092622901557389,
+    "cladding_W": 2.4538268155294185,
+    "into_collimator_W": 3.2630891056851574,
+    "on_mirrors_W": 21.840105541280376
+   },
+   {
+    "rdq_rad": 0.03,
+    "where": "40 mm off axis, k 0.72",
+    "alpha_rad": 0.22641509433962262,
+    "core_W": 0.0035757020801559293,
+    "cladding_W": 0.011858016511093774,
+    "into_collimator_W": 0.015433718591249703,
+    "on_mirrors_W": 0.18624477932868388
+   },
+   {
+    "rdq_rad": 0.05,
+    "where": "on the lens axis",
+    "alpha_rad": 0.0,
+    "core_W": 1.4608224338039841,
+    "cladding_W": 4.3543435665886365,
+    "into_collimator_W": 5.815166000392621,
+    "on_mirrors_W": 34.568493285358734
+   },
+   {
+    "rdq_rad": 0.05,
+    "where": "16 mm off axis, k 0.58",
+    "alpha_rad": 0.0729559748427673,
+    "core_W": 1.1209199284085671,
+    "cladding_W": 3.3469031508083247,
+    "into_collimator_W": 4.467823079216892,
+    "on_mirrors_W": 26.910412475540536
+   },
+   {
+    "rdq_rad": 0.05,
+    "where": "16 mm off axis, k 0.86",
+    "alpha_rad": 0.10817610062893081,
+    "core_W": 0.8160397350820883,
+    "cladding_W": 2.4415671347707963,
+    "into_collimator_W": 3.2576068698528844,
+    "on_mirrors_W": 19.93048595095406
+   },
+   {
+    "rdq_rad": 0.05,
+    "where": "40 mm off axis, k 0.72",
+    "alpha_rad": 0.22641509433962262,
+    "core_W": 0.11396394313744414,
+    "cladding_W": 0.3452920613828643,
+    "into_collimator_W": 0.4592560045203084,
+    "on_mirrors_W": 3.0887634302676745
+   },
+   {
+    "rdq_rad": 0.1,
+    "where": "on the lens axis",
+    "alpha_rad": 0.0,
+    "core_W": 0.36652657120874355,
+    "cladding_W": 1.0978113497680881,
+    "into_collimator_W": 1.4643379209768317,
+    "on_mirrors_W": 9.037175959738533
+   },
+   {
+    "rdq_rad": 0.1,
+    "where": "16 mm off axis, k 0.58",
+    "alpha_rad": 0.0729559748427673,
+    "core_W": 0.34296179521677467,
+    "cladding_W": 1.0273407124832907,
+    "into_collimator_W": 1.3703025077000655,
+    "on_mirrors_W": 8.463927040977074
+   },
+   {
+    "rdq_rad": 0.1,
+    "where": "16 mm off axis, k 0.86",
+    "alpha_rad": 0.10817610062893081,
+    "core_W": 0.3167052469729449,
+    "cladding_W": 0.9488110696858264,
+    "into_collimator_W": 1.2655163166587713,
+    "on_mirrors_W": 7.824549443281952
+   },
+   {
+    "rdq_rad": 0.1,
+    "where": "40 mm off axis, k 0.72",
+    "alpha_rad": 0.22641509433962262,
+    "core_W": 0.19326188343314837,
+    "cladding_W": 0.5794501643491803,
+    "into_collimator_W": 0.7727120477823286,
+    "on_mirrors_W": 4.8073907620807965
+   },
+   {
+    "rdq_rad": 0.15,
+    "where": "on the lens axis",
+    "alpha_rad": 0.0,
+    "core_W": 0.1630098859147001,
+    "cladding_W": 0.48867996077242326,
+    "into_collimator_W": 0.6516898466871234,
+    "on_mirrors_W": 4.050210867322009
+   },
+   {
+    "rdq_rad": 0.15,
+    "where": "16 mm off axis, k 0.58",
+    "alpha_rad": 0.0729559748427673,
+    "core_W": 0.15826278498789756,
+    "cladding_W": 0.4744588774505255,
+    "into_collimator_W": 0.6327216624384231,
+    "on_mirrors_W": 3.932978171788826
+   },
+   {
+    "rdq_rad": 0.15,
+    "where": "16 mm off axis, k 0.86",
+    "alpha_rad": 0.10817610062893081,
+    "core_W": 0.15275482971197218,
+    "cladding_W": 0.4579580881699471,
+    "into_collimator_W": 0.6107129178819193,
+    "on_mirrors_W": 3.7969284359872963
+   },
+   {
+    "rdq_rad": 0.15,
+    "where": "40 mm off axis, k 0.72",
+    "alpha_rad": 0.22641509433962262,
+    "core_W": 0.12262914282989429,
+    "cladding_W": 0.36769925168937556,
+    "into_collimator_W": 0.49032839451926985,
+    "on_mirrors_W": 3.0522382072985814
+   },
+   {
+    "rdq_rad": 0.3,
+    "where": "on the lens axis",
+    "alpha_rad": 0.0,
+    "core_W": 0.04076886719016237,
+    "cladding_W": 0.12228473084914004,
+    "into_collimator_W": 0.16305359803930242,
+    "on_mirrors_W": 1.0176512605040628
+   },
+   {
+    "rdq_rad": 0.3,
+    "where": "16 mm off axis, k 0.58",
+    "alpha_rad": 0.0729559748427673,
+    "core_W": 0.04046863615614168,
+    "cladding_W": 0.1213843592814603,
+    "into_collimator_W": 0.16185299543760198,
+    "on_mirrors_W": 1.0101685610722206
+   },
+   {
+    "rdq_rad": 0.3,
+    "where": "16 mm off axis, k 0.86",
+    "alpha_rad": 0.10817610062893081,
+    "core_W": 0.04011169900204014,
+    "cladding_W": 0.12031392852771777,
+    "into_collimator_W": 0.16042562752975792,
+    "on_mirrors_W": 1.0012724557135242
+   },
+   {
+    "rdq_rad": 0.3,
+    "where": "40 mm off axis, k 0.72",
+    "alpha_rad": 0.22641509433962262,
+    "core_W": 0.03796742534472762,
+    "cladding_W": 0.11388335821889563,
+    "into_collimator_W": 0.15185078356362325,
+    "on_mirrors_W": 0.9478271483920111
+   }
+  ]
+ },
  "melt_pool": [
   {
    "Rc_mm": 0.1,

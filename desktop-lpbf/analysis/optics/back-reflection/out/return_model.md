@@ -79,6 +79,8 @@ With the Ø18 entrance of optics_t3.py: past_entrance < 10.0 W: 1.27; past_entra
 
 Nearest distance from the lens axis for each limit (mm): k 0.58: core < 1 mW: 7.7; k 0.58: into the collimator < 0.1 W: 7.9; k 0.58: on the mirrors < 1 W: 13.7; k 0.58: on the mirrors < 0.01 W: 15.1; k 0.72: core < 1 mW: 6.2; k 0.72: into the collimator < 0.1 W: 6.4; k 0.72: on the mirrors < 1 W: 11.0; k 0.72: on the mirrors < 0.01 W: 12.1; k 0.86: core < 1 mW: 5.2; k 0.86: into the collimator < 0.1 W: 5.3; k 0.86: on the mirrors < 1 W: 9.2; k 0.86: on the mirrors < 0.01 W: 10.2
 
+If the offset lay along galvo 1 instead (k from pareto/process/out/telecentricity.md): k 0.483: mirrors < 0.01 W from 18.1 mm; at 16 mm 2.7 W on the mirrors, 3e-05 W past a Ø18 entrance; k 0.502: mirrors < 0.01 W from 17.4 mm; at 16 mm 0.648 W on the mirrors, 2e-06 W past a Ø18 entrance
+
 ## F. Tilted plates
 
 At the T3 blanks' nearest point (16 mm from the axis):
@@ -146,6 +148,31 @@ Diffuse (Lambertian) reflection from the spot, on the lens axis (the worst place
 | black-anodized plate, R_d 0.2 (estimate) | 300 | 0.006 | 0.022 | 0.138 |
 | black-anodized plate, R_d 0.2 (estimate) | 400 | 0.007 | 0.029 | 0.183 |
 | black-anodized plate, R_d 0.2 (estimate) | 500 | 0.009 | 0.037 | 0.229 |
+
+Ground or machined plate (rough by the scalar test but gently sloped; facet model, total R 0.8, 304 W back at the lens, RMS slope Rdq an estimate):
+
+| Rdq (rad) | Where | Into the core (W) | Cladding (W) | Into the collimator (W) | On the mirrors (W) |
+|---|---|---|---|---|---|
+| 0.03 | on the lens axis | 4.0 | 11.9 | 15.9 | 86.6 |
+| 0.03 | 16 mm off axis, k 0.58 | 1.9 | 5.8 | 7.7 | 46.4 |
+| 0.03 | 16 mm off axis, k 0.86 | 0.809 | 2.5 | 3.3 | 21.8 |
+| 0.03 | 40 mm off axis, k 0.72 | 0.004 | 0.012 | 0.015 | 0.186 |
+| 0.05 | on the lens axis | 1.5 | 4.4 | 5.8 | 34.6 |
+| 0.05 | 16 mm off axis, k 0.58 | 1.1 | 3.3 | 4.5 | 26.9 |
+| 0.05 | 16 mm off axis, k 0.86 | 0.816 | 2.4 | 3.3 | 19.9 |
+| 0.05 | 40 mm off axis, k 0.72 | 0.114 | 0.345 | 0.459 | 3.1 |
+| 0.1 | on the lens axis | 0.367 | 1.1 | 1.5 | 9.0 |
+| 0.1 | 16 mm off axis, k 0.58 | 0.343 | 1.0 | 1.4 | 8.5 |
+| 0.1 | 16 mm off axis, k 0.86 | 0.317 | 0.949 | 1.3 | 7.8 |
+| 0.1 | 40 mm off axis, k 0.72 | 0.193 | 0.579 | 0.773 | 4.8 |
+| 0.15 | on the lens axis | 0.163 | 0.489 | 0.652 | 4.1 |
+| 0.15 | 16 mm off axis, k 0.58 | 0.158 | 0.474 | 0.633 | 3.9 |
+| 0.15 | 16 mm off axis, k 0.86 | 0.153 | 0.458 | 0.611 | 3.8 |
+| 0.15 | 40 mm off axis, k 0.72 | 0.123 | 0.368 | 0.490 | 3.1 |
+| 0.3 | on the lens axis | 0.041 | 0.122 | 0.163 | 1.0 |
+| 0.3 | 16 mm off axis, k 0.58 | 0.040 | 0.121 | 0.162 | 1.0 |
+| 0.3 | 16 mm off axis, k 0.86 | 0.040 | 0.120 | 0.160 | 1.0 |
+| 0.3 | 40 mm off axis, k 0.72 | 0.038 | 0.114 | 0.152 | 0.948 |
 
 ## H. Curved melt pool at focus (specular, 342 W back)
 
