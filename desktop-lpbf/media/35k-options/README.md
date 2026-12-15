@@ -9,18 +9,22 @@ and the questions BYU has to answer. It asks viewers seven numbered questions to
 EDM, in C). **Not counted:** student time and the Prototyping Lab's time, which the video never shows as a cost.
 Prices over $1,000 are rounded to the nearest $500 on screen and in the narration.
 
-**On YouTube:** [youtu.be/OiqsvLdS9lY](https://youtu.be/OiqsvLdS9lY), uploaded 2026-12-15, public without notifying subscribers; 9:54 long, 26 scenes, 9 chapters ([`chapters.txt`](chapters.txt)) and 7 question cards. Playlist placement, and uploading [`captions.en.srt`](captions.en.srt) in place of YouTube's automatic captions, are left to a session with the channel's full token: a plain run's token is upload-only.
+**On YouTube:** [youtu.be/OiqsvLdS9lY](https://youtu.be/OiqsvLdS9lY), uploaded 2026-12-15, public without notifying
+subscribers; 9:54 long, 26 scenes, 9 chapters ([`chapters.txt`](chapters.txt)) and 7 question cards. Playlist
+placement, and uploading [`captions.en.srt`](captions.en.srt) in place of YouTube's automatic captions, are left to a
+session with the channel's full token: a plain run's token is upload-only.
 
 ## Errata
 
-After the upload, a separate read-only agent checked the narration against the sources, and each slip was then
-checked again by hand. The upload-only token can't edit the video, and replacing it would lose its link, so the
-corrections are listed here. [`scenes.py`](scenes.py) keeps the words as spoken. Each time is where the scene starts.
+After the upload, a separate read-only agent checked the narration against the sources, and each slip was then checked
+again by hand. Item 11 came from a second check, of the Part 1 files, and a third agent then checked these errata. The
+upload-only token can't edit the video, and replacing it would lose its link, so the corrections are listed here.
+[`scenes.py`](scenes.py) keeps the words as spoken. Each time is where the scene starts.
 
 1. **5:10 and 8:50, owned items.** Said: "If one check fails, B rises to about thirty-eight and a half thousand
    dollars", and "Any one of these pushes B over: … an owned item failing its check".
-   - About $38,500 is the case where all four checks fail, $3,655 of lines (details.md's "An owned item fails its
-     check" row).
+   - About $38,500 is the case where all three checks fail, $3,655 of lines for the vacuum, the regulator, and the
+     respirators and their filters (details.md's "An owned item fails its check" row).
    - One at a time: the vacuum puts B at about $38,000, the spare regulator ($334) puts it $180 over, and the
      respirators and filters ($131) leave it $20 under.
    - Source: B's bill, lines S20, G1, S13 and S14, column `bought_if_not_owned`.
@@ -56,8 +60,8 @@ corrections are listed here. [`scenes.py`](scenes.py) keeps the words as spoken.
    - Source: [`rescreen.md`](../../fast-track/printed/high-temp/out/rescreen.md).
 8. **8:06, printed parts.** Said: "printing them would save almost nothing", then "a few hundred dollars on test
    coupons".
-   - Printing those pieces saves $10-25 of stock, but the filament, foil tape and inserts add more, so the net is
-     $81-180 more.
+   - Printing inside the box saves little stock: the priced case prints part of the recoater stage's brackets
+     ($10-25; line RC-B). The filament, foil tape and inserts cost more than that, so the net is $81-180 more.
    - The coupons add $235-377. Paid from B's bill, they would put it about $150 over.
    - Source: [`bill_changes.md`](../../fast-track/printed/high-temp/out/bill_changes.md).
 9. **1:08 and 5:10, owned items.** Said: "plus the five the lab already owns", and "Five things the lab already owns".
@@ -84,18 +88,20 @@ corrections are listed here. [`scenes.py`](scenes.py) keeps the words as spoken.
 
 **Checked and kept:**
 
-- **1:59, "Its big saving is a used three-hundred-watt IPG laser".** It costs about $13,000 less than a new
-  YLR-300-AC (details.md, answer 6). K's 200 W laser and chiller cost less still.
-- **4:02, "B's purchases rise to about thirty-nine and a half thousand dollars".** This is details.md's dead-laser row,
-  $39,363. It adds the laser's full price to B's expected purchases, which already hold a quarter of that price as an
-  allowance. So it counts a replacement at the same price that carries the same allowance. With a replacement that
-  works, B comes to about $38,000.
+- **1:59, "Its big saving is a used three-hundred-watt IPG laser".** The cheapest design with a new YLR-300-AC costs
+  about $13,000 more (details.md, answer 6). K's 200 W laser and chiller ($4,542) cost less than B's laser and
+  recirculator ($5,041).
+- **4:02, "B's purchases rise to about thirty-nine and a half thousand dollars".** This is details.md's dead-laser
+  row, $39,363: B's purchases plus the laser's $4,516 again, the cost of a replacement at the same price. B's bill
+  keeps its risk allowance apart from purchases.
 - **7:08, "we found no report of anyone printing them on an H2D"** (the PEI, PEKK and PPSU grades). True of those.
   A reseller did print small parts in Victrex AM 200, a low-melt PAEK, on a stock H2D, outside Victrex's numbers
   ([details](../../fast-track/printed/high-temp/details.md#what-the-h2d-can-print)).
 
-**Sound:** the whisper check heard "as-is" as "Aziz" (4:02, 4:25), "PPA" as "PPO" (8:36), and "Trumpf's" as "Trump's"
-(3:14). [`captions.en.srt`](captions.en.srt) spells each one correctly.
+**Sound:** the whisper check heard "as-is" as "Aziz" (4:02, 4:25), "PPA" as "PP" or "PPO" (7:08, 8:36), and
+"Trumpf's" as "Trump's" (3:14). It also heard "recoater" as "recoder" (four times), "seller" as "cellar",
+"annealed" as "a kneeled" and "Bambu" as "Bamboo", which are common transcription slips.
+[`captions.en.srt`](captions.en.srt) spells every one correctly.
 
 The live description has slip 4 too ("BYU student and shop time is not counted"). It was made by
 [`describe.py`](describe.py) and is kept as [`description.md`](description.md), and its links point to a commit from
