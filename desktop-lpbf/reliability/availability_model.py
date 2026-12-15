@@ -70,8 +70,16 @@ NUM = ["rate_lo", "rate_hi", "kills_build", "fix_h_lo", "fix_h_hi", "p_service",
        "service_d_hi", "p_parts", "parts_d_lo", "parts_d_hi", "vendor_tech", "planned"]
 
 
+def check_fields(rows, path, key):
+    """A row with more fields than the header (an unquoted comma) would silently cut its text short."""
+    for r in rows:
+        if None in r:
+            raise ValueError(f"{path.name}: row {r.get(key)} has more fields than the header; quote its text")
+
+
 def read_inputs(path=HERE / "model-inputs.csv"):
     rows = list(csv.DictReader(open(path, newline="")))
+    check_fields(rows, path, "cause_id")
     for r in rows:
         for k in NUM:
             r[k] = float(r[k])
@@ -81,7 +89,9 @@ def read_inputs(path=HERE / "model-inputs.csv"):
 def read_causes(path=HERE / "causes.csv"):
     if not path.exists():
         return {}
-    return {r["id"]: r for r in csv.DictReader(open(path, newline=""))}
+    rows = list(csv.DictReader(open(path, newline="")))
+    check_fields(rows, path, "id")
+    return {r["id"]: r for r in rows}
 
 
 def lognormal(rng, lo, hi, size):
