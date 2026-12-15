@@ -1,0 +1,417 @@
+{
+ "method": "The Eagar-Tsai model in meltpool_200w.py has constant properties and no latent heat, so in it a hotter plate is\nexactly equivalent to more absorbed power, and a bare surface at T0* = (T_liq + 200)/2 makes exactly the pool of a\npowder layer on a 200 C plate. This script tests both rules with temperature-dependent conductivity and heat\ncapacity and with latent heat.",
+ "spot_um": 76.2,
+ "v_m_s": 0.5,
+ "props": {
+  "6061": "k: 6061-T6 167 W/m K at 25 C rising to about 190 near the solidus, liquid about 95 (estimate); cp 896 J/kg K at 25 C rising to about 1080 at the solidus, liquid 1170 (estimate); latent heat 397 kJ/kg, pure Al's (10.71 kJ/mol), used for 6061 (estimate)",
+  "1100": "k: 1100-O 222 W/m K at 25 C falling to about 210 near the melt, liquid about 95 (estimate); cp 904 rising to about 1150 at the solidus, liquid 1180 (estimate); latent heat 397 kJ/kg"
+ },
+ "results": [
+  {
+   "alloy": "6061",
+   "case": "LPBF reference: powder layer A 0.20 on a 200 C plate",
+   "T0_C": 200.0,
+   "A": 0.2,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 147.89161983165283,
+    "D_um": 66.15177103470067,
+    "L_um": 158.54358899972993,
+    "Tdot_K_s": 2424705.5823697452,
+    "Tmax_C": 2345.4024835306222,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 48240,
+    "seconds": 3.9
+   },
+   "tdep+latent": {
+    "W_um": 129.82478733549976,
+    "D_um": 55.9226052528946,
+    "L_um": 151.4089645214057,
+    "Tdot_K_s": 3118126.9611840197,
+    "Tmax_C": 2927.8717669728903,
+    "iterations": 14,
+    "last_max_dT_K": 0.0252464044667704,
+    "cells": 48240,
+    "seconds": 12.7
+   },
+   "eagar_tsai_table": {
+    "W_um": 147.7652,
+    "D_um": 66.3554,
+    "L_um": 156.6507
+   }
+  },
+  {
+   "alloy": "6061",
+   "case": "bare A 0.10 at 25 C",
+   "T0_C": 25.0,
+   "A": 0.1,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 70.167661490534,
+    "D_um": 20.090443719114152,
+    "L_um": 70.87975075707097,
+    "Tdot_K_s": 9292516.585471548,
+    "Tmax_C": 1256.3485118846727,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 69888,
+    "seconds": 6.6
+   },
+   "tdep+latent": {
+    "W_um": 61.19983571693529,
+    "D_um": 15.442775064420896,
+    "L_um": 62.21504967321359,
+    "Tdot_K_s": 15292682.705889396,
+    "Tmax_C": 1405.3883826381023,
+    "iterations": 13,
+    "last_max_dT_K": 0.0259534907302168,
+    "cells": 69888,
+    "seconds": 15.1
+   },
+   "eagar_tsai_table": {
+    "W_um": 70.1629,
+    "D_um": 20.1156,
+    "L_um": 70.8487
+   }
+  },
+  {
+   "alloy": "6061",
+   "case": "bare A 0.10 at 200 C",
+   "T0_C": 200.0,
+   "A": 0.1,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 90.49819439859809,
+    "D_um": 31.991598291236656,
+    "L_um": 92.43603558290367,
+    "Tdot_K_s": 5457993.078393489,
+    "Tmax_C": 1391.3675664259008,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 60736,
+    "seconds": 4.5
+   },
+   "tdep+latent": {
+    "W_um": 80.20654280307168,
+    "D_um": 25.78220129836481,
+    "L_um": 83.44673940634036,
+    "Tdot_K_s": 6391872.822490624,
+    "Tmax_C": 1616.306076877708,
+    "iterations": 12,
+    "last_max_dT_K": 0.04145980297380447,
+    "cells": 60736,
+    "seconds": 10.1
+   },
+   "eagar_tsai_table": {
+    "W_um": 90.4156,
+    "D_um": 32.0192,
+    "L_um": 92.0251
+   }
+  },
+  {
+   "alloy": "6061",
+   "case": "bare A 0.10 at 400 C",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 136.70668910890134,
+    "D_um": 59.86059415918671,
+    "L_um": 145.16617494702575,
+    "Tdot_K_s": 1604742.4213399848,
+    "Tmax_C": 1499.364118383615,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 50400,
+    "seconds": 4.5
+   },
+   "tdep+latent": {
+    "W_um": 117.02611710083796,
+    "D_um": 48.58809586351413,
+    "L_um": 140.93322439945135,
+    "Tdot_K_s": 1444349.8387373283,
+    "Tmax_C": 1781.2879148993102,
+    "iterations": 15,
+    "last_max_dT_K": 0.032143227796382234,
+    "cells": 50400,
+    "seconds": 14.8
+   },
+   "eagar_tsai_table": {
+    "W_um": 136.5473,
+    "D_um": 60.0144,
+    "L_um": 143.6129
+   }
+  },
+  {
+   "alloy": "6061",
+   "case": "bare A 0.10 at 200 C with P_equiv 359 W (rule: same pool as 400 C at 200 W)",
+   "T0_C": 200.0,
+   "A": 0.1,
+   "P_W": 358.7,
+   "const": {
+    "W_um": 136.70668910890168,
+    "D_um": 59.860594159187,
+    "L_um": 145.16617494702626,
+    "Tdot_K_s": 2878347.51764157,
+    "Tmax_C": 2171.8753234499795,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 50400,
+    "seconds": 4.4
+   },
+   "tdep+latent": {
+    "W_um": 120.72905560393455,
+    "D_um": 50.48001788164453,
+    "L_um": 137.34069511348903,
+    "Tdot_K_s": 3844349.868637361,
+    "Tmax_C": 2689.7603392223195,
+    "iterations": 13,
+    "last_max_dT_K": 0.04665787624639961,
+    "cells": 50400,
+    "seconds": 10.1
+   }
+  },
+  {
+   "alloy": "6061",
+   "case": "pool match: bare A 0.10 at T0* 426 C (rule: same pool as the LPBF reference)",
+   "T0_C": 426.0,
+   "A": 0.1,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 147.86548783345955,
+    "D_um": 66.15388407079914,
+    "L_um": 158.12343157641334,
+    "Tdot_K_s": 1342866.7760799257,
+    "Tmax_C": 1525.364118383614,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 50400,
+    "seconds": 4.4
+   },
+   "tdep+latent": {
+    "W_um": 124.65252232009584,
+    "D_um": 53.23710797953805,
+    "L_um": 156.91240236401092,
+    "Tdot_K_s": 912441.9007677981,
+    "Tmax_C": 1814.4088074194551,
+    "iterations": 20,
+    "last_max_dT_K": 0.03920914058107883,
+    "cells": 50400,
+    "seconds": 16.4
+   }
+  },
+  {
+   "alloy": "1100",
+   "case": "LPBF reference: powder layer A 0.20 on a 200 C plate",
+   "T0_C": 200.0,
+   "A": 0.2,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 123.49282201300878,
+    "D_um": 52.011588303982215,
+    "L_um": 127.42827254188545,
+    "Tdot_K_s": 3166037.092216839,
+    "Tmax_C": 1913.8647695345846,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 52500,
+    "seconds": 2.8
+   },
+   "tdep+latent": {
+    "W_um": 118.53000519009154,
+    "D_um": 48.87751042065789,
+    "L_um": 131.49328357781138,
+    "Tdot_K_s": 4052056.146910862,
+    "Tmax_C": 2970.6677900777213,
+    "iterations": 17,
+    "last_max_dT_K": 0.036557081605906205,
+    "cells": 52500,
+    "seconds": 11.5
+   },
+   "eagar_tsai_table": {
+    "W_um": 123.133,
+    "D_um": 52.0782,
+    "L_um": 126.5355
+   }
+  },
+  {
+   "alloy": "1100",
+   "case": "bare A 0.10 at 25 C",
+   "T0_C": 25.0,
+   "A": 0.1,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 52.979068805510344,
+    "D_um": 11.632890556153322,
+    "L_um": 53.16071866768168,
+    "Tdot_K_s": 8866451.47802761,
+    "Tmax_C": 976.6539904093846,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 76096,
+    "seconds": 5.7
+   },
+   "tdep+latent": {
+    "W_um": 49.88227175621539,
+    "D_um": 10.14140074008352,
+    "L_um": 50.08836449853208,
+    "Tdot_K_s": 13860342.180135138,
+    "Tmax_C": 1227.78946445389,
+    "iterations": 16,
+    "last_max_dT_K": 0.033291319690420096,
+    "cells": 76096,
+    "seconds": 21.0
+   },
+   "eagar_tsai_table": {
+    "W_um": 53.011,
+    "D_um": 11.6221,
+    "L_um": 53.2562
+   }
+  },
+  {
+   "alloy": "1100",
+   "case": "bare A 0.10 at 200 C",
+   "T0_C": 200.0,
+   "A": 0.1,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 73.5424632129056,
+    "D_um": 21.914194200652872,
+    "L_um": 74.07045137166882,
+    "Tdot_K_s": 6055355.025439696,
+    "Tmax_C": 1132.7400381642392,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 68992,
+    "seconds": 5.2
+   },
+   "tdep+latent": {
+    "W_um": 70.33967474008169,
+    "D_um": 20.29958333034665,
+    "L_um": 72.88373815862704,
+    "Tdot_K_s": 9113854.09878793,
+    "Tmax_C": 1544.913152959231,
+    "iterations": 11,
+    "last_max_dT_K": 0.03974465578130548,
+    "cells": 68992,
+    "seconds": 11.2
+   },
+   "eagar_tsai_table": {
+    "W_um": 73.3383,
+    "D_um": 21.9104,
+    "L_um": 73.9851
+   }
+  },
+  {
+   "alloy": "1100",
+   "case": "bare A 0.10 at 400 C",
+   "T0_C": 400.0,
+   "A": 0.1,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 113.39856831203194,
+    "D_um": 45.94076960622857,
+    "L_um": 116.39058979535042,
+    "Tdot_K_s": 2147068.8140067584,
+    "Tmax_C": 1271.6840942454387,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 55025,
+    "seconds": 2.6
+   },
+   "tdep+latent": {
+    "W_um": 107.4454987777958,
+    "D_um": 42.632255415877694,
+    "L_um": 121.36386471214725,
+    "Tdot_K_s": 1907633.6518830834,
+    "Tmax_C": 1786.9956086058155,
+    "iterations": 18,
+    "last_max_dT_K": 0.02738402887189295,
+    "cells": 55025,
+    "seconds": 11.0
+   },
+   "eagar_tsai_table": {
+    "W_um": 113.0887,
+    "D_um": 46.015,
+    "L_um": 115.576
+   }
+  },
+  {
+   "alloy": "1100",
+   "case": "bare A 0.10 at 200 C with P_equiv 356 W (rule: same pool as 400 C at 200 W)",
+   "T0_C": 200.0,
+   "A": 0.1,
+   "P_W": 355.6,
+   "const": {
+    "W_um": 113.39856831203339,
+    "D_um": 45.9407696062294,
+    "L_um": 116.39058979535295,
+    "Tdot_K_s": 3817939.4863855713,
+    "Tmax_C": 1750.037474981201,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 55025,
+    "seconds": 2.6
+   },
+   "tdep+latent": {
+    "W_um": 109.27552298929763,
+    "D_um": 43.22289362596246,
+    "L_um": 118.86457714201424,
+    "Tdot_K_s": 4899123.746243581,
+    "Tmax_C": 2667.3184813640833,
+    "iterations": 17,
+    "last_max_dT_K": 0.046561710086507446,
+    "cells": 55025,
+    "seconds": 10.7
+   }
+  },
+  {
+   "alloy": "1100",
+   "case": "pool match: bare A 0.10 at T0* 428 C (rule: same pool as the LPBF reference)",
+   "T0_C": 428.5,
+   "A": 0.1,
+   "P_W": 200.0,
+   "const": {
+    "W_um": 123.34533570461592,
+    "D_um": 52.076332998334884,
+    "L_um": 127.54549827130874,
+    "Tdot_K_s": 1759074.7540385947,
+    "Tmax_C": 1300.1840942454378,
+    "iterations": 2,
+    "last_max_dT_K": 0.0,
+    "cells": 55025,
+    "seconds": 2.5
+   },
+   "tdep+latent": {
+    "W_um": 115.1598385106393,
+    "D_um": 47.80999254526191,
+    "L_um": 136.730546376445,
+    "Tdot_K_s": 1356740.2748531138,
+    "Tmax_C": 1833.0031591555585,
+    "iterations": 35,
+    "last_max_dT_K": 0.04389007888892138,
+    "cells": 55025,
+    "seconds": 17.1
+   }
+  },
+  {
+   "alloy": "6061",
+   "case": "grid check x1.5: LPBF reference: powder layer A 0.20 on a 200 C plate",
+   "T0_C": 200.0,
+   "A": 0.2,
+   "P_W": 200.0,
+   "tdep+latent": {
+    "W_um": 129.0365490296443,
+    "D_um": 55.885334080672905,
+    "L_um": 149.77063458405084,
+    "Tdot_K_s": 3141846.969831976,
+    "Tmax_C": 3147.6212217142534,
+    "iterations": 15,
+    "last_max_dT_K": 0.03598897880317509,
+    "cells": 106020,
+    "seconds": 40.7
+   }
+  }
+ ]
+}
