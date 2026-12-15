@@ -1,0 +1,628 @@
+{
+  "zener_TED": [
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 5.847210203034364e-08,
+      "f_peak_Hz": 0.00046865864259049877,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 1.3629860620211247e-08,
+      "f_peak_Hz": 0.00046865864259049877,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 2.338884082495978e-09,
+      "f_peak_Hz": 0.00046865864259049877,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 1.0395040348618014e-07,
+      "f_peak_Hz": 0.0008331709201608868,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 2.4230863323258074e-08,
+      "f_peak_Hz": 0.0008331709201608868,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 4.158016146651625e-09,
+      "f_peak_Hz": 0.0008331709201608868,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 2.3386786146859636e-05,
+      "f_peak_Hz": 0.18746345703619952,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 5.451918222212705e-06,
+      "f_peak_Hz": 0.18746345703619952,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 9.35553501488279e-07,
+      "f_peak_Hz": 0.18746345703619952,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 0.0012450384786472503,
+      "f_peak_Hz": 18.746345703619955,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 0.0005203540793748058,
+      "f_peak_Hz": 18.746345703619955,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0024952960107274564,
+      "Qinv": 9.342403695283412e-05,
+      "f_peak_Hz": 18.746345703619955,
+      "Qinv_max": 0.0012476480053637282
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 2.2023305353476235e-08,
+      "f_peak_Hz": 0.00027270769562411394,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 5.133637612435524e-09,
+      "f_peak_Hz": 0.00027270769562411394,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 8.809322143025735e-10,
+      "f_peak_Hz": 0.00027270769562411394,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 3.915254283489736e-08,
+      "f_peak_Hz": 0.000484813681109536,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 9.126466866352852e-09,
+      "f_peak_Hz": 0.000484813681109536,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 1.56610171431468e-09,
+      "f_peak_Hz": 0.000484813681109536,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 8.809060092915439e-06,
+      "f_peak_Hz": 0.10908307824964557,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 2.0534517258616756e-06,
+      "f_peak_Hz": 0.10908307824964557,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 3.5237286894942896e-07,
+      "f_peak_Hz": 0.10908307824964557,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 0.0006789573687743153,
+      "f_peak_Hz": 10.90830782496456,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 0.00020207916196500044,
+      "f_peak_Hz": 10.90830782496456,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0016151583333333332,
+      "Qinv": 3.522052484492313e-05,
+      "f_peak_Hz": 10.90830782496456,
+      "Qinv_max": 0.0008075791666666666
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 6.128423376761193e-09,
+      "f_peak_Hz": 0.0001129133306174395,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 1.42853691770301e-09,
+      "f_peak_Hz": 0.0001129133306174395,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 2.4513693507824864e-10,
+      "f_peak_Hz": 0.0001129133306174395,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 1.0894974891269644e-08,
+      "f_peak_Hz": 0.00020073480998655913,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 2.539621187018072e-09,
+      "f_peak_Hz": 0.00020073480998655913,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 4.357989956946163e-10,
+      "f_peak_Hz": 0.00020073480998655913,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 2.4513568494311677e-06,
+      "f_peak_Hz": 0.0451653322469758,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 5.714146087434547e-07,
+      "f_peak_Hz": 0.0451653322469758,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 9.80547732312139e-08,
+      "f_peak_Hz": 0.0451653322469758,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 20.0,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 0.00023324212748274622,
+      "f_peak_Hz": 4.516533224697581,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 85.8,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 5.698357546883813e-05,
+      "f_peak_Hz": 4.516533224697581,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 500.0,
+      "Delta_E": 0.0010855092739616684,
+      "Qinv": 9.804677377836878e-06,
+      "f_peak_Hz": 4.516533224697581,
+      "Qinv_max": 0.0005427546369808342
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 20.0,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 4.202256415563797e-07,
+      "f_peak_Hz": 0.0018924555390285485,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 85.8,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 9.795469583086722e-08,
+      "f_peak_Hz": 0.0018924555390285485,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "shaft, 200 mm",
+      "h_m": 0.2,
+      "f_Hz": 500.0,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 1.6809025812513496e-08,
+      "f_peak_Hz": 0.0018924555390285485,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 20.0,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 7.47067792760125e-07,
+      "f_peak_Hz": 0.003364365402717421,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 85.8,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 1.7414168129406298e-07,
+      "f_peak_Hz": 0.003364365402717421,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "disk, 150 mm thick",
+      "h_m": 0.15,
+      "f_Hz": 500.0,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 2.9882712554654675e-08,
+      "f_peak_Hz": 0.003364365402717421,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 20.0,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 0.00016784980402017707,
+      "f_peak_Hz": 0.7569822156114195,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 85.8,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 3.9178828713866434e-05,
+      "f_peak_Hz": 0.7569822156114195,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "hub web, 10 mm",
+      "h_m": 0.01,
+      "f_Hz": 500.0,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 6.723594914028489e-06,
+      "f_peak_Hz": 0.7569822156114195,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 20.0,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 0.0010967974241094117,
+      "f_peak_Hz": 75.69822156114196,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 85.8,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 0.0022032229681446117,
+      "f_peak_Hz": 75.69822156114196,
+      "Qinv_max": 0.0022205311387900354
+    },
+    {
+      "material": "Al 7075-T6",
+      "part": "1 mm sleeve",
+      "h_m": 0.001,
+      "f_Hz": 500.0,
+      "Delta_E": 0.004441062277580071,
+      "Qinv": 0.0006572952451071359,
+      "f_peak_Hz": 75.69822156114196,
+      "Qinv_max": 0.0022205311387900354
+    }
+  ],
+  "snoek_C_in_ferrite": {
+    "H_J_per_mol": 84000.0,
+    "tau0_s": 1.5243046938390305e-15,
+    "peaks": [
+      {
+        "f_Hz": 1.0,
+        "T_peak_K": 312.99999999999994,
+        "T_peak_C": 39.849999999999966
+      },
+      {
+        "f_Hz": 20.0,
+        "T_peak_K": 345.0200823345445,
+        "T_peak_C": 71.87008233454452
+      },
+      {
+        "f_Hz": 50.0,
+        "T_peak_K": 356.16454376585926,
+        "T_peak_C": 83.01454376585929
+      },
+      {
+        "f_Hz": 85.8,
+        "T_peak_K": 363.0759990414022,
+        "T_peak_C": 89.92599904140224
+      },
+      {
+        "f_Hz": 120.0,
+        "T_peak_K": 367.5064762094947,
+        "T_peak_C": 94.3564762094947
+      }
+    ],
+    "note": "height scales with C (and N) dissolved in ferrite, which is tiny in quenched-and-tempered steel; position only"
+  },
+  "fatigue_cycled_disk": [
+    {
+      "material": "AISI 4340 Q&T",
+      "HV": 350,
+      "sigma_max_MPa": 600.0,
+      "R": 0.25,
+      "sigma_a_MPa": 225.0,
+      "murakami_sqrt_area_allow_interior_um": 257.7345224363228,
+      "murakami_sqrt_area_allow_surface_um": 152.9118804058609,
+      "dK_th_MPa_sqrt_m": 5.0,
+      "penny_radius_nonpropagating_mm": 0.09696273622190721,
+      "K_IC_MPa_sqrt_m": 60.0,
+      "critical_penny_radius_mm": 7.853981633974484,
+      "cycles_to_failure_from_a0": {
+        "0.15 mm": 70314.65640977761,
+        "0.2 mm": 59490.93641460527,
+        "0.5 mm": 38283.96278588659,
+        "1 mm": 26680.637894875952,
+        "2 mm": 16716.068482760635
+      },
+      "note": "embedded penny crack at the disk centre; annular disks double the bore stress"
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "HV": 350,
+      "sigma_max_MPa": 600.0,
+      "R": 0.25,
+      "sigma_a_MPa": 225.0,
+      "murakami_sqrt_area_allow_interior_um": 257.7345224363228,
+      "murakami_sqrt_area_allow_surface_um": 152.9118804058609,
+      "dK_th_MPa_sqrt_m": 5.0,
+      "penny_radius_nonpropagating_mm": 0.09696273622190721,
+      "K_IC_MPa_sqrt_m": 100.0,
+      "critical_penny_radius_mm": 21.81661564992912,
+      "cycles_to_failure_from_a0": {
+        "0.15 mm": 80920.79111319716,
+        "0.2 mm": 70097.06419851394,
+        "0.5 mm": 48890.08378371026,
+        "1 mm": 37286.7565263123,
+        "2 mm": 27322.185576407384
+      },
+      "note": "embedded penny crack at the disk centre; annular disks double the bore stress"
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "HV": 560,
+      "sigma_max_MPa": 1140.0,
+      "R": 0.25,
+      "sigma_a_MPa": 427.5,
+      "murakami_sqrt_area_allow_interior_um": 44.40636833994902,
+      "murakami_sqrt_area_allow_surface_um": 26.345951720668445,
+      "dK_th_MPa_sqrt_m": 5.0,
+      "penny_radius_nonpropagating_mm": 0.02685948371797984,
+      "K_IC_MPa_sqrt_m": 70.0,
+      "critical_penny_radius_mm": 2.9612580799072763,
+      "cycles_to_failure_from_a0": {
+        "0.15 mm": 11130.80716123748,
+        "0.2 mm": 9756.913508595837,
+        "0.5 mm": 5945.824000048571,
+        "1 mm": 3446.872435296244,
+        "2 mm": 1188.0744395172642
+      },
+      "note": "embedded penny crack at the disk centre; annular disks double the bore stress"
+    }
+  ],
+  "thermal_bow": [
+    {
+      "material": "AISI 4340 Q&T",
+      "alpha_per_K": 1.23e-05,
+      "k_W_mK": 44.5,
+      "alpha_over_k_m_per_W": 2.764044943820225e-07,
+      "bow_um_per_K": 7.687500000000001,
+      "omega_max": 538.8871829699203,
+      "G_mm_s_per_K_at_max_speed": 4.142695219081263
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "alpha_per_K": 1.01e-05,
+      "k_W_mK": 25.0,
+      "alpha_over_k_m_per_W": 4.04e-07,
+      "bow_um_per_K": 6.312499999999999,
+      "omega_max": 734.6922670565733,
+      "G_mm_s_per_K_at_max_speed": 4.637744935794619
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "alpha_per_K": 8.6e-06,
+      "k_W_mK": 6.7,
+      "alpha_over_k_m_per_W": 1.2835820895522388e-06,
+      "bow_um_per_K": 5.375,
+      "omega_max": 667.8775898222824,
+      "G_mm_s_per_K_at_max_speed": 3.5898420452947684
+    },
+    {
+      "material": "Al 7075-T6",
+      "alpha_per_K": 2.36e-05,
+      "k_W_mK": 130,
+      "alpha_over_k_m_per_W": 1.8153846153846154e-07,
+      "bow_um_per_K": 14.75,
+      "omega_max": 634.9497368183747,
+      "G_mm_s_per_K_at_max_speed": 9.365508618071026
+    },
+    {
+      "material": "Fe-TiB2 HMS",
+      "alpha_per_K": 1.15e-05,
+      "k_W_mK": 35,
+      "alpha_over_k_m_per_W": 3.2857142857142857e-07,
+      "bow_um_per_K": 7.187499999999999,
+      "omega_max": 410.8628914856323,
+      "G_mm_s_per_K_at_max_speed": 2.9530770325529816
+    }
+  ]
+}

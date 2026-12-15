@@ -1,0 +1,133 @@
+{
+ "inputs": {
+  "b_m": 0.8,
+  "t_m": 0.15,
+  "clamp_radius_m": 0.1,
+  "mesh": {
+   "nr": 10,
+   "nz": 3,
+   "nc": 48
+  },
+  "dof": 23184,
+  "alloys": [
+   "AISI 4340 Q&T",
+   "18Ni(300) maraging",
+   "Ti-6Al-4V",
+   "Al 7075-T6",
+   "Fe-TiB2 HMS",
+   "Mn-Cu M2052"
+  ],
+  "excluded": "CFRP hoop (anisotropic; isotropic disk model not meaningful)"
+ },
+ "kirchhoff_vs_FE_4340": [
+  {
+   "n": 0,
+   "lambda2": 4.4247307747046545,
+   "f_kirchhoff_Hz": 254.41675982577095,
+   "f_FE_Hz": 240.2542749,
+   "FE_vs_kirchhoff_pct": -5.566647785102545
+  },
+  {
+   "n": 1,
+   "lambda2": 3.7925209574083922,
+   "f_kirchhoff_Hz": 218.06544684508594,
+   "f_FE_Hz": 188.6356554,
+   "FE_vs_kirchhoff_pct": -13.495852676739256
+  },
+  {
+   "n": 2,
+   "lambda2": 5.804470974944744,
+   "f_kirchhoff_Hz": 333.75018122921773,
+   "f_FE_Hz": 309.5825669,
+   "FE_vs_kirchhoff_pct": -7.2412288257664
+  },
+  {
+   "n": 3,
+   "lambda2": 12.529994005263605,
+   "f_kirchhoff_Hz": 720.459760779069,
+   "f_FE_Hz": 662.2077811,
+   "FE_vs_kirchhoff_pct": -8.085389753909118
+  },
+  {
+   "n": 4,
+   "lambda2": 21.935608985576945,
+   "f_kirchhoff_Hz": 1261.2714416026959,
+   "f_FE_Hz": 1107.139103,
+   "FE_vs_kirchhoff_pct": -12.220393923043254
+  }
+ ],
+ "summary_by_alloy": [
+  {
+   "alloy": "AISI 4340 Q&T",
+   "rpm_max": 5145.993536311768,
+   "f_rot_max_Hz": 85.76655893852946,
+   "lowest_mode_n": 1.0,
+   "lowest_f_rest_Hz": 188.6356554,
+   "lowest_f_at_max_Hz": 208.7172891,
+   "min_crit_over_max": 2.7179642158073065,
+   "n_of_min_crit": 2.0,
+   "E_over_rho_MJ_per_kg": 26.11464968152866,
+   "eps_y_pct": 0.4878048780487805
+  },
+  {
+   "alloy": "18Ni(300) maraging",
+   "rpm_max": 7015.794357206671,
+   "f_rot_max_Hz": 116.9299059534445,
+   "lowest_mode_n": 1.0,
+   "lowest_f_rest_Hz": 180.3311496,
+   "lowest_f_at_max_Hz": 217.5705916,
+   "min_crit_over_max": 1.8930878082405254,
+   "n_of_min_crit": 2.0,
+   "E_over_rho_MJ_per_kg": 23.75,
+   "eps_y_pct": 1.0
+  },
+  {
+   "alloy": "Ti-6Al-4V",
+   "rpm_max": 6377.761188031054,
+   "f_rot_max_Hz": 106.29601980051757,
+   "lowest_mode_n": 1.0,
+   "lowest_f_rest_Hz": 189.8257777,
+   "lowest_f_at_max_Hz": 219.6876886,
+   "min_crit_over_max": 2.1314676597092475,
+   "n_of_min_crit": 2.0,
+   "E_over_rho_MJ_per_kg": 25.733634311512414,
+   "eps_y_pct": 0.7719298245614035
+  },
+  {
+   "alloy": "Al 7075-T6",
+   "rpm_max": 6063.323353772541,
+   "f_rot_max_Hz": 101.05538922954236,
+   "lowest_mode_n": 1.0,
+   "lowest_f_rest_Hz": 188.4491385,
+   "lowest_f_at_max_Hz": 215.8029799,
+   "min_crit_over_max": 2.241789565642278,
+   "n_of_min_crit": 2.0,
+   "E_over_rho_MJ_per_kg": 25.516014234875446,
+   "eps_y_pct": 0.701534170153417
+  },
+  {
+   "alloy": "Fe-TiB2 HMS",
+   "rpm_max": 3923.451606778043,
+   "f_rot_max_Hz": 65.39086011296737,
+   "lowest_mode_n": 1.0,
+   "lowest_f_rest_Hz": 209.0312549,
+   "lowest_f_at_max_Hz": 219.8538985,
+   "min_crit_over_max": 3.9765712188605926,
+   "n_of_min_crit": 2.0,
+   "E_over_rho_MJ_per_kg": 32.214765100671144,
+   "eps_y_pct": 0.22916666666666666
+  },
+  {
+   "alloy": "Mn-Cu M2052",
+   "rpm_max": 2928.442276037725,
+   "f_rot_max_Hz": 48.80737126729543,
+   "lowest_mode_n": 1.0,
+   "lowest_f_rest_Hz": 100.9873139,
+   "lowest_f_at_max_Hz": 113.0544987,
+   "min_crit_over_max": 2.539778133352152,
+   "n_of_min_crit": 2.0,
+   "E_over_rho_MJ_per_kg": 7.448275862068965,
+   "eps_y_pct": 0.5555555555555556
+  }
+ ]
+}

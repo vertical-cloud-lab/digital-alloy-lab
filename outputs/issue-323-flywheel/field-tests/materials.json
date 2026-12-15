@@ -1,0 +1,32 @@
+{
+  "_note": "Nominal room-temperature handbook values for the issue-323 field tests. Loss factors (eta) are order-of-magnitude, low-strain-amplitude values from Ashby-style charts and damping reviews; they vary 10x with amplitude, temperature and frequency. Fe-TiB2 and Mn-Cu values are approximate and must be checked against the cited literature before design use. Units: E in GPa, rho in kg/m3, sigma_y in MPa, alpha in 1/K, k in W/(m K), cp in J/(kg K), rho_e in ohm m.",
+  "materials": {
+    "AISI 4340 Q&T": {"E": 205, "nu": 0.29, "rho": 7850, "sigma_y": 1000, "eta": 3e-4, "alpha": 12.3e-6, "k": 44.5, "cp": 475, "rho_e": 2.48e-7, "magnetic": true,
+                        "role": "solid steel rotors (Amber Kinetics-class, Texas A&M shaftless rotor); yield depends on temper and section size"},
+    "18Ni(300) maraging": {"E": 190, "nu": 0.30, "rho": 8000, "sigma_y": 1900, "eta": 3e-4, "alpha": 10.1e-6, "k": 25.0, "cp": 450, "rho_e": 6.0e-7, "magnetic": true,
+                        "role": "high-strength hubs and shafts; aged Ni3(Ti,Mo) precipitates"},
+    "Ti-6Al-4V": {"E": 114, "nu": 0.34, "rho": 4430, "sigma_y": 880, "eta": 5e-4, "alpha": 8.6e-6, "k": 6.7, "cp": 526, "rho_e": 1.78e-6, "magnetic": false,
+                        "role": "hubs for composite rims; low E/high strain capacity"},
+    "Al 7075-T6": {"E": 71.7, "nu": 0.33, "rho": 2810, "sigma_y": 503, "eta": 2e-4, "alpha": 23.6e-6, "k": 130, "cp": 960, "rho_e": 5.15e-8, "magnetic": false,
+                        "role": "hubs (Beacon-style composite rotors), low-speed rotors"},
+    "Fe-TiB2 HMS": {"E": 240, "nu": 0.28, "rho": 7450, "sigma_y": 550, "eta": 3e-4, "alpha": 11.5e-6, "k": 35, "cp": 470, "rho_e": 3.0e-7, "magnetic": true,
+                        "role": "high-modulus steel (Fe + ~12 vol% TiB2), +20% E/rho over steel; approximate values"},
+    "Mn-Cu M2052": {"E": 54, "nu": 0.30, "rho": 7250, "sigma_y": 300, "eta": 0.03, "alpha": 22e-6, "k": 10, "cp": 450, "rho_e": 1.2e-6, "magnetic": false,
+                        "role": "high-damping twin-boundary alloy; candidate for bearing supports or damper rings, not the rotor body; approximate values"},
+    "CFRP hoop (T700/epoxy)": {"E": 135, "E_radial": 9, "nu": 0.3, "rho": 1570, "sigma_y": 2400, "sigma_radial_ult": 50, "eta": 3e-3, "alpha": 0.5e-6, "k": 5, "cp": 900, "rho_e": null, "magnetic": false,
+                        "role": "reference only: anisotropic composite rim (Beacon, Stornetic); sigma_y here is hoop strength"}
+  },
+  "baseline_rotor": {
+    "_note": "Generic solid-disk steel flywheel, not a vendor model. Integral disk on a shaft, vertical axis, disk at mid-span.",
+    "disk_outer_radius_m": 0.80,
+    "disk_thickness_m": 0.15,
+    "shaft_diameter_m": 0.20,
+    "bearing_span_m": 1.00,
+    "allowable_stress_fraction_of_yield": 0.60,
+    "bearings": {
+      "AMB (magnetic)": {"k_N_per_m": 2.0e7, "c_Ns_per_m": 2.0e4},
+      "rolling element (stiff)": {"k_N_per_m": 5.0e8, "c_Ns_per_m": 2.0e3}
+    },
+    "operating_speed_range_fraction_of_max": [0.5, 1.0]
+  }
+}

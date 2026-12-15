@@ -1,0 +1,25 @@
+alloy,bearing,case,E_over_rho_MJ_per_kg,rotor_mass_kg,max_speed_rpm,f0_mode1_hz,f0_mode1_kind,f0_mode2_hz,f0_mode2_kind,first_fwd_critical_rpm,first_fwd_critical_kind,first_bending_critical_rpm,first_bending_shaft_frac,bending_margin_pct,fwd_criticals_in_band
+AISI 4340 Q&T,AMB,fixed_geometry,26.11,2614.1,5146.0,19.17,cylindrical (rigid-body),24.51,conical (rigid-body),1150.0,cylindrical (rigid-body),32747.0,0.945,536.4,none
+AISI 4340 Q&T,AMB,own_max_speed,26.11,2614.1,5146.0,19.17,cylindrical (rigid-body),24.51,conical (rigid-body),1150.0,cylindrical (rigid-body),32747.0,0.945,536.4,none
+AISI 4340 Q&T,stiff,fixed_geometry,26.11,2614.1,5146.0,64.56,shaft bending (translational),82.4,shaft bending (tilt),3875.0,shaft bending (translational),3875.0,0.573,-24.7,3875 rpm shaft bending (translational)
+AISI 4340 Q&T,stiff,own_max_speed,26.11,2614.1,5146.0,64.56,shaft bending (translational),82.4,shaft bending (tilt),3875.0,shaft bending (translational),3875.0,0.573,-24.7,3875 rpm shaft bending (translational)
+18Ni(300) maraging,AMB,fixed_geometry,23.75,2664.1,5146.0,18.95,cylindrical (rigid-body),24.23,conical (rigid-body),1137.0,cylindrical (rigid-body),31279.0,0.941,507.8,none
+18Ni(300) maraging,AMB,own_max_speed,23.75,2664.1,7016.0,18.95,cylindrical (rigid-body),24.23,conical (rigid-body),1137.0,cylindrical (rigid-body),31279.0,0.941,345.8,none
+18Ni(300) maraging,stiff,fixed_geometry,23.75,2664.1,5146.0,62.54,shaft bending (translational),79.83,shaft bending (tilt),3754.0,shaft bending (translational),3754.0,0.591,-27.1,3754 rpm shaft bending (translational)
+18Ni(300) maraging,stiff,own_max_speed,23.75,2664.1,7016.0,62.54,shaft bending (translational),79.83,shaft bending (tilt),3754.0,shaft bending (translational),3754.0,0.591,-46.5,3754 rpm shaft bending (translational)
+Ti-6Al-4V,AMB,fixed_geometry,25.73,1475.2,5146.0,25.01,cylindrical (rigid-body),31.93,conical (rigid-body),1501.0,cylindrical (rigid-body),32946.0,0.906,540.2,none
+Ti-6Al-4V,AMB,own_max_speed,25.73,1475.2,6378.0,25.01,cylindrical (rigid-body),31.93,conical (rigid-body),1501.0,cylindrical (rigid-body),32946.0,0.906,416.6,none
+Ti-6Al-4V,stiff,fixed_geometry,25.73,1475.2,5146.0,71.1,shaft bending (translational),90.71,shaft bending (tilt),4268.0,shaft bending (translational),4268.0,0.708,-17.1,4268 rpm shaft bending (translational)
+Ti-6Al-4V,stiff,own_max_speed,25.73,1475.2,6378.0,71.1,shaft bending (translational),90.71,shaft bending (tilt),4268.0,shaft bending (translational),4268.0,0.708,-33.1,4268 rpm shaft bending (translational)
+Al 7075-T6,AMB,fixed_geometry,25.52,935.8,5146.0,30.64,cylindrical (rigid-body),39.1,conical (rigid-body),1838.0,cylindrical (rigid-body),33310.0,0.86,547.3,none
+Al 7075-T6,AMB,own_max_speed,25.52,935.8,6063.0,30.64,cylindrical (rigid-body),39.1,conical (rigid-body),1838.0,cylindrical (rigid-body),33310.0,0.86,449.4,none
+Al 7075-T6,stiff,fixed_geometry,25.52,935.8,5146.0,74.97,shaft bending (translational),95.61,shaft bending (tilt),4501.0,shaft bending (translational),4501.0,0.795,-12.5,4501 rpm shaft bending (translational)
+Al 7075-T6,stiff,own_max_speed,25.52,935.8,6063.0,74.97,shaft bending (translational),95.61,shaft bending (tilt),4501.0,shaft bending (translational),4501.0,0.795,-25.8,4501 rpm shaft bending (translational)
+Fe-TiB2 HMS,AMB,fixed_geometry,32.21,2480.9,5146.0,19.74,cylindrical (rigid-body),25.23,conical (rigid-body),1185.0,cylindrical (rigid-body),36250.0,0.953,604.4,none
+Fe-TiB2 HMS,AMB,own_max_speed,32.21,2480.9,3923.0,19.74,cylindrical (rigid-body),25.23,conical (rigid-body),1185.0,cylindrical (rigid-body),36250.0,0.953,823.9,none
+Fe-TiB2 HMS,stiff,fixed_geometry,32.21,2480.9,5146.0,69.24,shaft bending (translational),88.36,shaft bending (tilt),4155.0,shaft bending (translational),4155.0,0.533,-19.3,4155 rpm shaft bending (translational)
+Fe-TiB2 HMS,stiff,own_max_speed,32.21,2480.9,3923.0,69.24,shaft bending (translational),88.36,shaft bending (tilt),4155.0,shaft bending (translational),4155.0,0.533,5.9,none
+Mn-Cu M2052,AMB,fixed_geometry,7.45,2414.3,5146.0,18.7,cylindrical (rigid-body),23.95,conical (rigid-body),1122.0,cylindrical (rigid-body),18632.0,0.824,262.1,none
+Mn-Cu M2052,AMB,own_max_speed,7.45,2414.3,2928.0,18.7,cylindrical (rigid-body),23.95,conical (rigid-body),1122.0,cylindrical (rigid-body),18632.0,0.824,536.3,none
+Mn-Cu M2052,stiff,fixed_geometry,7.45,2414.3,5146.0,41.6,shaft bending (translational),53.11,shaft bending (tilt),2498.0,shaft bending (translational),2498.0,0.837,-51.5,none
+Mn-Cu M2052,stiff,own_max_speed,7.45,2414.3,2928.0,41.6,shaft bending (translational),53.11,shaft bending (tilt),2498.0,shaft bending (translational),2498.0,0.837,-14.7,2498 rpm shaft bending (translational)

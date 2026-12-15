@@ -1,0 +1,148 @@
+{
+ "inputs": {
+  "Fe": {
+   "E": 211.0,
+   "nu": 0.29,
+   "rho": 7.874
+  },
+  "TiB2": {
+   "E": 565.0,
+   "nu": 0.108,
+   "rho": 4.5
+  },
+  "K_G_Fe": [
+   167.46031746031744,
+   81.7829457364341
+  ],
+  "K_G_TiB2": [
+   240.22108843537413,
+   254.96389891696748
+  ]
+ },
+ "table": [
+  {
+   "vol_pct": 0.0,
+   "E_Voigt": 211.0,
+   "E_Reuss": 211.0,
+   "E_HS_lower": 211.0,
+   "E_HS_upper": 211.0,
+   "rho": 7.87,
+   "E_HS_mid": 211.0,
+   "spec_E_HS_lower": 26.8,
+   "spec_E_HS_upper": 26.8,
+   "spec_E_HS_mid": 26.8,
+   "spec_E_Voigt": 26.8,
+   "spec_E_Reuss": 26.8,
+   "specific_gain_pct_vs_Fe": 0.0,
+   "freq_gain_pct_sqrt_E_over_rho": 0.0
+  },
+  {
+   "vol_pct": 5.0,
+   "E_Voigt": 228.7,
+   "E_Reuss": 217.82,
+   "E_HS_lower": 221.27,
+   "E_HS_upper": 224.19,
+   "rho": 7.71,
+   "E_HS_mid": 222.73,
+   "spec_E_HS_lower": 28.72,
+   "spec_E_HS_upper": 29.1,
+   "spec_E_HS_mid": 28.91,
+   "spec_E_Voigt": 29.68,
+   "spec_E_Reuss": 28.27,
+   "specific_gain_pct_vs_Fe": 7.9,
+   "freq_gain_pct_sqrt_E_over_rho": 3.9
+  },
+  {
+   "vol_pct": 10.0,
+   "E_Voigt": 246.4,
+   "E_Reuss": 225.1,
+   "E_HS_lower": 231.99,
+   "E_HS_upper": 237.71,
+   "rho": 7.54,
+   "E_HS_mid": 234.85,
+   "spec_E_HS_lower": 30.78,
+   "spec_E_HS_upper": 31.54,
+   "spec_E_HS_mid": 31.16,
+   "spec_E_Voigt": 32.69,
+   "spec_E_Reuss": 29.87,
+   "specific_gain_pct_vs_Fe": 16.3,
+   "freq_gain_pct_sqrt_E_over_rho": 7.8
+  },
+  {
+   "vol_pct": 12.5,
+   "E_Voigt": 255.25,
+   "E_Reuss": 228.93,
+   "E_HS_lower": 237.53,
+   "E_HS_upper": 244.6,
+   "rho": 7.45,
+   "E_HS_mid": 241.07,
+   "spec_E_HS_lower": 31.87,
+   "spec_E_HS_upper": 32.82,
+   "spec_E_HS_mid": 32.35,
+   "spec_E_Voigt": 34.25,
+   "spec_E_Reuss": 30.72,
+   "specific_gain_pct_vs_Fe": 20.7,
+   "freq_gain_pct_sqrt_E_over_rho": 9.9
+  },
+  {
+   "vol_pct": 15.0,
+   "E_Voigt": 264.1,
+   "E_Reuss": 232.89,
+   "E_HS_lower": 243.2,
+   "E_HS_upper": 251.59,
+   "rho": 7.37,
+   "E_HS_mid": 247.4,
+   "spec_E_HS_lower": 33.01,
+   "spec_E_HS_upper": 34.15,
+   "spec_E_HS_mid": 33.58,
+   "spec_E_Voigt": 35.84,
+   "spec_E_Reuss": 31.61,
+   "specific_gain_pct_vs_Fe": 25.3,
+   "freq_gain_pct_sqrt_E_over_rho": 11.9
+  },
+  {
+   "vol_pct": 20.0,
+   "E_Voigt": 281.8,
+   "E_Reuss": 241.23,
+   "E_HS_lower": 254.94,
+   "E_HS_upper": 265.84,
+   "rho": 7.2,
+   "E_HS_mid": 260.39,
+   "spec_E_HS_lower": 35.41,
+   "spec_E_HS_upper": 36.93,
+   "spec_E_HS_mid": 36.17,
+   "spec_E_Voigt": 39.14,
+   "spec_E_Reuss": 33.51,
+   "specific_gain_pct_vs_Fe": 35.0,
+   "freq_gain_pct_sqrt_E_over_rho": 16.2
+  },
+  {
+   "vol_pct": 30.0,
+   "E_Voigt": 317.2,
+   "E_Reuss": 259.84,
+   "E_HS_lower": 280.16,
+   "E_HS_upper": 295.54,
+   "rho": 6.86,
+   "E_HS_mid": 287.85,
+   "spec_E_HS_lower": 40.83,
+   "spec_E_HS_upper": 43.07,
+   "spec_E_HS_mid": 41.95,
+   "spec_E_Voigt": 46.23,
+   "spec_E_Reuss": 37.87,
+   "specific_gain_pct_vs_Fe": 56.5,
+   "freq_gain_pct_sqrt_E_over_rho": 25.1
+  }
+ ],
+ "measured": [
+  {
+   "vol_pct": 30.0,
+   "E": 289.0,
+   "note": "30 vol% powder route"
+  },
+  {
+   "vol_pct": 30.0,
+   "E": 293.0,
+   "note": "30 vol% in situ route"
+  }
+ ]
+}

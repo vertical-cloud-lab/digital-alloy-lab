@@ -1,0 +1,105 @@
+{
+ "forward_orbit_sign": -1.0,
+ "note_forward_orbit_sign": "sum(Im(conj(x) y)) sign of ROSS 'Forward' modes; -1 means forward = x->y (counter-clockwise), i.e. spin about +z",
+ "A_builtin_beta": {
+  "omega_1_rad_s": 405.6418354026704,
+  "beta=0": {
+   "beta_s": 0.0,
+   "n_speeds_without_mode_id": 0,
+   "log_dec_below_critical(0.5w1)": 0.0021770296644187917,
+   "log_dec_at_critical": 0.00217848723419036,
+   "log_dec_at_2w1": 0.002181401835318893,
+   "log_dec_at_3w1": 0.0021843157023182505,
+   "min_log_dec": 0.002175579102271283,
+   "max_log_dec": 0.0021843157023182505
+  },
+  "eta=3e-4 (4340)": {
+   "beta_s": 7.395686879835695e-07,
+   "n_speeds_without_mode_id": 0,
+   "log_dec_below_critical(0.5w1)": 0.0027169909990641928,
+   "log_dec_at_critical": 0.0027181791772792974,
+   "log_dec_at_2w1": 0.002720555300532894,
+   "log_dec_at_3w1": 0.002722931100640409,
+   "min_log_dec": 0.0027158085987562474,
+   "max_log_dec": 0.002722931100640409
+  },
+  "eta=0.03 (M2052-level)": {
+   "beta_s": 7.395686879835695e-05,
+   "n_speeds_without_mode_id": 10,
+   "log_dec_below_critical(0.5w1)": NaN,
+   "log_dec_at_critical": 0.056146895351272375,
+   "log_dec_at_2w1": 0.05609594248987905,
+   "log_dec_at_3w1": 0.05604502986510624,
+   "min_log_dec": 0.05604502986510624,
+   "max_log_dec": 0.05616591350206346
+  }
+ },
+ "B_rotating_damper_emulation": {
+  "omega_n_rad_s": 534.5248867615353,
+  "m_eff_kg(approx)": 2487.3591250723725,
+  "c_i_Ns_per_m": 26591.107093291626,
+  "cases": [
+   {
+    "c_e_over_c_i": 0.25,
+    "sign": 1,
+    "threshold_theory_rad_s": 668.1561084519192,
+    "threshold_ross_forward_rad_s": 668.9985626107236,
+    "threshold_ross_backward_rad_s": null,
+    "error_pct": 0.12608642623299177,
+    "min_forward_log_dec": -0.10306983138592249,
+    "min_backward_log_dec": 0.07868240163380215
+   },
+   {
+    "c_e_over_c_i": 0.25,
+    "sign": -1,
+    "threshold_theory_rad_s": 668.1561084519192,
+    "threshold_ross_forward_rad_s": null,
+    "threshold_ross_backward_rad_s": 667.3139083771875,
+    "error_pct": null,
+    "min_forward_log_dec": 0.07868240275403554,
+    "min_backward_log_dec": -0.10413100908343753
+   },
+   {
+    "c_e_over_c_i": 0.5,
+    "sign": 1,
+    "threshold_theory_rad_s": 801.787330142303,
+    "threshold_ross_forward_rad_s": 803.0011952377847,
+    "threshold_ross_backward_rad_s": null,
+    "error_pct": 0.1513948961087132,
+    "min_forward_log_dec": -0.08737258394470285,
+    "min_backward_log_dec": 0.09439861509133954
+   },
+   {
+    "c_e_over_c_i": 0.5,
+    "sign": -1,
+    "threshold_theory_rad_s": 801.787330142303,
+    "threshold_ross_forward_rad_s": null,
+    "threshold_ross_backward_rad_s": 800.575283619881,
+    "error_pct": null,
+    "min_forward_log_dec": 0.09439861652362548,
+    "min_backward_log_dec": -0.08843427439077708
+   },
+   {
+    "c_e_over_c_i": 1.0,
+    "sign": 1,
+    "threshold_theory_rad_s": 1069.0497735230706,
+    "threshold_ross_forward_rad_s": 1071.2099124137203,
+    "threshold_ross_backward_rad_s": null,
+    "error_pct": 0.202061582552039,
+    "min_forward_log_dec": -0.05597927735293138,
+    "min_backward_log_dec": 0.125836651485136
+   },
+   {
+    "c_e_over_c_i": 1.0,
+    "sign": -1,
+    "threshold_theory_rad_s": 1069.0497735230706,
+    "threshold_ross_forward_rad_s": null,
+    "threshold_ross_backward_rad_s": 1066.8971582726942,
+    "error_pct": null,
+    "min_forward_log_dec": 0.12583665354498458,
+    "min_backward_log_dec": -0.05704209234133074
+   }
+  ]
+ },
+ "runtime_s": 41.69356966018677
+}

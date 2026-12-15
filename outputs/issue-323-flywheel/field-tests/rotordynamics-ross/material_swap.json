@@ -1,0 +1,1160 @@
+{
+ "omega_ref_4340_rad_s": 538.8871829699203,
+ "alloys": {
+  "AISI 4340 Q&T": {
+   "E_GPa": 205,
+   "rho": 7850,
+   "E_over_rho_MJ_per_kg": 26.11464968152866,
+   "omega_max_rad_s": 538.8871829699203,
+   "omega_max_rpm": 5145.993536311768,
+   "rotor_mass_kg": 2614.1192470520673,
+   "AMB": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 120.42735959894992,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.0498246927710182,
+      "log_dec": 0.3606678364799437
+     },
+     {
+      "wd": 153.9696620946772,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.04911468418693714,
+      "log_dec": 0.45956634730779794
+     },
+     {
+      "wd": 3472.6307616470117,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.953131028671502,
+      "log_dec": 0.5147411817738763
+     },
+     {
+      "wd": 3486.9151388002006,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.952409426035373,
+      "log_dec": 0.5249629788653334
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 120.42657882176093,
+      "rpm": 1149.9891179477406,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.0498150514449269,
+      "log_dec": 0.36067148478625777,
+      "jumps": 1
+     },
+     {
+      "speed": 3429.2821058637646,
+      "rpm": 32747.23190428815,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.9450680551563273,
+      "log_dec": 0.5480668369925495,
+      "jumps": 1
+     },
+     {
+      "speed": 3623.0700272120785,
+      "rpm": 34597.7702399334,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.9530483473371038,
+      "log_dec": 0.5178577473334108,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 90.12645382681107,
+      "rpm": 860.644237792827,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.05155947757489171,
+      "log_dec": 0.400436968343576,
+      "jumps": 1
+     },
+     {
+      "speed": 120.42844275337715,
+      "rpm": 1150.0069171835592,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.04983449874111352,
+      "log_dec": 0.3606641260976197,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 3429.2821058637646,
+     "rpm": 32747.23190428815,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.9450680551563273,
+     "log_dec": 0.5480668369925495,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": 5.363636423795184,
+     "forward_criticals_in_band": []
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": 5.363636423795184,
+     "forward_criticals_in_band": []
+    }
+   },
+   "stiff": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 405.6418354023953,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5732017995602128,
+      "log_dec": 0.00217557909979576
+     },
+     {
+      "wd": 517.7227348945634,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.573493165706631,
+      "log_dec": 0.002769578437526925
+     },
+     {
+      "wd": 5025.923048638079,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.4861833862533354,
+      "log_dec": 0.03245202364093455
+     },
+     {
+      "wd": 5058.220916454443,
+      "kind": "translational, bearing + shaft",
+      "shaft_frac": 0.4851667726650341,
+      "log_dec": 0.032725278538081486
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 405.77254597524586,
+      "rpm": 3874.8423877766245,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5726311687575704,
+      "log_dec": 0.0021784881749771327,
+      "jumps": 1
+     },
+     {
+      "speed": 5103.072616748596,
+      "rpm": 48730.75391474594,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.477312860901107,
+      "log_dec": 0.03215411094007278,
+      "jumps": 1
+     },
+     {
+      "speed": 5217.080999824438,
+      "rpm": 49819.45377797201,
+      "kind": "translational, bearing + shaft",
+      "shaft_frac": 0.4985982720578794,
+      "log_dec": 0.031887780857796595,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 300.9367406467226,
+      "rpm": 2873.734189913376,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.5806716229517924,
+      "log_dec": 0.00236834955019651,
+      "jumps": 1
+     },
+     {
+      "speed": 405.49569381071996,
+      "rpm": 3872.198644347225,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5737751243601708,
+      "log_dec": 0.0021726569250002854,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 405.77254597524586,
+     "rpm": 3874.8423877766245,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.5726311687575704,
+     "log_dec": 0.0021784881749771327,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": -0.24701763411972757,
+     "forward_criticals_in_band": [
+      [
+       405.77254597524586,
+       "shaft bending (translational)"
+      ]
+     ]
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": -0.24701763411972757,
+     "forward_criticals_in_band": [
+      [
+       405.77254597524586,
+       "shaft bending (translational)"
+      ]
+     ]
+    }
+   }
+  },
+  "18Ni(300) maraging": {
+   "E_GPa": 190,
+   "rho": 8000,
+   "E_over_rho_MJ_per_kg": 23.75,
+   "omega_max_rad_s": 734.6922670565733,
+   "omega_max_rpm": 7015.794357206671,
+   "rotor_mass_kg": 2664.0705702441446,
+   "AMB": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 119.0653754537614,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.053585957554277745,
+      "log_dec": 0.3551418037574373
+     },
+     {
+      "wd": 152.24963381453907,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.05283182412524188,
+      "log_dec": 0.4525502452232566
+     },
+     {
+      "wd": 3316.0131642780366,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.9495988414352116,
+      "log_dec": 0.528763035767333
+     },
+     {
+      "wd": 3329.7837065547546,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.948832116561495,
+      "log_dec": 0.5391939786064525
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 119.06894435239641,
+      "rpm": 1137.0246637450623,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.05357486225747448,
+      "log_dec": 0.3551459548058446,
+      "jumps": 1
+     },
+     {
+      "speed": 3275.515603054776,
+      "rpm": 31278.869964047888,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.941011740725072,
+      "log_dec": 0.5626404636142772,
+      "jumps": 1
+     },
+     {
+      "speed": 3459.5614685744385,
+      "rpm": 33036.37851923272,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.9495229098991753,
+      "log_dec": 0.531857319051176,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 89.09868326853177,
+      "rpm": 850.829751909959,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.055445546343442065,
+      "log_dec": 0.39423221721873836,
+      "jumps": 1
+     },
+     {
+      "speed": 119.06672481825439,
+      "rpm": 1137.0034687552584,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.05359724432050478,
+      "log_dec": 0.3551375813074751,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 3275.515603054776,
+     "rpm": 31278.869964047888,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.941011740725072,
+     "log_dec": 0.5626404636142772,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": 5.078295618394044,
+     "forward_criticals_in_band": []
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 734.6922670565733,
+     "bending_margin_frac": 3.4583504549157755,
+     "forward_criticals_in_band": []
+    }
+   },
+   "stiff": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 392.9620239093273,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5920261235372682,
+      "log_dec": 0.002014616810863856
+     },
+     {
+      "wd": 501.5622181069272,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.5924549972689588,
+      "log_dec": 0.0025636789443709497
+     },
+     {
+      "wd": 4887.232900928261,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.4723286342319523,
+      "log_dec": 0.03240741203792555
+     },
+     {
+      "wd": 4918.866452398804,
+      "kind": "translational, bearing + shaft",
+      "shaft_frac": 0.4713346914608093,
+      "log_dec": 0.03267870018543796
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 393.10129092784416,
+      "rpm": 3753.840815218298,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5914451537542885,
+      "log_dec": 0.002017486001221509,
+      "jumps": 1
+     },
+     {
+      "speed": 4963.260950667135,
+      "rpm": 47395.65084921926,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.46523830963990187,
+      "log_dec": 0.03204116906576547,
+      "jumps": 1
+     },
+     {
+      "speed": 5070.160265976125,
+      "rpm": 48416.46411589314,
+      "kind": "translational, bearing + shaft",
+      "shaft_frac": 0.48555408851865484,
+      "log_dec": 0.03181698889193822,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 291.452096136456,
+      "rpm": 2783.1625064766763,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.5993141683817882,
+      "log_dec": 0.002191977664737751,
+      "jumps": 1
+     },
+     {
+      "speed": 392.821916237081,
+      "rpm": 3751.1729834377143,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5926098557993019,
+      "log_dec": 0.0020117345807545792,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 393.10129092784416,
+     "rpm": 3753.840815218298,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.5914451537542885,
+     "log_dec": 0.002017486001221509,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": -0.27053137771549796,
+     "forward_criticals_in_band": [
+      [
+       393.10129092784416,
+       "shaft bending (translational)"
+      ]
+     ]
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 734.6922670565733,
+     "bending_margin_frac": -0.4649442922507659,
+     "forward_criticals_in_band": [
+      [
+       393.10129092784416,
+       "shaft bending (translational)"
+      ]
+     ]
+    }
+   }
+  },
+  "Ti-6Al-4V": {
+   "E_GPa": 114,
+   "rho": 4430,
+   "E_over_rho_MJ_per_kg": 25.733634311512414,
+   "omega_max_rad_s": 667.8775898222824,
+   "omega_max_rpm": 6377.761188031054,
+   "rotor_mass_kg": 1475.2290782726952,
+   "AMB": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 157.14535711964564,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.08663233264820304,
+      "log_dec": 0.4532640512867939
+     },
+     {
+      "wd": 200.63831987001373,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.08562355699029364,
+      "log_dec": 0.5784884777733378
+     },
+     {
+      "wd": 3481.9403955303987,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.9185141101611102,
+      "log_dec": 0.9100398455780172
+     },
+     {
+      "wd": 3497.7787372749317,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.9174526166580786,
+      "log_dec": 0.9268062469687836
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 157.14853419614641,
+      "rpm": 1500.657961017747,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.08660446643141023,
+      "log_dec": 0.45327781525796956,
+      "jumps": 1
+     },
+     {
+      "speed": 3450.082711551967,
+      "rpm": 32945.863057163115,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.9059959029903901,
+      "log_dec": 0.9628088086658252,
+      "jumps": 1
+     },
+     {
+      "speed": 3634.1285770716295,
+      "rpm": 34703.371612347946,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.9186163066104387,
+      "log_dec": 0.9135828361884756,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 117.45789271955465,
+      "rpm": 1121.6402538884802,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.08923339981928338,
+      "log_dec": 0.5025840815177552,
+      "jumps": 1
+     },
+     {
+      "speed": 157.14273418996905,
+      "rpm": 1500.6025750385618,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.08666056895414824,
+      "log_dec": 0.45325010574029545,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 3450.082711551967,
+     "rpm": 32945.863057163115,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.9059959029903901,
+     "log_dec": 0.9628088086658252,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": 5.402235608087461,
+     "forward_criticals_in_band": []
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 667.8775898222824,
+     "bending_margin_frac": 4.165741094067866,
+     "forward_criticals_in_band": []
+    }
+   },
+   "stiff": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 446.73859092568404,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.7090768022908144,
+      "log_dec": 0.0016332069676697186
+     },
+     {
+      "wd": 569.943633895005,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.7101994821890966,
+      "log_dec": 0.002072014472307555
+     },
+     {
+      "wd": 5871.881110067655,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.40174136617183387,
+      "log_dec": 0.04414638375068581
+     },
+     {
+      "wd": 5911.729625098577,
+      "kind": "translational, bearing + shaft",
+      "shaft_frac": 0.40039742953407836,
+      "log_dec": 0.04454590918575996
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 446.9788091423808,
+      "rpm": 4268.333215940326,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.7084863224666983,
+      "log_dec": 0.0016365220931346283,
+      "jumps": 1
+     },
+     {
+      "speed": 5963.401465941011,
+      "rpm": 56946.28925675801,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.40675224971598384,
+      "log_dec": 0.04308612694032889,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 330.76807023373874,
+      "rpm": 3158.602403680004,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.7148354052882769,
+      "log_dec": 0.0017718132690929065,
+      "jumps": 1
+     },
+     {
+      "speed": 446.5238337438609,
+      "rpm": 4263.988520920748,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.7096690945332592,
+      "log_dec": 0.0016298821554007203,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 446.9788091423808,
+     "rpm": 4268.333215940326,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.7084863224666983,
+     "log_dec": 0.0016365220931346283,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": -0.17055216143945606,
+     "forward_criticals_in_band": [
+      [
+       446.9788091423808,
+       "shaft bending (translational)"
+      ]
+     ]
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 667.8775898222824,
+     "bending_margin_frac": -0.33074740648010253,
+     "forward_criticals_in_band": [
+      [
+       446.9788091423808,
+       "shaft bending (translational)"
+      ]
+     ]
+    }
+   }
+  },
+  "Al 7075-T6": {
+   "E_GPa": 71.7,
+   "rho": 2810,
+   "E_over_rho_MJ_per_kg": 25.516014234875446,
+   "omega_max_rad_s": 634.9497368183747,
+   "omega_max_rpm": 6063.323353772541,
+   "rotor_mass_kg": 935.7547877982561,
+   "AMB": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 192.50620618354256,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.13153622171959192,
+      "log_dec": 0.5289483889495603
+     },
+     {
+      "wd": 245.67469182965198,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.13044283688276131,
+      "log_dec": 0.6762772583523402
+     },
+     {
+      "wd": 3503.124852470429,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.8761657011921845,
+      "log_dec": 1.4337816988210281
+     },
+     {
+      "wd": 3520.9090868438307,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.8749572725541157,
+      "log_dec": 1.45754489222476
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 192.50874105732095,
+      "rpm": 1838.3230636602198,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.13147509948671887,
+      "log_dec": 0.5289853932716391,
+      "jumps": 1
+     },
+     {
+      "speed": 3488.261038448034,
+      "rpm": 33310.439223832356,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.8600311825716735,
+      "log_dec": 1.5050633321093991,
+      "jumps": 1
+     },
+     {
+      "speed": 3661.2483541081456,
+      "rpm": 34962.34640660264,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.876811474660754,
+      "log_dec": 1.435351144061765,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 143.6610994525303,
+      "rpm": 1371.8624464731945,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.13474475429257435,
+      "log_dec": 0.5856621042953588,
+      "jumps": 1
+     },
+     {
+      "speed": 192.4970811454662,
+      "rpm": 1838.211719703758,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.13159802200672688,
+      "log_dec": 0.5289109787884597,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 3488.261038448034,
+     "rpm": 33310.439223832356,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.8600311825716735,
+     "log_dec": 1.5050633321093991,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": 5.473082212168224,
+     "forward_criticals_in_band": []
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 634.9497368183747,
+     "bending_margin_frac": 4.4937593264108076,
+     "forward_criticals_in_band": []
+    }
+   },
+   "stiff": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 471.0523592140348,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.7954651282810652,
+      "log_dec": 0.0012107259166513546
+     },
+     {
+      "wd": 600.736839663077,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.7967830643441426,
+      "log_dec": 0.0015315896951799
+     },
+     {
+      "wd": 6739.9781380403465,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.38459791973970625,
+      "log_dec": 0.052126139806795535
+     },
+     {
+      "wd": 6788.59355504948,
+      "kind": "translational, bearing + shaft",
+      "shaft_frac": 0.3820613422109461,
+      "log_dec": 0.052718645603561445
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 471.36686106478237,
+      "rpm": 4501.2219568902465,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.7949429404567726,
+      "log_dec": 0.0012138170833705165,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 348.3535720121573,
+      "rpm": 3326.531575767202,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.7997307464074391,
+      "log_dec": 0.0013111203501071768,
+      "jumps": 1
+     },
+     {
+      "speed": 470.75751415752484,
+      "rpm": 4495.403122549378,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.7959882655368742,
+      "log_dec": 0.0012076293724290062,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 471.36686106478237,
+     "rpm": 4501.2219568902465,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.7949429404567726,
+     "log_dec": 0.0012138170833705165,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": -0.12529583934993463,
+     "forward_criticals_in_band": [
+      [
+       471.36686106478237,
+       "shaft bending (translational)"
+      ]
+     ]
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 634.9497368183747,
+     "bending_margin_frac": -0.2576312206589428,
+     "forward_criticals_in_band": [
+      [
+       471.36686106478237,
+       "shaft bending (translational)"
+      ]
+     ]
+    }
+   }
+  },
+  "Fe-TiB2 HMS": {
+   "E_GPa": 240,
+   "rho": 7450,
+   "E_over_rho_MJ_per_kg": 32.214765100671144,
+   "omega_max_rad_s": 410.8628914856323,
+   "omega_max_rpm": 3923.451606778043,
+   "rotor_mass_kg": 2480.91571853986,
+   "AMB": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 124.05145678853323,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.042831614406593846,
+      "log_dec": 0.3743509929055495
+     },
+     {
+      "wd": 158.55093913072108,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.04220777450758476,
+      "log_dec": 0.47696114098777626
+     },
+     {
+      "wd": 3846.2920507158583,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.9597045468713545,
+      "log_dec": 0.4898587232745822
+     },
+     {
+      "wd": 3861.857229584281,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.9590704253371173,
+      "log_dec": 0.4997093327540919
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 124.05516549442592,
+      "rpm": 1184.639568271261,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.04282442799615603,
+      "log_dec": 0.37435379404417984,
+      "jumps": 1
+     },
+     {
+      "speed": 3796.057342872191,
+      "rpm": 36249.6774227037,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.9526467383188543,
+      "log_dec": 0.5221972081239031,
+      "jumps": 1
+     },
+     {
+      "speed": 4013.015559164326,
+      "rpm": 38321.47577674133,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.9596147906498479,
+      "log_dec": 0.4930067483172523,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 92.84766760787406,
+      "rpm": 886.6299152607846,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.044329006463749716,
+      "log_dec": 0.4157758127493592,
+      "jumps": 1
+     },
+     {
+      "speed": 124.05449362912861,
+      "rpm": 1184.6331524302716,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.042838919542212535,
+      "log_dec": 0.3743481456230332,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 3796.057342872191,
+     "rpm": 36249.6774227037,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.9526467383188543,
+     "log_dec": 0.5221972081239031,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": 6.044252420240026,
+     "forward_criticals_in_band": []
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 410.8628914856323,
+     "bending_margin_frac": 8.239231435932533,
+     "forward_criticals_in_band": []
+    }
+   },
+   "stiff": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 435.02057663963086,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5336692842180913,
+      "log_dec": 0.0025492561064039175
+     },
+     {
+      "wd": 555.1555166186084,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.5336623204793433,
+      "log_dec": 0.0032475991445935575
+     },
+     {
+      "wd": 5368.673505715279,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.5168528231899188,
+      "log_dec": 0.032596004253928924
+     },
+     {
+      "wd": 5402.681056144904,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5157439890354545,
+      "log_dec": 0.032877859977368216
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 435.13036286429076,
+      "rpm": 4155.188888353317,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5331277005659962,
+      "log_dec": 0.002552217080965994,
+      "jumps": 1
+     },
+     {
+      "speed": 5446.809208216291,
+      "rpm": 52013.196573964524,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.5044944658766313,
+      "log_dec": 0.03244361030353761,
+      "jumps": 1
+     },
+     {
+      "speed": 5578.45861130618,
+      "rpm": 53270.35576937571,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5276283078898542,
+      "log_dec": 0.032085366068120125,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 322.92093079915287,
+      "rpm": 3083.667741871263,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.5414581831144119,
+      "log_dec": 0.002778269212795921,
+      "jumps": 1
+     },
+     {
+      "speed": 434.906250636593,
+      "rpm": 4153.048774222591,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.5342134339760155,
+      "log_dec": 0.002546281782393807,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 435.13036286429076,
+     "rpm": 4155.188888353317,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.5331277005659962,
+     "log_dec": 0.002552217080965994,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": -0.19253903856796883,
+     "forward_criticals_in_band": [
+      [
+       435.13036286429076,
+       "shaft bending (translational)"
+      ]
+     ]
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 410.8628914856323,
+     "bending_margin_frac": 0.05906464633715182,
+     "forward_criticals_in_band": []
+    }
+   }
+  },
+  "Mn-Cu M2052": {
+   "E_GPa": 54,
+   "rho": 7250,
+   "E_over_rho_MJ_per_kg": 7.448275862068965,
+   "omega_max_rad_s": 306.6657580287297,
+   "omega_max_rpm": 2928.442276037725,
+   "rotor_mass_kg": 2414.313954283756,
+   "AMB": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 117.50518971195928,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.1670893970012763,
+      "log_dec": 0.30821158951875177
+     },
+     {
+      "wd": 150.47617544834296,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.1656334690087691,
+      "log_dec": 0.3934626828888204
+     },
+     {
+      "wd": 1956.2348970971775,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.8430216133265366,
+      "log_dec": 0.9885881399368328
+     },
+     {
+      "wd": 1966.1014644112554,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.8414696975883709,
+      "log_dec": 1.0041850211803873
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 117.50560769070401,
+      "rpm": 1122.0958982995546,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.16699462307357932,
+      "log_dec": 0.3082465945673165,
+      "jumps": 1
+     },
+     {
+      "speed": 1951.1884326720506,
+      "rpm": 18632.47703780908,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.8237106653502376,
+      "log_dec": 1.0323657497103855,
+      "jumps": 1
+     },
+     {
+      "speed": 2042.2898196102528,
+      "rpm": 19502.431201033618,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.8439097550283673,
+      "log_dec": 0.9885383147504102,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 87.72025740463961,
+      "rpm": 837.6667545145096,
+      "kind": "conical (rigid-body)",
+      "shaft_frac": 0.17186675343691746,
+      "log_dec": 0.3404761995086462,
+      "jumps": 1
+     },
+     {
+      "speed": 117.49945156538571,
+      "rpm": 1122.0371116330725,
+      "kind": "cylindrical (rigid-body)",
+      "shaft_frac": 0.1671858733987135,
+      "log_dec": 0.30817596101979694,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 1951.1884326720506,
+     "rpm": 18632.47703780908,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.8237106653502376,
+     "log_dec": 1.0323657497103855,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": 2.6207735020132445,
+     "forward_criticals_in_band": []
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 306.6657580287297,
+     "bending_margin_frac": 5.362589828138736,
+     "forward_criticals_in_band": []
+    }
+   },
+   "stiff": {
+    "zero_speed_forward_modes": [
+     {
+      "wd": 261.3532143969652,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.8378179826218235,
+      "log_dec": 0.0005326466927230811
+     },
+     {
+      "wd": 333.68533232622303,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.8390838753946678,
+      "log_dec": 0.0006727620813855664
+     },
+     {
+      "wd": 3975.182407200152,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.40137575545728504,
+      "log_dec": 0.02990395962430297
+     },
+     {
+      "wd": 4005.4462386336695,
+      "kind": "translational, bearing + shaft",
+      "shaft_frac": 0.39780042201709603,
+      "log_dec": 0.030311632444162958
+     }
+    ],
+    "forward_criticals": [
+     {
+      "speed": 261.54239680258075,
+      "rpm": 2497.545916753959,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.8373583240690469,
+      "log_dec": 0.000534156354966037,
+      "jumps": 1
+     },
+     {
+      "speed": 4021.704419768259,
+      "rpm": 38404.44828363848,
+      "kind": "tilt, bearing + shaft",
+      "shaft_frac": 0.4148400466390477,
+      "log_dec": 0.028967933956290597,
+      "jumps": 1
+     },
+     {
+      "speed": 4078.0503642907306,
+      "rpm": 38942.51241927446,
+      "kind": "translational, bearing + shaft",
+      "shaft_frac": 0.418749151234243,
+      "log_dec": 0.02927491733451751,
+      "jumps": 1
+     }
+    ],
+    "backward_criticals": [
+     {
+      "speed": 193.18069641482637,
+      "rpm": 1844.7397646612642,
+      "kind": "shaft bending (tilt)",
+      "shaft_frac": 0.8412659475041561,
+      "log_dec": 0.0005763662482194446,
+      "jumps": 1
+     },
+     {
+      "speed": 261.1708259594153,
+      "rpm": 2493.997676570043,
+      "kind": "shaft bending (translational)",
+      "shaft_frac": 0.8382797907531653,
+      "log_dec": 0.0005311300249810369,
+      "jumps": 1
+     }
+    ],
+    "first_bending_forward_critical": {
+     "speed": 261.54239680258075,
+     "rpm": 2497.545916753959,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.8373583240690469,
+     "log_dec": 0.000534156354966037,
+     "jumps": 1
+    },
+    "fixed_geometry": {
+     "max_speed_rad_s": 538.8871829699203,
+     "bending_margin_frac": -0.5146620571653501,
+     "forward_criticals_in_band": []
+    },
+    "own_max_speed": {
+     "max_speed_rad_s": 306.6657580287297,
+     "bending_margin_frac": -0.14714183127651842,
+     "forward_criticals_in_band": [
+      [
+       261.54239680258075,
+       "shaft bending (translational)"
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "runtime_s": 54.00716781616211
+}

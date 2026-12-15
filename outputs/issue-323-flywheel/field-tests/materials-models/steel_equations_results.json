@@ -1,0 +1,319 @@
+{
+ "method": {
+  "FO_half_ideal_cyl": 0.20052408141004346
+ },
+ "steels": {
+  "AISI 4340": {
+   "composition_wt_pct": {
+    "C": 0.4,
+    "Mn": 0.7,
+    "Si": 0.25,
+    "Ni": 1.8,
+    "Cr": 0.8,
+    "Mo": 0.25,
+    "Cu": 0.0,
+    "V": 0.0
+   },
+   "carbon_base_in": 0.21380000000000005,
+   "factors": {
+    "Mn": 3.33331,
+    "Si": 1.175,
+    "Ni": 1.6534,
+    "Cr": 2.728,
+    "Mo": 1.75,
+    "Cu": 1.0,
+    "V": 1.0
+   },
+   "D_I_in": 6.609698058103051,
+   "D_I_mm": 167.88633067581748,
+   "outside_A255_range": [],
+   "quench": {
+    "oil, moderate agitation (H=0.35)": {
+     "H": 0.35,
+     "max_round_mm": 114.43829578335634,
+     "max_plate_mm": 71.81655755713565,
+     "required_DI_for_150mm_plate_mm": 285.7894290225935,
+     "through_hardens_150mm_plate": false
+    },
+    "oil, good agitation (H=0.5)": {
+     "H": 0.5,
+     "max_round_mm": 127.27310185879732,
+     "max_plate_mm": 83.17455076185146,
+     "required_DI_for_150mm_plate_mm": 264.8996971281264,
+     "through_hardens_150mm_plate": false
+    },
+    "water, still (H=1.0)": {
+     "H": 1.0,
+     "max_round_mm": 145.27645192523096,
+     "max_plate_mm": 100.01759365008095,
+     "required_DI_for_150mm_plate_mm": 237.81155311146125,
+     "through_hardens_150mm_plate": false
+    },
+    "water, strong agitation (H=2.0)": {
+     "H": 2.0,
+     "max_round_mm": 155.90436182901485,
+     "max_plate_mm": 110.30856626306806,
+     "required_DI_for_150mm_plate_mm": 222.71582001268126,
+     "through_hardens_150mm_plate": false
+    }
+   },
+   "Ms_C": 305.10499999999996,
+   "Ac1_C": 705.885,
+   "Ac3_C": 773.3015269971637,
+   "retained_austenite_KM": {
+    "20": 0.043449540617341964,
+    "-80": 0.014463095671478349,
+    "-196": 0.00403739741017809
+   }
+  },
+  "300M (4340 + Si + V)": {
+   "composition_wt_pct": {
+    "C": 0.42,
+    "Mn": 0.75,
+    "Si": 1.6,
+    "Ni": 1.8,
+    "Cr": 0.8,
+    "Mo": 0.4,
+    "Cu": 0.0,
+    "V": 0.08
+   },
+   "carbon_base_in": 0.21816600000000003,
+   "factors": {
+    "Mn": 3.499975,
+    "Si": 2.12,
+    "Ni": 1.6534,
+    "Cr": 2.728,
+    "Mo": 2.2,
+    "Cu": 1.0,
+    "V": 1.1384
+   },
+   "D_I_in": 18.28637995881415,
+   "D_I_mm": 464.4740509538793,
+   "outside_A255_range": [],
+   "quench": {
+    "oil, moderate agitation (H=0.35)": {
+     "H": 0.35,
+     "max_round_mm": 400.11460939738566,
+     "max_plate_mm": 274.9789271003608,
+     "required_DI_for_150mm_plate_mm": 285.7894290225935,
+     "through_hardens_150mm_plate": true
+    },
+    "oil, good agitation (H=0.5)": {
+     "H": 0.5,
+     "max_round_mm": 417.78391807924527,
+     "max_plate_mm": 291.99415437694717,
+     "required_DI_for_150mm_plate_mm": 264.8996971281264,
+     "through_hardens_150mm_plate": true
+    },
+    "water, still (H=1.0)": {
+     "H": 1.0,
+     "max_round_mm": 440.1159176263423,
+     "max_plate_mm": 313.8039595408394,
+     "required_DI_for_150mm_plate_mm": 237.81155311146125,
+     "through_hardens_150mm_plate": true
+    },
+    "water, strong agitation (H=2.0)": {
+     "H": 2.0,
+     "max_round_mm": 452.0346597355104,
+     "max_plate_mm": 325.5765110108053,
+     "required_DI_for_150mm_plate_mm": 222.71582001268126,
+     "through_hardens_150mm_plate": true
+    }
+   },
+   "Ms_C": 294.0,
+   "Ac1_C": 744.635,
+   "Ac3_C": 843.5209638223205,
+   "retained_austenite_KM": {
+    "20": 0.04909490585359785,
+    "-80": 0.016342274515542307,
+    "-196": 0.004561973335735096
+   }
+  },
+  "4330V (mod.)": {
+   "composition_wt_pct": {
+    "C": 0.3,
+    "Mn": 0.85,
+    "Si": 0.25,
+    "Ni": 1.8,
+    "Cr": 0.85,
+    "Mo": 0.42,
+    "Cu": 0.0,
+    "V": 0.08
+   },
+   "carbon_base_in": 0.162,
+   "factors": {
+    "Mn": 3.8333049999999997,
+    "Si": 1.175,
+    "Ni": 1.6534,
+    "Cr": 2.8360000000000003,
+    "Mo": 2.26,
+    "Cu": 1.0,
+    "V": 1.1384
+   },
+   "D_I_in": 8.80265625238787,
+   "D_I_mm": 223.58746881065187,
+   "outside_A255_range": [],
+   "quench": {
+    "oil, moderate agitation (H=0.35)": {
+     "H": 0.35,
+     "max_round_mm": 166.40446382984942,
+     "max_plate_mm": 107.96843089646434,
+     "required_DI_for_150mm_plate_mm": 285.7894290225935,
+     "through_hardens_150mm_plate": false
+    },
+    "oil, good agitation (H=0.5)": {
+     "H": 0.5,
+     "max_round_mm": 180.81326728050803,
+     "max_plate_mm": 121.20947128181949,
+     "required_DI_for_150mm_plate_mm": 264.8996971281264,
+     "through_hardens_150mm_plate": false
+    },
+    "water, still (H=1.0)": {
+     "H": 1.0,
+     "max_round_mm": 200.31842784881522,
+     "max_plate_mm": 139.79090012785773,
+     "required_DI_for_150mm_plate_mm": 237.81155311146125,
+     "through_hardens_150mm_plate": false
+    },
+    "water, strong agitation (H=2.0)": {
+     "H": 2.0,
+     "max_round_mm": 211.4284213629402,
+     "max_plate_mm": 150.63177452704133,
+     "required_DI_for_150mm_plate_mm": 222.71582001268126,
+     "through_hardens_150mm_plate": true
+    }
+   },
+   "Ms_C": 340.96500000000003,
+   "Ac1_C": 705.125,
+   "Ac3_C": 804.1773208264513,
+   "retained_austenite_KM": {
+    "20": 0.029286898884572504,
+    "-80": 0.00974876176986373,
+    "-196": 0.002721383195971614
+   }
+  },
+  "26NiCrMoV14-5 (3.5NiCrMoV rotor)": {
+   "composition_wt_pct": {
+    "C": 0.26,
+    "Mn": 0.3,
+    "Si": 0.05,
+    "Ni": 3.5,
+    "Cr": 1.5,
+    "Mo": 0.4,
+    "Cu": 0.0,
+    "V": 0.1
+   },
+   "carbon_base_in": 0.14040000000000002,
+   "factors": {
+    "Mn": 1.99999,
+    "Si": 1.035,
+    "Ni": 2.2705,
+    "Cr": 4.24,
+    "Mo": 2.2,
+    "Cu": 1.0,
+    "V": 1.173
+   },
+   "D_I_in": 7.220102075673376,
+   "D_I_mm": 183.39059272210375,
+   "outside_A255_range": [
+    "Ni"
+   ],
+   "quench": {
+    "oil, moderate agitation (H=0.35)": {
+     "H": 0.35,
+     "max_round_mm": 128.7365538263838,
+     "max_plate_mm": 81.67846567784486,
+     "required_DI_for_150mm_plate_mm": 285.7894290225935,
+     "through_hardens_150mm_plate": false
+    },
+    "oil, good agitation (H=0.5)": {
+     "H": 0.5,
+     "max_round_mm": 142.07192379786073,
+     "max_plate_mm": 93.63865398677135,
+     "required_DI_for_150mm_plate_mm": 264.8996971281264,
+     "through_hardens_150mm_plate": false
+    },
+    "water, still (H=1.0)": {
+     "H": 1.0,
+     "max_round_mm": 160.56077801440094,
+     "max_plate_mm": 111.04686054221217,
+     "required_DI_for_150mm_plate_mm": 237.81155311146125,
+     "through_hardens_150mm_plate": false
+    },
+    "water, strong agitation (H=2.0)": {
+     "H": 2.0,
+     "max_round_mm": 171.34880917577448,
+     "max_plate_mm": 121.52032853249665,
+     "required_DI_for_150mm_plate_mm": 222.71582001268126,
+     "through_hardens_150mm_plate": false
+    }
+   },
+   "Ms_C": 336.8,
+   "Ac1_C": 687.445,
+   "Ac3_C": 778.5249038740665,
+   "retained_austenite_KM": {
+    "20": 0.03065988979400753,
+    "-80": 0.010205790741794979,
+    "-196": 0.002848963599888212
+   }
+  }
+ },
+ "maraging_18Ni300": "Air-hardening Fe-18Ni-Co-Mo-Ti martensite: the ideal-diameter method and Andrews' formulas do not apply (outside their composition ranges).",
+ "dimensional_stability": {
+  "omega_max_rad_s": 538.8871829699203,
+  "rpm_max": 5145.993536311768,
+  "tip_speed_m_s": 431.1097463759363,
+  "disk_mass_kg": 2367.5042237452685,
+  "dV_over_V": 0.04,
+  "cases": [
+   {
+    "steel": "AISI 4340",
+    "quench_T_C": 20,
+    "retained_austenite": 0.043449540617341964,
+    "linear_strain": 0.0005793272082312261,
+    "radial_growth_mm": 0.4634617665849809,
+    "asymmetry": 0.1,
+    "eccentricity_um": 15.448725552832697,
+    "G_at_omega_max_mm_s": 8.325120193641437,
+    "G_at_half_speed_mm_s": 4.162560096820719,
+    "unbalance_force_kN_at_omega_max": 10.621335546186922
+   },
+   {
+    "steel": "AISI 4340",
+    "quench_T_C": -80,
+    "retained_austenite": 0.014463095671478349,
+    "linear_strain": 0.00019284127561971132,
+    "radial_growth_mm": 0.15427302049576905,
+    "asymmetry": 0.1,
+    "eccentricity_um": 5.142434016525636,
+    "G_at_omega_max_mm_s": 2.7711917807741924,
+    "G_at_half_speed_mm_s": 1.3855958903870962,
+    "unbalance_force_kN_at_omega_max": 3.5355354735801763
+   },
+   {
+    "steel": "26NiCrMoV14-5 (3.5NiCrMoV rotor)",
+    "quench_T_C": 20,
+    "retained_austenite": 0.03065988979400753,
+    "linear_strain": 0.0004087985305867671,
+    "radial_growth_mm": 0.32703882446941374,
+    "asymmetry": 0.1,
+    "eccentricity_um": 10.901294148980458,
+    "G_at_omega_max_mm_s": 5.874567694670555,
+    "G_at_half_speed_mm_s": 2.9372838473352774,
+    "unbalance_force_kN_at_omega_max": 7.494877337812175
+   },
+   {
+    "steel": "26NiCrMoV14-5 (3.5NiCrMoV rotor)",
+    "quench_T_C": -80,
+    "retained_austenite": 0.010205790741794979,
+    "linear_strain": 0.00013607720989059974,
+    "radial_growth_mm": 0.1088617679124798,
+    "asymmetry": 0.1,
+    "eccentricity_um": 3.62872559708266,
+    "G_at_omega_max_mm_s": 1.9554737147827168,
+    "G_at_half_speed_mm_s": 0.9777368573913584,
+    "unbalance_force_kN_at_omega_max": 2.4948279416217165
+   }
+  ]
+ }
+}

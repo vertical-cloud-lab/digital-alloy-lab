@@ -1,0 +1,11 @@
+ <<<+-  result init  -+>>>
+HDF5-DIAG: Error detected in HDF5 (1.14.6) MPI-process 0:
+  #000: H5A.c line 2475 in H5Aexists_by_name(): can't synchronously determine if attribute exists by name
+    major: Attribute
+    minor: Can't get value
+  #001: H5A.c line 2437 in H5A__exists_by_name_api_common(): no attribute name
+    major: Invalid arguments to routine
+    minor: Bad value
+Note: The following floating-point exceptions are signalling: IEEE_INVALID_FLAG IEEE_INEXACT_FLAG
+ERROR STOP HDF5 error (/home/conda/feedstock_root/build_artifacts/damask-pkgs_1783838051567/work/src/HDF5_utilities.f90:422)
+

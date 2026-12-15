@@ -1,0 +1,195 @@
+{
+  "model": "Jeffcott rotor, viscous internal damping c_i = eta*k/w_n, external c_e = 2*zeta_e*m*w_n",
+  "threshold_formula": "Omega_th/w_n = 1 + 2*zeta_e/eta (viscous); hysteretic: unstable above w_n iff eta > 2*zeta_e",
+  "cases": [
+    {
+      "material": "AISI 4340 Q&T",
+      "eta": 0.0003,
+      "bearing": "passive magnetic / SMB (zeta_e=0.002)",
+      "zeta_e": 0.002,
+      "Omega_th_over_wn_formula": 14.333333333333334,
+      "Omega_th_over_wn_eigen": 14.333391669583479,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "eta": 0.0003,
+      "bearing": "lightly damped (zeta_e=0.01)",
+      "zeta_e": 0.01,
+      "Omega_th_over_wn_formula": 67.66666666666667,
+      "Omega_th_over_wn_eigen": 67.6683584179209,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "AISI 4340 Q&T",
+      "eta": 0.0003,
+      "bearing": "active magnetic (zeta_e=0.05)",
+      "zeta_e": 0.05,
+      "Omega_th_over_wn_formula": 334.33333333333337,
+      "Omega_th_over_wn_eigen": 334.35804290214514,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "eta": 0.0003,
+      "bearing": "passive magnetic / SMB (zeta_e=0.002)",
+      "zeta_e": 0.002,
+      "Omega_th_over_wn_formula": 14.333333333333334,
+      "Omega_th_over_wn_eigen": 14.333391669583479,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "eta": 0.0003,
+      "bearing": "lightly damped (zeta_e=0.01)",
+      "zeta_e": 0.01,
+      "Omega_th_over_wn_formula": 67.66666666666667,
+      "Omega_th_over_wn_eigen": 67.6683584179209,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "18Ni(300) maraging",
+      "eta": 0.0003,
+      "bearing": "active magnetic (zeta_e=0.05)",
+      "zeta_e": 0.05,
+      "Omega_th_over_wn_formula": 334.33333333333337,
+      "Omega_th_over_wn_eigen": 334.35804290214514,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "eta": 0.0005,
+      "bearing": "passive magnetic / SMB (zeta_e=0.002)",
+      "zeta_e": 0.002,
+      "Omega_th_over_wn_formula": 9.0,
+      "Omega_th_over_wn_eigen": 9.000475023751187,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "eta": 0.0005,
+      "bearing": "lightly damped (zeta_e=0.01)",
+      "zeta_e": 0.01,
+      "Omega_th_over_wn_formula": 41.0,
+      "Omega_th_over_wn_eigen": 41.002975148757436,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Ti-6Al-4V",
+      "eta": 0.0005,
+      "bearing": "active magnetic (zeta_e=0.05)",
+      "zeta_e": 0.05,
+      "Omega_th_over_wn_formula": 201.0,
+      "Omega_th_over_wn_eigen": 201.00612530626532,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Al 7075-T6",
+      "eta": 0.0002,
+      "bearing": "passive magnetic / SMB (zeta_e=0.002)",
+      "zeta_e": 0.002,
+      "Omega_th_over_wn_formula": 21.0,
+      "Omega_th_over_wn_eigen": 21.00132506625331,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Al 7075-T6",
+      "eta": 0.0002,
+      "bearing": "lightly damped (zeta_e=0.01)",
+      "zeta_e": 0.01,
+      "Omega_th_over_wn_formula": 101.0,
+      "Omega_th_over_wn_eigen": 101.00307515375768,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Al 7075-T6",
+      "eta": 0.0002,
+      "bearing": "active magnetic (zeta_e=0.05)",
+      "zeta_e": 0.05,
+      "Omega_th_over_wn_formula": 501.0,
+      "Omega_th_over_wn_eigen": 501.02897644882245,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Fe-TiB2 HMS",
+      "eta": 0.0003,
+      "bearing": "passive magnetic / SMB (zeta_e=0.002)",
+      "zeta_e": 0.002,
+      "Omega_th_over_wn_formula": 14.333333333333334,
+      "Omega_th_over_wn_eigen": 14.333391669583479,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Fe-TiB2 HMS",
+      "eta": 0.0003,
+      "bearing": "lightly damped (zeta_e=0.01)",
+      "zeta_e": 0.01,
+      "Omega_th_over_wn_formula": 67.66666666666667,
+      "Omega_th_over_wn_eigen": 67.6683584179209,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Fe-TiB2 HMS",
+      "eta": 0.0003,
+      "bearing": "active magnetic (zeta_e=0.05)",
+      "zeta_e": 0.05,
+      "Omega_th_over_wn_formula": 334.33333333333337,
+      "Omega_th_over_wn_eigen": 334.35804290214514,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "Mn-Cu M2052",
+      "eta": 0.03,
+      "bearing": "passive magnetic / SMB (zeta_e=0.002)",
+      "zeta_e": 0.002,
+      "Omega_th_over_wn_formula": 1.1333333333333333,
+      "Omega_th_over_wn_eigen": 1.1333916695834791,
+      "hysteretic_unstable_above_wn": true
+    },
+    {
+      "material": "Mn-Cu M2052",
+      "eta": 0.03,
+      "bearing": "lightly damped (zeta_e=0.01)",
+      "zeta_e": 0.01,
+      "Omega_th_over_wn_formula": 1.6666666666666667,
+      "Omega_th_over_wn_eigen": 1.6667583379168958,
+      "hysteretic_unstable_above_wn": true
+    },
+    {
+      "material": "Mn-Cu M2052",
+      "eta": 0.03,
+      "bearing": "active magnetic (zeta_e=0.05)",
+      "zeta_e": 0.05,
+      "Omega_th_over_wn_formula": 4.333333333333334,
+      "Omega_th_over_wn_eigen": 4.33359167958398,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "CFRP hoop (T700/epoxy)",
+      "eta": 0.003,
+      "bearing": "passive magnetic / SMB (zeta_e=0.002)",
+      "zeta_e": 0.002,
+      "Omega_th_over_wn_formula": 2.333333333333333,
+      "Omega_th_over_wn_eigen": 2.333391669583479,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "CFRP hoop (T700/epoxy)",
+      "eta": 0.003,
+      "bearing": "lightly damped (zeta_e=0.01)",
+      "zeta_e": 0.01,
+      "Omega_th_over_wn_formula": 7.666666666666667,
+      "Omega_th_over_wn_eigen": 7.666858342917146,
+      "hysteretic_unstable_above_wn": false
+    },
+    {
+      "material": "CFRP hoop (T700/epoxy)",
+      "eta": 0.003,
+      "bearing": "active magnetic (zeta_e=0.05)",
+      "zeta_e": 0.05,
+      "Omega_th_over_wn_formula": 34.333333333333336,
+      "Omega_th_over_wn_eigen": 34.33509175458773,
+      "hysteretic_unstable_above_wn": false
+    }
+  ]
+}
