@@ -536,11 +536,13 @@ The scanning columns use a 2D thin-plate solve of the element with the first bui
      on the plate is then 1.4–9.7° (4.1–5.8° at the plate centre).
   2. **Hatch lines are kept away from Y.** Lines within ±30° of the Y axis are skipped in the 67° sequence. Every
      line is then nearer sideways to the tilt than lead or lag, and none runs along the gas flow.
-  3. **Rung 1 starts at 50 W** on a bead-blasted or anodised plate, with the laser's back-reflection status bit
+  3. **Rung 1 starts at 50 W** on a bead-blasted or anodized plate, with the laser's back-reflection status bit
      logged. Then ramp. A 3° head tilt about X (minimum chief ray 4.4–4.9°) is the fallback if the alarm trips; it
      costs ±1.05 mm of focus at the plate edges. (Issue 451's second study: 1° gets the melt pool's core return
-     where 3° does, costs ±0.35 mm, and returns 10 W rather than 166–276 W if its sign is wrong, so tilt 1° first;
-     [back reflection §10.4](../../analysis/optics/back-reflection/README.md#104-the-melt-pool-and-the-keyhole).) Edison suggests asking IPG, with the serial number, whether the
+     where 3° does, costs ±0.35 mm, and returns 10 W rather than 166–276 W if its sign is wrong, so tilt 1° first,
+     and check its sign with the guide beam before any power:
+     [back reflection §10.4](../../analysis/optics/back-reflection/README.md#104-the-melt-pool-and-the-keyhole) and
+     [§10.8](../../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes).) Edison suggests asking IPG, with the serial number, whether the
      unit has back-reflection protection.
   4. **Never scan polished bare plates at full power.** With the offset the return misses the laser, but up to
      ~340 W then lands in the head and lens barrel. Powder and bead-blasted surfaces reflect diffusely.

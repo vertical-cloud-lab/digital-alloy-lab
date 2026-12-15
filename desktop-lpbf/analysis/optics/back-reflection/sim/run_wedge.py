@@ -21,7 +21,7 @@
 3. The design basis. Part 2 runs on run_pool_ripple.py's grid (2 mm, 30 shapes, 400 rays), where the level and
    3 deg rows come out a little lower than the numbers quoted elsewhere. So the cases that matter are also run on
    run_design.py's basis for the core (a 1 mm grid over the blanks, 40 shapes, 8 directions) and run_cladding.py's
-   for the cladding, housing and head (its 65 points, 600 rays, k 0.58 and 0.86). Its level and 3 deg rows repeat
+   for the cladding, housing and head (its 60 points, 600 rays, k 0.58 and 0.86). Its level and 3 deg rows repeat
    out/design.json's tilt_pool and out/cladding.json.
 
 The slide isn't wedged here: it is 1.0 mm thick and Ø101.6, and a 1-2 deg wedge changes the thickness by 1.8-3.5 mm

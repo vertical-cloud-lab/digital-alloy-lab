@@ -216,8 +216,8 @@ hopper's dose (#413) and the fixturing (#409). §0 lists what round 3 found, wor
     (`fast_track.py` `heat()`, an upper bound; [§3.5](#35-heat));
   - **worst left** (with the V-coated slide): the melt pool, at 4.65 W into the core and 18 W into the cladding. If
     the pool's surface ripples, the core stays the same within the noise and the cladding can reach 23 W (an
-    estimate). Tilting the head 1° the right way, a proposal, brings that to 1.3 W and 9.2 W; 3° brings it to
-    1.4 W and 6.7 W (1.6 W and 15 W rippled). Tilted the wrong way, 1° returns 12 W into the core and 3° 188–313 W,
+    estimate). Tilting the head 1° the right way, a proposal, brings that to 1.3 W and 9.2 W (up to 2.4 W and
+    13 W rippled); 3° brings it to 1.4 W and 6.7 W (up to 1.6 W and 15 W rippled). Tilted the wrong way, 1° returns 12 W into the core and 3° 188–313 W,
     so tilt it 1°, and check the sign with the guide beam
     ([§10.4](../analysis/optics/back-reflection/README.md#104-the-melt-pool-and-the-keyhole),
     [§10.9](../analysis/optics/back-reflection/README.md#109-worst-cases-left-400-w-watts)).
@@ -707,12 +707,15 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
      inspection and a scanner field calibration before any powder;
   5. the scan head's mirrors and coatings (it is rated to 1500 W at 1064 nm), its ±15 V supply, its XY2-100 link to the
      RTC4, its water-cooled aperture, and the focal length of its own objective, with the guide laser only;
-  6. back reflection (round 2; issue 451): with the head 30 mm in front of the plate's centre, 50 W lines on a
+  6. back reflection (round 2; issue 451): with the head 30 mm in front of the plate's center, 50 W lines on a
      bead-blasted plate while the supervisor watches the laser's back-reflection status bit (at S2, in the closed
      box), then ramp. `ftctl` refuses to arm with the bit set, refuses marks within 15 mm of the lens axis or slower
      than 100 mm/s, and turns every hatch toward the lens axis
-     ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)). If the head is ever tilted (1° is the proposal), check the sign with
-     the guide beam first: the wrong sign returns 10 W into the core at 1° and 166–276 W at 3°. Ask IPG, with the serial number, whether this unit has
+     ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)). If the head is ever tilted (1° is the proposal), check the sign first:
+     the lens exit must swing toward the plate (+y), and with the guide beam at galvo zero the spot on the plate must
+     sit 0.87 mm further toward +y than on a card 50 mm higher
+     ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)).
+     The wrong sign returns 10 W into the core at 1° and 166–276 W at 3°. Ask IPG, with the serial number, whether this unit has
      back-reflection protection, and its core and cladding return limits;
   7. the country of manufacture on its rating label (2026-12-09: no PRC-made laser, new or used; used purchases are
      fine, PR 266's [`decisions.md`](../decisions.md) item 3). The listing states neither the country nor which IPG
@@ -1256,7 +1259,7 @@ spot works.
 |---|---|---|
 | The used laser is faulty or EOS-locked | interface and hours on arrival; the power check at S2, in the closed box, inside "Free returns" | the YLR-200-SM-EOS backup; the new IPG (12–15 weeks) |
 | The RTC4 won't run with this head (the 64-bit DLL exists: round 3) | ask the seller for the card's driver package; guide-laser test in week 1; correXion grid | the RTC5 with SCANLAB's XY2-100 converter (quote), or a Teensy XY2-100 controller (OPAL / DTU) |
-| Back reflection damages the used laser | the 30 mm lens offset; bead-blasted plates; `ftctl`'s back-reflection rules (15 mm keep-out, 100 mm/s floor, hatch toward the lens axis, no arming on STA bit 3); 50 W test on a bead-blasted plate watching the status bit; ask IPG about protection and its return limits. Worst left at 400 W, with the V-coated slide: the melt pool, 4.65 W into the core and 18 W into the cladding (up to 23 W if it ripples) ([back reflection §10.9](../analysis/optics/back-reflection/README.md#109-worst-cases-left-400-w-watts)) | tilt the head 1° **the right way**, checked with the guide beam (pool 1.3 W / 9.2 W with the V-coated slide; the wrong way returns 12 W, against 188–313 W at 3°; defocuses the edges ±0.35 mm) |
+| Back reflection damages the used laser | the 30 mm lens offset; bead-blasted plates; `ftctl`'s back-reflection rules (15 mm keep-out, 100 mm/s floor, hatch toward the lens axis, no arming on STA bit 3); 50 W test on a bead-blasted plate watching the status bit; ask IPG about protection and its return limits. Worst left at 400 W, with the V-coated slide: the melt pool, 4.65 W into the core and 18 W into the cladding (up to 23 W if it ripples) ([back reflection §10.9](../analysis/optics/back-reflection/README.md#109-worst-cases-left-400-w-watts)) | tilt the head 1° **the right way**, checked with the guide beam (pool 1.3 W / 9.2 W with the V-coated slide, up to 2.4 / 13 W if it ripples; the wrong way returns 12 W, against 188–313 W at 3°; defocuses the edges ±0.35 mm) |
 | The shop can't give 8–12 hours a working day | book it on day 0 | send the plates and sheet parts out (fab/'s outsourced split) |
 | The scan-head frame rings: on the anchored bench, the first mode that moves the spot on the bed by half the motion or more is at 33.7 Hz as drawn, against the 60 Hz minimum, with modes in the fans' and pump's band ([`fixturing.md`](analysis/out/fea/fixturing.md), #409) | tap-test the built frame on the anchored bench with the head on; an accelerometer on the head with the fans and the pump running | set the fans' speed away from the measured modes and keep the pump and chiller off the bench; for 60 Hz, a welded steel frame on a rigid stand (70 Hz in the FE) |
 | LSO or EHS approval takes longer than 3 weeks | ask on day 0 with the Class 1 layout | FT-0's bench work waits; mechanics go on |
@@ -1299,7 +1302,7 @@ weeks, each with a check that fits in the first week. Round 2 acted on each:
 
 | Rank | Risk | Edison's first-week check | What round 2 did |
 |---:|---|---|---|
-| 1 | Back reflection into the used YLR-400-SM (an ex-EOS unit may lack protection) | ask IPG with the serial number; 50 W on a bead-blasted plate off the field centre, watching the back-reflection alarm | the 30 mm lens offset that keeps the specular return out of the core ([`process/`](process/README.md)); the supervisor stops on the laser's back-reflection status bit ([`control/`](control/README.md)). Issue 451 added bead-blasted substrates, `ftctl`'s back-reflection rules and a bare beam tube ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)) |
+| 1 | Back reflection into the used YLR-400-SM (an ex-EOS unit may lack protection) | ask IPG with the serial number; 50 W on a bead-blasted plate off the field center, watching the back-reflection alarm | the 30 mm lens offset that keeps the specular return out of the core ([`process/`](process/README.md)); the supervisor stops on the laser's back-reflection status bit ([`control/`](control/README.md)). Issue 451 added bead-blasted substrates, `ftctl`'s back-reflection rules and a bare beam tube ([back reflection §10.8](../analysis/optics/back-reflection/README.md#108-the-design-search-and-the-ranked-changes)) |
 | 2 | The heated piston binding or leaking powder | ten strokes at 200 °C with the drive force logged; bore and plate measured hot | the thermal FEA's hot clearance ([`analysis/out/fea/`](analysis/out/fea/)); the hot piston test in `ftctl/commission.py` |
 | 3 | Purge leaks in the NEMA box | 20 L/min, time to < 500 and < 100 ppm; soap-test the seals if > 15 min | the purge CFD (a diffuser and a high vent reach the well-mixed time; [`analysis/out/cfd/`](analysis/out/cfd/)); a sponge gasket (structural FEA) |
 | 4 | The gravity hopper dosing fine AlSi10Mg unevenly | 20 dose-and-spread cycles, each weighed and photographed under raking light; CV < 15 % | the 20-cycle dose test in `ftctl/commission.py`; the raking lights and layer camera (MON1–MON3) |

@@ -587,7 +587,7 @@ run simulates 67 layers and takes the second half as steady.
 
 | Test | How | Pass (estimate unless noted) |
 |---|---|---|
-| First light | focus ladder: 50 W, 500 mm/s, 5 mm lines at x = 8 mm marked toward x = 0 (issue 451), plate at -1 … +1 mm | lines on anodised Al; no back-reflection bit; the narrowest line gives the focus |
+| First light | focus ladder: 50 W, 500 mm/s, 5 mm lines at x = 8 mm marked toward x = 0 (issue 451), plate at -1 … +1 mm | lines on anodized Al; no back-reflection bit; the narrowest line gives the focus |
 | Hot piston | 10 full strokes at 200 °C, then the stroke repeated at falling motor current until it stalls (Zaber FS); both directions, because the stage must pull the rod down against the O-rings each layer | in simulation, a 23 N drag (estimate) moves at 25 % current: a 4× margin on the X-VSR20A's 100 N. The FEA worker estimates 8-25 N running and up to 42 N at breakout for the two greased O-rings |
 | Dose calibration (#413) | `dose_calibration`: with the lot to be used, 3 parked doses at each of 0, 0.03, 0.06, 0.11, 0.16 and 0.25 s of pulse, the plate level with the well top, each dose weighed in the overflow cup; repeat for each lot and each bed | the pulse for 2 layers' worth goes in `config.DOSE_S`; the strokes with no pulse let out under half a layer's worth (else fit the shutter, `parts.csv` M3s) |
 | Dose and spread | 20 cycles with the real powder, each dose weighed, at the calibrated pulse | coefficient of variation < 15 % (Edison) |
