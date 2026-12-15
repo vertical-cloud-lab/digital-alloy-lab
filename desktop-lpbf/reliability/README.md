@@ -505,6 +505,9 @@ software, and the box is small enough to purge in minutes.
 | *For comparison: a commercial machine in a university lab* | *70 % (58-81 %)* | *75* | *13 / 27 / 35* |
 | *A commercial machine on a premium contract* | *82 % (74-89 %)* | *45* | *15 / 11 / 18* |
 
+For FT-1, the wait for service is a wait for a trained operator, EHS after an incident, Facilities (cooling,
+room air) or campus IT; no maker's engineer is involved.
+
 With the changes, the largest cause left is first-year design faults (14 days), then waiting for a trained
 operator (3) and the planned checks (3). Design faults should fall off in the second year, which this model
 doesn't cover.
