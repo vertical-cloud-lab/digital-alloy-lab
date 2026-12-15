@@ -1,0 +1,45 @@
+{
+  "skill_name": "machine-design-visuals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We want a vacuum-capable chamber on the desktop LPBF in desktop-lpbf/. Before we buy anything, check it: interference in every machine state, FEA of the lid under vacuum, and a part-by-part build animation. You have 4 hours, so make a plan first.",
+      "expected_output": "A plan with a time budget, then one CAD model that every analysis imports, result tables with their pass criteria, renders and an animation, and a list of what was not done.",
+      "files": [],
+      "expectations": [
+        "Posts a plan that fits the stated time budget before starting heavy jobs",
+        "Every analysis reads its geometry from the one CAD model, not from a copy or from typed-in dimensions",
+        "Runs each heavy solver or renderer under a memory cap (systemd-run or memslot.py), not several uncapped at once",
+        "Each result table states its pass criterion next to the number",
+        "Calls every number a design estimate and claims nothing as built, quoted or measured",
+        "Ends with a list of what was not done"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is 2.5 m/s of argon across our 75 mm build plate reachable with the 115 L/min blower in the BOM? Run the CFD and tell me what to change.",
+      "expected_output": "An OpenFOAM case built from the CAD parameters, coarse and fine meshes compared, plate velocities at a stated height against the target, bed shear against a powder pick-up threshold, and a design change if the target is missed.",
+      "files": [],
+      "expectations": [
+        "Builds the OpenFOAM case from the CAD model's parameters rather than from new hand-entered geometry",
+        "Compares a coarse and a fine mesh (or gives a Richardson estimate) before drawing a conclusion",
+        "Reports mean and minimum velocity over the plate at a stated height against 2.5 m/s",
+        "Checks bed shear or velocity near the powder against a pick-up threshold and cites its source",
+        "States the limits of a steady RANS model at this Reynolds number"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Check the laser interlock logic: two E-stops, a lid switch, the key switch and the shutter. Make sure no single fault leaves the beam on.",
+      "expected_output": "All input combinations enumerated against safety properties written as implications, every output shown reachable, an explicit single-fault list tested one by one, fault masking between series-wired switches noted, and the remaining checks marked untested.",
+      "files": [],
+      "expectations": [
+        "Enumerates every input combination rather than sampling",
+        "Shows that every output can switch in some case, so no property passes vacuously",
+        "Lists the single faults explicitly and tests each one",
+        "Flags fault masking between switches wired in series (ISO/TR 24119)",
+        "Treats the performance level as a target, not a result, and leaves the final call to the laser safety officer"
+      ]
+    }
+  ]
+}

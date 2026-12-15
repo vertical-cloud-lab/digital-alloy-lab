@@ -1,0 +1,42 @@
+[
+  {
+    "query": "today's NAB run on the atomizer was a bust, most of it in the catch crucible, video's on youtube. what was different from monday?",
+    "should_trigger": true
+  },
+  {
+    "query": "the EDS Mg numbers came out 3x higher than last week with the same settings. both runs' files and my notes are attached. what changed?",
+    "should_trigger": true
+  },
+  {
+    "query": "go through the room cam footage and figure out why the pour stopped early",
+    "should_trigger": true
+  },
+  {
+    "query": "post-mortem of the failed print: layer 40 delaminated, photos and the machine log are in the issue",
+    "should_trigger": true
+  },
+  {
+    "query": "score last month's atomizer post-mortem against the runs since then",
+    "should_trigger": true
+  },
+  {
+    "query": "turn the atomizer training videos into a step-by-step SOP",
+    "should_trigger": false
+  },
+  {
+    "query": "make a flowchart of how the student and the agent worked through the atomizer runs, for a slide",
+    "should_trigger": false
+  },
+  {
+    "query": "take a still of the atomizer HMI right now",
+    "should_trigger": false
+  },
+  {
+    "query": "run an Edison search on ultrasonic atomization of copper alloys",
+    "should_trigger": false
+  },
+  {
+    "query": "design a better catch crucible and check it with FEA",
+    "should_trigger": false
+  }
+]
