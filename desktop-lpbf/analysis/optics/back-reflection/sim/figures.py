@@ -5,7 +5,8 @@ out/stray_map_*.npz) and, for the maps, the same surface models (returns.py, sur
   img/core_map.png       watts into the fiber core over the T3 plate and the lens axis: polished, as-machined,
                          glass-bead blasted, powder, and a melt pool scanned outward or toward the axis
   img/pool_direction.png a melt pool's return against the angle between the hatch and "outward", by radius
-  img/pool_ripple.png    the worst core return with the hatch rule for each ripple, head level and tilted 3 deg
+  img/pool_ripple.png    the worst core return with the hatch rule for each ripple, head level and tilted 1 and 3 deg
+  img/tilt_sweep.png     the smooth pool's worst core and cladding watts against the head tilt, and a wedged window
   img/stray_parts.png    where the light a plate scatters lands (mean watts on each part over the T3 blanks)
   img/stray_map.png      mean W/cm2 on the slide holder's and door's undersides, seen from below
   img/design_steps.png   the worst power into the core as the changes are added one at a time
@@ -337,6 +338,8 @@ def fig_pool_ripple():
     d = json.loads((OUT / "pool_ripple.json").read_text())
     rows = d["rows"]
     lev, tilt = d["configs"]
+    t1 = {(r["Rq_um"], r["lc_um"]): r for r in json.loads((OUT / "pool_ripple_tilt1.json").read_text())["rows"]}
+    c1 = "head tilted 1 deg the right way"
     labels = []
     for r in rows:
         if r["Rq_um"] == 0:
@@ -345,41 +348,100 @@ def fig_pool_ripple():
             wave = "short waves" if r["lc_um"] < 30 else "long waves"
             labels.append(f"{wave}: {r['Rq_um']:g} µm over {r['lc_um']:g} µm "
                           f"(RMS slope {math.degrees(r['rms_slope_per_axis_rad']):.1f}° an axis)")
-    fig, ax = plt.subplots(figsize=(8.6, 4.6), dpi=150)
+    fig, ax = plt.subplots(figsize=(8.6, 4.9), dpi=150)
     fig.patch.set_facecolor(SURF)
     style(ax)
     yy = np.arange(len(rows))[::-1] * 1.0
-    for cfg, col, dy, name in ((lev, C1, 0.14, "head level"), (tilt, C3, -0.14, "head tilted 3° the right way")):
-        w = np.array([max(r[cfg]["worst_core_W_direction_rule"], 1e-3) for r in rows])
-        se = np.array([r[cfg]["worst_core_W_direction_rule_standard_error"] for r in rows])
+    series = ((lambda r: r[lev], C1, "o", 0.24, "head level"),
+              (lambda r: t1[(r["Rq_um"], r["lc_um"])][c1], C2, "s", 0.0, "head tilted 1° the right way (proposed)"),
+              (lambda r: r[tilt], C3, "D", -0.24, "head tilted 3° the right way"))
+    for get, col, mk, dy, name in series:
+        w = np.array([max(get(r)["worst_core_W_direction_rule"], 1e-3) for r in rows])
+        se = np.array([get(r)["worst_core_W_direction_rule_standard_error"] for r in rows])
         lo = np.minimum(se, w * 0.95)
-        ax.errorbar(w, yy + dy, xerr=[lo, se], fmt="o", ms=6, color=col, ecolor=col, elinewidth=1.4, capsize=0,
-                    mec=SURF, mew=1.2, label=name, zorder=3)
-        up = dy > 0                                       # level's values above its dots, the tilt's below
-        for x, y in zip(w, yy + dy):
-            ax.annotate(f"{x:.2g}", (x, y), xytext=(0, 5.5 if up else -5.5), textcoords="offset points",
-                        fontsize=6.3, color=INK2, ha="center", va="bottom" if up else "top")
+        ax.errorbar(w, yy + dy, xerr=[lo, se], fmt=mk, ms=6 if mk != "D" else 5.2, color=col, ecolor=col,
+                    elinewidth=1.4, capsize=0, mec=SURF, mew=1.2, label=name, zorder=3)
     smooth = rows[0][lev]["worst_core_W_direction_rule"]
     ax.axvline(smooth, color=INK2, lw=0.9, ls=(0, (3, 3)), zorder=1)
-    ax.annotate(f"smooth pool, head level: {smooth:.2g} W", (smooth, yy[-1] - 0.45), xytext=(4, 0),
+    ax.annotate(f"smooth pool, head level: {smooth:.2g} W", (smooth, yy[-1] - 0.5), xytext=(4, 0),
                 textcoords="offset points", fontsize=6.8, color=INK2, va="center")
     ax.set_yticks(yy)
     ax.set_yticklabels(labels, fontsize=7.2, color=INK)
     ax.set_xscale("log")
     ax.set_xlim(0.1, 30)
-    ax.set_ylim(yy[-1] - 0.6, yy[0] + 0.9)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.set_ylim(yy[-1] - 0.7, yy[0] + 1.25)
     ax.set_axisbelow(True)
     ax.grid(axis="x", color=GRID, lw=0.6)
     ax.set_xlabel("worst W into the core at 400 W over the T3 blanks, hatch toward the axis\n(uncoated slide; "
-                  "bars: ±1 standard error over the ripple's realizations)", fontsize=7.5, color=INK2)
-    ax.legend(loc="upper left", fontsize=7, frameon=False)
-    tw = [r[tilt]["worst_core_W_direction_rule"] for r in rows]
-    ax.set_title("With the hatch rule a rippled melt pool returns no more than a smooth one, within the noise,\n"
-                 f"and with the head tilted 3° every case stays at {min(tw):.1f}–{max(tw):.1f} W.\nThe ripples are "
-                 "estimates: Edison found no measurement of a pool's surface at this scale", fontsize=8.2, color=INK,
-                 loc="left")
+                  "bars: ±1 standard error over the ripple's realizations; values in the README's table)",
+                  fontsize=7.5, color=INK2)
+    ax.legend(loc="upper left", fontsize=7, frameon=False, ncol=3, handletextpad=0.3, columnspacing=1.2)
+    w1 = [t1[(r["Rq_um"], r["lc_um"])][c1]["worst_core_W_direction_rule"] for r in rows]
+    w3 = [r[tilt]["worst_core_W_direction_rule"] for r in rows]
+    ax.set_title("With the hatch rule a rippled melt pool returns no more than a smooth one, within the noise.\n"
+                 f"With the head tilted 1° every case stays at {min(w1):.1f}–{max(w1):.1f} W, and at 3° at "
+                 f"{min(w3):.1f}–{max(w3):.1f} W.\nThe ripples are estimates: Edison found no measurement of a "
+                 "pool's surface at this scale", fontsize=8.2, color=INK, loc="left")
     fig.tight_layout()
     fig.savefig(IMG / "pool_ripple.png", facecolor=SURF)
+    plt.close(fig)
+
+
+def fig_tilt_sweep():
+    """Worst core and cladding watts from the smooth pool against the head tilt, and the wedged window (wedge.json)."""
+    d = json.loads((OUT / "wedge.json").read_text())["pool"]
+    tilts = [(-1.0, "head tilted 1 deg the wrong way"), (-0.5, "head tilted 0.5 deg the wrong way"), (0.0, "level"),
+             (0.5, "head tilted 0.5 deg the right way"), (1.0, "head tilted 1 deg the right way"),
+             (3.0, "head tilted 3 deg the right way")]
+    lean = json.loads((OUT / "wedge.json").read_text())["ghosts"]["cases"]
+    wedges = [(math.degrees(lean["V-coated slide, window wedged 2 deg (thick edge +y)"]["lean_change_mrad_mean"][1] / 1e3),
+               "window wedged 2 deg (thick edge +y)", "wedged 2°,\nthick edge out"),
+              (math.degrees(lean["V-coated slide, window wedged 2 deg (thick edge -y)"]["lean_change_mrad_mean"][1] / 1e3),
+               "window wedged 2 deg (thick edge -y)", "wedged 2°,\nthick edge in")]
+    panels = (("into the fiber's core", lambda r: r["worst_core_W_direction_rule"]),
+              ("into the cladding", lambda r: r["worst_front_W_direction_rule"]["cladding"]))
+    fig, axs = plt.subplots(1, 2, figsize=(8.6, 3.7), dpi=150)
+    fig.patch.set_facecolor(SURF)
+    for ax, (name, get) in zip(axs, panels):
+        style(ax)
+        x = np.array([t for t, _ in tilts])
+        y = np.array([get(d[k]) for _, k in tilts])
+        ax.plot(x, y, color=C1, lw=2, zorder=2)
+        ax.plot(x, y, "o", ms=7, color=C1, mec=SURF, mew=1.5, zorder=3)
+        for xi, yi in zip(x, y):
+            ax.annotate(f"{yi:.2g}", (xi, yi), xytext=(-9 if abs(xi) == 0.5 else 0, 8), textcoords="offset points",
+                        fontsize=7, color=INK2, ha="center", va="bottom", zorder=5,
+                        bbox=dict(boxstyle="square,pad=0.1", fc=SURF, ec="none"))
+        for xw, k, lab in wedges:
+            yw = get(d[k])
+            ax.plot([xw], [yw], "D", ms=10, mfc="none", mec=C2, mew=1.8, zorder=4)
+            ax.annotate(lab, (xw, yw), xytext=(0, -10), textcoords="offset points", fontsize=6.5, color=INK2,
+                        ha="center", va="top")
+        ax.axvline(1.0, color=INK2, lw=0.8, ls=(0, (3, 3)), zorder=1)
+        ax.annotate("1°: proposed", (1.0, 0.0), xycoords=("data", "axes fraction"), xytext=(4, 4),
+                    textcoords="offset points", fontsize=6.8, color=INK2, ha="left", va="bottom")
+        ax.set_yscale("log")
+        def fmt(v, _):
+            m = v / 10 ** math.floor(math.log10(v) + 1e-9)
+            return f"{v:g}" if any(abs(m - t) < 1e-6 for t in (1, 2, 3, 5)) else ""
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(fmt))
+        ax.yaxis.set_minor_formatter(plt.FuncFormatter(fmt))
+        ax.tick_params(axis="y", which="minor", labelsize=6.5, colors=INK2)
+        ax.set_xticks([-1, -0.5, 0, 0.5, 1, 2, 3])
+        ax.set_xticklabels(["−1", "−0.5", "0", "0.5", "1", "2", "3"])
+        ax.set_xlabel("head tilt (°): − the wrong way, + the right way", fontsize=7.5, color=INK2)
+        ax.set_ylabel(f"worst W {name}", fontsize=7.5, color=INK2)
+        ax.grid(axis="y", color=GRID, lw=0.6, which="major")
+        ax.set_axisbelow(True)
+        lo, hi = ax.get_ylim()
+        ax.set_ylim(lo / 1.3, hi * 1.6)
+    fig.suptitle("Most of a head tilt's gain comes in its first degree, and a small tilt fails gently. A wedged "
+                 "window (diamonds,\nat the lean it gives the beam) acts like a 0.5° tilt. Smooth melt pool, hatch "
+                 "toward the axis, worst over the T3 blanks,\n400 W, uncoated slide (the ripple study's grid; "
+                 "out/wedge.json)", fontsize=8.2, color=INK, x=0.01, ha="left")
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.13, top=0.80, wspace=0.25)
+    fig.savefig(IMG / "tilt_sweep.png", facecolor=SURF)
     plt.close(fig)
 
 
@@ -402,6 +464,8 @@ def main():
         fig_stray_map()
     if not only or "design" in only:
         fig_design_steps()
+    if not only or "tilt_sweep" in only:
+        fig_tilt_sweep()
 
 
 if __name__ == "__main__":

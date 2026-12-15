@@ -12,6 +12,11 @@ Cladding (run_cladding.py, out/cladding.json): the same mechanisms' power into t
 through the collimator's aperture but the core's share): the plate by finish, the melt pool by direction rule and head
 tilt, the keyhole parked or moving.
 Stray: the slide's ghost on the beam tube and lens nose (stray.json ghosts), the specular beam on the stack.
+Head tilts: none, 1 or 3 deg the right way, 1 or 3 deg the wrong way. The 3 deg pools are computed here; the 1 deg
+ones come from run_wedge.py's design basis (out/wedge.json design_basis: this script's grid and shapes for the core,
+run_cladding.py's points for the cladding), whose level and 3 deg rows repeat this script's (checked when it runs).
+A wrong-way tilt is a setup error, not a design, so each right-way row also records the same design with the sign
+wrong, and a second ranking (top_with_sign_error) orders the designs by the worse of the two signs.
 Costs are estimates unless the repo has a price (parts.csv). -> out/design.json
 """
 from __future__ import annotations
@@ -84,10 +89,19 @@ def main():
 
     def cl_plate(key):
         return max(v["cladding"]["max_W"] for k_, v in clad["plates"].items() if k_.rsplit(" k ", 1)[0] == key)
+    wedge = json.loads((OUT / "wedge.json").read_text())["design_basis"]
+    heads = ("none", "1 deg the right way", "3 deg the right way", "1 deg the wrong way", "3 deg the wrong way")
     cl_pool = {("none", False): clad["pool"]["any direction"]["cladding"]["max_W"],
                ("none", True): clad["pool"]["direction rule"]["cladding"]["max_W"],
-               ("right way", False): clad["pool, head tilted 3 deg the right way"]["any direction"]["cladding"]["max_W"],
-               ("right way", True): clad["pool, head tilted 3 deg the right way"]["direction rule"]["cladding"]["max_W"]}
+               ("3 deg the right way", False):
+                   clad["pool, head tilted 3 deg the right way"]["any direction"]["cladding"]["max_W"],
+               ("3 deg the right way", True):
+                   clad["pool, head tilted 3 deg the right way"]["direction rule"]["cladding"]["max_W"]}
+    # the 1 deg tilts' cladding at run_cladding.py's points (run_wedge.py); 3 deg the wrong way wasn't traced
+    for h in ("1 deg the right way", "1 deg the wrong way"):
+        fr = wedge["front"][f"head tilted {h}"]
+        cl_pool[(h, False)] = fr["any direction"]["cladding"]["max_W"]
+        cl_pool[(h, True)] = fr["direction rule"]["cladding"]["max_W"]
     kh = clad["keyhole"]
     cl_kh_parked = max(e["any direction"]["cladding"]["max_W"] for lab, e in kh.items() if lab.startswith("parked"))
     cl_kh_moving = max(e["any direction"]["cladding"]["max_W"] for lab, e in kh.items() if lab.startswith("moving"))
@@ -116,6 +130,16 @@ def main():
     kh_moving = max(r["core_cavity_W"] for r in kh if r["lean_deg"] >= 5)
     # tilts: the plate (returns.json) and the pool (here)
     tilt_pool = pool_under_tilt(quick)
+    if not quick:     # run_wedge.py's design basis repeats this script's level and 3 deg rows: check, then add 1 deg
+        for c in ("level", "head tilted 3 deg the right way"):
+            for key in ("worst_W", "worst_with_direction_rule_W"):
+                a, b = tilt_pool[c][key], wedge["core"][c][key]
+                assert abs(a - b) <= 1e-6 * max(1.0, abs(a)), (c, key, a, b)
+    for h in ("1 deg the right way", "1 deg the wrong way"):
+        e = wedge["core"][f"head tilted {h}"]
+        tilt_pool[f"head tilted {h}"] = dict(worst_W=e["worst_W"],
+                                             worst_with_direction_rule_W=e["worst_with_direction_rule_W"],
+                                             **e["worst_with_rule_at"], source="out/wedge.json design_basis")
     # the level case two ways (T3 bands by angle on a 2 mm grid in run_pool.py, and per point on 1 mm here): keep the
     # larger
     pool_any = max(pool_any, tilt_pool["level"]["worst_W"])
@@ -159,28 +183,29 @@ def main():
                                        cl_plate("blasted"))}
     rows = []
     for fin, dirrule, speed, head, slide in itertools.product(
-            finishes, (False, True), (False, True), ("none", "right way", "wrong way"), ("uncoated", "V-coated")):
+            finishes, (False, True), (False, True), heads, ("uncoated", "V-coated")):
         f_mean, f_burst, f_cost, f_stray, f_clad = finishes[fin]
         mech = {"plate": f_mean, "plate (1 % of spots)": f_burst,
                 "pool": pool_rule if dirrule else pool_any,
                 "keyhole": kh_moving if speed else kh_parked}
-        # the cladding: the wrong-way head tilt wasn't traced (its core return already rules it out): None
+        # the cladding: the pool's under a wrong-way tilt is known at 1 deg (run_wedge.py), not at 3 deg (its core
+        # return already rules it out), and the plate's under any tilt wasn't traced: so no worst cladding for a
+        # wrong-way row, only the pool's where it is known
         cmech = {"plate": f_clad, "keyhole": cl_kh_moving if speed else cl_kh_parked,
-                 "pool": cl_pool.get(("right way" if head == "right way" else "none", dirrule))
-                 if head != "wrong way" else None}
+                 "pool": cl_pool.get((head, dirrule))}
         pk = "worst_with_direction_rule_W" if dirrule else "worst_W"
-        if head == "wrong way":
-            hp = head_plate.get(("polished", -3.0), 0.0) if fin == "polished" else f_mean
-            mech["pool"] = tilt_pool["head tilted 3 deg the wrong way"][pk]
-            mech["head tilt (plate)"] = hp
-        elif head == "right way":
-            mech["pool"] = tilt_pool["head tilted 3 deg the right way"][pk]
+        wrong = head.endswith("wrong way")
+        if head != "none":
+            mech["pool"] = tilt_pool[f"head tilted {head}"][pk]
+        if wrong:      # a polished plate's own return under the tilt (returns.json head_tilt); the others as level
+            deg = float(head.split()[0])
+            mech["head tilt (plate)"] = head_plate.get(("polished", -deg), 0.0) if fin == "polished" else f_mean
         k = 1.0 if slide == "uncoated" else vgain
         mech = {m: v * k for m, v in mech.items()}
         cmech = {m: (v * k if v is not None else None) for m, v in cmech.items()}
         worst_core = max(mech.values())
         cvals = {m: v for m, v in cmech.items() if v is not None}
-        worst_clad = max(cvals.values()) if head != "wrong way" else None
+        worst_clad = max(cvals.values()) if not wrong else None
         cost = f_cost + (300 if slide == "V-coated" else 0)
         rows.append(dict(finish=fin, direction_rule=dirrule, min_speed=speed, head_tilt=head, slide=slide,
                          worst_core_W=worst_core, worst_mechanism=max(mech, key=mech.get), mechanisms=mech,
@@ -195,6 +220,41 @@ def main():
                              round(r["worst_cladding_W"]) if r["worst_cladding_W"] is not None else 1e9,
                              round(r["stray_on_one_part_W"], -1), round(r["slide_ghost_Wcm2"], -3), r["cost_usd"]))
     best = rows[0]
+    # the same design with the head tilted the wrong way (a sign error at setup): the worse of the two signs
+    by_key = {(r["finish"], r["direction_rule"], r["min_speed"], r["head_tilt"], r["slide"]): r for r in rows}
+    for r in rows:
+        if r["head_tilt"].endswith("right way"):
+            t = by_key[(r["finish"], r["direction_rule"], r["min_speed"],
+                        r["head_tilt"].replace("right way", "wrong way"), r["slide"])]
+            r["if_sign_wrong"] = dict(worst_core_W=t["worst_core_W"], worst_mechanism=t["worst_mechanism"],
+                                      pool_cladding_W=t["cladding_mechanisms"]["pool"])
+    designs = [r for r in rows if not r["head_tilt"].endswith("wrong way")]
+
+    def worse_of_signs(r):
+        e = r.get("if_sign_wrong")
+        core = max(r["worst_core_W"], e["worst_core_W"]) if e else r["worst_core_W"]
+        clad = r["worst_cladding_W"]
+        if e:
+            clad = max(clad, e["pool_cladding_W"]) if e["pool_cladding_W"] is not None else 1e9
+        return core, clad
+    robust = sorted(designs, key=lambda r: (round(2 * worse_of_signs(r)[0]) / 2, round(worse_of_signs(r)[1]),
+                                            round(r["stray_on_one_part_W"], -1), round(r["slide_ghost_Wcm2"], -3),
+                                            r["cost_usd"]))
+    top_robust = [dict(finish=r["finish"], direction_rule=r["direction_rule"], min_speed=r["min_speed"],
+                       head_tilt=r["head_tilt"], slide=r["slide"], worst_core_W=r["worst_core_W"],
+                       worst_cladding_W=r["worst_cladding_W"],
+                       worst_core_either_sign_W=worse_of_signs(r)[0],
+                       worst_cladding_either_sign_W=(worse_of_signs(r)[1] if worse_of_signs(r)[1] < 1e9 else None),
+                       cost_usd=r["cost_usd"]) for r in robust[:12]]
+    # the best design (blasted plates, both rules) under each head option, both slides: the head tilt's trade
+    head_options = []
+    for h in heads:
+        for sl in ("uncoated", "V-coated"):
+            r = by_key[("glass-bead blasted", True, True, h, sl)]
+            head_options.append(dict(head_tilt=h, slide=sl, worst_core_W=r["worst_core_W"],
+                                     worst_mechanism=r["worst_mechanism"], worst_cladding_W=r["worst_cladding_W"],
+                                     pool_cladding_W=r["cladding_mechanisms"]["pool"],
+                                     if_sign_wrong=r.get("if_sign_wrong")))
     baseline = next(r for r in rows if r["finish"] == "as-machined, marks along x" and not r["direction_rule"]
                     and not r["min_speed"] and r["head_tilt"] == "none" and r["slide"] == "uncoated")
     # one change at a time from the baseline, and the cumulative path to the best
@@ -217,16 +277,21 @@ def main():
               for lean, lab in (("toward the axis", "toward the axis (-y)"), ("away from the axis", "away from the axis (+y)"),
                                 ("along +x", "along +x"))}
     head = {h: dict(plate_polished_W=head_plate.get(("polished", d), None),
-                    pool_W=tilt_pool[f"head tilted 3 deg the {h}"]["worst_W"],
-                    pool_with_direction_rule_W=tilt_pool[f"head tilted 3 deg the {h}"]["worst_with_direction_rule_W"])
-            for h, d in (("wrong way", -3.0), ("right way", 3.0))}
+                    pool_W=tilt_pool[f"head tilted {h}"]["worst_W"],
+                    pool_with_direction_rule_W=tilt_pool[f"head tilted {h}"]["worst_with_direction_rule_W"])
+            for h, d in (("3 deg the wrong way", -3.0), ("3 deg the right way", 3.0), ("1 deg the wrong way", -1.0),
+                         ("1 deg the right way", 1.0))}
     ladder = {k_: dict(v, pool_with_direction_rule_W=tilt_pool[f"ladder plate 10 deg, normal {k_}"][
         "worst_with_direction_rule_W"]) for k_, v in ladder.items()}
     out = dict(steps=steps, ladder=ladder, head=head, tilt_pool=tilt_pool, plate_mean=plate, plate_burst=burst,
                pool_any_direction_W=pool_any,
                pool_direction_rule_W=pool_rule, keyhole_parked_W=kh_parked, keyhole_parked_rippled_W=kh_parked_rippled,
                keyhole_moving_W=kh_moving, slide_ghost_Wcm2={f"{a} {b} deg": v for (a, b), v in slide_opts.items()},
-               window_ghost_Wcm2=win_peak, n_designs=len(rows), best=best, baseline=baseline, top=rows[:12])
+               window_ghost_Wcm2=win_peak, n_designs=len(rows), best=best, baseline=baseline, top=rows[:12],
+               head_options=head_options, top_with_sign_error=top_robust,
+               note_sign_error="top_with_sign_error ranks the designs (no wrong-way rows) by the worse of the two "
+                               "signs of their head tilt: the core, then the cladding (the pool's under the wrong "
+                               "sign where traced; unknown at 3 deg, ranked last)")
     (OUT / "design.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps({k: out[k] for k in ("tilt_pool", "pool_any_direction_W", "pool_direction_rule_W",
                                           "keyhole_parked_W", "keyhole_parked_rippled_W", "keyhole_moving_W",
@@ -242,6 +307,14 @@ def main():
         print(round(r["worst_core_W"], 2), r["worst_mechanism"], round(r["worst_cladding_W"], 2),
               r["worst_cladding_mechanism"], r["finish"], r["direction_rule"], r["min_speed"], r["head_tilt"],
               r["slide"], round(r["slide_ghost_Wcm2"]), round(r["stray_on_one_part_W"]), r["cost_usd"])
+    print("ranked by the worse of the two signs:")
+    for r in top_robust[:6]:
+        print(round(r["worst_core_either_sign_W"], 2), r["worst_cladding_either_sign_W"], r["finish"],
+              r["direction_rule"], r["min_speed"], r["head_tilt"], r["slide"], r["cost_usd"])
+    print("head options (blasted, both rules):")
+    for h in head_options:
+        print(h["head_tilt"], h["slide"], round(h["worst_core_W"], 2), h["worst_cladding_W"] and
+              round(h["worst_cladding_W"], 2), h["if_sign_wrong"] and round(h["if_sign_wrong"]["worst_core_W"], 2))
 
 
 if __name__ == "__main__":

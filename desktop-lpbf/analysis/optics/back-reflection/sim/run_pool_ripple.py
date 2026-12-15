@@ -27,7 +27,8 @@ the hatch run toward the lens axis (ftctl's default) and in any direction.
 A smooth reflector's coherent share falls as exp(-(4 pi Rq / lambda)^2), with surfaces.LAM_EFF_UM's 1.177 um: 0.32
 at Rq 0.1 um, 0.01 at 0.2 um.
 -> out/pool_ripple.json.  Run: /path/to/python desktop-lpbf/analysis/optics/back-reflection/sim/run_pool_ripple.py
-(numpy; about 25 min on two processes (--jobs 2, the default), < 4 GB; --quick for a coarse check)
+(numpy; about 25 min on two processes (--jobs 2, the default), < 4 GB; --quick for a coarse check; --tilt1 for the
+head tilted 1 deg the right way instead of level and 3 deg, to out/pool_ripple_tilt1.json)
 """
 from __future__ import annotations
 
@@ -55,6 +56,9 @@ N_FAR = 12            # realizations for the far field (cladding, housing, head)
 BINS = ("cladding", "coll_housing", "head")
 BANDS = ((16.0, 20.0), (20.0, 25.0), (25.0, 30.0), (30.0, 40.0), (40.0, 90.0))   # mm from the lens axis
 CONFIGS = {"level": {}, "head tilted 3 deg the right way": dict(head_tilt=(0.0, math.radians(3.0)))}
+# --tilt1: the same rows with the head tilted 1 deg the right way instead (run_wedge.py's proposal), to
+# out/pool_ripple_tilt1.json
+TILT1 = {"head tilted 1 deg the right way": dict(head_tilt=(0.0, math.radians(1.0)))}
 
 
 def eta_at_many(alpha_axis, eta, alphas):
@@ -195,7 +199,11 @@ def run_row(job):
 
 
 def main():
+    global CONFIGS
     quick = "--quick" in sys.argv
+    out_name = "pool_ripple.json"
+    if "--tilt1" in sys.argv:
+        CONFIGS, out_name = TILT1, "pool_ripple_tilt1.json"
     jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 2
     t0 = time.time()
     tasks = [(i, rq, lc, quick) for i, (rq, lc) in enumerate(RIPPLES)]
@@ -215,7 +223,9 @@ def main():
                     "worst by radius, and worst_front_W_*: the cladding, collimator housing and head interior at "
                     "run_cladding.py's points (k 0.58 and 0.86), as its pool()",
                lam_eff_um=S.LAM_EFF_UM, configs=list(CONFIGS), rows=res)
-    (HERE.parent / "out" / "pool_ripple.json").write_text(json.dumps(out, indent=1) + "\n")
+    if CONFIGS is TILT1:
+        out["note"] = out["note"].replace("(level, and tilted 3 deg the right way)", "(" + ", ".join(CONFIGS) + ")")
+    (HERE.parent / "out" / out_name).write_text(json.dumps(out, indent=1) + "\n")
     print(f"done in {time.time() - t0:.0f} s")
 
 
