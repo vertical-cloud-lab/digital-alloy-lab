@@ -59,9 +59,10 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
    - York College: four months from delivery to running while safety equipment was gathered;
    - Pitt: a $4,000 surcharge for each filter change.
 6. **FT-1 as designed would spend more of its first year down than a commercial machine: about 59 %
-   available (49-69 %), 101 working days down.** It would also stop more often (about 92 events a year in the model, against 37),
-   and nothing is on the shelf. The used laser, the 2003 scan head, the used scan card and the used lens each have no spare, so a
-   failure means finding, buying and shipping another one. First-year design faults add about 15 days.
+   available (49-69 %), 101 working days down.** It would also stop more often (about 92 events a year in
+   the model, against 37), and nothing is on the shelf. The used laser, the 2003 scan head, the used scan card
+   and the used lens each have no spare, so a failure means finding, buying and shipping another one.
+   First-year design faults add about 15 days.
 7. **With the changes in `causes.csv`, FT-1 reaches about 85 % (77-91 %), 38 working days down,** better
    than the commercial machine in a university lab. Spares on the shelf alone give 75 %; monitoring,
    procedures and fixes alone give 71 %. All the changes cost $9,000-24,000. The spares are $6,000-12,000
@@ -73,8 +74,9 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 9. **A home-built machine's advantage is that nobody else is in the loop:** no wait for the maker's
    engineer, no license, generic parts, no maker that can fail, and a small box that purges in 3-5 minutes,
    so the window can be cleaned every build. Owners of Desktop Metal and ExOne machines went without parts
-   while those makers changed hands in 2025-26 (§1.5). **Its disadvantages:** first-year design faults, used parts of unknown history, no
-   one to call, and the lab carries the whole safety case for the filter, the laser and the dust.
+   while those makers changed hands in 2025-26, and a Realizer 250 was written off when its DOS control PC
+   crashed (§1.5). **Its disadvantages:** first-year design faults, used parts of unknown history, no one to
+   call, and the lab carries the whole safety case for the filter, the laser and the dust.
 10. **What the makers changed to cut downtime is mostly in patents and service contracts, and no one has
     published its effect on availability.** It includes:
     - filters that can be changed during a build (EOS) and a cyclone ahead of the filter (Renishaw);
@@ -85,8 +87,8 @@ model's inputs are mostly estimates. They are in [`model-inputs.csv`](model-inpu
 
     FT-1 can borrow the cheap ones (§3.5). One finding changes the plan: a paused build isn't necessarily lost.
     AlSi10Mg kept its tensile properties after a 24 h pause in air (NASA MSFC). So FT-1 should hold a build
-    after any stop it can recover from and then resume it. In the model that saves about 5-6 more builds per 250
-    days of running.
+    after any stop it can recover from and then resume it. In the model that saves about 5-6 more builds per
+    250 days of running.
 
 ![Expected first-year availability](img/availability.png)
 
@@ -149,8 +151,8 @@ The two meet in three places, all in the model:
 The metal is more forgiving than the machines. Three AlSi10Mg studies:
 
 - on a Concept Laser X Line 1000R, parts paused for 1 h under argon (with the plate heated or not), and for 24 h
-  cooled to room temperature and open to air, showed no statistically significant change in strength, elongation or modulus. The pause left
-  a witness mark on the surface that didn't reach the bulk
+  cooled to room temperature and open to air, showed no statistically significant change in strength,
+  elongation or modulus. The pause left a witness mark on the surface that didn't reach the bulk
   ([NASA MSFC, 2020](https://ntrs.nasa.gov/citations/20205003678));
 - pauses of 1-10 h changed little, and 16 h lowered strength and elongation. The mark shortened as-built
   fatigue life, and machining it off removed the difference
@@ -350,9 +352,9 @@ filter in water, "even through disposal", to keep it passivated
 ([PADT 2017](https://www.padtinc.com/2017/07/27/installing-a-metal-3d-printer-part-5-housekeeping/)). EOS's
 safety guidance, as Fabbaloo reported it, calls for cleaning filters often, letting them cool first, PPE, two
 people and a sand tub ([Fabbaloo 2020](https://www.fabbaloo.com/2020/05/eos-focuses-on-metal-3d-print-safety);
-the page is now behind a bot check, so this is from a search summary). On NIST's EOS M270, running stainless steel and CoCr, the filter needed
-changing twice in about 270 hours of use, and each change took about 60 minutes with two people and nobody
-else in the room ([NIST TN 1801](https://doi.org/10.6028/NIST.TN.1801)). Edison's planning allowance is 1-4 h
+the page is now behind a bot check, so this is from a search summary). On NIST's EOS M270, running stainless
+steel and CoCr, the filter needed changing twice in about 270 hours of use, and each change took about 60
+minutes with two people and nobody else in the room ([NIST TN 1801](https://doi.org/10.6028/NIST.TN.1801)). Edison's planning allowance is 1-4 h
 for the change plus hours to overnight for passivation, an estimate. University of Louisville's AM training
 center changes filters after a set number of service hours or whenever the material changes; a machine's
 filters can cost several thousand dollars, and the old ones go out as hazardous waste
@@ -389,10 +391,10 @@ Schleifenbaum 2020; Metal AM 2019), though the AlSi10Mg studies in §1.3 suggest
 often save it.
 
 **People.** A machine needs warm-up, purge, cool-down, recovery and cleaning around every build (4 h before
-and 7 h after in the ORNL estimate, the 7 h including heat treatment). Several jobs need two trained people. With one or two trained operators,
-every absence holds the machine. When the people go, the machine goes with them: two EOS M290s that
-Huntsville City Schools bought sat idle after the superintendent who started the program left, until
-Auburn placed a graduate student with each
+and 7 h after in the ORNL estimate, the 7 h including heat treatment). Several jobs need two trained people.
+With one or two trained operators, every absence holds the machine. When the people go, the machine goes
+with them: two EOS M290s that Huntsville City Schools bought sat idle after the superintendent who started
+the program left, until Auburn placed a graduate student with each
 ([The Plainsman, 2018](https://www.theplainsman.com/article/2018/11/auburn-university-partnerships-expand-additive-manufacturing-education-in-alabama)).
 
 ### 2.2 Why the waiting dominates
